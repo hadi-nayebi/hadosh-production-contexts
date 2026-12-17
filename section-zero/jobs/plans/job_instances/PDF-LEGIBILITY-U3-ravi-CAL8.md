@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U3-ravi-CAL8
 type_version: 16
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-03 at v16 (D31 calibration on known answers, Hadi 2026-12-16 12:53; MINTCRIT pass2 remint (CAL5 carried old resolved checks: rule V22, min 36; CAL6 objective
   wrongly said >=1080px render; flagged by lane critiques): the CAL4 noema copy sat HELD at v13 on ''V22 sourced-range research'', which has bound as the V22/V43 split, and the ravi copy ran at superseded
@@ -159,8 +159,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-0508
+claimed_at: '2026-12-17T10:08:58+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -234,10 +234,17 @@ critique:
   by: noema-queueR391
   at: '2026-12-17T10:05:15+00:00'
   verdict: clean
-  note: 'pass2 audit vs fresh tree 2d6f227d: embedded v16=type_version 16, source pins match tree (approved PDF, STAMPS, STANDARDS.draft 51d0bd76), anchor-record pin identical both copies (mint-written, C1 waiting-exempt), pair same inputs, targets side-named; shared may_create entries are JSON pointers in own checklist, not shared files (C13 false-positive named in queueR391 note)'
+  note: 'pass2 audit vs fresh tree 2d6f227d: embedded v16=type_version 16, source pins match tree (approved PDF, STAMPS, STANDARDS.draft 51d0bd76), anchor-record pin identical both copies (mint-written,
+    C1 waiting-exempt), pair same inputs, targets side-named; shared may_create entries are JSON pointers in own checklist, not shared files (C13 false-positive named in queueR391 note)'
   side: noema
 history:
 - 2026-12-17T09:51:06+00:00 PLANNED->PENDING minted
+- 2026-12-17T10:08:37+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T10:08:58+00:00 CLAIMABLE->CLAIMED by Context-0508
+kill_at: '2026-12-17T10:28:58+00:00'
+skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
+skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
+style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

@@ -1,0 +1,136 @@
+[
+ {
+  "job_id": "TLDR-B0502",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/TEST-OPS-LANE-WAKEUP-ravi-R3.md",
+   "hq/lane_wakeup/TestB/20261217-0502.md",
+   "hq/lane_wakeup/TestB/20261217-0502.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "OPS-LANE-WAKEUP-ravi-R3 wakeup report checks 1/2 check2 lane binding A-291",
+  "enqueued_at": 1797502001.8703272
+ },
+ {
+  "job_id": "TLDR-0503",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-0502-resp.md",
+   "hq/lane_wakeup/TestB/20261217-0502-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0502 blocked",
+  "enqueued_at": 1797502044.7164545
+ },
+ {
+  "job_id": "TLDR-P0502",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-0502.md",
+   "hq/lane_wakeup/Production/20261217-0502.session.log",
+   "job_instances/PDF-RAISE10-U6-ravi-R4.files/submit.md"
+  ],
+  "deletes": [],
+  "lines_added": 78,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0502 PDF-RAISE10-U6-ravi-R4 BLOCKED infeasible headroom re-claim",
+  "enqueued_at": 1797502058.5850964
+ },
+ {
+  "job_id": "TLDR-0504a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1645.lock",
+   "hq/inbox_ravi/r-1645.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C13 JSON-pointer false-positive fix + r-1645 + A-294",
+  "enqueued_at": 1797502062.032979
+ },
+ {
+  "job_id": "TLDR-0502",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-0502-resp.md",
+   "hq/lane_wakeup/Context/20261217-0502-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "review-failed",
+  "what": "Context lane response 0502",
+  "enqueued_at": 1797502096.2215908
+ },
+ {
+  "job_id": "CLAIM-TestB-0507",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U2-ravi-CAL8.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U2-ravi-CAL8 by TestB-0507 before work",
+  "enqueued_at": 1797502119.925928
+ },
+ {
+  "job_id": "CLAIM-Context-0508",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U3-ravi-CAL8.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U3-ravi-CAL8 by Context-0508 before work",
+  "enqueued_at": 1797502139.0425432
+ },
+ {
+  "job_id": "SYNC-MERGE-0509",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]

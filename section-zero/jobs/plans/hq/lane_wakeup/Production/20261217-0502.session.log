@@ -1,0 +1,19 @@
+session_id: prod-0502-6587a5e0
+05:03:01 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + read OPS-LANE-WAKEUP v15 + prev 0459 pair
+05:03:01 step 1 EXIT 0 FETCH_HEAD 2d6f227d40dc; fetch stderr gc.log/shallow.lock repack fatal repeat
+05:03:21 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0502 --side ravi --run-kind production --claim
+05:04:38 step 2 EXIT 0 CLAIMED PDF-RAISE10-U6-ravi-R4 (PDF-RAISE10@v9, run_kind test) claim-commit queued CLAIM-Production-0502; INJECTED history 4 files
+05:04:38 step 3 RUN read instructions file in full + history files (Production 0459, TestB 0448 pair, _later/PDF-RAISE10.md) + instance front matter
+05:05:30 step 3 EXIT 0 same instance BLOCKED by TestB-0448 unchanged: work 74.35 cap 79 headroom 4.65 < pdf_raise_min 5, ask A-286; submit record already present
+05:05:30 step 4 RUN verify source pins (git hash-object) + recompute consolidation work score + 5 deliverable checks verbatim from front matter
+05:05:59 step 4 EXIT 0 9/9 source pins MATCH; work 74.35 (raw 81.35 minus reserved fresh_check 7.0), headroom 4.65 < pdf_raise_min 5; checks 2/5 (legibility+maker pass, score/changes/note fail absent raise files)
+05:05:59 DECIDE seal BLOCKED again, mint/input fault, no fabricated raise; re-claim of BLOCKED instance is picker finding
+05:06:12 step 5 RUN append re-claim note to submit record + python3 plans/core/jobs/jobs.py state PDF-RAISE10-U6-ravi-R4 BLOCKED --note infeasible-raise-headroom-reclaim-unchanged
+05:06:12 step 5 EXIT 0 BLOCKED, ENG-state-05061126 queued
+05:06:18 step 6 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+05:06:18 step 6 EXIT 0 asks open 41 all REPEATED, lens production
+05:06:47 step 7 RUN asks.py add WORKER C188 picker re-claim of BLOCKED queued-state instance
+05:06:47 step 7 EXIT 0 ask A-293
+05:06:57 step 8 RUN check pair target_files side-naming (A-277) + write TLDR 20261217-0502.md
+05:06:57 step 8 EXIT 0 both copies side-named (-ravi-r4 / -noema-r4); no raise files exist in unit-06
+05:07:00 step 9 RUN jobcommit TLDR-P0502 instance+submit+TLDR+session log+asks ledger

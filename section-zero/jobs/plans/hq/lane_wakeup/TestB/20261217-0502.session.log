@@ -1,0 +1,24 @@
+session_id: d5c070ab-ac2e-4721-8709-fcc3c44fc4e0
+05:02:32 step 1 RUN date; ls TestB; head OPS-LANE-WAKEUP.md; cat previous 0457 TLDR+log
+05:02:32 step 1 EXIT 0 type v15; previous 0457 picked none critique flagged, resp exists
+05:02:38 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs; asks.py seen/open/lens --job sz-testb-lane-tldr
+05:02:49 step 2 EXIT 0 fetch head 6a36d4b4a (gc shallow.lock warning); asks seen/open ok; lens growth
+05:02:53 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0502 --side ravi --claim
+05:04:21 step 3 EXIT 0 CLAIMED OPS-LANE-WAKEUP-ravi-R3 kill 10:24Z; resp-debt1; blocked own FRESH U8 R9; mint-on-claim depth short
+05:04:21 step 4 RUN read instructions file full; read instance fm; read 5 HISTORY files
+05:05:02 step 4 EXIT 0 history read: R1 rejected check fault v14, noema R2 pass A-194/A-197, R2 resp blocked side_review, R2 TLDR 1/2 check2 split, R2 log; instance lane Production claimed_by TestB-0502
+05:05:02 DECIDE picked is this instance itself per R2 precedent; check2 requires claimed_by Production so TestB claim cannot pass it - finding, not hand-patch
+05:05:02 step 5 RUN git hash-object 4 source files vs pins; jobs.py seal --help
+05:05:23 step 5 EXIT 0 source shas 4/4 match pins; TEST report absent; Production 0459 prev read
+05:05:40 step 6 RUN asks.py add picker lane-binding WAKEUP R3; jobs.py state --help
+05:06:14 step 6 EXIT 0 A-291 added; state BLOCKED available
+05:06:14 step 7 RUN write TEST report Production/TEST-OPS-LANE-WAKEUP-ravi-R3.md and TestB 20261217-0502.md identical
+05:06:14 step 7 EXIT 0 reports written identical
+05:06:24 step 8 RUN python3 plans/core/jobs/jobs.py state OPS-LANE-WAKEUP-ravi-R3 BLOCKED --note check2 lane binding
+05:06:31 step 8 EXIT 0 BLOCKED, ENG-state-05062478 queued
+05:06:31 step 9 RUN deliverable checks verbatim from instance fm (2 checks)
+05:06:41 step 9 EXIT 1 checks 1/2 tldr exit0 instance exit1 as reported F3
+05:06:41 step 10 RUN python3 plans/context/jobcommit.py TLDR-B0502 OPS-LANE-WAKEUP-ravi-R3 wakeup checks 1/2 --files instance TEST TLDR session log asks.jsonl --author ravi
+05:06:56 step 10 EXIT 0 QUEUED TLDR-B0502 5 files depth23
+05:06:56 step 11 RUN grep lifecycle/claimed_by; diff TEST vs TLDR; cat TLDR
+05:06:56 step 11 EXIT 0 BLOCKED TestB-0502, TEST=TLDR identical, queued not landed
