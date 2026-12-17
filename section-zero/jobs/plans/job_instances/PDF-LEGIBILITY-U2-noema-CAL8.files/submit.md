@@ -1,0 +1,4 @@
+instance: PDF-LEGIBILITY-U2-noema-CAL8
+result: anchor calibration unit-02 v16: balloon pages p2-p6 pass V43 on main-balloon cap (4.0-4.5px at 400px render, normalised 10.8-12.2 vs min 9; measured on 1600px render cap/ascender components 16-18px scaled /4, same main-balloon method as U3 CAL8, cross-checked on landed 400px renders, pdffonts empty); disclosed finding: small side-panel balloons measure cap ~10-11px at 1600px (normalised ~6.8-7.4, below V43 min 9) - if smallest-balloon scope binds instead of main-balloon, p2-p6 fail too, calibration question for Hadi/lead, not a quality fail of the approved unit; p1 score, p7 timeline, p8-p16 text appendix carry no hand-lettered balloon caption, caption_px null, fail by checklist construction; expected PASS at mint cannot hold while panel_ids include non-balloon pages and pass-with-null refuses
+fail_count: 11
+verdict: fail

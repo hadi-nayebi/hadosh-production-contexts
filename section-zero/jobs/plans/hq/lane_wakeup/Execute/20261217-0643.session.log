@@ -1,0 +1,11 @@
+session_id: exec0643-652e34e2b280284b
+RUN sync.py exit 0 head 3d7c5da94293f045b1784b973428dbdb2b0903bb fetch_changed 21 syncset 5/5 present
+RUN read OPS-LANE-WAKEUP v15 / OPS-LANE-RESPOND v15 / lanes.noema.yaml Execute=builder; previous 0625 WAKEUP+resp landed
+RUN lane_wake.py --lane Execute --worker Execute-0643 --side noema --claim exit 0 CLAIMED PDF-LEGIBILITY-U2-noema-CAL8 kill 2026-12-17T12:11:08Z
+DECIDE sparse gap: fetched pinned anchor-record.txt + STAMPS.md blobs exit 0; anchor PDF sha256 verified
+RUN pdftoppm 400px 16 pages exit 0; pdftoppm 1600px exit 0; pdffonts empty
+RUN measure.py cap/ascender components per balloon region exit 0; viewed contact sheet + crops
+DECIDE main-balloon cap per U3 CAL8 method, small side-panel balloon finding disclosed in submit/WAKEUP
+RUN jobs.py run-checks exit 0 6/6 CHECKS GREEN
+RUN jobs.py seal exit 0 SUBMITTED ENG-seal-12032954 queued
+SKIP own-side SUBMITTED U3-CAL8/R4/P10-REG3 cross-review; ravi kill-scan owner-side; minting (leads mint)

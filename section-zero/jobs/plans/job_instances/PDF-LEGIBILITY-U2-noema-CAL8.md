@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U2-noema-CAL8
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-02 at v16 (D31 calibration on known answers, Hadi 2026-12-16 12:53; MINTCRIT pass2 remint (CAL5 carried old resolved checks: rule V22, min 36; CAL6 objective
   wrongly said >=1080px render; flagged by lane critiques): the CAL3 noema copy sat HELD at v13 on ''V22 sourced-range research'', which has bound as the V22/V43 split, and the ravi copy ran at superseded
@@ -157,10 +157,10 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Execute-0643
+claimed_at: '2026-12-17T11:51:08+00:00'
+done_at: '2026-12-17T12:03:29+00:00'
+own_minutes: 12.3
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -219,7 +219,6 @@ hadi_exception: Hadi 2026-12-17 01:30 create-criticize-update + 2026-12-16 12:53
 minted_by: noema
 same_input_reason: 'MINTCRIT pass2 remint on the same input: the earlier copy carried a wrong value inside its deliverable checks (clone_mint flaw, fixed); same input both sides'
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
-claimed_head: 993e9fa9ef5171d832b68b2907ad4144bd6fa034
 input_sha: dade457266624c45f1d76331231e1612317c5eff
 critique:
 - pass: 1
@@ -238,7 +237,15 @@ critique:
 history:
 - 2026-12-17T09:50:43+00:00 PLANNED->PENDING minted
 - 2026-12-17T09:54:18+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T11:51:08+00:00 CLAIMABLE->CLAIMED by Execute-0643
+- 2026-12-17T12:03:29+00:00 CLAIMED->RUNNING
+- '2026-12-17T12:03:29+00:00 RUNNING->SUBMITTED output anchor calibration U2 v16: p2-p6 balloon pass V43 main-balloon cap normalised 10.8-12.2 vs min 9, small side-panel balloons normalised ~6.8-7.4 disclosed,
+  p1/p7-p16 non-balloon null fail by construction, fail_count 11 verdict fail, checks 6/6'
+kill_at: '2026-12-17T12:11:08+00:00'
+skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
+style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
+seal_output: 'anchor calibration U2 v16: p2-p6 balloon pass V43 main-balloon cap normalised 10.8-12.2 vs min 9, small side-panel balloons normalised ~6.8-7.4 disclosed, p1/p7-p16 non-balloon null fail by
+  construction, fail_count 11 verdict fail, checks 6/6'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

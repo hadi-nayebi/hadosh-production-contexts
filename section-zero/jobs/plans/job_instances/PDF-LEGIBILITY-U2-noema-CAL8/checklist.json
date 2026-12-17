@@ -1,0 +1,131 @@
+{
+ "pdf_sha": "b07e4a918420ea08b0b6bae0efc36868c1f1562a592e41d0c106d6c34620e1fe",
+ "reader_run": "Execute-0643",
+ "render_width_px": 400,
+ "measure_method": "render-cap-height",
+ "panels": [
+  {
+   "panel_id": "anchor-p1",
+   "verdict": "fail",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": null
+  },
+  {
+   "panel_id": "anchor-p2",
+   "verdict": "pass",
+   "rule": "V43",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": 4.25
+  },
+  {
+   "panel_id": "anchor-p3",
+   "verdict": "pass",
+   "rule": "V43",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": 4.0
+  },
+  {
+   "panel_id": "anchor-p4",
+   "verdict": "pass",
+   "rule": "V43",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": 4.25
+  },
+  {
+   "panel_id": "anchor-p5",
+   "verdict": "pass",
+   "rule": "V43",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": 4.25
+  },
+  {
+   "panel_id": "anchor-p6",
+   "verdict": "pass",
+   "rule": "V43",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": 4.5
+  },
+  {
+   "panel_id": "anchor-p7",
+   "verdict": "fail",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": null
+  },
+  {
+   "panel_id": "anchor-p8",
+   "verdict": "fail",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": null
+  },
+  {
+   "panel_id": "anchor-p9",
+   "verdict": "fail",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": null
+  },
+  {
+   "panel_id": "anchor-p10",
+   "verdict": "fail",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": null
+  },
+  {
+   "panel_id": "anchor-p11",
+   "verdict": "fail",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": null
+  },
+  {
+   "panel_id": "anchor-p12",
+   "verdict": "fail",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": null
+  },
+  {
+   "panel_id": "anchor-p13",
+   "verdict": "fail",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": null
+  },
+  {
+   "panel_id": "anchor-p14",
+   "verdict": "fail",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": null
+  },
+  {
+   "panel_id": "anchor-p15",
+   "verdict": "fail",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": null
+  },
+  {
+   "panel_id": "anchor-p16",
+   "verdict": "fail",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "raster-hand-lettered",
+   "caption_px": null
+  }
+ ]
+}
