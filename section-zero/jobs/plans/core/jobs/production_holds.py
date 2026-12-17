@@ -6,18 +6,23 @@ File: plans/job_types/_plan_jobs/production_holds.json
               "agreed_by": ["ravi"], "noema_view": "owed", "since": "..."}]}
 A hold binds run_kind production only. Test rounds and calibration instances (id contains "-CAL") stay
 offered: calibration is how a hold is lifted. Released = status "released" (kept for history)
-carrying release_agreed_by with both leads, release_condition and non-empty release_evidence;
-a bare status flip is malformed, not a release (queueR376: the reader freed production on
-{"status": "released"} alone, one lead, or no evidence — the C173 flip shape). Duplicate type
+carrying release_agreed_by with both leads (the hold's own agreed_by never counts),
+release_condition and non-empty release_evidence; a bare status flip is malformed, not a
+release (queueR376: the reader freed production on {"status": "released"} alone, one lead,
+or no evidence — the C173 flip shape). A reheld entry (reheld_at) additionally needs a
+released_at after the rehold: three live C173 entries still carry the superseded
+2026-12-16 release fields, so flipping status alone would have released them on stale
+evidence (objquest108). Duplicate type
 entries are malformed too. Missing file = no holds. Unreadable/malformed file = fail closed:
 every production instance refused (a broken hold file must never silently release a hold).
 Readers: mint_followons.plan() (no new production of a held type), lane_wake.pick() (CLAIMABLE
 production of a held type not offered), jobs.mint() (ad-hoc production mints of a held type refused).
 Deviation C173 (Hadi 2026-12-16 12:53 + 13:54); agreed by Noema n-2210.
-Tests: `production_holds.py` (reader, 11 cases); `production_holds.py --selftest-mint [jobs.py]` (engine mint hook, 4 cases;
+Tests: `production_holds.py` (reader, 18 cases); `production_holds.py --selftest-mint [jobs.py]` (engine mint hook, 4 cases;
 FAILS on a jobs.py without the hook).
 """
-import os, json
+import os, json, re
+from datetime import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOLDS = os.path.join(HERE, "..", "..", "job_types", "_plan_jobs", "production_holds.json")
@@ -33,29 +38,47 @@ def load(path=None):
         seen = set()
         for h in doc["holds"]:
             t = h["type"]
+            if not isinstance(t, str) or not t.strip() or t != t.strip():
+                return {BROKEN: f"{os.path.basename(p)} hold type {t!r} not an exact type id: "
+                                "production refused (fail closed)"}
             if t in seen:
                 return {BROKEN: f"{os.path.basename(p)} duplicate hold for {t}: production refused (fail closed)"}
             seen.add(t)
+            if h.get("status", "active") not in ("active", "released"):
+                return {BROKEN: f"{os.path.basename(p)} hold {t} status {h.get('status')!r} "
+                                "not active/released: production refused (fail closed)"}
             if h.get("status", "active") != "released":
                 out[t] = h
                 continue
-            agreed = h.get("release_agreed_by") or h.get("agreed_by") or []
+            agreed = h.get("release_agreed_by") or []
+            fresh = True
+            if h.get("reheld_at"):
+                try:
+                    fresh = (datetime.fromisoformat(str(h.get("released_at") or ""))
+                             > datetime.fromisoformat(str(h["reheld_at"])))
+                except ValueError:
+                    fresh = False
             if not (isinstance(agreed, list) and {"ravi", "noema"} <= set(agreed)
-                    and str(h.get("release_condition") or "").strip()
-                    and str(h.get("release_evidence") or "").strip()):
+                    and isinstance(h.get("release_condition"), str)
+                    and h["release_condition"].strip()
+                    and isinstance(h.get("release_evidence"), str)
+                    and h["release_evidence"].strip() and fresh):
                 return {BROKEN: f"{os.path.basename(p)} released hold {t} lacks both-lead "
-                                f"release_agreed_by/release_condition/release_evidence: "
+                                f"release_agreed_by/release_condition/release_evidence or a "
+                                f"released_at after its rehold: "
                                 f"production refused (fail closed)"}
         return out
     except Exception as e:
         return {BROKEN: f"{os.path.basename(p)} unreadable ({type(e).__name__}): production refused (fail closed)"}
 
 def is_cal(iid):
-    return "-CAL" in str(iid or "")
+    # CAL is a token (-CAL, -CAL7, -CAL-...), not a substring: a production
+    # id containing -CALENDAR must not slip the hold as "calibration".
+    return bool(re.search(r"-CAL(?:\d|-|$)", str(iid or "")))
 
 def why_held(type_id, run_kind, iid, holds):
     """None if allowed, else the reason. Only production of a held type (non-CAL) is held."""
-    if (run_kind or "test") != "production" or is_cal(iid): return None
+    if str(run_kind or "test").strip().lower() != "production" or is_cal(iid): return None
     if BROKEN in holds: return holds[BROKEN]
     h = holds.get(type_id)
     if not h: return None
@@ -86,7 +109,22 @@ def selftest():
         assert "fail closed" in why_held("T", "production", "T-PROD", load(p)), bad; ok += 1
     json.dump({"holds": [{"type": "T", "status": "active"}, dict(rel, type="T")]}, open(p, "w"))
     assert "duplicate hold" in why_held("T", "production", "T-PROD", load(p)); ok += 1  # 11 duplicate type refuses
-    print(f"production_holds selftest PASS {ok}/11")
+    json.dump({"holds": [dict(rel, type="T", agreed_by=["ravi", "noema"],
+                               release_agreed_by=None)]}, open(p, "w"))
+    assert "fail closed" in why_held("T", "production", "T-PROD", load(p)); ok += 1   # 12 hold agreed_by is not release agreement
+    stale = dict(rel, type="T", released_at="2026-12-16T23:47-05:00",
+                 reheld_at="2026-12-17T00:12-05:00")
+    json.dump({"holds": [stale]}, open(p, "w"))
+    assert "fail closed" in why_held("T", "production", "T-PROD", load(p)); ok += 1   # 13 bare flip of reheld entry, stale release fields
+    json.dump({"holds": [dict(stale, released_at="2026-12-17T09:00-05:00")]}, open(p, "w"))
+    assert load(p) == {}; ok += 1                                                      # 14 fresh release after rehold frees
+    json.dump({"holds": [{"type": " T ", "status": "active"}]}, open(p, "w"))
+    assert "fail closed" in why_held("T", "production", "T-PROD", load(p)); ok += 1   # 15 whitespace type cannot evade by mismatch
+    H = {"T": {"reason": "cal"}}
+    assert why_held("T", "production", "T-U6-ravi-CALENDAR-PROD", H); ok += 1          # 16 -CALENDAR is not calibration
+    assert why_held("T", "Production", "T-PROD", H); ok += 1                           # 17 run_kind case cannot evade
+    assert why_held("T", "production", "T-U2-ravi-CAL7", H) is None; ok += 1           # 18 -CAL7 still calibration
+    print(f"production_holds selftest PASS {ok}/18")
 
 def selftest_mint(jobs_py=None):
     """Planted: jobs.mint refuses held production, mints test/-CAL, mints after release (fails on an unhooked jobs.py)."""
