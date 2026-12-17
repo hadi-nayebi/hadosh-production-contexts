@@ -52,9 +52,15 @@ def check_pair(tldr_text, resp_text, strict_session=False, exists=os.path.exists
         elif rv[0] != tv[0]:
             errs.append(f"resp {rk} {rv[0]!r} != TLDR {tk} {tv[0]!r} (exact copy)")
     ag, wk = field(resp_text, "agent_session"), field(tldr_text, "worker_session")
-    if len(ag) != 1:
-        errs.append(f"resp needs exactly one agent_session: line (found {len(ag)})")
-    elif len(wk) == 1 and ag[0] == wk[0]:
+    # queueR377: duplicate bound session lines slipped -- a second
+    # worker_session naming the agent (or a second session: line naming
+    # the other side) passed, and len(wk)!=1 also skipped the log
+    # first-line binding below. Exactly one non-empty each, fail closed.
+    if len(ag) != 1 or not ag[0]:
+        errs.append(f"resp needs exactly one non-empty agent_session: line (found {len(ag)})")
+    if len(wk) != 1 or not wk[0]:
+        errs.append(f"WAKEUP needs exactly one non-empty worker_session: line (found {len(wk)})")
+    elif len(ag) == 1 and ag[0] == wk[0]:
         errs.append("D16: agent_session == worker_session (layer crossing)")
     slog = field(resp_text, "session_log")
     if len(slog) != 1:
@@ -72,13 +78,17 @@ def check_pair(tldr_text, resp_text, strict_session=False, exists=os.path.exists
         errs.append("accept requires flow none; blocked/rerun requires a non-none flow")
     acts = re.findall(r"^([0-9]+)\. ", tldr_text.split("\nactions:\n", 1)[1], re.M) \
         if "\nactions:\n" in tldr_text else []
+    if [int(a) for a in acts] != list(range(1, len(acts) + 1)):
+        errs.append(f"WAKEUP actions numbered {acts}, want 1..{len(acts)} in order")
     alines = [l for l in resp_text.splitlines() if re.match(r"a[0-9]+: ", l)]
     if len(alines) != len(acts) or any(
             not A_LINE.fullmatch(alines[i]) or int(A_LINE.fullmatch(alines[i]).group(1)) != i + 1
             for i in range(len(alines))):
         errs.append(f"a-lines {len(alines)} do not match {len(acts)} TLDR actions in order/shape")
     ts, rs = field(tldr_text, "session"), field(resp_text, "session")
-    if ts and rs and ts[0].split()[0] == rs[0].split()[0]:
+    if len(ts) > 1 or len(rs) > 1:
+        errs.append(f"D16: duplicate session: lines (WAKEUP {len(ts)}, resp {len(rs)})")
+    if ts and rs and ts[0].split() and rs[0].split() and ts[0].split()[0] == rs[0].split()[0]:
         errs.append("D16: worker and agent session ids are the same (layer crossing)")
     elif strict_session and not (ts and rs):
         errs.append("D16: session: line missing on TLDR or response")
@@ -178,6 +188,11 @@ def selftest():
         ("unknown TLDR-X family refuses", good_t, good_r.replace("a1: done TLDR-0150", "a1: done TLDR-X0150"), True, 1),
         ("v11 done queued <JOBID> passes", good_t, good_r.replace("a1: done TLDR-0150", "a1: done queued TLDR-0150"), True, 0),
         ("v11 done queued DEV id passes", good_t, good_r.replace("a1: done TLDR-0150", "a1: done queued DEV-0150a"), True, 0),
+        ("dup worker_session=agent refuses", good_t + "worker_session: sess-agent-1\n", good_r, True, 1),
+        ("dup resp session=worker refuses", good_t, good_r + "session: sess-worker x.session.log\n", True, 1),
+        ("dup WAKEUP session=agent refuses", good_t + "session: sess-agent x.session.log\n", good_r, True, 1),
+        ("actions numbered 1,3 refuses", good_t.replace("2. route", "3. route"), good_r, True, 1),
+        ("actions numbered 2,3 refuses", good_t.replace("1. do", "2. do").replace("2. route", "3. route"), good_r, True, 1),
     ]
     # First-line binding cases (Context 0300/0310: resp log started with a
     # step line, gate passed). Planted: that exact shape must refuse.
