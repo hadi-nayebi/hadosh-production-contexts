@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R8
 type_version: 15
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R8 OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of the named lane runs as this test instance; report judged against git. Aspect this round: second test lane each
   side (Ravi TestB, Noema Forward) under the named-lane binding (watchdog0500/A-291 fix in lane_wake): the instance is claimed only by its own named lane, report_file sits in that lane folder and deliverable
@@ -162,6 +162,8 @@ history:
 - 2026-12-17T22:34:21+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 - '2026-12-17T23:05:51+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T22:33:05+00:00, age 33m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T23:10:03+00:00 review-claim by ravi-sprint1804-sidereview expires 2026-12-17T23:40:03+00:00
+- 2026-12-17T23:10:04+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T22:51:19+00:00'
 step_stamps_missing: true
 seal_output: plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R8.md
@@ -178,6 +180,15 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T22:33:05+00:00, age 33m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T23:05:51+00:00'
+reviewed_at: '2026-12-17T23:10:04+00:00'
+reviewed_by_fallback: sprint1804 after ?m deadline
+review_wait_minutes: 37.0
+review:
+  by: ravi-sprint1804-sidereview
+  verdict: 'yes'
+  evidence: 'D63 fallback (submitted 22:33Z, reassigned 23:05Z, maker TestB-1730): pinned checks rerun tldr+instance exit 0; named-lane binding holds lane TestB report in TestB folder claimed_by TestB-1730,
+    findings F1-F4 with actions, side-review yes TestB-agent'
+  at: '2026-12-17T23:10:04+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions

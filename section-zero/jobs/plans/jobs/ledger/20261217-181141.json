@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "SIDEREVIEW-1810",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-ravi-R8.md",
+   "job_instances/OPS-LANE-WAKEUP-ravi-R8.md",
+   "job_instances/OPS-LANE-WAKEUP-ravi-R9.md",
+   "job_types/_claims/locks/OPS-LANE-RESPOND.review.v15.lock",
+   "job_types/_claims/locks/OPS-LANE-WAKEUP.review.v15.lock"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D63 fallback review yes x3: OPS-LANE-WAKEUP-ravi-R9, OPS-LANE-RESPOND-ravi-R8, OPS-LANE-WAKEUP-ravi-R8 (pinned checks green, non-maker sprint1804)",
+  "enqueued_at": 1797549016.7707064
+ },
+ {
+  "job_id": "STAR1805",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "job_types/_plan_jobs/star_ledger.py"
+  ],
+  "deletes": [],
+  "lines_added": 404,
+  "lines_removed": 287,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-497 ledger normalize YAML bool verdict (unquoted yes) to yes/no + planted selftests; stars 39->40 LEGIBILITY 3/5",
+  "enqueued_at": 1797549041.8034427
+ },
+ {
+  "job_id": "TLDR-1802",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1801-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1801-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1801 accept",
+  "enqueued_at": 1797549058.307379
+ },
+ {
+  "job_id": "SWEEP-1811",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1805-resp.md",
+   "hq/team_ravi/production-20261217-1809__production__1809.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

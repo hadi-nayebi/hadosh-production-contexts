@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R9
 type_version: 15
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R9 OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of the named lane runs as this test instance; report judged against git. Aspect this round: resp-debt escalation path
   (v12 do_not_pick_when, Noema n-2348): unanswered previous wakeup reports in the lane never block the pick; lane_wake prints the ESCALATION resp-debt stamp (count + oldest) and the run carries it into
@@ -163,6 +163,8 @@ history:
 - 2026-12-17T22:27:21+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 - '2026-12-17T23:00:24+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T22:26:04+00:00, age 34m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T23:10:01+00:00 review-claim by ravi-sprint1804-sidereview expires 2026-12-17T23:40:01+00:00
+- 2026-12-17T23:10:02+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T22:43:44+00:00'
 step_stamps_missing: true
 seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R9.md
@@ -179,6 +181,15 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T22:26:04+00:00, age 34m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T23:00:24+00:00'
+reviewed_at: '2026-12-17T23:10:02+00:00'
+reviewed_by_fallback: sprint1804 after ?m deadline
+review_wait_minutes: 44.0
+review:
+  by: ravi-sprint1804-sidereview
+  verdict: 'yes'
+  evidence: 'D63 fallback (submitted 22:26Z, reassigned 23:00Z, maker Context-1722): pinned checks rerun tldr+instance exit 0; report carries resp-debt debt=6 oldest 20261216-0944 in findings F1 and action
+    2, pick not blocked, side-review yes Context-agent'
+  at: '2026-12-17T23:10:02+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions

@@ -346,6 +346,16 @@ def side_of(inst_id):
     return m.group(1) if m else None
 
 
+def verdict_str(v):
+    # A-497 (2026-12-17): a hand-written stamp `verdict: yes` unquoted parses
+    # as YAML boolean True (PDF-LEGIBILITY-U13-ravi-R19, by
+    # noema-pipeline-next1554); engine stamps are quoted 'yes'/'no' by
+    # yaml.safe_dump. The boolean IS the yes/no the reviewer wrote, so
+    # normalize it at parse instead of rewriting history stamps.
+    if isinstance(v, bool):
+        return 'yes' if v else 'no'
+    return str(v)
+
 def parse_attempt(fm):
     inst = str(fm.get('instance_id', ''))
     hist = fm.get('history') or fm.get('_history_lines') or []
@@ -353,7 +363,7 @@ def parse_attempt(fm):
     reviews = []
     rv = fm.get('review')
     if isinstance(rv, dict) and rv.get('by'):
-        reviews.append({'by': str(rv.get('by')), 'verdict': str(rv.get('verdict', '')),
+        reviews.append({'by': str(rv.get('by')), 'verdict': verdict_str(rv.get('verdict', '')),
                         'at': ts(rv.get('at'))})
     # GAPS-2036 C137 (Hadi 2026-12-16 19:51: a hand-off leaves a gated mark on
     # the instance or it did not happen): a hand-written history line
@@ -425,7 +435,7 @@ def parse_attempt(fm):
             if fm.get('reassigned_from') else None),
         # MAIN-1950r: the side chat's own review (side_review.py stamp) — shown, never a star:
         # only an other-side review in `reviews` (review_ok) closes a round.
-        'side_review': (lambda sr: {'by': str(sr.get('by')), 'verdict': str(sr.get('verdict', '')), 'at': ts(sr.get('at'))}
+        'side_review': (lambda sr: {'by': str(sr.get('by')), 'verdict': verdict_str(sr.get('verdict', '')), 'at': ts(sr.get('at'))}
                         if isinstance(sr, dict) and sr.get('by') else None)(fm.get('side_review')),
         # D64 claim-deadline (r-1476): who actually MADE this copy.
         # paired_makers is the evidence field; run_by_other_side marks a
@@ -1471,6 +1481,10 @@ def selftest():
             ('noemaoli', 'yes', False, 'by prefix lookalike refused')]:
         fm = front_matter("---\ninstance_id: X-ravi-R1\ntype_id: T\nreview: {by: %s, verdict: '%s', at: '2026-12-16T23:00:00+00:00'}\n---\n" % (_by, _v))
         check('A-76 ' + _name, review_ok(parse_attempt(fm)), _want)
+    # A-497: unquoted YAML yes/no in a hand-written stamp parses as bool
+    for _v, _want in [('yes', True), ('no', False), ('true', True), ('false', False)]:
+        fm = front_matter("---\ninstance_id: X-ravi-R1\ntype_id: T\nreview: {by: Noema, verdict: %s, at: '2026-12-16T23:00:00+00:00'}\n---\n" % _v)
+        check('A-497 unquoted verdict ' + _v, review_ok(parse_attempt(fm)), _want)
     # MAIN-1950r: side chat's own review is shown, never counts as the cross-review
     fm = front_matter("---\ninstance_id: X-ravi-R1\ntype_id: T\nlifecycle: SUBMITTED\nside_review: {by: Context-agent, verdict: 'yes', at: '2026-12-16T23:00:00+00:00'}\n---\n")
     _pa = parse_attempt(fm)

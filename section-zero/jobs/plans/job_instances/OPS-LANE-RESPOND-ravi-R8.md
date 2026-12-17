@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R8
 type_version: 15
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R8 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered Forward R4 wakeup report (Noema primary lane, 12.6-minute run, deadline-fallback review history), never responded
   to (report plans/hq/lane_wakeup/Forward/TEST-OPS-LANE-WAKEUP-noema-R4.md, produced by OPS-LANE-WAKEUP-noema-R4); response judged against git. Same report both sides. Minted per Hadi 2026-12-17 12:48/13:06
@@ -156,6 +156,8 @@ history:
 - 2026-12-17T22:33:14+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 - '2026-12-17T23:01:32+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T22:30:39+00:00, age 31m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T23:10:02+00:00 review-claim by ravi-sprint1804-sidereview expires 2026-12-17T23:40:02+00:00
+- 2026-12-17T23:10:03+00:00 IN_REVIEW->DONE
 killed_count: 1
 attempt_history:
 - id: OPS-LANE-RESPOND-ravi-R8
@@ -184,6 +186,15 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T22:30:39+00:00, age 31m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T23:01:32+00:00'
+reviewed_at: '2026-12-17T23:10:03+00:00'
+reviewed_by_fallback: sprint1804 after ?m deadline
+review_wait_minutes: 39.4
+review:
+  by: ravi-sprint1804-sidereview
+  verdict: 'yes'
+  evidence: 'D63 fallback (submitted 22:30Z, reassigned 23:01Z, maker Context-1727, input producer Forward): pinned response check exit 0 (ops lane-pair, lesson, resp_bind, side_review); a1-a4 all done/routed,
+    blocked decision honest - picked noema-R4 DONE by Execute-agent not cross-review verified in instance, side-review yes'
+  at: '2026-12-17T23:10:03+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
