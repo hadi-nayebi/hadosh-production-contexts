@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U3-noema-CAL8
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-03 at v16 (D31 calibration on known answers, Hadi 2026-12-16 12:53; MINTCRIT pass2 remint (CAL5 carried old resolved checks: rule V22, min 36; CAL6 objective
   wrongly said >=1080px render; flagged by lane critiques): the CAL4 noema copy sat HELD at v13 on ''V22 sourced-range research'', which has bound as the V22/V43 split, and the ravi copy ran at superseded
@@ -246,6 +246,7 @@ history:
 - 2026-12-17T10:14:17+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U3-noema-CAL8/checklist.json
 - '2026-12-17T13:15:34+00:00 SUBMITTED->SUBMITTED review reassigned ravi-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T10:14:17+00:00, age 181m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T13:48:44+00:00 SUBMITTED->IN_REVIEW side-review yes by Forward-agent
 kill_at: '2026-12-17T10:29:43+00:00'
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
@@ -255,6 +256,15 @@ reassigned_from: ravi-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T10:14:17+00:00, age 181m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T13:15:34+00:00'
+side_review:
+  by: Forward-agent
+  verdict: 'yes'
+  evidence: checks 6/6 exit 0 sample 0/5 wrong
+  at: '2026-12-17T13:48:44+00:00'
+side_reviews:
+- by: Forward-agent
+  verdict: 'yes'
+  at: '2026-12-17T13:48:44+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
