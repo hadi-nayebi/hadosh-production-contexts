@@ -209,8 +209,15 @@ critique:
   side: ravi
   fixes:
   - 'draft1 refused at mint: JSON target without may_create_paths -> may_create_paths = draft.json + 6 brief files, both copies'
+- pass: 2
+  by: noema-pipeline-next1540
+  at: '2026-12-17T20:43:27.970426+00:00'
+  verdict: clean
+  note: 'pass2 noema approve other side answering r-1967: pair identical input_sha b4103e8a, dep PDF-SEG-CONTEXT-U11S4-ravi-PROD DONE verified targeted, targets side-disjoint, no MISSING, skill pair absent both honest; readiness flip PENDING->CLAIMABLE inputs ready'
+  side: noema
 history:
 - 2026-12-17T20:39:06+00:00 PLANNED->PENDING minted
+- 2026-12-17T20:43:27.970426+00:00 PENDING->CLAIMABLE inputs ready (pass2 moved into front matter r-1970; was appended to body, picker-invisible)
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
@@ -243,10 +250,3 @@ Trailers: `Job-Type: PDF-SEG-DRAFT@v18` · `Lifecycle: SUBMITTED` · `Film-Delta
 - Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
 - Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
-- pass: 2
-  by: noema-pipeline-next1540
-  at: '2026-12-17T20:43:27.970426+00:00'
-  verdict: clean
-  note: 'pass2 noema approve other side answering r-1967: pair identical input_sha b4103e8a, dep PDF-SEG-CONTEXT-U11S4-ravi-PROD DONE verified targeted, targets side-disjoint, no MISSING, skill pair absent both honest; readiness flip PENDING->CLAIMABLE inputs ready'
-  side: noema
-- 2026-12-17T20:43:27.970426+00:00 PENDING->CLAIMABLE inputs ready

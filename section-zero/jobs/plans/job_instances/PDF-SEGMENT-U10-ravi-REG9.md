@@ -160,8 +160,15 @@ critique:
   side: ravi
   fixes:
   - 'draft1 C54 video_json half pin (engine refuses sha256 on *_sha, critique wants sha256 for SEGMENT): removed flat video_json, standards pinned by source git sha; skill pin whole pair (git blob); unit_json resolved'
+- pass: 2
+  by: noema-pipeline-next1540
+  at: '2026-12-17T20:43:27.970426+00:00'
+  verdict: clean
+  note: 'pass2 noema approve other side answering r-1967: pair identical input_sha 7ea2eaf3, no deps, skill pin pair equal both 97899b63, targets side-disjoint, no MISSING; readiness flip PENDING->CLAIMABLE inputs ready'
+  side: noema
 history:
 - 2026-12-17T20:31:04+00:00 PLANNED->PENDING minted
+- 2026-12-17T20:43:27.970426+00:00 PENDING->CLAIMABLE inputs ready (pass2 moved into front matter r-1970; was appended to body, picker-invisible)
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments
@@ -202,10 +209,3 @@ Trailers: `Job-Type: PDF-SEGMENT@v16` · `Lifecycle: SUBMITTED` · `Film-Delta: 
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
 - Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
-- pass: 2
-  by: noema-pipeline-next1540
-  at: '2026-12-17T20:43:27.970426+00:00'
-  verdict: clean
-  note: 'pass2 noema approve other side answering r-1967: pair identical input_sha 7ea2eaf3, no deps, skill pin pair equal both 97899b63, targets side-disjoint, no MISSING; readiness flip PENDING->CLAIMABLE inputs ready'
-  side: noema
-- 2026-12-17T20:43:27.970426+00:00 PENDING->CLAIMABLE inputs ready

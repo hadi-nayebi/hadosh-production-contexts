@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U12-noema-R16
 type_version: 16
-lifecycle: CLAIMED
+lifecycle: KILLED
 held_on: ''
 objective: 'LEGIBILITY test round 16 unit-12 at v16, noema side: judge the unit-12 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-noema-R1/unit-12.pdf (sha256 7943703bc2fed15509fa192d74b8b3daf63cdf508f2ee5b16c1561472765db1b,
   real owed production input, this pdf_sha never legibility-judged); per-panel verdicts at the v16 V43 pin (min_caption_px 9 raw normalised to 1080, STANDARDS.draft.json V43) plus banned default-sans set;
@@ -276,3 +276,4 @@ Instance front matter; producer outputs for depends_on; locked transcript + inje
 Subject instance_id change. Trailers Job-Type:PDF-LEGIBILITY@v16 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min (kill_at_minutes, 2x size_bucket 10; v15: §6 literal was stale bucket-5 value, front matter/step 2 already kill 20 since v13): never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
+- 2026-12-17T20:50:37.984628+00:00 CLAIMED->KILLED kill/release answering r-1970: banned-font input PDF-ASSEMBLE-U12-noema-R1, claimed Forward-1339 19:03Z past kill_at 19:23Z, no seal; do not reactivate unchanged, REG5 R18 pair is the clean round

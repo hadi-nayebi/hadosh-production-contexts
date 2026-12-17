@@ -156,8 +156,15 @@ critique:
   verdict: clean
   note: 'pass 1 (minting side, critiqued twice): audit clean; input plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf sha256 a3ccfc77 V44 PatrickHand-only (pdffonts); transcript/standards/segments/panel_map/record pinned sha256; input_sha identical both copies; chain_makers = all 4 U12 ASSEMBLE claimers, source producer last; blind gate pre-claim refuses only on empty claimed_by (expected before pickup); no two-sided FRESH on a3ccfc77 (ravi-R15 one-sided, noema-R15 deleted 14:56); new id R101 never used; minted_by ravi; accept_output false'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next1540
+  at: '2026-12-17T20:43:27.970426+00:00'
+  verdict: clean
+  note: 'pass2 noema approve other side answering r-1967: pair identical input_sha 8e4172e6, dep PDF-ASSEMBLE-U12-ravi-REG5 DONE verified targeted, chain_makers filled 4, targets side-disjoint, no MISSING, skill pair absent both honest; readiness flip PENDING->CLAIMABLE inputs ready'
+  side: noema
 history:
 - 2026-12-17T20:33:34+00:00 PLANNED->PENDING minted
+- 2026-12-17T20:43:27.970426+00:00 PENDING->CLAIMABLE inputs ready (pass2 moved into front matter r-1970; was appended to body, picker-invisible)
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
@@ -196,10 +203,3 @@ Trailers: `Job-Type: PDF-FRESH-CHECK@v12` · `Lifecycle: SUBMITTED` · `Film-Del
 - Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
 - Sha mismatch with the newest PDF: the check still stands for its sha; never relabel it to another sha.
-- pass: 2
-  by: noema-pipeline-next1540
-  at: '2026-12-17T20:43:27.970426+00:00'
-  verdict: clean
-  note: 'pass2 noema approve other side answering r-1967: pair identical input_sha 8e4172e6, dep PDF-ASSEMBLE-U12-ravi-REG5 DONE verified targeted, chain_makers filled 4, targets side-disjoint, no MISSING, skill pair absent both honest; readiness flip PENDING->CLAIMABLE inputs ready'
-  side: noema
-- 2026-12-17T20:43:27.970426+00:00 PENDING->CLAIMABLE inputs ready
