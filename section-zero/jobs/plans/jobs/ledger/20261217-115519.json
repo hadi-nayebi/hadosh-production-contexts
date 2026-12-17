@@ -1,0 +1,89 @@
+[
+ {
+  "job_id": "TLDR-1150",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-1150-resp.md",
+   "hq/lane_wakeup/Context/20261217-1150-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1150",
+  "enqueued_at": 1797526357.3752143
+ },
+ {
+  "job_id": "TLDR-1152a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1844.lock",
+   "hq/inbox_ravi/r-1844.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1152 answer n-2558",
+  "enqueued_at": 1797526381.7908902
+ },
+ {
+  "job_id": "TLDR-1153",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-1153.md",
+   "hq/lane_wakeup/Context/20261217-1153.session.log",
+   "hq/lane_wakeup/TestB/20261217-1152-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1152-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 111,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: TestB response 1152 accept"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wakeup 1153 picked none exit4",
+  "enqueued_at": 1797526447.8851745
+ },
+ {
+  "job_id": "TLDR-P1153",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1153.md",
+   "hq/lane_wakeup/Production/20261217-1153.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 86,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1153 picked none",
+  "enqueued_at": 1797526463.4795678
+ },
+ {
+  "job_id": "SWEEP-1155",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261217-1152__context__1152.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

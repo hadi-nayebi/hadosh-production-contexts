@@ -1,0 +1,18 @@
+session_id: prod-20261217-1153-f0476813
+11:53:30 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs; echo FETCH_HEAD=$(git rev-parse FETCH_HEAD)
+11:53:31 step 1 EXIT 0 FETCH_HEAD=0f584e8802285ac3a7acb649df3670f651255e2a
+11:53:31 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1153 --side ravi --run-kind production --claim
+11:54:03 step 2 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-FRESH-CHECK-U6-noema-R12']
+11:54:07 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+11:54:07 step 3 EXIT 0 seen
+11:54:07 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+11:54:08 step 4 EXIT 0 🔴 REPEATED A-49 MINT · remint ASSET-ADOPT R6 with evidence citing full asset_path verbatim, or amend type/check to accept basename+SHA · evidence: Production 1913 ASSET-ADOPT-U7T-ravi-R6 BLOCKED: REF.
+11:54:08 step 5 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+11:54:08 step 5 EXIT 0 truth
+11:54:08 step 6 RUN grep -m1 -i generated plans/plan/PIPELINE.md; grep -E 'CLAIMABLE-AHEAD|claimable|PRODUCTION|stars' plans/plan/PIPELINE.md | head -20
+11:54:08 step 6 EXIT 0 # PIPELINE — testing / graduated / next (generated 2026-12-17T15:48:42Z by core/jobs/pipeline.py; do not hand-edit)
+11:54:18 DECIDE picked none exit 4, caught up, no new ask (all findings repeat open asks)
+11:54:18 step 7 RUN write plans/hq/lane_wakeup/Production/20261217-1153.md
+11:54:18 step 7 EXIT 0 wrote TLDR with 52 open asks
+11:54:23 step 8 RUN python3 plans/context/jobcommit.py TLDR-P1153 "Production wakeup 1153 picked none" --files plans/hq/lane_wakeup/Production/20261217-1153.md plans/hq/lane_wakeup/Production/20261217-1153.session.log plans/hq/asks.jsonl --author ravi
+11:54:23 step 8 EXIT 0 2026-12-17 11:54:23 QUEUED TLDR-P1153 catalog/done (rowless): Production wakeup 1153 picked none (3 files, depth 2)
