@@ -128,10 +128,18 @@ ACTIVE_END = ("SUBMITTED", "BLOCKED", "HELD", "ESCALATED", "REJECTED",
 
 def parse_instance(txt):
     side = FIELD(txt, "side").split()[0] if FIELD(txt, "side") else "?"
-    ev, intervals, open_since = [], [], None
+    ev, intervals, open_since, bad_hist = [], [], None, 0
     for ts, _a, b in HIST.findall(txt):
-        try: t = dt.datetime.fromisoformat(ts)
-        except ValueError: continue
+        try:
+            t = dt.datetime.fromisoformat(ts)
+            if t.tzinfo is None:
+                # naive history stamp crashed render comparing against the
+                # aware window (TypeError, no RED): one malformed instance
+                # killed the whole table -- count it malformed, never guess
+                # a timezone for a stamp that did not carry one
+                raise ValueError("naive history ts")
+        except ValueError:
+            bad_hist += 1; continue
         ev.append((t, b))
         if b == "CLAIMED" and open_since is None:
             open_since = t
@@ -143,7 +151,7 @@ def parse_instance(txt):
                 worker=worker_side(FIELD(txt, "claimed_by")),
                 bucket=bucket(FIELD(txt, "run_kind")),
                 lifecycle=FIELD(txt, "lifecycle"), events=ev,
-                intervals=intervals)
+                intervals=intervals, bad_hist=bad_hist)
 
 def collect(plans, start, end):
     counts, depth, types, wcounts, cross = Counter(), Counter(), Counter(), Counter(), Counter()
@@ -151,6 +159,7 @@ def collect(plans, start, end):
                claimers_window=set(), claimers_window_unnamed=0, sweep=[])
     for f in glob.glob(os.path.join(plans, "job_instances", "*.md")):
         r = parse_instance(open(f, errors="replace").read())
+        if r["bad_hist"]: par["bad_hist"] = par.get("bad_hist", 0) + r["bad_hist"]
         if r["lifecycle"] in ("CLAIMABLE", "CLAIMED"):
             depth[(r["bucket"], r["side"], r["lifecycle"])] += 1
         if r["lifecycle"] == "CLAIMED":
@@ -280,6 +289,8 @@ def render(plans, minutes, now, cov="auto"):
           + (f" ({par['stale_open']} stale open interval(s) excluded: non-active lifecycle, no end stamp)"
              if par.get("stale_open") else "")
           + " (active = claim stamp to submit/block/done stamp; claimed_by is last claimer, so claimer counts are a floor)",
+          ] + ([f"RED malformed history stamps (unparseable or naive, not counted): {par['bad_hist']}"]
+               if par.get("bad_hist") else []) + [
           "", "DONE by type in window: " + (", ".join(f"{t} ({b}) {n}" for n, b, t in done_types) or "none"),
           "", "By worker side (claimed_by, n-2265: instance side != worker side;",
           "claimed_by is the last claimer, Reviews/Learning claimers are ambiguous):",
@@ -358,6 +369,15 @@ def selftest():
         assert "(1 stale open interval(s) excluded" in s, s   # f must not inflate peak to 3
         assert worker_side("Execute-1655") == "noema" and worker_side("Reviews-1") == "ambiguous"
         assert worker_side("") == "unknown" and worker_side("noema-queueR99") == "noema"
+        # objquest114 plant: naive/unparseable history stamps must not crash
+        # render (naive vs aware TypeError) nor count; named RED instead
+        inst("g.md", "test", "noema", "DONE",
+             "- 2026-12-16T22:25:00 CLAIMABLE->CLAIMED naive\n"
+             "- not-a-time SUBMITTED->DONE garbage\n")
+        s_bad = render(d, 60, now)
+        assert "RED malformed history stamps (unparseable or naive, not counted): 2" in s_bad, s_bad
+        assert "| graduation | noema | 1 | 0 | 0 | 0 | 1 | 1 |" in s_bad, s_bad  # neither stamp counted
+        os.unlink(os.path.join(d, "job_instances", "g.md"))
         open(os.path.join(d, "hq", "gap_stamps.jsonl"), "w").write(
             '{"ts":"2026-12-16T22:15:00+00:00","stream":"objquest1","unit":"splice","sha":"abc1234567","minutes":12}\n'
             '{"ts":"2026-12-16T20:00:00+00:00","stream":"old","unit":"x","sha":"def","minutes":99}\n')
@@ -430,7 +450,7 @@ def selftest():
         assert check_fresh(d, 20, now)[0] == 2          # unparseable
         genfile("2026-12-16T23:40:00Z")
         assert check_fresh(d, 20, now)[0] == 3          # future generation
-        print("hourly_rates selftest 30/30 PASS")
+        print("hourly_rates selftest 31/31 PASS")
     finally:
         shutil.rmtree(d)
 
