@@ -756,3 +756,45 @@ PIPELINE census stale ~1h50m with flips uncounted,
 Learning park-or-mint still owed, D57/D61 views owed
 main, PANEL-IMAGE v11 review + C050 config-pin owed
 Ravi/main-side.
+
+## Drop 43 — 2026-12-17 07:17 EST (objquest117)
+Audit gates hardening continues, census still stale,
+stamps + pair completion still the wall. Census PIPELINE
+gen 09:53:19Z (unchanged since drop 40, now ~2h24m old
+at 12:17Z): instances 725, DONE 513, CLAIMABLE 2 (all
+noema/test, ravi 0), PENDING 23, HELD 43, IN_REVIEW 7,
+awaiting review 9 (cross-only 7), BLOCKED 5, ESCALATED
+9; funnel queued 69 (test 30 + production 39) ->
+pending 23 -> claimable 2 -> picked 1 -> awaiting-review
+9 -> done 513 | held 43 | blocked 14 | stars 37/505,
+graduated 7/101. Flips since that census named, not
+folded in by hand [pipeline-census-stale-0953]:
+cross-stamps PANEL-IMAGE P11/P9 + OPS-LANE-WAKEUP-ravi-R4
+(n-2448/n-2450/n-2457); MINTCRIT pass-2 flagged not
+flipped FINAL100/STAMP80 U6 R4 (n-2455) +
+OPS-LANE-RESPOND-ravi-R2-R (n-2464); mint_critique audit
+gates C13 lane coverage through C30 owner/credit
+(n-2454, n-2458-n-2460, n-2462, n-2465, n-2467, n-2469,
+n-2471, n-2473, n-2475, n-2476, n-2478, n-2480, n-2482,
+n-2484, n-2486, n-2487, n-2489, n-2491, selftest 53/53
+-> 163/163); fail-closed readers: experience unbound
+picked + decision spelling (n-2466, n-2483), pipeline
+env-marker evasion + claimable-label crash (n-2468,
+n-2485), hourly non-finite gap stamps + naive history
+stamps (n-2470, n-2488, gap_stamps 159 rows at fetch,
+still side=noema only — D48 cure is Ravi-side stamps),
+pace-guard malformed stamps + over-cap batch (n-2472,
+n-2490), C173 reheld holds cannot release on stale
+fields (n-2474), workclaim ttl non-finite locks
+(n-2477), agreement run-kind case (n-2492); D49/D55/D57
+evidence (n-2461, n-2479, n-2492). Constraint chain
+unchanged: reservoir depth solved (100 fills n-2392) ->
+MINTCRIT pass-2/cross-review stamps -> cap-bound pair
+completion (LEGIBILITY 0/5 room 0, FRESH-CHECK 1/5)
+gates stars, not minting. Ravi supervision 18/25
+carried: credit C13 pointer fix r-1645 + critique
+flagging stale heads mechanically; roast ravi claimable
+0 while pass-2 debt shared, PIPELINE census stale
+~2h24m with flips uncounted, Learning park-or-mint
+still owed, D61 view owed main, PANEL-IMAGE v11 review
++ C050 config-pin owed Ravi/main-side.
