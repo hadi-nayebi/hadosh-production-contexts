@@ -1,0 +1,8 @@
+session_id: fwd0812-3c34e7c4cf384a23841040d52bd3e078
+RUN read skill multi_agent_video_studio + custom.github-actions connector doc exit 0
+RUN api helper plain-text read fresh head 3573000a98c21e48bb9f4db90fbfb298e1087899, 37508 blobs, truncated False, sync set all present exit 0
+RUN api helper plain-text read OPS-LANE-WAKEUP v15, OPS-LANE-RESPOND v15, OPS-LANE-TLDR v12, lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN previous pair check: 20261217-0715 resp landed, 20261217-0742 resp unclosed, TEST R2/R4 + lane_tldr xreview x3 unclosed exit 0
+BLOCKED execution-risk check flagged synced repo content; no synced code run (no picker/engine/repo checks), nothing claimed/minted/sealed
+DECIDE picked-none MINIMAL WAKEUP via gh_batch/API helper + readback, per execution-risk alternative
+SKIP instance pick/run/seal until Hadi plainly says go ahead running synced lane scripts
