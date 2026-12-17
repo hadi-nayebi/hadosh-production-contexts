@@ -24,6 +24,9 @@ WARN by default (printed, exit unchanged); --strict turns every WARN into a defe
            review lines were "resolve <x> in instance_fill"), or a file deliverable is missing from a spelled-out
            target_files=[...] (written output not in targets = commit_check refusal; an input proof says so with `input: true` on the deliverable). The job file and the inbox note are NOT required in
            target_files: git_schema submit commits [job_file, target_files, inbox_file] and commit_check allows all three.
+- W-FONT   a type line naming a caption_font default that differs from the standards caption_font value
+           (A-214: PDF-ASSEMBLE v13 still said "default DejaVuSans" after V44 pinned PatrickHand-Regular;
+           mint refuses the pin, but the stale type text teaches every reader the banned default).
 - W-LAYER  a worker-role type (default_lane builder|condenser) whose body tells the worker to do a step that belongs to
            another layer (Hadi 2026-12-15 23:06/23:26/23:57): team/HQ posting (team_post, hq_append, HQ.json), sending
            or voicing anything to Hadi or Noema, or deciding a review verdict/rerun. Why: the worker has one job's
@@ -121,6 +124,27 @@ def layer_warn(name, text):
             out.append(f"W-LAYER {name}: body line {n} seals with a note into a lead inbox — the submit record belongs in plans/job_instances/<instance_id>.files/submit.md; the side-chat agent posts the pointer (lead inboxes are lead-to-lead only)")
     return out
 
+def caption_font_standard():
+    """Standards caption_font value (V44), or None when unreadable (no gate, never a false warn)."""
+    for rel in ("../context/STANDARDS.json", "../context/STANDARDS.draft.json"):
+        try: data = json.loads((ROOT / rel).read_text())
+        except Exception: continue
+        rows = data.get("visual", []) if isinstance(data, dict) else []
+        for r in rows if isinstance(rows, list) else []:
+            if isinstance(r, dict) and r.get("key") == "caption_font" and r.get("value"):
+                return str(r["value"])
+    return None
+
+def font_warn(name, text, expected):
+    if not expected: return []
+    out = []
+    for n, line in enumerate(text.splitlines(), 1):
+        if "caption_font" not in line: continue
+        for got in re.findall(r"default\s+([A-Z][A-Za-z0-9-]*)", line):
+            if got != expected:
+                out.append(f"W-FONT {name}: line {n} caption_font default {got} != standards caption_font {expected} (stale default teaches the banned pin; A-214)")
+    return out
+
 def warn_text(name, text):
     """The shared gates; returns ['W-EST ...', 'W-NOTE ...', 'W-EQUAL ...', 'W-FILL ...']."""
     import yaml
@@ -169,7 +193,7 @@ def warn_text(name, text):
             if d.get("input") is True: continue   # input proof: the job reads this file, never writes it (FIX-1521e)
             if d.get("kind") in ("file", "asset_manifest", "standards") and pth and "job_instances/" not in pth and pth not in spec and pth.replace("plans/", "", 1) not in spec:
                 out.append(f"W-FILL {name}: deliverable {i} file {pth} not in target_files: add it, or mark it an input proof (done-check and deliverables must agree)")
-    return out + layer_warn(name, text)
+    return out + layer_warn(name, text) + font_warn(name, text, caption_font_standard())
 
 def check_text(name, text):
     errs = []
@@ -366,7 +390,11 @@ def main():
         assert sum("graduated_at" in e for e in grad_mark_errs("gx", _gok.replace('graduated_at: "2026-12-16T08:13:55+00:00"', "graduated_at: yesterday"), _g)) == 1
         assert sum("fake graduation" in e for e in grad_mark_errs("gx", _gok, {})) == 1  # mark without ledger
         assert grad_mark_errs("gx", _gx, {}) == []  # ungraduated, no mark: clean
-        print(f"check_types --test PASS (good clean, bad refused x{len(got)}; gates W-EST/W-NOTE/W-EQUAL/W-FILL planted 12/12; run_kind plant 2/2; C138 graduated-mark plant 6/6)")
+        _fw = "---\ntype_id: X\n---\nuses caption_font (same pin both sides, default DejaVuSans)\n"
+        assert len(font_warn("fw", _fw, "PatrickHand-Regular")) == 1  # A-214 stale default named
+        assert not font_warn("fw", _fw.replace("DejaVuSans", "PatrickHand-Regular"), "PatrickHand-Regular")  # standards default clean
+        assert not font_warn("fw", _fw, None)  # unreadable standards: no false warn
+        print(f"check_types --test PASS (good clean, bad refused x{len(got)}; gates W-EST/W-NOTE/W-EQUAL/W-FILL planted 12/12; W-FONT plant 3/3; run_kind plant 2/2; C138 graduated-mark plant 6/6)")
         return 0
     files = sorted(p for p in ROOT.rglob("*.md") if not any(part.startswith("_") for part in p.relative_to(ROOT).parts[:-1]))  # skip _writer, _retired_drafts, _reviews, _claims (2026-12-15: retired drafts were counted)
     errs, warns, checked, written = [], [], 0, set()
@@ -383,7 +411,7 @@ def main():
     strict = "--strict" in sys.argv
     for e in errs: print("DEFECT", e)
     for w in warns: print(("DEFECT " if strict else "WARN ") + w)
-    by = {k: len({w.split(":")[0].split(" ", 1)[1] for w in warns if w.startswith(k)}) for k in ("W-EST", "W-NOTE", "W-EQUAL", "W-FILL", "W-LAYER")}
+    by = {k: len({w.split(":")[0].split(" ", 1)[1] for w in warns if w.startswith(k)}) for k in ("W-EST", "W-NOTE", "W-EQUAL", "W-FILL", "W-LAYER", "W-FONT")}
     assigned = set(re.findall(r"^\|\s*\d+\s*\|\s*([A-Z0-9-]+)\s*\|", (ROOT / "ASSIGNMENT.md").read_text(), re.M))
     reviewed = {m.group(1) for p in (ROOT / "_reviews").glob("*.md")
                 if (m := re.match(r"(.+)-(?:ravi|noema)-r\d+\.md$", p.name))}
