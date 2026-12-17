@@ -2433,3 +2433,9 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T15:44:58Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T15:44:59Z"}
 {"ev": "add", "id": "A-350", "job": "sz-tldr-5min", "kind": "NOEMA", "resp": "communication", "what": "Record mint-critique pass 2 on LEGIBILITY U9 pair (audit clean) and U14 pair field flags C32/C38/C43/C49; all minted_by ravi so pass2 must be non-minting side", "evidence": "sprint 1042: mint_critique audit U9 pair p1 clean, U14 flagged; record pass2 by ravi refused minting side; Context 1039/1041 picked none ravi claimable 0", "concept": "C317", "ts": "2026-12-17T15:45:16Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T15:47:13Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T15:47:13Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T15:47:57Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T15:47:58Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T15:48:05Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T15:48:06Z"}
