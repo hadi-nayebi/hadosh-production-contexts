@@ -129,7 +129,13 @@ skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 minted_by: ravi
 same_input_reason: 'MINTCRIT pass2 remint on the same input: the earlier copy carried a wrong value inside its deliverable checks (clone_mint flaw, fixed); same input both sides'
 input_sha: 452f7b70a86280662f9e195cad89a2b274ec31ab
-critique: []
+critique:
+- pass: 1
+  by: noema-queueR384
+  at: '2026-12-17T08:22:52+00:00'
+  verdict: clean
+  note: 'pass1 noema (critique empty): sources exist pins match pair same input v12, dep PDF-SEGMENT-U12-ravi-PROD, objective distinct S1->S2 hand-off. Pass2 owed non-minting critic.'
+  side: noema
 history:
 - 2026-12-17T07:47:42+00:00 PLANNED->PENDING minted
 ---

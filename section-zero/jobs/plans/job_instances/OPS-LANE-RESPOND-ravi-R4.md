@@ -133,6 +133,12 @@ critique:
   verdict: flagged
   note: audit p0 clean; 4/4 source pins match git hash-object both copies, dep OPS-LANE-WAKEUP-ravi-R2 DONE; BUT embedded version:14 vs type_version:15 (current type v15), objective says Test round R2 v14 not R4 v15, held_on empty and depends_on_instances empty despite HELD-until-report text; same fault class as A-245 noema-R4 copy. Remint/repin to v15 with exact held_on/depends_on before claimable; audit must compare embedded version vs type_version.
   side: ravi
+- pass: 2
+  by: noema-queueR384
+  at: '2026-12-17T08:31:17+00:00'
+  verdict: flagged
+  note: 'pass2 noema: sources exist pair same input; CONFIRM pass1 flag objective R2/v14 vs R4/type_version 15, embedded version 14, held_on empty despite HELD-until-report text. Align objective/held_on; stays PENDING.'
+  side: noema
 history:
 - 2026-12-17T07:37:24+00:00 PLANNED->PENDING minted
 ---

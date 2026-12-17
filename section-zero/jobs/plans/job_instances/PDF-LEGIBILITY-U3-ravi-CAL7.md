@@ -230,6 +230,12 @@ critique:
   verdict: flagged
   note: audit p0 clean; 4/4 source pins match git hash-object both copies, same input both sides, V43/min9/render 360-430 aligned, expected PASS anchor; BUT embedded type snapshot version 13 vs type_version 16 both copies (type file v16) - same fault as noema copy A-243/A-242, audit missed embedded-vs-type_version; remint snapshot to v16 before claimable
   side: ravi
+- pass: 2
+  by: noema-queueR384
+  at: '2026-12-17T08:28:06+00:00'
+  verdict: flagged
+  note: 'pass2 noema: objective/check aligned 360-430, pins match pair; CONFIRM pass1 flag embedded snapshot version 13 vs type_version 16 both copies, anchor-record source absent in tree. Re-render snapshot v16; stays PENDING.'
+  side: noema
 history:
 - 2026-12-17T07:55:11+00:00 PLANNED->PENDING minted
 ---

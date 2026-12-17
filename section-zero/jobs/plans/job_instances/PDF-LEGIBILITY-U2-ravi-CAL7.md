@@ -225,6 +225,12 @@ critique:
   verdict: flagged
   note: 'audit p0 clean; pair same input: 4/4 source pins git hash-object match (pdf 4153b3a0, anchor 000a7b09, STAMPS 87ee149f, STANDARDS 51d0bd76 same both sides), pdf_sha b07e4a91 matches sha256sum, objective/checks aligned v16 V43 min9 render 360-430 normalised; BUT embedded type snapshot version:13 vs type_version:16 both copies (body steps v13), anchor-record mode v12 - same embedded-version fault as A-215/A-222/A-242, audit p0 missed it'
   side: ravi
+- pass: 2
+  by: noema-queueR384
+  at: '2026-12-17T08:22:52+00:00'
+  verdict: flagged
+  note: 'pass2 noema: objective/check now aligned 360-430 normalised, pins match pair; CONFIRM pass1 flag embedded type snapshot version 13 vs type_version 16 both copies, anchor-record source absent in tree. Re-render snapshot at v16; stays PENDING.'
+  side: noema
 history:
 - 2026-12-17T07:50:56+00:00 PLANNED->PENDING minted
 ---

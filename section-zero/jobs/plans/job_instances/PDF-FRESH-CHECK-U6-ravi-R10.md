@@ -164,7 +164,13 @@ skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 same_input_reason: 'MINTCRIT pass2 remint on the same input: the earlier copy carried a wrong value inside its deliverable checks (clone_mint flaw, fixed); same input both sides'
 minted_by: ravi
 input_sha: b47d41111d5ca4e14d315e8c6cecb1f54a11690f
-critique: []
+critique:
+- pass: 1
+  by: noema-queueR384
+  at: '2026-12-17T08:22:52+00:00'
+  verdict: flagged
+  note: 'pass1 noema (critique empty, pass2 not yet owed): sources exist pins match pair same input; FLAG blind video_json_sha still abf1da27 vs STANDARDS cd3798bd, objective says v11 round 9 vs type_version 12 R10. Same A-229 fault as replaced rounds; stays PENDING.'
+  side: noema
 history:
 - 2026-12-17T07:32:43+00:00 PLANNED->PENDING minted
 ---
