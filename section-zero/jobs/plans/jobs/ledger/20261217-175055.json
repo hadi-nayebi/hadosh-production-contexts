@@ -1,0 +1,86 @@
+[
+ {
+  "job_id": "LIAISON-1743",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261217-1748__liaison__1748.md",
+   "hq/team_ravi/liaison-20261217-1749__liaison__1749.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison n-2646 brief + end-of-run",
+  "enqueued_at": 1797547763.972207
+ },
+ {
+  "job_id": "ENG-critique-17493306",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-PANEL-IMAGE-U4S1P1-noema-CAL",
+  "enqueued_at": 1797547774.0994408
+ },
+ {
+  "job_id": "MINTPDF2-1749",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U7S1-noema-REG9.md",
+   "job_instances/PDF-SEG-IMAGE-U7S1-ravi-REG9.md"
+  ],
+  "deletes": [],
+  "lines_added": 440,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint-pdf2 A-485: remint PDF-SEG-IMAGE-U7S1 REG9 pair (orphan-seal REG4 clean remint), both sides, pass1 critique ravi, pass2 owed noema",
+  "enqueued_at": 1797547794.5747101
+ },
+ {
+  "job_id": "SYNC-MERGE-1750",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FINAL100-U6-noema-R10.md",
+   "job_instances/PDF-FINAL100-U6-ravi-R10.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1750",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1743-resp.md",
+   "hq/team_ravi/production-20261217-1747__production__1747.md",
+   "hq/team_ravi/testb-20261217-1747__testb__1747.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

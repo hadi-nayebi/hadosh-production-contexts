@@ -107,7 +107,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FINAL100-U6-ravi-R10
 type_version: 11
-lifecycle: HELD
+lifecycle: ESCALATED
 held_on: HELD until PDF-STAMP80-U6-ravi-R10 DONE with a Hadi STAMP row >=80 on sha256 defb3b2bfe5c6a392078f8ec495fcf7cbad6931f3de9aca90b68c5ecd6700d6a and every PDF-APPLY child of PDF-STAMP80-U6-ravi-R10
   DONE; the pinned sha is re-pinned at release to the PDF Hadi stamped (APPLY may rebuild it)
 objective: 'PDF-FINAL100 round R10 v11, ravi side, unit-06: final-100 packet + shared-pack copy for unit-06 after PDF-STAMP80-U6-ravi-R10 (Hadi stamp-80) and its APPLY children, pinned to the RAISE10-raised
@@ -195,17 +195,15 @@ critique:
   by: ravi-main
   at: '2026-12-17T18:46:02+00:00'
   verdict: flagged
-  note: 'pass1 ravi-main: pins RAISE10-raised unit-06 PDF sha256 defb3b2bfe5c both copies (same input_sha); depends_on exact (STAMP80: PDF-RAISE10-U6-ravi-R5 + own-side PDF-LEGIBILITY-U6-*-R21 + PDF-FRESH-CHECK-U6-*-R20; FINAL100: own-side PDF-STAMP80-U6-*-R10); held_on names those ids; no MISSING; C54 fixed in place (pdf key added beside sha, input_sha unchanged). Remaining C13: both copies share canonical unit-06 STAMPS.md/pdf_score/shared-pack targets — the open A-294 side-name vs canonical-owner call both leads owe, same on every STAMP80/FINAL100 pair; not fake-clean.'
+  note: 'pass1 ravi-main: pins RAISE10-raised unit-06 PDF sha256 defb3b2bfe5c both copies (same input_sha); depends_on exact (STAMP80: PDF-RAISE10-U6-ravi-R5 + own-side PDF-LEGIBILITY-U6-*-R21 + PDF-FRESH-CHECK-U6-*-R20;
+    FINAL100: own-side PDF-STAMP80-U6-*-R10); held_on names those ids; no MISSING; C54 fixed in place (pdf key added beside sha, input_sha unchanged). Remaining C13: both copies share canonical unit-06
+    STAMPS.md/pdf_score/shared-pack targets — the open A-294 side-name vs canonical-owner call both leads owe, same on every STAMP80/FINAL100 pair; not fake-clean.'
   side: ravi
-- pass: 2
-  by: noema-antistall1733
-  at: '2026-12-17T22:49:50+00:00'
-  verdict: flagged
-  note: 'other-side critique noema flagged honest: pair identical input_sha 000d15cb, RAISE10 sha256 defb3b2b pin; deps targeted STAMP80-U6 R10 pair HELD not DONE, LEGIBILITY-U6-noema-R21 CLAIMABLE / ravi copy DONE, FRESH-CHECK-U6 R20 absent at head targeted, owner mint/repoint real fresh pair or delete+remint; shared canonical targets STAMPS.md + shared approved unit-06.pdf/MANIFEST both copies, canonical-owner call owed; score >=99 + Hadi final stamp not landed; stays HELD no readiness flip'
-  side: noema
 held_count: 1
 history:
 - 2026-12-17T18:44:39+00:00 PLANNED->HELD minted
+- '2026-12-17T22:16:43+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U6-ravi-R10'
+chain_strikes: 2
 ---
 
 # PDF-FINAL100 — Take a Hadi-stamped unit PDF to a real 99 and record his final 100

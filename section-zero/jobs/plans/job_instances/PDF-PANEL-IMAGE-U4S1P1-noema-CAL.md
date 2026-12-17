@@ -204,6 +204,13 @@ history:
 - 2026-12-17T04:36:12+00:00 PENDING->HELD waiting PDF-SEG-DRAFT-U4S1-noema-CAL,plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/draft.json,plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/briefs/P1.txt,plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/briefs/P1.prompt.txt
 - '2026-12-17T21:02:50+00:00 HELD->PENDING released W3 C173 calibration: producer PDF-SEG-DRAFT-U4S1-noema-CAL DONE v18 + sources in fresh git 8f8dfedb; critique owed before CLAIMABLE'
 held_count: 1
+critique:
+- pass: 1
+  by: Context
+  at: '2026-12-17T22:49:33+00:00'
+  verdict: flagged
+  note: audit C3 paired ravi-CAL pins different inputs and STANDARDS sha differs; C9 pinned v9 < current v11; C46 source not path+sha locked list (3 draft sources unpinned); sources exist, partner DONE v8 so pair cannot teach same-input v11; remint/repin at v11 same input both sides before CLAIMABLE
+  side: ravi
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
