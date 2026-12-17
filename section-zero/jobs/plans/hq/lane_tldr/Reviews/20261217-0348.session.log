@@ -1,0 +1,13 @@
+session_id: reviews-0348-7b2e41c9
+sync.py exit 0 head 66b6265dfe8d89efae5e13f296c668eb5a7f80b0 fetch 49 want_total 285
+DECIDE previous 0338+resp read, resp-debt escalation-only
+lane_wake.py --lane Reviews --worker Reviews-0348 --side noema --claim exit 0 CLAIMED PDF-FRESH-CHECK-U11-noema-R8 kill 09:10:10Z
+SKIP own-side SUBMITTED panel images x3, CLAIM REFUSED ASSEMBLE-U11-noema-REG4
+check_remote instance CLAIMABLE blob 0750bd8e, diff claim-fields only
+gh_batch claim commit 52a882064e49b473897c293d4b9cb9919b969ab2 exit 0, readback byte-identical
+fetch_inputs pdf/panel_map/record pins match sha256
+pdftoppm -r 100 5 pages, viewed p1-p5, pdffonts DejaVuSans, pdfimages 528x297
+DECIDE panels P2/P6/P13 FAIL, standards 9 PASS 9 FAIL rest N/A, done 0.625
+pdf_fresh_check blind exit 1 BLOCKED chain_makers omits Context-0158, empty-maker producers
+pdf_fresh_check report exit 0, status exit 0, note exit 1 BLOCKED token refused
+jobs.py state BLOCKED --no-commit exit 0

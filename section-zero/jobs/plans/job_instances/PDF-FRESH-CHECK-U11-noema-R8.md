@@ -82,8 +82,9 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U11-noema-R8
 type_version: 12
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'blind check exit 1: chain_makers omits Context-0158 (PDF-ASSEMBLE-U11-ravi-REG4) and registry producers PDF-ASSEMBLE-U11-noema-REG4/PDF-ASSEMBLE-U11-ravi-PROD empty maker_run+claimed_by; lead
+  must fix chain_makers/registry and reactivate with change, worker must not hand-edit instance'
 objective: 'PDF-FRESH-CHECK v12 round 8, real owed work: unit-11 assembled PDF plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/unit-11.pdf (sha256 65eb160ee3ceaad4816ad57da2a74fa46390c3ef33a575cd8d0d375f2bb09538)
   has no fresh check on this exact sha yet and needs one before pdfscore can score unit-11 toward the 80 gate; independently score it against transcript/visual/structure standards. Same input both sides.
   Unit-11 has no fresh-check instance at all (R1 U8, R2 U10, R3 U9, R4 U12, R5 U14, R6 U13 noema assembly, R7 queued U13 ravi assembly); distinct from the PDF-FRESH-CHECK-U6-*-R8 stamp-chain pair on unit-06.
@@ -114,7 +115,7 @@ deadline: ''
 claimed_by: Reviews-0348
 claimed_at: '2026-12-17T08:50:10+00:00'
 maker_run: ''
-held_since: ''
+held_since: '2026-12-17T08:52:54+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -160,6 +161,8 @@ history:
 - 2026-12-17T07:30:00+00:00 PLANNED->PENDING minted
 - 2026-12-17T07:35:26+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T08:50:10+00:00 CLAIMABLE->CLAIMED by Reviews-0348
+- '2026-12-17T08:52:54+00:00 CLAIMED->BLOCKED blind check exit 1: chain_makers omits Context-0158 (PDF-ASSEMBLE-U11-ravi-REG4) and registry producers PDF-ASSEMBLE-U11-noema-REG4/PDF-ASSEMBLE-U11-ravi-PROD
+  empty maker_run+claimed_by; lead must fix chain_makers/registry and reactivate with change, worker must not hand-edit instance'
 kill_at: '2026-12-17T09:10:10+00:00'
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
