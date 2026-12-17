@@ -1,0 +1,21 @@
+session_id: prod-worker-20261217-0111-a7f3
+01:11:50 step 1 RUN git fetch muse/sz-jobs (repo mirror)
+01:11:53 step 1 EXIT 0 fetch done
+01:11:57 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0111 --side ravi --run-kind production --claim > scratch/prod0111-claim.txt
+01:13:09 step 2 EXIT 0 claim output 28 lines
+01:13:14 DECIDE claimed PDF-PANEL-IMAGE-U14S2P5-noema-REG4 other-side test 35m, repeat A-135 pattern
+01:13:59 step 3 RUN media.image_gen prompt-file verbatim lines2+ 1920x1080 attempt1
+01:13:59 DECIDE standards pin adc2efa65dbe vs hash-object 443b3db78fb0, other 3 sources match; proceed on picker-injected standards, repeat A-185
+01:14:25 step 3 EXIT 0 image 1920x1080 viewed ok one scene no text
+01:14:25 step 4 RUN write plate/image/mask/provenance/submit via PIL+sha256
+01:14:27 step 4 EXIT 0 files written
+01:14:31 step 5 RUN deliverable checks parsed from instance front matter
+01:14:43 step 5 EXIT 0 checks run
+01:14:56 step 6 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U14S2P5-noema-REG4 --output plans/job_instances/PDF-PANEL-IMAGE-U14S2P5-noema-REG4/P5-plate.png
+01:14:57 step 6 EXIT 0 seal
+01:15:00 step 7 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+01:15:01 step 7 EXIT 0 asks captured 20 lines
+01:15:18 step 8 RUN write TLDR 20261217-0111.md with ask lines
+01:15:18 step 8 EXIT 0 TLDR written
+01:15:24 step 9 RUN jobcommit TLDR-P0111 instance+TLDR+log+asks
+01:15:30 step 9 EXIT 0 jobcommit

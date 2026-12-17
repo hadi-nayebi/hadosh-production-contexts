@@ -1,0 +1,35 @@
+session_id: fa07fed5-fcb6-4212-975f-afe5b1d9c4a8
+01:11:18 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+01:11:21 step 1 EXIT 0 fetch done
+01:11:28 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+01:11:28 step 2 EXIT 0 seen saved
+01:11:28 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+01:11:28 step 3 EXIT 0 open saved lines=33
+01:11:33 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+01:11:33 step 4 EXIT 0 allocation
+01:11:37 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0110 --side ravi --claim
+01:12:37 step 5 EXIT 0 REVIEW-DEADLINE PDF-PANEL-IMAGE-U14S2P5-ravi-REG4: reassigned -> fallback-lane
+01:12:42 step 6 RUN ls plans/job_instances/PDF-SEG-DRAFT-U13S5-ravi-REG4* ; sed -n 1,120p plans/job_instances/PDF-SEG-DRAFT-U13S5-ravi-REG4.md
+01:12:42 step 6 EXIT 0 instance read
+01:12:48 step 7 RUN cat draft.json briefs context_pack; grep B104 transcript
+01:12:48 step 7 EXIT 0 deliverables+inputs read
+01:12:54 step 8 RUN python3 extract+run 5 deliverable checks from instance fm
+01:12:56 step 8 EXIT 0 checks rerun
+01:13:02 step 9 RUN inspect check2 parsed string + rerun under bash
+01:13:02 step 9 EXIT 0 check2 bash rerun
+01:13:12 step 10 RUN locate single quotes in check2
+01:13:12 step 10 EXIT 0 quote positions
+01:13:20 step 11 RUN check2 halves without shell quoting (jq args + python code exec)
+01:13:20 step 11 EXIT 0 check2 halves
+01:13:25 step 12 RUN grep open asks for SEG-DRAFT check quoting; verify source shas + lifecycle
+01:13:25 step 12 EXIT 0 shas+lifecycle
+01:13:33 step 13 RUN head prior fallback TLDRs 0059 0101
+01:13:33 step 13 EXIT 0 prior shape
+01:13:59 step 14 RUN write TLDR 20261217-0110.md with open asks + lens
+01:14:00 step 14 EXIT 0 TLDR written
+01:14:05 step 15 RUN python3 plans/context/jobcommit.py TLDR-B0110 --files TLDR session.log --author ravi
+01:14:06 step 15 EXIT 35 jobcommit queued TLDR-B0110
+01:14:13 step 16 RUN jobcommit retry with instance+deliverables+submit note per gate refusal
+01:14:15 step 16 EXIT 0 jobcommit retry
+01:14:22 step 17 RUN jobcommit re-queue TLDR-B0110 after session count fix 15->17
+01:14:24 step 17 EXIT 0 re-queued TLDR-B0110

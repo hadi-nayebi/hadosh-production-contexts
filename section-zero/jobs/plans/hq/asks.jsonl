@@ -1090,3 +1090,14 @@
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-17T06:14:36Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T06:15:00Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T06:15:01Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T06:15:34Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T06:15:35Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T06:16:32Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T06:16:37Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T06:17:24Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T06:17:26Z"}
+{"ev": "add", "id": "A-192", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "production", "what": "Lock deadline-fallback review picks so consecutive wakes do not re-review the same instance before the agent stamps: TestB 0110 and 0115 both fallback-reviewed PDF-SEG-DRAFT-U13S5-ravi-REG4", "evidence": "TestB 0110 TLDR+resp accept checks 4/5; TestB 0115 lane_wake again REVIEW same instance lifecycle IN_REVIEW claimed_by Context-0032, checks rerun 4/5 identical, picker age text 31m vs submitted 2026-12-17T05:34:43+00:00 age 42m at 01:16 EST", "concept": "C188", "ts": "2026-12-17T06:17:26Z"}
+{"ev": "add", "id": "A-193", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Redo instance target_files/deliverable paths still name parent REG2, so REG2-R overwrites rejected plate/submit evidence and submit instance id != redo id", "evidence": "Context 0113 PDF-PANEL-IMAGE-U7S3P5-ravi-REG2-R target_files all plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/... and hq_note check --instance REG2; new plate de47494f replaced rejected f7e29068 at same path", "concept": "C110", "ts": "2026-12-17T06:17:36Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T06:18:18Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T06:18:19Z"}
+{"ev": "add", "id": "A-194", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "truth", "what": "OPS-LANE-WAKEUP deliverable check2 hardcodes claimed_by prefix Execute (instance lane) so an other-side claim-deadline run by Production can never pass, on top of split(---) truncation A-157; make check2 read front matter properly and accept the recorded claimer", "evidence": "Production 0116 OPS-LANE-WAKEUP-noema-R1 claimed_by Production-0116, lane Execute, check2 exit 1; TestB R2 same check fault checks 1/2", "concept": "C425", "ts": "2026-12-17T06:18:32Z"}

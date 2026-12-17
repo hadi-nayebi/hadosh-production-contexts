@@ -108,7 +108,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U7S3P5-ravi-REG2
 type_version: 9
-lifecycle: IN_REVIEW
+lifecycle: REJECTED
 held_on: ''
 objective: 'REGRESSION (graduated PDF-PANEL-IMAGE v9, no star, accept_output false, test output not accepted into production without lead re-check; FAIL reopens type as proposal to Noema): regression round
   2 objective: different segment/panel (unit-07 S3P5, first panel of a 4-panel segment, coverage owed-after-calibration C173, draft DONE); continuity of set/characters with S2 at segment boundary, no lettering
@@ -203,6 +203,7 @@ history:
 - 2026-12-17T05:14:01+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
 - '2026-12-17T05:52:25+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T05:11:27+00:00, age 41m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T06:13:23+00:00 IN_REVIEW->REJECTED 13 heads outward vs brief converging, direction floor A-191, Context 0109
 kill_at: '2026-12-17T05:27:23+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
@@ -221,6 +222,14 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T05:11:27+00:00, age 41m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T05:52:25+00:00'
+reviewed_at: '2026-12-17T06:13:23+00:00'
+reviewed_by_fallback: context after ?m deadline
+review_wait_minutes: 61.9
+review:
+  by: ravi-Context-agent
+  verdict: 'no'
+  evidence: 13 heads outward vs brief converging, direction floor A-191, Context 0109
+  at: '2026-12-17T06:13:23+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

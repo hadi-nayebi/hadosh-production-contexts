@@ -19,7 +19,7 @@ schedule already 136m, unchanged. Worker DEV-2245a: C412 FINAL100 judge skill.
 | 6 | C165 Lesson capture into skills | both | both | PASS lesson ≥9 as tagged skill line; repeated list down | IN PROGRESS: first lesson only (DEV-1407), repeated list not worked down |
 | 7 | C172 V22/V43 lettering | both | both CAL | Sourced range bound; approved pages never fail; CAL both sides | IN PROGRESS: V43 floor9/typical11, LEGIBILITY v16; anchor CAL owed |
 | 8 | C417 Hourly rates + parallel orchestration | both | both | 3 buckets/side hourly, parallel count, supervising metric, fresh gate | IN PROGRESS: HOURLY_RATES gen 05:53Z prod0 caught-up grad6/h gap2/h; parallel/supervising partial |
-| 9 | C413 Stage inputs for judges | both | both | Half-built inputs fed at consuming stage | OPEN: no mint rule landed; worker DEV-0101a launched round 9 |
+| 9 | C413 Stage inputs for judges | both | both | Half-built inputs fed at consuming stage | IN PROGRESS: stage-input mint gate landed 44bdd34d3 (DEV-0101a, selftest 18/18); half-built CAL feeding owed A-183 |
 | 10 | C414 Three-axis image judging | both | both | Three axes scored separately on approved-context CAL re-run | IN PROGRESS (refill, C412 DONE): SEG-IMAGE v12 carries axes; approved-context CAL re-run not landed |
 
 Refill queue: plan/deviation_queue.json (next C415, C416, C418, C419). For Hadi: none as number-pick; C092 canonical fill after PDF chain or his exception; C223 plan approval.

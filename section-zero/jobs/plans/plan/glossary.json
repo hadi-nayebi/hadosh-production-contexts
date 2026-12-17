@@ -5695,8 +5695,8 @@
    "definition": "Half-built inputs fed at the stage that consumes them.",
    "source": "Hadi \"use your half built production system\" 12:53",
    "where": "mint inputs",
-   "status": "DESCRIBED-ONLY",
-   "evidence": "no mint rule found; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged; rechecked 2026-12-16 22:38 fresh git 14e4b48eb + glossary_link no failures since 21:38 + newest commits sampled (review_deadline, WAKEUP dual-accept), status unchanged",
+   "status": "PARTIAL",
+   "evidence": "round9 worker DEV-0101a landed batch 44bdd34d3 verified fresh git 698fd651a: mint_queue_gate JUDGE_STAGE_INPUTS refuses judge fills missing consuming-stage input group, half-built unapproved PDF accepted, selftest 18/18; half-built CAL instances feeding owed (A-183)",
    "aliases": "",
    "id": "C413",
    "spec_rules": [
@@ -5705,7 +5705,8 @@
    "spec_prove": {
     "R-41": "judge rounds cite stage inputs"
    },
-   "last_checked": "2026-12-16T22:38"
+   "last_checked": "2026-12-17T01:17",
+   "last_checked_by": "ravi r-1481"
   },
   {
    "term": "Three-axis image judging",
