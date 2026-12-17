@@ -1,0 +1,9 @@
+session_id: learning-2137-worker-87e8063bdbc0
+RUN sync1.py copy base execute-2019+learning-1907, head be7d323d99a31f17f79c4a64935ef1de3573bea2, wanted diff 2641 (other-lane tldr 2487, Learning 58, inbox 46, instances 18, plan 14, core 9, types 6, context 2, hq 1) exit 0
+RUN fetch.py targeted 40 blobs under fetch_gate (<50), sha-verified, sync-set all sha-ok exit 0; DECIDE defer other-lane tldr/inbox/plan/older Learning content, pairing from tree names
+RUN read OPS-LANE-TLDR v11, OPS-LANE-RESPOND v13, lanes.noema.yaml Learning=condenser max_claimed 1, Learning 2127 TLDR+resp pair closed exit 0
+RUN SZ_HEAD_SHA=be7d323d99a31f17f79c4a64935ef1de3573bea2 lane_wake.py --lane Learning --worker Learning-2137 --side noema --claim exit 3 NONE claimable, review-instead 3 reviewer items; SKIP review-instead (reviewer work)
+RUN audit.py lifecycle/condenser/duplicate-key/pairing/LESSONS census exit 0; DECIDE bounded audit is the exit-3 unit
+RUN mint_queue.json check: 2 entries ASSET-ADOPT only, CONDENSE 0 LIAISON 0 exit 0; BLOCKED condenser mint starvation mechanism named, no mint by lane
+DECIDE write TLDR-2137 pair, deliverable check before commit, commit via gh_batch force=False stale-head retry, read back byte-identical
+RUN gh_batch.py commit exit 3 pace guard 198 writes/rolling hour +3 > cap 200/VM wait ~628s named, no retry-loop; single retry after wait
