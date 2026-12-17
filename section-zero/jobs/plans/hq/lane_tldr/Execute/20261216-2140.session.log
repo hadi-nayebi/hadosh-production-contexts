@@ -1,0 +1,9 @@
+session_id: exec2140-34a49eb44aa743ea
+RUN sync.py first attempt exit 1: tree_prev.json missing (cp chain aborted on ownership preserve), copied tree.json separately
+RUN sync.py head f647ba1f19e47c9a7b61203c5717c24b7338eea5 fetch 138 sparse_skip 8811 exit 0; all five sync-set files present, team_post.py PLANS relative to file
+DECIDE fresh types OPS-LANE-TLDR v11 OPS-LANE-RESPOND v13 over body v10/v9; lanes.noema.yaml Execute=builder max_claimed 1
+RUN read previous 2125 + 2107 TLDRs and lane_tldr/Execute listing exit 0: 2104, 2107, 2125 TLDRs landed, no -resp for any at fresh head, 2055 pair complete
+DECIDE picked none claim nothing: resp debt three wakes, second consecutive claim-nothing wake, OPS-LANE-TLDR v11 do_not_pick_when; MINIMAL TLDR naming it
+SKIP picker --claim: resp-debt gate before claim, no hand-claim, no mint, no side:ravi pick
+RUN OPS-LANE-TLDR v11 deliverable checks verbatim report_file=plans/hq/lane_tldr/Execute/20261216-2140.md lane=Execute (see check output)
+RUN commit TLDR+session log via gh_batch one commit force=False, read back at remote head byte-identical
