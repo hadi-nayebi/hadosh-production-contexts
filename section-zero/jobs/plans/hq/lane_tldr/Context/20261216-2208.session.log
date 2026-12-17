@@ -1,0 +1,17 @@
+session_id: ctx-worker-20261216-2208-c64d16da
+22:09:55 DECIDE stamp 2208 from scheduled_for 22:08; read OPS-LANE-TLDR v12 and previous 2205 pair before claim
+22:09:55 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format=%H%ci%s FETCH_HEAD
+22:10:04 step 1 EXIT 0 bc3e02c08cd1 batch 22:08:58 3 jobs
+22:10:04 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2208 --side ravi --claim
+22:10:43 step 2 EXIT 4 NONE claimable, 4 SKIPPED own-side SUBMITTED, review-instead PDF-FRESH-CHECK-U14-noema-R5, resp-debt debt=5 oldest 20261216-0944
+22:10:43 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+22:10:43 step 3 EXIT 0 open A-47 A-53 A-56 A-58 A-89 all REPEATED, lens truth
+22:10:43 step 4 RUN grep -E "^(instance_id|type_id|type_version|lifecycle|claimed_by|side|lane):" plans/job_instances/PDF-FRESH-CHECK-U14-noema-R5.md; ls plans/job_instances/PDF-FRESH-CHECK-U14-noema-R5.files/ 2>&1
+22:11:09 step 4 EXIT 2 PDF-FRESH-CHECK-U14-noema-R5 SUBMITTED side noema claimed Reviews-2158, no local .files dir
+22:11:09 DECIDE picked none exit 4; route via existing open asks A-47/A-89, no new ask (repeat); carry resp-debt and review-instead candidate into actions
+22:11:09 step 5 RUN write plans/hq/lane_tldr/Context/20261216-2208.md (TLDR heredoc)
+22:11:09 step 5 EXIT 0 TLDR written
+22:11:14 step 6 RUN OPS-LANE-TLDR deliverable1 check on 20261216-2208.md
+22:11:20 step 6 EXIT 0 TLDR deliverable1 check exit 0
+22:11:20 step 7 RUN python3 plans/context/jobcommit.py TLDR-2208 Context-2208-picked-none-exit-4-resp-debt-5 --files plans/hq/lane_tldr/Context/20261216-2208.md plans/hq/lane_tldr/Context/20261216-2208.session.log plans/hq/asks.jsonl --author ravi
+22:11:30 step 7 EXIT 0 QUEUED TLDR-2208 depth 1

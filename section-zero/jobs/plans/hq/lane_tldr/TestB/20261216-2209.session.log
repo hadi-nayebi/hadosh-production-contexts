@@ -1,0 +1,24 @@
+session_id: TestB-worker-20261216-2209-20024f80
+22:09:17 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+22:09:35 step 1 EXIT 0 fresh git fetched
+22:09:43 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+22:09:44 step 2 EXIT 0 done
+22:09:44 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+22:09:44 step 3 EXIT 0 done
+22:09:44 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+22:09:44 step 4 EXIT 0 done
+22:09:50 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2209 --side ravi --claim
+22:10:05 step 5 EXIT 0 lane_wake output saved scratch/testb-2209-lane_wake.txt
+22:10:22 step 6 RUN sed instance+type+deliverables PDF-FRESH-CHECK-U14-noema-R5 and partner ravi-R5
+22:10:22 step 6 EXIT 0 instance read
+22:10:28 step 7 RUN cat fresh_check+fresh_status both sides and submit note
+22:10:28 step 7 EXIT 0 reports read
+22:10:41 step 8 RUN rerun 4 deliverable checks verbatim from instance fm
+22:11:01 step 8 EXIT 0 checks rerun
+22:11:09 step 9 RUN sha256sum+pdftotext+pdffonts+pdfimages on unit-14.pdf sample 5 verdicts
+22:11:09 step 9 EXIT 0 pdf sampled
+22:11:20 step 10 RUN grep lifecycle of 7 SKIPPED instances
+22:11:20 step 10 EXIT 0 lifecycles read
+22:12:08 DECIDE verdict YES for agent stamp: 4/4 checks exit 0, 5 sampled verdicts 0 wrong
+22:12:08 step 11 RUN python3 plans/context/jobcommit.py TLDR-B2209 "TestB 2209 cross-review PDF-FRESH-CHECK-U14-noema-R5 verdict yes" --files plans/hq/lane_tldr/TestB/20261216-2209.md plans/hq/lane_tldr/TestB/20261216-2209.session.log plans/hq/asks.jsonl --author ravi
+22:12:09 step 11 EXIT 0 jobcommit queued TLDR-B2209

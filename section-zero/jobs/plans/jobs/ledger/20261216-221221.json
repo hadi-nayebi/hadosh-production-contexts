@@ -1,0 +1,77 @@
+[
+ {
+  "job_id": "TLDR-2208",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Context/20261216-2208-resp.md",
+   "hq/lane_tldr/Context/20261216-2208-resp.session.log",
+   "hq/lane_tldr/Context/20261216-2208.md",
+   "hq/lane_tldr/Context/20261216-2208.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 68,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 2208 picked none exit 4, resp-debt 5"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2208",
+  "enqueued_at": 1797477081.007271
+ },
+ {
+  "job_id": "TLDR-2207s",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1371.lock",
+   "hq/inbox_ravi/r-1371.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 250,
+  "lines_removed": 178,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint root-cause stamp, share Hadi2208 r1368, answer n2349-2350 r1371",
+  "enqueued_at": 1797477112.0132763
+ },
+ {
+  "job_id": "TLDR-B2209",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-2209.md",
+   "hq/lane_tldr/TestB/20261216-2209.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2209 cross-review PDF-FRESH-CHECK-U14-noema-R5 verdict yes",
+  "enqueued_at": 1797477129.1630213
+ },
+ {
+  "job_id": "SWEEP-2212",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-2209__context__2209.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
