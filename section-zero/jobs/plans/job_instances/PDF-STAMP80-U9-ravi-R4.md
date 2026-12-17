@@ -70,30 +70,30 @@ ab_existing: record
 deliverables:
 - kind: gate
   input: true
-  path: plans/context/units/unit-09/legibility_note_MISSING.md
-  check: python3 -c "import json,re,sys; c=json.load(open('plans/context/units/unit-09/legibility_checklist_MISSING.json')); n=open('plans/context/units/unit-09/legibility_note_MISSING.md').read(); panels=c.get('panels')
-    or []; f=sum(1 for p in panels if p.get('verdict')=='fail'); pairs=re.findall(r'^(instance|fail_count|verdict):\s*(\S+)\s*$',n,re.M); m=dict(pairs); ok=(c.get('pdf_sha')=='80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e'
-    and len(panels)>0 and f==0 and all(p.get('verdict')=='pass' for p in panels) and len(pairs)==3 and m.get('instance')=='MISSING-no-DONE-PDF-LEGIBILITY-for-unit-09-sha' and m.get('fail_count')=='0' and
+  path: plans/job_instances/PDF-LEGIBILITY-U9-ravi-R20.files/submit.md
+  check: python3 -c "import json,re,sys; c=json.load(open('plans/job_instances/PDF-LEGIBILITY-U9-ravi-R20/checklist.json')); n=open('plans/job_instances/PDF-LEGIBILITY-U9-ravi-R20.files/submit.md').read(); panels=c.get('panels')
+    or []; f=sum(1 for p in panels if p.get('verdict')=='fail'); pairs=re.findall(r'^(instance|fail_count|verdict):\s*(\S+)\s*$',n,re.M); m=dict(pairs); ok=(c.get('pdf_sha')=='6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38'
+    and len(panels)>0 and f==0 and all(p.get('verdict')=='pass' for p in panels) and len(pairs)==3 and m.get('instance')=='PDF-LEGIBILITY-U9-ravi-R20' and m.get('fail_count')=='0' and
     m.get('verdict')=='pass'); sys.exit(0 if ok else 1)"
 - kind: file
   path: plans/context/units/unit-09/HADI_PACKET_PDF-STAMP80-U9-ravi-R4.md
-  check: python3 plans/core/jobs/stamp_check.py packet --file plans/context/units/unit-09/HADI_PACKET_PDF-STAMP80-U9-ravi-R4.md --kind pdf --sha 80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e
-    --max-questions 1 --stage 80 --score-file plans/context/units/unit-09/pdf_score_80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e.md --stamps plans/context/units/unit-09/STAMPS.md
+  check: python3 plans/core/jobs/stamp_check.py packet --file plans/context/units/unit-09/HADI_PACKET_PDF-STAMP80-U9-ravi-R4.md --kind pdf --sha 6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38
+    --max-questions 1 --stage 80 --score-file plans/context/units/unit-09/pdf_score_6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38_PDF-STAMP80-U9-ravi-R4.md --stamps plans/context/units/unit-09/STAMPS_PDF-STAMP80-U9-ravi-R4.md
 - kind: file
-  path: plans/context/units/unit-09/STAMPS.md
-  check: python3 plans/core/jobs/stamp_check.py pdf-row --stamps plans/context/units/unit-09/STAMPS.md --sha 80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e --stage 80 --base-rev seal:PDF-STAMP80-U9-ravi-R4
+  path: plans/context/units/unit-09/STAMPS_PDF-STAMP80-U9-ravi-R4.md
+  check: python3 plans/core/jobs/stamp_check.py pdf-row --stamps plans/context/units/unit-09/STAMPS_PDF-STAMP80-U9-ravi-R4.md --sha 6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38 --stage 80 --base-rev seal:PDF-STAMP80-U9-ravi-R4
     --feedback plans/context/units/unit-09/HADI_FEEDBACK_PDF-STAMP80-U9-ravi-R4.md
 - kind: file
   path: plans/context/units/unit-09/HADI_FEEDBACK_PDF-STAMP80-U9-ravi-R4.md
   check: python3 plans/core/jobs/stamp_check.py feedback --file plans/context/units/unit-09/HADI_FEEDBACK_PDF-STAMP80-U9-ravi-R4.md
 - kind: file
-  path: plans/context/units/unit-09/STAMPS.md
-  check: python3 plans/core/jobs/stamp_check.py trailer --base-rev seal:PDF-STAMP80-U9-ravi-R4 --file plans/context/units/unit-09/STAMPS.md
+  path: plans/context/units/unit-09/STAMPS_PDF-STAMP80-U9-ravi-R4.md
+  check: python3 plans/core/jobs/stamp_check.py trailer --base-rev seal:PDF-STAMP80-U9-ravi-R4 --file plans/context/units/unit-09/STAMPS_PDF-STAMP80-U9-ravi-R4.md
 - kind: hq_note
   path: plans/hq/inbox_ravi/PDF-STAMP80-U9-ravi-R4-submit.md
   check: bash -c "python3 plans/core/jobs/asset_checks.py note plans/hq/inbox_ravi/PDF-STAMP80-U9-ravi-R4-submit.md --instance PDF-STAMP80-U9-ravi-R4 --require verdict,sha,score,result --words result:3
-    --no-failed --exact-keys && python3 plans/core/jobs/stamp_check.py pdf-note --file plans/hq/inbox_ravi/PDF-STAMP80-U9-ravi-R4-submit.md --instance PDF-STAMP80-U9-ravi-R4 --stamps plans/context/units/unit-09/STAMPS.md
-    --sha 80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e --stage 80"
+    --no-failed --exact-keys && python3 plans/core/jobs/stamp_check.py pdf-note --file plans/hq/inbox_ravi/PDF-STAMP80-U9-ravi-R4-submit.md --instance PDF-STAMP80-U9-ravi-R4 --stamps plans/context/units/unit-09/STAMPS_PDF-STAMP80-U9-ravi-R4.md
+    --sha 6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38 --stage 80"
 hadi_verdict: true
 git_schema: {}
 written_by: Ravi
@@ -101,16 +101,13 @@ reviewed_by: ''
 instance_id: PDF-STAMP80-U9-ravi-R4
 type_version: 11
 lifecycle: HELD
-held_on: 'reservoir round R4 held until: PDF-STAMP80-U8-ravi-R3 DONE (previous unit stamped in story order) AND a stamp packet exists for unit-09 on one sha — PDF-ASSEMBLE-U9-ravi-R2 DONE sealed pdf (re-pin
-  source/resolve.sha at consumption if rebuilt; pinned plans/job_instances/PDF-ASSEMBLE-U9-ravi-R2/unit-09.pdf sha256 80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e) -> PDF-FRESH-CHECK
-  + PDF-LEGIBILITY minted at that seal DONE pass on that sha (current: PDF-LEGIBILITY-U9-ravi-R7 (checklist on a different sha af71a7f5, verdict fail)) -> pdfscore raw >=80 on that sha; then lead lane main
-  presents the packet and Hadi stamps (real stamp event, default_lane lead = main only). Replace MISSING legibility resolve/targets with the DONE pass instance at consumption.'
-objective: 'Test round R4 PDF-STAMP80 v11 (accept_output false): stamp packet for unit-09 (next unit for approval in story order after unit-08) on plans/job_instances/PDF-ASSEMBLE-U9-ravi-R2/unit-09.pdf
-  sha256 80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e. Reservoir fill authored ahead under Hadi 2026-12-17 01:46 mint-all reservoir; HELD until ready_when met, re-pin at consumption
+held_on: 'HELD exact inputs: previous unit U8 stamped in story order; PDF-LEGIBILITY-U9-ravi-R20 DONE verdict pass fail_count 0 on sha256 6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38; PDF-FRESH-CHECK-U9-ravi-R13 DONE pass on same sha; pdfscore raw >=80 on same sha with score file plans/context/units/unit-09/pdf_score_6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38_PDF-STAMP80-U9-ravi-R4.md written from pdfscore raw; then lead presents packet for real Hadi stamp. Test copy side-named targets STAMPS_PDF-STAMP80-U9-ravi-R4.md; one real stamp seals the canonical copy, this test copy seals on its side-named row.'
+objective: 'Test round R4 PDF-STAMP80 v11 (accept_output false): stamp packet for unit-09 (next unit for approval in story order after unit-08) on plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG5/unit-09.pdf
+  sha256 6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38. Reservoir fill authored ahead under Hadi 2026-12-17 01:46 mint-all reservoir; HELD until ready_when met, re-pin at consumption
   if the PDF is rebuilt.'
 source:
-- path: plans/job_instances/PDF-ASSEMBLE-U9-ravi-R2/unit-09.pdf
-  sha: e84955f1704c93052f8f759dd6b4ad5d4a7db2b3
+- path: plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG5/unit-09.pdf
+  sha: 532b15c817223a8fe9574a85af746f0e0f8e8d89
 - path: plans/context/STANDARDS.draft.json
   sha: 51d0bd7672cae558b47a8ee2b412b6fe8527f61f
 scope:
@@ -121,19 +118,21 @@ scope:
   beat: ''
 target_files:
 - plans/context/units/unit-09/HADI_PACKET_PDF-STAMP80-U9-ravi-R4.md
-- plans/context/units/unit-09/STAMPS.md
+- plans/context/units/unit-09/STAMPS_PDF-STAMP80-U9-ravi-R4.md
 - plans/context/units/unit-09/HADI_FEEDBACK_PDF-STAMP80-U9-ravi-R4.md
 - plans/hq/inbox_ravi/PDF-STAMP80-U9-ravi-R4-submit.md
 - plans/job_instances/PDF-STAMP80-U9-ravi-R4.md
-- plans/context/units/unit-09/legibility_checklist_MISSING.json
-- plans/context/units/unit-09/legibility_note_MISSING.md
-- plans/context/units/unit-09/pdf_score_80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e.md
+- plans/job_instances/PDF-LEGIBILITY-U9-ravi-R20/checklist.json
+- plans/job_instances/PDF-LEGIBILITY-U9-ravi-R20.files/submit.md
+- plans/context/units/unit-09/pdf_score_6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38_PDF-STAMP80-U9-ravi-R4.md
 target_paths: []
 may_create_paths:
-- plans/context/units/unit-09/legibility_checklist_MISSING.json
+- plans/job_instances/PDF-LEGIBILITY-U9-ravi-R20/checklist.json
 depends_on_instances:
-- PDF-ASSEMBLE-U9-ravi-R2
+- PDF-ASSEMBLE-U9-ravi-REG5
 - PDF-STAMP80-U8-ravi-R3
+- PDF-LEGIBILITY-U9-ravi-R20
+- PDF-FRESH-CHECK-U9-ravi-R13
 parent_instance: ''
 redo_of: ''
 deadline: ''
@@ -168,6 +167,12 @@ critique:
   verdict: flagged
   note: 'pass2 (Ravi, non-minting). MAJOR: pinned unit PDF is pre-V44 banned font (U8 ASSEMBLE-ravi-R5 DejaVuSans, U9 ravi-R2 Helvetica, U10 noema-R4 Helvetica, U11 ravi-REG2 DejaVuSans); repin to current V44 PatrickHand PDF (U8/U9/U10 ASSEMBLE REG5, U11 REG4) + new sha/pdf_score file. MAJOR: depends_on_instances generic (''PDF-LEGIBILITY of this sha''), legibility resolve/targets are MISSING placeholders and deliverable 1 hardcodes MISSING ids, held_on says ''replace at consumption'' = unsealable as minted (r-1025) and a hand patch; name the exact LEGIBILITY + FRESH-CHECK instance ids on the V44 sha (Ravi minted LEGIBILITY U8 R16/U9 R20/U11 R17, FRESH U8 R17/U9 R13/U10 R14/U11 R18). C13: both copies share STAMPS.md/pdf_score/legibility targets, side-name test targets (A-294); one real Hadi stamp per sha cannot seal two copies. Engine gap: mint_input_gate font clause did not refuse STAMP80 on banned-font pin.'
   side: ravi
+- pass: 3
+  by: reject1313
+  at: '2026-12-17T18:25:00+00:00'
+  verdict: flagged
+  note: 'repair of r-1904/r-1905: repinned V44 PDF-ASSEMBLE-U9-ravi-REG5 sha256 6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38 blob 532b15c817223a8fe9574a85af746f0e0f8e8d89 verified remote; exact depends PDF-LEGIBILITY-U9-ravi-R20 + PDF-FRESH-CHECK-U9-ravi-R13; MISSING placeholders removed; shared targets side-named PDF-STAMP80-U9-ravi-R4; held_on exact inputs, no hand patch at consumption; pass4 approval owed ravi side before CLAIMABLE'
+  side: noema
 held_count: 1
 history:
 - 2026-12-17T17:56:24+00:00 PLANNED->HELD minted
