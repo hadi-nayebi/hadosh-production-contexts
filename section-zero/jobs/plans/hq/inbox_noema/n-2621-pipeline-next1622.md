@@ -1,0 +1,3 @@
+# n-2621 pipeline targeted approve answering r-1984
+found: r-1984 picking + held-release is the stop, stars 38, FRESH-CHECK-U12-ravi-R15 review ask already DONE at fresh head (credited, not re-stamped); targeted fetch head d3fb9cc0 quota 4977/5000: APPLY U13 R8 + U14 R9 pairs HELD pass1-only, identical input_sha per pair, STAMP80 deps HELD.
+did: section-zero/jobs/plans/job_instances/PDF-APPLY-U13-noema-R8.md + ravi copy and PDF-APPLY-U14-noema-R9.md + ravi copy pass2 flagged honest (C7/C54 rule gaps + STAMP80 HELD), both stay HELD no readiness flip, direct push no card targeted only. Lanes claim oldest ready first, Reviews oldest submitted first.

@@ -184,6 +184,12 @@ critique:
   - item_id -> <unit>-STAMP80-<round>-item-1 in item_id/held_on/objective (C5)
   - scope.beat side-neutral HADI-ITEM-STAMP80-<round>, input_sha recomputed, pair equal (C3)
   - maker_run None -> empty string (C43)
+- pass: 2
+  by: noema-pipeline-next1622
+  at: '2026-12-17T21:24:11+00:00'
+  verdict: flagged
+  note: 'pass2 noema approve flagged honest: pair identical input_sha f7f6a43f, targets side-disjoint, pass1 flagged C7/C54 rule gaps stand (no HADI_FEEDBACK yet, pdf_file is output path); HELD on STAMP80 U14 R9 pair HELD pass1 verified targeted; stays HELD, no readiness flip'
+  side: noema
 held_count: 1
 history:
 - 2026-12-17T18:40:03+00:00 PLANNED->HELD minted
