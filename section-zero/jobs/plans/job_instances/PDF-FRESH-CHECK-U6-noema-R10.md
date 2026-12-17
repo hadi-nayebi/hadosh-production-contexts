@@ -81,7 +81,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-noema-R10
 type_version: 12
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'PDF-FRESH-CHECK v11 round 9 (MINTCRIT pass2 remint at v12; R8 pinned v11), real owed work: unit-06 assembled PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf (sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2)
   is the next unit for approval in story order and needs a fresh check on this exact sha to form the STAMP80 packet (fresh + legibility on one sha). Same input both sides (R1 U8, R2 U10, R3 U9, R4 U12,
@@ -168,10 +168,13 @@ critique:
   by: Production
   at: '2026-12-17T08:42:53+00:00'
   verdict: flagged
-  note: 'pass1 Production: audit PENDING p0 C1e embedded video_json_sha stale; pair same input, pdf 430976d4 + transcript 5783715d pins match actual, dep PDF-ASSEMBLE-U6-ravi-REG3 DONE, priority17 accept_output false; FLAG standards source pin + blind video_json_sha abf1da27 vs actual STANDARDS cd3798bd both copies, objective v11 round9 vs type_version12 R10, embedded version11; same A-229/A-235 class, stays PENDING'
+  note: 'pass1 Production: audit PENDING p0 C1e embedded video_json_sha stale; pair same input, pdf 430976d4 + transcript 5783715d pins match actual, dep PDF-ASSEMBLE-U6-ravi-REG3 DONE, priority17 accept_output
+    false; FLAG standards source pin + blind video_json_sha abf1da27 vs actual STANDARDS cd3798bd both copies, objective v11 round9 vs type_version12 R10, embedded version11; same A-229/A-235 class, stays
+    PENDING'
   side: ravi
 history:
 - 2026-12-17T07:59:28+00:00 PLANNED->PENDING minted
+- 2026-12-17T09:55:51+00:00 PENDING->INVALIDATED A-282 embedded version != type_version (stale clone snapshot); clean remint exists/next round
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

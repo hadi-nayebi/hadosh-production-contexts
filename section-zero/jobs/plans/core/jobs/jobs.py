@@ -266,7 +266,7 @@ def resolve_placeholders(tid, fm, resolve, fill=None):
     instance_fill fields + instance_id; refuse the mint if any <token> survives, so every check runs verbatim."""
     table = {}
     declared = fm.get("instance_fill") or []
-    for k in (declared if isinstance(declared, list) else []):
+    for k in declared_fill_keys(declared if isinstance(declared, list) else []):
         if fill and k in fill and k != "resolve": table[k] = fill[k]
     # scope.* tokens resolve from the mint scope itself (r-904: <scope.unit>/<scope.segment>
     # survived mint because TOKEN_RE excluded dot; CAPTURE-UNIT carries the same shape)
@@ -308,7 +308,7 @@ def declared_fill_keys(raw):
     Field name = the leading identifier; a fragment with prose before any "(" is not a field."""
     out = []
     for k in raw:
-        m = re.match(r"^\s*([A-Za-z_][A-Za-z0-9_]*)\s*(\(.*)?$", str(k))
+        m = re.match(r"^\s*([A-Za-z_][A-Za-z0-9_]*)(\.[A-Za-z_][A-Za-z0-9_]*)?\s*(=.*|\(.*)?$", str(k))
         if m and m.group(1) not in out: out.append(m.group(1))
     return out
 
@@ -863,6 +863,22 @@ def mint(tid, fill):
             fill = dict(fill, release_when=f"graduated:{tid}")  # MAIN-1945p auto-release at graduation
     fm = dict(tfm)
     fm.update(fill)
+    # A-282 (LEGIBILITY U2 CAL7 REJECTED 08:42Z; A-215/A-222/A-242 same
+    # fault): a clone/copy fill carried the template's embedded type snapshot
+    # (version 13, estimated_minutes 10) over the current type file, while
+    # type_version pinned current (16) -- the instance ran v16 checks under a
+    # v13 snapshot and cross-review rejected the skew after the run. Type-owned
+    # keys always come from the CURRENT type file, never the fill; only
+    # declared instance_fill, instance placeholders, and the resolved
+    # deliverables/review_method may arrive in a fill.
+    _inst_keys = {"instance_id", "type_version", "lifecycle", "held_on",
+                  "may_create_paths", "depends_on_instances", "parent_instance",
+                  "redo_of", "deadline", "claimed_by", "claimed_at", "done_at",
+                  "own_minutes", "attempts", "deliverables", "review_method",
+                  "objective", "source", "scope", "target_files", "target_paths"}
+    for _k, _v in tfm.items():
+        if _k not in declared and _k not in _inst_keys:
+            fm[_k] = _v
     fm["type_version"] = tfm.get("version", 1)
     fm["input_sha"] = input_sha_of(fm)  # C143: round input identity, checked at next round mint
     # MINTCRIT (Hadi 2026-12-17 01:30 "every minted job ... iterated twice ... create once, then
@@ -1912,6 +1928,10 @@ def selftest():
     ok += expect_fail(mint, "T-FILL", {"instance_id": "LBL-ravi-REG7", "objective": "REGRESSION round REG5 re-test", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"]})  # A-275 stale REG5 label on REG7 id refused
     assert mint("T-FILL", {"instance_id": "LBL-ravi-REG7", "objective": "REGRESSION round REG7 re-test", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"]}) == "LBL-ravi-REG7"; ok += 1  # A-275 matching label mints
     assert mint("T-FILL", {"instance_id": "LBL-ravi-R8", "objective": "test round R8 remint of round R6", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"]}) == "LBL-ravi-R8"; ok += 1  # A-275 prior-round mention after correct self-label mints
+    mint("T-FILL", {"instance_id": "SKEW1", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "version": 99, "estimated_minutes": 99, "default_lane": "other"})
+    _sk = read(inst_path("SKEW1"))[0]
+    assert _sk["version"] == 1 and _sk["type_version"] == 1 and _sk["estimated_minutes"] == 8 and _sk["default_lane"] == "context"; ok += 1  # A-282 stale embedded snapshot in fill never overwrites current type file
+    assert _sk["source"] == [{"path": "src/t.md", "sha": "abc"}] and _sk["objective"] == "x"; ok += 1  # A-282 instance keys survive the type-owned restore (FRESH-CHECK source undeclared)
     ok += expect_fail(mint, "T-FILL", {"objective": "x", "source": [{"path": "src/t.md"}], "target_files": ["u.json"]})  # json w/o paths
     ok += expect_fail(mint, "T-FILL", {"objective": "x", "source": [{"path": "src/t.md", "sha": ""}], "target_files": ["u.md"]})  # n-1951 empty sha refused
     ok += expect_fail(mint, "T-FILL", {"objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "lead_inbox": "plans/hq/inbox_ravi"})  # n-1951 path lead_inbox refused

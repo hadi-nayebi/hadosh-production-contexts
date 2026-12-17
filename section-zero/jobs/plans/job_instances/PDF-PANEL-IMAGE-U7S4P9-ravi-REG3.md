@@ -108,7 +108,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U7S4P9-ravi-REG3
 type_version: 9
-lifecycle: PENDING
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION (graduated PDF-PANEL-IMAGE v9, no star, accept_output false, test output not accepted into production; FAIL reopens type as proposal to Noema): regression round 3 objective: completes
   unit-07 for the PDF push - segment S4 panel P9 (S4 = P9-P12 on PDF-SEGMENT-U7-ravi-R4, the one producer chain every U7 CONTEXT/DRAFT PROD and REG round uses; draft PDF-SEG-DRAFT-U7S4-ravi-PROD DONE),
@@ -144,13 +144,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-0448
+claimed_at: '2026-12-17T09:49:36+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T09:51:32+00:00'
+own_minutes: 1.9
 attempts: 0
 side: ravi
 run_kind: test
@@ -199,7 +199,9 @@ critique:
   by: W1-ravi
   at: '2026-12-17T08:01:54+00:00'
   verdict: clean
-  note: 'W1 pass 1: inputs exist at tree (PDF-SEG-DRAFT-U7S4-ravi-PROD DONE draft.json + briefs/P9.txt/.prompt.txt blob pins recomputed, STANDARDS.draft.json pinned at current blob), one producer chain PDF-SEGMENT-U7-ravi-R4 (S4=P9-P12), same input both sides (paired copy minted), distinct objective (U7 S4 never run), held_on empty correct (draft DONE), priority 14 as S3 panels, PDF focus, type v9 current; mint_critique audit clean; P12 carries A-209 13-head floor'
+  note: 'W1 pass 1: inputs exist at tree (PDF-SEG-DRAFT-U7S4-ravi-PROD DONE draft.json + briefs/P9.txt/.prompt.txt blob pins recomputed, STANDARDS.draft.json pinned at current blob), one producer chain
+    PDF-SEGMENT-U7-ravi-R4 (S4=P9-P12), same input both sides (paired copy minted), distinct objective (U7 S4 never run), held_on empty correct (draft DONE), priority 14 as S3 panels, PDF focus, type v9
+    current; mint_critique audit clean; P12 carries A-209 13-head floor'
   side: ravi
 - pass: 2
   by: noema-queueR386
@@ -209,6 +211,25 @@ critique:
   side: noema
 history:
 - 2026-12-17T07:37:18+00:00 PLANNED->PENDING minted
+- 2026-12-17T09:38:13+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T09:49:36+00:00 CLAIMABLE->CLAIMED by Context-0448
+- 2026-12-17T09:51:32+00:00 CLAIMED->RUNNING
+- 2026-12-17T09:51:32+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U7S4P9-ravi-REG3/P9-plate.png attempt1 checks 5/5 seam 0.206 inset 0.339 plate_sha a7f9876bdd127e152cd6be168385163fc8767ee76cfd5960535469a612716ed5
+- 2026-12-17T09:53:14+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+kill_at: '2026-12-17T10:09:36+00:00'
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+seal_output: plans/job_instances/PDF-PANEL-IMAGE-U7S4P9-ravi-REG3/P9-plate.png attempt1 checks 5/5 seam 0.206 inset 0.339 plate_sha a7f9876bdd127e152cd6be168385163fc8767ee76cfd5960535469a612716ed5
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: checks 5/5 three arrows Context 0448
+  at: '2026-12-17T09:53:14+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-17T09:53:14+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

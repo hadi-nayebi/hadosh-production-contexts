@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R4
 type_version: 15
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'Test round R2 OPS-LANE-RESPOND v14 (accept_output false): respond to the Forward wakeup report produced by OPS-LANE-WAKEUP-noema-R2; response judged against git. HELD until that report is delivered.'
 source:
@@ -131,16 +131,20 @@ critique:
   by: Production
   at: '2026-12-17T08:21:40+00:00'
   verdict: flagged
-  note: audit p0 clean; 4/4 source pins match actual both copies, deps WAKEUP-R2 DONE both sides, TEST wakeup reports exist, pair same pins distinct lane objective; BUT embedded snapshot version 14 vs type_version 15 and current type v15 (source pin is v15 file), objective says Test round R2 v14 not R4, held_on empty despite HELD-until-report text; audit missed embedded-vs-type_version (A-242/A-243 class)
+  note: audit p0 clean; 4/4 source pins match actual both copies, deps WAKEUP-R2 DONE both sides, TEST wakeup reports exist, pair same pins distinct lane objective; BUT embedded snapshot version 14 vs type_version
+    15 and current type v15 (source pin is v15 file), objective says Test round R2 v14 not R4, held_on empty despite HELD-until-report text; audit missed embedded-vs-type_version (A-242/A-243 class)
   side: ravi
 - pass: 2
   by: Learning
   at: '2026-12-17T09:00:51+00:00'
   verdict: flagged
-  note: 'pass2 Learning: audit p1 clean exit 0; 4/4 source pins match git hash-object (RESPOND e4e21fd2, lanes.ravi 94df39f0, lanes.noema 167ebc3f, STANDARDS 51d0bd76), dep OPS-LANE-WAKEUP-noema-R2 DONE, TEST wakeup report exists; CONFIRM pass1 flag: embedded version 14 vs type_version 15/current v15, objective Test round R2 v14 not R4, held_on empty despite HELD-until-report text; audit misses embedded-vs-type_version. Align/remint before claimable; stays PENDING p10.'
+  note: 'pass2 Learning: audit p1 clean exit 0; 4/4 source pins match git hash-object (RESPOND e4e21fd2, lanes.ravi 94df39f0, lanes.noema 167ebc3f, STANDARDS 51d0bd76), dep OPS-LANE-WAKEUP-noema-R2 DONE,
+    TEST wakeup report exists; CONFIRM pass1 flag: embedded version 14 vs type_version 15/current v15, objective Test round R2 v14 not R4, held_on empty despite HELD-until-report text; audit misses embedded-vs-type_version.
+    Align/remint before claimable; stays PENDING p10.'
   side: noema
 history:
 - 2026-12-17T08:02:42+00:00 PLANNED->PENDING minted
+- 2026-12-17T09:54:59+00:00 PENDING->INVALIDATED A-282 embedded version != type_version (stale clone snapshot); clean remint exists/next round
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

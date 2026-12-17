@@ -1593,3 +1593,26 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T09:48:45Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T09:49:14Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T09:49:14Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T09:51:37Z"}
+{"ev": "add", "id": "A-286", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Fix PDF-RAISE10 U6 R4 pair mint: source consolidation work 74.35, cap 79 headroom 4.65 < pdf_raise_min 5 and objective >=10, infeasible both copies; mint_critique audit must compute work headroom vs raise_min before claimable", "evidence": "TestB 0448 PDF-RAISE10-U6-ravi-R4 checks 2/5 gates pass, work 74.35 headroom 4.65, S16 min 5, objective >=10; instance BLOCKED", "concept": "C318", "ts": "2026-12-17T09:53:02Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T09:54:12Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T09:54:12Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T09:54:48Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T09:54:48Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T09:55:47Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T09:55:47Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T09:56:24Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T09:56:25Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T09:56:34Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-17T09:56:34Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T09:58:17Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T09:58:17Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T09:58:34Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T09:58:34Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-17T09:58:43Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "production", "ts": "2026-12-17T09:58:43Z"}
+{"ev": "add", "id": "A-287", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "production", "what": "Fix critique commit path: jobs.py critique pass3 on PDF-LEGIBILITY-U6-noema-R10 recorded locally but ENG-COMMIT FAILED exit34 ENG-critique-05004672, so flagged pass may not land", "evidence": "TestB 0457 critique exit34 ENG-COMMIT FAILED alloc pairing/rule16-20 refusal; audit p2 clean, standards pin flag unfixed", "concept": "C188", "ts": "2026-12-17T10:01:06Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T10:01:17Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T10:01:17Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T10:01:38Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-17T10:01:39Z"}

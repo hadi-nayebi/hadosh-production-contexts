@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U3-noema-CAL7
 type_version: 16
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-03 at v16 (D31 calibration on known answers, Hadi 2026-12-16 12:53; MINTCRIT pass2 remint (CAL5 carried old resolved checks: rule V22, min 36; CAL6 objective
   wrongly said >=1080px render; flagged by lane critiques): the CAL4 noema copy sat HELD at v13 on ''V22 sourced-range research'', which has bound as the V22/V43 split, and the ravi copy ran at superseded
@@ -229,22 +229,29 @@ critique:
   by: Production
   at: '2026-12-17T08:17:29+00:00'
   verdict: flagged
-  note: audit p0 clean; 4/4 source pins match git hash-object both copies, pdf sha256 550d38bd matches check, V43/min9/render 360-430 normalised aligned objective vs checks, same input both sides; FLAGGED embedded type snapshot version:13 vs type_version:16 both copies (body steps v13), audit missed it, same fault as U2 CAL7 A-242
+  note: audit p0 clean; 4/4 source pins match git hash-object both copies, pdf sha256 550d38bd matches check, V43/min9/render 360-430 normalised aligned objective vs checks, same input both sides; FLAGGED
+    embedded type snapshot version:13 vs type_version:16 both copies (body steps v13), audit missed it, same fault as U2 CAL7 A-242
   side: ravi
 - pass: 2
   by: Context
   at: '2026-12-17T08:31:36+00:00'
   verdict: clean
-  note: audit p1 clean; type v16 current matches type_version; partner PDF-LEGIBILITY-U3-ravi-CAL7 same objective hash and same 4 source pins; held_on empty priority 5; approved PDF sha256 550d38bdc501 matches deliverable/anchor-record pin; distinct calibration objective vs CAL5/CAL6 faults named in objective
+  note: audit p1 clean; type v16 current matches type_version; partner PDF-LEGIBILITY-U3-ravi-CAL7 same objective hash and same 4 source pins; held_on empty priority 5; approved PDF sha256 550d38bdc501
+    matches deliverable/anchor-record pin; distinct calibration objective vs CAL5/CAL6 faults named in objective
   side: ravi
 - pass: 2
   by: TestB
   at: '2026-12-17T08:31:44+00:00'
   verdict: flagged
-  note: 'audit p1 clean; 4/4 source pins match git hash-object both copies (pdf 6782d2d6, anchor-record 67974f2c same blob both sides, STAMPS a22ebf4a, STANDARDS 51d0bd76), pdf sha256 550d38bd matches check pin, panel_ids identical blob, objective V43/min9/render 360-430 normalised aligned with checks, same input both sides, priority 5 held_on empty deps none; FLAGGED pass1 fault unfixed: embedded type snapshot version:13 vs type_version:16 both copies, body steps v13, audit still misses it; remint snapshot to v16 before claimable (A-242 family)'
+  note: 'audit p1 clean; 4/4 source pins match git hash-object both copies (pdf 6782d2d6, anchor-record 67974f2c same blob both sides, STAMPS a22ebf4a, STANDARDS 51d0bd76), pdf sha256 550d38bd matches check
+    pin, panel_ids identical blob, objective V43/min9/render 360-430 normalised aligned with checks, same input both sides, priority 5 held_on empty deps none; FLAGGED pass1 fault unfixed: embedded type
+    snapshot version:13 vs type_version:16 both copies, body steps v13, audit still misses it; remint snapshot to v16 before claimable (A-242 family)'
   side: ravi
 history:
 - 2026-12-17T08:10:48+00:00 PLANNED->PENDING minted
+- 2026-12-17T08:33:16+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T09:49:11+00:00 CLAIMABLE->INVALIDATED A-282 embedded version 13 != type_version 16 (clone fill carried stale type keys); remint CAL8 at v16
+kill_at: ''
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

@@ -81,7 +81,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-ravi-R10
 type_version: 12
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'PDF-FRESH-CHECK v11 round 9 (MINTCRIT pass2 remint at v12; R8 pinned v11), real owed work: unit-06 assembled PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf (sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2)
   is the next unit for approval in story order and needs a fresh check on this exact sha to form the STAMP80 packet (fresh + legibility on one sha). Same input both sides (R1 U8, R2 U10, R3 U9, R4 U12,
@@ -169,10 +169,12 @@ critique:
   by: noema-queueR384
   at: '2026-12-17T08:22:52+00:00'
   verdict: flagged
-  note: 'pass1 noema (critique empty, pass2 not yet owed): sources exist pins match pair same input; FLAG blind video_json_sha still abf1da27 vs STANDARDS cd3798bd, objective says v11 round 9 vs type_version 12 R10. Same A-229 fault as replaced rounds; stays PENDING.'
+  note: 'pass1 noema (critique empty, pass2 not yet owed): sources exist pins match pair same input; FLAG blind video_json_sha still abf1da27 vs STANDARDS cd3798bd, objective says v11 round 9 vs type_version
+    12 R10. Same A-229 fault as replaced rounds; stays PENDING.'
   side: noema
 history:
 - 2026-12-17T07:32:43+00:00 PLANNED->PENDING minted
+- 2026-12-17T09:55:30+00:00 PENDING->INVALIDATED A-282 embedded version != type_version (stale clone snapshot); clean remint exists/next round
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
