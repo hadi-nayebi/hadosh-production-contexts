@@ -3438,3 +3438,10 @@
 {"ev": "add", "id": "A-508", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "repair or invalidate PDF-APPLY U6 R6 pair: depends_on STAMP80 R1 CANCELLED + APPLY R5 INVALIDATED while held_on waits STAMP80 R10 DONE not in deps; fill hadi_verdict/held_minutes/maker_run", "evidence": "Production 1826 critique pass1 flagged ENG-critique-18285992 queued; audit HELD p1 C2/C32/C38/C43, ravi R6 same stale deps", "concept": "C321", "ts": "2026-12-17T23:29:13Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T23:31:06Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T23:31:06Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T23:32:08Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T23:32:09Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T23:32:10Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T23:32:22Z"}
+{"ev": "add", "id": "A-509", "job": "sz-tldr-5min", "kind": "LANE", "resp": "allocation", "what": "D64 claim-deadline fallback unreachable: lane_wake exits 5 on critique debt before other_side_cands, Ravi ready 0 while Noema ready 33-36 oldest eligible 253m; rank D64 beside/ahead of critique or interleave", "evidence": "sprint1822 mint/pickup worker: lane_wake main critique block exit5 before other-side; Context critique_cands 9 other-side oldest PDF-FRESH-CHECK-U9-noema-R13 253m; no --instance selector", "concept": "C188", "ts": "2026-12-17T23:32:33Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T23:33:38Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "growth", "ts": "2026-12-17T23:33:39Z"}

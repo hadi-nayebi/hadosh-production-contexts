@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "ENG-critique-18333697",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-APPLY-U6-ravi-R6.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-APPLY-U6-ravi-R6",
+  "enqueued_at": 1797550419.1887414
+ },
+ {
+  "job_id": "TLDR-1822",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2033.lock",
+   "hq/inbox_ravi/r-2033.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint wake note r-2033 + asks A-509",
+  "enqueued_at": 1797550428.0316162
+ },
+ {
+  "job_id": "SWEEP-1834",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2032.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
