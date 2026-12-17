@@ -81,7 +81,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-noema-R7
 type_version: 11
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: PDF-ASSEMBLE-U6-ravi-REG1
 objective: 'PDF-FRESH-CHECK v11 round 7, real owed work: unit-06 assembled PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG1/unit-06.pdf (sha256 4428eba0004f60f546b7a0b58f11c099b7e9bd59e2b6728957118994f026e3b9)
   is the next unit for approval in story order and needs a fresh check on this exact sha to form the STAMP80 packet (fresh + legibility on one sha). Same input both sides (R1 U8, R2 U10, R3 U9, R4 U12,
@@ -163,6 +163,8 @@ input_sha: b47d41111d5ca4e14d315e8c6cecb1f54a11690f
 history:
 - 2026-12-17T05:56:07+00:00 PLANNED->PENDING minted
 - 2026-12-17T05:56:55+00:00 PENDING->HELD waiting PDF-ASSEMBLE-U6-ravi-REG1
+- '2026-12-17T06:08:56+00:00 HELD->INVALIDATED FONT-0110: pinned PDF-ASSEMBLE-U6-ravi-REG1 PDF uses DejaVuSans captions, banned by PDF-LEGIBILITY v16 (V5), so the Unit 6 stamp packet (fresh+legibility on
+  one sha) can never pass on it; remint on PDF-ASSEMBLE-U6-ravi-REG3 sealed PDF (caption_font V44 PatrickHand-Regular)'
 held_count: 1
 ---
 

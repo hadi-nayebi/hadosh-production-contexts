@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U12S3P8-noema-REG3
+result: SUBMITTED plate P8-plate.png and byte-identical P8.png (1920x1080, draft_brief, no lettering), blank P8-mask.png, provenance with full shas; viewed plate: river token lower-left with one thick glowing thread into bank token, hair-thin thread from small plain stone token beside it side by side, dark void, no text/letters/balloons, one scene no split/inset; extra small tokens and repeated bank tokens carry the every-word/again-and-again purpose, left for reviewer on composition axis.

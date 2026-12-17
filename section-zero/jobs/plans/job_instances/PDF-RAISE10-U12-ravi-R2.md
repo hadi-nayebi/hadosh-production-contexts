@@ -98,8 +98,9 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U12-ravi-R2
 type_version: 9
-lifecycle: HELD
-held_on: 'input fault: no HADI_FEEDBACK exists for unit-12 (only U1-U6 have it), so this round can never run as minted; correct input is unit-06 once PDF-ASSEMBLE-U6-ravi-REG1 seals and PDF-LEGIBILITY-U6-ravi-R9 is DONE (U6 has Hadi feedback 2026-12-14) -> remint RAISE10 on U6; also chain_makers unresolvable (producing ASSEMBLE maker_run empty)'
+lifecycle: INVALIDATED
+held_on: 'input fault: no HADI_FEEDBACK exists for unit-12 (only U1-U6 have it), so this round can never run as minted; correct input is unit-06 once PDF-ASSEMBLE-U6-ravi-REG1 seals and PDF-LEGIBILITY-U6-ravi-R9
+  is DONE (U6 has Hadi feedback 2026-12-14) -> remint RAISE10 on U6; also chain_makers unresolvable (producing ASSEMBLE maker_run empty)'
 objective: 'Test round R2 PDF-RAISE10 v9 (accept_output false): raise unit-12 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/unit-12.pdf (sha256 30c767fc778bbb7b2a51eb43d44d38de367c4fe5b2ace41176ca436c642f00e4;
   pdfscore 66) toward stamp-ready by >=10. HELD until ready_when met; owed work named in held_on, never faked CLAIMABLE.'
 source:
@@ -157,6 +158,8 @@ input_sha: 98b61069811052f77d3f6bfd8d1d09efbf5178c1
 held_count: 1
 history:
 - 2026-12-17T05:15:22+00:00 PLANNED->HELD minted
+- '2026-12-17T06:11:10+00:00 HELD->INVALIDATED RAISE10U6-0110: unrunnable input - no HADI_FEEDBACK for this unit (only U1-U6 have it), chain_makers unresolvable; remint R1/R2 both sides on unit-06 once
+  PDF-ASSEMBLE-U6-ravi-REG3 is DONE and its LEGIBILITY round passes (script ~/workspace/scratch/font/mint_raise10_u6.py)'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10

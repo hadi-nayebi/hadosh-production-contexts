@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U6-noema-R9
 type_version: 16
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: PDF-ASSEMBLE-U6-ravi-REG1
 objective: 'LEGIBILITY test round 9 unit-06 at v16, noema side: judge the unit-06 assembled PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG1/unit-06.pdf (sha256 4428eba0004f60f546b7a0b58f11c099b7e9bd59e2b6728957118994f026e3b9,
   real owed input, never legibility-judged) for the STAMP80 packet on one sha; per-panel verdicts at the V43 pin, panel_ids from SEG-IMAGE U6S1-S4 pages.json (10 panels); test output not accepted into production
@@ -230,6 +230,8 @@ input_sha: 7c3f9831a70bb942365c5f5aa20aced0759d7b65
 history:
 - 2026-12-17T05:56:25+00:00 PLANNED->PENDING minted
 - 2026-12-17T05:56:55+00:00 PENDING->HELD waiting PDF-ASSEMBLE-U6-ravi-REG1
+- '2026-12-17T06:09:27+00:00 HELD->INVALIDATED FONT-0110: pinned PDF (ASSEMBLE U6 REG1) carries DejaVuSans captions in the minted banned_fonts set, fail by construction; remint on PDF-ASSEMBLE-U6-ravi-REG3
+  sealed PDF (V44 font)'
 held_since: '2026-12-17T05:56:55+00:00'
 held_count: 1
 ---

@@ -67,6 +67,59 @@ SHA_ALIASES = {
 # Bare `sha` pairs with the primary document path of the fill.
 BARE_SHA_SIBLINGS = ("pdf", "asset_path", "pdf_path", "file", "path")
 
+# C413 stage inputs for judges (Hadi 2026-12-16 12:53 "use your half built
+# production system"; deviation round 9, agreed both leads): a judge /
+# calibration instance is minted on the half-built artifact at the stage it
+# consumes -- presence of that stage's inputs is required, approval/final
+# status is NOT (an assembled-but-unapproved PDF is a valid FRESH-CHECK /
+# LEGIBILITY input; requiring APPROVED would starve calibration). Each group
+# is any-of fill/resolve keys; a fill missing a whole group is refused at
+# mint/enqueue/claim-consume (lane_wake calls validate_entry), naming the
+# missing stage input, instead of burning a lane run that discovers it.
+JUDGE_STAGE_INPUTS = {
+    "PDF-LEGIBILITY": (
+        ("assembled-or-anchor PDF", ("pdf_file", "pdf", "pdf_path", "unit_pdf")),
+        ("panel identity (panel_ids/record)", ("panel_ids", "record_file", "panel_list")),
+    ),
+    "PDF-FRESH-CHECK": (
+        ("assembled PDF", ("pdf", "pdf_path", "pdf_file", "unit_pdf")),
+        ("segments panel_list", ("panel_list", "segments", "segments_file")),
+        ("assemble panel_map", ("panel_map",)),
+        ("assemble record", ("assemble_record", "record_file")),
+    ),
+    "PDF-STAMP80": (
+        ("candidate PDF", ("unit_pdf", "pdf", "pdf_path", "pdf_file")),
+        ("legibility verdict at this sha",
+         ("legibility_checklist", "legibility_note", "legibility_instance")),
+        ("pdfscore file", ("pdf_score_file",)),
+    ),
+    "PDF-FINAL100": (
+        ("candidate PDF", ("unit_pdf", "pdf", "pdf_path", "pdf_file")),
+        ("segments", ("segments", "segments_file", "panel_list")),
+        ("stamp80 instance", ("stamp_instance",)),
+    ),
+}
+
+
+def _stage_input_errors(tid, iid, fill):
+    """[error] for judge fills missing a consuming-stage input group."""
+    groups = JUDGE_STAGE_INPUTS.get(tid)
+    if not groups:
+        return []
+    resolve = fill.get("resolve") if isinstance(fill.get("resolve"), dict) else {}
+    errs = []
+    for label, keys in groups:
+        def present(k):
+            v = fill.get(k, resolve.get(k))
+            return v not in (None, "", [], {})
+        if not any(present(k) for k in keys):
+            errs.append(
+                f"{iid}: {tid} missing stage input '{label}' "
+                f"(need one of {', '.join(keys)} in fill/resolve) -- mint it "
+                f"on the half-built artifact at the stage {tid} consumes "
+                f"(C413); approval/final status is not required")
+    return errs
+
 
 class Tree:
     """Read-only view of one landed git tree (repo + ref), cached lookups."""
@@ -241,6 +294,7 @@ def validate_entry(entry, tree):
                 errs.append(f"{iid}: {field} stale pin for {path}: "
                             f"pinned sha256 {pin} != head sha256 {head256} "
                             f"(head blob {blob}) -- repin from landed head")
+    errs += _stage_input_errors(tid, iid, fill)
     for k in INPUT_PATH_KEYS:
         p = fill.get(k)
         if isinstance(p, str) and "/" in p and not _bad_path(p):
@@ -487,6 +541,32 @@ def selftest():
                         source=[{"path": pdf}])
         errs = validate_entry({"type": "T", "fill": unpinned}, tree)
         run("unpinned source refused", any("unpinned" in e for e in errs), errs)
+
+        # C413 planted: half-built (unapproved assembled) stage inputs pass;
+        # a judge fill missing its consuming-stage input is refused by name.
+        half = dict(fresh, instance_id="PDF-FRESH-CHECK-U10-ravi-CAL1",
+                    panel_list=tr, panel_map=tr, assemble_record=tr)
+        errs = validate_entry({"type": "PDF-FRESH-CHECK", "fill": half}, tree)
+        run("C413 half-built FRESH-CHECK stage inputs accepted",
+            not any("stage input" in e for e in errs), errs)
+        nostage = dict(half, instance_id="PDF-FRESH-CHECK-U10-ravi-CAL2")
+        del nostage["panel_map"]
+        errs = validate_entry({"type": "PDF-FRESH-CHECK", "fill": nostage}, tree)
+        run("C413 FRESH-CHECK without panel_map refused, stage named",
+            any("missing stage input 'assemble panel_map'" in e for e in errs), errs)
+        leg = dict(fresh, instance_id="PDF-LEGIBILITY-U10-ravi-CAL1",
+                   panel_ids=["anchor-p2"])
+        errs = validate_entry({"type": "PDF-LEGIBILITY", "fill": leg}, tree)
+        run("C413 LEGIBILITY pdf+panel_ids accepted (anchor/half-built)",
+            not any("stage input" in e for e in errs), errs)
+        leg2 = dict(fresh, instance_id="PDF-LEGIBILITY-U10-ravi-CAL2")
+        errs = validate_entry({"type": "PDF-LEGIBILITY", "fill": leg2}, tree)
+        run("C413 LEGIBILITY without panel identity refused",
+            any("missing stage input 'panel identity" in e for e in errs), errs)
+        stamp = dict(fresh, instance_id="PDF-STAMP80-U10-ravi-R1")
+        errs = validate_entry({"type": "PDF-STAMP80", "fill": stamp}, tree)
+        run("C413 STAMP80 without legibility/score stage inputs refused",
+            sum("missing stage input" in e for e in errs) == 2, errs)
 
         dead = Tree(repo, "refs/does/not/exist")
         errs = validate_entry({"type": "T", "fill": fresh}, dead)

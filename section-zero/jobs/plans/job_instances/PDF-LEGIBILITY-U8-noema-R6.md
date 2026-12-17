@@ -233,12 +233,18 @@ history:
 - 2026-12-17T05:01:24+00:00 CLAIMABLE->CLAIMED by Reviews-2358
 - 2026-12-17T05:04:01+00:00 CLAIMED->RUNNING
 - 2026-12-17T05:04:01+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U8-noema-R6/checklist.json
+- '2026-12-17T06:10:32+00:00 SUBMITTED->SUBMITTED review reassigned ravi-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T05:04:01+00:00, age 67m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 kill_at: '2026-12-17T05:21:24+00:00'
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: 07031905ef1d04c75f1dabb61f2cc6471a9a4fea
 seal_output: plans/job_instances/PDF-LEGIBILITY-U8-noema-R6/checklist.json
+reassigned_from: ravi-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T05:04:01+00:00, age 67m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T06:10:32+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

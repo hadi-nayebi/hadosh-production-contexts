@@ -1,0 +1,13 @@
+session_id: ctx-worker-20261217-0106-52239
+01:06:48 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+01:06:51 step 1 EXIT 0 fetched muse/sz-jobs
+01:06:55 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0106 --side ravi --claim
+01:08:06 step 2 EXIT 0 claim output saved
+01:08:14 step 3 RUN read instance+type+submit+provenance
+01:08:19 step 3 EXIT 0 instance IN_REVIEW maker TestB-0005 side-review yes
+01:08:19 step 4 RUN read brief+prompt; rerun 5 deliverable checks
+01:08:47 step 4 EXIT 0 checks 5/5 seam 0.422 inset 0.156
+01:08:47 step 5 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+01:08:55 step 5 EXIT 0 open asks 17 lens production
+01:08:55 DECIDE review pass recommendation: checks 5/5, composition matches brief, no text, no forbidden traits
+01:09:10 step 6 RUN python3 plans/context/jobcommit.py TLDR-0106 "Context 0106 fallback review PDF-PANEL-IMAGE-U7S2P3-ravi-REG1" --files plans/hq/lane_wakeup/Context/20261217-0106.md plans/hq/lane_wakeup/Context/20261217-0106.session.log plans/hq/asks.jsonl --author ravi

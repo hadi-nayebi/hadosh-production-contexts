@@ -1,0 +1,21 @@
+session_id: ctx-worker-20261217-0102-6a82163a
+01:03:49 DECIDE worker PART A only; stamp 20261217-0102 from scheduled wake; read OPS-LANE-WAKEUP v14
+01:03:53 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%H %ci %s' FETCH_HEAD; ls -t plans/hq/lane_wakeup/Context/ | head -8
+01:03:55 step 1 EXIT 0 see fetch output in scratch ctx-0102-fetch.txt; prev files listed
+01:03:58 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0102 --side ravi --claim
+01:04:42 step 2 EXIT 0 lane_wake output in scratch ctx-0102-claim.txt
+01:04:48 step 3 RUN sed instance PDF-SEG-DRAFT-U12S3-ravi-REG3; find deliverables; cat submit
+01:04:48 step 3 EXIT 0 instance+files+submit read
+01:04:53 step 4 RUN python3 parse instance deliverable checks verbatim via shell; git hash-object sources vs pinned sha
+01:04:53 step 4 EXIT 0 checks+source sha printed above
+01:05:00 step 5 RUN cat draft.json context_pack transcript B100; check2 apostrophe-repaired logic; standards sha history grep
+01:05:00 step 5 EXIT 0 draft/context/transcript sampled; check2 repaired result above
+01:05:06 step 6 RUN asks seen/open/lens; grep standards sha mismatch precedent
+01:05:06 step 6 EXIT 0 asks+lens above
+01:05:31 DECIDE verdict yes for agent stamp: checks logic 5/5 verbatim 4/5 A-148, sampled P7-P9 exact, axis empty correct, no readout dropped; standards pin drift is concurrent 01:03 update not maker fault, worker does not stamp
+01:05:31 step 7 RUN asks.py add standards pin drift
+01:05:32 step 7 EXIT 0 ask add above
+01:05:59 step 8 RUN write TLDR plans/hq/lane_wakeup/Context/20261217-0102.md
+01:05:59 step 8 EXIT 0 TLDR 20261217-0102.md written
+01:06:05 step 9 RUN python3 plans/context/jobcommit.py TLDR-0102 Context wakeup 0102 review PDF-SEG-DRAFT-U12S3-ravi-REG3 --files instance draft briefs submit TLDR log asks --author ravi
+01:06:06 step 9 EXIT 0 jobcommit TLDR-0102 above

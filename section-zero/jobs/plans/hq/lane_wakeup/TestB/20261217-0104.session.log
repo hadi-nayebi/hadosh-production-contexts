@@ -1,0 +1,38 @@
+session_id: 10a162f4-0bd0-4582-9f1c-8c383b48281d
+01:05:10 step 1 RUN ls TestB lane dir; read OPS-LANE-WAKEUP.md head
+01:05:10 step 1 EXIT 0 type v14 read; latest 0101 no resp yet
+01:05:10 step 2 RUN head 0101 session log; cat 0101 TLDR
+01:05:10 step 2 EXIT 0 previous wake fallback review OPS-LANE-WAKEUP-ravi-R1 checks 0/2
+01:05:10 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+01:05:13 step 3 EXIT 0 fetch done
+01:05:18 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0104 --side ravi --claim
+01:06:10 step 4 EXIT 0 picker done see scratch/testb-0104-pick.txt
+01:06:19 step 5 RUN read instructions file TestB-0104 claim (544 lines)
+01:06:19 step 5 EXIT 0 PDF-ASSEMBLE v13 REG3 caption_font PatrickHand-Regular objective read
+01:06:19 step 6 RUN sed instance front matter + history files heads
+01:06:28 step 6 EXIT 0 fills read expected_pages 4 panel_count 10 caption_font PatrickHand-Regular score held79; instance dir absent locally
+01:06:28 step 7 RUN inspect pages.json x4 segments.json REG1 record
+01:06:34 step 7 EXIT 0 panels P1-P10 images+lettering in pages files; segments S1-S4 no scene_id so scene lines are segment ids
+01:06:34 step 8 RUN pdftotext REG1 pdf; check panel image files exist; font file sha
+01:06:41 step 8 EXIT 0 REG1 layout read; all 10 panel images exist; font sha matches V44 file_sha256
+01:06:41 step 9 RUN check PatrickHand cmap for leq/arrow glyphs; read history instance heads
+01:06:51 step 9 EXIT 0 PatrickHand has leq but NOT arrow U+2192; history instances DONE
+01:06:51 step 10 RUN probe matplotlib PatrickHand arrow glyph fallback pdffonts/pdftotext
+01:07:05 step 10 EXIT 0 probe single font PatrickHand-Regular emb/sub/uni yes extraction verbatim arrow; glyph visually missing so draw vector arrow overlay
+01:07:05 step 11 RUN pdfinfo REG1 page size; render REG1 p2 thumb size check
+01:07:32 step 11 EXIT 0 REG1 A4 portrait 4 pages; panel images 1920x1080
+01:07:32 step 12 RUN python3 ~/workspace/scratch/assemble_u6_reg3.py
+01:07:58 step 12 EXIT 0 assembly built see record.txt
+01:08:03 step 13 RUN pdftoppm render p1 p2 for visual check
+01:08:19 step 13 EXIT 0 looked p1 score block + arrow overlay visible; p2 panels upright captions under own panels
+01:08:19 step 14 RUN pdf_checks panel-map --emit; write submit note
+01:08:19 step 14 EXIT 0 panel_map emitted submit note written
+01:08:25 step 15 RUN all 8 deliverable checks verbatim from instance yaml
+01:08:26 step 15 EXIT 0 checks done see TLDR
+01:08:31 step 16 RUN jobs.py seal help then seal instance
+01:08:38 step 16 EXIT 0 sealed
+01:08:48 step 17 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+01:09:07 step 18 RUN asks.py add arrow glyph ask C084
+01:09:26 step 18 EXIT 0 ask A-189 added
+01:09:26 step 19 RUN write TLDR 20261217-0104.md with open-ask lines lens asks; jobcommit TLDR-B0104
+01:09:34 step 19 EXIT 0 jobcommit TLDR-B0104 queued

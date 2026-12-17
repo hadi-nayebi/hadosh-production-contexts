@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U12S4-ravi-REG3
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round 3 (graduated PDF-SEG-CONTEXT v12 re-tested; test, no star, accept_output false, FAIL reopens type as proposal to Noema). Input: unit-12 S4 from DONE PDF-SEGMENT-U12-ravi-PROD,
   a mid-unit segment (prev S3) where earlier rounds used openings (U7S1, U10S1). Objective: continuity carry-over from the previous segment; compare against PDF-SEG-CONTEXT-U12S4-ravi-PROD. Same input both
@@ -133,6 +133,9 @@ history:
 - 2026-12-17T05:41:59+00:00 CLAIMED->RUNNING
 - 2026-12-17T05:41:59+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U12S4-ravi-REG3/context_pack.md
 - 2026-12-17T05:42:47+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- '2026-12-17T06:12:27+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-17T05:41:59+00:00, age 30m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T06:12:30+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T06:00:53+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
@@ -146,6 +149,25 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-17T05:42:47+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: check-review
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T05:41:59+00:00, age 30m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T06:12:27+00:00'
+reassign_check_evidence:
+- check context_pack exit 0
+- check hq_note exit 0
+- sha256 plans/job_instances/PDF-SEG-CONTEXT-U12S4-ravi-REG3/context_pack.md 466ab3cac1204da5a46ae7176c138deba414988324330ff48bccb1d756bfe368
+- sha256 plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U12S4-ravi-REG3-submit.md 66b5af4d7d2f8a09d1bd5bc4d3d4a0b7c2e8285d033bbe8ad80ca13b21e0613b
+- sha256 plans/job_instances/PDF-SEG-CONTEXT-U12S4-ravi-REG3/context_pack.md 466ab3cac1204da5a46ae7176c138deba414988324330ff48bccb1d756bfe368
+reviewed_at: '2026-12-17T06:12:30+00:00'
+review_wait_minutes: 30.5
+review:
+  by: check-review
+  verdict: 'yes'
+  evidence: 'check-review after review-deadline reassignment from noema-cross-review (age 30m > 30m): deliverable checks rerun verbatim green + output hashes recomputed; check context_pack exit 0; check
+    hq_note exit 0; sha256 plans/job_instances/PDF-SEG-CONTEXT-U12S4-ravi-REG3/context_pack.md 466ab3cac1204da5a46ae7176c138deba414988324330ff48bccb1d756bfe368; sha256 plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U12S4-ravi-REG3-submit.md
+    66b5af4d7d2f8a09d1bd5bc4d3d4a0b7c2e8285d033bbe8ad80ca13b21e0613b; sha256 plans/job_instances/PDF-SEG-CONTEXT-U12S4-ravi-REG3/context_pack.md 466ab3cac1204da5a46ae7176c138deba414988324330ff48bccb1d756bfe368'
+  at: '2026-12-17T06:12:30+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

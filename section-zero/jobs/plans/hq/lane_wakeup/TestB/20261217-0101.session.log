@@ -1,0 +1,20 @@
+session_id: a811fa44-a5ca-4e99-a452-a511bf9b38bf
+01:02:01 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+01:02:03 step 1 EXIT 0 fetch done
+01:02:06 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0101 --side ravi --claim
+01:03:19 step 2 EXIT 0 picker done see scratch
+01:03:23 step 3 RUN sed instance fm + ls deliverable
+01:03:23 step 3 EXIT 0 instance read
+01:03:32 step 4 RUN python yaml extract deliverable checks verbatim and run
+01:03:32 step 4 EXIT 0 checks rerun verbatim 0/2
+01:03:42 step 5 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+01:03:43 step 5 EXIT 0 asks done
+01:03:53 step 6 RUN asks add repeats A-179/A-180/A-178
+01:03:54 step 6 EXIT 0 asks added
+01:04:10 step 7 RUN write TLDR file 20261217-0101.md
+01:04:10 step 7 EXIT 0 TLDR written
+01:04:15 step 8 RUN jobcommit TLDR-B0101
+01:04:16 step 8 EXIT 0 jobcommit done
+01:04:22 step 8 EXIT 35 jobcommit REFUSED instance not in --files (correction of line above)
+01:04:22 step 9 RUN jobcommit TLDR-B0101 with instance file
+01:04:26 step 9 EXIT 0 QUEUED TLDR-B0101 depth 8

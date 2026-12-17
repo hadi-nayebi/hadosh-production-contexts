@@ -1,0 +1,48 @@
+{
+ "panels": [
+  {
+   "panel_id": "P11",
+   "beat_ids": [
+    "B104"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P11",
+     "text": "Pick one, and the sentence grows by a word."
+    },
+    {
+     "panel_id": "P11",
+     "text": "Then every word looks back again, borrows again, and the next guess points somewhere new."
+    }
+   ],
+   "effect": "One new blank glowing tile joins the end of a row of blank tiles while thin threads loop back from every tile to the earlier ones and one bright point of light appears beyond the row in the dark.",
+   "purpose": "picking one word grows the sentence and the looking back and borrowing runs again for the next guess",
+   "panel_brief": "Purpose: picking one word grows the sentence and the looking back and borrowing runs again for the next guess. Single full-frame generated image, one continuous scene, no sub-panels, no collage, in a dark void: a horizontal row of plain blank cream tiles floating in real 3D, one new tile settling into place at the right-hand end of the row, thin glowing threads arcing back from each tile toward the earlier tiles on the left, and one small bright point of light hovering beyond the row, every tile surface blank with no readable marks anywhere.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U13S5-noema-REG4/briefs/P11.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U13S5-noema-REG4/briefs/P11.prompt.txt"
+  },
+  {
+   "panel_id": "P12",
+   "beat_ids": [
+    "B104.1"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P12",
+     "text": "Word by word, that's how a model writes."
+    },
+    {
+     "panel_id": "P12",
+     "text": "Every answer you've read from a chatbot was built this way."
+    }
+   ],
+   "effect": "Blank tiles are added one at a time to a growing curved row in the dark, the thin threads between them redrawing with each addition until the row stretches across the frame.",
+   "purpose": "word by word is how a model writes",
+   "panel_brief": "Purpose: word by word is how a model writes. Single full-frame generated image, one continuous scene, no sub-panels, no collage, in a dark void: a long gently curving row of plain blank cream tiles floating in real 3D and stretching across the frame, the newest tile at the far end still glowing warmly as it settles in, thin glowing threads linking each tile back to the ones before it, every tile surface blank with no readable marks anywhere.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U13S5-noema-REG4/briefs/P12.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U13S5-noema-REG4/briefs/P12.prompt.txt"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+session_id: prod-worker-20261217-0102-a1
+01:02:56 step 1 RUN git fetch fresh muse/sz-jobs in repo
+01:02:59 step 1 EXIT 0 fetch done see scratch
+01:03:09 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0102 --side ravi --run-kind production --claim >scratch/prod0102-claim.out
+01:04:13 step 2 EXIT 0 CLAIMED PDF-SEG-DRAFT-U13S5-noema-REG4 other-side test
+01:04:13 step 3 RUN sed -n 1,180p instructions file
+01:04:27 step 4 RUN read context_pack segments transcript history
+01:04:57 step 4 EXIT 0 context read; STANDARDS sha drift noted
+01:04:57 DECIDE proceed: 3 content sources match pins, picker injected fresh standards; stale standards pin is finding F3 not HELD
+01:04:57 step 5 RUN write draft.json briefs prompts submit via python
+01:05:03 step 6 RUN deliverable checks extracted from instance front matter
+01:05:19 step 6 EXIT 0 checks 5/5 substance check2 shell syntax exit2 repeat A-177
+01:05:19 step 7 RUN jobs.py seal PDF-SEG-DRAFT-U13S5-noema-REG4
+01:05:26 step 7 EXIT 0 sealed SUBMITTED ENG-seal-01052014 queued
+01:05:26 step 8 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+01:06:03 step 8 EXIT 0 asks seen/open lens allocation; added A-185
+01:06:03 step 9 RUN write TLDR 20261217-0102.md and jobcommit TLDR-P0102
+01:06:09 step 9 EXIT 0 TLDR written, committing queued TLDR-P0102

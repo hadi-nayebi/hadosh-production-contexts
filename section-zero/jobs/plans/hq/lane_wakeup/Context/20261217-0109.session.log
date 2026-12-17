@@ -1,0 +1,23 @@
+session_id: ctx-worker-20261217-0109-87788
+01:09:54 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+01:09:55 step 1 EXIT 0 warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home
+01:09:59 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0109 --side ravi --claim
+01:10:40 step 2 EXIT 0 claim output saved 46 lines
+01:10:45 step 3 RUN sed -n '1,120p' plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2.md; ls -la plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/ plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2.files/
+01:10:45 step 3 EXIT 0 instance front matter and files listed
+01:10:49 step 4 RUN cat brief P5.txt provenance submit.md; sed -n '140,220p' instance
+01:10:49 step 4 EXIT 0 brief provenance submit read
+01:10:54 step 5 RUN python3 scratch runner: parse deliverables checks from instance and run each verbatim
+01:11:03 step 5 EXIT 0 5/5 checks exit 0
+01:11:09 step 6 RUN git hash-object source files + sha256 plate/image + cmp plate image
+01:11:09 step 6 EXIT 0 source blob shas listed plate=image
+01:11:21 step 7 RUN grep -n -i 'arrow|direction|conver' plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P5.prompt.txt
+01:11:21 step 7 EXIT 0 skill and prompt read for direction semantics
+01:11:34 step 8 RUN python3 read draft.json P5 record
+01:11:34 step 8 EXIT 0 draft context read
+01:11:40 step 9 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+01:11:41 step 9 EXIT 0 asks seen open lens captured
+01:11:54 step 10 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind LANE --resp truth --concept C314 (arrow-direction floor)
+01:11:54 step 10 EXIT 0 ask added or refused
+01:12:09 DECIDE recommend verdict no: 13 heads point outward, brief/balloon say arrows draw together into shared direction; count/text/checks pass, direction is composition not look
+01:12:33 step 11 RUN python3 plans/context/jobcommit.py TLDR-0109 "Context 0109 fallback review PDF-PANEL-IMAGE-U7S3P5-ravi-REG2 recommend no direction" --files plans/hq/lane_wakeup/Context/20261217-0109.md plans/hq/lane_wakeup/Context/20261217-0109.session.log plans/hq/asks.jsonl --author ravi

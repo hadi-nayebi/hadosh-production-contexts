@@ -615,6 +615,16 @@
     "context": "A4-landscape unit PDF pages, 4-panel comic layout"
    },
    "source": "proposed range, Ravi 2026-12-16 MAIN-1800v: min 9 = Hadi's LETTERING_STANDARD floor 10 pt on the 841.92 pt A4 page (12.8 px em x 0.70 cap ratio), below every approved U1-U5 page (31 pages, page-median x-height 6.2-9.0 = cap ~9.9-14.4); typical 11 = approved median (x 6.8) = LETTERING_STANDARD main 12 pt = comic print norm 6-8 pt on a 6.625 in trim (cap 9.5-12.7). Reading-science finding for Hadi: at full page width on a portrait phone this is ~1/3 of critical print size, fluent on a laptop full screen or a phone zoomed to one panel. Detail context/standards_research/V22-lettering.md"
+  },
+  {
+   "id": "V44",
+   "rule": "Typed lettering in an assembled unit PDF (captions, page-1 text) uses the approved Unit 1 hand-lettering font, embedded and subset; default sans (Helvetica, DejaVuSans, Arial, LiberationSans) is never the lettering font. Key equals the PDF-ASSEMBLE fill name caption_font, so the jobs.py r-984 F1 mint gate (fill naming a standards key must equal its value) refuses any other pin, either side on both round sides; PDF-LEGIBILITY bans the default-sans set (V5).",
+   "key": "caption_font",
+   "value": "PatrickHand-Regular",
+   "status": "proposed",
+   "file": "plans/context/units/unit-01/fonts/PatrickHand-Regular.ttf",
+   "file_sha256": "0f173b3e6cb6d1af25babf7f0057c5ac4ee11f9992b0469bb817e967ef4ad0fc",
+   "source": "Approved Unit 1 (Hadi 100%): context/units/unit-01/build_pdf.py FONT_FILES + dyslexic-typography-spec.md letter with vendored OFL Patrick Hand/Kalam/Comic Neue; V5 (Hadi 2026-12-14) handwritten dyslexia-friendly lettering; PDF-LEGIBILITY v13 r11-5 banned default-sans. Replaces the unsourced ASSEMBLE v12 mint default DejaVuSans (comparability pin only), which made every assembled PDF fail LEGIBILITY by construction (U10 R8 25/25 fail on font, size passed). Ravi FONT fix 2026-12-17 01:05. Canonical pdffonts name verified with matplotlib pdf backend fonttype 42: PHKOUJ+PatrickHand-Regular emb yes sub yes. Typed captions remain provisional vs hand-lettered balloons (D31/D40)."
   }
  ],
  "structure": [
