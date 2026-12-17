@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U7S1-ravi-REG1
 type_version: 18
-lifecycle: CLAIMABLE
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round (Hadi 2026-12-16 23:38-23:42, graduated type re-tested): run_kind test, earns no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL
   reopens the type (proposal to Noema, not settled). PDF-SEG-DRAFT v18 draft unit-07 S1 panels P1,P2 (B066,B067) from PDF-SEG-CONTEXT-U7S1-ravi-R4 context pack. Owed work: unit-07 S1 has no production draft
@@ -154,13 +154,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-0011
+claimed_at: '2026-12-17T05:13:09+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T05:16:04+00:00'
+own_minutes: 2.9
 attempts: 0
 side: ravi
 run_kind: test
@@ -188,7 +188,30 @@ input_sha: 20337a5f8bb6add9b2888bed6d819e0abe3e7b45
 history:
 - 2026-12-17T04:57:39+00:00 PLANNED->PENDING minted
 - 2026-12-17T05:00:38+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T05:13:09+00:00 CLAIMABLE->CLAIMED by Context-0011
+- 2026-12-17T05:16:04+00:00 CLAIMED->RUNNING
+- 2026-12-17T05:16:04+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U7S1-ravi-REG1/draft.json
+- 2026-12-17T05:18:02+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- '2026-12-17T05:52:25+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T05:16:04+00:00, age 36m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+kill_at: '2026-12-17T05:33:09+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
+skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+seal_output: plans/job_instances/PDF-SEG-DRAFT-U7S1-ravi-REG1/draft.json
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: panels P1/P2 drafted floor-area/age labels, sealed SUBMITTED, Context 0011
+  at: '2026-12-17T05:18:02+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-17T05:18:02+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T05:16:04+00:00, age 36m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T05:52:25+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

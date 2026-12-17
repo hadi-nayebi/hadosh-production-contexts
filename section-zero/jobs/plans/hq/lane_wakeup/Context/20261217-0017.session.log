@@ -1,0 +1,40 @@
+session_id: ctx-worker-20261217-0017-fbf77c50
+00:18:11 step 1 RUN cat ~/workspace/custom-skills/bounded_agent_jobs/SKILL.md; cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+00:18:11 step 1 EXIT 0 read skill+type 181 lines
+00:18:16 step 2 RUN sed -n "80,181p" ~/workspace/scratch/ctx-0017-types.txt
+00:18:16 step 2 EXIT 0 type body read
+00:18:26 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+00:18:28 step 3 EXIT 0 warning: The last gc run reported the following. Please correct the root cause
+00:18:38 step 4 RUN ls -l ~/workspace/section-zero/repo/.git/shallow.lock ~/workspace/section-zero/repo/.git/gc.log; ps aux | grep -E "[g]it (fetch|gc|repack)"
+00:18:38 step 4 EXIT 0 lock/process check done
+00:18:44 step 5 RUN ls plans/hq/lane_wakeup/Context/ | tail -30
+00:18:44 step 5 EXIT 0 previous lane files listed
+00:18:51 step 6 RUN cat plans/hq/lane_wakeup/Context/20261217-0011.md plans/hq/lane_wakeup/Context/20261217-0011-resp.md
+00:18:51 step 6 EXIT 0 previous pair read
+00:19:06 step 7 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+00:19:06 step 7 EXIT 0 asks seen/open captured
+00:19:13 step 8 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+00:19:13 step 8 EXIT 0 lens production
+00:19:22 step 9 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0017 --side ravi --claim
+00:19:40 step 10 RUN cat plans/hq/ASK_CONTRACT.md
+00:19:40 step 10 EXIT 0 ask contract 30 lines
+00:19:46 step 9 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-ASSEMBLE-U6-ravi-REG1'] ESCALATION resp-debt Context debt=5 oldest 20261216-0944: builde
+00:19:56 step 11 RUN grep -l "^picked: none" plans/hq/lane_wakeup/Context/2026121*.md | tail -3; cat plans/hq/lane_wakeup/Context/20261217-0017.session.log
+00:19:56 step 11 EXIT 0 picked-none examples+log listed
+00:20:04 step 12 RUN cat plans/hq/lane_wakeup/Context/20261216-2344.md
+00:20:04 step 12 EXIT 0 picked-none shape read
+00:20:17 step 13 RUN git status --porcelain -- plans/hq/asks.jsonl plans/hq/lane_wakeup/Context/20261217-0017.session.log; date +%H:%M:%S
+00:20:17 step 13 EXIT 0 status checked
+00:20:24 step 14 RUN ls -l plans/hq/asks.jsonl; tail -2 plans/hq/asks.jsonl
+00:20:24 step 14 EXIT 0 asks ledger checked
+00:20:48 DECIDE picked none exit 4 is a mint fault repeat of open A-47, not a new ask; resp-debt F2 routes via open A-99; no job run, no seal
+00:20:48 step 15 RUN cat > plans/hq/lane_wakeup/Context/20261217-0017.md
+00:20:48 step 15 EXIT 0 TLDR written 28 lines
+00:20:55 step 16 RUN python3 extract OPS-LANE-WAKEUP deliverable1 check, substitute report_file, run it on 20261217-0017.md
+00:20:55 step 16 EXIT 1 TLDR shape check
+00:21:02 step 17 RUN python3 extract deliverable1 check via line-anchored front matter, substitute report_file, run it
+00:21:02 step 17 EXIT 0 TLDR shape check verbatim
+00:21:13 step 18 RUN sed -i session RUN 17 to 19 in TLDR; date
+00:21:13 step 18 EXIT 0 session count corrected
+00:21:21 step 19 RUN python3 plans/context/jobcommit.py TLDR-0017 "Context 0017 lane wakeup picked none exit 4" --files plans/hq/lane_wakeup/Context/20261217-0017.md plans/hq/lane_wakeup/Context/20261217-0017.session.log plans/hq/asks.jsonl --author ravi
+00:21:22 step 19 EXIT 0 2026-12-17 00:21:22 QUEUED TLDR-0017 catalog/done (rowless): Context 0017 lane wakeup picked none exit 4 (3 files, depth 69) 

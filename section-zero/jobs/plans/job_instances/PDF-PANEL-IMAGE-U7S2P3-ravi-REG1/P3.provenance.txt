@@ -1,0 +1,11 @@
+prompt: plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-PROD/briefs/P3.prompt.txt (prompt file verbatim plus COMPUTER SPACE style anchor and one no-seam negative retry after seam 0.500, 1920x1080)
+model: Muse media.image_gen (image model, no model name exposed to worker)
+seed_or_id: 30eea21b-10a4-4d86-a6f8-9f084204718e
+plan_row: PDF-PANEL-IMAGE-U7S2P3-ravi-REG1
+cite: plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-PROD/briefs/P3.txt
+ref_kind: draft_brief
+composition_ref: plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-PROD/briefs/P3.txt
+composition_ref_sha: ccd50749c68244b24283433040c8e29923a5e0ff802398197d780f168c2ff7d6
+prompt_sha: 98291106f3622858dea63f99f44ad329905b43a4410c75b394c740b684c0a951
+plate_sha: 264b896b73a03eeccf58ed7f49a589d259b2fa17e3a33ef3b59e0e101cd335f2
+image_sha: 264b896b73a03eeccf58ed7f49a589d259b2fa17e3a33ef3b59e0e101cd335f2

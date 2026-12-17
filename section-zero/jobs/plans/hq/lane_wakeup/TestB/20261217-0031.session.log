@@ -1,0 +1,31 @@
+session_id: testb-worker-20261217003149-35f844d0
+00:31:53 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:31:55 step 1 EXIT 0 fetched muse/sz-jobs
+00:31:55 step 2 RUN cat plans/hq/lane_wakeup/TestB/20261217-0029.md plans/hq/lane_wakeup/TestB/20261217-0029-resp.md
+00:31:55 step 2 EXIT 0 previous pair read
+00:31:58 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+00:31:59 step 3 EXIT 0 asks seen/open/lens captured
+00:32:02 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0031 --side ravi --claim
+00:33:01 step 4 EXIT 0 lane_wake claim output in scratch/testb-0031-wake.txt
+00:33:08 step 5 RUN read instance+history+context_pack+segments+prior draft structure
+00:33:35 step 6 RUN write draft.json briefs prompts submit note via python
+00:33:35 step 6 EXIT 0 draft+briefs+prompts+submit written
+00:33:42 step 7 RUN python3 plans/core/jobs/jobs.py --help; seal --help
+00:33:43 step 7 EXIT 0 help read
+00:33:46 step 8 RUN python3 plans/core/jobs/jobs.py check PDF-SEG-DRAFT-U12S3-ravi-REG3
+00:33:47 step 8 EXIT 2 jobs check
+00:33:50 step 9 RUN deliverable checks verbatim via yaml extract + sh
+00:33:51 step 9 EXIT 0 checks run (exits above)
+00:33:59 step 10 RUN check2 with panel.?s? quote repair (logic proof only, type not edited)
+00:34:00 step 10 EXIT 0 repaired check2 logic proof done
+00:34:06 step 11 RUN check2 repaired panel.?s? variant
+00:34:06 step 11 EXIT 0 repaired check2 run
+00:34:10 step 12 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U12S3-ravi-REG3 --output plans/job_instances/PDF-SEG-DRAFT-U12S3-ravi-REG3/draft.json
+00:34:12 step 12 EXIT 0 seal
+00:34:20 step 13 RUN asks.py add A-153 repeat + A-134 repeat
+00:34:20 step 13 EXIT 0 asks registered
+00:34:38 DECIDE check2 verbatim exit2 is type quoting fault A-153, draft logic proven by repaired rerun exit0, seal SUBMITTED, finding routed, type not hand-edited
+00:34:38 step 14 RUN write TLDR 20261217-0031.md with open asks + lens + asks
+00:34:39 step 14 EXIT 0 TLDR written
+00:34:45 step 15 RUN python3 plans/context/jobcommit.py TLDR-B0031 --files instance+draft+briefs+submit+TLDR+sessionlog+asks --author ravi
+00:34:46 step 15 EXIT 0 jobcommit TLDR-B0031

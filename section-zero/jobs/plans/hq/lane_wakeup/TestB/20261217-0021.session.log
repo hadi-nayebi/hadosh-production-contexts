@@ -1,0 +1,52 @@
+session_id: testb-worker-20261217002154-73810
+00:22:02 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:22:03 step 1 EXIT 0 fresh git fetched
+00:22:10 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+00:22:10 step 2 EXIT 0 type read head
+00:22:18 step 3 RUN ls -t plans/hq/lane_wakeup/TestB/ | head -20
+00:22:18 step 3 EXIT 0 previous lane files listed
+00:22:24 step 4 RUN cat plans/hq/lane_wakeup/TestB/20261217-0019.md plans/hq/lane_wakeup/TestB/20261217-0019-resp.md
+00:22:24 step 4 EXIT 0 previous pair read
+00:22:31 step 5 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+00:22:32 step 5 EXIT 0 asks seen
+00:22:36 step 6 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+00:22:37 step 6 EXIT 0 asks open listed
+00:22:42 step 7 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+00:22:42 step 7 EXIT 0 lens printed
+00:22:52 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0021 --side ravi --claim
+00:23:30 step 8 EXIT 0 lane_wake claim result in scratch/testb0021-lane_wake.txt
+00:23:38 step 9 RUN cat plans/job_instances/OPS-LANE-WAKEUP-ravi-R2.md
+00:23:38 step 9 EXIT 0 instance read
+00:23:50 step 10 RUN cat plans/hq/lane_wakeup/TestB/20261216-2340.session.log plans/hq/lane_wakeup/TestB/20261217-0013.session.log
+00:23:50 step 10 EXIT 0 history logs read tails
+00:23:50 DECIDE history: no recorded mistake in tails applying beyond bound-line shapes, handoff-free stamps, queued TLDR-B id, worker_session match log
+00:24:00 step 11 RUN git hash-object source files vs pinned shas
+00:24:00 step 11 EXIT 0 source shas compared
+00:24:20 step 12 RUN python3 plans/core/jobs/jobs.py seal --help; grep OPS-LANE-WAKEUP glossary
+00:24:21 step 12 EXIT 0 seal usage + glossary ids
+00:24:27 step 13 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C147 --what Enqueue OPS-LANE-WAKEUP mint fills ahead (mint-on-claim depth short ravi2, no usable fill) --evidence TestB 0021 lane_wake MINT-ON-CLAIM OPS-LANE-WAKEUP depth short ravi2 mint_queue.json no usable fill
+00:24:27 step 13 EXIT 0 ask added
+00:24:41 step 14 RUN write TEST-OPS-LANE-WAKEUP-ravi-R2.md and 20261217-0021.md wakeup report
+00:24:41 step 14 EXIT 0 report written both paths
+00:24:50 step 15 RUN python3 plans/core/jobs/jobs.py seal OPS-LANE-WAKEUP-ravi-R2 --output plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md
+00:24:51 step 15 EXIT 0 sealed
+00:24:58 step 16 RUN deliverable checks verbatim from instance front matter
+00:24:58 step 16 EXIT 1 deliverable checks
+00:25:06 step 17 RUN deliverable checks verbatim, front matter split on delimiter lines; fix session count in reports
+00:25:07 step 17 EXIT 1 deliverable checks rerun
+00:25:15 step 18 RUN diagnose deliverable check2 split truncation
+00:25:16 step 18 EXIT 0 check2 diagnosis
+00:25:25 step 19 RUN python3 plans/core/jobs/jobs.py --help; glossary WAKEUP/check concepts
+00:25:26 step 19 EXIT 0 jobs help + concepts
+00:25:33 step 20 RUN asks add check2 split fault; jobs.py state --help
+00:25:33 step 20 EXIT 0 ask added + state help
+00:25:45 step 21 RUN jobs.py state OPS-LANE-WAKEUP-ravi-R2 BLOCKED; update reports checks/stamps/findings/session
+00:25:46 step 21 EXIT 1 BLOCKED + reports corrected
+00:25:54 step 22 RUN update reports to blocked shape, engine transition refusal finding
+00:25:55 step 22 EXIT 0 reports corrected blocked shape
+00:26:04 step 23 RUN deliverable checks verbatim rerun after report correction
+00:26:04 step 23 EXIT 0 checks rerun 1/2 expected
+00:26:10 step 24 RUN python3 plans/context/jobcommit.py TLDR-B0021 OPS-LANE-WAKEUP-ravi-R2 wakeup report checks 1/2 check2 type fault --files instance TEST report stamp report session log asks.jsonl --author ravi
+00:26:10 step 24 EXIT 0 jobcommit queued
+00:26:16 step 25 RUN grep lifecycle/claimed_by instance; ls report files; cat stamp report
+00:26:16 step 25 EXIT 0 verified queued not landed

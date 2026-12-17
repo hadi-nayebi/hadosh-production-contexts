@@ -1,0 +1,69 @@
+session_id: prod0032-24ec6194
+00:32:40 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?; git rev-parse --short=12 FETCH_HEAD
+00:32:43 step 1 EXIT 0 fetch_exit:0
+00:32:46 step 2 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py seen --job sz-prod-lane-tldr
+00:32:46 step 2 EXIT 0 seen
+00:32:50 step 3 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py open --job sz-prod-lane-tldr
+00:32:50 step 3 EXIT 0 🔴 REPEATED A-49 MINT · remint ASSET-ADOPT R6 with evidence citing full asset_path verbatim, or amend type/check to accept basename+SHA · evidence: Production 1913 ASSET-ADOPT-U7T-r
+00:32:53 step 4 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+00:32:53 step 4 EXIT 0 production
+00:32:56 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0032 --side ravi --run-kind production --claim
+00:33:49 step 5 EXIT 0 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+00:34:00 step 6 RUN cat plans/job_instances/PDF-SEG-DRAFT-U12S3-ravi-PROD/briefs/P8.txt; echo ---PROMPT---; cat plans/job_instances/PDF-SEG-DRAFT-U12S3-ravi-PROD/briefs/P8.prompt.txt; echo ---SHAS---; sha256sum plans/job_instances/PDF-SEG-DRAFT-U12S3-ravi-PROD/draft.json plans/job_instances/PDF-SEG-DRAFT-U12S3-ravi-PROD/briefs/P8.txt plans/job_instances/PDF-SEG-DRAFT-U12S3-ravi-PROD/briefs/P8.prompt.txt plans/context/STANDARDS.draft.json
+00:34:00 step 6 EXIT 0 P8 plans/job_instances/PDF-SEG-DRAFT-U12S3-ravi-PROD/briefs/P8.prompt.txt
+00:34:03 step 7 RUN for f in plans/job_instances/PDF-SEG-DRAFT-U12S3-ravi-PROD/draft.json plans/job_instances/PDF-SEG-DRAFT-U12S3-ravi-PROD/briefs/P8.txt plans/job_instances/PDF-SEG-DRAFT-U12S3-ravi-PROD/briefs/P8.prompt.txt plans/context/STANDARDS.draft.json; do echo "$f $(git hash-object $f)"; done; ls plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-ravi-REG3 2>&1; head -5 plans/job_types/_later/PDF-PANEL-IMAGE.md; ls plans/hq/lane_wakeup/TestB/20261217-0026.md plans/hq/lane_wakeup/TestB/20261217-0029.md plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-noema-R1.md plans/job_instances/PDF-PANEL-IMAGE-u4p2-P4-noema-R1.md 2>&1
+00:34:03 step 7 EXIT 0 plans/job_instances/PDF-SEG-DRAFT-U12S3-ravi-PROD/draft.json b0aad8238c4b64d4b14136f4e0e93756d48c0d89
+00:34:19 DECIDE generate plate attempt1 prompt-file verbatim + COMPUTER SPACE style line, 1920x1080, via media.image_gen
+00:34:43 DECIDE attempt1 rejected by worker look: many extra icon tokens/threads + photoreal, competing decoration vs brief two threads; one retry with negative line per type step2
+00:35:11 step 8 RUN mkdir -p plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-ravi-REG3 plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-ravi-REG3.files && python3 - <<PY
+from PIL import Image
+import hashlib, pathlib, shutil
+src=pathlib.Path.home()/"workspace/imagine_media/media-generation-p8-purpose-show-that-borrowing-0-1d02dee4-a171-4cd0-bd8e-66f3728ba015.webp"
+base=pathlib.Path("plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-ravi-REG3")
+im=Image.open(src).convert("RGB"); print(im.size)
+im.save(base/"P8-plate.png")
+shutil.copyfile(base/"P8-plate.png", base/"P8.png")
+Image.new("L",(1920,1080),0).save(base/"P8-mask.png")
+def sha(p): return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+brief="plans/job_instances/PDF-SEG-DRAFT-U12S3-ravi-PROD/briefs/P8.txt"
+prompt="plans/job_instances/PDF-SEG-DRAFT-U12S3-ravi-PROD/briefs/P8.prompt.txt"
+lines=[
+f"prompt: {prompt} (prompt file verbatim + COMPUTER SPACE style line, 1920x1080, attempt 2 this wake; attempt 1 discarded: extra icon tokens/threads, photoreal, competing decoration; retry added negative line naming that artifact)",
+"model: Muse media.image_gen (image model, no model name exposed to worker)",
+"seed_or_id: 1d02dee4-a171-4cd0-bd8e-66f3728ba015",
+"plan_row: PDF-PANEL-IMAGE-U12S3P8-ravi-REG3",
+f"cite: {brief}",
+"ref_kind: draft_brief",
+f"composition_ref: {brief}",
+f"composition_ref_sha: {sha(brief)}",
+f"prompt_sha: {sha(prompt)}",
+f"plate_sha: {sha(base/\"P8-plate.png\")}",
+f"image_sha: {sha(base/\"P8.png\")}",
+]
+(base/"P8.provenance.txt").write_text("\n".join(lines)+"\n")
+print("\n".join(lines))
+PY
+cat > plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-ravi-REG3.files/submit.md <<EOF
+instance: PDF-PANEL-IMAGE-U12S3P8-ravi-REG3
+result: P8 plate submitted (regression REG3, accept_output false); one generated image, dark void, river token left with one thick glowing thread into the bank token right, small plain token below with one hair-thin thread, two threads side by side, no text/lettering, no split/inset seen; image_file is plate byte-for-byte (draft_brief, lettering is PDF-SEG-IMAGE), P8-mask.png blank (no overlay for draft_brief); attempt 1 discarded (extra icon tokens and many threads, photoreal, competing decoration), attempt 2 with negative line naming that artifact
+plate: plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-ravi-REG3/P8-plate.png
+image: plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-ravi-REG3/P8.png
+provenance: plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-ravi-REG3/P8.provenance.txt
+thread_count_seen: 1 thick + 1 hair-thin
+EOF
+ls -l plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-ravi-REG3/ plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-ravi-REG3.files/
+00:35:11 step 8 EXIT 0 plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-ravi-REG3.files/:
+00:35:19 step 9 RUN python3 ~/workspace/scratch/prod0032_plate.py && ls -l plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-ravi-REG3/ plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-ravi-REG3.files/
+00:35:21 step 9 EXIT 0 (1920, 1080)
+00:35:25 step 10 RUN python3 ~/workspace/scratch/prod0032_checks.py
+00:35:35 step 10 EXIT 0 check0 exit 0 OK 1920x1080 ok
+00:35:39 step 11 RUN python3 plans/core/jobs/jobs.py --help 2>&1 | head -60
+00:35:39 step 11 EXIT 0 usage: jobs.py [-h]
+00:35:44 step 12 RUN python3 plans/core/jobs/jobs.py seal --help
+00:35:44 step 12 EXIT 0 usage: jobs.py seal [-h] --output OUTPUT [--no-commit] instance
+00:35:51 step 13 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U12S3P8-ravi-REG3 --output plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-ravi-REG3/P8.png
+00:35:52 step 13 EXIT 0 PDF-PANEL-IMAGE-U12S3P8-ravi-REG3 REGRESSION round 3 (graduated PDF-PANEL-IMAGE v9 re-tested; test, no star, accept_output false, FAIL reopens type as proposal to Noema). Input: un
+00:36:23 step 14 RUN write TLDR 20261217-0032.md with open asks + lens production
+00:36:23 step 14 EXIT 0 TLDR written
+00:36:23 step 15 RUN python3 plans/context/jobcommit.py TLDR-P0032 "PDF-PANEL-IMAGE-U12S3P8-ravi-REG3 plate sealed SUBMITTED checks 5/5" --files <instance files> <TLDR> <session log> plans/hq/asks.jsonl --author ravi
+00:36:36 step 15 EXIT 0 QUEUED TLDR-P0032 10 files depth 131

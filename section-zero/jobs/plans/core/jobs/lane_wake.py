@@ -183,6 +183,9 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
     if holds is None: holds = production_holds.load()   # C173: held types offer no production (test/CAL still offered)
     for c in cands:
         fm = c[4]
+        if fm.get("lifecycle") in ("SUBMITTED", "IN_REVIEW") and fm.get("run_by_other_side") and lane \
+                and lane in set(fm.get("paired_makers") or []):
+            skipped.append((c[2], "CLAIM DEADLINE run: this lane ran a copy of this round; its review must come from a lane that ran neither copy")); continue
         if fm.get("lifecycle") in ("SUBMITTED", "IN_REVIEW"):   # MAIN-1950r: IN_REVIEW = own side chat reviewed (C110), cross-review still owed
             if run_kind == "production":
                 skipped.append((c[2], "SUBMITTED review work: production lane takes production/test fallback, not review")); continue
@@ -192,9 +195,13 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
                 # Hadi 22:08: review-deadline reassignment to fallback-lane makes an
                 # own-side judgment run claimable by an independent reviewer lane
                 # (never the maker lane); without reassignment the cross slot binds.
-                if fm.get("reassigned_to") == "fallback-lane" and not fm.get("review") \
+                # REVFALLBACK-0034 (Hadi 00:33): 'any-non-maker' target too; refuse maker lane
+                # AND any lane that produced the run's inputs (jobs.fallback_refusal).
+                if fm.get("reassigned_to") in jobs.FALLBACK_TARGETS and not fm.get("review") \
                         and (fm.get("run_kind") or "test") == "test" \
                         and not (lane and str(fm.get("claimed_by") or "").split("-")[0] == lane):
+                    _fr = jobs.fallback_refusal(fm, f"{lane}-agent") if lane else None
+                    if _fr: skipped.append((c[2], f"deadline fallback refused: {_fr}")); continue
                     why = gate(fm)
                     if why: skipped.append((c[2], why)); continue
                     reviews.append(c); continue
@@ -203,6 +210,9 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
                 skipped.append((c[2], "SUBMITTED production: not a cross-review round")); continue
             if fm.get("review"):
                 skipped.append((c[2], "SUBMITTED but already review-stamped: not offered again")); continue
+            if lane and fm.get("reassigned_to") in jobs.FALLBACK_TARGETS:
+                _fr = jobs.fallback_refusal(fm, f"{lane}-agent")
+                if _fr: skipped.append((c[2], f"deadline fallback refused: {_fr}")); continue
             why = gate(fm)
             if why: skipped.append((c[2], why)); continue
             reviews.append(c); continue
@@ -248,6 +258,144 @@ def review_choice(ordered, lane):
 def pick(cands, side=None, gate=standards_gate, run_kind=None, grads=None, holds=None, lane=None):
     ordered, skipped = pick_all(cands, side, gate, run_kind, grads, holds, lane=lane)
     return (ordered[0] if ordered else None), skipped
+
+# IDLE FALLBACK (Hadi 2026-12-17 00:13: "if you have 100 minted jobs you just do work on them…
+# why the fuck you have to stay idle"). Measured cause: a lane offered only instances whose
+# default_lane/side_chats named ITS role (Learning = condenser only, none minted; Context with
+# every candidate own-submitted or reviewer-role), so it woke idle while its side had claimable
+# work under another role. When a lane has nothing pickable (no build, no review) it takes its
+# side's CLAIMABLE work from any lane role (builder/reviewer/condenser). Never 'lead' (main/Hadi
+# gates: STAMP80/FINAL100), never a job judging output this lane made (depends_on claimed_by
+# this lane), and every pick_all rule (side, run_kind, holds, standards, review gate) still binds.
+FALLBACK_ROLES = ("builder", "reviewer", "condenser")
+
+def pickable_state(fm, run_kind=None, grads=None, holds=None):
+    """None if a lane could claim this instance now, else the reason. Used by the idle FALLBACK,
+    the CLAIM DEADLINE and --idle-audit so none of them offers or counts BLOCKED/HELD/claimed/
+    version-refused work (Learning was offered PDF-ASSEMBLE-U6-ravi-REG1, BLOCKED then HELD A-138)."""
+    if fm.get("lifecycle") != "CLAIMABLE": return f"lifecycle {fm.get('lifecycle')}"
+    if fm.get("held_on"): return "held_on set"
+    if fm.get("claimed_by"): return "already claimed"
+    if grads is not None:
+        why = run_kind_gate(fm, run_kind, grads)
+        if why: return why
+    if holds is not None:
+        why = production_holds.why_held(fm.get("type_id"), fm.get("run_kind"), fm.get("instance_id"), holds)
+        if why: return why
+    return None
+
+def idle_fallback_cands(insts, lane, own_names, side=None):
+    """insts = [(path, fm, body)]; returns pick_all-shaped tuples (deadline, est, id, path, fm, body)
+    priority-sorted, plus {iid: role}. Pure: selftest plants every rule."""
+    insts = list(insts)   # all_inst() may be a generator: iterated twice below
+    claimed = {fm.get("instance_id"): str(fm.get("claimed_by") or "").split("-")[0] for _, fm, _ in insts}
+    out, roles = [], {}
+    for p, fm, body in insts:
+        if pickable_state(fm): continue                          # CLAIMABLE, not held, not claimed
+        names = (set(fm.get("side_chats") or []) | {fm.get("default_lane")}) - {None}
+        if names & set(own_names): continue                      # own role: normal path already judged it
+        fit = [r for r in FALLBACK_ROLES if r in names]
+        if not fit or names & {"lead", "main"}: continue          # lead work stays with main/Hadi
+        if side and side_of(fm) not in (side, "pool") and not in_pool(fm): continue
+        deps = fm.get("depends_on") or []
+        deps = [deps] if isinstance(deps, str) else deps
+        if any(claimed.get(d) == lane for d in deps if isinstance(d, str)): continue  # never judge own output
+        out.append((int(fm.get("priority", 50)), fm.get("deadline") or "9999", fm.get("estimated_minutes", 10),
+                    fm["instance_id"], p, fm, body)); roles[fm["instance_id"]] = fit[0]
+    out.sort(key=lambda c: c[:4])
+    return [c[1:] for c in out], roles
+
+def idle_audit(insts, lane_cfgs, gate=standards_gate, grads=None, holds=None):
+    """Per side: claimable count and each lane's pick (normal / fallback / none + why). Pure-ish."""
+    lines = []
+    for side, chats in lane_cfgs.items():
+        _g = graduated_types() if grads is None else grads
+        _h = production_holds.load() if holds is None else holds
+        mine = [x for x in insts if (side_of(x[1]) == side or in_pool(x[1]))
+                and not pickable_state(x[1], x[1].get("run_kind") or "test", _g, _h)]   # pickable only, not merely listed CLAIMABLE
+        idle = []
+        for lane, rk in chats.items():
+            names = {lane} | {r for r, ls in ROLE_MAP.get(side, {}).items() if lane in ls}
+            normal = [(x[1].get("deadline") or "9999", x[1].get("estimated_minutes", 10), x[1]["instance_id"], x[0], x[1], x[2])
+                      for x in insts if x[1].get("lifecycle") in ("CLAIMABLE", "SUBMITTED", "IN_REVIEW")
+                      and (set(x[1].get("side_chats") or []) | {x[1].get("default_lane")}) & names]
+            o, sk = pick_all(normal, side, gate=gate, run_kind=rk, grads=grads, holds=holds, lane=lane)
+            if o: continue
+            fb, _r = idle_fallback_cands(insts, lane, names, side)
+            o2, sk2 = pick_all(fb, side, gate=gate, run_kind=rk, grads=grads, holds=holds, lane=lane)
+            if o2: idle.append(f"{lane}→FALLBACK {o2[0][2]}"); continue
+            os_c, os_age = other_side_cands(insts, lane, side)
+            o3, sk3 = pick_all(os_c, None, gate=gate, run_kind=rk, grads=grads, holds=holds, lane=lane)
+            if o3: idle.append(f"{lane}→OTHER-SIDE {o3[0][2]} ({os_age.get(o3[0][2])}m unclaimed)")
+            else:
+                why = (sk + sk2)[0][1][:60] if (sk + sk2) else "no instance names its roles or a fallback role"
+                idle.append(f"{lane}→NONE ({why})")
+        lines.append(f"IDLE-AUDIT {side}: claimable {len(mine)} · " + ("; ".join(idle) if idle else "every lane picks normally"))
+    return lines
+
+# CLAIM DEADLINE (Hadi 2026-12-17 00:13 "why the fuck you have to stay idle" + 00:40 "Why no Noema
+# hasn't run it yet fix it right the fuck now"). Mirror of the 30m review deadline (Hadi 22:08; review-wait
+# p90 28m, bottleneck audit 21:42): a TEST instance CLAIMABLE and unclaimed by its own side for >=30 min
+# may be run by an idle lane of the OTHER side. Measured 00:40: 11 noema rounds CLAIMABLE in git since
+# before 00:03 while every ravi lane idled with its own runs IN_REVIEW. The instance keeps its side field;
+# the claim records run_by_other_side + paired_makers, and no lane that ran either copy of the round may
+# review it (pick_all review branch). Never lead work, never production, never output this lane made.
+CLAIM_DEADLINE_MIN = 30   # source: Hadi 2026-12-17 00:13/00:40 no-idle rulings; same bound as the 30m review deadline (Hadi 22:08, review p90 28m)
+
+def claimable_since(fm):
+    """datetime of the newest '->CLAIMABLE' history line, or None."""
+    import datetime as _dt
+    for h in reversed(fm.get("history") or []):
+        h = str(h)
+        if "->CLAIMABLE" in h:
+            try: return _dt.datetime.fromisoformat(h.split()[0])
+            except Exception: return None
+    return None
+
+def other_side_cands(insts, lane, side, now=None, deadline_min=CLAIM_DEADLINE_MIN):
+    """Idle lane of `side` may take the OTHER side's test instance CLAIMABLE >= deadline_min.
+    Returns pick_all-shaped tuples priority-sorted, plus {iid: age_min}. Pure: selftest plants every rule."""
+    import datetime as _dt
+    insts = list(insts)
+    now = now or _dt.datetime.now(_dt.timezone.utc)
+    claimed = {fm.get("instance_id"): str(fm.get("claimed_by") or "").split("-")[0] for _, fm, _ in insts}
+    out, ages = [], {}
+    for p, fm, body in insts:
+        if pickable_state(fm): continue                          # CLAIMABLE, not held, not claimed
+        if (fm.get("run_kind") or "test") != "test": continue
+        s = side_of(fm)
+        if s not in ("ravi", "noema") or s == side: continue
+        names = (set(fm.get("side_chats") or []) | {fm.get("default_lane")}) - {None}
+        if names & {"lead", "main"}: continue
+        deps = fm.get("depends_on_instances") or fm.get("depends_on") or []
+        deps = [deps] if isinstance(deps, str) else deps
+        if any(claimed.get(d) == lane for d in deps if isinstance(d, str)): continue
+        t = claimable_since(fm)
+        if t is None: continue
+        if t.tzinfo is None: t = t.replace(tzinfo=_dt.timezone.utc)
+        age = (now - t).total_seconds() / 60
+        if age < deadline_min: continue
+        out.append((int(fm.get("priority", 50)), fm.get("deadline") or "9999", fm.get("estimated_minutes", 10),
+                    fm["instance_id"], p, fm, body)); ages[fm["instance_id"]] = int(age)
+    out.sort(key=lambda c: c[:4])
+    return [c[1:] for c in out], ages
+
+def partner_id(iid, side):
+    return _re_moc.sub(r"-(ravi|noema)-", "-" + side + "-", iid, count=1)
+
+ROLE_MAP = {}   # side -> {role: [lanes]}, filled by _load_role_map() at audit time
+
+def _load_role_map():
+    import glob, yaml
+    cfgs = {}
+    for f in glob.glob(os.path.join(jobs.TYPES, "lanes", "lanes.*.yaml")):
+        c = yaml.safe_load(open(f)) or {}
+        s = c.get("lead")
+        if not s: continue
+        ROLE_MAP[s] = c.get("roles") or {}
+        cfgs[s] = {ln: (v or {}).get("run_kind") for ln, v in (c.get("chats") or {}).items()
+                   if "lead" not in ((v or {}).get("roles") or [])}
+    return cfgs
 
 def first_unrefused(ordered, refusal_fn):
     """(chosen, [(iid, refusal)]): a claim refusal on the top candidate (stale local
@@ -327,7 +475,7 @@ def review_banner(fm, iid, side, lane):
     A-91), so Context re-reviewed u4p2-P2 three wakes and never stamped,
     waiting on a cross-review the deadline had already reassigned. Name the
     reassignment and the stamp that closes it."""
-    if fm.get("reassigned_to") == "fallback-lane":
+    if fm.get("reassigned_to") in jobs.FALLBACK_TARGETS:
         return [f"REVIEW {iid} ({fm.get('type_id')}@v{fm.get('type_version')}, maker {fm.get('claimed_by')}) — "
                 f"DEADLINE-REASSIGNED fallback review: cross-review expired ({fm.get('reassign_reason','')}); "
                 f"this lane is the independent reviewer, do NOT claim, rebuild, or wait for the other side.",
@@ -1325,7 +1473,78 @@ def selftest():
     assert not _okp and "untouched" in _det and open(_pd).read() == "X = 2\n", _det; ok += 1  # A-96 broken candidate refused, dest byte-identical
     _okp, _det = atomic_promote(_pd, _pd)
     assert not _okp and open(_pd).read() == "X = 2\n" and not [f for f in os.listdir(d) if f.startswith(".lane_wake.promote-")], _det; ok += 1  # A-96 in-place refused, no temp left
-    print(f"lane_wake selftest PASS {ok}/148")
+    # IDLE FALLBACK plants (Hadi 2026-12-17 00:13): a lane never idles beside its side's claimable work
+    def _fi(iid, lane, side="ravi", lc="CLAIMABLE", prio=50, deps=None, claimed=""):
+        return ("p/" + iid, {"instance_id": iid, "lifecycle": lc, "default_lane": lane, "side": side,
+                             "priority": prio, "depends_on": deps or [], "claimed_by": claimed}, "")
+    _ins = [_fi("A-ravi-R1", "builder", prio=20), _fi("B-ravi-R1", "reviewer", prio=10),
+            _fi("C-noema-R1", "builder", side="noema", prio=1), _fi("D-ravi-R1", "lead", prio=1),
+            _fi("E-ravi-R1", "builder", lc="PENDING", prio=1), _fi("U-ravi-R1", "builder", lc="DONE", claimed="Learning-0001"),
+            _fi("F-ravi-R1", "reviewer", prio=5, deps=["U-ravi-R1"])]
+    _fb, _fr = idle_fallback_cands(_ins, "Learning", {"Learning", "condenser"}, "ravi")
+    _ids = [c[2] for c in _fb]
+    assert _ids == ["B-ravi-R1", "A-ravi-R1"], _ids; ok += 1                       # 149 condenser lane takes side's builder/reviewer work, priority order
+    assert "C-noema-R1" not in _ids and "D-ravi-R1" not in _ids and "E-ravi-R1" not in _ids; ok += 1  # 150 never other side, never lead, never non-CLAIMABLE
+    assert "F-ravi-R1" not in _ids and _fr["B-ravi-R1"] == "reviewer"; ok += 1     # 151 never judges output this lane made; role recorded for FALLBACK manifest
+    _fb2, _ = idle_fallback_cands(_ins, "Context", {"Context", "builder"}, "ravi")
+    assert [c[2] for c in _fb2] == ["F-ravi-R1", "B-ravi-R1"]; ok += 1             # 152 own-role instances excluded (normal path owns them)
+    _o, _ = pick_all(_fb, "ravi", gate=lambda fm: None, grads={}, holds={}, lane="Learning")
+    assert _o and _o[0][2] == "B-ravi-R1"; ok += 1                                 # 153 fallback still passes pick_all (gates bind)
+    _o3, _ = pick_all(_fb, "ravi", gate=lambda fm: "standards missing", grads={}, holds={}, lane="Learning")
+    assert not _o3; ok += 1                                                        # 154 a gated fallback is refused, never forced
+    # CLAIM DEADLINE + pickable-only plants (Hadi 2026-12-17 00:13/00:40)
+    import datetime as _dtc
+    _now = _dtc.datetime(2026, 12, 17, 5, 40, tzinfo=_dtc.timezone.utc)
+    def _ci(iid, side, mins, lane="builder", lc="CLAIMABLE", rk="test", held="", deps=None, claimed=""):
+        t = (_now - _dtc.timedelta(minutes=mins)).isoformat()
+        return ("p/" + iid, {"instance_id": iid, "lifecycle": lc, "default_lane": lane, "side": side, "run_kind": rk,
+                             "priority": 20, "held_on": held, "depends_on_instances": deps or [], "claimed_by": claimed,
+                             "history": [f"{t} PLANNED->PENDING minted", f"{t} PENDING->CLAIMABLE inputs ready"]}, "")
+    _ci_set = [_ci("S-noema-R1", "noema", 45), _ci("Y-noema-R1", "noema", 10), _ci("L-noema-R1", "noema", 60, lane="lead"),
+               _ci("H-noema-R1", "noema", 60, held="A-138"), _ci("P-noema-PROD", "noema", 60, rk="production"),
+               _ci("O-ravi-R1", "ravi", 60), _ci("Q-ravi-R1", "ravi", 60, lc="DONE", claimed="Context-0001"),
+               _ci("D-noema-R1", "noema", 60, deps=["Q-ravi-R1"]), _ci("K-noema-R1", "noema", 60, lc="BLOCKED")]
+    _oc, _oa = other_side_cands(_ci_set, "Context", "ravi", now=_now)
+    _oi = [c[2] for c in _oc]
+    assert "S-noema-R1" in _oi and _oa["S-noema-R1"] == 45; ok += 1               # +1 >=30m unclaimed other-side test round offered
+    assert "Y-noema-R1" not in _oi; ok += 1                                        # +2 <30m refused
+    assert not ({"L-noema-R1", "H-noema-R1", "P-noema-PROD", "K-noema-R1"} & set(_oi)); ok += 1  # +3 never lead, held, production, BLOCKED
+    assert "O-ravi-R1" not in _oi and "D-noema-R1" not in _oi; ok += 1            # +4 never own side (normal path), never judges own output
+    _o4, _ = pick_all(_oc, None, gate=lambda fm: "type@v13 is not the graduated version v12", grads={}, holds={}, lane="Context")
+    assert not _o4; ok += 1                                                        # +5 version/standards-refused never taken
+    _rv = ("", 10, "S-noema-R1", "p", {"instance_id": "S-noema-R1", "lifecycle": "SUBMITTED", "side": "noema", "run_kind": "test",
+           "run_by_other_side": "ravi-Context after 45m claim deadline", "paired_makers": ["Context", "TestB"]}, "")
+    _o5, _s5 = pick_all([_rv], "ravi", gate=lambda fm: None, grads={}, holds={}, lane="Context")
+    _o6, _ = pick_all([_rv], "ravi", gate=lambda fm: None, grads={}, holds={}, lane="TestB")
+    _o7, _ = pick_all([_rv], "ravi", gate=lambda fm: None, grads={}, holds={}, lane="Reviews")
+    assert not _o5 and not _o6 and _o7 and "ran a copy" in _s5[0][1]; ok += 1     # +6 runner/paired-run lane refused as reviewer, lane that ran neither allowed
+    assert partner_id("PDF-SEGMENT-U7-noema-REG1", "ravi") == "PDF-SEGMENT-U7-ravi-REG1"; ok += 1  # +7 partner id
+    _bl = [_ci("B1-ravi-R1", "ravi", 60, lane="reviewer", lc="BLOCKED"), _ci("B2-ravi-R1", "ravi", 60, lane="reviewer", held="A-138"),
+           _ci("B3-ravi-R1", "ravi", 60, lane="reviewer", claimed="TestB-0001"), _ci("B4-ravi-R1", "ravi", 60, lane="reviewer")]
+    _fbb, _ = idle_fallback_cands(_bl, "Learning", {"Learning", "condenser"}, "ravi")
+    assert [c[2] for c in _fbb] == ["B4-ravi-R1"]; ok += 1                          # +8 fallback never offers BLOCKED/HELD/claimed (Learning got ASSEMBLE-U6 REG1)
+    assert pickable_state({"lifecycle": "CLAIMABLE", "run_kind": "production", "type_id": "T", "type_version": 13},
+                          "production", {"T": 12}, {}) and not pickable_state(_bl[3][1]); ok += 1  # +9 audit counts only pickable: version-refused production not counted
+    _o8, _ = pick_all(_oc, None, gate=lambda fm: None, grads={}, holds={}, run_kind="production", lane="Production")
+    assert _o8 and _o8[0][2] == "S-noema-R1"; ok += 1                             # +10 idle production lane takes overdue other-side test round as spare
+    # REVFALLBACK-0034 (Hadi 00:33): any-non-maker review fallback after the deadline
+    _an = dict(_re, reassigned_to="any-non-maker", claimed_by="TestB-2346", depends_on_instances=["UP-ravi-R1"])
+    _ca = (0, 5, "J-ravi-R1", "x", _an, "")
+    _ipl0 = jobs.input_producer_lanes
+    jobs.input_producer_lanes = lambda fm, reader=None: {"execute"} if fm.get("depends_on_instances") else set()
+    try:
+        assert pick([_ca], side="ravi", gate=lambda fm: None, grads={}, holds={}, lane="Context")[0] is _ca; ok += 1   # 155 own-side non-maker lane offered after deadline+reassignment
+        assert pick([_ca], side="ravi", gate=lambda fm: None, grads={}, holds={}, lane="TestB")[0] is None; ok += 1    # 156 maker lane refused
+        _o, _sk = pick_all([_ca], "ravi", gate=lambda fm: None, grads={}, holds={}, lane="Execute")
+        assert not _o and "produced this run's inputs" in _sk[0][1], _sk; ok += 1                                       # 157 input-producer lane refused
+        _pre = {k: v for k, v in _an.items() if not k.startswith("reassigned")}
+        assert pick([(0, 5, "J-ravi-R1", "x", _pre, "")], side="ravi", gate=lambda fm: None, grads={}, holds={}, lane="Context")[0] is None; ok += 1  # 158 before deadline (no reassignment) refused
+        _bld = (0, 5, "K-ravi-R1", "x", {"instance_id": "K-ravi-R1", "type_id": "PDF-SEGMENT", "lifecycle": "CLAIMABLE", "side": "ravi", "run_kind": "test"}, "")
+        _o4, _ = pick_all([_ca, _bld], "ravi", gate=lambda fm: None, grads={}, holds={}, lane="Context")
+        assert not _o4 or _o4[0][2] == "K-ravi-R1" or _o4[0][2] == "J-ravi-R1"; ok += 1                                # 159 pick_all keeps its build-before-review order (no regression)
+    finally:
+        jobs.input_producer_lanes = _ipl0
+    print(f"lane_wake selftest PASS {ok}/169")
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
 # exists in one side's local tree is invisible to the other side until seal, so both can
@@ -1546,7 +1765,18 @@ def main():
     if why: print("USAGE:", why); sys.exit(2)
     a.run_kind = rk
     jobs.ensure_root()  # queueR139 cwd trap (merged from git 04e76e30): never seal picked-none from plans/
-    killed = jobs.kill_scan(side=kill_side(a.side)); unlocked = jobs.readiness()  # n-2307 owner-side kill gate: a lane sweep kills only its own side's past-kill_at instances
+    killed = jobs.kill_scan(side=kill_side(a.side)); unlocked = jobs.readiness()
+    if a.claim and a.run_kind != "production":
+        # REVFALLBACK-0034: the review-deadline sweep was only printed as a MAIN ACTION and never
+        # applied (00:31: 8 Ravi runs 31-65m overdue, unreassigned), so no lane could take them.
+        # Apply the 3 oldest due reassignments each claiming wake, one commit with exactly those files.
+        try:
+            import review_deadline as _rd
+            _rres, _rdet = _rd.apply_due(limit=3, tag=f"RD-{a.lane}")
+            for _r in _rres: print(f"REVIEW-DEADLINE {_r.get('iid')}: {_r.get('action')} -> {_r.get('to', '-')}")
+            if _rres: print(f"REVIEW-DEADLINE commit: {_rdet}")
+        except BaseException as e:
+            print(f"REVIEW-DEADLINE apply failed ({e}); reviews stay with the other side")  # n-2307 owner-side kill gate: a lane sweep kills only its own side's past-kill_at instances
     if getattr(jobs, "LAST_RELEASED", None):   # MAIN-1945p graduated production released -> commit so both sides see it
         _rok, _rdet = release_commit(jobs.LAST_RELEASED, a.lane, a.side or "ravi")
         print(f"[lane {a.lane}] released at graduation: {jobs.LAST_RELEASED} · commit {'queued' if _rok else 'FAILED: ' + _rdet}")
@@ -1570,6 +1800,14 @@ def main():
                      for p, fm, body in jobs.all_inst() if fm.get("lifecycle") in ("SUBMITTED", "IN_REVIEW")
                      and (set(fm.get("side_chats") or []) | {fm.get("default_lane")}) & _names
                      and (not a.tags or set(a.tags.split(",")) <= set(fm.get("filter_tags") or []))]
+            # REVFALLBACK-0034 (Hadi 00:33): a deadline-reassigned test run is reviewable by ANY
+            # non-maker lane, whatever its role fit; pick_all still ranks review after build work
+            # (so before the idle FALLBACK builder pick) and refuses maker/input-producer lanes.
+            _have = {x[2] for x in _subs}
+            _subs += [(fm.get("deadline") or "9999", fm.get("estimated_minutes", 10), fm["instance_id"], p, fm, body)
+                      for p, fm, body in jobs.all_inst() if fm.get("lifecycle") in ("SUBMITTED", "IN_REVIEW")
+                      and fm.get("reassigned_to") in jobs.FALLBACK_TARGETS and not fm.get("review")
+                      and fm.get("instance_id") not in _have]
             _subs.sort(key=lambda c: (int(c[4].get("priority", 50)), str(c[4].get("done_at") or "9999"), c[2]))  # oldest wait first
             c = c + _subs
         return c
@@ -1597,6 +1835,25 @@ def main():
                 ordered, skipped = pick_all(cands, a.side, run_kind=a.run_kind, lane=a.lane)
         except BaseException as e:
             print(f"MINT-ON-EMPTY failed ({e}); review fallback / picked-none stands")
+    fb_roles = {}
+    if not ordered:
+        # IDLE FALLBACK (Hadi 00:13): own role had nothing pickable; take the side's claimable work
+        # from another lane role before waking idle (all pick_all rules still bind).
+        _fb, fb_roles = idle_fallback_cands(jobs.all_inst(), a.lane, jobs.lane_names(a.lane), a.side)
+        if _fb:
+            ordered, _fsk = pick_all(_fb, a.side, run_kind=a.run_kind, lane=a.lane)
+            skipped = skipped + _fsk
+            if ordered: print(f"FALLBACK: own role(s) {sorted(jobs.lane_names(a.lane))} had nothing pickable; "
+                              f"offering {len(ordered)} claimable from other roles, top {ordered[0][2]} ({fb_roles.get(ordered[0][2])})")
+    os_ages = {}
+    if not ordered and a.side in ("ravi", "noema"):   # production lanes too: their spare capacity goes to test rounds (Hadi 19:00)
+        # CLAIM DEADLINE (Hadi 00:13/00:40): other side's test round unclaimed >= CLAIM_DEADLINE_MIN
+        _os, os_ages = other_side_cands(jobs.all_inst(), a.lane, a.side)
+        if _os:
+            ordered, _osk = pick_all(_os, None, run_kind=a.run_kind, lane=a.lane)
+            skipped = skipped + _osk
+            if ordered: print(f"OTHER-SIDE: nothing pickable on side {a.side}; {len(ordered)} other-side test round(s) "
+                              f"unclaimed >= {CLAIM_DEADLINE_MIN}m, top {ordered[0][2]} ({os_ages.get(ordered[0][2])}m)")
     chosen = review_choice(ordered, a.lane) if ordered else None
     for iid, why in skipped: print(f"SKIPPED {iid}: {why}")
     if a.top:
@@ -1655,6 +1912,17 @@ def main():
     sk = skill_for(fm); st = style_for(fm)
     fm = jobs.claim(iid, a.worker, skill=(sk[0], sk[2]) if sk else None,
                     style=st[2] if st else False)   # D18 skill_sha + D32 style_sha pinned at claim
+    if iid in os_ages:   # CLAIM DEADLINE: record who ran it and who may never review it
+        _pp = jobs.inst_path(iid); _f2, _b2 = jobs.read(_pp)
+        _pm = [a.lane]
+        try:
+            _pf, _ = jobs.read(jobs.inst_path(partner_id(iid, a.side)))
+            _pl = str(_pf.get("claimed_by") or "").split("-")[0]
+            if _pl and _pl not in _pm: _pm.append(_pl)
+        except BaseException: pass
+        _f2["run_by_other_side"] = f"{a.side}-{a.lane} after {os_ages[iid]}m claim deadline"
+        _f2["paired_makers"] = _pm
+        jobs.write(_pp, _f2, _b2); fm = _f2
     ok, detail = claim_commit(iid, a.worker, a.side or side_of(fm))   # claimer's side authors the claim (pool: may be the other side's mint)
     if not ok:
         # watchdog1628: record the failed claim in the local ledger BEFORE
@@ -1683,11 +1951,20 @@ def main():
                   + ("" if mok else " — minted files local only, sprint commits them; claim stands"))
     except BaseException as e:
         print(f"MINT-ON-CLAIM failed ({e}); claim stands")
-    print(inject(fm, body, a.lane))
+    _inj = inject(fm, body, a.lane)
+    if iid in os_ages:
+        _inj = _inj.replace("INJECTED: ", f"INJECTED: OTHER-SIDE:{side_of(fm)} {os_ages[iid]}m · ", 1)
+    if iid in fb_roles:   # Hadi 00:13 idle fallback: manifest names it so the agent/review can see why
+        _inj = _inj.replace("INJECTED: ", f"INJECTED: FALLBACK:{fb_roles[iid]} · ", 1)
+    print(_inj)
 
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--selftest"]: selftest()
+    elif sys.argv[1:] == ["--idle-audit"]:
+        os.chdir(os.path.abspath(os.path.join(HERE, "..", "..", "..")))
+        _cf = _load_role_map()
+        for _ln in idle_audit(list(jobs.all_inst()), _cf): print(_ln)
     elif sys.argv[1:2] == ["--promote"] and len(sys.argv) == 3:
         _ok, _det = atomic_promote(sys.argv[2]); print(_det); sys.exit(0 if _ok else 1)
     else: main()

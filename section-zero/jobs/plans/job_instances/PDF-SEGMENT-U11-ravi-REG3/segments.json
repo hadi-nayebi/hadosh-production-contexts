@@ -1,0 +1,170 @@
+{
+ "transcript_sha": "c327609470d750d8b2d938cd59335747ae92c1d1",
+ "unit": "unit-11",
+ "segments": [
+  {
+   "id": "S1",
+   "beats": [
+    "B095",
+    "B095.1",
+    "B095.2"
+   ],
+   "panels": [
+    {
+     "id": "P1",
+     "beats": [
+      "B095"
+     ]
+    },
+    {
+     "id": "P2",
+     "beats": [
+      "B095.1"
+     ]
+    },
+    {
+     "id": "P3",
+     "beats": [
+      "B095.2"
+     ]
+    }
+   ],
+   "consolidations": []
+  },
+  {
+   "id": "S2",
+   "beats": [
+    "B095.3",
+    "B095.4",
+    "B095.5"
+   ],
+   "panels": [
+    {
+     "id": "P4",
+     "beats": [
+      "B095.3"
+     ]
+    },
+    {
+     "id": "P5",
+     "beats": [
+      "B095.4"
+     ]
+    },
+    {
+     "id": "P6",
+     "beats": [
+      "B095.5"
+     ]
+    }
+   ],
+   "consolidations": []
+  },
+  {
+   "id": "S3",
+   "beats": [
+    "B096",
+    "B096.1"
+   ],
+   "panels": [
+    {
+     "id": "P7",
+     "beats": [
+      "B096"
+     ]
+    },
+    {
+     "id": "P8",
+     "beats": [
+      "B096.1"
+     ]
+    }
+   ],
+   "consolidations": []
+  },
+  {
+   "id": "S4",
+   "beats": [
+    "B097",
+    "B097.1",
+    "B097.2",
+    "B097.3"
+   ],
+   "panels": [
+    {
+     "id": "P9",
+     "beats": [
+      "B097"
+     ]
+    },
+    {
+     "id": "P10",
+     "beats": [
+      "B097.1",
+      "B097.2"
+     ]
+    },
+    {
+     "id": "P11",
+     "beats": [
+      "B097.3"
+     ]
+    }
+   ],
+   "consolidations": [
+    {
+     "panel": "P10",
+     "beats": [
+      "B097.1",
+      "B097.2"
+     ],
+     "why": "lantern sentence joins total carrying story"
+    }
+   ]
+  },
+  {
+   "id": "S5",
+   "beats": [
+    "B098",
+    "B098.1"
+   ],
+   "panels": [
+    {
+     "id": "P12",
+     "beats": [
+      "B098"
+     ]
+    },
+    {
+     "id": "P13",
+     "beats": [
+      "B098.1"
+     ]
+    }
+   ],
+   "consolidations": []
+  },
+  {
+   "id": "S6",
+   "beats": [
+    "B098.2",
+    "B098.3"
+   ],
+   "panels": [
+    {
+     "id": "P14",
+     "beats": [
+      "B098.2"
+     ]
+    },
+    {
+     "id": "P15",
+     "beats": [
+      "B098.3"
+     ]
+    }
+   ],
+   "consolidations": []
+  }
+ ]
+}

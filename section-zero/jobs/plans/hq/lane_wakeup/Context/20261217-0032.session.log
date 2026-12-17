@@ -1,0 +1,42 @@
+session_id: ctx-worker-20261217-0032-a1
+00:32:25 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:32:27 step 1 EXIT 0 fresh git fetch muse/sz-jobs
+00:32:31 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+00:32:31 step 2 EXIT 0 read OPS-LANE-WAKEUP type
+00:32:33 step 3 RUN ls -t plans/hq/lane_wakeup/Context/*.md | head -6
+00:32:34 step 3 EXIT 0 previous Context wakeup files listed
+00:32:36 step 4 RUN cat plans/hq/lane_wakeup/Context/20261217-0029.md plans/hq/lane_wakeup/Context/20261217-0029-resp.md
+00:32:36 step 4 EXIT 0 previous wakeup+resp read
+00:32:40 step 5 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+00:32:40 step 5 EXIT 0 asks seen
+00:32:42 step 6 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+00:32:43 step 6 EXIT 0 asks open listed
+00:32:45 step 7 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+00:32:45 step 7 EXIT 0 lens printed
+00:32:48 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0032 --side ravi --claim
+00:33:49 step 8 EXIT 0 lane_wake claim result in scratch ctx-0032
+00:33:57 step 9 RUN cat plans/job_instances/PDF-SEG-DRAFT-U13S5-ravi-REG4.md
+00:33:57 step 9 EXIT 0 instance read claimed_by check
+00:34:01 step 10 RUN cat history files (6) + context_pack + segments S5 + transcript B104 grep
+00:34:02 step 10 EXIT 0 history+inputs read
+00:34:04 step 11 RUN git hash-object 4 source paths vs pinned shas
+00:34:04 step 11 EXIT 0 source shas compared
+00:34:14 step 12 RUN ls prior draft.json examples; head one
+00:34:14 step 12 EXIT 0 draft shape example read
+00:34:23 DECIDE purpose per panel = visual-note claim verbatim from pack; axis_labels empty, no axes shown; one glow element per panel per skill floors
+00:34:23 step 13 RUN python3 scratch writer draft+briefs+prompts+submit note
+00:34:23 step 13 EXIT 0 deliverables written
+00:34:28 step 14 RUN run 5 deliverable checks verbatim from instance front matter
+00:34:28 step 14 EXIT 0 checks run verbatim (per-check exits in output)
+00:34:34 step 15 RUN check2 halves separately (jq half, python half with apostrophe fixed in scratch copy only)
+00:34:35 step 15 EXIT 0 check2 halves result
+00:34:38 step 16 RUN python3 plans/core/jobs/jobs.py seal --help
+00:34:39 step 16 EXIT 0 seal usage
+00:34:42 step 17 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U13S5-ravi-REG4 --output plans/job_instances/PDF-SEG-DRAFT-U13S5-ravi-REG4/draft.json
+00:34:45 step 17 EXIT 0 seal result
+00:34:52 step 18 RUN grep checks/findings Context 0011 TLDR (same check2 fault precedent)
+00:34:52 step 18 EXIT 0 precedent read
+00:35:09 step 19 RUN write TLDR 20261217-0032.md
+00:35:09 step 19 EXIT 0 TLDR written
+00:35:15 step 20 RUN python3 plans/context/jobcommit.py TLDR-0032 Context wakeup PDF-SEG-DRAFT-U13S5-ravi-REG4 submitted --files instance+draft+briefs+submit+TLDR+session+asks --author ravi
+00:35:17 step 20 EXIT 0 jobcommit TLDR-0032 result

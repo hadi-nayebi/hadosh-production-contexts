@@ -1,0 +1,70 @@
+{
+ "panels": [
+  {
+   "panel_id": "P7",
+   "beat_ids": [
+    "B100.2"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P7",
+     "text": "It's still adding, but not one simple sum anymore."
+    },
+    {
+     "panel_id": "P7",
+     "text": "Every word takes a little from every word before it, and its direction keeps turning."
+    }
+   ],
+   "effect": "Thin glowing threads run from every plain chip back to every earlier chip in the row, and every chip arrow turns together toward a new pointing direction.",
+   "purpose": "threads from every word to every earlier word; whole sentence re-points at once",
+   "panel_brief": "Purpose: threads from every word to every earlier word; whole sentence re-points at once. Single full-frame generated image, one continuous scene, no sub-panels, no collage, in a dark void: a row of plain blank chips floating in real 3D, each chip carrying one glowing arrow, fine bright threads linking every chip back to every earlier chip, all arrows caught mid-turn toward new directions, every surface blank with no readable marks anywhere.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U12S3-ravi-REG3/briefs/P7.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U12S3-ravi-REG3/briefs/P7.prompt.txt"
+  },
+  {
+   "panel_id": "P8",
+   "beat_ids": [
+    "B100.3"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P8",
+     "text": "Not every word lends the same amount."
+    },
+    {
+     "panel_id": "P8",
+     "text": "River lends a lot. \"The\" lends almost nothing."
+    }
+   ],
+   "effect": "One thick bright thread pours from a blue watery chip into the bank chip while one hair-thin thread barely reaches it from the smallest plain chip, thread thickness alone showing how much each lends.",
+   "purpose": "thread thickness shows how much is borrowed, never labelled",
+   "panel_brief": "Purpose: thread thickness shows how much is borrowed, never labelled. Single full-frame generated image, one continuous scene, no sub-panels, no collage, in a dark void: plain blank chips in real 3D with glowing arrows, a blue watery chip on the left sending one thick bright thread into a central chip, the smallest plain chip sending one hair-thin thread that barely reaches it, the contrast in thread thickness unmistakable, every surface blank with no readable marks anywhere.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U12S3-ravi-REG3/briefs/P8.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U12S3-ravi-REG3/briefs/P8.prompt.txt"
+  },
+  {
+   "panel_id": "P9",
+   "beat_ids": [
+    "B100.4"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P9",
+     "text": "And they don't look back just once."
+    },
+    {
+     "panel_id": "P9",
+     "text": "Again and again, each word looks back, and its meaning gets deeper."
+    }
+   ],
+   "effect": "Three stacked rows of plain chips repeat the looking-back threads row over row, and in each lower row the bank chip arrow settles further toward the blue watery family.",
+   "purpose": "stacked copies of the sentence, threads redrawn on each; bank's arrow settles further into the river family",
+   "panel_brief": "Purpose: stacked copies of the sentence, threads redrawn on each; bank's arrow settles further into the river family. Single full-frame generated image, one continuous scene, no sub-panels, no collage, in a dark void: three stacked rows of plain blank chips in real 3D, fine glowing threads running backward along every row, one central chip arrow in each row turning progressively toward a blue watery cluster, deepest and most settled in the lowest row, every surface blank with no readable marks anywhere.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U12S3-ravi-REG3/briefs/P9.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U12S3-ravi-REG3/briefs/P9.prompt.txt"
+  }
+ ]
+}

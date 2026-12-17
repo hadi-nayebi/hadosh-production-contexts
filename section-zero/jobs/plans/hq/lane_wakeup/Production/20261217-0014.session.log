@@ -1,0 +1,24 @@
+session_id: prod0014-20261217-worker-c7
+00:13:54 step 1 RUN cd ~/workspace/section-zero/polish && date '+%Y%m%d-%H%M %H:%M:%S %Z' && sed -n '1,260p' plans/job_types/ops/OPS-LANE-WAKEUP.md && printf '\n---RESPONSIBILITIES---\n' && sed -n '1,200p' plans/job_types/lanes/RESPONSIBILITIES.md
+00:13:54 step 1 EXIT 0 OPS-LANE-WAKEUP v14 and responsibilities read
+00:14:00 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 FETCH_HEAD; ls latest Production wake files
+00:14:01 step 2 EXIT 0 FETCH_HEAD c6e68c436dbe12d3a6d1ac2a8f132ef19eabbd7c; stderr shallow.lock/gc.log repack fatal [L:engine]
+00:14:05 step 3 RUN cat plans/hq/lane_wakeup/Production/20261217-0006.md and 20261217-0006-resp.md
+00:14:05 step 3 EXIT 0 previous wake paired with resp; resp-debt none apparent
+00:14:19 step 4 RUN date; mkdir -p plans/hq/lane_wakeup/Production ~/workspace/scratch; ls 20261217-0013*
+00:14:19 step 4 EXIT 0 stamp 20261217-0014 free
+00:14:42 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0014 --side ravi --run-kind production --claim
+00:15:07 step 5 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+00:14:50 step 6 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+00:14:50 step 6 EXIT 0 seen; 11 open asks (10 REPEATED A-49 A-54 A-86 A-96 A-111 A-122 A-123 A-125 A-135 A-140, plus A-146); lens truth
+00:15:25 step 7 RUN head PIPELINE.md and GRADUATED_COVERAGE.md; inspect PDF-ASSEMBLE-U11/U6-ravi-PROD front matter
+00:15:25 step 7 EXIT 0 PIPELINE gen 2026-12-17T05:04:26Z counts ravi/production claimable 2 (PDF-ASSEMBLE U6/U11 PROD) while picker refuses both v13 unproven; coverage gaps 0, 15 held
+DECIDE picked none is caught up on claimable graduated production; bottleneck is PDF-ASSEMBLE v13 confirmation, not minting
+00:15:55 step 8 RUN asks.py add WORKER C316 PDF-ASSEMBLE v13 confirmation
+00:15:55 step 8 EXIT 0 A-147 registered
+00:16:05 step 9 RUN write plans/hq/lane_wakeup/Production/20261217-0014.md picked-none MINIMAL
+00:16:05 step 9 EXIT 0 report written
+00:16:31 step 10 RUN tldr_flaw_check.py on wakeup report; bound-line count check
+00:16:31 step 10 EXIT 0 tldr_flaw_check is a different TLDR format (refused flaw/action/owner lines, not applicable); bound lines each exactly once, first line and stamps shape ok
+00:16:38 step 11 RUN python3 plans/context/jobcommit.py TLDR-P0014 "Production 0014 picked none caught up" --files plans/hq/lane_wakeup/Production/20261217-0014.md plans/hq/lane_wakeup/Production/20261217-0014.session.log plans/hq/asks.jsonl --author ravi
+00:16:43 step 11 EXIT 0 QUEUED TLDR-P0014 catalog/done rowless, 3 files, depth 47

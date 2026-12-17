@@ -1,0 +1,189 @@
+{
+ "transcript_sha": "488d3f029de7db0a78ede58e71da295b69a67f91",
+ "unit": "unit-13",
+ "segments": [
+  {
+   "id": "S1",
+   "beats": [
+    "B103",
+    "B103.1"
+   ],
+   "panels": [
+    {
+     "id": "P1",
+     "beats": [
+      "B103"
+     ]
+    },
+    {
+     "id": "P2",
+     "beats": [
+      "B103.1"
+     ]
+    }
+   ],
+   "consolidations": []
+  },
+  {
+   "id": "S2",
+   "beats": [
+    "B103.2",
+    "B103.3",
+    "B103.4"
+   ],
+   "panels": [
+    {
+     "id": "P3",
+     "beats": [
+      "B103.2"
+     ]
+    },
+    {
+     "id": "P4",
+     "beats": [
+      "B103.3",
+      "B103.4"
+     ]
+    }
+   ],
+   "consolidations": [
+    {
+     "panel": "P4",
+     "beats": [
+      "B103.3",
+      "B103.4"
+     ],
+     "why": "camera rises to surface where guess point appears"
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "beats": [
+    "B103.5",
+    "B103.6",
+    "B103.7"
+   ],
+   "panels": [
+    {
+     "id": "P5",
+     "beats": [
+      "B103.5",
+      "B103.6"
+     ]
+    },
+    {
+     "id": "P6",
+     "beats": [
+      "B103.7"
+     ]
+    }
+   ],
+   "consolidations": [
+    {
+     "panel": "P5",
+     "beats": [
+      "B103.5",
+      "B103.6"
+     ],
+     "why": "slow zoom shrinks area around candidate words"
+    }
+   ]
+  },
+  {
+   "id": "S4",
+   "beats": [
+    "B103.8",
+    "B103.9"
+   ],
+   "panels": [
+    {
+     "id": "P7",
+     "beats": [
+      "B103.8"
+     ]
+    },
+    {
+     "id": "P8",
+     "beats": [
+      "B103.9"
+     ]
+    }
+   ],
+   "consolidations": []
+  },
+  {
+   "id": "S5",
+   "beats": [
+    "B104",
+    "B104.1"
+   ],
+   "panels": [
+    {
+     "id": "P9",
+     "beats": [
+      "B104"
+     ]
+    },
+    {
+     "id": "P10",
+     "beats": [
+      "B104.1"
+     ]
+    }
+   ],
+   "consolidations": []
+  },
+  {
+   "id": "S6",
+   "beats": [
+    "B104.2",
+    "B104.3"
+   ],
+   "panels": [
+    {
+     "id": "P11",
+     "beats": [
+      "B104.2"
+     ]
+    },
+    {
+     "id": "P12",
+     "beats": [
+      "B104.3"
+     ]
+    }
+   ],
+   "consolidations": []
+  },
+  {
+   "id": "S7",
+   "beats": [
+    "B104.4",
+    "B104.5",
+    "B104.6"
+   ],
+   "panels": [
+    {
+     "id": "P13",
+     "beats": [
+      "B104.4"
+     ]
+    },
+    {
+     "id": "P14",
+     "beats": [
+      "B104.5"
+     ]
+    },
+    {
+     "id": "P15",
+     "beats": [
+      "B104.6"
+     ]
+    }
+   ],
+   "consolidations": []
+  }
+ ]
+}

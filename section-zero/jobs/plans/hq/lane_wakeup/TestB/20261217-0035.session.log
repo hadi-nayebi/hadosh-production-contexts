@@ -1,0 +1,32 @@
+session_id: testb-worker-20261217003543-d1ba8184
+00:35:43 step 0 RUN ls lane dir + date; read previous pair 0031 log+TLDR
+00:35:43 step 0 EXIT 0 stamp 20261217-0035, previous pair shape read
+00:35:48 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:35:49 step 1 EXIT 0 fetch muse/sz-jobs; stderr: warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home/hatch/workspace/section-zero/repo/.git/shallow.lock': File exists.  Another git process seems to be
+00:35:52 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+00:35:52 step 2 EXIT 0 OPS-LANE-WAKEUP type read
+00:35:55 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+00:35:55 step 3 EXIT 0 asks seen/open/lens captured to scratch/testb-0035-asks.txt
+00:36:02 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0035 --side ravi --claim
+00:37:15 step 4 EXIT 0 lane_wake output in scratch/testb-0035-wake.txt
+00:37:23 step 5 RUN sed -n '40,130p' scratch/testb-0035-wake.txt; cat plans/job_instances/PDF-SEGMENT-U11-ravi-REG3.md
+00:37:23 step 5 EXIT 0 instance+history head read
+00:37:32 step 6 RUN read history 6 files + skill + transcript + compartment unit.id + standards panels_per_page
+00:37:33 step 6 EXIT 0 history+skill+transcript read, source hashes printed
+00:37:45 step 7 RUN cat plans/job_instances/PDF-SEGMENT-U6-ravi-REG2/segments.json; ls plans/context/units/unit-10/ 2>/dev/null; grep -rn panels_per_page plans/context/STANDARDS.draft.json | head
+00:37:45 step 7 EXIT 0 schema example + panels_per_page read
+DECIDE boundaries independent (U11 PROD not read): S1 B095-B095.2 zoom-out world, words+arrows land on boat; cut at B095.3 idea turns phrase->dictionary. S2 B095.3-B095.5 definitions as equations, training solves; cut at B096 world changes to word-swap experiment. S3 B096-B096.1 swap travel->store, container family; cut at B097 scale turns words->sentences. S4 B097-B097.3 sentences stack, lantern joins, scale to paragraphs/book same stacking world; cut at B098 idea turns text->prompt/context window. S5 B098-B098.1 prompt lands, window total tilts; cut at B098.2 turn to steering promise + catch hinge. S6 B098.2-B098.3 outro hinge to attention. Panels one per distinct picture; only B097.1+B097.2 share a panel (lantern sentence joins, total turns carrying story, no new picture in .2) with consolidation why.
+00:38:05 step 8 RUN write segments.json + submit note via python (assert flat beats == transcript table order)
+00:38:05 step 8 EXIT 0 segments.json+submit note written
+00:38:11 step 9 RUN deliverable checks verbatim via yaml extract + sh (3 checks)
+00:38:12 step 9 EXIT 0 deliverable checks run (exits above)
+00:38:16 step 10 RUN compare boundaries vs PDF-SEGMENT-U11-ravi-PROD segments.json (post-cut)
+00:38:16 step 10 EXIT 0 boundary comparison printed
+00:38:20 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-SEGMENT-U11-ravi-REG3 --output plans/job_instances/PDF-SEGMENT-U11-ravi-REG3/segments.json
+00:38:41 step 11 EXIT 0 seal
+00:38:59 step 12 RUN asks.py add A-134 repeat + new hinge-ambiguity ask C004
+00:39:00 step 12 EXIT 0 asks registered
+00:39:20 step 13 RUN write TLDR 20261217-0035.md with open asks + lens + asks
+00:39:20 step 13 EXIT 0 TLDR written
+00:39:24 step 14 RUN python3 plans/context/jobcommit.py TLDR-B0035 --files instance+segments+submit+TLDR+sessionlog+asks --author ravi
+00:39:26 step 14 EXIT 0 jobcommit TLDR-B0035

@@ -1,0 +1,48 @@
+{
+ "panels": [
+  {
+   "panel_id": "P11",
+   "beat_ids": [
+    "B104"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P11",
+     "text": "Pick one, and the sentence grows by a word."
+    },
+    {
+     "panel_id": "P11",
+     "text": "Then every word looks back again, borrows again, and the next guess points somewhere new."
+    }
+   ],
+   "effect": "The newly joined blank chip pulses once at the end of the row, thin glowing threads between the chips redraw over the longer row, and one bright point appears on the faint curved surface ahead of the row.",
+   "purpose": "chosen word joins; threads redraw over the longer sentence; new point on the surface",
+   "panel_brief": "chosen word joins; threads redraw over the longer sentence; new point on the surface. Single full-frame generated image, one continuous scene, no sub-panels, no collage, in a dark computer-space void: a horizontal row of plain blank glowing chips floating in darkness, one new blank chip joining at the right-hand end of the row, thin glowing threads arcing between the chips and redrawing over the longer row, and one bright point glowing on a faint curved surface ahead of the row, every chip surface blank with no readable marks anywhere.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U13S5-ravi-REG4/briefs/P11.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U13S5-ravi-REG4/briefs/P11.prompt.txt"
+  },
+  {
+   "panel_id": "P12",
+   "beat_ids": [
+    "B104.1"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P12",
+     "text": "Word by word, that's how a model writes."
+    },
+    {
+     "panel_id": "P12",
+     "text": "Every answer you've read from a chatbot was built this way."
+    }
+   ],
+   "effect": "Blank chips join one at a time at the end of the growing arc in a repeating loop, the threads between chips redraw after each join, and the newest chip glows at the arc end.",
+   "purpose": "loop runs 3-4 times, sentence writing itself",
+   "panel_brief": "loop runs 3-4 times, sentence writing itself. Single full-frame generated image, one continuous scene, no sub-panels, no collage, in a dark computer-space void: a long curving arc of plain blank glowing chips floating in darkness, the arc growing as one new blank chip joins at its end, thin glowing threads arcing between the chips, the newest chip at the arc end glowing brighter than the rest, every chip surface blank with no readable marks anywhere.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U13S5-ravi-REG4/briefs/P12.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U13S5-ravi-REG4/briefs/P12.prompt.txt"
+  }
+ ]
+}

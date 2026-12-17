@@ -81,7 +81,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U13-ravi-R6
 type_version: 11
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'PDF-FRESH-CHECK v11 round 6, real owed work: unit-13 assembled PDF plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf (sha256 a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770)
   has no fresh check yet and needs one before pdfscore can score unit-13 toward the 80 gate; independently score it against transcript/visual/structure standards. Same input both sides (R1 U8, R2 U10, R3
@@ -146,11 +146,27 @@ history:
 - 2026-12-17T04:54:23+00:00 CLAIMABLE->CLAIMED by TestB-2352
 - 2026-12-17T04:58:47+00:00 CLAIMED->RUNNING
 - 2026-12-17T04:58:47+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R6/fresh_status_a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770.json
+- 2026-12-17T05:00:59+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- '2026-12-17T05:37:59+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T04:58:47+00:00, age 39m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 kill_at: '2026-12-17T05:14:23+00:00'
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 seal_output: plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R6/fresh_status_a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770.json
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: checks 4/4, done 0.810 off 16
+  at: '2026-12-17T05:00:59+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-17T05:00:59+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T04:58:47+00:00, age 39m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T05:37:59+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

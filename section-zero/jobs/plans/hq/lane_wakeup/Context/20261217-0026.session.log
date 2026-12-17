@@ -1,0 +1,18 @@
+session_id: d2ac57ce-9b35-444f-bd39-9fdca7e6eeaa
+00:27:02 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit=$?
+00:27:03 step 1 EXIT 0 fetch attempted, see output
+00:27:08 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+00:27:08 step 2 EXIT 0 seen
+00:27:08 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+00:27:08 step 3 EXIT 0 open asks captured
+00:27:08 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+00:27:08 step 4 EXIT 0 lens
+00:27:13 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0026 --side ravi --claim
+00:27:30 step 5 EXIT 4 lane_wake output captured scratch/ctx0026-lanewake.txt
+00:27:39 step 6 RUN grep -c ^SKIPPED ~/workspace/scratch/ctx0026-lanewake.txt; grep SKIPPED ~/workspace/scratch/ctx0026-lanewake.txt | sed "s/.*: //" | sort | uniq -c; date +%H:%M:%S
+00:27:39 step 6 EXIT 0 skipped counts above
+00:27:39 DECIDE picked none exit 4: no new ask, reprint A-47 per never-reword rule; lens communication finding from resp-debt A-99
+00:27:51 step 7 RUN write plans/hq/lane_wakeup/Context/20261217-0026.md TLDR picked-none
+00:27:51 step 7 EXIT 0 TLDR written
+00:27:51 step 8 RUN python3 plans/context/jobcommit.py TLDR-0026 "Context wakeup picked none exit4" --files plans/hq/lane_wakeup/Context/20261217-0026.md plans/hq/lane_wakeup/Context/20261217-0026.session.log plans/hq/asks.jsonl --author ravi
+00:27:52 step 8 EXIT 0 jobcommit queued TLDR-0026

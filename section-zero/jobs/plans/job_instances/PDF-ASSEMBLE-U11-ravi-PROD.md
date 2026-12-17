@@ -105,8 +105,8 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U11-ravi-PROD
 type_version: 13
-lifecycle: CLAIMABLE
-held_on: ''
+lifecycle: HELD
+held_on: 'C173 calibration hold (production_holds.json, re-held 00:07 r-1447) + pinned type_version 13 vs graduated_version 12: remint at graduated version or prove v13 first'
 objective: 'ASSEMBLE production Unit 11: every segment SEG-IMAGE DONE (S1-S6, 14 panels), segments.json DONE, score pinned at mint from pdfscore 11, caption_font DejaVuSans; production pool ravi side, CLAIMABLE
   lane pick, no hand run; ASSEMBLE hold released 2026-12-16 23:47 (Noema n-2370 + Ravi r-1428)'
 source:
@@ -205,7 +205,11 @@ input_sha: c95bf4748d44f3f0307ca2582a877c35abfa76b7
 history:
 - 2026-12-17T04:53:21+00:00 PLANNED->PENDING minted
 - 2026-12-17T04:54:16+00:00 PENDING->CLAIMABLE inputs ready
+- '2026-12-17T05:25:15+00:00 CLAIMABLE->HELD C173 calibration hold (production_holds.json, re-held 00:07 r-1447) + pinned type_version 13 vs graduated_version 12: remint at graduated version or prove v13
+  first'
 kill_at: ''
+held_since: '2026-12-17T05:25:15+00:00'
+held_count: 1
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

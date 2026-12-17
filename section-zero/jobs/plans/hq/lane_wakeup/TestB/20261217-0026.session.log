@@ -1,0 +1,28 @@
+session_id: testb-worker-20261217002707-78698
+00:26:58 step 1 RUN ls -lt plans/hq/lane_wakeup/TestB/ | head -40; date; ls type/picker/asks files
+00:26:58 step 1 EXIT 0 previous lane files listed, stamp 0026 chosen
+00:27:00 step 2 RUN cat plans/hq/lane_wakeup/TestB/20261217-0021.md and its session log
+00:27:00 step 2 EXIT 0 previous wake read, no resp yet for 0021
+00:27:07 step 3 RUN mkdir -p lane/scratch; create session log; head -200 plans/job_types/ops/OPS-LANE-WAKEUP.md
+00:27:07 step 3 EXIT 0 session log created, OPS-LANE-WAKEUP v14 read
+00:27:17 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:27:19 step 4 EXIT 0 fatal: failed to run repack
+00:27:22 step 5 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+00:27:22 step 5 EXIT 0 seen
+00:27:22 step 6 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+00:27:22 step 6 EXIT 0 A-157 LANE · Fix OPS-LANE-WAKEUP v14 deliverable check2 front-matter split: split(---) truncates at --- inside its own check text, lifecycle never seen, self-pi
+00:27:23 step 7 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+00:27:23 step 7 EXIT 0 production
+00:27:27 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0026 --side ravi --claim
+00:27:45 step 8 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED).
+00:28:04 step 9 RUN grep -c '^SKIPPED' ~/workspace/scratch/testb0026-lane_wake.txt; grep -c 'side noema' ~/workspace/scratch/testb0026-lane_wake.txt; grep -c 'own-side SUBMITTED' ~/workspace/scratch/testb0026-lane_wake.txt; ls -l plans/hq/asks.jsonl; date '+%H:%M:%S'
+00:28:04 step 9 EXIT 0 00:28:04
+00:28:17 step 10 RUN python3 ~/workspace/scratch/testb0026-write.py
+00:28:17 step 10 EXIT 0 /home/hatch/workspace/section-zero/polish/plans/hq/lane_wakeup/TestB/20261217-0026.md 22 ask lines
+00:28:17 DECIDE no new ask: picked-none cause repeats A-154/A-37 verbatim, reprinted as 🎯 A-154 not reworded into a new ask
+00:28:23 step 11 RUN python3 ~/workspace/scratch/testb0026-check.py
+00:28:23 step 11 EXIT 0 target OK
+00:28:29 step 12 RUN python3 plans/context/jobcommit.py TLDR-B0026 'TestB wakeup picked none lane_wake exit4 mint-on-empty repeat A-154' --files plans/hq/lane_wakeup/TestB/20261217-0026.md plans/hq/lane_wakeup/TestB/20261217-0026.session.log plans/hq/asks.jsonl --author ravi
+00:28:29 step 12 EXIT 0 2026-12-17 00:28:29 QUEUED TLDR-B0026 catalog/done (rowless): TestB wakeup picked none lane_wake exit4 mint-on-empty repeat A-154 (3 files, depth 102)
+00:28:32 step 13 RUN grep -c ' RUN ' plans/hq/lane_wakeup/TestB/20261217-0026.session.log; grep -c DECIDE plans/hq/lane_wakeup/TestB/20261217-0026.session.log; head -14 plans/hq/lane_wakeup/TestB/20261217-0026.md; tail -3 plans/hq/lane_wakeup/TestB/20261217-0026.md
+00:28:32 step 13 EXIT 0 🎯 A-154 MINT · Fix mint-on-empty PDF-FRESH-CHECK queue head: R7 input_sha repeats R6 so mint fails and entry left at queue head, TestB picked none; mint a diffe

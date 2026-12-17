@@ -1,0 +1,72 @@
+{
+ "panels": [
+  {
+   "panel_id": "P4",
+   "beat_ids": [
+    "B079.4"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P4",
+     "text": "From out here, each arrow shows up as a single point, where it reaches the surface."
+    }
+   ],
+   "effect": "Seen from far outside, the long arrow stems shrink away and only their glowing tips remain, a shell of single bright points spread over the dark sphere surface, one point standing for each arrow where it arrives.",
+   "purpose": "Purpose: show that from out here each arrow is only a point where it reaches the surface, while its whole path through those twelve thousand dimensions stays hidden, so seeing inside takes a new way of looking built later and for now we stay on the surface",
+   "panel_brief": "Purpose: show that from out here each arrow is only a point where it reaches the surface, while its whole path through those twelve thousand dimensions stays hidden, so seeing inside takes a new way of looking built later and for now we stay on the surface. Single full-frame generated image, one continuous scene, no sub-panels, no collage, in a dark void: a large dark sphere seen from outside, its surface covered with many small glowing points where arrow tips arrive, no stems visible, one point glowing warm and larger than the rest, the interior completely dark and unreadable.",
+   "axis_labels": [
+    "twelve thousand dimensions"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2/briefs/P4.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2/briefs/P4.prompt.txt"
+  },
+  {
+   "panel_id": "P5",
+   "beat_ids": [
+    "B079.5"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P5",
+     "text": "But every arrow is a whole path through those twelve thousand dimensions."
+    },
+    {
+     "panel_id": "P5",
+     "text": "Where it begins, and the local maps it passes through on the way, stay hidden."
+    }
+   ],
+   "effect": "One surface point stretches into a faint glowing stem that reaches into the dark interior, passing a few faint small local maps along its length, then the stem and maps fade back into darkness leaving only the point.",
+   "purpose": "Purpose: show that from out here each arrow is only a point where it reaches the surface, while its whole path through those twelve thousand dimensions stays hidden, so seeing inside takes a new way of looking built later and for now we stay on the surface",
+   "panel_brief": "Purpose: show that from out here each arrow is only a point where it reaches the surface, while its whole path through those twelve thousand dimensions stays hidden, so seeing inside takes a new way of looking built later and for now we stay on the surface. Single full-frame generated image, one continuous scene, no sub-panels, no collage, in a dark void: the dark sphere surface curving across the top with rows of small glowing points, one point drawn out into a single faint glowing stem descending into the black interior, a few faint small map patches floating along the stem, everything below the surface dim and fading.",
+   "axis_labels": [
+    "twelve thousand dimensions"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2/briefs/P5.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2/briefs/P5.prompt.txt"
+  },
+  {
+   "panel_id": "P6",
+   "beat_ids": [
+    "B079.6"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P6",
+     "text": "Seeing inside takes a new way of looking, and we'll build it later."
+    },
+    {
+     "panel_id": "P6",
+     "text": "For now, let's stay on the surface."
+    }
+   ],
+   "effect": "The view holds outside the dark sphere, then turns toward its surface, the shell of glowing points growing large and near on the curved surface while the interior remains dark and closed.",
+   "purpose": "Purpose: show that from out here each arrow is only a point where it reaches the surface, while its whole path through those twelve thousand dimensions stays hidden, so seeing inside takes a new way of looking built later and for now we stay on the surface",
+   "panel_brief": "Purpose: show that from out here each arrow is only a point where it reaches the surface, while its whole path through those twelve thousand dimensions stays hidden, so seeing inside takes a new way of looking built later and for now we stay on the surface. Single full-frame generated image, one continuous scene, no sub-panels, no collage, in a dark void: the dark sphere filling most of the frame, glowing points spread across its curved shell near and clear, the interior still black and closed, no opening into the inside.",
+   "axis_labels": [
+    "twelve thousand dimensions"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2/briefs/P6.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2/briefs/P6.prompt.txt"
+  }
+ ]
+}

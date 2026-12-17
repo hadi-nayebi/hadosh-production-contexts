@@ -170,6 +170,60 @@ def detect(runs, fixes):
     return flagged, resolved
 
 
+# RESCUE (Hadi 2026-12-17 00:05-00:08 root cause: mints sat local ~30 min). The sprint already runs
+# `repeat_warn.py --open-only` every wake, so the unlanded-instance gate rides here instead of a new
+# cron line: local job_instances/*.md older than 10 min, absent from FETCH_HEAD AND not already in
+# the commit queue (context/gitq/QUEUE.jsonl) -> one ⚠️ UNLANDED line + ONE jobcommit RESCUE-<HHMM>
+# with those instance files and their .files sidecars, so it self-heals instead of only warning.
+# Queued-but-unpushed files (pusher paused, stale FETCH_HEAD) are never re-queued. Opt out:
+# --no-rescue or SZ_MINT_NO_COMMIT=1 (selftests). Exit 1 when anything was unlanded.
+def queued_files(queue_path):
+    out = set()
+    try:
+        for line in open(queue_path):
+            try: out.update(json.loads(line).get("files") or [])
+            except ValueError: pass
+    except OSError: pass
+    return out
+
+def rescue_files(inst, iids):
+    files = []
+    for iid in iids:
+        files.append(os.path.join(inst, iid + ".md"))
+        sd = os.path.join(inst, iid + ".files")
+        if os.path.isdir(sd):
+            for r, _, fs in os.walk(sd):
+                files += [os.path.join(r, f) for f in sorted(fs)]
+    return files
+
+def unlanded_rescue(inst=None, repo=None, queue=None, minutes=10, commit=True, runner=None, stamp=None):
+    """Returns (lines, unlanded_ids, rc). rc: 0 ok/none, 2 FETCH_HEAD unreadable, else jobcommit exit."""
+    import subprocess
+    sys.path.insert(0, HERE); import unlanded_mints as um
+    inst = inst or os.path.join(PLANS, "job_instances"); repo = repo or um.REPO
+    queue = queue or os.path.join(PLANS, "context", "gitq", "QUEUE.jsonl")
+    names = um.remote_names(repo)
+    if names is None:
+        return [f"⚠️ UNLANDED gate cannot read FETCH_HEAD in {repo}"], [], 2
+    q = queued_files(queue)
+    u = [(i, m) for i, m in um.unlanded(inst, names, minutes) if f"job_instances/{i}.md" not in q]
+    if not u: return [], [], 0
+    ids = [i for i, _ in u]
+    lines = [f"⚠️ UNLANDED {len(ids)} local instance(s) >{minutes:g}m not in git or queue: " + ", ".join(ids[:12])
+             + (f" +{len(ids)-12} more" if len(ids) > 12 else "")]
+    rc = 0
+    if commit:
+        runner = runner or subprocess.run
+        jc = os.environ.get("SZ_JOBCOMMIT") or os.path.join(PLANS, "context", "jobcommit.py")
+        jid = "RESCUE-" + (stamp or datetime.datetime.now().strftime("%H%M"))
+        r = runner(["python3", jc, jid, f"rescue unlanded instances: {', '.join(ids[:6])}",
+                    "--files", *rescue_files(inst, ids), "--author", os.environ.get("SZ_AUTHOR") if os.environ.get("SZ_AUTHOR") in ("ravi", "noema") else "ravi"],
+                   capture_output=True, text=True)
+        rc = 0 if r.returncode in (0, 4) else r.returncode
+        lines.append(f"   rescue {jid} {'QUEUED' if rc == 0 else 'FAILED exit %d' % r.returncode}")
+    return lines, ids, rc
+
+
 def selftest():
     import tempfile
     ok = 0
@@ -213,7 +267,33 @@ def selftest():
     open(f"{d}/asks.jsonl", "w").write("")
     f, _ = detect(load_runs(f"{d}/HISTORY.jsonl", d), load_fixes(f"{d}/asks.jsonl"))
     assert len(f) == 1 and f[0]["warning"] == "panels no data" and f[0]["count"] == 2; ok += 1
-    print(f"repeat_warn selftest PASS {ok}/8")
+    # 9-12 RESCUE plants: unlanded old instance rescued with sidecar; queued one skipped; landed/fresh skipped; no commit when clean
+    import subprocess, time as _t
+    d = tempfile.mkdtemp(); repo = f"{d}/repo"; inst = f"{d}/inst"; os.makedirs(inst)
+    subprocess.run(["git", "init", "-q", repo], check=True)
+    tree = "section-zero/jobs/plans/job_instances/"; os.makedirs(f"{repo}/{tree}")
+    open(f"{repo}/{tree}LANDED.md", "w").write("x")
+    env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
+    subprocess.run(["git", "-C", repo, "add", "-A"], check=True); subprocess.run(["git", "-C", repo, "commit", "-qm", "t"], check=True, env=env)
+    sha = subprocess.run(["git", "-C", repo, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    open(f"{repo}/.git/FETCH_HEAD", "w").write(f"{sha}\t\tbranch 'x'\n")
+    old = _t.time() - 30 * 60
+    for n in ("LANDED", "LOST", "QUEUED", "FRESH"):
+        open(f"{inst}/{n}.md", "w").write("x")
+        if n != "FRESH": os.utime(f"{inst}/{n}.md", (old, old))
+    os.makedirs(f"{inst}/LOST.files"); open(f"{inst}/LOST.files/out.json", "w").write("{}")
+    open(f"{d}/Q.jsonl", "w").write(json.dumps({"files": ["job_instances/QUEUED.md"]}) + "\n")
+    calls = []
+    class _R:
+        def __init__(s_, rc): s_.returncode, s_.stdout, s_.stderr = rc, "", ""
+    lines, ids, rc = unlanded_rescue(inst, repo, f"{d}/Q.jsonl", runner=lambda c, **k: calls.append(c) or _R(0), stamp="0010")
+    assert ids == ["LOST"] and rc == 0 and lines[0].startswith("⚠️ UNLANDED 1"); ok += 1
+    assert calls[-1][2] == "RESCUE-0010" and calls[-1][5:7] == [f"{inst}/LOST.md", f"{inst}/LOST.files/out.json"]; ok += 1
+    open(f"{d}/Q.jsonl", "a").write(json.dumps({"files": ["job_instances/LOST.md"]}) + "\n"); n0 = len(calls)
+    assert unlanded_rescue(inst, repo, f"{d}/Q.jsonl", runner=lambda c, **k: calls.append(c) or _R(0)) == ([], [], 0) and len(calls) == n0; ok += 1
+    assert unlanded_rescue(inst, f"{d}/nope", f"{d}/Q.jsonl")[2] == 2; ok += 1
+    import shutil; shutil.rmtree(d)
+    print(f"repeat_warn selftest PASS {ok}/12")
 
 
 def main(argv):
@@ -238,7 +318,15 @@ def main(argv):
         print(f"repeat_warn: {len(shown)} flagged"
               f"{' open' if open_only else ''} / {len(flagged)} total streaks, "
               f"{len(resolved)} resolved-by-fix, {sum(len(v) for v in runs.values())} runs scanned")
-    return 1 if (open_only and shown) else 0
+    rescued = []
+    if open_only and "--json" not in argv:
+        commit = "--no-rescue" not in argv and not os.environ.get("SZ_MINT_NO_COMMIT")
+        try:
+            lines, rescued, _rc = unlanded_rescue(commit=commit)
+            for l in lines: print(l)
+        except Exception as e:
+            print(f"⚠️ UNLANDED gate failed: {e}")
+    return 1 if (open_only and (shown or rescued)) else 0
 
 
 if __name__ == "__main__":

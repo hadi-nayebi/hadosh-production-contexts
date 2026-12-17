@@ -1,0 +1,20 @@
+session_id: prod0017-20261217-worker-a3
+00:18:22 step 1 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20; cat previous 0014 wake+resp
+00:18:22 step 1 EXIT 0 previous wake paired with resp, picked none caught up
+00:18:29 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short=12 FETCH_HEAD
+00:18:30 step 2 EXIT 0 warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home/hatch/workspace/section-zero/repo/.git/shallow.lock': File exists.  Another git process seems to be running in this repository, e.g. an editor opened by 'git commit'. Please make sure all processes are terminated then try again. If it still fails, a git process may have crashed in this repository earlier: remove the file manually to continue. fatal: failed to run repack  fetch_exit:0 c6e68c436dbe 
+00:18:38 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0017 --side ravi --run-kind production --claim
+00:18:58 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+00:18:59 step 4 EXIT 0 asks seen/open/lens captured to scratch
+00:19:07 step 3 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED PDF-LEGIBILITY-U8-noema-R6: side noema != ravi SKIPPED PDF-LEGIBILITY-U9-noema-R7: side noema != ravi SKIPPED PDF-LEGIBILITY-U10-noema-R8: side noema != ravi SKIPPED PDF-PANEL-IM
+00:19:08 step 5 RUN head -60 plans/plan/PIPELINE.md
+00:19:08 step 5 EXIT 0 PIPELINE head read for production lens
+00:19:23 step 6 RUN git status --porcelain -- plans/hq/asks.jsonl plans/hq/lane_wakeup/Production/20261217-0017.session.log; date +%H:%M:%S
+00:19:23 step 6 EXIT 0 status checked
+00:19:47 DECIDE picked none is caught up held on PDF-ASSEMBLE v13 confirmation (A-147 already open), no new MINT ask, no duplicate ask
+00:19:47 step 7 RUN python3 write TLDR 20261217-0017.md from asks scratch
+00:19:47 step 7 EXIT 0 TLDR written
+00:19:55 step 8 RUN grep -c bound lines in TLDR
+00:19:55 step 8 EXIT 0 each bound line once, first line WAKEUP Production MINIMAL 0017
+00:20:05 step 9 RUN python3 plans/context/jobcommit.py TLDR-P0017 'Production wakeup 0017 picked none caught up' --files plans/hq/lane_wakeup/Production/20261217-0017.md plans/hq/lane_wakeup/Production/20261217-0017.session.log plans/hq/asks.jsonl --author ravi
+00:20:06 step 9 EXIT 0 jobcommit TLDR-P0017 queued (see stdout)

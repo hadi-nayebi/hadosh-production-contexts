@@ -1,0 +1,97 @@
+session_id: testb-0005-ae9dbdb7de37
+00:06:10 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:06:12 step 1 EXIT 0 warning: The last gc run reported the following. Please correct the root cause
+00:06:12 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+00:06:12 step 2 EXIT 0 seen
+00:06:12 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+00:06:12 step 3 EXIT 0 🔴 REPEATED A-36 LANE · Reconcile local claim ledger with instance files: PDF-FRESH-CHECK-U9-ravi-R3 and U12-ravi-R4 are CLAIMABLE unclaimed in file but picker r
+00:06:12 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+00:06:12 step 4 EXIT 0 growth
+00:06:19 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0005 --side ravi --claim
+00:06:40 step 5 EXIT 0 [lane TestB] killed now: none · unlocked: 4 ['PDF-PANEL-IMAGE-U7S2P3-noema-REG1', 'PDF-PANEL-IMAGE-U7S2P3-ravi-REG1', 'PDF-PANEL-IMAGE-U7S3P5-noema-REG2', 'PDF-
+00:06:48 step 6 RUN bash -c cat plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1.md
+00:06:48 step 6 EXIT 0 ---
+00:06:56 step 7 RUN bash -c for f in plans/job_instances/PDF-PANEL-IMAGE-u4p2-P4-noema-R1.md plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-noema-R1.md plans/hq/lane_wakeup/Context/20261216-2347.md plans/hq/lane_wakeup/Context/20261216-2355.md plans/hq/lane_wakeup/Context/20261217-0002.md plans/job_types/_later/PDF-PANEL-IMAGE.md; do echo "== $f"; head -n 60 "$f" 2>&1; done
+00:06:56 step 7 EXIT 0 == plans/job_instances/PDF-PANEL-IMAGE-u4p2-P4-noema-R1.md
+00:06:56 step 8 RUN bash -c cat plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-PROD/briefs/P3.txt; echo ---PROMPT---; cat plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-PROD/briefs/P3.prompt.txt; echo ---DRAFT---; cat plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-PROD/draft.json
+00:06:56 step 8 EXIT 0 P3
+00:07:08 step 9 RUN bash -c git hash-object plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-PROD/draft.json plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-PROD/briefs/P3.txt plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-PROD/briefs/P3.prompt.txt plans/context/STANDARDS.draft.json; ls -la plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1* 2>&1
+00:07:08 step 9 EXIT 0 f33f6280aae68cb01b66c3624b54a3b6b6469c9d
+00:07:41 step 10 RUN media.image_gen prompt-file verbatim + COMPUTER SPACE style anchor 1920x1080
+00:08:11 step 10 EXIT 0 generated 1920x1080 webp, viewed: centre timber+stone glowing, vertical axis, homes lifting by material, no text/split
+00:08:36 step 11 RUN bash -c 
+set -e
+mkdir -p plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1 plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1.files
+python3 -c "from PIL import Image; im=Image.open(\"/home/hatch/workspace/imagine_media/media-generation-p3-purpose-give-each-home-a-th-0-9fb8c5f4-93dd-44cb-b8da-f89f1e676f83.webp\").convert(\"RGB\"); assert im.size==(1920,1080), im.size; im.save(\"plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3-plate.png\")"
+cp plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3-plate.png plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.png
+sha256sum plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3-plate.png plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.png plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-PROD/briefs/P3.txt plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-PROD/briefs/P3.prompt.txt
+ls -la plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/
+00:08:37 step 11 EXIT 0 7e1b02ef5d6a626f3b93c801a7777fbc8f995538d6d11c596e346de666824cd1  plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3-plate.png
+00:08:48 step 12 RUN bash -c cat > plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.provenance.txt <<EOF
+prompt: plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-PROD/briefs/P3.prompt.txt (prompt file verbatim plus COMPUTER SPACE style anchor, 1920x1080)
+model: Muse media.image_gen (image model, no model name exposed to worker)
+seed_or_id: 9fb8c5f4-93dd-44cb-b8da-f89f1e676f83
+plan_row: PDF-PANEL-IMAGE-U7S2P3-ravi-REG1
+cite: plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-PROD/briefs/P3.txt
+ref_kind: draft_brief
+composition_ref: plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-PROD/briefs/P3.txt
+composition_ref_sha: ccd50749c68244b24283433040c8e29923a5e0ff802398197d780f168c2ff7d6
+prompt_sha: 98291106f3622858dea63f99f44ad329905b43a4410c75b394c740b684c0a951
+plate_sha: 7e1b02ef5d6a626f3b93c801a7777fbc8f995538d6d11c596e346de666824cd1
+image_sha: 7e1b02ef5d6a626f3b93c801a7777fbc8f995538d6d11c596e346de666824cd1
+EOF
+cat > plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1.files/submit.md <<EOF
+instance: PDF-PANEL-IMAGE-U7S2P3-ravi-REG1
+result: P3 draft_brief plate submitted; one generated image 1920x1080 no text, centre timber cabin and stone cottage glowing, third axis rising perpendicular, wood/brick/stone homes lifting to different heights, image byte-identical to plate, overlay mask unused for draft_brief
+plate: plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3-plate.png
+image: plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.png
+provenance: plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.provenance.txt
+EOF
+cat plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.provenance.txt
+00:08:48 step 12 EXIT 0 prompt: plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-PROD/briefs/P3.prompt.txt (prompt file verbatim plus COMPUTER SPACE style anchor, 1920x1080)
+00:09:05 step 13 RUN bash -c 
+cd ~/workspace/section-zero/polish
+run(){ echo "CHECK $1"; shift; "$@"; echo "exit:$?"; }
+run 1 bash -c "python3 plans/core/jobs/asset_checks.py dims plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3-plate.png --min-w 1920 --min-h 1080 && python3 plans/core/jobs/asset_checks.py content plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3-plate.png --min-std 12 && python3 plans/core/jobs/asset_checks.py still-ext plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3-plate.png && python3 plans/core/jobs/pdf_panel_checks.py single plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3-plate.png --max-seam 0.45 --max-inset 0.75"
+run 2 bash -c "test draft_brief != approved_panel || python3 plans/core/jobs/pdf_panel_checks.py comp plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3-plate.png plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-PROD/briefs/P3.txt --min 0.5"
+run 3 bash -c "python3 plans/core/jobs/asset_checks.py dims plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.png --min-w 1920 --min-h 1080 && ( test draft_brief = approved_panel && python3 plans/core/jobs/pdf_panel_checks.py halo plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.png plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3-plate.png plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-PROD/briefs/P3.txt --masks plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3-mask.png --max 0.15 || test draft_brief = draft_brief -a \"\$(sha256sum < plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.png)\" = \"\$(sha256sum < plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3-plate.png)\" )"
+run 4 bash -c "python3 plans/core/jobs/asset_checks.py provenance plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.provenance.txt --require prompt,model,seed_or_id,plan_row,cite,ref_kind,composition_ref && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.provenance.txt composition_ref_sha plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-PROD/briefs/P3.txt && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.provenance.txt plate_sha plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3-plate.png && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.provenance.txt image_sha plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.png && ( test draft_brief = approved_panel || python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.provenance.txt prompt_sha plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-PROD/briefs/P3.prompt.txt )"
+run 5 python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1.files/submit.md --instance PDF-PANEL-IMAGE-U7S2P3-ravi-REG1 --keys result
+
+00:09:09 step 13 EXIT 0 CHECK 1
+00:09:17 DECIDE seam 0.500>0.45 on first plate (floor-plane/axis edge reads as seam, viewed no collage split); one retry verbatim + negative line per type step2/skill, then BLOCKED if still fails
+00:09:17 step 14 RUN media.image_gen retry verbatim + no-seam negative
+00:09:51 step 14 EXIT 0 retry generated, viewed: centre pair glowing, axis up, stone highest/brick mid/wood low, no text/split
+00:09:51 step 15 RUN bash -c 
+set -e
+python3 -c "from PIL import Image; im=Image.open(\"/home/hatch/workspace/imagine_media/media-generation-p3-purpose-give-each-home-a-th-0-30eea21b-10a4-4d86-a6f8-9f084204718e.webp\").convert(\"RGB\"); assert im.size==(1920,1080); im.save(\"plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3-plate.png\")"
+cp plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3-plate.png plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.png
+sha256sum plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3-plate.png
+00:09:52 step 15 EXIT 0 264b896b73a03eeccf58ed7f49a589d259b2fa17e3a33ef3b59e0e101cd335f2  plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3-plate.png
+00:10:01 step 16 RUN bash -c python3 - <<PY
+import pathlib
+p=pathlib.Path("plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.provenance.txt")
+t=p.read_text()
+t=t.replace("9fb8c5f4-93dd-44cb-b8da-f89f1e676f83","30eea21b-10a4-4d86-a6f8-9f084204718e")
+t=t.replace("7e1b02ef5d6a626f3b93c801a7777fbc8f995538d6d11c596e346de666824cd1","264b896b73a03eeccf58ed7f49a589d259b2fa17e3a33ef3b59e0e101cd335f2")
+t=t.replace("(prompt file verbatim plus COMPUTER SPACE style anchor, 1920x1080)","(prompt file verbatim plus COMPUTER SPACE style anchor and one no-seam negative retry after seam 0.500, 1920x1080)")
+p.write_text(t); print(t)
+PY
+00:10:01 step 16 EXIT 0 prompt: plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-PROD/briefs/P3.prompt.txt (prompt file verbatim plus COMPUTER SPACE style anchor and one no-seam negative re
+00:10:13 step 17 RUN bash -c 
+run(){ echo "CHECK $1"; shift; "$@"; echo "exit:$?"; }
+run 1 bash -c "python3 plans/core/jobs/asset_checks.py dims plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3-plate.png --min-w 1920 --min-h 1080 && python3 plans/core/jobs/asset_checks.py content plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3-plate.png --min-std 12 && python3 plans/core/jobs/asset_checks.py still-ext plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3-plate.png && python3 plans/core/jobs/pdf_panel_checks.py single plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3-plate.png --max-seam 0.45 --max-inset 0.75"
+run 2 bash -c "test draft_brief != approved_panel"
+run 3 bash -c "python3 plans/core/jobs/asset_checks.py dims plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.png --min-w 1920 --min-h 1080 && test \"\$(sha256sum < plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.png)\" = \"\$(sha256sum < plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3-plate.png)\""
+run 4 bash -c "python3 plans/core/jobs/asset_checks.py provenance plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.provenance.txt --require prompt,model,seed_or_id,plan_row,cite,ref_kind,composition_ref && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.provenance.txt composition_ref_sha plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-PROD/briefs/P3.txt && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.provenance.txt plate_sha plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3-plate.png && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.provenance.txt image_sha plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.png && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.provenance.txt prompt_sha plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-PROD/briefs/P3.prompt.txt"
+run 5 python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1.files/submit.md --instance PDF-PANEL-IMAGE-U7S2P3-ravi-REG1 --keys result
+
+00:10:18 step 17 EXIT 0 CHECK 1
+00:10:26 step 18 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U7S2P3-ravi-REG1 --output plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.png
+00:10:26 step 18 EXIT 0 PDF-PANEL-IMAGE-U7S2P3-ravi-REG1 REGRESSION (graduated PDF-PANEL-IMAGE v9, no star, accept_output false, test output not accepted into production without lead r
+00:10:46 step 19 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind LANE --resp truth --concept C314 --what Calibrate PDF-PANEL-IMAGE seam check against floor-map plane edges: viewed single-scene U7S2P3 plate scored seam 0.500>0.45, retry with soft-fade negative scored 0.422 --evidence TestB 0005 PDF-PANEL-IMAGE-U7S2P3-ravi-REG1 check1 FAIL seam 0.500 inset 0.167 first plate, PASS seam 0.422 inset 0.156 retry, both viewed no collage split
+00:10:46 step 19 EXIT 0 A-145
+00:11:23 step 20 RUN write TLDR 20261217-0005.md
+00:11:23 step 20 EXIT 0 TLDR written
+00:11:40 step 21 RUN python3 plans/context/jobcommit.py TLDR-B0005 PDF-PANEL-IMAGE-U7S2P3-ravi-REG1 draft_brief plate sealed SUBMITTED --files plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1.md plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3-plate.png plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.png plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.provenance.txt plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1.files/submit.md plans/hq/lane_wakeup/TestB/20261217-0005.md plans/hq/lane_wakeup/TestB/20261217-0005.session.log plans/hq/asks.jsonl --author ravi
+00:11:43 step 21 EXIT 0 2026-12-17 00:11:43 QUEUED TLDR-B0005 report/done: PDF-PANEL-IMAGE-U7S2P3-ravi-REG1 draft_brief plate sealed SUBMITTED (9 files, depth 29)

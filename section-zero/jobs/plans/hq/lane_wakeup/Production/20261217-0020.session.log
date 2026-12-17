@@ -1,0 +1,15 @@
+session_id: prod0020-20261217-worker-b7
+00:20:41 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py && mkdir -p plans/hq/lane_wakeup/Production ~/workspace/scratch
+00:20:41 step 1 EXIT 0 stamp 20261217-0020, files present
+00:20:50 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md; git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+00:20:52 step 2 EXIT 0 FETCH_HEAD c6e68c436 Learning 2347; stderr shallow.lock/gc.log repack fatal (A-122)
+00:21:00 step 3 RUN read plans/AGENTS.md + plans/job_types/AGENTS.md; ls Production lane dir; asks.py seen/open/lens --job sz-prod-lane-tldr
+00:21:01 step 3 EXIT 0 previous 0017 paired; 12 open asks all REPEATED; lens growth
+00:21:05 step 4 RUN cat 20261217-0017.md + 20261217-0017-resp.md
+00:21:05 step 4 EXIT 0 picked none v13 hold, resp paired
+00:21:11 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0020 --side ravi --run-kind production --claim
+00:21:35 step 5 EXIT 4 NONE claimable: 13 Noema-side skips + PDF-ASSEMBLE U11/U6 ravi-PROD v13 unproven
+00:21:42 step 6 RUN head/grep plans/plan/PIPELINE.md claimable/generated
+00:21:42 step 6 EXIT 0 gen 2026-12-17T05:04:26Z ravi/production claimable 2 (picker-refused)
+00:22:00 step 7 DECIDE caught up, graduation bottleneck; no new ask, A-147 covers v13 hold; write TLDR + session log
+00:22:10 step 8 RUN python3 plans/context/jobcommit.py TLDR-P0020 "Production 0020 lane wakeup picked none" --files plans/hq/lane_wakeup/Production/20261217-0020.md plans/hq/lane_wakeup/Production/20261217-0020.session.log --author ravi

@@ -1,0 +1,73 @@
+session_id: 25ca778a-b3a1-4b5e-84b0-5b8aafbb8214
+00:22:09 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit=$?
+00:22:10 step 1 EXIT 0 fatal: failed to run repack
+00:22:10 step 2 RUN cat plans/hq/lane_wakeup/Context/20261217-0017.md; echo ---RESP---; cat plans/hq/lane_wakeup/Context/20261217-0017-resp.md
+00:22:10 step 2 EXIT 0 🎯 A-47 MINT · Mint a ravi-side Context-lane instance so Context lane stops idling · evidence lane_wake exit 4 NONE claimable at 0017, 28 SKIPPED (13 noema-side,
+00:22:18 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+00:22:19 step 3 EXIT 0 fatal: failed to run repack
+00:22:19 step 4 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py seen --job sz-ctx-lane-tldr
+00:22:19 step 4 EXIT 0 seen
+00:22:19 step 5 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py open --job sz-ctx-lane-tldr
+00:22:19 step 5 EXIT 0 🔴 REPEATED A-148 LANE · PDF-SEG-DRAFT v18 check2 balloons_effects_briefs cannot run verbatim: apostrophe in panel'?s? regex breaks single-quoted python3 -c shel
+00:22:19 step 6 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+00:22:19 step 6 EXIT 0 growth
+00:22:25 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0021 --side ravi --claim
+00:22:57 step 7 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+00:23:09 step 8 RUN sed -n '1,120p' plans/job_instances/OPS-LANE-WAKEUP-ravi-R1.md
+00:23:09 step 8 EXIT 0 done_at: ''
+00:23:10 step 9 RUN for f in plans/hq/lane_wakeup/TestB/20261216-2340.session.log plans/hq/lane_wakeup/TestB/20261217-0013.session.log plans/hq/lane_wakeup/TestB/20261217-0021.session.log; do echo ===$f; tail -20 $f 2>&1; done
+00:23:10 step 9 EXIT 0 00:22:52 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0021 --side ravi --claim
+00:23:21 step 10 RUN ls plans/hq/lane_wakeup/Context/TEST-* 2>/dev/null; grep -l OPS-LANE-WAKEUP plans/hq/lane_wakeup/Context/*.md | head
+00:23:21 step 10 EXIT 0 plans/hq/lane_wakeup/Context/20261216-2323.md
+00:23:22 step 11 RUN python3 - <<'PY'
+import hashlib,pathlib
+for p,s in [('plans/job_types/ops/OPS-LANE-WAKEUP.md','ab5a6c51fae5b2f8b6118a4edf9c0d8366c1f01c'),('plans/job_types/lanes/lanes.ravi.yaml','94df39f02405f11b785314a6da9b8c6cca35fbd5'),('plans/job_types/lanes/lanes.noema.yaml','167ebc3f3d3fdc4801509340681847960effa3c5'),('plans/context/STANDARDS.draft.json','adc2efa65dbe670ad9ad9750bf4a9a50335ef394')]:
+ b=pathlib.Path(p).read_bytes(); print(p, hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest(), s)
+PY
+00:23:22 step 11 EXIT 0 plans/context/STANDARDS.draft.json adc2efa65dbe670ad9ad9750bf4a9a50335ef394 adc2efa65dbe670ad9ad9750bf4a9a50335ef394
+00:23:22 step 12 RUN grep -E '^(lifecycle|claimed_by|claimed_at|report_file|lane|lead):' plans/job_instances/OPS-LANE-WAKEUP-ravi-R1.md; sed -n '120,200p' plans/job_instances/OPS-LANE-WAKEUP-ravi-R1.md
+00:23:22 step 12 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+00:23:29 step 13 RUN python3 plans/core/jobs/jobs.py --help 2>&1 | head -80
+00:23:29 step 13 EXIT 0   -h, --help            show this help message and exit
+00:23:34 step 14 RUN python3 plans/core/jobs/jobs.py seal --help; python3 plans/core/jobs/jobs.py check --help
+00:23:34 step 14 EXIT 0   --after-dir AFTER_DIR
+00:23:48 step 15 RUN grep -l BLOCKED plans/hq/lane_wakeup/Context/2026121*.md | tail -5; grep -A2 -B2 'seal' plans/hq/lane_wakeup/Context/20261216-2355.session.log | head -40
+00:23:48 step 15 EXIT 0 23:59:48 step 6 EXIT 1 7/8 checks, panel_map input refuse
+00:23:59 step 16 RUN cat plans/hq/lane_wakeup/Context/20261216-2355.md; tail -30 plans/hq/lane_wakeup/Context/20261216-2355.session.log
+00:23:59 step 16 EXIT 0 00:01:17 step 11 EXIT 0 jobcommit queued TLDR-2355
+00:24:09 step 17 RUN python3 plans/core/jobs/jobs.py state --help
+00:24:09 step 17 EXIT 0   --no-commit  ENG-COMMIT: skip the auto-queued jobcommit (selftests only)
+00:24:15 step 18 RUN grep -c '^report_file:' plans/job_instances/PDF-SEG-DRAFT-U7S1-ravi-REG1.md plans/job_instances/OPS-LANE-WAKEUP-ravi-R1.md plans/job_instances/OPS-LANE-WAKEUP-ravi-R2.md 2>/dev/null; grep -E '^(lifecycle|report_file|lane|lead):' plans/job_instances/OPS-LANE-WAKEUP-ravi-R2.md
+00:24:15 step 18 EXIT 0 lead: ravi
+00:24:20 step 19 RUN python3 -c \"import re,collections; f=open('plans/job_instances/OPS-LANE-WAKEUP-ravi-R1.md').read(); fm=f.split('---',2)[1]; k=re.findall(r'^([A-Za-z_][\\w-]*):',fm,re.M); print([x for x,c in collections.Counter(k).items() if c>1])\"
+00:24:20 step 19 EXIT 2 /bin/sh: 1: Syntax error: "(" unexpected
+00:24:25 step 20 RUN python3 ~/workspace/scratch/dup.py
+00:24:26 step 20 EXIT 0 []
+00:24:33 step 21 RUN grep -h 'jobs.py seal' plans/hq/lane_wakeup/Context/20261217-00*.session.log plans/hq/lane_wakeup/TestB/20261217-00*.session.log 2>/dev/null | head -10; date '+%H:%M:%S'
+00:24:33 step 21 EXIT 0 00:24:33
+00:24:41 step 22 RUN python3 ~/workspace/scratch/gloss.py
+00:24:41 step 22 EXIT 0 C425 Wakeup jobs (WAKEUP rename)
+00:24:48 step 23 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C425 --what 'Enqueue OPS-LANE-WAKEUP mint fills ahead for ravi+noema so mint-on-claim depth stays fed after R1/R2' --evidence 'Context 0021 lane_wake MINT-ON-CLAIM OPS-LANE-WAKEUP depth short ravi 1 noema 1, no mechanical next-input source, mint_queue.json holds no usable fill'
+00:24:49 step 23 EXIT 0 A-156
+00:25:03 step 24 RUN python3 ~/workspace/scratch/write_tldr.py
+00:25:04 step 24 EXIT 0 🎯 A-156 MINT · Enqueue OPS-LANE-WAKEUP mint fills ahead for ravi+noema so mint-on-claim depth stays fed after R1/R2 · evidence Context 0021 MINT-ON-CLAIM depth 
+00:25:10 DECIDE seal SUBMITTED: sources sha-match, report bound shapes written, findings routed as actions/asks, no hand-edit of instance/type
+00:25:10 step 25 RUN python3 plans/core/jobs/jobs.py seal OPS-LANE-WAKEUP-ravi-R1 --output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R1.md
+00:25:12 step 25 EXIT 0 ENG-COMMIT QUEUED ENG-seal-00251160 1 file(s) 2026-12-17 00:25:12 QUEUED ENG-seal-00251160 catalog/done (rowless): engine seal: OPS-LANE-WAKEUP-ravi-R1 (1 files
+00:25:19 step 26 RUN sed -i 's/submitted 00:26 · own 5 min · wall 6 min/submitted 00:25 · own 4 min · wall 5 min/' plans/hq/lane_wakeup/Context/20261217-0021.md plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R1.md && grep -c ' RUN ' plans/hq/lane_wakeup/Context/20261217-0021.session.log && grep -E '^(lifecycle|claimed_by):' plans/job_instances/OPS-LANE-WAKEUP-ravi-R1.md
+00:25:19 step 26 EXIT 0 claimed_by: Context-0021
+00:25:26 step 27 RUN python3 ~/workspace/scratch/checks.py
+00:25:26 step 27 EXIT 1                     ^
+00:25:32 step 28 RUN python3 ~/workspace/scratch/checks2.py
+00:25:32 step 28 EXIT 1 1/2
+00:25:40 step 29 RUN python3 ~/workspace/scratch/dup2.py
+00:25:40 step 29 EXIT 0 SUBMITTED Context-0021
+00:25:51 BLOCKED step 28 deliverable check2 exit 1: its fm=f.split(---,2)[1] truncates instance front matter inside deliverables check text before lifecycle, so lifecycle/claimed_by unreadable though SUBMITTED/Context-0021 present
+00:25:51 step 30 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind LANE --resp truth --concept C425 --what 'Fix OPS-LANE-WAKEUP v14 deliverable check2 front-matter split: split(---,2) truncates inside its own check text before lifecycle, exit 1 on every sealed wakeup instance; parse front matter by --- lines' --evidence 'Context 0021 OPS-LANE-WAKEUP-ravi-R1 checks verbatim 1/2, check1 exit0 check2 exit1, instance lifecycle SUBMITTED claimed_by Context-0021, no duplicate keys'
+00:25:51 step 30 EXIT 0 A-158
+00:25:59 step 31 RUN python3 plans/core/jobs/jobs.py state OPS-LANE-WAKEUP-ravi-R1 BLOCKED --note 'deliverable check2 exit1: fm split truncates inside check text before lifecycle (A-158); report written, check1 exit0'
+00:25:59 step 31 EXIT 1 OPS-LANE-WAKEUP-ravi-R1: SUBMITTED -> BLOCKED not allowed
+00:26:13 step 32 RUN python3 ~/workspace/scratch/fix_tldr.py && grep -c ' RUN ' plans/hq/lane_wakeup/Context/20261217-0021.session.log
+00:26:13 step 32 EXIT 0 33
+00:26:20 step 33 RUN python3 plans/context/jobcommit.py TLDR-0021 'OPS-LANE-WAKEUP-ravi-R1 Context wakeup checks 1/2 check2 fault A-158' --files plans/job_instances/OPS-LANE-WAKEUP-ravi-R1.md plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R1.md plans/hq/lane_wakeup/Context/20261217-0021.md plans/hq/lane_wakeup/Context/20261217-0021.session.log plans/hq/asks.jsonl --author ravi
+00:26:21 step 33 EXIT 0 2026-12-17 00:26:21 QUEUED TLDR-0021 ?/done: OPS-LANE-WAKEUP-ravi-R1 Context wakeup checks 1/2 check2 fault A-158 (6 files, depth 95)

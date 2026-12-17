@@ -1,0 +1,39 @@
+session_id: prod0006-20261217-worker-b1
+00:06:18 step 1 RUN cd ~/workspace/section-zero/polish && date && head -n 200 plans/job_types/ops/OPS-LANE-WAKEUP.md
+00:06:18 step 1 EXIT 0 OPS-LANE-WAKEUP v14 read, stamp 20261217-0006
+00:06:35 step 2 RUN ls -t plans/hq/lane_wakeup/Production/ | head -n 30
+00:06:35 step 2 EXIT 0 previous wake 20261216-2359 paired resp present
+00:06:50 step 3 RUN cat plans/hq/lane_wakeup/Production/20261216-2359.md and -resp.md
+00:06:50 step 3 EXIT 0 prev PDF-ASSEMBLE-U11-ravi-REG2 submitted, resp accept IN_REVIEW, asks A-49..A-140 open
+00:06:53 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short=12 FETCH_HEAD
+00:06:54 step 4 EXIT 0 fetch done see scratch/prod0006-fetch.txt
+00:07:07 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0006 --side ravi --run-kind production --claim
+00:07:25 step 5 EXIT 0 lane_wake output in scratch/prod0006-lane_wake.txt
+00:07:34 step 6 RUN asks seen/open/lens --job sz-prod-lane-tldr
+00:07:34 step 6 EXIT 0 seen; open 10 asks A-49..A-140 (9 REPEATED); lens allocation
+00:07:47 step 7 RUN cat instance PDF-PANEL-IMAGE-U7S3P5-ravi-REG2.md
+00:07:47 step 7 EXIT 0 claimed_by Production-0006 00:07:23 EST, draft_brief, 5 deliverables
+00:08:11 step 8 RUN cat brief/prompt/draft P5; git hash-object sources; ls target dir; head _later/PDF-PANEL-IMAGE.md
+00:08:11 step 8 EXIT 0 all 4 source shas match pins; target dir absent; brief thirteen arrows converging, no text
+00:08:11 step 9 RUN head history files u4p2-P4/P3, Context 2355/0002, TestB 0005 session log
+00:08:11 step 9 EXIT 0 history read; count arrows, no split/inset, look at pixels, binary+seal one commit
+00:08:20 step 10 RUN media.image_gen prompt-file verbatim + COMPUTER SPACE style anchor 1920x1080
+00:09:02 step 10 EXIT 0 generated 1920x1080 webp 4592bfa4; looked: houses+convergence on-brief no text no split, but 12 small arrows +1 shared and photoreal miniature not comic
+00:09:02 DECIDE retry once per skill count floor + type step2 negative line for named defects
+00:09:02 step 11 RUN media.image_gen retry verbatim + count/style negative line
+00:10:12 step 11 EXIT 0 generated b8d02120; looked: 13 small heads counted, comic ink, timber+stone cluster, convergence+shared arrow, no text/split; small heads point outward along converging trails (reviewer call)
+00:10:12 DECIDE seal attempt 2 (count floor met); direction observation to findings/submit for agent review, worker does not accept own output
+00:10:26 step 12 RUN python3 PIL convert webp b8d02120 to P5-plate.png + copy P5.png + blank P5-mask.png; sha256sums
+00:10:27 step 12 EXIT 0 plate+image identical, blank mask (no overlay draft_brief)
+00:10:56 step 13 RUN write P5.provenance.txt + .files/submit.md
+00:10:56 step 13 EXIT 0 provenance+submit written
+00:11:05 step 14 RUN 5 deliverable checks verbatim from instance front matter
+00:11:10 step 14 EXIT 0 checks output in scratch/prod0006-checks.txt
+00:11:27 step 15 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U7S3P5-ravi-REG2 --output plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5.png
+00:11:28 step 15 EXIT 0 sealed (see output)
+00:11:51 step 16 RUN asks.py add count/direction ambiguity ask
+00:11:51 step 16 EXIT 0 ask added (see output)
+00:12:15 step 17 RUN write TLDR 20261217-0006.md with open asks + lens allocation
+00:12:15 step 17 EXIT 0 TLDR written
+00:12:27 step 18 RUN python3 plans/context/jobcommit.py TLDR-P0006 "PDF-PANEL-IMAGE-U7S3P5-ravi-REG2 plate sealed SUBMITTED checks 5/5" --files <instance files> <TLDR> <session log> plans/hq/asks.jsonl --author ravi
+00:12:29 step 18 EXIT 0 jobcommit done (see output; queued vs landed as printed)

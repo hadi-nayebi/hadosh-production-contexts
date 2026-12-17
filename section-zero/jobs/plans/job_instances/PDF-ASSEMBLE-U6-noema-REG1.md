@@ -40,7 +40,7 @@ estimated_minutes: 8
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: non-maker
-review_method: non-maker reruns python3 plans/core/jobs/pdf_checks.py scene-lines plans/job_instances/PDF-ASSEMBLE-U6-noema-REG1/unit-06.pdf --expect-ids-from plans/job_instances/PDF-SEGMENT-U6-noema/segments.json
+review_method: non-maker reruns python3 plans/core/jobs/pdf_checks.py scene-lines plans/job_instances/PDF-ASSEMBLE-U6-noema-REG1/unit-06.pdf --expect-ids-from plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json
   on the sealed PDF (ids equal each segment's scene_id else id, in segment order) and samples 5 claims from report; pass only if <=1/5 wrong, with evidence
 film_or_system: film
 skills_to_load: []
@@ -78,16 +78,16 @@ deliverables:
 - kind: segment_coverage
   path: plans/job_instances/PDF-ASSEMBLE-U6-noema-REG1/record.txt
   check: 'grep -Fxq ''segment_ids: ["S1","S2","S3","S4"]'' plans/job_instances/PDF-ASSEMBLE-U6-noema-REG1/record.txt && jq -e --argjson ids ''["S1","S2","S3","S4"]'' ''(((.segments // .) | map(.id)) ==
-    $ids and ($ids|length)>0)'' plans/job_instances/PDF-SEGMENT-U6-noema/segments.json && python3 -c ''import json,sys; ids=["S1","S2","S3","S4"]; files=["plans/job_instances/PDF-SEG-IMAGE-U6S1-ravi-R4-R/pages.json","plans/job_instances/PDF-SEG-IMAGE-U6S2-ravi-PROD/pages.json","plans/job_instances/PDF-SEG-IMAGE-U6S3-ravi-PROD/pages.json","plans/job_instances/PDF-SEG-IMAGE-U6S4-ravi-PROD/pages.json"];
+    $ids and ($ids|length)>0)'' plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json && python3 -c ''import json,sys; ids=["S1","S2","S3","S4"]; files=["plans/job_instances/PDF-SEG-IMAGE-U6S1-ravi-R4-R/pages.json","plans/job_instances/PDF-SEG-IMAGE-U6S2-ravi-PROD/pages.json","plans/job_instances/PDF-SEG-IMAGE-U6S3-ravi-PROD/pages.json","plans/job_instances/PDF-SEG-IMAGE-U6S4-ravi-PROD/pages.json"];
     docs=[json.load(open(f)) for f in files]; ok=len(ids)>0 and len(ids)==len(files) and [d.get("segment") for d in docs]==ids and all(d.get("panel_count")==len(d.get("panel_ids",[])) for d in docs) and
     sum(d["panel_count"] for d in docs)==10; sys.exit(0 if ok else 1)'''
 - kind: scene_lines
   path: plans/job_instances/PDF-ASSEMBLE-U6-noema-REG1/unit-06.pdf
-  check: python3 plans/core/jobs/pdf_checks.py scene-lines plans/job_instances/PDF-ASSEMBLE-U6-noema-REG1/unit-06.pdf --expect-ids-from plans/job_instances/PDF-SEGMENT-U6-noema/segments.json
+  check: python3 plans/core/jobs/pdf_checks.py scene-lines plans/job_instances/PDF-ASSEMBLE-U6-noema-REG1/unit-06.pdf --expect-ids-from plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json
 - kind: panel_map
   path: plans/job_instances/PDF-ASSEMBLE-U6-noema-REG1/panel_map.json
   check: python3 -c 'import subprocess,sys; files=["plans/job_instances/PDF-SEG-IMAGE-U6S1-ravi-R4-R/pages.json","plans/job_instances/PDF-SEG-IMAGE-U6S2-ravi-PROD/pages.json","plans/job_instances/PDF-SEG-IMAGE-U6S3-ravi-PROD/pages.json","plans/job_instances/PDF-SEG-IMAGE-U6S4-ravi-PROD/pages.json"];
-    sys.exit(subprocess.call([sys.executable,"plans/core/jobs/pdf_checks.py","panel-map","plans/job_instances/PDF-ASSEMBLE-U6-noema-REG1/panel_map.json","--segments","plans/job_instances/PDF-SEGMENT-U6-noema/segments.json","--pages",",".join(files),"--pdf","plans/job_instances/PDF-ASSEMBLE-U6-noema-REG1/unit-06.pdf","--map-name","panel_map.json","--record","plans/job_instances/PDF-ASSEMBLE-U6-noema-REG1/record.txt"]))'
+    sys.exit(subprocess.call([sys.executable,"plans/core/jobs/pdf_checks.py","panel-map","plans/job_instances/PDF-ASSEMBLE-U6-noema-REG1/panel_map.json","--segments","plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json","--pages",",".join(files),"--pdf","plans/job_instances/PDF-ASSEMBLE-U6-noema-REG1/unit-06.pdf","--map-name","panel_map.json","--record","plans/job_instances/PDF-ASSEMBLE-U6-noema-REG1/record.txt"]))'
 - kind: hq_note
   path: plans/hq/inbox_noema/PDF-ASSEMBLE-U6-noema-REG1-submit.md
   check: python3 plans/core/jobs/container_checks.py note plans/hq/inbox_noema/PDF-ASSEMBLE-U6-noema-REG1-submit.md --instance PDF-ASSEMBLE-U6-noema-REG1 --keys result
@@ -112,8 +112,8 @@ objective: 'REGRESSION (graduated PDF-ASSEMBLE v13, no star, accept_output false
   only, mint-pinned score_source line, panel_map recompute. Same input both sides, same score pin and caption_font pin both sides. panel_count 10 summed from pages panel_ids, expected_pages 4 = 1+ceil(10/4)
   panels_per_page V7. score_source_json pinned at mint from pdfscore.py 6 run by minting lead; worker never re-runs it.'
 source:
-- path: plans/job_instances/PDF-SEGMENT-U6-noema/segments.json
-  sha: bbac75a01377bfb383dc2c254a8202430ee9f679
+- path: plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json
+  sha: 3a7e141575a744ed378ad021ef4f18e38bd8f312
 - path: plans/job_instances/PDF-SEG-IMAGE-U6S1-ravi-R4-R/pages.json
   sha: b8cad0b23ec270ac980845c85c7c096ed6c42824
 - path: plans/job_instances/PDF-SEG-IMAGE-U6S2-ravi-PROD/pages.json
@@ -149,7 +149,7 @@ target_paths:
 - /P10
 may_create_paths: []
 depends_on_instances:
-- PDF-SEGMENT-U6-noema
+- PDF-SEGMENT-U6-ravi-PROD
 - PDF-SEG-IMAGE-U6S1-ravi-R4-R
 - PDF-SEG-IMAGE-U6S2-ravi-PROD
 - PDF-SEG-IMAGE-U6S3-ravi-PROD
@@ -157,11 +157,9 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 writer: Ravi
 reviewer_writer: Ravi
 side: noema
@@ -185,7 +183,7 @@ pages_files:
 - plans/job_instances/PDF-SEG-IMAGE-U6S2-ravi-PROD/pages.json
 - plans/job_instances/PDF-SEG-IMAGE-U6S3-ravi-PROD/pages.json
 - plans/job_instances/PDF-SEG-IMAGE-U6S4-ravi-PROD/pages.json
-segments_file: plans/job_instances/PDF-SEGMENT-U6-noema/segments.json
+segments_file: plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json
 unit_num: 6
 panel_map_file: plans/job_instances/PDF-ASSEMBLE-U6-noema-REG1/panel_map.json
 score_source_json: '{"unit":6,"ver":"v5","raw":81.4,"score":79.0,"label":"held≤79","fresh":"unverified (no fresh_status json with sha)","fresh_same_pdf":false,"narration":true,"stamped":false,"pdf_sha256":"be18a76ebd1f095ed713cf54b0a20c11c14d7e6e2d39778d7858c3284f6e9abc","why":["visuals
@@ -196,7 +194,25 @@ input_sha: fedffb763898e3aece94b823f84118aefb46a550
 history:
 - 2026-12-17T04:56:23+00:00 PLANNED->PENDING minted
 - 2026-12-17T04:56:51+00:00 PENDING->CLAIMABLE inputs ready
+- '2026-12-17T05:25:16+00:00 CLAIMABLE->HELD A-138: input PDF-SEG-IMAGE-U6S3-ravi-PROD/pages.json lists only P6 while segment plan puts P6+P7 in S3; remint with matching page files before any run'
+- '2026-12-17T05:39:26+00:00 HELD->CLAIMABLE attempt 1: input: A-138 mint paired segments_file PDF-SEGMENT-U6-noema (S3=P6,P7) with pages_files from the ravi-PROD chain whose plan PDF-SEGMENT-U6-ravi-PROD
+  has S3=P6, S4=P7-P10; segments_file+source+checks repointed to PDF-SEGMENT-U6-ravi-PROD (same input both sides); panel-map recompute on existing assembly PASS'
+held_since: '2026-12-17T05:25:16+00:00'
+held_count: 1
+attempt_history:
+- id: PDF-ASSEMBLE-U6-noema-REG1
+  by: ''
+  at: '2026-12-17T05:39:26+00:00'
+  verdict: killed/reactivated
+  cause: 'input: A-138 mint paired segments_file PDF-SEGMENT-U6-noema (S3=P6,P7) with pages_files from the ravi-PROD chain whose plan PDF-SEGMENT-U6-ravi-PROD has S3=P6, S4=P7-P10; segments_file+source+checks
+    repointed to PDF-SEGMENT-U6-ravi-PROD (same input both sides); panel-map recompute on existing assembly PASS'
+changes:
+- 'input: A-138 mint paired segments_file PDF-SEGMENT-U6-noema (S3=P6,P7) with pages_files from the ravi-PROD chain whose plan PDF-SEGMENT-U6-ravi-PROD has S3=P6, S4=P7-P10; segments_file+source+checks
+  repointed to PDF-SEGMENT-U6-ravi-PROD (same input both sides); panel-map recompute on existing assembly PASS'
+claimed_by: ''
+claimed_at: ''
 kill_at: ''
+chain_strikes: 0
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

@@ -1,0 +1,10 @@
+session_id: ctx-worker-20261217-0029-80252-3137
+00:29:21 step 1 RUN git fetch + read prev + asks seen/open
+00:29:27 step 1 EXIT 0 prev 0026 paired, asks open listed, lens allocation, fetch shallow.lock fatal
+00:29:27 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0029 --side ravi --claim
+00:30:24 step 2 EXIT 4 NONE claimable 29 SKIPPED 14 noema 15 own SUBMITTED resp-debt5
+00:30:24 DECIDE picked none MINIMAL, reuse A-47 not new ask
+00:30:24 step 3 RUN write TLDR 20261217-0029.md
+00:30:24 step 3 EXIT 0 TLDR written
+00:30:27 step 4 RUN python3 plans/context/jobcommit.py TLDR-0029 Context wakeup picked none --files TLDR+log --author ravi
+00:30:28 step 4 EXIT 0 jobcommit queued TLDR-0029

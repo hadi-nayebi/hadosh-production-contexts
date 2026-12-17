@@ -1,0 +1,29 @@
+session_id: ctx-worker-20261217-0035-85208fd2
+00:35:56 step 1 RUN ls lane_wakeup + read OPS-LANE-WAKEUP v14 + previous 0032 TLDR / 0029 resp
+00:35:56 step 1 EXIT 0 previous 0032 picked PDF-SEG-DRAFT-U13S5-ravi-REG4 no resp yet; 0029 resp present
+00:35:56 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo mirror)
+00:36:04 step 2 EXIT 0 FETCH_HEAD c6e68c436 gc/shallow.lock warnings repeat
+00:36:04 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open --job sz-ctx-lane-tldr; lens --job sz-ctx-lane-tldr --next
+00:36:09 step 3 EXIT 0 seen/open 14 repeated asks A-47..A-158 lens production
+00:36:10 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0035 --side ravi --claim
+00:37:24 step 4 EXIT 0 claimed PDF-SEGMENT-U13-ravi-REG4 kill 05:57Z resp-debt5 blocked ASSEMBLE-U6
+00:37:24 step 5 RUN read history files + instance + transcript + compartment head
+00:37:36 step 5 EXIT 0 history read; U7 order/count faults, U13/U14 PROD passed, _later no blocking
+00:37:36 step 6 RUN cat transcript unit-13 + compartment unit id + source shas + prev unit segments granularity
+00:37:46 step 6 EXIT 0 shas match pinned, unit-13, 17 beats B103-B104.6 table order
+00:37:46 step 7 RUN read prior REG segments.json schema example U6 (not U13 PROD, keep independent)
+00:37:58 step 7 EXIT 0 schema confirmed; DECIDE 7 segments boundaries: S1 blank/viewer B103-103.1 | S2 model direction to surface point 103.2-103.4 | S3 zoom candidates pick town 103.5-103.7 | S4 why town bias 103.8-103.9 | S5 loop writes 104-104.1 | S6 training nudges scale 104.2-104.3 | S7 small job room learned 104.4-104.6; 15 panels, consolidations P4 camera-to-point, P5 zoom-shrinking
+00:37:58 step 8 RUN write segments.json + submit note segments 7
+00:38:03 step 8 EXIT 0 7 segments 15 panels 17 beats
+00:38:03 step 9 RUN deliverable check1 pdf_segment_check verbatim
+00:38:04 step 10 RUN deliverable check2 transcript_sha bash verbatim
+00:38:04 step 11 RUN deliverable check3 hq_note verbatim
+00:38:13 step 9 EXIT 0 check1 PASS
+00:38:13 step 10 EXIT 0 check2 true
+00:38:13 step 11 EXIT 0 check3 note OK 2 values equal; checks 3/3
+00:38:13 step 12 RUN python3 plans/core/jobs/jobs.py seal PDF-SEGMENT-U13-ravi-REG4 --output plans/job_instances/PDF-SEGMENT-U13-ravi-REG4/segments.json
+00:38:46 step 12 EXIT 0 seal SUBMITTED own 1.0 ENG-seal-00381549 queued
+00:39:09 step 13 RUN write TLDR 20261217-0035.md
+00:39:09 step 13 EXIT 0 TLDR written checks 3/3
+00:39:09 step 14 RUN python3 plans/context/jobcommit.py TLDR-0035 Context wakeup PDF-SEGMENT-U13-ravi-REG4 --files instance segments submit TLDR session asks --author ravi
+00:39:17 step 14 EXIT 0 QUEUED TLDR-0035 6 files depth 141

@@ -1,0 +1,165 @@
+session_id: 3e3d8027-a9cb-440c-a8f7-aae6cc281841
+00:13:00 DECIDE stamp 20261217-0013 from actual start clock; worker TestB-0013; jobcommit TLDR-B0013
+00:13:34 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+00:13:34 step 1 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+00:13:41 step 2 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+00:13:42 step 2 EXIT 0 fatal: failed to run repack
+00:13:43 step 3 RUN cat plans/hq/lane_wakeup/TestB/20261217-0005.md
+00:13:43 step 3 EXIT 0 🎯 A-145 LANE · Calibrate PDF-PANEL-IMAGE seam check against floor-map plane edges: viewed single-scene plate seam 0.500>0.45, soft-fade retry 0.422 · evidence: 
+00:13:53 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+00:13:53 step 4 EXIT 0 seen
+00:13:53 step 5 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+00:13:53 step 5 EXIT 0 A-145 LANE · Calibrate PDF-PANEL-IMAGE seam check against floor-map plane edges: viewed single-scene U7S2P3 plate scored seam 0.500>0.45, retry with soft-fade n
+00:13:53 step 6 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+00:13:53 step 6 EXIT 0 communication
+00:14:01 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0013 --side ravi --claim
+00:14:24 step 7 EXIT 0 - Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. R
+00:14:29 step 8 RUN python3 -c 
+import pathlib
+p=pathlib.Path('plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2.md'); t=p.read_text(); print(t[:6000])
+
+00:14:29 step 8 EXIT 0     && grep -qx ''segment: S3'' plans/job_instances/PDF-SEG-CONTEXT-U8S3-ravi-PR
+00:14:38 step 9 RUN python3 -c 
+import pathlib,re
+t=pathlib.Path('plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2.md').read_text()
+fm=t.split('---',2)[1]
+for k in ['instance_id','type_version','lifecycle','objective','scope','target_files','draft_file','panel_ids','beat_ids','transcript','transcript_sha','context_pack','segments_file','unit','segment','brief_dir','max_balloons','max_panels','lead_inbox','claimed_by','claimed_at','run_kind','accept_output']:
+    m=re.search(rf'^{k}:.*(?:\n[ -].*)*',fm,re.M)
+    print(m.group(0)[:800] if m else k+': MISSING')
+print('---BODY---'); print(t.split('---',2)[2][:2000])
+
+00:14:39 step 9 EXIT 0 2. Skeleton layout; exactly the <panel_ids> panels in order (<max_panels> = panel_ids length; a range instance drafts only its range and seals partial-segment c
+00:14:45 step 10 RUN cat plans/job_instances/PDF-SEG-CONTEXT-U8S3-ravi-PROD/context_pack.md
+00:14:45 step 10 EXIT 0 - V7: Unit PDF pages use a 2x2 grid: at most 4 panels per page cite: section-zero/jobs/plans/context/STANDARDS.draft.json @58aa88d46c8904c87093fdc403928b78364c2
+00:14:56 step 11 RUN python3 -c 
+import pathlib,json
+for f in ['plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL.md','plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD.md','plans/hq/lane_tldr/TestB/20261216-1330.md','plans/job_types/_later/PDF-SEG-DRAFT.md']:
+    t=pathlib.Path(f).read_text(errors='replace'); print('==',f,len(t)); print(t[:1200])
+for d in ['plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD/draft.json','plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-PROD/draft.json']:
+    p=pathlib.Path(d); print('==',d,p.exists())
+    if p.exists(): print(p.read_text()[:4000])
+
+00:14:56 step 11 EXIT 0    "panel_brief": "Purpose: show that from out here each arrow is only a point where it reaches the surface, while its whole path through those twelve thousand 
+00:15:03 step 12 RUN python3 -c 
+import pathlib,json
+d=json.load(open('plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-PROD/draft.json')); print(json.dumps(d['panels'][2],indent=1))
+for f in ['plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-PROD/briefs/P4.txt','plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-PROD/briefs/P4.prompt.txt','plans/hq/lane_tldr/TestB/20261216-2122.session.log','plans/hq/lane_wakeup/Context/20261217-0011.session.log']:
+    p=pathlib.Path(f); print('==',f,p.exists()); 
+    if p.exists(): print(p.read_text(errors='replace')[:1500])
+
+00:15:03 step 12 EXIT 0 00:13:13 step 6 EXIT 0 CLAIMED PDF-SEG-DRAFT-U7S1-ravi-REG1 (PDF-SEG-DRAFT@v18) claim-commit queued CLAIM-Context-0011, kill 00:33
+00:15:21 step 13 RUN python3 -c 
+import pathlib,json,hashlib,subprocess
+for p,sha in [('plans/job_instances/PDF-SEG-CONTEXT-U8S3-ravi-PROD/context_pack.md','be9349ed30f23c6a2385b63400cdbe6fbd8a1cf2'),('plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json','b4caca07490195ee8e69aa5c72efb13ef0b523d3'),('plans/context/units/unit-08/TRANSCRIPT_LOCKED.md','f120a07aba8fe00715412cc6377198afaec66cff'),('plans/context/STANDARDS.draft.json','adc2efa65dbe670ad9ad9750bf4a9a50335ef394')]:
+    h=subprocess.check_output(['git','hash-object',p],text=True).strip(); print(p,h==sha,h)
+seg=json.load(open('plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json'))
+print([s for s in seg['segments'] if s['id']=='S3'])
+tr=pathlib.Path('plans/context/units/unit-08/TRANSCRIPT_LOCKED.md').read_text()
+for s in ['From out here, each arrow shows up as a single point, where it reaches the surface.','But every arrow is a whole path through those twelve thousand dimensions.','Where it begins, and the local maps it passes through on the way, stay hidden.','Seeing inside takes a new way of looking, and we']:
+    print(s[:40], s in tr)
+import re; print(re.findall(r'B079\.[456].{0,200}',tr)[:3])
+
+00:15:22 step 13 EXIT 0 ["B079.5 adds local maps; B080 'Even the surface has local maps' so the term links instead of repeating.", "B079.4 split into B079.4–B079.6 (what we see / what 
+00:15:39 step 14 RUN python3 /home/hatch/workspace/scratch/build0013.py
+00:15:39 step 14 EXIT 0 wrote draft.json, 3 briefs, 3 prompts, submit note
+00:15:39 step 15 RUN python3 -c 
+import yaml,pathlib
+t=pathlib.Path('plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2.md').read_text()
+fm=yaml.safe_load(t.split('---',2)[1])
+for i,d in enumerate(fm['deliverables']): print(i,d['kind'],d['path']); pathlib.Path(f'/home/hatch/workspace/scratch/testb0013-check{i}.sh').write_text(d['check']+'\n')
+print('n=',len(fm['deliverables']))
+
+00:15:39 step 15 EXIT 0 n= 5
+00:15:44 step 16 RUN bash /home/hatch/workspace/scratch/testb0013-check0.sh
+00:15:44 step 16 EXIT 0 no output
+00:15:44 step 17 RUN bash /home/hatch/workspace/scratch/testb0013-check1.sh
+00:15:44 step 17 EXIT 2 /home/hatch/workspace/scratch/testb0013-check1.sh: line 1: `jq -e --argjson max 2 --argjson maxp 3 --arg bd plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2/bri
+00:15:44 step 18 RUN bash /home/hatch/workspace/scratch/testb0013-check2.sh
+00:15:44 step 18 EXIT 0 PASS
+00:15:44 step 19 RUN bash /home/hatch/workspace/scratch/testb0013-check3.sh
+00:15:44 step 19 EXIT 0 no output
+00:15:44 step 20 RUN bash /home/hatch/workspace/scratch/testb0013-check4.sh
+00:15:45 step 20 EXIT 0 note: PASS
+00:15:49 step 21 RUN python3 -c 
+import pathlib
+t=pathlib.Path('/home/hatch/workspace/scratch/testb0013-check1.sh').read_text(); print(repr(t[:300])); print('lines',len(t.splitlines()))
+
+00:15:49 step 21 EXIT 0 lines 1
+00:16:02 step 22 RUN python3 -c 
+import yaml,pathlib,subprocess
+fm=yaml.safe_load(pathlib.Path('plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2.md').read_text().split('---',2)[1])
+for i,d in enumerate(fm['deliverables']):
+    p=subprocess.run(d['check'],shell=True,capture_output=True,text=True)
+    print(i,p.returncode,(p.stdout+p.stderr)[:200])
+
+00:16:03 step 22 EXIT 0 4 0 note: PASS
+00:16:09 step 23 RUN python3 -c 
+import yaml,pathlib
+fm=yaml.safe_load(pathlib.Path('plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2.md').read_text().split('---',2)[1])
+c=fm['deliverables'][1]['check']; print(len(c), c.count(chr(39)))
+for i,ch in enumerate(c):
+    if ch==chr(39): print(i,repr(c[max(0,i-60):i+60]))
+
+00:16:10 step 23 EXIT 0 2557 '["axis_labels"])) for i,p in enumerate(d["panels"])) else 1)\''
+00:16:16 step 24 RUN python3 plans/core/jobs/jobs.py --help
+00:16:16 step 24 EXIT 0   -h, --help            show this help message and exit
+00:16:23 step 25 RUN python3 plans/core/jobs/jobs.py seal --help
+00:16:24 step 25 EXIT 0   --no-commit      ENG-COMMIT: skip the auto-queued jobcommit (selftests only)
+00:16:24 step 26 RUN python3 plans/core/jobs/jobs.py check --help
+00:16:24 step 26 EXIT 0   --after-dir AFTER_DIR
+00:16:32 step 27 RUN python3 -c 
+import yaml,pathlib,subprocess
+fm=yaml.safe_load(pathlib.Path('plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2.md').read_text().split('---',2)[1])
+c=fm['deliverables'][1]['check'].replace(chr(39)+'s?','.?s?')
+p=subprocess.run(c,shell=True,capture_output=True,text=True); print('repaired-quote check1',p.returncode,(p.stdout+p.stderr)[:300])
+
+00:16:33 step 27 EXIT 0 repaired-quote check1 2 /bin/sh: 1: Syntax error: "(" unexpected
+00:16:39 step 28 RUN python3 -c 
+import yaml,pathlib,subprocess
+fm=yaml.safe_load(pathlib.Path('plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2.md').read_text().split('---',2)[1])
+c=fm['deliverables'][1]['check']
+print(repr(c[:160]))
+for cmd in ["jq -e '.panels|length' plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2/draft.json", c.split(' && ')[0]]:
+    p=subprocess.run(cmd,shell=True,capture_output=True,text=True); print(p.returncode,(p.stdout+p.stderr)[:200])
+
+00:16:39 step 28 EXIT 0 0 true
+00:16:44 step 29 RUN python3 -c 
+import yaml,pathlib,subprocess
+fm=yaml.safe_load(pathlib.Path('plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2.md').read_text().split('---',2)[1])
+c=fm['deliverables'][1]['check'].replace('panel'+chr(39)+'?s?','panel.?s?')
+p=subprocess.run(c,shell=True,capture_output=True,text=True); print('repaired-quote check1',p.returncode,(p.stdout+p.stderr)[:300])
+
+00:16:44 step 29 EXIT 0 repaired-quote check1 0 true
+00:16:52 step 30 RUN grep -rl PDF-SEG-DRAFT@v18 plans/hq/lane_wakeup/ plans/hq/lane_tldr/
+00:16:53 step 30 EXIT 0 plans/hq/lane_wakeup/TestB/20261217-0013.session.log
+00:16:53 step 31 RUN grep -rn panel plans/job_types/pdf/PDF-SEG-DRAFT.md
+00:16:53 step 31 EXIT 0 83:- Deliverable checks pass; planted missing beat, panel_ids not a contiguous range of the segment or beat_ids not those panels beats, draft panel list not equ
+00:16:57 step 32 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U8S3-ravi-REG2 --output plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2/draft.json
+00:16:59 step 32 EXIT 0 ENG-COMMIT QUEUED ENG-seal-00165869 1 file(s) 2026-12-17 00:16:59 QUEUED ENG-seal-00165869 catalog/done (rowless): engine seal: PDF-SEG-DRAFT-U8S3-ravi-REG2 (1 
+00:17:07 step 33 RUN grep -rh checks: plans/hq/lane_wakeup/TestB/2026121*.md
+00:17:07 step 33 EXIT 2 grep: plans/hq/lane_wakeup/TestB/2026121*.md: No such file or directory
+00:17:21 step 34 RUN python3 -c 
+import json; g=json.load(open('plans/plan/glossary.json'))
+items=g if isinstance(g,list) else g.get('concepts',g)
+for it in (items if isinstance(items,list) else []):
+    s=str(it)
+    if 'SEG-DRAFT' in s or 'C082' in s: print(s[:300])
+
+00:17:21 step 34 EXIT 0 {'term': 'PDF-SEG-DRAFT', 'level': 'JOB', 'group': 'type: pdf', 'definition': 'Segment draft layout+balloons+effects. Owner Noema, atomic.', 'source': 'job_type
+00:17:21 step 35 RUN python3 plans/hq/asks.py add --help
+00:17:21 step 35 EXIT 1 REFUSED kind  not in ['MINT', 'WORKER', 'NOEMA', 'LANE', 'HADI']
+00:17:25 step 36 RUN python3 -c 
+import json; g=json.load(open('plans/plan/glossary.json'))
+items=g if isinstance(g,list) else g.get('concepts',[])
+for it in items:
+    if it.get('term') in ('PDF-SEG-DRAFT','Same map, same labels'): print(it.get('id'),it.get('term'))
+
+00:17:25 step 36 EXIT 0 C313 PDF-SEG-DRAFT
+00:17:30 step 37 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind LANE --resp truth --concept C313 --what Fix PDF-SEG-DRAFT v18 balloons_effects_briefs check quoting: previous panel'?s? leaves 5 single quotes, verbatim check exits 2 syntax error in sh and bash on every v18 instance; draft logic passes with panel.?s? --evidence TestB 0013 PDF-SEG-DRAFT-U8S3-ravi-REG2 check1 verbatim exit2, jq part true, one-char quote repair exit0, other 4 checks exit0
+00:17:31 step 37 EXIT 0 A-153
+00:18:18 step 38 RUN python3 plans/context/jobcommit.py TLDR-B0013 PDF-SEG-DRAFT-U8S3-ravi-REG2 segment draft P4-P6 --files plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2.md plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2/draft.json plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2/briefs/P4.txt plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2/briefs/P5.txt plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2/briefs/P6.txt plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2/briefs/P4.prompt.txt plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2/briefs/P5.prompt.txt plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2/briefs/P6.prompt.txt plans/hq/inbox_ravi/PDF-SEG-DRAFT-U8S3-ravi-REG2-submit.md plans/hq/lane_wakeup/TestB/20261217-0013.md plans/hq/lane_wakeup/TestB/20261217-0013.session.log plans/hq/asks.jsonl --author ravi
+00:18:19 step 38 EXIT 0 2026-12-17 00:18:19 QUEUED TLDR-B0013 catalog/done (rowless): PDF-SEG-DRAFT-U8S3-ravi-REG2 segment draft P4-P6 (12 files, depth 51)
+00:18:27 step 39 RUN grep -E ^(lifecycle|claimed_by): plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2.md
+00:18:27 step 39 EXIT 0 claimed_by: TestB-0013
+00:18:27 step 40 RUN ls plans/hq/lane_wakeup/TestB/20261217-0013.md plans/hq/lane_wakeup/TestB/20261217-0013.session.log plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2/draft.json
+00:18:27 step 40 EXIT 0 plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2/draft.json

@@ -1,0 +1,11 @@
+session_id: TestB-worker-20261217-0029-80221
+00:29:19 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens
+00:29:23 step 1 EXIT 0 fetch ok asks open 22 repeated lens growth
+00:29:23 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0029 --side ravi --claim
+00:30:34 step 2 EXIT 4 NONE claimable mint-on-empty repeated input resp-debt=1
+00:30:34 step 3 RUN lifecycle counts + read previous TestB TLDR
+00:30:34 step 3 EXIT 0 570 instances 435 DONE 15 CLAIMABLE
+00:30:34 DECIDE picked none, repeat A-154/A-37, no new ask (never reword repeated)
+00:30:34 step 4 RUN write TLDR 20261217-0029.md
+00:30:34 step 4 EXIT 0 written
+00:30:34 step 5 RUN jobcommit TLDR-B0029

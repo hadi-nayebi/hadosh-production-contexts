@@ -1,0 +1,16 @@
+session_id: prod-worker-565ff9ec30e3
+00:26:19 step 0 RUN read OPS-LANE-WAKEUP v14 + plans/AGENTS.md + job_types/AGENTS.md + previous Production 20261217-0023 wake/resp
+00:26:19 step 0 EXIT 0 previous wake paired, picked none caught up, A-147 covers PDF-ASSEMBLE v13 hold
+00:26:39 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:26:40 step 1 EXIT 0 fetch stderr: warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home/hatch/workspace/section-zero/repo/.git/shallow.lock': File exists.  Another git process seems to be
+00:26:44 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0026 --side ravi --run-kind production --claim
+00:26:58 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+00:27:00 step 2 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED PDF-LEGIBILITY-U8-noema-R6: side noema != ravi SKIPPED PDF-LEGIBILITY-U9-noema-R7: side noema != ravi SKIPPED PDF-LEGIBILITY-U10-noema-R8: side noema != ravi SKIPPED OPS-LANE-WAKEUP-noema-R1: side noema != ravi 
+00:27:04 step 4 RUN grep lifecycle PDF-ASSEMBLE PROD instances + PIPELINE production lines
+00:27:26 step 3 EXIT 0 asks seen/open exit 0, 12 open asks all REPEATED, lens allocation
+00:27:26 step 4 EXIT 0 PDF-ASSEMBLE U6/U11 PROD lifecycle HELD v13; PIPELINE gen 2026-12-17T05:04:26Z stale counts ravi/production claimable 2
+00:27:26 DECIDE picked none is caught up not mint fault: production minted but HELD on v13 confirmation (A-147), no new ask
+00:27:26 step 5 RUN write plans/hq/lane_wakeup/Production/20261217-0026.md from asks open output
+00:27:26 step 5 EXIT 0 TLDR written with 12 repeated asks, lens allocation
+00:27:32 step 6 RUN python3 plans/context/jobcommit.py TLDR-P0026 "Production wakeup 0026 picked none caught up" --files plans/hq/lane_wakeup/Production/20261217-0026.md plans/hq/lane_wakeup/Production/20261217-0026.session.log plans/hq/asks.jsonl --author ravi
+00:27:33 step 6 EXIT 0 jobcommit TLDR-P0026 queued (see stdout)

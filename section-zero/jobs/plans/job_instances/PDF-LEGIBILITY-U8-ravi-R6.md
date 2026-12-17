@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U8-ravi-R6
 type_version: 16
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 6 unit-08 at v16, ravi side: first legibility judgment ever of the assembled unit-08 PDF (PDF-ASSEMBLE-U8-ravi-R5 unit-08.pdf, real owed U6-U14 production input, never
   judged at any version); objective: first assembled-PDF run of the v16 V43 pdf_lettering_min_cap_px pin (min_caption_px 9 raw, page width normalised to 1080 in check, source STANDARDS.draft.json V43 floor
@@ -234,6 +234,9 @@ history:
 - 2026-12-17T04:50:46+00:00 CLAIMED->RUNNING
 - 2026-12-17T04:50:46+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U8-ravi-R6/checklist.json
 - 2026-12-17T04:52:58+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- '2026-12-17T05:37:57+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T04:50:46+00:00, age 47m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T05:54:35+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T05:08:26+00:00'
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
@@ -248,6 +251,19 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-17T04:52:58+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T04:50:46+00:00, age 47m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T05:37:57+00:00'
+reviewed_at: '2026-12-17T05:54:35+00:00'
+reviewed_by_fallback: sprint after ?m deadline
+review_wait_minutes: 63.8
+review:
+  by: ravi-sprint
+  verdict: 'yes'
+  evidence: 'fallback drain (D59, no star): Context 0051 reran 6/6 checks exit0, pdf sha matches checklist, DejaVuSans banned font, caption 4.05px@400 norm 10.94 > V43 9, 15/15 fail V5 fix PDF-ASSEMBLE;
+    Context stamp refused rightly (Context in chain_makers), picker re-offer loop A-174'
+  at: '2026-12-17T05:54:35+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
