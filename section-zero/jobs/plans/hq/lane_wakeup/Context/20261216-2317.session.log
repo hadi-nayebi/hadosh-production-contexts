@@ -1,0 +1,22 @@
+session_id: ctx-worker-20261216-2317-52e1323f
+23:17:27 DECIDE worker PART A only; read OPS-LANE-WAKEUP v14 and house rules before claim
+23:17:32 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format=%H%n%ci FETCH_HEAD
+23:17:34 step 1 EXIT 128
+23:17:34 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+23:17:34 step 2 EXIT 0
+23:17:34 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+23:17:34 step 3 EXIT 0
+23:17:34 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+23:17:34 step 4 EXIT 0
+23:17:34 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2317 --side ravi --claim
+23:17:54 step 5 EXIT 4
+23:17:59 step 6 RUN ps aux | grep -E '[g]it (fetch|clone)' ; ls -l ~/workspace/section-zero/repo/.git/shallow.lock 2>&1; git -C ~/workspace/section-zero/repo log -1 --format=%H%n%ci FETCH_HEAD 2>&1
+23:17:59 step 6 EXIT 0
+23:18:04 step 7 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format=%H%n%ci FETCH_HEAD
+23:18:07 step 7 EXIT 0
+23:18:21 step 8 RUN ls plans/core/jobs/ | grep -i -E lane|tldr|wake|lesson
+23:18:21 step 8 EXIT 0
+23:18:38 step 9 RUN python3 plans/context/jobcommit.py TLDR-2317 "Context 2317 wakeup picked none" --files plans/hq/lane_wakeup/Context/20261216-2317.md plans/hq/lane_wakeup/Context/20261216-2317.session.log --author ravi
+23:18:39 step 9 EXIT 0 2026-12-16 23:18:39 QUEUED TLDR-2317 catalog/done (rowless): Context 2317 wakeup picked none (2 files, depth 7)
+23:18:39 step 10 RUN python3 plans/context/jobcommit.py TLDR-2317 "Context 2317 asks ledger" --files plans/hq/asks.jsonl plans/hq/lane_wakeup/Context/20261216-2317.session.log --author ravi
+23:18:39 step 10 EXIT 0 2026-12-16 23:18:39 QUEUED TLDR-2317 catalog/done (rowless): Context 2317 asks ledger (2 files, depth 8)
