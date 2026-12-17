@@ -108,9 +108,8 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U7S2P4-ravi-REG1
 type_version: 9
-lifecycle: BLOCKED
-held_on: 'step 2 arrow count: brief thirteen arrows from one origin; attempt1 16 heads, retry with negative exact-thirteen line 17 heads (13 fan + 4 from stone cottage); type allows one retry then BLOCKED,
-  skill floor forbids sealing wrong count; routing: agent/main prompt-producer count floor or reactivate with changed prompt'
+lifecycle: CLAIMED
+held_on: ''
 objective: 'REGRESSION (graduated PDF-PANEL-IMAGE v9, no star, accept_output false, test output not accepted into production without lead re-check; FAIL reopens type as proposal to Noema): regression round
   1 objective: owed draft_brief panel completing the segment set for SEG-IMAGE REG (MINTCRIT pass1: SEG-IMAGE U7 REG rounds named panel inputs never minted) of unit-07 (S2P4, coverage owed-after-calibration
   C173, draft DONE) generated from brief+prompt with COMPUTER SPACE style anchors, no lettering in plate, composition/free text zones from the brief. Same input both sides. ref_kind draft_brief; composition_ref
@@ -125,7 +124,7 @@ source:
 - path: plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-PROD/briefs/P4.prompt.txt
   sha: 0049187859ab08dd42df623fa539f9d56e8de3ae
 - path: plans/context/STANDARDS.draft.json
-  sha: 443b3db78fb022e352cd6f03c0f6f6b2c4d87cc2
+  sha: 51d0bd7672cae558b47a8ee2b412b6fe8527f61f
 scope:
   video: section-zero
   unit: unit-07
@@ -146,14 +145,12 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Context-0147
-claimed_at: '2026-12-17T06:49:21+00:00'
 maker_run: ''
 held_since: '2026-12-17T06:54:03+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 side: ravi
 run_kind: test
 accept_output: false
@@ -195,7 +192,6 @@ style_category:
   unit-12: COMPUTER SPACE
   unit-13: COMPUTER SPACE
   unit-14: WORKSHOP
-skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 input_sha: 22255511cc948b531e31b21ae4b185df905cb85d
 history:
 - 2026-12-17T06:43:13+00:00 PLANNED->PENDING minted
@@ -203,7 +199,38 @@ history:
 - 2026-12-17T06:49:21+00:00 CLAIMABLE->CLAIMED by Context-0147
 - '2026-12-17T06:54:03+00:00 CLAIMED->BLOCKED step 2 arrow count: brief thirteen arrows from one origin; attempt1 16 heads, retry with negative exact-thirteen line 17 heads (13 fan + 4 from stone cottage);
   type allows one retry then BLOCKED, skill floor forbids sealing wrong count; routing: agent/main prompt-producer count floor or reactivate with changed prompt'
-kill_at: '2026-12-17T07:09:21+00:00'
+- '2026-12-17T07:26:25+00:00 BLOCKED->CLAIMABLE attempt 1: A-209 (W1 2026-12-17 02:40): arrow rule calibrated, not the check: approved U5 arrow panels count exactly 13 heads (P4 ''Together they gave each
+  word a direction'' 13, boats-labelled fan 13, ''each boat sits at the tip'' 13); this plate counted 17 (13 origin fan + 4 from the stone cottage). Attempt 3 prompt change: append to the brief prompt the
+  line ''Exactly thirteen arrows in total, every one starting at the single glowing origin point below the homes; the homes themselves carry no arrows, no arrowheads and no pointers; material groups are
+  shown only by which way the homes face.'' Count heads again; 13 or BLOCKED.'
+- 2026-12-17T07:32:32+00:00 CLAIMABLE->CLAIMED by Context-0227
+critique:
+- pass: 1
+  by: MINTCRIT
+  at: '2026-12-17T07:12:41+00:00'
+  verdict: clean
+  note: 'MINTCRIT pass 1 (C1-C11: inputs exist+pass incl V44 font/feedback file/one producer chain, same input both sides, distinct objective, exact held_on, priority, PDF focus, current type version):
+    no findings'
+  side: ravi
+attempt_history:
+- id: PDF-PANEL-IMAGE-U7S2P4-ravi-REG1
+  by: Context-0147
+  at: '2026-12-17T07:26:25+00:00'
+  verdict: killed/reactivated
+  cause: 'A-209 (W1 2026-12-17 02:40): arrow rule calibrated, not the check: approved U5 arrow panels count exactly 13 heads (P4 ''Together they gave each word a direction'' 13, boats-labelled fan 13, ''each
+    boat sits at the tip'' 13); this plate counted 17 (13 origin fan + 4 from the stone cottage). Attempt 3 prompt change: append to the brief prompt the line ''Exactly thirteen arrows in total, every one
+    starting at the single glowing origin point below the homes; the homes themselves carry no arrows, no arrowheads and no pointers; material groups are shown only by which way the homes face.'' Count
+    heads again; 13 or BLOCKED.'
+changes:
+- 'A-209 (W1 2026-12-17 02:40): arrow rule calibrated, not the check: approved U5 arrow panels count exactly 13 heads (P4 ''Together they gave each word a direction'' 13, boats-labelled fan 13, ''each boat
+  sits at the tip'' 13); this plate counted 17 (13 origin fan + 4 from the stone cottage). Attempt 3 prompt change: append to the brief prompt the line ''Exactly thirteen arrows in total, every one starting
+  at the single glowing origin point below the homes; the homes themselves carry no arrows, no arrowheads and no pointers; material groups are shown only by which way the homes face.'' Count heads again;
+  13 or BLOCKED.'
+claimed_by: Context-0227
+claimed_at: '2026-12-17T07:32:32+00:00'
+kill_at: '2026-12-17T07:52:32+00:00'
+chain_strikes: 0
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 ---

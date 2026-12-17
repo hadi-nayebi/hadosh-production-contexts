@@ -1,0 +1,16 @@
+session_id: prod-20261217-0223-219662-7274
+02:24:28 step 1 RUN git fetch fresh + asks seen/open/lens + prev report
+02:24:41 step 1 EXIT 0 fetch attempted (gc lock warning, concurrent fetch), asks seen/open 24 lines, lens=growth, prev 0220+resp present
+02:24:48 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0223 --side ravi --run-kind production --claim
+02:26:39 step 2 EXIT 5 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none CRITIQUE: own role(s) had nothing pickable; 17 test round(s) owe a critique pass this lane may record CRITIQUE JOB: pass 1 on PDF-LEGIBILITY-U8-ravi-R10 (no claim; Hadi 01:30 create->cri
+02:26:49 step 3 RUN mint_critique audit PDF-LEGIBILITY-U8-ravi-R10 + read ravi/noema R10
+02:27:40 step 3 EXIT 0 audit PENDING p0 C3:no paired copy PDF-LEGIBILITY-U8-noema-R10; 9/9 source pins match, deps DONE, v16/V43/min9/render360-430 aligned
+02:27:50 step 4 RUN jobs.py critique PDF-LEGIBILITY-U8-ravi-R10 pass1 flagged
+02:27:58 step 4 EXIT 0 critique flagged recorded (see output)
+02:28:23 DECIDE picked none caught-up, critique flagged missing paired copy, new MINT ask
+02:28:23 step 5 RUN asks.py add MINT paired copy + growth lens PIPELINE check
+02:28:24 step 5 EXIT 0 ask added (see output); growth lens PIPELINE gen07:19Z testing8 PDF-LEGIBILITY cap-bound 0/5 12 in flight room-7 review overdue7
+02:28:51 step 6 RUN write TLDR 20261217-0223.md + append open asks/lens
+02:28:51 step 6 EXIT 0 TLDR written
+02:29:00 step 7 RUN jobcommit TLDR-P0223
+02:29:04 step 7 EXIT 0 jobcommit TLDR-P0223 queued/landed as printed

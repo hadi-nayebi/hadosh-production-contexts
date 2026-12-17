@@ -1267,3 +1267,10 @@
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T07:33:13Z"}
 {"ev": "add", "id": "A-228", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "production", "what": "Picker should try the next candidate after a claim race instead of ending the wake picked-none: TestB 0227 candidate PDF-PANEL-IMAGE-U7S2P4-ravi-REG1 was CLAIMED by claim time and lane_wake exited 1 with no retry", "evidence": "TestB 0227 lane_wake exit1 after ~5min: PDF-PANEL-IMAGE-U7S2P4-ravi-REG1 is CLAIMED, not CLAIMABLE; resp-debt=1 oldest 20261216-1552", "concept": "C188", "ts": "2026-12-17T07:33:16Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T07:33:17Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T07:35:42Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T07:35:54Z"}
+{"ev": "add", "id": "A-229", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "remint/repin PDF-FRESH-CHECK U11 R8 pair standards sha: blind check video_json_sha abf1da27 vs STANDARDS source pin/actual cd3798bd both copies; align objective v11 to type v12; mint_critique audit must compare check-embedded shas vs source pins", "evidence": "Production 0229 critique pass1 PDF-FRESH-CHECK-U11-ravi-R8 flagged ENG-critique-02360962 queued: audit p1 clean, 5 other pins match actual sha256, pair same input, standards check sha mismatch both copies", "concept": "C319", "ts": "2026-12-17T07:36:35Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T07:38:30Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "communication", "ts": "2026-12-17T07:38:33Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-17T07:38:34Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "allocation", "ts": "2026-12-17T07:38:39Z"}

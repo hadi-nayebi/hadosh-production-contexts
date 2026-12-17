@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U3-ravi-CAL5
 type_version: 16
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-03 at v16 (D31 calibration on known answers, Hadi 2026-12-16 12:53; MINTCRIT pass1 remint: the CAL4 noema copy sat HELD at v13 on ''V22 sourced-range research'',
   which has bound as the V22/V43 split, and the ravi copy ran at superseded v13): measure the smallest hand-lettered balloon cap height per page on the Hadi-approved anchor PDF rendered at >=1080px; min_caption_px
@@ -219,10 +219,19 @@ run_kind: test
 priority: 5
 hadi_exception: Hadi 2026-12-17 01:30 create-criticize-update + 2026-12-16 12:53 calibrate judges on approved PDFs (D31)
 input_sha: 989dae5766a2fc72466205d22bdb3f172d7c8e67
-critique: []
+critique:
+- pass: 1
+  by: MINTCRIT
+  at: '2026-12-17T07:12:39+00:00'
+  verdict: clean
+  note: 'MINTCRIT pass 1 (C1-C11: inputs exist+pass incl V44 font/feedback file/one producer chain, same input both sides, distinct objective, exact held_on, priority, PDF focus, current type version):
+    no findings'
+  side: ravi
 minted_by: ravi
 history:
 - 2026-12-17T07:05:25+00:00 PLANNED->PENDING minted
+- '2026-12-17T07:30:27+00:00 PENDING->INVALIDATED MINTCRIT pass2 (lane critiques Production/Context 07:06-07:10 found it): deliverables/review_method were copied from a template minted at an older type
+  version (clone_mint fixed to re-derive them); reminted with current-version checks'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

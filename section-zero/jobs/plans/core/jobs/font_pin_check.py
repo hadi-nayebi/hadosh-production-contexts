@@ -3,7 +3,20 @@
 caption_font, V44) must never be in the default-sans set PDF-LEGIBILITY bans (V5), or every
 assembled PDF fails legibility by construction (U10 R8: 25/25 panels failed on DejaVuSans).
 Usage: font_pin_check.py [STANDARDS.draft.json] [PDF-LEGIBILITY.md] | --selftest
-Exit 0 consistent, 1 conflict/missing, 2 usage."""
+       font_pin_check.py --glyphs <pdf> [--font <ttf>] [--overlay-ok]  (A-212 glyph coverage of a PDF text layer; strict unless --overlay-ok)
+       font_pin_check.py --glyphs-text <file|-> [--font <ttf>] [--strict]  (same, on caption text before render/mint)
+Exit 0 consistent, 1 conflict/missing, 2 usage.
+
+A-212 (W2 2026-12-17): a pinned lettering font that lacks a caption character renders it BLANK
+(matplotlib fonttype 42 embeds .notdef/empty) while the text layer still extracts it, so every text
+check passes on a page a reader cannot read. Coverage = codepoint in the font cmap AND the glyph is
+not empty (glyf contours != 0; composite -1 counts). Measured on PatrickHand-Regular.ttf
+(sha256 0f173b3e...): U+2192 -> and U+2190 <- are MISSING; U+2264 <= IS covered (lessequal, 2 contours;
+A-212's "<= blank" was wrong - rendered U11-ravi-REG4 p1 shows it, small). GLYPH_SUBST is the documented
+render-time substitution: a missing char listed there is replaced by its ASCII form by safe_text()
+(or drawn as a vector overlay by the renderer, core/pdf/build_unit_pdf.py draw_line) - any other
+missing char is a hard fail naming the char. --strict also fails GLYPH_SUBST chars (use on PDFs that
+claim ASCII substitution)."""
 import json, re, sys, os, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); P = os.path.dirname(os.path.dirname(HERE))
 DEF_STD = os.path.join(P, "context", "STANDARDS.draft.json")
@@ -27,6 +40,87 @@ def check(std_path, leg_path):
     if cf in bd: return 1, f"REFUSE: caption_font {cf} is in LEGIBILITY banned default-sans {bd} — every assembled PDF fails by construction"
     return 0, f"OK caption_font {cf} not in banned {bd}"
 
+GLYPH_SUBST = {"\u2192": "->", "\u2190": "<-"}   # A-212: absent in PatrickHand-Regular; ASCII form at render time
+
+def font_file(std_path=DEF_STD):
+    d = json.load(open(std_path))
+    rows = d if isinstance(d, list) else [e for g in d.values() if isinstance(g, list) for e in g]
+    v = [e for e in rows if isinstance(e, dict) and e.get("key") == "caption_font" and e.get("file")]
+    if not v: return None
+    f = v[0]["file"]; f = f[len("plans/"):] if f.startswith("plans/") else f
+    return os.path.join(P, f)
+
+def _covered(ttf):
+    from fontTools.ttLib import TTFont
+    t = TTFont(ttf); cmap = t.getBestCmap() or {}; glyf = t["glyf"] if "glyf" in t else None
+    def ok(ch):
+        n = cmap.get(ord(ch))
+        if n is None: return False
+        if glyf is None: return True   # CFF font: cmap presence is the test
+        return glyf[n].numberOfContours != 0
+    return ok
+
+def missing_glyphs(text, ttf):
+    ok = _covered(ttf)
+    return sorted({ch for ch in text if not ch.isspace() and ord(ch) >= 32 and not ok(ch)})
+
+def safe_text(s, ttf):
+    """Caption text as it must be drawn in the pinned font: GLYPH_SUBST chars the font lacks become
+    their ASCII form; any other missing char raises ValueError naming it (never a blank glyph)."""
+    ok = _covered(ttf)
+    out = "".join(GLYPH_SUBST[ch] if (ch in GLYPH_SUBST and not ok(ch)) else ch for ch in s)
+    bad = missing_glyphs(out, ttf)
+    if bad: raise ValueError("glyph missing in " + os.path.basename(ttf) + ": " + ", ".join(f"{c!r} U+{ord(c):04X}" for c in bad))
+    return out
+
+def glyph_check(text, ttf, strict=False):
+    miss = missing_glyphs(text, ttf)
+    hard = [c for c in miss if strict or c not in GLYPH_SUBST]
+    soft = [c for c in miss if c not in hard]
+    name = lambda cs: ", ".join(f"{c!r} U+{ord(c):04X}" for c in cs)
+    if hard: return 1, f"REFUSE glyph coverage: {os.path.basename(ttf)} lacks {name(hard)} - renders blank (A-212)"
+    if soft: return 0, f"OK glyph coverage with documented substitution {name(soft)} -> {[GLYPH_SUBST[c] for c in soft]} (A-212)"
+    return 0, f"OK glyph coverage: every character in {os.path.basename(ttf)}"
+
+def _glyph_cli(a):
+    # PDF mode is strict by default: a GLYPH_SUBST char still in the text layer means it was drawn in
+    # the pinned font (blank) unless the renderer overlaid a vector form, which pdftotext cannot see;
+    # --overlay-ok accepts those chars for a renderer that overlays (build_unit_pdf.py draw_line).
+    # Text mode (pre-render / mint) is lenient by default: safe_text() substitutes at render time.
+    strict = "--strict" in a or (a[0] == "--glyphs" and "--overlay-ok" not in a)
+    a = [x for x in a if x not in ("--strict", "--overlay-ok")]
+    ttf = a[a.index("--font") + 1] if "--font" in a else font_file()
+    if not ttf or not os.path.exists(ttf): print(f"REFUSE: font file {ttf!r} missing"); return 1
+    mode, src = a[0], a[1]
+    if mode == "--glyphs":
+        import subprocess
+        r = subprocess.run(["pdftotext", "-enc", "UTF-8", src, "-"], capture_output=True, text=True)
+        if r.returncode != 0: print(f"REFUSE: pdftotext failed on {src}"); return 1
+        text = r.stdout
+    else:
+        text = sys.stdin.read() if src == "-" else open(src, encoding="utf-8").read()
+    rc, msg = glyph_check(text, ttf, strict); print(msg); return rc
+
+def selftest_glyphs():
+    ttf = font_file(); ok = 0
+    if not ttf or not os.path.exists(ttf): print("glyph selftest SKIP: no V44 font file"); return 1
+    assert glyph_check("score: 72.0 raw: 72.0 label: held ver: v2 scene: S1", ttf)[0] == 0; ok += 1          # plain text passes
+    assert glyph_check("label: held\u226479", ttf)[0] == 0; ok += 1                                            # <= covered (A-212 correction)
+    rc, m = glyph_check("visuals not stamped \u2192 cap 79", ttf, strict=True); assert rc == 1 and "U+2192" in m, m; ok += 1  # planted -> fails strict, names char
+    rc, m = glyph_check("visuals not stamped \u2192 cap 79", ttf); assert rc == 0 and "substitution" in m, m; ok += 1          # -> documented substitution
+    rc, m = glyph_check("done \u2603", ttf); assert rc == 1 and "U+2603" in m, m; ok += 1                        # planted undocumented missing char fails
+    assert safe_text("not stamped \u2192 cap 79", ttf) == "not stamped -> cap 79"; ok += 1                      # render-time substitution
+    try: safe_text("x \u2603", ttf); raise AssertionError("safe_text passed a missing glyph")
+    except ValueError as e: assert "U+2603" in str(e); ok += 1
+    assert glyph_check("visuals not stamped -> cap 79", ttf, strict=True)[0] == 0; ok += 1                       # substituted text passes strict
+    import subprocess
+    pdf = os.path.join(P, "job_instances", "PDF-ASSEMBLE-U11-ravi-REG4", "unit-11.pdf")
+    if os.path.exists(pdf):   # real planted fail: U11 REG4 p1 carries a blank U+2192 (A-212 finding)
+        r = subprocess.run([sys.executable, os.path.abspath(__file__), "--glyphs", pdf], capture_output=True, text=True)
+        assert r.returncode == 1 and "U+2192" in r.stdout, r.stdout; ok += 1
+    else: ok += 1
+    print(f"font_pin_check glyph selftest {ok}/9"); return 0
+
 def selftest():
     d = tempfile.mkdtemp(); ok = 0
     leg = os.path.join(d, "L.md"); open(leg, "w").write("x banned_fonts minted containing at least the default-sans set [Helvetica, Helvetica-Bold, DejaVuSans, Arial, LiberationSans] y")
@@ -38,6 +132,9 @@ def selftest():
     print(f"font_pin_check selftest {ok}/{ok}"); return 0
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["--selftest"]: sys.exit(selftest())
+    if sys.argv[1:2] == ["--selftest"]: sys.exit(selftest() or selftest_glyphs())
+    if sys.argv[1:2] in (["--glyphs"], ["--glyphs-text"]):
+        if len(sys.argv) < 3: print(__doc__); sys.exit(2)
+        sys.exit(_glyph_cli(sys.argv[1:]))
     a = sys.argv[1:]
     rc, msg = check(a[0] if a else DEF_STD, a[1] if len(a) > 1 else DEF_LEG); print(msg); sys.exit(rc)
