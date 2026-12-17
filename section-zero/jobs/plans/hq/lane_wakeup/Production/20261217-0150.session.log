@@ -1,0 +1,19 @@
+session_id: prod0150-worker-7c41a9e2
+01:49:55 step 1 RUN git fetch origin muse/sz-jobs (repo mirror) + read OPS-LANE-WAKEUP.md head
+01:49:57 step 1 EXIT 0 fetch ok, gc/shallow.lock repack warning (A-122)
+01:50:00 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+01:50:01 step 2 EXIT 0 seen ok, 20 open asks, lens truth
+01:50:11 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0150 --side ravi --run-kind production --claim
+01:50:52 step 3 EXIT 0 CLAIMED PDF-PANEL-IMAGE-U7S3P6-ravi-REG2, INJECTED line received, claim-commit queued CLAIM-Production-0150
+01:51:00 step 4 RUN read instructions file + instance fills + brief/prompt + history files; git hash-object sources
+01:51:10 step 4 EXIT 0 all 4 source shas match pins, claimed_by Production-0150
+01:51:20 step 5 RUN media.image_gen attempt 1 prompt verbatim + COMPUTER SPACE style line 1920x1080, then read image
+01:51:45 step 5 EXIT 0 viewed: shared arrow to 3 material branches, no text; DECIDE rendered style + junction chevron is reviewer axis, try one negative retry
+01:51:50 step 6 RUN media.image_gen attempt 2 with negative line, then read image
+01:52:10 step 6 EXIT 0 DECIDE reject attempt 2: main arrow double-headed back to origin, stone branch headless (history direction cause); seal attempt 1
+01:52:15 step 7 RUN convert attempt1 webp to P6-plate.png, copy P6.png, blank mask, provenance + submit.md with full shas and count seen
+01:52:20 step 7 EXIT 0 files written
+01:52:30 step 8 RUN five deliverable checks (dims/content/still-ext/single seam 0.203 inset 0.241; composition draft_brief; overlay byte-identical; provenance full shas; submit note)
+01:53:08 step 8 EXIT 0 checks 5/5 exit 0
+01:53:15 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U7S3P6-ravi-REG2 --output plans/job_instances/PDF-PANEL-IMAGE-U7S3P6-ravi-REG2/P6-plate.png
+01:53:23 step 9 EXIT 0 SUBMITTED own 2.6 min, ENG-seal-01532262 queued

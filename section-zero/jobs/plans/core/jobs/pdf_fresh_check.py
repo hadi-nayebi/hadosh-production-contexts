@@ -11,7 +11,11 @@
   report <fresh_check_<sha>.md> --pdf <pdf> --standards <video.json> [--groups transcript,visual,structure]
       the report names the full sha256 of the PDF (`sha256: <64 hex>`); `## Standards` has exactly one line
       `- <id> PASS|FAIL p<n>[,p<n>]: <evidence>` per standard id of the named groups (no unknown id, pages
-      inside the PDF); `## Panels` has one line `- <panel id> p<n> PASS|FAIL: <what is seen>` per panel, at
+      inside the PDF), or `- <id> N/A: <why it cannot apply to this PDF>` (v12, A-137: why >= 10 chars,
+      no pages; a PASS whose evidence starts with n/a / not applicable refuses, it must be N/A; N/A is refused
+      on any id the standards mark must-apply, if the standards file defines such a field (video.json
+      defines none today, so none is invented); a standard marked N/A that the PDF visibly carries is the
+      reviewer's to catch); `## Panels` has one line `- <panel id> p<n> PASS|FAIL: <what is seen>` per panel, at
       least one panel per page (page 1 is the panel-less cover); panel pages are derived from the
       PDF-ASSEMBLE producer pinned at mint (--panel-map order = panel order, --assemble-record
       expected_pages/panel_count/pdf_sha, visual panels_per_page): page = 2 + index//panels_per_page.
@@ -22,7 +26,8 @@
   status <fresh_status.json> --pdf <pdf> --report <fresh_check_<sha>.md>
       the scorer input pdfscore reads: sha256_checked equals the PDF's full sha256; done is a number 0..1;
       off is a list; off equals the ids marked FAIL in the report (standards + panels), done is the weighted
-      PASS share (3 decimals): each standard verdict weighs structure fresh_standard_weight (missing or
+      PASS share (3 decimals) over PASS|FAIL verdicts only (N/A standards leave numerator and denominator,
+      A-137: ~40 inapplicable standards marked PASS "n/a" read a wrong-kind U13 PDF as 0.810 done): each standard verdict weighs structure fresh_standard_weight (missing or
       non-positive = standard_missing, job STOPs), each panel verdict weighs 1, so many easy panel PASSes
       cannot dilute a critical standard FAIL (Noema r2); done 1.0 only with off empty; and when the PDF is the unit's newest
       storyboard, pdfscore reads this exact file (fresh_same_pdf true, not 'unverified').
@@ -34,6 +39,34 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from review_checks import _fold_key_name  # shared identity canonicalisation
 STD_LINE = re.compile(r"^-\s+(\S+)\s+(PASS|FAIL)\s+(p\d+(?:,\s*p\d+)*)\s*:\s*(\S.*)$")
+STD_NA_LINE = re.compile(r"^-\s+(\S+)\s+N/A\s*:\s*(\S.*)$")  # v12 A-137: standards only, no pages
+NA_PASS = re.compile(r"^\W*(n\s*/\s*a\b|na\b|not\s+applicable\b|does\s+not\s+apply\b)", re.I)
+MUST_APPLY_KEYS = ("must_apply", "must-apply", "mustApply")
+
+
+def must_apply_ids(path):
+    """Ids the standards file marks must-apply (v12 A-137). Reads a
+    top-level/standards-level list under a must_apply key, or a truthy
+    must_apply flag on an entry object. video.json defines neither today:
+    the empty set is returned and no list is invented."""
+    try:
+        d = load_json_strict(path)
+    except Exception:
+        return set()
+    out = set()
+    for scope in (d, d.get("standards") if isinstance(d, dict) else None):
+        if isinstance(scope, dict):
+            for k in MUST_APPLY_KEYS:
+                if isinstance(scope.get(k), list):
+                    out |= {str(x) for x in scope[k]}
+    st = d.get("standards", d) if isinstance(d, dict) else {}
+    for g in (st.values() if isinstance(st, dict) else []):
+        ents = g.items() if isinstance(g, dict) else \
+            [(x.get("id"), x) for x in g if isinstance(x, dict)] if isinstance(g, list) else []
+        for sid, e in ents:
+            if sid and isinstance(e, dict) and any(e.get(k) is True for k in MUST_APPLY_KEYS):
+                out.add(str(sid))
+    return out
 PANEL_LINE = re.compile(r"^-\s+(\S+)\s+p(\d+)\s+(PASS|FAIL)\s*:\s*(\S.*)$")
 
 
@@ -561,10 +594,26 @@ def parse_report(path, pdf, stdp, groups, panels_file=None, panels_sha=None,
     if dup_ids: errs.append(f"duplicate standard ids across groups {dup_ids}: one verdict cannot cover two groups")
     if not ids: errs.append(f"standards: no ids in groups {groups} — job must STOP")
     got = {}
+    must = must_apply_ids(stdp)
     for l in sec.get("standards", []):
+        na = STD_NA_LINE.match(l)
+        if na:
+            sid, why = na.group(1), na.group(2).strip()
+            if len(why) < 10:
+                errs.append(f"standard {sid} N/A: why under 10 chars (say why it cannot apply to this PDF)")
+            if re.search(r"(?<![A-Za-z])p\d+", why):
+                errs.append(f"standard {sid} N/A carries pages: N/A names no page (a judged page means PASS|FAIL)")
+            if sid in must:
+                errs.append(f"standard {sid} is must-apply in the standards file: N/A refused, judge it PASS|FAIL")
+            if sid in got: errs.append(f"standard {sid} has two verdicts")
+            if sid not in ids: errs.append(f"standard {sid} is not in groups {groups}")
+            got[sid] = "N/A"; continue
         m = STD_LINE.match(l)
-        if not m: errs.append(f"standards line not '- <id> PASS|FAIL p<n>: evidence': {l[:60]}"); continue
+        if not m: errs.append(f"standards line not '- <id> PASS|FAIL p<n>: evidence' or '- <id> N/A: why': {l[:60]}"); continue
         sid, v, pg = m.group(1), m.group(2), [int(x) for x in re.findall(r"\d+", m.group(3))]
+        if v == "PASS" and NA_PASS.match(m.group(4)):
+            errs.append(f"standard {sid}: PASS with n/a / not-applicable evidence refused; write '- {sid} N/A: <why>' "
+                        f"(A-137: n/a-as-PASS inflates done)")
         if len({w.lower() for w in re.findall(r"[A-Za-z][A-Za-z']+", l.split(":",1)[1])}) < 3:
             errs.append(f"standard {sid}: evidence under 3 distinct words (substance floor; truth of the words is reviewer-only)")
         if sid in got: errs.append(f"standard {sid} has two verdicts")
@@ -575,6 +624,8 @@ def parse_report(path, pdf, stdp, groups, panels_file=None, panels_sha=None,
     if miss: errs.append(f"standards without a verdict: {miss}")
     panels, pp, panel_pages = {}, set(), {}
     for l in sec.get("panels", []):
+        if re.match(r"^-\s+\S+(\s+p\d+)?\s+N/A\b", l):
+            errs.append(f"panel line uses N/A: panels are PASS|FAIL only (a panel without a visual is FAIL): {l[:60]}"); continue
         m = PANEL_LINE.match(l)
         if not m: errs.append(f"panel line not '- <id> p<n> PASS|FAIL: what is seen': {l[:60]}"); continue
         pid, pg, v = m.group(1), int(m.group(2)), m.group(3)
@@ -682,8 +733,9 @@ def status(path, pdf, rep, stdp=None, groups=None, panels_file=None, panels_sha=
             if isinstance(w, bool) or not isinstance(w, (int, float)) or not math.isfinite(w) or w <= 0:
                 errs.append(f"standard_missing: structure fresh_standard_weight={w!r} (positive number required) — job must STOP")
             else:
-                tot = sum(w if k.startswith("std:") else 1 for k in v)
-                share = round(sum((w if k.startswith("std:") else 1) for k, x in v.items() if x == "PASS") / tot, 3)
+                judged = {k: x for k, x in v.items() if x in ("PASS", "FAIL")}  # v12 A-137: N/A out of both
+                tot = sum(w if k.startswith("std:") else 1 for k in judged)
+                share = round(sum((w if k.startswith("std:") else 1) for k, x in judged.items() if x == "PASS") / tot, 3) if tot else 0.0
                 if d is not None and abs(d - share) > 1e-6:
                     errs.append(f"done {d} != weighted PASS share {share} (standard weight {w}, panel weight 1)")
             if off is not None and sorted(map(str, off)) != fails: errs.append(f"off {sorted(map(str, off))} != report FAILs {fails}")
@@ -1055,6 +1107,36 @@ def selftest():
         "visual": {"V7": {"rule": "panels per page", "value": 4}},
         "structure": [{"id": "S1"}, {"key": "fresh_standard_weight", "value": 3}]}}))
     assert report(R, P, stddict, G) == [], report(R, P, stddict, G); n += 1
+    # v12 A-137: N/A verdict for standards only
+    head = f"sha256: {S}\n## Standards\n"
+    tail_p = "## Panels\n- P1 p1 PASS: tray with small boats\n- P2 p1 PASS: arrows pointing rightwards clearly\n- P3 p2 FAIL: blank empty frame shown\n## Panels without a visual\n- P3\n"
+    nap = w(os.path.join(t, "nap.md"), head + "- T1 PASS p1: n/a no captions exist here\n- V7 PASS p1,p2: two panels each page\n- S1 FAIL p2: carry-out motif missing entirely\n" + tail_p)
+    bad(report(nap, P, st, G), "PASS with n/a")
+    nap2 = w(os.path.join(t, "nap2.md"), head + "- T1 PASS p1: Not applicable to this storyboard kind\n- V7 PASS p1,p2: two panels each page\n- S1 FAIL p2: carry-out motif missing entirely\n" + tail_p)
+    bad(report(nap2, P, st, G), "PASS with n/a")
+    # N/A excluded from both sides of the share: T1 N/A → (3 + 2) / (3+3 + 3) = 5/9
+    R2 = w(os.path.join(U, f"fresh_check_{S}.md"), head + "- T1 N/A: this PDF carries no spoken caption text at all\n- V7 PASS p1,p2: two panels each page\n- S1 FAIL p2: carry-out motif missing entirely\n" + tail_p)
+    assert report(R2, P, st, G) == [], report(R2, P, st, G); n += 1
+    os.utime(SJ, (1, 1))
+    SN = w(os.path.join(U, "fresh_status_v3.json"), json.dumps({"sha256_checked": S, "done": round(5 / 9, 3), "off": fails}))
+    assert status(SN, P, R2, st, G) == [], status(SN, P, R2, st, G); n += 1
+    old = w(os.path.join(t, "old.json"), json.dumps({"sha256_checked": S, "done": round(8 / 12, 3), "off": fails}))
+    bad(status(old, P, R2, st, G), "weighted PASS share")  # N/A counted as PASS refuses
+    # all standards N/A → share over panels only (2/3)
+    R3 = w(os.path.join(U, f"fresh_check_{S}.md"), head + "- T1 N/A: this PDF carries no spoken caption text at all\n- V7 N/A: layout standard targets video frames, not pages\n- S1 N/A: no carry-out motif belongs to this unit kind\n" + tail_p)
+    assert report(R3, P, st, G) == [], report(R3, P, st, G); n += 1
+    os.utime(SN, (2, 2))
+    SA = w(os.path.join(U, "fresh_status_v4.json"), json.dumps({"sha256_checked": S, "done": round(2 / 3, 3), "off": ["panel:P3"]}))
+    assert status(SA, P, R3, st, G) == [], status(SA, P, R3, st, G); n += 1
+    # N/A on a panel refused; short why refused; pages on N/A refused
+    bad(report(w(os.path.join(t, "napanel.md"), head + "- T1 PASS p1: spoken words match transcript\n- V7 PASS p1,p2: two panels each page\n- S1 FAIL p2: carry-out motif missing entirely\n## Panels\n- P1 p1 N/A: nothing to judge on this panel\n- P2 p1 PASS: arrows pointing rightwards clearly\n- P3 p2 FAIL: blank empty frame shown\n## Panels without a visual\n- P3\n"), P, st, G), "panels are PASS|FAIL only")
+    bad(report(w(os.path.join(t, "nashort.md"), head + "- T1 N/A: no\n- V7 PASS p1,p2: two panels each page\n- S1 FAIL p2: carry-out motif missing entirely\n" + tail_p), P, st, G), "why under 10")
+    bad(report(w(os.path.join(t, "napg.md"), head + "- T1 N/A: no captions anywhere on p1 or p2\n- V7 PASS p1,p2: two panels each page\n- S1 FAIL p2: carry-out motif missing entirely\n" + tail_p), P, st, G), "N/A carries pages")
+    # must-apply list honoured when a standards file defines one (none defined in video.json today)
+    stmust = w(os.path.join(t, "stmust.json"), json.dumps({"standards": {"must_apply": ["T1"], "transcript": [{"id": "T1"}], "visual": [{"id": "V7", "key": "panels_per_page", "value": 4}], "structure": [{"id": "S1", "must_apply": True}, {"key": "fresh_standard_weight", "value": 3}]}}))
+    bad(report(R2, P, stmust, G), "must-apply")
+    assert must_apply_ids(stmust) == {"T1", "S1"}, must_apply_ids(stmust); n += 1
+    assert must_apply_ids(st) == set(); n += 1
     shutil.rmtree(t)
     print(f"pdf_fresh_check selftest PASS {n}/{n}")
 

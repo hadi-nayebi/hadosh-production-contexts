@@ -106,7 +106,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U7S3-ravi-REG2
 type_version: 12
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: PDF-PANEL-IMAGE-U7S3P5-ravi-REG2,PDF-PANEL-IMAGE-U7S3P6-ravi-REG2,PDF-PANEL-IMAGE-U7S3P7-ravi-REG2,PDF-PANEL-IMAGE-U7S3P8-ravi-REG2,plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P6-ravi-REG2/P6.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2/P7.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P8-ravi-REG2/P8.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S3P6-ravi-REG2/P6.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2/P7.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S3P8-ravi-REG2/P8.provenance.txt
 objective: 'REGRESSION (graduated PDF-SEG-IMAGE v12, no star, accept_output false, test output not accepted into production without lead re-check; FAIL reopens type as proposal to Noema): regression round
   2 objective: different segment unit-07 S3, 4 panels P5-P8 = exactly one page at panels_per_page 4, lettering incl silent-panel marking; coverage gap PDF-SEG-IMAGE unit-07 S3 draft DONE, panels owed. Same
@@ -184,6 +184,8 @@ input_sha: a26fc59dd1a1e83d0657f3ae26ca19c047027fa9
 history:
 - 2026-12-17T04:55:01+00:00 PLANNED->PENDING minted
 - 2026-12-17T04:56:52+00:00 PENDING->HELD waiting PDF-PANEL-IMAGE-U7S3P5-ravi-REG2,PDF-PANEL-IMAGE-U7S3P6-ravi-REG2,PDF-PANEL-IMAGE-U7S3P7-ravi-REG2,PDF-PANEL-IMAGE-U7S3P8-ravi-REG2,plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P6-ravi-REG2/P6.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2/P7.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P8-ravi-REG2/P8.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S3P6-ravi-REG2/P6.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2/P7.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S3P8-ravi-REG2/P8.provenance.txt
+- '2026-12-17T06:49:55+00:00 HELD->INVALIDATED MINTCRIT pass1 (Hadi 01:30 create-criticize-update): depends on PDF-PANEL-IMAGE-U7S3P5-ravi-REG2 which is REJECTED (redo -R IN_REVIEW) — can never unlock;
+  replaced by -REG2-R on the redo'
 held_count: 1
 ---
 

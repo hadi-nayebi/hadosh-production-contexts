@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U6-noema-REG1
 type_version: 13
-lifecycle: CLAIMABLE
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'REGRESSION (graduated PDF-ASSEMBLE v13, no star, accept_output false, test output not accepted into production without lead re-check; FAIL reopens type as proposal to Noema): regression round
   1 objective: assemble owed unit-06 (coverage gap, every segment SEG-IMAGE DONE; S1 pages from ravi R4-R, the side of the S2-S4 production chain); v13 checks under test: caption_font DejaVuSans embedded+subset
@@ -197,6 +197,8 @@ history:
 - '2026-12-17T05:25:16+00:00 CLAIMABLE->HELD A-138: input PDF-SEG-IMAGE-U6S3-ravi-PROD/pages.json lists only P6 while segment plan puts P6+P7 in S3; remint with matching page files before any run'
 - '2026-12-17T05:39:26+00:00 HELD->CLAIMABLE attempt 1: input: A-138 mint paired segments_file PDF-SEGMENT-U6-noema (S3=P6,P7) with pages_files from the ravi-PROD chain whose plan PDF-SEGMENT-U6-ravi-PROD
   has S3=P6, S4=P7-P10; segments_file+source+checks repointed to PDF-SEGMENT-U6-ravi-PROD (same input both sides); panel-map recompute on existing assembly PASS'
+- '2026-12-17T06:45:12+00:00 CLAIMABLE->INVALIDATED MINTCRIT pass1 (Hadi 01:30 create-criticize-update): DejaVuSans caption pin can never pass LEGIBILITY; superseded by PDF-ASSEMBLE-U6-noema-REG3 (V44)
+  already CLAIMABLE'
 held_since: '2026-12-17T05:25:16+00:00'
 held_count: 1
 attempt_history:

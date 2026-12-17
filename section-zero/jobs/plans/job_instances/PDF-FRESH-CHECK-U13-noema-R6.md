@@ -81,7 +81,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U13-noema-R6
 type_version: 11
-lifecycle: SUBMITTED
+lifecycle: REJECTED
 held_on: ''
 objective: 'PDF-FRESH-CHECK v11 round 6, real owed work: unit-13 assembled PDF plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf (sha256 a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770)
   has no fresh check yet and needs one before pdfscore can score unit-13 toward the 80 gate; independently score it against transcript/visual/structure standards. Same input both sides (R1 U8, R2 U10, R3
@@ -146,12 +146,31 @@ history:
 - 2026-12-17T06:10:32+00:00 CLAIMABLE->CLAIMED by Reviews-0108
 - 2026-12-17T06:13:53+00:00 CLAIMED->RUNNING
 - 2026-12-17T06:13:53+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U13-noema-R6/fresh_status_a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770.json
+- '2026-12-17T06:49:19+00:00 SUBMITTED->SUBMITTED review reassigned ravi-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T06:13:53+00:00, age 35m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T06:50:20+00:00 SUBMITTED->IN_REVIEW by ravi-main-xreview
+- '2026-12-17T06:50:20+00:00 IN_REVIEW->REJECTED Ravi-side lead cross-review hq/lane_wakeup/Main/20261217-0650-xreview-PDF-FRESH-CHECK-U13-noema-R6.md: checks pass at pinned standards, but lead sample 5
+  verdicts vs pages 2-3: P7 PASS and P8 PASS wrong (fields/town/village never lettered), S6 scope wrong; >1 wrong per review_method. Type ambiguity: 9/24 items diverge from ravi copy on same input (video-layer
+  standards at PDF layer)'
 kill_at: '2026-12-17T06:30:32+00:00'
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: e654f7f9663827e3af105b4f10ea3581c58c313f
 seal_output: plans/job_instances/PDF-FRESH-CHECK-U13-noema-R6/fresh_status_a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770.json
+reassigned_from: ravi-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T06:13:53+00:00, age 35m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T06:49:19+00:00'
+reviewed_at: '2026-12-17T06:50:20+00:00'
+reviewed_by_fallback: main after ?m deadline
+review_wait_minutes: 36.5
+review:
+  by: ravi-main-xreview
+  verdict: 'no'
+  evidence: 'Ravi-side lead cross-review hq/lane_wakeup/Main/20261217-0650-xreview-PDF-FRESH-CHECK-U13-noema-R6.md: checks pass at pinned standards, but lead sample 5 verdicts vs pages 2-3: P7 PASS and
+    P8 PASS wrong (fields/town/village never lettered), S6 scope wrong; >1 wrong per review_method. Type ambiguity: 9/24 items diverge from ravi copy on same input (video-layer standards at PDF layer)'
+  at: '2026-12-17T06:50:20+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

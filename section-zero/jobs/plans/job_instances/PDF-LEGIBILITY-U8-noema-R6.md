@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U8-noema-R6
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: REJECTED
 held_on: ''
 objective: 'LEGIBILITY test round 6 unit-08 at v16, noema side: first legibility judgment ever of the assembled unit-08 PDF (PDF-ASSEMBLE-U8-ravi-R5 unit-08.pdf, real owed U6-U14 production input, never
   judged at any version); objective: first assembled-PDF run of the v16 V43 pdf_lettering_min_cap_px pin (min_caption_px 9 raw, page width normalised to 1080 in check, source STANDARDS.draft.json V43 floor
@@ -235,6 +235,9 @@ history:
 - 2026-12-17T05:04:01+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U8-noema-R6/checklist.json
 - '2026-12-17T06:10:32+00:00 SUBMITTED->SUBMITTED review reassigned ravi-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T05:04:01+00:00, age 67m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T06:50:29+00:00 SUBMITTED->IN_REVIEW by ravi-main-xreview
+- '2026-12-17T06:50:29+00:00 IN_REVIEW->REJECTED Ravi-side lead cross-review hq/lane_wakeup/Main/20261217-0650-xreview-PDF-LEGIBILITY-U8-noema-R6.md: render_width + render_set deliverables exit 1, no render-N.png
+  in git or local (panel verdicts rest on unlanded renders, queueR273 class); substance agrees with ravi copy 15/15 fail V5, but caption_px 3.31 vs 4.05 @400 on same PDF (type ambiguity, A-63)'
 kill_at: '2026-12-17T05:21:24+00:00'
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
@@ -245,6 +248,15 @@ reassigned_from: ravi-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T05:04:01+00:00, age 67m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T06:10:32+00:00'
+reviewed_at: '2026-12-17T06:50:29+00:00'
+reviewed_by_fallback: main after ?m deadline
+review_wait_minutes: 106.5
+review:
+  by: ravi-main-xreview
+  verdict: 'no'
+  evidence: 'Ravi-side lead cross-review hq/lane_wakeup/Main/20261217-0650-xreview-PDF-LEGIBILITY-U8-noema-R6.md: render_width + render_set deliverables exit 1, no render-N.png in git or local (panel verdicts
+    rest on unlanded renders, queueR273 class); substance agrees with ravi copy 15/15 fail V5, but caption_px 3.31 vs 4.05 @400 on same PDF (type ambiguity, A-63)'
+  at: '2026-12-17T06:50:29+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

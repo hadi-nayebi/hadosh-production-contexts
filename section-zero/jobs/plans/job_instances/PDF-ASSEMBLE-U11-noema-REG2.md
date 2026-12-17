@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U11-noema-REG2
 type_version: 13
-lifecycle: CLAIMABLE
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'REGRESSION (graduated PDF-ASSEMBLE v13, no star, accept_output false, test output not accepted into production without lead re-check; FAIL reopens type as proposal to Noema): regression round
   2 objective: different unit, assemble owed unit-11 (coverage gap, every segment SEG-IMAGE DONE; S1 pages from noema R5, the side of the S2-S5 production chain); 6 segments/14 panels, scene-lines from
@@ -210,6 +210,8 @@ input_sha: f73c447c759aaf487124d2ce6ae326819451cfed
 history:
 - 2026-12-17T04:57:15+00:00 PLANNED->PENDING minted
 - 2026-12-17T05:00:38+00:00 PENDING->CLAIMABLE inputs ready
+- '2026-12-17T06:44:28+00:00 CLAIMABLE->INVALIDATED MINTCRIT pass1 (Hadi 01:30 create-criticize-update): caption_font DejaVuSans is banned by PDF-LEGIBILITY (unsourced); V44 pdf_caption_font PatrickHand-Regular
+  binds; replaced by U11 REG4 both sides'
 kill_at: ''
 ---
 # PDF-ASSEMBLE — Assemble unit PDF

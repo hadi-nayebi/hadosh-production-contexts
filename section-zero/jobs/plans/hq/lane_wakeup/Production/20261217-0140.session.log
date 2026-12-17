@@ -1,0 +1,22 @@
+session_id: prod-20261217-0140-worker
+01:39:52 step 1 RUN read OPS-LANE-WAKEUP.md v14 + plans/AGENTS.md + job_types/AGENTS.md
+01:40:10 step 1 EXIT 0 type v14 read; previous 0135 wake paired with resp
+01:40:34 step 2 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs
+01:40:34 step 2 EXIT 0 FETCH_HEAD 4651efc85159; gc/shallow.lock repack warning repeat
+01:40:58 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0140 --side ravi --run-kind production --claim
+01:41:45 step 3 EXIT 0 CLAIMED PDF-FRESH-CHECK-U6-ravi-R8 fallback reviewer run_kind test; 12 noema-side skipped; mint-on-claim depth short
+01:42:10 step 4 RUN read instance file + skill file on disk; sha256sum sources
+01:42:30 step 4 EXIT 0 all 7 pinned shas match; PDF 4 pages PatrickHand-Regular embedded subset
+01:43:00 step 5 RUN pdftoppm -r 100 render 4 pages + pdftotext + pdfimages -list
+01:44:00 step 5 EXIT 0 10 panels P1-P10 pages 2-4; embedded images 355x200
+DECIDE panel bar composition/story/extractability; P1+P8 FAIL, 23 standards FAIL, done 0.679
+01:45:08 step 6 RUN write fresh_check + fresh_status + submit note via scratch generator
+01:45:08 step 6 EXIT 0 done 0.679 off 25 of 78
+01:46:30 step 7 RUN four deliverable checks parsed from instance YAML
+01:46:30 step 7 EXIT 1 blind check exit 1 registry producers empty maker_run/claimed_by; report/status/note exit 0 (3/4)
+BLOCKED step7 blind gate cannot pass while unrun U6 APPLY/ASSEMBLE producers sit in registry with empty maker; mint/registry fault, never hand-patch
+01:47:16 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-FRESH-CHECK-U6-ravi-R8 --output plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R8/fresh_check_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2.md
+01:47:21 step 8 EXIT 0 sealed SUBMITTED own 5.5 min ENG-seal-01471826 queued
+01:47:40 step 9 RUN asks.py seen/open/lens allocation + add A-208 blind-gate registry fault
+01:47:40 step 9 EXIT 0 20 open asks all REPEATED before A-208; lens allocation
+01:48:00 step 10 RUN write TLDR 20261217-0140.md and jobcommit TLDR-P0140
