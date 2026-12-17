@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R5-R
 type_version: 15
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R5 OPS-LANE-RESPOND v15 (accept_output false), ravi side: respond to the Execute wakeup report produced by OPS-LANE-WAKEUP-noema-R1 (plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R1.md);
   response judged against git. Clean remint of the deleted copy whose target_files named the noema copy''s outputs (C13/C17, audit A-467); same input as DONE pair OPS-LANE-RESPOND-noema-R5-R, own response
@@ -136,8 +136,15 @@ critique:
   verdict: clean
   note: 'pass1 ravi approve2 (A-467): clean remint after DEL-1722; audit clean x2, same input as pair, own targets, current type version; pass2 owed noema'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next1840
+  at: '2026-12-17T23:39:23+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted: oldest Ravi-minted PENDING pass1-clean copy in fresh-checked stale-PIPELINE candidate set (no movable Ravi SUBMITTED/IN_REVIEW seal: named candidates all DONE/REJECTED/ABSENT fresh, FRESH U12-ravi-R101-R BLOCKED claimed TestB-1831, Noema seals not self-reviewed); source pins 5/5 exact fresh (type e4e21fd2, lanes ravi 94df39f0/noema 167ebc3f, standards 51d0bd76, tldr d4af9a01), dep OPS-LANE-WAKEUP-noema-R1 DONE fresh, own response target absent, targets side-disjoint own resp file, same tldr input as DONE noema-R5-R pair (input_sha differs only by extra tldr source pin in this remint), type v15, accept_output false; inputs ready'
+  side: noema
 history:
 - 2026-12-17T22:19:53+00:00 PLANNED->PENDING minted
+- 2026-12-17T23:39:23+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1840
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
