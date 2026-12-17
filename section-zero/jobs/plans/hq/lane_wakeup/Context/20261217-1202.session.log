@@ -1,0 +1,12 @@
+session_id: ctx-1202-1797526952-38436
+12:02:38 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo FETCH_HEAD=$(git rev-parse FETCH_HEAD 2>/dev/null); git log -1 --format="%H %ci %s" FETCH_HEAD 2>/dev/null
+12:02:41 step 1 EXIT 0 fetch done see output
+12:02:46 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+12:02:46 step 2 EXIT 0 asks+lens captured
+12:02:51 DECIDE claim via picker only, take what it gives
+12:02:51 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1202 --side ravi --claim
+12:04:24 step 3 EXIT 4 picker output captured
+12:04:42 step 4 RUN write TLDR 20261217-1202.md + bound-line check
+12:04:42 step 4 EXIT 0 TLDR written
+12:04:47 step 5 RUN python3 plans/context/jobcommit.py TLDR-1202 "Context 1202 picked none exit4" --files plans/hq/lane_wakeup/Context/20261217-1202.md plans/hq/lane_wakeup/Context/20261217-1202.session.log plans/hq/asks.jsonl --author ravi
+12:04:47 step 5 EXIT 0 jobcommit done

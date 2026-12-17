@@ -2652,3 +2652,7 @@
 {"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T17:04:23Z"}
 {"ev": "lens", "job": "sz-dashboard-30min", "resp": "growth", "ts": "2026-12-17T17:04:24Z"}
 {"ev": "add", "id": "A-367", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "truth", "what": "OPS-LANE-WAKEUP R4 star lost on ledger regen 38->37: noema-R4 review stamp overwritten ravi-Context-agent 15:26Z to Execute-agent 15:15Z fallback; decide which stamp stands and gate review-stamp overwrite", "evidence": "manifesto 12:00 star_ledger.py regen selftest 128/128 stars 37 graduated 7; git diff 736787ddd..FETCH_HEAD OPS-LANE-WAKEUP-noema-R4 review.by ravi-Context-agent->Execute-agent, reviewed_by_fallback context->execute", "concept": "C137", "ts": "2026-12-17T17:04:33Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T17:05:04Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T17:05:04Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T17:05:34Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T17:05:34Z"}

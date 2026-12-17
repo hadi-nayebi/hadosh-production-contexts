@@ -1,0 +1,251 @@
+[
+ {
+  "job_id": "TLDR-B0602",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0602 PDF-PANEL-IMAGE-U7S4P11-noema-REG3 other-side panel",
+  "enqueued_at": 1797505569.4935904
+ },
+ {
+  "job_id": "TLDR-B0617",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0617 PDF-PANEL-IMAGE-U7S4P9-noema-REG3 submitted checks 5/5",
+  "enqueued_at": 1797506623.636915
+ },
+ {
+  "job_id": "TLDR-0632",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 0632 PDF-LEGIBILITY-U3-noema-CAL8"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0632",
+  "enqueued_at": 1797507441.4045181
+ },
+ {
+  "job_id": "TLDR-0648a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint0648 ravi LEGIBILITY mirror fills U12R11 U13R12 + r-1698 + hourly rates",
+  "enqueued_at": 1797508319.1982608
+ },
+ {
+  "job_id": "TLDR-0652a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint0652 LEGIBILITY ravi mirrors re-authored + r-1700",
+  "enqueued_at": 1797508658.3993669
+ },
+ {
+  "job_id": "TLDR-0717a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint0717: LEGIBILITY R13 pair fills enqueued (ravi lanes empty), r-1713 answers n-2491, hourly+asks",
+  "enqueued_at": 1797510082.7379403
+ },
+ {
+  "job_id": "DEV-0749a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C417 SUPERVISING current-vs-prior line in hourly_rates + regenerated HOURLY_RATES",
+  "enqueued_at": 1797512036.778275
+ },
+ {
+  "job_id": "TLDR-0852a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0852 LEGIBILITY R14/R15 paired fills + PIPELINE/HOURLY regen + r-1757",
+  "enqueued_at": 1797516000.8968158
+ },
+ {
+  "job_id": "TLDR-B1046",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB-1046 PDF-LEGIBILITY-U14-ravi-R13 submitted 10/10 pass",
+  "enqueued_at": 1797522628.5626407
+ },
+ {
+  "job_id": "ENG-review-17023824",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-ravi-R6.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: OPS-LANE-RESPOND-ravi-R6",
+  "enqueued_at": 1797526959.7716563
+ },
+ {
+  "job_id": "TLDR-1159b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1159-resp.md",
+   "hq/lane_wakeup/Context/20261217-1159-resp.session.log",
+   "job_instances/OPS-LANE-RESPOND-ravi-R6.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1159",
+  "enqueued_at": 1797526990.4969475
+ },
+ {
+  "job_id": "TLDR-1202a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1848.lock",
+   "hq/inbox_ravi/r-1848.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint1202 answer n-2560 r-1848 batch_gate parity A-366",
+  "enqueued_at": 1797527063.4822414
+ },
+ {
+  "job_id": "TLDR-1202",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1202.md",
+   "hq/lane_wakeup/Context/20261217-1202.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 88,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1202 picked none exit4",
+  "enqueued_at": 1797527087.8387086
+ },
+ {
+  "job_id": "SYNC-MERGE-1205",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1205",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1156-resp.md",
+   "hq/team_ravi/context-20261217-1202__context__1202.md",
+   "hq/team_ravi/production-20261217-1202__production__1202.md"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

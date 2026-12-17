@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R6
 type_version: 15
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R6 OPS-LANE-RESPOND v15 (accept_output false): respond to the TestB wakeup report produced by OPS-LANE-WAKEUP-ravi-R2; response judged against git. That report is delivered (dep DONE),
   so the round is runnable now; remint of R2-R flagged n-2464 (v14 pin drift, predecessor target).'
@@ -152,6 +152,8 @@ history:
 - 2026-12-17T16:29:09+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-RESPOND-ravi-R6-resp.md
 - '2026-12-17T16:59:50+00:00 SUBMITTED->SUBMITTED review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T16:29:09+00:00, age 31m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T17:02:38+00:00 SUBMITTED->IN_REVIEW by ravi-Context-agent
+- 2026-12-17T17:02:38+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T16:46:23+00:00'
 step_stamps_missing: true
 seal_output: plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-RESPOND-ravi-R6-resp.md
@@ -159,6 +161,14 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T16:29:09+00:00, age 31m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T16:59:50+00:00'
+reviewed_at: '2026-12-17T17:02:38+00:00'
+reviewed_by_fallback: context after ?m deadline
+review_wait_minutes: 33.5
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: 'deadline-fallback review 1159: checks exit 0, pins 4/4, resp blocked/escalated exit none v15 shape'
+  at: '2026-12-17T17:02:38+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
