@@ -1,0 +1,19 @@
+session_id: 385b1919-d02c-4b2a-a9ad-4bc91173e5ad
+21:47:17 step 1 RUN date + ls OPS-LANE-TLDR.md + head type file
+21:47:17 step 1 EXIT 0 OPS-LANE-TLDR v11 read
+21:47:30 step 2 RUN git fetch muse/sz-jobs + ls previous Context TLDRs
+21:47:34 step 2 EXIT 0 FETCH_HEAD 0a5ec18c2b1f; previous 2144 paired with resp
+21:47:40 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+21:47:40 step 3 EXIT 0 asks seen done
+21:47:40 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+21:47:48 step 4 EXIT 0 open asks A-47 A-53 A-56 A-58 A-89 all REPEATED
+21:47:48 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+21:47:48 step 5 EXIT 0 lens printed
+21:47:48 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2147 --side ravi --claim
+21:48:31 step 6 EXIT 4 NONE claimable, 5 SKIPPED (1 noema-side, 4 own-side SUBMITTED), review-instead own-side only
+21:48:31 DECIDE picked none MINIMAL, repeat asks A-47/A-89 not reworded into new asks
+21:48:50 step 7 RUN write TLDR 20261216-2147.md
+21:48:50 step 7 EXIT 0 TLDR written
+21:49:02 step 8 RUN python3 shape check TLDR bound lines + git status asks
+21:49:02 step 8 EXIT 0 bound lines once each, picked-none stamps none/none
+21:49:11 step 9 RUN python3 plans/context/jobcommit.py TLDR-2147 "Context 2147 picked none exit4" --files plans/hq/lane_tldr/Context/20261216-2147.md plans/hq/lane_tldr/Context/20261216-2147.session.log plans/hq/asks.jsonl --author ravi

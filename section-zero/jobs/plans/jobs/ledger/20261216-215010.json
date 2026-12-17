@@ -1,0 +1,85 @@
+[
+ {
+  "job_id": "TLDR-2147",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Context/20261216-2147-resp.md",
+   "hq/lane_tldr/Context/20261216-2147-resp.session.log",
+   "hq/lane_tldr/Context/20261216-2147.md",
+   "hq/lane_tldr/Context/20261216-2147.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 74,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 2147 picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2147",
+  "enqueued_at": 1797475752.5084221
+ },
+ {
+  "job_id": "MAIN-2149s",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1357.lock",
+   "hq/inbox_ravi/_alloc/r-1358.lock",
+   "hq/inbox_ravi/_alloc/r-1359.lock",
+   "hq/inbox_ravi/_alloc/r-1360.lock",
+   "hq/inbox_ravi/r-1359.md",
+   "hq/inbox_ravi/r-1360.md",
+   "hq/share_hadi.py"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share_hadi multi-id one note + selftest md count; r-1359 + r-1360 root-cause picker evidence",
+  "enqueued_at": 1797475769.8879504
+ },
+ {
+  "job_id": "TLDR-P2147",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Production/20261216-2147.md",
+   "hq/lane_tldr/Production/20261216-2147.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2147 picked none caught up",
+  "enqueued_at": 1797475775.8972435
+ },
+ {
+  "job_id": "TLDR-2147a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1359.lock",
+   "hq/inbox_ravi/r-1359.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 21:46 root-cause ruling r-1359; hourly rates 02:48Z; asks seen",
+  "enqueued_at": 1797475789.4796226
+ }
+]

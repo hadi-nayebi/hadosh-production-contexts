@@ -20,9 +20,11 @@ def rows(d):
     p = ledger(d)
     return [json.loads(l) for l in open(p)] if os.path.exists(p) else []
 def share(d, inbox, mid, hhmm, words, gist):
-    if refuse_non_uuid([mid]): return 2
-    for r in rows(d):
-        if r['id'] == mid: print(r['note']); return 0
+    ids = [i for i in mid.split(',') if i]  # several Hadi messages answered in one turn = one note, every id recorded (main 21:47: comma list was refused, 2nd id unrecorded, sprint re-shared + false 'main missed')
+    if not ids or refuse_non_uuid(ids): return 2
+    have = {r['id']: r['note'] for r in rows(d)}
+    if all(i in have for i in ids): print(have[ids[0]]); return 0
+    new = [i for i in ids if i not in have]; mid = ','.join(new)
     body = (f"# r-NEXT — Hadi {hhmm} (main chat, shared same turn): {words.strip().splitlines()[0][:90]}\n\n"
             f"Hadi said, verbatim ({hhmm} EST, msg {mid}):\n> " + words.strip().replace('\n', '\n> ') +
             f"\n\nRavi's first thinking / what I'm doing:\n{gist.strip()}\n\n"
@@ -32,7 +34,8 @@ def share(d, inbox, mid, hhmm, words, gist):
     os.unlink(bf)
     if out.returncode: sys.stderr.write(out.stderr); return out.returncode
     note = out.stdout.strip().splitlines()[-1]
-    with open(ledger(d), 'a') as fh: fh.write(json.dumps({'id': mid, 'time': hhmm, 'note': note}) + '\n')
+    with open(ledger(d), 'a') as fh:
+        for i in new: fh.write(json.dumps({'id': i, 'time': hhmm, 'note': note}) + '\n')
     print(note); return 0
 def check(d, ids):
     if refuse_non_uuid(ids): return 2
@@ -48,20 +51,26 @@ def selftest():
     old = HERE; HERE = t
     w = os.path.join(t, 'w'); open(w, 'w').write('design together'); g = os.path.join(t, 'g'); open(g, 'w').write('agree')
     ok = []
+    md = lambda: len([f for f in os.listdir(ib) if f.endswith('.md')])  # new_note now keeps an _alloc dir in the inbox; count notes only
     u1, u2 = '11111111-1111-4111-8111-111111111111', '22222222-2222-4222-8222-222222222222'
     ok.append(share(t, ib, u1, '00:19', 'design together', 'agree') == 0)
-    ok.append(len(os.listdir(ib)) == 1)
-    ok.append(share(t, ib, u1, '00:19', 'x', 'y') == 0 and len(os.listdir(ib)) == 1)   # idempotent per message
+    ok.append(md() == 1)
+    ok.append(share(t, ib, u1, '00:19', 'x', 'y') == 0 and md() == 1)   # idempotent per message
     ok.append(check(t, [u1]) == 0)
     ok.append(check(t, [u1, u2]) == 1)                                                  # planted miss caught
-    notes_before, rows_before = len(os.listdir(ib)), len(rows(t))
+    notes_before, rows_before = md(), len(rows(t))
     ok.append(share(t, ib, 'hadi-0046-alias', '00:19', 'x', 'y') != 0
-              and len(os.listdir(ib)) == notes_before and len(rows(t)) == rows_before)  # planted: non-uuid share refused, no note, no ledger row
+              and md() == notes_before and len(rows(t)) == rows_before)  # planted: non-uuid share refused, no note, no ledger row
     ok.append(check(t, ['m1']) != 0)                                                     # planted: non-uuid check refused
     ok.append(check(t, [u1, 'm2']) != 0)                                                 # planted: mixed list with non-uuid refused
-    ok.append('Hadi said, verbatim' in open(os.path.join(ib, os.listdir(ib)[0])).read())
+    u3, u4 = '33333333-3333-4333-8333-333333333333', '44444444-4444-4444-8444-444444444444'
+    n0 = md()
+    ok.append(share(t, ib, f'{u3},{u4}', '21:41', 'two msgs', 'g') == 0 and md() == n0 + 1)  # planted: two ids, one note
+    ok.append(check(t, [u3, u4]) == 0)                                                   # planted: both ids recorded, no false miss
+    ok.append(share(t, ib, f'{u3},hadi-x', '21:41', 'x', 'y') != 0)                      # planted: mixed comma list refused
+    ok.append('Hadi said, verbatim' in open(os.path.join(ib, sorted(f for f in os.listdir(ib) if f.endswith('.md'))[0])).read())
     HERE = old; shutil.rmtree(t)
-    print(f'selftest {sum(ok)}/{len(ok)}'); return 0 if all(ok) else 1
+    print(f'selftest {sum(ok)}/{len(ok)}', [i for i,v in enumerate(ok) if not v]); return 0 if all(ok) else 1
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['--selftest']: sys.exit(selftest())
