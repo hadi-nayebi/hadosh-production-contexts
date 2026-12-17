@@ -91,10 +91,10 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-APPLY-U6-ravi-R7
 type_version: 7
-lifecycle: ESCALATED
+lifecycle: HELD
 held_on: PDF-STAMP80-U6-ravi-R5 DONE (Hadi 80 stamp on the U6 chain; chain PDF-RAISE10-U6-ravi-R5 DONE -> FRESH-CHECK >=80 + LEGIBILITY pass on the stamped sha -> STAMP80) naming item U6-20261214-1426-arrows;
   if the stamped PDF is the raised PDF rather than PDF-ASSEMBLE-U6-ravi-REG3 (sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2), re-pin before_file/before_sha to the stamped PDF's
-  ASSEMBLE/RAISE10 sha record before claim.
+  ASSEMBLE/RAISE10 sha record before claim.; dep PDF-STAMP80-U6-ravi-R5 INVALIDATED, live successor PDF-STAMP80-U6-ravi-R10 HELD on Hadi U6 stamp in story order, re-pin on its DONE
 objective: 'PDF-APPLY star-farm round R7 v7, ravi side (accept_output false): apply ONE real Hadi Unit 6 feedback item -- local-space arrows straight and starting at the local origin (bent only in the global/4th-dimension
   view), Hadi 2026-12-14 14:26 item 1 -- to the current V44 Unit 6 assembled PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf (sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2,
   PatrickHand only), re-rendering only the pages that item touches, scene lines S1-S4 preserved, panel_map re-emitted. Each R7-R10 round applies a different real feedback item to the same before PDF (different
@@ -173,14 +173,17 @@ panel_map_file: plans/job_instances/PDF-APPLY-U6-ravi-R7/panel_map.json
 minted_by: ravi
 hadi_verdict: false
 held_minutes: 0
-held_since: '2026-12-17T18:13:07+00:00'
+held_since: '2026-12-17T21:09:54+00:00'
 input_sha: baf22ffdcdfbb1ba2e54f1e7990b5af13a024fff
 critique: []
-held_count: 1
+held_count: 2
 history:
 - 2026-12-17T18:13:07+00:00 PLANNED->HELD minted
 - '2026-12-17T18:13:57+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U6-ravi-R5'
-chain_strikes: 2
+- 2026-12-17T21:09:54+00:00 ESCALATED->HELD PDF-STAMP80-U6-ravi-R5 DONE (Hadi 80 stamp on the U6 chain; chain PDF-RAISE10-U6-ravi-R5 DONE -> FRESH-CHECK >=80 + LEGIBILITY pass on the stamped sha -> STAMP80)
+  naming item U6-20261214-1426-arrows; if the stamped PDF is the raised PDF rather than PDF-ASSEMBLE-U6-ravi-REG3 (sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2), re-pin before_file/before_sha
+  to the stamped PDF's ASSEMBLE/RAISE10 sha record before claim.; dep PDF-STAMP80-U6-ravi-R5 INVALIDATED, live successor PDF-STAMP80-U6-ravi-R10 HELD on Hadi U6 stamp in story order, re-pin on its DONE
+chain_strikes: 0
 ---
 # PDF-APPLY — Apply one feedback item
 ## 1. Start

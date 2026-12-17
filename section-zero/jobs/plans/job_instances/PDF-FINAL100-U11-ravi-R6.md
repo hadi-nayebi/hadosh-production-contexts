@@ -43,8 +43,8 @@ size_bucket: 10
 kill_at_minutes: 20
 reviewer: non-maker
 review_method: every deliverable check exits 0; the reviewer opens the hadi_ref message and confirms his 100, confirms the packet voice_note is speech and the packet link host is really this PDF (both reviewer/Hadi-only;
-  machine checks prove non-silence and full-sha naming only); the pack file sha256 equals the stamped sha and pdf_checks.py scene-lines --expect-ids-from plans/context/units/unit-11/segments.json
-  passes on it (the list UNIT-JSON recomputes scene ids from); review commit carries Hadi-Ref
+  machine checks prove non-silence and full-sha naming only); the pack file sha256 equals the stamped sha and pdf_checks.py scene-lines --expect-ids-from plans/context/units/unit-11/segments.json passes
+  on it (the list UNIT-JSON recomputes scene ids from); review commit carries Hadi-Ref
 film_or_system: film
 skills_to_load: []
 standards_groups:
@@ -65,30 +65,30 @@ instance_fill:
 - target_paths=[] (no JSON written)
 - may_create_paths=[] (no JSON written)
 - 'conditional_targets=[{path: <pack_pdf>, evidence_file: <unit_dir>/STAMPS.md, present_if_regex: ''\| 100 \| 100 \| FINAL \|'', absent_if_regex: ''\| 100 \| \d+ \| REJECT \|''}, {path: plans/shared/approved_units/MANIFEST.md,
-  evidence_file: <unit_dir>/STAMPS.md, present_if_regex: ''\| 100 \| 100 \| FINAL \|'', absent_if_regex: ''\| 100 \| \d+ \| REJECT \|''}, {path: plans/shared/CHANGELOG.md, evidence_file:
-  <unit_dir>/STAMPS.md, present_if_regex: ''\| 100 \| 100 \| FINAL \|'', absent_if_regex: ''\| 100 \| \d+ \| REJECT \|''}] (commit_check outcome-conditional: REJECT seal seals with pack/MANIFEST/changelog
-  untouched and absent from the commit; FINAL requires them)'
+  evidence_file: <unit_dir>/STAMPS.md, present_if_regex: ''\| 100 \| 100 \| FINAL \|'', absent_if_regex: ''\| 100 \| \d+ \| REJECT \|''}, {path: plans/shared/CHANGELOG.md, evidence_file: <unit_dir>/STAMPS.md,
+  present_if_regex: ''\| 100 \| 100 \| FINAL \|'', absent_if_regex: ''\| 100 \| \d+ \| REJECT \|''}] (commit_check outcome-conditional: REJECT seal seals with pack/MANIFEST/changelog untouched and absent
+  from the commit; FINAL requires them)'
 info_flow: review
 compartment: unit
 deliverables:
 - kind: file
   path: plans/context/units/unit-11/HADI_PACKET_PDF-FINAL100-U11-ravi-R6.md
   check: python3 plans/core/jobs/stamp_check.py packet --file plans/context/units/unit-11/HADI_PACKET_PDF-FINAL100-U11-ravi-R6.md --kind pdf --sha 4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f
-    --max-questions 1 --stage 100 --score-file plans/context/units/unit-11/pdf_score_4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f.md --stamps plans/context/units/unit-11/STAMPS.md
-    --expect-change-lines PDF-STAMP80-U11-ravi-R6 --standards-ids "$(cat plans/job_instances/PDF-FINAL100-U11-ravi-R6.files/standards_ids.txt)"
+    --max-questions 1 --stage 100 --score-file plans/context/units/unit-11/pdf_score_4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f.md --stamps plans/context/units/unit-11/STAMPS.md --expect-change-lines
+    PDF-STAMP80-U11-ravi-R6 --standards-ids "$(cat plans/job_instances/PDF-FINAL100-U11-ravi-R6.files/standards_ids.txt)"
 - kind: file
   path: plans/context/units/unit-11/STAMPS.md
-  check: python3 plans/core/jobs/stamp_check.py pdf-row --stamps plans/context/units/unit-11/STAMPS.md --sha 4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f --stage
-    100 --base-rev seal:PDF-FINAL100-U11-ravi-R6 --feedback plans/context/units/unit-11/HADI_FEEDBACK_PDF-FINAL100-U11-ravi-R6.md
+  check: python3 plans/core/jobs/stamp_check.py pdf-row --stamps plans/context/units/unit-11/STAMPS.md --sha 4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f --stage 100 --base-rev seal:PDF-FINAL100-U11-ravi-R6
+    --feedback plans/context/units/unit-11/HADI_FEEDBACK_PDF-FINAL100-U11-ravi-R6.md
 - kind: file
   path: plans/context/units/unit-11/HADI_FEEDBACK_PDF-FINAL100-U11-ravi-R6.md
   check: python3 plans/core/jobs/stamp_check.py feedback --file plans/context/units/unit-11/HADI_FEEDBACK_PDF-FINAL100-U11-ravi-R6.md --kind pdf --sha 4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f
     --stage 100 --standards-ids "$(cat plans/job_instances/PDF-FINAL100-U11-ravi-R6.files/standards_ids.txt)"
 - kind: file
   path: plans/shared/approved_units/unit-11.pdf
-  check: python3 plans/core/jobs/stamp_check.py shared-copy --src plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG4/unit-11.pdf --dest plans/shared/approved_units/unit-11.pdf --manifest
-    plans/shared/approved_units/MANIFEST.md --changelog plans/shared/CHANGELOG.md --sha 4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f
-    --base-rev seal:PDF-FINAL100-U11-ravi-R6 --stamps plans/context/units/unit-11/STAMPS.md --pack-file-name unit-11.pdf
+  check: python3 plans/core/jobs/stamp_check.py shared-copy --src plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG4/unit-11.pdf --dest plans/shared/approved_units/unit-11.pdf --manifest plans/shared/approved_units/MANIFEST.md
+    --changelog plans/shared/CHANGELOG.md --sha 4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f --base-rev seal:PDF-FINAL100-U11-ravi-R6 --stamps plans/context/units/unit-11/STAMPS.md --pack-file-name
+    unit-11.pdf
 - kind: file
   path: plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG4/unit-11.pdf
   check: python3 plans/core/jobs/pdf_checks.py scene-lines plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG4/unit-11.pdf --expect-ids-from plans/context/units/unit-11/segments.json
@@ -107,13 +107,13 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FINAL100-U11-ravi-R6
 type_version: 11
-lifecycle: ESCALATED
+lifecycle: HELD
 held_on: 'HELD exact inputs: PDF-STAMP80-U11-ravi-R6 DONE >=80 STAMP row and its PDF-APPLY children consumed; previous unit U10 stamped in story order; PDF-FRESH-CHECK-U11-ravi-R18 DONE pass and pdfscore
   raw >=99 on sha256 4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f with score file plans/context/units/unit-11/pdf_score_4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f.md;
   then lead presents packet for real Hadi final stamp. Both copies target the canonical unit STAMPS.md, pdf_score, segments.json and shared pack (one Hadi final stamp per unit; STAMPFIX A-294).'
 objective: 'Test round R6 PDF-FINAL100 v11 (accept_output false): final-100 packet for unit-11 on plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG4/unit-11.pdf sha256 4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f;
-  first units lacking final approval in story order after unit-10. Repaired 2026-12-17 per Ravi r-1904/r-1905 rejection: V44 PatrickHand pin, exact upstream ids, canonical unit targets (STAMPFIX A-294); HELD exact inputs
-  in held_on.'
+  first units lacking final approval in story order after unit-10. Repaired 2026-12-17 per Ravi r-1904/r-1905 rejection: V44 PatrickHand pin, exact upstream ids, canonical unit targets (STAMPFIX A-294);
+  HELD exact inputs in held_on.'
 source:
 - path: plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG4/unit-11.pdf
   sha: 531fa70c28fe9de89ac293600ec2c4e5e0e050fe
@@ -151,7 +151,7 @@ deadline: ''
 claimed_by: ''
 claimed_at: ''
 maker_run: ''
-held_since: '2026-12-17T17:56:33+00:00'
+held_since: '2026-12-17T21:09:52+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -210,15 +210,20 @@ critique:
   by: ravi
   at: '2026-12-17T19:02:56+00:00'
   verdict: fixed
-  note: 'pass5 (Ravi, non-minting, STAMPFIX-1400): A-294 MAJOR fixed - unit-level outputs re-pointed to canonical files downstream readers read (<unit_dir>/STAMPS.md, pdf_score_<sha>.md exact basename stamp_check requires, segments.json, shared pack unit pdf/MANIFEST/CHANGELOG); Hadi final-stamps a unit once, second copy re-reads the same row. C4 was a checker false positive via prev-unit STAMP80 edge - mint_critique C4 now compares within the unit (planted tests). Re-audit clean.'
+  note: 'pass5 (Ravi, non-minting, STAMPFIX-1400): A-294 MAJOR fixed - unit-level outputs re-pointed to canonical files downstream readers read (<unit_dir>/STAMPS.md, pdf_score_<sha>.md exact basename stamp_check
+    requires, segments.json, shared pack unit pdf/MANIFEST/CHANGELOG); Hadi final-stamps a unit once, second copy re-reads the same row. C4 was a checker false positive via prev-unit STAMP80 edge - mint_critique
+    C4 now compares within the unit (planted tests). Re-audit clean.'
   side: ravi
   fixes:
   - STAMPFIX-1400
-held_count: 1
+held_count: 2
 history:
 - 2026-12-17T17:56:33+00:00 PLANNED->HELD minted
 - '2026-12-17T18:53:47+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U11-ravi-R6'
-chain_strikes: 2
+- '2026-12-17T21:09:52+00:00 ESCALATED->HELD HELD exact inputs: PDF-STAMP80-U11-ravi-R6 DONE >=80 STAMP row and its PDF-APPLY children consumed; previous unit U10 stamped in story order; PDF-FRESH-CHECK-U11-ravi-R18
+  DONE pass and pdfscore raw >=99 on sha256 4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f with score file plans/context/units/unit-11/pdf_score_4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f.md;
+  then lead presents packet for real Hadi final stamp. Both copies target the canonical unit STAMPS.md, pdf_score, segments.json and shared pack (one Hadi final stamp per unit; STAMPFIX A-294).'
+chain_strikes: 0
 ---
 
 # PDF-FINAL100 — Take a Hadi-stamped unit PDF to a real 99 and record his final 100

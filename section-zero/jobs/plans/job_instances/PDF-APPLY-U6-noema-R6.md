@@ -90,11 +90,9 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-APPLY-U6-noema-R6
 type_version: 7
-lifecycle: ESCALATED
-held_on: 'reservoir round R6 (spare beyond 5 stars) waits PDF-STAMP80-U6-noema-R1 DONE carrying the Hadi U6 feedback item this round applies and PDF-APPLY-U6-noema-R5 DONE (previous apply round, same side),
-  on the rebuilt U6 PDF (chain: PDF-ASSEMBLE-U6-ravi-REG3 sealed 430976d4 -> PDF-FRESH-CHECK-U6-ravi-R8 + PDF-FRESH-CHECK-U6-noema-R8 + PDF-LEGIBILITY-U6-ravi-R10 + PDF-LEGIBILITY-U6-noema-R10 DONE pass
-  on one sha -> pdfscore raw >=80 -> STAMP80 R1 DONE); also pages_files must cover every segment in segments_file at consumption (pinned pages_files carries only PDF-SEG-IMAGE-U6S2-ravi-PROD/pages.json,
-  copying R1/R2) and before_file/before_sha re-pin to the rebuilt ASSEMBLE PDF if it supersedes storyboard v4.'
+lifecycle: HELD
+held_on: 'reservoir round R6 (spare beyond 5 stars) waits Hadi U6 stamp in story order: PDF-STAMP80-U6-noema-R10 DONE carrying the Hadi U6 feedback item this round applies; deps PDF-STAMP80-U6-noema-R1
+  CANCELLED and PDF-APPLY-U6-noema-R5 INVALIDATED, so release needs re-pin to the R10 stamp, never run on dead deps'
 objective: 'Test round R6 PDF-APPLY v7 (accept_output false): apply Hadi U6 feedback 2026-12-14 19:20 item 1 (slot camera attempt 1): "ARROWS: colours weird, directions odd; fix with the Unit 6 grammar
   palette and real 3D directions, not 13 placeholder pastel arrows in one flat upward half-fan". Reservoir fill authored ahead under Hadi 2026-12-17 01:46 mint-all reservoir; HELD until ready_when met.'
 source:
@@ -163,12 +161,14 @@ critique:
   note: 'pass 2 (noema): pair input_sha identical, no MISSING, lifecycle ESCALATED awaiting STAMP80 DONE naming feedback item; not claimable, owner stamp chain'
   side: noema
 minted_by: ravi
-held_since: '2026-12-17T07:52:55+00:00'
-held_count: 1
+held_since: '2026-12-17T21:09:53+00:00'
+held_count: 2
 history:
 - 2026-12-17T07:52:55+00:00 PLANNED->HELD minted
 - '2026-12-17T07:56:34+00:00 HELD->ESCALATED producer held twice: PDF-APPLY-U6-noema-R5'
-chain_strikes: 2
+- '2026-12-17T21:09:53+00:00 ESCALATED->HELD reservoir round R6 (spare beyond 5 stars) waits Hadi U6 stamp in story order: PDF-STAMP80-U6-noema-R10 DONE carrying the Hadi U6 feedback item this round applies;
+  deps PDF-STAMP80-U6-noema-R1 CANCELLED and PDF-APPLY-U6-noema-R5 INVALIDATED, so release needs re-pin to the R10 stamp, never run on dead deps'
+chain_strikes: 0
 ---
 # PDF-APPLY — Apply one feedback item
 ## 1. Start

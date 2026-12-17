@@ -81,8 +81,8 @@ deliverables:
     --max-questions 1 --stage 80 --score-file plans/context/units/unit-08/pdf_score_6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f.md --stamps plans/context/units/unit-08/STAMPS.md
 - kind: file
   path: plans/context/units/unit-08/STAMPS.md
-  check: python3 plans/core/jobs/stamp_check.py pdf-row --stamps plans/context/units/unit-08/STAMPS.md --sha 6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f --stage
-    80 --base-rev seal:PDF-STAMP80-U8-noema-R3 --feedback plans/context/units/unit-08/HADI_FEEDBACK_PDF-STAMP80-U8-noema-R3.md
+  check: python3 plans/core/jobs/stamp_check.py pdf-row --stamps plans/context/units/unit-08/STAMPS.md --sha 6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f --stage 80 --base-rev seal:PDF-STAMP80-U8-noema-R3
+    --feedback plans/context/units/unit-08/HADI_FEEDBACK_PDF-STAMP80-U8-noema-R3.md
 - kind: file
   path: plans/context/units/unit-08/HADI_FEEDBACK_PDF-STAMP80-U8-noema-R3.md
   check: python3 plans/core/jobs/stamp_check.py feedback --file plans/context/units/unit-08/HADI_FEEDBACK_PDF-STAMP80-U8-noema-R3.md
@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-STAMP80-U8-noema-R3
 type_version: 11
-lifecycle: ESCALATED
+lifecycle: HELD
 held_on: 'HELD exact inputs: previous unit U7 stamped in story order; PDF-LEGIBILITY-U8-noema-R16 DONE verdict pass fail_count 0 on sha256 6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f;
   PDF-FRESH-CHECK-U8-noema-R17 DONE pass on same sha; pdfscore raw >=80 on same sha with score file plans/context/units/unit-08/pdf_score_6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f.md
   written from pdfscore raw; then lead presents packet for real Hadi stamp. Both copies target the canonical unit STAMPS.md (Hadi stamps a unit once; the second copy re-reads the same row; STAMPFIX A-294).'
@@ -137,7 +137,7 @@ deadline: ''
 claimed_by: ''
 claimed_at: ''
 maker_run: ''
-held_since: '2026-12-17T17:56:24+00:00'
+held_since: '2026-12-17T21:09:51+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -193,15 +193,21 @@ critique:
   by: ravi
   at: '2026-12-17T19:02:43+00:00'
   verdict: fixed
-  note: 'pass5 (Ravi, non-minting, STAMPFIX-1400): A-294 MAJOR fixed - unit-level outputs re-pointed to the canonical files downstream readers read (<unit_dir>/STAMPS.md, pdf_score_<sha>.md exact basename stamp_check requires, segments.json, shared pack unit pdf/MANIFEST/CHANGELOG); Hadi stamps a unit once, second copy re-reads the same row. C17 fixed on STAMP80: upstream PDF-LEGIBILITY checklist/submit removed from target_files/may_create_paths, kept in depends_on. C4 was a checker false positive (prev-unit STAMP80 edge compared U8 plan vs U9) - mint_critique C4 now compares within the unit (planted tests). Re-audit clean.'
+  note: 'pass5 (Ravi, non-minting, STAMPFIX-1400): A-294 MAJOR fixed - unit-level outputs re-pointed to the canonical files downstream readers read (<unit_dir>/STAMPS.md, pdf_score_<sha>.md exact basename
+    stamp_check requires, segments.json, shared pack unit pdf/MANIFEST/CHANGELOG); Hadi stamps a unit once, second copy re-reads the same row. C17 fixed on STAMP80: upstream PDF-LEGIBILITY checklist/submit
+    removed from target_files/may_create_paths, kept in depends_on. C4 was a checker false positive (prev-unit STAMP80 edge compared U8 plan vs U9) - mint_critique C4 now compares within the unit (planted
+    tests). Re-audit clean.'
   side: ravi
   fixes:
   - STAMPFIX-1400
-held_count: 1
+held_count: 2
 history:
 - 2026-12-17T17:56:24+00:00 PLANNED->HELD minted
 - '2026-12-17T18:46:10+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U7-noema-R2'
-chain_strikes: 2
+- '2026-12-17T21:09:51+00:00 ESCALATED->HELD HELD exact inputs: previous unit U7 stamped in story order; PDF-LEGIBILITY-U8-noema-R16 DONE verdict pass fail_count 0 on sha256 6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f;
+  PDF-FRESH-CHECK-U8-noema-R17 DONE pass on same sha; pdfscore raw >=80 on same sha with score file plans/context/units/unit-08/pdf_score_6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f.md
+  written from pdfscore raw; then lead presents packet for real Hadi stamp. Both copies target the canonical unit STAMPS.md (Hadi stamps a unit once; the second copy re-reads the same row; STAMPFIX A-294).'
+chain_strikes: 0
 ---
 
 # PDF-STAMP80 — Bring an honest-80 unit PDF to Hadi and record his stamp

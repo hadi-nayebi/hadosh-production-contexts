@@ -1,0 +1,102 @@
+[
+ {
+  "job_id": "BACKLOG-W2-1612",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-APPLY-U6-noema-R6.md",
+   "job_instances/PDF-APPLY-U6-ravi-R6.md",
+   "job_instances/PDF-APPLY-U6-ravi-R7.md",
+   "job_instances/PDF-FINAL100-U11-noema-R6.md",
+   "job_instances/PDF-FINAL100-U11-ravi-R6.md",
+   "job_instances/PDF-FINAL100-U6-ravi-R5.md",
+   "job_instances/PDF-FINAL100-U9-noema-R4.md",
+   "job_instances/PDF-FINAL100-U9-ravi-R4.md",
+   "job_instances/PDF-SEG-IMAGE-U4S1-noema-CAL.md",
+   "job_instances/PDF-STAMP80-U10-noema-R5.md",
+   "job_instances/PDF-STAMP80-U10-ravi-R5.md",
+   "job_instances/PDF-STAMP80-U8-noema-R3.md",
+   "job_instances/PDF-STAMP80-U8-ravi-R3.md"
+  ],
+  "deletes": [],
+  "lines_added": 180,
+  "lines_removed": 124,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "rehold 13 ESCALATED story-order waits to HELD with exact held_on (STAMP80 U8 R3/U10 R5 pairs, FINAL100 U9 R4/U11 R6 pairs, APPLY-U6 R6 pair + ravi-R7, FINAL100-U6-ravi-R5, SEG-IMAGE-U4S1-noema-CAL); chain_strikes reset via new ESCALATED->HELD route",
+  "enqueued_at": 1797541813.0863404
+ },
+ {
+  "job_id": "BACKLOG-W2-1613",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FINAL100-U7-noema-R2.md",
+   "job_instances/PDF-FINAL100-U7-ravi-R2.md",
+   "job_instances/UNIT-PDF-U7-noema-R2.md",
+   "job_instances/UNIT-PDF-U7-ravi-R2.md"
+  ],
+  "deletes": [
+   "job_instances/PDF-FINAL100-U7-noema-R2.md",
+   "job_instances/PDF-FINAL100-U7-ravi-R2.md",
+   "job_instances/UNIT-PDF-U7-noema-R2.md",
+   "job_instances/UNIT-PDF-U7-ravi-R2.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 838,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "delete flawed ESCALATED pairs (batch-flaw rule): FINAL100-U7 R2 pair no minted_by + lead-only lane; UNIT-PDF-U7 R2 pair shared-target flaw (remint owned by remint coordinator, side-named target rule now in type)",
+  "enqueued_at": 1797541820.6821644
+ },
+ {
+  "job_id": "CLAIM-Production-1610",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL9.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U4-ravi-CAL9 by Production-1610 before work",
+  "enqueued_at": 1797541843.9867263
+ },
+ {
+  "job_id": "SYNC-MERGE-1611",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/72760.md",
+   "jobs/ctx/72807.md",
+   "jobs/ctx/72901.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1611",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261217-1609__testb__1609.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

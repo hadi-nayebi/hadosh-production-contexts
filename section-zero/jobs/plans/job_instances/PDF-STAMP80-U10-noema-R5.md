@@ -81,8 +81,8 @@ deliverables:
     --max-questions 1 --stage 80 --score-file plans/context/units/unit-10/pdf_score_03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1.md --stamps plans/context/units/unit-10/STAMPS.md
 - kind: file
   path: plans/context/units/unit-10/STAMPS.md
-  check: python3 plans/core/jobs/stamp_check.py pdf-row --stamps plans/context/units/unit-10/STAMPS.md --sha 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1 --stage
-    80 --base-rev seal:PDF-STAMP80-U10-noema-R5 --feedback plans/context/units/unit-10/HADI_FEEDBACK_PDF-STAMP80-U10-noema-R5.md
+  check: python3 plans/core/jobs/stamp_check.py pdf-row --stamps plans/context/units/unit-10/STAMPS.md --sha 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1 --stage 80 --base-rev seal:PDF-STAMP80-U10-noema-R5
+    --feedback plans/context/units/unit-10/HADI_FEEDBACK_PDF-STAMP80-U10-noema-R5.md
 - kind: file
   path: plans/context/units/unit-10/HADI_FEEDBACK_PDF-STAMP80-U10-noema-R5.md
   check: python3 plans/core/jobs/stamp_check.py feedback --file plans/context/units/unit-10/HADI_FEEDBACK_PDF-STAMP80-U10-noema-R5.md
@@ -137,7 +137,7 @@ deadline: ''
 claimed_by: ''
 claimed_at: ''
 maker_run: ''
-held_since: '2026-12-17T17:56:25+00:00'
+held_since: '2026-12-17T21:09:51+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -194,14 +194,21 @@ critique:
   by: ravi
   at: '2026-12-17T19:02:41+00:00'
   verdict: fixed
-  note: 'pass5 (Ravi, non-minting, STAMPFIX-1400): A-294 MAJOR fixed - unit-level outputs re-pointed to the canonical files downstream readers read (<unit_dir>/STAMPS.md, pdf_score_<sha>.md exact basename stamp_check requires, segments.json, shared pack unit pdf/MANIFEST/CHANGELOG); Hadi stamps a unit once, second copy re-reads the same row. C17 fixed on STAMP80: upstream PDF-LEGIBILITY checklist/submit removed from target_files/may_create_paths, kept in depends_on. C4 was a checker false positive (prev-unit STAMP80 edge compared U8 plan vs U9) - mint_critique C4 now compares within the unit (planted tests). Re-audit clean.'
+  note: 'pass5 (Ravi, non-minting, STAMPFIX-1400): A-294 MAJOR fixed - unit-level outputs re-pointed to the canonical files downstream readers read (<unit_dir>/STAMPS.md, pdf_score_<sha>.md exact basename
+    stamp_check requires, segments.json, shared pack unit pdf/MANIFEST/CHANGELOG); Hadi stamps a unit once, second copy re-reads the same row. C17 fixed on STAMP80: upstream PDF-LEGIBILITY checklist/submit
+    removed from target_files/may_create_paths, kept in depends_on. C4 was a checker false positive (prev-unit STAMP80 edge compared U8 plan vs U9) - mint_critique C4 now compares within the unit (planted
+    tests). Re-audit clean.'
   side: ravi
   fixes:
   - STAMPFIX-1400
-held_count: 1
+held_count: 2
 history:
 - 2026-12-17T17:56:25+00:00 PLANNED->HELD minted
 - '2026-12-17T18:52:21+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U9-noema-R4'
+- '2026-12-17T21:09:51+00:00 ESCALATED->HELD HELD exact inputs: previous unit U9 stamped in story order; PDF-LEGIBILITY-U10-noema-R15 DONE verdict pass fail_count 0 on sha256 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1;
+  PDF-FRESH-CHECK-U10-noema-R14 DONE pass on same sha; pdfscore raw >=80 on same sha with score file plans/context/units/unit-10/pdf_score_03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1.md
+  written from pdfscore raw; then lead presents packet for real Hadi stamp. Both copies target the canonical unit STAMPS.md (Hadi stamps a unit once; the second copy re-reads the same row; STAMPFIX A-294).'
+- '2026-12-17T21:10:52+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U9-noema-R4'
 chain_strikes: 2
 ---
 
