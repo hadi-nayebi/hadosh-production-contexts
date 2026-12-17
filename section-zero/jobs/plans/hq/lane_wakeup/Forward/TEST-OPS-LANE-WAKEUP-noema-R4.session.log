@@ -1,0 +1,11 @@
+session_id: fwd0615-79dd1cac406946efaf95aad69f69c888
+RUN sync diff-first head fb56f61fe2edad161fdeec235102b7fb30b10cb4 blobs 37285 truncated False fetch 20 exit 0
+RUN read OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 OPS-LANE-TLDR v12 lanes.noema.yaml Forward builder max_claimed 1; prev 20261217-0548 resp landed
+RUN lane_wake --lane Forward --worker Forward-0615 --side noema --claim exit 0 picked OPS-LANE-WAKEUP-noema-R4 kill_at 2026-12-17T11:49:21Z claim queued CLAIM-Forward-0615; picker refused PDF-LEGIBILITY-U2-noema-CAL8 claimed Reviews-0608
+RUN read injected instructions 240 lines + history files (ravi-R4, noema-R3, Forward TEST-R2, TestB 0139, TestB TEST-RESPOND-ravi-R2-resp)
+RUN source pin audit exit 0: 4/4 pins match fresh tree
+RUN claim poll exit 0: 8 polls head 7c0d94916a20 lifecycle CLAIMABLE claimed_by empty (queue depth 59)
+DECIDE land CLAIMED flip via gh_batch before seal work; commit e29a121a856789be383a39eee774705fd21c7642 exit 0
+RUN seal SUBMITTED via jobs.py engine + deliverable checks verbatim
+SKIP team/HQ/inbox/dashboard post, voice note, self-review, minting, stamping (agent/lead layer)
+DECIDE checks 2/2 exit 0; TEST + stamp report same text (this wake is the test instance)
