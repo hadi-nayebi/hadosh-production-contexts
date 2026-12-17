@@ -106,8 +106,9 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-u5p7-P4-noema-R2
 type_version: 9
-lifecycle: CLAIMABLE
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'worker stopped before generation: picker output failed a safety check in the worker runtime; no instance steps executed, no partial output; responding agent to reactivate with change or rerun
+  in a clean session'
 objective: 'PANEL-IMAGE v9 test round R2 (noema side, same input both sides): remake approved panel P4 of Unit 5 approved v5 panels P3 (page 6 top) and P4 (page 7 bottom); pages 6/7 are not 2x2 and their
   TARGET diagrams are multi-frame by design, excluded (D42 anchor 2). ref_kind approved_panel, style_category COMPUTER SPACE (V41 map in fill). One generated plate image, composition from composition_ref,
   balloons/cards/labels overlaid from approved pixels, no look score (D41). composition_ref_sha in this fill is the git blob pin; in the provenance record composition_ref_sha/plate_sha/image_sha must be
@@ -140,10 +141,10 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Forward-2000
+claimed_at: '2026-12-17T01:02:08+00:00'
 maker_run: ''
-held_since: ''
+held_since: '2026-12-17T01:02:53+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -191,7 +192,14 @@ input_sha: 614dcd803f4999ce387d7b845b72798564f39b87
 history:
 - 2026-12-16T23:38:35+00:00 PLANNED->PENDING minted
 - 2026-12-16T23:39:35+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T01:02:08+00:00 CLAIMABLE->CLAIMED by Forward-2000
+- '2026-12-17T01:02:53+00:00 CLAIMED->BLOCKED worker stopped before generation: picker output failed a safety check in the worker runtime; no instance steps executed, no partial output; responding agent
+  to reactivate with change or rerun in a clean session'
+kill_at: '2026-12-17T01:22:08+00:00'
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+claimed_head: 2527343c2f046479b3980e4dfff26529001c4d5f
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

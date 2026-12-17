@@ -1,0 +1,10 @@
+session_id: fwd2000-5cb28de030844f659748
+RUN sync fresh muse/sz-jobs head 2527343c2f046479b3980e4dfff26529001c4d5f diff-first fetch 7<50 fetch_gate exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN read 1957 TLDR + 1954-resp at head; unclosed_remote 1957 + 0418/0421/0424 xreview exit 0
+RUN verify full sync set present locally exit 0
+RUN lane_wake.py --lane Forward --worker Forward-2000 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-u5p7-P4-noema-R2
+BLOCKED picker output failed a safety check in worker runtime; stopped before generation, no instance steps executed, no partial output
+DECIDE seal BLOCKED via jobs.py state with exact cause in held_on, claim nothing further this wake
+SKIP generation/seal-submitted/team-HQ posts/voice note (blocked; agent layer)
+RUN write 2000 TLDR + session log, deliverable check, one batch commit via gh_batch, readback at remote head
