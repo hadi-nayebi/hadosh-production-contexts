@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U6-noema-R21
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY star-farm round R21 unit-06 at type v16, noema side: judge the RAISE10-raised unit-06 PDF plans/context/units/unit-06/unit-06-raise10-ravi-r5.pdf (sha256 defb3b2bfe5c6a392078f8ec495fcf7cbad6931f3de9aca90b68c5ecd6700d6a,
   made by PDF-RAISE10-U6-ravi-R5 DONE from PDF-ASSEMBLE-U6-ravi-REG3). Aspect: the raise rewrote captions/added beat footers — read every lettered panel again at the V43 pin (min_caption_px 9 normalised
@@ -156,10 +156,12 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: noema-pipeline-exec-next6
+claimed_at: '2026-12-17T23:00:29+00:00'
+done_at: '2026-12-17T23:00:29+00:00'
+own_minutes: 5
+kill_at: '2026-12-17T23:20:29+00:00'
+seal_output: checklist.json
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -269,3 +271,5 @@ Subject instance_id change. Trailers Job-Type:PDF-LEGIBILITY@v16 Lifecycle:SUBMI
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min (kill_at_minutes, 2x size_bucket 10; v15: §6 literal was stale bucket-5 value, front matter/step 2 already kill 20 since v13): never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
 - 2026-12-17T19:44:06+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T23:00:29+00:00 CLAIMABLE->CLAIMED by noema-pipeline-exec-next6 (next oldest clean CLAIMABLE Noema star-pair copy pri1, ravi copy DONE identical input db4bb82e, reader not in chain_makers; FRESH U9-noema-R13 older but skipped flawed pre-v15 REG5 cover-score family Ravi rejected U10/U11/U13)
+- 2026-12-17T23:00:29+00:00 CLAIMED->SUBMITTED output checklist.json (10/10 pass V43 caption_px 8.06 render400 PatrickHand-Regular, renders 1-4 landed, submit fail_count 0 verdict pass)
