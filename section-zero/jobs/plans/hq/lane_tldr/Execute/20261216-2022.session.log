@@ -1,0 +1,11 @@
+session_id: exec2022-4f57ad1c6d044754
+RUN sync.py changed-files fetch 685 exit 0 head 3bc3cc932e26e07dd6657b39053d9d1d07a82309 (~7 min)
+RUN grep versions OPS-LANE-TLDR v11 OPS-LANE-RESPOND v13 exit 0; sync-set five files present; team_post PLANS relative
+DECIDE previous pair 2019 TLDR+resp complete, resp debt none, picker allowed
+RUN lane_wake.py --lane Execute --worker Execute-2022 --side noema --claim exit 0 cross-review fallback PDF-PANEL-IMAGE-u4p2-P4-ravi-R1, no claimable own-side build work
+SKIP claim/rebuild of ravi-side instance per picker instruction; worker does not stamp
+RUN fetch_panel.py 5 blobs exit 0 (plate, P4, mask, ref, submit.md; pngs excluded from sync filter)
+RUN deliverable checks verbatim image/composition/overlay/provenance/hq_note all exit 0
+RUN view ref/plate/P4 composition kept, plate no lettering, balloon+SPEED legible, no forbidden trait
+DECIDE picked none shape (review fallback is not a claimed instance; v11 check coherence), findings carry evidence for agent stamp
+RUN write TLDR 20261216-2022.md + session log, v11 deliverable-1 check, batch commit, read back at remote head
