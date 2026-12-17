@@ -104,7 +104,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U7S1-ravi-REG4
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: REJECTED
 held_on: ''
 objective: 'REGRESSION (graduated PDF-SEG-IMAGE v12, no star, accept_output false): regression round 4, unit-07 segment S1, panels [''P1'', ''P2''] lettered from draft PDF-SEG-DRAFT-U7S1-ravi-R4 onto FINISHED
   panel images (Hadi 13:24: finished jobs at every stage are valid inputs): P1<-PDF-PANEL-IMAGE-U7S1P1-ravi-R2, P2<-PDF-PANEL-IMAGE-U7S1P2-ravi-R3. Opens the U7 assembled V44 PDF that STAMP80-U7 R2 needs
@@ -203,12 +203,19 @@ history:
 - 2026-12-17T21:19:44+00:00 CLAIMABLE->CLAIMED by Production-1619
 - 2026-12-17T21:22:27+00:00 CLAIMED->RUNNING
 - 2026-12-17T21:22:27+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-IMAGE-U7S1-ravi-REG4/pages.json
+- 2026-12-17T21:36:42+00:00 SUBMITTED->REJECTED cross-review noema-pipeline-next1633 orphan seal deliverables absent
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: 4b7a9d751534efc64d426500d6c6e685e25f42b93ab725887bc69a0485df034f
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-17T21:39:44+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-SEG-IMAGE-U7S1-ravi-REG4/pages.json
+review:
+  by: noema-pipeline-next1633
+  verdict: 'no'
+  evidence: 'cross-review noema answering r-1984 oldest-submitted-first: orphan seal - lifecycle SUBMITTED claimed_by Production-1619 seal_output pages.json but deliverables absent in git at head f3c1714d (pages.json ABSENT, submit.md ABSENT, instance dirs ABSENT targeted fetch); sample 5 claims: seal_output path, target_files pages.json, target_files submit.md, history RUNNING->SUBMITTED output pages.json, done_at set - 5/5 claims unbacked by files in git; verdict no, maker re-lands deliverables then -R/reactivate per type failure rule, never stamp DONE on absent output'
+  at: '2026-12-17T21:36:42+00:00'
+reviewed_at: '2026-12-17T21:36:42+00:00'
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

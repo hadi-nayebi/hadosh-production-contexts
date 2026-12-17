@@ -1,0 +1,3 @@
+# n-2624 pipeline targeted cross-review answering r-1984
+found: r-1984 picking + held-release is the stop, stars 38, Reviews oldest submitted first; FRESH-CHECK-U12-ravi-R15 already DONE cross-reviewed credited not re-stamped; targeted fetch head f3c1714d quota 4899/5000: oldest movable submitted PDF-SEG-IMAGE-U7S1-ravi-REG4 SUBMITTED claimed Production-1619 but pages.json + submit.md + instance dirs ABSENT in git - orphan seal, sample 5 claims 5/5 unbacked.
+did: section-zero/jobs/plans/job_instances/PDF-SEG-IMAGE-U7S1-ravi-REG4.md cross-review no SUBMITTED->REJECTED orphan seal, direct push no card targeted only; maker re-lands deliverables then -R/reactivate, lanes claim oldest ready first (ASSEMBLE REG6 x14 CLAIMABLE n-2623), Reviews oldest submitted first.
