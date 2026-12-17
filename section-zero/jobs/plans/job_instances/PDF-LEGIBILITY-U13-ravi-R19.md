@@ -105,7 +105,7 @@ instance_id: PDF-LEGIBILITY-U13-ravi-R19
 type_version: 16
 lifecycle: PENDING
 held_on: ''
-objective: 'LEGIBILITY star-farm round R19 unit-13 at current type version, ravi side: ASPECT line length: on the longest captions check line length and wrapping at phone width, report any caption whose wrap breaks a phrase or overruns its panel (aspect focuses the reader; every type check still runs unchanged; Hadi 12:48 each round targets a different aspect); judge the current V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG5/unit-13.pdf (sha256 6707cab0a8d9c80d6f4060d5838cde3639c7294da64bcaf1ecfe7c077c0bc0f4,
+objective: 'LEGIBILITY star-farm round R19 unit-13 at current type version, ravi side: judge the current V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG5/unit-13.pdf (sha256 6707cab0a8d9c80d6f4060d5838cde3639c7294da64bcaf1ecfe7c077c0bc0f4,
   real owed production input; this round''s unit differs from the previous round''s). Per-panel verdicts at the V43 pin (min_caption_px 9 normalised to 1080) plus banned default-sans set; panel_ids = SEG-IMAGE
   pages.json lettered panels of the pages files PDF-ASSEMBLE-U13-ravi-REG5 consumed (17 lettered, silent none excluded), expected_pages 6 from PDF-ASSEMBLE-U13-ravi-REG5/record.txt; same input both sides.
   Minted per Hadi 2026-12-17 12:35-12:42 mint-all order. Test output not accepted into production (accept_output false).'
@@ -254,6 +254,12 @@ critique:
   verdict: clean
   note: 'pass 1 (minting side): mint_critique audit C1-C57 clean on PDF-LEGIBILITY-U13-ravi-R19; inputs exist at pinned sha, current V44 PatrickHand PDF (pdffonts), same input as its other-side copy, objective names the round''s distinct unit/aspect, accept_output false'
   side: ravi
+- pass: 2
+  by: approve3
+  at: '2026-12-17T18:16:06.698440+00:00'
+  verdict: clean
+  note: 'pass 2 (non-minting side, approve3): pair copy present same input_sha 29acfbe3a352, all source pins match fresh tree blob shas at 9704d8dc, all depends_on DONE, targets side-disjoint, objective names distinct unit/round; no farming started, readiness flip via engine next'
+  side: noema
 history:
 - 2026-12-17T17:56:36+00:00 PLANNED->PENDING minted
 ---

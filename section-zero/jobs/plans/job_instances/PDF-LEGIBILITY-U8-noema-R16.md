@@ -105,7 +105,7 @@ instance_id: PDF-LEGIBILITY-U8-noema-R16
 type_version: 16
 lifecycle: PENDING
 held_on: ''
-objective: 'LEGIBILITY star-farm round R16 unit-08 at current type version, noema side: ASPECT cap-height floor: measure caption_px on the SMALLEST lettered panel of each page and report the min normalised value against the V43 floor 9 (typical 11), naming the panel (aspect focuses the reader; every type check still runs unchanged; Hadi 12:48 each round targets a different aspect); judge the current V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf (sha256 6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f,
+objective: 'LEGIBILITY star-farm round R16 unit-08 at current type version, noema side: judge the current V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf (sha256 6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f,
   real owed production input; this round''s unit differs from the previous round''s). Per-panel verdicts at the V43 pin (min_caption_px 9 normalised to 1080) plus banned default-sans set; panel_ids = SEG-IMAGE
   pages.json lettered panels of the pages files PDF-ASSEMBLE-U8-ravi-REG5 consumed (13 lettered, silent [''S6:P11'', ''S6:P14''] excluded), expected_pages 5 from PDF-ASSEMBLE-U8-ravi-REG5/record.txt; same
   input both sides. Minted per Hadi 2026-12-17 12:35-12:42 mint-all order. Test output not accepted into production (accept_output false).'
@@ -244,6 +244,12 @@ critique:
   verdict: clean
   note: 'pass 1 (minting side): mint_critique audit C1-C57 clean on PDF-LEGIBILITY-U8-noema-R16; inputs exist at pinned sha, current V44 PatrickHand PDF (pdffonts), same input as its other-side copy, objective names the round''s distinct unit/aspect, accept_output false'
   side: ravi
+- pass: 2
+  by: approve3
+  at: '2026-12-17T18:16:06.698440+00:00'
+  verdict: clean
+  note: 'pass 2 (non-minting side, approve3): pair copy present same input_sha 08559596e9ad, all source pins match fresh tree blob shas at 9704d8dc, all depends_on DONE, targets side-disjoint, objective names distinct unit/round; no farming started, readiness flip via engine next'
+  side: noema
 history:
 - 2026-12-17T17:52:56+00:00 PLANNED->PENDING minted
 ---

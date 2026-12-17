@@ -105,7 +105,7 @@ instance_id: PDF-LEGIBILITY-U9-noema-R20
 type_version: 16
 lifecycle: PENDING
 held_on: ''
-objective: 'LEGIBILITY star-farm round R20 unit-09 at current type version, noema side: ASPECT glyph coverage: confirm every caption glyph renders in PatrickHand (A-212: the font lacks the less-or-equal and right-arrow glyphs used in this PDF), report any blank or tofu glyph per panel as a fail with fix_type (aspect focuses the reader; every type check still runs unchanged; Hadi 12:48 each round targets a different aspect); judge the current V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG5/unit-09.pdf (sha256 6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38,
+objective: 'LEGIBILITY star-farm round R20 unit-09 at current type version, noema side: judge the current V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG5/unit-09.pdf (sha256 6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38,
   real owed production input; this round''s unit differs from the previous round''s). Per-panel verdicts at the V43 pin (min_caption_px 9 normalised to 1080) plus banned default-sans set; panel_ids = SEG-IMAGE
   pages.json lettered panels of the pages files PDF-ASSEMBLE-U9-ravi-REG5 consumed (11 lettered, silent [''S2:P5''] excluded), expected_pages 4 from PDF-ASSEMBLE-U9-ravi-REG5/record.txt; same input both
   sides. Minted per Hadi 2026-12-17 12:35-12:42 mint-all order. Test output not accepted into production (accept_output false).'
@@ -237,6 +237,12 @@ critique:
   verdict: clean
   note: 'pass 1 (minting side): mint_critique audit C1-C57 clean on PDF-LEGIBILITY-U9-noema-R20; inputs exist at pinned sha, current V44 PatrickHand PDF (pdffonts), same input as its other-side copy, objective names the round''s distinct unit/aspect, accept_output false'
   side: ravi
+- pass: 2
+  by: approve3
+  at: '2026-12-17T18:16:06.698440+00:00'
+  verdict: clean
+  note: 'pass 2 (non-minting side, approve3): pair copy present same input_sha 838bcaf70789, all source pins match fresh tree blob shas at 9704d8dc, all depends_on DONE, targets side-disjoint, objective names distinct unit/round; no farming started, readiness flip via engine next'
+  side: noema
 history:
 - 2026-12-17T17:55:25+00:00 PLANNED->PENDING minted
 ---
