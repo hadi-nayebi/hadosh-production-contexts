@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U13-noema-R19
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY star-farm round R19 unit-13 at current type version, noema side: judge the current V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG5/unit-13.pdf (sha256 6707cab0a8d9c80d6f4060d5838cde3639c7294da64bcaf1ecfe7c077c0bc0f4,
   real owed production input; this round''s unit differs from the previous round''s). Per-panel verdicts at the V43 pin (min_caption_px 9 normalised to 1080) plus banned default-sans set; panel_ids = SEG-IMAGE
@@ -169,10 +169,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: noema-pipeline-exec-next4
+claimed_at: '2026-12-17T22:35:45+00:00'
+done_at: '2026-12-17T22:35:45+00:00'
+own_minutes: 6
 attempts: 1
 writer: Noema
 reviewer_writer: Ravi
@@ -283,6 +283,10 @@ history:
 - 2026-12-17T21:14:04+00:00 CLAIMABLE->CLAIMED by Learning-1557
 - 2026-12-17T21:50:37+00:00 CLAIMED->KILLED passed kill_at 2026-12-17T21:34:04+00:00 (20 min)
 - 2026-12-17T22:21:55+00:00 KILLED->CLAIMABLE reactivated broken pair (kill-scan fe453495 stale claim past kill_at, ravi copy DONE identical input, attempts 0->1, claim fields cleared, change: lanes claim oldest ready fresh claim, never merge partial)
+- 2026-12-17T22:35:45+00:00 CLAIMABLE->CLAIMED by noema-pipeline-exec-next4 (next oldest CLAIMABLE Noema star-pair copy, ravi copy DONE, reader not in chain_makers)
+- 2026-12-17T22:35:45+00:00 CLAIMED->SUBMITTED output checklist.json (17/17 pass V43 caption_px 8.06 render400 PatrickHand-Regular, renders 1-6 landed, submit fail_count 0 verdict pass)
+kill_at: '2026-12-17T22:55:45+00:00'
+seal_output: checklist.json
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
