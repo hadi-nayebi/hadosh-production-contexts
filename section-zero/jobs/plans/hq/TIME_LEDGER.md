@@ -2233,3 +2233,43 @@ Wall clock 362.0 min · main active 163.7 min · 200 turns.
 Spiral 1.4 min; top: Audio gate / ear checks / live audio 3.3 min, Noema channel (Drive/git/email/approval cards) 1.2 min, Unit PDFs (Unit 6/7 panels, arrows) 0.2 min.
 Biggest sinks: CATALOG · delivery: sz-tldr-5min 67.5 min; REPORTING · delivery: sz-noema-liaison 20.4 min; FILM · Audio gate / ear checks / live audio 16.8 min.
 Worker minutes (parallel, not main time): none.
+
+### Last hour (manifesto 2026-12-17 15:05) — 2026-12-17 14:05 – 15:05 EST
+
+Wall clock 60.0 min · main active 43.5 min · 78 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 2.0 | 3.4 | 4.6 |
+| FILM | 6.5 | 10.8 | 14.9 |
+| SYSTEM | 0.0 | 0.0 | 0.0 |
+| SUPERVISE | 7.5 | 12.6 | 17.3 |
+| COMMS-PLUMBING | 5.1 | 8.6 | 11.8 |
+| REPORTING | 10.1 | 16.8 | 23.1 |
+| SIDE-QUEST | 11.1 | 18.5 | 25.5 |
+| SPIRAL | 1.2 | 2.0 | 2.7 |
+| IDLE | 16.5 | 27.5 | — |
+
+Spiral 1.2 min; top: Unit PDFs (Unit 6/7 panels, arrows) 1.2 min.
+Biggest sinks: REPORTING · (none) 6.0 min; SIDE-QUEST · Misc / github 5.7 min; SIDE-QUEST · (none) 5.4 min.
+Worker minutes (parallel, not main time): none.
+
+### Day (manifesto 2026-12-17 15:05) — 2026-12-17 08:00 – 15:05 EST
+
+Wall clock 425.0 min · main active 218.0 min · 300 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 71.0 | 16.7 | 32.6 |
+| FILM | 38.0 | 8.9 | 17.4 |
+| SYSTEM | 2.8 | 0.7 | 1.3 |
+| SUPERVISE | 14.9 | 3.5 | 6.9 |
+| COMMS-PLUMBING | 10.4 | 2.4 | 4.8 |
+| REPORTING | 52.4 | 12.3 | 24.1 |
+| SIDE-QUEST | 24.8 | 5.8 | 11.4 |
+| SPIRAL | 3.6 | 0.8 | 1.7 |
+| IDLE | 207.0 | 48.7 | — |
+
+Spiral 3.6 min; top: Audio gate / ear checks / live audio 3.3 min, Unit PDFs (Unit 6/7 panels, arrows) 1.4 min, Noema channel (Drive/git/email/approval cards) 1.2 min.
+Biggest sinks: CATALOG · delivery: sz-tldr-5min 71.0 min; REPORTING · delivery: sz-noema-liaison 22.1 min; FILM · Audio gate / ear checks / live audio 19.9 min.
+Worker minutes (parallel, not main time): none.
