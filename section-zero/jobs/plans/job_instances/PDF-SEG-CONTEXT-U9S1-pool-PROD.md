@@ -74,8 +74,8 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S1-pool-PROD
 type_version: 12
-lifecycle: HELD
-held_on: PDF-SEGMENT-U9-pool-PROD
+lifecycle: CLAIMED
+held_on: ''
 objective: 'PDF-SEG-CONTEXT v12 production reservoir unit-09 S1: only CONF context packs; production context pack missing. Depends on PDF-SEGMENT-U9-pool-PROD DONE; segments source is that instance segments.json
   (sha pinned only if already in tree, never faked). Not C173-held.'
 source:
@@ -101,8 +101,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-1520
+claimed_at: '2026-12-17T20:21:10+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -130,6 +130,11 @@ history:
 - 2026-12-17T18:03:47+00:00 PLANNED->HELD minted
 - '2026-12-17T19:53:08+00:00 HELD->PENDING released: PDF-SEG-CONTEXT graduated (MAIN-1945p)'
 - 2026-12-17T19:53:08+00:00 PENDING->HELD waiting PDF-SEGMENT-U9-pool-PROD
+- 2026-12-17T20:15:08+00:00 HELD->CLAIMABLE inputs ready
+- 2026-12-17T20:21:10+00:00 CLAIMABLE->CLAIMED by Production-1520
+kill_at: '2026-12-17T20:41:10+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
+skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

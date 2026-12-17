@@ -1,0 +1,50 @@
+[
+ {
+  "job_id": "LIAISON-1443",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 1443 n-2600 brief, r-1941-51 unlanded audit",
+  "enqueued_at": 1797537105.945853
+ },
+ {
+  "job_id": "CLAIM-Production-1520",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U9S1-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U9S1-pool-PROD by Production-1520 before work",
+  "enqueued_at": 1797538871.039861
+ },
+ {
+  "job_id": "SWEEP-1523",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1505-resp.md",
+   "hq/team_ravi/production-20261217-1519__production__1519.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
