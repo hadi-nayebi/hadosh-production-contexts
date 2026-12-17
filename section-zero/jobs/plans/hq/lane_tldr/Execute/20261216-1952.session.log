@@ -1,0 +1,12 @@
+session_id: exec1952-192448388abf
+RUN sync.py (copy lane-execute-1858 base, changed-files-only fetch) exit 0 head 0e01349d60007ed76a4dce4682519666fd0d85fa fetch 114 sync-set five present
+RUN ls lane_tldr/Execute + grep type versions exit 0 OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes Execute=builder
+RUN ls resp files exit 0 last resp 20261216-1924-resp; TLDRs 1928/1934/1937/1940/1943/1946/1949 landed, no resp
+DECIDE resp missing more than one wake (seven) -> MINIMAL, claim nothing, lane_wake not run
+RUN cat 20261216-1949.md + 1946 head exit 0
+RUN grep do_not_pick_when in OPS-LANE-TLDR v11 exit 0 rule confirmed verbatim
+RUN grep ASSET-ADOPT-U7T-noema-R6 front matter exit 0 lifecycle BLOCKED claimed_by Execute-1917
+RUN count side:noema instances by lifecycle exit 0 CLAIMABLE 2 (u5p6-P3-R2, u5p7-P4-R2) BLOCKED 1 SUBMITTED 8
+RUN grep team_post PLANS exit 0 relative to file, no polish hardcode
+SKIP lane_wake --claim: resp debt rule binds, claiming would breach do_not_pick_when
+DECIDE write MINIMAL TLDR 1952 + session log, run v11 deliverable checks, one commit, read back at remote head
