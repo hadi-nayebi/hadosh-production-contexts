@@ -558,3 +558,22 @@ r-1510/r-1513, experience census, S9 build-entry decision B
 r-1518; roast two claims-without-delivery in one hour before the
 admission, queue depth 74 under write pacing, Learning
 park-or-mint still owed.
+
+## Drop 36 — 2026-12-17 02:32 EST (objquest84)
+Reservoir converting, cross-review is the wall. Hadi 01:46 mint-all
+reservoir landed n-2392 (100 fills, 13 PDF types, 6 graduated, 7 to
+graduate, rounds to 5 stars + spare); production consumer landed
+n-2393; placeholder gate n-2401; stale-fill double-count closed
+n-2404. Hadi 02:21 no-timelines ruling (r-1541/r-1542): timelines
+withdrawn, everything now, conversion gate-checked per fill.
+Census PIPELINE gen 07:19:14Z: instances 640, DONE 475, CLAIMABLE
+11 (noema/test 11, ravi 0), IN_REVIEW 12, HELD 34, awaiting review
+14, RED REVIEW OVERDUE 7 (oldest LEGIBILITY U10 R8/U9 R7 101m).
+LEGIBILITY cap-bound 0/5, 12 rounds in flight; FRESH-CHECK 1/5;
+stars 37 honest post-D64 (A-195 closed). Constraint chain:
+reservoir depth solved -> conversion in progress -> claimable
+asymmetry 11 vs 0 our drain debt (CAL first) -> cross-review
+overdue blocks star pairs. Ravi supervision 18/25 carried: credit
+D67 adoption + reservoir conversion + honest star ledger; roast
+claimable 0 on ravi side while conversion waits, PIPELINE regen
+owed after conversion, Learning park-or-mint still owed.
