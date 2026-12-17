@@ -1,15 +1,14 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-17T09:11:00Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-17T09:31:13Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 715: BLOCKED 5, CANCELLED 11, CLAIMABLE 8, CLAIMED 3, DONE 499, ESCALATED 9, HELD 43, INVALIDATED 80, IN_REVIEW 2, KILLED 6, PENDING 30, REJECTED 13, SUBMITTED 6. Claimable now 8 (noema/test 8, ravi/test 0); awaiting review 8 (side-chat reviewed, cross-review only: 2).
+Instances 720: BLOCKED 5, CANCELLED 11, CLAIMABLE 5, DONE 505, ESCALATED 9, HELD 42, INVALIDATED 86, IN_REVIEW 4, KILLED 6, PENDING 30, REJECTED 13, SUBMITTED 4. Claimable now 5 (noema/test 5, ravi/test 0); awaiting review 8 (side-chat reviewed, cross-review only: 4).
 Catalog: 101 counted + 2 unlisted drafts (OPS-LANE-TLDR, TLDR-NOEMA); star denominator 505.
 
-PICKUP FUNNEL: queued 69 (test 30 + production 39) -> pending 30 -> claimable 8 -> picked 3 -> awaiting-review 8 -> done 499 | held 43 | blocked 14 | stars 37/505
+PICKUP FUNNEL: queued 69 (test 30 + production 39) -> pending 30 -> claimable 5 -> picked 0 -> awaiting-review 8 -> done 505 | held 42 | blocked 14 | stars 37/505
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 8/3: ASSET-ADOPT, OPS-LANE, PDF-APPLY, PDF-FINAL100, PDF-FRESH-CHECK, PDF-LEGIBILITY, PDF-RAISE10, PDF-STAMP80, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
 MINT-AHEAD THIN (<2 open+queued test depth): ASSET-ADOPT 1 open + 0 queued, OPS-LANE 0 open + 0 queued, PDF-APPLY 0 open + 0 queued, per-lane owed: ravi-builder ASSET-ADOPT 0/2 (open 0 + queued 0), ravi-builder PDF-APPLY 0/2 (open 0 + queued 0), ravi-reviewer ASSET-ADOPT 0/2 (open 0 + queued 0), ravi-reviewer PDF-APPLY 0/2 (open 0 + queued 0), ravi-reviewer PDF-FRESH-CHECK 1/2 (open 0 + queued 1), noema-builder ASSET-ADOPT 1/2 (open 1 + queued 0), noema-builder PDF-APPLY 0/2 (open 0 + queued 0), noema-reviewer ASSET-ADOPT 1/2 (open 1 + queued 0), noema-reviewer PDF-APPLY 0/2 (open 0 + queued 0) — mint-on-claim consumes queue fills at claim and queued fills count toward depth; still thin = lead/sprint enqueues fills for the owed side
-CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 7, noema-reviewer 8 (role x side, picker classification: test rounds side-bound, production pool both sides)
-CAP-BOUND PDF-LEGIBILITY: stars 0/5, 8 round(s) in flight, room -3 — graduation cap forbids new rounds; waiting on pair completion, mint-ahead yields
-CAP-BOUND PDF-RAISE10: stars 0/5, 5 round(s) in flight, room 0 — graduation cap forbids new rounds; waiting on pair completion, mint-ahead yields
+CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 4, noema-reviewer 5 (role x side, picker classification: test rounds side-bound, production pool both sides)
+CAP-BOUND PDF-LEGIBILITY: stars 0/5, 5 round(s) in flight, room 0 — graduation cap forbids new rounds; waiting on pair completion, mint-ahead yields
 RED LANE EMPTY ravi-builder: 0 claimable while rounds owed: ASSET-ADOPT (stars 1/5, ravi open+queued test depth 0/2 = open 0 + queued 0), PDF-APPLY (stars 0/5, ravi open+queued test depth 0/2 = open 0 + queued 0) — mint for ravi-builder this run; another lane's claimable does not feed it
 RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: ASSET-ADOPT (stars 1/5, ravi open+queued test depth 0/2 = open 0 + queued 0), PDF-APPLY (stars 0/5, ravi open+queued test depth 0/2 = open 0 + queued 0), PDF-FRESH-CHECK (stars 1/5, ravi open+queued test depth 1/2 = open 0 + queued 1) — mint for ravi-reviewer this run; another lane's claimable does not feed it
 
@@ -41,11 +40,10 @@ RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: ASSET-ADOPT (stars 
   - PDF-APPLY-U6-ravi-R1 CANCELLED since 2026-12-17T07:01:39+00:00 held_on waits PDF-STAMP80-U6-ravi-R1 DONE carrying the Hadi U6 feedback item this round applies, on the rebuilt U6 PDF (itself waiting on chain (A-138 fixed 00:40): PDF-ASSEMBLE-U6-ravi-REG3 (FONT-0110:
   - PDF-APPLY-U6-ravi-R2 CANCELLED since 2026-12-17T07:01:44+00:00 held_on waits PDF-STAMP80-U6-ravi-R1 DONE carrying the Hadi U6 feedback item this round applies, on the rebuilt U6 PDF (itself waiting on chain (A-138 fixed 00:40): PDF-ASSEMBLE-U6-ravi-REG3 (FONT-0110:
   - PDF-APPLY-U6-ravi-R6 ESCALATED since 2026-12-17T07:56:34+00:00 held_on reservoir round R6 (spare beyond 5 stars) waits PDF-STAMP80-U6-ravi-R1 DONE carrying the Hadi U6 feedback item this round applies and PDF-APPLY-U6-ravi-R5 DONE (previous apply round, same side),
-- PDF-FINAL100 v11 stars 0/5 post-star versions [11] | CANCELLED 2, DONE 5, ESCALATED 2, HELD 2, INVALIDATED 2
+- PDF-FINAL100 v11 stars 0/5 post-star versions [11] | CANCELLED 2, DONE 5, ESCALATED 2, HELD 1, INVALIDATED 4
   - PDF-FINAL100-U6-noema-R1 CANCELLED since 2026-12-17T07:01:54+00:00 held_on waits PDF-STAMP80-U6-noema-R1 DONE >=80 (itself waiting on chain (A-138 fixed 00:40): PDF-ASSEMBLE-U6-ravi-REG3 (FONT-0110: caption_font V44 PatrickHand-Regular, sealed 430976d4) DONE -> PDF-FRESH-CHECK-U6-ravi-R8
-  - PDF-FINAL100-U6-noema-R3 HELD since 2026-12-17T08:29:10+00:00 held_on PDF-STAMP80-U6-noema-R3
   - PDF-FINAL100-U6-ravi-R1 CANCELLED since 2026-12-17T07:01:33+00:00 held_on waits PDF-STAMP80-U6-ravi-R1 DONE >=80 (itself waiting on chain (A-138 fixed 00:40): PDF-ASSEMBLE-U6-ravi-REG3 (FONT-0110: caption_font V44 PatrickHand-Regular, sealed 430976d4) DONE -> PDF-FRESH-CHECK-U6-ravi-R8
-  - PDF-FINAL100-U6-ravi-R3 HELD since 2026-12-17T08:27:46+00:00 held_on PDF-STAMP80-U6-ravi-R3
+  - PDF-FINAL100-U6-ravi-R4 HELD since 2026-12-17T09:30:31+00:00 held_on PDF-STAMP80-U6-ravi-R4 DONE same side, then re-pin/remint to the Hadi-stamped PDF sha (R4 pins REG3 sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2, fresh 0.679 <80 and
   - PDF-FINAL100-U7-noema-R2 ESCALATED since 2026-12-17T05:22:48+00:00 held_on no STAMP80 DONE >=80 for unit-07; BLOCKER default_lane lead = main only (lanes.ravi.yaml lead:[main]) so no lane can pick; needs a real Hadi final stamp event
   - PDF-FINAL100-U7-ravi-R2 ESCALATED since 2026-12-17T05:22:48+00:00 held_on no STAMP80 DONE >=80 for unit-07; BLOCKER default_lane lead = main only (lanes.ravi.yaml lead:[main]) so no lane can pick; needs a real Hadi final stamp event
 - PDF-FRESH-CHECK v12 stars 1/5 post-star versions [12] | BLOCKED 2, CLAIMABLE 1, DONE 12, HELD 2, INVALIDATED 10, PENDING 3, REJECTED 1
@@ -57,10 +55,7 @@ RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: ASSET-ADOPT (stars 
   - PDF-FRESH-CHECK-U6-ravi-R10 PENDING since 2026-12-17T07:32:43+00:00
   - PDF-FRESH-CHECK-U8-noema-R9 CLAIMABLE since 2026-12-17T07:45:39+00:00
   - PDF-FRESH-CHECK-U8-ravi-R9 BLOCKED since 2026-12-17T09:05:12+00:00 held_on blind check exit 1: chain_makers omits Production-0332 and registry producer PDF-ASSEMBLE-U8-noema-REG5 empty maker_run+claimed_by; lead must fix mint/registry, never hand-edit
-- PDF-LEGIBILITY v16 stars 0/5 post-star versions [11, 12, 13, 14, 15, 16] | CANCELLED 3, CLAIMABLE 3, DONE 25, INVALIDATED 18, KILLED 2, PENDING 2, REJECTED 2, SUBMITTED 4
-  - PDF-LEGIBILITY-U11-noema-R9 SUBMITTED since 2026-12-17T08:55:17+00:00
-  - PDF-LEGIBILITY-U12-noema-R11 SUBMITTED since 2026-12-17T08:54:54+00:00
-  - PDF-LEGIBILITY-U13-noema-R12 SUBMITTED since 2026-12-17T09:00:06+00:00
+- PDF-LEGIBILITY v16 stars 0/5 post-star versions [11, 12, 13, 14, 15, 16] | CANCELLED 3, CLAIMABLE 3, DONE 29, INVALIDATED 18, KILLED 2, PENDING 2, REJECTED 2
   - PDF-LEGIBILITY-U2-noema-CAL3 CANCELLED since 2026-12-17T06:59:00+00:00 held_on V22 sourced-range research running (Hadi 17:59); release when range binds
   - PDF-LEGIBILITY-U2-noema-CAL7-R CLAIMABLE since 2026-12-17T08:44:20+00:00
   - PDF-LEGIBILITY-U2-ravi-CAL7 PENDING since 2026-12-17T07:50:56+00:00
@@ -69,8 +64,7 @@ RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: ASSET-ADOPT (stars 
   - PDF-LEGIBILITY-U3-ravi-CAL7 PENDING since 2026-12-17T07:55:11+00:00
   - PDF-LEGIBILITY-U4-noema-CAL2 CANCELLED since 2026-12-17T07:03:53+00:00 held_on V22 sourced-range research running (Hadi 17:59); release when range binds
   - PDF-LEGIBILITY-U6-noema-R10 CLAIMABLE since 2026-12-17T06:41:22+00:00
-  - PDF-LEGIBILITY-U8-noema-R10 SUBMITTED since 2026-12-17T09:02:18+00:00
-- PDF-RAISE10 v9 stars 0/5 | HELD 10, INVALIDATED 4
+- PDF-RAISE10 v9 stars 0/5 | HELD 8, INVALIDATED 6, PENDING 2
   - PDF-RAISE10-U2-noema-R7 HELD since 2026-12-17T07:55:51+00:00 held_on reservoir round R7 (spare beyond 5 stars) held until ready_when met on one sha: PDF-LEGIBILITY DONE pass (fail_count 0) for the source sha (pinned legibility PDF-LEGIBILITY-U2-noema-CAL3; replace
   - PDF-RAISE10-U2-ravi-R7 HELD since 2026-12-17T07:56:42+00:00 held_on reservoir round R7 (spare beyond 5 stars) held until ready_when met on one sha: PDF-LEGIBILITY DONE pass (fail_count 0) for the source sha (pinned legibility PDF-LEGIBILITY-U2-ravi-CAL3; replace
   - PDF-RAISE10-U3-noema-R6 HELD since 2026-12-17T07:56:06+00:00 held_on reservoir round R6 held until ready_when met on one sha: PDF-LEGIBILITY DONE pass (fail_count 0) for the source sha (pinned legibility PDF-LEGIBILITY-U3-noema-CAL4; replace MISSING/stale pins
@@ -79,13 +73,13 @@ RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: ASSET-ADOPT (stars 
   - PDF-RAISE10-U4-ravi-R5 HELD since 2026-12-17T08:00:27+00:00 held_on reservoir round R5 held until ready_when met on one sha: PDF-LEGIBILITY DONE pass (fail_count 0) for the source sha (pinned legibility PDF-LEGIBILITY-U4-ravi-CAL2; replace MISSING/stale pins at
   - PDF-RAISE10-U5-noema-R4 HELD since 2026-12-17T07:58:55+00:00 held_on reservoir round R4 held until ready_when met on one sha: PDF-LEGIBILITY DONE pass (fail_count 0) for the source sha (pinned legibility MISSING-no-DONE-PDF-LEGIBILITY-for-unit-05-sha; replace MISSING/stale
   - PDF-RAISE10-U5-ravi-R4 HELD since 2026-12-17T08:00:34+00:00 held_on reservoir round R4 held until ready_when met on one sha: PDF-LEGIBILITY DONE pass (fail_count 0) for the source sha (pinned legibility MISSING-no-DONE-PDF-LEGIBILITY-for-unit-05-sha; replace MISSING/stale
-  - PDF-RAISE10-U6-noema-R3 HELD since 2026-12-17T08:02:08+00:00 held_on reservoir round R3 held until ready_when met on one sha: PDF-LEGIBILITY DONE pass (fail_count 0) for the source sha (pinned legibility PDF-LEGIBILITY-U6-noema-R10; replace MISSING/stale pins at
-  - PDF-RAISE10-U6-ravi-R3 HELD since 2026-12-17T08:02:57+00:00 held_on reservoir round R3 held until ready_when met on one sha: PDF-LEGIBILITY DONE pass (fail_count 0) for the source sha (pinned legibility PDF-LEGIBILITY-U6-ravi-R10; replace MISSING/stale pins at
-- PDF-STAMP80 v11 stars 0/5 | CANCELLED 2, HELD 2, INVALIDATED 2, PENDING 2
+  - PDF-RAISE10-U6-noema-R4 PENDING since 2026-12-17T09:11:15+00:00
+  - PDF-RAISE10-U6-ravi-R4 PENDING since 2026-12-17T09:10:50+00:00
+- PDF-STAMP80 v11 stars 0/5 | CANCELLED 2, HELD 4, INVALIDATED 4
   - PDF-STAMP80-U6-noema-R1 CANCELLED since 2026-12-17T07:01:48+00:00 held_on ESCALATED/HELD on stamp packet: chain (A-138 fixed 00:40): PDF-ASSEMBLE-U6-ravi-REG3 (FONT-0110: caption_font V44 PatrickHand-Regular, sealed 430976d4) DONE -> PDF-FRESH-CHECK-U6-ravi-R8 + PDF-FRESH-CHECK-U6-noema-R8
-  - PDF-STAMP80-U6-noema-R3 PENDING since 2026-12-17T08:23:45+00:00
+  - PDF-STAMP80-U6-noema-R4 HELD since 2026-12-17T09:11:59+00:00 held_on PDF-RAISE10-U6-noema-R4 DONE same side, then re-pin/remint to the raised PDF sha with FRESH-CHECK pass >=80 and LEGIBILITY pass on that sha (R4 pins REG3 sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2
   - PDF-STAMP80-U6-ravi-R1 CANCELLED since 2026-12-17T07:01:29+00:00 held_on ESCALATED/HELD on stamp packet: chain (A-138 fixed 00:40): PDF-ASSEMBLE-U6-ravi-REG3 (FONT-0110: caption_font V44 PatrickHand-Regular, sealed 430976d4) DONE -> PDF-FRESH-CHECK-U6-ravi-R8 + PDF-FRESH-CHECK-U6-noema-R8
-  - PDF-STAMP80-U6-ravi-R3 PENDING since 2026-12-17T08:23:01+00:00
+  - PDF-STAMP80-U6-ravi-R4 HELD since 2026-12-17T09:11:38+00:00 held_on PDF-RAISE10-U6-ravi-R4 DONE same side, then re-pin/remint to the raised PDF sha with FRESH-CHECK pass >=80 and LEGIBILITY pass on that sha (R4 pins REG3 sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2
   - PDF-STAMP80-U7-noema-R2 HELD since 2026-12-17T05:20:19+00:00 held_on no stamp packet (raw score >=80 + fresh pass + legibility pass on one sha) for unit-07; previous unit unit-06 not stamped; next after U6 in story order; BLOCKER default_lane lead = main only (lanes.ravi.yaml
   - PDF-STAMP80-U7-ravi-R2 HELD since 2026-12-17T05:20:00+00:00 held_on no stamp packet (raw score >=80 + fresh pass + legibility pass on one sha) for unit-07; previous unit unit-06 not stamped; next after U6 in story order; BLOCKER default_lane lead = main only (lanes.ravi.yaml
 
@@ -100,19 +94,17 @@ RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: ASSET-ADOPT (stars 
   - ASSET-PLAN-U4-noema-R14 HELD held_on ASSET-PLAN graduated 5/5 (star ledger 17:24 EST, stars 35); further test rounds earn nothing and starve PDF-LEGIBILITY/PDF-FRESH-CHECK pairs. Release only if both leads re-open ASSET-PLAN testing at a new version (Ravi main 17:25, Hadi 17:20 no-star blocker)
   - ASSET-PLAN-U4-noema-R5 HELD held_on ASSET-PLAN graduated 5/5 (star ledger 17:24 EST, stars 35); further test rounds earn nothing and starve PDF-LEGIBILITY/PDF-FRESH-CHECK pairs. Release only if both leads re-open ASSET-PLAN testing at a new version (Ravi main 17:25, Hadi 17:20 no-star blocker)
 - PDF-ASSEMBLE v14 stars 5/5 post-star versions [13, 14] | HELD 2
-  - PDF-ASSEMBLE-U10-noema-REG5 CLAIMABLE since 2026-12-17T08:24:29+00:00
+  - PDF-ASSEMBLE-U10-noema-REG5 SUBMITTED since 2026-12-17T09:16:59+00:00
   - PDF-ASSEMBLE-U10-ravi-REG5 PENDING since 2026-12-17T07:34:48+00:00
-  - PDF-ASSEMBLE-U11-noema-REG4 SUBMITTED since 2026-12-17T08:49:52+00:00
+  - PDF-ASSEMBLE-U11-noema-REG4 SUBMITTED since 2026-12-17T09:20:11+00:00
   - PDF-ASSEMBLE-U11-ravi-PROD HELD since 2026-12-17T05:25:15+00:00 held_on C173 calibration hold (production_holds.json, re-held 00:07 r-1447) + pinned type_version 13 vs graduated_version 12: remint at graduated version or prove v13 first
-  - PDF-ASSEMBLE-U12-noema-REG5 SUBMITTED since 2026-12-17T09:05:04+00:00
   - PDF-ASSEMBLE-U12-ravi-REG5 PENDING since 2026-12-17T07:40:02+00:00
   - PDF-ASSEMBLE-U13-noema-REG5 CLAIMABLE since 2026-12-17T08:27:46+00:00
   - PDF-ASSEMBLE-U13-ravi-REG5 PENDING since 2026-12-17T07:43:09+00:00
-  - PDF-ASSEMBLE-U14-noema-REG5 CLAIMABLE since 2026-12-17T08:10:24+00:00
+  - PDF-ASSEMBLE-U14-noema-REG5 SUBMITTED since 2026-12-17T09:24:32+00:00
   - PDF-ASSEMBLE-U14-ravi-REG5 PENDING since 2026-12-17T07:45:53+00:00
   - PDF-ASSEMBLE-U6-ravi-PROD HELD since 2026-12-17T05:25:13+00:00 held_on C173 calibration hold (production_holds.json, re-held 00:07 r-1447) + pinned type_version 13 vs graduated_version 12: remint at graduated version or prove v13 first
-  - PDF-ASSEMBLE-U8-noema-REG5 CLAIMED since 2026-12-17T09:06:49+00:00
-  - PDF-ASSEMBLE-U9-noema-REG5 CLAIMABLE since 2026-12-17T08:10:25+00:00
+  - PDF-ASSEMBLE-U9-noema-REG5 SUBMITTED since 2026-12-17T09:10:06+00:00
   - PDF-ASSEMBLE-U9-ravi-REG5 IN_REVIEW since 2026-12-17T09:07:26+00:00
 - PDF-PANEL-IMAGE v10 stars 5/5 post-star versions [10] | DONE 112, INVALIDATED 1, REJECTED 2
   - PDF-PANEL-IMAGE-U4S1P1-noema-CAL ESCALATED since 2026-12-17T04:54:36+00:00 held_on PDF-SEG-DRAFT-U4S1-noema-CAL,plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/draft.json,plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/briefs/P1.txt,plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/briefs/P1.prompt.txt
@@ -133,7 +125,7 @@ RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: ASSET-ADOPT (stars 
   - PDF-PANEL-IMAGE-u5p7-P4-noema-R2 BLOCKED since 2026-12-17T01:02:53+00:00 held_on worker stopped before generation: picker output failed a safety check in the worker runtime; no instance steps executed, no partial output; responding agent to reactivate with change or rerun
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 48, INVALIDATED 2
   - PDF-SEG-CONTEXT-U12S2-noema-REG6 PENDING since 2026-12-17T08:07:47+00:00
-  - PDF-SEG-CONTEXT-U12S2-ravi-REG6 CLAIMED since 2026-12-17T09:09:04+00:00
+  - PDF-SEG-CONTEXT-U12S2-ravi-REG6 IN_REVIEW since 2026-12-17T09:13:57+00:00
   - PDF-SEG-CONTEXT-U6S1-noema-R4 HELD since 2026-12-16T04:30:47+00:00 held_on vary-input ruling Hadi 23:28: round 4 takes new real input unit-07, never same unit twice; U6 R4 superseded, re-mint on unit-07
 - PDF-SEG-DRAFT v18 stars 5/5 post-star versions [16, 17, 18] | DONE 48, INVALIDATED 1
   - PDF-SEG-DRAFT-U4S1-noema-CAL HELD since 2026-12-17T04:28:20+00:00 held_on PDF-SEG-CONTEXT-U4S1-noema-CAL,plans/job_instances/PDF-SEG-CONTEXT-U4S1-noema-CAL/context_pack.md
@@ -150,7 +142,7 @@ RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: ASSET-ADOPT (stars 
   - PDF-SEGMENT-U12-noema-REG7 PENDING since 2026-12-17T08:04:49+00:00
   - PDF-SEGMENT-U12-ravi-REG7 IN_REVIEW since 2026-12-17T09:09:08+00:00
   - PDF-SEGMENT-U14-noema-REG8 PENDING since 2026-12-17T08:06:33+00:00
-  - PDF-SEGMENT-U14-ravi-REG8 CLAIMED since 2026-12-17T09:08:58+00:00
+  - PDF-SEGMENT-U14-ravi-REG8 IN_REVIEW since 2026-12-17T09:12:59+00:00
   - PDF-SEGMENT-U6-noema-R4 HELD since 2026-12-16T04:30:47+00:00 held_on vary-input ruling Hadi 23:28: round 4 takes new real input unit-07, never same unit twice; U6 R4 superseded, re-mint on unit-07
 
 ## NEXT-TO-TEST (85 catalog types, no instance yet; upstream group first, rank inside a group by unlocks = catalog types whose ready_when names it)

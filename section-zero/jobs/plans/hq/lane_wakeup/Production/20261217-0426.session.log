@@ -1,0 +1,14 @@
+session_id: prod-worker-20261217-0426-a7f3
+04:26:42 step 1 RUN git fetch repo muse/sz-jobs; asks seen/open/lens; lane_wake claim Production-0426
+04:26:56 step 1 EXIT 0 fetch FETCH_HEAD 8c1e42a42 gc/shallow fatal repeat; asks seen/open 38 open; lens communication
+04:26:56 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0426 --side ravi --run-kind production --claim
+04:27:53 step 2 EXIT 5 nothing production-pickable; critique pass1 ASSET-PLAN-U1-noema-R11 offered, 15 owe critique
+04:27:53 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids ASSET-PLAN-U1-noema-R11
+04:28:13 step 3 EXIT 0 audit HELD p0 C9 pinned v20<current v21
+04:28:13 step 4 RUN read ASSET-PLAN-U1 pair front matter/objective, type version, PIPELINE stars, pin checks
+04:28:25 step 4 EXIT 0 pair same pins/objective; ravi DONE, noema HELD graduated exact held_on; type v21 stars5/5
+04:28:39 step 5 RUN jobs.py critique ASSET-PLAN-U1-noema-R11 pass1 flagged
+04:28:52 step 5 EXIT 0 critique flagged ENG-critique-04283923 queued
+04:28:52 DECIDE no new ask: same HELD-graduated critique-queue fault as A-278, second consecutive wake; cite A-278 not duplicate
+04:29:59 step 6 RUN write TLDR 20261217-0426.md + jobcommit TLDR-P0426
+04:30:56 step 6 EXIT 0 TLDR written 57 lines; jobcommit TLDR-P0426 queued/landed per output

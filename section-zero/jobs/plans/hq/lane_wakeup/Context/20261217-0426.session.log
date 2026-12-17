@@ -1,0 +1,25 @@
+session_id: ctx-worker-20261217-0426-6762a5fc
+04:26:25 step 1 RUN date + stamp check; ls OPS-LANE-WAKEUP.md lane_wake.py; mkdir lane dir
+04:26:25 step 1 EXIT 0 stamp 20261217-0426, type v15 present
+04:27:00 step 2 RUN read OPS-LANE-WAKEUP.md v15 + bounded_agent_jobs skill + plans AGENTS.md files
+04:27:00 step 2 EXIT 0 worker layer only: pick, execute, seal, commit, report; no review/voice/team post
+04:27:30 step 3 RUN ls -t plans/hq/lane_wakeup/Context/ | head -20
+04:27:30 step 3 EXIT 0 previous 0423 has paired -resp.md; no 0426 files yet
+04:26:56 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --format="%h %ci %s" FETCH_HEAD
+04:27:10 step 4 EXIT 0 fresh head fa985b735 batch 04:26:44 (gc shallow.lock warning only)
+04:27:10 step 5 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open --job sz-ctx-lane-tldr; lens --job sz-ctx-lane-tldr --next
+04:27:31 step 5 EXIT 0 seen ok, 36 open REPEATED asks A-47..A-275, lens growth
+04:27:31 step 6 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > scratch capture; cat previous 0423 TLDR for shape
+04:27:41 step 6 EXIT 0 asks captured 36 lines; 0423 shape read
+04:27:41 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0426 --side ravi --claim
+04:28:36 step 7 EXIT 0 REVIEW PDF-ASSEMBLE-U9-noema-REG5 maker Execute-0404, resp-debt debt=6 oldest 20261216-0944, blocked own PDF-PANEL-IMAGE-U7S2P4-ravi-REG1
+04:28:36 DECIDE review pick: worker evidence only, no claim/rebuild/stamp per lane_wake
+04:28:36 step 8 RUN ls instance dir local; head instance front matter; ls partner instance
+04:29:00 step 8 EXIT 0 SUBMITTED claimed Execute-0404 own 1.1, 8 deliverables, unit-09.pdf absent locally (record+panel_map present), partner ravi-REG5 IN_REVIEW claimed Production-0400
+04:29:00 step 9 RUN git ls-tree FETCH_HEAD for unit-09.pdf in repo mirror; extract to scratch; sha256
+04:30:19 step 9 EXIT 0 git pdf sha256 6c5ca92d7633 matches record pdf_sha; record/panel_map/submit git bytes match local (service restart mid-extract, pdf verified before retry)
+04:30:19 step 10 RUN rerun 8 deliverable checks verbatim local, then with git-bytes pdf path substituted
+04:30:40 step 10 EXIT 0 verbatim 3/8 (pdf absent local), git-bytes 8/8 exit 0
+04:30:40 step 11 RUN pdfinfo + pdftotext p1 + panel_map keys + font_pin_check --glyphs/--overlay-ok on git pdf; partner record compare
+04:31:54 step 11 EXIT 0 sampled claims agree: 4pp A4, score 79.0 raw 91.0 held<=79 v4, scene S1-S5 whole lines, panel_map P1-P12, PatrickHand only, glyphs strict REFUSE arrow but --overlay-ok exit 0 A-212; partner ravi-REG5 pdf byte-identical sha 6c5ca92d, panel_map identical, IN_REVIEW
+04:31:54 step 12 RUN write TLDR 20261217-0426.md; jobcommit TLDR-0426 --files TLDR session.log asks.jsonl --author ravi
