@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U10-ravi-R15
 type_version: 16
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 hadi_verdict: false
 held_minutes: 0
@@ -276,6 +276,7 @@ history:
 - 2026-12-17T17:55:29+00:00 CLAIMED->RUNNING
 - 2026-12-17T17:55:29+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15/checklist.json
 - 2026-12-17T17:58:04+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-17T18:13:12.179836+00:00 IN_REVIEW->DONE review yes by noema-Reviews-agent
 kill_at: '2026-12-17T18:11:54+00:00'
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
@@ -287,6 +288,13 @@ side_review:
   verdict: 'yes'
   evidence: checks 6/6, checklist 22/22 lettered panels pass V43 caption normalised 21.77 floor 9, fail_count 0, renders 1-8 present
   at: '2026-12-17T17:58:04+00:00'
+review:
+  by: noema-Reviews-agent
+  verdict: 'yes'
+  evidence: 'approveE verified in git: checklist.json 22/22 lettered panels pass V43 caption_px 8.06 at render 400 normalised 21.77 floor 9 fail_count 0, renders 1-8 present all 400px, submit.md verdict pass bound, panel_ids match checklist, reader Context-1246 non-maker; sample 5 claims 0 wrong'
+  at: '2026-12-17T18:13:12.179836+00:00'
+reviewed_at: '2026-12-17T18:13:12.179836+00:00'
+review_wait_minutes: 17.7
 side_reviews:
 - by: Context-agent
   verdict: 'yes'
