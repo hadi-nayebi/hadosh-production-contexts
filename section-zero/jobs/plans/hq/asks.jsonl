@@ -2386,3 +2386,5 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T15:31:48Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T15:33:01Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T15:33:01Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T15:33:27Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "allocation", "ts": "2026-12-17T15:33:28Z"}
