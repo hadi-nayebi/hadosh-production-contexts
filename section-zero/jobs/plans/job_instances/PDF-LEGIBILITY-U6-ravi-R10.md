@@ -235,6 +235,8 @@ history:
 - 2026-12-17T06:44:14+00:00 CLAIMED->RUNNING
 - 2026-12-17T06:44:14+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U6-ravi-R10/checklist.json
 - 2026-12-17T06:47:52+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- '2026-12-17T07:16:21+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T06:44:14+00:00, age 32m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 held_since: '2026-12-17T06:14:29+00:00'
 held_count: 1
 kill_at: '2026-12-17T07:01:26+00:00'
@@ -251,6 +253,10 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-17T06:47:52+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T06:44:14+00:00, age 32m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T07:16:21+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

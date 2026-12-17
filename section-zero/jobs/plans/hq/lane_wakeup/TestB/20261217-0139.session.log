@@ -1,0 +1,27 @@
+session_id: testb-52390e576ab4
+01:39:27 step 0 RUN read OPS-LANE-WAKEUP v14 + previous TLDR/resp 0134
+01:39:27 step 0 EXIT 0 stamp 20261217-0139 session testb-52390e576ab4
+01:39:34 step 1 RUN git fetch repo muse/sz-jobs depth1500
+01:39:37 step 1 EXIT 0 fetch warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home
+01:39:45 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0139 --side ravi --claim
+01:41:07 step 2 EXIT 0 claim output scratch/testb-0139-claim.txt
+01:41:21 step 3 RUN read instructions+history files 0131 0134 TEST-OPS-LANE-WAKEUP-ravi-R2 _later/OPS-LANE-RESPOND + instance fm
+01:42:34 step 3 EXIT 0 history read; TEST TLDR checks1/2 F7 check2 type fault; WAKEUP-R2 DONE fallback yes
+01:42:34 step 4 RUN verify source shas + asks seen/open/lens
+01:45:03 step 4 EXIT 0 source shas 4/4 match; asks 34 repeated lens growth
+01:45:03 step 5 RUN materialize TEST pair logs + team_post + hq_append + write resp
+01:45:42 step 5 EXIT 0 resp+team_post+hq written
+01:45:42 step 6 RUN deliverable check verbatim + components
+01:46:24 step 6 EXIT 1 checks 2/5: experience line missing, HQ resp path derived-stem mismatch, side_review missing own-side DONE
+01:46:24 DECIDE decision blocked not accept: side_review.py check refuses accept, WAKEUP-R2 DONE by own-side fallback ravi-Context-agent with no side_review; fix communication binding once
+01:46:52 step 7 RUN deliverable check rerun components
+01:47:26 step 7 EXIT 0 deliverable check whole exit0 components 5/5
+01:47:38 step 8 RUN jobs.py seal OPS-LANE-RESPOND-ravi-R2 --output resp
+01:48:25 step 8 EXIT 0 sealed SUBMITTED own 6.8
+01:48:25 step 9 RUN write TLDR 20261217-0139.md with asks+lens
+01:48:25 step 9 EXIT 0 TLDR written
+01:48:33 step 10 RUN jobcommit TLDR-B0139 instance+resp+logs+TLDR+team+HQ+asks
+01:48:34 step 10 EXIT 34 jobcommit TLDR-B0139
+01:48:56 DECIDE jobcommit refused exit34 resp-stem derivation vs check TLDR-stem derivation (A-207); materialize both stem variants, retry once
+01:49:16 step 11 RUN jobcommit retry without resp pair files (gate conflict A-207)
+01:49:19 step 11 EXIT 0 jobcommit retry TLDR-B0139

@@ -1236,3 +1236,7 @@
 {"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T07:16:00Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-17T07:16:01Z"}
 {"ev": "add", "id": "A-221", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "Hadi 02:12 message not shared to Noema (no HADI_SHARED ledger entry; last entry 01:37 r-1507)", "evidence": "main chat seq33666 02:12:54 user; HADI_SHARED.jsonl tail 01:37; checked 02:16", "concept": "C247", "ts": "2026-12-17T07:16:18Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T07:16:31Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T07:16:31Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T07:16:41Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T07:16:41Z"}
