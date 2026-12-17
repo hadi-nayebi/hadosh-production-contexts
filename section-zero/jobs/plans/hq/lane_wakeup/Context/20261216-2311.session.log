@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261216-2311-231127-135270
+23:11:27 step 1 RUN cat OPS-LANE-WAKEUP/RESPOND heads; cat prev 2308 pair
+23:11:27 step 1 EXIT 0 OPS-LANE-WAKEUP v14 and prev picked-none pair read
+23:11:27 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo); git rev-parse --short FETCH_HEAD
+23:11:29 step 2 EXIT 0 fresh git head e91161661
+23:11:33 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open --job sz-ctx-lane-tldr; lens --job sz-ctx-lane-tldr --next
+23:11:34 step 3 EXIT 0 asks seen/open/lens captured
+23:11:39 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2311 --side ravi --claim
+23:12:01 step 4 EXIT 4 lane_wake output captured
+23:12:18 DECIDE lane_wake_exit=4 picked none; repeat of A-47/A-89, resp-debt A-99, lens allocation
+23:12:18 step 5 RUN write plans/hq/lane_wakeup/Context/20261216-2311.md
+23:12:18 step 5 EXIT 0 TLDR written
+23:12:18 step 6 RUN python3 inline picked-none coherence check on 20261216-2311.md
+23:12:18 step 6 EXIT 0 coherence check
+23:12:18 step 7 RUN python3 plans/context/jobcommit.py TLDR-2311 "Context wakeup 2311 picked none exit 4" --files plans/hq/lane_wakeup/Context/20261216-2311.md plans/hq/lane_wakeup/Context/20261216-2311.session.log plans/hq/asks.jsonl --author ravi
+23:12:19 step 7 EXIT 0 jobcommit queued TLDR-2311

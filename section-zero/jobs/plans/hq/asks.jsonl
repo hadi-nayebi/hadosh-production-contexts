@@ -739,3 +739,4 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T04:11:34Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T04:11:34Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T04:12:05Z"}
+{"ev": "add", "id": "A-120", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "truth", "what": "side_review.py picked_ids parses skipped instance ids on a picked:none line, so picked-none resp gate falsely demands side stamps", "evidence": "Context 2311 and 2308 pairs: side_review.py check exit 1 SIDE-REVIEW MISSING for skipped ASSET-ADOPT-U9T/U13T noema+ravi ids named only as SKIPPED on picked:none line; lane_pair_check and lesson_exit_check pass", "concept": "C188", "ts": "2026-12-17T04:12:57Z"}
