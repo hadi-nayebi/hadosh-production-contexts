@@ -1,0 +1,12 @@
+session_id: fwd1030-3249588dc90343a3a877c36573ef89b9
+RUN sync.py diff-first head 574397e972168b81e9d16f909b95991e7ad6f264 fetch 46 exit 0
+RUN targeted fetch plans/core/jobs/jobs.py blob sha-ok exit 0 (47 under fetch_gate)
+RUN read OPS-LANE-WAKEUP v15 + OPS-LANE-RESPOND v15 + OPS-LANE-TLDR v12 + lanes.noema.yaml + 20261217-1015 wakeup exit 0
+DECIDE previous 1015 resp missing one wake old = resp-debt escalation-only v15, pick proceeds
+RUN SZ_HEAD_SHA=574397e972168b81e9d16f909b95991e7ad6f264 lane_wake.py --lane Forward --worker Forward-1030 --side noema --claim exit 5 (critique injection PDF-LEGIBILITY-U14-noema-R13 pass 2)
+RUN mint_critique.py audit --ids PDF-LEGIBILITY-U14-noema-R13 exit 0 p1 C32/C38/C43/C49
+RUN mint_critique.py audit --ids PDF-LEGIBILITY-U14-ravi-R13 exit 0 p1 C32/C38/C43
+DECIDE verdict flagged: C49 lead_inbox wrong side is real routing defect; C32/C38/C43 nulls both twins mint-template gap; no hand-edit
+RUN jobs.py critique PDF-LEGIBILITY-U14-noema-R13 --pass 2 --by Forward --side noema --verdict flagged --no-commit exit 0
+SKIP mint-on-empty reviewer/lead entries and production-hold types left by picker
+RUN OPS-LANE-WAKEUP v15 deliverable check 1 report shape (see commit step)
