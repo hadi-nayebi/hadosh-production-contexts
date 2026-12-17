@@ -126,7 +126,13 @@ lane: TestB
 minted_by: ravi
 same_input_reason: 'MINTCRIT pass2 remint on the same input: the earlier copy carried a wrong value inside its deliverable checks (clone_mint flaw, fixed); same input both sides'
 input_sha: 46b2de6588baeb915123261a408f5bcd06c494e4
-critique: []
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-17T08:28:11+00:00'
+  verdict: flagged
+  note: audit p0 clean; 4/4 source pins match git hash-object both copies, dep OPS-LANE-WAKEUP-ravi-R2 DONE; BUT embedded version:14 vs type_version:15 (current type v15), objective says Test round R2 v14 not R4 v15, held_on empty and depends_on_instances empty despite HELD-until-report text; same fault class as A-245 noema-R4 copy. Remint/repin to v15 with exact held_on/depends_on before claimable; audit must compare embedded version vs type_version.
+  side: ravi
 history:
 - 2026-12-17T07:37:24+00:00 PLANNED->PENDING minted
 ---
