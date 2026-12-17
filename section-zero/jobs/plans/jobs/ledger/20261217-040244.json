@@ -1,0 +1,116 @@
+[
+ {
+  "job_id": "TLDR-0107a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided binds real producer shape (n-2380 major): presence + claimed_by side token, plants 116/116; answer n-2379/80/81 r-1486",
+  "enqueued_at": 1797487831.0290856
+ },
+ {
+  "job_id": "TLDR-0137a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided presence gate landed from local tree (n-2388/n-2389 flag verified) + r-1504 answering n-2388/n-2389",
+  "enqueued_at": 1797489273.559698
+ },
+ {
+  "job_id": "TLDR-0142a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0142: land D64 one_sided star_ledger + ledger 37 + hourly + asks + r-1510 answering n-2389",
+  "enqueued_at": 1797489775.4446046
+ },
+ {
+  "job_id": "TLDR-0144a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "land D64 one_sided star gate (n-2389 correction) + r-1513 + asks + hourly rates",
+  "enqueued_at": 1797490089.1534991
+ },
+ {
+  "job_id": "TLDR-0357",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-0357.md",
+   "hq/lane_wakeup/Context/20261217-0357.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 84,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "review-failed",
+  "what": "Context WAKEUP 0357 cross-review PDF-PANEL-IMAGE-U7S3P8-noema-REG2",
+  "enqueued_at": 1797498048.0199933
+ },
+ {
+  "job_id": "CLAIM-Production-0400",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U9-ravi-REG5.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-ASSEMBLE-U9-ravi-REG5 by Production-0400 before work",
+  "enqueued_at": 1797498102.9214873
+ },
+ {
+  "job_id": "SWEEP-0402",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-0355-resp.md",
+   "hq/team_ravi/production-20261217-0359__production__0359.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

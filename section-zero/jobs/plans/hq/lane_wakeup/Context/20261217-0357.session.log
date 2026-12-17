@@ -1,0 +1,33 @@
+session_id: ctx-worker-20261217-035712-e5f5527f
+03:57:23 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:57:26 step 1 EXIT 0 fresh git fetch muse/sz-jobs
+03:57:33 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0357 --side ravi --claim
+03:57:56 step 2 EXIT 0 lane_wake claim Context exit 0
+03:58:08 step 3 RUN cat instance PDF-PANEL-IMAGE-U7S3P8-noema-REG2; ls -l instance dirs; cat provenance/submit; grep partner lifecycle
+03:58:08 step 3 EXIT 0 read instance/provenance/submit/partner
+03:58:21 step 4 RUN cat brief P8.txt and prompt; git ls-tree FETCH_HEAD instance paths
+03:58:22 step 4 EXIT 0 read brief/prompt and remote tree
+03:58:33 step 5 RUN extract instance PNGs/provenance/submit from FETCH_HEAD to scratch ctx0357 and sha256sum
+03:58:40 step 5 EXIT 0 extracted remote deliverables to scratch, hashed
+03:59:02 DECIDE PNGs absent in polish tree but present at FETCH_HEAD; rerun deliverable checks against scratch extract of remote bytes, paths substituted
+03:59:02 step 6 RUN deliverable check 1 on scratch extract
+03:59:04 step 6 EXIT 0 deliverable check 1
+03:59:04 step 7 RUN deliverable check 2 on scratch extract
+03:59:04 step 7 EXIT 0 deliverable check 2
+03:59:04 step 8 RUN deliverable check 3 on scratch extract
+03:59:05 step 8 EXIT 0 deliverable check 3
+03:59:05 step 9 RUN deliverable check 4 on scratch extract
+03:59:05 step 9 EXIT 0 deliverable check 4
+03:59:05 step 10 RUN deliverable check 5 on scratch extract
+03:59:05 step 10 EXIT 0 deliverable check 5
+03:59:43 DECIDE visual: noema boats left/homes right/blue+gold trails meet centre origin/no text/one scene matches brief composition; arrowheads at cluster ends point outward vs partner ravi heads point into origin, direction diverges same input repeats A-191/A-268
+03:59:43 step 11 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+03:59:43 step 11 EXIT 0 asks seen
+03:59:43 step 12 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+03:59:43 step 12 EXIT 0 asks open
+03:59:43 step 13 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+03:59:43 step 13 EXIT 0 asks lens
+04:00:26 step 14 RUN write plans/hq/lane_wakeup/Context/20261217-0357.md TLDR
+04:00:42 step 14 EXIT 0 TLDR written
+04:00:42 step 15 RUN python3 plans/context/jobcommit.py TLDR-0357 "Context WAKEUP 0357 cross-review PDF-PANEL-IMAGE-U7S3P8-noema-REG2" --files plans/hq/lane_wakeup/Context/20261217-0357.md plans/hq/lane_wakeup/Context/20261217-0357.session.log plans/hq/asks.jsonl --author ravi
+04:00:48 step 15 EXIT 0 jobcommit TLDR-0357 queued

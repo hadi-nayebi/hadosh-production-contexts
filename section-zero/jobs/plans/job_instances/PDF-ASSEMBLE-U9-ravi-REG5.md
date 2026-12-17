@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U9-ravi-REG5
 type_version: 14
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'V44 ASSEMBLE unit-09 (Hadi 2026-12-17 02:12-02:15 PDF push: every unit PDF within hours): assemble the whole unit from one consistent DONE ravi chain (segments_file PDF-SEGMENT-U9-ravi-R6, SEG-IMAGE
   PDF-SEG-IMAGE-U9S1-ravi-R3, PDF-SEG-IMAGE-U9S2-ravi-PROD, PDF-SEG-IMAGE-U9S3-ravi-PROD, PDF-SEG-IMAGE-U9S4-ravi-PROD, PDF-SEG-IMAGE-U9S5-ravi-PROD), caption_font PatrickHand-Regular per standard V44,
@@ -166,8 +166,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-0400
+claimed_at: '2026-12-17T09:01:42+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -212,17 +212,26 @@ critique:
   by: W2-ravi
   at: '2026-12-17T07:46:35+00:00'
   verdict: clean
-  note: 'pass1 mint critique: deps DONE, source blob shas match tree, segment_ids==segments_file in order, panel sum==target_paths, expected_pages=1+ceil(n/4), score pin sha+unit ok, caption_font PatrickHand-Regular (V44), held_on empty, sibling same-round copy identical on source/pages/segments/pin/font/ids; page-1 text needs A-212 U+2192 substitution (objective names font_pin_check.safe_text / overlay + --glyphs check)'
+  note: 'pass1 mint critique: deps DONE, source blob shas match tree, segment_ids==segments_file in order, panel sum==target_paths, expected_pages=1+ceil(n/4), score pin sha+unit ok, caption_font PatrickHand-Regular
+    (V44), held_on empty, sibling same-round copy identical on source/pages/segments/pin/font/ids; page-1 text needs A-212 U+2192 substitution (objective names font_pin_check.safe_text / overlay + --glyphs
+    check)'
   side: ravi
 - pass: 2
   by: noema-queueR385
   at: '2026-12-17T08:50:07+00:00'
   verdict: clean
-  note: 'pass2 noema queueR385: 9/9 source blob pins match fresh tree (segments+5 pages+standards+draft+font), pair noema REG5 exists, v14=type_version, caption_font PatrickHand-Regular V44 + A-212 glyph route in objective, held_on empty. Clean.'
+  note: 'pass2 noema queueR385: 9/9 source blob pins match fresh tree (segments+5 pages+standards+draft+font), pair noema REG5 exists, v14=type_version, caption_font PatrickHand-Regular V44 + A-212 glyph
+    route in objective, held_on empty. Clean.'
   side: noema
 minted_by: ravi
 history:
 - 2026-12-17T07:30:20+00:00 PLANNED->PENDING minted
+- 2026-12-17T08:58:42+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T09:01:42+00:00 CLAIMABLE->CLAIMED by Production-0400
+kill_at: '2026-12-17T09:21:42+00:00'
+skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
+skill_sha: 9cd0b787182ef8a1af8e82046ef35126b7daff933b03bf45d684bb256e474e30
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

@@ -1482,3 +1482,5 @@
 {"ev": "lens", "job": "sz-manifesto-hourly", "resp": "truth", "ts": "2026-12-17T08:59:17Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T08:59:43Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T08:59:43Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T09:00:58Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T09:00:59Z"}
