@@ -207,14 +207,20 @@ def _lc(text):
     m = re.search(r"(?m)^lifecycle: ([A-Z_]+)\s*$", fm)
     a = re.search(r"(?m)^attempts: (\d+)\s*$", fm)
     return (m.group(1) if m else None), (int(a.group(1)) if a else 0)
-def _restore_ok(old, new, nlc):
+def _restore_ok(old, new, nlc, existing=None, inst_path=None):
     """queueR267 clobber restore: stale-base batch overwrote a landed
     SUBMITTED/DONE instance with its CLAIMED copy and kill-scan killed it
     (ASSEMBLE U14 noema R3 DONE + PANEL U13S3P6 SUBMITTED -> KILLED in the
     Execute-1134 commit). KILLED->SUBMITTED/DONE is allowed only as a
     restore of that landed file: same claimed_by, every old history entry
     except the kill present in the new history, and the new history proves
-    the seal (and, for DONE, the stamp) before the kill timestamp."""
+    the seal (and, for DONE, the stamp) before the kill timestamp.
+    watchdog0343 answering r-1584: history alone is fabricable in the same
+    hand edit (planted fake seal/DONE passed), so restore also needs seal
+    evidence already in the tree bound to this instance id: the seal
+    history output path, or a seal_evidence field, naming a path under
+    plans/job_instances/<id>/ (or its submit note) present in existing.
+    No evidence in tree = use jobs.py unkill (seal_evidence + reason)."""
     def hist(text):
         if not text or not text.startswith("---"): return []
         fm = text.split("---", 2)[1] if text.count("---") >= 2 else ""
@@ -240,7 +246,21 @@ def _restore_ok(old, new, nlc):
         return any(needle in e and e.split()[0] < kill_at for e in nh)
     if not before("->SUBMITTED"): return False
     if nlc == "DONE" and not (before("->DONE") and field(new, "reviewed_at")): return False
-    return True
+    # evidence bound to this instance, already in tree (not just claimed)
+    inst_id = (inst_path or "").rsplit("/", 1)[-1].removesuffix(".md")
+    if not inst_id or not existing: return False
+    cands = []
+    ev = field(new, "seal_evidence")
+    if ev: cands.append(ev.strip("'\""))
+    for e in nh:
+        m = re.search(r"->SUBMITTED output (\S+)", e)
+        if m: cands.append(m.group(1))
+    for c in cands:
+        c = c.strip("'\"")
+        if inst_id not in c: continue
+        if c in existing or any(q.endswith("/" + c) or q == c for q in existing):
+            return True
+    return False
 
 def lifecycle_errs(paths, existing, contents, existing_contents=None):
     errs = []
@@ -257,8 +277,8 @@ def lifecycle_errs(paths, existing, contents, existing_contents=None):
             errs.append(f"instance attempts regress {oat}->{nat}: {p}")
         if olc == nlc: continue
         if olc == "KILLED" and nlc in ("SUBMITTED", "DONE"):
-            if _restore_ok(old, (contents or {}).get(p) or "", nlc): continue
-            errs.append(f"lifecycle KILLED->{nlc} not a proven clobber restore (history/claimed_by/seal-before-kill): {p}"); continue
+            if _restore_ok(old, (contents or {}).get(p) or "", nlc, existing, p): continue
+            errs.append(f"lifecycle KILLED->{nlc} not a proven clobber restore (history/claimed_by/seal-before-kill + seal evidence in tree bound to instance; else jobs.py unkill): {p}"); continue
         if olc in LC_REACTIVATE and nlc == "CLAIMABLE":
             if nat <= oat:
                 errs.append(f"reactivate {olc}->CLAIMABLE without attempts increment ({oat}->{nat}): {p}")
@@ -1076,9 +1096,16 @@ def selftest():
     def RHIST(lc, entries, extra=""): return "---\nlifecycle: " + lc + "\nattempts: 0\nclaimed_by: Forward-1112\n" + extra + "history:\n" + "".join("- " + e + "\n" for e in entries) + "---\n"
     base = [m1, ready, "2026-12-16T16:15:07+00:00 CLAIMABLE->CLAIMED by Forward-1112"]
     killed = RHIST("KILLED", base + ["2026-12-16T16:36:03+00:00 CLAIMED->KILLED passed kill_at"])
-    sealed = base + ["2026-12-16T16:16:38+00:00 RUNNING->SUBMITTED output x"]
-    assert validate([inst], {inst}, {inst: RHIST("SUBMITTED", sealed)}, {inst: killed}) == []; ok += 1  # restore SUBMITTED ok
-    assert validate([inst], {inst}, {inst: RHIST("DONE", sealed + ["2026-12-16T16:25:24+00:00 IN_REVIEW->DONE"], "reviewed_at: '2026-12-16T16:25:24+00:00'\n")}, {inst: killed}) == []; ok += 1  # restore DONE ok
+    _iid = inst.rsplit("/", 1)[-1][:-3]
+    _ev = f"plans/job_instances/{_iid}/out.json"
+    sealed = base + [f"2026-12-16T16:16:38+00:00 RUNNING->SUBMITTED output {_ev}"]
+    assert validate([inst], {inst, "section-zero/jobs/" + _ev}, {inst: RHIST("SUBMITTED", sealed)}, {inst: killed}) == []; ok += 1  # restore SUBMITTED with evidence in tree ok
+    assert validate([inst], {inst, "section-zero/jobs/" + _ev}, {inst: RHIST("DONE", sealed + ["2026-12-16T16:25:24+00:00 IN_REVIEW->DONE"], "reviewed_at: '2026-12-16T16:25:24+00:00'\n")}, {inst: killed}) == []; ok += 1  # restore DONE with evidence ok
+    # watchdog0343 r-1584: fabricated seal history, no evidence in tree -> refused (was [])
+    assert validate([inst], {inst}, {inst: RHIST("SUBMITTED", sealed)}, {inst: killed}); ok += 1  # fake seal no evidence refused
+    assert validate([inst], {inst}, {inst: RHIST("DONE", sealed + ["2026-12-16T16:25:24+00:00 IN_REVIEW->DONE"], "reviewed_at: '2026-12-16T16:25:24+00:00'\n")}, {inst: killed}); ok += 1  # fake DONE no evidence refused
+    _oth = "plans/job_instances/OTHER-noema-R1/out.json"
+    assert validate([inst], {inst, "section-zero/jobs/" + _oth}, {inst: RHIST("SUBMITTED", base + [f"2026-12-16T16:16:38+00:00 RUNNING->SUBMITTED output {_oth}"])}, {inst: killed}); ok += 1  # other instance evidence refused
     assert validate([inst], {inst}, {inst: RHIST("DONE", sealed)}, {inst: killed}); ok += 1             # DONE without stamp history refused
     assert validate([inst], {inst}, {inst: RHIST("SUBMITTED", base + ["2026-12-16T16:40:00+00:00 RUNNING->SUBMITTED output x"])}, {inst: killed}); ok += 1  # seal after kill refused
     # watchdog1148 rule 15 PIPELINE splice plants (850b84ff: 3 headers landed)
@@ -1158,7 +1185,9 @@ def selftest():
     note20 = "section-zero/jobs/plans/hq/inbox_noema/n-9999-x.md"
     assert validate([chk], {"section-zero/other.md"}, {chk: "x"}); ok += 1        # orphan checker refused
     assert validate([chk], set(), {chk: "x"}) == []; ok += 1                      # empty-tree preflight shape, push-time binds
-    assert validate([chk, pipe], set(), {chk: "x", pipe: "import newthing_check\n"}) == []; ok += 1  # py consumer ok
+    _plock = "section-zero/jobs/plans/hq/_workclaims/pipeline.lock"
+    _plc = json.dumps({"slug": "pipeline", "stream": "watchdog0343", "at": "2026-12-17T08:50:00+00:00", "ttl_min": 30})
+    assert validate([chk, pipe, _plock], set(), {chk: "x", pipe: "import newthing_check\n", _plock: _plc}) == []; ok += 1  # py consumer ok (pipeline singleton lock, objquest89)
     assert validate([chk, typ], set(), {chk: "x", typ: "check: python3 plans/core/jobs/newthing_check.py\n"}) == []; ok += 1  # type check consumer ok
     assert validate([chk, note20], {"section-zero/other.md"}, {chk: "x", note20: "found: newthing_check.py\ndid: plans/core/jobs/newthing_check.py\n"}); ok += 1  # note prose is not a consumer
     assert validate([chk], {chk}, {chk: "x"}) == []; ok += 1                      # existing checker edit exempt
@@ -1193,7 +1222,7 @@ def selftest():
     assert RB(good_resp.replace("routed Ravi-main A-102", "routed leads r-1386"),
               tree={"section-zero/jobs/plans/hq/inbox_ravi/r-1386-x.md"}) == []; ok += 1         # r-note in tree passes
     assert RB(good_resp.replace("routed Ravi-main A-102", "routed leads r-1386")); ok += 1       # r-note absent refused
-    print(f"batch_gate selftest {ok}/161 PASS"); return 0
+    print(f"batch_gate selftest {ok}/164 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
