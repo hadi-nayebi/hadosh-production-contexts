@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "DEV-2133a",
+  "author": "ravi",
+  "files": [
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "deviation round18 merged top10, C417 implemented, note r-2079",
+  "enqueued_at": 1797561277.0634153
+ },
+ {
+  "job_id": "SWEEP-2136",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2130-resp.md",
+   "hq/team_ravi/production-20261217-2133__production__2133.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

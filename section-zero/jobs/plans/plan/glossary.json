@@ -5789,8 +5789,8 @@
    "definition": "Production jobs/hour, graduation/star-attempt jobs/hour and gap-filling side-quest workers/hour measured per side from git stamps, with how many run in parallel across side chats, own workers and core responsibilities; supervising effectiveness measurably improves between Hadi's asks, in every angle.",
    "source": "Hadi 2026-12-16 17:34 \"How many production jobs are being run every hour how many graduation attempt jobs are being run every hour? … How many of these in parallel are you pushing and orchestrating\" (r-1236)",
    "where": "sprint/dashboard hourly rate table (3 buckets x 2 sides) + side-quest worker ledger; core/jobs/lane_speed.py partial input",
-   "status": "PARTIAL",
-   "evidence": "round11 2026-12-17 fresh git ddeffe7fa: HOURLY_RATES gen 2026-12-17T10:10Z prod0/h caught-up grad16/h gap10/h, PARALLEL line landed (DEV-0317a 183693453); supervising metric owed, worker DEV-0533a launched; rechecked 2026-12-17 06:36 fresh git b4d794cf7, paths present in fresh tree, status holds; rechecked 2026-12-17 13:36 fresh git 3010cc5e0 + glossary_link no failures since 17:37Z + PIPELINE 17:42Z sampled (claimable ravi 0/0 noema 2/2, review overdue 1), status holds; rechecked 2026-12-17 17:36 fresh git d6c974cb2 batches landing minutely, PIPELINE.md stale 20:28Z stars 38/505, glossary_link 7 KILLED + 1 REJECTED since 21:36Z, status holds; rechecked 2026-12-17 18:36 fresh git a3231b43e batches landing minutely, PIPELINE.md stale 20:28Z stars 38/505 (sprint 18:02 says 40), glossary_link no failures since 22:36Z, status holds",
+   "status": "IMPLEMENTED",
+   "evidence": "DEV-2125a landed b31ededfd SUPERVISING+3buckets selftest36/36",
    "aliases": "R-57 hourly rates",
    "id": "C417",
    "spec_rules": [
@@ -5803,8 +5803,8 @@
     "R-60": "sprint report opens with throughput line, red at production 0/h",
     "R-61": "throughput line caught-up at production 0; RED only starvation"
    },
-   "last_checked": "2026-12-17T18:39",
-   "last_checked_by": "ravi r-1481"
+   "last_checked": "2026-12-17T21:34",
+   "last_checked_by": "ravi r-2079"
   },
   {
    "term": "Every TLDR asks: flaw to routed action",
