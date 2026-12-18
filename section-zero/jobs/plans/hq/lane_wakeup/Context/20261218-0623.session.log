@@ -1,0 +1,22 @@
+session_id: 250b3fe7-2cde-47f6-a3f3-466688add5b8
+06:23:35 step 1 RUN git fetch fresh muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 0620 pair
+06:23:38 step 1 EXIT 0 fresh fetch attempted; prev 0620 cross-review repeat, agent routed stamp
+06:23:38 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+06:23:38 step 2 EXIT 0 asks seen/open/lens captured
+06:23:43 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0623 --side ravi --claim
+06:23:52 step 3 EXIT 0 lane_wake output in scratch ctx0623_lane.txt
+06:24:00 step 4 RUN read instance+partner+type+submit+raise report; ls deliverables
+06:24:00 step 4 EXIT 0 instance read
+06:24:06 step 5 RUN check fresh git tree for noema-r21 pdf, partner submit, side_review fields
+06:24:07 step 5 EXIT 0 fresh tree checked
+06:24:17 step 6 RUN rerun 5 deliverable checks verbatim via yaml parse
+06:24:38 step 6 EXIT 0 checks rerun, see scratch
+06:24:47 step 7 RUN extract noema-r21 pdf from FETCH_HEAD to scratch, sha256, rerun score check with scratch pdf
+06:24:54 step 7 EXIT 0 pdf extracted, score scratch run
+06:25:05 step 8 RUN restore pdf+buildlog exact FETCH_HEAD bytes to target paths, rerun check3 verbatim
+06:25:09 step 8 EXIT 0 check3 rerun after restore
+06:25:16 step 9 RUN compare partner raise/consolidation, pdf info/fonts/text footers
+06:25:17 step 9 EXIT 0 partner/pdf compared
+06:25:43 DECIDE verdict yes recommended: 5/5 checks pass after restoring exact git bytes; worker does not stamp
+06:25:43 step 10 RUN jobcommit TLDR-0623 TLDR+session log
+06:25:44 step 10 EXIT 0 jobcommit queued TLDR-0623

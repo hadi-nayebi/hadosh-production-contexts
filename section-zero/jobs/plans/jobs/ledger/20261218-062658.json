@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-0623",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0623.md",
+   "hq/lane_wakeup/Context/20261218-0623.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0623 cross-review PDF-RAISE10-U6-noema-R21 evidence",
+  "enqueued_at": 1797593144.669824
+ },
+ {
+  "job_id": "SWEEP-0626",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0617-resp.md",
+   "hq/lane_wakeup/Production/20261218-0622-resp.md",
+   "hq/team_ravi/production-20261218-0622__production__0622.md",
+   "hq/team_ravi/production-20261218-0624__production__0624.md",
+   "hq/team_ravi/testb-20261218-0624__testb__0624.md"
+  ],
+  "deletes": [],
+  "lines_added": 71,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
