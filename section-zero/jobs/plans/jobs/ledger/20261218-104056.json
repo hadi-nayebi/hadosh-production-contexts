@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-B1037",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1037.md",
+   "hq/lane_wakeup/TestB/20261218-1037.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1037 wakeup picked none exit4",
+  "enqueued_at": 1797608360.629406
+ },
+ {
+  "job_id": "TLDR-1036",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1036-resp.md",
+   "hq/lane_wakeup/Context/20261218-1036-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1036",
+  "enqueued_at": 1797608365.647944
+ },
+ {
+  "job_id": "SWEEP-1040",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-1037__testb__1037.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

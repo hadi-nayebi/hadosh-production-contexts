@@ -5522,3 +5522,8 @@
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T15:38:31Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-18T15:38:32Z"}
 {"ev": "add", "id": "A-895", "job": "sz-spec-gap-audit", "kind": "MINT", "resp": "production", "what": "delete+remint PDF-FRESH-CHECK-U6-noema-R49-R clean: redo targets name rejected R49, skill pin dropped, maker/side_review inherited; gate redo mints on own-file targets before CLAIMABLE", "evidence": "fresh git 6c16883801 R49 REJECTED 15:14:49Z blind leak raise10 pdf; R49-R HELD 15:19Z flawed by construction pass3 flagged, held_on delete+remint clean owed Ravi", "concept": "C319", "ts": "2026-12-18T15:38:56Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T15:40:05Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T15:40:07Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T15:40:08Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T15:40:10Z"}
+{"ev": "add", "id": "A-896", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "repair Production 1036 resp (exit: none, a1-a3 routed, no lesson/diagnosis) with paired resp exit pass+lesson or fail+diagnosis, gates exit 0; close resp-debt 0110/0223/0446; gate resp template so exit: none cannot seal/land", "evidence": "Production 1039 lane_wake exit 3 NONE claimable resp-debt 3 oldest 20261218-0110; local 1036-resp exit: none a1-a3 routed, fresh 07c90a8f7e09 has 1036 TLDR+log no resp and 1034 resp landed; census production DONE266 HELD37 claimable0 submitted0 test PENDING2 IN_REVIEW1", "concept": "C407", "ts": "2026-12-18T15:40:55Z"}
