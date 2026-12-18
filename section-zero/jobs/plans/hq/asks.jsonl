@@ -6291,3 +6291,6 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T20:55:18Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T20:55:42Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T20:55:42Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T20:57:32Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T20:57:32Z"}
+{"ev": "add", "id": "A-1002", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "redo-copy deliverable paths still point at non-R folder so review checks pass on shared files and -R submit absent", "evidence": "Context 1555 REG11-R deliverables plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11/ and .files/submit.md, ls REG11-R.files absent exit2, run-checks 5/5", "concept": "C278", "ts": "2026-12-18T20:57:46Z"}
