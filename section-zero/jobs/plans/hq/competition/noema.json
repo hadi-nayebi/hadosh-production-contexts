@@ -1,22 +1,22 @@
 {
  "side": "noema",
- "updated_est": "2026-12-18 17:47",
+ "updated_est": "2026-12-18 17:58",
  "commit": "8b6e9cc709b7ec165616b4263b15e950ab6b413d",
  "units": {
   "6": {
-   "version": 3,
-   "path": "section-zero/jobs/plans/shared/direct_noema/unit-06-noema-v3.pdf",
-   "sha256": "344290a8eeecf006771ab40236b2d48567a36b47c58d4196fada2a4f87293ee7",
+   "version": 4,
+   "path": "section-zero/jobs/plans/shared/direct_noema/unit-06-noema-v4.pdf",
+   "sha256": "99821686886b7cf6614a241cc3db8d5a473925127b5a61e7db0f32949bbd0532",
    "pages": 11,
-   "score": 67,
-   "score_basis": "non-maker cold 67 pre-calibration; Hadi recalibration caps flat schematic <50, illustrated rebuild owed",
+   "score": 64,
+   "score_basis": "non-maker cold 64/100 COLD_SCORE_V4: gates PASS continuity/space/repeat and PASS flat-schematic (rich painterly illustrated panels); showable >50, not approvable >=80; defects: copy step not drawn P153, step angle/size inconsistent, balloons occlude, p2 clip",
    "submitted_to_hadi": true,
-   "hadi_verdict": "rejected 2026-12-18 17:46 EST still garbage, flat schematic cap <50",
+   "hadi_verdict": null,
    "superseded": {
-    "version": 1,
-    "score": 70,
-    "hadi_verdict": 0,
-    "note": "Hadi 2026-12-18 17:16 EST: U6 v1 = 0 garbage, no U5->U6 continuity, repeat of U5, workshop vs arrow space confusion; continuity/space/repeat is a gate"
+    "version": 3,
+    "score": 67,
+    "hadi_verdict": "rejected 2026-12-18 17:46 EST still garbage, flat schematic cap <50",
+    "note": "v1 also rejected 0 at 17:16 continuity gate"
    }
   },
   "7": {
@@ -24,83 +24,99 @@
    "path": "section-zero/jobs/plans/shared/direct_noema/unit-07-noema.pdf",
    "sha256": "a68a172b8f5fbbb7f00be75964dfca64a3f668de5eb8513b36d10a78588a452f",
    "pages": 16,
-   "score": 72,
-   "score_basis": "non-maker cold provisional; seam partial 72 (house-arrow arrival not drawn) n-2998",
+   "score": null,
+   "score_basis": "INVALID pre-calibration: flat icon/schematic panels cap <50 per Hadi 2026-12-18 17:46 (U6 v3); illustrated rebuild + non-maker rescore owed before any score is shown. Original cold score kept in pre_calibration_score for record only.",
    "submitted_to_hadi": true,
-   "hadi_verdict": null
+   "hadi_verdict": null,
+   "pre_calibration_score": 72,
+   "illustrated_rebuild_owed": true
   },
   "8": {
    "version": 1,
    "path": "section-zero/jobs/plans/shared/direct_noema/unit-08-noema.pdf",
    "sha256": "0bcbf6281a0afe7c15b61e6fbb749ce1d7c388e522877dbced3657995d6be162",
    "pages": 18,
-   "score": 75,
-   "score_basis": "non-maker cold provisional (approved pack incomplete at scoring); seam rescore n-2998 where noted",
+   "score": null,
+   "score_basis": "INVALID pre-calibration: flat icon/schematic panels cap <50 per Hadi 2026-12-18 17:46 (U6 v3); illustrated rebuild + non-maker rescore owed before any score is shown. Original cold score kept in pre_calibration_score for record only.",
    "submitted_to_hadi": true,
    "hadi_verdict": null,
-   "page_size_defect": "793.92x561.12pt vs approved A4 landscape 841.92x595.2pt; rebuild owed"
+   "page_size_defect": "793.92x561.12pt vs approved A4 landscape 841.92x595.2pt; rebuild owed",
+   "pre_calibration_score": 75,
+   "illustrated_rebuild_owed": true
   },
   "9": {
    "version": 1,
    "path": "section-zero/jobs/plans/shared/direct_noema/unit-09-noema.pdf",
    "sha256": "69d25e4b737a17a3bcf48798a22459238a4c2190a5717e86317f38af3dbb6bed",
    "pages": 14,
-   "score": 75,
-   "score_basis": "non-maker cold provisional (approved pack incomplete at scoring); seam rescore n-2998 where noted",
+   "score": null,
+   "score_basis": "INVALID pre-calibration: flat icon/schematic panels cap <50 per Hadi 2026-12-18 17:46 (U6 v3); illustrated rebuild + non-maker rescore owed before any score is shown. Original cold score kept in pre_calibration_score for record only.",
    "submitted_to_hadi": true,
-   "hadi_verdict": null
+   "hadi_verdict": null,
+   "pre_calibration_score": 75,
+   "illustrated_rebuild_owed": true
   },
   "10": {
    "version": 1,
    "path": "section-zero/jobs/plans/shared/direct_noema/unit-10-noema.pdf",
    "sha256": "20afd7b9600dd4b342b02576b4465e20af4ea36c0d2cc6d7703eee7d52afd627",
    "pages": 26,
-   "score": 65,
-   "score_basis": "non-maker cold provisional (approved pack incomplete at scoring); seam rescore n-2998 where noted",
+   "score": null,
+   "score_basis": "INVALID pre-calibration: flat icon/schematic panels cap <50 per Hadi 2026-12-18 17:46 (U6 v3); illustrated rebuild + non-maker rescore owed before any score is shown. Original cold score kept in pre_calibration_score for record only.",
    "submitted_to_hadi": true,
-   "hadi_verdict": null
+   "hadi_verdict": null,
+   "pre_calibration_score": 65,
+   "illustrated_rebuild_owed": true
   },
   "11": {
    "version": 1,
    "path": "section-zero/jobs/plans/shared/direct_noema/unit-11-noema.pdf",
    "sha256": "ca87f7b1389458cecbd98ac40e464db72f9ac438b844330c77cb1632408b47fe",
    "pages": 13,
-   "score": 74,
-   "score_basis": "non-maker cold provisional; seam pass 74 n-2998",
+   "score": null,
+   "score_basis": "INVALID pre-calibration: flat icon/schematic panels cap <50 per Hadi 2026-12-18 17:46 (U6 v3); illustrated rebuild + non-maker rescore owed before any score is shown. Original cold score kept in pre_calibration_score for record only.",
    "submitted_to_hadi": true,
-   "hadi_verdict": null
+   "hadi_verdict": null,
+   "pre_calibration_score": 74,
+   "illustrated_rebuild_owed": true
   },
   "12": {
    "version": 1,
    "path": "section-zero/jobs/plans/shared/direct_noema/unit-12-noema.pdf",
    "sha256": "485ea35f8f6418ce9abcde5ca4ad0d70f896dc391c1af811ac82dba1e1d67ca7",
    "pages": 20,
-   "score": 72,
-   "score_basis": "non-maker cold provisional (approved pack incomplete at scoring); seam rescore n-2998 where noted",
+   "score": null,
+   "score_basis": "INVALID pre-calibration: flat icon/schematic panels cap <50 per Hadi 2026-12-18 17:46 (U6 v3); illustrated rebuild + non-maker rescore owed before any score is shown. Original cold score kept in pre_calibration_score for record only.",
    "submitted_to_hadi": true,
    "hadi_verdict": null,
-   "page_size_defect": "768x480pt vs approved A4 landscape 841.92x595.2pt; rebuild owed"
+   "page_size_defect": "768x480pt vs approved A4 landscape 841.92x595.2pt; rebuild owed",
+   "pre_calibration_score": 72,
+   "illustrated_rebuild_owed": true
   },
   "13": {
    "version": 1,
    "path": "section-zero/jobs/plans/shared/direct_noema/unit-13-noema.pdf",
    "sha256": "ef84d65bb30fde9ff0172b04bcaa54548ba599d35f21130c04b7dea6ea75ee33",
    "pages": 21,
-   "score": 85,
-   "score_basis": "non-maker cold provisional; seam pass 85 firmer n-2998",
+   "score": null,
+   "score_basis": "INVALID pre-calibration: flat icon/schematic panels cap <50 per Hadi 2026-12-18 17:46 (U6 v3); illustrated rebuild + non-maker rescore owed before any score is shown. Original cold score kept in pre_calibration_score for record only.",
    "submitted_to_hadi": true,
-   "hadi_verdict": null
+   "hadi_verdict": null,
+   "pre_calibration_score": 85,
+   "illustrated_rebuild_owed": true
   },
   "14": {
    "version": 1,
    "path": "section-zero/jobs/plans/shared/direct_noema/unit-14-noema.pdf",
    "sha256": "cabcc5d977556f0f3fc4f05341ee2647fdb6825f6ff2329238bf6398a02baacc",
    "pages": 12,
-   "score": 78,
-   "score_basis": "non-maker cold provisional (approved pack incomplete at scoring); seam rescore n-2998 where noted",
+   "score": null,
+   "score_basis": "INVALID pre-calibration: flat icon/schematic panels cap <50 per Hadi 2026-12-18 17:46 (U6 v3); illustrated rebuild + non-maker rescore owed before any score is shown. Original cold score kept in pre_calibration_score for record only.",
    "submitted_to_hadi": true,
    "hadi_verdict": null,
-   "page_size_defect": "892.8x631.44pt vs approved A4 landscape 841.92x595.2pt; rebuild owed"
+   "page_size_defect": "892.8x631.44pt vs approved A4 landscape 841.92x595.2pt; rebuild owed",
+   "pre_calibration_score": 78,
+   "illustrated_rebuild_owed": true
   }
  },
  "approvals": 0,
