@@ -106,7 +106,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U10-noema-R51
 type_version: 17
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'LEGIBILITY test round 51 unit-10 at v17: judge second-raise PDF plans/context/units/unit-10/unit-10-raise10-ravi-r24.pdf sha256 cfd10812eec0b91598bc48cb50d7410f1d82e61bb29249cda704127019e63611,
   produced by DONE PDF-RAISE10-U10-ravi-R24 (work 72.1, headroom 6.9 to cap 79); per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 22 lettered panels, 3 silent (S1:P1,S3:P13,S4:P16), 8 pages,
@@ -275,8 +275,18 @@ history:
 - '2026-12-18T17:50:25+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0905 fresh head f32cd507 scan 368 recent-round (1122 instances) movable Ravi seal 0 ravi no side_review 0 PENDING RESPOND R15 pair pri10 CLAIMABLE LEGIBILITY U10 R51 pair pri2 CLAIMED 0, skill injected-body verified, sources 9/9 oid exact fresh, pair ravi identical input_sha not duplicated'
 - '2026-12-18T17:50:25+00:00 CLAIMED->RUNNING renders 8 pages width400 read cold cover score withheld captions legible phone size'
 - '2026-12-18T17:50:25+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U10-noema-R51/checklist.json 22/22 pass fail_count 0 verdict pass caption_px 8.06 normalised 21.77 vs V43 min 9 sole PatrickHand-Regular embedded subset pdf_sha cfd10812eec0b91598bc48cb50d7410f1d82e61bb29249cda704127019e63611'
+- '2026-12-18T17:52:58+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0910 non-maker, seal sampled 5 claims 0 wrong renders cold: pair ravi-R51 CLAIMABLE identical input_sha 1e0893307532 not self-reviewed; checklist pdf_sha cfd10812eec0 bound mint-written raise10 record; 22/22 lettered panels pass fail_count 0 verdict pass panel_ids equal fill 3 silent excluded S1:P1/S3:P13/S4:P16; render set 8 pages width400; caption_px 8.06 at 400 normalised 21.77 vs V43 min 9 lettering PatrickHand-Regular not banned sole embedded subset; cover score withheld captions legible at phone size dark-on-white below plates (concept space boatness, text calculator, tokens, boat/house ness, invention idea, ness directions, three/fifty/twelve-thousand dimensions, token space); skill_sha db4120f88ba2 injected-body verified recomputed equal both copies'
 held_since: ''
 seal_output: plans/job_instances/PDF-LEGIBILITY-U10-noema-R51/checklist.json
+side_review:
+  by: noema-pipeline-next0910
+  verdict: 'yes'
+  evidence: pair ravi-R51 CLAIMABLE identical input_sha 1e0893307532 not self-reviewed; checklist pdf_sha cfd10812eec0 bound mint-written raise10 record; 22/22 lettered panels pass fail_count 0 verdict pass panel_ids equal fill 3 silent excluded S1:P1/S3:P13/S4:P16; render set 8 pages width400; caption_px 8.06 at 400 normalised 21.77 vs V43 min 9 lettering PatrickHand-Regular not banned sole embedded subset; cover score withheld captions legible at phone size dark-on-white below plates (concept space boatness, text calculator, tokens, boat/house ness, invention idea, ness directions, three/fifty/twelve-thousand dimensions, token space); skill_sha db4120f88ba2 injected-body verified recomputed equal both copies
+  at: '2026-12-18T17:52:58+00:00'
+side_reviews:
+- by: noema-pipeline-next0910
+  verdict: 'yes'
+  at: '2026-12-18T17:52:58+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
