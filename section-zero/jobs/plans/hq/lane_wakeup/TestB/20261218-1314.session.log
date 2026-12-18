@@ -1,0 +1,6 @@
+session_id: sz-testb-20261218-1314-b3033c01
+13:14:42 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1314 --side ravi --claim
+13:14:54 step 1 EXIT 4 lane_wake claim output in scratch/testb1314.claim.txt
+13:14:55 step 2 RUN grep lifecycle PDF-LEGIBILITY-U8-ravi-R52 OPS-LANE-RESPOND-ravi-R15; asks open
+13:14:59 step 2 EXIT 0 both IN_REVIEW (side review done, awaiting noema cross-review); 115 asks open
+DECIDE picked none exit4; no owed review/cross/pass2 for TestB; repeat asks A-958/A-70 cited not re-added

@@ -5890,3 +5890,6 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T18:14:38Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T18:14:38Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-18T18:14:49Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T18:14:54Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T18:14:54Z"}
+{"ev": "add", "id": "A-961", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main blocks cite pending worker note 5x this window (LIAISON 12:46, SPRINT 13:02, MANIFESTO 13:05, DASHBOARD 13:09, SPRINT 13:13); cite post-delivery r-id naming job; n-2940/n-2941 unanswered by name", "evidence": "main chat seq134481/134831/134883/134942/135017 all noema: pending worker note; r-2251..r-2254 sent unnamed in chat; r-2254 credits n-2932..n-2939+n-2942 only; n-2940 12:56 n-2941 13:08 no r-note names them", "concept": "C266", "ts": "2026-12-18T18:15:22Z"}
