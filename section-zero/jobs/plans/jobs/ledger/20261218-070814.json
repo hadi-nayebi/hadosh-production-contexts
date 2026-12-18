@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "MANIFESTO-0700",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/manifesto-20261218-0705__manifesto__0705.md",
+   "manifesto/20261218-07.md"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "pending",
+  "status": "pending",
+  "what": "manifesto 07:00 DONE741 BLOCKED0 ESCALATED2 stars50 ledger-stale A-819",
+  "enqueued_at": 1797595619.3521512
+ },
+ {
+  "job_id": "ENG-critique-07070485",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U7-noema-R40.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-LEGIBILITY-U7-noema-R40",
+  "enqueued_at": 1797595624.986669
+ },
+ {
+  "job_id": "SWEEP-0708",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0702-resp.md",
+   "hq/lane_wakeup/Production/20261218-0702-resp.md",
+   "hq/team_ravi/context-20261218-0705__context__0705.md",
+   "hq/team_ravi/production-20261218-0705__production__0705.md"
+  ],
+  "deletes": [],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

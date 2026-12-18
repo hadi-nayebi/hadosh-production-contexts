@@ -5018,3 +5018,6 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T12:05:52Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T12:06:06Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T12:06:07Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T12:06:29Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T12:06:30Z"}
+{"ev": "add", "id": "A-820", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0702 resp (exit: none, a1-a4 routed Ravi-main, no lesson/diagnosis, resp absent at fresh 9f8e93967a while 0702 TLDR landed) and close resp-debt 20261218-0110/0223/0446; paired resp exit pass+lesson or fail+diagnosis, gates exit 0", "evidence": "Production 0705 lane_wake exit 5 NONE claimable, critique PDF-LEGIBILITY-U7-noema-R40 offered then pass1 clean by Context, resp-debt 3 oldest 20261218-0110; 0702 resp exit none routed; census production DONE266 HELD37 claimable0 submitted0; fresh 9f8e93967a has 0702 TLDR no resp; same class A-766..A-817", "concept": "C407", "ts": "2026-12-18T12:07:36Z"}
