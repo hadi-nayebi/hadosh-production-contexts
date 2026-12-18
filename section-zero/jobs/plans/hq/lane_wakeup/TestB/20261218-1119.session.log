@@ -1,0 +1,13 @@
+session_id: sz-testb-20261218-1119-worker
+11:19:47 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + asks seen/open/lens
+11:19:47 step 1 EXIT 0 FETCH_HEAD 2d6f9f144f after one shallow-file retry; previous wake 1113 has resp; lens growth
+11:19:47 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1119 --side ravi --claim
+11:21:43 step 2 EXIT 0 REVIEW PDF-RAISE10-U10-noema-R24 cross-review fallback, INJECTED review+type, 5 UNIT-PDF lead-only entries left, ravi partner own-side skipped
+11:21:43 step 3 RUN read instance+submit+partner, rerun 5 deliverable checks verbatim
+11:21:43 step 3 EXIT 0 checks 5/5 exit 0, score_rise 5.40, 3 change lines STD:T2/S2/V2
+11:21:43 step 4 RUN pdf_raise10_check readers on 4 reader scripts + census + asks count
+11:21:43 step 4 EXIT 1 readers exit1 only known pdf_fresh_check globbing lines 878/880 bound to H-PDF-READER-PIN per review_method, not instance defect; census IN_REVIEW noema2 ravi1, CLAIMABLE 0, SUBMITTED 0, PENDING 1; asks 106 open
+11:21:43 DECIDE cross-review evidence pass, worker does not stamp; agent stamps yes unless its check finds defect
+11:21:43 step 5 RUN write TLDR 20261218-1119.md
+11:21:43 step 5 EXIT 0 TLDR written
+11:21:43 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1119 --files TLDR+session log --author ravi

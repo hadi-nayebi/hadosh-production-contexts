@@ -1,0 +1,106 @@
+[
+ {
+  "job_id": "TLDR-1117a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2239.lock",
+   "hq/inbox_ravi/r-2239.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint wake 1117 answer n-2907 n-2908 reviews launched",
+  "enqueued_at": 1797610879.1122575
+ },
+ {
+  "job_id": "TLDR-1117",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1117.md",
+   "hq/lane_wakeup/Context/20261218-1117.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wakeup 1117 cross-review PDF-RAISE10-U10-noema-R24 evidence 5/5",
+  "enqueued_at": 1797610882.2836072
+ },
+ {
+  "job_id": "LIAISON-1119b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2240.lock",
+   "hq/inbox_ravi/r-2240.md"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "liaison 11:13 answer n-2907/n-2908, pending citations",
+  "enqueued_at": 1797610899.2089093
+ },
+ {
+  "job_id": "TLDR-P1118",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1118.md",
+   "hq/lane_wakeup/Production/20261218-1118.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1118 picked none caught up xrev owed 2",
+  "enqueued_at": 1797610908.6713943
+ },
+ {
+  "job_id": "TLDR-B1119",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1119.md",
+   "hq/lane_wakeup/TestB/20261218-1119.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1119 cross-review PDF-RAISE10-U10-noema-R24",
+  "enqueued_at": 1797610908.6895535
+ },
+ {
+  "job_id": "SWEEP-1124",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1059-resp.md",
+   "hq/lane_wakeup/Production/20261218-1115-resp.md",
+   "hq/team_ravi/production-20261218-1119__production__1119.md",
+   "hq/team_ravi/testb-20261218-1118__testb__1118.md"
+  ],
+  "deletes": [],
+  "lines_added": 60,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
