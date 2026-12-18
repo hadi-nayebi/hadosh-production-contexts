@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-P0528",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0528.md",
+   "hq/lane_wakeup/Production/20261218-0528.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0528 wakeup picked none caught up",
+  "enqueued_at": 1797589827.9282966
+ },
+ {
+  "job_id": "TLDR-0524",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0524.md",
+   "hq/lane_wakeup/Context/20261218-0524.session.log",
+   "jobs/ctx/TLDR-0524.md"
+  ],
+  "deletes": [],
+  "lines_added": 163,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0524 PDF-RAISE10-U8-ravi-R19 submitted rise 5.1",
+  "enqueued_at": 1797589845.5358264
+ },
+ {
+  "job_id": "SWEEP-0531",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-0529__testb__0529.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

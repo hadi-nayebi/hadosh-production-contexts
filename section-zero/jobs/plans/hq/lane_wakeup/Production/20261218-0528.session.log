@@ -1,0 +1,10 @@
+session_id: prod-worker-0528-52137-1797589795
+05:28:21 step 1 RUN date; read OPS-LANE-WAKEUP v15; git fetch muse/sz-jobs; asks seen/open/lens
+05:28:59 step 1 EXIT 0 fetch ok; lens production; many REPEATED open asks
+05:29:00 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0528 --side ravi --run-kind production --claim
+05:29:06 step 2 EXIT 4 NONE claimable; SKIPPED 2 noema-side; review instead PDF-SEG-DRAFT-U7S1-noema-REG1; resp-debt 3 oldest 0110; kill-scan undecided x1 noema
+05:29:20 step 3 RUN read 0525 TLDR+resp; census production front matter; remote ls-tree FETCH_HEAD
+05:29:44 step 3 EXIT 0 census DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 0 claimable; 0525 resp exit none absent at remote a67c520046; SEG-DRAFT SUBMITTED
+05:29:50 step 4 DECIDE picked none caught up, no MINT ask; review owed to agent; same resp class as A-777 so new evidence ask A-778
+05:29:55 step 5 RUN asks.py add WORKER communication C407 (0525 resp repair + SEG-DRAFT stamp)
+05:29:55 step 5 EXIT 0 A-778
