@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-2015b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2015-resp.md",
+   "hq/lane_wakeup/Context/20261217-2015-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2015 resp + SEGMENT U9 noema already DONE",
+  "enqueued_at": 1797556739.490926
+ },
+ {
+  "job_id": "TLDR-B2016",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-2016.md",
+   "hq/lane_wakeup/TestB/20261217-2016.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2016 cross-review evidence PDF-SEG-IMAGE-U7S2-noema-REG4 checks 4/4",
+  "enqueued_at": 1797556763.547689
+ },
+ {
+  "job_id": "SWEEP-2020",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2064.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

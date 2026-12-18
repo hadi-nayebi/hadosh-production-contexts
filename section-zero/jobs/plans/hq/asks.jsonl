@@ -3643,3 +3643,5 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T01:17:58Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T01:17:59Z"}
 {"ev": "add", "id": "A-552", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "production", "what": "Fix 5 unreadable instance YAML files (PDF-LEGIBILITY-U14-noema-R27, U4/U5-noema-CAL9, PDF-PANEL-IMAGE-u4p2-P1/P3-noema-CAL2 mapping values not allowed) blocking REVIEW-DEADLINE sweep, or make sweep skip-and-report them so overdue reviews still reassign", "evidence": "TestB 2016 lane_wake REVIEW-DEADLINE apply failed: 5 instance files unreadable, refusing sweep, reviews stay with other side; WARN repeated every scan", "concept": "NEW:unreadable-instance-yaml", "ts": "2026-12-18T01:18:46Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T01:19:38Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T01:19:38Z"}

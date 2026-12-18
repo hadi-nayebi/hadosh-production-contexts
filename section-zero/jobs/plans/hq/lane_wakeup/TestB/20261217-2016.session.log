@@ -1,0 +1,16 @@
+session_id: testb-worker-20261217-201642-171024-1797556619
+20:16:59 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+20:17:01 step 1 EXIT 0 fresh git fetched
+20:17:10 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+20:17:10 step 2 EXIT 0 asks seen/open/lens captured
+20:17:28 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2016 --side ravi --claim
+20:17:37 step 3 EXIT 0 lane_wake output captured
+20:17:48 step 4 RUN sed instance+partner+submit+pages; grep deliverables type
+20:17:49 step 4 EXIT 0 instance read
+20:18:03 step 5 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-IMAGE-U7S2-noema-REG4; diff pages vs partner; grep lifecycle/claimed_by instance
+20:18:07 step 5 EXIT 0 checks rerun, diff captured
+20:18:28 step 6 DECIDE plates viewed P3/P4: arrangement top-zone clear of gold arrow/arrow fan, cohesion one dark miniature family P3 denser grid vs P4 flat reflective noted; bold-scope diff P4 legitimate variation
+20:18:46 step 7 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind LANE --resp production --concept NEW:unreadable-instance-yaml --what ... --evidence ...
+20:18:46 step 7 EXIT 0 ask registered
+20:19:15 step 8 RUN write TLDR plans/hq/lane_wakeup/TestB/20261217-2016.md then jobcommit TLDR-B2016
+20:19:22 step 8 EXIT 0 TLDR written, committing
