@@ -21,3 +21,8 @@ count thirteen heads before seal held first try L×I=6
 cinematic water vs void anchor | L×I=6
 style anchor partner divergence | L×I=6
 icon cluster blank surface | L×I=6
+
+- plus signs between token chips symbol vs no-text | L×I=4
+
+- horizon seam style gap | L×I=4
+Context 1854 approved-panel overlay ink box clipped SPEED up-arrow glyph; widen label ink box and threshold before compositing, then view final at full size | L×I=6 | run_evidence: PDF-PANEL-IMAGE-u4p2-P4-noema-CAL2

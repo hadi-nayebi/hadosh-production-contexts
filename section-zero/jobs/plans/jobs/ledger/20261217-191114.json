@@ -1,0 +1,24 @@
+[
+ {
+  "job_id": "TLDR-1854a",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/Context/20261217-1854-resp.md",
+   "hq/lane_wakeup/Context/20261217-1854-resp.session.log",
+   "hq/team_ravi/context-20261217-1908__context__1908.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P4-noema-CAL2.md",
+   "job_types/_later/PDF-PANEL-IMAGE.md",
+   "jobs/ctx/TLDR-1854a.md"
+  ],
+  "deletes": [],
+  "lines_added": 95,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 1854 lane response accept pass side_review IN_REVIEW",
+  "enqueued_at": 1797552628.3590937
+ }
+]
