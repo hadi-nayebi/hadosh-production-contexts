@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-ravi-R49
 type_version: 13
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R49 v13, unit-06: independently score the RAISE10-raised PDF plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf (sha256 10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb)
   produced by DONE PDF-RAISE10-U6-ravi-R21 against transcript and standards; remint of the flawed R48 pair deleted per noema n-2894 (its assemble-record pdf_sha was pre-raise, so deliverable checks failed
@@ -185,6 +185,7 @@ history:
   must not hand-edit minted instance'
 - '2026-12-18T15:22:17+00:00 BLOCKED->CLAIMABLE attempt 1: blind source-leak checker fix landed by Noema n-2900 (judged raise10-named PDF exempt, selftest 144/144); run-checks GREEN 10:2x ET; reactivate
   BLOCKED->CLAIMABLE for reviewer lane to seal'
+- 2026-12-18T15:23:46+00:00 CLAIMABLE->CLAIMED by TestB-1022
 attempt_history:
 - id: PDF-FRESH-CHECK-U6-ravi-R49
   by: TestB-1002
@@ -193,10 +194,13 @@ attempt_history:
   cause: blind source-leak checker fix landed by Noema n-2900 (judged raise10-named PDF exempt, selftest 144/144); run-checks GREEN 10:2x ET; reactivate BLOCKED->CLAIMABLE for reviewer lane to seal
 changes:
 - blind source-leak checker fix landed by Noema n-2900 (judged raise10-named PDF exempt, selftest 144/144); run-checks GREEN 10:2x ET; reactivate BLOCKED->CLAIMABLE for reviewer lane to seal
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+claimed_by: TestB-1022
+claimed_at: '2026-12-18T15:23:46+00:00'
+kill_at: '2026-12-18T15:43:46+00:00'
 chain_strikes: 0
+skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
+skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

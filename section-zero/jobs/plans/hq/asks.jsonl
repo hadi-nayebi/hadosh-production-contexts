@@ -5487,3 +5487,5 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T15:21:57Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T15:21:58Z"}
 {"ev": "add", "id": "A-890", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "repair Production 1012 resp (exit: none, a1-a3 routed, no lesson/diagnosis) before it lands like 1007 did at fresh b03f171fb7ec; paired resp exit pass+lesson or fail+diagnosis, gates exit 0; close resp-debt 0110/0223/0446; fix resp template/gate so exit: none cannot seal", "evidence": "Production 1019 lane_wake exit 3 NONE claimable resp-debt 3 oldest 20261218-0110; fresh b03f171fb7ec has 1007 TLDR+resp(exit: none)+log and 1012 TLDR+log no resp, local 1012-resp exit: none a1-a3 routed; production DONE266 HELD37 claimable0 submitted0, test BLOCKED1 ravi R49 REJECTED noema R49 HELD redo", "concept": "C407", "ts": "2026-12-18T15:22:39Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T15:23:34Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T15:23:34Z"}

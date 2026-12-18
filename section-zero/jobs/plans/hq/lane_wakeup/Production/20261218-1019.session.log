@@ -1,0 +1,16 @@
+session_id: prod-worker-20261218-1019-x7k2
+10:19:47 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev wake 1012
+10:19:47 step 1 EXIT 0 fresh head dd880df0e0 prev paired
+10:19:59 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+10:20:00 step 2 EXIT 0 asks seen/open/lens captured to scratch
+10:20:10 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1019 --side ravi --run-kind production --claim
+10:20:26 step 3 EXIT 0 lane_wake output in scratch/prod-1019-lane_wake.txt
+10:20:52 DECIDE lane_wake exit 3 NONE claimable resp-debt 3 oldest 20261218-0110; log EXIT line above captured cat exit, true lane_exit 3
+10:20:52 step 4 RUN census job_instances lifecycle/run_kind + fresh git ls-tree Production wake files + R49 instances
+10:20:58 step 4 EXIT 0 census+fresh captured
+10:21:26 step 5 RUN grep R49 front matter + fresh git show 1012 resp presence + asks count
+10:21:26 step 5 EXIT 0 R49 state captured
+10:22:39 step 6 RUN asks.py add WORKER repair 1012 resp exit none, 1007 landed unrepaired
+10:22:39 step 6 EXIT 0 ask added
+10:23:23 step 7 RUN write TLDR 20261218-1019.md + jobcommit TLDR-P1019 TLDR+log+asks.jsonl
+10:23:24 step 7 EXIT 0 jobcommit queued TLDR-P1019 (see output above)
