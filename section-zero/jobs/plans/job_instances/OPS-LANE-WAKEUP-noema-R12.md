@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R12
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R12 (remint of flagged R11: stale standards pin + pair input mismatch, pass2 noema-pipeline-next0215) OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of the named lane
   runs as this test instance; report judged against git. Aspect this round: LIVE_CAP parallel claim (A-445/A-458): a lane holding one live job from an earlier session still picks a second claimable job
@@ -116,12 +116,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: Execute-0225
+claimed_at: '2026-12-18T07:25:38+00:00'
+maker_run: Execute-0225
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T07:25:38+00:00'
+own_minutes: 6
+seal_output: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R12.md
 attempts: 0
 report_file: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R12.md
 lane: Execute
@@ -152,6 +153,9 @@ critique:
 history:
 - 2026-12-18T07:15:24+00:00 PLANNED->PENDING minted
 - 2026-12-18T07:20:02+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0225
+- 2026-12-18T07:25:38+00:00 CLAIMABLE->CLAIMED by Execute-0225 (pri10, scan 289 movable Ravi seal 0, PENDING 2 RAISE flagged, CLAIMABLE noema only this WAKEUP)
+- 2026-12-18T07:25:38+00:00 CLAIMED->RUNNING
+- 2026-12-18T07:25:38+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R12.md picked none empty claimable queue checks 1/1
 held_since: ''
 ---
 

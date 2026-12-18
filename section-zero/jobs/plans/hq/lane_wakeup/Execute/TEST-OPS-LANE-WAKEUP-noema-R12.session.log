@@ -1,0 +1,5 @@
+session_id: execute-worker-20261218-0225-r12
+02:25:38 step 1 RUN scan 289 movable Ravi seal 0 PENDING 2 RAISE flagged CLAIMABLE noema WAKEUP-R12 only CLAIMED noema 0
+02:25:38 step 2 EXIT 0 pins 4/4 oid exact pair identical input_sha target absent
+02:25:38 DECIDE picked none empty claimable queue, mint-on-empty not run allocation lead-owned
+02:25:38 SKIP PENDING RAISE one-sided flagged not claimable
