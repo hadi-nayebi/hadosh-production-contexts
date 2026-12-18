@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U8-ravi-R24
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'LEGIBILITY test round 24 unit-08 at v16, ravi side: judge the v15 blind V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf (sha256 477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9)
   produced by DONE PDF-ASSEMBLE-U8-ravi-REG6, this pdf_sha never legibility-judged (R15 judged the REG5 sha whose cover carried the maker score); per-panel verdicts at the v16 V43 pin (min_caption_px 9
@@ -162,8 +162,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-1912
+claimed_at: '2026-12-18T00:13:07+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -240,17 +240,27 @@ critique:
   by: ravi-mint-pdf2
   at: '2026-12-17T22:24:00+00:00'
   verdict: clean
-  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): input = DONE PDF-ASSEMBLE-U8-ravi-REG6 unit-08.pdf sha256 477f9acc2c11 + record.txt + pages.json of [''PDF-SEG-IMAGE-U8S1-ravi-R2'', ''PDF-SEG-IMAGE-U8S2-ravi-PROD'', ''PDF-SEG-IMAGE-U8S3-ravi-PROD'', ''PDF-SEG-IMAGE-U8S4-ravi-PROD'', ''PDF-SEG-IMAGE-U8S5-ravi-PROD'', ''PDF-SEG-IMAGE-U8S6-ravi-PROD''] (the set the REG6 assembly consumed) + standards, git-blob pinned; fonts PatrickHand-Regular only; maker_run Production-1659 (REG6 claimer); chain_makers = REG6 maker + SEG-IMAGE makers [''TestB-0407'', ''TestB-0819'', ''Context-0821'', ''Context-1053'', ''Production-1053'', ''TestB-1055'', ''Production-1659'']; 13 lettered panel_ids, silent [''S6:P11'', ''S6:P14''] excluded, expected_pages 5 = pdfinfo; pair identical; type v16 current; round R24 unused for this type; minted_by ravi; accept_output false. Pass 2 owed by noema.'
+  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): input = DONE PDF-ASSEMBLE-U8-ravi-REG6 unit-08.pdf sha256 477f9acc2c11 + record.txt + pages.json of [''PDF-SEG-IMAGE-U8S1-ravi-R2'',
+    ''PDF-SEG-IMAGE-U8S2-ravi-PROD'', ''PDF-SEG-IMAGE-U8S3-ravi-PROD'', ''PDF-SEG-IMAGE-U8S4-ravi-PROD'', ''PDF-SEG-IMAGE-U8S5-ravi-PROD'', ''PDF-SEG-IMAGE-U8S6-ravi-PROD''] (the set the REG6 assembly consumed)
+    + standards, git-blob pinned; fonts PatrickHand-Regular only; maker_run Production-1659 (REG6 claimer); chain_makers = REG6 maker + SEG-IMAGE makers [''TestB-0407'', ''TestB-0819'', ''Context-0821'',
+    ''Context-1053'', ''Production-1053'', ''TestB-1055'', ''Production-1659'']; 13 lettered panel_ids, silent [''S6:P11'', ''S6:P14''] excluded, expected_pages 5 = pdfinfo; pair identical; type v16 current;
+    round R24 unused for this type; minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next1852
   at: '2026-12-18T00:00:58+00:00'
   verdict: clean
-  note: 'pass2 noema other side answering r-2038 (minted_by ravi routing A-519 accepted): pair identical input_sha, pass1 clean audit findings [], sources sha-match/producers DONE/held empty per Ravi critique evidence r-2038 verified pair input_sha + lifecycle PENDING fresh targeted, targets side-disjoint, current type version; readiness flip PENDING->CLAIMABLE inputs ready'
+  note: 'pass2 noema other side answering r-2038 (minted_by ravi routing A-519 accepted): pair identical input_sha, pass1 clean audit findings [], sources sha-match/producers DONE/held empty per Ravi critique
+    evidence r-2038 verified pair input_sha + lifecycle PENDING fresh targeted, targets side-disjoint, current type version; readiness flip PENDING->CLAIMABLE inputs ready'
   side: noema
 history:
 - 2026-12-17T22:19:06+00:00 PLANNED->PENDING minted
 - 2026-12-18T00:00:58+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1852 answering r-2038
+- 2026-12-18T00:13:07+00:00 CLAIMABLE->CLAIMED by TestB-1912
+skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
+skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-18T00:33:07+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

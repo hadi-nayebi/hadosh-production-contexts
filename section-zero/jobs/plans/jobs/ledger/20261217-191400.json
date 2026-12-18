@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "CLAIM-TestB-1912",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R24.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U8-ravi-R24 by TestB-1912 before work",
+  "enqueued_at": 1797552788.78738
+ }
+]
