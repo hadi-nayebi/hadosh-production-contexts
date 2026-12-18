@@ -146,6 +146,36 @@ def _strict_json(path):
     return json.load(open(path), object_pairs_hook=no_dup, parse_constant=no_const)
 
 def write(path, fm, body):
+    # GAPS-0036 C110: unknown lifecycle never lands through the engine.
+    # Census 2026-12-18 00:36: 1021 instances, 1 PUSH80-BUILT
+    # (PDF-ASSEMBLE-U11-ravi-PUSH80, hand-written) -- no OK_NEXT exit, so
+    # move() refuses every transition, picker/review/deps never count it,
+    # and all_inst yielded it silently: a built job invisible to every
+    # stream. write() is the one engine door every instance passes;
+    # refuse a lifecycle outside OK_NEXT so the mark must be a real
+    # state (repair = set a valid lifecycle, then write succeeds).
+    if isinstance(fm, dict) and "lifecycle" in fm and fm.get("lifecycle") not in OK_NEXT:
+        raise SystemExit(f"{fm.get('instance_id')}: lifecycle {fm.get('lifecycle')!r} is not a known state {sorted(OK_NEXT)} — use a real lifecycle via mint/state/review so picker, review and deps can see this instance")
+    # GAPS-0136 C110: a lifecycle CHANGE on an existing instance must
+    # carry its move() history mark. Every move() gate (verdict, claim,
+    # seal, readiness, kill, cascade, terminal) is bypassed by hand-
+    # setting fm["lifecycle"] and calling write() directly -- census
+    # 2026-12-18 01:36: 1027 instances, all gated states present by
+    # convention only. move() appends "<iso> OLD->NEW note" to history;
+    # require the appended history (beyond what is on disk) to start
+    # with OLD-> and end at ->NEW (seal chains CLAIMED->RUNNING->
+    # SUBMITTED in one write). New files (mint/redo), same-state
+    # writes, and repair from an unknown/absent lifecycle stay allowed.
+    if isinstance(fm, dict) and os.path.exists(path):
+        try: _old_fm, _ = read(path)
+        except BaseException: _old_fm = {}
+        _old, _new = _old_fm.get("lifecycle"), fm.get("lifecycle")
+        if _old in OK_NEXT and _new != _old:
+            _oh = _old_fm.get("history") if isinstance(_old_fm.get("history"), list) else []
+            _nh = fm.get("history") if isinstance(fm.get("history"), list) else []
+            _added = [str(h) for h in _nh[len(_oh):]] if len(_nh) > len(_oh) else []
+            if not (_added and f"{_old}->" in _added[0] and f"->{_new}" in _added[-1]):
+                raise SystemExit(f"{fm.get('instance_id')}: lifecycle {_old}->{_new} via write() with no move() history mark — use the engine hand-off (state/claim/seal/review/readiness/invalidate/cancel) so its gate and mark land on the instance")
     _READ_CACHE.pop(os.path.abspath(path), None)  # wake0353: never serve a pre-write parse
     os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = f"{path}.tmp{os.getpid()}"  # atomic replace: a concurrent reader never sees a half-written instance
@@ -161,12 +191,16 @@ def type_path(tid):
     return hits[0]
 
 def inst_path(iid): return os.path.join(INST, iid + ".md")
+_UNKNOWN_LIFECYCLE_WARNED = set()
 def all_inst():
     for p in sorted(glob.glob(os.path.join(INST, "*.md"))):
         try:
             fm, body = read(p)
         except (Exception, SystemExit) as e:  # FR2-2038 + wake2348: read() raises SystemExit (duplicate keys), which Exception missed — one bad instance crashed the picker
             print(f"WARN unreadable instance {p}: {str(e).splitlines()[0] if str(e) else e}", file=sys.stderr); continue
+        if fm.get("lifecycle") not in OK_NEXT and p not in _UNKNOWN_LIFECYCLE_WARNED:
+            _UNKNOWN_LIFECYCLE_WARNED.add(p)  # GAPS-0036: loud once per process, never silent, never spam (picker scans ~7x)
+            print(f"WARN unknown lifecycle {fm.get('lifecycle')!r} instance {p}: no OK_NEXT exit, invisible to picker/review/deps — repair to a real state", file=sys.stderr)
         yield p, fm, body
 
 def bucket(m):
@@ -1592,6 +1626,24 @@ def s256_keys(tfm):
             if tool in c: out |= set(keys)
     return out
 
+def killed_claimers(fm):
+    """A-697 (dashboard 2026-12-18 02:01, CAL2 second kill): workers whose
+    claim on THIS instance ended CLAIMED->KILLED with no seal
+    (claim-without-execution). Parsed from history claim/kill marks;
+    a claimer named on a kill line, or the last claimer before a kill
+    line, counts. Reactivation must go to a different worker."""
+    out, last = [], None
+    for h in fm.get("history") or []:
+        s = str(h)
+        m = re.search(r"->CLAIMED by (\S+)", s)
+        if m: last = m.group(1).strip("(),")
+        if "CLAIMED->KILLED" in s:
+            m2 = re.search(r"claimer (\S+)", s)
+            w = m2.group(1).strip("(),") if m2 else last
+            if w and w not in out: out.append(w)
+            last = None
+    return out
+
 def claim(iid, by, skill=None, style=None):
     with _ClaimLock(iid):
         return _claim_locked(iid, by, skill, style)
@@ -1600,6 +1652,12 @@ def _claim_locked(iid, by, skill=None, style=None):
     p = inst_path(iid); fm, body = read(p)
     if fm.get("lifecycle") != "CLAIMABLE": raise SystemExit(f"{iid} is {fm.get('lifecycle')}, not CLAIMABLE")
     if fm.get("redo_of") and by in (fm.get("not_by") or []): raise SystemExit(f"{iid}: {by} may not redo this (maker/failed worker)")
+    # A-697 claim-without-execution gate: a worker whose earlier claim on
+    # this instance was killed with no seal may not reclaim it; the
+    # reactivation goes to a different worker executing in the same wake
+    # (CAL2: Forward-1809 then Forward-0045 both claimed, neither sealed).
+    if by in killed_claimers(fm):
+        raise SystemExit(f"{iid}: {by} claimed this before and it was killed with no seal (claim-without-execution, A-697) — different worker must execute it")
     # ENGFIX2-1528: the claim itself enforces the GATE4 critique gate (pickable_state's rule), so a
     # direct `jobs.py claim` can never take a self-passed test round; lane_wake.claim_first turns this
     # refusal into a logged skip to the next candidate (A-414/A-415), never a wake abort.
@@ -2501,7 +2559,7 @@ def selftest():
     assert mint("T-VARY", dict(_tv, instance_id="TV-ravi-R3", run_kind="production",
         panel_id="P2", panel_ids='["P2"]')) == "TV-ravi-R3"; ok += 1  # C143 production repeat exempt
     assert mint("T-VARY", dict(_tv, instance_id="TV4-ravi-R1", scope={"unit": "unit-12", "segment": "p2"})) == "TV4-ravi-R1"; ok += 1
-    _iv, _ivb = read(inst_path("TV4-ravi-R1")); _iv["lifecycle"] = "INVALIDATED"; write(inst_path("TV4-ravi-R1"), _iv, _ivb)
+    _iv, _ivb = read(inst_path("TV4-ravi-R1")); _iv.setdefault("history", []).append("t " + str(_iv.get("lifecycle")) + "->INVALIDATED fixture"); _iv["lifecycle"] = "INVALIDATED"; write(inst_path("TV4-ravi-R1"), _iv, _ivb)
     assert mint("T-VARY", dict(_tv, instance_id="TV4-ravi-R2", scope={"unit": "unit-12", "segment": "p2"})) == "TV4-ravi-R2"; ok += 1  # C143 invalidated prior round does not block
     _tx = os.path.join(d, "src", "tx.json"); open(_tx, "w").write('{"beats": ["B022", "B035.1", "B036"]}')
     ok += expect_fail(mint, "T-FILL", {"instance_id": "BEATBAD", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "unit_transcript": _tx, "beat_ids": "B021,B022"})  # n-2212 off-by-one beat_id refused at mint (R8 shape)
@@ -2600,6 +2658,16 @@ def selftest():
                         "target_files": ["v.json"], "target_paths": ["/x"], "scope": {"unit": "u2"}})
     readiness("/"); claim("C", "w1")
     assert kill_scan(iso(now() + dt.timedelta(minutes=21))) == ["C"]; ok += 1                # killed at 2x bucket
+    # A-697 planted: CAL2-shaped history names both killed claimers;
+    # same worker reclaim refused, different worker claims.
+    _cal = {"history": ["t CLAIMABLE->CLAIMED by Forward-1809 (wake)", "t CLAIMED->KILLED kill-scan past kill_at, no seal",
+                        "t CLAIMABLE->CLAIMED by Forward-0045 (manual pick)", "t CLAIMED->KILLED kill-scan claimer Forward-0045 no seal"]}
+    assert killed_claimers(_cal) == ["Forward-1809", "Forward-0045"]; ok += 1
+    assert killed_claimers({"history": ["t CLAIMABLE->CLAIMED by w9", "t CLAIMED->SUBMITTED by w9"]}) == []; ok += 1
+    mint("T-FILL", {"instance_id": "K697", "objective": "k697", "source": [{"path": os.path.join(d, "src", "t.md")}], "target_files": ["k.json"], "target_paths": ["/x"], "scope": {"unit": "u7"}})
+    readiness("/"); claim("K697", "w1"); kill_scan(iso(now() + dt.timedelta(minutes=21)))
+    reactivate("K697", "different worker executes same wake"); ok += expect_fail(claim, "K697", "w1")  # killed claimer refused
+    claim("K697", "w7"); ok += 1                                                                     # different worker ok
     _kr = {"instance_id": "KILLREASON", "lifecycle": "RUNNING", "history": []}
     ok += expect_fail(move, _kr, "KILLED")                                                   # reasonless KILLED refused
     ok += expect_fail(move, _kr, "KILLED", "   ")                                            # whitespace-only reason refused
@@ -2657,6 +2725,22 @@ def selftest():
     _rm = {"instance_id": "RELEASEMARK", "lifecycle": "PLANNED", "history": [], "held_on": "stale"}
     move(_rm, "PENDING", "minted", via_pending=True, held_on="")
     assert _rm["held_on"] == ""; ok += 1  # mint explicit clear still exact
+    # GAPS-0036 C110: unknown lifecycle refused at write(), known/absent ok
+    import tempfile as _tf
+    _wp = os.path.join(_tf.mkdtemp(), "UNKNOWNMARK.md")
+    ok += expect_fail(write, _wp, {"instance_id": "UNKNOWNMARK", "lifecycle": "PUSH80-BUILT"}, "body")
+    assert not os.path.exists(_wp); ok += 1  # refusal writes nothing
+    write(_wp, {"instance_id": "UNKNOWNMARK", "lifecycle": "SUBMITTED"}, "body")
+    assert read(_wp)[0]["lifecycle"] == "SUBMITTED"; ok += 1  # repair to a real state lands
+    # GAPS-0136 C110: lifecycle change via write() needs the move() mark
+    _wm = {"instance_id": "WRITEMARK", "lifecycle": "IN_REVIEW", "history": ["t SUBMITTED->IN_REVIEW"]}
+    write(_wp, _wm, "body"); ok += 1  # same-state rewrite lands
+    ok += expect_fail(write, _wp, dict(_wm, lifecycle="DONE"), "body")  # hand-set verdict refused
+    ok += expect_fail(write, _wp, dict(_wm, lifecycle="DONE", history=_wm["history"] + ["t SUBMITTED->DONE"]), "body")  # wrong-origin mark refused
+    assert read(_wp)[0]["lifecycle"] == "IN_REVIEW"; ok += 1  # refusals wrote nothing
+    _wm2 = dict(_wm, history=list(_wm["history"])); move(_wm2, "DONE", "evidence", via_review=True)
+    write(_wp, _wm2, "body"); assert read(_wp)[0]["lifecycle"] == "DONE"; ok += 1  # engine move + write lands
+    ok += expect_fail(write, _wp, {"instance_id": "WRITEMARK", "history": _wm2["history"]}, "body")  # dropping lifecycle refused
     # BACKLOG-W2: ESCALATED exits — rehold to HELD (exact held_on note, strikes reset)
     # and kill to INVALIDATED with reason; reasonless both refused, nothing mutated.
     _er = {"instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}
@@ -2758,7 +2842,7 @@ def selftest():
     _hr = {"instance_id": "HELDREACT", "lifecycle": "HELD", "history": []}
     move(_hr, "CLAIMABLE", "attempt 2: changed", via_reactivate=True); assert _hr["lifecycle"] == "CLAIMABLE"; ok += 1  # HELD reactivate not blocked by readiness gate
     ok += expect_fail(reactivate, "C", "")                                                   # no unchanged re-run
-    reactivate("C", "split into two beats"); claim("C", "w1"); kill_scan(iso(now() + dt.timedelta(minutes=21)))
+    reactivate("C", "split into two beats"); claim("C", "w8"); kill_scan(iso(now() + dt.timedelta(minutes=21)))  # A-697: w1 killed-claimer refused, different worker w8
     ok += expect_fail(reactivate, "C", "estimate raised")                                     # killed twice -> escalated
     assert read(inst_path("C"))[0]["lifecycle"] == "ESCALATED"; ok += 1
     # watchdog1153 seal-race: note+deliverables in tree spares past-kill CLAIMED;
@@ -2845,7 +2929,7 @@ def selftest():
     ok += expect_fail(seal, "SEALGATE", _a2, "w1")  # A-556: reseal past CLAIMED refused, named lifecycle
     assert read(inst_path("SEALGATE"))[0]["seal_output"] == "plans/job_instances/SEALGATE/out.txt"; ok += 1  # no cwd prefix stored
     # GAPS-0336 C193: false-killed sealed instance returns only via unkill+evidence+reason
-    _fm, _b = read(inst_path("SEALGATE")); _fm["lifecycle"] = "KILLED"; write(inst_path("SEALGATE"), _fm, _b)
+    _fm, _b = read(inst_path("SEALGATE")); _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->KILLED fixture"); _fm["lifecycle"] = "KILLED"; write(inst_path("SEALGATE"), _fm, _b)
     _fm, _b = read(inst_path("SEALGATE")); ok += expect_fail(move, _fm, "SUBMITTED")  # plain KILLED->SUBMITTED refused
     ok += expect_fail(unkill, "SEALGATE", "oops")  # reason too short refused
     unkill("SEALGATE", "cross-side kill-scan raced the landed seal")
@@ -2857,7 +2941,7 @@ def selftest():
                     "deliverables": [{"kind": "note", "path": "plans/job_instances/UNKILL1/out.txt", "check": "true"}],
                     "scope": {"unit": "unkill"}})
     readiness("/"); claim("UNKILL1", "w1")
-    _fm, _b = read(inst_path("UNKILL1")); _fm["lifecycle"] = "KILLED"; write(inst_path("UNKILL1"), _fm, _b)
+    _fm, _b = read(inst_path("UNKILL1")); _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->KILLED fixture"); _fm["lifecycle"] = "KILLED"; write(inst_path("UNKILL1"), _fm, _b)
     ok += expect_fail(unkill, "UNKILL1", "no seal ever landed here")  # evidence-free unkill refused
     # tldr1247 F1: directory deliverable (briefs/) seals when non-empty, refuses when empty
     mint("T-FILL", {"instance_id": "SEALDIR", "objective": "s", "source": [{"path": os.path.join(d, "src", "t.md")}],
@@ -2875,7 +2959,7 @@ def selftest():
     mint("T-FILL", {"instance_id": "BLK1", "objective": "b", "source": [{"path": os.path.join(d, "src", "t.md"), "sha": "stale-pin"}],
                     "target_files": ["blk.json"], "target_paths": ["/x"], "scope": {"unit": "ublk"}})
     _p, _fm, _b = inst_path("BLK1"), *read(inst_path("BLK1"))
-    _fm["lifecycle"] = "BLOCKED"; _fm["held_on"] = "prompt fix landed upstream, awaiting reactivate"; _fm["claimed_head"] = "a" * 40; write(_p, _fm, _b)
+    _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->BLOCKED fixture"); _fm["lifecycle"] = "BLOCKED"; _fm["held_on"] = "prompt fix landed upstream, awaiting reactivate"; _fm["claimed_head"] = "a" * 40; write(_p, _fm, _b)
     ok += expect_fail(reactivate, "BLK1", "")                                                # empty change refused
     reactivate("BLK1", "upstream prompt fixed single-frame")
     _blk = read(inst_path("BLK1"))[0]
@@ -2887,7 +2971,7 @@ def selftest():
     e2 = mint("T-FILL", {"instance_id": "E2", "objective": "e", "source": [{"path": os.path.join(d, "src", "t.md")}], "target_files": ["w.json"], "target_paths": ["/y"], "depends_on_instances": ["E1"], "scope": {"unit": "u4"}})
     e3 = mint("T-FILL", {"instance_id": "E3", "objective": "e", "source": [{"path": os.path.join(d, "src", "t.md")}], "target_files": ["w.json"], "target_paths": ["/z"], "depends_on_instances": ["E2"], "scope": {"unit": "u5"}})
     assert sorted(invalidate("E1", "transcript amended")) == ["E1", "E2", "E3"]; ok += 1           # transitive invalidation
-    _p, _fm, _b = inst_path("BLK1"), *read(inst_path("BLK1")); _fm["lifecycle"] = "BLOCKED"; write(_p, _fm, _b)
+    _p, _fm, _b = inst_path("BLK1"), *read(inst_path("BLK1")); _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->BLOCKED fixture"); _fm["lifecycle"] = "BLOCKED"; write(_p, _fm, _b)
     assert invalidate("BLK1", "superseded by remint") == ["BLK1"] and read(inst_path("BLK1"))[0]["lifecycle"] == "INVALIDATED"; ok += 1  # queueR289 BLOCKED close path
     # GAPS-1936: cancel() cascades dependents to INVALIDATED, target CANCELLED
     mint("T-FILL", {"instance_id": "CX1", "objective": "c", "source": [{"path": os.path.join(d, "src", "t.md")}], "target_files": ["cx.json"], "target_paths": ["/cx"], "scope": {"unit": "ucx1"}})
@@ -2907,17 +2991,17 @@ def selftest():
     cap2 = mint("T-FILL", {"instance_id": "CAP2", "objective": "cap", "source": [{"path": os.path.join(d, "src", "t.md")}],
                         "target_files": ["cap2.json"], "target_paths": ["/x"], "scope": {"unit": "u9"},
                         "held_on": "unit-of-five cap: waits"})
-    _p, _fm, _b = inst_path("CAP2"), *read(inst_path("CAP2")); _fm["lifecycle"] = "PENDING"; write(_p, _fm, _b)
+    _p, _fm, _b = inst_path("CAP2"), *read(inst_path("CAP2")); _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->PENDING fixture"); _fm["lifecycle"] = "PENDING"; write(_p, _fm, _b)
     assert "CAP2" not in readiness("/") and read(inst_path("CAP2"))[0]["lifecycle"] == "HELD"; ok += 1  # queueR111 PENDING cap-hold -> HELD
     cap3 = mint("T-FILL", {"instance_id": "CAP3", "objective": "cap", "source": [{"path": os.path.join(d, "src", "t.md")}],
                         "target_files": ["cap3.json"], "target_paths": ["/x"], "scope": {"unit": "u10"}})
-    _p, _fm, _b = inst_path("CAP3"), *read(inst_path("CAP3")); _fm["lifecycle"] = "HELD"; _fm["held_on"] = ""; write(_p, _fm, _b)
+    _p, _fm, _b = inst_path("CAP3"), *read(inst_path("CAP3")); _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->HELD fixture"); _fm["lifecycle"] = "HELD"; _fm["held_on"] = ""; write(_p, _fm, _b)
     assert "CAP3" not in readiness("/") and read(inst_path("CAP3"))[0]["lifecycle"] == "HELD"; ok += 1  # queueR111 HELD empty held_on stays
     cap4 = mint("T-FILL", {"instance_id": "CAP4", "objective": "cap", "source": [{"path": os.path.join(d, "src", "t.md")}],
                         "target_files": ["cap4.json"], "target_paths": ["/x"], "scope": {"unit": "u11"},
                         "depends_on_instances": ["CAP1"]})
-    _p, _fm, _b = inst_path("CAP4"), *read(inst_path("CAP4")); _fm["lifecycle"] = "HELD"; _fm["held_on"] = "CAP1, " + os.path.join(d, "src", "t.md"); write(_p, _fm, _b)
-    _p, _fm, _b = inst_path("CAP1"), *read(inst_path("CAP1")); _fm["lifecycle"] = "DONE"; _fm["held_on"] = ""; write(_p, _fm, _b)
+    _p, _fm, _b = inst_path("CAP4"), *read(inst_path("CAP4")); _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->HELD fixture"); _fm["lifecycle"] = "HELD"; _fm["held_on"] = "CAP1, " + os.path.join(d, "src", "t.md"); write(_p, _fm, _b)
+    _p, _fm, _b = inst_path("CAP1"), *read(inst_path("CAP1")); _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->DONE fixture"); _fm["lifecycle"] = "DONE"; _fm["held_on"] = ""; write(_p, _fm, _b)
     assert "CAP4" in readiness("/") and read(inst_path("CAP4"))[0]["lifecycle"] == "CLAIMABLE"; ok += 1  # queueR111 spaced comma parts unlock
     write(os.path.join(TYPES, "json", "T-PH.md"), {"type_id": "T-PH", "kind": "atomic", "version": 1, "estimated_minutes": 5,
           "deliverables": [{"kind": "json_path", "path": "<unit file>#/x", "check": "python3 c.py --config <video config> --i <instance_id> $BEFORE_DIR"}],
@@ -2984,7 +3068,7 @@ def selftest():
     assert mint("T-STD", dict(_bf, instance_id="BF-R1", side="ravi")) == "BF-R1"; ok += 1
     # MAIN-2021p: an IN_REVIEW copy (own side chat reviewed, cross-review owed) is not a star yet:
     # it still counts toward the freeze, same in-flight set as pipeline depth (C110/C147)
-    _fm, _b = read(inst_path("BF-R1")); _fm["lifecycle"] = "IN_REVIEW"; write(inst_path("BF-R1"), _fm, _b)
+    _fm, _b = read(inst_path("BF-R1")); _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->IN_REVIEW fixture"); _fm["lifecycle"] = "IN_REVIEW"; write(inst_path("BF-R1"), _fm, _b)
     assert mint("T-STD", dict(_bf, instance_id="BF-IRA", side="ravi")) == "BF-IRA"; ok += 1
     ok += expect_fail(mint, "T-STD", dict(_bf, instance_id="BF-IRB", side="ravi"))
     os.environ["SZ_MINT_CAP"] = "999"
@@ -2992,7 +3076,7 @@ def selftest():
     # removed; review_deadline.py reassigns the review instead).
     _old31 = iso(now() - dt.timedelta(minutes=31))
     _fm, _b = read(inst_path("BF-1")); _fm["lifecycle"] = "SUBMITTED"
-    _fm["history"] = [f"{_old31} RUNNING->SUBMITTED"]; write(inst_path("BF-1"), _fm, _b)
+    _fm["history"] = list(_fm.get("history") or []) + ["t PENDING->SUBMITTED fixture", f"{_old31} RUNNING->SUBMITTED"]; write(inst_path("BF-1"), _fm, _b)
     assert mint("T-STD", dict(_bf, instance_id="SD-1")) == "SD-1"; ok += 1  # stale SUBMITTED does not block mint
     assert mint("T-STD", dict(_bf, instance_id="SD-2", side="ravi")) == "SD-2"; ok += 1  # either side
     _fm, _b = read(inst_path("BF-1")); _fm["history"] = [f"{iso(now())} RUNNING->SUBMITTED"]; write(inst_path("BF-1"), _fm, _b)
@@ -3104,7 +3188,7 @@ def selftest():
     assert read(_cp)[0]["lifecycle"] == "CLAIMABLE"; ok += 1
     open(_cp, "w").write("---\ninstance_id: CACHE\nlifecycle: HELD\nextra: padding-padding\n---\n# b\n")
     assert read(_cp)[0]["lifecycle"] == "HELD"; ok += 1
-    write(_cp, {"instance_id": "CACHE", "lifecycle": "PENDING"}, "# b\n")
+    write(_cp, {"instance_id": "CACHE", "lifecycle": "PENDING", "history": ["t HELD->PENDING fixture"]}, "# b\n")
     assert read(_cp)[0]["lifecycle"] == "PENDING"; ok += 1
     # Hadi 03:57 lane race: two concurrent claims on one instance -> exactly one wins
     import multiprocessing as _mp

@@ -1,0 +1,8 @@
+session_id: ctx-20261218-0217-agent
+02:19:30 step 1 RUN verify TLDR 0217 against fresh git fetch de6eb28462/e01be9980f, lane_wake exit3 output, worker session log
+02:19:30 step 1 EXIT 0 picked none confirmed, TLDR queued TLDR-0217 not yet at remote head, resp-debt 6, mint-on-empty 5 lead-only
+02:19:30 DECIDE accept flow none exit pass lesson none; empty queue is mint fault repeat A-301, resp-debt repeat A-473
+02:20:00 step 2 RUN lane_pair_check + lesson_exit_check + side_review check on 0217 pair
+02:20:10 step 2 EXIT 0 lane_pair PASS lesson OK side_review 0
+02:20:10 step 3 RUN team_post end-of-run + hq_append + jobcommit resp
+02:21:00 step 3 EXIT 0 team/HQ/jobcommit queued resp

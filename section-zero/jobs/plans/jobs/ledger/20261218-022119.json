@@ -1,0 +1,44 @@
+[
+ {
+  "job_id": "TLDR-0217",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0217-resp.md",
+   "hq/lane_wakeup/Context/20261218-0217-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-0217.md",
+   "hq/lane_wakeup/Context/20261218-0217.session.log",
+   "hq/team_ravi/context-20261218-0219__context__0219.md",
+   "jobs/ctx/TLDR-0217.md"
+  ],
+  "deletes": [],
+  "lines_added": 190,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup picked none",
+   "catalog/done: Context lane response 0217 accept/pass"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0217 team post",
+  "enqueued_at": 1797578331.528605
+ },
+ {
+  "job_id": "DASH0201b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "hq/_workclaims/jobs-engine.lock"
+  ],
+  "deletes": [],
+  "lines_added": 98,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-697 claim-without-execution gate killed_claimers selftest 619/619",
+  "enqueued_at": 1797578363.9632323
+ }
+]

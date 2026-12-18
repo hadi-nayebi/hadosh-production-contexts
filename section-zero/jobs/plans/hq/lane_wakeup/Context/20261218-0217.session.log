@@ -1,0 +1,11 @@
+session_id: ctx-worker-20261218-0217-40591-1542
+02:17:15 step 1 RUN git fetch repo muse/sz-jobs + read OPS-LANE-WAKEUP/RESPOND + previous 0213 pair
+02:17:15 step 1 EXIT 0 fetched de6eb28462, previous picked none exit3
+02:17:15 step 2 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+02:17:15 step 2 EXIT 0 seen ok, open list large, lens communication
+02:17:30 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0217 --side ravi --claim
+02:17:50 step 3 EXIT 3 NONE claimable, resp-debt 6, mint-on-empty 5 lead-only
+02:18:29 DECIDE picked none exit3; repeat A-301/A-473 not reworded; lens communication resp-debt
+02:18:29 step 4 RUN asks.py open to scratch + build TLDR 20261218-0217.md
+02:18:29 step 4 EXIT 0 TLDR built with open asks, lens, repeats
+02:19:00 step 5 RUN python3 plans/context/jobcommit.py TLDR-0217 Context wakeup picked none --files TLDR session asks --author ravi
