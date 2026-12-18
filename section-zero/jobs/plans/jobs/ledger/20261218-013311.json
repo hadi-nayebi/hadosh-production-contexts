@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-0130",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0130.md",
+   "hq/lane_wakeup/Context/20261218-0130.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 161,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wakeup 0130 picked none exit4 sole candidate Teamwork",
+  "enqueued_at": 1797575515.4771903
+ },
+ {
+  "job_id": "SWEEP-0133",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0130__context__0130.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

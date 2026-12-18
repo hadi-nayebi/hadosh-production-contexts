@@ -4248,3 +4248,10 @@
 {"ev": "add", "id": "A-678", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "delete+remint OPS-LANE-RESPOND-ravi-R14-R with valid front matter: landed file starts not_by: with no --- front matter, picker WARN unreadable x9 every wake and instance can never be claimed/reviewed; engine redo copy must pass front-matter/audit before landing", "evidence": "Production 0129 lane_wake exit4 WARN unreadable OPS-LANE-RESPOND-ravi-R14-R.md no front matter x9, file 10573 bytes starts not_by:, blob 44b05c5d at fresh head 141139cb4b, recount UNREADABLE 1", "concept": "C407", "ts": "2026-12-18T06:30:08Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T06:30:34Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T06:30:34Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T06:31:57Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T06:31:57Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T06:32:19Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "truth", "ts": "2026-12-18T06:32:20Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T06:32:26Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T06:32:26Z"}
+{"ev": "add", "id": "A-679", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Remint/repin PDF-FINAL100-U6 R10 pair when U6 stamp+apply chain live on raised sha>=99 (critique pass4 flagged both copies: C51 no skill pin, STAMPS/pdf_score absent, shared canonical targets)", "evidence": "TestB 0131 critique-fallback pass4 flagged PDF-FINAL100-U6-ravi-R10 (partner noema-R10 pass4 flagged 0128); dep PDF-STAMP80-U6-ravi-R10 HELD blind-safe raised PDF owed, unit-06 STAMPS.md absent", "concept": "NEW:PDF-FINAL100", "ts": "2026-12-18T06:33:06Z"}
