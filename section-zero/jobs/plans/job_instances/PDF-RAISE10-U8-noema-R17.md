@@ -100,8 +100,9 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U8-noema-R17
 type_version: 10
-lifecycle: HELD
-held_on: 'deliverable score check pin --source-consolidation-sha 2a96756f7cd33428dcc4f1084d0e0160664e89fe0b5b4581ad7b052d0b71760d != sha256 e84f06d2c0aaa67c8e67f2956030724a44aba4476a626a9c7f72b820b131a7ef of pinned plans/context/units/unit-08/consolidation_v2.json oid 0cd6fd80; owner delete+remint pair clean (same defect ravi copy), never hand-repair check'
+lifecycle: INVALIDATED
+held_on: deliverable score check pin --source-consolidation-sha 2a96756f7cd33428dcc4f1084d0e0160664e89fe0b5b4581ad7b052d0b71760d != sha256 e84f06d2c0aaa67c8e67f2956030724a44aba4476a626a9c7f72b820b131a7ef
+  of pinned plans/context/units/unit-08/consolidation_v2.json oid 0cd6fd80; owner delete+remint pair clean (same defect ravi copy), never hand-repair check
 objective: 'Test round R17 PDF-RAISE10 v10 (accept_output false): raise unit-08 V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf (sha256 477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9,
   PatrickHand-only) honestly by >= min(pdf_raise_min 5, 79 - work) using its producer consolidation plans/context/units/unit-08/consolidation_v2.json (gate work 68.5 excl reserved fresh_check/approval,
   id+unit bearing; score_source ver v2); fresh raw 63.9 (PDF-FRESH-CHECK-U8-ravi-R23 done 0.639) below 80; pre-stamp raise -- unit-08 has no HADI_FEEDBACK (RAISE10 runs before PDF-STAMP80), so every change
@@ -177,19 +178,29 @@ critique:
   by: ravi-main
   at: '2026-12-18T09:47:33+00:00'
   verdict: clean
-  note: 'pass1 minting side critiqued twice: (a) delete+remint R16 n-2822 neighbour absent, R17 neighbour landed U7 push80 bece7f02, STANDARDS 0223e06e current, identical input_sha 45485dd2 both, deps DONE, targets side-disjoint absent, neighbours.txt both; first mint attempts refused queueR273 unsuffixed build-log/neighbours.txt, fixed via suffixed deliverables + neighbours target, not hand-repaired instance. (b) mint_input_gate OK both, mint_critique audit p0 clean both, all 8 source pins blob-match fresh git 80e68f92. Pass2 owed noema.'
+  note: 'pass1 minting side critiqued twice: (a) delete+remint R16 n-2822 neighbour absent, R17 neighbour landed U7 push80 bece7f02, STANDARDS 0223e06e current, identical input_sha 45485dd2 both, deps DONE,
+    targets side-disjoint absent, neighbours.txt both; first mint attempts refused queueR273 unsuffixed build-log/neighbours.txt, fixed via suffixed deliverables + neighbours target, not hand-repaired instance.
+    (b) mint_input_gate OK both, mint_critique audit p0 clean both, all 8 source pins blob-match fresh git 80e68f92. Pass2 owed noema.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next0375
   at: '2026-12-18T09:53:44+00:00'
   verdict: clean
-  note: 'pass2 noema targeted CLEAN: PDF-RAISE10-U8-noema-R17 pri9 v10 ravi-minted delete+remint R16 neighbour-absent; identical input_sha 45485dd27815 both copies same objective/source/scope, source pins 8/8 oid exact fresh (neighbour unit-07-push80 b540abf2 landed, STANDARDS.draft 0223e06e current), deps ASSEMBLE-U8-ravi-REG6 DONE + LEGIBILITY-U8-ravi-R24 DONE pass fail_count 0 bound 477f9acc, consolidation_v2 id+unit bearing, chain_makers filled, targets side-disjoint absent fresh (neighbours.txt minted both), held_on empty, pass1 clean, no MISSING, skill_sha a3dd52eed574 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  note: 'pass2 noema targeted CLEAN: PDF-RAISE10-U8-noema-R17 pri9 v10 ravi-minted delete+remint R16 neighbour-absent; identical input_sha 45485dd27815 both copies same objective/source/scope, source pins
+    8/8 oid exact fresh (neighbour unit-07-push80 b540abf2 landed, STANDARDS.draft 0223e06e current), deps ASSEMBLE-U8-ravi-REG6 DONE + LEGIBILITY-U8-ravi-R24 DONE pass fail_count 0 bound 477f9acc, consolidation_v2
+    id+unit bearing, chain_makers filled, targets side-disjoint absent fresh (neighbours.txt minted both), held_on empty, pass1 clean, no MISSING, skill_sha a3dd52eed574 injected-body verified recomputed
+    equal both copies; PENDING->CLAIMABLE'
   side: noema
 minted_by: ravi
 history:
 - 2026-12-18T09:47:10+00:00 PLANNED->PENDING minted
 - 2026-12-18T09:53:44+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0375
-- '2026-12-18T10:01:02+00:00 CLAIMABLE->HELD noema-pipeline-next0380 execution attempt: sources 8/8 oid exact fresh skill injected-body verified, built raised PDF locally renders read cold footers description p2 clock p3 frames p4 comic p5 rise 5.75, checks legibility/changes/note PASS but score check FAILS by construction: deliverable score check pin --source-consolidation-sha 2a96756f7cd33428dcc4f1084d0e0160664e89fe0b5b4581ad7b052d0b71760d != sha256 e84f06d2c0aaa67c8e67f2956030724a44aba4476a626a9c7f72b820b131a7ef of pinned plans/context/units/unit-08/consolidation_v2.json oid 0cd6fd80; owner delete+remint pair clean (same defect ravi copy), never hand-repair check; also description p2 changed-pixel 0.0046 < 0.005 fixable on remint with wider p2 footers; partials not merged, no seal'
+- '2026-12-18T10:01:02+00:00 CLAIMABLE->HELD noema-pipeline-next0380 execution attempt: sources 8/8 oid exact fresh skill injected-body verified, built raised PDF locally renders read cold footers description
+  p2 clock p3 frames p4 comic p5 rise 5.75, checks legibility/changes/note PASS but score check FAILS by construction: deliverable score check pin --source-consolidation-sha 2a96756f7cd33428dcc4f1084d0e0160664e89fe0b5b4581ad7b052d0b71760d
+  != sha256 e84f06d2c0aaa67c8e67f2956030724a44aba4476a626a9c7f72b820b131a7ef of pinned plans/context/units/unit-08/consolidation_v2.json oid 0cd6fd80; owner delete+remint pair clean (same defect ravi copy),
+  never hand-repair check; also description p2 changed-pixel 0.0046 < 0.005 fixable on remint with wider p2 footers; partials not merged, no seal'
+- '2026-12-18T10:03:36+00:00 HELD->INVALIDATED manifesto-C 05:00 blocked-clear: same mint fault both copies, score check pins unit-10 consolidation sha 2a96756f for unit-08 (actual e84f06d2); batch flaw
+  delete+remint pair clean, never hand-repair; remint owner mint stream/main'
 held_since: '2026-12-18T10:01:02+00:00'
 ---
 

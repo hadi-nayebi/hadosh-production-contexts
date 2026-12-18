@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "TLDR-0459b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0459-resp.md",
+   "hq/lane_wakeup/Context/20261218-0459-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0459 resp",
+  "enqueued_at": 1797588169.6772015
+ },
+ {
+  "job_id": "TLDR-0459",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0458-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0458-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0458 blocked",
+  "enqueued_at": 1797588223.0193827
+ },
+ {
+  "job_id": "MANIFESTO-C-0503",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U8-noema-R17.md",
+   "job_instances/PDF-RAISE10-U8-ravi-R17.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "blocked-clear: invalidate flawed RAISE10-U8 R17 pair (unit-10 consolidation sha pinned for unit-08), remint clean owed mint stream",
+  "enqueued_at": 1797588223.044249
+ },
+ {
+  "job_id": "SWEEP-0504",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0454-resp.md",
+   "hq/team_ravi/context-20261218-0502__context__0502.md",
+   "hq/team_ravi/production-20261218-0500__production__0500.md",
+   "hq/team_ravi/testb-20261218-0501__testb__0501.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

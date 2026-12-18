@@ -4708,3 +4708,11 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T10:00:33Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T10:00:33Z"}
 {"ev": "add", "id": "A-770", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0454 resp (exit: none, a1-a3 routed Ravi-main, no lesson/diagnosis) and stamp the 5 offered cross-reviews: R39/R38 GREEN, diagnose R7 missing resp session log, REG17 cite-root, SEG-DRAFT-U7S1 balloons shell syntax; paired resp exit pass+lesson or fail+diagnosis, gates exit 0", "evidence": "Production 0500 lane_wake exit4 NONE claimable, 5 cross-reviews still SUBMITTED, checks rerun R39/R38 GREEN R7/REG17/SEG-DRAFT FAIL, 20261218-0454-resp.md exit: none; same class A-766/A-767", "concept": "C407", "ts": "2026-12-18T10:02:30Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T10:02:41Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T10:02:42Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T10:03:10Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-18T10:03:10Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T10:04:09Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T10:04:09Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T10:04:16Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "growth", "ts": "2026-12-18T10:04:16Z"}

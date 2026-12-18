@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U8-ravi-R17
 type_version: 10
-lifecycle: BLOCKED
+lifecycle: INVALIDATED
 held_on: step3 score check pins unit-10 consolidation sha 2a96756f for unit-08 raise; honest unit-08 consolidation refused unit changed unit-10->unit-08; mint fault delete+remint both R17 copies
 objective: 'Test round R17 PDF-RAISE10 v10 (accept_output false): raise unit-08 V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf (sha256 477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9,
   PatrickHand-only) honestly by >= min(pdf_raise_min 5, 79 - work) using its producer consolidation plans/context/units/unit-08/consolidation_v2.json (gate work 68.5 excl reserved fresh_check/approval,
@@ -197,8 +197,11 @@ history:
 - 2026-12-18T09:55:20+00:00 CLAIMABLE->CLAIMED by Production-0454
 - 2026-12-18T09:58:16+00:00 CLAIMED->BLOCKED step3 score check pins unit-10 consolidation sha 2a96756f for unit-08 raise; honest unit-08 consolidation refused unit changed unit-10->unit-08; mint fault delete+remint
   both R17 copies
+- '2026-12-18T10:03:30+00:00 BLOCKED->INVALIDATED manifesto-C 05:00 blocked-clear: mint fault, score check pins unit-10 consolidation sha 2a96756f for unit-08 (actual e84f06d2); batch flaw delete+remint
+  pair clean, never hand-repair; remint owner mint stream/main'
 held_since: '2026-12-18T09:58:16+00:00'
-kill_at: '2026-12-18T10:15:20+00:00'
+kill_at: '2026-12-18T10:20:34+00:00'
+paused_minutes: 5.2
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
