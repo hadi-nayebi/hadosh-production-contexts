@@ -1,0 +1,33 @@
+[
+ {
+  "job_id": "CLAIM-Context-0635",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U7-ravi-REG7.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-ASSEMBLE-U7-ravi-REG7 by Context-0635 before work",
+  "enqueued_at": 1797593858.0723312
+ },
+ {
+  "job_id": "SWEEP-0639",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-0636__testb__0636.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
