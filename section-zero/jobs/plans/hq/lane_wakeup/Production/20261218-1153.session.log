@@ -1,0 +1,14 @@
+session_id: prod1153-20261218-worker-01
+11:53:30 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+11:53:40 step 1 EXIT 0 fetch ok fa7f9dd0; prev 1151 paired
+11:53:40 step 2 RUN cat plans/hq/lane_wakeup/Production/20261218-1151.md and -resp.md; asks seen/open/lens
+11:54:00 step 2 EXIT 0 prev 1151 picked none exit:none resp; asks open 169 lens growth
+11:54:00 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1153 --side ravi --run-kind production --claim
+11:54:10 step 3 EXIT 4 NONE claimable resp-debt3 skipped noema R25
+11:54:10 step 4 RUN python census job_instances lifecycle/run_kind/side + fresh git ls-tree Production 1151 + R25 state
+11:55:00 step 4 EXIT 0 census production DONE266 HELD37 claimable0 submitted0; test SUBMITTED1 ravi R25 IN_REVIEW1 ravi U8-R26; fresh 2d069396 1151 wake+log no resp
+11:55:00 DECIDE picked none exit4 caught up; no duplicate ask, A-928 repeats for 1151 resp class
+11:55:00 step 5 RUN write TLDR 20261218-1153.md + jobcommit TLDR-P1153
+11:55:20 step 5 EXIT 0 TLDR written
+11:55:20 step 6 RUN python3 plans/context/jobcommit.py TLDR-P1153 "Production 1153 picked none caught up R25 review owed" --files plans/hq/lane_wakeup/Production/20261218-1153.md plans/hq/lane_wakeup/Production/20261218-1153.session.log plans/hq/asks.jsonl --author ravi
+11:55:25 step 6 EXIT 0 QUEUED TLDR-P1153 depth 2

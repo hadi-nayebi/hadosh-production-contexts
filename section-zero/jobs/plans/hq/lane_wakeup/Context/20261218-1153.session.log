@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261218-1153-66094
+11:53:32 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%H %ci %s" FETCH_HEAD
+11:53:34 step 1 EXIT 128
+11:53:34 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+11:53:34 step 2 EXIT 0
+11:53:34 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+11:53:34 step 3 EXIT 0
+11:53:34 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+11:53:34 step 4 EXIT 0
+11:53:52 step 5 RUN git fetch retry + asks open to scratch + lane_wake --claim
+11:54:03 step 5 EXIT lane_wake done see scratch
+11:54:10 step 6 RUN census lifecycle counts + RAISE10 states
+11:54:10 step 6 EXIT 0 census
+DECIDE picked none exit4, no owed Context review: ravi copies own-side, noema U7 side skip, mint lead-only
+11:54:42 step 7 RUN write TLDR 20261218-1153.md + critique bound lines
+11:54:43 step 7 EXIT 0 TLDR written bound lines once
+11:54:55 step 8 RUN python3 plans/context/jobcommit.py TLDR-1153 Context wakeup picked none --files TLDR session.log --author ravi
+11:54:57 step 8 EXIT jobcommit see output
