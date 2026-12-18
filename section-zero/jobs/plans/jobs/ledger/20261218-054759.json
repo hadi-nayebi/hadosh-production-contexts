@@ -1,0 +1,85 @@
+[
+ {
+  "job_id": "CLAIM-Production-0544",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R7-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim OPS-LANE-RESPOND-noema-R7-R by Production-0544 before work",
+  "enqueued_at": 1797590772.904717
+ },
+ {
+  "job_id": "ESC-ALARM-ESC-0143-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73599.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-18 06:16 EST (62028)",
+  "enqueued_at": 1797590803.006986
+ },
+ {
+  "job_id": "ESC-ALARM-ESC-0243-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73646.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-18 06:16 EST (62028)",
+  "enqueued_at": 1797590804.8448179
+ },
+ {
+  "job_id": "ESC-ALARM-ESC-0413-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73740.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-18 06:16 EST (62028)",
+  "enqueued_at": 1797590806.0133276
+ },
+ {
+  "job_id": "SWEEP-0547",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0540-resp.md",
+   "hq/team_ravi/production-20261218-0544__production__0544.md",
+   "plan/GLOSSARY.md",
+   "plan/LIFECYCLE_GAPS.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

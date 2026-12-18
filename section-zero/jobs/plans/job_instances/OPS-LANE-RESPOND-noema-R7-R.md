@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R7-R
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R7 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered Context R4 wakeup report (Ravi primary lane, near-empty queue pick), never responded to (report plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R4.md,
   produced by OPS-LANE-WAKEUP-ravi-R4); response judged against git. Same report both sides. Minted per Hadi 2026-12-17 12:48/13:06 100-job order.'
@@ -137,7 +137,6 @@ critique:
     targets side-disjoint, dep WAKEUP-ravi-R4 DONE, tldr Context TEST-OPS-LANE-WAKEUP-ravi-R4 exists (7989ccec, not source-pinned; 4/4 source pins match), resp target absent; no defect found, readiness
     flip PENDING->CLAIMABLE inputs ready'
   side: noema
-claimed_head: ''
 killed_count: 1
 not_by:
 - noema-pipeline-next0360
@@ -153,9 +152,13 @@ attempt_history:
 history:
 - 2026-12-18T10:14:32+00:00 PLANNED->PENDING redo of OPS-LANE-RESPOND-noema-R7
 - 2026-12-18T10:14:56+00:00 PENDING->CLAIMABLE inputs ready
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+- 2026-12-18T10:46:12+00:00 CLAIMABLE->CLAIMED by Production-0544
+claimed_by: Production-0544
+claimed_at: '2026-12-18T10:46:12+00:00'
+kill_at: '2026-12-18T11:06:12+00:00'
+run_by_other_side: ravi-Production after 31m claim deadline
+paired_makers:
+- Production
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

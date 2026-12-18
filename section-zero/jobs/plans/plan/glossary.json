@@ -1502,10 +1502,10 @@
    "source": "engine",
    "where": "seal_validator.py",
    "status": "PARTIAL",
-   "evidence": "GAPS-0336: jobs_rel collapses plans/plans/ double prefix in seal_output+history, selftest 324/324; landed verification owed next run (LIFECYCLE_GAPS row 15); rechecked 2026-12-17 08:36 fresh git cea588c66 (mint_critique C40-C42 gates landed 7141e62c9/41ad5e08e/49053cd84) + glossary_link no failures since 12:40Z + newest lane runs sampled (Production 0834/Context 0835 picked none exit 4, ravi claimable-ahead 0/0), status holds; rechecked 2026-12-18 05:36 local synced tree (git fetch skipped: repo execution-risk notice; last counted head 76576ab8a1 04:43, lane_wakeup dirs 05:35-05:38, PIPELINE generated 07:47Z claimable0 stars48/505, glossary_link failures 09:58Z C318/C449 + 10:08Z C312/C446 already PARTIAL/DESCRIBED, multitask 11/38 cron bodies, no new Hadi msg since 04:36), status holds",
+   "evidence": "GAPS-0536: write() refuses SUBMITTED missing claimed_by/done_at/seal_output; kill-scan flip+unkill stamp missing seal marks from evidence (core/jobs/jobs.py, selftest 668/668, side_review 34/34, census 1073 SUBMITTED 2/2 marked by convention); GAPS-0436 gate absent fresh git e7e271b70b; seal still PARTIAL for other hand-offs",
    "aliases": "",
    "id": "C114",
-   "last_checked": "2026-12-18T05:40"
+   "last_checked": "2026-12-18T05:45"
   },
   {
    "term": "Submit record path",
