@@ -3680,3 +3680,5 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T01:36:06Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T01:36:12Z"}
 {"ev": "add", "id": "A-559", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "fix PDF-SEGMENT-U8-noema-REG12 C54 video_json resolve-pin pair via engine before claimable (critique pass1 flagged Production 2032)", "evidence": "mint_critique audit C54 STANDARDS.draft.json sha 51d0bd76 without embedded video_json/video_json_sha pair; critique ENG-critique-20353002 queued", "concept": "C311", "ts": "2026-12-18T01:36:22Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-18T01:37:13Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "growth", "ts": "2026-12-18T01:37:13Z"}

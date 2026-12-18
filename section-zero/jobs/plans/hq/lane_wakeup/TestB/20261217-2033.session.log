@@ -1,0 +1,20 @@
+session_id: TestB-worker-20261217-2033-bb6ccd90
+20:33:48 step 1 RUN git fetch muse/sz-jobs + prev lane files + asks seen/open/lens
+20:33:51 step 1 EXIT 0 fetch+asks done
+20:33:58 step 2 RUN read prev 2030 TLDR+resp head
+20:33:58 step 2 EXIT 0 prev pair present
+20:34:06 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2033 --side ravi --claim
+20:34:12 step 3 EXIT 0 lane_wake claim
+20:34:26 step 4 RUN read instance+partner fm, submit, pages
+20:34:27 step 4 EXIT 0 instance read
+20:34:35 step 5 RUN jobs.py run-checks PDF-SEG-IMAGE-U14S1-noema-REG7 + pages diff
+20:34:48 step 5 EXIT 0 checks+diff done
+20:35:11 step 6 RUN draft bold check + pages summary + owed streams
+20:35:11 step 6 EXIT 0 draft+owed read
+20:35:35 DECIDE viewed P1-P4 plates: P1 warm workshop, P2 dark-void boats, P3 dark tray arrows, P4 dark glossy arrows; cohesion claim in submit overstates, partner flags mixed
+20:35:35 step 7 RUN asks.py add bold-span divergence
+20:35:50 step 7 EXIT 0 ask added
+20:36:24 step 8 RUN write TLDR 20261217-2033.md
+20:36:25 step 8 EXIT 0 TLDR written
+20:36:34 step 9 RUN jobcommit TLDR-B2033
+20:36:34 step 9 EXIT 0 queued via jobcommit below
