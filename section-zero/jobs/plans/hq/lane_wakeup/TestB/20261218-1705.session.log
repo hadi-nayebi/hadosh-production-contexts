@@ -1,0 +1,17 @@
+session_id: testb-1705-2bcaf698
+17:06:02 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+17:06:08 step 1 EXIT 0
+17:06:08 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+17:06:09 step 2 EXIT 0
+17:06:09 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+17:06:10 step 3 EXIT 0
+17:06:10 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+17:06:10 step 4 EXIT 0
+17:06:38 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1705 --side ravi --claim
+17:07:38 step 5 EXIT 5
+17:08:34 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S1P1-noema-REG12
+17:08:35 step 6 EXIT 0
+17:09:42 step 7 RUN grep pins + sha256sum STANDARDS.draft.json briefs/P1.txt
+17:09:42 step 7 EXIT 0 standards_sha 02ed877b55a3 != f7d817700202, composition_ref_sha 263ee3875354 != a2e3b6094c6b, lifecycle PENDING
+17:09:42 DECIDE picked none: lane_wake exit5 offered only critique pass1 on REG12 already recorded clean x2 and flagged x2 (1659 evidence); re-recording would duplicate, pair flawed by git-oid pins, delete+remint owed A-1014, never hand-repair
+17:10:54 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1705 wakeup --files plans/hq/lane_wakeup/TestB/20261218-1705.md plans/hq/lane_wakeup/TestB/20261218-1705.session.log --author ravi

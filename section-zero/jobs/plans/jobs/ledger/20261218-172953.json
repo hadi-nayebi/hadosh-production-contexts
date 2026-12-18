@@ -1,0 +1,266 @@
+[
+ {
+  "job_id": "TLDR-1642b",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2300.lock",
+   "hq/inbox_ravi/_alloc/r-2301.lock",
+   "hq/inbox_ravi/r-2301.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 399,
+  "lines_removed": 346,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: wake1642 note r-2301 + share r-2300 + ledger/asks/hourly"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake1642 note r-2301 + share r-2300 + ledger/asks",
+  "enqueued_at": 1797631515.2722628
+ },
+ {
+  "job_id": "TLDR-1660",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1659-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1659-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1659 accept",
+  "enqueued_at": 1797631528.4714732
+ },
+ {
+  "job_id": "TLDR-1701",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1701.md",
+   "hq/lane_wakeup/Context/20261218-1701.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context1701 critique REG12 duplicate flagged",
+  "enqueued_at": 1797631550.7995722
+ },
+ {
+  "job_id": "TLDR-P1702",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1702.md",
+   "hq/lane_wakeup/Production/20261218-1702.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 62,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1702 wakeup: production caught up, REG12 critique duplicate verified flagged",
+  "enqueued_at": 1797631572.9764895
+ },
+ {
+  "job_id": "NOTE-COMP",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2303.lock",
+   "hq/inbox_ravi/r-2303.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-2303 URGENT Hadi PDF competition",
+  "enqueued_at": 1797631638.9030256
+ },
+ {
+  "job_id": "TLDR-B1705",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1705.md",
+   "hq/lane_wakeup/TestB/20261218-1705.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1705 wakeup picked none REG12 flagged critique re-offered",
+  "enqueued_at": 1797631910.377978
+ },
+ {
+  "job_id": "TLDR-1706",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1705-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1705-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1705 accept",
+  "enqueued_at": 1797632054.7581122
+ },
+ {
+  "job_id": "TLDR-1707",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1707.md",
+   "hq/lane_wakeup/Context/20261218-1707.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context1707-critique-REG12-duplicate-flagged",
+  "enqueued_at": 1797632185.3574548
+ },
+ {
+  "job_id": "TLDR-B1714",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1714.md",
+   "hq/lane_wakeup/TestB/20261218-1714.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1714 picked none",
+  "enqueued_at": 1797632394.861609
+ },
+ {
+  "job_id": "TLDR-P1709",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1709.md",
+   "hq/lane_wakeup/Production/20261218-1709.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1709 wakeup: production caught up, REG12 duplicate critique flagged already",
+  "enqueued_at": 1797632447.8599458
+ },
+ {
+  "job_id": "TLDR-1715",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1714-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1714-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1714 accept",
+  "enqueued_at": 1797632505.0800295
+ },
+ {
+  "job_id": "LIAISON-1713",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261218-1720-2__liaison__1720.md",
+   "hq/team_ravi/liaison-20261218-1720__liaison__1720.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 1713 audit A-1015",
+  "enqueued_at": 1797632509.769866
+ },
+ {
+  "job_id": "MANIFESTO-1710",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG12.md",
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG12.md"
+  ],
+  "deletes": [
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG12.md",
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG12.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 591,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "invalidate+delete REG12 pair whole (n-2986 sha-form flag), REG13 is the remint; manifesto 17:00",
+  "enqueued_at": 1797632541.6562552
+ },
+ {
+  "job_id": "SWEEP-1729",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2302.md",
+   "hq/inbox_ravi/r-2304.md",
+   "hq/lane_wakeup/Context/20261218-1701-resp.md",
+   "hq/lane_wakeup/Context/20261218-1707-resp.md",
+   "hq/lane_wakeup/Production/20261218-1702-resp.md",
+   "hq/lane_wakeup/Production/20261218-1709-resp.md",
+   "hq/team_ravi/context-20261218-1706__context__1706.md",
+   "hq/team_ravi/context-20261218-1717__context__1717.md",
+   "hq/team_ravi/production-20261218-1707__production__1707.md",
+   "hq/team_ravi/production-20261218-1722__production__1722.md",
+   "hq/team_ravi/testb-20261218-1705__testb__1705.md",
+   "hq/team_ravi/testb-20261218-1713__testb__1713.md",
+   "hq/team_ravi/testb-20261218-1721__testb__1721.md"
+  ],
+  "deletes": [],
+  "lines_added": 167,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]

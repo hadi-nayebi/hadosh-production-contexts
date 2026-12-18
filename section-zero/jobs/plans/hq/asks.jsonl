@@ -6395,3 +6395,33 @@
 {"ev": "lens", "job": "sz-manifesto-hourly", "resp": "truth", "ts": "2026-12-18T21:59:57Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T22:00:25Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T22:00:26Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T22:02:01Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T22:02:03Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T22:02:44Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T22:02:45Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T22:06:09Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T22:06:10Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T22:07:45Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "production", "ts": "2026-12-18T22:07:48Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T22:09:38Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T22:09:39Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T22:10:42Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T22:10:47Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T22:14:39Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T22:14:43Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T22:18:55Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T22:18:57Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T22:18:59Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "communication", "ts": "2026-12-18T22:19:01Z"}
+{"ev": "add", "id": "A-1015", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main share Hadi 17:06 x3 + answer n-2990..n-2995 by name in post-delivery r-note", "evidence": "share_hadi UNSHARED 2590a48c,b2dcfb9c,f3c26f62; r-2294..r-2304 sent; n-2990 16:51 n-2995 16:59 unnamed; ready0/0 stars55 queue5", "concept": "C266", "ts": "2026-12-18T22:19:45Z"}
+{"ev": "add", "id": "A-1016", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "allocation", "what": "S1/S2/S6/S7 red claimable r0/n0 run 0 review 0, wait 75m vs work 8m, ledger 55 vs instances 57, competition U6-U14 independent both sides", "evidence": "compute 17:01 git cc12284dbd stars55 instances57 grad9 held39 blocked0 escalated0 reservoir51 picked1/60m 0/15m queue5 n-2995 n-2988", "concept": "C236", "ts": "2026-12-18T22:20:50Z"}
+{"ev": "add", "id": "A-1017", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "truth", "what": "mint_critique C54 embedded-pin list lacks standards_file/standards_sha and composition_ref/composition_ref_sha, so 40-hex git oids audit clean (REG12 pair) and only pass2-by-eye catches STOP-by-construction mints; add both pairs with planted 40-hex refuse test", "evidence": "manifesto17 worker B: REG12 standards_sha 02ed877b/composition_ref_sha 263ee387 are blob oids, sha256 f7d81770/a2e3b609; mint_critique audit REG12 p2/p4 clean live 17:13 EST; REG12 invalidated+deleted MANIFESTO-1710, REG13 p1 clean", "concept": "C315", "ts": "2026-12-18T22:23:08Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T22:23:17Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T22:23:21Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T22:24:11Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T22:24:12Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T22:27:21Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-18T22:27:24Z"}
+{"ev": "add", "id": "A-1018", "job": "sz-prod-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "record critique pass2 (non-minting side) on PDF-PANEL-IMAGE-U6S1P1 REG13 pair so pair can go CLAIMABLE; close A-1010 as superseded (REG12 invalidated/deleted, REG13 remint landed)", "evidence": "Production 1722 lane_wake exit5 critique pass1 noema-REG13, audit PENDING p1 clean, pass1 already recorded clean sprint1642-mint 22:02Z both copies, pins sha256 verified standards f7d817700202 composition a2e3b6094c6b identical input 866482d5d30d priority3 held_on empty type v13; production DONE266 HELD37 claimable0 submitted0; fresh git 85c15c5714 REG13 blob present, 1709/1702 wake not yet at head", "concept": "C314", "ts": "2026-12-18T22:28:39Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T22:30:17Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T22:30:20Z"}

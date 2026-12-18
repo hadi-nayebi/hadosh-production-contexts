@@ -1,0 +1,14 @@
+session_id: prod-worker-20261218-1709-dccd1f1c
+17:09:40 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + plans AGENTS + previous 1702 wake/resp
+17:09:40 step 1 EXIT 0 fresh head 85c15c5714, previous REG12 duplicate critique
+17:10:41 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+17:11:08 step 2 EXIT 0 asks seen/open 187 open lens=production
+17:11:08 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1709 --side ravi --run-kind production --claim
+17:13:21 step 3 EXIT 5 lane_wake output in scratch/prod1709-lanewake.txt
+17:13:46 step 4 RUN mint_critique audit REG12 + instance critique/pins + census + fresh git 1702 landing
+17:18:43 step 4 EXIT 0 audit p4 clean false-clean, REG12 pass1 clean x2 pass2 flagged pass1 flagged, duplicate not recorded
+17:18:43 step 5 RUN sha256sum standards+brief, production census, fresh git 1702 landing check
+17:18:43 step 5 EXIT 0 sha256 f7d817700202/a2e3b6094c6b vs git-oid pins; prod DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted0; fresh 85c15c5714 has 1656 pair, 1702 not yet
+DECIDE duplicate critique pass1 not re-recorded (A-380); production caught up, no MINT ask; capacity to PDF competition/graduation under A-1007
+17:20:23 step 6 RUN critique TLDR x2 (bound lines once, stamps/checks/commit shapes, asks/lens/streams present) + jobcommit TLDR-P1709
+17:20:23 step 6 EXIT 0 TLDR critique x2 pass, committing

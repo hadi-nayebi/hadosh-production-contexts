@@ -1,0 +1,20 @@
+session_id: ctx-1707-worker-94b7410e
+17:08:33 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+17:08:42 step 1 EXIT 128 fresh fetch
+17:09:18 step 2 RUN git fetch retry after shallow.lock cleared
+17:09:21 step 2 EXIT 0 fresh fetch retry
+17:09:38 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+17:09:39 step 3 EXIT 0 asks captured
+17:09:59 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1707 --side ravi --claim
+17:12:16 step 4 EXIT 5 lane_wake claim
+17:12:46 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S1P1-noema-REG12; grep critique fields REG12 pair
+17:12:53 step 5 EXIT 0 audit+critique fields
+17:13:20 step 6 RUN sed critique records REG12 pair + lifecycle/held
+17:13:20 step 6 EXIT 0 critique records read
+17:14:14 step 7 RUN sha256sum brief+STANDARDS vs REG12 pins
+17:14:14 DECIDE critique pass1 flagged already recorded Context 21:46:59Z and pass2 flagged noema 21:39:02Z; re-recording duplicates, no new record; delete+remint owed A-991
+17:14:14 step 7 EXIT 0 pins git oids 263ee387/02ed877b vs sha256 verified
+17:15:12 step 8 RUN write TLDR 20261218-1707.md
+17:15:13 step 8 EXIT 0 TLDR written
+17:15:44 step 9 RUN python3 plans/context/jobcommit.py TLDR-1707 Context1707-critique-REG12-duplicate-flagged --files TLDR+log+asks --author ravi
+17:16:25 step 9 EXIT 0 jobcommit TLDR-1707

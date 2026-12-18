@@ -1,0 +1,38 @@
+session_id: prod-worker-20261218-1702-e673d050
+17:02:43 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+17:02:44 step 1 EXIT 0 seen
+17:02:44 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr | tail -30
+17:02:45 step 2 EXIT 0 🔴 REPEATED A-898 WORKER · repair Production 1039 resp (exit: none, a1-a3 routed, no lesson/diagnosis) with paired resp exit pass+lesson or fail+diagnosis, gates
+17:02:45 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+17:02:45 step 3 EXIT 0 truth
+17:02:45 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1702 --side ravi --run-kind production --claim
+17:03:21 step 4 EXIT 5 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+17:03:43 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S1P1-noema-REG12
+17:03:47 step 5 EXIT 0 PDF-PANEL-IMAGE-U6S1P1-noema-REG12            PENDING    p4 clean
+17:03:47 step 6 RUN grep -R -n -E 'critique|REG12' plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG12.md plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG12.md 2>/dev/null | head -60
+17:03:47 step 6 EXIT 0 plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG12.md:93:  path: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG12/P1-plate.png
+17:03:47 step 7 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod1702-asks.txt; wc -l ~/workspace/scratch/prod1702-asks.txt; head -2 ~/workspace/scratch/prod1702-asks.txt; tail -5 ~/workspace/scratch/prod1702-asks.txt
+17:03:48 step 7 EXIT 0 187 /home/hatch/workspace/scratch/prod1702-asks.txt
+17:03:48 step 8 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%h %ci %s' FETCH_HEAD && git ls-tree -r --name-only FETCH_HEAD | grep -E 'lane_wakeup/Production/20261218-16(51|56)' | head -20
+17:03:58 step 8 EXIT 0 cc12284dbd 2026-12-18 22:02:01 +0000 batch 17:01:58: 1 jobs (+25 -0 lines, 4 files)
+17:03:58 step 9 RUN python3 - <<'PY2'
+import glob,re,collections
+c=collections.Counter(); prod=collections.Counter()
+for f in glob.glob('plans/job_instances/*.md'):
+    t=open(f,errors='ignore').read(4000)
+    lc=re.search(r'^lifecycle: (\S+)',t,re.M); rk=re.search(r'^run_kind: (\S+)',t,re.M)
+    if lc: c[lc.group(1)]+=1
+    if lc and rk and rk.group(1)=='production': prod[lc.group(1)]+=1
+print('all',dict(c)); print('production',dict(prod))
+PY2
+17:04:00 step 9 EXIT 0 all {'INVALIDATED': 8, 'DONE': 103, 'KILLED': 2, 'CANCELLED': 4}
+17:04:41 step 10 RUN grep -n -E '^(lifecycle|run_kind|minted_by|priority|held_on|objective):' plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG12.md plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG12.md
+17:04:41 step 10 EXIT 0 plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG12.md:130:lifecycle: PENDING
+17:04:41 step 11 RUN grep -R -l 'PDF-PANEL-IMAGE-U6S1P1-noema-REG12' plans/hq/ plans/core/jobs/ 2>/dev/null | head -20; grep -R -n 'REG12' plans/hq/asks.jsonl 2>/dev/null | tail -3
+17:04:51 step 11 EXIT 0 plans/hq/team_ravi/context-20261218-1650__context__1650.md
+17:04:51 step 12 RUN python3 -c "import glob,re,collections; prod=collections.Counter(); test=collections.Counter(); [ (prod if (re.search(r'^run_kind: production',open(f,errors='ignore').read(),re.M)) else test).update([re.search(r'^lifecycle: (\\S+)',open(f,errors='ignore').read(),re.M).group(1)]) if re.search(r'^lifecycle: (\\S+)',open(f,errors='ignore').read(),re.M) else None for f in glob.glob('plans/job_instances/*.md')]; print('production',dict(prod)); print('test/other',dict(test))"
+17:04:53 step 12 EXIT 0 production {'DONE': 266, 'REJECTED': 5, 'INVALIDATED': 10, 'HELD': 37, 'CANCELLED': 5}
+17:05:31 step 13 RUN sha256sum plans/context/STANDARDS.draft.json plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.txt
+17:05:31 step 13 EXIT 0 f7d817700202098d0ee408c0d717dc0a9a46651acc3a1a2204db740f7111db29  plans/context/STANDARDS.draft.json
+17:05:31 DECIDE critique pass1 on REG12 not re-recorded: already clean x2 and flagged x2 (pass2 noema, pass1 Context); pair pins are git oids not sha256, delete+remint owed A-1014/A-991, never hand-repair
+17:05:31 DECIDE production caught up claimable0 submitted0, no production MINT ask; capacity to direct-PDF/graduation A-1007
