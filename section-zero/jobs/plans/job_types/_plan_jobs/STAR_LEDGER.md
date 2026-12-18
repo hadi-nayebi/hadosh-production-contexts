@@ -1,6 +1,6 @@
 # Star ledger — 5 stars to graduate
 
-Generated 2026-12-18T16:34:04.596247+00:00 from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. Stars 52 · graduated 9/101 · 453 stars to go. Catalog: 101 counted + 2 unlisted drafts (OPS-LANE-TLDR, TLDR-NOEMA); star denominator 505.
+Generated 2026-12-18T17:26:42.772276+00:00 from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. Stars 52 · graduated 9/101 · 453 stars to go. Catalog: 101 counted + 2 unlisted drafts (OPS-LANE-TLDR, TLDR-NOEMA); star denominator 505.
 
 ## Stars
 
@@ -67,7 +67,7 @@ Generated 2026-12-18T16:34:04.596247+00:00 from git (`muse/sz-jobs`), by `_plan_
 | 2 | PDF-SEG-CONTEXT | 5/5 | yes | yes | 105 | 2 | v12 | none | 14 |
 | 3 | PDF-SEG-DRAFT | 5/5 | yes | yes | 90 | 4 | v19 | v19 | 28 |
 | 4 | PDF-PANEL-IMAGE | 5/5 | yes | yes | 214 | 0 | v13 | v12, v13 | 16 |
-| 5 | OPS-LANE-WAKEUP | 1/5 | no | no | 20 | 1 | v15 | none | 24 |
+| 5 | OPS-LANE-WAKEUP | 1/5 | no | no | 22 | 1 | v15 | none | 24 |
 | 6 | OPS-LANE-RESPOND | 0/5 | no | no | 30 | 4 | v16 | v15, v16 | 19 |
 | 7 | PDF-SEG-IMAGE | 5/5 | yes | yes | 85 | 0 | v13 | v13 | 18 |
 | 8 | PDF-ASSEMBLE | 5/5 | yes | yes | 54 | 1 | v16 | none | 18 |
@@ -78,7 +78,7 @@ Generated 2026-12-18T16:34:04.596247+00:00 from git (`muse/sz-jobs`), by `_plan_
 | 13 | PDF-FINAL100 | 0/5 | no | no | 30 | 0 | v11 | v11 | 11 |
 | 14 | PDF-FRESH-CHECK | 5/5 | yes | yes | 87 | 0 | v13 | none | 10 |
 | 15 | PDF-LEGIBILITY | 5/5 | yes | yes | 128 | 4 | v17 | none | 16 |
-| 16 | PDF-RAISE10 | 5/5 | NO — confirmation owed | no | 44 | 0 | v10 | none | 16 |
+| 16 | PDF-RAISE10 | 5/5 | NO — confirmation owed | no | 46 | 0 | v10 | none | 16 |
 | 17 | PDF-STAMP80 | 0/5 | no | no | 27 | 0 | v11 | v11 | 12 |
 | 18 | UNIT-PDF | 0/5 | no | no | 2 | 0 | v11 | none | 1 |
 
@@ -563,6 +563,8 @@ Generated 2026-12-18T16:34:04.596247+00:00 from git (`muse/sz-jobs`), by `_plan_
 | OPS-LANE-WAKEUP-ravi-R11 | v15 | CANCELLED | untimed | 51d0bd76,167ebc3f,88d53d2d,b57ba357 | - | - |
 | OPS-LANE-WAKEUP-ravi-R12 | v15 | DONE | 2.6 | 639904e5,167ebc3f,88d53d2d,b57ba357 | 02:24 | noema-pipeline-next0240:yes |
 | OPS-LANE-WAKEUP-noema-R12 | v15 | DONE | 6.0 | 639904e5,167ebc3f,88d53d2d,b57ba357 | 02:25 | ravi-Context-agent:yes |
+| OPS-LANE-WAKEUP-ravi-R13 | v15 | PENDING | untimed | 02ed877b,7984f163,167ebc3f,88d53d2d,b57ba357 | - | - |
+| OPS-LANE-WAKEUP-noema-R13 | v15 | PENDING | untimed | 02ed877b,7984f163,167ebc3f,88d53d2d,b57ba357 | - | - |
 | OPS-LANE-RESPOND-ravi-R1 | v14 | INVALIDATED | untimed | adc2efa6,167ebc3f,94df39f0,aa1d4c01 | - | - |
 | OPS-LANE-RESPOND-noema-R1 | v14 | INVALIDATED | untimed | 443b3db7,167ebc3f,94df39f0,aa1d4c01 | - | - |
 | OPS-LANE-RESPOND-ravi-R2 | v14 | REJECTED | 6.8 | 443b3db7,167ebc3f,94df39f0,aa1d4c01 | 01:47 | ravi-Context-agent:no |
@@ -1119,8 +1121,10 @@ Generated 2026-12-18T16:34:04.596247+00:00 from git (`muse/sz-jobs`), by `_plan_
 | PDF-RAISE10-U7-noema-R23 | v10 | DONE | untimed | 0223e06e,91210ec5,61e0cb44,f730640b,ff33f44e,17085365 | 07:44 | ravi-testb-agent:yes |
 | PDF-RAISE10-U10-ravi-R24 | v10 | DONE | 12.6 | 0223e06e,1947d6ce,a72582c3,714e32c2,61e0cb44,8b9cd91c,cbea9284,de96f032 | 11:03 | noema-pipeline-next0780:yes |
 | PDF-RAISE10-U10-noema-R24 | v10 | DONE | untimed | 0223e06e,1947d6ce,a72582c3,714e32c2,61e0cb44,8b9cd91c,cbea9284,de96f032 | 11:11 | ravi-TestB-agent:yes |
-| PDF-RAISE10-U7-ravi-R25 | v10 | SUBMITTED | 4.0 | 02ed877b,7da6d8ee,fdfa79f6,e2fb6eb2,3f8c6c12,61e0cb44,31b88d50,d97b76aa | 11:30 | - |
-| PDF-RAISE10-U7-noema-R25 | v10 | CLAIMABLE | untimed | 02ed877b,7da6d8ee,fdfa79f6,e2fb6eb2,3f8c6c12,61e0cb44,31b88d50,d97b76aa | - | - |
+| PDF-RAISE10-U7-ravi-R25 | v10 | DONE | 4.0 | 02ed877b,7da6d8ee,fdfa79f6,e2fb6eb2,3f8c6c12,61e0cb44,31b88d50,d97b76aa | 11:30 | noema-pipeline-next0840:yes |
+| PDF-RAISE10-U7-noema-R25 | v10 | IN_REVIEW | untimed | 02ed877b,7da6d8ee,fdfa79f6,e2fb6eb2,3f8c6c12,61e0cb44,31b88d50,d97b76aa | 12:22 | - |
+| PDF-RAISE10-U8-ravi-R26 | v10 | DONE | 3.2 | 02ed877b,5ea493c1,26d354f3,3f8c6c12,1947d6ce,61e0cb44,749080f6,f0e9b352 | 11:45 | noema-pipeline-next0820:yes |
+| PDF-RAISE10-U8-noema-R26 | v10 | DONE | untimed | 02ed877b,5ea493c1,26d354f3,3f8c6c12,1947d6ce,61e0cb44,749080f6,f0e9b352 | 12:10 | ravi-TestB-agent:yes |
 | PDF-STAMP80-U6-ravi-R1 | v11 | CANCELLED | untimed | adc2efa6,8a862e03,35f58203 | - | - |
 | PDF-STAMP80-U6-noema-R1 | v11 | CANCELLED | untimed | adc2efa6,8a862e03,35f58203 | - | - |
 | PDF-STAMP80-U6-ravi-R2 | v11 | INVALIDATED | untimed | 443b3db7,8a862e03,5bad382d | - | - |
@@ -1153,23 +1157,23 @@ Generated 2026-12-18T16:34:04.596247+00:00 from git (`muse/sz-jobs`), by `_plan_
 
 ## Totals
 
-- Runs: 1064 (318 untimed) · failed rounds 24 · copies pending other side 284
-- Cost: worker-minutes per star 43.71 (runs only; cross-reviews and owner fixes carry no start stamp yet, so they are not in this number)
-- Runs per star 20.46 · fix versions per star 0.13
+- Runs: 1068 (321 untimed) · failed rounds 24 · copies pending other side 285
+- Cost: worker-minutes per star 43.77 (runs only; cross-reviews and owner fixes carry no start stamp yet, so they are not in this number)
+- Runs per star 20.54 · fix versions per star 0.13
 - Duration: mean wall-minutes per star 178.5 (round start or previous star → star, waits included)
 - Peak concurrent runs measured 7
 
 ## Projection (estimate)
 
-- Throughput across open jobs together: 0.37–0.87 stars per wall-hour (middle 0.38).
-- 453 stars to go → about 517.8–1238.2 wall-hours (middle 1195.7), if the rate holds. An estimate, not a commitment.
+- Throughput across open jobs together: 0.36–0.87 stars per wall-hour (middle 0.38).
+- 453 stars to go → about 517.8–1245.9 wall-hours (middle 1195.7), if the rate holds. An estimate, not a commitment.
 - Ceiling if all three open jobs keep one round in flight at the measured per-star pace: 0.95 stars/h → about 476.7 wall-hours. Not reached yet: rounds have mostly waited on reviews and fixes, not run side by side.
-- Based on 52 stars, 318 untimed run(s); first rounds of easy PDF jobs, so later jobs may be slower.
+- Based on 52 stars, 321 untimed run(s); first rounds of easy PDF jobs, so later jobs may be slower.
 
 ## Capacity check
 
 - Model: 3 open jobs × (2 runs + 2 cross-reviews) = up to 12 concurrent workers; measured peak concurrent runs 7.
-- Machine now: load 5.64 on 4 CPUs = 141% (ceiling 80%) → over ceiling.
+- Machine now: load 3.57 on 4 CPUs = 89% (ceiling 80%) → over ceiling.
 
 ## How the estimate is computed
 

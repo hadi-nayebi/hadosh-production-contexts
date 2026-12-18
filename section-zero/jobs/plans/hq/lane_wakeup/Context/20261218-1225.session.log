@@ -1,0 +1,9 @@
+session_id: ctx-worker-202612181225-4a854661
+12:25:00 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + asks seen/lens
+12:25:00 step 1 EXIT 0 FETCH_HEAD 5326a7245b63 lens production
+12:25:06 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1225 --side ravi --claim
+12:25:28 step 2 EXIT 0 REVIEW PDF-RAISE10-U7-noema-R25 cross-review fallback resp-debt 8
+12:25:32 step 3 RUN python3 plans/core/jobs/jobs.py run-checks PDF-RAISE10-U7-noema-R25
+12:26:30 step 3 EXIT 0 run-checks 5/5 CHECKS GREEN score_rise 5.95
+12:26:30 DECIDE cross-review evidence supports yes; worker does not stamp, agent stamps
+12:26:40 step 4 RUN write TLDR 20261218-1225.md + jobcommit TLDR-1225

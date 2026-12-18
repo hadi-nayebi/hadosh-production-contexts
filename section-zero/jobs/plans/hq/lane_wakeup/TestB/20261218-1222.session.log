@@ -1,0 +1,51 @@
+session_id: 03cc3adc-ee11-4d86-8867-4ce480298c60
+12:23:23 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%H %ci %s' FETCH_HEAD
+12:23:26 step 1 EXIT 0 74592459b982626c88fe35ee049ba74419ec22e1 2026-12-18 17:23:00 +0000 batch 12:22:52: 2 jobs (+64 -0 lines, 5 files)
+12:23:30 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; echo ---OPEN---; python3 plans/hq/asks.py open --job sz-testb-lane-tldr | head -n 60; echo ---LENS---; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+12:23:30 step 2 EXIT 0 seen
+12:23:38 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb-1222-asks.txt 2>&1; wc -l ~/workspace/scratch/testb-1222-asks.txt; head -n 2 ~/workspace/scratch/testb-1222-asks.txt; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+12:23:38 step 3 EXIT 0 109 /home/hatch/workspace/scratch/testb-1222-asks.txt
+12:23:47 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1222 --side ravi --claim > ~/workspace/scratch/testb-1222-lane.txt 2>&1; echo EXIT:$?; cat ~/workspace/scratch/testb-1222-lane.txt
+12:23:58 step 4 EXIT 0 EXIT:0
+12:24:04 step 5 RUN grep -E '^(instance_id|type_id|type_version|lifecycle|claimed_by|claimed_at|done_at|side_review|reviewed|maker_run|objective):' plans/job_instances/PDF-RAISE10-U7-noema-R25.md; echo ---PARTNER---; grep -E '^(instance_id|type_version|lifecycle|claimed_by|done_at|side_review):' plans/job_instances/PDF-RAISE10-U7-ravi-R25.md 2>&1; echo ---FILES---; ls -l plans/context/units/unit-07/unit-07-raise10-noema-r25.pdf plans/context/units/unit-07/RAISE10_7753d78efebec60ffff899f33b5f79e3f796c5c15dac1cb6bbe3f093afa8756a-noema-r25.md plans/job_instances/PDF-RAISE10-U7-noema-R25.files/submit.md 2>&1; echo ---SUBMIT---; cat plans/job_instances/PDF-RAISE10-U7-noema-R25.files/submit.md
+12:24:04 step 5 EXIT 0 type_id: PDF-RAISE10
+12:24:09 step 6 RUN sed -n '1,120p' plans/job_instances/PDF-RAISE10-U7-noema-R25.md; echo ===RAISE===; cat plans/context/units/unit-07/RAISE10_7753d78efebec60ffff899f33b5f79e3f796c5c15dac1cb6bbe3f093afa8756a-noema-r25.md; echo ===PARTNER_SUBMIT===; cat plans/job_instances/PDF-RAISE10-U7-ravi-R25.files/submit.md 2>&1
+12:24:09 step 6 EXIT 0 ---
+12:24:17 step 7 RUN python3 - <<'PY'
+import subprocess, yaml, pathlib
+t=pathlib.Path('plans/job_instances/PDF-RAISE10-U7-noema-R25.md').read_text()
+fm=yaml.safe_load(t.split('---')[1])
+print('lifecycle',fm.get('lifecycle'),'claimed_by',fm.get('claimed_by'),'side_review',fm.get('side_review'))
+for i,d in enumerate(fm['deliverables'],1):
+    r=subprocess.run(d['check'],shell=True,text=True,capture_output=True)
+    print(i,d['kind'],d['path'],'EXIT',r.returncode)
+    print((r.stdout+r.stderr).strip()[:600])
+PY
+12:24:59 step 7 EXIT 0 lifecycle IN_REVIEW claimed_by noema-pipeline-next0855 side_review {'by': 'noema-pipeline-next0855-review', 'verdict': 'yes', 'evidence': 'sample 5 claims 0 wrong renders viewed cold pair ravi-R25 DON
+12:25:10 step 8 RUN cd ~/workspace/section-zero/repo && git show FETCH_HEAD:section-zero/jobs/plans/context/units/unit-07/unit-07-raise10-noema-r25.pdf > ~/workspace/section-zero/polish/plans/context/units/unit-07/unit-07-raise10-noema-r25.pdf && git show FETCH_HEAD:section-zero/jobs/plans/context/units/unit-07/RAISE10_7753d78efebec60ffff899f33b5f79e3f796c5c15dac1cb6bbe3f093afa8756a-noema-r25.build.log > ~/workspace/section-zero/polish/plans/context/units/unit-07/RAISE10_7753d78efebec60ffff899f33b5f79e3f796c5c15dac1cb6bbe3f093afa8756a-noema-r25.build.log && sha256sum ~/workspace/section-zero/polish/plans/context/units/unit-07/unit-07-raise10-noema-r25.pdf && cat ~/workspace/section-zero/polish/plans/context/units/unit-07/RAISE10_7753d78efebec60ffff899f33b5f79e3f796c5c15dac1cb6bbe3f093afa8756a-noema-r25.build.log
+12:25:17 step 8 EXIT 0 c2b2ed57aa05b1a5aadfc108f607b405fc06a4cf6ed34257cf0a5b88a872029d  /home/hatch/workspace/section-zero/polish/plans/context/units/unit-07/unit-07-raise10-noema-r25.pdf
+12:25:28 step 9 RUN python3 plans/core/jobs/pdf_raise10_check.py score --unit-dir plans/context/units/unit-07 --source-pdf plans/context/units/unit-07/unit-07-raise10-ravi-r23.pdf --source-sha 7753d78efebec60ffff899f33b5f79e3f796c5c15dac1cb6bbe3f093afa8756a --source-consolidation plans/context/units/unit-07/consolidation-raise10-ravi-r23.json --source-consolidation-sha b87143293a42df864fd842679d9af34e30b79c4065669f6d3b76fb038a57e123 --new-pdf plans/context/units/unit-07/unit-07-raise10-noema-r25.pdf --new-consolidation plans/context/units/unit-07/consolidation-raise10-noema-r25.json --build-log plans/context/units/unit-07/RAISE10_7753d78efebec60ffff899f33b5f79e3f796c5c15dac1cb6bbe3f093afa8756a-noema-r25.build.log --raise-file plans/context/units/unit-07/RAISE10_7753d78efebec60ffff899f33b5f79e3f796c5c15dac1cb6bbe3f093afa8756a-noema-r25.md --standards plans/context/STANDARDS.draft.json --build-entry plans/core/pdf/build_unit_pdf.py; echo SCORE_EXIT:$?; python3 plans/core/jobs/pdf_raise10_check.py readers 2>&1 | tail -n 20; echo READERS_EXIT:${PIPESTATUS[0]}
+12:25:31 step 9 EXIT 2 PASS
+12:25:36 step 10 RUN ls plans/core/jobs/pdf_fresh_check.py plans/core/jobs/pdf_checks.py plans/core/jobs/stamp_check.py plans/core/jobs/composite_check.py 2>&1; python3 plans/core/jobs/pdf_raise10_check.py readers plans/core/jobs/pdf_fresh_check.py plans/core/jobs/pdf_checks.py plans/core/jobs/stamp_check.py plans/core/jobs/composite_check.py; echo READERS_EXIT:$?
+12:25:36 step 10 EXIT 0 plans/core/jobs/composite_check.py
+12:25:45 step 11 RUN python3 - <<'PY'
+import json
+a=json.load(open('plans/context/units/unit-07/consolidation-raise10-ravi-r23.json'))
+b=json.load(open('plans/context/units/unit-07/consolidation-raise10-noema-r25.json'))
+def flat(x,p=''):
+    if isinstance(x,dict):
+        for k,v in x.items(): yield from flat(v,p+'/'+str(k))
+    elif isinstance(x,list):
+        for i,v in enumerate(x): yield from flat(v,p+f'[{i}]')
+    else: yield p,x
+fa=dict(flat(a)); fb=dict(flat(b))
+for k in sorted(set(fa)|set(fb)):
+    if fa.get(k)!=fb.get(k): print(k,fa.get(k),'->',fb.get(k))
+PY
+echo ---; grep -E 'score_rise|work' plans/job_instances/PDF-RAISE10-U7-ravi-R25.md | head
+12:25:45 step 11 EXIT 0 /items[0]/done 0.6 -> 0.85
+12:26:09 DECIDE cross-review evidence supports yes: 5/5 checks after git-blob sync, rise 5.95 under cap, partner DONE same input; worker does not stamp
+12:26:09 step 12 RUN write TLDR 20261218-1222.md
+12:26:32 step 12 EXIT 0 TLDR written 3536 bytes
+12:26:32 step 13 RUN python3 plans/context/jobcommit.py TLDR-B1222 'TestB 1222 cross-review PDF-RAISE10-U7-noema-R25 evidence 5/5' --files plans/hq/lane_wakeup/TestB/20261218-1222.md plans/hq/lane_wakeup/TestB/20261218-1222.session.log plans/hq/asks.jsonl --author ravi
+12:26:35 step 13 EXIT 0 2026-12-18 12:26:35 QUEUED TLDR-B1222 report/done: TestB 1222 cross-review PDF-RAISE10-U7-noema-R25 evidence 5/5 (4 files, depth 1)
