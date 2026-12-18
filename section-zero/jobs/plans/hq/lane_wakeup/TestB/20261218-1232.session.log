@@ -1,0 +1,10 @@
+session_id: testb-worker-75b68d54d773-20261218-1232
+12:32:39 step 1 RUN git fetch repo muse/sz-jobs + asks seen/open/lens + prev TLDR/resp read
+12:32:52 step 1 EXIT 0 fetch head a7555f26a9f9; asks seen exit0; open head-truncated brokenpipe; lens growth
+12:32:52 step 2 RUN asks open to file count + lane_wake --lane TestB --worker TestB-1232 --side ravi --claim
+12:33:20 step 2 EXIT 4 NONE claimable; noema R50 side-skipped, ravi R50 own-side SUBMITTED, 5 lead-only UNIT-PDF entries; asks open 109
+12:33:20 step 3 RUN census lifecycle + critique state
+12:33:38 step 3 EXIT 0 census CLAIMABLE1(noema R50) PENDING2(R13 pair pass2 owed noema) SUBMITTED1(ravi R50 own-side, cross-review owed other side per picker) IN_REVIEW0 CLAIMED0
+12:33:46 step 4 RUN asks add repeat A-921 MINT
+12:33:56 step 4 EXIT 0 A-921 existing open, not re-added
+12:33:56 step 5 RUN write TLDR 20261218-1232.md + jobcommit TLDR-B1232
