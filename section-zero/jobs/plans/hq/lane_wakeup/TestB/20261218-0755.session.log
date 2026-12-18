@@ -1,0 +1,38 @@
+session_id: worker-testb-20261218-0755-59d26a4d
+07:58:41 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+07:58:44 step 1 EXIT 0 b836bc15b810
+07:58:56 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr && python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb0755/asks_open.txt; wc -l ~/workspace/scratch/testb0755/asks_open.txt; head -n 3 ~/workspace/scratch/testb0755/asks_open.txt
+07:58:56 step 2 EXIT 0 seen
+07:59:10 step 3 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+07:59:10 step 3 EXIT 0 allocation
+07:59:43 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0755 --side ravi --claim > ~/workspace/scratch/testb0755/claim.txt 2>&1; echo exit:$?; cat ~/workspace/scratch/testb0755/claim.txt
+07:59:57 step 4 EXIT 0 exit:0
+08:00:43 step 5 RUN cat plans/hq/lane_wakeup/TestB/20261218-0745-resp.md; echo ===INSTANCE-LOCAL===; sed -n "1,60p" plans/job_instances/PDF-RAISE10-U7-noema-R23.md
+08:00:43 step 5 EXIT 0 [LANE RESPONSE] TestB 0745
+08:01:05 step 6 RUN python3 - <<PY
+import re
+t=open("plans/job_instances/PDF-RAISE10-U7-noema-R23.md").read()
+fm=t.split("---")[1]
+for k in ["instance_id","type_version","lifecycle","claimed_by","claimed_at","done_at","objective","source","target_files","report_file","lane","lead","maker_run","attempts"]:
+    m=re.search(rf"^{k}:.*$",fm,re.M)
+    print(m.group(0)[:400] if m else k+": MISSING")
+print("=== deliverables block ===")
+i=fm.find("deliverables:")
+print(fm[i:i+6000] if i>=0 else "none")
+PY
+08:01:05 step 6 EXIT 0 instance_id: PDF-RAISE10-U7-noema-R23
+08:01:21 step 7 RUN ls -l plans/context/units/unit-07/unit-07-raise10-noema-r23.pdf plans/context/units/unit-07/RAISE10_7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3f3fdb09-noema-r23.md plans/context/units/unit-07/RAISE10_7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3f3fdb09-noema-r23.build.log plans/job_instances/PDF-RAISE10-U7-noema-R23.files/submit.md 2>&1; grep -E "^(lifecycle|claimed_by):" plans/job_instances/PDF-RAISE10-U7-ravi-R23.md | head -4
+08:01:22 step 7 EXIT 0 ls: cannot access 'plans/context/units/unit-07/RAISE10_7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3f3fdb09-noema-r23.md': No such file or directo
+08:01:35 step 8 RUN ls -l plans/context/units/unit-07/*noema-r23* plans/job_instances/PDF-RAISE10-U7-noema-R23.files/; echo ===submit===; cat plans/job_instances/PDF-RAISE10-U7-noema-R23.files/submit.md; echo ===raise-md===; cat plans/context/units/unit-07/RAISE10_*-noema-r23.md; echo ===buildlog===; cat plans/context/units/unit-07/RAISE10_*-noema-r23.build.log
+08:01:35 step 8 EXIT 0 -rw-rw---- 1 root nogroup     248 Dec 18 07:48 plans/context/units/unit-07/RAISE10_7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09-noema-r23.bu
+08:01:43 step 9 RUN python3 plans/core/jobs/jobs.py run-checks --live PDF-RAISE10-U7-noema-R23 > ~/workspace/scratch/testb0755/checks.txt 2>&1; echo exit:$?; cat ~/workspace/scratch/testb0755/checks.txt
+08:02:49 step 9 EXIT 0 exit:0
+08:02:57 step 10 RUN sha256sum plans/context/units/unit-07/unit-07-raise10-noema-r23.pdf; pdftotext -layout plans/context/units/unit-07/unit-07-raise10-noema-r23.pdf - | grep -iE "seeded|movement|comic style|pull back" | head -12; echo ===partner===; ls plans/context/units/unit-07/*ravi-r23* 2>/dev/null; cat plans/job_instances/PDF-RAISE10-U7-ravi-R23.files/submit.md 2>/dev/null
+08:02:57 step 10 EXIT 0 5e1fa487bd6d196f92f31eecade5721c118a815a13161e8939b0b94bc7550c2a  plans/context/units/unit-07/unit-07-raise10-noema-r23.pdf
+08:03:06 step 11 RUN python3 plans/core/jobs/pdf_raise10_check.py readers --help 2>&1 | head -20
+08:03:07 step 11 EXIT 0 usage: pdf_raise10_check.py readers [-h] files [files ...]
+08:03:16 step 12 RUN ls plans/core/jobs/pdf_fresh_check.py plans/core/jobs/pdf_checks.py plans/core/jobs/stamp_check.py plans/core/jobs/composite_check.py 2>&1; python3 plans/core/jobs/pdf_raise10_check.py readers plans/core/jobs/pdf_fresh_check.py plans/core/jobs/pdf_checks.py plans/core/jobs/stamp_check.py plans/core/jobs/composite_check.py; echo readers_exit:$?
+08:03:18 step 12 EXIT 0 plans/core/jobs/composite_check.py
+08:03:43 DECIDE cross-review evidence only, worker does not stamp; checks 5/5 green now PDF synced locally, verdict evidence yes for responder, repeat unstamped review A-176/A-225
+08:04:31 step 13 RUN python3 plans/context/jobcommit.py TLDR-B0755 "TestB 0755 cross-review PDF-RAISE10-U7-noema-R23 checks 5/5" --files plans/hq/lane_wakeup/TestB/20261218-0755.md plans/hq/lane_wakeup/TestB/20261218-0755.session.log plans/hq/asks.jsonl --author ravi
+08:04:35 step 13 EXIT 0 2026-12-18 08:04:35 QUEUED TLDR-B0755 catalog/done (rowless): TestB 0755 cross-review PDF-RAISE10-U7-noema-R23 checks 5/5 (3 files, depth 2)

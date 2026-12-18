@@ -108,9 +108,8 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U7S2P3-noema-REG1
 type_version: 9
-lifecycle: HELD
-held_on: 'ESCALATED killed twice claim-without-execution (Reviews-0238 2026-12-17, Forward-0318 claimed 2026-12-18T08:28Z past kill_at 08:48Z, no seal/deliverables either attempt; pair ravi REG1 DONE identical
-  input, type/input not fault): reactivate only Noema main-pipeline same-wake executing session with lane_wake executed, different worker, never merge partial'
+lifecycle: CLAIMABLE
+held_on: ''
 objective: 'REGRESSION (graduated PDF-PANEL-IMAGE v9, no star, accept_output false, test output not accepted into production without lead re-check; FAIL reopens type as proposal to Noema): regression round
   1 objective: first owed draft_brief panel of unit-07 (S2P3, coverage owed-after-calibration C173, draft DONE) generated from brief+prompt with COMPUTER SPACE style anchors, no lettering in plate, composition/free
   text zones from the brief. Same input both sides. ref_kind draft_brief; composition_ref is the brief_file (composition source for draft_brief per type step 1; no approved U7 panel exists - v9 draft_brief
@@ -124,7 +123,7 @@ source:
 - path: plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-PROD/briefs/P3.prompt.txt
   sha: e25e73943862d4e6cbf27752061f0599c2280a0f
 - path: plans/context/STANDARDS.draft.json
-  sha: 639904e5b24e71e594499f938ae8cc6baafe6cb3
+  sha: 0223e06ee19c997e3a7c9e4ce6af7f8bb8b403d4
 scope:
   video: section-zero
   unit: unit-07
@@ -145,14 +144,11 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Forward-0318
-claimed_at: '2026-12-18T08:28:02+00:00'
 maker_run: ''
-held_since: '2026-12-18T10:56:00+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 1
+attempts: 2
 side: noema
 run_kind: test
 accept_output: false
@@ -208,11 +204,9 @@ history:
 - 2026-12-18T10:55:52+00:00 KILLED->ESCALATED killed twice
 - '2026-12-18T10:56:00+00:00 ESCALATED->HELD ESCALATED killed twice claim-without-execution (Reviews-0238 2026-12-17, Forward-0318 claimed 2026-12-18T08:28Z past kill_at 08:48Z, no seal/deliverables either
   attempt; pair ravi REG1 DONE identical input, type/input not fault): reactivate only Noema main-pipeline same-wake executing session with lane_wake executed, different worker, never merge partial'
-kill_at: '2026-12-18T08:48:02+00:00'
-skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
-skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
-style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
-claimed_head: 83a98fefcdd4dd0a9fbd1178798a8877d7aef772
+- '2026-12-18T13:04:09+00:00 HELD->CLAIMABLE attempt 2: TLDR-0753h blocked-clearing: escalated HELD since 2026-12-18T10:56Z (>2h, past 30min deadline); root cause claim-without-execution twice (Reviews-0238,
+  Forward-0318), type/input not fault, pair ravi REG1 DONE identical input; change: claim fields cleared, next claim must be a different worker in an executing session running lane_wake (never Reviews-0238/Forward-0318,
+  never merge partial); claim-deadline fallback applies if unclaimed 30min'
 killed_count: 2
 held_count: 1
 chain_strikes: 0
@@ -221,22 +215,43 @@ critique:
   by: Production
   at: '2026-12-18T10:58:08+00:00'
   verdict: flagged
-  note: 'Production 0555 pass1: audit C3 paired ravi REG1 pins STANDARDS.draft.json at different sha + C9 pinned v9 < current v13; instance HELD escalated killed twice claim-without-execution, held_on exact (reactivate only Noema main-pipeline same-wake executing session, different worker, never merge partial); inputs draft.json/brief/prompt named with shas, objective distinct draft_brief S2P3; not claimable as minted - remint/reactivate at current version by owner, do not run unchanged'
+  note: 'Production 0555 pass1: audit C3 paired ravi REG1 pins STANDARDS.draft.json at different sha + C9 pinned v9 < current v13; instance HELD escalated killed twice claim-without-execution, held_on exact
+    (reactivate only Noema main-pipeline same-wake executing session, different worker, never merge partial); inputs draft.json/brief/prompt named with shas, objective distinct draft_brief S2P3; not claimable
+    as minted - remint/reactivate at current version by owner, do not run unchanged'
   side: ravi
 - pass: 2
   by: TestB
   at: '2026-12-18T11:32:30+00:00'
   verdict: flagged
-  note: 'TestB pass2 fallback: audit C3 paired ravi REG1 pins STANDARDS.draft.json at different sha (noema 639904e5 vs ravi adc2efa6) so same-input broken; C9 pinned v9<current v13 (objective says graduated-v9 regression, needs owner confirm pin still intended); lifecycle HELD escalated killed twice, held_on reactivate only Noema main-pipeline same-wake executing session, pair ravi DONE; brief/prompt/draft sources exist. Cannot run as-is; owner fix standards pin + reactivation path before claimable.'
+  note: 'TestB pass2 fallback: audit C3 paired ravi REG1 pins STANDARDS.draft.json at different sha (noema 639904e5 vs ravi adc2efa6) so same-input broken; C9 pinned v9<current v13 (objective says graduated-v9
+    regression, needs owner confirm pin still intended); lifecycle HELD escalated killed twice, held_on reactivate only Noema main-pipeline same-wake executing session, pair ravi DONE; brief/prompt/draft
+    sources exist. Cannot run as-is; owner fix standards pin + reactivation path before claimable.'
   side: ravi
   pass2_by_fallback: true
 - pass: 3
   by: Context
   at: '2026-12-18T12:12:30+00:00'
   verdict: flagged
-  note: 'Context 0709 pass3 fallback: audit C3 paired ravi REG1 pins STANDARDS.draft.json at different sha (noema 639904e5 vs ravi adc2efa6), C9 pinned v9 < current v13; lifecycle HELD escalated killed twice claim-without-execution, held_on reactivate only Noema main-pipeline same-wake executing session with different worker, pair ravi DONE; dependency PDF-SEG-DRAFT-U7S2-ravi-PROD DONE and draft/brief/prompt sources exist naming P3. Cannot run or approve unchanged; owner must fix same-input standards pin/version intent and reactivation path before claimable.'
+  note: 'Context 0709 pass3 fallback: audit C3 paired ravi REG1 pins STANDARDS.draft.json at different sha (noema 639904e5 vs ravi adc2efa6), C9 pinned v9 < current v13; lifecycle HELD escalated killed
+    twice claim-without-execution, held_on reactivate only Noema main-pipeline same-wake executing session with different worker, pair ravi DONE; dependency PDF-SEG-DRAFT-U7S2-ravi-PROD DONE and draft/brief/prompt
+    sources exist naming P3. Cannot run or approve unchanged; owner must fix same-input standards pin/version intent and reactivation path before claimable.'
   side: ravi
   pass2_by_fallback: true
+attempt_history:
+- id: PDF-PANEL-IMAGE-U7S2P3-noema-REG1
+  by: Forward-0318
+  at: '2026-12-18T13:04:09+00:00'
+  verdict: killed/reactivated
+  cause: 'TLDR-0753h blocked-clearing: escalated HELD since 2026-12-18T10:56Z (>2h, past 30min deadline); root cause claim-without-execution twice (Reviews-0238, Forward-0318), type/input not fault, pair
+    ravi REG1 DONE identical input; change: claim fields cleared, next claim must be a different worker in an executing session running lane_wake (never Reviews-0238/Forward-0318, never merge partial);
+    claim-deadline fallback applies if unclaimed 30min'
+changes:
+- 'TLDR-0753h blocked-clearing: escalated HELD since 2026-12-18T10:56Z (>2h, past 30min deadline); root cause claim-without-execution twice (Reviews-0238, Forward-0318), type/input not fault, pair ravi
+  REG1 DONE identical input; change: claim fields cleared, next claim must be a different worker in an executing session running lane_wake (never Reviews-0238/Forward-0318, never merge partial); claim-deadline
+  fallback applies if unclaimed 30min'
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
