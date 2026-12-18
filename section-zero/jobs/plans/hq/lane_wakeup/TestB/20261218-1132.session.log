@@ -1,0 +1,20 @@
+session_id: testb-20261218-1132-ebbed4c55084
+11:32:57 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; ls previous TestB reports
+11:32:57 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read; previous 20261218-1130 pair present
+11:32:57 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+11:32:59 step 2 EXIT 0 fresh head fetched
+11:33:05 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+11:33:06 step 3 EXIT 0 asks seen/open/lens read
+11:33:14 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1132 --side ravi --claim
+11:33:37 step 4 EXIT 4 lane_wake claim result in scratch/testb-1132-lane.txt
+11:33:51 step 5 RUN census lifecycles in plans/job_instances; grep A-720 in asks open output
+11:33:51 step 5 EXIT 0 census done
+11:34:07 step 6 RUN git show FETCH_HEAD instance front matter for R25 pair vs local
+11:34:10 step 6 EXIT 0 remote vs local R25 checked
+11:35:20 step 7 RUN write plans/hq/lane_wakeup/TestB/20261218-1132.md TLDR picked none
+11:35:20 step 7 EXIT 0 TLDR written
+11:35:20 DECIDE picked-none repeat A-720/A-37, no new ask minted for same flaw; F2 stale-state finding routed
+11:35:32 step 8 RUN bound-line uniqueness check on TLDR
+11:35:32 step 8 EXIT 0 bound lines unique
+11:35:32 step 9 RUN python3 plans/context/jobcommit.py TLDR-B1132 TestB-1132-wakeup-picked-none --files plans/hq/lane_wakeup/TestB/20261218-1132.md plans/hq/lane_wakeup/TestB/20261218-1132.session.log plans/hq/asks.jsonl --author ravi
+11:35:33 step 9 EXIT 0 jobcommit queued TLDR-B1132

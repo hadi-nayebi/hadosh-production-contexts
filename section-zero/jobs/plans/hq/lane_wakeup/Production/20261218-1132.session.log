@@ -1,0 +1,24 @@
+session_id: prod-worker-20261218-1132-a1d1cced
+11:33:04 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+11:33:07 step 1 EXIT 0 fresh git fetched
+11:33:16 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+11:33:17 step 2 EXIT 0 seen 
+11:33:17 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+11:33:17 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+11:33:17 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+11:33:18 step 4 EXIT 0 truth 
+11:33:23 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1132 --side ravi --run-kind production --claim
+11:33:42 step 5 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps SKIPPED PDF-RAISE10-
+11:33:56 step 6 RUN python3 - <<PY (census scan job_instances front matter)
+11:33:57 step 6 EXIT 0 census done
+11:34:14 step 7 RUN git -C ~/workspace/section-zero/repo ls-tree -r --name-only FETCH_HEAD | grep -E "1125|RAISE10-U7-ravi-R25|lane_wakeup/Production/20261218-11" 
+11:34:15 step 7 EXIT 0 fresh tree grep 51 lines
+11:34:36 step 8 RUN grep lifecycle plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49-R.md; wc -l ~/workspace/scratch/prod1132-step3.out; grep -c REPEATED ~/workspace/scratch/prod1132-step3.out
+11:34:36 step 8 EXIT 0 R49-R state + asks count checked
+11:34:36 DECIDE picked none caught up; reviews owed listed for agent, worker does not stamp
+11:34:44 step 9 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp production --concept C407 --what "repair Production 1125 resp (exit: none, a1-a3 routed, no lesson/diagnosis, R25 unstamped) with paired resp exit pass+lesson or fail+diagnosis, gates exit 0; stamp PDF-RAISE10-U7-ravi-R25 own-side review; close resp-debt 0110/0223/0446; gate resp template so exit: none cannot seal/land" --evidence "Production 1132 lane_wake exit 4 NONE claimable resp-debt 3 oldest 20261218-0110; local 1125-resp exit: none a1-a3 routed, fresh FETCH_HEAD 22c7ef45f8 has no 1125 wake/resp files; census production DONE266 HELD37 claimable0 submitted0, test SUBMITTED1 ravi R25 CLAIMED1 noema R25 Execute-1125"
+11:34:45 step 9 EXIT 0 A-919 
+11:35:36 step 10 RUN write plans/hq/lane_wakeup/Production/20261218-1132.md
+11:35:36 step 10 EXIT 0 TLDR written 3471 bytes
+11:35:36 step 11 RUN python3 plans/context/jobcommit.py TLDR-P1132 "Production wakeup 1132 picked none caught up" --files plans/hq/lane_wakeup/Production/20261218-1132.md plans/hq/lane_wakeup/Production/20261218-1132.session.log plans/hq/asks.jsonl --author ravi
+11:35:38 step 11 EXIT 0 2026-12-18 11:35:38 QUEUED TLDR-P1132 catalog/done (rowless): Production wakeup 1132 picked none caught up (3 files, depth 2) 
