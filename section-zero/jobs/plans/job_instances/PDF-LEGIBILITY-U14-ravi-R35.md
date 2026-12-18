@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U14-ravi-R35
 type_version: 17
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY test round 35 unit-14 at v17, ravi side: judge the v15 blind V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG6/unit-14.pdf (sha256 33298f2da0710442671c44d558465532db4ad650206354c98e885d04529b2cf9)
   produced by DONE PDF-ASSEMBLE-U14-ravi-REG6; per-panel verdicts at the v17 V43 pin (min_caption_px 9 raw normalised to 1080, STANDARDS.draft.json V43) plus banned default-sans set; panel_ids = SEG-IMAGE
@@ -157,8 +157,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Context-0330
 claimed_at: '2026-12-18T08:32:36+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T08:36:20+00:00'
+own_minutes: 3.7
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -244,9 +244,12 @@ history:
 - 2026-12-18T08:21:39+00:00 PLANNED->PENDING minted
 - 2026-12-18T08:30:09+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0280
 - 2026-12-18T08:32:36+00:00 CLAIMABLE->CLAIMED by Context-0330
+- 2026-12-18T08:36:20+00:00 CLAIMED->RUNNING
+- 2026-12-18T08:36:20+00:00 RUNNING->SUBMITTED output 10/10 panels pass caption_px 8.06@400 normalised 21.76 vs V43 9 PatrickHand-Regular
 held_since: ''
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 kill_at: '2026-12-18T08:52:36+00:00'
+seal_output: 10/10 panels pass caption_px 8.06@400 normalised 21.76 vs V43 9 PatrickHand-Regular
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
