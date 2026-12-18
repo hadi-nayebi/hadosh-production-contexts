@@ -1,0 +1,14 @@
+session_id: prod-worker-20261218-0120-125636
+01:20:36 step 1 RUN git fetch repo muse/sz-jobs
+01:20:38 step 1 EXIT 0 fetch done
+01:20:42 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+01:20:43 step 2 EXIT 0 asks+lens read
+01:20:47 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0120 --side ravi --run-kind production --claim
+01:20:59 step 3 EXIT 3 lane_wake claim
+01:21:06 step 4 RUN python recount instances lifecycle/run_kind/side
+01:21:07 step 4 EXIT 0 queue recounted
+01:20:55 DECIDE picked none exit3, recount queue, no duplicate ask, caught up
+01:21:00 step 5 RUN write TLDR 20261218-0120.md
+01:21:00 step 5 EXIT 0 TLDR written
+01:21:10 step 6 RUN python3 plans/context/jobcommit.py TLDR-P0120 --files TLDR+session.log
+01:21:42 step 6 EXIT 0 jobcommit queued/landed above
