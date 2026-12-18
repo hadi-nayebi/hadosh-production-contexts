@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-B0416r",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0416-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0416-resp.session.log",
+   "hq/team_ravi/testb-20261218-0423__testb__0423.md",
+   "jobs/ctx/TLDR-B0416r.md"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0416 resp blocked R38 side stamp owed A-752",
+  "enqueued_at": 1797585852.2148366
+ },
+ {
+  "job_id": "SWEEP-0426",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0423__context__0423.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

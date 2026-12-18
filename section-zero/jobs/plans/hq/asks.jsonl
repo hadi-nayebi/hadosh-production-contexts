@@ -4610,3 +4610,8 @@
 {"ev": "add", "id": "A-754", "job": "sz-prod-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "kill or reactivate PDF-SEG-CONTEXT-U11S5-noema-REG16 past kill_at 2026-12-18T09:18:11Z (claimed Forward-0355) with diagnosis, owner side kills its own per r-1294", "evidence": "Production 0420 lane_wake exit4 kill-scan undecided PDF-SEG-CONTEXT-U11S5-noema-REG16 side=noema scanner side=ravi past kill_at 09:18:11Z; second undecided beside A-743 PANEL-IMAGE-U7S2P3", "concept": "C312", "ts": "2026-12-18T09:23:31Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T09:23:53Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T09:23:53Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T09:25:26Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T09:25:26Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T09:25:40Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T09:25:41Z"}
+{"ev": "close", "id": "A-748", "evidence": "r-2172 + hq/time_of_day.py sql() no-text scan, selftest 10/10, 12 pages fetched 1150 turns 0 timeouts, report ran", "ts": "2026-12-18T09:25:47Z"}
