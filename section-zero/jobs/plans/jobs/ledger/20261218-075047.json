@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "MINT-PDF-LEGIBILITY-U9-ravi-R41",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R41.md"
+  ],
+  "deletes": [],
+  "lines_added": 259,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-LEGIBILITY-U9-ravi-R41",
+  "enqueued_at": 1797598178.4901156
+ },
+ {
+  "job_id": "TLDR-B0745",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0745.md",
+   "hq/lane_wakeup/TestB/20261218-0745.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0745 cross-review PDF-RAISE10-U7-noema-R23 evidence",
+  "enqueued_at": 1797598188.9570472
+ },
+ {
+  "job_id": "ENG-reactivate-12494868",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U7-ravi-R23.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine reactivate: PDF-RAISE10-U7-ravi-R23",
+  "enqueued_at": 1797598189.5883765
+ },
+ {
+  "job_id": "SWEEP-0750",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0742-resp.md",
+   "hq/lane_wakeup/Production/20261218-0744-resp.md",
+   "hq/team_ravi/context-20261218-0747__context__0747.md",
+   "hq/team_ravi/production-20261218-0747__production__0747.md"
+  ],
+  "deletes": [],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

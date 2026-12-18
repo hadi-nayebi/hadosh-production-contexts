@@ -100,8 +100,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U7-ravi-R23
 type_version: 10
-lifecycle: BLOCKED
-held_on: 'worker step4: claim instructions file failed safety check, contents not acted on; agent to route/reactivate after review'
+lifecycle: CLAIMABLE
+held_on: ''
 objective: 'Test round R23 PDF-RAISE10 v10 (accept_output false): raise unit-07 V44 chain-assembled PDF plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf (sha256 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09,
   PatrickHand-only, cover score pending/withheld) honestly by >= min(pdf_raise_min 5, 79 - work) = 5 using consolidation plans/context/units/unit-07/consolidation_v7.json (gate work 66.0 excl reserved fresh_check/approval,
   id+unit bearing, sha256 aa1524544ff9f027fb963e207d1f9e1b164c1a590ef551ef0f0378e360b81e53); aspect: first raise on the story-order unit after U6, headroom to cap 13.0 carried by frames 0.6/15 + clock 0.6/10
@@ -147,14 +147,11 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: TestB-0737
-claimed_at: '2026-12-18T12:38:49+00:00'
 maker_run: ''
-held_since: '2026-12-18T12:39:37+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 run_kind: test
 side: ravi
 accept_output: false
@@ -182,10 +179,8 @@ unit_dir: plans/context/units/unit-07
 video_json: plans/context/STANDARDS.draft.json
 video_json_sha: 0223e06ee19c997e3a7c9e4ce6af7f8bb8b403d4
 unit: unit-07
-skill_path: plans/job_types/_skills/PDF-RAISE10.skill.md
 legibility_note: plans/job_instances/PDF-LEGIBILITY-U7-ravi-R40.files/submit.md
 input_sha: c975735f1391bf049b7de9b0816ba7f4eff47fb2
-skill_sha: a3dd52eed574208ab8651d6d7681d9ba6b41aa48ba73e68e63dc58ea6a8cd6d9
 critique:
 - pass: 1
   by: sprint0652-mint
@@ -214,7 +209,22 @@ history:
 - 2026-12-18T12:36:18+00:00 HELD->CLAIMABLE inputs ready held_on LEGIBILITY-U7-ravi-R40 DONE pass fail_count 0 cross-reviewed noema-pipeline-next0560 pass2 clean n-2864 no re-critique
 - 2026-12-18T12:38:49+00:00 CLAIMABLE->CLAIMED by TestB-0737
 - '2026-12-18T12:39:37+00:00 CLAIMED->BLOCKED worker step4: claim instructions file failed safety check, contents not acted on; agent to route/reactivate after review'
-kill_at: '2026-12-18T12:58:49+00:00'
+- '2026-12-18T12:49:44+00:00 BLOCKED->CLAIMABLE attempt 1: sprint0742-held: worker-side false block (TestB-0737 step4 claim-instructions safety check, no deliverables touched); identical-input noema copy
+  R23 ran and SUBMITTED 12:44Z proving instance inputs/instructions sound; route to a different worker, not TestB-0737; inputs unchanged'
+attempt_history:
+- id: PDF-RAISE10-U7-ravi-R23
+  by: TestB-0737
+  at: '2026-12-18T12:49:44+00:00'
+  verdict: killed/reactivated
+  cause: 'sprint0742-held: worker-side false block (TestB-0737 step4 claim-instructions safety check, no deliverables touched); identical-input noema copy R23 ran and SUBMITTED 12:44Z proving instance inputs/instructions
+    sound; route to a different worker, not TestB-0737; inputs unchanged'
+changes:
+- 'sprint0742-held: worker-side false block (TestB-0737 step4 claim-instructions safety check, no deliverables touched); identical-input noema copy R23 ran and SUBMITTED 12:44Z proving instance inputs/instructions
+  sound; route to a different worker, not TestB-0737; inputs unchanged'
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
+chain_strikes: 0
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10

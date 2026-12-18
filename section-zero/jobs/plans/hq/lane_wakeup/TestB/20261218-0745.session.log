@@ -1,0 +1,17 @@
+session_id: worker-testb-20261218-0745-6a1faefa
+07:45:44 step 1 RUN git fetch repo + read prev 0741 pair + OPS-LANE-WAKEUP v15
+07:46:00 step 1 EXIT 0 fresh head fetched, prev 0741 pair on disk, type v15 read
+07:46:05 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open --job sz-testb-lane-tldr; lens --job sz-testb-lane-tldr --next
+07:46:20 step 2 EXIT 0 seen ok, 102 open asks oldest A-37 481 runs, lens growth
+07:46:20 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0745 --side ravi --claim
+07:46:35 step 3 EXIT 0 REVIEW PDF-RAISE10-U7-noema-R23 cross-review fallback, INJECTED review+type, blocked own ravi-R23
+07:46:35 DECIDE cross-review only, worker does not stamp, responder stamps jobs.py review --by ravi-testb-agent
+07:46:35 step 4 RUN read instance PDF-RAISE10-U7-noema-R23 + type PDF-RAISE10@v10 + submit + RAISE10 record + partner ravi-R23
+07:47:30 step 4 EXIT 0 instance SUBMITTED noema-pipeline-next0565, submit score_rise 5.40, 3 change lines, partner ravi-R23 BLOCKED; new PDF+build.log in fresh git FETCH_HEAD but absent local polish tree
+07:47:30 step 5 RUN rerun 5 deliverable checks verbatim from instance fm
+07:48:10 step 5 EXIT 1 checks verbatim 4/5 exit0; check3 score exit1 new PDF not target_files version (PDF+build.log absent local, present FETCH_HEAD)
+07:48:10 step 6 RUN git show FETCH_HEAD PDF+build.log to scratch, sha256, pdfinfo, pdftotext footers, readers check
+07:48:50 step 6 EXIT 0 extracted PDF sha256 5e1fa487bd6d matches build.log new_pdf_sha, footers present pdftotext, score check on git bytes PASS, readers exit1 only known pdf_fresh_check globbing bound H-PDF-READER-PIN
+07:48:50 DECIDE verdict evidence yes for agent stamp; findings repeat A-262 local binary sync, A-720 lead-only mint entries, A-836 blocked partner; no new ask for repeats; lens growth
+07:49:30 step 7 RUN write TLDR 20261218-0745.md + jobcommit TLDR-B0745
+07:49:48 step 7 EXIT 0 TLDR written, jobcommit QUEUED TLDR-B0745 depth 2
