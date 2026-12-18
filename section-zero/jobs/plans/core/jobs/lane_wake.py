@@ -583,6 +583,16 @@ def critique_job_text(n, iid, lane, side, fm=None):
     try:
         import mint_critique as _mc
         _f = fm if fm is not None else _mc.load(_mc.inst_path(iid))[0]
+        # A-740 (Context 0341): offer computed from a snapshot; pass 1 landed
+        # 21s after the offer (ravi-mint-0340) and the lane burned its wake on
+        # a refused record. Recheck critique_needed on the freshest fm at
+        # offer-print time; a moved pass is named, never re-offered.
+        _owed = _mc.critique_needed(_f)
+        if _owed != n:
+            return (f"CRITIQUE JOB STALE: pass {n} on {iid} already recorded "
+                    f"(pass {_owed} owed next); do not record pass {n}. "
+                    f"Re-run lane_wake.py --claim to take the next pick.\n"
+                    f"  report: picked: CRITIQUE-STALE {iid} pass {n} already recorded, pass {_owed} owed")
         if n >= 2 and _mc.minting_side(_f) == side:
             return (f"CRITIQUE JOB (APPROVAL DEADLINE fallback, UNBLOCK-2210): pass {n} on {iid} owed >= {_mc.APPROVAL_DEADLINE_MIN}m; this lane did not mint it or produce its inputs.\n"
                     f"  1. python3 plans/core/jobs/mint_critique.py audit --ids {iid}\n"
@@ -2284,6 +2294,8 @@ def selftest():
     _bfm = dict(_afm, critique=[dict(_afm["critique"][0], at=_t5)])
     assert critique_cands([("p", _bfm, "")], "Reviews", "ravi") == []; ok += 1
     assert "--fallback" in critique_job_text(2, "APD-ravi-R1", "Reviews", "ravi", fm=_afm); ok += 1
+    _stale = critique_job_text(1, "APD-ravi-R1", "Context", "ravi", fm=_afm)  # A-740 plant: pass1 already on file
+    assert "already recorded" in _stale and "--pass 1" not in _stale and "pass 2 owed" in _stale, _stale; ok += 1
     print(f"lane_wake selftest PASS {ok}/{ok}")   # ENGFIX-1507a: denominator was a stale literal 196 (ok was already 211)
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only

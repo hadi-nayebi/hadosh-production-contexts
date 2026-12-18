@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "ENG-seal-03571227",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R38.files/submit.md",
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R38.md",
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R38/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R38/render-1.png",
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R38/render-2.png",
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R38/render-3.png",
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R38/render-4.png"
+  ],
+  "deletes": [],
+  "lines_added": 95,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-LEGIBILITY-U9-ravi-R38, checklist.j, render-1., render-2., render-3., render-4. +1 more",
+  "enqueued_at": 1797584233.87575
+ },
+ {
+  "job_id": "TLDR-0352b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_wake.py",
+   "hq/_workclaims/lane-wake.lock"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-740 picker critique offer rechecks critique_needed at print time, stale pass named not re-offered, planted selftest",
+  "enqueued_at": 1797584263.6036735
+ },
+ {
+  "job_id": "SWEEP-0358",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0350-resp.md",
+   "hq/team_ravi/production-20261218-0355__production__0355.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
