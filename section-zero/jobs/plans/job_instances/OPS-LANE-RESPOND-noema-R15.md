@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R15
 type_version: 16
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R15 OPS-LANE-RESPOND v16 skill-injected (accept_output false): respond to Context wakeup report 20261218-1227 (critique-fallback picked shape) with owner-accepted convention skill
   injected; aspect: skill pin proof - both copies pin skill_path plans/job_types/_skills/OPS-LANE-RESPOND.skill.md with identical injected-body skill_sha computed at mint (Noema seed, Ravi owner-accepted
@@ -150,6 +150,7 @@ critique:
   side: ravi
 history:
 - 2026-12-18T17:36:54+00:00 PLANNED->PENDING minted
+- 2026-12-18T17:51:17+00:00 PENDING->CLAIMABLE inputs ready pass2 clean both copies (ravi copy noema-antistall1238, noema copy Production)
 held_since: ''
 ---
 
