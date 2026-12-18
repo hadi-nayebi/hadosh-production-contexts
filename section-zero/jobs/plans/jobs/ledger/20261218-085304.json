@@ -1,0 +1,119 @@
+[
+ {
+  "job_id": "TLDR-P0850",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0850.md",
+   "hq/lane_wakeup/Production/20261218-0850.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 69,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0850 picked none caught up",
+  "enqueued_at": 1797601909.6363447
+ },
+ {
+  "job_id": "TLDR-0851",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0850-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0850-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0850 accept",
+  "enqueued_at": 1797601921.7078094
+ },
+ {
+  "job_id": "MINT-PDF-LEGIBILITY-U6-ravi-R46",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U6-ravi-R46.md"
+  ],
+  "deletes": [],
+  "lines_added": 255,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-LEGIBILITY-U6-ravi-R46",
+  "enqueued_at": 1797601932.3414128
+ },
+ {
+  "job_id": "TLDR-0850",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0850.md",
+   "hq/lane_wakeup/Context/20261218-0850.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0850 wakeup picked none exit4 mint fault A-851 resp-debt A-852",
+  "enqueued_at": 1797601940.1437094
+ },
+ {
+  "job_id": "MINT-PDF-LEGIBILITY-U6-noema-R46",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U6-noema-R46.md"
+  ],
+  "deletes": [],
+  "lines_added": 255,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-LEGIBILITY-U6-noema-R46",
+  "enqueued_at": 1797601943.2251897
+ },
+ {
+  "job_id": "TLDR-0845m",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/unit-06-raise10-ravi-r21-record.txt",
+   "job_instances/PDF-LEGIBILITY-U6-noema-R46.md",
+   "job_instances/PDF-LEGIBILITY-U6-ravi-R46.md",
+   "jobs/ctx/TLDR-0845m.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "mint LEGIBILITY U6 R46 pair pass1 clean, raised r21 sha never judged",
+  "enqueued_at": 1797601963.5809808
+ },
+ {
+  "job_id": "SWEEP-0853",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-0850__testb__0850.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

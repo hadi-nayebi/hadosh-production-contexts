@@ -1,0 +1,22 @@
+session_id: ctx-worker-20261218-0850-efc5dca3
+08:50:52 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+08:50:55 step 1 EXIT 0 
+08:50:55 step 2 RUN git -C /home/hatch/workspace/section-zero/repo rev-parse --short=12 FETCH_HEAD
+08:50:56 step 2 EXIT 0 0b0791c727f3
+08:50:56 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+08:50:56 step 3 EXIT 0 seen
+08:50:56 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+08:50:57 step 4 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6
+08:50:57 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+08:50:57 step 5 EXIT 0 communication
+08:50:57 step 6 RUN ls plans/hq/lane_wakeup/Context/20261218-0847.md plans/hq/lane_wakeup/Context/20261218-0847-resp.md
+08:50:57 step 6 EXIT 0 plans/hq/lane_wakeup/Context/20261218-0847-resp.md
+08:50:57 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0850 --side ravi --claim
+08:51:16 step 7 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+08:51:41 step 8 RUN census lifecycle counts + CLAIMABLE/SUBMITTED/IN_REVIEW/PENDING ids from plans/job_instances
+08:51:41 step 8 EXIT 0 census {'DONE': 749, 'INVALIDATED': 225, 'REJECTED': 27, 'KILLED': 17, 'HELD': 46, 'CANCELLED': 26, 'CLAIMABLE': 1, 'SUBMITTED': 3, 'PENDING': 2} claimable=['PDF-PANEL-IMAGE-U7S2P3-noema-REG1'] submitted=['PDF-LEGIBILITY-U8-noema-R44', 'PDF-LEGIBILITY-U9-noema-R43', 'PDF-LEGIBILITY-U9-ravi-R43'] in_review=[] pending=['PDF-LEGIBILITY-U7-noema-R45', 'PDF-LEGIBILITY-U7-ravi-R45']
+08:51:41 DECIDE picked none exit4; no duplicate asks, re-print A-851/A-852; lens communication
+08:52:18 step 9 RUN bound-line coherence check on plans/hq/lane_wakeup/Context/20261218-0850.md
+08:52:18 step 9 EXIT 0 bound lines unique, picked-none stamps none/none, commit queued TLDR-0850, actions 2
+08:52:18 step 10 RUN python3 plans/context/jobcommit.py TLDR-0850 Context 0850 wakeup picked none exit4 mint fault A-851 resp-debt A-852 --files plans/hq/lane_wakeup/Context/20261218-0850.md plans/hq/lane_wakeup/Context/20261218-0850.session.log plans/hq/asks.jsonl --author ravi
+08:52:20 step 10 EXIT 0 2026-12-18 08:52:20 QUEUED TLDR-0850 catalog/done (rowless): Context 0850 wakeup picked none exit4 mint fault A-851 resp-debt A-852 (3 files, depth 4)
