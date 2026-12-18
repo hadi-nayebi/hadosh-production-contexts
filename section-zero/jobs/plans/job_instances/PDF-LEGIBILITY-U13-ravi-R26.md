@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U13-ravi-R26
 type_version: 16
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 26 unit-13 at v16, ravi side: judge the v15 blind V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG6/unit-13.pdf (sha256 b217123b3ba105aae1543635113a3a37ccd4458bc2bf13f125662176a6415486)
   produced by DONE PDF-ASSEMBLE-U13-ravi-REG6, this pdf_sha never legibility-judged (R15 judged the REG5 sha whose cover carried the maker score); per-panel verdicts at the v16 V43 pin (min_caption_px 9
@@ -271,6 +271,7 @@ history:
 - 2026-12-18T00:09:32+00:00 CLAIMED->RUNNING
 - 2026-12-18T00:09:32+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U13-ravi-R26/checklist.json
 - 2026-12-18T00:12:08+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-18T00:16:50+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next1920 sample5 0 wrong
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
@@ -286,6 +287,12 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-18T00:12:08+00:00'
+review:
+  by: noema-pipeline-next1920
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: checklist/submit/renders1-6 in git, checklist pdf_sha b217123b = instance pdf_sha256 pin, 17/17 exact panel_ids S1:P1..S8:P17 pass V43 caption_px 8.06 render400 normalised 21.76 vs floor 9, lettering PatrickHand-Regular not banned, reader TestB-1906 not maker Context-1654 and not in chain_makers, submit fail_count 0 verdict pass bound to checklist, side-review yes TestB-agent, expected_pages 6 renders present; verdict yes'
+  at: '2026-12-18T00:16:50+00:00'
+reviewed_at: '2026-12-18T00:16:50+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
