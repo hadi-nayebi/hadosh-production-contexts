@@ -220,6 +220,12 @@ critique:
   note: 'TestB 0128 critique-fallback pass4: audit HELD p3 C51 no skill pin (convention skill exists); pair same input_sha 000d15cb3218, source pins 3/3 git hash-object match, raised PDF sha256 defb3b2b matches held_on; cannot run as minted: dep PDF-STAMP80-U6-noema-R10 HELD (no Hadi stamp-80), unit-06 STAMPS.md and pdf_score_defb3b2b absent, both copies share canonical STAMPS/shared-pack targets (A-294); remint/held until STAMP80+APPLY DONE on sha raw>=99 with skill pin, score file, segments scene-lines; not fake-clean'
   side: ravi
   pass2_by_fallback: true
+- pass: 5
+  by: Forward
+  at: '2026-12-18T06:40:31+00:00'
+  verdict: flagged
+  note: 'Forward 0127 critique pass5: audit HELD p4 C51 no skill pin (convention skill PDF-FINAL100.skill.md exists unpinned); C1 source-missing is local sync absence only - at head d57e5ff7 raised PDF blob c1b691606048 and segments blob 3a7e141575 both match source pins; cannot run as minted: dep PDF-STAMP80-U6-noema-R10 HELD awaiting blind-safe raised PDF + FRESH pair, so defb3b2b pin needs remint on new sha, unit-06 STAMPS.md and pdf_score_defb3b2b absent at head, both copies share canonical STAMPS/shared-pack targets (A-294); held_on exact, pair same input; remint when STAMP80+APPLY DONE on sha raw>=99 with skill pin, score file, segments scene-lines; not fake-clean'
+  side: noema
 held_count: 2
 history:
 - 2026-12-17T18:44:41+00:00 PLANNED->HELD minted
