@@ -97,7 +97,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U9-noema-REG10
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG10 (graduated PDF-SEGMENT re-tested at the current type version v16; run_kind test, no star, accept_output false, output not accepted into production; a FAIL reopens the
   type as a proposal to Noema). Input: unit-09 locked transcript + compartment; no SEGMENT regression round has ever run on unit-09 (earlier REG rounds: U7 REG1, U6 REG2, U11 REG3, U13 REG4, U12 REG5/REG7,
@@ -127,12 +127,12 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: noema-pipeline-next2125
+claimed_at: '2026-12-18T01:11:58+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
+done_at: '2026-12-18T01:11:58+00:00'
 own_minutes: ''
 attempts: 0
 side: noema
@@ -165,6 +165,10 @@ critique:
 history:
 - 2026-12-17T22:31:06+00:00 PLANNED->PENDING minted
 - 2026-12-18T00:47:16+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next2030
+- 2026-12-18T01:11:58+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next2125
+- 2026-12-18T01:11:58+00:00 CLAIMED->RUNNING
+- 2026-12-18T01:11:58+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEGMENT-U9-noema-REG10/segments.json
+seal_output: plans/job_instances/PDF-SEGMENT-U9-noema-REG10/segments.json
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments
