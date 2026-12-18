@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R7
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R7 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered Context R4 wakeup report (Ravi primary lane, near-empty queue pick), never responded to (report plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R4.md,
   produced by OPS-LANE-WAKEUP-ravi-R4); response judged against git. Same report both sides. Minted per Hadi 2026-12-17 12:48/13:06 100-job order.'
@@ -86,7 +86,7 @@ source:
 - path: plans/job_types/lanes/lanes.noema.yaml
   sha: 167ebc3f3d3fdc4801509340681847960effa3c5
 - path: plans/context/STANDARDS.draft.json
-  sha: 639904e5b24e71e594499f938ae8cc6baafe6cb3
+  sha: 0223e06ee19c997e3a7c9e4ce6af7f8bb8b403d4
 scope:
   video: section-zero
   unit: ops-lanes
@@ -104,13 +104,14 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: noema-pipeline-next0360
+claimed_at: '2026-12-18T09:42:25+00:00'
+maker_run: noema-pipeline-next0360
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T09:42:25+00:00'
+own_minutes: 8
+seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R7-resp.md
 attempts: 1
 side: noema
 run_kind: test
@@ -149,6 +150,9 @@ history:
 - 2026-12-17T21:58:17+00:00 CLAIMABLE->CLAIMED by Learning-1637
 - 2026-12-17T22:30:47+00:00 CLAIMED->KILLED passed kill_at 2026-12-17T22:18:17+00:00 (20 min)
 - '2026-12-18T09:39:02+00:00 KILLED->CLAIMABLE inputs ready reactivate noema-pipeline-next0355 attempts 0->1 claim fields cleared, pair OPS-LANE-RESPOND-ravi-R7 DONE identical input_sha, dep OPS-LANE-WAKEUP-ravi-R4 DONE, volatile repins plans/job_types/lanes/lanes.ravi.yaml 94df39f02405->88d53d2ddde9, plans/context/STANDARDS.draft.json 51d0bd7672ca->639904e5b24e, no skill field on OPS type; change: different worker claims within kill window, never merge partial (killed once expired claim Learning-1637, no seal)'
+- '2026-12-18T09:42:25+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0360 pri10 scan 313 no movable Ravi seal PENDING RAISE U8 pair flagged CLAIMED noema x2 parallel not duplicated'
+- '2026-12-18T09:42:25+00:00 CLAIMED->RUNNING'
+- '2026-12-18T09:42:25+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R7-resp.md accept exit pass lesson none findings F1-F5 routed'
 claimed_head: ''
 kill_at: ''
 killed_count: 1
