@@ -158,6 +158,16 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    an earlier kill cycle's line does not count), a same-lifecycle
    dead-end edit must already carry one, and a new instance minted
    straight into a dead-end state must carry one. Mirrored in gh_batch.
+28. Mint-straight-open critique (pipeline-next0710): the PENDING->
+   CLAIMABLE flip requires the critique gate (A-551, lifecycle rule),
+   but lifecycle_errs skips instances not yet in the tree, so a NEW
+   test instance minted straight CLAIMABLE (or CLAIMED/SUBMITTED/...)
+   with pass 1 only validated [] -- the pass-2 non-minting approval
+   bypassed by minting past it. A new test instance landing in an
+   open-or-later state must already satisfy mint_critique.critique_ok
+   (pass 1 + non-minting pass >=2 clean/fixed); mint PENDING and let
+   the other side pass it, or carry both passes in the mint.
+   Production exempt (critique_ok), PLANNED/PENDING/HELD mints exempt.
 Usage:
   batch_gate.py --manifest manifest.json [--tree-file tree.json]
   batch_gate.py --selftest
@@ -529,6 +539,37 @@ def dead_end_errs(paths, existing, contents, existing_contents=None):
         else:
             e = _dead_end_err(None, new, None, nlc, p)
         if e: errs.append(e)
+    return errs
+
+# pipeline-next0710 rule 28: mint-straight-open critique gate. The
+# PENDING->CLAIMABLE flip checks critique_ok (A-551), but a NEW instance
+# is skipped by lifecycle_errs (not in tree), so minting straight into
+# CLAIMABLE/CLAIMED/SUBMITTED with pass 1 only validated [] planted --
+# pass-2 non-minting approval bypassed by minting past the flip.
+OPEN_OR_LATER = {"CLAIMABLE", "CLAIMED", "RUNNING", "SUBMITTED",
+                 "SEALED", "IN_REVIEW", "DONE"}
+def new_mint_errs(paths, existing, contents):
+    errs = []
+    for p in paths:
+        if not isinstance(p, str) or not INSTANCE_RX.search(p): continue
+        if existing is not None and p in existing: continue
+        new = (contents or {}).get(p)
+        if new is None: continue  # duplicate-key rule refuses unproven
+        nlc, _ = _lc(new)
+        if nlc not in OPEN_OR_LATER: continue
+        m = re.search(r"(?m)^run_kind:\s*(.+?)\s*$", _fm(new))
+        if not m or m.group(1).strip("'\"") != "test": continue
+        try:
+            import os as _os, yaml as _yaml
+            _sys_path = _os.path.dirname(_os.path.abspath(__file__))
+            if _sys_path not in sys.path: sys.path.insert(0, _sys_path)
+            import mint_critique as _mc
+            _ok = _mc.critique_ok(_yaml.safe_load(_fm(new)) or {})
+        except Exception:
+            _ok = False
+        if not _ok:
+            errs.append(f"new test instance minted straight {nlc} without critique gate "
+                        f"(pass 1 + non-minting pass >=2 clean/fixed; mint PENDING for pass 2, rule 28): {p}")
     return errs
 
 def mint_reset_errs(paths, existing, contents, existing_contents=None):
@@ -1271,6 +1312,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
     errs += experience_errs(paths, existing, contents)
     errs += stamp_errs(paths, existing, contents, existing_contents)
     errs += dead_end_errs(paths, existing, contents, existing_contents)
+    errs += new_mint_errs(paths, existing, contents)
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -1728,6 +1770,21 @@ def selftest():
     assert validate([_dp], set(), {_dp: _dinst("INVALIDATED", "- 2026-12-18T00:00:00+00:00 PLANNED->PENDING minted\n")}); ok += 1  # minted straight dead-end, no reason
     assert validate([_dp], set(), {_dp: _dinst("INVALIDATED", "- 2026-12-18T00:00:00+00:00 PLANNED->INVALIDATED batch flaw clone aspect duplicate\n")}) == []; ok += 1  # minted dead-end reasoned passes
     assert validate([_dp], {_dp}, {_dp: _dinst("KILLED", _dh) + "- 2026-12-18T01:00:00+00:00 CLAIMED->KILLED expired claim no seal\n"}, {_dp: _dinst("CLAIMED", _dh)}); ok += 1  # body-appended reason does not count
+    # pipeline-next0710 rule 28 mint-straight-open plants
+    _mp = "section-zero/jobs/plans/job_instances/PDF-LEGIBILITY-U99-noema-R1.md"
+    def _minst(lc, kind, crit):
+        return ("---\nlifecycle: %s\nrun_kind: %s\nminted_by: ravi\nside: noema\nattempts: 0\n"
+                "critique:\n%s---\n" % (lc, kind, crit))
+    _p1 = ("- pass: 1\n  by: ravi-mint\n  at: '2026-12-18T14:00:00+00:00'\n"
+           "  verdict: clean\n  note: pass1 only\n  side: ravi\n")
+    _p2 = _p1 + ("- pass: 2\n  by: noema-pass\n  at: '2026-12-18T14:05:00+00:00'\n"
+                  "  verdict: clean\n  note: pass2 non-minting\n  side: noema\n")
+    for _lc28 in ("CLAIMABLE", "CLAIMED", "SUBMITTED", "DONE"):
+        assert any("rule 28" in e for e in validate([_mp], set(), {_mp: _minst(_lc28, "test", _p1)})); ok += 1  # mint straight open pass1-only refused
+    assert validate([_mp], set(), {_mp: _minst("CLAIMABLE", "test", _p2)}) == []; ok += 1  # both passes in mint passes
+    assert validate([_mp], set(), {_mp: _minst("PENDING", "test", _p1)}) == []; ok += 1    # PENDING mint exempt (pass 2 owed)
+    assert validate([_mp], set(), {_mp: _minst("CLAIMABLE", "production", "")}) == []; ok += 1  # production exempt
+    assert validate([_mp], {_mp}, {_mp: _minst("CLAIMABLE", "test", _p1)}, {_mp: _minst("CLAIMABLE", "test", _p1)}) == []; ok += 1  # landed instance not re-gated
     print(f"batch_gate selftest {ok}/{ok} PASS"); return 0
 
 def main(argv):
