@@ -3530,3 +3530,6 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-18T00:19:18Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T00:19:51Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T00:19:51Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T00:21:51Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T00:21:52Z"}
+{"ev": "add", "id": "A-533", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "context-pack purpose claim must not verbatim-contain a balloon fragment, since purpose is carried verbatim into panel_brief and prompt_file, putting balloon words in the generation prompt (U14S3 P8)", "evidence": "Production 1917 PDF-SEG-DRAFT-U14S3-noema-REG7: purpose ends asking what changed and what stayed the same, P8 balloon2 and what stayed the same. appears exact in P8.prompt.txt; checks halves exit 0", "concept": "C313", "ts": "2026-12-18T00:21:55Z"}
