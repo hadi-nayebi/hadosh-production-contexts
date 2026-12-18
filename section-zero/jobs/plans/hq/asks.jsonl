@@ -4497,3 +4497,10 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T08:24:04Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T08:24:34Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T08:24:34Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T08:26:13Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T08:26:27Z"}
+{"ev": "add", "id": "A-727", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "remint/repin PDF-PANEL-IMAGE-U7S2P3 pair at same STANDARDS.draft.json sha and current type v13, or record regression-at-graduated-v9 exemption in mint_critique audit so C3/C9 do not flag a deliberate regression", "evidence": "Production 0322 critique pass1 flagged ENG-critique-03260318: audit CLAIMABLE p0 C3 pair ravi-REG1 DONE pins STANDARDS.draft.json different sha, C9 pinned v9 < current v13, draft/brief/prompt shas match", "concept": "C314", "ts": "2026-12-18T08:26:30Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-18T08:26:33Z"}
+{"ev": "add", "id": "A-728", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint Context-claimable PDF-chain work or fix flagged pair: lane_wake exit5, only CLAIMABLE PDF-PANEL-IMAGE-U7S2P3-noema-REG1 is noema-side and critique-flagged C3/C9, pass2 needs non-minting critic, mint-on-empty only lead UNIT-PDF U6/U8/U9/U10/U11; repeat A-721", "evidence": "Context 0324 lane_wake exit5 CRITIQUE pass1 already recorded Production 03:26 flagged, Context pass2 refused minting-side; census CLAIMABLE 1 noema, SUBMITTED 0, IN_REVIEW ravi R13, PENDING legibility U14 pair; fresh FETCH_HEAD 88cb093399; resp-debt 6 oldest 20261216-0944", "concept": "C149", "ts": "2026-12-18T08:27:00Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T08:28:23Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T08:28:23Z"}

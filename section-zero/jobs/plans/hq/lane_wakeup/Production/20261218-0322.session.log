@@ -1,0 +1,42 @@
+session_id: prod-20261218-0322-878206a8
+03:23:20 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%h %ci %s' FETCH_HEAD
+03:23:20 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+03:23:20 step 2 EXIT 0 ---
+03:23:24 step 1 EXIT 0 ccff93078d 2026-12-18 08:23:10 +0000 batch 03:23:01: 7 jobs (+346 -10 lines, 11 files)
+03:23:32 step 3 RUN ls -t plans/hq/lane_wakeup/Production/*.md | head -6; echo ---; ls -t plans/hq/lane_wakeup/Production/*-resp.md 2>/dev/null | head -3
+03:23:32 step 3 EXIT 0 plans/hq/lane_wakeup/Production/20261218-0319-resp.md
+03:23:44 step 4 RUN cat plans/hq/lane_wakeup/Production/20261218-0319.md; echo ===RESP===; cat plans/hq/lane_wakeup/Production/20261218-0319-resp.md
+03:23:44 step 4 EXIT 0 [WAKEUP · Production · STANDARD] 0319
+03:23:50 step 5 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py seen --job sz-prod-lane-tldr; echo EXIT_SEEN=$?
+03:23:50 step 5 EXIT 0 seen
+03:23:55 step 6 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod-0322-asks-open.txt; echo exit=$?; wc -l ~/workspace/scratch/prod-0322-asks-open.txt; head -5 ~/workspace/scratch/prod-0322-asks-open.txt; tail -5 ~/workspace/scratch/prod-0322-asks-open.txt
+03:23:55 step 6 EXIT 0 exit=0
+03:24:04 step 7 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+03:24:04 step 7 EXIT 0 production
+03:24:13 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0322 --side ravi --run-kind production --claim; echo LANE_WAKE_EXIT=$?
+03:24:22 step 8 EXIT 0 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+03:24:31 step 9 RUN grep -l '^picked: CRITIQUE' plans/hq/lane_wakeup/Production/*.md | tail -3; grep -h '^picked:' plans/hq/lane_wakeup/Production/20261218-0*.md | tail -12
+03:24:31 step 9 EXIT 0 plans/hq/lane_wakeup/Production/20261217-1835.md
+03:24:37 step 10 RUN cat plans/hq/lane_wakeup/Production/20261217-1840.md
+03:24:37 step 10 EXIT 0 [WAKEUP · Production · STANDARD] 1840
+03:24:56 step 11 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U7S2P3-noema-REG1; echo AUDIT_EXIT=$?
+03:24:57 step 11 EXIT 0 PDF-PANEL-IMAGE-U7S2P3-noema-REG1             CLAIMABLE  p0 C3:paired copy PDF-PANEL-IMAGE-U7S2P3-ravi-REG1 pins same source at different sha ['plans/context/ST
+03:25:11 step 12 RUN sed -n '1,80p' plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-noema-REG1.md; echo ===PAIR===; sed -n '1,40p' plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1.md 2>/dev/null || echo pair-absent
+03:25:11 step 12 EXIT 0 ---
+03:25:19 step 13 RUN for f in PDF-PANEL-IMAGE-U7S2P3-noema-REG1 PDF-PANEL-IMAGE-U7S2P3-ravi-REG1; do echo ==$f; grep -E '^(instance_id|type_version|lifecycle|held_on|objective|run_kind|side|claimed_by|critique|priority):' plans/job_instances/$f.md; grep -A6 '^source:' plans/job_instances/$f.md | head -8; done; grep -E '^version:' plans/job_types/pdf/PDF-PANEL-IMAGE.md 2>/dev/null || find plans/job_types -name 'PDF-PANEL-IMAGE.md' -exec grep -H '^version:' {} \;
+03:25:19 step 13 EXIT 0 ==PDF-PANEL-IMAGE-U7S2P3-noema-REG1
+03:25:31 step 14 RUN python3 - <<'PY'\nimport glob,re,collections\nc=collections.Counter(); sub=[]\nfor f in glob.glob('plans/job_instances/*.md'):\n    t=open(f,errors='ignore').read(4000)\n    # instance fields are after type fields; search whole front matter chunk\n    full=open(f,errors='ignore').read()\n    m=re.search(r'^run_kind: (\S+)',full,re.M); l=re.search(r'^lifecycle: (\S+)',full,re.M)\n    if m and m.group(1)=='production' and l:\n        c[l.group(1)]+=1\n        if l.group(1)=='SUBMITTED': sub.append(f)\nprint(dict(c)); print('SUBMITTED prod:',sub[:10])\nPY
+03:25:31 step 14 EXIT 2 /bin/sh: 1: Syntax error: "(" unexpected
+03:25:40 step 15 RUN grep -l '^run_kind: production' plans/job_instances/*.md > ~/workspace/scratch/prod-0322-prod.txt; wc -l < ~/workspace/scratch/prod-0322-prod.txt; for s in CLAIMABLE SUBMITTED HELD DONE BLOCKED; do printf '%s ' $s; xargs grep -l "^lifecycle: $s" < ~/workspace/scratch/prod-0322-prod.txt 2>/dev/null | wc -l; done
+03:25:40 step 15 EXIT 0 323
+03:25:47 step 16 RUN grep -E '^(lifecycle|run_kind|side|claimed_by):' plans/job_instances/PDF-RAISE10-U10-noema-R13.md; grep -iE 'review|verdict' plans/job_instances/PDF-RAISE10-U10-noema-R13.md | head -5
+03:25:47 step 16 EXIT 0 lifecycle: DONE
+03:26:03 step 17 RUN python3 plans/core/jobs/jobs.py critique PDF-PANEL-IMAGE-U7S2P3-noema-REG1 --pass 1 --by Production --side ravi --verdict flagged --note 'Production 0322 pass1: audit CLAIMABLE p0 C3 pair ravi-REG1 (DONE) pins plans/context/STANDARDS.draft.json at different sha so copies are not same-input; C9 pinned type v9 < current v13 (graduated v9, regression objective) so round does not test current type; sources draft/brief/prompt shas match pair. Flagged: remint/repin both copies at same standards sha and current version or record regression-at-graduated-v9 exemption in audit.'; echo CRITIQUE_EXIT=$?
+03:26:04 step 17 EXIT 0 CRITIQUE PDF-PANEL-IMAGE-U7S2P3-noema-REG1 pass 1 flagged by Production
+03:26:12 step 18 RUN grep -iE 'U7S2P3|STANDARDS.draft|C3|same-input|regression.*v9|pinned v9' ~/workspace/scratch/prod-0322-asks-open.txt | head -8; echo ---; cut -d' ' -f3 ~/workspace/scratch/prod-0322-asks-open.txt | tr '\n' ' '
+03:26:12 step 18 EXIT 0 🔴 REPEATED A-125 WORKER · graduate PDF-APPLY and wire Hadi 23:32 PDF feedback intake (feedback to minted change job to lane) so production lane can claim PDF ch
+03:26:30 step 19 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py add --job sz-prod-lane-tldr --kind MINT --resp production --concept C314 --what 'remint/repin PDF-PANEL-IMAGE-U7S2P3 pair at same STANDARDS.draft.json sha and current type v13, or record regression-at-graduated-v9 exemption in mint_critique audit so C3/C9 do not flag a deliberate regression' --evidence 'Production 0322 critique pass1 flagged ENG-critique-03260318: audit CLAIMABLE p0 C3 pair ravi-REG1 DONE pins STANDARDS.draft.json different sha, C9 pinned v9 < current v13, draft/brief/prompt shas match' ; echo ASK_EXIT=$?
+03:26:30 step 19 EXIT 0 A-727
+03:26:45 DECIDE lane_wake exit 5 nothing production-pickable; critique owed, so ran critique pass1 instead of idle MINIMAL (multitasking); verdict flagged on C3+C9
+03:27:24 step 20 RUN python3 plans/context/jobcommit.py TLDR-P0322 'Production 0322 wakeup: lane_wake exit5, critique pass1 flagged PDF-PANEL-IMAGE-U7S2P3-noema-REG1' --files plans/hq/lane_wakeup/Production/20261218-0322.md plans/hq/lane_wakeup/Production/20261218-0322.session.log plans/hq/asks.jsonl --author ravi; echo JOBCOMMIT_EXIT=$?
+03:27:25 step 20 EXIT 0 2026-12-18 03:27:25 QUEUED TLDR-P0322 catalog/done (rowless): Production 0322 wakeup: lane_wake exit5, critique pass1 flagged PDF-PANEL-IMAGE-U7S2P3-noema-REG1 

@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-P0322",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0322.md",
+   "hq/lane_wakeup/Production/20261218-0322.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 69,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0322 wakeup: lane_wake exit5, critique pass1 flagged PDF-PANEL-IMAGE-U7S2P3-noema-REG1",
+  "enqueued_at": 1797582445.4716332
+ },
+ {
+  "job_id": "TLDR-0324",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0324.md",
+   "hq/lane_wakeup/Context/20261218-0324.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 146,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 0324 picked none critique flagged",
+  "enqueued_at": 1797582446.7717266
+ },
+ {
+  "job_id": "SWEEP-0328",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-0325__testb__0325.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
