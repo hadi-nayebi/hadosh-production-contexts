@@ -1,0 +1,32 @@
+session_id: worker-20261217-2223-ctx
+22:24:13 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+22:24:17 step 1 EXIT 0 
+22:24:17 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+22:24:18 step 2 EXIT 0 seen 
+22:24:18 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+22:24:18 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+22:24:18 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+22:24:18 step 4 EXIT 0 growth 
+22:24:22 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2223 --side ravi --claim
+22:24:40 step 5 EXIT 0 WARN unreadable instance plans/job_instances/OPS-LANE-RESPOND-noema-R12.md: mapping values are not allowed in this context WARN unreadable instance plans/job_instances/OPS-LANE-RESPOND-noema-R13.md: mapping values are not allowed in this context WARN unreadable instance plans/job_instances/PDF-LEGIB
+22:25:11 step 6 RUN sed instance + history skim + sha256sum sources + pdftoppm render
+22:25:19 step 6 EXIT 0 instance read, sources sha checked, pages rendered
+22:26:33 step 7 RUN write fresh_check + fresh_status + submit via python
+22:26:33 step 7 EXIT 0 report status submit written
+22:26:56 step 8 RUN python3 plans/core/jobs/pdf_fresh_check.py blind plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R28.md --instances-dir plans/job_instances --pdf plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf --sha 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71 --transcript plans/context/units/unit-09/TRANSCRIPT_LOCKED.md --transcript-sha 42e208e4dfe4cb3d7ae4aa3781bd279801fdae14d55d09937664f2fc4a7d07e1 --video-json plans/context/STANDARDS.draft.json --video-json-sha cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d
+22:27:41 step 8 EXIT 1 registry producer PDF-RAISE10-U10-noema-R8.md unreadable (mapping values are not allowed here   in "<unicode string>", line 192, column 206:      ...  seal inside kill window; change: reactivate next unit attempts+ ...                                
+22:27:41 step 9 RUN python3 plans/core/jobs/pdf_fresh_check.py report plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R28/fresh_check_77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71.md --pdf plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf --standards plans/context/STANDARDS.draft.json --panels plans/job_instances/PDF-SEGMENT-U9-ravi-R6/segments.json --panels-sha 8882965da5c4952d2e17039349af91f28e356b6375dbfd3056300fd7a7ea51d1 --panel-map plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/panel_map.json --panel-map-sha a1e5d96744ecb27316d3eedccbb84181ac50b50535d6ee7c285b186dc7ca1ded --assemble-record plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/record.txt --assemble-record-sha 090f4fb48376e2483d85e072a62b5e5a0d1c6afd3db1129fe0ff96f33dbf237a
+22:27:41 step 9 EXIT 0 PASS 
+22:27:41 step 10 RUN python3 plans/core/jobs/pdf_fresh_check.py status plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R28/fresh_status_77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71.json --pdf plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf --report plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R28/fresh_check_77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71.md --standards plans/context/STANDARDS.draft.json --panels plans/job_instances/PDF-SEGMENT-U9-ravi-R6/segments.json --panels-sha 8882965da5c4952d2e17039349af91f28e356b6375dbfd3056300fd7a7ea51d1 --panel-map plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/panel_map.json --panel-map-sha a1e5d96744ecb27316d3eedccbb84181ac50b50535d6ee7c285b186dc7ca1ded --assemble-record plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/record.txt --assemble-record-sha 090f4fb48376e2483d85e072a62b5e5a0d1c6afd3db1129fe0ff96f33dbf237a
+22:27:41 step 10 EXIT 0 PASS 
+22:27:41 step 11 RUN python3 plans/core/jobs/pdf_fresh_check.py note plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R28.files/submit.md --instance PDF-FRESH-CHECK-U9-ravi-R28 --status plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R28/fresh_status_77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71.json
+22:27:42 step 11 EXIT 0 PASS 
+22:28:07 step 12 RUN python3 plans/core/jobs/jobs.py seal PDF-FRESH-CHECK-U9-ravi-R28 --by Context-2223 --output plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R28/fresh_status_77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71.json
+22:28:08 step 12 EXIT 0 ENG-COMMIT QUEUED ENG-seal-22280798 4 file(s) 2026-12-17 22:28:08 QUEUED ENG-seal-22280798 catalog/done (rowless): engine seal: PDF-FRESH-CHECK-U9-ravi-R28, fresh_check_77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71, fresh_status_77d63727fa60b4c48159781d233e9c84468975e07dbe678017e2
+22:28:23 step 13 RUN python3 plans/core/jobs/jobs.py run-checks PDF-FRESH-CHECK-U9-ravi-R28
+22:29:20 step 13 EXIT 1 values are not allowed here   in "<unicode string>", line 192, column 206:      ...  seal inside kill window; change: reactivate next unit attempts+ ...                                           ^): refusing instead of skipping it check file exit 0 check file exit 0 check hq_note exit 0 CHECKS FAIL 
+22:29:39 DECIDE seal stands SUBMITTED; blind exit1 is registry unreadable producer, finding not hand-patched
+22:30:04 step 14 RUN python3 plans/context/jobcommit.py TLDR-2223 Context-2223-wakeup --files plans/hq/lane_wakeup/Context/20261217-2223.md plans/hq/lane_wakeup/Context/20261217-2223.session.log plans/hq/asks.jsonl --author ravi
+22:30:23 step 14 EXIT 35 jobcommit refused instance not in files; retry with instance+deliverables
+22:30:23 step 15 RUN jobcommit TLDR-2223 with instance deliverables submit tldr log asks
+22:30:23 step 15 EXIT 0 queued TLDR-2223

@@ -3937,3 +3937,7 @@
 {"ev": "add", "id": "A-611", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "remint PDF-STAMP80 U6 R10 pair on blind-safe raised sha after ASSEMBLE-U6 redo (noema REG6 REJECTED) + FRESH-CHECK pair DONE raw>=80, with skill pin and pdf_score file present; current R10 pin defb3b2b cannot run", "evidence": "Production 2223 critique pass3 fallback flagged: audit HELD p2 C51 no skill pin, pdf_score_defb3b2b missing, ASSEMBLE-U6-noema-REG6 REJECTED, held_on names blind-safe raised PDF + fresh pair owed, legibility gate exit0", "concept": "C320", "ts": "2026-12-18T03:25:43Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T03:27:34Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T03:27:34Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T03:29:15Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T03:29:15Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T03:29:34Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-18T03:29:35Z"}

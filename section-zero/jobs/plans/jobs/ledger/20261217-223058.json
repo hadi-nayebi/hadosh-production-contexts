@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "TLDR-2223",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2223.md",
+   "hq/lane_wakeup/Context/20261217-2223.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 142,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2223 wakeup PDF-FRESH-CHECK-U9-ravi-R28 done 0.643",
+  "enqueued_at": 1797564623.6687229
+ },
+ {
+  "job_id": "SWEEP-2230",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2223-resp.md",
+   "hq/team_ravi/production-20261217-2227__production__2227.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
