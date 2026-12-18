@@ -1,0 +1,18 @@
+session_id: prod-1332-0c8100c0abacdee6
+13:32:42 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+13:32:42 step 1 EXIT 0 seen
+13:32:48 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+13:32:48 step 2 EXIT 0 180 open, A-123..A-949, REPEATED
+13:32:48 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+13:32:48 step 3 EXIT 0 communication
+13:32:53 step 4 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+13:32:56 step 4 EXIT 0 fresh 6f6f7bde57 batch 13:31:24 (first fetch attempt 13:32 hit shallow.lock held by dashboard fetch, retry clean)
+13:32:59 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1332 --side ravi --run-kind production --claim
+13:33:13 step 5 EXIT 4 NONE claimable; SKIPPED PDF-RAISE10-U10-noema-R27 and OPS-LANE-RESPOND-noema-R15-R side noema != ravi; ESCALATION resp-debt debt=3 oldest 20261218-0110; no Review instead
+13:33:21 step 6 RUN census recompute from plans/job_instances/*.md front matter (production/test lifecycle counters + CLAIMABLE/SUBMITTED/IN_REVIEW/CLAIMED/PENDING list)
+13:33:22 step 6 EXIT 0 production DONE266 HELD37 claimable0 submitted0; test CLAIMABLE2 CLAIMED1 PENDING0 (RAISE10-U10-ravi-R27 CLAIMED TestB-1331)
+13:33:22 step 7 RUN git -C ~/workspace/section-zero/repo ls-tree --name-only FETCH_HEAD section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-1329.md section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-1329-resp.md
+13:33:22 step 7 EXIT 0 only 20261218-1329.md in fresh tree, resp not yet landed
+13:33:40 DECIDE picked none is eligible: no ravi production claimable and no ravi review/xrev/pass2 owed (RAISE10 R27 pass-2 done, ravi copy CLAIMED TestB-1331, noema copies CLAIMABLE); capacity to graduation support, no production MINT ask, A-949 updated not reworded
+13:34:00 step 8 RUN python3 plans/context/jobcommit.py TLDR-P1332 "Production 1332 wakeup picked none caught up" --files plans/hq/lane_wakeup/Production/20261218-1332.md plans/hq/lane_wakeup/Production/20261218-1332.session.log --author ravi
+13:34:09 step 8 EXIT 0 QUEUED TLDR-P1332 (2 files, depth 2)
