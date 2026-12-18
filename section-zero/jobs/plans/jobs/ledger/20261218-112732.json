@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "CLAIM-Production-1125",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U7-ravi-R25.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-RAISE10-U7-ravi-R25 by Production-1125 before work",
+  "enqueued_at": 1797611172.5556479
+ }
+]

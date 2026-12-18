@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U7-ravi-R25
 type_version: 10
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R25 PDF-RAISE10 v10 (accept_output false): second raise on unit-07 raised PDF plans/context/units/unit-07/unit-07-raise10-ravi-r23.pdf (sha256 7753d78efebec60ffff899f33b5f79e3f796c5c15dac1cb6bbe3f093afa8756a,
   PatrickHand-only, produced by DONE PDF-RAISE10-U7-ravi-R23) honestly by >= min(pdf_raise_min 5, 79 - work) = 5 using consolidation plans/context/units/unit-07/consolidation-raise10-ravi-r23.json (gate
@@ -151,8 +151,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-1125
+claimed_at: '2026-12-18T16:26:10+00:00'
 maker_run: ''
 held_minutes: 0
 done_at: ''
@@ -195,18 +195,28 @@ critique:
   by: ravi-mint1055
   at: '2026-12-18T16:11:51+00:00'
   verdict: clean
-  note: 'pass1 mint1055, 2 critique iterations: iteration1 dry-fill from R24 second-raise template, source pins 8/8 rehashed exact, targets absent pri7, legibility gate deliverable exit0 on PDF-LEGIBILITY-U7-ravi-R45 DONE pass fail_count0 checklist12/12 pdf_sha 7753d78e, work71.0 headroom8.0 frames/clock/comic partials, deps RAISE10-U7-ravi-R23 DONE + LEGIBILITY R45 DONE, chain_makers Context-0635+Production-0750, neighbours unit-06 r21 + unit-08 r19 pinned sha256 in neighbours.txt; iteration2 mint refused type-rederived RAISE10_<sha> names vs side-suffixed targets, restored template deliverables/review_method with subs applied and reminted PENDING, audit p0 except C3 no paired copy (noema copy owed, lead note asks), skill_sha a3dd52ee, no stale U10/R24 refs outside distinct-from objective text; pass2 owed noema (non-minting side)'
+  note: 'pass1 mint1055, 2 critique iterations: iteration1 dry-fill from R24 second-raise template, source pins 8/8 rehashed exact, targets absent pri7, legibility gate deliverable exit0 on PDF-LEGIBILITY-U7-ravi-R45
+    DONE pass fail_count0 checklist12/12 pdf_sha 7753d78e, work71.0 headroom8.0 frames/clock/comic partials, deps RAISE10-U7-ravi-R23 DONE + LEGIBILITY R45 DONE, chain_makers Context-0635+Production-0750,
+    neighbours unit-06 r21 + unit-08 r19 pinned sha256 in neighbours.txt; iteration2 mint refused type-rederived RAISE10_<sha> names vs side-suffixed targets, restored template deliverables/review_method
+    with subs applied and reminted PENDING, audit p0 except C3 no paired copy (noema copy owed, lead note asks), skill_sha a3dd52ee, no stale U10/R24 refs outside distinct-from objective text; pass2 owed
+    noema (non-minting side)'
   side: ravi
 - pass: 2
   by: noema-pipeline-next0785
   at: '2026-12-18T16:23:58+00:00'
   verdict: clean
-  note: 'pass2 noema targeted CLEAN: PDF-RAISE10-U7-ravi-R25 pri7 v10 second raise unit-07; pair PDF-RAISE10-U7-noema-R25 minted this commit identical input_sha a005c935f11e same objective/source/scope/deps side-disjoint targets; stale STANDARDS.draft pin repinned 0223e06ee19c to 02ed877b55a3 both copies (volatile-excluded from input_sha, identity unchanged; diff only visual sourcing metadata), source pins 8/8 oid exact fresh after repin, deps RAISE10-U7-ravi-R23 DONE + LEGIBILITY-U7-ravi-R45 DONE, legibility checklist pdf_sha 7753d78e 12/12 pass fail_count 0 note bound, source consolidation sha256 b8714329 recomputed exact vs deliverable check pin, chain_makers Context-0635+Production-0750, target_files incl instance + submit.md + neighbours.txt + every output deliverable, output targets side-disjoint absent fresh neighbours.txt mint-written identical both, held_on empty, pass1 clean, no MISSING, skill_sha a3dd52eed574 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  note: 'pass2 noema targeted CLEAN: PDF-RAISE10-U7-ravi-R25 pri7 v10 second raise unit-07; pair PDF-RAISE10-U7-noema-R25 minted this commit identical input_sha a005c935f11e same objective/source/scope/deps
+    side-disjoint targets; stale STANDARDS.draft pin repinned 0223e06ee19c to 02ed877b55a3 both copies (volatile-excluded from input_sha, identity unchanged; diff only visual sourcing metadata), source
+    pins 8/8 oid exact fresh after repin, deps RAISE10-U7-ravi-R23 DONE + LEGIBILITY-U7-ravi-R45 DONE, legibility checklist pdf_sha 7753d78e 12/12 pass fail_count 0 note bound, source consolidation sha256
+    b8714329 recomputed exact vs deliverable check pin, chain_makers Context-0635+Production-0750, target_files incl instance + submit.md + neighbours.txt + every output deliverable, output targets side-disjoint
+    absent fresh neighbours.txt mint-written identical both, held_on empty, pass1 clean, no MISSING, skill_sha a3dd52eed574 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
   side: noema
 history:
 - 2026-12-18T16:08:19+00:00 PLANNED->PENDING minted
 - 2026-12-18T16:23:58+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0785 pair minted identical input, STANDARDS pin repinned
+- 2026-12-18T16:26:10+00:00 CLAIMABLE->CLAIMED by Production-1125
 held_since: ''
+kill_at: '2026-12-18T16:46:10+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
