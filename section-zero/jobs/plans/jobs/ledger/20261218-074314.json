@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "TLDR-0738",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0738.md",
+   "hq/lane_wakeup/Context/20261218-0738.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 0738 critique pass1 already recorded",
+  "enqueued_at": 1797597723.5457702
+ },
+ {
+  "job_id": "GAPS-0736a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "hq/inbox_ravi/_alloc/r-2207.lock",
+   "hq/inbox_ravi/r-2207.md",
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 113,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "row42 C110 terminal-state write gate + Noema note r-2207 + ask A-837",
+  "enqueued_at": 1797597761.457538
+ }
+]

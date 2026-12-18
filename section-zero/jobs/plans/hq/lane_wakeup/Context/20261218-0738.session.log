@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261218-0738-d6adaa7b
+07:39:08 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse FETCH_HEAD; python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+07:39:22 step 1 EXIT 0 fetch FETCH_HEAD 34a50ed170de asks seen/open 122 lines lens production
+07:39:22 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0738 --side ravi --claim
+07:39:58 step 2 EXIT 5 lane_wake CRITIQUE pass1 PDF-FRESH-CHECK-U7-ravi-R42 mint-on-empty lead only resp-debt 6
+07:39:58 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-FRESH-CHECK-U7-ravi-R42; read instance front matter
+07:40:47 step 3 EXIT 0 audit first C3 no paired copy, noema-R42 minted 07:40, re-audit clean; 6 input sha256 match pinned; pair same sha/objective v13 priority2 held_on empty depends DONE
+07:40:47 DECIDE critique pass1 clean: inputs exist+pass hashes, same input both sides, distinct third-axis aspect, exact held_on empty with DONE dependency, PDF focus unit-07 first fresh-check, type v13 current
+07:40:47 step 4 RUN python3 plans/core/jobs/jobs.py critique PDF-FRESH-CHECK-U7-ravi-R42 --pass 1 --by Context --side ravi --verdict clean --note ...
+07:41:00 step 4 EXIT 1 critique refused already recorded pass1 by mint0734 12:40:18Z clean, pass2 owed non-maker noema
+07:41:00 step 5 RUN census lifecycle counts; grep open asks ids
+07:41:51 step 5 EXIT 0 census DONE 744 HELD 65 CLAIMABLE 1 noema RAISE10-U7-R23 PENDING 2 fresh R42 SUBMITTED 0 IN_REVIEW 0; critique race repeat A-370/A-655/A-740
+07:41:51 step 6 RUN write TLDR 20261218-0738.md
+07:41:51 step 6 EXIT 0 TLDR written
+07:42:02 step 7 RUN python3 plans/context/jobcommit.py TLDR-0738 "Context wakeup 0738 critique pass1 already recorded" --files plans/hq/lane_wakeup/Context/20261218-0738.md plans/hq/lane_wakeup/Context/20261218-0738.session.log plans/hq/asks.jsonl --author ravi
+07:42:03 step 7 EXIT 0 jobcommit TLDR-0738

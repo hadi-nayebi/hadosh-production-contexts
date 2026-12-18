@@ -209,6 +209,70 @@ def write(path, fm, body):
             _s = fm.get(_need[0])
             if not isinstance(_s, dict) or str(_s.get("verdict")).strip().lower() not in _need[1]:
                 raise SystemExit(f"{fm.get('instance_id')}: lifecycle {_lc} with no {_need[0]} verdict {_need[1][0]} stamp — the hand-off mark must land with the state; use {'side_review stamp' if _lc == 'IN_REVIEW' else 'review --verdict ' + _need[1][0]} so by/evidence land on the instance")
+    # GAPS-0436 C179/C116/C110: a waiting/claimed/ready state must
+    # carry its mark at write(), not only via move(). Census
+    # 2026-12-18 04:36: 1064 instances, HELD 64/64 held_on named,
+    # CLAIMED 3/3 claimed_by named, CLAIMABLE 0 -- clean by
+    # convention only. Planted write() of HELD/BLOCKED/ESCALATED
+    # with no held_on, CLAIMED/RUNNING with no claimed_by, and
+    # CLAIMABLE with stale claimed_by/held_on all landed: a held
+    # job naming nothing is silently unreleasable, a claimed job
+    # naming nobody has no owner/kill-scan target, and a ready job
+    # with a stale mark is unpickable (pickable_state) with no
+    # mark saying why. Engine writers stamp first (move() held_on
+    # GAPS-2136, claim() claimed_by, move() CLAIMABLE clears both
+    # GAPS-2336/line441); repair = set/clear the mark, then write.
+    if isinstance(fm, dict):
+        _lc = fm.get("lifecycle")
+        if _lc in ("HELD", "BLOCKED", "ESCALATED", "FROZEN") and not str(fm.get("held_on") or "").strip():
+            raise SystemExit(f"{fm.get('instance_id')}: lifecycle {_lc} with no held_on — a waiting job must name the exact input/owner it waits on; use state --note/held_on so readiness can release it")
+        if _lc in ("CLAIMED", "RUNNING") and not str(fm.get("claimed_by") or "").strip():
+            raise SystemExit(f"{fm.get('instance_id')}: lifecycle {_lc} with no claimed_by — a claimed job must name its owner; use claim so the claim lock and kill scan can see who holds it")
+        if _lc == "CLAIMABLE" and (str(fm.get("claimed_by") or "").strip() or str(fm.get("held_on") or "").strip()):
+            raise SystemExit(f"{fm.get('instance_id')}: lifecycle CLAIMABLE with stale claimed_by/held_on mark — a ready job carrying a wait/claim mark is silently unpickable; release through readiness/reactivate so the marks clear with the state")
+    # GAPS-0536 C114/C110: a SUBMITTED state must carry its seal mark
+    # at write(), not only via seal(). Census 2026-12-18 05:36: 1073
+    # instances, SUBMITTED 2/2 claimed_by+done_at+seal_output -- clean
+    # by convention only. Planted write() of SUBMITTED with none, with
+    # claimed_by only, and with claimed_by+done_at but no seal_output
+    # all landed: review (stream 4) then judges a job naming no maker,
+    # no seal time and no output -- the hand-off left no mark (Hadi
+    # 2026-12-16 19:51). seal() stamps done_at+seal_output and keeps
+    # claimed_by before write(); unkill KILLED->SUBMITTED keeps the
+    # prior seal stamps it gated on. Repair = seal, or stamp all three.
+    if isinstance(fm, dict) and fm.get("lifecycle") == "SUBMITTED":
+        _missing = [k for k in ("claimed_by", "done_at", "seal_output")
+                    if not str(fm.get(k) or "").strip()]
+        if _missing:
+            raise SystemExit(f"{fm.get('instance_id')}: lifecycle SUBMITTED with no {'/'.join(_missing)} seal mark — a submitted job must name its maker, seal time and output; use seal so the hand-off to review leaves its mark on the instance")
+    # GAPS-0636 C110: a dead-end state must carry its reason mark at
+    # write(), not only via move(). Census 2026-12-18 06:36: 1077
+    # instances, INVALIDATED 202/202 + CANCELLED 24/24 history-reasoned,
+    # KILLED 17/18 (PDF-LEGIBILITY-U12-noema-R16 no move line at all)
+    # -- clean by convention only. Planted write() of INVALIDATED/
+    # CANCELLED/KILLED/FAILED with no history all landed: a closed job
+    # naming no why, dependents/audit read only the lifecycle. move()
+    # appends "<iso> OLD->NEW <note>" and refuses reasonless dead ends
+    # (GAPS-0736/1736/1836/1936); require that mark on the instance.
+    # The 1 mark-less KILLED refuses same-state writes until its reason
+    # lands. Repair = append the reasoned move line, then write.
+    if isinstance(fm, dict) and fm.get("lifecycle") in ("INVALIDATED", "CANCELLED", "KILLED", "FAILED"):
+        _lc = fm["lifecycle"]
+        _hist = fm.get("history") if isinstance(fm.get("history"), list) else []
+        if not any(re.search(rf"->{_lc}\s+\S", str(h)) for h in _hist):
+            raise SystemExit(f"{fm.get('instance_id')}: lifecycle {_lc} with no reason mark — a dead-end job must name why it closed; use invalidate/cancel/kill-scan --reason TEXT so the reason lands in history on the instance")
+    # GAPS-0736 C110: a terminal state (SEALED/LANDED/CONDENSED) never
+    # lands through write() — no evidence-stamping engine exists for
+    # it (move() via_terminal is reserved, GAPS-1536 row 27). Census
+    # 2026-12-18 07:36: 1085 instances, 0 SEALED/LANDED/CONDENSED ever,
+    # yet LANDED/CONDENSED count as DONE in deps/composite/coverage.
+    # Planted write() of all three with a forged history line landed:
+    # a failed job reads done, a landed commit is faked, with no mark
+    # naming the evidence (Hadi 2026-12-16 19:51). When a terminal
+    # engine is built it stamps its evidence and this gate narrows to
+    # require that stamp; until then the state itself is refused.
+    if isinstance(fm, dict) and fm.get("lifecycle") in ("SEALED", "LANDED", "CONDENSED"):
+        raise SystemExit(f"{fm.get('instance_id')}: lifecycle {fm['lifecycle']} has no evidence-stamping engine — a terminal mark must name its landed commit/condense evidence; keep the instance DONE/REJECTED until that engine exists")
     # GAPS-0136 C110: a lifecycle CHANGE on an existing instance must
     # carry its move() history mark. Every move() gate (verdict, claim,
     # seal, readiness, kill, cascade, terminal) is bypassed by hand-
@@ -418,7 +482,7 @@ def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudicat
     # (mint "minted", readiness waiting/non-input, held redo) pass
     # held_on= explicitly; the mark can no longer be forgotten.
     t = now()
-    if new in ("HELD", "BLOCKED"):
+    if new in ("HELD", "BLOCKED", "ESCALATED", "FROZEN"):  # GAPS-0436: escalation/freeze stamp held_on too (reactivate killed-twice wrote ESCALATED mark-less)
         fm["held_since"] = iso(t)
         fm["held_on"] = held_on if held_on is not None else (note or "").strip()
     if old in ("HELD", "BLOCKED") and fm.get("held_since") and fm.get("claimed_at"):
@@ -2418,7 +2482,7 @@ def kill_scan(at=None, side=None):
                 if not fm.get("seal_output"):
                     _outs = [d["path"] for d in fm.get("deliverables") or []
                              if isinstance(d, dict) and d.get("path") and not _is_submit_note(d["path"])]
-                    if _outs: fm["seal_output"] = _outs[0]
+                    fm["seal_output"] = _outs[0] if _outs else ev  # GAPS-0536: SUBMITTED write() needs the seal mark even on submit-note-only evidence
                 move(fm, "SUBMITTED", f"kill-scan seal evidence ({ev}) past kill_at {fm['kill_at']}", via_seal=True)
                 write(p, fm, body)
                 print(f"kill-scan flipped {fm['instance_id']} -> SUBMITTED: seal evidence ({ev}); past kill_at {fm['kill_at']}")
@@ -2446,6 +2510,8 @@ def unkill(iid, note):
     if not ev:
         raise SystemExit(f"unkill {iid} refused: no seal evidence in tree (done_at+seal_output, or submit note + deliverables present) — reactivate instead")
     fm["kill_reverted"] = {"at": iso(now()), "note": note.strip(), "evidence": ev}
+    if not fm.get("done_at"): fm["done_at"] = iso(now())  # GAPS-0536: SUBMITTED carries its seal mark
+    if not fm.get("seal_output"): fm["seal_output"] = ev
     move(fm, "SUBMITTED", f"kill reverted: {note.strip()} (seal evidence: {ev})", via_unkill=True)
     write(p, fm, body)
     return ev
@@ -2564,7 +2630,7 @@ def selftest():
     _gn = mint("T-FILL", {"instance_id": "GOODNOTE", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["plans/hq/inbox_ravi/GOODNOTE-submit.md"], "deliverables": [{"kind": "hq_note", "path": "plans/hq/inbox_ravi/GOODNOTE-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/GOODNOTE-submit.md --instance GOODNOTE --keys result"}]}); assert _gn == "GOODNOTE"; ok += 1  # queueR207 matching note path mints
     ok += expect_fail(mint, "T-FILL", {"instance_id": "BADPATH", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "deliverables": [{"kind": "checklist", "path": "u.md", "check": "jq -e . plans/job_instances/BADPATH.files/panel_ids.txt"}]})  # queueR273 check reads unminted .files path refused
     _gp = mint("T-FILL", {"instance_id": "GOODPATH", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["plans/job_instances/GOODPATH/render-1.png", "u.md"], "deliverables": [{"kind": "render_set", "path": "plans/job_instances/GOODPATH/render", "check": "python3 -c \"import glob; assert glob.glob('plans/job_instances/GOODPATH/render-*.png')\""}]}); assert _gp == "GOODPATH"; ok += 1  # queueR273 glob prefix of a target mints
-    write(inst_path("PRODUCER1"), {"instance_id": "PRODUCER1", "type_id": "T-FILL", "lifecycle": "HELD",
+    write(inst_path("PRODUCER1"), {"instance_id": "PRODUCER1", "type_id": "T-FILL", "lifecycle": "HELD", "held_on": "manual hold: producer fixture (GAPS-0436)",
           "target_files": ["plans/context/units/unit-11/HADI_FEEDBACK_PRODUCER1.md"]}, "# body\n")
     _pp = mint("T-FILL", {"instance_id": "HELDPATH", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "depends_on_instances": ["PRODUCER1"], "deliverables": [{"kind": "hq_note", "path": "u.md", "check": "grep -q . plans/context/units/unit-11/HADI_FEEDBACK_PRODUCER1.md"}]}); assert _pp == "HELDPATH"; ok += 1  # S1MINT-1555 check naming depends_on producer target mints
     ok += expect_fail(mint, "T-FILL", {"instance_id": "ORPHANPATH", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "deliverables": [{"kind": "hq_note", "path": "u.md", "check": "grep -q . plans/context/units/unit-11/HADI_FEEDBACK_PRODUCER1.md"}]})  # S1MINT-1555 same path without the producer dep still refused
@@ -2898,7 +2964,7 @@ def selftest():
     _wp = os.path.join(_tf.mkdtemp(), "UNKNOWNMARK.md")
     ok += expect_fail(write, _wp, {"instance_id": "UNKNOWNMARK", "lifecycle": "PUSH80-BUILT"}, "body")
     assert not os.path.exists(_wp); ok += 1  # refusal writes nothing
-    write(_wp, {"instance_id": "UNKNOWNMARK", "lifecycle": "SUBMITTED"}, "body")
+    write(_wp, {"instance_id": "UNKNOWNMARK", "lifecycle": "SUBMITTED", "claimed_by": "Forward-0001", "done_at": "2026-12-18T05:00:00Z", "seal_output": "x"}, "body")  # GAPS-0536 fixture completed: SUBMITTED now needs its seal mark
     assert read(_wp)[0]["lifecycle"] == "SUBMITTED"; ok += 1  # repair to a real state lands
     # GAPS-0136 C110: lifecycle change via write() needs the move() mark
     _wm = {"instance_id": "WRITEMARK", "lifecycle": "IN_REVIEW", "history": ["t SUBMITTED->IN_REVIEW"], "side_review": {"by": "Context-agent", "verdict": "yes", "evidence": "ok", "at": "t"}}
@@ -2937,6 +3003,42 @@ def selftest():
     write(_wp3, {"instance_id": "STAMPMARK", "lifecycle": "DONE", "run_kind": "adopted", "history": ["t ADOPT"]}, "body")
     assert read(_wp3)[0]["lifecycle"] == "DONE"; ok += 1  # adopted DONE exempt
     write(_wp3, dict(_vm, history=_vm["history"] + ["t DONE->DONE"]), "body"); ok += 1  # repair: complete stamp lands
+    # GAPS-0436 C179/C116/C110: waiting/claimed/ready state carries its mark
+    _wp4 = os.path.join(_tf.mkdtemp(), "STATEMARK.md")
+    for _fm in ({"instance_id": "STATEMARK", "lifecycle": "HELD", "history": []},
+                {"instance_id": "STATEMARK", "lifecycle": "BLOCKED", "history": [], "held_on": "  "},
+                {"instance_id": "STATEMARK", "lifecycle": "ESCALATED", "history": []},
+                {"instance_id": "STATEMARK", "lifecycle": "CLAIMED", "history": []},
+                {"instance_id": "STATEMARK", "lifecycle": "RUNNING", "history": [], "claimed_by": ""},
+                {"instance_id": "STATEMARK", "lifecycle": "CLAIMABLE", "history": [], "claimed_by": "Forward-0001"},
+                {"instance_id": "STATEMARK", "lifecycle": "CLAIMABLE", "history": [], "held_on": "stale input"}):
+        ok += expect_fail(write, _wp4, _fm, "body")  # mark-less/stale-mark state refused
+    assert not os.path.exists(_wp4); ok += 1  # refusals wrote nothing
+    write(_wp4, {"instance_id": "STATEMARK", "lifecycle": "HELD", "history": [], "held_on": "PDF-ASSEMBLE-U6 DONE"}, "body"); ok += 1  # held_on named lands
+    write(_wp4, {"instance_id": "STATEMARK", "lifecycle": "CLAIMABLE", "history": ["t HELD->CLAIMABLE"], "held_on": "", "claimed_by": ""}, "body"); ok += 1  # clean release lands
+    write(_wp4, {"instance_id": "STATEMARK", "lifecycle": "CLAIMED", "history": ["t HELD->CLAIMABLE", "t CLAIMABLE->CLAIMED"], "claimed_by": "Forward-0001"}, "body"); ok += 1  # claimed_by named lands
+    # GAPS-0536 C114/C110: SUBMITTED carries its seal mark
+    _wp5 = os.path.join(_tf.mkdtemp(), "SEALMARK.md")
+    for _fm in ({"instance_id": "SEALMARK", "lifecycle": "SUBMITTED", "history": []},
+                {"instance_id": "SEALMARK", "lifecycle": "SUBMITTED", "history": [], "claimed_by": "Forward-0001"},
+                {"instance_id": "SEALMARK", "lifecycle": "SUBMITTED", "history": [], "claimed_by": "Forward-0001", "done_at": "2026-12-18T05:00:00Z"},
+                {"instance_id": "SEALMARK", "lifecycle": "SUBMITTED", "history": [], "claimed_by": "Forward-0001", "done_at": "2026-12-18T05:00:00Z", "seal_output": "  "}):
+        ok += expect_fail(write, _wp5, _fm, "body")  # seal-mark-less SUBMITTED refused
+    assert not os.path.exists(_wp5); ok += 1  # refusals wrote nothing
+    write(_wp5, {"instance_id": "SEALMARK", "lifecycle": "SUBMITTED", "history": ["t RUNNING->SUBMITTED output x"], "claimed_by": "Forward-0001", "done_at": "2026-12-18T05:00:00Z", "seal_output": "plans/job_instances/SEALMARK.files/submit.md"}, "body"); ok += 1  # complete seal mark lands
+    # GAPS-0636 C110: dead-end state carries its reason mark
+    _wp6 = os.path.join(_tf.mkdtemp(), "DEADMARK.md")
+    for _lc in ("INVALIDATED", "CANCELLED", "KILLED", "FAILED"):
+        ok += expect_fail(write, _wp6, {"instance_id": "DEADMARK", "lifecycle": _lc, "history": []}, "body")  # reason-less dead end refused
+        ok += expect_fail(write, _wp6, {"instance_id": "DEADMARK", "lifecycle": _lc, "history": [f"t CLAIMABLE->{_lc}"]}, "body")  # move line without reason refused
+    assert not os.path.exists(_wp6); ok += 1  # refusals wrote nothing
+    write(_wp6, {"instance_id": "DEADMARK", "lifecycle": "INVALIDATED", "history": ["t CLAIMABLE->INVALIDATED upstream PDF-U6 invalidated"]}, "body"); ok += 1  # reasoned dead end lands
+    # GAPS-0736 C110: terminal state never lands through write()
+    _wp7 = os.path.join(_tf.mkdtemp(), "TERMMARK.md")
+    for _lc in ("SEALED", "LANDED", "CONDENSED"):
+        ok += expect_fail(write, _wp7, {"instance_id": "TERMMARK", "lifecycle": _lc, "history": []}, "body")  # mark-less terminal refused
+        ok += expect_fail(write, _wp7, {"instance_id": "TERMMARK", "lifecycle": _lc, "history": [f"t DONE->{_lc} forged"]}, "body")  # forged history still refused: no evidence engine
+    assert not os.path.exists(_wp7); ok += 1  # refusals wrote nothing
     # BACKLOG-W2: ESCALATED exits — rehold to HELD (exact held_on note, strikes reset)
     # and kill to INVALIDATED with reason; reasonless both refused, nothing mutated.
     _er = {"instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}
@@ -3167,7 +3269,7 @@ def selftest():
     e2 = mint("T-FILL", {"instance_id": "E2", "objective": "e", "source": [{"path": os.path.join(d, "src", "t.md")}], "target_files": ["w.json"], "target_paths": ["/y"], "depends_on_instances": ["E1"], "scope": {"unit": "u4"}})
     e3 = mint("T-FILL", {"instance_id": "E3", "objective": "e", "source": [{"path": os.path.join(d, "src", "t.md")}], "target_files": ["w.json"], "target_paths": ["/z"], "depends_on_instances": ["E2"], "scope": {"unit": "u5"}})
     assert sorted(invalidate("E1", "transcript amended")) == ["E1", "E2", "E3"]; ok += 1           # transitive invalidation
-    _p, _fm, _b = inst_path("BLK1"), *read(inst_path("BLK1")); _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->BLOCKED fixture"); _fm["lifecycle"] = "BLOCKED"; write(_p, _fm, _b)
+    _p, _fm, _b = inst_path("BLK1"), *read(inst_path("BLK1")); _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->BLOCKED fixture"); _fm["lifecycle"] = "BLOCKED"; _fm["held_on"] = "upstream prompt (GAPS-0436 fixture)"; write(_p, _fm, _b)
     assert invalidate("BLK1", "superseded by remint") == ["BLK1"] and read(inst_path("BLK1"))[0]["lifecycle"] == "INVALIDATED"; ok += 1  # queueR289 BLOCKED close path
     # GAPS-1936: cancel() cascades dependents to INVALIDATED, target CANCELLED
     mint("T-FILL", {"instance_id": "CX1", "objective": "c", "source": [{"path": os.path.join(d, "src", "t.md")}], "target_files": ["cx.json"], "target_paths": ["/cx"], "scope": {"unit": "ucx1"}})
@@ -3191,7 +3293,7 @@ def selftest():
     assert "CAP2" not in readiness("/") and read(inst_path("CAP2"))[0]["lifecycle"] == "HELD"; ok += 1  # queueR111 PENDING cap-hold -> HELD
     cap3 = mint("T-FILL", {"instance_id": "CAP3", "objective": "cap", "source": [{"path": os.path.join(d, "src", "t.md")}],
                         "target_files": ["cap3.json"], "target_paths": ["/x"], "scope": {"unit": "u10"}})
-    _p, _fm, _b = inst_path("CAP3"), *read(inst_path("CAP3")); _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->HELD fixture"); _fm["lifecycle"] = "HELD"; _fm["held_on"] = ""; write(_p, _fm, _b)
+    _p, _fm, _b = inst_path("CAP3"), *read(inst_path("CAP3")); _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->HELD fixture"); _fm["lifecycle"] = "HELD"; _fm["held_on"] = ""; open(_p, "w").write("---\n" + yaml.safe_dump(_fm, sort_keys=False) + "---\n" + _b)  # GAPS-0436 messy legacy fixture: write() now refuses mark-less HELD, readiness must still not release it
     assert "CAP3" not in readiness("/") and read(inst_path("CAP3"))[0]["lifecycle"] == "HELD"; ok += 1  # queueR111 HELD empty held_on stays
     cap4 = mint("T-FILL", {"instance_id": "CAP4", "objective": "cap", "source": [{"path": os.path.join(d, "src", "t.md")}],
                         "target_files": ["cap4.json"], "target_paths": ["/x"], "scope": {"unit": "u11"},
@@ -3271,13 +3373,13 @@ def selftest():
     # Hadi 22:08: stale SUBMITTED copy never blocks minting (mint-block
     # removed; review_deadline.py reassigns the review instead).
     _old31 = iso(now() - dt.timedelta(minutes=31))
-    _fm, _b = read(inst_path("BF-1")); _fm["lifecycle"] = "SUBMITTED"
+    _fm, _b = read(inst_path("BF-1")); _fm["lifecycle"] = "SUBMITTED"; _fm.update(claimed_by="Forward-0001", done_at=_old31, seal_output="x")  # GAPS-0536 fixture seal mark
     _fm["history"] = list(_fm.get("history") or []) + ["t PENDING->SUBMITTED fixture", f"{_old31} RUNNING->SUBMITTED"]; write(inst_path("BF-1"), _fm, _b)
     assert mint("T-STD", dict(_bf, instance_id="SD-1")) == "SD-1"; ok += 1  # stale SUBMITTED does not block mint
     assert mint("T-STD", dict(_bf, instance_id="SD-2", side="ravi")) == "SD-2"; ok += 1  # either side
     _fm, _b = read(inst_path("BF-1")); _fm["history"] = [f"{iso(now())} RUNNING->SUBMITTED"]; write(inst_path("BF-1"), _fm, _b)
     assert mint("T-STD", dict(_bf, instance_id="SD-3")) == "SD-3"; ok += 1  # fresh SUBMITTED mints
-    _fm, _b = read(inst_path("BF-1")); _fm["history"] = ["no-stamp RUNNING->SUBMITTED"]; _fm.pop("done_at", None); write(inst_path("BF-1"), _fm, _b)
+    _fm, _b = read(inst_path("BF-1")); _fm["history"] = ["no-stamp RUNNING->SUBMITTED"]; _fm.pop("done_at", None); open(inst_path("BF-1"), "w").write("---\n" + yaml.safe_dump(_fm, sort_keys=False) + "---\n" + _b)  # GAPS-0536 messy legacy: write() refuses seal-mark-less SUBMITTED, mint must still not guess age
     assert mint("T-STD", dict(_bf, instance_id="SD-4")) == "SD-4"; ok += 1  # age unproven, never guessed
     ok += quoting_selftest(d, base)
     # SCENE-FILL r4 / UNIT-AUDIO-FEEL r6: duplicate JSON/YAML, bool diff
