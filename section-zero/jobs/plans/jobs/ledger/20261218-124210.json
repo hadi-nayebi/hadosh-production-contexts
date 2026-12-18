@@ -1,0 +1,44 @@
+[
+ {
+  "job_id": "TLDR-1231n",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2249.lock",
+   "hq/inbox_ravi/r-2249.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint1231 note r-2249 asks hourly",
+  "enqueued_at": 1797615662.58461
+ },
+ {
+  "job_id": "TLDR-1238",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1238.md",
+   "hq/lane_wakeup/Context/20261218-1238.session.log",
+   "hq/lane_wakeup/TestB/20261218-1237-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1237-resp.session.log",
+   "job_instances/OPS-LANE-WAKEUP-ravi-R13.md"
+  ],
+  "deletes": [],
+  "lines_added": 76,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup OPS-LANE-WAKEUP-ravi-R13 skill-pin"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1237 blocked",
+  "enqueued_at": 1797615663.971928
+ }
+]

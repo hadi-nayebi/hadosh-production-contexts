@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R13
 type_version: 15
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R13 OPS-LANE-WAKEUP v15 skill-injected (accept_output false): the next real wake of the named lane runs as this test instance with the owner-accepted convention skill injected; report
   judged against git. Aspect this round: skill pin proof - both copies pin skill_path plans/job_types/_skills/OPS-LANE-WAKEUP.skill.md with identical injected-body skill_sha 8e9c752a333c8967f7eddbfadb672f06e6155c7858d887808b25da492ee62ecd
@@ -165,10 +165,20 @@ history:
 - 2026-12-18T17:39:10+00:00 CLAIMABLE->CLAIMED by Context-1238
 - 2026-12-18T17:40:49+00:00 CLAIMED->RUNNING
 - 2026-12-18T17:40:49+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R13.md
+- 2026-12-18T17:42:04+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 held_since: ''
 kill_at: '2026-12-18T17:59:10+00:00'
 step_stamps_missing: true
 seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R13.md
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: wake 1238 builder checks pass, deliverable verified
+  at: '2026-12-18T17:42:04+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-18T17:42:04+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions
