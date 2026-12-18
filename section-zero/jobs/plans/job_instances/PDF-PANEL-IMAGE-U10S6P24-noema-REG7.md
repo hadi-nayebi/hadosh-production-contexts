@@ -124,7 +124,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U10S6P24-noema-REG7
 type_version: 11
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG7 (graduated PDF-PANEL-IMAGE re-tested at the current type version v11; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-10 S6 P24 brief + prompt from DONE PDF-SEG-DRAFT-U10S6-ravi-PROD (beat B088.7, one balloon); no PANEL-IMAGE test or regression round has ever run on unit-10 (earlier: unit-04 CAL, u4p2, u5, U6S1,
@@ -170,8 +170,8 @@ claimed_at: '2026-12-18T00:24:58+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T00:29:03+00:00'
+own_minutes: 4.1
 attempts: 0
 side: noema
 run_kind: test
@@ -244,6 +244,8 @@ history:
 - 2026-12-17T21:53:37+00:00 PLANNED->PENDING minted
 - 2026-12-17T22:18:22+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1725
 - 2026-12-18T00:24:58+00:00 CLAIMABLE->CLAIMED by Production-1923
+- 2026-12-18T00:29:03+00:00 CLAIMED->RUNNING
+- 2026-12-18T00:29:03+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U10S6P24-noema-REG7/P24.png
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
@@ -251,6 +253,8 @@ kill_at: '2026-12-18T00:44:58+00:00'
 run_by_other_side: ravi-Production after 126m claim deadline
 paired_makers:
 - Production
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-PANEL-IMAGE-U10S6P24-noema-REG7/P24.png
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

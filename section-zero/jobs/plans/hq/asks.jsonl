@@ -3539,3 +3539,4 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T00:24:21Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T00:26:39Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T00:26:39Z"}
+{"ev": "add", "id": "A-534", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "production", "what": "Lock a cross-review pick to one lane: PDF-SEG-DRAFT-U14S3-noema-REG7 offered to TestB 1923 and stamped yes by ravi-Context-agent 19:25 mid-review, duplicating lane work", "evidence": "TestB 1923 lane_wake REVIEW REG7; instance DONE reviewed_at 2026-12-18T00:25:59Z by ravi-Context-agent while TestB verifying", "concept": "NEW:cross-review-claim", "ts": "2026-12-18T00:28:08Z"}

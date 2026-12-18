@@ -1,0 +1,29 @@
+session_id: TestB-1923-bfb6e369
+19:24:18 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+19:24:20 step 1 EXIT 128 fresh fetch muse/sz-jobs
+19:24:20 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+19:24:21 step 2 EXIT 0 asks seen
+19:24:21 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+19:24:21 step 3 EXIT 0 asks open 62 lines
+19:24:21 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+19:24:21 step 4 EXIT 0 lens
+19:24:26 step 5 RUN git fetch retry in repo
+19:24:29 step 5 EXIT 0 fetch retry
+19:24:36 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1923 --side ravi --claim
+19:24:43 step 6 EXIT 0 lane_wake claim
+19:24:56 step 7 RUN inspect instance front matter + files + partner
+19:24:56 step 7 EXIT 0 inspect
+19:25:07 step 8 RUN read instance fills, draft.json, submit, briefs list
+19:25:17 step 9 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-DRAFT-U14S3-noema-REG7
+19:25:17 step 9 EXIT 1 run-checks
+19:25:40 step 10 RUN extract balloons_effects_briefs check and run under bash
+19:25:40 step 10 EXIT 2 balloons check under bash
+19:26:13 step 11 RUN semantic verify draft vs transcript/context/partner + readout scan
+19:26:13 step 11 EXIT 0 semantic verify
+19:27:12 step 12 RUN streams owed counts scan
+19:27:12 step 12 EXIT 0 streams scan
+19:28:08 step 13 RUN asks.py add duplicate cross-review race
+19:28:08 step 13 EXIT 0 ask add
+19:28:29 DECIDE verdict yes in substance: 3/3 panels verbatim ordered workshop purpose-in-pack, check2 shell quoting is type fault A-177 not maker fault; instance already DONE by Context agent so agent must not restamp
+19:29:07 step 14 RUN python3 plans/context/jobcommit.py TLDR-B1923 cross-review REG7 --files TLDR session asks --author ravi
+19:29:08 step 14 EXIT 0 jobcommit
