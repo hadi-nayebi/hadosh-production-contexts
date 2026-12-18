@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-B1151",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1151.md",
+   "hq/lane_wakeup/TestB/20261218-1151.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1151 picked none exit4 twice CLAIMABLE 0",
+  "enqueued_at": 1797612837.1315093
+ },
+ {
+  "job_id": "TLDR-1152",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1151-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1151-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 1151 accept",
+  "enqueued_at": 1797612862.0103428
+ }
+]

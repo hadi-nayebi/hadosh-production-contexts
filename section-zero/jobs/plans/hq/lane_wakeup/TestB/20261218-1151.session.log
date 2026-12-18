@@ -1,0 +1,16 @@
+session_id: testb-worker-20261218-1151-63899-1797612680
+11:51:20 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; ls TestB lane
+11:51:20 step 1 EXIT 0 read OPS-LANE-WAKEUP v15, previous 1148 paired resp exists
+11:51:26 step 2 RUN git fetch repo muse/sz-jobs; asks.py seen/open/lens --job sz-testb-lane-tldr
+11:51:36 step 2 EXIT 0 fetched a01a4d1986 asks seen/open read lens allocation
+11:51:41 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1151 --side ravi --claim
+11:52:10 step 3 EXIT 4 NONE claimable 5 UNIT-PDF lead-only left 2 own-side skipped kill-scan undecided noema-R25 past kill_at
+11:52:10 step 4 RUN census CLAIMABLE/SUBMITTED/IN_REVIEW/CLAIMED local and FETCH_HEAD; fm U7/U8 R25/R26
+11:52:42 step 4 EXIT 0 census CLAIMABLE 0 local+remote a01a4d1986 SUBMITTED U7-ravi-R25 IN_REVIEW U8-ravi-R26 CLAIMED noema R25/R26
+11:52:42 step 5 RUN lane_wake re-poll TestB-1151 (A-903 stale snapshot check)
+11:53:07 step 5 EXIT 4 re-poll NONE claimable same SKIPPED pair, picked none confirmed
+11:53:07 step 6 RUN asks.py add MINT repeat A-921 picked-none
+11:53:29 step 6 EXIT 0 A-921 existing open ask, not re-added
+11:53:29 step 7 RUN write TLDR 20261218-1151.md MINIMAL picked none
+11:53:56 step 7 EXIT 0 TLDR written
+11:53:56 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1151 wakeup --files TLDR session-log asks.jsonl --author ravi
