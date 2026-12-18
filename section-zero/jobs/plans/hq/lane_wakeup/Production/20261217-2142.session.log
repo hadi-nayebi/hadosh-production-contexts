@@ -1,0 +1,13 @@
+session_id: prod-2142-0681e8ab
+21:42:56 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15
+21:43:00 step 1 EXIT 0 fresh head 07f984d8759a
+21:43:41 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2142 --side ravi --run-kind production --claim
+21:43:51 step 2 EXIT 4 WARN unreadable instance plans/job_instances/OPS-LANE-RESPOND-noema-R12.md: mapping values are not allowed in this context WARN unreadable instance plans/job_instances/OPS-LANE-RESPOND-noema-R13.md: m
+21:44:03 step 3 RUN grep lifecycle SUBMITTED/IN_REVIEW production + mint_critique status
+21:44:43 step 4 RUN mint_critique audit CAL3 x8 + pair diff/objective/pin check
+21:45:16 step 5 RUN asks seen/open/lens capture
+21:44:30 step 4 EXIT 0 mint_critique audit CAL3 x8 p1 clean; 6/6 source blob pins match git hash-object; pairs same source/ref/panel/scope, v11 current
+21:44:35 DECIDE pass2 must be non-minting side (minter side ravi, this lane ravi) - verified clean, do not record, route to Noema
+21:45:22 step 5 EXIT 0 asks seen/open/lens exit 0, 48 open repeated, lens production
+21:45:30 DECIDE production caught up (0 production CLAIMABLE/SUBMITTED) - no MINT ask, capacity to graduation
+21:46:03 step 6 RUN python3 plans/context/jobcommit.py TLDR-P2142 --files TLDR+log+asks --author ravi

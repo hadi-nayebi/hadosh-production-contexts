@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "TLDR-2143",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-2142-resp.md",
+   "hq/lane_wakeup/TestB/20261217-2142-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2142 blocked",
+  "enqueued_at": 1797561921.2462747
+ },
+ {
+  "job_id": "ESC-ALARM-N-2588-DIRECT-NEXT1358",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73183.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-17 22:15 EST (62028)",
+  "enqueued_at": 1797561941.66743
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1843-N2661-N2670",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73230.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-17 22:15 EST (62028)",
+  "enqueued_at": 1797561942.8950257
+ },
+ {
+  "job_id": "TLDR-P2142",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-2142.md",
+   "hq/lane_wakeup/Production/20261217-2142.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 79,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 2142 picked none production caught up CAL3 pass2 verified",
+  "enqueued_at": 1797561964.3783643
+ }
+]
