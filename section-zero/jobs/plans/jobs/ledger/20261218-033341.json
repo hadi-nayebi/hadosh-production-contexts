@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-0330",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0329-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0329-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "review-failed",
+  "what": "TestB response 0329 accept",
+  "enqueued_at": 1797582702.1656306
+ },
+ {
+  "job_id": "SWEEP-0333",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0330__context__0330.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

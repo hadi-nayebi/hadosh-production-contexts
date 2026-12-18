@@ -4513,3 +4513,6 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T08:29:39Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T08:30:57Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T08:30:58Z"}
+{"ev": "add", "id": "A-730", "job": "sz-prod-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "critique pass 2 (non-minting side) on PDF-LEGIBILITY-U14-ravi-R35 and PDF-LEGIBILITY-U14-noema-R35 so the PENDING p1-clean pair becomes claimable", "evidence": "Production 0328 mint_critique audit: both PENDING p1 clean, minted_by ravi, pass1 ravi-mint0312 note pass2 owed non-minting side noema; production census 0 CLAIMABLE/0 SUBMITTED", "concept": "C317", "ts": "2026-12-18T08:32:19Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T08:32:24Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T08:32:25Z"}
