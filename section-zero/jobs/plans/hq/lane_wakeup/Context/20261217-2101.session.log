@@ -1,0 +1,15 @@
+session_id: ctx-worker-20261217-2101-d2e11c1d
+21:01:53 step 1 RUN git fetch repo muse/sz-jobs; read OPS-LANE-WAKEUP v15 + prev 2057/2052
+21:01:59 step 1 EXIT 0 fresh git fetched, type v15 read, prev 2057 unanswered resp-debt noted
+21:02:05 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2101 --side ravi --claim
+21:02:19 step 2 EXIT 0 REVIEW PDF-ASSEMBLE-U6-noema-REG6-R PDF-ASSEMBLE@v15 resp-debt6 killscan14
+21:02:19 step 3 RUN inspect instance+partner+type+deliverables
+21:03:58 step 3 EXIT 0 remote pdf blob e69de29 empty, record sha a797 partner, partner DONE
+21:03:58 step 4 RUN rerun 8 deliverable checks verbatim + source pins + captions move-note sample
+21:04:20 step 4 EXIT 0 checks 3/8 pins 9/9 captions move10 build sha a797 landed empty
+21:04:20 step 5 RUN asks seen/open/lens
+21:04:56 step 5 EXIT 0 asks 67 open lens communication
+21:04:56 step 6 RUN asks add empty-pdf binary landing
+21:05:14 DECIDE recommend verdict no: landed PDF empty despite claimed sha, checks 3/8
+21:05:14 step 6 EXIT 0 A-570 added
+21:05:46 step 7 RUN jobcommit TLDR-2101

@@ -1,0 +1,13 @@
+session_id: prod-worker-20261217-2104-b8e1
+21:03:43 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 2101 pair
+21:04:00 step 1 EXIT 0 fetch 855ed85ac; prev resp present no resp-debt
+21:04:00 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+21:04:10 step 2 EXIT 0 seen; open 46 repeated; lens allocation
+21:04:24 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2104 --side ravi --run-kind production --claim
+21:04:49 step 3 EXIT 4 NONE claimable skipped OPS-LANE-WAKEUP-noema-R8/R7 side mismatch; blocked own 2; kill-scan 14 noema
+21:04:49 step 4 RUN scan SUBMITTED/IN_REVIEW/CLAIMABLE production in plans/job_instances
+21:05:42 step 4 EXIT 0 SUBMITTED 0 IN_REVIEW 3 ravi waiting noema CLAIMABLE production 0
+21:05:42 DECIDE caught up, no MINT ask (Hadi 19:00); unreadable CAL2 already A-552/A-554/A-562, blocked pair A-543/A-549, no duplicate asks
+21:05:42 step 5 RUN write TLDR 20261217-2104.md
+21:05:42 step 5 EXIT 0 TLDR written
+21:05:42 step 6 RUN python3 plans/context/jobcommit.py TLDR-P2104 wakeup --files TLDR+session log --author ravi

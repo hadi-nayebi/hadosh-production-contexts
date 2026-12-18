@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "CLAIM-TestB-2104",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S7-ravi-REG15.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U12S7-ravi-REG15 by TestB-2104 before work",
+  "enqueued_at": 1797559516.5602555
+ },
+ {
+  "job_id": "TLDR-P2104",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2104.md",
+   "hq/lane_wakeup/Production/20261217-2104.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 2104 picked none caught up",
+  "enqueued_at": 1797559543.0420446
+ },
+ {
+  "job_id": "TLDR-2101",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-2101.md",
+   "hq/lane_wakeup/Context/20261217-2101.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 101,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2101 cross-review PDF-ASSEMBLE-U6-noema-REG6-R empty PDF checks 3/8 verdict-no evidence",
+  "enqueued_at": 1797559546.7687502
+ },
+ {
+  "job_id": "SWEEP-2106",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2101-resp.md",
+   "hq/team_ravi/production-20261217-2103__production__2103.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

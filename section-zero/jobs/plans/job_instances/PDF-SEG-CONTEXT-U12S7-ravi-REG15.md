@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U12S7-ravi-REG15
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG15 (graduated PDF-SEG-CONTEXT re-tested at the current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-12 S7 (panels P15,P16; beats B102.2 | B102.3) from DONE PDF-SEGMENT-U12-ravi-PROD; earlier SEG-CONTEXT rounds on unit-12: U12S2 REG5/REG6, U12S4 REG3, never the closing segment. Aspect: closing segment
@@ -103,8 +103,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-2104
+claimed_at: '2026-12-18T02:05:15+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -140,17 +140,23 @@ critique:
   by: ravi-mint-2049d
   at: '2026-12-18T02:01:39+00:00'
   verdict: clean
-  note: 'pass1 minting side ravi (critiqued twice: mint_critique audit p0 clean x2 + manual pair read): delete+remint of REG13 (skill pin absent, Noema pass2 flagged) and REG14 (maker_run absent p0 C43); REG15 pair identical input_sha 467658f2, same objective/input unit-12 S7 closing, source pins 3/3 exact, dep PDF-SEGMENT-U12-ravi-PROD DONE, priority 12 both, targets side-disjoint, skill_path plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md skill_sha 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4 both copies at birth, maker_run empty, minted_by ravi, accept_output false. Observed: pdf_checks segments on producer segments.json exits 1 (beats missing B086.5 B098) - pre-existing same input as REG13. Pass 2 owed by noema; stays PENDING.'
+  note: 'pass1 minting side ravi (critiqued twice: mint_critique audit p0 clean x2 + manual pair read): delete+remint of REG13 (skill pin absent, Noema pass2 flagged) and REG14 (maker_run absent p0 C43);
+    REG15 pair identical input_sha 467658f2, same objective/input unit-12 S7 closing, source pins 3/3 exact, dep PDF-SEGMENT-U12-ravi-PROD DONE, priority 12 both, targets side-disjoint, skill_path plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
+    skill_sha 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4 both copies at birth, maker_run empty, minted_by ravi, accept_output false. Observed: pdf_checks segments on producer segments.json
+    exits 1 (beats missing B086.5 B098) - pre-existing same input as REG13. Pass 2 owed by noema; stays PENDING.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next2315
   at: '2026-12-18T02:03:57+00:00'
   verdict: clean
-  note: 'pass2 noema targeted clean: SEG-CONTEXT U12S7 REG15 pair pri12 repinned after REG13 empty-skill flag; identical input_sha 467658f2, equal non-empty skill_sha 80910dfcd282 verified sha256 landed skill file both copies, source pins exact fresh, deps DONE, pass1 clean both, no MISSING - CLAIMABLE'
+  note: 'pass2 noema targeted clean: SEG-CONTEXT U12S7 REG15 pair pri12 repinned after REG13 empty-skill flag; identical input_sha 467658f2, equal non-empty skill_sha 80910dfcd282 verified sha256 landed
+    skill file both copies, source pins exact fresh, deps DONE, pass1 clean both, no MISSING - CLAIMABLE'
   side: noema
 history:
 - 2026-12-18T02:01:11+00:00 PLANNED->PENDING minted
 - 2026-12-18T02:03:57+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next2315
+- 2026-12-18T02:05:15+00:00 CLAIMABLE->CLAIMED by TestB-2104
+kill_at: '2026-12-18T02:25:15+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
