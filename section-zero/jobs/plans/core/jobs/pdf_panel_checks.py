@@ -10,6 +10,9 @@ Modes
   single <plate> --max-seam G --max-inset C  one image, not a collage: no full-height/width
                                         hard seam and no inset-collage corner (below)
   inset  <plate> --max C                inset-collage corner score alone (plant tests)
+  lettering <plate> --max-rows N        no baked lettering (C416/D40): rows of >=6 glyph-sized
+                                        ink components (either polarity) aligned on a baseline;
+                                        words are overlaid after generation, never in the plate
 Exit 0 pass, 1 fail (one line reason). `--selftest` runs planted synthetic cases.
 """
 import sys, json, argparse
@@ -100,6 +103,56 @@ def inset_corner(plate):
     score[:10, :] = score[-10:, :] = 0; score[:, :10] = score[:, -10:] = 0
     return float(score.max())
 
+def _glyph_rows(ink, w, h):
+    # Connected components of one ink polarity; glyph-sized ones clustered
+    # into baseline rows. A row of >=6 is lettering, not scene texture:
+    # scattered rivets/stars never align six-to-a-baseline at one height.
+    from collections import deque
+    pts = set(map(tuple, np.argwhere(ink).tolist()))
+    glyphs = []
+    while pts:
+        start = pts.pop(); q = deque([start]); comp = [start]
+        while q:
+            y, x = q.popleft()
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    p = (y + dy, x + dx)
+                    if p in pts:
+                        pts.remove(p); q.append(p); comp.append(p)
+        ys = [p[0] for p in comp]; xs = [p[1] for p in comp]
+        gw, gh = max(xs) - min(xs) + 1, max(ys) - min(ys) + 1
+        if 0.012 * h <= gh <= 0.09 * h and 2 <= gw <= 0.06 * w \
+                and len(comp) >= 8 and len(comp) / (gw * gh) > 0.15:
+            glyphs.append((min(xs), min(ys), max(xs), max(ys)))
+    glyphs.sort(key=lambda g: (g[1] + g[3]) / 2)
+    rows = []
+    for g in glyphs:
+        cy, gh = (g[1] + g[3]) / 2, g[3] - g[1] + 1
+        for r in rows:
+            if abs(cy - r[0]) <= 0.6 * gh:
+                r[1].append(g); break
+        else:
+            rows.append([cy, [g]])
+    return [len(r[1]) for r in rows if len(r[1]) >= 6]
+
+def lettering_rows(plate):
+    # Baked-lettering score (C416, Hadi D40 2026-12-16 16:24): count of
+    # glyph rows in the plate, dark ink and light ink separately (a pale
+    # label on a dark void is still lettering). Measured 2026-12-18:
+    # synthetic clean scene with 30 scattered dots = 0 rows; same scene
+    # + two generated text lines = 2; D42 GOOD final (overlaid words, so
+    # as a plate it must refuse) = 6; D42 BAD cut-out labels = 2.
+    # Remaining gap: lettering under ~1.2% of panel height, or fewer
+    # than 6 glyphs on a baseline, stays reviewer-judged.
+    im = Image.open(plate).convert("RGB")
+    if max(im.size) > 1024:
+        im.thumbnail((1024, 1024), Image.LANCZOS)
+    w, h = im.size; a = np.asarray(im).astype(float)
+    lum = a.mean(-1); sat = a.max(-1) - a.min(-1)
+    dark = _glyph_rows((lum < 110) & (sat < 50), w, h)
+    light = _glyph_rows((lum > 205) & (sat < 50), w, h)
+    return dark + light
+
 def selftest():
     # Planted cases (n-2268: every trusted checker carries in-code plants).
     # Thresholds here are plant bars only; production bars come from standards.
@@ -120,6 +173,28 @@ def selftest():
     cases.append(("comp identical PASSes", comp_score(clean, clean) >= 0.99))
     cases.append(("zones calm PASSes", zones_std(clean, [[0.1, 0.1, 0.4, 0.4]])[0] <= 40))
     cases.append(("zones busy FAILs", zones_std(busy, [[0.1, 0.1, 0.4, 0.4]])[0] > 40))
+    # C416 baked-lettering plants: glyph strokes = small ink bars on a
+    # shared baseline (the detector is component-based, no font needed).
+    scene = np.tile(np.linspace(150, 210, 960), (540, 1)) + rng.normal(0, 3, (540, 960))
+    rgb = np.dstack([scene] * 3)
+    for _ in range(30):  # scattered dots: scene texture, never a row
+        x, y = rng.integers(0, 950), rng.integers(0, 530)
+        rgb[y:y+5, x:x+5] = 30
+    cases.append(("lettering clean scene PASSes (0 glyph rows)",
+                  lettering_rows(img(rgb[..., 0])) == []))
+    lettered = rgb.copy()
+    for row_y in (40, 90):  # two baked text lines, dark ink
+        for i in range(14):
+            x = 60 + i * 22
+            lettered[row_y:row_y+20, x:x+12] = 20
+    cases.append(("lettering baked dark text FAILs (>=1 glyph row)",
+                  len(lettering_rows(img(lettered[..., 0]))) >= 1))
+    pale = np.full((540, 960), 25.0) + rng.normal(0, 3, (540, 960))
+    for i in range(12):  # pale label on a dark void
+        x = 60 + i * 22
+        pale[60:80, x:x+12] = 240
+    cases.append(("lettering baked pale text FAILs (>=1 glyph row)",
+                  len(lettering_rows(img(pale))) >= 1))
     bad = [n for n, ok in cases if not ok]
     for n, ok in cases: print(("ok  " if ok else "BAD ") + n)
     print(f"selftest {len(cases)-len(bad)}/{len(cases)}")
@@ -131,6 +206,7 @@ def main():
     ap.add_argument("--min", type=float); ap.add_argument("--max", type=float)
     ap.add_argument("--max-std", type=float); ap.add_argument("--zones"); ap.add_argument("--masks")
     ap.add_argument("--max-seam", type=float); ap.add_argument("--max-inset", type=float)
+    ap.add_argument("--max-rows", type=float)
     ap.add_argument("--measure", action="store_true")
     a = ap.parse_args()
     def need(v, n):
@@ -162,6 +238,13 @@ def main():
         mx = need(a.max_seam, "--max-seam"); mc = need(a.max_inset, "--max-inset")
         ok = s <= mx and c <= mc
         print(("PASS" if ok else "FAIL") + f" single-image seam {s:.3f} {'<=' if s <= mx else '>'} {mx}, inset corner {c:.3f} {'<=' if c <= mc else '>'} {mc}"); sys.exit(0 if ok else 1)
+    if a.mode == "lettering":
+        rows = lettering_rows(a.paths[0])
+        if a.measure: print(f"{len(rows)} {rows}"); return
+        mx = need(a.max_rows, "--max-rows"); ok = len(rows) <= mx
+        print(("PASS" if ok else "FAIL") + f" lettering glyph-rows {len(rows)} {rows} "
+              f"{'<=' if ok else '>'} {mx} (words overlaid, never baked, D40)")
+        sys.exit(0 if ok else 1)
     raise SystemExit(f"FAIL unknown mode {a.mode}")
 
 if __name__ == "__main__":

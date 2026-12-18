@@ -26,7 +26,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [PDF-SEGMENT](pdf/PDF-SEGMENT.md) | Split a unit's locked transcript into scene-sized segments | Ravi | Noema | atomic | 9 | transcript->PDF | segment | 16 | accept (r18) | 0 |
 | [PDF-SEG-CONTEXT](pdf/PDF-SEG-CONTEXT.md) | Segment context pack | Noema | Ravi | atomic | 7 | transcript->PDF | segment | 12 | accept (r12) | 2 |
 | [PDF-SEG-DRAFT](pdf/PDF-SEG-DRAFT.md) | Segment draft layout+balloons+effects | Noema | Ravi | atomic | 9 | transcript->PDF | segment | 19 | stale (r19) | 4 |
-| [PDF-PANEL-IMAGE](pdf/PDF-PANEL-IMAGE.md) | One generated panel image, composition kept | Noema | Ravi | atomic | 8 | transcript->PDF | segment | 12 | stale (r11) | 0 |
+| [PDF-PANEL-IMAGE](pdf/PDF-PANEL-IMAGE.md) | One generated panel image, composition kept | Noema | Ravi | atomic | 8 | transcript->PDF | segment | 13 | stale (r11) | 0 |
 | [PDF-SEG-IMAGE](pdf/PDF-SEG-IMAGE.md) | Place panels and letter balloons | Noema | Ravi | atomic | 6 | transcript->PDF | segment | 13 | stale (r13) | 1 |
 | [PDF-ASSEMBLE](pdf/PDF-ASSEMBLE.md) | Assemble unit PDF | Noema | Ravi | atomic | 8 | transcript->PDF | unit | 16 | stale (r15) | 4 |
 | [PDF-LEGIBILITY](pdf/PDF-LEGIBILITY.md) | Legibility proof phone size | Noema | Ravi | atomic | 8 | transcript->PDF | unit | 17 | stale (r12) | 4 |

@@ -4346,3 +4346,5 @@
 {"ev": "add", "id": "A-699", "job": "sz-prod-lane-tldr", "kind": "LANE", "resp": "communication", "what": "Close Production resp-debt 20261218-0110 with a paired OPS-LANE-RESPOND response (exit + lesson/diagnosis) so wakeup reports stop repeating debt=1", "evidence": "Production 0205 lane_wake exit4 ESCALATION resp-debt debt=1 oldest 20261218-0110; 0110-resp.md absent while 0156 resp exists", "concept": "C276", "ts": "2026-12-18T07:10:26Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T07:11:09Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T07:11:10Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T07:13:29Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T07:13:29Z"}

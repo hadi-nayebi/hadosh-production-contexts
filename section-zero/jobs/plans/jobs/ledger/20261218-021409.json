@@ -1,0 +1,50 @@
+[
+ {
+  "job_id": "DEV-0202a",
+  "author": "ravi",
+  "files": [
+   "context/reports/DEV-0202a.md",
+   "core/jobs/pdf_panel_checks.py",
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/PDF-PANEL-IMAGE.fix.v12.lock",
+   "job_types/pdf/PDF-PANEL-IMAGE.md",
+   "jobs/ctx/DEV-0202a.md"
+  ],
+  "deletes": [],
+  "lines_added": 118,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "DEV-0202a.md": [
+    0,
+    852
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "C416 baked-lettering gate: pdf_panel_checks lettering mode + V45 panel_lettering_max_rows=0 + PDF-PANEL-IMAGE v13 deliverable check (plants clean 0 rows, baked dark/pale refuse, selftest 10/10); ASSET-PLAN flag_reason already gated --require-flag-reason (plan_check 170/170)",
+  "enqueued_at": 1797577919.2668195
+ },
+ {
+  "job_id": "TLDR-0210",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0210-resp.md",
+   "hq/lane_wakeup/Context/20261218-0210-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-0210.md",
+   "hq/lane_wakeup/Context/20261218-0210.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 169,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 0210 picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0210",
+  "enqueued_at": 1797577979.6170204
+ }
+]
