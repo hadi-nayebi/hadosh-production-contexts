@@ -6267,3 +6267,6 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T20:43:43Z"}
 {"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T20:44:19Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "truth", "ts": "2026-12-18T20:44:19Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T20:45:19Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T20:45:20Z"}
+{"ev": "add", "id": "A-1000", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main blocks cite pre-delivery r-notes 4x + DASHBOARD 15:40/SPEC-GAP 15:44 no block; n-2970/n-2971 unanswered by name; cite post-delivery r-id naming job", "evidence": "main chat minute 15:28/15:30 r-2276 15:26, 15:34/15:36 r-2277 15:33 pre-delivery; dashboard seq137796 spec-gap seq137824 no block; n-2970 15:37 n-2971 15:41 no r-note names them", "concept": "C266", "ts": "2026-12-18T20:45:27Z"}
