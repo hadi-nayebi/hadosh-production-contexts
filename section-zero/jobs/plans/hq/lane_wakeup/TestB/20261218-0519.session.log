@@ -1,0 +1,14 @@
+session_id: sz-testb-20261218-0519-worker
+05:20:59 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v15 + OPS-LANE-RESPOND v15 + previous 0516 pair; asks seen/open/lens
+05:20:59 step 1 EXIT 0 FETCH_HEAD 9ed6b03754; 97 asks open oldest A-37; lens allocation
+05:20:59 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0519 --side ravi --claim
+05:21:14 step 2 EXIT 0 REVIEW fallback PDF-SEG-DRAFT-U7S1-noema-REG1 fourth repeat, own side chat review none, SUBMITTED
+05:21:35 step 3 RUN deliverable checks verbatim from instance fm (5 checks) + partner lifecycle
+05:22:43 step 3 EXIT 0 checks 4/5 verbatim, check2 exit2 panel quote syntax
+05:22:43 step 4 RUN check2 quote-fixed + side_review waiting + lifecycle census
+05:22:43 step 4 EXIT 0 quote-fixed exit0; waiting side-reviewed 0, not-side-reviewed 2 noema SUBMITTED; 0 IN_REVIEW, 0 ravi CLAIMABLE
+05:22:43 DECIDE worker does not stamp cross-review and does not impersonate noema side stamp; evidence only, blocked exit for agent
+05:22:43 step 5 RUN asks open count for TLDR ask lines
+05:22:43 step 5 EXIT 0 97 asks open, oldest A-37
+05:22:43 step 6 RUN python3 plans/context/jobcommit.py TLDR-B0519 TestB-0519-wakeup --files plans/hq/lane_wakeup/TestB/20261218-0519.md plans/hq/lane_wakeup/TestB/20261218-0519.session.log plans/hq/asks.jsonl --author ravi
+05:22:44 step 6 EXIT 0 jobcommit queued TLDR-B0519 (see output)

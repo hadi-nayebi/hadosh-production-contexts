@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-0518b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0518-resp.md",
+   "hq/lane_wakeup/Context/20261218-0518-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0518 resp",
+  "enqueued_at": 1797589347.454343
+ },
+ {
+  "job_id": "TLDR-B0519",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0519.md",
+   "hq/lane_wakeup/TestB/20261218-0519.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0519 wakeup: fourth repeat REG1 fallback review evidence, stamp blocked no side stamp",
+  "enqueued_at": 1797589364.4603233
+ }
+]
