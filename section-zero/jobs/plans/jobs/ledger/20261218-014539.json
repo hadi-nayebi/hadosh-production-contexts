@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "GAPS-0136b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2144.lock",
+   "hq/inbox_ravi/r-2144.md",
+   "plan/GLOSSARY.md",
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C110 row36 write-mark gap + Noema note r-2144",
+  "enqueued_at": 1797576301.8400357
+ },
+ {
+  "job_id": "TLDR-0142c",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0142.md",
+   "hq/lane_wakeup/Context/20261218-0142.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 166,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 0142 picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 0142 picked none exit4 session counts",
+  "enqueued_at": 1797576303.043911
+ },
+ {
+  "job_id": "SWEEP-0145",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-0143__testb__0143.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

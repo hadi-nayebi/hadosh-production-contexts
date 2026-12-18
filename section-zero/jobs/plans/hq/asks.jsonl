@@ -4284,3 +4284,14 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T06:41:55Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T06:42:38Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T06:42:46Z"}
+{"ev": "add", "id": "A-685", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side hand-set lifecycle + jobs.write path; write() now requires move() history mark", "evidence": "LIFECYCLE_GAPS row 36; census 1027; jobs selftest 615/615", "concept": "C110", "ts": "2026-12-18T06:44:41Z"}
+{"ev": "add", "id": "A-686", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py+side_review.py GAPS-0136 write-mark gate (copy scratch/gaps/jobs.py.gaps0136, selftest 615/615) when jobs-engine work-claim frees", "evidence": "LIFECYCLE_GAPS row 36; gate in local tree; fresh git e84b57d5f stale", "concept": "C110", "ts": "2026-12-18T06:44:42Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T06:45:05Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T06:45:05Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T06:45:10Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T06:45:10Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T06:45:15Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "truth", "ts": "2026-12-18T06:45:15Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T06:45:21Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-18T06:45:21Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T06:45:33Z"}
