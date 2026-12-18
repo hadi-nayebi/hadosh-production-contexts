@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U12-ravi-R33
 type_version: 17
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'LEGIBILITY test round 33 unit-12 at v16, ravi side: judge the v15 blind V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG6/unit-12.pdf (sha256 7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310)
   produced by DONE PDF-ASSEMBLE-U12-ravi-REG6, this pdf_sha never legibility-judged (R15 judged the REG5 sha whose cover carried the maker score); per-panel verdicts at the v16 V43 pin (min_caption_px 9
@@ -265,10 +265,20 @@ history:
 - 2026-12-18T05:01:28+00:00 CLAIMABLE->CLAIMED by TestB-0000
 - 2026-12-18T05:03:45+00:00 CLAIMED->RUNNING
 - 2026-12-18T05:03:45+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U12-ravi-R33/checklist.json
+- 2026-12-18T05:05:29+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T05:21:28+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-LEGIBILITY-U12-ravi-R33/checklist.json
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: checks 6/6 16/16 pass V43
+  at: '2026-12-18T05:05:29+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-18T05:05:29+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

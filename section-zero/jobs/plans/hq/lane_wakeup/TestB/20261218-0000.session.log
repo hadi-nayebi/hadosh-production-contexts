@@ -1,0 +1,30 @@
+session_id: worker-testb-20261218-0000-68fd6d6b
+00:00:45 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+00:00:48 step 1 EXIT 128 fetch done
+00:00:53 step 2 RUN git fetch retry
+00:00:55 step 2 EXIT 0 retry
+00:01:07 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+00:01:07 step 3 EXIT 0 seen 
+00:01:07 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+00:01:07 step 4 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+00:01:07 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+00:01:07 step 5 EXIT 0 communication 
+00:01:17 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0000 --side ravi --claim
+00:01:39 step 6 EXIT 0 MINT-ON-CLAIM PDF-LEGIBILITY graduated (v16): no test top-up past graduation CLAIMED PDF-LEGIBILITY-U12-ravi-R33 · kill at 2026-12-18T05:21:28+00:00 (20 min) INJECTED: instance(PDF-LEGIBILITY-U12-ravi-R33) · layer(worker) · history(3 lines, 6 files) · standards(transcript,visual) · skill(PDF-LE
+00:01:48 step 7 RUN read instructions file head/history
+00:02:16 step 8 RUN history files + pdffonts/pdfinfo + skill
+00:02:16 step 8 EXIT 0 history+fonts read
+00:02:31 step 9 RUN pdftotext bbox + render 400px
+00:02:34 step 9 EXIT 0 renders made
+00:03:09 DECIDE viewed render-2/4 captions legible no truncation P10 title fits; font PatrickHand-Regular not banned; caption 12pt*400/595.44=8.06 normalised 21.76>9 pass all
+00:03:09 step 10 RUN write checklist+submit
+00:03:09 step 10 EXIT 0 checklist+submit
+00:03:09 step 11 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U12-ravi-R33
+00:03:12 step 11 EXIT 0 run-checks
+00:03:29 step 12 RUN jobs.py seal --help
+00:03:45 step 13 RUN jobs.py seal PDF-LEGIBILITY-U12-ravi-R33 --by TestB-0000
+00:03:47 step 13 EXIT 0 seal
+00:04:18 step 14 RUN python3 plans/context/jobcommit.py TLDR-B0000 TestB-0000-legibility-U12-R33 --files plans/hq/lane_wakeup/TestB/20261218-0000.md plans/hq/lane_wakeup/TestB/20261218-0000.session.log --author ravi
+00:04:22 step 14 EXIT 35 jobcommit
+00:04:32 step 15 RUN jobcommit TLDR-B0000 with instance+deliverables+submit
+00:04:33 step 15 EXIT 0 jobcommit

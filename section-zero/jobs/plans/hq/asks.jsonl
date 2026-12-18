@@ -4000,3 +4000,9 @@
 {"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T05:04:50Z"}
 {"ev": "lens", "job": "sz-dashboard-30min", "resp": "growth", "ts": "2026-12-18T05:04:50Z"}
 {"ev": "add", "id": "A-628", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "allocation", "what": "pusher sync-snap REFUSED when Noema batch >30 blobs (47 at 23:43, 32 at 23:55), queue grew 23->44 before draining; chunk sync-snap reads so a big batch cannot stall landing", "evidence": "gitq LOG 23:43/23:55 refusals, queue 44->3 at 00:00 batch 1f7b112", "concept": "NEW:landing-sync", "ts": "2026-12-18T05:05:00Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T05:05:31Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T05:05:31Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T05:05:32Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T05:05:32Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T05:05:56Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-18T05:05:57Z"}

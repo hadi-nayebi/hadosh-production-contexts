@@ -124,7 +124,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U9S5P12-ravi-REG10
 type_version: 11
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG10 (graduated PDF-PANEL-IMAGE re-tested at the current type version v11; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-09 S5 P12 brief + prompt from DONE PDF-SEG-DRAFT-U9S5-ravi-PROD (beat B086.6); earlier PANEL-IMAGE rounds on unit-09 are S1 only (R5/R6/R7/CONF), never the closing panel. Owed work: production panel
@@ -255,10 +255,20 @@ history:
 - 2026-12-18T04:58:49+00:00 CLAIMABLE->CLAIMED by Context-2356
 - 2026-12-18T05:02:21+00:00 CLAIMED->RUNNING
 - 2026-12-18T05:02:21+00:00 RUNNING->SUBMITTED output P12.png
+- 2026-12-18T05:05:22+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T05:18:49+00:00'
 step_stamps_missing: true
 seal_output: P12.png
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: checks 5/5 seam 0.206 inset 0.305; plate viewed calculator centre blank card arrows settling warm cluster
+  at: '2026-12-18T05:05:22+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-18T05:05:22+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
