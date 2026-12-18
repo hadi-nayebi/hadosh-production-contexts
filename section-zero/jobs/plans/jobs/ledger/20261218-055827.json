@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-B0555",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0555.md",
+   "hq/lane_wakeup/TestB/20261218-0555.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0555 cross-review OPS-LANE-RESPOND-noema-R7-R verdict-yes evidence",
+  "enqueued_at": 1797591440.6724064
+ },
+ {
+  "job_id": "SWEEP-0558",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0553-resp.md",
+   "hq/team_ravi/context-20261218-0555-2__context__0555.md",
+   "hq/team_ravi/context-20261218-0555__context__0555.md",
+   "hq/team_ravi/context-20261218-0556__context__0556.md",
+   "hq/team_ravi/production-20261218-0556__production__0556.md"
+  ],
+  "deletes": [],
+  "lines_added": 62,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

@@ -1,0 +1,10 @@
+session_id: sz-testb-20261218-0555-worker
+05:55:25 step 1 RUN git fetch + asks seen/open/lens
+05:55:28 step 1 EXIT 0 fetched, asks read
+05:55:38 step 2 RUN lane_wake --lane TestB --worker TestB-0555 --side ravi --claim
+05:55:46 step 2 EXIT 0 claim output saved
+05:55:56 step 3 RUN read instance+deliverable+partner+type checks
+05:56:32 step 3 EXIT 0 checks green compound; lane-pair/lesson/bind/side exit0; partner accept/pass agrees
+05:56:32 DECIDE verdict-yes evidence for agent stamp; worker does not stamp
+05:56:58 step 4 RUN write TLDR + jobcommit TLDR-B0555
+05:56:59 step 4 EXIT 0 TLDR written, jobcommit queued
