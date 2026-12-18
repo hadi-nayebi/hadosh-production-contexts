@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "TLDR-P1930",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1930.md",
+   "hq/lane_wakeup/Production/20261217-1930.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1930 PDF-PANEL-IMAGE-U13S6P13-noema-REG6 SUBMITTED",
+  "enqueued_at": 1797554159.654407
+ },
+ {
+  "job_id": "TLDR-B1930",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1930.md",
+   "hq/lane_wakeup/TestB/20261217-1930.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 68,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "cross-review PDF-SEG-IMAGE-U7S1-noema-REG9 yes evidence",
+  "enqueued_at": 1797554165.4079533
+ },
+ {
+  "job_id": "ENG-review-00362458",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U7S1-noema-REG9.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-IMAGE-U7S1-noema-REG9",
+  "enqueued_at": 1797554185.1431324
+ },
+ {
+  "job_id": "TLDR-1931b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1931-resp.md",
+   "hq/lane_wakeup/Context/20261217-1931-resp.session.log",
+   "job_instances/PDF-SEG-IMAGE-U7S1-noema-REG9.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1931 resp + SEG-IMAGE U7S1 noema DONE",
+  "enqueued_at": 1797554197.5824513
+ }
+]

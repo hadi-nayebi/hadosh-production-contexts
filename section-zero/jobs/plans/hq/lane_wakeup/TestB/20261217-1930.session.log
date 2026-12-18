@@ -1,0 +1,44 @@
+session_id: testb-worker-20261217-1930-73933-1797553838
+19:30:54 step 1 RUN read OPS-LANE-WAKEUP and prior TestB TLDR/session for format
+19:30:54 step 1 EXIT 0 read type and prior format
+19:31:09 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+19:31:14 step 2 EXIT 0 fresh fetch muse/sz-jobs
+19:31:14 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+19:31:14 step 3 EXIT 0 asks seen
+19:31:14 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+19:31:14 step 4 EXIT 0 asks open 63 lines
+19:31:14 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+19:31:14 step 5 EXIT 0 lens
+19:31:36 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1930 --side ravi --claim
+19:31:41 step 6 EXIT 0 lane_wake claim
+19:32:04 step 7 RUN inspect instance+partner front matter, files, type head
+19:32:04 step 7 EXIT 0 inspect
+19:32:30 step 8 RUN read pages.json+submit both sides, draft, instance tail fm
+19:32:30 step 8 EXIT 0 read pages/submit/draft
+19:32:45 step 9 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-IMAGE-U7S1-noema-REG9
+19:32:52 step 9 EXIT 0 run-checks
+19:32:52 step 10 RUN git FETCH_HEAD presence+cmp pages.json submit instance (atomic seal aspect)
+19:32:52 step 10 EXIT 0 fetch-head cmp
+19:33:05 step 11 RUN repo FETCH_HEAD tree paths for REG9 (prefix check)
+19:33:05 step 11 EXIT 0 tree prefix check
+19:33:16 step 12 RUN git show FETCH_HEAD:section-zero/jobs/<f> cmp local for instance/pages/submit
+19:33:18 step 12 EXIT 0 fetch cmp prefix + overlay sha verify
+19:33:29 step 13 RUN view P1/P2 plates + read plans/AGENTS.md house rules
+19:33:29 step 13 EXIT 0 viewed plates P1 day map P2 night cottages; house rules read
+19:33:54 step 14 RUN streams owed scan SUBMITTED/IN_REVIEW by side + critique-gate pass2
+19:33:54 step 14 EXIT 0 streams scan
+19:34:07 step 15 RUN streams scan retry full front matter
+19:34:07 step 15 EXIT 0 streams scan retry
+19:34:24 step 16 RUN recheck REG9 lifecycle still SUBMITTED + DECIDE verdict
+19:34:24 step 16 EXIT 0 lifecycle recheck
+19:34:24 DECIDE cross-review verdict yes: checks 4/4, 2/2 panels P1/P2 one page, 4 balloons verbatim draft bold-only <=2/panel, axis P1 floor area/age P2 [] exact, silent none, panel_images prompt/image sha bound, overlay shas exact, FETCH_HEAD cmp OK instance+pages+submit (atomic seal aspect holds, no orphan), partner ravi-REG9 DONE same except bold placement; axes composition pass (P1 house-arrow local map, P2 timber+stone centre), arrangement pass (registered overlays not baked, no halo in record), cohesion lettering consistent but plates day-map vs night-cottage family differ (known, partner-noted) not a maker fault since plates are pinned inputs
+19:34:43 step 17 RUN grep open asks for cohesion/SEG-IMAGE/overdue repeats
+19:34:43 step 17 EXIT 0 ask repeat grep
+19:35:05 step 18 RUN glossary lookup PDF-SEG-IMAGE concept id
+19:35:05 step 18 EXIT 0 glossary lookup
+19:35:14 step 19 RUN asks.py add SEG-IMAGE cohesion overclaim
+19:35:14 step 19 EXIT 0 ask add
+19:35:56 step 20 RUN write TLDR 20261217-1930.md
+19:35:56 step 20 EXIT 0 TLDR written
+19:36:04 step 21 RUN python3 plans/context/jobcommit.py TLDR-B1930 cross-review REG9 --files TLDR session asks --author ravi
+19:36:05 step 21 EXIT 0 jobcommit

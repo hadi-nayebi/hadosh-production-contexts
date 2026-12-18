@@ -1,0 +1,19 @@
+session_id: prod-worker-1930-20261217
+19:30:57 step 1 RUN git fetch repo muse/sz-jobs
+19:31:00 step 1 EXIT 0 fetch attempted
+19:31:36 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+19:31:56 step 2 EXIT 0 asks seen/open lens communication
+19:31:56 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1930 --side ravi --run-kind production --claim
+19:32:26 step 3 EXIT 0 CLAIMED PDF-PANEL-IMAGE-U13S6P13-noema-REG6 other-side 146m
+19:33:09 step 4 RUN media.image_gen attempt1 prompt verbatim+style+negative 1920x1080
+19:33:09 DECIDE counted_overlays [] plate=image blank mask; pins 4/4 match; ravi pair DONE attempt1
+19:34:11 step 4 EXIT 0 attempt1 viewed on-brief flat ink
+19:34:11 step 5 RUN convert webp to plate/png/mask + provenance
+19:34:27 step 6 RUN deliverable checks 1-5
+19:34:50 step 6 EXIT 0 checks 5/5 seam 0.316 inset 0.611
+19:34:50 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U13S6P13-noema-REG6 --output plans/job_instances/PDF-PANEL-IMAGE-U13S6P13-noema-REG6/P13.png
+19:35:16 step 7 EXIT 0 sealed SUBMITTED ENG-seal-19345083 queued
+19:35:16 step 8 RUN write TLDR + jobcommit TLDR-P1930
+19:35:58 step 8 EXIT 0 TLDR written
+19:35:58 step 9 RUN jobcommit TLDR-P1930
+19:35:59 step 9 EXIT 0 jobcommit queued TLDR-P1930

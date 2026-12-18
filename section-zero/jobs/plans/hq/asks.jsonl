@@ -3552,3 +3552,9 @@
 {"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T00:34:58Z"}
 {"ev": "lens", "job": "sz-dashboard-30min", "resp": "allocation", "ts": "2026-12-18T00:34:58Z"}
 {"ev": "add", "id": "A-536", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Pin PDF-SEG-IMAGE cohesion axis to viewed plate family: REG9 noema submit claims both plates finished-run family, viewed P1 bright day local-map vs P2 night watercolor cottages differ; lettering consistency is separate from plate cohesion, submit must state plate-family mismatch honestly like partner ravi-REG9", "evidence": "TestB 1930 cross-review PDF-SEG-IMAGE-U7S1-noema-REG9 checks 4/4, viewed P1.png day map P2.png night cottages, partner ravi-REG9 submit notes day vs night differ known REG4 F1, noema submit cohesion pass both plates finished-run family", "concept": "C315", "ts": "2026-12-18T00:35:14Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T00:36:33Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T00:36:33Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-18T00:37:10Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "production", "ts": "2026-12-18T00:37:10Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T00:37:13Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T00:37:19Z"}
