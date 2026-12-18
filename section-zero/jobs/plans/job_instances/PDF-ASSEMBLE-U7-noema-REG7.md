@@ -106,7 +106,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U7-noema-REG7
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REG7 PDF-ASSEMBLE regression unit-07 (accept_output false): first chain assembly of unit-07 from DONE SEG-IMAGE pages S1 REG9 P1-P2, S2 REG4 P3-P4, S3 REG4 P5-P8, S4 REG3 P9-P12 on SEGMENT U7
   R4 segments; unlocks U7 legibility then RAISE10 second round in story order (r-2193/n-2847 agreed U7 first). Same input both sides.'
@@ -158,10 +158,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: noema-pipeline-next0500
+claimed_at: '2026-12-18T11:38:15+00:00'
+done_at: '2026-12-18T11:38:15+00:00'
+own_minutes: 8
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -212,10 +212,14 @@ critique:
     type v16, priority6, accept_output false, distinct first U7 chain assembly; runnable'
   side: ravi
 minted_by: noema
+seal_output: unit-07.pdf
 history:
 - 2026-12-18T11:29:48+00:00 PLANNED->PENDING minted
 - 2026-12-18T11:32:04+00:00 PENDING->CLAIMABLE inputs ready
-maker_run: ''
+- 2026-12-18T11:38:15+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0500 (clean CLAIMABLE Noema pri6 copy, pair CLAIMABLE identical input_sha f5aaa225f404)
+- 2026-12-18T11:38:15+00:00 CLAIMED->RUNNING
+- 2026-12-18T11:38:15+00:00 RUNNING->SUBMITTED output unit-07.pdf pdf_sha 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09 (built locally build_unit_pdf.py pinned sources 6/6 pin-match, assembled --refuse-maker-score PASS scene-lines PASS panel-map emit+recheck PASS record-sha PASS sole PatrickHand-Regular emb/sub yes 4p 12 panels S1-S4, renders read cold blind cover withheld)
+maker_run: noema-pipeline-next0500
 kill_at: ''
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
