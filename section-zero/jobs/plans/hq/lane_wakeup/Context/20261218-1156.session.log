@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261218-1156-69554
+11:56:52 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%H %ci %s' FETCH_HEAD
+11:56:54 step 1 EXIT 0 f5ce77cad1a0b5f58d9ccc3007d6db60b121c1e0 2026-12-18 11:56:24 -0500 n-2917 pipeline cross-review RAISE10 U8-ravi-R26 DONE answering r-2243
+11:56:54 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+11:56:54 step 2 EXIT 0 seen
+11:56:54 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+11:56:54 step 3 EXIT 0 🔴 REPEATED A-912 NOEMA · Kill-scan undecided PDF-RAISE10-U10-noema-R24 past kill_at 2026-12-18T16:07:44+00:00: noema side kills its own (r-1294), still CLAIMED Execute-1040 at Cont
+11:56:54 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+11:56:55 step 4 EXIT 0 allocation
+11:56:55 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1156 --side ravi --claim
+11:57:08 step 5 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED).
+11:57:19 step 6 RUN census lifecycle counts + RAISE10 states + open ask ids
+11:57:19 step 6 EXIT 0 census {'CANCELLED': 26, 'DONE': 763, 'HELD': 46, 'INVALIDATED': 230, 'REJECTED': 28, 'KILLED': 18, 'CLAIMABLE': 1, 'SUBMITTED': 1, 'CLAIMED': 1}
+DECIDE picked none exit4; ravi U7 own-side SUBMITTED owed noema, noema U7 side-skip, mint-on-empty lead-only; no Context review/cross/pass2 owed
+11:57:40 step 7 RUN write TLDR 20261218-1156.md + critique bound lines twice
+11:57:40 step 7 EXIT 0 TLDR written, critique x2 bound lines once, picked-none stamps none/none
+11:57:49 step 8 RUN python3 plans/context/jobcommit.py TLDR-1156 "Context wakeup picked none" --files plans/hq/lane_wakeup/Context/20261218-1156.md plans/hq/lane_wakeup/Context/20261218-1156.session.log --author ravi
+11:57:52 step 8 EXIT 0 jobcommit TLDR-1156

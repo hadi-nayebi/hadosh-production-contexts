@@ -1,0 +1,14 @@
+session_id: prod-worker-20261218-1156-f1784328
+11:56:51 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 1153 wake/resp
+11:56:51 step 1 EXIT 0 FETCH_HEAD cba1718e74 prev picked none resp exit none
+11:56:51 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+11:56:57 step 2 EXIT 0 asks seen/open 169 lens communication
+11:56:57 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1156 --side ravi --run-kind production --claim
+11:57:22 step 3 EXIT 4 NONE claimable resp-debt 3 oldest 0110 skipped noema R25
+11:57:22 step 4 RUN census production/test lifecycle + fresh git 1153 files
+11:57:49 step 4 EXIT 0 production DONE266 HELD37 claimable0 submitted0 test SUBMITTED ravi-R25 CLAIMABLE noema-R25 CLAIMED noema-U8-R26 fresh d701b033ac 1153 wake+log no resp 1151-resp exit none landed
+11:57:49 DECIDE picked none caught up, movable stream is PART B own-side review R25, no mint ask
+11:57:49 step 5 RUN asks.py add WORKER repair 1153 resp exit none stamp R25
+11:58:05 step 5 EXIT 0 A-929 added
+11:58:05 step 6 RUN write TLDR 20261218-1156.md and jobcommit TLDR-P1156
+11:58:05 step 6 EXIT 0 TLDR written
