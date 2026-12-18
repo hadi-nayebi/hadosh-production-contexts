@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S1-noema-REG10
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG10 (graduated PDF-SEG-CONTEXT re-tested at the current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-13 S1 (panels P1,P2,P3; beats B103 | B103.1 | B103.2) from DONE PDF-SEGMENT-U13-ravi-PROD; the only earlier SEG-CONTEXT round on unit-13 is U13S8 REG8 (closing segment), never the opening segment.
@@ -141,8 +141,15 @@ critique:
   verdict: clean
   note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): pair input_sha 7de1cf23 identical; source = DONE PDF-SEGMENT-U13-ravi-PROD segments.json + unit-13 transcript + standards, git-blob pinned; depends_on = exact producer PDF-SEGMENT-U13-ravi-PROD; segment_index/prev_segment derived by mint_input_gate.derive_segment_fields; only earlier unit-13 context round is U13S8 REG8 closing segment, this is the opening segment; type v12 current; targets side-disjoint; minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next2020
+  at: '2026-12-18T00:43:46+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted: oldest ravi-minted PENDING pair found in targeted REG7-REG10/R28 candidate scan (pass1 2026-12-17T22:26:20Z, pri12; ASSEMBLE U14-noema-REG6 already DONE so not executed); pair identical input_sha 7de1cf23, source pins exact fresh segments.json 5f9da1b0 + unit-13 transcript 488d3f02 + standards 51d0bd76, dep PDF-SEGMENT-U13-ravi-PROD DONE fresh, segment_index 1 prev_segment none opening segment S1 first in segments.json, targets side-disjoint own-instance folders, type v12, accept_output false, no MISSING; inputs ready'
+  side: noema
 history:
 - 2026-12-17T22:26:02+00:00 PLANNED->PENDING minted
+- 2026-12-18T00:43:46+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next2020
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
