@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U9-ravi-R38
 type_version: 17
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 38 unit-09 at v17, ravi side: judge assembled PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf sha256 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71,
   DONE producer; per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 11 lettered panels 4 pages. aspect: reading order at phone width balloon sequence eye path page turns (distinct R34). Same
@@ -252,6 +252,7 @@ history:
 - 2026-12-18T08:57:12+00:00 CLAIMED->RUNNING
 - 2026-12-18T08:57:12+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U9-ravi-R38/checklist.json
 - 2026-12-18T09:00:22+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-18T09:08:18+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next0325 sample5 0 wrong
 held_since: ''
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T09:13:39+00:00'
@@ -265,6 +266,12 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-18T09:00:22+00:00'
+review:
+  by: noema-pipeline-next0325
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: checklist pdf_sha 77d63727 equals ASSEMBLE-U9-ravi-REG6 record pdf_sha and sha256 recomputed from git blob of unit-09.pdf, sole PatrickHand-Regular embedded subset pdffonts; 11/11 panels pass fail_count 0 verdict pass bound in submit, panel_ids equal fill, silent S2:P5 excluded; render set 4 pages width 400 equals checklist render_width_px; caption_px 8.06 at 400 normalised 21.77 vs V43 min 9 lettering_font PatrickHand-Regular not banned; renders viewed cold cover score withheld, captions dark-on-white below plates legible phone size P1 boat P3 barco Spanish P6 language directions P11 2017 Google paper P12 text calculator no truncation; side-review yes Context-agent maker TestB-1700 reader Context-0352 not in chain_makers; skill_sha db4120f88ba2 injected-body verified recomputed; verdict yes'
+  at: '2026-12-18T09:08:18+00:00'
+reviewed_at: '2026-12-18T09:08:18+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
