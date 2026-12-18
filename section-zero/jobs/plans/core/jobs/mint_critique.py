@@ -2070,6 +2070,27 @@ def audit(iid, fm, cache, tv):
         if _miss67:
             f.append(("C67", f"lane round body requires a .session.log beside the report (D16) but {_miss67} carry none",
                       "delete both copies; remint with side-disjoint .session.log in target_files + may_create_paths, never hand-repair"))
+    # C68 pair skill-pin identity (pipeline-next0995): D19 graduation
+    # needs a star round with EQUAL non-empty skill_sha both sides,
+    # C51 binds each copy to the current convention skill file and
+    # C66 compares pair objective/scope/version/priority -- but C66
+    # and C3 exempt lane rounds, and C51 cannot see divergence when
+    # the skill file is absent from a sparse tree or changed between
+    # the two mints, so a pair pinning two different skills (or one
+    # test + one production copy) audited clean and the star would
+    # prove two different jobs. An open test round whose pair exists
+    # must match it on skill_path + skill_sha + run_kind when both
+    # carry them; lane rounds included (their star needs it most).
+    # Production exempt like C51/C64-C67; dead pair exempt like C3.
+    _pid68 = pair_id(iid)
+    if fm.get("run_kind") == "test" and lc in OPEN and _pid68:
+        _pfm68 = _fm_of(_pid68, cache)
+        if isinstance(_pfm68, dict) and "_fm_error" not in _pfm68 and _pfm68.get("lifecycle") not in ("INVALIDATED", "KILLED", "REJECTED", "CANCELLED"):
+            _div68 = [_k68 for _k68 in ("skill_path", "skill_sha", "run_kind")
+                      if fm.get(_k68) and _pfm68.get(_k68) and fm.get(_k68) != _pfm68.get(_k68)]
+            if _div68:
+                f.append(("C68", f"paired copy {_pid68} diverges on {_div68} (D19 equal skill pin / one run_kind)",
+                          "delete both copies; remint pair on one skill_path+skill_sha+run_kind, never hand-repair"))
     out = []
     for x in f:
         if x not in out:
@@ -2346,6 +2367,35 @@ def selftest():
             ({"type_id": "PDF-RAISE10", "target_files": [], "may_create_paths": []},
              False, "C67 non-lane type exempt")):
         chk(_nm67, any(c == "C67" for c, *_ in _a67(_mut67)) == _want67)
+    # C68 plants (pipeline-next0995): pair skill_path/skill_sha/
+    # run_kind divergence flags incl lane rounds; identical pair,
+    # dead pair and production exempt.
+    _pair68 = {"type_id": "OPS-LANE-WAKEUP", "lifecycle": "PENDING", "run_kind": "test",
+               "type_version": 15, "version": 15, "priority": 10, "side": "ravi",
+               "objective": "wake execute " + "x" * 50,
+               "skill_path": "plans/job_types/_skills/OPS-LANE-WAKEUP.skill.md",
+               "skill_sha": "a" * 64,
+               "target_files": ["plans/job_instances/OPS-LANE-WAKEUP-ravi-R99.md",
+                                "plans/hq/lane_wakeup/Context/TEST-WAKE.session.log"],
+               "may_create_paths": ["plans/hq/lane_wakeup/Context/TEST-WAKE.session.log"]}
+    _mine68 = dict(_pair68, side="noema",
+                   target_files=["plans/job_instances/OPS-LANE-WAKEUP-noema-R99.md",
+                                 "plans/hq/lane_wakeup/Execute/TEST-WAKE.session.log"],
+                   may_create_paths=["plans/hq/lane_wakeup/Execute/TEST-WAKE.session.log"])
+    def _a68(_mut, _pmut=None):
+        _fm = dict(_mine68); _fm.update(_mut)
+        _pf = dict(_pair68); _pf.update(_pmut or {})
+        return audit("OPS-LANE-WAKEUP-noema-R99", _fm,
+                     {"OPS-LANE-WAKEUP-ravi-R99": _pf}, {"OPS-LANE-WAKEUP": 15})
+    for _mut68, _pmut68, _want68, _nm68 in (
+            ({"skill_sha": "b" * 64}, None, True, "C68 lane pair skill_sha divergence flagged"),
+            ({"skill_path": "plans/job_types/_skills/OPS-LANE-RESPOND.skill.md"}, None, True, "C68 lane pair skill_path divergence flagged"),
+            ({}, {"run_kind": "production"}, True, "C68 pair run_kind divergence flagged"),
+            ({}, None, False, "C68 identical lane pair clean"),
+            ({"skill_sha": "b" * 64}, {"lifecycle": "INVALIDATED"}, False, "C68 dead pair exempt"),
+            ({"run_kind": "production", "skill_sha": "b" * 64}, None, False, "C68 production exempt"),
+            ({"skill_sha": ""}, None, False, "C68 absent pin left to C51")):
+        chk(_nm68, any(c == "C68" for c, *_ in _a68(_mut68, _pmut68)) == _want68)
     a = audit("R-ravi-R1", {"type_id": "PDF-ASSEMBLE", "lifecycle": "HELD", "run_kind": "test", "held_on": "",
                              "type_version": 12, "objective": "x" * 50, "caption_font": V44_FONT}, {}, tv)
     chk("C5 empty held_on", any(c == "C5" for c, *_ in a))
