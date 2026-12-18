@@ -1,0 +1,25 @@
+session_id: 4a3854b8-ce53-48eb-a66e-4777365a1f71
+11:59:06 step 1 RUN date + uuidgen attempt
+11:59:06 step 1 EXIT 127 uuidgen not found, date 20261218-1159 EST
+11:59:20 step 2 RUN python3 uuid + cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+11:59:20 step 2 EXIT 0 OPS-LANE-WAKEUP v15 read, session id minted
+11:59:26 step 3 RUN git fetch muse/sz-jobs + read prev 1156 pair
+11:59:30 step 3 EXIT 0 fetch done prev pair read
+11:59:36 step 4 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+11:59:37 step 4 EXIT 0 asks seen/open/lens read
+11:59:43 step 5 RUN lane_wake.py --lane TestB --worker TestB-1159 --side ravi --claim
+12:00:06 step 5 EXIT 4 lane_wake claim done
+12:00:17 step 6 RUN census job_instances lifecycle/side for CLAIMABLE/SUBMITTED/IN_REVIEW/CLAIMED
+12:00:17 step 6 EXIT 0 census done
+12:00:27 step 7 RUN find PDF-RAISE10-U7 instances + grep lifecycle
+12:00:27 step 7 EXIT 0 locate done
+12:00:35 step 8 RUN grep lifecycle/claimed_by U7 R25 pair + full census frontmatter
+12:00:35 step 8 EXIT 0 census2 done
+12:00:44 step 9 RUN lane_wake re-poll --lane TestB --worker TestB-1159 --side ravi --claim
+12:00:53 step 9 EXIT 4 re-poll done
+12:01:22 step 10 RUN grep REVIEW-DEADLINE history + R25 fm + asks tail
+12:01:22 step 10 EXIT 0 side-review owed is maker-lane Production, deadline assignee -, repeat A-752 pattern
+12:01:22 step 11 RUN write TLDR 20261218-1159.md
+12:01:22 step 11 EXIT 0 TLDR written
+12:01:39 step 12 RUN jobcommit.py TLDR-B1159 TestB-1159-picked-none --files TLDR session.log asks.jsonl --author ravi
+12:01:39 step 12 EXIT 0 jobcommit queued TLDR-B1159
