@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261218-1401-525bfe3e
+14:01:14 step 1 RUN read OPS-LANE-WAKEUP v15 + previous 1358/1354 TLDRs and 1358 session log
+14:01:14 step 1 EXIT 0 type v15 read; prev 1358 picked-none exit4, 1354 cross-review pick
+14:01:30 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+14:01:33 step 2 EXIT 0 fresh head fetched
+14:01:44 step 2b DECIDE FETCH_HEAD ambiguous in repo, remote head read as origin/muse/sz-jobs e84b57d5f2
+14:01:44 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open --job sz-ctx-lane-tldr; lens --job sz-ctx-lane-tldr --next
+14:01:49 step 3 EXIT 0 seen/open 137 lines lens=communication
+14:01:55 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1401 --side ravi --claim
+14:02:10 step 4 EXIT 4 lane_wake output in scratch ctx-1401-lanewake.txt
+14:02:16 step 5 RUN grep lifecycle/claimed_by OPS-LANE-RESPOND-ravi-R15-R PDF-RAISE10-U10-ravi-R27 PDF-RAISE10-U10-noema-R27; ls resp 1354/1358; git status --porcelain
+14:02:16 step 5 EXIT 0 candidate states read, resp files checked
+14:02:37 step 6 RUN write TLDR 20261218-1401.md + OPS-LANE-WAKEUP deliverable-1 check
+14:02:45 step 6 EXIT 0 TLDR written, deliverable-1 check exit 0 (1/1)
+14:02:50 step 7 RUN python3 plans/context/jobcommit.py TLDR-1401 Context wakeup picked-none --files TLDR session-log asks.jsonl --author ravi
+14:02:55 step 7 EXIT 0 jobcommit TLDR-1401

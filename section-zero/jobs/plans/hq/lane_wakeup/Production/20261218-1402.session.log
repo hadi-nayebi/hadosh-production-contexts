@@ -1,0 +1,11 @@
+session_id: prod-worker-20261218-1402-9ec427c6
+14:02:30 step 1 RUN git fetch muse/sz-jobs + read prev wake/resp + asks seen/open/lens
+14:02:37 step 2 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+14:02:43 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1402 --side ravi --run-kind production --claim
+14:03:06 step 4 RUN census production/test lifecycles + IN_REVIEW/SUBMITTED list
+14:03:23 step 1 EXIT 0 fresh FETCH_HEAD 0348c17512; prev 1359 picked none, 1359-resp exit: none a1-a4 routed
+14:03:23 step 2 EXIT 0 asks seen ok, open 180, lens communication
+14:03:23 step 3 EXIT 3 lane_wake NONE claimable, resp-debt 3 oldest 20261218-0110
+14:03:23 step 4 EXIT 0 census production DONE266 HELD37 claimable0 submitted0; test IN_REVIEW1 OPS-LANE-RESPOND-ravi-R15-R ravi-side
+14:03:23 DECIDE picked none caught up, no MINT ask (HELD37 all C173 calibration), no new ask (A-949 covers resp-debt/exit:none/graduation, not reworded)
+14:03:23 step 5 RUN write TLDR + jobcommit TLDR-P1402
