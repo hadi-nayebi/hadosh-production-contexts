@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R14
 type_version: 15
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R14 OPS-LANE-WAKEUP v15 skill-injected (accept_output false): the next real wake of the named lane runs as this test instance with the owner-accepted convention skill injected; report
   judged against git. Aspect this round: thin-reservoir queue honesty - ready 0/0 at mint (A-974), so the wake picks the oldest eligible claimable work if any exists at claim time, else reports picked none
@@ -150,8 +150,15 @@ critique:
   verdict: clean
   note: 'pass1 critique twice A-974: (1) mint_critique audit clean exit0 all 4 copies; (2) manual: pair identical objective/source/scope/input_sha/skill_sha, source pins hash-object exact, targets absent side-disjoint, session-log target+may_create present, pri10 PENDING, varied input vs prior round (WAKEUP segment wake-pair-14-thin-reservoir / RESPOND report 20261218-1417 picked-none); pass2 owed non-minting noema, never self-pass'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next1040
+  at: '2026-12-18T19:59:54+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted CLEAN: OPS-LANE-WAKEUP-noema-R14 pri10 v15 ravi-minted thin-reservoir queue-honesty aspect; identical input_sha 5cc6ffe4369d both copies same objective/source/scope/type_version/priority/run_kind, source pins 5/5 oid exact fresh incl owner-accepted skill 7984f163 and STANDARDS.draft 02ed877b current, session-log + report targets and may_create present both copies side-disjoint absent fresh (Execute/Context), target_files incl own instance, held_on empty, pass1 clean both copies, no MISSING, skill_sha 8e9c752a333c injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  side: noema
 history:
 - 2026-12-18T19:36:51+00:00 PLANNED->PENDING minted
+- 2026-12-18T19:59:54+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1040
 held_since: ''
 ---
 
