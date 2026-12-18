@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "LIAISON-2143",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261217-2146-2__liaison__2146.md",
+   "hq/team_ravi/liaison-20261217-2146__liaison__2146.md"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: liaison 21:43 audit brief asks"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison HQ pointer esc-2143",
+  "enqueued_at": 1797561989.5825112
+ },
+ {
+  "job_id": "SWEEP-2147",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261217-2144__context__2144.md",
+   "hq/team_ravi/testb-20261217-2145__testb__2145.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
