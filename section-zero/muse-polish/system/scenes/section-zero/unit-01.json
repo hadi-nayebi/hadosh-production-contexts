@@ -1,6 +1,6 @@
 {
  "schema": "compartments/3",
- "_readme": "compartments/3 unit file (plans/context/COMPARTMENT_HIERARCHY.md): unit level + its beats; each beat = speech audio block with words inline + SFX + visual layers. Music lives at video level (root). Anchors resolve only inside this file.",
+ "_readme": "compartments/3 unit file (plans/context/COMPARTMENT_HIERARCHY.md): unit level + its beats; each beat = speech audio block with words inline + SFX + visual layers. Music lives at video level (root). Anchors resolve only inside this file. B009 SPLIT (U1/U2 doneness audit 2026-12-17): B009 lives whole in this file, but sentence 1 (\"Let\u2019s try the simplest thing.\") is governed by the Unit 1 approved PDF (plans/context/units/unit-01/unit-01-APPROVED-v9.pdf) and sentences 2-3 (\"One number for every word. Say canoe is two, yacht is four, and galleon is eight.\") by the Unit 2 approved PDF (plans/context/units/unit-02-APPROVED-v5.pdf); the per-unit alignment check compares each sentence against its own PDF.",
  "unit": {
   "id": "unit-01",
   "visual": {
