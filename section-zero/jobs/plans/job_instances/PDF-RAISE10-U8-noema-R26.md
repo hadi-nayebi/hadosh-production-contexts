@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U8-noema-R26
 type_version: 10
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R26 PDF-RAISE10 v10 (accept_output false): second raise on unit-08 raised PDF plans/context/units/unit-08/unit-08-raise10-ravi-r19.pdf (sha256 2c3994ccbec1891c4c42d0f026c461784cbc06c1899721bd2fb15f12713da4af,
   PatrickHand-only, produced by DONE PDF-RAISE10-U8-ravi-R19) honestly by >= min(pdf_raise_min 5, 79 - work) = 5 using consolidation plans/context/units/unit-08/consolidation-raise10-ravi-r19.json (gate
@@ -151,11 +151,11 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: noema-pipeline-next0835
+claimed_at: '2026-12-18T17:10:56+00:00'
+maker_run: noema-pipeline-next0835
 held_minutes: 0
-done_at: ''
+done_at: '2026-12-18T17:10:56+00:00'
 own_minutes: ''
 attempts: 1
 side: noema
@@ -218,9 +218,13 @@ history:
 - 2026-12-18T16:41:36+00:00 CLAIMABLE->CLAIMED by Learning-1127
 - 2026-12-18T17:07:08+00:00 CLAIMED->KILLED claim expiry Learning-1127 claimed 2026-12-18T16:41:36+00:00 no seal by kill_at 17:01:36Z output target absent fresh, partial work never merged
 - 2026-12-18T17:07:08+00:00 KILLED->CLAIMABLE inputs ready reactivate noema-pipeline-next0830 attempts 0->1 claim fields cleared cause claim-expiry, change main-pipeline execution next push within kill window (prepared seal pipeline-next0810 rise 5.15 renders read cold sole PatrickHand-Regular cover withheld), pair ravi-R26 DONE identical input_sha not duplicated, skill injected-body verified, sources 8/8 oid exact fresh, fresh head 1a75320b scan 362 recent-round (1116 instances) movable Ravi seal 0 ravi no side_review 1 RAISE10 U7-ravi-R25 PENDING 2 WAKEUP R13 pair CLAIMABLE 0 CLAIMED noema 2
+- '2026-12-18T17:10:56+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0835 fresh head 9a43051e scan 362 recent-round (1116 instances) movable Ravi seal 0, ravi seal RAISE10 U7-ravi-R25 SUBMITTED without side_review cross-review refused, PENDING 2 WAKEUP R13 pair pass2-flagged n-2919 not passed, R25-noema CLAIMED Learning-1147 kill 17:18Z not duplicated, CLAIMABLE this pri7 reactivated n-2919, pair ravi-R26 DONE identical input not duplicated, skill injected-body verified, sources 8/8 oid exact fresh'
+- '2026-12-18T17:10:56+00:00 CLAIMED->RUNNING second raise unit-08 description page-2 movement-order footers, clock page-3 one-clock footers, frames page-4 source footers, comic page-5 style footers, cover withheld p1; rise 5.15'
+- '2026-12-18T17:10:56+00:00 RUNNING->SUBMITTED output plans/context/units/unit-08/unit-08-raise10-noema-r26.pdf pdf_sha b9c80d5d63ef291d71162510145469e546259074c88c8ccda9e723631c34b0ce score_rise 5.15 checks gate/maker/score/changes/note PASS locally renders read cold sole PatrickHand-Regular'
 held_since: ''
 claimed_head: ''
 kill_at: ''
+seal_output: plans/context/units/unit-08/unit-08-raise10-noema-r26.pdf
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
