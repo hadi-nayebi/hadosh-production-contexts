@@ -4109,3 +4109,9 @@
 {"ev": "add", "id": "A-654", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Branch-sync must deliver binary PDF+buildlog into polish tree before picker offers cross-review, else verbatim score check fails locally", "evidence": "Context 0039 PDF-RAISE10-U10-noema-R8 score verbatim exit1 new PDF is not target_files version (unit-10-raise10-noema-r8.pdf absent locally); remote FETCH_HEAD has pdf+buildlog, score PASS on remote bytes sha 5542d3d5", "concept": "C200", "ts": "2026-12-18T05:42:59Z"}
 {"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T05:43:44Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-18T05:43:44Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T05:43:56Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-18T05:43:56Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T05:44:17Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T05:44:18Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T05:44:39Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T05:44:41Z"}

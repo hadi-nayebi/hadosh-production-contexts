@@ -1,0 +1,22 @@
+session_id: testb-20261218-0037-4ac59d51
+00:38:08 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 0035/0031
+00:38:08 step 1 EXIT 0 fresh head 3f010f292c, prev 0035 picked none exit4, no 0035-resp yet
+00:38:08 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0037 --side ravi --claim
+00:38:47 step 2 EXIT 0 CLAIMED PDF-FRESH-CHECK-U14-ravi-R32 kill 05:58:28Z resp-debt 3 oldest 20261216-1552
+00:38:47 step 3 RUN read instructions file ~/workspace/scratch/claims/TestB-0037-PDF-FRESH-CHECK-U14-ravi-R32.md
+00:38:59 step 3 EXIT 0 instructions+instance read, 4 deliverable checks, claimed_by TestB-0037
+00:38:59 step 4 RUN sha256 sources + pdftoppm render + pdftotext + pdffonts + panel_map/segments
+00:40:16 step 4 EXIT 0 6/6 pins match, 4 pages, PatrickHand embedded subset, images 355x200, transcript+history read, SUBMITTED/IN_REVIEW owed 0
+00:40:16 DECIDE panel verdicts on content axis, lettering/style captured by V5/V41 per history precedent; P6 blank paper no lettered name FAIL, P9 doorway no Chapter One card FAIL
+00:40:16 step 5 RUN write fresh_check + fresh_status + submit.md
+00:40:28 step 5 EXIT 0 report 68 standards 10 panels done 0.621 off 11
+00:40:28 step 6 RUN 4 deliverable checks blind/report/status/note verbatim
+00:42:35 step 6 EXIT 0 blind/report/status/note all PASS exit 0
+00:42:35 step 7 RUN jobs.py seal PDF-FRESH-CHECK-U14-ravi-R32 --by TestB-0037
+00:42:39 step 7 EXIT 0 SUBMITTED seal queued ENG-seal-00423594 own 4.1
+00:42:39 step 8 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+00:42:55 step 8 EXIT 0 asks 74 open, lens communication, added A-652 blind-history leak
+00:42:55 step 9 RUN write TLDR 20261218-0037.md + jobcommit TLDR-B0037
+00:43:09 step 9 EXIT 0 TLDR written, committing
+00:43:15 step 10 RUN jobcommit retry with instance+deliverables (refused exit35 seal not in files)
+00:43:16 step 10 EXIT 0 jobcommit queued TLDR-B0037 with seal files

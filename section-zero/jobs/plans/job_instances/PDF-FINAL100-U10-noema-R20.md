@@ -205,6 +205,13 @@ critique:
   note: 'pass2 noema flagged honest: pair identical input_sha a373ea92, v15 blind REG6 unit-10.pdf sha256 67757ff5 PatrickHand, held_on exact STAMP80 U10 R20 pair HELD + APPLY child; C13 both copies share
     canonical unit-10 STAMPS.md + shared-pack unit-10.pdf/MANIFEST/CHANGELOG targets (A-294 call owed) not fake-clean; stays HELD no readiness flip'
   side: noema
+- pass: 3
+  by: Production
+  at: '2026-12-18T05:42:42+00:00'
+  verdict: flagged
+  note: 'pass3 fallback Production 0041 flagged: audit HELD p2 C51 no skill pin (convention skill sha256 369e4d1d); dep PDF-STAMP80-U10-noema-R20 HELD and APPLY-U10-noema-R20 HELD, pair ravi R20 HELD; unit-10 STAMPS.md/segments.json/pdf_score_67757ff5 absent, scene-lines exit1; pinned ASSEMBLE-U10-ravi-REG6 pdf sha256 67757ff5 matches objective; cannot run as minted, remint/repin when STAMP80+APPLY live on raised sha>=99 with skill pin'
+  side: ravi
+  pass2_by_fallback: true
 held_count: 2
 history:
 - 2026-12-17T22:12:22+00:00 PLANNED->HELD minted

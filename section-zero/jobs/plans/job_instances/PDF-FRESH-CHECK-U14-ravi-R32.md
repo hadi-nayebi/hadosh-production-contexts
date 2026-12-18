@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U14-ravi-R32
 type_version: 13
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R32, ravi side, unit-14 (remint replacing BLOCKED PDF-FRESH-CHECK-U14-ravi-R26/R100, chain_makers frozen at mint; blind gate now derives makers at run time CHAINRT-2211):
   independently score the v15 blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG6/unit-14.pdf (sha256 33298f2da0710442671c44d558465532db4ad650206354c98e885d04529b2cf9, cover score withheld) against
@@ -178,6 +178,7 @@ history:
 - 2026-12-18T05:38:28+00:00 CLAIMABLE->CLAIMED by TestB-0037
 - 2026-12-18T05:42:35+00:00 CLAIMED->RUNNING
 - 2026-12-18T05:42:35+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U14-ravi-R32/fresh_check_33298f2da0710442671c44d558465532db4ad650206354c98e885d04529b2cf9.md
+- 2026-12-18T05:44:45+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 run_by_other_side: noema-Learning after 65m claim deadline
 paired_makers:
 - Learning
@@ -200,6 +201,15 @@ chain_strikes: 0
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-FRESH-CHECK-U14-ravi-R32/fresh_check_33298f2da0710442671c44d558465532db4ad650206354c98e885d04529b2cf9.md
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: checks 4/4 done 0.621
+  at: '2026-12-18T05:44:45+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-18T05:44:45+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

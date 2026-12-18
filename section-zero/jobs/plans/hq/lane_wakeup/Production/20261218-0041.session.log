@@ -1,0 +1,12 @@
+session_id: prod-worker-20261218-0041-x9k2
+00:41:36 step 1 RUN git fetch repo muse/sz-jobs; cat prev 0038 + resp; asks seen/open/lens
+00:41:47 step 2 RUN asks seen/open/lens
+00:41:53 step 3 RUN lane_wake Production claim production
+00:42:14 step 3 EXIT 5 critique fallback FINAL100-U10-noema-R20 pass3
+00:42:14 step 4 RUN mint_critique audit FINAL100-U10-noema-R20
+00:42:20 step 5 RUN read instance + deps + source pins
+00:42:41 step 6 RUN mint_critique record pass3 flagged
+00:42:57 step 7 RUN asks add MINT FINAL100 U10
+00:43:16 step 8 EXIT 0 TLDR written picked none critique flagged
+00:43:16 DECIDE flagged not clean: no skill pin + HELD chain + absent inputs
+00:43:16 step 9 RUN jobcommit TLDR-P0041

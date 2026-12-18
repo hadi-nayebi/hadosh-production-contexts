@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "GAPS-0036a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2135.lock",
+   "hq/inbox_ravi/r-2135.md",
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C110 unknown lifecycle gap row35 + Noema note r-2135 (jobs.py gate local, work-claim)",
+  "enqueued_at": 1797572554.320853
+ },
+ {
+  "job_id": "TLDR-B0037",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0037.md",
+   "hq/lane_wakeup/TestB/20261218-0037.session.log",
+   "job_instances/PDF-FRESH-CHECK-U14-ravi-R32.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0037 fresh-check U14 R32 submitted done 0.621",
+  "enqueued_at": 1797572596.2073362
+ },
+ {
+  "job_id": "TLDR-P0041",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0041.md",
+   "hq/lane_wakeup/Production/20261218-0041.session.log",
+   "job_instances/PDF-FINAL100-U10-noema-R20.md"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0041 picked none critique pass3 flagged FINAL100-U10-noema-R20",
+  "enqueued_at": 1797572597.9567153
+ },
+ {
+  "job_id": "SWEEP-0045",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2136.md",
+   "hq/team_ravi/testb-20261218-0041__testb__0041.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
