@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R12
 type_version: 15
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R12 (remint of flagged R11: stale standards pin + pair input mismatch, pass2 noema-pipeline-next0215) OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of the named lane
   runs as this test instance; report judged against git. Aspect this round: LIVE_CAP parallel claim (A-445/A-458): a lane holding one live job from an earlier session still picks a second claimable job
@@ -143,8 +143,15 @@ critique:
   verdict: clean
   note: 'pass1 ravi dashboard0201: audit p0 clean; critique twice: (1) audit exit0 both copies, (2) manual pins fresh hash-object type b57ba357 lanes.ravi 88d53d2d lanes.noema 167ebc3f STANDARDS 639904e5 current, identical input_sha 941eb53649a6 both sides same source+scope, lane Context/Execute live, report targets absent side-disjoint, priority10 held empty type v15; pass2 owed non-minting noema'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next0225
+  at: '2026-12-18T07:20:02+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted CLEAN: OPS-LANE-WAKEUP-noema-R12 pri10 v15 ravi-minted remint of flagged R11; identical input_sha 941eb53649a6 both copies, same objective+source pins 4/4 oid exact fresh (type b57ba357, lanes.ravi 88d53d2d, lanes.noema 167ebc3f, STANDARDS.draft 639904e5 current - R11 stale pin closed), lane Execute live in lanes map, report target absent side-disjoint, held_on empty, deps none, pass1 clean both copies, no MISSING, no skill field on OPS type; PENDING->CLAIMABLE'
+  side: noema
 history:
 - 2026-12-18T07:15:24+00:00 PLANNED->PENDING minted
+- 2026-12-18T07:20:02+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0225
 held_since: ''
 ---
 
