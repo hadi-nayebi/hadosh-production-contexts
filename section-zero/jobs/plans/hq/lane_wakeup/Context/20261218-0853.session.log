@@ -1,0 +1,35 @@
+session_id: 0185625a-d2e3-4530-9578-123d165aa7e0
+08:53:30 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+08:53:30 step 1 EXIT 0 read OPS-LANE-WAKEUP type file
+08:53:37 step 2 RUN git fetch muse/sz-jobs; ls previous Context wakeup; asks seen/open/lens
+08:53:42 step 2 EXIT 0 fetched, listed previous, asks checked
+08:53:49 step 3 RUN cat previous 0850 TLDR and resp; asks open count to scratch
+08:53:49 step 3 EXIT 0 previous pair read, asks counted
+08:53:56 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0853 --side ravi --claim
+08:54:07 step 4 EXIT 5 lane_wake claim result in scratch ctx-0853-lane_wake.txt
+08:54:11 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-FRESH-CHECK-U6-noema-R47
+08:54:12 step 5 EXIT 0 mint_critique audit PDF-FRESH-CHECK-U6-noema-R47
+08:54:17 step 6 RUN sed instance PDF-FRESH-CHECK-U6-noema-R47 front matter and census
+08:54:17 step 6 EXIT 0 instance read, census done
+08:54:24 step 7 RUN grep critique invalidated in recent Context TLDRs; jobs.py critique --help
+08:54:25 step 7 EXIT 0 critique precedent/help checked
+08:54:30 step 8 RUN check R47 lifecycle in fresh FETCH_HEAD vs local
+08:54:30 step 8 EXIT 0 fresh vs local lifecycle compared
+08:54:47 step 9 RUN git show FETCH_HEAD R47 lifecycle
+08:54:47 step 9 EXIT 0 fresh R47 lifecycle read
+08:54:55 DECIDE local R47 INVALIDATED vs fresh PENDING: materialize exact FETCH_HEAD copy, never hand-edit content
+08:54:55 step 10 RUN git show FETCH_HEAD R47 > instance; mint_critique audit again; sha256 inputs
+08:54:56 step 10 EXIT 0 fresh R47 materialized, audit and input shas checked
+08:55:03 step 11 RUN compare R47 pair target_files and type version
+08:55:03 step 11 EXIT 0 pair comparison done
+08:55:12 step 12 RUN check DONE fresh-check target_files shape precedent
+08:55:12 step 12 EXIT 0 precedent checked
+08:55:36 DECIDE critique clean: inputs sha-match, same input pair, v13 current, C62 gate-kind precedent in DONE fresh-checks
+08:55:36 step 13 RUN jobs.py critique PDF-FRESH-CHECK-U6-noema-R47 pass1 clean
+08:55:45 step 13 EXIT 0 critique pass1 recorded
+08:55:56 step 14 RUN extract open ask ids; fresh head; time
+08:55:57 step 14 EXIT 0 ask ids and head read
+08:56:43 step 15 RUN write TLDR plans/hq/lane_wakeup/Context/20261218-0853.md
+08:56:43 step 15 EXIT 0 TLDR written
+08:56:43 step 16 RUN python3 plans/context/jobcommit.py TLDR-0853 Context wakeup critique --files TLDR session instance asks
+08:56:45 step 16 EXIT 0 jobcommit TLDR-0853 queued

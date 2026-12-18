@@ -1,0 +1,12 @@
+session_id: 40b9d7f3-2480-4643-84ee-e40c5e20c299
+08:56:00 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens + read prev 0852 pair
+08:56:03 step 1 EXIT 0 fetch+asks+prev read (see stdout)
+08:56:10 step 2 RUN asks lens + open count
+08:56:11 step 2 EXIT 0 lens+count above
+08:56:21 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0855 --side ravi --claim
+08:56:27 step 3 EXIT 4 lane_wake output in scratch/testb-0855-lane_wake.txt
+08:56:52 step 4 RUN write TLDR 20261218-0855.md picked-none exit4
+08:56:52 DECIDE picked-none repeat A-720/A-37, no new ask (never reword a repeat)
+08:56:52 step 4 EXIT 0 TLDR written
+08:56:52 step 5 RUN python3 plans/context/jobcommit.py TLDR-B0855 ... --files TLDR session-log --author ravi
+08:56:52 step 5 EXIT 0 jobcommit queued TLDR-B0855 (see stdout)

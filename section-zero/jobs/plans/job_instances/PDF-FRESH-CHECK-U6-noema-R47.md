@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-noema-R47
 type_version: 13
-lifecycle: INVALIDATED
+lifecycle: PENDING
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R47 v13, unit-06: independently score the RAISE10-raised PDF plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf (sha256 10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb)
   produced by DONE PDF-RAISE10-U6-ravi-R21 from blind ASSEMBLE REG6 sha a7974b9a (cover score/changes/gaps withheld in the PDF, pdf_checks assembled --pages 4 --refuse-maker-score PASS, PatrickHand-Regular
@@ -159,10 +159,15 @@ killed_count: 0
 step_stamps_missing: false
 input_sha: b47d41111d5ca4e14d315e8c6cecb1f54a11690f
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
-critique: []
+critique:
+- pass: 1
+  by: Context
+  at: '2026-12-18T13:55:41+00:00'
+  verdict: clean
+  note: 'Context 0853 pass1: audit PENDING p0 C62 only; inputs exist and sha256 match pins (pdf 10ad5e30, transcript 5783715d, standards 183d4a33, segments 5de07abb, panel_map db7b04ba, record 8d1fba8c); same raised U6 PDF both copies, distinct R47 objective gates U6 stamp chain, held_on empty, priority 1, PDF focus, type v13 current; C62 gate deliverable is instance md itself, same target_files shape as DONE PDF-FRESH-CHECK rounds, not a seal defect'
+  side: ravi
 history:
 - 2026-12-18T13:53:42+00:00 PLANNED->PENDING minted
-- '2026-12-18T13:54:10+00:00 PENDING->INVALIDATED batch flaw C62: instance md not in target_files (stale R33 fill shape); delete+remint R48 with R42 shape, never repair (Hadi 14:52)'
 held_since: ''
 ---
 

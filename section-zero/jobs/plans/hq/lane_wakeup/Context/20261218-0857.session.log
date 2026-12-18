@@ -1,0 +1,16 @@
+session_id: e4e0af56-f180-4c24-acb3-e6d848e4b1e4
+08:57:40 step 1 RUN git fetch repo muse/sz-jobs; asks seen/open/lens --job sz-ctx-lane-tldr; read previous 0853 pair
+08:57:43 step 1 EXIT 0 fetched fresh head, asks seen/open/lens checked, previous 0853 pair exists
+08:57:49 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0857 --side ravi --claim
+08:57:59 step 2 EXIT 4 lane_wake claim result in scratch ctx-0857-lane_wake.txt
+08:58:04 step 3 RUN census lifecycles in plans/job_instances; check fresh head instances
+08:58:04 step 3 EXIT 0 census done
+08:58:15 step 4 RUN grep lifecycle census CLAIMABLE/PENDING/SUBMITTED list
+08:58:15 step 4 EXIT 0 census DONE749 HELD46 CLAIMABLE2 PENDING5 SUBMITTED4
+08:58:31 step 5 RUN extract open ask ids; check PENDING critique pass2 owed
+08:58:31 step 5 EXIT 0 ask ids extracted, pass2 owed noema R48/R46
+08:58:44 DECIDE picked none legitimate: exit4 all skipped by side/own-side-review, pass2 owed noema, no eligible review/xrev; repeat A-851/A-852 no duplicates
+08:58:44 step 6 RUN write TLDR plans/hq/lane_wakeup/Context/20261218-0857.md
+08:58:44 step 6 EXIT 0 TLDR written
+08:58:49 step 7 RUN python3 plans/context/jobcommit.py TLDR-0857 Context wakeup picked none --files TLDR session log --author ravi
+08:58:50 step 7 EXIT 0 jobcommit TLDR-0857 queued

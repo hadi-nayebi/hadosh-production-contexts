@@ -1,0 +1,16 @@
+session_id: prod-0853-1797602020
+08:53:46 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0853 --side ravi --run-kind production --claim
+08:54:02 step 1 EXIT 0 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+08:54:51 step 2 RUN pdftoppm -png -scale-to-x 400 -scale-to-y -1 plans/context/units/unit-07/unit-07-raise10-ravi-r23.pdf plans/job_instances/PDF-LEGIBILITY-U7-ravi-R45/render
+08:54:52 step 2 EXIT 0 renders render-1.png
+render-2.png
+render-3.png
+render-4.png
+08:55:06 step 3 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U7-ravi-R45
+08:55:06 step 3 EXIT 0 run-checks
+08:55:34 step 4 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U7-ravi-R45 --by Production-0853 --output plans/job_instances/PDF-LEGIBILITY-U7-ravi-R45/checklist.json
+08:55:45 step 4 EXIT 0 seal
+08:55:54 step 5 RUN asks seen/open/lens + census
+08:55:55 step 5 EXIT 0 asks+census
+08:56:18 step 6 DECIDE 12/12 pass V43: 12pt smallest, 8.06px@400 normalised 21.77 vs min 9, PatrickHand only; renders 2+4 viewed
+08:56:18 step 7 RUN python3 plans/context/jobcommit.py TLDR-P0853 wakeup --files TLDR log --author ravi

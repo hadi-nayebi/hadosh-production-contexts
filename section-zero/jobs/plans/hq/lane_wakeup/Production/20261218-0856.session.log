@@ -1,0 +1,9 @@
+session_id: prod-0856-1797602239
+08:57:26 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0856 --side ravi --run-kind production --claim
+08:57:33 step 1 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked 
+08:57:43 step 2 RUN census SUBMITTED/CLAIMABLE + asks seen/open/lens
+08:58:22 step 2 EXIT 0 census SUBMITTED 4 CLAIMABLE 2 PENDING 5; asks seen/open exit 0, 131 open all REPEATED; lens growth
+08:58:58 step 3 RUN grep lifecycle census + PIPELINE head + PENDING critique notes
+08:58:58 step 3 EXIT 0 own SUBMITTED U7-ravi-R45+U9-ravi-R43, xrev U8-noema-R44+U9-noema-R43, claimable noema-only U7-noema-R45+PANEL-IMAGE-U7S2P3-noema-REG1, pass2 R46/R48 owed by noema
+08:59:00 step 4 DECIDE picked none exit 4 is production caught up (graduated PROD HELD C173 calibration), not idle: reviews/xrev owed routed in actions; no duplicate ask (A-135/A-305/A-849 cover classes)
+08:59:14 step 5 RUN python3 plans/context/jobcommit.py TLDR-P0856 wakeup --files TLDR log --author ravi
