@@ -1,0 +1,61 @@
+[
+ {
+  "job_id": "TLDR-1317",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1317-resp.md",
+   "hq/lane_wakeup/Context/20261218-1317-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 1317 picked none exit4",
+   "catalog/done: Context wakeup 1317 picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1317",
+  "enqueued_at": 1797617905.2714002
+ },
+ {
+  "job_id": "TLDR-P1317",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1317.md",
+   "hq/lane_wakeup/Production/20261218-1317.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1317 picked none caught up",
+  "enqueued_at": 1797617920.9695117
+ },
+ {
+  "job_id": "DEV-1317a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2256.lock",
+   "hq/inbox_ravi/r-2256.md",
+   "plan/DESIGN_LOG.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/GLOSSARY.md",
+   "plan/deviation_queue.json"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "deviation round 25 re-rank: round24 DONE 0/10, deviation 294/454, order kept",
+  "enqueued_at": 1797617952.7917824
+ }
+]

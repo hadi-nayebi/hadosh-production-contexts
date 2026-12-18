@@ -1,0 +1,16 @@
+session_id: prod-1317-8eb8f35b46be
+13:17:15 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-WAKEUP.md
+13:17:15 step 1 EXIT 0 type file present, stamp 20261218-1317
+13:17:20 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+13:17:22 step 2 EXIT 0 fresh 28aa89795b batch 13:17:12
+13:17:30 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+13:17:31 step 3 EXIT 0 seen ok, open 180 lines A-123..A-949, lens communication
+13:17:35 step 4 RUN cat plans/hq/lane_wakeup/Production/20261218-1314.md + -resp.md
+13:17:35 step 4 EXIT 0 previous exit 4 same skips, resp exit: none routed
+13:17:42 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1317 --side ravi --run-kind production --claim
+13:17:49 step 5 EXIT 4 NONE claimable, SKIPPED PDF-LEGIBILITY-U8-noema-R52 + OPS-LANE-RESPOND-noema-R15-R side noema != ravi, resp-debt 3 oldest 20261218-0110
+13:18:00 step 6 RUN census production instances + open test set from instance files
+13:18:01 step 6 EXIT 0 production DONE266 HELD37 claimable0 submitted0; open test CLAIMABLE noema x2, IN_REVIEW ravi LEGIBILITY-U8-R52; RESPOND-ravi-R15 REJECTED, no ravi R15-R minted
+13:18:05 step 7 RUN git ls-tree FETCH_HEAD Production lane_wakeup 1311/1314/1317
+13:18:05 step 7 EXIT 0 fresh has 1314 TLDR+log, no 1314-resp; local 1314-resp exit: none
+DECIDE picked none is caught-up not mint fault: production claimable 0, both candidates noema-side test, no ravi review/xrev/pass2 stampable; capacity to graduation per A-949, do not reword ask
