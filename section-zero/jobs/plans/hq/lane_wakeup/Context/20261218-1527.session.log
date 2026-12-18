@@ -1,0 +1,28 @@
+session_id: ac66d9ae-2ff7-4ead-80d2-101c033dc8c5
+15:27:02 step 1 RUN cd ~/workspace/section-zero/polish && date; ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/job_types/ops/OPS-LANE-RESPOND.md; ls plans/hq/lane_wakeup/Context/
+15:27:02 step 1 EXIT 0 stamp 20261218-1527, type files present
+15:27:10 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v15; git fetch -q --depth 1500 origin muse/sz-jobs in repo; asks.py seen/open --job sz-ctx-lane-tldr
+15:27:14 step 2 EXIT 0 fresh head fd8eab4233 batch 15:26:29; seen exit0; open exit0 137 lines
+15:27:20 step 3 RUN read plans/AGENTS.md, plans/job_types/AGENTS.md, previous 20261218-1521.md
+15:27:20 step 3 EXIT 0 prev picked PDF-RAISE10-U6-ravi-R28 fallback review, checks 5/5, visual FAIL recommendation
+15:27:35 step 4 RUN asks.py open to scratch; grep open ask ids
+15:27:35 step 4 EXIT 0 open asks include A-53..A-992, newest A-992
+15:27:42 step 5 RUN python3 uuid; asks.py lens --job sz-ctx-lane-tldr --next; cat 20261218-1521-resp.md
+15:27:42 step 5 EXIT 0 lens communication; prev resp decision blocked fallback verdict no REJECTED redo minted, exit none (agent layer)
+DECIDE worker PART A only; agent response is separate layer, actions list carries review/stamp
+15:28:02 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1527 --side ravi --claim
+15:28:16 step 6 EXIT 0 lane_wake output in scratch ctx-1527-lane_wake.txt
+15:28:31 step 7 RUN read instructions file + instance + history files (6) + sources
+15:29:06 step 7 EXIT 0 history 6 files read; source hash-object 3/3 exact vs pins; segment_index 4 prev S3 verified in segments.json (not killed wrong-index pair); PROD pack shape noted but standards V1-V45 minted here
+15:29:06 step 8 RUN check depends lifecycle + cite paths at FETCH_HEAD
+15:29:06 step 8 EXIT 0 depends and cite paths checked
+15:29:39 step 9 RUN write context_pack.md + submit.md for REG18 (cite FETCH_HEAD 44cdd0c2, blobs match pins)
+15:29:39 step 9 EXIT 0 pack 18 claim lines + submit written; critique pass1 purpose/carry/consolidation present, pass2 verbatim narration checked vs transcript, no lookahead to S5
+15:29:48 step 10 RUN deliverable check1 pdf_checks context + purpose grep; check2 container_checks note
+15:29:50 step 10 EXIT 0 checks run (see TLDR 2/2 if both exit0)
+15:30:04 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U11S4-ravi-REG18 --help then seal
+15:30:26 step 11 EXIT 0 seal SUBMITTED own 2.0 ENG-seal-15301086 queued
+15:30:26 step 12 RUN grep lifecycle SUBMITTED/IN_REVIEW instances for streams line
+15:31:11 step 12 EXIT 0 SUBMITTED/IN_REVIEW census: REG18 SUBMITTED ravi, RAISE10-U6-noema-R28 + PANEL-IMAGE-U6S1P1-noema-REG11-R IN_REVIEW noema (xrev owed), WAKEUP-ravi-R14 IN_REVIEW, WAKEUP-noema-R14 SUBMITTED awaiting own side
+15:31:11 step 13 RUN write TLDR 20261218-1527.md; jobcommit TLDR-1527 with instance+pack+submit+TLDR+session log
+15:31:33 step 13 EXIT 0 jobcommit TLDR-1527 queued (exit above); TLDR critique x2 bound lines once, commit shape valid
