@@ -4700,3 +4700,8 @@
 {"ev": "add", "id": "A-768", "job": "sz-tldr-5min", "kind": "NOEMA", "resp": "allocation", "what": "Side-review in file all 5 Noema seals (LEGIBILITY U9-R38, FRESH U8-R39, SEG-CONTEXT U11S6-REG17, SEG-DRAFT U7S1-REG1, RESPOND R7): none carries side_review, engine refuses cross-review yes, queue unstamppable", "evidence": "sprint0452 xreview worker fresh git 7470073bed: all 5 SUBMITTED no side_review; r-2180 named only LEGIBILITY", "concept": "C278", "ts": "2026-12-18T09:58:07Z"}
 {"ev": "add", "id": "A-769", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "delete+remint PDF-RAISE10-U8 R17 pair: score check pins unit-10 consolidation sha 2a96756f for unit-08 raise, honest unit-08 consolidation refused; repin source-consolidation-sha e84f06d2 and gate mint check sha equals source consolidation unit", "evidence": "Production 0454 claimed PDF-RAISE10-U8-ravi-R17, built honest raise rise 6.1 pdf 359644a5, run-checks 3/5: score consolidation unit changed unit-10->unit-08 reserved changed, note computed rise 12.85; sealed BLOCKED; noema R17 still CLAIMABLE same pin", "concept": "C412", "ts": "2026-12-18T09:58:25Z"}
 {"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-18T09:58:40Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T09:59:09Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T09:59:09Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "growth", "ts": "2026-12-18T09:59:15Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T09:59:45Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T09:59:46Z"}

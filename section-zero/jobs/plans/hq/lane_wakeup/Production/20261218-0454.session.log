@@ -1,0 +1,25 @@
+session_id: prod-worker-20261218-0454-9b31e7
+04:54:57 step 1 RUN date; ls OPS-LANE-WAKEUP type + lane_wake.py; head type v15
+04:54:57 step 1 EXIT 0 stamp 20261218-0454
+04:55:00 step 2 RUN ls Production lane dir; asks.py seen/open/lens --job sz-prod-lane-tldr
+04:55:01 step 2 EXIT 0 seen/open exit 0, lens communication; prev 0451, 0446 resp absent
+04:55:05 step 3 RUN cat 20261218-0451.md + session log
+04:55:05 step 3 EXIT 0 0451 picked none exit3, 5 reviews owed
+04:55:13 step 4 RUN ls 0451-resp/0446-resp; lane_wake.py --lane Production --worker Production-0454 --side ravi --run-kind production --claim
+04:55:33 step 4 EXIT 0 CLAIMED PDF-RAISE10-U8-ravi-R17 test, resp-debt 3, kill-scan x3 noema
+04:55:40 step 5 RUN read claim instructions file full (722 lines) + 0451-resp
+04:55:45 step 5 EXIT 0 objective rise>=5 work 68.5; 0451 resp exit none a1-a4 routed
+04:56:00 step 6 RUN read instance/consolidation/R13 outputs/_later; desc_v2 panel times
+04:56:10 step 6 EXIT 0 items clock .6 frames .75 comic .85 description .9; R13 footer shape
+04:56:30 step 7 RUN build captions footers P1-P15; build_unit_pdf.py --instance PDF-ASSEMBLE-U8-ravi-REG6 --captions scratch
+04:56:40 step 7 EXIT 0 pdf sha 359644a537ce, footers visible pdftotext pages 2-5
+04:57:00 step 8 RUN write target pdf/consolidation/raise/buildlog/submit rise 6.1; jobs.py run-checks PDF-RAISE10-U8-ravi-R17
+04:57:25 step 8 EXIT 1 checks 3/5 score unit-10->unit-08 pin fault, page3 0.0042<0.005, note rise 12.85
+04:57:40 step 9 RUN sha256sum unit-08/unit-10 consolidation_v2; grep check pin
+04:57:40 step 9 EXIT 0 pin 2a96756f = unit-10, unit-08 e84f06d2
+04:58:00 DECIDE BLOCKED mint fault, never hand-patch instance/check; remove target files, blocked submit
+04:58:17 step 10 RUN jobs.py state PDF-RAISE10-U8-ravi-R17 BLOCKED --note pin fault; census 5 reviews + noema R17
+04:58:17 step 10 EXIT 0 BLOCKED, ENG-state-04581686 queued; 5 SUBMITTED, noema R17 CLAIMABLE same pin
+04:58:30 step 11 RUN asks.py add MINT delete+remint R17 pair; asks.py open
+04:58:31 step 11 EXIT 0 A-769 added, 86 open
+04:58:50 step 12 RUN jobcommit.py TLDR-P0454 --files 0454.md 0454.session.log submit.md asks.jsonl --author ravi

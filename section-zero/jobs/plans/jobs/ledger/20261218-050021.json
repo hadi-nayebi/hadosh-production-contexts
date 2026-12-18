@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-0456b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0456-resp.md",
+   "hq/lane_wakeup/Context/20261218-0456-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0456 resp",
+  "enqueued_at": 1797587951.5834508
+ },
+ {
+  "job_id": "TLDR-P0454",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0454.md",
+   "hq/lane_wakeup/Production/20261218-0454.session.log",
+   "job_instances/PDF-RAISE10-U8-ravi-R17.files/submit.md"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0454 wakeup PDF-RAISE10-U8-ravi-R17 BLOCKED mint pin fault",
+  "enqueued_at": 1797587953.5267122
+ },
+ {
+  "job_id": "SWEEP-0500",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-0457__testb__0457.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
