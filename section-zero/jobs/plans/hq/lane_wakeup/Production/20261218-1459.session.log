@@ -1,0 +1,16 @@
+session_id: prod-worker-20261218-1459-1797624077
+14:59:19 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+14:59:20 step 1 EXIT 0 seen; 183 open asks A-123..A-981 REPEATED
+14:59:30 step 2 RUN head -n 200 plans/job_types/ops/OPS-LANE-WAKEUP.md; git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+14:59:35 step 2 EXIT 0 OPS-LANE-WAKEUP v15 read; fresh head 11a5604e26d0
+14:59:40 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next; ls -t plans/hq/lane_wakeup/Production
+14:59:40 step 3 EXIT 0 lens communication; previous wake 1456
+14:59:42 step 4 RUN cat plans/hq/lane_wakeup/Production/20261218-1456.md and 20261218-1456-resp.md
+14:59:42 step 4 EXIT 0 picked none exit4; resp exit:none a1-a5 routed
+14:59:46 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1459 --side ravi --run-kind production --claim
+14:59:56 step 5 EXIT 4 NONE claimable; 4 noema-side candidates skipped; resp-debt 3 oldest 20261218-0110
+15:00:10 step 6 RUN python3 census of plans/job_instances front matter (production lifecycles, R16/R28/R29/REG11-R states)
+15:00:14 step 6 EXIT 0 production DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted0; ravi-R28 IN_REVIEW ravi-R29 SUBMITTED ravi-R16 SUBMITTED noema copies CLAIMABLE
+15:00:40 step 7 RUN git fetch -q --depth 1500 origin muse/sz-jobs; git ls-tree -r --name-only FETCH_HEAD | grep lane_wakeup/Production/20261218-14
+15:00:45 step 7 EXIT 0 fresh head 3d2cb483057f; 1456 TLDR+log landed, 1456 resp absent
+15:01:17 DECIDE production caught up, no MINT ask, capacity to graduation; findings F1-F3, actions 1-5 for agent
