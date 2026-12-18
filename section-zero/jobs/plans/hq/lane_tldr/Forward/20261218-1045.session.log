@@ -1,0 +1,8 @@
+session_id: fwd1045-20261218-critique-stamp80r10
+RUN sync.py targeted diff exit 0 head 01f146c4efe3694571c2b0dfcba711e22b24adc2 quota 4891/5000 fetched 9
+RUN lane_wake.py --lane Forward --worker Forward-1045 --side noema --claim exit 5 critique fallback PDF-STAMP80-U6-noema-R10 pass5, resp-debt debt=7 escalation-only
+DECIDE no claimable builder instance; critique fallback, no claim, no mint
+RUN mint_critique.py audit --ids PDF-STAMP80-U6-noema-R10 exit 0 HELD p4 C4/C51
+DECIDE flagged: held_on unmet, ASSEMBLE-U6-noema-REG6 REJECTED, FRESH-CHECK R49-R PENDING, pdf_score/STAMPS missing, C13 stands, passes 1-4 flagged same
+RUN jobs.py critique PDF-STAMP80-U6-noema-R10 --pass 5 --by Forward --side noema --verdict flagged exit 0 ENG-critique-15570860 queued
+SKIP claim/seal of instance (critique only); TLDR pair via direct gh_batch seal/review route
