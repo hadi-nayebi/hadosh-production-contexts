@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U10-noema-R24
 type_version: 10
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R24 PDF-RAISE10 v10 (accept_output false): second raise on unit-10 raised PDF plans/context/units/unit-10/unit-10-raise10-ravi-r13.pdf (sha256 bdb6d031426be730a79ca287dc8adc6f6e6e139f12d149b69de19f2ffa8952a3,
   PatrickHand-only, produced by DONE PDF-RAISE10-U10-ravi-R13) honestly by >= min(pdf_raise_min 5, 79 - work) = 5 using consolidation plans/context/units/unit-10/consolidation-raise10-ravi-r13.json (gate
@@ -196,8 +196,15 @@ critique:
   verdict: clean
   note: 'pass1 mint1016, 2 critique iterations: iteration1 dry-fill pair identical objective/source/scope/deps, source pins 8/8 blob exact, targets side-disjoint absent pri8, legibility gate deliverable exit0 on PDF-LEGIBILITY-U10-ravi-R49 DONE pass fail_count0 checklist22/22 pdf_sha bdb6d031, work67.05 headroom11.95 clock/comic/frames/description partials, deps RAISE10-U10-ravi-R13 DONE + LEGIBILITY R49 DONE; iteration2 minted audit p0 clean both copies, maker chain flaw Production-1643 caught, pair deleted and reminted chain_makers Context-0310 only, re-audit p0 clean, identical input_sha, skill_sha a3dd52ee, no stale R13/R23 refs in targets; pass2 owed noema (non-minting side)'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next0750
+  at: '2026-12-18T15:43:20+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted CLEAN: PDF-RAISE10-U10-noema-R24 pri8 v10 ravi-minted second raise unit-10; identical input_sha 98ef2a60ccec both copies same objective/source/scope/deps (diff side-targets only), source pins 8/8 oid exact fresh (STANDARDS.draft 0223e06e current), deps RAISE10-U10-ravi-R13 DONE + LEGIBILITY-U10-ravi-R49 DONE, legibility gate bound checklist pdf_sha bdb6d031 22/22 pass fail_count 0 note bound, source consolidation sha256 11c4f327 recomputed exact vs deliverable check pin, chain_makers Context-0310 filled, target_files incl instance + submit.md + neighbours.txt + every output deliverable, output targets side-disjoint absent fresh (neighbours.txt mint-written identical both copies), held_on empty, pass1 clean, no MISSING, skill_sha a3dd52eed574 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  side: noema
 history:
 - 2026-12-18T15:26:26+00:00 PLANNED->PENDING minted
+- 2026-12-18T15:43:20+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0750
 held_since: ''
 ---
 
