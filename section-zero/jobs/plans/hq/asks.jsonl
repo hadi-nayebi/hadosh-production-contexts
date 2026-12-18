@@ -5032,3 +5032,6 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T12:11:38Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T12:12:36Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T12:12:36Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T12:14:26Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-18T12:14:27Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-18T12:14:43Z"}
