@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-B0313r",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/TestB/20261218-0313-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0313-resp.session.log",
+   "hq/team_ravi/testb-20261218-0319__testb__0319.md",
+   "jobs/ctx/TLDR-B0313r.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0313 resp accept picked none",
+  "enqueued_at": 1797582093.1648903
+ },
+ {
+  "job_id": "MINT-PDF-LEGIBILITY-U14-ravi-R35",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R35.md"
+  ],
+  "deletes": [],
+  "lines_added": 246,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-LEGIBILITY-U14-ravi-R35",
+  "enqueued_at": 1797582100.682159
+ }
+]
