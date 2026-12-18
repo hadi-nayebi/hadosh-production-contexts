@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U6-noema-R46
 type_version: 17
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY test round 46 unit-06 at v17: judge RAISE10-raised PDF plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf sha256 10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb,
   produced by DONE PDF-RAISE10-U6-ravi-R21; per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 10 lettered panels, 0 silent, 4 pages, PatrickHand-Regular only. Aspect: post-raise smallest
@@ -157,10 +157,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: noema-pipeline-next0695
+claimed_at: '2026-12-18T14:34:00+00:00'
+done_at: '2026-12-18T14:34:00+00:00'
+own_minutes: 8
 attempts: 1
 writer: Noema
 reviewer_writer: Ravi
@@ -251,11 +251,15 @@ history:
 - 2026-12-18T14:02:03+00:00 CLAIMABLE->CLAIMED by Learning-0847
 - 2026-12-18T14:23:37+00:00 CLAIMED->KILLED passed kill_at 2026-12-18T14:22:03+00:00 (20 min)
 - 2026-12-18T14:32:13+00:00 KILLED->CLAIMABLE inputs ready reactivate noema-pipeline-next0690 attempts 0->1 claim fields cleared cause claim-expiry kill Learning-0847 claimed 2026-12-18T14:02:03+00:00 no seal by kill_at 14:22:03Z checklist target absent fresh, change main-pipeline execution renders cold next push within kill window never merge partial, pair ravi-R46 DONE identical input_sha, skill injected-body verified, sources 7/7 oid exact fresh, fresh head b3e7b749 scan 350 recent-round (1104 instances) movable Ravi seal 0 PENDING FRESH-CHECK U6 R48 pair + orphan R47 pass2-flagged CLAIMABLE 0 CLAIMED 0
+- 2026-12-18T14:34:00+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0695
+- 2026-12-18T14:34:00+00:00 CLAIMED->RUNNING renders 4 pages width400 read cold cover score withheld captions legible phone size
+- 2026-12-18T14:34:00+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U6-noema-R46/checklist.json 10/10 pass fail_count 0 verdict pass caption_px 8.06 normalised 21.77 vs V43 min 9 sole PatrickHand-Regular embedded subset pdf_sha 10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb
 held_since: ''
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: ''
 kill_at: ''
 killed_count: 1
+seal_output: plans/job_instances/PDF-LEGIBILITY-U6-noema-R46/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
