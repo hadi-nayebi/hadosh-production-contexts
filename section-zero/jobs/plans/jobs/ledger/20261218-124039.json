@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "TLDR-1231r",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R50.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 371,
+  "lines_removed": 327,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "side-review LEGIBILITY U7-ravi-R50 yes IN_REVIEW checks 6/6; star ledger rerun stars52 grad9/101; A-920 diagnosed noema pipeline-next not lane-pair",
+  "enqueued_at": 1797615526.0889406
+ },
+ {
+  "job_id": "TLDR-1231m",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-10/unit-10-raise10-ravi-r24-record.txt",
+   "job_instances/PDF-LEGIBILITY-U10-ravi-R51.md",
+   "job_types/_claims/locks/PDF-LEGIBILITY.review.v17.lock",
+   "jobs/ctx/TLDR-1231m.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "mint LEGIBILITY U10 R51 pair gating RAISE10 R27, pass1 clean, pass2 owed noema",
+  "enqueued_at": 1797615528.786006
+ },
+ {
+  "job_id": "CLAIM-Context-1238",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-ravi-R13.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim OPS-LANE-WAKEUP-ravi-R13 by Context-1238 before work",
+  "enqueued_at": 1797615552.5984893
+ },
+ {
+  "job_id": "ENG-critique-12394903",
+  "author": "noema",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R15.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: OPS-LANE-RESPOND-noema-R15",
+  "enqueued_at": 1797615590.7049394
+ },
+ {
+  "job_id": "SWEEP-1240",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1235-resp.md",
+   "hq/team_ravi/production-20261218-1238__production__1238.md",
+   "hq/team_ravi/testb-20261218-1237__testb__1237.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

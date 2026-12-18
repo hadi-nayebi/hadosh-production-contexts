@@ -106,7 +106,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U7-ravi-R50
 type_version: 17
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'LEGIBILITY test round 50 unit-07 at v17: judge RAISE10-raised PDF plans/context/units/unit-07/unit-07-raise10-ravi-r25.pdf sha256 c542947240b1f6817bd51463b98ea78034cceb7d2d5320d0b9e343ffd858c0ad,
   produced by DONE PDF-RAISE10-U7-ravi-R25 (work 76.1, headroom 2.9 to cap 79); per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 12 lettered panels, 0 silent, 4 pages, PatrickHand-Regular
@@ -256,10 +256,21 @@ history:
 - 2026-12-18T17:30:15+00:00 CLAIMABLE->CLAIMED by Context-1229
 - 2026-12-18T17:31:42+00:00 CLAIMED->RUNNING
 - 2026-12-18T17:31:42+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U7-ravi-R50/checklist.json
+- 2026-12-18T17:35:50+00:00 SUBMITTED->IN_REVIEW side-review yes by ravi-TLDR-1231r
 held_since: ''
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T17:50:15+00:00'
 seal_output: plans/job_instances/PDF-LEGIBILITY-U7-ravi-R50/checklist.json
+side_review:
+  by: ravi-TLDR-1231r
+  verdict: 'yes'
+  evidence: reran deliverable checks 6/6 exit0 CHECKS GREEN; checklist 12/12 pass pdf_sha c5429472 render_width 400 text-operators matches partner noema R50 same sha 12/12; render-2 viewed captions legible
+    dark-on-white below panels, sole PatrickHand claim consistent submit fail_count 0 verdict pass
+  at: '2026-12-18T17:35:50+00:00'
+side_reviews:
+- by: ravi-TLDR-1231r
+  verdict: 'yes'
+  at: '2026-12-18T17:35:50+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
