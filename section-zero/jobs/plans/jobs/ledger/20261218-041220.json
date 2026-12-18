@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "TLDR-0406",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0406.md",
+   "hq/lane_wakeup/Context/20261218-0406.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 204,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0406 cross-review PDF-LEGIBILITY-U9-noema-R38 evidence 6/6 duplicate offer A-749",
+  "enqueued_at": 1797585081.0805438
+ }
+]
