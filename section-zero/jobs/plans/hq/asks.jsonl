@@ -5111,3 +5111,4 @@
 {"ev": "add", "id": "A-836", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "communication", "what": "Review why TestB 0737 claim instructions file failed the worker safety check and reactivate PDF-RAISE10-U7-ravi-R23 only after that review", "evidence": "TestB 0737 claimed PDF-RAISE10-U7-ravi-R23, instructions read failed safety check, instance sealed BLOCKED unrun", "concept": "C191", "ts": "2026-12-18T12:40:29Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T12:41:23Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T12:41:23Z"}
+{"ev": "add", "id": "A-837", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side SEALED/LANDED/CONDENSED write; retire states vs build evidence-stamping terminal engine", "evidence": "LIFECYCLE_GAPS row 42; census 1085, 0 terminal ever; GAPS-0736 write gate selftest 685/685", "concept": "C110", "ts": "2026-12-18T12:42:05Z"}

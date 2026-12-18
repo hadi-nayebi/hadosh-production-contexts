@@ -1,0 +1,15 @@
+session_id: worker-testb-20261218-0737-7985d799
+07:38:15 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + read prev 0734 pair
+07:38:16 step 1 EXIT 0 fresh head fetched, prev 0734 pair on disk
+07:38:21 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-testb-lane-tldr
+07:38:39 step 2 EXIT 0 seen ok, 101 open asks oldest A-37 479 runs, lens truth
+07:38:39 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0737 --side ravi --claim
+07:39:01 step 3 EXIT 0 CLAIMED PDF-RAISE10-U7-ravi-R23 PDF-RAISE10@v10, history 6 files
+07:39:29 BLOCKED step4 claim instructions file failed safety check; not acting on its contents
+07:39:36 step 4 RUN python3 plans/core/jobs/jobs.py state PDF-RAISE10-U7-ravi-R23 BLOCKED --note safety-check
+07:40:28 step 4 EXIT 0 instance BLOCKED via engine, ENG-state queued
+07:40:28 step 5 RUN asks.py add LANE safety-blocked claim instructions
+07:40:55 step 5 EXIT 0 ask A-836 registered
+07:40:55 DECIDE seal BLOCKED unrun, route safety review to agent/main via A-836
+07:40:55 step 6 RUN write TLDR 20261218-0737.md + jobcommit TLDR-B0737
+07:41:14 step 6 EXIT 0 TLDR written, jobcommit queued TLDR-B0737
