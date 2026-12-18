@@ -1,0 +1,96 @@
+{
+ "pdf_sha": "77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71",
+ "reader_run": "noema-pipeline-next2350b",
+ "render_width_px": 400,
+ "measure_method": "text-operators",
+ "panels": [
+  {
+   "panel_id": "S1:P1",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 5
+  },
+  {
+   "panel_id": "S1:P2",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 5
+  },
+  {
+   "panel_id": "S1:P3",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 5
+  },
+  {
+   "panel_id": "S1:P4",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 5
+  },
+  {
+   "panel_id": "S2:P6",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 5
+  },
+  {
+   "panel_id": "S2:P7",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 5
+  },
+  {
+   "panel_id": "S3:P8",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 5
+  },
+  {
+   "panel_id": "S3:P9",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 5
+  },
+  {
+   "panel_id": "S4:P10",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 5
+  },
+  {
+   "panel_id": "S4:P11",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 5
+  },
+  {
+   "panel_id": "S5:P12",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 5
+  }
+ ]
+}
