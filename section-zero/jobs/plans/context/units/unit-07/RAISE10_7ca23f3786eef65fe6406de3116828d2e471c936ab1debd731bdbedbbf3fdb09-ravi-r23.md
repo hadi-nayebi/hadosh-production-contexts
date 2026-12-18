@@ -1,0 +1,4 @@
+source_sha: 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09
+- item:description page:2 group:transcript panel captions P1-P4 now carry each beat window and what moves inside it, camera reaching the house-arrow tip, cabin and cottage landing close, material stepping out, same-material homes pointing together [STD:T2]
+- item:clock page:3 group:structure panel captions P5-P8 print the one candidate clock as contiguous beat windows anchored to the narration, pull-back into the shared house direction through boats and houses tracing to one origin [STD:S2]
+- item:collage page:4 group:visual final page captions P9-P12 complete the comic collage reading order in hand lettering under each panel, size age speed joining, nature against people-made regrouping, concept space settling with room for more [STD:V5]

@@ -1,0 +1,62 @@
+[
+ {
+  "job_id": "TLDR-0754b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0754-resp.md",
+   "hq/lane_wakeup/Context/20261218-0754-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0754 resp",
+  "enqueued_at": 1797598718.8809278
+ },
+ {
+  "job_id": "ENG-seal-07584095",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U7-ravi-R23.files/neighbours.txt",
+   "job_instances/PDF-RAISE10-U7-ravi-R23.files/submit.md",
+   "job_instances/PDF-RAISE10-U7-ravi-R23.md",
+   "context/units/unit-07/unit-07-raise10-ravi-r23.pdf",
+   "context/units/unit-07/RAISE10_7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09-ravi-r23.build.log"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-RAISE10-U7-ravi-R23, submit, neighbours.",
+  "enqueued_at": 1797598722.046442
+ },
+ {
+  "job_id": "SWEEP-0800",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/RAISE10_7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09-ravi-r23.md",
+   "context/units/unit-07/consolidation-raise10-ravi-r23.json",
+   "hq/team_ravi/testb-20261218-0757__testb__0757.md"
+  ],
+  "deletes": [],
+  "lines_added": 109,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "RAISE10_7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09-ravi-r23.md": [
+    0,
+    826
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
