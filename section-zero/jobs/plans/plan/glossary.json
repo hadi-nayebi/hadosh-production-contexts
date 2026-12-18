@@ -2634,8 +2634,8 @@
    "definition": "The only thing that claims jobs and decides what each worker is given.",
    "source": "Hadi 2026-12-15 23:50",
    "where": "core/jobs/lane_wake.py",
-   "status": "IMPLEMENTED",
-   "evidence": "ree (git fetch skipped: repo execution-risk notice; rechecked 2026-12-18 07:36 local fresh git 02c4cae002, PIPELINE still 11:01Z stale claimable0 stars50/505, n-2865 RAISE10 U7 R23 CLAIMABLE + LEGIBILITY U7 DONE, glossary_link old kill C317/C143 already PARTIAL, multitask 11/38 cron bodies, no new Hadi msg HADI_SHARED since 23:54, status holds; rechecked 2026-12-18 08:36 fresh git 1dde116829, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-18 09:36 fresh git 13b7058320, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-18 10:36 fresh git 6c16883801, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-18 13:36 fresh git bbe289ab4a, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-18 14:36 fresh git 5f8e89e0fe, glossary_link no failures since 18:36Z, no landed gate closing it sampled, stays IMPLEMENTED",
+   "status": "PARTIAL",
+   "evidence": "GAPS-1436b 2026-12-18: picker sorts raw deadline (jobs.py next_for, lane_wake pick); planted garbage deadline write() landed pre-fix, write() gate added, selftest pending",
    "aliases": "lane_wake",
    "id": "C188",
    "spec_rules": [
@@ -2644,7 +2644,7 @@
    "spec_prove": {
     "R-09": "W-LAYER claim warnings"
    },
-   "last_checked": "2026-12-18T14:39"
+   "last_checked": "2026-12-18T14:43"
   },
   {
    "term": "Injectors",

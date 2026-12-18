@@ -1,0 +1,123 @@
+[
+ {
+  "job_id": "SPEC-1436a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 221,
+  "lines_removed": 214,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 294",
+  "enqueued_at": 1797622885.1963012
+ },
+ {
+  "job_id": "TLDR-B1440",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1440.md",
+   "hq/lane_wakeup/TestB/20261218-1440.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1440 wakeup picked none exit4",
+  "enqueued_at": 1797622962.0963783
+ },
+ {
+  "job_id": "TLDR-1441",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1440-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1440-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1440 accept",
+  "enqueued_at": 1797622991.5023954
+ },
+ {
+  "job_id": "TLDR-P1441",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1441.md",
+   "hq/lane_wakeup/Production/20261218-1441.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1441 wakeup picked none caught up",
+  "enqueued_at": 1797622993.6661496
+ },
+ {
+  "job_id": "A974MINT-GATES-1443",
+  "author": "ravi",
+  "files": [
+   "plan/A974_MINT_GATES_20261218.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-974 stream3 mint record: WAKEUP R14 + RESPOND R16 minted pass1, STAMP80/FINAL100 gate-blocked exact gates",
+  "enqueued_at": 1797622993.7685418
+ },
+ {
+  "job_id": "TLDR-1439",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1439-resp.md",
+   "hq/lane_wakeup/Context/20261218-1439-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1439",
+  "enqueued_at": 1797622997.4092865
+ },
+ {
+  "job_id": "SWEEP-1444",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1436-resp.md",
+   "hq/team_ravi/production-20261218-1440__production__1440.md"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

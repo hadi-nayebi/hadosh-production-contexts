@@ -1,0 +1,16 @@
+session_id: prod-worker-95bfd7458427
+14:41:23 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs
+14:41:25 step 1 EXIT 0 
+14:41:46 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+14:41:46 step 2 EXIT 0 seen 
+14:41:46 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+14:41:47 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+14:41:47 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+14:41:47 step 4 EXIT 0 production 
+14:41:52 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1441 --side ravi --run-kind production --claim
+14:42:05 step 5 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked 
+14:42:14 step 6 RUN python3 -
+14:42:15 step 6 EXIT 0 production census {'DONE': 266, 'REJECTED': 5, 'INVALIDATED': 10, 'HELD': 37, 'CANCELLED': 5} production SUBMITTED [] IN_REVIEW [('plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11.md', 'ravi', 'T
+14:42:43 step 7 RUN python3 -
+14:42:43 step 7 EXIT 0 18 ('PDF-PANEL-IMAGE', "'C173 production hold on PDF-PANEL-IMAGE (calibration vs app") 7 ('PDF-ASSEMBLE', "'C173 production hold on PDF-ASSEMBLE (calibration vs approv") 5 ('PDF-SEG-IMAGE', '"C173 pro
+14:42:50 DECIDE picked none: lane_wake exit 4, only candidate noema-REG11-R side noema; production census claimable0 submitted0, HELD37 all C173 calibration; caught up, no MINT ask; pass2 R28+R29+R16 owed Noema non-minting, cross-review ravi-REG11 waits Noema
