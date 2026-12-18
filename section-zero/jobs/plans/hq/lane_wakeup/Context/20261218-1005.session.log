@@ -1,0 +1,28 @@
+session_id: ctx-worker-20261218-1005-100607
+10:06:07 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+10:06:11 step 1 EXIT 0 fdd67418a7
+10:06:11 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+10:06:12 step 2 EXIT 0 seen
+10:06:12 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+10:06:12 step 3 EXIT 0 🔴 REPEATED A-871 NOEMA · Kill-scan undecided PDF-PANEL-IMAGE-U7S2P3-noema-REG1 past kill_at 2026-12-18T14:32:48+00:00: noema side kills its own (r-1294), still 
+10:06:12 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+10:06:13 step 4 EXIT 0 communication
+10:06:13 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1005 --side ravi --claim
+10:06:43 step 5 EXIT 5   report: picked: CRITIQUE-FALLBACK PDF-FRESH-CHECK-U6-ravi-R48 pass 4 — <verdict>
+10:06:43 step 6 RUN python3 - << 'PY2'
+import glob,re,collections
+c=collections.Counter(); pend=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read()
+ m=re.search(r'^lifecycle: (\S+)',t,re.M)
+ if m:
+  c[m.group(1)]+=1
+  if m.group(1) in ('PENDING','CLAIMABLE','SUBMITTED','IN_REVIEW','CLAIMED'): pend.append((m.group(1),f))
+print(dict(c)); print(pend[:30])
+PY2
+10:06:44 step 6 EXIT 0 [('SUBMITTED', 'plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49.md'), ('PENDING', 'plans/job_instances/PDF-FRESH-CHECK-U6-noema-R48.md'), ('PENDING', 'plans/jo
+10:07:00 step 7 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-FRESH-CHECK-U6-ravi-R48
+10:07:05 step 7 EXIT 0 p3 C63 assemble-record pdf_sha a7974b9a252e != judged 10ad5e30f6e6
+10:07:10 step 8 RUN python3 plans/core/jobs/mint_critique.py record PDF-FRESH-CHECK-U6-ravi-R48 --pass 4 --by Context --side ravi --fallback --verdict flagged
+10:07:16 step 8 EXIT 0 pass4 flagged recorded 2026-12-18T15:07:16Z
+10:08:00 step 9 DECIDE verdict flagged, repeat of A-869, no new ask; write TLDR and jobcommit TLDR-1005

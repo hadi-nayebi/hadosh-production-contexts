@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "ENG-invalidate-15083114",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U12-noema-R101.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-FRESH-CHECK-U12-noema-R101",
+  "enqueued_at": 1797606513.824394
+ },
+ {
+  "job_id": "TLDR-1005",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1005.md",
+   "hq/lane_wakeup/Context/20261218-1005.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wakeup 1005 critique-fallback R48 pass4 flagged",
+  "enqueued_at": 1797606565.3385282
+ }
+]

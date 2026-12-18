@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U12-noema-R101
 type_version: 12
-lifecycle: BLOCKED
+lifecycle: INVALIDATED
 held_on: 'standards pin drift: minted video_json_sha cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d != head plans/context/STANDARDS.draft.json sha256 183d4a336ca8c6d6fd3123d103bc56937c4d072971ea3ab834b20a0e359d5171;
   blind check exit 1 hash mismatch; pdf/transcript/segments/panel_map/record pins all match; reactivate-with-change must refresh standards pin (both R101 copies) before rerun'
 objective: 'PDF-FRESH-CHECK star-farm round R101 v12, noema side, real owed work: independently score the current V44 unit-12 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf (sha256
@@ -173,11 +173,15 @@ history:
 - '2026-12-18T14:59:22+00:00 CLAIMED->BLOCKED standards pin drift: minted video_json_sha cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d != head plans/context/STANDARDS.draft.json sha256
   183d4a336ca8c6d6fd3123d103bc56937c4d072971ea3ab834b20a0e359d5171; blind check exit 1 hash mismatch; pdf/transcript/segments/panel_map/record pins all match; reactivate-with-change must refresh standards
   pin (both R101 copies) before rerun'
+- '2026-12-18T15:08:29+00:00 BLOCKED->INVALIDATED held-clear TLDR-1000: BLOCKED standards pin drift (minted cd3798bd != head 183d4a33) and pair already dead: ravi R101 REJECTED 23:30Z chain_makers omits
+  registry maker Production-1650, same chain_makers/input_sha on this copy so same flaw; flawed batch deleted never repaired (Hadi 14:52); clean U12 FRESH-CHECK remint on a3ccfc77 owed by mint stream with
+  current standards pin + full chain_makers'
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: fc6e0d7a07a9a95af9c99975f7528617ee07d8ef
-kill_at: '2026-12-18T15:11:34+00:00'
+kill_at: '2026-12-18T15:20:41+00:00'
+paused_minutes: 9.1
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
