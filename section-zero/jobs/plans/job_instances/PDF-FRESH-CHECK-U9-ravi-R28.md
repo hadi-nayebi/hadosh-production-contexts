@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U9-ravi-R28
 type_version: 13
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R28 v13, ravi side, unit-09: independently score the v15 blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf (sha256 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71)
   produced by DONE PDF-ASSEMBLE-U9-ravi-REG6 (cover score/changes/gaps withheld, pdf_checks assembled --refuse-maker-score PASS, fonts PatrickHand-Regular only) against transcript and standards; first blind-eligible
@@ -179,6 +179,7 @@ history:
 - 2026-12-18T03:28:07+00:00 CLAIMED->RUNNING
 - 2026-12-18T03:28:07+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R28/fresh_status_77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71.json
 - 2026-12-18T03:31:54+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-18T03:41:59+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next2250 sample5 0 wrong
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T03:44:36+00:00'
 step_stamps_missing: true
@@ -192,6 +193,12 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-18T03:31:54+00:00'
+review:
+  by: noema-pipeline-next2250
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: check/status/submit bound to pdf sha 77d63727 done 0.643 exact shape; verdicts recomputed standards 9 pass 7 fail panels 9 pass 3 fail (P3 P7 P10) 18/28=0.643 off list equals FAIL ids std T2 V1 V2 V5 V25 V26 V27 panel P3 P7 P10, panels without visual none; source pins sha256 recomputed transcript 42e208e4 standards cd3798bd segments 8882965d panel_map a1e5d967 exact, dep ASSEMBLE-U9-ravi-REG6 DONE record pdf_sha 77d63727; blind maker Context-2223 absent chain_makers, side-review yes Context-agent, cover score withheld V44 PatrickHand only; skill_sha f8e7dc10 injected-body form; verdict yes'
+  at: '2026-12-18T03:41:59+00:00'
+reviewed_at: '2026-12-18T03:41:59+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
