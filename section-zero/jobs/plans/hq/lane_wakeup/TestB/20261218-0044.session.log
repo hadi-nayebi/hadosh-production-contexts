@@ -1,0 +1,14 @@
+session_id: testb-20261218-0044-ac4f57c7
+00:44:04 step 1 RUN ls TestB lane + read OPS-LANE-WAKEUP v15 + prev 0037 TLDR/log
+00:44:20 step 1 EXIT 0 prev 0037 STANDARD submitted, no 0037-resp yet (resp-debt), type v15 read
+00:44:18 step 2 RUN git fetch muse/sz-jobs (repo) + python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0044 --side ravi --claim
+00:44:44 step 2 EXIT 5 critique-fallback pass3 PDF-APPLY-U11-ravi-R21, resp-debt 2 oldest 20261216-1552, kill-scan undecided 5 noema
+00:44:45 step 3 RUN mint_critique audit PDF-APPLY-U11-ravi-R21 + ls 0037 resp + grep SUBMITTED/IN_REVIEW owed
+00:45:17 step 3 EXIT 0 audit HELD p2 clean(prior flagged), before sha256 matches 8a423921, scene-lines PASS, feedback file absent, STAMP80 HELD not DONE, panel_map absent target_paths []
+00:45:17 DECIDE critique verdict flagged: cannot run, genuine Hadi gate + panel_map mint-shape flaw (type step1), same as pass2/A-612; never hand-repair
+00:45:17 step 4 RUN mint_critique record PDF-APPLY-U11-ravi-R21 --pass 3 --by TestB --side ravi --fallback --verdict flagged
+00:45:25 step 4 EXIT 0 pass3 flagged recorded 05:45:18Z
+00:45:25 step 5 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+00:46:03 step 5 EXIT 0 asks 75 open, lens allocation, A-612/A-614/A-644 repeats cover findings, no new ask
+00:46:03 step 6 RUN write TLDR 20261218-0044.md + jobcommit TLDR-B0044
+00:46:10 step 6 EXIT 0 TLDR written, jobcommit TLDR-B0044 queued (see output above)

@@ -1,0 +1,28 @@
+session_id: prod-worker-20261218-0044-m7q4
+00:44:33 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%H %ci %s" FETCH_HEAD
+00:44:38 step 1 EXIT 0 45feceea9340d4f4681e5236d884122189e3e758 2026-12-18 00:44:12 -0500 Reviews-0028 kill-scan seal KILLED x5 past kill_at (OPS-LANE-WAKEUP-noema-R7/R8 PDF-FRESH-CHECK-U12-noema-R15/R22 PDF-FRESH-CHECK-U6-
+00:44:38 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+00:44:39 step 2 EXIT 0 seen 
+00:44:39 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+00:44:40 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+00:44:40 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+00:44:41 step 4 EXIT 0 allocation 
+00:44:46 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0044 --side ravi --run-kind production --claim
+00:45:03 step 5 EXIT 5 WARN unknown lifecycle 'PUSH80-BUILT' instance plans/job_instances/PDF-ASSEMBLE-U11-ravi-PUSH80.md: no OK_NEXT exit, invisible to picker/review/deps — repair to a real state kill-scan undecided OPS-LANE-WAKEUP-noema-R7: side=noema scanner side=ravi past kill_at 2026-12-18T02:30:15+00:00 — owner 
+00:45:07 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-FINAL100-U10-ravi-R20
+00:45:09 step 6 EXIT 0 PDF-FINAL100-U10-ravi-R20                     HELD       p2 C51:no skill pin; type PDF-FINAL100 has convention skill plans/job_types/_skills/PDF-FINAL100.skill.md injected-body sha256 369e4d1d5657 
+00:45:09 step 7 RUN bash -c sed -n "1,120p" plans/job_instances/PDF-FINAL100-U10-ravi-R20.md
+00:45:09 step 7 EXIT 0 --- type_id: PDF-FINAL100 title: Take a Hadi-stamped unit PDF to a real 99 and record his final 100 group: pdf subgroup: hadi-gate version: 11 status: draft-for-review kind: atomic children: [] owner: lane default_lane: lead side_chats: - lead filter
+00:45:15 step 8 RUN bash -c grep -E "^(lifecycle|held_on|depends_on|claimed_by|minted_by|run_kind|accept_output|skill)" -A3 plans/job_instances/PDF-FINAL100-U10-ravi-R20.md | head -60; for f in plans/job_instances/PDF-STAMP80-U10-ravi-R20.md plans/job_instances/PDF-APPLY-U10-ravi-R20.md; do echo ==$f; grep -E "^(lifecycle|held_on):" "$f"; done; ls plans/context/units/unit-10/STAMPS.md plans/context/units/unit-10/segments.json plans/context/units/unit-10/pdf_score_67757ff522cf1b73e08d77ac50a28105bb3bb89647e8917dd7fd6507442524c5.md 2>&1; sha256sum plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG6/unit-10.pdf
+00:45:15 step 8 EXIT 0 skills_to_load: [] standards_groups: - transcript - audio -- lifecycle: HELD held_on: HELD until PDF-STAMP80-U10-ravi-R20 DONE with a Hadi STAMP row >=80 on sha256 67757ff522cf1b73e08d77ac50a28105bb3bb89647e8917dd7fd6507442524c5 and every PDF-APPLY c
+00:45:15 step 9 RUN python3 plans/core/jobs/pdf_checks.py scene-lines plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG6/unit-10.pdf --expect-ids-from plans/context/units/unit-10/segments.json
+00:45:15 step 9 EXIT 1 expect-ids-from unreadable: plans/context/units/unit-10/segments.json: [Errno 2] No such file or directory: 'plans/context/units/unit-10/segments.json' 
+00:45:15 step 10 RUN bash -c grep -l "^lifecycle: CLAIMABLE" plans/job_instances/*.md | wc -l; grep -l "^lifecycle: CLAIMABLE" plans/job_instances/*.md; echo SUBMITTED; grep -l "^lifecycle: SUBMITTED" plans/job_instances/*.md
+00:45:15 step 10 EXIT 1 3 plans/job_instances/OPS-LANE-RESPOND-noema-R12.md plans/job_instances/OPS-LANE-RESPOND-noema-R13.md plans/job_instances/UNIT-PDF-U6-ravi-R2.md SUBMITTED 
+00:45:20 step 11 RUN python3 plans/core/jobs/mint_critique.py record PDF-FINAL100-U10-ravi-R20 --pass 3 --by Production --side ravi --fallback --verdict flagged --note <note>
+00:45:20 step 11 EXIT 0 {"pass": 3, "by": "Production", "at": "2026-12-18T05:45:20+00:00", "verdict": "flagged", "note": "audit HELD p2 C51 no skill pin; dep PDF-STAMP80-U10-ravi-R20 HELD and APPLY-U10-ravi-R20 HELD; unit-10 STAMPS.md/segments.json/pdf_score_67757ff5 absent, scene-lines exit1; ASSEMBLE-U10-ravi-REG6 pdf sha256 67757ff5 matches objective; cannot run as minted, remint/repin pair when STAMP80+APPLY live on raised sha>=99 (A-653 noema copy, same pair)", "side": "ravi", "pass2_by_fallback": true} 
+00:45:26 step 12 RUN grep claimable/production PIPELINE + git status short
+00:45:26 step 12 EXIT 0 plans/plan/PIPELINE.md PICKUP FUNNEL: queued 10 (test 10 + production 0) -> pending 32 -> claimable 15 -> picked 3 -> awaiting-review 6 -> done 553 | held 90 | blocked 41 | stars 38/505 CLAIMABLE-AHEAD PER LANE: ravi-builder 3, ravi-reviewer 6, noema
+00:45:32 DECIDE critique flagged, no new ask (A-653 covers pair), production caught up
+00:45:46 step 13 RUN python3 plans/context/jobcommit.py TLDR-P0044 Production-0044 critique FINAL100-U10-ravi-R20 flagged --files plans/hq/lane_wakeup/Production/20261218-0044.md plans/hq/lane_wakeup/Production/20261218-0044.session.log plans/job_instances/PDF-FINAL100-U10-ravi-R20.md --author ravi
+00:45:47 step 13 EXIT 0 2026-12-18 00:45:47 QUEUED TLDR-P0044 catalog/done (rowless): Production-0044 critique FINAL100-U10-ravi-R20 flagged (3 files, depth 1) 

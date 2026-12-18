@@ -1,0 +1,109 @@
+[
+ {
+  "job_id": "TLDR-0038",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0037-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0037-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TestB response 0037 accept",
+  "enqueued_at": 1797572696.2373328
+ },
+ {
+  "job_id": "TLDR-P0044",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0044.md",
+   "hq/lane_wakeup/Production/20261218-0044.session.log",
+   "job_instances/PDF-FINAL100-U10-ravi-R20.md"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Production-0044 critique FINAL100-U10-ravi-R20 flagged"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production-0044 critique FINAL100-U10-ravi-R20 flagged",
+  "enqueued_at": 1797572747.8557203
+ },
+ {
+  "job_id": "TLDR-B0044",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0044.md",
+   "hq/lane_wakeup/TestB/20261218-0044.session.log",
+   "job_instances/PDF-APPLY-U11-ravi-R21.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: TestB 0044 critique-fallback pass3 flagged PDF-APPLY-U11-ravi-R21"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0044 critique-fallback pass3 flagged PDF-APPLY-U11-ravi-R21",
+  "enqueued_at": 1797572770.1416934
+ },
+ {
+  "job_id": "LIAISON-0043",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261218-0046-2__liaison__0046.md",
+   "hq/team_ravi/liaison-20261218-0046__liaison__0046.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 00:43 audit n-2779",
+  "enqueued_at": 1797572774.6554604
+ },
+ {
+  "job_id": "TLDR-0044",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0044.md",
+   "hq/lane_wakeup/Context/20261218-0044.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 143,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context picked-none critique collision",
+  "enqueued_at": 1797572785.5959182
+ },
+ {
+  "job_id": "SWEEP-0046",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0044__context__0044.md",
+   "hq/team_ravi/testb-20261218-0044__testb__0044.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
