@@ -1,0 +1,23 @@
+session_id: prod-worker-20261218-1453-1797623632
+14:53:52 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+14:53:55 step 1 EXIT 0 9056349ea8be
+14:53:55 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+14:53:55 step 2 EXIT 0 seen
+14:53:55 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr | tail -n 30
+14:53:56 step 3 EXIT 0 🔴 REPEATED A-981 NOEMA · record critique pass2 (non-minting side) on OPS-LANE-RESPOND R16 pair so pair can go CLAIMABLE · evidence: Production 1436 lane_wake exit5 critique pass1 noema-R16, audit p0 c
+14:53:56 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+14:53:56 step 4 EXIT 0 production
+14:53:56 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1453 --side ravi --run-kind production --claim
+14:54:05 step 5 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED).
+14:54:22 step 6 RUN census production/test frontmatter + HELD reasons + R28/R29/R16 states
+14:54:22 step 6 EXIT 0 prod {'DONE': 266, 'REJECTED': 5, 'INVALIDATED': 10, 'HELD': 37, 'CANCELLED': 5}
+14:54:22 step 7 RUN grep -l 'PDF-RAISE10-U7.*R29\|PDF-RAISE10-U6.*R28\|OPS-LANE-RESPOND.*R16' plans/job_instances/*.md | head -20; for f in plans/job_instances/*R29*.md plans/job_instances/*R28*.md plans/job_instances/*RESPOND*R16*.md; do echo "-- $f"; grep -E '^(instance_id|lifecycle|side|minted_by|claimed_by|critique|run_kind):' "$f" 2>/dev/null; grep -i 'critique:' "$f" | head -2; done
+14:54:22 step 7 EXIT 0 critique:
+14:54:22 step 8 RUN cd ~/workspace/section-zero/repo && git ls-tree -r --name-only FETCH_HEAD | grep 'lane_wakeup/Production/20261218-145[0-3]' ; echo ---; git log -1 --format='%h %ci %s' FETCH_HEAD
+14:54:22 step 8 EXIT 128 'git <command> [<revision>...] -- [<file>...]'
+14:54:22 step 9 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr | wc -l; python3 plans/hq/asks.py open --job sz-prod-lane-tldr | grep -E 'A-(949|976|979|981) ' | cut -c1-220
+14:54:23 step 9 EXIT 0 🔴 REPEATED A-981 NOEMA · record critique pass2 (non-minting side) on OPS-LANE-RESPOND R16 pair so pair can go CLAIMABLE · evidence: Production 1436 lane_wake exit5 critique pass1 noema-R16, audit p0 c
+14:54:58 step 10 RUN git fetch muse/sz-jobs in repo; ls-tree 1450-1453; git status asks
+14:54:58 step 10 EXIT 0 fresh 62ae12f377d8, 1450 TLDR+log landed resp not landed, asks unchanged
+14:54:58 DECIDE picked none exit4 is caught-up (HELD37 all C173 calibration), no production MINT ask; pass2 R28+R29 landed, only R16 owed Noema
+14:55:06 step 11 RUN python3 plans/context/jobcommit.py TLDR-P1453 wakeup --files TLDR+session.log --author ravi
