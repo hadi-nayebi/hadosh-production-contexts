@@ -1,0 +1,18 @@
+session_id: prod-worker-20261218-0922-1797603747
+09:22:27 step 1 RUN git fetch repo muse/sz-jobs
+09:22:28 step 1 EXIT 0 fetch
+09:22:28 step 2 RUN asks seen/open/lens
+09:22:29 step 2 EXIT 0 asks captured
+09:22:34 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0922 --side ravi --run-kind production --claim
+09:22:40 step 3 EXIT 4 claim
+09:22:51 step 4 RUN census production/test/pass2 and previous wakes
+09:22:51 step 4 EXIT 0 census
+09:23:21 step 5 RUN grep census + fresh git head
+09:23:21 step 5 EXIT 0 census2
+09:23:59 step 6 RUN asks.py add resp exit-none 0917
+09:23:59 step 6 EXIT 0 asks add
+09:24:45 DECIDE picked none caught up, no MINT ask, graduation bottleneck
+09:24:45 step 7 RUN write TLDR 20261218-0922.md
+09:24:45 step 7 EXIT 0 TLDR written
+09:24:45 step 8 RUN jobcommit TLDR-P0922
+09:24:45 step 8 EXIT 0 jobcommit
