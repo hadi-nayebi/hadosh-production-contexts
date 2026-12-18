@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "TLDR-2212e",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2099.lock",
+   "hq/inbox_ravi/r-2099.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Noema note r-2099 blocker-clearer + approval deadline",
+  "enqueued_at": 1797563664.792187
+ },
+ {
+  "job_id": "ENG-seal-22144314",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-CAL3.files/submit.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-CAL3.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-CAL3/P2-mask.png",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-CAL3/P2-plate.png",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-CAL3/P2.png",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-CAL3/P2.provenance.txt"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-PANEL-IMAGE-u4p2-P2-ravi-CAL3, P2-plate., P2., P2.provenance., submit, P2-mask.",
+  "enqueued_at": 1797563685.948142
+ },
+ {
+  "job_id": "SWEEP-2215",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2098.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

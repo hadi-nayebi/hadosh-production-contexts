@@ -1,0 +1,16 @@
+prompt: image-to-image from composition_ref (1920x1080): Use the first image as the exact layout guide and redraw it freshly as ONE single painted graphic-novel illustration, as if the whole scene were drawn and lit at once by one artist. Keep the exact same camera, framing and composition: a warm workshop interior with softly blurred tall windows and shelves in the background, a wooden table across the lower half, and on the table a large shallow cream tray with a teal-green rim lying flat in perspective, filling the lower centre. On the tray at left a small wooden rowboat model with a tiny blue sail; on the tray at right a small houseboat model with a teal roof and four round portholes. A translucent blue wireframe grid plane floats horizontally above the tray, extending to the right and back. One thin dark vertical rod with a small arrowhead stands at the centre of the tray pointing straight up to the grid. A closed brown book lies on the table behind the tray at left, and a small paper card rests at the far left edge of the table. Keep the approved comic look: ink outlines, two to three cel tones, warm palette, blurred background without outlines. One shared warm window light from the upper right, real soft contact shadows under the tray, boats and book, rim highlights on the tray edge, nothing pasted on. IMPORTANT: remove the speech balloon at the top and remove the small readout card at lower left, and remove every word, letter, number and label anywhere in the image; fill those zones with the calm blurred workshop background and plain tray surface so they stay quiet and empty. No text of any kind. No people, no animals. Nothing added, removed or moved besides the balloon, the card and the lettering. One continuous scene only: no split panels, no inset boxes, no borders, no seams.
+model: Muse media.image_gen (image model, no model name exposed to worker)
+seed_or_id: ffc0ed42-6939-4583-8b24-8fa158906991
+plan_row: PDF-PANEL-IMAGE-u4p2-P2-ravi-CAL3 P2 unit-04 page 2
+cite: plans/context/units/unit-04-APPROVED-v7.pdf page 2 panel P2 via composition_ref crop
+ref_kind: approved_panel
+composition_ref: plans/context/units/panel-refs/u4p2-P2-ref.png
+composition_ref_sha: a4b9c6957d4d7ad55798d81c4ac18a12f05d2fe8d8c91d6430c5f3b0f9f3758f
+plate_sha: 49f25603eb957c49af1ae5914774b640962240efc679535e773ef944089a3995
+image_sha: 9080ddad54d207f9c3781cdd3fe98de119aa420fe615ae3eaeac83e807c1fb0f
+counted_overlays: []
+count_key: rig_arrow_count
+prompt_strike: []
+standards_file: plans/context/STANDARDS.draft.json
+standards_sha: cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d
+overlay: balloon + [6, 2, 0] card composited from approved pixels (pilot overlay.py P2 window/box scaled to 1920x1080, hole-filled dilated feathered), union mask P2-mask.png
