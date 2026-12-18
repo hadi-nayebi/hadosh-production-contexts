@@ -6313,3 +6313,10 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T21:06:50Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T21:07:24Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T21:07:24Z"}
+{"ev": "add", "id": "A-1004", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "allocation", "what": "cross-review PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R (side-yes, done 15:05 EST, past 30-min deadline) and clear its seal-atomic hold: target P1-mask.png missing locally so instance state cannot land", "evidence": "manifesto16: IN_REVIEW side_review yes TestB-agent, done_at 20:05Z; gitq LOG 15:56-15:58 seal-atomic hold target missing locally job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11/P1-mask.png; queue 21-26", "concept": "C424", "ts": "2026-12-18T21:09:38Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T21:09:45Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T21:09:45Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T21:09:57Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T21:09:57Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T21:10:14Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T21:10:15Z"}

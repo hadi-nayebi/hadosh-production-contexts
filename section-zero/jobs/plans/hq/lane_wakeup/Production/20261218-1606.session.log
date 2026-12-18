@@ -1,0 +1,38 @@
+session_id: prod-20261218-1606-fcae145d
+16:07:20 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+16:07:24 step 1 EXIT 0 8acf4aa43d
+16:07:24 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+16:07:24 step 2 EXIT 0 seen
+16:07:24 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+16:07:24 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show
+16:07:24 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+16:07:24 step 4 EXIT 0 allocation
+16:07:36 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1606 --side ravi --run-kind production --claim
+16:07:49 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+16:08:05 step 6 RUN bash -c python3 - <<PY
+import glob,re,collections
+c=collections.Counter()
+for f in glob.glob("plans/job_instances/*.md"):
+ t=open(f,errors="ignore").read()
+ fm=t.split("---")[1] if t.startswith("---") and t.count("---")>=2 else ""
+ if re.search(r"^run_kind: production",fm,re.M):
+  m=re.search(r"^lifecycle: (\S+)",fm,re.M); c[m.group(1) if m else "?"]+=1
+print(dict(c))
+for i in ["PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R","PDF-RAISE10-U6-ravi-R28-R","OPS-LANE-RESPOND-noema-R16","OPS-LANE-RESPOND-ravi-R16"]:
+ try:
+  t=open(f"plans/job_instances/{i}.md").read(); fm=t.split("---")[1]
+  print(i, re.search(r"^lifecycle: (\S+)",fm,re.M).group(1), re.search(r"^claimed_by: (.*)",fm,re.M).group(1))
+ except Exception as e: print(i,e)
+PY
+16:08:05 step 6 EXIT 0 {'DONE': 266, 'REJECTED': 5, 'INVALIDATED': 10, 'HELD': 37, 'CANCELLED': 5}
+16:08:05 step 7 RUN bash -c cd ~/workspace/section-zero/repo && for p in section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-1602.md section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-1602-resp.md section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R.md section-zero/jobs/plans/job_instances/PDF-RAISE10-U6-ravi-R28-R.md; do echo "== $p"; git show FETCH_HEAD:$p 2>/dev/null | grep -E "^(lifecycle|claimed_by):" | head -2 || echo MISSING; done; git ls-tree FETCH_HEAD section-zero/jobs/plans/hq/lane_wakeup/Production/ | tail -5
+16:08:06 step 7 EXIT 0 == section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-1602.md
+16:08:19 step 8 RUN bash -c cd ~/workspace/section-zero/repo && for s in 1558 1602; do for suf in .md -resp.md; do p=section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-$s$suf; if git cat-file -e FETCH_HEAD:$p 2>/dev/null; then echo "$p PRESENT"; else echo "$p MISSING"; fi; done; done; ls ~/workspace/section-zero/polish/plans/hq/lane_wakeup/Production/20261218-1602* ~/workspace/section-zero/polish/plans/hq/lane_wakeup/Production/20261218-1558*
+16:08:19 step 8 EXIT 0 section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-1558.md PRESENT
+16:08:46 step 9 RUN head resp 1558 1602
+16:08:46 step 9 EXIT 0 resp files present locally, missing fresh
+16:08:46 DECIDE picked none caught up, no MINT ask, reviews owed listed for agent, REG11-R not stampable while fresh KILLED vs local IN_REVIEW
+16:09:14 step 10 RUN write TLDR 20261218-1606.md
+16:09:14 step 10 EXIT 0 TLDR written, bound lines once, picked-none shape
+16:09:14 step 11 RUN python3 plans/context/jobcommit.py TLDR-P1606 Production wakeup 1606 picked none caught up --files plans/hq/lane_wakeup/Production/20261218-1606.md plans/hq/lane_wakeup/Production/20261218-1606.session.log --author ravi
+16:09:15 step 11 EXIT 0 queued TLDR-P1606

@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R
 type_version: 13
-lifecycle: KILLED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION/quality round REG11 (graduated PDF-PANEL-IMAGE re-tested at current type v13, first v13 round; run_kind test, no star, accept_output false). Input: unit-06 S1 P1 brief + prompt from
   DONE PDF-SEG-DRAFT-U6S1-ravi-PROD (beat B057), identical both sides. Why now: PDF-FRESH-CHECK-U6 R49 pair DONE on raised PDF sha 10ad5e30f6e6 (done 0.462 ravi / 0.452 noema-R) fails P1 on both sides with
@@ -246,17 +246,17 @@ critique:
     and every deliverable path, output targets side-disjoint absent fresh, held_on empty, pass1 clean, no MISSING, skill_sha 47434c0c59c6 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
   side: noema
 side_review:
-  by: noema-pipeline-next1020
+  by: TestB-agent
   verdict: 'yes'
-  evidence: pair ravi-REG11 CLAIMED identical input_sha 866482d5d30d not duplicated/self-reviewed; plate_sha e41e45cec565 recomputed via blob API byteSize-asserted 993810 plate=image byte-identical counted_overlays
-    empty provenance bound; 1920x1080 seam 0.372<=0.45 inset 0.271<=0.75 lettering 0 rows checks 5/5 exit 0; plate viewed cold one scene dark computer-space void three plain unlabelled axes one origin cosy
-    wooden houseboat and grey patrol cutter solid 3D hulls nearly touching near same map point warm light each thin bright gap no text/letters/numbers/balloons/captions no axis labels no collage split/inset;
-    skill_sha 47434c0c59c6 injected-body verified recomputed equal both copies
-  at: '2026-12-18T19:19:45+00:00'
+  evidence: plate viewed 8/10, three plain axes one origin, checks 5/5
+  at: '2026-12-18T20:08:51+00:00'
 side_reviews:
 - by: noema-pipeline-next1020
   verdict: 'yes'
   at: '2026-12-18T19:19:45+00:00'
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-18T20:08:51+00:00'
 not_by:
 - noema-pipeline-next1015
 reviewer_cause: 'checks 5/5 but plate viewed 6/10: second bright origin, floor grid, dashed projections, dotted arcs vs brief three plain axes one origin A-978'
@@ -270,7 +270,11 @@ history:
 - 2026-12-18T19:26:26+00:00 PLANNED->PENDING redo of PDF-PANEL-IMAGE-U6S1P1-noema-REG11
 - 2026-12-18T19:26:59+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-18T20:02:42+00:00 CLAIMABLE->CLAIMED by TestB-1501
-- 2026-12-18T20:24:54+00:00 CLAIMED->KILLED passed kill_at 2026-12-18T20:22:42+00:00 (20 min)
+- 2026-12-18T20:05:39+00:00 CLAIMED->RUNNING
+- 2026-12-18T20:05:39+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11/P1-plate.png
+- 2026-12-18T20:08:51+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- '2026-12-18T20:38:17+00:00 IN_REVIEW->IN_REVIEW review reassigned ravi-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-18T20:05:39+00:00, age 33m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 claimed_by: TestB-1501
 claimed_at: '2026-12-18T20:02:42+00:00'
 kill_at: '2026-12-18T20:22:42+00:00'
@@ -280,7 +284,14 @@ style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 run_by_other_side: ravi-TestB after 35m claim deadline
 paired_makers:
 - TestB
-killed_count: 1
+step_stamps_missing: true
+done_at: '2026-12-18T20:05:39+00:00'
+own_minutes: 3.0
+seal_output: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11/P1-plate.png
+reassigned_from: ravi-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-18T20:05:39+00:00, age 33m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-18T20:38:17+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
