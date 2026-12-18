@@ -124,7 +124,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-u4p2-P4-noema-CAL2
 type_version: 11
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PANEL-IMAGE v11 CAL2 approved_panel panel P4 unit-04 page 2 (noema side, same input both sides): remake approved panel, composition from composition_ref plans/context/units/panel-refs/u4p2-P4-ref.png,
   balloons/cards/labels overlaid from approved pixels, no look score (D41). CALIBRATION C173 (Hadi 2026-12-16 12:53+13:54; no star, no production): current-version calibration round scored by cal_verdict
@@ -171,8 +171,8 @@ claimed_at: '2026-12-17T23:57:57+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T00:04:15+00:00'
+own_minutes: 6.3
 attempts: 0
 side: noema
 priority: 30
@@ -244,6 +244,8 @@ history:
 - 2026-12-17T21:39:33+00:00 PLANNED->PENDING minted
 - 2026-12-17T22:44:11+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T23:57:57+00:00 CLAIMABLE->CLAIMED by Context-1854
+- 2026-12-18T00:04:15+00:00 CLAIMED->RUNNING
+- 2026-12-18T00:04:15+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-u4p2-P4-noema-CAL2/P4.png
 kill_at: '2026-12-18T00:17:57+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
@@ -251,6 +253,8 @@ style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 run_by_other_side: ravi-Context after 73m claim deadline
 paired_makers:
 - Context
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-PANEL-IMAGE-u4p2-P4-noema-CAL2/P4.png
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

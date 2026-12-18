@@ -1,0 +1,14 @@
+prompt: image-to-image from composition_ref, exact composition/camera/objects restated (wooden table, pale tray green rim, brown book left, red-brown speedboat top-left on line to vertical mast, teal arrow grid plane upper middle, cream houseboat teal roof four portholes centre-right below grid, vertical teal and dashed orange lines to orange origin ring on tray, warm blurred workshop), all lettering removed (balloon top-right and SPEED label), calm background through text zones, one shared warm light, contact shadows, no text/letters/numbers, single scene no split/inset
+model: Muse media.image_gen (image model, no model name exposed to worker)
+seed_or_id: 760990a2-b348-4c2b-ae1a-3c4d298209db
+plan_row: PDF-PANEL-IMAGE-u4p2-P4-noema-CAL2 P4
+cite: plans/context/units/panel-refs/u4p2-P4-ref.png (approved U4 p2 P4 crop, D40/D42 pilot page)
+ref_kind: approved_panel
+composition_ref: plans/context/units/panel-refs/u4p2-P4-ref.png
+composition_ref_sha: 6399ac5dcb85a5304c194fb9fcaaa5ff06942f2769251aa16b7829e640ac11e8
+plate_sha: 509d1f647b9106dafa2e2e72862d5ddea5ab74ec6d2e565992f2c6e959aed65d
+image_sha: cf23b6454c5385118099605b4223340e0913dfabc1a022f811edaa7324521c6f
+counted_overlays: []
+count_key: rig_arrow_count
+prompt_strike: []
+standards_sha: cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d

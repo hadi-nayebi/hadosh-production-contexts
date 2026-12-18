@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "ENG-seal-19041511",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P4-noema-CAL2.files/submit.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P4-noema-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P4-noema-CAL2/P4-mask.png",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P4-noema-CAL2/P4-plate.png",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P4-noema-CAL2/P4.png",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P4-noema-CAL2/P4.provenance.txt"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-PANEL-IMAGE-u4p2-P4-noema-CAL2, P4-plate., P4., P4.provenance., submit, P4-mask.",
+  "enqueued_at": 1797552255.939422
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1813-N2648-N2652",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73136.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-17 19:34 EST",
+  "enqueued_at": 1797552263.4224231
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1713-N2633",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73089.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-17 19:34 EST (62028)",
+  "enqueued_at": 1797552264.7021878
+ },
+ {
+  "job_id": "TLDR-B1902",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1902.md",
+   "hq/lane_wakeup/TestB/20261217-1902.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1902 cross-review PDF-ASSEMBLE-U14-noema-REG6 evidence yes 8/8",
+  "enqueued_at": 1797552281.9229424
+ }
+]

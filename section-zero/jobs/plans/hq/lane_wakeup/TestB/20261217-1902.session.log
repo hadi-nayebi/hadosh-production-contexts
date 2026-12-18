@@ -1,0 +1,16 @@
+session_id: sz-testb-20261217-1902-worker
+19:02:17 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+19:02:19 step 1 EXIT 0 fresh git fetched
+19:02:25 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1902 --side ravi --claim
+19:02:34 step 2 EXIT 0 claim output saved scratch/testb-1902-claim.txt
+19:02:53 step 3 RUN sed instance+partner, ls deliverables, cat submit/record
+19:02:53 step 3 EXIT 0 instance read
+19:03:02 step 4 RUN grep lifecycle/claimed partner+instance; jobs.py --help; sha256 pdfs; pdftotext page1
+19:03:02 step 4 EXIT 0 partner/sha/page1 read
+19:03:22 step 5 RUN python3 plans/core/jobs/jobs.py run-checks PDF-ASSEMBLE-U14-noema-REG6
+19:03:23 step 5 EXIT 0 run-checks output saved
+19:03:45 step 6 RUN asks.py seen/open/lens --job sz-testb-lane-tldr; pdfinfo/pdffonts/panel_map sample
+19:03:45 step 6 EXIT 0 asks+sample read
+19:04:41 DECIDE evidence supports cross-review yes (8/8 checks, sample 5/5, partner identical sha DONE); worker does not stamp, agent stamps per lane_wake
+19:04:41 step 7 RUN jobcommit TLDR-B1902 with TLDR+session log+asks.jsonl
+19:04:41 step 7 EXIT 0 jobcommit queued TLDR-B1902

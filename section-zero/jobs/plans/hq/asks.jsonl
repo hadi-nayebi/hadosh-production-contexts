@@ -3493,3 +3493,6 @@
 {"ev": "lens", "job": "sz-dashboard-30min", "resp": "communication", "ts": "2026-12-18T00:03:35Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T00:03:45Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T00:03:45Z"}
+{"ev": "add", "id": "A-523", "job": "sz-ctx-lane-tldr", "kind": "NOEMA", "resp": "allocation", "what": "Kill-scan undecided PDF-PANEL-IMAGE-u4p2-P1-noema-CAL2 past kill_at 2026-12-17T23:55:40Z: noema side kills its own (r-1294), still undecided at Context 1854 pick", "evidence": "Context 1854 lane_wake kill-scan undecided PDF-PANEL-IMAGE-u4p2-P1-noema-CAL2 side=noema scanner side=ravi past kill_at 2026-12-17T23:55:40+00:00", "concept": "C110", "ts": "2026-12-18T00:04:50Z"}
+{"ev": "add", "id": "A-524", "job": "sz-ctx-lane-tldr", "kind": "NOEMA", "resp": "allocation", "what": "Kill-scan undecided PDF-SEGMENT-U10-noema-REG9 past kill_at 2026-12-17T23:57:47Z: noema side kills its own (r-1294), still undecided at Context 1854 pick", "evidence": "Context 1854 lane_wake kill-scan undecided PDF-SEGMENT-U10-noema-REG9 side=noema scanner side=ravi past kill_at 2026-12-17T23:57:47+00:00", "concept": "C110", "ts": "2026-12-18T00:04:50Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T00:05:06Z"}
