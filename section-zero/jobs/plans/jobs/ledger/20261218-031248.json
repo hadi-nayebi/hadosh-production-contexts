@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-0259d",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2155.lock",
+   "hq/inbox_ravi/r-2155.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 18,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0259 noema note r-2155 + asks + hourly",
+  "enqueued_at": 1797581525.5870237
+ },
+ {
+  "job_id": "SWEEP-0312",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0309__context__0309.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
