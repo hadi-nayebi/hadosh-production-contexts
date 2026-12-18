@@ -1,0 +1,83 @@
+sha256: defb3b2bfe5c6a392078f8ec495fcf7cbad6931f3de9aca90b68c5ecd6700d6a
+## Standards
+- T1 PASS p2: captions carry locked beats B057 to B065 verbatim order
+- T2 FAIL p2: footers repeat narration verbatim plus bracketed move notes, repetition
+- T3 N/A: writing years claim is not mentioned in this unit
+- T4 N/A: transformers are not mentioned in this unit
+- V1 FAIL p2: no local space shows thirteen labelled arrows anywhere
+- V2 FAIL p2: flat cinematic infographic plates pretend depth without geometry
+- V3 N/A: static PDF carries no timed pulses
+- V4 N/A: no one dimensional sticker items appear
+- V5 FAIL p2: typed captions below mixed plates, no balloons anywhere
+- V6 FAIL p3: backgrounds switch void daylight harbour watercolor between panels
+- V7 PASS p2: two by two grid four panels maximum
+- V8 FAIL p2: embedded panel images measure 355 by 200 pixels
+- V9 N/A: image provenance records are not carried inside PDF
+- V10 PASS p3: panel plates detailed glowing never blank flat frames
+- V11 N/A: no video frames exist in static PDF
+- V12 N/A: no Blender render appears in this PDF
+- V13 N/A: no edited video clip appears here
+- V14 N/A: no Blender render samples to count
+- V15 N/A: static PDF has no pulse timing
+- V16 N/A: static PDF has no pulse duration
+- V17 N/A: no rendered frame proof accompanies this PDF
+- V18 N/A: static panels carry no animated motion delta
+- V19 N/A: no vector image elements appear in panels
+- V20 N/A: no vector strokes appear in panels
+- V21 N/A: video frame labels do not appear here
+- V22 N/A: video frame label sizing cannot apply
+- V23 PASS p2: black captions on white exceed contrast floor
+- V24 N/A: labels do not animate inside static PDF
+- V25 FAIL p3: local space rigs show no thirteen arrows labelled
+- V26 FAIL p2: first local appearance carries zero direction labels
+- V27 FAIL p4: later local appearances still carry no labels
+- V28 N/A: no effect presets exist in static PDF
+- V29 N/A: no effect feathering exists in static PDF
+- V30 N/A: no found video clip appears here
+- V31 N/A: no found video clip appears here
+- V32 N/A: film frame width is not a PDF property
+- V33 N/A: film frame height is not a PDF property
+- V34 N/A: no planned clip length appears here
+- V35 N/A: no planned clip length appears here
+- V36 N/A: no camera anchor offsets in static PDF
+- V37 N/A: no Blender render colour management applies
+- V38 N/A: approved composition references are not inside PDF
+- V39 PASS p2: captions sit below plates without overlay halo
+- V40 FAIL p3: P8 plate hard seam triptych split visible
+- V41 FAIL p3: daylight harbour watercolor plates leave computer space range
+- V42 FAIL p2: P1 infographic collage inset boxes split plate
+- V43 PASS p2: caption lettering large readable black on white
+- V44 PASS p1: sole embedded subset font PatrickHand-Regular only
+- S1 N/A: compiler JSON decisions are not inside PDF
+- S2 FAIL p2: beat footers carry no anchor plus offset timing
+- S3 N/A: video json structure is not inside PDF
+- S4 N/A: no found media licence is claimed here
+- S5 N/A: no found media provenance appears here
+- S6 N/A: unit PDF is not published pack licence page
+- S7 N/A: no found video clip is kept here
+- S8 N/A: live branch byte budget cannot apply
+- S9 PASS p1: creator metadata names allowlisted build_unit_pdf entry
+- S10 N/A: fresh weight is scoring rule not PDF property
+- S11 N/A: report tier line caps cannot apply
+- S12 N/A: report tier line caps cannot apply
+- S13 N/A: report tier line caps cannot apply
+- S14 N/A: no charts appear in this PDF
+- S15 N/A: no chart images appear in this PDF
+- S16 N/A: raise score delta is not inside PDF
+- S17 N/A: raise change lines are not inside PDF
+- S18 N/A: raise floor does not judge raised PDF
+- S19 N/A: raise page change fraction not inside PDF
+- S20 N/A: no live promotion is claimed by PDF
+## Panels
+- P1 p2 FAIL: slot infographic purpose axis, no houseboat cutter axes
+- P2 p2 FAIL: houseboat yacht searchlights, no three axes fading grid
+- P3 p2 PASS: boats property badges narrow toward three chosen dimensions
+- P4 p2 PASS: slot machine appears choosing different three properties
+- P5 p3 PASS: three arrow streams turn similar boats similar directions
+- P6 p3 PASS: cargo sport cruise houseboat gathered harbour together
+- P7 p3 PASS: houseboat water little glowing step beside it
+- P8 p3 FAIL: copied step bends curved triptych, never straight
+- P9 p4 PASS: glowing stairs climb house above houseboat below
+- P10 p4 PASS: straight house arrow resolves cluster toward house
+## Panels without a visual
+none

@@ -226,7 +226,13 @@ same_input_reason: 'C173 CAL2 delete+remint: pre-TLDR-2016b mint lacked skill pi
 input_sha: 9e801ffb49e2d32da96d9653a2218bb85ee39bd5
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
-critique: []
+critique:
+- pass: 1
+  by: sprint2106
+  at: '2026-12-18T02:24:32+00:00'
+  verdict: clean
+  note: 'pass1 remint: delete+remint of n-2722 pass2-flagged pre-TLDR-2016b copy; skill_path+skill_sha pinned at mint equal to noema pair copy, input_sha identical pair, same fill/objective/priority 30, C173 calibration; pass2 owed noema'
+  side: ravi
 minted_by: ravi
 history:
 - 2026-12-18T02:23:04+00:00 PLANNED->PENDING minted
