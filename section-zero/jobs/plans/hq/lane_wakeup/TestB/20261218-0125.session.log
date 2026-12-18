@@ -1,0 +1,14 @@
+session_id: worker-TestB-0125-20261218-a1
+01:25:50 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+01:25:52 step 1 EXIT 0 fetch done
+01:25:52 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+01:26:00 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0125 --side ravi --claim
+01:26:12 step 3 EXIT 5 critique-fallback pass3 OPS-LANE-WAKEUP-ravi-R10
+01:26:12 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids OPS-LANE-WAKEUP-ravi-R10
+01:26:39 step 4 EXIT 0 audit PENDING p2 clean; DECIDE flagged: lane Teamwork check2 requires Teamwork claimer, noema map has no Teamwork lane
+01:26:39 step 5 RUN python3 plans/core/jobs/mint_critique.py record OPS-LANE-WAKEUP-ravi-R10 --pass 3 --by TestB --side ravi --fallback --verdict flagged --note ...
+01:27:01 step 5 EXIT 1 record refused already recorded Context pass3 clean 06:26:33Z race A-302 family
+01:27:01 step 6 RUN asks.py add MINT A-676 Teamwork lane binding
+01:27:01 step 6 EXIT 0 A-676
+01:27:01 DECIDE TLDR picked CRITIQUE-FALLBACK flagged-unrecorded, no stamp by worker
+01:27:17 step 7 RUN python3 plans/context/jobcommit.py TLDR-B0125 TestB-0125-critique-R10 --files plans/hq/lane_wakeup/TestB/20261218-0125.md plans/hq/lane_wakeup/TestB/20261218-0125.session.log plans/hq/asks.jsonl --author ravi

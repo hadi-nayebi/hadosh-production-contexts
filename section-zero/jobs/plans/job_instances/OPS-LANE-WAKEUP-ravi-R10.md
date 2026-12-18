@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R10
 type_version: 15
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R10 OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of the named lane runs as this test instance; report judged against git. Aspect this round: LIVE_CAP parallel claim
   (A-445/A-458): a lane holding one live job from an earlier session still picks a second claimable job (cap 2), same-worker or cap reached finishes first; the wakeup report names the live job(s), the cap
@@ -140,18 +140,30 @@ critique:
   by: ravi-mint-0021
   at: '2026-12-18T05:23:23+00:00'
   verdict: clean
-  note: 'pass1 ravi (two own audit passes p0 clean after delete+remint under C43 mint-stamp gate): type v15 current, source pins hash-object match, lane Teamwork builder, distinct aspect LIVE_CAP parallel claim, same objective/pins for noema-R10 pair, held_on empty, priority 10'
+  note: 'pass1 ravi (two own audit passes p0 clean after delete+remint under C43 mint-stamp gate): type v15 current, source pins hash-object match, lane Teamwork builder, distinct aspect LIVE_CAP parallel
+    claim, same objective/pins for noema-R10 pair, held_on empty, priority 10'
   side: ravi
 - pass: 2
   by: Production
   at: '2026-12-18T05:55:21+00:00'
   verdict: flagged
-  note: 'pass2 fallback Production 0054: audit PENDING p1 clean, type v15 current, 4/4 source pins hash-object match, LIVE_CAP=2 real in lane_wake.py:82 with selftests, distinct LIVE_CAP aspect, held_on empty, deps none; FLAGGED pair OPS-LANE-WAKEUP-noema-R10 absent locally and in fresh git FETCH_HEAD 2f67143e (objective and pass1 note claim same objective/pins for pair) so round cannot run two-sided/star until noema copy minted same input or objective corrected'
+  note: 'pass2 fallback Production 0054: audit PENDING p1 clean, type v15 current, 4/4 source pins hash-object match, LIVE_CAP=2 real in lane_wake.py:82 with selftests, distinct LIVE_CAP aspect, held_on
+    empty, deps none; FLAGGED pair OPS-LANE-WAKEUP-noema-R10 absent locally and in fresh git FETCH_HEAD 2f67143e (objective and pass1 note claim same objective/pins for pair) so round cannot run two-sided/star
+    until noema copy minted same input or objective corrected'
+  side: ravi
+  pass2_by_fallback: true
+- pass: 3
+  by: Context
+  at: '2026-12-18T06:26:33+00:00'
+  verdict: clean
+  note: 'pass3 fallback Context 0125: audit PENDING, type v15 current, 4/4 source pins hash-object match, held_on empty deps none, lane Teamwork, distinct LIVE_CAP parallel-claim aspect (lane_wake.py LIVE_CAP=2),
+    pair OPS-LANE-WAKEUP-noema-R10 now present PENDING same objective resolving pass2 flag, skills_to_load empty no skill file to pin; can run two-sided and teaches live-cap behaviour'
   side: ravi
   pass2_by_fallback: true
 history:
 - 2026-12-18T05:22:38+00:00 PLANNED->PENDING minted
-held_since: ''
+- 2026-12-18T06:26:41+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions

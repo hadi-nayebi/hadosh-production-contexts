@@ -1,0 +1,24 @@
+session_id: ctx-worker-20261218-0125-411b6dae
+01:25:46 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+01:25:50 step 1 EXIT 0 read OPS-LANE-WAKEUP v15
+01:25:50 step 2 RUN git fetch muse/sz-jobs
+01:25:52 step 2 EXIT 0 fetch done
+01:25:52 step 3 RUN asks seen/open/lens
+01:25:57 step 3 EXIT 0 asks seen/open/lens=communication; fetch lock noted
+01:26:00 step 4 RUN git fetch retry + cat prev 0122 pair
+01:26:04 step 4 EXIT 0 fetch ok prev pair read
+01:26:04 step 5 RUN lane_wake --lane Context --worker Context-0125 --side ravi --claim
+01:26:15 step 5 EXIT 5 critique fallback OPS-LANE-WAKEUP-ravi-R10 pass3
+01:26:15 step 6 RUN mint_critique audit OPS-LANE-WAKEUP-ravi-R10
+01:26:28 step 6 EXIT 0 audit PENDING p2 clean(?) pair now present
+01:26:28 step 7 RUN verify pins pair skill
+01:26:33 step 7 EXIT 0 pins 4/4 pair PENDING LIVE_CAP=2
+01:26:33 DECIDE critique pass3 clean: pair now minted resolving pass2 flag, pins match, distinct LIVE_CAP aspect
+01:26:33 step 8 RUN mint_critique record pass3 clean fallback
+01:26:48 step 8 EXIT 0 pass3 clean recorded; pass2_by_fallback label repeat A-665
+01:26:48 step 9 RUN asks open capture for TLDR
+01:26:48 step 9 EXIT 0 asks captured
+01:26:58 step 10 RUN write TLDR 20261218-0125.md
+01:26:58 step 10 EXIT 0 TLDR written
+01:27:03 step 11 RUN jobcommit TLDR-0125
+01:27:09 step 11 EXIT 0 jobcommit queued TLDR-0125

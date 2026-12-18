@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-0125",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0125.md",
+   "hq/lane_wakeup/Context/20261218-0125.session.log",
+   "job_instances/OPS-LANE-WAKEUP-ravi-R10.md"
+  ],
+  "deletes": [],
+  "lines_added": 165,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Context 0125 picked none critique fallback OPS-LANE-WAKEUP-ravi-R10 pass3 clean",
+  "enqueued_at": 1797575229.4550018
+ },
+ {
+  "job_id": "TLDR-B0125",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0125.md",
+   "hq/lane_wakeup/TestB/20261218-0125.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 111,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0125 critique-fallback OPS-LANE-WAKEUP-ravi-R10 pass3 flagged raced A-676",
+  "enqueued_at": 1797575237.7293813
+ },
+ {
+  "job_id": "SWEEP-0127",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0123-resp.md",
+   "hq/team_ravi/production-20261218-0125__production__0125.md",
+   "hq/team_ravi/testb-20261218-0125__testb__0125.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
