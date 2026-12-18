@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-B0119",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0119.md",
+   "hq/lane_wakeup/TestB/20261218-0119.session.log",
+   "job_instances/PDF-FINAL100-U11-noema-R21.md"
+  ],
+  "deletes": [],
+  "lines_added": 123,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0119 critique-fallback pass4 flagged PDF-FINAL100-U11-noema-R21",
+  "enqueued_at": 1797574924.0259156
+ },
+ {
+  "job_id": "TLDR-0120",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0119-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0119-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0119 blocked",
+  "enqueued_at": 1797574946.5274458
+ },
+ {
+  "job_id": "TLDR-0117b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0117 resp",
+  "enqueued_at": 1797574950.9560385
+ }
+]

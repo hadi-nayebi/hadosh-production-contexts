@@ -211,6 +211,13 @@ critique:
   note: 'pass3 fallback Context 0048: audit HELD p2 C51 no skill pin (convention skill exists); dep PDF-STAMP80-U11-noema-R21 HELD, APPLY-U11-noema-R21 HELD, unit-11 STAMPS.md absent (no Hadi stamp-80), pdf_score_8a423921 absent, unit-11/segments.json absent so scene-lines exit1, applied_notes 0 placeholder; LEGIBILITY R23/FRESH R22/ASSEMBLE REG6 DONE on sha 8a423921 but final100 needs raw>=99+stamp80+apply chain live; cannot run as minted, remint/repin when chain live with skill pin, score file, segments present'
   side: ravi
   pass2_by_fallback: true
+- pass: 4
+  by: TestB
+  at: '2026-12-18T06:21:14+00:00'
+  verdict: flagged
+  note: audit HELD p3 C51 no skill pin; dep PDF-STAMP80-U11-noema-R21 HELD awaiting LEGIBILITY-U11-ravi-R23 pass + FRESH-CHECK-U11-ravi-R22 raw>=80, APPLY-U11-noema-R21 HELD, unit-11 STAMPS.md absent, pdf sha256 8a423921 matches pin, pair ravi-R21 same input HELD; remint/repin when stamp+apply live on raised sha>=99
+  side: ravi
+  pass2_by_fallback: true
 held_count: 1
 history:
 - 2026-12-17T22:18:14+00:00 PLANNED->HELD minted
