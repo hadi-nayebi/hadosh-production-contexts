@@ -1,0 +1,17 @@
+session_id: TestB-worker-20261217-2149-93bc
+21:48:49 step 1 RUN date; ls TestB lane files; read OPS-LANE-WAKEUP v15, prev 2145 TLDR, MULTITASKING.md, 2145 session log
+21:49:34 step 1 EXIT 0 stamp 2149 free, prev 2145 paired (resp exists), type v15 read
+21:49:34 step 2 RUN read plans/AGENTS.md + plans/job_types/AGENTS.md
+21:49:34 step 2 EXIT 0 house rules read
+21:49:43 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo mirror); git rev-parse --short FETCH_HEAD
+21:49:48 step 3 EXIT 0 fresh head e228e2c86
+21:49:55 step 4 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+21:49:55 step 4 EXIT 0 asks captured scratch/testb2149-asks.txt 74 lines
+21:50:01 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2149 --side ravi --claim
+21:50:06 step 5 EXIT 4 lane_wake output captured scratch/testb2149-wake.txt
+21:50:20 step 6 RUN read 2145 resp (communication lens) + count open asks
+21:50:20 step 6 EXIT 0 lens evidence captured scratch/testb2149-lens.txt
+21:51:10 step 7 RUN write TLDR 2149 + asks/lens lines
+21:51:10 step 7 EXIT 0 TLDR written
+21:51:32 step 8 RUN jobcommit TLDR-B2149 TLDR+session log+asks.jsonl
+21:51:34 step 8 EXIT 0 2026-12-17 21:51:34 QUEUED TLDR-B2149 catalog/done (rowless): TestB wakeup 2149 picked none exit4 (3 files, depth 1)

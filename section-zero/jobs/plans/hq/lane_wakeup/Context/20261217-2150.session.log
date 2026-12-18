@@ -1,0 +1,15 @@
+session_id: ctx-worker-20261217-2150-a1
+21:50:30 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+21:50:38 step 1 EXIT 0 fresh git fetch muse/sz-jobs
+21:50:38 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2150 --side ravi --claim
+21:50:45 step 2 EXIT 4 lane_wake claim (see scratch ctx2150-lane.txt)
+21:50:56 DECIDE git fetch exit128 shallow file changed, prior EXIT0 line wrong; retry fetch once
+21:50:56 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+21:51:01 step 3 EXIT 0 retry fetch
+21:51:08 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+21:51:09 step 4 EXIT 0 asks seen/open/lens
+21:51:23 step 5 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C188 --what "Mint Context-claimable PDF-chain work: lane_wake exit4 all candidates SKIPPED, mint-on-empty only lead-lane UNIT-PDF; repeat A-595/A-597" --evidence "Context 2150 lane_wake exit4 NONE claimable, SKIPPED OPS-LANE-WAKEUP-noema-R8, PDF-SEG-DRAFT-U4S1-ravi-CAL2; REVIEW-DEADLINE refused 11 unreadable noema instances; resp-debt 6 oldest 20261216-0944"
+21:51:23 step 5 EXIT 0 asks add MINT
+21:51:45 DECIDE picked none exit4; no review/xrev/pass2 printed owed; own-side CAL2 not stamped here
+21:51:45 step 6 RUN python3 plans/context/jobcommit.py TLDR-2150 "Context wakeup 2150 picked none exit4" --files plans/hq/lane_wakeup/Context/20261217-2150.md plans/hq/lane_wakeup/Context/20261217-2150.session.log plans/hq/asks.jsonl --author ravi
+21:51:54 step 6 EXIT 0 jobcommit TLDR-2150 queued

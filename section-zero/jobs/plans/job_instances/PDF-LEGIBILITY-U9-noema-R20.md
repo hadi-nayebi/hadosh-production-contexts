@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U9-noema-R20
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY star-farm round R20 unit-09 at current type version, noema side: judge the current V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG5/unit-09.pdf (sha256 6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38,
   real owed production input; this round''s unit differs from the previous round''s). Per-panel verdicts at the V43 pin (min_caption_px 9 normalised to 1080) plus banned default-sans set; panel_ids = SEG-IMAGE
@@ -264,17 +264,33 @@ history:
 - 2026-12-17T17:55:25+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:21:50.732921+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T23:56:01+00:00 CLAIMABLE->CLAIMED by Learning-1847
-- 2026-12-18T02:16:58+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next2325 past kill_at 2026-12-18T00:16:01+00:00, no seal; cause: claimer Learning-1847 wake ended without seal inside kill window; change: reactivate next unit attempts+1 claim fields cleared, different worker claims oldest-ready, never merge partial
-- 2026-12-18T02:18:13+00:00 KILLED->CLAIMABLE reactivated noema-pipeline-next2330 kill-scan 095761cc expired claim, attempts 0->1, claim fields cleared, skill_sha db4120f88ba2 verified sha256 of landed skill file, change: different worker claims oldest-ready pri1 fresh claim, never merge partial
-- 2026-12-18T02:26:43+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next2340 pri1 reactivated copy skill_sha db4120f88ba2 verified sha256 landed skill file, reader not in chain_makers, no movable Ravi seal (SEGMENT U8-ravi-REG13 / SEG-CONTEXT U14S4-ravi-REG15 SUBMITTED side_review absent)
+- '2026-12-18T02:16:58+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next2325 past kill_at 2026-12-18T00:16:01+00:00, no seal; cause: claimer Learning-1847 wake ended without seal inside kill window; change:
+  reactivate next unit attempts+1 claim fields cleared, different worker claims oldest-ready, never merge partial'
+- '2026-12-18T02:18:13+00:00 KILLED->CLAIMABLE reactivated noema-pipeline-next2330 kill-scan 095761cc expired claim, attempts 0->1, claim fields cleared, skill_sha db4120f88ba2 verified sha256 of landed
+  skill file, change: different worker claims oldest-ready pri1 fresh claim, never merge partial'
+- 2026-12-18T02:26:43+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next2340 pri1 reactivated copy skill_sha db4120f88ba2 verified sha256 landed skill file, reader not in chain_makers, no movable Ravi seal
+  (SEGMENT U8-ravi-REG13 / SEG-CONTEXT U14S4-ravi-REG15 SUBMITTED side_review absent)
 - 2026-12-18T02:26:43+00:00 CLAIMED->RUNNING
-- 2026-12-18T02:26:43+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U9-noema-R20/checklist.json (11/11 pass V43 caption_px 8.06 render400 PatrickHand-Regular, renders 1-4 landed, submit fail_count 0 verdict pass, aspect glyph coverage no tofu)
+- 2026-12-18T02:26:43+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U9-noema-R20/checklist.json (11/11 pass V43 caption_px 8.06 render400 PatrickHand-Regular, renders 1-4 landed, submit
+  fail_count 0 verdict pass, aspect glyph coverage no tofu)
+- 2026-12-18T02:51:51+00:00 review-claim by ravi-sprint2145 expires 2026-12-18T03:21:51+00:00
+- 2026-12-18T02:52:01+00:00 SUBMITTED->IN_REVIEW by ravi-sprint2145
+- 2026-12-18T02:52:01+00:00 IN_REVIEW->DONE
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T02:46:43+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-LEGIBILITY-U9-noema-R20/checklist.json
+reviewed_at: '2026-12-18T02:52:01+00:00'
+review_wait_minutes: 25.3
+review:
+  by: ravi-sprint2145
+  verdict: 'yes'
+  evidence: 'cross-review axes: glyph-coverage PASS renders1-4 read cold width400 no tofu/fallback apostrophes+foreign words render PatrickHand; caption-size V43 PASS 11/11 caption_px8.06@400 normalised21.76
+    vs floor9; font PASS sole PatrickHand-Regular embedded no banned sans pdffonts; binding PASS pdf sha256 6c5ca92d=ASSEMBLE-U9-ravi-REG5 record pin, panel_ids 11 lettered silent S2:P5 excluded; run-checks
+    pinned 6/6 exit0 CHECKS GREEN after quoting 2 unquoted history lines that made instance YAML-unreadable (engine crash); side_review absent at stamp, submitted 02:26Z age ~25m'
+  at: '2026-12-18T02:52:01+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
