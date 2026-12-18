@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U7-noema-R23
 type_version: 10
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R23 PDF-RAISE10 v10 (accept_output false): raise unit-07 V44 chain-assembled PDF plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf (sha256 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09,
   PatrickHand-only, cover score pending/withheld) honestly by >= min(pdf_raise_min 5, 79 - work) = 5 using consolidation plans/context/units/unit-07/consolidation_v7.json (gate work 66.0 excl reserved fresh_check/approval,
@@ -147,12 +147,12 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: noema-pipeline-next0565
+claimed_at: '2026-12-18T12:44:36+00:00'
+maker_run: noema-pipeline-next0565
 held_since: '2026-12-18T12:07:50+00:00'
 held_minutes: 0
-done_at: ''
+done_at: '2026-12-18T12:44:36+00:00'
 own_minutes: ''
 attempts: 0
 run_kind: test
@@ -204,6 +204,10 @@ history:
 - 2026-12-18T12:07:50+00:00 PLANNED->HELD minted
 - 2026-12-18T12:26:13+00:00 HELD->HELD pass2 clean by noema-pipeline-next0555: identical input pins 6/6 deliverable consolidation sha verified skill injected-body verified, held_on LEGIBILITY-U7-ravi-R40 DONE only missing element
 - 2026-12-18T12:36:18+00:00 HELD->CLAIMABLE inputs ready held_on LEGIBILITY-U7-ravi-R40 DONE pass fail_count 0 cross-reviewed noema-pipeline-next0560 pass2 clean n-2864 no re-critique
+- '2026-12-18T12:44:36+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0565 fresh head 541f483e scan 331 recent-round (1085 instances) movable Ravi seal 0 PENDING 0 CLAIMABLE RAISE10 U7 R23 pair pri8, skill injected-body verified, sources 6/6 oid exact fresh, pair ravi CLAIMABLE identical input_sha not duplicated'
+- '2026-12-18T12:44:36+00:00 CLAIMED->RUNNING raise unit-07 frames page-2 source footers, description page-3 movement footers, comic page-4 style footers, cover withheld p1; rise 5.40'
+- '2026-12-18T12:44:36+00:00 RUNNING->SUBMITTED output plans/context/units/unit-07/unit-07-raise10-noema-r23.pdf pdf_sha 5e1fa487bd6d196f92f31eecade5721c118a815a13161e8939b0b94bc7550c2a score_rise 5.40 checks gate/maker/score/changes/note PASS locally renders read cold sole PatrickHand-Regular'
+seal_output: plans/context/units/unit-07/unit-07-raise10-noema-r23.pdf
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
