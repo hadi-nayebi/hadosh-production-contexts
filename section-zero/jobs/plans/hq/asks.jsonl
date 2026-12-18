@@ -3528,3 +3528,5 @@
 {"ev": "add", "id": "A-532", "job": "sz-ctx-lane-tldr", "kind": "NOEMA", "resp": "allocation", "what": "Kill-scan undecided PDF-LEGIBILITY-U9-noema-R20 past kill_at 2026-12-18T00:16:01Z", "evidence": "Context 1916 lane_wake kill-scan", "concept": "C110", "ts": "2026-12-18T00:19:10Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T00:19:18Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-18T00:19:18Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T00:19:51Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T00:19:51Z"}
