@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "TLDR-B1611",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1611.md",
+   "hq/lane_wakeup/TestB/20261218-1611.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1611 picked none exit4",
+  "enqueued_at": 1797628419.419697
+ },
+ {
+  "job_id": "TLDR-1610",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1609-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1609-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 1609 accept",
+  "enqueued_at": 1797628427.995363
+ }
+]

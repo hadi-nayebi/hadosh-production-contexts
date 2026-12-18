@@ -1,0 +1,17 @@
+session_id: testb-worker-20261218-1611-1797628325
+16:12:16 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+16:12:21 step 1 EXIT 0 fresh git fetched
+16:12:21 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+16:12:21 step 2 EXIT 0 seen 
+16:12:21 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+16:12:21 step 3 EXIT 0 120 lines
+16:12:21 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+16:12:21 step 4 EXIT 0 truth 
+16:12:34 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1611 --side ravi --claim
+16:12:45 step 5 EXIT 4 kill-scan undecided PDF-RAISE10-U6-noema-R28-R: side=noema scanner side=ravi past kill_at 2026-12-18T21:11:57+00:00 — owner side kills its own (r-1294) [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt TestB debt=1 old
+16:13:12 step 6 RUN python3 plans/hq/asks.py add --help
+16:13:13 step 6 EXIT 0 help read
+16:13:38 step 7 RUN write TLDR plans/hq/lane_wakeup/TestB/20261218-1611.md
+16:13:38 step 7 EXIT 0 TLDR written, critique pass1 bound lines/picked-none stamps checked, pass2 findings/actions/asks checked
+16:13:38 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1611 "TestB 1611 picked none exit4" --files plans/hq/lane_wakeup/TestB/20261218-1611.md plans/hq/lane_wakeup/TestB/20261218-1611.session.log --author ravi
+16:13:39 step 8 EXIT 0 queued TLDR-B1611
