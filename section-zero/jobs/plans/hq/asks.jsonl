@@ -4984,3 +4984,9 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T11:53:50Z"}
 {"ev": "add", "id": "A-813", "job": "sz-tldr-5min", "kind": "NOEMA", "resp": "allocation", "what": "Pass2 PDF-LEGIBILITY-U7 R39 pair + PDF-RAISE10-U7 R22 pair: producer ASSEMBLE-U7-ravi-REG7 DONE, pass2 only gate before CLAIMABLE, ready 0/0", "evidence": "sprint0645: ASSEMBLE pair both-DONE pdf sha 7ca23f37, LEGIBILITY R39 HELD pass2 owed noema, RAISE10 R22 minted TLDR-0645m p1 clean", "concept": "C430", "ts": "2026-12-18T11:54:09Z"}
 {"ev": "add", "id": "A-814", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0650 resp (exit: none, a1-a3 routed Ravi-main, no lesson/diagnosis) and close resp-debt 20261218-0110/0223/0446; paired resp exit pass+lesson or fail+diagnosis, gates exit 0", "evidence": "Production 0653 lane_wake exit 3 NONE claimable, resp-debt 3 oldest 20261218-0110; 0650 resp exit none routed; census production DONE266 HELD37 claimable0 submitted0; fresh 371152e16b4f lacks 0650 TLDR+resp (queued); same class A-766..A-812", "concept": "C407", "ts": "2026-12-18T11:54:33Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T11:56:26Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T11:56:27Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T11:56:41Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T11:56:42Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T11:56:47Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T11:56:48Z"}

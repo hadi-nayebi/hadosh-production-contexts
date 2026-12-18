@@ -1,0 +1,13 @@
+session_id: prod-worker-20261218-0653-ea39
+06:53:37 step 1 RUN git fetch fresh muse/sz-jobs + read prev 0650 TLDR/resp + OPS-LANE-WAKEUP v15
+06:53:50 step 1 EXIT 0 fresh FETCH_HEAD 371152e16b4f; 0650 TLDR+resp absent at fresh head (queued)
+06:53:50 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+06:53:55 step 2 EXIT 0 seen ok, open 108 (A-123..A-812), lens truth
+06:53:55 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0653 --side ravi --run-kind production --claim
+06:54:11 step 3 EXIT 3 NONE claimable, resp-debt 3 oldest 20261218-0110, no review offered
+06:54:11 step 4 RUN census production instances + pass2 flagged + pusher queue
+06:54:32 step 4 EXIT 0 census DONE266 HELD37 claimable0 submitted0 in_review0; pass2 flagged REG1 HELD escalated; 0650 resp exit none routed
+06:54:32 step 5 RUN asks.py add WORKER repair 0650 resp
+06:54:48 step 5 EXIT 0 ask A-814 added
+06:54:48 DECIDE picked none caught up, no MINT ask, capacity to graduation per Hadi 19:00
+06:54:48 step 6 RUN write TLDR 20261218-0653.md + jobcommit TLDR-P0653

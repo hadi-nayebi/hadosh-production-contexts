@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "TLDR-0645n",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2201.lock",
+   "hq/inbox_ravi/r-2201.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0645 note r-2201 answering n-2854..2856",
+  "enqueued_at": 1797594855.4493432
+ },
+ {
+  "job_id": "TLDR-P0653",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0653.md",
+   "hq/lane_wakeup/Production/20261218-0653.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0653 picked none caught up resp-debt 3",
+  "enqueued_at": 1797594889.402552
+ },
+ {
+  "job_id": "TLDR-0650",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0650-resp.md",
+   "hq/lane_wakeup/Context/20261218-0650-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0650",
+  "enqueued_at": 1797594914.7135582
+ },
+ {
+  "job_id": "TLDR-0653",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0653-resp.md",
+   "hq/lane_wakeup/Context/20261218-0653-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0653",
+  "enqueued_at": 1797594929.091212
+ }
+]
