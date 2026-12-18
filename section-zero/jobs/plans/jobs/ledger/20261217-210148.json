@@ -1,0 +1,100 @@
+[
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U12S7-noema-REG14",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S7-noema-REG14.md"
+  ],
+  "deletes": [],
+  "lines_added": 157,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U12S7-noema-REG14",
+  "enqueued_at": 1797559219.2456627
+ },
+ {
+  "job_id": "TLDR-2057",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-2057.md",
+   "hq/lane_wakeup/Context/20261217-2057.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 100,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 2057 cross-review OPS-LANE-RESPOND-noema-R8 verdict-no evidence",
+  "enqueued_at": 1797559231.2647288
+ },
+ {
+  "job_id": "TLDR-P2058",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2058.md",
+   "hq/lane_wakeup/Production/20261217-2058.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 2058 picked none exit4 xrev R8 owed",
+  "enqueued_at": 1797559243.0646584
+ },
+ {
+  "job_id": "ENG-cancel-02005800",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S7-noema-REG14.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine cancel: PDF-SEG-CONTEXT-U12S7-noema-REG14",
+  "enqueued_at": 1797559258.9686341
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U12S7-ravi-REG15",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S7-ravi-REG15.md"
+  ],
+  "deletes": [],
+  "lines_added": 163,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U12S7-ravi-REG15",
+  "enqueued_at": 1797559272.3525321
+ },
+ {
+  "job_id": "SWEEP-2101",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/team_ravi/testb-20261217-2059__testb__2059.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

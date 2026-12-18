@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261217-2057-50c9cc2c
+20:57:27 step 1 RUN git fetch + asks seen/open/lens + lane_wake claim Context-2057
+20:57:37 step 1 EXIT 0 fetch ok asks seen/open lens=growth many repeated
+20:57:37 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2057 --side ravi --claim
+20:58:03 step 2 EXIT 0 REVIEW OPS-LANE-RESPOND-noema-R8 cross-review fallback
+20:58:03 step 3 RUN inspect instance + deliverable + partner + input TLDR
+20:58:32 step 3 EXIT 0 deliverable blocked/exit none, partner DONE, sources 5 pins
+20:58:32 step 4 RUN deliverable check verbatim + source pins vs FETCH_HEAD + picked lifecycle + partner resp
+20:59:47 step 4 EXIT 1 deliverable check parts 2/5 pass (shape, side_review); lane-pair/lesson/resp_bind fail; source pins 5/5 remote match; targets landed blob match local
+20:59:47 DECIDE recommend verdict no: resp sealed SUBMITTED despite failing own deliverable check; blocked reasoning matches partner but binding/session/exit lines incomplete
+20:59:47 step 5 RUN asks.py add seal-gate ask
+20:59:55 step 5 EXIT 0 ask A-566 registered
+20:59:55 step 6 RUN write TLDR 2057 + jobcommit queue
+21:00:30 step 6 EXIT 0 TLDR written, queueing jobcommit TLDR-2057

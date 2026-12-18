@@ -1,0 +1,20 @@
+session_id: prod-worker-20261217-2058-7d31a9c2
+20:58:03 step 1 RUN cd polish && date; ls OPS-LANE-WAKEUP.md lane_wakeup/Production; cd repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 FETCH_HEAD
+20:58:06 step 1 EXIT 0 fetch ok, FETCH_HEAD c909ed5cf batch 20:56:48
+20:58:10 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15)
+20:58:10 step 2 EXIT 0 type read
+20:58:15 step 3 RUN read plans/AGENTS.md + plans/job_types/AGENTS.md
+20:58:15 step 3 EXIT 0 house rules read
+20:58:20 step 4 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+20:58:21 step 4 EXIT 0 47 open repeated asks, lens growth
+20:58:25 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2058 --side ravi --run-kind production --claim
+20:58:31 step 5 EXIT 4 NONE claimable, 2 noema WAKEUP skipped side, review instead OPS-LANE-RESPOND-noema-R8, blocked own 2, kill-scan 12 noema undecided
+20:58:40 step 6 RUN ls -t lane_wakeup/Production; sed OPS-LANE-RESPOND-noema-R8; grep PIPELINE; grep lifecycle blocked pair
+20:58:40 step 6 EXIT 0 R8 SUBMITTED claimed noema-pipeline-next2300 test; blocked pair BLOCKED; PIPELINE gen 2026-12-17T20:28:06Z queued production 0 stars 38/505
+20:58:50 step 7 RUN cat 20261217-2054.md
+20:58:50 step 7 EXIT 0 prev pair resp present, no resp-debt
+20:59:10 step 8 RUN python scan SUBMITTED/IN_REVIEW (first 4000 chars) + ls R8 resp
+20:59:10 step 8 EXIT 0 scan flawed (lifecycle past 4000 chars), R8 resp exists
+20:59:20 step 9 RUN python full-front-matter scan SUBMITTED/IN_REVIEW
+20:59:20 step 9 EXIT 0 SUBMITTED 1 OPS-LANE-RESPOND-noema-R8; IN_REVIEW 3 ravi waiting noema
+20:59:25 step 10 DECIDE picked none caught up, xrev owed 1 named for PART B stamp, no new ask (A-135/A-543/A-549 duplicates)

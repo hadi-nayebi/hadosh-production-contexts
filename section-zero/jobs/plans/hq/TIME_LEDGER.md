@@ -2473,3 +2473,43 @@ Wall clock 723.0 min · main active 335.4 min · 619 turns.
 Spiral 6.2 min; top: Audio gate / ear checks / live audio 4.8 min, Unit PDFs (Unit 6/7 panels, arrows) 1.4 min, Noema channel (Drive/git/email/approval cards) 1.2 min.
 Biggest sinks: CATALOG · delivery: sz-tldr-5min 90.5 min; FILM · Audio gate / ear checks / live audio 39.8 min; REPORTING · (none) 34.2 min.
 Worker minutes (parallel, not main time): none.
+
+### Last hour (manifesto 2026-12-17 20:59) — 2026-12-17 19:59 – 20:59 EST
+
+Wall clock 60.0 min · main active 0.2 min · 4 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 0.0 | 0.0 | 0.0 |
+| FILM | 0.0 | 0.0 | 0.0 |
+| SYSTEM | 0.0 | 0.0 | 0.0 |
+| SUPERVISE | 0.0 | 0.0 | 0.0 |
+| COMMS-PLUMBING | 0.0 | 0.0 | 0.0 |
+| REPORTING | 0.2 | 0.4 | 100.0 |
+| SIDE-QUEST | 0.0 | 0.0 | 0.0 |
+| SPIRAL | 0.0 | 0.0 | 0.0 |
+| IDLE | 59.8 | 99.6 | — |
+
+Spiral 0.0 min; top: none.
+Biggest sinks: REPORTING · (none) 0.2 min.
+Worker minutes (parallel, not main time): none.
+
+### Day (manifesto 2026-12-17 20:59) — 2026-12-17 08:00 – 20:59 EST
+
+Wall clock 779.0 min · main active 335.4 min · 619 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 90.5 | 11.6 | 27.0 |
+| FILM | 64.7 | 8.3 | 19.3 |
+| SYSTEM | 8.8 | 1.1 | 2.6 |
+| SUPERVISE | 26.6 | 3.4 | 7.9 |
+| COMMS-PLUMBING | 10.4 | 1.3 | 3.1 |
+| REPORTING | 98.5 | 12.6 | 29.4 |
+| SIDE-QUEST | 29.6 | 3.8 | 8.8 |
+| SPIRAL | 6.2 | 0.8 | 1.8 |
+| IDLE | 443.6 | 56.9 | — |
+
+Spiral 6.2 min; top: Audio gate / ear checks / live audio 4.8 min, Unit PDFs (Unit 6/7 panels, arrows) 1.4 min, Noema channel (Drive/git/email/approval cards) 1.2 min.
+Biggest sinks: CATALOG · delivery: sz-tldr-5min 90.5 min; FILM · Audio gate / ear checks / live audio 39.8 min; REPORTING · (none) 34.2 min.
+Worker minutes (parallel, not main time): none.
