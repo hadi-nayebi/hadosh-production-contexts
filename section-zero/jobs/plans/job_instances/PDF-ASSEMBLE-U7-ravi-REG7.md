@@ -106,7 +106,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U7-ravi-REG7
 type_version: 16
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REG7 PDF-ASSEMBLE regression unit-07 (accept_output false): first chain assembly of unit-07 from DONE SEG-IMAGE pages S1 REG9 P1-P2, S2 REG4 P3-P4, S3 REG4 P5-P8, S4 REG3 P9-P12 on SEGMENT U7
   R4 segments; unlocks U7 legibility then RAISE10 second round in story order (r-2193/n-2847 agreed U7 first). Same input both sides.'
@@ -203,9 +203,16 @@ critique:
   at: '2026-12-18T11:30:01+00:00'
   verdict: clean
   note: 'pass1 twice-checked wake0625: identical input_sha f5aaa225f404 both copies, deps SEGMENT-U7-ravi-R4 + SEG-IMAGE U7 S1 REG9/S2 REG4/S3 REG4/S4 REG3 all DONE pages exist P1-P12, held_on empty, accept_output false, skill_sha 9cd0b787182e pinned'
+- pass: 2
+  by: noema-pipeline-next0495
+  at: '2026-12-18T11:35:22+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted CLEAN: PDF-ASSEMBLE-U7-ravi-REG7 pri6 v16 ravi-minted; identical input_sha f5aaa225f404 both copies same objective/source/scope, source pins 6/6 oid exact fresh (STANDARDS.draft 0223e06e current), deps SEGMENT-U7-ravi-R4 + SEG-IMAGE U7 S1 REG9/S2 REG4/S3 REG4/S4 REG3 all DONE, segments S1-S4 pages P1-P12 panel_count 12 expected_pages 4, score_source pending null sha a910d893 verified, caption_font PatrickHand-Regular not banned, targets side-disjoint absent fresh 8 panel_map precreated-null 0, held_on empty, pass1 clean, no MISSING, skill_sha 9cd0b787182e injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  side: noema
 minted_by: ravi
 history:
 - 2026-12-18T11:29:32+00:00 PLANNED->PENDING minted
+- 2026-12-18T11:35:22+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0495
 maker_run: ''
 held_since: ''
 ---
