@@ -1,0 +1,110 @@
+[
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1413-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/74720.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-18 15:20 EST",
+  "enqueued_at": 1797623444.6914446
+ },
+ {
+  "job_id": "ESC-ALARM-ESC-1143-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/74492.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-18 15:20 EST (62028)",
+  "enqueued_at": 1797623446.7691617
+ },
+ {
+  "job_id": "ESC-ALARM-ESC-1313-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/74586.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-18 15:20 EST (62028)",
+  "enqueued_at": 1797623448.8615565
+ },
+ {
+  "job_id": "ENG-seal-14504869",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U6-ravi-R28.files/submit.md",
+   "job_instances/PDF-RAISE10-U6-ravi-R28.md",
+   "context/units/unit-06/unit-06-raise10-ravi-r28.pdf",
+   "context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r28.build.log"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-RAISE10-U6-ravi-R28, submit, neighbours.",
+  "enqueued_at": 1797623449.4934282
+ },
+ {
+  "job_id": "NOTE-1450",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2268.lock",
+   "hq/inbox_ravi/r-2268.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-2268 liaison 14:43 minute decisions + pass2 asks",
+  "enqueued_at": 1797623457.6060212
+ },
+ {
+  "job_id": "SWEEP-1451",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r28.md",
+   "context/units/unit-06/consolidation-raise10-ravi-r28.json",
+   "hq/lane_wakeup/Production/20261218-1447-resp.md",
+   "hq/team_ravi/context-20261218-1449__context__1449.md",
+   "hq/team_ravi/production-20261218-1449__production__1449.md"
+  ],
+  "deletes": [],
+  "lines_added": 140,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r28.md": [
+    0,
+    814
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
