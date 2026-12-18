@@ -5653,3 +5653,4 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T16:41:36Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T16:42:15Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T16:42:15Z"}
+{"ev": "add", "id": "A-924", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "truth", "what": "confirm no Noema writer sets priority as string/float; name any that does", "evidence": "LIFECYCLE_GAPS row 46; census 1061 integer priorities; GAPS-1136 gate jobs 712/712", "concept": "C228", "ts": "2026-12-18T16:42:28Z"}

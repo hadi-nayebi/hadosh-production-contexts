@@ -181,6 +181,20 @@ def write(path, fm, body):
             raise SystemExit(f"{fm.get('instance_id')}: side {_side!r} is not ravi|noema|pool — a job on a garbage side is pickable by neither team; use mint so side+run_kind land on the instance")
         if _rk and _rk != "adopted" and not _side:
             raise SystemExit(f"{fm.get('instance_id')}: run_kind {_rk!r} with no side — a line job naming no team is pickable by neither side; use mint so side+run_kind land on the instance")
+    # GAPS-1136 C228/C110: the priority mark, when present, must be
+    # an integer at write(). Census 2026-12-18 11:36: 1114 instances,
+    # priority on 1061, every value a plain integer -- clean by
+    # convention only. Planted write() with priority=banana/1.5/True
+    # all landed, and the picker sorts with int(priority)
+    # (jobs.py next_for, lane_wake pick): one garbage priority on a
+    # CLAIMABLE instance crashes pickup for the whole lane
+    # (stream 3), not just that job. Absent/empty stays allowed
+    # (picker default 50; legacy instances carry none). Repair =
+    # set an integer priority (lower = first), then write succeeds.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        _pr = fm.get("priority")
+        if _pr is not None and _pr != "" and (isinstance(_pr, bool) or not isinstance(_pr, int)):
+            raise SystemExit(f"{fm.get('instance_id')}: priority {_pr!r} is not an integer — the picker sorts int(priority) and one garbage value crashes pickup for the lane; set an integer priority (lower = first) so the order mark is readable")
     # GAPS-0036 C110: unknown lifecycle never lands through the engine.
     # Census 2026-12-18 00:36: 1021 instances, 1 PUSH80-BUILT
     # (PDF-ASSEMBLE-U11-ravi-PUSH80, hand-written) -- no OK_NEXT exit, so
@@ -3123,6 +3137,14 @@ def selftest():
     write(_wp10, dict(_own, side="pool", run_kind="production"), "body"); ok += 1  # complete ownership mark lands
     write(_wp10, dict(_own, side="ravi"), "body"); ok += 1  # side-only legacy shape lands
     write(_wp10, dict(_own, run_kind="adopted"), "body"); ok += 1  # adopted no-side lands
+    # GAPS-1136 C228/C110: priority mark readable at write()
+    _wp11 = os.path.join(_tf.mkdtemp(), "PRIMARK.md")
+    ok += expect_fail(write, _wp11, dict(_own, side="ravi", run_kind="test", priority="banana"), "body")  # garbage priority refused
+    ok += expect_fail(write, _wp11, dict(_own, side="ravi", run_kind="test", priority=1.5), "body")  # float priority refused
+    ok += expect_fail(write, _wp11, dict(_own, side="ravi", run_kind="test", priority=True), "body")  # bool priority refused
+    assert not os.path.exists(_wp11); ok += 1  # refusals wrote nothing
+    write(_wp11, dict(_own, side="ravi", run_kind="test", priority=1), "body"); ok += 1  # integer priority lands
+    write(_wp11, dict(_own, side="ravi", run_kind="test"), "body"); ok += 1  # absent priority (default 50) lands
     # BACKLOG-W2: ESCALATED exits — rehold to HELD (exact held_on note, strikes reset)
     # and kill to INVALIDATED with reason; reasonless both refused, nothing mutated.
     _er = {"type_id": "T-FIXTURE", "instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}

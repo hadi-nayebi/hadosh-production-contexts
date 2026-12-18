@@ -1,0 +1,12 @@
+session_id: prod-worker-20261218-1141-b7
+11:41:30 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md + previous 1138 wake/resp
+11:41:35 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read; previous picked none, resp exit none, R25 review owed
+11:41:41 step 2 RUN git fetch muse/sz-jobs in repo
+11:41:50 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1141 --side ravi --run-kind production --claim
+11:42:15 step 3 EXIT 3 NONE claimable resp-debt=3 oldest 20261218-0110
+11:42:15 step 4 RUN asks seen/open/lens + census SUBMITTED/CLAIMABLE + R25/U8R26 state
+11:42:58 step 4 EXIT 0 asks seen/open=167 lens=communication; production DONE266 HELD37 claimable0 submitted0; test SUBMITTED ravi R25, CLAIMED noema R25 Execute-1125 + ravi U8R26 TestB-1140, CLAIMABLE noema U8R26; fresh cddf8190aef7 has 1136 wake+log only, no 1138 files; 1138-resp exit: none
+11:43:10 step 5 DECIDE picked none is production-caught-up, not mint fault; no new ask (1138 resp/R25/landing repeats A-919/A-917 class, never reword repeated); review owed listed for PART B
+11:43:15 step 6 RUN write TLDR 20261218-1141.md then jobcommit TLDR-P1141
+11:43:36 step 6 EXIT 0 TLDR written, bound lines checked once each
+11:43:36 step 7 RUN python3 plans/context/jobcommit.py TLDR-P1141 wakeup --files TLDR session-log asks.jsonl --author ravi

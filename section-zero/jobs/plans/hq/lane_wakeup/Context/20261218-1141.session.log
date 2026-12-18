@@ -1,0 +1,29 @@
+session_id: 512c24ee-a087-4f5c-8b69-0a916b871efc
+11:41:32 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+11:41:32 step 1 EXIT 0 read v15; stamps handoff-free required
+11:41:32 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+11:41:35 step 2 EXIT 0 fresh git fetch
+11:41:35 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+11:41:36 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+11:41:36 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+11:41:55 step 3 EXIT 0 asks seen
+11:41:55 step 4 EXIT 0 asks open 131 repeated
+11:41:55 step 5 EXIT 0 lens allocation
+11:41:55 step 6 RUN ls previous wakeup + resp check
+11:41:55 step 6 EXIT 2 1138 and 1134 resp missing resp-debt
+11:41:55 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1141 --side ravi --claim
+11:42:10 step 7 EXIT 4 lane_wake claim
+11:42:25 step 8 RUN census lifecycles + FETCH_HEAD + git status asks
+11:42:56 step 8 EXIT 0 census DONE762 HELD46 CLAIMABLE2 CLAIMED1 SUBMITTED1 IN_REVIEW0 FETCH_HEAD cddf8190ae
+11:42:56 step 9 RUN grep R26 instance fields
+11:42:56 step 9 EXIT 0 ravi R26 CLAIMED TestB-1140, noema R26 CLAIMABLE other-side, pass2 clean
+11:42:56 DECIDE picked none correct: ravi R26 already claimed TestB, noema copy other-side, own SUBMITTED owed noema xrev, mint-on-empty lead-only; no duplicate asks A-851/A-852
+11:42:56 step 10 RUN write TLDR 20261218-1141.md
+11:42:56 step 10 EXIT 0 TLDR written
+11:42:56 step 11 RUN TLDR deliverable-1 check OPS-LANE-WAKEUP v15
+11:43:03 step 11 EXIT 1 TLDR check
+11:43:03 step 12 RUN python3 plans/context/jobcommit.py TLDR-1141 Context wakeup 1141 picked none --files TLDR session-log --author ravi
+11:43:12 step 11 EXIT 2 TLDR check via yaml-parsed deliverable (first extraction escaping fault, rerun)
+11:43:29 step 11 EXIT 0 TLDR deliverable-1 check yaml front-matter lines
+11:43:36 step 12 RUN python3 plans/context/jobcommit.py TLDR-1141 "Context wakeup 1141 picked none" --files plans/hq/lane_wakeup/Context/20261218-1141.md plans/hq/lane_wakeup/Context/20261218-1141.session.log plans/hq/asks.jsonl --author ravi
+11:43:37 step 12 EXIT 0 jobcommit TLDR-1141
