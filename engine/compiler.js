@@ -160,6 +160,8 @@ const Q = (() => {
       const need = [];
       const walk = n => {
         if (n.time && (t < n.time[0] || t > n.time[1])) return;
+        if (n.type === 'world') for (const b of (n.backdrops || [])) { b._img = null;   // a world's backdrop frames load like a sequence's
+          if (t >= b.time[0] && t < b.time[1]) { const a = this.assets[b.asset]; const i = Math.floor((t - (b.start ?? b.time[0]))*(a.fps || this.fps) + 1e-6); need.push(this.seqFrame(b.asset, i).then(img => b._img = img)); } }
         if (n.type === 'sequence') { const a = this.assets[n.asset]; const fps = n.fps || a.fps || this.fps;
           const i = Math.floor((t - (n.start ?? n.time[0]))*fps + 1e-6); need.push(this.seqFrame(n.asset, i).then(img => n._img = img)); }
         (n.children||[]).forEach(walk); (n.entities||[]).forEach(walk);

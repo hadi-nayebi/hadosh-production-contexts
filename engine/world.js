@@ -313,7 +313,7 @@
     }`;
   const CITY_F = `
     uniform vec3 uWall; uniform vec3 uRoof; uniform vec3 uWin; uniform vec3 uWinB; uniform vec3 uFogC; uniform float uFog;
-    uniform float uLit; uniform vec4 uWave; uniform float uWinGain; uniform vec4 uDistGain; uniform float uSeed; uniform vec3 uTint; uniform vec4 uTintZone; uniform float uTintGain; uniform float uWaveCold;
+    uniform float uLit; uniform vec4 uWave; uniform float uWinGain; uniform vec4 uDistGain; uniform float uSeed; uniform vec3 uTint; uniform vec4 uTintZone; uniform float uTintGain; uniform float uWaveCold; uniform float uOnly;
     varying vec3 vW; varying vec3 vN; varying vec4 vI; varying vec2 vSz; varying float vDepth;
     float h(vec3 q){ q = fract(q*0.1031 + uSeed*0.017); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y)*q.z); }
     void main(){
@@ -373,7 +373,9 @@
         c = mix(c, c*0.55 + uFogC*0.05, inWin*(1.0 - lit)*(1.0 - far));
         // a lit room is brightest low in the window (a lamp below the sill line) and dims toward the top, so a near window reads as a room, not a flat panel (r9)
         float room = 0.80 + 0.20*smoothstep(0.78, 0.36, f.y);
-        c += mix(wc*inWin*lit*(0.55 + 0.45*warm)*room, wa*mask*lt*0.28*0.775, far)*g;
+        vec3 lightW = mix(wc*inWin*lit*(0.55 + 0.45*warm)*room, wa*mask*lt*0.28*0.775, far)*g;
+        c += lightW;
+        if (uOnly > 0.5) { float fk0 = 1.0 - exp(-uFog*uFog*vDepth*vDepth); gl_FragColor = vec4(lightW*(1.0 - fk0), 1.0); return; }
         // a facade is lit slightly from below by the street (light falls off with height)
         c += uWall*0.35*exp(-vW.y/12.0);
       }
@@ -384,6 +386,7 @@
       c += uTint*tz*0.07*(0.4 + 0.6*face);
       c += uWinB*0.03*max(uDistGain.y - 1.0, 0.0)*vI.z*(0.4 + 0.6*face);
       float fk = 1.0 - exp(-uFog*uFog*vDepth*vDepth);
+      if (uOnly > 0.5) { gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0); return; }   // roofs and walls give no light of their own over a backdrop
       gl_FragColor = vec4(mix(c, uFogC, fk), 1.0);
     }`;
   const SKY_V = `varying vec3 vD; void main(){ vD = normalize(position); vec4 p = projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.0); gl_Position = p.xyww; }`;
@@ -395,7 +398,7 @@
   // the ground (r9 review B3: a flat dark fill under the city read as a void, and the avenue's lamps as rails floating over it): an asphalt
   // surface with two scales of mottle (repairs, wear), faded out where a mottle would be under a pixel, and a soft pool of lamp light on the
   // street under every street light, so the light rows read as lamps lighting a road; the pools follow the lamps' own gain (uPool)
-  const GROUND_F = `uniform vec3 uCol; uniform vec3 uFogC; uniform float uFog; uniform vec4 uGrid; uniform vec3 uPoolC; uniform float uPool; uniform vec4 uLamp; uniform vec2 uLampO; uniform vec2 uAv;
+  const GROUND_F = `uniform vec3 uCol; uniform vec3 uFogC; uniform float uFog; uniform vec4 uGrid; uniform vec3 uPoolC; uniform float uPool; uniform vec4 uLamp; uniform vec2 uLampO; uniform vec2 uAv; uniform float uOnly;
     varying float vDepth; varying vec2 vW;
     float vh(vec2 q){ q = fract(q*vec2(0.1031, 0.1030)); q += dot(q, q.yx + 33.33); return fract((q.x + q.y)*q.x); }
     float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0 - 2.0*f);
@@ -411,7 +414,9 @@
       float pool = max(exp(-(sx*sx + lz*lz)/r2), exp(-(sz*sz + lx*lx)/r2))*smoothstep(uAv.y - 2.0, uAv.y + 2.0, abs(vW.y - uAv.x));   // no side-street pools on the avenue
       float ad1 = vW.y - uLamp.z, ad2 = vW.y - uLamp.w; pool = max(pool, exp(-(min(ad1*ad1, ad2*ad2) + lx*lx)/r2));
       c += uPoolC*pool*uPool;
-      float fk = 1.0 - exp(-uFog*uFog*vDepth*vDepth); gl_FragColor = vec4(mix(c, uFogC, fk),1.0); }`;
+      float fk = 1.0 - exp(-uFog*uFog*vDepth*vDepth);
+      if (uOnly > 0.5) { gl_FragColor = vec4(uPoolC*pool*uPool*(1.0 - fk), 1.0); return; }   // over a backdrop the street adds only its lamp pools
+      gl_FragColor = vec4(mix(c, uFogC, fk),1.0); }`;
   const GROUND_V = `varying float vDepth; varying vec2 vW; void main(){ vec4 wp = modelMatrix*vec4(position,1.0); vW = wp.xz; vec4 mv = viewMatrix*wp; vDepth = -mv.z; gl_Position = projectionMatrix*mv; }`;
 
   // a full-screen pass in the composer's own protocol (render(renderer, writeBuffer, readBuffer)), so no extra three.js addon is needed
@@ -455,9 +460,9 @@
     buildSky() { const s = this.n.sky || {}; this.skyU = {uFogC: {value: this.fogC}, uTop: {value: col(s.top || '#02040a')}, uHorizon: {value: col(s.horizon || '#1a2440')}, uGlow: {value: col(s.glow || '#000000')}, uGlowDir: {value: new T.Vector3(...(s.glowDir || [1, 0, 0]))}};
       const m = new T.Mesh(new T.SphereGeometry(10000, 32, 16), new T.ShaderMaterial({vertexShader: SKY_V, fragmentShader: SKY_F, uniforms: this.skyU, side: T.BackSide, depthWrite: false}));
       m.renderOrder = -10; m.frustumCulled = false; this.scene.add(m); this.sky = m; }
-    buildGround() { const g = this.n.ground || {}; this.groundU = {uCol: {value: col(g.color || '#05080f')}, uFogC: {value: this.fogC}, uFog: {value: 0}, uGrid: {value: new T.Vector4(0, 1e6, 0, 1e6)}, uPoolC: {value: col(g.poolColor || '#000000')}, uPool: {value: 0}, uLamp: {value: new T.Vector4(14, 1, 1e6, 1e6)}, uLampO: {value: new T.Vector2(0, 0)}, uAv: {value: new T.Vector2(0, -1)}};
+    buildGround() { const g = this.n.ground || {}; this.groundU = {uCol: {value: col(g.color || '#05080f')}, uFogC: {value: this.fogC}, uFog: {value: 0}, uGrid: {value: new T.Vector4(0, 1e6, 0, 1e6)}, uPoolC: {value: col(g.poolColor || '#000000')}, uPool: {value: 0}, uLamp: {value: new T.Vector4(14, 1, 1e6, 1e6)}, uLampO: {value: new T.Vector2(0, 0)}, uAv: {value: new T.Vector2(0, -1)}, uOnly: {value: 0}};
       const m = new T.Mesh(new T.PlaneGeometry(20000, 20000), new T.ShaderMaterial({vertexShader: GROUND_V, fragmentShader: GROUND_F, uniforms: this.groundU}));
-      m.rotation.x = -Math.PI/2; m.position.y = g.y || 0; this.scene.add(m); }
+      m.rotation.x = -Math.PI/2; m.position.y = g.y || 0; m.renderOrder = -6; this.scene.add(m); this.groundM = m.material; }
     // the city: a block grid; lots and heights follow the JSON rules; a seeded hash only varies lot splits and height around the rule
     buildCity(c) {
       const seed = c.seed || 1; const [x0, x1] = c.x, [z0, z1] = c.z; const [bw, bd] = c.block; const st = c.street; const av = c.avenue || {z: 0, width: st};
@@ -486,8 +491,8 @@
       g.setAttribute('iBox', new T.InstancedBufferAttribute(new Float32Array(boxes), 4)); g.setAttribute('iInfo', new T.InstancedBufferAttribute(new Float32Array(info), 4)); g.instanceCount = info.length/4;
       const w = c.windows || {};
       this.cityU = {uWall: {value: col(c.wall || '#0b1224')}, uRoof: {value: col(c.roof || '#070b16')}, uWin: {value: col(w.color || '#ffd9a0')}, uWinB: {value: col(w.cold || '#8fb3ff')}, uFogC: {value: this.fogC}, uFog: {value: 0},
-        uLit: {value: 0.3}, uWave: {value: new T.Vector4(0, 0, -1, 0)}, uWinGain: {value: 1}, uDistGain: {value: new T.Vector4(1, 1, 0, 0)}, uSeed: {value: seed}, uTint: {value: col('#000000')}, uTintZone: {value: new T.Vector4(0, 0, 0, 0)}, uTintGain: {value: 0}, uWaveCold: {value: 0}};
-      const m = new T.Mesh(g, new T.ShaderMaterial({vertexShader: CITY_V, fragmentShader: CITY_F, uniforms: this.cityU})); m.frustumCulled = false; this.scene.add(m);
+        uLit: {value: 0.3}, uWave: {value: new T.Vector4(0, 0, -1, 0)}, uWinGain: {value: 1}, uDistGain: {value: new T.Vector4(1, 1, 0, 0)}, uSeed: {value: seed}, uTint: {value: col('#000000')}, uTintZone: {value: new T.Vector4(0, 0, 0, 0)}, uTintGain: {value: 0}, uWaveCold: {value: 0}, uOnly: {value: 0}};
+      const m = new T.Mesh(g, new T.ShaderMaterial({vertexShader: CITY_V, fragmentShader: CITY_F, uniforms: this.cityU})); m.frustumCulled = false; m.renderOrder = -5; this.scene.add(m); this.cityM = m.material;   // first after the sky, so over a backdrop its depth is in place before motes and plates
       this.cityCount = info.length/4; this.buildings = []; for (let k = 0; k < info.length/4; k++) this.buildings.push({x: boxes[k*4], z: boxes[k*4+1], w: boxes[k*4+2], d: boxes[k*4+3], h: info[k*4]});
       // the street lights: one light every 'spacing' metres along every street, as static motes (the electric grid)
       if (c.lights) { const L = c.lights, pts = []; const sp = L.spacing || 14, y = L.y || 6;
@@ -547,6 +552,16 @@
         if (!P.pop || !P.mesh.visible) continue;
         P.pop.seek(t); P.iPos.array.set(P.pop.pos); P.iVel.array.set(P.pop.vel); P.iA.array.set(P.pop.alpha); P.iS.array.set(P.pop.size); P.iT.array.set(P.pop.tint);
         P.iPos.needsUpdate = P.iVel.needsUpdate = P.iA.needsUpdate = P.iS.needsUpdate = P.iT.needsUpdate = true; }
+      // backdrop (JSON "backdrops": [{asset, time: [t0, t1], start}]): a place rendered elsewhere from this same camera (Blender, tools/blender/)
+      // shown behind everything; while it shows, the sky is hidden and the city and the street keep their depth (so motes and plates pass
+      // behind buildings) but add only their own light (lit windows, lamp pools), which the JSON still animates
+      const bd = (n.backdrops || []).find(b => t >= b.time[0] && t < b.time[1] && b._img);
+      if (bd) { if (!this.bdTex) { this.bdTex = new T.Texture(); this.bdTex.colorSpace = T.SRGBColorSpace; }
+        if (this.bdTex.image !== bd._img) { this.bdTex.image = bd._img; this.bdTex.needsUpdate = true; } this.scene.background = this.bdTex; }
+      else this.scene.background = null;
+      const only = bd ? 1 : 0; this.sky.visible = !bd;
+      if (this.cityU && this.cityU.uOnly.value !== only) { this.cityU.uOnly.value = only; this.cityM.colorWrite = !bd; this.cityM.needsUpdate = true; }   // the render carries the lit rooms (the same JSON tracks drive them in Blender); the city here keeps only its depth
+      if (this.groundU.uOnly.value !== only) { this.groundU.uOnly.value = only; this.groundM.blending = bd ? T.AdditiveBlending : T.NormalBlending; this.groundM.transparent = !!bd; this.groundM.needsUpdate = true; }
       for (const L of this.plates) { const s = L.spec; const o = sample(s.opacity, t, 1); L.mesh.visible = o > 0.003; L.mesh.material.opacity = o; if (s.tracks && s.tracks.at) L.mesh.position.set(...sample(s.tracks.at, t)); }
     }
     render(t) { this.update(t); this.composer.render(); }
