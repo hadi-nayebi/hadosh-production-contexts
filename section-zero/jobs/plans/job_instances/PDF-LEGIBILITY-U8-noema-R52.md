@@ -106,7 +106,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U8-noema-R52
 type_version: 17
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'LEGIBILITY test round 52 unit-08 at v17: judge second-raise PDF plans/context/units/unit-08/unit-08-raise10-ravi-r26.pdf sha256 a12ae3e8e1674abe24f7a5f7dec61f539210705bcff36f2808da5f33024d409b,
   produced by DONE PDF-RAISE10-U8-ravi-R26 (work 78.9, headroom 0.1 to cap 79); per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 13 lettered panels, silent S6:P11/S6:P14 excluded, 5 pages,
@@ -262,8 +262,18 @@ history:
 - '2026-12-18T18:22:51+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0955 fresh head 374192b8 scan 371 recent-round (1125 instances) movable Ravi seal 0 ravi no side_review 0 PENDING RESPOND-noema-R15-R pri10 CLAIMABLE LEGIBILITY U8 R52 pair pri2 CLAIMED 0, skill injected-body verified, sources 9/9 oid exact fresh, pair ravi identical input_sha not duplicated'
 - '2026-12-18T18:22:51+00:00 CLAIMED->RUNNING renders 5 pages width400 read cold cover score withheld captions legible phone size'
 - '2026-12-18T18:22:51+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U8-noema-R52/checklist.json 13/13 pass fail_count 0 verdict pass caption_px 8.06 normalised 21.76 vs V43 min 9 sole PatrickHand-Regular embedded subset pdf_sha a12ae3e8e1674abe24f7a5f7dec61f539210705bcff36f2808da5f33024d409b'
+- '2026-12-18T18:25:28+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0960 non-maker, seal sampled 5 claims 0 wrong renders cold: pair ravi-R52 DONE identical input_sha 363510638e90 not self-reviewed; checklist pdf_sha a12ae3e8e167 bound mint-written raise10 record; 13/13 lettered panels pass fail_count 0 verdict pass panel_ids equal fill 2 silent excluded S6:P11/S6:P14; render set 5 pages width400; caption_px 8.06 at 400 normalised 21.76 vs V43 min 9 lettering PatrickHand-Regular not banned sole embedded subset; cover score withheld captions legible at phone size dark-on-white below plates (concept arrows, hypersphere ball, number perpendicular, surface point, neighborhoods, gender step, plurality, English shared); skill_sha db4120f88ba2 injected-body verified recomputed equal both copies'
 held_since: ''
 seal_output: plans/job_instances/PDF-LEGIBILITY-U8-noema-R52/checklist.json
+side_review:
+  by: noema-pipeline-next0960
+  verdict: 'yes'
+  evidence: pair ravi-R52 DONE identical input_sha 363510638e90 not self-reviewed; checklist pdf_sha a12ae3e8e167 bound mint-written raise10 record; 13/13 lettered panels pass fail_count 0 verdict pass panel_ids equal fill 2 silent excluded S6:P11/S6:P14; render set 5 pages width400; caption_px 8.06 at 400 normalised 21.76 vs V43 min 9 lettering PatrickHand-Regular not banned sole embedded subset; cover score withheld captions legible at phone size dark-on-white below plates (concept arrows, hypersphere ball, number perpendicular, surface point, neighborhoods, gender step, plurality, English shared); skill_sha db4120f88ba2 injected-body verified recomputed equal both copies
+  at: '2026-12-18T18:25:28+00:00'
+side_reviews:
+- by: noema-pipeline-next0960
+  verdict: 'yes'
+  at: '2026-12-18T18:25:28+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
