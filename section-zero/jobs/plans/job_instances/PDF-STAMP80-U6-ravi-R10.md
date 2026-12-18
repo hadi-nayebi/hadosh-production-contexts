@@ -187,6 +187,12 @@ critique:
   note: 'TestB fallback pass4: audit HELD p3 C51 no skill pin (PDF-STAMP80.skill.md exists); source pdf sha256 defb3b2b verified, RAISE10-U6-ravi-R5 + LEGIBILITY-U6-ravi-R21 + ASSEMBLE-U6-ravi-REG6 DONE, but held_on unmet: blind-safe raised U6 PDF absent, no FRESH-CHECK pair DONE on new sha, pdf_score_defb3b2b missing; stays HELD, remint on new sha with skill pin'
   side: ravi
   pass2_by_fallback: true
+- pass: 5
+  by: Execute
+  at: '2026-12-18T18:36:36+00:00'
+  verdict: flagged
+  note: 'audit exit0 HELD p4: C4 input chain mixes segment plans vs PDF-SEGMENT-U6-ravi-PROD (PDF-SEGMENT-U6-noema unreadable); C51 no skill pin though convention skill PDF-STAMP80.skill.md sha f93c232a6853 exists; C66 paired noema-R10 objective diverges (side/upstream instance names). held_on itself states R10 pin defb3b2b needs remint on new blind-safe sha after ASSEMBLE REG6+RAISE10+FRESH-CHECK>=80. Cannot run as-is; leads remint pair with skill pin on new sha, do not unhold.'
+  side: noema
 held_count: 1
 history:
 - 2026-12-17T18:39:41+00:00 PLANNED->HELD minted

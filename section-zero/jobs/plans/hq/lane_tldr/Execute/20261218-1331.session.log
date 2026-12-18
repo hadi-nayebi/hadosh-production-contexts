@@ -1,0 +1,7 @@
+session_id: exec-1331-d79d0b033c58
+RUN sync.py exit 0 head ef025b2b04e3 quota remaining 4940 todo 7 fetched 7 syncset 5/5 TLDR v12 RESPOND v16 Execute builder
+RUN lane_wake.py --lane Execute --worker Execute-1331 --side noema --claim exit 5 critique PDF-STAMP80-U6-ravi-R10 pass 5, resp-debt 14 escalation-only
+RUN mint_critique.py audit --ids PDF-STAMP80-U6-ravi-R10 exit 0 HELD C4 C51 C66
+DECIDE verdict flagged: held_on says pin needs remint, no skill pin, paired objective diverges; leave flag for leads, do not unhold/fix by hand
+RUN jobs.py critique PDF-STAMP80-U6-ravi-R10 --pass 5 --by Execute --side noema --verdict flagged exit 0 ENG-critique-18363687
+SKIP minting/picking side:ravi or lead-lane UNIT-PDF entries
