@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-0341",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0341.md",
+   "hq/lane_wakeup/Context/20261218-0341.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 166,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0341 picked none stale critique",
+  "enqueued_at": 1797583870.1179395
+ },
+ {
+  "job_id": "SWEEP-0352",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0340-resp.md",
+   "hq/team_ravi/production-20261218-0349__production__0349.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

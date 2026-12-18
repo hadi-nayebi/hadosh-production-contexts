@@ -1,0 +1,32 @@
+session_id: ctx-worker-20261218-0341-40e41940
+03:41:45 step 1 RUN cd ~/workspace/section-zero/polish date/ls OPS-LANE-WAKEUP
+03:41:45 step 1 EXIT 0 type file present, stamp 20261218-0341
+03:42:00 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+03:42:00 step 2 EXIT 0 FETCH_HEAD c0f782d269 batch 03:41:13
+03:42:29 step 3 RUN mkdir lane dir + create session log
+03:42:29 step 3 EXIT 0 uuidgen missing, session id repaired with python uuid
+03:43:41 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+03:43:42 step 4 EXIT 0 asks seen recorded
+03:43:51 step 5 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+03:43:51 step 5 EXIT 0 open asks lines=114
+03:44:38 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0341 --side ravi --claim
+03:45:05 step 6 EXIT 5 lane_wake output lines=15
+03:45:28 DECIDE lane_wake exit5 critique offered, run critique pass1 instead of idling (multitasking stream2)
+03:45:28 step 7 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-CONTEXT-U11S5-ravi-REG16
+03:45:29 step 7 EXIT 0 audit done
+03:45:51 step 8 RUN read instance PDF-SEG-CONTEXT-U11S5-ravi-REG16 front matter + census
+03:45:51 step 8 EXIT 0 instance read + census
+03:48:33 step 9 RUN jobs.py critique REG16 pass1 attempt (expect refusal, pass1 recorded 03:45 by ravi-mint-0340) + blocked/claimed census
+03:48:34 step 9 EXIT 1 critique attempt result in scratch
+03:49:16 step 10 RUN lane_wake recheck --lane Context --worker Context-0341 --side ravi --claim (new PENDING pairs minted during wake)
+03:49:24 step 10 EXIT 4 recheck done
+03:49:33 step 11 RUN asks.py lens --job sz-ctx-lane-tldr --next
+03:49:33 step 11 EXIT 0 lens read
+03:49:49 step 12 RUN asks.py add MINT picked-none + LANE stale critique offer
+03:49:49 step 12 EXIT 0/0 asks added
+03:50:41 step 13 RUN assemble TLDR 20261218-0341.md with open asks + lens + asks A-739 A-740
+03:50:41 step 13 EXIT 0 TLDR assembled
+03:50:54 step 14 RUN bound-line uniqueness check on TLDR
+03:50:54 step 14 EXIT 0 bound lines unique
+03:51:09 step 15 RUN python3 plans/context/jobcommit.py TLDR-0341 "Context 0341 picked none stale critique" --files plans/hq/lane_wakeup/Context/20261218-0341.md plans/hq/lane_wakeup/Context/20261218-0341.session.log plans/hq/asks.jsonl --author ravi
+03:51:10 step 15 EXIT 0 jobcommit done
