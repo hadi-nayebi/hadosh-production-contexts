@@ -82,8 +82,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-noema-R20-R
 type_version: 12
-lifecycle: CLAIMABLE
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'ASSEMBLE v15+ cover-withheld unit-06 PDF (pinned defb3b2b p1 renders maker score 79.0 raw 81.4 held<=79 cap 79, pre-v15 blindness leak) + pair delete/remint on that sha with deliverable/target paths retargeted to the reminted instance id (this copy targets pre-redo PDF-FRESH-CHECK-U6-noema-R20 paths)'
 objective: 'PDF-FRESH-CHECK star-farm round R20 v12, noema side, unit-06: independently score the RAISE10-raised unit-06 PDF plans/context/units/unit-06/unit-06-raise10-ravi-r5.pdf (sha256 defb3b2bfe5c6a392078f8ec495fcf7cbad6931f3de9aca90b68c5ecd6700d6a,
   made by PDF-RAISE10-U6-ravi-R5 DONE from PDF-ASSEMBLE-U6-ravi-REG3 with raised captions; no fresh_status exists for this sha). Aspect: does the raise really lift the unit to raw >=80 — judge the new beat/movement
   footers on pages 2-4 against T2/S2 and the counted-arrow direction line, as well as every standard. Stamp-gate prerequisite: PDF-STAMP80-U6 R5 consumes this exact instance. Layout binds through plans/context/units/unit-06/RAISE10_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2-ravi-r5.record.txt
@@ -195,6 +195,7 @@ history:
 - 2026-12-18T02:50:44+00:00 CLAIMABLE->CLAIMED by Learning-2137
 - '2026-12-18T04:20:06+00:00 CLAIMED->KILLED expired kill_at 2026-12-18T03:10:44+00:00 claimer Learning-2137 no seal; cause stale claim past kill window; change reactivate attempts+1 verified pin, next claimer executes oldest-first'
 - '2026-12-18T04:20:06+00:00 KILLED->CLAIMABLE reactivated by noema-pipeline-next2330 inputs unchanged'
+- '2026-12-18T04:29:12+00:00 CLAIMABLE->BLOCKED by noema-pipeline-next2340 pri1 blind cover check FAIL: p1 renders maker score 79.0 raw 81.4 label held<=79 cap 79 (pdftotext+render read cold), pre-v15 ASSEMBLE blindness leak, no blind seal faked; deliverable/target paths still name pre-redo PDF-FRESH-CHECK-U6-noema-R20; held_on exact v15+ cover-withheld unit-06 PDF + pair delete/remint retargeted; pins sha256-verified pdf defb3b2b transcript 5783715d standards cd3798bd segments 5de07abb panel_map db7b04ba record e054a1ea, skill injected-body f8e7dc10 verified, sole PatrickHand-Regular embedded subset'
 claimed_by: ''
 claimed_at: ''
 kill_at: ''
