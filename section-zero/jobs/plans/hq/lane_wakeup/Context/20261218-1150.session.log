@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261218-1150-a1
+11:50:29 step 1 RUN git fetch + asks seen/open/lens
+11:50:31 step 1 EXIT 0 fetch+asks done
+11:50:31 step 2 RUN lane_wake claim Context-1150
+11:50:37 step 2 EXIT 4 lane_wake done
+11:50:56 step 3 RUN census lifecycle + owed reviews + asks open ids
+11:50:57 step 3 EXIT 0 census done
+11:51:28 step 4 RUN write TLDR 1150
+11:51:28 DECIDE picked none exit4, reuse A-851/A-852 no duplicate asks
+11:51:28 step 4 EXIT 0 TLDR written
+11:51:28 step 5 RUN jobcommit TLDR-1150
+11:51:30 step 5 EXIT 0 jobcommit queued TLDR-1150
