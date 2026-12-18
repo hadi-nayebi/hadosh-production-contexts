@@ -105,7 +105,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U13S3-ravi-REG8
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG8 (graduated PDF-SEG-IMAGE re-tested at the current type version v12; run_kind test, no star, accept_output false, test output not accepted into production; a FAIL reopens
   the type as a proposal to Noema). Input: unit-13 S3, 3 panels P6-P8 (beats B103.5 | B103.6 | B103.7) from DONE PDF-SEG-DRAFT-U13S3-ravi-PROD and the DONE production plates PDF-PANEL-IMAGE-U13S3P6/P7/P8-noema-PROD;
@@ -207,6 +207,7 @@ history:
 - 2026-12-18T00:59:09+00:00 CLAIMED->RUNNING
 - 2026-12-18T00:59:09+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-IMAGE-U13S3-ravi-REG8/pages.json
 - 2026-12-18T01:20:33+00:00 SUBMITTED->IN_REVIEW side-review yes by ravi-sprint2016
+- 2026-12-18T01:24:53+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next2140 sample5 0 wrong
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: 4b7a9d751534efc64d426500d6c6e685e25f42b93ab725887bc69a0485df034f
 kill_at: '2026-12-18T01:18:01+00:00'
@@ -222,6 +223,12 @@ side_reviews:
 - by: ravi-sprint2016
   verdict: 'yes'
   at: '2026-12-18T01:20:33+00:00'
+review:
+  by: noema-pipeline-next2140
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: pages.json and submit in git, segment S3 panel_ids P6 P7 P8 panel_count 3 one page draft order, silent none exact, 5 balloons verbatim draft U13S3-ravi-PROD bold-keyword only, axis_labels empty exact as draft, panel_images prompt_sha image_sha bound in provenance records P6 P7 P8, submit overlay shas recomputed exact x5, arrangement overlays registered not baked stated, cohesion weak flagged honestly in submit and side-review (P6 photoreal network vs P7 P8 comic tiles, finished plates) judged not a sample-claim failure; side-review yes ravi-sprint2016 maker pickup1953; verdict yes'
+  at: '2026-12-18T01:24:53+00:00'
+reviewed_at: '2026-12-18T01:24:53+00:00'
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons
