@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261218-1159-18882c0d
+11:59:33 step 1 RUN git fetch repo muse/sz-jobs; read OPS-LANE-WAKEUP.md
+11:59:35 step 1 EXIT 0 fetch done
+11:59:40 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1159 --side ravi --claim
+11:59:59 step 3 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+12:00:01 step 2 EXIT 4 claim output saved
+12:00:13 step 3 EXIT 0 asks seen/open lens=truth; open list huge repeated
+12:00:13 step 4 RUN ls recent Context wakeups; grep picked none recent
+12:00:38 step 4 EXIT 0 recent picked-none format read 1156/1153
+12:00:38 step 5 RUN census lifecycles; FETCH_HEAD; asks open ids to scratch
+12:01:13 step 5 EXIT 0 census DONE763 HELD46 CLAIMED2 SUBMITTED1 CLAIMABLE0 FETCH_HEAD f206365704
+12:01:13 DECIDE picked none exit4; repeat A-851/A-852, no duplicate asks
+12:01:13 step 6 RUN write TLDR 20261218-1159.md
+12:01:13 step 6 EXIT 0 TLDR written
+12:01:19 step 7 RUN jobcommit TLDR-1159 TLDR+session log
+12:01:21 step 7 EXIT 0 jobcommit TLDR-1159
