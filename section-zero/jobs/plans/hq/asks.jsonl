@@ -3669,3 +3669,8 @@
 {"ev": "add", "id": "A-556", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Claim lock must stop a second executor sealing a lane-claimed instance: PDF-SEG-DRAFT-U13S8-noema-REG10 claimed Context-2025 01:26:09Z, history shows CLAIMED/RUNNING/SUBMITTED by noema-pipeline-next2145 01:26:23Z, worker seal then refused SUBMITTED->SUBMITTED and instance is DONE at remote head", "evidence": "Context 2025 lane_wake CLAIMED Context-2025 kill 01:46:09Z; instance history 01:26:23Z noema-pipeline-next2145; jobs.py seal exit1 SUBMITTED->SUBMITTED not allowed; local draft md5 e597de33 equals landed draft", "concept": "C188", "ts": "2026-12-18T01:33:12Z"}
 {"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T01:33:26Z"}
 {"ev": "lens", "job": "sz-dashboard-30min", "resp": "production", "ts": "2026-12-18T01:33:27Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T01:33:50Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T01:33:51Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T01:34:32Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-18T01:34:33Z"}
+{"ev": "add", "id": "A-557", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "truth", "what": "check_types defects rose 2 to 3: SEG-IMAGE graduated_version 11 != ledger 12, plus LEGIBILITY unmarked and ASSEMBLE 12 != 15; sync all three marks", "evidence": "compute 20:31 fresh git f8b676aaf stars 45=45; check-2031 3 DEFECT", "concept": "C237", "ts": "2026-12-18T01:34:34Z"}
