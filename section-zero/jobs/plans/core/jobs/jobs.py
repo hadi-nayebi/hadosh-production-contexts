@@ -2088,6 +2088,13 @@ def _review_gate(fm, by, verdict):
             raise SystemExit(f"review refused: test run {fm.get('instance_id')} has no side_review yes stamp — "
                              f"DONE needs both reviews; own side stamps first: python3 plans/core/jobs/side_review.py stamp "
                              f"{fm.get('instance_id')} --by <Lane>-agent --verdict yes --evidence ... (A-732)")
+    # A-747: DONE flip requires every target_file present locally; evidence
+    # ASSEMBLE-U11-PUSH80 DONE with .files/submit.md absent, seal unlandable.
+    if verdict == "yes":
+        _missing = [f for f in (fm.get("target_files") or []) if not os.path.exists(str(f))]
+        if _missing:
+            raise SystemExit(f"review refused: {fm.get('instance_id')} target_files missing locally: "
+                             f"{', '.join(_missing)} - seal the full set before DONE (A-747)")
     _pm = paired_maker_refusal(fm, by)   # GAPS-0536: before every fallback return below
     if _pm: raise SystemExit(f"review refused: {fm.get('instance_id')} {_pm}")
     # GAPS-0036 (C137/A-76): verdict-no and production stamps had no identity
@@ -3474,6 +3481,9 @@ def selftest():
     assert not _rg(dict(_tn, side_review=None, reassigned_from="ravi-cross-review"), "check-review", "yes"); ok += 1  # check-review never substitutes
     assert _rg({"instance_id": "X-noema-R13", "run_kind": "test", "side": "noema"}, "ravi-Production-agent", "no"); ok += 1  # rejection without side stamp stays open
     assert _rg({"instance_id": "P-pool-PROD", "run_kind": "production"}, "Production-agent", "yes"); ok += 1  # production exempt (seals by review only)
+    assert not _rg(dict(_tn, target_files=["plans/job_instances/NOPE-A747/submit.md"]), "ravi-Context-agent", "yes"); ok += 1  # A-747 missing target refuses DONE
+    assert _rg(dict(_tn, target_files=[__file__]), "ravi-Context-agent", "yes"); ok += 1  # A-747 present targets pass
+    assert _rg(dict(_tn, target_files=["plans/job_instances/NOPE-A747/submit.md"]), "ravi-Context-agent", "no"); ok += 1  # A-747 rejection stays open
     assert not _rg(_tr, "Context-agent", "yes"); ok += 1            # own-side lane agent cannot close a test run
     assert not _rg(_tr, "ravi-tldr1900", "yes"); ok += 1            # own lead cannot close its own test run
     assert _rg(_tr, "noema-Reviews-agent", "yes"); ok += 1          # other side's cross-review closes

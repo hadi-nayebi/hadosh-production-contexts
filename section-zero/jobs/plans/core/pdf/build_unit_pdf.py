@@ -219,6 +219,10 @@ def main(argv=None):
     if not a.instance:
         ap.error("--instance required")
     fills = front_matter(f"plans/job_instances/{a.instance}.md")
+    # A-747: builder rerun overwrote reviewed DONE output (8a423921 -> 5322e136)
+    if str(fills.get("lifecycle") or "").upper() in ("DONE", "LANDED") and not a.out_dir:
+        raise SystemExit(f"build refused: {a.instance} lifecycle {fills.get('lifecycle')} - DONE output dir is sealed; "
+                         f"mint a new instance or pass --out-dir for a scratch rebuild (A-747)")
     caps = json.load(open(a.captions)) if a.captions else None
     inp = resolve_inputs(fills, std_entries(a.standards), caps)
     out_dir = a.out_dir or os.path.dirname(fills["pdf_file"])
@@ -300,6 +304,9 @@ def selftest():
         check("leak regex catches the v14 cover line", bool(_msh("score: 66.0 raw: 66.0 label: held\u226479 ver: v9")))
         b3 = dict(fills); b3.pop("caption_font")
         check("missing fill", "caption_font missing" in (stops(lambda: resolve_inputs(b3, stds)) or ""))
+        os.makedirs("plans/job_instances", exist_ok=True)
+        open("plans/job_instances/DONE1.md", "w").write("---\nlifecycle: DONE\npdf_file: out/u.pdf\n---\n")
+        check("builder refuses DONE dir (A-747)", "DONE output dir is sealed" in (stops(lambda: main(["--instance", "DONE1"])) or ""))
     finally:
         os.chdir(cwd)
     print(f"selftest {'PASS' if not fail else 'FAIL'} {ok}/{ok + fail}")

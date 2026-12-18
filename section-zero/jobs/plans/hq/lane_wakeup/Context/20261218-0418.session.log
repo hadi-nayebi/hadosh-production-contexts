@@ -1,0 +1,13 @@
+session_id: ctx-worker-20261218-0418-19a2da5b
+04:18:52 DECIDE stamp 0418 (scheduled 0417, 0414 exists, avoid collision); session log created
+04:18:52 step 1 RUN sed -n 1,220p plans/job_types/ops/OPS-LANE-WAKEUP.md
+04:19:06 step 1 EXIT 0 read OPS-LANE-WAKEUP v15
+04:19:06 step 2 RUN git fetch repo muse/sz-jobs; asks seen/open/lens; lane_wake claim Context-0418
+04:20:17 step 2 EXIT 0 fetch fb04c7aa; asks open 118 lines; lens allocation; lane_wake exit0 REVIEW PDF-LEGIBILITY-U9-noema-R38 fifth offer, resp-debt 6
+04:20:17 step 3 RUN inspect instance front matter + type deliverable checks
+04:20:43 step 3 EXIT 0 instance SUBMITTED claimed noema-pipeline-next0315 partner ravi-R38 DONE submit fail0 pass checklist 11 panels
+04:20:43 step 4 RUN jobs.py run-checks PDF-LEGIBILITY-U9-noema-R38; sha256 pdf; pdffonts; ls renders; census lifecycles
+04:21:27 step 4 EXIT 0 run-checks 6/6 GREEN sha matches pin sole PatrickHand-Regular renders 4 census CLAIMABLE3 CLAIMED2 SUBMITTED2 IN_REVIEW2; render-1 viewed cover legible score withheld
+04:21:27 DECIDE no new ask: fifth unstamped offer is repeat A-749, aspect repeat A-746, resp-debt repeat A-473; lens allocation finding only
+04:21:27 step 5 RUN assemble TLDR 20261218-0418.md with asks open lines + lens, then jobcommit TLDR-0418
+04:22:01 step 5 EXIT 0 TLDR assembled 61266 bytes asks 118 lens allocation; jobcommit TLDR-0418 next

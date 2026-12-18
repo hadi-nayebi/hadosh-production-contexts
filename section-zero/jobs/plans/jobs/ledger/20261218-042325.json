@@ -1,0 +1,111 @@
+[
+ {
+  "job_id": "MINT-PDF-RAISE10-U8-ravi-R16",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U8-ravi-R16.files/neighbours.txt",
+   "job_instances/PDF-RAISE10-U8-ravi-R16.md"
+  ],
+  "deletes": [],
+  "lines_added": 243,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-RAISE10-U8-ravi-R16",
+  "enqueued_at": 1797585705.383977
+ },
+ {
+  "job_id": "TLDR-B0416",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0416.md",
+   "hq/lane_wakeup/TestB/20261218-0416.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0416 cross-review PDF-LEGIBILITY-U9-noema-R38 verdict-yes evidence",
+  "enqueued_at": 1797585712.2928588
+ },
+ {
+  "job_id": "MINT-PDF-RAISE10-U8-noema-R16",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-RAISE10-U8-noema-R16.files/neighbours.txt",
+   "job_instances/PDF-RAISE10-U8-noema-R16.md"
+  ],
+  "deletes": [],
+  "lines_added": 242,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-RAISE10-U8-noema-R16",
+  "enqueued_at": 1797585713.4928617
+ },
+ {
+  "job_id": "A747-0420",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "core/pdf/build_unit_pdf.py",
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2170.lock",
+   "hq/inbox_ravi/r-2170.md"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-747 seal gates + fresh review U11 PUSH80 atomic seal",
+  "enqueued_at": 1797585717.7626517
+ },
+ {
+  "job_id": "TLDR-0418",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0418.md",
+   "hq/lane_wakeup/Context/20261218-0418.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 149,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 0418 cross-review PDF-LEGIBILITY-U9-noema-R38 fifth offer checks 6/6",
+  "enqueued_at": 1797585722.3797405
+ },
+ {
+  "job_id": "TLDR-0405m",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U8-noema-R16.files/neighbours.txt",
+   "job_instances/PDF-RAISE10-U8-noema-R16.md",
+   "job_instances/PDF-RAISE10-U8-ravi-R16.files/neighbours.txt",
+   "job_instances/PDF-RAISE10-U8-ravi-R16.md",
+   "job_types/_claims/locks/PDF-RAISE10.fix.v10.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint PDF-RAISE10-U8-{ravi,noema}-R16 pass1 clean, pass2 owed noema",
+  "enqueued_at": 1797585769.3941832
+ }
+]

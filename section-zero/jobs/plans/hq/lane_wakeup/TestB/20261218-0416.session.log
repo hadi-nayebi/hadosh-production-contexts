@@ -1,0 +1,20 @@
+session_id: worker-TestB-20261218-0416-a1
+04:19:19 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+04:19:21 step 1 EXIT 0 fresh fetch muse/sz-jobs
+04:19:30 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+04:19:30 step 2 EXIT 0 asks step
+04:19:30 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+04:19:31 step 3 EXIT 0 asks step
+04:19:31 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+04:19:32 step 4 EXIT 0 asks step
+04:20:05 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0416 --side ravi --claim
+04:20:16 step 5 EXIT 0 claim output in scratch/testb-0416-claim.txt
+04:20:33 step 6 RUN read instance R38 + partner + checklist + submit
+04:20:33 step 6 EXIT 0 instance/checklist/submit read
+04:20:43 step 7 RUN jobs.py run-checks PDF-LEGIBILITY-U9-noema-R38; sha256sum pdf; pdffonts; lifecycle scan
+04:20:46 step 7 EXIT 0 checks/sha/fonts/lifecycle read
+04:21:43 DECIDE verdict-yes evidence: checks 6/6, sha exact, 11/11 pass caption 8.06@400 norm 21.77 vs V43 min9, sole PatrickHand not banned, render-2 read cold legible P1-P4, partner DONE equal verdict/rule/font/caption (noema adds fix_type on pass panels, check allows)
+04:21:43 step 8 RUN write plans/hq/lane_wakeup/TestB/20261218-0416.md
+04:21:43 step 8 EXIT 0 TLDR written
+04:21:51 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0416 "TestB 0416 cross-review PDF-LEGIBILITY-U9-noema-R38 verdict-yes evidence" --files plans/hq/lane_wakeup/TestB/20261218-0416.md plans/hq/lane_wakeup/TestB/20261218-0416.session.log --author ravi
+04:21:52 step 9 EXIT 0 jobcommit TLDR-B0416
