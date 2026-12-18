@@ -231,6 +231,12 @@ critique:
   verdict: clean
   note: 'pass1 minting side (critiqued twice: mint_critique audit p0 clean + manual pair read): clean remint of D19-flagged pair after TLDR-2016b mint skill-pin gate; skill_path+skill_sha 7434c0c5 pinned at mint, equal both copies; pair input_sha da63613e identical; source pins rehashed at clone, deps DONE producers, targets side-disjoint, minted_by ravi, accept_output false. Pass 2 owed by noema.'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next2230
+  at: '2026-12-18T01:39:54+00:00'
+  verdict: flagged
+  note: 'pass2 noema targeted FLAGGED: repinned PANEL-IMAGE U9S5P12 REG10 pair pri14; pair identical input_sha 9da63613, equal non-empty skill_sha 47434c0c59c6 both copies BUT does not match sha256 90398693e70a of landed skill file plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md, so D19 skill pin fails - not CLAIMABLE, stays PENDING; source pins 4/4 exact fresh (draft P12 brief+prompt, standards sha256 cd3798bd verified), dep SEG-DRAFT-U9S5-ravi-PROD DONE, draft P12 present, counted_overlays [] correct, targets side-disjoint, type v11, accept_output false, pass1 clean both, no MISSING; owner repin both copies to landed skill sha256 or delete+remint clean, then pass3; no readiness flip faked'
+  side: noema
 history:
 - 2026-12-18T01:24:33+00:00 PLANNED->PENDING minted
 ---

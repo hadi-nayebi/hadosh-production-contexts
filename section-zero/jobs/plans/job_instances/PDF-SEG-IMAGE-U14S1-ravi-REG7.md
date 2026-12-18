@@ -106,7 +106,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U14S1-ravi-REG7
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG7 (graduated PDF-SEG-IMAGE re-tested at the current type version v12; run_kind test, no star, accept_output false, test output not accepted into production; a FAIL reopens
   the type as a proposal to Noema). Input: unit-14 S1, 4 panels P1-P4 (beats B106 | B106.1 | B106.2 | B106.3, two balloons each) from DONE PDF-SEG-DRAFT-U14S1-ravi-PROD and the DONE production plates PDF-PANEL-IMAGE-U14S1P1..P4-ravi-PROD;
@@ -215,6 +215,7 @@ history:
 - 2026-12-18T00:50:47+00:00 CLAIMED->RUNNING
 - 2026-12-18T00:50:47+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-IMAGE-U14S1-ravi-REG7/pages.json
 - 2026-12-18T00:52:42+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-18T01:39:54+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next2230 sample5 0 wrong
 - '2026-12-18T01:38:49+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-18T00:50:47+00:00, age 48m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
@@ -236,6 +237,12 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-18T00:50:47+00:00, age 48m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-18T01:38:49+00:00'
+review:
+  by: noema-pipeline-next2230
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: pages.json and submit in git, segment S1 panel_ids P1 P2 P3 P4 panel_count 4 one full page draft order, silent none exact, 8 balloons verbatim draft U14S1-ravi-PROD bold-keyword only 2 per panel, axis_labels empty exact as draft, panel_images prompt_sha image_sha bound in provenance records P1-P4, submit overlay shas recomputed exact x8, arrangement overlays registered not baked stated, cohesion plate family mixed flagged honestly in submit (P1 warm workshop vs P2-P4 dark-void, pinned DONE inputs) judged not a sample-claim failure; side-review yes, maker Production-1947; verdict yes'
+  at: '2026-12-18T01:39:54+00:00'
+reviewed_at: '2026-12-18T01:39:54+00:00'
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons
