@@ -1,0 +1,26 @@
+session_id: ctx-worker-20261217-2140-a1
+21:41:30 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+21:41:34 step 1 EXIT 0 no output
+21:41:43 step 2 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py seen --job sz-ctx-lane-tldr
+21:41:44 step 2 EXIT 0 seen
+21:41:44 step 3 RUN bash -c python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx2140-asks-open.txt; echo open_exit=$?; wc -l ~/workspace/scratch/ctx2140-asks-open.txt; head -3 ~/workspace/scratch/ctx2140-asks-open.txt
+21:41:44 step 3 EXIT 0 🔴 REPEATED A-100 LANE · Picker deliverables list names P2-plate.png twice (image + composition kinds share path), review check count ambiguous · evidence: Conte
+21:41:44 step 4 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+21:41:44 step 4 EXIT 0 production
+21:41:49 step 5 RUN bash -c python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2140 --side ravi --claim > ~/workspace/scratch/ctx2140-lane_wake.txt 2>&1; echo lane_wake_exit=$?; cat ~/workspace/scratch/ctx2140-lane_wake.txt
+21:41:54 step 5 EXIT 0   report: picked: CRITIQUE PDF-SEG-IMAGE-U4S1-noema-CAL pass 3 — <verdict>
+21:42:02 step 6 RUN bash -c python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-IMAGE-U4S1-noema-CAL > ~/workspace/scratch/ctx2140-audit.txt 2>&1; echo audit_exit=$?; cat ~/workspace/scratch/ctx2140-audit.txt
+21:42:03 step 6 EXIT 0 PDF-SEG-IMAGE-U4S1-noema-CAL                  HELD       p2 C9:pinned v12 < current v13; C46:source [{'path': 'plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/
+21:42:11 step 7 RUN bash -c for f in plans/job_instances/PDF-SEG-IMAGE-U4S1-noema-CAL.md plans/job_instances/PDF-SEG-IMAGE-U4S1-ravi-CAL.md; do echo "== $f"; sed -n "1,60p" "$f" | grep -E "^(instance_id|type_id|type_version|lifecycle|held_on|objective|input_sha|priority|deadline|depends_on|critique)" ; done
+21:42:11 step 7 EXIT 0 type_id: PDF-SEG-IMAGE
+21:42:24 step 8 RUN bash -c grep -nE "^(instance_id|type_version|lifecycle|held_on|objective|input_sha|priority|deadline|depends_on_instances|critique|segment|panel_ids|draft_file):" plans/job_instances/PDF-SEG-IMAGE-U4S1-noema-CAL.md plans/job_instances/PDF-SEG-IMAGE-U4S1-ravi-CAL.md | head -40
+21:42:24 step 8 EXIT 0 plans/job_instances/PDF-SEG-IMAGE-U4S1-ravi-CAL.md:172:draft_file: plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/draft.json
+21:42:31 step 9 RUN python3 plans/core/jobs/jobs.py critique PDF-SEG-IMAGE-U4S1-noema-CAL --pass 3 --by Context --side ravi --verdict flagged --note pass3: audit HELD p2 C9 pinned v12 < current v13, C46 draft/panel sources unpinned (no sha); partner ravi-CAL DONE at v11, noema copy HELD on own draft+panel deps; held_on exact, objective/priority ok; remint/repin pair at v13 same pinned inputs before CLAIMABLE
+21:42:33 step 9 EXIT 0 ENG-COMMIT QUEUED ENG-critique-21423249 1 file(s) 2026-12-17 21:42:33 QUEUED ENG-critique-21423249 catalog/done (rowless): engine critique: PDF-SEG-IMAGE-U4S1-n
+21:42:42 step 10 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C315 --what Remint/repin PDF-SEG-IMAGE-U4S1 CAL pair at v13 same pinned inputs both sides and mint Context claimable work; lane_wake exit5 only critique offered --evidence Context 2140 critique pass3 flagged PDF-SEG-IMAGE-U4S1-noema-CAL audit HELD C9 v12<v13 C46 unpinned draft/panel sources, partner ravi-CAL DONE v11, ENG-critique-21423249 queued
+21:42:42 step 10 EXIT 0 A-593
+21:43:26 DECIDE critique verdict flagged: audit C9/C46 are mint faults, worker does not hand-patch; routed as A-593
+21:43:32 step 11 RUN python3 /home/hatch/workspace/scratch/make_tldr2140.py
+21:43:32 step 11 EXIT 0 /home/hatch/workspace/section-zero/polish/plans/hq/lane_wakeup/Context/20261217-2140.md 96 lines, runs 13
+21:43:45 step 12 RUN python3 plans/context/jobcommit.py TLDR-2140 Context wakeup 2140 picked none critique pass3 flagged PDF-SEG-IMAGE-U4S1-noema-CAL --files plans/hq/lane_wakeup/Context/20261217-2140.md plans/hq/lane_wakeup/Context/20261217-2140.session.log plans/hq/asks.jsonl --author ravi
+21:43:47 step 12 EXIT 0 2026-12-17 21:43:47 QUEUED TLDR-2140 catalog/done (rowless): Context wakeup 2140 picked none critique pass3 flagged PDF-SEG-IMAGE-U4S1-noema-CAL (3 files, depth
