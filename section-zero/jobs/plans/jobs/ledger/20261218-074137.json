@@ -1,0 +1,86 @@
+[
+ {
+  "job_id": "MINT-PDF-FRESH-CHECK-U7-ravi-R42",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U7-ravi-R42.md"
+  ],
+  "deletes": [],
+  "lines_added": 207,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-FRESH-CHECK-U7-ravi-R42",
+  "enqueued_at": 1797597593.7609756
+ },
+ {
+  "job_id": "SPEC-0739a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 630,
+  "lines_removed": 625,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 293",
+  "enqueued_at": 1797597604.6288826
+ },
+ {
+  "job_id": "MINT-PDF-FRESH-CHECK-U7-noema-R42",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U7-noema-R42.md"
+  ],
+  "deletes": [],
+  "lines_added": 207,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-FRESH-CHECK-U7-noema-R42",
+  "enqueued_at": 1797597607.5870905
+ },
+ {
+  "job_id": "TLDR-0734m",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U7-noema-R42.md",
+   "job_instances/PDF-FRESH-CHECK-U7-ravi-R42.md",
+   "job_types/_claims/locks/PDF-FRESH-CHECK.fix.v13.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint PDF-FRESH-CHECK U7 R42 pair pass1 clean PENDING pass2 owed noema; R41 cancelled C62 delete+remint",
+  "enqueued_at": 1797597626.076665
+ },
+ {
+  "job_id": "SWEEP-0741",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0735-resp.md",
+   "hq/team_ravi/production-20261218-0738__production__0738.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

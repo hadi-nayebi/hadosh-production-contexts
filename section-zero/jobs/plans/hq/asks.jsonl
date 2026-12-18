@@ -5106,3 +5106,8 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T12:38:21Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T12:38:22Z"}
 {"ev": "add", "id": "A-835", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "production", "what": "S1/S2/S6 red claimable r0/n0, wait 28m vs work 8m/star, 34 waits over 30m, ledger behind 3: mint owed copies both sides, cut cross-review gap, close or answer designs, reconcile ledger", "evidence": "compute 07:31 git be100cebd4 stars50 instances53 grad9 held64->64 escalated2->0 blocked0 reservoir51 picked5/60m 0/15m run0 review1", "concept": "C147", "ts": "2026-12-18T12:38:41Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T12:39:13Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T12:39:13Z"}
+{"ev": "add", "id": "A-836", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "communication", "what": "Review why TestB 0737 claim instructions file failed the worker safety check and reactivate PDF-RAISE10-U7-ravi-R23 only after that review", "evidence": "TestB 0737 claimed PDF-RAISE10-U7-ravi-R23, instructions read failed safety check, instance sealed BLOCKED unrun", "concept": "C191", "ts": "2026-12-18T12:40:29Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T12:41:23Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T12:41:23Z"}
