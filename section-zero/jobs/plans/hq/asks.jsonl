@@ -6051,3 +6051,10 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T19:12:00Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T19:12:10Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T19:12:10Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T19:14:15Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T19:14:15Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T19:14:49Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T19:14:51Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T19:15:27Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-18T19:15:28Z"}
+{"ev": "add", "id": "A-975", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main blocks cite pending/no r-note 4x this window (LIAISON 13:46, SPRINT 13:46, minute-fix 14:03, panel 14:11); cite post-delivery r-id naming job; n-2957 unanswered", "evidence": "main chat seq135582/135578 pending worker note, seq135900/136083 no noema citation; r-2260/r-2261 cited OK manifesto/dashboard; n-2957 14:09 no r-note names it, r-2262 answers n-2952..2956 only", "concept": "C266", "ts": "2026-12-18T19:15:56Z"}

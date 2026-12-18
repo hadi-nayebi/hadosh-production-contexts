@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-1411",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1411-resp.md",
+   "hq/lane_wakeup/Context/20261218-1411-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1411",
+  "enqueued_at": 1797621329.6701255
+ },
+ {
+  "job_id": "SWEEP-1416",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/production-20261218-1414__production__1414.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
