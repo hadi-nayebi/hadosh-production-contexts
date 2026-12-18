@@ -273,6 +273,27 @@ def write(path, fm, body):
     # require that stamp; until then the state itself is refused.
     if isinstance(fm, dict) and fm.get("lifecycle") in ("SEALED", "LANDED", "CONDENSED"):
         raise SystemExit(f"{fm.get('instance_id')}: lifecycle {fm['lifecycle']} has no evidence-stamping engine — a terminal mark must name its landed commit/condense evidence; keep the instance DONE/REJECTED until that engine exists")
+    # GAPS-0836 C110: PLANNED/PENDING must carry the mint mark at
+    # write(). Census 2026-12-18 08:36: 1094 instances, PLANNED 0,
+    # PENDING 5/5 history PLANNED->PENDING minted + claimed_by/held_on
+    # clear -- clean by convention only. PLANNED is a pre-mint in-memory
+    # state (mint/redo set it, then move() to PENDING/HELD before any
+    # write); planted write() of PLANNED landed an instance no picker,
+    # readiness or review stream ever moves (stream 1/3). Planted
+    # PENDING with no history, and PENDING with stale claimed_by/
+    # held_on, also landed: a fake mint / silently unreleasable job.
+    # Engine writers stamp first (mint/redo/release move via_pending
+    # appends ->PENDING minted|redo|released and clears held_on;
+    # redo pops claimed_by). Repair = mint through the engine, or
+    # stamp the ->PENDING history line and clear stale marks.
+    if isinstance(fm, dict) and fm.get("lifecycle") == "PLANNED":
+        raise SystemExit(f"{fm.get('instance_id')}: lifecycle PLANNED is pre-mint only — a planned job on disk is invisible to picker/readiness; use mint so the PLANNED->PENDING minted mark lands on the instance")
+    if isinstance(fm, dict) and fm.get("lifecycle") == "PENDING":
+        _hist = fm.get("history") if isinstance(fm.get("history"), list) else []
+        if not any(re.search(r"->PENDING\s+\S", str(h)) for h in _hist) \
+                or str(fm.get("claimed_by") or "").strip() \
+                or str(fm.get("held_on") or "").strip():
+            raise SystemExit(f"{fm.get('instance_id')}: lifecycle PENDING with no mint mark or stale claimed_by/held_on — a pending job must carry its ->PENDING minted/redo/released history with claim/wait marks clear; use mint/readiness so the hand-off mark lands on the instance")
     # GAPS-0136 C110: a lifecycle CHANGE on an existing instance must
     # carry its move() history mark. Every move() gate (verdict, claim,
     # seal, readiness, kill, cascade, terminal) is bypassed by hand-
@@ -3039,6 +3060,15 @@ def selftest():
         ok += expect_fail(write, _wp7, {"instance_id": "TERMMARK", "lifecycle": _lc, "history": []}, "body")  # mark-less terminal refused
         ok += expect_fail(write, _wp7, {"instance_id": "TERMMARK", "lifecycle": _lc, "history": [f"t DONE->{_lc} forged"]}, "body")  # forged history still refused: no evidence engine
     assert not os.path.exists(_wp7); ok += 1  # refusals wrote nothing
+    # GAPS-0836 C110: PLANNED/PENDING carry the mint mark at write()
+    _wp8 = os.path.join(_tf.mkdtemp(), "MINTMARK.md")
+    ok += expect_fail(write, _wp8, {"instance_id": "MINTMARK", "lifecycle": "PLANNED", "history": []}, "body")  # pre-mint state on disk refused
+    ok += expect_fail(write, _wp8, {"instance_id": "MINTMARK", "lifecycle": "PENDING", "history": []}, "body")  # mark-less PENDING refused
+    ok += expect_fail(write, _wp8, {"instance_id": "MINTMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING"]}, "body")  # move line without mint note refused
+    ok += expect_fail(write, _wp8, {"instance_id": "MINTMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"], "claimed_by": "w1"}, "body")  # stale claim refused
+    ok += expect_fail(write, _wp8, {"instance_id": "MINTMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"], "held_on": "stale input"}, "body")  # stale wait refused
+    assert not os.path.exists(_wp8); ok += 1  # refusals wrote nothing
+    write(_wp8, {"instance_id": "MINTMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"], "claimed_by": "", "held_on": ""}, "body"); ok += 1  # minted PENDING lands
     # BACKLOG-W2: ESCALATED exits — rehold to HELD (exact held_on note, strikes reset)
     # and kill to INVALIDATED with reason; reasonless both refused, nothing mutated.
     _er = {"instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}
@@ -3289,7 +3319,7 @@ def selftest():
     cap2 = mint("T-FILL", {"instance_id": "CAP2", "objective": "cap", "source": [{"path": os.path.join(d, "src", "t.md")}],
                         "target_files": ["cap2.json"], "target_paths": ["/x"], "scope": {"unit": "u9"},
                         "held_on": "unit-of-five cap: waits"})
-    _p, _fm, _b = inst_path("CAP2"), *read(inst_path("CAP2")); _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->PENDING fixture"); _fm["lifecycle"] = "PENDING"; write(_p, _fm, _b)
+    _p, _fm, _b = inst_path("CAP2"), *read(inst_path("CAP2")); _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->PENDING fixture"); _fm["lifecycle"] = "PENDING"; open(_p, "w").write("---\n" + yaml.safe_dump(_fm, sort_keys=False) + "---\n" + _b)  # GAPS-0836 messy legacy fixture: write() now refuses PENDING+stale held_on, readiness must still re-HELD it
     assert "CAP2" not in readiness("/") and read(inst_path("CAP2"))[0]["lifecycle"] == "HELD"; ok += 1  # queueR111 PENDING cap-hold -> HELD
     cap3 = mint("T-FILL", {"instance_id": "CAP3", "objective": "cap", "source": [{"path": os.path.join(d, "src", "t.md")}],
                         "target_files": ["cap3.json"], "target_paths": ["/x"], "scope": {"unit": "u10"}})

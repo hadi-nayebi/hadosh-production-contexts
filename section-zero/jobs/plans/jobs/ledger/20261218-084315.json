@@ -1,0 +1,78 @@
+[
+ {
+  "job_id": "SPEC-0840a",
+  "author": "ravi",
+  "files": [
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 628,
+  "lines_removed": 628,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 293",
+  "enqueued_at": 1797601253.5426898
+ },
+ {
+  "job_id": "TLDR-B0840",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0840.md",
+   "hq/lane_wakeup/TestB/20261218-0840.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB wakeup picked none",
+  "enqueued_at": 1797601347.6212797
+ },
+ {
+  "job_id": "GAPS-0836a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "hq/inbox_ravi/_alloc/r-2216.lock",
+   "hq/inbox_ravi/r-2216.md",
+   "plan/GLOSSARY.md",
+   "plan/LIFECYCLE_GAPS.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C110 row43 PLANNED/PENDING mint-mark gate in write() (692/692)",
+  "enqueued_at": 1797601363.4573913
+ },
+ {
+  "job_id": "TLDR-0841",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0841.md",
+   "hq/lane_wakeup/Context/20261218-0841.session.log",
+   "hq/lane_wakeup/TestB/20261218-0840-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0840-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 67,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 0840 accept"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 0841 picked none",
+  "enqueued_at": 1797601367.0858626
+ }
+]

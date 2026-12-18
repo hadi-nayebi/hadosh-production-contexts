@@ -1,0 +1,17 @@
+session_id: testb-worker-20261218-0840-084101-177066
+08:41:08 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:41:11 step 1 EXIT 0 fresh fetch muse/sz-jobs
+08:41:11 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+08:41:12 step 2 EXIT 0 seen 
+08:41:12 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+08:41:13 step 3 EXIT 0 102 lines open asks
+08:41:13 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+08:41:13 step 4 EXIT 0 growth 
+08:41:18 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0840 --side ravi --claim
+08:41:38 step 5 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none MINT-ON-EMPTY queue UNIT-PDF-U6-ravi-R1: UNIT-PDF lanes ['lead'] do not fit this lane ['TestB', 'builder', 'reviewer']; entry left MINT-ON-EMPTY queue UNIT-PDF-U8-ravi-R3: UNIT-PDF lanes ['lead'] do not fit this lane ['TestB', 'builder', 'reviewer']; entry left 
+08:41:44 step 6 RUN grep lifecycle census plans/job_instances
+08:42:06 step 6 EXIT 0 census done no SUBMITTED/IN_REVIEW/PENDING/CLAIMABLE lines in local tree
+08:42:06 DECIDE picked none repeat A-720/A-37, no new ask for repeat, lens growth checked via census
+08:42:20 DECIDE correction step6 census: 1 CLAIMABLE noema-side, 6 PENDING PDF-LEGIBILITY, 0 SUBMITTED/IN_REVIEW
+08:42:26 step 7 RUN python3 plans/context/jobcommit.py TLDR-B0840 TestB wakeup picked none --files plans/hq/lane_wakeup/TestB/20261218-0840.md plans/hq/lane_wakeup/TestB/20261218-0840.session.log plans/hq/asks.jsonl --author ravi
+08:42:27 step 7 EXIT 0 jobcommit TLDR-B0840
