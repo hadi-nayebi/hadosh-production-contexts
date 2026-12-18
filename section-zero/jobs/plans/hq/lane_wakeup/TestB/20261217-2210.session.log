@@ -1,0 +1,23 @@
+session_id: testb-worker-2210-56396b6e
+22:10:23 step 1 RUN git fetch repo muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev pair
+22:10:36 step 1 EXIT 0 fetch ok FETCH_HEAD 1b9b1535a; prev 2207 picked none exit4 resp exists
+22:10:36 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2210 --side ravi --claim
+22:11:00 step 2 EXIT 0 CLAIMED PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3 INJECTED history 5 lines 6 files resp-debt 2 review-deadline refused 12 unreadable
+22:11:00 step 3 RUN read instructions file /home/hatch/workspace/scratch/claims/TestB-2210-PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3.md in full
+22:12:00 step 3 EXIT 0 history 6 files read; ref present 1593x890 sha matches; standards sha matches; prior kills were missing ref/timeout, avoided by verifying ref first
+22:12:00 step 4 RUN media.image_gen edit u4p2-P1-ref.png -> plate 1920x1080 no text
+22:13:11 step 4 EXIT 0 plate generated 1920x1080, viewed: tray/boat/teal object/book/cards kept, no text, no split
+22:13:11 step 5 RUN python3 ~/workspace/scratch/testb-2210-overlay.py (D40 overlay method scaled to 1920x1080)
+22:13:49 step 5 EXIT 0 overlay ok mask 153418px final viewed balloon/card/labels legible
+22:13:49 step 6 RUN deliverable checks image/composition/overlay/provenance/submit
+22:14:25 step 6 EXIT 0 checks 5/5 comp 0.715 halo 0.0376 seam 0.381 inset 0.643
+22:14:25 step 7 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+22:14:54 step 7 EXIT 0 70 open asks lens production
+22:14:54 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3 --output plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3/P1.png --by TestB-2210
+22:15:41 step 8 EXIT 0 sealed SUBMITTED own 4.1 engine queued ENG-seal-22145544
+22:15:41 DECIDE repeat asks A-552/A-464 not reworded, no new ask, picked work so no A-37
+22:15:41 step 9 RUN write TLDR 20261217-2210.md + critique twice
+22:15:41 step 9 EXIT 0 bound lines once, checks 5/5, queued TLDR-B2210
+22:15:41 step 10 RUN python3 plans/context/jobcommit.py TLDR-B2210 "TestB wakeup 2210 PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3" --files plans/hq/lane_wakeup/TestB/20261217-2210.md plans/hq/lane_wakeup/TestB/20261217-2210.session.log plans/hq/asks.jsonl --author ravi
+22:15:58 step 10 EXIT 35 jobcommit refused: instance+deliverables must be in --files, retry with them
+22:15:58 step 11 RUN jobcommit TLDR-B2210 with instance plate image mask provenance submit TLDR session asks

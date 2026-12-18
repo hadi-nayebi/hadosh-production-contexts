@@ -1,0 +1,19 @@
+session_id: ctx-worker-20261217-2210-181615
+22:10:33 step 1 RUN cd ~/workspace/section-zero/polish; read OPS-LANE-WAKEUP v15; previous wakeup 2205
+22:10:45 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read; prev 2205 picked-none exit4, resp 2202 exists, 2205 resp debt
+22:10:45 step 2 RUN git fetch muse/sz-jobs; asks seen/open/lens; lane_wake --claim
+22:10:59 step 2 EXIT 0 fetch 1b9b1535a; asks open 87 lines; lens truth
+22:10:59 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2210 --side ravi --claim
+22:11:10 step 3 EXIT 0 lane_wake output saved scratch
+22:11:27 step 4 RUN read instance+history files; verify sources; ls target dir
+22:12:24 step 4 EXIT 0 claimed_by Context-2210; ref 1593x890 sha256 a4b9c695; standards sha matches; history 6 files read; prior R1 method noted, new plate required
+22:12:24 DECIDE generate plate image-to-image verbatim prompt from R1 provenance adapted CAL3, no text, then overlay balloon+card from approved pixels
+22:13:27 step 5 RUN media.image_gen plate 1920x1080; viewed: one scene no text composition kept
+22:13:27 step 6 RUN overlay script pilot P2 window/box scaled to 1920x1080
+22:13:57 step 6 EXIT 0 overlay mask 359125px card scaled; final viewed balloon+card legible no halo fringe seen
+22:13:57 step 7 RUN write provenance+submit; run 5 deliverable checks verbatim
+22:14:42 step 7 EXIT 0 checks 5/5 comp0.748 halo0.0277 seam0.350 inset0.462
+22:14:43 step 8 RUN jobs.py seal PDF-PANEL-IMAGE-u4p2-P2-ravi-CAL3 --by Context-2210
+22:15:00 step 8 EXIT 0 seal SUBMITTED own 3.6 queued ENG-seal-22144314
+22:15:00 step 9 RUN write TLDR 2210 with asks open verbatim; jobcommit TLDR-2210
+22:15:36 step 9 EXIT 0 TLDR written asks87 lens truth

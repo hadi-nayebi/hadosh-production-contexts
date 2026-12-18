@@ -1,0 +1,116 @@
+[
+ {
+  "job_id": "ENG-seal-22145544",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3.files/submit.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3/P1-mask.png",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3/P1-plate.png",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3/P1.png",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3/P1.provenance.txt"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3, P1-plate., P1., P1.provenance., submit, P1-mask.",
+  "enqueued_at": 1797563699.4731038
+ },
+ {
+  "job_id": "TLDR-2210",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2210.md",
+   "hq/lane_wakeup/Context/20261217-2210.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 124,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2210 PDF-PANEL-IMAGE-u4p2-P2-ravi-CAL3 submitted checks 5/5",
+  "enqueued_at": 1797563739.677116
+ },
+ {
+  "job_id": "TLDR-B2210",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-2210.md",
+   "hq/lane_wakeup/TestB/20261217-2210.session.log",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3.files/submit.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3/P1-mask.png",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3/P1-plate.png",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3/P1.png",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3/P1.provenance.txt"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB wakeup 2210 PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 2210 PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3",
+  "enqueued_at": 1797563759.288989
+ },
+ {
+  "job_id": "LIAISON-2213",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261217-2215-2__liaison__2215.md",
+   "hq/team_ravi/liaison-20261217-2215__liaison__2215.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 22:13 audit n-2737 brief",
+  "enqueued_at": 1797563761.457581
+ },
+ {
+  "job_id": "MINT-PDF-LEGIBILITY-U12-ravi-R31",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R31.md"
+  ],
+  "deletes": [],
+  "lines_added": 267,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-LEGIBILITY-U12-ravi-R31",
+  "enqueued_at": 1797563776.3413866
+ },
+ {
+  "job_id": "SWEEP-2216",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2100.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

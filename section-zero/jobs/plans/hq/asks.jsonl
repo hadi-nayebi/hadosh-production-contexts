@@ -3921,3 +3921,4 @@
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "communication", "ts": "2026-12-18T03:14:09Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T03:14:25Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T03:14:25Z"}
+{"ev": "add", "id": "A-609", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "Hadi 22:11/22:12 sent r-2093/r-2098 but share_hadi ledger UNSHARED f135d87b/9712193c; register shares", "evidence": "share_hadi check UNSHARED both 22:15; r-2093/r-2098 verbatim exist", "concept": "C247", "ts": "2026-12-18T03:15:38Z"}

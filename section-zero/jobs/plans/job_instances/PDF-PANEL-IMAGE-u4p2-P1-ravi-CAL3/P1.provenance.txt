@@ -1,0 +1,14 @@
+prompt: image-to-image from composition_ref exact layout, one painted graphic-novel panel, warm wooden workshop table, mint tray with cream gridded surface, green axes, wooden triangular pointer, white boat miniature, teal covered object on oval plate, red book and leaf/key cards at left, ink outlines cel tones one warm light contact shadows, balloon/card/axis labels removed calm zones, no text letters numbers, nothing added removed or moved, 1920x1080, attempt 1
+model: Muse media.image_gen (image model, no model name exposed to worker)
+seed_or_id: 4c2adc4b-ec8e-4448-8883-36e8598339d7
+plan_row: PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3
+cite: plans/context/units/unit-04-APPROVED-v7.pdf page 2 panel P1 via plans/context/units/panel-refs/u4p2-P1-ref.png
+ref_kind: approved_panel
+composition_ref: plans/context/units/panel-refs/u4p2-P1-ref.png
+composition_ref_sha: ceb6f9419227d3434eaca3a392e9698344062d1c9ce8c17906f56d0b488ecf2b
+plate_sha: bbfd28f5538f28714863a8f9df1045ae5445bd1ba9e7e4a6b9e68b45c3ee0b08
+image_sha: 6ebee0ed6f241dc2d428b7f5b030d035ee85ed0cb3fa73882a8350bf92161bc5
+counted_overlays: []
+count_key: rig_arrow_count
+prompt_strike: []
+standards_sha: cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d

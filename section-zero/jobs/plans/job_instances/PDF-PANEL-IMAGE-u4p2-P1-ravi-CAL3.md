@@ -123,7 +123,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3
 type_version: 11
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PANEL-IMAGE v11 CAL3 approved_panel panel P1 unit-04 page 2 (ravi side, same input both sides): remake approved panel, composition from composition_ref plans/context/units/panel-refs/u4p2-P1-ref.png,
   balloons/cards/labels overlaid from approved pixels, no look score (D41). CALIBRATION C173 (Hadi 2026-12-16 12:53+13:54; no star, no production): current-version calibration round scored by cal_verdict
@@ -170,8 +170,8 @@ claimed_at: '2026-12-18T03:10:47+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T03:14:55+00:00'
+own_minutes: 4.1
 attempts: 0
 side: ravi
 priority: 30
@@ -257,8 +257,12 @@ history:
 - 2026-12-18T02:38:07+00:00 PLANNED->PENDING minted
 - 2026-12-18T03:09:44+00:00 PENDING->CLAIMABLE inputs ready pass3 clean noema-pipeline-next2215
 - 2026-12-18T03:10:47+00:00 CLAIMABLE->CLAIMED by TestB-2210
+- 2026-12-18T03:14:55+00:00 CLAIMED->RUNNING
+- 2026-12-18T03:14:55+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3/P1.png
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 kill_at: '2026-12-18T03:30:47+00:00'
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3/P1.png
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
