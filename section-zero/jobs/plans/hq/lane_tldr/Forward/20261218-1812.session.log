@@ -1,0 +1,7 @@
+session_id: fwd1812-20261218-empty-lane
+RUN sync.py exit 0 head a7b29f976ef8f4ae03275c75d001caca7db959bc quota 4779 compare cd6438cb..a7b29f97 3 commits 16 files 0 instance_changed
+RUN probe.py exit 0 n-3004 + Reviews1808 read; code-search claimable noema 0 (unreliable, branch not indexed)
+RUN probe2.py exit 0 REG13 noema SUBMITTED Forward-1751; REG13 ravi CLAIMABLE side ravi
+DECIDE picked none: no CLAIMABLE side:noema builder; PIPELINE claimable-ahead noema-builder 0 + instance-change chain since census only REG13 pair promoted, REG12 held/invalidated, APPLY held
+DECIDE queue WAKEUP+session TLDR-1812 for main batcher; lane lands claim/seal/review/resp only, nothing claimable to claim
+SKIP side:ravi REG13 CLAIMABLE never picked; lane never mints

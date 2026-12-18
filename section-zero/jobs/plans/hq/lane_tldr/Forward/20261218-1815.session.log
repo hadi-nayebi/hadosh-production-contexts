@@ -1,0 +1,6 @@
+session_id: fwd1815-20261218-empty-lane
+RUN sync.py exit 0 head a7b29f976ef8f4ae03275c75d001caca7db959bc quota 4771 identical to 1812 head 0 changed files
+RUN grep REG13 pair + lanes + TLDR shape exit 0 noema SUBMITTED Forward-1751 ravi CLAIMABLE side ravi Forward builder max_claimed 1
+DECIDE picked none: no CLAIMABLE side:noema builder; head unchanged proves 1812 pick state still holds, PIPELINE claimable-ahead noema-builder 0
+DECIDE queue WAKEUP+session TLDR-1815 for main batcher; lane lands claim/seal/review/resp only, nothing claimable to claim
+SKIP side:ravi REG13 CLAIMABLE never picked; lane never mints
