@@ -1,0 +1,26 @@
+session_id: prod-worker-20261218-0500-4d8f2a
+05:00:12 step 1 RUN date; ls OPS-LANE-WAKEUP.md ASK_CONTRACT.md MULTITASKING.md
+05:00:12 step 1 EXIT 0 stamp 20261218-0500, files present
+05:00:20 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15)
+05:00:20 step 2 EXIT 0 worker layer: pick, execute, seal, commit, report; never review own output
+05:00:25 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:00:27 step 3 EXIT 0 FETCH_HEAD 8d72b8ef82 batch 04:59:03
+05:00:35 step 4 RUN read plans/AGENTS.md + plans/job_types/AGENTS.md
+05:00:35 step 4 EXIT 0 house rules read
+05:00:40 step 5 RUN ls lane_wakeup/Production; asks.py seen/open/lens --job sz-prod-lane-tldr
+05:00:41 step 5 EXIT 0 previous 0454 + resp present; 86 open asks; lens allocation
+05:00:45 step 6 RUN read 20261218-0454.md wakeup report
+05:00:45 step 6 EXIT 0 prior BLOCKED R17 mint flaw, 5 cross-reviews owed, resp-debt 3
+05:00:46 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0500 --side ravi --run-kind production --claim
+05:00:52 step 7 EXIT 4 NONE claimable; SKIPPED PDF-RAISE10-U8-noema-R17 side noema != ravi; Review instead 5 cross-reviews; ESCALATION resp-debt debt=3 oldest 20261218-0110; kill-scan undecided x3 noema
+05:01:00 step 8 RUN read 20261218-0451.md + 20261218-0454-resp.md; grep lifecycle/run_kind of 5 review instances + R17 pair
+05:01:00 step 8 EXIT 0 5 reviews SUBMITTED test noema; ravi R17 BLOCKED, noema R17 CLAIMABLE same flawed pin; 0454 resp exit: none a1-a3 routed
+05:01:10 step 9 RUN census production instances; jobs.py run-checks x5 offered cross-reviews
+05:02:05 step 9 EXIT 0 production DONE 266 HELD 37 (PANEL-IMAGE 18 ASSEMBLE 9 SEG-IMAGE 8 SEG-DRAFT 2) CLAIMABLE 0 SUBMITTED 0; R39 GREEN R38 GREEN, R7 FAIL missing resp session log, REG17 FAIL cite-root unprovisioned, SEG-DRAFT-U7S1 FAIL balloons shell syntax
+05:02:10 step 10 RUN census recount full front matter; grep SEG-DRAFT check failure; ls 0446/0110/0223 resp files; parse asks_open ages
+05:02:10 step 10 EXIT 0 census confirmed; balloons_effects_briefs exit 2 /bin/sh Syntax error "(" unexpected; all 3 resp files absent; 86 open asks A-123..A-769
+05:02:30 step 11 RUN asks.py add WORKER C407 repair 0454 resp + stamp 5 cross-reviews
+05:02:30 step 11 EXIT 0 A-770
+05:02:35 step 12 DECIDE picked none is caught-up (production owed-and-unminted: none; 0 claimable, 37 HELD) so no MINT ask; wake is not idle: 5 cross-reviews + resp-debt listed for PART B to stamp this response, capacity to graduation support
+05:03:00 step 13 RUN write 20261218-0500.md + session log; jobcommit TLDR-P0500
+05:03:00 step 13 EXIT 0 see TLDR commit line (queued is not landed)
