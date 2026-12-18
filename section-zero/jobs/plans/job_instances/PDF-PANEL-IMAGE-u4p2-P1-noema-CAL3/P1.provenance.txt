@@ -1,0 +1,16 @@
+prompt: image-to-image from composition_ref exact layout, one painted graphic-novel panel 1920x1080, warm wooden workshop table, mint tray cream gridded surface green axes, white boat miniature, wooden triangular pointer, teal covered object on oval plate, red book and leaf/key cards at left, ink outlines cel tones one warm light contact shadows, balloon/card/axis labels removed calm zones, no text letters numbers, nothing added removed or moved
+model: Muse media.image_gen (image model, no model name exposed to worker)
+seed_or_id: 56226f5b-a0e6-4f95-a664-c7e5818ae660
+plan_row: PDF-PANEL-IMAGE-u4p2-P1-noema-CAL3
+cite: plans/context/units/unit-04-APPROVED-v7.pdf page 2 panel P1 via plans/context/units/panel-refs/u4p2-P1-ref.png
+ref_kind: approved_panel
+composition_ref: plans/context/units/panel-refs/u4p2-P1-ref.png
+composition_ref_sha: ceb6f9419227d3434eaca3a392e9698344062d1c9ce8c17906f56d0b488ecf2b
+plate_sha: d98934c14264b0a5896a3269094f77b37afb6935bfb384fc9d44a6d60bd1dff2
+image_sha: f517212297c3170e37eddc8dfc90f4249fee4904b26d0b1b1764dde0aab3ab75
+counted_overlays: []
+count_key: rig_arrow_count
+prompt_strike: []
+standards_file: plans/context/STANDARDS.draft.json
+standards_sha: cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d
+overlay: balloon + [6, 2] card + History/Size labels composited from approved pixels (cream/ink mask boxes scaled to 1920x1080, hole-filled dilated feathered), union mask P1-mask.png
