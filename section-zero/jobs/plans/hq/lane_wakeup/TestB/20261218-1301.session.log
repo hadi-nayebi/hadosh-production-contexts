@@ -1,0 +1,15 @@
+session_id: testb-worker-20261218-1301-a7f52d6b
+13:01:58 step 1 RUN read OPS-LANE-WAKEUP v15 + prev 1258 TLDR/resp; git fetch muse/sz-jobs
+13:01:58 step 1 EXIT 0 prev 1258 paired resp exists; fresh head a704c35f88
+13:02:02 step 2 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+13:02:03 step 2 EXIT 0 asks seen/open/lens captured
+13:02:19 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1301 --side ravi --claim
+13:02:36 step 3 EXIT 0 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+13:02:42 step 4 RUN read REVIEW instance/report/partner + fresh git presence
+13:02:55 step 4 EXIT 0 report picked-none Execute1231, instance IN_REVIEW claimed Execute-1231 side_review yes, partner ravi-R13 DONE Context-1238
+13:02:55 step 5 RUN python3 plans/core/jobs/jobs.py run-checks OPS-LANE-WAKEUP-noema-R13; sha256 skill; git FETCH_HEAD presence
+13:03:26 step 5 EXIT 0 run-checks 2/2 GREEN, skill_sha matches file+partner, report+instance+session log at FETCH_HEAD 6b68995287, SKIP explained lead allocation
+13:03:26 DECIDE cross-review evidence supports yes stamp by agent (worker never stamps); findings are repeats A-70/A-818/A-951, no new ask
+13:04:04 step 6 RUN write TLDR plans/hq/lane_wakeup/TestB/20261218-1301.md
+13:04:04 step 6 EXIT 0 TLDR written
+13:04:04 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1301 "TestB 1301 cross-review WAKEUP-noema-R13" --files plans/hq/lane_wakeup/TestB/20261218-1301.md plans/hq/lane_wakeup/TestB/20261218-1301.session.log plans/hq/asks.jsonl --author ravi

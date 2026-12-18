@@ -1,0 +1,9 @@
+session_id: prod-1302-1797616941
+13:02:36 step 1 RUN asks seen/open/lens
+13:02:36 step 1 EXIT 0 open many growth lens
+13:02:36 step 2 RUN git fetch + lane_wake --claim
+13:03:17 step 2 EXIT 4 lane_wake NONE claimable, skipped RESPOND-ravi-R15 lane Context, review instead WAKEUP-noema-R13, resp-debt 3
+13:03:17 step 3 RUN census + fresh state WAKEUP-noema-R13/RESPOND R15
+13:03:17 step 3 EXIT 0 production DONE266 HELD37 claimable0 submitted0; WAKEUP-noema-R13 IN_REVIEW fresh 6b689952, ravi cross-review owed; RESPOND-ravi-R15 CLAIMABLE lane Context, noema-R15 SUBMITTED
+13:03:17 DECIDE picked none caught up, no MINT ask, cross-review listed for PART B stamp
+13:03:17 step 4 RUN jobcommit TLDR-P1302

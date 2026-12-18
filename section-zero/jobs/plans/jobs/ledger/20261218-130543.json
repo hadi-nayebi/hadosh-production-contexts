@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "MANIFESTO-1302",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/TIME_LEDGER_HISTORY.jsonl",
+   "hq/asks.jsonl",
+   "hq/team_ravi/manifesto-20261218-1302__manifesto__1302.md",
+   "manifesto/20261218-13.md"
+  ],
+  "deletes": [],
+  "lines_added": 93,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 13:00 streams mint8 approve8 picked8 review7 xrev6 stars52 pusher restarted",
+  "enqueued_at": 1797616964.6630688
+ },
+ {
+  "job_id": "CLAIM-Context-1302",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-ravi-R15.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim OPS-LANE-RESPOND-ravi-R15 by Context-1302 before work",
+  "enqueued_at": 1797616985.9911945
+ },
+ {
+  "job_id": "TLDR-P1302",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1302.md",
+   "hq/lane_wakeup/Production/20261218-1302.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1302 wakeup picked none caught up xrev owed",
+  "enqueued_at": 1797616999.7929978
+ },
+ {
+  "job_id": "TLDR-B1301",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1301.md",
+   "hq/lane_wakeup/TestB/20261218-1301.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1301 cross-review WAKEUP-noema-R13",
+  "enqueued_at": 1797617045.663532
+ },
+ {
+  "job_id": "SWEEP-1305",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-1301__context__1301.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
