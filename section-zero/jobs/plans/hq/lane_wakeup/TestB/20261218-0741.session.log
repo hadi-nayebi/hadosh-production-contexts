@@ -1,0 +1,10 @@
+session_id: worker-testb-20261218-0741-bbd73e90
+07:42:26 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + read prev 0737 pair + OPS-LANE-WAKEUP v15
+07:42:28 step 1 EXIT 0 fresh head fetched, prev 0737 pair on disk, type v15 read
+07:42:33 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open --job sz-testb-lane-tldr; lens --job sz-testb-lane-tldr --next
+07:43:12 step 2 EXIT 0 seen ok, 102 open ask lines oldest A-37 480 runs, lens production
+07:43:12 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0741 --side ravi --claim
+07:43:52 step 3 EXIT 4 NONE claimable, 5 UNIT-PDF lead-only, PDF-RAISE10-U7-noema-R23 side-skipped, blocked own PDF-RAISE10-U7-ravi-R23
+07:43:52 DECIDE picked none MINIMAL, repeat A-720/A-614/A-37 and A-836, no new ask for a repeat, lens production
+07:44:43 step 4 RUN write TLDR 20261218-0741.md + jobcommit TLDR-B0741
+07:44:50 step 4 EXIT 0 TLDR written, jobcommit QUEUED TLDR-B0741 depth 1

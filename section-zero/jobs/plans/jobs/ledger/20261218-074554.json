@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-B0741",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0741.md",
+   "hq/lane_wakeup/TestB/20261218-0741.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0741 picked none exit4, 5 UNIT-PDF lead-only, blocked R23 repeat A-720/A-836",
+  "enqueued_at": 1797597884.1561852
+ },
+ {
+  "job_id": "TLDR-0743",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0741-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0741-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0741 accept",
+  "enqueued_at": 1797597915.133891
+ }
+]
