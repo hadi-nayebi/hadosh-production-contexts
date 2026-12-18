@@ -1,0 +1,15 @@
+session_id: prod-worker-2019-1797556777
+20:19:50 step 1 RUN git fetch + asks seen/open/lens
+20:19:53 step 1 EXIT 0 fetched, asks open saved prev
+20:20:03 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2019 --side ravi --run-kind production --claim
+20:20:33 step 2 EXIT 0 claimed PDF-SEG-DRAFT-U12S7-noema-REG8 other-side 32m
+20:20:33 step 3 RUN read instance + history files + sources
+20:21:10 step 3 EXIT 0 sources all match pinned shas, S7 P15/B102.2 P16/B102.3 no consolidations
+20:21:10 step 4 RUN write draft.json briefs prompts submit.md via python
+20:21:24 step 5 RUN deliverable checks from instance front matter
+20:21:59 step 5 RUN jobs.py run-checks --live PDF-SEG-DRAFT-U12S7-noema-REG8
+20:22:36 step 6 RUN jobs.py seal PDF-SEG-DRAFT-U12S7-noema-REG8 --output draft.json
+20:23:21 step 5 EXIT 0 checks 5/5 substance, check2 shell exit2 A-177
+20:23:21 step 6 EXIT 0 sealed SUBMITTED ENG-seal-20223774 queued
+20:23:21 DECIDE other-side REG8 run, production caught up, no new ask (A-177/A-547 cover findings)
+20:23:21 step 7 RUN write TLDR + jobcommit TLDR-P2019
