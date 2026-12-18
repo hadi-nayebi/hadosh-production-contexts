@@ -4738,3 +4738,10 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T10:14:42Z"}
 {"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T10:15:02Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-18T10:15:03Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T10:15:22Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T10:15:22Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T10:16:50Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T10:16:50Z"}
+{"ev": "add", "id": "A-775", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0510 resp (exit: none, a1-a4 routed Ravi-main, no lesson/diagnosis, resp not at remote head) and stamp 2 offered cross-reviews: REG16 GREEN, diagnose SEG-DRAFT-U7S1 balloons shell syntax; paired resp exit pass+lesson or fail+diagnosis, gates exit 0", "evidence": "Production 0515 lane_wake exit4 NONE claimable, offered PDF-SEG-CONTEXT-U11S5-noema-REG16+PDF-SEG-DRAFT-U7S1-noema-REG1 both SUBMITTED, checks rerun REG16 GREEN SEG-DRAFT FAIL balloons exit2 shell syntax, 20261218-0510-resp.md exit: none and absent at remote 72425e6439; R39 DONE and R7 REJECTED since 0510; same class A-766/A-767/A-770/A-771/A-774", "concept": "C407", "ts": "2026-12-18T10:17:05Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T10:17:17Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T10:17:17Z"}

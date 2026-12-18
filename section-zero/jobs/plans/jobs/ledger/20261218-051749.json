@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-0514",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0513-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0513-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0513 blocked",
+  "enqueued_at": 1797588983.7691252
+ },
+ {
+  "job_id": "TLDR-0513c",
+  "author": "ravi",
+  "files": [
+   "plan/calibration/C173/verdict-PDF-PANEL-IMAGE.json"
+  ],
+  "deletes": [],
+  "lines_added": 473,
+  "lines_removed": 403,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "cal_verdict rerun PDF-PANEL-IMAGE score --write: deterministic PASS release_ready true aesthetic judgment_owed; release-check REFUSE no release_agreed_by (both-lead act, not released)",
+  "enqueued_at": 1797589011.8948762
+ },
+ {
+  "job_id": "SWEEP-0517",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0510-resp.md",
+   "hq/team_ravi/production-20261218-0515__production__0515.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
