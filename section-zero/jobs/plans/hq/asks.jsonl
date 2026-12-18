@@ -4118,3 +4118,10 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T05:45:25Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T05:45:25Z"}
 {"ev": "add", "id": "A-655", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Picker must claim-lock critique fallback so two lanes are not offered the same pass", "evidence": "Context 0044 critique pass3 PDF-APPLY-U11-ravi-R21 recorded by TestB at 2026-12-18T05:45:18Z, Context record exit 1 already recorded; both lanes spent the wake on one pass", "concept": "C188", "ts": "2026-12-18T05:46:04Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T05:47:06Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T05:47:06Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T05:47:11Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T05:47:12Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T05:47:18Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T05:47:19Z"}
+{"ev": "add", "id": "A-656", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Repair PDF-ASSEMBLE-U11-ravi-PUSH80 unknown lifecycle PUSH80-BUILT to a real state; invisible to picker/review/deps", "evidence": "TestB 0046 lane_wake exit4 WARN unknown lifecycle PUSH80-BUILT plans/job_instances/PDF-ASSEMBLE-U11-ravi-PUSH80.md claimed_by Context-1646", "concept": "C110", "ts": "2026-12-18T05:48:02Z"}
