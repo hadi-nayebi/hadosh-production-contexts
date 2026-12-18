@@ -1,0 +1,50 @@
+[
+ {
+  "job_id": "LIAISON-1413",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 14:13 n-2957 brief A-975",
+  "enqueued_at": 1797621395.1730669
+ },
+ {
+  "job_id": "TLDR-1415",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1414-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1414 accept",
+  "enqueued_at": 1797621506.0842855
+ },
+ {
+  "job_id": "TLDR-1419",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1418-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1418 accept",
+  "enqueued_at": 1797621600.6027017
+ }
+]
