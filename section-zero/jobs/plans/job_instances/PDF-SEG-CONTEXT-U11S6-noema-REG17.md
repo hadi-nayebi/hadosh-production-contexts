@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S6-noema-REG17
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG17 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-11 S6 (single panel P14, beat B098.3) from DONE PDF-SEGMENT-U11-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-11 S6 (earlier unit-11: S3 REG9, S5 REG16). Owed work: production
@@ -109,6 +109,15 @@ claimed_at: '2026-12-18T09:25:01+00:00'
 done_at: '2026-12-18T09:25:01+00:00'
 own_minutes: 7
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U11S6-noema-REG17/context_pack.md
+side_review:
+  by: noema-pipeline-next0385
+  verdict: 'yes'
+  evidence: closing S6 index 6/6 single panel P14 beat B098.3 verbatim, exactly one Purpose same-word catch, standards T1-T4 V1-V44, carry_in S5 direction hand-off
+  at: '2026-12-18T10:05:06+00:00'
+side_reviews:
+- by: noema-pipeline-next0385
+  verdict: 'yes'
+  at: '2026-12-18T10:05:06+00:00'
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -154,6 +163,7 @@ history:
 - 2026-12-18T09:12:41+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0330
 - 2026-12-18T09:25:01+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0340 pri13
 - 2026-12-18T09:25:01+00:00 CLAIMED->SUBMITTED context pack unit-11 S6 P14 B098.3 purpose1 cites head sha standards T1-T4 V1-V44 pdf_checks context clean except cite root unprovisioned note PASS
+- 2026-12-18T10:05:06+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0385 non-maker, seal sampled: closing S6 index 6/6 single panel P14 beat B098.3 verbatim, exactly one Purpose same-word catch, standards T1-T4 V1-V44, carry_in S5 direction hand-off
 maker_run: noema-pipeline-next0340
 held_since: ''
 ---
