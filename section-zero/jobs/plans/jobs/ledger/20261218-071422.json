@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-0659",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0658-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0658-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0658 accept",
+  "enqueued_at": 1797595971.348589
+ },
+ {
+  "job_id": "CLAIM-Production-0712",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R40.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U7-ravi-R40 by Production-0712 before work",
+  "enqueued_at": 1797595980.7606263
+ }
+]
