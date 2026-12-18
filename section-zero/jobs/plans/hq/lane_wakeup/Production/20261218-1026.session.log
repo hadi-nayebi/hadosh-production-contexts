@@ -1,0 +1,35 @@
+session_id: prod-worker-20261218-1026-q4m8
+10:25:00 step 1 RUN date; ls OPS-LANE-WAKEUP/asks/lane_wake; mkdir lane dir
+10:25:00 step 1 EXIT 0 stamp 20261218-1025 files present
+10:25:10 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo, read-only)
+10:25:13 step 2 EXIT 0 FETCH_HEAD 88a649614d batch 10:24:49
+10:25:20 step 3 RUN read OPS-LANE-WAKEUP.md v15 + plans/AGENTS.md + job_types/AGENTS.md
+10:25:20 step 3 EXIT 0 read
+10:25:55 step 4 RUN ls -t plans/hq/lane_wakeup/Production/
+10:25:55 step 4 EXIT 0 previous 1019 TLDR+resp present
+10:26:00 step 5 RUN cat 20261218-1019.md + 1019-resp.md
+10:26:00 step 5 EXIT 0 previous picked none, resp exit: none
+10:26:27 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1026 --side ravi --run-kind production --claim
+10:26:40 step 6 EXIT 5 NONE claimable; resp-debt 3 oldest 20261218-0110; CRITIQUE pass 1 offered PDF-RAISE10-U10-noema-R24
+10:26:50 step 7 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-RAISE10-U10-noema-R24
+10:26:51 step 7 EXIT 0 PENDING p0 clean
+10:27:00 step 8 RUN sed instance PDF-RAISE10-U10-noema-R24.md head
+10:27:00 step 8 EXIT 0 objective second raise U10, legibility pass, same input both sides
+10:27:34 step 9 RUN grep critique both R24 copies
+10:27:34 step 9 EXIT 0 pass 1 clean already recorded ravi-mint1016 10:27 both copies, pass 2 owed noema
+DECIDE critique pass 1 not duplicated; concurrent mint worker recorded it after lane_wake offered it
+10:27:50 step 10 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+10:27:50 step 10 EXIT 0 seen ok, 152 open before add, lens truth
+10:28:00 step 11 RUN census job_instances lifecycle/run_kind
+10:28:00 step 11 EXIT 0 production DONE266 HELD37 claimable0 submitted0; test PENDING2 SUBMITTED1
+10:28:10 step 12 RUN grep FRESH-CHECK U6 R49 copies
+10:28:10 step 12 EXIT 0 ravi SUBMITTED TestB-1022, noema REJECTED, redo HELD
+10:28:20 step 13 RUN git fetch fresh + ls-tree 1012/1019 + show 1012-resp exit
+10:28:27 step 13 EXIT 0 fresh 7cdc3b351d77 landed 1012+1019 TLDR+resp+log, 1012 resp exit: none
+10:28:40 step 14 RUN git show 1019-resp exit lines
+10:28:40 step 14 EXIT 0 exit: none a1-a3 routed
+DECIDE production caught up, no MINT ask; new ask only for landed 1019 resp class
+10:28:50 step 15 RUN asks.py add WORKER C407 1019 resp repair
+10:28:50 step 15 EXIT 0 A-891
+10:29:22 step 16 RUN write TLDR 20261218-1026.md + session log, jobcommit TLDR-P1026
+10:29:22 step 16 EXIT 0 written, commit queued next command
