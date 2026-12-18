@@ -1,0 +1,84 @@
+[
+ {
+  "job_id": "TLDR-2205",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2205-resp.md",
+   "hq/lane_wakeup/Context/20261217-2205-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2205",
+  "enqueued_at": 1797563440.6437995
+ },
+ {
+  "job_id": "CLAIM-TestB-2210",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3 by TestB-2210 before work",
+  "enqueued_at": 1797563449.0389361
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-2113-N2719-N2724",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73277.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-17 22:41 EST",
+  "enqueued_at": 1797563468.455043
+ },
+ {
+  "job_id": "CLAIM-Context-2210",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-CAL3.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-PANEL-IMAGE-u4p2-P2-ravi-CAL3 by Context-2210 before work",
+  "enqueued_at": 1797563468.6642327
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1813-N2648-N2652",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73136.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-17 22:41 EST (62028)",
+  "enqueued_at": 1797563470.282982
+ }
+]
