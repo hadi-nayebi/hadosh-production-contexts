@@ -1,0 +1,11 @@
+session_id: prod-20261218-0216-ee9b0a40
+02:16:15 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prior 0212 TLDR/resp
+02:16:18 step 1 EXIT 0 FETCH_HEAD 024524c75657 batch 02:15:55
+02:17:19 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+02:17:20 step 2 EXIT 0 seen ok, 63 open asks all REPEATED, lens truth
+02:17:30 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0216 --side ravi --run-kind production --claim
+02:17:47 step 3 EXIT 3 NONE claimable, ESCALATION resp-debt debt=1 oldest 20261218-0110
+02:18:10 step 4 RUN recount production instances by lifecycle + 0110-resp existence
+02:18:11 step 4 EXIT 0 0 CLAIMABLE/SUBMITTED/IN_REVIEW, 262 DONE 37 HELD 7 ESCALATED, 0110-resp absent
+02:18:30 step 5 DECIDE caught up not owed-unminted: no new MINT ask, A-699 already covers resp-debt, graduation bottleneck routed in actions
+02:19:00 step 6 RUN write TLDR 20261218-0216.md + session log, jobcommit TLDR-P0216
