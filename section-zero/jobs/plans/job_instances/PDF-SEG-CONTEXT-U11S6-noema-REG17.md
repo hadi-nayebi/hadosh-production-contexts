@@ -150,22 +150,47 @@ critique:
   by: ravi-mint-0352
   at: '2026-12-18T08:58:40+00:00'
   verdict: clean
-  note: 'pass1 minting side (critiqued twice): (a) clone of clean REG16 template, distinct aspect closing single-panel S6 (P14/B098.3, index 6/6, prev S5) never regression-tested, side-correct inbox, same input both sides, priority 13, held_on empty, dep PDF-SEGMENT-U11-ravi-PROD DONE and prev-segment pack U11S5 PROD DONE, segments check PASS on unit-11; (b) mint_critique audit p0 clean both copies, identical input_sha a67243bc, source pins rehashed current (segments 633a678c, transcript c3276094, STANDARDS 639904e5), deliverable check carries --segment S6 --segment-index 6 --prev-segment S5, targets side-disjoint, accept_output false. Pass2 owed non-minting side (noema) before CLAIMABLE.'
+  note: 'pass1 minting side (critiqued twice): (a) clone of clean REG16 template, distinct aspect closing single-panel S6 (P14/B098.3, index 6/6, prev S5) never regression-tested, side-correct inbox, same
+    input both sides, priority 13, held_on empty, dep PDF-SEGMENT-U11-ravi-PROD DONE and prev-segment pack U11S5 PROD DONE, segments check PASS on unit-11; (b) mint_critique audit p0 clean both copies,
+    identical input_sha a67243bc, source pins rehashed current (segments 633a678c, transcript c3276094, STANDARDS 639904e5), deliverable check carries --segment S6 --segment-index 6 --prev-segment S5, targets
+    side-disjoint, accept_output false. Pass2 owed non-minting side (noema) before CLAIMABLE.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next0330
   at: '2026-12-18T09:12:41+00:00'
   verdict: clean
-  note: 'pass2 noema targeted CLEAN: PDF-SEG-CONTEXT-U11S6-noema-REG17 pri13 v12 ravi-minted; identical input_sha a67243bca505 both copies same objective/source/scope, source pins 3/3 oid exact fresh (segments 633a678c, transcript c3276094, STANDARDS.draft 639904e5 current), dep PDF-SEGMENT-U11-ravi-PROD DONE + prev PDF-SEG-CONTEXT-U11S5-ravi-PROD DONE, segments.json S6 of 6 closing beats B098.3 panels P14 single-panel verified, segment_index 6 prev S5, targets side-disjoint absent fresh, held_on empty, pass1 clean present, no MISSING, skill_sha 80910dfcd282 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  note: 'pass2 noema targeted CLEAN: PDF-SEG-CONTEXT-U11S6-noema-REG17 pri13 v12 ravi-minted; identical input_sha a67243bca505 both copies same objective/source/scope, source pins 3/3 oid exact fresh (segments
+    633a678c, transcript c3276094, STANDARDS.draft 639904e5 current), dep PDF-SEGMENT-U11-ravi-PROD DONE + prev PDF-SEG-CONTEXT-U11S5-ravi-PROD DONE, segments.json S6 of 6 closing beats B098.3 panels P14
+    single-panel verified, segment_index 6 prev S5, targets side-disjoint absent fresh, held_on empty, pass1 clean present, no MISSING, skill_sha 80910dfcd282 injected-body verified recomputed equal both
+    copies; PENDING->CLAIMABLE'
   side: noema
 history:
 - 2026-12-18T08:58:19+00:00 PLANNED->PENDING minted
 - 2026-12-18T09:12:41+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0330
 - 2026-12-18T09:25:01+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0340 pri13
 - 2026-12-18T09:25:01+00:00 CLAIMED->SUBMITTED context pack unit-11 S6 P14 B098.3 purpose1 cites head sha standards T1-T4 V1-V44 pdf_checks context clean except cite root unprovisioned note PASS
-- 2026-12-18T10:05:06+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0385 non-maker, seal sampled: closing S6 index 6/6 single panel P14 beat B098.3 verbatim, exactly one Purpose same-word catch, standards T1-T4 V1-V44, carry_in S5 direction hand-off
+- 2026-12-18T10:05:06+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0385 non-maker, seal sampled: closing S6 index 6/6 single panel P14 beat B098.3 verbatim, exactly one Purpose same-word
+    catch, standards T1-T4 V1-V44, carry_in S5 direction hand-off
+- '2026-12-18T10:08:44+00:00 IN_REVIEW->IN_REVIEW review reassigned ravi-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-18T09:25:01+00:00, age 44m, no cross-review stamp (Hadi
+  22:08; deadline source review p90 28m, bottleneck audit)'
 maker_run: noema-pipeline-next0340
 held_since: ''
+reassigned_from: ravi-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-18T09:25:01+00:00, age 44m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-18T10:08:44+00:00'
+reassign_check_evidence:
+- pinned plans/context/STANDARDS.draft.json (working file differs from pin; check reads the pinned bytes)
+- check context_pack exit 1
+- 'nc must provision the cited repo
+
+  cite root unprovisioned: --root ''.'' is not a git repo here and no SZ_GIT_ROOT/.git ancestor — lane sync must provision the cited repo
+
+  cite root unprovisioned: --root ''.'' is not a git repo here and no SZ_GIT_ROOT/.git ancestor — lane sync must provision the cited repo'
+- check hq_note exit 0
+- sha256 plans/job_instances/PDF-SEG-CONTEXT-U11S6-noema-REG17/context_pack.md 94f289e193fcbbd57c6d9c88e2371bb8aa03bd0443ecd92bee5d7602fae67330
+- sha256 plans/job_instances/PDF-SEG-CONTEXT-U11S6-noema-REG17.files/submit.md b28efada86af468b5d391fa0f9d7c9e028147afe6f6a11c0bbefb7fcd4f62c12
+- sha256 plans/job_instances/PDF-SEG-CONTEXT-U11S6-noema-REG17/context_pack.md 94f289e193fcbbd57c6d9c88e2371bb8aa03bd0443ecd92bee5d7602fae67330
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

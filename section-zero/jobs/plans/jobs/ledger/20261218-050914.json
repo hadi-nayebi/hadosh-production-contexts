@@ -1,0 +1,107 @@
+[
+ {
+  "job_id": "TLDR-B0503r",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/TestB/20261218-0503-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0503-resp.session.log",
+   "hq/team_ravi/testb-20261218-0506__testb__0506.md",
+   "jobs/ctx/TLDR-B0503r.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0503 lane response blocked side stamp A-752",
+  "enqueued_at": 1797588451.3767226
+ },
+ {
+  "job_id": "MINT-PDF-RAISE10-U8-noema-R18",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-RAISE10-U8-noema-R18.files/neighbours.txt",
+   "job_instances/PDF-RAISE10-U8-noema-R18.md"
+  ],
+  "deletes": [],
+  "lines_added": 230,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-RAISE10-U8-noema-R18",
+  "enqueued_at": 1797588479.9900644
+ },
+ {
+  "job_id": "TLDR-0504",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0503-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0503-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0503 blocked",
+  "enqueued_at": 1797588483.3511655
+ },
+ {
+  "job_id": "TLDR-0505b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0505-resp.md",
+   "hq/lane_wakeup/Context/20261218-0505-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0505 resp",
+  "enqueued_at": 1797588493.3665044
+ },
+ {
+  "job_id": "ENG-critique-10083464",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U8-ravi-R18.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-RAISE10-U8-ravi-R18",
+  "enqueued_at": 1797588515.852273
+ },
+ {
+  "job_id": "RD-TestB-10084492",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S6-noema-REG17.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 2 (REVFALLBACK-0034)",
+  "enqueued_at": 1797588524.9961886
+ }
+]

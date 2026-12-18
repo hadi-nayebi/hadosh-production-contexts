@@ -4724,3 +4724,5 @@
 {"ev": "add", "id": "A-772", "job": "sz-dashboard-30min", "kind": "MINT", "resp": "production", "what": "S1/S7 claimable r0/n0, RAISE10 U8 R17 noema HELD pin defect (n-2829), cold U6 76 U8 72 (n-2826): repin/remint R17 clean, mint owed copies both sides, class-fix U6-U14 all below 80 cold", "evidence": "compute 05:01 git daeea7dfea S1 red r0/n0 claimed 0/3 review 0/5, cross-review 5 jobs 62m, pdf_board ge80 5/14 maker13->cold5", "concept": "C449", "ts": "2026-12-18T10:08:07Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T10:08:25Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T10:08:25Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T10:08:56Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T10:08:57Z"}

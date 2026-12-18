@@ -175,7 +175,13 @@ minted_by: ravi
 paused_minutes: 5.2
 input_sha: 45485dd27815291105034a5de73ceefeca958b18
 skill_sha: a3dd52eed574208ab8651d6d7681d9ba6b41aa48ba73e68e63dc58ea6a8cd6d9
-critique: []
+critique:
+- pass: 1
+  by: manifesto-E
+  at: '2026-12-18T10:08:34+00:00'
+  verdict: clean
+  note: 'pass1 manifesto-E mint-stream: delete+remint R17 mint fault (score check pinned unit-10 consolidation sha 2a96756f, both copies INVALIDATED manifesto-C); R18 score check pins correct unit-08 consolidation_v2.json sha256 e84f06d2 verified sha256sum, no 2a96756f in instance, identical input_sha 45485dd2 both sides same source/objective, deps ASSEMBLE-U8-ravi-REG6 DONE + LEGIBILITY-U8-ravi-R24 DONE, mint_critique audit p0 clean both, neighbours.txt sidecar both, targets side-disjoint r18. Pass2 owed noema before CLAIMABLE.'
+  side: ravi
 history:
 - 2026-12-18T10:07:35+00:00 PLANNED->PENDING minted
 held_since: ''
