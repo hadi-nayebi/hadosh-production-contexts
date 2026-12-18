@@ -4757,3 +4757,5 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T10:23:01Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T10:23:01Z"}
 {"ev": "add", "id": "A-777", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0518 resp (exit: none, a1-a4 routed Ravi-main, resp absent at remote head) and stamp remaining cross-review SEG-DRAFT-U7S1 (diagnose balloons shell syntax); REG16 already IN_REVIEW at remote 0510a4ea95, do not re-stamp from stale local SUBMITTED; paired resp exit pass+lesson or fail+diagnosis, gates exit 0", "evidence": "Production 0522 lane_wake exit4 NONE claimable, offered REG16+SEG-DRAFT-U7S1; remote FETCH_HEAD 7723f5eb26 REG16 lifecycle IN_REVIEW, SEG-DRAFT SUBMITTED, 0518 TLDR+log present 0518-resp absent; local REG16 still SUBMITTED; census production DONE266 HELD34 0 claimable; same class A-766/A-767/A-770/A-771/A-774/A-775/A-776", "concept": "C407", "ts": "2026-12-18T10:23:44Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T10:25:23Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T10:25:23Z"}

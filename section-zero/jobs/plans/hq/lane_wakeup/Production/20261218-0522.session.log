@@ -1,0 +1,21 @@
+session_id: prod-0522-7c41d9a2e6b0
+05:21:58 step 1 RUN sed OPS-LANE-WAKEUP.md (fresh type v15)
+05:21:58 step 1 EXIT 0 type read
+05:22:05 step 2 RUN git fetch muse/sz-jobs in repo + ls Production lane_wakeup
+05:22:05 step 2 EXIT 0 remote head 0510a4ea9585 n-2835 REG16 IN_REVIEW stamp; previous 0518 paired
+05:22:10 step 3 RUN cat 20261218-0518.md + 0518-resp.md
+05:22:10 step 3 EXIT 0 previous picked none, resp exit: none a1-a4 routed
+05:22:16 step 4 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+05:22:16 step 4 EXIT 0 seen ok, 91 open, lens allocation
+DECIDE claim production next; verify REG16 lifecycle move claimed by remote head subject
+05:22:30 step 5 RUN lane_wake.py --lane Production --worker Production-0522 --side ravi --run-kind production --claim
+05:22:30 step 5 EXIT 4 NONE claimable, review instead REG16+SEG-DRAFT-U7S1, resp-debt 3, kill-scan x1 noema
+05:22:45 step 6 RUN instance lifecycle grep + production census
+05:22:45 step 6 EXIT 0 local REG16/SEG-DRAFT SUBMITTED, census DONE266 HELD34 0 claimable
+05:23:00 step 7 RUN git fetch + ls-tree/show FETCH_HEAD remote landing + lifecycles
+05:23:00 step 7 EXIT 0 remote 7723f5eb26: REG16 IN_REVIEW, SEG-DRAFT SUBMITTED, 0518 TLDR present resp absent, 0515 resp present
+DECIDE caught up, no MINT ask; reviews owed listed in actions; REG16 not to be re-stamped
+05:23:40 step 8 RUN asks.py add WORKER communication C407
+05:23:40 step 8 EXIT 0 A-777
+05:24:20 step 9 RUN write 20261218-0522.md TLDR + session log
+05:24:20 step 9 EXIT 0 written
