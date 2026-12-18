@@ -1,0 +1,12 @@
+session_id: prod1356-b28ad1b8
+13:56:53 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1356 --side ravi --run-kind production --claim
+13:57:00 step 1 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked 
+13:57:00 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+13:57:00 step 2 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+13:57:08 step 3 RUN python3 census+R27 parse (frontmatter)
+13:57:08 step 3 EXIT 0 census+R27 parsed
+13:57:27 step 4 RUN python3 list IN_REVIEW + production census via lane_wake fields
+13:57:28 step 4 EXIT 0 IN_REVIEW listed
+13:57:53 DECIDE picked none caught up; cross-review owed to PART B with seal PDF verified in fresh git
+13:57:53 step 5 RUN python3 plans/context/jobcommit.py TLDR-P1356 Production-1356-wakeup --files plans/hq/lane_wakeup/Production/20261218-1356.md plans/hq/lane_wakeup/Production/20261218-1356.session.log --author ravi
+13:57:53 step 5 EXIT 0 jobcommit queued TLDR-P1356

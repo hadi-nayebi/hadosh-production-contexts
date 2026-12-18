@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261218-1354-33cc9947
+13:54:57 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch:$?; git log --oneline -3 FETCH_HEAD
+13:55:00 step 1 EXIT 0 fetch:0 0b1f820865 batch 13:54:48: 9 jobs (+233 -30 lines, 17 files) 09f414eda2 batch 13:53:52: 2 jobs (+162 -4 lines, 11 files) cf9811ce76 n-2953 pipeline execute+stamp RAISE10 U10-noema-R27 IN_REVIE
+13:55:00 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+13:55:00 step 2 EXIT 0 seen 
+13:55:00 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+13:55:00 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+13:55:00 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+13:55:01 step 4 EXIT 0 production 
+13:55:06 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1354 --side ravi --claim
+13:55:20 step 5 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=7 oldest 20261216-0944: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps MINT-ON-EMPTY queue UNIT-P
+13:55:29 DECIDE picked is cross-review fallback, worker verifies only, responder stamps per lane_wake
+13:55:56 step 6 RUN bash ~/workspace/scratch/ctx-checks.sh (5 deliverable checks verbatim)
+13:56:34 step 6 EXIT 0 5/5 checks exit0
+13:56:56 step 7 RUN pdftotext -layout unit-10-raise10-noema-r27.pdf - | grep footers; pdfinfo
+13:56:56 step 7 EXIT 0 footer text present in extracted PDF
+13:57:39 step 8 RUN python3 plans/context/jobcommit.py TLDR-1354 Context-1354-xrev-RAISE10-U10-noema-R27 --files plans/hq/lane_wakeup/Context/20261218-1354.md plans/hq/lane_wakeup/Context/20261218-1354.session.log --author ravi
+13:57:39 step 8 EXIT 0 queued TLDR-1354

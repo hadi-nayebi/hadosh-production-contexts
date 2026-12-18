@@ -65,7 +65,10 @@ def ensure_root(candidate=None):
 OK_NEXT = {
     "PLANNED": {"PENDING", "HELD", "CANCELLED"},
     "PENDING": {"CLAIMABLE", "HELD", "FROZEN", "CANCELLED", "INVALIDATED"},
-    "HELD": {"CLAIMABLE", "PENDING", "CANCELLED", "INVALIDATED", "ESCALATED"},
+    # TLDR-1346b: HELD->HELD rehold renames a stale held_on (upstream dead
+    # pins invalidated, gate changed) without faking a release; --note is
+    # required (move gate below) and becomes the exact held_on.
+    "HELD": {"CLAIMABLE", "PENDING", "CANCELLED", "INVALIDATED", "ESCALATED", "HELD"},
     "FROZEN": {"PENDING", "CANCELLED"},
     "CLAIMABLE": {"CLAIMED", "HELD", "FROZEN", "CANCELLED", "INVALIDATED"},
     "CLAIMED": {"RUNNING", "BLOCKED", "SUBMITTED", "KILLED", "CANCELLED", "INVALIDATED"},
@@ -211,6 +214,22 @@ def write(path, fm, body):
         if _tv is not None and _tv != "" and not ((isinstance(_tv, int) and not isinstance(_tv, bool) and _tv >= 1)
                 or (isinstance(_tv, str) and _tv.strip().isdigit() and int(_tv) >= 1)):
             raise SystemExit(f"{fm.get('instance_id')}: type_version {_tv!r} is not a positive integer — the picker compares the pin to the graduated version and a garbage pin is silently unpickable; pin the integer type version so the mark is readable")
+    # GAPS-1336b C109/C110: the size-estimate mark, when present, must
+    # be a positive integer at write(). Census 2026-12-18 13:36: 1127
+    # instances, estimated_minutes on 1122 (all positive int 4-14),
+    # absent 5 adopted -- clean by convention only. Planted write()
+    # with estimated_minutes=soon/1.5/True/0/-5 all landed: the picker
+    # sorts the raw value in its candidate tuple (jobs next_for,
+    # lane_wake pick x4), so one string estimate TypeErrors pickup
+    # for the whole lane (stream 3) and 0/negative distorts order and
+    # the kill bucket (C109). mint_critique C22 checks critique time
+    # only; write() is the door every instance passes. Absent/empty
+    # stays allowed (picker default 10; adopted carry none). Repair =
+    # stamp the positive integer estimate from the type file.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        _em = fm.get("estimated_minutes")
+        if _em is not None and _em != "" and (isinstance(_em, bool) or not isinstance(_em, int) or _em < 1):
+            raise SystemExit(f"{fm.get('instance_id')}: estimated_minutes {_em!r} is not a positive integer — the picker sorts the raw estimate and one garbage value crashes pickup for the lane; stamp the integer estimate from the type file so the size mark is readable")
     # GAPS-0036 C110: unknown lifecycle never lands through the engine.
     # Census 2026-12-18 00:36: 1021 instances, 1 PUSH80-BUILT
     # (PDF-ASSEMBLE-U11-ravi-PUSH80, hand-written) -- no OK_NEXT exit, so
@@ -3168,6 +3187,13 @@ def selftest():
     assert not os.path.exists(_wp12); ok += 1  # refusals wrote nothing
     write(_wp12, dict(_own, side="ravi", run_kind="test", type_version=11), "body"); ok += 1  # integer pin lands
     write(_wp12, dict(_own, run_kind="adopted", type_version="11"), "body"); ok += 1  # adopted digit-string pin lands
+    # GAPS-1336b C109/C110: size-estimate mark readable at write()
+    _wp13 = os.path.join(_tf.mkdtemp(), "ESTMARK.md")
+    for _bad in ("soon", 1.5, True, 0, -5):
+        ok += expect_fail(write, _wp13, dict(_own, side="ravi", run_kind="test", estimated_minutes=_bad), "body")  # garbage estimate refused
+    assert not os.path.exists(_wp13); ok += 1  # refusals wrote nothing
+    write(_wp13, dict(_own, side="ravi", run_kind="test", estimated_minutes=8), "body"); ok += 1  # integer estimate lands
+    write(_wp13, dict(_own, run_kind="adopted"), "body"); ok += 1  # absent estimate (adopted/default) lands
     # BACKLOG-W2: ESCALATED exits — rehold to HELD (exact held_on note, strikes reset)
     # and kill to INVALIDATED with reason; reasonless both refused, nothing mutated.
     _er = {"type_id": "T-FIXTURE", "instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}
@@ -3175,6 +3201,9 @@ def selftest():
     ok += expect_fail(move, _er, "INVALIDATED")                                          # reasonless kill refused
     assert _er["lifecycle"] == "ESCALATED" and _er["chain_strikes"] == 2 and _er["history"] == []; ok += 1
     move(_er, "HELD", _er["held_on"]); assert _er["lifecycle"] == "HELD" and _er["chain_strikes"] == 0 and "ESCALATED->HELD" in _er["history"][-1]; ok += 1  # rehold succeeds, strikes reset
+    # TLDR-1346b: HELD->HELD rehold renames stale held_on; reasonless refused.
+    ok += expect_fail(move, _er, "HELD")
+    move(_er, "HELD", "fresh>=80 sha then Hadi stamp (story order)"); assert _er["lifecycle"] == "HELD" and _er["held_on"].startswith("fresh>=80") and "HELD->HELD" in _er["history"][-1]; ok += 1
     _ek = {"type_id": "T-FIXTURE", "instance_id": "ESCKILL", "lifecycle": "ESCALATED", "history": [], "held_on": "x"}
     move(_ek, "INVALIDATED", "flawed mint: no minted_by, lead-only lane; deleted batch, remint clean", via_invalidate=True)
     assert _ek["lifecycle"] == "INVALIDATED" and "flawed mint" in _ek["history"][-1]; ok += 1  # kill with reason succeeds

@@ -1,0 +1,90 @@
+[
+ {
+  "job_id": "TLDR-1346bf",
+  "author": "ravi",
+  "files": [
+   "job_instances/UNIT-PDF-U6-noema-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "rehold UNIT-PDF-U6-noema-R2 on exact Hadi stamp gate",
+  "enqueued_at": 1797620234.977178
+ },
+ {
+  "job_id": "TLDR-1354",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1354.md",
+   "hq/lane_wakeup/Context/20261218-1354.session.log",
+   "hq/lane_wakeup/TestB/20261218-1353-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1353-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 69,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1354 xrev RAISE10 U10 noema R27"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1353 accept",
+  "enqueued_at": 1797620259.618407
+ },
+ {
+  "job_id": "ENG-review-18574246",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-RAISE10-U10-noema-R27.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-RAISE10-U10-noema-R27",
+  "enqueued_at": 1797620263.3867798
+ },
+ {
+  "job_id": "TLDR-P1356",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1356.md",
+   "hq/lane_wakeup/Production/20261218-1356.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1356 wakeup: picked none caught up, xrev owed noema-R27 seal PDF verified",
+  "enqueued_at": 1797620273.7064326
+ },
+ {
+  "job_id": "TLDR-1346bd",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "hq/_workclaims/jobs-engine.lock"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "gate fix HELD-HELD rehold renames stale held_on, planted selftest 730/730",
+  "enqueued_at": 1797620285.817421
+ }
+]

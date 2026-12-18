@@ -97,7 +97,8 @@ reviewed_by: ''
 instance_id: UNIT-PDF-U6-noema-R2
 type_version: 11
 lifecycle: HELD
-held_on: 'PDF-FINAL100-U6-noema-R10 ESCALATED waiting PDF-STAMP80-U6-noema-R10 DONE with Hadi STAMP >=80 in story order (unit-06 next after approved unit-05); composite close visit when FINAL100 DONE'
+held_on: 'Hadi stamp gate chain: honest-80 unit-06 PDF (newest blind raised sha 10ad5e30 fresh-check R49 DONE 0.462/0.452 below 80; STAMP80/FINAL100 R10 dead pins invalidated TLDR-1346b) then STAMP80 remint
+  + Hadi STAMP >=80 in story order (unit-05 approved), APPLY children, FINAL100; composite close requires all 12 child types DONE'
 objective: 'UNIT-PDF v11 composite graduation round 2, noema side, same input both sides: grow unit-06 storyboard PDF from locked transcript to Hadi 100; transcript lock predates catalog (TRANSCRIPT_LOCKED.md
   pinned at blob sha 63f7522f), video_json plans/context/STANDARDS.draft.json pinned at sha 51d0bd76, neighbours: unit-05 approved, unit-07 storyboard v7. Side-named target per v11: this side writes plans/job_instances/UNIT-PDF-U6-noema-R2/UNIT_PDF_STATUS.md
   in its own instance folder, no target inside another round''s folder, one-open counts per side. depends_on names DONE representative child-chain instances (SEGMENT/SEG-CONTEXT/SEG-DRAFT/PANEL-IMAGE/SEG-IMAGE/ASSEMBLE-REG3);
@@ -136,7 +137,7 @@ deadline: ''
 claimed_by: noema-pipeline-next2215
 claimed_at: '2026-12-18T01:35:43+00:00'
 maker_run: ''
-held_since: '2026-12-18T01:35:43+00:00'
+held_since: '2026-12-18T18:57:14+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -172,11 +173,16 @@ critique:
   by: noema-wake1608-watchdog
   at: '2026-12-17T21:15:54.093839+00:00'
   verdict: clean
-  note: 'pass 2 noema answering r-1977: pair input_sha b47d4111 identical, v11 side-named status target own folder, transcript 63f7522f + video_json 51d0bd76 pinned, 6 deps DONE verified; already CLAIMABLE pre-pass2, ratified; one-open side-alone agreed, same input_sha required by pair rule not one-open key'
+  note: 'pass 2 noema answering r-1977: pair input_sha b47d4111 identical, v11 side-named status target own folder, transcript 63f7522f + video_json 51d0bd76 pinned, 6 deps DONE verified; already CLAIMABLE
+    pre-pass2, ratified; one-open side-alone agreed, same input_sha required by pair rule not one-open key'
   side: noema
 history:
 - 2026-12-17T20:57:56+00:00 PLANNED->PENDING minted
 - 2026-12-17T21:15:54.093839+00:00 CLAIMABLE pass2 clean ratified noema answering r-1977
+- '2026-12-18T18:57:14+00:00 HELD->HELD Hadi stamp gate chain: honest-80 unit-06 PDF (newest blind raised sha 10ad5e30 fresh-check R49 DONE 0.462/0.452 below 80; STAMP80/FINAL100 R10 dead pins invalidated
+  TLDR-1346b) then STAMP80 remint + Hadi STAMP >=80 in story order (unit-05 approved), APPLY children, FINAL100; composite close requires all 12 child types DONE'
+paused_minutes: 0.0
+held_count: 1
 ---
 
 # UNIT-PDF — Grow one unit's storyboard PDF from locked transcript to Hadi's 100
