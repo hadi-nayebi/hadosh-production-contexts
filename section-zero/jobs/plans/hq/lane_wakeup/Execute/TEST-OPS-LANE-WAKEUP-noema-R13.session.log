@@ -1,0 +1,6 @@
+session_id: execute-worker-20261218-1240-r13
+RUN scan 364 recent-round (1118 instances) exit 0 movable Ravi seal 0 CLAIMABLE noema only OPS-LANE-WAKEUP-noema-R13
+RUN verify source pins 5/5 oid exact fresh + skill_sha 8e9c752a333c injected-body recomputed equal both copies exit 0
+DECIDE picked none: only claimable noema instance is this WAKEUP test itself; pair ravi-R13 is ravi side CLAIMED; mint-on-empty not run, allocation is lead minting
+SKIP cross-review LEGIBILITY U7-ravi-R50 SUBMITTED without side_review in file, Ravi side-review owed
+RUN deliverable checks 1/1 exit 0

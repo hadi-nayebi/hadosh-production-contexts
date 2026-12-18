@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R13
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R13 OPS-LANE-WAKEUP v15 skill-injected (accept_output false): the next real wake of the named lane runs as this test instance with the owner-accepted convention skill injected; report
   judged against git. Aspect this round: skill pin proof - both copies pin skill_path plans/job_types/_skills/OPS-LANE-WAKEUP.skill.md with identical injected-body skill_sha 8e9c752a333c8967f7eddbfadb672f06e6155c7858d887808b25da492ee62ecd
@@ -120,12 +120,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: Execute-1240
+claimed_at: '2026-12-18T17:40:54+00:00'
+maker_run: Execute-1240
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T17:40:54+00:00'
+own_minutes: 6
+seal_output: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R13.md
 attempts: 0
 report_file: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R13.md
 lane: Execute
@@ -158,6 +159,9 @@ critique:
 history:
 - 2026-12-18T17:27:51+00:00 PLANNED->PENDING minted
 - 2026-12-18T17:37:05+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0880
+- 2026-12-18T17:40:54+00:00 CLAIMABLE->CLAIMED by Execute-1240 (pri10, scan 364 movable Ravi seal 0, PENDING 0, CLAIMABLE noema only this WAKEUP)
+- 2026-12-18T17:40:54+00:00 CLAIMED->RUNNING
+- 2026-12-18T17:40:54+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R13.md picked none empty claimable queue checks 1/1 skill_sha 8e9c752a333c injected-body verified
 held_since: ''
 ---
 
