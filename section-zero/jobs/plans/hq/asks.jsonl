@@ -4782,3 +4782,6 @@
 {"ev": "lens", "job": "sz-dashboard-30min", "resp": "communication", "ts": "2026-12-18T10:34:08Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T10:35:46Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T10:35:47Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T10:37:00Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T10:37:00Z"}
+{"ev": "add", "id": "A-780", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "allocation", "what": "S2 red again wait 45m vs work 5m/star, cross-review 5 Noema seals oldest 92m: seal oldest-first parallel, mint owed copies both sides", "evidence": "compute 05:31 git 67e40c1e20 S1/S2/S6 red, s2_current cross-review 5 92m, funnel pick6/60 run1 review3, stars49 grad9", "concept": "C236", "ts": "2026-12-18T10:38:02Z"}
