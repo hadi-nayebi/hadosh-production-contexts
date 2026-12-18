@@ -184,11 +184,25 @@ def round_key(iid, side):
     return iid.replace("-%s-" % side, "-*-", 1)
 
 
+# Duplicate-group representative priority (TLDR-1000L, repeat_warn pickup
+# ready 0/0 running 0/0 x2): minted counts once per dup_key (GATE4-1415),
+# but the funnel stage is the LIVE copy, never the earliest. First-copy-wins
+# hid PDF-FRESH-CHECK-U6-*-R49 (CLAIMABLE+approved, then CLAIMED/SUBMITTED)
+# behind its flawed PENDING R47/R48 predecessors, so ready/running read 0/0
+# while the picker had already handed R49 to TestB/Noema. Live/blocked
+# stages outrank PENDING, which outranks DONE, which outranks REJECTED:
+# a BLOCKED copy stays held even beside a DONE duplicate (U12-noema-R101),
+# and a REJECTED->DONE remint still counts done.
+DUP_STAGE_RANK = {"CLAIMED": 70, "SUBMITTED": 60, "IN_REVIEW": 60,
+                  "CLAIMABLE": 50, "HELD": 40, "BLOCKED": 40, "ESCALATED": 40,
+                  "PENDING": 30, "DONE": 20, "REJECTED": 10}
+
+
 def count(insts, since, fonts_of=None):
     """fonts_of(path) -> font list | None (unreadable); None = no font check (selftest/offline)."""
     sides = {"ravi": {}, "noema": {}}
     keys = {"ravi": set(), "noema": set()}
-    seen = set()
+    eligible = []
     for d in sorted(insts, key=lambda x: (x.get("minted_at") or "", x.get("instance_id") or "")):
         if d["run_kind"] != "test" or not is_chain(d["type_id"]) or d["side"] not in sides:
             continue
@@ -198,14 +212,29 @@ def count(insts, since, fonts_of=None):
             continue
         if since and not d["minted_at"]:
             continue
+        eligible.append(d)
+    reps, dup_extra = {}, {}
+    for d in eligible:
+        if not d.get("input_sha"):
+            continue
+        k = dup_key(d)
+        cur = reps.get(k)
+        if cur is None:
+            reps[k] = d
+        else:
+            dup_extra[d["side"]] = dup_extra.get(d["side"], 0) + 1
+            rank = lambda x: (DUP_STAGE_RANK.get(x["lifecycle"], 30),
+                              x.get("minted_at") or "", x.get("instance_id") or "")
+            if rank(d) > rank(cur):
+                reps[k] = d
+    for side, n in dup_extra.items():
+        sides[side]["duplicates"] = n
+    rep_ids = {id(d) for d in reps.values()}
+    for d in eligible:
+        if d.get("input_sha") and id(d) not in rep_ids:
+            continue   # GATE4-1415: one round minted twice counts once
         s = sides[d["side"]]
         lc = d["lifecycle"]
-        if d.get("input_sha"):
-            k = dup_key(d)
-            if k in seen:   # GATE4-1415: one round minted twice counts once
-                s["duplicates"] = s.get("duplicates", 0) + 1
-                continue
-            seen.add(k)
         s["minted"] = s.get("minted", 0) + 1
         ap = approved(d)
         if ap:
@@ -492,7 +521,27 @@ def selftest():
     sq, _, _ = count(qd, DEFAULT_SINCE)
     ok11 = sq["noema"].get("minted") == 1 and sq["noema"].get("held") == 1
     print("selftest quoted-mint counted", "PASS" if ok11 else "FAIL", sq["noema"])
-    ok = ok and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 and ok8 and ok9 and ok10 and ok11
+    # TLDR-1000L plants: duplicate group stage = live copy, minted once.
+    # (a) PENDING flagged predecessor + CLAIMED approved successor (U6 R48->R49
+    # shape): running 1, pending 0 -- first-copy-wins read ready/running 0/0.
+    # (b) BLOCKED beside DONE duplicate (U12-noema-R101 shape): held stays.
+    # (c) REJECTED -> DONE remint: done counts, as before.
+    _np = [(1, "noema", "clean", "mintx", 10), (2, "ravi", "clean", "Ravi-Q", 40)]
+    _asp = "input_sha: bbbb\nobjective: 'aspect: live copy wins'\n"
+    _asp2 = "input_sha: cccc\nobjective: 'aspect: blocked stays held'\n"
+    _asp3 = "input_sha: dddd\nobjective: 'aspect: rejected remint done'\n"
+    dl = [parse(mk2("PDF-FRESH-CHECK-U6-ravi-R48", "ravi", "PENDING",
+                    [(1, "ravi", "clean", "mintx", 10), (2, "noema", "flagged", "Noema-Q", 40)], _asp)),
+          parse(mk2("PDF-FRESH-CHECK-U6-ravi-R49", "ravi", "CLAIMED", gp, _asp)),
+          parse(mk2("PDF-FRESH-CHECK-U12-noema-R101", "noema", "BLOCKED", _np, _asp2)),
+          parse(mk2("PDF-FRESH-CHECK-U12-noema-R29-R", "noema", "DONE", _np, _asp2)),
+          parse(mk2("PDF-FRESH-CHECK-U13-noema-R19", "noema", "REJECTED", _np, _asp3)),
+          parse(mk2("PDF-FRESH-CHECK-U13-noema-R25", "noema", "DONE", _np, _asp3))]
+    sdl, _, _ = count(dl, DEFAULT_SINCE)
+    ok12 = (sdl["ravi"] == {"duplicates": 1, "minted": 1, "approved": 1, "running": 1}
+            and sdl["noema"] == {"duplicates": 2, "minted": 2, "approved": 2, "held": 1, "done": 1})
+    print("selftest dup live-copy stage", "PASS" if ok12 else "FAIL", sdl)
+    ok = ok and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 and ok8 and ok9 and ok10 and ok11 and ok12
     print("selftest", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 
@@ -523,7 +572,7 @@ def main(argv):
     else:
         print(line(sides, pairs, one, tot.get("stars", "?"), tot.get("graduated", "?"), age))
         # source line carries a sha: it belongs in the audit block, not Hadi's lines
-        print("audit: demand_stat fresh git %s %s; test instances minted since %s; approved = mint_critique.critique_ok (the picker gate, file order); duplicates (type+unit+input+aspect) once; ready to pick = lane_wake.pickable_state (CLAIMABLE, no held_on/claimed_by, critique gate) and not lead-only (lead = main's queue, no lane picks it; UNIT-PDF counted in minted/approved/held), bad-font = audit subset of ready, good-font CLAIMABLE refused for self-pass: ravi %d · noema %d (counted in not ready yet)"
+        print("audit: demand_stat fresh git %s %s; test instances minted since %s; approved = mint_critique.critique_ok (the picker gate, file order); duplicates (type+unit+input+aspect) minted once, stage = live copy; ready to pick = lane_wake.pickable_state (CLAIMABLE, no held_on/claimed_by, critique gate) and not lead-only (lead = main's queue, no lane picks it; UNIT-PDF counted in minted/approved/held), bad-font = audit subset of ready, good-font CLAIMABLE refused for self-pass: ravi %d · noema %d (counted in not ready yet)"
               % (head[0] if head else "?", head[1][11:16] if len(head) > 1 else "", since[11:16] + "Z",
                  sides["ravi"].get("self_pass_refused", 0), sides["noema"].get("self_pass_refused", 0)))
     return 0

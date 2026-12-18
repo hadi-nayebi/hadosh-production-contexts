@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "MANIFESTO-1009",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER_HISTORY.jsonl",
+   "hq/asks.jsonl",
+   "hq/team_ravi/manifesto-20261218-1009__manifesto__1009.md",
+   "jobs/ctx/MANIFESTO-1009.md",
+   "manifesto/20261218-10.md"
+  ],
+  "deletes": [],
+  "lines_added": 80,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 10:00 streams mint4 approve2clean ready0 review9 xrev9 stars52 landed47; stall fix claim-owned; A-882",
+  "enqueued_at": 1797606608.7289712
+ },
+ {
+  "job_id": "TLDR-1000L",
+  "author": "ravi",
+  "files": [
+   "core/jobs/demand_stat.py"
+  ],
+  "deletes": [],
+  "lines_added": 58,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "demand_stat duplicate stage = live copy (R49 CLAIMED/SUBMITTED hidden behind PENDING R47/R48, ready/running 0/0 repeat_warn root) + planted selftest",
+  "enqueued_at": 1797606661.5279276
+ }
+]
