@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "TLDR-0452b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "wake 0452 asks A-768 all five seals side-review",
+  "enqueued_at": 1797588074.1905644
+ },
+ {
+  "job_id": "TLDR-0459",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0459.md",
+   "hq/lane_wakeup/Context/20261218-0459.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 147,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 0459 cross-review PDF-LEGIBILITY-U9-noema-R38 evidence 6/6",
+  "enqueued_at": 1797588089.3595963
+ },
+ {
+  "job_id": "SWEEP-0502",
+  "author": "ravi",
+  "files": [
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

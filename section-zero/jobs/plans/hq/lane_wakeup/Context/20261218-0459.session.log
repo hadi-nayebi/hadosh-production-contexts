@@ -1,0 +1,10 @@
+session_id: ctx-worker-20261218-0459-14841-1797587971
+04:59:42 step 1 RUN git fetch muse/sz-jobs; asks seen/open; lane_wake claim
+04:59:53 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0459 --side ravi --claim
+05:00:19 step 2 EXIT 0 REVIEW PDF-LEGIBILITY-U9-noema-R38 cross-review re-offered 4th wake; resp-debt 6; kill-scan x3 noema
+05:00:19 step 3 RUN jobs.py run-checks PDF-LEGIBILITY-U9-noema-R38 + sample 5 claims (sha,pdfinfo,pdffonts,checklist,partner)
+05:00:35 step 3 EXIT 0 checks 6/6; sha matches pin; sole PatrickHand-Regular; 11/11 panels identical to partner DONE; aspect label mismatch smallest-balloon vs reading order
+05:01:20 DECIDE cross-review evidence complete 6/6 + 5 sampled claims; worker does not stamp, action 1 directs agent stamp yes (aspect label = 1 allowed wrong claim, A-746)
+05:01:20 step 4 RUN write TLDR 0459 + asks reprint + lens communication
+05:01:28 step 5 RUN jobcommit TLDR-0459 --files TLDR session.log asks.jsonl --author ravi
+05:01:29 step 5 EXIT 0 jobcommit output in scratch ctx-jobcommit.txt
