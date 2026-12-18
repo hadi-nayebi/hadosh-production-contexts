@@ -1,0 +1,54 @@
+{
+ "panels": [
+  {
+   "panel_id": "P1",
+   "beat_ids": [
+    "B066"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P1",
+     "text": "At the tip of the house arrow, we have a local map again."
+    },
+    {
+     "panel_id": "P1",
+     "text": "Just like the boats, homes spread out by floor area and age."
+    }
+   ],
+   "effect": "Arrival at the house arrow tip opens a local map: homes in real 3D spread across a fading grid, broader homes toward one edge and older homes toward the other, along two unlabelled directions.",
+   "purpose": "camera arrives at house tip; local 2D map opens as with boats",
+   "panel_brief": "Purpose: camera arrives at house tip; local 2D map opens as with boats. One continuous full-frame scene in a dark void, no sub-panels and no collage: a long glowing arrow reaches the centre, where a local map opens on a fading grey grid; small real-3D homes stand on the grid and drift apart, compact newer homes near one corner and broad weathered homes near the far corner, with two plain unlabelled direction lines along the grid edges and every surface blank.",
+   "axis_labels": [
+    "floor area",
+    "age"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S1-noema-REG1/briefs/P1.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S1-noema-REG1/briefs/P1.prompt.txt"
+  },
+  {
+   "panel_id": "P2",
+   "beat_ids": [
+    "B067"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P2",
+     "text": "A timber cabin and a stone cottage land close together."
+    },
+    {
+     "panel_id": "P2",
+     "text": "Same size, same age. What would tell them apart?"
+    }
+   ],
+   "effect": "On the same local map, an equal-sized timber cabin and stone cottage of equal age land close together and glow as a bright pair while the surrounding homes dim.",
+   "purpose": "the two homes glow, rest dims (mirrors houseboat/cutter, B042-B043)",
+   "panel_brief": "Purpose: the two homes glow, rest dims (mirrors houseboat/cutter, B042-B043). One continuous full-frame scene in a dark void, no sub-panels and no collage: the same local map on its fading grey grid, a log timber cabin and a rough-block stone cottage of equal size and equal weathering standing close at the centre and lit brightly together, neighbouring homes dimmed into shadow, two plain unlabelled direction lines along the grid edges and every surface blank.",
+   "axis_labels": [
+    "floor area",
+    "age"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S1-noema-REG1/briefs/P2.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S1-noema-REG1/briefs/P2.prompt.txt"
+  }
+ ]
+}
