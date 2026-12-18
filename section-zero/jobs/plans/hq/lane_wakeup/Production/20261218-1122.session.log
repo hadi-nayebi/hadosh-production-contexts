@@ -1,0 +1,30 @@
+session_id: prod-worker-20261218-1122-4c91
+11:22:35 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md + mkdir lane_wakeup/Production
+11:22:35 step 1 EXIT 0 type file present
+11:22:40 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md (v15)
+11:22:40 step 2 EXIT 0 read
+11:22:40 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+11:22:44 step 3 EXIT 128 shallow.lock held by another git process
+11:22:51 step 4 RUN ps/ls shallow.lock
+11:22:51 step 4 EXIT 0 lock gone, other fetch in flight
+11:22:55 step 5 RUN git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 FETCH_HEAD
+11:23:00 step 5 EXIT 0 b6c678022ba9 batch 11:20:37
+11:23:05 step 6 RUN asks.py seen/open --job sz-prod-lane-tldr
+11:23:06 step 6 EXIT 0 seen; open list large
+11:23:10 step 7 RUN wc/head Production 20261218-1118.md
+11:23:10 step 7 EXIT 0 prev wake picked none, resp-debt 3
+11:23:25 step 8 RUN asks.py lens --next; lane_wake.py --lane Production --worker Production-1122 --side ravi --run-kind production --claim
+11:23:43 step 8 EXIT 3 lens growth; NONE claimable, resp-debt 3 oldest 0110, review instead PDF-FRESH-CHECK-U6-noema-R49-R
+11:23:50 step 9 RUN census attempt + grep 1118-resp exit lines
+11:23:50 step 9 EXIT 0 first census parse wrong (type fm first); 1118-resp exit: none a1-a3 routed
+11:24:00 step 10 RUN ls/head R49-R instance + grep U10/R25 lifecycle
+11:24:00 step 10 EXIT 0 U10 R24 pair DONE, R25 PENDING
+11:24:10 step 11 RUN census (last lifecycle/run_kind) + fresh-git ls-tree 1115/1118
+11:24:12 step 11 EXIT 0 production DONE266 HELD37 claimable0 submitted0; test IN_REVIEW1 PENDING1; fresh has 1115 wake+log no resp
+11:24:21 step 12 RUN asks.py open count
+11:24:21 step 12 EXIT 0 164 open, 163 REPEATED, A-123..A-915
+11:24:30 step 13 RUN asks.py add WORKER C407 repair 1118 resp
+11:24:30 step 13 EXIT 0 A-916
+11:24:35 step 14 DECIDE picked none caught up, no MINT ask; xrev R49-R + resp repair routed in actions
+11:25:00 step 15 RUN write 20261218-1122.md + session log
+11:25:00 step 15 EXIT 0 written

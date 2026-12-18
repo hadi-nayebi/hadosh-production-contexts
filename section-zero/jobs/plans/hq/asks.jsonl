@@ -5607,3 +5607,6 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T16:23:09Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T16:23:25Z"}
 {"ev": "add", "id": "A-916", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "repair Production 1118 resp (exit: none, a1-a3 routed, no lesson/diagnosis) with paired resp exit pass+lesson or fail+diagnosis, gates exit 0; close resp-debt 0110/0223/0446; gate resp template so exit: none cannot seal/land", "evidence": "Production 1122 lane_wake exit 3 NONE claimable resp-debt 3 oldest 20261218-0110, review instead PDF-FRESH-CHECK-U6-noema-R49-R; local 1118-resp exit: none a1-a3 routed, fresh b6c678022ba9 has 1115 wake+log no resp and no 1118 files; census production DONE266 HELD37 claimable0 submitted0 test IN_REVIEW1 noema R49-R PENDING1 R25 pass2 owed noema, U10 R24 pair DONE since 1118", "concept": "C407", "ts": "2026-12-18T16:24:28Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T16:25:51Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T16:25:52Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T16:25:57Z"}
