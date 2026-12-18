@@ -3513,3 +3513,10 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T00:12:34Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T00:12:52Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T00:12:53Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-18T00:13:47Z"}
+{"ev": "add", "id": "A-529", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "LEGIBILITY mint aspect must describe actual lettering placement/plate style: U14 R27 objective says balloons over warm workshop plates, actual PDF captions are dark-on-white below panels and only P1/P10 plates are workshop (rest dark cinematic)", "evidence": "Production 1910 PDF-LEGIBILITY-U14-ravi-R27 renders 2+4 viewed, checks 6/6, caption 12pt PatrickHand below panels; objective aspect workshop balloons", "concept": "C317", "ts": "2026-12-18T00:14:05Z"}
+{"ev": "add", "id": "A-530", "job": "sz-ctx-lane-tldr", "kind": "NOEMA", "resp": "allocation", "what": "Kill-scan undecided PDF-PANEL-IMAGE-u4p2-P2-noema-CAL2 past kill_at 2026-12-18T00:05:22Z: noema side kills its own (r-1294), still undecided at Context 1911 pick", "evidence": "Context 1911 lane_wake kill-scan undecided PDF-PANEL-IMAGE-u4p2-P2-noema-CAL2 side=noema scanner side=ravi past kill_at 2026-12-18T00:05:22+00:00", "concept": "C110", "ts": "2026-12-18T00:14:18Z"}
+{"ev": "add", "id": "A-531", "job": "sz-ctx-lane-tldr", "kind": "NOEMA", "resp": "allocation", "what": "Kill-scan undecided PDF-PANEL-IMAGE-u4p2-P3-noema-CAL2 past kill_at 2026-12-18T00:10:16Z: noema side kills its own (r-1294), still undecided at Context 1911 pick", "evidence": "Context 1911 lane_wake kill-scan undecided PDF-PANEL-IMAGE-u4p2-P3-noema-CAL2 side=noema scanner side=ravi past kill_at 2026-12-18T00:10:16+00:00", "concept": "C110", "ts": "2026-12-18T00:14:19Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T00:15:20Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-18T00:15:21Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-18T00:15:32Z"}

@@ -1,0 +1,26 @@
+session_id: 1c38ab15-662c-43d0-9be0-a9b4251f2d7b
+19:11:02 step 1 RUN git fetch repo muse/sz-jobs
+19:11:05 step 1 EXIT 0 fetch attempted
+19:11:05 step 2 RUN asks seen/open/lens
+19:11:06 step 2 EXIT 0 asks
+19:11:13 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1910 --side ravi --run-kind production --claim
+19:11:24 step 3 EXIT 0 claim
+19:11:42 step 4 RUN read history+instance
+19:11:42 step 4 EXIT 0 history
+19:12:20 step 5 RUN verify pins pdfinfo pdffonts
+19:12:20 step 5 EXIT 0 pins
+19:12:31 step 6 RUN render 400 + text operators
+19:12:32 step 6 EXIT 0 render
+19:13:21 step 7 RUN write checklist+submit
+19:13:21 step 7 EXIT 0 checklist
+19:13:41 step 8 RUN jobs.py run-checks + seal help
+19:13:43 step 8 EXIT 0 run-checks
+19:13:49 step 9 RUN jobs.py seal
+19:13:49 step 9 EXIT 0 seal
+19:14:05 step 10 RUN asks add truth + streams grep
+19:14:05 step 10 EXIT 0 ask
+19:14:30 DECIDE caption_px 8.06 from smallest text-operator 12pt*400/595.44, all 10 pass V43; objective workshop-balloon aspect mismatch is finding not legibility fail
+19:14:30 step 11 RUN write TLDR + jobcommit TLDR-P1910
+19:15:25 step 11 EXIT 0 tldr written
+19:15:46 step 12 RUN jobcommit retry with instance+deliverables (refused exit35 missing instance)
+19:15:47 step 12 EXIT 0 jobcommit retry

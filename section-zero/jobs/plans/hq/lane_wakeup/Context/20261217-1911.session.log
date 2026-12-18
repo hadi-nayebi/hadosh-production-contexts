@@ -1,0 +1,34 @@
+session_id: ctx-worker-20261217-1911-214529af
+19:12:01 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?; git log --oneline -3 FETCH_HEAD
+19:12:03 step 1 EXIT 0 fatal: shallow file has changed since we read it
+19:12:07 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?; git log --oneline -2 FETCH_HEAD
+19:12:10 step 2 EXIT 0 030e28278 batch 19:11:14: 1 jobs (+95 -2 lines, 8 files)
+19:12:28 step 3 RUN sed -n "1,104p" plans/job_types/ops/OPS-LANE-WAKEUP.md
+19:12:28 step 3 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+19:12:34 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx1911-asks-seen.txt 2>&1; echo seen_exit:$?; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx1911-asks-open.txt 2>&1; echo open_exit:$?; wc -l ~/workspace/scratch/ctx1911-asks-*.txt; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+19:12:34 step 4 EXIT 0 growth
+19:12:44 step 5 RUN cat ~/workspace/scratch/ctx1911-asks-open.txt
+19:12:44 step 5 EXIT 0 A-524 NOEMA · Kill-scan undecided PDF-SEGMENT-U10-noema-REG9 past kill_at 2026-12-17T23:57:47Z: noema side kills its own (r-1294), still undecided at Context 1854 pick · evidence: Context 1854 lane_wa
+19:13:03 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1911 --side ravi --claim > ~/workspace/scratch/ctx1911-pick.txt 2>&1; echo pick_exit:$?; cat ~/workspace/scratch/ctx1911-pick.txt
+19:13:13 step 6 EXIT 0 WORKER: do NOT stamp. Read the deliverables against the type's steps and the pinned input, rerun its deliverable checks, and write findings (each with its command) into your TLDR under `picked: PDF-LE
+19:13:19 step 7 RUN grep -h "^picked:.*review" plans/hq/lane_wakeup/Context/20261217-1*.md | tail -5; grep -E "^(instance_id|type_id|type_version|lifecycle|claimed_by|claimed_at|done_at|own_minutes|attempts):" plans/job_instances/PDF-LEGIBILITY-U8-noema-R24.md; ls -l plans/job_instances/PDF-LEGIBILITY-U8-noema-R24/ plans/job_instances/PDF-LEGIBILITY-U8-noema-R24.files/ 2>&1
+19:13:19 step 7 EXIT 0 -rw-rw---- 1 root nogroup  79643 Dec 17 19:09 render-5.png
+19:13:28 step 8 RUN cat plans/job_instances/PDF-LEGIBILITY-U8-noema-R24.files/submit.md; echo ===CHECKLIST===; cat plans/job_instances/PDF-LEGIBILITY-U8-noema-R24/checklist.json; echo ===PARTNER===; grep -E "^(lifecycle|claimed_by|done_at):" plans/job_instances/PDF-LEGIBILITY-U8-ravi-R24.md 2>&1; ls plans/job_instances/PDF-LEGIBILITY-U8-ravi-R24/ 2>&1
+19:13:28 step 8 EXIT 2 ls: cannot access 'plans/job_instances/PDF-LEGIBILITY-U8-ravi-R24/': No such file or directory
+19:13:43 step 9 RUN sha256sum plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf; pdfinfo plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf | grep -E "Pages|Page size"; pdffonts plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf; python3 -c "from PIL import Image;import glob;[print(p,Image.open(p).size) for p in sorted(glob.glob(\"plans/job_instances/PDF-LEGIBILITY-U8-noema-R24/render-*.png\"))]"
+19:13:43 step 9 EXIT 0 plans/job_instances/PDF-LEGIBILITY-U8-noema-R24/render-5.png (400, 566)
+19:13:50 step 10 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U8-noema-R24; echo run_checks_exit:$?
+19:13:51 step 10 EXIT 0 run_checks_exit:0
+19:13:56 step 11 RUN wc -l plans/AGENTS.md; sed -n "1,80p" plans/AGENTS.md
+19:13:56 step 11 EXIT 0 - 2026-12-12 SWEEP-0135-B: removed: pointer to deleted superseded lines → removed
+19:14:08 step 12 RUN grep -h "lens:" plans/hq/lane_wakeup/Context/20261217-18*.md | tail -3; python3 -c "print(round(12*400/595.44,2), round(8.06*1080/400,2))"; grep -c "\"verdict\": \"pass\"" plans/job_instances/PDF-LEGIBILITY-U8-noema-R24/checklist.json; grep -E "^(lifecycle|claimed_by):" plans/job_instances/PDF-LEGIBILITY-U13-ravi-R26.md plans/job_instances/PDF-SEG-IMAGE-U7S1-ravi-REG9.md plans/job_instances/OPS-LANE-WAKEUP-ravi-R7.md
+19:14:08 step 12 EXIT 0 plans/job_instances/OPS-LANE-WAKEUP-ravi-R7.md:claimed_by: ''
+19:14:18 step 13 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind NOEMA --resp allocation --concept C110 --what "Kill-scan undecided PDF-PANEL-IMAGE-u4p2-P2-noema-CAL2 past kill_at 2026-12-18T00:05:22Z: noema side kills its own (r-1294), still undecided at Context 1911 pick" --evidence "Context 1911 lane_wake kill-scan undecided PDF-PANEL-IMAGE-u4p2-P2-noema-CAL2 side=noema scanner side=ravi past kill_at 2026-12-18T00:05:22+00:00"; python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind NOEMA --resp allocation --concept C110 --what "Kill-scan undecided PDF-PANEL-IMAGE-u4p2-P3-noema-CAL2 past kill_at 2026-12-18T00:10:16Z: noema side kills its own (r-1294), still undecided at Context 1911 pick" --evidence "Context 1911 lane_wake kill-scan undecided PDF-PANEL-IMAGE-u4p2-P3-noema-CAL2 side=noema scanner side=ravi past kill_at 2026-12-18T00:10:16+00:00"
+19:14:19 step 13 EXIT 0 A-531
+19:14:27 step 14 RUN f=$(grep -l "picked: PDF-LEGIBILITY-U10-noema-R22" plans/hq/lane_wakeup/Context/20261217-1*.md | tail -1); echo $f; head -12 $f; date +%H:%M:%S
+19:14:27 step 14 EXIT 0 19:14:27
+19:15:21 step 15 RUN python3 ~/workspace/scratch/ctx1911-write.py && head -14 plans/hq/lane_wakeup/Context/20261217-1911.md
+19:14:40 DECIDE review evidence supports pass stamp by agent: checks 6/6, sample 5/5, render-5 viewed; worker does not stamp
+19:15:21 step 15 EXIT 0 1. Review the output against its input and type (OPS-LANE-RESPOND step 2), decide, and take the step-4 exit: stamp cross-review jobs.py review PDF-LEGIBILITY-U8-noema-R24 --by ravi-context-agent (work
+19:15:28 step 16 RUN python3 plans/context/jobcommit.py TLDR-1911 "Context 1911 cross-review evidence PDF-LEGIBILITY-U8-noema-R24 checks 6/6" --files plans/hq/lane_wakeup/Context/20261217-1911.md plans/hq/lane_wakeup/Context/20261217-1911.session.log plans/hq/asks.jsonl --author ravi; echo jobcommit_exit:$?
+19:15:29 step 16 EXIT 0 jobcommit_exit:0
