@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-1524",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1523-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1523-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1523 accept",
+  "enqueued_at": 1797625759.2730105
+ },
+ {
+  "job_id": "ENG-seal-15301086",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S4-ravi-REG18.files/submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U11S4-ravi-REG18.md",
+   "job_instances/PDF-SEG-CONTEXT-U11S4-ravi-REG18/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-CONTEXT-U11S4-ravi-REG18, context_pack, submit",
+  "enqueued_at": 1797625813.775683
+ },
+ {
+  "job_id": "ENG-critique-15305385",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U6-ravi-R28-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-RAISE10-U6-ravi-R28-R",
+  "enqueued_at": 1797625854.113633
+ }
+]

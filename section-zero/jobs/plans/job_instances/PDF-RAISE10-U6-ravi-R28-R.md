@@ -210,6 +210,13 @@ attempt_history:
   cause: 'checks 5/5 but class checklist unmet: P1-P10 codes, typed captions, daylight breaks dark continuity A-992'
 history:
 - 2026-12-18T20:26:57+00:00 PLANNED->PENDING redo of PDF-RAISE10-U6-ravi-R28
+critique:
+- pass: 1
+  by: TestB
+  at: '2026-12-18T20:30:53+00:00'
+  verdict: flagged
+  note: 'TestB 1529 pass1: audit C3 no paired PDF-RAISE10-U6-noema-R28-R, C17/C65 target_files/deliverables name rejected original PDF-RAISE10-U6-ravi-R28 not own -R files, C43 claimed_by/maker_run/claimed_at/held_since/done_at/own_minutes None, C51/C65 skill pin dropped vs a3dd52eed574; objective/source same U6 REG6 input but redo cannot seal against own files; flag left for engine/mint owner delete+remint, no hand edit'
+  side: ravi
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
