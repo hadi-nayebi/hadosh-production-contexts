@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U14-ravi-R32
 type_version: 13
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R32, ravi side, unit-14 (remint replacing BLOCKED PDF-FRESH-CHECK-U14-ravi-R26/R100, chain_makers frozen at mint; blind gate now derives makers at run time CHAINRT-2211):
   independently score the v15 blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG6/unit-14.pdf (sha256 33298f2da0710442671c44d558465532db4ad650206354c98e885d04529b2cf9, cover score withheld) against
@@ -179,6 +179,7 @@ history:
 - 2026-12-18T05:42:35+00:00 CLAIMED->RUNNING
 - 2026-12-18T05:42:35+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U14-ravi-R32/fresh_check_33298f2da0710442671c44d558465532db4ad650206354c98e885d04529b2cf9.md
 - 2026-12-18T05:44:45+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-18T05:49:17+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next0135 sample5 0 wrong
 run_by_other_side: noema-Learning after 65m claim deadline
 paired_makers:
 - Learning
@@ -210,6 +211,12 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-18T05:44:45+00:00'
+review:
+  by: noema-pipeline-next0135
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong viewed cold rendered PDF sha256 33298f2d verified: T1 FAIL P5 caption drops opening sentence pronoun antecedent missing, V5 FAIL typed captions below plates no balloons, V44 PASS sole PatrickHand-Regular embedded subset pdffonts, P6 FAIL blank glowing paper no lettered transformers name, P9 FAIL doorway no Chapter One card; check/status/submit bound pdf sha done 0.621 recomputed 18/29 standards 10 pass 9 fail panels 8 pass 2 fail off equals FAIL ids std T1 V1 V2 V5 V8 V25 V26 V27 V41 panel P6 P9 panels without visual none; pins sha256 recomputed transcript 4036b1c2 standards cd3798bd segments f24a162d panel_map 489cf07b record 07d710e3 exact dep ASSEMBLE-U14-ravi-REG6 DONE record pdf_sha bound; blind maker TestB-0037 absent chain_makers side-review yes TestB-agent cover score withheld; skill_sha f8e7dc10 injected-body verified; verdict yes'
+  at: '2026-12-18T05:49:17+00:00'
+reviewed_at: '2026-12-18T05:49:17+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
