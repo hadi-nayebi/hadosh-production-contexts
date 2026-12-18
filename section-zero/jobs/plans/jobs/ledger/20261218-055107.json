@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "LIAISON-0548",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2187.lock",
+   "hq/inbox_ravi/r-2187.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "liaison answer n-2837..2839, citation faults owned",
+  "enqueued_at": 1797590970.6823618
+ },
+ {
+  "job_id": "TLDR-0545",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0545.md",
+   "hq/lane_wakeup/Context/20261218-0545.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 159,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 0545 cross-review PDF-RAISE10-U8-noema-R19 evidence"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0545 asks ledger seen/open",
+  "enqueued_at": 1797590983.745889
+ },
+ {
+  "job_id": "SWEEP-0551",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0548__context__0548.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

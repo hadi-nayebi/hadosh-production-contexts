@@ -1,0 +1,22 @@
+session_id: ctx-worker-20261218-0545-86576-1797590748
+05:45:57 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+05:45:59 step 1 EXIT 0 
+05:46:04 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0545 --side ravi --claim
+05:46:15 step 2 EXIT 0 REVIEW-DEADLINE PDF-SEG-DRAFT-U7S1-noema-REG1: side-review-owed -> -
+05:46:34 DECIDE cross-review pick, do not claim/rebuild/stamp; verify deliverables + rerun checks
+05:46:51 step 3 RUN git -C /home/hatch/workspace/section-zero/repo show FETCH_HEAD:section-zero/jobs/plans/context/units/unit-08/unit-08-raise10-noema-r19.pdf
+05:47:29 step 3 EXIT 0 git-extracted PDF sha aaeddcc67f77a6c30bb6b5c1f133d64553d716f3634ef8c70d94d62f98e80fc0
+05:47:29 step 4 RUN rerun 5 deliverable checks verbatim from instance front matter
+05:48:00 step 4 EXIT 0 checks parsed 5;check0 exit=0 out=;check1 exit=0 out=PASS | ;check2 exit=1 out=new PDF is not the target_files version (--new-pdf required, newest-glob refused) | ;check3 exit=0 out=PASS | ;check4 exit=0 out=PASS | ;
+05:48:25 step 5 RUN pdf_raise10_check score with git-extracted new-pdf and build-log
+05:48:28 step 5 EXIT 0 PASS 
+05:48:38 step 6 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+05:48:38 step 6 EXIT 0 lines=1
+05:48:38 step 6 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+05:48:39 step 6 EXIT 0 lines=119
+05:48:39 step 7 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+05:48:39 step 7 EXIT 0 truth 
+05:48:00 step 8 RUN write TLDR 20261218-0545.md with asks appendix
+05:48:00 step 8 EXIT 0 TLDR written
+05:48:00 step 9 RUN python3 plans/context/jobcommit.py TLDR-0545 commit TLDR+session log
+05:49:56 step 9 EXIT 0 QUEUED TLDR-0545 (2 files, depth 2)
