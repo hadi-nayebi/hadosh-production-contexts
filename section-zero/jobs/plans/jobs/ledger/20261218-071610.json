@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "TLDR-B0711",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/TestB/20261218-0710-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0710-resp.session.log",
+   "hq/team_ravi/testb-20261218-0713__testb__0713.md",
+   "jobs/ctx/TLDR-B0711.md"
+  ],
+  "deletes": [],
+  "lines_added": 66,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB resp 0710 accept pass lesson none",
+  "enqueued_at": 1797596050.6598015
+ },
+ {
+  "job_id": "ENG-seal-07152164",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R40.files/submit.md",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R40.md",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R40/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R40/render-1.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R40/render-2.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R40/render-3.png",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R40/render-4.png"
+  ],
+  "deletes": [],
+  "lines_added": 102,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-LEGIBILITY-U7-ravi-R40, checklist.j, render-1., render-2., render-3., render-4. +1 more",
+  "enqueued_at": 1797596122.068462
+ },
+ {
+  "job_id": "SWEEP-0716",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-0713-2__testb__0713.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U7-ravi-R40
 type_version: 17
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY test round 40 unit-07 at v17: judge first chain-assembled unit-07 PDF plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf sha256 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09
   (identical bytes both ASSEMBLE copies, producer PDF-ASSEMBLE-U7-ravi-REG7 DONE), per-panel V43 pin min_caption_px 9 plus banned default-sans; 12 lettered panels, 0 silent, 4 pages. aspect: first-verdict
@@ -156,8 +156,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Production-0712
 claimed_at: '2026-12-18T12:12:59+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T12:15:21+00:00'
+own_minutes: 2.4
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -247,9 +247,12 @@ history:
 - 2026-12-18T12:05:16+00:00 PLANNED->PENDING minted
 - 2026-12-18T12:10:49+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0540
 - 2026-12-18T12:12:59+00:00 CLAIMABLE->CLAIMED by Production-0712
+- 2026-12-18T12:15:21+00:00 CLAIMED->RUNNING
+- 2026-12-18T12:15:21+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U7-ravi-R40/checklist.json
 held_since: ''
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T12:32:59+00:00'
+seal_output: plans/job_instances/PDF-LEGIBILITY-U7-ravi-R40/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
