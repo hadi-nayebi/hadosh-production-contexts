@@ -1,0 +1,30 @@
+session_id: testb-worker-20261217-1937-95918-1797554284
+19:38:10 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+19:38:12 step 1 EXIT 0 8d432e594 n-2685 pipeline exec ASSEMBLE U12-noema-REG6 SUBMITTED answering r-2051
+19:38:19 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+19:38:19 step 2 EXIT 0 seen 
+19:38:19 step 2 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+19:38:19 step 2 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+19:38:19 step 2 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+19:38:20 step 2 EXIT 0 communication 
+19:38:26 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1937 --side ravi --claim
+19:38:35 step 3 EXIT 0 kill-scan undecided OPS-LANE-RESPOND-noema-R12: side=noema scanner side=ravi past kill_at 2026-12-17T23:46:28+00:00 — owner side kills its own (r-1294) kill-scan undecided OPS-LANE-RESPOND-noema-R13: side=noema scanner side=ravi past kill_at 2026-12-17T23:02:40+00:00 — owner side kills its own (r-1294) kill-scan undecided PDF-LEGIBILITY-U4-noema-CAL9: side=noema scanner side=ravi past kill_at 2026-12-17T22:38:12+00:00 — owner side kills its own (r-1294) 
+19:38:49 step 4 RUN ls instance+partner; head instance fm; cat submit; cat record
+19:38:49 step 4 EXIT 0 instance read
+19:38:55 step 5 RUN python3 plans/core/jobs/jobs.py run-checks PDF-ASSEMBLE-U9-noema-REG6
+19:38:57 step 5 EXIT 0 check caption_font exit 0 CHECKS GREEN 
+19:39:07 step 6 RUN partner compare + pdftotext + pdfinfo + sha256
+19:39:07 step 6 EXIT 0 partner/pdf compared
+19:39:12 step 7 RUN pdftoppm render U9 REG6 pages
+19:39:14 step 7 EXIT 0 rendered
+19:39:32 step 8 RUN fresh-git cmp + claimed times + owed queues scan
+19:39:33 step 8 EXIT 0 fresh-git checked
+19:39:47 step 9 RUN owed queues scan SUBMITTED/IN_REVIEW by side
+19:39:49 step 9 EXIT 0 queues scanned
+19:39:57 step 9 RUN owed queues rescan full fm (first scan truncated)
+19:39:58 step 9 EXIT 0 queues rescanned
+19:40:55 DECIDE cross-review yes evidence: checks 8/8, pdf+panel_map byte-identical partner DONE, cover withheld viewed, atomic seal cmp OK FETCH_HEAD; early-picker/resp-debt are lane faults not maker reject
+19:40:55 step 10 RUN write TLDR plans/hq/lane_wakeup/TestB/20261217-1937.md
+19:40:55 step 10 EXIT 0 TLDR written
+19:41:07 step 11 RUN python3 plans/context/jobcommit.py TLDR-B1937 TestB wakeup cross-review PDF-ASSEMBLE-U9-noema-REG6 --files plans/hq/lane_wakeup/TestB/20261217-1937.md plans/hq/lane_wakeup/TestB/20261217-1937.session.log --author ravi
+19:41:08 step 11 EXIT 0 2026-12-17 19:41:08 QUEUED TLDR-B1937 catalog/done (rowless): TestB wakeup cross-review PDF-ASSEMBLE-U9-noema-REG6 (2 files, depth 1) 

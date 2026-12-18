@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "TLDR-B1937",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-1937.md",
+   "hq/lane_wakeup/TestB/20261217-1937.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup cross-review PDF-ASSEMBLE-U9-noema-REG6",
+  "enqueued_at": 1797554468.1560607
+ },
+ {
+  "job_id": "TLDR-1936b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1936-resp.md",
+   "hq/lane_wakeup/Context/20261217-1936-resp.session.log",
+   "job_types/_later/PDF-ASSEMBLE.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1936 resp + ASSEMBLE U6 noema REJECTED",
+  "enqueued_at": 1797554468.7537572
+ },
+ {
+  "job_id": "CLAIM-Production-1941",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U12-noema-R101.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-FRESH-CHECK-U12-noema-R101 by Production-1941 before work",
+  "enqueued_at": 1797554508.8840122
+ },
+ {
+  "job_id": "SWEEP-1942",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2052.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

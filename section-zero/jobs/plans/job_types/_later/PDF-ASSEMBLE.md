@@ -22,3 +22,6 @@ font verify wording --glyphs pdf --overlay-ok, mint pre-create panel_map L×I=6
 
 font verify wording and mint pre-create panel_map repeat L×I=6
 arrow glyph blank strict refuse | L×I=6
+
+assemble pair byte identical, mint panel_map repeat L×I=6
+Context 1936 caption text != pinned captions.json 10/10 move notes absent checks blind A-539 | L×I=6

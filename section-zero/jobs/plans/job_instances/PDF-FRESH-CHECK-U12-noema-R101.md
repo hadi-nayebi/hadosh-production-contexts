@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U12-noema-R101
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-FRESH-CHECK star-farm round R101 v12, noema side, real owed work: independently score the current V44 unit-12 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf (sha256
   a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd, PatrickHand-only per pdffonts) against transcript and standards. No two-sided fresh check exists on this sha: PDF-FRESH-CHECK-U12-ravi-R15
@@ -112,8 +112,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-1941
+claimed_at: '2026-12-18T00:41:48+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -154,17 +154,29 @@ critique:
   by: ravi-mintclean2
   at: '2026-12-17T20:36:41+00:00'
   verdict: clean
-  note: 'pass 1 (minting side, critiqued twice): audit clean; input plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf sha256 a3ccfc77 V44 PatrickHand-only (pdffonts); transcript/standards/segments/panel_map/record pinned sha256; input_sha identical both copies; chain_makers = all 4 U12 ASSEMBLE claimers, source producer last; blind gate pre-claim refuses only on empty claimed_by (expected before pickup); no two-sided FRESH on a3ccfc77 (ravi-R15 one-sided, noema-R15 deleted 14:56); new id R101 never used; minted_by ravi; accept_output false'
+  note: 'pass 1 (minting side, critiqued twice): audit clean; input plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf sha256 a3ccfc77 V44 PatrickHand-only (pdffonts); transcript/standards/segments/panel_map/record
+    pinned sha256; input_sha identical both copies; chain_makers = all 4 U12 ASSEMBLE claimers, source producer last; blind gate pre-claim refuses only on empty claimed_by (expected before pickup); no two-sided
+    FRESH on a3ccfc77 (ravi-R15 one-sided, noema-R15 deleted 14:56); new id R101 never used; minted_by ravi; accept_output false'
   side: ravi
 - pass: 2
   by: noema-pipeline-next1540
   at: '2026-12-17T20:43:27.970426+00:00'
   verdict: clean
-  note: 'pass2 noema approve other side answering r-1967: pair identical input_sha 8e4172e6, dep PDF-ASSEMBLE-U12-ravi-REG5 DONE verified targeted, chain_makers filled 4, targets side-disjoint, no MISSING, skill pair absent both honest; readiness flip PENDING->CLAIMABLE inputs ready'
+  note: 'pass2 noema approve other side answering r-1967: pair identical input_sha 8e4172e6, dep PDF-ASSEMBLE-U12-ravi-REG5 DONE verified targeted, chain_makers filled 4, targets side-disjoint, no MISSING,
+    skill pair absent both honest; readiness flip PENDING->CLAIMABLE inputs ready'
   side: noema
 history:
 - 2026-12-17T20:33:34+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:43:27.970426+00:00 PENDING->CLAIMABLE inputs ready (pass2 moved into front matter r-1970; was appended to body, picker-invisible)
+- 2026-12-18T00:41:48+00:00 CLAIMABLE->CLAIMED by Production-1941
+skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
+skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-18T01:01:48+00:00'
+run_by_other_side: ravi-Production after 238m claim deadline
+paired_makers:
+- Production
+- TestB
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
