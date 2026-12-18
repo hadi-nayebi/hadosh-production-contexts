@@ -1,0 +1,21 @@
+session_id: prod-worker-20261218-0515-a
+05:15:05 step 0 RUN cd ~/workspace/section-zero/polish && date && mkdir -p plans/hq/lane_wakeup/Production
+05:15:05 step 0 EXIT 0 polish dir present, stamp 20261218-0515
+05:15:20 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+05:15:20 step 1 EXIT 0 read v15
+05:15:20 step 2 RUN git fetch in repo + asks seen/open/lens
+05:15:32 step 2 EXIT 0 asks seen/open/lens exit0, fetch exit128 shallow.lock exists
+05:15:39 step 3 RUN git fetch retry + lane_wake claim Production
+05:16:03 step 3 EXIT 0 fetch 72425e6439 lane_exit 4 NONE claimable reviews PDF-SEG-CONTEXT-U11S5-noema-REG16 PDF-SEG-DRAFT-U7S1-noema-REG1 resp-debt3
+05:16:03 step 4 RUN read 0510 tldr/resp + offered instances frontmatter + pipeline growth
+05:16:19 step 4 EXIT 0 0510 resp exit none again; offered set changed R7+R39 gone REG16 new; PIPELINE stale 07:47Z
+05:16:19 step 5 RUN census production + lifecycle offered + jobs.py run-checks both
+05:16:47 step 5 EXIT 0 production DONE266 HELD37 CLAIMABLE0; REG16 GREEN SEG-DRAFT FAIL balloons shell syntax
+05:16:47 step 6 RUN remote ls-tree 0510/resp + resp-debt files + asks count
+05:17:05 step 6 EXIT 0 0510 tldr at remote 72425e6439 resp absent; resp-debt 0110/0223/0446 no resp; asks 89 open 88 repeated
+05:17:05 step 7 RUN asks.py add repair 0510 resp + stamp REG16/SEG-DRAFT
+05:17:31 step 7 EXIT 0 asks add A-775
+05:17:31 step 8 RUN write TLDR 20261218-0515.md + self-check bound lines
+05:17:41 step 8 EXIT 0 TLDR written bound lines once each 89 asks listed
+05:17:41 step 9 RUN jobcommit TLDR-P0515
+05:17:51 step 9 EXIT 0 QUEUED TLDR-P0515 depth2

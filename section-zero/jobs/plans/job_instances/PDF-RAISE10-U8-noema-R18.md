@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U8-noema-R18
 type_version: 10
-lifecycle: CLAIMABLE
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'Test round R18 PDF-RAISE10 v10 (accept_output false): raise unit-08 V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf (sha256 477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9,
   PatrickHand-only) honestly by >= min(pdf_raise_min 5, 79 - work) using its producer consolidation plans/context/units/unit-08/consolidation_v2.json (gate work 68.5 excl reserved fresh_check/approval,
@@ -179,17 +179,14 @@ critique:
   by: manifesto-E
   at: '2026-12-18T10:08:36+00:00'
   verdict: clean
-  note: 'pass1 manifesto-E mint-stream: delete+remint R17 mint fault (score check pinned unit-10 consolidation sha 2a96756f, both copies INVALIDATED manifesto-C); R18 score check pins correct unit-08 consolidation_v2.json sha256 e84f06d2 verified sha256sum, no 2a96756f in instance, identical input_sha 45485dd2 both sides same source/objective, deps ASSEMBLE-U8-ravi-REG6 DONE + LEGIBILITY-U8-ravi-R24 DONE, mint_critique audit p0 clean both, neighbours.txt sidecar both, targets side-disjoint r18. Pass2 owed noema before CLAIMABLE.'
+  note: 'pass1 manifesto-E mint-stream: delete+remint R17 mint fault (score check pinned unit-10 consolidation sha 2a96756f, both copies INVALIDATED manifesto-C); R18 score check pins correct unit-08 consolidation_v2.json
+    sha256 e84f06d2 verified sha256sum, no 2a96756f in instance, identical input_sha 45485dd2 both sides same source/objective, deps ASSEMBLE-U8-ravi-REG6 DONE + LEGIBILITY-U8-ravi-R24 DONE, mint_critique
+    audit p0 clean both, neighbours.txt sidecar both, targets side-disjoint r18. Pass2 owed noema before CLAIMABLE.'
   side: ravi
-- pass: 2
-  by: noema-pipeline-next0405
-  at: '2026-12-18T10:18:03+00:00'
-  verdict: clean
-  note: 'pass2 noema targeted CLEAN: PDF-RAISE10-U8-noema-R18 pri9 v10 ravi-minted delete+remint R17 score-pin fault; identical input_sha 45485dd27815 both copies same objective/source/scope, source pins 8/8 oid exact fresh (neighbour unit-07-push80 b540abf2 landed, STANDARDS.draft 0223e06e current), deps ASSEMBLE-U8-ravi-REG6 DONE + LEGIBILITY-U8-ravi-R24 DONE pass fail_count 0 bound 477f9acc, consolidation_v2 id+unit bearing, deliverable score --source-consolidation-sha e84f06d2 equals sha256 of pinned consolidation_v2 both copies (R17 fault pin replaced), chain_makers filled, targets side-disjoint absent fresh (neighbours.txt minted both), held_on empty, pass1 clean, no MISSING, skill_sha a3dd52eed574 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
-  side: noema
 history:
 - 2026-12-18T10:07:57+00:00 PLANNED->PENDING minted
-- 2026-12-18T10:18:03+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0405
+- '2026-12-18T10:15:50+00:00 PENDING->INVALIDATED batch flaw delete+remint R19: objective lacks explicit wider-p2-footer condition (R17 attempt description p2 changed-pixel 0.0046<0.005; Noema n-2829 fixable
+  on remint with wider p2 footers); never hand-repair'
 held_since: ''
 ---
 
