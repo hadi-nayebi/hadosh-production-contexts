@@ -1,0 +1,22 @@
+session_id: ctx-worker-20261218-1435-b9f6c966
+14:36:24 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+14:36:24 step 1 EXIT 0 v15 read
+14:36:40 step 2 RUN git fetch origin muse/sz-jobs; ls Context lane_wakeup
+14:36:44 step 2 EXIT 0 fresh head 4c3c476c25, prev 1432 no resp
+14:36:52 step 3 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+14:36:53 step 3 EXIT 0 lens truth, open asks repeated
+14:37:02 step 4 RUN create session log 20261218-1435
+14:37:02 step 4 EXIT 0 session_id first line
+14:37:09 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1435 --side ravi --claim
+14:37:20 step 5 EXIT 0 lane_wake done see scratch
+14:37:27 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids OPS-LANE-RESPOND-noema-R16
+14:37:27 step 6 EXIT 0 audit done
+14:37:39 step 7 RUN read OPS-LANE-RESPOND-noema-R16 instance + partner
+14:37:59 step 7 EXIT 0 same sources both R16 copies v16 current objective distinct picked-none
+14:37:59 DECIDE critique clean: audit p0 clean, identical pinned sources both sides, inputs exist, held_on empty exact, distinct picked-none aspect
+14:37:59 step 8 RUN python3 plans/core/jobs/jobs.py critique OPS-LANE-RESPOND-noema-R16 --pass 1 --by Context --side ravi --verdict clean
+14:38:01 step 8 EXIT 0 critique recorded
+14:38:31 step 9 RUN write TLDR 20261218-1435.md
+14:38:31 step 9 EXIT 0 TLDR written
+14:38:39 step 10 RUN python3 plans/context/jobcommit.py TLDR-1435 Context wakeup critique --files TLDR session asks --author ravi
+14:38:42 step 10 EXIT 0 jobcommit done
