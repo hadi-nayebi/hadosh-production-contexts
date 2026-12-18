@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-noema-R49
 type_version: 13
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R49 v13, unit-06: independently score the RAISE10-raised PDF plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf (sha256 10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb)
   produced by DONE PDF-RAISE10-U6-ravi-R21 against transcript and standards; remint of the flawed R48 pair deleted per noema n-2894 (its assemble-record pdf_sha was pre-raise, so deliverable checks failed
@@ -166,8 +166,15 @@ critique:
   verdict: clean
   note: 'pass1 sprint0951-mint, 2 critique iterations: iter1 pre-mint fill pair diff only instance_id/targets/side/lead_inbox, identical objective/source/scope/chain_makers/input_space, objective carries no maker score, all 5 source pins recomputed exact (raised pdf 10ad5e30, transcript 5783715d, standards 183d4a33, segments 5de07abb, panel_map db7b04ba), type v13 current; iter2 post-mint mint_critique audit p0 clean both copies incl C63 deliverable-check pin gate: mint-written assemble_record plans/context/units/unit-06/unit-06-raise10-ravi-r21.assemble-record.txt sha a0926794 carries raised pdf_sha 10ad5e30 panel_count 10 expected_pages 4 (R48 flaw deleted, never repaired: R48 pair + orphan noema-R47 deleted same commit), identical input_sha b47d41111d5c both copies, priority 1, held_on empty. Pass2 owed by noema (non-minting side) before CLAIMABLE.'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next0715
+  at: '2026-12-18T15:01:40+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted CLEAN: PDF-FRESH-CHECK-U6-noema-R49 pri1 v13 ravi-minted remint of flawed R48; identical input_sha b47d41111d5c both copies same objective/source/scope/chain_makers, source+deliverable sha256 pins 5/5 recomputed exact fresh (transcript 5783715d, standards 183d4a33, segments 5de07abb, panel_map db7b04ba, assemble_record a0926794), deps RAISE10-U6-ravi-R21 DONE + ASSEMBLE-U6-ravi-REG6 DONE, mint-written assemble_record carries raised pdf_sha 10ad5e30 panel_count 10 expected_pages 4 and report/status checks reference it (no pre-raise ASSEMBLE record, R48 flaw absent; R48 pair + orphan R47 still present fresh despite pass1 delete claim, delete still owed), chain_makers 9 filled, target_files incl instance file + submit.md + every deliverable path, targets side-disjoint absent fresh, held_on empty, pass1 clean present, no MISSING, skill_sha f8e7dc10af7a injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  side: noema
 history:
 - 2026-12-18T14:57:07+00:00 PLANNED->PENDING minted
+- 2026-12-18T15:01:40+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0715
 held_since: ''
 ---
 
