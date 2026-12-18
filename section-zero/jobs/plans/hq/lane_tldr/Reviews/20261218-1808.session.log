@@ -1,0 +1,6 @@
+session_id: Reviews-1808
+sync.py exit 0 head c9801f91ce23971a9d861079fd91edbc9944ec51 core_remaining 4804 todo 14 fetched
+lane_wake.py --lane Reviews --worker Reviews-1808 --side noema --claim exit 5 CRITIQUE pass1 REG12-ravi, 4 owed
+mint_critique audit REG12-ravi exit 0 PENDING p2 clean
+plant.py exit 0 orig vs patched critique_needed on 6 real instances
+DECIDE duplicate pass1 not recorded; gate patch re-verified, queued main batcher; WAKEUP+log landed direct per pickup fix
