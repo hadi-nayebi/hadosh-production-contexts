@@ -1,0 +1,48 @@
+session_id: testb-worker-20261218-1549-16027-5468
+15:50:21 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+15:50:22 step 1 EXIT 0 bddc1b829e batch 15:49:57: 15 jobs (+204 -3 lines, 14 files)
+15:50:22 step 2 RUN ls -t plans/hq/lane_wakeup/TestB/ | head -20
+15:50:22 step 2 EXIT 0 20261218-1549.session.log
+15:50:22 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+15:50:22 step 3 EXIT 0 seen
+15:50:22 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+15:50:23 step 4 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) ·
+15:50:23 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+15:50:23 step 5 EXIT 0 communication
+15:50:23 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1549 --side ravi --claim
+15:50:31 step 6 EXIT 0 kill-scan undecided PDF-SEG-CONTEXT-U11S4-noema-REG18: side=noema scanner side=ravi past kill_at 2026-12-18T20:46:17+00:00 — owner side kills its own (r-1294)
+15:51:26 step 7 RUN python3 - <<'EOF'
+import yaml,subprocess,pathlib
+t=pathlib.Path('plans/job_instances/OPS-LANE-WAKEUP-noema-R14.md').read_text()
+fm=yaml.safe_load(t.split('---')[1])
+for i,d in enumerate(fm['deliverables'],1):
+ p=subprocess.run(d['check'],shell=True,capture_output=True,text=True)
+ print(i,d['kind'],'exit',p.returncode,p.stdout.strip(),p.stderr.strip()[:200])
+print('lifecycle',fm['lifecycle'],'claimed_by',fm['claimed_by'],'side_review',fm.get('side_review'))
+EOF
+15:51:27 step 7 EXIT 1 Traceback (most recent call last):
+15:51:27 step 8 RUN ls -l plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R14.md plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R14.session.log 2>&1; grep -E '^(lifecycle|claimed_by|skill_sha):' plans/job_instances/OPS-LANE-WAKEUP-ravi-R14.md
+15:51:27 step 8 EXIT 0 ls: cannot access 'plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R14.session.log': No such file or directory
+15:51:27 step 9 RUN python3 - <<'EOF'
+import pathlib,re,collections
+c=collections.Counter()
+for p in pathlib.Path('plans/job_instances').glob('*.md'):
+ t=p.read_text(errors='ignore')
+ fm=t.split('---')[1] if t.startswith('---') and t.count('---')>=2 else ''
+ lc=re.search(r'^lifecycle: (\S+)',fm,re.M); side=re.search(r'^side: (\S+)',fm,re.M)
+ if lc: c[(side.group(1) if side else '?',lc.group(1))]+=1
+for k in sorted(c):
+ if k[1] in ('SUBMITTED','IN_REVIEW','CLAIMABLE','PENDING'): print(k,c[k])
+EOF
+15:51:27 step 9 EXIT 0 ('noema', 'CLAIMABLE') 1
+15:51:27 step 10 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr | wc -l
+15:51:27 step 10 EXIT 0 120
+15:51:52 step 11 RUN python3 -c "import sys,subprocess; sys.path.insert(0,'plans/core/jobs'); import jobs; fm,_=jobs.read('plans/job_instances/OPS-LANE-WAKEUP-noema-R14.md'); [print(i,d['kind'],subprocess.run(d['check'],shell=True).returncode) for i,d in enumerate(fm['deliverables'],1)]; print(fm['lifecycle'],fm['claimed_by'],fm.get('side_review'))"
+15:51:53 step 11 EXIT 0 1 tldr 0
+15:51:53 step 12 RUN grep -c 'DECIDE' plans/hq/lane_wakeup/TestB/20261218-1549.session.log; date '+%H:%M %Y-%m-%d'
+15:51:53 step 12 EXIT 0 1
+15:52:48 step 13 RUN write plans/hq/lane_wakeup/TestB/20261218-1549.md
+15:52:48 step 13 EXIT 0 written 3334 bytes
+15:52:48 DECIDE recommend verdict no: checks 2/2 green but target session log absent, session counts unverifiable; third re-offer is picker finding
+15:52:48 step 14 RUN python3 plans/context/jobcommit.py TLDR-B1549 "TestB 1549 fallback review OPS-LANE-WAKEUP-noema-R14" --files plans/hq/lane_wakeup/TestB/20261218-1549.md plans/hq/lane_wakeup/TestB/20261218-1549.session.log --author ravi
+15:52:49 step 14 EXIT 0 jobcommit queued TLDR-B1549
