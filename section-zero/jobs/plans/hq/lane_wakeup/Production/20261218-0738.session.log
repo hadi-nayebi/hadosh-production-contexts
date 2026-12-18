@@ -1,0 +1,45 @@
+session_id: prod-ffc804a9-bdc4-48aa-a058-496b33c5fab4
+07:38:30 step 1 RUN cd ~/workspace/section-zero/polish && date '+%Y%m%d-%H%M %H:%M:%S %Z' && mkdir -p plans/hq/lane_wakeup/Production ~/workspace/scratch && sed -n '1,240p' plans/job_types/ops/OPS-LANE-WAKEUP.md && printf '\n--- MULTITASKING ---\n' && sed -n '1,220p' ~/workspace/goals/section-zero-polish-through-language-space/hidden_files/wakeup/MULTITASKING.md
+07:38:30 step 1 EXIT 0 read fresh OPS-LANE-WAKEUP v15 and multitasking rules
+07:38:38 step 2 RUN cd ~/workspace/section-zero/polish && printf 'prod-%s\n' "$(cat /proc/sys/kernel/random/uuid)" && ls -1t plans/hq/lane_wakeup/Production | head -20 && git status --short -- plans/hq/lane_wakeup/Production plans/job_instances plans/hq/asks.jsonl | head -100
+07:38:38 step 2 EXIT 0 session id minted and previous Production wake listed; polish tree is not itself a git repository
+07:39:06 step 3 RUN sed -n '1,260p' plans/AGENTS.md
+07:39:06 step 3 EXIT 0 read plans house rules
+07:39:16 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD && cd ~/workspace/section-zero/polish && sed -n "1,120p" plans/hq/lane_wakeup/Production/20261218-0735.md && sed -n "1,120p" plans/hq/lane_wakeup/Production/20261218-0735-resp.md
+07:39:20 step 4 EXIT 0 fresh jobs head and previous paired wake read
+07:39:26 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0738 --side ravi --run-kind production --claim
+07:39:48 step 5 EXIT 5 lane_wake claim attempt completed
+07:39:57 step 6 RUN grep -R -m 20 -n "picked: CRITIQUE" plans/hq/lane_wakeup/Production/20261218-*.md | tail -20
+07:39:58 step 6 EXIT 0 searched recent critique wake shape
+07:40:04 step 7 RUN sed -n "1,160p" plans/hq/lane_wakeup/Production/20261218-0340.md
+07:40:04 step 7 EXIT 0 read prior critique wake report shape
+07:40:16 step 8 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-FRESH-CHECK-U7-ravi-R42
+07:40:18 step 8 EXIT 0 critique audit completed
+07:40:27 step 9 RUN sed -n "1,240p" plans/job_instances/PDF-FRESH-CHECK-U7-ravi-R42.md
+07:40:27 step 9 EXIT 0 read critique round instance
+07:40:41 step 10 RUN grep -E "^(instance_id|lifecycle|side|run_kind|priority|minted_by|input_sha|skill_sha|held_on):|pass:|by:|verdict:|side:" plans/job_instances/PDF-FRESH-CHECK-U7-noema-R42.md | tail -30; python3 plans/core/jobs/jobs.py critique --help
+07:40:41 step 10 EXIT 0 checked pair critique state and critique command help
+07:40:47 step 11 RUN grep -n -C 8 "CRITIQUE JOB" plans/core/jobs/lane_wake.py
+07:40:47 step 11 EXIT 0 inspected critique offer logic
+07:40:55 DECIDE critique pass 1 already recorded by mint0734 at 12:40:18Z and pass 2 is owed by non-minting noema side; do not duplicate pass 1, rerun picker for next eligible work
+07:40:55 step 12 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0738 --side ravi --run-kind production --claim
+07:41:09 step 12 EXIT 4 picker rerun after stale critique offer
+07:41:23 step 13 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod-0738-asks-open.txt; wc -l ~/workspace/scratch/prod-0738-asks-open.txt; tail -20 ~/workspace/scratch/prod-0738-asks-open.txt; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+07:41:23 step 13 EXIT 0 ask seen/open/lens completed
+07:41:34 step 14 RUN python3 - <<PY ... instance census ... PY
+07:41:34 step 14 EXIT 0 instance census completed
+07:41:52 step 15 RUN python3 plans/hq/asks.py add --help; head -3 ~/workspace/scratch/prod-0738-asks-open.txt; grep -oE "A-[0-9]+" ~/workspace/scratch/prod-0738-asks-open.txt | head -5
+07:41:52 step 15 EXIT 1 ask add interface and oldest asks checked
+07:42:05 step 16 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp communication --concept C407 --what "repair Production 0735 resp (exit: none, a1-a3 routed Ravi-main, no lesson/diagnosis) and close resp-debt 20261218-0110/0223/0446; paired resp exit pass+lesson or fail+diagnosis, gates exit 0" --evidence "Production 0738 lane_wake first exit 5 stale critique pass1 PDF-FRESH-CHECK-U7-ravi-R42 already recorded by mint0734, audit p0 clean, rerun exit 4 NONE claimable skipped PDF-RAISE10-U7-noema-R23 side noema, resp-debt 3 oldest 20261218-0110; 0735 resp exit none routed; census production DONE266 HELD37 claimable0 submitted0; FRESH-CHECK R42 pair PENDING pass2 owed noema; same class A-766..A-833"
+07:42:06 step 16 EXIT 0 registered routed ask for invalid response and resp-debt
+07:42:20 step 17 RUN date "+%H:%M:%S"; grep -c " RUN " plans/hq/lane_wakeup/Production/20261218-0738.session.log; grep -c " DECIDE " plans/hq/lane_wakeup/Production/20261218-0738.session.log; tail -20 plans/hq/lane_wakeup/Production/20261218-0735.session.log
+07:42:20 step 17 EXIT 0 checked elapsed time and session counts
+07:42:33 step 18 RUN grep -c "^🔴 REPEATED" ~/workspace/scratch/prod-0738-asks-open.txt; grep -oE "^🔴 REPEATED A-[0-9]+|^A-[0-9]+" ~/workspace/scratch/prod-0738-asks-open.txt | tail -5
+07:42:33 step 18 EXIT 0 counted repeated open asks
+07:42:45 DECIDE picked none caught up; no MINT ask; capacity to graduation/pass-2 closure
+07:42:45 step 19 RUN write plans/hq/lane_wakeup/Production/20261218-0738.md
+07:42:50 step 19 EXIT 0 wakeup report written
+07:43:48 step 20 RUN python3 bound-line/session-count critique checks on 20261218-0738.md (two passes)
+07:43:48 step 20 EXIT 0 two critique passes completed
+07:43:53 step 21 RUN python3 plans/context/jobcommit.py TLDR-P0738 "Production wakeup 0738 picked none caught up" --files plans/hq/lane_wakeup/Production/20261218-0738.md plans/hq/lane_wakeup/Production/20261218-0738.session.log plans/hq/asks.jsonl --author ravi
+07:43:54 step 21 EXIT 0 jobcommit queued

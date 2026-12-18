@@ -1,0 +1,102 @@
+[
+ {
+  "job_id": "DASH-0742",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2208.lock",
+   "hq/inbox_ravi/r-2208.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "dashboard 0731 peer audit + n-2865 credit",
+  "enqueued_at": 1797597803.865852
+ },
+ {
+  "job_id": "ESC-ALARM-ESC-0643-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/74116.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-18 08:13 EST",
+  "enqueued_at": 1797597831.4370747
+ },
+ {
+  "job_id": "ESC-ALARM-ESC-0413-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73740.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-18 08:13 EST (62028)",
+  "enqueued_at": 1797597833.3460212
+ },
+ {
+  "job_id": "TLDR-P0738",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0738.md",
+   "hq/lane_wakeup/Production/20261218-0738.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 70,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0738 picked none caught up",
+  "enqueued_at": 1797597834.8825903
+ },
+ {
+  "job_id": "ESC-ALARM-ESC-0543-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73834.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-18 08:13 EST (62028)",
+  "enqueued_at": 1797597835.6286206
+ },
+ {
+  "job_id": "SWEEP-0744",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0738-resp.md",
+   "hq/team_ravi/context-20261218-0742__context__0742.md",
+   "hq/team_ravi/testb-20261218-0741__testb__0741.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
