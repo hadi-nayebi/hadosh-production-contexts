@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U1-noema-CAL9
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-01 at current version, noema side (D31 calibration on known answers, Hadi 2026-12-16 12:53): judge the Hadi-approved anchor plans/context/units/unit-01/unit-01-APPROVED-v9.pdf
   (sha256 3900601ba7b6d3c8253f286332244753ce9d2b51b32db0f2bba6cb902ee13d98, pinned in plans/context/units/unit-01/STAMPS.md); expected verdict PASS on every page (approved pages never fail a standard);
@@ -155,10 +155,10 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: noema-pipeline-next1945
+claimed_at: '2026-12-18T00:26:05+00:00'
+done_at: '2026-12-18T00:26:05+00:00'
+own_minutes: 4
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -237,6 +237,7 @@ critique:
   side: noema
 history:
 - 2026-12-17T18:07:06+00:00 PLANNED->PENDING minted
+seal_output: plans/job_instances/PDF-LEGIBILITY-U1-noema-CAL9/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
@@ -261,3 +262,6 @@ Checker refusal fix once, second FAILED cause. Kill at 20 min (kill_at_minutes, 
   note: 'pass3 noema approve answering r-1966: skill pin pair now present and equal both copies skill_sha db4120f8, pair identical input_sha 25517bf0, prior C51 flag cured, no MISSING; readiness flip PENDING->CLAIMABLE inputs ready'
   side: noema
 - 2026-12-17T20:39:12.924358+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-18T00:26:05+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next1945 (pri1 clean CLAIMABLE Noema copy, ravi pair DONE identical input, reader not maker approved-anchor)
+- 2026-12-18T00:26:05+00:00 CLAIMED->RUNNING
+- 2026-12-18T00:26:05+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U1-noema-CAL9/checklist.json (anchor calibration 5 pass p2-p5+p16 caption_px 5/10 render400 raster-hand-lettered, 11 fail null-caption non-balloon pages by construction, renders 1-16 landed, submit fail_count 11 verdict fail)
