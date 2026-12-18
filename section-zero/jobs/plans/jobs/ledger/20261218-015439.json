@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "ENG-cancel-06530200",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R14-R2.md",
+   "job_instances/OPS-LANE-WAKEUP-ravi-R10.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine cancel: OPS-LANE-RESPOND-noema-R14-R2, OPS-LANE-WAKEUP-ravi-R10",
+  "enqueued_at": 1797576783.2277777
+ },
+ {
+  "job_id": "TLDR-0150",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0150-resp.md",
+   "hq/lane_wakeup/Context/20261218-0150-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-0150.md",
+   "hq/lane_wakeup/Context/20261218-0150.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 167,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context 0150 picked none critique already recorded",
+   "report/done: Context 0150 picked none critique already recorded"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0150",
+  "enqueued_at": 1797576789.483243
+ },
+ {
+  "job_id": "MINT-OPS-LANE-WAKEUP-ravi-R10-R",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-ravi-R10-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 185,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  OPS-LANE-WAKEUP-ravi-R10-R",
+  "enqueued_at": 1797576815.70433
+ },
+ {
+  "job_id": "TLDR-0149",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0148-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0148-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0148 blocked",
+  "enqueued_at": 1797576846.6585112
+ }
+]

@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R10
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: CANCELLED
 held_on: ''
 objective: 'Test round R10 OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of the named lane runs as this test instance; report judged against git. Aspect this round: LIVE_CAP parallel claim
   (A-445/A-458): a lane holding one live job from an earlier session still picks a second claimable job (cap 2), same-worker or cap reached finishes first; the wakeup report names the live job(s), the cap
@@ -163,6 +163,8 @@ critique:
 history:
 - 2026-12-18T05:22:38+00:00 PLANNED->PENDING minted
 - 2026-12-18T06:26:41+00:00 PENDING->CLAIMABLE inputs ready
+- '2026-12-18T06:53:02+00:00 CLAIMABLE->CANCELLED mint flaw: lane Teamwork has no live Ravi lane cron (live: Context/TestB/Production); named-lane bind made it unpickable (Context 0142 picked none) and
+  deliverable check2 binds claimed_by to Teamwork, so no Ravi lane could ever pass it. Delete+remint routed Context (ravi WAKEUP pattern R1-R9), same objective/pins, pair noema-R10 DONE Teamwork-0135'
 kill_at: ''
 ---
 

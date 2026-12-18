@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R14-R2
 type_version: 15
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R2 OPS-LANE-RESPOND v15 redo of the rejected round on Production wakeup report 20261218-0015 (picked-none shape, accept_output false); aspect: resp-session-log landing (n-2789: resp
   landed, resp.session.log absent fresh, lane-pair/resp_bind exit1) - fresh resp AND resp.session.log both in target_files/may_create_paths, different worker not_by Production-0105; same report/input both
@@ -127,18 +127,23 @@ critique:
   by: TestB
   at: '2026-12-18T06:50:43+00:00'
   verdict: clean
-  note: audit clean p0; input Production/20261218-0015.md exists; same report both sides (ravi R14-R2 objective identical); distinct aspect resp-session-log landing; target_files+may_create include fresh resp AND resp.session.log; held_on empty exact, no deps, priority 10, type v15 current; objective pair-wording copied on both copies, non-blocking
+  note: audit clean p0; input Production/20261218-0015.md exists; same report both sides (ravi R14-R2 objective identical); distinct aspect resp-session-log landing; target_files+may_create include fresh
+    resp AND resp.session.log; held_on empty exact, no deps, priority 10, type v15 current; objective pair-wording copied on both copies, non-blocking
   side: ravi
 - pass: 2
   by: approve0144
   at: '2026-12-18T06:51:43+00:00'
   verdict: clean
-  note: 'pass2 ravi non-minting (minted_by noema), distinct from pass1 TestB; critique twice: (1) mint_critique audit p0 then p1 clean exit0 both, (2) manual: all 5 source pins match git hash-object (type e4e21fd2, lanes 94df39f0/167ebc3f, standards 51d0bd76, report 20261218-0015 61460681), input_sha edec448e1f16 identical to ravi-R14-R2 pair, same report/objective aspect resp-session-log landing, priority 10 both, held_on empty, depends_on_instances [], fresh resp+resp.session.log in target_files/may_create_paths and absent, type v15; objective pair-wording copied both copies non-blocking, not_by field absent on noema copy (Production-0105 is ravi-side worker) non-blocking'
+  note: 'pass2 ravi non-minting (minted_by noema), distinct from pass1 TestB; critique twice: (1) mint_critique audit p0 then p1 clean exit0 both, (2) manual: all 5 source pins match git hash-object (type
+    e4e21fd2, lanes 94df39f0/167ebc3f, standards 51d0bd76, report 20261218-0015 61460681), input_sha edec448e1f16 identical to ravi-R14-R2 pair, same report/objective aspect resp-session-log landing, priority
+    10 both, held_on empty, depends_on_instances [], fresh resp+resp.session.log in target_files/may_create_paths and absent, type v15; objective pair-wording copied both copies non-blocking, not_by field
+    absent on noema copy (Production-0105 is ravi-side worker) non-blocking'
   side: ravi
 minted_by: noema
 history:
 - 2026-12-18T06:48:39+00:00 PLANNED->PENDING minted
-held_since: ''
+- 2026-12-18T06:53:02+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
