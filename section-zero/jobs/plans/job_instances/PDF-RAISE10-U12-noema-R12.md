@@ -100,11 +100,12 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U12-noema-R12
 type_version: 10
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'Test round R12 PDF-RAISE10 v10 (accept_output false): raise unit-12 V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG6/unit-12.pdf (sha256 7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310,
   PatrickHand-only) honestly by >= min(pdf_raise_min 5, 79 - work) using consolidation plans/context/units/unit-12/consolidation_v2.json (work 66.0); pre-stamp raise -- unit-12 has no HADI_FEEDBACK (RAISE10
-  runs before PDF-STAMP80), so every change cites a standard [STD:] or a pinned neighbour page [NB:]. Legibility bound to PDF-LEGIBILITY-U12-ravi-R33 (both sides, same input; pair copy minted identical input). Story order note: U6 stamp still owed, this is a test round not approval. aspect: widest-gap raise near floor: item at weight 10 done 0.0 plus three zero-done items (5+10+5); floor-edge unit (work
+  runs before PDF-STAMP80), so every change cites a standard [STD:] or a pinned neighbour page [NB:]. Legibility bound to PDF-LEGIBILITY-U12-ravi-R33 (both sides, same input; pair copy minted identical
+  input). Story order note: U6 stamp still owed, this is a test round not approval. aspect: widest-gap raise near floor: item at weight 10 done 0.0 plus three zero-done items (5+10+5); floor-edge unit (work
   66 vs pdf_raise_floor 60) so rise must come from biggest-headroom items.'
 source:
 - path: plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG6/unit-12.pdf
@@ -189,18 +190,20 @@ critique:
   by: noema-pipeline-next0250
   at: '2026-12-18T07:35:53+00:00'
   verdict: clean
-  note: 'pass1 mint A-692: pair copy of PDF-RAISE10-U12-ravi-R12 identical input_sha 035a4b44b3ff source+scope, STANDARDS.draft pin 639904e5b24e current, source pins 8/8 oid exact fresh, deps ASSEMBLE REG6 DONE + LEGIBILITY R33 DONE, targets side-disjoint absent fresh, skill_sha a3dd52eed574 injected-body verified recomputed, priority 12; pass2 owed ravi'
+  note: 'pass1 mint A-692: pair copy of PDF-RAISE10-U12-ravi-R12 identical input_sha 035a4b44b3ff source+scope, STANDARDS.draft pin 639904e5b24e current, source pins 8/8 oid exact fresh, deps ASSEMBLE REG6
+    DONE + LEGIBILITY R33 DONE, targets side-disjoint absent fresh, skill_sha a3dd52eed574 injected-body verified recomputed, priority 12; pass2 owed ravi'
   side: noema
 - pass: 2
   by: ravi
   at: '2026-12-18T07:47:01+00:00'
   verdict: flagged
-  note: 'pass2 flagged A-709 batch flaw: pinned consolidation_v2.json sha256 d77df96e items 10/10 id None unit None, pdf_raise10_check known_items {None} item_map refuses, ravi R12 BLOCKED same input; same input_sha 035a4b44b3ff both sides, priority 12, skill_sha a3dd52eed574 injected-body ok; do not claim; delete+remint pair on id+unit-bearing consolidation, never repair'
+  note: 'pass2 flagged A-709 batch flaw: pinned consolidation_v2.json sha256 d77df96e items 10/10 id None unit None, pdf_raise10_check known_items {None} item_map refuses, ravi R12 BLOCKED same input; same
+    input_sha 035a4b44b3ff both sides, priority 12, skill_sha a3dd52eed574 injected-body ok; do not claim; delete+remint pair on id+unit-bearing consolidation, never repair'
   side: ravi
-
 history:
 - 2026-12-18T07:35:53+00:00 PLANNED->PENDING minted pair copy A-692 identical input
-
+- '2026-12-18T07:54:43+00:00 PENDING->INVALIDATED pass2 batch flaw A-708/A-709: pinned consolidation plans/context/units/unit-12/consolidation_v2.json sha256 d77df96e items 10/10 lack id, doc lacks unit;
+  ravi twin R12 BLOCKED same input_sha 035a4b44b3ff; delete+remint pair on id+unit-bearing consolidation, never repair (Hadi 2026-12-17 14:52)'
 held_since: ''
 ---
 

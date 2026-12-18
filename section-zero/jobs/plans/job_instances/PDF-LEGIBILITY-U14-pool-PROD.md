@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U14-pool-PROD
 type_version: 17
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Production PDF-LEGIBILITY v17 (graduated 5/5, one shared pool, either side claims): judge unit-14 blind V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG6/unit-14.pdf (sha256 33298f2da0710442671c44d558465532db4ad650206354c98e885d04529b2cf9)
   at phone size; production verdict bound to checklist for the unit-14 RAISE10/STAMP80 chain (test round PDF-LEGIBILITY-U14-ravi-R27 passed fail_count 0 on this sha, production pool instance owed per PIPELINE
@@ -154,8 +154,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-0253
+claimed_at: '2026-12-18T07:54:56+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -239,7 +239,9 @@ skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 history:
 - 2026-12-18T07:49:08+00:00 PLANNED->PENDING minted
 - 2026-12-18T07:49:15+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-18T07:54:56+00:00 CLAIMABLE->CLAIMED by Production-0253
+kill_at: '2026-12-18T08:14:56+00:00'
+style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

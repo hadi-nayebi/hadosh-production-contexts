@@ -100,11 +100,12 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U11-noema-R11
 type_version: 10
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'Test round R11 PDF-RAISE10 v10 (accept_output false): raise unit-11 V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/unit-11.pdf (sha256 8a423921c83366501a97931afab66380923988ecc8918a638e034e778e633277,
   PatrickHand-only) honestly by >= min(pdf_raise_min 5, 79 - work) using consolidation plans/context/units/unit-11/consolidation_v2.json (work 72.0); pre-stamp raise -- unit-11 has no HADI_FEEDBACK (RAISE10
-  runs before PDF-STAMP80), so every change cites a standard [STD:] or a pinned neighbour page [NB:]. Legibility bound to PDF-LEGIBILITY-U11-ravi-R23 (both sides, same input; pair copy minted identical input). Story order note: U6 stamp still owed, this is a test round not approval. aspect: zero-done items first: three items at done 0.0 (weights 5+10+5) carry the headroom; raise must move real done
+  runs before PDF-STAMP80), so every change cites a standard [STD:] or a pinned neighbour page [NB:]. Legibility bound to PDF-LEGIBILITY-U11-ravi-R23 (both sides, same input; pair copy minted identical
+  input). Story order note: U6 stamp still owed, this is a test round not approval. aspect: zero-done items first: three items at done 0.0 (weights 5+10+5) carry the headroom; raise must move real done
   values, not polish finished items.'
 source:
 - path: plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/unit-11.pdf
@@ -189,30 +190,43 @@ critique:
   by: noema-pipeline-next0245
   at: '2026-12-18T07:33:31+00:00'
   verdict: clean
-  note: 'pass1 mint A-692: pair copy of PDF-RAISE10-U11-ravi-R11 identical input_sha f61d9df76d3d source+scope, STANDARDS.draft pin 639904e5b24e current, source pins 8/8 oid exact fresh, deps ASSEMBLE REG6 DONE + LEGIBILITY R23 DONE, targets side-disjoint absent fresh, skill_sha a3dd52eed574 injected-body verified recomputed, priority 11; pass2 owed ravi'
+  note: 'pass1 mint A-692: pair copy of PDF-RAISE10-U11-ravi-R11 identical input_sha f61d9df76d3d source+scope, STANDARDS.draft pin 639904e5b24e current, source pins 8/8 oid exact fresh, deps ASSEMBLE REG6
+    DONE + LEGIBILITY R23 DONE, targets side-disjoint absent fresh, skill_sha a3dd52eed574 injected-body verified recomputed, priority 11; pass2 owed ravi'
   side: noema
 - pass: 2
   by: Production
   at: '2026-12-18T07:45:24+00:00'
   verdict: flagged
-  note: 'pass2 Production 0244: audit PENDING p1 clean misses runnable-input flaw: pair copy PDF-RAISE10-U11-ravi-R11 same input_sha BLOCKED step2/3, source consolidation_v2.json sha 25b23e50 items 10/10 lack id fields (verified locally), so changes/score checks cannot name item:<id>; identical input both sides, distinct zero-done aspect, held empty, priority 11, PDF focus ok, but not runnable until consolidation ids fixed and pair reminted (A-708); do not claim'
+  note: 'pass2 Production 0244: audit PENDING p1 clean misses runnable-input flaw: pair copy PDF-RAISE10-U11-ravi-R11 same input_sha BLOCKED step2/3, source consolidation_v2.json sha 25b23e50 items 10/10
+    lack id fields (verified locally), so changes/score checks cannot name item:<id>; identical input both sides, distinct zero-done aspect, held empty, priority 11, PDF focus ok, but not runnable until
+    consolidation ids fixed and pair reminted (A-708); do not claim'
   side: ravi
 - pass: 3
   by: TestB
   at: '2026-12-18T07:46:02+00:00'
   verdict: flagged
-  note: 'audit clean p1 but input cannot run: source consolidation_v2.json (sha256 25b23e50) items carry label not id (0 id fields), same fault that BLOCKED ravi copy R11 (A-708); pdf_raise10_check cannot name items. Fix: mint consolidation version with item ids and remint both copies; do not hand-patch. Picker offered pass2 though pass2 already recorded [L:picker].'
+  note: 'audit clean p1 but input cannot run: source consolidation_v2.json (sha256 25b23e50) items carry label not id (0 id fields), same fault that BLOCKED ravi copy R11 (A-708); pdf_raise10_check cannot
+    name items. Fix: mint consolidation version with item ids and remint both copies; do not hand-patch. Picker offered pass2 though pass2 already recorded [L:picker].'
   side: ravi
 - pass: 4
   by: Context
   at: '2026-12-18T07:46:59+00:00'
   verdict: flagged
-  note: 'audit p3 clean but truth check: pinned source consolidation plans/context/units/unit-11/consolidation_v2.json sha256 25b23e50 matches pin yet 10/10 items id None unit None; ravi twin R11 already BLOCKED same fault A-708; score/changes checks cannot name items; remint both copies on id+unit-bearing consolidation, mint-gate refuse RAISE10 source items without id/unit; objective/type v10/priority 11 otherwise coherent'
+  note: 'audit p3 clean but truth check: pinned source consolidation plans/context/units/unit-11/consolidation_v2.json sha256 25b23e50 matches pin yet 10/10 items id None unit None; ravi twin R11 already
+    BLOCKED same fault A-708; score/changes checks cannot name items; remint both copies on id+unit-bearing consolidation, mint-gate refuse RAISE10 source items without id/unit; objective/type v10/priority
+    11 otherwise coherent'
   side: ravi
-
+- pass: 5
+  by: ravi-sprint-0251
+  at: '2026-12-18T07:54:26+00:00'
+  verdict: flagged
+  note: 'pass2 re-verified sprint 0251: same input_sha f61d9df76d3d as ravi R11 (BLOCKED), pinned consolidation_v2.json sha256 25b23e50 matches pin but items 10/10 lack id and doc lacks unit, so pdf_raise10_check
+    cannot name items; objective/priority 11/holds otherwise coherent; batch flaw A-708, invalidate, remint pair only on id+unit-bearing consolidation'
+  side: ravi
 history:
 - 2026-12-18T07:33:31+00:00 PLANNED->PENDING minted pair copy A-692 identical input
-
+- '2026-12-18T07:54:38+00:00 PENDING->INVALIDATED pass2 batch flaw A-708: pinned consolidation plans/context/units/unit-11/consolidation_v2.json sha256 25b23e50 items 10/10 lack id, doc lacks unit; ravi
+  twin R11 BLOCKED same input_sha f61d9df76d3d; delete+remint pair on id+unit-bearing consolidation, never repair (Hadi 2026-12-17 14:52)'
 held_since: ''
 ---
 
