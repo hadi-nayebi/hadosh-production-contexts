@@ -229,6 +229,12 @@ critique:
   verdict: clean
   note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): pair input_sha 9da63613 identical; source = DONE PDF-SEG-DRAFT-U9S5-ravi-PROD draft.json + briefs/P12.txt + P12.prompt.txt + standards, git-blob pinned; depends_on = exact producer; earlier unit-09 panel rounds S1 only; brief names no counted element (many arrows, no count), counted_overlays []; type v11 current; targets side-disjoint; minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next2100
+  at: '2026-12-18T00:53:49+00:00'
+  verdict: flagged
+  note: 'pass2 noema targeted FLAGGED D19: pair identical input_sha 9da63613, source pins 4/4 exact fresh, dep SEG-DRAFT-U9S5-ravi-PROD DONE fresh, draft P12 present, targets side-disjoint own-instance folders, counted_overlays [] in objective (brief names no counted element), type v11, accept_output false, no MISSING; BUT skill_sha/skill_path absent-empty on BOTH copies, so equal non-empty skill pin D19 fails - not CLAIMABLE, stays PENDING; owner repin both copies to same landed PDF-PANEL-IMAGE skill sha or delete+remint clean, then pass3; no readiness flip faked'
+  side: noema
 history:
 - 2026-12-17T23:02:42+00:00 PLANNED->PENDING minted
 ---
