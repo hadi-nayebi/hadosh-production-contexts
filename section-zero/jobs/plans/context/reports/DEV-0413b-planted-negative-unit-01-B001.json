@@ -1,0 +1,2486 @@
+{
+  "schema": "compartments/3",
+  "_readme": "compartments/3 unit file (plans/context/COMPARTMENT_HIERARCHY.md): unit level + its beats; each beat = speech audio block with words inline + SFX + visual layers. Music lives at video level (root). Anchors resolve only inside this file.",
+  "unit": {
+    "id": "unit-01",
+    "visual": {
+      "src": "plans/context/units/unit-01/CHOREOGRAPHY_INTENT.md",
+      "grammar": "plans/context/units/VISUAL_GRAMMAR_STANDARD.md",
+      "material": "solid3d",
+      "legacy_picture": true,
+      "palette": {
+        "screen": "green",
+        "crt": "beige",
+        "junction": "orange",
+        "book": "red",
+        "word-objects": "teal"
+      },
+      "camera_rig": {
+        "default_move": "hold",
+        "ease": "smooth"
+      },
+      "assets": {
+        "workshop-opening-set": {
+          "kind": "background",
+          "path": "plans/context/units/unit-01/unit-01-APPROVED-v9.pdf",
+          "sha256": "unmeasured-legacy-picture"
+        }
+      },
+      "carry_in": [],
+      "carry": [
+        {
+          "node": "dictionary-open",
+          "from": "B001",
+          "until": "B008",
+          "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P1-P12 open then closes"
+        },
+        {
+          "node": "crt-computer",
+          "from": "B001",
+          "until": "B009",
+          "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P1-P14"
+        },
+        {
+          "node": "llm-screen",
+          "from": "B001",
+          "until": "B005",
+          "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P1-P7, traded for fork B006"
+        },
+        {
+          "node": "words-object",
+          "from": "B001",
+          "until": "B008",
+          "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P2-P12"
+        },
+        {
+          "node": "numbers-object",
+          "from": "B001",
+          "until": "B002",
+          "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P2-P3 fades"
+        },
+        {
+          "node": "numbers-123",
+          "from": "B003",
+          "until": "B008",
+          "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P4-P12"
+        },
+        {
+          "node": "card-fork",
+          "from": "B004",
+          "until": "B008",
+          "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6-P12"
+        },
+        {
+          "node": "tray",
+          "from": "B008",
+          "until": "B009",
+          "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P13-P14 stage into Unit 2"
+        },
+        {
+          "node": "dictionary-closed",
+          "from": "B008",
+          "until": "B009",
+          "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P12-P14"
+        }
+      ],
+      "carry_out": [
+        {
+          "node": "tray",
+          "state": {
+            "visible": true,
+            "pose": "centre overhead, push continues Unit 2"
+          }
+        },
+        {
+          "node": "dictionary-closed",
+          "state": {
+            "visible": true,
+            "pose": "upper left overhead"
+          }
+        },
+        {
+          "node": "crt-computer",
+          "state": {
+            "visible": true,
+            "pose": "cut off right edge overhead"
+          }
+        }
+      ],
+      "background": {
+        "asset": "workshop-opening-set",
+        "src": "VISUAL_COMPARTMENTS.md units 1-4 legacy; unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P1-P2"
+      }
+    },
+    "beats": [
+      {
+        "id": "B001",
+        "audio": {
+          "take": "assets/audio/voice/placeholder-ravi/B001_ravi.wav",
+          "take_sha256": "b3ac9fdd8a8173406dbd912cd1a5252d7c184f9d88353f5b96b641f577dbcf11",
+          "take_dur_s": 4.907833,
+          "lead_s": 0,
+          "tail_s": 0.2,
+          "transcript": "Have you ever wondered how a language model turns words into numbers without losing their meaning?",
+          "words": {
+            "take_sha256": "b3ac9fdd8a8173406dbd912cd1a5252d7c184f9d88353f5b96b641f577dbcf11",
+            "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+            "fit": {
+              "scale": 1.0,
+              "offset_s": 0.0,
+              "anchor": "inside take, unchanged"
+            },
+            "items": [
+              {
+                "id": "B001.w01",
+                "w": "Have",
+                "t0": 0.071,
+                "t1": 0.231
+              },
+              {
+                "id": "B001.w02",
+                "w": "you",
+                "t0": 0.231,
+                "t1": 0.331
+              },
+              {
+                "id": "B001.w03",
+                "w": "ever",
+                "t0": 0.331,
+                "t1": 0.451
+              },
+              {
+                "id": "B001.w04",
+                "w": "wondered",
+                "t0": 0.451,
+                "t1": 0.691
+              },
+              {
+                "id": "B001.w05",
+                "w": "how",
+                "t0": 0.691,
+                "t1": 1.131
+              },
+              {
+                "id": "B001.w06",
+                "w": "a",
+                "t0": 1.131,
+                "t1": 1.291
+              },
+              {
+                "id": "B001.w07",
+                "w": "language",
+                "t0": 1.291,
+                "t1": 1.551
+              },
+              {
+                "id": "B001.w08",
+                "w": "model",
+                "t0": 1.551,
+                "t1": 1.931
+              },
+              {
+                "id": "B001.w09",
+                "w": "turns",
+                "t0": 1.931,
+                "t1": 2.291
+              },
+              {
+                "id": "B001.w10",
+                "w": "words",
+                "t0": 2.291,
+                "t1": 2.591
+              },
+              {
+                "id": "B001.w11",
+                "w": "into",
+                "t0": 2.591,
+                "t1": 2.911
+              },
+              {
+                "id": "B001.w12",
+                "w": "numbers",
+                "t0": 2.911,
+                "t1": 3.271
+              },
+              {
+                "id": "B001.w13",
+                "w": "without",
+                "t0": 3.271,
+                "t1": 3.751
+              },
+              {
+                "id": "B001.w14",
+                "w": "losing",
+                "t0": 3.751,
+                "t1": 4.291
+              },
+              {
+                "id": "B001.w15",
+                "w": "their",
+                "t0": 4.291,
+                "t1": 4.431
+              },
+              {
+                "id": "B001.w16",
+                "w": "meaning?",
+                "t0": 4.431,
+                "t1": 4.651
+              }
+            ]
+          },
+          "src": "plans/context/audio/onsets/B001.json + assets/audio/voice/placeholder-ravi/B001_ravi.wav"
+        },
+        "visual": {
+          "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P1-P2 #B001 (A/B variant B, DEV-0413b)",
+          "legacy_picture": true,
+          "camera": {
+            "move": "slow push-in (A/B variant B, DEV-0413b)",
+            "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P1-P2",
+            "keys": [
+              {
+                "at": 0.0,
+                "pose": "wide workshop, looking down at table"
+              },
+              {
+                "at": 2.47,
+                "pose": "tighter on table centre, dictionary left and computer right still in frame"
+              }
+            ]
+          },
+          "choreography": {
+            "idea": "variant B: the workshop wakes closer — dictionary left, computer right, LLM wipes on as camera pushes in",
+            "move": "camera slow push-in; CRT flash, LLM wipe, WORDS grows from book, NUMBERS flies from computer, landing apart nearer centre on their spoken cues",
+            "why": "A/B variant B tests whether a push-in makes the two-homes gap read sooner without moving any other beat; Hadi picks later (C037)",
+            "src": "VISUAL_NARRATION_v9.md P1-P2 + CHOREOGRAPHY_INTENT.md computer wakes / two homes"
+          },
+          "layers": [
+            {
+              "id": "dictionary-open@B001",
+              "role": "environment",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "cut"
+              },
+              "why": "book side of the geography: words belong here (P1)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P1",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "crt-computer@B001",
+              "role": "environment",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "cut"
+              },
+              "why": "computer side of the geography: numbers belong here (P1)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P1",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "llm-screen@B001",
+              "role": "element",
+              "time": [
+                1.2,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "slide"
+              },
+              "why": "names the machine before any word moves (P1)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P1",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "words-object@B001",
+              "role": "element",
+              "time": [
+                1.72,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "grow"
+              },
+              "why": "WORDS as a 3D object grown from the book (P2)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P2",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "numbers-object@B001",
+              "role": "element",
+              "time": [
+                2.47,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "slide"
+              },
+              "why": "NUMBERS flown from the computer, apart from WORDS (P2)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P2",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "crt-flash@B001",
+              "role": "motion",
+              "time": [
+                1.07,
+                1.9
+              ],
+              "entry": {
+                "kind": "fade"
+              },
+              "why": "glare points at the computer as it wakes / as reader (P1/P5)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P1",
+              "exit": {
+                "kind": "fade"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "B002",
+        "audio": {
+          "take": "assets/audio/voice/placeholder-ravi/B002_ravi.wav",
+          "take_sha256": "7f82045ff8eef996a48843f0c4d34457428929d7c04affa37de7285010bc5dce",
+          "take_dur_s": 3.820333,
+          "lead_s": 0.033,
+          "tail_s": 0.2,
+          "transcript": "Suppose I gave you every word in English, and asked you to do one thing.",
+          "words": {
+            "take_sha256": "7f82045ff8eef996a48843f0c4d34457428929d7c04affa37de7285010bc5dce",
+            "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+            "fit": {
+              "scale": 1.0,
+              "offset_s": 0.0,
+              "anchor": "inside take, unchanged"
+            },
+            "items": [
+              {
+                "id": "B002.w01",
+                "w": "Suppose",
+                "t0": 0.072,
+                "t1": 0.252
+              },
+              {
+                "id": "B002.w02",
+                "w": "I",
+                "t0": 0.252,
+                "t1": 0.472
+              },
+              {
+                "id": "B002.w03",
+                "w": "gave",
+                "t0": 0.472,
+                "t1": 0.632
+              },
+              {
+                "id": "B002.w04",
+                "w": "you",
+                "t0": 0.632,
+                "t1": 0.832
+              },
+              {
+                "id": "B002.w05",
+                "w": "every",
+                "t0": 0.832,
+                "t1": 1.192
+              },
+              {
+                "id": "B002.w06",
+                "w": "word",
+                "t0": 1.192,
+                "t1": 1.572
+              },
+              {
+                "id": "B002.w07",
+                "w": "in",
+                "t0": 1.572,
+                "t1": 1.712
+              },
+              {
+                "id": "B002.w08",
+                "w": "English",
+                "t0": 1.712,
+                "t1": 1.952
+              },
+              {
+                "id": "B002.w09",
+                "w": "and",
+                "t0": 1.952,
+                "t1": 2.412
+              },
+              {
+                "id": "B002.w10",
+                "w": "asked",
+                "t0": 2.412,
+                "t1": 2.872
+              },
+              {
+                "id": "B002.w11",
+                "w": "you",
+                "t0": 2.872,
+                "t1": 3.032
+              },
+              {
+                "id": "B002.w12",
+                "w": "to",
+                "t0": 3.032,
+                "t1": 3.112
+              },
+              {
+                "id": "B002.w13",
+                "w": "do",
+                "t0": 3.112,
+                "t1": 3.212
+              },
+              {
+                "id": "B002.w14",
+                "w": "one",
+                "t0": 3.212,
+                "t1": 3.432
+              },
+              {
+                "id": "B002.w15",
+                "w": "thing.",
+                "t0": 3.432,
+                "t1": 3.732
+              }
+            ]
+          },
+          "src": "plans/context/audio/onsets/B002.json + assets/audio/voice/placeholder-ravi/B002_ravi.wav"
+        },
+        "visual": {
+          "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P3 #B002 PLANTED-OUTSIDE-EDIT",
+          "legacy_picture": true,
+          "camera": {
+            "move": "hold",
+            "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P3",
+            "keys": [
+              {
+                "at": 0.0,
+                "pose": "wide workshop, looking down at table"
+              }
+            ]
+          },
+          "choreography": {
+            "idea": "every word in English",
+            "move": "NUMBERS shrinks away, dictionary pages turn, ENGLISH rises from book to land beside WORDS on 'English'",
+            "why": "the whole vocabulary is handed over as a thing on the table",
+            "src": "VISUAL_NARRATION_v9.md P3 + CHOREOGRAPHY_INTENT.md every word in English"
+          },
+          "layers": [
+            {
+              "id": "dictionary-open@B002",
+              "role": "environment",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "book side of the geography: words belong here (P1)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P3",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "crt-computer@B002",
+              "role": "environment",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "computer side of the geography: numbers belong here (P1)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P3",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "numbers-object",
+              "role": "element",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "NUMBERS flown from the computer, apart from WORDS (P2)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P3",
+              "exit": {
+                "kind": "fade"
+              }
+            },
+            {
+              "id": "words-object@B002",
+              "role": "element",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "WORDS as a 3D object grown from the book (P2)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P3",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "english-object",
+              "role": "element",
+              "time": [
+                1.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "grow"
+              },
+              "why": "ENGLISH beside WORDS: every word handed over (P3)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P3",
+              "exit": {
+                "kind": "fade"
+              }
+            },
+            {
+              "id": "llm-screen@B002",
+              "role": "element",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "names the machine before any word moves (P1)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P3",
+              "exit": {
+                "kind": "carry"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "B003",
+        "audio": {
+          "take": "assets/audio/voice/placeholder-ravi/B003_ravi.wav",
+          "take_sha256": "6f61318e83765adf5c5163ad588c9e39a365ae3c023247ccacccc2dea830d37b",
+          "take_dur_s": 4.806792,
+          "lead_s": -0.0,
+          "tail_s": 0.2,
+          "transcript": "Turn each word into numbers in such a way that a computer could understand what they mean.",
+          "words": {
+            "take_sha256": "6f61318e83765adf5c5163ad588c9e39a365ae3c023247ccacccc2dea830d37b",
+            "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+            "fit": {
+              "scale": 1.0,
+              "offset_s": 0.0,
+              "anchor": "inside take, unchanged"
+            },
+            "items": [
+              {
+                "id": "B003.w01",
+                "w": "Turn",
+                "t0": 0.073,
+                "t1": 0.473
+              },
+              {
+                "id": "B003.w02",
+                "w": "each",
+                "t0": 0.473,
+                "t1": 0.833
+              },
+              {
+                "id": "B003.w03",
+                "w": "word",
+                "t0": 0.833,
+                "t1": 1.113
+              },
+              {
+                "id": "B003.w04",
+                "w": "into",
+                "t0": 1.113,
+                "t1": 1.353
+              },
+              {
+                "id": "B003.w05",
+                "w": "numbers",
+                "t0": 1.353,
+                "t1": 1.733
+              },
+              {
+                "id": "B003.w06",
+                "w": "in",
+                "t0": 1.733,
+                "t1": 2.113
+              },
+              {
+                "id": "B003.w07",
+                "w": "such",
+                "t0": 2.113,
+                "t1": 2.453
+              },
+              {
+                "id": "B003.w08",
+                "w": "a",
+                "t0": 2.453,
+                "t1": 2.573
+              },
+              {
+                "id": "B003.w09",
+                "w": "way",
+                "t0": 2.573,
+                "t1": 2.713
+              },
+              {
+                "id": "B003.w10",
+                "w": "that",
+                "t0": 2.713,
+                "t1": 2.873
+              },
+              {
+                "id": "B003.w11",
+                "w": "a",
+                "t0": 2.873,
+                "t1": 3.093
+              },
+              {
+                "id": "B003.w12",
+                "w": "computer",
+                "t0": 3.093,
+                "t1": 3.413
+              },
+              {
+                "id": "B003.w13",
+                "w": "could",
+                "t0": 3.413,
+                "t1": 3.653
+              },
+              {
+                "id": "B003.w14",
+                "w": "understand",
+                "t0": 3.653,
+                "t1": 3.933
+              },
+              {
+                "id": "B003.w15",
+                "w": "what",
+                "t0": 3.933,
+                "t1": 4.353
+              },
+              {
+                "id": "B003.w16",
+                "w": "they",
+                "t0": 4.353,
+                "t1": 4.493
+              },
+              {
+                "id": "B003.w17",
+                "w": "mean.",
+                "t0": 4.493,
+                "t1": 4.733
+              }
+            ]
+          },
+          "src": "plans/context/audio/onsets/B003.json + assets/audio/voice/placeholder-ravi/B003_ravi.wav"
+        },
+        "visual": {
+          "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P4-P5 #B003",
+          "legacy_picture": true,
+          "camera": {
+            "move": "hold",
+            "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P4-P5",
+            "keys": [
+              {
+                "at": 0.0,
+                "pose": "wide workshop, looking down at table"
+              }
+            ]
+          },
+          "choreography": {
+            "idea": "words into numbers",
+            "move": "ENGLISH shrinks away, '1, 2, 3...' flies from computer to centre, curl arrow loops WORDS toward numbers, CRT flashes on 'computer'",
+            "why": "the task drawn as a single gesture from book side to computer side; computer reminded as reader",
+            "src": "VISUAL_NARRATION_v9.md P4-P5 + CHOREOGRAPHY_INTENT.md task as one gesture / computer as reader"
+          },
+          "layers": [
+            {
+              "id": "dictionary-open@B003",
+              "role": "environment",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "book side of the geography: words belong here (P1)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P4",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "crt-computer@B003",
+              "role": "environment",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "computer side of the geography: numbers belong here (P1)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P5",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "words-object@B003",
+              "role": "element",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "WORDS as a 3D object grown from the book (P2)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P5",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "numbers-123@B003",
+              "role": "element",
+              "time": [
+                0.23,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "slide"
+              },
+              "why": "'1, 2, 3...' where NUMBERS was: words become numbers (P4)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P4",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "llm-screen@B003",
+              "role": "element",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "names the machine before any word moves (P1)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P5",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "curl-arrow",
+              "role": "motion",
+              "time": [
+                0.23,
+                2.13
+              ],
+              "entry": {
+                "kind": "draw"
+              },
+              "why": "the task as one gesture, WORDS toward numbers (P4)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P4",
+              "exit": {
+                "kind": "fade"
+              }
+            },
+            {
+              "id": "crt-flash@B003",
+              "role": "motion",
+              "time": [
+                2.78,
+                3.26
+              ],
+              "entry": {
+                "kind": "fade"
+              },
+              "why": "glare points at the computer as it wakes / as reader (P1/P5)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P5",
+              "exit": {
+                "kind": "fade"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "B004",
+        "audio": {
+          "take": "assets/audio/voice/placeholder-ravi/B004_ravi.wav",
+          "take_sha256": "8bb81dc925101e68c441f1aec31c3fb74fea39c734b8d87c2ac2825e6c2dc4f7",
+          "take_dur_s": 1.089583,
+          "lead_s": 0.467,
+          "tail_s": 0.2,
+          "transcript": "Where would you begin?",
+          "words": {
+            "take_sha256": "8bb81dc925101e68c441f1aec31c3fb74fea39c734b8d87c2ac2825e6c2dc4f7",
+            "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+            "fit": {
+              "scale": 1.2832,
+              "offset_s": -0.0975,
+              "anchor": "first onset->0, last onset->take_dur-0.140 (median word dur), last t1=take_dur",
+              "overflow_s": 0.0264
+            },
+            "items": [
+              {
+                "id": "B004.w01",
+                "w": "Where",
+                "t0": 0.0,
+                "t1": 0.6159
+              },
+              {
+                "id": "B004.w02",
+                "w": "would",
+                "t0": 0.6159,
+                "t1": 0.7956
+              },
+              {
+                "id": "B004.w03",
+                "w": "you",
+                "t0": 0.7956,
+                "t1": 0.9496
+              },
+              {
+                "id": "B004.w04",
+                "w": "begin?",
+                "t0": 0.9496,
+                "t1": 1.0895
+              }
+            ]
+          },
+          "src": "plans/context/audio/onsets/B004.json + assets/audio/voice/placeholder-ravi/B004_ravi.wav"
+        },
+        "visual": {
+          "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6 #B004",
+          "legacy_picture": true,
+          "camera": {
+            "move": "hold",
+            "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6",
+            "keys": [
+              {
+                "at": 0.0,
+                "pose": "wide workshop, looking down at table"
+              }
+            ]
+          },
+          "choreography": {
+            "idea": "where would you begin?",
+            "move": "white card drops front right, pencil arrives and draws a wavy route; table objects hold",
+            "why": "the question handed to the viewer as their own workspace surface",
+            "src": "VISUAL_NARRATION_v9.md P6 + CHOREOGRAPHY_INTENT.md viewer's own workspace"
+          },
+          "layers": [
+            {
+              "id": "dictionary-open@B004",
+              "role": "environment",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "book side of the geography: words belong here (P1)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "crt-computer@B004",
+              "role": "environment",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "computer side of the geography: numbers belong here (P1)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "words-object@B004",
+              "role": "element",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "WORDS as a 3D object grown from the book (P2)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "numbers-123@B004",
+              "role": "element",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "'1, 2, 3...' where NUMBERS was: words become numbers (P4)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "card-fork@B004",
+              "role": "element",
+              "time": [
+                0.61,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "slide"
+              },
+              "why": "viewer's card, route forks where the idea runs into trouble (P6-P7)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "llm-screen@B004",
+              "role": "element",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "names the machine before any word moves (P1)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P6",
+              "exit": {
+                "kind": "carry"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "B005",
+        "audio": {
+          "take": "assets/audio/voice/placeholder-ravi/B005_ravi.wav",
+          "take_sha256": "52830ced211a7831bb380af81ec3b5c67a24e45f0cb7252f7d3779fb70b9d79d",
+          "take_dur_s": 3.603125,
+          "lead_s": 0.4,
+          "tail_s": 0.2,
+          "transcript": "At a few points, we will stop just where that idea runs into trouble.",
+          "words": {
+            "take_sha256": "52830ced211a7831bb380af81ec3b5c67a24e45f0cb7252f7d3779fb70b9d79d",
+            "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+            "fit": {
+              "scale": 0.9184,
+              "offset_s": -0.068,
+              "anchor": "first onset->0, last onset->take_dur-0.260 (median word dur), last t1=take_dur",
+              "overflow_s": 0.4109
+            },
+            "items": [
+              {
+                "id": "B005.w01",
+                "w": "At",
+                "t0": 0.0,
+                "t1": 0.5511
+              },
+              {
+                "id": "B005.w02",
+                "w": "a",
+                "t0": 0.5511,
+                "t1": 0.6429
+              },
+              {
+                "id": "B005.w03",
+                "w": "few",
+                "t0": 0.6429,
+                "t1": 0.8082
+              },
+              {
+                "id": "B005.w04",
+                "w": "points,",
+                "t0": 0.8082,
+                "t1": 1.0838
+              },
+              {
+                "id": "B005.w05",
+                "w": "we",
+                "t0": 1.1205,
+                "t1": 1.4511
+              },
+              {
+                "id": "B005.w06",
+                "w": "will",
+                "t0": 1.4511,
+                "t1": 1.5613
+              },
+              {
+                "id": "B005.w07",
+                "w": "stop",
+                "t0": 1.5613,
+                "t1": 1.8369
+              },
+              {
+                "id": "B005.w08",
+                "w": "just",
+                "t0": 1.8369,
+                "t1": 2.241
+              },
+              {
+                "id": "B005.w09",
+                "w": "where",
+                "t0": 2.241,
+                "t1": 2.4798
+              },
+              {
+                "id": "B005.w10",
+                "w": "that",
+                "t0": 2.4798,
+                "t1": 2.6084
+              },
+              {
+                "id": "B005.w11",
+                "w": "idea",
+                "t0": 2.6084,
+                "t1": 2.8839
+              },
+              {
+                "id": "B005.w12",
+                "w": "runs",
+                "t0": 2.8839,
+                "t1": 3.1227
+              },
+              {
+                "id": "B005.w13",
+                "w": "into",
+                "t0": 3.1227,
+                "t1": 3.3431
+              },
+              {
+                "id": "B005.w14",
+                "w": "trouble.",
+                "t0": 3.3431,
+                "t1": 3.6031
+              }
+            ]
+          },
+          "src": "plans/context/audio/onsets/B005.json + assets/audio/voice/placeholder-ravi/B005_ravi.wav"
+        },
+        "visual": {
+          "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7 #B005",
+          "legacy_picture": true,
+          "camera": {
+            "move": "hold",
+            "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7",
+            "keys": [
+              {
+                "at": 0.0,
+                "pose": "wide workshop, looking down at table"
+              }
+            ]
+          },
+          "choreography": {
+            "idea": "stopping where the idea runs into trouble",
+            "move": "pencil route tilts across card, junction ring glows at line end, route forks at 'runs into trouble'",
+            "why": "the series promise shown before it is explained: stop where an idea breaks",
+            "src": "VISUAL_NARRATION_v9.md P7 + CHOREOGRAPHY_INTENT.md stop where it runs into trouble"
+          },
+          "layers": [
+            {
+              "id": "dictionary-open@B005",
+              "role": "environment",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "book side of the geography: words belong here (P1)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "crt-computer@B005",
+              "role": "environment",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "computer side of the geography: numbers belong here (P1)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "words-object@B005",
+              "role": "element",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "WORDS as a 3D object grown from the book (P2)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "numbers-123@B005",
+              "role": "element",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "'1, 2, 3...' where NUMBERS was: words become numbers (P4)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "card-fork@B005",
+              "role": "element",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "viewer's card, route forks where the idea runs into trouble (P6-P7)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "llm-screen",
+              "role": "element",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "names the machine before any word moves (P1)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "junction-ring@B005",
+              "role": "motion",
+              "time": [
+                0.42,
+                4.03
+              ],
+              "entry": {
+                "kind": "fade"
+              },
+              "why": "glow marks the fork point (P7-P8)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P7",
+              "exit": {
+                "kind": "fade"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "B006",
+        "audio": {
+          "take": "assets/audio/voice/placeholder-ravi/B006_ravi.wav",
+          "take_sha256": "d30848da6bdbd12780aece81a3c5b9d8b8a91ad4ca5573a850617e66ef713064",
+          "take_dur_s": 3.680208,
+          "lead_s": 0.0,
+          "tail_s": 0.2,
+          "transcript": "Before the answer appears, try to find the next move.",
+          "words": {
+            "take_sha256": "d30848da6bdbd12780aece81a3c5b9d8b8a91ad4ca5573a850617e66ef713064",
+            "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+            "fit": {
+              "scale": 1.0,
+              "offset_s": 0.0,
+              "anchor": "inside take, unchanged"
+            },
+            "items": [
+              {
+                "id": "B006.w01",
+                "w": "Before",
+                "t0": 0.229,
+                "t1": 0.709
+              },
+              {
+                "id": "B006.w02",
+                "w": "the",
+                "t0": 0.709,
+                "t1": 0.929
+              },
+              {
+                "id": "B006.w03",
+                "w": "answer",
+                "t0": 0.929,
+                "t1": 1.109
+              },
+              {
+                "id": "B006.w04",
+                "w": "appears,",
+                "t0": 1.109,
+                "t1": 1.409
+              },
+              {
+                "id": "B006.w05",
+                "w": "try",
+                "t0": 1.489,
+                "t1": 1.969
+              },
+              {
+                "id": "B006.w06",
+                "w": "to",
+                "t0": 1.969,
+                "t1": 2.109
+              },
+              {
+                "id": "B006.w07",
+                "w": "find",
+                "t0": 2.109,
+                "t1": 2.309
+              },
+              {
+                "id": "B006.w08",
+                "w": "the",
+                "t0": 2.309,
+                "t1": 2.529
+              },
+              {
+                "id": "B006.w09",
+                "w": "next",
+                "t0": 2.529,
+                "t1": 2.869
+              },
+              {
+                "id": "B006.w10",
+                "w": "move.",
+                "t0": 2.869,
+                "t1": 3.129
+              }
+            ]
+          },
+          "src": "plans/context/audio/onsets/B006.json + assets/audio/voice/placeholder-ravi/B006_ravi.wav"
+        },
+        "visual": {
+          "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8 #B006",
+          "legacy_picture": true,
+          "camera": {
+            "move": "hold",
+            "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8",
+            "keys": [
+              {
+                "at": 0.0,
+                "pose": "wide workshop, looking down at table"
+              }
+            ]
+          },
+          "choreography": {
+            "idea": "find the next move",
+            "move": "junction ring glows again, CRT trades LLM for the same fork diagram with next-step dot, card stays",
+            "why": "what the viewer draws and what the model does are the same picture",
+            "src": "VISUAL_NARRATION_v9.md P8 + CHOREOGRAPHY_INTENT.md card and screen share one shape"
+          },
+          "layers": [
+            {
+              "id": "dictionary-open@B006",
+              "role": "environment",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "book side of the geography: words belong here (P1)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "crt-computer@B006",
+              "role": "environment",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "computer side of the geography: numbers belong here (P1)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "words-object@B006",
+              "role": "element",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "WORDS as a 3D object grown from the book (P2)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "numbers-123@B006",
+              "role": "element",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "'1, 2, 3...' where NUMBERS was: words become numbers (P4)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "card-fork@B006",
+              "role": "element",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "viewer's card, route forks where the idea runs into trouble (P6-P7)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "fork-screen",
+              "role": "element",
+              "time": [
+                2.06,
+                3.6
+              ],
+              "entry": {
+                "kind": "slide"
+              },
+              "why": "same fork on screen with next-step dot (P8)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8",
+              "exit": {
+                "kind": "fade"
+              }
+            },
+            {
+              "id": "junction-ring@B006",
+              "role": "motion",
+              "time": [
+                0.0,
+                1.59
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "glow marks the fork point (P7-P8)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P8",
+              "exit": {
+                "kind": "fade"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "B007",
+        "audio": {
+          "take": "assets/audio/voice/placeholder-ravi/B007_ravi.wav",
+          "take_sha256": "34a3a55cfc8e5df057444678bc30f2a3bbbee43b858d49789140fe8c1cdfe108",
+          "take_dur_s": 9.76,
+          "lead_s": 0.0,
+          "tail_s": 0.2,
+          "transcript": "Starting with what you already know about words and numbers, you can discover some of the reasoning behind the language model that researchers at Google built.",
+          "words": {
+            "take_sha256": "34a3a55cfc8e5df057444678bc30f2a3bbbee43b858d49789140fe8c1cdfe108",
+            "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+            "fit": {
+              "scale": 1.0,
+              "offset_s": 0.0,
+              "anchor": "inside take, unchanged"
+            },
+            "items": [
+              {
+                "id": "B007.w01",
+                "w": "Starting",
+                "t0": 0.123,
+                "t1": 0.723
+              },
+              {
+                "id": "B007.w02",
+                "w": "with",
+                "t0": 0.723,
+                "t1": 1.043
+              },
+              {
+                "id": "B007.w03",
+                "w": "what",
+                "t0": 1.043,
+                "t1": 1.303
+              },
+              {
+                "id": "B007.w04",
+                "w": "you",
+                "t0": 1.303,
+                "t1": 1.443
+              },
+              {
+                "id": "B007.w05",
+                "w": "already",
+                "t0": 1.443,
+                "t1": 1.723
+              },
+              {
+                "id": "B007.w06",
+                "w": "know",
+                "t0": 1.723,
+                "t1": 2.123
+              },
+              {
+                "id": "B007.w07",
+                "w": "about",
+                "t0": 2.123,
+                "t1": 2.383
+              },
+              {
+                "id": "B007.w08",
+                "w": "words",
+                "t0": 2.383,
+                "t1": 2.763
+              },
+              {
+                "id": "B007.w09",
+                "w": "and",
+                "t0": 2.763,
+                "t1": 3.043
+              },
+              {
+                "id": "B007.w10",
+                "w": "numbers,",
+                "t0": 3.043,
+                "t1": 3.343
+              },
+              {
+                "id": "B007.w11",
+                "w": "you",
+                "t0": 3.363,
+                "t1": 3.883
+              },
+              {
+                "id": "B007.w12",
+                "w": "can",
+                "t0": 3.883,
+                "t1": 4.003
+              },
+              {
+                "id": "B007.w13",
+                "w": "discover",
+                "t0": 4.003,
+                "t1": 4.263
+              },
+              {
+                "id": "B007.w14",
+                "w": "some",
+                "t0": 4.263,
+                "t1": 4.623
+              },
+              {
+                "id": "B007.w15",
+                "w": "of",
+                "t0": 4.623,
+                "t1": 4.723
+              },
+              {
+                "id": "B007.w16",
+                "w": "the",
+                "t0": 4.723,
+                "t1": 4.803
+              },
+              {
+                "id": "B007.w17",
+                "w": "reasoning",
+                "t0": 4.803,
+                "t1": 5.283
+              },
+              {
+                "id": "B007.w18",
+                "w": "behind",
+                "t0": 5.283,
+                "t1": 5.683
+              },
+              {
+                "id": "B007.w19",
+                "w": "the",
+                "t0": 5.683,
+                "t1": 5.983
+              },
+              {
+                "id": "B007.w20",
+                "w": "language",
+                "t0": 5.983,
+                "t1": 6.363
+              },
+              {
+                "id": "B007.w21",
+                "w": "model",
+                "t0": 6.363,
+                "t1": 6.783
+              },
+              {
+                "id": "B007.w22",
+                "w": "that",
+                "t0": 6.783,
+                "t1": 7.003
+              },
+              {
+                "id": "B007.w23",
+                "w": "researchers",
+                "t0": 7.003,
+                "t1": 7.343
+              },
+              {
+                "id": "B007.w24",
+                "w": "at",
+                "t0": 7.343,
+                "t1": 7.803
+              },
+              {
+                "id": "B007.w25",
+                "w": "Google",
+                "t0": 7.803,
+                "t1": 7.923
+              },
+              {
+                "id": "B007.w26",
+                "w": "built.",
+                "t0": 7.923,
+                "t1": 8.403
+              }
+            ]
+          },
+          "src": "plans/context/audio/onsets/B007.json + assets/audio/voice/placeholder-ravi/B007_ravi.wav"
+        },
+        "visual": {
+          "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P9-P11 #B007",
+          "legacy_picture": true,
+          "camera": {
+            "move": "hold",
+            "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P9-P11",
+            "keys": [
+              {
+                "at": 0.0,
+                "pose": "wide workshop, looking down at table"
+              }
+            ]
+          },
+          "choreography": {
+            "idea": "reasoning behind the model Google built",
+            "move": "WORDS pulses on 'words', numbers brighten on 'numbers', bulb fades up on CRT, LANGUAGE MODELS sign settles, Google wipes onto screen",
+            "why": "lighting and one sign carry the credit while the words stay simple",
+            "src": "VISUAL_NARRATION_v9.md P9-P11 + CHOREOGRAPHY_INTENT.md starting from what you know / reasoning lit / credit on screen"
+          },
+          "layers": [
+            {
+              "id": "dictionary-open@B007",
+              "role": "environment",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "book side of the geography: words belong here (P1)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P9",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "crt-computer@B007",
+              "role": "environment",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "computer side of the geography: numbers belong here (P1)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P11",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "words-object@B007",
+              "role": "element",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "WORDS as a 3D object grown from the book (P2)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P9",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "numbers-123@B007",
+              "role": "element",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "'1, 2, 3...' where NUMBERS was: words become numbers (P4)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P9",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "card-fork@B007",
+              "role": "element",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "viewer's card, route forks where the idea runs into trouble (P6-P7)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P10",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "bulb-crt",
+              "role": "element",
+              "time": [
+                4.0,
+                9.57
+              ],
+              "entry": {
+                "kind": "fade"
+              },
+              "why": "lit bulb carries 'reasoning' without lecturing (P10)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P10-P11",
+              "exit": {
+                "kind": "fade"
+              }
+            },
+            {
+              "id": "language-models-sign",
+              "role": "element",
+              "time": [
+                4.87,
+                9.57
+              ],
+              "entry": {
+                "kind": "slide"
+              },
+              "why": "sign settles just before 'language' (P10)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P10",
+              "exit": {
+                "kind": "fade"
+              }
+            },
+            {
+              "id": "google-screen",
+              "role": "element",
+              "time": [
+                7.83,
+                9.57
+              ],
+              "entry": {
+                "kind": "slide"
+              },
+              "why": "builders credited on the machine, then let go (P11)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P11",
+              "exit": {
+                "kind": "fade"
+              }
+            },
+            {
+              "id": "pulse-words",
+              "role": "pulse",
+              "time": [
+                {
+                  "word": "B007.w08",
+                  "off": -0.02
+                },
+                2.5
+              ],
+              "entry": {
+                "kind": "pop"
+              },
+              "why": "WORDS pulsed on its spoken cue (P9)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P9",
+              "at": {
+                "word": "B007.w08",
+                "off": -0.02
+              },
+              "exit": {
+                "kind": "fade"
+              }
+            },
+            {
+              "id": "pulse-numbers",
+              "role": "pulse",
+              "time": [
+                {
+                  "word": "B007.w10",
+                  "off": -0.02
+                },
+                3.5
+              ],
+              "entry": {
+                "kind": "pop"
+              },
+              "why": "numbers brightened on their spoken cue (P9)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P9",
+              "at": {
+                "word": "B007.w10",
+                "off": -0.02
+              },
+              "exit": {
+                "kind": "fade"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "B008",
+        "audio": {
+          "take": "assets/audio/voice/placeholder-ravi/B008_ravi.wav",
+          "take_sha256": "c15de53830a9404a2cb690f4dc48e5b311a901e03f2c157520ffe69f514bc439",
+          "take_dur_s": 4.439583,
+          "lead_s": 0.1,
+          "tail_s": 0.2,
+          "transcript": "And the picture you develop here will be one of our tools throughout the rest of the series.",
+          "words": {
+            "take_sha256": "c15de53830a9404a2cb690f4dc48e5b311a901e03f2c157520ffe69f514bc439",
+            "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+            "fit": {
+              "scale": 1.0143,
+              "offset_s": -0.0761,
+              "anchor": "first onset->0, last onset->take_dur-0.200 (median word dur), last t1=take_dur",
+              "overflow_s": 0.0754
+            },
+            "items": [
+              {
+                "id": "B008.w01",
+                "w": "And",
+                "t0": 0.0,
+                "t1": 0.5274
+              },
+              {
+                "id": "B008.w02",
+                "w": "the",
+                "t0": 0.5274,
+                "t1": 0.8317
+              },
+              {
+                "id": "B008.w03",
+                "w": "picture",
+                "t0": 0.8317,
+                "t1": 1.1157
+              },
+              {
+                "id": "B008.w04",
+                "w": "you",
+                "t0": 1.1157,
+                "t1": 1.278
+              },
+              {
+                "id": "B008.w05",
+                "w": "develop",
+                "t0": 1.278,
+                "t1": 1.5011
+              },
+              {
+                "id": "B008.w06",
+                "w": "here",
+                "t0": 1.5011,
+                "t1": 1.9474
+              },
+              {
+                "id": "B008.w07",
+                "w": "will",
+                "t0": 1.9474,
+                "t1": 2.4748
+              },
+              {
+                "id": "B008.w08",
+                "w": "be",
+                "t0": 2.4748,
+                "t1": 2.5965
+              },
+              {
+                "id": "B008.w09",
+                "w": "one",
+                "t0": 2.5965,
+                "t1": 2.7385
+              },
+              {
+                "id": "B008.w10",
+                "w": "of",
+                "t0": 2.7385,
+                "t1": 2.8196
+              },
+              {
+                "id": "B008.w11",
+                "w": "our",
+                "t0": 2.8196,
+                "t1": 2.9008
+              },
+              {
+                "id": "B008.w12",
+                "w": "tools",
+                "t0": 2.9008,
+                "t1": 3.1645
+              },
+              {
+                "id": "B008.w13",
+                "w": "throughout",
+                "t0": 3.1645,
+                "t1": 3.5296
+              },
+              {
+                "id": "B008.w14",
+                "w": "the",
+                "t0": 3.5296,
+                "t1": 3.7325
+              },
+              {
+                "id": "B008.w15",
+                "w": "rest",
+                "t0": 3.7325,
+                "t1": 3.9353
+              },
+              {
+                "id": "B008.w16",
+                "w": "of",
+                "t0": 3.9353,
+                "t1": 4.1382
+              },
+              {
+                "id": "B008.w17",
+                "w": "the",
+                "t0": 4.1382,
+                "t1": 4.2396
+              },
+              {
+                "id": "B008.w18",
+                "w": "series.",
+                "t0": 4.2396,
+                "t1": 4.4395
+              }
+            ]
+          },
+          "src": "plans/context/audio/onsets/B008.json + assets/audio/voice/placeholder-ravi/B008_ravi.wav"
+        },
+        "visual": {
+          "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P12-P13 #B008",
+          "legacy_picture": true,
+          "camera": {
+            "move": "hold",
+            "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P12-P13",
+            "keys": [
+              {
+                "at": 0.0,
+                "pose": "wide workshop, looking down at table"
+              }
+            ]
+          },
+          "choreography": {
+            "idea": "the picture you develop here",
+            "move": "WORDS/numbers shrink away, card gone, dictionary closes, Google and sign leave, screen dark, tray drops centre",
+            "why": "everything that posed the question clears so the answer builds from nothing; tray is the stage",
+            "src": "VISUAL_NARRATION_v9.md P12-P13 + CHOREOGRAPHY_INTENT.md table clears / tray as stage"
+          },
+          "layers": [
+            {
+              "id": "dictionary-open",
+              "role": "environment",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "book side of the geography: words belong here (P1)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P12",
+              "exit": {
+                "kind": "fade"
+              }
+            },
+            {
+              "id": "dictionary-closed@B008",
+              "role": "environment",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "morph"
+              },
+              "why": "closed book remains after the table clears (P12-P14)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P12-P13",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "crt-computer@B008",
+              "role": "environment",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "computer side of the geography: numbers belong here (P1)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P12-P13",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "words-object",
+              "role": "element",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "WORDS as a 3D object grown from the book (P2)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P12",
+              "exit": {
+                "kind": "fade"
+              }
+            },
+            {
+              "id": "numbers-123",
+              "role": "element",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "'1, 2, 3...' where NUMBERS was: words become numbers (P4)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P12",
+              "exit": {
+                "kind": "fade"
+              }
+            },
+            {
+              "id": "card-fork",
+              "role": "element",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "viewer's card, route forks where the idea runs into trouble (P6-P7)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P12",
+              "exit": {
+                "kind": "fade"
+              }
+            },
+            {
+              "id": "tray@B008",
+              "role": "element",
+              "time": [
+                4.05,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "slide"
+              },
+              "why": "the stage where the viewer's picture will be built (P13-P14)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P13",
+              "exit": {
+                "kind": "carry"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "B009",
+        "audio": {
+          "take": "assets/audio/voice/placeholder-ravi/B009_ravi.wav",
+          "take_sha256": "ffa0e229dfb7ecfa5083beb6f979547c444d800dc53144f558407d2b389d3f49",
+          "take_dur_s": 7.392375,
+          "lead_s": 0.0,
+          "tail_s": 0.2,
+          "transcript": "Let’s try the simplest thing. One number for every word. Say canoe is two, yacht is four, and galleon is eight.",
+          "words": {
+            "take_sha256": "ffa0e229dfb7ecfa5083beb6f979547c444d800dc53144f558407d2b389d3f49",
+            "method": "faster-whisper base.en word timestamps on each take (silence-separated concat, midpoint assignment); onset_beat_local_s = clip start - beat start + ASR word onset + per-take shift anchoring first word to first sample above -35 dBFS. Raw ASR onsets run median 0.36 s early; corrected onsets are estimates, verify by ear/energy before anchoring a pulse.",
+            "fit": {
+              "scale": 1.0556,
+              "offset_s": -0.627,
+              "anchor": "first onset->0, last onset->take_dur-0.320 (median word dur), last t1=take_dur",
+              "overflow_s": 0.1016
+            },
+            "items": [
+              {
+                "id": "B009.w01",
+                "w": "Let's",
+                "t0": 0.0,
+                "t1": 0.5489
+              },
+              {
+                "id": "B009.w02",
+                "w": "try",
+                "t0": 0.5489,
+                "t1": 0.6967
+              },
+              {
+                "id": "B009.w03",
+                "w": "the",
+                "t0": 0.6967,
+                "t1": 0.8867
+              },
+              {
+                "id": "B009.w04",
+                "w": "simplest",
+                "t0": 0.8867,
+                "t1": 1.1822
+              },
+              {
+                "id": "B009.w05",
+                "w": "thing.",
+                "t0": 1.1822,
+                "t1": 1.5411
+              },
+              {
+                "id": "B009.w06",
+                "w": "One",
+                "t0": 1.9423,
+                "t1": 1.9845
+              },
+              {
+                "id": "B009.w07",
+                "w": "number",
+                "t0": 1.9845,
+                "t1": 2.3223
+              },
+              {
+                "id": "B009.w08",
+                "w": "for",
+                "t0": 2.3223,
+                "t1": 2.5967
+              },
+              {
+                "id": "B009.w09",
+                "w": "every",
+                "t0": 2.5967,
+                "t1": 2.9556
+              },
+              {
+                "id": "B009.w10",
+                "w": "word.",
+                "t0": 2.9556,
+                "t1": 3.3145
+              },
+              {
+                "id": "B009.w11",
+                "w": "Say",
+                "t0": 3.779,
+                "t1": 3.8001
+              },
+              {
+                "id": "B009.w12",
+                "w": "canoe",
+                "t0": 3.8001,
+                "t1": 4.159
+              },
+              {
+                "id": "B009.w13",
+                "w": "is",
+                "t0": 4.159,
+                "t1": 4.539
+              },
+              {
+                "id": "B009.w14",
+                "w": "two,",
+                "t0": 4.539,
+                "t1": 4.7712
+              },
+              {
+                "id": "B009.w15",
+                "w": "yacht",
+                "t0": 5.241,
+                "t1": 5.4267
+              },
+              {
+                "id": "B009.w16",
+                "w": "is",
+                "t0": 5.4267,
+                "t1": 5.6368
+              },
+              {
+                "id": "B009.w17",
+                "w": "four,",
+                "t0": 5.6368,
+                "t1": 5.9535
+              },
+              {
+                "id": "B009.w18",
+                "w": "and",
+                "t0": 6.2701,
+                "t1": 6.3968
+              },
+              {
+                "id": "B009.w19",
+                "w": "galleon",
+                "t0": 6.3968,
+                "t1": 6.9246
+              },
+              {
+                "id": "B009.w20",
+                "w": "is",
+                "t0": 6.9246,
+                "t1": 7.0724
+              },
+              {
+                "id": "B009.w21",
+                "w": "eight.",
+                "t0": 7.0724,
+                "t1": 7.3923
+              }
+            ]
+          },
+          "src": "plans/context/audio/onsets/B009.json + assets/audio/voice/placeholder-ravi/B009_ravi.wav"
+        },
+        "visual": {
+          "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P14 #B009",
+          "legacy_picture": true,
+          "camera": {
+            "move": "push",
+            "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P14",
+            "keys": [
+              {
+                "at": 0.0,
+                "pose": "wide workshop"
+              },
+              {
+                "at": 0.16,
+                "pose": "push down toward tray"
+              },
+              {
+                "at": 1.51,
+                "pose": "overhead tray, book upper left, CRT right edge"
+              }
+            ]
+          },
+          "choreography": {
+            "idea": "let's try the simplest thing",
+            "move": "single camera push down from wide room onto tray, ending overhead book upper left, CRT right edge",
+            "why": "the only camera move in the unit is the hand-off into Unit 2",
+            "src": "VISUAL_NARRATION_v9.md P14 + CHOREOGRAPHY_INTENT.md hand-off push"
+          },
+          "layers": [
+            {
+              "id": "dictionary-closed",
+              "role": "environment",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "closed book remains after the table clears (P12-P14)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P14",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "crt-computer",
+              "role": "environment",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "computer side of the geography: numbers belong here (P1)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P14",
+              "exit": {
+                "kind": "carry"
+              }
+            },
+            {
+              "id": "tray",
+              "role": "element",
+              "time": [
+                0.0,
+                {
+                  "voice_end": true,
+                  "off": 0.2
+                }
+              ],
+              "entry": {
+                "kind": "carry"
+              },
+              "why": "the stage where the viewer's picture will be built (P13-P14)",
+              "src": "unit-01 approved v9 PDF + VISUAL_NARRATION_v9.md P14",
+              "exit": {
+                "kind": "carry"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

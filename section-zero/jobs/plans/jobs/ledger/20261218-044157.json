@@ -1,0 +1,81 @@
+[
+ {
+  "job_id": "TLDR-0437b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0437-resp.md",
+   "hq/lane_wakeup/Context/20261218-0437-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0437 resp",
+  "enqueued_at": 1797586814.3061302
+ },
+ {
+  "job_id": "DEV-0413b",
+  "author": "ravi",
+  "files": [
+   "context/reports/DEV-0413b-planted-negative-unit-01-B001.json",
+   "context/reports/DEV-0413b-variant-unit-01-B001.json",
+   "context/reports/DEV-0413b.md",
+   "job_types/_claims/locks/AB-BUILD.fix.v10.lock",
+   "jobs/ctx/DEV-0413b.md"
+  ],
+  "deletes": [],
+  "lines_added": 5039,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "DEV-0413b.md": [
+    0,
+    3562
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "C037/C066 B001 A/B variant swapped at compartment, isolation PASS + planted negative FAIL",
+  "enqueued_at": 1797586839.7872894
+ },
+ {
+  "job_id": "TLDR-P0435",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0435.md",
+   "hq/lane_wakeup/Production/20261218-0435.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0435 picked none reviews owed",
+  "enqueued_at": 1797586860.6665034
+ },
+ {
+  "job_id": "TLDR-0440",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0440.md",
+   "hq/lane_wakeup/Context/20261218-0440.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 155,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 0440 cross-review evidence PDF-LEGIBILITY-U9-noema-R38",
+  "enqueued_at": 1797586890.108805
+ }
+]

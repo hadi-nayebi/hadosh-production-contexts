@@ -1,0 +1,23 @@
+session_id: prod-0435-1797586698-w1
+04:38:19 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP + prev 0433 wakeup/resp
+04:38:19 step 1 EXIT 0 fresh head 2d03ba2304; prev resp exit none routed
+04:38:19 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+04:38:19 step 2 EXIT 0 seen
+04:38:24 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0435 --side ravi --run-kind production --claim
+04:38:39 step 3 EXIT 3 lane_wake output in scratch/prod0435-lane.txt
+04:38:45 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr; lens --next
+04:38:45 step 4 EXIT 0 asks open saved; lens printed
+04:38:58 step 5 RUN python3 plans/core/jobs/jobs.py run-checks PDF-FRESH-CHECK-U8-noema-R39
+04:39:56 step 5 EXIT 0 PDF-FRESH-CHECK-U8-noema-R39 run-checks
+04:39:56 step 5 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U9-noema-R38
+04:39:58 step 5 EXIT 0 PDF-LEGIBILITY-U9-noema-R38 run-checks
+04:39:58 step 5 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-CONTEXT-U11S6-noema-REG17
+04:39:59 step 5 EXIT 1 PDF-SEG-CONTEXT-U11S6-noema-REG17 run-checks
+04:39:59 step 5 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-DRAFT-U7S1-noema-REG1
+04:40:01 step 5 EXIT 1 PDF-SEG-DRAFT-U7S1-noema-REG1 run-checks
+04:40:01 step 6 RUN production census grep run_kind/lifecycle + test SUBMITTED/CLAIMED/IN_REVIEW census
+04:40:01 step 6 EXIT 0 census printed
+04:40:24 step 7 RUN asks.py add WORKER repair 0433 resp + stamp offered reviews
+04:40:24 step 7 EXIT 0 ask added
+04:40:59 DECIDE picked none caught up; reviews owed R39/R38 GREEN, REG17/SEG-DRAFT FAIL
+04:40:59 step 8 RUN python3 plans/context/jobcommit.py TLDR-P0435 wakeup --files TLDR sessionlog asks.jsonl --author ravi
