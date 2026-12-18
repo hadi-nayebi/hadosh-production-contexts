@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U7-noema-R29
 type_version: 10
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R29 PDF-RAISE10 v10 (accept_output false): third raise on unit-07 raised PDF plans/context/units/unit-07/unit-07-raise10-ravi-r25.pdf (sha256 c542947240b1f6817bd51463b98ea78034cceb7d2d5320d0b9e343ffd858c0ad,
   PatrickHand-only, produced by DONE PDF-RAISE10-U7-ravi-R25) honestly by >= min(pdf_raise_min 5, 79 - work) = 2.9 using consolidation plans/context/units/unit-07/consolidation-raise10-ravi-r25.json (gate
@@ -200,8 +200,15 @@ critique:
   verdict: clean
   note: 'TestB 1431 pass1: mint_critique audit PENDING p0 clean exit0; type v10 current; same source PDF/consolidation/standards shas and objective as ravi-R29 partner; held_on empty, priority 9, PDF-chain third raise on unit-07 r25 PDF, legibility gate bound to PDF-LEGIBILITY-U7-ravi-R50 pass fail_count 0; runnable and teaches third-raise behaviour'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next1030
+  at: '2026-12-18T19:51:20+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted CLEAN: PDF-RAISE10-U7-noema-R29 pri9 v10 ravi-minted third-raise class-fix unit-07 aspect work76.1 raise>=2.9 headroom2.9 to cap79; identical input_sha e0c5b2c2993b both copies same objective/source/scope/type_version/priority/run_kind/skill_path, source pins 8/8 oid exact fresh (STANDARDS.draft 02ed877b current), source pdf sha256 c542947240b1 + consolidation sha256 5af7fc984b3e recomputed from blob API byteSize-asserted equal deliverable-check pins, deps RAISE10-U7-ravi-R25 DONE + LEGIBILITY-U7-ravi-R50 DONE verdict pass fail_count0 checklist12/12 pdf_sha c542947240b1, chain_makers Production-0750+Production-1125, target_files incl submit.md and every file/hq_note deliverable path, output targets side-disjoint absent fresh neighbours.txt mint-written identical both copies neighbour sha256s verified against pinned neighbour PDFs, held_on empty, pass1 clean present, no MISSING, skill_sha a3dd52eed574 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  side: noema
 history:
 - 2026-12-18T19:31:23+00:00 PLANNED->PENDING minted
+- 2026-12-18T19:51:20+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1030
 held_since: ''
 ---
 
