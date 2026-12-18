@@ -148,6 +148,12 @@ critique:
   verdict: clean
   note: 'pass1 ravi tldr1140-mint: critique twice (1) mint_critique audit clean both copies exit0, (2) manual: type v15, identical input_sha e5fd152500d8, source 5/5 fresh hash-object incl owner-accepted skill 7984f163, skill_path+injected-body skill_sha 8e9c752a333c equal both copies, lane Context/Execute live, report targets absent side-disjoint, priority10, PENDING held empty; pass2 owed non-minting noema before CLAIMABLE'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next0860
+  at: '2026-12-18T17:26:25+00:00'
+  verdict: flagged
+  note: 'pass2 noema targeted FLAGGED stays PENDING: OPS-LANE-WAKEUP-ravi-R13 pri10 v15 ravi-minted; identical input_sha e5fd152500d8 both copies same objective/source/scope/type_version/priority/input_space, source pins 5/5 oid exact fresh incl owner-accepted skill 7984f163, skill_sha 8e9c752a333c injected-body verified recomputed equal both copies (n-2919 pin-drift flag cleared in substance by accepted skill landing), report targets side-disjoint absent fresh, held_on empty, no MISSING; BUT (1) noema copy pass1 verdict flagged not clean/fixed while ravi copy pass1 clean, critique_ok needs pass1 clean/fixed both copies, and (2) body step 3 requires session log committed beside report as <stamp>.session.log yet neither copy carries a session-log path in target_files/may_create_paths (only instance + TEST report), so a worker sealing honestly would land a file outside target_files or omit the log D16 binds. Owner delete+remint pair clean with session-log targets side-disjoint + fresh pass1 clean both copies pinned landed injected-body, never hand-repair; gate mint_critique body-required session-log target presence with planted test'
+  side: noema
 history:
 - 2026-12-18T17:01:46+00:00 PLANNED->PENDING minted
 held_since: ''
