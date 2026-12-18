@@ -4806,3 +4806,7 @@
 {"ev": "add", "id": "A-784", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py+side_review.py GAPS-0536 seal-mark gate (copy scratch/gaps/*.gaps0536, selftest 668/668) when jobs-engine work-claim frees; lock in same manifest", "evidence": "LIFECYCLE_GAPS row40; gate in local tree; GAPS-0436 gate absent fresh git e7e271b70b", "concept": "C114", "ts": "2026-12-18T10:47:27Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T10:47:57Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-18T10:47:58Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T10:48:38Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T10:48:39Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T10:48:49Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T10:48:50Z"}

@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "LIAISON-0543",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261218-0546__liaison__0546.md",
+   "hq/team_ravi/liaison-20261218-0547__liaison__0547.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison sweep n-2837..2839 unanswered, 4 pending citations",
+  "enqueued_at": 1797590845.8542864
+ },
+ {
+  "job_id": "GAPS-0536b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2185.lock",
+   "hq/inbox_ravi/r-2185.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C114/C110 row40 SUBMITTED seal-mark gap + glossary + r-2185 (jobs.py gate local, A-784 landing)",
+  "enqueued_at": 1797590896.1002223
+ },
+ {
+  "job_id": "DASH-0543",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2186.lock",
+   "hq/inbox_ravi/r-2186.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "dashboard 05:31 peer audit note r-2186 answering n-2837..n-2839",
+  "enqueued_at": 1797590898.2200644
+ },
+ {
+  "job_id": "CLAIM-TestB-0548",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U9-ravi-R20.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-RAISE10-U9-ravi-R20 by TestB-0548 before work",
+  "enqueued_at": 1797590947.7134905
+ }
+]
