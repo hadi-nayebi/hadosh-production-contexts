@@ -124,7 +124,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U9S5P12-noema-REG10
 type_version: 11
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG10 (graduated PDF-PANEL-IMAGE re-tested at the current type version v11; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-09 S5 P12 brief + prompt from DONE PDF-SEG-DRAFT-U9S5-ravi-PROD (beat B086.6); earlier PANEL-IMAGE rounds on unit-09 are S1 only (R5/R6/R7/CONF), never the closing panel. Owed work: production panel
@@ -164,13 +164,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: noema-pipeline-next2310b
+claimed_at: '2026-12-18T04:04:14+00:00'
+maker_run: noema-pipeline-next2310b
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T04:04:14+00:00'
+own_minutes: 6
 attempts: 0
 side: noema
 run_kind: test
@@ -246,6 +246,9 @@ critique:
 history:
 - 2026-12-18T01:24:33+00:00 PLANNED->PENDING minted
 - 2026-12-18T03:57:15+00:00 PENDING->CLAIMABLE inputs ready pass3 clean noema-pipeline-next2305 (injected-body skill pin verified, wrong-form pass2 flag withdrawn)
+- 2026-12-18T04:04:14+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next2310b (pri14 CLAIMABLE, skill injected-body pin verified, sources 4/4 exact)
+- 2026-12-18T04:04:14+00:00 CLAIMED->SUBMITTED plate P12-plate.png 1920x1080 viewed cold blank card through centre machine arrows settling aligned warm foreground no text, image byte-identical counted_overlays [], checks exit 0
+seal_output: plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12.png
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
