@@ -91,7 +91,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-APPLY-U6-ravi-R7
 type_version: 7
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: PDF-STAMP80-U6-ravi-R5 DONE (Hadi 80 stamp on the U6 chain; chain PDF-RAISE10-U6-ravi-R5 DONE -> FRESH-CHECK >=80 + LEGIBILITY pass on the stamped sha -> STAMP80) naming item U6-20261214-1426-arrows;
   if the stamped PDF is the raised PDF rather than PDF-ASSEMBLE-U6-ravi-REG3 (sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2), re-pin before_file/before_sha to the stamped PDF's
   ASSEMBLE/RAISE10 sha record before claim.; dep PDF-STAMP80-U6-ravi-R5 INVALIDATED, live successor PDF-STAMP80-U6-ravi-R10 HELD on Hadi U6 stamp in story order, re-pin on its DONE
@@ -180,8 +180,17 @@ critique:
   by: Production
   at: '2026-12-17T23:38:01+00:00'
   verdict: flagged
-  note: audit HELD p0 C2 depends_on PDF-STAMP80-U6-ravi-R5 INVALIDATED can never arrive (held_on names successor R10 HELD not in depends_on_instances); C3 no paired PDF-APPLY-U6-noema-R7; C43 maker_run absent; 9/9 source pins match, v7 current, distinct arrows item; repair deps to R10 chain + mint pair + fill maker_run or invalidate
+  note: audit HELD p0 C2 depends_on PDF-STAMP80-U6-ravi-R5 INVALIDATED can never arrive (held_on names successor R10 HELD not in depends_on_instances); C3 no paired PDF-APPLY-U6-noema-R7; C43 maker_run
+    absent; 9/9 source pins match, v7 current, distinct arrows item; repair deps to R10 chain + mint pair + fill maker_run or invalidate
   side: ravi
+- pass: 2
+  by: Context
+  at: '2026-12-18T05:16:54+00:00'
+  verdict: flagged
+  note: 'audit HELD p1: C2 depends_on PDF-STAMP80-U6-ravi-R5 INVALIDATED can never arrive, held_on names successor R10 not in depends_on_instances; C3 no paired PDF-APPLY-U6-noema-R7; C43 maker_run absent.
+    Objective distinct arrows item, sources exist, v7 current. Cannot run as minted: repair deps to R10 chain + mint pair + fill maker_run, or invalidate/remint. [L:mint]'
+  side: ravi
+  pass2_by_fallback: true
 held_count: 2
 history:
 - 2026-12-17T18:13:07+00:00 PLANNED->HELD minted
@@ -189,6 +198,8 @@ history:
 - 2026-12-17T21:09:54+00:00 ESCALATED->HELD PDF-STAMP80-U6-ravi-R5 DONE (Hadi 80 stamp on the U6 chain; chain PDF-RAISE10-U6-ravi-R5 DONE -> FRESH-CHECK >=80 + LEGIBILITY pass on the stamped sha -> STAMP80)
   naming item U6-20261214-1426-arrows; if the stamped PDF is the raised PDF rather than PDF-ASSEMBLE-U6-ravi-REG3 (sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2), re-pin before_file/before_sha
   to the stamped PDF's ASSEMBLE/RAISE10 sha record before claim.; dep PDF-STAMP80-U6-ravi-R5 INVALIDATED, live successor PDF-STAMP80-U6-ravi-R10 HELD on Hadi U6 stamp in story order, re-pin on its DONE
+- '2026-12-18T05:21:03+00:00 HELD->INVALIDATED held-clear TLDR-0012b: depends_on PDF-STAMP80-U6-ravi-R5 INVALIDATED (successor R10 HELD not in deps, readiness can never clear), no paired noema-R7, maker_run
+  absent, critique pass2 flagged (A-514/A-633); delete flawed pin, remint pair on stamped sha after STAMP80-U6 R10 DONE'
 chain_strikes: 0
 ---
 # PDF-APPLY — Apply one feedback item

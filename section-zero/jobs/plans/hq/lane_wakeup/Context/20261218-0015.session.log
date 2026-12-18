@@ -1,0 +1,18 @@
+session_id: ctx-20261218-0015-worker-001
+00:15:39 step 1 RUN git fetch + read OPS-LANE-WAKEUP.md
+00:15:53 step 1 EXIT 0 fetched and read type
+00:15:58 step 2 RUN lane_wake claim Context-0015
+00:16:23 step 2 EXIT 5 lane_wake claim
+00:16:34 step 3 RUN mint_critique audit PDF-APPLY-U6-ravi-R7 + read instance
+00:16:40 step 3 EXIT 0 audit done
+00:16:53 step 4 RUN verify pair/successor/sources then record critique pass2 flagged
+00:16:54 step 4 EXIT 0 critique pass2 flagged recorded
+00:17:00 step 5 RUN asks seen/open/lens
+00:17:03 step 5 EXIT 0 asks done
+00:18:02 DECIDE critique verdict flagged: dead INVALIDATED dep + no pair + maker_run absent, cannot run as minted [L:mint]
+00:18:02 step 6 RUN asks add MINT PDF-APPLY-U6-ravi-R7 repair
+00:18:03 step 6 EXIT 0 ask added
+00:18:23 step 7 RUN write TLDR 20261218-0015.md + shape check
+00:18:23 step 7 EXIT 0 TLDR written shape ok
+00:18:28 step 8 RUN jobcommit TLDR-0015
+00:18:31 step 8 EXIT 0 jobcommit queued

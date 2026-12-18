@@ -1,0 +1,79 @@
+[
+ {
+  "job_id": "TLDR-0015",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0015-resp.md",
+   "hq/lane_wakeup/Context/20261218-0015-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-0015.md",
+   "hq/lane_wakeup/Context/20261218-0015.session.log",
+   "job_instances/PDF-APPLY-U6-ravi-R7.md"
+  ],
+  "deletes": [],
+  "lines_added": 169,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 0015 picked none, critique pass2 PDF-APPLY-U6-ravi-R7 flagged"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0015",
+  "enqueued_at": 1797571110.8683395
+ },
+ {
+  "job_id": "TLDR-P0015",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0015.md",
+   "hq/lane_wakeup/Production/20261218-0015.session.log",
+   "job_instances/PDF-FINAL100-U11-noema-R21.md"
+  ],
+  "deletes": [],
+  "lines_added": 63,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0015 wakeup picked none critique FINAL100 flagged",
+  "enqueued_at": 1797571116.3839455
+ },
+ {
+  "job_id": "TLDR-B0015",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0015.md",
+   "hq/lane_wakeup/TestB/20261218-0015.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0015 cross-review PDF-PANEL-IMAGE-u4p2-P3-noema-CAL3 evidence 5/5",
+  "enqueued_at": 1797571133.7681773
+ },
+ {
+  "job_id": "SWEEP-0021",
+  "author": "ravi",
+  "files": [
+   "context/branchsync.py",
+   "context/pusher.py",
+   "hq/inbox_ravi/r-2131.md"
+  ],
+  "deletes": [],
+  "lines_added": 129,
+  "lines_removed": 38,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

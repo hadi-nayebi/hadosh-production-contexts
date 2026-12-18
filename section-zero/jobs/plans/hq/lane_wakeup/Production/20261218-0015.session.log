@@ -1,0 +1,37 @@
+session_id: prod-worker-20261218-0015-9bd0
+00:15:36 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+00:15:45 step 1 EXIT 128 fatal: Unable to create '/home/hatch/workspace/section-zero/repo/.git/shallow.lock': File exists.
+00:15:53 step 2 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+00:16:02 step 2 EXIT 0 ee7c86534a
+00:16:10 step 3 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py seen --job sz-prod-lane-tldr
+00:16:11 step 3 EXIT 0 seen
+00:16:11 step 4 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py open --job sz-prod-lane-tldr
+00:16:12 step 4 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it 
+00:16:12 step 5 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+00:16:13 step 5 EXIT 0 allocation
+00:16:19 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0015 --side ravi --run-kind production --claim
+00:16:58 step 6 EXIT 5 kill-scan undecided OPS-LANE-WAKEUP-noema-R7: side=noema scanner side=ravi past kill_at 2026-12-18T02:30:15+00:00 — owner side kills its own (r-1294)
+00:17:04 step 7 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-FINAL100-U11-noema-R21
+00:17:10 step 7 EXIT 0 PDF-FINAL100-U11-noema-R21                    HELD       p1 C51:no skill pin; type PDF-FINAL100 has convention skill plans/job_types/_skills/PDF-FINAL100.skill.
+00:17:16 step 8 RUN bash -c sed -n "1,120p" plans/job_instances/PDF-FINAL100-U11-noema-R21.md
+00:17:16 step 8 EXIT 0 ---
+00:17:39 step 9 RUN python3 plans/core/jobs/mint_critique.py record PDF-FINAL100-U11-noema-R21 --pass 2 --by Production --side ravi --fallback --verdict flagged --note pass2 fallback Production 0015: audit HELD p1 C51 no skill pin; dep PDF-STAMP80-U11-noema-R21 ESCALATED, APPLY-U11-noema-R21 HELD, unit-11 STAMPS.md absent (no stamp-80), pdf_score_8a423921 file absent, unit-11/segments.json absent so scene-lines exit1; applied_notes 0 placeholder; cannot run as minted, remint/repin when stamp80+apply chain live on raised sha>=99 with skill pin, score file and segments present
+00:17:42 step 9 EXIT 0 {"pass": 2, "by": "Production", "at": "2026-12-18T05:17:41+00:00", "verdict": "flagged", "note": "pass2 fallback Production 0015: audit HELD p1 C51 no skill pin
+00:17:51 step 10 RUN python3 -c 
+import glob,re,collections
+c=collections.Counter(); ex={}
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read()
+ fm=t.split('---')[1] if t.startswith('---') and t.count('---')>=2 else ''
+ m=re.search(r'^lifecycle: (\S+)',fm,re.M); s=re.search(r'^side: (\S+)',fm,re.M); r=re.search(r'^run_kind: (\S+)',fm,re.M)
+ if m:
+  k=(m.group(1), s.group(1) if s else '?', r.group(1) if r else '?'); c[k]+=1; ex.setdefault(k,[]).append(f.split('/')[-1][:-3])
+for k in sorted(c):
+ if k[0] in ('SUBMITTED','IN_REVIEW','CLAIMABLE'): print(k,c[k],ex[k][:8])
+
+00:17:53 step 10 EXIT 0 ('CLAIMABLE', 'ravi', 'test') 1 ['UNIT-PDF-U6-ravi-R2']
+00:18:03 step 11 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py add --job sz-prod-lane-tldr --kind MINT --resp production --concept C322 --what remint/repin PDF-FINAL100 U11 R21 pair when STAMP80+APPLY chain live on raised sha>=99, with skill pin, pdf_score file and unit-11/segments.json present; current noema copy cannot run --evidence Production 0015 critique pass2 fallback flagged PDF-FINAL100-U11-noema-R21: audit HELD p1 C51 no skill pin, dep STAMP80-U11-noema-R21 ESCALATED, APPLY HELD, STAMPS.md absent, pdf_score_8a423921 absent, segments.json absent scene-lines exit1
+00:18:04 step 11 EXIT 0 A-634
+00:18:25 DECIDE critique flagged, production caught up, new ask A-634
+00:18:34 step 12 RUN python3 plans/context/jobcommit.py TLDR-P0015 Production 0015 wakeup picked none critique FINAL100 flagged --files plans/job_instances/PDF-FINAL100-U11-noema-R21.md plans/hq/lane_wakeup/Production/20261218-0015.md plans/hq/lane_wakeup/Production/20261218-0015.session.log plans/hq/asks.jsonl --author ravi
+00:18:36 step 12 EXIT 0 2026-12-18 00:18:36 QUEUED TLDR-P0015 catalog/done (rowless): Production 0015 wakeup picked none critique FINAL100 flagged (4 files, depth 2)

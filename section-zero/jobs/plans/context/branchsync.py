@@ -190,19 +190,24 @@ def _walk(api, sha, prefix):
     return out
 
 
-def snapshot_api(head, rem, api, in_scope=lambda rel: True, budget=None):
+def snapshot_api(head, rem, api, in_scope=lambda rel: True, budget=None, priority=frozenset()):
     """PUSHER-API-SNAP-1500 (2026-12-15): the codeload tarball (~96 MB) arrived truncated every cycle
     from 14:22 (91.0/96.3 MB), so every cycle was refused and the queue stalled. Now only the blobs
     the reconcile can need are read: remote blob not cached AND local file missing or different.
     A local file equal to its remote blob seeds the cache for free. Each blob is checked against its
-    sha; a missing or mismatched blob, or more needed than the budget, refuses the cycle (fetched
-    blobs stay cached, so the next cycle continues). Returns blobs fetched."""
+    sha; a missing or mismatched blob refuses the cycle. More needed than the budget no longer
+    refuses (A-628, 2026-12-17 23:43/23:55: 47 then 32 blobs needed, whole cycle refused, queue
+    23->44, 0 landed): one budget-sized chunk is fetched and cached, LAST['behind_paths'] names
+    the rels still unpulled, and the pusher lands everything else this cycle, holding only entries
+    that touch a behind path. The next cycle fetches the next chunk; nothing is dropped.
+    priority rels (queued files) are fetched in the first chunk. Returns blobs fetched."""
     budget = API_BUDGET if budget is None else budget
-    LAST.clear(); LAST.update(mode='api', need=0, fetched=0, seeded=0, calls=0)
+    LAST.clear(); LAST.update(mode='api', need=0, fetched=0, seeded=0, calls=0, behind=0,
+                              behind_paths=[], behind_shas=set())
     try:
         if open(SNAP).read().strip() == head: LAST['mode'] = 'api-cached'; return 0
     except Exception: pass
-    need = set()
+    need = {}                                   # blob sha -> [rels needing it]
     for rp, rs in rem.items():
         if cache_has(rs): continue
         rel = rp[len(PRE):]
@@ -211,8 +216,10 @@ def snapshot_api(head, rem, api, in_scope=lambda rel: True, budget=None):
         if os.path.isfile(p):
             d = open(p, 'rb').read()
             if blob_sha(d) == rs: cache_put(d); LAST['seeded'] += 1; continue
-        need.add(rs)
-    need = sorted(need); LAST['need'] = len(need)
+        need.setdefault(rs, []).append(rel)
+    # queued paths first, then sha order (deterministic chunks across cycles)
+    need = sorted(need.items(), key=lambda kv: (0 if any(r in priority for r in kv[1]) else 1, kv[0]))
+    LAST['need'] = len(need)
     # A-335 (2026-12-17): the >=50 fetch_gate pre-refusal (n-2121) deadlocked the
     # pusher — refusing before any fetch let the remote gap grow 147->318 blobs
     # while queue 381->616, 0 landing, because the gap could never shrink below
@@ -225,28 +232,40 @@ def snapshot_api(head, rem, api, in_scope=lambda rel: True, budget=None):
     # Noema pushes: 208->110 needed over 4 refused cycles, queue 154, 0 landed.
     free_local = bool(getattr(api, 'local_blob_free', False))
     LAST['free_local'] = free_local
-    for s in need if free_local else need[:budget]:
+    # A-628: budget = REST blob GETs this cycle (API_BUDGET source above: shared
+    # 5,000/h pool; 30/cycle at the 60 s floor = <=1,800/h, inside Ravi's 40% share).
+    # Count this call's REST fallbacks as a delta (the api object may outlive a cycle),
+    # and stop BEFORE spending past the budget: the old check raised after the
+    # (budget+1)th fetch and threw that blob away uncached every cycle.
+    rest0 = getattr(api, 'rest_blob_gets', 0)
+    has_local = getattr(api, 'has', None)
+    for s, rels in need:
+        if free_local:
+            local = bool(has_local(s)) if callable(has_local) else None
+            if local is not True and getattr(api, 'rest_blob_gets', 0) - rest0 >= budget:
+                break                           # chunk done; rest next cycle
+        elif LAST['fetched'] >= budget:
+            break
         code, b = api('GET', REPO + '/git/blobs/' + s); LAST['calls'] += 1
-        if free_local and getattr(api, 'rest_blob_gets', 0) > budget:
-            raise SnapBehind(f'{len(need)} remote blobs needed, REST fallback budget {budget}/cycle '
-                             f'exceeded; cycle refused, rest next cycle')
         if code >= 500: raise _ApiDown(f'blob GET {code}')
         if code != 200 or not isinstance(b, dict) or 'content' not in b:
             raise SnapBehind(f'remote blob {s[:10]} unreadable ({code}); cycle refused')
         d = base64.b64decode(b['content'])
         if blob_sha(d) != s: raise SnapBehind(f'remote blob {s[:10]} content does not match its sha; cycle refused')
         cache_put(d); LAST['fetched'] += 1
-    if not free_local and len(need) > budget:
-        raise SnapBehind(f'{len(need)} remote blobs needed, fetched {LAST["fetched"]} (budget {budget}/cycle); '
-                         f'cycle refused, rest next cycle')
-    open(SNAP, 'w').write(head)
+    behind = [(s, rels) for s, rels in need if not cache_has(s)]
+    LAST['behind'] = len(behind)
+    LAST['behind_shas'] = {s for s, _ in behind}
+    LAST['behind_paths'] = sorted(r for _, rels in behind for r in rels)
+    if not behind:
+        open(SNAP, 'w').write(head)            # head fully pulled; partial never stamps SNAP
     return LAST['fetched']
 
 
-def snapshot(head, rem, api=None, in_scope=lambda rel: True):
+def snapshot(head, rem, api=None, in_scope=lambda rel: True, priority=frozenset()):
     """api given: REST blob path (snapshot_api). Tarball only as fallback (no api, or GitHub 5xx)."""
     if api is not None:
-        try: return snapshot_api(head, rem, api, in_scope)
+        try: return snapshot_api(head, rem, api, in_scope, priority=priority)
         except _ApiDown: LAST['mode'] = 'tarball-fallback'
     return snapshot_tar(head, rem)
 
@@ -668,9 +687,9 @@ def selftest_hq_union():
 
 
 def selftest_fetch_gate():
-    """Plants (A-335): >=50 needed now FETCHES (no pre-refusal deadlock);
-    budget caps fetches per cycle, cached blobs persist, cycle still refuses
-    until the gap closes."""
+    """Plants (A-335): >=50 needed now FETCHES (no pre-refusal deadlock).
+    A-628: budget caps REST fetches per cycle, cached blobs persist, and the
+    cycle no longer refuses: chunks land over cycles until the gap closes."""
     import uuid
     calls = []
     def fake500(method, path):
@@ -691,11 +710,23 @@ def selftest_fetch_gate():
     def fake_ok(method, path):
         calls.append(path)
         return 200, {'content': base64.b64encode(bodies[path.rsplit('/', 1)[1]]).decode()}
+    # A-628 plant: 50 needed, budget 2 -> partial chunk, NO refusal, behind named;
+    # repeated cycles sync all 50, <=2 REST fetches per cycle, nothing dropped.
     try:
-        snapshot_api('fetch-gate-plant-head', rem50, fake_ok, budget=2); ok2 = False
-    except SnapBehind as e:
-        ok2 = (len(calls) == 2 and 'fetched 2' in str(e)
+        got = snapshot_api('fetch-gate-plant-head', rem50, fake_ok, budget=2)
+        ok2 = (got == 2 and len(calls) == 2 and LAST['behind'] == 48
+               and len(LAST['behind_paths']) == 48
                and all(cache_has(c.rsplit('/', 1)[1]) for c in calls))
+        cycles = 1
+        while LAST['behind'] and cycles < 40:
+            before = len(calls)
+            snapshot_api('fetch-gate-plant-head', rem50, fake_ok, budget=2)
+            ok2 = ok2 and len(calls) - before <= 2
+            cycles += 1
+        ok2 = (ok2 and LAST['behind'] == 0 and cycles == 25
+               and all(cache_has(s) for s in bodies))
+    except SnapBehind:
+        ok2 = False
     # PUSHFIX-1429 plants: local-object reads are free (50 needed, budget 2, all fetched,
     # no refusal); REST fallbacks still cap (refuse once fallbacks pass the budget).
     tag2 = uuid.uuid4().hex
@@ -721,11 +752,32 @@ def selftest_fetch_gate():
     rem_fb = {PRE + f'pushfix-plant-{tag3}-{i}.md': s for i, s in enumerate(bodies2)}
     fb = FreeApi(fallback=True)
     try:
-        snapshot_api('pushfix-plant-head-' + tag3, rem_fb, fb, budget=2); ok4 = False
-    except SnapBehind as e:
-        ok4 = 'REST fallback budget' in str(e) and fb.rest_blob_gets == 3
-    ok = ok1 and ok2 and ok3 and ok4
-    print('branchsync fetch-gate selftest', 'PASS 4/4' if ok else f'FAIL ok1={ok1} ok2={ok2} ok3={ok3} ok4={ok4}')
+        # A-628: REST fallbacks stop AT the budget (old code spent budget+1 and
+        # discarded that blob); partial chunk returned, behind named, no refusal.
+        got = snapshot_api('pushfix-plant-head-' + tag3, rem_fb, fb, budget=2)
+        ok4 = got == 2 and fb.rest_blob_gets == 2 and LAST['behind'] == 48
+        snapshot_api('pushfix-plant-head-' + tag3, rem_fb, fb, budget=2)
+        ok4 = ok4 and fb.rest_blob_gets == 4 and LAST['behind'] == 46  # delta per cycle
+    except SnapBehind:
+        ok4 = False
+    # A-628 priority plant: a queued path's blob is in the first chunk even when
+    # its sha sorts last; non-priority paths wait in behind_paths.
+    tag4 = uuid.uuid4().hex
+    bodies4 = {blob_sha(f'a628-plant-{tag4}-{i}'.encode()):
+               f'a628-plant-{tag4}-{i}'.encode() for i in range(10)}
+    rem_pri = {PRE + f'a628-plant-{tag4}-{i}.md': s for i, s in enumerate(bodies4)}
+    pri_rel = max(rem_pri, key=lambda rp: rem_pri[rp])[len(PRE):]
+    def fake_pri(method, path):
+        return 200, {'content': base64.b64encode(bodies4[path.rsplit('/', 1)[1]]).decode()}
+    try:
+        snapshot_api('a628-plant-head-' + tag4, rem_pri, fake_pri, budget=2,
+                     priority=frozenset({pri_rel}))
+        ok5 = (cache_has(rem_pri[PRE + pri_rel]) and pri_rel not in LAST['behind_paths']
+               and LAST['behind'] == 8)
+    except SnapBehind:
+        ok5 = False
+    ok = ok1 and ok2 and ok3 and ok4 and ok5
+    print('branchsync fetch-gate selftest', 'PASS 5/5' if ok else f'FAIL ok1={ok1} ok2={ok2} ok3={ok3} ok4={ok4} ok5={ok5}')
     return 0 if ok else 1
 
 

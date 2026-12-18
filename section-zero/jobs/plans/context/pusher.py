@@ -84,7 +84,8 @@ SWEEP_NAME = ('Muse (Ravi)', 'ravi@muse.section-zero')
 class Stop(Exception): pass
 
 
-def snap_pull(branchsync, head, rem, attempts=2, sleep=time.sleep, api=None, scope=None):
+def snap_pull(branchsync, head, rem, attempts=2, sleep=time.sleep, api=None, scope=None,
+              priority=frozenset()):
     """GATE-PUSHER-EOF-1045 (row 48813): the sync snapshot is the pull-down
     that keeps local from going stale (DIAGNOSIS-0226). The old code caught
     its EOFError, noted 'sync snap fail' and pushed anyway against stale
@@ -97,7 +98,8 @@ def snap_pull(branchsync, head, rem, attempts=2, sleep=time.sleep, api=None, sco
     for attempt in range(attempts):
         try:
             if api is None: return branchsync.snapshot(head, rem)
-            return branchsync.snapshot(head, rem, api=api, in_scope=scope or (lambda r: True))
+            return branchsync.snapshot(head, rem, api=api, in_scope=scope or (lambda r: True),
+                                       priority=priority)
         except getattr(branchsync, 'SnapBehind', ()) as ex:   # PUSHER-API-SNAP-1500: incomplete pull = refuse, no retry
             raise Stop(f'sync snap REFUSED ({ex}); entries back in queue -- never push on unpulled tree')
         except (EOFError, OSError) as ex:
@@ -2007,6 +2009,7 @@ def cycle(dry=False):
             for j, a, t, b in defer_alarms:
                 write_alarm('deferred', {'job_id': j, 'age_s': a, 'text_bytes': t, 'bin_bytes': b})
     sweep, unowned = [], 0
+    behind = set()          # A-628: unpulled paths this cycle (partial sync)
     held_conf = []
     try:
         if dry:
@@ -2020,13 +2023,23 @@ def cycle(dry=False):
             # SYNC-0231 (DIAGNOSIS-0226): merge-before-push + pull-down. Never upload a stale local
             # file over a teammate's newer branch edit.
             import branchsync
-            nsnap = snap_pull(branchsync, head, rem, api=api, scope=in_scope)   # GATE-PUSHER-EOF-1045: refuse, never silent pulled-0
+            queued_rels = {r for _, _, rels in groups for r in rels}
+            # A-628: queued paths pull first; a >budget remote chunk-syncs over
+            # cycles (branchsync LAST['behind_paths']) instead of refusing the
+            # whole cycle. Behind paths are held below, everything else lands.
+            nsnap = snap_pull(branchsync, head, rem, api=api, scope=in_scope,
+                              priority=frozenset(queued_rels))   # GATE-PUSHER-EOF-1045: refuse, never silent pulled-0
+            behind = set(getattr(branchsync, 'LAST', {}).get('behind_paths') or [])
+            behind_shas = set(getattr(branchsync, 'LAST', {}).get('behind_shas') or set())
+            if behind:
+                notes.append(f"sync partial (A-628): {len(behind)} paths behind budget, "
+                             f"landing the rest, chunk continues next cycle")
             gets = [0]
             def _gb(s):
                 if os.path.exists(CACHE + (s or '')): return open(CACHE + s, 'rb').read()
+                if s in behind_shas: return None       # A-628: budget spent; no extra REST GETs
                 if gets[0] >= 20: return None          # snapshot missed it: at most 20 blob GETs/cycle
                 gets[0] += 1; return cache_get(api, s)
-            queued_rels = {r for _, _, rels in groups for r in rels}
             queued_deletes = {r for _, g, _ in groups for r in g.get('deletes', [])}
             # DELETE-LANDING-1250: deletions enqueued after this cycle drained the queue
             # must also be protected from pull-down resurrection.
@@ -2035,7 +2048,18 @@ def cycle(dry=False):
             # QUEUE-DROP-0400 (MAIN-0342a/b vanished 03:43): this line used to strip conflicted paths from
             # queued jobs and the emptied jobs fell out of plan_batch with no ledger row, no log line and no
             # put_back. Now conflicted entries stay in the queue (named), age out only with a logged drop.
-            groups, held_conf, dropped_conf, cnotes = split_conflicted(groups, sy['skip'])
+            # A-628: entries touching an unpulled (behind) path hold this cycle;
+            # behind deletions strip out too (never delete newer unpulled remote).
+            behind_deletes = behind & queued_deletes
+            held_behind_del = []
+            if behind_deletes:
+                for _j, _g, _rels in groups:
+                    held_behind_del += [e for e in _g.get('entries', [])
+                                        if set(e.get('deletes', [])) & behind_deletes]
+                    _g['deletes'] = [d for d in _g.get('deletes', []) if d not in behind_deletes]
+            groups, held_conf, dropped_conf, cnotes = split_conflicted(
+                groups, sy['skip'] | (behind & queued_rels))
+            held_conf += [e for e in held_behind_del if e not in held_conf]
             notes += cnotes
             log_dropped(dropped_conf, 'conflict-held > %dh, path never reconciled' % (HOLD_MAX_S // 3600))
             try:
@@ -2059,9 +2083,11 @@ def cycle(dry=False):
             # jobs/ctx/*.md + context/B041-B076.md flips from the SAME tree map + blob cache.
             # Skip = queued + branchsync push/conflict paths, so merges are never overwritten.
             npull = pull_noema_rows(rem, remaining, lambda s: cache_get(api, s),
-                                    skip=queued_rels | queued_deletes | sy['push'] | sy['skip'],
-                                    # PUSHFIX-1429: local-object blob reads cost 0 pool; cap only REST
-                                    max_blobs=100000 if getattr(api, 'local_blob_free', False) else NOEMA_PULL_MAX_BLOBS)
+                                    skip=queued_rels | queued_deletes | sy['push'] | sy['skip'] | behind,
+                                    # PUSHFIX-1429: local-object blob reads cost 0 pool; cap only REST.
+                                    # A-628: behind>0 means local objects are missing (fetch down),
+                                    # so cache_get would spend REST uncapped: cap it then.
+                                    max_blobs=100000 if getattr(api, 'local_blob_free', False) and not behind else NOEMA_PULL_MAX_BLOBS)
             if npull['refused']:
                 notes.append(f"noema-pull refused remaining {remaining} <= {NOEMA_PULL_FLOOR}")
             elif npull['pulled'] or npull['created'] or npull['deferred']:
@@ -2079,7 +2105,8 @@ def cycle(dry=False):
             except Exception as ex: notes.append(f'stage_inbox fail {type(ex).__name__}')
         skip = gitq.queued_paths() | {r for _, _, rels in groups for r in rels} \
             | {r for _, g, _ in groups for r in g.get('deletes', [])}
-        sweep, unowned = drift(rem, skip) if not dry else ([], 0)
+        # A-628: never sweep a stale local file over an unpulled remote change
+        sweep, unowned = drift(rem, skip | behind) if not dry else ([], 0)
         items, ledger, (ta, td), psize = plan_batch(groups, sweep, rem)
         if SEAL_HELD:   # SEALATOMIC (A-384): held sealed instances stay queued until their targets ride along
             _sh = {x.split(' ', 1)[0] for x in SEAL_HELD}
@@ -2343,11 +2370,18 @@ def main(a):
         adaptive = arg == 'adaptive'                       # ADAPT-1905
         every = int(arg) if arg.isdigit() else 60
         open(HID + 'pusher.pid', 'w').write(str(os.getpid()))
+        # A-628: heartbeat at startup, not only after the first cycle. The old
+        # order left the previous pusher's stale heartbeat in place while the
+        # first cycle blocked in fetch, so the watchdog killed the new pusher
+        # every 15 s poll and each restart spawned another contending fetch
+        # (2026-12-17 23:33-23:35, heartbeat 3565s+ on a seconds-old pid).
+        open(HID + 'heartbeat', 'w').write(now_ny().isoformat())
         n = gitq.recover_inflight()
         if n: log_line(f'START: {n} in-flight entries from a killed cycle put back in the queue')
         if adaptive: log_line(f'START adaptive interval: share {BUDGET_SHARE:.0%}, floor {INTERVAL_MIN}s, ceiling {INTERVAL_MAX}s, idle {INTERVAL_IDLE}s, pause under {FLOOR}')
         while True:
             t0 = time.time()
+            open(HID + 'heartbeat', 'w').write(now_ny().isoformat())   # A-628: cycle start = alive
             try: cycle()
             except Exception as ex: log_line(f'LOOP ERROR {type(ex).__name__}: {ex}')
             open(HID + 'heartbeat', 'w').write(now_ny().isoformat())
