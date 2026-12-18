@@ -1,0 +1,30 @@
+session_id: testb-worker-20261217-201340-164910-11928
+20:13:40 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; cat previous 20261217-2008 pair
+20:13:40 step 1 EXIT 0 type v15 read; previous pair read
+20:13:48 step 2 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+20:13:50 step 2 EXIT 0 see stdout
+20:13:50 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+20:13:50 step 3 EXIT 0 see stdout
+20:13:50 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+20:13:50 step 4 EXIT 0 see stdout
+20:13:50 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+20:13:51 step 5 EXIT 0 see stdout
+20:13:58 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2013 --side ravi --claim
+20:14:03 step 6 EXIT 0 claim output saved scratch/testb-claim.txt
+20:14:16 step 7 RUN cat instance + partner + type PDF-SEGMENT
+20:14:16 step 7 EXIT 0 instance/partner/files listed
+20:14:35 step 8 RUN python3 plans/core/jobs/pdf_segment_check.py plans/job_instances/PDF-SEGMENT-U9-noema-REG10/segments.json --transcript plans/context/units/unit-09/TRANSCRIPT_LOCKED.md --standards plans/context/STANDARDS.draft.json --note plans/job_instances/PDF-SEGMENT-U9-noema-REG10.files/submit.md --unit-from plans/context/compartments/unit-09.json
+20:14:35 step 8 EXIT 0
+20:14:35 step 9 RUN bash -c test $(git hash-object plans/context/units/unit-09/TRANSCRIPT_LOCKED.md) = c0e021955a241ad5c656ccdcf1f85d74431e20f1 && jq -e --arg s c0e021955a241ad5c656ccdcf1f85d74431e20f1 '.transcript_sha == $s' plans/job_instances/PDF-SEGMENT-U9-noema-REG10/segments.json
+20:14:35 step 9 EXIT 0
+20:14:35 step 10 RUN bash -c test -s plans/job_instances/PDF-SEGMENT-U9-noema-REG10.files/submit.md && python3 plans/core/jobs/asset_checks.py note plans/job_instances/PDF-SEGMENT-U9-noema-REG10.files/submit.md --instance PDF-SEGMENT-U9-noema-REG10 --require unit,segments,transcript_sha,result --words result:3 --no-failed --exact-keys && python3 plans/core/jobs/asset_checks.py record-eq plans/job_instances/PDF-SEGMENT-U9-noema-REG10.files/submit.md --equal 'unit=unit-09;transcript_sha=c0e021955a241ad5c656ccdcf1f85d74431e20f1'
+20:14:35 step 10 EXIT 0
+20:14:35 step 11 RUN jq segments summary noema vs ravi partner; grep B08 transcript; cat submit.md; lifecycle/claimed_by both
+20:14:35 step 11 EXIT 0 summary printed
+20:14:47 step 12 RUN diff segments partner; source blob pins; lifecycle counts
+20:14:47 step 12 EXIT 0 diff/pins/counts printed
+20:15:39 DECIDE recommend verdict yes: checks 3/3, segments byte-identical to DONE ravi partner, carry B083-B084 inside S1, pins match
+20:15:39 step 13 RUN write TLDR 20261217-2013.md with asks warning line from scratch/testb-asks-open.txt
+20:15:39 step 13 EXIT 0 TLDR written
+20:15:48 step 14 RUN python3 plans/context/jobcommit.py TLDR-B2013 "TestB wakeup cross-review PDF-SEGMENT-U9-noema-REG10" --files plans/hq/lane_wakeup/TestB/20261217-2013.md plans/hq/lane_wakeup/TestB/20261217-2013.session.log --author ravi
+20:15:48 step 14 EXIT 0 jobcommit queued TLDR-B2013
