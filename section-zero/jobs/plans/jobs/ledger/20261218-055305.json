@@ -1,0 +1,40 @@
+[
+ {
+  "job_id": "TLDR-P0544",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R7-resp.md",
+   "hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R7-resp.session.log",
+   "hq/lane_wakeup/Production/20261218-0544.md",
+   "hq/lane_wakeup/Production/20261218-0544.session.log",
+   "job_instances/OPS-LANE-RESPOND-noema-R7-R.files/submit.md",
+   "job_instances/OPS-LANE-RESPOND-noema-R7-R.md",
+   "jobs/ctx/TLDR-P0544.md"
+  ],
+  "deletes": [],
+  "lines_added": 119,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production 0544 OPS-LANE-RESPOND-noema-R7-R accept resp sealed SUBMITTED",
+  "enqueued_at": 1797591133.44815
+ },
+ {
+  "job_id": "SWEEP-0553",
+  "author": "ravi",
+  "files": [
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

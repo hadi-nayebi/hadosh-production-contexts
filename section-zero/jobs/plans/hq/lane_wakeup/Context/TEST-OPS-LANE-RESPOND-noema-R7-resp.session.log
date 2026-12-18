@@ -1,4 +1,12 @@
-session_id: noema-respond-20261218-0442-r7
-04:42:25 step 1 RUN targeted scan 313 no movable Ravi seal, PENDING RAISE U8 pair flagged, claim OPS-LANE-RESPOND-noema-R7 CLAIMABLE pri10
-04:42:25 step 2 EXIT 0 pins 4/4 oid exact fresh, report at head checks 2/2, dep DONE pair DONE identical input
-04:42:25 DECIDE accept exit pass lesson none findings F1-F5 routed A-99 A-166 A-209 A-156 A-197
+session_id: prod-respond-20261218-0544-r7r
+05:46:00 step 1 RUN git fetch muse/sz-jobs; read TEST-OPS-LANE-WAKEUP-ravi-R4.md + instance OPS-LANE-RESPOND-noema-R7-R
+05:46:40 step 1 EXIT 0 fresh head 7fb047321c, report present, picked instance DONE
+05:47:10 step 2 RUN source pin check at FETCH_HEAD (4 paths)
+05:47:20 step 2 EXIT 0 pins 4/4 oid exact
+05:47:30 DECIDE accept exit pass lesson none; prior R7 resp faults (missing resp session log, unowned routed a-lines, team_post re not stem, hq_pointer unbound) fixed by writing this log, done queued TLDR-P0544 a-lines, bound team post re=stem and structured HQ pointer
+05:48:25 step 3 RUN team_post.py --from Context --kind end-of-run --re TEST-OPS-LANE-WAKEUP-ravi-R4
+05:48:26 step 3 EXIT 0 plans/hq/team_ravi/context-20261218-0548__context__0548.md
+05:48:30 step 4 RUN hq_append.py append prod0544-hq.json
+05:48:37 step 4 EXIT 0 id context-lane-20261218-0544-respond-noema-r7r-accept present once
+05:48:40 step 5 RUN tts speak context-20261218-0544-resp.mp3
+05:48:52 step 5 EXIT 0 197732 bytes
