@@ -1,0 +1,15 @@
+session_id: prod-20261218-1617-8c41d2a7
+16:17:33 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; ls Production lane files
+16:17:33 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read; previous 1613 TLDR present, resp absent at first ls
+16:17:40 step 2 RUN cat 20261218-1613.md; asks.py seen/open/lens --job sz-prod-lane-tldr; git fetch muse/sz-jobs
+16:17:41 step 2 EXIT 0 184 open asks all REPEATED A-123..A-990; lens communication; fresh b2d3aa8e95
+16:18:00 step 3 RUN asks.py open recount; ls 1610/1613 files
+16:18:00 step 3 EXIT 0 184 lines; 1613 resp now present locally
+16:18:10 step 4 RUN cat 20261218-1613-resp.md; lane_wake.py --lane Production --worker Production-1617 --side ravi --run-kind production --claim
+16:18:23 step 4 EXIT 3 NONE claimable, review offered PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R only, resp-debt 3 oldest 20261218-0110
+16:18:30 DECIDE picked none: production caught up, REG11-R ineligible for Production per 1610/1613 resp stamp refusal, do not re-stamp
+16:18:40 step 5 RUN production census; fresh git ls-tree/show REG11-R
+16:18:43 step 5 EXIT 0 DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted0; fresh cf5b7c33c3, 1613 TLDR fresh, 1613 resp not fresh, REG11-R IN_REVIEW TestB-1501 both sides
+16:19:24 step 6 RUN grep REG11-R lifecycle local+fresh
+16:19:24 step 6 EXIT 0 IN_REVIEW noema test TestB-1501 both
+16:19:30 DECIDE no new ask: caught up is good, existing A-990/A-949/A-135 cover REG11-R/resp-debt/graduation; lens communication finding is exit:none resp class already in A-949
