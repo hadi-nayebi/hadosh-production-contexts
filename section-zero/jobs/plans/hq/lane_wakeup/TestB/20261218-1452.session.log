@@ -1,0 +1,62 @@
+session_id: sz-testb-worker-20261218-145255
+14:53:12 step 1 RUN ls plans/hq/lane_wakeup/TestB | tail -20; cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+14:53:12 step 1 EXIT 0 listed lane files and read OPS-LANE-WAKEUP type
+14:53:23 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+14:53:24 step 2 EXIT 128 fresh git fetched
+14:53:24 step 3 RUN cat plans/hq/lane_wakeup/TestB/20261218-1447.md; ls plans/hq/lane_wakeup/TestB/20261218-1447-resp.md; cat plans/hq/lane_wakeup/TestB/20261218-1444-resp.md | head -30
+14:53:24 step 3 EXIT 0 previous wake read
+14:53:34 DECIDE git fetch failed shallow.lock exists, another git process likely running; retry after asks, do not remove lock blindly
+14:53:34 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr | head -40; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+14:53:34 step 4 EXIT 0 asks seen/open/lens done, full open list in scratch
+14:53:42 step 5 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+14:53:44 step 5 EXIT 0 fresh git retry
+14:53:44 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1452 --side ravi --claim
+14:54:03 step 6 EXIT 0 lane_wake claim
+14:54:10 step 7 RUN read /home/hatch/workspace/scratch/claims/TestB-1452-PDF-RAISE10-U7-ravi-R29.md in full (732 lines)
+14:54:10 DECIDE claimed PDF-RAISE10-U7-ravi-R29 at 14:53 approx, kill 20:13 UTC; owed reviews to list: own R28 SUBMITTED awaiting other-side cross-review (not TestB stamp per picker), noema R28/R29 + REG11-R other side
+14:54:30 step 7 EXIT 0 instructions file read stopped at line 380; verifying instance and type directly from repo files instead
+14:54:30 step 8 RUN sed -n '1,120p' plans/job_instances/PDF-RAISE10-U7-ravi-R29.md; ls plans/job_types/*/PDF-RAISE10.md plans/job_types/PDF-RAISE10.md 2>/dev/null; grep -rl '^type_id: PDF-RAISE10' plans/job_types --include='*.md' | head
+14:54:30 step 8 EXIT 0 instance front matter read
+14:54:37 step 9 RUN sed -n '140,260p' plans/job_instances/PDF-RAISE10-U7-ravi-R29.md
+14:54:37 step 9 EXIT 0 instance rest read
+14:54:48 step 10 RUN cat plans/job_types/_later/PDF-RAISE10.md; head -60 plans/hq/lane_wakeup/TestB/20261218-1447-resp.md; ls plans/context/units/unit-07/ | head -40; cat plans/job_instances/PDF-RAISE10-U7-ravi-R29.files/neighbours.txt
+14:54:48 step 10 EXIT 0 history later + 1447 resp + unit dir
+14:54:55 step 11 RUN cat r25 RAISE md+build.log; cat consolidation-raise10-ravi-r25.json; python3 plans/core/pdf/build_unit_pdf.py --help
+14:54:56 step 11 EXIT 0 r25 raise/build/consolidation/help read
+14:55:09 step 12 RUN pdfinfo+pdftotext source r25; ls scratch prod1125/testb1447 captions; grep captions format in build_unit_pdf.py
+14:55:09 step 12 EXIT 0 source pdf text + scratch captions locate
+14:55:30 step 13 RUN cat skill PDF-RAISE10; python3 -c print noema r25 + u10 instances done values; cat prod1125/captions.json head; cat testb1447-captions.json head
+14:55:30 step 13 EXIT 0 skill+captions format read
+14:55:37 step 14 RUN mkdir scratch/testb1452; pdftoppm -png -r 70 source r25 pages
+14:55:39 step 14 EXIT 0 source rendered
+14:55:57 step 15 RUN wc+sed build_unit_pdf.py; grep pdf_raise standards; grep ASSEMBLE-U7-ravi-REG7 instance targets
+14:55:57 step 15 EXIT 0 build script size + standards keys
+14:56:09 step 16 RUN grep objective/done U10 R27 instances; cat 1353 TLDR output line; sed standards pdf_raise values
+14:56:09 step 16 EXIT 0 U10 history + raise standards
+14:56:33 step 17 RUN sed -n '200,317p' plans/core/pdf/build_unit_pdf.py; sha256sum source pdf+consolidation; grep -E 'pdf_file|unit_num|caption_font' PDF-ASSEMBLE-U7-ravi-REG7.md
+14:56:33 step 17 EXIT 0 build tail + source shas
+14:56:58 step 18 RUN python3 print consolidation raw/total/score/gate for u6 r28 (1447 output) + u7 r25; grep S2 standard
+14:56:58 step 18 EXIT 0 consolidation score fields + S2
+14:57:06 step 19 RUN grep -n raw|work|cap|rise plans/core/jobs/pdf_raise10_check.py | head -60
+14:57:06 step 19 EXIT 0 score check logic grep
+14:57:22 step 20 RUN write scratch/testb1452-captions.json (12 captions: locked narration + Move + frame second + spoken window one clock + Large letters; meta Plate/comic footers stripped)
+14:57:22 DECIDE rise exactly 2.90 to cap: frames 0.80->0.94 (+2.10) clock 0.94->0.99 (+0.50) comic 0.98->1.00 (+0.30); work 76.1->79.0; panel codes drawn by builder cannot be stripped via captions, finding
+14:57:45 step 20 EXIT 0 captions written 12 panels
+14:57:45 step 21 RUN python3 plans/core/pdf/build_unit_pdf.py --instance PDF-ASSEMBLE-U7-ravi-REG7 --out-dir /home/hatch/workspace/scratch/testb1452/out --captions /home/hatch/workspace/scratch/testb1452-captions.json --log plans/context/units/unit-07/RAISE10_c542947240b1f6817bd51463b98ea78034cceb7d2d5320d0b9e343ffd858c0ad-ravi-r29.build.log
+14:57:51 step 21 EXIT 0 build
+14:58:06 step 22 RUN cp built pdf to target r29; write consolidation r29 + RAISE md + submit.md; pdftoppm new pages; pdftotext grep meta footers
+14:58:09 step 22 EXIT 0 target pdf+consolidation+raise+submit written, rendered
+14:58:30 step 23 RUN 5 deliverable checks verbatim: legibility gate, maker, score, changes, note
+14:58:58 step 23 EXIT 0 checks run (individual exits in output)
+14:59:07 step 24 RUN grep seal/submit in 1447 session log; python3 plans/core/jobs/jobs.py --help
+14:59:07 step 24 EXIT 0 seal command lookup
+14:59:21 step 25 RUN python3 plans/core/jobs/jobs.py seal PDF-RAISE10-U7-ravi-R29 --output plans/context/units/unit-07/unit-07-raise10-ravi-r29.pdf --by TestB-1452; grep A-985/A-921 asks open
+14:59:23 step 25 EXIT 0 seal
+14:59:38 step 26 RUN grep -c RUN/DECIDE/UNCLEAR/BLOCKED/SKIP session log; ls -l plans/hq/asks.jsonl
+14:59:38 step 26 EXIT 0 session counts
+15:00:08 step 27 RUN write TLDR plans/hq/lane_wakeup/TestB/20261218-1452.md; read plans/AGENTS.md house rules
+15:00:08 step 27 EXIT 0 TLDR written
+15:00:08 step 28 RUN python3 plans/context/jobcommit.py TLDR-B1452 TestB-1452-raise10-u7-r29 --files instance+targets+TLDR+session-log+asks --author ravi
+15:00:08 step 28 EXIT 29 jobcommit TLDR-B1452
+15:00:20 step 29 RUN cp pdf under instance folder; edit TLDR F5+session count; jobcommit retry TLDR-B1452 with instance-folder pdf
+15:00:29 step 29 EXIT 0 jobcommit retry
