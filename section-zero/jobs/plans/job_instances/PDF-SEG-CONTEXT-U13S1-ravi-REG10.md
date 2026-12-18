@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S1-ravi-REG10
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG10 (graduated PDF-SEG-CONTEXT re-tested at the current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-13 S1 (panels P1,P2,P3; beats B103 | B103.1 | B103.2) from DONE PDF-SEGMENT-U13-ravi-PROD; the only earlier SEG-CONTEXT round on unit-13 is U13S8 REG8 (closing segment), never the opening segment.
@@ -158,6 +158,7 @@ history:
 - 2026-12-18T00:49:37+00:00 CLAIMED->RUNNING
 - 2026-12-18T00:49:37+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U13S1-ravi-REG10/context_pack.md
 - 2026-12-18T00:51:43+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-18T01:01:47+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next2105 sample5 0 wrong
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
 kill_at: '2026-12-18T01:07:27+00:00'
@@ -172,6 +173,12 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-18T00:51:43+00:00'
+review:
+  by: noema-pipeline-next2105
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: pack/submit in git, header unit-13/S1/index1 carry_in none, standards T1-T4 V1-V44 exact, exactly one Purpose, S1 first of 8 beats B103/B103.1/B103.2 panels P1/P2/P3 one beat per panel no consolidations = segments.json, narration B103/B103.1/B103.2 and lead-out B103.3 verbatim in locked transcript, unit-12 bank carry-in in Purpose/pack, all claims cited @1b047185, side-review yes TestB-agent, maker TestB-1946; verdict yes'
+  at: '2026-12-18T01:01:47+00:00'
+reviewed_at: '2026-12-18T01:01:47+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
