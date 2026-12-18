@@ -120,13 +120,12 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Execute-1240
-claimed_at: '2026-12-18T17:40:54+00:00'
-maker_run: Execute-1240
+claimed_by: Execute-1231
+claimed_at: '2026-12-18T17:41:55+00:00'
+maker_run: ''
 held_minutes: 0
-done_at: '2026-12-18T17:40:54+00:00'
-own_minutes: 6
-seal_output: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R13.md
+done_at: '2026-12-18T17:44:10+00:00'
+own_minutes: 2.2
 attempts: 0
 report_file: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R13.md
 lane: Execute
@@ -148,21 +147,26 @@ critique:
   by: ravi-tldr1215-mint
   at: '2026-12-18T17:28:29+00:00'
   verdict: clean
-  note: 'pass1 delete+remint A-934 critique twice: (1) mint_critique audit clean both copies exit0 p0; (2) manual: skill landed fresh git oid 7984f163 owner-accepted header, injected-body skill_sha 8e9c752a333c equal both, source 5/5 hash-object fresh, identical input_sha e5fd152500d8/objective/source, session-log target+may_create both copies (A-689 fix), report+log targets absent side-disjoint Context/Execute, pri10 PENDING; pass2 owed non-minting noema, never self-pass'
+  note: 'pass1 delete+remint A-934 critique twice: (1) mint_critique audit clean both copies exit0 p0; (2) manual: skill landed fresh git oid 7984f163 owner-accepted header, injected-body skill_sha 8e9c752a333c
+    equal both, source 5/5 hash-object fresh, identical input_sha e5fd152500d8/objective/source, session-log target+may_create both copies (A-689 fix), report+log targets absent side-disjoint Context/Execute,
+    pri10 PENDING; pass2 owed non-minting noema, never self-pass'
   side: ravi
 - pass: 2
-  by: noema-pipeline-next0880
-  at: '2026-12-18T17:37:05+00:00'
+  by: Execute
+  at: '2026-12-18T17:40:53+00:00'
   verdict: clean
-  note: 'pass2 noema targeted CLEAN: OPS-LANE-WAKEUP-noema-R13 pri10 v15 ravi-minted remint; identical input_sha e5fd152500d8 both copies same objective/source/scope/type_version/priority/run_kind, source pins 5/5 oid exact fresh incl owner-accepted skill 7984f163 and STANDARDS.draft 02ed877b current, session-log + report targets and may_create present both copies side-disjoint absent fresh (Execute/Context), target_files incl own instance, held_on empty, pass1 clean both copies, no MISSING, skill_sha 8e9c752a333c injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  note: 'pass2 independent: audit clean exit0 p1 both copies; pair identical type_version15 input_sha e5fd152500d8 skill_sha 8e9c752a333c == sha256 of current OPS-LANE-WAKEUP.skill.md, identical 5 source
+    pins, pri10 PENDING held_on empty depends none; report+session-log targets side-disjoint Execute/Context and absent; objective skill-pin proof runnable and distinct from stale pre-remint R13'
   side: noema
 history:
 - 2026-12-18T17:27:51+00:00 PLANNED->PENDING minted
-- 2026-12-18T17:37:05+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0880
-- 2026-12-18T17:40:54+00:00 CLAIMABLE->CLAIMED by Execute-1240 (pri10, scan 364 movable Ravi seal 0, PENDING 0, CLAIMABLE noema only this WAKEUP)
-- 2026-12-18T17:40:54+00:00 CLAIMED->RUNNING
-- 2026-12-18T17:40:54+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R13.md picked none empty claimable queue checks 1/1 skill_sha 8e9c752a333c injected-body verified
-held_since: ''
+- 2026-12-18T17:41:53+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-18T17:41:55+00:00 CLAIMABLE->CLAIMED by Execute-1231
+- 2026-12-18T17:44:10+00:00 CLAIMED->RUNNING
+- 2026-12-18T17:44:10+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R13.md
+kill_at: '2026-12-18T18:01:55+00:00'
+step_stamps_missing: true
+seal_output: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R13.md
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions

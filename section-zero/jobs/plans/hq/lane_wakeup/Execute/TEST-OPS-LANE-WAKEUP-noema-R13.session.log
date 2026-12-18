@@ -1,6 +1,8 @@
-session_id: execute-worker-20261218-1240-r13
-RUN scan 364 recent-round (1118 instances) exit 0 movable Ravi seal 0 CLAIMABLE noema only OPS-LANE-WAKEUP-noema-R13
-RUN verify source pins 5/5 oid exact fresh + skill_sha 8e9c752a333c injected-body recomputed equal both copies exit 0
-DECIDE picked none: only claimable noema instance is this WAKEUP test itself; pair ravi-R13 is ravi side CLAIMED; mint-on-empty not run, allocation is lead minting
-SKIP cross-review LEGIBILITY U7-ravi-R50 SUBMITTED without side_review in file, Ravi side-review owed
-RUN deliverable checks 1/1 exit 0
+session_id: exec1231-1797615000
+RUN sync fresh head 47a0d867d7413f1cc6f12d010401c38150fb14db changed-files-only fetch 12 exit 0; quota remaining 4915
+RUN lane_wake Execute-1231 --claim exit 5 critique pass 2 OPS-LANE-WAKEUP-noema-R13; resp-debt debt=9 oldest 20261217-1943
+RUN mint_critique audit both R13 copies exit 0 clean p1; skill_sha equals sha256 of skill file; pair pins identical
+RUN jobs.py critique pass 2 clean exit 0 ENG-critique-17405485 queued
+RUN lane_wake Execute-1231 --claim exit 0 CLAIMED OPS-LANE-WAKEUP-noema-R13 kill 2026-12-18T18:01:55+00:00 claim-commit CLAIM-Execute-1231 queued
+DECIDE picked-none coherent report: no other claimable builder work; this test is the claimed instance
+SKIP minting UNIT-PDF lead-lane entries and OPS-LANE-WAKEUP depth fill (lead allocation)
