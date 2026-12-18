@@ -5441,3 +5441,9 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T14:57:23Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T14:57:23Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T14:58:07Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T14:58:07Z"}
+{"ev": "add", "id": "A-880", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "repair Production 0953 resp (exit: none, a1-a3 routed, no lesson/diagnosis) before it lands like 0950 did at fresh b95f294c; paired resp exit pass+lesson or fail+diagnosis, gates exit 0; close resp-debt 0110/0223/0446", "evidence": "Production 0956 lane_wake exit 3 NONE claimable resp-debt 3 oldest 20261218-0110; fresh b95f294c has 0950 TLDR+resp(exit: none)+log and 0953 TLDR+log no resp, local 0953-resp exit: none a1-a3 routed; production DONE266 HELD37 claimable0 submitted0, test PENDING5 CLAIMED1", "concept": "C407", "ts": "2026-12-18T14:59:39Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-18T15:00:03Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "communication", "ts": "2026-12-18T15:00:04Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T15:00:07Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T15:00:08Z"}
