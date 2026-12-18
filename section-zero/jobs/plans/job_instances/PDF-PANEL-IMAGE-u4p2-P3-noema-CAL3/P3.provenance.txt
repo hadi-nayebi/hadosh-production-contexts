@@ -1,0 +1,16 @@
+prompt: image-to-image from composition_ref exact layout, one painted graphic-novel panel 1920x1080, warm sunlit workshop blurred windows, wooden table, cream tray mint rim lower half, teal wire grid plane upper-middle, rowboat miniature upper-left, houseboat miniature centre four blue portholes, bent rod centre-left, brown book left, vase on stool right, ink outlines cel tones one warm light contact shadows, balloon/card/SPEED label removed calm zones, no text letters numbers, nothing added removed or moved
+model: Muse media.image_gen (image model, no model name exposed to worker)
+seed_or_id: af92ab9f-a047-4ff4-a743-8ad8526e1eda
+plan_row: PDF-PANEL-IMAGE-u4p2-P3-noema-CAL3
+cite: plans/context/units/unit-04-APPROVED-v7.pdf page 2 panel P3 via plans/context/units/panel-refs/u4p2-P3-ref.png
+ref_kind: approved_panel
+composition_ref: plans/context/units/panel-refs/u4p2-P3-ref.png
+composition_ref_sha: 63da20357a2614bdc469f143990b3d71e0135bfd3d129303398bf62062f5cdf6
+plate_sha: 5af656a6574199459d4073a6a4485c7aa13c2fe2302a7005b62bb044155f1dc7
+image_sha: 198b50255ec7e31073a301a22e2ab19a2c3cfc3234826b2a34ef58337be7f462
+counted_overlays: []
+count_key: rig_arrow_count
+prompt_strike: []
+standards_file: plans/context/STANDARDS.draft.json
+standards_sha: cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d
+overlay: balloon + [6, 2, 3] card + SPEED up-arrow label/rod composited from approved pixels (cream/ink mask boxes scaled to 1920x1080, hole-filled dilated feathered), union mask P3-mask.png
