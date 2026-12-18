@@ -1,0 +1,11 @@
+session_id: exec1531-d84299524720
+RUN sync.py exit 0 head 535db1075c82c399c67e27dcd9181fbd7cfb7381 quota remaining 4939 fetched 18 sync-set five present TLDR v12 RESPOND v16 Execute=builder
+RUN read previous Execute 1520 picked-none resp-debt 16, no resp since
+RUN lane_wake.py --lane Execute --worker Execute-1531 --side noema --claim exit 0 injected cross-review PDF-SEG-CONTEXT-U11S4-ravi-REG18, resp-debt 17 escalation-only, RD-Execute-20393695
+DECIDE review fallback: do not claim/rebuild, sample 5 claims, responder stamps
+RUN fetch deliverables+segments+transcript+checkers at head exit 0, pins match segments 633a678c transcript c3276094
+RUN grep B096/B097 transcript exit 0 lines 17-21 verbatim match pack carry-in and P9/P10/P11 narration
+RUN pdf_checks context verbatim exit 1 cite-root-unprovisioned only (no .git lane sync); purpose grep exit 0; container_checks note PASS exit 0
+RUN GraphQL cites @44cdd0c22fd9 exit 0 resolve to pinned blobs c3276094/633a678c/02ed877b
+SKIP partner noema REG18 CLAIMED Forward-1518 not comparable yet
+SKIP own-side SUBMITTED OPS-LANE-WAKEUP-noema-R14 and OPS-LANE-RESPOND-noema-R16 cross-review owed other side
