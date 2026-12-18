@@ -1,0 +1,9 @@
+session_id: prod-0300-40149b31
+03:00:46 step 1 RUN git fetch repo muse/sz-jobs
+03:00:46 step 1 EXIT 0 fresh
+03:00:46 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0300 --side ravi --run-kind production --claim
+03:01:00 step 2 EXIT 4 NONE claimable, resp-debt 2
+03:01:39 step 3 RUN asks seen/open/lens + production census
+03:01:39 step 3 EXIT 0 67 open asks all REPEATED, lens allocation, production 0 CLAIMABLE 0 SUBMITTED 37 HELD calibration/not-graduated
+03:01:39 DECIDE picked none caught up, graduation bottleneck, no MINT ask; resp-debt 2 routed in actions
+03:01:39 step 4 RUN write TLDR + jobcommit TLDR-P0300

@@ -1,0 +1,13 @@
+session_id: testb-worker-20261218-0300-b578180d
+03:00:40 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:00:40 step 1 EXIT 0 FETCH_HEAD 5de82f144e batch 02:59:39
+03:00:47 step 2 RUN asks seen+open+lens sz-testb-lane-tldr
+03:00:47 step 2 EXIT 0 lens production; open asks listed
+03:00:56 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0300 --side ravi --claim
+03:01:08 step 3 EXIT 4 lane_wake claim
+03:01:17 step 4 RUN scan lifecycle SUBMITTED/IN_REVIEW/PENDING + resp debt 0254
+03:01:25 step 4 EXIT 0 no SUBMITTED/IN_REVIEW; 6 PENDING pass2, 1 CLAIMABLE noema skipped, 0254 resp exists
+03:01:25 step 5 RUN asks.py add MINT picked-none UNIT-PDF lead-only
+03:01:25 step 5 EXIT 0 ask added above
+03:01:43 step 6 RUN write TLDR 20261218-0300.md + jobcommit TLDR-B0300 --files TLDR+session+asks --author ravi
+03:01:44 step 6 EXIT 0 TLDR jobcommit queued TLDR-B0300

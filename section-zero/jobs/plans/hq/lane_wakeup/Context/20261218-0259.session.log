@@ -1,0 +1,12 @@
+session_id: ctx-worker-baa7e33f-0259
+02:59:50 step 1 RUN git fetch + asks seen/open/lens
+02:59:54 step 1 EXIT 0 fetch+asks done
+03:00:02 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0259 --side ravi --claim
+03:00:10 step 2 EXIT 4 [lane Context] killed now: none · unlocked: 1 ['OPS-LANE-RESPOND-noema-R14-R2-R'] · running own: none · blocked own (agent's to route): none
+03:00:21 step 3 RUN owed streams scan + instance states
+03:00:21 step 3 EXIT 0 streams scanned
+03:01:10 step 4 RUN asks add MINT picked-none + write TLDR
+03:01:25 step 4 EXIT 0 TLDR written ask A-719
+03:01:25 DECIDE picked-none mint fault, pool review already stamped by Production
+03:01:32 step 5 RUN jobcommit TLDR-0259
+03:01:33 step 5 EXIT 0 jobcommit TLDR-0259
