@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-2040b",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-2040-resp.md",
+   "hq/lane_wakeup/Context/20261217-2040-resp.session.log",
+   "job_types/_later/PDF-SEG-DRAFT.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2040 resp + SEG-DRAFT U13S8 already DONE + later",
+  "enqueued_at": 1797558323.778958
+ },
+ {
+  "job_id": "CLAIM-Context-2045",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-ravi-R7.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim OPS-LANE-WAKEUP-ravi-R7 by Context-2045 before work",
+  "enqueued_at": 1797558347.047349
+ },
+ {
+  "job_id": "SWEEP-2046",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2040-resp.md",
+   "hq/team_ravi/production-20261217-2043__production__2043.md",
+   "hq/team_ravi/testb-20261217-2043__testb__2043.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
