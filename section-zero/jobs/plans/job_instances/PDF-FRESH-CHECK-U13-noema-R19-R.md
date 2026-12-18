@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U13-noema-R19-R
 type_version: 12
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'PDF-FRESH-CHECK star-farm round R19, noema side, real owed work: independently score the current V44 unit-13 assembled PDF plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG5/unit-13.pdf (sha256
   6707cab0a8d9c80d6f4060d5838cde3639c7294da64bcaf1ecfe7c077c0bc0f4) against transcript and standards; no fresh_status exists for this sha; unit differs from the previous round. chain_makers = every maker_run/claimed_by
@@ -175,6 +175,11 @@ attempt_history:
     not blind and cannot seal; same batch flaw as deleted STAMP80/FINAL100 pins; replaced by blind REG6 FRESH rounds (U10 R21/U11 R22/U13 R25)'
 history:
 - 2026-12-17T22:50:24+00:00 PLANNED->PENDING redo of PDF-FRESH-CHECK-U13-noema-R19
+- 2026-12-17T22:53:22+00:00 PENDING->CLAIMABLE inputs ready
+- '2026-12-18T00:26:09+00:00 CLAIMABLE->INVALIDATED batch flaw: pre-v15 cover prints maker score, blind gate fails by construction; replaced by blind REG6 FRESH rounds; blocks D64 picker top (sprint 19:12)'
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

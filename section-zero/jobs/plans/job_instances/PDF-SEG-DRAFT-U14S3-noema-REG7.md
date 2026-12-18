@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U14S3-noema-REG7
 type_version: 18
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG7 (graduated PDF-SEG-DRAFT re-tested at the current type version v18; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-14 S3 panels P6,P7,P8 (beats B107 | B107.1 | B107.2) from DONE PDF-SEG-CONTEXT-U14S3-ravi-PROD and PDF-SEGMENT-U14-ravi-PROD; no SEG-DRAFT test or regression round has ever run on unit-14 (earlier:
@@ -221,6 +221,8 @@ history:
 - 2026-12-18T00:17:59+00:00 CLAIMABLE->CLAIMED by Production-1917
 - 2026-12-18T00:21:09+00:00 CLAIMED->RUNNING
 - 2026-12-18T00:21:09+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U14S3-noema-REG7/draft.json
+- 2026-12-18T00:25:59+00:00 SUBMITTED->IN_REVIEW by ravi-Context-agent
+- 2026-12-18T00:25:59+00:00 IN_REVIEW->DONE
 skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
 skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
@@ -230,6 +232,13 @@ paired_makers:
 - Production
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U14S3-noema-REG7/draft.json
+reviewed_at: '2026-12-18T00:25:59+00:00'
+review_wait_minutes: 4.8
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: cross-review 3 panels 0 wrong check halves pass
+  at: '2026-12-18T00:25:59+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
