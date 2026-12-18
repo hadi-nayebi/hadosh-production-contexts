@@ -106,7 +106,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U7-noema-REG7
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REG7 PDF-ASSEMBLE regression unit-07 (accept_output false): first chain assembly of unit-07 from DONE SEG-IMAGE pages S1 REG9 P1-P2, S2 REG4 P3-P4, S3 REG4 P5-P8, S4 REG3 P9-P12 on SEGMENT U7
   R4 segments; unlocks U7 legibility then RAISE10 second round in story order (r-2193/n-2847 agreed U7 first). Same input both sides.'
@@ -213,12 +213,22 @@ critique:
   side: ravi
 minted_by: noema
 seal_output: unit-07.pdf
+side_review:
+  by: noema-pipeline-next0510
+  verdict: 'yes'
+  evidence: pair ravi-REG7 CLAIMED Context-0635 identical input_sha f5aaa225f404 not duplicated; pdf blob sha256 7ca23f3786ee 1145110 bytes 4 pages 12 panels, record pdf_sha bound + segment_ids [S1,S2,S3,S4] panel_count 12 expected_pages 4, score_source line hashes a910d893 pin unit 7 pending null; panel_map exactly P1-P12 keys in PDF order non-null hashes; sole PatrickHand-Regular embedded subset (pdffonts), cover score/changes/gaps withheld blind, scene lines S1-S4 whole lines in order equal segments.json ids; renders viewed cold P1-P12 upright in story order captions present no blank/duplicated page
+  at: '2026-12-18T11:43:52+00:00'
+side_reviews:
+- by: noema-pipeline-next0510
+  verdict: 'yes'
+  at: '2026-12-18T11:43:52+00:00'
 history:
 - 2026-12-18T11:29:48+00:00 PLANNED->PENDING minted
 - 2026-12-18T11:32:04+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-18T11:38:15+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0500 (clean CLAIMABLE Noema pri6 copy, pair CLAIMABLE identical input_sha f5aaa225f404)
 - 2026-12-18T11:38:15+00:00 CLAIMED->RUNNING
 - 2026-12-18T11:38:15+00:00 RUNNING->SUBMITTED output unit-07.pdf pdf_sha 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09 (built locally build_unit_pdf.py pinned sources 6/6 pin-match, assembled --refuse-maker-score PASS scene-lines PASS panel-map emit+recheck PASS record-sha PASS sole PatrickHand-Regular emb/sub yes 4p 12 panels S1-S4, renders read cold blind cover withheld)
+- 2026-12-18T11:43:52+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0510 non-maker, seal sampled 5 claims 0 wrong renders cold: pair ravi-REG7 CLAIMED Context-0635 identical input_sha f5aaa225f404 not duplicated; pdf blob sha256 7ca23f3786ee 1145110 bytes 4 pages 12 panels, record pdf_sha bound + segment_ids [S1,S2,S3,S4] panel_count 12 expected_pages 4, score_source line hashes a910d893 pin unit 7 pending null; panel_map exactly P1-P12 keys in PDF order non-null hashes; sole PatrickHand-Regular embedded subset (pdffonts), cover score/changes/gaps withheld blind, scene lines S1-S4 whole lines in order equal segments.json ids; renders viewed cold P1-P12 upright in story order captions present no blank/duplicated page
 maker_run: noema-pipeline-next0500
 kill_at: ''
 ---
