@@ -1,0 +1,13 @@
+session_id: ctx-worker-20261218-1420-13c0f8e5
+14:20:48 step 1 RUN git fetch muse/sz-jobs + read prev 1417 TLDR
+14:20:50 step 1 EXIT 0 fetch done, prev 1417 picked-none, resp check above
+14:20:54 step 1b RUN retry git fetch (first exit128 shallow changed)
+14:20:56 step 1b EXIT see fetch_exit above
+14:21:00 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1420 --side ravi --claim
+14:21:06 step 2 EXIT 4 lane_wake output in scratch ctx1420-lane.txt
+14:21:15 step 3 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+14:21:15 step 3 EXIT 0 asks output scratch
+14:21:38 step 4 RUN write TLDR 20261218-1420.md (critique x2: shape/stamps/commit/findings)
+14:21:38 step 4 EXIT 0 TLDR written picked none
+14:21:42 step 5 RUN python3 plans/context/jobcommit.py TLDR-1420 Context-1420-wakeup --files TLDR+log+asks --author ravi
+14:21:43 step 5 EXIT 0 jobcommit TLDR-1420
