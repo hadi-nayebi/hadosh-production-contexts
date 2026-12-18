@@ -1,0 +1,62 @@
+[
+ {
+  "job_id": "TLDR-0847",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0847-resp.md",
+   "hq/lane_wakeup/Context/20261218-0847-resp.session.log",
+   "hq/lane_wakeup/TestB/20261218-0846-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0846-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context lane response 0847"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0846 accept",
+  "enqueued_at": 1797601795.3527653
+ },
+ {
+  "job_id": "TLDR-B0849",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/TestB/20261218-0846-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0846-resp.session.log",
+   "hq/team_ravi/testb-20261218-0848__testb__0848.md",
+   "jobs/ctx/TLDR-B0849.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0846 resp accept picked none",
+  "enqueued_at": 1797601798.5591002
+ },
+ {
+  "job_id": "SWEEP-0851",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0844-resp.md",
+   "hq/lane_wakeup/Production/20261218-0847-resp.md",
+   "hq/team_ravi/production-20261218-0847__production__0847.md",
+   "hq/team_ravi/production-20261218-0849__production__0849.md"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
