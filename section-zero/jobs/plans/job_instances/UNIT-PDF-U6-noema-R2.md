@@ -134,8 +134,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: noema-pipeline-next2215
-claimed_at: '2026-12-18T01:35:43+00:00'
+claimed_by: ''
+claimed_at: ''
 maker_run: ''
 held_since: '2026-12-18T18:57:14+00:00'
 held_minutes: 0
