@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "LIAISON-0043b",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "liaison HQ pointer esc-0043",
+  "enqueued_at": 1797572797.0756817
+ },
+ {
+  "job_id": "ENG-critique-00504178",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U6-noema-R33.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-FRESH-CHECK-U6-noema-R33",
+  "enqueued_at": 1797573043.3343616
+ },
+ {
+  "job_id": "TLDR-0047",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0046-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0046-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0046 accept",
+  "enqueued_at": 1797573054.150703
+ },
+ {
+  "job_id": "TLDR-B0049",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0049.md",
+   "hq/lane_wakeup/TestB/20261218-0049.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0049 critique R33 pass1 clean",
+  "enqueued_at": 1797573072.0186138
+ }
+]

@@ -1,0 +1,24 @@
+session_id: testb-20261218-0049-fd6308d1
+00:49:43 step 1 RUN date; ls OPS-LANE-WAKEUP.md; mkdir -p lane_wakeup/TestB scratch
+00:49:43 step 1 EXIT 0 stamp 20261218-0049
+00:49:50 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; ls -t plans/hq/lane_wakeup/TestB
+00:49:50 step 2 EXIT 0 type v15 read; prev 0046 picked none
+00:50:00 step 3 RUN cat 20261218-0046.md; cd repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -3 FETCH_HEAD
+00:50:03 step 3 EXIT 0 fresh head 3dc3a43a71 n-2781
+00:50:02 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+00:50:03 step 4 EXIT 0 asks seen/open/lens captured
+00:50:05 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0049 --side ravi --claim
+00:50:20 step 5 EXIT 5 critique job PDF-FRESH-CHECK-U6-noema-R33 pass1 offered, own running none
+00:50:25 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-FRESH-CHECK-U6-noema-R33
+00:50:30 step 6 EXIT 0 audit p0 clean
+00:50:30 step 7 RUN sed -n 1,120p plans/job_instances/PDF-FRESH-CHECK-U6-noema-R33.md; ls partner ravi-R33
+00:50:35 step 7 EXIT 0 partner ravi-R33 PENDING same objective sha
+00:50:35 step 8 RUN sha256sum pdf transcript standards; grep version type file; grep critique fields both copies
+00:50:40 step 8 EXIT 0 sources 3/3 sha match, type v13 current, skill_sha pinned
+00:50:41 step 9 RUN python3 plans/core/jobs/jobs.py critique PDF-FRESH-CHECK-U6-noema-R33 --pass 1 --by TestB --side ravi --verdict clean --note ...
+00:50:50 step 9 EXIT 0 critique clean ENG-critique-00504178 queued
+00:50:56 DECIDE critique pass1 clean: audit p0, partner same input, sources match; no claimable instance so critique is the productive stream
+00:51:09 step 10 RUN write plans/hq/lane_wakeup/TestB/20261218-0049.md
+00:51:09 step 10 EXIT 0 TLDR written
+00:51:09 step 11 RUN python3 plans/context/jobcommit.py TLDR-B0049 wakeup --files TLDR sessionlog asks.jsonl --author ravi
+00:51:15 step 11 EXIT 0 queued TLDR-B0049 depth 5
