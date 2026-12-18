@@ -3792,3 +3792,9 @@
 {"ev": "lens", "job": "sz-deviation-top10", "resp": "truth", "ts": "2026-12-18T02:26:09Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T02:27:05Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T02:27:06Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T02:27:45Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T02:27:45Z"}
+{"ev": "add", "id": "A-583", "job": "sz-tldr-5min", "kind": "NOEMA", "resp": "allocation", "what": "Pass-2 owed Noema on 54 ravi-minted p1 rounds; Ravi ready 0, lanes idle", "evidence": "sprint2106 audit 97 open 60 p1-only 54 minted_by ravi, 0 clean noema-minted pending", "concept": "C430", "ts": "2026-12-18T02:27:45Z"}
+{"ev": "add", "id": "A-584", "job": "sz-tldr-5min", "kind": "NOEMA", "resp": "truth", "what": "Cross-review OPS-LANE-RESPOND-ravi-R8 so RESPOND round can star", "evidence": "star ledger 21:11 both DONE pending-review, ravi copy only same-side reviews", "concept": "C278", "ts": "2026-12-18T02:27:46Z"}
+{"ev": "add", "id": "A-585", "job": "sz-tldr-5min", "kind": "MINT", "resp": "production", "what": "Held reservoir 43/46 ravi held lack skill_sha pre-gate; delete+remint as each unholds", "evidence": "sprint2106d CAL2 batch same flaw reminted pinned; gate TLDR-2016b exists", "concept": "C430", "ts": "2026-12-18T02:27:46Z"}
+{"ev": "close", "id": "A-548", "evidence": "TLDR-2106b", "ts": "2026-12-18T02:28:07Z"}
