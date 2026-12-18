@@ -4405,3 +4405,11 @@
 {"ev": "add", "id": "A-709", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Remint PDF-RAISE10-U12 R12 pair on id+unit-bearing consolidation and mint-gate refuse RAISE10 source consolidation items without id or unit", "evidence": "Context 0237 PDF-RAISE10-U12-ravi-R12 BLOCKED: consolidation_v2.json sha256 d77df96e 10 items id None unit None work 66.0, pdf_raise10_check score item_map source item without id, changes known_items {None}", "concept": "C318", "ts": "2026-12-18T07:42:42Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T07:44:16Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-18T07:44:17Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T07:44:31Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T07:44:32Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T07:45:31Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T07:45:32Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T07:45:47Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T07:45:50Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T07:45:58Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-18T07:45:59Z"}

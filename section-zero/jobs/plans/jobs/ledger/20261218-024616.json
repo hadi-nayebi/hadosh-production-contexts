@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "TLDR-B0236",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0236.md",
+   "hq/lane_wakeup/TestB/20261218-0236.session.log",
+   "job_instances/PDF-RAISE10-U11-ravi-R11.files/submit.md"
+  ],
+  "deletes": [],
+  "lines_added": 140,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0236 PDF-RAISE10-U11-ravi-R11 BLOCKED id-less consolidation A-708",
+  "enqueued_at": 1797579806.3763492
+ },
+ {
+  "job_id": "TLDR-0237",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0237.md",
+   "hq/lane_wakeup/Context/20261218-0237.session.log",
+   "hq/lane_wakeup/TestB/20261218-0236-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0236-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 182,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 0237 PDF-RAISE10-U12-ravi-R12 BLOCKED mint/input consolidation id/unit"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0236 blocked",
+  "enqueued_at": 1797579845.4160492
+ },
+ {
+  "job_id": "CLAIM-Learning-0245",
+  "author": "noema",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R14-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim OPS-LANE-RESPOND-noema-R14-R2 by Learning-0245 before work",
+  "enqueued_at": 1797579849.171312
+ },
+ {
+  "job_id": "SWEEP-0246",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0235-resp.md",
+   "hq/team_ravi/production-20261218-0243__production__0243.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

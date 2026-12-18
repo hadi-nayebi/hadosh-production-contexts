@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R14-R2
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R2 OPS-LANE-RESPOND v15 redo of the rejected round on Production wakeup report 20261218-0015 (picked-none shape, accept_output false); aspect: resp-session-log landing (n-2789: resp
   landed, resp.session.log absent fresh, lane-pair/resp_bind exit1) - fresh resp AND resp.session.log both in target_files/may_create_paths, different worker not_by Production-0105; same report/input both
@@ -145,6 +145,7 @@ history:
 - 2026-12-18T07:33:48+00:00 CLAIMED->KILLED passed kill_at 2026-12-18T07:20:30+00:00 (20 min)
 - '2026-12-18T07:34:07+00:00 KILLED->CLAIMABLE attempt 1: TLDR-0227c: claimed Learning-0147 02:00 EST past kill_at 02:20 no seal; kill-scan then reactivate, different worker claims and executes same wake,
   never merge partial'
+- 2026-12-18T07:44:01+00:00 CLAIMABLE->CLAIMED by Learning-0245
 killed_count: 1
 attempt_history:
 - id: OPS-LANE-RESPOND-noema-R14-R2
@@ -154,9 +155,9 @@ attempt_history:
   cause: 'TLDR-0227c: claimed Learning-0147 02:00 EST past kill_at 02:20 no seal; kill-scan then reactivate, different worker claims and executes same wake, never merge partial'
 changes:
 - 'TLDR-0227c: claimed Learning-0147 02:00 EST past kill_at 02:20 no seal; kill-scan then reactivate, different worker claims and executes same wake, never merge partial'
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+claimed_by: Learning-0245
+claimed_at: '2026-12-18T07:44:01+00:00'
+kill_at: '2026-12-18T08:04:01+00:00'
 chain_strikes: 0
 ---
 

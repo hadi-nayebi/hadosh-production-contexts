@@ -1,0 +1,36 @@
+session_id: ctx-worker-20261218-0237-18835-13018
+02:37:36 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+02:37:39 step 1 EXIT 128 [stderr]
+02:37:39 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+02:37:39 step 2 EXIT 0 seen
+02:37:39 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+02:37:40 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context
+02:37:40 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+02:37:40 step 4 EXIT 0 allocation
+02:37:40 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0237 --side ravi --claim
+02:38:05 step 5 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+02:42:02 step 6 RUN git fetch origin muse/sz-jobs && git rev-parse --short origin/muse/sz-jobs
+02:42:06 step 6 EXIT 0 From https://github.com/hadi-nayebi/hadosh-production-contexts
+02:42:06 step 7 RUN read HISTORY 6 files + instance + consolidation + legibility
+02:42:06 step 7 EXIT 0 24119 plans/job_instances/PDF-RAISE10-U10-noema-R8.md
+02:42:06 step 8 RUN python3 source-pin + consolidation id/unit proof
+02:42:06 step 8 EXIT 0 source_pdf_sha256 7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310
+02:42:06 step 9 RUN deliverable1 legibility gate check verbatim
+02:42:06 step 9 EXIT 0 gate_exit=0
+02:42:06 step 10 RUN deliverable2 maker check verbatim
+02:42:41 step 10 EXIT 0 PASS
+02:42:41 step 11 RUN deliverable3 score check verbatim (outputs absent, source defect)
+02:42:41 step 11 EXIT 0 new PDF is not the target_files version (--new-pdf required, newest-glob refused)
+02:42:41 step 12 RUN queue census lifecycle/side
+02:42:41 step 12 EXIT 0 ('CANCELLED', '?') 8
+02:42:41 step 13 DECIDE BLOCKED: pinned source consolidation_v2.json items have no id and no unit field, so pdf_raise10_check score item_map errors on every source item and changes known_items={'None'}; no honest change line can name an item, hand-adding ids would edit the pinned source/mint, forbidden; seal BLOCKED step2/3 cause mint/input
+02:42:41 step 14 RUN python3 plans/core/jobs/jobs.py state PDF-RAISE10-U12-ravi-R12 BLOCKED --note <cause>
+02:42:42 step 14 EXIT 0 BLOCKED
+02:42:42 step 15 RUN grep lifecycle/held_on instance after BLOCKED
+02:42:42 step 15 EXIT 0 lifecycle: BLOCKED
+02:42:42 step 16 RUN asks.py add MINT C318 consolidation id/unit mint gate
+02:42:42 step 16 EXIT 0 A-709
+02:43:43 step 17 RUN build TLDR 20261218-0237 with asks/lens/streams
+02:43:43 step 17 EXIT 0 TLDR built checks 2/5 BLOCKED
+02:43:43 step 18 RUN python3 plans/context/jobcommit.py TLDR-0237 --files instance TLDR session asks --author ravi
+02:43:43 step 18 EXIT 0 queued TLDR-0237
