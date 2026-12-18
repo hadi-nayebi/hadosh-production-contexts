@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "TLDR-1439",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1439.md",
+   "hq/lane_wakeup/Context/20261218-1439.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1439 picked none",
+  "enqueued_at": 1797622859.3121397
+ },
+ {
+  "job_id": "A974MINT-WAKEUP-noema-R14-1441",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-noema-R14.md"
+  ],
+  "deletes": [],
+  "lines_added": 199,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-974 mint OPS-LANE-WAKEUP-noema-R14 pass1 clean PENDING pass2 owed noema",
+  "enqueued_at": 1797622876.1856291
+ },
+ {
+  "job_id": "A974MINT-RESPOND-ravi-R16-1441",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-ravi-R16.md"
+  ],
+  "deletes": [],
+  "lines_added": 191,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-974 mint OPS-LANE-RESPOND-ravi-R16 pass1 clean PENDING pass2 owed noema",
+  "enqueued_at": 1797622877.3873692
+ },
+ {
+  "job_id": "SWEEP-1443",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1432-resp.md",
+   "hq/team_ravi/context-20261218-1438__context__1438.md",
+   "hq/team_ravi/testb-20261218-1439__testb__1439.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 456,
+  "lines_removed": 416,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
