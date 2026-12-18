@@ -1,0 +1,22 @@
+session_id: testb-worker-20261218-1407-3c5abd3a
+14:08:25 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs && git -C ~/workspace/section-zero/repo log --oneline -1 FETCH_HEAD; ls plans/hq/lane_wakeup/TestB/20261218-1404.md plans/hq/lane_wakeup/TestB/20261218-1404-resp.md
+14:08:28 step 1 EXIT 0 fresh head checked, previous 1404 wake paired resp present
+14:08:34 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb1407-asks.txt; head -8 ~/workspace/scratch/testb1407-asks.txt; grep -c REPEATED ~/workspace/scratch/testb1407-asks.txt; wc -l ~/workspace/scratch/testb1407-asks.txt; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+14:08:35 step 2 EXIT 0 asks seen/open/lens recorded
+14:08:55 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1407 --side ravi --claim
+14:09:12 step 3 EXIT 3 lane_wake result recorded
+14:09:17 step 4 RUN grep -h ^lifecycle: plans/job_instances/*.md | sort | uniq -c; grep -rl ^lifecycle:\ SUBMITTED plans/job_instances/*.md; grep -rl ^lifecycle:\ IN_REVIEW plans/job_instances/*.md
+14:09:18 step 4 EXIT 0 queue lifecycle counts checked, zero SUBMITTED and zero IN_REVIEW
+14:09:23 step 5 RUN grep -rl ^lifecycle:\ PENDING plans/job_instances/*.md | xargs grep -H -E ^(instance_id|type_id|lifecycle|held_on|claimed_by):
+14:09:24 step 5 EXIT 0 pending instances inspected for pass2 eligibility
+14:10:05 DECIDE picked none exit3 verified: zero SUBMITTED and zero IN_REVIEW instances, 2 PENDING REG11 copies minted ravi 14:07 with pass2 owed noema (non-minting side) so no review/xrev/pass2 owed by TestB; mint ask repeat A-921/A-37 not reworded
+14:10:11 step 6 RUN python3 extract OPS-LANE-WAKEUP deliverable1 check with report_file=plans/hq/lane_wakeup/TestB/20261218-1407.md lane=TestB and run it
+14:10:11 step 6 EXIT 1 tldr shape checked
+14:10:20 step 6 RUN python3 yaml-parse OPS-LANE-WAKEUP deliverable1 check, substitute fills, run it (retry: extraction escaping, not TLDR)
+14:10:20 step 6 EXIT 1 tldr shape checked via yaml-parsed deliverable1
+14:10:29 step 6 RUN python3 yaml-parse deliverable1 with line-exact front matter split, substitute fills, run it
+14:10:29 step 6 EXIT 0 tldr shape checked via deliverable1
+14:10:36 step 6 RUN python3 deliverable1 recheck after RUN count correction to 10 (steps1-5, step6 x4 incl extraction retries, step7 jobcommit)
+14:10:36 step 6 EXIT 0 tldr shape rechecked
+14:10:42 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1407 "TestB 1407 picked none exit3 lane starved" --files plans/hq/lane_wakeup/TestB/20261218-1407.md plans/hq/lane_wakeup/TestB/20261218-1407.session.log plans/hq/asks.jsonl --author ravi
+14:10:43 step 7 EXIT 0 jobcommit queued

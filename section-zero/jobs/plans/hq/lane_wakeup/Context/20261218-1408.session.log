@@ -1,0 +1,15 @@
+session_id: ctx-worker-20261218-1408-b3f2d2a7
+14:09:05 step 1 RUN read OPS-LANE-WAKEUP v15 + previous 1405 TLDR + plans/AGENTS.md
+14:09:05 step 1 EXIT 0 type v15 read; prev 1405 picked-none exit3 resp-debt7
+14:09:06 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline origin/muse/sz-jobs
+14:09:10 step 2 EXIT 0 e84b57d5f2 ASSET-PLAN-U3-noema-R1 BLOCKED step 5 plan_check claimed_head git binding; Execute 1237 TLDR
+14:09:15 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open --job sz-ctx-lane-tldr; lens --job sz-ctx-lane-tldr --next
+14:09:16 step 3 EXIT 0 asks seen/open/lens in scratch ctx-1408-asks.txt
+14:09:23 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1408 --side ravi --claim
+14:09:39 step 4 EXIT 3 lane_wake output in scratch ctx-1408-lanewake.txt
+14:10:05 step 5 RUN ls recent Context TLDR/resp pairs; parse open asks
+14:10:05 step 5 EXIT 0 resp owed 1401+1403+1405 locally; debt 8 per picker; open asks 135
+14:10:15 step 6 RUN write TLDR 20261218-1408.md + OPS-LANE-WAKEUP deliverable-1 check
+14:10:15 step 6 EXIT 0 TLDR written, bound-line check exit 0 (1/1)
+14:10:22 step 7 RUN python3 plans/context/jobcommit.py TLDR-1408 Context wakeup picked-none --files TLDR session-log asks.jsonl --author ravi
+14:10:23 step 7 EXIT 0 jobcommit TLDR-1408 queued
