@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R7
 type_version: 15
-lifecycle: KILLED
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R7 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered Context R4 wakeup report (Ravi primary lane, near-empty queue pick), never responded to (report plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R4.md,
   produced by OPS-LANE-WAKEUP-ravi-R4); response judged against git. Same report both sides. Minted per Hadi 2026-12-17 12:48/13:06 100-job order.'
@@ -82,11 +82,11 @@ source:
 - path: plans/job_types/ops/OPS-LANE-RESPOND.md
   sha: e4e21fd27436b106de1a68182db75a0eff3ac836
 - path: plans/job_types/lanes/lanes.ravi.yaml
-  sha: 94df39f02405f11b785314a6da9b8c6cca35fbd5
+  sha: 88d53d2ddde951bbec53bf2f27ad3e03eaf8489e
 - path: plans/job_types/lanes/lanes.noema.yaml
   sha: 167ebc3f3d3fdc4801509340681847960effa3c5
 - path: plans/context/STANDARDS.draft.json
-  sha: 51d0bd7672cae558b47a8ee2b412b6fe8527f61f
+  sha: 639904e5b24e71e594499f938ae8cc6baafe6cb3
 scope:
   video: section-zero
   unit: ops-lanes
@@ -104,14 +104,14 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Learning-1637
-claimed_at: '2026-12-17T21:58:17+00:00'
+claimed_by: ''
+claimed_at: ''
 maker_run: ''
 held_since: ''
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 side: noema
 run_kind: test
 accept_output: false
@@ -148,8 +148,9 @@ history:
 - 2026-12-17T20:44:12+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T21:58:17+00:00 CLAIMABLE->CLAIMED by Learning-1637
 - 2026-12-17T22:30:47+00:00 CLAIMED->KILLED passed kill_at 2026-12-17T22:18:17+00:00 (20 min)
-claimed_head: a46fd8cecaeb7eb55a5c436829a7401d4aa6be21
-kill_at: '2026-12-17T22:18:17+00:00'
+- '2026-12-18T09:39:02+00:00 KILLED->CLAIMABLE inputs ready reactivate noema-pipeline-next0355 attempts 0->1 claim fields cleared, pair OPS-LANE-RESPOND-ravi-R7 DONE identical input_sha, dep OPS-LANE-WAKEUP-ravi-R4 DONE, volatile repins plans/job_types/lanes/lanes.ravi.yaml 94df39f02405->88d53d2ddde9, plans/context/STANDARDS.draft.json 51d0bd7672ca->639904e5b24e, no skill field on OPS type; change: different worker claims within kill window, never merge partial (killed once expired claim Learning-1637, no seal)'
+claimed_head: ''
+kill_at: ''
 killed_count: 1
 ---
 
