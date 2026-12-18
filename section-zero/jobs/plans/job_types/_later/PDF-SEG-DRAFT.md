@@ -23,3 +23,6 @@ check2 quoting apostrophe | L×I=6
 - check apostrophe shell syntax | L×I=4
 Context 1847 check2 balloons_effects_briefs cannot run verbatim exit 2, unescaped apostrophe breaks single-quoted python3 -c, both halves pass separately, repeat A-148 | L×I=6
 Context 1921 check2 balloons_effects_briefs cannot run verbatim exit 2, apostrophe quoting breaks single-quoted python3 -c, both halves pass separately, repeat A-148 | L×I=6
+
+- check apostrophe shell syntax | L×I=4
+Context 1952 balloons_effects_briefs exit 2 shell quoting in type v18 semantics pass repeat A-148 | L×I=6
