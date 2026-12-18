@@ -1,0 +1,10 @@
+session_id: fwd1603-20261218-picked-none-claimable0
+lane: Forward side: noema worker: Forward-1603
+RUN sync.py exit 0 quota remaining 4526/5000 head 4896fa6c43a19c8cb2d12659249854e0f32dfd36 compare vs 1548 head 24 commits 133 files
+RUN scan.py exit 0 changed instances 6 none CLAIMABLE forward wakes 214 unclosed 24 latest 20261218-1533
+RUN search.py exit 0 code-search 0 (default-branch index only, not used as evidence)
+RUN fetch2.py exit 0 PIPELINE claimable 0 noema-builder 0; n-2978 CLAIMABLE 0; r-2285 RAISE10 freeze
+DECIDE picked none: three landed sources agree claimable 0; no manual claim, no mint, no side:ravi
+DECIDE seal WAKEUP+session log via direct gh_batch.py seal route (pickup fix), other pushes main-batcher
+SKIP synced lane_wake.py/jobs.py execution; claimability triangulated from landed PIPELINE + n-2978 + fetched instances
+BLOCKED none
