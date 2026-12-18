@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U14-noema-R27
 type_version: 16
-lifecycle: CLAIMED
+lifecycle: KILLED
 held_on: ''
 objective: 'LEGIBILITY test round 27 unit-14 at v16, noema side: judge the v15 blind V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG6/unit-14.pdf (sha256 33298f2da0710442671c44d558465532db4ad650206354c98e885d04529b2cf9)
   produced by DONE PDF-ASSEMBLE-U14-ravi-REG6, this pdf_sha never legibility-judged (R15 judged the REG5 sha whose cover carried the maker score); per-panel verdicts at the v16 V43 pin (min_caption_px 9
@@ -239,6 +239,7 @@ history:
 - 2026-12-17T22:20:35+00:00 PLANNED->PENDING minted
 - 2026-12-18T00:00:58+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1852 answering r-2038
 - 2026-12-18T00:18:29+00:00 CLAIMABLE->CLAIMED by noema-watchdog1903 answering r-2042 (pri2 Noema star-pair copy, reader not in chain_makers)
+- 2026-12-18T01:12:35+00:00 CLAIMED->KILLED kill-scan watchdog2003 past kill_at, no seal; cause: claimer wake timed out before checklist/seal (A-535/A-542 r-2058); change: watchdog streams do not claim reviewer copies, Reviews lane claims next, different worker
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

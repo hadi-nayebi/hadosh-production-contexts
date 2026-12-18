@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U5-noema-CAL9
 type_version: 16
-lifecycle: CLAIMED
+lifecycle: KILLED
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-05 at current version, noema side (D31 calibration on known answers, Hadi 2026-12-16 12:53): judge the Hadi-approved anchor plans/context/units/unit-05-APPROVED-v7.pdf
   (sha256 cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d, pinned in plans/context/units/unit-05/STAMPS.md); expected verdict PASS on every page (approved pages never fail a standard);
@@ -290,6 +290,7 @@ history:
 - 2026-12-17T18:06:58+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:27:53.537571+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T22:30:56+00:00 CLAIMABLE->CLAIMED by Reviews-1718
+- 2026-12-18T01:12:35+00:00 CLAIMED->KILLED kill-scan watchdog2003 past kill_at, no seal; cause: claimer Reviews-1718 wake timed out, no seal; change: different Reviews worker, targeted-fetch inputs before claim
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: 49fd95ff77219d470f5ebbfd7b780c33d50be6ee
 kill_at: '2026-12-17T22:50:56+00:00'

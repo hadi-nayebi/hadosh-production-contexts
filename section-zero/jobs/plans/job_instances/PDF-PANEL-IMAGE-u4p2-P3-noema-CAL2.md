@@ -124,7 +124,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-u4p2-P3-noema-CAL2
 type_version: 11
-lifecycle: CLAIMED
+lifecycle: KILLED
 held_on: ''
 objective: 'PANEL-IMAGE v11 CAL2 approved_panel panel P3 unit-04 page 2 (noema side, same input both sides): remake approved panel, composition from composition_ref plans/context/units/panel-refs/u4p2-P3-ref.png,
   balloons/cards/labels overlaid from approved pixels, no look score (D41). CALIBRATION C173 (Hadi 2026-12-16 12:53+13:54; no star, no production): current-version calibration round scored by cal_verdict
@@ -244,6 +244,7 @@ history:
 - 2026-12-17T21:39:22+00:00 PLANNED->PENDING minted
 - 2026-12-17T22:44:11+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T23:50:16+00:00 CLAIMABLE->CLAIMED by Forward-1839
+- 2026-12-18T01:12:35+00:00 CLAIMED->KILLED kill-scan watchdog2003 past kill_at, no seal; cause: claimer Forward-1839 wake timed out before generation/seal; change: different Forward worker, targeted-fetch panel-refs before claim
 kill_at: '2026-12-18T00:10:16+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
