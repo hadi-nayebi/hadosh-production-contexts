@@ -1,0 +1,99 @@
+[
+ {
+  "job_id": "TLDR-2045",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-2044-resp.md",
+   "hq/lane_wakeup/TestB/20261217-2044-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2044 blocked",
+  "enqueued_at": 1797558684.8862011
+ },
+ {
+  "job_id": "ENG-review-01512892",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U10S4-noema-REG5.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-IMAGE-U10S4-noema-REG5",
+  "enqueued_at": 1797558689.442846
+ },
+ {
+  "job_id": "ENG-review-01513094",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U13S3-noema-REG8.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-IMAGE-U13S3-noema-REG8",
+  "enqueued_at": 1797558691.0818758
+ },
+ {
+  "job_id": "ENG-review-01513101",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U7S4-noema-REG3.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-IMAGE-U7S4-noema-REG3",
+  "enqueued_at": 1797558691.9399552
+ },
+ {
+  "job_id": "ENG-review-01513228",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEGMENT-U8-noema-REG13.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEGMENT-U8-noema-REG13",
+  "enqueued_at": 1797558693.3815675
+ },
+ {
+  "job_id": "SWEEP-2052",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2071.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

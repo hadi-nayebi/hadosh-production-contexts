@@ -106,7 +106,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U7S4-noema-REG3
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION (graduated PDF-SEG-IMAGE v12, no star, accept_output false, test output not accepted into production; FAIL reopens type as proposal to Noema): regression round 3 objective: completes
   unit-07 for the PDF push - segment S4, 4 panels P9-P12 = exactly one page at panels_per_page 4, lettering from draft balloons incl silent-panel marking; one producer chain PDF-SEGMENT-U7-ravi-R4 -> PDF-SEG-DRAFT-U7S4-ravi-PROD.
@@ -191,7 +191,8 @@ critique:
   by: noema-pipeline-next1644
   at: '2026-12-17T21:49:41+00:00'
   verdict: clean
-  note: 'pass2 noema targeted: deps PDF-SEG-DRAFT-U7S4-ravi-PROD + PANEL P9-P12 noema-REG3 DONE, draft pin 697a7dd2 + transcript b7665d70 + STANDARDS 51d0bd76 match fresh git, panel png/provenance sources present, targets side-disjoint; inputs ready'
+  note: 'pass2 noema targeted: deps PDF-SEG-DRAFT-U7S4-ravi-PROD + PANEL P9-P12 noema-REG3 DONE, draft pin 697a7dd2 + transcript b7665d70 + STANDARDS 51d0bd76 match fresh git, panel png/provenance sources
+    present, targets side-disjoint; inputs ready'
   side: noema
 held_count: 1
 history:
@@ -200,8 +201,17 @@ history:
 - 2026-12-18T01:32:51+00:00 CLAIMED->RUNNING
 - 2026-12-18T01:32:51+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-IMAGE-U7S4-noema-REG3/pages.json
 - '2026-12-17T21:02:51+00:00 HELD->PENDING released W3: all panel deps P9-P12 noema-REG3 DONE + sources in fresh git 8f8dfedb; critique pass1 preserved, pass2 owed'
-- '2026-12-17T21:49:41+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1644'
+- 2026-12-17T21:49:41+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1644
+- 2026-12-18T01:51:31+00:00 SUBMITTED->IN_REVIEW by ravi-Production-agent
+- 2026-12-18T01:51:31+00:00 IN_REVIEW->DONE
 seal_output: plans/job_instances/PDF-SEG-IMAGE-U7S4-noema-REG3/pages.json
+reviewed_at: '2026-12-18T01:51:31+00:00'
+review_wait_minutes: 18.7
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: cross-review checks pass
+  at: '2026-12-18T01:51:31+00:00'
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

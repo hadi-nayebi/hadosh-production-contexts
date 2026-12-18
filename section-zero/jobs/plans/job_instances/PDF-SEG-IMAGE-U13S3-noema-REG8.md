@@ -105,7 +105,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U13S3-noema-REG8
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG8 (graduated PDF-SEG-IMAGE re-tested at the current type version v12; run_kind test, no star, accept_output false, test output not accepted into production; a FAIL reopens
   the type as a proposal to Noema). Input: unit-13 S3, 3 panels P6-P8 (beats B103.5 | B103.6 | B103.7) from DONE PDF-SEG-DRAFT-U13S3-ravi-PROD and the DONE production plates PDF-PANEL-IMAGE-U13S3P6/P7/P8-noema-PROD;
@@ -188,13 +188,17 @@ critique:
   by: ravi-mint-pdf2
   at: '2026-12-17T22:44:43+00:00'
   verdict: clean
-  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): pair input_sha 07e33bad identical; source = DONE PDF-SEG-DRAFT-U13S3-ravi-PROD draft.json + DONE plates PDF-PANEL-IMAGE-U13S3P6/P7/P8-noema-PROD png+provenance (the plates the production SEG-IMAGE consumed) + unit-13 transcript + standards, git-blob pinned; depends_on names all four producers; first unit-13 SEG-IMAGE regression; type v12 current; targets side-disjoint; minted_by ravi; accept_output false. Pass 2 owed by noema.'
+  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): pair input_sha 07e33bad identical; source = DONE PDF-SEG-DRAFT-U13S3-ravi-PROD draft.json + DONE plates PDF-PANEL-IMAGE-U13S3P6/P7/P8-noema-PROD
+    png+provenance (the plates the production SEG-IMAGE consumed) + unit-13 transcript + standards, git-blob pinned; depends_on names all four producers; first unit-13 SEG-IMAGE regression; type v12 current;
+    targets side-disjoint; minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next2050
   at: '2026-12-18T00:51:28+00:00'
   verdict: clean
-  note: 'pass2 noema targeted: next oldest ravi-minted PENDING pair after SEG-DRAFT U9S5 REG9 in n-2692 (pass1 2026-12-17T22:44:42Z, pri15); pair identical input_sha 07e33bad, source pins exact fresh, deps SEG-DRAFT-U13S3 + PANEL P6-P8 producers all DONE fresh, draft panels P6-P8, aspect prediction-unit mid segment concept-sphere lettering, 3 panels on 4-per-page grid, targets side-disjoint own-instance folders, type v12, accept_output false, no MISSING; inputs ready'
+  note: 'pass2 noema targeted: next oldest ravi-minted PENDING pair after SEG-DRAFT U9S5 REG9 in n-2692 (pass1 2026-12-17T22:44:42Z, pri15); pair identical input_sha 07e33bad, source pins exact fresh, deps
+    SEG-DRAFT-U13S3 + PANEL P6-P8 producers all DONE fresh, draft panels P6-P8, aspect prediction-unit mid segment concept-sphere lettering, 3 panels on 4-per-page grid, targets side-disjoint own-instance
+    folders, type v12, accept_output false, no MISSING; inputs ready'
   side: noema
 history:
 - 2026-12-17T22:44:15+00:00 PLANNED->PENDING minted
@@ -202,7 +206,16 @@ history:
 - 2026-12-18T01:31:45+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next2205
 - 2026-12-18T01:31:45+00:00 CLAIMED->RUNNING
 - 2026-12-18T01:31:45+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-IMAGE-U13S3-noema-REG8/pages.json
+- 2026-12-18T01:51:29+00:00 SUBMITTED->IN_REVIEW by ravi-Production-agent
+- 2026-12-18T01:51:29+00:00 IN_REVIEW->DONE
 seal_output: plans/job_instances/PDF-SEG-IMAGE-U13S3-noema-REG8/pages.json
+reviewed_at: '2026-12-18T01:51:29+00:00'
+review_wait_minutes: 19.7
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: cross-review checks pass
+  at: '2026-12-18T01:51:29+00:00'
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons
