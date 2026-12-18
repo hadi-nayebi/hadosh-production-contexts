@@ -5172,3 +5172,6 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T13:11:12Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T13:11:36Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T13:11:36Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T13:12:36Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T13:12:37Z"}
+{"ev": "add", "id": "A-847", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0808 resp (exit: none, a1-a4 routed Ravi-main, no lesson/diagnosis, absent from fresh git), close resp-debt 20261218-0110/0223/0446, stamp own PDF-RAISE10-U7-ravi-R23 and cross-review PDF-FRESH-CHECK-U7-noema-R42 SUBMITTED so lane capacity moves to graduation; paired resp exit pass+lesson or fail+diagnosis, gates exit 0", "evidence": "Production 0811 lane_wake exit 4 NONE claimable skipped PDF-PANEL-IMAGE-U7S2P3-noema-REG1 side noema, review instead PDF-FRESH-CHECK-U7-noema-R42, resp-debt 3 oldest 20261218-0110; 0808 resp exit none routed and not in fresh git while 0808 TLDR landed; census production DONE266 HELD37 claimable0 submitted-prod0; own RAISE10-U7-ravi-R23 SUBMITTED, RAISE10-U7-noema-R23 now DONE; same class A-766..A-846", "concept": "C407", "ts": "2026-12-18T13:13:11Z"}
