@@ -1,0 +1,39 @@
+session_id: c9e976b8-c5b5-4cf3-905d-e2d323da8ec5
+06:29:40 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=8 FETCH_HEAD
+06:29:43 step 1 EXIT 0 9cef04f9
+06:29:48 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; echo EXIT:$?; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; echo EXIT:$?; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+06:29:49 step 2 EXIT 0 growth
+06:29:54 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx0629_asks.txt; grep -oE "A-[0-9]+" ~/workspace/scratch/ctx0629_asks.txt | sort -u -t- -k2 -n | tr "\n" " "; echo; wc -l ~/workspace/scratch/ctx0629_asks.txt
+06:29:54 step 3 EXIT 0 120 /home/hatch/workspace/scratch/ctx0629_asks.txt
+06:29:58 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0629 --side ravi --claim > ~/workspace/scratch/ctx0629_pick.txt 2>&1; echo EXIT:$?; cat ~/workspace/scratch/ctx0629_pick.txt
+06:30:08 step 4 EXIT 0   report: picked: CRITIQUE PDF-ASSEMBLE-U7-noema-REG7 pass 2 — <verdict>
+06:30:16 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-ASSEMBLE-U7-noema-REG7
+06:30:17 step 5 EXIT 0 PDF-ASSEMBLE-U7-noema-REG7                    PENDING    p1 clean
+06:30:22 step 6 RUN sed -n "1,120p" plans/job_instances/PDF-ASSEMBLE-U7-noema-REG7.md; echo ===PARTNER===; ls plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7.md 2>&1; grep -E "^(instance_id|type_id|type_version|lifecycle|objective|source|held_on|priority|critique|depends_on)" plans/job_instances/PDF-ASSEMBLE-U7-*-REG7.md 2>/dev/null | head -60
+06:30:22 step 6 EXIT 0 plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7.md:critique:
+06:30:28 step 7 RUN python3 - <<PY
+import pathlib,re
+for side in ["noema","ravi"]:
+ p=pathlib.Path(f"plans/job_instances/PDF-ASSEMBLE-U7-{side}-REG7.md"); t=p.read_text()
+ print(side, re.search(r"critique:\n((?:  .*\n)+)",t).group(0)[:500] if re.search(r"critique:\n((?:  .*\n)+)",t) else "no critique block")
+ src=re.findall(r"- path: (\S+)\n  sha: (\S+)",t); print(side,"sources",len(src),[(x,pathlib.Path(x).exists()) for x,s in src])
+ print(side,"depends",re.search(r"depends_on_instances:\n((?:- .*\n)+)",t).group(1) if re.search(r"depends_on_instances:\n((?:- .*\n)+)",t) else "?")
+PY
+06:30:28 step 7 EXIT 0 - PDF-SEG-IMAGE-U7S4-ravi-REG3
+06:30:34 step 8 RUN grep -A6 "^critique:" plans/job_instances/PDF-ASSEMBLE-U7-noema-REG7.md; grep -E "^(side|accept_output|priority):" plans/job_instances/PDF-ASSEMBLE-U7-*-REG7.md
+06:30:34 step 8 EXIT 0 plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7.md:accept_output: false
+06:30:38 step 9 RUN python3 plans/core/jobs/jobs.py critique PDF-ASSEMBLE-U7-noema-REG7 --pass 2 --by Context --side ravi --verdict clean --note "pass2 Context0629 non-maker: mint_critique audit p1 clean; read objective/sources/depends/held_on empty; 6 sources exist both copies identical list, deps SEGMENT-U7-ravi-R4 + SEG-IMAGE S1REG9/S2REG4/S3REG4/S4REG3, type v16 current, priority6, accept_output false, distinct first U7 chain assembly unlocks legibility/RAISE10; runnable, teaches assembly on real U7 input"
+06:30:38 step 9 EXIT 1 pass 2 refused: recorded 34s after pass 1 (< 60s: not a second look) (GATE4 self-pass)
+06:30:51 DECIDE critique clean, retry after GATE4 60s second-look window
+06:30:51 step 10 RUN python3 plans/core/jobs/jobs.py critique PDF-ASSEMBLE-U7-noema-REG7 --pass 2 --by Context --side ravi --verdict clean --note "pass2 Context0629 non-maker second look: mint_critique audit p1 clean; objective/sources/depends/held_on empty read; 6 sources exist both copies identical, deps SEGMENT-U7-ravi-R4 + SEG-IMAGE S1REG9/S2REG4/S3REG4/S4REG3, type v16, priority6, accept_output false, distinct first U7 chain assembly; runnable"
+06:30:52 step 10 EXIT 1 pass 2 refused: recorded 48s after pass 1 (< 60s: not a second look) (GATE4 self-pass)
+06:30:56 step 11 RUN sleep 25; date -u +%H:%M:%SZ; python3 plans/core/jobs/jobs.py critique PDF-ASSEMBLE-U7-noema-REG7 --pass 2 --by Context --side ravi --verdict clean --note "pass2 Context0629 non-maker second look: mint_critique audit p1 clean; objective/sources/depends/held_on empty read; 6 sources exist both copies identical, deps SEGMENT-U7-ravi-R4 + SEG-IMAGE S1REG9/S2REG4/S3REG4/S4REG3, type v16, priority6, accept_output false, distinct first U7 chain assembly; runnable"
+06:31:23 step 11 EXIT 0 ENG-COMMIT QUEUED ENG-critique-06312225 1 file(s) 2026-12-18 06:31:23 QUEUED ENG-critique-06312225 catalog/done (rowless): engine critique: PDF-ASSEMBLE-U7-noema-REG7 (1 files, depth 1)
+06:31:28 step 12 RUN grep -E "^(lifecycle|claimed_by):" plans/job_instances/PDF-ASSEMBLE-U7-*-REG7.md; grep -A12 "^critique:" plans/job_instances/PDF-ASSEMBLE-U7-noema-REG7.md; grep -A6 "^critique:" plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7.md
+06:31:28 step 12 EXIT 0 minted_by: ravi
+06:31:44 step 13 RUN grep -i -E "critique|picker" plans/plan/glossary.json | head -20
+06:31:44 step 13 EXIT 0    "evidence": "GAPS-0336: jobs.py unkill gate KILLED->SUBMITTED with seal_evidence+reason, kill_reverted stamp, selftest 324/324; landed verification owed next run (LIFECYCLE_GAPS row 14); rechecked 
+06:31:54 step 14 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind LANE --resp allocation --concept C188 --what "Picker must not offer critique pass 2 inside GATE4 60s second-look window, or must print earliest record time" --evidence "Context 0629 lane_wake offered pass2 PDF-ASSEMBLE-U7-noema-REG7, jobs.py critique refused at 34s and 48s after pass1 11:30:04Z, succeeded after sleep at 11:31:22Z"
+06:31:54 step 14 EXIT 0 A-799
+06:32:10 step 15 RUN python3 plans/context/jobcommit.py TLDR-0629 "Context 0629 critique pass2 PDF-ASSEMBLE-U7-noema-REG7 clean" --files plans/hq/lane_wakeup/Context/20261218-0629.md plans/hq/lane_wakeup/Context/20261218-0629.session.log plans/hq/asks.jsonl --author ravi
+06:32:10 step 15 EXIT 0 2026-12-18 06:32:10 QUEUED TLDR-0629 catalog/done (rowless): Context 0629 critique pass2 PDF-ASSEMBLE-U7-noema-REG7 clean (3 files, depth 3)

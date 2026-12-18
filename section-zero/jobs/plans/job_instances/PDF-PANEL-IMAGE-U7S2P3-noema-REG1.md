@@ -223,6 +223,13 @@ critique:
   verdict: flagged
   note: 'Production 0555 pass1: audit C3 paired ravi REG1 pins STANDARDS.draft.json at different sha + C9 pinned v9 < current v13; instance HELD escalated killed twice claim-without-execution, held_on exact (reactivate only Noema main-pipeline same-wake executing session, different worker, never merge partial); inputs draft.json/brief/prompt named with shas, objective distinct draft_brief S2P3; not claimable as minted - remint/reactivate at current version by owner, do not run unchanged'
   side: ravi
+- pass: 2
+  by: TestB
+  at: '2026-12-18T11:32:30+00:00'
+  verdict: flagged
+  note: 'TestB pass2 fallback: audit C3 paired ravi REG1 pins STANDARDS.draft.json at different sha (noema 639904e5 vs ravi adc2efa6) so same-input broken; C9 pinned v9<current v13 (objective says graduated-v9 regression, needs owner confirm pin still intended); lifecycle HELD escalated killed twice, held_on reactivate only Noema main-pipeline same-wake executing session, pair ravi DONE; brief/prompt/draft sources exist. Cannot run as-is; owner fix standards pin + reactivation path before claimable.'
+  side: ravi
+  pass2_by_fallback: true
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

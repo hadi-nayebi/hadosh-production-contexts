@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-0629",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0629.md",
+   "hq/lane_wakeup/Context/20261218-0629.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0629 critique pass2 PDF-ASSEMBLE-U7-noema-REG7 clean",
+  "enqueued_at": 1797593530.5797496
+ },
+ {
+  "job_id": "TLDR-B0631",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0631.md",
+   "hq/lane_wakeup/TestB/20261218-0631.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U7S2P3-noema-REG1.md"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0631 critique fallback REG1 flagged",
+  "enqueued_at": 1797593587.7564056
+ },
+ {
+  "job_id": "SWEEP-0634",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0629-resp.md",
+   "hq/team_ravi/production-20261218-0631__production__0631.md",
+   "hq/team_ravi/testb-20261218-0630__testb__0630.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
