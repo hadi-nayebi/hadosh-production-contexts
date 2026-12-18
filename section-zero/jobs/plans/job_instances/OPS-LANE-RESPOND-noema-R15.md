@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R15
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R15 OPS-LANE-RESPOND v16 skill-injected (accept_output false): respond to Context wakeup report 20261218-1227 (critique-fallback picked shape) with owner-accepted convention skill
   injected; aspect: skill pin proof - both copies pin skill_path plans/job_types/_skills/OPS-LANE-RESPOND.skill.md with identical injected-body skill_sha computed at mint (Noema seed, Ravi owner-accepted
@@ -118,6 +118,15 @@ held_minutes: 0
 done_at: '2026-12-18T17:55:31+00:00'
 own_minutes: 8
 seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R15-resp.md
+side_review:
+  by: noema-pipeline-next0925
+  verdict: 'yes'
+  evidence: pair ravi-R15 CLAIMABLE identical input_sha adad776beade objective equal not self-reviewed; source pins 6/6 oid exact fresh incl Context report 20261218-1227 and owner-accepted RESPOND skill; resp re/picked/tldr_commit bound to report, decision accept flow none, a1/a2 for both report actions; findings F1 A-851 F2 A-852 F3 A-370 routed, exit pass lesson none experience none type OPS-LANE-WAKEUP; agent_session noema-respond-20261218-1255-r15 equals session-log first line differs claimed_by noema-pipeline-next0915, seal_output equals response_file in target_files with session-log target, history CLAIMABLE->CLAIMED->RUNNING->SUBMITTED coherent; skill_sha ea621cde05e0 injected-body verified recomputed equal both copies
+  at: '2026-12-18T18:01:08+00:00'
+side_reviews:
+- by: noema-pipeline-next0925
+  verdict: 'yes'
+  at: '2026-12-18T18:01:08+00:00'
 attempts: 0
 tldr_file: plans/hq/lane_wakeup/Context/20261218-1227.md
 response_file: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R15-resp.md
@@ -155,6 +164,7 @@ history:
 - '2026-12-18T17:55:31+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0915 pri10 scan 368 movable Ravi seal 0 RESPOND R15 pair CLAIMABLE both sides not duplicated'
 - '2026-12-18T17:55:31+00:00 CLAIMED->RUNNING'
 - '2026-12-18T17:55:31+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R15-resp.md accept exit pass lesson none findings F1 A-851 F2 A-852 F3 A-370'
+- SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0925 non-maker at 2026-12-18T18:01:08+00:00 sample 5 claims 0 wrong ->IN_REVIEW
 held_since: ''
 ---
 
