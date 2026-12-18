@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U7-ravi-R42
 type_version: 13
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R42 v13, unit-07: independently score the first chain-assembled blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf (sha256 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09)
   produced by DONE PDF-ASSEMBLE-U7-ravi-REG7 (cover score/changes/gaps withheld, pdf_checks assembled --pages 4 --refuse-maker-score PASS, fonts PatrickHand-Regular only, PDF-LEGIBILITY-U7-noema-R40 DONE
@@ -164,8 +164,15 @@ critique:
   verdict: clean
   note: 'pass1 mint0734, 2 critique iterations: iter1 dry-fill pair diff only side/inbox/targets, no stale U9/R28/REG6/sha refs, source pins 3/3 sha256 verified (pdf 7ca23f37, transcript e53c4aa8, STANDARDS.draft 183d4a33 current), panel_map dd5c3515 + record cf27650f + segments d0439df6 (SEGMENT-U7-ravi-R4 DONE) pinned, deps ASSEMBLE-U7-ravi-REG7 DONE, LEGIBILITY-U7-noema-R40 DONE pass fail_count 0 same sha, pdf_checks assembled --pages 4 --refuse-maker-score PASS, pdffonts PatrickHand-Regular only (no banned font), no prior FRESH U7 / no fresh_status registry for sha (not duplicate), chain_makers = LEGIBILITY R40 list, targets side-disjoint absent; iter2 minted R41 audit p0 C62 target_files lacked instance file (template flaw) so pair cancelled + reminted R42 with instance file first in target_files (Hadi 14:52 batch delete+remint), R42 audit p0 clean both, identical input_sha 1875710435b6 + identical objective/source both copies, skill_sha f8e7dc10af7a pinned, pri2; pass2 owed non-maker side (noema) before CLAIMABLE'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next0570
+  at: '2026-12-18T12:48:19+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted CLEAN: PDF-FRESH-CHECK-U7-ravi-R42 pri2 v13 ravi-minted; identical input_sha 1875710435b6 both copies same objective/source/scope/chain_makers/input_space, source sha256 pins 3/3 verified (pdf 7ca23f37 in ASSEMBLE-U7-ravi-REG7 record, transcript and standards recomputed current) plus segments/panel_map/record sha256 recomputed exact, dep ASSEMBLE-U7-ravi-REG7 DONE, chain_makers 5 filled, blind cover-withheld distinct third-axis input_space aspect, target_files incl instance file + submit.md both copies, targets side-disjoint absent fresh, held_on empty, pass1 clean present, no MISSING, skill_sha f8e7dc10af7a injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  side: noema
 history:
 - 2026-12-18T12:39:42+00:00 PLANNED->PENDING minted
+- 2026-12-18T12:48:19+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0570
 held_since: ''
 ---
 
