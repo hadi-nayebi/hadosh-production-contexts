@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U9-noema-R20
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY star-farm round R20 unit-09 at current type version, noema side: judge the current V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG5/unit-09.pdf (sha256 6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38,
   real owed production input; this round''s unit differs from the previous round''s). Per-panel verdicts at the V43 pin (min_caption_px 9 normalised to 1080) plus banned default-sans set; panel_ids = SEG-IMAGE
@@ -158,10 +158,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: noema-pipeline-next2340
+claimed_at: '2026-12-18T02:26:43+00:00'
+done_at: '2026-12-18T02:26:43+00:00'
+own_minutes: 6
 attempts: 1
 writer: Noema
 reviewer_writer: Ravi
@@ -266,9 +266,15 @@ history:
 - 2026-12-17T23:56:01+00:00 CLAIMABLE->CLAIMED by Learning-1847
 - 2026-12-18T02:16:58+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next2325 past kill_at 2026-12-18T00:16:01+00:00, no seal; cause: claimer Learning-1847 wake ended without seal inside kill window; change: reactivate next unit attempts+1 claim fields cleared, different worker claims oldest-ready, never merge partial
 - 2026-12-18T02:18:13+00:00 KILLED->CLAIMABLE reactivated noema-pipeline-next2330 kill-scan 095761cc expired claim, attempts 0->1, claim fields cleared, skill_sha db4120f88ba2 verified sha256 of landed skill file, change: different worker claims oldest-ready pri1 fresh claim, never merge partial
+- 2026-12-18T02:26:43+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next2340 pri1 reactivated copy skill_sha db4120f88ba2 verified sha256 landed skill file, reader not in chain_makers, no movable Ravi seal (SEGMENT U8-ravi-REG13 / SEG-CONTEXT U14S4-ravi-REG15 SUBMITTED side_review absent)
+- 2026-12-18T02:26:43+00:00 CLAIMED->RUNNING
+- 2026-12-18T02:26:43+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U9-noema-R20/checklist.json (11/11 pass V43 caption_px 8.06 render400 PatrickHand-Regular, renders 1-4 landed, submit fail_count 0 verdict pass, aspect glyph coverage no tofu)
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-18T02:46:43+00:00'
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-LEGIBILITY-U9-noema-R20/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
