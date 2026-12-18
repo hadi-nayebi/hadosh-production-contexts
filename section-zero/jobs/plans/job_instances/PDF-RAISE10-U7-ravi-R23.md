@@ -100,8 +100,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U7-ravi-R23
 type_version: 10
-lifecycle: CLAIMABLE
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'worker step4: claim instructions file failed safety check, contents not acted on; agent to route/reactivate after review'
 objective: 'Test round R23 PDF-RAISE10 v10 (accept_output false): raise unit-07 V44 chain-assembled PDF plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf (sha256 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09,
   PatrickHand-only, cover score pending/withheld) honestly by >= min(pdf_raise_min 5, 79 - work) = 5 using consolidation plans/context/units/unit-07/consolidation_v7.json (gate work 66.0 excl reserved fresh_check/approval,
   id+unit bearing, sha256 aa1524544ff9f027fb963e207d1f9e1b164c1a590ef551ef0f0378e360b81e53); aspect: first raise on the story-order unit after U6, headroom to cap 13.0 carried by frames 0.6/15 + clock 0.6/10
@@ -147,10 +147,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-0737
+claimed_at: '2026-12-18T12:38:49+00:00'
 maker_run: ''
-held_since: '2026-12-18T12:07:43+00:00'
+held_since: '2026-12-18T12:39:37+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -191,19 +191,30 @@ critique:
   by: sprint0652-mint
   at: '2026-12-18T12:08:15+00:00'
   verdict: clean
-  note: 'pass1 sprint0652-mint, 2 critique iterations: iteration1 dry-fill pair check identical objective/source/scope, targets absent side-disjoint pri8, deps ASSEMBLE-U7-ravi-REG7 DONE + LEGIBILITY-U7-ravi-R40, stale input_space R39 caught and fixed, clone re-derive refused (legibility_note resolve + side-suffixed RAISE10 deliverables) so R22 deliverables carried with R22->R23/R39->R40 subs into engine mint fill; iteration2 minted instance audit p0 clean, HELD exact on LEGIBILITY-U7-ravi-R40 DONE verdict pass fail_count 0, gate deliverable R40.files/submit.md, no stale R22/R39 refs; pass2 owed other side'
+  note: 'pass1 sprint0652-mint, 2 critique iterations: iteration1 dry-fill pair check identical objective/source/scope, targets absent side-disjoint pri8, deps ASSEMBLE-U7-ravi-REG7 DONE + LEGIBILITY-U7-ravi-R40,
+    stale input_space R39 caught and fixed, clone re-derive refused (legibility_note resolve + side-suffixed RAISE10 deliverables) so R22 deliverables carried with R22->R23/R39->R40 subs into engine mint
+    fill; iteration2 minted instance audit p0 clean, HELD exact on LEGIBILITY-U7-ravi-R40 DONE verdict pass fail_count 0, gate deliverable R40.files/submit.md, no stale R22/R39 refs; pass2 owed other side'
   side: ravi
 - pass: 2
   by: noema-pipeline-next0555
   at: '2026-12-18T12:26:13+00:00'
   verdict: clean
-  note: 'pass2 noema targeted CLEAN stays HELD: PDF-RAISE10-U7-ravi-R23 pri8 v10 ravi-minted; identical input_sha c975735f1391 both copies same objective/source/scope, source pins 6/6 oid exact fresh (STANDARDS.draft 0223e06e current, neighbours ASSEMBLE U6/U8 REG6), deps ASSEMBLE-U7-ravi-REG7 DONE + LEGIBILITY-U7-ravi-R40 SUBMITTED verdict pass fail_count 0 checklist 12/12 pass pdf_sha 7ca23f37 bound (gate content satisfied, DONE lifecycle is the only missing held_on element; noema-R40 legibility already DONE same sha), consolidation_v7 id+unit bearing sha256 aa152454 verified equal deliverable score --source-consolidation-sha pin both copies, chain_makers filled Context-0635, target_files incl submit.md + neighbours.txt both copies, targets side-disjoint absent fresh 12/12, pass1 clean, no MISSING, no stale R22/R39 refs, skill_sha a3dd52eed574 injected-body verified recomputed equal both copies; lifecycle stays HELD exact on LEGIBILITY-U7-ravi-R40 DONE, flip to CLAIMABLE needs no re-critique once Ravi side-reviews and Noema cross-reviews ravi-R40 DONE'
+  note: 'pass2 noema targeted CLEAN stays HELD: PDF-RAISE10-U7-ravi-R23 pri8 v10 ravi-minted; identical input_sha c975735f1391 both copies same objective/source/scope, source pins 6/6 oid exact fresh (STANDARDS.draft
+    0223e06e current, neighbours ASSEMBLE U6/U8 REG6), deps ASSEMBLE-U7-ravi-REG7 DONE + LEGIBILITY-U7-ravi-R40 SUBMITTED verdict pass fail_count 0 checklist 12/12 pass pdf_sha 7ca23f37 bound (gate content
+    satisfied, DONE lifecycle is the only missing held_on element; noema-R40 legibility already DONE same sha), consolidation_v7 id+unit bearing sha256 aa152454 verified equal deliverable score --source-consolidation-sha
+    pin both copies, chain_makers filled Context-0635, target_files incl submit.md + neighbours.txt both copies, targets side-disjoint absent fresh 12/12, pass1 clean, no MISSING, no stale R22/R39 refs,
+    skill_sha a3dd52eed574 injected-body verified recomputed equal both copies; lifecycle stays HELD exact on LEGIBILITY-U7-ravi-R40 DONE, flip to CLAIMABLE needs no re-critique once Ravi side-reviews and
+    Noema cross-reviews ravi-R40 DONE'
   side: noema
 held_count: 1
 history:
 - 2026-12-18T12:07:43+00:00 PLANNED->HELD minted
-- 2026-12-18T12:26:13+00:00 HELD->HELD pass2 clean by noema-pipeline-next0555: identical input pins 6/6 deliverable consolidation sha verified skill injected-body verified, held_on LEGIBILITY-U7-ravi-R40 DONE only missing element
+- 2026-12-18T12:26:13+00:00 HELD->HELD pass2 clean by noema-pipeline-next0555: identical input pins 6/6 deliverable consolidation sha verified skill injected-body verified, held_on LEGIBILITY-U7-ravi-R40
+    DONE only missing element
 - 2026-12-18T12:36:18+00:00 HELD->CLAIMABLE inputs ready held_on LEGIBILITY-U7-ravi-R40 DONE pass fail_count 0 cross-reviewed noema-pipeline-next0560 pass2 clean n-2864 no re-critique
+- 2026-12-18T12:38:49+00:00 CLAIMABLE->CLAIMED by TestB-0737
+- '2026-12-18T12:39:37+00:00 CLAIMED->BLOCKED worker step4: claim instructions file failed safety check, contents not acted on; agent to route/reactivate after review'
+kill_at: '2026-12-18T12:58:49+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
