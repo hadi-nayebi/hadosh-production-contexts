@@ -1,0 +1,28 @@
+session_id: prod-worker-20261218-0917-dca9f283
+09:17:16 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py
+09:17:16 step 1 EXIT 0 all present, stamp 20261218-0917
+09:17:30 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15)
+09:17:30 step 2 EXIT 0 wakeup shape + picked-none coherence read
+09:17:40 step 3 RUN read plans/AGENTS.md and plans/job_types/AGENTS.md
+09:17:40 step 3 EXIT 0 house rules read
+09:17:51 step 4 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20
+09:17:51 step 4 EXIT 0 previous wake 0913 with resp present, 0917 free
+09:18:00 step 5 RUN cat 20261218-0913.md and 20261218-0913-resp.md
+09:18:00 step 5 EXIT 0 0913 picked none caught up, resp exit: none routed
+09:18:18 step 6 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse FETCH_HEAD
+09:18:31 step 6 EXIT 0 fresh head 7d002ac110fe
+09:18:40 step 7 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+09:18:40 step 7 EXIT 0 135 open, 134 repeated, lens communication
+09:18:48 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0917 --side ravi --run-kind production --claim
+09:18:56 step 8 EXIT 3 NONE claimable, resp-debt 3 oldest 20261218-0110
+09:19:00 step 9 RUN census plans/job_instances lifecycle/run_kind + fresh ls-tree Production 09xx
+09:19:00 step 9 EXIT 0 production DONE266 HELD37 claimable0, test CLAIMED2 PENDING5 local, 0911 resp landed, 0913 resp absent fresh
+09:19:20 step 10 RUN git fetch + log FETCH_HEAD + grep PENDING critique/resp exit lines
+09:19:34 step 10 EXIT 0 fresh 9038a30d3269, U10 R49 pass2 CLAIMABLE, FRESH-CHECK R47 pass2 flagged, 0913/0911 resp exit: none
+09:19:40 step 11 RUN git show fresh FRESH-CHECK-U6 R47/R48 and LEGIBILITY-U10 R49 instances
+09:19:45 step 11 EXIT 0 R48 pair PENDING pass1 clean, U10 ravi CLAIMABLE
+09:20:00 step 12 RUN git show fresh U10-noema-R49/U9-ravi-R43 lifecycle+verdicts
+09:20:10 step 12 EXIT 0 U10 pair CLAIMABLE pass2 clean, U9-R43 DONE, R47 pass2 flagged
+09:20:20 step 13 RUN asks.py add WORKER C407 repair 0913 resp
+09:20:20 step 13 EXIT 0 A-863 registered
+09:20:36 step 14 DECIDE picked none caught up, no production MINT ask (HELD calibration, coverage complete); capacity to graduation; write TLDR + log, jobcommit TLDR-P0917 with asks.jsonl

@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-0917",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0917-resp.md",
+   "hq/lane_wakeup/Context/20261218-0917-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0917",
+  "enqueued_at": 1797603647.7496197
+ },
+ {
+  "job_id": "TLDR-P0917",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0917.md",
+   "hq/lane_wakeup/Production/20261218-0917.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0917 picked none caught up graduation bottleneck",
+  "enqueued_at": 1797603679.4795585
+ },
+ {
+  "job_id": "SWEEP-0922",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-0919__testb__0919.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

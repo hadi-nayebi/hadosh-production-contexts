@@ -5350,3 +5350,8 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T14:18:33Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T14:18:38Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T14:18:39Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T14:20:20Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T14:20:20Z"}
+{"ev": "add", "id": "A-863", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "repair Production 0913 resp (exit: none, a1-a3 routed, no lesson/diagnosis, absent from fresh git 9038a30d3269) before it lands like 0911 did unrepaired; paired resp exit pass+lesson or fail+diagnosis, gates exit 0; close resp-debt 0110/0223/0446", "evidence": "Production 0917 lane_wake exit 3 NONE claimable, resp-debt 3 oldest 20261218-0110; fresh git 9038a30d3269 has 0913 TLDR+log and 0911 resp (exit: none) but no 0913 resp; local 0913-resp exit: none a1-a3 routed; production claimable 0 DONE266 HELD37, U10 R49 pair CLAIMABLE fresh, FRESH-CHECK U6 R47 pass2 flagged + R48 pair pass2 owed Noema", "concept": "C407", "ts": "2026-12-18T14:20:26Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T14:21:46Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T14:21:47Z"}
