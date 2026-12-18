@@ -82,8 +82,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U9-noema-R13
 type_version: 12
-lifecycle: CLAIMABLE
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'ASSEMBLE v15+ cover-withheld unit-09 PDF (maker score rendered on cover p1 of REG5 sha 6c5ca92d: score 79.0 raw 91.0 held<=79 cap 79, ENGFIX2 blindness leak) + FRESH pair delete/remint on that sha; blind seal impossible on this input'
 objective: 'PDF-FRESH-CHECK star-farm round R13, noema side, real owed work: independently score the current V44 unit-09 assembled PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG5/unit-09.pdf (sha256 6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38)
   against transcript and standards; no fresh_status exists for this sha; unit differs from the previous round. chain_makers = every maker_run/claimed_by of unit-09 ASSEMBLE/RAISE10/APPLY instances (registry-complete,
   fixes the chain_makers BLOCKED pattern of U8-R9/U11-R8/U6-R12). Same input both sides. Minted per Hadi 2026-12-17 12:35-12:42 mint-all order; accept_output false.'
@@ -110,10 +110,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: noema-pipeline-next2335
+claimed_at: '2026-12-18T02:21:51+00:00'
 maker_run: ''
-held_since: ''
+held_since: '2026-12-18T02:21:51+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -170,6 +170,8 @@ history:
 - 2026-12-18T00:29:30+00:00 CLAIMABLE->CLAIMED by Reviews-1918
 - 2026-12-18T02:16:58+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next2325 past kill_at 2026-12-18T00:49:30+00:00, no seal; cause: claimer Reviews-1918 wake ended without seal inside kill window; change: reactivate next unit attempts+1 claim fields cleared, different worker claims oldest-ready, never merge partial
 - 2026-12-18T02:18:13+00:00 KILLED->CLAIMABLE reactivated noema-pipeline-next2330 kill-scan 095761cc expired claim, attempts 0->1, claim fields cleared, skill_sha f8e7dc10af7a verified sha256 of landed skill file, change: different worker claims oldest-ready pri1 fresh claim, never merge partial
+- 2026-12-18T02:21:51+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next2335 pri1 reactivated copy skill_sha f8e7dc10af7a verified sha256 landed skill file, no movable Ravi seal (SEGMENT U8-ravi-REG13 / SEG-CONTEXT U14S4-ravi-REG15 SUBMITTED side_review absent)
+- 2026-12-18T02:21:51+00:00 CLAIMED->BLOCKED blind cover check FAIL: pinned PDF 6c5ca92d p1 renders maker score 'score: 79.0 raw: 91.0 label: held<=79' + 'cap 79' (pdftotext p1, maker_score_hits ENGFIX2 pattern), pre-v15 ASSEMBLE REG5 not cover-withheld; no blind seal faked, owner delete/remint pair on v15+ cover-withheld sha
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
