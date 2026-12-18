@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "ENG-review-11453629",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U7-noema-REG7.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-ASSEMBLE-U7-noema-REG7",
+  "enqueued_at": 1797594338.0563507
+ },
+ {
+  "job_id": "TLDR-P0644",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0644.md",
+   "hq/lane_wakeup/Production/20261218-0644.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0644 picked none caught up, ASSEMBLE pair IN_REVIEW xrev owed",
+  "enqueued_at": 1797594342.0670805
+ },
+ {
+  "job_id": "TLDR-0642a",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0642.md",
+   "hq/lane_wakeup/Context/20261218-0642.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0642 cross-review evidence PDF-ASSEMBLE-U7-noema-REG7 8/8 identical sha",
+  "enqueued_at": 1797594362.0437944
+ }
+]

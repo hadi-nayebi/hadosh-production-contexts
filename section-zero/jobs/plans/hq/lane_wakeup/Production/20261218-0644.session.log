@@ -1,0 +1,20 @@
+session_id: prod-worker-20261218-0644-c9
+06:44:15 step 1 RUN date; ls OPS-LANE-WAKEUP.md; ls lane_wakeup/Production tail
+06:44:15 step 1 EXIT 0 20261218-0644 EST, latest 20261218-0641 pair
+06:44:20 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v15; git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+06:44:24 step 2 EXIT 0 type read; fresh head 3ea62add65f1 batch 06:44:15
+06:44:30 step 3 RUN read plans/AGENTS.md plans/job_types/AGENTS.md; cat 20261218-0641.md + -resp.md + session log
+06:44:30 step 3 EXIT 0 house rules read; 0641 picked none caught up, resp exit none routed (fault class)
+06:44:40 step 4 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+06:44:41 step 4 EXIT 0 seen ok; 105 open A-123..A-807 repeated; lens growth
+06:44:50 step 5 RUN lane_wake.py --lane Production --worker Production-0644 --side ravi --run-kind production --claim
+06:44:57 step 5 EXIT 3 NONE claimable; resp-debt 3 oldest 20261218-0110; Review instead PDF-ASSEMBLE-U7-noema-REG7
+06:45:00 step 6 RUN census production lifecycle + ASSEMBLE/RAISE10/PANEL states; grep 0641 resp exit lines
+06:45:00 step 6 EXIT 0 production DONE266 HELD37 claimable0 submitted0; ASSEMBLE both IN_REVIEW (advanced since 0641); RAISE10 DONE; PANEL HELD; 0641 resp exit none
+06:45:05 step 7 RUN grep side_review ASSEMBLE pair; git show FETCH_HEAD lifecycle both
+06:45:08 step 7 EXIT 0 ravi side-review yes Context-agent, noema yes noema-pipeline-next0510, both IN_REVIEW at fresh 3ea62add65f1
+DECIDE picked none is caught-up (no MINT ask); owed cross-review goes in actions for PART B agent to stamp this wake (worker never stamps/reviews)
+06:45:10 step 8 RUN asks.py add WORKER C407 repair 0641 resp exit none + stamp xrev
+06:45:10 step 8 EXIT 0 A-809
+06:45:16 step 9 RUN write 20261218-0644.md TLDR + session log; jobcommit TLDR-P0644
+06:45:16 step 9 EXIT 0 TLDR written, checks 1/1
