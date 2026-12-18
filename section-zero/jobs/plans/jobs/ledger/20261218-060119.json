@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-0546n",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2188.lock",
+   "hq/inbox_ravi/r-2188.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint note r-2188 answering n-2837..2840",
+  "enqueued_at": 1797591620.7112205
+ },
+ {
+  "job_id": "TLDR-0557",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0557.md",
+   "hq/lane_wakeup/Context/20261218-0557.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 153,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0557 cross-review PDF-RAISE10-U9-noema-R20",
+  "enqueued_at": 1797591621.980671
+ },
+ {
+  "job_id": "TLDR-B0557",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0557.md",
+   "hq/lane_wakeup/TestB/20261218-0557.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0557 wakeup cross-review R7-R evidence",
+  "enqueued_at": 1797591632.448562
+ }
+]

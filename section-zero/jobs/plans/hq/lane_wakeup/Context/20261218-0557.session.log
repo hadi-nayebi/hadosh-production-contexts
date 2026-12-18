@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261218-0557-b4c9
+05:56:49 step 1 RUN git fetch repo muse/sz-jobs; asks seen/open/lens; read prev 0550+resp head
+05:57:01 step 1 EXIT 0 fetch 716e5e701b81, asks open 119 lines, lens growth, prev 0550 resp exists, PDF-RAISE10-U8-noema-R19 DONE
+05:57:01 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0557 --side ravi --claim
+05:57:13 step 2 EXIT 0 lane_wake output scratch/ctx0557-lane_wake.txt
+05:57:25 DECIDE cross-review pick PDF-RAISE10-U9-noema-R20, do not claim/rebuild/stamp; verify deliverables, rerun checks, git bytes
+05:57:25 step 3 RUN inspect instance/submit/partner + git FETCH_HEAD paths + local existence
+05:57:44 step 3 EXIT 0 SUBMITTED local, partner ravi-R20 IN_REVIEW, submit score_rise 2.00, pdf absent polish tree present git, RAISE10 md present
+05:57:44 step 4 RUN extract git pdf to scratch, sha256, jobs.py run-checks PDF-RAISE10-U9-noema-R20
+05:59:31 step 4 EXIT 1 run-checks verbatim 4/5, file check exit1 new PDF not target_files version (pdf+build.log absent polish, present git 716e5e70), lifecycle now IN_REVIEW
+05:59:31 step 5 RUN pdf_raise10_check score with git-extracted pdf+build.log, other args verbatim
+05:59:34 step 5 EXIT 0 score check on git-extracted pdf+build.log
+06:00:10 step 6 RUN write TLDR 20261218-0557.md with asks appendix
+06:00:10 step 6 EXIT 0 TLDR written
+06:00:21 step 7 RUN python3 plans/context/jobcommit.py TLDR-0557 commit TLDR+session log
+06:00:21 step 7 EXIT 0 jobcommit TLDR-0557

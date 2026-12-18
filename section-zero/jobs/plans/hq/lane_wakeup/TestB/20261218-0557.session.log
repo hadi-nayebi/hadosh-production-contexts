@@ -1,0 +1,22 @@
+session_id: testb-ac3eaef5f231
+05:58:28 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:58:30 step 1 EXIT 0 fresh git fetch
+05:58:40 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+05:58:40 step 2 EXIT 0 asks seen
+05:58:40 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+05:58:40 step 3 EXIT 0 asks open
+05:58:40 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+05:58:40 step 4 EXIT 0 asks lens
+05:59:00 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0557 --side ravi --claim
+05:59:12 step 5 EXIT 0 lane_wake claim
+05:59:19 step 6 RUN grep lifecycle/claimed_by instance + ls 0555 resp
+05:59:19 step 6 EXIT 0 instance state check
+05:59:33 step 7 RUN read instance + deliverable + partner resp
+05:59:33 step 7 EXIT 0 read deliverables
+05:59:48 step 8 RUN python3 plans/core/jobs/jobs.py run-checks OPS-LANE-RESPOND-noema-R7-R
+05:59:49 step 8 EXIT 0 run-checks
+05:59:57 step 9 RUN lane-pair+lesson-exit+resp-bind+side_review checks
+05:59:58 step 9 EXIT 0 four checks
+06:00:31 DECIDE verdict-yes evidence for agent stamp: checks 5/5, partner agrees accept/pass, no side_review stamp on R7-R yet so stamp may refuse per A-752 gate; worker does not stamp
+06:00:31 step 10 RUN python3 plans/context/jobcommit.py TLDR-B0557 wakeup --files TLDR session-log asks.jsonl --author ravi
+06:00:32 step 10 EXIT 0 jobcommit queued
