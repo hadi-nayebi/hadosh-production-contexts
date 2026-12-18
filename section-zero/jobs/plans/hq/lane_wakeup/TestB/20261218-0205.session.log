@@ -1,0 +1,23 @@
+session_id: testb-worker-20261218-0205-09575373
+02:05:27 step 1 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v15 + plans/AGENTS.md + job_types/AGENTS.md
+02:05:27 step 1 EXIT 0 read
+02:05:27 step 2 RUN ls plans/hq/lane_wakeup/TestB tail; previous 0159 no resp yet
+02:05:27 step 2 EXIT 0 previous 0159 critique wake, resp-debt noted
+02:05:30 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+02:05:32 step 3 EXIT exit:0 exit:0 97e2de2725 
+02:05:36 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0205 --side ravi --claim
+02:05:43 step 4 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt TestB debt=2 oldest 20261216-1552: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps MINT-ON-EMPTY queue UNIT-PDF-U
+02:05:56 step 5 RUN scan instances lifecycle counts + SUBMITTED/IN_REVIEW/CLAIMABLE lists for owed reviews
+02:05:56 step 5 EXIT 0 Counter({'DONE': 698, 'INVALIDATED': 182, 'HELD': 63, 'REJECTED': 24, 'KILLED': 19, '': 18, 'CANCELLED': 15, 'ESCALATED': 7, 'CLAIMABLE': 2, 'PENDING': 2, 'IN_REVIEW': 1, 'SUBMITTED': 1, 'BLOCKED': 1}) total 1033
+02:06:05 step 6 RUN check UNIT-PDF-U6-ravi-R2 lanes + mint_critique/lane_wake help
+02:06:05 step 6 EXIT 0 UNIT-PDF side_chats lead only, not TestB; no critique fallback offered by picker
+02:06:18 step 7 RUN grep PENDING critique blocks (3 ravi pass1 only, pass2 owed)
+02:06:18 step 7 EXIT 0 OPS-LANE-WAKEUP-ravi-R11 PDF-RAISE10-U11-ravi-R11 PDF-RAISE10-U12-ravi-R12 pass2 owed, minted ~0157-0200 not fallback-offered
+02:06:18 DECIDE picked none exit4 is honest; list owed xrev/pass2 in actions for PART B, do not stamp/review as worker
+02:06:27 step 8 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open --job sz-testb-lane-tldr; lens --job sz-testb-lane-tldr --next
+02:06:27 step 8 EXIT 0 open asks 88 lines, lens communication
+02:06:40 step 9 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what mint/unstick ravi TestB claimable (exit4 0205) --evidence lane_wake exit4 skipped noema/pool/ravi-IN_REVIEW, UNIT-PDF lead only
+02:06:40 step 9 EXIT 0 A-696
+02:07:02 step 10 RUN build TLDR 20261218-0205.md with open asks + lens + A-696
+02:07:02 step 10 EXIT 0 TLDR built checks 1/1 shape
+02:07:02 step 11 RUN python3 plans/context/jobcommit.py TLDR-B0205 TestB-0205-picked-none --files TLDR session-log hq/asks.jsonl --author ravi

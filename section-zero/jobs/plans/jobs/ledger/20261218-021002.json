@@ -1,0 +1,103 @@
+[
+ {
+  "job_id": "TLDR-0144e",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2146.lock",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 18,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint0144 Noema note r-2146 + asks A-692 A-693 + hourly rates",
+  "enqueued_at": 1797577464.3162506
+ },
+ {
+  "job_id": "TLDR-P0156",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0156.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0156 PDF-LEGIBILITY-U6-pool-PROD pass",
+  "enqueued_at": 1797577515.9382765
+ },
+ {
+  "job_id": "TLDR-0204",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0204-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-0204.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 0204 picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0204",
+  "enqueued_at": 1797577552.5659888
+ },
+ {
+  "job_id": "TLDR-0160",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0159-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0159 blocked",
+  "enqueued_at": 1797577584.8870003
+ },
+ {
+  "job_id": "TLDR-B0205",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0205.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0205 picked none exit4",
+  "enqueued_at": 1797577628.8093011
+ },
+ {
+  "job_id": "SWEEP-0210",
+  "author": "ravi",
+  "files": [
+   "context/STANDARDS.draft.json",
+   "context/STANDARDS.json",
+   "hq/TIME_LEDGER.md"
+  ],
+  "deletes": [],
+  "lines_added": 61,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

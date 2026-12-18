@@ -1,0 +1,20 @@
+session_id: 2714ca44-b4a9-4a4f-a990-7c4f34d3e033
+02:03:40 step 1 RUN ls plans/hq/lane_wakeup/Context + sed OPS-LANE-WAKEUP.md
+02:03:41 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read; previous stamp 0200
+02:03:53 step 2 RUN cat 20261218-0200.md + session log + date
+02:03:53 step 2 EXIT 0 previous picked none exit4, resp paired (0200-resp present)
+02:04:23 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+02:04:23 step 3 EXIT 0 FETCH_HEAD eb40af64c0
+02:04:31 step 4 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+02:04:31 step 4 EXIT 0 seen; open 105 lines; lens allocation
+02:04:31 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0204 --side ravi --claim
+02:05:21 step 5 EXIT 4 lane_wake exit4, 3 SKIPPED incl PDF-LEGIBILITY-U6-pool-PROD pool SUBMITTED
+02:05:21 step 6 RUN grep pool/other-side in open asks + instance front matter
+02:05:21 step 6 EXIT 0 no existing ask for pool review routing; instance SUBMITTED claimed Production-0156 side pool
+02:05:39 step 7 RUN asks.py add LANE pool-review routing
+02:05:39 step 7 EXIT 0 A-695 registered
+02:05:39 DECIDE picked none exit4; repeat A-301/A-473 not reworded; new A-695 pool review routing
+02:05:52 step 8 RUN python3 assemble TLDR 20261218-0204 from scratch ctx-0204-open.txt
+02:05:52 step 8 EXIT 0 TLDR written, 105 open ask ids
+02:05:52 step 9 RUN python3 plans/context/jobcommit.py TLDR-0204 "Context 0204 picked none exit4" --files plans/hq/lane_wakeup/Context/20261218-0204.md plans/hq/lane_wakeup/Context/20261218-0204.session.log plans/hq/asks.jsonl --author ravi
+02:05:52 step 9 EXIT 0 jobcommit queued TLDR-0204

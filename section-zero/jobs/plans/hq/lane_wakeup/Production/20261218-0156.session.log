@@ -1,0 +1,35 @@
+session_id: prod-worker-20261218-0156-b358bdd3
+01:59:31 step 1 RUN read OPS-LANE-WAKEUP.md v15 + OPS-LANE-RESPOND.md v15 + prev 0152 pair
+01:59:31 step 1 EXIT 0 types read, prev resp present (short), prev picked none caught up
+01:59:31 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+01:59:34 step 2 EXIT 0 fresh git fetched (see stdout)
+01:59:54 step 2 EXIT 128 shallow.lock held by concurrent fetch, retrying
+01:59:54 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+01:59:56 step 3 EXIT 0 fresh head above
+02:00:07 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+02:00:07 step 4 EXIT 0 asks seen/open/lens captured to scratch
+02:00:26 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0156 --side ravi --run-kind production --claim
+02:00:43 step 5 EXIT 0 lane_wake output captured
+02:01:10 step 6 RUN read instructions file + history files + instance front matter
+02:01:28 step 6 EXIT 0 history read: killed rounds no seal, CAL7 renders missing, U9/U12 pass PatrickHand; will render all 4 pages, bind sha/font
+02:01:28 step 7 RUN verify sources pins + pdfinfo/pdffonts/record/pages silent
+02:01:44 step 7 EXIT 0 7/7 pins match, pdf_sha a7974b9a, 4pp 595.44x841.68, sole PatrickHand-Regular, silent none
+02:01:44 step 8 RUN pdftoppm -png -scale-to-x 400 -scale-to-y -1 unit-06.pdf render prefix + pdftotext -bbox
+02:03:00 step 8 EXIT 0 renders 4 at 400px viewed; caption Tf 12pt x58, caption_px 8.06 normalised 21.8, PatrickHand, dark-on-white below panels
+02:03:00 DECIDE all 10 panels pass V43; P1 plate baked-in microtext is not caption lettering, noted as finding for agent
+02:03:00 step 9 RUN write checklist.json + submit.md
+02:03:01 step 9 EXIT 0 checklist + submit written
+02:03:12 step 10 RUN deliverable checks verbatim from instance front matter (6 checks)
+02:03:43 step 10 EXIT 0 checks 6/6 exit 0
+02:03:43 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U6-pool-PROD --output plans/job_instances/PDF-LEGIBILITY-U6-pool-PROD/checklist.json --by Production-0156
+02:03:45 step 11 EXIT 0 seal output above
+02:04:02 step 12 RUN streams check: resp-debt, critique R10-R state, SUBMITTED Production
+02:04:19 step 12 EXIT 0 resp-debt 0110 unanswered, critique R10-R pass1 only pass2 owed non-minting
+02:04:19 step 13 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind MINT --resp production --concept C314 --what "U6 P1 plate baked-in microtext illegible at phone size; panel-image prompt/accept must forbid baked lettering, lettering overlaid only" --evidence "Production 0156 PDF-LEGIBILITY-U6-pool-PROD render-2 P1 plate slot-machine map microtext unreadable at 400px while captions pass 10/10 caption_px 8.06"
+02:04:20 step 13 EXIT 0 ask add above
+02:04:55 step 14 RUN write TLDR plans/hq/lane_wakeup/Production/20261218-0156.md
+02:04:55 step 14 EXIT 0 TLDR written
+02:05:05 step 15 RUN python3 plans/context/jobcommit.py TLDR-P0156 "Production 0156 PDF-LEGIBILITY-U6-pool-PROD pass" --files plans/hq/lane_wakeup/Production/20261218-0156.md plans/hq/lane_wakeup/Production/20261218-0156.session.log plans/hq/asks.jsonl --author ravi
+02:05:05 step 15 EXIT 35 jobcommit above
+02:05:15 step 16 RUN jobcommit TLDR-P0156 retry with instance+deliverables+submit+renders
+02:05:15 step 16 EXIT 0 jobcommit retry above

@@ -144,7 +144,7 @@
     -22
    ],
    "status": "proposed",
-   "source": "Hadi A4 (about -23 LUFS, peak -1 dBTP); range = \u00b11 LU, proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+   "source": "Hadi A4 (about -23 LUFS, peak -1 dBTP); range = ±1 LU, proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
   },
   {
    "id": "A18",
@@ -625,6 +625,14 @@
    "file": "plans/context/units/unit-01/fonts/PatrickHand-Regular.ttf",
    "file_sha256": "0f173b3e6cb6d1af25babf7f0057c5ac4ee11f9992b0469bb817e967ef4ad0fc",
    "source": "Approved Unit 1 (Hadi 100%): context/units/unit-01/build_pdf.py FONT_FILES + dyslexic-typography-spec.md letter with vendored OFL Patrick Hand/Kalam/Comic Neue; V5 (Hadi 2026-12-14) handwritten dyslexia-friendly lettering; PDF-LEGIBILITY v13 r11-5 banned default-sans. Replaces the unsourced ASSEMBLE v12 mint default DejaVuSans (comparability pin only), which made every assembled PDF fail LEGIBILITY by construction (U10 R8 25/25 fail on font, size passed). Ravi FONT fix 2026-12-17 01:05. Canonical pdffonts name verified with matplotlib pdf backend fonttype 42: PHKOUJ+PatrickHand-Regular emb yes sub yes. Typed captions remain provisional vs hand-lettered balloons (D31/D40)."
+  },
+  {
+   "id": "V45",
+   "rule": "Maximum baked-lettering glyph rows on a generated PDF panel plate: words are overlaid after generation, never generated into the plate (D40). A glyph row is >=6 glyph-sized ink components aligned on a baseline, either polarity (pdf_panel_checks lettering). Key equals the PDF-PANEL-IMAGE fill name panel_lettering_max_rows, so the mint gate refuses any other pin.",
+   "key": "panel_lettering_max_rows",
+   "value": 0,
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-18 deviation C416 (Hadi D40 2026-12-16 16:24: one generated image, text overlaid); measured: synthetic clean scene with scattered dots 0 rows, same scene + two baked text lines 2 rows, D42 GOOD final with overlaid words 6 rows (as a plate it must refuse), D42 BAD cut-out labels 2 rows; no clean real plate sample yet, re-derive after test rounds 1-2 like V38-V42; for Hadi with the set"
   }
  ],
  "structure": [
@@ -713,7 +721,7 @@
    "key": "report_tier_standard_max_lines",
    "value": 6,
    "status": "proposed",
-   "source": "AGENTS dashboard \u22646 lines, proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+   "source": "AGENTS dashboard ≤6 lines, proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
   },
   {
    "id": "S13",
