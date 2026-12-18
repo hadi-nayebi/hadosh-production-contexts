@@ -1,0 +1,8 @@
+session_id: exec0907-afc4dbe51b99
+RUN sync.py exit 0 head ab5c956f8a21 quota remaining 4750 todo11 fetched11 syncset five present types TLDRv12 RESPONDv16 Execute=builder
+RUN lane_wake.py --lane Execute --worker Execute-0907 --side noema --claim exit 0 REVIEW PDF-LEGIBILITY-U9-ravi-R43 cross-review fallback, resp-debt5 escalation-only, REG1 critique-gate skipped
+DECIDE worker review only, no claim/stamp per lane_wake WORKER instruction; responder stamps
+RUN fetch deliverables exit 0 checklist submit record partner checklist/submit renders1-4; pdf contents empty >1MB refetched via blob 1947d6ce exit 0 sha256 1cab63ad
+RUN jobs.py run-checks PDF-LEGIBILITY-U9-ravi-R43 exit 0 6/6 GREEN after blob refetch (first exit1 was empty local pdf fetch artifact, not instance)
+RUN pdffonts/pdfinfo exit 0 sole PatrickHand-Regular 4 pages A4; partner checklist compare identical; render-2 viewed legible
+SKIP REG1 critique gate not offered
