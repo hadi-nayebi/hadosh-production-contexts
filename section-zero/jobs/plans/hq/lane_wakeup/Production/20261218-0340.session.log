@@ -1,0 +1,30 @@
+session_id: prod-worker-20261218-0340-a1
+03:40:17 step 1 RUN date + ls -t plans/hq/lane_wakeup/Production/ | head -20
+03:40:17 step 1 EXIT 0 stamp 20261218-0340, previous wake 0333 paired resp present
+03:40:30 step 2 RUN cat plans/hq/lane_wakeup/Production/20261218-0333.md + 20261218-0333-resp.md
+03:40:30 step 2 EXIT 0 previous picked none caught up, resp-debt 2, A-734
+03:40:35 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:40:38 step 3 EXIT 0 fresh head 4de172d2 n-2811 pipeline reactivate SEG-DRAFT U7S1-noema-REG1 CLAIMABLE
+03:40:50 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+03:40:51 step 4 EXIT 0 seen ok, 71 open asks (70 REPEATED), lens allocation
+03:41:07 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0340 --side ravi --run-kind production --claim
+03:41:13 step 5 EXIT 5 nothing production-pickable, resp-debt 2 escalation, CRITIQUE pass 1 offered PDF-SEG-DRAFT-U7S1-noema-REG1
+03:41:20 DECIDE take critique pass 1 (graduation support, multitasking) instead of idle MINIMAL, per 0322 precedent
+03:41:40 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-DRAFT-U7S1-noema-REG1
+03:41:40 step 6 EXIT 0 CLAIMABLE p0 C3 standards sha pair differs, C9 v18<current v19, C45 minted_by None
+03:42:00 step 7 RUN head/diff PDF-SEG-DRAFT-U7S1-{ravi,noema}-REG1 instances + type version grep
+03:42:00 step 7 EXIT 0 ravi DONE pins STANDARDS adc2efa6, noema CLAIMABLE 639904e5, type current v19, context/segments/transcript match
+03:42:51 step 8 RUN python3 plans/core/jobs/jobs.py critique PDF-SEG-DRAFT-U7S1-noema-REG1 --pass 1 --by Production --side ravi --verdict flagged
+03:42:51 step 8 EXIT 0 critique flagged, ENG-critique-03425009 queued
+03:43:10 step 9 RUN python census plans/job_instances/*.md production + live lifecycles
+03:43:11 step 9 EXIT 0 production 0 CLAIMABLE/0 SUBMITTED/39 HELD/266 DONE, held PANEL-IMAGE 18 ASSEMBLE 9 SEG-IMAGE 8 SEG-DRAFT 2 FRESH-CHECK 2
+03:43:30 step 10 RUN grep LEGIBILITY-U14-{ravi,noema}-R35 lifecycle/history
+03:43:30 step 10 EXIT 0 ravi IN_REVIEW waits noema, noema DONE 03:43 cross-reviewed ravi-TestB-agent, xrev owed ravi 0
+03:43:55 step 11 RUN grep PANEL-IMAGE-U7S2P3-noema-REG1 claimed_by/at
+03:43:55 step 11 EXIT 0 CLAIMED Forward-0318 since 03:28 EST, inside kill window
+03:44:20 step 12 RUN grep SEG-DRAFT/STANDARDS in open asks + glossary concept lookup
+03:44:20 step 12 EXIT 0 A-185/A-727 related but distinct instance, concept C313 PDF-SEG-DRAFT
+03:44:40 step 13 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind MINT --resp production --concept C313 (SEG-DRAFT pair repin)
+03:44:40 step 13 EXIT 0 A-736
+03:45:47 step 14 RUN python census re-run + date (verify numbers fresh before report)
+03:45:47 step 14 EXIT 0 production unchanged, live CLAIMABLE SEG-DRAFT-U7S1-noema-REG1, CLAIMED PANEL-IMAGE-U7S2P3-noema-REG1, IN_REVIEW LEGIBILITY-U14-ravi-R35

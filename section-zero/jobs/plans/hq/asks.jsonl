@@ -4538,3 +4538,6 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T08:43:42Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T08:44:05Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T08:44:05Z"}
+{"ev": "add", "id": "A-736", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "remint/repin PDF-SEG-DRAFT-U7S1 pair at same STANDARDS.draft.json sha and current type v19 with minted_by named, or record regression-at-v18 exemption in mint_critique audit so C3/C9/C45 do not flag a deliberate regression", "evidence": "Production 0340 critique pass1 flagged ENG-critique-03425009 audit C3 ravi-REG1 DONE pins STANDARDS adc2efa6 vs noema-REG1 639904e5, C9 v18<current v19, C45 minted_by/writer None", "concept": "C313", "ts": "2026-12-18T08:45:24Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T08:46:30Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-18T08:46:30Z"}

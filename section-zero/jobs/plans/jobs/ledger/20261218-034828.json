@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "MINT-PDF-FRESH-CHECK-U8-noema-R39",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U8-noema-R39.md"
+  ],
+  "deletes": [],
+  "lines_added": 200,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-FRESH-CHECK-U8-noema-R39",
+  "enqueued_at": 1797583604.8935282
+ },
+ {
+  "job_id": "REFILL-0336B",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2161.lock",
+   "hq/inbox_ravi/r-2161.md",
+   "job_instances/PDF-FRESH-CHECK-U8-noema-R39.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "remint R38/R39 input_space aspect fixed, correction note",
+  "enqueued_at": 1797583672.0948155
+ },
+ {
+  "job_id": "TLDR-P0340",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0340.md",
+   "hq/lane_wakeup/Production/20261218-0340.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 53,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0340 critique PDF-SEG-DRAFT-U7S1-noema-REG1 pass1 flagged, production caught up",
+  "enqueued_at": 1797583672.0957122
+ },
+ {
+  "job_id": "TLDR-B0343",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0343.md",
+   "hq/lane_wakeup/TestB/20261218-0343.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0343 picked none critique misrouted",
+  "enqueued_at": 1797583673.2956593
+ }
+]
