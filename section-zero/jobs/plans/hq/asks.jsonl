@@ -4352,3 +4352,6 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T07:14:10Z"}
 {"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T07:15:00Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-18T07:15:01Z"}
+{"ev": "add", "id": "A-700", "job": "sz-tldr-5min", "kind": "MINT", "resp": "production", "what": "Mint RAISE10 pairs U6 U8 U10 (fresh raw 53.6/63.9/78.6 below 80, held stamp chain 23) once PDF-RAISE10 fix lock ravi/mint0144 expires 02:20 EST", "evidence": "sprint0206 held worker fresh git 40f9567a13 held 23 all STAMP80 chain; mint worker claim exit3 HELD PDF-RAISE10.fix.v10.lock by ravi/mint0144 06:50Z", "concept": "C071", "ts": "2026-12-18T07:16:23Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T07:16:50Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T07:16:51Z"}

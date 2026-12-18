@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261218-0213-34984-17900
+02:13:53 step 1 RUN git fetch repo muse/sz-jobs + read OPS-LANE-WAKEUP.md
+02:14:10 step 1 EXIT 0 fetched ce2ebd9527, read OPS-LANE-WAKEUP v15
+02:14:10 step 2 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+02:14:16 step 2 EXIT 0 asks seen/open/lens growth; open list large
+02:14:16 step 3 RUN ls latest Context wakeup + tail
+02:14:24 step 3 EXIT 0 previous 0210 paired resp exists
+02:14:24 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0213 --side ravi --claim
+02:14:49 step 4 EXIT 3 NONE claimable, resp-debt 6, mint-on-empty 5 lead-only
+02:14:49 step 5 RUN head -25 previous 0210 TLDR for format
+02:15:17 step 5 EXIT 0 format from 0210
+02:15:17 DECIDE picked none exit3; repeat A-301/A-473 not reworded; lens growth finding mint lead-only
+02:15:17 step 6 RUN asks open to scratch + build TLDR 20261218-0213.md
+02:15:18 step 6 EXIT 0 TLDR built
+02:15:46 step 7 RUN TLDR bound-line shape check + git status asks
+02:15:46 step 7 EXIT 0 shape ok
+02:16:05 step 8 RUN python3 plans/context/jobcommit.py TLDR-0213 Context wakeup picked none --files TLDR session asks --author ravi
+02:16:05 step 8 EXIT 0 jobcommit queued TLDR-0213
