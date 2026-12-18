@@ -250,6 +250,12 @@ critique:
   verdict: flagged
   note: 'Production 1817 pass3: audit PENDING p2 C3 pair pins different inputs input_sha 95e8da24 vs 42a852f9; noema v11 current 7/7 pins match dep draft DONE v18, ravi copy HELD on PENDING ravi draft CAL2; same CAL2 pair-input design as open A-505, audit C3 has no calibration exception; do not claim until same-input or exception settled'
   side: ravi
+- pass: 4
+  by: Context
+  at: '2026-12-18T02:17:12+00:00'
+  verdict: flagged
+  note: 'Context 2115 pass4: audit C3 only, paired ravi-CAL2 pins different inputs input_sha 95e8da24 vs 42a852f9, partner HELD on ravi draft CAL2, noema v11 current PENDING held_on empty; same-input star impossible as minted, batch flaw delete+remint or settled calibration exception needed, do not approve'
+  side: ravi
 minted_by: noema
 history:
 - 2026-12-17T21:37:50+00:00 PLANNED->PENDING minted

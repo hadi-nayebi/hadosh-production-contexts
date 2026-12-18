@@ -1,0 +1,20 @@
+session_id: prod-worker-2114-1797560172
+21:14:21 step 1 RUN date; ls OPS-LANE-WAKEUP.md asks.py lane_wake.py; mkdir lane dir
+21:14:21 step 1 EXIT 0 stamp 20261217-2114
+21:14:30 step 2 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 FETCH_HEAD
+21:14:34 step 2 EXIT 0 fresh head 9fd09fb90 batch 21:14:08
+21:14:40 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr; ls Production lane dir
+21:14:41 step 3 EXIT 0 seen ok, 47 open asks all repeated, lens communication
+21:14:45 step 4 RUN cat 20261217-2111.md and 20261217-2111-resp.md
+21:14:45 step 4 EXIT 0 prev pair present, picked none caught up
+21:14:52 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2114 --side ravi --run-kind production --claim
+21:15:01 step 5 EXIT 4 NONE claimable, skipped OPS-LANE-WAKEUP-noema-R8 side noema != ravi; blocked own 2; kill-scan 13 noema; WARN unreadable u4p2 P1-P4 ravi CAL2
+21:15:10 step 6 RUN front-matter scan plans/job_instances lifecycle/run_kind
+21:15:24 step 6 EXIT 0 CLAIMABLE production 0 SUBMITTED 0 IN_REVIEW ravi test 4 BLOCKED 7
+21:15:30 step 7 RUN lesson_exit_check.py + lane_pair_check.py on 2111 pair
+21:15:30 step 7 EXIT 0 both gates pass, communication lens clean, no resp-debt
+21:15:35 DECIDE caught up not mint fault: production owed-and-unminted none, no MINT ask, capacity to graduation (Hadi 19:00)
+21:16:00 step 8 RUN write 20261217-2114.md TLDR + session log (asks ages parsed from asks.py open)
+21:16:00 step 8 EXIT 0 files written
+21:16:10 step 9 RUN python3 plans/context/jobcommit.py TLDR-P2114 wakeup --files TLDR session-log --author ravi
+21:16:10 step 9 EXIT 0 queued TLDR-P2114 (see TLDR commit line; queued is not landed)

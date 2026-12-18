@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-P2114",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-2114.md",
+   "hq/lane_wakeup/Production/20261217-2114.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 2114 picked none caught up",
+  "enqueued_at": 1797560180.664279
+ },
+ {
+  "job_id": "ENG-critique-21171246",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL2.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-PANEL-IMAGE-U4S1P2-noema-CAL2",
+  "enqueued_at": 1797560233.0882788
+ },
+ {
+  "job_id": "SWEEP-2117",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2111-resp.md",
+   "hq/team_ravi/production-20261217-2114__production__2114.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
