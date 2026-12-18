@@ -1,0 +1,30 @@
+session_id: prod-0902-20261218a1
+09:02:20 DECIDE read OPS-LANE-WAKEUP v15 + previous 0859 wake/resp; previous resp exit:none routed all actions, so owed reviews remain an action/finding if still present
+09:03:28 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%H %ci %s" FETCH_HEAD
+09:03:31 step 1 EXIT 0 9ef332aec6ea7493cc666c3a149ffef951951352 2026-12-18 14:03:19 +0000 batch 09:03:11: 5 jobs (+198 -0 lines, 13 files)
+09:03:35 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0902 --side ravi --run-kind production --claim
+09:03:45 step 2 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED).
+09:03:59 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod0902-asks-open.txt; echo ASKS_OPEN_LINES $(wc -l < ~/workspace/scratch/prod0902-asks-open.txt); head -5 ~/workspace/scratch/prod0902-asks-open.txt; tail -5 ~/workspace/scratch/prod0902-asks-open.txt; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+09:04:00 step 3 EXIT 0 allocation
+09:04:13 step 4 RUN python3 ~/workspace/scratch/prod0902_census.py > ~/workspace/scratch/prod0902-census.txt; head -80 ~/workspace/scratch/prod0902-census.txt
+09:04:15 step 4 EXIT 0 UNIT-PDF-U6-ravi-R2 UNIT-PDF test side= ravi lane= None claimed_by=  held_on= PDF-FINAL100-U6-ravi-R10 HELD waiting PDF-STAMP80-U6-ravi-R10 DONE with Hadi STAMP >=80 in story order (unit-06 next after approved unit-05); composite close requ
+09:04:25 step 5 RUN grep -R -l "^lifecycle: CLAIMED" plans/job_instances/*.md | while read f; do echo ===$f; grep -E "^(instance_id|type_id|run_kind|side|claimed_by|claimed_at|lifecycle):" "$f"; done; grep -R -l "^lifecycle: PENDING" plans/job_instances/*.md | while read f; do echo ===$f; grep -E "^(instance_id|type_id|run_kind|side|held_on|mint_critique|critique|approval|pass2|lifecycle):" "$f"; done
+09:04:25 step 5 EXIT 0 critique: []
+09:04:38 step 6 RUN grep -nE "^(lifecycle|run_kind|side|critique|instance_id|held_on):" plans/job_instances/PDF-LEGIBILITY-U10-ravi-R49.md; grep -R -l "^lifecycle: PENDING" plans/job_instances/*.md | wc -l; grep -R "^lifecycle: PENDING" plans/job_instances/*.md
+09:04:38 step 6 EXIT 0 plans/job_instances/PDF-LEGIBILITY-U10-ravi-R49.md:lifecycle: PENDING
+09:04:46 step 7 RUN for f in plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R48.md plans/job_instances/PDF-LEGIBILITY-U10-ravi-R49.md plans/job_instances/PDF-LEGIBILITY-U10-noema-R49.md; do echo ===$f; grep -nE "^(instance_id|lifecycle|side|run_kind|critique|minted_by|approved|approval|pass|held_on):" "$f"; tail -30 "$f"; done
+09:04:46 step 7 EXIT 0 Checker refusal fix once, second FAILED cause. Kill at 20 min (kill_at_minutes, 2x size_bucket 10; v15: §6 literal was stale bucket-5 value, front matter/step 2 already kill 20 since v13): never merge partial, step+cause, change something, 
+09:04:52 step 8 RUN for f in $(grep -R -l "^lifecycle: PENDING" plans/job_instances/*.md); do echo ===$(basename $f); grep -E "^(instance_id|side|minted_by|critique):" "$f"; grep -A6 "^critique:" "$f" | head -8; done
+09:04:52 step 8 EXIT 0 ## 1. Start
+09:05:03 step 9 RUN python3 plans/core/jobs/mint_critique.py --help 2>&1 | head -80; grep -R "mint_critique.py" -n plans/hq/lane_wakeup/Production/20261218-08*.md plans/job_types/ops/OPS-LANE-RESPOND.md 2>/dev/null | head -20
+09:05:04 step 9 EXIT 0 -h, --help            show this help message and exit
+09:05:13 step 10 RUN git -C ~/workspace/section-zero/repo ls-tree -r --name-only FETCH_HEAD section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-0859.md section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-0859-resp.md section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-0859.session.log; ls -ld .git plans/hq/asks.jsonl; stat -c "%y %s %n" plans/hq/asks.jsonl plans/hq/lane_wakeup/Production/20261218-0902.session.log
+09:05:13 step 10 EXIT 0 2026-12-18 09:05:13.522495689 -0500 3967 plans/hq/lane_wakeup/Production/20261218-0902.session.log
+09:05:27 step 11 RUN grep -E "U10-ravi-R49|U10-noema-R49|LEGIBILITY-U10|FRESH-CHECK-U6.*R48|pass2|Pass2" ~/workspace/scratch/prod0902-asks-open.txt | head -20; echo MATCHES $(grep -Ec "U10-ravi-R49|U10-noema-R49|LEGIBILITY-U10|FRESH-CHECK-U6.*R48|pass2|Pass2" ~/workspace/scratch/prod0902-asks-open.txt)
+09:05:27 step 11 EXIT 0 MATCHES 20
+09:05:58 step 12 RUN grep -n "PDF-FRESH-CHECK" plans/plan/glossary.json | head -5; python3 plans/hq/asks.py add --help
+09:05:59 step 12 EXIT 1 REFUSED kind  not in ['MINT', 'WORKER', 'NOEMA', 'LANE', 'HADI']
+09:06:16 step 13 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind NOEMA --resp allocation --concept C319 --what "critique pass 2 (non-minting side) on PDF-FRESH-CHECK-U6-noema-R47, PDF-FRESH-CHECK-U6-noema-R48 and PDF-FRESH-CHECK-U6-ravi-R48 so the PENDING p1-clean rounds become CLAIMABLE and U6 stamp chain can move" --evidence "Production 0902 lane_wake exit 4 NONE claimable; census PENDING 5 incl FRESH-CHECK U6 R47/R48 minted_by ravi critique pass1 clean side ravi, pass2 owed noema; production claimable 0 HELD 37 calibration" 
+09:06:16 step 13 EXIT 0 A-857
+09:06:20 DECIDE picked none caught up; no duplicate ask for resp exit:none class A-849, new A-857 for Noema FRESH-CHECK pass2, actions carry xrev + U10 pass1
+09:06:25 step 14 RUN write TLDR 20261218-0902.md + python3 plans/context/jobcommit.py TLDR-P0902 "Production 0902 wakeup picked none caught up" --files plans/hq/lane_wakeup/Production/20261218-0902.md plans/hq/lane_wakeup/Production/20261218-0902.session.log plans/hq/asks.jsonl --author ravi
