@@ -1,0 +1,19 @@
+session_id: testb-20261218-0232-w1
+02:32:51 step 1 RUN date; ls TestB; head OPS-LANE-WAKEUP.md
+02:32:51 step 1 EXIT 0 type v15 read; previous 0225 resp exists
+02:33:29 step 2 RUN git fetch muse/sz-jobs; asks seen/open/lens; read 0225 pair
+02:33:29 step 2 EXIT 0 fetch 533cbbc295; lens production; open asks incl A-703 new
+02:33:00 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0232 --side ravi --claim
+02:33:16 step 3 EXIT 3 NONE claimable; 5 mint-on-empty UNIT-PDF lead-only left; kill-scan noema-R14-R2 undecided owner side
+02:34:00 step 4 RUN instance lifecycle scan; lane_wake --top (no arg)
+02:34:01 step 4 EXIT 2 scan PENDING2 HELD64 BLOCKED1; --top needs argument
+02:34:10 step 5 RUN grep critique PDF-RAISE10 pair; lane_wake --top 5
+02:34:29 step 5 EXIT 4 SKIPPED OPS-LANE-RESPOND-noema-R14-R2 side noema != ravi; pass1 ravi-mint0144 fixed both
+02:34:40 step 6 RUN head OPS-LANE-RESPOND-noema-R14-R2; grep critique
+02:34:40 step 6 EXIT 0 lifecycle CLAIMABLE side noema
+02:34:50 step 7 RUN grep -h lifecycle plans/job_instances/*.md
+02:34:50 step 7 EXIT 0 CLAIMABLE1 SUBMITTED0 IN_REVIEW0 PENDING2 HELD64 total1035
+02:35:13 step 8 RUN asks.py open > scratch; generate TLDR with all open-ask warn lines
+02:35:20 step 8 EXIT 0 TLDR written 91 open asks
+02:35:20 DECIDE picked none is mint/binding fault A-702 repeat, not new ask; pass2 owed listed for agent
+02:35:46 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0232 ... --files TLDR session.log asks.jsonl

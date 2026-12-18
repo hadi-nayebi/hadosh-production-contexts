@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-0227c",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 411,
+  "lines_removed": 348,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "streams4-6: cancel stale-pin WAKEUP-noema-R9, kill+reactivate stuck RESPOND-noema-R14-R2, star ledger 48",
+  "enqueued_at": 1797579339.5992386
+ },
+ {
+  "job_id": "TLDR-B0232",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0232.md",
+   "hq/lane_wakeup/TestB/20261218-0232.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 128,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0232 picked none exit3 no ravi claimable",
+  "enqueued_at": 1797579347.106798
+ }
+]
