@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "ENG-seal-19391557",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U12S4-noema-REG6.files/submit.md",
+   "job_instances/PDF-SEG-IMAGE-U12S4-noema-REG6.md",
+   "job_instances/PDF-SEG-IMAGE-U12S4-noema-REG6/pages.json"
+  ],
+  "deletes": [],
+  "lines_added": 53,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-IMAGE-U12S4-noema-REG6, pages.j, submit",
+  "enqueued_at": 1797554356.385516
+ }
+]
