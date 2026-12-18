@@ -1,0 +1,32 @@
+session_id: sz-testb-20261218-0852-1797601969
+08:52:55 DECIDE worker PART A only; PART B agent responds to TLDR
+08:52:55 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs
+08:52:59 step 1 EXIT 0 see stdout
+08:52:59 step 2 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py
+08:52:59 step 2 EXIT 0 see stdout
+08:53:09 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+08:53:09 step 3 EXIT 0 see stdout
+08:53:09 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+08:53:09 step 4 EXIT 0 see stdout
+08:53:09 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+08:53:09 step 5 EXIT 0 see stdout
+08:53:09 step 6 RUN bash -c ls -t plans/hq/lane_wakeup/TestB/*.md 2>/dev/null | head -5
+08:53:09 step 6 EXIT 0 see stdout
+08:53:15 step 7 RUN cat plans/hq/lane_wakeup/TestB/20261218-0850.md
+08:53:15 step 7 EXIT 0 see stdout
+08:53:15 step 8 RUN cat plans/hq/lane_wakeup/TestB/20261218-0850-resp.md
+08:53:15 step 8 EXIT 0 see stdout
+08:53:21 step 9 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0852 --side ravi --claim
+08:53:28 step 9 EXIT 4 see stdout
+08:53:35 step 10 RUN bash -c for f in PDF-LEGIBILITY-U8-noema-R44 PDF-LEGIBILITY-U9-ravi-R43 PDF-LEGIBILITY-U9-noema-R43 PDF-PANEL-IMAGE-U7S2P3-noema-REG1; do echo ==$f; grep -E "^(lifecycle|claimed_by|side_review|type_id|type_version):" plans/job_instances/$f.md 2>/dev/null || echo MISSING; done
+08:53:35 step 10 EXIT 0 see stdout
+08:53:35 step 11 RUN bash -c grep -c "^" ~/workspace/scratch/testb-0852-asks-open.txt; grep -E "A-720|A-37 " ~/workspace/scratch/testb-0852-asks-open.txt | cut -c1-220
+08:53:35 step 11 EXIT 0 see stdout
+08:53:58 step 12 RUN python3 -c 
+import re,sys
+t=open("plans/hq/lane_wakeup/TestB/20261218-0852.md").read(); L=t.splitlines()
+ok=L[0]=="[WAKEUP · TestB · MINIMAL] 0852" and sum(x.startswith("picked: none") for x in L)==1 and any(re.match(r"^stamps: handoff-free; claimed none · submitted none · own [0-9.]+ min · wall [0-9.]+ min$",x) for x in L) and "checks: 1/1 exit 0" in L and "commit: queued TLDR-B0852" in L and any(x.startswith("worker_session: sz-testb-") for x in L) and any(x.startswith("actions:") for x in L)
+print("TLDR shape check", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
+08:53:58 step 12 EXIT 0 see stdout
+08:54:03 step 13 RUN python3 plans/context/jobcommit.py TLDR-B0852 TestB 0852 wakeup picked none lane_wake exit4 repeat A-720 --files plans/hq/lane_wakeup/TestB/20261218-0852.md plans/hq/lane_wakeup/TestB/20261218-0852.session.log --author ravi
+08:54:04 step 13 EXIT 0 see stdout

@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-ravi-R47
 type_version: 13
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R47 v13, unit-06: independently score the RAISE10-raised PDF plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf (sha256 10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb)
   produced by DONE PDF-RAISE10-U6-ravi-R21 from blind ASSEMBLE REG6 sha a7974b9a (cover score/changes/gaps withheld in the PDF, pdf_checks assembled --pages 4 --refuse-maker-score PASS, PatrickHand-Regular
@@ -162,6 +162,7 @@ skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 critique: []
 history:
 - 2026-12-18T13:53:36+00:00 PLANNED->PENDING minted
+- '2026-12-18T13:54:04+00:00 PENDING->INVALIDATED batch flaw C62: instance md not in target_files (stale R33 fill shape); delete+remint R48 with R42 shape, never repair (Hadi 14:52)'
 held_since: ''
 ---
 

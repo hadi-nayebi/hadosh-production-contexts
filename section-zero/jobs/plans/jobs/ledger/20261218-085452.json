@@ -1,0 +1,152 @@
+[
+ {
+  "job_id": "CLAIM-Production-0853",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R45.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U7-ravi-R45 by Production-0853 before work",
+  "enqueued_at": 1797602036.4321513
+ },
+ {
+  "job_id": "TLDR-B0852",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0852.md",
+   "hq/lane_wakeup/TestB/20261218-0852.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0852 wakeup picked none lane_wake exit4 repeat A-720",
+  "enqueued_at": 1797602044.4421387
+ },
+ {
+  "job_id": "ENG-invalidate-13540446",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U6-ravi-R47.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-FRESH-CHECK-U6-ravi-R47",
+  "enqueued_at": 1797602045.572372
+ },
+ {
+  "job_id": "ENG-invalidate-13541088",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U6-noema-R47.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-FRESH-CHECK-U6-noema-R47",
+  "enqueued_at": 1797602050.9286642
+ },
+ {
+  "job_id": "MINT-PDF-FRESH-CHECK-U6-ravi-R48",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U6-ravi-R48.md"
+  ],
+  "deletes": [],
+  "lines_added": 210,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-FRESH-CHECK-U6-ravi-R48",
+  "enqueued_at": 1797602057.4769928
+ },
+ {
+  "job_id": "MINT-PDF-FRESH-CHECK-U6-noema-R48",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U6-noema-R48.md"
+  ],
+  "deletes": [],
+  "lines_added": 210,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-FRESH-CHECK-U6-noema-R48",
+  "enqueued_at": 1797602063.363623
+ },
+ {
+  "job_id": "TLDR-0853",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0852-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0852-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0852 accept",
+  "enqueued_at": 1797602067.0311775
+ },
+ {
+  "job_id": "TLDR-0845f",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U6-noema-R47.md",
+   "job_instances/PDF-FRESH-CHECK-U6-noema-R48.md",
+   "job_instances/PDF-FRESH-CHECK-U6-ravi-R47.md",
+   "job_instances/PDF-FRESH-CHECK-U6-ravi-R48.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint FRESH-CHECK U6 R48 pair pass1 clean on raised sha; R47 invalidated C62",
+  "enqueued_at": 1797602073.3747017
+ },
+ {
+  "job_id": "SWEEP-0854",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0850-resp.md",
+   "hq/team_ravi/production-20261218-0852__production__0852.md",
+   "hq/team_ravi/testb-20261218-0852__testb__0852.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
