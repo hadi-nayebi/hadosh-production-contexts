@@ -1,0 +1,78 @@
+[
+ {
+  "job_id": "TLDR-0635",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0634-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0634-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0634 accept",
+  "enqueued_at": 1797593781.3728096
+ },
+ {
+  "job_id": "TLDR-0633a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2196.lock",
+   "hq/inbox_ravi/r-2196.md",
+   "job_instances/PDF-RAISE10-U6-ravi-R21.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint0633 side-review RAISE10 U6 ravi R21 IN_REVIEW + note r-2196 answering n-2850/n-2851",
+  "enqueued_at": 1797593790.3965619
+ },
+ {
+  "job_id": "TLDR-0632r",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/Context/20261218-0632-resp.md",
+   "hq/lane_wakeup/Context/20261218-0632-resp.session.log",
+   "hq/team_ravi/context-20261218-0635__context__0635.md",
+   "jobs/ctx/TLDR-0632r.md"
+  ],
+  "deletes": [],
+  "lines_added": 57,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0632 resp accept pass picked none A-595",
+  "enqueued_at": 1797593801.4847503
+ },
+ {
+  "job_id": "TLDR-P0635",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0635.md",
+   "hq/lane_wakeup/Production/20261218-0635.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production wakeup 0635 picked none caught up",
+  "enqueued_at": 1797593804.600741
+ }
+]

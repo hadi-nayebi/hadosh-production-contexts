@@ -4931,3 +4931,7 @@
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T11:36:05Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-18T11:36:06Z"}
 {"ev": "add", "id": "A-803", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0632 resp (exit: none, a1-a4 routed Ravi-main, no lesson/diagnosis) and close resp-debt 20261218-0110/0223/0446; paired resp exit pass+lesson or fail+diagnosis, gates exit 0", "evidence": "Production 0635 lane_wake exit 4 NONE claimable (skipped PDF-ASSEMBLE-U7-noema-REG7 side noema), resp-debt 3 oldest 20261218-0110; 0632 resp exit none routed; census production DONE266 HELD37 claimable0 submitted0; PDF-RAISE10-U6-ravi-R21 now IN_REVIEW (side_review yes ravi-sprint-0633), xrev owed Noema; same class A-766..A-801", "concept": "C407", "ts": "2026-12-18T11:36:26Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T11:37:27Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T11:37:27Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-18T11:37:29Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "growth", "ts": "2026-12-18T11:37:29Z"}

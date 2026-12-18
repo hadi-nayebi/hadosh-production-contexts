@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U6-ravi-R21
 type_version: 10
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R21 PDF-RAISE10 v10 (accept_output false): raise unit-06 V44 blind assembled PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf (sha256 a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8,
   PatrickHand-only, cover score withheld) honestly by >= min(pdf_raise_min 5, 79 - work) = 4.65 using consolidation plans/context/units/unit-06/consolidation_v5.json (gate work 74.35 excl reserved fresh_check/approval,
@@ -223,9 +223,20 @@ history:
 - 2026-12-18T11:17:56+00:00 CLAIMABLE->CLAIMED by Production-0617
 - 2026-12-18T11:21:13+00:00 CLAIMED->RUNNING
 - 2026-12-18T11:21:13+00:00 RUNNING->SUBMITTED output plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf
+- 2026-12-18T11:36:01+00:00 SUBMITTED->IN_REVIEW side-review yes by ravi-sprint-0633
 held_since: ''
 kill_at: '2026-12-18T11:37:56+00:00'
 seal_output: plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf
+side_review:
+  by: ravi-sprint-0633
+  verdict: 'yes'
+  evidence: 'non-maker (maker Production-0617); jobs.py run-checks rerun this wake: gate,gate,file,file,hq_note all exit 0 CHECKS GREEN; seal pdf unit-06-raise10-ravi-r21.pdf exists 4 pages; RAISE10_a7974b9a-ravi-r21.md
+    + consolidation-raise10-ravi-r21.json present; submit score_rise 4.65 matches gate min(5,79-74.35)=4.65'
+  at: '2026-12-18T11:36:01+00:00'
+side_reviews:
+- by: ravi-sprint-0633
+  verdict: 'yes'
+  at: '2026-12-18T11:36:01+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
