@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R16
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R16 OPS-LANE-RESPOND v16 skill-injected (accept_output false): respond to Context wakeup report 20261218-1417 (picked-none exit-4 shape: every candidate skipped, own-side SUBMITTED
   awaiting other-side cross-review, lead-lane UNIT-PDF queues) with owner-accepted convention skill injected; aspect: picked-none is a mint/lane-map fault, not a lane fault - verify report against git,
@@ -156,6 +156,7 @@ history:
 - 2026-12-18T20:28:37+00:00 CLAIMABLE->CLAIMED by Production-1527
 - 2026-12-18T20:32:25+00:00 CLAIMED->RUNNING
 - 2026-12-18T20:32:25+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R16-resp.md
+- SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next1090 non-maker at 2026-12-18T20:55:27+00:00 sample 5 claims 0 wrong ->IN_REVIEW
 held_since: ''
 kill_at: '2026-12-18T20:48:37+00:00'
 run_by_other_side: ravi-Production after 32m claim deadline
@@ -164,6 +165,15 @@ paired_makers:
 - Context
 step_stamps_missing: true
 seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R16-resp.md
+side_review:
+  by: noema-pipeline-next1090
+  verdict: 'yes'
+  evidence: pair ravi-R16 DONE identical input_sha bb53e6f3250f objective equal not self-reviewed; source pins 6/6 oid exact fresh incl Context report 20261218-1417 and owner-accepted RESPOND skill; resp re/picked/tldr_commit bound to report, decision accept flow none, a1/a2 for both report actions; findings F1 A-852 F2/F3 A-962 routed, exit pass lesson none; agent_session sess-prod-respond-20261218-1527-r16 equals session-log first line differs claimed_by Production-1527, seal_output equals response_file in target_files with session-log target, history CLAIMABLE->CLAIMED->RUNNING->SUBMITTED coherent; skill_sha ea621cde05e0 injected-body verified recomputed equal both copies
+  at: '2026-12-18T20:55:27+00:00'
+side_reviews:
+- by: noema-pipeline-next1090
+  verdict: 'yes'
+  at: '2026-12-18T20:55:27+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
