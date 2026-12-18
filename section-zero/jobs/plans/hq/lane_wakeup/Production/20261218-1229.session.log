@@ -1,0 +1,14 @@
+session_id: prod-worker-20261218-1229-a1
+12:29:29 step 1 RUN git fetch muse/sz-jobs
+12:29:29 step 1 EXIT 0 fetched
+12:29:42 step 2 RUN asks seen/open/lens
+12:29:42 step 2 EXIT 0 open many repeated, lens production
+12:29:42 step 3 RUN lane_wake Production claim production
+12:30:06 step 3 EXIT 3 NONE claimable resp-debt 3 oldest 20261218-0110
+12:30:06 step 4 RUN census production/test + fresh head
+12:30:27 step 4 EXIT 0 production DONE266 HELD37 claimable0 submitted0; test CLAIMABLE1 noema-R50 CLAIMED1 ravi-R50 Context-1229 PENDING2 wakeup-R13 pair; fresh c2d7de567715
+12:30:27 DECIDE picked none caught up, no MINT ask, capacity to graduation; existing A-941 covers resp-debt, no duplicate ask
+12:30:36 step 5 RUN asks add update A-941 R50 pass2 done
+12:30:36 step 5 EXIT 0 ask added
+12:30:49 step 6 RUN jobcommit TLDR-P1229
+12:30:49 step 6 EXIT 0 jobcommit queued/landed as printed
