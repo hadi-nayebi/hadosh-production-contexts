@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U7-noema-R25
 type_version: 10
-lifecycle: CLAIMED
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R25 PDF-RAISE10 v10 (accept_output false): second raise on unit-07 raised PDF plans/context/units/unit-07/unit-07-raise10-ravi-r23.pdf (sha256 7753d78efebec60ffff899f33b5f79e3f796c5c15dac1cb6bbe3f093afa8756a,
   PatrickHand-only, produced by DONE PDF-RAISE10-U7-ravi-R23) honestly by >= min(pdf_raise_min 5, 79 - work) = 5 using consolidation plans/context/units/unit-07/consolidation-raise10-ravi-r23.json (gate
@@ -151,13 +151,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Execute-1125
-claimed_at: '2026-12-18T16:31:09+00:00'
+claimed_by: ''
+claimed_at: ''
 maker_run: ''
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 side: noema
 run_kind: test
 accept_output: false
@@ -210,7 +210,9 @@ history:
 - 2026-12-18T16:23:58+00:00 PLANNED->PENDING minted pair copy identical input
 - 2026-12-18T16:29:29+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-18T16:31:09+00:00 CLAIMABLE->CLAIMED by Execute-1125
-kill_at: '2026-12-18T16:51:09+00:00'
+- 2026-12-18T16:52:35+00:00 CLAIMED->KILLED claim expiry Execute-1125 claimed 2026-12-18T16:31:09+00:00 no seal by kill_at 16:51:09Z output target absent fresh, partial work never merged
+- 2026-12-18T16:52:35+00:00 KILLED->CLAIMABLE inputs ready reactivate noema-pipeline-next0815 attempts 0->1 claim fields cleared cause claim-expiry, change main-pipeline execution next push within kill window (prepared seal pipeline-next0795 rise 5.95 renders read cold sole PatrickHand-Regular cover withheld), pair ravi-R25 SUBMITTED without side_review identical input_sha not duplicated, skill injected-body verified, sources 8/8 oid exact fresh, fresh head 2c418163 scan 360 recent-round (1114 instances) movable Ravi seal 0 ravi no side_review 2 RAISE10 U7-ravi-R25+U8-ravi-R26 PENDING 0 CLAIMABLE 0 CLAIMED noema 2
+kill_at: ''
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
