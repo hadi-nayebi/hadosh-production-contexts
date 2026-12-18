@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261217-2156-e0fbd756
+21:56:54 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + head
+21:56:57 step 1 EXIT 0 fresh head 4c3e28b46
+21:57:06 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+21:57:06 step 2 EXIT 0 asks seen/open lines=83 lens=production
+21:57:14 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2156 --side ravi --claim
+21:57:24 step 3 EXIT 4 WARN unreadable instance plans/job_instances/OPS-LANE-RESPOND-noema-R12.md: mapping values are not allowed in this context WARN unreadable instance plans/job_instances/OPS-LANE-RESPOND-noema-R13.md: mapping values are not allowed in this context WARN unreadable instance plans/job_instances/PDF-FRESH
+21:57:45 DECIDE picked none MINIMAL exit4; no review/xrev/pass2 printed owed; mint fault ask, lens production
+21:57:45 step 4 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C188 ...
+21:57:45 step 4 EXIT 0 A-600
+21:58:28 step 5 RUN python3 plans/context/jobcommit.py TLDR-2156 Context wakeup picked none exit4 --files TLDR session asks.jsonl --author ravi
+21:58:29 step 5 EXIT 0 2026-12-17 21:58:29 QUEUED TLDR-2156 catalog/done (rowless): Context wakeup picked none exit4 (3 files, depth 1) 

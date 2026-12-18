@@ -1,0 +1,16 @@
+session_id: prod-worker-20261217-2157-a
+21:57:25 step 1 RUN ls -t plans/hq/lane_wakeup/Production/*.md | head -5; cat latest TLDR/resp
+21:57:25 step 1 EXIT 0 previous plans/hq/lane_wakeup/Production/20261217-2154.md resp present
+21:57:37 step 2 RUN git fetch in repo + asks seen/open/lens
+21:57:42 step 2 EXIT 0 fetch+asks done lens production
+21:57:54 step 3 RUN lane_wake --lane Production --worker Production-2157 --side ravi --run-kind production --claim
+21:58:02 step 3 EXIT 4 WARN unreadable instance plans/job_instances/OPS-LANE-RESPOND-noema-R12.md: mapping values are not allowed in this context WARN unreadable instance plans/job_instances/OPS-LANE-RESPOND-noema-R13.md: mapping values are not allowed in this context WARN unreadable instance plans/job_instances/PDF-FRESH
+21:58:12 step 4 RUN python front-matter pool scan production/test submitted/blocked/claimable + CAL3 PENDING
+21:58:13 step 4 EXIT 0 pool scan done
+21:58:30 step 5 RUN retry git fetch + count unique WARN
+21:58:33 step 5 EXIT 0 retry done
+21:58:52 step 6 RUN write TLDR + append asks/lens
+21:58:52 step 6 EXIT 0 TLDR written
+21:58:52 DECIDE picked none caught up, no MINT ask, capacity to graduation
+21:59:02 step 7 RUN jobcommit TLDR-P2157
+21:59:03 step 7 EXIT 0 jobcommit done (see output)
