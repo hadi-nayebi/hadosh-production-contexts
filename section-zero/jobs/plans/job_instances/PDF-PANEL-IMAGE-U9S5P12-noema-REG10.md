@@ -88,45 +88,45 @@ ab_role: none
 ab_existing: refuse
 deliverables:
 - kind: image
-  path: plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12-plate.png
-  check: python3 plans/core/jobs/asset_checks.py dims plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12-plate.png --min-w 1920 --min-h 1080 && python3 plans/core/jobs/asset_checks.py content plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12-plate.png
-    --min-std 12 && python3 plans/core/jobs/asset_checks.py still-ext plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12-plate.png && python3 plans/core/jobs/pdf_panel_checks.py single plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12-plate.png
+  path: plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12-plate.png
+  check: python3 plans/core/jobs/asset_checks.py dims plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12-plate.png --min-w 1920 --min-h 1080 && python3 plans/core/jobs/asset_checks.py content plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12-plate.png
+    --min-std 12 && python3 plans/core/jobs/asset_checks.py still-ext plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12-plate.png && python3 plans/core/jobs/pdf_panel_checks.py single plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12-plate.png
     --max-seam 0.45 --max-inset 0.75
 - kind: composition
-  path: plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12-plate.png
-  check: test draft_brief != approved_panel || python3 plans/core/jobs/pdf_panel_checks.py comp plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12-plate.png plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD/briefs/P12.txt
+  path: plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12-plate.png
+  check: test draft_brief != approved_panel || python3 plans/core/jobs/pdf_panel_checks.py comp plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12-plate.png plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD/briefs/P12.txt
     --min 0.5
 - kind: overlay
-  path: plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12.png
-  check: python3 plans/core/jobs/asset_checks.py dims plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12.png --min-w 1920 --min-h 1080 && ( test draft_brief = approved_panel && python3 plans/core/jobs/pdf_panel_checks.py
-    halo plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12.png plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12-plate.png plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD/briefs/P12.txt
-    --masks plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12-mask.png --max 0.15 || ( test draft_brief = draft_brief -a "[]" = "[]" -a "$(sha256sum < plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12.png)"
-    = "$(sha256sum < plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12-plate.png)" ) || ( test draft_brief = draft_brief -a "[]" != "[]" && python3 plans/core/pdf/arrow_overlay.py check --record
-    plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/overlay-record.json --image plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12.png --plate plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12-plate.png
+  path: plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12.png
+  check: python3 plans/core/jobs/asset_checks.py dims plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12.png --min-w 1920 --min-h 1080 && ( test draft_brief = approved_panel && python3 plans/core/jobs/pdf_panel_checks.py
+    halo plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12.png plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12-plate.png plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD/briefs/P12.txt
+    --masks plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12-mask.png --max 0.15 || ( test draft_brief = draft_brief -a "[]" = "[]" -a "$(sha256sum < plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12.png)"
+    = "$(sha256sum < plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12-plate.png)" ) || ( test draft_brief = draft_brief -a "[]" != "[]" && python3 plans/core/pdf/arrow_overlay.py check --record
+    plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/overlay-record.json --image plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12.png --plate plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12-plate.png
     --standards plans/context/STANDARDS.draft.json --count-key rig_arrow_count ) )
 - kind: provenance
-  path: plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12.provenance.txt
-  check: python3 plans/core/jobs/asset_checks.py provenance plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12.provenance.txt --require prompt,model,seed_or_id,plan_row,cite,ref_kind,composition_ref
-    && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12.provenance.txt composition_ref_sha plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD/briefs/P12.txt
-    && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12.provenance.txt plate_sha plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12-plate.png
-    && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12.provenance.txt image_sha plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12.png
-    && ( test draft_brief = approved_panel || python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12.provenance.txt prompt_sha plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD/briefs/P12.prompt.txt
-    ) && ( test "[]" = "[]" || python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12.provenance.txt overlay_record_sha plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/overlay-record.json
-    ) && python3 plans/core/jobs/asset_checks.py counted-bind plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9.md plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12.provenance.txt --standards
-    "plans/context/STANDARDS.draft.json" --overlay-record "plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/overlay-record.json"
+  path: plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12.provenance.txt
+  check: python3 plans/core/jobs/asset_checks.py provenance plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12.provenance.txt --require prompt,model,seed_or_id,plan_row,cite,ref_kind,composition_ref
+    && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12.provenance.txt composition_ref_sha plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD/briefs/P12.txt
+    && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12.provenance.txt plate_sha plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12-plate.png
+    && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12.provenance.txt image_sha plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12.png
+    && ( test draft_brief = approved_panel || python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12.provenance.txt prompt_sha plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD/briefs/P12.prompt.txt
+    ) && ( test "[]" = "[]" || python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12.provenance.txt overlay_record_sha plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/overlay-record.json
+    ) && python3 plans/core/jobs/asset_checks.py counted-bind plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10.md plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12.provenance.txt --standards
+    "plans/context/STANDARDS.draft.json" --overlay-record "plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/overlay-record.json"
 - kind: hq_note
-  path: plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9.files/submit.md
-  check: python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9.files/submit.md --instance PDF-PANEL-IMAGE-U9S5P12-ravi-REG9 --keys result
+  path: plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10.files/submit.md
+  check: python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10.files/submit.md --instance PDF-PANEL-IMAGE-U9S5P12-noema-REG10 --keys result
 hadi_verdict: false
 git_schema: {}
 written_by: Noema
 drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted-overlay render A-209; v9 D41/D42 draft by Ravi)
 reviewed_by: ''
-instance_id: PDF-PANEL-IMAGE-U9S5P12-ravi-REG9
+instance_id: PDF-PANEL-IMAGE-U9S5P12-noema-REG10
 type_version: 11
 lifecycle: PENDING
 held_on: ''
-objective: 'REGRESSION round REG9 (graduated PDF-PANEL-IMAGE re-tested at the current type version v11; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
+objective: 'REGRESSION round REG10 (graduated PDF-PANEL-IMAGE re-tested at the current type version v11; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-09 S5 P12 brief + prompt from DONE PDF-SEG-DRAFT-U9S5-ravi-PROD (beat B086.6); earlier PANEL-IMAGE rounds on unit-09 are S1 only (R5/R6/R7/CONF), never the closing panel. Owed work: production panel
   PDF-PANEL-IMAGE-U9S5P12-noema-PROD exists from an earlier version; a current-version plate on the same brief is before/after evidence. Aspect: text-calculator machine plate (blank sentence card through
   the machine, arrows settling into aligned rows, blank surfaces) - dense arrow texture with no readable marks, one continuous picture, overlay mask leaves the balloon area clear; brief names no counted
@@ -147,18 +147,18 @@ scope:
   scene: ''
   beat: ''
 target_files:
-- plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9.md
-- plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12-plate.png
-- plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12.png
-- plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12-mask.png
-- plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12.provenance.txt
-- plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9.files/submit.md
-- plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/overlay-spec.json
-- plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/overlay-record.json
+- plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10.md
+- plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12-plate.png
+- plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12.png
+- plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12-mask.png
+- plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12.provenance.txt
+- plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10.files/submit.md
+- plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/overlay-spec.json
+- plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/overlay-record.json
 target_paths: []
 may_create_paths:
-- plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/overlay-spec.json
-- plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/overlay-record.json
+- plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/overlay-spec.json
+- plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/overlay-record.json
 depends_on_instances:
 - PDF-SEG-DRAFT-U9S5-ravi-PROD
 parent_instance: ''
@@ -172,20 +172,20 @@ held_minutes: 0
 done_at: ''
 own_minutes: ''
 attempts: 0
-side: ravi
+side: noema
 run_kind: test
 accept_output: false
-lead_inbox: inbox_ravi
+lead_inbox: inbox_noema
 priority: 14
 hadi_exception: 'Hadi 2026-12-17 12:48/13:19 EST main chat: 100 shared PDF-chain test jobs (1-2 regression checks per graduated PDF type), distinct real input per round, exact producer dependencies; Hadi
   14:15 minting never stops'
 ref_kind: draft_brief
 composition_ref: plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD/briefs/P12.txt
 composition_ref_sha: b90e0916c9694a7d202bd5c3b6c5096224faccd2
-overlay_mask_file: plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12-mask.png
-plate_file: plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12-plate.png
-image_file: plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12.png
-provenance_file: plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/P12.provenance.txt
+overlay_mask_file: plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12-mask.png
+plate_file: plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12-plate.png
+image_file: plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12.png
+provenance_file: plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/P12.provenance.txt
 draft_file: plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD/draft.json
 prompt_file: plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD/briefs/P12.prompt.txt
 brief_file: plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD/briefs/P12.txt
@@ -217,26 +217,16 @@ input_space: unit-09 S5 P12 draft brief (PDF-SEG-DRAFT-U9S5-ravi-PROD); closing 
 counted_overlays: []
 count_key: rig_arrow_count
 prompt_strike: []
-overlay_spec_file: plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/overlay-spec.json
-overlay_record_file: plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9/overlay-record.json
+overlay_spec_file: plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/overlay-spec.json
+overlay_record_file: plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG10/overlay-record.json
 standards_file: plans/context/STANDARDS.draft.json
 standards_sha: cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d
 input_sha: 9da63613e4ef42a66c075f07f75c2b35c58d12d0
-critique:
-- pass: 1
-  by: ravi-mint-pdf2
-  at: '2026-12-17T23:02:58+00:00'
-  verdict: clean
-  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): pair input_sha 9da63613 identical; source = DONE PDF-SEG-DRAFT-U9S5-ravi-PROD draft.json + briefs/P12.txt + P12.prompt.txt + standards, git-blob pinned; depends_on = exact producer; earlier unit-09 panel rounds S1 only; brief names no counted element (many arrows, no count), counted_overlays []; type v11 current; targets side-disjoint; minted_by ravi; accept_output false. Pass 2 owed by noema.'
-  side: ravi
-- pass: 2
-  by: noema-pipeline-next2100
-  at: '2026-12-18T00:53:49+00:00'
-  verdict: flagged
-  note: 'pass2 noema targeted FLAGGED D19: pair identical input_sha 9da63613, source pins 4/4 exact fresh, dep SEG-DRAFT-U9S5-ravi-PROD DONE fresh, draft P12 present, targets side-disjoint own-instance folders, counted_overlays [] in objective (brief names no counted element), type v11, accept_output false, no MISSING; BUT skill_sha/skill_path absent-empty on BOTH copies, so equal non-empty skill pin D19 fails - not CLAIMABLE, stays PENDING; owner repin both copies to same landed PDF-PANEL-IMAGE skill sha or delete+remint clean, then pass3; no readiness flip faked'
-  side: noema
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
+critique: []
 history:
-- 2026-12-17T23:02:38+00:00 PLANNED->PENDING minted
+- 2026-12-18T01:24:33+00:00 PLANNED->PENDING minted
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

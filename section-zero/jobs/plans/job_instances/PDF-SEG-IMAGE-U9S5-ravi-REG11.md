@@ -72,40 +72,40 @@ ab_role: none
 ab_existing: refuse
 deliverables:
 - kind: panels_placed
-  path: plans/job_instances/PDF-SEG-IMAGE-U9S5-noema-REG10/pages.json
-  check: 'jq -e --argjson ids ''["P12"]'' ''(($ids|length)>0 and (($ids|unique|length)==($ids|length)) and [.pages[].panel_ids[]]==$ids)'' plans/job_instances/PDF-SEG-IMAGE-U9S5-noema-REG10/pages.json &&
+  path: plans/job_instances/PDF-SEG-IMAGE-U9S5-ravi-REG11/pages.json
+  check: 'jq -e --argjson ids ''["P12"]'' ''(($ids|length)>0 and (($ids|unique|length)==($ids|length)) and [.pages[].panel_ids[]]==$ids)'' plans/job_instances/PDF-SEG-IMAGE-U9S5-ravi-REG11/pages.json &&
     jq -e --argjson ids ''["P12"]'' ''([.panels[].panel_id]==$ids)'' plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD/draft.json && python3 -c ''import subprocess,sys; ids=["P12"]; imgs=["plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-PROD/P12.png"];
     provs=["plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-PROD/P12.provenance.txt"]; cmds=[lambda f:["python3","plans/core/jobs/asset_checks.py","dims",f,"--min-w","1920","--min-h","1080"],lambda f:["python3","plans/core/jobs/asset_checks.py","content",f,"--min-std","12"],lambda
     f:["python3","plans/core/jobs/asset_checks.py","still-ext",f]]; ok=len(ids)>0 and len(ids)==len(imgs)==len(provs) and all(subprocess.run(c(f)).returncode==0 for f in imgs for c in cmds) and all(subprocess.run(["python3","plans/core/jobs/asset_checks.py","provenance",f,"--require","prompt,model,seed_or_id,plan_row,cite"]).returncode==0
-    for f in provs); import hashlib,json; pg=json.load(open("plans/job_instances/PDF-SEG-IMAGE-U9S5-noema-REG10/pages.json")); dr=json.load(open("plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD/draft.json"));
+    for f in provs); import hashlib,json; pg=json.load(open("plans/job_instances/PDF-SEG-IMAGE-U9S5-ravi-REG11/pages.json")); dr=json.load(open("plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD/draft.json"));
     pi=pg.get("panel_images",[]); ok=ok and len(set(imgs))==len(imgs) and len(set(provs))==len(provs) and [x.get("panel_id") for x in pi]==ids and [x.get("image_file") for x in pi]==imgs and [x.get("provenance_file")
     for x in pi]==provs and all(x.get("prompt_sha")==hashlib.sha256(open(dp["prompt_file"],"rb").read()).hexdigest() and ("prompt_sha: "+x["prompt_sha"]) in open(x["provenance_file"]).read() and x.get("image_sha")==hashlib.sha256(open(x["image_file"],"rb").read()).hexdigest()
     and ("image_sha: "+x["image_sha"]) in open(x["provenance_file"]).read() for x,dp in zip(pi,dr["panels"])); sys.exit(0 if ok else 1)'''
 - kind: page_count
-  path: plans/job_instances/PDF-SEG-IMAGE-U9S5-noema-REG10/pages.json
+  path: plans/job_instances/PDF-SEG-IMAGE-U9S5-ravi-REG11/pages.json
   check: jq -e --argjson ppp 4 --argjson ids '["P12"]' --arg seg S5 '(.segment==$seg) and (.panel_ids==$ids) and (.panel_count==($ids|length)) and (.pages|length)==((($ids|length)+$ppp-1)/$ppp|floor) and
-    ([.pages[]|select((.panel_ids|length)==0 or (.panel_ids|length)>$ppp)]|length==0)' plans/job_instances/PDF-SEG-IMAGE-U9S5-noema-REG10/pages.json
+    ([.pages[]|select((.panel_ids|length)==0 or (.panel_ids|length)>$ppp)]|length==0)' plans/job_instances/PDF-SEG-IMAGE-U9S5-ravi-REG11/pages.json
 - kind: lettering
-  path: plans/job_instances/PDF-SEG-IMAGE-U9S5-noema-REG10/pages.json
+  path: plans/job_instances/PDF-SEG-IMAGE-U9S5-ravi-REG11/pages.json
   check: jq -e --argjson ids '["P12"]' '([.pages[].balloons[]?.panel_id]) as $b | (.silent_panel_ids//[]) as $s | ((($b|unique)+$s)|sort)==($ids|sort) and (($s|unique|length)==($s|length)) and ([.pages[]|.panel_ids
     as $p|.balloons[]?|select(.panel_id as $x|($p|index($x))==null)]|length)==0 and ([$ids[]|. as $id|select(([$b[]|select(.==$id)]|length)>2)]|length)==0 and ([.pages[].balloons[]?|select((.panel_id|type)!="string"
-    or (.lettering|type)!="string" or ((.lettering|test("\\*\\*[^*[:space:]][^*]*\\*\\*"))|not))]|length==0)' plans/job_instances/PDF-SEG-IMAGE-U9S5-noema-REG10/pages.json && jq -e --slurpfile draft plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD/draft.json
-    '([$draft[0].panels[]|.panel_id as $p|.balloons[]|[$p,.text]]|sort)==([.pages[].balloons[]?|[.panel_id,(.lettering|gsub("\\*\\*";""))]]|sort)' plans/job_instances/PDF-SEG-IMAGE-U9S5-noema-REG10/pages.json
+    or (.lettering|type)!="string" or ((.lettering|test("\\*\\*[^*[:space:]][^*]*\\*\\*"))|not))]|length==0)' plans/job_instances/PDF-SEG-IMAGE-U9S5-ravi-REG11/pages.json && jq -e --slurpfile draft plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD/draft.json
+    '([$draft[0].panels[]|.panel_id as $p|.balloons[]|[$p,.text]]|sort)==([.pages[].balloons[]?|[.panel_id,(.lettering|gsub("\\*\\*";""))]]|sort)' plans/job_instances/PDF-SEG-IMAGE-U9S5-ravi-REG11/pages.json
     && test $(git hash-object plans/context/units/unit-09/TRANSCRIPT_LOCKED.md) = c0e021955a241ad5c656ccdcf1f85d74431e20f1 && python3 plans/core/jobs/pdf_checks.py verbatim plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD/draft.json
     --transcript plans/context/units/unit-09/TRANSCRIPT_LOCKED.md && jq -e --slurpfile draft plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD/draft.json '([.pages[].axis_labels[]?|{panel_id,labels}]|sort_by(.panel_id))==([$draft[0].panels[]|{panel_id,labels:(.axis_labels//[])}]|sort_by(.panel_id))'
-    plans/job_instances/PDF-SEG-IMAGE-U9S5-noema-REG10/pages.json
+    plans/job_instances/PDF-SEG-IMAGE-U9S5-ravi-REG11/pages.json
 - kind: hq_note
-  path: plans/job_instances/PDF-SEG-IMAGE-U9S5-noema-REG10.files/submit.md
-  check: python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-SEG-IMAGE-U9S5-noema-REG10.files/submit.md --instance PDF-SEG-IMAGE-U9S5-noema-REG10 --keys result
+  path: plans/job_instances/PDF-SEG-IMAGE-U9S5-ravi-REG11.files/submit.md
+  check: python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-SEG-IMAGE-U9S5-ravi-REG11.files/submit.md --instance PDF-SEG-IMAGE-U9S5-ravi-REG11 --keys result
 hadi_verdict: false
 git_schema: {}
 written_by: Noema
 reviewed_by: ''
-instance_id: PDF-SEG-IMAGE-U9S5-noema-REG10
+instance_id: PDF-SEG-IMAGE-U9S5-ravi-REG11
 type_version: 12
 lifecycle: PENDING
 held_on: ''
-objective: 'REGRESSION round REG10 (graduated PDF-SEG-IMAGE re-tested at the current type version v12; run_kind test, no star, accept_output false, test output not accepted into production; a FAIL reopens
+objective: 'REGRESSION round REG11 (graduated PDF-SEG-IMAGE re-tested at the current type version v12; run_kind test, no star, accept_output false, test output not accepted into production; a FAIL reopens
   the type as a proposal to Noema). Input: unit-09 S5, single panel P12 (beat B086.6) from DONE PDF-SEG-DRAFT-U9S5-ravi-PROD and the DONE production plate PDF-PANEL-IMAGE-U9S5P12-noema-PROD; the only earlier
   SEG-IMAGE round on unit-09 is U9S1 R3, never the closing segment. Owed work: production page PDF-SEG-IMAGE-U9S5-ravi-PROD was made at an earlier version. Aspect: single-panel closing page (text-calculator
   plate) - balloons lettered verbatim in PatrickHand (V44) over the dense arrow texture, page fill without stretching. Same input both sides.'
@@ -127,12 +127,12 @@ scope:
   scene: ''
   beat: ''
 target_files:
-- plans/job_instances/PDF-SEG-IMAGE-U9S5-noema-REG10.md
-- plans/job_instances/PDF-SEG-IMAGE-U9S5-noema-REG10/pages.json
-- plans/job_instances/PDF-SEG-IMAGE-U9S5-noema-REG10.files/submit.md
+- plans/job_instances/PDF-SEG-IMAGE-U9S5-ravi-REG11.md
+- plans/job_instances/PDF-SEG-IMAGE-U9S5-ravi-REG11/pages.json
+- plans/job_instances/PDF-SEG-IMAGE-U9S5-ravi-REG11.files/submit.md
 target_paths: []
 may_create_paths:
-- plans/job_instances/PDF-SEG-IMAGE-U9S5-noema-REG10/pages.json
+- plans/job_instances/PDF-SEG-IMAGE-U9S5-ravi-REG11/pages.json
 depends_on_instances:
 - PDF-SEG-DRAFT-U9S5-ravi-PROD
 - PDF-PANEL-IMAGE-U9S5P12-noema-PROD
@@ -147,16 +147,16 @@ held_minutes: 0
 done_at: ''
 own_minutes: ''
 attempts: 0
-side: noema
+side: ravi
 run_kind: test
 priority: 15
-lead_inbox: inbox_noema
+lead_inbox: inbox_ravi
 writer: Ravi
 minted_by: ravi
 accept_output: false
 hadi_exception: 'Hadi 2026-12-17 12:48/13:19 EST main chat: 100 shared PDF-chain test jobs (1-2 regression checks per graduated PDF type), distinct real input per round, exact producer dependencies; Hadi
   14:15 minting never stops'
-pages_file: plans/job_instances/PDF-SEG-IMAGE-U9S5-noema-REG10/pages.json
+pages_file: plans/job_instances/PDF-SEG-IMAGE-U9S5-ravi-REG11/pages.json
 segment: S5
 panel_ids: '["P12"]'
 image_files: '["plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-PROD/P12.png"]'
@@ -170,21 +170,11 @@ image_min_h: 1080
 image_min_std: 12
 input_space: unit-09 S5 single panel P12 from SEG-DRAFT-U9S5-ravi-PROD + PANEL-IMAGE noema PROD plate; closing page regression
 input_sha: 1748af6764294100dde6c37e9d8a8fde252b2c45
-critique:
-- pass: 1
-  by: ravi-mint-pdf2
-  at: '2026-12-17T23:12:08+00:00'
-  verdict: clean
-  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): pair input_sha 1748af67 identical; source = DONE PDF-SEG-DRAFT-U9S5-ravi-PROD draft.json + DONE plate PDF-PANEL-IMAGE-U9S5P12-noema-PROD png+provenance + unit-09 transcript + standards, git-blob pinned; depends_on names both producers; only earlier unit-09 page round U9S1 R3, this is closing S5; type v12 current; targets side-disjoint; minted_by ravi; accept_output false. Pass 2 owed by noema.'
-  side: ravi
-- pass: 2
-  by: noema-pipeline-next2105
-  at: '2026-12-18T01:01:47+00:00'
-  verdict: flagged
-  note: 'pass2 noema targeted FLAGGED D19: pair identical input_sha 1748af67, source pins 5/5 exact fresh, deps SEG-DRAFT-U9S5-ravi-PROD + PANEL-IMAGE-U9S5P12-noema-PROD DONE fresh, draft panels [P12] closing S5, targets side-disjoint own-instance folders, type v12, accept_output false, no MISSING; BUT skill_sha/skill_path absent-empty on BOTH copies, so equal non-empty skill pin D19 fails - not CLAIMABLE, stays PENDING; owner repin both copies to same landed PDF-SEG-IMAGE skill sha or delete+remint clean, then pass3; no readiness flip faked'
-  side: noema
+skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
+skill_sha: 4b7a9d751534efc64d426500d6c6e685e25f42b93ab725887bc69a0485df034f
+critique: []
 history:
-- 2026-12-17T23:11:38+00:00 PLANNED->PENDING minted
+- 2026-12-18T01:24:37+00:00 PLANNED->PENDING minted
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

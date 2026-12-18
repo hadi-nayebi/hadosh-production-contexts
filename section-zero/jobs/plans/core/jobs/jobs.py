@@ -174,7 +174,7 @@ def bucket(m):
         if m <= b: return b
     raise SystemExit(f"estimate {m} min > 60: split the type first")
 
-def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudication=False, via_review=False, via_claim=False, via_seal=False, via_readiness=False, via_in_review=False, via_terminal=False, via_pending=False, via_running=False):
+def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudication=False, via_review=False, via_claim=False, via_seal=False, via_readiness=False, via_in_review=False, via_terminal=False, via_pending=False, via_running=False, via_kill=False, via_failed=False, via_invalidate=False, via_cancel=False):
     old = fm.get("lifecycle") or "PLANNED"
     # queueR222: BLOCKED->CLAIMABLE only through reactivate --change, never plain state
     # GAPS-0336 C193: KILLED->SUBMITTED only through unkill (seal evidence gated), never plain state
@@ -259,6 +259,43 @@ def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudicat
         raise SystemExit(f"{fm.get('instance_id')}: PENDING is a mint/release/redo hand-off — plain state would un-hold or fake a mint; use mint, readiness (graduation release) or review --verdict no (redo) so the engine mark lands")
     if new == "RUNNING" and not via_running:
         raise SystemExit(f"{fm.get('instance_id')}: RUNNING is an engine hand-off — plain state would fake a worker start or pull a sealed run out of review; CLAIMED is the live mark, seal lands RUNNING->SUBMITTED")
+    # GAPS-1736 C193/C110: KILLED is a kill-scan hand-off, never plain
+    # state. Census 2026-12-17 17:36: 968 instances, KILLED 9, 24 history
+    # moves to KILLED, killed_count on 22 (kill_scan stamps it; reactivate
+    # escalates at >=2). Plain noted CLAIMED/RUNNING->KILLED was ALLOWED:
+    # no kill_at-passed check, no seal_evidence check (a sealed-in-tree
+    # run could be false-killed, the exact race kill_scan/unkill exist
+    # for), no owner-side check, no killed_count increment (killed-twice
+    # escalation silently never fires). Only kill_scan (via_kill) lands
+    # it. FAILED has no engine mover at all (1 history move ever, 0
+    # current, no caller): plain noted RUNNING/SUBMITTED->FAILED faked a
+    # failure mark with no diagnosis stamp; via_failed is reserved for
+    # a future failure engine, like via_terminal (GAPS-1536).
+    if new == "KILLED" and not via_kill:
+        raise SystemExit(f"{fm.get('instance_id')}: KILLED is a kill-scan hand-off — run kill-scan --side <side> so kill_at/seal-evidence/owner-side checks and killed_count land on the instance")
+    if new == "FAILED" and not via_failed:
+        raise SystemExit(f"{fm.get('instance_id')}: FAILED has no engine mover yet — plain state would fake a failure mark; use review --verdict no, reactivate --change, or invalidate --reason so a diagnosis mark lands")
+    # GAPS-1836 C110: INVALIDATED is an invalidate() cascade hand-off,
+    # never plain state. Census 2026-12-17 18:36: 989 instances, 104
+    # INVALIDATED. invalidate() marks every transitive dependent
+    # INVALIDATED ("upstream <id> invalidated") and re-runs readiness;
+    # plain noted `state <id> INVALIDATED` was ALLOWED and left live
+    # dependents pointing at a dead upstream with no cascade mark, so
+    # they stayed pickable/reviewable on an input that no longer exists.
+    # Only invalidate() (via_invalidate) lands it.
+    if new == "INVALIDATED" and not via_invalidate:
+        raise SystemExit(f"{fm.get('instance_id')}: INVALIDATED is an invalidate hand-off — use invalidate <id> --reason TEXT so transitive dependents cascade and readiness re-runs")
+    # GAPS-1936 C110: CANCELLED is a cancel() cascade hand-off, never plain
+    # state. Census 2026-12-17 19:36: 990 instances, 11 CANCELLED, no
+    # engine mover or caller anywhere. Plain noted `state <id> CANCELLED`
+    # was ALLOWED from all seven old states incl CLAIMED/RUNNING: live
+    # work killed with no claimed_by check, transitive dependents stayed
+    # live/pickable on a dead upstream (same flaw as GAPS-1836), and
+    # CANCELLED has no exit at all (OK_NEXT empty) so the close is
+    # irreversible. Only cancel() (via_cancel) lands it; dependents go
+    # INVALIDATED "upstream <id> cancelled".
+    if new == "CANCELLED" and not via_cancel:
+        raise SystemExit(f"{fm.get('instance_id')}: CANCELLED is a cancel hand-off — use cancel <id> --reason TEXT so transitive dependents cascade and readiness re-runs")
     if new in ("DONE", "REJECTED") and not (via_review or via_adjudication):
         raise SystemExit(f"{fm.get('instance_id')}: {new} is a review verdict — use review --by <Lane>-agent --verdict {'yes' if new == 'DONE' else 'no'} --evidence TEXT so the stamp (and redo) lands on the instance")
     if new in ("KILLED", "INVALIDATED", "CANCELLED", "FAILED",
@@ -702,7 +739,7 @@ def mint(tid, fill):
     _s256 = s256_keys(tfm)   # ENGFIX2-1528: one rule shared with mint_critique.pin_hash_form (C54)
     for src in (fill, fill.get("resolve") or {}):
         for k, v in src.items():
-            if k.endswith("_sha") and k not in _s256 and isinstance(v, str) and re.fullmatch(r"[0-9a-f]{64}", v):
+            if k.endswith("_sha") and k not in _s256 and k != "skill_sha" and isinstance(v, str) and re.fullmatch(r"[0-9a-f]{64}", v):  # TLDR-2016b: skill_sha is sha256 of the injected skill body by design (C51)
                 raise SystemExit(f"mint {tid}: {k} is 64-hex sha256 form — *_sha fills compare git blob sha1 (40 hex); convert with git hash-object, or name it {k}256 if sha256 is meant (watchdog1203)")
     # r12-1 (PDF-ASSEMBLE v11): score pin was lead procedure only — a mint
     # could carry an empty/mismatched pin, or the second round side could
@@ -985,6 +1022,14 @@ def mint(tid, fill):
             fm[_k] = _v
     fm["type_version"] = tfm.get("version", 1)
     fm["input_sha"] = input_sha_of(fm)  # C143: round input identity, checked at next round mint
+    # TLDR-2016b (Noema pass2 FLAGGED x4 pairs, D19): skill pin landed only
+    # at claim, so a PENDING pair carried no equal non-empty skill_sha and
+    # pass 2 refused it; delete+remint reproduced the flaw (clone_mint
+    # strips skill_sha, mint never re-pinned). Pin the convention skill at
+    # mint, both copies identically; claim re-pins the same craft (D18).
+    _skill = convention_skill(fm)
+    if _skill: fm["skill_path"], fm["skill_sha"] = _skill
+    else: fm.pop("skill_path", None); fm.pop("skill_sha", None)
     # MINTCRIT (Hadi 2026-12-17 01:30 "every minted job ... iterated twice ... create once, then
     # iterate"): a test round carries critique passes; readiness keeps it off CLAIMABLE until
     # mint_critique.critique_ok (>=2 passes, pass 2+ by a non-minting-side critic).
@@ -1101,7 +1146,7 @@ def mint_commit(iid, fill, fill_path=None):
 # review_deadline, side_review) keep their own commits and are not touched, so
 # nothing is double-committed. Opt out: --no-commit or SZ_MINT_NO_COMMIT=1.
 ENG_COMMIT_CMDS = ("readiness", "claim", "state", "seal", "review", "review-claim",
-                   "kill-scan", "reactivate", "unkill", "invalidate", "critique", "step")
+                   "kill-scan", "reactivate", "unkill", "invalidate", "cancel", "critique", "step")
 
 def inst_snapshot(inst_dir=None):
     import hashlib
@@ -2034,7 +2079,7 @@ def kill_scan(at=None, side=None):
             if fm.get("side") and fm["side"] != side:
                 print(f"kill-scan undecided {fm['instance_id']}: side={fm['side']} scanner side={side or 'none'} past kill_at {fm['kill_at']} — owner side kills its own (r-1294)")
                 continue
-            move(fm, "KILLED", f"passed kill_at {fm['kill_at']} ({fm['kill_at_minutes']} min)")
+            move(fm, "KILLED", f"passed kill_at {fm['kill_at']} ({fm['kill_at_minutes']} min)", via_kill=True)
             fm["killed_count"] = fm.get("killed_count", 0) + 1; write(p, fm, body); out.append(fm["instance_id"])
     return out
 
@@ -2100,7 +2145,23 @@ def invalidate(iid, reason):
     while todo:
         x = todo.pop(); p = inst_path(x); fm, body = read(p)
         if fm.get("lifecycle") in ("INVALIDATED", "CANCELLED", "CONDENSED"): continue
-        move(fm, "INVALIDATED", reason if x == iid else f"upstream {iid} invalidated"); write(p, fm, body); out.append(x)
+        move(fm, "INVALIDATED", reason if x == iid else f"upstream {iid} invalidated", via_invalidate=True); write(p, fm, body); out.append(x)
+        todo += deps.get(x, [])
+    readiness(); return out
+
+def cancel(iid, reason):
+    """mark iid CANCELLED and every transitive dependent INVALIDATED; returns ids (GAPS-1936)"""
+    if not (reason or "").strip(): raise SystemExit(f"{iid}: cancel needs --reason TEXT")
+    deps = {}
+    for _, fm, _ in all_inst():
+        for d in fm.get("depends_on_instances") or []: deps.setdefault(d, []).append(fm["instance_id"])
+    out, todo = [], [iid]
+    while todo:
+        x = todo.pop(); p = inst_path(x); fm, body = read(p)
+        if fm.get("lifecycle") in ("INVALIDATED", "CANCELLED", "CONDENSED"): continue
+        if x == iid: move(fm, "CANCELLED", reason, via_cancel=True)
+        else: move(fm, "INVALIDATED", f"upstream {iid} cancelled", via_invalidate=True)
+        write(p, fm, body); out.append(x)
         todo += deps.get(x, [])
     readiness(); return out
 
@@ -2419,14 +2480,28 @@ def selftest():
     ok += expect_fail(move, _kr, "KILLED")                                                   # reasonless KILLED refused
     ok += expect_fail(move, _kr, "KILLED", "   ")                                            # whitespace-only reason refused
     assert _kr["lifecycle"] == "RUNNING" and _kr["history"] == []; ok += 1                   # refusal mutates nothing
-    move(_kr, "KILLED", "worker stalled, no submit"); assert _kr["lifecycle"] == "KILLED" and "worker stalled" in _kr["history"][-1]; ok += 1  # noted KILLED succeeds
+    ok += expect_fail(move, _kr, "KILLED", "worker stalled, no submit")                      # GAPS-1736 noted plain KILLED refused: no kill-scan checks/killed_count
+    assert _kr["lifecycle"] == "RUNNING" and _kr["history"] == []; ok += 1                   # refusal mutates nothing
+    move(_kr, "KILLED", "worker stalled, no submit", via_kill=True); assert _kr["lifecycle"] == "KILLED" and "worker stalled" in _kr["history"][-1]; ok += 1  # kill-scan path succeeds
     # GAPS-0736 C110: INVALIDATED/CANCELLED/FAILED need a reason like KILLED
     for _new, _old in (("INVALIDATED", "DONE"), ("CANCELLED", "CLAIMABLE"), ("FAILED", "RUNNING")):
         _dr = {"instance_id": "DEADREASON", "lifecycle": _old, "history": []}
         ok += expect_fail(move, _dr, _new)                                               # reasonless dead-end refused
         ok += expect_fail(move, _dr, _new, "   ")                                        # whitespace-only refused
         assert _dr["lifecycle"] == _old and _dr["history"] == []; ok += 1               # refusal mutates nothing
-        move(_dr, _new, "superseded by remint"); assert _dr["lifecycle"] == _new and "superseded" in _dr["history"][-1]; ok += 1  # noted succeeds
+        if _new == "FAILED":
+            ok += expect_fail(move, _dr, _new, "worker crashed")                             # GAPS-1736 noted plain FAILED refused: no failure engine/diagnosis stamp
+            assert _dr["lifecycle"] == _old and _dr["history"] == []; ok += 1
+            move(_dr, _new, "superseded by remint", via_failed=True)
+        elif _new == "INVALIDATED":
+            ok += expect_fail(move, _dr, _new, "superseded by remint")                        # GAPS-1836 noted plain INVALIDATED refused: no dependent cascade
+            assert _dr["lifecycle"] == _old and _dr["history"] == []; ok += 1
+            move(_dr, _new, "superseded by remint", via_invalidate=True)
+        else:
+            ok += expect_fail(move, _dr, _new, "superseded by remint")                        # GAPS-1936 noted plain CANCELLED refused: no dependent cascade
+            assert _dr["lifecycle"] == _old and _dr["history"] == []; ok += 1
+            move(_dr, _new, "superseded by remint", via_cancel=True)
+        assert _dr["lifecycle"] == _new and "superseded" in _dr["history"][-1]; ok += 1  # noted succeeds
     # GAPS-0936 C179/C110: waiting hand-offs need a note naming the input/owner
     for _new, _old in (("HELD", "PENDING"), ("BLOCKED", "RUNNING"), ("ESCALATED", "HELD"), ("FROZEN", "PENDING")):
         _wr = {"instance_id": "WAITREASON", "lifecycle": _old, "history": [], "held_on": ""}
@@ -2442,7 +2517,7 @@ def selftest():
     assert _er["lifecycle"] == "ESCALATED" and _er["chain_strikes"] == 2 and _er["history"] == []; ok += 1
     move(_er, "HELD", _er["held_on"]); assert _er["lifecycle"] == "HELD" and _er["chain_strikes"] == 0 and "ESCALATED->HELD" in _er["history"][-1]; ok += 1  # rehold succeeds, strikes reset
     _ek = {"instance_id": "ESCKILL", "lifecycle": "ESCALATED", "history": [], "held_on": "x"}
-    move(_ek, "INVALIDATED", "flawed mint: no minted_by, lead-only lane; deleted batch, remint clean")
+    move(_ek, "INVALIDATED", "flawed mint: no minted_by, lead-only lane; deleted batch, remint clean", via_invalidate=True)
     assert _ek["lifecycle"] == "INVALIDATED" and "flawed mint" in _ek["history"][-1]; ok += 1  # kill with reason succeeds
     # GAPS-1036 C110/C112: verdicts only through review(), never plain state
     for _new in ("DONE", "REJECTED"):
@@ -2498,6 +2573,29 @@ def selftest():
         ok += expect_fail(move, _pm, _new, "plain state note")
         assert _pm["lifecycle"] == _old and _pm["history"] == []; ok += 1
         move(_pm, _new, "engine hand-off", **_kw); assert _pm["lifecycle"] == _new; ok += 1
+    # GAPS-1736: KILLED only via kill_scan; FAILED only via future failure engine
+    for _old, _new, _kw in (("CLAIMED", "KILLED", {"via_kill": True}),
+                            ("RUNNING", "FAILED", {"via_failed": True}),
+                            ("SUBMITTED", "FAILED", {"via_failed": True})):
+        _km = {"instance_id": "KILLFAILMARK", "lifecycle": _old, "history": []}
+        ok += expect_fail(move, _km, _new)
+        ok += expect_fail(move, _km, _new, "stalled / crashed, plain note")
+        assert _km["lifecycle"] == _old and _km["history"] == []; ok += 1
+        move(_km, _new, "engine hand-off", **_kw); assert _km["lifecycle"] == _new; ok += 1
+    # GAPS-1836: INVALIDATED only via invalidate() cascade, never plain
+    for _old in ("PENDING", "CLAIMABLE", "DONE", "ESCALATED"):
+        _im = {"instance_id": "INVALMARK", "lifecycle": _old, "history": []}
+        ok += expect_fail(move, _im, "INVALIDATED")
+        ok += expect_fail(move, _im, "INVALIDATED", "flawed batch, remint clean")
+        assert _im["lifecycle"] == _old and _im["history"] == []; ok += 1
+        move(_im, "INVALIDATED", "flawed batch, remint clean", via_invalidate=True); assert _im["lifecycle"] == "INVALIDATED"; ok += 1
+    # GAPS-1936: CANCELLED only via cancel() cascade, never plain state
+    for _old in ("PLANNED", "PENDING", "HELD", "CLAIMABLE", "CLAIMED", "RUNNING", "ESCALATED"):
+        _cm = {"instance_id": "CANCELMARK", "lifecycle": _old, "history": []}
+        ok += expect_fail(move, _cm, "CANCELLED")
+        ok += expect_fail(move, _cm, "CANCELLED", "story order: superseded")
+        assert _cm["lifecycle"] == _old and _cm["history"] == []; ok += 1
+        move(_cm, "CANCELLED", "story order: superseded", via_cancel=True); assert _cm["lifecycle"] == "CANCELLED"; ok += 1
     _hr = {"instance_id": "HELDREACT", "lifecycle": "HELD", "history": []}
     move(_hr, "CLAIMABLE", "attempt 2: changed", via_reactivate=True); assert _hr["lifecycle"] == "CLAIMABLE"; ok += 1  # HELD reactivate not blocked by readiness gate
     ok += expect_fail(reactivate, "C", "")                                                   # no unchanged re-run
@@ -2629,6 +2727,12 @@ def selftest():
     assert sorted(invalidate("E1", "transcript amended")) == ["E1", "E2", "E3"]; ok += 1           # transitive invalidation
     _p, _fm, _b = inst_path("BLK1"), *read(inst_path("BLK1")); _fm["lifecycle"] = "BLOCKED"; write(_p, _fm, _b)
     assert invalidate("BLK1", "superseded by remint") == ["BLK1"] and read(inst_path("BLK1"))[0]["lifecycle"] == "INVALIDATED"; ok += 1  # queueR289 BLOCKED close path
+    # GAPS-1936: cancel() cascades dependents to INVALIDATED, target CANCELLED
+    mint("T-FILL", {"instance_id": "CX1", "objective": "c", "source": [{"path": os.path.join(d, "src", "t.md")}], "target_files": ["cx.json"], "target_paths": ["/cx"], "scope": {"unit": "ucx1"}})
+    mint("T-FILL", {"instance_id": "CX2", "objective": "c", "source": [{"path": os.path.join(d, "src", "t.md")}], "target_files": ["cx.json"], "target_paths": ["/cy"], "depends_on_instances": ["CX1"], "scope": {"unit": "ucx2"}})
+    ok += expect_fail(cancel, "CX1", "   ")                                                 # reasonless cancel refused
+    assert sorted(cancel("CX1", "story order: not doing this")) == ["CX1", "CX2"]; ok += 1
+    assert read(inst_path("CX1"))[0]["lifecycle"] == "CANCELLED" and read(inst_path("CX2"))[0]["lifecycle"] == "INVALIDATED" and "upstream CX1 cancelled" in read(inst_path("CX2"))[0]["history"][-1]; ok += 1
     h1 = mint("T-FILL", {"instance_id": "H1", "objective": "h", "source": [{"path": "/nope/missing"}], "target_files": ["q.json"], "target_paths": ["/a"], "scope": {"unit": "u6"}})
     h2 = mint("T-FILL", {"instance_id": "H2", "objective": "h", "source": [{"path": os.path.join(d, "src", "t.md")}], "target_files": ["q.json"], "target_paths": ["/b"], "depends_on_instances": ["H1"], "scope": {"unit": "u7"}})
     readiness("/"); readiness("/"); readiness("/")
@@ -2773,6 +2877,16 @@ def selftest():
               "kill_at_minutes": 20}, "# b\n")
         fm = claim("S-CONV", "w9")
         assert fm["skill_sha"] == _h.sha256(b"craft line\n").hexdigest() and fm["skill_path"].endswith("T2.skill.md"); ok += 1
+        # TLDR-2016b planted: mint itself pins the convention skill (pass2
+        # D19 refused 4 PENDING pairs with absent pin; remint reproduced it)
+        os.makedirs(os.path.join(d, "json"), exist_ok=True)
+        write(os.path.join(d, "json", "T2.md"), {"type_id": "T2", "kind": "atomic", "version": 1,
+              "estimated_minutes": 5, "deliverables": []}, "# body\n")
+        mint("T2", {"instance_id": "S-MINTSKILL", "objective": "p",
+                    "source": [{"path": os.path.join(d, "src", "t.md")}],
+                    "target_files": ["p.json"], "target_paths": ["/x"]})
+        _mf = read(inst_path("S-MINTSKILL"))[0]
+        assert _mf["skill_sha"] == _h.sha256(b"craft line\n").hexdigest() and _mf["skill_path"].endswith("T2.skill.md"); ok += 1
     finally: globals()["TYPES"] = _types
     # MAIN-1945p release plants: graduated releases, not-graduated stays HELD,
     # other type untouched, stale pin stays HELD with remint note, active
@@ -3220,6 +3334,7 @@ def main():
     x = s.add_parser("reactivate"); x.add_argument("instance"); x.add_argument("--change", required=True)
     x = s.add_parser("unkill"); x.add_argument("instance"); x.add_argument("--note", required=True)
     x = s.add_parser("invalidate"); x.add_argument("instance"); x.add_argument("--reason", required=True)
+    x = s.add_parser("cancel"); x.add_argument("instance"); x.add_argument("--reason", required=True)
     x = s.add_parser("critique"); x.add_argument("instance"); x.add_argument("--pass", dest="n", type=int, required=True)
     x.add_argument("--by", required=True); x.add_argument("--note", required=True); x.add_argument("--side", default="", choices=["", "ravi", "noema"])
     x.add_argument("--verdict", default="clean", choices=["clean", "fixed", "flagged"]); x.add_argument("--fix", action="append")
@@ -3290,6 +3405,7 @@ def _run(a):
     elif a.cmd == "reactivate": reactivate(a.instance, a.change); print(read(inst_path(a.instance))[0].get("lifecycle"))
     elif a.cmd == "unkill": print(f"SUBMITTED {a.instance} seal evidence: {unkill(a.instance, a.note)}")
     elif a.cmd == "invalidate": print("\n".join(invalidate(a.instance, a.reason)))
+    elif a.cmd == "cancel": print("\n".join(cancel(a.instance, a.reason)))
     elif a.cmd == "critique":
         e = critique(a.instance, a.n, a.by, a.note, a.verdict, a.fix, a.side)
         print(f"CRITIQUE {a.instance} pass {e['pass']} {e['verdict']} by {e['by']}")

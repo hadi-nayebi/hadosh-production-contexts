@@ -3655,3 +3655,5 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T01:23:58Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T01:23:59Z"}
 {"ev": "add", "id": "A-554", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "production", "what": "Fix 5 unreadable instance YAML files blocking REVIEW-DEADLINE sweep: PDF-LEGIBILITY-U14-noema-R27, U4/U5-noema-CAL9, PDF-PANEL-IMAGE-u4p2-P1/P3-noema-CAL2 (mapping values not allowed); sweep refuses and overdue reviews stay unassigned", "evidence": "Context 2022 lane_wake REVIEW-DEADLINE apply failed 5 unreadable, reviews stay with other side; WARN repeated per scan", "concept": "C188", "ts": "2026-12-18T01:24:00Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T01:24:48Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T01:24:48Z"}

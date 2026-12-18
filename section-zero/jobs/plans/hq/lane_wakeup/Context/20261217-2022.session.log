@@ -1,0 +1,21 @@
+session_id: worker-20261217-2022-ctx-185948
+20:22:23 step 1 RUN git fetch + read OPS-LANE-WAKEUP + recent TLDR
+20:22:25 step 1 EXIT 0 read type and recent
+20:22:37 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2022 --side ravi --claim
+20:22:46 step 2 EXIT 0 lane_wake claim
+20:22:56 step 3 RUN inspect instance+type+deliverables+partner
+20:22:56 step 3 EXIT 0 inspected
+20:23:06 step 4 RUN cat pack submit partner; rerun deliverable checks
+20:23:08 step 4 EXIT 0 checks rerun
+20:23:18 step 5 RUN sample 5 claims resolve cites at c200daa in repo
+20:23:19 step 5 EXIT 0 5 claims sampled
+20:23:29 step 6 RUN verify V41 unit-13 + streams owed counts + asks seen/open/lens
+20:23:29 step 6 EXIT 0 asks+lens
+20:23:40 step 7 RUN grep asks unreadable/review-deadline; streams owed scan
+20:23:40 step 7 EXIT 0 lens production checked
+20:24:00 step 8 RUN asks.py add unreadable instances block review-deadline
+20:24:00 step 8 EXIT 0 ask added
+20:24:37 step 9 RUN write TLDR 2022 + append open asks
+20:24:37 step 9 EXIT 0 TLDR written
+20:24:44 step 10 RUN jobcommit TLDR-2022
+20:24:44 step 10 EXIT 0 jobcommit queued
