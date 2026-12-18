@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U12-pool-PROD
 type_version: 17
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Production PDF-LEGIBILITY v17 (graduated 5/5, one shared pool, either side claims): judge unit-12 blind V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG6/unit-12.pdf (sha256 7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310)
   at phone size; production verdict bound to checklist for the unit-12 RAISE10/STAMP80 chain (test round PDF-LEGIBILITY-U12-ravi-R33 passed fail_count 0 on this sha, production pool instance owed per PIPELINE
@@ -166,8 +166,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Production-0248
 claimed_at: '2026-12-18T07:49:16+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T07:51:24+00:00'
+own_minutes: 2.1
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -260,8 +260,11 @@ history:
 - 2026-12-18T07:48:55+00:00 PLANNED->PENDING minted
 - 2026-12-18T07:49:15+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-18T07:49:16+00:00 CLAIMABLE->CLAIMED by Production-0248
+- 2026-12-18T07:51:24+00:00 CLAIMED->RUNNING
+- 2026-12-18T07:51:24+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U12-pool-PROD/checklist.json
 kill_at: '2026-12-18T08:09:16+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+seal_output: plans/job_instances/PDF-LEGIBILITY-U12-pool-PROD/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
