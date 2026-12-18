@@ -1,0 +1,9 @@
+session_id: prod-20261218-1247-8f3c21d0
+12:47:20 step 1 RUN git fetch + asks seen/open/lens
+12:47:36 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1247 --side ravi --run-kind production --claim
+12:47:20 step 1 EXIT 0 git fetch ok; asks seen/open (180 open, A-123..A-949); lens growth
+12:47:30 step 2 EXIT 4 lane_wake NONE claimable, skipped OPS-LANE-RESPOND-noema-R15 side noema != ravi, resp-debt 3 oldest 20261218-0110
+12:48:18 step 3 RUN census production + R13/R15/R50 states
+12:48:18 step 3 EXIT 0 production DONE266 HELD37 CLAIMABLE0 SUBMITTED0; WAKEUP-ravi-R13 DONE, noema-R13 SUBMITTED, R50 both DONE, RESPOND ravi-R15 PENDING noema-R15 CLAIMABLE
+12:48:30 DECIDE picked none is caught-up not mint fault; no new ask, A-949 already open covers R15/R13/resp-debt
+12:48:30 DECIDE no ravi-owed review/cross-review/pass-2 to stamp this wake
