@@ -4156,3 +4156,7 @@
 {"ev": "add", "id": "A-663", "job": "sz-tldr-5min", "kind": "MINT", "resp": "production", "what": "Mint OPS-LANE-WAKEUP-noema-R10 pair identical input or delete+remint ravi-R10; pass2 flagged one-sided, ready pool empty", "evidence": "sprint0053 held worker: WAKEUP-ravi-R10 PENDING pass1 clean pass2 flagged pair absent fresh git; demand 00:57 ready 0 both", "concept": "C430", "ts": "2026-12-18T05:58:27Z"}
 {"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-18T05:58:41Z"}
 {"ev": "lens", "job": "sz-manifesto-hourly", "resp": "growth", "ts": "2026-12-18T05:58:41Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T05:59:38Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T05:59:39Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T05:59:57Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T05:59:59Z"}

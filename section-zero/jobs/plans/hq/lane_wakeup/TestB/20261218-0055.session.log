@@ -1,0 +1,29 @@
+session_id: TestB-0055-a7d74f25
+00:55:50 step 1 RUN git fetch repo muse/sz-jobs
+00:55:51 step 1 EXIT 0 fetch done
+00:55:51 step 2 RUN read OPS-LANE-WAKEUP.md
+00:55:51 step 2 EXIT 0 type file present
+00:56:02 step 3 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+00:56:02 step 3 EXIT 0 asks read
+00:56:08 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0055 --side ravi --claim
+00:56:22 step 4 EXIT 0 lane_wake claim
+00:56:30 step 5 RUN read instance fm + verify source shas + history files
+00:56:30 step 5 EXIT 0 instance/history read
+00:56:39 step 6 RUN render pdf + pdftotext + panel_map/segments/transcript
+00:56:44 step 6 EXIT 0 rendered
+00:57:03 step 7 RUN read transcript B057-B065 + owed reviews scan
+00:57:03 step 7 EXIT 0 transcript+scan
+00:57:09 step 8 RUN lifecycle scan owed reviews
+00:57:09 step 8 EXIT 0 scan
+00:57:50 step 9 RUN write fresh_check/status/submit
+00:57:51 step 9 EXIT 0 report written
+00:57:55 step 10 RUN jobs.py run-checks PDF-FRESH-CHECK-U6-ravi-R33
+00:58:48 step 10 EXIT 0 run-checks
+00:58:53 step 11 RUN jobs.py seal PDF-FRESH-CHECK-U6-ravi-R33
+00:58:54 step 11 EXIT 2 seal
+00:58:59 step 12 RUN jobs.py seal --output fresh_check --by TestB-0055
+00:59:00 step 12 EXIT 0 seal
+00:59:19 step 13 RUN write TLDR 20261218-0055.md with open asks
+00:59:19 step 13 EXIT 0 TLDR written
+00:59:25 step 14 RUN jobcommit TLDR-B0055
+00:59:26 step 14 EXIT 0 jobcommit

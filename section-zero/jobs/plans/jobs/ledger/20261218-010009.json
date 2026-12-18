@@ -1,0 +1,98 @@
+[
+ {
+  "job_id": "TLDR-0039b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0039 resp RAISE10 U10 R8 DONE",
+  "enqueued_at": 1797572673.2411132
+ },
+ {
+  "job_id": "TLDR-0056",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0056-resp.md",
+   "hq/lane_wakeup/Context/20261218-0056-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-0056.md",
+   "hq/lane_wakeup/Context/20261218-0056.session.log",
+   "job_instances/PDF-FINAL100-U6-noema-R10.md"
+  ],
+  "deletes": [],
+  "lines_added": 168,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context picked-none critique FINAL100-U6-noema-R10 pass3 flagged"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0056",
+  "enqueued_at": 1797573493.7294476
+ },
+ {
+  "job_id": "TLDR-0053e",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint0053 asks+hourly",
+  "enqueued_at": 1797573508.6625128
+ },
+ {
+  "job_id": "TLDR-P0057",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0057.md",
+   "hq/lane_wakeup/Production/20261218-0057.session.log",
+   "job_instances/PDF-APPLY-U10-noema-R20.md"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production 0057 critique pass4 flagged PDF-APPLY-U10-noema-R20, production caught up",
+  "enqueued_at": 1797573553.1236966
+ },
+ {
+  "job_id": "TLDR-B0055",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0055.md",
+   "hq/lane_wakeup/TestB/20261218-0055.session.log",
+   "job_instances/PDF-FRESH-CHECK-U6-ravi-R33.files/submit.md",
+   "job_instances/PDF-FRESH-CHECK-U6-ravi-R33.md",
+   "job_instances/PDF-FRESH-CHECK-U6-ravi-R33/fresh_check_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8.md",
+   "job_instances/PDF-FRESH-CHECK-U6-ravi-R33/fresh_status_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8.json"
+  ],
+  "deletes": [],
+  "lines_added": 233,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0055 PDF-FRESH-CHECK-U6-ravi-R33 done 0.536 checks 4/4",
+  "enqueued_at": 1797573566.0673513
+ }
+]

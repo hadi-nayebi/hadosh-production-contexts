@@ -1,0 +1,15 @@
+session_id: prod-worker-20261218-0057-a1
+00:57:44 step 1 RUN read OPS-LANE-WAKEUP v15 + previous Production 0054 TLDR/resp
+00:57:50 step 1 EXIT 0 previous resp present, picked none critique flagged A-660
+00:58:00 step 2 RUN git fetch muse/sz-jobs in repo
+00:58:02 step 2 EXIT 0 FETCH_HEAD 3ddd08ff batch 00:57:03
+00:58:10 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+00:58:11 step 3 EXIT 0 59 open asks, lens communication
+00:58:20 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0057 --side ravi --run-kind production --claim
+00:58:32 step 4 EXIT 5 no production claimable, CRITIQUE-FALLBACK pass 4 PDF-APPLY-U10-noema-R20 owed >=30m
+00:58:40 step 5 RUN mint_critique.py audit --ids PDF-APPLY-U10-noema-R20 + read instance + SUBMITTED/CLAIMABLE counts
+00:59:10 step 5 EXIT 0 audit HELD p3 clean, 10/10 pins match, before sha256 67757ff5 match, scene-lines PASS, dep STAMP80 HELD, feedback absent, fresh DONE done0.786<80, SUBMITTED 0 CLAIMABLE 3 test
+00:59:15 DECIDE verdict flagged pass4: cannot run until STAMP80 chain live on raised sha>=80 + Hadi feedback lands; same flaw A-641, no duplicate ask
+00:59:20 step 6 RUN mint_critique.py record PDF-APPLY-U10-noema-R20 --pass 4 --by Production --side ravi --fallback --verdict flagged
+00:59:21 step 6 EXIT 0 pass4 flagged recorded
+00:59:30 step 7 RUN python3 plans/context/jobcommit.py TLDR-P0057 critique-pass4-flagged --files instance TLDR session-log --author ravi

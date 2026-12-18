@@ -1,0 +1,15 @@
+session_id: 73966509-20f5-44c1-b206-61b9ff4eecb8
+00:56:46 step 1 RUN git fetch repo muse/sz-jobs; asks seen/open/lens sz-ctx-lane-tldr
+00:56:55 step 1 EXIT 0 fetch ok FETCH_HEAD 95f3cdd432, asks open 101 lines, lens allocation
+00:56:55 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0056 --side ravi --claim
+00:57:11 step 2 EXIT 5 nothing claimable, critique fallback pass3 PDF-FINAL100-U6-noema-R10, resp-debt 6, mint-on-empty lead-only x5
+00:57:11 step 3 RUN mint_critique audit PDF-FINAL100-U6-noema-R10; read instance
+00:57:29 step 3 EXIT 0 audit HELD p2 C51 no skill pin, dep STAMP80-noema-R10 HELD remint-needed, STAMPS/segments/pdf_score absent, source pdf sha defb3b2b matches pin
+00:57:29 DECIDE critique flagged: cannot run as minted, same faults pass2 flagged, remint when STAMP80+APPLY live on raised sha>=99
+00:57:29 step 4 RUN mint_critique record PDF-FINAL100-U6-noema-R10 pass3 flagged fallback
+00:57:51 step 4 EXIT 0 pass3 flagged recorded 2026-12-18T05:57:29Z
+00:57:51 step 5 RUN asks add MINT remint FINAL100-U6 R10 pair; lens allocation check
+00:58:05 step 5 EXIT 0 ask A-662 added remint FINAL100-U6, lens allocation repeat A-301/A-473
+00:58:05 step 6 RUN write TLDR 20261218-0056.md with open asks + lens allocation
+00:58:06 step 6 EXIT 0 TLDR written
+00:58:12 step 7 RUN python3 plans/context/jobcommit.py TLDR-0056 Context picked-none critique FINAL100-U6-noema-R10 pass3 flagged --files TLDR session-log asks instance --author ravi

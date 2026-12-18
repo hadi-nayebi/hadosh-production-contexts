@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-ravi-R33
 type_version: 13
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-FRESH-CHECK CONFIRMATION round R33, ravi side, unit-06: D19 real-path confirmation (5/5 stars, graduation owed) - both sides lane-pair claim, same skill_sha pinned. Independently score PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf
   sha256 a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8 (never fresh-checked) against transcript and standards. Aspect A-635 class: beat codes visible, hand-lettered balloons vs typed
@@ -115,8 +115,8 @@ claimed_by: TestB-0055
 claimed_at: '2026-12-18T05:56:17+00:00'
 maker_run: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T05:59:00+00:00'
+own_minutes: 2.7
 attempts: 0
 side: ravi
 run_kind: test
@@ -151,7 +151,7 @@ input_space: unit-06 whole-unit ASSEMBLE REG6 PDF a7974b9a252e; R33 D19 confirma
 minted_by: ravi
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 killed_count: 0
-step_stamps_missing: false
+step_stamps_missing: true
 input_sha: b47d41111d5ca4e14d315e8c6cecb1f54a11690f
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 critique:
@@ -174,9 +174,12 @@ history:
 - 2026-12-18T05:48:45+00:00 PLANNED->PENDING minted
 - 2026-12-18T05:53:47+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0140
 - 2026-12-18T05:56:17+00:00 CLAIMABLE->CLAIMED by TestB-0055
+- 2026-12-18T05:59:00+00:00 CLAIMED->RUNNING
+- 2026-12-18T05:59:00+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R33/fresh_check_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8.md
 held_since: ''
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T06:16:17+00:00'
+seal_output: plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R33/fresh_check_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8.md
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

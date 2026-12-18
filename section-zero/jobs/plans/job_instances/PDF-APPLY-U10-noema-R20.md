@@ -203,6 +203,13 @@ critique:
   note: 'Context 0026 pass3 fallback: audit HELD p2 clean exit0, sources 10/10 exist, pair ravi-R20 same sha 67757ff5, but dep PDF-STAMP80-U10-noema-R20 HELD, fresh-check R21 DONE done 0.786 raw<80, legibility R22 DONE pass fail_count0, HADI_FEEDBACK_PDF-STAMP80-U10-noema-R20.md absent; cannot run as minted until stamp chain live on raised sha and feedback lands, no feedback invented'
   side: ravi
   pass2_by_fallback: true
+- pass: 4
+  by: Production
+  at: '2026-12-18T05:58:45+00:00'
+  verdict: flagged
+  note: 'Production 0057 pass4 fallback: audit HELD p3 clean exit0, 10/10 source pins hash-object match, before sha256 67757ff5 matches objective, scene-lines PASS, pair ravi-R20 HELD same chain, but dep PDF-STAMP80-U10-noema-R20 HELD, FRESH-CHECK R21 DONE done 0.786 raw<80, HADI_FEEDBACK_PDF-STAMP80-U10-noema-R20.md absent; cannot run as minted until stamp chain live on raised sha>=80 and Hadi feedback lands, no feedback invented; A-641 already covers remint/repin'
+  side: ravi
+  pass2_by_fallback: true
 held_count: 2
 history:
 - 2026-12-17T22:12:46+00:00 PLANNED->HELD minted

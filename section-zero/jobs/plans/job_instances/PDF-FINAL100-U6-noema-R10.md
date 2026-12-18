@@ -206,6 +206,13 @@ critique:
   note: 'Production 0021 critique pass2 fallback: audit HELD p1 C51 no skill pin; dep PDF-STAMP80-U6-noema-R10 HELD needs blind-safe raised PDF + FRESH pair raw>=80, pin defb3b2b needs remint (A-611); unit-06 STAMPS.md, segments.json, pdf_score_defb3b2b absent, scene-lines exit1; cannot run as minted, remint pair when STAMP80+APPLY live on raised sha>=99 with skill pin/score/segments'
   side: ravi
   pass2_by_fallback: true
+- pass: 3
+  by: Context
+  at: '2026-12-18T05:57:29+00:00'
+  verdict: flagged
+  note: 'Context 0056 critique pass3 fallback: audit HELD p2 C51 no skill pin (convention skill PDF-FINAL100.skill.md unpinned); dep PDF-STAMP80-U6-noema-R10 HELD, its pin defb3b2b needs remint on blind-safe raised sha (A-611 family); unit-06 STAMPS.md, segments.json, pdf_score_defb3b2b absent so ready-pdf/scene-lines cannot pass; source PDF sha defb3b2b matches pin but that sha is superseded upstream; cannot run as minted, remint pair when STAMP80+APPLY live on raised sha>=99 with skill pin/score/segments'
+  side: ravi
+  pass2_by_fallback: true
 held_count: 2
 history:
 - 2026-12-17T18:44:41+00:00 PLANNED->HELD minted
