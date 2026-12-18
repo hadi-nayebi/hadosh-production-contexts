@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-B0532",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0532.md",
+   "hq/lane_wakeup/TestB/20261218-0532.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0532 wakeup seventh REG1 fallback review evidence",
+  "enqueued_at": 1797590082.1665068
+ },
+ {
+  "job_id": "TLDR-0533",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0532-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0532-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0532 blocked",
+  "enqueued_at": 1797590115.9181964
+ }
+]

@@ -1,0 +1,9 @@
+session_id: sz-testb-20261218-0532-worker
+05:32:48 step 1 RUN git fetch muse/sz-jobs; asks seen/open/lens; lane_wake claim TestB-0532
+05:33:10 step 1 EXIT 0 fetch 67e40c1e20 asks seen/open lens=growth
+05:33:10 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0532 --side ravi --claim
+05:33:39 step 2 EXIT 0 REVIEW PDF-SEG-DRAFT-U7S1-noema-REG1 fallback seventh repeat RD-TestB-10332185
+05:33:44 step 3 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-DRAFT-U7S1-noema-REG1
+05:33:56 step 3 EXIT 1 checks 4/5 balloons_effects_briefs exit2 syntax A-153 others exit0 partner ravi-REG1 DONE
+05:33:56 DECIDE content verdict-yes evidence only worker does not stamp; seventh repeat fallback is picker finding A-752
+05:34:40 step 4 RUN python3 plans/context/jobcommit.py TLDR-B0532 wakeup --files TLDR session-log asks.jsonl --author ravi
