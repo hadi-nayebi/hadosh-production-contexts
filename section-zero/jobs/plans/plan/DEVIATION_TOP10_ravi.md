@@ -1,8 +1,8 @@
-# Deviation top 10 — round 26 Ravi list — re-rank (2026-12-18 15:33, fresh git bda76e7668)
+# Deviation top 10 — round 26 Ravi list — re-rank redo (2026-12-18 15:41, fresh git 0d2fa3eddc; 15:33 run failed before landing, files verified and queued this wake)
 
-Round 25 scored DONE 0/10: no item met done-when in fresh git bda76e7668 (C050 still 0 video.json, C092 registry entries [], C173 no non-maker >=80 landed, C414 CAL re-run not landed); deviation 295/454, up 1 vs round 25 (IMPLEMENTED 134, PARTIAL 279, DESCRIBED-ONLY 16). Noema round-4 explicit keep-order (DEVIATION_TOP10_noema.md, antistall1323 13:23, answering r-2256/D86) confirms order 10/10 — A-465 answered in substance, still open in asks until main closes it; newest inbox n-2968. 10 agreed / 0 contested. Streams 2/0/1/5/1/1/0; landing queue 13 at 15:33 (pusher log), stars 55 per n-2968 (Noema-reported), graduated 9/101. Cadence measured n=8 median136 floor5 ceiling1360 rerank136; schedule already 136m, unchanged.
+Round 25 scored DONE 0/10: no item met done-when in fresh git 0d2fa3eddc (video.json 0 files, registry entries [] rechecked) (C050 still 0 video.json, C092 registry entries [], C173 no non-maker >=80 landed, C414 CAL re-run not landed); deviation 295/454, up 1 vs round 25 (IMPLEMENTED 134, PARTIAL 279, DESCRIBED-ONLY 16). Noema round-4 explicit keep-order (DEVIATION_TOP10_noema.md, antistall1323 13:23, answering r-2256/D86) confirms order 10/10 — A-465 answered in substance, still open in asks until main closes it; newest inbox n-2970. 10 agreed / 0 contested. Streams 2/0/1/5/1/1/0; demand 223/100, ready 0/0, running 0/1, waiting review 1/2, stars 55, graduated 9/101. Cadence measured n=8 median136 floor5 ceiling1360 rerank136; schedule already 136m, unchanged.
 
-| # | Concept | Agreed by | Stream | Owner | Done when | Status (fresh git bda76e7668) |
+| # | Concept | Agreed by | Stream | Owner | Done when | Status (fresh git 0d2fa3eddc) |
 |---|---|---|---|---|---|---|
 | 1 | C173 Graduated visual calibration | both | 6 | Ravi seal, Noema panels | CAL pair/type approved context non-maker >=80; hold lifted both | IN PROGRESS: no >=80 landed |
 | 2 | C050 video.json | both | 1 | Ravi/main | VIDEO-CREATE run; pointers+standards; picker/mint read | STUCK: 0 video.json in fresh tree; A-10 REPEATED 21 runs |
