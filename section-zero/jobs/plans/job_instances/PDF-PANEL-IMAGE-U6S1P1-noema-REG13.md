@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P1-noema-REG13
 type_version: 13
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION/quality round REG13 (graduated PDF-PANEL-IMAGE re-tested at current type v13, first v13 round; run_kind test, no star, accept_output false). Input: unit-06 S1 P1 brief + prompt from
   DONE PDF-SEG-DRAFT-U6S1-ravi-PROD (beat B057), identical both sides. Why now: PDF-FRESH-CHECK-U6 R49 pair DONE on raised PDF sha 10ad5e30f6e6 (done 0.462 ravi / 0.452 noema-R) fails P1 on both sides with
@@ -172,10 +172,10 @@ deadline: ''
 claimed_by: Forward-1751
 claimed_at: '2026-12-18T22:56:13+00:00'
 kill_at: '2026-12-18T23:16:13+00:00'
-maker_run: ''
+maker_run: Forward-1751
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T22:59:17+00:00'
+own_minutes: 7
 attempts: 0
 side: noema
 run_kind: test
@@ -249,6 +249,8 @@ history:
 - 2026-12-18T22:00:50+00:00 PLANNED->PENDING minted
 - 2026-12-18T22:43:39+00:00 PENDING->CLAIMABLE pass2 clean (noema-antistall-1739)
 - 2026-12-18T22:56:13+00:00 CLAIMABLE->CLAIMED by Forward-1751
+- 2026-12-18T22:59:17+00:00 CLAIMED->SUBMITTED by Forward-1751 checks exit 0 seam 0.161 inset 0.281 lettering 0
+seal_output: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG13/P1.png
 held_since: ''
 ---
 
