@@ -1,0 +1,20 @@
+session_id: testb-20261218-1359-cc3b050e
+13:59:10 step 1 RUN cd ~/workspace/section-zero/polish && date && ls OPS-LANE-WAKEUP/TestB
+13:59:10 step 1 EXIT 0 stamp 20261218-1359, type file exists
+13:59:20 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v15; git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+13:59:27 step 2 EXIT 0 fetch ok head 63c5538ba9 batch 13:58:33
+13:59:32 step 3 RUN read plans/AGENTS.md, plans/job_types/AGENTS.md, previous TestB 1357 TLDR
+13:59:32 step 3 EXIT 0 previous wake picked none exit4, resp-debt unknown yet
+13:59:32 step 4 DECIDE worker PART A only; agent PART B reviews/decides/posts
+13:59:43 step 5 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+13:59:50 step 5 EXIT 0 seen ok, open list saved, lens=truth
+13:59:53 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1359 --side ravi --claim
+14:00:10 step 6 EXIT 4 lane_wake output saved scratch/testb1359-lane.txt
+14:00:38 step 7 RUN verify OPS-LANE-RESPOND-ravi-R15-R front matter lifecycle
+14:00:59 step 7 EXIT 0 OPS-LANE-RESPOND-ravi-R15-R lifecycle IN_REVIEW claimed_by Context-1347 side ravi; picker label SUBMITTED misleading
+14:00:59 step 8 RUN write plans/hq/lane_wakeup/TestB/20261218-1359.md TLDR picked none
+14:00:59 step 8 EXIT 0 TLDR written
+14:00:59 step 9 RUN python3 TLDR shape check (bound lines, picked-none stamps, commit form)
+14:00:59 step 9 EXIT 0 TLDR_CHECK PASS
+14:01:05 step 10 RUN python3 plans/context/jobcommit.py TLDR-B1359 "TestB 1359 picked none exit4" --files plans/hq/lane_wakeup/TestB/20261218-1359.md plans/hq/lane_wakeup/TestB/20261218-1359.session.log plans/hq/asks.jsonl --author ravi
+14:01:14 step 10 EXIT 0 QUEUED TLDR-B1359 catalog/done (rowless) 3 files depth 1

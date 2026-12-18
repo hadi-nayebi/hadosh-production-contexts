@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-B1359",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1359.md",
+   "hq/lane_wakeup/TestB/20261218-1359.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1359 picked none exit4",
+  "enqueued_at": 1797620465.876465
+ },
+ {
+  "job_id": "TLDR-1360",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1359-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1359-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1359 accept",
+  "enqueued_at": 1797620493.3966663
+ }
+]
