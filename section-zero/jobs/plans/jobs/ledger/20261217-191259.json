@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "TLDR-1907",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1906-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1906-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1906 accept",
+  "enqueued_at": 1797552733.4599407
+ },
+ {
+  "job_id": "DEV-1909a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2045.lock",
+   "hq/inbox_ravi/r-2045.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/GLOSSARY.md",
+   "plan/deviation_queue.json"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "deviation round17 DONE0/10 deviation288/446 +4 order kept",
+  "enqueued_at": 1797552741.8574367
+ },
+ {
+  "job_id": "SWEEP-1912",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1905-resp.md",
+   "hq/team_ravi/production-20261217-1910__production__1910.md"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
