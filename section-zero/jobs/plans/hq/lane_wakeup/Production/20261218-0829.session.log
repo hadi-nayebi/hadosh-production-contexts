@@ -1,0 +1,15 @@
+session_id: prod-20261218-0829-b7
+08:29:15 step 1 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md and plans/AGENTS.md plans/job_types/AGENTS.md
+08:29:20 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read; previous 0826 wakeup+resp read (picked none, resp exit none)
+08:29:20 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:29:25 step 2 EXIT 0 fresh head af4c076768 batch 08:28:22
+08:29:43 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0829 --side ravi --run-kind production --claim
+08:29:56 step 3 EXIT 4 NONE claimable skipped PDF-PANEL-IMAGE-U7S2P3-noema-REG1 side noema resp-debt 3 oldest 20261218-0110
+08:30:16 step 4 RUN python3 plans/core/jobs/jobs.py list --state SUBMITTED ; list --state CLAIMABLE ; list --state HELD
+08:30:10 step 4 EXIT 0 SUBMITTED list empty; IN_REVIEW PDF-RAISE10-U7-ravi-R23 only; CLAIMABLE PDF-PANEL-IMAGE-U7S2P3-noema-REG1 (noema test); HELD 46 total
+08:30:40 step 5 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open --job sz-prod-lane-tldr; lens --job sz-prod-lane-tldr --next
+08:30:41 step 5 EXIT 0 seen ok; open 131 all REPEATED oldest A-123 newest A-849; lens communication
+08:31:00 step 6 RUN census production instances + PENDING critique check + fresh git ls-tree 0824/0826
+08:31:21 step 6 EXIT 0 production DONE266 HELD37 claimable0 submitted0; 5 PENDING LEGIBILITY pass1 ravi clean pass2 owed noema; FRESH-CHECK-U7-noema-R42 DONE, RAISE10-U7-ravi-R23 IN_REVIEW; 0826 TLDR landed ffda8625, 0826 resp absent from fresh git
+DECIDE picked none caught up, no duplicate ask (A-849 covers resp exit-none class), capacity to graduation via noema pass2/xrev
+08:32:00 step 7 RUN write TLDR 20261218-0829.md and jobcommit TLDR-P0829

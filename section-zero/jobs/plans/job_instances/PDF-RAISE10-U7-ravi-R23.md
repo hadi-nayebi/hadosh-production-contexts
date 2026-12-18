@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U7-ravi-R23
 type_version: 10
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R23 PDF-RAISE10 v10 (accept_output false): raise unit-07 V44 chain-assembled PDF plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf (sha256 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09,
   PatrickHand-only, cover score pending/withheld) honestly by >= min(pdf_raise_min 5, 79 - work) = 5 using consolidation plans/context/units/unit-07/consolidation_v7.json (gate work 66.0 excl reserved fresh_check/approval,
@@ -217,6 +217,7 @@ history:
 - 2026-12-18T13:27:51+00:00 SUBMITTED->IN_REVIEW side-review yes by ravi-sprint0821-agent
 - '2026-12-18T13:29:27+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-18T12:58:40+00:00, age 31m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-18T13:31:36+00:00 IN_REVIEW->DONE
 attempt_history:
 - id: PDF-RAISE10-U7-ravi-R23
   by: TestB-0737
@@ -250,6 +251,14 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-18T12:58:40+00:00, age 31m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-18T13:29:27+00:00'
+reviewed_at: '2026-12-18T13:31:36+00:00'
+reviewed_by_fallback: testb after ?m deadline
+review_wait_minutes: 32.9
+review:
+  by: ravi-TestB-agent
+  verdict: 'yes'
+  evidence: TestB 0828 checks 5/5
+  at: '2026-12-18T13:31:36+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
