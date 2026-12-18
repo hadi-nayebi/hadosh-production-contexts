@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U9-noema-R13
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: KILLED
 held_on: ''
 objective: 'PDF-FRESH-CHECK star-farm round R13, noema side, real owed work: independently score the current V44 unit-09 assembled PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG5/unit-09.pdf (sha256 6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38)
   against transcript and standards; no fresh_status exists for this sha; unit differs from the previous round. chain_makers = every maker_run/claimed_by of unit-09 ASSEMBLE/RAISE10/APPLY instances (registry-complete,
@@ -168,6 +168,7 @@ history:
 - 2026-12-17T17:55:23+00:00 PLANNED->PENDING minted
 - 2026-12-17T19:16:17+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-18T00:29:30+00:00 CLAIMABLE->CLAIMED by Reviews-1918
+- 2026-12-18T02:16:58+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next2325 past kill_at 2026-12-18T00:49:30+00:00, no seal; cause: claimer Reviews-1918 wake ended without seal inside kill window; change: reactivate next unit attempts+1 claim fields cleared, different worker claims oldest-ready, never merge partial
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764

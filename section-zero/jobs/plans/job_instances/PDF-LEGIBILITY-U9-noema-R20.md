@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U9-noema-R20
 type_version: 16
-lifecycle: CLAIMED
+lifecycle: KILLED
 held_on: ''
 objective: 'LEGIBILITY star-farm round R20 unit-09 at current type version, noema side: judge the current V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG5/unit-09.pdf (sha256 6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38,
   real owed production input; this round''s unit differs from the previous round''s). Per-panel verdicts at the V43 pin (min_caption_px 9 normalised to 1080) plus banned default-sans set; panel_ids = SEG-IMAGE
@@ -264,6 +264,7 @@ history:
 - 2026-12-17T17:55:25+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:21:50.732921+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T23:56:01+00:00 CLAIMABLE->CLAIMED by Learning-1847
+- 2026-12-18T02:16:58+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next2325 past kill_at 2026-12-18T00:16:01+00:00, no seal; cause: claimer Learning-1847 wake ended without seal inside kill window; change: reactivate next unit attempts+1 claim fields cleared, different worker claims oldest-ready, never merge partial
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
