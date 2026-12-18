@@ -92,15 +92,15 @@ deliverables:
     --source-consolidation plans/context/units/unit-07/consolidation-raise10-ravi-r23.json
 - kind: hq_note
   path: plans/job_instances/PDF-RAISE10-U7-noema-R25.files/submit.md
-  check: python3 plans/core/jobs/pdf_raise10_check.py note plans/job_instances/PDF-RAISE10-U7-noema-R25.files/submit.md --instance PDF-RAISE10-U7-noema-R25 --standards plans/context/STANDARDS.draft.json --source-consolidation
-    plans/context/units/unit-07/consolidation-raise10-ravi-r23.json --new-consolidation plans/context/units/unit-07/consolidation-raise10-noema-r25.json
+  check: python3 plans/core/jobs/pdf_raise10_check.py note plans/job_instances/PDF-RAISE10-U7-noema-R25.files/submit.md --instance PDF-RAISE10-U7-noema-R25 --standards plans/context/STANDARDS.draft.json
+    --source-consolidation plans/context/units/unit-07/consolidation-raise10-ravi-r23.json --new-consolidation plans/context/units/unit-07/consolidation-raise10-noema-r25.json
 hadi_verdict: false
 git_schema: {}
 written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U7-noema-R25
 type_version: 10
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R25 PDF-RAISE10 v10 (accept_output false): second raise on unit-07 raised PDF plans/context/units/unit-07/unit-07-raise10-ravi-r23.pdf (sha256 7753d78efebec60ffff899f33b5f79e3f796c5c15dac1cb6bbe3f093afa8756a,
   PatrickHand-only, produced by DONE PDF-RAISE10-U7-ravi-R23) honestly by >= min(pdf_raise_min 5, 79 - work) = 5 using consolidation plans/context/units/unit-07/consolidation-raise10-ravi-r23.json (gate
@@ -195,13 +195,21 @@ critique:
   by: noema-pipeline-next0785
   at: '2026-12-18T16:23:58+00:00'
   verdict: clean
-  note: 'pass1 mint: pair copy of PDF-RAISE10-U7-ravi-R25 identical input_sha a005c935f11e same objective/source/scope/deps, STANDARDS.draft pin 02ed877b55a3 current (repinned both copies, volatile-excluded), source pins 8/8 oid exact fresh, deps RAISE10-U7-ravi-R23 DONE + LEGIBILITY-U7-ravi-R45 DONE checklist 12/12 pass fail_count 0, consolidation sha256 b8714329 recomputed, targets side-disjoint absent fresh neighbours.txt mint-written identical, skill_sha a3dd52eed574 injected-body verified recomputed, priority 7; pass2 owed ravi (non-minting side)'
+  note: 'pass1 mint: pair copy of PDF-RAISE10-U7-ravi-R25 identical input_sha a005c935f11e same objective/source/scope/deps, STANDARDS.draft pin 02ed877b55a3 current (repinned both copies, volatile-excluded),
+    source pins 8/8 oid exact fresh, deps RAISE10-U7-ravi-R23 DONE + LEGIBILITY-U7-ravi-R45 DONE checklist 12/12 pass fail_count 0, consolidation sha256 b8714329 recomputed, targets side-disjoint absent
+    fresh neighbours.txt mint-written identical, skill_sha a3dd52eed574 injected-body verified recomputed, priority 7; pass2 owed ravi (non-minting side)'
   side: noema
-
+- pass: 2
+  by: TestB
+  at: '2026-12-18T16:28:48+00:00'
+  verdict: clean
+  note: 'pass2 non-minting ravi: mint_critique audit p1 clean; pair PDF-RAISE10-U7-ravi-R25 exists same input/objective (A-911 pair now minted), source PDF+consolidation+legibility submit exist, legibility
+    DONE pass fail_count 0 bound in gate, deps DONE, held_on empty, priority 7, distinct second-raise U7 aspect frames/clock/comic headroom; runnable, teaches raise on raised sha 7753d78e'
+  side: ravi
 history:
 - 2026-12-18T16:23:58+00:00 PLANNED->PENDING minted pair copy identical input
-
-held_since: ''
+- 2026-12-18T16:29:29+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
