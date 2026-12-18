@@ -1,0 +1,16 @@
+session_id: prod-14425f5ea763
+14:05:46 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+14:05:46 step 1 EXIT 0 seen 
+14:05:46 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+14:05:47 step 2 EXIT 0 lines=180
+14:05:47 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+14:05:48 step 3 EXIT 0 allocation
+14:05:55 step 4 RUN git fetch repo muse/sz-jobs
+14:06:01 step 4 EXIT 0 09483a8dffaa
+14:06:01 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1405 --side ravi --run-kind production --claim
+14:06:29 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+14:06:38 step 6 RUN census production/test front matter
+14:06:39 step 6 EXIT 0 {('production', 'CANCELLED'): 5, ('test', 'DONE'): 442, ('test', 'HELD'): 5, ('test', 'INVALIDATED'): 209, ('test', 'REJECTED'): 25, ('test', 'KILLED'): 18, ('test', 'CANCELLED'): 21, ('production', 'HELD'): 37, ('adopted', 'DONE'): 5, ('production',
+14:07:17 DECIDE picked none caught up: claimable0 submitted0 in_review0, HELD37 all C173, no MINT ask, A-949 already open not reworded
+14:07:17 step 7 RUN python3 plans/context/jobcommit.py TLDR-P1405 Production-1405-wakeup --files plans/hq/lane_wakeup/Production/20261218-1405.md plans/hq/lane_wakeup/Production/20261218-1405.session.log --author ravi
+14:07:19 step 7 EXIT 0 jobcommit TLDR-P1405

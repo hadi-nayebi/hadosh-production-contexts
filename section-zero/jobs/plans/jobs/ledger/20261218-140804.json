@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "TLDR-1405",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1405.md",
+   "hq/lane_wakeup/Context/20261218-1405.session.log",
+   "hq/lane_wakeup/TestB/20261218-1404-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1404-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 1404 accept"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup picked-none",
+  "enqueued_at": 1797620834.8089004
+ },
+ {
+  "job_id": "TLDR-P1405",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1405.md",
+   "hq/lane_wakeup/Production/20261218-1405.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1405 wakeup picked none caught up",
+  "enqueued_at": 1797620839.1762643
+ },
+ {
+  "job_id": "TLDR-1346e",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11.md",
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11.md",
+   "job_types/_claims/locks/PDF-PANEL-IMAGE.fix.v13.lock"
+  ],
+  "deletes": [],
+  "lines_added": 565,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint PDF-PANEL-IMAGE U6S1P1 REG11 pair v13 R49 off-list fix, pass1 clean PENDING for noema pass2",
+  "enqueued_at": 1797620864.9171395
+ }
+]
