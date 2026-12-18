@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "TLDR-B2109",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/TestB/20261217-2109-resp.md",
+   "hq/lane_wakeup/TestB/20261217-2109-resp.session.log",
+   "hq/team_ravi/testb-20261217-2113__testb__2113.md",
+   "jobs/ctx/TLDR-B2109.md"
+  ],
+  "deletes": [],
+  "lines_added": 62,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 2109 resp blocked critique flagged",
+  "enqueued_at": 1797560081.3656774
+ },
+ {
+  "job_id": "SWEEP-2115",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261217-2113__context__2113.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
