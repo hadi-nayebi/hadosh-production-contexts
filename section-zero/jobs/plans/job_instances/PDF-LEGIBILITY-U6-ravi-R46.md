@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U6-ravi-R46
 type_version: 17
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 46 unit-06 at v17: judge RAISE10-raised PDF plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf sha256 10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb,
   produced by DONE PDF-RAISE10-U6-ravi-R21; per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 10 lettered panels, 0 silent, 4 pages, PatrickHand-Regular only. Aspect: post-raise smallest
@@ -252,6 +252,7 @@ history:
 - 2026-12-18T14:04:32+00:00 CLAIMED->RUNNING
 - 2026-12-18T14:04:32+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U6-ravi-R46/checklist.json
 - 2026-12-18T14:06:10+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-18T14:08:53+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next0650 sample5 0 wrong renders cold
 held_since: ''
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T14:22:36+00:00'
@@ -265,6 +266,12 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-18T14:06:10+00:00'
+review:
+  by: noema-pipeline-next0650
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong renders viewed cold: checklist pdf_sha 10ad5e30 equals mint-written raise10 record pdf_sha and sha256 recomputed from unit-06 raise10 pdf, sole PatrickHand-Regular embedded subset pdffonts; 10/10 lettered panels pass fail_count 0 verdict pass bound in submit panel_ids equal fill 0 silent; render set 4 pages width 400 equals checklist render_width_px; caption_px 8.06 at 400 normalised 21.76 vs V43 min 9 lettering_font PatrickHand-Regular not banned; cover score withheld captions dark-on-white below plates legible phone size houseboat-cutter/size-age-speed/three-dimensions/slot-machine/house-cluster no truncation; side-review yes TestB-agent maker Production-0617 reader TestB-0901 not in chain_makers; skill_sha db4120f88ba2 injected-body verified recomputed; verdict yes'
+  at: '2026-12-18T14:08:53+00:00'
+reviewed_at: '2026-12-18T14:08:53+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
