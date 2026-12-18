@@ -599,6 +599,41 @@ def estimated_errs(paths, existing, contents):
                         f"(picker sorts the raw estimate; stamp the integer estimate from the type file, rule 29): {p}")
     return errs
 
+# pipeline-next1100 rule 30 (deadline batch mirror, n-2957 census-first
+# promise): jobs.py write() refuses a non-ISO deadline and mint_critique
+# C41 flags it at critique time, but direct gh_batch manifests bypass
+# both -- planted PENDING instances with deadline soon/123/1.5/true/
+# 2026-13-99/12/18/2026 all validated [] here. The picker sorts the raw
+# deadline in its candidate tuple (jobs next_for), so an int deadline
+# TypeErrors pickup lane-wide on a priority tie and a garbage string
+# silently reorders it. Census 2026-12-18: deadline '' on 1133,
+# '2026-12-16' on 1, absent on 5 -- clean by convention only, so no
+# landed shape is refused. Mirror write() exactly: when present and
+# non-empty the mark must parse as an ISO date/datetime (quoted ISO
+# string allowed, as write() accepts the parsed string); absent/empty/
+# null stays allowed (picker default '9999', adopted instances).
+# Repair = stamp an ISO date (YYYY-MM-DD) or clear it.
+def deadline_errs(paths, existing, contents):
+    errs = []
+    for p in paths:
+        if not isinstance(p, str) or not INSTANCE_RX.search(p): continue
+        new = (contents or {}).get(p)
+        if new is None: continue  # duplicate-key rule refuses unproven
+        m = re.search(r"(?m)^deadline:\s*(.*?)\s*$", _fm(new))
+        if not m: continue
+        v = m.group(1).strip()
+        if v in ("", "''", '\"\"', "null", "~"): continue
+        core = re.sub(r"\s+#.*$", "", v).strip().strip("'\"")
+        try:
+            import datetime as _dt
+            _dt.datetime.fromisoformat(core.replace("Z", "+00:00")); _ok = True
+        except ValueError:
+            _ok = False
+        if not _ok:
+            errs.append(f"deadline {v!r} is not an ISO date "
+                        f"(picker sorts the raw deadline; stamp an ISO date YYYY-MM-DD or clear it, rule 30): {p}")
+    return errs
+
 def mint_reset_errs(paths, existing, contents, existing_contents=None):
     """watchdog1108 rule 14: duplicate mint overwriting a landed instance."""
     errs = []
@@ -1341,6 +1376,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
     errs += dead_end_errs(paths, existing, contents, existing_contents)
     errs += new_mint_errs(paths, existing, contents)
     errs += estimated_errs(paths, existing, contents)
+    errs += deadline_errs(paths, existing, contents)
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -1822,6 +1858,16 @@ def selftest():
     assert validate([_ep], set(), {_ep: _einst("8")}) == []; ok += 1  # positive integer passes
     assert validate([_ep], set(), {_ep: _einst(None)}) == []; ok += 1  # absent adopted passes
     assert validate([_ep], set(), {_ep: _einst("''")}) == []; ok += 1  # empty passes (picker default)
+    # pipeline-next1100 rule 30 deadline plants (n-2957 census-first mirror)
+    _xp = "section-zero/jobs/plans/job_instances/X-R30.md"
+    def _xinst(v):
+        return "---\nlifecycle: PENDING\nrun_kind: test\nattempts: 0\n" + ("" if v is None else f"deadline: {v}\n") + "---\n"
+    for _bad in ("soon", "123", "1.5", "true", "2026-13-99", "12/18/2026"):
+        assert any("rule 30" in e for e in validate([_xp], set(), {_xp: _xinst(_bad)})); ok += 1  # garbage deadline refused
+    assert validate([_xp], set(), {_xp: _xinst("'2026-12-16'")}) == []; ok += 1  # quoted ISO date passes (landed shape)
+    assert validate([_xp], set(), {_xp: _xinst("2026-12-20T00:00:00+00:00")}) == []; ok += 1  # ISO datetime passes
+    assert validate([_xp], set(), {_xp: _xinst(None)}) == []; ok += 1  # absent adopted passes
+    assert validate([_xp], set(), {_xp: _xinst("''")}) == []; ok += 1  # empty passes (picker default)
     print(f"batch_gate selftest {ok}/{ok} PASS"); return 0
 
 def main(argv):
