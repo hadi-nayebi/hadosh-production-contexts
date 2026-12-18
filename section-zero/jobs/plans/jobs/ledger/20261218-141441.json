@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-P1411",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/Production/20261218-1411-resp.md",
+   "hq/lane_wakeup/Production/20261218-1411-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production resp 1411 accept caught up",
+  "enqueued_at": 1797621193.662941
+ },
+ {
+  "job_id": "SWEEP-1414",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2262.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
