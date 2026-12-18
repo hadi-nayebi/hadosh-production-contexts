@@ -6329,3 +6329,8 @@
 {"ev": "add", "id": "A-1005", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "allocation", "what": "S1/S2/S6/S7 red claimable r0/n0 run 1 review 1, wait 27m vs work 10m, landing queue 24: cross-review RAISE10-U6-ravi-R28-R, mint owed LANE-WAKEUP/LANE-RESPOND/APPLY/FINAL100/STAMP80/UNIT-PDF copies both sides in parallel, drain landing queue without freezing streams, close or answer designs D31/D51/D52, reconcile ledger 55 vs instances 56", "evidence": "compute 16:01 git 98e39edf42 stars55 instances56 grad9 held39 blocked0 escalated0 reservoir51 picked6/60m 1/15m run1 review1 queue24; check_types 0 defects, producer 0 orphans, A-437 clean", "concept": "C236", "ts": "2026-12-18T21:13:31Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T21:14:15Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T21:14:15Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T21:15:46Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T21:15:46Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T21:15:51Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-18T21:15:51Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T21:16:36Z"}
