@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "TLDR-B1237",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1237.md",
+   "hq/lane_wakeup/TestB/20261218-1237.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 53,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1237 critique pass2 duplicate allocation",
+  "enqueued_at": 1797615676.4277456
+ },
+ {
+  "job_id": "GAPS-1236a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "hq/inbox_ravi/_alloc/r-2250.lock",
+   "hq/inbox_ravi/r-2250.md",
+   "plan/GLOSSARY.md",
+   "plan/LIFECYCLE_GAPS.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C120 version-pin gate in write() + row47 + C120 PARTIAL",
+  "enqueued_at": 1797615698.584796
+ },
+ {
+  "job_id": "ESC-ALARM-ESC-1143-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/74492.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-18 13:12 EST",
+  "enqueued_at": 1797615751.059609
+ },
+ {
+  "job_id": "SWEEP-1243",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1238-resp.md",
+   "hq/team_ravi/production-20261218-1240__production__1240.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

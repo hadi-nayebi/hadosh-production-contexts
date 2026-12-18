@@ -1,0 +1,30 @@
+session_id: 1aa53038-37b3-46ca-9cfe-52a1049ef5d6
+12:37:48 step 1 RUN date; ls OPS-LANE-WAKEUP; mkdir lane/scratch; uuid
+12:37:48 step 1 EXIT 0 stamp 20261218-1237
+12:38:07 step 2 RUN git fetch muse/sz-jobs; ls previous TestB wakeup
+12:38:09 step 2 EXIT 0 fresh head fetched, previous listed
+12:38:14 step 3 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+12:38:15 step 3 EXIT 0 asks seen/open/lens read
+12:38:32 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1237 --side ravi --claim
+12:38:52 step 4 EXIT 5 lane_wake output saved scratch/testb-1237-lanewake.txt
+12:39:11 step 5 RUN mint_critique audit OPS-LANE-RESPOND-noema-R15; read instance+pair
+12:39:12 step 5 EXIT 0 audit done
+12:39:19 step 6 RUN read R15 pair front matter/objective/sources/held/priority; census lifecycles
+12:39:20 step 6 EXIT 0 pair+census read
+12:39:29 step 7 RUN inspect CLAIMABLE/CLAIMED/IN_REVIEW ids, R15 sources/critique/skill pins, type version
+12:39:29 step 7 EXIT 0 inspected
+12:40:02 step 8 RUN verify R15 source pins vs git blob shas, targets, pair equality
+12:40:03 step 8 EXIT 0 pins/targets verified
+12:40:09 step 9 RUN census detail R13/R50/R51 lifecycle+critique passes
+12:40:09 step 9 EXIT 0 census detail read
+12:40:17 step 10 RUN jobs.py critique OPS-LANE-RESPOND-noema-R15 --pass 2 --by TestB --side ravi --verdict clean
+12:40:17 step 10 EXIT 1 critique pass2 refused already recorded
+12:40:24 step 11 RUN read R15 critique after refusal; census refresh
+12:40:24 step 11 EXIT 0 pass2 already recorded by parallel lane
+12:40:24 DECIDE critique verdict clean on evidence, record refused as duplicate; report flagged shape like 1227, do not record pass3
+12:40:34 step 12 RUN asks open count; asks add duplicate critique allocation race
+12:40:35 step 12 EXIT 0 ask added/counted
+12:41:15 step 13 RUN write TLDR plans/hq/lane_wakeup/TestB/20261218-1237.md
+12:41:15 step 13 EXIT 0 TLDR written 3816 bytes
+12:41:15 step 14 RUN jobcommit TLDR-B1237 --files TLDR session-log asks.jsonl --author ravi
+12:41:16 step 14 EXIT 0 jobcommit TLDR-B1237 queued

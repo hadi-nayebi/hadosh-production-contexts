@@ -195,6 +195,22 @@ def write(path, fm, body):
         _pr = fm.get("priority")
         if _pr is not None and _pr != "" and (isinstance(_pr, bool) or not isinstance(_pr, int)):
             raise SystemExit(f"{fm.get('instance_id')}: priority {_pr!r} is not an integer — the picker sorts int(priority) and one garbage value crashes pickup for the lane; set an integer priority (lower = first) so the order mark is readable")
+    # GAPS-1236 C120/C110: the version-pin mark, when present, must
+    # be a positive integer at write(). Census 2026-12-18 12:36:
+    # 1121 instances, type_version on 1121 (1116 int, 5 adopted
+    # digit-string "11") -- clean by convention only. Planted
+    # write() with type_version=banana/1.5/True/0/-2 all landed:
+    # picker/release compare str(pin) to the graduated version
+    # (lane_wake:249, jobs release_graduated), so a garbage pin is
+    # silently never pickable/releasable (streams 3/6) and
+    # cal_verdict safe_version drops it from calibration. Absent
+    # stays allowed (selftest/legacy fixtures); digit-string stays
+    # allowed (adopted U1-U5). Repair = pin the integer version.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        _tv = fm.get("type_version")
+        if _tv is not None and _tv != "" and not ((isinstance(_tv, int) and not isinstance(_tv, bool) and _tv >= 1)
+                or (isinstance(_tv, str) and _tv.strip().isdigit() and int(_tv) >= 1)):
+            raise SystemExit(f"{fm.get('instance_id')}: type_version {_tv!r} is not a positive integer — the picker compares the pin to the graduated version and a garbage pin is silently unpickable; pin the integer type version so the mark is readable")
     # GAPS-0036 C110: unknown lifecycle never lands through the engine.
     # Census 2026-12-18 00:36: 1021 instances, 1 PUSH80-BUILT
     # (PDF-ASSEMBLE-U11-ravi-PUSH80, hand-written) -- no OK_NEXT exit, so
@@ -3145,6 +3161,13 @@ def selftest():
     assert not os.path.exists(_wp11); ok += 1  # refusals wrote nothing
     write(_wp11, dict(_own, side="ravi", run_kind="test", priority=1), "body"); ok += 1  # integer priority lands
     write(_wp11, dict(_own, side="ravi", run_kind="test"), "body"); ok += 1  # absent priority (default 50) lands
+    # GAPS-1236 C120/C110: version-pin mark readable at write()
+    _wp12 = os.path.join(_tf.mkdtemp(), "VERMARK.md")
+    for _bad in ("banana", 1.5, True, 0, -2):
+        ok += expect_fail(write, _wp12, dict(_own, side="ravi", run_kind="test", type_version=_bad), "body")  # garbage pin refused
+    assert not os.path.exists(_wp12); ok += 1  # refusals wrote nothing
+    write(_wp12, dict(_own, side="ravi", run_kind="test", type_version=11), "body"); ok += 1  # integer pin lands
+    write(_wp12, dict(_own, run_kind="adopted", type_version="11"), "body"); ok += 1  # adopted digit-string pin lands
     # BACKLOG-W2: ESCALATED exits — rehold to HELD (exact held_on note, strikes reset)
     # and kill to INVALIDATED with reason; reasonless both refused, nothing mutated.
     _er = {"type_id": "T-FIXTURE", "instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}

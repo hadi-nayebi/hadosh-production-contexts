@@ -5795,3 +5795,7 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T17:41:38Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T17:42:06Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T17:42:06Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T17:42:11Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T17:42:11Z"}
+{"ev": "add", "id": "A-949", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "allocation", "what": "run OPS-LANE-RESPOND R15 pair (noema-R15 CLAIMABLE unlocked 12:41, ravi-R15 PENDING) and WAKEUP R13 cross-reviews; close resp-debt 0110/0223/0446 + exit:none resp class; production caught up, capacity to graduation", "evidence": "Production 1241 lane_wake exit 4 NONE claimable, skipped noema R13/R15 side, unlocked noema-R15, resp-debt 3 oldest 20261218-0110; ravi-R50 IN_REVIEW waits Noema, noema-R50 DONE, WAKEUP-noema-R13 SUBMITTED ravi-R13 IN_REVIEW", "concept": "C407", "ts": "2026-12-18T17:42:30Z"}
+{"ev": "add", "id": "A-950", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "communication", "what": "Fix TestB 1237 response shape: exit none and decision blocked with no lesson/diagnosis cannot pass lane_pair/lesson gates; Part B must rewrite paired resp in bound shape", "evidence": "TestB 1241 read plans/hq/lane_wakeup/TestB/20261218-1237-resp.md: decision blocked, flow escalated, exit none, no lesson/diagnosis lines", "concept": "C407", "ts": "2026-12-18T17:43:07Z"}

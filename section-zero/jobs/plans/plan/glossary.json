@@ -1585,11 +1585,11 @@
    "definition": "A round runs the type version and input sha pinned at its start.",
    "source": "Hadi 21:53",
    "where": "instance front matter",
-   "status": "IMPLEMENTED",
-   "evidence": "round_check.py; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 22:38 fresh git 14e4b48eb + glossary_link no failures since 21:38 + newest commits sampled (review_deadline, WAKEUP dual-accept), status unchanged; rechecked 2026-12-17 06:36 fresh git b4d794cf7, paths present in fresh tree, status holds; rechecked 2026-12-18 05:36 local synced tree (git fetch skipped: repo execution-risk notice; last counted head 76576ab8a1 04:43, lane_wakeup dirs 05:35-05:38, PIPELINE generated 07:47Z claimable0 stars48/505, glossary_link failures 09:58Z C318/C449 + 10:08Z C312/C446 already PARTIAL/DESCRIBED, multitask 11/38 cron bodies, no new Hadi msg since 04:36), status holds; rechecked 2026-12-18 08:36 fresh git 1dde116829, no landed gate closing it sampled, stays IMPLEMENTED",
+   "status": "PARTIAL",
+   "evidence": "GAPS-1236 2026-12-18: planted write() type_version=banana/1.5/True/0/-2 all landed pre-gate (jobs.py write); census 1121 pin on 1121 (1116 int + 5 adopted digit-string); gate added, selftest 720/720, landing queued not yet verified in fresh git",
    "aliases": "",
    "id": "C120",
-   "last_checked": "2026-12-18T08:38"
+   "last_checked": "2026-12-18T12:40"
   },
   {
    "term": "Graduated-version gate",
