@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U6-noema-R46
 type_version: 17
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'LEGIBILITY test round 46 unit-06 at v17: judge RAISE10-raised PDF plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf sha256 10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb,
   produced by DONE PDF-RAISE10-U6-ravi-R21; per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 10 lettered panels, 0 silent, 4 pages, PatrickHand-Regular only. Aspect: post-raise smallest
@@ -254,12 +254,22 @@ history:
 - 2026-12-18T14:34:00+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0695
 - 2026-12-18T14:34:00+00:00 CLAIMED->RUNNING renders 4 pages width400 read cold cover score withheld captions legible phone size
 - 2026-12-18T14:34:00+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U6-noema-R46/checklist.json 10/10 pass fail_count 0 verdict pass caption_px 8.06 normalised 21.77 vs V43 min 9 sole PatrickHand-Regular embedded subset pdf_sha 10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb
+- 2026-12-18T14:35:50+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0700 non-maker, seal sampled 5 claims 0 wrong renders cold: pair ravi-R46 DONE identical input_sha 69e0efaf; checklist pdf_sha 10ad5e30 bound to mint-written raise10 record and sha256 recomputed from unit-06.pdf; 10/10 lettered panels pass fail_count 0 verdict pass panel_ids equal fill 0 silent; caption_px 8.06 at width 400 normalised 21.77 vs V43 min 9 lettering PatrickHand-Regular not banned; renders viewed cold 4 pages cover score withheld captions legible phone size dark-on-white below plates (houseboat-cutter size-age-speed, three dimensions, slot-machine, house-cluster, no truncation) sole PatrickHand-Regular embedded subset
 held_since: ''
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: ''
 kill_at: ''
 killed_count: 1
 seal_output: plans/job_instances/PDF-LEGIBILITY-U6-noema-R46/checklist.json
+side_review:
+  by: noema-pipeline-next0700
+  verdict: 'yes'
+  evidence: pair ravi-R46 DONE identical input_sha 69e0efaf; checklist pdf_sha 10ad5e30 bound to mint-written raise10 record and sha256 recomputed from unit-06.pdf; 10/10 lettered panels pass fail_count 0 verdict pass panel_ids equal fill 0 silent; caption_px 8.06 at width 400 normalised 21.77 vs V43 min 9 lettering PatrickHand-Regular not banned; renders viewed cold 4 pages cover score withheld captions legible phone size dark-on-white below plates (houseboat-cutter size-age-speed, three dimensions, slot-machine, house-cluster, no truncation) sole PatrickHand-Regular embedded subset
+  at: '2026-12-18T14:35:50+00:00'
+side_reviews:
+- by: noema-pipeline-next0700
+  verdict: 'yes'
+  at: '2026-12-18T14:35:50+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
