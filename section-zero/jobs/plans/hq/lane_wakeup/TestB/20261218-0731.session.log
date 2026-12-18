@@ -1,0 +1,10 @@
+session_id: worker-testb-20261218-0731-f72d7e93
+07:32:36 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v15 + prev 0730 TLDR/resp
+07:32:36 step 1 EXIT 0 fresh head be100cebd4, resp-debt clear
+07:32:36 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-testb-lane-tldr
+07:32:36 step 2 EXIT 0 lens communication, open asks in scratch
+07:32:36 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0731 --side ravi --claim
+07:33:13 step 3 EXIT 4 NONE claimable: 5 UNIT-PDF lead-only mint-on-empty, sole candidate PDF-LEGIBILITY-U7-ravi-R40 own-side SUBMITTED
+07:33:13 DECIDE picked none MINIMAL; no owed review/xrev/pass2 offered by picker; repeat ask A-720 not re-minted
+07:33:13 step 4 RUN write TLDR 20261218-0731.md + jobcommit TLDR-B0731
+07:33:13 step 4 EXIT 0 TLDR written
