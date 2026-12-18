@@ -123,7 +123,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U4S1P4-noema-CAL2
 type_version: 11
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'PANEL-IMAGE v11 CAL2 (supersedes v9 PENDING CAL, critique C9 pinned v9<current v11 + C46 unpinned sources; draft PDF-SEG-DRAFT-U4S1-noema-CAL DONE v18, sources sha-pinned) panel P4 unit-04 S1,
   ref_kind draft_brief from PDF-SEG-DRAFT-U4S1-noema-CAL (same chain kind as Ravi v8 CAL, paired evidence); compare to approved U4 page 2 panel P4; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54;
@@ -236,29 +236,36 @@ critique:
   by: ravi-w9
   at: '2026-12-17T21:40:15+00:00'
   verdict: flagged
-  note: 'W9 pass1 flagged C3-by-design: calibration chain inputs are side-specific (own SEG-CONTEXT/SEG-DRAFT CAL), anchor objective thresholds identical; current version, sources pinned where producer DONE, ravi panels HELD until ravi draft CAL2 DONE then repin'
+  note: 'W9 pass1 flagged C3-by-design: calibration chain inputs are side-specific (own SEG-CONTEXT/SEG-DRAFT CAL), anchor objective thresholds identical; current version, sources pinned where producer
+    DONE, ravi panels HELD until ravi draft CAL2 DONE then repin'
   side: ravi
 - pass: 2
   by: Production
   at: '2026-12-17T23:12:27+00:00'
   verdict: flagged
-  note: 'Production 1809 pass2: audit PENDING p1 C3 pair ravi-CAL2 pins different inputs input_sha 1f52aa7d vs fb704e5a; noema v11 current, 7/7 source pins match blob, draft noema-CAL DONE; ravi pair HELD on PDF-SEG-DRAFT-U4S1-ravi-CAL2 PENDING (its draft/brief/prompt unpinned/absent in sources) so pair cannot run same-input together; calibration objective says same chain kind paired evidence, audit C3 has no calibration exception - resolve design or remint same-input before claimable'
+  note: 'Production 1809 pass2: audit PENDING p1 C3 pair ravi-CAL2 pins different inputs input_sha 1f52aa7d vs fb704e5a; noema v11 current, 7/7 source pins match blob, draft noema-CAL DONE; ravi pair HELD
+    on PDF-SEG-DRAFT-U4S1-ravi-CAL2 PENDING (its draft/brief/prompt unpinned/absent in sources) so pair cannot run same-input together; calibration objective says same chain kind paired evidence, audit
+    C3 has no calibration exception - resolve design or remint same-input before claimable'
   side: ravi
 - pass: 3
   by: ravi-sprint1822-pass2
   at: '2026-12-17T23:30:14+00:00'
   verdict: flagged
-  note: 'sprint1822 pass3 audit: C3 paired ravi-CAL2 pins different inputs, input_sha 1f52aa7d7fd3 vs fb704e5a1c4d, so pair is not same-input; v11 current, sources pinned/exist, priority 30, PDF-focus calibration objective distinct, held_on empty PENDING; flag for same-input remint or settled calibration exception, do not approve'
+  note: 'sprint1822 pass3 audit: C3 paired ravi-CAL2 pins different inputs, input_sha 1f52aa7d7fd3 vs fb704e5a1c4d, so pair is not same-input; v11 current, sources pinned/exist, priority 30, PDF-focus calibration
+    objective distinct, held_on empty PENDING; flag for same-input remint or settled calibration exception, do not approve'
   side: ravi
 - pass: 4
   by: Context
   at: '2026-12-18T02:25:41+00:00'
   verdict: flagged
-  note: 'Context 2124 pass4: audit C3 paired ravi-CAL2 pins different inputs input_sha 1f52aa7d vs fb704e5a partner HELD on own draft chain; v11 both, standards cd3798bd same; same-input star impossible as minted, remint/repin same pinned draft inputs both sides'
+  note: 'Context 2124 pass4: audit C3 paired ravi-CAL2 pins different inputs input_sha 1f52aa7d vs fb704e5a partner HELD on own draft chain; v11 both, standards cd3798bd same; same-input star impossible
+    as minted, remint/repin same pinned draft inputs both sides'
   side: ravi
 minted_by: noema
 history:
 - 2026-12-17T21:37:58+00:00 PLANNED->PENDING minted
+- '2026-12-18T02:37:55+00:00 PENDING->INVALIDATED batch flaw delete TLDR-2130b: open unclaimed, paired draft_brief inputs side-specific input_sha differ both sides, ravi HELD on own draft chain, same-input
+  pair impossible (Context-2128 pass5); remint CAL3 approved_panel same input both sides'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

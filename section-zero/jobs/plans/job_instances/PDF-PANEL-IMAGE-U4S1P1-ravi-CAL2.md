@@ -123,7 +123,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U4S1P1-ravi-CAL2
 type_version: 11
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: PDF-SEG-DRAFT-U4S1-ravi-CAL2,plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/draft.json,plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/briefs/P1.txt,plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/briefs/P1.prompt.txt
 objective: 'PANEL-IMAGE v11 CAL2 (supersedes v9 PENDING CAL, critique C9 pinned v9<current v11 + C46 unpinned sources; draft PDF-SEG-DRAFT-U4S1-ravi-CAL2 DONE v18, sources sha-pinned) panel P1 unit-04 S1,
   ref_kind draft_brief from PDF-SEG-DRAFT-U4S1-ravi-CAL2 (same chain kind as Ravi v8 CAL, paired evidence); compare to approved U4 page 2 panel P1; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54;
@@ -233,12 +233,15 @@ critique:
   by: ravi-w9
   at: '2026-12-17T21:40:10+00:00'
   verdict: flagged
-  note: 'W9 pass1 flagged C3-by-design: calibration chain inputs are side-specific (own SEG-CONTEXT/SEG-DRAFT CAL), anchor objective thresholds identical; current version, sources pinned where producer DONE, ravi panels HELD until ravi draft CAL2 DONE then repin'
+  note: 'W9 pass1 flagged C3-by-design: calibration chain inputs are side-specific (own SEG-CONTEXT/SEG-DRAFT CAL), anchor objective thresholds identical; current version, sources pinned where producer
+    DONE, ravi panels HELD until ravi draft CAL2 DONE then repin'
   side: ravi
 minted_by: ravi
 history:
 - 2026-12-17T21:38:03+00:00 PLANNED->PENDING minted
 - 2026-12-17T21:38:39+00:00 PENDING->HELD waiting PDF-SEG-DRAFT-U4S1-ravi-CAL2,plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/draft.json,plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/briefs/P1.txt,plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/briefs/P1.prompt.txt
+- '2026-12-18T02:36:54+00:00 HELD->INVALIDATED batch flaw delete TLDR-2130b: open unclaimed, paired draft_brief inputs side-specific input_sha differ both sides, ravi HELD on own draft chain, same-input
+  pair impossible (Context-2128 pass5); remint CAL3 approved_panel same input both sides'
 held_count: 1
 ---
 

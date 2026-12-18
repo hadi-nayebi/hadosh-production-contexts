@@ -123,7 +123,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-u4p2-P2-ravi-CAL2
 type_version: 11
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'PANEL-IMAGE v11 CAL2 approved_panel panel P2 unit-04 page 2 (ravi side, same input both sides): remake approved panel, composition from composition_ref plans/context/units/panel-refs/u4p2-P2-ref.png,
   balloons/cards/labels overlaid from approved pixels, no look score (D41). CALIBRATION C173 (Hadi 2026-12-16 12:53+13:54; no star, no production): current-version calibration round scored by cal_verdict
@@ -231,17 +231,22 @@ critique:
   by: sprint2106
   at: '2026-12-18T02:24:33+00:00'
   verdict: clean
-  note: 'pass1 remint: delete+remint of n-2722 pass2-flagged pre-TLDR-2016b copy; skill_path+skill_sha pinned at mint equal to noema pair copy, input_sha identical pair, same fill/objective/priority 30, C173 calibration; pass2 owed noema'
+  note: 'pass1 remint: delete+remint of n-2722 pass2-flagged pre-TLDR-2016b copy; skill_path+skill_sha pinned at mint equal to noema pair copy, input_sha identical pair, same fill/objective/priority 30,
+    C173 calibration; pass2 owed noema'
   side: ravi
 - pass: 2
   by: noema-pipeline-next2345
   at: '2026-12-18T02:30:49+00:00'
   verdict: flagged
-  note: 'pass2 noema targeted FLAGGED: PDF-PANEL-IMAGE-u4p2-P2-ravi-CAL2 pri30 C173 calibration remint; input_sha c39359fe identical noema pair copy, source pins exact fresh, pass1 clean, no MISSING, BUT skill_sha 47434c0c59c6 does not match sha256 90398693e70a of landed skill file - D19 pin stale, stays PENDING, no CLAIMABLE flip faked; owner repin both copies to landed skill sha256 or delete+remint clean, then pass3; mint skill-pin gate must hash landed file'
+  note: 'pass2 noema targeted FLAGGED: PDF-PANEL-IMAGE-u4p2-P2-ravi-CAL2 pri30 C173 calibration remint; input_sha c39359fe identical noema pair copy, source pins exact fresh, pass1 clean, no MISSING, BUT
+    skill_sha 47434c0c59c6 does not match sha256 90398693e70a of landed skill file - D19 pin stale, stays PENDING, no CLAIMABLE flip faked; owner repin both copies to landed skill sha256 or delete+remint
+    clean, then pass3; mint skill-pin gate must hash landed file'
   side: noema
 minted_by: ravi
 history:
 - 2026-12-18T02:23:38+00:00 PLANNED->PENDING minted
+- '2026-12-18T02:36:39+00:00 PENDING->INVALIDATED batch flaw delete TLDR-2130b: open unclaimed PENDING, skill_sha 47434c0c stale vs landed skill sha256 90398693 (n-2729 pass2 flagged); remint CAL3 clean,
+  never hand-repair (Hadi batch rule)'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

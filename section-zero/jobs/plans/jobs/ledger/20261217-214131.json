@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "TLDR-2136",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-2136-resp.md",
+   "hq/lane_wakeup/Context/20261217-2136-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2136",
+  "enqueued_at": 1797561632.5619888
+ },
+ {
+  "job_id": "TLDR-2130b",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P1-ravi-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P2-ravi-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P3-ravi-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P4-noema-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P4-ravi-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P1-noema-CAL3.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P2-noema-CAL3.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-CAL3.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P3-noema-CAL3.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P4-noema-CAL3.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P4-ravi-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P4-ravi-CAL3.md"
+  ],
+  "deletes": [],
+  "lines_added": 2308,
+  "lines_removed": 36,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "batch delete 12 open flawed CAL2 PANEL (stale-pin flag + U4S1 side-specific inputs) and remint 8 CAL3 approved_panel pairs pass1 clean; skill_sha 47434c0c is injected-body hash, whole-file 90398693 differs by contested parking",
+  "enqueued_at": 1797561633.078638
+ },
+ {
+  "job_id": "SWEEP-2141",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2133-resp.md",
+   "hq/team_ravi/production-20261217-2138__production__2138.md",
+   "hq/team_ravi/testb-20261217-2138__testb__2138.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

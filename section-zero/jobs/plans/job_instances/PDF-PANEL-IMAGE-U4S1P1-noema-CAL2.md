@@ -123,7 +123,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U4S1P1-noema-CAL2
 type_version: 11
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'PANEL-IMAGE v11 CAL2 (supersedes v9 PENDING CAL, critique C9 pinned v9<current v11 + C46 unpinned sources; draft PDF-SEG-DRAFT-U4S1-noema-CAL DONE v18, sources sha-pinned) panel P1 unit-04 S1,
   ref_kind draft_brief from PDF-SEG-DRAFT-U4S1-noema-CAL (same chain kind as Ravi v8 CAL, paired evidence); compare to approved U4 page 2 panel P1; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54;
@@ -236,35 +236,42 @@ critique:
   by: ravi-w9
   at: '2026-12-17T21:40:09+00:00'
   verdict: flagged
-  note: 'W9 pass1 flagged C3-by-design: calibration chain inputs are side-specific (own SEG-CONTEXT/SEG-DRAFT CAL), anchor objective thresholds identical; current version, sources pinned where producer DONE, ravi panels HELD until ravi draft CAL2 DONE then repin'
+  note: 'W9 pass1 flagged C3-by-design: calibration chain inputs are side-specific (own SEG-CONTEXT/SEG-DRAFT CAL), anchor objective thresholds identical; current version, sources pinned where producer
+    DONE, ravi panels HELD until ravi draft CAL2 DONE then repin'
   side: ravi
 - pass: 2
   by: sprint1753-pass2
   at: '2026-12-17T22:59:03+00:00'
   verdict: flagged
-  note: 'pass2 audit 17:55: C3 paired ravi copy pins different inputs / input_sha differs, so pair does not run same input; batch flaw across CAL2 panels, flag for delete+remint under same-input gate, do not approve'
+  note: 'pass2 audit 17:55: C3 paired ravi copy pins different inputs / input_sha differs, so pair does not run same input; batch flaw across CAL2 panels, flag for delete+remint under same-input gate, do
+    not approve'
   side: ravi
 - pass: 3
   by: Production
   at: '2026-12-17T23:15:12+00:00'
   verdict: flagged
-  note: 'pass3: audit PENDING p2 C3 paired ravi CAL2 pins different inputs input_sha 278acbf1 vs 7fe49c6e; noema v11 current, dep draft DONE, ravi pair HELD on PENDING ravi draft CAL2; same CAL2 pair-input design as A-505, flagged not clean'
+  note: 'pass3: audit PENDING p2 C3 paired ravi CAL2 pins different inputs input_sha 278acbf1 vs 7fe49c6e; noema v11 current, dep draft DONE, ravi pair HELD on PENDING ravi draft CAL2; same CAL2 pair-input
+    design as A-505, flagged not clean'
   side: ravi
 - pass: 4
   by: ravi-sprint1822-pass2
   at: '2026-12-17T23:30:14+00:00'
   verdict: flagged
-  note: 'sprint1822 pass4 audit: C3 paired ravi-CAL2 pins different inputs, input_sha 278acbf1b7a6 vs 7fe49c6e40ad, so pair is not same-input; v11 current, sources pinned/exist, priority 30, PDF-focus calibration objective distinct, held_on empty PENDING; flag for same-input remint or settled calibration exception, do not approve'
+  note: 'sprint1822 pass4 audit: C3 paired ravi-CAL2 pins different inputs, input_sha 278acbf1b7a6 vs 7fe49c6e40ad, so pair is not same-input; v11 current, sources pinned/exist, priority 30, PDF-focus calibration
+    objective distinct, held_on empty PENDING; flag for same-input remint or settled calibration exception, do not approve'
   side: ravi
 - pass: 5
   by: Context
   at: '2026-12-18T02:30:48+00:00'
   verdict: flagged
-  note: 'Context 2128 pass5: audit C3 paired ravi-CAL2 pins different inputs input_sha 278acbf1 vs 7fe49c6e partner HELD on own draft chain; v11 both, standards cd3798bd same, priority 30 both; same-input pair impossible as minted, delete+remint/repin same pinned draft inputs both sides or settle calibration C3 exception in audit'
+  note: 'Context 2128 pass5: audit C3 paired ravi-CAL2 pins different inputs input_sha 278acbf1 vs 7fe49c6e partner HELD on own draft chain; v11 both, standards cd3798bd same, priority 30 both; same-input
+    pair impossible as minted, delete+remint/repin same pinned draft inputs both sides or settle calibration C3 exception in audit'
   side: ravi
 minted_by: noema
 history:
 - 2026-12-17T21:37:32+00:00 PLANNED->PENDING minted
+- '2026-12-18T02:37:00+00:00 PENDING->INVALIDATED batch flaw delete TLDR-2130b: open unclaimed, paired draft_brief inputs side-specific input_sha differ both sides, ravi HELD on own draft chain, same-input
+  pair impossible (Context-2128 pass5); remint CAL3 approved_panel same input both sides'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
