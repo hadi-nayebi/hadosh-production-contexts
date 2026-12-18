@@ -1,0 +1,97 @@
+{
+ "panels": [
+  {
+   "panel_id": "P1",
+   "beat_ids": [
+    "B036"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P1",
+     "text": "You guessed it again."
+    }
+   ],
+   "effect": "High overhead view of the warm workshop tray: the speedboat rests at its mark with an orange-brown arrow, a houseboat chip waits at the right, and the camera begins to drop.",
+   "purpose": "open Unit 4 by adding speed as the third number on the tray, so size and history gain the axis the rest of the unit argues from",
+   "panel_brief": "Purpose: open Unit 4 by adding speed as the third number on the tray, so size and history gain the axis the rest of the unit argues from. One continuous full-frame scene, no sub-panels and no collage: camera looks down from high above on a warm illustrated workshop tray, a small speedboat standing at its mark with one orange-brown arrow, a houseboat chip at the right edge, two plain unlabelled direction lines along the tray edges, every surface blank.",
+   "axis_labels": [
+    "Size",
+    "History",
+    "[6, 2]"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2/briefs/P1.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2/briefs/P1.prompt.txt"
+  },
+  {
+   "panel_id": "P2",
+   "beat_ids": [
+    "B036"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P2",
+     "text": "We need a third number, pointing straight up from the tray."
+    }
+   ],
+   "effect": "One smooth camera drop from overhead to low table height as a written grid lifts off the tray as a floating teal-blue wireframe and a short vertical line rises at the tray centre, window soft behind.",
+   "purpose": "open Unit 4 by adding speed as the third number on the tray, so size and history gain the axis the rest of the unit argues from",
+   "panel_brief": "Purpose: open Unit 4 by adding speed as the third number on the tray, so size and history gain the axis the rest of the unit argues from. One continuous full-frame scene, no sub-panels and no collage: low table-height view across the warm workshop tray, a teal-blue wireframe grid lifting and floating above the tray surface, one short plain vertical line rising from the tray centre, the speedboat and houseboat resting on the tray, a soft out-of-focus window behind, every surface blank.",
+   "axis_labels": [
+    "Size",
+    "History",
+    "[6, 2, 0]"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2/briefs/P2.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2/briefs/P2.prompt.txt"
+  },
+  {
+   "panel_id": "P3",
+   "beat_ids": [
+    "B037"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P3",
+     "text": "Let this grid mark a reference speed."
+    }
+   ],
+   "effect": "The floating grid hangs high over the tray as a reference level: the speedboat is lifted above it, the houseboat hangs just below it, and thin guide lines drop to the vertical line at the centre.",
+   "purpose": "open Unit 4 by adding speed as the third number on the tray, so size and history gain the axis the rest of the unit argues from",
+   "panel_brief": "Purpose: open Unit 4 by adding speed as the third number on the tray, so size and history gain the axis the rest of the unit argues from. One continuous full-frame scene, no sub-panels and no collage: warm workshop tray below, a teal-blue wireframe grid floating high above it, a small speedboat lifted clearly above the grid, a houseboat hanging just below the grid, thin plain guide lines dropping from both boats toward one vertical line at the centre, every surface blank.",
+   "axis_labels": [
+    "Size",
+    "History",
+    "[6, 2, 3]",
+    "SPEED \u2191"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2/briefs/P3.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2/briefs/P3.prompt.txt"
+  },
+  {
+   "panel_id": "P4",
+   "beat_ids": [
+    "B037"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P4",
+     "text": "The speedboat points above it."
+    },
+    {
+     "panel_id": "P4",
+     "text": "The slower houseboat points below."
+    }
+   ],
+   "effect": "Speedboat held above the floating grid and slower houseboat held below it, both tied by thin guide lines to the central vertical line over the tray.",
+   "purpose": "open Unit 4 by adding speed as the third number on the tray, so size and history gain the axis the rest of the unit argues from",
+   "panel_brief": "Purpose: open Unit 4 by adding speed as the third number on the tray, so size and history gain the axis the rest of the unit argues from. One continuous full-frame scene, no sub-panels and no collage: warm workshop tray below, teal-blue wireframe grid floating above it, speedboat clearly above the grid and houseboat clearly below it, thin plain guide lines tying both boats to one vertical line at the centre, every surface blank.",
+   "axis_labels": [
+    "Size",
+    "History",
+    "SPEED \u2191"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2/briefs/P4.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2/briefs/P4.prompt.txt"
+  }
+ ]
+}

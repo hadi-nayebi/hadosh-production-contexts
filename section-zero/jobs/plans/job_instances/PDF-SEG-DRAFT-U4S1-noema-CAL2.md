@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U4S1-noema-CAL2
 type_version: 18
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-SEG-DRAFT draft unit-04 S1 panels P1,P2,P3,P4 (B036,B036,B037,B037) from PDF-SEG-CONTEXT-U4S1-noema-CAL; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production):
   expected output is the same kind as approved Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster comic panels, hand-lettered speech balloons drawn on the art (no typed
@@ -158,10 +158,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-maker_run: ''
+maker_run: noema-pipeline-next0460
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T11:09:27+00:00'
+own_minutes: 6
 attempts: 4
 side: noema
 priority: 30
@@ -230,6 +230,9 @@ history:
 - '2026-12-18T10:08:09+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next0390 third claim expiry past kill_at, claimer Learning-0407 no seal, draft.json/briefs absent fresh head, never merge partial; cause claim-without-execution-session third time (Forward-1809, Forward-0045 lane_wake read-as-text, Learning-0407) despite BLOCKED held_on same-wake-execution condition, type/input not fault (pair ravi CAL2 DONE, critique clean, skill pinned); change BLOCKED escalated, reactivate only main-pipeline same-wake executing session, lane claims refused until picker executes lane_wake'
 - '2026-12-18T10:08:09+00:00 KILLED->BLOCKED held_on ESCALATED third claim expiry: reactivate only main-pipeline same-wake executing session, never merge partial'
 - '2026-12-18T11:05:28+00:00 BLOCKED->CLAIMABLE inputs ready reactivate noema-pipeline-next0455 claim fields cleared held_on cleared, pair PDF-SEG-DRAFT-U4S1-ravi-CAL2 DONE, critique pass2 clean v18, source pins context/segments/transcript oid exact fresh STANDARDS.draft volatile repin 639904e5b24e->0223e06ee19c, skill_sha ebec009fc4c8 injected-body verified recomputed equal both copies, targets absent fresh; change main-pipeline same-wake executing session next unit, lane claims refused, never merge partial (third claim expiry Learning-0407, no seal)'
+- 2026-12-18T11:09:27+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0460 main-pipeline same-wake executing session
+- 2026-12-18T11:09:27+00:00 CLAIMED->RUNNING
+- 2026-12-18T11:09:27+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2/draft.json
 attempt_history:
 - id: PDF-SEG-DRAFT-U4S1-noema-CAL2
   by: Forward-0045
@@ -240,14 +243,15 @@ attempt_history:
 changes:
 - 'blocked-clear 04:05 wake: reactivate per held_on diagnosis - different worker executes in same wake with lane_wake.py executed not read as text, never merge partial (draft.json/briefs absent at kill),
   inputs unchanged critique clean, pair ravi CAL2 DONE'
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+claimed_by: noema-pipeline-next0460
+claimed_at: '2026-12-18T11:09:27+00:00'
+kill_at: '2026-12-18T11:29:27+00:00'
 chain_strikes: 0
 skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
 skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
-claimed_head: ''
+claimed_head: 5c3a633b5397e2788edfe159bf7f9bf6eee3f3af
+seal_output: plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2/draft.json
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 
