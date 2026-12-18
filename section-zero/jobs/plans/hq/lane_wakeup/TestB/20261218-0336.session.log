@@ -1,0 +1,18 @@
+session_id: sz-testb-20261218-0336-aae89642a2a6
+03:36:32 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:36:36 step 1 EXIT 0 fresh fetch ok
+03:36:59 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+03:37:00 step 2 EXIT 0 asks seen/open/lens captured
+03:37:15 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0336 --side ravi --claim
+03:37:21 step 3 EXIT 0 lane_wake captured
+03:38:27 step 4 RUN python3 rerun 6 deliverable checks from PDF-LEGIBILITY-U14-noema-R35 front matter; sha256sum pdf; pdfinfo; pdffonts; render dims; partner panel compare
+03:38:29 step 4 EXIT 0 review checks captured
+03:39:08 step 5 RUN python3 scan job_instances lifecycle/side/run_kind/critique for streams and owed reviews; count open asks
+03:39:09 step 5 EXIT 0 scan captured
+03:41:25 DECIDE cross-review evidence verdict yes: 6/6 checks, partner panels equal, captions legible; worker does not stamp, agent stamps
+03:41:25 step 6 RUN write TLDR 20261218-0336.md review pick
+03:41:59 step 6 EXIT 0 TLDR written
+03:41:59 step 7 RUN OPS-LANE-WAKEUP deliverable1 check on TLDR 20261218-0336.md
+03:41:59 step 7 EXIT 0 bound-line check
+03:42:17 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0336 "TestB wakeup 0336 cross-review PDF-LEGIBILITY-U14-noema-R35" --files plans/hq/lane_wakeup/TestB/20261218-0336.md plans/hq/lane_wakeup/TestB/20261218-0336.session.log --author ravi
+03:42:18 step 8 EXIT 0 jobcommit queued TLDR-B0336

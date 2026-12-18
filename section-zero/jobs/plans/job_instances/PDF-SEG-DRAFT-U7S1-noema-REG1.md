@@ -228,6 +228,13 @@ skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: ''
 killed_count: 1
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-18T08:42:50+00:00'
+  verdict: flagged
+  note: 'Production 0340 pass1: audit C3 pair ravi-REG1 DONE pins STANDARDS.draft.json adc2efa6 vs noema 639904e5 (not same input; 03:39Z reactivate repinned only noema copy), C9 pinned v18 < current v19 (objective says current v18), C45 minted_by/writer None so pass2 non-minting cannot bind; context/segments/transcript shas match pair, dep SEG-CONTEXT-U7S1-ravi-R4 DONE, held_on empty exact'
+  side: ravi
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
