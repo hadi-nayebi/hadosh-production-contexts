@@ -1,0 +1,14 @@
+session_id: prod-worker-20261217-2146-126155
+21:46:58 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+21:47:02 step 1 EXIT 0 fresh git fetch muse/sz-jobs
+21:47:13 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+21:47:13 step 2 EXIT 0 asks seen/open/lens above
+21:47:26 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2146 --side ravi --run-kind production --claim
+21:47:34 step 3 EXIT 4 lane_wake output in scratch/prod-wake-claim.txt
+21:47:45 step 4 RUN grep production/submitted counts + CAL3 critique state
+21:47:45 step 4 EXIT 0 counts above
+21:48:23 step 5 RUN write TLDR 20261217-2146.md with asks open re-print
+21:48:23 step 5 EXIT 0 TLDR written
+21:48:35 DECIDE caught up not starved, no MINT ask, capacity to graduation (Hadi 19:00)
+21:48:35 step 6 RUN python3 plans/context/jobcommit.py TLDR-P2146 ... --files TLDR log asks.jsonl --author ravi
+21:48:36 step 6 EXIT 0 jobcommit above

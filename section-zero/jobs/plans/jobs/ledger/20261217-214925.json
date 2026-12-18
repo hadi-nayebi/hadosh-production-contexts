@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-P2146",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-2146.md",
+   "hq/lane_wakeup/Production/20261217-2146.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 83,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 2146 picked none caught up",
+  "enqueued_at": 1797562116.2762494
+ },
+ {
+  "job_id": "TLDR-2146",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-2145-resp.md",
+   "hq/lane_wakeup/TestB/20261217-2145-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2145 blocked",
+  "enqueued_at": 1797562123.2914665
+ },
+ {
+  "job_id": "SWEEP-2149",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2142-resp.md",
+   "hq/team_ravi/production-20261217-2146__production__2146.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
