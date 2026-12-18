@@ -1,0 +1,60 @@
+[
+ {
+  "job_id": "TLDR-2124",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2124-resp.md",
+   "hq/lane_wakeup/Context/20261217-2124-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2124",
+  "enqueued_at": 1797560911.7785342
+ },
+ {
+  "job_id": "TLDR-2106e",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2080.lock",
+   "hq/inbox_ravi/r-2080.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint note r-2080 asks A-583..585 close A-548",
+  "enqueued_at": 1797560933.931723
+ },
+ {
+  "job_id": "SWEEP-2129",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2120-resp.md",
+   "hq/team_ravi/production-20261217-2127__production__2127.md",
+   "hq/team_ravi/testb-20261217-2127__testb__2127.md",
+   "plan/DESIGN_LOG.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/GLOSSARY.md",
+   "plan/deviation_queue.json"
+  ],
+  "deletes": [],
+  "lines_added": 57,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

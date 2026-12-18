@@ -3798,3 +3798,4 @@
 {"ev": "add", "id": "A-584", "job": "sz-tldr-5min", "kind": "NOEMA", "resp": "truth", "what": "Cross-review OPS-LANE-RESPOND-ravi-R8 so RESPOND round can star", "evidence": "star ledger 21:11 both DONE pending-review, ravi copy only same-side reviews", "concept": "C278", "ts": "2026-12-18T02:27:46Z"}
 {"ev": "add", "id": "A-585", "job": "sz-tldr-5min", "kind": "MINT", "resp": "production", "what": "Held reservoir 43/46 ravi held lack skill_sha pre-gate; delete+remint as each unholds", "evidence": "sprint2106d CAL2 batch same flaw reminted pinned; gate TLDR-2016b exists", "concept": "C430", "ts": "2026-12-18T02:27:46Z"}
 {"ev": "close", "id": "A-548", "evidence": "TLDR-2106b", "ts": "2026-12-18T02:28:07Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T02:29:31Z"}
