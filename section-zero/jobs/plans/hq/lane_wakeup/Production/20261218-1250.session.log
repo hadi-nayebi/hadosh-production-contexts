@@ -1,0 +1,55 @@
+session_id: prod-20261218-1250-7a1e9c42
+12:51:03 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+12:51:12 step 1 EXIT 0 d3238d7951 n-2934 pipeline execute LEGIBILITY U10-noema-R51 SUBMITTED answering r-2253
+12:51:12 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+12:51:12 step 2 EXIT 0 seen
+12:51:12 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr | head -n 60
+12:51:12 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it 
+12:51:12 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+12:51:12 step 4 EXIT 0 communication
+12:51:18 step 5 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/asks1250.txt; wc -l ~/workspace/scratch/asks1250.txt; head -n 2 ~/workspace/scratch/asks1250.txt; tail -n 3 ~/workspace/scratch/asks1250.txt
+12:51:18 step 5 EXIT 0 180 /home/hatch/workspace/scratch/asks1250.txt
+12:51:18 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1250 --side ravi --run-kind production --claim; echo lane_wake_exit=$?
+12:51:28 step 6 EXIT 0 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+12:51:43 step 7 RUN python3 - <<'PYEOF'
+import glob,re,collections
+c=collections.Counter(); prod=collections.Counter(); interesting=[]
+for f in glob.glob('plans/job_instances/*.md'):
+    t=open(f,errors='ignore').read(4000)
+    fm=t.split('---')[1] if t.startswith('---') and t.count('---')>=2 else ''
+    def g(k):
+        m=re.search(rf'^{k}:\s*(.*)$',fm,re.M); return m.group(1).strip().strip(chr(39)+chr(34)) if m else ''
+    lc,rk,side=g('lifecycle'),g('run_kind'),g('side')
+    c[(rk,lc)]+=1
+    if rk=='production': prod[lc]+=1
+    if lc in ('SUBMITTED','IN_REVIEW','CLAIMABLE') and any(x in f for x in ('R51','R15','R13','R50')):
+        interesting.append((f.split('/')[-1],rk,lc,side,g('claimed_by'),g('side_review'),g('review')))
+print('production',dict(prod))
+print('all submitted/inreview/claimable',[(k,v) for k,v in sorted(c.items()) if k[1] in ('SUBMITTED','IN_REVIEW','CLAIMABLE')])
+for i in sorted(interesting): print(i)
+PYEOF
+12:51:45 step 7 EXIT 0 production {}
+12:51:45 step 8 RUN ls plans/hq/lane_wakeup/Production/20261218-0110* plans/hq/lane_wakeup/Production/20261218-0223* plans/hq/lane_wakeup/Production/20261218-0446* 2>&1; ls plans/hq/lane_wakeup/Production/20261218-1247*
+12:51:45 step 8 EXIT 0 plans/hq/lane_wakeup/Production/20261218-0110.md
+12:52:12 step 9 RUN grep -H -E '^(instance_id|run_kind|lifecycle|side|claimed_by|side_review|review):' plans/job_instances/PDF-LEGIBILITY-U10-noema-R51.md plans/job_instances/OPS-LANE-RESPOND-noema-R15.md plans/job_instances/OPS-LANE-RESPOND-ravi-R15.md plans/job_instances/OPS-LANE-WAKEUP-noema-R13.md plans/job_instances/OPS-LANE-WAKEUP-ravi-R13.md 2>&1
+12:52:12 step 9 EXIT 0 plans/job_instances/PDF-LEGIBILITY-U10-noema-R51.md:instance_id: PDF-LEGIBILITY-U10-noema-R51
+12:52:12 step 10 RUN grep -h '^run_kind:' plans/job_instances/*.md | sort | uniq -c; grep -l '^run_kind: production' plans/job_instances/*.md | wc -l
+12:52:12 step 10 EXIT 0 5 run_kind: adopted
+12:52:18 step 11 RUN python3 -c "
+import glob,re,collections
+prod=collections.Counter(); sub=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read()
+ def g(k):
+  m=re.search(r'^'+k+r':\s*(.*)$',t,re.M); return m.group(1).strip().strip(chr(39)) if m else ''
+ if g('run_kind')=='production':
+  prod[g('lifecycle')]+=1
+  if g('lifecycle') in ('SUBMITTED','IN_REVIEW','CLAIMABLE'): sub.append((f,g('lifecycle'),g('side')))
+print('production',dict(prod)); print('open-prod',sub)
+"
+12:52:19 step 11 EXIT 0 production {'DONE': 266, 'REJECTED': 5, 'INVALIDATED': 10, 'HELD': 37, 'CANCELLED': 5}
+12:52:19 step 12 RUN cd ~/workspace/section-zero/repo && git show FETCH_HEAD:section-zero/jobs/plans/job_instances/PDF-LEGIBILITY-U10-noema-R51.md | grep -E '^(lifecycle|claimed_by|side|run_kind):' ; git show FETCH_HEAD:section-zero/jobs/plans/job_instances/OPS-LANE-RESPOND-noema-R15.md | grep -E '^(lifecycle|claimed_by|side|run_kind):'
+12:52:20 step 12 EXIT 0 lifecycle: SUBMITTED
+12:52:45 DECIDE picked none exit4; production caught up, no ravi review/xrev/pass2 stampable; actions route resp-debt+exit-none class to agent/main via A-949
+12:52:49 step 13 RUN python3 plans/context/jobcommit.py TLDR-P1250 'Production wakeup 1250 picked none exit4 production caught up' --files plans/hq/lane_wakeup/Production/20261218-1250.md plans/hq/lane_wakeup/Production/20261218-1250.session.log --author ravi; echo jobcommit_exit=$?
+12:52:49 step 13 EXIT 0 2026-12-18 12:52:49 QUEUED TLDR-P1250 catalog/done (rowless): Production wakeup 1250 picked none exit4 production caught up (2 files, depth 8)

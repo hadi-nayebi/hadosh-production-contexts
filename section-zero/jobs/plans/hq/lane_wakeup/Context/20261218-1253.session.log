@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261218-1253-2053f185
+12:53:39 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:53:41 step 1 EXIT 0 fresh git fetch
+12:53:46 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+12:53:47 step 2 EXIT 0 python3
+12:53:47 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+12:53:47 step 3 EXIT 0 python3
+12:53:47 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+12:53:47 step 4 EXIT 0 python3
+12:53:50 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1253 --side ravi --claim
+12:54:00 step 5 EXIT 0 lane_wake claim
+12:54:19 step 6 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U10-noema-R51
+12:54:20 step 6 EXIT 0 run-checks
+12:54:26 step 7 RUN sha256sum/pdfinfo/pdffonts/caption-math/partner-compare PDF-LEGIBILITY-U10 R51
+12:54:26 step 7 EXIT 0 sampled claims
+12:54:45 DECIDE cross-review evidence supports yes, worker does not stamp; 6/6 checks, partner identical, sampled claims true
+12:54:50 step 8 RUN python3 plans/context/jobcommit.py TLDR-1253 "Context 1253 cross-review PDF-LEGIBILITY-U10-noema-R51" --files plans/hq/lane_wakeup/Context/20261218-1253.md plans/hq/lane_wakeup/Context/20261218-1253.session.log plans/hq/asks.jsonl --author ravi
+12:54:51 step 8 EXIT 0 jobcommit queued TLDR-1253

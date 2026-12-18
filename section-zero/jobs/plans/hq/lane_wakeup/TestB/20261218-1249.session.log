@@ -1,0 +1,25 @@
+session_id: 6160014d-906f-47ac-8378-2d959706c9b9
+12:49:58 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+12:50:01 step 1 EXIT 0 fresh head f32cd5073f55
+12:50:01 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+12:50:01 step 2 EXIT 0 seen recorded
+12:50:01 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+12:50:01 step 3 EXIT 0 open asks listed
+12:50:01 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+12:50:01 step 4 EXIT 0 lens communication
+12:50:01 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1249 --side ravi --claim
+12:50:11 step 5 EXIT 0 lane_wake output in scratch
+12:50:25 step 6 RUN read instance + history files + prior R50 checklist
+12:50:25 step 6 EXIT 0 instance/history read
+12:50:31 step 7 RUN pdfinfo/pdffonts/sha256 + text operator font sizes on plans/context/units/unit-10/unit-10-raise10-ravi-r24.pdf
+12:50:31 step 7 EXIT 0 pdf measured
+12:51:03 step 8 RUN pdftoppm -png -scale-to-x 400 -scale-to-y -1 pdf render prefix + write checklist/submit
+12:51:05 step 8 EXIT 0 renders+checklist+submit written
+12:51:13 step 9 RUN deliverable checks verbatim from instance front matter
+12:51:14 step 9 EXIT 0 checks run
+12:51:24 step 10 RUN jobs.py seal PDF-LEGIBILITY-U10-ravi-R51
+12:51:34 step 10 EXIT 0 sealed
+12:51:49 step 11 RUN write TLDR 20261218-1249.md + jobcommit TLDR-B1249
+12:51:55 step 11 EXIT 0 TLDR committed queued
+12:51:59 step 12 RUN jobcommit retry with instance+deliverables (gate Context 0508)
+12:52:00 step 12 EXIT 0 jobcommit queued

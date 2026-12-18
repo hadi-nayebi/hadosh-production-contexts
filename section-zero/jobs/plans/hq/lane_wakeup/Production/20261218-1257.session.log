@@ -1,0 +1,13 @@
+session_id: prod-worker-20261218-1257-7c41
+12:57:19 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/job_types/ops/OPS-LANE-RESPOND.md + recent Production wakes
+12:57:19 step 1 EXIT 0 both type files present; latest paired wake 20261218-1255 picked none exit 4
+12:57:40 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + asks.py seen/open/lens --job sz-prod-lane-tldr
+12:57:40 step 2 EXIT 0 fresh c3ab5cfe55; seen ok; 180 open asks A-123..A-949 all REPEATED; lens truth
+12:57:45 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1257 --side ravi --run-kind production --claim
+12:57:55 step 3 EXIT 4 NONE claimable; skipped OPS-LANE-RESPOND-noema-R15 side noema != ravi; ESCALATION resp-debt debt=3 oldest 20261218-0110
+12:58:10 step 4 RUN census plans/job_instances production lifecycles + interest instances (LEGIBILITY R51 pair, RESPOND R15 pair, WAKEUP R13 pair)
+12:58:10 step 4 EXIT 0 production DONE 266 HELD 37 REJECTED 5 INVALIDATED 10 CANCELLED 5 claimable 0 submitted 0; test SUBMITTED 1 CLAIMABLE 1 IN_REVIEW 1
+12:58:25 step 5 RUN verify interest states + fresh tree Production 1247/1250/1255/1257
+12:58:25 step 5 EXIT 0 LEGIBILITY-U10-ravi-R51 IN_REVIEW waits Noema, noema-R51 DONE; RESPOND-noema-R15 CLAIMABLE noema, ravi-R15 PENDING; WAKEUP-noema-R13 SUBMITTED Execute-1231 waits Noema side review, ravi-R13 DONE; fresh c3ab5cfe55 has 1247 wake+log only, 1250/1255 not landed
+DECIDE picked none is caught up, not a mint fault: no production claimable/submitted and no ravi-stampable review/xrev/pass2; capacity to graduation support, no new MINT ask (A-949 already open, not reworded)
+12:58:39 step 6 RUN write TLDR 20261218-1257.md + this log, jobcommit TLDR-P1257

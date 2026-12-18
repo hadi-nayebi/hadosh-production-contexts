@@ -5815,3 +5815,40 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T17:47:32Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T17:47:40Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T17:47:41Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T17:50:01Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T17:50:01Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T17:51:12Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T17:51:12Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T17:51:12Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T17:51:12Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T17:52:55Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T17:52:55Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T17:53:47Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T17:53:47Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T17:55:45Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-18T17:55:46Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T17:55:58Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T17:55:59Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T17:56:06Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T17:56:07Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T17:56:59Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T17:56:59Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T17:57:36Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T17:57:36Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-18T17:58:53Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "production", "ts": "2026-12-18T17:58:53Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T17:59:12Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T17:59:13Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T17:59:22Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T17:59:47Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-18T17:59:47Z"}
+{"ev": "add", "id": "A-953", "job": "sz-tldr-5min", "kind": "LANE", "resp": "communication", "what": "Context resp session logs are identical 3-line stubs with no EXIT line (1229-1241 batch-written 12:43-44); RESPOND pairs cannot earn a star on stub evidence, fix resp writer to record real commands/exits", "evidence": "sprint session review 1242: five -resp.session.log identical template timestamps mismatch mtimes, resp verification generic no rerun/git check", "concept": "C276", "ts": "2026-12-18T17:59:47Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T18:00:04Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T18:00:05Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T18:00:06Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T18:00:08Z"}
+{"ev": "add", "id": "A-954", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "allocation", "what": "pusher and watchdog both dead ~12:49-13:00, queue grew 0->21 while Noema kept landing; manifesto restarted both 13:00 (pusher pid 12761) but root cause of joint death unknown - diagnose and add external liveness check so landing cannot stall silently 11 min", "evidence": "manifesto 13:00 worker C: pusher.pid 6985 dead, watch.pid 7065 dead, heartbeat 12:49:44, queue 21 at 12:59, GH remaining ~4806; restart 13:00:13 START hybrid, inflight 22 queue 2", "concept": "C201", "ts": "2026-12-18T18:01:35Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T18:02:02Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T18:02:03Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T18:02:21Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T18:02:22Z"}
