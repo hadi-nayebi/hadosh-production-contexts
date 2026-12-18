@@ -1,0 +1,26 @@
+session_id: prod-0905-20261218b7
+09:07:35 step 1 RUN pwd/date/ls OPS-LANE-WAKEUP+RESPOND+lane_wake
+09:07:35 step 1 EXIT 0 polish tree present, stamp 20261218-0907
+09:07:40 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo, read-only)
+09:07:43 step 2 EXIT 0 FETCH_HEAD 6ea2525c40 batch 09:06:28
+09:07:50 step 3 RUN read OPS-LANE-WAKEUP.md v15 + plans/AGENTS.md + job_types/AGENTS.md
+09:07:50 step 3 EXIT 0 resp-debt escalation-only, picked-none shape bound
+09:08:00 step 4 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+09:08:01 step 4 EXIT 0 seen ok, 132 open (131 REPEATED), lens truth
+09:08:10 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0905 --side ravi --run-kind production --claim
+09:08:16 step 5 EXIT 4 NONE claimable, skipped PANEL-IMAGE-U7S2P3-noema-REG1 side noema, resp-debt 3 oldest 20261218-0110, review instead LEGIBILITY U7-noema-R45/U8-noema-R44/U9-noema-R43
+09:08:30 step 6 RUN census job_instances front matter by run_kind/lifecycle
+09:08:31 step 6 EXIT 0 production DONE266 HELD37 claimable0 submitted0; test IN_REVIEW6 CLAIMED1 CLAIMABLE1(noema) PENDING5 SUBMITTED0
+09:08:40 step 7 RUN grep review fields on IN_REVIEW/PENDING ids
+09:08:40 step 7 EXIT 1 grep pattern missed late front-matter fields, no state changed
+09:08:50 step 8 RUN python front-matter parse IN_REVIEW+PENDING critique/minted_by
+09:08:51 step 8 EXIT 0 PENDING5 all pass1 clean minted_by ravi, pass2 owed noema; IN_REVIEW6 incl U6-ravi-R46
+09:09:00 step 9 RUN asks.py open to scratch + git ls-tree FETCH_HEAD Production 0859/0902
+09:09:01 step 9 EXIT 0 0859/0902 TLDR+log in fresh git a615bfdcfb, their resp files absent from fresh git
+09:09:10 step 10 RUN glossary lookup PDF-LEGIBILITY concept
+09:09:11 step 10 EXIT 0 C317 PDF-LEGIBILITY PARTIAL
+09:09:20 step 11 RUN asks.py add NOEMA pass2 LEGIBILITY-U10 R49 pair concept C317
+09:09:20 step 11 EXIT 0 A-859 (A-857 covers only FRESH-CHECK-U6 pass2)
+09:09:30 step 12 RUN write 20261218-0905.md TLDR + this session log, jobcommit TLDR-P0905
+09:09:30 step 12 EXIT 0 queued TLDR-P0905 (see TLDR commit line)
+DECIDE picked none caught up, capacity to graduation: xrev 3 + pass2 5 owed, no production mint ask

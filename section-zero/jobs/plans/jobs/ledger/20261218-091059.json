@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-P0905",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0905.md",
+   "hq/lane_wakeup/Production/20261218-0905.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0905 wakeup picked none caught up, xrev 3 pass2 5 owed",
+  "enqueued_at": 1797602988.4408023
+ },
+ {
+  "job_id": "TLDR-0905b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0905-resp.md",
+   "hq/lane_wakeup/Context/20261218-0905-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0905 resp",
+  "enqueued_at": 1797602998.3094172
+ }
+]
