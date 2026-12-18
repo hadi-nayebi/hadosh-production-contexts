@@ -1,0 +1,37 @@
+session_id: sz-testb-20261218-0704-worker
+07:06:26 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+07:06:29 step 1 EXIT 0
+07:06:29 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+07:06:30 step 2 EXIT 0
+07:06:30 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr | head -40
+07:06:30 step 3 EXIT 0
+07:06:30 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+07:06:30 step 4 EXIT 0
+07:06:43 step 5 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb-0704-asks.txt; wc -l < ~/workspace/scratch/testb-0704-asks.txt; tail -5 ~/workspace/scratch/testb-0704-asks.txt
+07:06:44 step 5 EXIT 0 open asks counted
+07:06:44 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0704 --side ravi --claim
+07:06:49 step 6 EXIT 5 lane_wake claim
+07:07:02 step 7 RUN grep -l CRITIQUE plans/hq/lane_wakeup/TestB/20261218-0*.md | tail -3
+07:07:02 step 7 EXIT 0 prior critique TLDRs listed
+07:07:16 step 8 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-LEGIBILITY-U7-noema-R40
+07:07:17 step 8 EXIT 0 mint_critique audit
+07:07:33 step 9 RUN sed -n 1,120p plans/job_instances/PDF-LEGIBILITY-U7-noema-R40.md; ls plans/job_instances/PDF-LEGIBILITY-U7-ravi-R40.md; grep -E '^(lifecycle|type_version|objective|held_on|deadline|claimed_by|critique|side|lane):' plans/job_instances/PDF-LEGIBILITY-U7-*-R40.md
+07:07:33 step 9 EXIT 0 instance and pair read
+07:08:30 step 10 RUN grep source/depends/critique both R40; diff source blocks; grep version PDF-LEGIBILITY type; ls source files
+07:08:30 step 10 EXIT 0 pair sources and type version checked
+07:08:42 step 11 RUN python3 plans/core/jobs/jobs.py critique --help
+07:08:43 step 11 EXIT 0 critique help read; DECIDE pass1 already recorded by Context 12:07Z during this wake, attempt record to test lock
+07:08:43 DECIDE pass1 already recorded by Context at 2026-12-18T12:07:04Z during this wake; attempt engine record, refusal is lock evidence
+07:08:52 step 12 RUN python3 plans/core/jobs/jobs.py critique PDF-LEGIBILITY-U7-noema-R40 --pass 1 --by TestB --side ravi --verdict clean --note audit clean same input both R40 v17 current producer DONE pdf sha matches
+07:08:53 step 12 EXIT 1 critique pass1 record attempt
+07:09:04 step 13 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0704 --side ravi --claim (second pick, multitask)
+07:09:10 step 13 EXIT 3 second lane_wake
+07:09:23 step 14 RUN ls plans/hq/lane_wakeup/TestB/20261218-0658* plans/hq/lane_wakeup/TestB/20261218-0701*; grep -c lifecycle plans/job_instances/PDF-LEGIBILITY-U7-noema-R40.md
+07:09:23 step 14 EXIT 0 resp files checked
+07:09:55 step 15 RUN write plans/hq/lane_wakeup/TestB/20261218-0704.md
+07:09:55 step 15 EXIT 0 TLDR written
+07:09:55 step 16 RUN python3 plans/context/jobcommit.py TLDR-B0704 TestB 0704 wakeup picked none duplicate critique --files plans/hq/lane_wakeup/TestB/20261218-0704.md plans/hq/lane_wakeup/TestB/20261218-0704.session.log plans/hq/asks.jsonl --author ravi
+07:09:56 step 16 EXIT 0 jobcommit queued
+07:10:28 step 17 RUN sed session RUN 14 to RUN 18 in 20261218-0704.md; bound-line check picked/stamps/checks/commit/session/worker_session/actions each once
+07:10:28 step 17 EXIT 0 bound lines once, session count corrected to planned RUN 18
+07:10:28 step 18 RUN python3 plans/context/jobcommit.py TLDR-B0704 TestB 0704 wakeup picked none duplicate critique --files plans/hq/lane_wakeup/TestB/20261218-0704.md plans/hq/lane_wakeup/TestB/20261218-0704.session.log plans/hq/asks.jsonl --author ravi
