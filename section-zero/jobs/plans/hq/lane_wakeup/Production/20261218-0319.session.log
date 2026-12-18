@@ -1,0 +1,16 @@
+session_id: prod-worker-20261218-0319-c4
+03:19:06 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/job_types/ops/OPS-LANE-WAKEUP.md
+03:19:06 step 1 EXIT 0 type file present, stamp 20261218-0319
+03:19:10 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:19:13 step 2 EXIT 128 shallow.lock held by another git process; FETCH_HEAD 5ebed4e773 batch 03:18:11 read instead
+03:19:20 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+03:19:21 step 3 EXIT 0 seen ok; 68 open asks; lens truth
+03:19:30 step 4 RUN cat plans/hq/lane_wakeup/Production/20261218-0316.md and -resp.md
+03:19:30 step 4 EXIT 0 previous picked none caught up; resp exit: none, no lesson/diagnosis
+03:19:56 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0319 --side ravi --run-kind production --claim
+03:20:10 step 5 EXIT 3 NONE claimable; resp-debt=2 oldest 20261218-0110; Review instead (non-maker): PDF-RAISE10-U10-noema-R13
+03:20:20 step 6 RUN production census over plans/job_instances/*.md + asks ids + resp-debt ls
+03:20:25 step 6 EXIT 0 DONE 266 HELD 44 REJECTED 5 INVALIDATED 8; 0 CLAIMABLE 0 SUBMITTED production; 68 open ask ids
+03:20:33 step 7 RUN grep instance_id/lifecycle/run_kind/claimed_by plans/job_instances/PDF-RAISE10-U10-noema-R13.md
+03:20:33 step 7 EXIT 0 SUBMITTED test side noema claimed_by noema-pipeline-next0265 — cross-review owed by this lane's agent
+03:20:40 DECIDE picked none (production caught up, HELD by calibration/not-graduated/stale pin); cross-review R13 + resp-debt listed in actions for PART B, not stamped by worker

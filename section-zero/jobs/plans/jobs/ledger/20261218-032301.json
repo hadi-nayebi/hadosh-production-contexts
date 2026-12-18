@@ -1,0 +1,119 @@
+[
+ {
+  "job_id": "TLDR-P0319",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0319.md",
+   "hq/lane_wakeup/Production/20261218-0319.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0319 picked none caught up, xrev R13 owed",
+  "enqueued_at": 1797582110.8725972
+ },
+ {
+  "job_id": "MINT-PDF-LEGIBILITY-U14-noema-R35",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U14-noema-R35.md"
+  ],
+  "deletes": [],
+  "lines_added": 252,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-LEGIBILITY-U14-noema-R35",
+  "enqueued_at": 1797582112.3025012
+ },
+ {
+  "job_id": "TLDR-0312h",
+  "author": "ravi",
+  "files": [
+   "core/jobs/demand_stat.py"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "demand_stat quoted mint history counted (CAL2 BLOCKED invisible in demand) + planted selftest",
+  "enqueued_at": 1797582114.3632333
+ },
+ {
+  "job_id": "TLDR-0314",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0313 accept",
+  "enqueued_at": 1797582124.9153764
+ },
+ {
+  "job_id": "TLDR-0312m",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U14-noema-R35.md",
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R35.md",
+   "job_types/_claims/locks/PDF-LEGIBILITY.fix.v17.lock"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint LEGIBILITY U14 R35 pair pass1 clean, pass2 owed noema",
+  "enqueued_at": 1797582153.0060897
+ },
+ {
+  "job_id": "ENG-review-08223266",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-RAISE10-U10-noema-R13.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-RAISE10-U10-noema-R13",
+  "enqueued_at": 1797582153.4700797
+ },
+ {
+  "job_id": "LIAISON-0321",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2157.lock",
+   "hq/inbox_ravi/r-2157.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-2157 answer n-2805/n-2806 + citation faults A-726",
+  "enqueued_at": 1797582156.4167671
+ }
+]

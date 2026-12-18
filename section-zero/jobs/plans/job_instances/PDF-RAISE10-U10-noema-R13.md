@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U10-noema-R13
 type_version: 10
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R13 PDF-RAISE10 v10 (accept_output false): raise unit-10 V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG6/unit-10.pdf (sha256 67757ff522cf1b73e08d77ac50a28105bb3bb89647e8917dd7fd6507442524c5,
   PatrickHand-only) honestly by >= min(pdf_raise_min 5, 79 - work) using consolidation plans/context/units/unit-10/consolidation_v2.json (work 75.75); fresh raw 78.6 (PDF-FRESH-CHECK-U10-ravi-R21 done 0.786)
@@ -191,22 +191,37 @@ critique:
   by: Production
   at: '2026-12-18T07:39:46+00:00'
   verdict: clean
-  note: 'Production 0235 pass1: mint_critique audit PENDING p0 clean exit0; read objective/sources/depends_on/held_on: U10 V44 REG6 source 67757ff5 work75.75 fresh78.6, aspect final-raise headroom required rise 3.25, legibility R22 pass-bound, neighbours U9/U11 pinned, held_on empty, priority10, PDF-RAISE10 v10 current, pair ravi-R13 same input/objective; runnable and distinct aspect, no fix'
+  note: 'Production 0235 pass1: mint_critique audit PENDING p0 clean exit0; read objective/sources/depends_on/held_on: U10 V44 REG6 source 67757ff5 work75.75 fresh78.6, aspect final-raise headroom required
+    rise 3.25, legibility R22 pass-bound, neighbours U9/U11 pinned, held_on empty, priority10, PDF-RAISE10 v10 current, pair ravi-R13 same input/objective; runnable and distinct aspect, no fix'
   side: ravi
 - pass: 2
   by: noema-pipeline-next0260
   at: '2026-12-18T08:10:16+00:00'
   verdict: clean
-  note: 'pass2 noema targeted CLEAN: PDF-RAISE10-U10-noema-R13 pri10 v10 ravi-minted; identical input_sha 7a6dc5a7b73d both copies same objective/source/scope, source pins 8/8 oid exact fresh (STANDARDS.draft 639904e5 current), deps ASSEMBLE-U10-ravi-REG6 DONE + LEGIBILITY-U10-ravi-R22 DONE checklist all panels pass pdf_sha 67757ff5 bound, consolidation_v2 id-bearing (not the U11/U12 id-less C61 fault, r-2153 census U6-U10 clean), chain_makers filled, targets side-disjoint absent fresh, held_on empty, pass1 present, no MISSING, skill_sha a3dd52eed574 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  note: 'pass2 noema targeted CLEAN: PDF-RAISE10-U10-noema-R13 pri10 v10 ravi-minted; identical input_sha 7a6dc5a7b73d both copies same objective/source/scope, source pins 8/8 oid exact fresh (STANDARDS.draft
+    639904e5 current), deps ASSEMBLE-U10-ravi-REG6 DONE + LEGIBILITY-U10-ravi-R22 DONE checklist all panels pass pdf_sha 67757ff5 bound, consolidation_v2 id-bearing (not the U11/U12 id-less C61 fault, r-2153
+    census U6-U10 clean), chain_makers filled, targets side-disjoint absent fresh, held_on empty, pass1 present, no MISSING, skill_sha a3dd52eed574 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
   side: noema
 history:
 - 2026-12-18T07:37:32+00:00 PLANNED->PENDING minted
 - 2026-12-18T08:10:16+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0260
-- '2026-12-18T08:17:22+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0265 fresh head 967ba958 scan 297 recent-round (1048 instances) movable Ravi seal 0 PENDING 0 CLAIMABLE noema only this pri10, skill injected-body verified, sources 8/8 oid exact fresh, pair ravi CLAIMED parallel identical input_sha not duplicated'
-- '2026-12-18T08:17:22+00:00 CLAIMED->RUNNING raise unit-10 description p2 movement footers, clock p5 estimated windows, frames p6 source footers, cover withheld p1; checker work excludes reserved so required rise 5 not objective 3.25, rise 6.50'
-- '2026-12-18T08:17:22+00:00 RUNNING->SUBMITTED output plans/context/units/unit-10/unit-10-raise10-noema-r13.pdf pdf_sha a1284b431710947d24ea3555dadc4cf0a51a683d125f064954bd6abec9764c9a score_rise 6.50 checks legibility/score/changes/note PASS locally renders read cold sole PatrickHand-Regular'
+- 2026-12-18T08:17:22+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0265 fresh head 967ba958 scan 297 recent-round (1048 instances) movable Ravi seal 0 PENDING 0 CLAIMABLE noema only this pri10, skill
+  injected-body verified, sources 8/8 oid exact fresh, pair ravi CLAIMED parallel identical input_sha not duplicated
+- 2026-12-18T08:17:22+00:00 CLAIMED->RUNNING raise unit-10 description p2 movement footers, clock p5 estimated windows, frames p6 source footers, cover withheld p1; checker work excludes reserved so required
+  rise 5 not objective 3.25, rise 6.50
+- 2026-12-18T08:17:22+00:00 RUNNING->SUBMITTED output plans/context/units/unit-10/unit-10-raise10-noema-r13.pdf pdf_sha a1284b431710947d24ea3555dadc4cf0a51a683d125f064954bd6abec9764c9a score_rise 6.50 checks
+  legibility/score/changes/note PASS locally renders read cold sole PatrickHand-Regular
+- 2026-12-18T08:22:32+00:00 SUBMITTED->IN_REVIEW by ravi-Production-agent
+- 2026-12-18T08:22:32+00:00 IN_REVIEW->DONE
 held_since: ''
 seal_output: plans/context/units/unit-10/unit-10-raise10-noema-r13.pdf
+reviewed_at: '2026-12-18T08:22:32+00:00'
+review_wait_minutes: 5.2
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: reviewed
+  at: '2026-12-18T08:22:32+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10

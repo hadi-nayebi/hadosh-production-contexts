@@ -144,7 +144,11 @@ def parse(text):
     d["expected_verdict"] = field(fm, "expected_verdict").upper()
     d["expected_verdict_reason"] = field(fm, "expected_verdict_reason")
     mint = re.search(r"^- (\S+) \S+->PENDING|^- (\S+) \S+->HELD|^- (\S+) PLANNED->", fm, re.M)
-    d["minted_at"] = next((g for g in mint.groups() if g), "") if mint else ""
+    # TLDR-0312h: YAML-quoted history lines ('2026-... PLANNED->PENDING')
+    # captured the leading quote, so minted_at < since string-wise and the
+    # instance vanished from demand (PDF-SEG-DRAFT-U4S1-noema-CAL2 BLOCKED
+    # minted 21:34Z counted nowhere). Strip quotes like field() does.
+    d["minted_at"] = next((g.strip("'\"") for g in mint.groups() if g), "") if mint else ""
     return d
 
 
@@ -477,7 +481,18 @@ def selftest():
                                  [(a, b, c, d, e) for a, b, c, d, e, *_ in fbshape], t="OPS-LANE-WAKEUP"))], DEFAULT_SINCE)
     ok10 = sfb["ravi"].get("claimable") == 1 and sfb["ravi"].get("pending") == 1 and sfb["ravi"].get("approved") == 1
     print("selftest fallback-pass ready", "PASS" if ok10 else "FAIL", sfb["ravi"])
-    ok = ok and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 and ok8 and ok9 and ok10
+    # TLDR-0312h plant: quoted history mint line counts (CAL2 BLOCKED shape);
+    # quoted pre-demand mint still excluded.
+    qd = [parse(mk("PDF-SEG-DRAFT-U4S1-noema-CAL2", "noema", "BLOCKED", gp, t="PDF-SEG-DRAFT")
+                .replace("- 2026-12-17T18:00:00+00:00 PLANNED->PENDING",
+                         "- '2026-12-17T21:34:59+00:00 PLANNED->PENDING minted'")),
+          parse(mk("PDF-SEG-DRAFT-U4S1-noema-CAL1", "noema", "BLOCKED", gp, t="PDF-SEG-DRAFT")
+                .replace("- 2026-12-17T18:00:00+00:00 PLANNED->PENDING",
+                         "- '2026-12-17T07:34:59+00:00 PLANNED->PENDING minted'"))]
+    sq, _, _ = count(qd, DEFAULT_SINCE)
+    ok11 = sq["noema"].get("minted") == 1 and sq["noema"].get("held") == 1
+    print("selftest quoted-mint counted", "PASS" if ok11 else "FAIL", sq["noema"])
+    ok = ok and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 and ok8 and ok9 and ok10 and ok11
     print("selftest", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 
