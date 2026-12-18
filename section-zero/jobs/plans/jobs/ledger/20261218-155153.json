@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "TLDR-1545",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1545.md",
+   "hq/lane_wakeup/Context/20261218-1545.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 1545 fallback review WAKEUP-noema-R14"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 1545 fallback review WAKEUP-noema-R14",
+  "enqueued_at": 1797626972.3782535
+ },
+ {
+  "job_id": "TLDR-1547",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1546-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1546-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1546 blocked",
+  "enqueued_at": 1797626974.93329
+ },
+ {
+  "job_id": "TLDR-1545b",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1545-resp.md",
+   "hq/lane_wakeup/Context/20261218-1545-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-1545.md",
+   "hq/lane_wakeup/Context/20261218-1545.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1545 resp",
+  "enqueued_at": 1797627072.0790906
+ },
+ {
+  "job_id": "SWEEP-1551",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-1549__testb__1549.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
