@@ -17,3 +17,16 @@ Format: `- [L×I=score] class · why · source` then the finding text.
   legitimately (noema "**home** … **patrol**" vs ravi "**home** …
   patrol", R4-R pages diff one line). Skill line at next bump, no
   mechanical gate.
+
+- plate style cohesion note | L×I=4
+
+- four render-family cohesion risk | L×I=4
+
+- plate family photoreal vs flat comic | L×I=4
+
+- plate glossy photoreal vs flat comic | L×I=4
+
+- plate cohesion P1/P2 | L×I=4
+
+- plate family mixed workshop/dark | L×I=4
+- bold-keyword placement diverges every panel, check requires only one bold span A-553 | L×I=6

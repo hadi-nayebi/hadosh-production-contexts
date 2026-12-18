@@ -1,0 +1,108 @@
+[
+ {
+  "job_id": "TLDR-2016c",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 640,
+  "lines_removed": 477,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger recompute: stars 45 graduated 8/101, REG10 both-DONE already-graduated, 3 Ravi seals pending Noema copy",
+  "enqueued_at": 1797556938.751535
+ },
+ {
+  "job_id": "ENG-review-01222123",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U7S3-noema-REG4.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-IMAGE-U7S3-noema-REG4",
+  "enqueued_at": 1797556942.6364665
+ },
+ {
+  "job_id": "TLDR-2018b",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-2018-resp.md",
+   "hq/lane_wakeup/Context/20261217-2018-resp.session.log",
+   "job_instances/PDF-SEG-IMAGE-U7S3-noema-REG4.md",
+   "job_types/_later/PDF-SEG-IMAGE.md"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2018 resp + SEG-IMAGE U7S3 DONE + later",
+  "enqueued_at": 1797556956.2929723
+ },
+ {
+  "job_id": "ENG-seal-20223774",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U12S7-noema-REG8.files/submit.md",
+   "job_instances/PDF-SEG-DRAFT-U12S7-noema-REG8.md",
+   "job_instances/PDF-SEG-DRAFT-U12S7-noema-REG8/briefs/P15.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U12S7-noema-REG8/briefs/P15.txt",
+   "job_instances/PDF-SEG-DRAFT-U12S7-noema-REG8/briefs/P16.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U12S7-noema-REG8/briefs/P16.txt",
+   "job_instances/PDF-SEG-DRAFT-U12S7-noema-REG8/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 68,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-DRAFT-U12S7-noema-REG8, draft.j, P15.prompt., P15., P16.prompt., P16. +1 more",
+  "enqueued_at": 1797556957.9347384
+ },
+ {
+  "job_id": "TLDR-B2020",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-2020.md",
+   "hq/lane_wakeup/TestB/20261217-2020.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2020 cross-review PDF-SEG-IMAGE-U7S3-noema-REG4 checks 4/4",
+  "enqueued_at": 1797556962.4590046
+ },
+ {
+  "job_id": "SWEEP-2023",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261217-2020__testb__2020.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -1,0 +1,14 @@
+session_id: testb-worker-20261217-2020-180762-1797556843
+20:20:43 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+20:20:45 step 1 EXIT 0 fresh git fetched
+20:20:45 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+20:20:45 step 2 EXIT 0 asks seen/open/lens captured
+20:20:55 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2020 --side ravi --claim
+20:21:04 step 3 EXIT 0 lane_wake output captured
+20:21:12 step 4 RUN sed instance+partner+submit+pages; grep deliverables type PDF-SEG-IMAGE
+20:21:12 step 4 EXIT 0 instance read
+20:21:27 step 5 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-IMAGE-U7S3-noema-REG4; diff pages vs partner; grep lifecycle/claimed_by both
+20:21:36 step 5 EXIT 0 checks rerun, diff captured
+20:22:28 step 6 DECIDE plates viewed P5-P8: dark-void glowing-arrow family all four, styles differ (P5 cinematic miniature village, P6 saturated isometric fork, P7 photoreal boats+icon badges, P8 cartoon boats/houses to origin) but plates are finished inputs identical both sides and submit discloses mixed-side, cohesion PASS with style spread noted; arrangement registered overlays draft order one balloon style PASS; bold-scope-only partner diff legitimate variation
+20:22:28 step 7 RUN write TLDR plans/hq/lane_wakeup/TestB/20261217-2020.md then jobcommit TLDR-B2020
+20:22:41 step 7 EXIT 0 TLDR written, committing
