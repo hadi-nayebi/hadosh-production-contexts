@@ -1,0 +1,10 @@
+session_id: fwd1309-20261218-noclaimable-queue-delta-audit
+RUN sync.py exit 0 head 6cd7407c84128b768c615cbf5f916a41646baf54 quota remaining 4687 fetched 3787 (local copy incomplete after disk-quota/hardlink failure; fetch_gate breach named)
+RUN targeted GraphQL fetch context/jobcommit.py+gitq.py+hq/LESSONS.md exit 0 sync set complete
+RUN audit.py exit 0 CLAIMABLE 1 noema reviewer PDF-LEGIBILITY-U8-noema-R52 PENDING 1 reviewer HELD 46 IN_REVIEW 1 DONE 757 REJECTED 28
+RUN grep PENDING/CLAIMABLE instances exit 0 both reviewer role
+DECIDE picked none: no CLAIMABLE side:noema builder; never pick reviewer, never mint
+DECIDE delta since 1257 is reviewer rotation R15/R51 out, R52 in; builder starvation unchanged
+BLOCKED Forward builder starvation owner=leads mint-or-U6-chain-repair; synced picker/engine not executed, textual scan named as evidence
+SKIP critique recording: no builder PENDING, nothing owed
+RUN deliverable1 check on TLDR exit recorded in check.log
