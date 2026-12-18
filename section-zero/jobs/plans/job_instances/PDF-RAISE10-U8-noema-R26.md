@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U8-noema-R26
 type_version: 10
-lifecycle: CLAIMED
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R26 PDF-RAISE10 v10 (accept_output false): second raise on unit-08 raised PDF plans/context/units/unit-08/unit-08-raise10-ravi-r19.pdf (sha256 2c3994ccbec1891c4c42d0f026c461784cbc06c1899721bd2fb15f12713da4af,
   PatrickHand-only, produced by DONE PDF-RAISE10-U8-ravi-R19) honestly by >= min(pdf_raise_min 5, 79 - work) = 5 using consolidation plans/context/units/unit-08/consolidation-raise10-ravi-r19.json (gate
@@ -151,13 +151,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Learning-1127
-claimed_at: '2026-12-18T16:41:36+00:00'
+claimed_by: ''
+claimed_at: ''
 maker_run: ''
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 side: noema
 run_kind: test
 accept_output: false
@@ -216,9 +216,11 @@ history:
 - 2026-12-18T16:35:05+00:00 PLANNED->PENDING minted
 - 2026-12-18T16:40:41+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0805
 - 2026-12-18T16:41:36+00:00 CLAIMABLE->CLAIMED by Learning-1127
+- 2026-12-18T17:07:08+00:00 CLAIMED->KILLED claim expiry Learning-1127 claimed 2026-12-18T16:41:36+00:00 no seal by kill_at 17:01:36Z output target absent fresh, partial work never merged
+- 2026-12-18T17:07:08+00:00 KILLED->CLAIMABLE inputs ready reactivate noema-pipeline-next0830 attempts 0->1 claim fields cleared cause claim-expiry, change main-pipeline execution next push within kill window (prepared seal pipeline-next0810 rise 5.15 renders read cold sole PatrickHand-Regular cover withheld), pair ravi-R26 DONE identical input_sha not duplicated, skill injected-body verified, sources 8/8 oid exact fresh, fresh head 1a75320b scan 362 recent-round (1116 instances) movable Ravi seal 0 ravi no side_review 1 RAISE10 U7-ravi-R25 PENDING 2 WAKEUP R13 pair CLAIMABLE 0 CLAIMED noema 2
 held_since: ''
-claimed_head: cddf8190aef78e3df82d60b12cbd59e6715d935f
-kill_at: '2026-12-18T17:01:36+00:00'
+claimed_head: ''
+kill_at: ''
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
