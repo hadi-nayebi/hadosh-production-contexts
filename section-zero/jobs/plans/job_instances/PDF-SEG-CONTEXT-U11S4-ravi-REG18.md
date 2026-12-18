@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S4-ravi-REG18
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG18 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-11 S4 (panels P9,P10,P11; beats B097, B097.1+B097.2 consolidated on P10, B097.3) from DONE PDF-SEGMENT-U11-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-11 S4 (earlier unit-11:
@@ -162,10 +162,20 @@ history:
 - 2026-12-18T20:28:08+00:00 CLAIMABLE->CLAIMED by Context-1527
 - 2026-12-18T20:30:10+00:00 CLAIMED->RUNNING
 - 2026-12-18T20:30:10+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U11S4-ravi-REG18/context_pack.md
+- 2026-12-18T20:33:08+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 maker_run: ''
 held_since: ''
 kill_at: '2026-12-18T20:48:08+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U11S4-ravi-REG18/context_pack.md
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: checks 2/2, pack P9-P11 beats, pins 3/3
+  at: '2026-12-18T20:33:08+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-18T20:33:08+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

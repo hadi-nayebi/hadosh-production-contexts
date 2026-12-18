@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "TLDR-B1529",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1529.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1529 critique PDF-RAISE10-U6-ravi-R28-R pass1 flagged",
+  "enqueued_at": 1797625998.6035044
+ },
+ {
+  "job_id": "TLDR-1527b",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1527-resp.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U11S4-ravi-REG18.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1527 resp",
+  "enqueued_at": 1797626012.4662604
+ },
+ {
+  "job_id": "TLDR-1530",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1529-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1529-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1529 blocked",
+  "enqueued_at": 1797626042.4643912
+ },
+ {
+  "job_id": "SWEEP-1537",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1527.md",
+   "hq/team_ravi/testb-20261218-1534__testb__1534.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
