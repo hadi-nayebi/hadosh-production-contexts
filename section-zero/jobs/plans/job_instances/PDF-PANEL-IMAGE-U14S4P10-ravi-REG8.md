@@ -124,7 +124,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U14S4P10-ravi-REG8
 type_version: 11
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG8 (graduated PDF-PANEL-IMAGE re-tested at the current type version v11; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-14 S4 P10 brief + prompt from DONE PDF-SEG-DRAFT-U14S4-ravi-PROD (beat B107.4, one balloon); earlier PANEL-IMAGE rounds on unit-14: U14S2P5 REG4 only, never the closing panel. Owed work: production
@@ -247,6 +247,7 @@ history:
 - 2026-12-18T01:00:48+00:00 CLAIMED->RUNNING
 - 2026-12-18T01:00:48+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-ravi-REG8/P10.png
 - 2026-12-18T01:02:48+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-18T01:15:13+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next2130 sample5 0 wrong
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
@@ -262,6 +263,12 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-18T01:02:48+00:00'
+review:
+  by: noema-pipeline-next2130
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: P10-plate.png and P10.png byte-identical oid e58c4b13 2082437B 1920x1080 sha256 b1ced912 equals provenance plate_sha/image_sha and submit; composition_ref_sha f16c63a5 and prompt_sha 9e2ac64c recomputed exact, brief/prompt/draft/standards pins exact, dep SEG-DRAFT-U14S4-ravi-PROD DONE; plate viewed cold: plain wooden table lower frame, one small shallow tray centre glowing warmly light pooling, dark workshop behind, no text people or collage, busy upper tools disclosed in submit judged acceptable under D41 composition gate no look score; counted_overlays [] ref_kind draft_brief; side-review yes Context-agent maker Context-1958; verdict yes'
+  at: '2026-12-18T01:15:13+00:00'
+reviewed_at: '2026-12-18T01:15:13+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
