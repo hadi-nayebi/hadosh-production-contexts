@@ -237,6 +237,12 @@ critique:
   verdict: clean
   note: 'pass1 mint0742, 2 critique iterations: iter1 pair diff only side/inbox/targets, identical objective/source/input_sha bde0dd61fcd9, audit p0 clean both, deps RAISE10-U9-ravi-R20 DONE + ASSEMBLE REG6 DONE + SEG-IMAGE deps DONE, raised pdf sha256 1cab63adffd9 verified 4pp PatrickHand-Regular only, no prior LEGIBILITY on this sha (R38 was pre-raise 77d63727), skill_sha db4120f88ba2 pinned, pri2, targets side-disjoint absent; iter2 re-audit p0 clean, maker_run/chain_makers end TestB-0548 raise maker, U11 RAISE10 remint refused: consolidation_v2 still id-less (A-708 flaw unfixed), FRESH claim held mint0734; pass2 owed non-maker side (noema) before CLAIMABLE'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next0580
+  at: '2026-12-18T12:56:53+00:00'
+  verdict: flagged
+  note: 'pass2 noema targeted FLAGGED stays PENDING: PDF-LEGIBILITY-U9-noema-R41 pri2 v17 ravi-minted; identical input_sha bde0dd61fcd9 both copies same objective/source/scope/panel_ids, source pins 8/8 oid exact fresh (STANDARDS.draft 0223e06e current), deps RAISE10-U9-ravi-R20 DONE + ASSEMBLE-U9-ravi-REG6 DONE + SEG-IMAGE U9S1-R3/S2-S5-PROD DONE, panel_ids 11 lettered 4 pages, chain_makers filled maker TestB-0548, target_files incl submit.md, targets side-disjoint absent fresh, held_on empty, pass1 clean, no MISSING, skill_sha db4120f88ba2 injected-body verified recomputed equal both copies; BUT pdf_binding deliverable check runs record-sha-full on ASSEMBLE-U9-ravi-REG6/record.txt whose pdf_sha is pre-raise 77d63727, against raised PDF sha256 1cab63ad - check fails by construction on both copies, no worker can pass it (same class as RAISE R17 score-pin). Owner delete+remint pair clean with mint-written record_file carrying raised pdf_sha 1cab63ad (anchor mode) or corrected pdf_binding, never hand-repair; gate mint_critique deliverable-check pins vs record contents with planted test'
+  side: noema
 history:
 - 2026-12-18T12:49:53+00:00 PLANNED->PENDING minted
 held_since: ''
