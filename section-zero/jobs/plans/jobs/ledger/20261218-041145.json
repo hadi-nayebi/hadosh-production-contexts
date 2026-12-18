@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "MANIFESTO-0410",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/manifesto-20261218-0410__manifesto__0410.md",
+   "jobs/ctx/MANIFESTO-0410.md",
+   "manifesto/20261218-04.md"
+  ],
+  "deletes": [],
+  "lines_added": 61,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 04:00 stars49 grad9/101 DONE722, obsolete FRESH pool invalidated, A-747/A-748",
+  "enqueued_at": 1797585063.198685
+ },
+ {
+  "job_id": "SWEEP-0411",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-0408__testb__0408.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
