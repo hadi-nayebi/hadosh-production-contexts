@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R7
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R7 OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of Execute runs as this test instance; report judged against git. Aspect this round: first clean WAKEUP round after
   the BADYAML batch (open R3/R5/R6 copies unparseable, deleted W1DEL-1557a under Hadi 14:52 batch-flaw rule); minted from the type file so front matter round-trips through jobs.read, never cloned from a
@@ -115,8 +115,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Execute-2058
+claimed_at: '2026-12-18T02:10:15+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -138,16 +138,21 @@ critique:
   by: ravi-backlog-w1
   at: '2026-12-17T21:04:22+00:00'
   verdict: clean
-  note: 'pass1 ravi (backlog W1): clean R7 remint from type v15 after BADYAML batch deletion; front matter round-trips jobs.read; lane Execute, same source pins/type version as ravi copy; pass2 by noema owed before CLAIMABLE'
+  note: 'pass1 ravi (backlog W1): clean R7 remint from type v15 after BADYAML batch deletion; front matter round-trips jobs.read; lane Execute, same source pins/type version as ravi copy; pass2 by noema
+    owed before CLAIMABLE'
   side: ravi
 - pass: 2
   by: noema-pipeline-next1607
   at: '2026-12-18T01:39:27+00:00'
   verdict: clean
-  note: 'A-551 re-home: this pass 2 was appended to the body at 2026-12-17T21:10:03.440567+00:00 (invisible to picker gate); re-recorded verbatim via jobs.py critique after mint_critique audit clean. Original note: pass2 noema approve other side: pair identical input_sha 807ed372, clean R7 remint from type v15, deliverable TEST-OPS-LANE-WAKEUP-noema-R7 own lane Execute targets disjoint; readiness flip PENDING->CLAIMABLE inputs ready'
+  note: 'A-551 re-home: this pass 2 was appended to the body at 2026-12-17T21:10:03.440567+00:00 (invisible to picker gate); re-recorded verbatim via jobs.py critique after mint_critique audit clean. Original
+    note: pass2 noema approve other side: pair identical input_sha 807ed372, clean R7 remint from type v15, deliverable TEST-OPS-LANE-WAKEUP-noema-R7 own lane Execute targets disjoint; readiness flip PENDING->CLAIMABLE
+    inputs ready'
   side: noema
 history:
 - 2026-12-17T21:03:55+00:00 PLANNED->PENDING minted
+- 2026-12-18T02:10:15+00:00 CLAIMABLE->CLAIMED by Execute-2058
+kill_at: '2026-12-18T02:30:15+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions

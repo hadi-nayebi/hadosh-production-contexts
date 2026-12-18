@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R9
 type_version: 15
-lifecycle: CLAIMED
+lifecycle: KILLED
 held_on: ''
 objective: 'Test round R9 OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of the named lane runs as this test instance; report judged against git. Aspect this round: resp-debt escalation path
   (v12 do_not_pick_when, Noema n-2348): unanswered previous wakeup reports in the lane never block the pick; lane_wake prints the ESCALATION resp-debt stamp (count + oldest) and the run carries it into
@@ -158,7 +158,9 @@ history:
 - 2026-12-17T21:44:28+00:00 PLANNED->PENDING minted
 - 2026-12-17T22:05:25+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1701
 - 2026-12-18T01:41:32+00:00 CLAIMABLE->CLAIMED by Execute-2028
+- 2026-12-18T02:10:05+00:00 CLAIMED->KILLED passed kill_at 2026-12-18T02:01:32+00:00 (20 min)
 kill_at: '2026-12-18T02:01:32+00:00'
+killed_count: 1
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions

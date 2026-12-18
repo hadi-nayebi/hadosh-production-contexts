@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U10-noema-R26
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: KILLED
 held_on: ''
 objective: 'PDF-FRESH-CHECK v11 round 26, real owed work: unit-10 assembled PDF plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf (sha256 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1)
   independently score against transcript/visual/structure standards. Same input both sides. Aspect: arrow-following comprehension. Test output not accepted into production (accept_output false). Minted
@@ -157,11 +157,13 @@ history:
 - 2026-12-17T18:46:00+00:00 PLANNED->PENDING minted
 - 2026-12-17T18:46:00+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-18T01:22:22+00:00 CLAIMABLE->CLAIMED by Learning-2014
+- 2026-12-18T02:10:06+00:00 CLAIMED->KILLED passed kill_at 2026-12-18T01:42:22+00:00 (20 min)
 kill_at: '2026-12-18T01:42:22+00:00'
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: b31bc6b1ecf35da90f00726e1fef44dd6c640381
+killed_count: 1
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
