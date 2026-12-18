@@ -16,6 +16,9 @@ Usage:
   standards_gen.py STANDARDS.draft.json OUT.json   generate
   standards_gen.py --check STANDARDS.draft.json STANDARDS.json
   standards_gen.py --selftest
+C419 gate: a binding numeric value (status absent) must carry a sourced
+range {min and/or max, unit} containing the value; unsourced/proposed
+numbers presented as binding refuse, approved anchors never fail.
 Exit 0 ok, 1 refusal (duplicate/malformed row, stale projection), 2 usage.
 """
 import hashlib, json, os, sys
@@ -35,6 +38,54 @@ def _no_dup_keys(pairs):
 
 def _no_constant(name):
     raise ValueError(f"non-finite JSON constant {name} refuses (projection must stay strict JSON)")
+
+STATUSES = ("proposed", "needs-measurement", "approved")
+
+def _is_num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+def _check_sourced_range(rid, r, source):
+    """C419 (Hadi 2026-12-16 17:59): sourced ranges, never arbitrary numbers.
+    A binding numeric value (no status, i.e. not labelled proposed /
+    needs-measurement) must carry a range {min and/or max, unit} grounded in
+    its source, and the value must sit inside that range; an unsourced or
+    merely 'proposed' number presented as binding refuses. Approved anchors
+    (status approved, source naming Hadi/approved) never fail: the approval
+    is the source. Non-binding rows stay usable but visibly labelled."""
+    status = r.get("status")
+    if status is not None and status not in STATUSES:
+        raise ValueError(f"{rid}: unknown status {status!r} refuses (a typo must not make a binding number look non-binding)")
+    rng = r.get("range")
+    if rng is not None and not isinstance(rng, dict):
+        raise ValueError(f"{rid}: range is not an object refuses")
+    value = r.get("value")
+    if isinstance(value, str):
+        try:
+            value = float(value.strip())
+        except ValueError:
+            value = None  # a named value (font, tool), not a number
+    numeric = _is_num(value) or (isinstance(value, list) and value
+                                  and all(_is_num(x) for x in value))
+    if not numeric or status in ("proposed", "needs-measurement"):
+        return
+    if status == "approved":
+        if "approved" not in source.lower() and "hadi" not in source.lower():
+            raise ValueError(f"{rid}: status approved but source names no approval refuses (approved anchors pass, claimed ones do not)")
+        return
+    if source.strip().lower().startswith("proposed"):
+        raise ValueError(f"{rid}: binding numeric value {value} whose source says 'proposed' refuses (label it status proposed or source a range, C419)")
+    if not rng:
+        raise ValueError(f"{rid}: binding numeric value {value} without a sourced range refuses (C419: ranges from studies/approved anchors, never arbitrary numbers)")
+    lo, hi, unit = rng.get("min"), rng.get("max"), rng.get("unit")
+    if not (_is_num(lo) or _is_num(hi)):
+        raise ValueError(f"{rid}: range without a numeric min/max refuses")
+    if _is_num(lo) and _is_num(hi) and lo > hi:
+        raise ValueError(f"{rid}: range min {lo} above max {hi} refuses")
+    if not isinstance(unit, str) or not unit.strip():
+        raise ValueError(f"{rid}: range without a unit refuses")
+    vals = value if isinstance(value, list) else [value]
+    if (_is_num(lo) and min(vals) < lo) or (_is_num(hi) and max(vals) > hi):
+        raise ValueError(f"{rid}: value {value} outside its sourced range [{lo}, {hi}] refuses")
 
 def project(data):
     try:
@@ -70,6 +121,7 @@ def project(data):
                 raise ValueError(f"{rid}: rule missing/thin refuses")
             if not isinstance(source, str) or not source.strip():
                 raise ValueError(f"{rid}: source missing refuses (provenance)")
+            _check_sourced_range(rid, r, source)
             out.append(r)
         standards[group] = out
         counts[group] = len(out)
@@ -140,6 +192,29 @@ def selftest():
     cases.append(("whitespace-padded duplicate id", enc(d), False))
     d = json.loads(enc(good)); d["audio"][0]["weight"] = float("nan")
     cases.append(("non-finite constant", enc(d), False))
+    def numrow(**kw):
+        d = json.loads(enc(good))
+        d["visual"] = [dict({"id": "V9", "rule": "a numeric rule here",
+                             "source": "study X 2020", "key": "k"}, **kw)]
+        return enc(d)
+    cases.append(("unsourced binding number", numrow(value=42), False))
+    cases.append(("sourced binding range", numrow(
+        value=42, range={"min": 40, "max": 50, "unit": "px"}), True))
+    cases.append(("approved anchor no range", numrow(
+        value=4, status="approved", source="approved Units 1-5 format"), True))
+    cases.append(("claimed approved no approval", numrow(
+        value=4, status="approved", source="Ravi guess"), False))
+    cases.append(("proposed number labelled", numrow(
+        value=42, status="proposed", source="proposed default, Ravi"), True))
+    cases.append(("proposed source binding", numrow(
+        value=42, source="proposed default, Ravi"), False))
+    cases.append(("value outside range", numrow(
+        value=99, range={"min": 40, "max": 50, "unit": "px"}), False))
+    cases.append(("range without unit", numrow(
+        value=42, range={"min": 40, "max": 50}), False))
+    cases.append(("unknown status typo", numrow(
+        value=42, status="bindng"), False))
+    cases.append(("string-number evasion", numrow(value="42"), False))
     ok = 0
     for name, data, want in cases:
         try:

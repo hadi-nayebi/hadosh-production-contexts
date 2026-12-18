@@ -1,0 +1,61 @@
+session_id: 7541b93f-6db4-4117-80c0-078dc743da67
+04:42:19 step 1 RUN cd ~/workspace/section-zero/polish && read OPS-LANE-WAKEUP.md v15 and previous 0440 TLDR + 0437 resp
+04:42:19 step 1 EXIT 0 type v15 read; previous pick was cross-review PDF-LEGIBILITY-U9-noema-R38, resp routed not stamped
+04:42:24 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs
+04:42:28 step 2 EXIT 0
+04:42:34 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+04:42:34 step 3 EXIT 0
+04:42:34 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+04:42:34 step 4 EXIT 0
+04:42:34 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+04:42:34 step 5 EXIT 0
+04:42:41 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0442 --side ravi --claim
+04:42:49 step 6 EXIT 0
+04:42:59 DECIDE cross-review pick, worker does not stamp; rerun checks, verify pin/checklist/partner/census/resp-debt
+04:42:59 step 7 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U9-noema-R38
+04:43:01 step 7 EXIT 0
+04:43:08 step 8 RUN bash -c 
+sha256sum plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf
+python3 - <<PY
+import json,collections,glob,re
+c=json.load(open("plans/job_instances/PDF-LEGIBILITY-U9-noema-R38/checklist.json"))
+print("checklist keys", list(c)[:12])
+s=json.dumps(c)[:2000]; print(s[:2000])
+for i in ["PDF-LEGIBILITY-U9-noema-R38","PDF-LEGIBILITY-U9-ravi-R38"]:
+    t=open(f"plans/job_instances/{i}.md").read()
+    print(i, re.search(r"^lifecycle: (.+)$",t,re.M).group(1), re.search(r"^claimed_by: (.+)$",t,re.M).group(1))
+cnt=collections.Counter()
+sub=[]
+for f in glob.glob("plans/job_instances/*.md"):
+    t=open(f,errors="ignore").read(4000)
+    m=re.search(r"^lifecycle: (\S+)",t,re.M)
+    if m:
+        cnt[m.group(1)]+=1
+        if m.group(1) in ("SUBMITTED","IN_REVIEW","CLAIMABLE"): sub.append((m.group(1),f.split("/")[-1][:-3]))
+print("census",dict(cnt))
+print("open",sorted(sub))
+PY
+ls plans/hq/lane_wakeup/Context/20261218-0440-resp.md 2>&1
+grep -E "^(decision|exit|a1):" plans/hq/lane_wakeup/Context/20261218-0437-resp.md
+
+04:43:08 step 8 EXIT 0
+04:43:16 step 9 RUN python3 -c 
+import collections,glob,re
+cnt=collections.Counter(); open_=[]
+for f in glob.glob("plans/job_instances/*.md"):
+    t=open(f,errors="ignore").read()
+    fm=t.split("\n---",1)[0]
+    m=re.search(r"^lifecycle: (\S+)",fm,re.M)
+    if m:
+        cnt[m.group(1)]+=1
+        if m.group(1) in ("SUBMITTED","IN_REVIEW","CLAIMABLE","CLAIMED","PENDING"): open_.append((m.group(1),f.split("/")[-1][:-3]))
+print("total",sum(cnt.values()),dict(cnt))
+print(sorted(open_))
+print("0440 resp:"); print(open("plans/hq/lane_wakeup/Context/20261218-0440-resp.md").read())
+
+04:43:17 step 9 EXIT 0
+04:43:49 DECIDE no new ask: resp-debt A-473 and unstamped cross-review A-749 already open, never reword repeated asks; growth lens = no ravi build growth, sole CLAIMABLE side mismatch, 4 noema SUBMITTED await cross-review stamps
+04:43:49 step 10 RUN python3 -
+04:43:49 step 10 EXIT 0
+04:43:54 step 11 RUN python3 plans/context/jobcommit.py TLDR-0442 Context wakeup 0442 cross-review evidence PDF-LEGIBILITY-U9-noema-R38 --files plans/hq/lane_wakeup/Context/20261218-0442.md plans/hq/lane_wakeup/Context/20261218-0442.session.log plans/hq/asks.jsonl --author ravi
+04:43:57 step 11 EXIT 0

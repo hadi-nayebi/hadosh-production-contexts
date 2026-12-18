@@ -1,0 +1,117 @@
+[
+ {
+  "job_id": "TLDR-B0441",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0441.md",
+   "hq/lane_wakeup/TestB/20261218-0441.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 87,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0441 wakeup: R38 xrev evidence 6/6, stamp blocked A-752",
+  "enqueued_at": 1797587022.2965
+ },
+ {
+  "job_id": "TLDR-0442",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0442.md",
+   "hq/lane_wakeup/Context/20261218-0442.session.log",
+   "hq/lane_wakeup/TestB/20261218-0441-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0441-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 226,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "end/review-failed: Context wakeup 0442 cross-review evidence PDF-LEGIBILITY-U9-noema-R38"
+  ],
+  "stage": "end",
+  "status": "review-failed",
+  "what": "TestB response 0441 blocked",
+  "enqueued_at": 1797587037.1647062
+ },
+ {
+  "job_id": "DEV-0443",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/DEV-0443.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "--files",
+  "enqueued_at": 1797587045.0762355
+ },
+ {
+  "job_id": "GAPS-0436b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2174.lock",
+   "hq/inbox_ravi/r-2174.md",
+   "plan/GLOSSARY.md",
+   "plan/LIFECYCLE_GAPS.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "row39 state-mark gate record",
+  "enqueued_at": 1797587060.1973689
+ },
+ {
+  "job_id": "DEV-0413a",
+  "author": "ravi",
+  "files": [
+   "context/reports/DEV-0413a.md",
+   "core/jobs/standards_gen.py",
+   "jobs/ctx/DEV-0413a.md"
+  ],
+  "deletes": [],
+  "lines_added": 99,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "DEV-0413a.md": [
+    0,
+    1050
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "C419 sourced-ranges gate: binding numeric standards must carry sourced range, unsourced refuse, approved anchors pass; proposed-default rows labelled, V7/V15 ranges, STANDARDS.json regen; selftest 25/25",
+  "enqueued_at": 1797587076.1818345
+ },
+ {
+  "job_id": "SWEEP-0445",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0435-resp.md",
+   "hq/team_ravi/context-20261218-0442__context__0442.md",
+   "hq/team_ravi/production-20261218-0442__production__0442.md"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

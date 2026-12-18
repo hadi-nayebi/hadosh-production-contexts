@@ -475,12 +475,12 @@
    "definition": "A beat or scene can hold several coexisting versions; Hadi picks later, the default plays meanwhile.",
    "source": "Hadi 2026-12-11 21:29",
    "where": "unit variants[]",
-   "status": "PARTIAL",
-   "evidence": "ab_isolation_check.py landed selftest 8/8 rerun 4b7fcd9968; real variant swap not yet built",
+   "status": "IMPLEMENTED",
+   "evidence": "real variant unit-01 B001 swapped, ab_isolation_check PASS 6 paths inside compartment, planted outside-edit FAIL, DEV-0413b landed 76576ab8a1",
    "aliases": "",
    "id": "C037",
-   "last_checked": "2026-12-18T04:17",
-   "last_checked_by": "ravi r-2168"
+   "last_checked": "2026-12-18T04:43",
+   "last_checked_by": "ravi r-2175"
   },
   {
    "term": "A/B unit = scene",

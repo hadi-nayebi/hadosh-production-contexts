@@ -1,0 +1,69 @@
+session_id: TestB-20261218-0441-2423326713
+04:41:27 step 1 RUN bash -lc cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%H %ci %s" FETCH_HEAD
+04:41:30 step 1 EXIT 0 51a2f8725e01711437c2790d8f2e3f7d3b466796 2026-12-18 09:40:54 +0000 batch 04:40:51: 3 jobs (+727 -656 lines, 8 files)
+04:41:34 step 2 RUN bash -lc cd ~/workspace/section-zero/polish && cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+04:41:34 step 2 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+04:41:39 step 3 RUN bash -lc cd ~/workspace/section-zero/polish && echo ===0437=== && cat plans/hq/lane_wakeup/TestB/20261218-0437.md && echo ===0437-resp=== && cat plans/hq/lane_wakeup/TestB/20261218-0437-resp.md
+04:41:39 step 3 EXIT 0 🎯 A-752 LANE · lane_wake offers cross-review fallback on SUBMITTED runs with no own-side side_review stamp, which jobs.py review refuses · evidence TestB 0437: 
+04:41:47 step 4 RUN bash -lc cd ~/workspace/section-zero/polish && python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; echo EXIT:$?
+04:41:47 step 6 RUN bash -lc cd ~/workspace/section-zero/polish && python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+04:41:47 step 5 RUN bash -lc cd ~/workspace/section-zero/polish && python3 plans/hq/asks.py open --job sz-testb-lane-tldr 2>&1 | head -40
+04:41:47 step 4 EXIT 0 EXIT:0
+04:41:48 step 6 EXIT 0 growth
+04:41:48 step 5 EXIT 0 🔴 REPEATED A-324 MINT · Drain or except PDF-FRESH-CHECK backlog freeze so mint-on-empty can mint for TestB: U13-ravi-R7 mint refused, 2 open ravi copies U11-rav
+04:41:57 step 7 RUN bash -lc cd ~/workspace/section-zero/polish && python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0441 --side ravi --claim
+04:42:09 step 7 EXIT 0 WORKER: do NOT stamp. Read the deliverables against the type's steps and the pinned input, rerun its deliverable checks, and write findings (each with its comma
+04:42:18 step 8 RUN bash -lc cd ~/workspace/section-zero/polish && sed -n "1,80p" plans/job_instances/PDF-LEGIBILITY-U9-noema-R38.md
+04:42:18 step 8 EXIT 0   check: test "$(sha256sum plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf | cut -d' ' -f1)" = "77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246
+04:42:24 step 9 RUN bash -lc cd ~/workspace/section-zero/polish && grep -E "^(instance_id|lifecycle|claimed_by|claimed_at|done_at|side_review|reviewed_by|type_version|maker_run):" plans/job_instances/PDF-LEGIBILITY-U9-noema-R38.md; echo ---partner---; grep -E "^(instance_id|lifecycle|claimed_by|done_at):" plans/job_instances/PDF-LEGIBILITY-U9-ravi-R38.md; echo ---submit---; cat plans/job_instances/PDF-LEGIBILITY-U9-noema-R38.files/submit.md
+04:42:24 step 9 EXIT 0 LEGIBILITY U9 R38 noema side, renders read cold at width 400 (4 pages, cover score withheld): 11/11 lettered panels pass, captions legible at phone size dark-on
+04:42:29 step 10 RUN bash -lc cd ~/workspace/section-zero/polish && python3 - <<PY
+import subprocess, sys
+try:
+    import yaml
+except ImportError:
+    print("no yaml"); sys.exit(2)
+t=open("plans/job_instances/PDF-LEGIBILITY-U9-noema-R38.md").read()
+fm=t.split("---",2)[1]
+d=yaml.safe_load(fm)
+checks=[x["check"] for x in d["deliverables"]]
+print("deliverables",len(checks))
+ok=0
+for i,c in enumerate(checks,1):
+    p=subprocess.run(["bash","-lc",c],capture_output=True,text=True)
+    print(i, d["deliverables"][i-1]["kind"], "exit", p.returncode, (p.stdout+p.stderr).strip()[:160])
+    ok+= p.returncode==0
+print(f"checks {ok}/{len(checks)} exit 0")
+PY
+04:42:31 step 10 EXIT 0 checks 6/6 exit 0
+04:42:41 step 11 RUN bash -lc cd ~/workspace/section-zero/polish && for id in PDF-FRESH-CHECK-U8-noema-R39 PDF-SEG-CONTEXT-U11S6-noema-REG17 PDF-SEG-CONTEXT-U11S6-ravi-REG17; do echo "== $id"; grep -E "^(lifecycle|claimed_by|side_review):" plans/job_instances/$id.md 2>/dev/null || echo missing; done; sha256sum plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf; jq -r "[.panels[]|select(.verdict==\"pass\")]|length" plans/job_instances/PDF-LEGIBILITY-U9-noema-R38/checklist.json
+04:42:41 step 11 EXIT 0 11
+04:42:45 step 12 RUN bash -lc cd ~/workspace/section-zero/polish && python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb-0441-asks.txt; wc -l < ~/workspace/scratch/testb-0441-asks.txt; grep -c REPEATED ~/workspace/scratch/testb-0441-asks.txt; tail -3 ~/workspace/scratch/testb-0441-asks.txt | cut -c1-160
+04:42:46 step 12 EXIT 0 🔴 REPEATED A-752 LANE · lane_wake offers cross-review fallback on SUBMITTED runs with no own-side side_review stamp, which jobs.py review now refuses (A-732
+04:42:56 step 13 RUN bash -lc date "+%H:%M:%S"; grep -c "RUN" ~/workspace/section-zero/polish/plans/hq/lane_wakeup/TestB/20261218-0441.session.log
+04:42:56 step 13 EXIT 0 13
+04:43:34 DECIDE worker evidence only, do not stamp; R38 SUBMITTED no side stamp, route under A-752
+04:43:34 step 14 RUN bash -lc cd ~/workspace/section-zero/polish && cat > plans/hq/lane_wakeup/TestB/20261218-0441.md <<EOF
+[WAKEUP · TestB · STANDARD] 0441
+picked: PDF-LEGIBILITY-U9-noema-R38 (PDF-LEGIBILITY@v17) review
+stamps: handoff-free; claimed 04:42 · submitted none · own 2 min · wall 2 min
+injected: INJECTED: review(PDF-LEGIBILITY-U9-noema-R38) · type(PDF-LEGIBILITY@v17)
+checks: 6/6 exit 0
+commit: queued TLDR-B0441
+output: cross-review evidence only, worker did not stamp: R38 still SUBMITTED claimed_by noema-pipeline-next0315 with no side_review stamp, deliverable checks 6/6 exit 0, pdf sha256 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71 recomputed exact, 11/11 panels pass, partner ravi-R38 DONE — verdict-yes evidence holds but stamp blocked until noema side stamp lands (A-752)
+🔀 streams: 3 picked/running 1 review (no build claim) · 4 reviews owed 0 own-side (ravi REG17 IN_REVIEW awaits noema xrev) · 5 xrev owed 3 ⛔ (R38 + PDF-FRESH-CHECK-U8-noema-R39 + PDF-SEG-CONTEXT-U11S6-noema-REG17, all SUBMITTED no side stamp) · 2 pass2 owed 0 eligible · 7 commit queued ⛔ mint-on-empty 5 lead-only UNIT-PDF (A-720)
+findings: F1 step7 picker re-offered R38 cross-review fallback though SUBMITTED with no side_review stamp and jobs.py review refuses that stamp (A-752), re-offered 0408/0414/0416/0425/0432/0435/0437/0441 [L:picker]; F2 step7 5 UNIT-PDF mint-on-empty entries lanes [lead] do not fit TestB, no ravi build claimable this wake [L:mint]
+session: RUN 15 · DECIDE 1 · UNCLEAR 0 · BLOCKED 0 · SKIP 0
+worker_session: TestB-20261218-0441-2423326713
+history_read: none injected
+actions:
+1. Review the cross-review evidence against its input and type (OPS-LANE-RESPOND step 2); do NOT stamp until noema side_review lands on R38 (and R39, noema-REG17), then jobs.py review PDF-LEGIBILITY-U9-noema-R38 --by ravi-testb-agent --verdict yes; route picker re-offer under existing A-752 and take the step-4 exit with lesson:/diagnosis:.
+2. Verify queued TLDR-B0441 landed in fresh git; route F2 under existing A-720 (no duplicate asks); post end-of-run to team channel and HQ pointer with voice note (agent only).
+⚠️ main left A-752 open — 97 asks open (97 🔴 REPEATED, oldest A-37 age 426 runs); newest A-752 picker offers SUBMITTED xrev, A-720 mint-on-empty lead-only
+🔍 lens: growth — no ravi build claimable and no lane growth this wake: 5 UNIT-PDF mint-on-empty entries are lead-only and the only pick was a blocked cross-review re-offer (A-720/A-752)
+🎯 A-752 LANE · lane_wake offers cross-review fallback on SUBMITTED runs with no own-side side_review stamp, which jobs.py review refuses · evidence TestB 0441: R38 re-offered an eighth time, still SUBMITTED, checks 6/6, verdict-yes evidence ready · flaw: allocation
+EOF
+cat plans/hq/lane_wakeup/TestB/20261218-0441.md
+04:43:34 step 14 EXIT 0 🎯 A-752 LANE · lane_wake offers cross-review fallback on SUBMITTED runs with no own-side side_review stamp, which jobs.py review refuses · evidence TestB 0441: 
+04:43:40 step 15 RUN bash -lc cd ~/workspace/section-zero/polish && FILES="plans/hq/lane_wakeup/TestB/20261218-0441.md plans/hq/lane_wakeup/TestB/20261218-0441.session.log"; if git status --porcelain -- plans/hq/asks.jsonl | grep -q .; then FILES="$FILES plans/hq/asks.jsonl"; fi; echo "files: $FILES"; python3 plans/context/jobcommit.py TLDR-B0441 "TestB 0441 wakeup: R38 xrev evidence 6/6, stamp blocked A-752" --files $FILES --author ravi
+04:43:42 step 15 EXIT 0 Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
