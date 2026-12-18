@@ -1,0 +1,26 @@
+session_id: prod-worker-20261218-1347-a91c4e02
+13:47:10 step 1 RUN date; ls OPS-LANE-WAKEUP/RESPOND/lane_wake
+13:47:10 step 1 EXIT 0 stamp 20261218-1347
+13:47:15 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v15
+13:47:15 step 2 EXIT 0 read
+13:47:20 step 3 RUN git fetch muse/sz-jobs; asks.py seen/open/lens --job sz-prod-lane-tldr
+13:47:24 step 3 EXIT 128 fetch shallow.lock held by concurrent process; asks seen/open 0, lens growth, 180 open A-123..A-949
+13:47:30 step 4 RUN cat plans/AGENTS.md plans/job_types/AGENTS.md
+13:47:30 step 4 EXIT 0 read
+13:47:32 step 5 RUN ls -t plans/hq/lane_wakeup/Production/
+13:47:32 step 5 EXIT 0 latest pair 1343
+13:47:35 step 6 RUN cat 20261218-1343.md + 1343-resp.md
+13:47:35 step 6 EXIT 0 picked none, resp exit: none routed
+13:47:39 step 7 RUN date; ls shallow.lock; ps pusher
+13:47:39 step 7 EXIT 0 lock gone, pusher running
+13:47:40 step 8 RUN git fetch --depth 1500 origin muse/sz-jobs; lane_wake.py --lane Production --worker Production-1347 --side ravi --run-kind production --claim
+13:47:54 step 8 EXIT 4 fetch 0 head ccb20e7c01; NONE claimable, resp-debt 3 oldest 0110, skipped RESPOND-ravi-R15-R named lane Context
+13:48:00 step 9 RUN census production instances; asks.py open | wc -l
+13:48:02 step 9 EXIT 0 DONE266 HELD37 C173 claimable0 submitted0; IN_REVIEW only RAISE10-ravi-R27; 180 asks open
+13:48:12 step 10 RUN grep lifecycle RAISE10 R27 pair + RESPOND-ravi-R15-R; git ls-tree FETCH_HEAD 1343 wake+resp
+13:48:12 step 10 EXIT 0 noema-R27 CLAIMED Forward-1321, ravi-R27 IN_REVIEW, R15-R CLAIMED Context-1347; 1343 files not at fresh head
+13:48:20 step 11 RUN write 20261218-1347.md + session log
+13:48:20 step 11 EXIT 0 written
+13:48:25 step 12 RUN jobcommit.py TLDR-P1347 --files wake+log --author ravi
+13:48:25 step 12 EXIT 0 queued (see commit line)
+DECIDE picked none is caught-up not mint fault: HELD37 all C173, claimable0 submitted0, reviews/xrev/pass2 owed ravi 0; no new ask, A-949 already open

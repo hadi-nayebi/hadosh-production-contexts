@@ -1,0 +1,36 @@
+session_id: worker-TestB-20261218-1343-e4469481
+13:46:39 DECIDE stamp 20261218-1343 from scheduled time, worker only PART A, agent response is PART B
+13:46:39 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+13:46:41 step 1 EXIT 0 2662c773b184
+13:46:41 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; echo EXIT:$?
+13:46:42 step 2 EXIT 0 seen
+13:46:42 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr 2>&1 | head -n 60
+13:46:42 step 3 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) ·
+13:46:48 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr 2>&1 | wc -l; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+13:46:48 step 4 EXIT 0 117
+13:46:51 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1343 --side ravi --claim; echo LANE_EXIT:$?
+13:47:06 step 5 EXIT 0 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+13:47:13 step 6 RUN python3 - <<PY
+import os,re,collections
+c=collections.Counter(); rows=[]
+for f in sorted(os.listdir("plans/job_instances")):
+ if not f.endswith(".md"): continue
+ t=open(f"plans/job_instances/{f}",errors="ignore").read()
+ fm=t.split("---")[1] if t.startswith("---") and t.count("---")>=2 else ""
+ lc=re.search(r"^lifecycle: (\S+)",fm,re.M)
+ if lc: c[lc.group(1)]+=1
+ if lc and lc.group(1) in ("CLAIMABLE","SUBMITTED","IN_REVIEW","PENDING","BLOCKED","HELD","CLAIMED","RUNNING"):
+  cb=re.search(r"^claimed_by: (.*)$",fm,re.M); side=re.search(r"^side: (.*)$",fm,re.M)
+  rows.append((lc.group(1),f[:-3],cb.group(1) if cb else "",side.group(1) if side else ""))
+print(dict(c))
+for r in rows: print(r)
+PY
+13:47:14 step 6 EXIT 0 {'CANCELLED': 22, 'DONE': 760, 'HELD': 46, 'INVALIDATED': 230, 'REJECTED': 28, 'KILLED': 17, 'CLAIMABLE': 1, 'CLAIMED': 1, 'IN_REVIEW': 1}
+13:47:20 step 7 RUN grep -E "^(lifecycle|side|lane|claimed_by|held_on|priority|critique|type_id|type_version):" plans/job_instances/OPS-LANE-RESPOND-ravi-R15-R.md; grep -A3 -i critique plans/job_instances/OPS-LANE-RESPOND-ravi-R15-R.md | head -n 40; grep -E "^(lifecycle|claimed_by|side_review|reviewed_by|run_by)" plans/job_instances/PDF-RAISE10-U10-ravi-R27.md plans/job_instances/PDF-RAISE10-U10-noema-R27.md
+13:47:20 step 7 EXIT 0 type_id: OPS-LANE-RESPOND
+13:47:32 step 8 RUN git -C ~/workspace/section-zero/polish status --porcelain | head -n 50; ls -t plans/hq/lane_wakeup/TestB/20261218-13*.md | head
+13:47:32 step 8 EXIT 0 plans/hq/lane_wakeup/TestB/20261218-1340-resp.md
+13:48:06 step 9 RUN python3 ~/workspace/scratch/write_tldr1343.py > /dev/null && echo TLDR_WRITTEN
+13:48:06 step 9 EXIT 0 TLDR_WRITTEN
+13:48:10 step 10 RUN python3 plans/context/jobcommit.py TLDR-B1343 "TestB 1343 wakeup picked none exit4" --files plans/hq/lane_wakeup/TestB/20261218-1343.md plans/hq/lane_wakeup/TestB/20261218-1343.session.log --author ravi; echo JOBCOMMIT_EXIT:$?
+13:48:11 step 10 EXIT 0 2026-12-18 13:48:11 QUEUED TLDR-B1343 catalog/done (rowless): TestB 1343 wakeup picked none exit4 (2 files, depth 2)

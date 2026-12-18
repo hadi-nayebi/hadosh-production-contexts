@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R15-R
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R15 OPS-LANE-RESPOND v16 skill-injected (accept_output false): respond to Context wakeup report 20261218-1227 (critique-fallback picked shape) with owner-accepted convention skill
   injected; aspect: skill pin proof - both copies pin skill_path plans/job_types/_skills/OPS-LANE-RESPOND.skill.md with identical injected-body skill_sha computed at mint (Noema seed, Ravi owner-accepted
@@ -111,8 +111,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: OPS-LANE-RESPOND-ravi-R15
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-1347
+claimed_at: '2026-12-18T18:47:55+00:00'
 maker_run: ''
 held_minutes: 0
 done_at: ''
@@ -139,13 +139,18 @@ critique:
   by: ravi-sprint1333-mint
   at: '2026-12-18T18:41:54+00:00'
   verdict: clean
-  note: 'pass1 critique twice: (1) mint_critique audit clean exit0 p0 after session-log target fix to resp.session.log convention; (2) manual: identical input to noema-R15-R (input_sha adad776beade, objective/source/scope equal, Context 20261218-1227 pinned), skill pin retained plans/job_types/_skills/OPS-LANE-RESPOND.skill.md skill_sha ea621cde05e0, own side-disjoint targets ravi-R15-R instance+resp+resp.session.log absent, pri10 PENDING redo_of ravi-R15 not_by Context-1302; pass2 owed non-minting noema before CLAIMABLE, never self-pass'
+  note: 'pass1 critique twice: (1) mint_critique audit clean exit0 p0 after session-log target fix to resp.session.log convention; (2) manual: identical input to noema-R15-R (input_sha adad776beade, objective/source/scope
+    equal, Context 20261218-1227 pinned), skill pin retained plans/job_types/_skills/OPS-LANE-RESPOND.skill.md skill_sha ea621cde05e0, own side-disjoint targets ravi-R15-R instance+resp+resp.session.log
+    absent, pri10 PENDING redo_of ravi-R15 not_by Context-1302; pass2 owed non-minting noema before CLAIMABLE, never self-pass'
   side: ravi
 - pass: 2
   by: noema-pipeline-next0980
   at: '2026-12-18T18:46:36+00:00'
   verdict: clean
-  note: 'pass2 noema targeted CLEAN: OPS-LANE-RESPOND-ravi-R15-R pri10 v16 ravi-minted redo (truncated-file defect was Noema n-2944, not maker fault); identical input_sha adad776beade to pair noema-R15-R DONE same objective/source/scope/type_version/priority/run_kind, source pins 6/6 oid exact fresh incl Context report 20261218-1227 and owner-accepted RESPOND skill, own -R targets instance+resp+resp.session.log side-disjoint absent fresh, session log in target_files and may_create_paths, deliverable path in target_files, maker/claimed/side_review cleared, not_by Context-1302, held_on empty, pass1 clean, no MISSING, skill_sha ea621cde05e0 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  note: 'pass2 noema targeted CLEAN: OPS-LANE-RESPOND-ravi-R15-R pri10 v16 ravi-minted redo (truncated-file defect was Noema n-2944, not maker fault); identical input_sha adad776beade to pair noema-R15-R
+    DONE same objective/source/scope/type_version/priority/run_kind, source pins 6/6 oid exact fresh incl Context report 20261218-1227 and owner-accepted RESPOND skill, own -R targets instance+resp+resp.session.log
+    side-disjoint absent fresh, session log in target_files and may_create_paths, deliverable path in target_files, maker/claimed/side_review cleared, not_by Context-1302, held_on empty, pass1 clean, no
+    MISSING, skill_sha ea621cde05e0 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
   side: noema
 same_input_reason: 'R15 redo pair: ravi copy rejected (n-2944 truncated-file defect on Noema side), identical input to OPS-LANE-RESPOND-noema-R15-R per n-2948'
 input_sha: adad776beade6e35c096e5f16d984e9d6ad7bc55
@@ -154,7 +159,9 @@ skill_sha: ea621cde05e00579ce6d40e8d651343742693a1ca3fbc32be8d143a3cfc00b34
 history:
 - 2026-12-18T18:41:16+00:00 PLANNED->PENDING minted
 - 2026-12-18T18:46:36+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0980
+- 2026-12-18T18:47:55+00:00 CLAIMABLE->CLAIMED by Context-1347
 held_since: ''
+kill_at: '2026-12-18T19:07:55+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
