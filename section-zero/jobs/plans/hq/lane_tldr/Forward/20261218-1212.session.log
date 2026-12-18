@@ -1,0 +1,7 @@
+session_id: fwd1212-20261218-critique-wakeupr13p2
+RUN sync.py targeted sync exit 0 head 28677abfb0d1592b1f9790d92739c9f97efecfec quota remaining 4680 fetched 15
+RUN lane_wake.py --lane Forward --worker Forward-1212 --side noema --claim exit 5 critique fallback OPS-LANE-WAKEUP-noema-R13 pass 2, killed none, resp-debt debt=10 oldest 20261217-1300
+RUN mint_critique.py audit --ids OPS-LANE-WAKEUP-noema-R13 exit 0 PENDING p1 clean
+DECIDE pass1 flagged drift resolved, skill restored to pinned blob 7984f163 header owner-accepted, source 5/5 fresh, pair identical, verdict clean
+RUN jobs.py critique OPS-LANE-WAKEUP-noema-R13 --pass 2 --by Forward --side noema --verdict clean exit 0 ENG-critique-17210788
+SKIP builder claim none claimable; UNIT-PDF lead-lane mint-on-empty left
