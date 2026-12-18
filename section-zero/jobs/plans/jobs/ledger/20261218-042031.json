@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "DEV-0413",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/DEV-0413.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "--files",
+  "enqueued_at": 1797585587.8891237
+ },
+ {
+  "job_id": "SWEEP-0420",
+  "author": "ravi",
+  "files": [
+   "hq/time_of_day.py",
+   "plan/DESIGN_LOG.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/deviation_queue.json"
+  ],
+  "deletes": [],
+  "lines_added": 90,
+  "lines_removed": 47,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

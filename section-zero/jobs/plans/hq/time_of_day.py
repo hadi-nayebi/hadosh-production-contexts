@@ -54,31 +54,62 @@ def anchor_sql():
 
 
 def sql(page, seq):
-    # a seq floor is required: without it the db tool times out (3 s statement limit)
+    # A-748 (2026-12-18 04:00): the old query carried left(text_content,3000)
+    # for EVERY item in the ~20h window (4,885 items, seq 34519..40698)
+    # through two window functions and a GROUP BY before the page filter,
+    # so page 0 hit the db tool's 3s statement timeout twice and no day
+    # pages could refresh. Page size was irrelevant: the scan was whole-day.
+    # Fix: items CTE carries NO text; turn numbering/ranking/grouping run on
+    # narrow columns only (verified live: 1,136 turns, well under timeout),
+    # the page CTE cuts 100 turns, and text_content is fetched by scalar
+    # subquery on seq only for that page's trigger/last-assistant rows
+    # (a plain JOIN back timed out too: planner scanned the agent's rows;
+    # scalar lookup verified live fast, LATERAL is refused by the db tool).
+    # Same columns and same 3000-char truncation semantics as before.
     os.makedirs(G, exist_ok=True); open(ANCHOR, "w").write(str(seq))
-    q = SQL.replace("AND seq >= 18471 AND seq < 999999999 AND created_at >= '2026-12-14 13:00:00+00'",
-                    f"AND seq >= {seq} AND seq < 999999999 AND created_at >= '{utc_start()}'")
-    assert "AND seq >= 18471 AND seq < 999999999 AND created_at >= '2026-12-14 13:00:00+00'" in SQL, "time_turns.sql anchor changed"
-    # MANIFESTO-1500 paging trap: at 120 chars a 73-row last page fit under
-    # the db tool's output-truncation threshold, so its result was saved to
-    # NO file; copying the 'newest db output file' silently duplicated
-    # page0 and report refused stale (newest turn 13:17). Widen to 600 so
-    # every realistic page truncates and is saved to a file the runner can
-    # copy. Classifier-compatible: same columns, 600 is a superset prefix
-    # of 120, classify() reads the whole string (keyword counts only grow)
-    # and the job_id search is unaffected. The CTE cap below still guards
-    # the 3s statement timeout.
-    for a, b in (("'g'), 400) AS trigger_text", "'g'), 600) AS trigger_text"), ("), 400) AS reply_text", "), 600) AS reply_text"),
-                 ("'g'), 500) AS trigger_body", "'g'), 600) AS trigger_body")):
-        q = q.replace(a, b)
-    # MANIFESTO-1400: untruncated text_content made the page query hit the
-    # db tool's 3s statement timeout (900 items since 08:00, huge handoff
-    # rows) even with a seq floor, so pages froze again. Truncate in the CTE.
-    assert "text_content AS t" in q, "time_turns.sql text column changed"
-    q = q.replace("text_content AS t", "left(text_content,3000) AS t")
-    q = q.replace("LIMIT 200", "LIMIT 100")
-    return q.replace("WHERE tu.turn_no BETWEEN 0 AND 100000", f"WHERE tu.turn_no BETWEEN {page*100} AND {page*100+99}")
-
+    lo, hi = page * 100, page * 100 + 99
+    return (
+        "WITH hatch_cte_items AS (SELECT seq, created_at, item_kind::text AS k, role::text AS r, "
+        "message_source AS src, tool_name AS tn, "
+        "CASE WHEN item_kind::text='message_text' AND (role::text='user' OR "
+        "(role::text='developer' AND message_source IN ('scheduler.cron','runtime.subagent_progress',"
+        "'runtime.muse_mail_result','runtime.muse_mail','runtime.background_exec'))) THEN 1 ELSE 0 END AS trig "
+        f"FROM agent.context_items WHERE agent_id='{AGENT}' AND seq >= {seq} "
+        f"AND created_at >= '{utc_start()}'), "
+        "hatch_cte_num AS (SELECT i.*, sum(i.trig) OVER (ORDER BY i.seq) AS turn_no FROM hatch_cte_items i), "
+        "hatch_cte_ranked AS (SELECT n.*, row_number() OVER (PARTITION BY n.turn_no ORDER BY n.seq) AS rn_first, "
+        "row_number() OVER (PARTITION BY n.turn_no, (CASE WHEN n.r='assistant' AND n.k='message_text' "
+        "THEN 1 ELSE 0 END) ORDER BY n.seq DESC) AS rn_last_asst FROM hatch_cte_num n), "
+        "hatch_cte_turns AS (SELECT turn_no, min(created_at) AS t_start, max(created_at) AS t_end, "
+        "count(*) AS n_items, sum(CASE WHEN k='tool_call' THEN 1 ELSE 0 END) AS n_tools, "
+        "sum(CASE WHEN tn='subagent.spawn' THEN 1 ELSE 0 END) AS n_spawns, "
+        "sum(CASE WHEN tn='nothing_to_do' THEN 1 ELSE 0 END) AS n_nothing "
+        "FROM hatch_cte_ranked GROUP BY turn_no), "
+        f"hatch_cte_page AS (SELECT * FROM hatch_cte_turns WHERE turn_no BETWEEN {lo} AND {hi}) "
+        "SELECT turn_no, "
+        "to_char(timezone('America/New_York', t_start), 'YYYY-MM-DD HH24:MI:SS') AS start_est, "
+        "to_char(timezone('America/New_York', t_end), 'YYYY-MM-DD HH24:MI:SS') AS end_est, "
+        "extract(epoch from t_start)::bigint AS start_epoch, "
+        "extract(epoch from t_end)::bigint AS end_epoch, "
+        "n_items, n_tools, n_spawns, n_nothing, trigger_src, trigger_role, "
+        "left(regexp_replace(coalesce(ft_text,''), '\\s+', ' ', 'g'), 600) AS trigger_text, "
+        "left(regexp_replace(regexp_replace(coalesce(at_text,''), '\\s+', ' ', 'g'), "
+        "'^\\[Scene JSON\\].*?section-zero/\\)\\s*', ''), 600) AS reply_text, "
+        "left(regexp_replace(CASE WHEN strpos(coalesce(ft_text,''),'<handoff>')>0 "
+        "THEN substr(ft_text, strpos(ft_text,'<handoff>')+9) "
+        "WHEN strpos(coalesce(ft_text,''),'<worker_message>')>0 "
+        "THEN substr(ft_text, strpos(ft_text,'<worker_message>')+16) "
+        "ELSE '' END, '\\s+', ' ', 'g'), 600) AS trigger_body "
+        "FROM (SELECT tu.turn_no AS turn_no, tu.t_start AS t_start, tu.t_end AS t_end, "
+        "tu.n_items AS n_items, tu.n_tools AS n_tools, tu.n_spawns AS n_spawns, "
+        "tu.n_nothing AS n_nothing, f.src AS trigger_src, f.r AS trigger_role, "
+        f"(SELECT left(text_content,3000) FROM agent.context_items WHERE agent_id='{AGENT}' AND seq=f.seq) AS ft_text, "
+        f"(SELECT left(text_content,3000) FROM agent.context_items WHERE agent_id='{AGENT}' AND seq=a.seq) AS at_text "
+        "FROM hatch_cte_page tu "
+        "JOIN hatch_cte_ranked f ON f.turn_no=tu.turn_no AND f.rn_first=1 "
+        "LEFT JOIN hatch_cte_ranked a ON a.turn_no=tu.turn_no AND a.r='assistant' "
+        "AND a.k='message_text' AND a.rn_last_asst=1) s "
+        "ORDER BY turn_no LIMIT 100")
 
 def refresh_instructions():
     return ("refresh first: (0) python3 hq/time_of_day.py anchor-sql -> run with db tool, take seq S; "
@@ -179,8 +210,20 @@ if __name__ == "__main__":
             # small last page (120 let a 73-row page vanish, 2026-12-16 15:00)
             assert "600) AS trigger_text" in q and "600) AS reply_text" in q and "600) AS trigger_body" in q, q[-400:]
             assert "120) AS" not in q and "400) AS" not in q and "500) AS" not in q, q[-400:]
-            assert "left(text_content,3000) AS t" in q and ", text_content AS t" not in q, q[:400]
-        print("time_of_day selftest 7/7 PASS (stale refused with refresh steps, status, verify-saved-page instruction, 600-wide sql text, text truncated in CTE)")
+            # A-748: text must not ride the whole-day scan; it is joined
+            # back by seq only for the page's trigger/reply rows.
+            items_cte = q.split("hatch_cte_num")[0]
+            assert "text_content" not in items_cte, items_cte
+            assert "hatch_cte_page AS" in q and "turn_no BETWEEN 0 AND 99" in q, q
+            assert "seq=f.seq) AS ft_text" in q and "seq=a.seq) AS at_text" in q, q
+            assert "JOIN agent.context_items" not in q, q
+            try:
+                q3 = sql(3, 28848)
+            finally:
+                if anchor_before is not None:
+                    open(ANCHOR, "w").write(anchor_before)
+            assert "turn_no BETWEEN 300 AND 399" in q3, q3
+        print("time_of_day selftest 10/10 PASS (stale refused with refresh steps, status, verify-saved-page instruction, 600-wide sql text, A-748 no-text whole-day scan + page seq text join)")
     elif len(sys.argv) > 1 and sys.argv[1] == "pages-status":
         for pg, n, when in pages_status(sorted(glob.glob(os.path.join(G, "day_p*.json")))):
             print(f"{os.path.basename(pg)}: {n} rows, newest turn {when} EST")
