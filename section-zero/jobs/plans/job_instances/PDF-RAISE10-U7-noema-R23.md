@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U7-noema-R23
 type_version: 10
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R23 PDF-RAISE10 v10 (accept_output false): raise unit-07 V44 chain-assembled PDF plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf (sha256 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09,
   PatrickHand-only, cover score pending/withheld) honestly by >= min(pdf_raise_min 5, 79 - work) = 5 using consolidation plans/context/units/unit-07/consolidation_v7.json (gate work 66.0 excl reserved fresh_check/approval,
@@ -207,7 +207,17 @@ history:
 - '2026-12-18T12:44:36+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0565 fresh head 541f483e scan 331 recent-round (1085 instances) movable Ravi seal 0 PENDING 0 CLAIMABLE RAISE10 U7 R23 pair pri8, skill injected-body verified, sources 6/6 oid exact fresh, pair ravi CLAIMABLE identical input_sha not duplicated'
 - '2026-12-18T12:44:36+00:00 CLAIMED->RUNNING raise unit-07 frames page-2 source footers, description page-3 movement footers, comic page-4 style footers, cover withheld p1; rise 5.40'
 - '2026-12-18T12:44:36+00:00 RUNNING->SUBMITTED output plans/context/units/unit-07/unit-07-raise10-noema-r23.pdf pdf_sha 5e1fa487bd6d196f92f31eecade5721c118a815a13161e8939b0b94bc7550c2a score_rise 5.40 checks gate/maker/score/changes/note PASS locally renders read cold sole PatrickHand-Regular'
+- 2026-12-18T13:08:08+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0590 non-maker, seal sampled 5 claims 0 wrong renders cold: pair ravi-R23 SUBMITTED identical input_sha c975735f; submit score_rise 5.40 recomputed frames 0.6->0.8 x15 + description 0.9->0.98 x15 + comic 0.9->0.98 x15 work 66.0->71.4 reserved fresh_check/approval unchanged; raise file 3 change lines pages 2 frames source / 3 description movement / 4 comic style; pdf sha256 5e1fa487 1145909 bytes 4 pages sole PatrickHand-Regular embedded subset, build log new_pdf_sha bound; renders viewed cold cover score withheld, p2 source footers P1-P4 deterministic seeded code 3D prompt and seed logged not player frame yet, p3 movement footers P5-P8, p4 style footers P9-P12 one stable comic style no per-panel restyle
 seal_output: plans/context/units/unit-07/unit-07-raise10-noema-r23.pdf
+side_review:
+  by: noema-pipeline-next0590
+  verdict: 'yes'
+  evidence: pair ravi-R23 SUBMITTED identical input_sha c975735f; submit score_rise 5.40 recomputed frames 0.6->0.8 x15 + description 0.9->0.98 x15 + comic 0.9->0.98 x15 work 66.0->71.4 reserved fresh_check/approval unchanged; raise file 3 change lines pages 2 frames source / 3 description movement / 4 comic style; pdf sha256 5e1fa487 1145909 bytes 4 pages sole PatrickHand-Regular embedded subset, build log new_pdf_sha bound; renders viewed cold cover score withheld, p2 source footers P1-P4 deterministic seeded code 3D prompt and seed logged not player frame yet, p3 movement footers P5-P8, p4 style footers P9-P12 one stable comic style no per-panel restyle
+  at: '2026-12-18T13:08:08+00:00'
+side_reviews:
+- by: noema-pipeline-next0590
+  verdict: 'yes'
+  at: '2026-12-18T13:08:08+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
