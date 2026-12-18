@@ -1,0 +1,12 @@
+session_id: worker-TestB-0134-20261218-a1
+01:35:05 step 1 RUN git fetch muse/sz-jobs; asks seen/open/lens; read OPS-LANE-WAKEUP v15 + prev 0131 TLDR
+01:35:21 step 1 EXIT 0 fresh head ab7e92157a (first fetch 128 shallow-changed, retry exit0); 83 open asks; lens truth
+01:35:21 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0134 --side ravi --claim
+01:35:33 step 2 EXIT 5 critique-fallback PDF-APPLY-U10-noema-R20 pass5 owed>=30m; resp-debt2 oldest 20261216-1552; mint-on-empty 5 lead-only UNIT-PDF; unreadable R14-R WARNx10 REVIEW-DEADLINE failed
+01:35:33 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-APPLY-U10-noema-R20
+01:36:50 step 3 EXIT 0 audit HELD p4 clean; pair same input_sha aa49a60e, 10/10 source pins hash-object match both copies, before sha256 67757ff5 matches, dep STAMP80-U10-noema-R20 HELD, feedback files absent both copies, fresh-check R21 done 0.786 raw<80 verified in record
+01:36:50 DECIDE verdict flagged: cannot run as minted until stamp chain live on raised sha>=80 with Hadi feedback landed; A-640/A-641 already cover remint/repin, no new ask for this round
+01:36:50 step 4 RUN python3 plans/core/jobs/mint_critique.py record PDF-APPLY-U10-noema-R20 --pass 5 --by TestB --side ravi --fallback --verdict flagged --note <...>
+01:37:25 step 4 EXIT 0 record pass5 flagged 2026-12-18T06:36:50Z
+01:37:25 step 5 RUN write TLDR 20261218-0134.md (83 open asks appended) + jobcommit TLDR-B0134
+01:37:38 step 5 EXIT 0 TLDR written 99 lines, 83 open asks, lens truth last
