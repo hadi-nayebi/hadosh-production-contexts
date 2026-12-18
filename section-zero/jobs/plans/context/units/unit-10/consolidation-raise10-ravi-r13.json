@@ -1,0 +1,92 @@
+{
+ "unit": "unit-10",
+ "version": "v2",
+ "eta_final_est": "Hadi review of visual layer, then TX-U10-LOCK takes + re-time (est.)",
+ "cover_note": "Transcript LOCKED 04:25 \u00b7 all 25 panels NEW VISUAL, real 3D \u00b7 fresh check v2: 25/25 CONFIRMED \u00b7 visual_gate PASS \u00b7 capped \u226479 until Hadi reviews",
+ "items": [
+  {
+   "id": "frames",
+   "label": "Visual source for every panel",
+   "weight": 15,
+   "done": 0.82,
+   "evidence": "No player frames exist (Unit 10 not built). Every panel is a NEW VISUAL rendered in real 3D (Blender, lit tube+cone geometry) from seeded data in v2work/; 0.75 because nothing is checked against a film build yet. RAISE10 R13: page 4 captions now state each panel source (new real 3D visual, not yet in film) for P9-P12."
+  },
+  {
+   "id": "words",
+   "label": "Balloon words exact (locked transcript)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "Balloons code-lettered from TRANSCRIPT_LOCKED.md (Hadi 04:25): 22 spoken beats, long lines split at a sentence break (\u22642 balloons), silent B087/B091.5/B094.2 carry none."
+  },
+  {
+   "id": "fresh_check",
+   "label": "Fresh check: every panel CONFIRMED",
+   "weight": 14,
+   "done": 1.0,
+   "evidence": "fresh_check_v2.md, different workers each round: round 1 21 CONFIRMED / 4 OFF (P6,P7,P13,P21); round 3 P6+P21 CONFIRMED, P7/P13 OFF node pinch; round 4 P7+P13 CONFIRMED after phantom-origin spheres. Final 25/25 CONFIRMED, 0 OFF. All 10 v1 OFF panels fixed."
+  },
+  {
+   "id": "description",
+   "label": "Every line: time + what moves",
+   "weight": 15,
+   "done": 0.9,
+   "evidence": "desc_v2.json: 25 panels, every locked line with its estimated unit-clock window and NEW VISUAL motion (halo = glowing core + thin ring, P21 ball from above); syllable estimates (no audio yet), so 0.8. RAISE10 R13: page 2 captions now name beat and what moves for P2-P4 (desc_v2), so the description is on the PDF itself."
+  },
+  {
+   "id": "clock",
+   "label": "One clock (screen vs JSON times)",
+   "weight": 10,
+   "done": 0.5,
+   "evidence": "Only an estimated unit clock (~103 s). Real times wait on staging row TX-U10-LOCK (11762) Ravi TTS takes. RAISE10 R13: page 3 captions now carry the estimated unit-clock window for P5-P8; still estimated, no audio yet."
+  },
+  {
+   "id": "comic",
+   "label": "Film 3D style applied, prompts logged",
+   "weight": 15,
+   "done": 0.75,
+   "evidence": "PROMPTS.md written before any render: no image generation, all real 3D geometry (Hadi 03:47). Not yet comic-collage restyled like Units 1\u20139; 0.7. RAISE10 R13: page 5 captions now name the computer-space comic treatment (one image, overlaid lettering, dark void) for P13-P16."
+  },
+  {
+   "id": "visuals",
+   "label": "Every panel an actual visual, each image once",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "visual_gate.py fresh=fresh_check_v2.md PASS: 25 actual unique NEW VISUAL images, each once, every panel fresh-check CONFIRMED. Score still capped at 79 until Hadi reviews."
+  },
+  {
+   "id": "noema",
+   "label": "Cross-check of merged PDF",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "Not done."
+  },
+  {
+   "id": "transcript",
+   "label": "Transcript locked by Hadi",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "Locked 2026-12-13 04:25 EST (v12)."
+  },
+  {
+   "id": "approval",
+   "label": "Hadi approval",
+   "weight": 1,
+   "done": 0.0,
+   "evidence": "Not shown (score \u226479 until he reviews)."
+  }
+ ],
+ "changes": [
+  "P4: balloon reading order fixed (second balloon below/right of first, code-enforced); P24: balloon pad 14 px + arrowhead obstacles (was ~2 px).",
+  "P7/P8/P9/P11/P12: flat halo disc removed \u2014 halo is now a glowing 3D core sphere + thin lit ring tube, no flat fill.",
+  "P6/P7/P11 (+P16\u2013P18/P23 notes): stems Hermite-filleted tangent at family origins, no sharp V; P6 camera rides just above the boat line toward home.",
+  "P8/P21: inventions directions regenerated as a 3D ball around the phantom origin (some down/toward/away), each bending near the origin; P21 seen from above, tag off the origin.",
+  "P10: camera reframed so boatness + houseness arrows are in frame with tags beside them, plus a ness tag at the combined arrow. P12: reframed so all three ness arrows (new/useful/clever, parallel) and their tags sit beside their own tips.",
+  "All panels: lit 3D arrows (Principled surface + key/rim/fill suns, small emission glow); tags placed beside their own target, never over arrowheads/origins (projected _heads obstacles).",
+  "Round 2 (row 15108): P6 camera beside the boat line, cone in profile (hi_strength 1.1); P7/P13 phantom-origin spheres cover node joints (no pinch); P21 3D ball confirmed. Fresh rechecks by different workers: 25/25 CONFIRMED, visual_gate PASS."
+ ],
+ "left": [
+  "Hadi review of visual layer (\u226479 until then); TX-U10-LOCK 11762 Ravi TTS takes, then re-time from real audio",
+  "Film build rows for 25 NEW VISUALS after review; Noema cross-check (5 pts); optional comic restyle"
+ ],
+ "changes_title": "What changed v1 \u2192 v2 (fresh_check_v1 Exact fixes)"
+}
