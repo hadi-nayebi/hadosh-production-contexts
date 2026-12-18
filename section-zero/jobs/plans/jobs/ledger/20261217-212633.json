@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "ENG-critique-21254119",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U4S1P4-noema-CAL2.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-PANEL-IMAGE-U4S1P4-noema-CAL2",
+  "enqueued_at": 1797560742.6333945
+ },
+ {
+  "job_id": "TLDR-B2122",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-2122.md",
+   "hq/lane_wakeup/TestB/20261217-2122.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 2122 critique pass1 raced, partner KILLED A-579",
+  "enqueued_at": 1797560756.5350366
+ },
+ {
+  "job_id": "SWEEP-2126",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261217-2124__context__2124.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

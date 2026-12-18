@@ -1,0 +1,15 @@
+session_id: testb-worker-20261217-2122-a1
+21:23:09 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens + lane_wake claim
+21:23:18 step 1 EXIT 0 fetch c5066e5ab asks open 69 lens growth
+21:23:18 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2122 --side ravi --claim
+21:23:41 step 2 EXIT 5 critique fallback pass1 PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL2 resp-debt2 review-deadline refused 13 unreadable
+21:23:41 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL2
+21:23:55 step 3 EXIT 0 audit clean p0
+21:23:55 step 4 RUN read instance+partner+type version+sources
+21:24:38 step 4 EXIT 0 same input_sha 9e801ffb both, ref sha256 ceb6f941 matches, partner noema KILLED awaiting reactivation, IN_REVIEW ravi 2
+21:24:38 DECIDE critique flagged: mint copy clean but pair partner KILLED, calibration cannot complete two-sided until reactivated with named change
+21:24:38 step 5 RUN jobs.py critique pass1 flagged
+21:25:15 step 5 EXIT 1 critique pass1 already recorded sprint2106 clean 21:24 race A-302 repeat
+21:25:15 step 6 RUN asks.py add partner KILLED reactivation
+21:25:48 step 6 EXIT 0 ask A-579 added
+21:25:48 step 7 RUN write TLDR + jobcommit TLDR-B2122
