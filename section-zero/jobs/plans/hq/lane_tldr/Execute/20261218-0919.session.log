@@ -1,0 +1,6 @@
+session_id: exec0919-1797603737-6375
+RUN sync.py exit 0 head d2325d20d7be quota remaining 4664 todo7 fetched7 syncset five present types OPS-LANE-TLDRv12 OPS-LANE-RESPONDv16 Execute=builder
+RUN lane_wake.py --lane Execute --worker Execute-0919 --side noema --claim exit 4 NONE claimable: PDF-LEGIBILITY-U10-noema-R49 CLAIM REFUSED claimed by Forward-0918 0m ago local claim ledger; kill-scan killed PDF-LEGIBILITY-U6-noema-R46 (Learning-0847 claimed 14:02:03Z kill_at 14:22:03Z); resp-debt6 escalation-only
+DECIDE picked none, no double-claim; killed instance file lands with seal, reactivate-with-change routed to responder/lead (never unchanged)
+RUN pool verify exit 0 U10-noema-R49 CLAIMABLE claimed_by empty in front matter (claim only in ledger), partner U10-ravi-R49 CLAIMED TestB-0919, REG1 CLAIMED Forward-0903
+SKIP no builder work claimable for Execute this wake
