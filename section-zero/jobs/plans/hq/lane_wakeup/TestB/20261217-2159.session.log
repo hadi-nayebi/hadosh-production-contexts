@@ -1,0 +1,15 @@
+session_id: testb-worker-20261217-2159-146741-32119
+21:59:02 step 1 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+21:59:02 step 1 EXIT 0 seen 
+21:59:02 step 2 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+21:59:02 step 2 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refuse
+21:59:02 step 3 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+21:59:02 step 3 EXIT 0 production 
+21:59:02 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2159 --side ravi --claim
+21:59:11 step 4 EXIT 4 WARN unreadable instance plans/job_instances/OPS-LANE-RESPOND-noema-R12.md: mapping values are not allowed in this context WARN unreadable instance plans/job_in
+22:00:10 step 5 RUN write TLDR file plans/hq/lane_wakeup/TestB/20261217-2159.md (picked none, exit 4)
+22:00:10 step 5 EXIT 0 TLDR written, picked none exit4, warn asks 70
+22:00:25 step 6 RUN python3 plans/context/jobcommit.py TLDR-B2159 "TestB wakeup 2159 picked none exit4" --files plans/hq/lane_wakeup/TestB/20261217-2159.md plans/hq/lane_wakeup/TestB/20261217-2159.session.log plans/hq/asks.jsonl --author ravi
+22:00:39 step 6 EXIT 0 QUEUED TLDR-B2159 depth 1
+22:00:39 step 7 RUN verify TLDR file bound lines
+22:00:39 step 7 EXIT 0 bound lines present once each

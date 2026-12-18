@@ -3882,3 +3882,8 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T02:59:02Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T02:59:02Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-18T02:59:08Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T03:00:16Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T03:00:17Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T03:00:21Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T03:00:21Z"}
+{"ev": "add", "id": "A-601", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint Context-claimable PDF-chain work: lane_wake exit4 all candidates SKIPPED, mint-on-empty only lead-lane UNIT-PDF; repeat A-595/A-597/A-598/A-599/A-600", "evidence": "Context 2159 lane_wake exit4 NONE claimable SKIPPED OPS-LANE-WAKEUP-noema-R8, PDF-SEG-DRAFT-U4S1-ravi-CAL2; REVIEW-DEADLINE refused 18 unreadable; resp-debt 6 oldest 20261216-0944", "concept": "C188", "ts": "2026-12-18T03:00:56Z"}
