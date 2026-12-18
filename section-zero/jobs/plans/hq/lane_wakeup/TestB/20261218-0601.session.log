@@ -1,0 +1,9 @@
+session_id: testb-320241aedf43-worker
+06:01:39 step 1 RUN git fetch repo muse/sz-jobs + asks seen/open/lens
+06:01:41 step 1 EXIT 0 fetch+asks done
+06:01:48 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0601 --side ravi --claim
+06:02:02 step 2 EXIT 0 lane_wake done
+06:02:11 step 3 RUN deliverable+checks for OPS-LANE-RESPOND-noema-R7-R
+06:02:25 step 4 RUN lane_pair+lesson+side_review checks on TEST pair
+06:02:25 step 4 EXIT 0 checks done
+06:04:08 step 5 RUN jobcommit TLDR-B0601

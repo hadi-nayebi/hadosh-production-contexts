@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T06:13:23Z",
+ "generated": "2026-12-18T11:02:09Z",
  "summary": {
   "PDF-SEGMENT": {
    "owed": 9,
@@ -87,6 +87,16 @@
    "owed_rule": true,
    "minted": 5,
    "done": 5,
+   "gaps": 0,
+   "held_gaps": 0,
+   "dups": 0,
+   "prod_by_side": {}
+  },
+  "PDF-FRESH-CHECK": {
+   "owed": 8,
+   "owed_rule": true,
+   "minted": 8,
+   "done": 8,
    "gaps": 0,
    "held_gaps": 0,
    "dups": 0,
@@ -581,7 +591,7 @@
      "id": "PDF-SEG-IMAGE-U6S1-pool-PROD",
      "side": "pool",
      "run_kind": "production",
-     "lifecycle": "ESCALATED"
+     "lifecycle": "HELD"
     }
    ],
    "minted": true,
@@ -983,6 +993,44 @@
    "gap_kind": null
   },
   {
+   "type": "PDF-FRESH-CHECK",
+   "unit": "unit-06",
+   "segment": "",
+   "panel": "",
+   "why": "DONE PDF-ASSEMBLE PDF",
+   "instances": [
+    {
+     "id": "PDF-FRESH-CHECK-U6-ravi-R8",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U6-noema-R20-R",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "KILLED"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U6-ravi-R33",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U6-noema-R33",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false,
+   "held": false,
+   "gap_kind": null
+  },
+  {
    "type": "PDF-ASSEMBLE",
    "unit": "unit-06",
    "segment": "",
@@ -1149,7 +1197,7 @@
      "id": "PDF-SEG-DRAFT-U7S1-noema-REG1",
      "side": "noema",
      "run_kind": "test",
-     "lifecycle": "KILLED"
+     "lifecycle": "SUBMITTED"
     },
     {
      "id": "PDF-SEG-DRAFT-U7S1-pool-PROD",
@@ -1184,12 +1232,6 @@
      "lifecycle": "DONE"
     },
     {
-     "id": "PDF-SEG-IMAGE-U7S1-pool-PROD",
-     "side": "pool",
-     "run_kind": "production",
-     "lifecycle": "ESCALATED"
-    },
-    {
      "id": "PDF-SEG-IMAGE-U7S1-ravi-REG9",
      "side": "ravi",
      "run_kind": "test",
@@ -1206,6 +1248,12 @@
      "side": "noema",
      "run_kind": "test",
      "lifecycle": "KILLED"
+    },
+    {
+     "id": "PDF-SEG-IMAGE-U7S1-pool-PROD",
+     "side": "pool",
+     "run_kind": "production",
+     "lifecycle": "HELD"
     }
    ],
    "minted": true,
@@ -1338,12 +1386,6 @@
    "why": "draft DONE",
    "instances": [
     {
-     "id": "PDF-SEG-IMAGE-U7S2-pool-PROD",
-     "side": "pool",
-     "run_kind": "production",
-     "lifecycle": "ESCALATED"
-    },
-    {
      "id": "PDF-SEG-IMAGE-U7S2-ravi-REG4",
      "side": "ravi",
      "run_kind": "test",
@@ -1354,6 +1396,12 @@
      "side": "noema",
      "run_kind": "test",
      "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-IMAGE-U7S2-pool-PROD",
+     "side": "pool",
+     "run_kind": "production",
+     "lifecycle": "HELD"
     }
    ],
    "minted": true,
@@ -1370,12 +1418,6 @@
    "why": "draft PDF-SEG-DRAFT-U7S2-ravi-PROD",
    "instances": [
     {
-     "id": "PDF-PANEL-IMAGE-U7S2P3-noema-REG1",
-     "side": "noema",
-     "run_kind": "test",
-     "lifecycle": "KILLED"
-    },
-    {
      "id": "PDF-PANEL-IMAGE-U7S2P3-ravi-REG1",
      "side": "ravi",
      "run_kind": "test",
@@ -1385,6 +1427,12 @@
      "id": "PDF-PANEL-IMAGE-U7S2P3-pool-PROD",
      "side": "pool",
      "run_kind": "production",
+     "lifecycle": "HELD"
+    },
+    {
+     "id": "PDF-PANEL-IMAGE-U7S2P3-noema-REG1",
+     "side": "noema",
+     "run_kind": "test",
      "lifecycle": "HELD"
     }
    ],
@@ -1468,12 +1516,6 @@
    "why": "draft DONE",
    "instances": [
     {
-     "id": "PDF-SEG-IMAGE-U7S3-pool-PROD",
-     "side": "pool",
-     "run_kind": "production",
-     "lifecycle": "ESCALATED"
-    },
-    {
      "id": "PDF-SEG-IMAGE-U7S3-ravi-REG4",
      "side": "ravi",
      "run_kind": "test",
@@ -1484,6 +1526,12 @@
      "side": "noema",
      "run_kind": "test",
      "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-IMAGE-U7S3-pool-PROD",
+     "side": "pool",
+     "run_kind": "production",
+     "lifecycle": "HELD"
     }
    ],
    "minted": true,
@@ -1674,16 +1722,16 @@
      "lifecycle": "DONE"
     },
     {
-     "id": "PDF-SEG-IMAGE-U7S4-pool-PROD",
-     "side": "pool",
-     "run_kind": "production",
-     "lifecycle": "ESCALATED"
-    },
-    {
      "id": "PDF-SEG-IMAGE-U7S4-noema-REG3",
      "side": "noema",
      "run_kind": "test",
      "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-IMAGE-U7S4-pool-PROD",
+     "side": "pool",
+     "run_kind": "production",
+     "lifecycle": "HELD"
     }
    ],
    "minted": true,
@@ -1971,7 +2019,7 @@
      "id": "PDF-SEG-IMAGE-U8S1-pool-PROD",
      "side": "pool",
      "run_kind": "production",
-     "lifecycle": "ESCALATED"
+     "lifecycle": "HELD"
     }
    ],
    "minted": true,
@@ -2611,6 +2659,62 @@
    "gap_kind": null
   },
   {
+   "type": "PDF-FRESH-CHECK",
+   "unit": "unit-08",
+   "segment": "",
+   "panel": "",
+   "why": "DONE PDF-ASSEMBLE PDF",
+   "instances": [
+    {
+     "id": "PDF-FRESH-CHECK-U8-ravi-R1-V11",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U8-noema-R1",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U8-ravi-R17",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U8-ravi-R23",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U8-noema-R23",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U8-ravi-R39",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U8-noema-R39",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false,
+   "held": false,
+   "gap_kind": null
+  },
+  {
    "type": "PDF-ASSEMBLE",
    "unit": "unit-08",
    "segment": "",
@@ -2797,7 +2901,7 @@
      "id": "PDF-SEG-IMAGE-U9S1-pool-PROD",
      "side": "pool",
      "run_kind": "production",
-     "lifecycle": "ESCALATED"
+     "lifecycle": "HELD"
     }
    ],
    "minted": true,
@@ -3396,6 +3500,50 @@
     {
      "id": "PDF-PANEL-IMAGE-U9S5P12-ravi-REG10",
      "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false,
+   "held": false,
+   "gap_kind": null
+  },
+  {
+   "type": "PDF-FRESH-CHECK",
+   "unit": "unit-09",
+   "segment": "",
+   "panel": "",
+   "why": "DONE PDF-ASSEMBLE PDF",
+   "instances": [
+    {
+     "id": "PDF-FRESH-CHECK-U9-noema-R3",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U9-ravi-R3",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U9-ravi-R13",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U9-ravi-R28",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U9-noema-R28",
+     "side": "noema",
      "run_kind": "test",
      "lifecycle": "DONE"
     }
@@ -4415,6 +4563,62 @@
    "gap_kind": null
   },
   {
+   "type": "PDF-FRESH-CHECK",
+   "unit": "unit-10",
+   "segment": "",
+   "panel": "",
+   "why": "DONE PDF-ASSEMBLE PDF",
+   "instances": [
+    {
+     "id": "PDF-FRESH-CHECK-U10-ravi-R2-V11",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U10-noema-R2",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U10-ravi-R13",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U10-ravi-R14",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U10-ravi-R21",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U10-noema-R21",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U10-noema-R26",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "KILLED"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false,
+   "held": false,
+   "gap_kind": null
+  },
+  {
    "type": "PDF-ASSEMBLE",
    "unit": "unit-10",
    "segment": "",
@@ -4708,14 +4912,14 @@
      "lifecycle": "DONE"
     },
     {
-     "id": "PDF-PANEL-IMAGE-U11S2P4-noema-REG5",
-     "side": "noema",
-     "run_kind": "test",
-     "lifecycle": "CLAIMABLE"
-    },
-    {
      "id": "PDF-PANEL-IMAGE-U11S2P4-ravi-REG5",
      "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-PANEL-IMAGE-U11S2P4-noema-REG5",
+     "side": "noema",
      "run_kind": "test",
      "lifecycle": "DONE"
     }
@@ -5022,6 +5226,18 @@
      "side": "ravi",
      "run_kind": "production",
      "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U11S5-ravi-REG16",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U11S5-noema-REG16",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
     }
    ],
    "minted": true,
@@ -5122,6 +5338,18 @@
      "side": "ravi",
      "run_kind": "production",
      "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U11S6-ravi-REG17",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U11S6-noema-REG17",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
     }
    ],
    "minted": true,
@@ -5182,6 +5410,50 @@
      "side": "noema",
      "run_kind": "production",
      "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false,
+   "held": false,
+   "gap_kind": null
+  },
+  {
+   "type": "PDF-FRESH-CHECK",
+   "unit": "unit-11",
+   "segment": "",
+   "panel": "",
+   "why": "DONE PDF-ASSEMBLE PDF",
+   "instances": [
+    {
+     "id": "PDF-FRESH-CHECK-U11-ravi-R14",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U11-ravi-R18",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U11-ravi-R22",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U11-noema-R22",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U11-noema-R14",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "KILLED"
     }
    ],
    "minted": true,
@@ -6094,6 +6366,62 @@
      "side": "ravi",
      "run_kind": "production",
      "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false,
+   "held": false,
+   "gap_kind": null
+  },
+  {
+   "type": "PDF-FRESH-CHECK",
+   "unit": "unit-12",
+   "segment": "",
+   "panel": "",
+   "why": "DONE PDF-ASSEMBLE PDF",
+   "instances": [
+    {
+     "id": "PDF-FRESH-CHECK-U12-noema-R4",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U12-ravi-R4",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U12-ravi-R15",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U12-noema-R15",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "KILLED"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U12-noema-R29-R",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U12-ravi-R29",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U12-noema-R22",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "KILLED"
     }
    ],
    "minted": true,
@@ -7083,6 +7411,44 @@
    "gap_kind": null
   },
   {
+   "type": "PDF-FRESH-CHECK",
+   "unit": "unit-13",
+   "segment": "",
+   "panel": "",
+   "why": "DONE PDF-ASSEMBLE PDF",
+   "instances": [
+    {
+     "id": "PDF-FRESH-CHECK-U13-ravi-R6",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U13-ravi-R19",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U13-ravi-R25",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U13-noema-R25",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false,
+   "held": false,
+   "gap_kind": null
+  },
+  {
    "type": "PDF-ASSEMBLE",
    "unit": "unit-13",
    "segment": "",
@@ -7683,6 +8049,50 @@
    "gap_kind": null
   },
   {
+   "type": "PDF-FRESH-CHECK",
+   "unit": "unit-14",
+   "segment": "",
+   "panel": "",
+   "why": "DONE PDF-ASSEMBLE PDF",
+   "instances": [
+    {
+     "id": "PDF-FRESH-CHECK-U14-noema-R5",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U14-ravi-R5",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U14-noema-R26",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U14-noema-R32",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U14-ravi-R32",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false,
+   "held": false,
+   "gap_kind": null
+  },
+  {
    "type": "PDF-ASSEMBLE",
    "unit": "unit-14",
    "segment": "",
@@ -7740,7 +8150,7 @@
   }
  ],
  "notes": [
-  "graduated types (star ledger job_types/_plan_jobs/star_ledger.json, 8 graduated): PDF-SEGMENT, PDF-SEG-CONTEXT, PDF-SEG-DRAFT, PDF-PANEL-IMAGE, PDF-SEG-IMAGE, PDF-ASSEMBLE, ASSET-PLAN, PDF-LEGIBILITY",
+  "graduated types (star ledger job_types/_plan_jobs/star_ledger.json, 9 graduated): PDF-SEGMENT, PDF-SEG-CONTEXT, PDF-SEG-DRAFT, PDF-PANEL-IMAGE, PDF-SEG-IMAGE, PDF-ASSEMBLE, ASSET-PLAN, PDF-FRESH-CHECK, PDF-LEGIBILITY",
   "unit-06: canonical segmentation plans/job_instances/PDF-SEGMENT-U6-noema/segments.json",
   "unit-07: canonical segmentation plans/job_instances/PDF-SEGMENT-U7-ravi-R4/segments.json",
   "unit-08: canonical segmentation plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json",
@@ -7760,9 +8170,10 @@
   "PDF-SEG-IMAGE",
   "PDF-ASSEMBLE",
   "ASSET-PLAN",
+  "PDF-FRESH-CHECK",
   "PDF-LEGIBILITY"
  ],
- "graduated_source": "star ledger job_types/_plan_jobs/star_ledger.json, 8 graduated",
+ "graduated_source": "star ledger job_types/_plan_jobs/star_ledger.json, 9 graduated",
  "holds": [
   "PDF-ASSEMBLE",
   "PDF-PANEL-IMAGE",

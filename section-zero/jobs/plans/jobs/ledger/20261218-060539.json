@@ -1,0 +1,41 @@
+[
+ {
+  "job_id": "TLDR-B0601",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/TestB/20261218-0601-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0601-resp.session.log",
+   "hq/lane_wakeup/TestB/20261218-0601.md",
+   "hq/lane_wakeup/TestB/20261218-0601.session.log",
+   "hq/team_ravi/testb-20261218-0603__testb__0603.md",
+   "jobs/ctx/TLDR-B0601.md"
+  ],
+  "deletes": [],
+  "lines_added": 78,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0601 R7-R cross-review blocked side stamp A-752",
+  "enqueued_at": 1797591858.1828833
+ },
+ {
+  "job_id": "SWEEP-0605",
+  "author": "ravi",
+  "files": [
+   "plan/GRADUATED_COVERAGE.md",
+   "plan/HOURLY_RATES.md",
+   "plan/coverage.json"
+  ],
+  "deletes": [],
+  "lines_added": 496,
+  "lines_removed": 84,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
