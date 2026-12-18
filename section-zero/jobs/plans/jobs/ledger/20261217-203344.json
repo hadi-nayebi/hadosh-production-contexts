@@ -1,0 +1,86 @@
+[
+ {
+  "job_id": "TLDR-B2030",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-2030.md",
+   "hq/lane_wakeup/TestB/20261217-2030.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup review REG8",
+  "enqueued_at": 1797557547.906811
+ },
+ {
+  "job_id": "TLDR-P2027",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-2027.md",
+   "hq/lane_wakeup/Production/20261217-2027.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 94,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2027 wakeup duplicate REG8 claim race",
+  "enqueued_at": 1797557603.853076
+ },
+ {
+  "job_id": "ENG-review-01332299",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-PANEL-IMAGE-U14S4P10-noema-REG8",
+  "enqueued_at": 1797557604.838686
+ },
+ {
+  "job_id": "TLDR-2031",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-2030-resp.md",
+   "hq/lane_wakeup/TestB/20261217-2030-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2030 accept",
+  "enqueued_at": 1797557607.2506855
+ },
+ {
+  "job_id": "SWEEP-2033",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2066.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

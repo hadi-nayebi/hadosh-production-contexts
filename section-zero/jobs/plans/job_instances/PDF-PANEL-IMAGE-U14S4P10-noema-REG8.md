@@ -124,7 +124,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U14S4P10-noema-REG8
 type_version: 11
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG8 (graduated PDF-PANEL-IMAGE re-tested at the current type version v11; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-14 S4 P10 brief + prompt from DONE PDF-SEG-DRAFT-U14S4-ravi-PROD (beat B107.4, one balloon); earlier PANEL-IMAGE rounds on unit-14: U14S2P5 REG4 only, never the closing panel. Owed work: production
@@ -227,13 +227,18 @@ critique:
   by: ravi-mint-pdf2
   at: '2026-12-17T22:38:09+00:00'
   verdict: clean
-  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): pair input_sha bb9a4d03 identical; source = DONE PDF-SEG-DRAFT-U14S4-ravi-PROD draft.json + briefs/P10.txt + P10.prompt.txt + standards, git-blob pinned; depends_on = exact producer; earlier unit-14 panel round U14S2P5 REG4 only; brief names no counted element, counted_overlays []; type v11 current; targets side-disjoint; minted_by ravi; accept_output false. Pass 2 owed by noema.'
+  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): pair input_sha bb9a4d03 identical; source = DONE PDF-SEG-DRAFT-U14S4-ravi-PROD draft.json + briefs/P10.txt + P10.prompt.txt
+    + standards, git-blob pinned; depends_on = exact producer; earlier unit-14 panel round U14S2P5 REG4 only; brief names no counted element, counted_overlays []; type v11 current; targets side-disjoint;
+    minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next2040
   at: '2026-12-18T00:49:06+00:00'
   verdict: clean
-  note: 'pass2 noema targeted: next oldest ravi-minted PENDING pair after SEG-DRAFT U12S7 REG8 in n-2690 (pass1 2026-12-17T22:38:07Z, pri14); pair identical input_sha bb9a4d03, 4/4 source pins exact fresh (draft 3c3f62c3, brief 5c475e68, prompt f16d6046, standards 51d0bd76), dep PDF-SEG-DRAFT-U14S4-ravi-PROD DONE fresh, draft panels include P10, brief/prompt name no arrow so counted_overlays [] correct, standards_sha cd3798bd sha256 verified, ref_kind draft_brief panel P10 composition_ref_sha = brief blob, unit-14 WORKSHOP style, closing end-card regression aspect, type v11, targets side-disjoint own-instance folders, accept_output false, no MISSING; inputs ready'
+  note: 'pass2 noema targeted: next oldest ravi-minted PENDING pair after SEG-DRAFT U12S7 REG8 in n-2690 (pass1 2026-12-17T22:38:07Z, pri14); pair identical input_sha bb9a4d03, 4/4 source pins exact fresh
+    (draft 3c3f62c3, brief 5c475e68, prompt f16d6046, standards 51d0bd76), dep PDF-SEG-DRAFT-U14S4-ravi-PROD DONE fresh, draft panels include P10, brief/prompt name no arrow so counted_overlays [] correct,
+    standards_sha cd3798bd sha256 verified, ref_kind draft_brief panel P10 composition_ref_sha = brief blob, unit-14 WORKSHOP style, closing end-card regression aspect, type v11, targets side-disjoint own-instance
+    folders, accept_output false, no MISSING; inputs ready'
   side: noema
 history:
 - 2026-12-17T22:37:31+00:00 PLANNED->PENDING minted
@@ -241,7 +246,16 @@ history:
 - 2026-12-18T01:29:32+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next2155
 - 2026-12-18T01:29:32+00:00 CLAIMED->RUNNING
 - 2026-12-18T01:29:32+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8/P10.png
+- 2026-12-18T01:33:22+00:00 SUBMITTED->IN_REVIEW by ravi-TestB-agent
+- 2026-12-18T01:33:22+00:00 IN_REVIEW->DONE
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8/P10.png
+reviewed_at: '2026-12-18T01:33:22+00:00'
+review_wait_minutes: 3.8
+review:
+  by: ravi-TestB-agent
+  verdict: 'yes'
+  evidence: TestB 2030 cross checks 5/5 plate 8/10
+  at: '2026-12-18T01:33:22+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

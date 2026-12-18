@@ -1,0 +1,71 @@
+session_id: prod-worker-2027-1797557279
+20:28:09 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+20:28:11 step 1 EXIT 0 git -C /home/hatch/workspace/section-zero/repo
+20:28:17 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+20:28:17 step 2 EXIT 0 python3 plans/hq/asks.py seen
+20:28:17 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+20:28:17 step 3 EXIT 0 python3 plans/hq/asks.py lens
+20:28:23 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+20:28:23 step 4 EXIT 0 python3 plans/hq/asks.py open
+20:28:30 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2027 --side ravi --run-kind production --claim
+20:28:38 step 5 EXIT 0 python3 plans/core/jobs/lane_wake.py --lane
+20:28:45 step 6 RUN sed -n 1,220p plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8.md
+20:28:45 step 6 EXIT 0 sed -n 1,220p
+20:28:53 step 7 RUN bash -c sed -n "220,260p" plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8.md; echo ==BRIEF; cat plans/job_instances/PDF-SEG-DRAFT-U14S4-ravi-PROD/briefs/P10.txt; echo ==PROMPT; cat plans/job_instances/PDF-SEG-DRAFT-U14S4-ravi-PROD/briefs/P10.prompt.txt; echo ==PINS; git hash-object plans/job_instances/PDF-SEG-DRAFT-U14S4-ravi-PROD/draft.json plans/job_instances/PDF-SEG-DRAFT-U14S4-ravi-PROD/briefs/P10.txt plans/job_instances/PDF-SEG-DRAFT-U14S4-ravi-PROD/briefs/P10.prompt.txt plans/context/STANDARDS.draft.json
+20:28:53 step 7 EXIT 0 bash -c sed -n "220,260p" plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8.md; echo ==BRIEF; cat plans/job_instances/PDF-SEG-DRAFT-U14S4-ravi-PROD/briefs/P10.txt; echo ==PROMPT; cat plans/job_instances/PDF-SEG-DRAFT-U14S4-ravi-PROD/briefs/P10.prompt.txt; echo ==PINS; git hash-object plans/job_instances/PDF-SEG-DRAFT-U14S4-ravi-PROD/draft.json plans/job_instances/PDF-SEG-DRAFT-U14S4-ravi-PROD/briefs/P10.txt plans/job_instances/PDF-SEG-DRAFT-U14S4-ravi-PROD/briefs/P10.prompt.txt plans/context/STANDARDS.draft.json
+20:29:11 step 8 RUN bash -c grep -E "^(lifecycle|claimed_by):" plans/job_instances/PDF-PANEL-IMAGE-U13S6P13-noema-REG6.md; head -30 plans/hq/lane_wakeup/TestB/20261217-2001.md; head -20 plans/hq/lane_wakeup/TestB/20261217-2001-resp.md; head -5 plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md; tail -20 plans/job_types/_later/PDF-PANEL-IMAGE.md
+20:29:11 step 8 EXIT 0 bash -c grep -E "^(lifecycle|claimed_by):" plans/job_instances/PDF-PANEL-IMAGE-U13S6P13-noema-REG6.md; head -30 plans/hq/lane_wakeup/TestB/20261217-2001.md; head -20 plans/hq/lane_wakeup/TestB/20261217-2001-resp.md; head -5 plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md; tail -20 plans/job_types/_later/PDF-PANEL-IMAGE.md
+20:29:27 DECIDE generate plate attempt1 prompt verbatim + flat comic workshop style line, calm upper zone, negative glossy/cinematic/people/text/split
+20:30:04 step 9 RUN python3 -c 
+from PIL import Image
+import os,hashlib
+src='/home/hatch/workspace/scratch/prod-2027/media-generation-purpose-start-that-journey-in-0-a66d42aa-b2f8-4a5a-b857-412538d3d7b2.webp'
+d='plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8'; os.makedirs(d,exist_ok=True)
+im=Image.open(src).convert('RGB'); print(im.size)
+im=im.resize((1920,1080)) if im.size!=(1920,1080) else im
+im.save(d+'/P10-plate.png'); im.save(d+'/P10.png')
+Image.new('L',(1920,1080),0).save(d+'/P10-mask.png')
+for f in ['P10-plate.png','P10.png','P10-mask.png']:
+ b=open(d+'/'+f,'rb').read(); print(f,len(b),hashlib.sha256(b).hexdigest())
+for p in ['plans/job_instances/PDF-SEG-DRAFT-U14S4-ravi-PROD/briefs/P10.txt','plans/job_instances/PDF-SEG-DRAFT-U14S4-ravi-PROD/briefs/P10.prompt.txt']:
+ print(p,hashlib.sha256(open(p,'rb').read()).hexdigest())
+
+20:30:05 step 9 EXIT 0 python3 -c 
+from PIL import Image
+import os,hashlib
+src='/home/hatch/workspace/scratch/prod-2027/media-generation-purpose-start-that-journey-in-0-a66d42aa-b2f8-4a5a-b857-412538d3d7b2.webp'
+d='plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8'; os.makedirs(d,exist_ok=True)
+im=Image.open(src).convert('RGB'); print(im.size)
+im=im.resize((1920,1080)) if im.size!=(1920,1080) else im
+im.save(d+'/P10-plate.png'); im.save(d+'/P10.png')
+Image.new('L',(1920,1080),0).save(d+'/P10-mask.png')
+for f in ['P10-plate.png','P10.png','P10-mask.png']:
+ b=open(d+'/'+f,'rb').read(); print(f,len(b),hashlib.sha256(b).hexdigest())
+for p in ['plans/job_instances/PDF-SEG-DRAFT-U14S4-ravi-PROD/briefs/P10.txt','plans/job_instances/PDF-SEG-DRAFT-U14S4-ravi-PROD/briefs/P10.prompt.txt']:
+ print(p,hashlib.sha256(open(p,'rb').read()).hexdigest())
+
+20:30:32 step 10 RUN python3 plans/core/jobs/jobs.py run-checks PDF-PANEL-IMAGE-U14S4P10-noema-REG8
+20:30:38 step 10 EXIT 0 python3 plans/core/jobs/jobs.py run-checks
+20:30:58 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U14S4P10-noema-REG8 --output plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8/P10.png
+20:30:58 step 11 EXIT 1 python3 plans/core/jobs/jobs.py seal
+20:31:52 DECIDE duplicate seal by noema-pipeline-next2155 landed in git; do not overwrite, move my plate to scratch, restore landed files
+20:31:52 step 12 RUN bash -c 
+mkdir -p ~/workspace/scratch/prod-2027/mine
+cp plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8/P10-plate.png plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8/P10.png plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8/P10-mask.png plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8/P10.provenance.txt ~/workspace/scratch/prod-2027/mine/
+cp plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8.files/submit.md ~/workspace/scratch/prod-2027/mine/
+for f in P10-plate.png P10.png P10-mask.png P10.provenance.txt; do git -C ~/workspace/section-zero/repo show FETCH_HEAD:section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8/$f > plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8/$f; done
+git -C ~/workspace/section-zero/repo show FETCH_HEAD:section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8.files/submit.md > plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8.files/submit.md
+sha256sum plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8/P10.png ~/workspace/scratch/prod-2027/mine/P10.png
+cat plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8.files/submit.md
+20:32:04 step 12 EXIT 0 bash -c 
+mkdir -p ~/workspace/scratch/prod-2027/mine
+cp plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8/P10-plate.png plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8/P10.png plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8/P10-mask.png plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8/P10.provenance.txt ~/workspace/scratch/prod-2027/mine/
+cp plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8.files/submit.md ~/workspace/scratch/prod-2027/mine/
+for f in P10-plate.png P10.png P10-mask.png P10.provenance.txt; do git -C ~/workspace/section-zero/repo show FETCH_HEAD:section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8/$f > plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8/$f; done
+git -C ~/workspace/section-zero/repo show FETCH_HEAD:section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8.files/submit.md > plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8.files/submit.md
+sha256sum plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8/P10.png ~/workspace/scratch/prod-2027/mine/P10.png
+cat plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8.files/submit.md
+20:32:18 step 13 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp allocation --concept C188 --what claim lock must be visible across sides before either runs: Production-2027 other-side claim 01:28:34Z queued CLAIM-Production-2027, noema-pipeline-next2155 claimed same REG8 01:29:32Z and sealed/landed, Production plate checks 5/5 then seal refused SUBMITTED->SUBMITTED; picker/claim commit must check queued claims or land claim before work starts --evidence Production 2027 PDF-PANEL-IMAGE-U14S4P10-noema-REG8 claimed other-side 39m, generated plate sha cf3487f6 checks 5/5, seal exit1 already SUBMITTED by noema-pipeline-next2155 claimed 01:29:32Z, landed plate sha 202e424d in git f8b676aa; duplicate work, my plate held in scratch not committed
+20:32:18 step 13 EXIT 0 python3 plans/hq/asks.py add
+20:33:21 step 14 RUN python3 plans/context/jobcommit.py TLDR-P2027 Production 2027 wakeup duplicate REG8 claim race --files plans/hq/lane_wakeup/Production/20261217-2027.md plans/hq/lane_wakeup/Production/20261217-2027.session.log plans/hq/asks.jsonl --author ravi
+20:33:23 step 14 EXIT 0 python3 plans/context/jobcommit.py TLDR-P2027
