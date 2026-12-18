@@ -1,0 +1,40 @@
+[
+ {
+  "job_id": "TLDR-2052",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2052.md",
+   "hq/lane_wakeup/Context/20261217-2052.session.log",
+   "hq/lane_wakeup/TestB/20261217-2051-resp.md",
+   "hq/lane_wakeup/TestB/20261217-2051-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 145,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 2051 accept"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2052 cross-review PDF-SEG-CONTEXT-U14S4-noema-REG15 checks 2/2 verdict yes evidence, already DONE mid-wake",
+  "enqueued_at": 1797558927.257465
+ },
+ {
+  "job_id": "SWEEP-2056",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2051-resp.md",
+   "hq/team_ravi/production-20261217-2054__production__2054.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

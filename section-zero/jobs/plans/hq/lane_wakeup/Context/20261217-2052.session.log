@@ -1,0 +1,35 @@
+session_id: ctx-worker-20261217205248-f22ff69d
+20:52:59 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+20:53:01 step 1 EXIT 0 exit=0
+20:53:01 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+20:53:01 step 2 EXIT 0 exit=0
+20:53:12 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+20:53:12 step 3 EXIT 0 exit=0
+20:53:12 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+20:53:12 step 4 EXIT 0 exit=0
+20:53:12 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+20:53:13 step 5 EXIT 0 exit=0
+20:53:31 DECIDE lens production this wake; claim via picker only, never by hand
+20:53:31 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2052 --side ravi --claim
+20:53:43 step 6 EXIT 0 exit=0
+20:53:50 step 7 RUN sed -n 1,120p plans/job_instances/PDF-SEG-CONTEXT-U14S4-noema-REG15.md
+20:53:50 step 7 EXIT 0 exit=0
+20:53:55 step 8 RUN cat plans/job_instances/PDF-SEG-CONTEXT-U14S4-noema-REG15/context_pack.md
+20:53:55 step 8 EXIT 0 exit=0
+20:54:09 step 9 RUN python3 plans/core/jobs/pdf_checks.py context plans/job_instances/PDF-SEG-CONTEXT-U14S4-noema-REG15/context_pack.md --unit unit-14 --segment S4 --segment-index 4 --prev-segment S3 --standards-ids T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44 --root .
+20:54:10 step 9 EXIT 0 exit=0
+20:54:10 step 10 RUN python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-SEG-CONTEXT-U14S4-noema-REG15.files/submit.md --instance PDF-SEG-CONTEXT-U14S4-noema-REG15 --keys result
+20:54:10 step 10 EXIT 0 exit=0
+20:54:18 step 11 RUN git -C /home/hatch/workspace/section-zero/repo cat-file -t 2bec7f1abdff4d4a194de67e258d1191938c3eef
+20:54:18 step 11 EXIT 0 exit=0
+20:54:32 step 12 RUN python3 -
+20:54:32 step 12 EXIT 0 exit=0
+20:54:41 step 13 RUN python3 -
+20:54:41 step 13 EXIT 0 exit=0
+20:55:19 DECIDE review evidence passes 2/2 checks, 5+ sampled claims resolve at cite commit blobs matching source pins; instance stamped DONE 01:54:02Z by ravi-Production-agent mid-wake, responder must not double-stamp, repeat A-244
+20:55:19 step 14 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+20:55:20 step 14 EXIT 0 exit=0
+20:55:46 step 15 RUN python3 /home/hatch/workspace/scratch/ctx2052_tldr.py
+20:55:46 step 15 EXIT 0 exit=0
+20:55:53 step 16 RUN python3 plans/context/jobcommit.py TLDR-2052 Context 2052 cross-review PDF-SEG-CONTEXT-U14S4-noema-REG15 checks 2/2 verdict yes evidence, already DONE mid-wake --files plans/hq/lane_wakeup/Context/20261217-2052.md plans/hq/lane_wakeup/Context/20261217-2052.session.log --author ravi
+20:55:53 step 16 EXIT 0 exit=0
