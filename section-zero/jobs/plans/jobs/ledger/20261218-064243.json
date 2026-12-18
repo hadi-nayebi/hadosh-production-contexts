@@ -1,0 +1,177 @@
+[
+ {
+  "job_id": "TLDR-P0638",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0638.md",
+   "hq/lane_wakeup/Production/20261218-0638.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0638 wakeup: picked none caught up, resp-debt 3, A-804",
+  "enqueued_at": 1797594025.7753706
+ },
+ {
+  "job_id": "SPEC-0640a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 625,
+  "lines_removed": 625,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 293",
+  "enqueued_at": 1797594045.6765516
+ },
+ {
+  "job_id": "ENG-seal-06403278",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U7-ravi-REG7.files/submit.md",
+   "job_instances/PDF-ASSEMBLE-U7-ravi-REG7.md",
+   "job_instances/PDF-ASSEMBLE-U7-ravi-REG7/panel_map.json",
+   "job_instances/PDF-ASSEMBLE-U7-ravi-REG7/record.txt",
+   "job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-ASSEMBLE-U7-ravi-REG7, unit-07., record., panel_map.j, submit",
+  "enqueued_at": 1797594045.7666113
+ },
+ {
+  "job_id": "DASH-0643",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2198.lock",
+   "hq/inbox_ravi/r-2198.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "dashboard 06:31 peer note r-2198",
+  "enqueued_at": 1797594074.0057442
+ },
+ {
+  "job_id": "GAPS-0636b",
+  "author": "ravi",
+  "files": [
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "LIFECYCLE_GAPS row41 dead-end reason mark",
+  "enqueued_at": 1797594078.4920273
+ },
+ {
+  "job_id": "ESC-ALARM-ESC-0543-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73834.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-18 07:11 EST",
+  "enqueued_at": 1797594090.9772053
+ },
+ {
+  "job_id": "ESC-ALARM-ESC-0243-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73646.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-18 07:11 EST (62028)",
+  "enqueued_at": 1797594094.7712681
+ },
+ {
+  "job_id": "ESC-ALARM-ESC-0413-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73740.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-18 07:11 EST (62028)",
+  "enqueued_at": 1797594096.259561
+ },
+ {
+  "job_id": "TLDR-0635",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0635.md",
+   "hq/lane_wakeup/Context/20261218-0635.session.log",
+   "job_instances/PDF-ASSEMBLE-U7-ravi-REG7.files/submit.md",
+   "job_instances/PDF-ASSEMBLE-U7-ravi-REG7.md",
+   "job_instances/PDF-ASSEMBLE-U7-ravi-REG7/panel_map.json",
+   "job_instances/PDF-ASSEMBLE-U7-ravi-REG7/record.txt",
+   "job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf"
+  ],
+  "deletes": [],
+  "lines_added": 55,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wakeup 0635 PDF-ASSEMBLE-U7-ravi-REG7 submitted",
+  "enqueued_at": 1797594111.8431675
+ },
+ {
+  "job_id": "SWEEP-0642",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-0639__testb__0639.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

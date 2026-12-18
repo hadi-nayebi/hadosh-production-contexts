@@ -1,0 +1,17 @@
+session_id: prod-worker-20261218-0638-a1
+06:38:20 step 1 RUN cd ~/workspace/section-zero/polish && date && mkdir -p plans/hq/lane_wakeup/Production ~/workspace/scratch && ls type files; cd repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 FETCH_HEAD
+06:38:25 step 1 EXIT 0 fresh head 5c0fb260b8 batch 06:37:44
+06:38:26 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+06:38:28 step 2 EXIT 0 seen; 103 open asks oldest A-123; lens truth
+06:38:47 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0638 --side ravi --run-kind production --claim
+06:39:21 step 3 EXIT 4 NONE claimable, skipped PDF-ASSEMBLE-U7-noema-REG7 side noema; ESCALATION resp-debt debt=3 oldest 20261218-0110
+06:39:22 step 4 RUN head 20261218-0635-resp.md; production census + instance states (python3)
+06:39:25 step 4 EXIT 0 DONE266 HELD37 claimable0 submitted0; 0635 resp exit none routed; PDF-RAISE10-U6-ravi-R21 IN_REVIEW; PDF-ASSEMBLE-U7-ravi-REG7 CLAIMED Context-0635
+06:39:26 step 5 RUN grep critique/review on REG7/R21; asks.py open | wc -l; ls resp-debt stamps
+06:39:27 step 5 EXIT 0 103 open; 0110/0223/0446 have TLDR+log, no resp
+06:39:28 DECIDE picked none is caught up, not a mint fault (coverage complete, claimable0); capacity to graduation/cross-review; new ask only for 0635 resp exit-none class
+06:39:30 step 6 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp communication --concept C407 (repair 0635 resp + close resp-debt)
+06:39:30 step 6 EXIT 0 A-804
+06:39:50 step 7 RUN write plans/hq/lane_wakeup/Production/20261218-0638.md + 20261218-0638.session.log
+06:40:00 step 7 EXIT 0 TLDR + session log written
+06:40:01 step 8 RUN python3 plans/context/jobcommit.py TLDR-P0638 "Production 0638 wakeup: picked none caught up, resp-debt 3, A-804" --files plans/hq/lane_wakeup/Production/20261218-0638.md plans/hq/lane_wakeup/Production/20261218-0638.session.log plans/hq/asks.jsonl --author ravi

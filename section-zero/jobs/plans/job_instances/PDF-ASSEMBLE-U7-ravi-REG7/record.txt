@@ -1,0 +1,6 @@
+instance: PDF-ASSEMBLE-U7-ravi-REG7
+pdf_sha: 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09
+segment_ids: ["S1","S2","S3","S4"]
+panel_count: 12
+expected_pages: 4
+score_source: {"unit":7,"ver":"pending","raw":null,"score":null,"label":"score pending first assembly","fresh":"unverified","fresh_same_pdf":false,"narration":true,"stamped":false,"why":["visuals not stamped"]}

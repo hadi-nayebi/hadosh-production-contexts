@@ -106,7 +106,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U7-ravi-REG7
 type_version: 16
-lifecycle: CLAIMED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REG7 PDF-ASSEMBLE regression unit-07 (accept_output false): first chain assembly of unit-07 from DONE SEG-IMAGE pages S1 REG9 P1-P2, S2 REG4 P3-P4, S3 REG4 P5-P8, S4 REG3 P9-P12 on SEGMENT U7
   R4 segments; unlocks U7 legibility then RAISE10 second round in story order (r-2193/n-2847 agreed U7 first). Same input both sides.'
@@ -160,8 +160,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Context-0635
 claimed_at: '2026-12-18T11:37:37+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T11:40:32+00:00'
+own_minutes: 2.9
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -218,10 +218,24 @@ history:
 - 2026-12-18T11:29:32+00:00 PLANNED->PENDING minted
 - 2026-12-18T11:35:22+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0495
 - 2026-12-18T11:37:37+00:00 CLAIMABLE->CLAIMED by Context-0635
+- 2026-12-18T11:40:32+00:00 CLAIMED->RUNNING
+- 2026-12-18T11:40:32+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf
+- 2026-12-18T11:42:22+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 maker_run: ''
 held_since: ''
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T11:57:37+00:00'
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: checks 8/8
+  at: '2026-12-18T11:42:22+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-18T11:42:22+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

@@ -1,0 +1,37 @@
+session_id: ctx-worker-20261218-0635-178381
+06:37:20 step 1 RUN git fetch + read OPS-LANE-WAKEUP + ls lane dir
+06:37:21 step 1 EXIT 0 fetched, type read
+06:37:26 step 2 RUN git fetch retry + prev tldr/resp + asks seen/open/lens
+06:37:27 step 2 EXIT 0 prev pair read, asks/lens printed
+06:37:30 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0635 --side ravi --claim
+06:37:45 step 3 EXIT 0 lane_wake claim attempt
+06:37:56 step 4 RUN read instance + 6 history files (heads) + partner state
+06:37:56 step 4 EXIT 0 instance+history read
+06:38:01 step 5 RUN instance fills tail + build_unit_pdf help + prior record
+06:38:01 step 5 EXIT 0 fills+builder read
+06:38:07 step 6 RUN find build_unit_pdf + prior assemble records/submits
+06:38:51 step 6 EXIT 0 builder plans/core/pdf/build_unit_pdf.py, prior record form read, grep killed
+06:38:51 step 7 RUN python3 plans/core/pdf/build_unit_pdf.py --help
+06:38:52 step 7 EXIT 0 help read
+06:39:09 step 8 DECIDE builder reads balloons verbatim, no captions override, log to scratch (build.log not a target file)
+06:39:09 step 8 RUN python3 plans/core/pdf/build_unit_pdf.py --instance PDF-ASSEMBLE-U7-ravi-REG7 --log ~/workspace/scratch/assemble-u7-reg7-build.log
+06:39:42 step 8 EXIT 0 pdf+record built
+06:39:49 step 9 RUN pdf_checks panel-map --emit (deliverable5 check + --emit)
+06:39:49 step 9 EXIT 0 panel_map emitted
+06:39:55 step 10 RUN pdftoppm pages 1-2 to scratch for visual look
+06:39:57 step 10 EXIT 0 pages rendered
+06:40:09 step 11 RUN write submit.md + jobs.py run-checks
+06:40:16 step 11 EXIT 0 submit written, checks run
+06:40:24 step 12 RUN jobs.py seal --help then seal
+06:40:31 step 12 RUN jobs.py seal PDF-ASSEMBLE-U7-ravi-REG7 --output plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf --by Context-0635
+06:40:45 step 12 EXIT 0 sealed
+06:40:59 step 13 RUN census SUBMITTED/IN_REVIEW + partner + asks ids
+06:40:59 step 13 EXIT 0 census done
+06:41:09 step 14 RUN pass2-owed census PENDING critique
+06:41:09 step 14 EXIT 0 pass2 census
+06:41:14 step 15 RUN grep lifecycle PENDING full
+06:41:15 step 15 EXIT 0 lifecycle census
+06:41:43 step 16 RUN write TLDR 20261218-0635.md
+06:41:43 step 17 RUN jobcommit TLDR-0635 instance+TLDR+session log
+06:41:49 step 16 EXIT 0 TLDR written
+06:41:51 step 17 EXIT 0 jobcommit TLDR-0635
