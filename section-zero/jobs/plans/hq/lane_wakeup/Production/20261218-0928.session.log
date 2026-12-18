@@ -1,0 +1,19 @@
+session_id: prod-worker-20261218-0928-1797604130
+09:28:32 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + read OPS-LANE-WAKEUP.md
+09:28:35 step 1 EXIT 0 fetch ok, type v15 read
+09:28:59 step 2 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+09:28:59 step 2 EXIT 0 open asks listed, lens production
+09:29:05 step 3 RUN ls lane_wakeup/Production + cat 20261218-0925.md
+09:29:05 step 3 EXIT 0 prev wake picked none, xrev U10-noema-R49 owed then
+09:29:16 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0928 --side ravi --run-kind production --claim
+09:29:22 step 4 EXIT 3 NONE claimable, resp-debt 3 oldest 20261218-0110, kill-scan U6-noema-R46 owner-side
+09:29:30 step 5 RUN census job_instances by run_kind/lifecycle + head 0925-resp + fresh git ls-tree
+09:29:32 step 5 EXIT 0 production DONE266 HELD37 claimable0, test CLAIMED2 PENDING3, 0925-resp exit: none
+09:29:40 step 6 RUN grep lifecycle LEGIBILITY-U10 R49 pair + fresh git ls-tree lane_wakeup
+09:29:41 step 6 EXIT 0 both R49 DONE, fresh 97cbaaaa8e5c has 0922 TLDR+log no resp, no 0925
+09:29:49 step 7 RUN asks.py open count
+09:29:49 step 7 EXIT 0 138 open, 137 REPEATED, A-123..A-865
+09:30:00 step 8 RUN asks.py add WORKER C407 repair 0925 resp
+09:30:00 step 8 EXIT 0 A-867
+09:30:30 step 9 RUN write 20261218-0928.md + session log, jobcommit TLDR-P0928
+DECIDE picked none caught up, no MINT ask, capacity to graduation per Hadi 19:00
