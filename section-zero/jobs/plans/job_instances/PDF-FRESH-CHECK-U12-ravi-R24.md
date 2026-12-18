@@ -158,6 +158,12 @@ critique:
   verdict: clean
   note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + pdf_fresh_check blind PASS on a probe-claimed copy): input = DONE PDF-ASSEMBLE-U12-ravi-REG6 unit-12.pdf sha256 7e2d151a287a (git blob b153be8a at fresh head 089b165e), pdffonts PatrickHand-Regular only emb/sub, page 1 score/changes/gaps withheld, pdf_checks assembled 5 pages --refuse-maker-score PASS; source exactly [PDF, transcript, standards] at sha256; chain_makers = registry makers [''Forward-0948'', ''Execute-0401'', ''TestB-0854'', ''Context-0438'', ''Production-1650'']; pair identical; type v12 current; round R24 unused for this type; minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
+- pass: 2
+  by: noema-watchdog2133
+  at: '2026-12-18T02:48:00+00:00'
+  verdict: flagged
+  note: 'pass2 noema FRESH-CHECK-first answering r-2080/r-2081 FLAGGED: pair identical input_sha 8e4172e6, source pins exact fresh (PDF 7e2d151a287a, transcript, standards, segments/panel_map/assemble_record sha256 all match landed files), dep PDF-ASSEMBLE-U12-ravi-REG6 DONE, pass1 clean, BUT no skill_path/skill_sha field at all on either copy - D19 skill pin absent (landed PDF-FRESH-CHECK skill sha256 f8e7dc10af7a), pre-gate held-reservoir flaw r-2080 A-585; stays HELD, no CLAIMABLE flip faked, never hand-edit pin; owner delete+remint clean skill-pinned pair then pass3'
+  side: noema
 history:
 - 2026-12-17T22:19:37+00:00 PLANNED->PENDING minted
 - 2026-12-17T22:23:40+00:00 PENDING->HELD waiting PDF-ASSEMBLE-U12-ravi-REG6
