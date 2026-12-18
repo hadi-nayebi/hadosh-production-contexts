@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "TLDR-1344",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1344-resp.md",
+   "hq/lane_wakeup/Context/20261218-1344-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-1344.md",
+   "hq/lane_wakeup/Context/20261218-1344.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 61,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1344 picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1344",
+  "enqueued_at": 1797619580.4284837
+ },
+ {
+  "job_id": "ESC-ALARM-ESC-1313-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/74586.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-18 14:16 EST",
+  "enqueued_at": 1797619588.8411262
+ },
+ {
+  "job_id": "TLDR-P1343",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1343.md",
+   "hq/lane_wakeup/Production/20261218-1343.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 126,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1343 wakeup picked none caught up",
+  "enqueued_at": 1797619600.747621
+ }
+]

@@ -1,0 +1,107 @@
+session_id: prod-worker-20261218-1343-25e7344a
+13:43:43 DECIDE stamp=20261218-1343 worker=Production-1343 role=PART-A-worker-only
+13:43:46 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+13:43:46 step 1 EXIT 0
+13:43:51 step 3 RUN ls -t plans/hq/lane_wakeup/Production/*.md | head -6
+13:43:51 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%H %ci %s" FETCH_HEAD
+13:43:51 step 3 EXIT 0
+13:43:54 step 2 EXIT 0
+13:43:58 step 4 RUN cat plans/hq/lane_wakeup/Production/20261218-1338.md; echo ---RESP---; cat plans/hq/lane_wakeup/Production/20261218-1338-resp.md
+13:43:58 step 4 EXIT 0
+13:44:02 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1343 --side ravi --run-kind production --claim
+13:44:13 step 5 EXIT 3
+13:44:23 step 6 RUN ls plans/core/jobs/ | head -80; python3 plans/core/jobs/lane_wake.py --help 2>&1 | head -60
+13:44:24 step 6 EXIT 0
+13:44:36 step 7 RUN python3 - <<PY
+import os,re,collections
+d="plans/job_instances"
+rows=[]
+for f in os.listdir(d):
+    if not f.endswith(".md"): continue
+    t=open(os.path.join(d,f),errors="ignore").read()
+    fm=t.split("---")[1] if t.startswith("---") and t.count("---")>=2 else ""
+    g=lambda k:(re.search(rf"^{k}:\s*(.*)$",fm,re.M).group(1).strip().strip(chr(34)+chr(39)) if re.search(rf"^{k}:\s*(.*)$",fm,re.M) else "")
+    rows.append((f[:-3],g("run_kind"),g("lifecycle"),g("side"),g("claimed_by"),g("type_id")))
+for kind in ("production","test",""):
+    c=collections.Counter(r[2] for r in rows if r[1]==kind)
+    print(kind or "(blank)",dict(c))
+print("PROD not DONE/HELD:")
+for r in rows:
+    if r[1]=="production" and r[2] not in ("DONE","HELD"): print(r)
+print("SUBMITTED all:")
+for r in rows:
+    if r[2]=="SUBMITTED": print(r)
+print("IN_REVIEW all:")
+for r in rows:
+    if r[2]=="IN_REVIEW": print(r)
+print("CLAIMABLE test count",sum(1 for r in rows if r[1]=="test" and r[2]=="CLAIMABLE"))
+print("BLOCKED/ESCALATED:")
+for r in rows:
+    if r[2] in ("BLOCKED","ESCALATED"): print(r)
+PY
+13:44:37 step 7 EXIT 0
+13:44:42 step 8 RUN grep -H -E "^(instance_id|lifecycle|claimed_by|run_kind|side|type_id):" plans/job_instances/OPS-LANE-RESPOND-noema-R15-R.md plans/job_instances/PDF-RAISE10-U10-ravi-R27.md plans/job_instances/PDF-RAISE10-U10-noema-R27.md 2>&1; grep -l "^lifecycle: CLAIMED" plans/job_instances/*.md; grep -l "^lifecycle: PENDING" plans/job_instances/*.md
+13:44:42 step 8 EXIT 0
+13:44:46 step 9 RUN sed -n "1,60p" plans/job_instances/OPS-LANE-RESPOND-ravi-R15-R.md
+13:44:46 step 9 EXIT 0
+13:44:52 step 10 RUN grep -n -E "^(instance_id|lifecycle|claimed_by|run_kind|side|held_on|approve|pass|critique|minted|created)" plans/job_instances/OPS-LANE-RESPOND-ravi-R15-R.md | head -30; grep -rn "pass2\|pass-2\|approve" plans/core/jobs/lane_wake.py | head -20
+13:44:52 step 10 EXIT 0
+13:45:00 step 11 RUN sed -n "120,170p" plans/job_instances/OPS-LANE-RESPOND-ravi-R15-R.md
+13:45:00 step 11 EXIT 0
+13:45:12 step 12 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; echo EXIT:$?; python3 plans/hq/asks.py open --job sz-prod-lane-tldr | tail -30
+13:45:12 step 12 EXIT 0
+13:45:19 step 13 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod1343-open.txt; wc -l ~/workspace/scratch/prod1343-open.txt; head -3 ~/workspace/scratch/prod1343-open.txt | cut -c1-160; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+13:45:19 step 13 EXIT 0
+13:45:29 step 14 RUN python3 - <<PY
+import os,re,collections
+d="plans/job_instances"; held=[]
+for f in os.listdir(d):
+    if not f.endswith(".md"): continue
+    t=open(os.path.join(d,f),errors="ignore").read()
+    fm=t.split("---")[1] if t.startswith("---") else ""
+    g=lambda k:(re.search(rf"^{k}:\s*(.*)$",fm,re.M).group(1).strip().strip(chr(34)+chr(39)) if re.search(rf"^{k}:\s*(.*)$",fm,re.M) else "")
+    if g("run_kind")=="production" and g("lifecycle")=="HELD": held.append((g("type_id"),g("held_on")[:90]))
+print(len(held))
+for k,v in collections.Counter(held).most_common(12): print(v,k)
+PY
+13:45:30 step 14 EXIT 0
+13:45:41 step 15 RUN cd ~/workspace/section-zero/repo && git ls-tree -r --name-only FETCH_HEAD -- section-zero/jobs/plans/hq/lane_wakeup/Production/ 2>/dev/null | tail -8; git ls-tree -r --name-only FETCH_HEAD | grep -E "lane_wakeup/Production/20261218-133[58]" | head
+13:45:41 step 15 EXIT 0
+13:46:13 step 16 RUN date +%H:%M:%S; SID=$(cat ~/workspace/scratch/prod1343.sid); cat > plans/hq/lane_wakeup/Production/20261218-1343.md <<EOF
+[WAKEUP · Production · MINIMAL] 1343
+picked: none — lane_wake exit 3 NONE claimable; production caught up → graduation is the bottleneck
+stamps: handoff-free; claimed none · submitted none · own 4 min · wall 4 min
+injected: none
+checks: 1/1 exit 0
+commit: queued TLDR-P1343
+output: no production instance to run; census recomputed DONE266 HELD37 claimable0 submitted0, lane capacity to graduation support
+🔀 streams: 3 picked/running 0 production (RAISE10 noema-R27 CLAIMED Forward-1321, ravi-R27 IN_REVIEW waits noema cross-review) · 4 reviews owed 0 · 5 xrev owed 0 ravi · 2 pass2 owed 0 ravi (OPS-LANE-RESPOND-ravi-R15-R PENDING minted 13:41, pass2 owed non-minting noema) · 7 commit queued ⛔ resp-debt 3
+findings: F1 ESCALATION resp-debt Production debt=3 oldest 20261218-0110 [L:respond]; F2 production caught up DONE266 HELD37 all C173 calibration holds claimable0 submitted0 recomputed, no production MINT ask [L:picker]; F3 1338-resp local exit: none a1-a3 routed and not at fresh head 7f76beb460a0 (1338 wake+log landed), OPS-LANE-RESPOND-noema-R15-R now DONE [L:respond]
+session: RUN 19 · DECIDE 1 · UNCLEAR 0 · BLOCKED 0 · SKIP 0
+worker_session: $SID
+history_read: none injected; read 1338 wake+resp pair, differently: verified R15-R DONE and no SUBMITTED/IN_REVIEW owed to ravi before reporting picked none, so no review stamp is owed this wake
+actions:
+1. Answer picked none (OPS-LANE-RESPOND): verify the caught-up census in fresh git, decide it is not a mint fault (HELD37 are C173 calibration holds), stamp nothing (reviews/xrev/pass2 owed ravi all 0), and take a real exit — never exit: none, never route a stamp.
+2. Close resp-debt 20261218-0110/0223/0446 and the exit:none resp class (1338-resp again) under already-open A-949, not a duplicate ask.
+3. Production caught up → graduation is the bottleneck: track RAISE10 U10 R27 pair (ravi IN_REVIEW waits noema, noema CLAIMED Forward-1321) and ravi-R15-R pass2 owed noema; keep this lane capacity on graduation support.
+⚠️ main left A-123..A-949 open (180 open, 🔴 REPEATED ≥2 runs; full list: asks.py open --job sz-prod-lane-tldr)
+🔍 lens: production — DONE266 HELD37 all C173 calibration holds, claimable0 submitted0; caught up is good, graduation is the bottleneck [L:picker]
+🎯 A-949 already open (not reworded): 1343 lane_wake exit 3 NONE claimable resp-debt 3 oldest 0110; noema-R15-R DONE, ravi-R15-R PENDING pass2 owed noema; 1338-resp exit: none not at fresh head; production caught up, capacity to graduation · flaw: allocation
+EOF
+cat plans/hq/lane_wakeup/Production/20261218-1343.md
+13:46:13 step 16 EXIT 0
+13:46:21 step 17 RUN python3 plans/core/jobs/tldr_flaw_check.py --help 2>&1 | head -20; git -C ~/workspace/section-zero/polish status --porcelain -- plans/hq/asks.jsonl plans/hq/lane_wakeup/Production/20261218-1343.md plans/hq/lane_wakeup/Production/20261218-1343.session.log 2>&1 | head
+13:46:21 step 17 EXIT 0
+13:46:24 step 18 RUN python3 plans/core/jobs/tldr_flaw_check.py plans/hq/lane_wakeup/Production/20261218-1343.md; echo flaw_exit:$?; ls -la plans/hq/asks.jsonl; date +%H:%M:%S
+13:46:25 step 18 EXIT 0
+13:46:32 step 19 RUN python3 - <<PY
+import re
+t=open("plans/hq/lane_wakeup/Production/20261218-1343.md").read(); L=t.splitlines()
+for p in ("picked","stamps","checks","commit","findings","session","history_read","actions","worker_session"):
+    print(p,sum(1 for x in L if re.match(rf"^{p}:",x)))
+print("first",bool(re.fullmatch(r"\[WAKEUP · Production · MINIMAL\] 1343",L[0])))
+print("stamps_ok",bool(re.match(r"^stamps: handoff-free; claimed none · submitted none · own [0-9.]+ min · wall [0-9.]+ min",L[2])))
+PY
+13:46:32 step 19 EXIT 0
+13:46:40 step 20 RUN sed -i "s/^session: RUN 19/session: RUN 20/" plans/hq/lane_wakeup/Production/20261218-1343.md && python3 plans/context/jobcommit.py TLDR-P1343 "Production 1343 wakeup picked none caught up" --files plans/hq/lane_wakeup/Production/20261218-1343.md plans/hq/lane_wakeup/Production/20261218-1343.session.log plans/hq/asks.jsonl --author ravi
+13:46:40 step 20 EXIT 0

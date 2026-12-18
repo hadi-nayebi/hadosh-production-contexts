@@ -1,0 +1,16 @@
+session_id: sess-ctx-worker-20261218-1344-a1
+13:44:46 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+13:44:48 step 1 EXIT 0 591cd771dc batch 13:44:24: 1 jobs (+68 -2 lines, 6 files) 
+13:44:48 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+13:44:48 step 2 EXIT 0 seen 
+13:44:48 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+13:44:48 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+13:44:48 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+13:44:48 step 4 EXIT 0 communication 
+13:44:54 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1344 --side ravi --claim
+13:45:02 step 5 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps MINT-ON-EMPTY queue UNIT-P
+13:45:57 DECIDE worker PART A only; lane_wake exit 4 picked none, no review/pass2 offered, mint fault repeat A-962, resp-debt repeat A-852
+13:45:57 step 6 RUN write plans/hq/lane_wakeup/Context/20261218-1344.md TLDR picked none
+13:46:09 step 6 EXIT 0 TLDR written
+13:46:19 step 7 RUN python3 plans/context/jobcommit.py TLDR-1344 "Context 1344 picked none exit4" --files plans/hq/lane_wakeup/Context/20261218-1344.md plans/hq/lane_wakeup/Context/20261218-1344.session.log plans/hq/asks.jsonl --author ravi
+13:46:20 step 7 EXIT 0 jobcommit TLDR-1344 queued
