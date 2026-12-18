@@ -123,7 +123,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3
 type_version: 11
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PANEL-IMAGE v11 CAL3 approved_panel panel P1 unit-04 page 2 (ravi side, same input both sides): remake approved panel, composition from composition_ref plans/context/units/panel-refs/u4p2-P1-ref.png,
   balloons/cards/labels overlaid from approved pixels, no look score (D41). CALIBRATION C173 (Hadi 2026-12-16 12:53+13:54; no star, no production): current-version calibration round scored by cal_verdict
@@ -259,10 +259,37 @@ history:
 - 2026-12-18T03:10:47+00:00 CLAIMABLE->CLAIMED by TestB-2210
 - 2026-12-18T03:14:55+00:00 CLAIMED->RUNNING
 - 2026-12-18T03:14:55+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3/P1.png
+- 2026-12-18T03:17:47+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- '2026-12-18T05:11:45+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-18T03:14:55+00:00, age 117m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-18T05:11:46+00:00 IN_REVIEW->DONE
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 kill_at: '2026-12-18T03:30:47+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3/P1.png
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: plate viewed 7/10 clean comic tray grid boat checks 5/5 comp 0.715
+  at: '2026-12-18T03:17:47+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-18T03:17:47+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-18T03:14:55+00:00, age 117m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-18T05:11:45+00:00'
+reviewed_at: '2026-12-18T05:11:46+00:00'
+reviewed_by_fallback: sprint after ?m deadline
+review_wait_minutes: 116.8
+review:
+  by: ravi-sprint-review0005
+  verdict: 'yes'
+  evidence: 'D63 judgment fallback past 30m (submitted 03:14Z, maker TestB-2210, reviewer non-maker/non-input-producer, drains only no star): reran checks GREEN image/composition/overlay/provenance/hq_note
+    exit 0; viewed P1.png 1920x1080 warm tray scene, boat+teal covered object, book/leaf/key cards left, balloon You guessed it again + [6, 2] card + History/Size labels legible, no split/inset, sha 6ebee0ed
+    matches submit'
+  at: '2026-12-18T05:11:46+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

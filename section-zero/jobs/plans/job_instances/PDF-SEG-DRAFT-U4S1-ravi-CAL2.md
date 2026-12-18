@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U4S1-ravi-CAL2
 type_version: 18
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'PDF-SEG-DRAFT draft unit-04 S1 panels P1,P2,P3,P4 (B036,B036,B037,B037) from PDF-SEG-CONTEXT-U4S1-ravi-CAL; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production):
   expected output is the same kind as approved Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster comic panels, hand-lettered speech balloons drawn on the art (no typed
@@ -220,10 +220,26 @@ history:
 - 2026-12-18T02:34:07+00:00 CLAIMABLE->CLAIMED by Production-2133
 - 2026-12-18T02:36:30+00:00 CLAIMED->RUNNING
 - 2026-12-18T02:36:30+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/draft.json
+- 2026-12-18T02:38:54+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- '2026-12-18T05:11:46+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-18T02:36:30+00:00, age 155m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 kill_at: '2026-12-18T02:54:07+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/draft.json
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: checks 5/5
+  at: '2026-12-18T02:38:54+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-18T02:38:54+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-18T02:36:30+00:00, age 155m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-18T05:11:46+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
