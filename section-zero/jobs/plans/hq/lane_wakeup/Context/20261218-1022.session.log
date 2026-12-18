@@ -1,0 +1,19 @@
+session_id: ctx-worker-20261218-1022-a38d65c8
+10:22:46 step 0 DECIDE stamp 20261218-1022 worker Context-1022 lens production from asks.py
+10:22:46 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + asks seen/open/lens
+10:22:46 step 1 EXIT 0 FETCH_HEAD b03f171fb7 lens production open asks listed
+10:22:46 step 2 RUN cat plans/hq/lane_wakeup/Context/20261218-1013.md
+10:22:46 step 2 EXIT 0 prev picked none exit3 resp-debt 6 BLOCKED ravi-R49 A-888
+10:22:53 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1022 --side ravi --claim
+10:23:05 step 3 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-L
+10:23:20 step 4 RUN grep lifecycle census + CLAIMABLE/BLOCKED/IN_REVIEW/SUBMITTED/CLAIMED lists
+10:23:20 step 4 EXIT 0 census recorded
+10:23:39 step 5 RUN grep instance fields PDF-FRESH-CHECK-U6-ravi-R49 + asks open ids
+10:23:40 step 5 EXIT 0 ravi-R49 fields + asks ids recorded
+10:23:48 step 6 RUN sed side_chats ravi-R49 + grep Context lanes map
+10:23:48 step 6 EXIT 0 side_chats/lane map recorded
+10:24:28 step 0 DECIDE picked none exit3; write MINIMAL TLDR repeats A-851/A-852/A-888 no new ask
+10:24:40 step 7 RUN OPS-LANE-WAKEUP deliverable1 check on 20261218-1022.md
+10:24:40 step 7 EXIT 0 deliverable1 check
+10:25:01 step 8 RUN python3 plans/context/jobcommit.py TLDR-1022 Context wakeup 1022 picked none exit3 --files TLDR session.log asks.jsonl --author ravi
+10:25:03 step 8 EXIT 0 jobcommit TLDR-1022 queued
