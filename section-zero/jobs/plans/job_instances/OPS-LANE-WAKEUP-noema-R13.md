@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R13
 type_version: 15
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R13 OPS-LANE-WAKEUP v15 skill-injected (accept_output false): the next real wake of the named lane runs as this test instance with the owner-accepted convention skill injected; report
   judged against git. Aspect this round: skill pin proof - both copies pin skill_path plans/job_types/_skills/OPS-LANE-WAKEUP.skill.md with identical injected-body skill_sha 8e9c752a333c8967f7eddbfadb672f06e6155c7858d887808b25da492ee62ecd
@@ -149,8 +149,15 @@ critique:
   verdict: clean
   note: 'pass1 delete+remint A-934 critique twice: (1) mint_critique audit clean both copies exit0 p0; (2) manual: skill landed fresh git oid 7984f163 owner-accepted header, injected-body skill_sha 8e9c752a333c equal both, source 5/5 hash-object fresh, identical input_sha e5fd152500d8/objective/source, session-log target+may_create both copies (A-689 fix), report+log targets absent side-disjoint Context/Execute, pri10 PENDING; pass2 owed non-minting noema, never self-pass'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next0880
+  at: '2026-12-18T17:37:05+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted CLEAN: OPS-LANE-WAKEUP-noema-R13 pri10 v15 ravi-minted remint; identical input_sha e5fd152500d8 both copies same objective/source/scope/type_version/priority/run_kind, source pins 5/5 oid exact fresh incl owner-accepted skill 7984f163 and STANDARDS.draft 02ed877b current, session-log + report targets and may_create present both copies side-disjoint absent fresh (Execute/Context), target_files incl own instance, held_on empty, pass1 clean both copies, no MISSING, skill_sha 8e9c752a333c injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  side: noema
 history:
 - 2026-12-18T17:27:51+00:00 PLANNED->PENDING minted
+- 2026-12-18T17:37:05+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0880
 held_since: ''
 ---
 
