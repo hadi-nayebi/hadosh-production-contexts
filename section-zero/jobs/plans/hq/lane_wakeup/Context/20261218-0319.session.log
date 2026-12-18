@@ -1,0 +1,23 @@
+session_id: ctx-worker-beacacf0-0319
+03:19:42 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+03:19:46 step 1 EXIT 0 38b4cea823
+03:19:46 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0319 --side ravi --claim
+03:20:02 step 2 EXIT 0 WORKER: do NOT stamp. Read the deliverables against the type's steps and the pinned input, rerun its deliverable checks, and write findings (each with its command) into your TLDR under `picked: PDF-RA
+03:20:51 step 3 RUN python3 - <<'PY'
+import yaml,subprocess
+t=open('plans/job_instances/PDF-RAISE10-U10-noema-R13.md').read()
+fm=yaml.safe_load(t.split('---')[1])
+for i,d in enumerate(fm['deliverables'],1):
+    p=subprocess.run(d['check'],shell=True,text=True,capture_output=True)
+    print(i,d['kind'],p.returncode,(p.stdout+p.stderr).strip()[:300])
+PY
+03:21:38 step 3 EXIT 0 5 hq_note 0 PASS
+03:22:17 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+03:22:17 step 4 EXIT 0 A-725 MINT · RAISE10 mint aspect work must exclude reserved fresh_check/approval like pdf_raise10_check: U10 R13 aspect claimed work 75.75 headroom 3.25 required rise 3.25, check work_o 61.75 required
+03:22:17 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+03:22:17 step 5 EXIT 0 communication
+03:21:00 step 6 RUN ls unit-10 raise10 files + cat submit/RAISE10/build.log + consolidation sums + lifecycle census
+03:21:30 step 6 EXIT 0 noema PDF+build.log landed via sync 03:20 sha a1284b431710; work 75.75->82.25 rise 6.50; ravi partner 81.05 IN_REVIEW
+03:22:00 DECIDE verdict yes recommended: 5/5 checks exit 0, rise exceeds required, distinct pages p2/p5/p6; cap/aspect and /tmp captions are mint/fm findings repeat A-725/A-360, not instance fail; worker does not stamp
+03:23:14 step 7 RUN python3 plans/context/jobcommit.py TLDR-0319 'Context cross-review PDF-RAISE10-U10-noema-R13' --files plans/hq/lane_wakeup/Context/20261218-0319.md plans/hq/lane_wakeup/Context/20261218-0319.session.log plans/hq/asks.jsonl --author ravi
+03:23:14 step 7 EXIT 0 2026-12-18 03:23:14 QUEUED TLDR-0319 catalog/done (rowless): Context cross-review PDF-RAISE10-U10-noema-R13 (3 files, depth 1)
