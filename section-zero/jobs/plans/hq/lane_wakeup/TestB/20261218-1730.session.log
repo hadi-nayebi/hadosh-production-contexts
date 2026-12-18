@@ -1,0 +1,9 @@
+session_id: testb-worker-1730-5a502e15
+17:32:11 step 1 RUN git fetch muse/sz-jobs; asks seen/open/lens; lane_wake --lane TestB --worker TestB-1730 --side ravi --claim
+17:33:16 step 1 EXIT 0 fetch ok asks seen/open exit0 lens communication
+17:33:16 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1730 --side ravi --claim
+17:37:43 step 2 EXIT 5 critique pass1 PDF-PANEL-IMAGE-U6S1P1-noema-REG13 resp-debt2
+17:37:43 step 3 RUN mint_critique audit REG13; inspect fm partner pins
+17:36:00 step 3 EXIT 0 audit p1 clean REG13 pins sha256-form pair identical PENDING pass2 owed Noema
+17:37:00 DECIDE not re-record pass1 already clean by sprint1642-mint; pass2 owed Noema non-minter side
+17:40:00 step 4 RUN write TLDR 20261218-1730.md and jobcommit TLDR-B1730

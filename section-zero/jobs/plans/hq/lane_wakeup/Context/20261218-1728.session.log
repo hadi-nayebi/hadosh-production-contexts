@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261218-1728-71d70ac4
+17:29:41 step 1 RUN cat plans/hq/lane_wakeup/Context/20261218-1718.md; cat plans/hq/lane_wakeup/Context/20261218-1718-resp.md
+17:29:41 step 1 EXIT 0 prev wake+resp read, paired
+17:30:06 step 2 RUN git fetch repo muse/sz-jobs; asks.py seen/open/lens --job sz-ctx-lane-tldr
+17:30:20 step 2 EXIT 0 fetch+asks done, open saved scratch
+17:30:36 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1728 --side ravi --claim
+17:33:42 step 3 EXIT 0 lane_wake output saved scratch
+17:34:35 step 4 RUN mint_critique audit REG13; grep critique records instance+partner
+17:34:50 step 4 EXIT 0 audit+records checked
+17:35:24 step 5 RUN grep pins/lifecycle REG13 pair; sha256sum brief+standards sources
+17:35:24 step 5 EXIT 0 pins/lifecycle read
+17:36:05 DECIDE lane_wake exit was 5 (step3 EXIT line recorded wrapper 0); critique pass1 already clean both REG13 copies, do not write duplicate; pass2 owed Noema
+17:36:33 step 6 RUN python3 plans/context/jobcommit.py TLDR-1728 "Context wakeup 1728 critique duplicate clean" --files plans/hq/lane_wakeup/Context/20261218-1728.md plans/hq/lane_wakeup/Context/20261218-1728.session.log plans/hq/asks.jsonl --author ravi
+17:38:24 step 6 EXIT 0 jobcommit done

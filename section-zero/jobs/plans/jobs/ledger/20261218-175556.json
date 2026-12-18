@@ -1,0 +1,109 @@
+[
+ {
+  "job_id": "TLDR-1730a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2309.lock",
+   "hq/inbox_ravi/r-2309.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1730 answer n-2996/97",
+  "enqueued_at": 1797633475.9604626
+ },
+ {
+  "job_id": "TLDR-1728",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1728.md",
+   "hq/lane_wakeup/Context/20261218-1728.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "context",
+  "status": "done",
+  "what": "Context wakeup 1728 critique duplicate clean",
+  "enqueued_at": 1797633504.4809577
+ },
+ {
+  "job_id": "TLDR-B1730",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1730.md",
+   "hq/lane_wakeup/TestB/20261218-1730.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1730 wakeup picked none critique pass1 REG13 already recorded",
+  "enqueued_at": 1797633723.8686347
+ },
+ {
+  "job_id": "TLDR-1731",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1730-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1730-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1730 accept",
+  "enqueued_at": 1797633933.0942206
+ },
+ {
+  "job_id": "TLDR-P1734",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1734.md",
+   "hq/lane_wakeup/Production/20261218-1734.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1734 wakeup picked none critique REG13 duplicate verified",
+  "enqueued_at": 1797633933.270544
+ },
+ {
+  "job_id": "SWEEP-1755",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1728-resp.md",
+   "hq/lane_wakeup/Production/20261218-1734-resp.md",
+   "hq/team_ravi/context-20261218-1741__context__1741.md",
+   "hq/team_ravi/production-20261218-1747__production__1747.md",
+   "hq/team_ravi/testb-20261218-1744__testb__1744.md",
+   "plan/WORKFLOW_SPEC.md"
+  ],
+  "deletes": [],
+  "lines_added": 78,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

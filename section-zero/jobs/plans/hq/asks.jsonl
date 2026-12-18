@@ -6431,3 +6431,18 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T22:35:26Z"}
 {"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-18T22:39:30Z"}
 {"ev": "lens", "job": "sz-spec-gap-audit", "resp": "growth", "ts": "2026-12-18T22:39:32Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T22:45:46Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T22:46:21Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T22:47:55Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T22:48:04Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T22:48:12Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T22:48:13Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T22:48:18Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-18T22:48:19Z"}
+{"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-18T22:51:29Z"}
+{"ev": "lens", "job": "sz-deviation-top10", "resp": "growth", "ts": "2026-12-18T22:51:38Z"}
+{"ev": "add", "id": "A-1019", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main answer n-2998..n-3000 + cite post-delivery r-note for LIAISON 17:24/17:43 blocks; close A-1015 with r-2305..r-2309", "evidence": "n-2998 seam, n-2999 17:33 U6v3 67, n-3000 17:39 REG13 pass2 clean, no r-note names them; HADI_SHARED 17:06 x3 r-2305/2306/2307; liaison 17:24 delivery report+voice no response block", "concept": "C266", "ts": "2026-12-18T22:51:58Z"}
+{"ev": "add", "id": "A-1020", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side writer stamps attempts/held_minutes/own_minutes/review_wait_minutes as strings/negatives; write() now refuses (GAPS-1736 row52)", "evidence": "census attempts1146 held672 own1138 review_wait664 clean by convention; planted 13 refuse standalone; r-2310", "concept": "C112", "ts": "2026-12-18T22:53:00Z"}
+{"ev": "add", "id": "A-1021", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-1736 attempt/duration gate (copy scratch/gaps/jobs.py.gaps1736b, planted 13) when jobs-engine work-claim frees", "evidence": "row52; gate in local tree; jobcommit GAPS-1736a refused singleton jobs-engine without work-claim; r-2310", "concept": "C112", "ts": "2026-12-18T22:54:06Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T22:55:38Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T22:55:44Z"}

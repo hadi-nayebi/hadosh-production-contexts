@@ -548,3 +548,9 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "Create fucking PDFs directly. Stop fucking using the machinery if you fucking can't use the machinery" 16:07/16:20 (r-2290/r-2291/r-2287)
   - where: direct producers; your_files/section-zero-pdfs-direct/; RAISE10 freeze D88
   - prove: `U6-U14 direct PDFs landed, side-by-side check vs approved page recorded, Hadi stamps story order, non-delivering machinery stopped`
+
+## PDF COMPETITION (2026-12-18 17:06)
+- **R-118** Ravi vs Noema PDF competition: both sides independently build U6-U14 with own workers from whole approved U1-U5 collection + locked transcript, iterate 80 then 100; Hadi picks per unit; more approvals becomes supervisor; dashboard = competition scoreboard (PDFs released, approvals, workers running per side)
+  - Hadi: "both working on the same missing PDFs using the approved one as resources... whichever I like I will pick" 17:06 (r-2303/r-2305); "the dashboards are about this competition" 17:06 (r-2306); "Whoever wins the more number of approvals from me for the remaining PDFs it's going to become the supervisor" 17:06 (r-2307)
+  - where: section-zero-pdfs-ravi/ + plans/hq/competition/noema.json + shared/direct_noema/; sz-dashboard-30min competition scoreboard; verdicts.jsonl
+  - prove: `both sides U6-U14 PDFs landed and scored, Hadi verdict per unit recorded, approvals-per-side scoreboard every dashboard run, supervisor follows approval count`
