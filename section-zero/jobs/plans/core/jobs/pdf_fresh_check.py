@@ -311,6 +311,66 @@ def sections(path):
     return out
 
 
+_CLAIM_HIST = re.compile(r"->\s*(?:CLAIMED|RUNNING)\b[^\n]*?\bby\s+([A-Za-z0-9][\w.@-]*)")
+
+
+def _could_be_unit(text, unit):
+    """True unless the text names units and none of them is `unit`."""
+    m = re.search(r"(\d+)\s*$", str(unit or ""))
+    if not m:
+        return True
+    n = int(m.group(1))
+    nums = {int(x) for x in re.findall(r"(?:\bunit[-_ ]?|\bU)0*(\d{1,2})\b", text, re.I)}
+    return not nums or n in nums
+
+
+def claim_identities(ofm):
+    """CHAINRT-2211: every identity that ever claimed/ran an instance:
+    claimed_by, maker_run and each `->CLAIMED|RUNNING ... by <id>` history
+    stamp (a re-claim overwrites claimed_by; history keeps the first maker)."""
+    out = []
+    for k in ("claimed_by", "maker_run"):
+        v = ofm.get(k)
+        if isinstance(v, str) and v.strip():
+            out.append(v.strip())
+    hist = ofm.get("history") or []
+    if isinstance(hist, str):
+        hist = [hist]
+    if isinstance(hist, list):
+        for h in hist:
+            for m in _CLAIM_HIST.finditer(str(h)):
+                out.append(m.group(1))
+    return out
+
+
+def upstream_claimers(fm, reg_dir, limit=200):
+    """Walk depends_on_instances recursively in the registry; return
+    ({norm_id: identity}, errors). A listed upstream that is missing or
+    unreadable refuses: its makers cannot be excluded."""
+    makers, errs, seen = {}, [], set()
+    todo = list(fm.get("depends_on_instances") or []) if isinstance(fm.get("depends_on_instances"), list) else []
+    while todo and len(seen) < limit:
+        iid = str(todo.pop(0)).strip()
+        if not iid or iid in seen:
+            continue
+        seen.add(iid)
+        fp = os.path.join(reg_dir, iid + ".md")
+        if not os.path.isfile(fp):
+            errs.append(f"upstream instance {iid} missing from registry {reg_dir}: its makers cannot be excluded")
+            continue
+        try:
+            ofm = fm_of(fp)
+        except Exception as e:
+            errs.append(f"upstream instance {iid} unreadable ({e}): its makers cannot be excluded")
+            continue
+        for ident in claim_identities(ofm):
+            makers[norm_id(ident)] = ident
+        nxt = ofm.get("depends_on_instances")
+        if isinstance(nxt, list):
+            todo.extend(nxt)
+    return makers, errs
+
+
 def blind(inst, instances_dir=None, minted=None):
     errs = []
     try:
@@ -337,8 +397,12 @@ def blind(inst, instances_dir=None, minted=None):
         elif v.strip():
             who.add(v.strip())
     if not who: errs.append("claimed_by/maker_run empty")
-    hit = sorted(w for w in who if norm_id(w) in set(chain_cf))
-    if hit: errs.append(f"checker {hit} made or edited a sha of this raise chain (identity normalised: NFKC/NFKD, zero-width/combining stripped, homoglyph/dash/underscore folded, case-insensitive)")
+    # CHAINRT-2211: chain makers are derived at RUN time (frozen fm list
+    # UNION every claim identity of the unit's producers and of the
+    # depends_on_instances chain), so a maker claiming upstream after mint
+    # is excluded instead of making blind refuse (A-493/A-560, 6 FRESH
+    # copies BLOCKED 2026-12-17). The identity check runs after the scan.
+    runtime_makers = {}
     # registry completeness: chain_makers must cover every sealed producer of this unit
     unit = str((fm.get("scope") or {}).get("unit") or "").strip() if isinstance(fm.get("scope"), dict) else ""
     reg_dir = instances_dir or os.path.dirname(os.path.abspath(inst))
@@ -365,7 +429,10 @@ def blind(inst, instances_dir=None, minted=None):
                 _canon_text(raw), re.M | re.I))
             try: ofm = fm_of(fp)
             except Exception as e:
-                if raw_producer:
+                # CHAINRT-2211: an unreadable producer of ANOTHER unit
+                # (PDF-RAISE10-U10-noema-R8 broken YAML) refused every unit's
+                # blind check; refuse only when its text could be this unit's.
+                if raw_producer and _could_be_unit(f + "\n" + _canon_text(raw), unit):
                     errs.append(f"registry producer {f} unreadable ({e}): refusing instead of skipping it")
                 continue
             if norm_id(ofm.get("type_id") or "") not in ("pdf-assemble", "pdf-raise10", "pdf-apply"):
@@ -407,9 +474,20 @@ def blind(inst, instances_dir=None, minted=None):
                 errs.append(f"registry producer {f} for unit {unit} has empty maker_run and claimed_by: refusing instead of skipping it")
             else:
                 registry[norm_id(maker)] = maker
-        omitted = sorted(m for cf, m in registry.items() if cf not in set(chain_cf))
-        if omitted:
-            errs.append(f"chain_makers omits registry makers {omitted} for unit {unit} (producer instances exist, sealed or not; blindness incomplete)")
+            for ident in claim_identities(ofm):
+                registry[norm_id(ident)] = ident
+        runtime_makers.update(registry)
+    # upstream dependency chain (depends_on_instances, recursive): every
+    # claimer of an input the checker would judge is a maker of that input.
+    dep_makers, dep_errs = upstream_claimers(fm, reg_dir)
+    errs.extend(dep_errs)
+    runtime_makers.update(dep_makers)
+    eff_cf = set(chain_cf) | set(runtime_makers)
+    hit = sorted(w for w in who if norm_id(w) in eff_cf)
+    if hit:
+        late = sorted(w for w in hit if norm_id(w) not in set(chain_cf))
+        errs.append(f"checker {hit} made or edited a sha of this raise chain (identity normalised: NFKC/NFKD, zero-width/combining stripped, homoglyph/dash/underscore folded, case-insensitive)"
+                    + (f"; {late} derived at run time from upstream claim history (not in mint-time chain_makers)" if late else ""))
     src = fm.get("source")
     if not isinstance(src, list) or len(src) != 3:
         errs.append(f"source must be exactly [PDF, transcript, standards], got {src!r}")
@@ -916,8 +994,12 @@ def selftest():
     SRC = f"source: [{P} @{S}, {TR} @{sha256(TR)}, {VJ} @{sha256(VJ)}]"
     ok = w(os.path.join(t, "i1.md"), "---\nclaimed_by: w9\nmaker_run: run-9\nscope: {unit: unit-07}\nchain_makers: [run-1, run-2]\n" + SRC + "\n---\n")
     assert blind(ok, REG, MINTED) == [], blind(ok, REG, MINTED); n += 1
-    # Noema r2: chain_makers omitting a registry maker refuses
-    bad(blind(w(os.path.join(t, "i6.md"), "---\nclaimed_by: w9\nmaker_run: run-9\nscope: {unit: unit-07}\nchain_makers: [run-1]\n" + SRC + "\n---\n"), REG, MINTED), "omits registry makers")
+    # CHAINRT-2211 (supersedes Noema r2 omission refusal): a registry maker
+    # missing from the frozen chain_makers is derived at run time; a
+    # non-maker checker passes, the late maker is refused.
+    i6 = w(os.path.join(t, "i6.md"), "---\nclaimed_by: w9\nmaker_run: run-9\nscope: {unit: unit-07}\nchain_makers: [run-1]\n" + SRC + "\n---\n")
+    assert blind(i6, REG, MINTED) == [], blind(i6, REG, MINTED); n += 1
+    bad(blind(w(os.path.join(t, "i6b.md"), "---\nclaimed_by: run-2\nmaker_run: run-2\nscope: {unit: unit-07}\nchain_makers: [run-1]\n" + SRC + "\n---\n"), REG, MINTED), "derived at run time")
     bad(blind(w(os.path.join(t, "i2.md"), "---\nclaimed_by: w1\nmaker_run: run-1\nscope: {unit: unit-07}\nchain_makers: [run-1, run-2]\n" + SRC + "\n---\n"), REG, MINTED), "made or edited")
     bad(blind(w(os.path.join(t, "i3.md"), "---\nclaimed_by: w9\nmaker_run: run-9\nscope: {unit: unit-07}\n" + SRC + "\n---\n"), REG, MINTED), "chain_makers missing")
     bad(blind(w(os.path.join(t, "i4.md"), "---\nclaimed_by: w9\nmaker_run: run-9\nscope: {unit: unit-07}\nchain_makers: [run-1, run-2]\nsource: [pdf@a, RAISE10_a.md@x, video.json@c]\n---\n"), REG, MINTED), "leaks")
@@ -925,7 +1007,27 @@ def selftest():
     # r5 plants: unsealed producer omission, invented panels, note done banana
     w(os.path.join(REG, "A-2.md"),
       "---\ninstance_id: A-2\ntype_id: PDF-APPLY\nlifecycle: RUNNING\nmaker_run: run-3\nscope: {unit: unit-07}\n---\n")
-    bad(blind(ok, REG, MINTED), "omits registry makers")  # run-3 unsealed, chain [run-1, run-2]
+    assert blind(ok, REG, MINTED) == [], blind(ok, REG, MINTED); n += 1  # run-3 unsealed, derived at run time
+    bad(blind(w(os.path.join(t, "i6c.md"), "---\nclaimed_by: run-3\nmaker_run: ''\nscope: {unit: unit-07}\nchain_makers: [run-1, run-2]\n" + SRC + "\n---\n"), REG, MINTED), "derived at run time")
+    # CHAINRT-2211 planted: producer claimed AFTER mint and re-claimed —
+    # claimed_by now late-2, history keeps late-1; both refused, w9 passes.
+    w(os.path.join(REG, "A-9.md"), "---\ninstance_id: A-9\ntype_id: PDF-ASSEMBLE\nlifecycle: SUBMITTED\nclaimed_by: late-2\nscope: {unit: unit-07}\nhistory:\n- 2026-12-17T21:00:00+00:00 CLAIMABLE->CLAIMED by late-1\n- 2026-12-17T22:00:00+00:00 CLAIMABLE->CLAIMED by late-2 (re-claim)\n- 2026-12-17T22:30:00+00:00 SUBMITTED->IN_REVIEW by rev-1\n---\n")
+    for late in ("late-1", "late-2"):
+        bad(blind(w(os.path.join(t, f"i6{late}.md"), f"---\nclaimed_by: {late}\nmaker_run: ''\nscope: {{unit: unit-07}}\nchain_makers: [run-1, run-2]\n" + SRC + "\n---\n"), REG, MINTED), "derived at run time")
+    assert blind(ok, REG, MINTED) == [], blind(ok, REG, MINTED); n += 1  # reviewer rev-1 / w9 not makers
+    # depends_on_instances chain (non-producer upstream, recursive) claimers refused; missing upstream refuses
+    w(os.path.join(REG, "SEG-1.md"), "---\ninstance_id: SEG-1\ntype_id: PDF-SEGMENT\nlifecycle: DONE\nclaimed_by: seg-maker\nscope: {unit: unit-07}\n---\n")
+    w(os.path.join(REG, "CTX-1.md"), "---\ninstance_id: CTX-1\ntype_id: PDF-SEG-CONTEXT\nlifecycle: DONE\nclaimed_by: ctx-maker\ndepends_on_instances: [SEG-1]\nscope: {unit: unit-07}\n---\n")
+    for who_ in ("seg-maker", "ctx-maker"):
+        bad(blind(w(os.path.join(t, f"idep-{who_}.md"), f"---\nclaimed_by: {who_}\nmaker_run: ''\nscope: {{unit: unit-07}}\nchain_makers: [run-1, run-2]\ndepends_on_instances: [CTX-1]\n" + SRC + "\n---\n"), REG, MINTED), "derived at run time")
+    assert blind(w(os.path.join(t, "idep-ok.md"), "---\nclaimed_by: w9\nmaker_run: ''\nscope: {unit: unit-07}\nchain_makers: [run-1, run-2]\ndepends_on_instances: [CTX-1]\n" + SRC + "\n---\n"), REG, MINTED) == []; n += 1
+    bad(blind(w(os.path.join(t, "idep-miss.md"), "---\nclaimed_by: w9\nmaker_run: ''\nscope: {unit: unit-07}\nchain_makers: [run-1, run-2]\ndepends_on_instances: [NOPE-1]\n" + SRC + "\n---\n"), REG, MINTED), "missing from registry")
+    for f_ in ("A-9.md", "SEG-1.md", "CTX-1.md"): os.remove(os.path.join(REG, f_))
+    w(os.path.join(REG, "PDF-RAISE10-U10-x-R8.md"), "---\ninstance_id: PDF-RAISE10-U10-x-R8\ntype_id: PDF-RAISE10\nlifecycle: DONE\nscope: {unit: unit-10}\nnote: a: b: c\n---\n")
+    assert blind(ok, REG, MINTED) == [], blind(ok, REG, MINTED); n += 1  # other unit's broken YAML no longer blocks unit-07
+    w(os.path.join(REG, "PDF-RAISE10-U7-x-R8.md"), "---\ninstance_id: PDF-RAISE10-U7-x-R8\ntype_id: PDF-RAISE10\nlifecycle: DONE\nscope: {unit: unit-07}\nnote: a: b: c\n---\n")
+    bad(blind(ok, REG, MINTED), "unreadable")  # same unit still refuses
+    for f_ in ("PDF-RAISE10-U10-x-R8.md", "PDF-RAISE10-U7-x-R8.md"): os.remove(os.path.join(REG, f_))
     plist = w(os.path.join(t, "panels.json"), json.dumps({"panels": [
         {"id": "P1", "page": 1}, {"id": "P2", "page": 1}, {"id": "P3", "page": 2}]}))
     assert report(R, P, st, G, plist, sha256(plist)) == [], report(R, P, st, G, plist, sha256(plist)); n += 1
@@ -1006,7 +1108,7 @@ def selftest():
     bad(blind(w(os.path.join(t, "i11.md"), "---\nclaimed_by: w9\nmaker_run: run-9\nscope: {unit: unit-07}\nchain_makers: [run-7]\nchain_makers: [run-1]\n" + SRC + "\n---\n"), REG2, MINTED), "duplicate YAML key")
     bad(blind(w(os.path.join(t, "i12.md"), "---\nclaimed_by: w9\nClaimed_by: run-1\nmaker_run: run-9\nscope: {unit: unit-07}\nchain_makers: [run-1]\nChain_makers: [banana]\n" + SRC + "\n---\n"), REG2, MINTED), "front matter refused")
     w(os.path.join(REG2, "B-4.md"), "---\ninstance_id: B-4\ntype_id: pdf-apply\nlifecycle: DONE\nmaker_run: run-8\nscope: {unit: unit-07}\n---\n")
-    bad(blind(ok2, REG2, MINTED), "omits registry makers")
+    bad(blind(w(os.path.join(t, "ilate1092.md"), "---\nclaimed_by: run-8\nmaker_run: ''\nscope: {unit: unit-07}\nchain_makers: [run-1]\n" + SRC + "\n---\n"), REG2, MINTED), "derived at run time")  # CHAINRT-2211: producer detected, its maker excluded at run time
     os.remove(os.path.join(REG2, "B-4.md"))
     for nm, ou in (("B-5", "u7"), ("B-6", "unit_07")):
         w(os.path.join(REG2, nm + ".md"), f"---\ninstance_id: {nm}\ntype_id: PDF-APPLY\nlifecycle: DONE\nmaker_run: run-8\nscope: {{unit: {ou}}}\n---\n")
@@ -1151,10 +1253,10 @@ def selftest():
     bad(blind(ok2, REG2, MINTED), "unreadable")
     os.remove(os.path.join(REG2, "B-8.md"))
     w(os.path.join(REG2, "B-9.md"), "---\ninstance_id: B-9\ntype_id: \uff30\uff24\uff26\uff0d\uff21\uff30\uff30\uff2c\uff39\nlifecycle: DONE\nmaker_run: run-7\nscope: {unit: unit-07}\n---\n")
-    bad(blind(ok2, REG2, MINTED), "omits registry makers")
+    bad(blind(w(os.path.join(t, "ilate1237.md"), "---\nclaimed_by: run-7\nmaker_run: ''\nscope: {unit: unit-07}\nchain_makers: [run-1]\n" + SRC + "\n---\n"), REG2, MINTED), "derived at run time")  # CHAINRT-2211: producer detected, its maker excluded at run time
     os.remove(os.path.join(REG2, "B-9.md"))
     w(os.path.join(REG2, "B-10.md"), "---\ninstance_id: B-10\ntype_id: PDF-APPLY\nlifecycle: DONE\nmaker_run: run-7\nscope: {unit: unit\u200b-07}\n---\n")
-    bad(blind(ok2, REG2, MINTED), "omits registry makers")
+    bad(blind(w(os.path.join(t, "ilate1240.md"), "---\nclaimed_by: run-7\nmaker_run: ''\nscope: {unit: unit-07}\nchain_makers: [run-1]\n" + SRC + "\n---\n"), REG2, MINTED), "derived at run time")  # CHAINRT-2211: producer detected, its maker excluded at run time
     os.remove(os.path.join(REG2, "B-10.md"))
     # r9 standards: dict-form banana value refuses report and status;
     # honest dict-form entry objects pass

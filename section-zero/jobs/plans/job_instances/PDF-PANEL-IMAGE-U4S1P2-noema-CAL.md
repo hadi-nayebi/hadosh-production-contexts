@@ -106,7 +106,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U4S1P2-noema-CAL
 type_version: 9
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'PANEL-IMAGE v9 panel P2 unit-04 S1, ref_kind draft_brief from PDF-SEG-DRAFT-U4S1-noema-CAL (same chain kind as Ravi v8 CAL, paired evidence); compare to approved U4 page 2 panel P2; CALIBRATION
   (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production): expected output is the same kind as approved Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster
@@ -203,31 +203,38 @@ history:
 - 2026-12-17T04:36:27+00:00 PLANNED->PENDING minted
 - 2026-12-17T04:37:09+00:00 PENDING->HELD waiting PDF-SEG-DRAFT-U4S1-noema-CAL,plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/draft.json,plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/briefs/P2.txt,plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/briefs/P2.prompt.txt
 - '2026-12-17T21:02:49+00:00 HELD->PENDING released W3 C173 calibration: producer PDF-SEG-DRAFT-U4S1-noema-CAL DONE v18 + sources in fresh git 8f8dfedb; critique owed before CLAIMABLE'
+- '2026-12-18T03:22:26+00:00 PENDING->INVALIDATED sprint2212-pass2 clear blocked: v9<current v11, C3 pair inputs differ, C46 unpinned sources, C51 no skill pin, flagged; superseded by CAL3 approved_panel
+  pair CLAIMABLE (n-2737); delete batch, no remint owed'
 held_count: 1
 critique:
 - pass: 1
   by: Production
   at: '2026-12-17T22:54:48+00:00'
   verdict: flagged
-  note: 'audit PENDING p0: C3 pair ravi-CAL DONE v8 pins different inputs (ravi vs noema SEG-DRAFT chain, STANDARDS sha differs), C9 pinned v9<current v11, C46 source draft/brief entries unpinned dicts not path+sha; inputs exist, objective calibration distinct but stale version; remint at v11 same-input or invalidate, do not run as-is'
+  note: 'audit PENDING p0: C3 pair ravi-CAL DONE v8 pins different inputs (ravi vs noema SEG-DRAFT chain, STANDARDS sha differs), C9 pinned v9<current v11, C46 source draft/brief entries unpinned dicts
+    not path+sha; inputs exist, objective calibration distinct but stale version; remint at v11 same-input or invalidate, do not run as-is'
   side: ravi
 - pass: 2
   by: ravi-sprint1822-pass2
   at: '2026-12-17T23:30:13+00:00'
   verdict: flagged
-  note: 'sprint1822 pass2 audit: C3 paired ravi-CAL pins different inputs + STANDARDS.draft.json sha differs, C9 pinned v9<current v11, C46 draft/brief/prompt sources unpinned (not path+sha locked); sources exist, priority 30, PDF-focus calibration objective distinct, held_on empty PENDING; not same-input/current-version, invalidate/remint v11 same input both sides, do not approve'
+  note: 'sprint1822 pass2 audit: C3 paired ravi-CAL pins different inputs + STANDARDS.draft.json sha differs, C9 pinned v9<current v11, C46 draft/brief/prompt sources unpinned (not path+sha locked); sources
+    exist, priority 30, PDF-focus calibration objective distinct, held_on empty PENDING; not same-input/current-version, invalidate/remint v11 same input both sides, do not approve'
   side: ravi
 - pass: 3
   by: TestB
   at: '2026-12-18T01:57:30+00:00'
   verdict: flagged
-  note: 'TestB2055 pass3 audit: C3 paired ravi-CAL DONE v8 pins different inputs + STANDARDS.draft.json sha differs, C9 pinned v9<current v11, C46 draft/brief/prompt sources unpinned not path+sha; sources exist (SEG-DRAFT noema DONE), priority30, calibration objective distinct, held_on empty PENDING; third identical flag after pass1 Production + pass2 sprint1822, still PENDING not invalidated/reminted v11 same-input; do not run/approve as-is'
+  note: 'TestB2055 pass3 audit: C3 paired ravi-CAL DONE v8 pins different inputs + STANDARDS.draft.json sha differs, C9 pinned v9<current v11, C46 draft/brief/prompt sources unpinned not path+sha; sources
+    exist (SEG-DRAFT noema DONE), priority30, calibration objective distinct, held_on empty PENDING; third identical flag after pass1 Production + pass2 sprint1822, still PENDING not invalidated/reminted
+    v11 same-input; do not run/approve as-is'
   side: ravi
 - pass: 4
   by: Context
   at: '2026-12-18T02:12:08+00:00'
   verdict: flagged
-  note: 'Context 2111 pass4: audit C3 paired ravi-CAL pins different inputs + STANDARDS sha differ, C9 pinned v9 < current v11, C46 draft.json/brief/prompt sources unpinned (no sha); sources exist on disk, partner ravi-CAL v8 DONE, this PENDING held_on empty; cannot run as same-input current-version pair, remint/repin both sides at v11'
+  note: 'Context 2111 pass4: audit C3 paired ravi-CAL pins different inputs + STANDARDS sha differ, C9 pinned v9 < current v11, C46 draft.json/brief/prompt sources unpinned (no sha); sources exist on disk,
+    partner ravi-CAL v8 DONE, this PENDING held_on empty; cannot run as same-input current-version pair, remint/repin both sides at v11'
   side: ravi
 ---
 

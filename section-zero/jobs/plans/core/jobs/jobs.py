@@ -174,7 +174,7 @@ def bucket(m):
         if m <= b: return b
     raise SystemExit(f"estimate {m} min > 60: split the type first")
 
-def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudication=False, via_review=False, via_claim=False, via_seal=False, via_readiness=False, via_in_review=False, via_terminal=False, via_pending=False, via_running=False, via_kill=False, via_failed=False, via_invalidate=False, via_cancel=False, via_escalate=False, via_frozen=False):
+def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudication=False, via_review=False, via_claim=False, via_seal=False, via_readiness=False, via_in_review=False, via_terminal=False, via_pending=False, via_running=False, via_kill=False, via_failed=False, via_invalidate=False, via_cancel=False, via_escalate=False, via_frozen=False, held_on=None):
     old = fm.get("lifecycle") or "PLANNED"
     # queueR222: BLOCKED->CLAIMABLE only through reactivate --change, never plain state
     # GAPS-0336 C193: KILLED->SUBMITTED only through unkill (seal evidence gated), never plain state
@@ -318,8 +318,22 @@ def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudicat
     if new in ("KILLED", "INVALIDATED", "CANCELLED", "FAILED",
                "HELD", "BLOCKED", "ESCALATED", "FROZEN") and not (note or "").strip():
         raise SystemExit(f"{fm.get('instance_id')}: {new} needs a reason — pass --note TEXT naming why / the exact input or owner waited on")
+    # GAPS-2136 C179/C110: HELD/BLOCKED stamp held_on in move() itself.
+    # Census 2026-12-17 21:36: 1001 instances, HELD 92 / BLOCKED 8, all
+    # held_on non-empty by convention only -- move() stamped held_since/
+    # held_count but not held_on; only the state CLI copied --note after
+    # the move, and internal callers each remembered (or not) to set it
+    # before/after. Planted move PENDING/CLAIMABLE/BLOCKED->HELD and
+    # CLAIMED->BLOCKED with a note left held_on stale ("stale old
+    # input"), so readiness/release read the wrong input waited on
+    # (C179: a held job names its exact input). Default: held_on = the
+    # note. Callers whose history note differs from the exact held_on
+    # (mint "minted", readiness waiting/non-input, held redo) pass
+    # held_on= explicitly; the mark can no longer be forgotten.
     t = now()
-    if new in ("HELD", "BLOCKED"): fm["held_since"] = iso(t)
+    if new in ("HELD", "BLOCKED"):
+        fm["held_since"] = iso(t)
+        fm["held_on"] = held_on if held_on is not None else (note or "").strip()
     if old in ("HELD", "BLOCKED") and fm.get("held_since") and fm.get("claimed_at"):
         paused = (t - parse_t(fm["held_since"])).total_seconds() / 60
         fm["paused_minutes"] = round(fm.get("paused_minutes", 0) + paused, 1)
@@ -1058,7 +1072,7 @@ def mint(tid, fill):
     est = tfm.get("estimated_minutes", 10); b = bucket(est)
     fm["size_bucket"], fm["kill_at_minutes"] = b, 2 * b
     fm["lifecycle"] = "PLANNED"
-    move(fm, "HELD" if fill.get("held_on") else "PENDING", "minted", via_pending=True)
+    move(fm, "HELD" if fill.get("held_on") else "PENDING", "minted", via_pending=True, held_on=fill.get("held_on") or "")
     iid = fill.get("instance_id") or f"{tid}-{fill.get('scope',{}).get('unit','x')}-{now().strftime('%H%M%S')}"
     fm["instance_id"] = iid
     p = inst_path(iid)
@@ -1121,7 +1135,45 @@ def mint(tid, fill):
             if os.path.exists(tok) or os.path.exists(os.path.join(os.path.dirname(os.path.dirname(INST)), tok)) or os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", tok)): continue
             shutil.rmtree(os.path.join(INST, f"{iid}.files"), ignore_errors=True)
             raise SystemExit(f"mint {tid}: deliverable check reads {tok} — not in target_files, not a source, not on disk; mint the file or fix the check (queueR273, LEGIBILITY R1 panel_ids)")
+    _aerr = mint_audit_refusals(iid, fm) + self_id_refusals(iid, fm)
+    if _aerr:
+        shutil.rmtree(os.path.join(INST, f"{iid}.files"), ignore_errors=True)
+        raise SystemExit(f"mint {tid}: audit gate refused (UNBLOCK-2210) — " + " | ".join(_aerr))
     write(p, fm, body); return iid
+
+
+# UNBLOCK-2210 (Hadi 2026-12-17 22:08 "solve the blockers"): ~40 open test
+# copies sat HELD/PENDING on record faults the critique audit already flags
+# (C51 no skill pin, C9 stale type version, C46 unpinned source, C15 bad
+# run_kind, C2/C5 dead or missing producer). Right first time: a PDF-chain
+# test round with any of these faults is refused at mint, never minted to be
+# repaired later.
+# UNBLOCK-2210b (OPS-LANE-RESPOND-ravi-R11 / noema-R11 BLOCKED: deliverable
+# named TEST-OPS-LANE-RESPOND-ravi-R8-resp.md): a deliverable/target/response
+# path naming another instance of the SAME type is a cloned fill; refused.
+def self_id_refusals(iid, fm):
+    t = str(fm.get("type_id") or "")
+    if not t: return []
+    blob = json.dumps({k: fm.get(k) for k in ("deliverables", "target_files", "target_paths", "response_file", "may_create_paths")})
+    bad = sorted({m for m in re.findall(re.escape(t) + r"-(?:[A-Z][A-Za-z0-9]*-)?(?:ravi|noema)-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*", blob)
+                  if not (m == iid or m.startswith(iid + "-") and not re.match(r"-R\d", m[len(iid):]))})
+    return [f"names other instance {b} (own id {iid})" for b in bad]
+
+MINT_AUDIT_CODES = ("C51", "C9", "C46", "C15", "C2", "C5", "C17")
+def mint_audit_refusals(iid, fm):
+    try:
+        import mint_critique as _mc
+    except Exception:
+        return []
+    if str(fm.get("run_kind") or "").strip() != "test" or fm.get("type_id") not in _mc.PDF_TYPES:
+        return []
+    _fm = dict(fm); _fm["instance_id"] = iid
+    try:
+        tv = {fm.get("type_id"): _mc.type_version(fm.get("type_id"))}
+        found = _mc.audit(iid, _fm, {iid: _fm}, tv)
+    except Exception as e:
+        return [f"audit crashed: {e!r}"]
+    return [f"{c}:{t}" for c, t, *_ in found if c in MINT_AUDIT_CODES]
 
 
 # MINT-0005 (Hadi 2026-12-17 00:05, root cause): mint wrote the instance
@@ -1365,8 +1417,8 @@ def readiness(root="."):
                     move(fm, "ESCALATED", "producer held twice: " + ",".join(prod_held), via_escalate=True); write(p, fm, body); continue
                 write(p, fm, body)
             if fm["lifecycle"] == "PENDING":
-                move(fm, "HELD", "waiting " + ",".join(missing + [s["path"] for s in srcs]))
-                fm["held_on"] = ",".join(missing + [s["path"] for s in srcs]); write(p, fm, body)
+                move(fm, "HELD", "waiting " + ",".join(missing + [s["path"] for s in srcs]),
+                     held_on=",".join(missing + [s["path"] for s in srcs])); write(p, fm, body)
             continue
         # wake2323 (Context 2320 F2): a HELD whose held_on names something
         # other than its input deps/sources (unit-of-five cap, manual hold)
@@ -1383,7 +1435,7 @@ def readiness(root="."):
         held_parts = {x.strip() for x in held.split(",") if x.strip()}
         if held and not held_parts <= input_names:
             if fm["lifecycle"] == "PENDING":
-                move(fm, "HELD", "held_on non-input: " + held); write(p, fm, body)
+                move(fm, "HELD", "held_on non-input: " + held, held_on=held); write(p, fm, body)
             continue
         if fm["lifecycle"] == "HELD" and not held:
             continue
@@ -2062,7 +2114,7 @@ def review(iid, by, verdict, evidence, hold=""):
     new.update(instance_id=rid, redo_of=iid, not_by=[fm.get("claimed_by")], reviewer_cause=evidence, attempt_history=trail, lifecycle="PLANNED")
     move(new, "PENDING", f"redo of {iid}", via_pending=True)
     if hold:  # C113: redo meant to be held must never pass through CLAIMABLE
-        new["held_on"] = "manual hold: " + hold; move(new, "HELD", "held redo: " + hold)
+        move(new, "HELD", "held redo: " + hold, held_on="manual hold: " + hold)
     write(inst_path(rid), new, body); return rid
 
 def seal_evidence(fm):
@@ -2174,7 +2226,7 @@ def reactivate(iid, change):
             # a sha256 re-pin can never match the tree blob it names.
             s["sha"] = _hl.sha1(b"blob %d\0" % len(_data) + _data).hexdigest()
     if miss or srcs:
-        move(fm, "HELD", "waiting " + ",".join(miss + srcs)); fm["held_on"] = ",".join(miss + srcs)
+        move(fm, "HELD", "waiting " + ",".join(miss + srcs), held_on=",".join(miss + srcs))
     else:
         fm["held_on"] = ""
     write(p, fm, body)
@@ -2553,6 +2605,16 @@ def selftest():
         assert _wr["lifecycle"] == _old and _wr["history"] == []; ok += 1               # refusal mutates nothing
         _wkw = {"ESCALATED": {"via_escalate": True}, "FROZEN": {"via_frozen": True}}.get(_new, {})
         move(_wr, _new, "waiting PDF-ASSEMBLE-U6-ravi-PROD", **_wkw); assert _wr["lifecycle"] == _new and "waiting PDF-ASSEMBLE" in _wr["history"][-1]; ok += 1  # noted succeeds (engine flag for ESCALATED/FROZEN, GAPS-2036)
+    # GAPS-2136 C179/C110: HELD/BLOCKED stamp held_on in move() itself;
+    # a stale/empty held_on can no longer survive a noted wait move, and
+    # an explicit held_on (mint/readiness/redo) is preserved exactly.
+    for _old, _new in (("PENDING", "HELD"), ("CLAIMABLE", "HELD"), ("BLOCKED", "HELD"), ("CLAIMED", "BLOCKED")):
+        _hm = {"instance_id": "HELDMARK", "lifecycle": _old, "history": [], "held_on": "stale old input"}
+        move(_hm, _new, "waiting NEW-INPUT-U6")
+        assert _hm["lifecycle"] == _new and _hm["held_on"] == "waiting NEW-INPUT-U6" and _hm.get("held_since"); ok += 1
+    _hm = {"instance_id": "HELDMARK", "lifecycle": "PLANNED", "history": [], "held_on": ""}
+    move(_hm, "HELD", "minted", via_pending=True, held_on="manual hold: owner review")
+    assert _hm["held_on"] == "manual hold: owner review"; ok += 1  # explicit held_on preserved, note stays history
     # BACKLOG-W2: ESCALATED exits — rehold to HELD (exact held_on note, strikes reset)
     # and kill to INVALIDATED with reason; reasonless both refused, nothing mutated.
     _er = {"instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}
@@ -3257,6 +3319,15 @@ def selftest():
     assert s256_keys({"deliverables": [{"check": "python3 plans/core/jobs/asset_checks.py counted-bind plans/job_instances/<instance_id>.md <provenance_file> --standards <standards_file>"}]}) == {"standards_sha"}; ok += 1
     assert s256_keys({"deliverables": [{"check": "python3 plans/core/jobs/pdf_checks.py context <context_pack> --unit <scope.unit>"}]}) == set(); ok += 1
     assert s256_keys({"deliverables": [{"check": "test \"$(sha256sum < <pdf_file> | cut -c1-64)\" = <pdf_sha>"}]}) == {"pdf_sha"}; ok += 1
+    # UNBLOCK-2210: mint audit gate + self-id gate planted cases
+    assert self_id_refusals("OPS-LANE-RESPOND-ravi-R11", {"type_id": "OPS-LANE-RESPOND", "deliverables": [{"path": "plans/hq/lane_wakeup/Forward/TEST-OPS-LANE-RESPOND-ravi-R8-resp.md"}]}); ok += 1
+    assert not self_id_refusals("OPS-LANE-RESPOND-ravi-R11", {"type_id": "OPS-LANE-RESPOND", "deliverables": [{"path": "plans/hq/lane_wakeup/Forward/TEST-OPS-LANE-RESPOND-ravi-R11-resp.md", "check": "test -f plans/hq/lane_wakeup/Forward/OPS-LANE-WAKEUP-ravi-R9.md"}]}); ok += 1
+    assert self_id_refusals("PDF-LEGIBILITY-U12-ravi-R31", {"type_id": "PDF-LEGIBILITY", "target_files": ["plans/job_instances/PDF-LEGIBILITY-U12-ravi-R25/verdict.json"]}); ok += 1
+    import mint_critique as _mcu
+    _ut = _mcu.PDF_TYPES[0]
+    _ue = mint_audit_refusals("X-ravi-R1", {"type_id": _ut, "run_kind": "test", "side": "ravi", "lifecycle": "HELD", "held_on": "", "source": [{"path": "a.md"}], "depends_on_instances": ["NO-SUCH-INSTANCE-ZZ"]})
+    assert any(e.startswith("C46") for e in _ue) and any(e.startswith("C2") for e in _ue), _ue; ok += 1
+    assert mint_audit_refusals("X-ravi-R1", {"type_id": _ut, "run_kind": "production"}) == []; ok += 1
     shutil.rmtree(d); print(f"selftest PASS {ok}/{ok}")
 
 def _os_p(*a): return os.path.join(*a)

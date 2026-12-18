@@ -156,6 +156,44 @@ def self_pass_reason(earlier, p, now=None):
         return f"recorded {abs((t - t1).total_seconds()):.0f}s after pass 1 (< {SELF_PASS_WINDOW_S}s: not a second look)"
     return ""
 
+# APPROVAL DEADLINE (UNBLOCK-2210; Hadi 2026-12-17 22:08-22:11 "solve the blockers" / "we will
+# bypass it"; mirror of D63 review deadline and D64 claim deadline, REVFALLBACK-0034/CLAIMDL-0041):
+# a test round whose pass 2+ has been owed >= APPROVAL_DEADLINE_MIN after its latest pass may take
+# that pass from ANY critic that did not mint it, did not record an earlier pass and did not
+# produce its inputs, either side; recorded pass2_by_fallback: true. Source of 30: D63/D64.
+APPROVAL_DEADLINE_MIN = 30
+def _latest_at(fm):
+    ts = [t for t in (_at(p.get("at")) for p in passes(fm)) if t]
+    return max(ts) if ts else None
+def pass2_fallback_due(fm, now=None):
+    if str(fm.get("run_kind", "")).strip() != "test": return False
+    n = critique_needed(fm)
+    if n < 2: return False
+    t = _latest_at(fm)
+    now = now or dt.datetime.now(dt.timezone.utc)
+    return bool(t) and (now - t).total_seconds() >= APPROVAL_DEADLINE_MIN * 60
+def input_makers(fm, read=None):
+    """Streams that claimed/produced this round's depends_on instances (never fallback critics)."""
+    out = set()
+    for d in fm.get("depends_on_instances") or []:
+        try:
+            dfm = read(d) if read else load(inst_path(str(d)))[0]
+        except Exception:
+            continue
+        for k in ("claimed_by", "run_by", "submitted_by"):
+            if dfm.get(k): out.add(_stream(dfm.get(k)))
+        for h in dfm.get("history") or []:
+            if isinstance(h, dict) and h.get("by"): out.add(_stream(h.get("by")))
+    out.discard("")
+    return out
+def _fallback_pass_ok(fm, ps, i):
+    p = ps[i]
+    if not p.get("pass2_by_fallback"): return False
+    t = _at(p.get("at")); prev = [x for x in (_at(e.get("at")) for e in ps[:i]) if x]
+    if not t or not prev or (t - max(prev)).total_seconds() < APPROVAL_DEADLINE_MIN * 60: return False
+    st = _stream(p.get("by"))
+    return bool(st) and st != _stream(fm.get("minted_by")) and st not in {_stream(e.get("by")) for e in ps[:i]}
+
 def critique_ok(fm):
     """True when the instance needs no more critique before it is claimable.
 
@@ -183,7 +221,7 @@ def critique_ok(fm):
     if not all(bys) or len(set(bys)) < MIN_PASSES:
         return False
     ms = minting_side(fm)
-    for p in ps:
+    for _i, p in enumerate(ps):
         if not str(p.get("note") or "").strip():
             return False
         if str(p.get("verdict", "")).lower() == "fixed" and not p.get("fixes"):
@@ -191,7 +229,8 @@ def critique_ok(fm):
         if int(p.get("pass")) >= 2:
             side = _side_of(p.get("side")) or _side_of(p.get("by"))
             if not side or (ms and side == ms):
-                return False
+                if not (side and _fallback_pass_ok(fm, ps, _i)):   # UNBLOCK-2210 approval deadline
+                    return False
     # List order is append order: the newest mark decides. max(pass) took the
     # first of duplicate pass-2 entries, so a flagged pass 2 recorded after a
     # clean pass 2 still read ok (PDF-LEGIBILITY-U3-noema-CAL7, CLAIMABLE).
@@ -228,7 +267,7 @@ def minting_side(fm):
     """Side that ran the mint: minted_by (stamped by jobs.py mint), else writer."""
     return _side_of(fm.get("minted_by")) or _side_of(fm.get("writer"))
 
-def may_record(fm, n, by, by_side=""):
+def may_record(fm, n, by, by_side="", fallback=False):
     """Hadi 01:30/01:31: pass 2+ is never recorded by the minting side, and never by the
     critic who recorded an earlier pass (an iteration needs a second look)."""
     if n < 1:
@@ -252,7 +291,12 @@ def may_record(fm, n, by, by_side=""):
         if ms and not side:
             return False, f"pass {n} refused: critic side unknown (pass --side ravi|noema); pass 2+ must be shown non-minting"
         if ms and side == ms:
-            return False, f"pass {n} refused: {by} is on the minting side ({ms}); pass 2+ needs a non-minting critic"
+            if not fallback:
+                return False, f"pass {n} refused: {by} is on the minting side ({ms}); pass 2+ needs a non-minting critic (or --fallback after the {APPROVAL_DEADLINE_MIN}m approval deadline)"
+            if not pass2_fallback_due(fm):
+                return False, f"pass {n} refused: approval deadline not reached ({APPROVAL_DEADLINE_MIN}m after latest pass)"
+            if _stream(by) == _stream(fm.get("minted_by")) or _stream(by) in input_makers(fm):
+                return False, f"pass {n} refused: {by} minted this round or produced its inputs (approval-deadline fallback excludes them)"
         if by and any(str(p.get("by", "")).strip().lower() == by.strip().lower() for p in passes(fm)):
             return False, f"pass {n} refused: {by} already recorded a pass on this round; pass 2 needs another critic"
         # GATE4-1415: same stream, side mislabel, or <60 s after pass 1 is a self-pass.
@@ -265,7 +309,7 @@ def may_record(fm, n, by, by_side=""):
             return False, f"pass {n} refused: labelled side {side} but recorded by lead {_lead} (GATE4 side label)"
     return True, ""
 
-def record(iid, n, by, note, verdict="clean", fixes=None, path=None, by_side=""):
+def record(iid, n, by, note, verdict="clean", fixes=None, path=None, by_side="", fallback=False):
     """Append one pass to front matter `critique:` (text edit, rest of file byte-identical)."""
     path = path or inst_path(iid)
     text = open(path, encoding="utf-8").read()
@@ -274,9 +318,10 @@ def record(iid, n, by, note, verdict="clean", fixes=None, path=None, by_side="")
         raise SystemExit(f"no front matter: {path}")
     import yaml
     fm = yaml.safe_load(fm_text) or {}
-    ok, why = may_record(fm, n, by, by_side)
+    ok, why = may_record(fm, n, by, by_side, fallback=fallback)
     if not ok:
         raise SystemExit(why)
+    fallback = bool(fallback) and n >= 2 and minting_side(fm) == (_side_of(by_side) or _side_of(by))
     if not str(note or "").strip():
         raise SystemExit(f"pass {n} refused: note is empty (the mark must say what was checked)")
     if str(verdict).lower() == "fixed" and not fixes:
@@ -287,6 +332,8 @@ def record(iid, n, by, note, verdict="clean", fixes=None, path=None, by_side="")
         entry["side"] = by_side
     if fixes:
         entry["fixes"] = list(fixes)
+    if fallback:
+        entry["pass2_by_fallback"] = True
     line = yaml.safe_dump([entry], width=10000, sort_keys=False, allow_unicode=True).rstrip("\n")
     if re.search(r"^critique:\s*\[\]\s*$", fm_text, re.M):
         fm_text = re.sub(r"^critique:\s*\[\]\s*$", "critique:\n" + line, fm_text, count=1, flags=re.M)
@@ -3417,6 +3464,28 @@ def selftest():
     finally:
         globals()["INST"] = _inst0
     SELF_PASS_WINDOW_S, FONTS_OF = _win0, _fo0
+    # UNBLOCK-2210 approval deadline planted cases
+    _now = dt.datetime.now(dt.timezone.utc)
+    _old = (_now - dt.timedelta(minutes=45)).isoformat(timespec="seconds")
+    _new = (_now - dt.timedelta(minutes=5)).isoformat(timespec="seconds")
+    _fa = {"type_id": "PDF-SEGMENT", "run_kind": "test", "minted_by": "ravi", "lifecycle": "CLAIMABLE",
+           "critique": [{"pass": 1, "by": "ravi-mint", "side": "ravi", "at": _old, "verdict": "clean", "note": "p1"}]}
+    _sa = os.environ.pop("SZ_AUTHOR", None)
+    chk("APPRDL due after 30m", pass2_fallback_due(_fa, _now))
+    chk("APPRDL same side refused without --fallback", not may_record(_fa, 2, "Reviews-2210", "ravi")[0])
+    chk("APPRDL same side allowed with --fallback after 30m", may_record(_fa, 2, "Reviews-2210", "ravi", fallback=True)[0])
+    _fb = dict(_fa, critique=[dict(_fa["critique"][0], at=_new)])
+    chk("APPRDL refused before 30m", not may_record(_fb, 2, "Reviews-2210", "ravi", fallback=True)[0])
+    chk("APPRDL minter refused", not may_record(_fa, 2, "ravi", "ravi", fallback=True)[0])
+    _fc = dict(_fa, critique=_fa["critique"] + [{"pass": 2, "by": "Reviews-2210", "side": "ravi", "at": _now.isoformat(timespec="seconds"),
+                                                  "verdict": "clean", "note": "p2", "pass2_by_fallback": True}])
+    chk("APPRDL fallback pass opens critique_ok", critique_ok(_fc))
+    _fd = dict(_fc, critique=[dict(x) for x in _fc["critique"]]); _fd["critique"][1].pop("pass2_by_fallback")
+    chk("APPRDL same-side pass without flag never opens", not critique_ok(_fd))
+    _fe = dict(_fc, critique=[dict(x) for x in _fc["critique"]]); _fe["critique"][1]["at"] = _fe["critique"][0]["at"]
+    chk("APPRDL flagged pass recorded before deadline never opens", not critique_ok(_fe))
+    chk("APPRDL input maker excluded", "context-2045" in input_makers({"depends_on_instances": ["D1"]}, read=lambda d: {"claimed_by": "Context-2045"}))
+    if _sa is not None: os.environ["SZ_AUTHOR"] = _sa
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
@@ -3429,13 +3498,14 @@ def main():
     r.add_argument("--by", required=True); r.add_argument("--note", required=True)
     r.add_argument("--verdict", default="clean", choices=["clean", "fixed", "flagged"]); r.add_argument("--fix", action="append")
     r.add_argument("--side", default="", choices=["", "ravi", "noema"], help="critic's side; pass 2+ must be non-minting")
+    r.add_argument("--fallback", action="store_true", help="UNBLOCK-2210 approval deadline: pass 2+ owed >=30m, non-minter non-input-maker critic, either side")
     o = s.add_parser("ok"); o.add_argument("instance")
     s.add_parser("selftest")
     x = ap.parse_args()
     if x.cmd == "selftest":
         return selftest()
     if x.cmd == "record":
-        print(json.dumps(record(x.instance, x.n, x.by, x.note, x.verdict, x.fix, by_side=x.side)))
+        print(json.dumps(record(x.instance, x.n, x.by, x.note, x.verdict, x.fix, by_side=x.side, fallback=x.fallback)))
         return 0
     if x.cmd == "ok":
         fm = load(inst_path(x.instance))[0]

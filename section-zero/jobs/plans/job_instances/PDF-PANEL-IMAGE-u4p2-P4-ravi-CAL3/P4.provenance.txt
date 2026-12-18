@@ -1,0 +1,14 @@
+prompt: image-to-image from composition_ref exact layout, lettering removed (balloon, SPEED label with up-arrow), every object/camera/free text zone restated, one shared warm light, contact shadows, flat ink comic WORKSHOP, no text, no collage/seam/inset
+model: Muse media.image_gen (image model, no model name exposed to worker)
+seed_or_id: 9a2a5a25-aa4c-40ce-92af-c355cadea322
+plan_row: PDF-PANEL-IMAGE-u4p2-P4-ravi-CAL3
+cite: plans/context/units/panel-refs/u4p2-P4-ref.png (approved unit-04 page 2 panel P4, D40/D41/D42)
+ref_kind: approved_panel
+composition_ref: plans/context/units/panel-refs/u4p2-P4-ref.png
+composition_ref_sha: 6399ac5dcb85a5304c194fb9fcaaa5ff06942f2769251aa16b7829e640ac11e8
+plate_sha: ee078de43752b01855bfa30e4834355d0141e50560dfbcc92686ce19a0f1d149
+image_sha: 313954c5dac4972da7f375fe1c8e119703291f4d2aeb3a3d343cd94047b21030
+counted_overlays: []
+count_key: rig_arrow_count
+prompt_strike: []
+standards_sha: cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d

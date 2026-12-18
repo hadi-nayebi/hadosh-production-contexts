@@ -634,6 +634,41 @@ def segment_fill_errors(tid, fill, root="."):
                         f"prev_segment={want_prev} -- derive, never hand-fill (MINTGATE f, A-439)")
     return errs
 
+# MINTGATE g (CHAINRT-2211, 2026-12-17): a sha a blind check later binds must
+# be a full git (40 hex) or sha256 (64 hex) digest at mint. A truncated,
+# padded or 63-char value seals CLAIMABLE and only BLOCKs on a lane (U12
+# FRESH R101 report). Checked: keys `sha`, `*_sha`, `sha256*`, source dicts
+# {"sha": ..} and source strings `<path> @<sha>`.
+_SHA_OK = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
+_SHA_GATE = True  # selftest legacy fixtures (placeholder shas "x") predate gate g; it is tested on its own
+
+
+def _is_sha_key(k):
+    k = str(k)
+    return k == "sha" or k.endswith("_sha") or k.startswith("sha256")
+
+
+def sha_shape_errors(tid, fill):
+    # scoped like the other MINTGATE checks: PDF-chain types only (the
+    # engine selftest's generic T-* fixtures carry placeholder shas).
+    if not str(tid).startswith("PDF-"):
+        return []
+    errs = []
+    def chk(where, v):
+        if isinstance(v, str) and not _SHA_OK.fullmatch(v.strip()):
+            errs.append(f"MINTGATE g: {tid} {where} sha {v[:16]!r}... is {len(v.strip())} chars, not exactly 40 or 64 lowercase hex — refill from the file bytes")
+    for k, v in (fill or {}).items():
+        if _is_sha_key(k):
+            chk(k, v)
+    src = (fill or {}).get("source")
+    for i, item in enumerate(src if isinstance(src, list) else []):
+        if isinstance(item, dict):
+            if "sha" in item:
+                chk(f"source[{i}]", item.get("sha"))
+        elif isinstance(item, str) and "@" in item:
+            chk(f"source[{i}]", item.rsplit("@", 1)[1].strip())
+    return errs
+
 
 def errors(tid, fill, root=".", reader=None, banned=None, fonts_of=pdf_fonts, text_of=None):
     # Real job tree only (cwd = polish root with the type catalog); engine
@@ -652,7 +687,8 @@ def errors(tid, fill, root=".", reader=None, banned=None, fonts_of=pdf_fonts, te
         + banned_pdf_errors(tid, fill, root, banned, fonts_of, reader)
         + blind_leak_errors(tid, fill, root, text_of)
         + raise_headroom_errors(tid, fill, root)
-        + placeholder_errors(tid, fill)))
+        + placeholder_errors(tid, fill)
+        + (sha_shape_errors(tid, fill) if _SHA_GATE else [])))
 
 
 
@@ -723,8 +759,10 @@ def inbox_target_errors(fm, lane):
             for b in dict.fromkeys(bad)]
 
 def selftest():
+    global _SHA_GATE
     import tempfile
     d = tempfile.mkdtemp()
+    _SHA_GATE = False
 
     def W(p, s):
         fp = os.path.join(d, p)
@@ -994,6 +1032,21 @@ def selftest():
           seg_fill(source=[], segment_index=3, prev_segment="S2"), d, R)))
     t("f6 no segment fields -> (f) inert",
       segment_fill_errors("PDF-SEG-CONTEXT", seg_fill(), d) == [])
+    # MINTGATE g planted: the U12 FRESH R101 63-char video_json sha shape
+    _SHA_GATE = True
+    h64, h40 = "cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d", "8e4172e65e101169d7365445659494c84339a41f"
+    good_g = dict(run_kind="test", sha=h64, input_sha=h40, video_json_sha=h64,
+                  source=[f"plans/a.pdf @{h64}", {"path": "plans/b.md", "sha": h40}])
+    t("g-sha1 full 64/40 hex shas pass", sha_shape_errors("PDF-FRESH-CHECK", good_g) == [])
+    t("g-sha2 63-char video_json_sha refused", any("MINTGATE g" in x and "video_json_sha" in x and "63 chars" in x
+      for x in sha_shape_errors("PDF-FRESH-CHECK", dict(good_g, video_json_sha=h64[:-1]))))
+    t("g-sha3 63-char source @sha refused", any("source[0]" in x for x in
+      sha_shape_errors("PDF-FRESH-CHECK", dict(good_g, source=[f"plans/a.pdf @{h64[1:]}"]))))
+    t("g-sha4 16-char / uppercase / 65-char refused", all(sha_shape_errors("PDF-X", {"pdf_sha": v}) for v in (h64[:16], h64.upper(), h64 + "0")))
+    t("g-sha5 dict source short sha refused", bool(sha_shape_errors("PDF-X", {"source": [{"path": "p", "sha": "x"}]})))
+    t("g-sha7 non-PDF-chain type out of scope", sha_shape_errors("T-DECL", {"source": ["plans/a @abc"]}) == [])
+    t("g-sha6 wired into errors() for test mints", any("MINTGATE g" in x for x in
+      errors("PDF-FRESH-CHECK", dict(good_g, video_json_sha=h64[:-1], target_files=["plans/job_instances/X.md"]), d, R)))
     n = ok + len(bad)
     print(f"mint_input_gate selftest {ok}/{n}" + (f" FAIL {bad}" if bad else ""))
     return 0 if not bad else 1

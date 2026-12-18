@@ -104,7 +104,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U4S1-noema-CAL
 type_version: 12
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: PDF-SEG-DRAFT-U4S1-noema-CAL,PDF-PANEL-IMAGE-U4S1P1-noema-CAL,PDF-PANEL-IMAGE-U4S1P2-noema-CAL,PDF-PANEL-IMAGE-U4S1P3-noema-CAL,PDF-PANEL-IMAGE-U4S1P4-noema-CAL,plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/draft.json,plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL/P1.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-noema-CAL/P3.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-noema-CAL/P4.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL/P1.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-noema-CAL/P3.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-noema-CAL/P4.provenance.txt
 objective: 'PDF-SEG-IMAGE unit-04 S1: place panels P1-P4 and letter balloons from PDF-SEG-DRAFT-U4S1-noema-CAL + PDF-PANEL-IMAGE-U4S1P1-noema-CAL, PDF-PANEL-IMAGE-U4S1P2-noema-CAL, PDF-PANEL-IMAGE-U4S1P3-noema-CAL,
   PDF-PANEL-IMAGE-U4S1P4-noema-CAL; page compared to approved U4 page 2; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production): expected output is the same kind as approved
@@ -184,6 +184,7 @@ history:
 - 2026-12-17T13:09:18+00:00 PENDING->HELD waiting PDF-SEG-DRAFT-U4S1-noema-CAL,PDF-PANEL-IMAGE-U4S1P1-noema-CAL,PDF-PANEL-IMAGE-U4S1P2-noema-CAL,PDF-PANEL-IMAGE-U4S1P3-noema-CAL,PDF-PANEL-IMAGE-U4S1P4-noema-CAL,plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/draft.json,plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL/P1.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-noema-CAL/P3.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-noema-CAL/P4.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL/P1.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-noema-CAL/P3.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-noema-CAL/P4.provenance.txt
 - '2026-12-17T13:53:35+00:00 HELD->ESCALATED producer held twice: PDF-PANEL-IMAGE-U4S1P1-noema-CAL,PDF-PANEL-IMAGE-U4S1P2-noema-CAL,PDF-PANEL-IMAGE-U4S1P3-noema-CAL,PDF-PANEL-IMAGE-U4S1P4-noema-CAL'
 - 2026-12-17T21:09:53+00:00 ESCALATED->HELD PDF-SEG-DRAFT-U4S1-noema-CAL,PDF-PANEL-IMAGE-U4S1P1-noema-CAL,PDF-PANEL-IMAGE-U4S1P2-noema-CAL,PDF-PANEL-IMAGE-U4S1P3-noema-CAL,PDF-PANEL-IMAGE-U4S1P4-noema-CAL,plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/draft.json,plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL/P1.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-noema-CAL/P3.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-noema-CAL/P4.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL/P1.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-noema-CAL/P3.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-noema-CAL/P4.provenance.txt
+- 2026-12-18T03:22:06+00:00 HELD->INVALIDATED upstream PDF-PANEL-IMAGE-U4S1P1-noema-CAL invalidated
 held_count: 2
 chain_strikes: 0
 critique:
@@ -191,25 +192,30 @@ critique:
   by: Production
   at: '2026-12-17T23:42:57+00:00'
   verdict: flagged
-  note: 'audit HELD p0 C46: 9/13 sources unpinned (draft.json, P1-P4.png, P1-P4.provenance.txt no sha); deps PANEL-IMAGE U4S1P1-P4-noema-CAL all PENDING stale v9 superseded by CAL2 (A-492 class), panel files absent; ravi pair DONE v11 on different per-side inputs; standards pin 903f9070 vs actual 51d0bd76; type v12 current, calibration objective distinct vs approved U4 p2 but cannot run until CAL2 panel chain DONE and sources pinned'
+  note: 'audit HELD p0 C46: 9/13 sources unpinned (draft.json, P1-P4.png, P1-P4.provenance.txt no sha); deps PANEL-IMAGE U4S1P1-P4-noema-CAL all PENDING stale v9 superseded by CAL2 (A-492 class), panel
+    files absent; ravi pair DONE v11 on different per-side inputs; standards pin 903f9070 vs actual 51d0bd76; type v12 current, calibration objective distinct vs approved U4 p2 but cannot run until CAL2
+    panel chain DONE and sources pinned'
   side: ravi
 - pass: 2
   by: ravi-sprint2106
   at: '2026-12-18T02:19:59+00:00'
   verdict: flagged
-  note: 'pass2 audit2106: C46 sources unpinned (draft.json + P1-P4 png/provenance path-only, no sha) so input identity not locked; HELD on CAL producers; fix = repin every source {path,sha} both copies or remint, never clean-pass'
+  note: 'pass2 audit2106: C46 sources unpinned (draft.json + P1-P4 png/provenance path-only, no sha) so input identity not locked; HELD on CAL producers; fix = repin every source {path,sha} both copies
+    or remint, never clean-pass'
   side: ravi
 - pass: 3
   by: Context
   at: '2026-12-18T02:42:32+00:00'
   verdict: flagged
-  note: 'pass3: audit HELD p2 C9 pinned v12 < current v13, C46 draft/panel sources unpinned (no sha); partner ravi-CAL DONE at v11, noema copy HELD on own draft+panel deps; held_on exact, objective/priority ok; remint/repin pair at v13 same pinned inputs before CLAIMABLE'
+  note: 'pass3: audit HELD p2 C9 pinned v12 < current v13, C46 draft/panel sources unpinned (no sha); partner ravi-CAL DONE at v11, noema copy HELD on own draft+panel deps; held_on exact, objective/priority
+    ok; remint/repin pair at v13 same pinned inputs before CLAIMABLE'
   side: ravi
 - pass: 4
   by: TestB
   at: '2026-12-18T02:47:08+00:00'
   verdict: flagged
-  note: 'TestB 2145 pass4: audit p3 C9 pinned v12<current v13, C46 draft.json/P1-P4.png/provenance sources unpinned (no sha); partner PDF-SEG-IMAGE-U4S1-ravi-CAL DONE v11 so pair is not same-version/same-input; panel inputs P1-P4 noema-CAL PENDING v9 with no output dirs, draft DONE, HELD held_on exact. Remint/re-pin at v13 same-input or retire stale CAL round; worker makes no engine fix.'
+  note: 'TestB 2145 pass4: audit p3 C9 pinned v12<current v13, C46 draft.json/P1-P4.png/provenance sources unpinned (no sha); partner PDF-SEG-IMAGE-U4S1-ravi-CAL DONE v11 so pair is not same-version/same-input;
+    panel inputs P1-P4 noema-CAL PENDING v9 with no output dirs, draft DONE, HELD held_on exact. Remint/re-pin at v13 same-input or retire stale CAL round; worker makes no engine fix.'
   side: ravi
 ---
 

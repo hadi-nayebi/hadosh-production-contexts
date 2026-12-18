@@ -106,7 +106,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U4S1P3-noema-CAL
 type_version: 9
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'PANEL-IMAGE v9 panel P3 unit-04 S1, ref_kind draft_brief from PDF-SEG-DRAFT-U4S1-noema-CAL (same chain kind as Ravi v8 CAL, paired evidence); compare to approved U4 page 2 panel P3; CALIBRATION
   (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production): expected output is the same kind as approved Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster
@@ -203,31 +203,38 @@ history:
 - 2026-12-17T04:36:40+00:00 PLANNED->PENDING minted
 - 2026-12-17T04:37:09+00:00 PENDING->HELD waiting PDF-SEG-DRAFT-U4S1-noema-CAL,plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/draft.json,plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/briefs/P3.txt,plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/briefs/P3.prompt.txt
 - '2026-12-17T21:02:50+00:00 HELD->PENDING released W3 C173 calibration: producer PDF-SEG-DRAFT-U4S1-noema-CAL DONE v18 + sources in fresh git 8f8dfedb; critique owed before CLAIMABLE'
+- '2026-12-18T03:22:39+00:00 PENDING->INVALIDATED sprint2212-pass2 clear blocked: v9<current v11, C3 pair inputs differ, C46 unpinned sources, C51 no skill pin, flagged; superseded by CAL3 approved_panel
+  pair CLAIMABLE (n-2737); delete batch, no remint owed'
 held_count: 1
 critique:
 - pass: 1
   by: Production
   at: '2026-12-17T22:59:10+00:00'
   verdict: flagged
-  note: 'Production 1756 pass1: audit PENDING p0 C3 paired ravi-CAL DONE v8 pins different inputs + STANDARDS sha differs, C9 pinned v9<current v11, C46 draft/brief/prompt sources unpinned; sources exist; superseded by PDF-PANEL-IMAGE-U4S1P3-noema-CAL2 v11 PENDING (objective says supersedes v9 CAL) so invalidate old CAL, do not run; same stale-CAL class as A-492 P2'
+  note: 'Production 1756 pass1: audit PENDING p0 C3 paired ravi-CAL DONE v8 pins different inputs + STANDARDS sha differs, C9 pinned v9<current v11, C46 draft/brief/prompt sources unpinned; sources exist;
+    superseded by PDF-PANEL-IMAGE-U4S1P3-noema-CAL2 v11 PENDING (objective says supersedes v9 CAL) so invalidate old CAL, do not run; same stale-CAL class as A-492 P2'
   side: ravi
 - pass: 2
   by: ravi-sprint1822-pass2
   at: '2026-12-17T23:30:13+00:00'
   verdict: flagged
-  note: 'sprint1822 pass2 audit: C3 paired ravi-CAL pins different inputs + STANDARDS.draft.json sha differs, C9 pinned v9<current v11, C46 draft/brief/prompt sources unpinned (not path+sha locked); sources exist, priority 30, PDF-focus calibration objective distinct, held_on empty PENDING; not same-input/current-version, invalidate/remint v11 same input both sides, do not approve'
+  note: 'sprint1822 pass2 audit: C3 paired ravi-CAL pins different inputs + STANDARDS.draft.json sha differs, C9 pinned v9<current v11, C46 draft/brief/prompt sources unpinned (not path+sha locked); sources
+    exist, priority 30, PDF-focus calibration objective distinct, held_on empty PENDING; not same-input/current-version, invalidate/remint v11 same input both sides, do not approve'
   side: ravi
 - pass: 3
   by: TestB
   at: '2026-12-18T02:11:21+00:00'
   verdict: flagged
-  note: 'audit p2: C3 paired ravi-CAL pins different inputs and STANDARDS.draft.json at different sha; C9 pinned v9 < current v11 (partner DONE v8, pair compares versions); C46 source first 3 entries draft.json/briefs P3.txt/P3.prompt.txt carry no sha so input identity unlocked; objective approved-pdf sha f9f8d28d matches file but source pin 706cbec7 is not that sha256. Delete/remint pair at current version same locked inputs or release CAL; do not run as calibration evidence.'
+  note: 'audit p2: C3 paired ravi-CAL pins different inputs and STANDARDS.draft.json at different sha; C9 pinned v9 < current v11 (partner DONE v8, pair compares versions); C46 source first 3 entries draft.json/briefs
+    P3.txt/P3.prompt.txt carry no sha so input identity unlocked; objective approved-pdf sha f9f8d28d matches file but source pin 706cbec7 is not that sha256. Delete/remint pair at current version same
+    locked inputs or release CAL; do not run as calibration evidence.'
   side: ravi
 - pass: 4
   by: Context
   at: '2026-12-18T02:20:21+00:00'
   verdict: flagged
-  note: audit C3 paired ravi-CAL pins different inputs and STANDARDS.draft.json at different sha, C9 pinned v9 < current v11 (ravi copy v8), C46 source not list of path+sha locked inputs; same-input star impossible as minted, remint/repin both sides at v11
+  note: audit C3 paired ravi-CAL pins different inputs and STANDARDS.draft.json at different sha, C9 pinned v9 < current v11 (ravi copy v8), C46 source not list of path+sha locked inputs; same-input star
+    impossible as minted, remint/repin both sides at v11
   side: ravi
 ---
 

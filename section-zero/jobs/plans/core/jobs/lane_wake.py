@@ -557,7 +557,11 @@ def critique_cands(insts, lane, side):
         if not n: continue
         prev = [str(x.get("by", "")).split("-")[0].lower() for x in _mc.passes(fm)]
         if lane.lower() in prev: continue                                    # a second look, never the same lane
-        if n >= 2 and _mc.minting_side(fm) in (side, ""): continue           # minting side never records pass 2+
+        if n >= 2 and _mc.minting_side(fm) in (side, ""):                   # minting side never records pass 2+ ...
+            # ... unless the UNBLOCK-2210 approval deadline passed (>=30m owed): any non-minter,
+            # non-input-producer lane records it with --fallback (pass2_by_fallback).
+            if not (_mc.minting_side(fm) == side and _mc.pass2_fallback_due(fm)
+                    and lane.lower() not in {x.split("-")[0] for x in _mc.input_makers(fm)}): continue
         rank = {"PENDING": 0, "CLAIMABLE": 1, "HELD": 2}[fm["lifecycle"]]   # inputs-ready mints first
         out.append((rank, int(fm.get("priority", 50)), n, fm.get("instance_id"), fm))
     out.sort(key=lambda c: c[:4])
@@ -575,7 +579,19 @@ def critique_preempts(insts, lane, side):
         if n >= 2: return (n, iid, fm)
     return None
 
-def critique_job_text(n, iid, lane, side):
+def critique_job_text(n, iid, lane, side, fm=None):
+    try:
+        import mint_critique as _mc
+        _f = fm if fm is not None else _mc.load(_mc.inst_path(iid))[0]
+        if n >= 2 and _mc.minting_side(_f) == side:
+            return (f"CRITIQUE JOB (APPROVAL DEADLINE fallback, UNBLOCK-2210): pass {n} on {iid} owed >= {_mc.APPROVAL_DEADLINE_MIN}m; this lane did not mint it or produce its inputs.\n"
+                    f"  1. python3 plans/core/jobs/mint_critique.py audit --ids {iid}\n"
+                    f"  2. read the round: objective, sources, depends_on, held_on; judge whether it can run and teaches something new\n"
+                    f"  3. python3 plans/core/jobs/mint_critique.py record {iid} --pass {n} --by {lane} --side {side} --fallback "
+                    f"--verdict clean|flagged --note \"<what you checked, what you found>\"\n"
+                    f"  report: picked: CRITIQUE-FALLBACK {iid} pass {n} — <verdict>")
+    except Exception:
+        pass
     return (f"CRITIQUE JOB: pass {n} on {iid} (no claim; Hadi 01:30 create->criticize->update, 01:31 proactive).\n"
             f"  1. python3 plans/core/jobs/mint_critique.py audit --ids {iid}   (C1-C11: inputs exist+pass, same input both sides,\n"
             f"     distinct objective, exact held_on, priority, PDF focus, current type version)\n"
@@ -2233,6 +2249,16 @@ def selftest():
     assert reassigned_review_cands(_rr, set(), "forward") == []; ok += 1   # 210 W10 replay: --tags forward excludes the reassigned review, builder claims a build
     assert [c[2] for c in reassigned_review_cands(_rr, set())] == ["PDF-FRESH-CHECK-U11-ravi-R18"]; ok += 1   # 211 no tags: reassigned review still offered to any lane
     assert reassigned_review_cands(_rr, {"PDF-FRESH-CHECK-U11-ravi-R18"}) == []; ok += 1   # 212 already-fed instance never duplicated
+    # UNBLOCK-2210 approval deadline: Ravi lane offered pass 2 on a Ravi-minted round owed >=30m
+    import datetime as _dtu
+    _t45 = (_dtu.datetime.now(_dtu.timezone.utc) - _dtu.timedelta(minutes=45)).isoformat(timespec="seconds")
+    _t5 = (_dtu.datetime.now(_dtu.timezone.utc) - _dtu.timedelta(minutes=5)).isoformat(timespec="seconds")
+    _afm = {"instance_id": "APD-ravi-R1", "type_id": "PDF-SEGMENT", "run_kind": "test", "minted_by": "ravi", "lifecycle": "PENDING",
+            "critique": [{"pass": 1, "by": "ravi-mint", "side": "ravi", "at": _t45, "verdict": "clean", "note": "p1"}]}
+    assert [c[1] for c in critique_cands([("p", _afm, "")], "Reviews", "ravi")] == ["APD-ravi-R1"]; ok += 1
+    _bfm = dict(_afm, critique=[dict(_afm["critique"][0], at=_t5)])
+    assert critique_cands([("p", _bfm, "")], "Reviews", "ravi") == []; ok += 1
+    assert "--fallback" in critique_job_text(2, "APD-ravi-R1", "Reviews", "ravi", fm=_afm); ok += 1
     print(f"lane_wake selftest PASS {ok}/{ok}")   # ENGFIX-1507a: denominator was a stale literal 196 (ok was already 211)
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only

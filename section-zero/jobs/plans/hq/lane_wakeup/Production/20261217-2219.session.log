@@ -1,0 +1,16 @@
+session_id: prod-worker-2219-1797563966
+22:19:26 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15
+22:19:26 step 1 EXIT 0 fetch ok
+22:19:38 step 2 RUN asks seen/open/lens
+22:19:38 step 2 EXIT 0 open many repeated; lens production
+22:19:38 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2219 --side ravi --run-kind production --claim
+22:22:56 step 3 EXIT 0 CLAIMED PDF-SEG-CONTEXT-U9S5-ravi-REG12 CLAIM-Production-2219 queued
+22:22:56 DECIDE run_kind test on Production lane repeat A-135, picker gave it, run it and flag
+22:22:56 step 4 RUN read instructions/history/instance/segments/transcript, verify 3 source pins
+22:22:56 step 4 EXIT 0 pins 3/3 match, S5 P12 B086.6 closing, S4 B086.4/B086.5 carry-in
+22:22:56 step 5 RUN write context_pack.md + submit.md, deliverable checks 1-2
+22:22:56 step 5 EXIT 0 checks 2/2 PASS, pack 3892B
+22:22:56 step 6 RUN jobs.py seal PDF-SEG-CONTEXT-U9S5-ravi-REG12 --by Production-2219
+22:22:56 step 6 EXIT 0 SUBMITTED ENG-seal-22214803 queued own 1.8
+22:22:56 step 7 RUN count SUBMITTED/IN_REVIEW + write TLDR + jobcommit TLDR-P2219
+22:22:56 step 7 EXIT 0 TLDR written, jobcommit next
