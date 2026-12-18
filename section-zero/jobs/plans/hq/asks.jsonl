@@ -4995,3 +4995,12 @@
 {"ev": "add", "id": "A-815", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0653 resp (exit: none, a1-a3 routed Ravi-main, no lesson/diagnosis, resp absent at fresh 6e29c5f08de8 while 0653 TLDR landed) and close resp-debt 20261218-0110/0223/0446; paired resp exit pass+lesson or fail+diagnosis, gates exit 0", "evidence": "Production 0656 lane_wake exit 3 NONE claimable, resp-debt 3 oldest 20261218-0110; 0653 resp exit none routed; census production DONE266 HELD37 claimable0 submitted0; fresh 6e29c5f08de8 has 0653 TLDR+log no resp; same class A-766..A-814", "concept": "C407", "ts": "2026-12-18T11:58:06Z"}
 {"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-18T11:58:56Z"}
 {"ev": "lens", "job": "sz-manifesto-hourly", "resp": "truth", "ts": "2026-12-18T11:58:57Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T11:59:19Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T11:59:20Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T11:59:32Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T11:59:33Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T12:00:00Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T12:00:00Z"}
+{"ev": "add", "id": "A-816", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0656 resp (exit: none, a1-a3 routed Ravi-main, no lesson/diagnosis, resp absent at fresh dc64da4fea while 0656 TLDR+log landed) and close resp-debt 20261218-0110/0223/0446; paired resp exit pass+lesson or fail+diagnosis, gates exit 0", "evidence": "Production 0659 lane_wake exit 4 NONE claimable, resp-debt 3 oldest 20261218-0110; 0656 resp exit none routed; census production DONE266 HELD37 claimable0 submitted0; fresh dc64da4fea has 0656 TLDR+log no resp; same class A-766..A-815", "concept": "C407", "ts": "2026-12-18T12:00:43Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T12:02:17Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T12:02:18Z"}

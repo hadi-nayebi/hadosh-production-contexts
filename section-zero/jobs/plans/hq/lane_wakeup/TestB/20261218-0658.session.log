@@ -1,0 +1,13 @@
+session_id: testb-worker-202612180658-1805e0a2
+06:59:09 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+06:59:19 step 1 EXIT 0 5dc089073e batch 06:58:00: 3 jobs
+06:59:19 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+06:59:32 step 2 EXIT 0 seen, 100 open asks oldest A-37 age 467 runs / 2149m, lens growth
+06:59:32 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0658 --side ravi --claim
+06:59:51 step 3 EXIT 4 NONE claimable, 5 UNIT-PDF lead-only left, 1 SKIPPED noema side, resp-debt debt=1 oldest 20261218-0652
+06:59:51 step 4 RUN python3 count SUBMITTED/IN_REVIEW instances; ls TestB 0652/0655 resp files
+06:59:58 step 4 EXIT 0 0 SUBMITTED/IN_REVIEW total 0; 0652 and 0655 TLDRs have no paired -resp on disk
+06:59:58 DECIDE picked none exit4, no owed review/cross-review/pass-2 (0 SUBMITTED/IN_REVIEW), repeat A-720/A-37 not reminted as new ask
+07:00:18 step 5 RUN python3 bound-line check on plans/hq/lane_wakeup/TestB/20261218-0658.md
+07:00:23 step 5 EXIT 0 bound-line check OK
+07:00:23 step 6 RUN python3 plans/context/jobcommit.py TLDR-B0658 'TestB wakeup picked none' --files plans/hq/lane_wakeup/TestB/20261218-0658.md plans/hq/lane_wakeup/TestB/20261218-0658.session.log --author ravi

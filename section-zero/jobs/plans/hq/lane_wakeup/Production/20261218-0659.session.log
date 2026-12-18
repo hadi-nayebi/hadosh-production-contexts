@@ -1,0 +1,10 @@
+session_id: prod-ae180ee55458
+06:59:19 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + asks seen/open/lens
+06:59:52 step 1 EXIT 0 fresh dc64da4fea; lens growth; previous 0656 picked none, resp exit none
+07:00:01 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0659 --side ravi --run-kind production --claim
+07:00:00 step 2 EXIT 4 NONE claimable; resp-debt 3 oldest 20261218-0110; skipped OPS-LANE-WAKEUP-noema-R7 side noema
+07:00:20 step 3 RUN census production + fresh ls-tree 0656 + asks open count
+07:00:35 step 3 EXIT 0 DONE266 HELD37 claimable0 submitted0; fresh dc64da4fea has 0656 TLDR+log, no resp; 110 open asks
+DECIDE caught up on production, no MINT ask; graduation/respond repair is bottleneck; capacity to graduation support
+07:00:43 step 4 RUN asks.py add WORKER C407 repair 0656 resp
+07:00:43 step 4 EXIT 0 A-816
