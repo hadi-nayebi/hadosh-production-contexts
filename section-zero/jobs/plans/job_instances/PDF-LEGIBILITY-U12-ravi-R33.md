@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U12-ravi-R33
 type_version: 17
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 33 unit-12 at v16, ravi side: judge the v15 blind V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG6/unit-12.pdf (sha256 7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310)
   produced by DONE PDF-ASSEMBLE-U12-ravi-REG6, this pdf_sha never legibility-judged (R15 judged the REG5 sha whose cover carried the maker score); per-panel verdicts at the v16 V43 pin (min_caption_px 9
@@ -266,6 +266,7 @@ history:
 - 2026-12-18T05:03:45+00:00 CLAIMED->RUNNING
 - 2026-12-18T05:03:45+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U12-ravi-R33/checklist.json
 - 2026-12-18T05:05:29+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-18T05:13:10+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next0050 sample5 0 wrong
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T05:21:28+00:00'
 step_stamps_missing: true
@@ -279,6 +280,12 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-18T05:05:29+00:00'
+review:
+  by: noema-pipeline-next0050
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: checklist pdf_sha 7e2d151a equals ASSEMBLE-U12-ravi-REG6 record pdf_sha and sha256 recomputed from git blob of unit-12.pdf, sole PatrickHand-Regular embedded subset pdffonts; 16/16 panels pass fail_count 0 verdict pass bound in submit; render set 5 pages width 400 equals checklist render_width_px; caption_px 8.06 at 400 normalised 21.76 vs V43 min 9 lettering_font PatrickHand-Regular not banned; renders viewed cold cover score withheld, paired bank sentences stacked legible P2 P3 P6, S4:P10 2017 paper title balloon Attention Is All You Need no truncation, all captions legible phone size; side-review yes TestB-agent maker Production-1650 reader TestB-0000 not in chain; skill_sha db4120f88ba2 injected-body verified; verdict yes'
+  at: '2026-12-18T05:13:10+00:00'
+reviewed_at: '2026-12-18T05:13:10+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
