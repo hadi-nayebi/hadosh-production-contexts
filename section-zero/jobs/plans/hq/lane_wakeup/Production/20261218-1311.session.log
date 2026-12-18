@@ -1,0 +1,16 @@
+session_id: prod-1311-c472b38f9f83
+13:11:17 step 1 RUN cd ~/workspace/section-zero/polish && date && cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+13:11:17 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read
+13:11:30 step 2 RUN ls plans/hq/lane_wakeup/Production/ | head -20
+13:11:30 step 2 EXIT 0 previous wake 1308 with paired resp
+13:11:40 step 3 RUN cat 20261218-1308.md and 20261218-1308-resp.md
+13:11:40 step 3 EXIT 0 previous picked none exit 4, resp exit:none routed all
+13:11:45 step 4 RUN git fetch -q --depth 1500 origin muse/sz-jobs; asks.py seen/open/lens --job sz-prod-lane-tldr
+13:11:48 step 4 EXIT 0 fresh a16ed9819ecd, 180 open asks, lens truth
+13:11:49 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1311 --side ravi --run-kind production --claim
+13:11:56 step 5 EXIT 4 NONE claimable, skipped PDF-LEGIBILITY-U8-noema-R52 and OPS-LANE-RESPOND-noema-R15-R side noema, resp-debt 3 oldest 20261218-0110
+13:12:00 step 6 RUN python3 census of plans/job_instances lifecycle/run_kind + resp-debt ls + grep exit 1308-resp
+13:12:01 step 6 EXIT 0 production DONE266 HELD37 claimable0 submitted0; test CLAIMABLE2 noema, CLAIMED1 ravi-R52 TestB-1310, IN_REVIEW1 ravi-R15; 1308-resp exit: none
+13:12:09 step 7 RUN git ls-tree FETCH_HEAD | grep Production 1305/1308
+13:12:09 step 7 EXIT 0 fresh has 1308 TLDR+log, no 1308-resp yet
+DECIDE picked none is caught-up not mint fault; no new ask, A-949 already covers R15/resp-debt/exit:none class

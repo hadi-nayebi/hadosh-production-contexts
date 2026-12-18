@@ -5880,3 +5880,6 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T18:11:43Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T18:12:12Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T18:12:13Z"}
+{"ev": "add", "id": "A-960", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Pin PDF-LEGIBILITY caption_px to one quantity (cap height vs font-size em)", "evidence": "TestB 1310 caption_px 8.06@400 from 12pt formula, normalised 21.77 vs V43 min 9, verdict unchanged, repeat A-173", "concept": "C412", "ts": "2026-12-18T18:13:12Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T18:13:45Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-18T18:13:45Z"}

@@ -1,0 +1,96 @@
+[
+ {
+  "job_id": "TLDR-P1311",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1311.md",
+   "hq/lane_wakeup/Production/20261218-1311.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1311 picked none caught up",
+  "enqueued_at": 1797617553.747914
+ },
+ {
+  "job_id": "TLDR-1311",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1311.md",
+   "hq/lane_wakeup/Context/20261218-1311.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1311 picked none exit4",
+  "enqueued_at": 1797617567.3279176
+ },
+ {
+  "job_id": "ENG-seal-13130663",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R52.files/submit.md",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R52.md",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R52/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R52/render-1.png",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R52/render-2.png",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R52/render-3.png",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R52/render-4.png",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R52/render-5.png"
+  ],
+  "deletes": [],
+  "lines_added": 109,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-LEGIBILITY-U8-ravi-R52, checklist.j, render-1., render-2., render-3., render-4. +2 more",
+  "enqueued_at": 1797617586.9480557
+ },
+ {
+  "job_id": "SYNC-MERGE-1313",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/74210.md",
+   "jobs/ctx/74257.md",
+   "jobs/ctx/74304.md",
+   "jobs/ctx/74351.md",
+   "jobs/ctx/74398.md",
+   "jobs/ctx/74445.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 23,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1313",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-1311__context__1311.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

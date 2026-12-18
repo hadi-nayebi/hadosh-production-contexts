@@ -1,0 +1,10 @@
+session_id: ctx-worker-20261218-1311-809afc16
+13:11:51 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse FETCH_HEAD
+13:11:53 step 1 EXIT 0 head a16ed9819ecd719d0f65b79b4a210bc73890fa18 
+13:11:58 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1311 --side ravi --claim
+13:12:07 step 2 EXIT 4 claim output in scratch
+13:12:12 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+13:12:13 step 3 EXIT 0/0/0 asks seen/open/lens
+13:12:28 DECIDE picked none exit4 truthful; owed reviews none stampable by this lane: own RESPOND-ravi-R15 awaits other-side cross-review, RESPOND-noema-R15-R and PDF-LEGIBILITY-U8-noema-R52 are other side, no pass2 offered; reuse open A-959 MINT and A-852 resp-debt, no duplicate ask
+13:12:46 step 4 RUN python3 plans/context/jobcommit.py TLDR-1311 "Context 1311 picked none exit4" --files plans/hq/lane_wakeup/Context/20261218-1311.md plans/hq/lane_wakeup/Context/20261218-1311.session.log plans/hq/asks.jsonl --author ravi
+13:12:47 step 4 EXIT 0 jobcommit TLDR-1311
