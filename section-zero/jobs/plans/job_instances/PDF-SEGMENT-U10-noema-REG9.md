@@ -127,8 +127,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Execute-1828
-claimed_at: '2026-12-17T23:37:47+00:00'
+claimed_by: Execute-1913
+claimed_at: '2026-12-18T00:22:36+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -173,8 +173,8 @@ critique:
 history:
 - 2026-12-17T20:31:08+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:43:27.970426+00:00 PENDING->CLAIMABLE inputs ready (pass2 moved into front matter r-1970; was appended to body, picker-invisible)
-- 2026-12-17T23:37:47+00:00 CLAIMABLE->CLAIMED by Execute-1828
-kill_at: '2026-12-17T23:57:47+00:00'
+- 2026-12-18T00:22:36+00:00 CLAIMABLE->CLAIMED by Execute-1913
+kill_at: '2026-12-18T00:42:36+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments
