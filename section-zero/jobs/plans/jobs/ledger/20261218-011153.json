@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-0108b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0108-resp.md",
+   "hq/lane_wakeup/Context/20261218-0108-resp.session.log",
+   "job_types/_later/OPS-LANE-RESPOND.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0108 resp cross-review verdict no",
+  "enqueued_at": 1797574233.240833
+ },
+ {
+  "job_id": "TLDR-P0110",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0110.md",
+   "hq/lane_wakeup/Production/20261218-0110.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0110 picked none caught up",
+  "enqueued_at": 1797574278.2739635
+ },
+ {
+  "job_id": "SWEEP-0111",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0105.md",
+   "hq/team_ravi/context-20261218-0109__context__0109.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

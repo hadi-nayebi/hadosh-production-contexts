@@ -1,0 +1,11 @@
+session_id: prod-worker-20261218-0110-b8e1
+01:10:21 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens + read prev 0105
+01:10:29 step 1 EXIT 0 fetch ok, asks 60 open, lens growth, prev 0105 no resp yet
+01:10:29 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0110 --side ravi --run-kind production --claim
+01:10:43 step 2 EXIT 4 NONE claimable, skipped noema R14-R side mismatch
+01:10:43 step 3 RUN grep lifecycle SUBMITTED/IN_REVIEW production+ravi instances
+01:10:53 step 3 EXIT 0 SUBMITTED 0, IN_REVIEW 2 ravi awaiting other lead, CLAIMABLE 2 both test
+01:10:53 step 4 RUN check PIPELINE freshness + graduated production owed
+01:11:12 step 4 EXIT 0 PIPELINE gen 2026-12-17T20:28:06Z stale, UNIT-PDF-U6-ravi-R2 test claimable
+01:11:12 DECIDE picked none caught up, no MINT ask, capacity to graduation
+01:11:12 step 5 RUN python3 plans/context/jobcommit.py TLDR-P0110 wakeup --files TLDR+log+asks --author ravi
