@@ -1,0 +1,30 @@
+session_id: ctx-worker-20261218-0759-a4048130
+07:59:12 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+07:59:15 step 1 EXIT 0 a14fd0991409
+07:59:15 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+07:59:15 step 2 EXIT 0 seen
+07:59:15 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+07:59:15 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_D
+07:59:15 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+07:59:15 step 4 EXIT 0 growth
+07:59:16 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0759 --side ravi --claim
+07:59:27 step 5 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+07:59:56 step 6 RUN bash -c grep -E "^(lifecycle|claimed_by|type_id|type_version):" plans/job_instances/PDF-RAISE10-U7-noema-R23.md plans/job_instances/PDF-RAISE10-U7-ravi-R23.md; cat plans/job_instances/PDF-RAISE10-U7-noema-R23.files/submit.md
+07:59:56 step 6 EXIT 0 plans/job_instances/PDF-RAISE10-U7-noema-R23.md:type_id: PDF-RAISE10
+07:59:56 step 7 RUN python3 plans/core/jobs/jobs.py run-checks PDF-RAISE10-U7-noema-R23
+08:00:51 step 7 EXIT 0 check gate exit 0
+08:00:51 step 8 RUN bash -c python3 - <<PY
+import glob,re,collections
+c=collections.Counter()
+for f in glob.glob("plans/job_instances/*.md"):
+ t=open(f,errors="ignore").read(4000)
+ m=re.search(r"^lifecycle:\s*(\S+)",t,re.M)
+ if m: c[m.group(1)]+=1
+print(dict(c))
+PY
+08:00:51 step 8 EXIT 0 {'INVALIDATED': 8, 'DONE': 101, 'KILLED': 1, 'CANCELLED': 4}
+08:01:35 DECIDE review-only pick, worker does not stamp; agent must stamp cross-review this wake (4th offer)
+08:01:35 step 9 RUN write TLDR plans/hq/lane_wakeup/Context/20261218-0759.md
+08:01:35 step 9 EXIT 0 TLDR written
+08:01:35 step 10 RUN python3 plans/context/jobcommit.py TLDR-0759 context-wakeup-0759 --files plans/hq/lane_wakeup/Context/20261218-0759.md plans/hq/lane_wakeup/Context/20261218-0759.session.log plans/hq/asks.jsonl --author ravi
+08:01:54 step 10 EXIT 0 2026-12-18 08:01:54 QUEUED TLDR-0759 catalog/done (rowless): context wakeup 0759 (3 files, depth 1)
