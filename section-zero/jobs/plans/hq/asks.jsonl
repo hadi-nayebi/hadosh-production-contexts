@@ -5103,3 +5103,6 @@
 {"ev": "add", "id": "A-834", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "Context resp session logs canned identical md5 5b387a62 across 6 pairs 0716-0732, no step3 exit, timestamps unrelated; pairs earn no respond credit until real log", "evidence": "sprint0734 session worker: 6 pairs reviewed, resp logs byte-identical below session_id", "concept": "C407", "ts": "2026-12-18T12:36:57Z"}
 {"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-18T12:37:27Z"}
 {"ev": "lens", "job": "sz-spec-gap-audit", "resp": "communication", "ts": "2026-12-18T12:37:27Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T12:38:21Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T12:38:22Z"}
+{"ev": "add", "id": "A-835", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "production", "what": "S1/S2/S6 red claimable r0/n0, wait 28m vs work 8m/star, 34 waits over 30m, ledger behind 3: mint owed copies both sides, cut cross-review gap, close or answer designs, reconcile ledger", "evidence": "compute 07:31 git be100cebd4 stars50 instances53 grad9 held64->64 escalated2->0 blocked0 reservoir51 picked5/60m 0/15m run0 review1", "concept": "C147", "ts": "2026-12-18T12:38:41Z"}

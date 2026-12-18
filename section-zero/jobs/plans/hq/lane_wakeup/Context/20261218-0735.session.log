@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261218-0735-2479733d
+07:35:34 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse FETCH_HEAD; python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+07:35:45 step 1 EXIT 0 fetch FETCH_HEAD 9865f22bcc13 asks seen/open 122 lines lens truth
+07:35:45 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0735 --side ravi --claim
+07:36:05 step 2 EXIT 4 lane_wake NONE claimable SKIPPED PDF-LEGIBILITY-U7-ravi-R40 own-side; mint-on-empty UNIT-PDF lead only; resp-debt 6
+07:36:05 step 3 RUN census lifecycle counts + grep A-595/A-473 in asks open + instance R40 front matter
+07:36:43 step 3 EXIT 0 census DONE 743 HELD 67 IN_REVIEW 1 CLAIMABLE 0 SUBMITTED 0; R40 IN_REVIEW claimed Production-0712 partner noema DONE; 122 open asks A-595/A-473 repeated
+07:36:43 DECIDE picked none is mint/lane-map fault A-595 repeat, no owed review/xrev/pass2 for Context; resp-debt A-473 repeat
+07:36:43 step 4 RUN write TLDR 20261218-0735.md
+07:37:10 step 4 EXIT 0 TLDR written
+07:37:10 step 5 RUN python3 plans/context/jobcommit.py TLDR-0735 "Context wakeup 0735 picked none exit4" --files plans/hq/lane_wakeup/Context/20261218-0735.md plans/hq/lane_wakeup/Context/20261218-0735.session.log plans/hq/asks.jsonl --author ravi
+07:37:17 step 5 EXIT 0 jobcommit queued TLDR-0735

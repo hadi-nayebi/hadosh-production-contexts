@@ -1,0 +1,45 @@
+[
+ {
+  "job_id": "TLDR-0735",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0735-resp.md",
+   "hq/lane_wakeup/Context/20261218-0735-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-0735.md",
+   "hq/lane_wakeup/Context/20261218-0735.session.log",
+   "hq/lane_wakeup/TestB/20261218-0734-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0734-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 79,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 0734 accept",
+   "catalog/done: Context wakeup 0735 picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0735",
+  "enqueued_at": 1797597435.281884
+ },
+ {
+  "job_id": "TLDR-P0735",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0735.md",
+   "hq/lane_wakeup/Production/20261218-0735.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0735 picked none caught up",
+  "enqueued_at": 1797597478.278888
+ }
+]

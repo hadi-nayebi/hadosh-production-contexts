@@ -1,0 +1,16 @@
+session_id: prod-worker-20261218-0735-b928da4e
+07:35:52 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+07:35:52 step 1 EXIT 0 asks seen
+07:35:52 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+07:35:53 step 2 EXIT 0 asks open
+07:35:53 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+07:35:53 step 3 EXIT 0 lens
+07:36:07 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0735 --side ravi --run-kind production --claim
+07:36:14 step 4 EXIT 3 lane_wake claim
+07:36:29 step 5 RUN grep production lifecycle counts and SUBMITTED/IN_REVIEW/CLAIMABLE lists
+07:36:29 step 5 EXIT 0 counts
+07:36:47 step 6 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp allocation --concept C407 --what repair-0732-resp... --evidence ...
+07:36:47 step 6 EXIT 0 ask added
+07:36:47 DECIDE picked none caught up calibration-held; no MINT ask; capacity to graduation
+07:37:57 step 7 RUN python3 plans/context/jobcommit.py TLDR-P0735 "Production wakeup 0735 picked none caught up" --files plans/hq/lane_wakeup/Production/20261218-0735.md plans/hq/lane_wakeup/Production/20261218-0735.session.log plans/hq/asks.jsonl --author ravi
+07:37:58 step 7 EXIT 0 jobcommit queued
