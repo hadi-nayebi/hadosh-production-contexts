@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "ENG-review-00314475",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U1-noema-CAL9.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-LEGIBILITY-U1-noema-CAL9",
+  "enqueued_at": 1797553904.9307668
+ },
+ {
+  "job_id": "TLDR-1925b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1925-resp.md",
+   "hq/lane_wakeup/Context/20261217-1925-resp.session.log",
+   "job_instances/PDF-LEGIBILITY-U1-noema-CAL9.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1925 resp + LEGIBILITY U1 noema DONE",
+  "enqueued_at": 1797553917.4602625
+ },
+ {
+  "job_id": "CLAIM-Production-1930",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U13S6P13-noema-REG6.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-PANEL-IMAGE-U13S6P13-noema-REG6 by Production-1930 before work",
+  "enqueued_at": 1797553923.5322053
+ },
+ {
+  "job_id": "SWEEP-1932",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2051.md",
+   "hq/team_ravi/testb-20261217-1930__testb__1930.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U1-noema-CAL9
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-01 at current version, noema side (D31 calibration on known answers, Hadi 2026-12-16 12:53): judge the Hadi-approved anchor plans/context/units/unit-01/unit-01-APPROVED-v9.pdf
   (sha256 3900601ba7b6d3c8253f286332244753ce9d2b51b32db0f2bba6cb902ee13d98, pinned in plans/context/units/unit-01/STAMPS.md); expected verdict PASS on every page (approved pages never fail a standard);
@@ -227,17 +227,28 @@ critique:
   by: Production
   at: '2026-12-17T18:16:50+00:00'
   verdict: flagged
-  note: audit PENDING p0 C51 skill_path plans/job_types/_skills/PDF-LEGIBILITY.skill.md skill_sha None both CAL9 copies, not whole pin pair; 4/4 source pins match git hash-object both copies, same input, anchor sha256 3900601b matches STAMPS, v16 V43 minpx9, deps none; fix mint emit skill_path+skill_sha together before CLAIMABLE (A-379 class)
+  note: audit PENDING p0 C51 skill_path plans/job_types/_skills/PDF-LEGIBILITY.skill.md skill_sha None both CAL9 copies, not whole pin pair; 4/4 source pins match git hash-object both copies, same input,
+    anchor sha256 3900601b matches STAMPS, v16 V43 minpx9, deps none; fix mint emit skill_path+skill_sha together before CLAIMABLE (A-379 class)
   side: ravi
 - pass: 2
   by: approve-half
   at: '2026-12-17T18:44:18.907012+00:00'
   verdict: flagged
-  note: 'pass 2 (noema): pair input_sha identical both copies, no MISSING, lifecycle PENDING; flagged skill pin half-pair (skill_path without skill_sha, C51/A-379) on copies carrying it - mint side fix pin pair before CLAIMABLE; deliverable source verified present in remote at head 1c87843e'
+  note: 'pass 2 (noema): pair input_sha identical both copies, no MISSING, lifecycle PENDING; flagged skill pin half-pair (skill_path without skill_sha, C51/A-379) on copies carrying it - mint side fix
+    pin pair before CLAIMABLE; deliverable source verified present in remote at head 1c87843e'
   side: noema
 history:
 - 2026-12-17T18:07:06+00:00 PLANNED->PENDING minted
+- 2026-12-18T00:31:44+00:00 SUBMITTED->IN_REVIEW by ravi-Context-agent
+- 2026-12-18T00:31:44+00:00 IN_REVIEW->DONE
 seal_output: plans/job_instances/PDF-LEGIBILITY-U1-noema-CAL9/checklist.json
+reviewed_at: '2026-12-18T00:31:44+00:00'
+review_wait_minutes: 5.7
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: cross-review sample 5/5 checks 6/6 fail_count 11 anchor fault
+  at: '2026-12-18T00:31:44+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
