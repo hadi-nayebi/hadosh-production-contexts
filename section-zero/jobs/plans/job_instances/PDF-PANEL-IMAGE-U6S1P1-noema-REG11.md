@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P1-noema-REG11
 type_version: 13
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION/quality round REG11 (graduated PDF-PANEL-IMAGE re-tested at current type v13, first v13 round; run_kind test, no star, accept_output false). Input: unit-06 S1 P1 brief + prompt from
   DONE PDF-SEG-DRAFT-U6S1-ravi-PROD (beat B057), identical both sides. Why now: PDF-FRESH-CHECK-U6 R49 pair DONE on raised PDF sha 10ad5e30f6e6 (done 0.462 ravi / 0.452 noema-R) fails P1 on both sides with
@@ -250,8 +250,18 @@ history:
 - '2026-12-18T19:16:58+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next1015 fresh head fea4de16 scan 376 recent-round (1130 instances) movable Ravi seal 0 ravi no side_review 0 PENDING 0 CLAIMABLE PANEL-IMAGE U6S1P1 REG11 pair pri3 CLAIMED 0, skill injected-body verified, sources 4/4 oid exact fresh, pair ravi identical input_sha not duplicated'
 - '2026-12-18T19:16:58+00:00 CLAIMED->RUNNING plate generated prompt verbatim viewed cold dark void three unlabelled axes houseboat+cutter hulls nearly touching warm lights no text'
 - '2026-12-18T19:16:58+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11/P1.png plate_sha e41e45cec565f61c27a22f6ad376be13893cda050015727c3334adf73e04d347 1920x1080 seam 0.372 inset 0.271 lettering 0 rows checks 5/5 exit 0 image byte-identical plate counted_overlays empty'
+- '2026-12-18T19:19:45+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next1020 non-maker, seal sampled 5 claims 0 wrong plate cold: pair ravi-REG11 CLAIMED identical input_sha 866482d5d30d not duplicated/self-reviewed; plate_sha e41e45cec565 recomputed via blob API byteSize-asserted 993810 plate=image byte-identical counted_overlays empty provenance bound; 1920x1080 seam 0.372<=0.45 inset 0.271<=0.75 lettering 0 rows checks 5/5 exit 0; plate viewed cold one scene dark computer-space void three plain unlabelled axes one origin cosy wooden houseboat and grey patrol cutter solid 3D hulls nearly touching near same map point warm light each thin bright gap no text/letters/numbers/balloons/captions no axis labels no collage split/inset; skill_sha 47434c0c59c6 injected-body verified recomputed equal both copies'
 held_since: ''
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11/P1.png
+side_review:
+  by: noema-pipeline-next1020
+  verdict: 'yes'
+  evidence: pair ravi-REG11 CLAIMED identical input_sha 866482d5d30d not duplicated/self-reviewed; plate_sha e41e45cec565 recomputed via blob API byteSize-asserted 993810 plate=image byte-identical counted_overlays empty provenance bound; 1920x1080 seam 0.372<=0.45 inset 0.271<=0.75 lettering 0 rows checks 5/5 exit 0; plate viewed cold one scene dark computer-space void three plain unlabelled axes one origin cosy wooden houseboat and grey patrol cutter solid 3D hulls nearly touching near same map point warm light each thin bright gap no text/letters/numbers/balloons/captions no axis labels no collage split/inset; skill_sha 47434c0c59c6 injected-body verified recomputed equal both copies
+  at: '2026-12-18T19:19:45+00:00'
+side_reviews:
+- by: noema-pipeline-next1020
+  verdict: 'yes'
+  at: '2026-12-18T19:19:45+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
