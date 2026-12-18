@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-1437c",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2267.lock",
+   "hq/inbox_ravi/r-2267.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1437 note r-2267 + asks",
+  "enqueued_at": 1797623299.3687015
+ },
+ {
+  "job_id": "TLDR-1447",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1447.md",
+   "hq/lane_wakeup/Context/20261218-1447.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1447 wakeup picked none exit4",
+  "enqueued_at": 1797623321.6419282
+ },
+ {
+  "job_id": "SWEEP-1449",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-1446__context__1446.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

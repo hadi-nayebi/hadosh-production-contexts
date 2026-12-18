@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261218-1447-020c60e7
+14:47:18 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md; date
+14:47:18 step 1 EXIT 0 type file present, stamp 20261218-1447
+14:47:25 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; cat plans/hq/lane_wakeup/Context/20261218-1444.md
+14:47:25 step 2 EXIT 0 OPS-LANE-WAKEUP v15 read; previous 1444 picked none exit4
+14:47:46 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+14:47:48 step 3 EXIT 0 fetch_exit=0
+14:47:56 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+14:47:57 step 4 EXIT 0 open_lines=135 lens=truth
+14:48:01 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1447 --side ravi --claim
+14:48:10 step 5 EXIT 0 lane_wake_exit=4
+14:48:17 step 6 RUN grep open ask ids from ctx-1447-open.txt
+14:48:17 step 6 EXIT 0 open ids extracted; A-962 and A-852 present
+14:48:34 DECIDE picked none exit4 is mint/lane-map fault A-962 not lane fault; no duplicate asks, reuse A-962/A-852; lens truth checked
+14:48:34 step 7 RUN python3 ~/workspace/scratch/write_tldr_1447.py
+14:48:34 step 7 EXIT 0 TLDR written plans/hq/lane_wakeup/Context/20261218-1447.md
+14:48:40 step 8 RUN python3 plans/context/jobcommit.py TLDR-1447 'Context 1447 wakeup picked none exit4' --files plans/hq/lane_wakeup/Context/20261218-1447.md plans/hq/lane_wakeup/Context/20261218-1447.session.log plans/hq/asks.jsonl --author ravi
+14:48:41 step 8 EXIT 0 jobcommit_exit=0 queued TLDR-1447
