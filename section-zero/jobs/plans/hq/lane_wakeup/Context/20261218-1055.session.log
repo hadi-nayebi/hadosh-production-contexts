@@ -1,0 +1,10 @@
+session_id: 920069e2-da4f-43ab-9d18-c27820b56ac2
+10:55:27 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens + prev TLDR read
+10:56:26 step 1 EXIT 0 FETCH_HEAD c8e3357b70 after shallow-race retries; asks seen/open ok lens truth
+10:56:26 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1055 --side ravi --claim
+10:58:02 step 2 EXIT 3 NONE claimable; resp-debt 6 oldest 20261216-0944; mint-on-empty UNIT-PDF U6/U8/U9/U10/U11 lead-lane only
+10:58:02 step 3 RUN lifecycle census grep plans/job_instances
+10:58:02 step 3 EXIT 0 DONE 758 CLAIMABLE 0 SUBMITTED 0 IN_REVIEW 1 PENDING 1 CLAIMED 2 HELD 46
+10:58:02 DECIDE picked none is repeat A-851/A-852/A-888; no duplicate asks added
+10:58:02 step 4 RUN write TLDR 20261218-1055.md + jobcommit TLDR-1055
+10:58:02 step 4 EXIT 0 TLDR written
