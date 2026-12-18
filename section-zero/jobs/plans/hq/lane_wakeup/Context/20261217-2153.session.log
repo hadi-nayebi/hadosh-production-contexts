@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261217-2153-1aaa50b7
+21:53:19 step 1 RUN git fetch muse/sz-jobs + date
+21:53:23 step 1 EXIT 0 fresh head e7d7c9be8
+21:53:39 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+21:53:48 step 2 EXIT 0 asks seen/open/lens=truth; open list long
+21:53:48 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2153 --side ravi --claim
+21:54:17 step 3 EXIT 4 NONE claimable SKIPPED OPS-LANE-WAKEUP-noema-R8, PDF-SEG-DRAFT-U4S1-ravi-CAL2; resp-debt6; REVIEW-DEADLINE refused 10 unreadable
+21:54:17 DECIDE picked none MINIMAL; no review/xrev/pass2 printed owed; mint fault ask
+21:54:17 step 4 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C188 --what mint Context claimable...
+21:54:41 step 4 EXIT 0 A-599 added
+21:54:41 step 5 RUN python3 plans/context/jobcommit.py TLDR-2153 Context wakeup picked none exit4 --files TLDR session asks.jsonl --author ravi
+21:55:00 step 5 EXIT 0 jobcommit TLDR-2153 queued depth2

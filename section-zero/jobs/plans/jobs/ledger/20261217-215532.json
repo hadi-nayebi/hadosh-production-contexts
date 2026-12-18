@@ -1,0 +1,25 @@
+[
+ {
+  "job_id": "TLDR-2153",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2153.md",
+   "hq/lane_wakeup/Context/20261217-2153.session.log",
+   "hq/lane_wakeup/TestB/20261217-2152-resp.md",
+   "hq/lane_wakeup/TestB/20261217-2152-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 139,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 2152 accept",
+   "catalog/done: Context wakeup 2153 picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 2153 picked none exit4",
+  "enqueued_at": 1797562466.3539536
+ }
+]
