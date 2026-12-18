@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S1-ravi-REG10
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG10 (graduated PDF-SEG-CONTEXT re-tested at the current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-13 S1 (panels P1,P2,P3; beats B103 | B103.1 | B103.2) from DONE PDF-SEGMENT-U13-ravi-PROD; the only earlier SEG-CONTEXT round on unit-13 is U13S8 REG8 (closing segment), never the opening segment.
@@ -157,11 +157,21 @@ history:
 - 2026-12-18T00:47:27+00:00 CLAIMABLE->CLAIMED by TestB-1946
 - 2026-12-18T00:49:37+00:00 CLAIMED->RUNNING
 - 2026-12-18T00:49:37+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U13S1-ravi-REG10/context_pack.md
+- 2026-12-18T00:51:43+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
 kill_at: '2026-12-18T01:07:27+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U13S1-ravi-REG10/context_pack.md
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: checks rerun 2/2; pack+TLDR cmp OK at FETCH_HEAD 87cca9455; sample B103/B099.1/B103.3 verbatim in locked transcripts; index1 carry_in none, Purpose 1, 17 claims cites @1b047185, source blobs=pins
+  at: '2026-12-18T00:51:43+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-18T00:51:43+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

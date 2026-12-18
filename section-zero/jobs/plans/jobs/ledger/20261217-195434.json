@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-B1946",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/TestB/20261217-1946-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1946-resp.session.log",
+   "hq/team_ravi/testb-20261217-1952__testb__1952.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S1-ravi-REG10.md",
+   "jobs/ctx/TLDR-B1946.md"
+  ],
+  "deletes": [],
+  "lines_added": 75,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB lane response 1946 accept/pass",
+  "enqueued_at": 1797555155.3752644
+ },
+ {
+  "job_id": "SWEEP-1954",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261217-1952__context__1952.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
