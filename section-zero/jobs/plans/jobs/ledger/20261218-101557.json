@@ -1,0 +1,76 @@
+[
+ {
+  "job_id": "TLDR-B1002",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1002.md",
+   "hq/lane_wakeup/TestB/20261218-1002.session.log",
+   "job_instances/PDF-FRESH-CHECK-U6-ravi-R49.files/submit.md",
+   "job_instances/PDF-FRESH-CHECK-U6-ravi-R49/fresh_check_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.md",
+   "job_instances/PDF-FRESH-CHECK-U6-ravi-R49/fresh_status_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.json"
+  ],
+  "deletes": [],
+  "lines_added": 178,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 1002 PDF-FRESH-CHECK-U6-ravi-R49 fresh check done 0.462 BLOCKED blind filename flaw"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1002 TLDR session count fix RUN27",
+  "enqueued_at": 1797606879.1967556
+ },
+ {
+  "job_id": "ENG-review-15144944",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U6-noema-R49-R.md",
+   "job_instances/PDF-FRESH-CHECK-U6-noema-R49.md"
+  ],
+  "deletes": [],
+  "lines_added": 266,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-FRESH-CHECK-U6-noema-R49-R, PDF-FRESH-CHECK-U6-noema-R49",
+  "enqueued_at": 1797606890.141772
+ },
+ {
+  "job_id": "TLDR-1010",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1010-resp.md",
+   "hq/lane_wakeup/Context/20261218-1010-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1010",
+  "enqueued_at": 1797606901.800516
+ },
+ {
+  "job_id": "SWEEP-1015",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1007-resp.md",
+   "hq/team_ravi/production-20261218-1012__production__1012.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

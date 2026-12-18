@@ -1,0 +1,67 @@
+session_id: testb-worker-a39e1efe-7c5f-4486-b37b-7551da4a3b16
+10:02:13 DECIDE stamp 1002 from NY clock at wake start; worker TestB-1002, jobcommit TLDR-B1002
+10:02:49 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%H %ci %s" FETCH_HEAD
+10:02:52 step 1 EXIT 0 8cd21da3e0b05a4967ea7c3420371e4d616fc19a 2026-12-18 15:02:29 +0000 batch 10:02:23: 4 jobs (+158 -0 lines, 10 files)
+10:03:03 step 2 RUN cat plans/hq/lane_wakeup/TestB/20261218-0952.md; echo ---RESP---; cat plans/hq/lane_wakeup/TestB/20261218-0952-resp.md
+10:03:03 step 2 EXIT 0 🎯 A-877 MINT · Delete PDF-FRESH-CHECK-U6 R47+R48 batch (3 PENDING) and remint under C63 gate: assemble-record pdf_sha must equal judged raised PDF sha or exemption recorded · evide
+10:03:17 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1002 --side ravi --claim; echo PICKER_EXIT:$?
+10:03:44 step 3 EXIT 0 PICKER_EXIT:0
+10:04:25 step 4 RUN sed -n "1,220p" plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R49.md
+10:04:25 step 4 EXIT 0 Subject: `<instance_id> fresh check pdf sha`
+10:04:48 step 5 RUN for f in plans/job_instances/PDF-FRESH-CHECK-U7-ravi-R42.md plans/job_instances/PDF-FRESH-CHECK-U7-noema-R42.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-RESPOND-noema-R13-resp.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-RESPOND-ravi-R13-resp.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md plans/job_types/_later/PDF-FRESH-CHECK.md; do echo "== $f"; grep -E "^(lifecycle|claimed_by|maker_run|decision|review|exit|lesson|diagnosis):" "$f" | head -8; head -c 600 "$f" | tail -c 300; echo; done
+10:04:48 step 5 EXIT 0 **Status of the 2026-12-15 18:35 lines: reviewer-side scores only, awaiting the owner's reply** (Hadi 18:33: severity is agreed between the leads). They are parked provisionally; t
+10:04:55 step 6 RUN sha256sum plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf plans/context/units/unit-06/TRANSCRIPT_LOCKED.md plans/context/STANDARDS.draft.json plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/panel_map.json plans/context/units/unit-06/unit-06-raise10-ravi-r21.assemble-record.txt; cat plans/context/units/unit-06/unit-06-raise10-ravi-r21.assemble-record.txt; cat plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/panel_map.json; cat plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json
+10:04:55 step 6 EXIT 0 }
+10:05:04 step 7 RUN cat plans/context/units/unit-06/TRANSCRIPT_LOCKED.md
+10:05:04 step 7 EXIT 0 Nothing dropped: every sentence of B057–B065 is present or carried by its EDIT. 10 beats (9 + B059.1). ~73 s at 5.0 syl/s est.
+10:05:27 step 8 RUN python3 plans/core/jobs/pdf_fresh_check.py blind plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R49.md --instances-dir plans/job_instances --pdf plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf --sha 10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb --transcript plans/context/units/unit-06/TRANSCRIPT_LOCKED.md --transcript-sha 5783715db413350847da8eeece6cef517bfca7c0571b04a514ea5fba8b44a232 --video-json plans/context/STANDARDS.draft.json --video-json-sha 183d4a336ca8c6d6fd3123d103bc56937c4d072971ea3ab834b20a0e359d5171; echo BLIND_EXIT:$?; mkdir -p ~/workspace/scratch/testb1002-u6 && pdftoppm -r 100 -png plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf ~/workspace/scratch/testb1002-u6/p && pdfinfo plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf | grep -E "Pages|Page size"; pdffonts plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf; ls ~/workspace/scratch/testb1002-u6
+10:06:53 step 9 RUN mkdir -p ~/workspace/scratch/testb1002-u6 && pdftoppm -r 100 -png plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf ~/workspace/scratch/testb1002-u6/p && pdfinfo plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf | grep -E "Pages|Page size" && pdftotext -layout plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf - | head -120; ls ~/workspace/scratch/testb1002-u6
+10:07:04 step 9 EXIT 0 p-4.png
+10:08:14 step 10 RUN grep -hE "^- (V1|V5|V25|V41|T1) " plans/job_instances/PDF-FRESH-CHECK-U7-ravi-R42/fresh_check_*.md plans/job_instances/PDF-FRESH-CHECK-U5-*/fresh_check_*.md 2>/dev/null | head -20; ls plans/job_instances/PDF-FRESH-CHECK-U7-ravi-R42/; cat plans/job_instances/PDF-FRESH-CHECK-U7-ravi-R42/fresh_status_*.json 2>/dev/null
+10:08:14 step 10 EXIT 0 }
+10:08:30 step 11 RUN cat plans/job_instances/PDF-FRESH-CHECK-U7-ravi-R42/fresh_check_*.md
+10:08:30 step 11 EXIT 0 none
+10:08:32 step 8 EXIT 0 p-4.png
+10:08:43 step 12 RUN grep -n "leaks non-blind" -B5 -A25 plans/core/jobs/pdf_fresh_check.py
+10:08:43 step 12 EXIT 0 521-    "P1 p1" / "P1". Returns {id: page-or-None}."""
+10:09:11 step 13 RUN ls plans/job_instances/PDF-FRESH-CHECK-U12-noema-R101* -d 2>/dev/null; cat plans/job_instances/PDF-FRESH-CHECK-U12-noema-R101.files/submit.md 2>/dev/null; grep -E "^(lifecycle|held_on|claimed_by):" plans/job_instances/PDF-FRESH-CHECK-U12-noema-R101.md; python3 plans/core/jobs/jobs.py --help 2>&1 | head -60
+10:09:11 step 13 EXIT 0   -h, --help            show this help message and exit
+10:09:20 step 14 RUN python3 plans/core/jobs/jobs.py seal --help; python3 plans/core/jobs/jobs.py check --help
+10:09:21 step 14 EXIT 0   --after-dir AFTER_DIR
+10:09:37 step 15 RUN grep -n "BLOCKED" plans/core/jobs/jobs.py | head -30
+10:09:37 step 15 EXIT 0 1827:    # ASSET-PLAN noema R1 sealed BLOCKED. Stamp from SZ_HEAD_SHA (lane sync
+10:10:04 step 16 RUN grep -n "def.*note\|result" plans/core/jobs/pdf_fresh_check.py | head -40; cat plans/job_instances/PDF-FRESH-CHECK-U7-ravi-R42.files/submit.md 2>/dev/null || find plans/job_instances -maxdepth 2 -path "*U7-ravi-R42*" -name submit.md -exec cat {} \;
+10:10:04 step 16 EXIT 0 done: 0.643
+10:10:11 step 17 RUN mkdir -p plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R49 plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R49.files && echo dirs-ok
+10:10:11 step 17 EXIT 0 dirs-ok
+10:11:13 step 18 RUN SHA=10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb; python3 plans/core/jobs/pdf_fresh_check.py report plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R49/fresh_check_$SHA.md --pdf plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf --standards plans/context/STANDARDS.draft.json --panels plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json --panels-sha 5de07abba0c9ffb25bc07c6baff56ad0168dc3be245a9e3721dc21b819ac8b9d --panel-map plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/panel_map.json --panel-map-sha db7b04ba2d183385830adb41c1de484d71a3494f9162b6bdd7e28985d1345d84 --assemble-record plans/context/units/unit-06/unit-06-raise10-ravi-r21.assemble-record.txt --assemble-record-sha a0926794d2f76aed7d3c95944167a85819da72c70c3607e6dde834d6ea7ed145; echo REPORT_EXIT:$?; python3 plans/core/jobs/pdf_fresh_check.py status plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R49/fresh_status_$SHA.json --pdf plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf --report plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R49/fresh_check_$SHA.md --standards plans/context/STANDARDS.draft.json --panels plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json --panels-sha 5de07abba0c9ffb25bc07c6baff56ad0168dc3be245a9e3721dc21b819ac8b9d --panel-map plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/panel_map.json --panel-map-sha db7b04ba2d183385830adb41c1de484d71a3494f9162b6bdd7e28985d1345d84 --assemble-record plans/context/units/unit-06/unit-06-raise10-ravi-r21.assemble-record.txt --assemble-record-sha a0926794d2f76aed7d3c95944167a85819da72c70c3607e6dde834d6ea7ed145; echo STATUS_EXIT:$?; python3 plans/core/jobs/pdf_fresh_check.py note plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R49.files/submit.md --instance PDF-FRESH-CHECK-U6-ravi-R49 --status plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R49/fresh_status_$SHA.json; echo NOTE_EXIT:$?
+10:11:14 step 18 EXIT 0 NOTE_EXIT:0
+10:11:24 step 19 RUN python3 - <<PY
+import glob,re,collections
+c=collections.Counter(); owed=[]
+for f in glob.glob("plans/job_instances/*.md"):
+ t=open(f,errors="ignore").read(4000)
+ m=re.search(r"^lifecycle: (\S+)",t,re.M); s=re.search(r"^side: (\S+)",t,re.M); k=re.search(r"^run_kind: (\S+)",t,re.M)
+ if m: c[m.group(1)]+=1
+ if m and m.group(1) in ("SUBMITTED","IN_REVIEW"): owed.append((f.split("/")[-1][:-3],m.group(1),s.group(1) if s else "?",k.group(1) if k else "?"))
+print(dict(c)); print("owed",owed[:20],len(owed))
+PY
+10:11:25 step 19 EXIT 0 owed [] 0
+10:11:36 step 20 RUN grep -h "^lifecycle:" plans/job_instances/*.md | sort | uniq -c; grep -lE "^lifecycle: (SUBMITTED|IN_REVIEW)" plans/job_instances/*.md | head -20; echo ---; grep -lE "^lifecycle: CLAIMABLE" plans/job_instances/*.md | wc -l
+10:11:36 step 20 EXIT 0 0
+10:11:54 step 21 RUN grep -E "^(instance_id|lifecycle|claimed_by|side|run_kind):" plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49.md; TZ=America/New_York date "+%H:%M:%S"
+10:11:54 step 21 EXIT 0 10:11:54
+10:12:03 step 22 RUN python3 plans/core/jobs/jobs.py state PDF-FRESH-CHECK-U6-ravi-R49 BLOCKED --note "blind deliverable check fails by construction: pdf_fresh_check blind exit1 source leaks non-blind inputs because minted PDF path contains raise10 matching RAISE10 regex; report/status/note checks exit0 done 0.462 recorded; fix is delete+remint R49 pair under neutral PDF filename same sha or narrow blind regex to path segments, owner Ravi-main/production; worker must not hand-edit minted instance"; echo STATE_EXIT:$?; grep -E "^(lifecycle|held_on|claimed_by):" plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R49.md
+10:12:05 step 22 EXIT 0 ENG-COMMIT QUEUED ENG-state-10120326 1 file(s) 2026-12-18 10:12:05 QUEUED ENG-state-10120326 catalog/done (rowless): engine state: PDF-FRESH-CHECK-U6-ravi-R49 (1 files, depth 3)
+10:12:17 step 23 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+10:12:17 step 23 EXIT 0 production
+10:12:28 step 24 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb1002-asks.txt; wc -l ~/workspace/scratch/testb1002-asks.txt; grep -iE "raise10|blind.*filename|non-blind" ~/workspace/scratch/testb1002-asks.txt | head -5; echo grep_exit:$?
+10:12:28 step 24 EXIT 0 grep_exit:0
+10:12:48 step 25 RUN grep -iE "input_space|score leak|maker score" ~/workspace/scratch/testb1002-asks.txt | head -5; TZ=America/New_York date "+%H:%M:%S"
+10:12:48 step 25 EXIT 0 10:12:48
+10:13:02 step 26 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C319 --what "Strip maker score from PDF-FRESH-CHECK instance input_space/objective fills so checker stays blind; mint gate refuses score numbers in checker-visible fills" --evidence "TestB 1002 PDF-FRESH-CHECK-U6-ravi-R49 input_space carried raw score value while objective claimed no maker score visible; judged from pages/transcript, score not used"
+10:13:02 step 26 EXIT 0 A-885
+10:13:00 DECIDE verdicts calibrated to U7-R42 history: unlabelled axes/badges FAIL, typed captions V5 FAIL, daylight/watercolour V6/V41 FAIL; done 12/26=0.462
+10:13:00 BLOCKED step8 blind check exit1 raise10 filename trips RAISE10 regex; sealed BLOCKED via jobs.py state, no hand-edit of minted instance
+10:14:38 step 27 RUN python3 plans/context/jobcommit.py TLDR-B1002 "TestB 1002 PDF-FRESH-CHECK-U6-ravi-R49 fresh check done 0.462 BLOCKED blind filename flaw" --files plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R49.md plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R49/fresh_check_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.md plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R49/fresh_status_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.json plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R49.files/submit.md plans/hq/lane_wakeup/TestB/20261218-1002.md plans/hq/lane_wakeup/TestB/20261218-1002.session.log plans/hq/asks.jsonl --author ravi; echo JOBCOMMIT_EXIT:$?
+10:14:39 step 27 EXIT 0 JOBCOMMIT_EXIT:0
