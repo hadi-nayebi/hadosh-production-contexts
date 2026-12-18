@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R13
 type_version: 15
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R13 OPS-LANE-WAKEUP v15 skill-injected (accept_output false): the next real wake of the named lane runs as this test instance with the owner-accepted convention skill injected; report
   judged against git. Aspect this round: skill pin proof - both copies pin skill_path plans/job_types/_skills/OPS-LANE-WAKEUP.skill.md with identical injected-body skill_sha 8e9c752a333c8967f7eddbfadb672f06e6155c7858d887808b25da492ee62ecd
@@ -165,18 +165,28 @@ history:
 - 2026-12-18T17:44:10+00:00 CLAIMED->RUNNING
 - 2026-12-18T17:44:10+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R13.md
 - SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0920 non-maker at 2026-12-18T17:59:00+00:00 sample 5 claims 0 wrong ->IN_REVIEW
+- 2026-12-18T18:04:53+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-18T18:01:55+00:00'
 step_stamps_missing: true
 seal_output: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R13.md
 side_review:
   by: noema-pipeline-next0920
   verdict: 'yes'
-  evidence: pair ravi-R13 DONE identical input_sha e5fd152500d8 not self-reviewed; report picked none honestly (only claimable noema instance was this WAKEUP test itself) checks 1/1 exit 0; worker_session exec1231-1797615000 equals session-log first line differs claimed_by Execute-1231; history CLAIMABLE->CLAIMED->RUNNING->SUBMITTED stamps coherent inside kill window; seal_output equals report_file both in target_files with session-log target present; skill_sha 8e9c752a333c injected-body verified recomputed equal both copies
+  evidence: pair ravi-R13 DONE identical input_sha e5fd152500d8 not self-reviewed; report picked none honestly (only claimable noema instance was this WAKEUP test itself) checks 1/1 exit 0; worker_session
+    exec1231-1797615000 equals session-log first line differs claimed_by Execute-1231; history CLAIMABLE->CLAIMED->RUNNING->SUBMITTED stamps coherent inside kill window; seal_output equals report_file both
+    in target_files with session-log target present; skill_sha 8e9c752a333c injected-body verified recomputed equal both copies
   at: '2026-12-18T17:59:00+00:00'
 side_reviews:
 - by: noema-pipeline-next0920
   verdict: 'yes'
   at: '2026-12-18T17:59:00+00:00'
+reviewed_at: '2026-12-18T18:04:53+00:00'
+review_wait_minutes: 20.7
+review:
+  by: ravi-context-agent
+  verdict: 'yes'
+  evidence: 'Context1302 R15 respond: TLDR1227 critique clean; WAKEUP-noema-R13 IN_REVIEW side_review yes, deliverables 2/2 exit0 rerun, Execute session log materialized from FETCH_HEAD 6b689952'
+  at: '2026-12-18T18:04:53+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions

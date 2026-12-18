@@ -5861,3 +5861,6 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T18:05:05Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T18:05:40Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T18:05:40Z"}
+{"ev": "add", "id": "A-955", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "allocation", "what": "S1/S2/S6 red claimable r2/n0 run 0 review 3, 0 stars in 3h, 36 waits over 30m, ledger behind 1: execute LEGIBILITY U10-ravi-R51 and RESPOND-ravi-R15 with side-review, cross-review Noema seals WAKEUP R13/LEGIBILITY U10 R51/RESPOND R15 oldest-first, mint owed LANE-WAKEUP/LANE-RESPOND/RAISE10/UNIT-PDF/APPLY/FINAL100/STAMP80 copies both sides in parallel, close or answer designs D9/D30/D31/D32/D34, reconcile ledger 52 vs instances 53", "evidence": "compute 13:01 git a704c35f88 stars52 instances53 grad9 held43->43 blocked0 escalated0 reservoir51 picked8/60m 2/15m run0 review3 queue16; n-2938/n-2939 claimable ravi2 noema0, check_types 0 defects", "concept": "C147", "ts": "2026-12-18T18:06:23Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T18:06:32Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T18:06:33Z"}
