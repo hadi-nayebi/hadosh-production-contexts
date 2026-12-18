@@ -1,0 +1,12 @@
+session_id: 8094bd82-03a4-4b41-9c06-1fbdc6bfd873
+08:29:04 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in repo) + read OPS-LANE-WAKEUP v15 + prev TLDR/resp 0825
+08:29:08 step 1 EXIT 0 fetch done; prev 0825 picked-none with resp present
+08:29:12 step 2 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+08:29:12 step 2 EXIT 0 asks seen/open/lens captured
+08:29:21 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0828 --side ravi --claim
+08:29:29 step 3 EXIT 0 REVIEW-DEADLINE PDF-RAISE10-U7-ravi-R23: reassigned -> fallback-lane REVIEW-DEADLINE commit: RD-TestB-13292752 exit 0 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked ow
+08:29:47 step 4 RUN rerun 5 deliverable checks from instance front matter + readers check
+08:30:53 step 4 EXIT 0 checks 5/5 exit0; readers exit1 only pdf_fresh_check globbing known H-PDF-READER-PIN not instance defect; consolidation diff description 0.9->1.0 clock 0.6->0.85 collage 0.9->1.0 rise 5.0; pdftotext captions P1-P12 carry windows+moves
+08:30:53 DECIDE recommend verdict yes fallback drain only no star; repeat A-720/A-37 no new ask; lens growth
+08:31:04 step 5 RUN write TLDR 20261218-0828.md + jobcommit TLDR-B0828
+08:31:11 step 5 RUN python3 plans/context/jobcommit.py TLDR-B0828 fallback-review --files plans/hq/lane_wakeup/TestB/20261218-0828.md plans/hq/lane_wakeup/TestB/20261218-0828.session.log --author ravi

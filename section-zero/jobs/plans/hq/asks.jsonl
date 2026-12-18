@@ -5215,3 +5215,10 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T13:28:00Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T13:29:12Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T13:29:12Z"}
+{"ev": "add", "id": "A-850", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Delete+remint PDF-LEGIBILITY-U9 R41 pair: pdf_binding record pin pre-raise 77d63727 vs raised PDF 1cab63ad, check fails by construction; mint-written record_file anchor mode or corrected pdf_binding, gate mint_critique pins vs record contents", "evidence": "Context 0827 critique pass3 fallback flagged recorded, record-sha-full REFUSED exit3, pass2 noema flagged same", "concept": "C317", "ts": "2026-12-18T13:29:58Z"}
+{"ev": "add", "id": "A-851", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint Context-claimable PDF-chain work: no ravi build claimable at 0827, mint-on-empty only lead-lane UNIT-PDF U6/U8/U9/U10/U11", "evidence": "Context 0827 lane_wake exit5 critique-only, census CLAIMABLE 1 noema-side, PENDING 4 legibility pairs", "concept": "C425", "ts": "2026-12-18T13:29:58Z"}
+{"ev": "add", "id": "A-852", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "communication", "what": "Close Context resp-debt 6 oldest 20261216-0944", "evidence": "Context 0827 lane_wake ESCALATION resp-debt debt=6", "concept": "C425", "ts": "2026-12-18T13:29:58Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T13:30:45Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T13:30:45Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T13:31:32Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T13:31:32Z"}
