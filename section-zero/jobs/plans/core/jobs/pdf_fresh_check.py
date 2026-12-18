@@ -492,7 +492,19 @@ def blind(inst, instances_dir=None, minted=None):
     if not isinstance(src, list) or len(src) != 3:
         errs.append(f"source must be exactly [PDF, transcript, standards], got {src!r}")
     else:
-        bad = [s for s in src if re.search(r"RAISE10|fresh_check|fresh_status|consolidation|pdfscore", str(s), re.I)]
+        # pipeline-next0735: the judged PDF itself is legitimately named
+        # unit-<NN>-raise10-<side>-r<N>.pdf (FRESH-CHECK U6 R49 pair: ravi copy
+        # BLOCKED by construction, noema seal same shape) -- producer name in
+        # the judged .pdf filename is not a score/list leak (objective already
+        # names the RAISE10-raised PDF; cover score is blind-checked in the
+        # PDF text). Exempt only the raise10 token, only in a .pdf source;
+        # a raise10 list (.md/.json), fresh_check/status, consolidation or
+        # pdfscore source still leaks, .pdf or not.
+        def _leak63(s):
+            _path = str(s).split("@")[0].strip()
+            _txt = re.sub(r"raise10", "", str(s), flags=re.I) if _path.lower().endswith(".pdf") else str(s)
+            return re.search(r"RAISE10|fresh_check|fresh_status|consolidation|pdfscore", _txt, re.I)
+        bad = [s for s in src if _leak63(s)]
         if bad: errs.append(f"source leaks non-blind inputs {bad}")
         # r6: source [banana@x, potato@y, evil@z] passed; bind to minted paths+shas.
         if not minted or len(minted) != 3:
@@ -1004,6 +1016,14 @@ def selftest():
     bad(blind(w(os.path.join(t, "i3.md"), "---\nclaimed_by: w9\nmaker_run: run-9\nscope: {unit: unit-07}\n" + SRC + "\n---\n"), REG, MINTED), "chain_makers missing")
     bad(blind(w(os.path.join(t, "i4.md"), "---\nclaimed_by: w9\nmaker_run: run-9\nscope: {unit: unit-07}\nchain_makers: [run-1, run-2]\nsource: [pdf@a, RAISE10_a.md@x, video.json@c]\n---\n"), REG, MINTED), "leaks")
     bad(blind(w(os.path.join(t, "i5.md"), "---\nclaimed_by: w9\nmaker_run: run-9\nscope: {unit: unit-07}\nchain_makers: [run-1, run-2]\nsource: [pdf@a]\n---\n"), REG, MINTED), "exactly")
+    # pipeline-next0735 plants: judged raise10-named PDF clean (U6 R49 shape);
+    # raise10 list and fresh_status-named PDF still leak.
+    RP = pdf(os.path.join(U, "unit-07-raise10-ravi-r1.pdf"), 2); RS = sha256(RP)
+    MINTED_R = [(RP, RS), (TR, sha256(TR)), (VJ, sha256(VJ))]
+    SRC_R = f"source: [{RP} @{RS}, {TR} @{sha256(TR)}, {VJ} @{sha256(VJ)}]"
+    assert blind(w(os.path.join(t, "i4r.md"), "---\nclaimed_by: w9\nmaker_run: run-9\nscope: {unit: unit-07}\nchain_makers: [run-1, run-2]\n" + SRC_R + "\n---\n"), REG, MINTED_R) == []; n += 1
+    bad(blind(w(os.path.join(t, "i4s.md"), "---\nclaimed_by: w9\nmaker_run: run-9\nscope: {unit: unit-07}\nchain_makers: [run-1, run-2]\nsource: [unit-07.pdf@a, raise10_list.json@x, video.json@c]\n---\n"), REG, MINTED), "leaks")
+    bad(blind(w(os.path.join(t, "i4t.md"), "---\nclaimed_by: w9\nmaker_run: run-9\nscope: {unit: unit-07}\nchain_makers: [run-1, run-2]\nsource: [unit-07-fresh_status.pdf@a, transcript.md@x, video.json@c]\n---\n"), REG, MINTED), "leaks")
     # r5 plants: unsealed producer omission, invented panels, note done banana
     w(os.path.join(REG, "A-2.md"),
       "---\ninstance_id: A-2\ntype_id: PDF-APPLY\nlifecycle: RUNNING\nmaker_run: run-3\nscope: {unit: unit-07}\n---\n")
