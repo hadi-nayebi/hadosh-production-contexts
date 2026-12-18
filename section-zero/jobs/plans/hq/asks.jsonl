@@ -5121,3 +5121,11 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-18T12:44:38Z"}
 {"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T12:44:39Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "communication", "ts": "2026-12-18T12:44:40Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T12:45:22Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T12:45:23Z"}
+{"ev": "add", "id": "A-839", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main blocks cite pending/pre-delivery r-notes 4x this window; cite post-delivery r-id naming job", "evidence": "DASHBOARD 07:31 pending worker note; SPEC-GAP 07:36 pending worker note; SPRINT did note r-2205 created 07:31 pre-delivery; SPRINT did note r-2206 created 07:35 pre-delivery; n-2862..2865 answered r-2204..2208", "concept": "C266", "ts": "2026-12-18T12:45:28Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T12:46:01Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T12:46:02Z"}
+{"ev": "add", "id": "A-840", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0738 resp (exit: none, a1-a3 routed Ravi-main, no lesson/diagnosis) and close resp-debt 20261218-0110/0223/0446; paired resp exit pass+lesson or fail+diagnosis, gates exit 0", "evidence": "Production 0744 lane_wake exit 4 NONE claimable skipped PDF-RAISE10-U7-noema-R23 side noema, resp-debt 3 oldest 20261218-0110; 0738 resp exit none routed (0738 TLDR landed fresh git 45b1a5ee8a, resp not yet); census production DONE266 HELD37 all C173 calibration claimable0 submitted-prod0; FRESH-CHECK R42 pair PENDING pass2 owed noema; same class A-766..A-838", "concept": "C407", "ts": "2026-12-18T12:46:56Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T12:47:46Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T12:47:47Z"}

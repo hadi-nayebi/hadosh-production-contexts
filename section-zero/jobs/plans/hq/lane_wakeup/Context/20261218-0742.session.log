@@ -1,0 +1,13 @@
+session_id: ctx-worker-20261218-0742-1a2f7f12
+07:43:44 step 1 RUN git fetch muse/sz-jobs; asks seen/open/lens; read OPS-LANE-WAKEUP v15 + prev 0738 pair
+07:43:51 step 1 EXIT 0 FETCH_HEAD 541f483e0a8b asks open 122 lens growth
+07:43:51 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0742 --side ravi --claim
+07:44:09 step 2 EXIT 4 NONE claimable SKIPPED noema RAISE10-U7-R23 mint-on-empty lead only resp-debt 6
+07:44:09 step 3 RUN census lifecycle; SUBMITTED/IN_REVIEW/PENDING/CLAIMABLE lists; R42 pair state
+07:44:18 step 3 EXIT 0 census DONE 744 HELD 65 CLAIMABLE 1 noema PENDING 2 R42 SUBMITTED 0 IN_REVIEW 0
+07:44:40 step 4 RUN write TLDR 20261218-0742.md
+07:44:40 step 4 EXIT 0 TLDR written
+07:44:47 step 5 RUN python3 plans/context/jobcommit.py TLDR-0742 --files TLDR session asks.jsonl --author ravi
+07:44:49 step 5 EXIT 0 jobcommit TLDR-0742 queued
+07:46:15 step 5 EXIT 14 jobcommit REFUSED TLDR-0742 short-review gate: id collides old row 6456 done 2026-12-12
+07:46:15 step 6 RUN python3 plans/context/jobcommit.py TLDR-0742b --files TLDR session asks.jsonl --author ravi
