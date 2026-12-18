@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "TLDR-1641",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1640-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1640-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1640 accept",
+  "enqueued_at": 1797630323.0047476
+ }
+]
