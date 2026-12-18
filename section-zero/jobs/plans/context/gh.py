@@ -7,6 +7,9 @@ Usage:
         (text or binary; author/committer default "Muse (Ravi)" <ravi@muse.section-zero>, never the
          token owner - without this GitHub credits the commit to Hadi)
   gh.py get-file <owner/repo> <branch> <repo_path> <local_out>
+        (>512k fetched via the blob API by sha, never contents/GraphQL text;
+         byte length asserted == size and blob sha asserted, else refused
+         and nothing written -- A-973, Noema n-2944)
 
 Full output (TOOLS-GH-FULL-2257): the generic path prints at most 20000 chars by
 default, which makes large responses (e.g. compare) unparseable JSON. Opt out with
@@ -344,6 +347,117 @@ def _selftest_wake_cap():
     return 0 if ok else 1
 
 
+
+# A-973 (Noema n-2944): GraphQL Blob text truncates near 512k and the
+# contents API returns empty content above 1 MB, so a checker input fetched
+# that way (asks.jsonl 916435 B, HQ.json 2388567 B) reads as truncated and
+# resp_bind_check falsely REJECTED a good pair. get-file therefore routes
+# >512k through the blob API by sha and asserts len == size (byteSize) and
+# the blob sha on EVERY fetch; a mismatch raises and nothing is written, so
+# a truncated input can never reach a checker. Selftest (no network):
+#   gh.py selftest-get-file
+BLOB_ROUTE_BYTES = 512 * 1024
+
+class FetchTruncated(ValueError):
+    pass
+
+def _blob_sha(data):
+    import hashlib
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+def _assert_whole(data, sha, size, what):
+    if size is not None and len(data) != size:
+        raise FetchTruncated(
+            f"{what}: truncated fetch {len(data)} of {size} bytes; "
+            "refusing, checker must not see a cut input (A-973)")
+    if sha and _blob_sha(data) != sha:
+        raise FetchTruncated(
+            f"{what}: blob sha mismatch ({_blob_sha(data)[:10]} != {sha[:10]}); "
+            "refusing a fetch that is not the pinned bytes (A-973)")
+    if size is None and not sha:
+        raise FetchTruncated(f"{what}: no size and no sha to assert wholeness; refusing (A-973)")
+    return data
+
+def fetch_file_bytes(repo, branch, rpath, call_fn=None):
+    """(bytes, sha) for rpath@branch, whole or FetchTruncated. call_fn is the
+    transport (method, path) -> (status, dict); defaults to call()."""
+    call_fn = call_fn or call
+    st, cur = call_fn("GET", f"/repos/{repo}/contents/{rpath}?ref={branch}")
+    if st != 200 or not isinstance(cur, dict):
+        raise FetchTruncated(f"get-file {rpath}: contents GET {st}: {cur!r:.200}")
+    sha, size = cur.get("sha"), cur.get("size")
+    content = cur.get("content") or ""
+    if isinstance(size, int) and size <= BLOB_ROUTE_BYTES \
+            and cur.get("encoding") == "base64" and (content or size == 0):
+        try:
+            data = base64.b64decode(content)
+        except Exception as ex:
+            raise FetchTruncated(f"get-file {rpath}: undecodable contents payload: {ex}")
+        if len(data) == size:
+            return _assert_whole(data, sha, size, f"get-file {rpath}"), sha
+        # cut contents payload: fall through to the blob API, never return it
+    if not sha:
+        raise FetchTruncated(f"get-file {rpath}: >512k or cut payload but no blob sha to refetch; refusing (A-973)")
+    st, blob = call_fn("GET", f"/repos/{repo}/git/blobs/{sha}")
+    if st != 200 or not isinstance(blob, dict) or "content" not in blob:
+        raise FetchTruncated(f"get-file {rpath}: blob GET {st}; refusing a partial input (A-973)")
+    bsize = blob.get("size")
+    if isinstance(size, int) and isinstance(bsize, int) and size != bsize:
+        raise FetchTruncated(f"get-file {rpath}: size disagreement contents {size} vs blob {bsize}; refusing (A-973)")
+    try:
+        data = base64.b64decode(blob["content"])
+    except Exception as ex:
+        raise FetchTruncated(f"get-file {rpath}: undecodable blob payload: {ex}")
+    return _assert_whole(data, sha, size if isinstance(size, int) else bsize,
+                         f"get-file {rpath} (blob)"), sha
+
+def _selftest_get_file():
+    """Planted fake-transport cases (A-973): >512k whole via blob, truncated
+    refused, small unchanged. Zero GitHub calls."""
+    big = (b'{"id": "A-851"}\n' * 60000)[:916435]   # asks.jsonl size in n-2944
+    small = b"hello checker\n"
+    def transport(full, contents_cut=None, blob_cut=None, calls=None):
+        sha = _blob_sha(full)
+        def fn(method, path):
+            if calls is not None: calls.append(path)
+            if "/contents/" in path:
+                payload = full if contents_cut is None else full[:contents_cut]
+                return 200, {"sha": sha, "size": len(full), "encoding": "base64",
+                             "content": base64.b64encode(payload).decode()}
+            assert "/git/blobs/" + sha in path, path
+            payload = full if blob_cut is None else full[:blob_cut]
+            return 200, {"sha": sha, "size": len(full), "encoding": "base64",
+                         "content": base64.b64encode(payload).decode()}
+        return fn
+    checks = []
+    calls = []
+    data, sha = fetch_file_bytes("o/r", "b", "plans/hq/asks.jsonl",
+                                 transport(big, contents_cut=512 * 1024, calls=calls))
+    checks.append((">512k cut contents -> blob API returns whole 916435",
+                   data == big and any("/git/blobs/" in c for c in calls)))
+    try:
+        fetch_file_bytes("o/r", "b", "plans/hq/HQ.json",
+                         transport(big, contents_cut=0, blob_cut=512 * 1024))
+        checks.append(("truncated blob (byteSize mismatch) raises", False))
+    except FetchTruncated:
+        checks.append(("truncated blob (byteSize mismatch) raises", True))
+    calls = []
+    data, _ = fetch_file_bytes("o/r", "b", "x.md", transport(small, calls=calls))
+    checks.append(("small file unchanged, no blob call",
+                   data == small and not any("/git/blobs/" in c for c in calls)))
+    try:
+        fetch_file_bytes("o/r", "b", "x.md",
+                         transport(small, contents_cut=5, blob_cut=5))
+        checks.append(("small truncated everywhere raises, never passes", False))
+    except FetchTruncated:
+        checks.append(("small truncated everywhere raises, never passes", True))
+    ok = True
+    for name, passed in checks:
+        ok = ok and passed
+        print(f"selftest-get-file: {'PASS' if passed else 'FAIL'} {name}")
+    print("selftest-get-file: " + ("ALL PASS (0 GitHub calls; transport stubbed)" if ok else "FAILURES"))
+    return 0 if ok else 1
+
 def call(method, path, body=None):
     _wc = wake_cap_gate()
     if _wc:
@@ -443,6 +557,8 @@ def main(a):
         return _selftest_review_claim_flip()
     if a and a[0] == "selftest-wake-cap":
         return _selftest_wake_cap()
+    if a and a[0] == "selftest-get-file":
+        return _selftest_get_file()
     if a[0] == "put-file":
         repo, branch, rpath, local, msg = a[1:6]
         name, email, rest = DEFAULT_AUTHOR[0], DEFAULT_AUTHOR[1], a[6:]
@@ -470,9 +586,12 @@ def main(a):
         print(json.dumps(out)); return 0 if st in (200, 201) else 1
     if a[0] == "get-file":
         repo, branch, rpath, out = a[1:5]
-        st, cur = call("GET", f"/repos/{repo}/contents/{rpath}?ref={branch}")
-        if st != 200: print(json.dumps({"status": st, "error": cur})); return 1
-        open(out, "wb").write(base64.b64decode(cur["content"])); print(json.dumps({"status": st, "sha": cur["sha"]})); return 0
+        try:   # A-973: whole bytes asserted before the file is touched
+            data, sha = fetch_file_bytes(repo, branch, rpath)
+        except FetchTruncated as ex:
+            print(json.dumps({"status": 0, "error": str(ex)})); return 1
+        open(out, "wb").write(data)
+        print(json.dumps({"status": 200, "sha": sha, "bytes": len(data)})); return 0
     if len(a) < 2 or a[0] in ("-h","--help","help"):  # usage guard REV-0443
         print(__doc__ or "usage: gh.py [--full|--out FILE] GET <path>"); return 0 if a and a[0] in ("-h","--help","help") else 2
     method, path = a[0].upper(), a[1]

@@ -1,0 +1,11 @@
+session_id: ctx-worker-20261218-1411-2f653e52
+14:11:55 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 1408
+14:11:55 step 1 EXIT 0 fetch ce30a75d81, prev picked none
+14:11:55 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1411 --side ravi --claim
+14:12:03 step 2 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-L
+14:12:10 step 3 RUN asks seen/open/lens + check owed reviews
+14:12:10 step 3 EXIT 0 asks captured
+14:12:42 step 4 RUN write TLDR 20261218-1411.md
+14:12:42 step 4 EXIT 0 TLDR written
+14:12:48 step 5 RUN python3 plans/context/jobcommit.py TLDR-1411 Context-1411-wakeup --files plans/hq/lane_wakeup/Context/20261218-1411.md plans/hq/lane_wakeup/Context/20261218-1411.session.log plans/hq/asks.jsonl --author ravi
+14:12:50 step 5 EXIT 0 2026-12-18 14:12:50 QUEUED TLDR-1411 catalog/done (rowless): Context 1411 wakeup picked none (3 files, depth 4) 

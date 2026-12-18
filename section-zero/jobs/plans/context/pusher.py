@@ -17,6 +17,7 @@ limit is never hit). Nobody else commits to this branch: jobcommit.py only enque
   pusher.py --selftest-delete-live planted DELETE-LIVE: queued deletion of a CLAIMED/RUNNING/SUBMITTED/IN_REVIEW instance refused at push (no GitHub)
   pusher.py --selftest-noema-pull   planted-fixture test of the Noema row pull (no GitHub)
   pusher.py --selftest-eof-retry    planted A-528 replay: bounded retry on transient URLError/SSL EOF (no GitHub)
+  pusher.py --selftest-blob-size    planted A-973 replay: >512k blob whole, truncated refused, small unchanged (no GitHub)
 
 Each cycle:
   1. GET /rate_limit (free). core.remaining < 800 -> pause until reset. Own spend capped at
@@ -380,12 +381,67 @@ def cache_put(data):
 
 
 def cache_get(api, sha):
+    # A-973 (Noema n-2944): a truncated blob fetch must never reach a checker
+    # (false REJECTED on asks.jsonl/HQ.json). Verify byte length == the blob
+    # size and blob_sha == sha on the fetched bytes AND on a cache hit (a
+    # poisoned/truncated cache entry is refetched, never returned); mismatch
+    # returns None, which callers already treat as unreadable/skip.
     if not sha: return b''
     p = CACHE + sha
-    if os.path.exists(p): return open(p, 'rb').read()
+    if os.path.exists(p):
+        d = open(p, 'rb').read()
+        if blob_sha(d) == sha: return d
     code, b = api('GET', R + '/git/blobs/' + sha)
-    if code != 200: return None
-    d = base64.b64decode(b['content']); cache_put(d); return d
+    if code != 200 or not isinstance(b, dict) or 'content' not in b: return None
+    try: d = base64.b64decode(b['content'])
+    except Exception: return None
+    if isinstance(b.get('size'), int) and len(d) != b['size']: return None
+    if blob_sha(d) != sha: return None
+    os.makedirs(CACHE, exist_ok=True)
+    tmp = p + '.tmp-%d' % os.getpid(); open(tmp, 'wb').write(d); os.replace(tmp, p)
+    return d
+
+
+def selftest_blob_size():
+    """Planted (A-973): >512k blob via fake transport returns whole;
+    truncated payload (size/sha mismatch) returns None and is not cached;
+    small file unchanged; poisoned cache entry refetched, never returned."""
+    import tempfile
+    global CACHE
+    real_cache = CACHE
+    big = (b'{"id": "A-851"}\n' * 60000)[:916435]   # asks.jsonl size in n-2944
+    small = b'hello checker\n'
+    checks = []
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            CACHE = td + '/cache/'
+            def api_for(full, cut=None):
+                def api(method, path):
+                    assert '/git/blobs/' in path, path
+                    payload = full if cut is None else full[:cut]
+                    return 200, {'sha': blob_sha(full), 'size': len(full),
+                                 'encoding': 'base64',
+                                 'content': base64.b64encode(payload).decode()}
+                return api
+            checks.append(('>512k blob returns whole',
+                           cache_get(api_for(big), blob_sha(big)) == big))
+            checks.append(('truncated >512k blob refused (None)',
+                           cache_get(api_for(big, cut=512 * 1024),
+                                     blob_sha(big + b'x')) is None))
+            checks.append(('small file unchanged',
+                           cache_get(api_for(small), blob_sha(small)) == small))
+            # poisoned cache: truncated bytes sitting under the full sha
+            os.makedirs(CACHE, exist_ok=True)
+            open(CACHE + blob_sha(big), 'wb').write(big[:1000])
+            checks.append(('poisoned cache entry refetched whole',
+                           cache_get(api_for(big), blob_sha(big)) == big))
+    finally:
+        CACHE = real_cache
+    ok = all(v for _, v in checks)
+    for name, passed in checks:
+        print(f"selftest-blob-size: {'PASS' if passed else 'FAIL'} {name}")
+    print(f"selftest-blob-size {'PASS' if ok else 'FAIL'} {sum(v for _, v in checks)}/{len(checks)}")
+    return 0 if ok else 1
 
 
 NOEMA_PULL_RE = re.compile(r'^(jobs/ctx/[^/]+\.md|context/B0(?:4[1-9]|5\d|6\d|7[0-6])\.md)$')
@@ -2423,6 +2479,7 @@ def main(a):
     if '--selftest-stamp-regress' in a: return selftest_stamp_regress()
     if '--selftest-rest-block' in a: return selftest_rest_block()
     if '--selftest-eof-retry' in a: return selftest_eof_retry()
+    if '--selftest-blob-size' in a: return selftest_blob_size()
     if '--dry-run' in a: print(cycle(dry=True)); return 0
     print(cycle()); return 0
 

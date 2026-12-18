@@ -1,0 +1,123 @@
+[
+ {
+  "job_id": "TLDR-P1411",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1411.md",
+   "hq/lane_wakeup/Production/20261218-1411.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1411 picked none caught up",
+  "enqueued_at": 1797621141.2971394
+ },
+ {
+  "job_id": "TLDR-B1411",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1411.md",
+   "hq/lane_wakeup/TestB/20261218-1411.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1411 picked none lane starved repeat A-921",
+  "enqueued_at": 1797621146.893521
+ },
+ {
+  "job_id": "A973-BLOBFETCH-1415",
+  "author": "ravi",
+  "files": [
+   "context/branchsync.py",
+   "context/gh.py",
+   "context/pusher.py"
+  ],
+  "deletes": [],
+  "lines_added": 201,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-973: >512k checker-input fetches via blob API with byteSize+sha assert (gh get-file, pusher cache_get, branchsync snapshot_api); truncated fetch refused, never reaches checker (Noema n-2944). Planted: gh selftest-get-file 4/4, pusher --selftest-blob-size 4/4, branchsync --selftest-fetch-gate 6/6. Live copy outside plans also patched: ~/workspace/custom-connectors/custom.github-pat/bin/gh.py get-file (same guard, selftest-get-file 4/4).",
+  "enqueued_at": 1797621157.4744384
+ },
+ {
+  "job_id": "TLDR-1411",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1411.md",
+   "hq/lane_wakeup/Context/20261218-1411.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1411 wakeup picked none",
+  "enqueued_at": 1797621170.0740278
+ },
+ {
+  "job_id": "TLDR-1412",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1411-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1411-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1411 accept",
+  "enqueued_at": 1797621170.2748876
+ },
+ {
+  "job_id": "TLDR-1408",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1408-resp.md",
+   "hq/lane_wakeup/Context/20261218-1408-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1408",
+  "enqueued_at": 1797621171.287978
+ },
+ {
+  "job_id": "SWEEP-1413",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1408-resp.md",
+   "hq/team_ravi/context-20261218-1410-2__context__1410.md",
+   "hq/team_ravi/production-20261218-1410__production__1410.md",
+   "hq/team_ravi/testb-20261218-1411__testb__1411.md"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

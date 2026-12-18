@@ -251,6 +251,11 @@ def snapshot_api(head, rem, api, in_scope=lambda rel: True, budget=None, priorit
         if code != 200 or not isinstance(b, dict) or 'content' not in b:
             raise SnapBehind(f'remote blob {s[:10]} unreadable ({code}); cycle refused')
         d = base64.b64decode(b['content'])
+        # A-973 (Noema n-2944): assert byte length == blob size (byteSize) as
+        # well as sha, so a truncated >512k fetch refuses the cycle by name
+        # instead of materializing a cut checker input (false REJECTED).
+        if isinstance(b.get('size'), int) and len(d) != b['size']:
+            raise SnapBehind(f'remote blob {s[:10]} truncated: {len(d)} of {b["size"]} bytes; cycle refused')
         if blob_sha(d) != s: raise SnapBehind(f'remote blob {s[:10]} content does not match its sha; cycle refused')
         cache_put(d); LAST['fetched'] += 1
     behind = [(s, rels) for s, rels in need if not cache_has(s)]
@@ -776,8 +781,20 @@ def selftest_fetch_gate():
                and LAST['behind'] == 8)
     except SnapBehind:
         ok5 = False
-    ok = ok1 and ok2 and ok3 and ok4 and ok5
-    print('branchsync fetch-gate selftest', 'PASS 5/5' if ok else f'FAIL ok1={ok1} ok2={ok2} ok3={ok3} ok4={ok4} ok5={ok5}')
+    # A-973 plant: a >512k blob whose payload arrives cut at 512k (size says
+    # 916435) refuses the cycle and is never cached for a checker to read.
+    big973 = (b'{"id": "A-851"}\n' * 60000)[:916435]
+    sha973 = blob_sha(big973)
+    def fake_trunc(method, path):
+        return 200, {'sha': sha973, 'size': len(big973), 'encoding': 'base64',
+                     'content': base64.b64encode(big973[:512 * 1024]).decode()}
+    try:
+        snapshot_api('a973-plant-head', {PRE + 'hq/asks.jsonl': sha973}, fake_trunc)
+        ok6 = False
+    except SnapBehind as ex:
+        ok6 = 'truncated' in str(ex) and not cache_has(sha973)
+    ok = ok1 and ok2 and ok3 and ok4 and ok5 and ok6
+    print('branchsync fetch-gate selftest', 'PASS 6/6' if ok else f'FAIL ok1={ok1} ok2={ok2} ok3={ok3} ok4={ok4} ok5={ok5} ok6={ok6}')
     return 0 if ok else 1
 
 
