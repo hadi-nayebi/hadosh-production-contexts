@@ -4262,3 +4262,7 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T06:35:07Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T06:35:07Z"}
 {"ev": "add", "id": "A-680", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "allocation", "what": "S2 wait jumped 52m to 341m per star (both-sides gap 234m/star, 2 stars/3h) while picked fell to 0/15m claimable r2/n1: lanes claim owed LANE-RESPOND/RAISE10/APPLY copies both sides same wake, cross-review oldest-first", "evidence": "compute 01:31 git 355a8cf7ca S2 red 341/37 funnel pick60 11 pick15 0 claim r2 n1 stars 47", "concept": "C236", "ts": "2026-12-18T06:35:19Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T06:35:48Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T06:35:49Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T06:36:00Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T06:36:00Z"}
