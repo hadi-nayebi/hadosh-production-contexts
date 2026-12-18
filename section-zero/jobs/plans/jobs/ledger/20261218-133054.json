@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "ENG-review-18282605",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-noema-R52.md"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-LEGIBILITY-U8-noema-R52",
+  "enqueued_at": 1797618507.6649413
+ },
+ {
+  "job_id": "TLDR-1326b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1326-resp.md",
+   "hq/lane_wakeup/Context/20261218-1326-resp.session.log",
+   "job_instances/PDF-LEGIBILITY-U8-noema-R52.md"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1326 resp",
+  "enqueued_at": 1797618528.7859125
+ },
+ {
+  "job_id": "SWEEP-1330",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1326-resp.md",
+   "hq/team_ravi/context-20261218-1328__context__1328.md",
+   "hq/team_ravi/production-20261218-1328__production__1328.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
