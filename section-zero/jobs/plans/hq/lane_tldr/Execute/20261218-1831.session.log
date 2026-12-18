@@ -1,0 +1,9 @@
+session_id: worker-execute-20261218-1831-a2bb2a0e
+RUN sync.py exit 0 head 5d6f61e9a685a87744a4b4b1406419e75ac5fa34 quota 4974/5000 sync-set 5/5 OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16 Execute=builder
+RUN lane_wake.py --lane Execute --worker Execute-1831 --side noema --claim exit 4 NONE claimable skipped REG13 pair
+DECIDE exit 4 here is skipped-candidates, not standards-missing; claim nothing
+RUN census grep lifecycle exit 0 DONE 787 HELD 42 SUBMITTED 2 CLAIMABLE 0 of 1146
+DECIDE picked none honest; minting is lead work, lane never mints
+SKIP PDF-PANEL-IMAGE-U6S1P1-noema-REG13 own-side SUBMITTED cross-review only
+SKIP PDF-PANEL-IMAGE-U6S1P1-ravi-REG13 this lane ran that copy, review from lane that ran neither
+RUN WAKEUP deliverable checks (see checks.log)
