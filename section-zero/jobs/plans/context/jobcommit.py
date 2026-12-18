@@ -1883,9 +1883,28 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
             elif existing_contents is None:
                 _old = _landed_content(r)
                 if _old is not None: _ec2[PRE + r] = _old
+    # Rule 26 stamp gate (tldr0753): batch_gate needs the picked
+    # instance's state to prove an accept resp's stamp; supply it from
+    # the manifest contents, the local tree, or landed text (in that
+    # order -- a stamp made this wake is local before it is landed).
+    for r in rels:
+        if not _LANE_RESP_GATE_RX.match(r): continue
+        _rt = resp_contents.get(PRE + r) or ''
+        _pm = re.search(r'(?m)^picked:\s*(\S+)', _rt)
+        if not _pm or _pm.group(1) == 'none': continue
+        _ir = 'job_instances/' + _pm.group(1).strip('`*_') + '.md'
+        if PRE + _ir in resp_contents: continue
+        if contents is not None and _ir in contents:
+            resp_contents[PRE + _ir] = contents[_ir]
+        else:
+            try: resp_contents[PRE + _ir] = open(os.path.join(L, _ir), errors='ignore').read()
+            except OSError:
+                _old = _landed_content(_ir)
+                if _old is not None: resp_contents[PRE + _ir] = _old
     errs = [e for e in bg.validate(manifest, pool, resp_contents, _ec2 or None)
             if 'alloc' in e or 'duplicate inbox id' in e or 'lane resp' in e
-            or 'HQ.json' in e or 'role-claim' in e or 'experience gate' in e]
+            or 'HQ.json' in e or 'role-claim' in e or 'experience gate' in e
+            or 'stamp gate' in e]
     # A-276 belt: drop experience errors for landed resps proven
     # byte-identical to their landed text (landed gate already exempts
     # them; kept so an unchanged historical resp never breaks a sweep).
@@ -2156,6 +2175,31 @@ def test_inbox_batch_gate():
         'experience gate:' in e for e in inbox_batch_gate_errors(
             [_er, _elog], set(), [],
             {**_ec, _er: _eresp + 'experience: none | type: PDF-X\n'})))
+    # Rule 26 stamp gate mirror (tldr0753, A-171): accept on a review
+    # pick with a1 routed and instance SUBMITTED refused at enqueue;
+    # stamped DONE instance supplied in contents passes.
+    _sr26 = 'hq/lane_wakeup/Context/20261218-0804-resp.md'
+    _st26 = 'hq/lane_wakeup/Context/20261218-0804.md'
+    _sl26 = _sr26[:-len('.md')] + '.session.log'
+    _si26 = 'job_instances/PDF-RAISE10-U7-noema-R23.md'
+    _sresp26 = ('re: 20261218-0804\npicked: PDF-RAISE10-U7-noema-R23 (PDF-RAISE10@v10) review\n'
+                'tldr_commit: queued TLDR-0804\nagent_session: s9\n'
+                'session_log: plans/hq/lane_wakeup/Context/20261218-0804.session.log\n'
+                'decision: accept\nflow: none\nexperience: none | type: PDF-RAISE10\n'
+                'a1: routed A-171\na2: done TLDR-0804\nfindings routed: A-171\n')
+    _stldr26 = ('picked: PDF-RAISE10-U7-noema-R23 (PDF-RAISE10@v10) review\ncommit: queued TLDR-0804\n'
+                'actions:\n1. Stamp: python3 plans/core/jobs/jobs.py review PDF-RAISE10-U7-noema-R23 --by ravi-context-agent --verdict yes\n2. route\n')
+    _sc26 = {_st26: _stldr26, _sl26: 'session_id: s9\nRUN y exit 0\n',
+             'hq/asks.jsonl': '{"ev": "add", "id": "A-171", "job": "x"}\n'}
+    case('rule26: accept+routed stamp+SUBMITTED refused (A-171)', any(
+        'stamp gate' in e for e in inbox_batch_gate_errors(
+            [_sr26, _sl26], set(), [],
+            {**_sc26, _sr26: _sresp26,
+             _si26: '---\nlifecycle: SUBMITTED\nrun_kind: test\n---\n'})))
+    case('rule26: accept+stamped DONE instance ok', inbox_batch_gate_errors(
+        [_sr26, _sl26], set(), [],
+        {**_sc26, _sr26: _sresp26.replace('a1: routed A-171', 'a1: done TLDR-0804'),
+         _si26: '---\nlifecycle: DONE\nrun_kind: test\nreview:\n  by: ravi-context-agent\n  verdict: yes\n---\n'}) == [])
     case('rule24: landed unchanged historical resp exempt (A-276)',
          inbox_batch_gate_errors(
              [_er, _elog], {PRE + _er, PRE + _elog}, [],

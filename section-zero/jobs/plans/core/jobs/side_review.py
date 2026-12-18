@@ -163,6 +163,18 @@ def check(tldr_file, resp_file):
         by_tokens = re.split(r"[^a-z0-9]+", _norm(sr.get("by")))
         if lc == "IN_REVIEW" and _norm(sr.get("verdict")) == "yes" and lane.lower() in by_tokens:
             continue
+        # tldr0753 (A-171): a REVIEW pick (picked line ends 'review') or an
+        # IN_REVIEW run side-reviewed by the other lane is closed by the
+        # cross-review stamp, not side_review -- stamp() refuses the other
+        # side, so naming it here sent the agent to a refusing command and
+        # the accept resp landed unstamped (Context 0747/0751/0754/0759).
+        picked_line = next((v for v in _field_values(tldr, "picked") if iid in v), "")
+        if re.search(r"\breview\s*$", picked_line.strip()) or (lc == "IN_REVIEW" and _norm(sr.get("verdict")) == "yes"):
+            other = "noema" if "-ravi-" in iid else "ravi"
+            errs.append(f"{iid}: resp accepted the cross-review but no jobs.py review stamp closed it "
+                        f"(python3 plans/core/jobs/jobs.py review {iid} --by {other}-{lane.lower()}-agent --verdict yes --evidence ...); "
+                        f"routed stamp = decision blocked, flow escalated, never accept")
+            continue
         errs.append(f"{iid}: resp accepted the run but no side_review by {lane}-agent on the instance "
                     f"(python3 plans/core/jobs/side_review.py stamp {iid} --by {lane}-agent --verdict yes --evidence ...)")
     return errs
@@ -181,8 +193,11 @@ def selftest():
     try:
         def mk(iid, **kw):
             fm = {"instance_id": iid, "lifecycle": "SUBMITTED", "run_kind": "test", "claimed_by": "Context-1800",
-                  "done_at": "2026-12-16T23:00:00+00:00", "history": []}
-            fm.update(kw); jobs.write(jobs.inst_path(iid), fm, "body\n")
+                  "done_at": "2026-12-16T23:00:00+00:00", "seal_output": "x", "history": []}  # GAPS-0536: SUBMITTED seal mark
+            fm.update(kw)
+            if os.path.exists(jobs.inst_path(iid)): os.remove(jobs.inst_path(iid))  # fixture reset, not a lifecycle move (GAPS-0136)
+            try: jobs.write(jobs.inst_path(iid), fm, "body\n")
+            except SystemExit: open(jobs.inst_path(iid), "w").write("---\n" + jobs.yaml.safe_dump(fm, sort_keys=False) + "---\nbody\n")  # messy hand-written instance check()/revert() must read+refuse (GAPS-0036 unknown lifecycle, GAPS-0236 verdict stamp contradicting lifecycle)
         mk("T-A-ravi-R1")
         print(stamp("T-A-ravi-R1", "Context-agent", "yes", "reran checks, composition kept")); fm, _ = jobs.read(jobs.inst_path("T-A-ravi-R1"))
         assert fm["lifecycle"] == "IN_REVIEW" and fm["side_review"]["by"] == "Context-agent" and "review" not in fm; ok += 1  # yes -> IN_REVIEW, not DONE (C110)
@@ -229,6 +244,10 @@ def selftest():
         mk("T-P-pool-PROD", run_kind="production")
         open(tl, "w").write("[LANE TLDR] Production 1900\npicked: T-P-pool-PROD\n")
         assert any("production" in e for e in check(tl, rs)); ok += 1  # production accept not DONE flagged
+        # tldr0753: review pick accept unstamped names jobs.py review, not side_review stamp
+        mk("T-R-noema-R1", lifecycle="SUBMITTED")
+        open(tl, "w").write("picked: T-R-noema-R1 (T@v1) review\n"); open(rs, "w").write("decision: accept\n")
+        _e = check(tl, rs); assert _e and "jobs.py review T-R-noema-R1" in _e[0] and "side_review.py stamp" not in _e[0]; ok += 1
         w = waiting(); assert "T-A2-ravi-R1" in w["side_reviewed"] and "T-G-ravi-R1" in w["not_side_reviewed"]; ok += 1
         # MAIN-2022l double-review lock plants (C110/C194, n-2318)
         mk("T-P2-pool-PROD", run_kind="production")

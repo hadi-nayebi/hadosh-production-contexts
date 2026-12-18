@@ -136,6 +136,19 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    SUBMITTED->SUBMITTED. Claim+seal from CLAIMABLE and stale-claim
    rescue stay legal; jobcommit imports this validate(), so both push
    paths enforce it.
+26. Stamp gate (tldr0753, A-171 repeat x4): a NEW lane resp with
+   decision accept on a picked real instance (stem >= 20261218-0800)
+   must prove the review stamp landed in the instance state supplied
+   with the batch (manifest content, else existing content; neither =
+   refuse unproven): review pick / production -> lifecycle DONE with
+   review verdict yes (jobs.py review cross stamp); test build pick ->
+   IN_REVIEW with side_review verdict yes by this lane, or DONE by the
+   other side's cross-review. A TLDR action naming the stamp command
+   whose a-line is routed refuses outright. Context 0747/0751/0754/0759
+   each accepted PDF-RAISE10-U7-noema-R23 with a1 routed and no stamp;
+   side_review.py check refused the pair but no commit path ran it, so
+   the picker re-offered the same review every wake. Routed stamp =
+   decision blocked with flow escalated, never accept.
 Usage:
   batch_gate.py --manifest manifest.json [--tree-file tree.json]
   batch_gate.py --selftest
@@ -997,6 +1010,75 @@ def experience_errs(paths, existing, contents):
                         if not hit: errs.append(f"experience gate: {kind} text not verbatim+score in riding parked file: {p}")
     return errs
 
+# tldr0753 rule 26: stamp gate (see docstring). Cutover stem like rule 24
+# so historical/in-flight resps keep their shape; new resps bind.
+STAMP_FROM="20261218-0800"
+def stamp_errs(paths, existing, contents, existing_contents=None):
+    errs=[]
+    for p in paths:
+        if not isinstance(p,str) or not LANE_RESP_RX.search(p): continue
+        if existing is not None and p in existing: continue
+        text=(contents or {}).get(p)
+        if text is None: continue
+        get=lambda k:[m.group(1) for x in text.splitlines()
+                      for m in [re.match(r"\s*"+re.escape(k)+r"\s*:\s?(.*)$",x,re.I)] if m]
+        if "accept" not in [d.strip().lower() for d in get("decision")]: continue
+        pk=get("picked")
+        if not pk or re.match(r"none\b",pk[0].strip()): continue
+        iid=pk[0].strip().split()[0].strip("`*_")
+        if not re.search(r"-(ravi|noema|pool)(-|$)",iid): continue
+        _fn=re.search(r"(\d{8}-\d{4})-resp\.md$",p)
+        stem=max((get("re") or [""])[0], _fn.group(1) if _fn else "")
+        if stem and stem<STAMP_FROM: continue
+        lane=re.search(r"hq/lane_(?:tldr|wakeup)/([^/]+)/",p).group(1)
+        review_pick=bool(re.search(r"\breview\s*$",pk[0].strip()))
+        # a routed stamp action refuses even before state is read
+        tldr=p[:-len("-resp.md")]+".md"; ttext=(contents or {}).get(tldr) or ""
+        acts={}
+        if "\nactions:\n" in ttext:
+            for m in re.finditer(r"(?ms)^(\d+)\. (.*?)(?=^\d+\. |\Z)",ttext.split("\nactions:\n",1)[1]):
+                acts[int(m.group(1))]=m.group(2)
+        for k,body in acts.items():
+            if iid in body and ("jobs.py review" in body or "side_review.py stamp" in body):
+                al=[x for x in text.splitlines() if re.match(rf"a{k}: ",x)]
+                if al and re.match(rf"a{k}: routed\b",al[0]):
+                    errs.append(f"stamp gate: a{k} routes the stamp action for {iid} but decision is accept -- stamp it, or decision blocked with flow escalated naming the routed destination: {p}")
+        inst=re.sub(r"plans/hq/lane_(?:tldr|wakeup)/[^/]+/[^/]+$",
+                    f"plans/job_instances/{iid}.md",p)
+        itext=(contents or {}).get(inst)
+        if itext is None: itext=(existing_contents or {}).get(inst)
+        other="noema" if "-ravi-" in iid or iid.endswith("-ravi") else "ravi"
+        cross_cmd=f"python3 plans/core/jobs/jobs.py review {iid} --by {other}-{lane.lower()}-agent --verdict yes --evidence ..."
+        side_cmd=f"python3 plans/core/jobs/side_review.py stamp {iid} --by {lane}-agent --verdict yes --evidence ..."
+        if itext is None:
+            errs.append(f"stamp gate: accept on {iid} with no instance state supplied -- include the stamped {inst} in the same commit so the stamp is proven, not claimed: {p}")
+            continue
+        fm=_fm(itext)
+        lc=(re.search(r"(?m)^lifecycle:\s*'?([A-Z_]+)",fm) or [None,""])[1]
+        kind=(re.search(r"(?m)^run_kind:\s*'?([a-z]+)",fm) or [None,""])[1]
+        def block(name):
+            m=re.search(r"(?ms)^"+name+r":\s*\n((?:[ ]+.*\n?)+)",fm)
+            b=m.group(1) if m else ""
+            by=(re.search(r"(?m)^\s+by:\s*'?([^'\n]+)",b) or [None,""])[1].strip()
+            vd=(re.search(r"(?m)^\s+verdict:\s*'?([a-z]+)",b) or [None,""])[1]
+            return by,vd
+        rby,rvd=block("review"); sby,svd=block("side_review")
+        if review_pick or kind=="production":
+            if not (lc=="DONE" and rvd=="yes"):
+                errs.append(f"stamp gate: accept on {'review pick' if review_pick else 'production'} {iid} but instance is {lc or 'unreadable'} review verdict {rvd or 'none'} -- stamp first ({cross_cmd}) and include {inst} in this commit, or decision blocked with flow escalated: {p}")
+        elif kind=="test":
+            by_tokens=re.split(r"[^a-z0-9]+",sby.lower())
+            cross_done=(lc=="DONE" and rvd=="yes" and other in re.split(r"[^a-z0-9]+",rby.lower()))
+            if cross_done: pass
+            elif lc=="DONE":
+                errs.append(f"stamp gate: test {iid} closed DONE by own-side review {rby or 'unreadable'} -- own side stamps side_review ({side_cmd}), cross-review closes: {p}")
+            elif not (lc=="IN_REVIEW" and svd=="yes" and lane.lower() in by_tokens):
+                errs.append(f"stamp gate: accept on test {iid} but instance is {lc or 'unreadable'} side_review {svd or 'none'} by {sby or 'none'} -- stamp first ({side_cmd}) and include {inst} in this commit, or decision blocked with flow escalated: {p}")
+        else:
+            errs.append(f"stamp gate: accept on {iid} but run_kind {kind!r} unreadable -- repair the instance before certifying the resp: {p}")
+    return errs
+
+
 def validate(paths, existing=None, contents=None, existing_contents=None, now=None, existing_shas=None):
     errs = []
     for p in paths:
@@ -1133,6 +1215,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
     errs += resp_bind_errs(paths, existing, contents, existing_contents)
     errs += role_claim_errs(paths, existing, contents, existing_contents)
     errs += experience_errs(paths, existing, contents)
+    errs += stamp_errs(paths, existing, contents, existing_contents)
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -1546,6 +1629,34 @@ def selftest():
     assert experience_errs([_er],set(),{_er:_eb.replace("decision:"," decision:")}); ok+=1  # objquest118: leading-space accept binds
     assert experience_errs([_er],set(),{_er:_eb.replace("decision:","Decision:")}); ok+=1  # objquest118: capitalised key binds
     assert experience_errs([_er],set(),{_er:_eb.replace("decision: accept","decision:accept")+"experience: none | type: OPS-LANE-WAKEUP\n"})==[]; ok+=1  # objquest118: no-space accept with experience clean
+
+    # tldr0753 rule 26 stamp gate plants (Context 0747 shape)
+    _sr="section-zero/jobs/plans/hq/lane_wakeup/Context/20261218-0804-resp.md"
+    _st=_sr[:-len("-resp.md")]+".md"; _sl=_sr[:-len("-resp.md")]+"-resp.session.log"
+    _si="section-zero/jobs/plans/job_instances/PDF-RAISE10-U7-noema-R23.md"
+    _sresp=("re: 20261218-0804\npicked: PDF-RAISE10-U7-noema-R23 (PDF-RAISE10@v10) review\n"
+            "tldr_commit: queued TLDR-0804\nagent_session: s9\n"
+            "session_log: plans/hq/lane_wakeup/Context/20261218-0804.session.log\n"
+            "decision: accept\nflow: none\nexperience: none | type: PDF-RAISE10\n"
+            "a1: routed A-171\na2: done TLDR-0804\nfindings routed: A-171\n")
+    _stldr=("picked: PDF-RAISE10-U7-noema-R23 (PDF-RAISE10@v10) review\ncommit: queued TLDR-0804\n"
+            "actions:\n1. Stamp cross-review: python3 plans/core/jobs/jobs.py review PDF-RAISE10-U7-noema-R23 --by ravi-context-agent --verdict yes\n2. route\n")
+    _sub="---\nlifecycle: SUBMITTED\nrun_kind: test\n---\n"
+    _done="---\nlifecycle: DONE\nrun_kind: test\nreview:\n  by: ravi-context-agent\n  verdict: yes\n---\n"
+    _asks2=json.dumps({"ev":"add","id":"A-171","job":"x"})+"\n"
+    _base={_sr:_sresp,_st:_stldr,_sl:"session_id: s9\n",asks_p:_asks2}
+    assert any("stamp gate" in e for e in stamp_errs([_sr],set(),dict(_base,**{_si:_sub}))); ok+=1  # accept+routed stamp+SUBMITTED refused
+    assert any("no instance state" in e for e in stamp_errs([_sr],set(),_base)); ok+=1  # unproven stamp refused
+    assert stamp_errs([_sr],set(),dict(_base,**{_si:_done}))!=[]; ok+=1  # routed stamp action still refused even when DONE
+    assert stamp_errs([_sr],set(),dict(_base,**{_sr:_sresp.replace("a1: routed A-171","a1: done TLDR-0804"),_si:_done}))==[]; ok+=1  # stamped DONE + done a-line passes
+    assert stamp_errs([_sr],set(),dict(_base,**{_sr:_sresp.replace("decision: accept","decision: blocked \u2014 stamp routed to lead").replace("flow: none","flow: escalated lead")}))==[]; ok+=1  # blocked+escalated routed reason exempt
+    _br=_sresp.replace(" review\n","\n").replace("a1: routed A-171","a1: done TLDR-0804")
+    _bt=_stldr.replace(" review\n","\n")
+    _inrev="---\nlifecycle: IN_REVIEW\nrun_kind: test\nside_review:\n  by: Context-agent\n  verdict: yes\n---\n"
+    _ravi_i="section-zero/jobs/plans/job_instances/PDF-RAISE10-U7-ravi-R23.md"
+    _br2=_br.replace("noema-R23","ravi-R23"); _bt2=_bt.replace("noema-R23","ravi-R23")
+    assert stamp_errs([_sr],set(),{_sr:_br2,_st:_bt2,_ravi_i:_inrev})==[]; ok+=1  # test build accept + side_review IN_REVIEW passes
+    assert any("stamp gate" in e for e in stamp_errs([_sr],set(),{_sr:_br2,_st:_bt2,_ravi_i:_sub})); ok+=1  # test build accept unstamped refused
     print(f"batch_gate selftest {ok}/{ok} PASS"); return 0
 
 def main(argv):

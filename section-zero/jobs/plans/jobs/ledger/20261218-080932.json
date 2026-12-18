@@ -1,0 +1,27 @@
+[
+ {
+  "job_id": "TLDR-0753r",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "core/jobs/batch_gate.py",
+   "core/jobs/mirror_check.py",
+   "core/jobs/side_review.py",
+   "hq/_workclaims/batch-gate.lock",
+   "hq/_workclaims/jobcommit.lock",
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/OPS-LANE-RESPOND.fix.v15.lock",
+   "job_types/_writer/specs_ravi_ops-lane-respond_tldr0753_v16.json",
+   "job_types/ops/OPS-LANE-RESPOND.md"
+  ],
+  "deletes": [],
+  "lines_added": 278,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "stamp gate rule26: accept resp must prove review stamp (A-171); OPS-LANE-RESPOND v16",
+  "enqueued_at": 1797599286.754274
+ }
+]
