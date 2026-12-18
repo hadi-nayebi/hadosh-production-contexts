@@ -74,8 +74,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R12
 type_version: 15
-lifecycle: CLAIMABLE
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'shared resp session log plans/hq/lane_wakeup/Context/20261217-0332-resp.session.log already bound to ravi pair agent_session ctx-worker-20261217-1733-1797546829; ops_checks lane-pair derives that exact path and requires exactly one session_id equal to this resp agent_session, so second responder cannot seal without overwriting ravi pair evidence; owner fix lane-pair/resp-log derivation side-disjoint (or delete+remint pair on side-disjoint resp logs), then pass3/reactivate'
 objective: 'Test round R12 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered Context wakeup report (critique-only wake: lane_wake exit 5 nothing claimable for Context/builder, worker
   recorded critique pass 1 on PDF-SEGMENT-U14-noema-REG8 as side work, ENG-critique-03342925 + TLDR-0332 queued, resp-debt escalation debt=5; worker session log beside it, never responded) (report plans/hq/lane_wakeup/Context/20261217-0332.md,
   written by the Context lane wakeup cron, no producing instance); no open RESPOND round covers it; response judged against git. Same report both sides; pairs OPS-LANE-RESPOND-ravi-R12.'
@@ -106,8 +106,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: noema-pipeline-next0110
+claimed_at: '2026-12-18T05:24:58+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -153,6 +153,8 @@ history:
 claimed_head: 80bf1f88d22e9795d5e77d39c002a1f036b4abc6
 kill_at: ''
 - '2026-12-18T05:20:45+00:00 KILLED->CLAIMABLE inputs ready reactivate attempts+1 inputs unchanged identical input_sha pair OPS-LANE-RESPOND-ravi-R12 DONE; cause prior claim expired no seal, change fresh lane claim'
+- '2026-12-18T05:24:58+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0110 fresh head 770335df source tldr pin 3293124a exact pair ravi DONE identical input_sha'
+- '2026-12-18T05:24:58+00:00 CLAIMED->BLOCKED honest mint/checker fault: deliverable check ops_checks lane-pair derives resp log plans/hq/lane_wakeup/Context/20261217-0332-resp.session.log and requires exactly one session_id equal to this agent_session, but that path is already bound to ravi pair session ctx-worker-20261217-1733-1797546829; sealing would overwrite ravi pair evidence and break its lane-pair retroactively, no seal faked; held_on exact owner side-disjoint resp-log derivation or delete+remint, then pass3/reactivate'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
