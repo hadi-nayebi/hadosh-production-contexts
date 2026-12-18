@@ -4359,11 +4359,11 @@
    "definition": "Split a unit's locked transcript into scene-sized segments. Owner Ravi, atomic.",
    "source": "job_types/ASSIGNMENT.md",
    "where": "job_types/pdf/PDF-SEGMENT.md",
-   "status": "IMPLEMENTED",
-   "evidence": "graduated 5/5 via both lane pairs; production running; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-17 07:40 fresh git a03d04dfc, changed surface since b4d794cf7 (150 files: mint_critique C23-C32, review_agreement/pipeline hardening) + glossary_link no failures since 11:40Z + newest lane runs sampled (Production/Context 0735 picked none, ravi claimable-ahead 0/0), status holds; rechecked 2026-12-17 10:36 fresh git 8cdf51eaf + glossary_link no failures since 14:41Z + PIPELINE 15:25Z sampled (claimable ravi 0/0, review overdue OPS-LANE-WAKEUP-noema-R4 108m), status holds; rechecked 2026-12-17 14:36 fresh git 3b5690b68 + glossary_link no failures since 18:36Z + mintapprove batches R65-R99 landing, PIPELINE.md in git stale 17:42Z, status holds",
+   "status": "PARTIAL",
+   "evidence": "regressed: PDF-SEGMENT-U10-noema-REG9 KILLED 2026-12-18T02:16:58Z past kill_at 00:42:36Z no seal, fresh git 96cdfb8cd glossary_link",
    "aliases": "",
    "id": "C311",
-   "last_checked": "2026-12-17T14:45"
+   "last_checked": "2026-12-17T21:37"
   },
   {
    "term": "PDF-SEG-CONTEXT",

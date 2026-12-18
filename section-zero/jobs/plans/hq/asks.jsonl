@@ -3817,3 +3817,10 @@
 {"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-18T02:37:19Z"}
 {"ev": "lens", "job": "sz-spec-gap-audit", "resp": "communication", "ts": "2026-12-18T02:37:21Z"}
 {"ev": "add", "id": "A-588", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "production", "what": "diagnose 02:16Z kill-scan batch: 7+ noema jobs past kill_at no seal, lanes ending without seal; gate seal-or-handoff before wake ends", "evidence": "glossary_link since 01:37Z fresh git 96cdfb8cd: C311 regressed, C314/C317/C318/C312/C313 killed same sweep", "concept": "C193", "ts": "2026-12-18T02:38:01Z"}
+{"ev": "add", "id": "A-589", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Remint PDF-PANEL-IMAGE-U4S1P3 CAL2 pair same pinned inputs both sides after batch-delete invalidation and mint Context claimable work; lane_wake exit5 only critique offered", "evidence": "Context 2136 critique pass5 flagged PDF-PANEL-IMAGE-U4S1P3-noema-CAL2 audit C3 paired ravi-CAL2 different inputs input_sha 084b3fee vs 0e557c52, both INVALIDATED TLDR-2130b, ENG-critique-21384255 queued", "concept": "C314", "ts": "2026-12-18T02:38:56Z"}
+{"ev": "add", "id": "A-590", "job": "sz-ctx-lane-tldr", "kind": "NOEMA", "resp": "allocation", "what": "Kill-scan undecided new noema instances past kill_at: OPS-LANE-WAKEUP-noema-R7, PDF-FRESH-CHECK-U11-noema-R27; noema side kills its own (r-1294)", "evidence": "Context 2136 lane_wake kill-scan undecided x4 incl these 2 not in open asks, kill_at 2026-12-18T02:26-02:30Z", "concept": "C110", "ts": "2026-12-18T02:39:08Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T02:39:12Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T02:39:13Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T02:39:23Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T02:39:23Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T02:39:23Z"}

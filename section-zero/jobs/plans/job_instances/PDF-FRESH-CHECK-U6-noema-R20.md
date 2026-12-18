@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-noema-R20
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: REJECTED
 held_on: ''
 objective: 'PDF-FRESH-CHECK star-farm round R20 v12, noema side, unit-06: independently score the RAISE10-raised unit-06 PDF plans/context/units/unit-06/unit-06-raise10-ravi-r5.pdf (sha256 defb3b2bfe5c6a392078f8ec495fcf7cbad6931f3de9aca90b68c5ecd6700d6a,
   made by PDF-RAISE10-U6-ravi-R5 DONE from PDF-ASSEMBLE-U6-ravi-REG3 with raised captions; no fresh_status exists for this sha). Aspect: does the raise really lift the unit to raw >=80 — judge the new beat/movement
@@ -187,6 +187,8 @@ history:
 - 2026-12-18T02:21:04+00:00 CLAIMABLE->CLAIMED by Production-2120
 - 2026-12-18T02:24:34+00:00 CLAIMED->RUNNING
 - 2026-12-18T02:24:34+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U6-noema-R20/fresh_status_defb3b2bfe5c6a392078f8ec495fcf7cbad6931f3de9aca90b68c5ecd6700d6a.json
+- 2026-12-18T02:38:48+00:00 SUBMITTED->IN_REVIEW by ravi-TestB-agent
+- 2026-12-18T02:38:48+00:00 IN_REVIEW->REJECTED TestB 2133 blind gate exit1 chain_makers omits makers
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
@@ -196,6 +198,13 @@ paired_makers:
 - Production
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-FRESH-CHECK-U6-noema-R20/fresh_status_defb3b2bfe5c6a392078f8ec495fcf7cbad6931f3de9aca90b68c5ecd6700d6a.json
+reviewed_at: '2026-12-18T02:38:48+00:00'
+review_wait_minutes: 14.2
+review:
+  by: ravi-TestB-agent
+  verdict: 'no'
+  evidence: TestB 2133 blind gate exit1 chain_makers omits makers
+  at: '2026-12-18T02:38:48+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
