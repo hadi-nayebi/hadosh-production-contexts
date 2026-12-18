@@ -1,0 +1,7 @@
+session_id: lrn1757-20261218-stale-manifest-pack-audit
+RUN sync.py exit 0 head 6399e24df4b80f9f9276b3951a9d03a4ec0801ef quota remaining 4865 compare ahead 3 changed 21
+RUN contracts OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml v1 Learning=condenser
+RUN instance_changed PDF-PANEL-IMAGE-U6S1P1-noema-REG13 only builder; no condenser minted; picked none
+RUN audit.py exit 0 resp_gap 8/86 stale_manifest_gate 4/4 pack_gate 4/4 show_gate 3/3
+DECIDE resp gap 8 gate-or-park owner main; DECIDE stale-manifest batcher gate; DECIDE pack gate before worker start
+SKIP minting (lane never mints); SKIP side:ravi
