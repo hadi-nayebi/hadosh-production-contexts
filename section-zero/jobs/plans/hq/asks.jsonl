@@ -6142,3 +6142,7 @@
 {"ev": "add", "id": "A-982", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main minute-check replies cite no r-note 3x this window (14:22,14:24,14:37); cite post-delivery r-id naming job; n-2958..2960 answered r-2264/r-2265", "evidence": "main chat seq136469/136495/136598 no noema citation; r-2263..r-2265 sent unnamed in chat", "concept": "C266", "ts": "2026-12-18T19:45:06Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T19:45:21Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T19:45:22Z"}
+{"ev": "add", "id": "A-983", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side writer stamps deadline non-ISO (int epoch/US date); name any that does", "evidence": "LIFECYCLE_GAPS row49; census 1139 deadline empty1133 ISO1 absent5; GAPS-1436b selftest 740/740", "concept": "C188", "ts": "2026-12-18T19:45:44Z"}
+{"ev": "add", "id": "A-984", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-1436b deadline gate (copy scratch/gaps/jobs.py.gaps1436b, selftest 740/740) if jobcommit queues/refuses singleton", "evidence": "row49; gate in local tree", "concept": "C188", "ts": "2026-12-18T19:45:44Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T19:45:57Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T19:45:57Z"}

@@ -1,0 +1,13 @@
+session_id: testb-20261218-1444-worker-a7f3
+14:44:20 step 1 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+14:44:21 step 1 EXIT 0 seen 
+14:44:21 step 2 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+14:44:22 step 2 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+14:44:22 step 3 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+14:44:23 step 3 EXIT 0 growth 
+14:44:30 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1444 --side ravi --claim
+14:45:00 step 4 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none MINT-ON-EMPTY queue UNIT-PDF-U6-ravi-R1: UNIT-PDF lanes ['lead'] do not fit this lane ['TestB', 'builder', 'reviewer']; entry left MINT-ON-EMPTY queue UNIT-PDF-U8-ravi-R3: UNIT-PDF lanes ['le
+14:45:11 step 5 RUN grep lifecycle/claimed_by PDF-PANEL-IMAGE-U6S1P1-ravi-REG11 + git fetch head
+14:45:15 step 5 EXIT 0 ravi-REG11 lifecycle checked, fresh head fetched
+14:45:15 DECIDE picked none exit4, same mint/lane-map fault as 1440, repeat asks A-921/A-37/A-70 not reworded
+14:45:35 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1444 TestB-1444-picked-none --files plans/hq/lane_wakeup/TestB/20261218-1444.md plans/hq/lane_wakeup/TestB/20261218-1444.session.log --author ravi

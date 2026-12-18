@@ -1,0 +1,10 @@
+session_id: prod-worker-1443-1797623036
+14:44:02 step 1 RUN git fetch repo + read prev 1441 + asks seen/open/lens
+14:44:19 step 1 EXIT 0 fetch 6a465c8a63 prev1441 resp exit:none asks183 lens growth
+14:44:19 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1443 --side ravi --run-kind production --claim
+14:44:54 step 2 EXIT 4 NONE claimable skipped noema-REG11-R resp-debt3
+14:44:54 step 3 RUN census production + REG11/R28/R29/R16 states
+14:45:21 step 3 EXIT 0 census DONE266 HELD37 claimable0 submitted0 pass2 R28+R29+R16 PENDING
+DECIDE picked none caught-up no MINT ask; existing A-976/A-979/A-981/A-949 not reworded
+14:45:21 step 4 RUN write TLDR 1443 + jobcommit TLDR-P1443
+14:45:27 step 4 EXIT 0 TLDR written critique x2 shapes ok
