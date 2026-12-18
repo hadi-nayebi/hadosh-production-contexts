@@ -105,7 +105,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U13S3-ravi-REG8
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG8 (graduated PDF-SEG-IMAGE re-tested at the current type version v12; run_kind test, no star, accept_output false, test output not accepted into production; a FAIL reopens
   the type as a proposal to Noema). Input: unit-13 S3, 3 panels P6-P8 (beats B103.5 | B103.6 | B103.7) from DONE PDF-SEG-DRAFT-U13S3-ravi-PROD and the DONE production plates PDF-PANEL-IMAGE-U13S3P6/P7/P8-noema-PROD;
@@ -206,11 +206,22 @@ history:
 - 2026-12-18T00:58:01+00:00 CLAIMABLE->CLAIMED by pickup1953
 - 2026-12-18T00:59:09+00:00 CLAIMED->RUNNING
 - 2026-12-18T00:59:09+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-IMAGE-U13S3-ravi-REG8/pages.json
+- 2026-12-18T01:20:33+00:00 SUBMITTED->IN_REVIEW side-review yes by ravi-sprint2016
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: 4b7a9d751534efc64d426500d6c6e685e25f42b93ab725887bc69a0485df034f
 kill_at: '2026-12-18T01:18:01+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-SEG-IMAGE-U13S3-ravi-REG8/pages.json
+side_review:
+  by: ravi-sprint2016
+  verdict: 'yes'
+  evidence: 'checks 4/4 green rerun; sample all 3 panels P6-P8: 5 balloons verbatim vs draft U13S3-ravi-PROD, axis [] match, image_sha match bytes 3/3, silent none; arrangement overlays registered not baked;
+    cohesion axis weak flagged: P6 photoreal network vs P7/P8 comic tiles (finished plates, cross-review judges)'
+  at: '2026-12-18T01:20:33+00:00'
+side_reviews:
+- by: ravi-sprint2016
+  verdict: 'yes'
+  at: '2026-12-18T01:20:33+00:00'
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

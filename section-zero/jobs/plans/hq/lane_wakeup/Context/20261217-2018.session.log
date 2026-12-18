@@ -1,0 +1,16 @@
+session_id: sz-ctx-20261217-2018-worker
+20:19:03 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+20:19:10 step 1 EXIT 0 fetched muse/sz-jobs head b69e4a146d59
+20:19:10 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2018 --side ravi --claim
+20:19:38 step 2 EXIT 0 REVIEW PDF-SEG-IMAGE-U7S3-noema-REG4 cross-review fallback, worker does not stamp
+20:19:38 DECIDE cross-review pick: verify deliverables+checks+lettering/cohesion, agent stamps
+20:19:38 step 3 RUN inspect instance+partner front matter, pages.json, submit.md
+20:19:58 step 3 EXIT 0 inspected: 6 balloons text same both, bold placement differs, panel_images identical, partner DONE
+20:19:58 step 4 RUN deliverable checks verbatim for PDF-SEG-IMAGE-U7S3-noema-REG4 via yaml
+20:20:46 step 4 EXIT 0 checks 4/4; plates viewed cohesion mixed families P5 photoreal P6 glossy-3D P7 cinematic-HUD P8 diorama
+20:20:46 step 5 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+20:21:25 step 5 EXIT 0 asks seen/open/lens=truth captured; A-553 added bold-keyword divergence
+20:21:25 step 6 RUN write TLDR 20261217-2018.md with asks open lines appended
+20:21:25 step 6 EXIT 0 TLDR written
+20:21:25 step 7 RUN python3 plans/context/jobcommit.py TLDR-2018 commit TLDR+session log+asks
+20:21:35 step 7 EXIT 0 queued TLDR-2018 depth 2

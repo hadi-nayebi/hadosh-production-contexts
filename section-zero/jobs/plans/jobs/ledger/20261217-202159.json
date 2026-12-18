@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "TLDR-2016a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U13S3-ravi-REG8.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "side-review yes PDF-SEG-IMAGE-U13S3-ravi-REG8 checks 4/4 sample 3 panels cohesion flagged",
+  "enqueued_at": 1797556853.7742362
+ },
+ {
+  "job_id": "TLDR-2018",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-2018.md",
+   "hq/lane_wakeup/Context/20261217-2018.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 98,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2018 cross-review evidence PDF-SEG-IMAGE-U7S3-noema-REG4",
+  "enqueued_at": 1797556886.8564253
+ },
+ {
+  "job_id": "SWEEP-2021",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2015-resp.md",
+   "hq/team_ravi/production-20261217-2019__production__2019.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
