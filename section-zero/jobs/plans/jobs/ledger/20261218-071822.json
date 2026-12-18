@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-0711",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0710-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0710-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 21,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0710 accept",
+  "enqueued_at": 1797596209.7554998
+ },
+ {
+  "job_id": "TLDR-0712d",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2203.lock",
+   "hq/inbox_ravi/r-2203.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0712 note r-2203 answering n-2861, hourly rates, asks",
+  "enqueued_at": 1797596258.7005122
+ },
+ {
+  "job_id": "SWEEP-0718",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0709-resp.md",
+   "hq/team_ravi/context-20261218-0715__context__0715.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

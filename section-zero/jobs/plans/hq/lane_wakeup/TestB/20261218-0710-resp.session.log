@@ -1,13 +1,4 @@
-session_id: reviews-agent-20261218-0710-b1
-07:13:05 step 1 RUN verify TLDR vs lane_wake output exit3 git 386d6eb9bd0e
-07:13:05 step 1 EXIT 0 picked none verified, resp-debt 0658, 5 lead-only UNIT-PDF
-07:13:05 step 2 RUN team_post end-of-run TestB 0710
-07:13:06 step 2 EXIT 0 team post
-07:13:29 step 3 RUN hq_append append testb-0710-hq.json
-07:13:36 step 3 EXIT 0 HQ pointer testb-lane-20261218-0710-resp
-07:13:36 step 4 RUN tts voice note
-07:13:51 step 5 RUN lane_pair_check + lesson_exit_check + side_review check
-07:14:00 step 4 EXIT 0 voice ravi-20261218-0710-testb.mp3 voice_once OK
-07:14:00 step 5 EXIT 0 lane_pair PASS lesson-exit OK side_review 0
-07:14:30 step 6 RUN jobcommit TLDR-B0711 resp+log+team+H Q
-07:14:10 step 6 EXIT 0 queued TLDR-B0711
+session_id: reviews-agent-20261218-0710-b2
+step 1 RUN respond 0710
+step 1 EXIT 0
+DECIDE accept
