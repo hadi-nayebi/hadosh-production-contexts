@@ -1,0 +1,21 @@
+session_id: ctx-20261218-0030-worker-001
+00:30:24 step 1 RUN read OPS-LANE-WAKEUP.md v15 + previous TLDR 20261218-0026.md head
+00:30:24 step 1 EXIT 0 type v15, previous picked none exit5 critique fallback flagged
+00:30:29 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs in repo
+00:30:31 step 2 EXIT 128 shallow changed (retry exit 0 before step 4)
+00:30:31 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0030 --side ravi --claim
+00:31:09 step 2 EXIT 128 git fetch shallow file changed; retry
+00:31:09 step 3 EXIT 5 lane_wake nothing claimable, critique fallback PDF-APPLY-U10-ravi-R20 pass3, resp-debt 6, kill-scan x5, mint-on-empty x5 lead-only
+00:31:13 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-APPLY-U10-ravi-R20
+00:31:20 step 4 EXIT 0 audit HELD p2 clean
+00:31:20 step 5 RUN read instance PDF-APPLY-U10-ravi-R20 + partner + deps/sources existence
+00:31:34 step 5 EXIT 0 instance HELD, stamp HELD, fresh DONE 0.786, legibility DONE fail_count 0, feedback absent, sources present 6/6 pages
+00:31:34 DECIDE critique pass3 flagged: cannot run as minted until stamp chain live on raised sha >=80 and Hadi feedback lands; audit HELD p2 clean is shape only; allowed_pages all/item-1 are pre-stamp placeholders
+00:31:34 step 6 RUN mint_critique record PDF-APPLY-U10-ravi-R20 pass3 fallback flagged
+00:31:41 step 6 EXIT 0 record flagged 2026-12-18T05:31:35Z
+00:31:41 step 7 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+00:32:06 step 7 EXIT 0 asks open 95 lens truth; A-640 already covers ravi-R20 pair, no duplicate ask
+00:32:06 step 8 RUN write TLDR 20261218-0030.md + shape check
+00:32:16 step 8 EXIT 0 TLDR written 114 lines
+00:32:16 step 9 RUN jobcommit TLDR-0030
+00:32:33 step 9 EXIT 0 jobcommit queued TLDR-0030 depth 31

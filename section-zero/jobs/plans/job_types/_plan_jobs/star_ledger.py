@@ -385,13 +385,24 @@ def parse_attempt(fm):
         if m:
             minted = ts(m.group(1)); break
     src = fm.get('source') or []
+    if isinstance(src, str):
+        src = [src] if src.strip() else []
     # Per-side test registries (ASSET-ADOPT v5 design, both leads agreed):
     # registry-test-ravi.json vs registry-test-noema.json is the same input
     # slot by construction; the path side token must not break same-input
     # pairing (sha still compared). v4 pairs pinned it in source.
-    inp = tuple(sorted((re.sub(r'registry-test-(ravi|noema)\.json$', 'registry-test-<side>.json',
-                                str(s.get('path'))),
-                        str(s.get('sha') or '')) for s in src if isinstance(s, dict)))
+    # A-629 (2026-12-18): source also arrives as list[str] 'path @sha'
+    # (all 71 PDF-FRESH-CHECK instances). Dict-only parsing made input ()
+    # on both copies, so same-input was vacuous: a pair judging different
+    # PDF shas would still star. Parse the string form into the same
+    # (path, sha) pins; a bare string pins the path with sha ''.
+    def _pin(s):
+        if isinstance(s, dict):
+            return (str(s.get('path')), str(s.get('sha') or ''))
+        m = re.match(r'^(.*?)\s+@([0-9a-fA-F]+)$', str(s).strip())
+        return (m.group(1), m.group(2)) if m else (str(s).strip(), '')
+    inp = tuple(sorted((re.sub(r'registry-test-(ravi|noema)\.json$', 'registry-test-<side>.json', p), sha)
+                       for p, sha in (_pin(s) for s in src if isinstance(s, (dict, str)) and str(s).strip())))
     own = fm.get('own_minutes')
     try:
         own = float(own)
@@ -987,9 +998,15 @@ def render(L):
                 o.append(f"| {h['type']} | {_norm_round(h['round'])} HELD (no matching star round yet) | - | - | "
                          f"{esc(h['reason'])} | {esc(h['release_condition'])} | "
                          f"{esc(', '.join(h['agreed_by']) if isinstance(h['agreed_by'], list) else h['agreed_by'])} | {h['date']} |")
-    o += ['', '## Open jobs now', '', '| Job | Type | Stars | Runs (all) | Rounds failed | Current version | Versions since last ★ | Review/resp files since first mint |', '|---|---|---|---|---|---|---|---|']
+    # A-629: 5/5 stars alone is NOT graduation (D19 confirmation owed);
+    # the dashboard read PDF-FRESH-CHECK 5/5 as a 9th graduation. The
+    # table must carry graduated/confirmation beside the star count so
+    # no reader has to infer graduation from stars.
+    o += ['', '## Open jobs now', '', '| Job | Type | Stars | Graduated | Confirmation (lane-pair + skill pin) | Runs (all) | Rounds failed | Current version | Versions since last ★ | Review/resp files since first mint |', '|---|---|---|---|---|---|---|---|---|---|']
     for j in L['jobs']:
-        o.append(f"| {j['job']} | {j['type']} | {len(j['stars'])}/{STARS_TO_GRADUATE} | {len(j['runs'])} | "
+        grad = 'yes' if j.get('graduated') else ('NO — confirmation owed' if len(j['stars']) >= STARS_TO_GRADUATE else 'no')
+        o.append(f"| {j['job']} | {j['type']} | {len(j['stars'])}/{STARS_TO_GRADUATE} | {grad} | "
+                 f"{'yes' if j.get('confirmation') else 'no'} | {len(j['runs'])} | "
                  f"{sum(1 for r in j['rounds'] if r['result']=='failed')} | v{j['current_version']} | "
                  f"{', '.join('v'+str(v) for v in j['versions_since_last_star']) or 'none'} | {len(j['review_files'])} |")
     o += ['', '## Every run', '', '| Instance | Version | Lifecycle | Own min | Input (sha8) | Done (EST) | Reviews |', '|---|---|---|---|---|---|---|']
@@ -1019,6 +1036,7 @@ def render(L):
     o += ['', '## How the estimate is computed', '',
           '- A star = one round: both sides DONE on the same input and version, and both cross-reviews say yes. Copies of the same named round (id minus side token) on different inputs or versions are a failed round and earn nothing, whatever its date (same-input rule since 19:49; Ravi 21:50); copies of different named rounds never pair, a copy whose other side has not run is pending the other side (STARPAIR, Hadi 01:37).',
           '- A HELD round (`star_holds.json`, both leads agreed) is listed with its reason and excluded from star, confirmation and graduation totals until its release condition is met and the entry is deleted, with both leads\' agreement recorded in the commit.',
+          '- Graduation = 5 stars AND a confirmation round (both sides lane-pair claimed, same non-empty skill_sha pinned; D19). 5/5 stars with no confirmation is NOT graduated \u2014 the Open jobs table says so in the Graduated column (A-629: PDF-FRESH-CHECK 5/5 was read as a 9th graduation). Hand/main runs earn stars, never graduation. Judgment fallback and check-review stamps never star a judgment type; one side running both copies (run_by_other_side) never counts two-sided.',
           '- Cost (worker-minutes) sums every run of that job since its previous star, invalidated and failed runs included. Reviews and fixes add nothing until they carry start stamps.',
           '- Duration (wall-minutes) comes from git/instance timestamps: round start (first mint of the pair) or previous star → the later of both DONE and both reviews.',
           '- Throughput is stars per wall-hour of the whole phase (three windows: first mint of any open job → now, → last star, and first star → last star; the lowest and highest give the range, first mint → last star is the middle). Overlapping rounds of different jobs count once in time, so parallel work raises the rate instead of adding minutes. Phase end = stars to go ÷ rate.',
@@ -1263,6 +1281,22 @@ def selftest():
     check('per-side test registry path normalizes, sha still compared (ADOPT v4 plant)',
           parse_attempt({'instance_id': 'T-ravi', 'source': [{'path': 'plans/context/assets/registry-test-ravi.json', 'sha': 'a'}]})['input'],
           parse_attempt({'instance_id': 'T-noema', 'source': [{'path': 'plans/context/assets/registry-test-noema.json', 'sha': 'a'}]})['input'])
+    # A-629 plants: string-form source pins must bind input identity
+    _sr = parse_attempt({'instance_id': 'T-U9-ravi-R28', 'type_id': 'PDF-FRESH-CHECK', 'type_version': 13,
+                         'lifecycle': 'DONE', 'done_at': '2026-12-18T03:28:07+00:00',
+                         'source': ['plans/unit-09.pdf @' + 'a' * 64, 'plans/TRANSCRIPT_LOCKED.md @' + 'b' * 64],
+                         'review': {'by': 'noema-pipeline-next2250', 'verdict': 'yes', 'at': '2026-12-18T03:41:59+00:00'}})
+    _sn = parse_attempt({'instance_id': 'T-U9-noema-R28', 'type_id': 'PDF-FRESH-CHECK', 'type_version': 13,
+                         'lifecycle': 'DONE', 'done_at': '2026-12-18T03:19:22+00:00',
+                         'source': ['plans/unit-09.pdf @' + 'a' * 64, 'plans/TRANSCRIPT_LOCKED.md @' + 'b' * 64],
+                         'review': {'by': 'ravi-TestB-agent', 'verdict': 'yes', 'at': '2026-12-18T04:43:13+00:00'}})
+    check('A-629 string source pins parsed, not vacuous ()', _sr['input'],
+          (('plans/TRANSCRIPT_LOCKED.md', 'b' * 64), ('plans/unit-09.pdf', 'a' * 64)))
+    check('A-629 string source same pins -> star', [x['result'] for x in rounds_for([_sr, _sn])], ['star'])
+    _sn2 = dict(_sn); _sn2['input'] = parse_attempt({'instance_id': 'T-U9-noema-R28',
+        'source': ['plans/unit-09.pdf @' + 'c' * 64, 'plans/TRANSCRIPT_LOCKED.md @' + 'b' * 64]})['input']
+    check('A-629 string source different pdf sha -> failed, never star',
+          [x['result'] for x in rounds_for([_sr, _sn2])], ['failed'])
     r = rounds_for([A('T-ravi', '1', 'x', '2026-12-16T03:00:00Z', 'noema', seal='pass'),
                     A('T-noema', '1', 'x', '2026-12-16T03:01:00Z', 'ravi', seal='fail'),
                     A('T-ravi-R2', '1', 'x', '2026-12-16T03:02:00Z', 'noema', seal='fail')])
@@ -1373,6 +1407,8 @@ def selftest():
           [lane_pair_run({'claimed_by': b}) for b in ('Context-0120', 'ravi-context', 'Execute-0121')],
           [True, True, True])
     check('render shows /5', '/5' in render(L5) and '/3' not in render(L5).split('Open jobs now')[1].split('Every run')[0], True)
+    check('A-629 render 5/5 no confirmation says NOT graduated (confirmation owed)',
+          'NO \u2014 confirmation owed' in render(L5).split('Open jobs now')[1].split('Every run')[0], True)
     check('three stars -> NOT graduated (five-star frame)', (L['totals']['stars'], L['totals']['graduated']), (3, 0))
     check('remaining counts five per job', L['totals']['remaining_stars'], TOTAL_JOBS * 5 - 3)
     five = more + [A('T-ravi-r4', '4', 'q', '2026-12-16T03:55:00Z', 'noema'), A('T-noema-r4', '4', 'q', '2026-12-16T03:56:00Z', 'ravi'),

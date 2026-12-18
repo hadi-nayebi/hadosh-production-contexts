@@ -1,0 +1,84 @@
+[
+ {
+  "job_id": "TLDR-P0027",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0027.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0027 wakeup: picked none caught up, critique pass3 APPLY-U10 duplicate verified",
+  "enqueued_at": 1797571809.4328482
+ },
+ {
+  "job_id": "TLDR-0030",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0030-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-0030.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context wakeup 0030 picked none critique fallback PDF-APPLY-U10-ravi-R20 pass3 flagged"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0030",
+  "enqueued_at": 1797571949.7184684
+ },
+ {
+  "job_id": "A-629",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "job_types/_plan_jobs/star_ledger.py"
+  ],
+  "deletes": [],
+  "lines_added": 1867,
+  "lines_removed": 1168,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ledger truth: 46th star PDF-FRESH-CHECK U9 R28 genuine, 5/5 not graduated (confirmation owed); parse string source pins; render graduated/confirmation; regen ledger 46/8",
+  "enqueued_at": 1797572039.4668806
+ },
+ {
+  "job_id": "SWEEP-0038",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0030-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0012-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0015-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0019-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0022-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0026-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0035.md",
+   "hq/team_ravi/production-20261218-0035__production__0035.md",
+   "hq/team_ravi/testb-20261218-0035-2__testb__0035.md",
+   "hq/team_ravi/testb-20261218-0035-3__testb__0035.md",
+   "hq/team_ravi/testb-20261218-0035-4__testb__0035.md",
+   "hq/team_ravi/testb-20261218-0035-5__testb__0035.md",
+   "hq/team_ravi/testb-20261218-0035__testb__0035.md"
+  ],
+  "deletes": [],
+  "lines_added": 198,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]
