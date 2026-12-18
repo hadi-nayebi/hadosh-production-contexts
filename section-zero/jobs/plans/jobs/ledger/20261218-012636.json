@@ -1,0 +1,41 @@
+[
+ {
+  "job_id": "TLDR-0123d",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2142.lock",
+   "hq/inbox_ravi/r-2142.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 386,
+  "lines_removed": 333,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake0123 note r-2142 + star ledger 47 + hourly",
+  "enqueued_at": 1797575144.4479258
+ },
+ {
+  "job_id": "TLDR-0122b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0122-resp.md",
+   "hq/lane_wakeup/Context/20261218-0122-resp.session.log",
+   "job_types/_later/OPS-LANE-RESPOND.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0122 resp",
+  "enqueued_at": 1797575174.763552
+ }
+]

@@ -10,3 +10,4 @@ Context 1840 resp_bind HQ resp path derived from TLDR stem not actual TEST resp,
 - deliverable check parts fail lane-pair session log lesson_exit resp_bind A-566 | L×I=6
 resp bind check derivation | L×I=4
 respond deliverable binding: resp session log missing and a-lines routed without owned item seal SUBMITTED, lane-pair/resp_bind exit 1 (Context 0108, OPS-LANE-RESPOND-noema-R14) L×I=6
+respond redo binding: resp session log/team_post/HQ pointer missing in tree seals SUBMITTED, lane-pair/resp_bind exit 1 (Context 0122, OPS-LANE-RESPOND-noema-R14-R) L×I=6
