@@ -173,6 +173,13 @@ critique:
   note: 'Context 0037 critique fallback pass3: audit HELD p2 C2 depends_on PDF-STAMP80-U6-ravi-R1 CANCELLED and PDF-APPLY-U6-ravi-R5 INVALIDATED (inputs can never arrive), C32 hadi_verdict None, C38 held_minutes None, C43 maker_run None; held_on itself says release needs re-pin to PDF-STAMP80-U6-ravi-R10 DONE carrying Hadi U6 feedback item1, and R10 is itself HELD awaiting blind-safe raised PDF + fresh-check >=80; inputs feedback/segments/pages exist, objective distinct arrows item U6-20261214-1920-item1, but round cannot run as minted until repin/remint'
   side: ravi
   pass2_by_fallback: true
+- pass: 4
+  by: TestB
+  at: '2026-12-18T06:11:28+00:00'
+  verdict: flagged
+  note: 'TestB 0110 fallback pass4: audit HELD p3 C2 deps PDF-STAMP80-U6-ravi-R1 CANCELLED + PDF-APPLY-U6-ravi-R5 INVALIDATED, C32/C38/C43 None, held_on re-pin to PDF-STAMP80-U6-ravi-R10 which is itself HELD and not in depends_on, before storyboard-v4 scene-lines exit 1 (no scene lines vs SEGMENT-U6-ravi-PROD), allowed_pages all, pair noema-R6 HELD same chain flagged 0107; remint/repin when stamp chain live on raised sha (A-669)'
+  side: ravi
+  pass2_by_fallback: true
 minted_by: ravi
 held_since: '2026-12-17T21:09:53+00:00'
 held_count: 2

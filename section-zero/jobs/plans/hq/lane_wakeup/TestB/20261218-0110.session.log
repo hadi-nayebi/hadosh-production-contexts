@@ -1,0 +1,12 @@
+session_id: b7be41ed-1b2b-4490-a47a-7df449348d24
+01:10:59 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + asks seen/open/lens growth
+01:10:59 step 1 EXIT 0 fetch 6c47069bb8, asks open 78 lines, lens growth
+01:10:59 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0110 --side ravi --claim
+01:11:14 step 2 EXIT 5 CRITIQUE-FALLBACK PDF-APPLY-U6-ravi-R6 pass4, 3 owe, resp-debt2, mint-on-empty5 lead-only
+01:11:14 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-APPLY-U6-ravi-R6
+01:11:28 step 3 EXIT 0 audit HELD C2 dead deps R1 CANCELLED R5 INVALIDATED C32/C38/C43 None; scene-lines exit1
+01:11:28 DECIDE flagged: held_on re-pin to R10 HELD not in depends_on, allowed_pages all, pair noema-R6 same chain flagged 0107
+01:11:28 step 4 RUN mint_critique record PDF-APPLY-U6-ravi-R6 --pass 4 --by TestB --side ravi --fallback --verdict flagged
+01:11:38 step 4 EXIT 0 pass4 flagged recorded 06:11:28Z
+01:11:38 step 5 RUN write TLDR + jobcommit TLDR-B0110
+01:11:42 step 5 EXIT 0 TLDR written 94 lines, 78 open asks
