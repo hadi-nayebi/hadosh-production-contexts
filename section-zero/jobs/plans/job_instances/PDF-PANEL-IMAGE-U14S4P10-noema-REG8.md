@@ -124,7 +124,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U14S4P10-noema-REG8
 type_version: 11
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG8 (graduated PDF-PANEL-IMAGE re-tested at the current type version v11; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-14 S4 P10 brief + prompt from DONE PDF-SEG-DRAFT-U14S4-ravi-PROD (beat B107.4, one balloon); earlier PANEL-IMAGE rounds on unit-14: U14S2P5 REG4 only, never the closing panel. Owed work: production
@@ -164,12 +164,12 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: noema-pipeline-next2155
+claimed_at: '2026-12-18T01:29:32+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
+done_at: '2026-12-18T01:29:32+00:00'
 own_minutes: ''
 attempts: 0
 side: noema
@@ -238,6 +238,10 @@ critique:
 history:
 - 2026-12-17T22:37:31+00:00 PLANNED->PENDING minted
 - 2026-12-18T00:49:06+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next2040
+- 2026-12-18T01:29:32+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next2155
+- 2026-12-18T01:29:32+00:00 CLAIMED->RUNNING
+- 2026-12-18T01:29:32+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8/P10.png
+seal_output: plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8/P10.png
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

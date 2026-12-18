@@ -1,0 +1,3 @@
+instance: PDF-PANEL-IMAGE-U14S4P10-noema-REG8
+result: P10 plate generated attempt 1, viewed cold flat comic ink dark workshop, plain wooden table fills lower frame, one small shallow tray at centre glowing warmly with light pooling on tabletop and tray lifted slightly holding a miniature glowing landscape, workshop behind in quiet shadow, no text/lettering/people/collage; upper workshop carries tools/shelves/books and table props mug/scroll/glasses (busy behind balloon zone, reviewer to judge); counted_overlays [] so P10.png byte-identical to plate, blank mask; skill_sha empty disclosed regression no star; image_sha 202e424dddc259a4b977596073dec4b60637447f2ee20d9cb11f7ca73e15bfa0
+maker: noema-pipeline-next2155
