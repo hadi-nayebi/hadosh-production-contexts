@@ -10,6 +10,12 @@ One table both leads answer from, computed from git instance stamps only:
                (timestamped filenames), labelled proxy, not gap units.
 Events counted in the window: ->CLAIMED (started), ->SUBMITTED (sealed),
 ->DONE, ->REJECTED, per bucket x side. Plus current CLAIMABLE/CLAIMED depth.
+SUPERVISING line (C417): current window vs the immediately prior window of
+the same length, per angle (production done, graduation done, gap units,
+production+graduation starts, peak parallel), each marked up/down/equal and
+summed as improved-in-N-of-M -- supervising effectiveness is a measured
+comparison between consecutive windows, never a narrative claim. A bucket
+with no instrument (gap stamps absent) reads n/a and leaves the denominator.
 PARALLEL line (C417): claimed-now total, distinct named claimers holding
 them, distinct named claimers who claimed in the window, and peak concurrent
 active instances in the window (active = ->CLAIMED until the next
@@ -253,7 +259,35 @@ def render(plans, minutes, now, cov="auto"):
     # as a both-leads rate. Unknown-side legacy rows do not cure one-sidedness.
     gap_one_sided = [side for side, n in gap_sides.items()
                      if n and not gap_sides["ravi" if side == "noema" else "noema"]]
+    # C417 supervising: same-length prior window, computed from the same stamps
+    p_end = start - dt.timedelta(seconds=1)
+    p_start = p_end - dt.timedelta(minutes=minutes) + dt.timedelta(seconds=1)
+    p_counts, _pd, _pt, _pw, _pc, p_par = collect(plans, p_start, p_end)
+    p_stamps = gap_stamps(plans, p_start, p_end)
+    def _done(c, b): return sum(c[(b, s, "DONE")] for s in ("noema", "ravi", "pool"))
+    def _starts(c): return sum(c[(b, s, "CLAIMED")] for b in ("production", "graduation")
+                               for s in ("noema", "ravi", "pool"))
+    angles = [("production done", prod_done, _done(p_counts, "production")),
+              ("graduation done", grad_done, _done(p_counts, "graduation")),
+              ("gap units", None if stamps is None else gap_n,
+               None if p_stamps is None else len([r for r in p_stamps if not r.get("malformed")])),
+              ("starts", _starts(counts), _starts(p_counts)),
+              ("peak parallel", par["peak_active"], p_par["peak_active"])]
+    scored = [(n, c, q) for n, c, q in angles if c is not None and q is not None]
+    improved = sum(1 for _n, c, q in scored if c > q)
+    sup_line = (f"SUPERVISING (current vs prior {minutes} min): " + " · ".join(
+        f"{n} n/a (uninstrumented)" if c is None or q is None else
+        f"{n} {c} vs {q} {'↑' if c > q else '↓' if c < q else '='}"
+        for n, c, q in angles)
+        + f" — improved in {improved}/{len(scored)} angles")
     per_h = 60.0 / minutes
+    def _rate(b, side): return counts[(b, side, "DONE")] * per_h
+    bucket_line = ("Buckets done/h by side: "
+        f"production ravi {_rate('production','ravi'):g} noema {_rate('production','noema'):g} · "
+        f"graduation ravi {_rate('graduation','ravi'):g} noema {_rate('graduation','noema'):g} · "
+        + ("gap uninstrumented" if stamps is None else
+           f"gap ravi {gap_sides['ravi'] * per_h:g} noema {gap_sides['noema'] * per_h:g} "
+           f"unknown {gap_unknown * per_h:g}"))
     claimable = sum(depth[("production", s, "CLAIMABLE")] for s in ("noema", "ravi", "pool"))
     cov_src = "given"
     if prod_done == 0 and cov == "auto": cov, cov_src = load_coverage(plans, now)
@@ -291,6 +325,7 @@ def render(plans, minutes, now, cov="auto"):
           + " (active = claim stamp to submit/block/done stamp; claimed_by is last claimer, so claimer counts are a floor)",
           ] + ([f"RED malformed history stamps (unparseable or naive, not counted): {par['bad_hist']}"]
                if par.get("bad_hist") else []) + [
+          sup_line, bucket_line,
           "", "DONE by type in window: " + (", ".join(f"{t} ({b}) {n}" for n, b, t in done_types) or "none"),
           "", "By worker side (claimed_by, n-2265: instance side != worker side;",
           "claimed_by is the last claimer, Reviews/Learning claimers are ambiguous):",
@@ -367,6 +402,14 @@ def selftest():
         assert "distinct named claimers claiming in window 2 + 1 unnamed claim(s)" in s, s
         assert "peak concurrent active instances in window 2" in s, s
         assert "(1 stale open interval(s) excluded" in s, s   # f must not inflate peak to 3
+        # C417 supervising plants: prior window 20:45-21:44 holds only f's
+        # 21:00 claim (start, stale-open so peak 0); current prod/grad done
+        # 1/0, starts a+e=2 (d unknown bucket excluded), peak 2; gap uninstrumented leaves denominator
+        assert "SUPERVISING (current vs prior 60 min): production done 1 vs 0 ↑" in s, s
+        assert "graduation done 0 vs 0 =" in s and "gap units n/a (uninstrumented)" in s, s
+        assert "starts 2 vs 1 ↑" in s and "peak parallel 2 vs 0 ↑" in s, s
+        assert "improved in 3/4 angles" in s, s
+        assert "Buckets done/h by side: production ravi 1 noema 0 · graduation ravi 0 noema 0 · gap uninstrumented" in s, s
         assert worker_side("Execute-1655") == "noema" and worker_side("Reviews-1") == "ambiguous"
         assert worker_side("") == "unknown" and worker_side("noema-queueR99") == "noema"
         # objquest114 plant: naive/unparseable history stamps must not crash
@@ -450,7 +493,7 @@ def selftest():
         assert check_fresh(d, 20, now)[0] == 2          # unparseable
         genfile("2026-12-16T23:40:00Z")
         assert check_fresh(d, 20, now)[0] == 3          # future generation
-        print("hourly_rates selftest 31/31 PASS")
+        print("hourly_rates selftest 36/36 PASS")
     finally:
         shutil.rmtree(d)
 

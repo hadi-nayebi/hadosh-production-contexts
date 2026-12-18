@@ -1,0 +1,17 @@
+session_id: prod-worker-20261217-2126-c7a1
+21:26:57 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + read OPS-LANE-WAKEUP.md
+21:27:00 step 1 EXIT 0 FETCH_HEAD f9ec0273e batch 21:26:33
+21:27:05 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+21:27:06 step 2 EXIT 0 open asks listed, lens production
+21:27:20 step 3 RUN cat 20261217-2120.md + resp head
+21:27:20 step 3 EXIT 0 prev pair present, no resp-debt
+21:27:37 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2126 --side ravi --run-kind production --claim
+21:27:42 step 4 EXIT 4 NONE claimable, SKIPPED OPS-LANE-WAKEUP-noema-R8 side, blocked own U12-R101/U8-R17, WARN unreadable x10, kill-scan undecided x3 noema
+21:28:06 step 5 RUN grep lifecycle SUBMITTED/IN_REVIEW/CLAIMABLE production + blocked own
+21:28:06 step 5 EXIT 0 SUBMITTED U6-R20 + unreadable LEGIBILITY-U9-R20, IN_REVIEW 2 ravi, CLAIMABLE production 0
+21:28:20 step 6 RUN grep PIPELINE production/calibration holds
+21:28:20 step 6 EXIT 0 PROD held C173 calibration, caught up graduation bottleneck
+DECIDE picked none caught up, no MINT ask; reviews owed to agent actions
+21:28:37 step 7 RUN asks.py suggest unreadable + grep asks.jsonl unreadable
+21:28:40 step 7 EXIT 0 A-582 already covers same 10 unreadable, no duplicate ask
+DECIDE write MINIMAL TLDR + session log, jobcommit TLDR-P2126

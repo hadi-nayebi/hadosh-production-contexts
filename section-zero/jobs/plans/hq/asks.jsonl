@@ -3799,3 +3799,4 @@
 {"ev": "add", "id": "A-585", "job": "sz-tldr-5min", "kind": "MINT", "resp": "production", "what": "Held reservoir 43/46 ravi held lack skill_sha pre-gate; delete+remint as each unholds", "evidence": "sprint2106d CAL2 batch same flaw reminted pinned; gate TLDR-2016b exists", "concept": "C430", "ts": "2026-12-18T02:27:46Z"}
 {"ev": "close", "id": "A-548", "evidence": "TLDR-2106b", "ts": "2026-12-18T02:28:07Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T02:29:31Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T02:29:56Z"}
