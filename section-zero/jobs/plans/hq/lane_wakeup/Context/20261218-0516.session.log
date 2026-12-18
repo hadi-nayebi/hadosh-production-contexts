@@ -1,0 +1,23 @@
+session_id: 76c43a7a-069e-43d8-88a3-a70389f5549f
+05:16:39 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:16:40 step 1 EXIT 0 fresh git fetched
+05:16:50 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+05:16:50 step 2 EXIT 0 seen
+05:16:50 step 3 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+05:16:50 step 3 EXIT 0 communication
+05:16:59 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+05:16:59 step 4 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context
+05:17:05 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0516 --side ravi --claim
+05:17:11 step 5 EXIT 0 kill-scan undecided PDF-PANEL-IMAGE-U7S2P3-noema-REG1: side=noema scanner side=ravi past kill_at 2026-12-18T08:48:02+00:00 — owner side kills its own (r-1294)
+05:17:20 DECIDE cross-review pick, worker does not stamp; rerun checks + sample claims
+05:17:20 step 6 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-CONTEXT-U11S5-noema-REG16
+05:17:23 step 6 EXIT 0 check context_pack exit 0
+05:17:44 step 7 RUN grep -n B098 plans/context/units/unit-11/TRANSCRIPT_LOCKED.md
+05:17:44 step 7 EXIT 0 22:| B098 | A prompt is a direction too. When you give one to an AI assistant, it lands in the model's context window, everything the model is reading right now
+05:17:44 step 8 RUN python3 -c 
+import json; d=json.load(open('plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json')); print(json.dumps(d,indent=1)[:4000])
+05:17:44 step 8 EXIT 0 {
+05:17:49 step 9 RUN python3 -c 
+import json; d=open('plans/context/STANDARDS.draft.json').read(); print([k for k in ['T1','T2','V1','V2','V5','V7'] if k in d])
+05:17:49 step 9 EXIT 0 ['T1', 'T2', 'V1', 'V2', 'V5', 'V7']
+05:18:23 step 10 RUN python3 plans/context/jobcommit.py TLDR-0516 Context-0516-cross-review-REG16 --files plans/hq/lane_wakeup/Context/20261218-0516.md plans/hq/lane_wakeup/Context/20261218-0516.session.log --author ravi

@@ -1,0 +1,12 @@
+session_id: sz-testb-20261218-0516-worker
+05:17:15 step 1 RUN git fetch muse/sz-jobs; asks seen/open/lens --job sz-testb-lane-tldr
+05:17:25 step 1 EXIT 0 fetch FETCH_HEAD e896c8a948; asks seen/open/lens done, lens=communication
+05:17:25 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0516 --side ravi --claim
+05:17:48 step 2 EXIT 0 REVIEW fallback PDF-SEG-DRAFT-U7S1-noema-REG1 repeat, no side stamp, 5 UNIT-PDF mint-on-empty lead-only
+05:17:48 step 3 RUN inspect instance/partner/draft; rerun deliverable checks
+05:18:25 step 3 EXIT 2 checks 4/5 exit 0, check2 balloons_effects_briefs exit2 quoting (A-153), verbatim PASS, REG1 SUBMITTED no side stamp, partner ravi-REG1 DONE
+05:18:25 DECIDE third repeat (0510/0513/0516) of stamp-blocked fallback review: content verdict-yes (P1/B066 P2/B067, axis floor area+age both panels) but stamp blocked until noema side_review lands (A-752); worker never stamps; no duplicate ask
+05:18:49 step 4 RUN write TLDR plans/hq/lane_wakeup/TestB/20261218-0516.md
+05:18:49 step 4 EXIT 0 TLDR written
+05:18:49 step 5 RUN python3 plans/context/jobcommit.py TLDR-B0516 --files TLDR session.log --author ravi
+05:19:01 step 5 EXIT 0 jobcommit TLDR-B0516 queued
