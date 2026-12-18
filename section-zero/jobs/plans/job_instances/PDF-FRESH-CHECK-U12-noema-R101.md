@@ -82,8 +82,9 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U12-noema-R101
 type_version: 12
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'standards pin drift: minted video_json_sha cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d != head plans/context/STANDARDS.draft.json sha256 183d4a336ca8c6d6fd3123d103bc56937c4d072971ea3ab834b20a0e359d5171;
+  blind check exit 1 hash mismatch; pdf/transcript/segments/panel_map/record pins all match; reactivate-with-change must refresh standards pin (both R101 copies) before rerun'
 objective: 'PDF-FRESH-CHECK star-farm round R101 v12, noema side, real owed work: independently score the current V44 unit-12 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf (sha256
   a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd, PatrickHand-only per pdffonts) against transcript and standards. No two-sided fresh check exists on this sha: PDF-FRESH-CHECK-U12-ravi-R15
   ran one-sided (its noema copy was deleted at 14:56 for a self-recorded pass 2), so it can never star. Aspect: mid-arc unit - judge carry-in from unit-11 and carry-out to unit-13 on the first and last
@@ -115,7 +116,7 @@ deadline: ''
 claimed_by: Learning-0937
 claimed_at: '2026-12-18T14:51:34+00:00'
 maker_run: ''
-held_since: ''
+held_since: '2026-12-18T14:59:22+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -169,6 +170,9 @@ history:
 - 2026-12-17T20:33:34+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:43:27.970426+00:00 PENDING->CLAIMABLE inputs ready (pass2 moved into front matter r-1970; was appended to body, picker-invisible)
 - 2026-12-18T14:51:34+00:00 CLAIMABLE->CLAIMED by Learning-0937
+- '2026-12-18T14:59:22+00:00 CLAIMED->BLOCKED standards pin drift: minted video_json_sha cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d != head plans/context/STANDARDS.draft.json sha256
+  183d4a336ca8c6d6fd3123d103bc56937c4d072971ea3ab834b20a0e359d5171; blind check exit 1 hash mismatch; pdf/transcript/segments/panel_map/record pins all match; reactivate-with-change must refresh standards
+  pin (both R101 copies) before rerun'
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
