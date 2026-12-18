@@ -1,0 +1,16 @@
+session_id: 3e71850c-38dc-4b7c-b99f-61ff6c7cdf96
+08:15:42 step 1 RUN cd polish; date; ls OPS-LANE-WAKEUP/lane_wake; env session
+08:15:42 step 1 EXIT 0 stamp 20261218-0815 session found
+08:16:00 step 2 RUN ls lane_wakeup/TestB; cat OPS-LANE-WAKEUP.md
+08:16:00 step 2 EXIT 0 v15 read; previous 0813 paired
+08:16:11 step 3 RUN git fetch muse/sz-jobs; asks seen/open/lens; lane_wake claim TestB
+08:16:20 step 3 EXIT 0 fetch 999fd7b7b8 asks seen/open lens=growth
+08:16:20 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0816 --side ravi --claim
+08:16:35 step 4 EXIT 4 NONE claimable 5 UNIT-PDF lead-only 1 noema 1 awaiting side_review 1 own-side SUBMITTED
+08:16:35 step 5 RUN grep lifecycle skipped instances; tail open asks
+08:16:58 step 5 EXIT 0 skipped lifecycles verified SUBMITTED/SUBMITTED/CLAIMABLE-noema; 102 open asks A-720 repeat
+08:16:58 DECIDE picked none is mint/lane-map fault repeat A-720/A-37, no new ask for a repeat
+08:16:58 step 6 RUN write TLDR 20261218-0816.md
+08:16:58 step 6 EXIT 0 TLDR written
+08:16:58 step 7 RUN jobcommit TLDR-B0816
+08:17:13 step 7 EXIT 0 jobcommit queued TLDR-B0816
