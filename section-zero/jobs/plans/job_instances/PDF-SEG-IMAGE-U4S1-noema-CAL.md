@@ -199,6 +199,12 @@ critique:
   verdict: flagged
   note: 'pass2 audit2106: C46 sources unpinned (draft.json + P1-P4 png/provenance path-only, no sha) so input identity not locked; HELD on CAL producers; fix = repin every source {path,sha} both copies or remint, never clean-pass'
   side: ravi
+- pass: 3
+  by: Context
+  at: '2026-12-18T02:42:32+00:00'
+  verdict: flagged
+  note: 'pass3: audit HELD p2 C9 pinned v12 < current v13, C46 draft/panel sources unpinned (no sha); partner ravi-CAL DONE at v11, noema copy HELD on own draft+panel deps; held_on exact, objective/priority ok; remint/repin pair at v13 same pinned inputs before CLAIMABLE'
+  side: ravi
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

@@ -1,0 +1,85 @@
+[
+ {
+  "job_id": "TLDR-P2139",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-2139.md",
+   "hq/lane_wakeup/Production/20261217-2139.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 86,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2139 critique CAL3 duplicate",
+  "enqueued_at": 1797561736.5682292
+ },
+ {
+  "job_id": "TLDR-2139",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-2138-resp.md",
+   "hq/lane_wakeup/TestB/20261217-2138-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2138 blocked",
+  "enqueued_at": 1797561739.95072
+ },
+ {
+  "job_id": "ENG-critique-21423249",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U4S1-noema-CAL.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-IMAGE-U4S1-noema-CAL",
+  "enqueued_at": 1797561753.056938
+ },
+ {
+  "job_id": "GAPS-2136a",
+  "author": "ravi",
+  "files": [
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "row33 C179/C110 HELD/BLOCKED held_on gate local, A-592 land",
+  "enqueued_at": 1797561765.9416268
+ },
+ {
+  "job_id": "SWEEP-2143",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2083.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

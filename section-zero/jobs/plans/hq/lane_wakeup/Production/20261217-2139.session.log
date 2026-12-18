@@ -1,0 +1,16 @@
+session_id: prod-worker-20261217-2139-b8e2
+21:39:22 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+21:39:35 step 1 EXIT 0 asks seen/open 48 repeated, lens allocation
+21:39:35 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2139 --side ravi --run-kind production --claim
+21:39:52 step 2 EXIT 5 critique pass1 PDF-PANEL-IMAGE-u4p2-P1-noema-CAL3, blocked own U12-R101/U8-R17
+21:39:52 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-u4p2-P1-noema-CAL3
+21:40:41 step 3 EXIT 0 audit PENDING p0 clean; 6/6 source blob pins match, standards_sha 64 matches sha256, pair same input v11 current
+21:40:41 DECIDE critique verdict clean pass1
+21:40:41 step 4 RUN python3 plans/core/jobs/jobs.py critique PDF-PANEL-IMAGE-u4p2-P1-noema-CAL3 --pass 1 --by Production --side ravi --verdict clean --note ...
+21:42:06 step 4 EXIT 1 critique pass1 refused already recorded (sprint2130b-mint clean 21:40 per TestB-2138 log); duplicate assignment A-380
+21:42:06 step 5 RUN grep lifecycle SUBMITTED/IN_REVIEW counts
+21:42:06 step 5 EXIT 0 SUBMITTED 1 LEGIBILITY-U9-noema-R20, IN_REVIEW 1 SEG-DRAFT-U4S1-ravi-CAL2
+21:42:06 DECIDE picked none critique verified clean, no re-record, no new ask (A-380/A-543/A-549 open)
+21:42:06 step 6 RUN write TLDR 20261217-2139.md + append open asks
+21:42:15 step 6 EXIT 0 TLDR written with 48 open asks
+21:42:16 step 7 RUN python3 plans/context/jobcommit.py TLDR-P2139 "Production 2139 critique CAL3 duplicate" --files plans/hq/lane_wakeup/Production/20261217-2139.md plans/hq/lane_wakeup/Production/20261217-2139.session.log plans/hq/asks.jsonl --author ravi
