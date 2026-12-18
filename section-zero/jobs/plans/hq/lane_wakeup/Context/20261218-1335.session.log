@@ -1,0 +1,18 @@
+session_id: ctxw-20261218-1335-8c4e26de
+13:35:39 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+13:35:41 step 1 EXIT 0 fresh git fetched
+13:35:47 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+13:35:47 step 2 EXIT 0 asks seen
+13:35:47 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+13:35:47 step 3 EXIT 0 asks open saved
+13:35:47 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+13:35:48 step 4 EXIT 0 lens printed
+13:35:52 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1335 --side ravi --claim
+13:36:08 step 5 EXIT 4 lane_wake result in scratch
+13:36:14 step 6 RUN grep -l lifecycle SUBMITTED/IN_REVIEW plans/job_instances/*.md; asks ids extract
+13:36:15 step 6 EXIT 0 owed review scan done
+13:36:15 DECIDE picked none exit4, TLDR minimal, repeat asks A-962/A-852 not reworded
+13:36:27 step 7 RUN write TLDR plans/hq/lane_wakeup/Context/20261218-1335.md
+13:36:27 step 7 EXIT 0 TLDR written
+13:36:31 step 8 RUN python3 plans/context/jobcommit.py TLDR-1335 "Context wakeup 1335 picked none exit4" --files plans/hq/lane_wakeup/Context/20261218-1335.md plans/hq/lane_wakeup/Context/20261218-1335.session.log plans/hq/asks.jsonl --author ravi
+13:36:32 step 8 EXIT 0 jobcommit done
