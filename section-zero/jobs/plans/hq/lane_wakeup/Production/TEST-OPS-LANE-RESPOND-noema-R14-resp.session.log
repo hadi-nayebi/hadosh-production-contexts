@@ -1,4 +1,5 @@
-session_id: noema-respond-20261218-0107-r14
-01:07:18 step 1 RUN targeted scan 281 no movable Ravi seal, PENDING 0, claim OPS-LANE-RESPOND-noema-R14 CLAIMABLE pri10
-01:07:18 step 2 EXIT 0 pins 5/5 oid exact, report+worker log at head, FINAL100 pass2 flagged recorded HELD
-01:07:18 DECIDE accept exit pass lesson none picked-none allocation fault not worker fault
+session_id: learning-0107-agent-r14r
+01:14 step 1 RUN lane_wake Learning claim OPS-LANE-RESPOND-noema-R14-R, claim landed d05619e7 via gh_batch
+01:16 step 2 RUN materialize Production 20261218-0015 report + worker log + FINAL100 instance from fresh tree fa9a2678, pins 5/5 exact
+01:17 step 3 EXIT 0 critique pass2 flagged present on PDF-FINAL100-U11-noema-R21, lifecycle HELD
+01:18 DECIDE accept exit pass lesson none picked-none allocation fault; a1-a3 done queued RESP-Learning-0107 (redo fixes routed-no-owned-item), team post + HQ pointer bound to 20261218-0015 accept, resp session log present (redo fixes missing log)
