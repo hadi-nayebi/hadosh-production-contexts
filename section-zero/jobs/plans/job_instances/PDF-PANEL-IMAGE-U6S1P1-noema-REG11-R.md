@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R
 type_version: 13
-lifecycle: DONE
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'REGRESSION/quality round REG11 (graduated PDF-PANEL-IMAGE re-tested at current type v13, first v13 round; run_kind test, no star, accept_output false). Input: unit-06 S1 P1 brief + prompt from
   DONE PDF-SEG-DRAFT-U6S1-ravi-PROD (beat B057), identical both sides. Why now: PDF-FRESH-CHECK-U6 R49 pair DONE on raised PDF sha 10ad5e30f6e6 (done 0.462 ravi / 0.452 noema-R) fails P1 on both sides with
@@ -276,6 +276,8 @@ history:
 - '2026-12-18T20:38:17+00:00 IN_REVIEW->IN_REVIEW review reassigned ravi-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-18T20:05:39+00:00, age 33m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 - 2026-12-18T21:35:39+00:00 IN_REVIEW->DONE
+- '2026-12-18T21:38:40+00:00 DONE->INVALIDATED A-1004/r-2276 invalid redo: inherited critique stamps predating mint (A-987), target_files point at non-R folder (A-1002), stale composition_ref_sha (A-991);
+  output does not count; REG12 clean pair reminted; delete whole after this lands'
 claimed_by: TestB-1501
 claimed_at: '2026-12-18T20:02:42+00:00'
 kill_at: '2026-12-18T20:22:42+00:00'

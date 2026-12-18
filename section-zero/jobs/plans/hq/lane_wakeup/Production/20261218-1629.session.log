@@ -1,0 +1,16 @@
+session_id: prod-worker-20261218-1629-68b5ea14
+16:29:57 step 1 RUN git fetch muse/sz-jobs (repo) + read OPS-LANE-WAKEUP v15/RESPOND v16 + prev 1621 pair
+16:29:57 step 1 EXIT 0 fresh ab15d19f0db9, prev paired, picked none caught up
+16:29:57 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; asks.py open; asks.py lens --next
+16:30:20 step 2 EXIT 0 seen ok, 185 open A-123..A-1007, lens truth
+16:30:20 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1629 --side ravi --run-kind production --claim
+16:31:01 step 3 EXIT 5 critique pass2 PDF-SEG-CONTEXT-U11S4-noema-REG18-R, resp-debt 3
+16:31:01 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-CONTEXT-U11S4-noema-REG18-R
+16:34:01 step 4 EXIT 0 audit p1 C3 no ravi-REG18-R; ravi REG18 DONE identical pins, deps DONE, inputs present
+16:34:01 DECIDE critique clean: redo completes pair, ravi-R would duplicate DONE copy
+16:34:01 step 5 RUN python3 plans/core/jobs/jobs.py critique PDF-SEG-CONTEXT-U11S4-noema-REG18-R --pass 2 --by Production --side ravi --verdict clean --note <evidence>
+16:35:30 step 5 EXIT 0 critique pass2 clean ENG-critique-16340209 queued
+16:35:30 step 6 RUN asks.py add WORKER mint_critique C3 redo-pair concept C430
+16:36:32 step 6 EXIT 0 ask A-1008 added
+16:36:32 step 7 RUN python3 plans/context/jobcommit.py TLDR-P1629 <what> --files TLDR session-log asks.jsonl --author ravi
+16:37:01 step 7 EXIT 0 jobcommit TLDR-P1629 queued (see output)

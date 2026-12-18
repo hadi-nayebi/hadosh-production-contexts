@@ -6356,3 +6356,12 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T21:34:16Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T21:34:50Z"}
 {"ev": "add", "id": "A-1008", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "truth", "what": "fix mint_critique audit C3 to accept a redo (-R) that completes a pair whose other-side copy is already DONE on identical input, instead of flagging no paired copy <other>-R", "evidence": "Production 1629 audit PDF-SEG-CONTEXT-U11S4-noema-REG18-R p1 C3:no paired copy ravi-REG18-R, but ravi REG18 DONE identical 3 pins, redo of KILLED noema REG18; pass2 clean recorded ENG-critique-16340209", "concept": "C430", "ts": "2026-12-18T21:35:33Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-18T21:38:36Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "production", "ts": "2026-12-18T21:38:37Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T21:39:20Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T21:39:23Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T21:39:38Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "truth", "ts": "2026-12-18T21:39:39Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T21:41:18Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T21:41:20Z"}
+{"ev": "add", "id": "A-1009", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "production", "what": "diagnose PDF-SEG-CONTEXT-U11S4-noema-REG18 KILLED past kill_at (no seal) and gate seal-or-handoff before claim expiry", "evidence": "glossary_link since 20:36Z fresh git 84f6226260 KILLED 20:52:58Z kill_at 20:46:17Z; C312/C023 already PARTIAL", "concept": "C312", "ts": "2026-12-18T21:41:37Z"}

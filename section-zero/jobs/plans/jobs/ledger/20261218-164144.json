@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "TLDR-P1629",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1629.md",
+   "hq/lane_wakeup/Production/20261218-1629.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1629 wakeup critique pass2 REG18-R clean, production caught up",
+  "enqueued_at": 1797629821.3889303
+ },
+ {
+  "job_id": "TLDR-B1631",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1631.md",
+   "hq/lane_wakeup/TestB/20261218-1631.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1631 critique REG12 pass1 clean, no claimable instance",
+  "enqueued_at": 1797629908.6718295
+ },
+ {
+  "job_id": "ENG-invalidate-21384019",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R",
+  "enqueued_at": 1797629922.2907197
+ },
+ {
+  "job_id": "SWEEP-1641",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1629-resp.md",
+   "hq/team_ravi/production-20261218-1638__production__1638.md"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

@@ -1,0 +1,18 @@
+session_id: sz-testb-20261218-1631-a62c4595
+16:32:15 step 1 RUN date; ls TestB; read OPS-LANE-WAKEUP.md v15; git fetch muse/sz-jobs
+16:32:15 step 1 EXIT 0 stamp 1631, prev 1619 picked-none exit4, fetch head 8543e2a767
+16:32:45 step 2 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+16:33:27 step 2 EXIT 0 asks seen/open 120 open oldest A-37 age 614 runs, lens allocation
+16:33:27 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1631 --side ravi --claim
+16:34:28 step 3 EXIT 5 CRITIQUE pass1 PDF-PANEL-IMAGE-U6S1P1-noema-REG12 offered, 3 rounds owe critique, resp-debt debt=1 oldest 1603, 5 UNIT-PDF lead-only left
+16:34:28 DECIDE do critique pass1 as picker directs; no claimable test instance, critique is the eligible work
+16:34:28 step 4 RUN mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S1P1-noema-REG12; read instance front matter
+16:35:25 step 4 EXIT 0 audit p1 clean; instance PENDING type v13 priority3 held_on empty, pair ravi-REG12 PENDING, critique pass1 already clean by a1004-worker 21:32:35Z pass2 owed Noema
+16:35:25 step 5 RUN jobs.py critique PDF-PANEL-IMAGE-U6S1P1-noema-REG12 --pass 1 --by TestB --side ravi --verdict clean
+16:37:00 step 5 EXIT 0 critique pass1 clean recorded by TestB (duplicate of a1004-worker pass1, engine queued ENG-critique-16353093); pass2 still owed Noema
+16:37:00 DECIDE findings F1 duplicate pass1 accepted [L:engine]/[L:picker] repeat A-691; F2 lead-only UNIT-PDF x5 repeat A-921; F3 resp-debt 1603
+16:37:00 step 6 RUN write TLDR 20261218-1631.md
+16:37:23 step 6 EXIT 0 TLDR written
+16:37:23 step 7 RUN OPS-LANE-WAKEUP deliverable1 check on 20261218-1631.md
+16:38:27 step 7 EXIT 0 deliverable1 check exit 0 (json-extracted check; first extraction mangled escapes exit1, control 1529/1619 also exit0 under correct extraction)
+16:38:27 step 8 RUN jobcommit TLDR-B1631 --files TLDR session-log --author ravi
