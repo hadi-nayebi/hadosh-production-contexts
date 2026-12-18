@@ -1,0 +1,23 @@
+session_id: prod-worker-20261218-1447-1797623272
+14:47:59 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+14:48:00 step 1 EXIT 0 d1ed1a6885 batch 14:47:37: 4 jobs (+127 -8 lines, 13 files) 
+14:48:00 step 2 RUN cat plans/hq/lane_wakeup/Production/20261218-1446.md
+14:48:00 step 2 EXIT 0 [WAKEUP · Production · MINIMAL] 1446 picked: none — lane_wake exit 4 NONE claimable, only candidate PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R skipped side noema != ravi; production caught up → gradua
+14:48:00 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+14:48:00 step 3 EXIT 0 seen 
+14:48:00 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+14:48:01 step 4 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+14:48:01 step 5 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+14:48:01 step 5 EXIT 0 allocation 
+14:48:06 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1447 --side ravi --run-kind production --claim
+14:48:14 step 6 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps SKIPPED PDF-PANEL-IM
+14:48:25 step 7 RUN python3 -
+14:48:25 step 7 EXIT 0 production {'DONE': 266, 'REJECTED': 5, 'INVALIDATED': 10, 'HELD': 37, 'CANCELLED': 5} held_on {'C173 calibration hold (production_holds.json, re-held 00:07 r-1447) + pinned typ': 2, 'C173 production hold on PDF-ASSEMBLE (calibration vs approved U1-U5; release: cu': 7, 'C173 production hold on PDF-P
+14:48:25 step 8 RUN bash -c ls plans/hq/lane_wakeup/Production/20261218-1446* plans/hq/lane_wakeup/Production/20261218-1443* 2>&1; grep -E "^(exit|lesson|diagnosis):" plans/hq/lane_wakeup/Production/20261218-1443-resp.md; cd ~/workspace/section-zero/repo && git log -1 --oneline FETCH_HEAD
+14:48:25 step 8 EXIT 128 plans/hq/lane_wakeup/Production/20261218-1443-resp.md plans/hq/lane_wakeup/Production/20261218-1443-resp.session.log plans/hq/lane_wakeup/Production/20261218-1443.md plans/hq/lane_wakeup/Production/20261218-1443.session.log plans/hq/lane_wakeup/Production/20261218-1446-resp.md plans/hq/lane_wakeup/P
+14:48:32 step 9 RUN bash -c grep -E "^(exit|lesson|diagnosis|decision|a[0-9]+):" plans/hq/lane_wakeup/Production/20261218-1446-resp.md; echo ---; cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+14:48:35 step 9 EXIT 0 decision: blocked — graduation, Ravi-main exit: none a1: routed Ravi-main a2: routed Ravi-main a3: routed Ravi-main a4: routed Ravi-main a5: routed Ravi-main --- 8335f81fbe batch 14:48:28: 2 jobs (+83 -0 lines, 6 files) 
+14:48:52 DECIDE picked none exit4; production caught up (claimable0 submitted0, HELD37 C173); no new ask, R28 pass2 landed, R29/R16 pass2 + resp-debt already open
+14:48:52 step 10 RUN write TLDR 20261218-1447.md
+14:48:52 step 10 EXIT 0 TLDR written
+14:49:01 step 11 RUN python3 plans/context/jobcommit.py TLDR-P1447 Production-1447-picked-none --files plans/hq/lane_wakeup/Production/20261218-1447.md plans/hq/lane_wakeup/Production/20261218-1447.session.log plans/hq/asks.jsonl --author ravi
