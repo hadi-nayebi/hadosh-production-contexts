@@ -158,6 +158,29 @@ def write(path, fm, body):
     if isinstance(fm, dict) and "lifecycle" in fm and (not str(fm.get("instance_id") or "").strip()
                                  or not str(fm.get("type_id") or "").strip()):  # lifecycle = instance; type files (type_id, no lifecycle) exempt
         raise SystemExit(f"{path}: instance with no {'instance_id' if not str(fm.get('instance_id') or '').strip() else 'type_id'} identity mark — deps, star and review key on instance_id/type_id; use mint so the identity lands on the instance")
+    # GAPS-1036 C422/C110: the ownership mark (side + run_kind), when
+    # present, must be readable at write(). Census 2026-12-18 10:36:
+    # 1110 instances, side values ravi/noema/pool only, run_kind
+    # test/production/adopted only, every non-legacy state carries
+    # both; side missing 30 + run_kind missing 80 are legacy
+    # DONE/INVALIDATED, and side-only / neither are real legacy mint
+    # shapes (SIDED1 kill-scan fixture) -- those stay allowed, forcing
+    # them would rewrite history and break mint callers. But planted
+    # write() with side=mars, run_kind=banana, and run_kind=test with
+    # no side all landed: a garbage side is pickable by neither team,
+    # a garbage run_kind is uncountable by star/production lines
+    # (streams 1/3/6), and run_kind-without-side bypasses mint's own
+    # r-1025 refusal through the write() door. The 5 adopted DONE
+    # (Hadi-approved U1-U5, no side) stay exempt on side.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        _side = str(fm.get("side") or "").strip()
+        _rk = str(fm.get("run_kind") or "").strip()
+        if _rk and _rk not in ("test", "production", "adopted"):
+            raise SystemExit(f"{fm.get('instance_id')}: run_kind {_rk!r} is not test|production|adopted — a job must name which mint line it belongs to; use mint so side+run_kind land on the instance")
+        if _side and _side not in ("ravi", "noema", "pool"):
+            raise SystemExit(f"{fm.get('instance_id')}: side {_side!r} is not ravi|noema|pool — a job on a garbage side is pickable by neither team; use mint so side+run_kind land on the instance")
+        if _rk and _rk != "adopted" and not _side:
+            raise SystemExit(f"{fm.get('instance_id')}: run_kind {_rk!r} with no side — a line job naming no team is pickable by neither side; use mint so side+run_kind land on the instance")
     # GAPS-0036 C110: unknown lifecycle never lands through the engine.
     # Census 2026-12-18 00:36: 1021 instances, 1 PUSH80-BUILT
     # (PDF-ASSEMBLE-U11-ravi-PUSH80, hand-written) -- no OK_NEXT exit, so
@@ -3089,6 +3112,17 @@ def selftest():
     ok += expect_fail(write, _wp9, {"type_id": " ", "instance_id": "IDENTMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"]}, "body")  # blank type_id refused
     assert not os.path.exists(_wp9); ok += 1  # refusals wrote nothing
     write(_wp9, {"type_id": "T-FIXTURE", "instance_id": "IDENTMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"]}, "body"); ok += 1  # identified instance lands
+    # GAPS-1036 C422/C110: ownership mark readable at write()
+    _wp10 = os.path.join(_tf.mkdtemp(), "OWNMARK.md")
+    _own = {"type_id": "T-FIXTURE", "instance_id": "OWNMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"]}
+    ok += expect_fail(write, _wp10, dict(_own, side="mars", run_kind="test"), "body")  # garbage side refused
+    ok += expect_fail(write, _wp10, dict(_own, side="ravi", run_kind="banana"), "body")  # garbage run_kind refused
+    ok += expect_fail(write, _wp10, dict(_own, run_kind="test"), "body")  # run_kind without side refused
+    ok += expect_fail(write, _wp10, dict(_own, run_kind="production"), "body")  # production without side refused
+    assert not os.path.exists(_wp10); ok += 1  # refusals wrote nothing
+    write(_wp10, dict(_own, side="pool", run_kind="production"), "body"); ok += 1  # complete ownership mark lands
+    write(_wp10, dict(_own, side="ravi"), "body"); ok += 1  # side-only legacy shape lands
+    write(_wp10, dict(_own, run_kind="adopted"), "body"); ok += 1  # adopted no-side lands
     # BACKLOG-W2: ESCALATED exits — rehold to HELD (exact held_on note, strikes reset)
     # and kill to INVALIDATED with reason; reasonless both refused, nothing mutated.
     _er = {"type_id": "T-FIXTURE", "instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}
@@ -3489,7 +3523,7 @@ def selftest():
     for _t, _v in (("RT-A", 3), ("RT-B", 1)):
         write(os.path.join(TYPES, "rel", _t + ".md"), {"type_id": _t, "version": _v}, "# t\n")
     def _held(iid, t, v, **kw):
-        f = {"instance_id": iid, "type_id": t, "type_version": v, "lifecycle": "HELD", "run_kind": "production",
+        f = {"instance_id": iid, "type_id": t, "type_version": v, "lifecycle": "HELD", "run_kind": "production", "side": "pool",  # GAPS-1036 fixture ownership mark
              "held_on": f"{t} not graduated (star ledger)", "release_when": f"graduated:{t}", "source": []}
         f.update(kw); write(inst_path(iid), f, "# b\n")
     _held("REL-A", "RT-A", 3); _held("REL-B", "RT-B", 1); _held("REL-STALE", "RT-A", 2)

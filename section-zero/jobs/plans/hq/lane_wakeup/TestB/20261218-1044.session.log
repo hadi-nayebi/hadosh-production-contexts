@@ -1,0 +1,14 @@
+session_id: sz-testb-20261218-1044-1797608721
+10:45:30 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+10:45:36 step 1 EXIT 0 FETCH_HEAD ce15fb3dfc
+10:45:46 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+10:45:48 step 2 EXIT 0 asks seen/open/lens read
+10:45:58 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1044 --side ravi --claim
+10:46:50 step 3 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+10:46:58 step 4 RUN census lifecycles in plans/job_instances + R49 fm
+10:47:16 step 4 EXIT 0 census CLAIMABLE 0 SUBMITTED 0 IN_REVIEW 1 ravi R49 PENDING 3 BLOCKED 0
+DECIDE picked none exit4 repeat of 1040, no owed TestB review/xrev/pass2; A-614/A-37 already open, re-print not re-add
+10:47:16 step 5 RUN write TLDR 20261218-1044.md
+10:47:16 step 5 EXIT 0 TLDR written picked-none
+10:47:29 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1044 "TestB 1044 wakeup picked none exit4" --files plans/hq/lane_wakeup/TestB/20261218-1044.md plans/hq/lane_wakeup/TestB/20261218-1044.session.log plans/hq/asks.jsonl --author ravi
+10:47:36 step 6 EXIT 0 jobcommit TLDR-B1044

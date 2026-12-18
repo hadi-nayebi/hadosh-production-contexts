@@ -1,0 +1,16 @@
+session_id: prod-worker-20261218-1039-20b67829
+10:39:03 step 1 RUN date + ls Production lane files
+10:39:23 step 1 EXIT 0 stamp 20261218-1039 free, prev 1036
+10:39:30 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v15 + plans/AGENTS.md + plans/job_types/AGENTS.md; git fetch muse/sz-jobs in repo
+10:39:40 step 2 EXIT 0 fetch 07c90a8f7e type v15 read; prev 1036 picked none, 1036-resp exit: none
+10:39:50 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1039 --side ravi --run-kind production --claim
+10:40:10 step 3 EXIT 3 NONE claimable resp-debt 3 oldest 20261218-0110
+10:40:15 step 4 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+10:40:20 step 4 EXIT 0 seen ok open 156 repeated 155 lens allocation
+10:40:30 step 5 RUN census job_instances front matter + fresh git fetch/ls-tree 1034/1036
+10:40:45 step 5 EXIT 0 production DONE266 HELD37 claimable0 submitted0 test PENDING2 IN_REVIEW1; fresh 07c90a8f7e09 has 1036 TLDR+log no resp, 1034 resp landed
+10:40:50 step 6 RUN python3 plans/hq/asks.py add WORKER C407 repair 1036 resp
+10:40:55 step 6 EXIT 0 A-896
+10:40:56 DECIDE production caught up, no MINT ask owed, graduation bottleneck; resp exit:none class escalated A-896
+10:41:00 step 7 RUN write TLDR 20261218-1039.md + jobcommit TLDR-P1039
+10:41:05 step 7 EXIT 0 TLDR written, committing

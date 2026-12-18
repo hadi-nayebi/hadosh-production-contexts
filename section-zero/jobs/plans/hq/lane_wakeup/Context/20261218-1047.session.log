@@ -1,0 +1,13 @@
+session_id: 40d3d649-7e97-432d-b52e-63c2643affda
+10:48:03 step 1 RUN read OPS-LANE-WAKEUP v15 + fetch muse/sz-jobs + previous 1041 + asks seen/open/lens
+10:48:03 step 1 EXIT 0 FETCH_HEAD 082b34a593 prev picked-none resp-debt; lens communication
+10:48:12 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1047 --side ravi --claim
+10:50:00 step 2 EXIT 3 NONE claimable resp-debt 6 oldest 20261216-0944 mint-on-empty lead-lane only
+10:50:00 step 3 RUN census grep lifecycle plans/job_instances
+10:50:00 step 3 EXIT 0 DONE 758 HELD 46 PENDING 3 IN_REVIEW 1 CLAIMABLE 0 SUBMITTED 0 BLOCKED 0 CLAIMED 0
+10:50:00 DECIDE picked none minimal; repeat asks A-851/A-852, no duplicates; lens communication resp-debt
+10:50:23 step 4 RUN write TLDR plans/hq/lane_wakeup/Context/20261218-1047.md
+10:50:23 step 4 EXIT 0 minimal picked-none
+10:50:37 step 5 RUN deliverable-shape check on 20261218-1047.md
+10:50:37 step 5 EXIT 0 shape ok
+10:50:37 step 6 RUN python3 plans/context/jobcommit.py TLDR-1047 Context-1047-picked-none --files plans/hq/lane_wakeup/Context/20261218-1047.md plans/hq/lane_wakeup/Context/20261218-1047.session.log --author ravi

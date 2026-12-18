@@ -1,0 +1,21 @@
+session_id: prod-worker-20261218-1049-8f3a21c7
+10:47:11 step 1 RUN git fetch fresh muse/sz-jobs (repo mirror) + read OPS-LANE-WAKEUP v15
+10:47:15 step 1 EXIT 0 fetch ok
+10:47:30 step 2 RUN asks.py seen/open --job sz-prod-lane-tldr + read 1042 TLDR/resp
+10:47:35 step 2 EXIT 0 158 open asks, 1042-resp exit: none
+10:48:41 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1049 --side ravi --run-kind production --claim
+10:49:45 step 3 EXIT 3 NONE claimable, ESCALATION resp-debt debt=3 oldest 20261218-0110
+10:49:50 step 4 RUN asks.py lens --next + open count
+10:49:52 step 4 EXIT 0 lens production, 158 open 157 REPEATED
+10:50:00 step 5 RUN instance census + fresh-git ls-tree 1039/1042
+10:50:10 step 5 EXIT 0 production DONE266 HELD37 claimable0 submitted0 test CLAIMABLE2 IN_REVIEW1 PENDING1; fetch lock transient
+10:50:47 step 6 RUN check shallow.lock / git fetch process
+10:50:47 step 6 EXIT 0 lock gone, no fetch process
+10:50:50 step 7 RUN git fetch fresh muse/sz-jobs + log + ls-tree 1039/1042
+10:50:58 step 7 EXIT 0 head 6b61ef2775, no 1039/1042 wake files, noema R24 claimed Execute-1040
+10:51:10 step 8 RUN asks.py add 1042-resp exit-none repair
+10:51:15 step 8 EXIT 0 A-901
+10:51:15 DECIDE production caught up (claimable 0 submitted 0 HELD 37) -> no MINT ask, capacity to graduation
+10:51:20 step 9 RUN write TLDR + session log plans/hq/lane_wakeup/Production/20261218-1049.*
+10:51:20 step 9 EXIT 0 TLDR written
+10:51:30 step 10 RUN python3 plans/context/jobcommit.py TLDR-P1049 ... --files TLDR log asks.jsonl --author ravi

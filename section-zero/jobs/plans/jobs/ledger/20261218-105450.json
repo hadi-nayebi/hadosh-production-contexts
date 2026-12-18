@@ -1,0 +1,257 @@
+[
+ {
+  "job_id": "TLDR-P1039",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1039.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1039 picked none caught up",
+  "enqueued_at": 1797608495.5508547
+ },
+ {
+  "job_id": "TLDR-1038",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1038-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1038",
+  "enqueued_at": 1797608549.117051
+ },
+ {
+  "job_id": "TLDR-B1040",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1040.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1040 wakeup picked none exit4",
+  "enqueued_at": 1797608659.0767462
+ },
+ {
+  "job_id": "TLDR-1041",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1041-resp.md",
+   "hq/lane_wakeup/Context/20261218-1041-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-1041.md",
+   "hq/lane_wakeup/Context/20261218-1041.session.log",
+   "hq/lane_wakeup/TestB/20261218-1040-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 71,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 1040 accept",
+   "catalog/done: Context 1041 wakeup picked none"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1041",
+  "enqueued_at": 1797608715.475272
+ },
+ {
+  "job_id": "TLDR-P1042",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1042.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1042 picked none caught up",
+  "enqueued_at": 1797608797.946286
+ },
+ {
+  "job_id": "TLDR-B1044",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1044.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1044 wakeup picked none exit4",
+  "enqueued_at": 1797608856.2496498
+ },
+ {
+  "job_id": "GAPS-1036a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "core/jobs/side_review.py",
+   "hq/inbox_ravi/_alloc/r-2232.lock",
+   "hq/inbox_ravi/r-2232.md",
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "GAPS row45 ownership mark gate: write() refuses garbage side/run_kind + run_kind without side; jobs 706/706 side_review 35/35",
+  "enqueued_at": 1797608920.1522224
+ },
+ {
+  "job_id": "TLDR-1045",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1044-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1044-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 1044 accept",
+  "enqueued_at": 1797608921.0357344
+ },
+ {
+  "job_id": "TLDR-1047",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1047-resp.md",
+   "hq/lane_wakeup/Context/20261218-1047-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-1047.md",
+   "hq/lane_wakeup/Context/20261218-1047.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context 1047 picked none"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1047",
+  "enqueued_at": 1797609056.5644019
+ },
+ {
+  "job_id": "CLAIM-TestB-1048",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U10-ravi-R24.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-RAISE10-U10-ravi-R24 by TestB-1048 before work",
+  "enqueued_at": 1797609083.781675
+ },
+ {
+  "job_id": "TLDR-1035b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2233.lock",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1035 note r-2233 + asks + hourly",
+  "enqueued_at": 1797609127.8677366
+ },
+ {
+  "job_id": "TLDR-P1049",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1049.md",
+   "hq/lane_wakeup/Production/20261218-1049.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1049 picked none caught up",
+  "enqueued_at": 1797609128.0717337
+ },
+ {
+  "job_id": "LIAISON-1052b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2234.lock",
+   "hq/inbox_ravi/r-2234.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "liaison answer n-2902..2904, LIAISON/SPRINT citations",
+  "enqueued_at": 1797609128.2311912
+ },
+ {
+  "job_id": "SWEEP-1054",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-1052__context__1052.md",
+   "hq/team_ravi/liaison-20261218-1048-2__liaison__1048.md",
+   "hq/team_ravi/liaison-20261218-1048__liaison__1048.md"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
