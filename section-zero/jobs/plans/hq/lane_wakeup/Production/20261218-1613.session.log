@@ -1,0 +1,15 @@
+session_id: prod-20261218-1613-31569af3
+16:14:14 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+16:14:15 step 1 EXIT 0 seen
+16:14:15 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+16:14:15 step 2 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wake exit 4 NONE claimable (3 Noema-side test skips); PIPELINE.md generated 2026-12-17T03:59:26Z predates 2
+16:14:15 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+16:14:15 step 3 EXIT 0 growth
+16:14:15 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1613 --side ravi --run-kind production --claim
+16:14:29 step 4 EXIT 3 kill-scan undecided PDF-RAISE10-U6-noema-R28-R: side=noema scanner side=ravi past kill_at 2026-12-18T21:11:57+00:00 — owner side kills its own (r-1294) | [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none | ESCALATION resp-debt Production d
+16:14:29 DECIDE read previous 1610 wake+resp; REG11-R stamp refused ineligible reviewer, do not re-attempt as Production
+16:16:45 step 5 RUN git fetch fresh muse/sz-jobs + REG11-R/1610 fresh-vs-local check
+16:16:45 step 5 EXIT 0 fresh 9485402a96; 1610 TLDR fresh, 1610 resp absent fresh; REG11-R IN_REVIEW TestB-1501 both sides
+16:16:45 step 6 RUN production census plans/job_instances run_kind production
+16:16:45 step 6 EXIT 0 DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted0
+16:16:45 DECIDE picked none caught up, no new ask: REG11-R ineligible already A-990, resp-debt/graduation A-949
