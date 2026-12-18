@@ -1,0 +1,21 @@
+[
+ {
+  "job_id": "TLDR-0352c",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2167.lock",
+   "hq/inbox_ravi/r-2167.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 18,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint0352 note r-2167 asks hourly",
+  "enqueued_at": 1797584590.0007117
+ }
+]

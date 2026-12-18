@@ -4567,3 +4567,6 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T09:00:23Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T09:01:13Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T09:01:14Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T09:02:29Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T09:02:29Z"}
+{"ev": "add", "id": "A-745", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0355 resp: exit none and no lesson/diagnosis violates OPS-LANE-RESPOND v10 step4 (same class A-744 0350, gate A-707); reissue paired resp with exit pass+lesson or fail+diagnosis and gates exit 0", "evidence": "Production 0402 read 20261218-0355-resp.md: exit: none, no lesson/diagnosis line; lane_wake 0402 resp-debt still 2 (0110+0223), review offered PDF-LEGIBILITY-U9-noema-R38", "concept": "C407", "ts": "2026-12-18T09:03:56Z"}
