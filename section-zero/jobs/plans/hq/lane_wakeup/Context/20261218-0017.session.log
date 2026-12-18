@@ -1,0 +1,22 @@
+session_id: ctx-20261218-0017-worker-001
+00:19:04 step 1 RUN read bounded_agent_jobs skill + list Context lane dir + date
+00:19:04 step 1 EXIT 0 skill read, latest TLDR 0015, now 0019 EST
+00:19:30 step 2 RUN read OPS-LANE-WAKEUP.md head + 0015/0012 TLDR heads
+00:19:30 step 2 EXIT 0 type v15, prior wakes picked none exit5 with critique fallback
+00:19:36 step 3 RUN git fetch fresh muse/sz-jobs depth 1500
+00:19:49 step 3 EXIT 0 FETCH_HEAD e7f9f2d381ed
+00:20:10 step 4 RUN lane_wake claim Context-0017
+00:20:16 step 4 EXIT 5 nothing claimable; critique fallback pass3 PDF-APPLY-U11-noema-R21 offered; resp-debt 6; review-deadline refused 11 unreadable
+00:20:40 step 5 RUN mint_critique audit PDF-APPLY-U11-noema-R21 + read instance fields
+00:20:53 step 5 EXIT 0 audit HELD; stamp dep HELD not DONE, feedback absent, fresh-check done 0.645 raw<80
+00:21:10 DECIDE critique pass3 flagged: cannot run as minted until stamp chain live on raised sha [L:mint]
+00:21:05 step 6 RUN mint_critique record pass3 fallback flagged
+00:21:06 step 6 EXIT 0 critique pass3 flagged recorded 2026-12-18T05:21:06Z
+00:21:12 step 7 RUN asks seen/open/lens sz-ctx-lane-tldr
+00:21:14 step 7 EXIT 0 asks seen/open 92 lines, lens growth
+00:21:47 step 8 RUN asks add MINT PDF-APPLY-U11-noema-R21 remint/repin
+00:21:48 step 8 EXIT 0 ask A-636 added
+00:22:05 step 9 RUN write TLDR 20261218-0017.md + shape check
+00:22:06 step 9 EXIT 0 TLDR written 111 lines shape ok bound lines unique
+00:22:15 step 10 RUN jobcommit TLDR-0017
+00:22:17 step 10 EXIT 0 jobcommit QUEUED TLDR-0017 depth 1 4 files

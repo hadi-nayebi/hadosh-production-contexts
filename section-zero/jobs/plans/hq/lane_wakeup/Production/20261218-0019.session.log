@@ -1,0 +1,14 @@
+session_id: prod-worker-0019-1797571188
+00:20:02 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens
+00:20:02 step 1 EXIT 0 52 open asks oldest A-123, lens truth
+00:20:02 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0019 --side ravi --run-kind production --claim
+00:20:25 step 2 EXIT 5 no production claimable, CRITIQUE-FALLBACK pass2 PDF-FINAL100-U11-ravi-R21, 11 unreadable, 5 kill-scan noema
+00:20:25 step 3 RUN mint_critique audit PDF-FINAL100-U11-ravi-R21 + read instance
+00:20:46 step 3 EXIT 0 audit HELD p1 C51 no skill pin; dep STAMP80-U11-ravi-R21 ESCALATED; STAMPS/pdf_score/segments absent
+00:20:46 DECIDE critique verdict flagged, same flaw class as A-634 noema copy, no duplicate ask
+00:20:46 step 4 RUN mint_critique record pass2 fallback flagged
+00:21:07 step 4 EXIT 0 critique pass2 flagged recorded 2026-12-18T05:20:47Z
+00:21:07 step 5 RUN recount owed reviews/claimable
+00:21:07 step 5 EXIT 0 ravi IN_REVIEW 0, noema SUBMITTED 5 + IN_REVIEW 1, CLAIMABLE only test UNIT-PDF-U6-ravi-R2
+00:21:07 step 6 RUN write TLDR + jobcommit TLDR-P0019
+00:21:09 step 6 EXIT 0 TLDR written, jobcommit queued TLDR-P0019

@@ -197,6 +197,13 @@ critique:
   verdict: clean
   note: 'pass1 ravi approve2: pinned v15 blind REG6 unit-11.pdf sha256 8a423921, type current, deps exact (ASSEMBLE-U11-ravi-REG6 DONE, LEGIBILITY-U11-ravi-R23, FRESH-CHECK-U11-ravi-R22 same sha, prev PDF-STAMP80-U10-<side>-R20), no template residue, audit clean x2; replaces batch-flawed R6 deleted DEL-1717'
   side: ravi
+- pass: 2
+  by: Production
+  at: '2026-12-18T05:20:47+00:00'
+  verdict: flagged
+  note: 'Production 0019 critique pass2 fallback: audit HELD p1 C51 no skill pin (convention skill sha 369e4d1d); dep PDF-STAMP80-U11-ravi-R21 ESCALATED not DONE stamp>=80, APPLY child not DONE; unit-11 STAMPS.md, pdf_score_8a423921 file and segments.json absent, scene-lines cannot pass; held_on correctly names STAMP80+APPLY but round cannot run as minted, remint/repin pair when chain live on raised sha>=99 (A-634 covers pair)'
+  side: ravi
+  pass2_by_fallback: true
 held_count: 1
 history:
 - 2026-12-17T22:18:05+00:00 PLANNED->HELD minted

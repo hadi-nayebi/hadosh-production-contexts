@@ -1,4 +1,5 @@
 ---
+
 type_id: OPS-LANE-RESPOND
 title: Side-chat agent reviews every job its wakeup job did, acts, and communicates
 group: ops
@@ -74,8 +75,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R13
 type_version: 15
-lifecycle: BLOCKED
-held_on: 'shared resp session log plans/hq/lane_wakeup/TestB/20261217-0713-resp.session.log is the exact path ops_checks lane-pair derives from the shared report stem and ravi pair DONE resp already claims it for agent_session testb-agent-20261217-1734-r13 (path absent at fresh head, so pair evidence slot is claimed but unlanded); a second responder sealing must create that same path with exactly one session_id equal to its own agent_session, which breaks ravi pair lane-pair retroactively; owner fix lane-pair/resp-log derivation side-disjoint (or delete+remint pair on side-disjoint resp logs), then pass3/reactivate'
+lifecycle: CLAIMABLE
+held_on: ''
 objective: 'Test round R13 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered TestB wakeup report (picked-none shape: lane_wake exit 4, nothing claimable, mint-on-empty refused by backlog
   freeze; two actions; never responded, no -resp beside it, worker session log present) (report plans/hq/lane_wakeup/TestB/20261217-0713.md, written by the TestB lane wakeup cron, no producing instance);
   no open RESPOND round covers it; response judged against git. Same report both sides; pairs OPS-LANE-RESPOND-ravi-R13.'
@@ -106,8 +107,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: noema-pipeline-next0115
-claimed_at: '2026-12-18T05:27:55+00:00'
+claimed_by: ''
+claimed_at: ''
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -146,17 +147,14 @@ critique:
     no MISSING placeholder; inputs ready'
   side: noema
 history:
-- 2026-12-17T21:41:38+00:00 PLANNED->PENDING minted
-- 2026-12-17T22:05:25+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1701
-- 2026-12-17T22:42:40+00:00 CLAIMABLE->CLAIMED by Learning-1727
-- 2026-12-18T02:16:58+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next2325 past kill_at 2026-12-17T23:02:40+00:00, no seal; cause: claimer Learning-1727 wake ended without seal inside kill window; change: reactivate next unit attempts+1 claim fields cleared, different worker claims oldest-ready, never merge partial
+- '2026-12-17T21:41:38+00:00 PLANNED->PENDING minted'
+- '2026-12-17T22:05:25+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1701'
+- '2026-12-17T22:42:40+00:00 CLAIMABLE->CLAIMED by Learning-1727'
+- '2026-12-18T02:16:58+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next2325 past kill_at 2026-12-17T23:02:40+00:00, no seal; cause: claimer Learning-1727 wake ended without seal inside kill window; change: reactivate next unit attempts+1 claim fields cleared, different worker claims oldest-ready, never merge partial'
+- '2026-12-18T05:20:45+00:00 KILLED->CLAIMABLE inputs ready reactivate attempts+1 inputs unchanged identical input_sha pair OPS-LANE-RESPOND-ravi-R13 DONE; cause prior claim expired no seal, change fresh lane claim'
 claimed_head: 4c8016c3da709d92b1ec5d107b385d0152fed012
 kill_at: ''
-- '2026-12-18T05:20:45+00:00 KILLED->CLAIMABLE inputs ready reactivate attempts+1 inputs unchanged identical input_sha pair OPS-LANE-RESPOND-ravi-R13 DONE; cause prior claim expired no seal, change fresh lane claim'
-- '2026-12-18T05:27:55+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0115 fresh head 49f8a8d0 source tldr pin b96d9cc5 exact pair ravi DONE identical input_sha; shared-log check first per n-2775 before RAISE10 U10-noema-R8'
-- '2026-12-18T05:27:55+00:00 CLAIMED->BLOCKED honest mint/checker fault same class as R12 n-2775: deliverable check ops_checks lane-pair derives resp log plans/hq/lane_wakeup/TestB/20261217-0713-resp.session.log from the shared report stem and requires exactly one session_id equal to this agent_session, but ravi pair DONE resp already claims that exact path for agent_session testb-agent-20261217-1734-r13 (absent at fresh head 49f8a8d0); creating it for this side breaks ravi pair lane-pair retroactively, no seal faked; held_on exact owner side-disjoint resp-log derivation or delete+remint, then pass3/reactivate'
 ---
-
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
 
 ## 1. Start

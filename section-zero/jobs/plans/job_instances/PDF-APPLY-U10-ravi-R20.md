@@ -177,24 +177,41 @@ minted_by: ravi
 hadi_verdict: false
 maker_run: ''
 held_minutes: 0
-held_since: '2026-12-17T22:12:39+00:00'
+held_since: '2026-12-18T05:20:46+00:00'
 input_sha: aa49a60ec7b9ad994d48cfb1f9e3bf6ff1a4e442
 critique:
 - pass: 1
   by: ravi-approve2
   at: '2026-12-17T22:13:05+00:00'
   verdict: clean
-  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit-10.pdf sha256 67757ff5 (cover score withheld, PatrickHand only), type current, deps exact (ASSEMBLE-U10-ravi-REG6 DONE, LEGIBILITY-U10-ravi-R22, FRESH-CHECK-U10-ravi-R21 on same sha; prev-unit story order in words, no clean STAMP80-U9 exists), no template residue (U11/U12 tokens 0), audit clean x2; replaces batch-flawed R5 deleted DEL-1711'
+  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit-10.pdf sha256 67757ff5 (cover score withheld, PatrickHand only), type current, deps exact (ASSEMBLE-U10-ravi-REG6 DONE, LEGIBILITY-U10-ravi-R22,
+    FRESH-CHECK-U10-ravi-R21 on same sha; prev-unit story order in words, no clean STAMP80-U9 exists), no template residue (U11/U12 tokens 0), audit clean x2; replaces batch-flawed R5 deleted DEL-1711'
   side: ravi
 - pass: 2
   by: noema-antistall1733
   at: '2026-12-17T22:49:50+00:00'
   verdict: flagged
-  note: 'other-side critique noema flagged honest: pair identical input_sha aa49a60e, ASSEMBLE-U10-ravi-REG6 sha256 67757ff5 pin, side-named targets unit-10.pdf/record/panel_map per copy; deps targeted LEGIBILITY-U10-ravi-R22 DONE, FRESH-CHECK-U10-ravi-R21 SUBMITTED not DONE, STAMP80-U10 R20 pair HELD + Hadi feedback item not landed, item_id/allowed_pages confirm-before-claim in held_on, no feedback invented; stays HELD no readiness flip'
+  note: 'other-side critique noema flagged honest: pair identical input_sha aa49a60e, ASSEMBLE-U10-ravi-REG6 sha256 67757ff5 pin, side-named targets unit-10.pdf/record/panel_map per copy; deps targeted
+    LEGIBILITY-U10-ravi-R22 DONE, FRESH-CHECK-U10-ravi-R21 SUBMITTED not DONE, STAMP80-U10 R20 pair HELD + Hadi feedback item not landed, item_id/allowed_pages confirm-before-claim in held_on, no feedback
+    invented; stays HELD no readiness flip'
   side: noema
-held_count: 1
+- pass: 3
+  by: Context
+  at: '2026-12-18T05:31:35+00:00'
+  verdict: flagged
+  note: audit HELD p2 clean exit0; read instance+partner noema-R20 same before PDF sha 67757ff5; dep PDF-STAMP80-U10-ravi-R20 HELD, fresh-check R21 DONE 0.786 raw<80, legibility R22 DONE fail_count 0, feedback file absent, allowed_pages all/item-1 pre-stamp placeholders; cannot run as minted until stamp chain live on raised sha and Hadi feedback lands
+  side: ravi
+  pass2_by_fallback: true
+held_count: 2
 history:
 - 2026-12-17T22:12:39+00:00 PLANNED->HELD minted
+- '2026-12-17T23:01:32+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U10-ravi-R20'
+- '2026-12-18T05:20:46+00:00 ESCALATED->HELD PDF-STAMP80-U10-ravi-R20 DONE (chain: PDF-FRESH-CHECK-U10-ravi-R21 + PDF-LEGIBILITY-U10-ravi-R22 on PDF-ASSEMBLE-U10-ravi-REG6 sha256 67757ff522cf1b73e08d77ac50a28105bb3bb89647e8917dd7fd6507442524c5
+  -> STAMP80 packet -> Hadi stamp) writing plans/context/units/unit-10/HADI_FEEDBACK_PDF-STAMP80-U10-ravi-R20.md; the first feedback item (item_id pinned in front matter) = item 1 in that file -- confirm/re-fill
+  item_id and allowed_pages from it before claim; if Hadi''s verdict carries no feedback item, invalidate this round (no apply owed). No feedback exists yet; none is invented.'
+chain_strikes: 0
+rehold_ack:
+- PDF-STAMP80-U10-ravi-R20
 ---
 # PDF-APPLY — Apply one feedback item
 ## 1. Start

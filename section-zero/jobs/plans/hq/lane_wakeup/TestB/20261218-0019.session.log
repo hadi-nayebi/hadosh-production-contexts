@@ -1,0 +1,23 @@
+session_id: testb-20261218-0019-worker-57cb4bf7
+00:19:44 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/hq/lane_wakeup/TestB/
+00:19:44 step 1 EXIT 0 type exists, prior wakes listed
+00:19:50 step 2 RUN cat latest TestB TLDR and resp
+00:19:50 step 2 EXIT 0 latest 0015 review CAL3, resp latest 0004 debt noted
+00:19:54 step 3 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+00:19:54 step 3 EXIT 0 OPS-LANE-WAKEUP v15 read
+00:20:06 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:20:13 step 4 EXIT 0 fresh fetch done
+00:20:18 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0019 --side ravi --claim
+00:20:46 step 5 EXIT 0 REVIEW PDF-PANEL-IMAGE-u4p2-P3-noema-CAL3 reissued third wake, resp-debt 4
+00:20:46 step 6 RUN grep lifecycle/claimed_by/deliverables instance + cat submit.md
+00:20:59 step 6 EXIT 0 IN_REVIEW maker Context-2344 submit+provenance read
+00:20:59 step 7 RUN 5 deliverable checks verbatim (dims/content/still-ext/single, comp, dims+halo, provenance+shas+counted-bind, note)
+00:21:31 step 7 EXIT 0 checks 5/5 comp0.758 halo0.0686 seam0.339 inset0.492 viewed ref/plate/final
+00:21:31 step 8 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+00:21:40 step 8 EXIT 0 asks seen/open/lens communication
+00:21:40 step 9 RUN scan SUBMITTED/IN_REVIEW owed + partner ravi-CAL3 lifecycle
+00:22:11 step 9 EXIT 0 partner ravi-CAL3 DONE, only noema IN_REVIEW is CAL3, ravi SUBMITTED 0
+00:22:11 DECIDE verdict-yes evidence: 5/5 checks, 5/5 sampled, viewed composition/text clean; worker does not stamp
+00:22:11 step 10 RUN write TLDR 20261218-0019.md with asks/lens/streams
+00:22:11 step 10 EXIT 0 TLDR written
+00:22:11 step 11 RUN python3 plans/context/jobcommit.py TLDR-B0019 ... --files TLDR session-log asks.jsonl --author ravi

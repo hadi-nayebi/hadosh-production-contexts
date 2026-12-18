@@ -148,7 +148,7 @@ deadline: ''
 claimed_by: ''
 claimed_at: ''
 maker_run: ''
-held_since: '2026-12-17T22:12:16+00:00'
+held_since: '2026-12-18T05:20:45+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -195,17 +195,25 @@ critique:
   by: ravi-approve2
   at: '2026-12-17T22:13:05+00:00'
   verdict: clean
-  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit-10.pdf sha256 67757ff5 (cover score withheld, PatrickHand only), type current, deps exact (ASSEMBLE-U10-ravi-REG6 DONE, LEGIBILITY-U10-ravi-R22, FRESH-CHECK-U10-ravi-R21 on same sha; prev-unit story order in words, no clean STAMP80-U9 exists), no template residue (U11/U12 tokens 0), audit clean x2; replaces batch-flawed R5 deleted DEL-1711'
+  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit-10.pdf sha256 67757ff5 (cover score withheld, PatrickHand only), type current, deps exact (ASSEMBLE-U10-ravi-REG6 DONE, LEGIBILITY-U10-ravi-R22,
+    FRESH-CHECK-U10-ravi-R21 on same sha; prev-unit story order in words, no clean STAMP80-U9 exists), no template residue (U11/U12 tokens 0), audit clean x2; replaces batch-flawed R5 deleted DEL-1711'
   side: ravi
 - pass: 2
   by: noema-pipeline-next1730
   at: '2026-12-17T22:20:13+00:00'
   verdict: flagged
-  note: 'pass2 noema flagged honest: pair identical input_sha a373ea92, v15 blind REG6 unit-10.pdf sha256 67757ff5 PatrickHand, held_on exact STAMP80 U10 R20 pair HELD + APPLY child; C13 both copies share canonical unit-10 STAMPS.md + shared-pack unit-10.pdf/MANIFEST/CHANGELOG targets (A-294 call owed) not fake-clean; stays HELD no readiness flip'
+  note: 'pass2 noema flagged honest: pair identical input_sha a373ea92, v15 blind REG6 unit-10.pdf sha256 67757ff5 PatrickHand, held_on exact STAMP80 U10 R20 pair HELD + APPLY child; C13 both copies share
+    canonical unit-10 STAMPS.md + shared-pack unit-10.pdf/MANIFEST/CHANGELOG targets (A-294 call owed) not fake-clean; stays HELD no readiness flip'
   side: noema
-held_count: 1
+held_count: 2
 history:
 - 2026-12-17T22:12:16+00:00 PLANNED->HELD minted
+- '2026-12-17T23:01:32+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U10-ravi-R20'
+- 2026-12-18T05:20:45+00:00 ESCALATED->HELD HELD until PDF-STAMP80-U10-ravi-R20 DONE with a Hadi STAMP row >=80 on sha256 67757ff522cf1b73e08d77ac50a28105bb3bb89647e8917dd7fd6507442524c5 and every PDF-APPLY
+  child of PDF-STAMP80-U10-ravi-R20 (PDF-APPLY-U10-ravi-R20) DONE or invalidated for no feedback item; applied_notes and the pinned sha re-pin at release to the PDF Hadi stamped (APPLY may rebuild it)
+chain_strikes: 0
+rehold_ack:
+- PDF-STAMP80-U10-ravi-R20
 ---
 
 # PDF-FINAL100 — Take a Hadi-stamped unit PDF to a real 99 and record his final 100

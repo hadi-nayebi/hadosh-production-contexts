@@ -138,7 +138,7 @@ deadline: ''
 claimed_by: ''
 claimed_at: ''
 maker_run: ''
-held_since: '2026-12-17T22:17:37+00:00'
+held_since: '2026-12-18T05:20:48+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -169,11 +169,18 @@ critique:
   by: ravi-approve2
   at: '2026-12-17T22:18:31+00:00'
   verdict: clean
-  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit-11.pdf sha256 8a423921, type current, deps exact (ASSEMBLE-U11-ravi-REG6 DONE, LEGIBILITY-U11-ravi-R23, FRESH-CHECK-U11-ravi-R22 same sha, prev PDF-STAMP80-U10-<side>-R20), no template residue, audit clean x2; replaces batch-flawed R6 deleted DEL-1717'
+  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit-11.pdf sha256 8a423921, type current, deps exact (ASSEMBLE-U11-ravi-REG6 DONE, LEGIBILITY-U11-ravi-R23, FRESH-CHECK-U11-ravi-R22 same sha, prev PDF-STAMP80-U10-<side>-R20),
+    no template residue, audit clean x2; replaces batch-flawed R6 deleted DEL-1717'
   side: ravi
-held_count: 1
+held_count: 2
 history:
 - 2026-12-17T22:17:37+00:00 PLANNED->HELD minted
+- '2026-12-17T23:01:32+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U10-ravi-R20'
+- 2026-12-18T05:20:48+00:00 ESCALATED->HELD HELD until PDF-LEGIBILITY-U11-ravi-R23 DONE verdict pass fail_count 0 AND PDF-FRESH-CHECK-U11-ravi-R22 DONE fresh pass pdfscore raw >=80 on v15 blind V44 sha256
+  8a423921c83366501a97931afab66380923988ecc8918a638e034e778e633277 AND PDF-STAMP80-U10-ravi-R20 DONE (previous unit unit-10 stamped, story order); then Hadi's stamp is the gate
+chain_strikes: 0
+rehold_ack:
+- PDF-STAMP80-U10-ravi-R20
 ---
 
 # PDF-STAMP80 — Bring an honest-80 unit PDF to Hadi and record his stamp

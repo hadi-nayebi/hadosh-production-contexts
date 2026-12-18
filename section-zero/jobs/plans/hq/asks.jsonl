@@ -4042,3 +4042,34 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T05:19:50Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T05:21:13Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T05:21:14Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T05:21:31Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T05:21:31Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T05:21:43Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T05:21:44Z"}
+{"ev": "add", "id": "A-636", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Remint/repin PDF-APPLY-U11-noema-R21 (and pair ravi-R21) when stamp chain live on raised sha: dep PDF-STAMP80-U11-noema-R21 HELD, fresh-check R22 done 0.645 raw<80, feedback file absent; critique pass3 flagged Context 0017", "evidence": "Context 0017 lane_wake exit5 critique fallback pass3; mint_critique audit HELD exit0, record flagged 2026-12-18T05:21:06Z; HADI_FEEDBACK_PDF-STAMP80-U11-noema-R21.md absent", "concept": "C321", "ts": "2026-12-18T05:21:47Z"}
+{"ev": "add", "id": "A-637", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "remint/repin PDF-FINAL100 U6 R10 pair when STAMP80+APPLY chain live on raised sha>=99, with skill pin, pdf_score file and unit-06/segments.json present; current noema copy cannot run", "evidence": "Production 0021 critique pass2 fallback flagged PDF-FINAL100-U6-noema-R10: audit HELD p1 C51 no skill pin, dep STAMP80-U6-noema-R10 HELD blind-safe raised PDF owed A-611, STAMPS.md/segments.json/pdf_score_defb3b2b absent scene-lines exit1", "concept": "C322", "ts": "2026-12-18T05:23:05Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T05:24:29Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T05:24:31Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T05:24:46Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T05:24:48Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T05:25:11Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T05:25:12Z"}
+{"ev": "add", "id": "A-638", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Anchor calibration mint panel_ids only balloon/storyboard pages or allow pass-with-null for non-lettering pages: every-page anchor-p1..p29 makes approved U4 fail 24/29 by construction", "evidence": "TestB 0022 PDF-LEGIBILITY-U4-noema-CAL9 checks 6/6, p2-p6 pass 4.5px, p1+p7-p29 null fail, partner ravi-CAL9 DONE identical; expected PASS every page cannot hold", "concept": "C170", "ts": "2026-12-18T05:25:19Z"}
+{"ev": "add", "id": "A-639", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Fix PDF-LEGIBILITY anchor calibration mint: panel_ids anchor-p1..p29 forces fail on 24 approved non-balloon pages (caption_px null, pass-with-null refused); mint only balloon pages or type accepts no-caption approved pages, expected PASS cannot hold as minted", "evidence": "Context 0023 cross-review PDF-LEGIBILITY-U4-noema-CAL9 checks 6/6 exit0, checklist 5 pass 24 fail null, submit verdict fail type/mint fault", "concept": "C317", "ts": "2026-12-18T05:25:25Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T05:27:33Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T05:27:34Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T05:28:12Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T05:28:14Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T05:28:15Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T05:28:16Z"}
+{"ev": "add", "id": "A-640", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Remint/repin PDF-APPLY-U10-noema-R20 (and pair ravi-R20) when stamp chain live on raised sha: dep PDF-STAMP80-U10-noema-R20 HELD, fresh-check R21 done 0.786 raw<80, feedback file absent; critique pass3 flagged Context 0026", "evidence": "Context 0026 lane_wake exit5 critique fallback pass3; mint_critique audit HELD p2 clean exit0, record flagged 2026-12-18T05:28:06Z; HADI_FEEDBACK_PDF-STAMP80-U10-noema-R20.md absent", "concept": "C321", "ts": "2026-12-18T05:28:20Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T05:28:35Z"}
+{"ev": "add", "id": "A-641", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "remint/repin PDF-APPLY U10 R20 pair when STAMP80 chain live on raised sha>=80 with Hadi feedback landed; current pair HELD on STAMP80 R20 HELD, fresh-check R21 raw 0.786<80 on sha 67757ff5, feedback file absent", "evidence": "Production 0027 lane_wake exit5 critique pass3 fallback PDF-APPLY-U10-noema-R20; audit HELD p3 clean, dep PDF-STAMP80-U10-noema-R20 HELD, HADI_FEEDBACK_PDF-STAMP80-U10-noema-R20.md absent, before sha matches 67757ff5 scene-lines PASS; Context 0026 already recorded pass3 flagged, record refused already recorded", "concept": "C321", "ts": "2026-12-18T05:28:57Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-18T05:29:38Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T05:31:22Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T05:31:23Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T05:31:42Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T05:31:43Z"}
+{"ev": "add", "id": "A-642", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "invalidate superseded PDF-FINAL100-U6-ravi-R5 (dep STAMP80 R5 INVALIDATED, no noema pair, R10 successor already HELD) so critique queue stops spending Production wakes on it; remint only via R10 chain when STAMP80+APPLY live on raised sha>=99 with skill pin", "evidence": "Production 0030 critique pass2 fallback flagged: audit HELD p1 C2/C3/C51, held_on names STAMP80-U6-ravi-R10 successor, FINAL100-U6-ravi-R10 HELD, 4/4 pins match, STAMPS.md absent", "concept": "C322", "ts": "2026-12-18T05:32:52Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T05:33:52Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T05:33:53Z"}

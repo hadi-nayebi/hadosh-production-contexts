@@ -177,18 +177,33 @@ minted_by: ravi
 hadi_verdict: false
 maker_run: ''
 held_minutes: 0
-held_since: '2026-12-17T22:33:56+00:00'
+held_since: '2026-12-18T05:20:51+00:00'
 input_sha: a46615f29f9c92560e325c06f94485bfcd062b8c
 critique:
 - pass: 1
   by: ravi-approve2
   at: '2026-12-17T22:34:15+00:00'
   verdict: clean
-  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit PDF sha256 477f9acc2c11, type current, deps exact (ASSEMBLE-U8-ravi-REG6 DONE, PDF-LEGIBILITY-U8-ravi-R24, PDF-FRESH-CHECK-U8-ravi-R23 same sha), audit clean x2; replaces batch-flawed R3 deleted'
+  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit PDF sha256 477f9acc2c11, type current, deps exact (ASSEMBLE-U8-ravi-REG6 DONE, PDF-LEGIBILITY-U8-ravi-R24, PDF-FRESH-CHECK-U8-ravi-R23 same sha),
+    audit clean x2; replaces batch-flawed R3 deleted'
   side: ravi
-held_count: 1
+- pass: 2
+  by: ravi-sprint0012-mintapprove
+  at: '2026-12-18T05:22:03+00:00'
+  verdict: clean
+  note: 'pass2 fallback (approval deadline, pass1 2026-12-17T22:34Z >30m, non-maker non-input-producer): audit p1 clean both copies, same input both sides, distinct objective first Hadi feedback item at STAMP80-U8 R25, exact hold on STAMP80 DONE chain FRESH-R23+LEGIBILITY-R24 sha256 477f9acc; inputs exist per audit'
+  side: ravi
+  pass2_by_fallback: true
+held_count: 2
 history:
 - 2026-12-17T22:33:56+00:00 PLANNED->HELD minted
+- '2026-12-18T00:20:15+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U8-noema-R25'
+- '2026-12-18T05:20:51+00:00 ESCALATED->HELD PDF-STAMP80-U8-noema-R25 DONE (chain: PDF-FRESH-CHECK-U8-ravi-R23 + PDF-LEGIBILITY-U8-ravi-R24 on PDF-ASSEMBLE-U8-ravi-REG6 sha256 477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9
+  -> STAMP80 packet -> Hadi stamp) writing plans/context/units/unit-08/HADI_FEEDBACK_PDF-STAMP80-U8-noema-R25.md; the first feedback item (item_id pinned in front matter) = item 1 in that file -- confirm/re-fill
+  item_id and allowed_pages from it before claim; if Hadi''s verdict carries no feedback item, invalidate this round (no apply owed). No feedback exists yet; none is invented.'
+chain_strikes: 0
+rehold_ack:
+- PDF-STAMP80-U8-noema-R25
 ---
 # PDF-APPLY — Apply one feedback item
 ## 1. Start

@@ -148,7 +148,7 @@ deadline: ''
 claimed_by: ''
 claimed_at: ''
 maker_run: ''
-held_since: '2026-12-17T22:34:11+00:00'
+held_since: '2026-12-18T05:20:52+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -195,11 +195,18 @@ critique:
   by: ravi-approve2
   at: '2026-12-17T22:34:16+00:00'
   verdict: clean
-  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit PDF sha256 477f9acc2c11, type current, deps exact (ASSEMBLE-U8-ravi-REG6 DONE, PDF-LEGIBILITY-U8-ravi-R24, PDF-FRESH-CHECK-U8-ravi-R23 same sha), audit clean x2; replaces batch-flawed R3 deleted'
+  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit PDF sha256 477f9acc2c11, type current, deps exact (ASSEMBLE-U8-ravi-REG6 DONE, PDF-LEGIBILITY-U8-ravi-R24, PDF-FRESH-CHECK-U8-ravi-R23 same sha),
+    audit clean x2; replaces batch-flawed R3 deleted'
   side: ravi
-held_count: 1
+held_count: 2
 history:
 - 2026-12-17T22:34:11+00:00 PLANNED->HELD minted
+- '2026-12-18T00:20:15+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U8-noema-R25'
+- 2026-12-18T05:20:52+00:00 ESCALATED->HELD HELD until PDF-STAMP80-U8-noema-R25 DONE with a Hadi STAMP row >=80 on sha256 477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9 and every PDF-APPLY
+  child of PDF-STAMP80-U8-noema-R25 (PDF-APPLY-U8-noema-R25) DONE or invalidated for no feedback item; applied_notes and the pinned sha re-pin at release to the PDF Hadi stamped (APPLY may rebuild it)
+chain_strikes: 0
+rehold_ack:
+- PDF-STAMP80-U8-noema-R25
 ---
 
 # PDF-FINAL100 — Take a Hadi-stamped unit PDF to a real 99 and record his final 100

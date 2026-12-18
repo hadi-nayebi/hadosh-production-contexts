@@ -13,6 +13,13 @@ mkdir -p "$HID" "$HID/tmp"
 # pusher within 60s instead of waiting for the next agent wake (16:00->16:03 gap).
 PUSHER_CMD=${SZ_PUSHER_CMD:-"python3 ~/workspace/section-zero/polish/plans/context/pusher_git.py --transport hybrid --loop adaptive"}
 WATCH_POLL=${SZ_WATCH_POLL:-15}   # dead-pid detection bound: poll + start < 60s
+# A-628 (2026-12-17 23:33): a just-started pusher whose first cycle blocks in
+# fetch (180s timeout in gittransport) still showed the OLD heartbeat, so the
+# watchdog killed+restarted it every 15s poll; each restart spawned another
+# fetch contending for shallow.lock. Grace bounds restarts to one per window:
+# 300s = fetch timeout 180s + first-cycle overhead. Heartbeat is now also
+# touched at pusher startup (pusher.py), grace is the structural backstop.
+WATCH_GRACE=${SZ_WATCH_GRACE:-300}
 SELF=$(readlink -f "$0")
 wlog() { echo "$(date '+%F %T') $*" >> "$HID/watch.log"; }
 LAST_HELD=""
@@ -22,17 +29,33 @@ start_pusher() { # respects STOP + REST_BLOCK; held logged once per state, not p
     [ "$LAST_HELD" = REST ] || wlog "held: REST_BLOCK_UNTIL $(cat "$HID/REST_BLOCK_UNTIL")"; LAST_HELD=REST; return 0; fi
   LAST_HELD=""
   GH_CALLER=pusher TMPDIR="$HID/tmp" setsid nohup bash -c "$PUSHER_CMD" >> "$HID/pusher.out" 2>&1 < /dev/null &
+  echo "$(date +%s) $!" > "$HID/watch_started"   # A-628: grace anchor
   wlog "pusher started (launcher pid $!)"
 }
 check_once() { # one watchdog tick: restart iff pid dead, or alive with heartbeat >1200s
-  local pid age
+  local pid age started since
   pid=$(cat "$HID/pusher.pid" 2>/dev/null)
+  started=$(awk '{print $1}' "$HID/watch_started" 2>/dev/null); since=$(( $(date +%s) - ${started:-0} ))
   if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null; then
     age=$(( $(date +%s) - $(stat -c %Y "$HID/heartbeat" 2>/dev/null || echo 0) ))
     [ "$age" -lt 1200 ] && return 0
+    # A-628: never restart-loop a just-started pusher (first cycle may block in
+    # fetch up to its 180s timeout before the heartbeat moves).
+    if [ "$since" -lt "$WATCH_GRACE" ]; then
+      [ "$LAST_HELD" = GRACE ] || wlog "pusher pid $pid heartbeat ${age}s but started ${since}s ago (< grace ${WATCH_GRACE}s): waiting"
+      LAST_HELD=GRACE; return 0
+    fi
     wlog "pusher pid $pid heartbeat ${age}s > 1200s: killing and restarting"
-    kill "$pid" 2>/dev/null; sleep 1
+    # A-628: kill the process GROUP (setsid launcher = group leader) so a hung
+    # git fetch child dies too and releases shallow.lock; killing only the
+    # pusher left the fetch holding the lock for the next incarnation.
+    kill -- "-$pid" 2>/dev/null || kill "$pid" 2>/dev/null; sleep 1
   else
+    # A-628: pidfile not yet written by a just-started pusher whose launcher is
+    # still alive: wait, don't spawn a second one. Launcher dead = real crash,
+    # restart at once (A-446 bound).
+    local lpid; lpid=$(awk '{print $2}' "$HID/watch_started" 2>/dev/null)
+    if [ "$since" -lt "$WATCH_GRACE" ] && [ -n "$lpid" ] && kill -0 "$lpid" 2>/dev/null; then return 0; fi
     wlog "pusher dead (pidfile '${pid:-none}'): restarting"
   fi
   start_pusher
@@ -54,11 +77,15 @@ if [ "$1" = "--selftest-watch" ]; then
   T=$(mktemp -d ~/workspace/scratch/a446-watch-test.XXXXXX); fail=0
   cat > "$T/fake_pusher.sh" <<'EOF'
 #!/bin/bash
-echo $$ > "$SZ_GITQ_HID/pusher.pid"; touch "$SZ_GITQ_HID/heartbeat"
+echo $$ > "$SZ_GITQ_HID/pusher.pid"
+n=$(cat "$SZ_GITQ_HID/starts" 2>/dev/null || echo 0); echo $((n+1)) > "$SZ_GITQ_HID/starts"
+# A-628 plant mode: alive, pid written, heartbeat never touched (first cycle in fetch)
+if [ -f "$SZ_GITQ_HID/no_heartbeat" ]; then while true; do sleep 1; done; fi
+touch "$SZ_GITQ_HID/heartbeat"
 while true; do touch "$SZ_GITQ_HID/heartbeat"; sleep 1; done
 EOF
   chmod +x "$T/fake_pusher.sh"
-  SZ_GITQ_HID="$T" SZ_PUSHER_CMD="bash $T/fake_pusher.sh" SZ_WATCH_POLL=1 \
+  SZ_GITQ_HID="$T" SZ_PUSHER_CMD="bash $T/fake_pusher.sh" SZ_WATCH_POLL=1 SZ_WATCH_GRACE=4 \
     setsid nohup bash "$SELF" --watch >> "$T/watch.log" 2>&1 < /dev/null &
   for i in $(seq 1 20); do [ -f "$T/pusher.pid" ] && break; sleep 0.5; done
   pid1=$(cat "$T/pusher.pid" 2>/dev/null)
@@ -74,9 +101,20 @@ EOF
   touch "$T/STOP"; kill -9 "$pid2" 2>/dev/null; sleep 4
   p=$(cat "$T/pusher.pid"); if [ "$p" != "$pid2" ] && kill -0 "$p" 2>/dev/null; then
     echo "FAIL 4 restarted despite STOP file"; fail=1; else echo "STOP respected: no restart"; fi
+  # A-628 grace plant: alive pusher, heartbeat 1h stale, grace 4s: watchdog must
+  # NOT restart-loop it inside grace, and must restart it after grace expires.
+  touch "$T/no_heartbeat"; touch -d '1 hour ago' "$T/heartbeat"; rm -f "$T/STOP"
+  s0=$(cat "$T/starts"); pkill -9 -f "$T/fake_pusher.sh" 2>/dev/null; sleep 0.2
+  for i in $(seq 1 20); do [ "$(cat "$T/starts" 2>/dev/null)" = "$((s0+1))" ] && break; sleep 0.5; done
+  sleep 2
+  if [ "$(cat "$T/starts")" = "$((s0+1))" ]; then echo "grace: stale-heartbeat pusher not restart-looped inside grace"
+  else echo "FAIL 5 restart-loop inside grace (starts $s0 -> $(cat "$T/starts"))"; fail=1; fi
+  for i in $(seq 1 24); do [ "$(cat "$T/starts" 2>/dev/null)" = "$((s0+2))" ] && break; sleep 0.5; done
+  if [ "$(cat "$T/starts")" = "$((s0+2))" ]; then echo "grace expiry: stale pusher restarted after grace"
+  else echo "FAIL 6 no restart after grace expiry (starts $(cat "$T/starts"))"; fail=1; fi
   kill "$(cat "$T/watch.pid" 2>/dev/null)" 2>/dev/null; pkill -f "$T/fake_pusher.sh" 2>/dev/null
   echo "--- watch.log ---"; cat "$T/watch.log"
-  [ "$fail" = 0 ] && echo "pusher watchdog selftest PASS 4/4" || echo "pusher watchdog selftest FAIL"
+  [ "$fail" = 0 ] && echo "pusher watchdog selftest PASS 6/6" || echo "pusher watchdog selftest FAIL"
   rm -rf "$T"; exit $fail
 fi
 # REV-1143 L-567: expired waiting dl scan on every wake (gate only fired on commit-set; restart orphaned dl11:30 rows x3)

@@ -189,7 +189,17 @@ def fm_yaml_error(text):
         d = yaml.safe_load(parts[1])
     except Exception as e:
         return str(e).splitlines()[0][:160]
-    return '' if isinstance(d, dict) else f'front matter is {type(d).__name__}, not a mapping'
+    if not isinstance(d, dict):
+        return f'front matter is {type(d).__name__}, not a mapping'
+    # A-606: an unquoted history entry with one ': ' parses as a dict
+    # inside the list instead of refusing -- history is list[str] in
+    # every engine writer, so a non-string entry is the same split
+    # defect and routes to fm_yaml_repair, never through the gate.
+    hist = d.get('history')
+    if hist is not None and not (isinstance(hist, list)
+                                  and all(isinstance(x, str) for x in hist)):
+        return 'history is not a list of strings (history-split, A-606)'
+    return ''
 
 def test_fm_yaml_gate():
     good = "---\ninstance_id: X-ravi-R1\nlifecycle: CLAIMABLE\ncheck: 'a --- b: c'\ncritique:\n- 'pass 1 ravi: clean'\n---\nbody\n"
@@ -198,6 +208,154 @@ def test_fm_yaml_gate():
     ok = (fm_yaml_error(good) == '' and fm_yaml_error(bad) != '' and fm_yaml_error(bad2) != ''
           and fm_yaml_error('no fm\n') != '' and fm_yaml_error('---\na: 1\n') != '')
     print('FM-YAML-GATE-TEST', 'PASS' if ok else 'FAIL', repr(fm_yaml_error(bad))[:80])
+    return ok
+
+_HIST_TS = r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:\+00:00|Z)?'
+
+def fm_yaml_repair(text):
+    """FM-YAML REPAIR ROUTE (A-606 history-split, 2026-12-18): the one
+    sanctioned repair for instance front matter fm_yaml_error refuses
+    because the history list was split by a union merge / textual append:
+    scalar keys (style_sha/kill_at/seal_output/...) landed inside the
+    history list with further '- <ts> ...' entries after them
+    (PDF-LEGIBILITY-U4-noema-CAL9), a quoted entry was split around
+    later entries and a wrapped entry mangled to '- ? <ts> ...' +
+    '  : ...' (PDF-LEGIBILITY-U5-noema-CAL9), or an unquoted entry
+    carries ': ' (kill-scan 'cause: ...' entries, 8 more records).
+    batch_gate.py is the Noema-route gate (mirror_check docstring);
+    this is the Ravi-route equivalent beside fm_yaml_error, and the
+    enqueue gate still REFUSES corrupt fm -- repair is this explicit
+    route, never a silent rewrite at enqueue and never a hand edit.
+    Returns (repaired_text, report) or (None, refusal_reason).
+    Conservative: history must be the last block, every line after it a
+    timestamped history item, an indented continuation, or a top-level
+    scalar key; anything else (nested block, non-timestamp item,
+    duplicate scalar) refuses untouched. Verification before return:
+    repaired fm parses, history timestamps multiset preserved, scalar
+    lines preserved verbatim, pre-history fm and body byte-identical."""
+    if not fm_yaml_error(text):
+        return None, 'front matter already parses; no repair'
+    parts = re.split(r'(?m)^---\s*$', text, maxsplit=2)
+    if len(parts) < 3:
+        return None, 'front matter not closed by a --- line; unrepairable here'
+    fm_lines = parts[1].splitlines()
+    hist_at = [i for i, l in enumerate(fm_lines) if l == 'history:']
+    if len(hist_at) != 1:
+        return None, f'want exactly one top-level history: block, found {len(hist_at)}; unrepairable here'
+    h = hist_at[0]
+    pre_keys = set(re.findall(r'(?m)^([A-Za-z_][A-Za-z0-9_]*):', '\n'.join(fm_lines[:h])))
+    entries, scalars, seen_scalar = [], [], set()
+    item_rx = re.compile(r"^- (?:\? )?('?)(" + _HIST_TS + r")\b(.*)$")
+    for line in fm_lines[h + 1:]:
+        if not line.strip():
+            continue
+        m = item_rx.match(line)
+        if m:
+            entries.append({'ts': m.group(2), 'text': m.group(2) + m.group(3),
+                            'open_quote': bool(m.group(1)) and not m.group(3).rstrip().endswith("'")})
+            continue
+        if line.startswith((' ', '\t')):
+            frag = line.strip()
+            # A fragment closing an earlier split-quoted entry (U5
+            # "  claim'") belongs to that entry, not the balanced one
+            # it landed after; other continuations belong to the last.
+            target = None
+            if entries and not entries[-1]['open_quote']:
+                target = next((e for e in entries if e['open_quote']), None)
+            target = target or (entries[-1] if entries else None)
+            if target is None:
+                return None, f'continuation with no history entry: {line!r}; unrepairable here'
+            if frag.startswith(': '):  # wrapped 'change' + ': different' (U5)
+                target['text'] = target['text'].rstrip() + frag
+            else:
+                target['text'] = target['text'].rstrip() + ' ' + frag
+            if frag.endswith("'"):
+                target['open_quote'] = False
+            continue
+        km = re.match(r'^([A-Za-z_][A-Za-z0-9_]*):[ \t]+\S.*$', line)
+        if km:
+            if km.group(1) in pre_keys or km.group(1) in seen_scalar:
+                return None, f'duplicate scalar {km.group(1)} after history; unrepairable here'
+            seen_scalar.add(km.group(1)); scalars.append(line); continue
+        return None, f'unrecognised line after history: {line!r}; unrepairable here'
+    if not entries:
+        return None, 'no timestamped history entries after history:; unrepairable here'
+    cleaned = []
+    for e in entries:
+        t = re.sub(r'\s+', ' ', e['text']).strip()
+        if t.endswith("'") and not t.endswith("''"):
+            t = t[:-1].rstrip()
+        cleaned.append((e['ts'], t))
+    deduped = list(dict.fromkeys(cleaned))  # union-merge twins, keep first
+    deduped.sort(key=lambda x: x[0])  # stable: merged log back in time order
+    new_fm = fm_lines[:h] + ['history:'] + \
+        ["- '" + t.replace("'", "''") + "'" for _, t in deduped] + scalars
+    repaired = '---\n' + '\n'.join(new_fm) + '\n---' + parts[2]
+    if fm_yaml_error(repaired):
+        return None, f'repair candidate still does not parse ({fm_yaml_error(repaired)}); refused untouched'
+    import yaml
+    hist = yaml.safe_load(re.split(r'(?m)^---\s*$', repaired, maxsplit=2)[1]).get('history')
+    if hist != [t for _, t in deduped]:
+        return None, 'repair candidate history does not round-trip; refused untouched'
+    if sorted(ts for ts, _ in cleaned) != sorted(ts for ts, _ in deduped) and \
+            len(cleaned) - len(deduped) != len(cleaned) - len(set(cleaned)):
+        return None, 'repair candidate lost a history timestamp; refused untouched'
+    return repaired, (f'history-split repair: {len(cleaned)} entries '
+                      f'({len(cleaned) - len(deduped)} union twin(s) dropped), '
+                      f'{len(scalars)} scalar line(s) preserved verbatim '
+                      f'({", ".join(sorted(seen_scalar)) or "none"}), fm parses')
+
+def test_fm_yaml_repair():
+    # Planted A-606 shapes: (1) scalar inside history + orphan entries
+    # after it (LEGIBILITY-U4 shape), (2) split-quoted entry + '- ?'
+    # wrapped entry (LEGIBILITY-U5 shape), (3) unquoted ': ' entry
+    # (kill-scan shape), (4) nested block after history refuses,
+    # (5) already-clean fm is a no-op refusal, never rewritten.
+    head = "---\ninstance_id: X-noema-R1\nlifecycle: SUBMITTED\nside: noema\n"
+    tail = "---\nbody\n"
+    u4 = head + ("history:\n"
+        "- 2026-12-17T18:06:55+00:00 PLANNED->PENDING minted\n"
+        "style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9\n"
+        "- 2026-12-18T02:47:26+00:00 RUNNING->SUBMITTED output x/checklist.json\n"
+        "kill_at: '2026-12-18T03:04:21+00:00'\n") + tail
+    u5 = head + ("history:\n"
+        "- '2026-12-18T01:12:35+00:00 CLAIMED->KILLED no seal; targeted-fetch inputs before\n"
+        "- '2026-12-18T04:20:06+00:00 KILLED->CLAIMABLE reactivated inputs unchanged'\n"
+        "  claim'\n"
+        "- ? 2026-12-18T02:32:23+00:00 KILLED->CLAIMABLE reactivated, skill_sha db41 verified sha256\n"
+        "    of landed skill file, change\n"
+        "  : different worker claims oldest-ready\n"
+        "style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764\n") + tail
+    kill = head + ("history:\n"
+        "- 2026-12-17T21:41:18+00:00 PLANNED->PENDING minted\n"
+        "- 2026-12-18T02:16:58+00:00 CLAIMED->KILLED kill-scan past kill_at 2026-12-17T23:46:28+00:00, no seal; cause: claimer Learning-1817 wake ended; change: reactivate attempts+1\n"
+        "claimed_head: 80bf1f88d22e9795d5e77d39c002a1f036b4abc6\n") + tail
+    nested = head + ("history:\n- 2026-12-17T18:06:55+00:00 PLANNED->PENDING minted: x\n"
+        "side_review:\n  by: Context-agent\n") + tail
+    import yaml
+    def hist_of(t):
+        return yaml.safe_load(re.split(r'(?m)^---\s*$', t, maxsplit=2)[1])
+    kill1 = kill.replace('; change: reactivate attempts+1', '')  # one ': ' = dict entry, parses
+    r4, rep4 = fm_yaml_repair(u4); r5, rep5 = fm_yaml_repair(u5); rk, repk = fm_yaml_repair(kill)
+    rk1, _ = fm_yaml_repair(kill1)
+    ok = (fm_yaml_error(u4) != '' and r4 and fm_yaml_error(r4) == ''
+          and hist_of(r4)['style_sha'].startswith('f0105a92')
+          and [x.split()[0] for x in hist_of(r4)['history']] ==
+              ['2026-12-17T18:06:55+00:00', '2026-12-18T02:47:26+00:00']
+          and fm_yaml_error(u5) != '' and r5 and fm_yaml_error(r5) == ''
+          and hist_of(r5)['history'][0].endswith('inputs before claim')
+          and 'change: different worker' in hist_of(r5)['history'][1]
+          and [x.split()[0] for x in hist_of(r5)['history']] == sorted(
+              x.split()[0] for x in hist_of(r5)['history'])
+          and fm_yaml_error(kill) != '' and rk and fm_yaml_error(rk) == ''
+          and 'cause: claimer Learning-1817' in hist_of(rk)['history'][1]
+          and hist_of(rk)['claimed_head'].startswith('80bf1f88')
+          and 'history-split' in fm_yaml_error(kill1) and rk1 and fm_yaml_error(rk1) == ''
+          and isinstance(hist_of(rk1)['history'][1], str)
+          and fm_yaml_repair(nested)[0] is None
+          and fm_yaml_repair(r4)[0] is None
+          and r4.endswith(tail) and r5.endswith(tail))
+    print('FM-YAML-REPAIR-TEST', 'PASS' if ok else 'FAIL', rep4, '|', rep5, '|', repk)
     return ok
 
 def test_dup_fm_gate():
@@ -2175,6 +2333,7 @@ def main(argv):
         ok = test_review_claim_flip_gate() and ok
         ok = test_dup_fm_gate() and ok
         ok = test_fm_yaml_gate() and ok
+        ok = test_fm_yaml_repair() and ok
         ok = test_seal_files_gate() and ok
         ok = test_review_name_gate() and ok
         ok = test_control_gate() and ok
@@ -2211,6 +2370,24 @@ def main(argv):
         return 0 if test_report_phantom() else 1
     if argv == ['--test-review-name-gate']:
         return 0 if test_review_name_gate() else 1
+    if argv[:1] == ['--repair-yaml']:
+        # A-606 explicit repair route: rewrite each named instance file
+        # only when fm_yaml_repair verifies; clean files are a no-op,
+        # unrepairable files are left byte-identical and named (exit 31).
+        if len(argv) < 2:
+            print('usage: jobcommit.py --repair-yaml <instance.md> [...]'); return 2
+        rc = 0
+        for path in argv[1:]:
+            text = open(path).read()
+            repaired, report = fm_yaml_repair(text)
+            if repaired:
+                open(path, 'w').write(repaired)
+                print(f'REPAIRED {path}: {report}')
+            elif 'already parses' in report:
+                print(f'OK {path}: {report}')
+            else:
+                print(f'REPAIR REFUSED {path}: {report}'); rc = 31
+        return rc
     if len(argv) < 2 or argv[0].startswith('-'):
         print(__doc__); return 1
     job_id, what = argv[0], argv[1]
@@ -2431,7 +2608,7 @@ def main(argv):
         if re.search(r'job_instances/[^/]+\.md$', _f) and os.path.exists(_f):
             _ye = fm_yaml_error(open(_f, errors='ignore').read())
             if _ye:
-                print(f'jobcommit: REFUSED {job_id} - front matter of {os.path.basename(_f)} does not parse as YAML ({_ye}); quote values containing ": " and commit again'); return 31
+                print(f'jobcommit: REFUSED {job_id} - front matter of {os.path.basename(_f)} does not parse as YAML ({_ye}); history-split records route through: python3 plans/context/jobcommit.py --repair-yaml {_f} (A-606, never hand-edit), other values quote ": " and commit again'); return 31
     # ATOM-SRC-CITE GATE (GATE-SRC-CITE-0143): a PLAN-ATOM row enqueue (or any
     # commit carrying a plan atom) refuses when the atom's src file:line cites
     # drifted to a blank or keyword-unrelated line. See atom_src_cite_errors.
