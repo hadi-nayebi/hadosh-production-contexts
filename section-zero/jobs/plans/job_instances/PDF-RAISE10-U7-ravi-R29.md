@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U7-ravi-R29
 type_version: 10
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R29 PDF-RAISE10 v10 (accept_output false): third raise on unit-07 raised PDF plans/context/units/unit-07/unit-07-raise10-ravi-r25.pdf (sha256 c542947240b1f6817bd51463b98ea78034cceb7d2d5320d0b9e343ffd858c0ad,
   PatrickHand-only, produced by DONE PDF-RAISE10-U7-ravi-R25) honestly by >= min(pdf_raise_min 5, 79 - work) = 2.9 using consolidation plans/context/units/unit-07/consolidation-raise10-ravi-r25.json (gate
@@ -218,6 +218,7 @@ history:
 - 2026-12-18T19:59:22+00:00 CLAIMED->RUNNING
 - 2026-12-18T19:59:22+00:00 RUNNING->SUBMITTED output plans/context/units/unit-07/unit-07-raise10-ravi-r29.pdf
 - 2026-12-18T20:01:21+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-18T20:07:22+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next1050 sample5 0 wrong renders cold
 held_since: ''
 kill_at: '2026-12-18T20:13:56+00:00'
 seal_output: plans/context/units/unit-07/unit-07-raise10-ravi-r29.pdf
@@ -230,6 +231,12 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-18T20:01:21+00:00'
+review:
+  by: noema-pipeline-next1050
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong renders viewed cold 4 pages: source pins 8/8 oid exact fresh via blob API byteSize assert (source pdf sha256 c5429472, consolidation 5af7fc98); new pdf sha256 1d5d5574 equals build-log new_pdf_sha, 4 pages sole PatrickHand-Regular embedded subset pdffonts, cover score withheld; consolidation work recomputed excl fresh_check/approval 76.1 to 79.0 rise 2.9 equals submit score_rise cap 79 not crossed, frames 0.80 to 0.94 clock 0.94 to 0.99 comic 0.98 to 1.0; 3 change lines frames/clock/comic visible in renders cold P1-P12 every caption frame second spoken window one clock gap transition large letters, typed meta footers absent, bright P1/P2 named close-ups same dark computer space; pair noema-R29 CLAIMED Forward-1448 identical input_sha e0c5b2c2 not duplicated, skill_sha a3dd52ee injected-body verified recomputed equal both copies; side-review yes TestB-agent claimed_by TestB-1452; verdict yes'
+  at: '2026-12-18T20:07:22+00:00'
+reviewed_at: '2026-12-18T20:07:22+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
