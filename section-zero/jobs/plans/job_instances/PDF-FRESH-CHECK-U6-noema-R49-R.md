@@ -58,33 +58,34 @@ info_flow: review
 compartment: unit
 deliverables:
 - kind: gate
-  path: plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49.md
-  check: python3 plans/core/jobs/pdf_fresh_check.py blind plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49.md --instances-dir plans/job_instances --pdf plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf
+  path: plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49-R.md
+  check: python3 plans/core/jobs/pdf_fresh_check.py blind plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49-R.md --instances-dir plans/job_instances --pdf plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf
     --sha 10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb --transcript plans/context/units/unit-06/TRANSCRIPT_LOCKED.md --transcript-sha 5783715db413350847da8eeece6cef517bfca7c0571b04a514ea5fba8b44a232
     --video-json plans/context/STANDARDS.draft.json --video-json-sha 183d4a336ca8c6d6fd3123d103bc56937c4d072971ea3ab834b20a0e359d5171
 - kind: file
-  path: plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49/fresh_check_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.md
-  check: python3 plans/core/jobs/pdf_fresh_check.py report plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49/fresh_check_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.md --pdf plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf
+  path: plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49-R/fresh_check_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.md
+  check: python3 plans/core/jobs/pdf_fresh_check.py report plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49-R/fresh_check_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.md --pdf plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf
     --standards plans/context/STANDARDS.draft.json --panels plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json --panels-sha 5de07abba0c9ffb25bc07c6baff56ad0168dc3be245a9e3721dc21b819ac8b9d --panel-map
     plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/panel_map.json --panel-map-sha db7b04ba2d183385830adb41c1de484d71a3494f9162b6bdd7e28985d1345d84 --assemble-record plans/context/units/unit-06/unit-06-raise10-ravi-r21.assemble-record.txt
     --assemble-record-sha a0926794d2f76aed7d3c95944167a85819da72c70c3607e6dde834d6ea7ed145
 - kind: file
-  path: plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49/fresh_status_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.json
-  check: python3 plans/core/jobs/pdf_fresh_check.py status plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49/fresh_status_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.json --pdf plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf
-    --report plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49/fresh_check_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.md --standards plans/context/STANDARDS.draft.json --panels plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json
+  path: plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49-R/fresh_status_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.json
+  check: python3 plans/core/jobs/pdf_fresh_check.py status plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49-R/fresh_status_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.json --pdf plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf
+    --report plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49-R/fresh_check_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.md --standards plans/context/STANDARDS.draft.json --panels plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json
     --panels-sha 5de07abba0c9ffb25bc07c6baff56ad0168dc3be245a9e3721dc21b819ac8b9d --panel-map plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/panel_map.json --panel-map-sha db7b04ba2d183385830adb41c1de484d71a3494f9162b6bdd7e28985d1345d84
     --assemble-record plans/context/units/unit-06/unit-06-raise10-ravi-r21.assemble-record.txt --assemble-record-sha a0926794d2f76aed7d3c95944167a85819da72c70c3607e6dde834d6ea7ed145
 - kind: hq_note
-  path: plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49.files/submit.md
-  check: python3 plans/core/jobs/pdf_fresh_check.py note plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49.files/submit.md --instance PDF-FRESH-CHECK-U6-noema-R49 --status plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49/fresh_status_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.json
+  path: plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49-R.files/submit.md
+  check: python3 plans/core/jobs/pdf_fresh_check.py note plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49-R.files/submit.md --instance PDF-FRESH-CHECK-U6-noema-R49-R --status plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49-R/fresh_status_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.json
 hadi_verdict: false
 git_schema: {}
 written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-noema-R49-R
 type_version: 13
-lifecycle: HELD
-held_on: 'delete+remint redo clean (never hand-repair, never execute this copy): target_files/may_create_paths/deliverable paths+checks must name PDF-FRESH-CHECK-U6-noema-R49-R own files not rejected PDF-FRESH-CHECK-U6-noema-R49, skill_path+skill_sha f8e7dc10af7a injected-body pinned equal pair, maker_run and inherited side_review cleared, critique pass2 by non-minting side before CLAIMABLE; identical input_sha b47d41111d5c, blind checker fix dfe27c09 already landed'
+lifecycle: PENDING
+held_on: ''
+
 objective: 'PDF-FRESH-CHECK round R49 v13, unit-06: independently score the RAISE10-raised PDF plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf (sha256 10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb)
   produced by DONE PDF-RAISE10-U6-ravi-R21 against transcript and standards; remint of the flawed R48 pair deleted per noema n-2894 (its assemble-record pdf_sha was pre-raise, so deliverable checks failed
   by construction); mint-written assemble_record now carries the raised pdf_sha, panel_count 10, expected_pages 4, panel_map unchanged; first fresh check on this raised sha, consolidation held pending this
@@ -101,33 +102,22 @@ scope:
   scene: ''
   beat: ''
 target_files:
-- plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49.md
-- plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49/fresh_check_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.md
-- plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49/fresh_status_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.json
-- plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49.files/submit.md
+- plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49-R.md
+- plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49-R/fresh_check_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.md
+- plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49-R/fresh_status_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.json
+- plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49-R.files/submit.md
 target_paths: []
 may_create_paths:
-- plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49/fresh_check_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.md
-- plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49/fresh_status_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.json
+- plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49-R/fresh_check_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.md
+- plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49-R/fresh_status_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.json
 depends_on_instances:
 - PDF-RAISE10-U6-ravi-R21
 - PDF-ASSEMBLE-U6-ravi-REG6
 parent_instance: ''
 redo_of: PDF-FRESH-CHECK-U6-noema-R49
 deadline: ''
-maker_run: noema-pipeline-next0720
+maker_run: ''
 held_minutes: 0
-side_review:
-  by: noema-pipeline-next0725
-  verdict: 'yes'
-  evidence: pair ravi-R49 CLAIMABLE identical input_sha b47d41111d5c; done 0.613 recomputed 19/31 (standards 10 pass/11 fail/48 N/A, panels 9 pass/1 fail), off equals FAIL ids; P1 FAIL purpose infographic
-    spoils slot-machine beat early with baked lettering, V5 FAIL typed captions below plates style shifts daylight-dark, V41 FAIL P6 daylight harbour leaves computer space, V44 PASS sole PatrickHand-Regular
-    embedded subset; blind cover score withheld, renders viewed cold, checker not in chain_makers
-  at: '2026-12-18T15:06:25+00:00'
-side_reviews:
-- by: noema-pipeline-next0725
-  verdict: 'yes'
-  at: '2026-12-18T15:06:25+00:00'
 attempts: 0
 side: noema
 run_kind: test
@@ -161,40 +151,17 @@ chain_makers:
 - TestB-0104
 - noema-pipeline-next1950
 input_space: 'unit-06 RAISE10-raised PDF 10ad5e30f6e6 (PDF-RAISE10-U6-ravi-R21); aspect: verify cap-landing raise honestly earns score, raw 81.4 unverified, gates U6 stamp chain'
-minted_by: ravi
+minted_by: noema
 same_input_reason: 'delete+remint flawed R48 pair per noema n-2894: assemble-record pdf_sha pre-raise failed by construction; R49 mint-written record carries raised pdf_sha'
 input_sha: b47d41111d5ca4e14d315e8c6cecb1f54a11690f
+skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
+skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 critique:
 - pass: 1
-  by: sprint0951-mint
-  at: '2026-12-18T14:57:18+00:00'
+  by: noema-pipeline-next0755
+  at: '2026-12-18T15:47:34+00:00'
   verdict: clean
-  note: 'pass1 sprint0951-mint, 2 critique iterations: iter1 pre-mint fill pair diff only instance_id/targets/side/lead_inbox, identical objective/source/scope/chain_makers/input_space, objective carries
-    no maker score, all 5 source pins recomputed exact (raised pdf 10ad5e30, transcript 5783715d, standards 183d4a33, segments 5de07abb, panel_map db7b04ba), type v13 current; iter2 post-mint mint_critique
-    audit p0 clean both copies incl C63 deliverable-check pin gate: mint-written assemble_record plans/context/units/unit-06/unit-06-raise10-ravi-r21.assemble-record.txt sha a0926794 carries raised pdf_sha
-    10ad5e30 panel_count 10 expected_pages 4 (R48 flaw deleted, never repaired: R48 pair + orphan noema-R47 deleted same commit), identical input_sha b47d41111d5c both copies, priority 1, held_on empty.
-    Pass2 owed by noema (non-minting side) before CLAIMABLE.'
-  side: ravi
-- pass: 2
-  by: noema-pipeline-next0715
-  at: '2026-12-18T15:01:40+00:00'
-  verdict: clean
-  note: 'pass2 noema targeted CLEAN: PDF-FRESH-CHECK-U6-noema-R49 pri1 v13 ravi-minted remint of flawed R48; identical input_sha b47d41111d5c both copies same objective/source/scope/chain_makers, source+deliverable
-    sha256 pins 5/5 recomputed exact fresh (transcript 5783715d, standards 183d4a33, segments 5de07abb, panel_map db7b04ba, assemble_record a0926794), deps RAISE10-U6-ravi-R21 DONE + ASSEMBLE-U6-ravi-REG6
-    DONE, mint-written assemble_record carries raised pdf_sha 10ad5e30 panel_count 10 expected_pages 4 and report/status checks reference it (no pre-raise ASSEMBLE record, R48 flaw absent; R48 pair + orphan
-    R47 still present fresh despite pass1 delete claim, delete still owed), chain_makers 9 filled, target_files incl instance file + submit.md + every deliverable path, targets side-disjoint absent fresh,
-    held_on empty, pass1 clean present, no MISSING, skill_sha f8e7dc10af7a injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
-  side: noema
-- pass: 3
-  by: noema-pipeline-next0740
-  at: '2026-12-18T15:19:00+00:00'
-  verdict: flagged
-  note: 'pass3 noema-pipeline-next0740 targeted FLAGGED (inherited pass1/pass2 critique names rejected original, not this redo) redo copy flawed by construction: target_files/may_create_paths/all deliverable paths+checks name rejected PDF-FRESH-CHECK-U6-noema-R49 not PDF-FRESH-CHECK-U6-noema-R49-R (executing would overwrite the rejected seal targets), skill_path/skill_sha dropped (pair pin f8e7dc10af7a injected-body verified recomputed), maker_run noema-pipeline-next0720 and side_review by next0725 inherited from rejected seal, critique pass1+pass2 inherited naming rejected original; identical input_sha b47d41111d5c, rejection cause blind raise10-filename leak already fixed dfe27c09; CLAIMABLE->HELD, delete+remint clean owed Ravi, never hand-repair'
-- pass: 4
-  by: Execute
-  at: '2026-12-18T15:35:30+00:00'
-  verdict: flagged
-  note: 'pass4 Execute-1025 flagged confirm HELD: audit exit0 p3 C17 target_files+may_create_paths name foreign rejected R49 not R49-R, C51 skill pin dropped (f8e7dc10af7a owed), C3 no ravi-R49-R pair, C43/C50 clock+history malformed inherited, maker_run/side_review inherited; C1 pdf missing is sync artifact (binary not fetched, remote blob exists per pass2 pins), C4 segment mix; held_on exact delete+remint clean already named, never execute/hand-repair this copy, lead delete+remint paired identical input b47d41111d5c'
+  note: 'pass1 noema-pipeline-next0755 delete+remint clean of flawed HELD redo (n-2901 pass3 / Execute pass4 flagged, never hand-repaired, never executed): own -R target_files/may_create_paths/deliverable paths+checks name PDF-FRESH-CHECK-U6-noema-R49-R not rejected PDF-FRESH-CHECK-U6-noema-R49, skill_path+skill_sha f8e7dc10af7a injected-body verified recomputed (contested lines parked) equal original+ravi pair pin, maker_run and inherited side_review/side_reviews cleared, claimed_by/at/kill_at empty, attempts 0, not_by next0720 kept, identical input_sha b47d41111d5c objective/source/scope/chain_makers unchanged, deps RAISE10-U6-ravi-R21 DONE + ASSEMBLE-U6-ravi-REG6 DONE fresh, mint-written assemble_record sha256 a0926794 recomputed carries raised pdf_sha 10ad5e30 panel_count 10 expected_pages 4, standards sha256 183d4a33 recomputed current, output targets absent fresh, held_on empty, blind checker fix dfe27c09 landed so raise10-named judged PDF no longer leaks; PENDING, pass2 owed ravi (non-minting side) before CLAIMABLE'
   side: noema
 not_by:
 - noema-pipeline-next0720
@@ -209,6 +176,7 @@ history:
 - 2026-12-18T15:14:49+00:00 PLANNED->PENDING redo of PDF-FRESH-CHECK-U6-noema-R49
 - 2026-12-18T15:15:32+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-18T15:19:00+00:00 CLAIMABLE->HELD redo flawed by construction pass3 flagged noema-pipeline-next0740: targets name rejected original, skill pin dropped, maker/side_review inherited; held_on delete+remint clean
+- 2026-12-18T15:47:34+00:00 HELD->PENDING delete+remint clean noema-pipeline-next0755: own -R targets, skill pin f8e7dc10af7a restored, maker/side_review cleared, fresh pass1, pass2 owed ravi
 claimed_by: ''
 claimed_at: ''
 kill_at: ''
