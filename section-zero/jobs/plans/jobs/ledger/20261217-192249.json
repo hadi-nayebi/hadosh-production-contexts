@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-B1918",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-1918.md",
+   "hq/lane_wakeup/TestB/20261217-1918.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1918 cross-review PDF-PANEL-IMAGE-u4p2-P4-noema-CAL2 evidence yes checks 5/5",
+  "enqueued_at": 1797553348.8760462
+ },
+ {
+  "job_id": "TLDR-P1917",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1917.md",
+   "hq/lane_wakeup/Production/20261217-1917.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1917 SEG-DRAFT U14S3 REG7 wakeup",
+  "enqueued_at": 1797553355.7432346
+ }
+]

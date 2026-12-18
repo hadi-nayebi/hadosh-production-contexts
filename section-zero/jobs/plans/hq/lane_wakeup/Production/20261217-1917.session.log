@@ -1,0 +1,23 @@
+session_id: 29730d79-0b84-4380-ba44-62fb73864bd6
+19:17:43 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 1910 pair
+19:17:43 step 1 EXIT 0 fetch 09981acff, prev paired
+19:17:53 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+19:17:53 step 2 EXIT 0 seen, 39 open (38 repeated), lens production
+19:17:53 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1917 --side ravi --run-kind production --claim
+19:18:09 step 3 EXIT 0 CLAIMED PDF-SEG-DRAFT-U14S3-noema-REG7 other-side 132m, CLAIM-Production-1917 queued
+19:18:09 step 4 RUN read instructions file + instance front matter
+19:19:43 step 4 EXIT 0 history 6 files read, pins 4/4 match, context/segments/transcript B107-B107.2 read
+19:19:43 DECIDE workshop setting all briefs, purpose verbatim pack claim, balloons verbatim <=2, no axis words, axis_labels []
+19:19:43 step 5 RUN write draft.json + 3 briefs + 3 prompts (python)
+19:20:22 step 5 EXIT 0 draft+briefs+prompts written; critique1 verbatim/purpose/workshop ok, P8 purpose overlaps balloon fragment by construction
+19:20:22 step 6 RUN python3 plans/core/jobs/jobs.py run-checks --live PDF-SEG-DRAFT-U14S3-noema-REG7
+19:21:08 step 6 EXIT 1 run-checks 4/5 exit0, check2 exit2 shell quoting; jq+python halves exit0 (A-177)
+19:21:08 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U14S3-noema-REG7 --output <draft>
+19:22:26 step 7 EXIT 0 sealed SUBMITTED ENG-seal-19210974 queued 9 files
+19:22:26 step 8 RUN asks.py add purpose-overlap ask
+19:22:26 step 8 EXIT 0 A-533
+19:22:26 step 9 RUN write TLDR + jobcommit TLDR-P1917
+19:22:26 step 9 EXIT 0 TLDR written
+19:22:35 step 9 EXIT 35 jobcommit refused instance not in --files
+19:22:35 step 10 RUN jobcommit TLDR-P1917 with instance+deliverables+submit
+19:22:35 step 10 EXIT 0 jobcommit TLDR-P1917

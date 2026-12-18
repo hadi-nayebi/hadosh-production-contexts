@@ -1,0 +1,20 @@
+session_id: TestB-1918-93fe6cfa
+19:19:47 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?; git log --oneline -3 FETCH_HEAD 2>/dev/null | head -3
+19:19:51 step 1 EXIT 0
+19:19:51 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+19:19:51 step 2 EXIT 0
+19:19:51 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+19:19:51 step 3 EXIT 0
+19:19:51 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+19:19:51 step 4 EXIT 0
+19:20:11 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1918 --side ravi --claim
+19:20:17 step 5 EXIT 0 kill-scan undecided OPS-LANE-RESPOND-noema-R12: side=noema scanner side=ravi past kill_at 2026-12-17T23:46:28+00:00 — owner side kills its own (r-1294)
+19:20:42 step 6 RUN grep lifecycle/claimed_by instance + ls deliverables
+19:20:42 step 6 EXIT 0 instance IN_REVIEW deliverables listed
+19:21:01 step 7 RUN python3 parse deliverables and run each check
+19:21:22 step 7 EXIT 0 deliverable checks rerun
+19:21:41 step 8 RUN grep lifecycle owed stream instances
+19:21:41 step 8 EXIT 0 streams checked; DECIDE verdict evidence supports yes, composition kept text legible checks 5/5
+19:21:41 DECIDE cross-review evidence supports yes: comp 0.667 halo 0.0278 seam 0.339 inset 0.438, plate no lettering, final balloon+SPEED legible, provenance sample 5/5
+19:22:23 step 9 RUN write TLDR 20261217-1918.md and jobcommit TLDR-B1918
+19:22:28 step 9 EXIT 0 TLDR written
