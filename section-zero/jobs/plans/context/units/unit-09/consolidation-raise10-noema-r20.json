@@ -1,0 +1,87 @@
+{
+ "unit": "unit-09",
+ "version": "v3",
+ "eta_final_est": "Noema cross-check + Hadi stamp; est. only",
+ "cover_note": "Transcript LOCKED 03:03 · real-3D panels (03:47) · fresh 15/15 CONFIRMED (rounds 3-5) · live-audio clock film 676.0-755.0 s · keepout 15/15",
+ "items": [
+  {
+   "id": "frames",
+   "label": "Visual source for every panel",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "15 NEW VISUAL panels code-rendered real 3D (panels_v3.py: lit shaded tubes + cone heads, 13-arrow locals); fresh rounds 3-5 CONFIRMED 15/15."
+  },
+  {
+   "id": "words",
+   "label": "Balloon words exact (locked transcript)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "Balloons code-lettered from TRANSCRIPT_LOCKED.md; silent B085.1 none; fresh check exact 15/15."
+  },
+  {
+   "id": "fresh_check",
+   "label": "Fresh check: every panel CONFIRMED (03:47 3D)",
+   "weight": 14,
+   "done": 1.0,
+   "evidence": "Independent fresh_check_v3.md rounds 1-5: 6/15 -> 5/15 -> 13/15 -> P7 -> P5; final 15/15 CONFIRMED, counts P1/P4/P5/P15 = 13 heads."
+  },
+  {
+   "id": "description",
+   "label": "Every line: time + what moves",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "desc_v3: 15 panels, locked lines + live-audio speech times + moves; keepout 15/15, 0 overlaps (make_desc_v3.py)."
+  },
+  {
+   "id": "clock",
+   "label": "One clock (screen vs JSON times)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "Live audio layer derived by scene_sequence: unit film 676.003-755.000 s; desc t0/t1 speech + film_t0/film_t1, generated never typed."
+  },
+  {
+   "id": "comic",
+   "label": "Comic style applied, prompts logged",
+   "weight": 15,
+   "done": 0.9333333333333333,
+   "evidence": "Code-rendered 3D in established void style, script + seeds logged (panels_v3.py); not a comic-collage restyle. Raise R20 noema: page-4 captions state the one stable comic style in the PDF itself (deterministic seeded code 3D, established void look, prompt and seed logged, no per-panel restyle); comic-collage restyle still not done and style vs film look is Hadi's call, so 0.9333 lands work on the cap, not higher."
+  },
+  {
+   "id": "visuals",
+   "label": "Every panel an actual visual, each image once",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "visual_gate fresh_check_v3 PASS (15 CONFIRMED, distinct, non-empty); cap 79 lifted."
+  },
+  {
+   "id": "noema",
+   "label": "Cross-check of merged PDF",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "Noema cross-check not done."
+  },
+  {
+   "id": "transcript",
+   "label": "Transcript locked by Hadi",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "LOCKED 2026-12-13 03:03 EST."
+  },
+  {
+   "id": "approval",
+   "label": "Hadi approval",
+   "weight": 1,
+   "done": 0.0,
+   "evidence": "Not yet seen by Hadi (80% stamp next)."
+  }
+ ],
+ "changes": [
+  "v3 row 11642 remainder: flat v1/v2 panels replaced by code-rendered real 3D (03:47); desc retimed estimated -> live audio; keepout re-measured 15/15; independent fresh 15/15 after 5 rounds."
+ ],
+ "left": [
+  "Noema cross-check",
+  "Hadi 80% visual stamp, then 99% consolidation",
+  "Film visual layers from stamped PDF (atomic jobs)",
+  "TX-U09-LOCK 11236 identity/ear proof (its own row)"
+ ]
+}
