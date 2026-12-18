@@ -108,7 +108,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U7S2P3-noema-REG1
 type_version: 9
-lifecycle: CLAIMED
+lifecycle: KILLED
 held_on: ''
 objective: 'REGRESSION (graduated PDF-PANEL-IMAGE v9, no star, accept_output false, test output not accepted into production without lead re-check; FAIL reopens type as proposal to Noema): regression round
   1 objective: first owed draft_brief panel of unit-07 (S2P3, coverage owed-after-calibration C173, draft DONE) generated from brief+prompt with COMPUTER SPACE style anchors, no lettering in plate, composition/free
@@ -208,7 +208,8 @@ history:
   Forward-0318), type/input not fault, pair ravi REG1 DONE identical input; change: claim fields cleared, next claim must be a different worker in an executing session running lane_wake (never Reviews-0238/Forward-0318,
   never merge partial); claim-deadline fallback applies if unclaimed 30min'
 - 2026-12-18T14:12:48+00:00 CLAIMABLE->CLAIMED by Forward-0903 (executing session, different worker, sources verified at head 57b6f086)
-killed_count: 2
+- 2026-12-18T14:34:23+00:00 CLAIMED->KILLED passed kill_at 2026-12-18T14:32:48+00:00 (20 min)
+killed_count: 3
 held_count: 1
 chain_strikes: 0
 critique:
@@ -242,7 +243,8 @@ critique:
   by: Execute
   at: '2026-12-18T13:53:57+00:00'
   verdict: flagged
-  note: 'Execute 0846 critique pass4: audit C1 source missing draft.json+briefs/P3.txt+briefs/P3.prompt.txt under PDF-SEG-DRAFT-U7S2-ravi-PROD; C3 paired ravi REG1 pins STANDARDS.draft.json at different sha; C9 pinned v9<current v13; C43 held_since None; C51 no skill pin (convention sha 47434c0c59c6). CLAIMABLE but unrunnable as minted; owner lead remint/repin, lane does not hand-edit.'
+  note: 'Execute 0846 critique pass4: audit C1 source missing draft.json+briefs/P3.txt+briefs/P3.prompt.txt under PDF-SEG-DRAFT-U7S2-ravi-PROD; C3 paired ravi REG1 pins STANDARDS.draft.json at different
+    sha; C9 pinned v9<current v13; C43 held_since None; C51 no skill pin (convention sha 47434c0c59c6). CLAIMABLE but unrunnable as minted; owner lead remint/repin, lane does not hand-edit.'
   side: noema
 attempt_history:
 - id: PDF-PANEL-IMAGE-U7S2P3-noema-REG1
