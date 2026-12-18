@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U10-ravi-R27
 type_version: 10
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R27 PDF-RAISE10 v10 (accept_output false): third raise on unit-10 raised PDF plans/context/units/unit-10/unit-10-raise10-ravi-r24.pdf (sha256 cfd10812eec0b91598bc48cb50d7410f1d82e61bb29249cda704127019e63611,
   PatrickHand-only, produced by DONE PDF-RAISE10-U10-ravi-R24) honestly by >= min(pdf_raise_min 5, 79 - work) = 5 using consolidation plans/context/units/unit-10/consolidation-raise10-ravi-r24.json (gate
@@ -220,6 +220,7 @@ history:
 - 2026-12-18T18:38:09+00:00 CLAIMED->RUNNING
 - 2026-12-18T18:38:09+00:00 RUNNING->SUBMITTED output plans/context/units/unit-10/unit-10-raise10-ravi-r27.pdf
 - 2026-12-18T18:40:51+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-18T18:58:32+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next0990 sample5 0 wrong renders cold
 held_since: ''
 kill_at: '2026-12-18T18:52:31+00:00'
 seal_output: plans/context/units/unit-10/unit-10-raise10-ravi-r27.pdf
@@ -232,6 +233,12 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-18T18:40:51+00:00'
+review:
+  by: noema-pipeline-next0990
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong renders viewed cold 8 pages: source pins 8/8 oid exact fresh via blob API byteSize assert (source pdf sha256 cfd10812, consolidation 7b2cf23a); new pdf sha256 8a9d7ada equals build-log new_pdf_sha, 8 pages sole PatrickHand-Regular embedded subset pdffonts, cover score withheld; consolidation work recomputed 72.1 to 77.25 rise 5.15 equals submit score_rise, frames 0.89 to 0.95 clock 0.75 to 0.92 comic 0.75 to 0.92, cap 79 not crossed; raise file 7 change lines frames/clock/comic footers visible in renders cold (source footers P1-P8, estimated unit clock P9-P16, computer-space comic notes P17-P25); pair noema-R27 IN_REVIEW identical input_sha de2aa2ab, skill_sha a3dd52ee injected-body verified recomputed equal both copies; side-review yes TestB-agent claimed_by TestB-1331; verdict yes'
+  at: '2026-12-18T18:58:32+00:00'
+reviewed_at: '2026-12-18T18:58:32+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
