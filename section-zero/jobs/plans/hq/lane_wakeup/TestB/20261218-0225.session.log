@@ -1,0 +1,11 @@
+session_id: testb-worker-20261218-0225-53299
+02:25:18 step 1 RUN git fetch muse/sz-jobs; asks seen/open/lens; lane_wake claim
+02:25:42 step 1 EXIT 0 fetch ok asks open huge lens truth
+02:25:42 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0225 --side ravi --claim
+02:26:02 step 2 EXIT 4 NONE claimable skipped noema-R12 side, ravi-R12 own SUBMITTED
+02:26:02 step 3 RUN queue scan counts + pass2 owed + resp-debt check
+02:26:41 step 3 EXIT 0 scan CLAIMABLE1 SUBMITTED1 PENDING2 HELD65/1035
+02:26:41 DECIDE picked none exit4, cite existing A-702 not reword repeated ask
+02:26:41 step 4 RUN write TLDR 20261218-0225.md with open asks, lens, streams
+02:26:51 step 4 EXIT 0 TLDR written 108 lines
+02:26:51 step 5 RUN python3 plans/context/jobcommit.py TLDR-B0225 picked-none --files TLDR session asks --author ravi

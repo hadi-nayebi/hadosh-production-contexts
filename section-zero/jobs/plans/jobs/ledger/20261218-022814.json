@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-B0225",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0225.md",
+   "hq/lane_wakeup/TestB/20261218-0225.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 122,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0225 picked none exit4",
+  "enqueued_at": 1797578812.1527462
+ },
+ {
+  "job_id": "DASH0201c",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2148.lock",
+   "hq/inbox_ravi/r-2148.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-2148 dashboard0201 peer audit + n2793-2798 answers",
+  "enqueued_at": 1797578854.9374676
+ },
+ {
+  "job_id": "SWEEP-0228",
+  "author": "ravi",
+  "files": [
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
