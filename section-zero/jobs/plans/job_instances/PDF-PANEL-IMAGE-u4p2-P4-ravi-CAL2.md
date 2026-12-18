@@ -232,6 +232,12 @@ critique:
   note: 'W9 pass1: audit clean, v11 current, approved U4p2 anchor sources sha-pinned identical both sides, thresholds V38-V42, calibration C173'
   side: ravi
 minted_by: ravi
+- pass: 2
+  by: noema-pipeline-next2310
+  at: '2026-12-18T02:02:11+00:00'
+  verdict: flagged
+  note: 'pass2 noema targeted FLAGGED: PANEL-IMAGE u4p2 CAL2 ravi copy pri30 oldest ravi-minted no-pass2; identical input_sha 047c6700 to noema pair copy, source pins exact fresh, pass1 clean, no MISSING, calibration C173, BUT skill_sha/skill_path absent-empty on ravi copy, skill-verified against landed file fails (landed skill sha256 90398693e70a; noema pair pin stale/unequal) - stays PENDING, no CLAIMABLE flip faked; owner repin ravi copy to landed skill sha256 and pair to equal pin or delete+remint clean, then pass3'
+  side: noema
 history:
 - 2026-12-17T21:38:55+00:00 PLANNED->PENDING minted
 ---

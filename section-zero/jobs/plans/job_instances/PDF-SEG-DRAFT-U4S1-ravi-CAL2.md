@@ -201,6 +201,12 @@ critique:
   verdict: clean
   note: 'pass1 ravi approve2 (A-467): clean remint after DEL-1722; audit clean x2, same input as pair, own targets, current type version; pass2 owed noema'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next2310
+  at: '2026-12-18T02:02:11+00:00'
+  verdict: flagged
+  note: 'pass2 noema targeted FLAGGED: SEG-DRAFT U4S1 CAL2 ravi copy pri30 oldest ravi-minted no-pass2; identical input_sha 1802a4be to noema pair copy, source pins exact fresh, pass1 clean, no MISSING, calibration C173, BUT skill_sha/skill_path absent-empty on ravi copy, skill-verified against landed file fails (landed skill sha256 ebec009fc4c8; noema pair pin stale/unequal) - stays PENDING, no CLAIMABLE flip faked; owner repin ravi copy to landed skill sha256 and pair to equal pin or delete+remint clean, then pass3'
+  side: noema
 history:
 - 2026-12-17T22:19:59+00:00 PLANNED->PENDING minted
 ---
