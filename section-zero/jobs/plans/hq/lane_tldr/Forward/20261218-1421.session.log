@@ -1,0 +1,8 @@
+session_id: fwd1421-20261218-review-ravi-reg11
+RUN sync.py targeted diff vs 1406 copy: head 53b43520fd18bdf989766607cd30ba1c444f4b41 quota remaining 4688/5000 fetched 8 exit 0
+RUN lane_wake.py --lane Forward --worker Forward-1421 --side noema --claim exit 0: no CLAIMABLE builder; SKIPPED own noema REG11; INJECTED REVIEW ravi REG11 cross-review fallback, worker no stamp
+RUN fetch2.py deliverables+brief+prompt both REG11 copies exit 0 (blob oids from tree at head)
+RUN deliverable checks verbatim 5/5 exit 0: dims/content/still-ext/single seam 0.084 inset 0.115/lettering 0; overlay identical sha256; provenance+4 record-sha-full+counted-bind; container note PASS (checks.log)
+RUN viewed ravi P1-plate.png + noema partner plate cold vs brief P1.txt
+DECIDE recommend cross-review verdict yes: brief composition kept, no forbidden traits, provenance sample 5/5 true; partner differs (dotted grid, second bright point) ravi cleaner
+SKIP stamp (responder stamps per picker), mint (leads mint), resp-debt closure (agent layer, debt=18 oldest 20261217-1300)
