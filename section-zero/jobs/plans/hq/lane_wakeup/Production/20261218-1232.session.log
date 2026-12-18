@@ -1,0 +1,28 @@
+session_id: prod-worker-20261218-1232-b7
+12:32:47 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+12:32:48 step 1 EXIT 0 seen
+12:32:48 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+12:32:48 step 2 EXIT 0 A-943 WORKER · close or update A-941: LEGIBILITY R50 pass2 is done and pair CLAIMABLE (ravi-R50 CLAIMED Context-1229, noema-R50 CLAIMABLE), remaining is resp-debt 0110/0223/0446 and exit:none resp cla
+12:32:48 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+12:32:48 step 3 EXIT 0 growth
+12:32:48 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1232 --side ravi --run-kind production --claim
+12:33:01 step 4 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED).
+12:33:01 step 5 RUN python3 - << 'PY2'
+import glob,re,collections
+c=collections.Counter(); sub=[]; claim=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read()
+ fm=t.split('---')[1] if t.startswith('---') and t.count('---')>=2 else ''
+ def g(k):
+  m=re.search(rf'^{k}:\s*(.*)$',fm,re.M); return m.group(1).strip().strip(chr(39)+chr(34)) if m else ''
+ if g('run_kind')=='production':
+  c[g('lifecycle')]+=1
+  if g('lifecycle') in ('SUBMITTED','IN_REVIEW'): sub.append((f,g('claimed_by')))
+  if g('lifecycle')=='CLAIMABLE': claim.append(f)
+print('production',dict(c)); print('submitted',sub[:20]); print('claimable',claim[:20])
+PY2
+12:33:02 step 5 EXIT 0 claimable []
+12:33:02 DECIDE follow lane_wake result; no duplicate claim if none
+12:33:38 step 6 RUN write TLDR 20261218-1232.md (picked none, census, asks 177 open 176 repeated)
+12:33:38 step 6 EXIT 0 TLDR written
+12:33:38 step 7 RUN python3 plans/context/jobcommit.py TLDR-P1232 "Production 1232 picked none caught up" --files plans/hq/lane_wakeup/Production/20261218-1232.md plans/hq/lane_wakeup/Production/20261218-1232.session.log --author ravi

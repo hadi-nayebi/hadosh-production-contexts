@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-P1232",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1232.md",
+   "hq/lane_wakeup/Production/20261218-1232.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1232 picked none caught up",
+  "enqueued_at": 1797615227.6793635
+ },
+ {
+  "job_id": "SWEEP-1234",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-1232__testb__1232.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
