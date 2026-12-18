@@ -118,8 +118,8 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U4S1-noema-CAL2
 type_version: 18
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'ESCALATED second kill type-vs-input diagnosis (this note): reactivate only to a worker session that executes in the same wake with lane_wake.py executed not read as text, different worker, attempts 2, never merge partial (draft.json/briefs absent at kill); inputs unchanged critique pass1/pass2 clean, pair ravi CAL2 DONE'
 objective: 'PDF-SEG-DRAFT draft unit-04 S1 panels P1,P2,P3,P4 (B036,B036,B037,B037) from PDF-SEG-CONTEXT-U4S1-noema-CAL; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production):
   expected output is the same kind as approved Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster comic panels, hand-lettered speech balloons drawn on the art (no typed
   captions under panels), warm illustrated workshop set continuous with Units 1-4, per-panel footer ''Pn · Bnnn · spoken … · frame …''. Scored against that page by a non-maker. CAL2 paired current-version
@@ -166,7 +166,7 @@ held_since: ''
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 1
+attempts: 2
 side: noema
 priority: 30
 run_kind: test
@@ -220,6 +220,8 @@ history:
 - '2026-12-18T02:16:58+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next2325 past kill_at 2026-12-17T23:40:27+00:00, no seal; cause: claimer Forward-1809 wake ended without seal inside kill window; change: reactivate next unit attempts+1 claim fields cleared, different worker claims oldest-ready, never merge partial'
 - '2026-12-18T05:45:48+00:00 KILLED->CLAIMABLE inputs ready reactivate noema-pipeline-next0130 attempts 0->1 inputs unchanged, pair PDF-SEG-DRAFT-U4S1-ravi-CAL2 DONE, skill_sha injected-body verified equal both copies, side-specific calibration input by design pass1/pass2; change: different worker claims oldest-ready, never merge partial'
 - '2026-12-18T05:58:38+00:00 CLAIMABLE->CLAIMED by Forward-0045 (Forward lane wake 0045, targeted sync head 2f67143ee531, manual pick: builder side:noema priority30 calibration, sources pin-match, standards transcript+visual present; synced lane_wake.py not executed - execution-risk block, picker rules read as text)'
+- '2026-12-18T06:49:05+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next0190 second kill past kill_at 2026-12-18T06:18:38+00:00 claimer Forward-0045 no seal, draft.json/briefs absent fresh head, never merge partial; cause claim-without-execution-session both attempts (Forward-1809 wake ended no seal; Forward-0045 claim stamp: lane_wake.py not executed execution-risk block picker rules read as text), type/input not fault: critique pass1/pass2 clean, pair ravi CAL2 DONE, skill_sha pinned; change BLOCKED escalated diagnosis, reactivate only same-wake executing session different worker attempts 2'
+- '2026-12-18T06:49:05+00:00 KILLED->BLOCKED held_on ESCALATED second kill type-vs-input diagnosis (this note): reactivate only to a worker session that executes in the same wake with lane_wake.py executed not read as text, different worker, attempts 2, never merge partial (draft.json/briefs absent at kill); inputs unchanged critique pass1/pass2 clean, pair ravi CAL2 DONE'
 kill_at: '2026-12-18T06:18:38+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
 skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
