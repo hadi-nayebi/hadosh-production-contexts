@@ -1,0 +1,15 @@
+session_id: testb-worker-20261218-1556-1797627431
+15:57:28 step 1 RUN git fetch + asks seen/open/lens + prev wakeup ls
+15:57:32 step 1 EXIT 0 fetch/asks/prev listed
+15:57:53 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1556 --side ravi --claim
+15:58:00 step 2 EXIT 0 lane_wake output in scratch/testb1556-wake.txt
+15:58:10 step 3 RUN read instance+partner+resp deliverable+type checks
+15:58:10 step 3 EXIT 0 instance/partner/resp read
+15:58:21 step 4 RUN parse deliverable checks from instance fm
+15:58:21 step 4 EXIT 0 deliverables printed
+15:58:32 step 5 RUN deliverable check components lane-pair/lesson/resp_bind/side_review
+15:58:32 step 5 EXIT 0 checks rerun (codes above)
+15:58:47 step 6 RUN asks open count
+15:58:47 step 6 EXIT 0 count above
+15:59:10 step 7 RUN write TLDR + jobcommit TLDR-B1556
+15:59:10 step 7 EXIT 0 TLDR written, jobcommit queued TLDR-B1556
