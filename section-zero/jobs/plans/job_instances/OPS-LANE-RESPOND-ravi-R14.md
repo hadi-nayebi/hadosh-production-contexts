@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R14
 type_version: 15
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R14 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered Production wakeup report 20261218-0015 (picked-none shape: lane_wake exit 5, no production claimable, critique
   pass-2 fallback flagged PDF-FINAL100-U11-noema-R21; never responded, no -resp beside it at mint) (report plans/hq/lane_wakeup/Production/20261218-0015.md, written by the Production lane wakeup cron, no
@@ -110,8 +110,8 @@ claimed_by: Production-0105
 claimed_at: '2026-12-18T06:06:00+00:00'
 maker_run: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T06:08:48+00:00'
+own_minutes: 2.8
 attempts: 0
 side: ravi
 run_kind: test
@@ -154,8 +154,12 @@ history:
 - 2026-12-18T05:23:03+00:00 PLANNED->PENDING minted
 - 2026-12-18T06:01:36+00:00 PENDING->CLAIMABLE inputs ready pass3 clean noema-pipeline-next0150
 - 2026-12-18T06:06:00+00:00 CLAIMABLE->CLAIMED by Production-0105
+- 2026-12-18T06:08:48+00:00 CLAIMED->RUNNING
+- 2026-12-18T06:08:48+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-ravi-R14-resp.md
 held_since: ''
 kill_at: '2026-12-18T06:26:00+00:00'
+step_stamps_missing: true
+seal_output: plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-ravi-R14-resp.md
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

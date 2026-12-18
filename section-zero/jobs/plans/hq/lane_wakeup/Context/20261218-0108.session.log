@@ -1,0 +1,26 @@
+session_id: d84f4d94-e76f-41ac-9175-a330db11bfd5
+01:08:30 step 1 RUN git fetch repo muse/sz-jobs
+01:08:32 step 1 EXIT 0 fresh git fetched
+01:08:32 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0108 --side ravi --claim
+01:08:38 step 2 EXIT 0 lane_wake output in scratch
+01:08:42 step 3 RUN read instance+resp+tldr+partner
+01:08:42 step 3 EXIT 0 read
+01:08:45 step 4 RUN instance fm + partner + checks
+01:08:45 step 4 EXIT 0 fm read
+01:08:49 step 5 RUN python3 plans/core/jobs/ops_checks.py lane-pair plans/hq/lane_wakeup/Production/20261218-0015.md --resp plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-resp.md
+01:08:49 step 5 EXIT 1 python3 plans/core/jobs/ops_checks.py lane-pair plans/hq/lane_wakeup/Production/20261218-0015.md --resp plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-resp.md
+01:08:49 step 5 RUN python3 plans/core/jobs/lesson_exit_check.py plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-resp.md
+01:08:50 step 5 EXIT 0 python3 plans/core/jobs/lesson_exit_check.py plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-resp.md
+01:08:50 step 5 RUN python3 plans/core/jobs/resp_bind_check.py plans/hq/lane_wakeup/Production/20261218-0015.md plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-resp.md
+01:08:50 step 5 EXIT 1 python3 plans/core/jobs/resp_bind_check.py plans/hq/lane_wakeup/Production/20261218-0015.md plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-resp.md
+01:08:50 step 5 RUN python3 plans/core/jobs/side_review.py check plans/hq/lane_wakeup/Production/20261218-0015.md plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-resp.md
+01:08:50 step 5 EXIT 0 python3 plans/core/jobs/side_review.py check plans/hq/lane_wakeup/Production/20261218-0015.md plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-resp.md
+01:08:50 step 5 RUN python3 plans/core/jobs/resp_bind_check.py --landed plans/hq/lane_wakeup/Production/20261218-0015.md plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-resp.md
+01:08:50 step 5 EXIT 1 python3 plans/core/jobs/resp_bind_check.py --landed plans/hq/lane_wakeup/Production/20261218-0015.md plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-resp.md
+01:08:57 step 6 RUN asks seen/open/lens
+01:08:58 step 6 EXIT 0 asks captured
+01:09:14 step 7 RUN write TLDR 20261218-0108.md
+01:09:14 DECIDE verdict evidence no: deliverable checks exit 1, binding wrong run
+01:09:14 step 7 EXIT 0 TLDR written
+01:09:19 step 8 RUN python3 plans/context/jobcommit.py TLDR-0108 Context-0108-review-noema-R14 --files TLDR+log --author ravi
+01:09:19 step 8 EXIT 0 jobcommit TLDR-0108

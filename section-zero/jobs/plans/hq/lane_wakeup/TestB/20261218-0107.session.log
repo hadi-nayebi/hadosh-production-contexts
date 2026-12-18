@@ -1,0 +1,20 @@
+session_id: 2ce21fbf-b32c-45bf-86d8-b72a3c329d9e
+01:08:11 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v15; read prev 0105 pair
+01:08:11 step 1 EXIT 0 FETCH_HEAD 583030e11e prev resp exists
+01:08:11 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+01:08:15 step 2 EXIT 0 seen/open 77 lines lens production
+01:08:15 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0107 --side ravi --claim
+01:08:25 step 3 EXIT 5 CRITIQUE-FALLBACK PDF-APPLY-U6-noema-R6 pass4, 2 rounds owe, resp-debt2, mint-on-empty 5 lead-only
+01:08:25 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-APPLY-U6-noema-R6
+01:08:26 step 5 RUN read instance PDF-APPLY-U6-noema-R6 + partner + deps
+01:08:37 step 4 EXIT 0 audit HELD p3 C2 dead deps C32 C38 C43
+01:08:37 step 5 EXIT 0 held_on names R10 not in deps; R10 HELD; scene-lines before exit1 no scene lines; pair ravi-R6 HELD same
+01:08:37 DECIDE verdict flagged: round cannot run as minted, dead deps + stamp gate + broken scene baseline
+01:08:37 step 6 RUN mint_critique record pass4 flagged
+01:09:17 step 6 EXIT 0 pass4 flagged recorded
+01:09:17 step 7 RUN asks.py add MINT C321 remint/repin PDF-APPLY-U6
+01:09:27 step 7 EXIT 0 A-669 added
+01:09:27 step 8 RUN write TLDR 20261218-0107.md with open asks + lens + A-669
+01:09:27 step 8 EXIT 0 TLDR written
+01:09:27 step 9 RUN jobcommit TLDR-B0107 instance+TLDR+log+asks
+01:09:33 step 9 EXIT 0 QUEUED TLDR-B0107 depth 5
