@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "LIAISON-2343",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261217-2358__liaison__2358.md",
+   "hq/team_ravi/liaison-20261217-2359__liaison__2359.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 23:43 audit n-2743..2762 unanswered, Hadi shares missing, landing stalled",
+  "enqueued_at": 1797569984.57897
+ },
+ {
+  "job_id": "TLDR-P2350",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2350.md",
+   "hq/lane_wakeup/Production/20261217-2350.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 2350 critique fallback clean, production caught up",
+  "enqueued_at": 1797570008.9522307
+ },
+ {
+  "job_id": "TLDR-2356",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-2355-resp.md",
+   "hq/lane_wakeup/TestB/20261217-2355-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2355 accept",
+  "enqueued_at": 1797570030.7757406
+ }
+]

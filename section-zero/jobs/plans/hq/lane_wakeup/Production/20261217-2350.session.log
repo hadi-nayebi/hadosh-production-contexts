@@ -1,0 +1,28 @@
+session_id: prod-worker-2350-1797569538
+23:52:33 step 1 RUN git fetch muse/sz-jobs + read prior 2332 pair
+23:52:35 step 1 EXIT 0 fresh head 0d6df488, prior 2332 paired
+23:52:43 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+23:52:44 step 2 EXIT 0 asks+lens captured
+23:52:59 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2350 --side ravi --run-kind production --claim
+23:53:11 step 3 EXIT 5 lane_wake output in scratch/prod2350-lane_wake.txt
+23:53:31 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-FRESH-CHECK-U14-noema-R32
+23:53:32 step 4 EXIT 0 audit captured
+23:53:52 step 5 RUN read PDF-FRESH-CHECK-U14-noema-R32 + ravi pair front matter/objective/sources/deps
+23:53:52 step 5 EXIT 0 round read
+23:54:15 step 6 RUN verify R32 pins/deps/skill/blind inputs exist + pair same input
+23:54:15 step 6 EXIT 0 fields printed
+23:54:35 step 7 RUN recompute R32 pinned shas + dep lifecycle + type version
+23:54:36 step 7 EXIT 0 pins checked
+23:55:39 step 8 RUN pdf_fresh_check.py blind R32 gate
+23:56:57 step 8 EXIT 1 blind gate
+23:57:20 step 9 RUN enumerate SUBMITTED/IN_REVIEW owed reviews + pass2 queue
+23:57:26 step 9 EXIT 0 reviews enumerated
+23:57:55 DECIDE critique pass2 clean: audit p1 clean, 7/7 pins recomputed match, dep DONE, same input both sides, blind exit1 only empty claimed_by at PENDING
+23:57:55 step 10 RUN mint_critique record R32 pass2 fallback clean
+23:57:55 step 10 EXIT 0 critique recorded
+23:58:50 step 11 RUN recount SUBMITTED/IN_REVIEW after sync
+23:58:52 step 11 EXIT 0 recount done
+00:00:08 step 12 RUN jobcommit TLDR-P2350 wakeup+session log (+asks ledger if changed)
+00:00:08 step 12 EXIT 0 jobcommit queued TLDR-P2350
+00:00:57 step 13 RUN amend TLDR F1 duplicate pass2 + requeue TLDR-P2350
+00:00:57 step 13 EXIT 0 requeued amended TLDR

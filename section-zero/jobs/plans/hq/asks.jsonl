@@ -3991,3 +3991,7 @@
 {"ev": "add", "id": "A-625", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "Noema n-2743..n-2762 unanswered, oldest over 30m; answer all streams in one r-note", "evidence": "r-2109 answers n-2738..2742 only; remote commits n-2743 22:36 to n-2762 23:48, no newer r-note names them", "concept": "C266", "ts": "2026-12-18T04:57:51Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T04:58:19Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T04:58:20Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T05:01:07Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T05:01:07Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-18T05:01:19Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "production", "ts": "2026-12-18T05:01:20Z"}
