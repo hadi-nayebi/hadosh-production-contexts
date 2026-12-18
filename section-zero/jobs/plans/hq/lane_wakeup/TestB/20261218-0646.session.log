@@ -1,0 +1,13 @@
+session_id: testb-worker-202612180646-dcaf1b75
+06:47:01 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:47:03 step 1 EXIT 0 fresh fetch done
+06:47:07 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+06:47:08 step 2 EXIT 0 asks seen/open/lens captured
+06:47:16 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0646 --side ravi --claim
+06:47:29 step 3 EXIT 4 lane_wake output captured
+06:47:34 step 4 RUN ls TestB 0643 resp; grep lifecycle/claimed_by PDF-ASSEMBLE-U7-*-REG7; git fetch check
+06:47:34 step 4 EXIT 0 REG7 pair state and resp-debt checked
+06:48:11 DECIDE picked none exit4; repeats A-720/A-70, no new ask for a repeat; resp-debt 0643 named
+06:48:11 step 5 RUN write plans/hq/lane_wakeup/TestB/20261218-0646.md picked-none TLDR
+06:48:11 step 5 EXIT 0 TLDR written
+06:48:11 step 6 RUN python3 plans/context/jobcommit.py TLDR-B0646 "TestB 0646 picked none exit4" --files plans/hq/lane_wakeup/TestB/20261218-0646.md plans/hq/lane_wakeup/TestB/20261218-0646.session.log plans/hq/asks.jsonl --author ravi

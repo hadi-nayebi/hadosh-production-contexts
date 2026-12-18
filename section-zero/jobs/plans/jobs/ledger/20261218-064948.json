@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-B0646",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0646.md",
+   "hq/lane_wakeup/TestB/20261218-0646.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0646 picked none exit4",
+  "enqueued_at": 1797594492.4980605
+ },
+ {
+  "job_id": "TLDR-0644",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0643-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0643-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0643 accept",
+  "enqueued_at": 1797594511.9862037
+ },
+ {
+  "job_id": "TLDR-P0647",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0647.md",
+   "hq/lane_wakeup/Production/20261218-0647.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production wakeup 0647 picked none caught up, ASSEMBLE REG7 pair DONE, A-811",
+  "enqueued_at": 1797594512.8799913
+ }
+]
