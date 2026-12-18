@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "TLDR-1315",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1314-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1314-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1314 accept",
+  "enqueued_at": 1797617735.1222281
+ },
+ {
+  "job_id": "TLDR-P1314",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1314.md",
+   "hq/lane_wakeup/Production/20261218-1314.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Production 1314 wakeup picked none exit4 caught up"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1314 asks ledger seen/open",
+  "enqueued_at": 1797617753.7629097
+ },
+ {
+  "job_id": "LIAISON-1313",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261218-1315-2__liaison__1315.md",
+   "hq/team_ravi/liaison-20261218-1315__liaison__1315.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 13:13 brief n-2940..2942 ask A-961",
+  "enqueued_at": 1797617754.5704658
+ },
+ {
+  "job_id": "TLDR-1313s",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/OPS-LANE-RESPOND.review.v16.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint1313 side-review audit: RESPOND-ravi-R15 already side-reviewed 13:09, cross-REJECTED 13:14, check rerun exit0 local; Context 1309/1311 clean",
+  "enqueued_at": 1797617821.614533
+ }
+]

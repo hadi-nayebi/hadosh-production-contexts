@@ -1,0 +1,16 @@
+session_id: prod-1314-0b27081cb056
+13:14:18 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/hq/asks.py plans/core/jobs/lane_wake.py; date
+13:14:18 step 1 EXIT 0 paths present, stamp 20261218-1314
+13:14:30 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15) + plans/AGENTS.md + plans/job_types/AGENTS.md; git fetch -q --depth 1500 origin muse/sz-jobs in repo
+13:14:32 step 2 EXIT 0 fresh cdeaa156f0 batch 13:13:49
+13:14:37 step 3 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20; cat 20261218-1311.md and 20261218-1311-resp.md and 20261218-1311.session.log
+13:14:40 step 3 EXIT 0 previous picked none exit 4, resp exit: none a1-a3 routed, resp-debt 3
+13:14:45 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open --job sz-prod-lane-tldr > ~/workspace/scratch/prod1314-asks.txt; lens --job sz-prod-lane-tldr --next
+13:14:59 step 4 EXIT 0 seen ok, 180 open asks A-123..A-949 all REPEATED, lens production
+13:15:05 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1314 --side ravi --run-kind production --claim
+13:15:11 step 5 EXIT 4 NONE claimable, skipped PDF-LEGIBILITY-U8-noema-R52 and OPS-LANE-RESPOND-noema-R15-R side noema != ravi, resp-debt 3 oldest 20261218-0110
+13:15:16 step 6 RUN python3 census of plans/job_instances lifecycle/run_kind/side + ls resp-debt stamps + grep exit 1311-resp
+13:15:16 step 6 EXIT 0 production DONE266 HELD37 claimable0 submitted0; test CLAIMABLE2 noema, IN_REVIEW2 ravi (RESPOND-ravi-R15, LEGIBILITY-U8-ravi-R52); 1311-resp exit: none
+13:15:24 step 7 RUN git fetch -q --depth 1500 origin muse/sz-jobs; git ls-tree FETCH_HEAD | grep Production 1311/1314
+13:15:24 step 7 EXIT 0 fresh 6cd7407c8412 batch 13:14:48 has 1311 TLDR+log, no 1311-resp yet
+DECIDE picked none is caught-up not mint fault; no ravi review/cross-review/pass2 stampable (both ravi runs IN_REVIEW wait Noema, both CLAIMABLE are noema-side); no new ask, A-949 already covers R15 pair/resp-debt/exit:none class
