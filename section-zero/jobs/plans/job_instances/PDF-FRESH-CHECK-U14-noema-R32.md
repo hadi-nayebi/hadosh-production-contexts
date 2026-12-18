@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U14-noema-R32
 type_version: 13
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R32, noema side, unit-14 (remint replacing BLOCKED PDF-FRESH-CHECK-U14-ravi-R26/R100, chain_makers frozen at mint; blind gate now derives makers at run time CHAINRT-2211):
   independently score the v15 blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG6/unit-14.pdf (sha256 33298f2da0710442671c44d558465532db4ad650206354c98e885d04529b2cf9, cover score withheld) against
@@ -112,13 +112,14 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: noema-pipeline-next2300
+claimed_at: '2026-12-18T03:50:28+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T03:50:28+00:00'
+own_minutes: 10
+seal_output: plans/job_instances/PDF-FRESH-CHECK-U14-noema-R32/fresh_check_33298f2da0710442671c44d558465532db4ad650206354c98e885d04529b2cf9.md
 attempts: 0
 side: noema
 run_kind: test
@@ -169,6 +170,8 @@ critique:
 history:
 - 2026-12-18T03:23:33+00:00 PLANNED->PENDING minted
 - 2026-12-18T03:45:51+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next2255
+- 2026-12-18T03:50:28+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next2300 (pri1 blind star-pair copy, checker not in chain_makers; no movable Ravi seal)
+- 2026-12-18T03:50:28+00:00 CLAIMED->SUBMITTED output fresh_check_33298f2da0710442671c44d558465532db4ad650206354c98e885d04529b2cf9.md done 0.645 (standards 12 pass 9 fail 47 N/A, panels 8 pass 2 fail, report+note checks PASS locally, status done 20/31 weight1 verified, status checker only pdfscore-import local error)
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
