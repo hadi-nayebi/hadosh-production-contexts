@@ -1,0 +1,35 @@
+session_id: 7ef1c258-e801-443c-bde8-8ce9ab07bb8d
+12:08:55 step 1 RUN ls plans/hq/lane_wakeup/TestB/ | tail -20; date
+12:08:55 step 1 EXIT 0 previous wake 1205 present
+12:09:00 step 2 RUN read OPS-LANE-WAKEUP.md + 20261218-1205.md; git fetch -q --depth 1500 origin muse/sz-jobs
+12:09:00 step 2 EXIT 0 type v15 read, remote head 1fc85a451c
+12:09:30 step 3 RUN read plans/AGENTS.md + plans/job_types/AGENTS.md + 1205-resp.md
+12:09:30 step 3 EXIT 0 resp 1205 present, house rules read
+12:10:09 DECIDE stamp 1210, worker TestB-1210, claim via lane_wake only
+12:10:51 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+12:10:51 step 4 EXIT 0 seen
+12:10:51 step 5 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+12:10:51 step 5 EXIT 0 🔴 REPEATED A-925 MINT · Fix PDF-RAISE10 chain_makers mint: Production-1659 (PDF-ASSEMBLE-U8-ravi-REG6, pdf in job_instances dir) resolves to no producer in unit
+12:11:11 step 6 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+12:11:11 step 6 EXIT 0 truth
+12:11:20 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1210 --side ravi --claim
+12:11:28 step 7 EXIT 0 WORKER: do NOT stamp. Read the deliverables against the type's steps and the pinned input, rerun its deliverable checks, and write findings (each with its comma
+12:12:00 DECIDE picker REVIEW fallback R25; worker reruns checks, responder stamps
+12:12:02 step 8 RUN ls -l plans/job_instances/PDF-RAISE10-U7-ravi-R25.md plans/job_instances/PDF-RAISE10-U7-ravi-R25.files/submit.md plans/context/units/unit-07/unit-07-raise10-ravi-r25.pdf
+12:12:02 step 8 EXIT 0 -rw-rw---- 1 root nogroup   26364 Dec 18 12:10 plans/job_instances/PDF-RAISE10-U7-ravi-R25.md
+12:12:21 step 9 RUN python3 /home/hatch/workspace/scratch/rerun_checks.py
+12:12:48 step 9 EXIT 0 CHECK 5 EXIT 0
+12:12:56 step 10 RUN python3 plans/core/jobs/pdf_raise10_check.py readers plans/core/jobs/pdf_fresh_check.py plans/core/jobs/pdf_checks.py plans/core/jobs/stamp_check.py plans/core/jobs/composite_check.py
+12:12:56 step 10 EXIT 1 plans/core/jobs/pdf_fresh_check.py:880: reader picks a PDF/consolidation version by listing files ('if pdfs and os.path.abspath(pdfs[-1]) == os.path.abspath(pdf
+12:13:06 step 11 RUN python3 /home/hatch/workspace/scratch/census.py
+12:13:07 step 11 EXIT 0 {'INVALIDATED': 8, 'DONE': 101, 'KILLED': 1, 'CANCELLED': 4}
+12:13:30 step 12 RUN python3 plans/core/jobs/jobs.py list --help
+12:13:31 step 12 EXIT 0   --tag TAG
+12:14:16 step 13 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what Mint ravi-side claimable PDF-chain test work for TestB or route UNIT-PDF mint-on-empty entries to a lane that fits --evidence TestB 1210 lane_wake REVIEW fallback only, 5 UNIT-PDF lead-only entries left, CLAIMABLE 0, partner noema-R25 CLAIMED Learning-1147
+12:14:16 step 13 EXIT 0 A-921 (existing open ask, not re-added)
+12:14:46 step 14 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind LANE --resp allocation --concept C110 --what Require check evidence in side_review stamp evidence field, refuse deadline-only evidence --evidence TestB 1210 PDF-RAISE10-U7-ravi-R25 side_review yes by TestB-agent evidence 'worker 1205 fallback review deadline side-review owed' with no checks named; fallback worker reran 5/5 exit0
+12:14:46 step 14 EXIT 0 A-937
+12:15:00 step 15 RUN write plans/hq/lane_wakeup/TestB/20261218-1210.md
+12:15:00 step 15 EXIT 0 TLDR written, checks 5/5, actions 2
+12:15:15 step 16 RUN python3 plans/context/jobcommit.py TLDR-B1210 TestB 1210 fallback review PDF-RAISE10-U7-ravi-R25 evidence 5/5 --files plans/hq/lane_wakeup/TestB/20261218-1210.md plans/hq/lane_wakeup/TestB/20261218-1210.session.log plans/hq/asks.jsonl --author ravi
+12:15:15 step 16 EXIT 0 2026-12-18 12:15:15 QUEUED TLDR-B1210 catalog/done (rowless): TestB 1210 fallback review PDF-RAISE10-U7-ravi-R25 evidence 5/5 (3 files, depth 1)
