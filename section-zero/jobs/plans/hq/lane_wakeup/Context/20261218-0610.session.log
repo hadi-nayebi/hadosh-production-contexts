@@ -1,0 +1,28 @@
+session_id: Context-0610-061041-132413
+06:10:41 step 1 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+06:10:41 step 1 EXIT 0 exit 0
+06:10:41 step 2 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+06:10:42 step 2 EXIT 0 exit 0
+06:10:42 step 3 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+06:10:42 step 3 EXIT 0 exit 0
+06:10:42 DECIDE worker PART A only; agent stamps/reviews
+06:10:55 step 4 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+06:10:57 step 4 EXIT 0 fetch exit 0
+06:10:57 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0610 --side ravi --claim
+06:11:05 step 5 EXIT 0 picker exit 0
+06:11:15 step 6 RUN grep lifecycle/claimed_by/maker/side instance+partner; cat TEST resp; ls artifacts
+06:11:16 step 6 EXIT 0 fields/resp/git read
+06:11:27 step 7 RUN python3 plans/core/jobs/jobs.py run-checks OPS-LANE-RESPOND-noema-R7-R
+06:11:27 step 7 EXIT 0 exit 0
+06:11:27 step 8 RUN python3 plans/core/jobs/lane_pair_check.py plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R4.md plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R7-resp.md
+06:11:28 step 8 EXIT 0 exit 0
+06:11:28 step 9 RUN python3 plans/core/jobs/lesson_exit_check.py plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R7-resp.md
+06:11:28 step 9 EXIT 0 exit 0
+06:11:28 step 10 RUN python3 plans/core/jobs/side_review.py check plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R4.md plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R7-resp.md
+06:11:28 step 10 EXIT 0 exit 0
+06:11:45 step 11 RUN python3 plans/core/jobs/resp_bind_check.py --help / TEST pair
+06:11:45 step 11 EXIT 0 exit 0
+06:12:02 step 12 RUN write TLDR 20261218-0610.md + append open asks
+06:12:02 step 12 EXIT 0 TLDR written
+06:12:02 step 13 RUN python3 plans/context/jobcommit.py TLDR-0610 Context-0610-cross-review-evidence --files plans/hq/lane_wakeup/Context/20261218-0610.md plans/hq/lane_wakeup/Context/20261218-0610.session.log plans/hq/asks.jsonl --author ravi
+06:12:04 step 13 EXIT 0 jobcommit exit 0

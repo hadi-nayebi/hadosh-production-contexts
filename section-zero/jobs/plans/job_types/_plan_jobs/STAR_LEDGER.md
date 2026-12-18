@@ -1,6 +1,6 @@
 # Star ledger — 5 stars to graduate
 
-Generated 2026-12-18T10:58:06.586861+00:00 from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. Stars 50 · graduated 9/101 · 455 stars to go. Catalog: 101 counted + 2 unlisted drafts (OPS-LANE-TLDR, TLDR-NOEMA); star denominator 505.
+Generated 2026-12-18T11:07:16.872946+00:00 from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. Stars 50 · graduated 9/101 · 455 stars to go. Catalog: 101 counted + 2 unlisted drafts (OPS-LANE-TLDR, TLDR-NOEMA); star denominator 505.
 
 ## Stars
 
@@ -1078,8 +1078,8 @@ Generated 2026-12-18T10:58:06.586861+00:00 from git (`muse/sz-jobs`), by `_plan_
 | PDF-RAISE10-U8-noema-R18 | v10 | INVALIDATED | untimed | 0223e06e,b540abf2,0cd6fd80,61e0cb44,17085365,d8c861d1,edd9e35a,3f8ab59e | - | - |
 | PDF-RAISE10-U8-ravi-R19 | v10 | DONE | 4.5 | 0223e06e,b540abf2,0cd6fd80,61e0cb44,17085365,d8c861d1,edd9e35a,3f8ab59e | 05:29 | noema-pipeline-next0425:yes |
 | PDF-RAISE10-U8-noema-R19 | v10 | DONE | untimed | 0223e06e,b540abf2,0cd6fd80,61e0cb44,17085365,d8c861d1,edd9e35a,3f8ab59e | 05:30 | ravi-Context-agent:yes |
-| PDF-RAISE10-U9-ravi-R20 | v10 | IN_REVIEW | 3.7 | 0223e06e,15acb580,61e0cb44,fd4a51a1,17085365,d8c861d1,34f33807,94a4eb92 | 05:52 | - |
-| PDF-RAISE10-U9-noema-R20 | v10 | SUBMITTED | untimed | 0223e06e,15acb580,61e0cb44,fd4a51a1,17085365,d8c861d1,34f33807,94a4eb92 | 05:54 | - |
+| PDF-RAISE10-U9-ravi-R20 | v10 | DONE | 3.7 | 0223e06e,15acb580,61e0cb44,fd4a51a1,17085365,d8c861d1,34f33807,94a4eb92 | 05:52 | noema-pipeline-next0450:yes |
+| PDF-RAISE10-U9-noema-R20 | v10 | IN_REVIEW | untimed | 0223e06e,15acb580,61e0cb44,fd4a51a1,17085365,d8c861d1,34f33807,94a4eb92 | 05:54 | - |
 | PDF-STAMP80-U6-ravi-R1 | v11 | CANCELLED | untimed | adc2efa6,8a862e03,35f58203 | - | - |
 | PDF-STAMP80-U6-noema-R1 | v11 | CANCELLED | untimed | adc2efa6,8a862e03,35f58203 | - | - |
 | PDF-STAMP80-U6-ravi-R2 | v11 | INVALIDATED | untimed | 443b3db7,8a862e03,5bad382d | - | - |
@@ -1112,7 +1112,7 @@ Generated 2026-12-18T10:58:06.586861+00:00 from git (`muse/sz-jobs`), by `_plan_
 
 ## Totals
 
-- Runs: 1025 (304 untimed) · failed rounds 20 · copies pending other side 285
+- Runs: 1025 (304 untimed) · failed rounds 20 · copies pending other side 286
 - Cost: worker-minutes per star 42.56 (runs only; cross-reviews and owner fixes carry no start stamp yet, so they are not in this number)
 - Runs per star 20.5 · fix versions per star 0.14
 - Duration: mean wall-minutes per star 184.7 (round start or previous star → star, waits included)
@@ -1121,14 +1121,14 @@ Generated 2026-12-18T10:58:06.586861+00:00 from git (`muse/sz-jobs`), by `_plan_
 ## Projection (estimate)
 
 - Throughput across open jobs together: 0.37–0.85 stars per wall-hour (middle 0.37).
-- 455 stars to go → about 534.3–1242.5 wall-hours (middle 1242.0), if the rate holds. An estimate, not a commitment.
+- 455 stars to go → about 534.3–1243.9 wall-hours (middle 1242.0), if the rate holds. An estimate, not a commitment.
 - Ceiling if all three open jobs keep one round in flight at the measured per-star pace: 0.92 stars/h → about 496.7 wall-hours. Not reached yet: rounds have mostly waited on reviews and fixes, not run side by side.
 - Based on 50 stars, 304 untimed run(s); first rounds of easy PDF jobs, so later jobs may be slower.
 
 ## Capacity check
 
 - Model: 3 open jobs × (2 runs + 2 cross-reviews) = up to 12 concurrent workers; measured peak concurrent runs 7.
-- Machine now: load 1.34 on 4 CPUs = 34% (ceiling 80%) → room.
+- Machine now: load 1.08 on 4 CPUs = 27% (ceiling 80%) → room.
 
 ## How the estimate is computed
 
