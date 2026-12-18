@@ -217,6 +217,12 @@ critique:
   verdict: flagged
   note: 'TestB 1529 pass1: audit C3 no paired PDF-RAISE10-U6-noema-R28-R, C17/C65 target_files/deliverables name rejected original PDF-RAISE10-U6-ravi-R28 not own -R files, C43 claimed_by/maker_run/claimed_at/held_since/done_at/own_minutes None, C51/C65 skill pin dropped vs a3dd52eed574; objective/source same U6 REG6 input but redo cannot seal against own files; flag left for engine/mint owner delete+remint, no hand edit'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next1065
+  at: '2026-12-18T20:36:08+00:00'
+  verdict: flagged
+  note: 'pass2 noema targeted FLAGGED stays PENDING: PDF-RAISE10-U6-ravi-R28-R pri8 v10 ravi redo of REJECTED PDF-RAISE10-U6-ravi-R28, identical input_sha 9c84db8e0663 and objective to original and pair noema-R28 (DONE), source pins 12/12 oid exact fresh; BUT (1) skill_path/skill_sha dropped entirely vs original/pair pin a3dd52eed574 injected-body verified recomputed from landed PDF-RAISE10.skill.md, D19 equal-pin impossible, and (2) target_files/deliverables name rejected original PDF-RAISE10-U6-ravi-R28(.files) and r28 pdf/consolidation/note, no own -R target anywhere, so an honest seal would overwrite rejected original files or land outside target_files (C65 class), and (3) pass1 already flagged not clean/fixed. Owner delete+remint redo clean: own -R instance/pdf/consolidation/note/build-log/submit/neighbours targets, skill_path plans/job_types/_skills/PDF-RAISE10.skill.md + skill_sha a3dd52eed574208ab8651d6d7681d9ba6b41aa48ba73e68e63dc58ea6a8cd6d9 retained, reviewer_cause class checklist (strip P1-P10 codes, hand-letter captions, dark computer-space continuity) explicit in objective, fresh pass1 clean, never hand-repair this file'
+  side: noema
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
