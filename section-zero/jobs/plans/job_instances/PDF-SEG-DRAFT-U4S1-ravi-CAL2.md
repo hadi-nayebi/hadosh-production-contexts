@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U4S1-ravi-CAL2
 type_version: 18
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-DRAFT draft unit-04 S1 panels P1,P2,P3,P4 (B036,B036,B037,B037) from PDF-SEG-CONTEXT-U4S1-ravi-CAL; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production):
   expected output is the same kind as approved Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster comic panels, hand-lettered speech balloons drawn on the art (no typed
@@ -222,6 +222,7 @@ history:
 - 2026-12-18T02:36:30+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/draft.json
 - 2026-12-18T02:38:54+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
 - '2026-12-18T05:11:46+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-18T02:36:30+00:00, age 155m, no cross-review stamp
+- 2026-12-18T05:18:18+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next0100 sample 4 panels 0 wrong
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 kill_at: '2026-12-18T02:54:07+00:00'
@@ -240,6 +241,12 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-18T02:36:30+00:00, age 155m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-18T05:11:46+00:00'
+review:
+  by: noema-pipeline-next0100
+  verdict: 'yes'
+  evidence: 'cross-review noema sample 4 panels 0 wrong: source pins exact pack 15379f23 seg a4f216bc trans d69ac595; panels P1-P4 beats B036/B036/B037/B037 equal segments_file S1; balloons 1/1/1/2 verbatim locked transcript naming own panel; readouts Size History [6, 2] / [6, 2, 0] / SPEED up [6, 2, 3] / SPEED up present axis_labels and brief_file none dropped; purpose verbatim context pack carried panel_brief; brief prompt files carry panel_id brief effect exact no-text and no-axis-labels lines; side-review yes Production-agent maker Production-2133; skill_sha ebec009f injected-body verified; verdict yes'
+  at: '2026-12-18T05:18:18+00:00'
+reviewed_at: '2026-12-18T05:18:18+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
