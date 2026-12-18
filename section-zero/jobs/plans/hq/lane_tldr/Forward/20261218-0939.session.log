@@ -1,0 +1,8 @@
+session_id: fwd0939-20261218-critique-r47
+RUN sync.py targeted diff exit 0 head 2b74fce7be3586ced8d7b48b3d550e807002ff98 quota 4877/5000 fetched 11
+RUN lane_wake.py --lane Forward --worker Forward-0939 --side noema --claim exit 5 critique fallback PDF-FRESH-CHECK-U6-noema-R47 pass3, resp-debt debt=3 escalation-only
+DECIDE no claimable builder instance; critique fallback, no claim, no mint
+RUN mint_critique.py audit --ids PDF-FRESH-CHECK-U6-noema-R47 exit 0 PENDING p2 C1/C4/C62
+DECIDE flagged: C1 sync gap (pdf present at head tree), C4 segment-plan mix, C62 gate not in target_files, type v13 current, ravi pair INVALIDATED/R48 supersedes
+RUN jobs.py critique PDF-FRESH-CHECK-U6-noema-R47 --pass 3 --by Forward --side noema --verdict flagged exit 0
+SKIP claim/seal of instance (critique only); WAKEUP pair via direct gh_batch seal/review route

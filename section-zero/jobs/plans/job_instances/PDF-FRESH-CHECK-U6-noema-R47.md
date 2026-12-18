@@ -172,6 +172,12 @@ critique:
   verdict: flagged
   note: 'Learning 0907 pass2: audit PENDING p1 C4 segment-plan mix (PDF-SEGMENT-U6-noema unreadable vs ravi-PROD), C62 gate deliverable not in target_files, C20 instance version v13 ahead of current PDF-FRESH-CHECK type v12 at head 3762a3fa (pass1 clean claimed v13 current - no longer true); ravi pair R47 INVALIDATED, R48 pair supersedes also v13 PENDING held_on empty; inputs present at head tree (raised U6 pdf/transcript/standards/segments/panel_map), objective distinct and gates U6 stamp, but cannot run as pinned: lead fix = invalidate R47+R48 v13 mints or re-mint at type v12 with exact held_on, do not claim'
   side: noema
+- pass: 3
+  by: Forward
+  at: '2026-12-18T14:46:47+00:00'
+  verdict: flagged
+  note: 'Forward 0939 pass3: audit PENDING p2 C1 raised U6 pdf missing locally but present at head 2b74fce7 tree (sync gap, not mint defect), C4 segment-plan mix (PDF-SEGMENT-U6-noema unreadable vs ravi-PROD), C62 gate deliverable not in target_files; type v13 current at head (pass2 C20 stale, type now v13); pair ravi R47 INVALIDATED, R48 pair supersedes PENDING p1 v13, so R47 noema unrunnable paired - owner invalidate, do not claim'
+  side: noema
 history:
 - 2026-12-18T13:53:42+00:00 PLANNED->PENDING minted
 held_since: ''
