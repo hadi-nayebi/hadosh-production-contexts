@@ -101,7 +101,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U10-noema-R8
 type_version: 10
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R8 PDF-RAISE10 v10 (accept_output false): raise unit-10 V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf (sha256 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1,
   PatrickHand-only) honestly by >= min(pdf_raise_min 5, 79 - work) using consolidation plans/context/units/unit-10/consolidation_v2.json (work 61.75); pre-stamp raise -- unit-10 has no HADI_FEEDBACK (RAISE10
@@ -149,12 +149,12 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: noema-pipeline-next0120
+claimed_at: '2026-12-18T05:37:40+00:00'
 maker_run: ''
 held_since: '2026-12-17T18:52:20+00:00'
 held_minutes: 0
-done_at: ''
+done_at: '2026-12-18T05:37:40+00:00'
 own_minutes: ''
 attempts: 1
 run_kind: test
@@ -193,10 +193,14 @@ history:
 - '2026-12-18T00:07:21+00:00 CLAIMABLE->CLAIMED by Execute-1858'
 - '2026-12-18T02:16:58+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next2325 past kill_at 2026-12-18T00:27:21+00:00, no seal; cause: claimer Execute-1858 wake ended without seal inside kill window; change: reactivate next unit attempts+1 claim fields cleared, different worker claims oldest-ready, never merge partial'
 - '2026-12-18T05:20:45+00:00 KILLED->CLAIMABLE inputs ready reactivate attempts+1 inputs unchanged identical input_sha pair PDF-RAISE10-U10-ravi-R8 DONE; cause prior claim expired no seal, change fresh lane claim'
+- '2026-12-18T05:37:40+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0120 fresh head 328d90c5 no movable Ravi seal no PENDING pass candidate in recent-round scan 276, skill injected-body verified, sources 8/8 exact fresh, pair ravi DONE identical input_sha'
+- '2026-12-18T05:37:40+00:00 CLAIMED->RUNNING raise unit-10 widest gap first clock/comic/frames/description caption footers p2/p5/p6/p7 cover withheld p1'
+- '2026-12-18T05:37:40+00:00 RUNNING->SUBMITTED output plans/context/units/unit-10/unit-10-raise10-noema-r8.pdf pdf_sha 5542d3d5b49a585091732769e30f08dbe78935c477199a93bcf42d2fde2f39f3 score_rise 8.30 checks legibility/maker-local-yaml-quoted/score/changes/note PASS renders read cold'
 held_count: 1
 skill_path: plans/job_types/_skills/PDF-RAISE10.skill.md
 skill_sha: a3dd52eed574208ab8651d6d7681d9ba6b41aa48ba73e68e63dc58ea6a8cd6d9
 kill_at: ''
+seal_output: plans/context/units/unit-10/unit-10-raise10-noema-r8.pdf
 ---
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
 
