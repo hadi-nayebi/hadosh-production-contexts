@@ -88,8 +88,8 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U1-noema-R1
 type_version: 4
-lifecycle: HELD
-held_on: 'ASSET-ADOPT not graduated (star ledger) — production instance held until graduation, then reactivate (r-1208/r-1211, queueR302)'
+lifecycle: CANCELLED
+held_on: ASSET-ADOPT not graduated (star ledger) — production instance held until graduation, then reactivate (r-1208/r-1211, queueR302)
 objective: 'ASSET-ADOPT v4 C092 registry fill: adopt Hadi-approved unit-01 PDF plans/context/units/unit-01/unit-01-APPROVED-v9.pdf into registry as ADOPT-U1-APPROVED-PDF; evidence plans/context/units/unit-01/APPROVED.md
   names asset_path verbatim and records Hadi approval 2026-12-12; adoption is registration never approval; CLAIMABLE lane pick, no hand run; queueR300'
 source:
@@ -147,7 +147,9 @@ input_sha: 7cd915cc7be51b6d393288b5ddbb6749d099065e
 history:
 - 2026-12-16T21:41:49+00:00 PLANNED->PENDING minted
 - 2026-12-16T21:42:20+00:00 PENDING->CLAIMABLE inputs ready
-- '2026-12-16T22:07:19+00:00 CLAIMABLE->HELD ASSET-ADOPT not graduated (star ledger) — production instance held until graduation, then reactivate (r-1208/r-1211, queueR302)'
+- 2026-12-16T22:07:19+00:00 CLAIMABLE->HELD ASSET-ADOPT not graduated (star ledger) — production instance held until graduation, then reactivate (r-1208/r-1211, queueR302)
+- '2026-12-18T08:34:35+00:00 HELD->CANCELLED TLDR-0328h blocked-clearing: batch flaw delete, never repair (Hadi 2026-12-17 14:52) - production instance of ungraduated ASSET-ADOPT (1/5 stars, ledger 2026-12-18)
+  pinned stale v4 vs current v7, HELD since 2026-12-16; production mints only after graduation at graduated version, remint then'
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

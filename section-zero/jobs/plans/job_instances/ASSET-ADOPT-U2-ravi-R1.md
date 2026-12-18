@@ -88,8 +88,9 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U2-ravi-R1
 type_version: 4
-lifecycle: HELD
-held_on: 'ASSET-ADOPT not graduated: absent from star ledger (0 stars; graduated 6/101 are the PDF types), so lane_wake run_kind_gate refuses run_kind production; minted early sprint 1638. Release: ASSET-ADOPT earns 5 stars + real-path confirmation at this pinned v4 (or re-mint at graduated version), then HELD->CLAIMABLE; do not run as production before that'
+lifecycle: CANCELLED
+held_on: 'ASSET-ADOPT not graduated: absent from star ledger (0 stars; graduated 6/101 are the PDF types), so lane_wake run_kind_gate refuses run_kind production; minted early sprint 1638. Release: ASSET-ADOPT
+  earns 5 stars + real-path confirmation at this pinned v4 (or re-mint at graduated version), then HELD->CLAIMABLE; do not run as production before that'
 objective: 'ASSET-ADOPT v4 C092 registry fill: adopt Hadi-approved unit-02 PDF plans/context/units/unit-02-APPROVED-v5.pdf into registry as ADOPT-U2-APPROVED-PDF; evidence plans/context/units/unit-02/APPROVED.md
   names asset_path verbatim and records Hadi approval; adoption is registration never approval; CLAIMABLE lane pick, no hand run; sprint 1638 answering n-2232'
 source:
@@ -147,7 +148,10 @@ input_sha: 3798f11601b6ed338385e32b937a43848af8c3f2
 history:
 - 2026-12-16T21:41:36+00:00 PLANNED->PENDING minted
 - 2026-12-16T21:42:23+00:00 PENDING->CLAIMABLE inputs ready
-- '2026-12-16T21:59:45+00:00 CLAIMABLE->HELD ASSET-ADOPT not graduated: absent from star ledger (0 stars; graduated 6/101 are the PDF types), so lane_wake run_kind_gate refuses run_kind production; minted early sprint 1638. Release: ASSET-ADOPT earns 5 stars + real-path confirmation at this pinned v4 (or re-mint at graduated version), then HELD->CLAIMABLE; do not run as production before that'
+- '2026-12-16T21:59:45+00:00 CLAIMABLE->HELD ASSET-ADOPT not graduated: absent from star ledger (0 stars; graduated 6/101 are the PDF types), so lane_wake run_kind_gate refuses run_kind production; minted
+  early sprint 1638. Release: ASSET-ADOPT earns 5 stars + real-path confirmation at this pinned v4 (or re-mint at graduated version), then HELD->CLAIMABLE; do not run as production before that'
+- '2026-12-18T08:34:09+00:00 HELD->CANCELLED TLDR-0328h blocked-clearing: batch flaw delete, never repair (Hadi 2026-12-17 14:52) - production instance of ungraduated ASSET-ADOPT (1/5 stars, ledger 2026-12-18)
+  pinned stale v4 vs current v7, HELD since 2026-12-16; production mints only after graduation at graduated version, remint then'
 kill_at: ''
 ---
 

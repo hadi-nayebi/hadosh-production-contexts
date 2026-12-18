@@ -1,0 +1,167 @@
+[
+ {
+  "job_id": "ENG-cancel-08341047",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U2-ravi-R1.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine cancel: ASSET-ADOPT-U2-ravi-R1",
+  "enqueued_at": 1797582851.9838135
+ },
+ {
+  "job_id": "ENG-cancel-08342263",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U4-ravi-R1.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine cancel: ASSET-ADOPT-U4-ravi-R1",
+  "enqueued_at": 1797582864.3726175
+ },
+ {
+  "job_id": "ENG-cancel-08343550",
+  "author": "noema",
+  "files": [
+   "job_instances/ASSET-ADOPT-U1-noema-R1.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine cancel: ASSET-ADOPT-U1-noema-R1",
+  "enqueued_at": 1797582877.4692917
+ },
+ {
+  "job_id": "TLDR-B0331",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0331.md",
+   "hq/lane_wakeup/TestB/20261218-0331.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB wakeup 0331 picked none"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0331 picked none",
+  "enqueued_at": 1797582880.1803894
+ },
+ {
+  "job_id": "ENG-cancel-08345033",
+  "author": "noema",
+  "files": [
+   "job_instances/ASSET-ADOPT-U3-noema-R1.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine cancel: ASSET-ADOPT-U3-noema-R1",
+  "enqueued_at": 1797582891.9920397
+ },
+ {
+  "job_id": "TLDR-0328x",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 384,
+  "lines_removed": 336,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger rerun: RAISE10 U10 R13 pair both DONE, stars 48->49, RAISE10 2/5; independent checks maker/score/changes/note exit 0, cold view p2/p5/p6 footers legible; NOTE noema-R13 DONE stamped by ravi-Production-agent with no side_review field and evidence 'reviewed' - side_review owed Noema-side, star counted by ledger despite it",
+  "enqueued_at": 1797582903.0632153
+ },
+ {
+  "job_id": "ENG-cancel-08350354",
+  "author": "noema",
+  "files": [
+   "job_instances/ASSET-ADOPT-U5-noema-R1.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine cancel: ASSET-ADOPT-U5-noema-R1",
+  "enqueued_at": 1797582904.7797947
+ },
+ {
+  "job_id": "TLDR-0332",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0331-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0331-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0331 accept",
+  "enqueued_at": 1797582914.5745316
+ },
+ {
+  "job_id": "TLDR-0328h",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/ASSET-ADOPT.fix.v7.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "blocked-clearing: claim ASSET-ADOPT fix, cancel 5 stale v4 production holds (engine ENG-cancel queued)",
+  "enqueued_at": 1797582921.378458
+ },
+ {
+  "job_id": "SWEEP-0336",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0328-resp.md",
+   "hq/team_ravi/production-20261218-0333__production__0333.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

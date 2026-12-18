@@ -1,0 +1,16 @@
+session_id: sz-testb-20261218-0331-e86b1cc87537
+03:32:19 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:32:24 step 1 EXIT 0 fresh fetch
+03:32:24 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+03:32:25 step 2 EXIT 0 asks seen/open/lens captured
+03:32:35 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0331 --side ravi --claim
+03:33:01 step 3 EXIT 4 lane_wake NONE claimable, 5 lead-only UNIT-PDF, 2 noema skipped
+03:33:01 step 4 RUN demand scan grep lifecycle CLAIMABLE/SUBMITTED/IN_REVIEW/PENDING plans/job_instances
+03:33:58 step 4 EXIT 0 scan CLAIMABLE2 both noema SUBMITTED0 IN_REVIEW0 HELD71; demand_stat FETCH_HEAD transient fail, refetch ok
+03:33:58 step 5 RUN write TLDR 20261218-0331.md picked-none, reuse A-720 no duplicate ask
+03:33:58 DECIDE picked none exit4; existing A-720 covers mint fault, do not mint duplicate ask
+03:33:58 step 5 EXIT 0 TLDR written
+03:34:38 step 6 RUN grep bound lines TLDR
+03:34:38 step 6 EXIT 0 bound lines 9 present once each
+03:34:38 step 7 RUN python3 plans/context/jobcommit.py TLDR-B0331 "TestB wakeup 0331 picked none" --files plans/hq/lane_wakeup/TestB/20261218-0331.md plans/hq/lane_wakeup/TestB/20261218-0331.session.log --author ravi
+03:34:40 step 7 EXIT 0 jobcommit queued TLDR-B0331
