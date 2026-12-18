@@ -1,0 +1,19 @@
+session_id: sz-testb-worker-20261218-0219-a7f3
+02:19:51 step 1 RUN git fetch + read OPS-LANE-WAKEUP + asks seen/open/lens
+02:20:06 step 1 EXIT 0 fetch d40bd8f736, type v15 read, asks/lens captured
+02:20:06 step 2 RUN cat 0205 TLDR example; asks seen/open to scratch; count owed reviews scan
+02:20:14 step 2 EXIT 0 prior TLDR format + asks files captured
+02:20:14 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0219 --side ravi --claim
+02:20:35 step 3 EXIT 3 NONE claimable, 5 mint-on-empty lead-only entries left
+02:20:35 step 4 RUN scan job_instances states + owed reviews/pass2 + resp-debt
+02:22:18 step 4 EXIT 0 CLAIMABLE2 SUBMITTED0 IN_REVIEW0 PENDING2 CLAIMED1(noema) BLOCKED1(noema)
+02:22:18 step 5 RUN critique state PENDING pair + HELD count + resp-debt check + lens allocation check
+02:23:06 step 5 EXIT 0 pass1 only both PENDING, HELD65/1035, resp-debt2 TEST R2/R8
+02:23:06 step 6 RUN asks.py add MINT R12 Context-bound TestB starved
+02:23:44 DECIDE picked none exit3; distinct R12 Context-bound fault registered A-702, repeated A-37/A-696 not reworded
+02:23:44 step 7 RUN write TLDR 20261218-0219.md with open asks + lens + A-702
+02:23:54 step 7 EXIT 0 TLDR 107 lines asks89
+02:23:54 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0219 TestB picked-none --files TLDR session-log asks.jsonl --author ravi
+02:24:02 step 8 EXIT 0 QUEUED TLDR-B0219 depth2
+02:24:02 step 9 RUN verify TLDR head/tail + session counts
+02:24:02 step 9 EXIT 0 verified queued not landed

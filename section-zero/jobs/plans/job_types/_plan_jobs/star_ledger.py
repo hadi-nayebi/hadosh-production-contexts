@@ -456,7 +456,12 @@ def parse_attempt(fm):
     }
 
 
-LANE_NAMES = ('execute', 'forward', 'reviews', 'learning', 'context')
+# sprint0206: TestB is a live Ravi test lane (lanes.ravi.yaml, Hadi
+# 2026-12-16 03:41) but was missing here, so a TestB-claimed confirmation
+# copy (PDF-FRESH-CHECK-U6-ravi-R33, TestB-0055) could never count as
+# lane-pair. Noema's pipeline-next is NOT in lanes.noema.yaml, so it is
+# deliberately not added: that side still owes a lane claim.
+LANE_NAMES = ('execute', 'forward', 'reviews', 'learning', 'context', 'testb')
 MAIN_STREAM = re.compile(r'(wake|queue|tldr)', re.I)
 def lane_pair_run(a):
     """D19 (Hadi 2026-12-16 01:27): a run counts as lane-pair only when a
@@ -1406,6 +1411,9 @@ def selftest():
     check('D19 real lane claim shapes still count (wake0133)',
           [lane_pair_run({'claimed_by': b}) for b in ('Context-0120', 'ravi-context', 'Execute-0121')],
           [True, True, True])
+    check('D19 TestB lane counts, pipeline-next does not (sprint0206)',
+          [lane_pair_run({'claimed_by': b}) for b in ('TestB-0055', 'noema-pipeline-next0145')],
+          [True, False])
     check('render shows /5', '/5' in render(L5) and '/3' not in render(L5).split('Open jobs now')[1].split('Every run')[0], True)
     check('A-629 render 5/5 no confirmation says NOT graduated (confirmation owed)',
           'NO \u2014 confirmation owed' in render(L5).split('Open jobs now')[1].split('Every run')[0], True)

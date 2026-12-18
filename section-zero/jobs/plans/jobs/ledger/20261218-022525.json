@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-0206c",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-FRESH-CHECK.review.v13.lock",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "job_types/_plan_jobs/star_ledger.py"
+  ],
+  "deletes": [],
+  "lines_added": 696,
+  "lines_removed": 581,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger: TestB is a live lane (lanes.ravi.yaml) missing from LANE_NAMES; PDF-FRESH-CHECK R4 lane-pair confirmation (TestB-1937+Reviews-1908 same skill_sha) now counts, graduated 9/101 stars 47; selftest 145/145",
+  "enqueued_at": 1797578628.3293693
+ },
+ {
+  "job_id": "TLDR-B0219",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0219.md",
+   "hq/lane_wakeup/TestB/20261218-0219.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 128,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0219 picked none exit3 R12 Context-bound A-702",
+  "enqueued_at": 1797578634.9276168
+ },
+ {
+  "job_id": "SWEEP-0225",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0220-resp.md",
+   "hq/team_ravi/production-20261218-0222__production__0222.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
