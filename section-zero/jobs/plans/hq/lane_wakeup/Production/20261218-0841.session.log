@@ -1,0 +1,17 @@
+session_id: prod-0841-34922e7985be
+08:41:17 step 1 RUN date; ls OPS-LANE-WAKEUP.md OPS-LANE-RESPOND.md; mkdir -p lane_wakeup/Production scratch
+08:41:17 step 1 EXIT 0 stamp 20261218-0841 EST, type files present
+08:41:29 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v15 + MULTITASKING.md + plans/AGENTS.md + job_types/AGENTS.md
+08:41:29 step 2 EXIT 0 worker layer only: pick/run/seal/commit/report; resp-debt escalates, never blocks pick
+08:41:35 step 3 RUN ls -t plans/hq/lane_wakeup/Production | head -20; cat 20261218-0838.md + 20261218-0838-resp.md
+08:41:35 step 3 EXIT 0 previous picked none exit 4; its resp again exit: none routed (A-707/A-849 class)
+08:41:45 step 4 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse FETCH_HEAD
+08:41:50 step 4 EXIT 0 fresh head 48ac9b19c9 n-2874 pass-2 LEGIBILITY U8 R44 + U9 R43 pairs CLAIMABLE
+08:41:55 step 5 RUN git ls-tree FETCH_HEAD lane_wakeup/Production | grep 08(29|32|35|38); asks.py seen/open/lens --job sz-prod-lane-tldr
+08:42:17 step 5 EXIT 0 0835 TLDR+resp landed, 0838 absent from fresh git; asks open 131 all REPEATED oldest A-123 newest A-849; lens growth
+08:42:20 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0841 --side ravi --run-kind production --claim
+08:42:30 step 6 EXIT 4 NONE claimable; SKIPPED PDF-PANEL-IMAGE-U7S2P3-noema-REG1 side noema; ESCALATION resp-debt debt=3 oldest 20261218-0110
+08:42:35 step 7 RUN census plans/job_instances front matter (production lifecycle; SUBMITTED/IN_REVIEW/CLAIMABLE/PENDING)
+08:42:39 step 7 EXIT 0 production DONE 266 HELD 37 claimable 0 submitted 0; no SUBMITTED/IN_REVIEW anywhere; CLAIMABLE test LEGIBILITY U8 R44 pair + U9 R43 pair + PANEL-IMAGE noema REG1; PENDING LEGIBILITY U7 R45 pair pass2 owed
+DECIDE picked none is caught-up, not mint fault: no production owed-and-unminted; capacity to graduation (test claim R43/R44, pass2 R45); no new ask, 0838 resp exit:none is A-707/A-849 class already open
+08:42:48 step 8 RUN write TLDR 20261218-0841.md + jobcommit TLDR-P0841 --files TLDR session.log plans/hq/asks.jsonl --author ravi
