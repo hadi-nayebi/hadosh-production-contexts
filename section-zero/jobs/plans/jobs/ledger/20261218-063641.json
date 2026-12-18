@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-0632",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0632.md",
+   "hq/lane_wakeup/Context/20261218-0632.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0632 wakeup picked none exit4 mint fault A-595",
+  "enqueued_at": 1797593725.0654907
+ },
+ {
+  "job_id": "TLDR-B0634",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0634.md",
+   "hq/lane_wakeup/TestB/20261218-0634.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0634 picked none exit4",
+  "enqueued_at": 1797593762.6810875
+ },
+ {
+  "job_id": "SWEEP-0636",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0632-resp.md",
+   "hq/team_ravi/production-20261218-0634__production__0634.md",
+   "hq/team_ravi/testb-20261218-0633__testb__0633.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

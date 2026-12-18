@@ -1,0 +1,15 @@
+session_id: testb-0be96fc9f46b-worker
+06:34:58 step 1 RUN read OPS-LANE-WAKEUP@v15 + prev 0631 TLDR/resp
+06:34:58 step 1 EXIT 0 type v15 read; prev pair present
+06:35:02 step 2 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:35:05 step 2 EXIT 0 fetch ok
+06:35:09 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0634 --side ravi --claim
+06:35:30 step 3 EXIT 4 claim output in scratch
+06:35:36 step 4 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+06:35:37 step 4 EXIT 0 asks read
+06:35:48 step 5 RUN grep lifecycle SUBMITTED/IN_REVIEW job_instances
+06:35:48 step 5 EXIT 0 owed scan done
+DECIDE picked none repeat A-720 not new ask: same 5 lead-only UNIT-PDF mint-on-empty, no owed review offered, only own SUBMITTED awaiting other side
+06:35:58 step 6 RUN write TLDR 20261218-0634.md
+06:35:58 step 6 EXIT 0 TLDR written
+06:36:01 step 7 RUN python3 plans/context/jobcommit.py TLDR-B0634 --files TLDR+sessionlog+asks --author ravi

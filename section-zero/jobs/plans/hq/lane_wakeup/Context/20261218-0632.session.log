@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261218-0632-062b37d3
+06:32:44 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP/RESPOND
+06:32:46 step 1 EXIT 0 fetched; type files present
+06:32:56 step 2 RUN read plans AGENTS + prev wakeup + asks seen/open/lens
+06:33:06 step 2 EXIT 0 prev 0629 paired; asks open many repeated; lens communication
+06:33:07 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0632 --side ravi --claim
+06:33:34 step 3 EXIT 4 NONE claimable; SKIPPED assemble noema side, raise10 own submitted; resp-debt 6
+06:33:34 step 4 RUN check owed reviews/critique/pass2 queues
+06:34:51 step 4 EXIT 0 no owed review/xrev/pass2 for ravi Context; ravi REG7 pass2 owed noema, raise10 ravi awaiting noema xrev
+06:34:51 step 5 RUN lens communication: check 0629 pair gates
+06:35:04 step 5 EXIT 1 resp_bind 0629 missing team_post/hq_pointer/voice_note; pair+lesson exit 0
+06:35:04 DECIDE picked none legitimate: both candidates correctly skipped, no owed review/xrev/pass2 for this lane; mint fault A-595 repeat
+06:35:04 step 6 RUN asks open to file + write TLDR 0632
+06:35:22 step 6 EXIT 0 TLDR written picked none
+06:35:22 step 7 RUN jobcommit TLDR-0632 TLDR+session log (+asks ledger if changed)
+06:35:25 step 7 EXIT 0 jobcommit TLDR-0632 queued/landed as printed
