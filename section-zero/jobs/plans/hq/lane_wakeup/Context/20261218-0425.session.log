@@ -1,0 +1,24 @@
+session_id: ctx-worker-20261218-0425-6e8b59a1
+04:25:39 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+04:25:40 step 1 EXIT 128 STDERR:
+04:25:40 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+04:25:40 step 2 EXIT 0 seen
+04:25:40 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+04:25:41 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 checks 0,2
+04:25:41 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+04:25:41 step 4 EXIT 0 production
+04:25:41 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0425 --side ravi --claim
+04:25:53 step 5 EXIT 0 kill-scan undecided PDF-PANEL-IMAGE-U7S2P3-noema-REG1: side=noema scanner side=ravi past kill_at 2026-12-18T08:48:02+00:00 — owner side kills its own (r-1294)
+04:26:14 step 6 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U9-noema-R38
+04:26:15 step 6 EXIT 0 check checklist exit 0
+04:26:15 step 7 RUN sha256sum plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf && python3 -c "import json; d=json.load(open('plans/job_instances/PDF-LEGIBILITY-U9-noema-R38/checklist.json')); print(type(d)); print(str(d)[:1500])"
+04:26:15 step 7 EXIT 0 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71  plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf
+04:26:15 step 8 RUN ls plans/hq/lane_wakeup/Context/20261218-04*-resp.md; grep -E '^(lifecycle|claimed_by):' plans/job_instances/PDF-LEGIBILITY-U9-noema-R38.md plans/job_instances/PDF-LEGIBILITY-U9-ravi-R38.md; ls plans/hq/lane_wakeup/Context/20261218-0422*
+04:26:15 step 8 EXIT 0 plans/hq/lane_wakeup/Context/20261218-0400-resp.md
+04:26:15 step 9 RUN python3 plans/core/jobs/jobs.py list 2>&1 | head -n 5; grep -h '^lifecycle:' plans/job_instances/*.md | sort | uniq -c | sort -rn | head
+04:26:15 step 9 EXIT 0 ASSET-ADOPT-U1-noema-R1            CANCELLED   ASSET-ADOPT          5m  ASSET-ADOPT v4 C092 registry fill: adopt Hadi-approved unit-
+04:27:41 step 10 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+04:27:43 step 10 EXIT 0 e198eafee3 catalog/done: claim PDF-SEG-DRAFT-U4S1-noema-CAL2 by Learning-0407 before work
+04:27:43 DECIDE seventh offer same cross-review, evidence rerun not stamp (worker never stamps), route A-749/A-746/A-473; 0422 resp now present but a1 routed not stamped
+04:27:43 step 11 RUN write TLDR 20261218-0425.md + jobcommit TLDR-0425
+04:27:44 step 11 EXIT 0 2026-12-18 04:27:44 QUEUED TLDR-0425 catalog/done (rowless): Context wakeup 0425 cross-review PDF-LEGIBILITY-U9-noema-R38 evidence (2 files, depth 3)

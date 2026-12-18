@@ -1,0 +1,12 @@
+session_id: worker-TestB-20261218-0425-a1
+04:25:25 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+04:25:26 step 1 EXIT 0 fresh fetch
+04:25:26 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+04:25:26 step 2 EXIT 0 asks in scratch
+04:25:43 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0425 --side ravi --claim
+04:25:59 step 3 EXIT 0 claim output scratch
+04:26:10 step 4 RUN read R38 instance+partner+submit; jobs.py run-checks R38; sha256sum pdf; lifecycle scan
+04:26:11 step 4 EXIT 0 R38 state read
+04:26:55 DECIDE verdict-yes evidence holds, stamp blocked on noema side stamp A-752, no duplicate ask
+04:26:55 step 5 RUN write TLDR + jobcommit TLDR-B0425
+04:26:56 step 5 EXIT 0 jobcommit TLDR-B0425 queued
