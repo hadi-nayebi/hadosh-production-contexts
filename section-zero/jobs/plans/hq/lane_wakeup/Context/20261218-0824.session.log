@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261218-0824-4438ef3e
+08:24:18 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+08:24:23 step 1 EXIT 0 
+08:24:23 step 2 RUN git -C /home/hatch/workspace/section-zero/repo rev-parse FETCH_HEAD
+08:24:23 step 2 EXIT 0 1d0c0070e5d619f78c04e784d8015e77b02d4466
+08:24:23 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+08:24:23 step 3 EXIT 0 seen
+08:24:23 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+08:24:23 step 4 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context
+08:24:23 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+08:24:23 step 5 EXIT 0 allocation
+08:24:23 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0824 --side ravi --claim
+08:24:39 step 6 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+08:24:39 step 7 RUN census lifecycle counts + review-owed scan
+08:24:40 step 7 EXIT 0 census {'DONE': 747, 'INVALIDATED': 206, 'REJECTED': 27, 'KILLED': 17, 'HELD': 64, 'CANCELLED': 26, 'PENDING': 4, 'SUBMITTED': 1, 'CLAIMABLE': 1} owed [['PDF-RAISE10-U7-ravi-R23', 'SUBMITTED', 'ravi']]
+08:25:02 DECIDE picked none exit4; no xrev owed (FRESH DONE), RAISE10 own-side routed not stamped
+08:25:02 step 8 RUN write TLDR plans/hq/lane_wakeup/Context/20261218-0824.md
+08:25:02 step 8 EXIT 0 TLDR written
+08:25:02 step 9 RUN python3 plans/context/jobcommit.py TLDR-0824 Context-0824-picked-none --files plans/hq/lane_wakeup/Context/20261218-0824.md plans/hq/lane_wakeup/Context/20261218-0824.session.log --author ravi
+08:25:06 step 9 EXIT 0 2026-12-18 08:25:05 QUEUED TLDR-0824 catalog/done (rowless): Context-0824-picked-none (2 files, depth 2)
