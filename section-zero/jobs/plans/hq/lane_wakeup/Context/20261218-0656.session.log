@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261218-0656-6022f77d
+06:56:33 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + read OPS-LANE-WAKEUP v15 + prev 0653 pair
+06:56:35 step 1 EXIT 0 fresh head fetched, prev pair read
+06:56:41 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+06:56:47 step 2 EXIT 0 seen/open/lens=allocation, open lines 122
+06:56:52 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0656 --side ravi --claim
+06:57:14 step 3 EXIT 3 NONE claimable, resp-debt 6 oldest 20261216-0944, mint-on-empty lead-only UNIT-PDF U6/U8/U9/U10/U11
+06:57:14 step 4 RUN census lifecycle counts + git status asks
+06:57:26 step 4 EXIT 0 census DONE741 INVALIDATED202 HELD67 REJECTED27 CANCELLED24 KILLED18 ESCALATED2, CLAIMABLE0 SUBMITTED0 IN_REVIEW0
+06:57:26 DECIDE picked none is mint fault repeat A-595, resp-debt repeat A-473; no new ask minted for repeats
+06:57:37 step 5 RUN python3 plans/context/jobcommit.py TLDR-0656 "Context 0656 wakeup picked none exit3" --files plans/hq/lane_wakeup/Context/20261218-0656.md plans/hq/lane_wakeup/Context/20261218-0656.session.log --author ravi
+06:57:44 step 5 EXIT 0 jobcommit QUEUED TLDR-0656 depth1

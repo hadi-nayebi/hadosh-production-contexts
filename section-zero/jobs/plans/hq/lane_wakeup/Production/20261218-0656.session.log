@@ -1,0 +1,17 @@
+session_id: prod-e3f6ac84b608
+06:56:20 step 1 RUN cd ~/workspace/section-zero/polish && date; ls OPS-LANE-WAKEUP
+06:56:20 step 1 EXIT 0 stamp 20261218-0656
+06:56:30 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+06:56:33 step 2 EXIT 0 fresh 99438e4fc0 batch 06:56:07
+06:57:00 step 3 RUN read OPS-LANE-WAKEUP v15 + plans/AGENTS.md + job_types/AGENTS.md + prev 0653 TLDR/resp
+06:57:00 step 3 EXIT 0 prev picked none caught up, resp exit: none routed
+06:56:58 step 4 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+06:57:10 step 4 EXIT 0 asks seen ok, open 109 (A-123..A-814), lens production
+06:57:15 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0656 --side ravi --run-kind production --claim
+06:57:26 step 5 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110; no review offered
+06:57:40 step 6 RUN production census (front-matter parse) + fresh git ls-tree FETCH_HEAD
+06:57:45 step 6 EXIT 0 DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted0; fresh 6e29c5f08de8 has 0653 TLDR+log, no 0653 resp
+06:58:06 step 7 RUN asks.py add WORKER C407 repair 0653 resp
+06:58:06 step 7 EXIT 0 A-815
+DECIDE picked none is caught-up, not a mint fault: no claimable/submitted production, no review/pass2 offered except flagged HELD critique escalated; capacity to graduation
+06:58:26 step 8 RUN python3 plans/context/jobcommit.py TLDR-P0656 ... --files TLDR session.log asks.jsonl --author ravi

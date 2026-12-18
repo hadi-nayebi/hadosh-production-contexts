@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "TLDR-0656",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0656-resp.md",
+   "hq/lane_wakeup/Context/20261218-0656-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-0656.md",
+   "hq/lane_wakeup/Context/20261218-0656.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context 0656 wakeup picked none exit3"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0656",
+  "enqueued_at": 1797595059.1578526
+ },
+ {
+  "job_id": "TLDR-P0656",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0656.md",
+   "hq/lane_wakeup/Production/20261218-0656.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0656 wakeup picked none caught up",
+  "enqueued_at": 1797595106.8116293
+ },
+ {
+  "job_id": "SWEEP-0659",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-0656__testb__0656.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
