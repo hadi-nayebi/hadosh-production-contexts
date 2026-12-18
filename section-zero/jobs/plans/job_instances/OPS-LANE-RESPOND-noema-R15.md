@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R15
 type_version: 16
-lifecycle: IN_REVIEW
+lifecycle: REJECTED
 held_on: ''
 objective: 'Test round R15 OPS-LANE-RESPOND v16 skill-injected (accept_output false): respond to Context wakeup report 20261218-1227 (critique-fallback picked shape) with owner-accepted convention skill
   injected; aspect: skill pin proof - both copies pin skill_path plans/job_types/_skills/OPS-LANE-RESPOND.skill.md with identical injected-body skill_sha computed at mint (Noema seed, Ravi owner-accepted
@@ -121,7 +121,10 @@ seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R15-resp.m
 side_review:
   by: noema-pipeline-next0925
   verdict: 'yes'
-  evidence: pair ravi-R15 CLAIMABLE identical input_sha adad776beade objective equal not self-reviewed; source pins 6/6 oid exact fresh incl Context report 20261218-1227 and owner-accepted RESPOND skill; resp re/picked/tldr_commit bound to report, decision accept flow none, a1/a2 for both report actions; findings F1 A-851 F2 A-852 F3 A-370 routed, exit pass lesson none experience none type OPS-LANE-WAKEUP; agent_session noema-respond-20261218-1255-r15 equals session-log first line differs claimed_by noema-pipeline-next0915, seal_output equals response_file in target_files with session-log target, history CLAIMABLE->CLAIMED->RUNNING->SUBMITTED coherent; skill_sha ea621cde05e0 injected-body verified recomputed equal both copies
+  evidence: pair ravi-R15 CLAIMABLE identical input_sha adad776beade objective equal not self-reviewed; source pins 6/6 oid exact fresh incl Context report 20261218-1227 and owner-accepted RESPOND skill;
+    resp re/picked/tldr_commit bound to report, decision accept flow none, a1/a2 for both report actions; findings F1 A-851 F2 A-852 F3 A-370 routed, exit pass lesson none experience none type OPS-LANE-WAKEUP;
+    agent_session noema-respond-20261218-1255-r15 equals session-log first line differs claimed_by noema-pipeline-next0915, seal_output equals response_file in target_files with session-log target, history
+    CLAIMABLE->CLAIMED->RUNNING->SUBMITTED coherent; skill_sha ea621cde05e0 injected-body verified recomputed equal both copies
   at: '2026-12-18T18:01:08+00:00'
 side_reviews:
 - by: noema-pipeline-next0925
@@ -150,22 +153,41 @@ critique:
   by: ravi-tldr1231h-mint
   at: '2026-12-18T17:37:20+00:00'
   verdict: clean
-  note: 'pass1 critique twice: (1) mint_critique audit clean both copies exit0 p0; (2) manual: RESPOND v16 current, skill owner-accepted this wake (experience+materialize floors added), identical input_sha adad776b/objective/source both, skill_sha ea621cde injected-body equal both, report Context 20261218-1227 pinned 02722d4d, resp+session-log targets side-disjoint absent, pri10 PENDING; pass2 owed non-minting noema, never self-pass'
+  note: 'pass1 critique twice: (1) mint_critique audit clean both copies exit0 p0; (2) manual: RESPOND v16 current, skill owner-accepted this wake (experience+materialize floors added), identical input_sha
+    adad776b/objective/source both, skill_sha ea621cde injected-body equal both, report Context 20261218-1227 pinned 02722d4d, resp+session-log targets side-disjoint absent, pri10 PENDING; pass2 owed non-minting
+    noema, never self-pass'
   side: ravi
 - pass: 2
   by: Production
   at: '2026-12-18T17:39:49+00:00'
   verdict: clean
-  note: 'pass2 Production ravi (non-minting for this copy, minted_by noema): mint_critique audit clean exit0; RESPOND v16 current, skill_path pinned skill_sha ea621cde identical both copies, input_sha adad776b identical, same objective/source pins incl Context 20261218-1227 report 02722d4d present, held_on empty pri10 PENDING, resp target side-disjoint absent; note objective text says pass2 owed Noema which conflicts with minted_by fields - flagged to main, engine may_record governs'
+  note: 'pass2 Production ravi (non-minting for this copy, minted_by noema): mint_critique audit clean exit0; RESPOND v16 current, skill_path pinned skill_sha ea621cde identical both copies, input_sha adad776b
+    identical, same objective/source pins incl Context 20261218-1227 report 02722d4d present, held_on empty pri10 PENDING, resp target side-disjoint absent; note objective text says pass2 owed Noema which
+    conflicts with minted_by fields - flagged to main, engine may_record governs'
   side: ravi
 history:
 - 2026-12-18T17:36:54+00:00 PLANNED->PENDING minted
 - 2026-12-18T17:51:17+00:00 PENDING->CLAIMABLE inputs ready pass2 clean both copies (ravi copy noema-antistall1238, noema copy Production)
-- '2026-12-18T17:55:31+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0915 pri10 scan 368 movable Ravi seal 0 RESPOND R15 pair CLAIMABLE both sides not duplicated'
-- '2026-12-18T17:55:31+00:00 CLAIMED->RUNNING'
-- '2026-12-18T17:55:31+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R15-resp.md accept exit pass lesson none findings F1 A-851 F2 A-852 F3 A-370'
+- 2026-12-18T17:55:31+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0915 pri10 scan 368 movable Ravi seal 0 RESPOND R15 pair CLAIMABLE both sides not duplicated
+- 2026-12-18T17:55:31+00:00 CLAIMED->RUNNING
+- 2026-12-18T17:55:31+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R15-resp.md accept exit pass lesson none findings F1 A-851 F2 A-852 F3 A-370
 - SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0925 non-maker at 2026-12-18T18:01:08+00:00 sample 5 claims 0 wrong ->IN_REVIEW
+- 2026-12-18T18:07:01+00:00 review-claim by ravi-sprint1302-xrev expires 2026-12-18T18:37:01+00:00
+- '2026-12-18T18:07:08+00:00 IN_REVIEW->REJECTED cross-review sprint1302 non-maker fresh head 088f7f2543: run-checks FAIL check response exit1; resp_bind_check --landed exit1: a1 routed to Ravi-main with
+  no owned item (cite A-n/r-n/_later/instance), team_post context-20261218-1255 re:- not exactly TLDR stem 20261218-1227 (post rows TLDR-1253 body Lane 1253 response, resp claim team post bound false),
+  hq_pointer not bound per checker (want resp hq/lane_wakeup/Context/20261218-1227-resp.md; HQ entry resp is TEST-OPS-LANE-RESPOND-noema-R15-resp.md). Pair ravi-R15 SUBMITTED not DONE, no star. Fix: resp
+  with bound team post re=stem, a-lines citing owned items, HQ resp bound; rerun -R.'
 held_since: ''
+reviewed_at: '2026-12-18T18:07:08+00:00'
+review_wait_minutes: 11.6
+review:
+  by: ravi-sprint1302-xrev
+  verdict: 'no'
+  evidence: 'cross-review sprint1302 non-maker fresh head 088f7f2543: run-checks FAIL check response exit1; resp_bind_check --landed exit1: a1 routed to Ravi-main with no owned item (cite A-n/r-n/_later/instance),
+    team_post context-20261218-1255 re:- not exactly TLDR stem 20261218-1227 (post rows TLDR-1253 body Lane 1253 response, resp claim team post bound false), hq_pointer not bound per checker (want resp
+    hq/lane_wakeup/Context/20261218-1227-resp.md; HQ entry resp is TEST-OPS-LANE-RESPOND-noema-R15-resp.md). Pair ravi-R15 SUBMITTED not DONE, no star. Fix: resp with bound team post re=stem, a-lines citing
+    owned items, HQ resp bound; rerun -R.'
+  at: '2026-12-18T18:07:08+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

@@ -1,0 +1,103 @@
+[
+ {
+  "job_id": "MINT-PDF-LEGIBILITY-U8-ravi-R52",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R52.md"
+  ],
+  "deletes": [],
+  "lines_added": 272,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-LEGIBILITY-U8-ravi-R52",
+  "enqueued_at": 1797617172.288562
+ },
+ {
+  "job_id": "MINT-PDF-LEGIBILITY-U8-noema-R52",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-noema-R52.md"
+  ],
+  "deletes": [],
+  "lines_added": 272,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-LEGIBILITY-U8-noema-R52",
+  "enqueued_at": 1797617182.6111827
+ },
+ {
+  "job_id": "ENG-seal-13063303",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-ravi-R15.md",
+   "hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R15-resp.md",
+   "hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R15-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: OPS-LANE-RESPOND-ravi-R15",
+  "enqueued_at": 1797617194.022986
+ },
+ {
+  "job_id": "TLDR-1302y",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-08/unit-08-raise10-ravi-r26-record.txt",
+   "job_instances/PDF-LEGIBILITY-U8-noema-R52.md",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R52.md",
+   "jobs/ctx/TLDR-1302y.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "mint LEGIBILITY U8 R52 pair second-raise r26 sha a12ae3e8 pass1 critique clean PENDING pass2 owed noema; pickup: R51 IN_REVIEW TestB-1249, RESPOND R15 CLAIMED Context-1302",
+  "enqueued_at": 1797617207.6764314
+ },
+ {
+  "job_id": "ENG-review-claim-18070182",
+  "author": "noema",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R15.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review-claim: OPS-LANE-RESPOND-noema-R15",
+  "enqueued_at": 1797617221.9197187
+ },
+ {
+  "job_id": "SWEEP-1307",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-1305__context__1305.md",
+   "hq/team_ravi/testb-20261218-1304-2__testb__1304.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

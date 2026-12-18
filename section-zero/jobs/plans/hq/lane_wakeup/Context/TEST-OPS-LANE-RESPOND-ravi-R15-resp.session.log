@@ -1,0 +1,8 @@
+session_id: ctx-worker-20261218-1302-b61e8d87
+13:05:39 step 1 RUN verify pins/TLDR landed/skill pin both R15/WAKEUP-noema-R13 deliverables
+13:05:39 step 1 EXIT 0 pins 6/6, deliverables 2/2, TLDR landed FETCH_HEAD 6b689952873f
+13:05:39 DECIDE accept exit pass lesson none experience none, stamp not routed
+13:05:39 step 2 RUN jobs.py review WAKEUP-noema-R13 stamp (materialized Execute log from git first)
+13:05:39 step 2 EXIT 0 DONE ENG-review-13045324 queued
+13:05:39 step 3 RUN team_post + hq_append + voice note
+13:05:39 step 3 EXIT 0 team context-20261218-1305 hq context-lane-20261218-1302-respond-r15-accept
