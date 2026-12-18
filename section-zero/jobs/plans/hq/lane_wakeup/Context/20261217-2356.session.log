@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261217-2356-78306-1797569890
+23:58:10 step 1 RUN read OPS-LANE-WAKEUP.md v15 + plans AGENTS + job_types AGENTS + prev 2344 TLDR/session
+23:58:10 step 1 EXIT 0 type v15 read, prev 2344 resp exists
+23:58:18 step 2 RUN git fetch muse/sz-jobs + asks seen/open/lens
+23:58:20 step 2 EXIT 0 fetch+asks done, open lines 89
+23:58:36 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2356 --side ravi --claim
+23:58:56 step 3 EXIT 0 claim output in scratch ctx2356-claim.txt lines 160
+23:59:09 step 4 RUN read claim instructions + history files
+00:00:07 step 5 RUN verify source blob shas + claimed_by + standards_sha + read history files
+00:00:26 step 5 EXIT 0 sources 4/4 blob pins match, standards_sha matches, claimed_by Context-2356
+00:00:26 step 6 RUN media.image_gen plate from P12.prompt.txt verbatim 1920x1080
+00:01:47 step 6 EXIT 0 plate generated viewed: calculator centre blank card through, wobbly arrows settling aligned, warm foreground cluster, no text, one scene
+00:01:47 step 7 RUN convert plate to PNG, copy image byte-identical, blank mask, provenance+submit, run 5 deliverable checks
+00:02:21 step 7 EXIT 0 checks 5/5 seam 0.206 inset 0.305 plate sha 126985e6
+00:02:21 step 8 RUN jobs.py seal PDF-PANEL-IMAGE-U9S5P12-ravi-REG10 --output P12.png --by Context-2356
+00:03:07 step 8 EXIT 0 sealed SUBMITTED engine queued ENG-seal-00022104
+00:03:07 step 9 RUN asks add kill-scan U12-R22 + unreadable P2-CAL3, write TLDR, jobcommit TLDR-2356
+00:03:48 DECIDE plate accepted first generation seam 0.206 no retry (D41 gate, no look iteration)
+00:03:48 step 9 EXIT 0 TLDR written asks A-626 A-627
+00:04:06 step 10 RUN jobcommit TLDR-2356 with instance+deliverables+TLDR+session+asks
