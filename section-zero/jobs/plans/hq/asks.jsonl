@@ -6309,3 +6309,7 @@
 {"ev": "close", "id": "A-965", "evidence": "worker sprint1542 mint-ahead proof premise superseded; instance PDF-RAISE10-U6-ravi-R28-R is current chain, fresh-check pair trigger is R28-R pair DONE", "ts": "2026-12-18T21:04:06Z"}
 {"ev": "add", "id": "A-1003", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Picker must not re-offer a deadline-fallback review whose stamp the agent already attempted and the target_files gate refused (A-977 mask/overlay absent, counted empty); suppress or escalate to gate owner instead of burning a lane wake every cycle", "evidence": "Context 1555-resp decision blocked stamp refused A-977, instance still IN_REVIEW; Context 1600 lane_wake REVIEW same PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R again, checks 5/5, mask/overlay-spec/overlay-record absent local and fresh git 98e39edf42", "concept": "C278", "ts": "2026-12-18T21:04:56Z"}
 {"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T21:05:05Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T21:06:49Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T21:06:50Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T21:07:24Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T21:07:24Z"}

@@ -1056,11 +1056,16 @@ def write_alarm(kind, detail, path=None):
     return rec
 
 
-def group_payload(rels, rem_hint):
+def group_payload(rels, rem_hint, seen=()):
     """(inline_text_bytes, binary_bytes) a group would really send: files equal to the last known
-    branch blob send nothing; binaries go as blob POSTs, never inline in the tree."""
+    branch blob send nothing; binaries go as blob POSTs, never inline in the tree. Paths in
+    `seen` (already admitted in this batch) send nothing again: plan_batch pushes a path
+    touched by several jobs once, so counting it per group (TLDR-1542land, 2026-12-18:
+    hq/asks.jsonl 947 KB in ~15 queued groups) charged the 2.4 MB tree cap ~15x for one
+    inline file and deferred every asks-bearing group behind the two oldest seal-held ones."""
     text = binb = 0
     for r in rels:
+        if r in seen: continue
         p = L + r
         if not os.path.isfile(p): continue
         d = open(p, 'rb').read()
@@ -1076,15 +1081,15 @@ def admit_groups(groups_d, rem_hint, now=None):
     (groups, later_entries, defer_alarms) where defer_alarms = [(job_id, age_s, text, bin)]."""
     now = now or time.time()
     order = sorted(groups_d.items(), key=lambda kv: min((e.get('ts', now) for e in kv[1]['entries']), default=now))
-    groups, later, alarms, tsz, bsz = [], [], [], 0, 0
+    groups, later, alarms, tsz, bsz, seen = [], [], [], 0, 0, set()
     for j, g in order:
-        t, b = group_payload(g['files'], rem_hint)
+        t, b = group_payload(g['files'], rem_hint, seen)
         if groups and (tsz + t > TREE_TEXT_CAP or bsz + b > BLOB_BYTES_CAP):
             later += g['entries']
             age = now - min((e.get('ts', now) for e in g['entries']), default=now)
             if age > DEFER_ALARM_S: alarms.append((j, int(age), t, b))
             continue
-        groups.append((j, g, sorted(g['files']))); tsz += t; bsz += b
+        groups.append((j, g, sorted(g['files']))); tsz += t; bsz += b; seen.update(g['files'])
     return groups, later, alarms
 
 
@@ -1216,7 +1221,9 @@ def selftest_seal_atomic():
     (7) counted_overlays non-empty + overlay-spec missing -> HELD (condition applies);
     (8) conditional_targets absent outcome proven in evidence + path missing -> lands;
     (9) conditional_targets present outcome + path missing -> HELD;
-    (10) conditional_targets neither outcome proven + path missing -> HELD (fail-closed)."""
+    (10) conditional_targets neither outcome proven + path missing -> HELD (fail-closed);
+    (11) A-977 counted_overlays [] + ref_kind draft_brief + mask/spec/record missing -> lands;
+    (12) A-977 ref_kind approved_panel + mask missing -> HELD (mask binds)."""
     global L, CACHE
     import tempfile as _tf
     old_L, old_CACHE = L, CACHE
@@ -1300,10 +1307,25 @@ def selftest_seal_atomic():
             items, ledger, _, _ = plan_batch(list(claim), [], {})
             if PRE + ir in items or not any(pack in x for x in SEAL_HELD):
                 why.append(f'(10) conditional-unproven landed {sorted(items)} held={SEAL_HELD}')
+            # (11) A-977: counted [] + draft_brief -> mask/spec/record never produced, must not hold (REG11-R)
+            mask = 'job_instances/%s/P1-mask.png' % iid
+            open(L + ir, 'w').write(inst('IN_REVIEW', (mask, spec, rec),
+                'counted_overlays: []\nref_kind: draft_brief\n'
+                'overlay_mask_file: plans/%s\noverlay_spec_file: plans/%s\noverlay_record_file: plans/%s\n' % (mask, spec, rec)))
+            items, ledger, _, _ = plan_batch(list(claim), [], {})
+            if not all(PRE + r in items for r in (ir, ck, png, sub)) or SEAL_HELD:
+                why.append(f'(11) draft-brief conditional held {sorted(items)} held={SEAL_HELD}')
+            # (12) A-977: approved_panel -> mask binds, missing holds (spec/record still dropped)
+            open(L + ir, 'w').write(inst('IN_REVIEW', (mask, spec, rec),
+                'counted_overlays: []\nref_kind: approved_panel\n'
+                'overlay_mask_file: plans/%s\noverlay_spec_file: plans/%s\noverlay_record_file: plans/%s\n' % (mask, spec, rec)))
+            items, ledger, _, _ = plan_batch(list(claim), [], {})
+            if PRE + ir in items or not any(mask in x for x in SEAL_HELD):
+                why.append(f'(12) approved-panel mask landed {sorted(items)} held={SEAL_HELD}')
     finally:
         L, CACHE = old_L, old_CACHE
         gitq.future_updated_offenders, gitq.review_claim_flip_offenders = old_fut, old_rev
-    print('pusher seal-atomic selftest', 'PASS 10/10' if not why else 'FAIL ' + '; '.join(why))
+    print('pusher seal-atomic selftest', 'PASS 12/12' if not why else 'FAIL ' + '; '.join(why))
     return 0 if not why else 1
 
 
@@ -1599,7 +1621,11 @@ def _seal_conditional_drops(rel, fm):
     target_files unconditionally, but are only produced when counted_overlays is
     non-empty; with counted_overlays: [] the plate IS the image (v9 path) and no
     spec/record ever exists -- PDF-PANEL-IMAGE-U11S2P4-ravi-REG5 (DONE) was held
-    every cycle for the missing overlay-spec.json.
+    every cycle for the missing overlay-spec.json. The overlay mask is likewise
+    conditional: produced only for ref_kind approved_panel (composite step);
+    draft_brief (plate, or plate + counted overlay) never makes one --
+    PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R (counted_overlays [], draft_brief)
+    was held for P1-mask.png + spec/record (A-977).
     (2) Declared conditional_targets [{path, evidence_file, present_if_regex,
     absent_if_regex}] (commit_check outcome-conditional, PDF-FINAL100): drop the
     path only when the local evidence file proves the absent outcome and not the
@@ -1613,6 +1639,11 @@ def _seal_conditional_drops(rel, fm):
                 if v.startswith('plans/'): drops.add(v[len('plans/'):])
         inst_dir = rel[:-len('.md')] + '/'
         drops |= {inst_dir + n for n in ('overlay-spec.json', 'overlay-record.json')}
+    if re.search(r'^ref_kind:[ \t]*draft_brief[ \t]*(?:#.*)?$', fm, re.M):
+        m = re.search(r'^overlay_mask_file:[ \t]*(\S+)', fm, re.M)
+        if m:
+            v = m.group(1).strip('"\'')
+            if v.startswith('plans/'): drops.add(v[len('plans/'):])
     block = re.search(r'^conditional_targets:[ \t]*\n((?:[ \t]+[^\n]*\n?|-[^\n]*\n?)+)', fm, re.M)
     if block:
         entries, cur = [], None
@@ -2434,6 +2465,19 @@ def selftest_verify():
             if got != ['TLDR-1106a', 'TLDR-B1325', 'LIAISON-1143']: ok = False; why.append(f'admitted {got}')
             if [e['job_id'] for e in later] != ['TLDR-BIG']: ok = False; why.append(f'later {later}')
             if [a[0] for a in alarms] != ['TLDR-BIG']: ok = False; why.append(f'defer alarms {alarms}')
+            # TLDR-1542land plant: 3 groups sharing one 970 KB text file (asks.jsonl shape)
+            # send it once (~970 KB inline), so all 3 admit; a 4th group with 1.6 MB of
+            # DISTINCT text still defers (970+1600 > 2400 cap: cap enforced on real bytes).
+            w('hq/shared.jsonl', b's' * 970_000); w('hq/distinct.log', b'd' * 1_600_000)
+            for i in range(3): w(f'hq/own{i}.md', b'x\n')
+            gd2 = {}
+            for i in range(3):
+                e = E(f'TLDR-SH{i}', ['hq/shared.jsonl', f'hq/own{i}.md'], 3000 - i * 100)
+                gd2[e['job_id']] = G(e)
+            ed = E('TLDR-DISTINCT', ['hq/distinct.log'], 1000); gd2[ed['job_id']] = G(ed)
+            g2, l2, _a2 = admit_groups(gd2, {}, now=now)
+            if [j for j, _, _ in g2] != ['TLDR-SH0', 'TLDR-SH1', 'TLDR-SH2'] or [e['job_id'] for e in l2] != ['TLDR-DISTINCT']:
+                ok = False; why.append(f'shared-file admission {[j for j, _, _ in g2]} later {[e["job_id"] for e in l2]}')
             # (2) verify after a fake land
             items = {PRE + 'job_instances/X/unit-13.pdf': pdf, PRE + 'job_instances/X/record.txt': 'rec\n',
                      PRE + 'job_instances/X.md': '---\nstatus: submitted\n---\n'}
@@ -2467,7 +2511,7 @@ def selftest_verify():
                 ok = False; why.append('deletion verify')
         finally:
             L = oldL
-    print('pusher landed-verify selftest', 'PASS 7/7' if ok else 'FAIL ' + '; '.join(why))
+    print('pusher landed-verify selftest', 'PASS 8/8' if ok else 'FAIL ' + '; '.join(why))
     return 0 if ok else 1
 
 
