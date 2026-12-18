@@ -1,0 +1,52 @@
+session_id: testb-worker-52172267-dfb2-42ba-8975-cefb5f88ecad
+10:30:34 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+10:30:37 step 1 EXIT 0 e80a98c21b batch 10:30:17: 2 jobs (+65 -0 lines, 5 files)
+10:30:49 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr > ~/workspace/scratch/testb1030-asks-seen.txt 2>&1; echo exit:$?; head -n 20 ~/workspace/scratch/testb1030-asks-seen.txt
+10:30:49 step 2 EXIT 0 exit:0
+10:31:03 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb1030-asks-open.txt 2>&1; echo exit:$?; wc -l ~/workspace/scratch/testb1030-asks-open.txt; head -n 30 ~/workspace/scratch/testb1030-asks-open.txt
+10:31:03 step 3 EXIT 0 exit:0
+10:31:13 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+10:31:13 step 4 EXIT 0 allocation
+10:31:22 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1030 --side ravi --claim > ~/workspace/scratch/testb1030-claim.txt 2>&1; echo exit:$?; cat ~/workspace/scratch/testb1030-claim.txt
+10:31:37 step 5 EXIT 0 exit:4
+10:31:49 step 6 RUN python3 - <<'PY'
+import pathlib,re,collections
+root=pathlib.Path('plans/job_instances')
+c=collections.Counter(); rows=[]
+for p in sorted(root.glob('*.md')):
+    t=p.read_text(errors='ignore')[:4000]
+    def g(k):
+        m=re.search(rf'^{k}:\s*(.+)$',t,re.M); return m.group(1).strip() if m else ''
+    lc=g('lifecycle'); side=g('side') or ('ravi' if '-ravi' in p.stem else 'noema' if '-noema' in p.stem else '?')
+    c[(lc,side)]+=1
+    if lc in ('SUBMITTED','IN_REVIEW','CLAIMABLE','CLAIMED','RUNNING','BLOCKED'):
+        rows.append((lc,side,p.stem,g('type_id'),g('claimed_by'),g('submitted_at') or g('updated_at')))
+print(c)
+for r in rows: print(r)
+PY
+10:31:49 step 6 EXIT 0 Counter({('', 'ravi'): 545, ('', 'noema'): 407, ('DONE', 'ravi'): 73, ('', '?'): 44, ('DONE', 'noema'): 24, ('INVALIDATED', 'ravi'): 6, ('DONE', '?'): 4, ('INVA
+10:32:55 step 7 RUN python3 - <<'PY'
+import pathlib,re,collections
+root=pathlib.Path('plans/job_instances'); c=collections.Counter(); rows=[]
+for p in sorted(root.glob('*.md')):
+    t=p.read_text(errors='ignore')
+    m=re.search(r'^instance_id: (.+)$',t,re.M)
+    if not m: continue
+    def g(k):
+        mm=re.search(rf'^{k}: (.+)$',t,re.M); return mm.group(1).strip() if mm else ''
+    lc=g('lifecycle'); side=g('side')
+    c[(lc,side)]+=1
+    if lc in ('SUBMITTED','IN_REVIEW','CLAIMABLE','CLAIMED','RUNNING','BLOCKED','PENDING'):
+        rows.append((lc,side,m.group(1).strip(),g('type_id')))
+for k in sorted(c): print(k,c[k])
+print('---active---')
+for r in rows: print(r)
+PY
+10:32:56 step 7 EXIT 0 ('CANCELLED', 'noema') 14
+10:33:51 step 8 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C147 --what 'Skip lead-lane UNIT-PDF mint-queue entries in TestB mint-on-empty scan or route them to lead lane: 5 entries (U6/U8/U9/U10/U11) left at queue head every wake' --evidence 'TestB 1030 lane_wake exit4 NONE claimable, 5 UNIT-PDF lead-only mint-on-empty entries left, only candidate PDF-FRESH-CHECK-U6-ravi-R49 IN_REVIEW awaiting noema cross-review, census CLAIMABLE 0 SUBMITTED 0 IN_REVIEW 1 ravi PENDING 1/1 RAISE10-U10-R24 pass2 owed noema'
+10:33:51 step 8 EXIT 0 A-614 (existing open ask, not re-added)
+10:34:05 DECIDE picked none is real: census CLAIMABLE 0 SUBMITTED 0, R49 IN_REVIEW awaiting noema xrev, RAISE10-U10-R24 pair PENDING pass2 owed noema, no review/xrev/pass2 owed by TestB; mint fault A-614/A-37
+10:34:29 step 9 RUN write plans/hq/lane_wakeup/TestB/20261218-1030.md
+10:34:29 step 9 EXIT 0 TLDR written
+10:34:29 step 10 RUN python3 plans/context/jobcommit.py TLDR-B1030 TestB-1030-picked-none --files plans/hq/lane_wakeup/TestB/20261218-1030.md plans/hq/lane_wakeup/TestB/20261218-1030.session.log plans/hq/asks.jsonl --author ravi
+10:34:30 step 10 EXIT 0 2026-12-18 10:34:30 QUEUED TLDR-B1030 catalog/done (rowless): TestB-1030-picked-none (3 files, depth 1)

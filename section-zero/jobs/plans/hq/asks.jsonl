@@ -5505,3 +5505,6 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T15:34:26Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T15:34:33Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T15:34:33Z"}
+{"ev": "add", "id": "A-893", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "repair Production 1031 resp (exit: none, a1-a3 routed, no lesson/diagnosis) with paired resp exit pass+lesson or fail+diagnosis, gates exit 0; close resp-debt 0110/0223/0446; gate resp template so exit: none cannot seal/land", "evidence": "Production 1034 lane_wake exit 3 NONE claimable resp-debt 3 oldest 20261218-0110; local 1031-resp exit: none a1-a3 routed, fresh head 6fcb0a99683a; census production DONE266 HELD37 claimable0 submitted0 test PENDING2 IN_REVIEW1", "concept": "C407", "ts": "2026-12-18T15:35:24Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T15:35:29Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T15:35:30Z"}

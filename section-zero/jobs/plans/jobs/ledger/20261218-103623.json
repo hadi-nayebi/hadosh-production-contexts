@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "TLDR-1030",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1030-resp.md",
+   "hq/lane_wakeup/Context/20261218-1030-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1030",
+  "enqueued_at": 1797608029.8335922
+ },
+ {
+  "job_id": "TLDR-B1030",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1030.md",
+   "hq/lane_wakeup/TestB/20261218-1030.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 70,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB-1030-picked-none",
+  "enqueued_at": 1797608070.8264663
+ },
+ {
+  "job_id": "SYNC-MERGE-1036",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73881.md",
+   "jobs/ctx/73928.md",
+   "jobs/ctx/73975.md",
+   "jobs/ctx/74022.md",
+   "jobs/ctx/74069.md",
+   "jobs/ctx/74163.md",
+   "jobs/ctx/74210.md",
+   "jobs/ctx/74257.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 30,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 8 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1036",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-1033__context__1033.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
