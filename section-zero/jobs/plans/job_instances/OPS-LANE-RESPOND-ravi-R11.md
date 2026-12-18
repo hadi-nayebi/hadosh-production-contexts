@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R11
 type_version: 15
-lifecycle: BLOCKED
+lifecycle: INVALIDATED
 held_on: 'mint fault: deliverable path/check names Forward TEST-OPS-LANE-RESPOND-ravi-R8-resp + Forward WAKEUP-noema-R4, target/objective Execute TEST-OPS-LANE-RESPOND-ravi-R11-resp + Execute WAKEUP-noema-R3;
   run-checks exit1 FileNotFound Forward R8 resp; remint pair retargeted, never hand-edit'
 objective: 'Test round R11 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered Execute R3-R wakeup report (Noema redo run, lane-matched Execute-1004 claim after R3 REJECTED lane mismatch,
@@ -150,7 +150,9 @@ history:
 - 2026-12-17T21:47:02+00:00 CLAIMABLE->CLAIMED by TestB-1646
 - '2026-12-17T21:52:02+00:00 CLAIMED->BLOCKED mint fault: deliverable path/check names Forward TEST-OPS-LANE-RESPOND-ravi-R8-resp + Forward WAKEUP-noema-R4, target/objective Execute TEST-OPS-LANE-RESPOND-ravi-R11-resp
   + Execute WAKEUP-noema-R3; run-checks exit1 FileNotFound Forward R8 resp; remint pair retargeted, never hand-edit'
-kill_at: '2026-12-17T22:07:02+00:00'
+- '2026-12-18T03:19:25+00:00 BLOCKED->INVALIDATED mint-fault BLOCKED superseded: successor OPS-LANE-RESPOND-ravi-R12 DONE; delete flawed, never hand-repair (sprint2212 stream3)'
+kill_at: '2026-12-18T03:34:25+00:00'
+paused_minutes: 327.4
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R5
 type_version: 15
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: OPS-LANE-WAKEUP-ravi-R1
 objective: 'Test round R5 OPS-LANE-RESPOND v15 (accept_output false): respond to the Context wakeup report produced by OPS-LANE-WAKEUP-ravi-R1; response judged against git. That v14 wakeup report is delivered
   in git (real lane wake, never responded at v15: R1 responses were invalidated at the v15 bump), so the round is runnable now; a different input from R3 (which answers the R2 wake). W3 reservoir (Hadi
@@ -131,12 +131,14 @@ critique:
   by: W3
   at: '2026-12-17T07:57:41+00:00'
   verdict: clean
-  note: 'W3 pass 1: v15 pinned; input = real delivered v14 wakeup report (ravi: Context TEST-OPS-LANE-WAKEUP-ravi-R1.md, noema: Execute TEST-OPS-LANE-WAKEUP-noema-R1.md), both files exist in tree; distinct from R3/R4 (which answer the R2 wakes); ravi copy readiness-HELD exactly on OPS-LANE-WAKEUP-ravi-R1 (IN_REVIEW, releases when its cross-review stamps DONE); accept_output false'
+  note: 'W3 pass 1: v15 pinned; input = real delivered v14 wakeup report (ravi: Context TEST-OPS-LANE-WAKEUP-ravi-R1.md, noema: Execute TEST-OPS-LANE-WAKEUP-noema-R1.md), both files exist in tree; distinct
+    from R3/R4 (which answer the R2 wakes); ravi copy readiness-HELD exactly on OPS-LANE-WAKEUP-ravi-R1 (IN_REVIEW, releases when its cross-review stamps DONE); accept_output false'
   side: ravi
 minted_by: ravi
 history:
 - 2026-12-17T07:52:29+00:00 PLANNED->PENDING minted
 - 2026-12-17T07:56:18+00:00 PENDING->HELD waiting OPS-LANE-WAKEUP-ravi-R1
+- 2026-12-18T03:19:37+00:00 HELD->INVALIDATED dead dep OPS-LANE-WAKEUP-ravi-R1 REJECTED, round superseded by R11/R12; delete (sprint2212 stream3)
 held_count: 1
 ---
 

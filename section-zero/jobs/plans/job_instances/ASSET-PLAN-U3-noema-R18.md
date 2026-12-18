@@ -95,8 +95,9 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U3-noema-R18
 type_version: 20
-lifecycle: HELD
-held_on: 'ASSET-PLAN graduated 5/5 (star ledger 17:24 EST, stars 35); further test rounds earn nothing and starve PDF-LEGIBILITY/PDF-FRESH-CHECK pairs. Release only if both leads re-open ASSET-PLAN testing at a new version (Ravi main 17:25, Hadi 17:20 no-star blocker)'
+lifecycle: INVALIDATED
+held_on: ASSET-PLAN graduated 5/5 (star ledger 17:24 EST, stars 35); further test rounds earn nothing and starve PDF-LEGIBILITY/PDF-FRESH-CHECK pairs. Release only if both leads re-open ASSET-PLAN testing
+  at a new version (Ravi main 17:25, Hadi 17:20 no-star blocker)
 held_since: '2026-12-16T22:24:58+00:00'
 objective: 'ASSET-PLAN v20 test round 18 mint-ahead (sprint 1522, ravi-builder CLAIMABLE 0, production lane starved 1521): same pinned source as ASSET-PLAN-U3-ravi-R13; CLAIMABLE lane pick, no hand run;
   both sides run this same input (copy fill in plan/calibration/asset-plan/fills_ravi/ASSET-PLAN-U3-ravi-R18.json)'
@@ -159,13 +160,15 @@ input_sha: 45d34ce9e7d98287bd0ec138bff9958b1320304c
 history:
 - 2026-12-16T20:31:56+00:00 PLANNED->PENDING minted
 - 2026-12-16T20:32:34+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-18T03:19:51+00:00 HELD->INVALIDATED ASSET-PLAN graduated 5/5, further test rounds earn nothing (held_on); delete parked test copy (sprint2212 stream3)
 kill_at: ''
 critique:
 - pass: 1
   by: Production
   at: '2026-12-17T10:23:53+00:00'
   verdict: flagged
-  note: 'Production 0522 pass1: audit HELD p0 C9 pinned v20<current v21; ravi pair DONE same input, noema HELD exact held_on graduated 5/5 release only both-lead re-open, PIPELINE ASSET-PLAN v21 stars 5/5; asset-layer round under PDF focus earns nothing, repeat A-278 exclude HELD graduated rounds from critique queue'
+  note: 'Production 0522 pass1: audit HELD p0 C9 pinned v20<current v21; ravi pair DONE same input, noema HELD exact held_on graduated 5/5 release only both-lead re-open, PIPELINE ASSET-PLAN v21 stars 5/5;
+    asset-layer round under PDF focus earns nothing, repeat A-278 exclude HELD graduated rounds from critique queue'
   side: ravi
 ---
 

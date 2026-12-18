@@ -95,8 +95,9 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U3-noema-R13
 type_version: 20
-lifecycle: HELD
-held_on: 'ASSET-PLAN graduated 5/5 (star ledger 17:24 EST, stars 35); further test rounds earn nothing and starve PDF-LEGIBILITY/PDF-FRESH-CHECK pairs. Release only if both leads re-open ASSET-PLAN testing at a new version (Ravi main 17:25, Hadi 17:20 no-star blocker)'
+lifecycle: INVALIDATED
+held_on: ASSET-PLAN graduated 5/5 (star ledger 17:24 EST, stars 35); further test rounds earn nothing and starve PDF-LEGIBILITY/PDF-FRESH-CHECK pairs. Release only if both leads re-open ASSET-PLAN testing
+  at a new version (Ravi main 17:25, Hadi 17:20 no-star blocker)
 held_since: '2026-12-16T22:24:58+00:00'
 objective: 'ASSET-PLAN v20 test round 13 mint-ahead (Context 1505 picked none, noema copy-mint 0 claimable): list every asset the FINAL-stamped unit-03 PDF needs, one row per unique asset; empty canonical
   registry; missing slots blank in empty_panels; CLAIMABLE lane pick, no hand run; Noema copy-mints same input from fills_noema/ASSET-PLAN-U3-noema-R13.json'
@@ -159,13 +160,16 @@ input_sha: 45d34ce9e7d98287bd0ec138bff9958b1320304c
 history:
 - 2026-12-16T20:14:09+00:00 PLANNED->PENDING minted
 - 2026-12-16T20:14:44+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-18T03:19:50+00:00 HELD->INVALIDATED ASSET-PLAN graduated 5/5, further test rounds earn nothing (held_on); delete parked test copy (sprint2212 stream3)
 kill_at: ''
 critique:
 - pass: 1
   by: Production
   at: '2026-12-17T09:24:47+00:00'
   verdict: flagged
-  note: 'audit HELD p0 C9 pinned v20<current v21; pair same input 4/4 source pins identical, 3/4 match actual (pdf 6782d2d6 registry 6d749a92 compartment e28a7417), standards pin 903f9070 vs actual 51d0bd76 drift; ravi copy DONE same input reviewed yes, noema HELD exact held_on graduated 5/5 release only if both leads re-open at new version; PIPELINE ASSET-PLAN v21 stars 5/5; asset-layer waits under PDF focus, running v20 teaches nothing new; flag: invalidate/exclude intentionally HELD graduated rounds from critique queue or remint at v21 only on both-lead re-open, repin standards'
+  note: 'audit HELD p0 C9 pinned v20<current v21; pair same input 4/4 source pins identical, 3/4 match actual (pdf 6782d2d6 registry 6d749a92 compartment e28a7417), standards pin 903f9070 vs actual 51d0bd76
+    drift; ravi copy DONE same input reviewed yes, noema HELD exact held_on graduated 5/5 release only if both leads re-open at new version; PIPELINE ASSET-PLAN v21 stars 5/5; asset-layer waits under PDF
+    focus, running v20 teaches nothing new; flag: invalidate/exclude intentionally HELD graduated rounds from critique queue or remint at v21 only on both-lead re-open, repin standards'
   side: ravi
 ---
 

@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U8-noema-R17
 type_version: 12
-lifecycle: BLOCKED
+lifecycle: INVALIDATED
 held_on: blind gate exit1 chain_makers omits Forward-0406,Forward-1233,Production-1659,TestB-1216,noema-pipeline-next1852; report/status/note exit0 done 0.583; remint pair with refreshed chain_makers, never
   hand-edit
 objective: 'PDF-FRESH-CHECK v12 round 17, noema copy reminted A-430 (purged copy replaced): unit-08 assembled PDF plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf (sha256 6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f,
@@ -167,12 +167,14 @@ history:
 - 2026-12-18T00:58:46+00:00 CLAIMABLE->CLAIMED by Production-1958
 - 2026-12-18T01:04:16+00:00 CLAIMED->BLOCKED blind gate exit1 chain_makers omits Forward-0406,Forward-1233,Production-1659,TestB-1216,noema-pipeline-next1852; report/status/note exit0 done 0.583; remint
   pair with refreshed chain_makers, never hand-edit
+- '2026-12-18T03:19:36+00:00 BLOCKED->INVALIDATED chain_makers frozen BLOCKED superseded: R23 pair DONE both sides; delete flawed (sprint2212 stream3)'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
-kill_at: '2026-12-18T01:18:46+00:00'
+kill_at: '2026-12-18T03:34:06+00:00'
 run_by_other_side: ravi-Production after 264m claim deadline
 paired_makers:
 - Production
 - TestB
+paused_minutes: 135.3
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

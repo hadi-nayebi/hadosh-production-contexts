@@ -95,10 +95,12 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U1-noema-R20
 type_version: 20
-lifecycle: HELD
-held_on: 'ASSET-PLAN graduated 5/5 (star ledger 17:24 EST, stars 35); further test rounds earn nothing and starve PDF-LEGIBILITY/PDF-FRESH-CHECK pairs. Release only if both leads re-open ASSET-PLAN testing at a new version (Ravi main 17:25, Hadi 17:20 no-star blocker)'
+lifecycle: INVALIDATED
+held_on: ASSET-PLAN graduated 5/5 (star ledger 17:24 EST, stars 35); further test rounds earn nothing and starve PDF-LEGIBILITY/PDF-FRESH-CHECK pairs. Release only if both leads re-open ASSET-PLAN testing
+  at a new version (Ravi main 17:25, Hadi 17:20 no-star blocker)
 held_since: '2026-12-16T22:24:58+00:00'
-objective: 'ASSET-PLAN v20 test round 20 noema copy-mint same input as ravi R20 (r-1176 ask): FINAL-stamped unit-01 PDF unit-01-APPROVED-v9.pdf sha256 3900601ba7b6d3c8, list every asset one row per unique asset; CLAIMABLE lane pick, no hand run'
+objective: 'ASSET-PLAN v20 test round 20 noema copy-mint same input as ravi R20 (r-1176 ask): FINAL-stamped unit-01 PDF unit-01-APPROVED-v9.pdf sha256 3900601ba7b6d3c8, list every asset one row per unique
+  asset; CLAIMABLE lane pick, no hand run'
 source:
 - path: plans/context/units/unit-01/unit-01-APPROVED-v9.pdf
   sha: 99451b012f82a01683fd78cfeff7a1b435e1dbc7
@@ -158,13 +160,16 @@ input_sha: a92c96ca3dab9e8e5e8bc9e7ac9ae6e3709da648
 history:
 - 2026-12-16T20:55:06+00:00 PLANNED->PENDING minted
 - 2026-12-16T20:55:28+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-18T03:19:52+00:00 HELD->INVALIDATED ASSET-PLAN graduated 5/5, further test rounds earn nothing (held_on); delete parked test copy (sprint2212 stream3)
 kill_at: ''
 critique:
 - pass: 1
   by: Production
   at: '2026-12-17T10:01:05+00:00'
   verdict: flagged
-  note: audit HELD p0 C9 pinned v20<current v21; ravi pair DONE same input (diff only side-named paths/objective/lifecycle), pdf/registry/transcript pins match actual, standards pin 903f9070 vs actual 51d0bd76; held_on exact graduated 5/5 release only both-lead re-open, priority 5, asset-layer not PDF focus; exclude intentionally HELD graduated rounds from critique queue (A-278 class, U3 R13) or invalidate, remint at v21 only on re-open
+  note: audit HELD p0 C9 pinned v20<current v21; ravi pair DONE same input (diff only side-named paths/objective/lifecycle), pdf/registry/transcript pins match actual, standards pin 903f9070 vs actual 51d0bd76;
+    held_on exact graduated 5/5 release only both-lead re-open, priority 5, asset-layer not PDF focus; exclude intentionally HELD graduated rounds from critique queue (A-278 class, U3 R13) or invalidate,
+    remint at v21 only on re-open
   side: ravi
 ---
 

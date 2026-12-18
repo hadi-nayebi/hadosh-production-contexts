@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S5-ravi-REG12
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG12 (graduated PDF-SEG-CONTEXT re-tested at the current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-09 S5 (panel P12, beat B086.6) from DONE PDF-SEGMENT-U9-ravi-R6; earlier SEG-CONTEXT rounds on unit-09: U9S1 CONF, U9S3 REG7/REG8, never the closing segment. Aspect: closing single-panel segment
@@ -103,10 +103,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Production-2219
+claimed_at: '2026-12-18T03:19:59+00:00'
+done_at: '2026-12-18T03:21:48+00:00'
+own_minutes: 1.8
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -140,23 +140,35 @@ critique:
   by: ravi-mint-pdf2
   at: '2026-12-17T22:53:36+00:00'
   verdict: clean
-  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): pair input_sha d693db1b identical; source = DONE PDF-SEGMENT-U9-ravi-R6 segments.json + unit-09 transcript + standards, git-blob pinned; depends_on = exact producer; segment_index/prev derived; earlier unit-09 context rounds U9S1/U9S3, this is closing S5; type v12 current; targets side-disjoint; minted_by ravi; accept_output false. Pass 2 owed by noema.'
+  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): pair input_sha d693db1b identical; source = DONE PDF-SEGMENT-U9-ravi-R6 segments.json + unit-09 transcript + standards, git-blob
+    pinned; depends_on = exact producer; segment_index/prev derived; earlier unit-09 context rounds U9S1/U9S3, this is closing S5; type v12 current; targets side-disjoint; minted_by ravi; accept_output
+    false. Pass 2 owed by noema.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next2240
   at: '2026-12-18T01:42:48+00:00'
   verdict: flagged
-  note: 'pass2 noema targeted FLAGGED: SEG-CONTEXT U9S5 REG12 pair pri12; pair identical input_sha d693db1b, source pins 3/3 exact fresh (segments U9 R6, transcript unit-09, standards), dep PDF-SEGMENT-U9-ravi-R6 DONE, S5 closing segment_index 5 prev S4 of 5, targets side-disjoint, pass1 clean both, no MISSING, BUT skill_sha/skill_path absent-empty on BOTH copies, D19 equal non-empty skill pin fails (landed skill sha256 80910dfcd282) - stays PENDING, no CLAIMABLE flip faked; owner repin both to same landed skill sha or delete+remint clean, then pass3'
+  note: 'pass2 noema targeted FLAGGED: SEG-CONTEXT U9S5 REG12 pair pri12; pair identical input_sha d693db1b, source pins 3/3 exact fresh (segments U9 R6, transcript unit-09, standards), dep PDF-SEGMENT-U9-ravi-R6
+    DONE, S5 closing segment_index 5 prev S4 of 5, targets side-disjoint, pass1 clean both, no MISSING, BUT skill_sha/skill_path absent-empty on BOTH copies, D19 equal non-empty skill pin fails (landed
+    skill sha256 80910dfcd282) - stays PENDING, no CLAIMABLE flip faked; owner repin both to same landed skill sha or delete+remint clean, then pass3'
   side: noema
 - pass: 3
   by: noema-pipeline-next2200
   at: '2026-12-18T02:59:48+00:00'
   verdict: clean
-  note: 'pass3 noema targeted CLEAN after repin: PDF-SEG-CONTEXT-U9S5-ravi-REG12 pri12; pass2 flagged empty skill pin cured, skill_sha 80910dfcd282 verified sha256 of landed PDF-SEG-CONTEXT skill file both copies equal D19, input_sha d693db1b identical pair, source pins 3/3 exact fresh, dep PDF-SEGMENT-U9-ravi-R6 DONE, S5 closing segment_index 5 prev S4, targets side-disjoint, pass1 clean, no MISSING; PENDING->CLAIMABLE'
+  note: 'pass3 noema targeted CLEAN after repin: PDF-SEG-CONTEXT-U9S5-ravi-REG12 pri12; pass2 flagged empty skill pin cured, skill_sha 80910dfcd282 verified sha256 of landed PDF-SEG-CONTEXT skill file both
+    copies equal D19, input_sha d693db1b identical pair, source pins 3/3 exact fresh, dep PDF-SEGMENT-U9-ravi-R6 DONE, S5 closing segment_index 5 prev S4, targets side-disjoint, pass1 clean, no MISSING;
+    PENDING->CLAIMABLE'
   side: noema
 history:
 - 2026-12-17T22:53:08+00:00 PLANNED->PENDING minted
 - 2026-12-18T02:59:48+00:00 PENDING->CLAIMABLE inputs ready pass3 clean noema-pipeline-next2200
+- 2026-12-18T03:19:59+00:00 CLAIMABLE->CLAIMED by Production-2219
+- 2026-12-18T03:21:48+00:00 CLAIMED->RUNNING
+- 2026-12-18T03:21:48+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U9S5-ravi-REG12/context_pack.md
+kill_at: '2026-12-18T03:39:59+00:00'
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U9S5-ravi-REG12/context_pack.md
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

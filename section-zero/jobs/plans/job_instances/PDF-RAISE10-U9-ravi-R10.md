@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U9-ravi-R10
 type_version: 10
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: PDF-LEGIBILITY-U9-ravi-R20
 objective: 'Test round R10 PDF-RAISE10 v10 (accept_output false): raise unit-09 V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG5/unit-09.pdf (sha256 6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38,
   PatrickHand-only) honestly by >= min(pdf_raise_min 5, 79 - work) using consolidation plans/context/units/unit-09/consolidation_v3.json (work 77.00); pre-stamp raise -- unit-09 has no HADI_FEEDBACK (RAISE10
@@ -178,11 +178,13 @@ critique:
   by: noema-pipeline-next1618
   at: '2026-12-17T21:21:21+00:00'
   verdict: flagged
-  note: 'pass2 noema approve flagged honest: pair identical input_sha d370343a, targets side-suffixed disjoint, pass1 fixed ravi; held_on PDF-LEGIBILITY-U9-ravi-R20 is ABSENT at head (targeted fetch) so hold names a nonexistent instance - owner remint/repoint held_on to a real legibility instance or delete+remint per Hadi 14:52; stays HELD, no readiness flip'
+  note: 'pass2 noema approve flagged honest: pair identical input_sha d370343a, targets side-suffixed disjoint, pass1 fixed ravi; held_on PDF-LEGIBILITY-U9-ravi-R20 is ABSENT at head (targeted fetch) so
+    hold names a nonexistent instance - owner remint/repoint held_on to a real legibility instance or delete+remint per Hadi 14:52; stays HELD, no readiness flip'
   side: noema
 history:
 - 2026-12-17T18:49:41+00:00 PLANNED->PENDING minted
 - 2026-12-17T18:52:21+00:00 PENDING->HELD waiting PDF-LEGIBILITY-U9-ravi-R20
+- 2026-12-18T03:19:38+00:00 HELD->INVALIDATED dead dep PDF-LEGIBILITY-U9-ravi-R20 never existed + old REG5 pin superseded by REG6; delete flawed, remint on REG6 after LEGIBILITY R28 (sprint2212 stream3)
 held_count: 1
 ---
 

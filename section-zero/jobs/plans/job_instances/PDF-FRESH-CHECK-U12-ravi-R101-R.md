@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U12-ravi-R101-R
 type_version: 12
-lifecycle: BLOCKED
+lifecycle: INVALIDATED
 held_on: 'mint fault repeat A-493: redo chain_makers still omits Production-1650 (PDF-ASSEMBLE-U12-ravi-REG6 DONE claimed_by Production-1650); blind gate exit1 on R101 and R101-R at step 2 before rendering;
   reviewer cause required updated chain_makers before claim; remint pair with chain_makers incl Production-1650, never hand-edit'
 objective: 'PDF-FRESH-CHECK star-farm round R101 v12, ravi side, real owed work: independently score the current V44 unit-12 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf (sha256
@@ -193,12 +193,14 @@ history:
 - 2026-12-17T23:32:39+00:00 CLAIMABLE->CLAIMED by TestB-1831
 - '2026-12-17T23:37:00+00:00 CLAIMED->BLOCKED mint fault repeat A-493: redo chain_makers still omits Production-1650 (PDF-ASSEMBLE-U12-ravi-REG6 DONE claimed_by Production-1650); blind gate exit1 on R101
   and R101-R at step 2 before rendering; reviewer cause required updated chain_makers before claim; remint pair with chain_makers incl Production-1650, never hand-edit'
+- '2026-12-18T03:19:28+00:00 BLOCKED->INVALIDATED chain_makers frozen BLOCKED A-493 superseded: clean R29 pair CLAIMABLE; delete flawed (sprint2212 stream3)'
 claimed_by: TestB-1831
 claimed_at: '2026-12-17T23:32:39+00:00'
-kill_at: '2026-12-17T23:52:39+00:00'
+kill_at: '2026-12-18T03:35:07+00:00'
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+paused_minutes: 222.5
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

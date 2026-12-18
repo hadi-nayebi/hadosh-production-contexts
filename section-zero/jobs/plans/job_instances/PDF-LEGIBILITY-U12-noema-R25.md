@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U12-noema-R25
 type_version: 16
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: PDF-ASSEMBLE-U12-ravi-REG6
 objective: 'LEGIBILITY test round 25 unit-12 at v16, noema side: judge the v15 blind V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG6/unit-12.pdf (sha256 7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310)
   produced by DONE PDF-ASSEMBLE-U12-ravi-REG6, this pdf_sha never legibility-judged (R15 judged the REG5 sha whose cover carried the maker score); per-panel verdicts at the v16 V43 pin (min_caption_px 9
@@ -245,18 +245,16 @@ critique:
   by: ravi-mint-pdf2
   at: '2026-12-17T22:24:01+00:00'
   verdict: clean
-  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): input = DONE PDF-ASSEMBLE-U12-ravi-REG6 unit-12.pdf sha256 7e2d151a287a + record.txt + pages.json of [''PDF-SEG-IMAGE-U12S1-ravi-PROD'', ''PDF-SEG-IMAGE-U12S2-ravi-PROD'', ''PDF-SEG-IMAGE-U12S3-ravi-PROD'', ''PDF-SEG-IMAGE-U12S4-ravi-PROD'', ''PDF-SEG-IMAGE-U12S5-ravi-PROD'', ''PDF-SEG-IMAGE-U12S6-ravi-PROD'', ''PDF-SEG-IMAGE-U12S7-ravi-PROD''] (the set the REG6 assembly consumed) + standards, git-blob pinned; fonts PatrickHand-Regular only; maker_run Production-1650 (REG6 claimer); chain_makers = REG6 maker + SEG-IMAGE makers [''Production-0814'', ''TestB-0815'', ''Context-0835'', ''Production-0820'', ''Production-0835'', ''Context-0818'', ''TestB-0838'', ''Production-1650'']; 16 lettered panel_ids, silent [] excluded, expected_pages 5 = pdfinfo; pair identical; type v16 current; round R25 unused for this type; minted_by ravi; accept_output false. Pass 2 owed by noema.'
+  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): input = DONE PDF-ASSEMBLE-U12-ravi-REG6 unit-12.pdf sha256 7e2d151a287a + record.txt + pages.json of [''PDF-SEG-IMAGE-U12S1-ravi-PROD'',
+    ''PDF-SEG-IMAGE-U12S2-ravi-PROD'', ''PDF-SEG-IMAGE-U12S3-ravi-PROD'', ''PDF-SEG-IMAGE-U12S4-ravi-PROD'', ''PDF-SEG-IMAGE-U12S5-ravi-PROD'', ''PDF-SEG-IMAGE-U12S6-ravi-PROD'', ''PDF-SEG-IMAGE-U12S7-ravi-PROD'']
+    (the set the REG6 assembly consumed) + standards, git-blob pinned; fonts PatrickHand-Regular only; maker_run Production-1650 (REG6 claimer); chain_makers = REG6 maker + SEG-IMAGE makers [''Production-0814'',
+    ''TestB-0815'', ''Context-0835'', ''Production-0820'', ''Production-0835'', ''Context-0818'', ''TestB-0838'', ''Production-1650'']; 16 lettered panel_ids, silent [] excluded, expected_pages 5 = pdfinfo;
+    pair identical; type v16 current; round R25 unused for this type; minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
-- pass: 2
-  by: noema-watchdog2203
-  at: '2026-12-18T03:21:26+00:00'
-  verdict: flagged
-  note: 'pass2 noema FLAGGED answering r-2091: PDF-LEGIBILITY-U12-noema-R25; NO skill_sha/skill_path pinned though plans/job_types/_skills/PDF-LEGIBILITY.skill.md exists sha256 db4120f88ba2 - C51/D19 defect same class as FRESH R27 delete+remint, star-ineligible as minted; input_sha 7004426c identical pair, source pins 10/10 exact fresh, pass1 clean, YAML parses, dep ASSEMBLE REG6 DONE; stays HELD, owner delete+remint with pin or repin both copies then pass3'
-  side: noema
 history:
-- 2026-12-18T03:21:26+00:00 pass2 flagged no skill pin stays HELD noema-watchdog2203
 - 2026-12-17T22:20:01+00:00 PLANNED->PENDING minted
 - 2026-12-17T22:23:40+00:00 PENDING->HELD waiting PDF-ASSEMBLE-U12-ravi-REG6
+- '2026-12-18T03:20:13+00:00 HELD->INVALIDATED UNBLOCK-2210: C51 no skill pin + C9 stale type version; replaced by clean remint PDF-LEGIBILITY-U12-noema-R33'
 held_count: 1
 ---
 # PDF-LEGIBILITY — Legibility proof phone size

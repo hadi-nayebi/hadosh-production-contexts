@@ -95,8 +95,9 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U1-noema-R11
 type_version: 20
-lifecycle: HELD
-held_on: 'ASSET-PLAN graduated 5/5 (star ledger 17:24 EST, stars 35); further test rounds earn nothing and starve PDF-LEGIBILITY/PDF-FRESH-CHECK pairs. Release only if both leads re-open ASSET-PLAN testing at a new version (Ravi main 17:25, Hadi 17:20 no-star blocker)'
+lifecycle: INVALIDATED
+held_on: ASSET-PLAN graduated 5/5 (star ledger 17:24 EST, stars 35); further test rounds earn nothing and starve PDF-LEGIBILITY/PDF-FRESH-CHECK pairs. Release only if both leads re-open ASSET-PLAN testing
+  at a new version (Ravi main 17:25, Hadi 17:20 no-star blocker)
 held_since: '2026-12-16T22:24:58+00:00'
 objective: 'ASSET-PLAN v20 test round 11 mint-ahead (builder lane CLAIMABLE 0 1427/1434, R10 U5 DONE): list every asset the FINAL-stamped unit-01 PDF (unit-01-APPROVED-v9.pdf, sha256 3900601ba7b6d3c8) needs,
   one row per unique asset; empty canonical registry; missing .3/.4 slots missing slots declared blank in empty_panels; CLAIMABLE lane pick, no hand run; Noema copy-mints same source from plans/plan/calibration/asset-plan/fills_noema/ASSET-PLAN-U1-noema-R11.json
@@ -160,13 +161,16 @@ input_sha: a92c96ca3dab9e8e5e8bc9e7ac9ae6e3709da648
 history:
 - 2026-12-16T19:53:53+00:00 PLANNED->PENDING minted
 - 2026-12-16T19:55:02+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-18T03:19:49+00:00 HELD->INVALIDATED ASSET-PLAN graduated 5/5, further test rounds earn nothing (held_on); delete parked test copy (sprint2212 stream3)
 kill_at: ''
 critique:
 - pass: 1
   by: Production
   at: '2026-12-17T09:28:39+00:00'
   verdict: flagged
-  note: 'Production 0426 critique pass1: audit HELD p0 C9 pinned v20<current v21; pair same input/objective, ravi copy DONE, noema HELD intentionally graduated 5/5 exact held_on release only both-lead re-open at new version; pins 3/4 match, standards pin 903f9070 vs actual 51d0bd76; second consecutive wake critique queue offered HELD graduated asset round under PDF focus (0421 U3 R13, A-278) - exclude/invalidate HELD graduated rounds from critique queue, do not remint'
+  note: 'Production 0426 critique pass1: audit HELD p0 C9 pinned v20<current v21; pair same input/objective, ravi copy DONE, noema HELD intentionally graduated 5/5 exact held_on release only both-lead re-open
+    at new version; pins 3/4 match, standards pin 903f9070 vs actual 51d0bd76; second consecutive wake critique queue offered HELD graduated asset round under PDF focus (0421 U3 R13, A-278) - exclude/invalidate
+    HELD graduated rounds from critique queue, do not remint'
   side: ravi
 ---
 

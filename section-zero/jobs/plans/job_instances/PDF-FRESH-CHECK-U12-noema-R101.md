@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U12-noema-R101
 type_version: 12
-lifecycle: BLOCKED
+lifecycle: INVALIDATED
 held_on: blind gate exit1 chain_makers omits Production-1650,noema-pipeline-next2010 and minted video_json sha cd3798bd...91d is 63 chars not full sha256; report/status/note exit0 done 0.639; remint pair
   refreshed chain_makers+full standards sha, never hand-edit
 objective: 'PDF-FRESH-CHECK star-farm round R101 v12, noema side, real owed work: independently score the current V44 unit-12 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf (sha256
@@ -172,14 +172,16 @@ history:
 - 2026-12-18T00:41:48+00:00 CLAIMABLE->CLAIMED by Production-1941
 - 2026-12-18T00:45:42+00:00 CLAIMED->BLOCKED blind gate exit1 chain_makers omits Production-1650,noema-pipeline-next2010 and minted video_json sha cd3798bd...91d is 63 chars not full sha256; report/status/note
   exit0 done 0.639; remint pair refreshed chain_makers+full standards sha, never hand-edit
+- '2026-12-18T03:19:31+00:00 BLOCKED->INVALIDATED chain_makers frozen BLOCKED superseded: clean R29 pair CLAIMABLE; delete flawed (sprint2212 stream3)'
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
-kill_at: '2026-12-18T01:01:48+00:00'
+kill_at: '2026-12-18T03:35:37+00:00'
 run_by_other_side: ravi-Production after 238m claim deadline
 paired_makers:
 - Production
 - TestB
+paused_minutes: 153.8
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

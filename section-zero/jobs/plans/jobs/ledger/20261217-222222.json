@@ -1,0 +1,148 @@
+[
+ {
+  "job_id": "ENG-invalidate-03195706",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U1-noema-R11.md",
+   "job_instances/ASSET-PLAN-U1-noema-R20.md",
+   "job_instances/ASSET-PLAN-U2-noema-R12.md",
+   "job_instances/ASSET-PLAN-U3-noema-R13.md",
+   "job_instances/ASSET-PLAN-U3-noema-R18.md",
+   "job_instances/ASSET-PLAN-U4-noema-R14.md",
+   "job_instances/ASSET-PLAN-U4-noema-R5.md",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R25.md",
+   "job_instances/PDF-PANEL-IMAGE-U6S1P2-noema-R1.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-noema-R4.md",
+   "job_instances/PDF-SEG-DRAFT-U6S1-noema-R4.md"
+  ],
+  "deletes": [],
+  "lines_added": 65,
+  "lines_removed": 31,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: ASSET-PLAN-U1-noema-R11, ASSET-PLAN-U1-noema-R20, ASSET-PLAN-U2-noema-R12, ASSET-PLAN-U3-noema-R13, ASSET-PLAN-U3-noema-R18, ASSET-PLAN-U4-noema-R14 +5 more",
+  "enqueued_at": 1797563998.6337738
+ },
+ {
+  "job_id": "CLAIM-Production-2219",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U9S5-ravi-REG12.md",
+   "job_instances/PDF-SEG-CONTEXT-U9S5-ravi-REG12/context_pack.md",
+   "job_instances/PDF-SEG-CONTEXT-U9S5-ravi-REG12.files/submit.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U9S5-ravi-REG12 by Production-2219 before work",
+  "enqueued_at": 1797564000.631887
+ },
+ {
+  "job_id": "TLDR-2212d",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U1-noema-R11.md",
+   "job_instances/ASSET-PLAN-U1-noema-R20.md",
+   "job_instances/ASSET-PLAN-U2-noema-R12.md",
+   "job_instances/ASSET-PLAN-U3-noema-R13.md",
+   "job_instances/ASSET-PLAN-U3-noema-R18.md",
+   "job_instances/ASSET-PLAN-U4-noema-R14.md",
+   "job_instances/ASSET-PLAN-U4-noema-R5.md",
+   "job_instances/OPS-LANE-RESPOND-noema-R11.md",
+   "job_instances/OPS-LANE-RESPOND-ravi-R11.md",
+   "job_instances/OPS-LANE-RESPOND-ravi-R5.md",
+   "job_instances/PDF-FRESH-CHECK-U12-noema-R101.md",
+   "job_instances/PDF-FRESH-CHECK-U12-ravi-R101-R.md",
+   "job_instances/PDF-FRESH-CHECK-U14-ravi-R100.md",
+   "job_instances/PDF-FRESH-CHECK-U14-ravi-R26.md",
+   "job_instances/PDF-FRESH-CHECK-U8-noema-R17.md",
+   "job_instances/PDF-PANEL-IMAGE-U6S1P2-noema-R1.md",
+   "job_instances/PDF-RAISE10-U9-noema-R10.md",
+   "job_instances/PDF-RAISE10-U9-ravi-R10.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-noema-R4.md",
+   "job_instances/PDF-SEG-DRAFT-U6S1-noema-R4.md",
+   "job_instances/PDF-SEGMENT-U6-noema-R4.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 21,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "stream3 pickup/blocked clearing: invalidate 21 superseded mint-fault BLOCKED + dead-dep/graduated parked HELD (successors already minted/run); readiness unlocked none (pass2 owed)",
+  "enqueued_at": 1797564006.8523362
+ },
+ {
+  "job_id": "ENG-invalidate-03201473",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U12-noema-R25.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-LEGIBILITY-U12-noema-R25",
+  "enqueued_at": 1797564017.0490196
+ },
+ {
+  "job_id": "ENG-invalidate-03203235",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R28.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-FRESH-CHECK-U9-noema-R28, PDF-LEGIBILITY-U9-ravi-R28",
+  "enqueued_at": 1797564036.0592036
+ },
+ {
+  "job_id": "ENG-invalidate-03205518",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U9-noema-R28.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-LEGIBILITY-U9-noema-R28",
+  "enqueued_at": 1797564057.256627
+ },
+ {
+  "job_id": "SWEEP-2222",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2103.md",
+   "hq/lane_wakeup/Production/20261217-2210-resp.md",
+   "hq/team_ravi/production-20261217-2219__production__2219.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

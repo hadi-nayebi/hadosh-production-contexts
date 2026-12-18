@@ -74,8 +74,9 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R11
 type_version: 15
-lifecycle: BLOCKED
-held_on: 'mint fault: deliverable path/check names Forward TEST-OPS-LANE-RESPOND-ravi-R8-resp + Forward WAKEUP-noema-R4, target/objective Execute TEST-OPS-LANE-RESPOND-noema-R11-resp + Execute WAKEUP-noema-R3; remint pair retargeted, never hand-edit'
+lifecycle: INVALIDATED
+held_on: 'mint fault: deliverable path/check names Forward TEST-OPS-LANE-RESPOND-ravi-R8-resp + Forward WAKEUP-noema-R4, target/objective Execute TEST-OPS-LANE-RESPOND-noema-R11-resp + Execute WAKEUP-noema-R3;
+  remint pair retargeted, never hand-edit'
 objective: 'Test round R11 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered Execute R3-R wakeup report (Noema redo run, lane-matched Execute-1004 claim after R3 REJECTED lane mismatch,
   redo-fill renaming finding), no RESPOND round covers it yet (report plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R3.md, produced by OPS-LANE-WAKEUP-noema-R3-R DONE); response judged against
   git. Same report both sides. Minted per Hadi 2026-12-17 12:48/13:06 100-job order.'
@@ -149,6 +150,7 @@ history:
 - 2026-12-18T01:55:57+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next2305
 - 2026-12-18T01:55:57+00:00 CLAIMED->RUNNING
 - 2026-12-18T01:55:57+00:00 RUNNING->BLOCKED mint fault deliverable stale Forward R8 path, resp plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-noema-R11-resp.md
+- 2026-12-18T03:19:26+00:00 BLOCKED->INVALIDATED mint-fault BLOCKED superseded by R12/R13 pair; delete flawed, never hand-repair (sprint2212 stream3)
 seal_output: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-noema-R11-resp.md
 ---
 

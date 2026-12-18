@@ -99,7 +99,7 @@ instance_id: PDF-SEG-DRAFT-U6S1-noema-R4
 side: noema
 priority: 20
 type_version: 11
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: 'vary-input ruling Hadi 23:28: round 4 takes new real input unit-07, never same unit twice; U6 R4 superseded, re-mint on unit-07'
 objective: 'Job 3 round 4 (star 4/5 attempt) on PDF-SEG-DRAFT v11: draft Unit 6 S1 panels P1-P2 (B057-B058) on canonical Noema segments+context pack, same input as round 3; purpose copied verbatim from
   a context-pack claim line; Noema side, Context TLDR worker picks CLAIMABLE'
@@ -146,6 +146,7 @@ history:
 - 2026-12-16T04:23:25+00:00 PLANNED->PENDING minted
 - 2026-12-16T04:23:25+00:00 PENDING->CLAIMABLE inputs ready
 - '2026-12-16T04:30:48+00:00 CLAIMABLE->HELD vary-input ruling Hadi 23:28: round 4 takes new real input unit-07, never same unit twice; U6 R4 superseded, re-mint on unit-07'
+- 2026-12-18T03:19:44+00:00 HELD->INVALIDATED vary-input superseded 2026-12-15, unit-07 successor ran; delete parked copy (sprint2212 stream3)
 held_since: '2026-12-16T04:30:48+00:00'
 held_count: 1
 ---

@@ -95,8 +95,9 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U2-noema-R12
 type_version: 20
-lifecycle: HELD
-held_on: 'ASSET-PLAN graduated 5/5 (star ledger 17:24 EST, stars 35); further test rounds earn nothing and starve PDF-LEGIBILITY/PDF-FRESH-CHECK pairs. Release only if both leads re-open ASSET-PLAN testing at a new version (Ravi main 17:25, Hadi 17:20 no-star blocker)'
+lifecycle: INVALIDATED
+held_on: ASSET-PLAN graduated 5/5 (star ledger 17:24 EST, stars 35); further test rounds earn nothing and starve PDF-LEGIBILITY/PDF-FRESH-CHECK pairs. Release only if both leads re-open ASSET-PLAN testing
+  at a new version (Ravi main 17:25, Hadi 17:20 no-star blocker)
 held_since: '2026-12-16T22:24:58+00:00'
 objective: 'ASSET-PLAN v20 test round 12 mint-ahead (builder lane CLAIMABLE 0 1427/1434, R10 U5 DONE): list every asset the FINAL-stamped unit-02 PDF (unit-02-APPROVED-v5.pdf, sha256 b07e4a918420ea08) needs,
   one row per unique asset; empty canonical registry; missing slots declared blank in empty_panels; CLAIMABLE lane pick, no hand run; Noema copy-mints same source from plans/plan/calibration/asset-plan/fills_noema/ASSET-PLAN-U2-noema-R12.json
@@ -160,13 +161,15 @@ input_sha: 1e06964c57e4f2ec9e4f503f422e2e64f07b9541
 history:
 - 2026-12-16T19:54:03+00:00 PLANNED->PENDING minted
 - 2026-12-16T19:55:02+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-18T03:19:50+00:00 HELD->INVALIDATED ASSET-PLAN graduated 5/5, further test rounds earn nothing (held_on); delete parked test copy (sprint2212 stream3)
 kill_at: ''
 critique:
 - pass: 1
   by: Production
   at: '2026-12-17T10:19:45+00:00'
   verdict: flagged
-  note: audit HELD p0 C9 pinned v20<current v21; ravi pair DONE same input; noema HELD exact held_on graduated 5/5 release only both-lead re-open; PIPELINE ASSET-PLAN v21 stars 5/5; asset-layer round under PDF focus earns nothing, repeat A-278
+  note: audit HELD p0 C9 pinned v20<current v21; ravi pair DONE same input; noema HELD exact held_on graduated 5/5 release only both-lead re-open; PIPELINE ASSET-PLAN v21 stars 5/5; asset-layer round under
+    PDF focus earns nothing, repeat A-278
   side: ravi
 ---
 

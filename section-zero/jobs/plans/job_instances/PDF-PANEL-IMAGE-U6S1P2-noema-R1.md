@@ -76,10 +76,11 @@ deliverables:
 git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U6S1P2-noema-R1
-side: noema  # wake2348: side-less HELD pair would be unpickable by sided lanes after fail-closed filter
+side: noema
 type_version: 8
-lifecycle: HELD
-held_on: 'real gate (n-2008 queueR132, Ravi agrees 01:02): DRAFT U7S1 R4 DONE both sides, then PANEL-IMAGE U7S1P1 both sides on v14 composition prompts; this U6S1P2 pair stays parked behind that on old lettering-inviting prompts - reactivate only with changed input, never unchanged. Prior park reason (waits for a graduation) stale: SEGMENT+CONTEXT graduated 2/100.'
+lifecycle: INVALIDATED
+held_on: 'real gate (n-2008 queueR132, Ravi agrees 01:02): DRAFT U7S1 R4 DONE both sides, then PANEL-IMAGE U7S1P1 both sides on v14 composition prompts; this U6S1P2 pair stays parked behind that on old
+  lettering-inviting prompts - reactivate only with changed input, never unchanged. Prior park reason (waits for a graduation) stale: SEGMENT+CONTEXT graduated 2/100.'
 objective: 'P2 panel-image (job 5 prerequisite, r-910 P2-first ruling): panel P2 image for Unit 6 S1 from DONE PDF-SEG-DRAFT-U6S1-ravi-R3 draft, same canonical input both sides; Noema side minted pending
   by Noema main queueR107 under unit-of-five frame, lane TLDR picks'
 source:
@@ -123,10 +124,11 @@ history:
 - '2026-12-16T04:21:43+00:00 CLAIMED->BLOCKED standards: lane_wake exit 4 cannot read video.json (no video_json fill on instance); missing standard = STOP at claim step, before generation'
 - '2026-12-16T04:35:52+00:00 BLOCKED->HELD unit-of-five cap park (Hadi 22:55) + standards video_json fill missing (Context 2320 F1): BLOCKED own-instance blocks Context lane picks (2330 picked none); parked
   HELD by Ravi-main, reactivate only after graduation + standards injection change, never unchanged'
+- 2026-12-18T03:19:45+00:00 HELD->INVALIDATED old lettering-inviting prompts parked, reactivate-only-changed-input; delete flawed, remint clean if owed (sprint2212 stream3)
 held_since: '2026-12-16T04:35:52+00:00'
 held_count: 2
-kill_at: '2026-12-16T04:30:32+00:00'
-paused_minutes: 0.0
+kill_at: '2026-12-18T03:14:25+00:00'
+paused_minutes: 2803.9
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

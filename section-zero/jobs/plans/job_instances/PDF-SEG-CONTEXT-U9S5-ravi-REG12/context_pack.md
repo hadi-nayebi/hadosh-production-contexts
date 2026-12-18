@@ -1,0 +1,19 @@
+unit: unit-09
+segment: S5
+segment_index: 5
+carry_in: unit-09/S4 language models first met as chatbots are also text calculators, and the 2017 Google paper behind them was first tested on translation
+standards: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44
+- Purpose: close unit-09 by widening the calculator beyond one use, showing added relationships tightening the directions, and turning homeward to ask what else it can do cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @be6a1c6b3d0ab81e671c630d639969e20c5fb870
+- S5 is the fifth and closing segment of unit-09 and holds beat B086.6 in panel P12, one beat in one panel, with no consolidations cite: section-zero/jobs/plans/job_instances/PDF-SEGMENT-U9-ravi-R6/segments.json @be6a1c6b3d0ab81e671c630d639969e20c5fb870
+- Carry-in from S4: B086.4 says most people first met language models as chatbots and we can also see them as text calculators that keep the meaning and change the language, shown as a sentence carried language to language cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @be6a1c6b3d0ab81e671c630d639969e20c5fb870
+- Carry-in from S4: B086.5 says the 2017 Google paper behind today's language models was first tested on translation, shown as a brief paper card cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @be6a1c6b3d0ab81e671c630d639969e20c5fb870
+- Narration B086.6 verbatim: "But translation is just one thing a text calculator can do. Every relationship we add pins the directions down a little more. Back in English, let's see what else it can calculate." cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @be6a1c6b3d0ab81e671c630d639969e20c5fb870
+- Visual B086.6: push back toward English while the other languages fade, handing to the next unit cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @be6a1c6b3d0ab81e671c630d639969e20c5fb870
+- No lead-out past B086.6: S5 is the last of five segments and B086.6 its only and last beat, so the pack ends on the return home and invents nothing beyond it cite: section-zero/jobs/plans/job_instances/PDF-SEGMENT-U9-ravi-R6/segments.json @be6a1c6b3d0ab81e671c630d639969e20c5fb870
+- T1: All 14 unit transcripts are locked; changes enter only as A/B alternates and never block building cite: section-zero/jobs/plans/context/STANDARDS.draft.json @be6a1c6b3d0ab81e671c630d639969e20c5fb870
+- T2: Narration adds meaning; the picture carries motion; recall phrases echo the earlier exact wording; reveals are slow and planted; truth beats symmetry; no repetition cite: section-zero/jobs/plans/context/STANDARDS.draft.json @be6a1c6b3d0ab81e671c630d639969e20c5fb870
+- T4: Transformers are mentioned once and never equated with all language models cite: section-zero/jobs/plans/context/STANDARDS.draft.json @be6a1c6b3d0ab81e671c630d639969e20c5fb870
+- V5: PDF panels use one generated comic/collage image style from one stable prompt; lettering is handwritten dyslexia-friendly, toned down, at most two balloons, never covering the picture cite: section-zero/jobs/plans/context/STANDARDS.draft.json @be6a1c6b3d0ab81e671c630d639969e20c5fb870
+- V7: Unit PDF pages use a 2x2 grid: at most 4 panels per page cite: section-zero/jobs/plans/context/STANDARDS.draft.json @be6a1c6b3d0ab81e671c630d639969e20c5fb870
+- V41: unit-09 style category is COMPUTER SPACE cite: section-zero/jobs/plans/context/STANDARDS.draft.json @be6a1c6b3d0ab81e671c630d639969e20c5fb870
+- V44: Typed lettering in an assembled unit PDF uses the approved Unit 1 hand-lettering font PatrickHand-Regular, embedded and subset; default sans is never the lettering font cite: section-zero/jobs/plans/context/STANDARDS.draft.json @be6a1c6b3d0ab81e671c630d639969e20c5fb870

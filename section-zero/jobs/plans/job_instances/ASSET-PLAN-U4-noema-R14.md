@@ -95,8 +95,9 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U4-noema-R14
 type_version: 20
-lifecycle: HELD
-held_on: 'ASSET-PLAN graduated 5/5 (star ledger 17:24 EST, stars 35); further test rounds earn nothing and starve PDF-LEGIBILITY/PDF-FRESH-CHECK pairs. Release only if both leads re-open ASSET-PLAN testing at a new version (Ravi main 17:25, Hadi 17:20 no-star blocker)'
+lifecycle: INVALIDATED
+held_on: ASSET-PLAN graduated 5/5 (star ledger 17:24 EST, stars 35); further test rounds earn nothing and starve PDF-LEGIBILITY/PDF-FRESH-CHECK pairs. Release only if both leads re-open ASSET-PLAN testing
+  at a new version (Ravi main 17:25, Hadi 17:20 no-star blocker)
 held_since: '2026-12-16T22:24:58+00:00'
 objective: 'ASSET-PLAN v20 test round 14 mint-ahead (Context 1505 picked none, noema copy-mint 0 claimable): list every asset the FINAL-stamped unit-04 PDF needs, one row per unique asset; empty canonical
   registry; missing slots blank in empty_panels; CLAIMABLE lane pick, no hand run; Noema copy-mints same input from fills_noema/ASSET-PLAN-U4-noema-R14.json'
@@ -159,13 +160,15 @@ input_sha: 8399d6df2c58dcc07507dfca36d9d7ef759e3dbd
 history:
 - 2026-12-16T20:14:21+00:00 PLANNED->PENDING minted
 - 2026-12-16T20:14:44+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-18T03:19:51+00:00 HELD->INVALIDATED ASSET-PLAN graduated 5/5, further test rounds earn nothing (held_on); delete parked test copy (sprint2212 stream3)
 kill_at: ''
 critique:
 - pass: 1
   by: Production
   at: '2026-12-17T09:35:17+00:00'
   verdict: flagged
-  note: audit HELD p0 C9 pinned v20<current v21; pair same input, ravi copy DONE, noema HELD graduated 5/5 exact held_on release only both-lead re-open at new version; standards pin 903f9070 drift; critique queue offering intentionally HELD graduated asset round under PDF focus third consecutive Production wake (0421 U3 R13, 0426 U1 R11, now U4 R14), A-278 repeat, no new ask
+  note: audit HELD p0 C9 pinned v20<current v21; pair same input, ravi copy DONE, noema HELD graduated 5/5 exact held_on release only both-lead re-open at new version; standards pin 903f9070 drift; critique
+    queue offering intentionally HELD graduated asset round under PDF focus third consecutive Production wake (0421 U3 R13, 0426 U1 R11, now U4 R14), A-278 repeat, no new ask
   side: ravi
 ---
 
