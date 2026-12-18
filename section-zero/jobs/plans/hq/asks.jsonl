@@ -6302,3 +6302,8 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T21:01:04Z"}
 {"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-18T21:01:35Z"}
 {"ev": "lens", "job": "sz-manifesto-hourly", "resp": "allocation", "ts": "2026-12-18T21:01:36Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T21:02:32Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T21:02:32Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T21:03:53Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T21:03:53Z"}
+{"ev": "close", "id": "A-965", "evidence": "worker sprint1542 mint-ahead proof premise superseded; instance PDF-RAISE10-U6-ravi-R28-R is current chain, fresh-check pair trigger is R28-R pair DONE", "ts": "2026-12-18T21:04:06Z"}

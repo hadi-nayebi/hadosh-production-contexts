@@ -1,4 +1,4 @@
-# GRADUATED COVERAGE — generated 2026-12-18T11:02:09Z by core/jobs/coverage.py (do not hand-edit)
+# GRADUATED COVERAGE — generated 2026-12-18T21:01:47Z by core/jobs/coverage.py (do not hand-edit)
 
 Hadi 2026-12-16 12:29 (D28): every graduated type's production minted once across both sides, never duplicated; either side claims.
 Owed grows from DONE inputs only. dup = >1 live production instance on one unit of work.
@@ -11,9 +11,9 @@ Production holds (job_types/_plan_jobs/production_holds.json): PDF-ASSEMBLE, PDF
 | PDF-SEG-DRAFT | 50 | 50 | 50 | 0 | 0 | 0 | pool 2, ravi 48 |
 | PDF-PANEL-IMAGE | 131 | 131 | 131 | 0 | 0 | 0 | noema 32, pool 18, ravi 80 |
 | PDF-SEG-IMAGE | 50 | 50 | 50 | 0 | 0 | 0 | noema 4, pool 8, ravi 38 |
-| PDF-ASSEMBLE | 9 | 9 | 8 | 0 | 0 | 0 | pool 7, ravi 2 |
+| PDF-ASSEMBLE | 9 | 9 | 9 | 0 | 0 | 0 | pool 7, ravi 2 |
 | ASSET-PLAN | 5 | 5 | 5 | 0 | 0 | 0 |  |
-| PDF-FRESH-CHECK | 8 | 8 | 8 | 0 | 0 | 0 |  |
+| PDF-FRESH-CHECK | 9 | 9 | 9 | 0 | 0 | 0 |  |
 | PDF-LEGIBILITY | ? | 0 | 0 | 0 | 0 | 0 |  |
 
 ## Notes

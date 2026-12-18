@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T11:02:09Z",
+ "generated": "2026-12-18T21:01:47Z",
  "summary": {
   "PDF-SEGMENT": {
    "owed": 9,
@@ -73,7 +73,7 @@
    "owed": 9,
    "owed_rule": true,
    "minted": 9,
-   "done": 8,
+   "done": 9,
    "gaps": 0,
    "held_gaps": 0,
    "dups": 0,
@@ -93,10 +93,10 @@
    "prod_by_side": {}
   },
   "PDF-FRESH-CHECK": {
-   "owed": 8,
+   "owed": 9,
    "owed_rule": true,
-   "minted": 8,
-   "done": 8,
+   "minted": 9,
+   "done": 9,
    "gaps": 0,
    "held_gaps": 0,
    "dups": 0,
@@ -624,6 +624,18 @@
      "side": "pool",
      "run_kind": "production",
      "lifecycle": "HELD"
+    },
+    {
+     "id": "PDF-PANEL-IMAGE-U6S1P1-ravi-REG11",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "IN_REVIEW"
     }
    ],
    "minted": true,
@@ -1022,6 +1034,18 @@
      "side": "noema",
      "run_kind": "test",
      "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U6-ravi-R49",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U6-noema-R49-R",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
     }
    ],
    "minted": true,
@@ -1194,16 +1218,16 @@
      "lifecycle": "DONE"
     },
     {
-     "id": "PDF-SEG-DRAFT-U7S1-noema-REG1",
-     "side": "noema",
-     "run_kind": "test",
-     "lifecycle": "SUBMITTED"
-    },
-    {
      "id": "PDF-SEG-DRAFT-U7S1-pool-PROD",
      "side": "pool",
      "run_kind": "production",
      "lifecycle": "HELD"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U7S1-noema-REG1",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
     }
    ],
    "minted": true,
@@ -1433,7 +1457,7 @@
      "id": "PDF-PANEL-IMAGE-U7S2P3-noema-REG1",
      "side": "noema",
      "run_kind": "test",
-     "lifecycle": "HELD"
+     "lifecycle": "KILLED"
     }
    ],
    "minted": true,
@@ -1869,6 +1893,32 @@
    "gap_kind": null
   },
   {
+   "type": "PDF-FRESH-CHECK",
+   "unit": "unit-07",
+   "segment": "",
+   "panel": "",
+   "why": "DONE PDF-ASSEMBLE PDF",
+   "instances": [
+    {
+     "id": "PDF-FRESH-CHECK-U7-ravi-R42",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U7-noema-R42",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    }
+   ],
+   "minted": true,
+   "done": true,
+   "dup": false,
+   "held": false,
+   "gap_kind": null
+  },
+  {
    "type": "PDF-ASSEMBLE",
    "unit": "unit-07",
    "segment": "",
@@ -1880,10 +1930,22 @@
      "side": "pool",
      "run_kind": "production",
      "lifecycle": "HELD"
+    },
+    {
+     "id": "PDF-ASSEMBLE-U7-ravi-REG7",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-ASSEMBLE-U7-noema-REG7",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
     }
    ],
    "minted": true,
-   "done": false,
+   "done": true,
    "dup": false,
    "held": false,
    "gap_kind": null
@@ -5093,6 +5155,18 @@
      "id": "PDF-SEG-CONTEXT-U11S4-ravi-PROD",
      "side": "ravi",
      "run_kind": "production",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U11S4-noema-REG18",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "KILLED"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U11S4-ravi-REG18",
+     "side": "ravi",
+     "run_kind": "test",
      "lifecycle": "DONE"
     }
    ],
