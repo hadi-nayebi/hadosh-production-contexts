@@ -1,0 +1,109 @@
+[
+ {
+  "job_id": "TLDR-0452a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2180.lock",
+   "hq/inbox_ravi/r-2180.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake 0452 note r-2180 answering n-2824..n-2827",
+  "enqueued_at": 1797587690.2587445
+ },
+ {
+  "job_id": "TLDR-0454",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0453-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0453-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0453 blocked",
+  "enqueued_at": 1797587702.2527812
+ },
+ {
+  "job_id": "TLDR-0453",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0453.md",
+   "hq/lane_wakeup/Context/20261218-0453.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 169,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup cross-review PDF-LEGIBILITY-U9-noema-R38",
+  "enqueued_at": 1797587718.883963
+ },
+ {
+  "job_id": "CLAIM-Production-0454",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U8-ravi-R17.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-RAISE10-U8-ravi-R17 by Production-0454 before work",
+  "enqueued_at": 1797587721.5713024
+ },
+ {
+  "job_id": "TLDR-0453b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0453-resp.md",
+   "hq/lane_wakeup/Context/20261218-0453-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-0453.md",
+   "hq/lane_wakeup/Context/20261218-0453.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0453 resp",
+  "enqueued_at": 1797587762.291235
+ },
+ {
+  "job_id": "SWEEP-0457",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0451-resp.md",
+   "hq/team_ravi/production-20261218-0455__production__0455.md",
+   "hq/team_ravi/testb-20261218-0455__testb__0455.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

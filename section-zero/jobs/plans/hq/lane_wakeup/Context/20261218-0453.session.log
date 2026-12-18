@@ -1,0 +1,32 @@
+session_id: ctx-worker-20261218-0453-4239-1797587631
+04:53:55 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+04:53:57 step 1 EXIT 0 
+04:53:57 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+04:53:57 step 2 EXIT 0 seen 
+04:53:57 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+04:53:57 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 checks 0,2 exit 0, check1 diff_scope unrerunnable · flaw: truth · concept: C278 Cross-lead review [PART
+04:53:57 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+04:53:57 step 4 EXIT 0 production 
+04:54:07 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0453 --side ravi --claim
+04:54:15 step 5 EXIT 0 kill-scan undecided PDF-PANEL-IMAGE-U7S2P3-noema-REG1: side=noema scanner side=ravi past kill_at 2026-12-18T08:48:02+00:00 — owner side kills its own (r-1294) kill-scan undecided PDF-SEG-CONTEXT-U11S5-noema-REG16: side=noema scanner side=ravi past kill_at 2026-12-18T09:18:11+00:00 — owner side kills its own (r-1294) kill-scan undecided PDF-SEG-DRAFT-U4S1-noema-CAL2: side=noema scanner side=ravi past kill_at 2026-12-18T09:43:38+00:00 — owner side kills its own (r-1294) REVIEW-DEADLINE PDF-L
+04:54:21 step 6 RUN grep -E ^(instance_id|type_version|lifecycle|claimed_by|objective): plans/job_instances/PDF-LEGIBILITY-U9-noema-R38.md
+04:54:21 step 6 EXIT 0 instance_id: PDF-LEGIBILITY-U9-noema-R38 type_version: 17 lifecycle: SUBMITTED objective: 'LEGIBILITY test round 38 unit-09 at v17, noema side: judge assembled PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf sha256 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71, claimed_by: noema-pipeline-next0315 
+04:54:21 step 7 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U9-noema-R38
+04:54:22 step 7 EXIT 0 pinned plans/context/STANDARDS.draft.json (working file differs from pin; check reads the pinned bytes) check checklist exit 0 check pdf_binding exit 0 check render_width exit 0 check render_set exit 0 check font_binding exit 0 check hq_note exit 0 CHECKS GREEN 
+04:54:22 step 8 RUN sha256sum plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf
+04:54:22 step 8 EXIT 0 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71  plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf 
+04:54:22 step 9 RUN pdfinfo plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf
+04:54:22 step 9 EXIT 0 Creator:         plans/core/pdf/build_unit_pdf.py Producer:        matplotlib pdf backend Custom Metadata: no Metadata Stream: no Tagged:          no UserProperties:  no Suspects:        no Form:            none JavaScript:      no Pages:           4 Encrypted:       no Page size:       595.44 x 841.68 pts (A4) Page rot:        0 File size:       1232972 bytes Optimized:       no PDF version:     
+04:54:22 step 10 RUN pdffonts plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf
+04:54:22 step 10 EXIT 0 name                                 type              encoding         emb sub uni object ID ------------------------------------ ----------------- ---------------- --- --- --- --------- PHKOUJ+PatrickHand-Regular           CID TrueType      Identity-H       yes yes yes     39  0 
+04:54:31 step 11 RUN python3 checklist compare noema vs ravi R38
+04:54:31 step 11 EXIT 0 noema panels 11 pass 11 ravi panels 11 pass 11 same verdicts True caption_px ['8.06'] fonts ['PatrickHand-Regular'] normalised 21.76 
+04:54:31 step 12 RUN census SUBMITTED/IN_REVIEW instances
+04:54:31 step 12 EXIT 0 {'INVALIDATED': 8, 'DONE': 99, 'KILLED': 1, 'CANCELLED': 4, 'CLAIMED': 1, 'SUBMITTED': 1} ('PDF-SEG-CONTEXT-U11S6-noema-REG17', 'SUBMITTED', '?') 
+04:54:40 step 13 RUN census full front matter SUBMITTED/IN_REVIEW/CLAIMABLE/PENDING
+04:54:40 step 13 EXIT 0 {'DONE': 726, 'INVALIDATED': 198, 'REJECTED': 26, 'KILLED': 18, 'HELD': 64, 'CLAIMED': 3, 'SUBMITTED': 5, 'CANCELLED': 24, 'CLAIMABLE': 2} ('OPS-LANE-RESPOND-noema-R7', 'SUBMITTED') ('PDF-FRESH-CHECK-U8-noema-R39', 'SUBMITTED') ('PDF-LEGIBILITY-U9-noema-R38', 'SUBMITTED') ('PDF-RAISE10-U8-noema-R17', 'CLAIMABLE') ('PDF-RAISE10-U8-ravi-R17', 'CLAIMABLE') ('PDF-SEG-CONTEXT-U11S6-noema-REG17', 'SUBMITTED') ('PDF-SEG-DRAFT-U7S1-noema-REG1', 'SUBMITTED') 
+04:55:10 DECIDE evidence supports cross-review yes again: 6/6 checks, 5 sampled claims verified, aspect-label mismatch 1 allowed wrong repeat A-746; worker does not stamp; 0450 resp routed without stamping repeat A-749
+04:55:10 step 14 RUN write TLDR plans/hq/lane_wakeup/Context/20261218-0453.md
+04:55:10 step 14 EXIT 0 TLDR written
+04:55:17 step 15 RUN python3 plans/context/jobcommit.py TLDR-0453 Context wakeup cross-review PDF-LEGIBILITY-U9-noema-R38 --files plans/hq/lane_wakeup/Context/20261218-0453.md plans/hq/lane_wakeup/Context/20261218-0453.session.log plans/hq/asks.jsonl --author ravi
+04:55:18 step 15 EXIT 0 2026-12-18 04:55:18 QUEUED TLDR-0453 catalog/done (rowless): Context wakeup cross-review PDF-LEGIBILITY-U9-noema-R38 (3 files, depth 1) 
