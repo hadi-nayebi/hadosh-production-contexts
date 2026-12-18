@@ -1,0 +1,9 @@
+session_id: lrn1747-20261218-shape-calibration-audit
+RUN sync.py quota+ref+compare 4c491fb4...head exit 0 head d0caf090daae remaining 4903 ahead 4 changed 38; types TLDR v12 RESPOND v16 lanes v1; PIPELINE stale claimable 0
+RUN fetch_reg13.py exit 0 REG13 pair role builder lifecycle CLAIMABLE both sides, not condenser
+RUN audit.py exit 0 resp_gap 7/85 tldr_shape_gate 4/4 calibration_gate 5/5
+DECIDE picked none: no condenser minted, REG13 is builder, lane never mints, never side:ravi
+DECIDE condense resp-gap 6->7 + own TLDR shape defect 1727/1737 + flat-schematic calibration cap as gate-or-park findings
+DECIDE land this pair only via direct gh_batch seal route, commit line honest queued TLDR-1747 per v12
+SKIP minting/claiming PDF competition/REG13 builder work: main/builder lanes, not condenser
+RUN run_v12_check.py exit 0 this TLDR v12 deliverable1 exit 0, prev 1727 exit 1, prev 1737 exit 1
