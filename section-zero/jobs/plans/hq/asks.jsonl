@@ -5811,3 +5811,7 @@
 {"ev": "add", "id": "A-952", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main blocks cite pending worker note 3x this window (SPEC-GAP 12:39, DASHBOARD 12:40, SPRINT 12:42); cite post-delivery r-id naming job; n-2927..n-2930 unanswered", "evidence": "main chat seq134307/134320/134364 all noema: pending worker note; r-2249 12:40 answers n-2926 only, r-2250 12:41 gaps; n-2927 12:34 n-2928 12:36 n-2929 12:37 n-2930 12:42 no r-note names them", "concept": "C266", "ts": "2026-12-18T17:45:32Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T17:47:08Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T17:47:09Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T17:47:32Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T17:47:32Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T17:47:40Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T17:47:41Z"}

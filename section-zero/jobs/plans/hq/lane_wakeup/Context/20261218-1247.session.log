@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261218-1247-37258089
+12:47:29 step 1 RUN mkdir lane/scratch; read OPS-LANE-WAKEUP.md and previous 1244 pair
+12:47:37 step 1 EXIT 0 OPS-LANE-WAKEUP v15 and prev 1244 pair read
+12:47:37 step 2 RUN git fetch repo muse/sz-jobs; asks seen/open/lens
+12:47:44 step 2 EXIT 0 fetch ok asks open 132 lines lens allocation
+12:47:44 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1247 --side ravi --claim
+12:48:15 step 3 EXIT 4 NONE claimable, SKIPPED RESPOND-noema-R15 side, WAKEUP-noema-R13 awaiting own side_review; mint-on-empty UNIT-PDF lead only; resp-debt 6 oldest 20261216-0944
+12:48:15 DECIDE picked none exit4, no review/xrev/pass2 offered to Context-ravi, MINIMAL TLDR, reuse A-851/A-852 no duplicate asks
+12:48:15 step 4 RUN write TLDR 20261218-1247.md
+12:48:15 step 4 EXIT 0 TLDR written
+12:48:15 step 5 RUN bound-line uniqueness check on TLDR
+12:48:20 step 5 EXIT 0 bound lines unique
+12:48:20 step 6 RUN python3 plans/context/jobcommit.py TLDR-1247 Context wakeup picked none --files TLDR session.log asks.jsonl --author ravi
+12:48:25 step 6 EXIT 0 QUEUED TLDR-1247 depth 3
