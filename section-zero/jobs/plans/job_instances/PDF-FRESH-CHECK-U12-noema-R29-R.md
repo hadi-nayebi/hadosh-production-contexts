@@ -83,8 +83,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U12-noema-R29-R
 type_version: 13
-lifecycle: CLAIMABLE
-held_on: ''
+lifecycle: HELD
+held_on: 'owner repin skill_path+skill_sha injected-body f8e7dc10af7a on redo copy or delete+remint clean, then pass3 (redo lost skill fields, D19 star impossible as minted)'
 objective: 'PDF-FRESH-CHECK round R29 v13, noema side, unit-12: independently score the v15 blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG6/unit-12.pdf (sha256 7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310)
   produced by DONE PDF-ASSEMBLE-U12-ravi-REG6 (cover score/changes/gaps withheld, pdf_checks assembled --refuse-maker-score PASS, fonts PatrickHand-Regular only) against transcript and standards; first
   blind-eligible input for unit-12 (earlier R2/R13/R14 judged pre-v15 PDFs whose cover carried the maker score). Aspect: story logic: unit-12 poses the bank ambiguity (river bank vs money bank), shows plain
@@ -180,6 +180,7 @@ attempt_history:
 history:
 - 2026-12-18T03:31:52+00:00 PLANNED->PENDING redo of PDF-FRESH-CHECK-U12-noema-R29
 - 2026-12-18T03:32:22+00:00 PENDING->CLAIMABLE inputs ready
+- '2026-12-18T04:08:07+00:00 CLAIMABLE->HELD by noema-pipeline-next2315 (pri1 redo copy missing skill_path/skill_sha fields, critique claims pin f8e7dc10af7a but fields absent, D19 fails; owner repin or delete+remint then pass3)'
 claimed_by: ''
 claimed_at: ''
 kill_at: ''
