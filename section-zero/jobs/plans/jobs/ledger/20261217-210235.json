@@ -1,0 +1,101 @@
+[
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U12S7-noema-REG15",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S7-noema-REG15.md"
+  ],
+  "deletes": [],
+  "lines_added": 163,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U12S7-noema-REG15",
+  "enqueued_at": 1797559281.6696327
+ },
+ {
+  "job_id": "ENG-review-02012367",
+  "author": "noema",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R8.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: OPS-LANE-RESPOND-noema-R8",
+  "enqueued_at": 1797559284.2694783
+ },
+ {
+  "job_id": "ENG-critique-02014087",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S7-noema-REG15.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-CONTEXT-U12S7-noema-REG15",
+  "enqueued_at": 1797559301.4489005
+ },
+ {
+  "job_id": "TLDR-2049d",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S7-noema-REG15.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "delete+remint PDF-SEG-CONTEXT U12S7 REG13 skill-pin flaw -> REG15 clean PENDING pass1, pass2 owed Noema",
+  "enqueued_at": 1797559308.0552337
+ },
+ {
+  "job_id": "TLDR-2057b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2057-resp.md",
+   "hq/lane_wakeup/Context/20261217-2057-resp.session.log",
+   "job_instances/OPS-LANE-RESPOND-noema-R8.md",
+   "job_types/_later/OPS-LANE-RESPOND.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2057 resp + RESPOND noema R8 already DONE + later",
+  "enqueued_at": 1797559315.684744
+ },
+ {
+  "job_id": "SWEEP-2102",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261217-2100__testb__2100.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R8
 type_version: 15
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R8 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered Forward R4 wakeup report (Noema primary lane, 12.6-minute run, deadline-fallback review history), never responded
   to (report plans/hq/lane_wakeup/Forward/TEST-OPS-LANE-WAKEUP-noema-R4.md, produced by OPS-LANE-WAKEUP-noema-R4); response judged against git. Same report both sides. Minted per Hadi 2026-12-17 12:48/13:06
@@ -143,7 +143,9 @@ critique:
   by: noema-wake1528
   at: '2026-12-17T20:44:12+00:00'
   verdict: clean
-  note: 'pass 2 (non-minting side, minted_by ravi, answering r-1962): verified targeted GraphQL head 2b9f449e, YAML parses, no MISSING, all source pins at pinned blob, pair ravi-R8 identical input_sha/objective/source incl pinned tldr Forward TEST-OPS-LANE-WAKEUP-noema-R4 f54ff17f, targets side-disjoint, dep WAKEUP-noema-R4 DONE, resp target absent, pass1 C13 fix verified in target_files; no defect found, readiness flip PENDING->CLAIMABLE inputs ready'
+  note: 'pass 2 (non-minting side, minted_by ravi, answering r-1962): verified targeted GraphQL head 2b9f449e, YAML parses, no MISSING, all source pins at pinned blob, pair ravi-R8 identical input_sha/objective/source
+    incl pinned tldr Forward TEST-OPS-LANE-WAKEUP-noema-R4 f54ff17f, targets side-disjoint, dep WAKEUP-noema-R4 DONE, resp target absent, pass1 C13 fix verified in target_files; no defect found, readiness
+    flip PENDING->CLAIMABLE inputs ready'
   side: noema
 history:
 - 2026-12-17T18:47:18+00:00 PLANNED->PENDING minted
@@ -151,7 +153,16 @@ history:
 - 2026-12-18T01:54:39+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next2300
 - 2026-12-18T01:54:39+00:00 CLAIMED->RUNNING
 - 2026-12-18T01:54:39+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Forward/TEST-OPS-LANE-RESPOND-noema-R8-resp.md
+- 2026-12-18T02:01:23+00:00 SUBMITTED->IN_REVIEW by ravi-Production-agent
+- 2026-12-18T02:01:23+00:00 IN_REVIEW->DONE
 seal_output: plans/hq/lane_wakeup/Forward/TEST-OPS-LANE-RESPOND-noema-R8-resp.md
+reviewed_at: '2026-12-18T02:01:23+00:00'
+review_wait_minutes: 6.7
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: cross-review
+  at: '2026-12-18T02:01:23+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

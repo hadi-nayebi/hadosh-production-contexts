@@ -7,3 +7,4 @@
 - blocked response with exit none leaves the picked instance SUBMITTED until the 30 m review deadline; refusing it would force a judgement the agent could not make, the deadline fallback (D63) already drains it | L×I=6 | run_evidence: TestB 20261217-0021-resp, OPS-LANE-WAKEUP-ravi-R2 SUBMITTED until fallback, A-198. Why: L3 (each blocked response), I2 (delay capped at 30 m by D63; root cause of that block was the WAKEUP check2 fault fixed in OPS-LANE-WAKEUP v15, EXP2-0152)
 resp_bind_check derives HQ resp path from TLDR stem not actual TEST resp filename | L×I=6
 Context 1840 resp_bind HQ resp path derived from TLDR stem not actual TEST resp, corrected pointer needed repeat A-453 | L×I=6
+- deliverable check parts fail lane-pair session log lesson_exit resp_bind A-566 | L×I=6
