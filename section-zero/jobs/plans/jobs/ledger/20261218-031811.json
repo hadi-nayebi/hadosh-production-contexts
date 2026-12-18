@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-0311",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0310-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0310-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0310 accept",
+  "enqueued_at": 1797581805.2799227
+ },
+ {
+  "job_id": "TLDR-0312a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2156.lock",
+   "hq/inbox_ravi/r-2156.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint0312 noema note r-2156 + asks + hourly",
+  "enqueued_at": 1797581843.8976011
+ },
+ {
+  "job_id": "SWEEP-0318",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0313-resp.md",
+   "hq/team_ravi/production-20261218-0316__production__0316.md",
+   "hq/team_ravi/testb-20261218-0315__testb__0315.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

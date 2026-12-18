@@ -4479,3 +4479,11 @@
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "communication", "ts": "2026-12-18T08:13:59Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T08:14:01Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T08:14:01Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T08:15:34Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-18T08:15:57Z"}
+{"ev": "add", "id": "A-725", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "RAISE10 mint aspect work must exclude reserved fresh_check/approval like pdf_raise10_check: U10 R13 aspect claimed work 75.75 headroom 3.25 required rise 3.25, check work_o 61.75 required rise 5; aspect-guided raise seals fail", "evidence": "Context 0310 PDF-RAISE10-U10-ravi-R13 checks first run 3/5 score+note exit1 work rose +3.2 < required 5.00 headroom from work 61.75; fixed in-run to +5.30 checks 5/5", "concept": "C318", "ts": "2026-12-18T08:16:12Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T08:16:56Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T08:16:56Z"}
+{"ev": "add", "id": "A-726", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main blocks cite pre-delivery/unnamed r-notes 6x this window; cite post-delivery r-id naming job", "evidence": "LIAISON02:48 unnamed; SPRINT02:51 r-2150 02:45, 02:59 r-2153 02:56, 03:16 r-2155 03:11 pre-delivery; spec-gap03:03 unnamed; MANIFESTO03:12 r-2151 02:48", "concept": "C266", "ts": "2026-12-18T08:17:12Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T08:17:38Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T08:17:39Z"}
