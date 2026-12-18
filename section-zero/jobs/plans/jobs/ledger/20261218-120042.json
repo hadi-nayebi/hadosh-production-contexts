@@ -1,0 +1,33 @@
+[
+ {
+  "job_id": "TLDR-1140d",
+  "author": "ravi",
+  "files": [
+   "core/jobs/unlanded_mints.py"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "unlanded_mints remote_names retry mid-rewrite FETCH_HEAD (TLDR-1140d plant)",
+  "enqueued_at": 1797613190.3834543
+ },
+ {
+  "job_id": "SWEEP-1200",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-1158__context__1158.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

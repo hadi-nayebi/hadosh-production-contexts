@@ -22,12 +22,23 @@ REPO = os.path.expanduser("~/workspace/section-zero/repo")
 TREE = "section-zero/jobs/plans/job_instances/"
 
 
-def remote_names(repo, tree=TREE):
-    r = subprocess.run(["git", "-C", repo, "ls-tree", "--name-only", "FETCH_HEAD", tree],
-                       capture_output=True, text=True)
-    if r.returncode:
-        return None
-    return {os.path.basename(l) for l in r.stdout.splitlines() if l.strip()}
+def remote_names(repo, tree=TREE, run=subprocess.run, sleep=time.sleep, attempts=5):
+    # TLDR-1140d (2026-12-18 11:40): FETCH_HEAD in the shared mirror is
+    # rewritten by concurrent fetches (pusher 60s cycle + sprint fetch +
+    # inbox_fresh sync inside repeat_warn itself); a mid-rewrite ls-tree
+    # fails once and this gate reported "cannot read FETCH_HEAD" right
+    # after a successful fetch, then read clean minutes later. Same race
+    # demand_stat.pin_ref (BACKLOG-W13) and lane_wake ASKSW2 already
+    # retry. Retry with short backoff; still None (fail closed) if every
+    # attempt fails.
+    for i in range(attempts):
+        r = run(["git", "-C", repo, "ls-tree", "--name-only", "FETCH_HEAD", tree],
+                capture_output=True, text=True)
+        if not r.returncode:
+            return {os.path.basename(l) for l in r.stdout.splitlines() if l.strip()}
+        if i + 1 < attempts:
+            sleep(0.1 * 2 ** i)
+    return None
 
 
 def fetch_head_age_min(repo):
@@ -75,7 +86,20 @@ def selftest():
         u = unlanded(inst, names, 10)
         assert [x[0] for x in u] == ["LOCAL-OLD"], u; ok += 1     # planted unlanded caught, landed + fresh skipped
         assert unlanded(inst, names | {"LOCAL-OLD.md"}, 10) == []; ok += 1
-        assert remote_names(os.path.join(d, "nope")) is None; ok += 1  # unreadable -> None -> exit 2
+        assert remote_names(os.path.join(d, "nope"), sleep=lambda s: None) is None; ok += 1  # unreadable -> None -> exit 2
+        # TLDR-1140d plant: mid-rewrite FETCH_HEAD fails twice, then reads -> names, not None;
+        # persistent failure still fails closed after all attempts
+        class _R:
+            def __init__(s_, rc, out=""): s_.returncode, s_.stdout = rc, out
+        calls = {"n": 0}
+        def flaky(cmd, **k):
+            calls["n"] += 1
+            return _R(128) if calls["n"] < 3 else _R(0, TREE + "LANDED-1.md\n")
+        assert remote_names(repo, run=flaky, sleep=lambda s: None) == {"LANDED-1.md"} \
+            and calls["n"] == 3; ok += 1
+        calls["n"] = 0
+        assert remote_names(repo, run=lambda c, **k: (calls.__setitem__("n", calls["n"] + 1), _R(128))[1],
+                            sleep=lambda s: None) is None and calls["n"] == 5; ok += 1
         for bad in (float("nan"), float("inf"), -5, 0, True, "10"):
             try:
                 unlanded(inst, names, bad); raise AssertionError(bad)
