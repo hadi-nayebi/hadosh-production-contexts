@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U4S1-noema-CAL2
 type_version: 18
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-SEG-DRAFT draft unit-04 S1 panels P1,P2,P3,P4 (B036,B036,B037,B037) from PDF-SEG-CONTEXT-U4S1-noema-CAL; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production):
   expected output is the same kind as approved Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster comic panels, hand-lettered speech balloons drawn on the art (no typed
@@ -159,8 +159,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Forward-0045
+claimed_at: '2026-12-18T05:58:38+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -219,11 +219,12 @@ history:
 - '2026-12-17T23:20:27+00:00 CLAIMABLE->CLAIMED by Forward-1809'
 - '2026-12-18T02:16:58+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next2325 past kill_at 2026-12-17T23:40:27+00:00, no seal; cause: claimer Forward-1809 wake ended without seal inside kill window; change: reactivate next unit attempts+1 claim fields cleared, different worker claims oldest-ready, never merge partial'
 - '2026-12-18T05:45:48+00:00 KILLED->CLAIMABLE inputs ready reactivate noema-pipeline-next0130 attempts 0->1 inputs unchanged, pair PDF-SEG-DRAFT-U4S1-ravi-CAL2 DONE, skill_sha injected-body verified equal both copies, side-specific calibration input by design pass1/pass2; change: different worker claims oldest-ready, never merge partial'
-kill_at: ''
+- '2026-12-18T05:58:38+00:00 CLAIMABLE->CLAIMED by Forward-0045 (Forward lane wake 0045, targeted sync head 2f67143ee531, manual pick: builder side:noema priority30 calibration, sources pin-match, standards transcript+visual present; synced lane_wake.py not executed - execution-risk block, picker rules read as text)'
+kill_at: '2026-12-18T06:18:38+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
 skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
-claimed_head: ''
+claimed_head: 2f67143ee53185551c29a5a22a7b21624cbbaf05
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 
