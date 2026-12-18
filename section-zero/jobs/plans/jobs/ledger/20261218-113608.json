@@ -1,0 +1,86 @@
+[
+ {
+  "job_id": "TLDR-1114",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1114-resp.md",
+   "hq/lane_wakeup/Context/20261218-1114-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1114",
+  "enqueued_at": 1797611614.7678132
+ },
+ {
+  "job_id": "MINT-PDF-RAISE10-U8-ravi-R26",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U8-ravi-R26.md"
+  ],
+  "deletes": [],
+  "lines_added": 247,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-RAISE10-U8-ravi-R26",
+  "enqueued_at": 1797611679.3931723
+ },
+ {
+  "job_id": "TLDR-1128b",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 467,
+  "lines_removed": 355,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger rerun after FRESH-CHECK U6 R49 pair DONE and RAISE10 U10 R24 pair DONE: stars 52 graduated 9/101 unchanged, FRESH 5/5 graduated, RAISE10 5/5 confirmation still owed per ledger",
+  "enqueued_at": 1797611683.9837499
+ },
+ {
+  "job_id": "MINT-PDF-RAISE10-U8-noema-R26",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-RAISE10-U8-noema-R26.md"
+  ],
+  "deletes": [],
+  "lines_added": 247,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-RAISE10-U8-noema-R26",
+  "enqueued_at": 1797611708.0670226
+ },
+ {
+  "job_id": "SWEEP-1136",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1125-resp.md",
+   "hq/team_ravi/context-20261218-1133__context__1133.md",
+   "hq/team_ravi/production-20261218-1132__production__1132.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
