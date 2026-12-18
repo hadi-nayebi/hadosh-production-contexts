@@ -1971,6 +1971,55 @@ def audit(iid, fm, cache, tv):
                 f.append(("C64", f"kill_at window {_win64:g}min from claimed_at "
                                  f"(kill_at_minutes {_km64!r}); inverted or overlong claim window",
                           "restamp kill_at = claimed_at + kill_at_minutes (2x size_bucket)"))
+    # C65 redo mint is its own instance (pipeline-next0745, n-2901 shape):
+    # PDF-FRESH-CHECK-U6-noema-R49-R landed CLAIMABLE with
+    # target_files/may_create_paths/every deliverable path+check naming
+    # the REJECTED original (executing would overwrite the rejected
+    # seal), skill_path/skill_sha dropped vs the pair pin, maker_run +
+    # side_review inherited from the rejected seal, and critique
+    # pass1/pass2 copied verbatim -- audit read none of redo_of vs the
+    # copy's own identity, so the flawed redo passed as executable.
+    # An open test redo must target/check its OWN files (redo_of as a
+    # path segment, not the -R own id), carry the original's skill pin
+    # pair unchanged, start with maker_run/side_review/review cleared,
+    # and earn fresh critique passes (no entry copied from the
+    # original by pass+by+at). Production exempt like C51/C64.
+    _redo65 = fm.get("redo_of")
+    if fm.get("run_kind") == "test" and lc in OPEN and isinstance(_redo65, str) and _redo65.strip() and _redo65.strip() != iid:
+        _redo65 = _redo65.strip()
+        _rx65 = re.compile(re.escape(_redo65) + r"(?=[/.\s'\"]|$)")
+        _bad65 = []
+        for _k65 in ("target_files", "may_create_paths"):
+            for _v65 in fm.get(_k65) or []:
+                _p65 = str(_v65.get("path", "") if isinstance(_v65, dict) else _v65)
+                if _rx65.search(_p65):
+                    _bad65.append(f"{_k65} {_p65}")
+        for _d65 in fm.get("deliverables") or []:
+            if isinstance(_d65, dict):
+                for _k65 in ("path", "check"):
+                    _p65 = str(_d65.get(_k65) or "")
+                    if _rx65.search(_p65):
+                        _bad65.append(f"deliverable {_k65} {_p65[:90]}")
+        if _bad65:
+            f.append(("C65", f"redo of {_redo65} targets/checks the rejected original, not own {iid} files: {_bad65[:3]}",
+                      "delete+remint redo clean with own -R target_files/deliverable paths+checks, never hand-repair"))
+        _ofm65 = _fm_of(_redo65, cache)
+        if isinstance(_ofm65, dict) and "_fm_error" not in _ofm65:
+            _os65, _op65 = _ofm65.get("skill_sha"), _ofm65.get("skill_path")
+            if isinstance(_os65, str) and _os65.strip() and (fm.get("skill_sha") != _os65 or fm.get("skill_path") != _op65):
+                f.append(("C65", f"redo skill pin {fm.get('skill_path')!r}/{str(fm.get('skill_sha') or '')[:12]} dropped or divergent vs original {_op65!r}/{_os65[:12]} (injected-body pin)",
+                          "remint redo carrying the original skill_path+skill_sha pair unchanged"))
+            def _crit65(_x):
+                return {(c.get("pass"), c.get("by"), str(c.get("at"))) for c in _x.get("critique") or []
+                        if isinstance(c, dict) and c.get("at")}
+            _copied65 = sorted(_crit65(fm) & _crit65(_ofm65), key=str)
+            if _copied65:
+                f.append(("C65", f"redo critique copied verbatim from {_redo65}: {_copied65[:3]} (inherited passes are not this copy's critique)",
+                          "remint redo with fresh critique pass1+pass2 recorded on the redo itself"))
+        _inh65 = [k for k in ("maker_run", "side_review", "review") if fm.get(k)]
+        if _inh65:
+            f.append(("C65", f"open redo carries inherited {_inh65} from the rejected original before executing",
+                      "remint redo with maker_run/side_review/review cleared; they are earned by this copy's run"))
     out = []
     for x in f:
         if x not in out:
@@ -2159,6 +2208,42 @@ def selftest():
             ({"lifecycle": "CLAIMABLE"}, False, "C64 unclaimed round exempt")):
         a = audit("PDF-LEGIBILITY-U7-noema-R99", dict(_c64, **_mut64), {}, {"PDF-LEGIBILITY": 17})
         chk(_nm64, any(c == "C64" for c, *_ in a) == _want64)
+    # C65 plants (pipeline-next0745, n-2901 redo shape): targets/checks
+    # naming the rejected original, dropped skill pin, inherited
+    # maker/side_review, copied critique flag; clean redo, non-redo and
+    # production exempt.
+    _orig65 = "PDF-FRESH-CHECK-U6-noema-R49"
+    _ofm65 = {"skill_path": "plans/job_types/_skills/PDF-FRESH-CHECK.skill.md",
+              "skill_sha": "f" * 64,
+              "critique": [{"pass": 1, "by": "Ravi", "at": "2026-12-18T14:50:00+00:00"},
+                           {"pass": 2, "by": "noema-x", "at": "2026-12-18T14:55:00+00:00"}]}
+    _redo65 = {"type_id": "PDF-FRESH-CHECK", "lifecycle": "CLAIMABLE", "run_kind": "test",
+               "type_version": 13, "version": 13, "objective": "x" * 50, "side": "noema",
+               "redo_of": _orig65, "skill_path": _ofm65["skill_path"], "skill_sha": "f" * 64,
+               "target_files": [f"plans/job_instances/{_orig65}-R.md",
+                                f"plans/job_instances/{_orig65}-R/submit.md"],
+               "deliverables": [{"kind": "hq_note", "path": f"plans/job_instances/{_orig65}-R/submit.md",
+                                 "check": f"pdf_fresh_check.py note plans/job_instances/{_orig65}-R/submit.md"}],
+               "critique": [{"pass": 1, "by": "Ravi", "at": "2026-12-18T15:20:00+00:00"}]}
+    def _a65(_mut):
+        _fm = dict(_redo65); _fm.update(_mut)
+        return audit(_orig65 + "-R", _fm, {_orig65: dict(_ofm65), "PDF-FRESH-CHECK-U6-ravi-R49-R": None},
+                     {"PDF-FRESH-CHECK": 13})
+    for _mut65, _want65, _nm65 in (
+            ({"target_files": [f"plans/job_instances/{_orig65}.md"]}, True, "C65 redo target naming original flagged"),
+            ({"deliverables": [{"kind": "hq_note", "path": f"plans/job_instances/{_orig65}/submit.md",
+                                "check": "true"}]}, True, "C65 redo deliverable path naming original flagged"),
+            ({"deliverables": [{"kind": "hq_note", "path": f"plans/job_instances/{_orig65}-R/submit.md",
+                                "check": f"pdf_fresh_check.py note plans/job_instances/{_orig65}/submit.md"}]},
+             True, "C65 redo deliverable check naming original flagged"),
+            ({"skill_path": "", "skill_sha": ""}, True, "C65 redo dropped skill pin flagged"),
+            ({"maker_run": "noema-pipeline-next0720", "side_review": {"by": "noema-pipeline-next0725"}},
+             True, "C65 redo inherited maker/side_review flagged"),
+            ({"critique": list(_ofm65["critique"])}, True, "C65 redo copied critique flagged"),
+            ({}, False, "C65 clean redo passes"),
+            ({"redo_of": "", "maker_run": "someone"}, False, "C65 non-redo exempt"),
+            ({"run_kind": "production", "maker_run": "someone"}, False, "C65 production exempt")):
+        chk(_nm65, any(c == "C65" for c, *_ in _a65(_mut65)) == _want65)
     a = audit("R-ravi-R1", {"type_id": "PDF-ASSEMBLE", "lifecycle": "HELD", "run_kind": "test", "held_on": "",
                              "type_version": 12, "objective": "x" * 50, "caption_font": V44_FONT}, {}, tv)
     chk("C5 empty held_on", any(c == "C5" for c, *_ in a))
