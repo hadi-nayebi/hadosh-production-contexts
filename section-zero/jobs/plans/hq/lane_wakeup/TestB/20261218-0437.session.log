@@ -1,0 +1,14 @@
+session_id: testb-20261218-0437-3756bfb9
+04:37:58 step 1 RUN git fetch + read OPS-LANE-WAKEUP + asks seen/open/lens
+04:38:08 step 1 EXIT 0 fetch ok OPS-LANE-WAKEUP v15 read
+04:38:08 step 2 RUN asks seen/open/lens + ls previous TestB
+04:38:14 step 2 EXIT 0 asks open huge, lens production
+04:38:19 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0437 --side ravi --claim
+04:38:38 step 3 EXIT 0 REVIEW PDF-LEGIBILITY-U9-noema-R38 cross-review fallback, own side review none SUBMITTED
+04:38:38 DECIDE worker evidence only, do not stamp; verify checks/sha/lifecycle/partner
+04:38:38 step 4 RUN inspect R38 instance + partner + checklist + submit
+04:38:46 step 4 EXIT 0 R38 submit pass 11/11 partner DONE
+04:38:46 step 5 RUN rerun R38 deliverable checks + sha + lifecycle grep + owed reviews scan
+04:39:19 step 5 EXIT 0 checks 6/6 sha exact, xrev owed 3 SUBMITTED no side stamp, asks 97 open
+04:39:19 step 6 RUN write TLDR + jobcommit TLDR-B0437
+04:39:24 step 6 EXIT 0 TLDR written, committing

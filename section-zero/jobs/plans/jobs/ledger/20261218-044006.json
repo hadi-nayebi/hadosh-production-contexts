@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-0437",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0437.md",
+   "hq/lane_wakeup/Context/20261218-0437.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 163,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 0437 cross-review evidence PDF-LEGIBILITY-U9-noema-R38",
+  "enqueued_at": 1797586739.8858135
+ },
+ {
+  "job_id": "TLDR-B0437",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0437.md",
+   "hq/lane_wakeup/TestB/20261218-0437.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0437 wakeup R38 cross-review evidence blocked side stamp",
+  "enqueued_at": 1797586765.5660048
+ },
+ {
+  "job_id": "SWEEP-0440",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0433-resp.md",
+   "hq/team_ravi/context-20261218-0437__context__0437.md",
+   "hq/team_ravi/production-20261218-0437__production__0437.md",
+   "hq/team_ravi/testb-20261218-0437__testb__0437.md"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

@@ -1,0 +1,27 @@
+session_id: fa3aa90a-05d9-43f1-a107-d941c202254a
+04:37:33 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse FETCH_HEAD
+04:37:37 step 1 EXIT 0 e59d3cf7a0d2d3510b17de16ca7b0cde7e5bd4f8
+04:37:37 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+04:37:37 step 2 EXIT 0 seen
+04:37:37 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx_asks_open.txt; wc -l ~/workspace/scratch/ctx_asks_open.txt; head -5 ~/workspace/scratch/ctx_asks_open.txt
+04:37:37 step 3 EXIT 0 118 /home/hatch/workspace/scratch/ctx_asks_open.txt
+04:37:37 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+04:37:37 step 4 EXIT 0 truth
+04:37:43 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0437 --side ravi --claim > ~/workspace/scratch/ctx_pick.txt 2>&1; echo exit:$?; cat ~/workspace/scratch/ctx_pick.txt
+04:37:53 step 5 EXIT 0 exit:0 REVIEW PDF-LEGIBILITY-U9-noema-R38
+04:38:15 DECIDE cross-review pick, worker does not stamp; rerun deliverable checks and verify pin/checklist/partner
+04:38:15 step 6 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U9-noema-R38
+04:38:16 step 6 EXIT 0 pinned plans/context/STANDARDS.draft.json (working file differs from pin; check reads the pinned bytes)
+04:38:16 step 7 RUN sha256sum plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf; python3 -c "import json; d=json.load(open('plans/job_instances/PDF-LEGIBILITY-U9-noema-R38/checklist.json')); print(type(d)); print(str(d)[:1500])"
+04:38:16 step 7 EXIT 0 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71  plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf
+04:38:16 step 8 RUN grep -E '^(lifecycle|claimed_by|side):' plans/job_instances/PDF-LEGIBILITY-U9-ravi-R38.md; grep -l 'PDF-LEGIBILITY-U9-noema-R38' plans/hq/lane_wakeup/Context/20261218-0*-resp.md | wc -l; ls plans/hq/lane_wakeup/Context/20261218-043*-resp.md 2>/dev/null
+04:38:16 step 8 EXIT 0 lifecycle: DONE
+04:38:16 step 9 RUN grep -h '^lifecycle:' plans/job_instances/*.md | sort | uniq -c; grep -l '^lifecycle: SUBMITTED' plans/job_instances/*.md | head -20
+04:38:16 step 9 EXIT 0 24 lifecycle: CANCELLED
+04:38:23 step 10 RUN cat plans/hq/lane_wakeup/Context/20261218-0434-resp.md; grep -c 'PDF-LEGIBILITY-U9-noema-R38' ~/workspace/scratch/ctx_asks_open.txt; grep 'A-749\|A-473' ~/workspace/scratch/ctx_asks_open.txt | cut -c1-220
+04:38:24 step 10 EXIT 0 [LANE RESPONSE] Context 0434
+04:38:53 DECIDE no new ask: resp-debt A-473 and unstamped cross-review A-749 already open, never reword repeated asks
+04:38:53 step 11 RUN write TLDR plans/hq/lane_wakeup/Context/20261218-0437.md with asks open lines appended
+04:38:53 step 11 EXIT 0 TLDR written
+04:38:53 step 12 RUN python3 plans/context/jobcommit.py TLDR-0437 "Context wakeup 0437 cross-review evidence PDF-LEGIBILITY-U9-noema-R38" --files plans/hq/lane_wakeup/Context/20261218-0437.md plans/hq/lane_wakeup/Context/20261218-0437.session.log --author ravi
+04:38:59 step 12 EXIT 0 queued TLDR-0437 (see jobcommit output)
