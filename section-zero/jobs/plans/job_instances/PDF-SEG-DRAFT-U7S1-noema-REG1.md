@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U7S1-noema-REG1
 type_version: 18
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round (Hadi 2026-12-16 23:38-23:42, graduated type re-tested): run_kind test, earns no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL
   reopens the type (proposal to Noema, not settled). PDF-SEG-DRAFT v18 draft unit-07 S1 panels P1,P2 (B066,B067) from PDF-SEG-CONTEXT-U7S1-ravi-R4 context pack. Owed work: unit-07 S1 has no production draft
@@ -208,6 +208,7 @@ history:
     both panels; purpose verbatim context pack carried in panel_brief; brief/prompt files carry panel_id, brief, effect, exact no-text and no-axis-labels lines
 - '2026-12-18T11:18:28+00:00 IN_REVIEW->IN_REVIEW review reassigned ravi-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-18T09:34:35+00:00, age 104m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-18T11:19:49+00:00 IN_REVIEW->DONE
 run_by_other_side: ravi-Production after 50m claim deadline
 paired_makers:
 - Production
@@ -261,6 +262,14 @@ reassigned_from: ravi-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-18T09:34:35+00:00, age 104m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-18T11:18:28+00:00'
+reviewed_at: '2026-12-18T11:19:49+00:00'
+reviewed_by_fallback: testb after ?m deadline
+review_wait_minutes: 105.2
+review:
+  by: ravi-TestB-agent
+  verdict: 'yes'
+  evidence: 'TestB 0617: checks 4/5 quoting A-153, balloons verbatim, partner identical, side_review yes IN_REVIEW'
+  at: '2026-12-18T11:19:49+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

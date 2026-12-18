@@ -1,0 +1,36 @@
+session_id: 31d6446c-5abe-48d4-b88c-04e4555599b5
+06:17:56 step 1 RUN date/pwd/ls/env session check
+06:17:56 step 1 EXIT 0 20261218-0617 EST, type file present
+06:18:00 step 2 RUN mkdir lane dir; write session log; cat OPS-LANE-WAKEUP.md
+06:18:00 step 2 EXIT 0 v15 read
+06:18:09 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch:$?; git log -1 --oneline FETCH_HEAD
+06:18:11 step 3 EXIT 0 fetch:0
+06:18:11 step 4 RUN ls -t plans/hq/lane_wakeup/Context/*.md | head -6
+06:18:11 step 4 EXIT 0 plans/hq/lane_wakeup/Context/20261218-0614-resp.md
+06:18:15 step 5 RUN cat plans/hq/lane_wakeup/Context/20261218-0614.md; echo ---RESP---; cat plans/hq/lane_wakeup/Context/20261218-0614-resp.md
+06:18:15 step 5 EXIT 0 [WAKEUP · Context · STANDARD] 0614
+06:18:16 step 6 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+06:18:16 step 6 EXIT 0 seen
+06:18:21 step 7 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx0617-asks.txt 2>&1; wc -l ~/workspace/scratch/ctx0617-asks.txt; grep -oE "A-[0-9]+" ~/workspace/scratch/ctx0617-asks.txt | sort -u -t- -k2 -n | tr "\n" " "; echo
+06:18:22 step 7 EXIT 0 119 /home/hatch/workspace/scratch/ctx0617-asks.txt
+06:18:22 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0617 --side ravi --claim
+06:18:30 step 8 EXIT 0 REVIEW-DEADLINE PDF-SEG-DRAFT-U7S1-noema-REG1: reassigned -> fallback-lane
+06:18:33 step 9 RUN sed -n "1,120p" plans/job_instances/OPS-LANE-RESPOND-noema-R7-R.md
+06:18:33 step 9 EXIT 0 ---
+06:18:33 step 10 RUN cat plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R7-resp.md; echo ---TLDR---; cat plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R4.md
+06:18:33 step 10 EXIT 0 [LANE RESPONSE] Context 0544
+06:18:39 step 11 RUN python3 plans/core/jobs/jobs.py run-checks OPS-LANE-RESPOND-noema-R7-R; echo rc:$?
+06:18:40 step 11 EXIT 0 check response exit 0
+06:18:40 step 12 RUN grep -E "^(lifecycle|claimed_by|side_review|reviewed_by|maker_run|attempts):" plans/job_instances/OPS-LANE-RESPOND-noema-R7-R.md plans/job_instances/OPS-LANE-RESPOND-ravi-R7-R.md 2>/dev/null; ls plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-*-R7* 2>/dev/null; head -1 plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R7-resp.session.log 2>/dev/null; ls -l plans/hq/team_ravi/context-20261218-0548__context__0548.md 2>&1; grep -r "context-lane-20261218-0544-respond-noema-r7r-accept2" plans/hq/HQ.json | head -c 400; echo
+06:18:40 step 12 EXIT 0 plans/job_instances/OPS-LANE-RESPOND-noema-R7-R.md:reviewed_by: ''
+06:18:45 step 13 RUN cat plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R7-resp.md; echo ---TEAM---; cat plans/hq/team_ravi/context-20261218-0548__context__0548.md
+06:18:45 step 13 EXIT 0 [LANE RESPONSE] Context 1631
+06:18:45 step 14 RUN cd ~/workspace/section-zero/repo && git ls-tree FETCH_HEAD section-zero/jobs/plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R7-resp.md section-zero/jobs/plans/job_instances/OPS-LANE-RESPOND-noema-R7-R.md 2>&1; git log -1 --oneline FETCH_HEAD; git show FETCH_HEAD:section-zero/jobs/plans/job_instances/OPS-LANE-RESPOND-noema-R7-R.md 2>/dev/null | grep -E "^(lifecycle|claimed_by):"
+06:18:45 step 14 EXIT 0 100644 blob 87948e40739f3f2f2c41b2dea8747c62af4a198f	section-zero/jobs/plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R7-resp.md
+06:18:53 step 15 RUN for c in "python3 plans/core/jobs/ops_checks.py lane-pair plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R4.md --resp plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R7-resp.md" "python3 plans/core/jobs/lesson_exit_check.py plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R7-resp.md" "python3 plans/core/jobs/resp_bind_check.py plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R4.md plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R7-resp.md" "python3 plans/core/jobs/side_review.py check plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R4.md plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R7-resp.md"; do echo "== $c"; eval "$c"; echo rc:$?; done
+06:18:54 step 15 EXIT 0 == python3 plans/core/jobs/ops_checks.py lane-pair plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R4.md --resp plans/hq/lane_wakeup/Context/TEST-OPS-LAN
+06:19:10 DECIDE verdict yes recommended: checks 5/5, partner same accept/findings, team/HQ bound, worker does not stamp
+06:19:34 step 16 RUN cp ~/workspace/scratch/ctx0617-tldr.md plans/hq/lane_wakeup/Context/20261218-0617.md && wc -l plans/hq/lane_wakeup/Context/20261218-0617.md
+06:19:34 step 16 EXIT 0 18 plans/hq/lane_wakeup/Context/20261218-0617.md
+06:19:34 step 17 RUN python3 plans/context/jobcommit.py TLDR-0617 "Context 0617 cross-review OPS-LANE-RESPOND-noema-R7-R verdict yes evidence" --files plans/hq/lane_wakeup/Context/20261218-0617.md plans/hq/lane_wakeup/Context/20261218-0617.session.log --author ravi
+06:19:36 step 17 EXIT 0 2026-12-18 06:19:36 QUEUED TLDR-0617 report/done: Context 0617 cross-review OPS-LANE-RESPOND-noema-R7-R verdict yes evidence (3 files, depth 2)

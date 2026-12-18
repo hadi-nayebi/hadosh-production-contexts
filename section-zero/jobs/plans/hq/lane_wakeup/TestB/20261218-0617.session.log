@@ -1,0 +1,12 @@
+session_id: testb-0df8c27ec096-worker
+06:17:07 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; read OPS-LANE-WAKEUP.md v15 and previous TestB 0614 pair
+06:17:10 step 1 EXIT 0 fresh head ed51cf8693; previous 0614 resp present
+06:17:15 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-testb-lane-tldr
+06:17:19 step 2 EXIT 0 asks seen/open read, lens communication
+06:17:24 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0617 --side ravi --claim
+06:17:44 step 3 EXIT 0 REVIEW PDF-SEG-DRAFT-U7S1-noema-REG1 cross-review fallback, own side review none
+06:18:07 step 4 RUN deliverable checks PDF-SEG-DRAFT-U7S1-noema-REG1 (5 parts) + partner diff + draft/context read
+06:19:03 step 4 EXIT 0 checks verbatim 4/5; balloons_effects_briefs exit 2 quoting fault A-153, split jq exit 0 true and python part apostrophe-escaped exit 0; P1/B066 P2/B067 balloons verbatim, labels floor area+age in pack, purpose in pack, partner ravi-REG1 DONE same balloons/labels/purpose; census IN_REVIEW noema 1 (this), SUBMITTED ravi 0, PENDING 0
+06:19:03 DECIDE verdict-yes evidence for agent stamp; side_review yes already in fm (noema-pipeline-next0470 2026-12-18T11:15:52Z) so cross-review is stampable now, worker does not stamp
+06:19:03 step 5 RUN write TLDR 20261218-0617.md and jobcommit TLDR-B0617
+06:19:19 step 5 EXIT 0 TLDR written, jobcommit TLDR-B0617 queued next
