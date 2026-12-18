@@ -1,0 +1,141 @@
+[
+ {
+  "job_id": "MINT-PDF-LEGIBILITY-U12-noema-R31",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U12-noema-R31.md"
+  ],
+  "deletes": [],
+  "lines_added": 268,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-LEGIBILITY-U12-noema-R31",
+  "enqueued_at": 1797563789.1892548
+ },
+ {
+  "job_id": "ENG-seal-22165120",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3.files/submit.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3-mask.png",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3-plate.png",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3.png",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3.provenance.txt"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3, P3-plate., P3., P3.provenance., submit, P3-mask.",
+  "enqueued_at": 1797563813.1671426
+ },
+ {
+  "job_id": "ENG-invalidate-03165714",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R31.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-CAL3.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-LEGIBILITY-U12-ravi-R31, PDF-PANEL-IMAGE-u4p2-P2-ravi-CAL3, PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3",
+  "enqueued_at": 1797563817.6476035
+ },
+ {
+  "job_id": "ENG-invalidate-03170164",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U12-noema-R31.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-LEGIBILITY-U12-noema-R31",
+  "enqueued_at": 1797563822.8352098
+ },
+ {
+  "job_id": "TLDR-2210b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2210-resp.md",
+   "hq/lane_wakeup/Context/20261217-2210-resp.session.log",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-CAL3.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2210 resp PANEL CAL3 IN_REVIEW",
+  "enqueued_at": 1797563839.974729
+ },
+ {
+  "job_id": "CLAIM-Context-2216",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P4-ravi-CAL3.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-PANEL-IMAGE-u4p2-P4-ravi-CAL3 by Context-2216 before work",
+  "enqueued_at": 1797563846.6751568
+ },
+ {
+  "job_id": "TLDR-2212c",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U9S5-noema-REG12.md",
+   "job_instances/PDF-SEG-CONTEXT-U9S5-ravi-REG12.md",
+   "job_types/_claims/locks/PDF-SEG-CONTEXT.review.v12.lock"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review stream: repair stray pass3 YAML block both SEG-CONTEXT U9S5 REG12 copies (moved under critique, content preserved); checks green, cross yes refused A-568 no side_review",
+  "enqueued_at": 1797563850.5541081
+ },
+ {
+  "job_id": "SWEEP-2218",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2101.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

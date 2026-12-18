@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U12-ravi-R31
 type_version: 17
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: PDF-ASSEMBLE-U12-ravi-REG6
 objective: 'LEGIBILITY test round 31 unit-12 at v16, ravi side: judge the v15 blind V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG6/unit-12.pdf (sha256 7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310)
   produced by DONE PDF-ASSEMBLE-U12-ravi-REG6, this pdf_sha never legibility-judged (R15 judged the REG5 sha whose cover carried the maker score); per-panel verdicts at the v16 V43 pin (min_caption_px 9
@@ -248,6 +248,7 @@ skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 critique: []
 history:
 - 2026-12-18T03:16:13+00:00 PLANNED->HELD minted
+- 2026-12-18T03:16:56+00:00 HELD->INVALIDATED UNBLOCK-2210 remint copied foreign target_files (C17); replaced by clean remint
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

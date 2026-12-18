@@ -1,0 +1,14 @@
+prompt: image-to-image from composition_ref exact layout, lettering removed (balloon, [6, 2, 3] card, SPEED label), every object/camera/free text zone restated, one shared warm light, contact shadows, flat ink comic WORKSHOP, no text; attempt 2 added negative seam line (attempt 1 seam 0.461 > V40 0.45)
+model: Muse media.image_gen (image model, no model name exposed to worker)
+seed_or_id: 8ede98b3-8c0a-4a49-b4b1-1b3c5b5252cb
+plan_row: PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3
+cite: plans/context/units/panel-refs/u4p2-P3-ref.png (approved unit-04 page 2 panel P3, D40/D41/D42)
+ref_kind: approved_panel
+composition_ref: plans/context/units/panel-refs/u4p2-P3-ref.png
+composition_ref_sha: 63da20357a2614bdc469f143990b3d71e0135bfd3d129303398bf62062f5cdf6
+plate_sha: a094babce6555e10f91ea35b5553bf9643c17e78cd5350b6103bfacf2a5bacad
+image_sha: 4fa4a689c6eb75520f8cbc7418f3f9ad783c09ca091b9a034577ad3de8c1e812
+counted_overlays: []
+count_key: rig_arrow_count
+prompt_strike: []
+standards_sha: cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d

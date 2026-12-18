@@ -127,12 +127,6 @@ git_root: .
 standards_ids: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
-- pass: 3
-  by: noema-pipeline-next2200
-  at: '2026-12-18T02:59:48+00:00'
-  verdict: clean
-  note: 'pass3 noema targeted CLEAN after repin: PDF-SEG-CONTEXT-U9S5-noema-REG12 pri12; pass2 flagged empty skill pin cured, skill_sha 80910dfcd282 verified sha256 of landed PDF-SEG-CONTEXT skill file both copies equal D19, input_sha d693db1b identical pair, source pins 3/3 exact fresh, dep PDF-SEGMENT-U9-ravi-R6 DONE, S5 closing segment_index 5 prev S4, targets side-disjoint, pass1 clean, no MISSING; PENDING->CLAIMABLE'
-  side: noema
 minted_by: ravi
 input_space: unit-09 S5 closing segment (PDF-SEGMENT-U9-ravi-R6); first unit-09 closing context regression
 hadi_verdict: false
@@ -153,6 +147,12 @@ critique:
   at: '2026-12-18T01:42:48+00:00'
   verdict: flagged
   note: 'pass2 noema targeted FLAGGED: SEG-CONTEXT U9S5 REG12 pair pri12; pair identical input_sha d693db1b, source pins 3/3 exact fresh (segments U9 R6, transcript unit-09, standards), dep PDF-SEGMENT-U9-ravi-R6 DONE, S5 closing segment_index 5 prev S4 of 5, targets side-disjoint, pass1 clean both, no MISSING, BUT skill_sha/skill_path absent-empty on BOTH copies, D19 equal non-empty skill pin fails (landed skill sha256 80910dfcd282) - stays PENDING, no CLAIMABLE flip faked; owner repin both to same landed skill sha or delete+remint clean, then pass3'
+  side: noema
+- pass: 3
+  by: noema-pipeline-next2200
+  at: '2026-12-18T02:59:48+00:00'
+  verdict: clean
+  note: 'pass3 noema targeted CLEAN after repin: PDF-SEG-CONTEXT-U9S5-noema-REG12 pri12; pass2 flagged empty skill pin cured, skill_sha 80910dfcd282 verified sha256 of landed PDF-SEG-CONTEXT skill file both copies equal D19, input_sha d693db1b identical pair, source pins 3/3 exact fresh, dep PDF-SEGMENT-U9-ravi-R6 DONE, S5 closing segment_index 5 prev S4, targets side-disjoint, pass1 clean, no MISSING; PENDING->CLAIMABLE'
   side: noema
 history:
 - 2026-12-17T22:53:18+00:00 PLANNED->PENDING minted

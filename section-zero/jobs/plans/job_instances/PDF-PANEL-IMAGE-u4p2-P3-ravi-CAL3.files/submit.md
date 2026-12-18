@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3
+result: P3 plate generated attempt 2 (attempt 1 seam 0.461 > 0.45, retry with negative seam line), viewed flat ink comic workshop, composition kept (tray, book, two boats, teal grid, SPEED line), no lettering in plate; balloon, [6, 2, 3] card and SPEED ink overlaid from approved pixels with widened label box; comp 0.745, seam 0.417, inset 0.509, halo 0.0748; image_sha 4fa4a689c6eb75520f8cbc7418f3f9ad783c09ca091b9a034577ad3de8c1e812
