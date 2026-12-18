@@ -1,0 +1,11 @@
+session_id: testb-worker-20261218-1322-w1
+13:22:56 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens + lane_wake claim
+13:22:58 step 1 EXIT 0 fresh head 374192b89d
+13:22:58 step 2 EXIT 0 asks seen/open/lens read
+13:23:03 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1322 --side ravi --claim
+13:23:10 step 3 EXIT 4 claim output in scratch
+13:23:17 step 4 RUN grep lifecycle SUBMITTED/IN_REVIEW in job_instances + pass2 check on SKIPPED ids
+13:23:17 step 4 EXIT 0 owed-review scan done
+13:23:17 DECIDE picked none exit4; mint ask repeat A-958/A-37, no new ask wording
+13:23:26 step 5 RUN write TLDR + jobcommit TLDR-B1322
+13:23:43 step 5 EXIT 0 TLDR written, committing

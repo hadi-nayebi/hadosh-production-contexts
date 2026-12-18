@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "TLDR-1313m",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U10-noema-R27.files/neighbours.txt",
+   "job_instances/PDF-RAISE10-U10-noema-R27.md",
+   "job_instances/PDF-RAISE10-U10-ravi-R27.files/neighbours.txt",
+   "job_instances/PDF-RAISE10-U10-ravi-R27.md",
+   "job_types/_claims/locks/PDF-RAISE10.fix.v10.lock"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint PDF-RAISE10 U10 R27 pair pass1, held 6 U6 Hadi-gate chain",
+  "enqueued_at": 1797618173.0928614
+ },
+ {
+  "job_id": "TLDR-B1322",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1322.md",
+   "hq/lane_wakeup/TestB/20261218-1322.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1322 picked none exit4 starved",
+  "enqueued_at": 1797618224.0393515
+ },
+ {
+  "job_id": "SWEEP-1324",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1320-resp.md",
+   "hq/team_ravi/context-20261218-1321__context__1321.md",
+   "hq/team_ravi/production-20261218-1322__production__1322.md",
+   "hq/team_ravi/testb-20261218-1321__testb__1321.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

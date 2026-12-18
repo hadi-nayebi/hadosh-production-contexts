@@ -191,7 +191,13 @@ skill_path: plans/job_types/_skills/PDF-RAISE10.skill.md
 step_stamps_missing: true
 input_sha: de2aa2ab85b6dd2a487ec6d37510eeace0de77ff
 skill_sha: a3dd52eed574208ab8651d6d7681d9ba6b41aa48ba73e68e63dc58ea6a8cd6d9
-critique: []
+critique:
+- pass: 1
+  by: ravi-sprint1313
+  at: '2026-12-18T18:22:42+00:00'
+  verdict: clean
+  note: 'pass1 sprint1313-mint, 2 critique iterations: iteration1 clone-fill from R24 second-raise template, U6/U9 at cap79 U8 R26 output 78.9 U7 R25 headroom2.9 so next raise is U10 third raise on r24 work72.1 headroom6.9 frames0.89/clock0.75/comic0.75, source pins 8/8 blob-exact, targets absent pri7, legibility gate PDF-LEGIBILITY-U10-ravi-R51 DONE pass fail_count0 checklist22/22 pdf_sha cfd10812, deps RAISE10-U10-ravi-R24 DONE + LEGIBILITY R51 DONE, chain_makers Context-0310+TestB-1048, neighbours unit-09 r20 + unit-11 REG6 pinned sha256 neighbours.txt identical both copies, sole PatrickHand-Regular; iteration2 stale-ref scan clean (no r13/R49/old sha/work), restored template deliverables with subs (type-rederived RAISE10 names mismatch side-suffixed targets), minted PENDING both copies identical input_sha de2aa2ab skill_sha a3dd52ee, mint_critique audit p0 clean both, maker check refuses only unclaimed (nobody to compare), objective/source/scope identical, output targets side-disjoint absent; pass2 owed noema (non-minting side)'
+  side: ravi
 history:
 - 2026-12-18T18:21:34+00:00 PLANNED->PENDING minted
 held_since: ''
