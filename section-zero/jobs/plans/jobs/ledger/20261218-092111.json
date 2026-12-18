@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-0917",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0917.md",
+   "hq/lane_wakeup/Context/20261218-0917.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup picked none",
+  "enqueued_at": 1797603608.6341949
+ },
+ {
+  "job_id": "CLAIM-TestB-0919",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U10-ravi-R49.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U10-ravi-R49 by TestB-0919 before work",
+  "enqueued_at": 1797603642.499107
+ }
+]

@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U10-ravi-R49
 type_version: 17
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'LEGIBILITY test round 49 unit-10 at v17: judge RAISE10-raised PDF plans/context/units/unit-10/unit-10-raise10-ravi-r13.pdf sha256 bdb6d031426be730a79ca287dc8adc6f6e6e139f12d149b69de19f2ffa8952a3,
   produced by DONE PDF-RAISE10-U10-ravi-R13; per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 22 lettered panels, 3 silent (S1:P1,S3:P13,S4:P16), 8 pages, PatrickHand-Regular only. Aspect:
@@ -166,8 +166,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-0919
+claimed_at: '2026-12-18T14:20:41+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -258,18 +258,27 @@ critique:
   by: sprint0859m
   at: '2026-12-18T14:04:53+00:00'
   verdict: clean
-  note: 'pass1 sprint0859m, 2 critique iterations: iter1 pre-mint fill pair diff only side/inbox/targets, identical objective/source/scope, neutral mint-written plans/context/units/unit-10/unit-10-raise10-ravi-r13-record.txt pdf_sha bdb6d031426b (no self-id path), deps RAISE10-U10-ravi-R13+ASSEMBLE REG6+6 SEG-IMAGE PROD all DONE, maker Context-0310 last in chain_makers, panel_ids 22 lettered + 3 silent from R22/SEG-IMAGE pages.json; iter2 post-mint mint_critique audit p0 clean both, identical input_sha a38e15266288, pdfinfo 8pp PatrickHand-Regular only, raised sha never legibility-judged (grep pdf_file only producer). Pass2 owed by noema (non-minting side) before CLAIMABLE.'
+  note: 'pass1 sprint0859m, 2 critique iterations: iter1 pre-mint fill pair diff only side/inbox/targets, identical objective/source/scope, neutral mint-written plans/context/units/unit-10/unit-10-raise10-ravi-r13-record.txt
+    pdf_sha bdb6d031426b (no self-id path), deps RAISE10-U10-ravi-R13+ASSEMBLE REG6+6 SEG-IMAGE PROD all DONE, maker Context-0310 last in chain_makers, panel_ids 22 lettered + 3 silent from R22/SEG-IMAGE
+    pages.json; iter2 post-mint mint_critique audit p0 clean both, identical input_sha a38e15266288, pdfinfo 8pp PatrickHand-Regular only, raised sha never legibility-judged (grep pdf_file only producer).
+    Pass2 owed by noema (non-minting side) before CLAIMABLE.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next0665
   at: '2026-12-18T14:18:54+00:00'
   verdict: clean
-  note: 'pass2 noema targeted CLEAN: PDF-LEGIBILITY-U10-ravi-R49 pri2 v17 ravi-minted post-raise aspect; identical input_sha a38e15266288 both copies same objective/source/scope/panel_ids, source pins 9/9 oid exact fresh (STANDARDS.draft 0223e06e current), deps RAISE10-U10-ravi-R13 DONE + ASSEMBLE-U10-ravi-REG6 DONE + SEG-IMAGE U10S1-S6 PROD DONE, mint-written record carries raised pdf_sha bdb6d031 and pdf_binding record-sha-full references it (no ASSEMBLE record), panel_ids 22 lettered 3 silent excluded 8 pages, chain_makers filled maker Context-0310, target_files incl hq_note PDF-LEGIBILITY-U10-ravi-R49.files/submit.md and every output deliverable path, targets side-disjoint absent fresh, held_on empty, pass1 clean present, no MISSING, skill_sha db4120f88ba2 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  note: 'pass2 noema targeted CLEAN: PDF-LEGIBILITY-U10-ravi-R49 pri2 v17 ravi-minted post-raise aspect; identical input_sha a38e15266288 both copies same objective/source/scope/panel_ids, source pins 9/9
+    oid exact fresh (STANDARDS.draft 0223e06e current), deps RAISE10-U10-ravi-R13 DONE + ASSEMBLE-U10-ravi-REG6 DONE + SEG-IMAGE U10S1-S6 PROD DONE, mint-written record carries raised pdf_sha bdb6d031 and
+    pdf_binding record-sha-full references it (no ASSEMBLE record), panel_ids 22 lettered 3 silent excluded 8 pages, chain_makers filled maker Context-0310, target_files incl hq_note PDF-LEGIBILITY-U10-ravi-R49.files/submit.md
+    and every output deliverable path, targets side-disjoint absent fresh, held_on empty, pass1 clean present, no MISSING, skill_sha db4120f88ba2 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
   side: noema
 history:
 - 2026-12-18T14:04:16+00:00 PLANNED->PENDING minted
 - 2026-12-18T14:18:54+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0665
+- 2026-12-18T14:20:41+00:00 CLAIMABLE->CLAIMED by TestB-0919
 held_since: ''
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-18T14:40:41+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

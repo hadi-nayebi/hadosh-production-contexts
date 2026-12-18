@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261218-0917-92feb750
+09:17:52 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+09:17:54 step 1 EXIT 128 cmd=git -C /home/hatch/workspace/section-zero/repo fetch
+09:18:04 step 2 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+09:18:06 step 2 EXIT 0 cmd=git -C /home/hatch/workspace/section-zero/repo fetch
+09:18:32 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+09:18:32 step 3 EXIT 0 cmd=python3 plans/hq/asks.py seen --job
+09:18:32 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+09:18:32 step 4 EXIT 0 cmd=python3 plans/hq/asks.py open --job
+09:18:33 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+09:18:33 step 5 EXIT 0 cmd=python3 plans/hq/asks.py lens --job
+09:18:38 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0917 --side ravi --claim
+09:18:45 step 6 EXIT 3 cmd=python3 plans/core/jobs/lane_wake.py --lane Context
+09:19:15 step 7 RUN census frontmatter lifecycle plans/job_instances
+09:19:16 step 7 EXIT 0 census
+09:20:01 step 8 RUN write TLDR 20261218-0917.md
+09:20:01 step 8 EXIT 0 TLDR written
+09:20:01 step 9 RUN python3 plans/context/jobcommit.py TLDR-0917 Context wakeup picked none --files TLDR session.log --author ravi
