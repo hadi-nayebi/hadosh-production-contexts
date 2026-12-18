@@ -1,0 +1,6 @@
+instance: PDF-ASSEMBLE-U13-noema-REG6
+pdf_sha: b217123b3ba105aae1543635113a3a37ccd4458bc2bf13f125662176a6415486
+segment_ids: ["S1","S2","S3","S4","S5","S6","S7","S8"]
+panel_count: 17
+expected_pages: 6
+score_source: {"unit":13,"ver":"v1","raw":66.0,"score":66.0,"label":"held≤79","fresh":"none","fresh_same_pdf":false,"narration":false,"stamped":false,"pdf_sha256":"00a3fae9227c1251690519f8ca3755bf9f57004666713029e6edc866eb748b57","why":["visuals not stamped → cap 79","no VISUAL_NARRATION for this version → cap 79"]}

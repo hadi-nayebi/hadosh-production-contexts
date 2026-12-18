@@ -106,7 +106,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U13-noema-REG6
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REG6 PDF-ASSEMBLE v15 blindness re-render of unit-13 (noema side, accept_output false): re-assemble the exact input of PDF-ASSEMBLE-U13-ravi-REG5 (same depends_on, segments_file, pages_files,
   score_source_json pin, caption_font PatrickHand-Regular V44) with v15 build_unit_pdf.py, which renders ''score/changes/gaps: withheld'' on the cover; the pinned score stays only in record_file (score_source
@@ -181,10 +181,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: noema-pipeline-next2015
+claimed_at: '2026-12-18T00:41:37+00:00'
+done_at: '2026-12-18T00:41:37+00:00'
+own_minutes: 8
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -232,7 +232,7 @@ completes_star_pair: pairs PDF-ASSEMBLE-U13-ravi-REG6 (same input/version v15 bo
 hadi_verdict: false
 held_minutes: 0
 held_since: ''
-maker_run: ''
+maker_run: noema-pipeline-next2015
 input_sha: 8aa02cc34da4b71685f6d3c915ec9682c21de449
 critique:
 - pass: 1
@@ -247,8 +247,12 @@ critique:
   verdict: clean
   note: 'pass2 noema approve other side answering r-1982: pair identical input_sha/source/depends_on_instances, targets side-disjoint, caption_font PatrickHand-Regular, score_source_sha256 hashes score_source_json, deliverable carries --refuse-maker-score (v15 cover withheld), all source pins at pinned blob and all depends DONE verified targeted; readiness flip PENDING->CLAIMABLE inputs ready'
   side: noema
+seal_output: unit-13.pdf
 history:
 - 2026-12-17T21:16:00+00:00 PLANNED->PENDING minted
+- 2026-12-18T00:41:37+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next2015 (clean CLAIMABLE Noema pri5 copy, ravi pair DONE identical input_sha)
+- 2026-12-18T00:41:37+00:00 CLAIMED->RUNNING
+- 2026-12-18T00:41:37+00:00 RUNNING->SUBMITTED output unit-13.pdf pdf_sha b217123b3ba105aae1543635113a3a37ccd4458bc2bf13f125662176a6415486 (built locally build_unit_pdf.py pinned sources 12/12 pin-match, assembled --refuse-maker-score PASS scene-lines PASS panel-map emit+recheck PASS record-sha PASS sole PatrickHand-Regular emb/sub yes 6p 17 panels S1-S8; pdf_sha identical ravi pair b217123b)
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
