@@ -1,0 +1,14 @@
+session_id: ba8c2040-1d08-4273-982a-93fadaf341e3
+04:31:54 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse FETCH_HEAD
+04:32:10 step 1 EXIT 0 FETCH_HEAD 362d19662d
+04:32:10 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx-0431-asks.txt; wc -l ~/workspace/scratch/ctx-0431-asks.txt; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+04:32:30 step 2 EXIT 0 asks 118 lines lens communication
+04:32:30 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0431 --side ravi --claim
+04:33:00 step 3 EXIT 0 REVIEW PDF-LEGIBILITY-U9-noema-R38 resp-debt6
+04:33:00 step 4 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U9-noema-R38; grep lifecycle/claimed plans/job_instances/PDF-LEGIBILITY-U9-noema-R38.md plans/job_instances/PDF-LEGIBILITY-U9-ravi-R38.md; sha256sum plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf; cat checklist head
+04:34:00 step 4 EXIT 0 checks 6/6 sha match partner DONE resp0428 present unstamped
+04:34:00 step 5 RUN census lifecycles; grep submit aspect
+04:33:29 step 5 EXIT 0 census CLAIMABLE1 CLAIMED3 SUBMITTED3 IN_REVIEW2 PENDING2; 0428-resp accept a1 routed unstamped
+04:33:29 DECIDE cross-review evidence only, worker never stamps; repeat A-749 not new ask
+04:34:00 step 6 RUN write TLDR 20261218-0431.md with asks appended; python3 plans/context/jobcommit.py TLDR-0431 "Context 0431 cross-review PDF-LEGIBILITY-U9-noema-R38" --files plans/hq/lane_wakeup/Context/20261218-0431.md plans/hq/lane_wakeup/Context/20261218-0431.session.log --author ravi
+04:34:03 step 6 EXIT 0 QUEUED TLDR-0431 depth 2
