@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-B0319",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0319.md",
+   "hq/lane_wakeup/TestB/20261218-0319.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0319 wakeup picked none exit4",
+  "enqueued_at": 1797582298.1703455
+ },
+ {
+  "job_id": "TLDR-0320",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0319-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0319-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0319 accept",
+  "enqueued_at": 1797582323.5801213
+ },
+ {
+  "job_id": "TLDR-0312x",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-RAISE10.review.v10.lock",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 488,
+  "lines_removed": 343,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "xrev0312: star ledger rerun 48 stars 9/101, RAISE10 U10 R13 noema DONE ravi IN_REVIEW",
+  "enqueued_at": 1797582331.0417607
+ }
+]

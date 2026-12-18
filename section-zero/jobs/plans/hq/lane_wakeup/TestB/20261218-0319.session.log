@@ -1,0 +1,20 @@
+session_id: testb-worker-20261218-0319-42eae820
+03:23:07 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+03:23:10 step 1 EXIT 0 fc71348959 n-2807 pipeline reactivate PANEL-IMAGE U7S2P3-noema-REG1 CLAIMABLE answering r-2156 
+03:23:10 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+03:23:10 step 2 EXIT 0 seen 
+03:23:10 step 3 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+03:23:10 step 3 EXIT 0 production 
+03:23:25 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+03:23:25 step 4 EXIT 0 96 lines
+03:23:34 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0319 --side ravi --claim
+03:23:40 step 5 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none MINT-ON-EMPTY queue UNIT-PDF-U6-ravi-R1: UNIT-PDF lanes ['lead'] do not fit this lane ['TestB', 'builder', 'reviewer']; entry left MINT-ON-EMPTY queue UNIT-PDF-U8-ravi-R3: UNIT-PDF lanes ['le
+03:23:50 step 6 RUN python3 plans/core/jobs/demand_stat.py
+03:23:53 step 6 EXIT 0 🎯 100 PDF jobs: 180/100 minted (77 pairs + 26 one-sided)    Ravi  93 minted · 78 approved · 0 ready to pick · 0 running · 1 waiting review · 76 done · 12 held · 2 not ready yet · 0 bad-font
+03:24:06 step 7 RUN grep -l '^lifecycle: SUBMITTED' plans/job_instances/*.md; grep -l '^lifecycle: IN_REVIEW' plans/job_instances/*.md
+03:24:06 step 7 EXIT 0 SUBMITTED list above
+03:24:26 DECIDE picked none valid exit4; ravi R13 IN_REVIEW awaiting noema cross-review, TestB owed 0; starvation is existing A-720, no duplicate ask
+03:24:40 step 8 RUN python3 shape-check 20261218-0319.md bound lines
+03:24:40 step 8 EXIT 0 shape ok
+03:24:57 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0319 "TestB 0319 wakeup picked none exit4" --files plans/hq/lane_wakeup/TestB/20261218-0319.md plans/hq/lane_wakeup/TestB/20261218-0319.session.log plans/hq/asks.jsonl --author ravi
+03:24:58 step 9 EXIT 0 queued TLDR-B0319
