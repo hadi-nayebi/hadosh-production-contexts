@@ -1,0 +1,21 @@
+session_id: ctx-worker-20261218-0705-69e4c627
+07:05:54 step 1 RUN date; read OPS-LANE-WAKEUP v15; cat 0702 TLDR/log
+07:05:54 step 1 EXIT 0 previous 0702 review noema-R7, resp present
+07:06:04 step 2 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+07:06:06 step 2 EXIT 0 9f8e93967a batch 07:05:24: 5 jobs (+104 -2 lines, 11 files)
+07:06:06 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+07:06:07 step 3 EXIT 0 asks scratch ctx-0705-asks.txt
+07:06:16 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0705 --side ravi --claim
+07:06:27 step 4 EXIT 5 lane_wake scratch ctx-0705-lane_wake.txt
+07:06:42 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-LEGIBILITY-U7-noema-R40; cat instance + partner
+07:06:43 step 5 EXIT 0 critique scratch ctx-0705-critique.txt
+07:06:52 step 6 RUN grep objective/lifecycle/pdf_sha both R40; ls sources; grep depends lifecycle; census
+07:06:52 step 6 EXIT 0 verify scratch ctx-0705-verify.txt
+07:07:04 step 7 RUN python3 plans/core/jobs/jobs.py critique PDF-LEGIBILITY-U7-noema-R40 --pass 1 --by Context --side ravi --verdict clean
+07:07:05 step 7 EXIT 0 critique recorded
+07:07:38 step 8 DECIDE critique clean, reuse A-595/A-473 no duplicate asks
+07:07:38 step 8 EXIT 0 TLDR written 20261218-0705.md
+07:08:30 step 9 RUN parse OPS-LANE-WAKEUP deliverable1, run with report_file=20261218-0705.md
+07:08:30 step 9 EXIT 0 bound lines single, shape mirrors 0629 critique TLDR
+07:08:48 step 10 RUN python3 plans/context/jobcommit.py TLDR-0705 --files TLDR session.log asks.jsonl --author ravi
+07:08:48 step 10 EXIT 0 jobcommit TLDR-0705

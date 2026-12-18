@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-0705",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0705.md",
+   "hq/lane_wakeup/Context/20261218-0705.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0705 wakeup critique PDF-LEGIBILITY-U7-noema-R40 pass1 clean",
+  "enqueued_at": 1797595728.9595335
+ },
+ {
+  "job_id": "TLDR-P0705",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0705.md",
+   "hq/lane_wakeup/Production/20261218-0705.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0705 wakeup picked none critique R40",
+  "enqueued_at": 1797595733.6676452
+ }
+]

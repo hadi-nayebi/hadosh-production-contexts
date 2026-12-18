@@ -1,0 +1,24 @@
+session_id: prod-worker-20261218-0705-29541
+07:05:46 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:05:51 step 1 EXIT 0 fetch done
+07:05:51 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md
+07:05:51 step 2 EXIT 0 type present
+07:05:51 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+07:05:51 step 3 EXIT 0 asks seen
+07:05:52 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+07:05:52 step 4 EXIT 0 asks open
+07:05:52 step 5 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+07:05:52 step 5 EXIT 0 lens
+07:06:16 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0705 --side ravi --run-kind production --claim
+07:06:25 step 6 EXIT 5 lane_wake claim
+07:06:57 step 7 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-LEGIBILITY-U7-noema-R40
+07:06:58 step 7 EXIT 0 see scratch
+07:06:58 step 8 RUN git -C /home/hatch/workspace/section-zero/repo rev-parse --short=10 FETCH_HEAD
+07:06:58 step 8 EXIT 0 see scratch
+07:06:58 DECIDE critique offered exit5, do pass1 in same wake per multitasking stream2
+07:07:22 step 9 RUN asks open count + fresh tree check 0702 resp
+07:07:22 step 9 EXIT 0 asks+fresh checked
+07:07:36 step 10 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp communication --concept C407 --what repair 0702 resp --evidence ...
+07:07:36 step 10 EXIT 0 ask added
+07:08:52 step 11 RUN python3 plans/context/jobcommit.py TLDR-P0705 "Production 0705 wakeup picked none critique R40" --files plans/hq/lane_wakeup/Production/20261218-0705.md plans/hq/lane_wakeup/Production/20261218-0705.session.log plans/hq/asks.jsonl --author ravi
+07:08:53 step 11 EXIT 0 jobcommit queued
