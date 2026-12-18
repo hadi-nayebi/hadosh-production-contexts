@@ -184,6 +184,10 @@ def enqueue(job_id, msg, author, files, deletes=()):
         raise ValueError('review-claim flip gate (row 47437-R): refusing to enqueue '
                          + '; '.join(why for _r, why in _rc))
     e['key'] = _key(job_id, msg, e['files'], e['deletes'])
+    # A-747 seal dedupe by instance: same instance seal queued under two job
+    # ids (TLDR-0043a/0133c) took 2 of 3 queue slots; key ignored job/msg.
+    _inst = sorted({m.group(1) for r in e['files'] for m in [re.match(r'job_instances/([^/]+)\.md$', r)] if m})
+    e['seal_key'] = _key('seal:' + ','.join(_inst), '', e['files'], e['deletes']) if _inst else ''
     recent = QD + 'RECENT.keys'
     with locked():
         seen = set()
@@ -192,6 +196,13 @@ def enqueue(job_id, msg, author, files, deletes=()):
         if e['key'] in seen:
             e['deduped'] = True
             return e
+        if e.get('seal_key') and os.path.exists(QUEUE):
+            for _l in open(QUEUE):
+                try: _q = json.loads(_l)
+                except Exception: continue
+                if _q.get('seal_key') == e['seal_key']:
+                    e['deduped'] = True; e['deduped_against'] = _q.get('job_id')
+                    return e
         with open(QUEUE, 'a') as f:
             f.write(json.dumps(e) + '\n')
         keys = list(seen)[-499:] + [e['key']]
@@ -279,6 +290,25 @@ def recover_inflight():
     put_back(es); os.remove(p); return len(es)
 
 
+def selftest_seal_dedupe():
+    import tempfile, shutil
+    global L, QD, QUEUE, LOCK
+    _L, _QD, _Q, _LK = L, QD, QUEUE, LOCK
+    tmp = tempfile.mkdtemp(); L = tmp + '/'; QD = L + 'context/gitq/'; QUEUE = QD + 'QUEUE.jsonl'; LOCK = QD + 'QUEUE.lock'
+    os.makedirs(QD); os.makedirs(L + 'job_instances')
+    open(L + 'job_instances/X-ravi-R1.md', 'w').write('lifecycle: DONE\n')
+    open(L + 'job_instances/X-ravi-R1.pdf', 'wb').write(b'pdf')
+    try:
+        a = enqueue('TLDR-0043a', 'seal X', 'ravi', ['job_instances/X-ravi-R1.md', 'job_instances/X-ravi-R1.pdf'])
+        b = enqueue('TLDR-0133c', 'seal X again', 'ravi', ['job_instances/X-ravi-R1.md', 'job_instances/X-ravi-R1.pdf'])
+        c = enqueue('TLDR-0133d', 'other', 'ravi', ['job_instances/X-ravi-R1.md'])
+        ok = (not a.get('deduped') and b.get('deduped') and b.get('deduped_against') == 'TLDR-0043a'
+              and not c.get('deduped') and depth() == 2)
+    finally:
+        L, QD, QUEUE, LOCK = _L, _QD, _Q, _LK; shutil.rmtree(tmp)
+    print('seal-dedupe selftest:', 'PASS' if ok else 'FAIL')
+    return ok
+
 def selftest_future_gate():
     """Planted bad case + real row (row 10618): a scratch job file stamped
     30 min ahead must be refused by enqueue() itself (the direct path that
@@ -343,6 +373,8 @@ if __name__ == '__main__':
     import sys
     if len(sys.argv) > 1 and sys.argv[1] == '--selftest-review-claim-gate':
         sys.exit(0 if selftest_review_claim_gate() else 1)
+    if len(sys.argv) > 1 and sys.argv[1] == '--selftest-seal-dedupe':
+        sys.exit(0 if selftest_seal_dedupe() else 1)
     if len(sys.argv) > 1 and sys.argv[1] == '--selftest-future-gate':
         sys.exit(0 if selftest_future_gate() else 1)
     print(f'gitq depth {depth()}')

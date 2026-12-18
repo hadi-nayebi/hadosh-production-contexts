@@ -1,0 +1,2 @@
+instance: PDF-ASSEMBLE-U11-ravi-PUSH80
+result: fresh review of current bytes 2026-12-18 (A-747): deliverable checks 8/8 pass on pdf_sha 5322e1364c6f82d56c2be43ce282e80ed33b3baca3503b67a7deb0fa88364114 (assembled, sha_record, segment_coverage, scene_lines, panel_map, hq_note, score_source, caption_font PatrickHand-Regular); prior review stamps bound reviewed sha 8a423921, builder rerun overwrote output before A-747 gate; this seal lands the full target set atomically

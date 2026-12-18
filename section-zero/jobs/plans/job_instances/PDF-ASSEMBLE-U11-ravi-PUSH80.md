@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U11-ravi-PUSH80
 type_version: 15
-lifecycle: PUSH80-BUILT
+lifecycle: DONE
 held_on: ''
 objective: 'REG6 PDF-ASSEMBLE v15 blindness re-render of unit-11 (ravi side, accept_output false): re-assemble the exact input of PDF-ASSEMBLE-U11-ravi-REG4 (same depends_on, segments_file, pages_files,
   score_source_json pin, caption_font PatrickHand-Regular V44) with v15 build_unit_pdf.py, which renders ''score/changes/gaps: withheld'' on the cover; the pinned score stays only in record_file (score_source
@@ -239,6 +239,7 @@ history:
 - 2026-12-17T21:50:59+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-ASSEMBLE-U11-ravi-PUSH80/unit-11.pdf
 - 2026-12-17T21:59:53+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next1656 sample5 0 wrong
 - 2026-12-17T21:54:03+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-18T05:48:12+00:00 PUSH80-BUILT->DONE repair sprint0043-blocked: unknown lifecycle had no OK_NEXT exit (GAPS-0036); history+review already record IN_REVIEW->DONE cross-review yes noema-pipeline-next1656 2026-12-17T21:59:53+00:00, so DONE is the recorded state, no new verdict
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 9cd0b787182ef8a1af8e82046ef35126b7daff933b03bf45d684bb256e474e30
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764

@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-0043a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U11-ravi-PUSH80.md",
+   "job_instances/PDF-ASSEMBLE-U11-ravi-PUSH80/unit-11.pdf",
+   "job_instances/PDF-ASSEMBLE-U11-ravi-PUSH80/record.txt",
+   "job_instances/PDF-ASSEMBLE-U11-ravi-PUSH80/panel_map.json",
+   "job_instances/PDF-ASSEMBLE-U11-ravi-PUSH80.files/submit.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "blocked-clear: PDF-ASSEMBLE-U11-ravi-PUSH80 unknown lifecycle PUSH80-BUILT -> DONE (recorded cross-review yes, GAPS-0036 repair)",
+  "enqueued_at": 1797572931.1598308
+ },
+ {
+  "job_id": "TLDR-0133c",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U11-ravi-PUSH80.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "held-clear: land PDF-ASSEMBLE-U11-ravi-PUSH80 PUSH80-BUILT->DONE (recorded IN_REVIEW->DONE cross-review in history; unknown lifecycle had no exit)",
+  "enqueued_at": 1797575997.5937836
+ },
+ {
+  "job_id": "SWEEP-0421",
+  "author": "ravi",
+  "files": [
+   "context/gitq.py",
+   "hq/team_ravi/context-20261218-0418__context__0418.md",
+   "hq/team_ravi/testb-20261218-0418__testb__0418.md"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
