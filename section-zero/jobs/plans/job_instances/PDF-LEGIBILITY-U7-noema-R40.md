@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U7-noema-R40
 type_version: 17
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'LEGIBILITY test round 40 unit-07 at v17: judge first chain-assembled unit-07 PDF plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf sha256 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09
   (identical bytes both ASSEMBLE copies, producer PDF-ASSEMBLE-U7-ravi-REG7 DONE), per-panel V43 pin min_caption_px 9 plus banned default-sans; 12 lettered panels, 0 silent, 4 pages. aspect: first-verdict
@@ -244,8 +244,18 @@ history:
 - '2026-12-18T12:15:57+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0545 fresh head 8f205dda scan 331 recent-round (1085 instances) movable Ravi seal 0 ravi no-side_review 0 PENDING 0 CLAIMABLE LEGIBILITY U7 pair pri7 RAISE10 U7 R23 pair HELD on legibility verdict, skill injected-body verified, sources 7/7 oid exact fresh, pair ravi identical input_sha not duplicated'
 - '2026-12-18T12:15:57+00:00 CLAIMED->RUNNING renders 4 pages width400 read cold cover score withheld captions legible phone size'
 - '2026-12-18T12:15:57+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U7-noema-R40/checklist.json 12/12 pass fail_count 0 verdict pass caption_px 8.06 normalised 21.77 vs V43 min 9 sole PatrickHand-Regular embedded subset pdf_sha 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09'
+- 2026-12-18T12:19:04+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0550 non-maker, seal sampled 5 claims 0 wrong renders cold: pair ravi-R40 SUBMITTED identical input_sha ff0912e9; checklist pdf_sha 7ca23f37 bound to ASSEMBLE-U7-ravi-REG7 record and sha256 recomputed from unit-07.pdf; 12/12 lettered panels pass fail_count 0 verdict pass panel_ids equal fill; caption_px 8.06 at width 400 normalised 21.77 vs V43 min 9 lettering PatrickHand-Regular not banned; renders viewed cold cover score withheld captions legible phone size (P1 house local map, P2 cabin/cottage, P6 material directions, P12 concept space) sole PatrickHand-Regular embedded subset
 held_since: ''
 seal_output: plans/job_instances/PDF-LEGIBILITY-U7-noema-R40/checklist.json
+side_review:
+  by: noema-pipeline-next0550
+  verdict: 'yes'
+  evidence: pair ravi-R40 SUBMITTED identical input_sha ff0912e9; checklist pdf_sha 7ca23f37 bound to ASSEMBLE-U7-ravi-REG7 record and sha256 recomputed from unit-07.pdf; 12/12 lettered panels pass fail_count 0 verdict pass panel_ids equal fill; caption_px 8.06 at width 400 normalised 21.77 vs V43 min 9 lettering PatrickHand-Regular not banned; renders viewed cold cover score withheld captions legible phone size (P1 house local map, P2 cabin/cottage, P6 material directions, P12 concept space) sole PatrickHand-Regular embedded subset
+  at: '2026-12-18T12:19:04+00:00'
+side_reviews:
+- by: noema-pipeline-next0550
+  verdict: 'yes'
+  at: '2026-12-18T12:19:04+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
