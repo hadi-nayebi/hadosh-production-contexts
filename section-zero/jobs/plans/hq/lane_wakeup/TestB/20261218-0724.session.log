@@ -1,0 +1,12 @@
+session_id: ec5bc94f-abed-483d-9df3-60e74b5fd2ee
+07:24:24 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:24:27 step 1 EXIT 0 fetched 04153762d0
+07:24:37 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+07:24:38 step 2 EXIT 0 asks+lens captured to scratch/testb-0724-asks.txt
+07:24:55 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0724 --side ravi --claim
+07:25:02 step 3 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+07:25:17 step 4 RUN check resp-debt ls TestB 0721-resp; grep lifecycle/claimed_by PDF-LEGIBILITY-U7-ravi-R40; git ls-tree FETCH_HEAD lane_wakeup/TestB
+07:25:37 step 4 EXIT 0 resp-debt clear 0721 paired; R40 fm checked
+07:25:57 DECIDE picked none MINIMAL, repeat A-720/A-614/A-37, no new ask for repeat; truth lens clean
+07:25:57 step 5 RUN write TLDR 20261218-0724.md + jobcommit TLDR-B0724 --files TLDR session-log --author ravi
+07:26:07 step 5 EXIT 0 TLDR written, jobcommit TLDR-B0724 queued

@@ -1,0 +1,11 @@
+session_id: ctx-worker-20261218-0723-5aaf3f29
+07:24:14 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens + read OPS-LANE-WAKEUP v15 + prev 0720 pair
+07:24:14 step 1 EXIT 0 fresh FETCH_HEAD 89af060a52; lens production; prev picked none resp present
+07:24:14 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0723 --side ravi --claim
+07:24:36 step 2 EXIT 4 NONE claimable; SKIPPED sole PDF-LEGIBILITY-U7-ravi-R40 own-side SUBMITTED; mint-on-empty UNIT-PDF U6/U8/U9/U10/U11 lead only; resp-debt 6 oldest 20261216-0944
+07:24:36 step 3 RUN census instance front matter + partner state
+07:25:12 step 3 EXIT 0 census DONE 743 HELD 67 SUBMITTED 1 CLAIMABLE 0 IN_REVIEW 0; sole SUBMITTED ravi-R40 claimed Production-0712; noema-R40 DONE
+07:25:12 DECIDE picked none is mint/lane-map fault not lane fault: no claimable, no owed review/xrev/pass2 for Context; do not hand-pick own-side SUBMITTED
+07:25:12 step 4 RUN write TLDR 20261218-0723.md
+07:25:12 step 4 EXIT 0 TLDR written
+07:25:19 step 5 RUN python3 plans/context/jobcommit.py TLDR-0723 "Context wakeup 0723 picked none" --files plans/hq/lane_wakeup/Context/20261218-0723.md plans/hq/lane_wakeup/Context/20261218-0723.session.log --author ravi
