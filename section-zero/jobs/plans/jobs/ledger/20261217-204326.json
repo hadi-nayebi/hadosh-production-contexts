@@ -1,0 +1,91 @@
+[
+ {
+  "job_id": "ENG-seal-20421939",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U14S4-ravi-REG15.files/submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U14S4-ravi-REG15.md",
+   "job_instances/PDF-SEG-CONTEXT-U14S4-ravi-REG15/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-CONTEXT-U14S4-ravi-REG15, context_pack, submit",
+  "enqueued_at": 1797558140.2590714
+ },
+ {
+  "job_id": "TLDR-B2038",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-2038.md",
+   "hq/lane_wakeup/TestB/20261217-2038.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2038 PDF-SEGMENT-U8-ravi-REG13 submitted",
+  "enqueued_at": 1797558148.7371466
+ },
+ {
+  "job_id": "GAPS-2036a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2069.lock",
+   "hq/inbox_ravi/r-2069.md",
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C110/C179 ESCALATED/FROZEN gate row32 (jobs.py local, A-564)",
+  "enqueued_at": 1797558156.3614588
+ },
+ {
+  "job_id": "TLDR-P2040",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2040.md",
+   "hq/lane_wakeup/Production/20261217-2040.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U14S4-ravi-REG15.files/submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U14S4-ravi-REG15.md",
+   "job_instances/PDF-SEG-CONTEXT-U14S4-ravi-REG15/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2040 PDF-SEG-CONTEXT-U14S4-ravi-REG15 sealed SUBMITTED checks 2/2",
+  "enqueued_at": 1797558173.5368571
+ },
+ {
+  "job_id": "TLDR-2031c",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py"
+  ],
+  "deletes": [],
+  "lines_added": 71,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-556 seal identity guard: jobs.py seal --by actor must equal claimed_by while claim fresh (RUNNING always, reseal past CLAIMED refused); batch_gate rule25 already landed 38c10b13e sweep, re-queued identical; plants jobs 591/591 batch_gate 216/216",
+  "enqueued_at": 1797558189.760996
+ }
+]

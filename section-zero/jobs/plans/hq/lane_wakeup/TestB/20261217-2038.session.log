@@ -1,0 +1,16 @@
+session_id: TestB-worker-20261217-2038-1ec6b47c
+20:38:26 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + previous 2033 pair
+20:38:26 step 1 EXIT 0 fresh head 1c8c60b30, previous resp exists
+20:38:44 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2038 --side ravi --claim
+20:39:01 step 2 EXIT 0 CLAIMED PDF-SEGMENT-U8-ravi-REG13, REVIEW-DEADLINE reassigned REG7+REG10 fallback, resp-debt 2
+20:39:24 step 3 RUN read history 6 files + instance fm + transcript + compartment unit id
+20:40:21 step 3 EXIT 0 history 6 files read, sources hash-match pins, transcript 15 beats B079.1-B082.8 in table order
+20:40:21 DECIDE 4 segments (sphere build / surface-only / readable steps gender+plurality / silent English reveal), 15 panels one per beat distinct picture, no consolidation; boundaries at world/idea turns, reveal plant+pullback kept together
+20:40:21 step 4 RUN write segments.json + submit.md, run 3 deliverable checks verbatim
+20:40:33 step 4 EXIT 0 checks 3/3 exit 0, 4 segments 15 panels
+20:40:33 step 5 RUN asks.py seen/open/lens + owed counts
+20:41:36 step 6 RUN python3 plans/core/jobs/jobs.py seal PDF-SEGMENT-U8-ravi-REG13 --output plans/job_instances/PDF-SEGMENT-U8-ravi-REG13/segments.json --by TestB-2038
+20:41:36 step 5 EXIT 0 asks seen/open 66 lines, lens communication, added A-565 boundary-line home
+20:41:37 step 6 EXIT 0 SUBMITTED, ENG-COMMIT QUEUED ENG-seal-20413660
+20:42:27 step 7 RUN write TLDR 20261217-2038.md + jobcommit TLDR-B2038
+20:42:27 step 7 EXIT 0 TLDR written

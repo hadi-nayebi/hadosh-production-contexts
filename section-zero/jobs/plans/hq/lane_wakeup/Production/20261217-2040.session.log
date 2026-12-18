@@ -1,0 +1,23 @@
+session_id: prod-worker-2040-20261217
+20:40:19 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+20:40:20 step 1 EXIT 128 fatal: shallow file has changed since we read it 
+20:40:20 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+20:40:21 step 2 EXIT 0 seen 
+20:40:21 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+20:40:21 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+20:40:21 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+20:40:21 step 4 EXIT 0 growth 
+20:40:21 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2040 --side ravi --run-kind production --claim
+20:40:37 step 5 EXIT 0 kill-scan undecided OPS-LANE-RESPOND-noema-R12: side=noema scanner side=ravi past kill_at 2026-12-17T23:46:28+00:00 — owner side kills its own (r-1294) kill-scan undecided OPS-LANE-RESPOND-noema-R13
+20:40:55 step 6 RUN read instructions+history+instance+sources
+20:40:55 step 6 EXIT 0 instance+sources+history read
+20:42:07 step 7 RUN write context_pack.md+submit.md
+20:42:07 step 7 EXIT 0 pack 4783B
+20:42:07 step 8 RUN deliverable checks (pdf_checks context + purpose grep; container_checks note)
+20:42:19 step 8 EXIT 0 checks 2/2 PASS
+20:42:19 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U14S4-ravi-REG15 --by Production-2040 --output plans/job_instances/PDF-SEG-CONTEXT-U14S4-ravi-REG15/context_pack.md
+20:42:52 step 9 EXIT 0 sealed SUBMITTED ENG-seal-20421939 queued own 1.8
+20:42:52 step 10 RUN write TLDR 20261217-2040.md
+20:42:52 step 10 EXIT 0 TLDR written
+20:42:52 step 11 RUN python3 plans/context/jobcommit.py TLDR-P2040 ... --author ravi
+20:42:53 step 11 EXIT 0 jobcommit queued TLDR-P2040

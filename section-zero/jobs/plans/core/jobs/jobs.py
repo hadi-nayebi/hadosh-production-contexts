@@ -19,7 +19,7 @@ Subcommands (all local file operations; committing is left to the caller / pushe
                                              ESCALATED -> INVALIDATED kills with --note reason (BACKLOG-W2)
   check     INSTANCE --changed f1,f2 [--before-dir D --after-dir D]
                                              deterministic commit check: files == target_files, JSON diff inside target_paths
-  seal      INSTANCE --output PATH           CLAIMED/RUNNING -> SUBMITTED; stamps done_at, own_minutes; prints the git stamp
+  seal      INSTANCE --output PATH [--by ACTOR]  CLAIMED/RUNNING -> SUBMITTED (actor must be claimed_by while fresh, A-556); stamps done_at, own_minutes
   step      INSTANCE LABEL                   stamp a worker step start on the instance (C410); seal validates stamps
   review    INSTANCE --by W --verdict yes|no --evidence TEXT
                                              SUBMITTED/SEALED -> DONE, or REJECTED + mints <id>-R; stamps reviewed_at, review_wait_minutes (D15).
@@ -174,7 +174,7 @@ def bucket(m):
         if m <= b: return b
     raise SystemExit(f"estimate {m} min > 60: split the type first")
 
-def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudication=False, via_review=False, via_claim=False, via_seal=False, via_readiness=False, via_in_review=False, via_terminal=False, via_pending=False, via_running=False, via_kill=False, via_failed=False, via_invalidate=False, via_cancel=False):
+def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudication=False, via_review=False, via_claim=False, via_seal=False, via_readiness=False, via_in_review=False, via_terminal=False, via_pending=False, via_running=False, via_kill=False, via_failed=False, via_invalidate=False, via_cancel=False, via_escalate=False, via_frozen=False):
     old = fm.get("lifecycle") or "PLANNED"
     # queueR222: BLOCKED->CLAIMABLE only through reactivate --change, never plain state
     # GAPS-0336 C193: KILLED->SUBMITTED only through unkill (seal evidence gated), never plain state
@@ -296,6 +296,23 @@ def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudicat
     # INVALIDATED "upstream <id> cancelled".
     if new == "CANCELLED" and not via_cancel:
         raise SystemExit(f"{fm.get('instance_id')}: CANCELLED is a cancel hand-off — use cancel <id> --reason TEXT so transitive dependents cascade and readiness re-runs")
+    # GAPS-2036 C110/C179: ESCALATED is an engine escalation hand-off,
+    # never plain state; FROZEN has no engine mover at all. Census
+    # 2026-12-17 20:36: 995 instances ESCALATED 31 (53 history moves,
+    # readiness producer-held-twice + reactivate killed-twice only),
+    # FROZEN 0 ever, no mover/caller. Plain noted state HELD/KILLED/
+    # FAILED->ESCALATED and PENDING/CLAIMABLE->FROZEN were ALLOWED
+    # (planted): no chain_strikes/killed_count check, and the state CLI
+    # copies --note into held_on only for HELD/BLOCKED, so held_on
+    # stayed stale -- an escalated/frozen job naming no exact input or
+    # owner (C179), silently unreleasable. Only readiness()/reactivate()
+    # (via_escalate) land ESCALATED; via_frozen is reserved for a future
+    # freeze engine stamping owner/thaw condition, like via_terminal.
+    # Manual waits stay HELD/BLOCKED --note (held_on copied).
+    if new == "ESCALATED" and not via_escalate:
+        raise SystemExit(f"{fm.get('instance_id')}: ESCALATED is an engine escalation hand-off — plain state would fake producer-held-twice/killed-twice with stale held_on; use state HELD --note <exact input> for a manual wait, readiness/reactivate escalate on evidence")
+    if new == "FROZEN" and not via_frozen:
+        raise SystemExit(f"{fm.get('instance_id')}: FROZEN has no engine mover yet — plain state would park it with stale held_on and no thaw owner; use state HELD --note <exact input> so held_on names what is waited on")
     if new in ("DONE", "REJECTED") and not (via_review or via_adjudication):
         raise SystemExit(f"{fm.get('instance_id')}: {new} is a review verdict — use review --by <Lane>-agent --verdict {'yes' if new == 'DONE' else 'no'} --evidence TEXT so the stamp (and redo) lands on the instance")
     if new in ("KILLED", "INVALIDATED", "CANCELLED", "FAILED",
@@ -1345,7 +1362,7 @@ def readiness(root="."):
             if prod_held and fm["lifecycle"] == "HELD":
                 fm["chain_strikes"] = fm.get("chain_strikes", 0) + 1
                 if fm["chain_strikes"] >= 2:
-                    move(fm, "ESCALATED", "producer held twice: " + ",".join(prod_held)); write(p, fm, body); continue
+                    move(fm, "ESCALATED", "producer held twice: " + ",".join(prod_held), via_escalate=True); write(p, fm, body); continue
                 write(p, fm, body)
             if fm["lifecycle"] == "PENDING":
                 move(fm, "HELD", "waiting " + ",".join(missing + [s["path"] for s in srcs]))
@@ -1704,9 +1721,35 @@ def stamp_step(iid, label):
     write(p, fm, body)
     return stamps[-1]
 
-def seal(iid, output):
+def seal(iid, output, by=None):
     output = jobs_rel(output)
     p = inst_path(iid); fm, body = read(p)
+    # A-556 (Context 2025, PDF-SEG-DRAFT-U13S8-noema-REG10): seal took no
+    # actor, so a second executor (noema-pipeline-next2145, 01:26:23Z)
+    # sealed over the lane's fresh claim (01:26:09Z) and the worker's own
+    # seal then refused SUBMITTED->SUBMITTED. The sealing actor (--by, or
+    # SZ_WORKER/SZ_ACTOR) must be the claimer while the claim is fresh
+    # (kill_at not passed; unknown kill_at = fresh, fail closed), and
+    # always once RUNNING (past CLAIMED by another actor). No actor named
+    # keeps legacy lane seals working; batch_gate enforces the same
+    # claimed_by identity at landing for actor-less copies.
+    _actor = by or os.environ.get("SZ_WORKER") or os.environ.get("SZ_ACTOR") or ""
+    if fm.get("lifecycle") not in ("CLAIMED", "RUNNING"):
+        raise SystemExit(f"seal {iid} refused: lifecycle {fm.get('lifecycle')} claimed_by "
+                         f"{fm.get('claimed_by')!r} — only the claimer's CLAIMED/RUNNING run seals (A-556)")
+    if _actor and fm.get("claimed_by") and _actor != fm["claimed_by"]:
+        _fresh = True
+        try:
+            _ka = parse_t(fm["kill_at"]) if fm.get("kill_at") else None
+            if _ka is not None:
+                if _ka.tzinfo is None: _ka = _ka.replace(tzinfo=dt.timezone.utc)
+                _fresh = now() <= _ka
+        except Exception:
+            _fresh = True
+        if fm.get("lifecycle") == "RUNNING" or _fresh:
+            raise SystemExit(f"seal {iid} refused: sealing actor {_actor!r} != claimed_by "
+                             f"{fm['claimed_by']!r} with a fresh claim (claimed_at {fm.get('claimed_at')}, "
+                             f"kill_at {fm.get('kill_at')}) — another executor owns this run (A-556)")
     # watchdog1153 (r-1050 shared seal-evidence): lifecycle must never say
     # SUBMITTED while a non-note deliverable is absent from the tree — the
     # U10 ravi R4 seal landed with no pdf/record. hq_note is exempt: the
@@ -1726,7 +1769,7 @@ def seal(iid, output):
             f"Film-Delta: <none|what>\nSystem-Delta: <none|what>\nSeal-Output: {output}\nSeal-Review: pending\n"
             f"Own-Minutes: {fm['own_minutes']}\nSchema-Version: 1")
 
-def cli_seal(iid, output, runner=subprocess.run):
+def cli_seal(iid, output, by=None, runner=subprocess.run):
     """ENGPIN (XREV-0651: PDF-LEGIBILITY-U8-noema-R6 sealed SUBMITTED with its five
     page renders only on the maker VM; the seal auto-commit carried the instance
     .md alone). The CLI seal now queues ONE commit holding the instance AND every
@@ -1737,7 +1780,7 @@ def cli_seal(iid, output, runner=subprocess.run):
     SUBMITTED for outputs that are not queued for git."""
     import pinned_checks as _pc
     p = inst_path(iid); before = open(p, "rb").read()
-    out = seal(iid, output)
+    out = seal(iid, output, by=by)
     files, missing = _pc.seal_manifest(read(p)[0], os.getcwd())
     def _restore(why):
         with open(p, "wb") as fh: fh.write(before)
@@ -2109,7 +2152,7 @@ def reactivate(iid, change):
     if fm.get("lifecycle") not in ("KILLED", "ESCALATED", "BLOCKED", "FAILED", "HELD"):
         raise SystemExit(f"reactivate {iid}: lifecycle {fm.get('lifecycle')} is not KILLED/ESCALATED/BLOCKED/FAILED/HELD — plain state moves stay refused")
     if fm.get("killed_count", 0) >= 2 and fm.get("lifecycle") == "KILLED":
-        move(fm, "ESCALATED", "killed twice"); write(p, fm, body); raise SystemExit(f"{iid} killed twice -> ESCALATED: diagnose type vs input")
+        move(fm, "ESCALATED", "killed twice", via_escalate=True); write(p, fm, body); raise SystemExit(f"{iid} killed twice -> ESCALATED: diagnose type vs input")
     fm.setdefault("attempt_history", []).append({"id": iid, "by": fm.get("claimed_by"), "at": iso(now()), "verdict": "killed/reactivated", "cause": change})
     for k in ("claimed_by", "claimed_at", "claimed_head", "kill_at", "skill_path", "skill_sha", "style_sha", "step_stamps", "step_stamps_missing"): fm.pop(k, None)  # GAPS-0836 fresh timeline per attempt  # TLDR-1232: stale claimed_head would duplicate/refuse next claim
     fm["attempts"] = fm.get("attempts", 0) + 1; fm.setdefault("changes", []).append(change)
@@ -2508,7 +2551,8 @@ def selftest():
         ok += expect_fail(move, _wr, _new)                                               # reasonless wait refused
         ok += expect_fail(move, _wr, _new, "   ")                                        # whitespace-only refused
         assert _wr["lifecycle"] == _old and _wr["history"] == []; ok += 1               # refusal mutates nothing
-        move(_wr, _new, "waiting PDF-ASSEMBLE-U6-ravi-PROD"); assert _wr["lifecycle"] == _new and "waiting PDF-ASSEMBLE" in _wr["history"][-1]; ok += 1  # noted succeeds
+        _wkw = {"ESCALATED": {"via_escalate": True}, "FROZEN": {"via_frozen": True}}.get(_new, {})
+        move(_wr, _new, "waiting PDF-ASSEMBLE-U6-ravi-PROD", **_wkw); assert _wr["lifecycle"] == _new and "waiting PDF-ASSEMBLE" in _wr["history"][-1]; ok += 1  # noted succeeds (engine flag for ESCALATED/FROZEN, GAPS-2036)
     # BACKLOG-W2: ESCALATED exits — rehold to HELD (exact held_on note, strikes reset)
     # and kill to INVALIDATED with reason; reasonless both refused, nothing mutated.
     _er = {"instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}
@@ -2596,6 +2640,17 @@ def selftest():
         ok += expect_fail(move, _cm, "CANCELLED", "story order: superseded")
         assert _cm["lifecycle"] == _old and _cm["history"] == []; ok += 1
         move(_cm, "CANCELLED", "story order: superseded", via_cancel=True); assert _cm["lifecycle"] == "CANCELLED"; ok += 1
+    # GAPS-2036 C110/C179: ESCALATED only via readiness/reactivate; FROZEN reserved
+    for _old, _new, _kw in (("HELD", "ESCALATED", {"via_escalate": True}),
+                            ("KILLED", "ESCALATED", {"via_escalate": True}),
+                            ("FAILED", "ESCALATED", {"via_escalate": True}),
+                            ("PENDING", "FROZEN", {"via_frozen": True}),
+                            ("CLAIMABLE", "FROZEN", {"via_frozen": True})):
+        _em = {"instance_id": "ESCFROZMARK", "lifecycle": _old, "history": [], "held_on": "stale"}
+        ok += expect_fail(move, _em, _new)
+        ok += expect_fail(move, _em, _new, "plain note: escalate/freeze it")
+        assert _em["lifecycle"] == _old and _em["history"] == [] and _em["held_on"] == "stale"; ok += 1
+        move(_em, _new, "engine hand-off", **_kw); assert _em["lifecycle"] == _new; ok += 1
     _hr = {"instance_id": "HELDREACT", "lifecycle": "HELD", "history": []}
     move(_hr, "CLAIMABLE", "attempt 2: changed", via_reactivate=True); assert _hr["lifecycle"] == "CLAIMABLE"; ok += 1  # HELD reactivate not blocked by readiness gate
     ok += expect_fail(reactivate, "C", "")                                                   # no unchanged re-run
@@ -2679,8 +2734,11 @@ def selftest():
     assert jobs_rel("plans/plans/job_instances/A/submit.md") == "plans/job_instances/A/submit.md"; ok += 1  # GAPS-0336 C114 doubled prefix collapsed
     assert jobs_rel("plans/plans/plans/x.md") == "plans/x.md" and jobs_rel("job_instances/A/x.md") == "job_instances/A/x.md"; ok += 1  # triple collapses, non-plans relative kept
     assert jobs_rel("/w/forward-1/repo/section-zero/jobs/plans/job_instances/A/a.json", "/w/forward-1/repo/section-zero/jobs") == "plans/job_instances/A/a.json"; ok += 1  # lane tree prefix stripped
-    seal("SEALGATE", _a2)
-    assert read(inst_path("SEALGATE"))[0]["lifecycle"] == "SUBMITTED"; ok += 1  # present deliverable seals
+    ok += expect_fail(seal, "SEALGATE", _a2, "noema-pipeline-next2145")  # A-556: other actor, fresh claim refused
+    assert read(inst_path("SEALGATE"))[0]["lifecycle"] == "CLAIMED"; ok += 1  # refused other-actor seal leaves claim intact
+    seal("SEALGATE", _a2, by="w1")
+    assert read(inst_path("SEALGATE"))[0]["lifecycle"] == "SUBMITTED"; ok += 1  # present deliverable seals (claimer)
+    ok += expect_fail(seal, "SEALGATE", _a2, "w1")  # A-556: reseal past CLAIMED refused, named lifecycle
     assert read(inst_path("SEALGATE"))[0]["seal_output"] == "plans/job_instances/SEALGATE/out.txt"; ok += 1  # no cwd prefix stored
     # GAPS-0336 C193: false-killed sealed instance returns only via unkill+evidence+reason
     _fm, _b = read(inst_path("SEALGATE")); _fm["lifecycle"] = "KILLED"; write(inst_path("SEALGATE"), _fm, _b)
@@ -3324,7 +3382,7 @@ def main():
     x = s.add_parser("claim"); x.add_argument("instance"); x.add_argument("--by", required=True)
     x = s.add_parser("state"); x.add_argument("instance"); x.add_argument("new"); x.add_argument("--note", default="")
     x = s.add_parser("check"); x.add_argument("instance"); x.add_argument("--changed", required=True); x.add_argument("--before-dir"); x.add_argument("--after-dir")
-    x = s.add_parser("seal"); x.add_argument("instance"); x.add_argument("--output", required=True)
+    x = s.add_parser("seal"); x.add_argument("instance"); x.add_argument("--output", required=True); x.add_argument("--by", default=None, help="sealing actor; must equal claimed_by while the claim is fresh (A-556)")
     x = s.add_parser("step"); x.add_argument("instance"); x.add_argument("label")
     x = s.add_parser("run-checks", help="ENGPIN: rerun deliverable checks against the PINNED sources")
     x.add_argument("instance"); x.add_argument("--live", action="store_true", help="read the working tree instead of the pins (named in output)")
@@ -3349,7 +3407,7 @@ def main():
         for _k in ("fill", "output", "before_dir", "after_dir"):  # keep caller-relative paths valid across the chdir
             if getattr(a, _k, None): setattr(a, _k, os.path.abspath(getattr(a, _k)))
     if a.cmd == "seal" and not a.no_commit and not os.environ.get("SZ_MINT_NO_COMMIT"):
-        ensure_root(); print(cli_seal(a.instance, a.output)); return   # ENGPIN: outputs ride the seal commit
+        ensure_root(); print(cli_seal(a.instance, a.output, by=a.by)); return   # ENGPIN: outputs ride the seal commit
     if a.cmd in ENG_COMMIT_CMDS and not a.no_commit and not os.environ.get("SZ_MINT_NO_COMMIT"):
         ensure_root(); _before = inst_snapshot(); _rc = 0
         try:
@@ -3392,7 +3450,7 @@ def _run(a):
     elif a.cmd == "check":
         e = check(a.instance, a.changed.split(","), a.before_dir, a.after_dir)
         print("\n".join(e) or "CHECK PASS"); sys.exit(1 if e else 0)
-    elif a.cmd == "seal": print(seal(a.instance, a.output))
+    elif a.cmd == "seal": print(seal(a.instance, a.output, by=a.by))
     elif a.cmd == "step":
         _e = stamp_step(a.instance, a.label); print(f"STEP {a.instance} {_e['step']} {_e['at']}")
     elif a.cmd == "run-checks":
