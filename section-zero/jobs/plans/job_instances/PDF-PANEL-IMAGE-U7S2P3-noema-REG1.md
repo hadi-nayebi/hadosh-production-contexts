@@ -237,6 +237,12 @@ critique:
     sources exist naming P3. Cannot run or approve unchanged; owner must fix same-input standards pin/version intent and reactivation path before claimable.'
   side: ravi
   pass2_by_fallback: true
+- pass: 4
+  by: Execute
+  at: '2026-12-18T13:53:57+00:00'
+  verdict: flagged
+  note: 'Execute 0846 critique pass4: audit C1 source missing draft.json+briefs/P3.txt+briefs/P3.prompt.txt under PDF-SEG-DRAFT-U7S2-ravi-PROD; C3 paired ravi REG1 pins STANDARDS.draft.json at different sha; C9 pinned v9<current v13; C43 held_since None; C51 no skill pin (convention sha 47434c0c59c6). CLAIMABLE but unrunnable as minted; owner lead remint/repin, lane does not hand-edit.'
+  side: noema
 attempt_history:
 - id: PDF-PANEL-IMAGE-U7S2P3-noema-REG1
   by: Forward-0318
