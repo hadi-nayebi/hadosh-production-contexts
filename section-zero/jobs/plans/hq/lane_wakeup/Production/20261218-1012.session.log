@@ -1,0 +1,37 @@
+session_id: prod-worker-20261218-1012-124672-1797606753
+10:12:46 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+10:12:46 step 1 EXIT 0 seen 
+10:12:46 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+10:12:47 step 2 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+10:12:47 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+10:12:47 step 3 EXIT 0 communication 
+10:13:11 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1012 --side ravi --run-kind production --claim
+10:13:25 step 4 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. Revi
+10:13:42 step 5 RUN python3 -c 
+import glob,re,collections
+prod=collections.Counter(); test=collections.Counter(); rows=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read(4000)
+ fm=t.split('---')[1] if t.startswith('---') and t.count('---')>=2 else ''
+ def g(k):
+  m=re.search(rf'^{k}: *(.+)$',fm,re.M); return m.group(1).strip().strip(chr(39)+chr(34)) if m else ''
+ lc,rk=g('lifecycle'),g('run_kind')
+ (prod if rk=='production' else test)[lc]+=1
+ if lc in ('PENDING','CLAIMABLE','CLAIMED','SUBMITTED','IN_REVIEW') : rows.append((rk,lc,f,g('claimed_by'),g('type_id')))
+print('production',dict(prod)); print('test/other',dict(test))
+for r in sorted(rows): print(r)
+
+10:13:42 step 5 EXIT 0 production {} test/other {'': 1102, 'DONE': 5} 
+10:13:42 step 6 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch:$?; git log -1 --format='%H %s' FETCH_HEAD; git ls-tree -r --name-only FETCH_HEAD -- section-zero/jobs/plans/hq/lane_wakeup/Production/ | grep -E '20261218-(1001|1007)' ; echo ---; git show FETCH_HEAD:section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-1007-resp.md 2>&1 | head -20
+10:13:45 step 6 EXIT 0 fetch:0 4841f0374fd0381b8b27775e61d8a8cbfd710fda batch 10:13:22: 1 jobs (+38 -0 lines, 4 files) section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-1001-resp.md section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-1001.md secti
+10:14:12 step 7 RUN census grep lifecycle/run_kind/claimed_by first occurrence per instance
+10:14:13 step 7 EXIT 0 production {'DONE': 266, 'REJECTED': 5, 'INVALIDATED': 10, 'HELD': 37, 'CANCELLED': 5} test/other {'DONE': 492, 'INVALIDATED': 220, 'REJECTED': 22, 'KILLED': 18, 'HELD': 9, 'CANCELLED': 21, 'IN_REVIEW': 1, 'BLOCKED': 1} ('test', 'IN_REVIEW'
+10:15:28 step 8 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind MINT --resp production --concept C319 --what clear BLOCKED PDF-FRESH-CHECK-U6-ravi-R49: blind check matches raise10 in minted PDF filename unit-06-raise10-ravi-r21.pdf; narrow blind regex to path segments or delete+remint R49 pair under neutral PDF filename same sha (never hand-repair), then rerun both copies --evidence Production 1012 lane_wake exit 3 NONE claimable review-instead noema-R49; census production DONE266 HELD37 claimable0 submitted0, test IN_REVIEW1 noema-R49 BLOCKED1 ravi-R49 held_on blind exit1 source leaks raise10 filename, report/status/note exit0 done 0.462; fresh 4841f0374fd0
+10:15:28 step 8 EXIT 0 A-886 
+10:15:28 step 9 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp production --concept C407 --what repair Production 1007 resp (exit: none, a1-a3 routed, no lesson/diagnosis) before it lands; paired resp exit pass+lesson or fail+diagnosis, gates exit 0; close resp-debt 0110/0223/0446 --evidence Production 1012 lane_wake exit 3 NONE claimable resp-debt 3 oldest 20261218-0110; fresh 4841f0374fd0 has 1001 TLDR+resp+log and 1007 TLDR+log no resp, local 1007-resp exit: none; production DONE266 HELD37
+10:15:28 step 9 EXIT 0 A-887 
+10:15:38 step 10 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr | wc/grep counts
+10:15:38 step 10 EXIT 0 lines=151 repeated=148
+10:16:14 DECIDE picked none exit3 caught up; cross-review noema-R49 and BLOCKED ravi-R49 routed in actions, no MINT for production coverage
+10:16:59 step 11 RUN python3 plans/context/jobcommit.py TLDR-P1012 Production-1012-wakeup-picked-none-caught-up --files plans/hq/lane_wakeup/Production/20261218-1012.md plans/hq/lane_wakeup/Production/20261218-1012.session.log plans/hq/asks.jsonl --author ravi
+10:17:00 step 11 EXIT 0 2026-12-18 10:17:00 QUEUED TLDR-P1012 catalog/done (rowless): Production 1012 wakeup picked none caught up (3 files, depth 1) 
