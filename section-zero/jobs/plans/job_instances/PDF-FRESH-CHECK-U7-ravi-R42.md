@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U7-ravi-R42
 type_version: 13
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R42 v13, unit-07: independently score the first chain-assembled blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf (sha256 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09)
   produced by DONE PDF-ASSEMBLE-U7-ravi-REG7 (cover score/changes/gaps withheld, pdf_checks assembled --pages 4 --refuse-maker-score PASS, fonts PatrickHand-Regular only, PDF-LEGIBILITY-U7-noema-R40 DONE
@@ -185,6 +185,7 @@ history:
 - 2026-12-18T12:55:40+00:00 CLAIMED->RUNNING
 - 2026-12-18T12:55:40+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U7-ravi-R42/fresh_status_7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09.json
 - 2026-12-18T12:57:40+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-18T13:01:22+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next0585 sample5 0 wrong
 held_since: ''
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T13:11:17+00:00'
@@ -198,6 +199,12 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-18T12:57:40+00:00'
+review:
+  by: noema-pipeline-next0585
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong viewed cold rendered PDF sha256 7ca23f37 verified: T1 FAIL P7 caption omits houseboat cutter patrol sentences, V5 FAIL typed PatrickHand captions below plates zero hand-lettered balloons, V44 PASS sole PatrickHand-Regular embedded subset pdffonts, P7 FAIL boats coloured steps houseboat cutter patrol unidentifiable unlabelled, P12 FAIL many coloured directions radiate unlabelled thirteen anchors cannot be counted; check/status/submit bound pdf sha done 0.643 recomputed 18/28 standards 10 pass 6 fail panels 8 pass 4 fail off equals FAIL ids panels without visual none; pins sha256 recomputed transcript e53c4aa8 standards 183d4a33 segments d0439df6 panel_map dd5c3515 record cf27650f exact dep ASSEMBLE-U7-ravi-REG7 DONE record pdf_sha bound; blind maker TestB-0750 absent chain_makers side-review yes TestB-agent cover score withheld; skill_sha f8e7dc10 injected-body verified; verdict yes'
+  at: '2026-12-18T13:01:22+00:00'
+reviewed_at: '2026-12-18T13:01:22+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
