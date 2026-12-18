@@ -6159,3 +6159,9 @@
 {"ev": "add", "id": "A-985", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "production", "what": "Strip panel codes and tiny in-image labels at assemble/panel layer; put captions override in RAISE10 target_files so the raise rebuilds from git", "evidence": "TestB 1447 PDF-RAISE10-U6-ravi-R28 captions stripped beat codes 0 left, but P1-P10 codes drawn by build_unit_pdf.py and tiny labels baked in P1 art remain, captions json only in scratch testb1447-captions.json not target_files", "concept": "C318", "ts": "2026-12-18T19:51:20Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T19:51:29Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-18T19:51:29Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T19:53:34Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T19:53:34Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T19:53:55Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T19:53:56Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T19:54:05Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T19:54:06Z"}

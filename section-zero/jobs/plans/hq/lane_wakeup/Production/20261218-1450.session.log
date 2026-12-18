@@ -1,0 +1,20 @@
+session_id: prod-worker-20261218-1450-1797623454
+14:50:19 step 1 RUN date; ls OPS-LANE-WAKEUP.md asks.py lane_wake.py
+14:50:19 step 1 EXIT 0 20261218-1450 files present
+14:50:30 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md; git fetch origin muse/sz-jobs
+14:50:33 step 2 EXIT 128 fetch shallow.lock held by another process; OPS-LANE-WAKEUP v15 read
+14:51:00 step 3 RUN ls -t plans/hq/lane_wakeup/Production; asks.py seen/open/lens --job sz-prod-lane-tldr
+14:51:01 step 3 EXIT 0 prev 1447+resp present; seen; open 183 REPEATED; lens truth
+14:51:10 step 4 RUN cat 20261218-1447.md and 20261218-1447-resp.md
+14:51:10 step 4 EXIT 0 1447 picked none exit4; resp exit: none a1-a5 routed
+14:51:20 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1450 --side ravi --run-kind production --claim
+14:51:26 step 5 EXIT 4 NONE claimable; SKIPPED PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R and PDF-RAISE10-U6-noema-R28 side noema != ravi; ESCALATION resp-debt debt=3 oldest 20261218-0110
+14:52:00 step 6 RUN python3 census production frontmatter + R28/R29/R16/REG11; git fetch; ls resp-debt stamps
+14:52:02 step 6 EXIT 0 production DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted0; ravi-R28 SUBMITTED TestB-1447, noema-R28 CLAIMABLE, R29/R16 PENDING both sides, ravi-REG11 DONE noema-REG11-R CLAIMABLE; fresh git bf475f61af; 0110/0223/0446 have no -resp
+14:52:20 step 7 RUN asks.py open count + grep A-949/A-976/A-979/A-981
+14:52:20 step 7 EXIT 0 183 open all REPEATED; A-949/A-976/A-979/A-981 already open
+14:52:40 DECIDE picked none exit4; production caught up HELD37 C173 calibration; no production MINT ask; no new ask, same classes already open
+14:52:50 step 8 RUN write TLDR 20261218-1450.md
+14:52:50 step 8 EXIT 0 TLDR written, critique pass1 bound lines once, pass2 streams/asks/lens present
+14:53:00 step 9 RUN python3 plans/context/jobcommit.py TLDR-P1450 Production-1450-picked-none --files plans/hq/lane_wakeup/Production/20261218-1450.md plans/hq/lane_wakeup/Production/20261218-1450.session.log plans/hq/asks.jsonl --author ravi
+14:53:10 step 9 EXIT 0 queued TLDR-P1450 (see jobcommit output)
