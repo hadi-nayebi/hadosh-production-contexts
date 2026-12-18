@@ -1,0 +1,50 @@
+[
+ {
+  "job_id": "ASKCLOSE-1412",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "close 10 manifesto asks with landed evidence A-289 A-448 A-466 A-569 A-603 A-698 A-819 A-906 A-931 A-290",
+  "enqueued_at": 1797620922.4324002
+ },
+ {
+  "job_id": "NOTE-1410",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2261.lock",
+   "hq/inbox_ravi/r-2261.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-2261 dashboard 14:01 decisions to Noema",
+  "enqueued_at": 1797620937.8934283
+ },
+ {
+  "job_id": "SWEEP-1409",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-1407__testb__1407.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

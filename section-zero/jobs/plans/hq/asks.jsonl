@@ -6029,3 +6029,19 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T19:05:58Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T19:05:59Z"}
 {"ev": "add", "id": "A-974", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "truth", "what": "S1/S2/S6 red claimable r0/n0 run 0 review 1, wait 27m vs work 10m, 37 waits over 30m, ledger behind 2: side-review RESPOND-ravi-R15-R, cross-review RAISE10 U10-noema-R27, mint owed LANE-WAKEUP/LANE-RESPOND/RAISE10/UNIT-PDF/APPLY/FINAL100/STAMP80 copies both sides in parallel, close or answer designs D9/D30/D31/D32/D34, reconcile ledger 53 vs instances 55", "evidence": "compute 14:01 git 0348c17512 stars53 instances55 grad9 held43->39 blocked0 escalated0 reservoir51 picked6/60m 1/15m run0 review1 queue4; n-2953/n-2954/n-2955 R27 pair done/in-review, RESPOND seal no side_review", "concept": "C236", "ts": "2026-12-18T19:06:37Z"}
+{"ev": "close", "id": "A-289", "evidence": "commit 4b564e5185 graduated_version synced; check_types 0 defects 2026-12-18 14:1x EST", "ts": "2026-12-18T19:08:16Z"}
+{"ev": "close", "id": "A-569", "evidence": "commit 4b564e5185 PANEL-IMAGE graduated_version 11 SEG-IMAGE 12 stamped; check_types 0 defects", "ts": "2026-12-18T19:08:17Z"}
+{"ev": "close", "id": "A-603", "evidence": "commit 4b564e5185 SEG-DRAFT graduated_version 18 stamped; check_types 0 defects", "ts": "2026-12-18T19:08:19Z"}
+{"ev": "close", "id": "A-906", "evidence": "commit 86e0c50eed TLDR-1035a landed batch 11:08 EST gitq LOG verified", "ts": "2026-12-18T19:08:20Z"}
+{"ev": "close", "id": "A-931", "evidence": "instance PDF-RAISE10-U7-ravi-R25 DONE side_review yes TestB-agent", "ts": "2026-12-18T19:08:21Z"}
+{"ev": "close", "id": "A-448", "evidence": "instance PDF-FRESH-CHECK-U10-noema-R14 REJECTED stale claim cleared", "ts": "2026-12-18T19:08:28Z"}
+{"ev": "close", "id": "A-466", "evidence": "instance PDF-FRESH-CHECK-U12-ravi-R101 REJECTED and PDF-FRESH-CHECK-U11-noema-R18 REJECTED", "ts": "2026-12-18T19:08:28Z"}
+{"ev": "close", "id": "A-290", "evidence": "instance PDF-FRESH-CHECK-U6-ravi-R49 DONE pair stable", "ts": "2026-12-18T19:08:28Z"}
+{"ev": "close", "id": "A-698", "evidence": "plans/job_types/_plan_jobs/STAR_LEDGER.md FRESH-CHECK 5/5 confirmation yes graduated yes generated 2026-12-18T18:50Z", "ts": "2026-12-18T19:08:33Z"}
+{"ev": "close", "id": "A-819", "evidence": "plans/job_types/_plan_jobs/STAR_LEDGER.md regenerated 2026-12-18T18:50Z stars 55 RAISE10 5/5 counted", "ts": "2026-12-18T19:08:34Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T19:08:34Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T19:08:35Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T19:09:15Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T19:09:16Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T19:09:28Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T19:09:28Z"}
