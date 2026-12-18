@@ -1,0 +1,83 @@
+[
+ {
+  "job_id": "MINT-PDF-PANEL-IMAGE-u4p2-P2-ravi-CAL2",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-CAL2.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-PANEL-IMAGE-u4p2-P2-ravi-CAL2",
+  "enqueued_at": 1797560619.2020435
+ },
+ {
+  "job_id": "MINT-PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL2",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL2.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL2",
+  "enqueued_at": 1797560625.0808947
+ },
+ {
+  "job_id": "MINT-PDF-PANEL-IMAGE-u4p2-P4-ravi-CAL2",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P4-ravi-CAL2.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-PANEL-IMAGE-u4p2-P4-ravi-CAL2",
+  "enqueued_at": 1797560629.6808414
+ },
+ {
+  "job_id": "MINT-PDF-SEG-DRAFT-U4S1-ravi-CAL2",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 27,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-DRAFT-U4S1-ravi-CAL2",
+  "enqueued_at": 1797560634.9156642
+ },
+ {
+  "job_id": "TLDR-2106b",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U14S4-ravi-REG15.md",
+   "job_instances/PDF-SEGMENT-U8-ravi-REG13.md"
+  ],
+  "deletes": [],
+  "lines_added": 69,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "stream4+5 check-review fallback REG13 SEGMENT U8 + REG15 SEG-CONTEXT U14S4 past 30m deadline, checks green, DONE",
+  "enqueued_at": 1797560640.355269
+ }
+]
