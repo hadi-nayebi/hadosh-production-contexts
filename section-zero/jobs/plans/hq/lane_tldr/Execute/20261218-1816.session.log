@@ -1,0 +1,13 @@
+session_id: worker-execute-20261218-1816-reg13
+RUN sync.py exit 0 head 2c9763ac8e4e quota 4764/5000 sync-set 5/5 OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16 Execute=builder
+RUN lane_wake.py --lane Execute --worker Execute-1816 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-U6S1P1-ravi-REG13 OTHER-SIDE D64 35m kill 2026-12-18T23:38:49Z resp-debt 25 oldest 20261217-1943 escalation-only
+DECIDE other-side pick is picker-returned D64 (run_by_other_side noema-Execute), not a hand pick of side:ravi; claim-commit direct gh_batch allowed claim/seal route
+RUN gh_batch claim-manifest exit 0 commit 3232d241b0f0c678669c469c02a08977fd8e18ff
+RUN media.image_gen plate1 c48509e2 exit ok viewed dark void 3 axes one origin boats nearly touching no text
+RUN jobs.py run-checks --live exit 1 image seam 0.472 > 0.45 inset 0.204, other 4 checks exit 0
+DECIDE one retry naming seam cause: axes diagonal none horizontal/full-width (type step 2 one retry)
+RUN media.image_gen plate2 5252f060 exit ok viewed 3 plain diagonal axes one origin solid houseboat+grey cutter nearly touching warm lights no lettering/inset/grid
+RUN pdf_panel_checks single exit 0 seam 0.062 inset 0.167; lettering exit 0 rows 0
+RUN jobs.py step x4 exit 0; run-checks --live exit 0 CHECKS GREEN 5/5
+RUN jobs.py seal --no-commit --by Execute-1816 exit 0 lifecycle SUBMITTED own 3.9
+SKIP overlay-spec/record not created counted_overlays [] (pair noema-REG13 sealed same shape)
