@@ -5095,3 +5095,11 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-18T12:35:16Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T12:35:20Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T12:35:20Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T12:35:45Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T12:35:45Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T12:35:52Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T12:35:53Z"}
+{"ev": "add", "id": "A-833", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "allocation", "what": "repair Production 0732 resp (exit: none, a1-a3 routed Ravi-main, no lesson/diagnosis) and close resp-debt 20261218-0110/0223/0446; cross-review PDF-LEGIBILITY-U7-ravi-R40 IN_REVIEW so lane capacity moves to graduation", "evidence": "Production 0735 lane_wake exit 3 NONE claimable resp-debt 3 oldest 20261218-0110; production DONE266 HELD37 claimable0 submitted0; ravi-R40 IN_REVIEW test, noema-R40 DONE; same class A-766..A-832", "concept": "C407", "ts": "2026-12-18T12:36:47Z"}
+{"ev": "add", "id": "A-834", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "Context resp session logs canned identical md5 5b387a62 across 6 pairs 0716-0732, no step3 exit, timestamps unrelated; pairs earn no respond credit until real log", "evidence": "sprint0734 session worker: 6 pairs reviewed, resp logs byte-identical below session_id", "concept": "C407", "ts": "2026-12-18T12:36:57Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-18T12:37:27Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "communication", "ts": "2026-12-18T12:37:27Z"}

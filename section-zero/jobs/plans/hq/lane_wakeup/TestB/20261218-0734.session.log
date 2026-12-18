@@ -1,0 +1,10 @@
+session_id: worker-testb-20261218-0734-a91c4e02
+07:35:06 step 1 RUN git fetch muse/sz-jobs + read prev 0731 pair
+07:35:20 step 1 EXIT 0 fresh head 9865f22bcc, prev 0731 pair on disk
+07:35:20 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-testb-lane-tldr
+07:35:35 step 2 EXIT 0 seen ok, 101 open asks oldest A-37 478 runs, lens allocation
+07:35:35 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0734 --side ravi --claim
+07:36:20 step 3 EXIT 4 NONE claimable, 5 UNIT-PDF lead-only, sole candidate own-side SUBMITTED
+07:36:20 DECIDE picked none MINIMAL, repeat ask A-720 not reminted, lens allocation
+07:36:20 step 4 RUN write TLDR 20261218-0734.md + jobcommit TLDR-B0734
+07:36:56 step 4 EXIT 0 TLDR written, jobcommit QUEUED TLDR-B0734 depth 2
