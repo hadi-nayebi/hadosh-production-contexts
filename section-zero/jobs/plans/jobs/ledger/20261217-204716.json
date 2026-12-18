@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "ENG-seal-20460930",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U9S5-ravi-REG11.files/submit.md",
+   "job_instances/PDF-SEG-IMAGE-U9S5-ravi-REG11.md",
+   "job_instances/PDF-SEG-IMAGE-U9S5-ravi-REG11/pages.json"
+  ],
+  "deletes": [],
+  "lines_added": 56,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-IMAGE-U9S5-ravi-REG11, pages.j, submit",
+  "enqueued_at": 1797558370.4335363
+ },
+ {
+  "job_id": "TLDR-2031e",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2070.lock",
+   "hq/inbox_ravi/r-2070.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 2031 note r-2070 + asks",
+  "enqueued_at": 1797558394.385881
+ },
+ {
+  "job_id": "SWEEP-2047",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261217-2045__context__2045.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

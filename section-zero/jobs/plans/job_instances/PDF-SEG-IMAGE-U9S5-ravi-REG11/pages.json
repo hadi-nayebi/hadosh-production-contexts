@@ -1,0 +1,40 @@
+{
+  "segment": "S5",
+  "panel_ids": [
+    "P12"
+  ],
+  "panel_count": 1,
+  "panel_images": [
+    {
+      "panel_id": "P12",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-PROD/P12.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-PROD/P12.provenance.txt",
+      "prompt_sha": "99f4f5bbb5d7f454d65a6b7445c4d8c9443f7ba5984183ab89235c4248a39d2d",
+      "image_sha": "2a2bec214a93340c4135c150ff933baacc386fd5c4a676ad6efe28b9b1a21c07"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P12"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P12",
+          "lettering": "But translation is just **one thing** a text calculator can do."
+        },
+        {
+          "panel_id": "P12",
+          "lettering": "Back in **English**, let's see what else it can calculate."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P12",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}

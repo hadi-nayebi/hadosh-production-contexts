@@ -103,7 +103,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U9S5-ravi-REG11
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG11 (graduated PDF-SEG-IMAGE re-tested at the current type version v12; run_kind test, no star, accept_output false, test output not accepted into production; a FAIL reopens
   the type as a proposal to Noema). Input: unit-09 S5, single panel P12 (beat B086.6) from DONE PDF-SEG-DRAFT-U9S5-ravi-PROD and the DONE production plate PDF-PANEL-IMAGE-U9S5P12-noema-PROD; the only earlier
@@ -144,8 +144,8 @@ claimed_at: '2026-12-18T01:44:18+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T01:46:09+00:00'
+own_minutes: 1.9
 attempts: 0
 side: ravi
 run_kind: test
@@ -192,8 +192,12 @@ history:
 - 2026-12-18T01:24:37+00:00 PLANNED->PENDING minted
 - 2026-12-18T01:41:07+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next2235
 - 2026-12-18T01:44:18+00:00 CLAIMABLE->CLAIMED by Production-2043
+- 2026-12-18T01:46:09+00:00 CLAIMED->RUNNING
+- 2026-12-18T01:46:09+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-IMAGE-U9S5-ravi-REG11/pages.json
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T02:04:18+00:00'
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-SEG-IMAGE-U9S5-ravi-REG11/pages.json
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons
