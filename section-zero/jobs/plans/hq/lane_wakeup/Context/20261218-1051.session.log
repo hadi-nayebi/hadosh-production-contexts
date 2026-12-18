@@ -1,0 +1,9 @@
+session_id: a9229a22-afa9-4905-ad21-66d472c4f31f
+10:52:05 step 1 RUN fetch muse/sz-jobs + asks seen/open/lens --job sz-ctx-lane-tldr + prev 1047
+10:52:24 step 1 EXIT 0 FETCH_HEAD 6b61ef2775 asks seen/open ok lens allocation
+10:52:32 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1051 --side ravi --claim
+10:53:18 step 2 EXIT 4 NONE claimable SKIPPED PDF-RAISE10-U10-noema-R24 side noema resp-debt 6 mint-on-empty lead-only
+10:53:18 step 3 RUN census plans/job_instances lifecycle counts
+10:53:43 step 3 EXIT 0 census DONE758 HELD46 CLAIMABLE1(noema) PENDING1 IN_REVIEW1 CLAIMED1(TestB) SUBMITTED0
+10:53:43 DECIDE picked none exit4 is mint/lane fault repeat A-851; no Context review/xrev/pass2 owed
+10:54:03 step 4 RUN python3 plans/context/jobcommit.py TLDR-1051 Context-1051-picked-none --files plans/hq/lane_wakeup/Context/20261218-1051.md plans/hq/lane_wakeup/Context/20261218-1051.session.log --author ravi
