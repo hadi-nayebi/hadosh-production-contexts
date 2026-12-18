@@ -1,0 +1,39 @@
+session_id: ctx-worker-20261218-0920-1797603649
+09:21:02 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+09:21:02 step 1 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+09:21:13 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit=$?; git log -1 --oneline FETCH_HEAD
+09:21:16 step 2 EXIT 0 9a5bcadd3f batch 09:20:18: 3 jobs (+82 -0 lines, 8 files)
+09:21:46 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; echo ---; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr | tail -n 30; echo ---LENS---; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+09:21:47 step 3 EXIT 0 truth
+09:22:00 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0920 --side ravi --claim
+09:22:06 step 4 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED).
+09:22:16 step 5 RUN python3 - <<'PY'
+import glob,re,collections
+c=collections.Counter(); detail=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read()
+ m=re.search(r'^lifecycle: (\S+)',t,re.M)
+ if not m: continue
+ lc=m.group(1); c[lc]+=1
+ if lc in ('CLAIMABLE','SUBMITTED','IN_REVIEW','PENDING','CLAIMED','RUNNING'):
+  side=re.search(r'^side: (\S+)',t,re.M); typ=re.search(r'^type_id: (\S+)',t,re.M)
+  detail.append((lc,f.split('/')[-1][:-3],side.group(1) if side else '?',typ.group(1) if typ else '?'))
+print(dict(c))
+for d in sorted(detail): print(d)
+PY
+09:22:16 step 5 EXIT 0 ('PENDING', 'PDF-FRESH-CHECK-U6-ravi-R48', 'ravi', 'PDF-FRESH-CHECK')
+09:22:54 DECIDE picked-none exit4, no eligible review/xrev/pass2 offered; repeat asks A-851/A-852 not duplicated
+09:22:54 step 6 RUN grep -c '^picked: none' plans/hq/lane_wakeup/Context/20261218-0920.md && head -1 plans/hq/lane_wakeup/Context/20261218-0920.md
+09:22:54 step 6 EXIT 0 [WAKEUP · Context · MINIMAL] 0920
+09:23:16 step 7 RUN python3 -c "
+import re
+t=open('plans/hq/lane_wakeup/Context/20261218-0920.md').read()
+assert t.splitlines()[0]=='[WAKEUP · Context · MINIMAL] 0920'
+assert 'stamps: handoff-free; claimed none · submitted none' in t
+assert 'checks: 1/1 exit 0' in t and 'commit: queued TLDR-0920' in t
+assert len(re.findall(r'^worker_session:',t,re.M))==1
+print('tldr shape ok')
+"
+09:23:16 step 7 EXIT 0 tldr shape ok
+09:23:20 step 8 RUN python3 plans/context/jobcommit.py TLDR-0920 'Context 0920 picked none exit4' --files plans/hq/lane_wakeup/Context/20261218-0920.md plans/hq/lane_wakeup/Context/20261218-0920.session.log plans/hq/asks.jsonl --author ravi
+09:23:22 step 8 EXIT 0 2026-12-18 09:23:22 QUEUED TLDR-0920 report/done: Context 0920 picked none exit4 (4 files, depth 1)
