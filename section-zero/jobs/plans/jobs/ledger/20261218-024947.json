@@ -1,0 +1,168 @@
+[
+ {
+  "job_id": "SPEC-0248",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2151.lock",
+   "hq/inbox_ravi/r-2151.md"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-2151 spec-gap actions: pickup blocked mint flaw, gate, R14 executing, FRESH explainer opinion",
+  "enqueued_at": 1797580098.1717522
+ },
+ {
+  "job_id": "MINT-PDF-LEGIBILITY-U9-pool-PROD",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U9-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 268,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-LEGIBILITY-U9-pool-PROD",
+  "enqueued_at": 1797580120.3653371
+ },
+ {
+  "job_id": "CLAIM-TestB-0246",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U9-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U9-pool-PROD by TestB-0246 before work",
+  "enqueued_at": 1797580129.0959518
+ },
+ {
+  "job_id": "GAPS-0236b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2152.lock",
+   "hq/inbox_ravi/r-2152.md",
+   "plan/GLOSSARY.md",
+   "plan/LIFECYCLE_GAPS.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "row37 C110/C407 verdict-stamp gate record + glossary C110 evidence + Noema note r-2152; engine files local-only (singleton claim), A-714",
+  "enqueued_at": 1797580129.3986192
+ },
+ {
+  "job_id": "MINT-PDF-LEGIBILITY-U12-pool-PROD",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U12-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 281,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-LEGIBILITY-U12-pool-PROD",
+  "enqueued_at": 1797580136.5796542
+ },
+ {
+  "job_id": "MINT-PDF-LEGIBILITY-U13-pool-PROD",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U13-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 284,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-LEGIBILITY-U13-pool-PROD",
+  "enqueued_at": 1797580142.831157
+ },
+ {
+  "job_id": "MINT-PDF-LEGIBILITY-U14-pool-PROD",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U14-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 259,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-LEGIBILITY-U14-pool-PROD",
+  "enqueued_at": 1797580149.224014
+ },
+ {
+  "job_id": "TLDR-0242c",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-LEGIBILITY.fix.v17.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint0242 LEGIBILITY production pool U9/U12/U13/U14 + claim lock; RAISE10 lock held mint0227, held chain root-caused",
+  "enqueued_at": 1797580154.4087842
+ },
+ {
+  "job_id": "CLAIM-Production-0248",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U12-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U12-pool-PROD by Production-0248 before work",
+  "enqueued_at": 1797580157.0305963
+ },
+ {
+  "job_id": "SWEEP-0249",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0245.md",
+   "hq/team_ravi/testb-20261218-0247__testb__0247.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 170,
+  "lines_removed": 27,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

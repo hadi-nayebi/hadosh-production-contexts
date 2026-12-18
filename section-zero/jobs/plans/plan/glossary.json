@@ -1448,10 +1448,10 @@
    "source": "2026-12-15",
    "where": "jobs.py",
    "status": "PARTIAL",
-   "evidence": "GAPS-0736: move() reason gate extended KILLED->INVALIDATED/CANCELLED/FAILED (core/jobs/jobs.py, selftest 368/368, r-1721); lifecycle still PARTIAL for other hand-offs; rechecked 2026-12-17 10:36 fresh git 8cdf51eaf + glossary_link no failures since 14:41Z + PIPELINE 15:25Z sampled (claimable ravi 0/0, review overdue OPS-LANE-WAKEUP-noema-R4 108m), status holds; rechecked 2026-12-17 14:36 fresh git 3b5690b68 + glossary_link no failures since 18:36Z + mintapprove batches R65-R99 landing, PIPELINE.md in git stale 17:42Z, status holds; rechecked 2026-12-17 18:36 fresh git a3231b43e batches landing minutely, PIPELINE.md stale 20:28Z stars 38/505 (sprint 18:02 says 40), glossary_link no failures since 22:36Z, status holds",
+   "evidence": "GAPS-0236: write() refuses verdict stamp contradicting lifecycle (DONE+review-no, REJECTED+review-yes, IN_REVIEW+side-no, garbage verdict; core/jobs/jobs.py, selftest 628/628, census 1043 agreement by convention only); GAPS-0136 verified landed fresh git 6adac8a3b2; lifecycle still PARTIAL for other hand-offs",
    "aliases": "",
    "id": "C110",
-   "last_checked": "2026-12-17T18:40",
+   "last_checked": "2026-12-18T02:47",
    "last_checked_by": "ravi r-1721"
   },
   {
