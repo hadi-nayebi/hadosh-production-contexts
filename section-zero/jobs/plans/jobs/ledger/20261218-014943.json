@@ -1,0 +1,66 @@
+[
+ {
+  "job_id": "CLAIM-Production-0147",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-ravi-R14-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim OPS-LANE-RESPOND-ravi-R14-R2 by Production-0147 before work",
+  "enqueued_at": 1797576519.1287513
+ },
+ {
+  "job_id": "MINTONCLAIM-Production-0147",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R14-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 172,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint-on-claim top-up OPS-LANE-RESPOND-noema-R14-R2",
+  "enqueued_at": 1797576520.5614288
+ },
+ {
+  "job_id": "TLDR-0146",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0145-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0145-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0145 blocked",
+  "enqueued_at": 1797576526.8883994
+ },
+ {
+  "job_id": "SWEEP-0149",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-0146__testb__0146.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

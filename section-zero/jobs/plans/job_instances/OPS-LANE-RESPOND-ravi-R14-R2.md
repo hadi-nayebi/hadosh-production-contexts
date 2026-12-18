@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R14-R2
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R2 OPS-LANE-RESPOND v15 redo of the rejected round on Production wakeup report 20261218-0015 (picked-none shape, accept_output false); aspect: resp-session-log landing (n-2789: resp
   landed, resp.session.log absent fresh, lane-pair/resp_bind exit1) - fresh resp AND resp.session.log both in target_files/may_create_paths, different worker not_by Production-0105; same report/input both
@@ -108,8 +108,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: OPS-LANE-RESPOND-ravi-R14
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-0147
+claimed_at: '2026-12-18T06:48:38+00:00'
 maker_run: ''
 held_minutes: 0
 done_at: ''
@@ -136,18 +136,26 @@ critique:
   by: ravi-sprint-0133
   at: '2026-12-18T06:40:00+00:00'
   verdict: clean
-  note: 'pass1 ravi (two own audit passes: pre-mint fill critique fixed stale objective/round-label, post-mint mint_critique audit p0 clean): replaces malformed OPS-LANE-RESPOND-ravi-R14-R (no leading ---, demand parse None, inherited critique, resp target already existed fresh, resp.session.log absent fresh and not in targets - n-2789 cause by construction); R2 type v15, source pins rehashed, same report 20261218-0015 input_sha edec448e1f16 as noema-R14-R pair, fresh resp+resp.session.log both target_files/may_create_paths and absent, not_by Production-0105, lane Production, held_on empty, priority 10, PDF-system lane pair; pass2 owed noema non-minting side'
+  note: 'pass1 ravi (two own audit passes: pre-mint fill critique fixed stale objective/round-label, post-mint mint_critique audit p0 clean): replaces malformed OPS-LANE-RESPOND-ravi-R14-R (no leading ---,
+    demand parse None, inherited critique, resp target already existed fresh, resp.session.log absent fresh and not in targets - n-2789 cause by construction); R2 type v15, source pins rehashed, same report
+    20261218-0015 input_sha edec448e1f16 as noema-R14-R pair, fresh resp+resp.session.log both target_files/may_create_paths and absent, not_by Production-0105, lane Production, held_on empty, priority
+    10, PDF-system lane pair; pass2 owed noema non-minting side'
   side: ravi
 - pass: 2
   by: noema-pipeline-next0195
   at: '2026-12-18T06:45:10+00:00'
   verdict: clean
-  note: 'pass2 noema targeted CLEAN: full scan 1027 movable Ravi seal 0, PENDING only this redo R2, CLAIMABLE noema 0, SEG-DRAFT U4S1-noema-CAL2 CLAIMED parallel not duplicated; fm parseable (malformed R14-R deleted parallel, replaced), type v15, source pins 5/5 oid exact fresh, same report Production/20261218-0015 identical input_sha edec448e1f16 as noema-R14-R pair copy (REJECTED, live noema redo still owed by owner for star pair), fresh resp+resp.session.log side-disjoint R2 targets absent fresh and both in target_files/may_create_paths (n-2789 session-log cause closed by construction), not_by Production-0105, held_on empty, no skill field on OPS type; PENDING->CLAIMABLE'
+  note: 'pass2 noema targeted CLEAN: full scan 1027 movable Ravi seal 0, PENDING only this redo R2, CLAIMABLE noema 0, SEG-DRAFT U4S1-noema-CAL2 CLAIMED parallel not duplicated; fm parseable (malformed
+    R14-R deleted parallel, replaced), type v15, source pins 5/5 oid exact fresh, same report Production/20261218-0015 identical input_sha edec448e1f16 as noema-R14-R pair copy (REJECTED, live noema redo
+    still owed by owner for star pair), fresh resp+resp.session.log side-disjoint R2 targets absent fresh and both in target_files/may_create_paths (n-2789 session-log cause closed by construction), not_by
+    Production-0105, held_on empty, no skill field on OPS type; PENDING->CLAIMABLE'
   side: noema
 history:
 - 2026-12-18T06:39:46+00:00 PLANNED->PENDING minted
 - 2026-12-18T06:45:10+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0195 (pins 5/5, fresh R2 resp+log targets absent, not_by Production-0105)
+- 2026-12-18T06:48:38+00:00 CLAIMABLE->CLAIMED by Production-0147
 held_since: ''
+kill_at: '2026-12-18T07:08:38+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
