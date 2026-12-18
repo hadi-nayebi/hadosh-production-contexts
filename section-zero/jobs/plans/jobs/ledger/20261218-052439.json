@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "TLDR-0522",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0522.md",
+   "hq/lane_wakeup/Context/20261218-0522.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 151,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup cross-review REG16 repeat"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup session log final",
+  "enqueued_at": 1797589414.1730633
+ },
+ {
+  "job_id": "TLDR-0502z",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2183.lock",
+   "hq/inbox_ravi/r-2183.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 350,
+  "lines_removed": 332,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0502 note r-2183 asks ledger",
+  "enqueued_at": 1797589437.0723639
+ },
+ {
+  "job_id": "ENG-review-10240617",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S5-noema-REG16.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-CONTEXT-U11S5-noema-REG16",
+  "enqueued_at": 1797589446.8322978
+ },
+ {
+  "job_id": "SWEEP-0524",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0518-resp.md",
+   "hq/team_ravi/context-20261218-0521__context__0521.md",
+   "hq/team_ravi/production-20261218-0522__production__0522.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

@@ -1,6 +1,6 @@
 # Star ledger — 5 stars to graduate
 
-Generated 2026-12-18T09:56:52.969815+00:00 from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. Stars 49 · graduated 9/101 · 456 stars to go. Catalog: 101 counted + 2 unlisted drafts (OPS-LANE-TLDR, TLDR-NOEMA); star denominator 505.
+Generated 2026-12-18T10:08:02.172480+00:00 from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. Stars 49 · graduated 9/101 · 456 stars to go. Catalog: 101 counted + 2 unlisted drafts (OPS-LANE-TLDR, TLDR-NOEMA); star denominator 505.
 
 ## Stars
 
@@ -235,7 +235,7 @@ Generated 2026-12-18T09:56:52.969815+00:00 from git (`muse/sz-jobs`), by `_plan_
 | PDF-SEG-CONTEXT-U11S5-ravi-REG16 | v12 | DONE | 3.9 | 639904e5,c3276094,633a678c | 04:04 | check-review:yes |
 | PDF-SEG-CONTEXT-U11S5-noema-REG16 | v12 | CLAIMED | untimed | 639904e5,c3276094,633a678c | - | - |
 | PDF-SEG-CONTEXT-U11S6-ravi-REG17 | v12 | DONE | 2.1 | 639904e5,c3276094,633a678c | 04:16 | noema-pipeline-next0370:yes |
-| PDF-SEG-CONTEXT-U11S6-noema-REG17 | v12 | SUBMITTED | 7.0 | 639904e5,c3276094,633a678c | 04:25 | - |
+| PDF-SEG-CONTEXT-U11S6-noema-REG17 | v12 | IN_REVIEW | 7.0 | 639904e5,c3276094,633a678c | 04:25 | - |
 | PDF-SEG-DRAFT-U6S1-ravi | v5 | DONE | 0.8 | 63f7522f,22cffb4b,988ce062 | 20:56 | noema:yes |
 | PDF-SEG-DRAFT-U6S1-noema | v5 | DONE | 0.6 | 903f9070,63f7522f,bbac75a0 | 21:07 | ravi:yes |
 | PDF-SEG-DRAFT-U6S1-ravi-R | v5 | DONE | 1.1 | 903f9070,63f7522f,bbac75a0 | 21:14 | noema:yes |
@@ -930,7 +930,7 @@ Generated 2026-12-18T09:56:52.969815+00:00 from git (`muse/sz-jobs`), by `_plan_
 | PDF-FRESH-CHECK-U8-ravi-R37 | v13 | INVALIDATED | untimed | 1d52fc53,f120a07a,17085365 | - | - |
 | PDF-FRESH-CHECK-U8-noema-R37 | v13 | INVALIDATED | untimed | 1d52fc53,f120a07a,17085365 | - | - |
 | PDF-FRESH-CHECK-U8-ravi-R39 | v13 | DONE | 4.4 | 1d52fc53,f120a07a,17085365 | 03:55 | noema-pipeline-next0320:yes |
-| PDF-FRESH-CHECK-U8-noema-R39 | v13 | SUBMITTED | 10.0 | 1d52fc53,f120a07a,17085365 | 04:18 | - |
+| PDF-FRESH-CHECK-U8-noema-R39 | v13 | IN_REVIEW | 10.0 | 1d52fc53,f120a07a,17085365 | 04:18 | - |
 | PDF-LEGIBILITY-U10-ravi-R1 | v8 | DONE | 0.8 | 903f9070,7125ffa9,6964f6bc,67367eb6,e3cd8e93,e1a77c7f,ce0d0669,d8fcf85d,ba64f711 | 12:24 | tldr1222:yes |
 | PDF-LEGIBILITY-U9-ravi-R2 | v8 | DONE | 1.1 | 903f9070,edd88029,e84955f1,dc6eea62,17af0a33,e5cded56,dadbf851,c3dcdb71 | 12:27 | noema-queueR272:yes |
 | PDF-LEGIBILITY-U10-noema-R1 | v9 | DONE | 2.1 | 903f9070,7125ffa9,6964f6bc,67367eb6,e3cd8e93,e1a77c7f,ce0d0669,d8fcf85d,ba64f711 | 13:15 | ravi-tldr1343:yes |
@@ -1043,7 +1043,7 @@ Generated 2026-12-18T09:56:52.969815+00:00 from git (`muse/sz-jobs`), by `_plan_
 | PDF-LEGIBILITY-U9-ravi-R36 | v17 | INVALIDATED | untimed | 639904e5,111452b0,d8c861d1,dc6eea62,17af0a33,e5cded56,dadbf851,c3dcdb71 | - | - |
 | PDF-LEGIBILITY-U9-noema-R36 | v17 | INVALIDATED | untimed | 639904e5,111452b0,d8c861d1,dc6eea62,17af0a33,e5cded56,dadbf851,c3dcdb71 | - | - |
 | PDF-LEGIBILITY-U9-ravi-R38 | v17 | DONE | 3.5 | 639904e5,111452b0,d8c861d1,dc6eea62,17af0a33,e5cded56,dadbf851,c3dcdb71 | 03:57 | noema-pipeline-next0325:yes |
-| PDF-LEGIBILITY-U9-noema-R38 | v17 | SUBMITTED | 6.0 | 639904e5,111452b0,d8c861d1,dc6eea62,17af0a33,e5cded56,dadbf851,c3dcdb71 | 04:00 | - |
+| PDF-LEGIBILITY-U9-noema-R38 | v17 | IN_REVIEW | 6.0 | 639904e5,111452b0,d8c861d1,dc6eea62,17af0a33,e5cded56,dadbf851,c3dcdb71 | 04:00 | - |
 | PDF-RAISE10-U10-ravi-R1 | v9 | INVALIDATED | untimed | adc2efa6,c2d2f200,6964f6bc | - | - |
 | PDF-RAISE10-U10-noema-R1 | v9 | INVALIDATED | untimed | adc2efa6,c2d2f200,6964f6bc | - | - |
 | PDF-RAISE10-U12-ravi-R2 | v9 | INVALIDATED | untimed | adc2efa6,73186dcc,64288c9a | - | - |
@@ -1070,8 +1070,8 @@ Generated 2026-12-18T09:56:52.969815+00:00 from git (`muse/sz-jobs`), by `_plan_
 | PDF-RAISE10-U14-noema-R15 | v10 | INVALIDATED | untimed | 639904e5,18b2c19e,95321ae8,598316d0,9693b35e,f0cb92bf,febbbb93 | - | - |
 | PDF-RAISE10-U8-ravi-R16 | v10 | INVALIDATED | untimed | 639904e5,510708e3,0cd6fd80,61e0cb44,17085365,d8c861d1,edd9e35a,3f8ab59e | - | - |
 | PDF-RAISE10-U8-noema-R16 | v10 | INVALIDATED | untimed | 639904e5,510708e3,0cd6fd80,61e0cb44,17085365,d8c861d1,edd9e35a,3f8ab59e | - | - |
-| PDF-RAISE10-U8-ravi-R17 | v10 | CLAIMABLE | untimed | 0223e06e,b540abf2,0cd6fd80,61e0cb44,17085365,d8c861d1,edd9e35a,3f8ab59e | - | - |
-| PDF-RAISE10-U8-noema-R17 | v10 | CLAIMABLE | untimed | 0223e06e,b540abf2,0cd6fd80,61e0cb44,17085365,d8c861d1,edd9e35a,3f8ab59e | - | - |
+| PDF-RAISE10-U8-ravi-R17 | v10 | INVALIDATED | untimed | 0223e06e,b540abf2,0cd6fd80,61e0cb44,17085365,d8c861d1,edd9e35a,3f8ab59e | - | - |
+| PDF-RAISE10-U8-noema-R17 | v10 | INVALIDATED | untimed | 0223e06e,b540abf2,0cd6fd80,61e0cb44,17085365,d8c861d1,edd9e35a,3f8ab59e | - | - |
 | PDF-STAMP80-U6-ravi-R1 | v11 | CANCELLED | untimed | adc2efa6,8a862e03,35f58203 | - | - |
 | PDF-STAMP80-U6-noema-R1 | v11 | CANCELLED | untimed | adc2efa6,8a862e03,35f58203 | - | - |
 | PDF-STAMP80-U6-ravi-R2 | v11 | INVALIDATED | untimed | 443b3db7,8a862e03,5bad382d | - | - |
@@ -1113,14 +1113,14 @@ Generated 2026-12-18T09:56:52.969815+00:00 from git (`muse/sz-jobs`), by `_plan_
 ## Projection (estimate)
 
 - Throughput across open jobs together: 0.36–0.87 stars per wall-hour (middle 0.37).
-- 456 stars to go → about 523.1–1261.1 wall-hours (middle 1247.1), if the rate holds. An estimate, not a commitment.
+- 456 stars to go → about 523.1–1262.8 wall-hours (middle 1247.1), if the rate holds. An estimate, not a commitment.
 - Ceiling if all three open jobs keep one round in flight at the measured per-star pace: 0.91 stars/h → about 500.4 wall-hours. Not reached yet: rounds have mostly waited on reviews and fixes, not run side by side.
 - Based on 49 stars, 301 untimed run(s); first rounds of easy PDF jobs, so later jobs may be slower.
 
 ## Capacity check
 
 - Model: 3 open jobs × (2 runs + 2 cross-reviews) = up to 12 concurrent workers; measured peak concurrent runs 7.
-- Machine now: load 4.13 on 4 CPUs = 103% (ceiling 80%) → over ceiling.
+- Machine now: load 0.89 on 4 CPUs = 22% (ceiling 80%) → room.
 
 ## How the estimate is computed
 

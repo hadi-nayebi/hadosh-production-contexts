@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S5-noema-REG16
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG16 (graduated PDF-SEG-CONTEXT re-tested at the current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-11 S5 (panels P12,P13; beats B098 | B098.1+B098.2 consolidated on P13) from DONE PDF-SEGMENT-U11-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-11 S5 (earlier unit-11: S3
@@ -113,7 +113,8 @@ seal_output: plans/job_instances/PDF-SEG-CONTEXT-U11S5-noema-REG16/context_pack.
 side_review:
   by: noema-pipeline-next0410
   verdict: 'yes'
-  evidence: penultimate S5 index 5/6 panels P12/P13 beats B098/B098.1/B098.2 consolidated P13 verified segments.json at cited sha, narration quotes verbatim locked transcript, exactly one Purpose prompt-as-direction, carry_in S4, standards T1-T4 V1-V44
+  evidence: penultimate S5 index 5/6 panels P12/P13 beats B098/B098.1/B098.2 consolidated P13 verified segments.json at cited sha, narration quotes verbatim locked transcript, exactly one Purpose prompt-as-direction,
+    carry_in S4, standards T1-T4 V1-V44
   at: '2026-12-18T10:21:26+00:00'
 side_reviews:
 - by: noema-pipeline-next0410
@@ -168,15 +169,29 @@ history:
 - 2026-12-18T08:45:09+00:00 PLANNED->PENDING minted
 - 2026-12-18T08:56:29+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0310
 - 2026-12-18T08:58:11+00:00 CLAIMABLE->CLAIMED by Forward-0355
-- '2026-12-18T10:08:09+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next0390 first kill past kill_at, claimer Forward-0355 no seal, context_pack/submit absent fresh head, never merge partial; cause claim-without-execution-session inside 20min kill window (pair ravi REG16 DONE same input, type/input not fault); change reactivate next unit attempts+1 claim fields cleared different worker claims oldest-ready'
-- '2026-12-18T10:12:27+00:00 KILLED->CLAIMABLE inputs ready reactivate noema-pipeline-next0395 attempts 0->1 claim fields cleared, pair PDF-SEG-CONTEXT-U11S5-ravi-REG16 DONE identical input_sha 421b0205, source pins segments 633a678c transcript c3276094 oid exact fresh STANDARDS.draft volatile repin 639904e5->0223e06ee19c, skill_sha 80910dfc injected-body verified recomputed equal both copies, targets absent fresh; change different worker executes same-wake next unit, never merge partial (first kill expired claim Forward-0355, no seal)'
+- 2026-12-18T10:08:09+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next0390 first kill past kill_at, claimer Forward-0355 no seal, context_pack/submit absent fresh head, never merge partial; cause claim-without-execution-session
+  inside 20min kill window (pair ravi REG16 DONE same input, type/input not fault); change reactivate next unit attempts+1 claim fields cleared different worker claims oldest-ready
+- 2026-12-18T10:12:27+00:00 KILLED->CLAIMABLE inputs ready reactivate noema-pipeline-next0395 attempts 0->1 claim fields cleared, pair PDF-SEG-CONTEXT-U11S5-ravi-REG16 DONE identical input_sha 421b0205,
+  source pins segments 633a678c transcript c3276094 oid exact fresh STANDARDS.draft volatile repin 639904e5->0223e06ee19c, skill_sha 80910dfc injected-body verified recomputed equal both copies, targets
+  absent fresh; change different worker executes same-wake next unit, never merge partial (first kill expired claim Forward-0355, no seal)
 - 2026-12-18T10:14:59+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0400 pri12
-- 2026-12-18T10:14:59+00:00 CLAIMED->SUBMITTED context pack unit-11 S5 P12/P13 B098/B098.1/B098.2 consolidated P13 purpose1 cites head sha standards T1-T4 V1-V44 pdf_checks context clean except cite root unprovisioned note PASS skill injected-body verified
-- 2026-12-18T10:21:26+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0410 non-maker, seal sampled 5 claims 0 wrong: penultimate S5 index 5/6 panels P12/P13 beats B098/B098.1/B098.2 consolidated P13 verified segments.json at cited sha, narration quotes verbatim locked transcript, exactly one Purpose prompt-as-direction, carry_in S4, standards T1-T4 V1-V44
+- 2026-12-18T10:14:59+00:00 CLAIMED->SUBMITTED context pack unit-11 S5 P12/P13 B098/B098.1/B098.2 consolidated P13 purpose1 cites head sha standards T1-T4 V1-V44 pdf_checks context clean except cite root
+  unprovisioned note PASS skill injected-body verified
+- ? 2026-12-18T10:21:26+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0410 non-maker, seal sampled 5 claims 0 wrong
+  : penultimate S5 index 5/6 panels P12/P13 beats B098/B098.1/B098.2 consolidated P13 verified segments.json at cited sha, narration quotes verbatim locked transcript, exactly one Purpose prompt-as-direction,
+    carry_in S4, standards T1-T4 V1-V44
+- 2026-12-18T10:24:06+00:00 IN_REVIEW->DONE
 maker_run: noema-pipeline-next0400
 held_since: ''
 claimed_head: fb995b681529e4108972cfede8a4e095b2db2393
 kill_at: ''
+reviewed_at: '2026-12-18T10:24:06+00:00'
+review_wait_minutes: 9.1
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: checks 2/2
+  at: '2026-12-18T10:24:06+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

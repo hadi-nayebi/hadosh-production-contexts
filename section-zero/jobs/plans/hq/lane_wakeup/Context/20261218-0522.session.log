@@ -1,0 +1,14 @@
+session_id: 554099c0-8b1a-4e6f-8056-0cc16874510f
+05:22:14 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP@v15 + prev TLDR 0518
+05:22:16 step 1 EXIT 0 remote head 7723f5eb26 
+05:22:16 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0522 --side ravi --claim
+05:22:23 step 2 EXIT 0 kill-scan undecided PDF-PANEL-IMAGE-U7S2P3-noema-REG1: side=noema scanner side=ravi past kill_at 2026-12-18T08:48:02+00:00 — owner side kills its own (r-1294)
+05:22:33 DECIDE repeat cross-review pick 0516/0518 still SUBMITTED unstamped; rerun checks + fresh sample, worker does not stamp
+05:22:33 step 3 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-CONTEXT-U11S5-noema-REG16
+05:22:36 step 3 EXIT 0 CHECKS GREEN
+05:22:51 step 4 RUN sample 5 claims: transcript grep x3, segments.json S5/S6, Purpose/standards counts, partner diff
+05:22:51 step 4 EXIT 0 3 narrations verbatim count=1 each, Purpose=1, partner diff wording only (see TLDR)
+05:23:01 step 5 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+05:23:01 step 5 EXIT 0 asks open lines=119 lens=truth
+05:23:31 step 6 RUN write TLDR 20261218-0522.md + jobcommit TLDR-0522
+05:23:34 step 6 EXIT 0 2026-12-18 05:23:34 QUEUED TLDR-0522 catalog/done (rowless): Context wakeup cross-review REG16 repeat (3 files, depth 1)
