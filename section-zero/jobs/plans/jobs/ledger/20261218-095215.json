@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "TLDR-B0947",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0947.md",
+   "hq/lane_wakeup/TestB/20261218-0947.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 75,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0947 wakeup picked none C63 batch flaw A-877",
+  "enqueued_at": 1797605454.497744
+ },
+ {
+  "job_id": "SYNC-MERGE-0952",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73834.md",
+   "jobs/ctx/74116.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0952",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0949__context__0949.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
