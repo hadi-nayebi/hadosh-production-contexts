@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "LIAISON-1213",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2247.lock",
+   "hq/inbox_ravi/r-2247.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 12:13 answer r-2247: citations, n-2920..2924 credited, R25/R26 pairs DONE, A-922 spec draft",
+  "enqueued_at": 1797614896.7668798
+ },
+ {
+  "job_id": "TLDR-P1226",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1226.md",
+   "hq/lane_wakeup/Production/20261218-1226.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1226 picked none caught up",
+  "enqueued_at": 1797614902.3848753
+ }
+]

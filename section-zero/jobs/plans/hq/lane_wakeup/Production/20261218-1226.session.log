@@ -1,0 +1,17 @@
+session_id: prod-worker-20261218-1226-c41a
+12:26:57 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + asks.py seen/open/lens --job sz-prod-lane-tldr
+12:26:57 step 1 EXIT 0 fetch ok; seen ok; open 175 asks 174 REPEATED oldest A-123; lens truth
+12:27:12 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1226 --side ravi --run-kind production --claim
+12:27:23 step 2 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110
+DECIDE picked none is caught-up, not a mint fault: production claimable 0, capacity to graduation
+12:27:35 step 3 RUN census instance front matter + fresh FETCH_HEAD + asks count + latest resp exit lines
+12:27:35 step 3 EXIT 0 production DONE266 HELD37 claimable0 submitted0; test PENDING2; fresh 1066b2d6bc6c; 1223/1220/1214-resp exit: none
+12:27:41 step 4 RUN grep lifecycle/review PDF-RAISE10-U7-noema-R25 + LEGIBILITY R50 pair critique
+12:27:41 step 4 EXIT 0 U7-noema-R25 DONE 2026-12-18T17:27:10Z; R50 pair PENDING pass1 clean pass2 owed noema
+DECIDE A-940 cross-review target resolved outside Production resp; new ask names stale ask + resp-debt + pass2, no production MINT ask
+12:27:56 step 5 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp communication --concept C407 (close/update A-940, resp-debt, R50 pass2)
+12:27:56 step 5 EXIT 0 A-941
+12:28:00 step 6 RUN write 20261218-1226.md + 20261218-1226.session.log
+12:28:00 step 6 EXIT 0 written
+12:28:10 step 7 RUN jobcommit TLDR-P1226 with TLDR + session log + hq/asks.jsonl
+12:28:10 step 7 EXIT 0 queued TLDR-P1226 (see commit result)
