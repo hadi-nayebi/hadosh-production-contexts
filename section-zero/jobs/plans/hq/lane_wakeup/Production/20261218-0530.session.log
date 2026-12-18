@@ -1,0 +1,14 @@
+session_id: prod-worker-20261218-0530-60743
+05:31:34 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+05:31:37 step 1 EXIT 0
+05:31:43 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0530 --side ravi --run-kind production --claim
+05:31:48 step 2 EXIT 4 kill-scan undecided PDF-PANEL-IMAGE-U7S2P3-noema-REG1: side=noema scanner side=ravi past kill_at 2026-12-18T08:48:02+00:00 — owner side kills its own (r-1294)
+05:32:09 step 3 RUN census production + verify review instances + asks seen/open/lens
+05:32:10 step 3 EXIT 0 census+asks done
+05:32:32 step 4 RUN census full-fm + remote ls-tree 0528 files
+05:32:33 step 4 EXIT 0 census+remote
+05:32:47 step 5 RUN asks.py add WORKER repair 0528 resp + stamp 2 cross-reviews
+05:32:47 step 5 EXIT 0 ask added
+05:33:01 DECIDE picked none exit4; production caught up, capacity to cross-review stamping (2 owed) per multitasking (b)
+05:33:41 step 6 RUN python3 plans/context/jobcommit.py TLDR-P0530 Production-0530-wakeup-picked-none-2-xrev-owed --files plans/hq/lane_wakeup/Production/20261218-0530.md plans/hq/lane_wakeup/Production/20261218-0530.session.log plans/hq/asks.jsonl --author ravi
+05:33:42 step 6 EXIT 0 jobcommit

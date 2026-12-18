@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-P0530",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0530.md",
+   "hq/lane_wakeup/Production/20261218-0530.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0530 wakeup picked none, 2 cross-reviews owed",
+  "enqueued_at": 1797590022.259719
+ },
+ {
+  "job_id": "SWEEP-0534",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0532__context__0532.md",
+   "hq/team_ravi/testb-20261218-0532__testb__0532.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
