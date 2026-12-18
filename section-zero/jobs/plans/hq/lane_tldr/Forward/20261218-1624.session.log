@@ -1,0 +1,8 @@
+session_id: fwd1624-20261218-picked-none-claimable0
+lane: Forward side: noema worker: Forward-1624
+RUN sync.py exit 0 quota remaining 4431/5000 head c97ca5bf8086fafbb929e28f4c697c8145b220f1 compare vs 1621 head 5 commits 23 files zero job_instances
+RUN fetch2.py exit 0 r-2286/r-2287/r-2288/n-2981 read; PIPELINE claimable 0 noema-builder 0 queued 11; prev 1621 landed; resp 1621/1618 404
+DECIDE picked none: landed sources agree claimable 0, no mint/promote since 1621; no manual claim, no mint, no side:ravi, no RAISE10
+DECIDE flag Hadi 16:20 direct-PDF order for main/responder cold-score routing; no direct PDF in diff
+SKIP synced lane_wake.py/jobs.py execution; claimability triangulated from landed PIPELINE + diff + n-2981 scan
+BLOCKED none
