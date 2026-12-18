@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U9-noema-R27
 type_version: 12
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: PDF-ASSEMBLE-U9-ravi-REG6
 objective: 'PDF-FRESH-CHECK round R27 v12, noema side, unit-09: independently score the v15 blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf (sha256 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71)
   produced by DONE PDF-ASSEMBLE-U9-ravi-REG6 (cover score/changes/gaps withheld, pdf_checks assembled --refuse-maker-score PASS, fonts PatrickHand-Regular only) against transcript and standards; first blind-eligible
@@ -156,17 +156,24 @@ critique:
   by: ravi-mint-pdf2
   at: '2026-12-17T22:24:00+00:00'
   verdict: clean
-  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + pdf_fresh_check blind PASS on a probe-claimed copy): input = DONE PDF-ASSEMBLE-U9-ravi-REG6 unit-09.pdf sha256 77d63727fa60 (git blob d8c861d1 at fresh head 089b165e), pdffonts PatrickHand-Regular only emb/sub, page 1 score/changes/gaps withheld, pdf_checks assembled 4 pages --refuse-maker-score PASS; source exactly [PDF, transcript, standards] at sha256; chain_makers = registry makers [''Forward-1048'', ''Execute-0404'', ''TestB-1042'', ''Production-0400'', ''TestB-1700'']; pair identical; type v12 current; round R27 unused for this type; minted_by ravi; accept_output false. Pass 2 owed by noema.'
+  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + pdf_fresh_check blind PASS on a probe-claimed copy): input = DONE PDF-ASSEMBLE-U9-ravi-REG6 unit-09.pdf sha256 77d63727fa60 (git blob d8c861d1
+    at fresh head 089b165e), pdffonts PatrickHand-Regular only emb/sub, page 1 score/changes/gaps withheld, pdf_checks assembled 4 pages --refuse-maker-score PASS; source exactly [PDF, transcript, standards]
+    at sha256; chain_makers = registry makers [''Forward-1048'', ''Execute-0404'', ''TestB-1042'', ''Production-0400'', ''TestB-1700'']; pair identical; type v12 current; round R27 unused for this type;
+    minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
 - pass: 2
   by: noema-watchdog2133
   at: '2026-12-18T02:48:00+00:00'
   verdict: flagged
-  note: 'pass2 noema FRESH-CHECK-first answering r-2080/r-2081 FLAGGED: pair identical input_sha cb096375, source pins exact fresh (PDF 77d63727fa60, transcript, standards, segments/panel_map/assemble_record sha256 all match landed files), dep PDF-ASSEMBLE-U9-ravi-REG6 DONE, pass1 clean, BUT no skill_path/skill_sha field at all on either copy - D19 skill pin absent (landed PDF-FRESH-CHECK skill sha256 f8e7dc10af7a), pre-gate held-reservoir flaw r-2080 A-585; stays HELD, no CLAIMABLE flip faked, never hand-edit pin; owner delete+remint clean skill-pinned pair then pass3'
+  note: 'pass2 noema FRESH-CHECK-first answering r-2080/r-2081 FLAGGED: pair identical input_sha cb096375, source pins exact fresh (PDF 77d63727fa60, transcript, standards, segments/panel_map/assemble_record
+    sha256 all match landed files), dep PDF-ASSEMBLE-U9-ravi-REG6 DONE, pass1 clean, BUT no skill_path/skill_sha field at all on either copy - D19 skill pin absent (landed PDF-FRESH-CHECK skill sha256 f8e7dc10af7a),
+    pre-gate held-reservoir flaw r-2080 A-585; stays HELD, no CLAIMABLE flip faked, never hand-edit pin; owner delete+remint clean skill-pinned pair then pass3'
   side: noema
 history:
 - 2026-12-17T22:19:19+00:00 PLANNED->PENDING minted
 - 2026-12-17T22:23:40+00:00 PENDING->HELD waiting PDF-ASSEMBLE-U9-ravi-REG6
+- '2026-12-18T03:01:46+00:00 HELD->INVALIDATED batch flaw delete+remint TLDR-2152m (Hadi 2026-12-17 14:52, n-2731 pass2 flagged): HELD pair minted pre skill-pin gate, no skill_path/skill_sha at all either
+  copy, pinned v12 < current v13; deps DONE; deleted never repaired, remint clean skill-pinned body-hash form r-2085/A-594 on same input'
 held_count: 1
 ---
 

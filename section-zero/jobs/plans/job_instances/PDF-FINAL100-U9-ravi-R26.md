@@ -107,7 +107,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FINAL100-U9-ravi-R26
 type_version: 11
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: HELD until PDF-STAMP80-U9-ravi-R26 DONE with a Hadi STAMP row >=80 on sha256 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71 and every PDF-APPLY child of PDF-STAMP80-U9-ravi-R26
   (PDF-APPLY-U9-ravi-R26) DONE or invalidated for no feedback item; applied_notes and the pinned sha re-pin at release to the PDF Hadi stamped (APPLY may rebuild it)
 objective: 'PDF-FINAL100 round R26 v11, ravi side, unit-09: final-100 packet + shared-pack copy for unit-09 after PDF-STAMP80-U9-ravi-R26 (Hadi stamp-80) and its APPLY child PDF-APPLY-U9-ravi-R26; pinned
@@ -195,11 +195,13 @@ critique:
   by: ravi-approve2
   at: '2026-12-17T22:35:03+00:00'
   verdict: clean
-  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit PDF sha256 77d63727fa60, type current, deps exact (ASSEMBLE-U9-ravi-REG6 DONE, PDF-LEGIBILITY-U9-ravi-R28, PDF-FRESH-CHECK-U9-ravi-R27 same sha), audit clean x2; replaces batch-flawed R4 deleted'
+  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit PDF sha256 77d63727fa60, type current, deps exact (ASSEMBLE-U9-ravi-REG6 DONE, PDF-LEGIBILITY-U9-ravi-R28, PDF-FRESH-CHECK-U9-ravi-R27 same sha),
+    audit clean x2; replaces batch-flawed R4 deleted'
   side: ravi
 held_count: 1
 history:
 - 2026-12-17T22:34:51+00:00 PLANNED->HELD minted
+- 2026-12-18T03:01:36+00:00 HELD->INVALIDATED upstream PDF-FRESH-CHECK-U9-ravi-R27 invalidated
 ---
 
 # PDF-FINAL100 — Take a Hadi-stamped unit PDF to a real 99 and record his final 100

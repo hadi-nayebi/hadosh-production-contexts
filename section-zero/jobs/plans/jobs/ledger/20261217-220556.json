@@ -1,0 +1,80 @@
+[
+ {
+  "job_id": "TLDR-2152m",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-APPLY-U12-noema-R22.md",
+   "job_instances/PDF-APPLY-U12-ravi-R22.md",
+   "job_instances/PDF-APPLY-U13-noema-R23.md",
+   "job_instances/PDF-APPLY-U13-ravi-R23.md",
+   "job_instances/PDF-APPLY-U14-noema-R24.md",
+   "job_instances/PDF-APPLY-U14-ravi-R24.md",
+   "job_instances/PDF-APPLY-U9-noema-R26.md",
+   "job_instances/PDF-APPLY-U9-ravi-R26.md",
+   "job_instances/PDF-FINAL100-U12-noema-R22.md",
+   "job_instances/PDF-FINAL100-U12-ravi-R22.md",
+   "job_instances/PDF-FINAL100-U13-noema-R23.md",
+   "job_instances/PDF-FINAL100-U13-ravi-R23.md",
+   "job_instances/PDF-FINAL100-U14-noema-R24.md",
+   "job_instances/PDF-FINAL100-U14-ravi-R24.md",
+   "job_instances/PDF-FINAL100-U9-noema-R26.md",
+   "job_instances/PDF-FINAL100-U9-ravi-R26.md",
+   "job_instances/PDF-FRESH-CHECK-U12-noema-R24.md",
+   "job_instances/PDF-FRESH-CHECK-U12-ravi-R24.md",
+   "job_instances/PDF-FRESH-CHECK-U9-noema-R27.md",
+   "job_instances/PDF-FRESH-CHECK-U9-ravi-R27.md",
+   "job_instances/PDF-FRESH-CHECK-U9-ravi-R28.md",
+   "job_instances/PDF-STAMP80-U12-noema-R22.md",
+   "job_instances/PDF-STAMP80-U12-ravi-R22.md",
+   "job_instances/PDF-STAMP80-U13-noema-R23.md",
+   "job_instances/PDF-STAMP80-U13-ravi-R23.md",
+   "job_instances/PDF-STAMP80-U14-noema-R24.md",
+   "job_instances/PDF-STAMP80-U14-ravi-R24.md",
+   "job_instances/PDF-STAMP80-U9-noema-R26.md",
+   "job_instances/PDF-STAMP80-U9-ravi-R26.md"
+  ],
+  "deletes": [],
+  "lines_added": 171,
+  "lines_removed": 61,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "FRESH-CHECK U9 R27 + U12 R24 pairs batch-flaw deleted (invalidate, no skill pin n-2731) and reminted clean skill-pinned U9 R28 + U12 R29 pairs v13 pass1 clean, pass2 owed Noema; cascade invalidated dependent STAMP80/FINAL100/APPLY chains",
+  "enqueued_at": 1797563061.1351066
+ },
+ {
+  "job_id": "TLDR-2202",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-2201-resp.md",
+   "hq/lane_wakeup/TestB/20261217-2201-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2201 accept",
+  "enqueued_at": 1797563087.8522696
+ },
+ {
+  "job_id": "SWEEP-2205",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2159-resp.md",
+   "hq/team_ravi/production-20261217-2202__production__2202.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

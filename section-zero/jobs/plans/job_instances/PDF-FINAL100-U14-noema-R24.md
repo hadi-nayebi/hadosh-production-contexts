@@ -107,7 +107,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FINAL100-U14-noema-R24
 type_version: 11
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: HELD until PDF-STAMP80-U14-noema-R24 DONE with a Hadi STAMP row >=80 on sha256 33298f2da0710442671c44d558465532db4ad650206354c98e885d04529b2cf9 and every PDF-APPLY child of PDF-STAMP80-U14-noema-R24
   (PDF-APPLY-U14-noema-R24) DONE or invalidated for no feedback item; applied_notes and the pinned sha re-pin at release to the PDF Hadi stamped (APPLY may rebuild it)
 objective: 'PDF-FINAL100 round R24 v11, noema side, unit-14: final-100 packet + shared-pack copy for unit-14 after PDF-STAMP80-U14-noema-R24 (Hadi stamp-80) and its APPLY child PDF-APPLY-U14-noema-R24;
@@ -195,11 +195,15 @@ critique:
   by: ravi-approve2
   at: '2026-12-17T22:33:25+00:00'
   verdict: clean
-  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit PDF sha256 33298f2da071, type current, deps exact (ASSEMBLE-U14-ravi-REG6 DONE, PDF-LEGIBILITY-U14-ravi-R27, PDF-FRESH-CHECK-U14-ravi-R26 same sha), audit clean x2; replaces batch-flawed R9 deleted'
+  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit PDF sha256 33298f2da071, type current, deps exact (ASSEMBLE-U14-ravi-REG6 DONE, PDF-LEGIBILITY-U14-ravi-R27, PDF-FRESH-CHECK-U14-ravi-R26 same sha),
+    audit clean x2; replaces batch-flawed R9 deleted'
   side: ravi
 held_count: 1
 history:
 - 2026-12-17T22:33:20+00:00 PLANNED->HELD minted
+- '2026-12-17T23:06:33+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U14-noema-R24'
+- 2026-12-18T03:01:52+00:00 ESCALATED->INVALIDATED upstream PDF-FRESH-CHECK-U12-ravi-R24 invalidated
+chain_strikes: 2
 ---
 
 # PDF-FINAL100 — Take a Hadi-stamped unit PDF to a real 99 and record his final 100

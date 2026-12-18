@@ -3893,3 +3893,9 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T03:03:06Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T03:03:08Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T03:03:08Z"}
+{"ev": "add", "id": "A-602", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint Context-claimable PDF-chain work: lane_wake exit5 no claimable, only critique misrouted (pass2 owed noema), mint-on-empty only lead-lane UNIT-PDF; repeat A-595/A-597/A-598/A-599/A-600/A-601", "evidence": "Context 2202 lane_wake exit5 CRITIQUE PDF-FRESH-CHECK-U12-ravi-R29 pass1 offered but pass1 ravi-mint-2152m, pass2 refused minting side; REVIEW-DEADLINE refused 20 unreadable; resp-debt 6", "concept": "C188", "ts": "2026-12-18T03:04:40Z"}
+{"ev": "add", "id": "A-603", "job": "sz-manifesto-hourly", "kind": "NOEMA", "resp": "growth", "what": "stamp graduated_version 18 into PDF-SEG-DRAFT type file (15 vs ledger 18); fifth stamp-lag defect, same class as A-289/A-527/A-569, check_types defects 4->5", "evidence": "manifesto 22:00 worker B check_types exit1 5 defects, SEG-DRAFT new since 21:00; 101 counted + 2 unlisted drafts", "concept": "C121", "ts": "2026-12-18T03:04:57Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T03:04:57Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T03:04:58Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T03:05:00Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "allocation", "ts": "2026-12-18T03:05:01Z"}

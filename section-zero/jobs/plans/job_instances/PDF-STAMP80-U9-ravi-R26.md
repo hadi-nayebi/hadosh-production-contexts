@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-STAMP80-U9-ravi-R26
 type_version: 11
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: HELD until PDF-LEGIBILITY-U9-ravi-R28 DONE verdict pass fail_count 0 AND PDF-FRESH-CHECK-U9-ravi-R27 DONE fresh pass pdfscore raw >=80 on v15 blind V44 sha256 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71
   AND PDF-STAMP80-U8-ravi-R25 DONE (previous unit unit-08 stamped, story order); then Hadi's stamp is the gate
 objective: 'PDF-STAMP80 round R26 v11, ravi side, unit-09: bring the v15 blind (cover score withheld) V44 PatrickHand assembled PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf (sha256 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71),
@@ -169,11 +169,15 @@ critique:
   by: ravi-approve2
   at: '2026-12-17T22:35:02+00:00'
   verdict: clean
-  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit PDF sha256 77d63727fa60, type current, deps exact (ASSEMBLE-U9-ravi-REG6 DONE, PDF-LEGIBILITY-U9-ravi-R28, PDF-FRESH-CHECK-U9-ravi-R27 same sha), audit clean x2; replaces batch-flawed R4 deleted'
+  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit PDF sha256 77d63727fa60, type current, deps exact (ASSEMBLE-U9-ravi-REG6 DONE, PDF-LEGIBILITY-U9-ravi-R28, PDF-FRESH-CHECK-U9-ravi-R27 same sha),
+    audit clean x2; replaces batch-flawed R4 deleted'
   side: ravi
 held_count: 1
 history:
 - 2026-12-17T22:34:25+00:00 PLANNED->HELD minted
+- '2026-12-18T00:20:15+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U8-ravi-R25'
+- 2026-12-18T03:01:36+00:00 ESCALATED->INVALIDATED upstream PDF-FRESH-CHECK-U9-ravi-R27 invalidated
+chain_strikes: 2
 ---
 
 # PDF-STAMP80 — Bring an honest-80 unit PDF to Hadi and record his stamp

@@ -91,7 +91,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-APPLY-U13-ravi-R23
 type_version: 7
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: 'PDF-STAMP80-U13-ravi-R23 DONE (chain: PDF-FRESH-CHECK-U13-ravi-R25 + PDF-LEGIBILITY-U13-ravi-R26 on PDF-ASSEMBLE-U13-ravi-REG6 sha256 b217123b3ba105aae1543635113a3a37ccd4458bc2bf13f125662176a6415486
   -> STAMP80 packet -> Hadi stamp) writing plans/context/units/unit-13/HADI_FEEDBACK_PDF-STAMP80-U13-ravi-R23.md; the first feedback item (item_id pinned in front matter) = item 1 in that file -- confirm/re-fill
   item_id and allowed_pages from it before claim; if Hadi''s verdict carries no feedback item, invalidate this round (no apply owed). No feedback exists yet; none is invented.'
@@ -190,11 +190,13 @@ critique:
   by: ravi-approve2
   at: '2026-12-17T22:32:35+00:00'
   verdict: clean
-  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit PDF sha256 b217123b3ba1, type current, deps exact (ASSEMBLE-U13-ravi-REG6 DONE, PDF-LEGIBILITY-U13-ravi-R26, PDF-FRESH-CHECK-U13-ravi-R25 same sha), audit clean x2; replaces batch-flawed R8 deleted'
+  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit PDF sha256 b217123b3ba1, type current, deps exact (ASSEMBLE-U13-ravi-REG6 DONE, PDF-LEGIBILITY-U13-ravi-R26, PDF-FRESH-CHECK-U13-ravi-R25 same sha),
+    audit clean x2; replaces batch-flawed R8 deleted'
   side: ravi
 held_count: 1
 history:
 - 2026-12-17T22:32:19+00:00 PLANNED->HELD minted
+- 2026-12-18T03:01:52+00:00 HELD->INVALIDATED upstream PDF-FRESH-CHECK-U12-ravi-R24 invalidated
 ---
 # PDF-APPLY — Apply one feedback item
 ## 1. Start
