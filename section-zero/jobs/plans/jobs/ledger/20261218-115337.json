@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "TLDR-P1151",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1151.md",
+   "hq/lane_wakeup/Production/20261218-1151.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1151 wakeup picked none caught up R25 review owed",
+  "enqueued_at": 1797612766.568787
+ },
+ {
+  "job_id": "SWEEP-1153",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1148-resp.md",
+   "hq/team_ravi/production-20261218-1151__production__1151.md",
+   "hq/team_ravi/testb-20261218-1150__testb__1150.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
