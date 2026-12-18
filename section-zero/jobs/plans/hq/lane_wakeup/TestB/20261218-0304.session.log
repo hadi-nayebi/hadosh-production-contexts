@@ -1,0 +1,13 @@
+session_id: testb-worker-20261218-0304-ed1f5dfd
+03:06:11 step 1 RUN git fetch muse/sz-jobs; asks seen/open/lens; read OPS-LANE-WAKEUP v15 + 0302 pair
+03:06:11 step 1 EXIT 0 fetch ok; 96+ asks open oldest A-37; lens communication; 0302 picked none exit4
+03:06:11 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0304 --side ravi --claim
+03:08:24 step 2 EXIT 0 REVIEW OPS-LANE-RESPOND-noema-R14-R2-R cross-review fallback, mint-on-empty 5 lead-only UNIT-PDF left
+03:08:24 step 3 RUN read instance fm, deliverable resp, partner ravi-R14-R2 DONE; ls-tree FETCH_HEAD
+03:08:24 step 3 EXIT 0 resp+resp.session.log+instance landed at FETCH_HEAD; target_files[0] predecessor, no submit.md (F1)
+03:08:24 step 4 RUN lane-pair, lesson_exit, resp_bind, resp_bind --landed, side_review check, lane_pair_check
+03:08:24 step 4 EXIT 0 6/6 exit 0; A-718 refusal now passes
+03:08:24 DECIDE verdict-yes evidence for agent stamp; worker does not stamp
+03:08:24 step 5 RUN write TLDR 20261218-0304.md; asks open count 96
+03:08:24 step 5 EXIT 0 TLDR written, commit queued TLDR-B0304 via jobcommit
+03:08:24 step 6 RUN jobcommit TLDR-B0304 with TLDR + session log

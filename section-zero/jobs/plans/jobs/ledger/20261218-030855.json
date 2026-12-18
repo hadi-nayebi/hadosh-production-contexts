@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-B0304",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0304.md",
+   "hq/lane_wakeup/TestB/20261218-0304.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0304 cross-review OPS-LANE-RESPOND-noema-R14-R2-R verdict-yes evidence",
+  "enqueued_at": 1797581304.9212055
+ },
+ {
+  "job_id": "TLDR-P0305",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0305.md",
+   "hq/lane_wakeup/Production/20261218-0305.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production-0305-picked-none-caught-up",
+  "enqueued_at": 1797581312.9682853
+ },
+ {
+  "job_id": "SWEEP-0308",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0302-resp.md",
+   "hq/team_ravi/production-20261218-0306__production__0306.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
