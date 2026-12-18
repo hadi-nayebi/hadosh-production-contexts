@@ -1,0 +1,18 @@
+session_id: prod-0425-1797585919-w1
+04:25:38 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+04:25:41 step 1 EXIT 0 fresh git fetched
+04:25:47 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0425 --side ravi --run-kind production --claim
+04:26:16 step 2 EXIT 4 NONE claimable, reviews R39/R38/REG17 offered
+04:26:16 step 3 RUN census production + review instance lifecycles
+04:26:27 step 4 RUN python3 plans/core/jobs/jobs.py run-checks PDF-FRESH-CHECK-U8-noema-R39
+04:27:12 step 4 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U9-noema-R38
+04:27:13 step 4 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-CONTEXT-U11S6-noema-REG17
+04:27:27 step 3 EXIT 0 census+lifecycles; step 4 EXIT 0 all 3 review checks GREEN
+04:27:27 step 5 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+04:27:50 step 5 EXIT 0 seen/lens=production/open 78 lines
+04:27:50 step 6 RUN asks.py add 0420 resp exit none class
+04:28:20 step 6 EXIT 0 A-755 added
+04:28:20 DECIDE picked none caught up; reviews owed R39/R38/REG17 to agent actions, worker does not stamp
+04:28:20 step 7 RUN write TLDR 20261218-0425.md
+04:28:20 step 7 EXIT 0 TLDR written
+04:28:20 step 8 RUN python3 plans/context/jobcommit.py TLDR-P0425 ... --files TLDR session.log hq/asks.jsonl --author ravi
