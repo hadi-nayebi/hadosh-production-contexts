@@ -24,6 +24,11 @@ Counts PDF-chain TEST instances (run_kind: test; type PDF-* or OPS-LANE-WAKEUP
   submitted   lifecycle SUBMITTED or IN_REVIEW
   done        lifecycle DONE
   held        lifecycle HELD / BLOCKED / ESCALATED
+  rejected    lifecycle REJECTED: terminal review verdict (engine OK_NEXT
+              REJECTED->{CONDENSED}, no mover), successor -R/REG round carries
+              the work; counted in minted, never held (held-clear 00:05:
+              6 superseded REJECTED copies counted held forever, no action
+              owed on them)
 Pairs = rounds where both sides' copies exist (same type + round id).
 Stars come from star_ledger.json totals at the same ref (its own generated
 time is printed so a stale ledger shows its age).
@@ -41,7 +46,7 @@ PREFIX = "section-zero/jobs/plans/"
 DEFAULT_SINCE = "2026-12-17T17:48:00+00:00"
 TARGET = 100
 DEAD = {"INVALIDATED", "KILLED", "CANCELLED"}
-HELD = {"HELD", "BLOCKED", "ESCALATED", "REJECTED"}
+HELD = {"HELD", "BLOCKED", "ESCALATED"}
 SUBM = {"SUBMITTED", "IN_REVIEW"}
 OK_VERDICTS = {"clean", "fixed", "pass", "approved"}
 
@@ -190,7 +195,7 @@ def count(insts, since, fonts_of=None):
             s["approved"] = s.get("approved", 0) + 1
         stage = ("claimable" if lc == "CLAIMABLE" else "running" if lc == "CLAIMED"
                  else "submitted" if lc in SUBM else "done" if lc == "DONE"
-                 else "held" if lc in HELD else "pending")
+                 else "held" if lc in HELD else "rejected" if lc == "REJECTED" else "pending")
         if stage == "claimable" and (d.get("held_on") or d.get("claimed_by")):
             # W4: pickable_state refuses held_on/claimed_by CLAIMABLE rows;
             # counting them ready contradicted the picker the same way.
@@ -412,7 +417,15 @@ def selftest():
     except subprocess.CalledProcessError:
         ok7 = ok7 and len(calls) == 5 and len(sleeps) == 4
     print("selftest pin_ref retry", "PASS" if ok7 else "FAIL", len(calls), sleeps)
-    ok = ok and ok2 and ok3 and ok4 and ok5 and ok6 and ok7
+    # held-clear 00:05 plants: REJECTED is terminal (successor carries work),
+    # never held; HELD/BLOCKED/ESCALATED still held.
+    rj = [parse(mk2("PDF-FRESH-CHECK-U10-noema-R14", "noema", "REJECTED", [])),
+          parse(mk2("PDF-FRESH-CHECK-U14-noema-R100", "noema", "BLOCKED", [])),
+          parse(mk2("PDF-FINAL100-U6-noema-R10", "noema", "ESCALATED", []))]
+    sr, _, _ = count(rj, DEFAULT_SINCE)
+    ok8 = sr["noema"].get("held") == 2 and sr["noema"].get("rejected") == 1 and sr["noema"].get("minted") == 3
+    print("selftest REJECTED not held", "PASS" if ok8 else "FAIL", sr["noema"])
+    ok = ok and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 and ok8
     print("selftest", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 

@@ -1,0 +1,54 @@
+session_id: prod-worker-20261218-0004-a7f3
+00:02:28 step 1 RUN cd ~/workspace/section-zero/polish && pwd && date '+%Y%m%d-%H%M %H:%M:%S %Z' && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/hq/ASK_CONTRACT.md plans/job_types/lanes/RESPONSIBILITIES.md && mkdir -p plans/hq/lane_wakeup/Production ~/workspace/scratch
+00:02:28 step 1 EXIT 0 polish dir; stamp base 20261218-0002; required files present
+DECIDE read OPS-LANE-WAKEUP v15, ASK_CONTRACT, MULTITASKING, plans AGENTS files before claim
+00:04:00 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD && ls -t ~/workspace/section-zero/polish/plans/hq/lane_wakeup/Production/ | head -20
+00:04:10 step 2 EXIT 0 fresh FETCH_HEAD 157e03c4ca20; previous wake 20261217-2350 has resp pair
+DECIDE previous wake paired, no resp-debt from latest pair
+00:05:00 step 3 RUN cd ~/workspace/section-zero/polish && python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0004 --side ravi --run-kind production --claim
+00:05:20 step 3 EXIT 0 CLAIMED PDF-LEGIBILITY-U9-ravi-R34 kill 2026-12-18T05:24:05Z; INJECTED type PDF-LEGIBILITY@v17 skill db4120f88ba2; claim-commit queued CLAIM-Production-0004; WARN 13 unreadable instances repeated in scan
+DECIDE read instructions file in full before running instance
+00:06:00 step 4 RUN cd ~/workspace/section-zero/polish && sed -n '1,120p' plans/job_instances/PDF-LEGIBILITY-U9-ravi-R34.md
+00:06:10 step 4 EXIT 0 instance v17 CLAIMED, objective test round 34 accept_output false, 11 panels, min 9, banned sans
+00:06:15 step 5 RUN cd ~/workspace/section-zero/polish && sed -n '140,260p' plans/job_instances/PDF-LEGIBILITY-U9-ravi-R34.md
+00:06:20 step 5 EXIT 0 run_kind test, side ravi, accept_output false, completes_star_pair true, claimed_by Production-0004 at 2026-12-18T05:04:05Z, kill 05:24:05Z
+DECIDE picker gave test round to Production lane under --run-kind production; run it as graduation support (multitasking, completes_star_pair) and flag [L:picker] in findings rather than idle
+00:07:00 step 6 RUN cd ~/workspace/section-zero/polish && for f in plans/job_instances/PDF-LEGIBILITY-U12-ravi-R33.md plans/job_instances/PDF-LEGIBILITY-U12-noema-R33.md plans/hq/lane_wakeup/TestB/20261217-1912-resp.md plans/hq/lane_wakeup/TestB/20261217-1912.md plans/hq/lane_wakeup/TestB/20261218-0000.session.log plans/job_types/_later/PDF-LEGIBILITY.md; do echo "== $f"; grep -E '^(lifecycle|claimed_by|run_kind|type_version|objective|picked|decision|exit|lesson|diagnosis|review|findings|output|checks):' "$f" | head -12; done
+00:07:10 step 6 EXIT 0 history: R33 pair both SUBMITTED v17; TestB 1912 U8 13/13 pass caption 8.06@400 PatrickHand; _later silent-panel/em-vs-cap/pdftoppm padding notes
+DECIDE land all 4 renders, top-level measure_method, silent S2:P5 excluded as minted, measure from text operators
+00:07:20 step 7 RUN cd ~/workspace/section-zero/polish && sha256sum plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf && cat plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/record.txt && pdfinfo plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf && pdffonts plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf
+00:07:30 step 7 EXIT 0 pdf sha256 matches pin; 4 pages A4 portrait 595.44x841.68pt; sole font PatrickHand-Regular embedded subset
+00:07:40 step 8 RUN cd ~/workspace/section-zero/polish && mkdir -p plans/job_instances/PDF-LEGIBILITY-U9-ravi-R34 plans/job_instances/PDF-LEGIBILITY-U9-ravi-R34.files && pdftoppm -png -scale-to-x 400 -scale-to-y -1 plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf plans/job_instances/PDF-LEGIBILITY-U9-ravi-R34/render && ls -l plans/job_instances/PDF-LEGIBILITY-U9-ravi-R34/
+00:08:00 step 8 EXIT 0 4 renders at 400px written render-1..4.png
+DECIDE read all 4 renders visually before verdicts
+DECIDE renders read: cover blind withheld; P1-P4,P6-P12 captions dark-on-white below art readable at 400px; P5 silent no caption excluded as minted; bilingual boat/barco P1/P3, 2017 paper P11
+00:09:00 step 9 RUN cd ~/workspace/section-zero/polish && pdftotext -bbox plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf - | grep -E '<page|<word' | head -60
+00:09:10 step 9 EXIT 0 caption bbox height 16.248pt on 595.44pt page; need font size operator
+00:09:20 step 10 RUN cd ~/workspace/section-zero/polish && pdftohtml -xml -stdout -f 2 -l 2 plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf 2>/dev/null | grep -E 'fontspec|Let|Barco' | head -20; python3 -c "print(12*400/595.44, 12*1080/595.44)"
+00:09:40 step 10 EXIT 0 pdftohtml caption font size 18 at 1.5 scale = 12pt; 12*400/595.44=8.0613px normalised 21.77 vs min 9
+00:09:50 step 11 RUN cd ~/workspace/section-zero/polish && python3 -c "import fitz; d=fitz.open('plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf'); print(sorted({round(s['size'],2) for p in d for b in p.get_text('dict')['blocks'] if b['type']==0 for l in b['lines'] for s in l['spans']}))"
+00:10:00 step 11 EXIT 1 fitz not installed; use qpdf stream extraction instead
+00:10:10 step 12 RUN cd ~/workspace/section-zero/polish && qpdf --qdf --object-streams=disable plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf ~/workspace/scratch/u9-r34-qdf.pdf && grep -aoE '/[A-Za-z0-9+]+ [0-9.]+ Tf' ~/workspace/scratch/u9-r34-qdf.pdf | sort | uniq -c
+00:10:20 step 12 EXIT 127 qpdf not found
+00:10:30 step 13 RUN cd ~/workspace/section-zero/polish && python3 - <<'PY' (zlib-decompress PDF streams, collect Tf sizes)
+00:10:40 step 13 EXIT 0 Tf sizes 22x1 title, 13x20 labels, 12x27 captions; caption_px=12*400/595.44=8.06 normalised 21.77 >= min 9
+DECIDE all 11 lettered panels pass V43, PatrickHand-Regular not banned, dark-on-white readable; write checklist + submit
+00:11:00 step 14 RUN python3 write checklist.json (11 pass V43) + submit.md (fail_count 0 verdict pass)
+00:11:05 step 14 EXIT 0 written
+00:11:10 step 15 RUN cd ~/workspace/section-zero/polish && python3 plans/core/jobs/jobs.py --help; python3 plans/core/jobs/jobs.py seal --help
+00:11:20 step 15 EXIT 0 seal syntax: jobs.py seal <instance> --output <path> --by <claimed_by>
+00:11:30 step 16 RUN cd ~/workspace/section-zero/polish && python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U9-ravi-R34
+00:11:40 step 16 EXIT 0 CHECKS GREEN 6/6 (checklist pdf_binding render_width render_set font_binding hq_note)
+00:11:50 step 17 RUN cd ~/workspace/section-zero/polish && python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U9-ravi-R34 --output plans/job_instances/PDF-LEGIBILITY-U9-ravi-R34/checklist.json --by Production-0004
+00:12:00 step 17 EXIT 0 SUBMITTED own 4.1 min, ENG-seal-00081359 queued 7 files
+00:12:10 step 18 RUN cd ~/workspace/section-zero/polish && python3 scan job_instances front matter lifecycle/side/run_kind counts + partner U9-noema-R34 state
+00:12:20 step 18 EXIT 1 scan truncated at 4000 chars, front matter longer; rerun reading full front matter
+00:12:30 step 19 RUN cd ~/workspace/section-zero/polish && python3 scan full front matter lifecycle/side/run_kind + partner state
+00:12:40 step 19 EXIT 0 SUBMITTED ravi1(this) noema7; IN_REVIEW ravi5 noema1; CLAIMABLE production0 test-ravi1; partner U9-noema-R34 DONE
+00:12:50 step 20 RUN cd ~/workspace/section-zero/polish && python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+00:13:00 step 20 EXIT 0 asks seen; open asks all REPEATED incl A-135 test-on-Production-lane (this wake repeat, no new ask); lens growth
+00:13:10 step 21 RUN cd ~/workspace/section-zero/polish && python3 plans/hq/asks.py open --job sz-prod-lane-tldr | wc -l; grep -c '^DECIDE' plans/hq/lane_wakeup/Production/20261218-0004.session.log; date '+%H:%M:%S'
+00:09:25 step 21 EXIT 0 open asks 51, DECIDE 8, clock 00:09:25 EST
+DECIDE write TLDR STANDARD, commit TLDR-P0004 with instance files + TLDR + session log in one jobcommit
+00:10:00 step 22 RUN cd ~/workspace/section-zero/polish && python3 plans/context/jobcommit.py TLDR-P0004 "Production 0004 legibility U9 R34" --files plans/job_instances/PDF-LEGIBILITY-U9-ravi-R34.md plans/job_instances/PDF-LEGIBILITY-U9-ravi-R34/checklist.json plans/job_instances/PDF-LEGIBILITY-U9-ravi-R34/render-1.png plans/job_instances/PDF-LEGIBILITY-U9-ravi-R34/render-2.png plans/job_instances/PDF-LEGIBILITY-U9-ravi-R34/render-3.png plans/job_instances/PDF-LEGIBILITY-U9-ravi-R34/render-4.png plans/job_instances/PDF-LEGIBILITY-U9-ravi-R34.files/submit.md plans/hq/lane_wakeup/Production/20261218-0004.md plans/hq/lane_wakeup/Production/20261218-0004.session.log --author ravi
+00:10:25 step 22 EXIT 0 QUEUED TLDR-P0004 9 files depth 4

@@ -1,0 +1,22 @@
+session_id: f42da080-bf70-40a2-8913-a8a8c5de8c63
+00:09:04 step 0 RUN date/session/mkdir/ls lane files
+00:09:04 step 0 EXIT 0 stamp 20261218-0009
+00:09:18 step 1 RUN git fetch repo + read OPS-LANE-WAKEUP/MULTITASKING/ASK_CONTRACT
+00:09:27 step 1 EXIT 0 fetch ok OPS-LANE-WAKEUP v15 read
+00:09:27 step 2 RUN asks seen/open/lens + ls previous TestB reports
+00:09:34 step 2 EXIT 0 asks open many repeated lens truth prev 0004+resp exist
+00:09:34 step 3 RUN cat previous TLDR 0004
+00:09:41 step 3 EXIT 0 prev format read
+00:09:41 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0009 --side ravi --claim
+00:10:01 step 4 EXIT 0 REVIEW PDF-LEGIBILITY-U12-noema-R33 v17 resp-debt2 sweep refused 11 mint-on-empty5
+00:10:01 step 5 RUN read instance fm + submit + checklist head + partner fm/submit
+00:10:10 step 5 EXIT 0 submit pass16/16 caption5 partner IN_REVIEW pass caption8.06
+00:10:10 step 6 RUN jobs.py run-checks PDF-LEGIBILITY-U12-noema-R33
+00:10:27 step 6 EXIT 0 checks 6/6 green
+00:10:27 step 7 RUN sample5 sha/fonts/pages/pdftotext/partner-diff
+00:10:53 step 7 EXIT 0 sample5 true sha/fonts/5pages/bank+2017 text/render3 captions legible; caption_px 5 vs partner 8.06
+00:10:53 DECIDE recommend cross-review yes: 6/6 checks, 5/5 sampled claims true, partner same verdict; caption_px divergence is A-173 repeat not verdict-changing
+00:10:53 step 8 RUN asks open to scratch for warning line + write TLDR
+00:11:23 step 8 EXIT 0 TLDR written 72 asks warning
+00:11:23 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0009 cross-review PDF-LEGIBILITY-U12-noema-R33 --files TLDR sessionlog --author ravi
+00:11:28 step 9 EXIT 0 QUEUED TLDR-B0009 depth 7

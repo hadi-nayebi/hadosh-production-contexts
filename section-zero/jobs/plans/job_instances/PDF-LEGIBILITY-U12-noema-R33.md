@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U12-noema-R33
 type_version: 17
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 33 unit-12 at v16, noema side: judge the v15 blind V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG6/unit-12.pdf (sha256 7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310)
   produced by DONE PDF-ASSEMBLE-U12-ravi-REG6, this pdf_sha never legibility-judged (R15 judged the REG5 sha whose cover carried the maker score); per-panel verdicts at the v16 V43 pin (min_caption_px 9
@@ -256,15 +256,27 @@ critique:
   by: noema-pipeline-next2345
   at: '2026-12-18T04:32:11+00:00'
   verdict: clean
-  note: 'pass2 noema targeted CLEAN held-release: PDF-LEGIBILITY-U12-noema-R33 pri2 v17; held_on ASSEMBLE REG6 DONE so release exact, skill_sha db4120f88ba2 injected-body verified recomputed equal both copies D19, input_sha 7004426c identical pair, pdf_sha256 7e2d151a in ASSEMBLE record, source git oids 10/10 exact fresh, depends_on 8 all DONE, targets side-disjoint, pass1 clean, no MISSING; HELD->CLAIMABLE'
+  note: 'pass2 noema targeted CLEAN held-release: PDF-LEGIBILITY-U12-noema-R33 pri2 v17; held_on ASSEMBLE REG6 DONE so release exact, skill_sha db4120f88ba2 injected-body verified recomputed equal both
+    copies D19, input_sha 7004426c identical pair, pdf_sha256 7e2d151a in ASSEMBLE record, source git oids 10/10 exact fresh, depends_on 8 all DONE, targets side-disjoint, pass1 clean, no MISSING; HELD->CLAIMABLE'
   side: noema
 history:
 - 2026-12-18T03:18:02+00:00 PLANNED->HELD minted
-- '2026-12-18T04:32:11+00:00 HELD->CLAIMABLE inputs ready pass2 clean held_on ASSEMBLE REG6 DONE noema-pipeline-next2345'
-- '2026-12-18T04:35:56+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next2355 pri2 held-release copy, identical input pair, reader not in chain_makers'
-- '2026-12-18T04:35:56+00:00 CLAIMED->RUNNING'
-- '2026-12-18T04:35:56+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U12-noema-R33/checklist.json 16/16 pass caption_px 5 render400 PatrickHand-Regular, renders 1-5 landed, submit fail_count 0 verdict pass'
+- 2026-12-18T04:32:11+00:00 HELD->CLAIMABLE inputs ready pass2 clean held_on ASSEMBLE REG6 DONE noema-pipeline-next2345
+- 2026-12-18T04:35:56+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next2355 pri2 held-release copy, identical input pair, reader not in chain_makers
+- 2026-12-18T04:35:56+00:00 CLAIMED->RUNNING
+- 2026-12-18T04:35:56+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U12-noema-R33/checklist.json 16/16 pass caption_px 5 render400 PatrickHand-Regular, renders 1-5 landed, submit fail_count
+  0 verdict pass
+- 2026-12-18T05:10:58+00:00 SUBMITTED->IN_REVIEW by ravi-sprint-review0005
+- 2026-12-18T05:10:58+00:00 IN_REVIEW->DONE
 seal_output: plans/job_instances/PDF-LEGIBILITY-U12-noema-R33/checklist.json
+reviewed_at: '2026-12-18T05:10:58+00:00'
+review_wait_minutes: 35.0
+review:
+  by: ravi-sprint-review0005
+  verdict: 'yes'
+  evidence: 'cross-review past 30m deadline (submitted 04:35Z): reran deliverable checks GREEN (checklist/pdf_binding/render_width/render_set/font_binding/hq_note exit 0); sampled 5 panels S1:P1-S2:P5 all
+    pass caption_px 5@400 PatrickHand-Regular, 16/16, pdf_sha 7e2d151a matches pin, fail_count 0 verdict pass consistent'
+  at: '2026-12-18T05:10:58+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

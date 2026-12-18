@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261218-0008-97012
+00:08:39 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:08:43 step 1 EXIT exit:0 fetch done
+00:08:43 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; asks.py open; asks.py lens --next
+00:08:44 step 2 EXIT 0 asks seen/open/lens captured
+00:08:49 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0008 --side ravi --claim
+00:09:08 step 3 EXIT 0 lane_wake captured
+00:09:20 step 4 RUN python3 rerun deliverable checks PDF-LEGIBILITY-U12-noema-R33 + read checklist/partner
+00:09:21 step 4 EXIT 0 checks rerun captured
+00:09:29 step 5 RUN sha256sum+pdffonts+pdfinfo+pdftotext unit-12.pdf; ls render dir
+00:09:29 step 5 EXIT 0 sampled claims captured caption 5@400 normalised 13.5
+00:10:00 DECIDE review evidence supports yes: checks 6/6, sha/font/pages sampled true, partner IN_REVIEW TestB-0000
+00:10:00 step 6 RUN write TLDR file with asks appended
+00:10:01 step 6 EXIT 0 TLDR written
+00:10:01 step 7 RUN python3 plans/context/jobcommit.py TLDR-0008 --files TLDR session.log asks.jsonl --author ravi
+00:10:09 step 7 EXIT 0 jobcommit queued TLDR-0008
