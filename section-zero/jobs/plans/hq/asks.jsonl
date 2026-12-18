@@ -5645,3 +5645,11 @@
 {"ev": "add", "id": "A-923", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "allocation", "what": "S1/S2/S6 red claimable r0/n0 claimed r0/n1 review r1/n0, 0 stars in 3h, 36 waits over 30m, ledger behind 1: cross-review RAISE10 U7-ravi-R25, finish Noema R25, mint owed LANE-WAKEUP/LANE-RESPOND/UNIT-PDF/APPLY/FINAL100/STAMP80 copies both sides in parallel, close or answer designs D9/D30/D31/D32/D34, reconcile ledger 52 vs instances 53", "evidence": "compute 11:31 git 22c7ef45f8 stars52 instances53 grad9 held43->43 blocked0 escalated0 reservoir51 picked5/60m 2/15m run1 review1; n-2911 C66 gate, pass2/execute/cross-review asks", "concept": "C147", "ts": "2026-12-18T16:39:21Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T16:39:35Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T16:39:35Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T16:41:17Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T16:41:18Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T16:41:27Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-18T16:41:28Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T16:41:35Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T16:41:36Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T16:42:15Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T16:42:15Z"}

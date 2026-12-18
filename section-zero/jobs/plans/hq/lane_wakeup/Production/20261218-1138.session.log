@@ -1,0 +1,9 @@
+session_id: prod-worker-20261218-1138-a1
+11:38:52 step 1 RUN git fetch repo
+11:39:00 step 1 EXIT 0 fetch done
+11:39:18 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1138 --side ravi --run-kind production --claim
+11:39:35 step 2 EXIT 3 NONE claimable resp-debt3
+11:39:35 step 3 RUN asks seen/open/lens + census
+11:40:00 step 3 EXIT 0 asks seen/open 167 lens growth; census production DONE266 HELD37 claimable0 submitted0; R25 ravi SUBMITTED noema CLAIMED Execute-1125; U8 R26 pair PENDING; fresh FETCH_HEAD 58b8bdaafc has 1136 wake+log no 1136-resp
+DECIDE picked none caught up; movable stream is own-side review R25 for PART B, worker does not stamp
+11:40:30 step 4 RUN write TLDR + jobcommit TLDR-P1138
