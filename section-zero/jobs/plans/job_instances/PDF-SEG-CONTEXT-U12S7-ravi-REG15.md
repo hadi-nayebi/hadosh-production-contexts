@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U12S7-ravi-REG15
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG15 (graduated PDF-SEG-CONTEXT re-tested at the current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-12 S7 (panels P15,P16; beats B102.2 | B102.3) from DONE PDF-SEGMENT-U12-ravi-PROD; earlier SEG-CONTEXT rounds on unit-12: U12S2 REG5/REG6, U12S4 REG3, never the closing segment. Aspect: closing segment
@@ -105,8 +105,8 @@ redo_of: ''
 deadline: ''
 claimed_by: TestB-2104
 claimed_at: '2026-12-18T02:05:15+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T02:06:58+00:00'
+own_minutes: 1.7
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -156,7 +156,11 @@ history:
 - 2026-12-18T02:01:11+00:00 PLANNED->PENDING minted
 - 2026-12-18T02:03:57+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next2315
 - 2026-12-18T02:05:15+00:00 CLAIMABLE->CLAIMED by TestB-2104
+- 2026-12-18T02:06:58+00:00 CLAIMED->RUNNING
+- 2026-12-18T02:06:58+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U12S7-ravi-REG15/context_pack.md
 kill_at: '2026-12-18T02:25:15+00:00'
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U12S7-ravi-REG15/context_pack.md
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

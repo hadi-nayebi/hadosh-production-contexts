@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "ENG-seal-21065820",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S7-ravi-REG15.files/submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U12S7-ravi-REG15.md",
+   "job_instances/PDF-SEG-CONTEXT-U12S7-ravi-REG15/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-CONTEXT-U12S7-ravi-REG15, context_pack, submit",
+  "enqueued_at": 1797559619.5582702
+ },
+ {
+  "job_id": "TLDR-2101b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2101-resp.md",
+   "hq/lane_wakeup/Context/20261217-2101-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2101 resp + ASSEMBLE U6 REG6-R already DONE empty PDF",
+  "enqueued_at": 1797559631.030804
+ },
+ {
+  "job_id": "SWEEP-2108",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2074.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

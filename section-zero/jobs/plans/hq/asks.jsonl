@@ -3741,3 +3741,11 @@
 {"ev": "add", "id": "A-570", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Binary landing/seal must refuse empty PDF blob: PDF-ASSEMBLE-U6-noema-REG6-R sealed SUBMITTED, build.log/record claim sha a7974b9a (partner ravi-REG6 DONE same sha) but landed unit-06.pdf is empty blob e69de29, checks 3/8", "evidence": "Context 2101 review REG6-R deliverable checks verbatim 3/8 exit0 (pdf/scene/font exit1 not a PDF, sha_record exit3 a797!=e3b0, panel_map exit1 unbound); remote ls-tree unit-06.pdf e69de29bb empty; source pins 9/9, captions move 10", "concept": "C316", "ts": "2026-12-18T02:04:56Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T02:04:57Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T02:04:57Z"}
+{"ev": "add", "id": "A-571", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "truth", "what": "check_types defects rose 3 to 4: PANEL-IMAGE graduated_version 9 != ledger 11, plus LEGIBILITY unmarked, ASSEMBLE 12 != 15, SEG-IMAGE 11 != 12; sync all four marks", "evidence": "compute 21:01 fresh git 4f7ba60d8 stars 45=45; check-2101 4 DEFECT", "concept": "C237", "ts": "2026-12-18T02:06:39Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T02:06:46Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T02:06:46Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T02:07:20Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-18T02:07:21Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T02:07:30Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T02:07:31Z"}
+{"ev": "add", "id": "A-572", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Gate SEG-CONTEXT mint on ready_when segments check or fix checker cross-unit beats: U12 producer segments.json fails pdf_checks segments (beats missing B086.5 B098, order differs) yet REG15 pair minted CLAIMABLE", "evidence": "TestB 2104 pdf_checks segments PDF-SEGMENT-U12-ravi-PROD exit1 beats missing B086.5 B098; critique pass1 noted same pre-existing", "concept": "C311", "ts": "2026-12-18T02:07:55Z"}
