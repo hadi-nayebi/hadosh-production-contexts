@@ -4238,3 +4238,5 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T06:26:47Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T06:26:48Z"}
 {"ev": "add", "id": "A-676", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Delete/remint OPS-LANE-WAKEUP R10 pair with lane fill matching claiming lanes: both copies lane Teamwork, check2 requires claimed_by Teamwork-*, lanes.noema.yaml has no Teamwork chat so noema copy fails check2 by construction; pass3 clean raced (Context 0125) and ravi copy now CLAIMABLE", "evidence": "TestB 0125 critique-fallback pass3: 4/4 pins match, pair same input_sha 9c947e079e59, deliverable check2 cb2.startswith Teamwork, lanes.noema builder Execute/Forward only; mint_critique record pass3 exit1 already recorded by Context 06:26:33Z, audit now CLAIMABLE p3 C43 held_since", "concept": "C188", "ts": "2026-12-18T06:26:52Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T06:27:54Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T06:27:54Z"}

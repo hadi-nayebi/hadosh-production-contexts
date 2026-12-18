@@ -1,0 +1,15 @@
+session_id: prod-worker-20261218-0126-136127-012633
+01:26:33 DECIDE read OPS-LANE-WAKEUP v15 + plans AGENTS + prior 0123 TLDR/resp; fetch head c9eca0f3c7
+01:26:37 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0126 --side ravi --run-kind production --claim
+01:26:43 step 1 EXIT 4 kill-scan undecided PDF-SEG-DRAFT-U4S1-noema-CAL2: side=noema scanner side=ravi past kill_at 2026-12-18T06:18:38+00:00 — owner side kills its own (r-1294) [lane Production] killed now: none · unlocked: 1 ['OPS-LANE-WAKEUP-ravi-R10'] · running own: none · blocked own (agent's to route): none ESC
+01:26:47 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+01:26:47 step 2 EXIT 0 seen 
+01:26:47 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+01:26:47 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wake exit 4 NONE claimable (3 Noema-side test skips)
+01:26:47 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+01:26:48 step 4 EXIT 0 communication 
+01:26:56 step 5 RUN queue recount local instances + fresh fetch
+01:26:58 step 5 EXIT 0 recount done
+01:27:26 DECIDE picked none exit4 caught up; no SUBMITTED/xrev owed; no new ask (calibration-held C173, A-660/A-135 cover skips)
+01:27:31 step 6 RUN python3 plans/context/jobcommit.py TLDR-P0126 wakeup --files TLDR+log --author ravi
+01:27:32 step 6 EXIT 0 jobcommit
