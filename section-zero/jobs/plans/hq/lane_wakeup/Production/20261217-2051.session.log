@@ -1,0 +1,11 @@
+session_id: prod-worker-20261217-2051-d3c781a6
+20:51:28 step 1 RUN asks seen/open + read OPS-LANE-WAKEUP v15 + lens + git fetch muse/sz-jobs + prev 2049 TLDR
+20:51:35 step 1 EXIT 0 fresh head 04388cf756, 47 open asks, lens truth, prev 2049 resp absent (resp-debt 1)
+20:52:01 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2051 --side ravi --run-kind production --claim
+20:51:59 step 2 EXIT 4 NONE claimable, 5 skipped side noema, Review instead SEG-CONTEXT-U14S4-noema-REG15 + SEG-IMAGE-U9S5-noema-REG11, blocked own 2, kill-scan 12
+20:52:10 step 3 RUN verify review-owed + prior-4 DONE + blocked-own front matter + PIPELINE coverage
+20:52:43 step 3 EXIT 0 2 SUBMITTED noema cross-review owed, prior 4 DONE, 2 BLOCKED own, production queued 0
+20:52:43 DECIDE picked none exit4 is not idle: cross-review stream 5 is the work, PART B stamps; no new MINT ask, production caught up, graduation/cross-review is bottleneck
+20:52:50 step 4 RUN write TLDR 20261217-2051.md with asks/lens/streams
+20:52:50 step 4 EXIT 0 picked none shape, checks 1/1, 47 asks re-printed
+20:52:55 step 5 RUN python3 plans/context/jobcommit.py TLDR-P2051 wakeup --files TLDR session-log asks.jsonl --author ravi

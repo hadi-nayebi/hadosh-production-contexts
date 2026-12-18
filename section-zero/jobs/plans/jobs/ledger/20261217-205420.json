@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "TLDR-2045b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2045-resp.md",
+   "hq/lane_wakeup/Context/20261217-2045-resp.session.log",
+   "job_instances/OPS-LANE-WAKEUP-ravi-R7.md",
+   "job_types/_later/OPS-LANE-WAKEUP.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2045 resp + WAKEUP R7 IN_REVIEW + later",
+  "enqueued_at": 1797558783.5378964
+ },
+ {
+  "job_id": "TLDR-P2051",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-2051.md",
+   "hq/lane_wakeup/Production/20261217-2051.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 2051 picked none exit4 xrev owed 2",
+  "enqueued_at": 1797558796.2281902
+ },
+ {
+  "job_id": "SWEEP-2054",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2072.md",
+   "hq/lane_wakeup/Production/20261217-2049-resp.md",
+   "hq/team_ravi/production-20261217-2051__production__2051.md",
+   "hq/team_ravi/testb-20261217-2051__testb__2051.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
