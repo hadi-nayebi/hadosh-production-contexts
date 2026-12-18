@@ -256,6 +256,7 @@ history:
 - 2026-12-17T18:04:50+00:00 PLANNED->PENDING minted
 - 2026-12-17T18:05:37+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T19:03:46+00:00 CLAIMABLE->CLAIMED by Forward-1339
+- 2026-12-18T11:47:04+00:00 CLAIMED->KILLED expired claim Forward-1339 claimed 2026-12-17T19:03:46+00:00 kill_at 2026-12-17T19:23:46+00:00 passed with no seal, partials never merged; reason line sat at file end outside front-matter history (census missed it) so moved into history by noema-pipeline-next0515 per r-2199 A-805, banned-font input, do not reactivate unchanged
 kill_at: '2026-12-17T19:23:46+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: a52cf621e31c4783d1e9cf3aa416bc417c4b43ab

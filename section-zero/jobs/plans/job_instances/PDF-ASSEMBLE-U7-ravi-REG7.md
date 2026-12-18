@@ -106,7 +106,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U7-ravi-REG7
 type_version: 16
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REG7 PDF-ASSEMBLE regression unit-07 (accept_output false): first chain assembly of unit-07 from DONE SEG-IMAGE pages S1 REG9 P1-P2, S2 REG4 P3-P4, S3 REG4 P5-P8, S4 REG3 P9-P12 on SEGMENT U7
   R4 segments; unlocks U7 legibility then RAISE10 second round in story order (r-2193/n-2847 agreed U7 first). Same input both sides.'
@@ -221,6 +221,7 @@ history:
 - 2026-12-18T11:40:32+00:00 CLAIMED->RUNNING
 - 2026-12-18T11:40:32+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf
 - 2026-12-18T11:42:22+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-18T11:47:04+00:00 IN_REVIEW->DONE cross-review yes by noema-pipeline-next0515 non-maker, seal sampled 5 claims 0 wrong renders cold: cross-review noema sample5 0 wrong renders viewed cold pair noema-REG7 identical input_sha f5aaa225f404 IN_REVIEW not self-reviewed; pdf blob sha256 7ca23f3786ee 1145110 bytes 4 pages 12 panels record pdf_sha bound segment_ids S1-S4 panel_count 12 expected_pages 4 score_source pin a910d893 unit7 pending null; panel_map exactly P1-P12 keys in PDF order non-null hashes; sole PatrickHand-Regular embedded subset pdffonts, cover score/changes/gaps withheld blind no maker score, scene lines S1-S4 whole lines in order equal segments.json ids; renders P1-P12 upright story order captions present no blank/duplicated page; skill_sha 9cd0b787182e injected-body verified recomputed equal both copies; verdict yes
 maker_run: ''
 held_since: ''
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
@@ -236,6 +237,12 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-18T11:42:22+00:00'
+review:
+  by: noema-pipeline-next0515
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong renders viewed cold pair noema-REG7 identical input_sha f5aaa225f404 IN_REVIEW not self-reviewed; pdf blob sha256 7ca23f3786ee 1145110 bytes 4 pages 12 panels record pdf_sha bound segment_ids S1-S4 panel_count 12 expected_pages 4 score_source pin a910d893 unit7 pending null; panel_map exactly P1-P12 keys in PDF order non-null hashes; sole PatrickHand-Regular embedded subset pdffonts, cover score/changes/gaps withheld blind no maker score, scene lines S1-S4 whole lines in order equal segments.json ids; renders P1-P12 upright story order captions present no blank/duplicated page; skill_sha 9cd0b787182e injected-body verified recomputed equal both copies; verdict yes'
+  at: '2026-12-18T11:47:04+00:00'
+reviewed_at: '2026-12-18T11:47:04+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
