@@ -1,0 +1,13 @@
+session_id: prod-worker-20261218-1748-b7c21a90
+17:47:32 step 1 RUN date; ls OPS-LANE-WAKEUP.md lane_wake.py asks.py; mkdir -p lane_wakeup/Production scratch
+17:47:32 step 1 EXIT 0 files present
+17:47:40 step 2 RUN sed OPS-LANE-WAKEUP.md; git fetch --depth 1500 origin muse/sz-jobs; asks.py seen/open/lens --job sz-prod-lane-tldr
+17:48:10 step 2 EXIT 0 fresh head d0caf090da; 188 open asks; lens allocation
+17:48:45 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1749 --side ravi --run-kind production --claim
+17:50:51 step 3 EXIT 5 nothing production-pickable; resp-debt 3 oldest 20261218-0110; critique pass1 offered on PDF-PANEL-IMAGE-U6S1P1-noema-REG13
+17:51:00 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S1P1-noema-REG13; grep REG13 front matter
+17:51:06 step 4 EXIT 0 audit CLAIMABLE p2 clean; pass2 noema-antistall-1739 clean recorded, pair CLAIMABLE; duplicate pass1 not recorded
+17:51:20 step 5 RUN production census; read 1734 wake+resp; fresh-git ls-tree
+17:52:56 step 5 EXIT 0 production DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted0 review-owed0; 1722 pair landed, 1734 pair not yet at head d0caf090da
+DECIDE picked none: REG13 is run_kind test, Production lane production-only; test lanes claim it
+DECIDE no new ask: A-1018 fulfilled by pass2 landing (main to close), A-380 duplicate-offer and A-1007 reallocation already open

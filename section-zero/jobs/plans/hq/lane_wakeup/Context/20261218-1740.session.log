@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261218-1740-30627
+17:40:38 step 1 RUN git fetch + read OPS-LANE-WAKEUP
+17:41:58 step 1 EXIT 0 git fetched
+17:42:32 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1740 --side ravi --claim
+17:46:02 step 2 EXIT 5 claim output saved
+17:48:04 step 3 RUN mint_critique audit REG13 + asks seen/open/lens
+17:48:18 step 3 EXIT 0 audit+asks done
+17:48:53 step 4 RUN grep critique REG13 pair
+17:48:53 step 4 EXIT 0 critique records read
+17:49:25 DECIDE critique pass1 already clean on both REG13 copies; do not write duplicate record, report picker duplicate offer
+17:49:25 step 5 RUN write TLDR 20261218-1740.md
+17:49:25 step 5 EXIT 0 TLDR written 140 open asks
+17:49:49 step 6 RUN jobcommit TLDR-1740
+17:50:20 step 6 EXIT 0 jobcommit queued

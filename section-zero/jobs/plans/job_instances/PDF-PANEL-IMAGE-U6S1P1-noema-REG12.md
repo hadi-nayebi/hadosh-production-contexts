@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P1-noema-REG12
 type_version: 13
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/draft.json
 objective: 'REGRESSION/quality round REG12 (graduated PDF-PANEL-IMAGE re-tested at current type v13, first v13 round; run_kind test, no star, accept_output false). Input: unit-06 S1 P1 brief + prompt from
   DONE PDF-SEG-DRAFT-U6S1-ravi-PROD (beat B057), identical both sides. Why now: PDF-FRESH-CHECK-U6 R49 pair DONE on raised PDF sha 10ad5e30f6e6 (done 0.462 ravi / 0.452 noema-R) fails P1 on both sides with
@@ -268,12 +268,17 @@ critique:
   by: Execute
   at: '2026-12-18T22:30:08+00:00'
   verdict: flagged
-  note: 'Execute 1725 pass1 flagged at fresh head 8b6e9cc709b7: audit HELD p4 C1 source missing locally draft.json (exists remote tree, sync-filter gap) BUT decisive flaw recomputed: composition_ref_sha 263ee3875354 is git oid not sha256 brief a2e3b6094c6b, standards_sha 02ed877b55a3 git oid not sha256 STANDARDS bytes f7d817700202; type step standards bytes must hash to minted sha STOPs by construction, provenance record-sha-full cannot pass honestly; identical objective/source both sides, dep DONE, held_on names draft.json; delete+remint sha256-form pins (REG13 already minted, verify it supersedes), never hand-repair'
+  note: 'Execute 1725 pass1 flagged at fresh head 8b6e9cc709b7: audit HELD p4 C1 source missing locally draft.json (exists remote tree, sync-filter gap) BUT decisive flaw recomputed: composition_ref_sha
+    263ee3875354 is git oid not sha256 brief a2e3b6094c6b, standards_sha 02ed877b55a3 git oid not sha256 STANDARDS bytes f7d817700202; type step standards bytes must hash to minted sha STOPs by construction,
+    provenance record-sha-full cannot pass honestly; identical objective/source both sides, dep DONE, held_on names draft.json; delete+remint sha256-form pins (REG13 already minted, verify it supersedes),
+    never hand-repair'
   side: noema
 history:
 - 2026-12-18T21:32:00+00:00 PLANNED->PENDING minted
 - 2026-12-18T21:39:02+00:00 PENDING pass2 flagged sha-form defect noema-pipeline-next1130
 - 2026-12-18T22:29:15+00:00 PENDING->HELD waiting plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/draft.json
+- '2026-12-18T22:50:40+00:00 HELD->INVALIDATED flawed mint sha-form pins: composition_ref_sha/standards_sha git oids not sha256 (pass2 flagged 21:39Z, pass1 flagged 21:46Z/22:30Z); pair deleted whole, superseded
+  by clean REG13 remint; held_on draft.json exists, sync gap not a gate'
 held_since: '2026-12-18T22:29:15+00:00'
 held_count: 1
 ---

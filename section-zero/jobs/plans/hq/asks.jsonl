@@ -6446,3 +6446,10 @@
 {"ev": "add", "id": "A-1021", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-1736 attempt/duration gate (copy scratch/gaps/jobs.py.gaps1736b, planted 13) when jobs-engine work-claim frees", "evidence": "row52; gate in local tree; jobcommit GAPS-1736a refused singleton jobs-engine without work-claim; r-2310", "concept": "C112", "ts": "2026-12-18T22:54:06Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T22:55:38Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T22:55:44Z"}
+{"ev": "add", "id": "A-1022", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "allocation", "what": "land Ravi competition PDFs + STATUS in git and gate verdict scoreboard: approvals per side recorded per unit, dashboard reads both sides, supervisor follows count", "evidence": "fresh git 4c491fb485 competition/noema.json landed 17:35 U6 70 U7 72 verdict null; Ravi 9 unit dirs local only your_files/section-zero-pdfs-ravi, no approvals either side", "concept": "C456", "ts": "2026-12-18T22:58:13Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T22:58:42Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T22:58:43Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-18T23:00:43Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "production", "ts": "2026-12-18T23:00:47Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T23:04:38Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-18T23:04:46Z"}

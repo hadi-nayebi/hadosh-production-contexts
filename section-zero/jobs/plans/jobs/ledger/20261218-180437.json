@@ -1,0 +1,117 @@
+[
+ {
+  "job_id": "TLDR-1740",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1740.md",
+   "hq/lane_wakeup/Context/20261218-1740.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 1740 critique duplicate clean",
+  "enqueued_at": 1797634220.4056554
+ },
+ {
+  "job_id": "ENG-invalidate-22505791",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG12.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-PANEL-IMAGE-U6S1P1-noema-REG12, PDF-PANEL-IMAGE-U6S1P1-noema-REG13, PDF-PANEL-IMAGE-U6S1P1-ravi-REG13",
+  "enqueued_at": 1797634289.266684
+ },
+ {
+  "job_id": "TLDR-P1748",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1748.md",
+   "hq/lane_wakeup/Production/20261218-1748.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wake 1748 picked none REG13 CLAIMABLE",
+  "enqueued_at": 1797634499.5607383
+ },
+ {
+  "job_id": "GAPS-1736b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2310.lock",
+   "hq/inbox_ravi/r-2310.md",
+   "plan/GLOSSARY.md",
+   "plan/LIFECYCLE_GAPS.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 458,
+  "lines_removed": 436,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "row52 C112/C110 attempt/duration gate record (jobs.py local, A-1021)",
+  "enqueued_at": 1797634499.6643126
+ },
+ {
+  "job_id": "SYNC-MERGE-1801",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/74586.md",
+   "jobs/ctx/74673.md",
+   "jobs/ctx/74720.md",
+   "jobs/ctx/74767.md",
+   "jobs/ctx/74814.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 19,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 5 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1804",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2311.md",
+   "hq/lane_wakeup/Context/20261218-1740-resp.md",
+   "hq/lane_wakeup/Production/20261218-1748-resp.md",
+   "hq/team_ravi/context-20261218-1752__context__1752.md",
+   "hq/team_ravi/liaison-20261218-1751__liaison__1751.md",
+   "hq/team_ravi/liaison-20261218-1752__liaison__1752.md",
+   "hq/team_ravi/production-20261218-1757__production__1757.md",
+   "plan/DESIGN_LOG.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/deviation_queue.json"
+  ],
+  "deletes": [],
+  "lines_added": 103,
+  "lines_removed": 18,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 11 drifted text files"
+ }
+]
