@@ -1,0 +1,12 @@
+session_id: sz-testb-20261218-0637-worker
+06:37:50 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15
+06:37:52 step 1 EXIT 0 head bd58231946
+06:38:00 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open
+06:38:20 step 2 EXIT 0 asks open many repeated, lens truth
+06:38:25 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0637 --side ravi --claim
+06:39:00 step 3 EXIT 4 NONE claimable, 5 UNIT-PDF lead-only, 2 skipped
+06:39:10 step 4 RUN asks open count
+06:39:12 step 4 EXIT 0 100 asks open, oldest A-37, repeat A-720
+DECIDE picked none is mint/lane-map fault repeat A-720, no new ask for repeat
+06:39:30 step 5 RUN write TLDR 20261218-0637.md and jobcommit TLDR-B0637
+06:39:35 step 5 EXIT 0 TLDR written

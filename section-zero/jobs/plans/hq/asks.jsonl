@@ -4935,3 +4935,16 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T11:37:27Z"}
 {"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-18T11:37:29Z"}
 {"ev": "lens", "job": "sz-spec-gap-audit", "resp": "growth", "ts": "2026-12-18T11:37:29Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T11:37:59Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T11:37:59Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T11:38:31Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T11:38:33Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T11:38:50Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-18T11:38:51Z"}
+{"ev": "add", "id": "A-804", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0635 resp (exit: none, a1-a3 routed Ravi-main, no lesson/diagnosis) and close resp-debt 20261218-0110/0223/0446; paired resp exit pass+lesson or fail+diagnosis, gates exit 0", "evidence": "Production 0638 lane_wake exit 4 NONE claimable (skipped PDF-ASSEMBLE-U7-noema-REG7 side noema), resp-debt 3 oldest 20261218-0110; 0635 resp exit none routed; census production DONE266 HELD37 claimable0 submitted0; PDF-RAISE10-U6-ravi-R21 IN_REVIEW xrev owed Noema; PDF-ASSEMBLE-U7-ravi-REG7 now CLAIMED Context-0635; same class A-766..A-803", "concept": "C407", "ts": "2026-12-18T11:39:47Z"}
+{"ev": "add", "id": "A-805", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "repair PDF-LEGIBILITY-U12-noema-R16: KILLED with no history move line/reason; append reasoned ->KILLED line or reactivate; confirm no Noema-side reason-less dead-end write outside jobs.py", "evidence": "census 2026-12-18 06:36 KILLED 17/18 reasoned, this one no move line; GAPS-0636 write() gate jobs selftest 678/678; LIFECYCLE_GAPS row 41", "concept": "C110", "ts": "2026-12-18T11:41:07Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T11:41:11Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T11:41:11Z"}
+{"ev": "add", "id": "A-806", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-0636 dead-end reason gate (copy scratch/gaps/jobs.py.gaps0636, selftest 678/678) + plan/LIFECYCLE_GAPS.md row41 when jobs-engine work-claim frees; lock in same manifest", "evidence": "jobcommit GAPS-0636a refused singleton jobs-engine without work-claim; gate in local tree; GAPS-0536 gate also absent fresh git 5c0fb260b", "concept": "C110", "ts": "2026-12-18T11:41:16Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T11:41:20Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T11:41:21Z"}
