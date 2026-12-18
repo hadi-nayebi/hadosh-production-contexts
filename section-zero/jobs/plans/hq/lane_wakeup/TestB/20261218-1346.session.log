@@ -1,0 +1,18 @@
+session_id: worker-TestB-20261218-1346-0af7d784
+13:49:08 DECIDE stamp 20261218-1346 from scheduled time; worker PART A only, PART B agent responds; read OPS-LANE-WAKEUP v15 and previous 1343 pair
+13:49:17 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+13:49:19 step 1 EXIT 128 fresh head fetched
+13:49:30 step 2 RUN sleep 5; ls -l ~/workspace/section-zero/repo/.git/shallow.lock; cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+13:49:37 step 2 EXIT 0 retry after shallow.lock contention
+13:49:44 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr | head -n 20; python3 plans/hq/asks.py open --job sz-testb-lane-tldr | wc -l; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+13:49:45 step 3 EXIT 0 asks seen/open/lens read
+13:49:51 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1346 --side ravi --claim
+13:50:11 step 4 EXIT 4 lane_wake claim output saved scratch/testb-1346-lane.txt
+13:50:18 step 5 RUN census job_instances lifecycles + grep CLAIMABLE/SUBMITTED/IN_REVIEW/CLAIMED front matter
+13:50:19 step 5 EXIT 0 census done
+13:50:31 step 6 RUN asks open grep A-37 A-70 A-921
+13:50:31 step 6 EXIT 0 repeat asks verified open
+13:50:40 step 7 RUN write TLDR plans/hq/lane_wakeup/TestB/20261218-1346.md picked-none MINIMAL, critique twice bound lines/stamps/streams/asks
+13:51:01 step 7 EXIT 0 TLDR written 2937 bytes; plans/AGENTS.md read, no lane-procedure change
+13:51:01 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1346 "TestB 1346 wakeup picked none" --files plans/hq/lane_wakeup/TestB/20261218-1346.md plans/hq/lane_wakeup/TestB/20261218-1346.session.log plans/hq/asks.jsonl --author ravi
+13:51:03 step 8 EXIT 0 jobcommit queued TLDR-B1346
