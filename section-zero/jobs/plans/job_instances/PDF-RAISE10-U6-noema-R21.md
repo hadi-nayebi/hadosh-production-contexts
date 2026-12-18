@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U6-noema-R21
 type_version: 10
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R21 PDF-RAISE10 v10 (accept_output false): raise unit-06 V44 blind assembled PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf (sha256 a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8,
   PatrickHand-only, cover score withheld) honestly by >= min(pdf_raise_min 5, 79 - work) = 4.65 using consolidation plans/context/units/unit-06/consolidation_v5.json (gate work 74.35 excl reserved fresh_check/approval,
@@ -159,11 +159,11 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: noema-pipeline-next0475
+claimed_at: '2026-12-18T11:20:34+00:00'
+maker_run: noema-pipeline-next0475
 held_minutes: 0
-done_at: ''
+done_at: '2026-12-18T11:20:34+00:00'
 own_minutes: ''
 attempts: 0
 run_kind: test
@@ -213,7 +213,11 @@ critique:
 history:
 - 2026-12-18T11:10:45+00:00 PLANNED->PENDING minted
 - 2026-12-18T11:15:52+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0470
+- '2026-12-18T11:20:34+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0475 fresh head 966cef7c scan 323 recent-round (1075 instances) movable Ravi seal 0 PENDING 0 CLAIMABLE noema only this pri8, skill injected-body verified, sources 12/12 oid exact fresh, pair ravi CLAIMABLE identical input_sha not duplicated'
+- '2026-12-18T11:20:34+00:00 CLAIMED->RUNNING raise unit-06 description p2 movement footers, clock p3 one-clock footers, comic p4 style footers, cover withheld p1; rise 4.65 cap-landing'
+- '2026-12-18T11:20:34+00:00 RUNNING->SUBMITTED output plans/context/units/unit-06/unit-06-raise10-noema-r21.pdf pdf_sha e3d9d7a3d4b7fe43bb491d74752c5446e919449e936bad3e84e57386b78751ba score_rise 4.65 checks score/changes/note PASS locally renders read cold sole PatrickHand-Regular'
 held_since: ''
+seal_output: plans/context/units/unit-06/unit-06-raise10-noema-r21.pdf
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
