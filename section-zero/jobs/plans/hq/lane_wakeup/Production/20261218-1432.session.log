@@ -1,0 +1,23 @@
+session_id: prod-worker-e86b18d1447b
+14:32:21 step 1 RUN date; ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/hq/lane_wakeup/Production
+14:32:21 step 1 EXIT 0 stamp 20261218-1432
+14:32:43 step 2 RUN read OPS-LANE-WAKEUP.md, plans/AGENTS.md, job_types/AGENTS.md, 1429 wake+resp+session log
+14:32:43 step 2 EXIT 0 previous exit4 caught up, resp exit:none routed, resp-debt 3
+14:32:50 step 3 RUN git fetch fresh muse/sz-jobs
+14:33:06 step 3 EXIT 0 fresh 65963bd3f6cc
+14:33:06 step 4 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+14:33:15 step 4 EXIT 0 open 181 A-123..A-976 lens allocation
+14:33:15 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1432 --side ravi --run-kind production --claim
+14:33:35 step 5 EXIT 5 CRITIQUE pass1 PDF-RAISE10-U7-ravi-R29, resp-debt 3 oldest 0110
+14:33:35 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-RAISE10-U7-ravi-R29
+14:33:57 step 6 EXIT 0 audit p0 clean; pair 8/8 pins identical, priority 9, held_on empty
+14:33:57 step 7 RUN python3 plans/core/jobs/jobs.py critique PDF-RAISE10-U7-ravi-R29 --pass 1 --by Production --side ravi --verdict clean
+14:34:14 step 7 EXIT 0 critique pass1 clean queued ENG-critique-14335814
+14:34:14 step 8 RUN census production/IN_REVIEW/R28/R29/REG11 + resp-debt ls + grep 1429-resp exit
+14:34:52 step 8 EXIT 0 production DONE266 HELD37 claimable0 submitted0; IN_REVIEW ravi-REG11 only; 1429-resp exit:none
+14:34:52 DECIDE critique pass1 clean is the work this wake; pass2 R28+R29 owed Noema, no ravi xrev owed, production caught up no MINT ask
+14:34:52 step 9 RUN python3 plans/hq/asks.py add NOEMA R29 pass2 concept C318
+14:35:10 step 9 EXIT 0 ask A-979 NOEMA R29 pass2
+14:35:10 step 10 RUN write 20261218-1432.md + session log
+14:35:10 step 10 EXIT 0
+14:35:20 step 11 RUN python3 plans/context/jobcommit.py TLDR-P1432 wakeup --files 1432.md 1432.session.log plans/hq/asks.jsonl --author ravi

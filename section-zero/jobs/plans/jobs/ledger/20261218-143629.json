@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-P1432",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1432.md",
+   "hq/lane_wakeup/Production/20261218-1432.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1432 critique R29 pass1 clean, production caught up",
+  "enqueued_at": 1797622521.6839044
+ },
+ {
+  "job_id": "TLDR-1427",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1427-resp.md",
+   "hq/lane_wakeup/Context/20261218-1427-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1427",
+  "enqueued_at": 1797622532.9989824
+ },
+ {
+  "job_id": "TLDR-1432",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1432.md",
+   "hq/lane_wakeup/Context/20261218-1432.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1432 critique OPS-LANE-WAKEUP-ravi-R14 pass1 clean",
+  "enqueued_at": 1797622546.3794322
+ }
+]

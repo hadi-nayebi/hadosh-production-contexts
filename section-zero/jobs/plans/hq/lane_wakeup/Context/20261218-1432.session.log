@@ -1,0 +1,39 @@
+session_id: ctx-worker-20261218-1432-006f98fc
+14:32:50 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+14:32:53 step 1 EXIT 128
+14:32:53 step 2 RUN git -C /home/hatch/workspace/section-zero/repo log -1 --format=%h FETCH_HEAD
+14:32:53 step 2 EXIT 128
+14:32:53 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+14:32:53 step 3 EXIT 0
+14:32:53 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+14:32:54 step 4 EXIT 0
+14:32:54 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+14:32:54 step 5 EXIT 0
+14:32:54 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1432 --side ravi --claim
+14:33:06 step 6 EXIT 5
+14:33:22 step 7 RUN ls -l /home/hatch/workspace/section-zero/repo/.git/shallow.lock
+14:33:22 step 7 EXIT 0
+14:33:22 step 8 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+14:33:26 step 8 EXIT 0
+14:33:27 step 9 RUN git -C /home/hatch/workspace/section-zero/repo log -1 --format=%h FETCH_HEAD
+14:33:28 step 9 EXIT 0
+14:33:28 step 10 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-RAISE10-U7-noema-R29
+14:33:31 step 10 EXIT 0
+14:33:47 DECIDE critique pass1 on PDF-RAISE10-U7-noema-R29 already recorded by TestB 19:33Z after lane_wake; re-run picker for next owed critique instead of duplicating
+14:33:47 step 11 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1432 --side ravi --claim
+14:33:55 step 11 EXIT 5
+14:34:02 step 12 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-RAISE10-U7-ravi-R29
+14:34:03 step 12 EXIT 0
+14:34:03 step 13 RUN grep -E ^(instance_id|type_version|lifecycle|held_on|objective|priority|side|run_kind|accept_output|depends_on_instances|source_pdf|source_sha|legibility_instance|critique): -A2 plans/job_instances/PDF-RAISE10-U7-ravi-R29.md
+14:34:03 step 13 EXIT 0
+14:34:14 DECIDE ravi-R29 pass1 also already recorded by Production; re-run picker for remaining owed critique
+14:34:14 step 14 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1432 --side ravi --claim
+14:34:32 step 14 EXIT 5
+14:34:39 step 15 RUN python3 plans/core/jobs/mint_critique.py audit --ids OPS-LANE-WAKEUP-ravi-R14
+14:34:39 step 15 EXIT 0
+14:34:39 step 16 RUN grep -E ^(instance_id|type_version|lifecycle|held_on|objective|priority|side|run_kind|accept_output|depends_on_instances|critique|minted_by|same_input_reason): -A3 plans/job_instances/OPS-LANE-WAKEUP-ravi-R14.md
+14:34:40 step 16 EXIT 0
+14:34:51 step 17 RUN python3 plans/core/jobs/jobs.py critique OPS-LANE-WAKEUP-ravi-R14 --pass 1 --by Context --side ravi --verdict clean --note <note>
+14:34:53 step 17 EXIT 0
+14:35:44 step 18 RUN python3 plans/context/jobcommit.py TLDR-1432 "Context 1432 critique OPS-LANE-WAKEUP-ravi-R14 pass1 clean" --files plans/hq/lane_wakeup/Context/20261218-1432.md plans/hq/lane_wakeup/Context/20261218-1432.session.log --author ravi
+14:35:46 step 18 EXIT 0
