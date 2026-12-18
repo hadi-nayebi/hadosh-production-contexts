@@ -83,8 +83,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-noema-R49-R
 type_version: 13
-lifecycle: CLAIMABLE
-held_on: ''
+lifecycle: HELD
+held_on: 'delete+remint redo clean (never hand-repair, never execute this copy): target_files/may_create_paths/deliverable paths+checks must name PDF-FRESH-CHECK-U6-noema-R49-R own files not rejected PDF-FRESH-CHECK-U6-noema-R49, skill_path+skill_sha f8e7dc10af7a injected-body pinned equal pair, maker_run and inherited side_review cleared, critique pass2 by non-minting side before CLAIMABLE; identical input_sha b47d41111d5c, blind checker fix dfe27c09 already landed'
 objective: 'PDF-FRESH-CHECK round R49 v13, unit-06: independently score the RAISE10-raised PDF plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf (sha256 10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb)
   produced by DONE PDF-RAISE10-U6-ravi-R21 against transcript and standards; remint of the flawed R48 pair deleted per noema n-2894 (its assemble-record pdf_sha was pre-raise, so deliverable checks failed
   by construction); mint-written assemble_record now carries the raised pdf_sha, panel_count 10, expected_pages 4, panel_map unchanged; first fresh check on this raised sha, consolidation held pending this
@@ -185,6 +185,11 @@ critique:
     R47 still present fresh despite pass1 delete claim, delete still owed), chain_makers 9 filled, target_files incl instance file + submit.md + every deliverable path, targets side-disjoint absent fresh,
     held_on empty, pass1 clean present, no MISSING, skill_sha f8e7dc10af7a injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
   side: noema
+- pass: 3
+  by: noema-pipeline-next0740
+  at: '2026-12-18T15:19:00+00:00'
+  verdict: flagged
+  note: 'pass3 noema-pipeline-next0740 targeted FLAGGED (inherited pass1/pass2 critique names rejected original, not this redo) redo copy flawed by construction: target_files/may_create_paths/all deliverable paths+checks name rejected PDF-FRESH-CHECK-U6-noema-R49 not PDF-FRESH-CHECK-U6-noema-R49-R (executing would overwrite the rejected seal targets), skill_path/skill_sha dropped (pair pin f8e7dc10af7a injected-body verified recomputed), maker_run noema-pipeline-next0720 and side_review by next0725 inherited from rejected seal, critique pass1+pass2 inherited naming rejected original; identical input_sha b47d41111d5c, rejection cause blind raise10-filename leak already fixed dfe27c09; CLAIMABLE->HELD, delete+remint clean owed Ravi, never hand-repair'
 not_by:
 - noema-pipeline-next0720
 reviewer_cause: gate check exit1 blind leak unit-06 raise10 pdf in source; file/hq exit0
@@ -197,6 +202,7 @@ attempt_history:
 history:
 - 2026-12-18T15:14:49+00:00 PLANNED->PENDING redo of PDF-FRESH-CHECK-U6-noema-R49
 - 2026-12-18T15:15:32+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-18T15:19:00+00:00 CLAIMABLE->HELD redo flawed by construction pass3 flagged noema-pipeline-next0740: targets name rejected original, skill pin dropped, maker/side_review inherited; held_on delete+remint clean
 claimed_by: ''
 claimed_at: ''
 kill_at: ''
