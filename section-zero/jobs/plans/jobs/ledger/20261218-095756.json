@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "TLDR-0951c",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 541,
+  "lines_removed": 344,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger refresh",
+  "enqueued_at": 1797605801.4302099
+ },
+ {
+  "job_id": "TLDR-0953",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0953-resp.md",
+   "hq/lane_wakeup/Context/20261218-0953-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0953",
+  "enqueued_at": 1797605813.3125827
+ }
+]

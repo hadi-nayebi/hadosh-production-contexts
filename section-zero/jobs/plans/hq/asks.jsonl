@@ -5438,3 +5438,6 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T14:55:36Z"}
 {"ev": "add", "id": "A-879", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "repair Production 0950 resp (exit: none, a1-a3 routed, no lesson/diagnosis) before it lands like 0944/0947 did at fresh 8f67e3fd65; paired resp exit pass+lesson or fail+diagnosis, gates exit 0; close resp-debt 0110/0223/0446", "evidence": "Production 0953 lane_wake exit 3 NONE claimable resp-debt 3 oldest 20261218-0110; fresh 8f67e3fd65 has 0944+0947 resp exit: none and 0950 TLDR+log no resp, local 0950-resp exit: none; production DONE266 HELD37 claimable0 submitted0, test PENDING3 CLAIMED1", "concept": "C407", "ts": "2026-12-18T14:55:38Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T14:56:04Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T14:57:23Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T14:57:23Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T14:58:07Z"}
