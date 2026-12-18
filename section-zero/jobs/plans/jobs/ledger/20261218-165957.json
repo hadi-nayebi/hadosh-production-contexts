@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-B1657",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1657.md",
+   "hq/lane_wakeup/TestB/20261218-1657.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1657 picked-none flagged REG12 critique refused",
+  "enqueued_at": 1797631135.4967387
+ },
+ {
+  "job_id": "TLDR-1656",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1656.md",
+   "hq/lane_wakeup/Context/20261218-1656.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context1656 critique REG12 duplicate flagged",
+  "enqueued_at": 1797631147.298133
+ },
+ {
+  "job_id": "SWEEP-1659",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1651-resp.md",
+   "hq/team_ravi/production-20261218-1656__production__1656.md",
+   "hq/team_ravi/testb-20261218-1656__testb__1656.md"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

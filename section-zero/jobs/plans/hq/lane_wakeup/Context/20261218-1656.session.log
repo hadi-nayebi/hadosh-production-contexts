@@ -1,0 +1,16 @@
+session_id: ctx-1656-worker-d12f1564
+16:56:21 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+16:56:27 step 1 EXIT 0 fresh fetch
+16:56:27 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+16:56:29 step 2 EXIT 0 asks seen/open/lens captured
+16:56:42 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1656 --side ravi --claim
+16:57:12 step 3 EXIT 5 lane_wake claim
+16:57:22 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S1P1-noema-REG12; grep critique fields both REG12
+16:57:23 step 4 EXIT 0 audit + critique fields read
+16:58:16 step 5 RUN sha256sum brief + STANDARDS.draft.json vs minted pins; grep critique records
+16:58:17 DECIDE critique pass1 flagged already recorded by Context 21:46:59Z and pass2 flagged noema 21:39Z; re-recording would duplicate, so no new critique record this wake; delete+remint owed A-991
+16:58:17 step 5 EXIT 0 pins git oids 263ee387/02ed877b vs sha256 a2e3b609/f7d81770 verified
+16:58:54 step 6 RUN write TLDR 20261218-1656.md
+16:58:54 step 6 EXIT 0 TLDR written
+16:59:05 step 7 RUN python3 plans/context/jobcommit.py TLDR-1656 Context1656-critique-REG12-duplicate-flagged --files TLDR+log --author ravi
+16:59:07 step 7 EXIT 0 jobcommit TLDR-1656 queued
