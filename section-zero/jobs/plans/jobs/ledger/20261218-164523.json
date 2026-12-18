@@ -1,0 +1,125 @@
+[
+ {
+  "job_id": "SPEC-1636a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/GLOSSARY.md",
+   "plan/WORKFLOW_SPEC.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 657,
+  "lines_removed": 627,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 296",
+  "enqueued_at": 1797630181.0713646
+ },
+ {
+  "job_id": "TLDR-1632c",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1632-resp.md",
+   "hq/lane_wakeup/Context/20261218-1632-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1632 resp",
+  "enqueued_at": 1797630210.1083999
+ },
+ {
+  "job_id": "TLDR-P1639",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1639.md",
+   "hq/lane_wakeup/Production/20261218-1639.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1639 wakeup: production caught up, REG12 critique duplicate verified",
+  "enqueued_at": 1797630216.7081008
+ },
+ {
+  "job_id": "SPEC-1636b",
+  "author": "ravi",
+  "files": [
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: C455 direct-PDF rejection evidence",
+  "enqueued_at": 1797630251.4426682
+ },
+ {
+  "job_id": "A1004-REG11R-DEL2",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R.md"
+  ],
+  "deletes": [
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 344,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-1004 delete invalid REG11-R whole after INVALIDATED landed 4142021; REG12 clean pair minted 07ee8b2",
+  "enqueued_at": 1797630252.6032453
+ },
+ {
+  "job_id": "TLDR-B1640",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1640.md",
+   "hq/lane_wakeup/TestB/20261218-1640.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1640 picked-none duplicate critique refused",
+  "enqueued_at": 1797630259.1353674
+ },
+ {
+  "job_id": "SWEEP-1645",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-1642__context__1642.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

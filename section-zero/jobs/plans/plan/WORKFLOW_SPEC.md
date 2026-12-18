@@ -542,3 +542,9 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "we are focusing on building every PDF So make sure that the the dashboard gets adjusted based on this" 23:54 (r-2124)
   - where: sz-dashboard-30min cron; pdf_board.py/draw.py; files/dashboard/
   - prove: `every dashboard run renders page-1 PDF board + page 2 within cap, counts agree with STAMPS/push80 scores in fresh git`
+
+## DIRECT PDFS (2026-12-18 16:06-16:20)
+- **R-117** PDFs direct when machinery fails: workers produce unit PDFs directly in approved U1-U5 style, side-by-side vs approved page before Hadi; machinery not delivering PDFs within one hour is stopped for PDF delivery; score never replaces visual comparison
+  - Hadi: "Create fucking PDFs directly. Stop fucking using the machinery if you fucking can't use the machinery" 16:07/16:20 (r-2290/r-2291/r-2287)
+  - where: direct producers; your_files/section-zero-pdfs-direct/; RAISE10 freeze D88
+  - prove: `U6-U14 direct PDFs landed, side-by-side check vs approved page recorded, Hadi stamps story order, non-delivering machinery stopped`
