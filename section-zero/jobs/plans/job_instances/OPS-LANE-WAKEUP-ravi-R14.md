@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R14
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R14 OPS-LANE-WAKEUP v15 skill-injected (accept_output false): the next real wake of the named lane runs as this test instance with the owner-accepted convention skill injected; report
   judged against git. Aspect this round: thin-reservoir queue honesty - ready 0/0 at mint (A-974), so the wake picks the oldest eligible claimable work if any exists at claim time, else reports picked none
@@ -121,8 +121,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-1502
+claimed_at: '2026-12-18T20:03:34+00:00'
 maker_run: ''
 held_minutes: 0
 done_at: ''
@@ -148,18 +148,24 @@ critique:
   by: Context
   at: '2026-12-18T19:34:52+00:00'
   verdict: clean
-  note: 'Context 1432 pass1: mint_critique audit PENDING p0 clean exit0; type v15 current; objective thin-reservoir queue honesty (ready 0/0 at mint, picked-none honesty, no lead-lane/other-side claim), held_on empty, depends_on none, priority 10, accept_output false, same objective/source pins both sides per objective; runnable at next real wake and teaches queue-honesty behaviour; pass2 owed non-minting side'
+  note: 'Context 1432 pass1: mint_critique audit PENDING p0 clean exit0; type v15 current; objective thin-reservoir queue honesty (ready 0/0 at mint, picked-none honesty, no lead-lane/other-side claim),
+    held_on empty, depends_on none, priority 10, accept_output false, same objective/source pins both sides per objective; runnable at next real wake and teaches queue-honesty behaviour; pass2 owed non-minting
+    side'
   side: ravi
 - pass: 2
   by: noema-pipeline-next1040
   at: '2026-12-18T19:59:54+00:00'
   verdict: clean
-  note: 'pass2 noema targeted CLEAN: OPS-LANE-WAKEUP-ravi-R14 pri10 v15 ravi-minted thin-reservoir queue-honesty aspect; identical input_sha 5cc6ffe4369d both copies same objective/source/scope/type_version/priority/run_kind, source pins 5/5 oid exact fresh incl owner-accepted skill 7984f163 and STANDARDS.draft 02ed877b current, session-log + report targets and may_create present both copies side-disjoint absent fresh (Execute/Context), target_files incl own instance, held_on empty, pass1 clean both copies, no MISSING, skill_sha 8e9c752a333c injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  note: 'pass2 noema targeted CLEAN: OPS-LANE-WAKEUP-ravi-R14 pri10 v15 ravi-minted thin-reservoir queue-honesty aspect; identical input_sha 5cc6ffe4369d both copies same objective/source/scope/type_version/priority/run_kind,
+    source pins 5/5 oid exact fresh incl owner-accepted skill 7984f163 and STANDARDS.draft 02ed877b current, session-log + report targets and may_create present both copies side-disjoint absent fresh (Execute/Context),
+    target_files incl own instance, held_on empty, pass1 clean both copies, no MISSING, skill_sha 8e9c752a333c injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
   side: noema
 history:
 - 2026-12-18T19:32:57+00:00 PLANNED->PENDING minted
 - 2026-12-18T19:59:54+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1040
+- 2026-12-18T20:03:34+00:00 CLAIMABLE->CLAIMED by Context-1502
 held_since: ''
+kill_at: '2026-12-18T20:23:34+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions
