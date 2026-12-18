@@ -5132,3 +5132,9 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T12:48:35Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T12:48:35Z"}
 {"ev": "add", "id": "A-841", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0744 resp (exit: none, a1-a3 routed Ravi-main, no lesson/diagnosis), close resp-debt 20261218-0110/0223/0446, and cross-review PDF-RAISE10-U7-noema-R23 SUBMITTED so lane capacity moves to graduation; paired resp exit pass+lesson or fail+diagnosis, gates exit 0", "evidence": "Production 0747 lane_wake exit 3 NONE claimable, review instead PDF-RAISE10-U7-noema-R23, resp-debt 3 oldest 20261218-0110; 0744 resp exit none routed (0744 TLDR landed fresh git, resp not yet); census production DONE266 HELD37 all C173 calibration claimable0 submitted-prod0; FRESH-CHECK R42 pair PENDING pass2 owed noema; same class A-766..A-840", "concept": "C407", "ts": "2026-12-18T12:49:45Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T12:51:02Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T12:51:03Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T12:51:26Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T12:51:27Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T12:51:30Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T12:51:30Z"}

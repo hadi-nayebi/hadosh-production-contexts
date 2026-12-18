@@ -1,0 +1,20 @@
+session_id: prod0747-f58b06ba759d
+07:48:26 DECIDE worker PART A only; previous 0744 wakeup+resp read, resp exit none routed noted as finding class
+07:48:35 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+07:48:35 step 1 EXIT 0 seen 
+07:48:35 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+07:48:35 step 2 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+07:48:35 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+07:48:35 step 3 EXIT 0 growth 
+07:48:57 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0747 --side ravi --run-kind production --claim
+07:49:04 step 4 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. Revi
+07:49:20 step 5 RUN census production + inspect PDF-RAISE10-U7-noema-R23 + FRESH-CHECK R42 pair
+07:49:21 step 5 EXIT 0 production census {'DONE': 266, 'REJECTED': 5, 'INVALIDATED': 10, 'HELD': 37, 'CANCELLED': 5} submitted [] PDF-RAISE10-U7-noema-R23 lifecycle SUBMITTED run_kind test claimed_by noema-pipeline-next0565 type_version 10 side noema PDF-FRESH-CHECK-U7-ravi-R42 lifecycle PENDING run_kind test claimed_by '
+07:49:29 step 6 RUN git ls-tree FETCH_HEAD 0744 wakeup in repo mirror
+07:49:29 step 6 EXIT 0 ls-tree done
+07:49:45 step 7 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp communication --concept C407 --what repair 0744 resp + resp-debt + cross-review RAISE10
+07:49:45 step 7 EXIT 0 A-841 
+07:50:29 DECIDE production caught up, HELD all C173 calibration: no MINT ask, capacity to graduation (Hadi 19:00)
+07:50:29 step 8 RUN write TLDR 20261218-0747.md
+07:50:29 step 8 EXIT 0 TLDR written
+07:50:29 step 9 RUN python3 plans/context/jobcommit.py TLDR-P0747 Production-0747-wakeup --files plans/hq/lane_wakeup/Production/20261218-0747.md plans/hq/lane_wakeup/Production/20261218-0747.session.log plans/hq/asks.jsonl --author ravi

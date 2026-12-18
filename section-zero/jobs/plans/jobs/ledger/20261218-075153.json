@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "MINT-PDF-LEGIBILITY-U9-noema-R41",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U9-noema-R41.md"
+  ],
+  "deletes": [],
+  "lines_added": 259,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-LEGIBILITY-U9-noema-R41",
+  "enqueued_at": 1797598195.7263076
+ },
+ {
+  "job_id": "TLDR-0742h",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-RAISE10.review.v10.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "streams4/5/held: reactivate BLOCKED PDF-RAISE10-U7-ravi-R23 to CLAIMABLE (worker false-block, different worker); claim lock",
+  "enqueued_at": 1797598200.4556224
+ },
+ {
+  "job_id": "TLDR-0746",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0745-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0745-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0745 accept",
+  "enqueued_at": 1797598224.4923644
+ },
+ {
+  "job_id": "TLDR-P0747",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0747.md",
+   "hq/lane_wakeup/Production/20261218-0747.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0747 wakeup picked none caught up",
+  "enqueued_at": 1797598230.0640357
+ },
+ {
+  "job_id": "TLDR-0742m",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U9-noema-R41.md",
+   "job_types/_claims/locks/PDF-LEGIBILITY.fix.v17.lock",
+   "job_types/_claims/locks/PDF-RAISE10.fix.v10.lock"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint LEGIBILITY U9 R41 pair on RAISE10-raised sha pass1 clean",
+  "enqueued_at": 1797598244.0264423
+ }
+]
