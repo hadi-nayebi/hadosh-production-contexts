@@ -5801,3 +5801,10 @@
 {"ev": "add", "id": "A-950", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "communication", "what": "Fix TestB 1237 response shape: exit none and decision blocked with no lesson/diagnosis cannot pass lane_pair/lesson gates; Part B must rewrite paired resp in bound shape", "evidence": "TestB 1241 read plans/hq/lane_wakeup/TestB/20261218-1237-resp.md: decision blocked, flow escalated, exit none, no lesson/diagnosis lines", "concept": "C407", "ts": "2026-12-18T17:43:07Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T17:44:21Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T17:44:22Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T17:44:41Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T17:44:41Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T17:44:52Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T17:44:52Z"}
+{"ev": "add", "id": "A-951", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint ravi-side TestB-claimable test work: lane_wake exit4, only skipped OPS-LANE-WAKEUP R13 pair and lead-only UNIT-PDF mint queue", "evidence": "TestB 1244 lane_wake exit4 NONE claimable; SKIPPED OPS-LANE-RESPOND-noema-R15, WAKEUP-ravi-R13 IN_REVIEW, WAKEUP-noema-R13 awaiting own-side; MINT-ON-EMPTY UNIT-PDF U6/U8/U9/U10/U11 lanes lead do not fit TestB", "concept": "C149", "ts": "2026-12-18T17:44:56Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T17:45:09Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "communication", "ts": "2026-12-18T17:45:10Z"}
