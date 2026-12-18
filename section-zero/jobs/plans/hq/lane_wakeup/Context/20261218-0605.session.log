@@ -1,0 +1,36 @@
+session_id: Context-0605-123740-060547
+06:05:59 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log --oneline -3 FETCH_HEAD
+06:06:03 step 1 EXIT 0 fresh git fetched
+06:06:04 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+06:06:04 step 2 EXIT 0 type file read
+06:06:17 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+06:06:17 step 3 EXIT 0 exit 0
+06:06:17 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+06:06:18 step 4 EXIT 0 exit 0
+06:06:18 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+06:06:18 step 5 EXIT 0 exit 0
+06:06:18 step 6 RUN ls -t plans/hq/lane_wakeup/Context/
+06:06:19 step 6 EXIT 0 exit 0
+06:06:39 step 7 RUN cat plans/hq/lane_wakeup/Context/20261218-0602.md; wc -l plans/hq/lane_wakeup/Context/20261218-0602.md
+06:06:39 step 7 EXIT 0 prev TLDR read, resp exists
+06:06:50 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0605 --side ravi --claim
+06:07:03 step 8 EXIT 0 picker exit 0, output scratch/ctx0605-picker.txt
+06:07:11 DECIDE cross-review pick; worker verifies only, never stamps
+06:07:26 step 9 RUN sed instance/partner/resp/input TLDR heads (partner ravi-R7-R absent locally)
+06:07:26 step 9 EXIT 0 resp accept/pass/lesson none read; partner absent
+06:07:26 step 10 RUN grep lifecycle/claimed_by/maker_run/side_review instance; ls resp session log team_post voice; grep hq_pointer HQ.json; git ls-tree FETCH_HEAD partner+resp
+06:07:26 step 10 EXIT 0 fields/artifacts checked
+06:07:34 step 11 RUN python3 plans/core/jobs/jobs.py run-checks OPS-LANE-RESPOND-noema-R7-R
+06:07:36 step 11 EXIT 0 run-checks exit 0
+06:07:44 step 12 RUN git ls-tree FETCH_HEAD grep R7-R/resp; cat team_post; ls partner variants
+06:07:44 step 12 EXIT 0 git/team/partner checked
+06:07:51 step 13 RUN grep partner ravi-R7 lifecycle/claimed_by; head ravi resp; submit.md noema-R7-R
+06:07:51 step 13 EXIT 0 partner/submit checked
+06:08:03 step 14 RUN ops_checks lane-pair; lesson_exit_check; resp_bind_check; side_review check on TEST pair
+06:08:04 step 14 EXIT 0 subchecks run
+06:08:17 step 15 RUN asks.py open > scratch; grep TLDR-0605 ledger
+06:08:22 step 15 EXIT 0 asks captured
+06:09:10 step 16 RUN write TLDR 20261218-0605.md + append open asks
+06:09:10 step 17 RUN jobcommit TLDR-0605 TLDR+session log+asks.jsonl
+06:09:10 step 16 EXIT 0 TLDR written
+06:09:16 step 17 EXIT 0 jobcommit exit 0

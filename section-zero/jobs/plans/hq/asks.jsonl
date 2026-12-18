@@ -4846,3 +4846,4 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T11:08:25Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T11:08:36Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T11:08:37Z"}
+{"ev": "add", "id": "A-788", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "lane_wake offers cross-review fallback on SUBMITTED runs with no own-side side_review stamp, which jobs.py review now refuses (A-732 gate): picker must offer only IN_REVIEW runs, and noema side stamp is owed on PDF-SEG-DRAFT-U7S1-noema-REG1", "evidence": "TestB 0607 third offer of REG1 (0601 deadline, 0605 review, 0607 review) SUBMITTED no side_review, RD-TestB-11085866 side-review-owed; 0605 TLDR still unanswered so no stamp landed", "concept": "C278", "ts": "2026-12-18T11:09:36Z"}

@@ -1,0 +1,40 @@
+[
+ {
+  "job_id": "TLDR-0605",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0605.md",
+   "hq/lane_wakeup/Context/20261218-0605.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 174,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0605 cross-review OPS-LANE-RESPOND-noema-R7-R evidence",
+  "enqueued_at": 1797592156.8472965
+ },
+ {
+  "job_id": "MANIFESTO-0608",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/asks.jsonl",
+   "hq/team_ravi/manifesto-20261218-0608__manifesto__0608.md",
+   "jobs/ctx/MANIFESTO-0608.md",
+   "manifesto/20261218-06.md"
+  ],
+  "deletes": [],
+  "lines_added": 100,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 06:00 stars50 DONE732 blocked1",
+  "enqueued_at": 1797592176.5902529
+ }
+]
