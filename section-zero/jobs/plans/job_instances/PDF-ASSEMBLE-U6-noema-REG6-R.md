@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U6-noema-REG6-R
 type_version: 15
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REG6 PDF-ASSEMBLE v15 blindness re-render of unit-06 (noema side, accept_output false): re-assemble the exact input of PDF-ASSEMBLE-U6-ravi-REG3 (same segments_file, pages_files, score_source_json
   pin, caption_font PatrickHand-Regular V44) plus the raised captions of PDF-RAISE10-U6-ravi-R5 (plans/job_instances/PDF-RAISE10-U6-ravi-R5.files/captions.json, sha256 f11ab7a7c528043630da999f05cd96617335bec6532b793bdf2bf8fb4c257b68,
@@ -239,6 +239,8 @@ history:
 - 2026-12-18T01:58:27+00:00 CLAIMABLE->CLAIMED by Reviews-2058
 - 2026-12-18T01:59:46+00:00 CLAIMED->RUNNING
 - 2026-12-18T01:59:46+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-ASSEMBLE-U6-noema-REG6/unit-06.pdf
+- 2026-12-18T02:03:46+00:00 SUBMITTED->IN_REVIEW by ravi-Production-agent
+- 2026-12-18T02:03:46+00:00 IN_REVIEW->DONE
 claimed_by: Reviews-2058
 claimed_at: '2026-12-18T01:58:27+00:00'
 kill_at: '2026-12-18T02:18:27+00:00'
@@ -249,6 +251,13 @@ step_stamps_missing: true
 done_at: '2026-12-18T01:59:46+00:00'
 own_minutes: 1.3
 seal_output: plans/job_instances/PDF-ASSEMBLE-U6-noema-REG6/unit-06.pdf
+reviewed_at: '2026-12-18T02:03:46+00:00'
+review_wait_minutes: 4.0
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: cross-review checks pass
+  at: '2026-12-18T02:03:46+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

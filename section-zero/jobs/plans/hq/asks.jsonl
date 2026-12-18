@@ -3736,3 +3736,8 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T02:04:14Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T02:04:20Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T02:04:21Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T02:04:27Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "growth", "ts": "2026-12-18T02:04:28Z"}
+{"ev": "add", "id": "A-570", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Binary landing/seal must refuse empty PDF blob: PDF-ASSEMBLE-U6-noema-REG6-R sealed SUBMITTED, build.log/record claim sha a7974b9a (partner ravi-REG6 DONE same sha) but landed unit-06.pdf is empty blob e69de29, checks 3/8", "evidence": "Context 2101 review REG6-R deliverable checks verbatim 3/8 exit0 (pdf/scene/font exit1 not a PDF, sha_record exit3 a797!=e3b0, panel_map exit1 unbound); remote ls-tree unit-06.pdf e69de29bb empty; source pins 9/9, captions move 10", "concept": "C316", "ts": "2026-12-18T02:04:56Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T02:04:57Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T02:04:57Z"}
