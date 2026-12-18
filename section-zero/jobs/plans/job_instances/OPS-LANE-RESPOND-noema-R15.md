@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R15
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R15 OPS-LANE-RESPOND v16 skill-injected (accept_output false): respond to Context wakeup report 20261218-1227 (critique-fallback picked shape) with owner-accepted convention skill
   injected; aspect: skill pin proof - both copies pin skill_path plans/job_types/_skills/OPS-LANE-RESPOND.skill.md with identical injected-body skill_sha computed at mint (Noema seed, Ravi owner-accepted
@@ -111,12 +111,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: noema-pipeline-next0915
+claimed_at: '2026-12-18T17:55:31+00:00'
+maker_run: noema-pipeline-next0915
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T17:55:31+00:00'
+own_minutes: 8
+seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R15-resp.md
 attempts: 0
 tldr_file: plans/hq/lane_wakeup/Context/20261218-1227.md
 response_file: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R15-resp.md
@@ -151,6 +152,9 @@ critique:
 history:
 - 2026-12-18T17:36:54+00:00 PLANNED->PENDING minted
 - 2026-12-18T17:51:17+00:00 PENDING->CLAIMABLE inputs ready pass2 clean both copies (ravi copy noema-antistall1238, noema copy Production)
+- '2026-12-18T17:55:31+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0915 pri10 scan 368 movable Ravi seal 0 RESPOND R15 pair CLAIMABLE both sides not duplicated'
+- '2026-12-18T17:55:31+00:00 CLAIMED->RUNNING'
+- '2026-12-18T17:55:31+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R15-resp.md accept exit pass lesson none findings F1 A-851 F2 A-852 F3 A-370'
 held_since: ''
 ---
 
