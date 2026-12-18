@@ -1,0 +1,19 @@
+session_id: worker-testb-20261218-0726-a7f3
+07:26:37 step 0 RUN mkdir -p lane dir; date; ls lane dir
+07:26:37 step 0 EXIT 0 stamp 20261218-0726, prior wake 0724 resp exists
+07:26:57 step 1 RUN cat plans/AGENTS.md; cat plans/job_types/ops/OPS-LANE-WAKEUP.md; cat last TLDR
+07:26:57 step 1 EXIT 0 read house rules, wakeup type, prior TLDR
+07:27:04 step 2 RUN git fetch muse/sz-jobs; asks seen/open/lens
+07:27:07 step 2 EXIT 0 fresh head fetched, asks/lens read
+07:27:20 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0726 --side ravi --claim
+07:27:32 step 3 EXIT 4 lane_wake claim result above
+07:27:55 DECIDE picked none exit4 same as 0724; no new ask, repeat A-720/A-614/A-37; lens production = lead-only mint-on-empty starves TestB
+07:27:55 step 4 RUN date; ls 0724 resp; grep A-720 asks ledger
+07:27:55 step 4 EXIT 0 resp-debt clear, A-720 already in ledger
+07:28:21 step 5 RUN OPS-LANE-WAKEUP deliverable1 check on TLDR; git status asks
+07:28:21 step 5 EXIT 1 deliverable1 check result above
+07:28:35 step 5b RUN yaml-parse deliverable check properly and diagnose
+07:28:35 step 5b EXIT 1 yaml-parsed checks above
+07:28:59 step 5c EXIT 0 both deliverable checks exit 0 via proper front-matter parse (step5 extraction was flawed)
+07:29:29 step 6 RUN python3 plans/context/jobcommit.py TLDR-B0726 "TestB 0726 wakeup picked none exit4" --files plans/hq/lane_wakeup/TestB/20261218-0726.md plans/hq/lane_wakeup/TestB/20261218-0726.session.log plans/hq/asks.jsonl --author ravi
+07:29:30 step 6 EXIT 0 jobcommit result above
