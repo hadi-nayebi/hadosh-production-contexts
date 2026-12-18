@@ -1,0 +1,36 @@
+session_id: c8f949a8-e8cc-4a8c-93cc-922453c993db
+16:15:33 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -1 FETCH_HEAD
+16:15:36 step 1 EXIT 128 fatal: Unable to create '/home/hatch/workspace/section-zero/repo/.git/shallow.lock': File exists.
+16:15:36 step 2 RUN cat plans/hq/lane_wakeup/Context/20261218-1608.md plans/hq/lane_wakeup/Context/20261218-1600-resp.md
+16:15:36 step 2 EXIT 0 prev 1608 TLDR read, resp file absent check exit 0 (resp-debt carried)
+16:15:59 DECIDE prev 1608 resp exists locally, read it; fetch lock retry later, earlier fetch head 91da394149
+16:15:59 step 3 RUN cat plans/hq/lane_wakeup/Context/20261218-1608-resp.md
+16:15:59 step 3 EXIT 0 1608 resp read
+16:16:09 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1614 --side ravi --claim
+16:16:17 step 4 EXIT 0 kill-scan undecided PDF-RAISE10-U6-noema-R28-R: side=noema scanner side=ravi past kill_at 2026-12-18T21:11:57+00:00 — owner side kills its own (r-1294)
+16:16:37 step 5 RUN python3 plans/core/jobs/jobs.py run-checks PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R
+16:16:44 step 5 EXIT 0 check image exit 0
+16:16:44 step 6 RUN ls -l plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11/P1-plate.png plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11/P1.png plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11/P1.provenance.txt plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11.files/submit.md
+16:16:44 step 6 EXIT 0 -rw-rw---- 1 root nogroup    788 Dec 18 15:05 plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11.files/submit.md
+16:16:44 step 7 RUN cat plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11/P1.provenance.txt
+16:16:44 step 7 EXIT 0 prompt: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.prompt.txt verbatim plus redo negative line (exactly three plain axes one origin, no floor grid/dashed/dotted/projection/arcs/second point) for reviewer cause A-978
+16:16:44 step 8 RUN grep -E "^(lifecycle|claimed_by|composition_ref_sha|counted_overlays|target_files|ref_kind|side_review|type_version):" -A3 plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R.md; ls plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R.files/ plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11-R.md plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11.md
+16:16:44 step 8 EXIT 0 instance pins/targets/partner checked
+16:16:58 step 9 RUN sed -n "1,120p" plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R.md | grep -A12 target_files; ls plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11/
+16:16:58 step 9 EXIT 0 target_files vs present files + shas
+16:17:51 DECIDE plate viewed cold: dark void, houseboat+cutter solid 3D nearly touching, three plain unlabelled axes one origin, no text/inset/seam - pass evidence
+16:17:51 step 10 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py seen --job sz-ctx-lane-tldr
+16:17:51 step 10 EXIT 0 seen
+16:17:51 step 11 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py open --job sz-ctx-lane-tldr
+16:17:51 step 11 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 checks 0,2 exit 0, check1 diff_scope unrerunnable · flaw: truth · concept: C278 Cross-lead review [PARTIAL] · age 604 runs / 2683m
+16:17:51 step 12 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+16:17:51 step 12 EXIT 0 growth
+16:18:49 step 13 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -1 FETCH_HEAD && git ls-tree FETCH_HEAD section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11/
+16:18:55 step 13 EXIT 0 cf5b7c33c3 batch 16:17:38: 2 jobs (+60 -0 lines, 5 files)
+16:21:12 step 14 RUN write plans/hq/lane_wakeup/Context/20261218-1614.md TLDR
+16:21:12 step 14 EXIT 0 TLDR written
+16:21:33 step 15 RUN python3 plans/context/jobcommit.py TLDR-1614 "Context 1614 fallback review REG11-R checks 5/5 stamp gate-blocked" --files plans/hq/lane_wakeup/Context/20261218-1614.md plans/hq/lane_wakeup/Context/20261218-1614.session.log plans/hq/asks.jsonl --author ravi
+16:21:34 step 15 EXIT 35 jobcommit: REFUSED TLDR-1614 - hq/lane_wakeup/Context/20261218-1614.md claims submitted for PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R but job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R.md is not in --files; the seal would not land (Context 0508). Add the instance + deliverables + submit note and commit again
+16:22:05 DECIDE jobcommit refused exit35 instance not in files; add instance+deliverables+submit and retry, TLDR session RUN 16
+16:22:05 step 16 RUN python3 plans/context/jobcommit.py TLDR-1614 "Context 1614 fallback review REG11-R checks 5/5 stamp gate-blocked" --files plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R.md plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11/P1-plate.png plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11/P1.png plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11/P1.provenance.txt plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11.files/submit.md plans/hq/lane_wakeup/Context/20261218-1614.md plans/hq/lane_wakeup/Context/20261218-1614.session.log plans/hq/asks.jsonl --author ravi
+16:22:06 step 16 EXIT 0 2026-12-18 16:22:06 QUEUED TLDR-1614 catalog/done (rowless): Context 1614 fallback review REG11-R checks 5/5 stamp gate-blocked (8 files, depth 1)
