@@ -100,11 +100,14 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-STAMP80-U6-noema-R10
 type_version: 11
-lifecycle: HELD
-held_on: HELD until a blind-safe raised unit-06 PDF exists (PDF-ASSEMBLE-U6-noema-REG6 v15 withheld-cover re-render DONE, then RAISE10 on it) AND a PDF-FRESH-CHECK pair on that new sha is DONE fresh pass raw >=80; R20 pair deleted mint-flawed A-452 and clean remint on defb3b2b refused MINTGATE f (cover renders maker score cap 79/raw), so this R10 pin needs remint on the new sha; unit-05 approved (story order met); Hadi's stamp is the gate
+lifecycle: INVALIDATED
+held_on: HELD until a blind-safe raised unit-06 PDF exists (PDF-ASSEMBLE-U6-noema-REG6 v15 withheld-cover re-render DONE, then RAISE10 on it) AND a PDF-FRESH-CHECK pair on that new sha is DONE fresh pass
+  raw >=80; R20 pair deleted mint-flawed A-452 and clean remint on defb3b2b refused MINTGATE f (cover renders maker score cap 79/raw), so this R10 pin needs remint on the new sha; unit-05 approved (story
+  order met); Hadi's stamp is the gate
 objective: 'PDF-STAMP80 round R10 v11, noema side, unit-06: bring the RAISE10-raised unit-06 PDF plans/context/units/unit-06/unit-06-raise10-ravi-r5.pdf (sha256 defb3b2bfe5c6a392078f8ec495fcf7cbad6931f3de9aca90b68c5ecd6700d6a,
-  PDF-RAISE10-U6-ravi-R5 DONE) to Hadi as an honest-80 stamp packet and record his verdict, consuming the same-sha upstream PDF-LEGIBILITY-U6-noema-R21 (legibility) and a FRESH-CHECK pair on a blind-safe raised sha (R20 deleted A-452, remint blocked MINTGATE f). Supersedes STAMP80-U6 R5, which pinned the pre-raise REG3 PDF (fresh 0.679 <80). Aspect: first U6 stamp packet on the raised PDF, Unit 6 is next in story order. Same input both sides. accept_output
-  false.'
+  PDF-RAISE10-U6-ravi-R5 DONE) to Hadi as an honest-80 stamp packet and record his verdict, consuming the same-sha upstream PDF-LEGIBILITY-U6-noema-R21 (legibility) and a FRESH-CHECK pair on a blind-safe
+  raised sha (R20 deleted A-452, remint blocked MINTGATE f). Supersedes STAMP80-U6 R5, which pinned the pre-raise REG3 PDF (fresh 0.679 <80). Aspect: first U6 stamp packet on the raised PDF, Unit 6 is next
+  in story order. Same input both sides. accept_output false.'
 source:
 - path: plans/context/units/unit-06/unit-06-raise10-ravi-r5.pdf
   sha: c1b691606048fc92f39cc41e13d72cb0f923e24c
@@ -165,43 +168,57 @@ critique:
   by: ravi-main
   at: '2026-12-17T18:45:59+00:00'
   verdict: flagged
-  note: 'pass1 ravi-main: pins RAISE10-raised unit-06 PDF sha256 defb3b2bfe5c both copies (same input_sha); depends_on exact (STAMP80: PDF-RAISE10-U6-ravi-R5 + own-side PDF-LEGIBILITY-U6-*-R21 + PDF-FRESH-CHECK-U6-*-R20; FINAL100: own-side PDF-STAMP80-U6-*-R10); held_on names those ids; no MISSING; C54 fixed in place (pdf key added beside sha, input_sha unchanged). Remaining C13: both copies share canonical unit-06 STAMPS.md/pdf_score/shared-pack targets — the open A-294 side-name vs canonical-owner call both leads owe, same on every STAMP80/FINAL100 pair; not fake-clean.'
+  note: 'pass1 ravi-main: pins RAISE10-raised unit-06 PDF sha256 defb3b2bfe5c both copies (same input_sha); depends_on exact (STAMP80: PDF-RAISE10-U6-ravi-R5 + own-side PDF-LEGIBILITY-U6-*-R21 + PDF-FRESH-CHECK-U6-*-R20;
+    FINAL100: own-side PDF-STAMP80-U6-*-R10); held_on names those ids; no MISSING; C54 fixed in place (pdf key added beside sha, input_sha unchanged). Remaining C13: both copies share canonical unit-06
+    STAMPS.md/pdf_score/shared-pack targets — the open A-294 side-name vs canonical-owner call both leads owe, same on every STAMP80/FINAL100 pair; not fake-clean.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next1730
   at: '2026-12-17T22:20:13+00:00'
   verdict: flagged
-  note: 'pass2 noema flagged honest: pair identical input_sha c5d91f3d, pass1 flagged C13 shared canonical unit-06 STAMPS.md/pdf_score targets stands (A-294 call owed); held_on exact blind-safe raised PDF absent, ASSEMBLE-U6 REG6 pair CLAIMABLE n-2635 not DONE, pin defb3b2b needs remint on new sha after re-render; stays HELD no readiness flip'
+  note: 'pass2 noema flagged honest: pair identical input_sha c5d91f3d, pass1 flagged C13 shared canonical unit-06 STAMPS.md/pdf_score targets stands (A-294 call owed); held_on exact blind-safe raised PDF
+    absent, ASSEMBLE-U6 REG6 pair CLAIMABLE n-2635 not DONE, pin defb3b2b needs remint on new sha after re-render; stays HELD no readiness flip'
   side: noema
 - pass: 3
   by: Production
   at: '2026-12-18T03:25:16+00:00'
   verdict: flagged
-  note: 'pass3 fallback Production flagged: audit HELD p2 C51 no skill pin (skill PDF-STAMP80.skill.md exists); 2/2 source pins match (pdf git c1b69160 sha256 defb3b2b, standards 51d0bd76), deps RAISE10-U6-ravi-R5 + LEGIBILITY-U6-noema-R21 DONE, legibility gate 10 panels fail0 pass exit0, type v11 current, pair ravi R10 HELD same input; BUT held_on unmet: blind-safe raised U6 PDF absent, ASSEMBLE-U6-noema-REG6 REJECTED (ravi DONE), no FRESH-CHECK pair DONE on new sha, pdf_score_defb3b2b file missing, C13 shared canonical STAMPS/pdf_score targets (pass1/2 flagged) stands; stays HELD, remint on new sha, no readiness flip'
+  note: 'pass3 fallback Production flagged: audit HELD p2 C51 no skill pin (skill PDF-STAMP80.skill.md exists); 2/2 source pins match (pdf git c1b69160 sha256 defb3b2b, standards 51d0bd76), deps RAISE10-U6-ravi-R5
+    + LEGIBILITY-U6-noema-R21 DONE, legibility gate 10 panels fail0 pass exit0, type v11 current, pair ravi R10 HELD same input; BUT held_on unmet: blind-safe raised U6 PDF absent, ASSEMBLE-U6-noema-REG6
+    REJECTED (ravi DONE), no FRESH-CHECK pair DONE on new sha, pdf_score_defb3b2b file missing, C13 shared canonical STAMPS/pdf_score targets (pass1/2 flagged) stands; stays HELD, remint on new sha, no
+    readiness flip'
   side: ravi
   pass2_by_fallback: true
 - pass: 4
   by: TestB
   at: '2026-12-18T05:28:08+00:00'
   verdict: flagged
-  note: 'pass4 fallback TestB flagged: audit HELD p3 C51 no skill pin (PDF-STAMP80.skill.md exists, not pinned); source pdf sha256 defb3b2b verified on disk, deps RAISE10-U6-ravi-R5 + LEGIBILITY-U6-noema-R21 DONE, type v11; BUT held_on unmet unchanged since pass3: blind-safe raised U6 PDF absent, ASSEMBLE-U6-noema-REG6 REJECTED, FRESH-CHECK-U6-noema-R20 REJECTED (R20-R CLAIMED, not DONE), pdf_score_defb3b2b file missing, C13 shared canonical STAMPS/pdf_score targets stands; stays HELD, remint on new sha, no readiness flip, teaches nothing new until remint'
+  note: 'pass4 fallback TestB flagged: audit HELD p3 C51 no skill pin (PDF-STAMP80.skill.md exists, not pinned); source pdf sha256 defb3b2b verified on disk, deps RAISE10-U6-ravi-R5 + LEGIBILITY-U6-noema-R21
+    DONE, type v11; BUT held_on unmet unchanged since pass3: blind-safe raised U6 PDF absent, ASSEMBLE-U6-noema-REG6 REJECTED, FRESH-CHECK-U6-noema-R20 REJECTED (R20-R CLAIMED, not DONE), pdf_score_defb3b2b
+    file missing, C13 shared canonical STAMPS/pdf_score targets stands; stays HELD, remint on new sha, no readiness flip, teaches nothing new until remint'
   side: ravi
   pass2_by_fallback: true
 - pass: 5
   by: Execute
   at: '2026-12-18T16:52:40+00:00'
   verdict: flagged
-  note: 'pass5 Execute flagged: audit exit0 HELD p4 C4 segment-plan mix vs PDF-SEGMENT-U6-ravi-PROD (PDF-SEGMENT-U6-noema unreadable), C51 no skill pin (PDF-STAMP80.skill.md f93c232a6853 exists), C66 paired ravi-R10 objective diverges; held_on unmet unchanged: blind-safe raised U6 PDF absent, ASSEMBLE-U6-noema-REG6 REJECTED, no FRESH-CHECK pair DONE on new sha, pdf_score_defb3b2b missing; deps RAISE10-U6-ravi-R5 + LEGIBILITY-U6-noema-R21 DONE, type v11; stays HELD remint on new sha, no readiness flip'
+  note: 'pass5 Execute flagged: audit exit0 HELD p4 C4 segment-plan mix vs PDF-SEGMENT-U6-ravi-PROD (PDF-SEGMENT-U6-noema unreadable), C51 no skill pin (PDF-STAMP80.skill.md f93c232a6853 exists), C66 paired
+    ravi-R10 objective diverges; held_on unmet unchanged: blind-safe raised U6 PDF absent, ASSEMBLE-U6-noema-REG6 REJECTED, no FRESH-CHECK pair DONE on new sha, pdf_score_defb3b2b missing; deps RAISE10-U6-ravi-R5
+    + LEGIBILITY-U6-noema-R21 DONE, type v11; stays HELD remint on new sha, no readiness flip'
   side: noema
 - pass: 6
   by: Forward
   at: '2026-12-18T18:46:04+00:00'
   verdict: flagged
-  note: 'pass6 Forward flagged: audit exit0 HELD p5 C4 segment-plan mix vs PDF-SEGMENT-U6-ravi-PROD (PDF-SEGMENT-U6-noema unreadable), C51 no skill pin (PDF-STAMP80.skill.md f93c232a6853 exists), C66 paired ravi-R10 objective diverges; held_on unmet unchanged since pass5: blind-safe raised U6 PDF absent, ASSEMBLE-U6-noema-REG6 REJECTED, no FRESH-CHECK pair DONE on new sha; deps RAISE10-U6-ravi-R5 + LEGIBILITY-U6-noema-R21 DONE, type v11 current, pair ravi-R10 HELD; stays HELD remint on new sha, no readiness flip, teaches nothing new until remint'
+  note: 'pass6 Forward flagged: audit exit0 HELD p5 C4 segment-plan mix vs PDF-SEGMENT-U6-ravi-PROD (PDF-SEGMENT-U6-noema unreadable), C51 no skill pin (PDF-STAMP80.skill.md f93c232a6853 exists), C66 paired
+    ravi-R10 objective diverges; held_on unmet unchanged since pass5: blind-safe raised U6 PDF absent, ASSEMBLE-U6-noema-REG6 REJECTED, no FRESH-CHECK pair DONE on new sha; deps RAISE10-U6-ravi-R5 + LEGIBILITY-U6-noema-R21
+    DONE, type v11 current, pair ravi-R10 HELD; stays HELD remint on new sha, no readiness flip, teaches nothing new until remint'
   side: noema
 held_count: 1
 history:
 - 2026-12-17T18:39:28+00:00 PLANNED->HELD minted
+- '2026-12-18T18:53:08+00:00 HELD->INVALIDATED TLDR-1346b held-clear: dead pin sha defb3b2b (RAISE10 R5, cover renders maker score cap79, mintgate f refused remint); newest blind raised sha 10ad5e30 fresh-check
+  R49 DONE done 0.462/0.452 below 80, ready_when can never pass on this pin; successor STAMP80 remint only on a fresh>=80 sha, then Hadi stamp gate'
 ---
 
 # PDF-STAMP80 — Bring an honest-80 unit PDF to Hadi and record his stamp

@@ -107,7 +107,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FINAL100-U6-noema-R10
 type_version: 11
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: HELD until PDF-STAMP80-U6-noema-R10 DONE with a Hadi STAMP row >=80 on sha256 defb3b2bfe5c6a392078f8ec495fcf7cbad6931f3de9aca90b68c5ecd6700d6a and every PDF-APPLY child of PDF-STAMP80-U6-noema-R10
   DONE; the pinned sha is re-pinned at release to the PDF Hadi stamped (APPLY may rebuild it)
 objective: 'PDF-FINAL100 round R10 v11, noema side, unit-06: final-100 packet + shared-pack copy for unit-06 after PDF-STAMP80-U6-noema-R10 (Hadi stamp-80) and its APPLY children, pinned to the RAISE10-raised
@@ -203,28 +203,36 @@ critique:
   by: Production
   at: '2026-12-18T05:22:53+00:00'
   verdict: flagged
-  note: 'Production 0021 critique pass2 fallback: audit HELD p1 C51 no skill pin; dep PDF-STAMP80-U6-noema-R10 HELD needs blind-safe raised PDF + FRESH pair raw>=80, pin defb3b2b needs remint (A-611); unit-06 STAMPS.md, segments.json, pdf_score_defb3b2b absent, scene-lines exit1; cannot run as minted, remint pair when STAMP80+APPLY live on raised sha>=99 with skill pin/score/segments'
+  note: 'Production 0021 critique pass2 fallback: audit HELD p1 C51 no skill pin; dep PDF-STAMP80-U6-noema-R10 HELD needs blind-safe raised PDF + FRESH pair raw>=80, pin defb3b2b needs remint (A-611); unit-06
+    STAMPS.md, segments.json, pdf_score_defb3b2b absent, scene-lines exit1; cannot run as minted, remint pair when STAMP80+APPLY live on raised sha>=99 with skill pin/score/segments'
   side: ravi
   pass2_by_fallback: true
 - pass: 3
   by: Context
   at: '2026-12-18T05:57:29+00:00'
   verdict: flagged
-  note: 'Context 0056 critique pass3 fallback: audit HELD p2 C51 no skill pin (convention skill PDF-FINAL100.skill.md unpinned); dep PDF-STAMP80-U6-noema-R10 HELD, its pin defb3b2b needs remint on blind-safe raised sha (A-611 family); unit-06 STAMPS.md, segments.json, pdf_score_defb3b2b absent so ready-pdf/scene-lines cannot pass; source PDF sha defb3b2b matches pin but that sha is superseded upstream; cannot run as minted, remint pair when STAMP80+APPLY live on raised sha>=99 with skill pin/score/segments'
+  note: 'Context 0056 critique pass3 fallback: audit HELD p2 C51 no skill pin (convention skill PDF-FINAL100.skill.md unpinned); dep PDF-STAMP80-U6-noema-R10 HELD, its pin defb3b2b needs remint on blind-safe
+    raised sha (A-611 family); unit-06 STAMPS.md, segments.json, pdf_score_defb3b2b absent so ready-pdf/scene-lines cannot pass; source PDF sha defb3b2b matches pin but that sha is superseded upstream;
+    cannot run as minted, remint pair when STAMP80+APPLY live on raised sha>=99 with skill pin/score/segments'
   side: ravi
   pass2_by_fallback: true
 - pass: 4
   by: TestB
   at: '2026-12-18T06:29:43+00:00'
   verdict: flagged
-  note: 'TestB 0128 critique-fallback pass4: audit HELD p3 C51 no skill pin (convention skill exists); pair same input_sha 000d15cb3218, source pins 3/3 git hash-object match, raised PDF sha256 defb3b2b matches held_on; cannot run as minted: dep PDF-STAMP80-U6-noema-R10 HELD (no Hadi stamp-80), unit-06 STAMPS.md and pdf_score_defb3b2b absent, both copies share canonical STAMPS/shared-pack targets (A-294); remint/held until STAMP80+APPLY DONE on sha raw>=99 with skill pin, score file, segments scene-lines; not fake-clean'
+  note: 'TestB 0128 critique-fallback pass4: audit HELD p3 C51 no skill pin (convention skill exists); pair same input_sha 000d15cb3218, source pins 3/3 git hash-object match, raised PDF sha256 defb3b2b
+    matches held_on; cannot run as minted: dep PDF-STAMP80-U6-noema-R10 HELD (no Hadi stamp-80), unit-06 STAMPS.md and pdf_score_defb3b2b absent, both copies share canonical STAMPS/shared-pack targets (A-294);
+    remint/held until STAMP80+APPLY DONE on sha raw>=99 with skill pin, score file, segments scene-lines; not fake-clean'
   side: ravi
   pass2_by_fallback: true
 - pass: 5
   by: Forward
   at: '2026-12-18T06:40:31+00:00'
   verdict: flagged
-  note: 'Forward 0127 critique pass5: audit HELD p4 C51 no skill pin (convention skill PDF-FINAL100.skill.md exists unpinned); C1 source-missing is local sync absence only - at head d57e5ff7 raised PDF blob c1b691606048 and segments blob 3a7e141575 both match source pins; cannot run as minted: dep PDF-STAMP80-U6-noema-R10 HELD awaiting blind-safe raised PDF + FRESH pair, so defb3b2b pin needs remint on new sha, unit-06 STAMPS.md and pdf_score_defb3b2b absent at head, both copies share canonical STAMPS/shared-pack targets (A-294); held_on exact, pair same input; remint when STAMP80+APPLY DONE on sha raw>=99 with skill pin, score file, segments scene-lines; not fake-clean'
+  note: 'Forward 0127 critique pass5: audit HELD p4 C51 no skill pin (convention skill PDF-FINAL100.skill.md exists unpinned); C1 source-missing is local sync absence only - at head d57e5ff7 raised PDF
+    blob c1b691606048 and segments blob 3a7e141575 both match source pins; cannot run as minted: dep PDF-STAMP80-U6-noema-R10 HELD awaiting blind-safe raised PDF + FRESH pair, so defb3b2b pin needs remint
+    on new sha, unit-06 STAMPS.md and pdf_score_defb3b2b absent at head, both copies share canonical STAMPS/shared-pack targets (A-294); held_on exact, pair same input; remint when STAMP80+APPLY DONE on
+    sha raw>=99 with skill pin, score file, segments scene-lines; not fake-clean'
   side: noema
 held_count: 2
 history:
@@ -232,6 +240,7 @@ history:
 - '2026-12-17T22:16:43+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U6-noema-R10'
 - 2026-12-18T05:20:44+00:00 ESCALATED->HELD HELD until PDF-STAMP80-U6-noema-R10 DONE with a Hadi STAMP row >=80 on sha256 defb3b2bfe5c6a392078f8ec495fcf7cbad6931f3de9aca90b68c5ecd6700d6a and every PDF-APPLY
   child of PDF-STAMP80-U6-noema-R10 DONE; the pinned sha is re-pinned at release to the PDF Hadi stamped (APPLY may rebuild it)
+- 2026-12-18T18:53:08+00:00 HELD->INVALIDATED upstream PDF-STAMP80-U6-noema-R10 invalidated
 chain_strikes: 0
 rehold_ack:
 - PDF-STAMP80-U6-noema-R10

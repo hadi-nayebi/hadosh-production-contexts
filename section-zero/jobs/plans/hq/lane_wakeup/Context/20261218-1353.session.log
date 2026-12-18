@@ -1,0 +1,13 @@
+session_id: ctx-worker-20261218-1353-9232c42f
+13:53:16 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v15
+13:53:16 step 1 EXIT 0 head cf9811ce76
+13:53:16 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+13:53:21 step 2 EXIT 0 open asks saved, lens truth
+13:53:21 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1353 --side ravi --claim
+13:53:58 step 3 EXIT 4 NONE claimable, SKIPPED own-side PDF-RAISE10-U10-ravi-R27 + OPS-LANE-RESPOND-ravi-R15-R, resp-debt 6
+13:53:58 DECIDE picked none is mint/lane-map fault: UNIT-PDF queues lead-lane only, candidates own-side SUBMITTED awaiting other side; no review/xrev/pass2 offered to Context
+13:53:58 step 4 RUN write TLDR 20261218-1353.md picked-none shape
+13:54:11 step 4 EXIT 0 TLDR written
+13:54:11 step 5 RUN shape check bound lines once, picked-none stamps
+13:54:11 step 5 EXIT 0 shape ok
+13:54:11 step 6 RUN python3 plans/context/jobcommit.py TLDR-1353 Context-1353-picked-none --files TLDR+log --author ravi
