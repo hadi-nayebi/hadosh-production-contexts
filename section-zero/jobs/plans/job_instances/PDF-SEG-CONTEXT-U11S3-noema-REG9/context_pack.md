@@ -1,0 +1,22 @@
+unit: unit-11
+segment: S3
+segment_index: 3
+carry_in: unit-11/S2 dictionary definitions as equations, millions of them, training solves them all at once, map settles
+standards: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44
+- Purpose: change one word in the vessel phrase, from travel on water to store water, so the same vessel and same water now describe a container cite: section-zero/jobs/plans/context/units/unit-11/TRANSCRIPT_LOCKED.md @8c07e85dbf2af1d9eeffdfd9a81261a63cfed279
+- S3 is the third of six segments in unit-11 and holds beats B096 and B096.1 in panels P7 (B096) and P8 (B096.1), one beat per panel, with no consolidations cite: section-zero/jobs/plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json @8c07e85dbf2af1d9eeffdfd9a81261a63cfed279
+- Carry-in S2 to S3: B095.3 narration verbatim "That's how a dictionary works. Every word is explained with other words." with visual definitions stack beside the phrase cite: section-zero/jobs/plans/context/units/unit-11/TRANSCRIPT_LOCKED.md @8c07e85dbf2af1d9eeffdfd9a81261a63cfed279
+- Carry-in S2 to S3: B095.4 narration verbatim "And every definition is one more equation: these directions, added up, should land on that word." cite: section-zero/jobs/plans/context/units/unit-11/TRANSCRIPT_LOCKED.md @8c07e85dbf2af1d9eeffdfd9a81261a63cfed279
+- Carry-in S2 to S3: B095.5 narration verbatim "Millions of them, from every dictionary and every page ever written. Training solves them all at once." with visual many small equations flicker; map settles cite: section-zero/jobs/plans/context/units/unit-11/TRANSCRIPT_LOCKED.md @8c07e85dbf2af1d9eeffdfd9a81261a63cfed279
+- Narration B096 verbatim: "Now change one word. A vessel made to store water." cite: section-zero/jobs/plans/context/units/unit-11/TRANSCRIPT_LOCKED.md @8c07e85dbf2af1d9eeffdfd9a81261a63cfed279
+- Visual B096: "travel on" swaps to "store"; total swings cite: section-zero/jobs/plans/context/units/unit-11/TRANSCRIPT_LOCKED.md @8c07e85dbf2af1d9eeffdfd9a81261a63cfed279
+- Narration B096.1 verbatim: "Same vessel, same water. Now we're describing a container." cite: section-zero/jobs/plans/context/units/unit-11/TRANSCRIPT_LOCKED.md @8c07e85dbf2af1d9eeffdfd9a81261a63cfed279
+- Visual B096.1: container's family lights up cite: section-zero/jobs/plans/context/units/unit-11/TRANSCRIPT_LOCKED.md @8c07e85dbf2af1d9eeffdfd9a81261a63cfed279
+- Lead-out S3 to S4: B097 narration verbatim "Sentences add up the same way. The boat crossed the lake before dawn, to bring the keeper home." with visual sentence arrows stack into one cite: section-zero/jobs/plans/context/units/unit-11/TRANSCRIPT_LOCKED.md @8c07e85dbf2af1d9eeffdfd9a81261a63cfed279
+- T1: All 14 unit transcripts are locked; changes enter only as A/B alternates and never block building cite: section-zero/jobs/plans/context/STANDARDS.draft.json @8c07e85dbf2af1d9eeffdfd9a81261a63cfed279
+- T2: Narration adds meaning; the picture carries motion. Recall phrases echo the earlier exact wording. Reveals are slow and planted. Truth beats symmetry. No repetition cite: section-zero/jobs/plans/context/STANDARDS.draft.json @8c07e85dbf2af1d9eeffdfd9a81261a63cfed279
+- V1: Every local space is an object with 13 arrows; every switch from a local view to the fourth dimension uses 13 directions. All 13 labelled early, 5-8 labels later cite: section-zero/jobs/plans/context/STANDARDS.draft.json @8c07e85dbf2af1d9eeffdfd9a81261a63cfed279
+- V5: PDF panels use one generated comic/collage image style from one stable prompt; lettering is Noema's handwritten dyslexia-friendly style, toned down, at most two balloons, never covering the picture cite: section-zero/jobs/plans/context/STANDARDS.draft.json @8c07e85dbf2af1d9eeffdfd9a81261a63cfed279
+- V7: Unit PDF pages use a 2x2 grid: at most 4 panels per page cite: section-zero/jobs/plans/context/STANDARDS.draft.json @8c07e85dbf2af1d9eeffdfd9a81261a63cfed279
+- V41: unit-11 style category is COMPUTER SPACE, taken as style from the approved anchor pair, never composition cite: section-zero/jobs/plans/context/STANDARDS.draft.json @8c07e85dbf2af1d9eeffdfd9a81261a63cfed279
+- V44: Typed lettering in an assembled unit PDF uses the approved Unit 1 hand-lettering font, embedded and subset; default sans is never the lettering font cite: section-zero/jobs/plans/context/STANDARDS.draft.json @8c07e85dbf2af1d9eeffdfd9a81261a63cfed279

@@ -3604,3 +3604,29 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T01:00:26Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T01:00:27Z"}
 {"ev": "add", "id": "A-548", "job": "sz-tldr-5min", "kind": "NOEMA", "resp": "communication", "what": "Stamp side_review on 5 Noema SUBMITTED (PANEL U10S6P24-REG7, PANEL U13S6P13-REG6, ASSEMBLE U12/U13-REG6, SEG-IMAGE U12S4-REG6) so Ravi cross-review can complete 5 rounds; checks all green, Ravi pairs DONE", "evidence": "sprint1953 xrev worker run-checks 5/5,5/5,8/8,4/4,8/8 GREEN, no side_review field any", "concept": "C278", "ts": "2026-12-18T01:01:00Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T01:02:47Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T01:02:47Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T01:02:56Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T01:03:25Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T01:03:25Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T01:04:28Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "truth", "ts": "2026-12-18T01:04:28Z"}
+{"ev": "add", "id": "A-549", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "remint PDF-FRESH-CHECK U8 R17 pair with chain_makers including Forward-0406,Forward-1233,Production-1659,TestB-1216,noema-pipeline-next1852; mint audit must refresh chain_makers at claimable time", "evidence": "Production 1958 PDF-FRESH-CHECK-U8-noema-R17 blind exit1 chain_makers omits those 5 registry makers; report/status/note exit0 done 0.583 sealed BLOCKED ENG-state-20041628", "concept": "C319", "ts": "2026-12-18T01:04:36Z"}
+{"ev": "add", "id": "A-550", "job": "sz-manifesto-hourly", "kind": "MINT", "resp": "allocation", "what": "mint stream drained: 1 mint 19:00-20:00, PENDING 52->26 CLAIMABLE 35->25; mint next clean PDF-chain pairs before reservoir empties, never pause approve/pickup", "evidence": "manifesto20 worker A fresh git ded8002 19:59 EST transitions mint1 approve25 picked33 DONE634 stars45", "concept": "C442", "ts": "2026-12-18T01:05:13Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T01:05:35Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-18T01:05:36Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T01:05:58Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T01:05:58Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T01:06:29Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T01:06:30Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T01:07:00Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T01:07:01Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T01:09:17Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T01:09:18Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T01:10:42Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T01:10:42Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T01:10:59Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T01:11:00Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T01:11:51Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T01:11:51Z"}
+{"ev": "add", "id": "A-551", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "Critique pass recorded outside front matter is invisible to picker gate: critique route must refuse or re-home body-appended pass blocks (FRESH-CHECK U14 R100 both copies, OPS-LANE-WAKEUP R7 CLAIMABLE but critique_gate_ok False)", "evidence": "sprint2003 workers: pass2 line198 after --- line160, critique_gate_ok False, Ravi 0 ready", "concept": "C430", "ts": "2026-12-18T01:12:40Z"}

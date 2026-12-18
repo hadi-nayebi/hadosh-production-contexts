@@ -1,0 +1,16 @@
+session_id: sz-ctx-20261217-2002-worker
+20:02:36 step 1 RUN git fetch repo muse/sz-jobs
+20:02:40 step 1 EXIT 0 fetch done
+20:02:46 step 2 RUN asks seen/open/lens + read prev 1958
+20:02:55 step 2 EXIT 0 asks open many repeated; lens checked
+20:03:03 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2002 --side ravi --claim
+20:03:36 step 3 EXIT 0 REVIEW PDF-ASSEMBLE-U12-noema-REG6 cross-review, worker does not stamp
+20:03:36 step 4 RUN read instance/type/submit/partner
+20:03:45 step 4 EXIT 0 submit/record read, pdf_sha identical partner DONE
+20:03:45 step 5 RUN jobs.py run-checks PDF-ASSEMBLE-U12-noema-REG6 + pdftotext sample + sha compare
+20:03:57 step 5 EXIT 0 checks 8/8 green, sha identical, scene-lines PASS
+20:03:57 step 6 RUN panel_map diff + owed streams scan
+20:04:35 step 6 EXIT 0 panel_map identical partner
+20:04:35 step 7 RUN write TLDR 20261217-2002.md + jobcommit TLDR-2002
+20:04:42 DECIDE review evidence supports yes; worker does not stamp, agent stamps
+20:04:43 step 7 EXIT 0 TLDR queued TLDR-2002

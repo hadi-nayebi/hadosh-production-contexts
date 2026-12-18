@@ -1,0 +1,23 @@
+session_id: testb-worker-20261217-200153-138915
+20:02:15 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?
+20:02:19 step 1 EXIT 0 fetch_exit:0 
+20:02:19 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2001 --side ravi --claim
+20:02:28 step 2 EXIT 0 kill-scan undecided OPS-LANE-RESPOND-noema-R12: side=noema scanner side=ravi past kill_at 2026-12-17T23:46:28+00:00 — owner side kills its own (r-1294) kill-scan undecided OPS-LANE-RESPOND-noema-R13
+20:02:38 step 3 RUN python3 plans/core/jobs/jobs.py run-checks PDF-PANEL-IMAGE-U13S6P13-noema-REG6
+20:02:50 step 3 EXIT 0 check image exit 0 check composition exit 0 check overlay exit 0 check provenance exit 0 check hq_note exit 0 CHECKS GREEN 
+20:02:51 step 4 RUN bash -c ls -l plans/job_instances/PDF-PANEL-IMAGE-U13S6P13-noema-REG6* plans/job_instances/PDF-PANEL-IMAGE-U13S6P13-noema-REG6.files/ 2>&1; grep -E "^(lifecycle|claimed_by|type_version|objective):" plans/job_instances/PDF-PANEL-IMAGE-U13S6P13-noema-REG6.md | head -20
+20:02:51 step 4 EXIT 0 -rw-rw---- 1 root nogroup 24190 Dec 17 19:34 plans/job_instances/PDF-PANEL-IMAGE-U13S6P13-noema-REG6.md  plans/job_instances/PDF-PANEL-IMAGE-U13S6P13-noema-REG6: total 3488 -rw-rw---- 1 root nogroup  
+20:02:51 step 5 RUN bash -c cat plans/job_instances/PDF-PANEL-IMAGE-U13S6P13-noema-REG6.files/submit.md
+20:02:51 step 5 EXIT 0 instance: PDF-PANEL-IMAGE-U13S6P13-noema-REG6 result: P13 plate generated attempt 1, viewed flat ink comic dark void, concept sphere fills frame right, dim guess point flicking toward warmer real poin
+20:03:00 step 6 RUN bash -c cat plans/job_instances/PDF-PANEL-IMAGE-U13S6P13-noema-REG6/P13.provenance.txt; echo ---PARTNER---; grep -E "^(lifecycle|claimed_by):" plans/job_instances/PDF-PANEL-IMAGE-U13S6P13-ravi-REG6.md 2>&1; cat plans/job_instances/PDF-PANEL-IMAGE-U13S6P13-ravi-REG6.files/submit.md 2>&1; sha256sum plans/job_instances/PDF-PANEL-IMAGE-U13S6P13-noema-REG6/P13-plate.png plans/job_instances/PDF-PANEL-IMAGE-U13S6P13-noema-REG6/P13.png plans/job_instances/PDF-PANEL-IMAGE-U13S6P13-ravi-REG6/P13-plate.png 2>&1
+20:03:00 step 6 EXIT 0 prompt: plans/job_instances/PDF-SEG-DRAFT-U13S6-ravi-PROD/briefs/P13.prompt.txt (prompt file verbatim lines 2+, P13 panel-id header omitted, plus style line flat hand-drawn comic ink outlines matte co
+20:03:00 step 7 RUN bash -c grep -h "^lifecycle:" plans/job_instances/*.md 2>/dev/null | sort | uniq -c; echo ---SUBMITTED---; grep -l "^lifecycle: SUBMITTED" plans/job_instances/*.md | xargs -n1 basename | sort; echo ---IN_REVIEW-ravi---; grep -l "^lifecycle: IN_REVIEW" plans/job_instances/*ravi*.md 2>/dev/null | xargs -n1 basename 2>/dev/null | sort
+20:03:01 step 7 EXIT 0       4 lifecycle: BLOCKED      11 lifecycle: CANCELLED      26 lifecycle: CLAIMABLE      15 lifecycle: CLAIMED     635 lifecycle: DONE      31 lifecycle: ESCALATED      95 lifecycle: HELD     107 lif
+20:03:24 step 8 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+20:03:25 step 8 EXIT 0 seen 
+20:03:25 step 9 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+20:03:25 step 9 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+20:03:25 step 10 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+20:03:25 step 10 EXIT 0 communication 
+20:04:01 DECIDE cross-review evidence pass-ready, worker does not stamp, agent stamps
+20:04:01 step 11 RUN python3 plans/context/jobcommit.py TLDR-B2001 wakeup --files plans/hq/lane_wakeup/TestB/20261217-2001.md plans/hq/lane_wakeup/TestB/20261217-2001.session.log plans/hq/asks.jsonl --author ravi

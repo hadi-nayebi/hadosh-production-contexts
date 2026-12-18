@@ -1,0 +1,19 @@
+unit: unit-09
+segment: S3
+segment_index: 3
+carry_in: unit-09/S2 language space revealed wide, the same boat idea waiting in each language direction: bateau, Boot, fune, ghayegh
+standards: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44
+- Purpose: show the directions were learned rather than drawn, as millions of paired sentences act as small equations that training solves until the directions settle tighter cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @452f36c4b13fde7dc9e86c6b7effdcee7862c323
+- S3 is the third of five segments in unit-09 and holds beats B086.2 and B086.3 in panels P8 (B086.2) and P9 (B086.3), one beat per panel, with no consolidations cite: section-zero/jobs/plans/job_instances/PDF-SEGMENT-U9-ravi-R6/segments.json @452f36c4b13fde7dc9e86c6b7effdcee7862c323
+- Carry-in from S2: every language has a direction of its own and the same boat idea waits in each of them, bateau, Boot, fune, ghayegh, before the wide reveal named language space cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @452f36c4b13fde7dc9e86c6b7effdcee7862c323
+- Narration B086.2 verbatim: "No one drew these directions. A model learns them from translations: books, laws, websites, subtitles. Millions of sentences, said in multiple languages." cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @452f36c4b13fde7dc9e86c6b7effdcee7862c323
+- Visual B086.2: sentence pairs stream between directions cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @452f36c4b13fde7dc9e86c6b7effdcee7862c323
+- Narration B086.3 verbatim: "Each pair is a small equation the directions have to satisfy. Like in algebra, one equation can't pin the unknowns down. Millions can. Training is that solving, and because languages lean so alike, each pair tightens many directions at once." cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @452f36c4b13fde7dc9e86c6b7effdcee7862c323
+- Visual B086.3: directions wobble, settle tighter cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @452f36c4b13fde7dc9e86c6b7effdcee7862c323
+- T1: All 14 unit transcripts are locked; changes enter only as A/B alternates and never block building cite: section-zero/jobs/plans/context/STANDARDS.draft.json @452f36c4b13fde7dc9e86c6b7effdcee7862c323
+- T2: Narration adds meaning; the picture carries motion. Recall phrases echo the earlier exact wording. Reveals are slow and planted. Truth beats symmetry. No repetition cite: section-zero/jobs/plans/context/STANDARDS.draft.json @452f36c4b13fde7dc9e86c6b7effdcee7862c323
+- V1: Every local space is an object with 13 arrows; every switch from a local view to the fourth dimension uses 13 directions. All 13 labelled early, 5-8 labels later cite: section-zero/jobs/plans/context/STANDARDS.draft.json @452f36c4b13fde7dc9e86c6b7effdcee7862c323
+- V5: PDF panels use one generated comic/collage image style from one stable prompt; lettering is handwritten dyslexia-friendly style, toned down, at most two balloons, never covering the picture cite: section-zero/jobs/plans/context/STANDARDS.draft.json @452f36c4b13fde7dc9e86c6b7effdcee7862c323
+- V7: Unit PDF pages use a 2x2 grid: at most 4 panels per page cite: section-zero/jobs/plans/context/STANDARDS.draft.json @452f36c4b13fde7dc9e86c6b7effdcee7862c323
+- V41: unit-09 style category is COMPUTER SPACE, taken as style from the approved anchor pair, never composition cite: section-zero/jobs/plans/context/STANDARDS.draft.json @452f36c4b13fde7dc9e86c6b7effdcee7862c323
+- V44: Typed lettering in an assembled unit PDF uses the approved Unit 1 hand-lettering font, embedded and subset; default sans is never the lettering font cite: section-zero/jobs/plans/context/STANDARDS.draft.json @452f36c4b13fde7dc9e86c6b7effdcee7862c323

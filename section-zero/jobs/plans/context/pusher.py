@@ -16,6 +16,7 @@ limit is never hit). Nobody else commits to this branch: jobcommit.py only enque
   pusher.py --selftest-delete-precedence planted DELETE-PRECEDENCE-1510: newest queued op per path wins, delete vs content both ways (no GitHub)
   pusher.py --selftest-delete-live planted DELETE-LIVE: queued deletion of a CLAIMED/RUNNING/SUBMITTED/IN_REVIEW instance refused at push (no GitHub)
   pusher.py --selftest-noema-pull   planted-fixture test of the Noema row pull (no GitHub)
+  pusher.py --selftest-eof-retry    planted A-528 replay: bounded retry on transient URLError/SSL EOF (no GitHub)
 
 Each cycle:
   1. GET /rate_limit (free). core.remaining < 800 -> pause until reset. Own spend capped at
@@ -39,7 +40,7 @@ Each cycle:
 Log: hidden_files/gitq/LOG.md (commits, calls, remaining, queue depth).
 """
 import sys as _s0, os as _o0; _s0.path.insert(0, _o0.path.dirname(_o0.path.realpath(__file__)))
-import sys, os, re, json, time, glob, hashlib, difflib, subprocess, tempfile, datetime, base64, shutil
+import sys, os, re, json, time, glob, hashlib, difflib, subprocess, tempfile, datetime, base64, shutil, urllib.error
 HERE = os.path.dirname(os.path.realpath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.expanduser('~/workspace/custom-connectors/custom.github-pat/bin'))
@@ -259,14 +260,103 @@ def selftest_rest_block():
     return 0 if ok else 1
 
 
+def gh_call_retry(method, path, body=None, attempts=3, sleep=None):
+    sleep = sleep or time.sleep
+    """A-528 (2026-12-17 18:55:38): gh._raw_call catches only HTTPError, so a
+    transient URLError (SSL EOF in violation of protocol) propagated and
+    aborted the whole cycle (jobs 0, queue kept, next cycle a minute later;
+    on the /rate_limit read it escaped cycle() entirely). Retry transport
+    failures only -- URLError/ConnectionError/TimeoutError/EOFError/OSError
+    (SSLError is an OSError) -- bounded: 3 attempts, 2s then 4s backoff.
+    HTTPError is never retried (403/429 = stop, house rule; gh returns those
+    as codes anyway). Retrying a write whose response was lost is safe here:
+    blob/tree/commit POSTs create unreferenced objects, and a repeated PATCH
+    to the same sha is a no-op fast-forward (422 if the head moved, which
+    retry_on_moved already handles). Returns (code, res, attempts_used);
+    re-raises the last transport error when attempts run out."""
+    last = None
+    for attempt in range(1, attempts + 1):
+        try:
+            code, res = gh.call(method, path, body)
+            return code, res, attempt
+        except urllib.error.HTTPError:
+            raise
+        except (urllib.error.URLError, ConnectionError, TimeoutError, EOFError, OSError) as ex:
+            last = ex
+            if attempt < attempts:
+                wait = 2 * 2 ** (attempt - 1)
+                log_line(f'TRANSIENT {type(ex).__name__} on {method} {path.split("?")[0]} '
+                         f'(attempt {attempt}/{attempts}): {str(ex)[:120]}; retry in {wait}s')
+                sleep(wait)
+    raise last
+
+
+def selftest_eof_retry():
+    """Planted A-528 replay (no GitHub): gh.call stubbed to raise the exact
+    18:55 SSL-EOF URLError, then succeed / never succeed / raise HTTPError."""
+    import ssl
+    real_call, real_log = gh.call, globals()['log_line']
+    sleeps, logs = [], []
+    globals()['log_line'] = logs.append
+    eof = lambda: urllib.error.URLError(ssl.SSLError(
+        'EOF occurred in violation of protocol (_ssl.c:2417)'))
+    checks = {}
+    try:
+        n = [0]
+        def flaky(m, p, b=None):
+            n[0] += 1
+            if n[0] < 3: raise eof()
+            return 200, {'ok': True}
+        gh.call = flaky
+        code, res, used = gh_call_retry('POST', R + '/git/trees', {}, sleep=sleeps.append)
+        checks['eof x2 then 200 lands in-cycle'] = (code, used) == (200, 3)
+        checks['backoff 2s,4s'] = sleeps == [2, 4]
+        checks['each retry logged'] = len(logs) == 2 and 'TRANSIENT URLError' in logs[0]
+        sleeps.clear(); n[0] = 0
+        def dead(m, p, b=None):
+            n[0] += 1; raise eof()
+        gh.call = dead
+        try:
+            gh_call_retry('GET', R + '/git/ref/heads/' + BR, sleep=sleeps.append)
+            checks['persistent EOF re-raises after 3'] = False
+        except urllib.error.URLError:
+            checks['persistent EOF re-raises after 3'] = n[0] == 3 and sleeps == [2, 4]
+        n[0] = 0
+        def http(m, p, b=None):
+            n[0] += 1; raise urllib.error.HTTPError(p, 403, 'rate limit', None, None)
+        gh.call = http
+        try:
+            gh_call_retry('GET', '/rate_limit', sleep=sleeps.append)
+            checks['HTTPError never retried'] = False
+        except urllib.error.HTTPError:
+            checks['HTTPError never retried'] = n[0] == 1
+        # API layer: attempts counted against the own cap, 403 still Stop.
+        n[0] = 0; gh.call = flaky
+        st = {'calls': []}; api = API(st)
+        orig_sleep = time.sleep
+        try:
+            time.sleep = lambda s: None
+            code, res = api('POST', R + '/git/commits', {})
+        finally:
+            time.sleep = orig_sleep
+        checks['API counts all 3 attempts'] = code == 200 and api.n == 3 and len(st['calls']) == 3
+    finally:
+        gh.call = real_call; globals()['log_line'] = real_log
+    for name, ok in checks.items():
+        print(('ok ' if ok else 'FAIL ') + name)
+    ok = all(checks.values())
+    print(f'selftest-eof-retry {"PASS" if ok else "FAIL"} {sum(checks.values())}/{len(checks)}')
+    return 0 if ok else 1
+
+
 class API:
     def __init__(self, st): self.st, self.n = st, 0
     def __call__(self, method, path, body=None):
         cap = own_cap(self.st)
         if len([t for t in self.st['calls'] if t > max(time.time() - 3600, REGIME_START)]) >= cap:
             raise Stop(f'own cap {cap}/hr reached')
-        code, res = gh.call(method, path, body)
-        self.n += 1; self.st['calls'].append(time.time())
+        code, res, used = gh_call_retry(method, path, body)
+        self.n += used; self.st['calls'].extend([time.time()] * used)
         if code in (403, 429):
             # 403-as-budget-0 (tldr0604, agreed r-1005/n-2093): the pool is
             # empty whatever the last /rate_limit read said; zero it so the
@@ -1860,7 +1950,7 @@ def cycle(dry=False):
     if dry:
         remaining, reset = 5000, 0
     else:
-        code, rl = gh.call('GET', '/rate_limit')      # free: does not count against the 5,000/h
+        code, rl, _used = gh_call_retry('GET', '/rate_limit')   # free; A-528: EOF here escaped cycle()
         core = (rl or {}).get('resources', {}).get('core', {}) if code == 200 else {}
         remaining, reset = core.get('remaining', 0), core.get('reset', 0)
         if code == 200: st['rl'] = {'remaining': remaining, 'reset': reset, 'at': time.time()}
@@ -2298,6 +2388,7 @@ def main(a):
     if '--selftest-seal-atomic' in a: return selftest_seal_atomic()
     if '--selftest-stamp-regress' in a: return selftest_stamp_regress()
     if '--selftest-rest-block' in a: return selftest_rest_block()
+    if '--selftest-eof-retry' in a: return selftest_eof_retry()
     if '--dry-run' in a: print(cycle(dry=True)); return 0
     print(cycle()); return 0
 

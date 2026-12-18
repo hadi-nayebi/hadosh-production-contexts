@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S3-noema-REG8
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG8 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; FAIL reopens type as proposal to Noema). Remint from scratch
   under A-439 segment gate after REG7 pair hand-filled segment_index 2/prev S1 for S3 and was deleted (ravi copy W1DEL-1556a; noema copy still CLAIMED, release owed). Input: unit-09 S3 from DONE PDF-SEGMENT-U9-ravi-R6;
@@ -104,10 +104,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Execute-1958
-claimed_at: '2026-12-18T01:06:47+00:00'
-done_at: ''
-own_minutes: ''
+claimed_by: Production-2005
+claimed_at: '2026-12-18T01:06:21+00:00'
+done_at: '2026-12-18T01:08:08+00:00'
+own_minutes: 1.8
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -151,10 +151,29 @@ critique:
 history:
 - 2026-12-17T21:44:01.223825+00:00 PLANNED->PENDING minted
 - 2026-12-17T21:55:58+00:00 PENDING->CLAIMABLE inputs ready
-- 2026-12-18T01:06:47+00:00 CLAIMABLE->CLAIMED by Execute-1958
-kill_at: '2026-12-18T01:26:47+00:00'
+- 2026-12-18T01:06:21+00:00 CLAIMABLE->CLAIMED by Production-2005
+- 2026-12-18T01:08:08+00:00 CLAIMED->RUNNING
+- 2026-12-18T01:08:08+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U9S3-noema-REG8/context_pack.md
+- 2026-12-18T01:10:15+00:00 review-claim by ravi-sprint2003-agent expires 2026-12-18T01:40:15+00:00
+- 2026-12-18T01:11:03+00:00 SUBMITTED->IN_REVIEW by ravi-sprint2003-agent
+- 2026-12-18T01:11:03+00:00 IN_REVIEW->DONE
+kill_at: '2026-12-18T01:26:21+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
+run_by_other_side: ravi-Production after 190m claim deadline
+paired_makers:
+- Production
+- TestB
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U9S3-noema-REG8/context_pack.md
+reviewed_at: '2026-12-18T01:11:03+00:00'
+review_wait_minutes: 2.9
+review:
+  by: ravi-sprint2003-agent
+  verdict: 'yes'
+  evidence: 'sprint2003 cross-review: pinned checks 2/2 green (context_pack, hq_note); sample5 cites @452f36c4 0 wrong: B086.2/B086.3 narration verbatim + visuals, S3 third-of-five P8/B086.2 P9/B086.3 no
+    consolidations, S2 carry-in boat directions, T1/V41/V44 correct'
+  at: '2026-12-18T01:11:03+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

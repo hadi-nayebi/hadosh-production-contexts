@@ -82,8 +82,9 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U8-noema-R17
 type_version: 12
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: blind gate exit1 chain_makers omits Forward-0406,Forward-1233,Production-1659,TestB-1216,noema-pipeline-next1852; report/status/note exit0 done 0.583; remint pair with refreshed chain_makers, never
+  hand-edit
 objective: 'PDF-FRESH-CHECK v12 round 17, noema copy reminted A-430 (purged copy replaced): unit-08 assembled PDF plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf (sha256 6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f,
   PatrickHand) independently score against transcript/visual/structure standards. Same input sha as the DONE ravi copy PDF-FRESH-CHECK-U8-ravi-R17. Test output not accepted into production (accept_output
   false).'
@@ -112,7 +113,7 @@ deadline: ''
 claimed_by: Production-1958
 claimed_at: '2026-12-18T00:58:46+00:00'
 maker_run: ''
-held_since: ''
+held_since: '2026-12-18T01:04:16+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -164,6 +165,8 @@ history:
 - 2026-12-17T20:25:29+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:33:56.187709+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-18T00:58:46+00:00 CLAIMABLE->CLAIMED by Production-1958
+- 2026-12-18T01:04:16+00:00 CLAIMED->BLOCKED blind gate exit1 chain_makers omits Forward-0406,Forward-1233,Production-1659,TestB-1216,noema-pipeline-next1852; report/status/note exit0 done 0.583; remint
+  pair with refreshed chain_makers, never hand-edit
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T01:18:46+00:00'
 run_by_other_side: ravi-Production after 264m claim deadline

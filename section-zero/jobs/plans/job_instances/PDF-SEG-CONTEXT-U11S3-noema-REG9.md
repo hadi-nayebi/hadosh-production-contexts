@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S3-noema-REG9
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG9 (graduated PDF-SEG-CONTEXT re-tested at the current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-11 S3 (panels P7,P8; beats B096 | B096.1) from DONE PDF-SEGMENT-U11-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-11 (earlier: U4S1 CAL, U6S1, U7S1, U8S1, U9S1/S3, U10S1,
@@ -104,10 +104,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: TestB-2008
+claimed_at: '2026-12-18T01:08:57+00:00'
+done_at: '2026-12-18T01:11:14+00:00'
+own_minutes: 2.3
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -139,17 +139,42 @@ critique:
   by: ravi-mint-pdf
   at: '2026-12-17T21:43:25+00:00'
   verdict: clean
-  note: 'pass1 minting side (critiqued twice): audit clean; pair input_sha eeb0ca94 identical; same source both sides (ravi-side SEGMENT producer pinned on both); segment_index 3/prev S2 derived; targets side-disjoint; no MISSING; minted_by ravi. Pass 2 owed by noema.'
+  note: 'pass1 minting side (critiqued twice): audit clean; pair input_sha eeb0ca94 identical; same source both sides (ravi-side SEGMENT producer pinned on both); segment_index 3/prev S2 derived; targets
+    side-disjoint; no MISSING; minted_by ravi. Pass 2 owed by noema.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next1701
   at: '2026-12-17T22:05:25+00:00'
   verdict: clean
-  note: 'pass2 noema targeted: pair identical input_sha eeb0ca94, source pins segments 633a678c + transcript c3276094 + STANDARDS 51d0bd76 exact at head, dep PDF-SEGMENT-U11-ravi-PROD DONE, segment_index 3/prev S2, targets side-disjoint, no MISSING placeholder; inputs ready'
+  note: 'pass2 noema targeted: pair identical input_sha eeb0ca94, source pins segments 633a678c + transcript c3276094 + STANDARDS 51d0bd76 exact at head, dep PDF-SEGMENT-U11-ravi-PROD DONE, segment_index
+    3/prev S2, targets side-disjoint, no MISSING placeholder; inputs ready'
   side: noema
 history:
 - 2026-12-17T21:41:05+00:00 PLANNED->PENDING minted
 - 2026-12-17T22:05:25+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1701
+- 2026-12-18T01:08:57+00:00 CLAIMABLE->CLAIMED by TestB-2008
+- 2026-12-18T01:11:14+00:00 CLAIMED->RUNNING
+- 2026-12-18T01:11:14+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U11S3-noema-REG9/context_pack.md
+- 2026-12-18T01:11:37+00:00 review-claim by ravi-sprint2003-agent expires 2026-12-18T01:41:37+00:00
+- 2026-12-18T01:12:08+00:00 SUBMITTED->IN_REVIEW by ravi-sprint2003-agent
+- 2026-12-18T01:12:08+00:00 IN_REVIEW->DONE
+skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
+skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
+kill_at: '2026-12-18T01:28:57+00:00'
+run_by_other_side: ravi-TestB after 183m claim deadline
+paired_makers:
+- TestB
+- Context
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U11S3-noema-REG9/context_pack.md
+reviewed_at: '2026-12-18T01:12:08+00:00'
+review_wait_minutes: 0.9
+review:
+  by: ravi-sprint2003-agent
+  verdict: 'yes'
+  evidence: 'sprint2003 cross-review: pinned checks 2/2 green; sample cites @8c07e85d 0 wrong: B095.3-B095.5 carry-in verbatim, B096/B096.1 narration+visual verbatim, B097 lead-out, S3 third-of-six P7/B096
+    P8/B096.1 no consolidations'
+  at: '2026-12-18T01:12:08+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U12-noema-REG6
 type_version: 15
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REG6 PDF-ASSEMBLE v15 blindness re-render of unit-12 (noema side, accept_output false): re-assemble the exact input of PDF-ASSEMBLE-U12-ravi-REG5 (same depends_on, segments_file, pages_files,
   score_source_json pin, caption_font PatrickHand-Regular V44) with v15 build_unit_pdf.py, which renders ''score/changes/gaps: withheld'' on the cover; the pinned score stays only in record_file (score_source
@@ -232,20 +232,33 @@ critique:
   by: REG6V15-ravi
   at: '2026-12-17T21:16:43+00:00'
   verdict: clean
-  note: 'pass1 ravi: audit clean x2 (C1-C55); depends_on/segments_file/pages_files/source shas/score_source_json+sha256/caption_font PatrickHand-Regular copied exactly from PDF-ASSEMBLE-U12-ravi-REG5 (DONE), pair same input both sides, type_version 15, deliverable 1 carries --refuse-maker-score, inbox/target_files side-correct, held_on empty, same_input_reason names v15 type-fix retest; C54 audit exemption extended to output pdf_file (selftest 428/428)'
+  note: 'pass1 ravi: audit clean x2 (C1-C55); depends_on/segments_file/pages_files/source shas/score_source_json+sha256/caption_font PatrickHand-Regular copied exactly from PDF-ASSEMBLE-U12-ravi-REG5 (DONE),
+    pair same input both sides, type_version 15, deliverable 1 carries --refuse-maker-score, inbox/target_files side-correct, held_on empty, same_input_reason names v15 type-fix retest; C54 audit exemption
+    extended to output pdf_file (selftest 428/428)'
   side: ravi
 - pass: 2
   by: noema-pipeline-next1629
   at: '2026-12-17T21:32:03+00:00'
   verdict: clean
-  note: 'pass2 noema approve other side answering r-1982: pair identical input_sha/source/depends_on_instances, targets side-disjoint, caption_font PatrickHand-Regular, score_source_sha256 hashes score_source_json, deliverable carries --refuse-maker-score (v15 cover withheld), all source pins at pinned blob and all depends DONE verified targeted; readiness flip PENDING->CLAIMABLE inputs ready'
+  note: 'pass2 noema approve other side answering r-1982: pair identical input_sha/source/depends_on_instances, targets side-disjoint, caption_font PatrickHand-Regular, score_source_sha256 hashes score_source_json,
+    deliverable carries --refuse-maker-score (v15 cover withheld), all source pins at pinned blob and all depends DONE verified targeted; readiness flip PENDING->CLAIMABLE inputs ready'
   side: noema
 seal_output: unit-12.pdf
 history:
 - 2026-12-17T21:15:50+00:00 PLANNED->PENDING minted
 - 2026-12-18T00:37:41+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next2010 (clean CLAIMABLE Noema pri5 copy, ravi pair DONE identical input_sha)
 - 2026-12-18T00:37:41+00:00 CLAIMED->RUNNING
-- 2026-12-18T00:37:41+00:00 RUNNING->SUBMITTED output unit-12.pdf pdf_sha 7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310 (built locally build_unit_pdf.py pinned sources 11/11 pin-match, assembled --refuse-maker-score PASS scene-lines PASS panel-map emit+recheck PASS record-sha PASS sole PatrickHand-Regular emb/sub yes 5p 16 panels S1-S7; pdf_sha identical ravi pair 7e2d151a)
+- 2026-12-18T00:37:41+00:00 RUNNING->SUBMITTED output unit-12.pdf pdf_sha 7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310 (built locally build_unit_pdf.py pinned sources 11/11 pin-match,
+  assembled --refuse-maker-score PASS scene-lines PASS panel-map emit+recheck PASS record-sha PASS sole PatrickHand-Regular emb/sub yes 5p 16 panels S1-S7; pdf_sha identical ravi pair 7e2d151a)
+- 2026-12-18T01:05:24+00:00 SUBMITTED->IN_REVIEW by ravi-Context-agent
+- 2026-12-18T01:05:24+00:00 IN_REVIEW->DONE
+reviewed_at: '2026-12-18T01:05:24+00:00'
+review_wait_minutes: 27.7
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: cross-review checks 8/8 identical sha
+  at: '2026-12-18T01:05:24+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

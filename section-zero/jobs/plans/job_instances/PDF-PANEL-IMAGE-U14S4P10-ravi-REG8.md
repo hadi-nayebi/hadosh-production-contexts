@@ -124,7 +124,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U14S4P10-ravi-REG8
 type_version: 11
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG8 (graduated PDF-PANEL-IMAGE re-tested at the current type version v11; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-14 S4 P10 brief + prompt from DONE PDF-SEG-DRAFT-U14S4-ravi-PROD (beat B107.4, one balloon); earlier PANEL-IMAGE rounds on unit-14: U14S2P5 REG4 only, never the closing panel. Owed work: production
@@ -246,12 +246,22 @@ history:
 - 2026-12-18T00:58:33+00:00 CLAIMABLE->CLAIMED by Context-1958
 - 2026-12-18T01:00:48+00:00 CLAIMED->RUNNING
 - 2026-12-18T01:00:48+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-ravi-REG8/P10.png
+- 2026-12-18T01:02:48+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 kill_at: '2026-12-18T01:18:33+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-ravi-REG8/P10.png
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: checks 5/5 plate viewed tray centre
+  at: '2026-12-18T01:02:48+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-18T01:02:48+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
