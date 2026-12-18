@@ -5689,3 +5689,11 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T16:57:02Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T16:57:03Z"}
 {"ev": "add", "id": "A-929", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "repair Production 1153 resp (exit: none, a1-a3 routed, no lesson/diagnosis, R25 unstamped) with paired resp exit pass+lesson or fail+diagnosis, gates exit 0; stamp PDF-RAISE10-U7-ravi-R25 own-side review; close resp-debt 0110/0223/0446; gate resp template so exit: none cannot seal/land", "evidence": "Production 1156 lane_wake exit 4 NONE claimable resp-debt 3 oldest 20261218-0110; local 1153-resp exit: none a1-a3 routed, fresh d701b033ac has 1151-resp exit: none landed and 1153 wake+log no resp; census production DONE266 HELD37 claimable0 submitted0, test SUBMITTED1 ravi R25 CLAIMABLE1 noema R25 CLAIMED1 noema U8-R26", "concept": "C407", "ts": "2026-12-18T16:57:50Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T16:59:36Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T16:59:36Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T16:59:37Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T16:59:37Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-18T16:59:44Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "truth", "ts": "2026-12-18T16:59:45Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T17:00:00Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T17:00:01Z"}

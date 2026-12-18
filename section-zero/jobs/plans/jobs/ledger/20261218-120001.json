@@ -1,0 +1,92 @@
+[
+ {
+  "job_id": "TLDR-B1156",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1156.md",
+   "hq/lane_wakeup/TestB/20261218-1156.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1156 picked none lane_wake exit4",
+  "enqueued_at": 1797613104.790119
+ },
+ {
+  "job_id": "TLDR-1141",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1141-resp.md",
+   "hq/lane_wakeup/Context/20261218-1141-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1141",
+  "enqueued_at": 1797613114.938267
+ },
+ {
+  "job_id": "TLDR-1144",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1144-resp.md",
+   "hq/lane_wakeup/Context/20261218-1144-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1144",
+  "enqueued_at": 1797613137.17101
+ },
+ {
+  "job_id": "TLDR-1157",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1156-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1156-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 1156 accept",
+  "enqueued_at": 1797613138.7621222
+ },
+ {
+  "job_id": "TLDR-1147",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1147-resp.md",
+   "hq/lane_wakeup/Context/20261218-1147-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1147",
+  "enqueued_at": 1797613158.3130925
+ }
+]
