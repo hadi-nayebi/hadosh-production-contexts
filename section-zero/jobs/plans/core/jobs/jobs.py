@@ -181,6 +181,34 @@ def write(path, fm, body):
             if (_key == "review" and ((_lc == "DONE" and _v in ("no", "false")) or (_lc == "REJECTED" and _v in ("yes", "true")))) \
                     or (_key == "side_review" and _lc in ("DONE", "IN_REVIEW") and _v in ("no", "false")):
                 raise SystemExit(f"{fm.get('instance_id')}: lifecycle {_lc} contradicts {_key} verdict {_v} — the stamp and the state must agree; use review --verdict {'no' if _lc == 'DONE' else 'yes'} (or side_review stamp) so verdict, redo and lifecycle land together")
+    # GAPS-0336 C110/C407: a verdict state must CARRY its complete
+    # stamp, not merely agree with one if present (GAPS-0236).
+    # Census 2026-12-18 03:36: 1054 instances, DONE 720 (review yes
+    # 712 + true 1 + adopted-no-stamp 5 + test side-yes-only 2),
+    # REJECTED 26/26 review no, IN_REVIEW 1/1 side_review yes; all
+    # 903 review/side_review stamps complete {by,verdict,evidence}.
+    # Planted write() of DONE/REJECTED/IN_REVIEW with no stamp, and
+    # DONE with review{verdict:yes} but no by/evidence, all landed:
+    # a closed/waiting job with no hand-off mark (Hadi 2026-12-16
+    # 19:51), star/deps read the lifecycle. Engine writers stamp
+    # complete before moving (review(), side_review stamp()); the
+    # 5 run_kind=adopted DONE (Hadi-approved U1-U5) stay exempt.
+    # The 2 test DONE with side-yes only refuse same-state writes
+    # until a cross-review stamp lands or they leave DONE.
+    if isinstance(fm, dict):
+        for _key in ("review", "side_review"):
+            if _key in fm and fm.get(_key) is not None:
+                _s = fm.get(_key)
+                if not isinstance(_s, dict) or not str(_s.get("by") or "").strip() \
+                        or not str(_s.get("evidence") or "").strip() or "verdict" not in _s:
+                    raise SystemExit(f"{fm.get('instance_id')}: {_key} stamp is incomplete — a stamp is {{by,verdict,evidence}}; use review/side_review stamp so who judged and on what evidence lands on the instance")
+        _lc = fm.get("lifecycle")
+        _need = {"DONE": ("review", ("yes", "true")), "REJECTED": ("review", ("no", "false")),
+                 "IN_REVIEW": ("side_review", ("yes", "true"))}.get(_lc)
+        if _need and not (_lc == "DONE" and fm.get("run_kind") == "adopted"):
+            _s = fm.get(_need[0])
+            if not isinstance(_s, dict) or str(_s.get("verdict")).strip().lower() not in _need[1]:
+                raise SystemExit(f"{fm.get('instance_id')}: lifecycle {_lc} with no {_need[0]} verdict {_need[1][0]} stamp — the hand-off mark must land with the state; use {'side_review stamp' if _lc == 'IN_REVIEW' else 'review --verdict ' + _need[1][0]} so by/evidence land on the instance")
     # GAPS-0136 C110: a lifecycle CHANGE on an existing instance must
     # carry its move() history mark. Every move() gate (verdict, claim,
     # seal, readiness, kill, cascade, terminal) is bypassed by hand-
@@ -2039,6 +2067,27 @@ def _review_gate(fm, by, verdict):
     if _LANE_WORKER_RX.match(by or ""):
         raise SystemExit(f"review refused: {by} is a lane worker claim id — workers never review; "
                          f"the side-chat agent stamps (--by <Lane>-agent / <side>-<Lane>-agent)")
+    # A-732 C278: a TEST run closes DONE only after BOTH reviews — own
+    # side-chat side_review yes, then other-side cross-review (Hadi
+    # 2026-12-16 20:19 two mint lines; graduation proves the side-chat
+    # review is real). Evidence PDF-RAISE10-U10-noema-R13: SUBMITTED with
+    # no side_review, review() fabricated SUBMITTED->IN_REVIEW
+    # (via_in_review) and stamped DONE by ravi-Production-agent, star 49
+    # counted on one review. Census 2026-12-18: DONE test side_yes 157,
+    # side absent 293 (legacy, not retroactively un-DONE), production
+    # 266 + adopted 5 exempt (production seals by review only). Gate is
+    # on the DONE transition, before every fallback return: deadline
+    # fallback/check-review drains a late CROSS-review, it never
+    # substitutes for the missing own-side review. Verdict no stays
+    # open (rejection is the safe direction, redo minted).
+    if verdict == "yes" and str(fm.get("run_kind") or "test").strip().lower() not in ("production", "adopted"):
+        _sr = fm.get("side_review")
+        if not (isinstance(_sr, dict) and str(_sr.get("by") or "").strip()
+                and str(_sr.get("evidence") or "").strip()
+                and str(_sr.get("verdict")).strip().lower() in ("yes", "true")):
+            raise SystemExit(f"review refused: test run {fm.get('instance_id')} has no side_review yes stamp — "
+                             f"DONE needs both reviews; own side stamps first: python3 plans/core/jobs/side_review.py stamp "
+                             f"{fm.get('instance_id')} --by <Lane>-agent --verdict yes --evidence ... (A-732)")
     _pm = paired_maker_refusal(fm, by)   # GAPS-0536: before every fallback return below
     if _pm: raise SystemExit(f"review refused: {fm.get('instance_id')} {_pm}")
     # GAPS-0036 (C137/A-76): verdict-no and production stamps had no identity
@@ -2845,12 +2894,12 @@ def selftest():
     write(_wp, {"instance_id": "UNKNOWNMARK", "lifecycle": "SUBMITTED"}, "body")
     assert read(_wp)[0]["lifecycle"] == "SUBMITTED"; ok += 1  # repair to a real state lands
     # GAPS-0136 C110: lifecycle change via write() needs the move() mark
-    _wm = {"instance_id": "WRITEMARK", "lifecycle": "IN_REVIEW", "history": ["t SUBMITTED->IN_REVIEW"]}
+    _wm = {"instance_id": "WRITEMARK", "lifecycle": "IN_REVIEW", "history": ["t SUBMITTED->IN_REVIEW"], "side_review": {"by": "Context-agent", "verdict": "yes", "evidence": "ok", "at": "t"}}
     write(_wp, _wm, "body"); ok += 1  # same-state rewrite lands
     ok += expect_fail(write, _wp, dict(_wm, lifecycle="DONE"), "body")  # hand-set verdict refused
     ok += expect_fail(write, _wp, dict(_wm, lifecycle="DONE", history=_wm["history"] + ["t SUBMITTED->DONE"]), "body")  # wrong-origin mark refused
     assert read(_wp)[0]["lifecycle"] == "IN_REVIEW"; ok += 1  # refusals wrote nothing
-    _wm2 = dict(_wm, history=list(_wm["history"])); move(_wm2, "DONE", "evidence", via_review=True)
+    _wm2 = dict(_wm, history=list(_wm["history"]), review={"by": "TestB-agent", "verdict": "yes", "evidence": "ok", "at": "t"}); move(_wm2, "DONE", "evidence", via_review=True)
     write(_wp, _wm2, "body"); assert read(_wp)[0]["lifecycle"] == "DONE"; ok += 1  # engine move + write lands
     ok += expect_fail(write, _wp, {"instance_id": "WRITEMARK", "history": _wm2["history"]}, "body")  # dropping lifecycle refused
     # GAPS-0236 C110/C407: verdict stamp must agree with lifecycle at write()
@@ -2870,6 +2919,17 @@ def selftest():
     _wp2 = os.path.join(_tf.mkdtemp(), "VERDICTSTAMP2.md")
     write(_wp2, _vm2, "body"); ok += 1  # IN_REVIEW + side yes lands
     ok += expect_fail(write, _wp2, dict(_vm2, side_review=dict(_vm2["side_review"], verdict="no")), "body")  # IN_REVIEW + side no refused (same-state stamp flip)
+    # GAPS-0336 C110/C407: verdict state must carry its complete stamp
+    _wp3 = os.path.join(_tf.mkdtemp(), "STAMPMARK.md")
+    ok += expect_fail(write, _wp3, {"instance_id": "STAMPMARK", "lifecycle": "DONE", "history": ["t IN_REVIEW->DONE"]}, "body")  # DONE no stamp refused
+    ok += expect_fail(write, _wp3, {"instance_id": "STAMPMARK", "lifecycle": "REJECTED", "history": ["t IN_REVIEW->REJECTED"]}, "body")  # REJECTED no stamp refused
+    ok += expect_fail(write, _wp3, {"instance_id": "STAMPMARK", "lifecycle": "IN_REVIEW", "history": ["t SUBMITTED->IN_REVIEW"]}, "body")  # IN_REVIEW no side stamp refused
+    ok += expect_fail(write, _wp3, dict(_vm, review={"verdict": "yes"}), "body")  # stamp without by/evidence refused
+    ok += expect_fail(write, _wp3, dict(_vm, review="yes"), "body")  # string stamp refused
+    assert not os.path.exists(_wp3); ok += 1  # refusals wrote nothing
+    write(_wp3, {"instance_id": "STAMPMARK", "lifecycle": "DONE", "run_kind": "adopted", "history": ["t ADOPT"]}, "body")
+    assert read(_wp3)[0]["lifecycle"] == "DONE"; ok += 1  # adopted DONE exempt
+    write(_wp3, dict(_vm, history=_vm["history"] + ["t DONE->DONE"]), "body"); ok += 1  # repair: complete stamp lands
     # BACKLOG-W2: ESCALATED exits — rehold to HELD (exact held_on note, strikes reset)
     # and kill to INVALIDATED with reason; reasonless both refused, nothing mutated.
     _er = {"instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}
@@ -3130,7 +3190,7 @@ def selftest():
                         "target_files": ["cap4.json"], "target_paths": ["/x"], "scope": {"unit": "u11"},
                         "depends_on_instances": ["CAP1"]})
     _p, _fm, _b = inst_path("CAP4"), *read(inst_path("CAP4")); _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->HELD fixture"); _fm["lifecycle"] = "HELD"; _fm["held_on"] = "CAP1, " + os.path.join(d, "src", "t.md"); write(_p, _fm, _b)
-    _p, _fm, _b = inst_path("CAP1"), *read(inst_path("CAP1")); _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->DONE fixture"); _fm["lifecycle"] = "DONE"; _fm["held_on"] = ""; write(_p, _fm, _b)
+    _p, _fm, _b = inst_path("CAP1"), *read(inst_path("CAP1")); _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->DONE fixture"); _fm["lifecycle"] = "DONE"; _fm["held_on"] = ""; _fm["review"] = {"by": "TestB-agent", "verdict": "yes", "evidence": "fixture", "at": "t"}; write(_p, _fm, _b)
     assert "CAP4" in readiness("/") and read(inst_path("CAP4"))[0]["lifecycle"] == "CLAIMABLE"; ok += 1  # queueR111 spaced comma parts unlock
     write(os.path.join(TYPES, "json", "T-PH.md"), {"type_id": "T-PH", "kind": "atomic", "version": 1, "estimated_minutes": 5,
           "deliverables": [{"kind": "json_path", "path": "<unit file>#/x", "check": "python3 c.py --config <video config> --i <instance_id> $BEFORE_DIR"}],
@@ -3197,7 +3257,7 @@ def selftest():
     assert mint("T-STD", dict(_bf, instance_id="BF-R1", side="ravi")) == "BF-R1"; ok += 1
     # MAIN-2021p: an IN_REVIEW copy (own side chat reviewed, cross-review owed) is not a star yet:
     # it still counts toward the freeze, same in-flight set as pipeline depth (C110/C147)
-    _fm, _b = read(inst_path("BF-R1")); _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->IN_REVIEW fixture"); _fm["lifecycle"] = "IN_REVIEW"; write(inst_path("BF-R1"), _fm, _b)
+    _fm, _b = read(inst_path("BF-R1")); _fm.setdefault("history", []).append("t " + str(_fm.get("lifecycle")) + "->IN_REVIEW fixture"); _fm["lifecycle"] = "IN_REVIEW"; _fm["side_review"] = {"by": "Context-agent", "verdict": "yes", "evidence": "fixture", "at": "t"}; write(inst_path("BF-R1"), _fm, _b)
     assert mint("T-STD", dict(_bf, instance_id="BF-IRA", side="ravi")) == "BF-IRA"; ok += 1
     ok += expect_fail(mint, "T-STD", dict(_bf, instance_id="BF-IRB", side="ravi"))
     os.environ["SZ_MINT_CAP"] = "999"
@@ -3404,7 +3464,16 @@ def selftest():
     def _rg(fm, by, v):
         try: _review_gate(fm, by, v); return True
         except SystemExit: return False
-    _tr = {"instance_id": "X-ravi-R1", "run_kind": "test"}; _tn = {"instance_id": "X-noema-R1", "run_kind": "test"}
+    _sr_yes = {"by": "Context-agent", "verdict": "yes", "evidence": "checks rerun ok", "at": "t"}
+    _tr = {"instance_id": "X-ravi-R1", "run_kind": "test", "side_review": _sr_yes}; _tn = {"instance_id": "X-noema-R1", "run_kind": "test", "side_review": _sr_yes}
+    # A-732 plants: cross-review DONE without side_review yes refused every route
+    assert not _rg({"instance_id": "X-noema-R13", "run_kind": "test", "side": "noema"}, "ravi-Production-agent", "yes"); ok += 1  # evidence shape: SUBMITTED, no side stamp
+    assert not _rg(dict(_tn, side_review={"by": "Forward-agent", "verdict": "no", "evidence": "bad"}), "ravi-Context-agent", "yes"); ok += 1  # side no is not a pass
+    assert not _rg(dict(_tn, side_review={"verdict": "yes"}), "ravi-Context-agent", "yes"); ok += 1  # incomplete stamp refused
+    assert not _rg(dict(_tn, side_review=None, reassigned_from="ravi-cross-review", reassigned_to="fallback-lane"), "ravi-Reviews-agent", "yes"); ok += 1  # deadline fallback never substitutes
+    assert not _rg(dict(_tn, side_review=None, reassigned_from="ravi-cross-review"), "check-review", "yes"); ok += 1  # check-review never substitutes
+    assert _rg({"instance_id": "X-noema-R13", "run_kind": "test", "side": "noema"}, "ravi-Production-agent", "no"); ok += 1  # rejection without side stamp stays open
+    assert _rg({"instance_id": "P-pool-PROD", "run_kind": "production"}, "Production-agent", "yes"); ok += 1  # production exempt (seals by review only)
     assert not _rg(_tr, "Context-agent", "yes"); ok += 1            # own-side lane agent cannot close a test run
     assert not _rg(_tr, "ravi-tldr1900", "yes"); ok += 1            # own lead cannot close its own test run
     assert _rg(_tr, "noema-Reviews-agent", "yes"); ok += 1          # other side's cross-review closes
@@ -3423,7 +3492,7 @@ def selftest():
         assert _rg(_pp, _good, "yes"); ok += 1                              # census vocabulary still seals
     assert _rg(_tr, "noema-xreview-queueR177", "no"); ok += 1               # cross-side FAIL stamp passes
     # GAPS-0536 paired-maker plants (C278/D64): claim-deadline round, maker/paired lanes refused at stamp
-    _os = {"instance_id": "X-noema-R1", "run_kind": "test", "side": "noema", "claimed_by": "Production-0116",
+    _os = {"instance_id": "X-noema-R1", "run_kind": "test", "side": "noema", "claimed_by": "Production-0116", "side_review": _sr_yes,
            "run_by_other_side": "ravi-Production after 54m claim deadline", "paired_makers": ["Production", "Context"]}
     assert not _rg(_os, "ravi-Production-agent", "yes"); ok += 1            # maker lane cannot close its other-side run
     assert not _rg(_os, "ravi-Context-agent", "yes"); ok += 1               # lane that ran the paired copy cannot either
@@ -3464,7 +3533,7 @@ def selftest():
     # REVFALLBACK-0034 planted (Hadi 00:33): deadline-reassigned test run open to any non-maker lane
     _deps = {"UP-1": {"claimed_by": "Execute-2300"}}
     _rf = {"instance_id": "RF-ravi-R1", "claimed_by": "TestB-2346", "depends_on_instances": ["UP-1"],
-           "run_kind": "test", "side": "ravi", "reassigned_from": "noema-cross-review", "reassigned_to": "any-non-maker"}
+           "run_kind": "test", "side": "ravi", "side_review": _sr_yes, "reassigned_from": "noema-cross-review", "reassigned_to": "any-non-maker"}
     assert fallback_refusal(_rf, "TestB-agent", reader=_deps.get) == "reviewer lane testb is the maker lane"; ok += 1     # maker refused
     assert "produced this run's inputs" in fallback_refusal(_rf, "ravi-Execute-agent", reader=_deps.get); ok += 1        # input producer refused
     assert fallback_refusal(_rf, "Context-agent", reader=_deps.get) is None; ok += 1                                      # own-side non-maker allowed
@@ -3544,7 +3613,10 @@ def selftest():
               "reassigned_to": "fallback-lane", "source": [], "history": ["x IN_REVIEW->DONE"],
               "review": {"by": "TestB-agent", "verdict": "yes", "evidence": "fallback yes", "at": iso(now())},
               "deliverables": [{"kind": "tldr", "path": "x.md", "check": check}]}
-        fm.update(kw); write(inst_path(iid), fm, "# body\n"); return fm
+        fm.update(kw)
+        try: write(inst_path(iid), fm, "# body\n")
+        except SystemExit: open(inst_path(iid), "w").write("---\n" + yaml.safe_dump(fm, sort_keys=False) + "---\n# body\n")  # messy fixture review() must read+refuse (GAPS-0336)
+        return fm
     _adj_fm("ADJ1", "false")
     ok += expect_fail(move, dict(read(inst_path("ADJ1"))[0]), "REJECTED")                     # plain state DONE->REJECTED refused
     ok += expect_fail(review, "ADJ1", "ravi-adjudication", "yes", "second yes stamp")        # DONE yes restamp refused
@@ -3580,6 +3652,7 @@ def selftest():
     ok += expect_fail(review, "ADJ6", "ravi-Context-agent", "no", "resp_bind --landed exit1 cite nonexistent TLDR-Q1")  # queued citation: wait/recheck
     assert read(inst_path("ADJ6"))[0]["lifecycle"] == "IN_REVIEW"; ok += 1  # refusal mutates nothing
     _adj_fm("ADJ7", "true", lifecycle="REJECTED", side="noema", claimed_by="Learning-0001",
+            side_review={"by": "Forward-agent", "verdict": "yes", "evidence": "own checks ok", "at": iso(now())},
             reviewed_by_fallback="", reassigned_from="", reassigned_to="",
             review={"by": "ravi-Context-agent", "verdict": "no", "evidence": "resp_bind --landed exit1 cite nonexistent TLDR-Q1", "at": iso(now())})
     ok += expect_fail(review, "ADJ7", "ravi-adjudication", "yes", "still queued, not landed")  # queued != landed: REJECTED stands

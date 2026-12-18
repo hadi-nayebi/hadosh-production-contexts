@@ -184,6 +184,18 @@ def reassign(iid, now=None, cwd=None):
         return {"iid": iid, "action": "none",
                 "why": f"within {deadline_min()}m review deadline (age {age and round(age)}m); "
                        f"stays with {orig}"}
+    # A-732: the deadline reassigns a late CROSS-review; a test run with
+    # no side_review yes is not waiting on cross-review, it is waiting
+    # on its own side. Reassigning/check-reviewing it would stamp DONE
+    # on one review (jobs._review_gate now refuses) — name the owner.
+    if str(fm.get("run_kind") or "test").strip().lower() not in ("production", "adopted"):
+        _sr = fm.get("side_review")
+        if not (isinstance(_sr, dict) and str(_sr.get("by") or "").strip()
+                and str(_sr.get("evidence") or "").strip()
+                and str(_sr.get("verdict")).strip().lower() in ("yes", "true")):
+            return {"iid": iid, "action": "side-review-owed", "age": round(age),
+                    "why": f"no side_review yes stamp: own side ({fm.get('side') or 'side'} side chat) "
+                           f"reviews first via side_review.py stamp; cross-review deadline does not substitute (A-732)"}
     to = route(fm)
     reason = (f"review deadline {deadline_min()}m exceeded: submitted "
               f"{fm.get('done_at')}, age {round(age)}m, no cross-review stamp "
@@ -288,13 +300,17 @@ def selftest():
     old = jobs.iso(now - dt.timedelta(minutes=45))
     fresh = jobs.iso(now - dt.timedelta(minutes=5))
 
-    def mk(iid, tid, done, check="true"):
+    def mk(iid, tid, done, check="true", **kw):
         fm = {"instance_id": iid, "type_id": tid, "lifecycle": "IN_REVIEW",
               "side": "ravi", "run_kind": "test", "claimed_by": "TestB-1957",
+              "side_review": {"by": "Context-agent", "verdict": "yes",
+                              "evidence": "own checks rerun ok", "at": done},
               "done_at": done, "seal_output": "out/reg.json",
               "deliverables": [{"kind": "registry_entry", "path": "out/reg.json",
                                 "check": check}],
               "history": [f"{done} RUNNING->SUBMITTED"]}
+        fm.update(kw)
+        if kw.get("side_review") is None and "side_review" in kw: fm.pop("side_review", None)
         jobs.write(jobs.inst_path(iid), fm, "body\n")
 
     try:
@@ -312,6 +328,13 @@ def selftest():
             and fm["review"]["by"] == "check-review" \
             and fm["reassigned_from"] == "noema-cross-review" \
             and "review deadline 30m" in fm["reassign_reason"]; ok += 1
+        # 2b A-732: expired test run with NO side_review is side-review-owed,
+        # never check-reviewed DONE on one review, nothing stamped/reassigned
+        mk("T-NOSIDE-ravi-R1", "ASSET-ADOPT", old, lifecycle="SUBMITTED", side_review=None)
+        r = reassign("T-NOSIDE-ravi-R1", now=now, cwd=d)
+        fm, _ = jobs.read(jobs.inst_path("T-NOSIDE-ravi-R1"))
+        assert r["action"] == "side-review-owed" and fm["lifecycle"] == "SUBMITTED" \
+            and not fm.get("review") and "reassigned_from" not in fm; ok += 1
         # 3 planted-bad: expired file-op whose check fails never stamps
         mk("T-BAD-ravi-R1", "ASSET-ADOPT", old, check="false")
         r = reassign("T-BAD-ravi-R1", now=now, cwd=d)

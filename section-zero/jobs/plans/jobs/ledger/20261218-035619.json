@@ -1,0 +1,77 @@
+[
+ {
+  "job_id": "ENG-seal-03551242",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R39.files/submit.md",
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R39.md",
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R39/fresh_check_477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9.md",
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R39/fresh_status_477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9.json"
+  ],
+  "deletes": [],
+  "lines_added": 115,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-FRESH-CHECK-U8-ravi-R39, fresh_check_477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9, fresh_status_477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9.j, submit",
+  "enqueued_at": 1797584119.4107172
+ },
+ {
+  "job_id": "A732-0853",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "core/jobs/review_deadline.py",
+   "hq/_workclaims/jobs-engine.lock",
+   "hq/inbox_ravi/_alloc/r-2165.lock",
+   "hq/inbox_ravi/r-2165.md"
+  ],
+  "deletes": [],
+  "lines_added": 119,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-732 review gate refuses test DONE without side_review yes + deadline side-review-owed + r-2165",
+  "enqueued_at": 1797584123.8148448
+ },
+ {
+  "job_id": "TLDR-B0349",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0349.md",
+   "hq/lane_wakeup/TestB/20261218-0349.session.log",
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R39.files/submit.md",
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R39.md",
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R39/fresh_check_477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9.md",
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R39/fresh_status_477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9.json"
+  ],
+  "deletes": [],
+  "lines_added": 55,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB-0349-fresh-check-U8-R39",
+  "enqueued_at": 1797584161.6771889
+ },
+ {
+  "job_id": "SWEEP-0356",
+  "author": "ravi",
+  "files": [
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -1,0 +1,38 @@
+session_id: worker-TestB-20261218-0349-a1
+03:50:21 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+03:50:24 step 1 EXIT 0 
+03:50:24 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+03:50:24 step 2 EXIT 0 seen
+03:50:24 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+03:50:24 step 3 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+03:50:24 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+03:50:24 step 4 EXIT 0 growth
+03:50:36 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0349 --side ravi --claim
+03:50:50 step 5 EXIT 0 kill-scan undecided PDF-PANEL-IMAGE-U7S2P3-noema-REG1: side=noema scanner side=ravi past kill_at 2026-12-18T08:48:02+00:00 — owner side kills its own (r-1294)
+03:51:19 step 6 RUN sha256sum plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf plans/context/units/unit-08/TRANSCRIPT_LOCKED.md plans/context/STANDARDS.draft.json
+03:51:19 step 6 EXIT 0 477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9  plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf
+03:51:19 step 7 RUN grep -E ^(instance_id|type_id|type_version|lifecycle|claimed_by|side|run_kind|chain_makers|checker|maker_run): plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R39.md
+03:51:19 step 7 EXIT 0 type_id: PDF-FRESH-CHECK
+03:51:36 step 8 RUN read history 6 files (heads)
+03:51:36 step 8 EXIT 0 history heads read; avoid V5/P8/P10 soft-pass, chain_makers omission, kill overrun
+03:51:36 step 9 RUN pdftoppm -r 100 -png plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf /home/hatch/workspace/scratch/u8r39/p
+03:51:43 step 9 EXIT 0 
+03:53:32 DECIDE V5 FAIL typed captions no balloons; P3 FAIL twelve-thousand count omitted; P2 arrows overshoot surface
+03:53:32 step 10 RUN python3 /home/hatch/workspace/scratch/u8r39_write.py
+03:53:32 step 10 EXIT 0 11 6 9 6 0.625 ['std:T1', 'std:T2', 'std:V1', 'std:V2', 'std:V5', 'std:V45', 'panel:P1', 'panel:P2', 'panel:P3', 'panel:P5', 'panel:P7', 'panel:P8']
+03:53:59 step 11 RUN python3 plans/core/jobs/pdf_fresh_check.py blind plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R39.md --instances-dir plans/job_instances --pdf plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf --sha 477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9 --transcript plans/context/units/unit-08/TRANSCRIPT_LOCKED.md --transcript-sha e82e52929242358b36795ad95f5824b4b3412738056e60ae73ed99a6f5a16df0 --video-json plans/context/STANDARDS.draft.json --video-json-sha 1d52fc53c8b37a1c302a5f5e6d11d2f396ee888eb542db07c89f46b7413f14b2
+03:54:44 step 11 EXIT 0 PASS
+03:54:44 step 12 RUN python3 plans/core/jobs/pdf_fresh_check.py report plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R39/fresh_check_477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9.md --pdf plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf --standards plans/context/STANDARDS.draft.json --panels plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json --panels-sha 1608aec9a313887c7b480a682f20eb35cbfcb9a87a10aeba247179d2c30da324 --panel-map plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/panel_map.json --panel-map-sha 546ddbbcd4ca9feb93820ff7ecd93332f94de839892d8f1f45ed15f1dbced24d --assemble-record plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/record.txt --assemble-record-sha 7732d845527ab476b4d601bd044d5853193f980330a4b2f4944346e24548d814
+03:54:44 step 12 EXIT 0 PASS
+03:54:44 step 13 RUN python3 plans/core/jobs/pdf_fresh_check.py status plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R39/fresh_status_477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9.json --pdf plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf --report plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R39/fresh_check_477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9.md --standards plans/context/STANDARDS.draft.json --panels plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json --panels-sha 1608aec9a313887c7b480a682f20eb35cbfcb9a87a10aeba247179d2c30da324 --panel-map plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/panel_map.json --panel-map-sha 546ddbbcd4ca9feb93820ff7ecd93332f94de839892d8f1f45ed15f1dbced24d --assemble-record plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/record.txt --assemble-record-sha 7732d845527ab476b4d601bd044d5853193f980330a4b2f4944346e24548d814
+03:54:44 step 13 EXIT 0 PASS
+03:54:44 step 14 RUN python3 plans/core/jobs/pdf_fresh_check.py note plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R39.files/submit.md --instance PDF-FRESH-CHECK-U8-ravi-R39 --status plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R39/fresh_status_477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9.json
+03:54:45 step 14 EXIT 0 PASS
+03:54:45 step 15 RUN grep SUBMITTED ravi / IN_REVIEW noema / PENDING critique
+03:54:45 step 15 EXIT 0 streams counted
+03:55:11 step 16 RUN python3 plans/core/jobs/jobs.py seal PDF-FRESH-CHECK-U8-ravi-R39 --output plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R39/fresh_check_477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9.md --by TestB-0349
+03:55:19 step 16 EXIT 0 ENG-COMMIT QUEUED ENG-seal-03551242 4 file(s) 2026-12-18 03:55:19 QUEUED ENG-seal-03551242 catalog/done (rowless): engine seal: PDF-FRESH-CHECK-U8-ravi-R39, fresh_check_477f9acc2c111e3baa7bb2e64e962ef
+03:55:50 step 17 RUN python3 plans/context/jobcommit.py TLDR-B0349 TestB-0349-fresh-check-U8-R39 --files plans/hq/lane_wakeup/TestB/20261218-0349.md plans/hq/lane_wakeup/TestB/20261218-0349.session.log --author ravi
+03:55:51 step 17 EXIT 35 jobcommit: REFUSED TLDR-B0349 - hq/lane_wakeup/TestB/20261218-0349.md claims submitted for PDF-FRESH-CHECK-U8-ravi-R39 but job_instances/PDF-FRESH-CHECK-U8-ravi-R39.md is not in --files; the seal woul
+03:56:01 step 18 RUN python3 plans/context/jobcommit.py TLDR-B0349 TestB-0349-fresh-check-U8-R39 --files plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R39.md plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R39/fresh_check_477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9.md plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R39/fresh_status_477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9.json plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R39.files/submit.md plans/hq/lane_wakeup/TestB/20261218-0349.md plans/hq/lane_wakeup/TestB/20261218-0349.session.log --author ravi
+03:56:01 step 18 EXIT 0 2026-12-18 03:56:01 QUEUED TLDR-B0349 catalog/done (rowless): TestB-0349-fresh-check-U8-R39 (6 files, depth 5)
