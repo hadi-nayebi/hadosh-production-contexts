@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "TLDR-0039b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0039 resp RAISE10 U10 R8 DONE",
+  "enqueued_at": 1797572673.2411132
+ },
+ {
+  "job_id": "TLDR-0059",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0059-resp.md",
+   "hq/lane_wakeup/Context/20261218-0059-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0059",
+  "enqueued_at": 1797573711.8252926
+ },
+ {
+  "job_id": "ENG-review-06020068",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U6-noema-R33.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-FRESH-CHECK-U6-noema-R33",
+  "enqueued_at": 1797573722.244826
+ },
+ {
+  "job_id": "SWEEP-0104",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0101__context__0101.md",
+   "hq/team_ravi/testb-20261218-0100__testb__0100.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

@@ -4166,3 +4166,7 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-18T06:01:15Z"}
 {"ev": "add", "id": "A-664", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "mint_critique record stamps pass2_by_fallback:true on a pass-3 critique record; stamp must name actual pass", "evidence": "Context 0056/0059 F4: critique pass3 FINAL100-U6 R10 pair recorded with pass2_by_fallback:true", "concept": "C430", "ts": "2026-12-18T06:01:50Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T06:02:42Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T06:02:43Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T06:02:47Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T06:02:48Z"}
+{"ev": "add", "id": "A-665", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "truth", "what": "mint_critique record stamps pass2_by_fallback:true on pass 3 fallback records, so fallback provenance misnames the pass", "evidence": "Context 0102 PDF-FINAL100-U11-ravi-R21 pass3 record 2026-12-18T06:03:38Z carries pass2_by_fallback:true; same Context 0059 FINAL100-U6-ravi-R10 pass3", "concept": "C448", "ts": "2026-12-18T06:03:56Z"}
