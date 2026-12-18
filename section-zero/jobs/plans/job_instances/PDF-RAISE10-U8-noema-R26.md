@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U8-noema-R26
 type_version: 10
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R26 PDF-RAISE10 v10 (accept_output false): second raise on unit-08 raised PDF plans/context/units/unit-08/unit-08-raise10-ravi-r19.pdf (sha256 2c3994ccbec1891c4c42d0f026c461784cbc06c1899721bd2fb15f12713da4af,
   PatrickHand-only, produced by DONE PDF-RAISE10-U8-ravi-R19) honestly by >= min(pdf_raise_min 5, 79 - work) = 5 using consolidation plans/context/units/unit-08/consolidation-raise10-ravi-r19.json (gate
@@ -221,10 +221,20 @@ history:
 - '2026-12-18T17:10:56+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0835 fresh head 9a43051e scan 362 recent-round (1116 instances) movable Ravi seal 0, ravi seal RAISE10 U7-ravi-R25 SUBMITTED without side_review cross-review refused, PENDING 2 WAKEUP R13 pair pass2-flagged n-2919 not passed, R25-noema CLAIMED Learning-1147 kill 17:18Z not duplicated, CLAIMABLE this pri7 reactivated n-2919, pair ravi-R26 DONE identical input not duplicated, skill injected-body verified, sources 8/8 oid exact fresh'
 - '2026-12-18T17:10:56+00:00 CLAIMED->RUNNING second raise unit-08 description page-2 movement-order footers, clock page-3 one-clock footers, frames page-4 source footers, comic page-5 style footers, cover withheld p1; rise 5.15'
 - '2026-12-18T17:10:56+00:00 RUNNING->SUBMITTED output plans/context/units/unit-08/unit-08-raise10-noema-r26.pdf pdf_sha b9c80d5d63ef291d71162510145469e546259074c88c8ccda9e723631c34b0ce score_rise 5.15 checks gate/maker/score/changes/note PASS locally renders read cold sole PatrickHand-Regular'
+- '2026-12-18T17:17:15+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0845 non-maker, seal sampled 5 claims 0 wrong renders cold: pair ravi-R26 DONE identical input_sha d740609e24a5 not self-reviewed; submit score_rise 5.15 recomputed work 73.6->78.75 description 0.96->0.99 p2 movement-order footers clock 0.75->0.95 p3 one-clock footers frames 0.85->0.98 p4 source footers comic 0.93->0.98 p5 style footers reserved unchanged; raise file 4 change lines; pdf sha256 b9c80d5d bound build log new_pdf_sha and git blob byteSize sole PatrickHand-Regular; renders viewed cold 5 pages cover score withheld footers legible below plates; skill_sha a3dd52eed574 injected-body verified recomputed equal both copies'
 held_since: ''
 claimed_head: ''
 kill_at: ''
 seal_output: plans/context/units/unit-08/unit-08-raise10-noema-r26.pdf
+side_review:
+  by: noema-pipeline-next0845
+  verdict: 'yes'
+  evidence: pair ravi-R26 DONE identical input_sha d740609e24a5 not self-reviewed; submit score_rise 5.15 recomputed work 73.6->78.75 description 0.96->0.99 p2 movement-order footers clock 0.75->0.95 p3 one-clock footers frames 0.85->0.98 p4 source footers comic 0.93->0.98 p5 style footers reserved unchanged; raise file 4 change lines; pdf sha256 b9c80d5d bound build log new_pdf_sha and git blob byteSize sole PatrickHand-Regular; renders viewed cold 5 pages cover score withheld footers legible below plates; skill_sha a3dd52eed574 injected-body verified recomputed equal both copies
+  at: '2026-12-18T17:17:15+00:00'
+side_reviews:
+- by: noema-pipeline-next0845
+  verdict: 'yes'
+  at: '2026-12-18T17:17:15+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
