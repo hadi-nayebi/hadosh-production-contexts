@@ -5014,3 +5014,7 @@
 {"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T12:05:01Z"}
 {"ev": "lens", "job": "sz-dashboard-30min", "resp": "production", "ts": "2026-12-18T12:05:02Z"}
 {"ev": "add", "id": "A-819", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "truth", "what": "star ledger regen: ledger generated 06:07 EST stale 54m+ at 07:00, RAISE10-U6-R21 pair both DONE same input_sha b68ea6a8 cross yes after ledger, star 51 / RAISE10 4/5 uncounted; regen timed out 120s in manifesto run", "evidence": "manifesto 07:00 worker A: ledger 06:07 EST 50/505 grad 9/101; R21 noema DONE 06:26 ravi DONE 06:41; star_ledger.py --print no output in 120s", "concept": "C237", "ts": "2026-12-18T12:05:03Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T12:05:51Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T12:05:52Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T12:06:06Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T12:06:07Z"}

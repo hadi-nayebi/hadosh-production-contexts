@@ -1,0 +1,21 @@
+session_id: ctx-worker-20261218-0702-66e9933d
+07:02:20 step 1 RUN date; ls Context lane_wakeup; read OPS-LANE-WAKEUP v15; cat 0659 TLDR/resp/log
+07:02:20 step 1 EXIT 0 previous 0659 picked none exit4, resp present, A-595/A-473 repeats
+07:02:43 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+07:02:49 step 2 EXIT 0 a1ce75fe45 batch 07:02:21: 4 jobs (+130 -0 lines, 11 files)
+07:02:59 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open --job sz-ctx-lane-tldr; lens --job sz-ctx-lane-tldr --next
+07:03:01 step 3 EXIT 0 asks scratch ctx-0702-asks.txt
+07:03:19 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0702 --side ravi --claim
+07:03:32 step 4 EXIT 0 lane_wake claim scratch ctx-0702-lane_wake.txt
+07:03:39 step 5 RUN cat instance OPS-LANE-WAKEUP-noema-R7 + partner ravi-R7 front matter; cat Execute TEST report; census SUBMITTED/IN_REVIEW/CLAIMABLE
+07:03:39 step 5 EXIT 0 review scratch ctx-0702-review.txt
+07:03:52 step 6 RUN rerun both deliverable checks from OPS-LANE-WAKEUP-noema-R7 front matter; grep lifecycle/claimed_by/history tail
+07:03:53 step 6 EXIT 0 checks scratch ctx-0702-checks.txt
+07:04:15 step 7 RUN grep review TLDR examples Context 20261218-0*.md
+07:04:15 step 7 EXIT 0 no recent review-pick example; use lane_wake picked review shape
+07:04:34 step 8 DECIDE review evidence passes checks 2/2; SKIP1 in Execute report is a finding for agent verdict; reuse A-595/A-473 no duplicate asks
+07:04:34 step 8 EXIT 0 TLDR written 20261218-0702.md
+07:04:45 step 9 RUN parse OPS-LANE-WAKEUP deliverable1, run with report_file=20261218-0702.md
+07:04:46 step 9 EXIT 0 deliverable1 check on own TLDR
+07:04:58 step 10 RUN python3 plans/context/jobcommit.py TLDR-0702 "Context 0702 wakeup review noema-R7" --files plans/hq/lane_wakeup/Context/20261218-0702.md plans/hq/lane_wakeup/Context/20261218-0702.session.log plans/hq/asks.jsonl --author ravi
+07:04:59 step 10 EXIT 0 jobcommit TLDR-0702

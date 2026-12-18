@@ -1,0 +1,133 @@
+[
+ {
+  "job_id": "ENG-invalidate-12044160",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R39.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-LEGIBILITY-U7-ravi-R39",
+  "enqueued_at": 1797595482.7519674
+ },
+ {
+  "job_id": "ENG-invalidate-12045058",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U7-noema-R39.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-LEGIBILITY-U7-noema-R39",
+  "enqueued_at": 1797595490.8921208
+ },
+ {
+  "job_id": "TLDR-0702",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0702.md",
+   "hq/lane_wakeup/Context/20261218-0702.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0702 wakeup review noema-R7",
+  "enqueued_at": 1797595498.96476
+ },
+ {
+  "job_id": "TLDR-B0701",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0701.md",
+   "hq/lane_wakeup/TestB/20261218-0701.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0701 cross-review OPS-LANE-WAKEUP-noema-R7",
+  "enqueued_at": 1797595503.2595735
+ },
+ {
+  "job_id": "MINT-PDF-LEGIBILITY-U7-ravi-R40",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R40.md"
+  ],
+  "deletes": [],
+  "lines_added": 248,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-LEGIBILITY-U7-ravi-R40",
+  "enqueued_at": 1797595518.9717243
+ },
+ {
+  "job_id": "MINT-PDF-LEGIBILITY-U7-noema-R40",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U7-noema-R40.md"
+  ],
+  "deletes": [],
+  "lines_added": 248,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-LEGIBILITY-U7-noema-R40",
+  "enqueued_at": 1797595529.6595836
+ },
+ {
+  "job_id": "ENG-review-12053569",
+  "author": "noema",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-noema-R7.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: OPS-LANE-WAKEUP-noema-R7",
+  "enqueued_at": 1797595536.6803946
+ },
+ {
+  "job_id": "SWEEP-0706",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-0704__testb__0704.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

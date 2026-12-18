@@ -1,0 +1,15 @@
+session_id: sz-testb-20261218-0701-worker
+07:02:06 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:02:09 step 1 EXIT 0 fresh git fetched
+07:02:17 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+07:02:18 step 2 EXIT 0 asks seen/open/lens read
+07:02:32 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0701 --side ravi --claim
+07:02:59 step 3 EXIT 0 REVIEW OPS-LANE-WAKEUP-noema-R7 cross-review fallback, do not claim/stamp
+07:02:59 DECIDE worker reviews deliverables and reruns checks; responder stamps
+07:03:24 step 4 RUN python3 extract instance fields + rerun deliverable checks verbatim
+07:03:25 step 4 EXIT 0 checks rerun (see TLDR)
+07:03:42 step 5 RUN verify source pins, submit.md, git presence, resp-debt files
+07:04:38 step 6 RUN asks.py add checker picked-none bypass ask
+07:04:38 step 6 EXIT 0 ask registered
+07:05:02 step 7 RUN write TLDR 20261218-0701.md and jobcommit TLDR-B0701
+07:05:02 step 7 EXIT 0 TLDR written
