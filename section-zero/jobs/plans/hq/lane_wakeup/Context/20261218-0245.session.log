@@ -1,0 +1,27 @@
+session_id: ctx-worker-20261218-0245-13361-14564
+02:45:22 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 0237 pair
+02:45:22 step 1 EXIT 0 head 7e87657b1b prev resp exists
+02:45:31 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+02:45:32 step 2 EXIT 0 asks captured lens above
+02:45:39 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0245 --side ravi --claim
+02:46:08 step 3 EXIT 5 claim output scratch/ctx0245-claim.txt
+02:46:14 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-RAISE10-U11-noema-R11
+02:46:16 step 4 EXIT 0 audit scratch
+02:46:24 step 5 RUN read instance pair PDF-RAISE10-U11 R11 front matter + sources exist
+02:46:24 step 5 EXIT 0 pair read
+02:46:40 step 6 RUN verify consolidation_v2 U11 sha+items id/unit + reviews owed scan
+02:46:41 step 6 EXIT 0 consolidation verified
+02:46:58 step 7 RUN python3 plans/core/jobs/jobs.py critique PDF-RAISE10-U11-noema-R11 --pass 4 --by Context --side ravi --verdict flagged
+02:47:02 step 7 EXIT 0 critique flagged recorded
+02:47:38 step 8 RUN write TLDR 0245 + append open asks/lens
+02:47:38 DECIDE critique flagged not clean: twin BLOCKED + items id/unit None outweigh audit clean
+02:47:38 step 8 EXIT 0 TLDR written
+02:47:46 step 9 RUN python3 plans/context/jobcommit.py TLDR-0245 Context wakeup critique flagged --files TLDR sessionlog asks
+02:49:26 step 9 EXIT 5 jobcommit TLDR-0245
+02:49:33 step 10 RUN jobcommit retry TLDR+log only (citegate refused asks-inclusive)
+02:49:34 step 10 EXIT 5 jobcommit retry
+02:49:49 DECIDE jobcommit id TLDR-0245b: TLDR-0245 citegate collides Dec12 closures in plans/jobs/ctx/5977.md
+02:49:49 step 11 RUN jobcommit TLDR-0245b TLDR+log
+02:49:49 step 11 EXIT 0 jobcommit TLDR-0245b
+02:49:58 step 12 RUN jobcommit TLDR-0245b corrected session counts
+02:49:58 step 12 EXIT 0 requeue
