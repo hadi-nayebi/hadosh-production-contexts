@@ -196,10 +196,19 @@ def maker(inst, instances_dir=None, source_pdf=None):
                 tn = _norm_path(t)
                 if src_norm and tn == src_norm:
                     exact_producers.append((maker_run, os.path.basename(f)))
-                elif src_norm and os.path.dirname(tn) == src_dir and \
-                        tn.lower().endswith(".pdf"):
+                elif src_norm and tn.lower().endswith(".pdf") and (
+                        os.path.dirname(tn) == src_dir or
+                        # ASSEMBLE REG shape: producer targets its own
+                        # instance-dir <unit>.pdf (PDF-ASSEMBLE-U7-ravi-REG7/
+                        # unit-07.pdf), the chain's first version; without
+                        # this every RAISE10 on that chain fails maker by
+                        # construction (U7 R25 pair, 2026-12-18).
+                        (os.path.basename(tn) == os.path.basename(src_dir) + ".pdf"
+                         and ("/" + str(ofm.get("instance_id") or "") + "/") in ("/" + tn))):
                     ver = _vk(tn)[0]
-                    if ver >= 0 and (src_ver < 0 or ver < src_ver):
+                    if ver < 0 and os.path.basename(tn).startswith(os.path.basename(src_dir)):
+                        ver = 0
+                    if ver >= 0 and (src_ver < 0 or ver < src_ver or ver == 0):
                         earlier.setdefault(maker_run, []).append(ver)
         if source_pdf:
             if not exact_producers:
@@ -771,6 +780,14 @@ def selftest():
     bad(maker(i_fab, inst2, src), "last chain maker")
     i_selfclaim = w(os.path.join(t, "i7b.md"), "---\nclaimed_by: run-1\nmaker_run: run-2\nchain_makers: [run-1]\n---\n")
     bad(maker(i_selfclaim, inst2, src), "raising its own sha")
+    # ASSEMBLE instance-dir <unit>.pdf earlier chain entry (U7 REG7 shape)
+    inst3 = os.path.join(t, "inst3"); os.makedirs(inst3, exist_ok=True)
+    w(os.path.join(inst3, "P-0.md"), "---\ninstance_id: P-0\ntype_id: PDF-ASSEMBLE\nlifecycle: DONE\nclaimed_by: run-0\ntarget_files: [plans/job_instances/P-0/unit-a.pdf]\n---\n")
+    w(os.path.join(inst3, "P-1.md"), f"---\ninstance_id: P-1\ntype_id: PDF-RAISE10\nlifecycle: DONE\nclaimed_by: run-1\ntarget_files: [{src}]\n---\n")
+    i_reg = w(os.path.join(t, "i7c.md"), "---\nclaimed_by: w2\nmaker_run: run-2\nchain_makers: [run-0, run-1]\n---\n")
+    assert maker(i_reg, inst3, src) == [], maker(i_reg, inst3, src); n += 1
+    i_regbad = w(os.path.join(t, "i7d.md"), "---\nclaimed_by: w2\nmaker_run: run-2\nchain_makers: [run-x, run-1]\n---\n")
+    bad(maker(i_regbad, inst3, src), "resolves to no producing")
     # note binding
     newver(); ncons = os.path.join(U, "consolidation_v2.json")
     nt = lambda body, name="nn.md": note(w(os.path.join(t, name), body), "X-1", st, source_cons=oc, new_cons=ncons)
