@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-0143",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0141-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0141-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0141 blocked",
+  "enqueued_at": 1797576416.3054378
+ },
+ {
+  "job_id": "TLDR-P0144",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0144.md",
+   "hq/lane_wakeup/Production/20261218-0144.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0144 picked none caught up",
+  "enqueued_at": 1797576436.6368554
+ },
+ {
+  "job_id": "SWEEP-0147",
+  "author": "ravi",
+  "files": [
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

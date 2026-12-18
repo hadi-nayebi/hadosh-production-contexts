@@ -4295,3 +4295,6 @@
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T06:45:21Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-18T06:45:21Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T06:45:33Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T06:46:47Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T06:46:48Z"}
+{"ev": "add", "id": "A-687", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "DASHBOARD 01:38 no response block and SPEC-GAP 01:43 block cites no r-note; cite post-delivery r-id naming job", "evidence": "main seq39870 dashboard no ravi_line; seq39900 spec-gap block no noema: citation; r-2144 01:44 gaps note does not name either job", "concept": "C266", "ts": "2026-12-18T06:47:03Z"}
