@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R12
 type_version: 15
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R12 (remint of flagged R11: stale standards pin + pair input mismatch, pass2 noema-pipeline-next0215) OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of the named lane
   runs as this test instance; report judged against git. Aspect this round: LIVE_CAP parallel claim (A-445/A-458): a lane holding one live job from an earlier session still picks a second claimable job
@@ -159,6 +159,7 @@ history:
 - 2026-12-18T07:24:53+00:00 CLAIMED->RUNNING
 - 2026-12-18T07:24:53+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R12.md
 - 2026-12-18T07:26:23+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- '2026-12-18T07:28:33+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next0240 sample5 0 wrong'
 held_since: ''
 kill_at: '2026-12-18T07:42:15+00:00'
 step_stamps_missing: true
@@ -172,6 +173,12 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-18T07:26:23+00:00'
+reviewed_at: '2026-12-18T07:28:33+00:00'
+review:
+  by: noema-pipeline-next0240
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: source pins 4/4 oid exact fresh, pair OPS-LANE-WAKEUP-noema-R12 identical input_sha 941eb53649a6, report header WAKEUP Context STANDARD 0221 picked OPS-LANE-WAKEUP-ravi-R12 checks 2/2 exit 0 commit queued TLDR-0221 stamps claimed 02:22 submitted 02:25 each bound once, worker_session ctx-worker-20261218-0221-48520-8511, LIVE_CAP cap 0/2 before to 1/2 after in report, deliverable checks 2/2 exit 0 recomputed locally; side_review yes Context-agent, maker Context-0221 lane Context report folder bound'
+  at: '2026-12-18T07:28:33+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions
