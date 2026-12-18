@@ -1,0 +1,18 @@
+session_id: testb-worker-20261218-1401-f99465c7
+14:01:53 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -1 FETCH_HEAD
+14:01:55 step 1 EXIT 0 0348c17512 batch 14:01:15: 2 jobs (+98 -0 lines, 9 files)
+14:01:55 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+14:01:55 step 2 EXIT 0 production
+14:01:55 step 3 RUN cat plans/hq/lane_wakeup/TestB/20261218-1359.md; echo ---RESP---; cat plans/hq/lane_wakeup/TestB/20261218-1359-resp.md 2>/dev/null | head -30
+14:01:55 step 3 EXIT 0 🎯 A-921 MINT · Mint ravi-side claimable PDF-chain test work for TestB or route UNIT-PDF mint-on-empty entries to a lane that fits (repeat, not reworded) · evidence TestB 1359 lane_
+14:01:55 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1401 --side ravi --claim
+14:02:11 step 4 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED).
+14:02:20 step 5 RUN grep -E '^(lifecycle|claimed_by|side_review|reviewed_by):' plans/job_instances/OPS-LANE-RESPOND-ravi-R15-R.md; grep -rl '^lifecycle: SUBMITTED' plans/job_instances/*.md | head -20; echo ---; git status --porcelain | head -30
+14:02:20 step 5 EXIT 0 Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+14:02:20 step 6 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb1401-asks.txt; wc -l ~/workspace/scratch/testb1401-asks.txt; head -3 ~/workspace/scratch/testb1401-asks.txt; grep -c REPEATED ~/workspace/scratch/testb1401-asks.txt; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+14:02:21 step 6 EXIT 0 growth
+14:02:37 DECIDE picked none exit4 verified: IN_REVIEW copy awaits other side, no SUBMITTED instances exist, no review/xrev/pass2 owed by TestB; mint ask is repeat A-921/A-37, not reworded
+14:02:37 step 7 RUN python3 -c "import re,sys; t=open('plans/hq/lane_wakeup/TestB/20261218-1401.md').read(); ok=t.startswith('[WAKEUP · TestB · MINIMAL] 1401') and 'stamps: handoff-free; claimed none · submitted none' in t and 'checks: 1/1 exit 0' in t and 'commit: queued TLDR-B1401' in t and len(re.findall(r'^picked: ',t,re.M))==1; print('tldr shape',ok); sys.exit(0 if ok else 1)"
+14:02:37 step 7 EXIT 0 tldr shape True
+14:02:37 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1401 "TestB 1401 picked none exit4 lane starved" --files plans/hq/lane_wakeup/TestB/20261218-1401.md plans/hq/lane_wakeup/TestB/20261218-1401.session.log plans/hq/asks.jsonl --author ravi
+14:02:39 step 8 EXIT 0 2026-12-18 14:02:39 QUEUED TLDR-B1401 catalog/done (rowless): TestB 1401 picked none exit4 lane starved (3 files, depth 2)

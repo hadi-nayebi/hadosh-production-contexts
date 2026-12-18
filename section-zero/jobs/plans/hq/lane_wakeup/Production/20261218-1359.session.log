@@ -1,0 +1,13 @@
+session_id: prod1359-e9bf0210
+13:59:18 step 1 RUN read OPS-LANE-WAKEUP.md v15 + plans AGENTS + job_types AGENTS; git fetch repo muse/sz-jobs
+13:59:30 step 1 EXIT 0 fetch ok head 63c5538ba9; previous pair 1356 wake+resp read
+13:59:48 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1359 --side ravi --run-kind production --claim
+14:00:03 step 2 EXIT 3 NONE claimable; ESCALATION resp-debt Production debt=3 oldest 20261218-0110; running own none, blocked own none
+14:00:05 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; asks.py lens --job sz-prod-lane-tldr --next; asks.py open --job sz-prod-lane-tldr
+14:00:10 step 3 EXIT 0 seen; lens growth; open 180 asks A-123..A-949 all REPEATED
+14:00:20 step 4 RUN census plans/job_instances by run_kind/lifecycle; HELD production held_on reasons
+14:00:41 step 4 EXIT 0 production DONE266 HELD37 claimable0 submitted0; test IN_REVIEW1 OPS-LANE-RESPOND-ravi-R15-R; all 37 HELD are C173 calibration holds
+14:00:45 step 5 RUN git fetch repo muse/sz-jobs (first retry hit shallow.lock from concurrent fetch, exit 128)
+14:01:00 step 5 EXIT 0 fresh head 15e1a8df21; PDF-RAISE10-U10-noema-R27 DONE, ravi-R27 DONE, OPS-LANE-RESPOND-ravi-R15-R IN_REVIEW side ravi in fresh git
+DECIDE picked none is caught-up not mint fault: production claimable0/submitted0, HELD all C173 calibration; no production MINT ask; capacity to graduation
+DECIDE cross-review owed by ravi is 0 now: RAISE10 pair both DONE in fresh git; sole IN_REVIEW is ravi-side, its cross-review is Noema's

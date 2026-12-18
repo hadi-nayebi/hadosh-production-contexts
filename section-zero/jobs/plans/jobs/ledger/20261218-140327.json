@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-P1359",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1359.md",
+   "hq/lane_wakeup/Production/20261218-1359.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1359 wakeup picked none caught up",
+  "enqueued_at": 1797620502.5877416
+ },
+ {
+  "job_id": "MINUTEFIX-1401",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/minute-fix-20261218-1401__minute-fix__1401.md",
+   "jobs/ctx/74626.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "noema_minute false-idle fix record: root cause, fix, selftest 6/6, live verify",
+  "enqueued_at": 1797620533.026843
+ },
+ {
+  "job_id": "TLDR-B1401",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1401.md",
+   "hq/lane_wakeup/TestB/20261218-1401.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1401 picked none exit4 lane starved",
+  "enqueued_at": 1797620559.001847
+ }
+]

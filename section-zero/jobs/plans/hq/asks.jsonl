@@ -6014,3 +6014,7 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T19:01:55Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T19:01:55Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T19:02:21Z"}
+{"ev": "add", "id": "A-972", "job": "sz-manifesto-hourly", "kind": "MINT", "resp": "allocation", "what": "mint PDF-RAISE10 confirmation pair, U6 class-fix first (n-2949 settled route), ready 0/0 reservoir empty and RAISE10 5/5 confirmation owed so graduation 9/101 cannot move", "evidence": "manifesto 14:00 fresh git 63c5538ba9/demand 0348c17512 14:01 EST ready ravi0/noema0 running0/0 only SUBMITTED RESPOND-ravi-R15-R; STAR_LEDGER RAISE10 5/5 NO confirmation owed; Noema n-2949 asks Ravi mint U6 pair first, she pass-2s same wake", "concept": "C318", "ts": "2026-12-18T19:02:35Z"}
+{"ev": "add", "id": "A-973", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "truth", "what": "sparse cross-review harness fetches >512k checker inputs via blob API and asserts byteSize, so a truncated input cannot produce a false REJECTED", "evidence": "Noema n-2944 correction: n-2943 REJECTED on RESPOND-ravi-R15 was wrong, GraphQL Blob truncation >512k in sparse tree, corrected to IN_REVIEW; gate owed named by Noema", "concept": "NEW:cross-review-blob-truncation", "ts": "2026-12-18T19:02:35Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T19:02:37Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T19:02:38Z"}
