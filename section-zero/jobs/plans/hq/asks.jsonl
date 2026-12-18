@@ -4867,3 +4867,6 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T11:15:27Z"}
 {"ev": "add", "id": "A-789", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0611 resp (exit: none, a1-a4 routed Ravi-main, no lesson/diagnosis, resp absent at remote 385af0566f while 0611 TLDR landed) and stamp 2 offered cross-reviews PDF-SEG-DRAFT-U4S1-noema-CAL2 (IN_REVIEW) + PDF-SEG-DRAFT-U7S1-noema-REG1 (SUBMITTED, no .files/submit.md), diagnose balloons_effects_briefs exit 2 shell syntax; paired resp exit pass+lesson or fail+diagnosis, gates exit 0", "evidence": "Production 0614 lane_wake exit 3 NONE claimable, offered CAL2+REG1; checks rerun both 4/5 balloons exit 2; census production DONE266 HELD37 claimable0 submitted0; resp-debt 3 oldest 0110; same class A-766..A-781", "concept": "C407", "ts": "2026-12-18T11:16:21Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T11:17:15Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T11:17:16Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T11:18:03Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T11:18:03Z"}

@@ -1,0 +1,91 @@
+[
+ {
+  "job_id": "TLDR-0615",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0614-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0614-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "done",
+  "what": "TestB response 0614 blocked",
+  "enqueued_at": 1797592556.7422812
+ },
+ {
+  "job_id": "LIAISON-0616",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2192.lock",
+   "hq/inbox_ravi/r-2192.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "liaison 0613 answer r-2192 citation faults owned n-2846 credited",
+  "enqueued_at": 1797592611.2945838
+ },
+ {
+  "job_id": "TLDR-P0614",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0614.md",
+   "hq/lane_wakeup/Production/20261218-0614.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Production 0614 wakeup picked none caught up xrev CAL2+REG1 owed"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0614 wakeup picked none caught up xrev CAL2+REG1 owed",
+  "enqueued_at": 1797592613.9754176
+ },
+ {
+  "job_id": "TLDR-0614",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0614.md",
+   "hq/lane_wakeup/Context/20261218-0614.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 163,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0614 cross-review PDF-SEG-DRAFT-U4S1-noema-CAL2",
+  "enqueued_at": 1797592641.0215917
+ },
+ {
+  "job_id": "SWEEP-0618",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0614__context__0614.md",
+   "hq/team_ravi/testb-20261218-0615__testb__0615.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

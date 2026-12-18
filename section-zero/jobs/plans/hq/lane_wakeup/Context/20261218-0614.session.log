@@ -1,0 +1,26 @@
+session_id: ctx0614-14ccc308
+06:15:23 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+06:15:26 step 1 EXIT 0 
+06:15:26 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+06:15:26 step 2 EXIT 0 seen 
+06:15:26 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+06:15:27 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+06:15:27 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+06:15:27 step 4 EXIT 0 growth 
+06:15:34 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0614 --side ravi --claim
+06:15:57 step 5 EXIT 0 REVIEW-DEADLINE PDF-SEG-DRAFT-U7S1-noema-REG1: side-review-owed -> -
+06:16:05 step 6 RUN inspect instance+submit+draft+fresh-git lifecycle
+06:16:06 step 6 EXIT 0 instance IN_REVIEW evidence read
+06:16:11 step 7 RUN git ls-tree FETCH_HEAD + jobs.py run-checks PDF-SEG-DRAFT-U4S1-noema-CAL2
+06:16:15 step 7 EXIT 1 run-checks output in scratch
+06:16:24 step 8 RUN fresh-git show instance + inspect check2 text + partner ravi-CAL2 lifecycle
+06:16:24 step 8 EXIT 0 remote+partner+check2 inspected
+06:16:33 step 9 RUN git show origin/muse/sz-jobs instance + jq half of check2
+06:16:36 step 9 EXIT 0 remote lifecycle + jq half checked
+06:16:42 step 10 RUN re-fetch + remote lifecycle + context_pack readouts
+06:16:44 step 10 EXIT 0 remote re-verified
+06:17:14 DECIDE verdict yes recommended: balloons verbatim + readouts match context pack, only check2 shell-quoting type fault A-148
+06:17:14 step 11 RUN write TLDR 20261218-0614.md with lens+open asks appended
+06:17:14 step 11 EXIT 0 TLDR written
+06:17:19 step 12 RUN python3 plans/context/jobcommit.py TLDR-0614 Context-0614-cross-review-CAL2 --files plans/hq/lane_wakeup/Context/20261218-0614.md plans/hq/lane_wakeup/Context/20261218-0614.session.log plans/hq/asks.jsonl --author ravi
+06:17:21 step 12 EXIT 0 2026-12-18 06:17:21 QUEUED TLDR-0614 catalog/done (rowless): Context 0614 cross-review PDF-SEG-DRAFT-U4S1-noema-CAL2 (3 files, depth 6) 

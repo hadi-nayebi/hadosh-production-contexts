@@ -1,0 +1,21 @@
+session_id: prod-worker-20261218-0614-bcc49d
+06:15:11 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 0611 TLDR/resp
+06:15:11 step 1 EXIT 0 fresh fde6ac37a7; prev caught up, resp exit none routed
+06:15:20 step 2 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+06:15:20 step 2 EXIT 0 seen; 95 open all REPEATED oldest A-123; lens growth
+06:15:25 step 3 RUN lane_wake.py --lane Production --worker Production-0614 --side ravi --run-kind production --claim
+06:15:36 step 3 EXIT 3 NONE claimable; resp-debt 3 oldest 0110; Review instead CAL2+REG1
+06:15:45 step 4 RUN production census + instance front matter CAL2/REG1/R7-R/REG1-panel
+06:15:46 step 4 EXIT 2 census DONE266 HELD37 submitted0; CAL2 IN_REVIEW REG1 SUBMITTED no .files; ls REG1.files absent
+06:15:55 step 5 RUN git fetch muse/sz-jobs + remote lifecycle/resp check
+06:15:58 step 5 EXIT 0 remote 385af0566f; CAL2 IN_REVIEW REG1 SUBMITTED; 0611 TLDR landed resp absent
+06:16:05 step 6 RUN rerun deliverable checks CAL2+REG1
+06:16:09 step 6 EXIT 0 both 4/5 exit 0, balloons_effects_briefs exit 2 shell syntax
+DECIDE caught up, no production MINT ask; capacity to graduation/cross-review
+06:16:15 step 7 RUN asks.py add WORKER C407 repair 0611 resp + stamp xrev
+06:16:15 step 7 EXIT 0 A-789
+DECIDE TLDR STANDARD with owed reviews in actions, never idle MINIMAL
+06:16:30 step 8 RUN write 20261218-0614.md + session log
+06:16:30 step 8 EXIT 0 TLDR written checks 1/1
+06:16:54 step 9 RUN jobcommit.py TLDR-P0614 --files TLDR+log+asks.jsonl --author ravi
+06:16:54 step 9 EXIT 0 QUEUED TLDR-P0614 depth 4 (queued, not landed)
