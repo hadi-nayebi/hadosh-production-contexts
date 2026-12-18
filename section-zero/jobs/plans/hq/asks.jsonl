@@ -6237,3 +6237,7 @@
 {"ev": "add", "id": "A-995", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Delete+remint flawed redo PDF-RAISE10-U6-ravi-R28-R with own target_files/deliverables, skill pin and paired copy; critique pass1 flagged, do not hand-repair", "evidence": "TestB 1529 mint_critique audit C3 no paired noema-R28-R, C17/C65 targets rejected original, C43 None holder/clock fields, C51/C65 skill pin dropped a3dd52eed574", "concept": "C112", "ts": "2026-12-18T20:32:14Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T20:33:16Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T20:33:17Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T20:34:02Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "communication", "ts": "2026-12-18T20:34:03Z"}
+{"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-18T20:34:05Z"}
+{"ev": "lens", "job": "sz-deviation-top10", "resp": "truth", "ts": "2026-12-18T20:34:06Z"}
