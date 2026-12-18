@@ -1,0 +1,16 @@
+session_id: prod-0838-63468573
+08:38:18 step 1 RUN read OPS-LANE-WAKEUP.md + OPS-LANE-RESPOND.md + plans AGENTS
+08:38:18 step 1 EXIT 0 wakeup v15 respond v16 read
+08:38:30 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+08:38:31 step 2 EXIT 0 seen; 131 open repeated A-123..A-849; lens production
+08:38:43 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse FETCH_HEAD
+08:38:49 step 3 EXIT 0 head 1e139799d9, 0835 TLDR landed, 0835 resp absent
+08:38:49 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0838 --side ravi --run-kind production --claim
+08:39:04 step 4 EXIT 4 NONE claimable, skipped PDF-PANEL-IMAGE-U7S2P3-noema-REG1 side noema, resp-debt 3 oldest 20261218-0110
+08:39:10 step 5 RUN census instances lifecycle/run_kind + lesson_exit_check 0835-resp
+08:39:12 step 5 EXIT 0 production DONE266 HELD37 claimable0 submitted0, test PENDING4 CLAIMABLE1, lesson_exit 0 on exit:none resp
+08:39:18 DECIDE picked none caught up, no new ask (A-707/A-849 cover resp repair, duplicate would inflate; no MINT, graduation bottleneck)
+08:39:30 step 6 RUN critique TLDR twice against OPS-LANE-WAKEUP deliverable shape
+08:39:30 step 6 EXIT 0 picked-none stamps none/none, checks 1/1, commit queued TLDR-P0838, actions 3
+08:39:35 step 7 RUN python3 plans/context/jobcommit.py TLDR-P0838 wakeup --files plans/hq/lane_wakeup/Production/20261218-0838.md plans/hq/lane_wakeup/Production/20261218-0838.session.log --author ravi
+08:39:35 step 7 EXIT 0 jobcommit TLDR-P0838 queued (see commit output)

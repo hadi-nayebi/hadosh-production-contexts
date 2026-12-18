@@ -5250,3 +5250,8 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T13:38:36Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T13:41:12Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T13:41:13Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T13:41:48Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T13:41:49Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T13:41:56Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T13:42:00Z"}
+{"ev": "add", "id": "A-854", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side PLANNED/PENDING write outside mint/redo/release; write() now refuses PLANNED + mark-less/stale PENDING (GAPS-0836)", "evidence": "LIFECYCLE_GAPS row43; census 1094 PLANNED0 PENDING5/5 minted; jobs selftest 692/692", "concept": "C110", "ts": "2026-12-18T13:42:17Z"}

@@ -1,0 +1,123 @@
+[
+ {
+  "job_id": "TLDR-P0838",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0838.md",
+   "hq/lane_wakeup/Production/20261218-0838.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0838 picked none caught up",
+  "enqueued_at": 1797601182.741503
+ },
+ {
+  "job_id": "TLDR-0838",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0838-resp.md",
+   "hq/lane_wakeup/Context/20261218-0838-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0838",
+  "enqueued_at": 1797601211.466849
+ },
+ {
+  "job_id": "MINT-PDF-LEGIBILITY-U7-ravi-R45",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R45.md"
+  ],
+  "deletes": [],
+  "lines_added": 257,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-LEGIBILITY-U7-ravi-R45",
+  "enqueued_at": 1797601227.9398124
+ },
+ {
+  "job_id": "MINT-PDF-LEGIBILITY-U7-noema-R45",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U7-noema-R45.md"
+  ],
+  "deletes": [],
+  "lines_added": 257,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-LEGIBILITY-U7-noema-R45",
+  "enqueued_at": 1797601251.2557614
+ },
+ {
+  "job_id": "TLDR-0835m",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/unit-07-raise10-ravi-r23-record.txt",
+   "job_instances/PDF-LEGIBILITY-U7-noema-R45.md",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R45.md",
+   "jobs/ctx/TLDR-0835m.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "mint LEGIBILITY U7 R45 pair on raised r23 pdf + record + pass1 critique",
+  "enqueued_at": 1797601295.2283196
+ },
+ {
+  "job_id": "TLDR-0835z",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 339,
+  "lines_removed": 318,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger rerun 0835: stars 52 graduated 9, RAISE10 U7 R23 both DONE confirmation still owed",
+  "enqueued_at": 1797601322.9613996
+ },
+ {
+  "job_id": "SWEEP-0842",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0838-resp.md",
+   "hq/team_ravi/context-20261218-0839__context__0839.md",
+   "hq/team_ravi/production-20261218-0840__production__0840.md",
+   "hq/team_ravi/testb-20261218-0839__testb__0839.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
