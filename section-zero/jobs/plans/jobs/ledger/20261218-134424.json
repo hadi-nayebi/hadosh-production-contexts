@@ -1,0 +1,22 @@
+[
+ {
+  "job_id": "TLDR-P1338",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/Production/20261218-1338.md",
+   "hq/lane_wakeup/Production/20261218-1338.session.log",
+   "job_instances/OPS-LANE-RESPOND-noema-R15-R.md",
+   "jobs/ctx/TLDR-P1338.md"
+  ],
+  "deletes": [],
+  "lines_added": 68,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production 1338 OPS-LANE-RESPOND-noema-R15-R submitted bound resp",
+  "enqueued_at": 1797619361.4911847
+ }
+]

@@ -1,0 +1,21 @@
+session_id: prod-1338-7c41a9e2b3d84f01
+13:38:18 step 1 RUN read OPS-LANE-WAKEUP v15 + prev Production 1335 TLDR/resp + git fetch muse/sz-jobs
+13:38:22 step 1 EXIT 0 FETCH_HEAD ae90adf958 prev picked none resp-debt 3
+13:38:30 step 2 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+13:38:32 step 2 EXIT 0 seen ok open 180 REPEATED lens truth
+13:38:49 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1338 --side ravi --run-kind production --claim
+13:39:47 step 3 EXIT 0 CLAIMED OPS-LANE-RESPOND-noema-R15-R other-side 30m D64 resp-debt 3 copy-mint C17 failed
+13:39:50 step 4 RUN census instance files
+13:39:51 step 4 EXIT 0 production DONE266 HELD37 claimable0 submitted0; test RAISE10 ravi-R27 SUBMITTED noema-R27 CLAIMED
+13:40:00 step 5 RUN read claim instructions history + Context 20261218-1227 report/log + rejected TEST resp + R14-R2 pass
+13:40:48 step 5 EXIT 0 pins 6/6 oid exact prior resp_bind failures named
+DECIDE accept shape: bound team re stem, HQ canonical resp, a-lines done queued TLDR-P1338
+13:41:01 step 6 RUN team_post Context re 20261218-1227 + hq_append bound pointer
+13:41:08 step 6 EXIT 0 team context-20261218-1341 hq context-lane-20261218-1341-respond-noema-r15r-accept
+13:41:30 step 7 RUN write TEST resp + resp.session.log + submit.md
+13:41:35 step 7 EXIT 0 resp accept exit pass lesson none experience none
+13:41:40 step 8 RUN ops_checks lane-pair + lesson_exit_check + resp_bind_check + side_review check + jobs run-checks --live
+13:41:45 step 8 EXIT 0 5/5 exit 0 CHECKS GREEN
+13:41:57 step 9 RUN jobs.py seal OPS-LANE-RESPOND-noema-R15-R --by Production-1338
+13:42:00 step 9 EXIT 0 SUBMITTED own 2.9 ENG-seal-13415772 queued
+13:42:10 step 10 RUN write TLDR 20261218-1338 + session log + jobcommit TLDR-P1338
