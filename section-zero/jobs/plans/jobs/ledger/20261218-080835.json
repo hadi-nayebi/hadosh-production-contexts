@@ -1,0 +1,86 @@
+[
+ {
+  "job_id": "TLDR-0803b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0803-resp.md",
+   "hq/lane_wakeup/Context/20261218-0803-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0803 resp blocked",
+  "enqueued_at": 1797599215.1342363
+ },
+ {
+  "job_id": "MANIFESTO-0800",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/manifesto-20261218-0806__manifesto__0806.md",
+   "manifesto/20261218-08.md"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "manifesto 08:00 streams recount, A-844 filed",
+  "enqueued_at": 1797599223.469412
+ },
+ {
+  "job_id": "MINT-PDF-LEGIBILITY-U8-ravi-R42",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R42.md"
+  ],
+  "deletes": [],
+  "lines_added": 269,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-LEGIBILITY-U8-ravi-R42",
+  "enqueued_at": 1797599258.3903322
+ },
+ {
+  "job_id": "MINT-PDF-LEGIBILITY-U8-noema-R42",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-noema-R42.md"
+  ],
+  "deletes": [],
+  "lines_added": 269,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-LEGIBILITY-U8-noema-R42",
+  "enqueued_at": 1797599266.0493376
+ },
+ {
+  "job_id": "SWEEP-0808",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0806__context__0806.md",
+   "hq/team_ravi/testb-20261218-0805__testb__0805.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
