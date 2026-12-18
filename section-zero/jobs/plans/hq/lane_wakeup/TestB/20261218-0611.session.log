@@ -1,0 +1,9 @@
+session_id: testb-4063dfa41dcb-worker
+06:12:00 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens + prev TLDR/resp read (0607 paired)
+06:12:00 step 1 EXIT 0 fetch b618fde8e0, 98 asks open oldest A-37, lens production
+06:12:05 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0611 --side ravi --claim
+06:12:20 step 2 EXIT 0 REVIEW PDF-SEG-DRAFT-U7S1-noema-REG1 cross-review fallback 4th offer, side-review-owed RD-TestB-11121055
+06:12:25 step 3 RUN jobs.py run-checks PDF-SEG-DRAFT-U7S1-noema-REG1 + instance fm + draft/partner/transcript compare
+06:12:55 step 3 EXIT 1 checks 4/5 balloons_effects_briefs exit2 syntax (A-153), other 4 exit0; balloons+axis identical DONE partner ravi-REG1, axis floor area+age P1/P2
+06:12:55 DECIDE verdict-yes evidence for agent stamp, worker does not stamp; 4th offer same REG1 = A-752/A-788 loop, side_review none SUBMITTED so stamp may refuse
+06:13:10 step 4 RUN python3 plans/context/jobcommit.py TLDR-B0611 "TestB 0611 wakeup REG1 cross-review evidence" --files plans/hq/lane_wakeup/TestB/20261218-0611.md plans/hq/lane_wakeup/TestB/20261218-0611.session.log --author ravi

@@ -4855,3 +4855,5 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T11:11:55Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T11:13:05Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T11:13:05Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T11:13:49Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-18T11:13:50Z"}

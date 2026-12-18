@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "TLDR-0610b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0610-resp.md",
+   "hq/lane_wakeup/Context/20261218-0610-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0610 resp",
+  "enqueued_at": 1797592368.0576766
+ },
+ {
+  "job_id": "DASH-0613",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2190.lock",
+   "hq/inbox_ravi/r-2190.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "dashboard 06:01 peer note r-2190 answering n-2840..n-2845",
+  "enqueued_at": 1797592373.8996904
+ },
+ {
+  "job_id": "TLDR-B0611",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0611.md",
+   "hq/lane_wakeup/TestB/20261218-0611.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0611 wakeup REG1 cross-review evidence",
+  "enqueued_at": 1797592392.4671943
+ },
+ {
+  "job_id": "TLDR-0612",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0611-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0611-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0611 blocked",
+  "enqueued_at": 1797592416.1792881
+ },
+ {
+  "job_id": "SWEEP-0614",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0608-resp.md",
+   "hq/team_ravi/production-20261218-0611__production__0611.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
