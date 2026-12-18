@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "TLDR-P0540",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0540.md",
+   "hq/lane_wakeup/Production/20261218-0540.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0540 picked none exit5 critique pass1 clean RAISE10-U9-R20",
+  "enqueued_at": 1797590613.9708157
+ },
+ {
+  "job_id": "TLDR-0525m",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U9-ravi-R20.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint RAISE10 U9 R20 pair cap-landing remint REG6 pass1 clean, pass2 owed noema",
+  "enqueued_at": 1797590613.9843156
+ },
+ {
+  "job_id": "TLDR-0539",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0539.md",
+   "hq/lane_wakeup/Context/20261218-0539.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 155,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 0539 cross-review PDF-RAISE10-U8-noema-R19 evidence 5/5 verified",
+  "enqueued_at": 1797590658.974817
+ },
+ {
+  "job_id": "SWEEP-0544",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-0542__testb__0542.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -1,0 +1,17 @@
+session_id: prod-worker-20261218-0540-81148
+05:41:27 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+05:41:27 step 1 EXIT 0 seen 
+05:41:27 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+05:41:27 step 2 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+05:41:27 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+05:41:28 step 3 EXIT 0 truth 
+05:42:08 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0540 --side ravi --run-kind production --claim
+05:42:13 step 4 EXIT 5 kill-scan undecided PDF-PANEL-IMAGE-U7S2P3-noema-REG1: side=noema scanner side=ravi past kill_at 2026-12-18T08:48:02+00:00 — owner side kills its own (r-1294) [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Prod
+05:42:20 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-RAISE10-U9-noema-R20
+05:42:21 step 5 EXIT 0 PDF-RAISE10-U9-noema-R20                      PENDING    p0 clean 
+05:42:21 step 6 RUN grep -H -E ^(lifecycle|claimed_by|run_kind|type_id|type_version): plans/job_instances/PDF-RAISE10-U8-noema-R19.md plans/job_instances/PDF-SEG-DRAFT-U7S1-noema-REG1.md plans/job_instances/PDF-RAISE10-U9-noema-R20.md
+05:42:21 step 6 EXIT 0 plans/job_instances/PDF-RAISE10-U8-noema-R19.md:type_id: PDF-RAISE10 plans/job_instances/PDF-RAISE10-U8-noema-R19.md:type_version: 10 plans/job_instances/PDF-RAISE10-U8-noema-R19.md:lifecycle: SUBMITTED plans/job_instances/PDF-RAISE10-U8-noema-R19.md
+05:42:47 step 7 RUN python3 plans/core/jobs/jobs.py critique PDF-RAISE10-U9-noema-R20 --pass 1 --by Production --side ravi --verdict clean
+05:42:49 step 7 EXIT 0 critique pass1 recorded
+05:43:31 DECIDE picked none exit5; critique pass1 clean recorded instead of idling; no new ask (same class as A-781, never reword repeated)
+05:43:31 step 8 RUN python3 plans/context/jobcommit.py TLDR-P0540

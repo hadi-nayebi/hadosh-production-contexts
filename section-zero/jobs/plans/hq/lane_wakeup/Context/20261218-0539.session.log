@@ -1,0 +1,17 @@
+session_id: ctx-worker-20261218-0539-79414-1797590380
+05:39:40 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v15
+05:39:40 step 1 EXIT 0 FETCH_OK e7e271b70b
+05:40:17 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+05:40:18 step 2 EXIT 0 asks open captured scratch, lens allocation
+05:40:18 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0539 --side ravi --claim
+05:40:33 step 3 EXIT 0 kill-scan undecided PDF-PANEL-IMAGE-U7S2P3-noema-REG1: side=noema scanner side=ravi past kill_at 2026-12-18T08:48:02+00:00 — owner side kills its own (r-1294)
+05:40:50 DECIDE review pick same as 0532 because cross-review not yet stamped; worker re-verifies, does not stamp
+05:40:50 step 4 RUN jobs.py run-checks PDF-RAISE10-U8-noema-R19; inspect instance+submit+partner
+05:42:14 step 5 RUN pdf_raise10_check score vs git-extracted PDF/consolidation in scratch
+05:42:14 step 5 EXIT 0 score vs git copies (see TLDR)
+05:42:41 step 5 EXIT 0 score vs git copies PASS rise 5.75 (first extraction attempt exit127 logged as finding-free retry)
+05:43:51 step 4 EXIT 1 verbatim run-checks 3/5 (maker registry U9 R20 missing locally, score PDF missing locally; both in fresh git b998d45af0)
+05:43:51 step 6 RUN maker check vs git-extracted registry incl producer
+05:43:51 step 6 EXIT 0 maker PASS; score PASS; total verified 5/5
+05:43:51 DECIDE verdict evidence supports yes; worker does not stamp, agent stamps cross-review (duplicate offer repeat A-749)
+05:44:18 step 7 RUN jobcommit TLDR-0539 TLDR+session log+asks ledger

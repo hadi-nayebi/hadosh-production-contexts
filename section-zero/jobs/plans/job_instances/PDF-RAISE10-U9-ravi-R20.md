@@ -188,7 +188,13 @@ video_json_sha: 0223e06ee19c997e3a7c9e4ce6af7f8bb8b403d4
 unit: unit-09
 input_sha: cead41b4b46261c083e937f319e71bcb8a1db463
 skill_sha: a3dd52eed574208ab8651d6d7681d9ba6b41aa48ba73e68e63dc58ea6a8cd6d9
-critique: []
+critique:
+- pass: 1
+  by: TLDR-0525m
+  at: '2026-12-18T10:42:57+00:00'
+  verdict: clean
+  note: 'pass1 TLDR-0525m mint-stream, 2 critique iterations: iteration1 caught clone sha-remap chain corrupting source pin (U8 template) + C54 video_json pin pair missing; delete+remint both copies with exact source pins + video_json_sha git-blob form. R20 = RAISE10 U9 cap-landing remint of invalidated R10 (REG5+absent LEGIBILITY R20) on REG6 77d63727, consolidation_v3 work77 headroom2 comic-partial, LEGIBILITY R38 pass fail0 bound, deps DONE, identical objective/source/scope/input_sha cead41b4 both sides, pri8, targets side-disjoint absent, neighbours.txt both, skill_sha a3dd52ee, mint_critique audit p0 clean both. Pass2 owed noema before CLAIMABLE.'
+  side: ravi
 history:
 - 2026-12-18T10:41:31+00:00 PLANNED->PENDING minted
 held_since: ''
