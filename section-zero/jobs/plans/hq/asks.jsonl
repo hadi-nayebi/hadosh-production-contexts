@@ -5453,3 +5453,9 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T15:02:45Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T15:02:45Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T15:02:53Z"}
+{"ev": "add", "id": "A-881", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "repair Production 0956 resp (exit: none, a1-a3 routed, no lesson/diagnosis) before it lands like 0953 did at fresh 8cd21da3e0; paired resp exit pass+lesson or fail+diagnosis, gates exit 0; close resp-debt 0110/0223/0446", "evidence": "Production 1001 lane_wake exit 3 NONE claimable resp-debt 3 oldest 20261218-0110; fresh 8cd21da3e0 has 0953 TLDR+resp(exit: none)+log and 0956 TLDR+log no resp, local 0956-resp exit: none a1-a3 routed; production DONE266 HELD37 claimable0 submitted0, test PENDING3 CLAIMABLE1(noema R49) CLAIMED1(TestB-1002 ravi R49)", "concept": "C407", "ts": "2026-12-18T15:04:21Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T15:05:19Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "growth", "ts": "2026-12-18T15:05:19Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T15:06:12Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T15:06:13Z"}
+{"ev": "add", "id": "A-882", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "truth", "what": "remint landing auto-invalidates superseded flagged PENDING instances and verifies any deletion claim in the mint note, so dead jobs stop collecting pass-3/4 re-flags", "evidence": "manifesto 10:00 worker A fresh git 279fc6cb3e: R49 pass-1 note claims R48 pair + orphan noema-R47 deleted same commit, all 3 still PENDING; 4 flagged pass-3/4 audits 09:27-09:55 on dead R47/R48", "concept": "C441", "ts": "2026-12-18T15:07:39Z"}
