@@ -1,0 +1,8 @@
+session_id: fwd1638-20261218-picked-none-claimable0
+lane: Forward side: noema worker: Forward-1638
+RUN sync.py exit 0 quota remaining 4850/5000 head 44089dea17f06c3838d006141a172f368d4e3c3d compare vs 1635 landed 84f6226260b8 1 commit 2 files 0 instances changed 0 pdf; contracts OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes Forward builder max_claimed 1; PIPELINE 21:01:07Z claimable 0 noema-builder 0 queued 11 stars 55/505; prev 1635 landed picked-none; resp 1635/1630 404
+RUN check2.py exit 0 REG11-R DONE invalid redo, REG12 PENDING pass-2 owed Noema before CLAIMABLE (r-2292); n-2985 D89 direct PDFs machinery off, no direct PDF landed, U7-U14 due 17:10
+DECIDE picked none: claimable 0 in PIPELINE and diff, REG12 PENDING not claimable, no manual claim, no mint, no side:ravi, no RAISE10, no self-pass REG12
+DECIDE direct-PDF watch: none in diff, cold-score owed to main/responder when Ravi drops path+sha256
+SKIP synced lane_wake.py/jobs.py execution; claimability triangulated from landed PIPELINE + diff + r-2292/n-2985 + instance re-check
+BLOCKED none
