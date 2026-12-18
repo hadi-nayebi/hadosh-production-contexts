@@ -1856,11 +1856,19 @@ def audit(iid, fm, cache, tv):
     # that resolve edge); present must be whole. Production
     # exempt like C14/C16-C53.
     if fm.get("run_kind") == "test" and lc in OPEN:
+        # A-1017: standards_file/standards_sha + composition_ref/
+        # composition_ref_sha were missing here, so the REG12 pair's
+        # 40-hex git oids (standards_sha 02ed877b..., composition_ref_sha
+        # 263ee387...) audited clean; both are sha256 pins on
+        # PDF-PANEL-IMAGE (counted-bind / record-sha-full, jobs.s256_keys),
+        # resolved per type by PIN_FORMS_OF like every pair below.
         for _pk, _sk in (("video_json", "video_json_sha"),
                          ("transcript", "transcript_sha"),
                          ("panel_list", "segments_sha"),
                          ("panel_map", "panel_map_sha"),
                          ("assemble_record", "assemble_record_sha"),
+                         ("standards_file", "standards_sha"),
+                         ("composition_ref", "composition_ref_sha"),
                          ("pdf", "sha"), ("pdf_file", "pdf_sha256")):
             if _pk == "pdf_file" and \
                     str(fm.get("pdf_file") or "").strip() in [str(x).strip() for x in fm.get("target_files") or []] and \
@@ -4040,6 +4048,29 @@ def selftest():
         chk(f"G6 C54 form of {_t6} {_sk6} equals jobs.py mint form ({_want6})", pin_hash_form(_t6, _pk6, _sk6) == _want6)
     chk("G6 SEG-CONTEXT transcript_sha is git form (mint refuses 64-hex there)", pin_hash_form("PDF-SEG-CONTEXT", "transcript", "transcript_sha") == "git")
     chk("G6 PANEL-IMAGE standards_sha is sha256 (counted-bind reads sha256)", pin_hash_form("PDF-PANEL-IMAGE", "standards_file", "standards_sha") == "sha256")
+    # A-1017 plants: C54 covers standards + composition_ref pairs; REG12's
+    # 40-hex git oids refuse, whole 64-hex sha256 pairs pass (real type,
+    # real PIN_FORMS_OF -- no swap).
+    chk("A-1017 PANEL-IMAGE composition_ref_sha is sha256 (record-sha-full)", pin_hash_form("PDF-PANEL-IMAGE", "composition_ref", "composition_ref_sha") == "sha256")
+    def _c54pi(mut):
+        _fm = {"type_id": "PDF-PANEL-IMAGE", "run_kind": "test", "lifecycle": "CLAIMABLE",
+               "standards_file": "plans/context/STANDARDS.json", "standards_sha": "a" * 64,
+               "composition_ref": "plans/context/units/unit-06/brief.json",
+               "composition_ref_sha": "b" * 64}
+        for _k, _v in mut.items():
+            if _v is None:
+                _fm.pop(_k, None)
+            else:
+                _fm[_k] = _v
+        return any(c == "C54" for c, *_ in audit("PDF-PANEL-IMAGE-U6-ravi-REG12", _fm, {}, {}))
+    chk("A-1017 C54 whole standards+composition pairs clean", not _c54pi({}))
+    chk("A-1017 C54 40-hex standards_sha flagged (REG12 02ed877b)", _c54pi({"standards_sha": "02ed877b" + "0" * 32}))
+    chk("A-1017 C54 40-hex composition_ref_sha flagged (REG12 263ee387)", _c54pi({"composition_ref_sha": "263ee387" + "0" * 32}))
+    chk("A-1017 C54 standards_file without sha flagged", _c54pi({"standards_sha": None}))
+    chk("A-1017 C54 composition_ref_sha without ref flagged", _c54pi({"composition_ref": None}))
+    chk("A-1017 C54 absent standards+composition pairs clean",
+        not _c54pi({"standards_file": None, "standards_sha": None,
+                    "composition_ref": None, "composition_ref_sha": None}))
     _c54 = lambda sha, form: (globals().__setitem__("PIN_FORMS_OF", lambda *a: form),
                               any(c == "C54" for c, *_ in audit("PDF-SEG-IMAGE-U7S1-ravi-REG4",
                                   {"type_id": "PDF-SEG-IMAGE", "run_kind": "test", "lifecycle": "CLAIMABLE",

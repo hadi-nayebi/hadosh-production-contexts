@@ -1,0 +1,16 @@
+session_id: testb-1842-754368e3
+18:44:18 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+18:44:31 step 1 EXIT 0 fresh git fetched
+18:45:09 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+18:45:18 step 2 EXIT 0 asks seen/open/lens captured
+18:45:52 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1842 --side ravi --claim
+18:47:59 step 3 EXIT 4 lane_wake claim output captured
+18:48:30 step 4 RUN grep lifecycle/claimed_by/side_review/done_at on REG13 pair
+18:48:30 step 4 EXIT 0 REG13 pair state read
+18:49:33 step 5 RUN write TLDR 20261218-1842.md via python (asks line from asks capture)
+18:49:33 step 5 EXIT 0 TLDR written
+18:49:33 DECIDE picked none exit4 is mint starvation repeat A-921, no new ask minted
+18:49:55 step 6 RUN bound-line uniqueness check on TLDR
+18:49:56 step 6 EXIT 0 TLDR shape ok
+18:50:25 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1842 "TestB wakeup 1842 picked none exit4" --files plans/hq/lane_wakeup/TestB/20261218-1842.md plans/hq/lane_wakeup/TestB/20261218-1842.session.log plans/hq/asks.jsonl --author ravi
+18:50:44 step 7 EXIT 0 jobcommit queued TLDR-B1842

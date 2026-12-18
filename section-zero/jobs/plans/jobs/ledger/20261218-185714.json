@@ -1,0 +1,109 @@
+[
+ {
+  "job_id": "MANIFESTO-1816",
+  "author": "ravi",
+  "files": [
+   "core/jobs/mint_critique.py",
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 18:00 gate fixes C54+A987-remint, streams, competition",
+  "enqueued_at": 1797635898.081671
+ },
+ {
+  "job_id": "TLDR-1757p",
+  "author": "ravi",
+  "files": [
+   "core/jobs/mint_critique.py"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "pickup REG13: mint_critique redo_created_at minted-line proof for delete+remint lineage (A-987) + A-1017 C54 standards/composition pairs, plants, selftest 504/504",
+  "enqueued_at": 1797635912.0659788
+ },
+ {
+  "job_id": "TLDR-1829",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1829-resp.md",
+   "hq/lane_wakeup/Context/20261218-1829-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-1829.md",
+   "hq/lane_wakeup/Context/20261218-1829.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 61,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 1829 picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1829",
+  "enqueued_at": 1797637576.780199
+ },
+ {
+  "job_id": "TLDR-B1842",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1842.md",
+   "hq/lane_wakeup/TestB/20261218-1842.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1842 picked none exit4",
+  "enqueued_at": 1797637844.2798233
+ },
+ {
+  "job_id": "TLDR-P1841",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1841.md",
+   "hq/lane_wakeup/Production/20261218-1841.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1841 wakeup picked none caught up",
+  "enqueued_at": 1797637917.189667
+ },
+ {
+  "job_id": "SWEEP-1857",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-1847__context__1847.md",
+   "hq/team_ravi/testb-20261218-1852__testb__1852.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

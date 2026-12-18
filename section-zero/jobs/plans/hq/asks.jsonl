@@ -6484,3 +6484,12 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-18T23:48:32Z"}
 {"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-18T23:50:25Z"}
 {"ev": "lens", "job": "sz-spec-gap-audit", "resp": "communication", "ts": "2026-12-18T23:50:25Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T23:51:37Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T23:52:31Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T23:53:39Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T23:53:45Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T23:55:49Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-18T23:55:51Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T23:56:04Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T23:56:06Z"}
+{"ev": "add", "id": "A-1027", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main answer n-3005..n-3010 by name + cite post-delivery r-note for MANIFESTO18:23 SPRINT18:38; REG13-ravi empty plate reject/reland + maker_run gate", "evidence": "n-3005 18:08 to n-3010 18:38 no r-note since r-2314 18:22; ravi REG13 P1-plate/P1 0 bytes IN_REVIEW maker_run empty; manifesto/sprint deliveries report+voice no block; queue7 mint_critique conflict-hold", "concept": "C266", "ts": "2026-12-18T23:57:19Z"}

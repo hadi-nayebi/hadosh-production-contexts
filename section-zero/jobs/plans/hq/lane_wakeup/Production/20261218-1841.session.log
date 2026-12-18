@@ -1,0 +1,30 @@
+session_id: prod-worker-20261218-1841-0c8ea8be
+18:46:01 step 1 RUN cat plans/hq/lane_wakeup/Production/20261218-1823-resp.md
+18:46:01 step 1 EXIT 0 [LANE RESPONSE] Production 1823
+18:46:02 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+18:46:03 step 2 EXIT 0 seen
+18:46:03 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+18:46:07 step 3 EXIT 0 allocation
+18:46:49 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+18:46:52 step 4 EXIT 0 188 lines
+18:46:52 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1841 --side ravi --run-kind production --claim
+18:48:37 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+18:49:13 step 6 RUN python3 -c 
+import glob,re,collections
+c=collections.Counter(); openlist=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read()
+ m=re.search(r'^run_kind: (\S+)',t,re.M); l=re.search(r'^lifecycle: (\S+)',t,re.M)
+ if m and m.group(1)=='production' and l:
+  c[l.group(1)]+=1
+  if l.group(1) in ('CLAIMABLE','SUBMITTED','CLAIMED','IN_REVIEW','PENDING'): openlist.append((f,l.group(1)))
+print(dict(c)); print('open',openlist[:20])
+for f in sorted(glob.glob('plans/job_instances/*REG13*.md')):
+ t=open(f).read(); print(f, re.search(r'^lifecycle: (\S+)',t,re.M).group(1), (re.search(r'^claimed_by: (.*)',t,re.M) or [None,''])[1])
+
+18:49:28 step 6 EXIT 0 {'DONE': 266, 'REJECTED': 5, 'INVALIDATED': 10, 'HELD': 37, 'CANCELLED': 5}
+18:49:28 step 7 RUN git -C /home/hatch/workspace/section-zero/repo ls-tree --name-only FETCH_HEAD section-zero/jobs/plans/hq/lane_wakeup/Production/
+18:49:28 step 7 EXIT 0 section-zero/jobs/plans/hq/lane_wakeup/Production/20261216-2256-resp.md
+18:50:20 DECIDE picked none exit3, production census open0 caught up, no new MINT ask, existing A-707/A-949/A-1007 carried
+18:51:23 step 8 RUN python3 plans/context/jobcommit.py TLDR-P1841 Production-1841-wakeup-picked-none --files plans/hq/lane_wakeup/Production/20261218-1841.md plans/hq/lane_wakeup/Production/20261218-1841.session.log --author ravi
+18:51:57 step 8 EXIT 0 2026-12-18 18:51:57 QUEUED TLDR-P1841 catalog/done (rowless): Production 1841 wakeup picked none caught up (2 files, depth 5)
