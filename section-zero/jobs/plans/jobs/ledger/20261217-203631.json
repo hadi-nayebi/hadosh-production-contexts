@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "ENG-critique-20353002",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEGMENT-U8-noema-REG12.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEGMENT-U8-noema-REG12",
+  "enqueued_at": 1797557731.0134225
+ },
+ {
+  "job_id": "TLDR-2025b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2025-resp.md",
+   "hq/lane_wakeup/Context/20261217-2025-resp.session.log",
+   "job_types/_later/PDF-SEG-DRAFT.md"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2025 resp + SEG-DRAFT U13S8 already DONE + later",
+  "enqueued_at": 1797557738.6583033
+ },
+ {
+  "job_id": "SWEEP-2036",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261217-2033__testb__2033.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

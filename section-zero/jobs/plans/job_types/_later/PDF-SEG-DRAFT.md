@@ -26,3 +26,4 @@ Context 1921 check2 balloons_effects_briefs cannot run verbatim exit 2, apostrop
 
 - check apostrophe shell syntax | L×I=4
 Context 1952 balloons_effects_briefs exit 2 shell quoting in type v18 semantics pass repeat A-148 | L×I=6
+- check2 balloons_effects_briefs verbatim shell quoting apostrophe A-148 | L×I=6

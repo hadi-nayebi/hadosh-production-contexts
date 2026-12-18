@@ -3674,3 +3674,9 @@
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T01:34:32Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-18T01:34:33Z"}
 {"ev": "add", "id": "A-557", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "truth", "what": "check_types defects rose 2 to 3: SEG-IMAGE graduated_version 11 != ledger 12, plus LEGIBILITY unmarked and ASSEMBLE 12 != 15; sync all three marks", "evidence": "compute 20:31 fresh git f8b676aaf stars 45=45; check-2031 3 DEFECT", "concept": "C237", "ts": "2026-12-18T01:34:34Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T01:35:39Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T01:35:39Z"}
+{"ev": "add", "id": "A-558", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Pin PDF-SEG-IMAGE bold-keyword density/span rule: same-input REG7 pair bolds different spans in 6 of 8 balloons, draft text carries no bold spec, lettering check passes both", "evidence": "TestB 2033 cross-review PDF-SEG-IMAGE-U14S1-noema-REG7 vs ravi-REG7 pages.json diff 6 lettering lines bold-only, checks 4/4 both, draft.json balloons plain text", "concept": "C315", "ts": "2026-12-18T01:35:50Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T01:36:06Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T01:36:12Z"}
+{"ev": "add", "id": "A-559", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "fix PDF-SEGMENT-U8-noema-REG12 C54 video_json resolve-pin pair via engine before claimable (critique pass1 flagged Production 2032)", "evidence": "mint_critique audit C54 STANDARDS.draft.json sha 51d0bd76 without embedded video_json/video_json_sha pair; critique ENG-critique-20353002 queued", "concept": "C311", "ts": "2026-12-18T01:36:22Z"}
