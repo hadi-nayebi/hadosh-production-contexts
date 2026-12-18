@@ -1,0 +1,16 @@
+session_id: prod-0815-1797599711-131106
+08:15:18 step 1 RUN read previous Production 20261218-0811 wakeup+resp; read OPS-LANE-WAKEUP v15 + MULTITASKING
+08:15:18 step 1 EXIT 0 previous picked none caught up; resp exit none routed a1-a4; reviews owed RAISE10-ravi-R23 + FRESH-CHECK-noema-R42; resp-debt 3
+08:15:18 step 2 RUN git fetch repo muse/sz-jobs; asks.py seen/open/lens --job sz-prod-lane-tldr
+08:15:33 step 2 EXIT 0 fetch ok FETCH_HEAD 186362350e; asks open 130 (129 repeated, oldest A-123); lens communication
+08:15:33 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0815 --side ravi --run-kind production --claim
+08:15:57 step 3 EXIT 4 NONE claimable skipped PDF-PANEL-IMAGE-U7S2P3-noema-REG1 side noema; resp-debt 3 oldest 20261218-0110; no review-instead line printed
+08:15:57 step 4 RUN census production instances; list SUBMITTED/IN_REVIEW; frontmatter RAISE10-ravi-R23 FRESH-CHECK-noema-R42; fresh git tree check 0811 TLDR/resp; resp-debt stamps present?
+08:16:55 step 4 EXIT 0 census production DONE266 HELD37 CANCELLED5 INVALIDATED10 REJECTED5 claimable0 submitted-prod0; own RAISE10-U7-ravi-R23 SUBMITTED, xrev FRESH-CHECK-U7-noema-R42 SUBMITTED; 0811 TLDR+session log in fresh git, 0811 resp absent; resp-debt 0110/0223/0446 TLDRs present no resps; demand minted 208/100 approved ravi 90/106 noema 89/102 stars 50 graduated 9/101
+08:16:55 DECIDE production caught up (0 claimable, 37 HELD); no MINT ask, capacity to graduation + owed reviews; 0811 resp exit none routed is new instance of A-766..A-847 class
+08:16:55 step 5 RUN asks.py add WORKER repair 0811 resp + stamp reviews
+08:17:33 step 5 EXIT 0 ask A-849 added
+08:17:33 step 6 RUN write TLDR 20261218-0815.md; grep bound-line counts
+08:17:33 step 6 EXIT 0 TLDR written, 9 bound lines once each
+08:17:33 step 7 RUN python3 plans/context/jobcommit.py TLDR-P0815 Production wakeup picked none reviews owed --files TLDR session-log asks.jsonl --author ravi
+08:17:39 step 7 EXIT 0 jobcommit QUEUED TLDR-P0815 depth 4
