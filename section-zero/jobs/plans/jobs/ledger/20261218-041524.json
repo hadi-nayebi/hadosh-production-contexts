@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "CLAIM-TestB-0414",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S6-ravi-REG17.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U11S6-ravi-REG17 by TestB-0414 before work",
+  "enqueued_at": 1797585267.0126748
+ },
+ {
+  "job_id": "TLDR-0411",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0411.md",
+   "hq/lane_wakeup/Context/20261218-0411.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 148,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0411 cross-review PDF-LEGIBILITY-U9-noema-R38 third offer checks 6/6",
+  "enqueued_at": 1797585297.4183586
+ },
+ {
+  "job_id": "SWEEP-0415",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0412__context__0412.md",
+   "hq/team_ravi/testb-20261218-0413__testb__0413.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

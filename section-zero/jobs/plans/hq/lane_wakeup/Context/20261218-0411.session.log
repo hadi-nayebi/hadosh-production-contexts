@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261218-0411-1797585139
+04:12:19 step 1 RUN git fetch + read OPS-LANE-WAKEUP + asks seen/open/lens
+04:12:29 step 1 EXIT 0 git fetch ok; type v15 read; asks open printed; lens growth
+04:12:29 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0411 --side ravi --claim
+04:12:51 step 2 EXIT 0 REVIEW PDF-LEGIBILITY-U9-noema-R38 cross-review; resp-debt 6
+04:12:51 step 3 RUN read instance+partner+type deliverable checks, rerun checks
+04:14:55 step 3 EXIT 0 checks 6/6; sample sha/panels/font/renders verified; partner same verdicts
+04:14:55 step 4 RUN census + asks open ids + 0406 resp read + render-1 viewed
+04:14:55 step 4 EXIT 0 census CLAIMABLE2 IN_REVIEW1 CLAIMED1; 0406 resp accept a1 routed A-473 unstamped, instance still SUBMITTED; render-1 cover withheld legible
+04:14:55 step 5 DECIDE verdict evidence supports yes; worker does not stamp, agent stamps (third offer, A-749)
+04:14:55 step 5 RUN write TLDR 20261218-0411.md + jobcommit TLDR-0411
+04:14:57 step 5 EXIT 0 TLDR written, jobcommit queued TLDR-0411
