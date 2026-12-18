@@ -6343,3 +6343,6 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T21:20:22Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T21:22:15Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T21:22:16Z"}
+{"ev": "add", "id": "A-1007", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "allocation", "what": "reallocate idle Production lane capacity to direct unit-PDF production per Hadi 2026-12-18 16:06-16:20 (PDFs direct when machinery fails), or mint claimable direct-PDF jobs for this lane", "evidence": "Production 1621 lane_wake exit3 NONE claimable, production DONE266 HELD37 claimable0 submitted0, only review offered REG11-R ineligible for this lane; AGENTS.md 16:06-16:20 ruling landed while lane idles picked-none", "concept": "C425", "ts": "2026-12-18T21:26:38Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T21:26:45Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T21:26:45Z"}
