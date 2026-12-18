@@ -1,0 +1,52 @@
+session_id: prod-worker-20261218-0355-9f9f35f9
+03:55:54 step 1 RUN cat plans/hq/lane_wakeup/Production/20261218-0350.md
+03:55:54 step 1 EXIT 0 [WAKEUP · Production · MINIMAL] 0350
+03:56:02 step 2 RUN head -30 plans/hq/lane_wakeup/Production/20261218-0350-resp.md
+03:56:02 step 2 EXIT 0 [LANE RESPONSE] Production 0350
+03:56:02 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%h %ci %s' FETCH_HEAD
+03:56:06 step 3 EXIT 0 aac94e08f2 2026-12-18 08:55:46 +0000 batch 03:55:44: 1 jobs (+51 -0 lines, 4 files)
+03:56:22 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+03:56:22 step 4 EXIT 0 seen
+03:56:22 step 5 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+03:56:22 step 5 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wake ex
+03:56:22 step 6 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+03:56:22 step 6 EXIT 0 production
+03:56:33 step 7 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod0355-asks.txt; grep -oE 'A-[0-9]+' ~/workspace/scratch/prod0355-asks.txt | sort -u -t- -k2 -n | tr '\n' ' '; echo; wc -l ~/workspace/scratch/prod0355-asks.txt
+03:56:33 step 7 EXIT 0 A-123 A-125 A-135 A-140 A-146 A-147 A-163 A-172 A-177 A-185 A-197 A-208 A-278 A-286 A-293 A-305 A-310 A-314 A-321 A-345 A-352 A-369 A-380 A-414 A-422 A-450 A-451 A-453 A-457 A-477 A-480 A-492 A-495 A-
+03:56:53 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0355 --side ravi --run-kind production --claim
+03:56:59 step 8 EXIT 4 kill-scan undecided PDF-PANEL-IMAGE-U7S2P3-noema-REG1: side=noema scanner side=ravi past kill_at 2026-12-18T08:48:02+00:00 — owner side kills its own (r-1294)
+03:57:11 step 9 RUN python3 - <<'PY'
+import os,re,collections
+c=collections.Counter(); held=collections.Counter(); live=[]
+for fn in os.listdir('plans/job_instances'):
+ if not fn.endswith('.md'): continue
+ t=open(f'plans/job_instances/{fn}',errors='ignore').read()
+ fm=t.split('---')[1] if t.startswith('---') and t.count('---')>=2 else ''
+ g=lambda k:(re.search(rf'^{k}:\s*(.*)$',fm,re.M) or [None,''])[1].strip().strip('"')
+ if g('run_kind')!='production': continue
+ lc=g('lifecycle'); c[lc]+=1
+ typ=re.sub(r'-U.*|-ravi.*|-noema.*','',fn[:-3])
+ if lc=='HELD': held[typ]+=1
+ if lc in ('CLAIMABLE','SUBMITTED','IN_REVIEW','CLAIMED'): live.append((fn[:-3],lc,g('claimed_by'),g('side')))
+print('production',dict(c)); print('held',dict(held)); print('live',live)
+PY
+03:57:12 step 9 EXIT 0 production {'DONE': 266, 'REJECTED': 5, 'INVALIDATED': 8, 'HELD': 39, 'CANCELLED': 5}
+03:57:30 step 10 RUN grep -H -E '^(lifecycle|claimed_by|run_kind|side):' plans/job_instances/PDF-LEGIBILITY-U9-noema-R38.md plans/job_instances/PDF-SEG-DRAFT-U7S1-noema-REG1.md plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-noema-REG1.md plans/job_instances/PDF-FRESH-CHECK-U8-*-R39.md 2>/dev/null; ls plans/job_instances/ | grep -E 'FRESH-CHECK-U8.*R39|LEGIBILITY.*R38'
+03:57:30 step 10 EXIT 0 plans/job_instances/PDF-LEGIBILITY-U9-noema-R38.md:lifecycle: CLAIMABLE
+03:57:49 step 11 RUN grep -H -E '^(lifecycle|claimed_by|side):' plans/job_instances/PDF-LEGIBILITY-U9-ravi-R38.md; ls plans/hq/lane_wakeup/Production/20261218-0110* plans/hq/lane_wakeup/Production/20261218-0223* 2>&1; ls plans/context/gitq 2>/dev/null | head; find ~/workspace/goals/section-zero-polish-through-language-space/hidden_files/gitq -maxdepth 1 -type f 2>/dev/null | head
+03:57:49 step 11 EXIT 0 plans/job_instances/PDF-LEGIBILITY-U9-ravi-R38.md:lifecycle: SUBMITTED
+03:58:02 step 12 RUN ls plans/core/jobs/mint_critique.py 2>/dev/null && python3 plans/core/jobs/mint_critique.py audit 2>&1 | tail -20; wc -l plans/context/gitq/QUEUE.jsonl 2>/dev/null; date '+%H:%M:%S'
+03:58:36 step 12 EXIT 0 plans/core/jobs/mint_critique.py
+03:58:43 step 13 RUN grep -H -E '^(lifecycle|claimed_by|run_kind|side|lane|type_id|type_version):' plans/job_instances/PDF-SEG-CONTEXT-U11S5-ravi-REG16.md plans/job_instances/PDF-SEG-CONTEXT-U11S5-noema-REG16.md; date '+%H:%M:%S'
+03:58:43 step 13 EXIT 0 plans/job_instances/PDF-SEG-CONTEXT-U11S5-ravi-REG16.md:type_id: PDF-SEG-CONTEXT
+03:58:57 DECIDE picked-none caught-up: production census 0 claimable/submitted, capacity to graduation support; no MINT ask
+03:58:57 step 14 RUN python3 -c "import json; d=json.load(open('plans/plan/glossary.json')); print([ (k,v.get('term')) for k,v in (d.items() if isinstance(d,dict) else []) if k in ('C110','C276','C278','C418')])" 2>&1 | head -5
+03:58:57 step 14 EXIT 0 []
+03:59:20 step 15 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp respond --concept C418 --what 'repair Production 0350 resp: exit none and no lesson/diagnosis violates OPS-LANE-RESPOND v10 step4; reissue paired resp with exit pass+lesson or fail+diagnosis and gates exit 0' --evidence 'Production 0355 read 20261218-0350-resp.md: exit: none, no lesson line, decision blocked graduation; lane_wake 0355 still resp-debt 2 (0110+0223)'
+03:59:20 step 15 EXIT 1 REFUSED resp respond not in ['production', 'growth', 'communication', 'allocation', 'truth']
+03:59:28 step 16 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp communication --concept C418 --what 'repair Production 0350 resp: exit none and no lesson/diagnosis violates OPS-LANE-RESPOND v10 step4; reissue paired resp with exit pass+lesson or fail+diagnosis and gates exit 0' --evidence 'Production 0355 read 20261218-0350-resp.md: exit: none, no lesson line, decision blocked graduation; lane_wake 0355 still resp-debt 2 (0110+0223)'
+03:59:28 step 16 EXIT 0 A-744
+04:00:30 step 17 RUN git status --porcelain plans/hq/lane_wakeup/Production/20261218-0355.md plans/hq/lane_wakeup/Production/20261218-0355.session.log plans/hq/asks.jsonl 2>/dev/null; ls -l plans/hq/asks.jsonl
+04:00:30 step 17 EXIT 0 -rw-rw---- 1 root nogroup 695462 Dec 18 04:00 plans/hq/asks.jsonl
+04:00:30 step 18 RUN python3 plans/context/jobcommit.py TLDR-P0355 'Production wakeup 0355 picked none caught up' --files plans/hq/lane_wakeup/Production/20261218-0355.md plans/hq/lane_wakeup/Production/20261218-0355.session.log plans/hq/asks.jsonl --author ravi
+04:00:31 step 18 EXIT 0 2026-12-18 04:00:31 QUEUED TLDR-P0355 catalog/done (rowless): Production wakeup 0355 picked none caught up (3 files, depth 3)

@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U9-ravi-R38
 type_version: 17
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'LEGIBILITY test round 38 unit-09 at v17, ravi side: judge assembled PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf sha256 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71,
   DONE producer; per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 11 lettered panels 4 pages. aspect: reading order at phone width balloon sequence eye path page turns (distinct R34). Same
@@ -251,10 +251,20 @@ history:
 - 2026-12-18T08:53:39+00:00 CLAIMABLE->CLAIMED by Context-0352
 - 2026-12-18T08:57:12+00:00 CLAIMED->RUNNING
 - 2026-12-18T08:57:12+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U9-ravi-R38/checklist.json
+- 2026-12-18T09:00:22+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 held_since: ''
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T09:13:39+00:00'
 seal_output: plans/job_instances/PDF-LEGIBILITY-U9-ravi-R38/checklist.json
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: checks 6/6 11/11 panels pass
+  at: '2026-12-18T09:00:22+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-18T09:00:22+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

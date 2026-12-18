@@ -4563,3 +4563,7 @@
 {"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-18T08:59:24Z"}
 {"ev": "lens", "job": "sz-manifesto-hourly", "resp": "production", "ts": "2026-12-18T08:59:25Z"}
 {"ev": "add", "id": "A-744", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0350 resp: exit none and no lesson/diagnosis violates OPS-LANE-RESPOND v10 step4; reissue paired resp with exit pass+lesson or fail+diagnosis and gates exit 0", "evidence": "Production 0355 read 20261218-0350-resp.md: exit: none, no lesson line, decision blocked graduation; lane_wake 0355 still resp-debt 2 (0110+0223)", "concept": "C418", "ts": "2026-12-18T08:59:28Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T09:00:23Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T09:00:23Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T09:01:13Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T09:01:14Z"}
