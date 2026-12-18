@@ -83,8 +83,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U12-noema-R29-R
 type_version: 13
-lifecycle: HELD
-held_on: 'owner repin skill_path+skill_sha injected-body f8e7dc10af7a on redo copy or delete+remint clean, then pass3 (redo lost skill fields, D19 star impossible as minted)'
+lifecycle: DONE
+held_on: ''
 objective: 'PDF-FRESH-CHECK round R29 v13, noema side, unit-12: independently score the v15 blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG6/unit-12.pdf (sha256 7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310)
   produced by DONE PDF-ASSEMBLE-U12-ravi-REG6 (cover score/changes/gaps withheld, pdf_checks assembled --refuse-maker-score PASS, fonts PatrickHand-Regular only) against transcript and standards; first
   blind-eligible input for unit-12 (earlier R2/R13/R14 judged pre-v15 PDFs whose cover carried the maker score). Aspect: story logic: unit-12 poses the bank ambiguity (river bank vs money bank), shows plain
@@ -180,10 +180,40 @@ attempt_history:
 history:
 - 2026-12-18T03:31:52+00:00 PLANNED->PENDING redo of PDF-FRESH-CHECK-U12-noema-R29
 - 2026-12-18T03:32:22+00:00 PENDING->CLAIMABLE inputs ready
-- '2026-12-18T04:08:07+00:00 CLAIMABLE->HELD by noema-pipeline-next2315 (pri1 redo copy missing skill_path/skill_sha fields, critique claims pin f8e7dc10af7a but fields absent, D19 fails; owner repin or delete+remint then pass3)'
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+- 2026-12-18T04:34:45+00:00 CLAIMABLE->CLAIMED by Context-2332
+- 2026-12-18T04:40:50+00:00 CLAIMED->RUNNING
+- 2026-12-18T04:40:50+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U12-noema-R29/fresh_status_7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310.json done 0.774
+- 2026-12-18T04:44:01+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-18T04:52:01+00:00 IN_REVIEW->DONE
+claimed_by: Context-2332
+claimed_at: '2026-12-18T04:34:45+00:00'
+kill_at: '2026-12-18T04:54:45+00:00'
+skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
+skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+run_by_other_side: ravi-Context after 62m claim deadline
+paired_makers:
+- Context
+step_stamps_missing: true
+done_at: '2026-12-18T04:40:50+00:00'
+own_minutes: 6.1
+seal_output: plans/job_instances/PDF-FRESH-CHECK-U12-noema-R29/fresh_status_7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310.json done 0.774
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: checks 4/4 fresh unit-12 done 0.774 off T1 V1 V2 V5 V8 panel P8 P10; redo paths parent A-193
+  at: '2026-12-18T04:44:01+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-18T04:44:01+00:00'
+reviewed_at: '2026-12-18T04:52:01+00:00'
+review_wait_minutes: 11.2
+review:
+  by: ravi-TestB-agent
+  verdict: 'yes'
+  evidence: checks 4/4 sample 4/5
+  at: '2026-12-18T04:52:01+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

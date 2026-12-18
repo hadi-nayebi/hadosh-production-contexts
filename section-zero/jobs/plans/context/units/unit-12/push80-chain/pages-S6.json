@@ -1,0 +1,44 @@
+{
+ "segment": "S6",
+ "panel_ids": [
+  "P13",
+  "P14"
+ ],
+ "panel_count": 2,
+ "panel_images": [
+  {
+   "panel_id": "P13",
+   "image_file": "plans/context/units/unit-12/push80-chain/P13.png",
+   "image_sha": "1e4aad0d55447481f4fd17331b8b47939400dfc15722600790c965d5efcdea89",
+   "source_image": "/home/hatch/workspace/scratch/push80/u12/img/13.webp",
+   "source_sha": "1ea697d8e719ed985dbce9a9b56959c08e75822680e1eaecdfe7854812e2241b"
+  },
+  {
+   "panel_id": "P14",
+   "image_file": "plans/context/units/unit-12/push80-chain/P14.png",
+   "image_sha": "269064cdd4a4fb6fbaba1adc6b673e9d2c4640ff5cf1a807f51054bf0baca118",
+   "source_image": "/home/hatch/workspace/scratch/push80/u12/img/14.webp",
+   "source_sha": "6a99619aa1b3dbe0cf5f0d8e3ec44c9827714754ca339db1bd5a422e83689637"
+  }
+ ],
+ "silent_panel_ids": [],
+ "pages": [
+  {
+   "panel_ids": [
+    "P13",
+    "P14"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P13",
+     "lettering": "Translations helped set the first ones. But there are only so many translations, and there are a lot of knobs. We need far more equations."
+    },
+    {
+     "panel_id": "P14",
+     "lettering": "Luckily, there's one kind we have plenty of, and it's simple. Hide the next word, and guess it."
+    }
+   ]
+  }
+ ],
+ "lettering_mode": "baked hand-lettered balloon (PatrickHand) in panel image, D40"
+}

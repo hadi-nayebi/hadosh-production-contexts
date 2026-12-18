@@ -1,0 +1,42 @@
+{
+ "segment": "S3",
+ "panel_ids": [
+  "P6"
+ ],
+ "panel_count": 1,
+ "panel_images": [
+  {
+   "panel_id": "P6",
+   "image_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/PANEL-IMAGE/P6.png",
+   "provenance_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/PANEL-IMAGE/P6.provenance.txt",
+   "prompt_sha": "a45fc0151cf50d916912c0e704976f02e804d341c6b3df7c662730167b5bee88",
+   "image_sha": "c3163929514de2031abfc28fa3b234077e23501fe7b9de90d8c7eea9e6d71712",
+   "overlay_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/SEG-IMAGE/P6-lettered.png"
+  }
+ ],
+ "silent_panel_ids": [],
+ "pages": [
+  {
+   "panel_ids": [
+    "P6"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P6",
+     "lettering": "Some boats carry **goods**. Others are built for **sport** or **patrol**."
+    },
+    {
+     "panel_id": "P6",
+     "lettering": "A **cruise ship** and a **houseboat** both make room for people to **stay aboard**."
+    }
+   ],
+   "axis_labels": [
+    {
+     "panel_id": "P6",
+     "labels": []
+    }
+   ]
+  }
+ ],
+ "reused_draft_from": "PDF-SEG-IMAGE-U6S3-ravi-PROD"
+}

@@ -1,0 +1,44 @@
+{
+ "segment": "S7",
+ "panel_ids": [
+  "P15",
+  "P16"
+ ],
+ "panel_count": 2,
+ "panel_images": [
+  {
+   "panel_id": "P15",
+   "image_file": "plans/context/units/unit-12/push80-chain/P15.png",
+   "image_sha": "4f8523c6ab87c648abfc2258544cff7b8d8035853eea68a814a63a20d17514f4",
+   "source_image": "/home/hatch/workspace/scratch/push80/u12/img/15.webp",
+   "source_sha": "14fe2d7f0625682a85f3578493e64359fcf20c1ce4cb4f1f5569e134eb1c3d92"
+  },
+  {
+   "panel_id": "P16",
+   "image_file": "plans/context/units/unit-12/push80-chain/P16.png",
+   "image_sha": "3484310627b034c4f6ff82bd19d8bcdb3caeded156ded012a81658a2fa8d1c6a",
+   "source_image": "/home/hatch/workspace/scratch/push80/u12/img/16.webp",
+   "source_sha": "f2095df501b39beb088f5530450d27987bd84c7214fe2c68635e19e096df9ba8"
+  }
+ ],
+ "silent_panel_ids": [],
+ "pages": [
+  {
+   "panel_ids": [
+    "P15",
+    "P16"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P15",
+     "lettering": "Every page ever written already holds the answers. Each word is the answer for the words before it."
+    },
+    {
+     "panel_id": "P16",
+     "lettering": "And to guess the next word well, a model has to know how every word before it shapes the meaning."
+    }
+   ]
+  }
+ ],
+ "lettering_mode": "baked hand-lettered balloon (PatrickHand) in panel image, D40"
+}

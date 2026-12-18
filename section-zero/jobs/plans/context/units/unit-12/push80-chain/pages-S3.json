@@ -1,0 +1,57 @@
+{
+ "segment": "S3",
+ "panel_ids": [
+  "P7",
+  "P8",
+  "P9"
+ ],
+ "panel_count": 3,
+ "panel_images": [
+  {
+   "panel_id": "P7",
+   "image_file": "plans/context/units/unit-12/push80-chain/P7.png",
+   "image_sha": "eaf12fa92bf1ed119419a73649226049e80cf18fe01cf7f414f9104d97abb828",
+   "source_image": "/home/hatch/workspace/scratch/push80/u12/img/07.webp",
+   "source_sha": "90dccc170248c2ce94fd050141808723a55ab9e11bdfff75d5dee33929b0c02c"
+  },
+  {
+   "panel_id": "P8",
+   "image_file": "plans/context/units/unit-12/push80-chain/P8.png",
+   "image_sha": "62fe47ba846c8a9d2734fd333ca49086cb9cc297966386f8f87b3a163a309d86",
+   "source_image": "/home/hatch/workspace/scratch/push80/u12/img/08.webp",
+   "source_sha": "35a5d569a6348a518cffbd235c631bbc7f3f9a701b4dda9a7e46b77248e93f31"
+  },
+  {
+   "panel_id": "P9",
+   "image_file": "plans/context/units/unit-12/push80-chain/P9.png",
+   "image_sha": "162097438e02e4390ee8e0ec35071a74dd1087f3cf3e9ce87964e1683b09d29b",
+   "source_image": "/home/hatch/workspace/scratch/push80/u12/img/09.webp",
+   "source_sha": "174819703f44826c6eb48e73673bb85abb5f2d5369e14a87896f679d1d4bafaa"
+  }
+ ],
+ "silent_panel_ids": [],
+ "pages": [
+  {
+   "panel_ids": [
+    "P7",
+    "P8",
+    "P9"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P7",
+     "lettering": "It's still adding, but not one simple sum anymore. Every word takes a little from every word before it, and its direction keeps turning."
+    },
+    {
+     "panel_id": "P8",
+     "lettering": "Not every word lends the same amount. River lends a lot. \u201cThe\u201d lends almost nothing."
+    },
+    {
+     "panel_id": "P9",
+     "lettering": "And they don't look back just once. Again and again, each word looks back, and its meaning gets deeper."
+    }
+   ]
+  }
+ ],
+ "lettering_mode": "baked hand-lettered balloon (PatrickHand) in panel image, D40"
+}

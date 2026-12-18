@@ -1,0 +1,57 @@
+{
+ "segment": "S3",
+ "panel_ids": [
+  "P8",
+  "P9"
+ ],
+ "panel_count": 2,
+ "silent_panel_ids": [],
+ "pages": [
+  {
+   "panel_ids": [
+    "P8",
+    "P9"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P8",
+     "lettering": "No one **drew** these directions. A model learns them from translations: books, laws, websites, subtitles."
+    },
+    {
+     "panel_id": "P8",
+     "lettering": "**Millions of sentences**, said in multiple languages."
+    },
+    {
+     "panel_id": "P9",
+     "lettering": "Each pair is a **small equation** the directions have to satisfy. Like in algebra, one equation can't pin the unknowns down. **Millions** can."
+    },
+    {
+     "panel_id": "P9",
+     "lettering": "Training is that **solving**, and because languages lean so alike, each pair tightens many directions at once."
+    }
+   ],
+   "axis_labels": [
+    {
+     "panel_id": "P8",
+     "labels": []
+    },
+    {
+     "panel_id": "P9",
+     "labels": []
+    }
+   ]
+  }
+ ],
+ "panel_images": [
+  {
+   "panel_id": "P8",
+   "image_file": "plans/context/units/unit-09/push80-chain/P8.png",
+   "image_sha": "6831b719a67054d1fad4dd8b094d71f94b76c2089dcee55cc08dc917e62719b1"
+  },
+  {
+   "panel_id": "P9",
+   "image_file": "plans/context/units/unit-09/push80-chain/P9.png",
+   "image_sha": "f22eed30db26fbc2de9ce3ac2f2e2858b07b6f47646d7330c5983eb17013c128"
+  }
+ ]
+}

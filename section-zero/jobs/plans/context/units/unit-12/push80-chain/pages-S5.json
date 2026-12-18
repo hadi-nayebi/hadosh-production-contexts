@@ -1,0 +1,44 @@
+{
+ "segment": "S5",
+ "panel_ids": [
+  "P11",
+  "P12"
+ ],
+ "panel_count": 2,
+ "panel_images": [
+  {
+   "panel_id": "P11",
+   "image_file": "plans/context/units/unit-12/push80-chain/P11.png",
+   "image_sha": "33ac93ba4f374ed15b5e551f7cb9672f6c755956ad3fbe53ae84810ef37a4805",
+   "source_image": "/home/hatch/workspace/scratch/push80/u12/img/11.webp",
+   "source_sha": "a537e606af618fa8cda3437cce5644fee2980186b61684a80ef8dff31492748e"
+  },
+  {
+   "panel_id": "P12",
+   "image_file": "plans/context/units/unit-12/push80-chain/P12.png",
+   "image_sha": "08e27debbc49d3b9fca494e165b9f693b96812bf77fcde9de31c5a94c83452f6",
+   "source_image": "/home/hatch/workspace/scratch/push80/u12/img/12.webp",
+   "source_sha": "bf66bbd51f422369b2be10461ca9d175a572b5ddf1664e5e54cfe61958260720"
+  }
+ ],
+ "silent_panel_ids": [],
+ "pages": [
+  {
+   "panel_ids": [
+    "P11",
+    "P12"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P11",
+     "lettering": "Remember the context window, everything the model is reading right now? That's how far a word can look back. Every word in your prompt borrows from every word before it."
+    },
+    {
+     "panel_id": "P12",
+     "lettering": "But how much should each word lend, and to which? That's a whole new set of knobs to set."
+    }
+   ]
+  }
+ ],
+ "lettering_mode": "baked hand-lettered balloon (PatrickHand) in panel image, D40"
+}

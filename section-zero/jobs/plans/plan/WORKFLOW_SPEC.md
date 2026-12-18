@@ -506,3 +506,29 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "What is the main blocker to keep jobs moving" 18:28 (r-2030)
   - where: bottleneck list; pass-2 approval route; claim-deadline (D64) picker
   - prove: `blocker queue falling in fresh git; approvals done by lanes in parallel; idle other-side lanes claim past-deadline rounds (run_by_other_side recorded)`
+
+## BLOCKED / BYPASS / PDF PUSH80 / ZERO BOTTLENECK (22:04-23:33)
+- **R-109** Clear every blocked object continuously, no excuses: root-cause and clear each BLOCKED/HELD/stuck item the wake it is seen; only named Hadi gates stay
+  - Hadi: "What is the blocker and how we are going to solve the blocker I don't ask for excuses" 22:08 (r-2095); "Your fucking job is to continue resolving blocked objects" 22:10 (r-2097)
+  - where: sprint/lane wakeups; blocked census before/after
+  - prove: `blocked count falls to named Hadi gates only each wake, census recomputed from fresh git`
+- **R-110** Approval deadline / bypass: pass-2 owed >=30m may be approved by any non-maker, non-input-producer lane; a non-participating collaborator is bypassed
+  - Hadi: "if it doesn't do its job then we are going to ignore it... we will bypass it. And we will fire it" 22:11 (r-2093)
+  - where: core/jobs/mint_critique.py --fallback; lane_wake offers
+  - prove: `planted gate passes and a real late pass-2 is approved by fallback lane, recorded in instance`
+- **R-111** All unit PDFs U6-U14 to honest 80 within one hour for Hadi approval, story order, real scores
+  - Hadi: "I want PDFs in the next one hour... All PDFs for all units" 22:29 (r-2107); U6 keep dark 23:33
+  - where: context/units/unit-NN push80 PDFs; STAMP80
+  - prove: `nine PDFs in fresh git, non-maker scores >=80 each, Hadi stamps in story order`
+- **R-112** Zero bottlenecks, deliver on time sole purpose; competing report work pauses for a deadline
+  - Hadi: "Your core responsibility is to leave zero bottlenecks... deliver on time" 22:32; "Pause the report jobs until 23:30" 22:35
+  - where: AGENTS/SOUL; sprint allocation; deadline mode
+  - prove: `deadline mode gate refuses competing work; bottleneck queues at zero or named Hadi gate at delivery`
+- **R-113** PDFs made only by graduated jobs in chain order; shortcuts disclosed, records landed
+  - Hadi: "Are you going to use the jobs that you graduated to make the PDFs?" 22:37 (r-2115)
+  - where: graduated PDF types; production instances
+  - prove: `each delivered PDF traces to graduated-type instances passing their checks, no undisclosed off-chain step`
+- **R-114** Best output carries forward: test rounds update the unit draft Hadi sees, not side copies
+  - Hadi: "Has there been any update in the PDF so far during the previous runs weren't the minted jobs supposed to do the same thing?" 22:39 (r-2116)
+  - where: mint inputs; unit draft pointer; ASSEMBLE/RAISE10
+  - prove: `mint gate requires best-so-far input; passing round updates unit draft pointer in fresh git`

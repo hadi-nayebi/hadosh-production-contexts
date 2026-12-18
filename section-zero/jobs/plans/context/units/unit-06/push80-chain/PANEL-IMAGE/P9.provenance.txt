@@ -1,0 +1,10 @@
+panel: P9
+beats: ['B064']
+prompt: /home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/PANEL-IMAGE/P9.prompt.txt
+prompt_sha: 707fdeae2d41cfb29be8da168e19f0094080e29a01a893b3d35501ee3f5ca69e
+model: media-generation image_gen (Meta), 1600x900, LANCZOS upscale to 1920x1080
+seed_or_id: media-generation-comic-book-panel-for-a-science-0-8874cd58-c433-4e3d-b826-51bf5758e479.webp
+plan_row: push80 U6 (Hadi 2026-12-17 22:29)
+cite: PDF_IMAGE_PROMPT.md stable prompt (no-text variant; labels overlaid at SEG-IMAGE)
+source_webp_sha: 0f4c0da51fa854a09e536c3c01f7cbeae6a3e551ece6cd0c64b48066fac30b10
+image_sha: db2fb854de57f5aa3a0d46d6dc4623de2ff84895fc69b735d8cd43696b3388c6

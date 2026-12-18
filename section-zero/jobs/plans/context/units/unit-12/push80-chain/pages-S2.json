@@ -1,0 +1,57 @@
+{
+ "segment": "S2",
+ "panel_ids": [
+  "P4",
+  "P5",
+  "P6"
+ ],
+ "panel_count": 3,
+ "panel_images": [
+  {
+   "panel_id": "P4",
+   "image_file": "plans/context/units/unit-12/push80-chain/P4.png",
+   "image_sha": "0a27699cce1c9858dd54bbfd47711b0745474b94c03fcc42f43300ccea931bd3",
+   "source_image": "/home/hatch/workspace/scratch/push80/u12/img/04.webp",
+   "source_sha": "75c800e7b1ccc5dfed98218c5ce4c5d11e6901599ed51a110245b0bea78912d0"
+  },
+  {
+   "panel_id": "P5",
+   "image_file": "plans/context/units/unit-12/push80-chain/P5.png",
+   "image_sha": "5f20a7fccaf66b0a0a48f1061740886d48c19cbd818cea974454b3a273006983",
+   "source_image": "/home/hatch/workspace/scratch/push80/u12/img/05.webp",
+   "source_sha": "8c40bc2416b3d71cf18d506715ade3478b3bc5ed0ee834c3f67aa56cded35b59"
+  },
+  {
+   "panel_id": "P6",
+   "image_file": "plans/context/units/unit-12/push80-chain/P6.png",
+   "image_sha": "609f011e28954d44d522722ea80e733de5ef37eb81cdce9723a74c7d1135039a",
+   "source_image": "/home/hatch/workspace/scratch/push80/u12/img/06.webp",
+   "source_sha": "51074de9b6edb25d21bd22d73bac1164b455274e7ee6afeb38331db7d9677f12"
+  }
+ ],
+ "silent_panel_ids": [],
+ "pages": [
+  {
+   "panel_ids": [
+    "P4",
+    "P5",
+    "P6"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P4",
+     "lettering": "We never mix these up, because we read every word in its context."
+    },
+    {
+     "panel_id": "P5",
+     "lettering": "So the words before bank have to change what it means. And the only thing they have is their direction."
+    },
+    {
+     "panel_id": "P6",
+     "lettering": "Bank borrows some of theirs. River pulls it toward water. Cash pulls it toward money."
+    }
+   ]
+  }
+ ],
+ "lettering_mode": "baked hand-lettered balloon (PatrickHand) in panel image, D40"
+}

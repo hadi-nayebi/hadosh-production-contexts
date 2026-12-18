@@ -1,0 +1,64 @@
+{
+ "segment": "S1",
+ "panel_ids": [
+  "P1",
+  "P2"
+ ],
+ "panel_count": 2,
+ "panel_images": [
+  {
+   "panel_id": "P1",
+   "image_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/PANEL-IMAGE/P1.png",
+   "provenance_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/PANEL-IMAGE/P1.provenance.txt",
+   "prompt_sha": "4bb62aeed64b9ac36fd28e8d909cf01875918b015d0ea5b0cabae88430c3a194",
+   "image_sha": "2dabfcaff713d17b00f4c59a0d4c65d571482c79cd0ceca8ce2ce4dbecb6a0ff",
+   "overlay_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/SEG-IMAGE/P1-lettered.png"
+  },
+  {
+   "panel_id": "P2",
+   "image_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/PANEL-IMAGE/P2.png",
+   "provenance_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/PANEL-IMAGE/P2.provenance.txt",
+   "prompt_sha": "322ead8086a5e972c8b458cfbc746b6f580e758a0de9b9c74d7b3b12b6eccc96",
+   "image_sha": "9f1c5fcd392c73e180ecc1950d4824a47ad2134a732591b36c33a20079814bad",
+   "overlay_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/SEG-IMAGE/P2-lettered.png"
+  }
+ ],
+ "silent_panel_ids": [],
+ "pages": [
+  {
+   "panel_ids": [
+    "P1",
+    "P2"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P1",
+     "lettering": "Our workshop map had a **limit**."
+    },
+    {
+     "panel_id": "P1",
+     "lettering": "The houseboat and the cutter came close on **size, age, and speed**."
+    },
+    {
+     "panel_id": "P2",
+     "lettering": "One was designed to be a **home**. The other was built to patrol."
+    },
+    {
+     "panel_id": "P2",
+     "lettering": "Where could we put that **difference** on our three axes?"
+    }
+   ],
+   "axis_labels": [
+    {
+     "panel_id": "P1",
+     "labels": []
+    },
+    {
+     "panel_id": "P2",
+     "labels": []
+    }
+   ]
+  }
+ ],
+ "reused_draft_from": "PDF-SEG-IMAGE-U6S1-ravi-R4-R"
+}

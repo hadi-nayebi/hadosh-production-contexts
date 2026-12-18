@@ -1,16 +1,16 @@
-prompt: image-to-image from composition_ref exact layout, one painted graphic-novel panel 1920x1080, warm sunlit workshop blurred windows, wooden table, cream tray mint rim lower half, teal wire grid plane upper-middle, rowboat miniature upper-left, houseboat miniature centre four blue portholes, bent rod centre-left, brown book left, vase on stool right, ink outlines cel tones one warm light contact shadows, balloon/card/SPEED label removed calm zones, no text letters numbers, nothing added removed or moved
+prompt: image-to-image from composition_ref (1920x1080): Use the first image as the exact layout guide and redraw it freshly as ONE single painted graphic-novel illustration, warm workshop, blurred tall windows, wooden table, cream tray teal rim lower centre, brown book left, plain paper card far left, floating rowboat upper left, houseboat centre teal roof four portholes, translucent teal wireframe grid plane extending right, L-shaped axis bracket, thin vertical rod with arrowhead at tray centre; ink outlines cel tones warm palette one shared window light contact shadows; remove speech balloon, readout card and every word/letter/number/label, calm empty zones; no text, no people, no animals, nothing added/removed/moved besides balloon/card/lettering; one continuous scene, no split/inset/borders/seams
 model: Muse media.image_gen (image model, no model name exposed to worker)
-seed_or_id: af92ab9f-a047-4ff4-a743-8ad8526e1eda
-plan_row: PDF-PANEL-IMAGE-u4p2-P3-noema-CAL3
-cite: plans/context/units/unit-04-APPROVED-v7.pdf page 2 panel P3 via plans/context/units/panel-refs/u4p2-P3-ref.png
+seed_or_id: 2216e3d7-7a89-4fae-b282-811490c74197
+plan_row: PDF-PANEL-IMAGE-u4p2-P3-noema-CAL3 P3 unit-04 page 2
+cite: plans/context/units/unit-04-APPROVED-v7.pdf page 2 panel P3 via composition_ref crop
 ref_kind: approved_panel
 composition_ref: plans/context/units/panel-refs/u4p2-P3-ref.png
 composition_ref_sha: 63da20357a2614bdc469f143990b3d71e0135bfd3d129303398bf62062f5cdf6
-plate_sha: 5af656a6574199459d4073a6a4485c7aa13c2fe2302a7005b62bb044155f1dc7
-image_sha: 198b50255ec7e31073a301a22e2ab19a2c3cfc3234826b2a34ef58337be7f462
+plate_sha: 010f7ba21cc6b2b2d86abc9f9fde1a34ebb53a27812e69d06f08032ffc70360b
+image_sha: 127f9b85a4c178b7438e95a52ec7eff353b24db0e09d23c7609f518845099f1d
 counted_overlays: []
 count_key: rig_arrow_count
 prompt_strike: []
 standards_file: plans/context/STANDARDS.draft.json
 standards_sha: cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d
-overlay: balloon + [6, 2, 3] card + SPEED up-arrow label/rod composited from approved pixels (cream/ink mask boxes scaled to 1920x1080, hole-filled dilated feathered), union mask P3-mask.png
+overlay: balloon + [6, 2, 3] card composited from approved pixels (cream component mask hole-filled dilated feathered, ref scaled 1920x1080), SPEED label ink strokes only, union mask P3-mask.png

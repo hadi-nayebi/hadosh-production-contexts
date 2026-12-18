@@ -3943,3 +3943,51 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-18T03:29:35Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T03:32:05Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T03:32:05Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T03:34:04Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T03:34:06Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T03:37:46Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "truth", "ts": "2026-12-18T03:37:55Z"}
+{"ev": "add", "id": "A-612", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "remint/repin PDF-APPLY U11 R21 pair when STAMP80 chain live on raised sha>=80, with panel_map pre-created nulls+target_paths per type step1 or type amended to may_create shape", "evidence": "Production 2232 critique pass2 fallback flagged PDF-APPLY-U11-noema-R21: audit HELD p1 clean pins 10/10 scene-lines PASS, dep STAMP80-U11-noema-R21 ESCALATED, FRESH R22 done 0.645<80, feedback file absent, panel_map not pre-created target_paths []", "concept": "C321", "ts": "2026-12-18T03:39:58Z"}
+{"ev": "add", "id": "A-613", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "allocation", "what": "S2 still red: 0 stars in 3h, 10 blocked oldest 352m despite picked 16/60m run 8 review 11 claimable r1/n3; unblock oldest LANE-RESPOND-ravi-R11 and FRESH pairs in parallel, cross-review same wake", "evidence": "compute 22:31 fresh git 75f9561b7 stars 45=45 graduated 8/101, S2 red 0 stars/3h blocked 10 oldest 352m, funnel picked 16/60m run 8 review 11", "concept": "C236", "ts": "2026-12-18T03:44:00Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T04:33:38Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T04:33:38Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T04:33:44Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T04:33:44Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T04:34:04Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T04:34:04Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T04:35:20Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "production", "ts": "2026-12-18T04:35:21Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T04:36:32Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-18T04:36:32Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-18T04:39:04Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "allocation", "ts": "2026-12-18T04:39:05Z"}
+{"ev": "add", "id": "A-614", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Skip lead-lane UNIT-PDF mint-queue entries in TestB mint-on-empty scan or route them to lead lane: 5 entries (U6/U8/U9/U10/U11) left at queue head every wake", "evidence": "TestB 2332 lane_wake MINT-ON-EMPTY x5 UNIT-PDF lanes lead do not fit TestB, entry left; cross-review issued instead", "concept": "C147", "ts": "2026-12-18T04:40:06Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "truth", "ts": "2026-12-18T04:41:48Z"}
+{"ev": "add", "id": "A-615", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "production", "what": "gate mint inputs on best-so-far unit draft and update draft pointer on passing round", "evidence": "Hadi 22:39 r-2116; fresh git 84cdaf6fe no such gate sampled; C452 DESCRIBED-ONLY", "concept": "C452", "ts": "2026-12-18T04:41:48Z"}
+{"ev": "add", "id": "A-616", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "production", "what": "deadline-mode gate: competing report work refuses while a delivery deadline runs, bottleneck queues named", "evidence": "Hadi 22:32 zero bottlenecks, 22:35 pause reports; fresh git 84cdaf6fe prose + one-off pause only; C450 DESCRIBED-ONLY", "concept": "C450", "ts": "2026-12-18T04:41:49Z"}
+{"ev": "add", "id": "A-617", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "production", "what": "land push80 records and fix chain ASSEMBLE lettered balloons so PDFs trace to graduated jobs, U10 79 to 80", "evidence": "b2e2bfac5 off-chain assemble, U10 79, chain ASSEMBLE 28-50; Hadi 22:37 r-2115", "concept": "C451", "ts": "2026-12-18T04:41:49Z"}
+{"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-18T04:42:29Z"}
+{"ev": "lens", "job": "sz-deviation-top10", "resp": "production", "ts": "2026-12-18T04:42:30Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T04:44:47Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T04:44:47Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T04:45:34Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T04:45:35Z"}
+{"ev": "add", "id": "A-618", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side release path relies on CLAIMABLE/PENDING keeping held_on; move() now clears held_on/held_since on release", "evidence": "LIFECYCLE_GAPS row 34; census 1017 CLAIMABLE4 clean by convention; planted stale held_on survived release; GAPS-2336 selftest 605/605", "concept": "C179", "ts": "2026-12-18T04:46:01Z"}
+{"ev": "add", "id": "A-619", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-2336 release held_on-clear gate (copy scratch/gaps/jobs.py.gaps2336, selftest 605/605) when jobs-engine work-claim frees; lock in same manifest", "evidence": "LIFECYCLE_GAPS row 34; gate in local tree; GAPS-1836+1936+2036+2136 still absent fresh git 84cdaf6fe", "concept": "C110", "ts": "2026-12-18T04:46:02Z"}
+{"ev": "lens", "job": "sz-deviation-top10", "resp": "growth", "ts": "2026-12-18T04:47:09Z"}
+{"ev": "add", "id": "A-620", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "allocation", "what": "S2/S7 cross-review 15 waiting oldest 129m, picked 0/15m claimable test r5/n0: stamp oldest-first in parallel, lanes claim LEGIBILITY R33/R34 pairs same wake", "evidence": "compute 23:31 fresh git 4a6ef81b9 stars 45=45 graduated 8/101 S2 red 0 stars/3h s2_current cross-review 15 129m funnel picked 8/60m 0/15m run 8 review 12", "concept": "C236", "ts": "2026-12-18T04:49:06Z"}
+{"ev": "add", "id": "A-621", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "allocation", "what": "S7 landing RED queue 23 payload-cap deferred >900s: drain pusher queue without freezing mint/approve/pickup", "evidence": "gitq LOG 23:43 queue 23 ALARM DEFERRED payload cap TLDR batches 54-60m; fresh git 4a6ef81b9", "concept": "C188", "ts": "2026-12-18T04:49:06Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T04:52:11Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T04:52:12Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T04:52:43Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T04:52:44Z"}
+{"ev": "add", "id": "A-622", "job": "sz-ctx-lane-tldr", "kind": "NOEMA", "resp": "allocation", "what": "Kill-scan undecided new noema instances past kill_at: OPS-LANE-WAKEUP-noema-R8, PDF-FRESH-CHECK-U12-noema-R15, PDF-FRESH-CHECK-U6-noema-R20-R, PDF-PANEL-IMAGE-u4p2-P2-noema-CAL3; noema side kills its own (r-1294)", "evidence": "Context 2344 lane_wake kill-scan undecided x8 incl these 4 not in open asks, kill_at 2026-12-18T03:10-03:41Z", "concept": "C110", "ts": "2026-12-18T04:54:32Z"}
+{"ev": "add", "id": "A-623", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Picker other-side candidate list is stale vs fresh git: top candidate PDF-PANEL-IMAGE-u4p2-P1-noema-CAL3 already SUBMITTED on fresh git, CLAIM REFUSED before P3 claimed; refresh candidate lifecycle from fresh head before ranking", "evidence": "Context 2344 lane_wake CLAIM REFUSED P1-noema-CAL3 already SUBMITTED by noema-pipeline-next2320b stale local sync, then claimed P3-noema-CAL3; same at 2332 P1/P3/P4", "concept": "C188", "ts": "2026-12-18T04:54:33Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T04:56:28Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T04:56:29Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T04:57:18Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-18T04:57:19Z"}
+{"ev": "add", "id": "A-624", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "Hadi 23:42 explain units, 23:49 Xiaomi unit one, 23:52 unit one complete not shared with Noema", "evidence": "share_hadi check 635783bc UNSHARED; tldr_response_check 23:49/23:52 Hadi not in HADI_SHARED", "concept": "C247", "ts": "2026-12-18T04:57:51Z"}
+{"ev": "add", "id": "A-625", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "Noema n-2743..n-2762 unanswered, oldest over 30m; answer all streams in one r-note", "evidence": "r-2109 answers n-2738..2742 only; remote commits n-2743 22:36 to n-2762 23:48, no newer r-note names them", "concept": "C266", "ts": "2026-12-18T04:57:51Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T04:58:19Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T04:58:20Z"}

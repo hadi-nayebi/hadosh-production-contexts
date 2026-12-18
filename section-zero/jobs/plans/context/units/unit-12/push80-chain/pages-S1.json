@@ -1,0 +1,57 @@
+{
+ "segment": "S1",
+ "panel_ids": [
+  "P1",
+  "P2",
+  "P3"
+ ],
+ "panel_count": 3,
+ "panel_images": [
+  {
+   "panel_id": "P1",
+   "image_file": "plans/context/units/unit-12/push80-chain/P1.png",
+   "image_sha": "1126cd48ea4163e00d13730681c850f0fe3a33ba82f9d090755675df573a90eb",
+   "source_image": "/home/hatch/workspace/scratch/push80/u12/img/01.webp",
+   "source_sha": "e3af9104e3031a5a579249d53b694104ba51e995812dd8f883ec6c310940beb6"
+  },
+  {
+   "panel_id": "P2",
+   "image_file": "plans/context/units/unit-12/push80-chain/P2.png",
+   "image_sha": "46db35cfb578b25565de3c58d8f9ecd800a68e29bcd2e7038ed950d76d71dcc0",
+   "source_image": "/home/hatch/workspace/scratch/push80/u12/img/02.webp",
+   "source_sha": "c71c0d30a92b0166c5e99df398d35d6903d746d810efeffa2b6b6277d867574c"
+  },
+  {
+   "panel_id": "P3",
+   "image_file": "plans/context/units/unit-12/push80-chain/P3.png",
+   "image_sha": "78537745cd7dc14d4c69dfb44336dd19fca9b4977de0345ec533cd9f7d7c6a10",
+   "source_image": "/home/hatch/workspace/scratch/push80/u12/img/03.webp",
+   "source_sha": "435d9b1f08c928f0759c1fdf73b477e4f30e7c38e81c61164bda514d88a2923d"
+  }
+ ],
+ "silent_panel_ids": [],
+ "pages": [
+  {
+   "panel_ids": [
+    "P1",
+    "P2",
+    "P3"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P1",
+     "lettering": "Language is tricky. Some words are spelled the same, but mean different things. Take bank."
+    },
+    {
+     "panel_id": "P2",
+     "lettering": "The river rose over its bank. She paid the cash into the bank."
+    },
+    {
+     "panel_id": "P3",
+     "lettering": "On its own, bank brings the same direction to both. Add it the way we have so far, and the two sentences can't tell their banks apart."
+    }
+   ]
+  }
+ ],
+ "lettering_mode": "baked hand-lettered balloon (PatrickHand) in panel image, D40"
+}

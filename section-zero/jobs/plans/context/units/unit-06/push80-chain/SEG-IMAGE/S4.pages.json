@@ -1,0 +1,108 @@
+{
+ "segment": "S4",
+ "panel_ids": [
+  "P7",
+  "P8",
+  "P9",
+  "P10"
+ ],
+ "panel_count": 4,
+ "panel_images": [
+  {
+   "panel_id": "P7",
+   "image_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/PANEL-IMAGE/P7.png",
+   "provenance_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/PANEL-IMAGE/P7.provenance.txt",
+   "prompt_sha": "c0e0e612d7af74279dae043a805bd7df12f941664358727dd039fc0911f7643b",
+   "image_sha": "93937604e263f1f786e1d43a764f469ec360038839b7c5016413e2c21cffe198",
+   "overlay_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/SEG-IMAGE/P7-lettered.png"
+  },
+  {
+   "panel_id": "P8",
+   "image_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/PANEL-IMAGE/P8.png",
+   "provenance_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/PANEL-IMAGE/P8.provenance.txt",
+   "prompt_sha": "e7c32d07afc8da71df322187c2c96a0295c7a3ece04da5f039cdbf30b911e4ca",
+   "image_sha": "588ad109447a3caee5d4870046423a6cf2c29130622fe63e114bd23e482b9ee5",
+   "overlay_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/SEG-IMAGE/P8-lettered.png"
+  },
+  {
+   "panel_id": "P9",
+   "image_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/PANEL-IMAGE/P9.png",
+   "provenance_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/PANEL-IMAGE/P9.provenance.txt",
+   "prompt_sha": "707fdeae2d41cfb29be8da168e19f0094080e29a01a893b3d35501ee3f5ca69e",
+   "image_sha": "db2fb854de57f5aa3a0d46d6dc4623de2ff84895fc69b735d8cd43696b3388c6",
+   "overlay_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/SEG-IMAGE/P9-lettered.png"
+  },
+  {
+   "panel_id": "P10",
+   "image_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/PANEL-IMAGE/P10.png",
+   "provenance_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/PANEL-IMAGE/P10.provenance.txt",
+   "prompt_sha": "6d6db9ece0e55481add6fb6f0d17e3de602c085c6d0b5765bfbbe99e71dbc3a8",
+   "image_sha": "cf275bff6cc6f2b04d0ea5282e597cf87a4cd8f7b9ec1945f6deaca8f57a92e2",
+   "overlay_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/SEG-IMAGE/P10-lettered.png"
+  }
+ ],
+ "silent_panel_ids": [],
+ "pages": [
+  {
+   "panel_ids": [
+    "P7",
+    "P8",
+    "P9",
+    "P10"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P7",
+     "lettering": "Look at the **houseboat**."
+    },
+    {
+     "panel_id": "P7",
+     "lettering": "That little step from the tip of **boatness** sets it apart. Where does that direction come from?"
+    },
+    {
+     "panel_id": "P8",
+     "lettering": "Let's take a copy of that little step back to the **common origin**."
+    },
+    {
+     "panel_id": "P8",
+     "lettering": "As the copy grows, it still points the **same way**."
+    },
+    {
+     "panel_id": "P9",
+     "lettering": "That step points toward the **idea of a house**."
+    },
+    {
+     "panel_id": "P9",
+     "lettering": "It is part of what makes the houseboat a **boat you can live on**."
+    },
+    {
+     "panel_id": "P10",
+     "lettering": "As we draw closer, the house arrow resolves into a **cluster**."
+    },
+    {
+     "panel_id": "P10",
+     "lettering": "The direction we followed was its **average**."
+    }
+   ],
+   "axis_labels": [
+    {
+     "panel_id": "P7",
+     "labels": []
+    },
+    {
+     "panel_id": "P8",
+     "labels": []
+    },
+    {
+     "panel_id": "P9",
+     "labels": []
+    },
+    {
+     "panel_id": "P10",
+     "labels": []
+    }
+   ]
+  }
+ ],
+ "reused_draft_from": "PDF-SEG-IMAGE-U6S4-ravi-PROD"
+}

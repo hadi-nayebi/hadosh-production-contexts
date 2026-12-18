@@ -1,6 +1,6 @@
 {
- "t": "2026-12-17T21:26-05:00",
- "source": "sz-deviation-top10 round 18; DONE 0/10, deviation 289/446 +1 vs round17, order kept; Noema keep-order stands, C415 refill-first",
+ "t": "2026-12-17T23:44-05:00",
+ "source": "sz-deviation-top10 round 19; C417 DONE round18, C415 refills; deviation 295/452 +7 vs round18; no new Noema list (n-2760 pipeline), order kept",
  "hadi_gated_excluded": [
   "C223",
   "C018"
@@ -13,7 +13,6 @@
   "C037",
   "C165",
   "C172",
-  "C417",
   "C413",
   "C414",
   "C415",

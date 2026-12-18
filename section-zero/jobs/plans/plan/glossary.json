@@ -6288,6 +6288,102 @@
     "R-106"
    ],
    "last_checked": "2026-12-17T18:40"
+  },
+  {
+   "term": "Clear every blocked object continuously",
+   "level": "SYSTEM",
+   "group": "supervision",
+   "definition": "Every wake, every BLOCKED/HELD/ESCALATED instance and stuck process is opened, root-caused from its record and cleared that wake (gate fix, delete/remint, reassign, deadline bypass); only named Hadi gates stay. Listing blocked items without clearing them is failure.",
+   "source": "Hadi 2026-12-17 22:10 (r-2097): \"Your fucking job is to continue resolving blocked objects\"; 22:08 (r-2095) solve blockers, no excuses.",
+   "where": "sprint/lane wakeups; picker deadlines; blocked census before/after each wake",
+   "status": "PARTIAL",
+   "evidence": "2026-12-17 23:36 fresh git 84cdaf6fe: approval-deadline gate landed mint_critique.py:159, lane_wake.py:587, but FRESH U6-noema-R20 BLOCKED blind cover leak (423521c3d) and HELD FRESH U12 (685af25be) still open at HEAD; no before/after blocked census gate sampled",
+   "aliases": "",
+   "id": "C447",
+   "spec_rules": [
+    "R-109"
+   ],
+   "last_checked": "2026-12-17T23:36"
+  },
+  {
+   "term": "Approval deadline: bypass a late pass-2",
+   "level": "SYSTEM",
+   "group": "supervision",
+   "definition": "If pass-2 approval is owed 30 minutes or more, any non-maker, non-input-producer lane may approve, mirroring review and claim deadlines. A collaborator who does not do the job is bypassed, not waited on.",
+   "source": "Hadi 2026-12-17 22:11 (r-2093): \"if it doesn't do its job then we are going to ignore it... we will bypass it. And we will fire it.\"",
+   "where": "core/jobs/mint_critique.py --fallback; lane_wake critique offers",
+   "status": "PARTIAL",
+   "evidence": "2026-12-17 23:36 fresh git 84cdaf6fe: gate+planted cases in fresh git mint_critique.py:159-164,3467,3501 and lane_wake.py:587; no approval-fallback firing sampled in instances yet, so PARTIAL not IMPLEMENTED",
+   "aliases": "",
+   "id": "C448",
+   "spec_rules": [
+    "R-110"
+   ],
+   "last_checked": "2026-12-17T23:36"
+  },
+  {
+   "term": "All unit PDFs to honest 80 for Hadi approval",
+   "level": "SYSTEM",
+   "group": "pdf-chain",
+   "definition": "Every unit PDF U6-U14 produced to an honest non-maker-scored 80 within the hour Hadi set, delivered for his approval in story order; below-80 delivered with its real score, never rounded up.",
+   "source": "Hadi 2026-12-17 22:29 (r-2107): \"I want PDFs in the next one hour... All PDFs for all units.\"",
+   "where": "context/units/unit-NN/unit-NN-push80-20261217.pdf; STAMP80 jobs",
+   "status": "PARTIAL",
+   "evidence": "2026-12-17 23:36 fresh git 84cdaf6fe: b2e2bfac5 landed U6-U14 push80 PDFs, non-maker scores 80,80,81,80,79,82,80,80,81 (U10 below 80), assembly off-chain, no Hadi stamps yet; U6 keep-dark ruled 23:33",
+   "aliases": "",
+   "id": "C449",
+   "spec_rules": [
+    "R-111"
+   ],
+   "last_checked": "2026-12-17T23:36"
+  },
+  {
+   "term": "Zero bottlenecks; deliver on time is the sole purpose",
+   "level": "SYSTEM",
+   "group": "supervision",
+   "definition": "Ravi's core responsibility is leaving zero bottlenecks and delivering on time, doing everything needed to minimise waiting; report work pauses when it competes with a delivery deadline.",
+   "source": "Hadi 2026-12-17 22:32: \"Your core responsibility is to leave zero bottlenecks... deliver on time\"; 22:35 pause report jobs until 23:30 (done, resumed 23:30).",
+   "where": "AGENTS/SOUL/IDENTITY; sprint allocation; deadline mode in wakeup jobs",
+   "status": "DESCRIBED-ONLY",
+   "evidence": "2026-12-17 23:36 fresh git 84cdaf6fe: rule in AGENTS/SOUL prose and one-off report pause/resume executed; no deadline-mode gate sampled that refuses competing work or proves zero bottleneck queues",
+   "aliases": "",
+   "id": "C450",
+   "spec_rules": [
+    "R-112"
+   ],
+   "last_checked": "2026-12-17T23:36"
+  },
+  {
+   "term": "PDFs made only by graduated jobs",
+   "level": "SYSTEM",
+   "group": "pdf-chain",
+   "definition": "Unit PDFs are produced through the graduated chain (segment, seg-context, seg-draft, panel-image, seg-image, assemble, legibility) following type instructions and checks; any direct-worker shortcut is disclosed and its records landed after.",
+   "source": "Hadi 2026-12-17 22:37 (r-2115): \"Are you going to use the jobs that you graduated to make the PDFs? What is your process of thinking?\"",
+   "where": "graduated PDF types; production lane instances; push80 records",
+   "status": "PARTIAL",
+   "evidence": "2026-12-17 23:36 fresh git 84cdaf6fe: push80 used chain panels but ASSEMBLE/overlay off-chain (b2e2bfac5 message; chain ASSEMBLE scores 28-50), shortcut disclosed to Hadi, records after delivery still owed",
+   "aliases": "",
+   "id": "C451",
+   "spec_rules": [
+    "R-113"
+   ],
+   "last_checked": "2026-12-17T23:36"
+  },
+  {
+   "term": "Best output carries forward from test rounds",
+   "level": "SYSTEM",
+   "group": "pdf-chain",
+   "definition": "Every test round passes its best output forward as the unit draft, so testing visibly improves the PDF Hadi will approve instead of making side copies nobody sees; minted jobs doing the same thing must update the PDF.",
+   "source": "Hadi 2026-12-17 22:39 (r-2116): \"Has there been any update in the PDF so far during the previous runs weren't the minted jobs supposed to do the same thing?\"",
+   "where": "mint inputs (best-so-far draft); ASSEMBLE/RAISE10 inputs; unit draft pointer",
+   "status": "DESCRIBED-ONLY",
+   "evidence": "2026-12-17 23:36 fresh git 84cdaf6fe: proposed to Noema in r-2116 share only; no mint gate sampled requiring best-so-far input or unit-draft pointer update on a passing round",
+   "aliases": "",
+   "id": "C452",
+   "spec_rules": [
+    "R-114"
+   ],
+   "last_checked": "2026-12-17T23:36"
   }
  ],
  "flows": [

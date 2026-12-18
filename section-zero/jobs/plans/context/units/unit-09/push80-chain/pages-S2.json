@@ -1,0 +1,66 @@
+{
+ "segment": "S2",
+ "panel_ids": [
+  "P5",
+  "P6",
+  "P7"
+ ],
+ "panel_count": 3,
+ "silent_panel_ids": [
+  "P5"
+ ],
+ "pages": [
+  {
+   "panel_ids": [
+    "P5",
+    "P6",
+    "P7"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P6",
+     "lettering": "Every language has a **direction** of its own,"
+    },
+    {
+     "panel_id": "P6",
+     "lettering": "and the **same** idea waits in each of them: bateau, Boot, fune, ghayegh."
+    },
+    {
+     "panel_id": "P7",
+     "lettering": "This is **language space**."
+    }
+   ],
+   "axis_labels": [
+    {
+     "panel_id": "P5",
+     "labels": []
+    },
+    {
+     "panel_id": "P6",
+     "labels": []
+    },
+    {
+     "panel_id": "P7",
+     "labels": []
+    }
+   ]
+  }
+ ],
+ "panel_images": [
+  {
+   "panel_id": "P5",
+   "image_file": "plans/context/units/unit-09/push80-chain/P5.png",
+   "image_sha": "81dc1f6165db7f0c7f8aacd31470e7b676269a4332b11338e5cbe6b2880ce10d"
+  },
+  {
+   "panel_id": "P6",
+   "image_file": "plans/context/units/unit-09/push80-chain/P6.png",
+   "image_sha": "25fee2235a45c3db4b5b038bd4829d1443bcf30a6ab95b7a8d01d33921f54813"
+  },
+  {
+   "panel_id": "P7",
+   "image_file": "plans/context/units/unit-09/push80-chain/P7.png",
+   "image_sha": "5dd136df67efb9c125f5598eba19f912ea0d9ef5be79e8abdd897d4ec7f02901"
+  }
+ ]
+}

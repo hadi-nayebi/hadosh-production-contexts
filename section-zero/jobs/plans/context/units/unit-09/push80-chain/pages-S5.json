@@ -1,0 +1,38 @@
+{
+ "segment": "S5",
+ "panel_ids": [
+  "P12"
+ ],
+ "panel_count": 1,
+ "silent_panel_ids": [],
+ "pages": [
+  {
+   "panel_ids": [
+    "P12"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P12",
+     "lettering": "But translation is just **one thing** a text calculator can do. Every relationship we add pins the directions down a little more."
+    },
+    {
+     "panel_id": "P12",
+     "lettering": "Back in **English**, let's see what else it can calculate."
+    }
+   ],
+   "axis_labels": [
+    {
+     "panel_id": "P12",
+     "labels": []
+    }
+   ]
+  }
+ ],
+ "panel_images": [
+  {
+   "panel_id": "P12",
+   "image_file": "plans/context/units/unit-09/push80-chain/P12.png",
+   "image_sha": "2bd31e861053e167ced5119ba6008114f404813ed469bfdd2b6dfccb843835b2"
+  }
+ ]
+}

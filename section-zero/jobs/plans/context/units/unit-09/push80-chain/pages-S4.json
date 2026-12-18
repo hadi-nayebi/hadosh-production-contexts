@@ -1,0 +1,53 @@
+{
+ "segment": "S4",
+ "panel_ids": [
+  "P10",
+  "P11"
+ ],
+ "panel_count": 2,
+ "silent_panel_ids": [],
+ "pages": [
+  {
+   "panel_ids": [
+    "P10",
+    "P11"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P10",
+     "lettering": "Most people first met language models as **chatbots**."
+    },
+    {
+     "panel_id": "P10",
+     "lettering": "We can also see them as **text calculators**: keep the meaning, change the language."
+    },
+    {
+     "panel_id": "P11",
+     "lettering": "In fact, the **2017 Google paper** behind today's language models was first tested on **translation**."
+    }
+   ],
+   "axis_labels": [
+    {
+     "panel_id": "P10",
+     "labels": []
+    },
+    {
+     "panel_id": "P11",
+     "labels": []
+    }
+   ]
+  }
+ ],
+ "panel_images": [
+  {
+   "panel_id": "P10",
+   "image_file": "plans/context/units/unit-09/push80-chain/P10.png",
+   "image_sha": "85febc8419254b483dce048cc5b401a56b4a93d41a98e25e5baa1d7cc7a94cfd"
+  },
+  {
+   "panel_id": "P11",
+   "image_file": "plans/context/units/unit-09/push80-chain/P11.png",
+   "image_sha": "35f8f98c3612a382e5dc13cd1e6bdf0010d63f83b6fcb1f2ce2fe9e2421a6c24"
+  }
+ ]
+}

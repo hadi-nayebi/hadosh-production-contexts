@@ -1,0 +1,86 @@
+{
+ "segment": "S2",
+ "panel_ids": [
+  "P3",
+  "P4",
+  "P5"
+ ],
+ "panel_count": 3,
+ "panel_images": [
+  {
+   "panel_id": "P3",
+   "image_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/PANEL-IMAGE/P3.png",
+   "provenance_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/PANEL-IMAGE/P3.provenance.txt",
+   "prompt_sha": "49616a2c7de05737f0e837f123f591ae64c34c8bad2fbd43ea9214de3e6a0906",
+   "image_sha": "c7e6a6d6304b51786251287be86a990839c4d35973748e3366d44e7f55d473e2",
+   "overlay_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/SEG-IMAGE/P3-lettered.png"
+  },
+  {
+   "panel_id": "P4",
+   "image_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/PANEL-IMAGE/P4.png",
+   "provenance_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/PANEL-IMAGE/P4.provenance.txt",
+   "prompt_sha": "98078c3ef27bb476e6c96e213edd460033092602e61ddbaebb498db72812181b",
+   "image_sha": "e64af6aaedd59dff065bf8674014c31817947386b5907db5894623f7b7bed676",
+   "overlay_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/SEG-IMAGE/P4-lettered.png"
+  },
+  {
+   "panel_id": "P5",
+   "image_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/PANEL-IMAGE/P5.png",
+   "provenance_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/PANEL-IMAGE/P5.provenance.txt",
+   "prompt_sha": "afccacd5b4d439deffe607de56346f7352d847e13c85bdcf3a6bfe75aed03b52",
+   "image_sha": "adb39a05a008f487e39896ef660decc65e97b20decd0245f90a98c0ca55cc51f",
+   "overlay_file": "/home/hatch/workspace/section-zero/polish/plans/context/units/unit-06/push80-chain/SEG-IMAGE/P5-lettered.png"
+  }
+ ],
+ "silent_panel_ids": [],
+ "pages": [
+  {
+   "panel_ids": [
+    "P3",
+    "P4",
+    "P5"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P3",
+     "lettering": "We could describe these boats with **many more properties**."
+    },
+    {
+     "panel_id": "P3",
+     "lettering": "We chose **three** because we can picture **three dimensions** at once."
+    },
+    {
+     "panel_id": "P4",
+     "lettering": "So let's choose a **different three**."
+    },
+    {
+     "panel_id": "P5",
+     "lettering": "Try **price**, **how much a boat can carry**, and **the time people spend on board**."
+    },
+    {
+     "panel_id": "P5",
+     "lettering": "Together, they turn boats with **similar uses** toward **similar directions**."
+    }
+   ],
+   "axis_labels": [
+    {
+     "panel_id": "P3",
+     "labels": []
+    },
+    {
+     "panel_id": "P4",
+     "labels": []
+    },
+    {
+     "panel_id": "P5",
+     "labels": [
+      "price",
+      "how much a boat can carry",
+      "the time people spend on board"
+     ]
+    }
+   ]
+  }
+ ],
+ "reused_draft_from": "PDF-SEG-IMAGE-U6S2-ravi-PROD"
+}

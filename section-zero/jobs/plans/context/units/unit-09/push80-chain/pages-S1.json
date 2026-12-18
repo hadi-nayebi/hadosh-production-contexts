@@ -1,0 +1,87 @@
+{
+ "segment": "S1",
+ "panel_ids": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "panel_count": 4,
+ "silent_panel_ids": [],
+ "pages": [
+  {
+   "panel_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P1",
+     "lettering": "Let's carry one idea out of English: the one we started with, **boat**."
+    },
+    {
+     "panel_id": "P2",
+     "lettering": "The idea stays the **same**."
+    },
+    {
+     "panel_id": "P2",
+     "lettering": "Only the **language** it travels through changes."
+    },
+    {
+     "panel_id": "P3",
+     "lettering": "**Barco**."
+    },
+    {
+     "panel_id": "P3",
+     "lettering": "Same idea, same direction, in **Spanish**."
+    },
+    {
+     "panel_id": "P4",
+     "lettering": "That trip is a **translation**."
+    }
+   ],
+   "axis_labels": [
+    {
+     "panel_id": "P1",
+     "labels": []
+    },
+    {
+     "panel_id": "P2",
+     "labels": []
+    },
+    {
+     "panel_id": "P3",
+     "labels": []
+    },
+    {
+     "panel_id": "P4",
+     "labels": []
+    }
+   ]
+  }
+ ],
+ "panel_images": [
+  {
+   "panel_id": "P1",
+   "image_file": "plans/context/units/unit-09/push80-chain/P1.png",
+   "image_sha": "71d627773525ceff82e6eaeb565bc088f89c3c268523dd895b9c265b48c73966"
+  },
+  {
+   "panel_id": "P2",
+   "image_file": "plans/context/units/unit-09/push80-chain/P2.png",
+   "image_sha": "1ed9bb49ad5b49d45cb72c19c494452c72b3a89eeed8f4c3892029131e7cdd1e"
+  },
+  {
+   "panel_id": "P3",
+   "image_file": "plans/context/units/unit-09/push80-chain/P3.png",
+   "image_sha": "127b6f2b4e40a9e06f4e95aa312b5c3093d66b90d320a3a2087540887de85a4c"
+  },
+  {
+   "panel_id": "P4",
+   "image_file": "plans/context/units/unit-09/push80-chain/P4.png",
+   "image_sha": "1c2ad7cbf3ae285c0b7b95d1a57324193ec144df73893cd60f5e0bc63dca34e7"
+  }
+ ]
+}

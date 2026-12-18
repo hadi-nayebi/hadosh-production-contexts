@@ -1,0 +1,6 @@
+instance: PUSH80-U12 (PDF-ASSEMBLE v16 builder, REG6 fills, push80 pages_files)
+pdf_sha: 104b5acc3b5cd62257d323837d8c7d0cbc40d135cba32b9898fadc3fc13e926a
+segment_ids: ["S1","S2","S3","S4","S5","S6","S7"]
+panel_count: 16
+expected_pages: 5
+score_source: {"unit":12,"ver":"v2","raw":66.0,"score":66.0,"label":"held≤79","fresh":"none","fresh_same_pdf":false,"narration":true,"stamped":false,"pdf_sha256":"03c543a1cb7d6f0dbb785b3ae268a6233a8fe27c8a9fb15e9eef26a14db38d95","why":["visuals not stamped → cap 79"]}

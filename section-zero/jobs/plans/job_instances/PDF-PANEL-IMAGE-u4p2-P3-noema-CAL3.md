@@ -124,7 +124,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-u4p2-P3-noema-CAL3
 type_version: 11
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'PANEL-IMAGE v11 CAL3 approved_panel panel P3 unit-04 page 2 (noema side, same input both sides): remake approved panel, composition from composition_ref plans/context/units/panel-refs/u4p2-P3-ref.png,
   balloons/cards/labels overlaid from approved pixels, no look score (D41). CALIBRATION C173 (Hadi 2026-12-16 12:53+13:54; no star, no production): current-version calibration round scored by cal_verdict
@@ -166,14 +166,14 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: noema-pipeline-next0015
-claimed_at: '2026-12-18T04:48:36+00:00'
-maker_run: noema-pipeline-next0015
+claimed_by: Context-2344
+claimed_at: '2026-12-18T04:46:29+00:00'
+maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: '2026-12-18T04:48:36+00:00'
-own_minutes: 6
-attempts: 1
+done_at: '2026-12-18T04:53:41+00:00'
+own_minutes: 7.2
+attempts: 0
 side: noema
 priority: 30
 run_kind: test
@@ -257,14 +257,27 @@ critique:
 history:
 - 2026-12-18T02:38:46+00:00 PLANNED->PENDING minted
 - 2026-12-18T03:09:44+00:00 PENDING->CLAIMABLE inputs ready pass3 clean noema-pipeline-next2215
-- 2026-12-18T04:11:38+00:00 CLAIMABLE->CLAIMED by Execute-2301
-- 2026-12-18T04:48:36+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0015 (pri30 CLAIMABLE, skill injected-body pin verified, sources 6/6 exact)
-- 2026-12-18T04:48:36+00:00 CLAIMED->SUBMITTED plate P3-plate.png 1920x1080 viewed cold no text, balloon/[6, 2, 3] card/SPEED label composited from approved pixels union mask, final text legible, deliverable checks exit 0
-seal_output: plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-noema-CAL3/P3.png
+- 2026-12-18T04:46:29+00:00 CLAIMABLE->CLAIMED by Context-2344
+- 2026-12-18T04:53:41+00:00 CLAIMED->RUNNING
+- 2026-12-18T04:53:41+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-noema-CAL3/P3.png
+- 2026-12-18T04:57:29+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
-kill_at: ''
-- '2026-12-18T04:43:50+00:00 CLAIMED->KILLED expired kill_at 2026-12-18T04:31:38+00:00 claimer Execute-2301 no seal; cause lane timeout, change reactivate CLAIMABLE attempts+1 inputs unchanged skill injected-body verified'
-- '2026-12-18T04:43:50+00:00 KILLED->CLAIMABLE inputs ready'
+kill_at: '2026-12-18T05:06:29+00:00'
+run_by_other_side: ravi-Context after 96m claim deadline
+paired_makers:
+- Context
+- Production
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-noema-CAL3/P3.png
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: checks 5/5 comp 0.758 halo 0.0686 seam 0.339 inset 0.492; plate viewed balloon legible card 6,2,3 SPEED arrow
+  at: '2026-12-18T04:57:29+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-18T04:57:29+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

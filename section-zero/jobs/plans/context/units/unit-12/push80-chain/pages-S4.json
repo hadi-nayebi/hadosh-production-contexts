@@ -1,0 +1,31 @@
+{
+ "segment": "S4",
+ "panel_ids": [
+  "P10"
+ ],
+ "panel_count": 1,
+ "panel_images": [
+  {
+   "panel_id": "P10",
+   "image_file": "plans/context/units/unit-12/push80-chain/P10.png",
+   "image_sha": "74be297fb9b12e35b1133295f6487a25a20ddc4a50fd30f8f284b7713ea7dae9",
+   "source_image": "/home/hatch/workspace/scratch/push80/u12/img/10.webp",
+   "source_sha": "1f52b60fe43c98a419a379d467d7ee807c6b54a28ec4c83b8a11a97a1227f44c"
+  }
+ ],
+ "silent_panel_ids": [],
+ "pages": [
+  {
+   "panel_ids": [
+    "P10"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P10",
+     "lettering": "This looking back is called attention. Google's 2017 paper put it right in the title: Attention Is All You Need."
+    }
+   ]
+  }
+ ],
+ "lettering_mode": "baked hand-lettered balloon (PatrickHand) in panel image, D40"
+}
