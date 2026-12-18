@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-0428",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0428.md",
+   "hq/lane_wakeup/Context/20261218-0428.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 174,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 0428 cross-review PDF-LEGIBILITY-U9-noema-R38 eighth offer checks 6/6",
+  "enqueued_at": 1797586286.0996158
+ },
+ {
+  "job_id": "TLDR-P0430",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0430.md",
+   "hq/lane_wakeup/Production/20261218-0430.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0430 wakeup picked none reviews owed R39 R38 REG17",
+  "enqueued_at": 1797586336.1711726
+ },
+ {
+  "job_id": "SWEEP-0432",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0429__context__0429.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

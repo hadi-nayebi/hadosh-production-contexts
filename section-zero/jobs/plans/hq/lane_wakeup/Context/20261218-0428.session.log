@@ -1,0 +1,35 @@
+session_id: c1e6493f-7c53-443f-8b17-112cb1098a57
+04:29:04 step 1 RUN cat plans/AGENTS.md; echo ====TYPE====; cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+04:29:04 step 1 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+04:29:24 step 2 RUN sed -n '40,220p' plans/job_types/ops/OPS-LANE-WAKEUP.md
+04:29:24 step 2 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+04:29:30 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit=$?; git rev-parse --short FETCH_HEAD
+04:29:33 step 3 EXIT 0 2e7ede3b30
+04:29:50 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr > ~/workspace/scratch/asks-seen-0428.txt 2>&1; echo seen=$?; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/asks-open-0428.txt 2>&1; echo open=$?; wc -l ~/workspace/scratch/asks-open-0428.txt; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+04:29:50 step 4 EXIT 0 growth
+04:30:03 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0428 --side ravi --claim
+04:30:10 step 5 EXIT 0 WORKER: do NOT stamp. Read the deliverables against the type's steps and the pinned input, rerun its deliverable checks, and write findings (each with its comma
+04:30:17 step 6 RUN ls plans/hq/lane_wakeup/Context/20261218-0425* ; grep -E '^(lifecycle|claimed_by|side):' plans/job_instances/PDF-LEGIBILITY-U9-noema-R38.md; grep -E '^(lifecycle|claimed_by):' plans/job_instances/PDF-LEGIBILITY-U9-ravi-R38.md; sha256sum plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf; python3 -c "import json;d=json.load(open('plans/job_instances/PDF-LEGIBILITY-U9-noema-R38/checklist.json'));print(type(d));print(str(d)[:600])"
+04:30:17 step 6 EXIT 0 {'pdf_sha': '77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71', 'reader_run': 'noema-pipeline-next0315', 'render_width_px': 400, 'measure_method
+04:30:22 step 7 RUN grep -E '^(decision|exit|a1|lesson):' plans/hq/lane_wakeup/Context/20261218-0425-resp.md; python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U9-noema-R38; echo runchecks_exit=$?
+04:30:23 step 7 EXIT 0 runchecks_exit=0
+04:30:32 step 8 RUN python3 - <<'PY'
+import glob,re,collections
+c=collections.Counter(); sub=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read(2000)
+ m=re.search(r'^lifecycle: (\S+)',t,re.M); s=re.search(r'^side: (\S+)',t,re.M)
+ if m: c[(m.group(1),s.group(1) if s else '?')]+=1
+ if m and m.group(1)=='SUBMITTED': sub.append(f.split('/')[-1][:-3])
+print(dict(c)); print('SUBMITTED',sub)
+PY
+04:30:32 step 8 EXIT 0 SUBMITTED []
+04:30:37 step 9 RUN ls plans/job_instances | head; ls plans/job_instances/*.md 2>/dev/null | wc -l; find plans -maxdepth 3 -name 'PDF-LEGIBILITY-U9-noema-R38.md'
+04:30:37 step 9 EXIT 0 plans/job_instances/PDF-LEGIBILITY-U9-noema-R38.md
+04:30:44 step 10 RUN grep -h '^lifecycle:' plans/job_instances/*.md | sort | uniq -c; grep -l '^lifecycle: SUBMITTED' plans/job_instances/*.md; grep -l '^lifecycle: CLAIMABLE' plans/job_instances/*.md; grep -l '^lifecycle: IN_REVIEW' plans/job_instances/*.md
+04:30:44 step 10 EXIT 0 plans/job_instances/PDF-SEG-CONTEXT-U11S6-ravi-REG17.md
+04:31:19 step 11 RUN python3 ~/workspace/scratch/write_tldr_0428.py && head -16 plans/hq/lane_wakeup/Context/20261218-0428.md
+04:31:19 DECIDE cross-review evidence only, worker does not stamp; repeat offer is finding A-749 not new ask
+04:31:19 step 11 EXIT 0 3. Verify queued TLDR-0428 landed in fresh git; post end-of-run to team channel + HQ pointer (agent only).
+04:31:24 step 12 RUN python3 plans/context/jobcommit.py TLDR-0428 'Context wakeup 0428 cross-review PDF-LEGIBILITY-U9-noema-R38 eighth offer checks 6/6' --files plans/hq/lane_wakeup/Context/20261218-0428.md plans/hq/lane_wakeup/Context/20261218-0428.session.log plans/hq/asks.jsonl --author ravi
+04:31:26 step 12 EXIT 0 2026-12-18 04:31:26 QUEUED TLDR-0428 catalog/done (rowless): Context wakeup 0428 cross-review PDF-LEGIBILITY-U9-noema-R38 eighth offer checks 6/6 (3 files, dept
