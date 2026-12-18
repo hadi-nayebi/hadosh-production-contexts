@@ -252,6 +252,30 @@ def write(path, fm, body):
                     _ok_dl = False
             if not _ok_dl:
                 raise SystemExit(f"{fm.get('instance_id')}: deadline {_dl!r} is not an ISO date — the picker sorts the raw deadline and one garbage value crashes or reorders pickup for the lane; stamp an ISO date (YYYY-MM-DD) or clear it so the order mark is readable")
+    # GAPS-1536 C116/C193/C110: the timestamp marks, when present,
+    # must be ISO datetimes at write(). Census 2026-12-18 15:36:
+    # 1141 instances, claimed_at non-empty 868, kill_at 784,
+    # done_at 827, held_since 324, all ISO (legacy done_at space
+    # form parses) -- clean by convention only. Planted write()
+    # with soon/123/True/2026-13-99T99:99 in each all landed:
+    # parse_t() consumers then crash -- kill_scan on kill_at
+    # (stream 3), seal own_minutes on claimed_at, review wait on
+    # done_at (streams 4/5), held pause on held_since. Absent/
+    # empty stays allowed (unclaimed/unheld shapes). Repair =
+    # stamp the ISO instant from the engine or clear it.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        for _tk in ("claimed_at", "kill_at", "done_at", "held_since"):
+            _tv2 = fm.get(_tk)
+            if _tv2 is None or _tv2 == "":
+                continue
+            _ok_ts = isinstance(_tv2, dt.datetime)
+            if isinstance(_tv2, str):
+                try:
+                    dt.datetime.fromisoformat(_tv2.strip().replace("Z", "+00:00")); _ok_ts = True
+                except ValueError:
+                    _ok_ts = False
+            if not _ok_ts:
+                raise SystemExit(f"{fm.get('instance_id')}: {_tk} {_tv2!r} is not an ISO datetime — kill-scan, seal and review parse it with parse_t and one garbage stamp crashes those streams; stamp the ISO instant or clear it so the time mark is readable")
     # GAPS-0036 C110: unknown lifecycle never lands through the engine.
     # Census 2026-12-18 00:36: 1021 instances, 1 PUSH80-BUILT
     # (PDF-ASSEMBLE-U11-ravi-PUSH80, hand-written) -- no OK_NEXT exit, so
@@ -3234,6 +3258,13 @@ def selftest():
     write(_wp14, dict(_own, side="ravi", run_kind="test", deadline="2026-12-16"), "body"); ok += 1  # ISO date lands
     write(_wp14, dict(_own, side="ravi", run_kind="test", deadline=""), "body"); ok += 1  # empty deadline (default 9999) lands
     write(_wp14, dict(_own, side="ravi", run_kind="test"), "body"); ok += 1  # absent deadline lands
+    # GAPS-1536 C116/C193/C110: timestamp marks readable at write()
+    _wp15 = os.path.join(_tf.mkdtemp(), "TSMARK.md")
+    for _tk in ("claimed_at", "kill_at", "done_at", "held_since"):
+        for _bad in ("soon", 123, True, "2026-13-99T99:99"):
+            ok += expect_fail(write, _wp15, dict(_own, side="ravi", run_kind="test", **{_tk: _bad}), "body")  # garbage timestamp refused
+    assert not os.path.exists(_wp15); ok += 1  # refusals wrote nothing
+    write(_wp15, dict(_own, side="ravi", run_kind="test", claimed_at="2026-12-18T15:36:00+00:00", kill_at="2026-12-18T15:56:00+00:00", done_at="2026-12-12 18:26", held_since=""), "body"); ok += 1  # ISO + legacy space form + empty land
     # BACKLOG-W2: ESCALATED exits — rehold to HELD (exact held_on note, strikes reset)
     # and kill to INVALIDATED with reason; reasonless both refused, nothing mutated.
     _er = {"type_id": "T-FIXTURE", "instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}

@@ -1,0 +1,29 @@
+session_id: TestB-1537-a837658fbf07
+15:36:47 step 1 RUN ls plans/hq/lane_wakeup/TestB/ | tail -20; cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+15:36:47 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read; previous stamp 1534
+15:37:20 step 2 RUN date; cat 20261218-1534.md and -resp.md
+15:37:20 step 2 EXIT 0 previous wake picked none exit4, resp present accept/pass
+15:37:45 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short=10 FETCH_HEAD
+15:37:55 step 3 EXIT 0 fresh head 535db1075c
+15:37:55 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open --job sz-testb-lane-tldr; lens --job sz-testb-lane-tldr --next
+15:38:01 step 4 EXIT 0 seen ok; 120 open asks oldest A-37 age 601 runs; lens truth
+15:38:01 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1537 --side ravi --claim
+15:39:36 step 5 BLOCKED lane_wake interrupted by service restart, output empty, no TestB-1537 claim in instances; re-running once
+15:39:36 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1537 --side ravi --claim
+15:40:00 step 6 EXIT 5 critique job offered pass1 PDF-RAISE10-U6-noema-R28-R; REVIEW-DEADLINE OPS-LANE-WAKEUP-noema-R14 side-review-owed; 5 UNIT-PDF lead-only mint-on-empty
+15:40:00 step 7 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-RAISE10-U6-noema-R28-R
+15:40:13 step 7 EXIT 0 audit PENDING p0 clean
+15:40:13 step 8 RUN sed -n 1,80p plans/job_instances/PDF-RAISE10-U6-noema-R28-R.md; grep lifecycle/claimed_by on OPS-LANE-WAKEUP-noema-R14 and census SUBMITTED/IN_REVIEW
+15:40:37 step 8 EXIT 1 census grep last RUNNING none; critique round PENDING p0 objective distinct U6 raise, sources pinned, depends ASSEMBLE+LEGIBILITY, held empty, priority 8, type v10; SUBMITTED 2 noema, IN_REVIEW 2, CLAIMED 1 noema REG18
+15:40:37 DECIDE critique verdict clean: audit clean and fills/objective/depends verified by reading instance
+15:40:37 step 9 RUN python3 plans/core/jobs/jobs.py critique PDF-RAISE10-U6-noema-R28-R --pass 1 --by TestB --side ravi --verdict clean --note ...
+15:40:49 step 9 EXIT 1 pass1 refused already recorded, pass2 owed next [L:picker] picker printed pass1
+15:40:49 step 10 RUN python3 plans/core/jobs/jobs.py critique PDF-RAISE10-U6-noema-R28-R --pass 2 --by TestB --side ravi --verdict clean --note ...
+15:41:38 step 10 EXIT 1 pass2 refused minting side ravi; pair PENDING awaiting Noema pass2
+15:41:39 step 11 RUN grep critique pair + census claimed_by; grep critique in open asks
+15:41:39 step 11 EXIT 0 A-302 exact repeat for picker critique offer; R14 SUBMITTED done 15:03 EST past 30m review deadline, R16 done 15:32 not yet
+15:41:39 DECIDE picked none: no claimable, critique ineligible both passes, reviews are PART B stamps listed in actions
+15:42:12 step 12 RUN write plans/hq/lane_wakeup/TestB/20261218-1537.md; read plans/AGENTS.md
+15:42:12 step 12 EXIT 0 TLDR written picked none checks 1/1
+15:42:12 step 13 RUN python3 plans/context/jobcommit.py TLDR-B1537 "TestB 1537 wakeup picked none critique ineligible" --files plans/hq/lane_wakeup/TestB/20261218-1537.md plans/hq/lane_wakeup/TestB/20261218-1537.session.log plans/hq/asks.jsonl --author ravi
+15:42:32 step 13 EXIT 0 QUEUED TLDR-B1537 depth 3; session count corrected RUN 13 and re-queued same id
