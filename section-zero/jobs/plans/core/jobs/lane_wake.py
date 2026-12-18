@@ -133,6 +133,23 @@ def own_live_entries(insts, lane, side=None):
         out.append((fm["instance_id"], fm["lifecycle"], by))
     return out
 
+def _side_review_yes(fm):
+    """A-732 mirror (jobs._review_gate): a TEST run closes DONE only with
+    own-side side_review yes (by + evidence + verdict yes/true) already on
+    the instance; production/adopted seal by review only. tldr0753/A-171:
+    the picker offered other-side SUBMITTED runs (RAISE10-U7-noema-R23,
+    FRESH-CHECK-U7-noema-R42) for cross-review before that stamp existed,
+    the resp accepted, jobs.py review refused exit 1, the instance stayed
+    SUBMITTED and the picker re-offered the same review every wake
+    (Context 0747/0751/0754/0759). Offer cross/fallback review only when
+    the closing stamp can actually land; own side stamps first."""
+    if str(fm.get("run_kind") or "test").strip().lower() in ("production", "adopted"):
+        return True
+    sr = fm.get("side_review")
+    return (isinstance(sr, dict) and bool(str(sr.get("by") or "").strip())
+            and bool(str(sr.get("evidence") or "").strip())
+            and str(sr.get("verdict")).strip().lower() in ("yes", "true"))
+
 def reassigned_review_cands(insts, have, tags=None):
     """W10 (2026-12-17 16:38): deadline-reassigned SUBMITTED/IN_REVIEW runs offered
     to any non-maker lane (REVFALLBACK-0034), honouring --tags like every other
@@ -144,6 +161,7 @@ def reassigned_review_cands(insts, have, tags=None):
     return [(fm.get("deadline") or "9999", fm.get("estimated_minutes", 10), fm["instance_id"], p, fm, body)
             for p, fm, body in insts if fm.get("lifecycle") in ("SUBMITTED", "IN_REVIEW")
             and fm.get("reassigned_to") in jobs.FALLBACK_TARGETS and not fm.get("review")
+            and _side_review_yes(fm)   # A-732: fallback DONE also needs own-side stamp first
             and fm.get("instance_id") not in have
             and (not want or want <= set(fm.get("filter_tags") or []))]
 
@@ -304,7 +322,9 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
     lead cross-review while the 3 ravi lanes idled 116 of 134 wakes. Rules: other side only
     (unknown/pool side never passes), test run_kind only, never claimed work, never an
     already-stamped one, standards gate binds. Review does not outrank build work --
-    except A-239: an IN_REVIEW run past the 30m review deadline that this lane may
+    A-732 (tldr0753): a test run is offered only with own-side side_review yes
+    already stamped -- without it jobs.py review refuses the DONE stamp and the
+    same review re-offers every wake. Except A-239: an IN_REVIEW run past the 30m review deadline that this lane may
     stamp (non-maker, non-input-producer) is offered BEFORE new builds, oldest first,
     or the deadline never drains while build work exists (manifesto 03:00)."""
     tests, prods, skipped, spare, reviews = [], [], [], [], []
@@ -329,6 +349,8 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
                 if fm.get("reassigned_to") in jobs.FALLBACK_TARGETS and not fm.get("review") \
                         and (fm.get("run_kind") or "test") == "test" \
                         and not (lane and str(fm.get("claimed_by") or "").split("-")[0] == lane):
+                    if not _side_review_yes(fm):
+                        skipped.append((c[2], "awaiting own-side side_review yes (A-732): fallback stamp would refuse DONE without it; own side stamps first")); continue
                     _fr = jobs.fallback_refusal(fm, f"{lane}-agent") if lane else None
                     if _fr: skipped.append((c[2], f"deadline fallback refused: {_fr}")); continue
                     why = gate(fm)
@@ -339,6 +361,8 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
                 skipped.append((c[2], "SUBMITTED production: not a cross-review round")); continue
             if fm.get("review"):
                 skipped.append((c[2], "SUBMITTED but already review-stamped: not offered again")); continue
+            if not _side_review_yes(fm):
+                skipped.append((c[2], "awaiting own-side side_review yes (A-732): cross-review stamp would refuse DONE without it; own side stamps first, then picker re-offers")); continue
             if lane and jobs._lane_tok(fm.get("claimed_by")) == lane.lower():
                 skipped.append((c[2], "maker lane: never offered its own run to review (A-239)")); continue
             if lane and fm.get("reassigned_to") in jobs.FALLBACK_TARGETS:
@@ -844,6 +868,7 @@ def review_instead(fms, lane, side):
         if fm.get("lifecycle") not in ("SUBMITTED", "IN_REVIEW"): continue
         if not side or side_of(fm) not in ("ravi", "noema") or side_of(fm) == side: continue
         if (fm.get("run_kind") or "test") != "test" or fm.get("review"): continue
+        if not _side_review_yes(fm): continue   # A-732: not cross-reviewable until own side stamps
         if (fm.get("claimed_by") or "").split("-")[0] == lane: continue
         out.append(fm["instance_id"])
     return out
@@ -1930,7 +1955,8 @@ def selftest():
                   gate=lambda fm: "standards gate: refused", run_kind="production", grads=G, holds={})
     assert ch is None and sk; ok += 1                                     # 92 fallback still obeys the standards gate
     # A-29 planted: builder lane with no own-side build work falls back to own-side review
-    _sub = lambda iid, **k: C(iid, lifecycle="SUBMITTED", claimed_by="Context-1838", **k)
+    _sr = {"by": "Execute-agent", "verdict": "yes", "evidence": "checks green"}
+    _sub = lambda iid, **k: C(iid, lifecycle="SUBMITTED", claimed_by="Context-1838", side_review=_sr, **k)
     ch, sk = pick([_sub("P-ravi-R1"), C("Q-ravi-R2", run_kind="test", type_id="T", type_version=10)],
                   side="ravi", gate=lambda fm: None, grads=G, holds={})
     assert ch[2] == "Q-ravi-R2"; ok += 1                                  # 93 build work outranks review fallback
@@ -1960,12 +1986,31 @@ def selftest():
     assert review_choice(_r[:1], "TestB")[2] == "R-noema-R1"; ok += 1     # 103 a single review is still taken by any lane
     _b = [C("B-ravi-R1", run_kind="test")] + _r
     assert review_choice(_b, "TestB")[2] == "B-ravi-R1"; ok += 1          # 104 build work is never rotated away
-    _ir = lambda iid, **k: C(iid, lifecycle="IN_REVIEW", claimed_by="Context-1838", side_review={"by": "Execute-agent", "verdict": "yes"}, **k)
+    _ir = lambda iid, **k: C(iid, lifecycle="IN_REVIEW", claimed_by="Context-1838", side_review=_sr, **k)
     ch, sk = pick([_sub("S-noema-R1"), _ir("S-noema-R2")], side="ravi", gate=lambda fm: None, grads=G, holds={})
     assert ch[2] == "S-noema-R2"; ok += 1                                 # 108 MAIN-1950r: side-reviewed (IN_REVIEW) other-side run offered first
     ch, sk = pick([_ir("S-ravi-R2")], side="ravi", gate=lambda fm: None, grads=G, holds={})
     assert ch is None and "own-side" in sk[0][1]; ok += 1                 # 109 own-side IN_REVIEW never offered to own lanes (its own side chat already reviewed)
     assert review_choice([_ir("S-noema-R2"), _ir("S-noema-R3")], "TestB")[2] == "S-noema-R3"; ok += 1  # 110 IN_REVIEW reviews rotate like SUBMITTED
+    # A-732 plants (tldr0753): no own-side side_review yes -> never offered for cross/fallback review
+    ch, sk = pick([C("S-noema-R5", lifecycle="SUBMITTED", claimed_by="Execute-1838")],
+                  side="ravi", gate=lambda fm: None, grads=G, holds={}, lane="Context")
+    assert ch is None and "A-732" in sk[0][1]; ok += 1                     # SUBMITTED unstamped: stamp would refuse, not offered (0747 loop)
+    ch, sk = pick([C("S-noema-R6", lifecycle="IN_REVIEW", claimed_by="Execute-1838",
+                     side_review={"by": "Execute-agent", "verdict": "yes"})],
+                  side="ravi", gate=lambda fm: None, grads=G, holds={}, lane="Context")
+    assert ch is None and "A-732" in sk[0][1]; ok += 1                     # side_review without evidence still refuses in jobs gate: not offered
+    ch, sk = pick([C("S-noema-R7", lifecycle="SUBMITTED", claimed_by="Execute-1838", side_review=_sr)],
+                  side="ravi", gate=lambda fm: None, grads=G, holds={}, lane="Context")
+    assert ch[2] == "S-noema-R7"; ok += 1                                  # stamped SUBMITTED offered: closing stamp can land
+    ch, sk = pick([C("J-ravi-R8", lifecycle="IN_REVIEW", side="ravi", run_kind="test",
+                     claimed_by="TestB-0200", reassigned_to="fallback-lane")],
+                  side="ravi", gate=lambda fm: None, grads=G, holds={}, lane="Context")
+    assert ch is None and "A-732" in sk[0][1]; ok += 1                     # own-side fallback also waits for own-side stamp
+    assert review_instead([{"instance_id": "A-U7T-noema-R9", "lifecycle": "SUBMITTED", "claimed_by": "Execute-1"}],
+                          "Context", "ravi") == []; ok += 1               # review-instead list excludes unstamped
+    assert reassigned_review_cands([("", {"instance_id": "X-ravi-R1", "lifecycle": "SUBMITTED",
+                                          "reassigned_to": "fallback-lane"}, "")], set()) == []; ok += 1  # reassigned feed excludes unstamped
     assert kill_side("ravi") == "ravi" and kill_side("noema") == "noema"; ok += 1  # 106 kill-scan wired to the lane's own side (n-2307)
     assert kill_side(None) is None and kill_side("pool") is None; ok += 1          # 107 unknown/pool side scans side-less: sided instances undecided, never cross-killed
     # TLDR-2210a plants (n-2348 stamp mint-block + resp-debt escalation; A-89/C188 review-instead)
@@ -1986,7 +2031,7 @@ def selftest():
     assert any("review-deadline" in l and "mint proceeds" in l for l in _logs) and any("MAIN ACTION reassign-review" in l for l in _logs), _logs; ok += 1  # 115 overdue review logged, mint not blocked (Hadi 22:08)
     _re = {"instance_id": "J-ravi-R1", "type_id": "PDF-LEGIBILITY", "lifecycle": "IN_REVIEW", "side": "ravi",
            "run_kind": "test", "claimed_by": "Context-2000", "reassigned_from": "noema-cross-review",
-           "reassigned_to": "fallback-lane"}
+           "reassigned_to": "fallback-lane", "side_review": _sr}
     _c = (0, 5, "J-ravi-R1", "x", _re, "")
     assert pick([_c], side="ravi", gate=lambda fm: None, grads={}, holds={}, lane="Reviews")[0] is _c; ok += 1  # 115b expired judgment offered to independent fallback lane
     _b = review_banner({"type_id": "PDF-PANEL-IMAGE", "type_version": 9, "claimed_by": "TestB-1",
@@ -1999,7 +2044,7 @@ def selftest():
     _now239 = "2026-12-17T08:00:00+00:00"
     _build239 = C("Q-ravi-R2", run_kind="test", type_id="T", type_version=10)
     _od = lambda iid, done, claimed_by="Execute-0200", **k: C(iid, lifecycle="IN_REVIEW", claimed_by=claimed_by,
-                                   side_review={"by": "Forward-agent", "verdict": "yes"}, done_at=done, **k)
+                                   side_review={"by": "Forward-agent", "verdict": "yes", "evidence": "ok"}, done_at=done, **k)
     ch, sk = pick([_build239, _od("S-noema-R9", "2026-12-17T06:00:00+00:00")],
                   side="ravi", gate=lambda fm: None, grads=G, holds={}, lane="Context", now=_now239)
     assert ch[2] == "S-noema-R9"; ok += 1  # A-239 build work + overdue IN_REVIEW (120m) -> review first
@@ -2015,7 +2060,7 @@ def selftest():
     assert [c[2] for c in _ord239] == ["S-noema-R9", "S-noema-R8", "Q-ravi-R2"], _ord239; ok += 1  # A-239 oldest overdue first, builds after
     assert review_choice(_ord239, "TestB")[2] == "S-noema-R8"; ok += 1  # A-239 rotation stays inside the leading review block, never onto a build
     ch, sk = pick([_build239, C("J-ravi-R7", lifecycle="IN_REVIEW", side="ravi", run_kind="test",
-                                claimed_by="TestB-0200", reassigned_to="fallback-lane",
+                                claimed_by="TestB-0200", reassigned_to="fallback-lane", side_review=_sr,
                                 done_at="2026-12-17T06:30:00+00:00")],
                   side="ravi", gate=lambda fm: None, grads=G, holds={}, lane="Context", now=_now239)
     assert ch[2] == "J-ravi-R7"; ok += 1  # A-239 own-side deadline-reassigned overdue also outranks builds (LEGIBILITY-U6-R10 shape)
@@ -2025,7 +2070,7 @@ def selftest():
     assert ch[2] == "Q-ravi-R2"; ok += 1  # A-239 overdue SUBMITTED (not side-reviewed) stays fallback behind builds
     _fms = [{"instance_id": "A-U7T-ravi-R8", "lifecycle": "SUBMITTED", "claimed_by": "TestB-1"},
             {"instance_id": "P-u4p2-P2-ravi-R1", "lifecycle": "IN_REVIEW", "claimed_by": "Context-1"},
-            {"instance_id": "A-U7T-noema-R8", "lifecycle": "SUBMITTED", "claimed_by": "Execute-1"},
+            {"instance_id": "A-U7T-noema-R8", "lifecycle": "SUBMITTED", "claimed_by": "Execute-1", "side_review": _sr},
             {"instance_id": "A-U8-noema-PROD", "lifecycle": "SUBMITTED", "run_kind": "production", "claimed_by": "Execute-1"}]
     assert review_instead(_fms, "Context", "ravi") == ["A-U7T-noema-R8"]; ok += 1        # 116 A-89 own-side never listed, other-side test only
     _names = ["20261216-2100.md", "20261216-2110.md", "20261216-2120.md", "20261216-2120-resp.md"]
@@ -2148,7 +2193,8 @@ def selftest():
     _o4, _ = pick_all(_oc, None, gate=lambda fm: "type@v13 is not the graduated version v12", grads={}, holds={}, lane="Context")
     assert not _o4; ok += 1                                                        # +5 version/standards-refused never taken
     _rv = ("", 10, "S-noema-R1", "p", {"instance_id": "S-noema-R1", "lifecycle": "SUBMITTED", "side": "noema", "run_kind": "test",
-           "run_by_other_side": "ravi-Context after 45m claim deadline", "paired_makers": ["Context", "TestB"]}, "")
+           "run_by_other_side": "ravi-Context after 45m claim deadline", "paired_makers": ["Context", "TestB"],
+           "side_review": {"by": "Execute-agent", "verdict": "yes", "evidence": "ok"}}, "")
     _o5, _s5 = pick_all([_rv], "ravi", gate=lambda fm: None, grads={}, holds={}, lane="Context")
     _o6, _ = pick_all([_rv], "ravi", gate=lambda fm: None, grads={}, holds={}, lane="TestB")
     _o7, _ = pick_all([_rv], "ravi", gate=lambda fm: None, grads={}, holds={}, lane="Reviews")
@@ -2280,7 +2326,8 @@ def selftest():
     assert len(own_live_entries(_w10, "Reviews", "noema")) == 4; ok += 1   # 208 Noema Reviews still sees its own claims (D64/pool fail closed)
     assert live_pick_block([(e[0], e[2]) for e in own_live_entries(_w10[:2], "Reviews", "ravi")], "Reviews-1633") is None; ok += 1   # 209 idle Ravi Reviews picks instead of exit 5
     _rr = [("", {"instance_id": "PDF-FRESH-CHECK-U11-ravi-R18", "lifecycle": "IN_REVIEW",
-                 "reassigned_to": "fallback-lane", "filter_tags": ["pdf", "review", "fresh", "atomic"]}, "")]
+                 "reassigned_to": "fallback-lane", "filter_tags": ["pdf", "review", "fresh", "atomic"],
+                 "side_review": {"by": "TestB-agent", "verdict": "yes", "evidence": "ok"}}, "")]
     assert reassigned_review_cands(_rr, set(), "forward") == []; ok += 1   # 210 W10 replay: --tags forward excludes the reassigned review, builder claims a build
     assert [c[2] for c in reassigned_review_cands(_rr, set())] == ["PDF-FRESH-CHECK-U11-ravi-R18"]; ok += 1   # 211 no tags: reassigned review still offered to any lane
     assert reassigned_review_cands(_rr, {"PDF-FRESH-CHECK-U11-ravi-R18"}) == []; ok += 1   # 212 already-fed instance never duplicated
