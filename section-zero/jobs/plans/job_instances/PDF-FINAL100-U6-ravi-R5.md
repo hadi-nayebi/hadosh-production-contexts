@@ -107,7 +107,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FINAL100-U6-ravi-R5
 type_version: 11
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: PDF-STAMP80-U6-ravi-R10 DONE with Hadi stamp >=80 in story order (dep PDF-STAMP80-U6-ravi-R5 INVALIDATED; R10 is the live successor, re-pin on DONE; PDF-FINAL100-U6-ravi-R10 already HELD on the
   same stamp)
 objective: 'Test round R5 PDF-FINAL100 v11 (accept_output false; R3 cascade-invalidated when PDF-STAMP80-U6-ravi-R3 was invalidated): final-100 packet for unit-06 only after PDF-STAMP80-U6-ravi-R5 DONE
@@ -188,12 +188,28 @@ critique:
   note: 'pass1 Ravi A-307: depends_on live PDF-STAMP80-U6-ravi-R5 same side, HELD; same input_sha both sides; accept_output false; conditional_targets + standards_ids filled (R4 lacked them); C13 shared
     canonical targets STAMPS.md/pack/MANIFEST/CHANGELOG (same shape as R4, A-294) flagged for pass 2; pass 2 owed Noema lanes'
   side: ravi
+- pass: 2
+  by: Production
+  at: '2026-12-18T05:32:42+00:00'
+  verdict: flagged
+  note: 'Production 0030 fallback pass2: audit HELD p1 C2 dep PDF-STAMP80-U6-ravi-R5 INVALIDATED, C3 no paired noema R5, C51 no skill pin; held_on names STAMP80 R10 successor and FINAL100-U6-ravi-R10 already
+    HELD, so R5 superseded and cannot run; 4/4 source pins match, unit-06 STAMPS.md absent, no pdf_score file'
+  side: ravi
+  pass2_by_fallback: true
+- pass: 3
+  by: Context
+  at: '2026-12-18T06:06:26+00:00'
+  verdict: flagged
+  note: 'Context 0105 fallback pass3: audit HELD p2 C2 dep PDF-STAMP80-U6-ravi-R5 INVALIDATED, C3 no paired noema R5, C51 no skill pin; held_on names STAMP80 R10 successor and FINAL100-U6-ravi-R10 already HELD so R5 superseded cannot run; unit-06 STAMPS.md/segments.json/pdf_score_430976d4 absent, scene-lines exit 1, source PDF sha256 430976d4 matches pin but fresh<80 unstamped; invalidate R5 repeat A-642, remint only via R10 chain when STAMP80+APPLY live raised sha>=99 with skill pin/score/segments'
+  side: ravi
+  pass2_by_fallback: true
 held_count: 2
 history:
 - 2026-12-17T11:22:08+00:00 PLANNED->HELD minted
 - '2026-12-17T17:27:25+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U6-ravi-R5'
 - 2026-12-17T21:09:54+00:00 ESCALATED->HELD PDF-STAMP80-U6-ravi-R10 DONE with Hadi stamp >=80 in story order (dep PDF-STAMP80-U6-ravi-R5 INVALIDATED; R10 is the live successor, re-pin on DONE; PDF-FINAL100-U6-ravi-R10
   already HELD on the same stamp)
+- '2026-12-18T06:06:21+00:00 HELD->INVALIDATED held-clear 0100: superseded duplicate; live successor PDF-FINAL100-U6-ravi-R10 already HELD on same Hadi U6 stamp gate, dep PDF-STAMP80-U6-ravi-R5 INVALIDATED'
 chain_strikes: 0
 ---
 
