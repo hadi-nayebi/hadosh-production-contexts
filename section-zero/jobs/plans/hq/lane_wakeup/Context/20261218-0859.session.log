@@ -1,0 +1,36 @@
+session_id: f44f3c30-1f90-43e3-b501-a7871b8d9a4b
+08:59:39 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+08:59:42 step 1 EXIT 0 a026b19ced9d
+08:59:42 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+08:59:42 step 2 EXIT 0 seen
+08:59:42 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+08:59:43 step 3 EXIT 0 🔴 REPEATED A-852 LANE · Close Context resp-debt 6 oldest 20261216-0944 · evidence: Context 0827 lane_wake ESCALATION resp-debt debt=6 · flaw: communication · concept: C425 Wakeup j
+08:59:43 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+08:59:43 step 4 EXIT 0 production
+08:59:51 step 5 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx0859-asks.txt; grep -oE 'A-[0-9]+' ~/workspace/scratch/ctx0859-asks.txt | sort -u -t- -k2 -n | tr '\n' ' '; echo; wc -l ~/workspace/scratch/ctx0859-asks.txt
+08:59:51 step 5 EXIT 0 125 /home/hatch/workspace/scratch/ctx0859-asks.txt
+08:59:51 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0859 --side ravi --claim
+09:00:23 step 6 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED).
+09:01:00 DECIDE picked none exit4; verify census/reviews owed before TLDR, repeat asks A-851/A-852 not duplicated
+09:00:31 step 7 RUN ls plans/hq/lane_wakeup/Context/20261218-0857* 2>&1; python3 - <<'EOF'
+import glob,re,collections
+c=collections.Counter(); sub=[]; pend=[]; claim=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read()
+ m=re.search(r'^lifecycle: (\S+)',t,re.M)
+ if not m: continue
+ c[m.group(1)]+=1
+ if m.group(1)=='SUBMITTED': sub.append(f.split('/')[-1][:-3])
+ if m.group(1)=='PENDING': pend.append(f.split('/')[-1][:-3])
+ if m.group(1)=='CLAIMABLE': claim.append(f.split('/')[-1][:-3])
+print(dict(c)); print('SUBMITTED',sub); print('PENDING',pend); print('CLAIMABLE',claim)
+EOF
+09:00:32 step 7 EXIT 0 CLAIMABLE ['PDF-PANEL-IMAGE-U7S2P3-noema-REG1', 'PDF-LEGIBILITY-U7-noema-R45']
+09:00:42 step 8 RUN ls -l --time-style=full-iso plans/hq/asks.jsonl plans/hq/lane_wakeup/Context/20261218-0859.session.log; date '+%H:%M:%S'
+09:00:42 step 8 EXIT 0 09:00:42
+09:00:52 step 9 RUN cp ~/workspace/scratch/ctx0859-tldr.md plans/hq/lane_wakeup/Context/20261218-0859.md && wc -l plans/hq/lane_wakeup/Context/20261218-0859.md
+09:00:52 step 9 EXIT 0 19 plans/hq/lane_wakeup/Context/20261218-0859.md
+09:00:52 step 10 RUN grep -cE '^(picked|stamps|checks|commit|findings|session|history_read|actions|worker_session):' plans/hq/lane_wakeup/Context/20261218-0859.md; head -1 plans/hq/lane_wakeup/Context/20261218-0859.session.log
+09:00:52 step 10 EXIT 0 session_id: f44f3c30-1f90-43e3-b501-a7871b8d9a4b
+09:00:56 step 11 RUN python3 plans/context/jobcommit.py TLDR-0859 'Context wakeup 0859 picked none exit4' --files plans/hq/lane_wakeup/Context/20261218-0859.md plans/hq/lane_wakeup/Context/20261218-0859.session.log plans/hq/asks.jsonl --author ravi
+09:00:57 step 11 EXIT 0 2026-12-18 09:00:57 QUEUED TLDR-0859 catalog/done (rowless): Context wakeup 0859 picked none exit4 (3 files, depth 3)
