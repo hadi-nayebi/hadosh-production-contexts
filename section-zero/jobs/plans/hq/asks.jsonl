@@ -5484,3 +5484,5 @@
 {"ev": "add", "id": "A-889", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main blocks cite pending worker note 2x this window (SPRINT 10:00, MANIFESTO 10:12); cite post-delivery r-id naming job; n-2897..n-2899 unanswered", "evidence": "main chat seq131955 sprint pending, seq132109 manifesto pending; r-2228 10:04 answers n-2895/n-2896 only; n-2897 10:06 n-2898 10:08 n-2899 10:11 no newer r-note", "concept": "C266", "ts": "2026-12-18T15:19:16Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T15:20:00Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T15:20:00Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T15:21:57Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T15:21:58Z"}
