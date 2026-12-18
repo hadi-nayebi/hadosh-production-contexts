@@ -1,0 +1,20 @@
+session_id: testb-worker-20261218-1553-a1
+15:54:23 step 1 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+15:54:23 step 1 EXIT 0 seen 
+15:54:23 step 2 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+15:54:24 step 2 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+15:54:24 step 3 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+15:54:24 step 3 EXIT 0 allocation 
+15:54:39 step 4 RUN git fetch muse/sz-jobs (repo mirror)
+15:54:39 step 4 EXIT 0 FETCH_HEAD b99549cd57 batch 15:53:59
+15:54:39 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1553 --side ravi --claim
+15:54:46 step 5 EXIT 0 kill-scan undecided PDF-SEG-CONTEXT-U11S4-noema-REG18: side=noema scanner side=ravi past kill_at 2026-12-18T20:46:17+00:00 — owner side kills its own (r-1294) [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none MINT-ON-EMPTY queue UNIT-PDF-U
+15:54:56 step 6 RUN read instance OPS-LANE-WAKEUP-noema-R14 + report + partner fm
+15:54:56 step 6 EXIT 0 instance+report read
+15:55:10 step 7 RUN python3 extract fm fields + rerun deliverable checks R14
+15:55:10 step 7 EXIT 0 fm+checks rerun
+15:55:34 step 8 RUN python3 engine-parser rerun deliverable checks OPS-LANE-WAKEUP-noema-R14
+15:55:35 step 8 EXIT 0 checks rerun
+15:55:58 DECIDE review-pick only; worker does not stamp; recommend verdict no, missing target session log
+15:56:25 step 9 RUN python3 plans/context/jobcommit.py TLDR-B1553 TestB wakeup 1553 R14 fallback review --files plans/hq/lane_wakeup/TestB/20261218-1553.md plans/hq/lane_wakeup/TestB/20261218-1553.session.log --author ravi
+15:56:27 step 9 EXIT 0 jobcommit TLDR-B1553

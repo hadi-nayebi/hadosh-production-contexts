@@ -1,0 +1,18 @@
+session_id: 60033143-77ba-428a-9753-593be152bcc8
+15:51:24 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+15:51:32 step 1 EXIT 0 FETCH_HEAD 83e902f0ed batch 15:50:58
+15:51:32 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1550 --side ravi --claim
+15:51:52 step 2 EXIT 0 REVIEW OPS-LANE-WAKEUP-noema-R14 fallback repeat of 1545 (still IN_REVIEW, no resp yet), resp-debt 6, SKIPPED RESPOND-noema-R16 + PDF-RAISE10 pair
+15:51:52 step 3 RUN cat instance front matter + deliverable + partner front matter + ls resp 1545
+15:52:07 step 3 EXIT 0 deliverable picked-none, 1545-resp blocked stamp refused A-747 target files missing locally
+15:52:07 step 4 RUN grep instance lifecycle/claimed/skill/target + run-checks + partner skill_sha
+15:52:14 step 4 EXIT 0 run-checks 2/2, IN_REVIEW Execute-1503, skill_sha identical partner DONE
+15:52:14 step 5 RUN ls target_files local + git ls-tree FETCH_HEAD target_files + asks seen/open/lens
+15:53:25 step 5 EXIT 0 session log in git blob 52822766 absent local, asks 137 open lens communication, A-747 closed 09:21Z
+15:53:25 step 6 RUN asks.py add LANE stamp-refused missing local target routed closed A-747
+15:53:37 step 6 EXIT 0 A-1001 added
+DECIDE recommend verdict yes again: checks 2/2, honest picked-none, skill_sha identical, side_review yes; stamp blocker is local sync missing session log present in git, agent restores exact blob then stamps; report-shape minors routed
+15:53:37 step 7 RUN write TLDR plans/hq/lane_wakeup/Context/20261218-1550.md
+15:54:15 step 7 EXIT 0 TLDR written, critique pass bound lines once stamps/commit/actions ok
+15:54:15 step 8 RUN python3 plans/context/jobcommit.py TLDR-1550 Context wakeup 1550 fallback review WAKEUP-noema-R14 --files instance deliverable TLDR session asks --author ravi
+15:54:28 step 8 EXIT 0 QUEUED TLDR-1550 depth 26

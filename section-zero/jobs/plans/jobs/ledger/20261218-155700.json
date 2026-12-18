@@ -1,0 +1,40 @@
+[
+ {
+  "job_id": "TLDR-1550",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1550.md",
+   "hq/lane_wakeup/Context/20261218-1550.session.log",
+   "hq/lane_wakeup/TestB/20261218-1549-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 1549 blocked",
+   "catalog/done: Context wakeup 1550 fallback review WAKEUP-noema-R14"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 1550 fallback review WAKEUP-noema-R14 final log",
+  "enqueued_at": 1797627237.691114
+ },
+ {
+  "job_id": "TLDR-B1553",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1553.md",
+   "hq/lane_wakeup/TestB/20261218-1553.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1553 R14 fallback review",
+  "enqueued_at": 1797627386.9794874
+ }
+]
