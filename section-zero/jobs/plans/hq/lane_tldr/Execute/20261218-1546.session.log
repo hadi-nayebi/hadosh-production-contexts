@@ -1,0 +1,9 @@
+session_id: exec1546-bc3a18bd8ffa
+RUN sync.py head 83e902f0edd935370499c3164c6af7356c8797cc quota remaining 4784 fetched 8 exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema Execute=builder exit 0
+RUN lane_wake.py --lane Execute --worker Execute-1546 --side noema --claim exit 4 NONE claimable
+DECIDE picked none: RAISE10-noema-R28-R claim-refused Reviews-1538 1m; RAISE10-ravi-R28-R own-side review; WAKEUP/RESPOND noema cross-review owed
+SKIP resp-debt 18 escalation-only v12 not a pick block
+SKIP no mint, no side:ravi pick, no resp/team/HQ (agent layer)
+RUN kill-scan stamp PDF-SEG-CONTEXT-U11S4-noema-REG18 CLAIMED->KILLED kill_at 20:46:17Z exit 0
+RUN TLDR deliverable check1 verbatim exit 0
