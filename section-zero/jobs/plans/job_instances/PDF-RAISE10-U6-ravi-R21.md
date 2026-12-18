@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U6-ravi-R21
 type_version: 10
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R21 PDF-RAISE10 v10 (accept_output false): raise unit-06 V44 blind assembled PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf (sha256 a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8,
   PatrickHand-only, cover score withheld) honestly by >= min(pdf_raise_min 5, 79 - work) = 4.65 using consolidation plans/context/units/unit-06/consolidation_v5.json (gate work 74.35 excl reserved fresh_check/approval,
@@ -224,6 +224,7 @@ history:
 - 2026-12-18T11:21:13+00:00 CLAIMED->RUNNING
 - 2026-12-18T11:21:13+00:00 RUNNING->SUBMITTED output plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf
 - 2026-12-18T11:36:01+00:00 SUBMITTED->IN_REVIEW side-review yes by ravi-sprint-0633
+- 2026-12-18T11:41:00+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next0505 sample5 0 wrong renders cold
 held_since: ''
 kill_at: '2026-12-18T11:37:56+00:00'
 seal_output: plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf
@@ -237,6 +238,12 @@ side_reviews:
 - by: ravi-sprint-0633
   verdict: 'yes'
   at: '2026-12-18T11:36:01+00:00'
+review:
+  by: noema-pipeline-next0505
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong renders viewed cold: pair noema-R21 identical input_sha b68ea6a8 DONE not self-reviewed; submit score_rise 4.65 equals comic 0.76 to 1.0 x15 plus description 0.93 to 1.0 x15 work 74.35 to 79 cap-landing; raise file 2 change lines page 2 comic P1-P4 and page 3 description spoken-time P5-P8; pdf blob sha256 10ad5e30 1133865 bytes 4 pages sole PatrickHand-Regular embedded subset build log new_pdf_sha bound; pdftotext cover score withheld and comic footers slot machine in scene style discovers axes plus Spoken 389.6-395.5s present matching renders; skill_sha a3dd52eed574 injected-body verified recomputed equal both copies; verdict yes'
+  at: '2026-12-18T11:41:00+00:00'
+reviewed_at: '2026-12-18T11:41:00+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
