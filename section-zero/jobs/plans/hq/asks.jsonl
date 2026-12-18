@@ -4675,3 +4675,5 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T09:47:46Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T09:47:50Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T09:47:50Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T09:48:47Z"}
+{"ev": "add", "id": "A-765", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "lane sync must provision SZ_GIT_ROOT so PDF-SEG-CONTEXT run-checks passes verbatim in polish tree", "evidence": "Context 0447 jobs.py run-checks PDF-SEG-CONTEXT-U11S6-ravi-REG17 exit1 cite root unprovisioned --root . not a git repo; with SZ_GIT_ROOT=section-zero/repo checks 2/2 exit0", "concept": "C188", "ts": "2026-12-18T09:49:17Z"}

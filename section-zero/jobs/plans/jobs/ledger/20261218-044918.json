@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-B0447",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0447.md",
+   "hq/lane_wakeup/TestB/20261218-0447.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0447 wakeup: R38 cross-review evidence 6/6, stamp blocked A-752",
+  "enqueued_at": 1797587336.0746555
+ },
+ {
+  "job_id": "SWEEP-0449",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2177.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
