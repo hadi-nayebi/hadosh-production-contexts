@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "ENG-critique-16340209",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S4-noema-REG18-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-CONTEXT-U11S4-noema-REG18-R",
+  "enqueued_at": 1797629647.700826
+ },
+ {
+  "job_id": "TLDR-1630s",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 587,
+  "lines_removed": 395,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger regenerated: 55 stars, 9/101 graduated, D88 RAISE10 holds R21/R23/R24/R25/R26/R27 excluded, confirmation owed",
+  "enqueued_at": 1797629776.776528
+ }
+]

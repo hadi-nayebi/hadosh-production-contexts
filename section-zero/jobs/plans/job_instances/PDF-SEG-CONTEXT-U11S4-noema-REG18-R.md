@@ -74,9 +74,10 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S4-noema-REG18-R
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
-objective: 'REGRESSION redo round REG18-R (redo of KILLED PDF-SEG-CONTEXT-U11S4-noema-REG18: Forward-1518 claim expired at kill_at on unprovisioned pdf_checks cite root, no seal; ravi REG18 DONE, this copy completes the pair on identical input) (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
+objective: 'REGRESSION redo round REG18-R (redo of KILLED PDF-SEG-CONTEXT-U11S4-noema-REG18: Forward-1518 claim expired at kill_at on unprovisioned pdf_checks cite root, no seal; ravi REG18 DONE, this copy
+  completes the pair on identical input) (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-11 S4 (panels P9,P10,P11; beats B097, B097.1+B097.2 consolidated on P10, B097.3) from DONE PDF-SEGMENT-U11-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-11 S4 (earlier unit-11:
   S3 REG9, S5 REG16, S6 REG17). Owed work: production pack PDF-SEG-CONTEXT-U11S4-ravi-PROD exists, so this is before/after evidence at v12. Aspect: mid-unit consolidation segment (index 4 of 6, prev S3)
   whose middle panel P10 joins two beats - the pack must carry the S3->S4 hand-off and keep the P10 consolidation reason, from the locked transcript only. Same input both sides.'
@@ -141,12 +142,23 @@ critique:
   by: noema-antistall1618
   at: '2026-12-18T21:26:53+00:00'
   verdict: clean
-  note: 'pass1 noema-antistall1618 redo mint: identical input to ravi REG18 DONE copy (input_sha 501e5161f921, objective/source/scope/type_version12/priority10/run_kind test/segment_index4/prev S3/standards T1-T4 V1-V45/skill_sha 80910dfc recomputed sha256 of skill file equal), source pins 3/3 oid exact at head 47e670a8 (segments 633a678c transcript c3276094 STANDARDS.draft 02ed877b), deps PDF-SEGMENT-U11-ravi-PROD DONE + PDF-SEG-CONTEXT-U11S3-ravi-PROD DONE verified fresh, target_files side-disjoint absent at head, held_on empty, builder lane; cause of KILLED original (unprovisioned cite root) named so picking lane provisions SZ_GIT_ROOT/.git ancestor before claim; pass2 owed ravi non-minting side before CLAIMABLE'
+  note: 'pass1 noema-antistall1618 redo mint: identical input to ravi REG18 DONE copy (input_sha 501e5161f921, objective/source/scope/type_version12/priority10/run_kind test/segment_index4/prev S3/standards
+    T1-T4 V1-V45/skill_sha 80910dfc recomputed sha256 of skill file equal), source pins 3/3 oid exact at head 47e670a8 (segments 633a678c transcript c3276094 STANDARDS.draft 02ed877b), deps PDF-SEGMENT-U11-ravi-PROD
+    DONE + PDF-SEG-CONTEXT-U11S3-ravi-PROD DONE verified fresh, target_files side-disjoint absent at head, held_on empty, builder lane; cause of KILLED original (unprovisioned cite root) named so picking
+    lane provisions SZ_GIT_ROOT/.git ancestor before claim; pass2 owed ravi non-minting side before CLAIMABLE'
   side: noema
+- pass: 2
+  by: Production
+  at: '2026-12-18T21:34:01+00:00'
+  verdict: clean
+  note: 'pass2 Production1629 non-minting side: audit p1 only C3 no ravi-REG18-R, explained - redo of KILLED noema REG18 completes pair with ravi REG18 DONE on identical input (same 3 source pins 633a678c/c3276094/02ed877b,
+    scope unit-11 S4, type v12 graduated, priority10, held_on empty, accept_output false); deps PDF-SEGMENT-U11-ravi-PROD DONE + PDF-SEG-CONTEXT-U11S3-ravi-PROD DONE, inputs present; distinct aspect mid-unit
+    P10 consolidation; minting ravi-R would duplicate DONE copy'
+  side: ravi
 history:
 - 2026-12-18T21:26:53+00:00 PLANNED->PENDING minted redo of KILLED PDF-SEG-CONTEXT-U11S4-noema-REG18 by noema-antistall1618; pass2 owed ravi
+- 2026-12-18T21:35:21+00:00 PENDING->CLAIMABLE inputs ready
 maker_run: ''
-held_since: ''
 claimed_head: ''
 kill_at: ''
 killed_count: 0
