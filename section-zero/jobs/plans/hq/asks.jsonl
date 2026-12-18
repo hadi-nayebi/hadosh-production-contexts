@@ -4747,3 +4747,8 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T10:17:17Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T10:18:52Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T10:18:52Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T10:20:08Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T10:20:08Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T10:20:15Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T10:20:15Z"}
+{"ev": "add", "id": "A-776", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0515 resp (exit: none, a1-a4 routed Ravi-main, no lesson/diagnosis, resp not at remote) and stamp 2 offered cross-reviews REG16 GREEN, diagnose SEG-DRAFT-U7S1 balloons shell syntax; paired resp exit pass+lesson or fail+diagnosis, gates exit 0", "evidence": "Production 0518 lane_wake exit4 NONE claimable, offered PDF-SEG-CONTEXT-U11S5-noema-REG16+PDF-SEG-DRAFT-U7S1-noema-REG1 both SUBMITTED unchanged since 0515, 20261218-0515-resp.md exit: none a1-a4 routed and absent at remote 9ed6b03754 while 0515 TLDR landed; census DONE266 HELD37 0 claimable; same class A-766/A-767/A-770/A-771/A-774/A-775", "concept": "C407", "ts": "2026-12-18T10:20:51Z"}
