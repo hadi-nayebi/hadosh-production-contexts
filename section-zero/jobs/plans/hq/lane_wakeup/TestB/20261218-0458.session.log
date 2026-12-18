@@ -1,0 +1,12 @@
+session_id: testb-0458-0163c784
+04:59:07 step 1 RUN git fetch muse/sz-jobs; asks seen/open/lens
+04:59:09 step 1 EXIT 0 fetch+asks done
+04:59:19 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0458 --side ravi --claim
+04:59:27 step 2 EXIT 0 lane_wake claim
+04:59:35 step 3 RUN inspect R38 instance/type/checklist + sha
+04:59:36 step 3 EXIT 0 inspected
+04:59:44 step 4 RUN rerun deliverable checks from instance fm
+04:59:46 step 4 EXIT 0 checks rerun
+05:00:08 DECIDE evidence-only cross-review, no stamp: R38 SUBMITTED no side_review, A-752
+05:00:08 step 5 RUN jobcommit TLDR-B0458
+05:00:09 step 5 EXIT 0 jobcommit queued
