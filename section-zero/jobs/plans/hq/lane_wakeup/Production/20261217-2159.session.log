@@ -1,0 +1,21 @@
+session_id: b815cc71-0ad6-483b-938c-e5c135bf7363
+21:59:42 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/hq/ASK_CONTRACT.md && head -n 200 plans/job_types/ops/OPS-LANE-WAKEUP.md
+21:59:42 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read
+21:59:50 step 2 RUN mkdir -p plans/hq/lane_wakeup/Production ~/workspace/scratch && uuid && ls -t plans/hq/lane_wakeup/Production
+21:59:50 step 2 EXIT 0 previous wake 2157 with resp present
+22:00:00 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; cat Production 20261217-2157.md + -resp.md
+22:00:05 step 3 EXIT 128 fetch shallow lock transient; previous caught up read
+22:00:21 step 4 RUN git fetch -q --depth 1500 origin muse/sz-jobs (retry)
+22:00:27 step 4 EXIT 0 FETCH_HEAD 4a40cb3ba0386dfeb48c832fb514a05d7e12554c
+22:00:27 step 5 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+22:00:28 step 5 EXIT 0 seen; lens growth
+22:00:35 step 6 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod-2159-asks-open.txt
+22:00:35 step 6 EXIT 0 48 open asks
+22:00:42 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2159 --side ravi --run-kind production --claim
+22:00:54 step 7 EXIT 4 NONE claimable, 1 Noema-side test skip OPS-LANE-WAKEUP-noema-R8, blocked own 2, kill-scan 3 noema
+22:01:00 step 8 RUN python3 front-matter pool scan plans/job_instances/
+22:01:01 step 8 EXIT 0 production 261 DONE 37 HELD 0 CLAIMABLE/SUBMITTED/BLOCKED; submitted test CAL9; claimable test 2; CAL3 PENDING 8
+22:01:13 step 9 RUN head -n 60 plans/plan/PIPELINE.md
+22:01:13 step 9 EXIT 0 PIPELINE generated 2026-12-17T20:28:06Z stale, stars 38/505
+DECIDE picked none caught up is good not a fault, no MINT ask; capacity to graduation support in actions
+22:01:30 step 10 RUN write TLDR 20261217-2159.md + session log, then jobcommit TLDR-P2159
