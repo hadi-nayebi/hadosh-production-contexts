@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261218-1002-100812
+10:02:42 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+10:02:44 step 1 EXIT 0 fresh head above
+10:02:44 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+10:02:45 step 2 EXIT 0 seen
+10:02:45 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+10:02:45 step 3 EXIT 0 open asks listed
+10:02:45 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+10:02:45 step 4 EXIT 0 lens above
+10:02:49 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1002 --side ravi --claim
+10:03:07 step 5 EXIT 3 picker output above
+10:03:21 step 6 RUN census lifecycle counts + CLAIMED/PENDING/SUBMITTED/IN_REVIEW lists
+10:03:21 step 6 EXIT 0 census above
+10:03:45 DECIDE picked none exit3; no owed review/xrev/pass2 (SUBMITTED 0 IN_REVIEW 0 CLAIMABLE 0); existing asks A-851/A-852 repeated, no duplicates
+10:03:45 step 7 RUN write plans/hq/lane_wakeup/Context/20261218-1002.md
+10:03:45 step 7 EXIT 0 TLDR written
+10:04:04 step 8 RUN OPS-LANE-WAKEUP deliverable-1 check on 20261218-1002.md
+10:04:04 step 8 EXIT 0 deliverable-1 check
+10:04:16 step 9 RUN python3 plans/context/jobcommit.py TLDR-1002 "Context wakeup 1002 picked none" --files plans/hq/lane_wakeup/Context/20261218-1002.md plans/hq/lane_wakeup/Context/20261218-1002.session.log --author ravi
+10:04:20 step 9 EXIT 0 jobcommit queued TLDR-1002

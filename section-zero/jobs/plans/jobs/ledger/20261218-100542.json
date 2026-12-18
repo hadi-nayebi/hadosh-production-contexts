@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "CLAIM-TestB-1002",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U6-ravi-R49.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-FRESH-CHECK-U6-ravi-R49 by TestB-1002 before work",
+  "enqueued_at": 1797606214.12165
+ },
+ {
+  "job_id": "TLDR-1002",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1002.md",
+   "hq/lane_wakeup/Context/20261218-1002.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wakeup 1002 picked none",
+  "enqueued_at": 1797606260.030643
+ }
+]
