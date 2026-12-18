@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "TLDR-1936",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1936.md",
+   "hq/lane_wakeup/Context/20261217-1936.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 96,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1936 wakeup review PDF-ASSEMBLE-U6-noema-REG6",
+  "enqueued_at": 1797554398.5039153
+ },
+ {
+  "job_id": "TLDR-P1936",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-1936.md",
+   "hq/lane_wakeup/Production/20261217-1936.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1936 wakeup PDF-SEG-IMAGE-U12S4-noema-REG6 SUBMITTED checks 4/4",
+  "enqueued_at": 1797554417.0709634
+ },
+ {
+  "job_id": "TLDR-1930s",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 298,
+  "lines_removed": 278,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger rerun wake1930: stars 45 unchanged, ASSEMBLE REG6 noema submitted, LEGIBILITY CAL9 U1 both DONE (regression, already 5 stars)",
+  "enqueued_at": 1797554444.471561
+ },
+ {
+  "job_id": "GAPS-1936b",
+  "author": "ravi",
+  "files": [
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "LIFECYCLE row31 CANCELLED cascade gap GAPS-1936",
+  "enqueued_at": 1797554452.1450636
+ },
+ {
+  "job_id": "ENG-review-00405448",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U6-noema-REG6-R.md",
+   "job_instances/PDF-ASSEMBLE-U6-noema-REG6.md"
+  ],
+  "deletes": [],
+  "lines_added": 271,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-ASSEMBLE-U6-noema-REG6-R, PDF-ASSEMBLE-U6-noema-REG6",
+  "enqueued_at": 1797554455.1557024
+ }
+]

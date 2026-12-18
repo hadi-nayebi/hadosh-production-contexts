@@ -1,0 +1,14 @@
+session_id: ctx1936-worker-7f3a9c
+19:36:31 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens
+19:36:33 step 1 EXIT 0 fetch+asks done
+19:36:55 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1936 --side ravi --claim
+19:37:01 step 2 EXIT 0 lane_wake done
+19:37:08 step 3 RUN inspect instance/partner/submit/record + jobs.py run-checks
+19:37:30 step 4 RUN jobs.py run-checks + scene-lines + pdftotext sample + partner diff
+19:37:48 step 4 EXIT 0 checks 8/8 scene PASS text sample ok
+19:37:48 DECIDE review evidence supports yes; worker does not stamp, responder stamps cross-review
+19:39:22 step 5 RUN asks.py add caption-binding ask
+19:39:22 step 5 EXIT 0 ask added
+19:39:45 DECIDE corrected after partner text diff: caption move-notes stripped undisclosed, recommend responder verdict no / type diagnosis, A-539; worker does not stamp
+19:39:57 step 6 RUN jobcommit TLDR-1936
+19:39:58 step 6 EXIT 0 jobcommit done

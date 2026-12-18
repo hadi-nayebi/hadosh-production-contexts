@@ -1,0 +1,24 @@
+session_id: prod1936-e089b2bf9c59
+19:36:41 step 1 RUN date + ls lane_wakeup/Production + read OPS-LANE-WAKEUP v15 + plans AGENTS files
+19:36:41 step 1 EXIT 0 stamp 20261217-1936, prev 1930 TLDR+resp present
+19:37:00 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+19:37:00 step 2 EXIT 0 FETCH_HEAD e7fd1134f 19:36 batch
+19:37:05 step 3 RUN asks.py seen + open --job sz-prod-lane-tldr; asks.py lens --next
+19:37:19 step 3 EXIT 0 seen ok, 39 open all REPEATED, lens allocation
+19:37:20 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1936 --side ravi --run-kind production --claim
+19:37:32 step 4 EXIT 0 CLAIMED PDF-SEG-IMAGE-U12S4-noema-REG6 other-side 139m, CLAIM-Production-1936 queued, kill 00:57:32Z
+DECIDE run claimed REG6 exactly as type v12 says; other-side test on production lane is F1 repeat A-135, routed not refused (D64 claim deadline)
+19:37:40 step 5 RUN read instructions file + instance front matter + draft.json + provenance + 6 history files; git hash-object 5 sources
+19:38:10 step 5 EXIT 0 5/5 pins match, claimed_by Production-1936, P10 two balloons axis_labels []
+19:38:20 step 6 RUN view P10.png plate
+19:38:30 step 6 EXIT 0 stacked tile rows + blank paper + backward threads, no baked lettering, calm dark top for balloons
+19:38:35 step 7 RUN python3 build pages.json + submit.md (prompt/image sha bound, bold-keyword verbatim asserted)
+19:38:48 step 7 EXIT 0 written, prompt_sha eac87d65 image_sha 8492743e match provenance
+19:38:50 step 8 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-IMAGE-U12S4-noema-REG6
+19:38:57 step 8 EXIT 0 checks 4/4 CHECKS GREEN
+19:39:10 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U12S4-noema-REG6 --output plans/job_instances/PDF-SEG-IMAGE-U12S4-noema-REG6/pages.json
+19:39:16 step 9 EXIT 0 SUBMITTED, ENG-seal-19391557 queued
+19:39:20 step 10 RUN grep lifecycle IN_REVIEW/SUBMITTED counts local
+19:39:24 step 10 EXIT 0 IN_REVIEW 0, SUBMITTED 8 local
+19:39:40 step 11 RUN write TLDR 20261217-1936.md + jobcommit TLDR-P1936
+19:39:45 step 11 EXIT 0 TLDR written
