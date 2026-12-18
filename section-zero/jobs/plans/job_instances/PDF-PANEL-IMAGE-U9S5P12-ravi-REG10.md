@@ -124,7 +124,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U9S5P12-ravi-REG10
 type_version: 11
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG10 (graduated PDF-PANEL-IMAGE re-tested at the current type version v11; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-09 S5 P12 brief + prompt from DONE PDF-SEG-DRAFT-U9S5-ravi-PROD (beat B086.6); earlier PANEL-IMAGE rounds on unit-09 are S1 only (R5/R6/R7/CONF), never the closing panel. Owed work: production panel
@@ -256,6 +256,7 @@ history:
 - 2026-12-18T05:02:21+00:00 CLAIMED->RUNNING
 - 2026-12-18T05:02:21+00:00 RUNNING->SUBMITTED output P12.png
 - 2026-12-18T05:05:22+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-18T05:10:26+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next0045 sample5 0 wrong
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T05:18:49+00:00'
 step_stamps_missing: true
@@ -269,6 +270,12 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-18T05:05:22+00:00'
+review:
+  by: noema-pipeline-next0045
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: plate 1920x1080 sha256 126985e6 and image 1920x1080 sha256 126985e6 recomputed from git blobs byte-identical equal provenance plate_sha/image_sha counted_overlays empty draft_brief; brief oid b90e0916 equals source pin composition_ref_sha sha256 44541acc bound in provenance, prompt oid 2f083c2c prompt_sha 99f4f5bb bound, draft oid 479c20e4 and standards oid 51d0bd76 standards_sha cd3798bd verified; plate viewed cold no text letters numbers balloons or captions, calculator centre blank sentence card through it, wobbly arrows left settling into aligned rows right, faint cords paired blank cards, warm foreground cluster bottom-right brighter, calm dark top free zone, one continuous dark computer-space scene no split inset people or collage, composition kept vs brief D41 no look score; side-review yes Context-agent maker Context-2356 checks seam 0.206 inset 0.305; skill_sha 47434c0c injected-body verified; verdict yes'
+  at: '2026-12-18T05:10:26+00:00'
+reviewed_at: '2026-12-18T05:10:26+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
