@@ -1,0 +1,20 @@
+session_id: 87496798-ed2d-4749-a833-ad326ec34871
+02:07:27 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs
+02:07:31 step 1 EXIT 128 fatal: shallow file has changed since we read it
+02:07:31 step 2 RUN git rev-parse --short=10 FETCH_HEAD
+02:07:32 step 2 EXIT 0 97e2de2725
+02:07:32 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+02:07:33 step 3 EXIT 0 seen
+02:07:33 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+02:07:33 step 4 EXIT 0 A-695 LANE · Route SUBMITTED pool production runs to a reviewing lane: picker skips side pool as cross-review fallback needing a known other side, so PDF-LEGIBI
+02:07:33 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+02:07:33 step 5 EXIT 0 truth
+02:07:33 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0207 --side ravi --claim
+02:07:43 step 6 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED).
+02:08:42 step 7 RUN git fetch --depth 1500 origin muse/sz-jobs (repo, retry after step1 exit128)
+02:08:42 step 7 EXIT 0 fetch succeeded on retry
+02:08:42 DECIDE picked none exit4; repeat A-301/A-473 not reworded; no new ask (pool candidate gone, only noema-side skip)
+02:08:42 step 8 RUN python3 assemble TLDR 20261218-0207 from scratch ctx0207-open.txt
+02:08:42 step 8 EXIT 0 TLDR written, 106 open ask ids
+02:08:42 step 9 RUN python3 plans/context/jobcommit.py TLDR-0207 Context 0207 picked none exit4 --files plans/hq/lane_wakeup/Context/20261218-0207.md plans/hq/lane_wakeup/Context/20261218-0207.session.log plans/hq/asks.jsonl --author ravi
+02:08:44 step 9 EXIT 0 2026-12-18 02:08:44 QUEUED TLDR-0207 catalog/done (rowless): Context 0207 picked none exit4 (3 files, depth 1)

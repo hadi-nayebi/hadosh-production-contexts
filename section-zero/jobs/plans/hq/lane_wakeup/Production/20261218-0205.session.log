@@ -1,0 +1,48 @@
+session_id: prod-20261218-0205-5fdeb2fb
+02:06:51 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+02:06:56 step 1 EXIT 0 97e2de2725 n-2796 pipeline reactivate WAKEUP noema-R9 CLAIMABLE answering r-2144
+02:07:11 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; echo ---OPEN---; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; echo ---LENS---; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+02:07:11 step 2 EXIT 0 communication
+02:07:23 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0205 --side ravi --run-kind production --claim
+02:07:34 step 3 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED).
+02:07:53 step 4 RUN ls plans/hq/lane_wakeup/Production/20261218-0110* plans/hq/lane_wakeup/Production/20261218-0156* 2>&1; grep -R "^picked: none" -l plans/hq/lane_wakeup/Production/20261218-*.md | tail -3; sed -n "1,120p" plans/plan/PIPELINE.md 2>/dev/null || find plans -name PIPELINE.md -maxdepth 3 -print
+02:07:53 step 4 EXIT 0   - PDF-SEG-DRAFT-U9S1-pool-PROD HELD since 2026-12-17T18:05:18+00:00 held_on C173 production hold on PDF-SEG-DRAFT (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead 
+02:08:01 step 5 RUN sed -n "120,260p" plans/plan/PIPELINE.md; echo ---0110---; cat plans/hq/lane_wakeup/Production/20261218-0110.md; echo ---0156resp---; cat plans/hq/lane_wakeup/Production/20261218-0156-resp.md
+02:08:01 step 5 EXIT 0 🎯 A-694 MINT · U6 P1 plate baked-in microtext illegible at phone size; panel-image prompt/accept must forbid baked lettering, lettering overlaid only · evidence Production 0156 render-2 P1 microtext unreadable at 400px, 
+02:08:12 step 6 RUN python3 - <<PY
+import pathlib,re,collections
+rows=[]
+for p in pathlib.Path("plans/job_instances").glob("*.md"):
+ t=p.read_text(errors="ignore")
+ if not t.startswith("---"): continue
+ fm=t.split("---",2)[1] if t.count("---")>=2 else ""
+ def g(k):
+  m=re.search(rf"^{k}:\\s*(.*)$",fm,re.M); return m.group(1).strip().strip(chr(34)+chr(39)) if m else ""
+ rows.append((p.stem,g("lifecycle"),g("run_kind"),g("type_id") or g("job_type"),g("claimed_by"),g("lane")))
+for lc in ["CLAIMABLE","SUBMITTED","IN_REVIEW","CLAIMED","PENDING"]:
+ sel=[r for r in rows if r[1]==lc]
+ print(lc,len(sel))
+ for r in sel: print(" ",r)
+print("production claimable",[r for r in rows if r[1]=="CLAIMABLE" and r[2]=="production"])
+PY
+02:08:13 step 6 EXIT 0 production claimable []
+02:08:23 step 7 RUN grep -E "^(lifecycle|run_kind|claimed_by|type_version|objective):" plans/job_instances/OPS-LANE-WAKEUP-noema-R9.md plans/job_instances/OPS-LANE-RESPOND-noema-R14-R2.md plans/job_instances/PDF-LEGIBILITY-U6-pool-PROD.md 2>&1; ls plans/hq/lane_wakeup/Production/20261218-0110-resp.md 2>&1; grep -R "OPS-LANE-WAKEUP-ravi-R10" -n plans/job_instances plans/hq/asks.jsonl 2>/dev/null | head -20
+02:08:32 step 7 EXIT 0 plans/hq/asks.jsonl:4148:{"ev": "add", "id": "A-661", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint OPS-LANE-WAKEUP-noema-R10 same input_sha 9c947e07/pins as ravi-R10 or delete+remint pai
+02:08:50 step 8 RUN grep -i "resp-debt\|20261218-0110" plans/hq/asks.jsonl | tail -10; cat plans/job_types/_plan_jobs/production_holds.json 2>/dev/null | head -80; grep -R "PDF-LEGIBILITY.*pool-PROD\|PDF-FRESH-CHECK.*pool-PROD" -l plans/job_instances/*.md | while read f; do echo ===$f; grep -E "^(lifecycle|run_kind|claimed_by):" "$f"; done
+02:08:50 step 8 EXIT 0 run_kind: production
+02:09:00 step 9 RUN grep -R "PDF-LEGIBILITY" -n plans/job_types/_plan_jobs plans/hq/mint* plans/plan 2>/dev/null | head -40; ls plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG6/unit-07.pdf plans/job_instances/PDF-LEGIBILITY-U7* 2>&1 | head -30
+02:09:01 step 9 EXIT 0 ls: cannot access 'plans/job_instances/PDF-LEGIBILITY-U7*': No such file or directory
+02:09:27 step 10 RUN find plans/context/units -maxdepth 2 -name "*.pdf" | sort | tail -30; grep -E "^(lifecycle|claimed_by):" plans/job_instances/PDF-ASSEMBLE-U7-*-REG6.md 2>/dev/null; ls plans/job_instances | grep -E "PDF-(LEGIBILITY|FRESH-CHECK)-U[6-9]" | tail -30
+02:09:27 step 10 EXIT 0 PDF-LEGIBILITY-U9-ravi-R7.md
+02:10:02 step 11 RUN python3 - <<PY
+import json
+d=json.load(open("plans/plan/glossary.json"))
+items=d if isinstance(d,list) else d.get("concepts",d)
+for x in items:
+ s=str(x)
+ if "resp" in s.lower() or "side-chat review" in s.lower() or "C110" in s: print(x)
+PY
+02:10:02 step 11 EXIT 0 {'term': 'Zero bottlenecks; deliver on time is the sole purpose', 'level': 'SYSTEM', 'group': 'supervision', 'definition': "Ravi's core responsibility is leaving zero bottlenecks and delivering on time, doing everything 
+02:10:26 step 12 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind LANE --resp communication --concept C276 --what "Close Production resp-debt 20261218-0110 with a paired OPS-LANE-RESPOND response (exit + lesson/diagnosis) so wakeup reports stop repeating debt=1" --evidence "Production 0205 lane_wake exit4 ESCALATION resp-debt debt=1 oldest 20261218-0110; 0110-resp.md absent while 0156 resp exists"
+02:10:26 step 12 EXIT 0 A-699
+02:11:19 DECIDE production caught up (U6 pool DONE, rest calibration-held); resp-debt 0110 is the owed review, ask A-699
