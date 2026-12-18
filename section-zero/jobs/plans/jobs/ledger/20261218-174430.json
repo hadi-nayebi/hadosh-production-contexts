@@ -1,0 +1,149 @@
+[
+ {
+  "job_id": "NOTE-LIAISON1724",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2305.lock",
+   "hq/inbox_ravi/_alloc/r-2306.lock",
+   "hq/inbox_ravi/_alloc/r-2307.lock",
+   "hq/inbox_ravi/_alloc/r-2308.lock",
+   "hq/inbox_ravi/r-2305.md",
+   "hq/inbox_ravi/r-2306.md",
+   "hq/inbox_ravi/r-2307.md",
+   "hq/inbox_ravi/r-2308.md"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "competition shares + answer n-2990..n-2995",
+  "enqueued_at": 1797632792.475757
+ },
+ {
+  "job_id": "MANIFESTO-1726",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/asks.jsonl",
+   "hq/team_ravi/manifesto-20261218-1724__manifesto__1724.md",
+   "jobs/ctx/MANIFESTO-1726.md",
+   "manifesto/20261218-17.md"
+  ],
+  "deletes": [],
+  "lines_added": 109,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 17:00: REG12 deleted, REG13 p1 clean, stars55 recomputed, A-1017",
+  "enqueued_at": 1797632831.2711325
+ },
+ {
+  "job_id": "TLDR-1718",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1718.md",
+   "hq/lane_wakeup/Context/20261218-1718.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context1718-critique-REG13-duplicate-clean",
+  "enqueued_at": 1797632835.3603873
+ },
+ {
+  "job_id": "TLDR-B1722",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1722.md",
+   "hq/lane_wakeup/TestB/20261218-1722.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1722 wakeup picked none REG13 critique already recorded",
+  "enqueued_at": 1797632965.786714
+ },
+ {
+  "job_id": "TLDR-P1722",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1722.md",
+   "hq/lane_wakeup/Production/20261218-1722.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1722 wake: REG13 critique verified already clean, production caught up",
+  "enqueued_at": 1797632986.1927073
+ },
+ {
+  "job_id": "TLDR-1723",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1722-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1722-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1722 accept",
+  "enqueued_at": 1797633071.9790435
+ },
+ {
+  "job_id": "SYNC-MERGE-1739",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/TLDR-1728.md"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1744",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1718-resp.md",
+   "hq/lane_wakeup/Production/20261218-1722-resp.md",
+   "hq/team_ravi/context-20261218-1728__context__1728.md",
+   "hq/team_ravi/production-20261218-1731__production__1731.md",
+   "hq/team_ravi/testb-20261218-1730__testb__1730.md"
+  ],
+  "deletes": [],
+  "lines_added": 72,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

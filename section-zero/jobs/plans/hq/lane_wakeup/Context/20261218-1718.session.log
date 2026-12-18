@@ -1,0 +1,22 @@
+session_id: ctx-1718-worker-2efef6f8
+17:18:54 step 1 RUN date; ls lane_wakeup/Context tail; read OPS-LANE-WAKEUP.md v15 and 1707 TLDR/resp/log
+17:18:54 step 1 EXIT 0 previous wake 1707 critique duplicate flagged, resp paired
+17:18:54 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open (head, broken pipe on truncation); lens --next
+17:18:54 step 2 EXIT 0 seen ok, lens allocation, open list truncated in display only
+17:20:20 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+17:20:25 step 3 EXIT 0 fresh fetch
+17:20:25 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > scratch; lens already allocation
+17:20:27 step 4 EXIT 0 asks captured to scratch
+17:20:35 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1718 --side ravi --claim
+17:22:30 step 5 EXIT 5 lane_wake claim
+17:23:06 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S1P1-noema-REG13; ls plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-*REG13*
+17:23:12 step 6 EXIT 0 audit REG13
+17:23:33 step 7 RUN sed front matter REG13 pair + grep critique/pins
+17:23:33 step 7 EXIT 0 REG13 pair read
+17:24:34 step 8 RUN sha256sum brief+STANDARDS; diff objective/pins REG13 pair; grep critique
+17:24:35 step 8 EXIT 0 pins verified sha256 form
+17:26:28 DECIDE critique pass1 already clean sprint1642-mint 22:02:02Z both REG13 copies, pass2 owed Noema; re-recording duplicates, no new record; pins sha256 verified fixed vs REG12
+17:26:28 step 9 RUN write TLDR 20261218-1718.md
+17:27:11 step 9 EXIT 0 TLDR written
+17:27:11 step 10 RUN python3 plans/context/jobcommit.py TLDR-1718 Context1718-critique-REG13-duplicate-clean --files TLDR+log --author ravi
+17:27:15 step 10 EXIT 0 jobcommit TLDR-1718

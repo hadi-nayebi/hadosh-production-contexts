@@ -1,0 +1,17 @@
+session_id: prod-worker-20261218-1722-a1
+17:22:20 step 1 RUN git fetch muse/sz-jobs (repo) + read OPS-LANE-WAKEUP v15
+17:22:40 step 1 EXIT 0 FETCH_HEAD 85c15c5714
+17:23:00 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1722 --side ravi --run-kind production --claim
+17:23:30 step 2 EXIT 5 lane_wake production claim (see scratch/prod-lane-wake-1722.txt)
+17:23:00 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+17:23:20 step 3 EXIT 0 open=187 lens=growth
+17:26:41 step 4 RUN mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S1P1-noema-REG13
+17:26:46 step 4 EXIT 0 PENDING p1 clean
+17:27:00 step 5 RUN read REG13 pair front matter + sha256sum brief/standards + production census
+17:27:45 step 5 EXIT 0 pass1 already clean sprint1642-mint both copies; pins sha256 match; production DONE266 HELD37 claimable0 submitted0
+DECIDE duplicate critique pass1 offer not re-recorded (A-380 class); pass2 owed Noema
+17:28:18 step 6 RUN git ls-tree FETCH_HEAD REG13 + 1709/1702 wake paths
+17:28:20 step 6 EXIT 0 REG13 blob present at 85c15c5714; 1709/1702 not yet at head
+17:28:40 step 7 RUN asks.py add NOEMA pass2 REG13
+17:28:43 step 7 EXIT 0 A-1018
+17:29:30 step 8 RUN jobcommit TLDR-P1722 wake+log+asks

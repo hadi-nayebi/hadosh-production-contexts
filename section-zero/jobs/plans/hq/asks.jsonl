@@ -6425,3 +6425,9 @@
 {"ev": "add", "id": "A-1018", "job": "sz-prod-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "record critique pass2 (non-minting side) on PDF-PANEL-IMAGE-U6S1P1 REG13 pair so pair can go CLAIMABLE; close A-1010 as superseded (REG12 invalidated/deleted, REG13 remint landed)", "evidence": "Production 1722 lane_wake exit5 critique pass1 noema-REG13, audit PENDING p1 clean, pass1 already recorded clean sprint1642-mint 22:02Z both copies, pins sha256 verified standards f7d817700202 composition a2e3b6094c6b identical input 866482d5d30d priority3 held_on empty type v13; production DONE266 HELD37 claimable0 submitted0; fresh git 85c15c5714 REG13 blob present, 1709/1702 wake not yet at head", "concept": "C314", "ts": "2026-12-18T22:28:39Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T22:30:17Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T22:30:20Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T22:32:36Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T22:32:47Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T22:35:15Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T22:35:26Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-18T22:39:30Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "growth", "ts": "2026-12-18T22:39:32Z"}

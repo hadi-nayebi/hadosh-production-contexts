@@ -1,0 +1,18 @@
+session_id: f5173c0f-d0cf-4488-88f2-5845a48dc0e5
+17:23:07 step 1 RUN git fetch muse/sz-jobs
+17:23:16 step 1 EXIT 0 fetch done
+17:23:16 step 2 RUN asks.py seen/open/lens
+17:23:21 step 2 EXIT 0 asks done
+17:24:13 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1722 --side ravi --claim
+17:26:08 step 3 EXIT 5 lane_wake claim
+17:26:31 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S1P1-noema-REG13
+17:26:35 step 4 EXIT 0 audit REG13
+17:26:59 step 5 RUN diff REG13 pair + source existence + critique records grep
+17:27:26 step 6 RUN verify sources, skill_sha, ravi critique
+17:27:28 step 6 EXIT 0 sources verified
+17:28:12 DECIDE critique pass1 on REG13 already recorded clean by sprint1642-mint, pass2 owed Noema (non-minter); do not re-record, picker re-offer is repeat A-691
+17:28:49 step 5 EXIT 0 pair diff side-only
+17:28:49 step 7 RUN write TLDR 20261218-1722.md
+17:28:50 step 7 EXIT 0 TLDR written
+17:29:13 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1722 --files TLDR session.log --author ravi
+17:29:26 step 8 EXIT 0 jobcommit queued TLDR-B1722
