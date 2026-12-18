@@ -5319,3 +5319,8 @@
 {"ev": "add", "id": "A-858", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "allocation", "what": "S1/S2/S6 red claimable r0/n1 claimed 1/1 run 2 review 2/3, wait 24m vs work 4m/star, unclaimed PANEL-IMAGE U7S2P3 noema 1975m, 34 waits over 30m, ledger behind 1: claim that pair, mint owed copies both sides, close or answer designs, reconcile ledger", "evidence": "compute 09:01 git 94176dfb47 stars52 instances53 grad9 held43 blocked0 escalated0 reservoir51 picked8/60m 4/15m run2 review5", "concept": "C236", "ts": "2026-12-18T14:07:33Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T14:07:52Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T14:07:52Z"}
+{"ev": "add", "id": "A-859", "job": "sz-prod-lane-tldr", "kind": "NOEMA", "resp": "allocation", "what": "critique pass 2 (non-minting side) on PDF-LEGIBILITY-U10-ravi-R49 and PDF-LEGIBILITY-U10-noema-R49 so the PENDING p1-clean pair becomes CLAIMABLE", "evidence": "Production 0905 lane_wake exit 4 NONE claimable; census PENDING 5 all pass1 clean (U10 R49 pass1 sprint0859m 14:04Z minted_by ravi), production claimable 0 HELD 37 calibration; A-857 covers only FRESH-CHECK-U6 R47/R48 pass2", "concept": "C317", "ts": "2026-12-18T14:09:10Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T14:09:30Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T14:09:31Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T14:09:40Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T14:09:40Z"}

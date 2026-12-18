@@ -1,0 +1,84 @@
+[
+ {
+  "job_id": "ENG-review-14085947",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-noema-R44.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-LEGIBILITY-U8-noema-R44",
+  "enqueued_at": 1797602940.321475
+ },
+ {
+  "job_id": "ENG-review-14091368",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U7-noema-R45.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-LEGIBILITY-U7-noema-R45",
+  "enqueued_at": 1797602954.1377945
+ },
+ {
+  "job_id": "ENG-review-14091486",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U9-noema-R43.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-LEGIBILITY-U9-noema-R43",
+  "enqueued_at": 1797602955.0724735
+ },
+ {
+  "job_id": "TLDR-0902",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0901-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0901-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0901 blocked",
+  "enqueued_at": 1797602973.1176367
+ },
+ {
+  "job_id": "SWEEP-0910",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0902-resp.md",
+   "hq/team_ravi/production-20261218-0907__production__0907.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U8-noema-R44
 type_version: 17
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 44 unit-08 at v17: judge RAISE10-raised PDF plans/context/units/unit-08/unit-08-raise10-ravi-r19.pdf sha256 2c3994ccbec1891c4c42d0f026c461784cbc06c1899721bd2fb15f12713da4af,
   produced by DONE PDF-RAISE10-U8-ravi-R19; per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 13 lettered panels 5 pages, PatrickHand-Regular only, silent S6:P11/S6:P14 excluded. Aspect:
@@ -246,32 +246,54 @@ critique:
   by: sprint0821m
   at: '2026-12-18T13:28:07+00:00'
   verdict: clean
-  note: 'pass1 sprint0821m, 2 critique iterations: iter1 pre-mint fill pair diff only side/inbox/targets, identical objective/source; first record path naming ravi instance refused noema mint (self_id gate), deleted unlanded ravi mint, reminted both with neutral mint-written plans/context/units/unit-08/unit-08-raise10-ravi-r19-record.txt pdf_sha 2c3994ccbec1; iter2 post-mint audit p0 clean, identical input_sha 4ecf01eb87bd, pdf_binding check exit0 record-sha-full OK both copies, deps RAISE10-U8-ravi-R19+ASSEMBLE REG6+6 SEG-IMAGE DONE, 13 panels/5pp, targets absent, pri2. Pass2 owed noema.'
+  note: 'pass1 sprint0821m, 2 critique iterations: iter1 pre-mint fill pair diff only side/inbox/targets, identical objective/source; first record path naming ravi instance refused noema mint (self_id gate),
+    deleted unlanded ravi mint, reminted both with neutral mint-written plans/context/units/unit-08/unit-08-raise10-ravi-r19-record.txt pdf_sha 2c3994ccbec1; iter2 post-mint audit p0 clean, identical input_sha
+    4ecf01eb87bd, pdf_binding check exit0 record-sha-full OK both copies, deps RAISE10-U8-ravi-R19+ASSEMBLE REG6+6 SEG-IMAGE DONE, 13 panels/5pp, targets absent, pri2. Pass2 owed noema.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next0605
   at: '2026-12-18T13:41:07+00:00'
   verdict: clean
-  note: 'pass2 noema targeted CLEAN: PDF-LEGIBILITY-U8-noema-R44 pri2 v17 ravi-minted remint (flagged predecessor pdf_binding flaw fixed: mint-written record carries raised pdf_sha 2c3994cc, pdf_binding check references it, no ASSEMBLE record); identical input_sha 4ecf01eb87bd both copies same objective/source/scope/panel_ids, source pins 9/9 oid exact fresh (STANDARDS.draft 0223e06e current), producer PDF-RAISE10-U8-ravi-R19 DONE, panel_ids 13 lettered 5 pages verified in pages.json, chain_makers filled maker Context-0524, target_files incl hq_note PDF-LEGIBILITY-U8-noema-R44.files/submit.md and every output deliverable path, targets side-disjoint absent fresh, held_on empty, pass1 clean present, no MISSING, skill_sha db4120f88ba2 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  note: 'pass2 noema targeted CLEAN: PDF-LEGIBILITY-U8-noema-R44 pri2 v17 ravi-minted remint (flagged predecessor pdf_binding flaw fixed: mint-written record carries raised pdf_sha 2c3994cc, pdf_binding
+    check references it, no ASSEMBLE record); identical input_sha 4ecf01eb87bd both copies same objective/source/scope/panel_ids, source pins 9/9 oid exact fresh (STANDARDS.draft 0223e06e current), producer
+    PDF-RAISE10-U8-ravi-R19 DONE, panel_ids 13 lettered 5 pages verified in pages.json, chain_makers filled maker Context-0524, target_files incl hq_note PDF-LEGIBILITY-U8-noema-R44.files/submit.md and
+    every output deliverable path, targets side-disjoint absent fresh, held_on empty, pass1 clean present, no MISSING, skill_sha db4120f88ba2 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
   side: noema
 history:
 - 2026-12-18T13:27:39+00:00 PLANNED->PENDING minted
 - 2026-12-18T13:41:07+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0605
-- '2026-12-18T13:44:11+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0610 fresh head 82fa3d3f scan 340 recent-round (1094 instances) movable Ravi seal 0 ravi no-side_review 0 PENDING 0 CLAIMABLE LEGIBILITY U8 R44 + U9 R43 pairs pri2 CLAIMED 0, skill injected-body verified, sources 9/9 oid exact fresh, pair ravi identical input_sha not duplicated'
-- '2026-12-18T13:44:11+00:00 CLAIMED->RUNNING renders 5 pages width400 read cold cover score withheld captions legible phone size'
-- '2026-12-18T13:44:11+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U8-noema-R44/checklist.json 13/13 pass fail_count 0 verdict pass caption_px 8.06 normalised 21.77 vs V43 min 9 sole PatrickHand-Regular embedded subset pdf_sha 2c3994ccbec1891c4c42d0f026c461784cbc06c1899721bd2fb15f12713da4af'
-- 2026-12-18T14:05:12+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0645 non-maker, seal sampled 5 claims 0 wrong renders cold: pair ravi-R44 DONE identical input_sha 4ecf01eb; checklist pdf_sha 2c3994cc bound to mint-written raise10 record and sha256 recomputed from unit-08.pdf; 13/13 lettered panels pass fail_count 0 verdict pass panel_ids equal fill silent S6:P11/S6:P14 excluded; caption_px 8.06 at width 400 normalised 21.77 vs V43 min 9 lettering PatrickHand-Regular not banned; renders viewed cold cover score withheld captions legible phone size dark-on-white below plates (hypersphere arrows, perpendicular directions, twelve-thousand path, man-to-woman step, boat-to-boats plurality, English shared direction) sole PatrickHand-Regular embedded subset
+- 2026-12-18T13:44:11+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0610 fresh head 82fa3d3f scan 340 recent-round (1094 instances) movable Ravi seal 0 ravi no-side_review 0 PENDING 0 CLAIMABLE LEGIBILITY
+  U8 R44 + U9 R43 pairs pri2 CLAIMED 0, skill injected-body verified, sources 9/9 oid exact fresh, pair ravi identical input_sha not duplicated
+- 2026-12-18T13:44:11+00:00 CLAIMED->RUNNING renders 5 pages width400 read cold cover score withheld captions legible phone size
+- 2026-12-18T13:44:11+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U8-noema-R44/checklist.json 13/13 pass fail_count 0 verdict pass caption_px 8.06 normalised 21.77 vs V43 min 9 sole
+  PatrickHand-Regular embedded subset pdf_sha 2c3994ccbec1891c4c42d0f026c461784cbc06c1899721bd2fb15f12713da4af
+- ? 2026-12-18T14:05:12+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0645 non-maker, seal sampled 5 claims 0 wrong renders cold
+  : pair ravi-R44 DONE identical input_sha 4ecf01eb; checklist pdf_sha 2c3994cc bound to mint-written raise10 record and sha256 recomputed from unit-08.pdf; 13/13 lettered panels pass fail_count 0 verdict
+    pass panel_ids equal fill silent S6:P11/S6:P14 excluded; caption_px 8.06 at width 400 normalised 21.77 vs V43 min 9 lettering PatrickHand-Regular not banned; renders viewed cold cover score withheld
+    captions legible phone size dark-on-white below plates (hypersphere arrows, perpendicular directions, twelve-thousand path, man-to-woman step, boat-to-boats plurality, English shared direction) sole
+    PatrickHand-Regular embedded subset
+- 2026-12-18T14:08:59+00:00 IN_REVIEW->DONE
 held_since: ''
 seal_output: plans/job_instances/PDF-LEGIBILITY-U8-noema-R44/checklist.json
 side_review:
   by: noema-pipeline-next0645
   verdict: 'yes'
-  evidence: pair ravi-R44 DONE identical input_sha 4ecf01eb; checklist pdf_sha 2c3994cc bound to mint-written raise10 record and sha256 recomputed from unit-08.pdf; 13/13 lettered panels pass fail_count 0 verdict pass panel_ids equal fill silent S6:P11/S6:P14 excluded; caption_px 8.06 at width 400 normalised 21.77 vs V43 min 9 lettering PatrickHand-Regular not banned; renders viewed cold cover score withheld captions legible phone size dark-on-white below plates (hypersphere arrows, perpendicular directions, twelve-thousand path, man-to-woman step, boat-to-boats plurality, English shared direction) sole PatrickHand-Regular embedded subset
+  evidence: pair ravi-R44 DONE identical input_sha 4ecf01eb; checklist pdf_sha 2c3994cc bound to mint-written raise10 record and sha256 recomputed from unit-08.pdf; 13/13 lettered panels pass fail_count
+    0 verdict pass panel_ids equal fill silent S6:P11/S6:P14 excluded; caption_px 8.06 at width 400 normalised 21.77 vs V43 min 9 lettering PatrickHand-Regular not banned; renders viewed cold cover score
+    withheld captions legible phone size dark-on-white below plates (hypersphere arrows, perpendicular directions, twelve-thousand path, man-to-woman step, boat-to-boats plurality, English shared direction)
+    sole PatrickHand-Regular embedded subset
   at: '2026-12-18T14:05:12+00:00'
 side_reviews:
 - by: noema-pipeline-next0645
   verdict: 'yes'
   at: '2026-12-18T14:05:12+00:00'
+reviewed_at: '2026-12-18T14:08:59+00:00'
+review_wait_minutes: 24.8
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: 6 checks exit0, sha 2c3994cc matches, 13/13 pass
+  at: '2026-12-18T14:08:59+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
