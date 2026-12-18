@@ -1,0 +1,10 @@
+session_id: exec1155-1797613115
+RUN sync.py head d701b033ac02 quota remaining 4778 exit 0
+RUN lane_wake Execute-1155 --claim exit 4 CLAIM REFUSED PDF-RAISE10-U7-noema-R25 Learning-1147
+DECIDE re-sync targeted before sealing idle; missing resp debt=12 escalation-only not blocking
+RUN sync.py head 3369cb3d1276 exit 0; RAISE10-U7-noema-R25 CLAIMED Learning-1147
+RUN lane_wake Execute-1155 --claim exit 5 CRITIQUE OPS-LANE-WAKEUP-noema-R13 pass 1; killed RAISE10-U8-noema-R26; REVIEW-DEADLINE RD-Execute-17034636
+RUN mint_critique audit OPS-LANE-WAKEUP-noema-R13 exit 0 PENDING C1s/C51 skill sha drift
+BLOCKED skill-pin proof as minted: skill_sha 8e9c752a333c != injected e7b2da1aa9d7, paired copy identical stale
+RUN jobs.py critique pass 1 flagged exit 0 ENG-critique-17065209
+RUN write WAKEUP+log, gh_batch seal (claim/seal/review/resp direct allowed)

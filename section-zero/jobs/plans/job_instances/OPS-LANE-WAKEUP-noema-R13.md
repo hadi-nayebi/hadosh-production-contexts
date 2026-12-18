@@ -142,11 +142,11 @@ skill_path: plans/job_types/_skills/OPS-LANE-WAKEUP.skill.md
 skill_sha: 8e9c752a333c8967f7eddbfadb672f06e6155c7858d887808b25da492ee62ecd
 critique:
 - pass: 1
-  by: TestB
-  at: '2026-12-18T17:03:47+00:00'
+  by: Execute
+  at: '2026-12-18T17:06:52+00:00'
   verdict: flagged
-  note: audit p0 clean; identical input_sha e5fd1525 + skill_sha 8e9c752a + 5 source pins both copies, v15, priority 10, held_on empty, distinct skill-pin aspect; FLAGGED target_files+may_create_paths omit TEST session log on both copies (type step3 requires session log beside report, repeat A-689/A-683) - add session log paths before CLAIMABLE; pass2 owed non-minting noema
-  side: ravi
+  note: audit exit0 PENDING p0 C1s skill source sha drift + C51 skill_sha 8e9c752a333c != current injected-body e7b2da1aa9d7; paired ravi-R13 identical input_sha/skill_sha/objective but both stale vs current skill file, skill-pin proof cannot run as minted; lead remint/repin both copies identical on current injected sha, never hand-edit
+  side: noema
 history:
 - 2026-12-18T17:01:51+00:00 PLANNED->PENDING minted
 held_since: ''
