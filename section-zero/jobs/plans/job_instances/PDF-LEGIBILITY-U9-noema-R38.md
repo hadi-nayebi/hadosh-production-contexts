@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U9-noema-R38
 type_version: 17
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY test round 38 unit-09 at v17, noema side: judge assembled PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf sha256 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71,
   DONE producer; per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 11 lettered panels 4 pages. aspect: reading order at phone width balloon sequence eye path page turns (distinct R34). Same
@@ -157,10 +157,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: noema-pipeline-next0315
+claimed_at: '2026-12-18T09:00:52+00:00'
+done_at: '2026-12-18T09:00:52+00:00'
+own_minutes: 6
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -245,7 +245,11 @@ critique:
 history:
 - 2026-12-18T08:46:29+00:00 PLANNED->PENDING minted
 - 2026-12-18T08:52:24+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0305
+- '2026-12-18T09:00:52+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0315 fresh head f9ed888e scan 309 recent-round (1060 instances) movable Ravi seal 0 ravi no-side_review 1 FRESH-CHECK U8-ravi-R39 not stamped PENDING 0 CLAIMABLE noema LEGIBILITY U9-noema-R38 pri2, skill injected-body verified, sources 8/8 oid exact fresh, pair ravi identical input_sha not duplicated'
+- '2026-12-18T09:00:52+00:00 CLAIMED->RUNNING renders 4 pages width400 read cold cover score withheld captions legible phone size smallest-balloon aspect'
+- '2026-12-18T09:00:52+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U9-noema-R38/checklist.json 11/11 pass fail_count 0 verdict pass caption_px 8.06 normalised 21.77 vs V43 min 9 sole PatrickHand-Regular embedded subset pdf_sha 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71'
 held_since: ''
+seal_output: plans/job_instances/PDF-LEGIBILITY-U9-noema-R38/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
