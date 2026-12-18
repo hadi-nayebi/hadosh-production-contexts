@@ -124,7 +124,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-u4p2-P2-noema-CAL3
 type_version: 11
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PANEL-IMAGE v11 CAL3 approved_panel panel P2 unit-04 page 2 (noema side, same input both sides): remake approved panel, composition from composition_ref plans/context/units/panel-refs/u4p2-P2-ref.png,
   balloons/cards/labels overlaid from approved pixels, no look score (D41). CALIBRATION C173 (Hadi 2026-12-16 12:53+13:54; no star, no production): current-version calibration round scored by cal_verdict
@@ -166,13 +166,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: noema-pipeline-next0005
+claimed_at: '2026-12-18T04:40:29+00:00'
+maker_run: noema-pipeline-next0005
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T04:40:29+00:00'
+own_minutes: 6
 attempts: 1
 side: noema
 priority: 30
@@ -258,6 +258,9 @@ history:
 - 2026-12-18T02:38:33+00:00 PLANNED->PENDING minted
 - 2026-12-18T03:09:44+00:00 PENDING->CLAIMABLE inputs ready pass3 clean noema-pipeline-next2215
 - 2026-12-18T03:21:44+00:00 CLAIMABLE->CLAIMED by Learning-2207
+- 2026-12-18T04:40:29+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0005 (pri30 CLAIMABLE, skill injected-body pin verified, sources 6/6 exact)
+- 2026-12-18T04:40:29+00:00 CLAIMED->SUBMITTED plate P2-plate.png 1920x1080 viewed cold no text, balloon/[6, 2, 0] card composited from approved pixels union mask, final text legible, deliverable checks exit 0
+seal_output: plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-noema-CAL3/P2.png
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 claimed_head: be6a1c6b3d0ab81e671c630d639969e20c5fb870
 kill_at: ''

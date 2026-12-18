@@ -1,0 +1,16 @@
+prompt: image-to-image from composition_ref exact layout, one painted graphic-novel panel 1920x1080, warm sunlit workshop blurred windows, wooden table, cream tray teal rim, blue wire grid plane above tray, rowboat miniature left, houseboat miniature centre-right portholes, brown book left, vertical rod flag centre, vase right, ink outlines cel tones one warm light contact shadows, balloon/card removed calm zones, no text letters numbers, nothing added removed or moved
+model: Muse media.image_gen (image model, no model name exposed to worker)
+seed_or_id: e7da5728-55ad-46f3-bdfa-965ad822ac87
+plan_row: PDF-PANEL-IMAGE-u4p2-P2-noema-CAL3
+cite: plans/context/units/unit-04-APPROVED-v7.pdf page 2 panel P2 via plans/context/units/panel-refs/u4p2-P2-ref.png
+ref_kind: approved_panel
+composition_ref: plans/context/units/panel-refs/u4p2-P2-ref.png
+composition_ref_sha: a4b9c6957d4d7ad55798d81c4ac18a12f05d2fe8d8c91d6430c5f3b0f9f3758f
+plate_sha: 1e5791eb9475d231115c96b7b24db2de63c599fa6df8a18334ba7159515f9b8c
+image_sha: c5d0c7247edaae9db19c8c321e13fade9a3cd0548d10384b0cd25c374e790e81
+counted_overlays: []
+count_key: rig_arrow_count
+prompt_strike: []
+standards_file: plans/context/STANDARDS.draft.json
+standards_sha: cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d
+overlay: balloon + [6, 2, 0] card composited from approved pixels (cream/ink mask boxes scaled to 1920x1080, hole-filled dilated feathered), union mask P2-mask.png

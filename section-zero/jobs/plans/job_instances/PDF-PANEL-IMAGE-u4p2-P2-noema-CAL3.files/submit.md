@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-u4p2-P2-noema-CAL3
+result: P2 plate generated attempt 1 at 1920x1080, viewed cold one warm workshop scene, cream tray teal rim blue wire grid, rowboat and houseboat miniatures, brown book, vertical rod, no balloon card or any text in plate, no split or inset; approved balloon and [6, 2, 0] card composited from approved pixels with union mask P2-mask.png; final viewed text legible; plate_sha 1e5791eb9475d231115c96b7b24db2de63c599fa6df8a18334ba7159515f9b8c image_sha c5d0c7247edaae9db19c8c321e13fade9a3cd0548d10384b0cd25c374e790e81
