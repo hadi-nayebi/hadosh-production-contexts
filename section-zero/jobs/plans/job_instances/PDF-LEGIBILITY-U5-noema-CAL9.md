@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U5-noema-CAL9
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-05 at current version, noema side (D31 calibration on known answers, Hadi 2026-12-16 12:53): judge the Hadi-approved anchor plans/context/units/unit-05-APPROVED-v7.pdf
   (sha256 cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d, pinned in plans/context/units/unit-05/STAMPS.md); expected verdict PASS on every page (approved pages never fail a standard);
@@ -175,10 +175,10 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: noema-pipeline-next2335b
+claimed_at: '2026-12-18T04:24:03+00:00'
+done_at: '2026-12-18T04:24:03+00:00'
+own_minutes: 5
 attempts: 2
 writer: Noema
 reviewer_writer: Ravi
@@ -298,9 +298,13 @@ history:
     of landed skill file, change
   : different worker claims oldest-ready pri1 fresh claim, never merge partial
 - 2026-12-18T02:47:24+00:00 CLAIMABLE->CLAIMED by Reviews-2138
+- '2026-12-18T04:24:03+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next2335b pri1 reactivated copy, ravi pair DONE identical input, reader not maker approved-anchor'
+- '2026-12-18T04:24:03+00:00 CLAIMED->RUNNING'
+- '2026-12-18T04:24:03+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U5-noema-CAL9/checklist.json anchor calibration 23 pass balloon pages caption_px 5 render400, 14 fail null-caption non-balloon pages by construction, renders 1-37 landed, submit fail_count 14 verdict fail'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: 6b2168d6705463bd45a98faa38bf664a2a5c704a
 kill_at: ''
+seal_output: plans/job_instances/PDF-LEGIBILITY-U5-noema-CAL9/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
