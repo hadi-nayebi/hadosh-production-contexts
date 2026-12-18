@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "CLAIM-Context-0330",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R35.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U14-ravi-R35 by Context-0330 before work",
+  "enqueued_at": 1797582758.3755605
+ },
+ {
+  "job_id": "TLDR-P0328",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0328.md",
+   "hq/lane_wakeup/Production/20261218-0328.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Production 0328 wakeup: lane_wake exit4 caught up, A-730 noema pass2 LEGIBILITY R35"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0328 wakeup: lane_wake exit4 caught up, A-730 noema pass2 LEGIBILITY R35",
+  "enqueued_at": 1797582776.9036834
+ },
+ {
+  "job_id": "SWEEP-0335",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-0331__testb__0331.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

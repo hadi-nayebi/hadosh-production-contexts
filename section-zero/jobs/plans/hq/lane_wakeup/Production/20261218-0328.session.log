@@ -1,0 +1,28 @@
+session_id: prod-20261218-0328-a6e613d1
+03:29:00 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?; git log -1 --oneline FETCH_HEAD
+03:29:04 step 1 EXIT 0 fetch_exit:0
+03:29:18 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; echo ---OPEN---; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; echo ---LENS---; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+03:29:19 step 2 EXIT 0 seen
+03:29:29 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0328 --side ravi --run-kind production --claim
+03:29:36 step 3 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+03:30:00 step 4 RUN python3 plans/core/jobs/mint_critique.py --help 2>&1 | head -60; python3 plans/core/jobs/mint_critique.py audit --help 2>&1 | head -60
+03:30:01 step 4 EXIT 0 usage: mint_critique.py [-h] {audit,record,ok,selftest} ...
+03:30:07 step 5 RUN grep -l "^run_kind: production" plans/job_instances/*.md > ~/workspace/scratch/prod0328.txt; wc -l < ~/workspace/scratch/prod0328.txt; for s in CLAIMABLE SUBMITTED HELD DONE BLOCKED IN_REVIEW; do printf "%s " $s; xargs grep -l "^lifecycle: $s" < ~/workspace/scratch/prod0328.txt 2>/dev/null | wc -l; done; ls plans/hq/lane_wakeup/Production/20261218-0110-resp.md plans/hq/lane_wakeup/Production/20261218-0223-resp.md 2>&1
+03:30:07 step 5 EXIT 2 323
+03:30:18 step 6 RUN timeout 60 python3 plans/core/jobs/mint_critique.py audit > ~/workspace/scratch/prod0328-audit.txt 2>&1; echo audit_exit:$?; wc -l ~/workspace/scratch/prod0328-audit.txt; head -40 ~/workspace/scratch/prod0328-audit.txt
+03:30:57 step 6 EXIT 0 audit_exit:0
+03:31:03 step 7 RUN for f in PDF-LEGIBILITY-U14-noema-R35 PDF-LEGIBILITY-U14-ravi-R35 PDF-STAMP80-U8-noema-R25 PDF-STAMP80-U11-noema-R21; do echo ==$f; grep -E "^(instance_id|type_id|type_version|lifecycle|run_kind|side|minted_by|held_on|objective|priority):" plans/job_instances/$f.md; grep -A12 "^critique:" plans/job_instances/$f.md | head -14; done
+03:31:03 step 7 EXIT 0 ==PDF-LEGIBILITY-U14-noema-R35
+03:31:12 step 8 RUN cut -c1-46 ~/workspace/scratch/prod0328-audit.txt | tr -d " " | while read id; do printf "%s " $id; grep -E "^(minted_by|lifecycle):" plans/job_instances/$id.md 2>/dev/null | tr "\n" " "; echo; done
+03:31:13 step 8 EXIT 0 PDF-APPLY-U10-noema-R20 lifecycle: HELD minted_by: ravi 
+03:31:22 step 9 RUN grep -l "^lifecycle: SUBMITTED" plans/job_instances/*.md | head -20; echo ---INREVIEW---; grep -l "^lifecycle: IN_REVIEW" plans/job_instances/*.md | head -20; echo counts; grep -l "^lifecycle: SUBMITTED" plans/job_instances/*.md | wc -l; grep -l "^lifecycle: IN_REVIEW" plans/job_instances/*.md | wc -l
+03:31:22 step 9 EXIT 0 ---INREVIEW---
+03:31:33 step 10 RUN ls plans/plan/PIPELINE.md plans/PIPELINE.md 2>/dev/null; find plans -maxdepth 2 -name PIPELINE.md; grep -R -iE "graduated [0-9]+/|stars" plans/plan/PIPELINE.md 2>/dev/null | head -20
+03:31:33 step 10 EXIT 0 plans/plan/PIPELINE.md
+03:31:45 step 11 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod0328-asks.txt; wc -l ~/workspace/scratch/prod0328-asks.txt; grep -oE "A-[0-9]+" ~/workspace/scratch/prod0328-asks.txt | head -100 | tr "\n" " "; echo; grep -c REPEATED ~/workspace/scratch/prod0328-asks.txt
+03:31:46 step 11 EXIT 0 69 /home/hatch/workspace/scratch/prod0328-asks.txt
+03:32:10 DECIDE lane_wake exit 4 nothing production-pickable; no SUBMITTED/IN_REVIEW review or xrev owed; no ravi-eligible critique pass (open p1 rounds ravi-minted, pass2 owed noema); caught up, capacity to graduation support, no idle claim
+03:32:18 step 12 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind NOEMA --resp production --concept C317 --what "critique pass 2 (non-minting side) on PDF-LEGIBILITY-U14-ravi-R35 and PDF-LEGIBILITY-U14-noema-R35 so the PENDING p1-clean pair becomes claimable" --evidence "Production 0328 mint_critique audit: both PENDING p1 clean, minted_by ravi, pass1 ravi-mint0312 note pass2 owed non-minting side noema; production census 0 CLAIMABLE/0 SUBMITTED"
+03:32:19 step 12 EXIT 0 A-730
+03:32:50 step 13 RUN python3 plans/context/jobcommit.py TLDR-P0328 "Production 0328 wakeup: lane_wake exit4 caught up, A-730 noema pass2 LEGIBILITY R35" --files plans/hq/lane_wakeup/Production/20261218-0328.md plans/hq/lane_wakeup/Production/20261218-0328.session.log plans/hq/asks.jsonl --author ravi; echo JOBCOMMIT_EXIT:$?
+03:32:56 step 13 EXIT 0 2026-12-18 03:32:56 QUEUED TLDR-P0328 catalog/done (rowless): Production 0328 wakeup: lane_wake exit4 caught up, A-730 noema pass2 LEGIBILITY R35 (3 files, dept
