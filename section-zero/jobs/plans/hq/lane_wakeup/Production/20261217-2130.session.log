@@ -1,0 +1,18 @@
+session_id: prod-worker-20261217-2130-d4b2
+21:30:25 step 1 RUN ls Production lane files + read OPS-LANE-WAKEUP.md + prev 2126 TLDR/resp
+21:30:40 step 1 EXIT 0 prev pair present, no resp-debt
+21:30:50 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+21:30:53 step 2 EXIT 0 FETCH_HEAD b31ededfd batch 21:30:32
+21:31:00 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+21:31:05 step 3 EXIT 0 48 open REPEATED asks, lens growth
+21:31:27 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2130 --side ravi --run-kind production --claim
+21:31:34 step 4 EXIT 4 NONE claimable, SKIPPED OPS-LANE-WAKEUP-noema-R8 side, blocked own U12-R101/U8-R17, WARN unreadable x10, kill-scan undecided x4 noema
+21:31:45 step 5 RUN grep lifecycle SUBMITTED/IN_REVIEW/CLAIMABLE production
+21:31:46 step 5 EXIT 0 SUBMITTED U6-R20 + unreadable LEGIBILITY-U9-R20, IN_REVIEW 2 ravi, CLAIMABLE production 0
+21:31:55 step 6 RUN grep PIPELINE production/calibration holds
+21:31:56 step 6 EXIT 0 PROD held C173 calibration, caught up graduation bottleneck
+DECIDE picked none caught up, no MINT ask; reviews owed to agent actions
+21:32:12 step 7 RUN parse asks ages for warning line
+21:32:12 step 7 EXIT 0 48 repeated asks A-123..A-580
+DECIDE write MINIMAL TLDR + session log, jobcommit TLDR-P2130
+21:32:30 step 8 RUN write 20261217-2130.md + session log and jobcommit

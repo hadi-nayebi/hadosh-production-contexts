@@ -1,0 +1,15 @@
+session_id: testb-worker-20261217-2125-a1
+21:27:42 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 2122 pair
+21:27:45 step 1 EXIT 0 fetch done prev pair read
+21:27:45 step 2 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+21:27:45 step 2 EXIT 0 asks+lens captured
+21:27:56 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2125 --side ravi --claim
+21:28:01 step 3 EXIT 0 lane_wake output captured
+21:28:11 step 4 RUN read instance+deliverables+type+partner
+21:28:40 step 4 EXIT 0 report done0.484 off16 partner ravi-R20 absent, pdf/transcript/standards shas match pins
+21:28:40 step 5 RUN rerun 4 deliverable checks blind/report/status/note
+21:29:34 step 5 EXIT 0 checks rerun captured
+21:29:47 step 6 RUN sample 5+ verdicts vs PDF text/images/fonts + partner/chain check
+21:31:49 step 6 EXIT 0 sampled V44/V8/S9/T1/T2/S2/V7 true vs pdffonts/pdfimages/pdftotext/pdfinfo; blind 3/4 (gate exit1)
+21:31:49 DECIDE recommend stamp no: substance sample true and done0.484 answers aspect (raise does not reach 80) but deliverable1 blind gate exit1 chain_makers omits 5 + unreadable registry, repeat A-452; partner ravi-R20 absent repeat A-392
+21:31:49 step 7 RUN write TLDR + jobcommit TLDR-B2125

@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "TLDR-B2125",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-2125.md",
+   "hq/lane_wakeup/TestB/20261217-2125.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2125 cross-review PDF-FRESH-CHECK-U6-noema-R20 evidence",
+  "enqueued_at": 1797561128.7735412
+ },
+ {
+  "job_id": "TLDR-2128",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2128.md",
+   "hq/lane_wakeup/Context/20261217-2128.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 130,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2128 picked none critique pass5 flagged PDF-PANEL-IMAGE-U4S1P1-noema-CAL2",
+  "enqueued_at": 1797561140.6404948
+ },
+ {
+  "job_id": "TLDR-P2130",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2130.md",
+   "hq/lane_wakeup/Production/20261217-2130.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 2130 picked none caught up",
+  "enqueued_at": 1797561158.5253856
+ },
+ {
+  "job_id": "SWEEP-2134",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2126-resp.md",
+   "hq/team_ravi/production-20261217-2130__production__2130.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

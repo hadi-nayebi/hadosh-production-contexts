@@ -3800,3 +3800,12 @@
 {"ev": "close", "id": "A-548", "evidence": "TLDR-2106b", "ts": "2026-12-18T02:28:07Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T02:29:31Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T02:29:56Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T02:31:09Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T02:31:09Z"}
+{"ev": "add", "id": "A-586", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Delete+remint PDF-PANEL-IMAGE-U4S1P1 CAL2 pair same pinned inputs both sides (or settle calibration C3 exception) and mint Context claimable work; lane_wake exit5 only critique offered", "evidence": "Context 2128 critique pass5 flagged PDF-PANEL-IMAGE-U4S1P1-noema-CAL2 audit C3 paired ravi-CAL2 different inputs input_sha 278acbf1 vs 7fe49c6e partner HELD, ENG-critique-21304800 queued", "concept": "C314", "ts": "2026-12-18T02:31:10Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T02:33:01Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-18T02:33:03Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T02:33:34Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T02:33:35Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T02:33:47Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T02:33:47Z"}
