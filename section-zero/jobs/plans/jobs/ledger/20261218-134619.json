@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-1341b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1341-resp.md",
+   "hq/lane_wakeup/Context/20261218-1341-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1341 resp",
+  "enqueued_at": 1797619462.783624
+ },
+ {
+  "job_id": "GAPS-1336bb",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2259.lock",
+   "hq/inbox_ravi/r-2259.md",
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C109/C110 row48 estimate gate (engine queued A-970); r-2259",
+  "enqueued_at": 1797619537.4279926
+ },
+ {
+  "job_id": "SWEEP-1346",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1338-resp.md",
+   "hq/team_ravi/context-20261218-1344__context__1344.md",
+   "hq/team_ravi/production-20261218-1343__production__1343.md",
+   "hq/team_ravi/testb-20261218-1343__testb__1343.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
