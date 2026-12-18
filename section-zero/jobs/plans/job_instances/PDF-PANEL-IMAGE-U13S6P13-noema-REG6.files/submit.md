@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U13S6P13-noema-REG6
+result: P13 plate generated attempt 1, viewed flat ink comic dark void, concept sphere fills frame right, dim guess point flicking toward warmer real point, fine threads between plain blank word tiles thickening around them, row of small round knobs along lower edge each turned a fraction the same way, calm top zone, no text/lettering; counted_overlays [] so P13.png byte-identical to plate, blank mask; image_sha b0c9067bfe7b48037e46fa546e3020cd616b63925464c38492900a8520899aaf

@@ -1,0 +1,41 @@
+[
+ {
+  "job_id": "ENG-seal-19345083",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U13S6P13-noema-REG6.files/submit.md",
+   "job_instances/PDF-PANEL-IMAGE-U13S6P13-noema-REG6.md",
+   "job_instances/PDF-PANEL-IMAGE-U13S6P13-noema-REG6/P13-mask.png",
+   "job_instances/PDF-PANEL-IMAGE-U13S6P13-noema-REG6/P13-plate.png",
+   "job_instances/PDF-PANEL-IMAGE-U13S6P13-noema-REG6/P13.png",
+   "job_instances/PDF-PANEL-IMAGE-U13S6P13-noema-REG6/P13.provenance.txt"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-PANEL-IMAGE-U13S6P13-noema-REG6, P13-plate., P13., P13.provenance., submit, P13-mask.",
+  "enqueued_at": 1797554091.4472635
+ },
+ {
+  "job_id": "SWEEP-1935",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1923-resp.md",
+   "hq/team_ravi/context-20261217-1931__context__1931.md",
+   "hq/team_ravi/production-20261217-1931__production__1931.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
