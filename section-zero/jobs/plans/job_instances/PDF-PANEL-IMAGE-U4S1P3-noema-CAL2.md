@@ -250,6 +250,12 @@ critique:
   verdict: flagged
   note: audit PENDING p2 C3 pair pins different inputs input_sha 084b3fee vs 0e557c52; noema copy v11 current 7/7 pins match dep draft DONE, ravi copy HELD on PENDING PDF-SEG-DRAFT-U4S1-ravi-CAL2; same CAL2 pair-input design as open A-505, audit C3 has no calibration exception
   side: ravi
+- pass: 4
+  by: TestB
+  at: '2026-12-18T02:20:59+00:00'
+  verdict: flagged
+  note: 'TestB 2119 pass4 flagged: audit C3 paired ravi-CAL2 pins different side-specific inputs, input_sha 084b3fee vs 0e557c52; partner HELD, its producer PDF-SEG-DRAFT-U4S1-ravi-CAL2 PENDING not DONE as objective claims, ravi draft/brief/prompt sources unpinned. This copy v11=current, sources sha-pinned, producer noema-CAL DONE v18, held_on empty PENDING, approved pdf sha256 f9f8d28d matches. Pair cannot give same-input evidence; already flagged pass1/pass2, escalate/delete-remint or accept calibration-by-design explicitly, do not keep offering passes.'
+  side: ravi
 minted_by: noema
 history:
 - 2026-12-17T21:37:54+00:00 PLANNED->PENDING minted

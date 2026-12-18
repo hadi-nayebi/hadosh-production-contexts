@@ -223,6 +223,12 @@ critique:
   verdict: flagged
   note: 'audit p2: C3 paired ravi-CAL pins different inputs and STANDARDS.draft.json at different sha; C9 pinned v9 < current v11 (partner DONE v8, pair compares versions); C46 source first 3 entries draft.json/briefs P3.txt/P3.prompt.txt carry no sha so input identity unlocked; objective approved-pdf sha f9f8d28d matches file but source pin 706cbec7 is not that sha256. Delete/remint pair at current version same locked inputs or release CAL; do not run as calibration evidence.'
   side: ravi
+- pass: 4
+  by: Context
+  at: '2026-12-18T02:20:21+00:00'
+  verdict: flagged
+  note: audit C3 paired ravi-CAL pins different inputs and STANDARDS.draft.json at different sha, C9 pinned v9 < current v11 (ravi copy v8), C46 source not list of path+sha locked inputs; same-input star impossible as minted, remint/repin both sides at v11
+  side: ravi
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
