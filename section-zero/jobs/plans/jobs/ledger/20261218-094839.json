@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "TLDR-0945",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0944-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0944-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0944 accept",
+  "enqueued_at": 1797605244.3371987
+ },
+ {
+  "job_id": "DASH-0945",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2225.lock",
+   "hq/inbox_ravi/r-2225.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "dashboard 09:31 peer audit r-2225",
+  "enqueued_at": 1797605258.140511
+ }
+]
