@@ -4306,3 +4306,36 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T06:51:31Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T06:53:37Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T06:53:38Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T06:57:07Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T06:57:21Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T06:57:21Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T06:57:28Z"}
+{"ev": "add", "id": "A-688", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Remint/repin PDF-FINAL100-U8 R25 pair when U8 stamp+apply chain live (critique pass4 flagged: C51 no skill pin, STAMPS/segments/shared absent, shared canonical targets)", "evidence": "TestB 0153 critique-fallback pass4 flagged PDF-FINAL100-U8-noema-R25; audit HELD p3 C51, dep PDF-STAMP80-U8-noema-R25 HELD", "concept": "NEW:PDF-FINAL100", "ts": "2026-12-18T06:57:43Z"}
+{"ev": "add", "id": "A-689", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Add TEST session log to OPS-LANE-WAKEUP-ravi-R10-R target_files+may_create before CLAIMABLE (report only, type step3 requires session log beside report)", "evidence": "TestB 0153 critique audit p0 clean but target_files/may_create list Context TEST report only, no .session.log; pass1 clean recorded by ravi-mint-0144b 01:54:53", "concept": "NEW:session-log", "ts": "2026-12-18T06:57:44Z"}
+{"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-18T06:58:08Z"}
+{"ev": "lens", "job": "sz-deviation-top10", "resp": "communication", "ts": "2026-12-18T06:58:09Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "communication", "ts": "2026-12-18T06:59:19Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-18T06:59:48Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T07:00:07Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T07:00:07Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T07:00:17Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T07:00:17Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T07:01:05Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T07:01:06Z"}
+{"ev": "add", "id": "A-690", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Remint/repin PDF-FINAL100-U10 R20 pair when U10 stamp+apply chain live (critique pass5 flagged: C51 no skill pin, STAMPS/segments/shared absent, shared canonical targets)", "evidence": "TestB 0159 critique-fallback pass5 flagged PDF-FINAL100-U10-noema-R20; audit HELD p4 C51, dep PDF-STAMP80-U10-noema-R20 HELD", "concept": "NEW:PDF-FINAL100", "ts": "2026-12-18T07:03:07Z"}
+{"ev": "add", "id": "A-691", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "production", "what": "Picker offered critique pass1 already recorded by minter (PDF-RAISE10-U11-ravi-R11 pass1 fixed ravi-mint0144); lane_wake should offer pass2/next round, not re-issue recorded pass", "evidence": "TestB 0159 lane_wake exit5 CRITIQUE pass1 PDF-RAISE10-U11-ravi-R11; jobs.py critique pass1 exit1 already recorded pass2 owed; second lane_wake then offered fallback pass5", "concept": "C188", "ts": "2026-12-18T07:03:07Z"}
+{"ev": "add", "id": "A-692", "job": "sz-tldr-5min", "kind": "NOEMA", "resp": "allocation", "what": "Mint PDF-RAISE10 pair copies U11-noema-R11 and U12-noema-R12 on identical inputs and pass2 ravi copies so ravi-builder claimable", "evidence": "sprint0144 mint worker: RAISE10-U11-ravi-R11 U12-ravi-R12 PENDING p1 clean, C3 no paired copy, depth 2/2 open 0 claimable", "concept": "C430", "ts": "2026-12-18T07:03:35Z"}
+{"ev": "add", "id": "A-693", "job": "sz-tldr-5min", "kind": "NOEMA", "resp": "allocation", "what": "Flag live lanes in lanes.noema.yaml (Teamwork live) so mint_critique C60 binds noema side too", "evidence": "sprint0144 pickup worker: WAKEUP-ravi-R10 lane Teamwork dead on ravi side cancelled+reminted R11 Context, C60 gate selftest 441/441 staged sides declaring live flags only", "concept": "C188", "ts": "2026-12-18T07:03:35Z"}
+{"ev": "add", "id": "A-694", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "U6 P1 plate baked-in microtext illegible at phone size; panel-image prompt/accept must forbid baked lettering, lettering overlaid only", "evidence": "Production 0156 PDF-LEGIBILITY-U6-pool-PROD render-2 P1 plate slot-machine map microtext unreadable at 400px while captions pass 10/10 caption_px 8.06", "concept": "C314", "ts": "2026-12-18T07:04:19Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T07:04:24Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T07:04:24Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T07:04:56Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "production", "ts": "2026-12-18T07:04:56Z"}
+{"ev": "add", "id": "A-695", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Route SUBMITTED pool production runs to a reviewing lane: picker skips side pool as cross-review fallback needing a known other side, so PDF-LEGIBILITY-U6-pool-PROD waits unreviewed", "evidence": "Context 0204 lane_wake exit4 SKIPPED PDF-LEGIBILITY-U6-pool-PROD side pool; instance SUBMITTED claimed_by Production-0156", "concept": "C188", "ts": "2026-12-18T07:05:21Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T07:06:27Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T07:06:27Z"}
+{"ev": "add", "id": "A-696", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint or unstick ravi-side claimable work for TestB: 0205 exit4 NONE claimable, candidates OPS-LANE-RESPOND-noema-R14-R2 side-noema, PDF-LEGIBILITY-U6-pool-PROD pool, OPS-LANE-RESPOND-ravi-R14-R2 IN_REVIEW other-side xrev, UNIT-PDF-U6-ravi-R2 CLAIMABLE lead-only, 5 mint-on-empty UNIT-PDF lead entries left", "evidence": "TestB 0205 lane_wake exit4 NONE claimable; scan CLAIMABLE2 IN_REVIEW1 SUBMITTED1 PENDING pass2-owed3 HELD63/1033; resp-debt2 oldest 20261216-1552", "concept": "C149", "ts": "2026-12-18T07:06:40Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T07:07:11Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T07:07:11Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T07:07:32Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T07:07:33Z"}

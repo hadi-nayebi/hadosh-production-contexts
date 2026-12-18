@@ -11,13 +11,13 @@ roles:
   reviewer:  [Reviews, TestB]      # independent non-maker checks only, never its own production; TestB added 2026-12-16 16:22 sprint: no Ravi lane cron consumed reviewer, so PDF-FRESH-CHECK ravi copies (U8/U10 CLAIMABLE) were unpickable while Context/TestB/Production picked none (1616/1617); TestB is test-only in the Reviews chat, chain_makers guard still binds
   condenser: [Learning]            # methods, lessons, OPS-CONDENSE
   lead:      [main]                # Ravi-main: plan, mint, allocate, Hadi gates; main never consumes lane work
-chats:
-  Context:  {roles: [builder],   max_claimed: 1}
-  TestB:    {roles: [builder, reviewer], max_claimed: 1, run_kind: test, chat: Reviews}   # Hadi 03:41 capacity: 2nd Ravi test lane beside Context; own lane name so the Reviews overlay (review-only) is never injected into builder runs
-  Teamwork: {roles: [builder],   max_claimed: 1}
-  Production: {roles: [builder], max_claimed: 1, run_kind: production, chat: Learning}   # D21 Hadi 03:13: lane_wake pins run_kind production for this lane (selftest 21); proposed host = Learning side chat; cron not created yet
-  Reviews:  {roles: [reviewer],  max_claimed: 1}
-  Learning: {roles: [condenser], max_claimed: 1}
+chats:  # live: a lane cron actually wakes this lane name (Context/TestB/Production 3m crons; Teamwork/Reviews/Learning have none -- mint_critique C60 refuses a named-lane round bound to a non-live lane, sprint 2026-12-18 0144: OPS-LANE-WAKEUP-ravi-R10 lane Teamwork was unpickable forever)
+  Context:  {roles: [builder],   max_claimed: 1, live: true}
+  TestB:    {roles: [builder, reviewer], max_claimed: 1, run_kind: test, chat: Reviews, live: true}   # Hadi 03:41 capacity: 2nd Ravi test lane beside Context; own lane name so the Reviews overlay (review-only) is never injected into builder runs
+  Teamwork: {roles: [builder],   max_claimed: 1, live: false}
+  Production: {roles: [builder], max_claimed: 1, run_kind: production, chat: Learning, live: true}   # D21 Hadi 03:13: lane_wake pins run_kind production for this lane (selftest 21); proposed host = Learning side chat; cron not created yet
+  Reviews:  {roles: [reviewer],  max_claimed: 1, live: false}
+  Learning: {roles: [condenser], max_claimed: 1, live: false}
   main:     {roles: [lead]}
 rules:
   - claim through `python3 job_types/claim.py take <TYPE> <review|fix> ravi <stream> --git` (exit 3 = held, skip)

@@ -198,6 +198,27 @@ critique:
   note: 'pass1 ravi approve2: pinned v15 blind REG6 unit PDF sha256 477f9acc2c11, type current, deps exact (ASSEMBLE-U8-ravi-REG6 DONE, PDF-LEGIBILITY-U8-ravi-R24, PDF-FRESH-CHECK-U8-ravi-R23 same sha),
     audit clean x2; replaces batch-flawed R3 deleted'
   side: ravi
+- pass: 2
+  by: Production
+  at: '2026-12-18T05:36:20+00:00'
+  verdict: flagged
+  note: 'Production 0035 pass2 fallback: audit HELD p1 C51 no skill pin; 3/3 source pins match and ASSEMBLE-U8-ravi-REG6 pdf sha256 477f9acc matches objective; dep PDF-STAMP80-U8-noema-R25 HELD (waits LEGIBILITY R24 + FRESH R23 raw>=80), APPLY R25 HELD, unit-08 STAMPS.md/segments.json/pdf_score_477f9acc absent, scene-lines cannot run; remint/repin when STAMP80+APPLY live on raised sha>=99 with skill pin'
+  side: ravi
+  pass2_by_fallback: true
+- pass: 3
+  by: Context
+  at: '2026-12-18T06:12:08+00:00'
+  verdict: flagged
+  note: Context 0111 audit HELD p2 C51 no skill pin; dep PDF-STAMP80-U8-noema-R25 HELD and PDF-APPLY-U8-noema-R25 HELD, unit-08 STAMPS.md absent, final100 needs stamp80+apply+raw>=99 chain live on sha 477f9acc; cannot run as minted, remint/repin when chain live
+  side: ravi
+  pass2_by_fallback: true
+- pass: 4
+  by: TestB
+  at: '2026-12-18T06:57:01+00:00'
+  verdict: flagged
+  note: 'TestB 0153 pass4 fallback: audit HELD p3 C51 no skill pin (convention skill PDF-FINAL100.skill.md exists, unpinned); dep PDF-STAMP80-U8-noema-R25 HELD awaiting Hadi stamp>=80, unit-08 STAMPS.md/segments.json/pdf_score and shared approved unit-08.pdf absent, may_create only segments.json; both R25 copies share canonical STAMPS/shared-pack targets; input PDF sha256 477f9acc matches objective, same input both sides, type v11 priority21; remint/repin with skill pin when stamp+apply chain live'
+  side: ravi
+  pass2_by_fallback: true
 held_count: 2
 history:
 - 2026-12-17T22:34:11+00:00 PLANNED->HELD minted

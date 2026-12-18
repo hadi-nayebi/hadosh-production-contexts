@@ -2266,8 +2266,8 @@
    "definition": "At pickup, inject approved pages from the unit's style space, the contrast pair and bad examples.",
    "source": "D32 draft",
    "where": "lane_wake inj_style",
-   "status": "PARTIAL",
-   "evidence": "round5 18:11 fresh git 5854553de: inj_style+floor_lint landed, STYLE_BAD unit-06 storyboard landed c5be5694d, lane_wake selftest 88/88; fm style_examples bumps + untagged skill lines remain; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged; rechecked 2026-12-18 00:36 fresh git e79ce47238 batches landing minutely (456 files since 23:36), PIPELINE.md still generated 2026-12-17T20:28Z, glossary_link failures only already-PARTIAL C319/C441/C023 + infra C314/C159, status holds; rechecked 2026-12-18 01:36 fresh git 1582b86466 (71 commits since 00:40, PIPELINE generated 06:12:50Z stars 47/505 claimable 2 ravi 0, glossary_link only already-PARTIAL C407/C422), status holds",
+   "status": "IMPLEMENTED",
+   "evidence": "round20 2026-12-18 fresh git a9c8d08b04: inj_style+style_sha pin-at-claim plants, lane_wake selftest 252/252 rerun, style_examples all 6 PDF types fresh tree, landed batch 1f7b1122bc",
    "aliases": "",
    "id": "C164",
    "spec_rules": [
@@ -2276,8 +2276,8 @@
    "spec_prove": {
     "R-11": "injected text has example paths"
    },
-   "last_checked": "2026-12-18T01:39",
-   "last_checked_by": "ravi r-1262"
+   "last_checked": "2026-12-18T02:02",
+   "last_checked_by": "ravi r-2145"
   },
   {
    "term": "Lesson",
@@ -5750,8 +5750,8 @@
    "definition": "PDF is the early reference direction and asset source, never updated to match assets; consistency is completed at the asset layer: objects extracted, recreated once, composited back via JSON. PDF panels judged on composition and extractability, not cross-panel drift.",
    "source": "Hadi 2026-12-16 16:19 \"the image asset creation that is when that becomes complete and ends up in the video through JSON layer\" (r-1190)",
    "where": "STANDARD_THREE_AXES.md layer scope -> PANEL-IMAGE/SEG-IMAGE CAL + ASSET-PLAN",
-   "status": "DESCRIBED-ONLY",
-   "evidence": "layer-scope prose in STANDARD_THREE_AXES.md + DESIGN_LOG (fresh 632a70690); CAL re-score on PDF axes and ASSET-PLAN drift rows not landed; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-18 00:36 fresh git e79ce47238 batches landing minutely (456 files since 23:36), PIPELINE.md still generated 2026-12-17T20:28Z, glossary_link failures only already-PARTIAL C319/C441/C023 + infra C314/C159, status holds; rechecked 2026-12-18 01:36 fresh git 1582b86466 (71 commits since 00:40, PIPELINE generated 06:12:50Z stars 47/505 claimable 2 ravi 0, glossary_link only already-PARTIAL C407/C422), status holds",
+   "status": "IMPLEMENTED",
+   "evidence": "round20 2026-12-18 fresh git a9c8d08b04: layer_role_check.py fresh tree selftest 11/11 PASS SEG-IMAGE+ASSET-PLAN skills, pipeline consumer plants, landed batch 1f7b1122bc",
    "aliases": "layer roles",
    "id": "C415",
    "spec_rules": [
@@ -5760,7 +5760,8 @@
    "spec_prove": {
     "R-55": "PDF CAL fails cite composition/extractability only; drift rows land in ASSET-PLAN"
    },
-   "last_checked": "2026-12-18T01:39"
+   "last_checked": "2026-12-18T02:02",
+   "last_checked_by": "ravi r-2145"
   },
   {
    "term": "PDF panel = one generated image",

@@ -1,6 +1,6 @@
 {
- "t": "2026-12-17T23:44-05:00",
- "source": "sz-deviation-top10 round 19; C417 DONE round18, C415 refills; deviation 295/452 +7 vs round18; no new Noema list (n-2760 pipeline), order kept",
+ "t": "2026-12-18T02:02-05:00",
+ "source": "sz-deviation-top10 round 20; C164+C415 DONE round19, C416+C418 refill; deviation 297/454 before closures, 295/454 after; no new Noema list (n-2794 pipeline), order kept",
  "hadi_gated_excluded": [
   "C223",
   "C018"
@@ -8,15 +8,13 @@
  "queue": [
   "C173",
   "C050",
-  "C164",
+  "C416",
   "C092",
   "C037",
   "C165",
   "C172",
   "C413",
   "C414",
-  "C415",
-  "C416",
   "C418",
   "C419",
   "C219",

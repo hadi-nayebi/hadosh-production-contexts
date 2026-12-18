@@ -1,0 +1,20 @@
+session_id: prod-worker-20261218-0152-7c5d5bab
+01:53:26 step 1 RUN read OPS-LANE-WAKEUP.md + prev 0147 pair
+01:53:26 step 1 EXIT 0 v15 read, prev resp present
+01:53:37 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+01:53:46 step 2 EXIT 0 asks seen/open 61 repeated, lens production
+01:53:46 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0152 --side ravi --run-kind production --claim
+01:54:28 step 3 EXIT 5 nothing claimable, resp-debt 1 oldest 0110, CRITIQUE OPS-LANE-WAKEUP-ravi-R10-R pass1 offered
+01:54:28 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids OPS-LANE-WAKEUP-ravi-R10-R
+01:54:43 step 4 EXIT 0 audit PENDING p0 clean
+01:54:43 step 5 RUN read instance OPS-LANE-WAKEUP-ravi-R10-R + counterpart search
+01:55:35 step 5 EXIT 0 pins 4/4 git-blob exact, counterpart noema-R10 DONE same v15/objective/priority10, held empty
+01:55:35 DECIDE critique clean: distinct LIVE_CAP aspect, runnable, teaches parallel-claim cap
+01:55:35 step 6 RUN python3 plans/core/jobs/jobs.py critique OPS-LANE-WAKEUP-ravi-R10-R --pass 1 --by Production --side ravi --verdict clean --note ...
+01:56:10 step 6 EXIT 1 pass1 already recorded 01:54 by ravi-mint-0144b, pass2 owed non-minting side; lane_wake offer stale race
+01:56:10 step 7 RUN grep SUBMITTED/IN_REVIEW claimed Production + resp-debt 0110 check
+01:57:16 step 7 EXIT 0 no SUBMITTED instances, resp-debt 0110 picked-none unanswered
+01:57:16 step 8 RUN write TLDR plans/hq/lane_wakeup/Production/20261218-0152.md
+01:57:16 step 8 EXIT 0 TLDR written
+01:57:38 step 9 RUN python3 plans/context/jobcommit.py TLDR-P0152 ... --files TLDR session.log --author ravi
+01:57:39 step 9 EXIT 0 jobcommit queued TLDR-P0152

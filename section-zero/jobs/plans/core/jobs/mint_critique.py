@@ -500,6 +500,19 @@ def _consumes(fm, seg, deps, cache):
     return (not sc) or sc == seg
 
 
+def _live_lanes(side):
+    """Lane names a cron actually wakes on `side`, from lanes.<side>.yaml chats
+    `live:` flags. None when that side declares no live flags yet (staged:
+    gate binds only sides that declare them)."""
+    try:
+        txt = open(os.path.join(PLANS, "job_types", "lanes", f"lanes.{side}.yaml")).read()
+    except OSError:
+        return None
+    flags = re.findall(r"^  (\w+):\s*\{[^}]*live:\s*(true|false)", txt, re.M)
+    if not flags:
+        return None
+    return {name for name, live in flags if live == "true"}
+
 def audit(iid, fm, cache, tv):
     """Deterministic critique checks.  Each finding = (code, text, fix_hint)."""
     f = []
@@ -1793,6 +1806,24 @@ def audit(iid, fm, cache, tv):
             f.append(("C59", f"sibling {_sid} front matter unparseable ({_sfm['_fm_error']}): "
                              "pair/dep/producer checks on it are blind",
                       "fix that instance's front matter, then re-audit"))
+    # C60 named lane must be a LIVE lane on the instance's side (sprint
+    # 2026-12-18 0144): OPS-LANE-WAKEUP-ravi-R10 minted lane Teamwork (copied
+    # from the noema pair) -- Ravi has no Teamwork lane cron, the picker binds
+    # named-lane rounds to that lane, and its check2 binds claimed_by to it,
+    # so no Ravi lane could ever pick or pass it (Context 0142 picked none).
+    # Audit read no lane field, so it passed critique clean. A bound named
+    # lane (lane + lane-folder report/response/tldr file, lane_wake's rule)
+    # outside the side's live lanes is a mint flaw: cancel + remint routed
+    # to a live lane, never hand-edit.
+    if lc in OPEN and side in ("ravi", "noema"):
+        _nl = str(fm.get("lane") or "")
+        _bound = next((k for k in ("report_file", "response_file", "tldr_file")
+                       if _nl and f"/{_nl}/" in str(fm.get(k) or "")), None)
+        _live = _live_lanes(side) if _bound else None
+        if _bound and _live is not None and _nl not in _live:
+            f.append(("C60", f"named lane {_nl} is not a live {side} lane (live: {sorted(_live)}); "
+                             f"{_bound} binds this round to a lane that never wakes",
+                      "cancel + remint routed to a live lane of this side"))
     out = []
     for x in f:
         if x not in out:
@@ -3463,6 +3494,17 @@ def selftest():
             and not any(c == "C2" for c, *_ in _bf2))
     finally:
         globals()["INST"] = _inst0
+        _c60 = audit("WAKE-ravi-R1", {"type_id": "OPS-LANE-WAKEUP", "lifecycle": "PENDING",
+                                      "run_kind": "test", "side": "ravi", "lane": "Teamwork",
+                                      "report_file": "plans/hq/lane_wakeup/Teamwork/TEST-WAKE-ravi-R1.md",
+                                      "objective": "x" * 50}, {}, tv)
+        chk("C60 named lane Teamwork (no live Ravi lane) flagged",
+            any(c == "C60" for c, *_ in _c60))
+        _c60b = audit("WAKE-ravi-R2", {"type_id": "OPS-LANE-WAKEUP", "lifecycle": "PENDING",
+                                       "run_kind": "test", "side": "ravi", "lane": "Context",
+                                       "report_file": "plans/hq/lane_wakeup/Context/TEST-WAKE-ravi-R2.md",
+                                       "objective": "x" * 50}, {}, tv)
+        chk("C60 named lane Context (live) clean", not any(c == "C60" for c, *_ in _c60b))
     SELF_PASS_WINDOW_S, FONTS_OF = _win0, _fo0
     # UNBLOCK-2210 approval deadline planted cases
     _now = dt.datetime.now(dt.timezone.utc)

@@ -219,6 +219,13 @@ critique:
   note: 'TestB 0116 fallback: audit HELD p3 C51 no skill pin; dep PDF-STAMP80-U10-ravi-R20 HELD awaiting LEGIBILITY-U10-ravi-R22 + FRESH-CHECK-U10-ravi-R21 raw>=80, APPLY-U10-ravi-R20 HELD, unit-10 STAMPS.md absent, pdf sha256 67757ff5 matches pin, pair noema-R20 same input HELD; remint/repin when stamp+apply live on raised sha>=99 (A-653/A-672)'
   side: ravi
   pass2_by_fallback: true
+- pass: 5
+  by: Context
+  at: '2026-12-18T06:56:59+00:00'
+  verdict: flagged
+  note: HELD p4 audit C51 no skill pin; dep PDF-STAMP80-U10-ravi-R20 not DONE, unit-10 STAMPS.md absent; cannot run until stamp80+apply chain live, remint/repin then
+  side: ravi
+  pass2_by_fallback: true
 held_count: 2
 history:
 - 2026-12-17T22:12:16+00:00 PLANNED->HELD minted
