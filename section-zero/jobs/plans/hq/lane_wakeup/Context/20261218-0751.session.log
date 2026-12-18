@@ -1,0 +1,15 @@
+session_id: ctx-worker-20261218-0751-710454a9
+07:51:57 step 1 RUN date; ls lane_wakeup/Context; read OPS-LANE-WAKEUP v15; cat prev 0747 TLDR+resp
+07:51:57 step 1 EXIT 0 prev wake 0747 review RAISE10-U7-noema-R23 resp present
+07:52:07 step 2 RUN git fetch muse/sz-jobs; asks seen/open/lens --job sz-ctx-lane-tldr
+07:52:11 step 2 EXIT 0 FETCH_HEAD c25c455a9e8c asks open lines 122 lens allocation
+07:52:18 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0751 --side ravi --claim
+07:52:29 step 3 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps MINT-ON-EMPTY queue UNIT-P
+07:52:38 step 4 RUN read instance PDF-RAISE10-U7-noema-R23 front matter + submit + partner; census
+07:52:45 step 4 EXIT 0 instance SUBMITTED partner ravi-R23 CLAIMED Production-0750 census DONE744 HELD65 SUBMITTED1 CLAIMABLE1 CLAIMED2 PENDING2
+07:52:45 step 5 RUN python3 plans/core/jobs/jobs.py run-checks PDF-RAISE10-U7-noema-R23
+07:53:05 step 5 EXIT 0 run-checks output in scratch
+07:53:30 DECIDE duplicate review re-offered because 0747 resp accepted without jobs.py review stamp, repeat A-171; rerun checks anyway, agent must stamp this wake
+07:53:30 step 6 RUN write TLDR 20261218-0751.md
+07:53:30 step 6 EXIT 0 TLDR written
+07:53:30 step 7 RUN python3 plans/context/jobcommit.py TLDR-0751 --files TLDR session asks.jsonl --author ravi
