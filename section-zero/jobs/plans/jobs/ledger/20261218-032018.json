@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "TLDR-0043a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-ASSEMBLE.fix.v16.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "blocked-clear: PDF-ASSEMBLE-U11-ravi-PUSH80 unknown lifecycle PUSH80-BUILT -> DONE (recorded cross-review yes, GAPS-0036 repair)",
+  "enqueued_at": 1797572931.1598308
+ },
+ {
+  "job_id": "TLDR-0310",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0310.md",
+   "hq/lane_wakeup/Context/20261218-0310.session.log",
+   "job_instances/PDF-RAISE10-U10-ravi-R13.md"
+  ],
+  "deletes": [],
+  "lines_added": 187,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wakeup PDF-RAISE10-U10-ravi-R13 submitted",
+  "enqueued_at": 1797581880.1632693
+ },
+ {
+  "job_id": "LIAISON-0313",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261218-0317__liaison__0317.md",
+   "hq/team_ravi/liaison-20261218-0318__liaison__0318.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 03:13 n-2805 brief + A-726",
+  "enqueued_at": 1797581885.7801595
+ },
+ {
+  "job_id": "TLDR-B0313",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0313.md",
+   "hq/lane_wakeup/TestB/20261218-0313.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0313 wakeup picked none exit4",
+  "enqueued_at": 1797581941.8828933
+ }
+]

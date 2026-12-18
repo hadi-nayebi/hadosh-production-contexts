@@ -1,0 +1,17 @@
+session_id: testb-worker-20261218-0313-3e4cfc61
+03:17:19 DECIDE worker PART A then agent PART B distinct sessions same wake; stamp 20261218-0313; previous 0310 pair read
+03:17:38 step 1 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+03:17:38 step 1 EXIT 0 seen
+03:17:38 step 2 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+03:17:38 step 2 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exit4 NO
+03:17:38 step 3 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+03:17:39 step 3 EXIT 0 truth
+03:17:39 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0313 --side ravi --claim
+03:17:48 step 4 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+03:18:03 step 5 RUN python3 scan job_instances lifecycles
+03:18:03 step 5 EXIT 0 Counter({'DONE': 706, 'INVALIDATED': 190, 'HELD': 71, 'REJECTED': 24, 'KILLED': 19, 'CANCELLED': 15, 'SUBMITTED': 2, 'BLOCKED': 1})
+03:18:03 step 6 RUN python3 plans/core/jobs/demand_stat.py
+03:18:07 step 6 EXIT 0 🎯 100 PDF jobs: 177/100 minted (75 pairs + 27 one-sided)
+03:18:54 DECIDE picked none valid exit4; R13 pair SUBMITTED awaiting own-side stamps then cross-review, TestB owed 0; starvation mint fault A-720 no duplicate
+03:19:01 step 7 RUN python3 plans/context/jobcommit.py TLDR-B0313 "TestB 0313 wakeup picked none exit4" --files plans/hq/lane_wakeup/TestB/20261218-0313.md plans/hq/lane_wakeup/TestB/20261218-0313.session.log plans/hq/asks.jsonl --author ravi
+03:19:01 step 7 EXIT 0 queued TLDR-B0313

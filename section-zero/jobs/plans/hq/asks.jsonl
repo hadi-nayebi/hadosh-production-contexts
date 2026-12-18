@@ -4487,3 +4487,5 @@
 {"ev": "add", "id": "A-726", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main blocks cite pre-delivery/unnamed r-notes 6x this window; cite post-delivery r-id naming job", "evidence": "LIAISON02:48 unnamed; SPRINT02:51 r-2150 02:45, 02:59 r-2153 02:56, 03:16 r-2155 03:11 pre-delivery; spec-gap03:03 unnamed; MANIFESTO03:12 r-2151 02:48", "concept": "C266", "ts": "2026-12-18T08:17:12Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T08:17:38Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T08:17:39Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T08:19:31Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T08:19:32Z"}
