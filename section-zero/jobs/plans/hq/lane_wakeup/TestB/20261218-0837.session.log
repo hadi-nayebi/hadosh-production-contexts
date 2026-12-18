@@ -1,0 +1,15 @@
+session_id: testb-worker-20261218-0837-170705-1797601067
+08:37:51 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; cat plans/hq/lane_wakeup/TestB/20261218-0834.md; cat plans/hq/lane_wakeup/TestB/20261218-0834-resp.md
+08:37:51 step 1 EXIT 0 read type and last pair
+08:37:57 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log --oneline -3 FETCH_HEAD
+08:38:06 step 2 EXIT 0 fetch ok head 1dde116829; step3 path error corrected
+08:38:06 step 3 RUN asks seen/open/lens
+08:38:06 step 3 EXIT 0 asks checked
+08:38:13 step 4 RUN lane_wake claim + census
+08:38:24 step 4 EXIT 0 lane_wake done
+08:38:29 step 5 RUN census grep lifecycle
+08:38:29 step 5 EXIT 0 census
+08:38:39 DECIDE picked none repeat A-720/A-37, no new ask for repeat; step4 lane_exit was 4
+08:38:39 step 6 RUN write TLDR + jobcommit TLDR-B0837
+08:38:43 step 6 EXIT 0 TLDR written
+08:38:45 step 7 EXIT 0 jobcommit attempted

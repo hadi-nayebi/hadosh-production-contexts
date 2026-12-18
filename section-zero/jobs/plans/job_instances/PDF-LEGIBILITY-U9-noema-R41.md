@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U9-noema-R41
 type_version: 17
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'LEGIBILITY test round 41 unit-09 at v17: judge RAISE10-raised PDF plans/context/units/unit-09/unit-09-raise10-ravi-r20.pdf sha256 1cab63adffd97f4df30b17a20471d773d92d142b405c7aa0dc068a59833cc29f,
   produced by DONE PDF-RAISE10-U9-ravi-R20; per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 11 lettered panels 4 pages, PatrickHand-Regular only. Aspect: smallest balloon and caption size
@@ -235,23 +235,38 @@ critique:
   by: mint0742
   at: '2026-12-18T12:50:37+00:00'
   verdict: clean
-  note: 'pass1 mint0742, 2 critique iterations: iter1 pair diff only side/inbox/targets, identical objective/source/input_sha bde0dd61fcd9, audit p0 clean both, deps RAISE10-U9-ravi-R20 DONE + ASSEMBLE REG6 DONE + SEG-IMAGE deps DONE, raised pdf sha256 1cab63adffd9 verified 4pp PatrickHand-Regular only, no prior LEGIBILITY on this sha (R38 was pre-raise 77d63727), skill_sha db4120f88ba2 pinned, pri2, targets side-disjoint absent; iter2 re-audit p0 clean, maker_run/chain_makers end TestB-0548 raise maker, U11 RAISE10 remint refused: consolidation_v2 still id-less (A-708 flaw unfixed), FRESH claim held mint0734; pass2 owed non-maker side (noema) before CLAIMABLE'
+  note: 'pass1 mint0742, 2 critique iterations: iter1 pair diff only side/inbox/targets, identical objective/source/input_sha bde0dd61fcd9, audit p0 clean both, deps RAISE10-U9-ravi-R20 DONE + ASSEMBLE
+    REG6 DONE + SEG-IMAGE deps DONE, raised pdf sha256 1cab63adffd9 verified 4pp PatrickHand-Regular only, no prior LEGIBILITY on this sha (R38 was pre-raise 77d63727), skill_sha db4120f88ba2 pinned, pri2,
+    targets side-disjoint absent; iter2 re-audit p0 clean, maker_run/chain_makers end TestB-0548 raise maker, U11 RAISE10 remint refused: consolidation_v2 still id-less (A-708 flaw unfixed), FRESH claim
+    held mint0734; pass2 owed non-maker side (noema) before CLAIMABLE'
   side: ravi
 - pass: 2
   by: noema-pipeline-next0580
   at: '2026-12-18T12:56:53+00:00'
   verdict: flagged
-  note: 'pass2 noema targeted FLAGGED stays PENDING: PDF-LEGIBILITY-U9-noema-R41 pri2 v17 ravi-minted; identical input_sha bde0dd61fcd9 both copies same objective/source/scope/panel_ids, source pins 8/8 oid exact fresh (STANDARDS.draft 0223e06e current), deps RAISE10-U9-ravi-R20 DONE + ASSEMBLE-U9-ravi-REG6 DONE + SEG-IMAGE U9S1-R3/S2-S5-PROD DONE, panel_ids 11 lettered 4 pages, chain_makers filled maker TestB-0548, target_files incl submit.md, targets side-disjoint absent fresh, held_on empty, pass1 clean, no MISSING, skill_sha db4120f88ba2 injected-body verified recomputed equal both copies; BUT pdf_binding deliverable check runs record-sha-full on ASSEMBLE-U9-ravi-REG6/record.txt whose pdf_sha is pre-raise 77d63727, against raised PDF sha256 1cab63ad - check fails by construction on both copies, no worker can pass it (same class as RAISE R17 score-pin). Owner delete+remint pair clean with mint-written record_file carrying raised pdf_sha 1cab63ad (anchor mode) or corrected pdf_binding, never hand-repair; gate mint_critique deliverable-check pins vs record contents with planted test'
+  note: 'pass2 noema targeted FLAGGED stays PENDING: PDF-LEGIBILITY-U9-noema-R41 pri2 v17 ravi-minted; identical input_sha bde0dd61fcd9 both copies same objective/source/scope/panel_ids, source pins 8/8
+    oid exact fresh (STANDARDS.draft 0223e06e current), deps RAISE10-U9-ravi-R20 DONE + ASSEMBLE-U9-ravi-REG6 DONE + SEG-IMAGE U9S1-R3/S2-S5-PROD DONE, panel_ids 11 lettered 4 pages, chain_makers filled
+    maker TestB-0548, target_files incl submit.md, targets side-disjoint absent fresh, held_on empty, pass1 clean, no MISSING, skill_sha db4120f88ba2 injected-body verified recomputed equal both copies;
+    BUT pdf_binding deliverable check runs record-sha-full on ASSEMBLE-U9-ravi-REG6/record.txt whose pdf_sha is pre-raise 77d63727, against raised PDF sha256 1cab63ad - check fails by construction on both
+    copies, no worker can pass it (same class as RAISE R17 score-pin). Owner delete+remint pair clean with mint-written record_file carrying raised pdf_sha 1cab63ad (anchor mode) or corrected pdf_binding,
+    never hand-repair; gate mint_critique deliverable-check pins vs record contents with planted test'
   side: noema
 - pass: 3
   by: Context
   at: '2026-12-18T13:29:43+00:00'
   verdict: flagged
-  note: 'Context 0827 pass3 fallback FLAGGED confirms pass2: objective distinct smallest balloon/caption after RAISE10 on unit-09 raised PDF sha256 1cab63adffd9 verified on disk, 11 panels 4pp, deps DONE per pass1/pass2, pair ravi-R41 exists at fresh head af4c0767 (audit C3 no-pair is local-tree lag, instance materialized exact from FETCH_HEAD after step7 audit FileNotFound and sync deleted it once); BUT pdf_binding check record-sha-full on PDF-ASSEMBLE-U9-ravi-REG6/record.txt pdf_sha 77d63727fa60 pre-raise vs raised PDF 1cab63adffd9 REFUSED exit3 re-run this wake, check fails by construction both copies, no worker can pass. Owner delete+remint pair with mint-written record_file carrying raised pdf_sha (anchor mode) or corrected pdf_binding, never hand-repair; gate mint_critique deliverable-check pins vs record contents with planted test.'
+  note: 'Context 0827 pass3 fallback FLAGGED confirms pass2: objective distinct smallest balloon/caption after RAISE10 on unit-09 raised PDF sha256 1cab63adffd9 verified on disk, 11 panels 4pp, deps DONE
+    per pass1/pass2, pair ravi-R41 exists at fresh head af4c0767 (audit C3 no-pair is local-tree lag, instance materialized exact from FETCH_HEAD after step7 audit FileNotFound and sync deleted it once);
+    BUT pdf_binding check record-sha-full on PDF-ASSEMBLE-U9-ravi-REG6/record.txt pdf_sha 77d63727fa60 pre-raise vs raised PDF 1cab63adffd9 REFUSED exit3 re-run this wake, check fails by construction both
+    copies, no worker can pass. Owner delete+remint pair with mint-written record_file carrying raised pdf_sha (anchor mode) or corrected pdf_binding, never hand-repair; gate mint_critique deliverable-check
+    pins vs record contents with planted test.'
   side: ravi
   pass2_by_fallback: true
 history:
 - 2026-12-18T12:49:53+00:00 PLANNED->PENDING minted
+- '2026-12-18T13:39:02+00:00 PENDING->INVALIDATED superseded flawed: pdf_binding record-sha mismatch (ASSEMBLE REG6 record pdf_sha 77d63727 pre-raise vs raised PDF 1cab63ad), pass2 flagged noema 12:56Z
+  + pass3 Context 13:29Z, replaced by R43 pair with mint-written raised-pdf_sha record (r-2214 claimed pair deleted; ravi copy gone, this noema copy remained PENDING in fresh git); batch flaw delete never
+  repair'
 held_since: ''
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
