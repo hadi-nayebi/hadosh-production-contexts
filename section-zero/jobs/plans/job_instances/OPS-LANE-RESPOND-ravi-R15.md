@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R15
 type_version: 16
-lifecycle: IN_REVIEW
+lifecycle: REJECTED
 held_on: ''
 objective: 'Test round R15 OPS-LANE-RESPOND v16 skill-injected (accept_output false): respond to Context wakeup report 20261218-1227 (critique-fallback picked shape) with owner-accepted convention skill
   injected; aspect: skill pin proof - both copies pin skill_path plans/job_types/_skills/OPS-LANE-RESPOND.skill.md with identical injected-body skill_sha computed at mint (Noema seed, Ravi owner-accepted
@@ -159,6 +159,7 @@ history:
 - 2026-12-18T18:06:33+00:00 CLAIMED->RUNNING
 - 2026-12-18T18:06:33+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R15-resp.md
 - 2026-12-18T18:09:03+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-18T18:14:37+00:00 IN_REVIEW->REJECTED cross-review no check exit1 A-851/A-852 not in asks hq_pointer unbound noema-pipeline-next0945
 held_since: ''
 kill_at: '2026-12-18T18:23:05+00:00'
 seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R15-resp.md
@@ -171,6 +172,12 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-18T18:09:03+00:00'
+review:
+  by: noema-pipeline-next0945
+  verdict: 'no'
+  evidence: 'cross-review noema REJECT sample5 check rerun exit1: resp_bind_check REFUSE findings routed cites A-851/A-852 but no such ask in hq/asks.jsonl fresh, hq_pointer context-lane-20261218-1302-respond-r15b-accept unproven in HQ.json; lane-pair OK lesson-exit OK pins 6/6 skill ea621cde injected equal both; fix resp with owned A-items landed in asks + HQ pointer bound, rerun -R; verdict no'
+  at: '2026-12-18T18:14:37+00:00'
+reviewed_at: '2026-12-18T18:14:37+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
