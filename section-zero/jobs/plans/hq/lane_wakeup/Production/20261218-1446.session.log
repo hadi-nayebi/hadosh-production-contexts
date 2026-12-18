@@ -1,0 +1,14 @@
+session_id: prod-worker-1446-1797623183
+14:46:23 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + MULTITASKING + asks seen/open/lens
+14:46:23 step 1 EXIT 0 fresh head b9abbceceb, 183 open asks, lens communication
+14:46:23 step 2 RUN read previous 1443 wake+resp
+14:46:23 step 2 EXIT 0 picked none exit4, resp exit:none routed a1-a5, resp-debt 3
+14:46:28 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1446 --side ravi --run-kind production --claim
+14:46:36 step 3 EXIT 4 lane_wake claim result above
+14:46:45 step 4 RUN census production lifecycle + R28/R29/R16 + REG11 states
+14:46:45 step 4 EXIT 0 census above
+14:47:02 step 5 RUN census retry full front matter parse (step4 window too small)
+14:47:03 step 5 EXIT 0 census above
+14:47:19 DECIDE picked none exit4, production caught up HELD37 all C173 calibration, no MINT ask, capacity to graduation; no new ask (A-949/A-976/A-979/A-981 already open)
+14:47:19 step 6 RUN jobcommit TLDR-P1446 wake+session log
+14:47:20 step 6 EXIT 0 jobcommit above
