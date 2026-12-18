@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-B2138",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-2138.md",
+   "hq/lane_wakeup/TestB/20261217-2138.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2138 critique CAL3 pass1 already-recorded",
+  "enqueued_at": 1797561677.1663113
+ },
+ {
+  "job_id": "SWEEP-2142",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2082.md",
+   "hq/team_ravi/context-20261217-2140__context__2140.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

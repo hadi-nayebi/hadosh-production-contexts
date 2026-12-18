@@ -3824,3 +3824,7 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T02:39:23Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T02:39:23Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T02:39:23Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T02:41:43Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T02:41:44Z"}
+{"ev": "add", "id": "A-591", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side HELD/BLOCKED path expects held_on untouched by move(); batch_gate hand-edit layer call", "evidence": "LIFECYCLE_GAPS row 33; census 1001 HELD92 BLOCKED8; GAPS-2136 selftest 596/596; r-2084", "concept": "C179", "ts": "2026-12-18T02:42:38Z"}
+{"ev": "add", "id": "A-592", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-2136 HELD/BLOCKED held_on gate (copy scratch/gaps/jobs.py.gaps2136, selftest 596/596) when jobs-engine work-claim frees", "evidence": "LIFECYCLE_GAPS row 33; gate in local tree; GAPS-1836/1936/2036 still absent fresh git 3bb3eade2", "concept": "C110", "ts": "2026-12-18T02:42:38Z"}

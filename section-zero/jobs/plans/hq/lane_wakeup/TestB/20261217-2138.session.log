@@ -1,0 +1,17 @@
+session_id: TestB-worker-20261217-2138-a7f3
+21:38:53 step 1 RUN cd ~/workspace/section-zero/polish && date && ls type/picker && mkdir lane/scratch && ls lane
+21:38:53 step 1 EXIT 0 stamp 20261217-2138, prior wake 2133 paired
+21:39:09 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+21:39:09 step 2 EXIT 0 OPS-LANE-WAKEUP v15 read
+21:39:09 step 3 RUN git fetch muse/sz-jobs; cat prev 2133 + resp; asks seen/open/lens
+21:39:23 step 3 EXIT 0 fresh head 3bb3eade, prev 2133 cross-review repeat, lens truth, asks open many
+21:39:23 step 4 RUN asks seen/open > scratch; lane_wake --lane TestB --claim
+21:39:54 step 4 EXIT 5 critique fallback pass1 PDF-PANEL-IMAGE-u4p2-P1-noema-CAL3, 10 rounds owe, resp-debt2, unlocked U6-noema-R20-R
+21:39:54 step 5 RUN head 2133-resp; mint_critique audit CAL3; read instance
+21:40:20 step 5 EXIT 0 audit p0 clean, CAL3 pair same input_sha 9e801ffb, ref sha256 ceb6f941 matches, v11 current
+21:40:20 step 6 RUN jobs.py critique CAL3 pass1 clean; check owed IN_REVIEW lifecycles
+21:41:06 step 6 EXIT 1 critique pass1 refused already-recorded sprint2130b-mint 21:40 clean; prior IN_REVIEW pair now DONE
+21:41:06 DECIDE critique verdict clean on evidence but record raced; report already-recorded, repeat A-302, do not re-record
+21:41:06 step 7 RUN write TLDR 2138 + append asks/lens lines
+21:41:06 step 7 EXIT 0 TLDR written
+21:41:16 step 8 RUN jobcommit TLDR-B2138 TLDR+session log (+asks if changed)
