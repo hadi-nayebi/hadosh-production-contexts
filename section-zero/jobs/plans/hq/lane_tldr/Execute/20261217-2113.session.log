@@ -1,0 +1,9 @@
+session_id: execute-2113-d3f6a8f518a74a7a
+RUN sync.py targeted sync head 33b5a0510509b4b82b2d78cf0660998fa8e4c2e8 exit 0 rate remaining 4987 fetched 76 syncset 5/5 TLDR@v12 RESPOND@v15
+RUN lane_wake.py --lane Execute --worker Execute-2113 --side noema --claim exit 0 REVIEW OPS-LANE-WAKEUP-ravi-R7 cross-review fallback, parallel live OPS-LANE-WAKEUP-noema-R7 Execute-2058, killed 2 expired
+DECIDE missing resp 1943/2043-unlanded does not block claim (pickup fix); review fallback worker does not stamp
+RUN fetch TEST-OPS-LANE-WAKEUP-ravi-R7.md at head exit 0; no TEST session log in tree
+RUN jobs.py run-checks OPS-LANE-WAKEUP-ravi-R7 --live exit 0 check tldr 0 check instance 0 CHECKS GREEN
+RUN pin verify 4/4 True; fetch 20261217-2045.session.log first line session_id worker-20261217-2045-ctx-0c12 binds report worker_session
+DECIDE verdict yes recommended to responder; minor stamp drift only, partner still CLAIMED no output to compare
+SKIP claim/seal of reviewed instance (picker: do NOT claim or rebuild, responder stamps)
