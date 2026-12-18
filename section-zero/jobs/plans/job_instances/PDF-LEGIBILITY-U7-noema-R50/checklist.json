@@ -1,0 +1,104 @@
+{
+ "pdf_sha": "c542947240b1f6817bd51463b98ea78034cceb7d2d5320d0b9e343ffd858c0ad",
+ "reader_run": "noema-pipeline-next0870",
+ "render_width_px": 400,
+ "measure_method": "text-operators",
+ "panels": [
+  {
+   "panel_id": "S1:P1",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 8.06
+  },
+  {
+   "panel_id": "S1:P2",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 8.06
+  },
+  {
+   "panel_id": "S2:P3",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 8.06
+  },
+  {
+   "panel_id": "S2:P4",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 8.06
+  },
+  {
+   "panel_id": "S3:P5",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 8.06
+  },
+  {
+   "panel_id": "S3:P6",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 8.06
+  },
+  {
+   "panel_id": "S3:P7",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 8.06
+  },
+  {
+   "panel_id": "S3:P8",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 8.06
+  },
+  {
+   "panel_id": "S4:P9",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 8.06
+  },
+  {
+   "panel_id": "S4:P10",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 8.06
+  },
+  {
+   "panel_id": "S4:P11",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 8.06
+  },
+  {
+   "panel_id": "S4:P12",
+   "verdict": "pass",
+   "rule": "V43",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 8.06
+  }
+ ]
+}

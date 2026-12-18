@@ -106,7 +106,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U7-noema-R50
 type_version: 17
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY test round 50 unit-07 at v17: judge RAISE10-raised PDF plans/context/units/unit-07/unit-07-raise10-ravi-r25.pdf sha256 c542947240b1f6817bd51463b98ea78034cceb7d2d5320d0b9e343ffd858c0ad,
   produced by DONE PDF-RAISE10-U7-ravi-R25 (work 76.1, headroom 2.9 to cap 79); per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 12 lettered panels, 0 silent, 4 pages, PatrickHand-Regular
@@ -158,10 +158,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: noema-pipeline-next0870
+claimed_at: '2026-12-18T17:32:39+00:00'
+done_at: '2026-12-18T17:32:39+00:00'
+own_minutes: 8
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -245,7 +245,11 @@ critique:
 history:
 - 2026-12-18T17:23:53+00:00 PLANNED->PENDING minted
 - 2026-12-18T17:29:03+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0865
+- '2026-12-18T17:32:39+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0870 fresh head a7555f26 scan 364 recent-round (1118 instances) movable Ravi seal 0 ravi no side_review 0 PENDING WAKEUP R13 pair pri10 pass2-flagged CLAIMABLE LEGIBILITY U7 R50 pair pri2 CLAIMED 0, skill injected-body verified, sources 7/7 oid exact fresh, pair ravi identical input_sha not duplicated'
+- '2026-12-18T17:32:39+00:00 CLAIMED->RUNNING renders 4 pages width400 read cold cover score withheld captions legible phone size'
+- '2026-12-18T17:32:39+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U7-noema-R50/checklist.json 12/12 pass fail_count 0 verdict pass caption_px 8.06 normalised 21.77 vs V43 min 9 sole PatrickHand-Regular embedded subset pdf_sha c542947240b1f6817bd51463b98ea78034cceb7d2d5320d0b9e343ffd858c0ad'
 held_since: ''
+seal_output: plans/job_instances/PDF-LEGIBILITY-U7-noema-R50/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
