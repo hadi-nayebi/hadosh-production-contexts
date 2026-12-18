@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S5-noema-REG16
 type_version: 12
-lifecycle: KILLED
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG16 (graduated PDF-SEG-CONTEXT re-tested at the current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-11 S5 (panels P12,P13; beats B098 | B098.1+B098.2 consolidated on P13) from DONE PDF-SEGMENT-U11-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-11 S5 (earlier unit-11: S3
@@ -87,7 +87,7 @@ source:
 - path: plans/context/units/unit-11/TRANSCRIPT_LOCKED.md
   sha: c327609470d750d8b2d938cd59335747ae92c1d1
 - path: plans/context/STANDARDS.draft.json
-  sha: 639904e5b24e71e594499f938ae8cc6baafe6cb3
+  sha: 0223e06ee19c997e3a7c9e4ce6af7f8bb8b403d4
 scope:
   video: section-zero
   unit: unit-11
@@ -105,11 +105,11 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Forward-0355
-claimed_at: '2026-12-18T08:58:11+00:00'
+claimed_by: ''
+claimed_at: ''
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 writer: Noema
 reviewer_writer: Ravi
 side: noema
@@ -159,10 +159,11 @@ history:
 - 2026-12-18T08:56:29+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0310
 - 2026-12-18T08:58:11+00:00 CLAIMABLE->CLAIMED by Forward-0355
 - '2026-12-18T10:08:09+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next0390 first kill past kill_at, claimer Forward-0355 no seal, context_pack/submit absent fresh head, never merge partial; cause claim-without-execution-session inside 20min kill window (pair ravi REG16 DONE same input, type/input not fault); change reactivate next unit attempts+1 claim fields cleared different worker claims oldest-ready'
+- '2026-12-18T10:12:27+00:00 KILLED->CLAIMABLE inputs ready reactivate noema-pipeline-next0395 attempts 0->1 claim fields cleared, pair PDF-SEG-CONTEXT-U11S5-ravi-REG16 DONE identical input_sha 421b0205, source pins segments 633a678c transcript c3276094 oid exact fresh STANDARDS.draft volatile repin 639904e5->0223e06ee19c, skill_sha 80910dfc injected-body verified recomputed equal both copies, targets absent fresh; change different worker executes same-wake next unit, never merge partial (first kill expired claim Forward-0355, no seal)'
 maker_run: ''
 held_since: ''
-claimed_head: 45ad30c7209391c32589ff4d4141b9645a6d2974
-kill_at: '2026-12-18T09:18:11+00:00'
+claimed_head: ''
+kill_at: ''
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
