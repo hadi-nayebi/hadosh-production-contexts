@@ -5776,3 +5776,8 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T17:34:22Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T17:35:14Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T17:35:14Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T17:35:54Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T17:35:54Z"}
+{"ev": "add", "id": "A-944", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "allocation", "what": "S1/S2/S6 red claimable r0/n1 run r1 review 0, 0 stars in 3h, 36 waits over 30m, ledger behind 1: run LEGIBILITY U7 R50 both copies, cross-review oldest-first, mint owed LANE-WAKEUP/LANE-RESPOND/RAISE10/UNIT-PDF/APPLY/FINAL100/STAMP80 copies both sides in parallel, close or answer designs D9/D30/D31/D32/D34, reconcile ledger 52 vs instances 53", "evidence": "compute 12:31 git a7555f26a9 stars52 instances53 grad9 held43->43 blocked0 escalated0 reservoir51 picked4/60m 2/15m run1 review0; n-2926 R50 pass-2 clean, check_types 0 defects", "concept": "C147", "ts": "2026-12-18T17:35:56Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T17:36:05Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T17:36:06Z"}
