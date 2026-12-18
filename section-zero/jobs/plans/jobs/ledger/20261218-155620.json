@@ -1,0 +1,101 @@
+[
+ {
+  "job_id": "TLDR-B1501",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB-1501 panel U6S1P1 REG11-R redo one origin",
+  "enqueued_at": 1797624431.2300675
+ },
+ {
+  "job_id": "TLDR-1507",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1507 cross-review PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R checks 5/5 plate PASS",
+   "catalog/done: Context 1507 cross-review PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R checks 5/5 plate PASS fetch-failed"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1507 cross-review REG11-R checks 5/5 plate PASS",
+  "enqueued_at": 1797624784.6148682
+ },
+ {
+  "job_id": "RD-TestB-2038178",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-noema-R14.md"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 2 (REVFALLBACK-0034)",
+  "enqueued_at": 1797626300.390867
+ },
+ {
+  "job_id": "RD-Context-20425721",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-noema-R14.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 1 (REVFALLBACK-0034)",
+  "enqueued_at": 1797626579.00986
+ },
+ {
+  "job_id": "RD-TestB-20440196",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-noema-R14.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 1 (REVFALLBACK-0034)",
+  "enqueued_at": 1797626642.5160005
+ },
+ {
+  "job_id": "SWEEP-1556",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1549-resp.md",
+   "hq/team_ravi/testb-20261218-1553__testb__1553.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
