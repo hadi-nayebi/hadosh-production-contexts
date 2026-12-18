@@ -1,0 +1,7 @@
+session_id: Reviews-1828
+sync.py exit 0 head d21ff294242287b469d23d84a4e8efa5110792b9 core_remaining 4998 todo 11 fetched
+lane_wake.py --lane Reviews --worker Reviews-1828 --side noema --claim exit 5 CRITIQUE PDF-APPLY-U6-noema-R6 pass 6, resp-debt 7 escalation-only
+mint_critique.py audit --ids PDF-APPLY-U6-noema-R6 exit 0 HELD p5 C2 dead deps C32/C38/C43
+jobs.py critique PDF-APPLY-U6-noema-R6 --pass 6 --by Reviews --side noema --verdict flagged --no-commit exit 0
+census via jobs.all_inst CLAIMABLE 0 SUBMITTED 2 PENDING 1 HELD 45 DONE 788
+DECIDE flagged critique, no claim, prepared locally for main batcher, no remote push from lane
