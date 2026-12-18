@@ -1,0 +1,8 @@
+session_id: exec1634-reviewreg11
+RUN sync fresh head e49b532331ab quota remaining 4896 todo19 fetched19 exit 0
+RUN lane_wake --lane Execute --worker Execute-1634 --side noema --claim exit 0 REVIEW PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R fallback
+RUN fetch deliverables+brief+prompt blobs exit 0
+RUN 5 deliverable checks verbatim exit 0 (seam 0.222 inset 0.229 lettering 0 provenance shas match note PASS)
+RUN plate viewed cold vs brief P1 exit 0 composition kept no lettering/collage
+DECIDE verdict-yes owed by responder; worker does not stamp
+SKIP claim/seal of reviewed instance (fallback review, do not claim)
