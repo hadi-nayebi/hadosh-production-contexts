@@ -1,0 +1,11 @@
+session_id: prod-worker-20261218-0316-b7
+03:16:07 step 1 RUN read OPS-LANE-WAKEUP type v15 + previous 0313 wakeup/resp
+03:16:07 step 1 EXIT 0 type read, 0313 resp exit none noted
+03:16:43 step 2 RUN git fetch repo muse/sz-jobs + asks seen/open/lens
+03:16:46 step 2 EXIT 0 fetch 6c421699dcb7 asks seen/open exit0 (68 open) lens allocation
+03:16:50 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0316 --side ravi --run-kind production --claim
+03:17:00 step 3 EXIT 4 NONE claimable, resp-debt debt=2 oldest 20261218-0110, SKIPPED PDF-RAISE10-U10-noema-R13 side noema
+03:17:36 step 4 RUN census production instances + resp-debt + asks ids + allocation lens
+03:17:36 step 4 EXIT 0 census 0 CLAIMABLE/0 SUBMITTED/44 HELD/266 DONE, 0110+0223 resp absent, 0313 resp exit none
+03:18:00 DECIDE picked none caught up (44 HELD calibration/not-graduated/stale pin A-724), no new ask (A-699/A-704/A-707/A-724 already open), critique pass1 bound lines once + picked-none stamps none/none, pass2 checks 1/1 + commit queued TLDR-P0316 + streams/asks/lens present
+03:18:00 step 5 RUN python3 plans/context/jobcommit.py TLDR-P0316 wakeup --files TLDR+log --author ravi
