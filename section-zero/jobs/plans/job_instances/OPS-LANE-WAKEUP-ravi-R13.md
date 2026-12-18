@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R13
 type_version: 15
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R13 OPS-LANE-WAKEUP v15 skill-injected (accept_output false): the next real wake of the named lane runs as this test instance with the owner-accepted convention skill injected; report
   judged against git. Aspect this round: skill pin proof - both copies pin skill_path plans/job_types/_skills/OPS-LANE-WAKEUP.skill.md with identical injected-body skill_sha 8e9c752a333c8967f7eddbfadb672f06e6155c7858d887808b25da492ee62ecd
@@ -124,8 +124,8 @@ claimed_by: Context-1238
 claimed_at: '2026-12-18T17:39:10+00:00'
 maker_run: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T17:40:49+00:00'
+own_minutes: 1.6
 attempts: 0
 report_file: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R13.md
 lane: Context
@@ -163,8 +163,12 @@ history:
 - 2026-12-18T17:27:46+00:00 PLANNED->PENDING minted
 - 2026-12-18T17:37:05+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0880
 - 2026-12-18T17:39:10+00:00 CLAIMABLE->CLAIMED by Context-1238
+- 2026-12-18T17:40:49+00:00 CLAIMED->RUNNING
+- 2026-12-18T17:40:49+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R13.md
 held_since: ''
 kill_at: '2026-12-18T17:59:10+00:00'
+step_stamps_missing: true
+seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R13.md
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions

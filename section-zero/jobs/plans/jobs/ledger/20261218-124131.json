@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-P1238",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1238.md",
+   "hq/lane_wakeup/Production/20261218-1238.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1238 critique pass2 OPS-LANE-RESPOND-noema-R15 clean, production caught up",
+  "enqueued_at": 1797615624.3884864
+ },
+ {
+  "job_id": "ENG-seal-12404998",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-ravi-R13.md",
+   "hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R13.md",
+   "hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R13.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: OPS-LANE-WAKEUP-ravi-R13",
+  "enqueued_at": 1797615650.2763298
+ }
+]
