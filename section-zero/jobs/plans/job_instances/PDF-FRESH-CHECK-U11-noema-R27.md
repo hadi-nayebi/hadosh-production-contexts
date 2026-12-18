@@ -82,8 +82,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U11-noema-R27
 type_version: 12
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'ASSEMBLE v15+ cover-withheld unit-11 PDF + pair delete/remint on that sha (R27 pdf 4d342f34 REG4 cover renders maker score 72.0 raw 72.0 held<=79, blindness leak; chain_makers incomplete)'
 objective: 'PDF-FRESH-CHECK v11 round 27, real owed work: unit-11 assembled PDF plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG4/unit-11.pdf (sha256 4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f)
   independently score against transcript/visual/structure standards. Same input both sides. Aspect: cover-to-first-panel continuity. Test output not accepted into production (accept_output false). Minted
   all-at-once per Hadi 2026-12-17 12:51 EST star-farming order.'
@@ -116,7 +116,7 @@ held_since: ''
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 side: noema
 run_kind: test
 priority: 2
@@ -162,6 +162,8 @@ skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: 980ff3a5dcf981b1750b2ebda0b4fd575ca29863
+- '2026-12-18T04:37:48+00:00 CLAIMED->KILLED expired kill_at 2026-12-18T02:26:01+00:00 claimer Learning-2057 no seal; cause pre-v15 REG4 cover score leak 72.0 + incomplete chain_makers, change BLOCKED held_on exact v15+ cover-withheld remint, never blind-seal leaked input'
+- '2026-12-18T04:37:48+00:00 KILLED->BLOCKED held_on ASSEMBLE v15+ cover-withheld unit-11 PDF + pair delete/remint on that sha (R27 pdf 4d342f34 REG4 cover renders maker score 72.0 raw 72.0 held<=79, blindness leak; chain_makers incomplete)'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

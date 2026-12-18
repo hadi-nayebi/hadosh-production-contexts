@@ -124,7 +124,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-u4p2-P2-noema-CAL3
 type_version: 11
-lifecycle: CLAIMED
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'PANEL-IMAGE v11 CAL3 approved_panel panel P2 unit-04 page 2 (noema side, same input both sides): remake approved panel, composition from composition_ref plans/context/units/panel-refs/u4p2-P2-ref.png,
   balloons/cards/labels overlaid from approved pixels, no look score (D41). CALIBRATION C173 (Hadi 2026-12-16 12:53+13:54; no star, no production): current-version calibration round scored by cal_verdict
@@ -166,14 +166,14 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Learning-2207
-claimed_at: '2026-12-18T03:21:44+00:00'
+claimed_by: ''
+claimed_at: ''
 maker_run: ''
 held_since: ''
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 side: noema
 priority: 30
 run_kind: test
@@ -260,7 +260,9 @@ history:
 - 2026-12-18T03:21:44+00:00 CLAIMABLE->CLAIMED by Learning-2207
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 claimed_head: be6a1c6b3d0ab81e671c630d639969e20c5fb870
-kill_at: '2026-12-18T03:41:44+00:00'
+kill_at: ''
+- '2026-12-18T04:37:48+00:00 CLAIMED->KILLED expired kill_at 2026-12-18T03:41:44+00:00 claimer Learning-2207 no seal; cause lane timeout, change reactivate CLAIMABLE attempts+1 inputs unchanged skill injected-body verified'
+- '2026-12-18T04:37:48+00:00 KILLED->CLAIMABLE inputs ready'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
