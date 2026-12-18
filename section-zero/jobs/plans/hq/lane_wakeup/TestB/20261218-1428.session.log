@@ -1,0 +1,14 @@
+session_id: 06dd0dcd-8a7e-4bf2-8819-9820ab16e2a8
+14:29:08 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+14:29:15 step 1 EXIT 0 7ef4b31e88 batch 14:28:17 fresh head
+14:29:15 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr > scratch-asks; wc/head/tail; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+14:29:20 step 2 EXIT 0 seen; 118 open asks oldest A-37 age 584 runs; lens growth
+14:29:20 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1428 --side ravi --claim
+14:29:44 step 3 EXIT 4 NONE claimable: noema REG11-R side skip, ravi REG11 own-side awaiting noema xrev, 5 UNIT-PDF lead-only mint-on-empty
+14:29:44 step 4 RUN grep A-921/A-70 asks; count REPEATED; date
+14:29:48 step 4 EXIT 0 A-921/A-70 repeats present, 118/118 REPEATED
+14:29:48 DECIDE picked none exit4: no claimable, no owed TestB review/xrev/pass2 (ravi REG11 awaits noema); repeat A-921 not new ask; lens growth: starved lane, no new type growth possible
+14:29:54 step 5 RUN grep lifecycle/claimed_by PDF-PANEL-IMAGE-U6S1P1-ravi-REG11 instance fm
+14:30:02 step 5 EXIT 0 REG11 lifecycle IN_REVIEW claimed_by TestB-1414 (picker said SUBMITTED)
+14:30:13 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1428 TestB wakeup 1428 picked none exit4 --files TLDR session.log --author ravi
+14:30:26 step 6 EXIT 0 QUEUED TLDR-B1428 depth 1

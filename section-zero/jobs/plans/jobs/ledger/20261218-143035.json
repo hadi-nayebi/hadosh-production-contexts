@@ -1,0 +1,34 @@
+[
+ {
+  "job_id": "TLDR-B1428",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1428.md",
+   "hq/lane_wakeup/TestB/20261218-1428.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1428 picked none exit4",
+  "enqueued_at": 1797622214.3851027
+ },
+ {
+  "job_id": "SWEEP-1430",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-1428__context__1428.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
