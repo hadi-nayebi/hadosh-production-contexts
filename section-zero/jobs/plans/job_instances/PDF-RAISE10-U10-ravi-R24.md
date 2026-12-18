@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U10-ravi-R24
 type_version: 10
-lifecycle: CLAIMED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R24 PDF-RAISE10 v10 (accept_output false): second raise on unit-10 raised PDF plans/context/units/unit-10/unit-10-raise10-ravi-r13.pdf (sha256 bdb6d031426be730a79ca287dc8adc6f6e6e139f12d149b69de19f2ffa8952a3,
   PatrickHand-only, produced by DONE PDF-RAISE10-U10-ravi-R13) honestly by >= min(pdf_raise_min 5, 79 - work) = 5 using consolidation plans/context/units/unit-10/consolidation-raise10-ravi-r13.json (gate
@@ -155,8 +155,8 @@ claimed_by: TestB-1048
 claimed_at: '2026-12-18T15:51:19+00:00'
 maker_run: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T16:03:56+00:00'
+own_minutes: 12.6
 attempts: 0
 side: ravi
 run_kind: test
@@ -213,8 +213,22 @@ history:
 - 2026-12-18T15:26:15+00:00 PLANNED->PENDING minted
 - 2026-12-18T15:43:20+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0750
 - 2026-12-18T15:51:19+00:00 CLAIMABLE->CLAIMED by TestB-1048
+- 2026-12-18T16:03:56+00:00 CLAIMED->RUNNING
+- 2026-12-18T16:03:56+00:00 RUNNING->SUBMITTED output plans/context/units/unit-10/unit-10-raise10-ravi-r24.pdf
+- 2026-12-18T16:08:03+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 held_since: ''
 kill_at: '2026-12-18T16:11:19+00:00'
+step_stamps_missing: true
+seal_output: plans/context/units/unit-10/unit-10-raise10-ravi-r24.pdf
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: checks 5/5 PASS reported
+  at: '2026-12-18T16:08:03+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-18T16:08:03+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10

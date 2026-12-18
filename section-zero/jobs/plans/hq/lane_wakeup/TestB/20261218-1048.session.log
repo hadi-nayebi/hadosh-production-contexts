@@ -1,0 +1,16 @@
+session_id: testb-worker-20261218-1048-5700
+10:48:44 step 1 RUN git fetch muse/sz-jobs; asks seen/open/lens
+10:48:44 step 1 EXIT 0 fetch ok; 105 asks open approx; lens allocation
+10:48:44 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1048 --side ravi --claim
+10:50:36 step 2 EXIT 4 NONE claimable at picker start; census then showed RAISE10-U10 R24 pair landed 10:49:59 during picker run
+10:50:36 DECIDE re-run picker: multitasking never pick none while work ready
+10:50:36 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1048 --side ravi --claim
+10:54:02 step 3 EXIT 0 CLAIMED PDF-RAISE10-U10-ravi-R24 INJECTED history 6 files
+10:54:02 step 4 RUN read history files + source consolidation + desc_v2; build captions/consolidation/raise file
+10:54:07 step 5 RUN plans/core/pdf/build_unit_pdf.py --instance PDF-ASSEMBLE-U10-ravi-REG6 --out-dir ~/workspace/scratch/testb1048/out --captions ~/workspace/scratch/testb1048-captions.json
+10:55:06 step 5 EXIT 0 new pdf sha 8c55ddb92f76
+10:55:06 step 6 RUN python3 plans/core/jobs/jobs.py run-checks PDF-RAISE10-U10-ravi-R24 --live
+11:03:53 step 6 EXIT 0 checks 5/5 legibility/maker/score/changes/note (score first FAIL page8 frac + page3 unnamed, fixed P6 double-space + longer P25 footer, rebuild PASS)
+11:03:53 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-RAISE10-U10-ravi-R24 --output plans/context/units/unit-10/unit-10-raise10-ravi-r24.pdf --by TestB-1048
+11:04:29 step 7 EXIT 0 SUBMITTED seal queued ENG-seal-11035685
+11:04:29 step 8 RUN write TLDR + jobcommit TLDR-B1048

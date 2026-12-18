@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-ravi-R49
 type_version: 13
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R49 v13, unit-06: independently score the RAISE10-raised PDF plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf (sha256 10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb)
   produced by DONE PDF-RAISE10-U6-ravi-R21 against transcript and standards; remint of the flawed R48 pair deleted per noema n-2894 (its assemble-record pdf_sha was pre-raise, so deliverable checks failed
@@ -188,6 +188,10 @@ history:
 - 2026-12-18T15:23:46+00:00 CLAIMABLE->CLAIMED by TestB-1022
 - 2026-12-18T15:27:06+00:00 CLAIMED->RUNNING
 - 2026-12-18T15:27:06+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R49/fresh_check_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.md
+- 2026-12-18T15:29:19+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- '2026-12-18T16:01:20+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-18T15:27:06+00:00, age 34m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-18T16:09:41+00:00 IN_REVIEW->DONE
 attempt_history:
 - id: PDF-FRESH-CHECK-U6-ravi-R49
   by: TestB-1002
@@ -205,6 +209,28 @@ skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R49/fresh_check_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.md
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: checks 4/4 done 0.462
+  at: '2026-12-18T15:29:19+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-18T15:29:19+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-18T15:27:06+00:00, age 34m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-18T16:01:20+00:00'
+reviewed_at: '2026-12-18T16:09:41+00:00'
+reviewed_by_fallback: manifesto after ?m deadline
+review_wait_minutes: 42.6
+review:
+  by: ravi-manifesto-agent
+  verdict: 'yes'
+  evidence: fallback after 30m deadline (submitted 15:27Z, reassigned fallback-lane 16:01Z); report+status+note checks rerun PASS, pdf sha256 10ad5e30 verified, done 0.462 off=8 std+6 panel FAILs matches
+    report; blind check timed out at 60s in review (side stamp TestB-agent checks 4/4); divergence vs noema copy 0.613 same sha flagged
+  at: '2026-12-18T16:09:41+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

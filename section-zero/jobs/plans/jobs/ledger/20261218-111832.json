@@ -1,0 +1,220 @@
+[
+ {
+  "job_id": "RD-Context-16012045",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U6-ravi-R49.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 1 (REVFALLBACK-0034)",
+  "enqueued_at": 1797609703.56167
+ },
+ {
+  "job_id": "TLDR-1051",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1051-resp.md",
+   "hq/lane_wakeup/Context/20261218-1051-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1051",
+  "enqueued_at": 1797609754.4300869
+ },
+ {
+  "job_id": "ENG-seal-11035685",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U10-ravi-R24.files/submit.md",
+   "job_instances/PDF-RAISE10-U10-ravi-R24.md",
+   "context/units/unit-10/unit-10-raise10-ravi-r24.pdf"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-RAISE10-U10-ravi-R24, submit, neighbours.",
+  "enqueued_at": 1797609856.4528308
+ },
+ {
+  "job_id": "TLDR-B1048",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-10/RAISE10_bdb6d031426be730a79ca287dc8adc6f6e6e139f12d149b69de19f2ffa8952a3-ravi-r24.build.log",
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1048.md",
+   "hq/lane_wakeup/TestB/20261218-1048.session.log",
+   "job_instances/PDF-RAISE10-U10-ravi-R24.files/submit.md",
+   "job_instances/PDF-RAISE10-U10-ravi-R24.md",
+   "job_instances/PDF-RAISE10-U10-ravi-R24/unit-10-raise10-ravi-r24.pdf",
+   "jobs/ctx/TLDR-B1048.md"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 1048 PDF-RAISE10-U10-ravi-R24 submitted rise 5.05",
+  "enqueued_at": 1797610000.34467
+ },
+ {
+  "job_id": "ENG-review-16094391",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U6-ravi-R49.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-FRESH-CHECK-U6-ravi-R49",
+  "enqueued_at": 1797610192.4443057
+ },
+ {
+  "job_id": "TLDR-1055c",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U7-ravi-R25.files/neighbours.txt",
+   "job_instances/PDF-RAISE10-U7-ravi-R25.md"
+  ],
+  "deletes": [],
+  "lines_added": 247,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint PDF-RAISE10-U7-ravi-R25 second raise unit-07 pri7 PENDING critique pass1 clean",
+  "enqueued_at": 1797610326.6235766
+ },
+ {
+  "job_id": "DEV-1101b",
+  "author": "ravi",
+  "files": [
+   "context/STANDARDS.draft.json",
+   "context/STANDARDS.json",
+   "context/reports/DEV-1101b.md",
+   "context/standards_research/NUMBERS_AUDIT.md",
+   "jobs/ctx/DEV-1101b.md"
+  ],
+  "deletes": [],
+  "lines_added": 92,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "DEV-1101b.md": [
+    0,
+    1350
+   ],
+   "NUMBERS_AUDIT.md": [
+    13428,
+    15047
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "C419 source V13+V23 ranges from repo evidence, binding",
+  "enqueued_at": 1797610590.9008124
+ },
+ {
+  "job_id": "ESC-ALARM-ESC-1013-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/74398.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-18 11:47 EST",
+  "enqueued_at": 1797610644.9835145
+ },
+ {
+  "job_id": "ESC-ALARM-ESC-0643-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/74116.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-18 11:47 EST (62028)",
+  "enqueued_at": 1797610646.2497854
+ },
+ {
+  "job_id": "ESC-ALARM-ESC-0913-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/74304.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-18 11:47 EST (62028)",
+  "enqueued_at": 1797610647.6083431
+ },
+ {
+  "job_id": "SWEEP-1118",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2236.md",
+   "hq/inbox_ravi/r-2237.md",
+   "hq/lane_wakeup/Context/20261218-1059.md",
+   "hq/lane_wakeup/Production/20261218-1101-resp.md",
+   "hq/lane_wakeup/Production/20261218-1101.md",
+   "hq/lane_wakeup/Production/20261218-1110-resp.md",
+   "hq/lane_wakeup/Production/20261218-1110.md",
+   "hq/lane_wakeup/TestB/20261218-1048-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1108.md",
+   "hq/team_ravi/manifesto-20261218-1112__manifesto__1112.md",
+   "hq/team_ravi/production-20261218-1110__production__1110.md",
+   "hq/team_ravi/production-20261218-1115__production__1115.md",
+   "hq/team_ravi/testb-20261218-1108__testb__1108.md",
+   "plan/DESIGN_LOG.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/GLOSSARY.md",
+   "plan/deviation_queue.json",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 228,
+  "lines_removed": 45,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 19 drifted text files"
+ }
+]

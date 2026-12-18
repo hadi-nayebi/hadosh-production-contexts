@@ -134,3 +134,30 @@ Most are minimum candidate counts (`--min 2/3`) or the one-question-at-a-time ru
 10. **V29, V30/V31, V34/V35, V36, S7, S8, S10–S13, S15, A16, A19, A21, V16, V18**: one type each; research when that type next enters testing.
 
 No inbox note or cron was created by this job. Noema owns PDF-LEGIBILITY (writer: Noema). The v16 change and the measurement-method flaw (section 7 of `V22-lettering.md`) are for main to share.
+
+## 6. Update 2026-12-18 (DEV-1101b, deviation round 24, C419)
+
+Two proposed rows re-sourced from evidence already in this repo and made
+binding (status removed, sourced range added; `standards_gen.py` C419 gate
+passes, selftest 25/25, projection regenerated and `--check` fresh):
+
+- **V13 `edit_segment_min_ssim` 0.95** — range [0.90, 0.997] SSIM: value =
+  SSIM JND about 0.95 (Flynn et al. 2013, section 5.7 above); min above the
+  measured 2x-speed band 0.84–0.89 (Noema VID-EDIT r4), max = measured legit
+  re-encode 0.997, so a floor inside the range neither passes a speed change
+  nor fails a legit re-encode.
+- **V23 `label_min_contrast` 4.5** — range [4.5, 7.0] contrast ratio: WCAG
+  2.1 SC 1.4.3 AA floor to SC 1.4.6 AAA target, already recorded at
+  `context/units/LETTERING_STANDARD.md:19` and
+  `context/units/unit-01/dyslexic-typography-spec.md:207` (approved Unit 1
+  16.9:1); this row was classed EXTERNAL in section 3 but still labelled
+  proposed with no source — the row now matches the audit.
+
+Proposed rows 67 → 65 of 93 (binding 25 → 27, needs-measurement 1 = V12).
+Still proposed with a study range already written but not yet flipped to
+binding (source still begins "proposed range"): A10, V22, V43 — flipping
+those is a separate decision, not done here. Remaining unsourced numeric
+proposals and the evidence each needs are the research queue in section 5
+(A8, V11, A5, A12, A6/A14/A15/A23–A26, V14, V20, V17/S16–S19, then the
+one-type tail), plus V38–V40 measured on the stamped D40 pilot (ranges in
+their source strings, re-derive after test rounds per their own note).

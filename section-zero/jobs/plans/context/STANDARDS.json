@@ -2,7 +2,7 @@
  "meta": {
   "generated_by": "core/jobs/standards_gen.py",
   "generated_from": "context/STANDARDS.draft.json",
-  "source_blob_sha": "0223e06ee19c997e3a7c9e4ce6af7f8bb8b403d4",
+  "source_blob_sha": "02ed877b55a3918d22303713c825040800d81cb2",
   "counts": {
    "transcript": 4,
    "audio": 24,
@@ -355,8 +355,13 @@
     "rule": "An edited clip matches its source segment (same pixels re-encoded) at every sampled point: per-point SSIM at least this; a speed change or another segment falls below.",
     "key": "edit_segment_min_ssim",
     "value": 0.95,
-    "source": "proposed default, Ravi 2026-12-15 after Noema VID-EDIT r4 (legit re-encode measured 0.997, 2x speed 0.84-0.89; revertible)",
-    "status": "proposed"
+    "source": "SSIM just-noticeable-difference about 0.95 (Flynn et al. 2013; 0.90-0.95 minor visible differences), re-sourced EXTERNAL per context/standards_research/NUMBERS_AUDIT.md section 5.7, Ravi DEV-1101b 2026-12-18; measured anchors from Noema VID-EDIT r4: legit re-encode 0.997 (floor never above it), 2x speed change 0.84-0.89 (floor stays above it). Was: proposed default, Ravi 2026-12-15.",
+    "range": {
+     "min": 0.9,
+     "max": 0.997,
+     "unit": "SSIM (Wang et al. 2004), per sampled point",
+     "context": "edited clip vs its source segment, same pixels re-encoded; min = top of the measured speed-change band / start of the minor-visible literature band, max = measured legit re-encode, value 0.95 = literature JND"
+    }
    },
    {
     "id": "V14",
@@ -449,8 +454,13 @@
     "rule": "Minimum label text/background contrast ratio (WCAG AA).",
     "key": "label_min_contrast",
     "value": 4.5,
-    "status": "proposed",
-    "source": "proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+    "source": "WCAG 2.1 SC 1.4.3 Contrast (Minimum) AA 4.5:1 normal text, SC 1.4.6 AAA 7:1 target; already recorded in repo at context/units/LETTERING_STANDARD.md:19 and context/units/unit-01/dyslexic-typography-spec.md:207 (approved Unit 1 ink on cream 16.9:1, passes with margin), classed EXTERNAL in context/standards_research/NUMBERS_AUDIT.md section 3; row re-sourced Ravi DEV-1101b 2026-12-18. Was: proposed, Ravi 2026-12-15 15:15 (FIX-1515b).",
+    "range": {
+     "min": 4.5,
+     "max": 7.0,
+     "unit": "contrast ratio :1 (WCAG relative luminance)",
+     "context": "label text vs background; min = WCAG AA floor, max = WCAG AAA target, value sits at the AA floor; approved Unit 1 measured 16.9:1 so approved work never fails it"
+    }
    },
    {
     "id": "V24",
