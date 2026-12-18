@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R10
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R10 OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of the named lane runs as this test instance; report judged against git. Aspect this round: LIVE_CAP parallel claim
   (A-445/A-458): a lane holding one live job from an earlier session still picks a second claimable job (cap 2), same-worker or cap reached finishes first; the wakeup report names the live job(s), the cap
@@ -115,12 +115,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: Teamwork-0135
+claimed_at: '2026-12-18T06:35:27+00:00'
+maker_run: Teamwork-0135
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T06:35:27+00:00'
+own_minutes: 6
+seal_output: plans/hq/lane_wakeup/Teamwork/TEST-OPS-LANE-WAKEUP-noema-R10.md
 attempts: 0
 side: noema
 run_kind: test
@@ -151,6 +152,9 @@ critique:
 history:
 - 2026-12-18T06:04:46+00:00 PLANNED->PENDING minted
 - 2026-12-18T06:31:17+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0180
+- 2026-12-18T06:35:27+00:00 CLAIMABLE->CLAIMED by Teamwork-0135 (pri10, scan 284 movable Ravi seal 0, PENDING 0, CLAIMABLE noema only this WAKEUP, SEG-DRAFT CLAIMED parallel past kill_at not duplicated)
+- 2026-12-18T06:35:27+00:00 CLAIMED->RUNNING
+- 2026-12-18T06:35:27+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Teamwork/TEST-OPS-LANE-WAKEUP-noema-R10.md picked none LIVE_CAP 1 live no second claimable checks 1/1
 held_since: ''
 ---
 

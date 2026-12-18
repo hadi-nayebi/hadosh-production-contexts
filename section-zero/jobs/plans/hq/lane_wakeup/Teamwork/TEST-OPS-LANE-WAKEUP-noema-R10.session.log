@@ -1,0 +1,5 @@
+session_id: teamwork-worker-20261218-0135-r10
+01:35:27 step 1 RUN scan 284 movable Ravi seal 0 PENDING 0 CLAIMABLE noema WAKEUP-R10 only, SEG-DRAFT CLAIMED Forward-0045 past kill_at
+01:35:27 step 2 EXIT 0 pins 4/4 oid exact pair identical input_sha target absent
+01:35:27 DECIDE picked none LIVE_CAP cap 1 live no second claimable, mint-on-empty not run allocation lead-owned
+01:35:27 SKIP SEG-DRAFT claimed parallel not duplicated
