@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-B2155",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-2154-resp.md",
+   "hq/lane_wakeup/TestB/20261217-2154-resp.session.log",
+   "hq/team_ravi/testb-20261217-2156__testb__2156.md",
+   "jobs/ctx/TLDR-B2155.md"
+  ],
+  "deletes": [],
+  "lines_added": 69,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB resp 2154 accept picked none",
+  "enqueued_at": 1797562654.7670066
+ },
+ {
+  "job_id": "SWEEP-2158",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261217-2155__context__2155.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

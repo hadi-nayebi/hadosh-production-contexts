@@ -3870,3 +3870,10 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T02:55:16Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T02:55:16Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T02:55:27Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T02:57:06Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T02:57:06Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T02:57:41Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T02:57:42Z"}
+{"ev": "add", "id": "A-600", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint Context-claimable PDF-chain work: lane_wake exit4 all candidates SKIPPED, mint-on-empty only lead-lane UNIT-PDF; repeat A-595/A-597/A-598/A-599", "evidence": "Context 2156 lane_wake exit4 NONE claimable SKIPPED OPS-LANE-WAKEUP-noema-R8, PDF-SEG-DRAFT-U4S1-ravi-CAL2; REVIEW-DEADLINE refused 18 unreadable", "concept": "C188", "ts": "2026-12-18T02:57:45Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T02:58:04Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-18T02:58:04Z"}
