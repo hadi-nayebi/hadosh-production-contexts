@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-1542eng",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "hq/_workclaims/jobs-engine.lock",
+   "hq/_workclaims/pusher.lock",
+   "job_types/_claims/locks/PDF-PANEL-IMAGE.fix.v13.lock"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-977 conditional overlay targets: review gate + pusher seal drop spec/record when counted_overlays [] and mask when draft_brief, planted both ways (jobs selftest 764/764, pusher seal 12/12)",
+  "enqueued_at": 1797629068.9100478
+ },
+ {
+  "job_id": "SWEEP-1625",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1619.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

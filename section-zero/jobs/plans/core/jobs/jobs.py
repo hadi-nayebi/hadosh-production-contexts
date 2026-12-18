@@ -2303,10 +2303,30 @@ def _review_gate(fm, by, verdict):
             raise SystemExit(f"review refused: test run {fm.get('instance_id')} has no side_review yes stamp — "
                              f"DONE needs both reviews; own side stamps first: python3 plans/core/jobs/side_review.py stamp "
                              f"{fm.get('instance_id')} --by <Lane>-agent --verdict yes --evidence ... (A-732)")
-    # A-747: DONE flip requires every target_file present locally; evidence
-    # ASSEMBLE-U11-PUSH80 DONE with .files/submit.md absent, seal unlandable.
+    # A-747: DONE flip requires every binding target_file present locally;
+    # evidence ASSEMBLE-U11-PUSH80 DONE with .files/submit.md absent, seal
+    # unlandable. A-474/A-977 conditional targets bind only when their
+    # condition applies (mirrors pusher._seal_conditional_drops): PDF-PANEL-
+    # IMAGE overlay-spec/record are produced only for a non-empty
+    # counted_overlays, and the overlay mask only for ref_kind approved_panel
+    # (draft_brief image is the plate, or plate + counted overlay, no mask).
+    # Minted unconditionally into target_files, they held REG11-R
+    # (counted_overlays [], draft_brief) IN_REVIEW through five Context
+    # offers. Fail-closed: unproven condition (counted_overlays not exactly
+    # [], ref_kind not exactly draft_brief) keeps the target binding.
     if verdict == "yes":
-        _missing = [f for f in (fm.get("target_files") or []) if not os.path.exists(str(f))]
+        _drops = set()
+        if fm.get("counted_overlays") == []:
+            _drops |= {str(fm.get(k)) for k in ("overlay_spec_file", "overlay_record_file") if fm.get(k)}
+        if str(fm.get("ref_kind") or "") == "draft_brief" and fm.get("overlay_mask_file"):
+            _drops.add(str(fm["overlay_mask_file"]))
+        def _conditional(f):
+            b = os.path.basename(str(f))
+            return (str(f) in _drops
+                    or (fm.get("counted_overlays") == [] and b in ("overlay-spec.json", "overlay-record.json"))
+                    or (str(fm.get("ref_kind") or "") == "draft_brief" and b.endswith("-mask.png")))
+        _missing = [f for f in (fm.get("target_files") or [])
+                    if not os.path.exists(str(f)) and not _conditional(f)]
         if _missing:
             raise SystemExit(f"review refused: {fm.get('instance_id')} target_files missing locally: "
                              f"{', '.join(_missing)} - seal the full set before DONE (A-747)")
@@ -3815,6 +3835,19 @@ def selftest():
     assert not _rg(dict(_tn, target_files=["plans/job_instances/NOPE-A747/submit.md"]), "ravi-Context-agent", "yes"); ok += 1  # A-747 missing target refuses DONE
     assert _rg(dict(_tn, target_files=[__file__]), "ravi-Context-agent", "yes"); ok += 1  # A-747 present targets pass
     assert _rg(dict(_tn, target_files=["plans/job_instances/NOPE-A747/submit.md"]), "ravi-Context-agent", "no"); ok += 1  # A-747 rejection stays open
+    # A-474/A-977 conditional overlay targets: bind only when condition applies
+    _spec, _rec, _mask = ("plans/job_instances/NOPE-A977/overlay-spec.json",
+                          "plans/job_instances/NOPE-A977/overlay-record.json",
+                          "plans/job_instances/NOPE-A977/P1-mask.png")
+    _co = dict(_tn, counted_overlays=[], ref_kind="draft_brief", overlay_spec_file=_spec,
+               overlay_record_file=_rec, overlay_mask_file=_mask,
+               target_files=[__file__, _spec, _rec, _mask])
+    assert _rg(_co, "ravi-Context-agent", "yes"); ok += 1  # counted [] + draft_brief: spec/record/mask never produced, DONE passes (REG11-R)
+    assert not _rg(dict(_co, counted_overlays=[{"element": "arrow", "count_key": "rig_arrow_count"}]), "ravi-Context-agent", "yes"); ok += 1  # counted non-empty: spec/record bind, missing refuses
+    assert not _rg(dict(_co, ref_kind="approved_panel"), "ravi-Context-agent", "yes"); ok += 1  # approved_panel: mask binds even with counted []
+    assert _rg(dict(_co, counted_overlays=[{"element": "arrow", "count_key": "rig_arrow_count"}],
+                    target_files=[__file__, _mask]), "ravi-Context-agent", "yes"); ok += 1  # draft_brief mask never binds, counted or not
+    assert not _rg(dict(_co, counted_overlays=None), "ravi-Context-agent", "yes"); ok += 1  # unproven counted condition fails closed
     assert not _rg(_tr, "Context-agent", "yes"); ok += 1            # own-side lane agent cannot close a test run
     assert not _rg(_tr, "ravi-tldr1900", "yes"); ok += 1            # own lead cannot close its own test run
     assert _rg(_tr, "noema-Reviews-agent", "yes"); ok += 1          # other side's cross-review closes
