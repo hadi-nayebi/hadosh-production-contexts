@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "A974LEDGER-1432",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 376,
+  "lines_removed": 338,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-974 stream5: star ledger regenerated 53->55; 2 instance-only stars are ASSET-ADOPT U6T R5 + U8T R7 recount under C092REG-1335 registry-pin fix (both DONE, same input_sha/version, genuine cross-reviews yes); selftest 147/147",
+  "enqueued_at": 1797622275.7962847
+ },
+ {
+  "job_id": "TLDR-1423c",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1423-resp.md",
+   "hq/lane_wakeup/Context/20261218-1423-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1423 resp",
+  "enqueued_at": 1797622286.2388847
+ },
+ {
+  "job_id": "SWEEP-1433",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-1430__testb__1430.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
