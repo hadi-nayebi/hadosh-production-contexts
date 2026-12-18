@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "TLDR-0135",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0134-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0134-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0134 blocked",
+  "enqueued_at": 1797576050.3161414
+ },
+ {
+  "job_id": "TLDR-0138",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0138.md",
+   "hq/lane_wakeup/Context/20261218-0138.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 158,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wakeup 0138 cross-review OPS-LANE-WAKEUP-noema-R10",
+  "enqueued_at": 1797576067.2669876
+ },
+ {
+  "job_id": "TLDR-0138b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0138-resp.md",
+   "hq/lane_wakeup/Context/20261218-0138-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-0138.md",
+   "hq/lane_wakeup/Context/20261218-0138.session.log",
+   "job_types/_later/OPS-LANE-WAKEUP.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0138 resp",
+  "enqueued_at": 1797576146.4765491
+ }
+]

@@ -4279,3 +4279,7 @@
 {"ev": "add", "id": "A-683", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "production", "what": "WAKEUP test report landed without session log beside it (Teamwork R10): type step3 requires session log committed beside wakeup report, folder holds report only, SKIP 1 unexplained", "evidence": "TestB 0138 cross-review OPS-LANE-WAKEUP-noema-R10 ls Teamwork = TEST report only, session RUN3 SKIP1, run-checks 2/2 exit0 does not bind session log", "concept": "NEW:session-log", "ts": "2026-12-18T06:40:14Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T06:41:44Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T06:41:50Z"}
+{"ev": "add", "id": "A-684", "job": "sz-tldr-5min", "kind": "NOEMA", "resp": "allocation", "what": "Pass2 OPS-LANE-RESPOND-ravi-R14-R2 remint (resp+session-log targets fresh) so RESPOND round can run", "evidence": "sprint0133: R14-R deleted flawed no front matter, R14-R2 PENDING pass1 clean landed 58cbccb, pass2 non-minting side owed", "concept": "C430", "ts": "2026-12-18T06:41:53Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T06:41:55Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T06:41:55Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T06:42:38Z"}
