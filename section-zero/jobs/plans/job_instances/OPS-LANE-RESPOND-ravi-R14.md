@@ -133,6 +133,12 @@ critique:
   verdict: clean
   note: 'pass1 ravi (two own audit passes p0 clean after delete+remint under C43 mint-stamp gate): type v15 current, source pins hash-object match incl Production 20261218-0015 report unresponded at mint, lane Production, same report for noema-R14 pair, held_on empty, priority 10'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next0125
+  at: '2026-12-18T05:42:45+00:00'
+  verdict: flagged
+  note: 'pass2 noema targeted: one-sided mint - pair OPS-LANE-RESPOND-noema-R14 absent at fresh head ad0d9b70 (objective pairs it, same report Production/20261218-0015), so identical input_sha pair check impossible and star pair cannot form; source pins 5/5 exact fresh, report present unresponded (resp absent), targets side-disjoint own R14 resp, type v15, no skill field on OPS type; owner mint OPS-LANE-RESPOND-noema-R14 identical input_sha edec448e1f16 side-disjoint resp target or delete+remint pair clean, then pass3; stays PENDING'
+  side: noema
 history:
 - 2026-12-18T05:23:03+00:00 PLANNED->PENDING minted
 held_since: ''
