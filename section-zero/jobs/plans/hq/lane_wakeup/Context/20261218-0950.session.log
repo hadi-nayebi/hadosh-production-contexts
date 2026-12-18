@@ -1,0 +1,25 @@
+session_id: worker-20261218-0950-409dc91e
+09:50:39 step 1 RUN sed -n 1,220p plans/job_types/ops/OPS-LANE-WAKEUP.md
+09:50:39 step 1 EXIT 0
+09:50:45 step 2 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+09:50:47 step 2 EXIT 0
+09:50:53 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+09:50:53 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+09:50:53 step 3 EXIT 0
+09:50:53 step 4 EXIT 0
+09:51:04 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+09:51:04 step 5 EXIT 0
+09:51:18 DECIDE lens=communication; claim via picker only, take what it gives
+09:51:18 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0950 --side ravi --claim
+09:51:25 step 6 EXIT 3
+09:51:33 step 7 RUN bash -c grep -h "^lifecycle:" plans/job_instances/*.md | sort | uniq -c | sort -rn; echo ---PENDING---; grep -l "^lifecycle: PENDING" plans/job_instances/*.md; echo ---SUBMITTED/IN_REVIEW/CLAIMED---; grep -lE "^lifecycle: (SUBMITTED|IN_REVIEW|CLAIMED|RUNNING|CLAIMABLE)" plans/job_instances/*.md || echo none
+09:51:33 step 7 EXIT 0
+09:51:46 step 8 RUN bash -c cd ~/workspace/section-zero/repo && git log --oneline FETCH_HEAD -5; git ls-tree FETCH_HEAD plans/hq/lane_wakeup/Context/20261218-0947.md plans/hq/lane_wakeup/Context/20261218-0947-resp.md; echo ---asks-ids---; grep -oE "A-[0-9]+" ~/workspace/scratch/ctx-0950-asks-open.txt | sort -u -t- -k2 -n | tr "\n" " "; echo; grep -E "A-(851|852|869) " ~/workspace/scratch/ctx-0950-asks-open.txt | cut -c1-160
+09:51:47 step 8 EXIT 0
+09:51:54 step 9 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD && git log --oneline -3 FETCH_HEAD -- && git ls-tree FETCH_HEAD -- plans/hq/lane_wakeup/Context/20261218-0947.md plans/hq/lane_wakeup/Context/20261218-0947-resp.md
+09:51:57 step 9 EXIT 0
+09:52:24 step 10 RUN git ls-tree FETCH_HEAD grep 20261218-0947 (repo paths section-zero/jobs/...)
+09:52:24 step 10 EXIT 0 0947 TLDR+resp landed at 377517ffac
+09:52:24 DECIDE picked none exit3; no duplicate asks, reuse A-851/A-852; lens communication
+09:52:53 step 11 RUN python3 plans/context/jobcommit.py TLDR-0950 "Context wakeup 0950 picked none" --files plans/hq/lane_wakeup/Context/20261218-0950.md plans/hq/lane_wakeup/Context/20261218-0950.session.log --author ravi
+09:53:01 step 11 EXIT 0 QUEUED TLDR-0950 depth 1

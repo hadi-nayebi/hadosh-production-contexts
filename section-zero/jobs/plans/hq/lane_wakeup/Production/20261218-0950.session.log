@@ -1,0 +1,17 @@
+session_id: 20aabd58-83eb-4647-be79-c0afe4c30693
+09:51:56 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP + prev 0947 TLDR/resp
+09:51:56 step 1 EXIT 0 fresh 377517ffac; prev picked none resp exit none
+09:51:56 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+09:51:56 step 2 EXIT 0 seen ok; open list large; lens communication
+09:51:56 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0950 --side ravi --run-kind production --claim
+09:53:02 step 3 EXIT 3 NONE claimable resp-debt 3 oldest 20261218-0110
+09:53:02 step 4 RUN census job_instances + fresh git ls-tree 0938/0941/0944/0947
+09:53:02 step 4 EXIT 0 production DONE266 HELD37 claimable0; test PENDING3 FRESH-CHECK-U6; fresh 377517ffac 0944 resp landed, 0947 TLDR+log no resp
+09:53:02 step 5 RUN asks.py open count
+09:53:02 step 5 EXIT 0 144 open 143 REPEATED oldest A-123
+DECIDE caught up, no MINT ask; graduation bottleneck
+09:53:02 step 6 RUN asks.py add WORKER C407 repair 0947 resp exit none
+09:53:02 step 6 EXIT 0 A-878
+DECIDE new ask for 0947 resp class, not rewording A-876 (0944 now landed)
+09:53:02 step 7 RUN write TLDR 20261218-0950.md + jobcommit TLDR-P0950
+09:53:02 step 7 EXIT 0 TLDR written
