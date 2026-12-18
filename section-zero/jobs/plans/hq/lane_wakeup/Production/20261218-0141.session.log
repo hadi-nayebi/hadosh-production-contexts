@@ -1,0 +1,21 @@
+session_id: sz-prod-20261218-0141-worker
+01:41:35 step 1 RUN date; head OPS-LANE-WAKEUP.md
+01:41:35 step 1 EXIT 0 type v15 read
+01:41:40 step 2 RUN asks.py seen+open --job sz-prod-lane-tldr
+01:41:40 step 2 EXIT 0 61 open asks all REPEATED
+01:41:45 step 3 RUN cat 20261218-0138.md; asks.py lens --next
+01:41:45 step 3 EXIT 0 lens communication
+01:41:50 step 4 RUN git fetch muse/sz-jobs; lane_wake.py --lane Production --worker Production-0141 --side ravi --run-kind production --claim
+01:41:50 step 4 EXIT 4 NONE claimable, SKIPPED ravi-R10 Teamwork-bound, resp-debt 0110, fetch exit128 shallow
+01:42:10 step 5 RUN cat 0138-resp.md; grep CLAIMABLE/SUBMITTED instances
+01:42:10 step 5 EXIT 0 CLAIMABLE test 2, SUBMITTED 0
+01:42:20 step 6 RUN recount lifecycles; PIPELINE head; ls 0110
+01:42:20 step 6 EXIT 0 production HELD 37 ESCALATED 7, PIPELINE gen 2026-12-18T06:12:50Z
+01:42:30 step 7 RUN grep lifecycle ravi-R10/noema-R10/UNIT-PDF-U6-ravi-R2
+01:42:30 step 7 EXIT 0 noema-R10 DONE Teamwork-0135
+01:42:44 step 8 RUN ls R14-R; asks open count
+01:42:44 step 8 EXIT 0 R14-R gone R14-R2 present, 61 asks
+01:42:50 step 9 RUN head OPS-LANE-RESPOND-ravi-R14-R2.md
+01:42:50 step 9 EXIT 0 valid front matter PENDING
+01:43:00 step 10 DECIDE picked none caught up, no new ask, stale A-660/A-678 routed for verify/close
+01:43:00 step 11 RUN write TLDR+session log, jobcommit TLDR-P0141
