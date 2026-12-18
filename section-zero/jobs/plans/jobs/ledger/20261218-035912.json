@@ -1,0 +1,23 @@
+[
+ {
+  "job_id": "TLDR-B0357",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/TestB/20261218-0349-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0349-resp.session.log",
+   "hq/team_ravi/testb-20261218-0356__testb__0356.md",
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R39.md",
+   "jobs/ctx/TLDR-B0357.md"
+  ],
+  "deletes": [],
+  "lines_added": 66,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB-0349-resp-accept",
+  "enqueued_at": 1797584273.7044532
+ }
+]
