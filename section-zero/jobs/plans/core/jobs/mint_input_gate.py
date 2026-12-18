@@ -31,7 +31,10 @@ Gates
      score check can pass -- below the unstamped cap 79, at/above
      pdf_raise_floor, and non-reserved item headroom at least
      min(pdf_raise_min, 79 - work). U6 R4 minted at work 74.35: headroom
-     4.65 < pdf_raise_min 5, both copies could only BLOCK.
+     4.65 < pdf_raise_min 5, both copies could only BLOCK. The consolidation
+     must also be id+unit-bearing (A-708/A-709): U11/U12 R11/R12 minted on
+     label-only items with no unit field, pdf_raise10_check known_items
+     ={None}, both ravi copies BLOCKED at step 2/3.
  (c) pinned PDF not banned by construction: for PDF consumers (FRESH-CHECK,
      LEGIBILITY, STAMP80, FINAL100, RAISE10, APPLY) an existing pinned input PDF whose
      pdffonts list contains a font from PDF-LEGIBILITY's banned default-sans set is
@@ -477,11 +480,13 @@ def raise_headroom_errors(tid, fill, root="."):
     ud = _unit_dir(fill) or ""
     cands.sort(key=lambda p: not (ud and p.startswith(ud + "/")))
     items = None
+    doc = None
     for cons in dict.fromkeys(cands):
         if not os.path.isfile(os.path.join(root, cons)):
             continue  # existence is gate (a)'s refusal, not this one's
         try:
-            got = json.load(open(os.path.join(root, cons))).get("items")
+            doc = json.load(open(os.path.join(root, cons)))
+            got = doc.get("items") if isinstance(doc, dict) else None
         except Exception:
             continue
         if isinstance(got, list) and got:
@@ -489,6 +494,27 @@ def raise_headroom_errors(tid, fill, root="."):
             break
     if items is None:
         return []
+    # A-708/A-709: U11/U12 R11/R12 pairs minted, pass2/pass3-approved and
+    # claimed on consolidation_v2.json whose items carry no id and whose doc
+    # carries no unit -- pdf_raise10_check known_items={None}, so no change
+    # line can name a known item and both ravi copies BLOCKED at step 2/3.
+    # The shape the score/changes checks consume is a mint-time refusal.
+    ids = [i.get("id") for i in items if isinstance(i, dict)]
+    shape = []
+    if not (isinstance(doc, dict) and isinstance(doc.get("unit"), str)
+            and doc["unit"].strip()):
+        shape.append("no unit field")
+    if len(ids) != len(items) or any(not (isinstance(x, str) and x.strip())
+                                     for x in ids):
+        shape.append(f"{sum(1 for x in ids if not (isinstance(x, str) and x.strip()))}"
+                     f"/{len(items)} items without id")
+    elif len(set(ids)) != len(ids):
+        shape.append("duplicate item ids")
+    if shape:
+        return [f"{iid}: source consolidation {cons} is not id+unit-bearing "
+                f"({'; '.join(shape)}) -- pdf_raise10_check cannot name its "
+                f"items, so the round can only BLOCK; mint an id+unit-bearing "
+                f"consolidation version and remint both copies (MINTGATE d)"]
     work = head = 0.0
     for i in items:
         if not isinstance(i, dict) or i.get("id") in RAISE_RESERVED:
@@ -960,6 +986,24 @@ def selftest():
     low = cons_fill("consolidation_low.json", [
         {"id": "comic", "weight": 86, "done": 0.5}, {"id": "fresh_check", "weight": 14, "done": 0.5}])
     t("d4 below pdf_raise_floor refused", any("pdf_raise_floor" in x for x in errors("PDF-RAISE10", low, d, R, banned=[], fonts_of=lambda p: [])))
+    # A-708/A-709: U11/U12 consolidation_v2 shape -- label-only items, no
+    # unit field -- minted and approved clean, then BLOCKED both ravi copies.
+    noid = cons_fill("consolidation_noid.json", [
+        {"label": "Locked transcript", "weight": 86, "done": 0.8645},
+        {"label": "Fresh check", "weight": 14, "done": 0.5}])
+    # cons_fill writes unit; strip it to the exact U11/U12 shape
+    W("plans/context/units/unit-06/consolidation_noid.json", json.dumps({"items": [
+        {"label": "Locked transcript", "weight": 86, "done": 0.8645},
+        {"label": "Fresh check", "weight": 14, "done": 0.5}]}))
+    t("d5 id-less unit-less consolidation refused",
+      any("not id+unit-bearing" in x and "2/2 items without id" in x
+          for x in errors("PDF-RAISE10", noid, d, R, banned=[], fonts_of=lambda p: [])))
+    dup = cons_fill("consolidation_dupid.json", [
+        {"id": "comic", "weight": 86, "done": 0.8645},
+        {"id": "comic", "weight": 14, "done": 0.5}])
+    t("d6 duplicate item ids refused",
+      any("duplicate item ids" in x
+          for x in errors("PDF-RAISE10", dup, d, R, banned=[], fonts_of=lambda p: [])))
     # (c fail-closed / e placeholder) MINTGATE-1311: exact Noema mintall1251
     # PDF-STAMP80-U8-noema-R3 shape (4a999af3b): source = DONE ASSEMBLE PDF in
     # DejaVuSans, resolve legibility_* = ...MISSING... placeholders also listed

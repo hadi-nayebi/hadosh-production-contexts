@@ -1,0 +1,22 @@
+session_id: prod-20261218-0244-88765dc2
+02:44:26 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prior 0235 pair
+02:44:26 step 1 EXIT 0 fresh head 15e2fbd4bd, prior picked none caught up resp-debt 2
+02:44:32 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0244 --side ravi --run-kind production --claim
+02:44:40 step 2 EXIT 5 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=2 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps CRITIQUE: own role(s
+02:44:48 DECIDE picked none exit5; critique pass2 offered, do it (multitasking, never idle)
+02:44:48 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-RAISE10-U11-noema-R11
+02:44:51 step 3 EXIT 0 PDF-RAISE10-U11-noema-R11                     PENDING    p1 clean 
+02:45:23 step 4 RUN python3 plans/core/jobs/jobs.py critique PDF-RAISE10-U11-noema-R11 --pass 2 --by Production --side ravi --verdict flagged
+02:45:28 step 4 EXIT 0 ENG-COMMIT QUEUED ENG-critique-02452560 1 file(s) 2026-12-18 02:45:28 QUEUED ENG-critique-02452560 catalog/done (rowless): engine critique: PDF-RAISE10-U11-noema-R11 (1 files, depth 2) CRITIQUE PDF-RAISE10-U11-noema-R11 pass 2 flagged by Production 
+02:45:47 step 5 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+02:45:48 step 5 EXIT 0 asks seen --job sz-prod-lane-tldr
+02:45:48 step 5 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+02:45:49 step 5 EXIT 0 asks open --job sz-prod-lane-tldr
+02:45:49 step 5 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+02:45:50 step 5 EXIT 0 asks lens --job sz-prod-lane-tldr --next
+02:46:06 step 6 RUN recount production instances + resp-debt + unpaired
+02:46:07 step 6 EXIT 0 production {'DONE': 262, 'REJECTED': 5, 'INVALIDATED': 8, 'HELD': 37, 'ESCALATED': 7} open [] unpaired ['plans/hq/lane_wakeup/Production/20261218-0110.md', 'plans/hq/lane_wakeup/Production/20261218-0223.md'] 
+02:46:47 step 7 RUN asks.py add mint_critique runnable-input gate
+02:46:48 step 7 EXIT 0 A-712
+02:47:07 step 8 RUN write TLDR 20261218-0244.md + jobcommit TLDR-P0244
+02:47:34 step 8 EXIT 0 TLDR written, committing

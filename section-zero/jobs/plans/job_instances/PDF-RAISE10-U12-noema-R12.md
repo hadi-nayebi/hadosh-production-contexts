@@ -191,6 +191,12 @@ critique:
   verdict: clean
   note: 'pass1 mint A-692: pair copy of PDF-RAISE10-U12-ravi-R12 identical input_sha 035a4b44b3ff source+scope, STANDARDS.draft pin 639904e5b24e current, source pins 8/8 oid exact fresh, deps ASSEMBLE REG6 DONE + LEGIBILITY R33 DONE, targets side-disjoint absent fresh, skill_sha a3dd52eed574 injected-body verified recomputed, priority 12; pass2 owed ravi'
   side: noema
+- pass: 2
+  by: ravi
+  at: '2026-12-18T07:47:01+00:00'
+  verdict: flagged
+  note: 'pass2 flagged A-709 batch flaw: pinned consolidation_v2.json sha256 d77df96e items 10/10 id None unit None, pdf_raise10_check known_items {None} item_map refuses, ravi R12 BLOCKED same input; same input_sha 035a4b44b3ff both sides, priority 12, skill_sha a3dd52eed574 injected-body ok; do not claim; delete+remint pair on id+unit-bearing consolidation, never repair'
+  side: ravi
 
 history:
 - 2026-12-18T07:35:53+00:00 PLANNED->PENDING minted pair copy A-692 identical input
