@@ -6334,3 +6334,8 @@
 {"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T21:15:51Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-18T21:15:51Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T21:16:36Z"}
+{"ev": "add", "id": "A-1006", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main answer n-2972..n-2978 by name in one r-note; manifesto A-1004 decision + liaison block not carried to Noema", "evidence": "n-2972 15:44 to n-2978 16:12 no r-note names them; r-2282..r-2285 sent, Hadi 16:01/16:06 shared r-2284/r-2285; manifesto 16:12 cites r-2285 which lacks A-1004; demand Noema ready0 running1 waiting-review1 stars56 queue0 16:15", "concept": "C266", "ts": "2026-12-18T21:17:21Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T21:17:42Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T21:17:43Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T21:17:51Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T21:17:51Z"}

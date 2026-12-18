@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-B1614",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1614.md",
+   "hq/lane_wakeup/TestB/20261218-1614.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1614 wakeup picked none exit4",
+  "enqueued_at": 1797628672.9794252
+ },
+ {
+  "job_id": "LIAISON-1613",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261218-1617-2__liaison__1617.md",
+   "hq/team_ravi/liaison-20261218-1617__liaison__1617.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison sweep n-2972..2978 unanswered A-1006",
+  "enqueued_at": 1797628716.2524211
+ }
+]
