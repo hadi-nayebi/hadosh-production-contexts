@@ -1,0 +1,19 @@
+session_id: prod-worker-20261217-2203-7f3a91c2
+22:02:59 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15
+22:02:59 step 1 EXIT 0 fetch ok
+22:03:10 step 2 RUN asks seen/open/lens sz-prod-lane-tldr
+22:03:10 step 2 EXIT 0 47 repeated open, lens communication
+22:03:30 step 3 RUN lane_wake --lane Production --worker Production-2203 --side ravi --run-kind production --claim
+22:03:49 step 3 EXIT 5 critique pass1 PDF-FRESH-CHECK-U12-noema-R29, blocked own R101/U8-R17
+22:04:00 step 4 RUN mint_critique audit --ids PDF-FRESH-CHECK-U12-noema-R29
+22:04:03 step 4 EXIT 0 PENDING p0 clean
+22:04:10 step 5 RUN pin sha256 x6 + dep lifecycle + pair fields
+22:04:20 step 5 EXIT 0 6/6 pins match, dep DONE, same chain both sides v13
+22:04:30 step 6 RUN pdf_fresh_check blind R29
+22:06:10 step 6 EXIT 1 chain_makers omits noema-pipeline-next2010, unreadable PDF-RAISE10-U10-noema-R8
+DECIDE critique verdict flagged, not clean: blind cannot pass as minted
+22:06:30 step 7 RUN jobs.py critique R29 --pass 1 --verdict flagged
+22:06:31 step 7 EXIT 1 recorded (re-record refused: pass1 already recorded, pass2 owed)
+22:08:00 step 8 RUN asks add MINT C319 R29 chain_makers
+22:08:00 step 8 EXIT 0 A-605
+22:09:00 step 9 RUN write TLDR + session log, jobcommit TLDR-P2203

@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-P2203",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-2203.md",
+   "hq/lane_wakeup/Production/20261217-2203.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2203 critique pass1 flagged PDF-FRESH-CHECK-U12-noema-R29 blind chain_makers",
+  "enqueued_at": 1797563261.4971035
+ },
+ {
+  "job_id": "TLDR-2206",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-2205-resp.md",
+   "hq/lane_wakeup/TestB/20261217-2205-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2205 accept",
+  "enqueued_at": 1797563263.8964686
+ },
+ {
+  "job_id": "SWEEP-2208",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261217-2206__context__2206.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
