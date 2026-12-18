@@ -123,7 +123,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-u4p2-P4-ravi-CAL3
 type_version: 11
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'PANEL-IMAGE v11 CAL3 approved_panel panel P4 unit-04 page 2 (ravi side, same input both sides): remake approved panel, composition from composition_ref plans/context/units/panel-refs/u4p2-P4-ref.png,
   balloons/cards/labels overlaid from approved pixels, no look score (D41). CALIBRATION C173 (Hadi 2026-12-16 12:53+13:54; no star, no production): current-version calibration round scored by cal_verdict
@@ -259,10 +259,20 @@ history:
 - 2026-12-18T03:17:24+00:00 CLAIMABLE->CLAIMED by Context-2216
 - 2026-12-18T03:21:52+00:00 CLAIMED->RUNNING
 - 2026-12-18T03:21:52+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-u4p2-P4-ravi-CAL3/P4.png
+- 2026-12-18T03:24:07+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 kill_at: '2026-12-18T03:37:24+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-u4p2-P4-ravi-CAL3/P4.png
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: checks 5/5 comp 0.652 halo 0.032 seam 0.367 inset 0.438; plate viewed balloon legible SPEED up-arrow present
+  at: '2026-12-18T03:24:07+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-18T03:24:07+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
