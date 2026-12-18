@@ -1,0 +1,135 @@
+[
+ {
+  "job_id": "TLDR-B1501",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB-1501 panel U6S1P1 REG11-R redo one origin",
+  "enqueued_at": 1797624431.2300675
+ },
+ {
+  "job_id": "TLDR-1507",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1507 cross-review PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R checks 5/5 plate PASS",
+   "catalog/done: Context 1507 cross-review PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R checks 5/5 plate PASS fetch-failed"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1507 cross-review REG11-R checks 5/5 plate PASS",
+  "enqueued_at": 1797624784.6148682
+ },
+ {
+  "job_id": "TLDR-1507d",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1507 resp",
+  "enqueued_at": 1797624905.7027886
+ },
+ {
+  "job_id": "TLDR-1514",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1514 cross-review REG11-R evidence, stamp gate A-977",
+  "enqueued_at": 1797625125.1992812
+ },
+ {
+  "job_id": "TLDR-1514b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1514 resp",
+  "enqueued_at": 1797625207.2107673
+ },
+ {
+  "job_id": "TLDR-1517c",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1517 asks A-993 A-994",
+  "enqueued_at": 1797625936.6664195
+ },
+ {
+  "job_id": "ENG-seal-15322523",
+  "author": "noema",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R16.md",
+   "hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R16-resp.md",
+   "hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R16-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: OPS-LANE-RESPOND-noema-R16",
+  "enqueued_at": 1797625946.6970267
+ },
+ {
+  "job_id": "SWEEP-1533",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-1530__context__1530.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
