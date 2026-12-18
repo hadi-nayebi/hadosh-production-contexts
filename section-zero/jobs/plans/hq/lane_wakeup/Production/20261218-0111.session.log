@@ -1,0 +1,14 @@
+session_id: prod-worker-20261218-0111-e2cd0fc2
+01:11:56 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+01:11:58 step 1 EXIT exit:0 fresh FETCH_HEAD fa9a267899c261ef1e36c01747f82c627e7a2288 2026-12-18 06:10:54 +0000 batch 01:10:53: 4 jobs (+255 -6 lines, 8 files)
+01:12:01 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+01:12:02 step 2 EXIT 0 asks captured 65 lines
+01:12:09 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0111 --side ravi --run-kind production --claim
+01:12:17 step 3 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+01:12:23 step 4 RUN python3 queue recount lifecycle/run_kind from plans/job_instances front matter
+01:12:24 step 4 EXIT 0 queue recounted
+01:12:40 DECIDE picked none exit4, production caught up (CLAIMABLE production 0, SUBMITTED 0), no new ask - existing repeated asks cover graduation; route resp-debt 0110 in actions
+01:12:40 step 5 RUN write TLDR plans/hq/lane_wakeup/Production/20261218-0111.md
+01:12:53 step 5 EXIT 0 TLDR written, bound lines checked once
+01:12:53 step 6 RUN python3 plans/context/jobcommit.py TLDR-P0111 "Production 0111 picked none caught up" --files plans/hq/lane_wakeup/Production/20261218-0111.md plans/hq/lane_wakeup/Production/20261218-0111.session.log --author ravi
+01:12:59 step 6 EXIT 0 QUEUED TLDR-P0111 depth 4

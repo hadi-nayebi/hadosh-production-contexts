@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-P0105",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/Production/20261218-0105.session.log",
+   "job_instances/OPS-LANE-RESPOND-ravi-R14.md",
+   "jobs/ctx/TLDR-P0105.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production 0105 OPS-LANE-RESPOND-ravi-R14 sealed, TEST resp refused A-659",
+  "enqueued_at": 1797574184.7280438
+ },
+ {
+  "job_id": "TLDR-P0111",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0111.md",
+   "hq/lane_wakeup/Production/20261218-0111.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production 0111 picked none caught up",
+  "enqueued_at": 1797574376.6232603
+ }
+]
