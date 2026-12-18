@@ -173,6 +173,13 @@ critique:
   verdict: flagged
   note: 'pass2 noema flagged honest: pair identical input_sha c5d91f3d, pass1 flagged C13 shared canonical unit-06 STAMPS.md/pdf_score targets stands (A-294 call owed); held_on exact blind-safe raised PDF absent, ASSEMBLE-U6 REG6 pair CLAIMABLE n-2635 not DONE, pin defb3b2b needs remint on new sha after re-render; stays HELD no readiness flip'
   side: noema
+- pass: 3
+  by: Production
+  at: '2026-12-18T03:25:16+00:00'
+  verdict: flagged
+  note: 'pass3 fallback Production flagged: audit HELD p2 C51 no skill pin (skill PDF-STAMP80.skill.md exists); 2/2 source pins match (pdf git c1b69160 sha256 defb3b2b, standards 51d0bd76), deps RAISE10-U6-ravi-R5 + LEGIBILITY-U6-noema-R21 DONE, legibility gate 10 panels fail0 pass exit0, type v11 current, pair ravi R10 HELD same input; BUT held_on unmet: blind-safe raised U6 PDF absent, ASSEMBLE-U6-noema-REG6 REJECTED (ravi DONE), no FRESH-CHECK pair DONE on new sha, pdf_score_defb3b2b file missing, C13 shared canonical STAMPS/pdf_score targets (pass1/2 flagged) stands; stays HELD, remint on new sha, no readiness flip'
+  side: ravi
+  pass2_by_fallback: true
 held_count: 1
 history:
 - 2026-12-17T18:39:28+00:00 PLANNED->HELD minted

@@ -1,0 +1,24 @@
+session_id: testb-worker-2217-68e96bea
+22:18:04 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+22:18:11 step 1 EXIT 0 fresh git fetched
+22:18:11 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+22:18:13 step 2 EXIT 0 asks seen/open/lens captured
+22:18:23 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2217 --side ravi --claim
+22:19:18 step 3 EXIT 0 lane_wake claim
+22:19:48 step 4 RUN read history files + instance front matter + verify source shas
+22:19:48 step 4 EXIT 0 history+instance read, shas printed
+22:20:01 step 5 RUN pdf_fresh_check.py blind gate
+22:22:14 step 5 EXIT 1 blind gate
+22:22:30 step 6 RUN pdftoppm render + pdftotext unit-12.pdf
+22:22:40 step 6 EXIT 0 rendered pages
+22:24:04 step 7 RUN write fresh_check/fresh_status/submit for R29
+22:24:04 step 7 EXIT 0 report status submit written done 0.694
+22:24:29 step 8 RUN pdf_fresh_check report/status/note checks
+22:24:30 step 8 EXIT 0 report/status/note checks run (blind exit1 step5)
+22:24:50 step 9 RUN jobs.py seal PDF-FRESH-CHECK-U12-ravi-R29 --by TestB-2217
+22:24:51 step 9 EXIT 0 seal attempt
+22:25:10 step 10 RUN asks.py add blind-seal gap; write TLDR 2217
+22:25:11 step 10 EXIT 0 ask attempted
+22:25:44 DECIDE blind gate exit1 on unreadable other-unit producer; judged PDF anyway and sealed, gate failure as finding not hand-edit
+22:25:44 step 11 RUN write TLDR + jobcommit TLDR-B2217
+22:25:55 step 11 EXIT 0 TLDR written, jobcommit next

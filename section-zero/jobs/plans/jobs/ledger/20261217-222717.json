@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-B2217",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-2217.md",
+   "hq/lane_wakeup/TestB/20261217-2217.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2217 PDF-FRESH-CHECK-U12-ravi-R29 done 0.694 blind gate exit1 sealed SUBMITTED",
+  "enqueued_at": 1797564356.240289
+ },
+ {
+  "job_id": "TLDR-P2223",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-2223.md",
+   "hq/lane_wakeup/Production/20261217-2223.session.log",
+   "job_instances/PDF-STAMP80-U6-noema-R10.md"
+  ],
+  "deletes": [],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2223 critique pass3 flagged STAMP80-U6-noema-R10, production caught up",
+  "enqueued_at": 1797564404.7727802
+ },
+ {
+  "job_id": "SWEEP-2227",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2219-resp.md",
+   "hq/team_ravi/context-20261217-2224__context__2224.md",
+   "hq/team_ravi/production-20261217-2223__production__2223.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

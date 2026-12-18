@@ -1,0 +1,30 @@
+session_id: prod-worker-2223-1797564343
+22:23:30 step 1 RUN date; ls OPS-LANE-WAKEUP/RESPOND; cat MULTITASKING.md
+22:23:30 step 1 EXIT 0 stamp 20261217-2223, types present
+22:23:40 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+22:23:45 step 2 EXIT 0 FETCH_HEAD 1398a0cfe batch 22:22:22
+22:23:50 step 3 RUN read OPS-LANE-WAKEUP.md + plans/AGENTS.md + job_types/AGENTS.md; cat previous Production 2219 + resp
+22:23:50 step 3 EXIT 0 previous paired, resp IN_REVIEW
+22:24:00 step 4 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+22:24:00 step 4 EXIT 0 46 open REPEATED asks, lens growth
+22:24:05 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2223 --side ravi --run-kind production --claim
+22:24:14 step 5 EXIT 5 no production pickable; CRITIQUE-FALLBACK pass 3 PDF-STAMP80-U6-noema-R10 owed >=30m; 7 critique rounds owe; 9 unreadable instances WARN; kill-scan 5 noema past kill_at
+22:24:20 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-STAMP80-U6-noema-R10
+22:24:22 step 6 EXIT 0 HELD p2 C51 no skill pin
+22:24:30 step 7 RUN sed instance front matter/body PDF-STAMP80-U6-noema-R10
+22:24:30 step 7 EXIT 0 HELD, held_on blind-safe raised PDF + FRESH pair owed, pass1/2 flagged C13
+22:24:40 step 8 RUN deps/pair/pins check (RAISE10 R5, LEGIBILITY R21, ravi R10, git hash-object, sha256sum, pdf_score ls)
+22:24:40 step 8 EXIT 1 pdf_score_defb3b2b missing; pins match c1b69160/51d0bd76, sha256 defb3b2b, deps DONE, pair HELD
+22:24:50 step 9 RUN ASSEMBLE-U6 REG6 pair lifecycle; legibility gate check; PIPELINE STAMP80 grep
+22:24:50 step 9 EXIT 0 noema REG6 REJECTED, ravi DONE; legibility 10 panels fail0 exit0; STAMP80 stars 0/5 cap-bound room -1
+22:25:00 step 10 RUN SUBMITTED/IN_REVIEW grep scan
+22:25:08 step 10 EXIT 0 SUBMITTED 4, IN_REVIEW 6
+DECIDE verdict flagged: held_on unmet + C51 + missing pdf_score + C13, stays HELD
+22:25:16 step 11 RUN mint_critique.py record PDF-STAMP80-U6-noema-R10 --pass 3 --by Production --side ravi --fallback --verdict flagged
+22:25:16 step 11 EXIT 0 pass3 flagged recorded
+22:25:25 step 12 RUN glossary C320 lookup; asks.jsonl STAMP80 search
+22:25:25 step 12 EXIT 0 no existing ask for R10 remint
+DECIDE add MINT ask A-611
+22:25:43 step 13 RUN asks.py add --kind MINT --resp production --concept C320 (STAMP80 R10 remint)
+22:25:43 step 13 EXIT 0 A-611
+22:25:50 step 14 RUN write TLDR 20261217-2223.md + session log; jobcommit TLDR-P2223
