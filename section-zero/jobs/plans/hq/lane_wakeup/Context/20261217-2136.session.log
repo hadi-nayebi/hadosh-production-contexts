@@ -1,0 +1,25 @@
+session_id: ctx2136-0ce32bcc1d96
+21:36:32 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+21:36:35 step 1 EXIT 0 fresh git fetch attempted
+21:36:44 step 2 RUN git -C ~/workspace/section-zero/repo fetch -q origin muse/sz-jobs (retry without depth after shallow error)
+21:36:48 step 2 EXIT 0 fresh fetch retry
+21:36:57 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+21:36:58 step 3 EXIT 0 asks seen/open/lens captured to scratch
+21:37:11 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2136 --side ravi --claim
+21:37:32 step 4 EXIT 5 lane_wake claim output in scratch ctx-lane-wake.txt
+21:37:39 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U4S1P3-noema-CAL2
+21:37:40 step 5 EXIT 0 critique audit captured
+21:37:53 step 6 RUN grep front matter PDF-PANEL-IMAGE-U4S1P3-noema-CAL2 and ravi partner; mint_critique --help
+21:37:54 step 6 EXIT 0 instance pair inspected
+21:38:15 step 7 RUN python inspect instance front matter pair + audit --json
+21:38:15 step 7 EXIT 0 pair fields compared
+21:38:41 step 8 RUN python3 plans/core/jobs/jobs.py critique PDF-PANEL-IMAGE-U4S1P3-noema-CAL2 --pass 5 --by Context --side ravi --verdict flagged --note <C3/invalidated>
+21:38:43 step 8 EXIT 0 critique pass5 record attempt
+21:38:56 step 9 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C314 --what <remint P3 CAL2 same-input + Context claimable> --evidence <Context 2136 critique pass5>
+21:38:56 step 9 EXIT 0 mint ask registered
+21:39:08 step 10 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind NOEMA --resp allocation --concept C110 --what <kill-scan new noema R7/U11R27> --evidence <lane_wake kill-scan>
+21:39:08 step 10 EXIT 0 noema kill-scan ask registered
+21:39:39 step 11 RUN write TLDR 20261217-2136.md (picked none, critique pass5 flagged) + append open asks/lens/new asks
+21:39:39 step 11 EXIT 0 TLDR written
+21:39:46 step 12 RUN python3 plans/context/jobcommit.py TLDR-2136 "Context wakeup picked none critique pass5 flagged" --files plans/hq/lane_wakeup/Context/20261217-2136.md plans/hq/lane_wakeup/Context/20261217-2136.session.log plans/hq/asks.jsonl --author ravi
+21:39:47 step 12 EXIT 0 jobcommit queued TLDR-2136
