@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S4-ravi-REG18
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG18 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-11 S4 (panels P9,P10,P11; beats B097, B097.1+B097.2 consolidated on P10, B097.3) from DONE PDF-SEGMENT-U11-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-11 S4 (earlier unit-11:
@@ -163,6 +163,7 @@ history:
 - 2026-12-18T20:30:10+00:00 CLAIMED->RUNNING
 - 2026-12-18T20:30:10+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U11S4-ravi-REG18/context_pack.md
 - 2026-12-18T20:33:08+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-18T20:39:57+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next1070 sample5 0 wrong cites resolved
 maker_run: ''
 held_since: ''
 kill_at: '2026-12-18T20:48:08+00:00'
@@ -176,6 +177,12 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-18T20:33:08+00:00'
+review:
+  by: noema-pipeline-next1070
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: pack header unit-11/S4/index4 carry_in unit-11/S3 standards header equals minted T1-T4 V1-V45 exactly one Purpose claim, all 18 claims cited and cites resolve at cited commit via API (cite root unprovisioned locally, not GraphQL text for large files); sample purpose+S4 shape P9 B097 P10 B097.1+B097.2 consolidation why second sentence joins and total turns carrying story P11 B097.3 vs segments.json, carry-in B096.1 verbatim+visual, P9/P11 narration+visual verbatim vs locked transcript; source pins 3/3 oid exact fresh segments 633a678c transcript c3276094 STANDARDS.draft 02ed877b; skill_sha 80910dfcd282 injected-body verified recomputed equal both copies identical input_sha 501e5161f921 pair CLAIMED; submit container note check rerun exit 0 sparse; verdict yes'
+  at: '2026-12-18T20:39:57+00:00'
+reviewed_at: '2026-12-18T20:39:57+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
