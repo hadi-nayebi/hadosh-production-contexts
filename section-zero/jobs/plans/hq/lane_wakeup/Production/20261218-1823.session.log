@@ -1,0 +1,32 @@
+session_id: prod-worker-20261218-1823-92602ba8
+18:24:45 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+18:25:01 step 1 EXIT 128 remove the file manually to continue.
+18:25:01 step 2 RUN ls -1t plans/hq/lane_wakeup/Production/ | head -20
+18:25:05 step 2 EXIT 0 20261218-1734.session.log
+18:25:05 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; echo ---OPEN---; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; echo ---LENS---; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+18:25:17 step 3 EXIT 0 communication
+18:25:17 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1823 --side ravi --run-kind production --claim
+18:28:53 step 4 EXIT 3 NONE claimable.
+18:29:41 step 5 RUN ls -l ~/workspace/section-zero/repo/.git/shallow.lock 2>&1; ps aux | grep -E 'git fetch' | grep -v grep | head -3; git -C ~/workspace/section-zero/repo log -1 --oneline FETCH_HEAD 2>&1
+18:29:45 step 5 EXIT 0 ba580da247 Execute WAKEUP 1816 REG13-ravi SUBMITTED seal 770c7000
+18:29:45 step 6 RUN python3 - <<'EOF'
+import glob,re,collections
+c=collections.Counter(); claim=[]; sub=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read(4000)
+ if not re.search(r'^run_kind: production',t,re.M): continue
+ m=re.search(r'^lifecycle: (\S+)',t,re.M); lc=m.group(1) if m else '?'; c[lc]+=1
+ if lc=='CLAIMABLE': claim.append(f)
+ if lc in ('SUBMITTED','IN_REVIEW'): sub.append((f,lc))
+print('production census',dict(c)); print('claimable',claim); print('submitted/in_review',sub)
+EOF
+18:29:58 step 6 EXIT 0 submitted/in_review []
+18:29:58 step 7 RUN grep -l 'REG13' plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-*-REG13.md 2>/dev/null | xargs -I{} sh -c 'echo {}; grep -E "^(lifecycle|claimed_by|run_kind):" {}'
+18:29:58 step 7 EXIT 0 run_kind: test
+18:29:58 DECIDE picked none exit3, production census check next; no test instance run on Production lane; caught-up vs mint fault decided from census
+18:31:15 step 8 RUN python3 census front-matter production lifecycle counts
+18:31:39 step 8 EXIT 0 census printed
+18:32:16 step 9 RUN git -C repo ls-tree FETCH_HEAD section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-1815.md and 1805.md; date
+18:32:18 step 9 EXIT 0 ls-tree done
+18:39:43 step 10 RUN python3 plans/context/jobcommit.py TLDR-P1823 "Production wakeup 1823 picked none caught up" --files plans/hq/lane_wakeup/Production/20261218-1823.md plans/hq/lane_wakeup/Production/20261218-1823.session.log plans/hq/asks.jsonl --author ravi
+18:40:01 step 10 EXIT 0 jobcommit done
