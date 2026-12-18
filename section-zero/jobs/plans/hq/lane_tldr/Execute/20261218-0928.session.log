@@ -1,0 +1,8 @@
+session_id: exec0928-1797604274
+RUN sync.py exit 0 head 6a9dc8824ed9 quota remaining 4957 todo5 fetched5 syncset five present types OPS-LANE-TLDRv12 OPS-LANE-RESPONDv16 Execute=builder
+RUN lane_wake.py --lane Execute --worker Execute-0928 --side noema --claim exit 5 CRITIQUE pass3 PDF-FRESH-CHECK-U6-noema-R47; resp-debt7 escalation-only; mint-on-empty lead UNIT-PDF left, pool already minted
+RUN mint_critique.py audit --ids PDF-FRESH-CHECK-U6-noema-R47 exit 0 PENDING p2 C1 C4 C62
+DECIDE flagged: C1 local-sync artifact (pdf blob 7da6d8ee in remote tree), type v13 current resolves pass2 C20, C4 segment mix + C62 gate target remain, ravi R47 INVALIDATED, noema R47+R48 PENDING held_on empty
+RUN jobs.py critique PDF-FRESH-CHECK-U6-noema-R47 --pass 3 --by Execute --side noema --verdict flagged exit 0 engine-queued ENG-critique-14332321
+BLOCKED R47 cannot run clean as pinned; lead invalidate-or-repair routed in actions, no claim
+SKIP no builder work claimable for Execute this wake; critique instance file not double-landed (engine queue owns it)
