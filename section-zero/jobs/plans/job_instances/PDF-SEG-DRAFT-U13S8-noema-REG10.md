@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U13S8-noema-REG10
 type_version: 18
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG10 (graduated PDF-SEG-DRAFT re-tested at the current type version v18; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-13 S8 panel P17 (beat B104.6) from DONE PDF-SEG-CONTEXT-U13S8-ravi-PROD and PDF-SEGMENT-U13-ravi-PROD; the only earlier SEG-DRAFT round on unit-13 is U13S5 REG4, never the closing segment. Owed work:
@@ -154,12 +154,12 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: noema-pipeline-next2145
+claimed_at: '2026-12-18T01:26:23+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
+done_at: '2026-12-18T01:26:23+00:00'
 own_minutes: ''
 attempts: 0
 side: noema
@@ -202,6 +202,10 @@ critique:
 history:
 - 2026-12-17T23:02:34+00:00 PLANNED->PENDING minted
 - 2026-12-18T00:52:22+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next2055
+- 2026-12-18T01:26:23+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next2145
+- 2026-12-18T01:26:23+00:00 CLAIMED->RUNNING
+- 2026-12-18T01:26:23+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U13S8-noema-REG10/draft.json
+seal_output: plans/job_instances/PDF-SEG-DRAFT-U13S8-noema-REG10/draft.json
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
