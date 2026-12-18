@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1213-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/74539.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-18 13:43 EST",
+  "enqueued_at": 1797617600.2633202
+ },
+ {
+  "job_id": "TLDR-1311",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1311-resp.md",
+   "hq/lane_wakeup/Context/20261218-1311-resp.session.log",
+   "hq/lane_wakeup/TestB/20261218-1310-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1310-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context lane response 1311"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1310 accept",
+  "enqueued_at": 1797617603.9912338
+ },
+ {
+  "job_id": "TLDR-B1310",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1310.md",
+   "hq/lane_wakeup/TestB/20261218-1310.session.log",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R52.md"
+  ],
+  "deletes": [],
+  "lines_added": 66,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1310 PDF-LEGIBILITY-U8-ravi-R52 sealed SUBMITTED 13/13 pass",
+  "enqueued_at": 1797617613.9745116
+ }
+]
