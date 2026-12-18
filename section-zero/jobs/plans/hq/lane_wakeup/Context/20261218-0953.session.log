@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261218-0953-88553
+09:53:59 step 1 RUN read OPS-LANE-WAKEUP.md v15 + git fetch origin muse/sz-jobs
+09:53:59 step 1 EXIT 0 fetch ok head 3cf649b9; type v15 read
+09:54:06 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+09:54:07 step 2 EXIT 0 seen 
+09:54:07 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+09:54:07 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+09:54:07 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+09:54:07 step 4 EXIT 0 allocation 
+09:54:26 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0953 --side ravi --claim
+09:54:35 step 5 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps MINT-ON-EMPTY queue UNIT-P
+09:54:54 step 6 RUN census lifecycle counts + PENDING/CLAIMABLE/SUBMITTED/IN_REVIEW list
+09:54:54 step 6 EXIT 0 {'DONE': 758, 'INVALIDATED': 226, 'REJECTED': 27, 'KILLED': 18, 'HELD': 46, 'CANCELLED': 26, 'PENDING': 3, 'CLAIMED': 1} CLAIMED plans/job_instances/PDF-FRESH-CHECK-U12-noema-R101.md PENDING plans/job_instances/PDF-FRESH-CHECK-U6-noema-R47.md PENDING plans/job_instances/PDF-FRESH-CHECK-U6-noema-R48.
+09:55:17 DECIDE picked none exit3; no owed review/xrev/pass2 (SUBMITTED 0 IN_REVIEW 0, PENDING pair A-869, CLAIMED noema R101 other side); repeat asks A-851/A-852 not duplicated
+09:55:44 step 7 RUN write TLDR 20261218-0953.md
+09:55:44 step 7 EXIT 0 TLDR written
+09:55:57 step 8 RUN OPS-LANE-WAKEUP deliverable1 check on TLDR
+09:55:57 step 8 EXIT 0 deliverable1
+09:56:09 step 9 RUN python3 plans/context/jobcommit.py TLDR-0953 Context wakeup picked none --files TLDR session.log --author ravi
+09:56:12 step 9 EXIT 0 jobcommit queued TLDR-0953

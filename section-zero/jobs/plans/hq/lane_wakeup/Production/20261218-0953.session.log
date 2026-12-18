@@ -1,0 +1,15 @@
+session_id: a1b60485-6ada-40a0-894a-1eaff9ac9840
+09:53:39 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md (fresh type v15) + ls Production lane dir
+09:53:39 step 1 EXIT 0 type read; latest local 0950 TLDR+resp
+09:54:00 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; asks.py open; asks.py lens --next
+09:54:00 step 2 EXIT 0 seen; open 145 (144 REPEATED, A-123..A-878); lens allocation
+09:54:05 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo, read-only)
+09:54:10 step 3 EXIT 0 fresh 3cf649b93b then 8f67e3fd65; 0944+0947 resp exit: none landed, 0950 TLDR+log no resp
+09:54:17 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0953 --side ravi --run-kind production --claim
+09:54:24 step 4 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110; running own none
+09:54:40 step 5 RUN census plans/job_instances/*.md lifecycle x run_kind (front-matter last lifecycle)
+09:54:42 step 5 EXIT 0 production DONE266 HELD37 claimable0 submitted0; test PENDING3 CLAIMED1 SUBMITTED0 IN_REVIEW0
+09:55:38 step 6 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp production --concept C407 (0950 resp exit: none)
+09:55:38 step 6 EXIT 0 A-879
+09:55:48 DECIDE picked none is caught-up (HELD37 awaiting graduation/Hadi gates, no owed production review/xrev/pass2-clean); no MINT ask; capacity to graduation per Hadi 19:00
+09:55:48 step 7 RUN write TLDR 20261218-0953.md + session log; jobcommit TLDR-P0953
