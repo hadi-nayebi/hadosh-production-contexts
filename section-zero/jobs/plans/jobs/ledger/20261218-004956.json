@@ -1,0 +1,83 @@
+[
+ {
+  "job_id": "TLDR-0039b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0039 resp RAISE10 U10 R8 DONE",
+  "enqueued_at": 1797572673.2411132
+ },
+ {
+  "job_id": "MINT-PDF-FRESH-CHECK-U6-ravi-R33",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U6-ravi-R33.md"
+  ],
+  "deletes": [],
+  "lines_added": 198,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-FRESH-CHECK-U6-ravi-R33",
+  "enqueued_at": 1797572926.6610134
+ },
+ {
+  "job_id": "TLDR-0043a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/OPS-LANE-WAKEUP.fix.v15.lock",
+   "job_types/_claims/locks/PDF-ASSEMBLE.fix.v16.lock"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "blocked-clear: PDF-ASSEMBLE-U11-ravi-PUSH80 unknown lifecycle PUSH80-BUILT -> DONE (recorded cross-review yes, GAPS-0036 repair)",
+  "enqueued_at": 1797572931.1598308
+ },
+ {
+  "job_id": "MINT-PDF-FRESH-CHECK-U6-noema-R33",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U6-noema-R33.md"
+  ],
+  "deletes": [],
+  "lines_added": 198,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-FRESH-CHECK-U6-noema-R33",
+  "enqueued_at": 1797572934.6678767
+ },
+ {
+  "job_id": "SWEEP-0049",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0047__context__0047.md",
+   "hq/team_ravi/testb-20261218-0047__testb__0047.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
