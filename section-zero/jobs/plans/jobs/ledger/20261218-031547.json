@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "ESC-ALARM-ESC-0113-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73552.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-18 03:44 EST (62028)",
+  "enqueued_at": 1797581696.4628541
+ },
+ {
+  "job_id": "TLDR-P0313",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0313.md",
+   "hq/lane_wakeup/Production/20261218-0313.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0313 picked none caught up",
+  "enqueued_at": 1797581728.1241472
+ }
+]

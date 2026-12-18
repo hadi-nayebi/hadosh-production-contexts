@@ -1,0 +1,12 @@
+session_id: prod-worker-20261218-0313-a1
+03:13:35 step 1 RUN read OPS-LANE-WAKEUP type v15
+03:13:35 step 1 EXIT 0 type read
+03:13:56 step 2 RUN git fetch repo muse/sz-jobs + asks seen/open/lens
+03:14:16 step 2 EXIT 0 fetch b034dc7dca asks seen/open exit0 lens communication
+03:14:16 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0313 --side ravi --run-kind production --claim
+03:14:24 step 3 EXIT 4 lane_wake
+03:14:38 step 4 RUN census production instances + resp-debt + asks ids + communication lens
+03:14:39 step 4 EXIT 0 census done
+03:15:27 DECIDE picked none caught up (44 HELD calibration/not-graduated/stale pin A-724), no new ask (A-699/A-704/A-707/A-724 already open), critique pass1+pass2 bound lines once
+03:15:27 step 5 RUN python3 plans/context/jobcommit.py TLDR-P0313 wakeup --files TLDR+log --author ravi
+03:15:28 step 5 EXIT 0 jobcommit TLDR-P0313
