@@ -1,0 +1,19 @@
+session_id: prod0744-9f6d052105b3
+07:45:11 step 1 RUN git fetch + read prev 0738 pair + asks seen/open/lens
+07:45:22 step 1 EXIT 0 fetch 45b1a5ee8a; prev 0738 paired but resp exit:none routed
+07:45:22 step 2 RUN asks seen/open/lens
+07:45:29 step 2 EXIT 0 asks seen/open 124 open lens production
+07:45:29 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0744 --side ravi --run-kind production --claim
+07:45:55 step 3 EXIT 4 NONE claimable resp-debt 3 oldest 20261218-0110 skipped PDF-RAISE10-U7-noema-R23 side noema
+07:45:55 step 4 RUN census production + submitted/in_review + pass2 + fresh-git prev TLDR check
+07:46:16 step 4 EXIT 0 parse fault: instance fields not in first --- block; 0738 TLDR in fresh git, resp not yet
+07:46:16 step 5 RUN census by grep lifecycle/run_kind
+07:46:29 step 5 EXIT 0 production DONE266 HELD37 all C173 calibration claimable0 submitted-prod0; 1 SUBMITTED test noema PDF-RAISE10-U7-noema-R23
+07:46:29 step 6 RUN check R23 review state + FRESH-CHECK R42 pass2 state
+07:46:56 step 6 EXIT 0 R23 claimed 07:44 EST test noema not offered to Production; FRESH-CHECK R42 PENDING pass2 owed noema
+07:46:56 step 7 RUN asks add repair 0738 resp
+07:47:22 step 7 EXIT 0 ask A-840 added
+07:47:22 DECIDE production caught up, HELD all C173 calibration: no MINT ask, capacity to graduation (Hadi 19:00)
+07:47:22 step 8 RUN write TLDR 20261218-0744.md
+07:47:22 step 8 EXIT 0 TLDR written
+07:47:22 step 9 RUN jobcommit TLDR-P0744
