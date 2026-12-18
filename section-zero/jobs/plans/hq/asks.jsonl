@@ -4600,3 +4600,8 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T09:19:08Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T09:19:09Z"}
 {"ev": "add", "id": "A-751", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main blocks cite pending/pre-delivery r-notes 6x this window; cite post-delivery r-id naming job", "evidence": "SPEC-GAP03:45 seq125445 pending; LIAISON03:51 seq125524 pending r-2166 later unnamed; SPRINT03:56 seq125587 r-2163 03:49 pre; SPRINT04:05 seq125721 r-2167 04:02 pre; MANIFESTO04:12 seq125829 pending; DASHBOARD04:15 seq125891 pending r-2169 later unnamed", "concept": "C266", "ts": "2026-12-18T09:19:18Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T09:19:30Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T09:19:32Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T09:20:26Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T09:20:27Z"}
+{"ev": "close", "id": "A-747", "evidence": "r-2170 gates build_unit_pdf/jobs/gitq selftests 13/13 651/651 seal-dedupe PASS fresh review 8/8", "ts": "2026-12-18T09:21:28Z"}
