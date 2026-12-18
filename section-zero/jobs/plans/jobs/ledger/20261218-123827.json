@@ -1,0 +1,123 @@
+[
+ {
+  "job_id": "MINT-OPS-LANE-RESPOND-ravi-R15",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-ravi-R15.md"
+  ],
+  "deletes": [],
+  "lines_added": 192,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  OPS-LANE-RESPOND-ravi-R15",
+  "enqueued_at": 1797615404.089428
+ },
+ {
+  "job_id": "MINT-OPS-LANE-RESPOND-noema-R15",
+  "author": "noema",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R15.md"
+  ],
+  "deletes": [],
+  "lines_added": 191,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  OPS-LANE-RESPOND-noema-R15",
+  "enqueued_at": 1797615415.568439
+ },
+ {
+  "job_id": "TLDR-B1234",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1234.md",
+   "hq/lane_wakeup/TestB/20261218-1234.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1234 wakeup picked none exit4 R50 pair IN_REVIEW xrev owed",
+  "enqueued_at": 1797615426.1950076
+ },
+ {
+  "job_id": "TLDR-P1235",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1235.md",
+   "hq/lane_wakeup/Production/20261218-1235.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1235 picked none, cross-review noema-R50 owed",
+  "enqueued_at": 1797615443.5688512
+ },
+ {
+  "job_id": "TLDR-1231h",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R15.md",
+   "job_instances/OPS-LANE-RESPOND-ravi-R15.md",
+   "job_types/_claims/locks/OPS-LANE-RESPOND.review.v16.lock",
+   "job_types/_skills/OPS-LANE-RESPOND.skill.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "held census root-cause U6 stamp chain quality gate fresh46/45; RESPOND skill owner-accepted + R15 pair minted pass1 clean",
+  "enqueued_at": 1797615448.3600903
+ },
+ {
+  "job_id": "MINT-PDF-LEGIBILITY-U10-ravi-R51",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U10-ravi-R51.md"
+  ],
+  "deletes": [],
+  "lines_added": 279,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-LEGIBILITY-U10-ravi-R51",
+  "enqueued_at": 1797615455.799078
+ },
+ {
+  "job_id": "SWEEP-1238",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1210-resp.md",
+   "hq/lane_wakeup/Production/20261218-1232-resp.md",
+   "hq/team_ravi/context-20261218-1234-2__context__1234.md",
+   "hq/team_ravi/production-20261218-1234__production__1234.md",
+   "hq/team_ravi/testb-20261218-1234__testb__1234.md"
+  ],
+  "deletes": [],
+  "lines_added": 70,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

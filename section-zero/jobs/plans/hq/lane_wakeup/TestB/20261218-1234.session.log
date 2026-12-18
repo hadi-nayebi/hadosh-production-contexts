@@ -1,0 +1,11 @@
+session_id: testb-worker-9f71628ef46c-20261218-1234
+12:34:50 step 1 RUN git fetch repo muse/sz-jobs + asks seen/open/lens
+12:35:20 step 1 EXIT 0 fetch head 4e0fa6c3289b; asks seen exit0, open 109, lens communication
+12:35:20 step 2 RUN lane_wake --lane TestB --worker TestB-1234 --side ravi --claim
+12:35:46 step 2 EXIT 4 NONE claimable; both PDF-LEGIBILITY-U7 R50 copies SUBMITTED awaiting other/own side review, 5 lead-only UNIT-PDF entries
+12:35:46 step 3 RUN census lifecycle + critique state
+12:36:42 step 3 EXIT 0 census IN_REVIEW2(R50 pair, side yes both local; remote noema IN_REVIEW yes, ravi SUBMITTED) PENDING2(R13 pair pass2 owed noema) CLAIMABLE0 SUBMITTED0local CLAIMED0
+12:36:42 step 4 RUN asks add repeat A-921 MINT
+12:36:57 step 4 EXIT 0 A-921 existing open, not re-added
+12:36:57 step 5 RUN write TLDR 20261218-1234.md + jobcommit TLDR-B1234
+12:37:06 step 5 EXIT 0 TLDR written, jobcommit TLDR-B1234 queued (see commit line)

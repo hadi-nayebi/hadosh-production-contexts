@@ -1,0 +1,24 @@
+session_id: prod-20261218-1235-8b1e19c0
+12:35:51 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+12:35:54 step 1 EXIT 0 fresh head above
+12:35:54 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+12:35:54 step 2 EXIT 0 asks seen
+12:35:54 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr | head -c 2000
+12:35:54 step 3 EXIT 0 asks open saved scratch
+12:35:54 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+12:35:54 step 4 EXIT 0 lens
+12:36:04 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1235 --side ravi --run-kind production --claim
+12:36:15 step 5 EXIT 3 lane_wake claim output in scratch
+12:36:24 step 6 RUN grep lifecycle/claimed_by PDF-LEGIBILITY-U7-noema-R50 + ravi-R50; production census
+12:36:25 step 6 EXIT 0 census+instance state above
+12:36:40 step 7 RUN grep instance fields full file + census full
+12:36:42 step 7 EXIT 0 fields+census above
+12:36:50 step 8 RUN read R50 submit.md both + checklist summary
+12:36:50 step 8 EXIT 0 submit/checklist above
+12:37:04 step 9 RUN asks.py add WORKER communication C407 update A-943 R50 cross-review owed
+12:37:04 step 9 EXIT 0 ask added
+12:37:17 DECIDE picked none exit3; cross-review owed listed as action 1 for PART B, worker does not stamp
+12:37:17 step 10 RUN write TLDR 20261218-1235.md
+12:37:17 step 10 EXIT 0 TLDR written
+12:37:22 step 11 RUN python3 plans/context/jobcommit.py TLDR-P1235 Production wakeup picked none xrev owed --files TLDR sessionlog asks.jsonl --author ravi
+12:37:23 step 11 EXIT 0 jobcommit queued TLDR-P1235
