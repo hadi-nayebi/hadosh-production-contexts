@@ -1,0 +1,30 @@
+session_id: Context-0612-061257-135449
+06:13:04 step 1 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+06:13:05 step 1 EXIT 0 exit 0
+06:13:05 step 2 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+06:13:05 step 2 EXIT 0 exit 0
+06:13:05 step 3 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+06:13:05 step 3 EXIT 0 exit 0
+06:13:05 DECIDE worker PART A only; agent stamps/reviews
+06:13:05 step 4 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+06:13:07 step 4 EXIT 0 exit 0
+06:13:12 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0612 --side ravi --claim
+06:13:21 step 5 EXIT 0 picker exit 0
+06:13:37 step 6 RUN grep lifecycle/claimed_by/maker/side instance; cat TEST resp + submit; ls artifacts
+06:13:37 step 6 EXIT 0 fields/resp read
+06:13:48 step 7 RUN python3 plans/core/jobs/jobs.py run-checks OPS-LANE-RESPOND-noema-R7-R
+06:13:50 step 7 EXIT 0 exit 0
+06:13:50 step 8 RUN python3 plans/core/jobs/lane_pair_check.py plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R4.md plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R7-resp.md
+06:13:50 step 8 EXIT 0 exit 0
+06:13:50 step 9 RUN python3 plans/core/jobs/lesson_exit_check.py plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R7-resp.md
+06:13:50 step 9 EXIT 0 exit 0
+06:13:50 step 10 RUN python3 plans/core/jobs/side_review.py check plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R4.md plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R7-resp.md
+06:13:50 step 10 EXIT 0 exit 0
+06:13:57 step 11 RUN python3 plans/core/jobs/resp_bind_check.py TEST pair; grep partner; git show FETCH_HEAD instance
+06:13:58 step 11 EXIT 0 partner/git read
+06:14:03 step 12 RUN python3 plans/core/jobs/resp_bind_check.py plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R4.md plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R7-resp.md
+06:14:04 step 12 EXIT 0 exit 0
+06:14:21 step 13 RUN write TLDR 20261218-0612.md + append open asks
+06:14:21 step 13 EXIT 0 TLDR written
+06:14:27 step 14 RUN python3 plans/context/jobcommit.py TLDR-0612 Context-0612-cross-review-evidence --files plans/hq/lane_wakeup/Context/20261218-0612.md plans/hq/lane_wakeup/Context/20261218-0612.session.log plans/hq/asks.jsonl --author ravi
+06:14:28 step 14 EXIT 0 jobcommit exit 0

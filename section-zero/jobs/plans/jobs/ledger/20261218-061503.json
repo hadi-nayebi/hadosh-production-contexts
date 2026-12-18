@@ -1,0 +1,84 @@
+[
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0313-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73693.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-18 06:44 EST (62028)",
+  "enqueued_at": 1797592452.0392733
+ },
+ {
+  "job_id": "ESC-ALARM-N-2761-PIPELINE-NEXT0010",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73787.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-18 06:44 EST (62028)",
+  "enqueued_at": 1797592453.26684
+ },
+ {
+  "job_id": "TLDR-P0611",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0611.md",
+   "hq/lane_wakeup/Production/20261218-0611.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0611 wakeup picked none caught up, 2 xrev owed",
+  "enqueued_at": 1797592457.3889961
+ },
+ {
+  "job_id": "TLDR-0612",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0612.md",
+   "hq/lane_wakeup/Context/20261218-0612.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 171,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context-0612-cross-review-evidence",
+  "enqueued_at": 1797592468.842537
+ },
+ {
+  "job_id": "SWEEP-0615",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0612__context__0612.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

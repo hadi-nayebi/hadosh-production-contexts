@@ -1,0 +1,26 @@
+session_id: prod-worker-20261218-0611-134196
+06:11:28 step 1 RUN date + ls type/asks/lane_wake + mkdir lane dir
+06:11:28 step 1 EXIT 0 stamp 20261218-0611
+06:11:35 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+06:11:35 step 2 EXIT 0 read v15
+06:11:35 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+06:11:38 step 3 EXIT 0 FETCH_HEAD b618fde8e0
+06:12:00 step 4 RUN head previous 0608 TLDR+resp
+06:12:00 step 4 EXIT 0 caught up, resp exit none routed
+06:12:10 step 5 RUN asks.py seen+open+lens --job sz-prod-lane-tldr
+06:12:11 step 5 EXIT 0 seen, 95 open A-123..A-781, lens production
+06:12:01 step 6 RUN lane_wake.py --lane Production --worker Production-0611 --side ravi --run-kind production --claim
+06:12:13 step 6 EXIT 3 NONE claimable, Review instead PDF-SEG-DRAFT-U4S1-noema-CAL2 + PDF-SEG-DRAFT-U7S1-noema-REG1, resp-debt 3 oldest 20261218-0110
+DECIDE picked none caught-up path: verify owed reviews at fresh remote, never idle MINIMAL
+06:12:20 step 7 RUN asks ids + instance front-matter inspect CAL2/REG1/R7-R/PANEL-REG1
+06:12:20 step 7 EXIT 0 CAL2+REG1+R7-R SUBMITTED test, PANEL HELD v9 critique pass1 only
+06:12:30 step 8 RUN production census + git fetch muse/sz-jobs
+06:12:33 step 8 EXIT 0 production DONE 266 HELD 37 claimable 0 submitted 0; remote f40e1d8241
+06:12:45 step 9 RUN remote ls-tree/show at f40e1d8241 for CAL2/REG1/R7-R/0608-resp
+06:12:45 step 9 EXIT 0 all three SUBMITTED remote, CAL2+R7-R submit.md present, REG1 none, 0608-resp absent remote
+06:13:00 step 10 RUN jobs.py run-checks CAL2 and REG1
+06:13:02 step 10 EXIT 1 both 4/5 checks exit 0, balloons_effects_briefs exit 2 shell syntax
+DECIDE STANDARD not MINIMAL: production caught up but 2 xrev + 1 side-review owed, PART B stamps this wake
+06:13:52 step 11 RUN write TLDR 20261218-0611.md
+06:13:55 step 11 EXIT 0 TLDR written STANDARD picked none
+06:14:00 step 12 RUN jobcommit TLDR-P0611 TLDR+session log
