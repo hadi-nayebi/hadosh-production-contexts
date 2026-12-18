@@ -1,0 +1,24 @@
+session_id: ctx-worker-20261217-2119-w1
+21:19:09 step 1 RUN ls plans/hq/lane_wakeup/Context/ + cat OPS-LANE-WAKEUP.md
+21:19:09 step 1 EXIT 0 type v15 read, prev 2115/2111
+21:19:20 step 2 RUN cat 20261217-2115.md 20261217-2111.md 20261217-2111-resp.md
+21:19:20 step 2 EXIT 0 prev picked none critique flagged, resp2111 accept
+21:19:36 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+21:19:38 step 3 EXIT 0 fresh git fetched
+21:19:47 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2119 --side ravi --claim
+21:19:53 step 4 EXIT 5 WARN unreadable instance plans/job_instances/OPS-LANE-RESPOND-noema-R12.md: mapping values are not allowed in this context WARN unreadable instance plans/job_instances/OPS-LANE-RESPOND-noema-R13.md: m
+21:20:02 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U4S1P3-noema-CAL
+21:20:02 step 5 EXIT 0 PDF-PANEL-IMAGE-U4S1P3-noema-CAL              PENDING    p3 C3:paired copy PDF-PANEL-IMAGE-U4S1P3-ravi-CAL pins different inputs; C3:paired copy PDF-PANEL-IMAGE-U4S1P3-ravi-CAL pins same source at different sha ['plans/context/STANDARDS.draft.json']; C9:pinned v9 < current v11; C46:source [{'path': 
+21:20:09 step 6 RUN head instance PDF-PANEL-IMAGE-U4S1P3-noema-CAL + ravi-CAL frontmatter
+21:20:09 step 6 EXIT 0 read round objective/sources/held
+21:20:21 DECIDE critique flagged C3/C9/C46 paired inputs differ, v9<v11, source not locked list; no engine fix by worker, route mint
+21:20:21 step 7 RUN python3 plans/core/jobs/jobs.py critique PDF-PANEL-IMAGE-U4S1P3-noema-CAL --pass 4 --by Context --side ravi --verdict flagged --note ...
+21:20:22 step 7 EXIT 0 ENG-COMMIT QUEUED ENG-critique-21202124 1 file(s) 2026-12-17 21:20:22 QUEUED ENG-critique-21202124 catalog/done (rowless): engine critique: PDF-PANEL-IMAGE-U4S1P3-noema-CAL (1 files, depth 1) CRITIQUE PDF-PANEL-IMAGE-U4S1P3-noema-CAL pass 4 flagged by Context 
+21:20:31 step 8 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+21:20:32 step 8 EXIT 0 seen/open/lens captured
+21:20:41 step 9 RUN asks.py add MINT U4S1P3 CAL remint
+21:20:41 step 9 EXIT 0 A-578 
+21:21:15 step 10 RUN write TLDR 20261217-2119.md with open asks appended
+21:21:15 step 10 EXIT 0 TLDR written
+21:21:23 step 11 RUN python3 plans/context/jobcommit.py TLDR-2119 Context wakeup picked none critique flagged --files TLDR session asks
+21:21:26 step 11 EXIT 0 2026-12-17 21:21:26 QUEUED TLDR-2119 catalog/done (rowless): Context wakeup 2119 picked none critique flagged U4S1P3 (3 files, depth 1) 

@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-2119",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2119.md",
+   "hq/lane_wakeup/Context/20261217-2119.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 119,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 2119 picked none critique flagged U4S1P3",
+  "enqueued_at": 1797560486.2176816
+ },
+ {
+  "job_id": "TLDR-B2119",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-2119.md",
+   "hq/lane_wakeup/TestB/20261217-2119.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2119 critique pass4 flagged",
+  "enqueued_at": 1797560511.4402158
+ },
+ {
+  "job_id": "SWEEP-2122",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2078.md",
+   "hq/lane_wakeup/Production/20261217-2117-resp.md",
+   "hq/team_ravi/production-20261217-2120__production__2120.md"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

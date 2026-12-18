@@ -1,0 +1,18 @@
+session_id: 37330d8b-a327-4139-bb0f-d89aeec21751
+21:19:41 step 0 RUN mkdir/fetch/date/uuid + read OPS-LANE-WAKEUP v15 + prev 2115 TLDR
+21:19:44 step 0 EXIT 0 stamp 20261217-2119 fetch done type+prev read
+21:19:44 step 1 RUN asks seen/open/lens --job sz-testb-lane-tldr
+21:19:52 step 1 EXIT 0 asks seen/open 69 lines lens=production
+21:19:52 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2119 --side ravi --claim
+21:20:07 step 2 EXIT 5 critique fallback pass4 PDF-PANEL-IMAGE-U4S1P3-noema-CAL2, 6 rounds owe, resp-debt2
+21:20:07 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U4S1P3-noema-CAL2
+21:20:19 step 3 EXIT 0 audit C3 paired inputs differ
+21:20:19 step 4 RUN sed instance+partner fm, grep type version, streams counts
+21:20:59 step 4 EXIT 0 this copy v11=current PENDING sources pinned producer DONE; partner HELD producer PENDING sources unpinned
+21:20:59 DECIDE critique flagged C3: paired ravi-CAL2 pins different side-specific inputs input_sha 0e557c52 vs 084b3fee, partner HELD on PENDING producer, objective falsely claims producer DONE; this copy alone runnable but pair teaches no same-input evidence; repeat flag pass1/pass2
+21:20:59 step 5 RUN python3 plans/core/jobs/jobs.py critique PDF-PANEL-IMAGE-U4S1P3-noema-CAL2 --pass 4 --by TestB --side ravi --verdict flagged --note ...
+21:21:44 step 5 EXIT 0 critique flagged recorded ENG-critique-21205938 queued
+21:21:44 step 6 RUN write TLDR 20261217-2119.md (python, warn line parsed from asks open)
+21:21:44 step 6 EXIT 0 TLDR written
+21:21:50 step 7 RUN python3 plans/context/jobcommit.py TLDR-B2119 "TestB 2119 critique pass4 flagged" --files TLDR session-log asks.jsonl --author ravi
+21:21:51 step 7 EXIT 0 jobcommit done
