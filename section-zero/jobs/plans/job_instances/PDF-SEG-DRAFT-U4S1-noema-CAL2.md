@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U4S1-noema-CAL2
 type_version: 18
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-SEG-DRAFT draft unit-04 S1 panels P1,P2,P3,P4 (B036,B036,B037,B037) from PDF-SEG-CONTEXT-U4S1-noema-CAL; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production):
   expected output is the same kind as approved Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster comic panels, hand-lettered speech balloons drawn on the art (no typed
@@ -226,6 +226,7 @@ history:
   not read as text, different worker, attempts 2, never merge partial (draft.json/briefs absent at kill); inputs unchanged critique pass1/pass2 clean, pair ravi CAL2 DONE'
 - '2026-12-18T09:13:08+00:00 BLOCKED->CLAIMABLE attempt 3: blocked-clear 04:05 wake: reactivate per held_on diagnosis - different worker executes in same wake with lane_wake.py executed not read as text,
   never merge partial (draft.json/briefs absent at kill), inputs unchanged critique clean, pair ravi CAL2 DONE'
+- 2026-12-18T09:23:38+00:00 CLAIMABLE->CLAIMED by Learning-0407
 attempt_history:
 - id: PDF-SEG-DRAFT-U4S1-noema-CAL2
   by: Forward-0045
@@ -236,10 +237,14 @@ attempt_history:
 changes:
 - 'blocked-clear 04:05 wake: reactivate per held_on diagnosis - different worker executes in same wake with lane_wake.py executed not read as text, never merge partial (draft.json/briefs absent at kill),
   inputs unchanged critique clean, pair ravi CAL2 DONE'
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+claimed_by: Learning-0407
+claimed_at: '2026-12-18T09:23:38+00:00'
+kill_at: '2026-12-18T09:43:38+00:00'
 chain_strikes: 0
+skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
+skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
+style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
+claimed_head: 4319cb66ac1ea60ecf137bebbbc4487661e256dc
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 
