@@ -193,9 +193,16 @@ critique:
   verdict: clean
   note: 'pass1 sprint0652-mint, 2 critique iterations: iteration1 dry-fill pair check identical objective/source/scope, targets absent side-disjoint pri8, deps ASSEMBLE-U7-ravi-REG7 DONE + LEGIBILITY-U7-ravi-R40, stale input_space R39 caught and fixed, clone re-derive refused (legibility_note resolve + side-suffixed RAISE10 deliverables) so R22 deliverables carried with R22->R23/R39->R40 subs into engine mint fill; iteration2 minted instance audit p0 clean, HELD exact on LEGIBILITY-U7-ravi-R40 DONE verdict pass fail_count 0, gate deliverable R40.files/submit.md, no stale R22/R39 refs; pass2 owed other side'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next0555
+  at: '2026-12-18T12:26:13+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted CLEAN stays HELD: PDF-RAISE10-U7-ravi-R23 pri8 v10 ravi-minted; identical input_sha c975735f1391 both copies same objective/source/scope, source pins 6/6 oid exact fresh (STANDARDS.draft 0223e06e current, neighbours ASSEMBLE U6/U8 REG6), deps ASSEMBLE-U7-ravi-REG7 DONE + LEGIBILITY-U7-ravi-R40 SUBMITTED verdict pass fail_count 0 checklist 12/12 pass pdf_sha 7ca23f37 bound (gate content satisfied, DONE lifecycle is the only missing held_on element; noema-R40 legibility already DONE same sha), consolidation_v7 id+unit bearing sha256 aa152454 verified equal deliverable score --source-consolidation-sha pin both copies, chain_makers filled Context-0635, target_files incl submit.md + neighbours.txt both copies, targets side-disjoint absent fresh 12/12, pass1 clean, no MISSING, no stale R22/R39 refs, skill_sha a3dd52eed574 injected-body verified recomputed equal both copies; lifecycle stays HELD exact on LEGIBILITY-U7-ravi-R40 DONE, flip to CLAIMABLE needs no re-critique once Ravi side-reviews and Noema cross-reviews ravi-R40 DONE'
+  side: noema
 held_count: 1
 history:
 - 2026-12-18T12:07:43+00:00 PLANNED->HELD minted
+- 2026-12-18T12:26:13+00:00 HELD->HELD pass2 clean by noema-pipeline-next0555: identical input pins 6/6 deliverable consolidation sha verified skill injected-body verified, held_on LEGIBILITY-U7-ravi-R40 DONE only missing element
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
