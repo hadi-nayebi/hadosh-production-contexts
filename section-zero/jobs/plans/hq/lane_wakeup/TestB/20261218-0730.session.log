@@ -1,0 +1,10 @@
+session_id: worker-testb-20261218-0730-c41d
+07:30:11 step 1 RUN git fetch; asks seen/open/lens; lane_wake claim TestB
+07:30:53 step 1 EXIT 0 fresh head 0736e173d3, 101 asks open, lens growth
+07:30:53 step 2 RUN lane_wake --lane TestB --worker TestB-0730 --side ravi --claim
+07:30:53 step 2 EXIT 4 NONE claimable, 5 UNIT-PDF lead-only, 1 own-side SUBMITTED skipped
+07:30:53 DECIDE picked none repeat A-720/A-614/A-37, no new ask for a repeat
+07:30:53 step 3 RUN write TLDR 20261218-0730.md and deliverable checks
+07:31:04 step 3 EXIT 0 deliverable checks above (first extraction split on --- inside check text, corrected to exact-line front matter)
+07:31:04 step 4 RUN jobcommit TLDR-B0730
+07:31:14 step 4 EXIT 0 jobcommit queued TLDR-B0730
