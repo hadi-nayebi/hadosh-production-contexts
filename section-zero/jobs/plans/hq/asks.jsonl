@@ -3816,3 +3816,4 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T02:36:57Z"}
 {"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-18T02:37:19Z"}
 {"ev": "lens", "job": "sz-spec-gap-audit", "resp": "communication", "ts": "2026-12-18T02:37:21Z"}
+{"ev": "add", "id": "A-588", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "production", "what": "diagnose 02:16Z kill-scan batch: 7+ noema jobs past kill_at no seal, lanes ending without seal; gate seal-or-handoff before wake ends", "evidence": "glossary_link since 01:37Z fresh git 96cdfb8cd: C311 regressed, C314/C317/C318/C312/C313 killed same sweep", "concept": "C193", "ts": "2026-12-18T02:38:01Z"}

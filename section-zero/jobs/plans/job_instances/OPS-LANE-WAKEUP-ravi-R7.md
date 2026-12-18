@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R7
 type_version: 15
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R7 OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of Context runs as this test instance; report judged against git. Aspect this round: first clean WAKEUP round after
   the BADYAML batch (open R3/R5/R6 copies unparseable, deleted W1DEL-1557a under Hadi 14:52 batch-flaw rule); minted from the type file so front matter round-trips through jobs.read, never cloned from a
@@ -155,6 +155,9 @@ history:
 - 2026-12-18T01:49:09+00:00 CLAIMED->RUNNING
 - 2026-12-18T01:49:09+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R7.md
 - 2026-12-18T01:52:50+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- '2026-12-18T02:37:28+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-18T01:49:09+00:00, age 48m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-18T02:37:38+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-18T02:05:46+00:00'
 step_stamps_missing: true
 seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R7.md
@@ -167,6 +170,19 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-18T01:52:50+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-18T01:49:09+00:00, age 48m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-18T02:37:28+00:00'
+reviewed_at: '2026-12-18T02:37:38+00:00'
+reviewed_by_fallback: sprint2130 after ?m deadline
+review_wait_minutes: 48.5
+review:
+  by: ravi-sprint2130-rev
+  verdict: 'yes'
+  evidence: 'D63 fallback age48m>30 reassigned from noema-cross-review; run-checks tldr+instance exit0; report read: picked R7 v15 Context lane=folder claimed_by Context-2045, stamps/checks/actions coherent,
+    findings F1-F5 routed repeats named, session RUN22 DECIDE1 UNCLEAR0 BLOCKED0 SKIP0; side_review Context-agent yes; maker Context-2045 != reviewer; judgment fallback drains, no star'
+  at: '2026-12-18T02:37:38+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions

@@ -1,0 +1,17 @@
+session_id: prod-worker-20261217-2133-a7f1
+21:33:23 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + asks seen/open/lens
+21:33:30 step 1 EXIT 0 fetch 696cac8dc; asks open repeated incl A-580; lens communication
+21:34:00 step 2 RUN read plans/AGENTS.md job_types/AGENTS.md prev 2130 pair
+21:34:05 step 2 EXIT 0 prev resp present no resp-debt
+21:33:52 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2133 --side ravi --run-kind production --claim
+21:34:40 step 3 EXIT 0 CLAIMED PDF-SEG-DRAFT-U4S1-ravi-CAL2 kill 02:54:07Z; blocked own FRESH U12-R101/U8-R17; unreadable x10
+21:35:10 step 4 RUN read instructions file + instance + context_pack + segments + history files + source pins
+21:36:00 step 4 EXIT 0 pins 4/4 match; balloons verbatim in transcript; readouts [6, 2]/[6, 2, 0]/[6, 2, 3]/SPEED up/Size/History named in pack
+DECIDE purpose verbatim in panel_brief; readouts in axis_labels+brief_file only, never prompt_file (overlay layer)
+21:36:10 step 5 RUN deliverable checks 1-5 (check2 halves via argv)
+21:36:20 step 5 EXIT 0 checks 5/5 substance; check2 parsed shell exit2 apostrophe quoting A-177, jq+python halves exit0
+21:36:30 step 6 RUN jobs.py seal PDF-SEG-DRAFT-U4S1-ravi-CAL2 --by Production-2133
+21:36:32 step 6 EXIT 0 SUBMITTED ENG-seal-21363179 queued
+21:36:45 step 7 RUN grep SUBMITTED/IN_REVIEW counts + asks open re-print
+21:37:00 step 7 EXIT 0 SUBMITTED 3 local, IN_REVIEW 2 ravi, asks 48 open repeated
+DECIDE no new ask: test-on-Production A-135, check quoting A-177, unreadable set unchanged

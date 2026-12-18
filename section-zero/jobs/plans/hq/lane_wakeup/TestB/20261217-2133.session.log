@@ -1,0 +1,17 @@
+session_id: testb-worker-20261217-2133-0f8be524
+21:33:08 step 1 RUN date + ls TestB + cat OPS-LANE-WAKEUP.md
+21:33:08 step 1 EXIT 0 type v15 read; previous stamp 2125
+21:33:43 step 2 RUN git fetch repo muse/sz-jobs + asks seen/open/lens
+21:33:56 step 2 EXIT 0 fetch 696cac8dc; asks open 70; lens allocation
+21:33:56 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2133 --side ravi --claim
+21:34:30 step 3 EXIT 0 REVIEW PDF-FRESH-CHECK-U6-noema-R20 again (same as 2125, unstamped); resp-debt 2; review-deadline refused 10 unreadable
+21:34:30 step 4 RUN read instance front matter + submit + fresh_status + type deliverable checks
+21:34:42 step 4 EXIT 0 SUBMITTED Production-2120 done0.484 off16; partner ravi-R20 absent
+21:34:42 step 5 RUN rerun 4 deliverable checks verbatim (blind/report/status/note)
+21:36:38 step 5 EXIT 1 blind exit1 omits 5 makers + unreadable registry; report/status/note exit0 (3/4)
+21:36:38 step 6 RUN sample verdicts T2 V8 S2 V44 + pdf sha/fonts/images/info/text
+21:37:33 step 6 EXIT 0 sampled T2/V8/V44/S2 true; shas match pins; cover raw81.4 vs fresh0.484 aspect no
+21:37:33 step 7 RUN grep open asks for repeat-pick (A-182 exact) + write TLDR 20261217-2133.md
+21:37:33 DECIDE repeat asks A-182/A-392/A-452/A-552 cited not re-added; worker does not stamp cross-review
+21:37:50 step 7 EXIT 0 TLDR written warn_count 70
+21:37:50 step 8 RUN python3 plans/context/jobcommit.py TLDR-B2133 --files TLDR session.log (+asks.jsonl if changed) --author ravi
