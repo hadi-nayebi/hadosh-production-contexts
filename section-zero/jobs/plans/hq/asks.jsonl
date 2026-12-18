@@ -6285,3 +6285,5 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T20:52:35Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T20:52:35Z"}
 {"ev": "add", "id": "A-1001", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "communication", "what": "Fallback stamp must restore git-present target_files missing locally (or sync must) before review stamp; 1545 resp routed stamp refusal to closed A-747 so picker re-offered WAKEUP-noema-R14 at 1550 duplicate", "evidence": "Context 1550 lane_wake REVIEW OPS-LANE-WAKEUP-noema-R14 again IN_REVIEW; ls session.log absent local, git ls-tree FETCH_HEAD blob 52822766 present; 1545-resp decision blocked routed A-747 closed 2026-12-18T09:21:28Z", "concept": "C278", "ts": "2026-12-18T20:53:25Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T20:54:23Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T20:54:24Z"}

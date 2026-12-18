@@ -1,0 +1,11 @@
+session_id: prod-20261218-1552-4dc77482
+15:52:23 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 1544/1541-resp + asks seen/open/lens
+15:52:23 step 1 EXIT 0 fetch 83e902f0ed; asks 184 open; lens truth
+15:52:23 DECIDE worker PART A only; resp-debt/review owed carried in actions
+15:52:23 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1552 --side ravi --run-kind production --claim
+15:52:29 step 2 EXIT 4 kill-scan undecided PDF-SEG-CONTEXT-U11S4-noema-REG18: side=noema scanner side=ravi past kill_at 2026-12-18T20:46:17+00:00 — owner side kills its own (r-1294)
+15:53:49 step 3 RUN census production + fresh-vs-local lifecycle for offered reviews OPS-LANE-WAKEUP-noema-R14, REG11-R, PDF-RAISE10-U6-ravi-R28-R
+15:53:49 step 3 EXIT 0 production DONE266 HELD37 claimable0 submitted0; WAKEUP-noema-R14 IN_REVIEW local+fresh 8f21a7461e; REG11-R local IN_REVIEW fresh KILLED; R28-R local IN_REVIEW fresh SUBMITTED
+15:53:49 DECIDE picked none caught up, no MINT ask; reviews owed listed for agent stamp, worker never stamps
+15:53:49 step 4 RUN write TLDR 1552 + deliverable-1 check + jobcommit TLDR-P1552
+15:53:55 step 4 EXIT 0 deliverable-1 check exit 0; committing TLDR+log
