@@ -1,0 +1,16 @@
+session_id: prod-worker-20261217-2054-80c8f61c
+20:53:58 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+20:54:00 step 1 EXIT 0 FETCH_HEAD f5dcf6676 claim Forward-2039 PDF-SEG-IMAGE-U7S1-noema-REG4
+20:54:10 step 2 RUN read OPS-LANE-WAKEUP.md v15 + plans/AGENTS.md + job_types/AGENTS.md + prev 2051 pair; asks.py seen/open/lens --job sz-prod-lane-tldr
+20:54:10 step 2 EXIT 0 prev resp present no resp-debt; open asks listed A-123..A-561 repeated; lens production
+20:54:35 DECIDE stamp 20261217-2054 worker Production-2054
+20:54:53 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2054 --side ravi --run-kind production --claim
+20:55:10 step 3 EXIT 4 NONE claimable 5 skipped side noema; blocked own 2; kill-scan 12 noema
+20:55:00 step 4 RUN instance scan SUBMITTED/IN_REVIEW front matter + verify 2051 cross-review pair
+20:55:00 step 4 EXIT 0 0 SUBMITTED, 3 ravi IN_REVIEW, 2051 pair DONE
+20:55:30 step 5 RUN head plans/plan/PIPELINE.md
+20:55:30 step 5 EXIT 0 gen 2026-12-17T20:28:06Z queued production 0 stale
+20:56:26 step 6 RUN asks.py open re-print + write 20261217-2054.md + deliverable-1 shape check
+20:57:15 step 6 EXIT 0 TLDR written 47 open asks re-printed shape ok
+20:57:15 step 7 RUN python3 plans/context/jobcommit.py TLDR-P2054 "Production 2054 picked none caught up" --files plans/hq/lane_wakeup/Production/20261217-2054.md plans/hq/lane_wakeup/Production/20261217-2054.session.log plans/hq/asks.jsonl --author ravi
+20:57:24 step 7 EXIT 0 QUEUED TLDR-P2054 depth 1

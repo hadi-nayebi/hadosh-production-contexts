@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "TLDR-P2054",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-2054.md",
+   "hq/lane_wakeup/Production/20261217-2054.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2054 picked none caught up",
+  "enqueued_at": 1797559036.4668863
+ },
+ {
+  "job_id": "TLDR-2052b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2052-resp.md",
+   "hq/lane_wakeup/Context/20261217-2052-resp.session.log",
+   "job_types/_later/PDF-SEG-CONTEXT.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2052 resp + SEG-CONTEXT U14S4 already DONE + later",
+  "enqueued_at": 1797559041.646323
+ },
+ {
+  "job_id": "ENG-critique-20573054",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-PANEL-IMAGE-U4S1P2-noema-CAL",
+  "enqueued_at": 1797559050.8746881
+ },
+ {
+  "job_id": "SWEEP-2058",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261217-2055__testb__2055.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
