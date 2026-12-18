@@ -198,6 +198,20 @@ critique:
   note: 'pass1 ravi approve2: pinned v15 blind REG6 unit PDF sha256 477f9acc2c11, type current, deps exact (ASSEMBLE-U8-ravi-REG6 DONE, PDF-LEGIBILITY-U8-ravi-R24, PDF-FRESH-CHECK-U8-ravi-R23 same sha),
     audit clean x2; replaces batch-flawed R3 deleted'
   side: ravi
+- pass: 2
+  by: Production
+  at: '2026-12-18T05:39:39+00:00'
+  verdict: flagged
+  note: 'Production 0038 pass2 fallback: audit HELD p1 C51 no skill pin; dep PDF-STAMP80-U8-ravi-R25 HELD, APPLY-U8-ravi-R25 HELD, unit-08 STAMPS.md/segments.json/pdf_score_477f9acc absent, scene-lines exit1 segments unreadable; 3/3 source pins match, ASSEMBLE-U8-ravi-REG6 pdf sha256 477f9acc matches objective; cannot run as minted, remint/repin pair under A-645 when STAMP80+APPLY live on raised sha>=99 with skill pin'
+  side: ravi
+  pass2_by_fallback: true
+- pass: 3
+  by: TestB
+  at: '2026-12-18T06:14:29+00:00'
+  verdict: flagged
+  note: 'TestB 0113 fallback pass3: audit HELD p2 C51 no skill pin (convention skill exists); dep PDF-STAMP80-U8-ravi-R25 HELD awaiting LEGIBILITY-U8-ravi-R24 pass + FRESH-CHECK-U8-ravi-R23 raw>=80, APPLY-U8-ravi-R25 HELD, unit-08 STAMPS.md absent so no stamp-80 row, FINAL100 raw>=99 gate unmet; pdf sha256 477f9acc matches pin, pair noema-R25 same input_sha HELD same chain flagged Context 0111; remint/repin when stamp+apply live on raised sha (A-670)'
+  side: ravi
+  pass2_by_fallback: true
 held_count: 2
 history:
 - 2026-12-17T22:34:03+00:00 PLANNED->HELD minted

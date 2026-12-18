@@ -1,0 +1,18 @@
+session_id: prod-worker-20261218-0114-8044
+01:14:27 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+01:14:29 step 1 EXIT 0 
+01:14:29 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+01:14:30 step 2 EXIT 0 seen 
+01:14:30 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+01:14:30 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+01:14:30 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+01:14:30 step 4 EXIT 0 allocation 
+01:14:37 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0114 --side ravi --run-kind production --claim
+01:14:45 step 5 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=1 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps SKIPPED OPS-LANE-RES
+01:14:52 step 6 RUN python3 queue recount CLAIMABLE/SUBMITTED/IN_REVIEW by run_kind/side
+01:14:52 step 6 EXIT 0 ('CLAIMABLE', 'test', 'noema') 1;('CLAIMABLE', 'test', 'ravi') 1;('IN_REVIEW', 'test', 'ravi') 2;('CLAIMABLE', 'test', 'noema', 'PDF-PANEL-IMAGE-U11S2P4-noema-REG5', '');('CLAIMABLE', 'test', 'ravi', 'UNIT-PDF-U6-ravi-R2', '');('IN_REVIEW', 'test', 'ravi', 'OPS-LANE-RESPOND-ravi-R14', 'Production-01
+01:15:00 DECIDE picked none exit4, production CLAIMABLE 0 caught up, no new MINT ask (graduation bottleneck, A-123/A-135 cover), resp-debt 0110 into actions
+01:15:09 step 7 RUN write plans/hq/lane_wakeup/Production/20261218-0114.md
+01:15:09 step 7 EXIT 0 TLDR written picked none
+01:15:16 step 8 RUN python3 plans/context/jobcommit.py TLDR-P0114 Production-0114-picked-none-caught-up --files plans/hq/lane_wakeup/Production/20261218-0114.md plans/hq/lane_wakeup/Production/20261218-0114.session.log plans/hq/asks.jsonl --author ravi
+01:15:24 step 8 EXIT 0 QUEUED TLDR-P0114 depth 5

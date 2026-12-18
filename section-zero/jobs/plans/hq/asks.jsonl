@@ -4204,3 +4204,7 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T06:14:30Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T06:14:34Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T06:14:35Z"}
+{"ev": "add", "id": "A-671", "job": "sz-tldr-5min", "kind": "MINT", "resp": "production", "what": "Delete+remint OPS-LANE-RESPOND-noema-R14-R held: audit C17 foreign target_files + C43 clock None yet CLAIMABLE; engine redo copy must pass audit before CLAIMABLE", "evidence": "sprint0109 worker audit exit0 findings C17 C43x3, ok exit0, held via jobs.py state ENG-state-06144941 queued", "concept": "C430", "ts": "2026-12-18T06:14:54Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T06:15:06Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T06:15:07Z"}
+{"ev": "add", "id": "A-672", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Remint/repin PDF-FINAL100-U10-noema-R20 (and pair ravi-R20) when stamp80+apply chain live on raised sha>=99: dep PDF-STAMP80-U10-noema-R20 HELD, APPLY HELD, STAMPS absent, no skill pin; critique pass4 flagged Context 0114", "evidence": "Context 0114 lane_wake exit5 critique fallback pass4; mint_critique audit HELD p3 C51 no skill pin, record flagged 2026-12-18T06:15:03Z; unit-10 STAMPS.md absent", "concept": "C322", "ts": "2026-12-18T06:15:17Z"}
