@@ -1,6 +1,6 @@
 {
  "side": "noema",
- "updated_est": "2026-12-18 17:39",
+ "updated_est": "2026-12-18 17:47",
  "commit": "8b6e9cc709b7ec165616b4263b15e950ab6b413d",
  "units": {
   "6": {
@@ -9,9 +9,9 @@
    "sha256": "344290a8eeecf006771ab40236b2d48567a36b47c58d4196fada2a4f87293ee7",
    "pages": 11,
    "score": 67,
-   "score_basis": "non-maker cold re-score vs real approved pack, continuity gate PASS, 67 SHOW not PASS (n-2999)",
-   "submitted_to_hadi": false,
-   "hadi_verdict": null,
+   "score_basis": "non-maker cold 67 pre-calibration; Hadi recalibration caps flat schematic <50, illustrated rebuild owed",
+   "submitted_to_hadi": true,
+   "hadi_verdict": "rejected 2026-12-18 17:46 EST still garbage, flat schematic cap <50",
    "superseded": {
     "version": 1,
     "score": 70,
@@ -103,5 +103,6 @@
    "page_size_defect": "892.8x631.44pt vs approved A4 landscape 841.92x595.2pt; rebuild owed"
   }
  },
- "approvals": 0
+ "approvals": 0,
+ "calibration_note": "Hadi 2026-12-18 17:46 EST rejected U6 v3 (cold 67) still garbage: flat schematic/diagram panels cap below 50 on his scale; approved kind is rich illustrated panels, actually illustrated, not PIL diagrams asserting concept with labels. All U6-U14 cold scores in this file are pre-calibration and must not be read as Hadi-scale; illustrated rebuild required before any >50 claim."
 }
