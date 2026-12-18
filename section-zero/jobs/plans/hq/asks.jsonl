@@ -4186,3 +4186,7 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T06:08:58Z"}
 {"ev": "add", "id": "A-668", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "resp_bind_check must derive HQ resp path from actual TEST resp filename, not TLDR stem, so TEST-OPS-LANE-RESPOND resps bind their own resp path", "evidence": "Production 0105 OPS-LANE-RESPOND-ravi-R14 run-checks exit1 hq_pointer not bound want resp hq/lane_wakeup/Production/20261218-0015-resp.md though actual resp is TEST-OPS-LANE-RESPOND-ravi-R14-resp.md; corrected pointer resp2 naming stem resp, checks then GREEN; _later OPS-LANE-RESPOND already notes A-453 class", "concept": "C407", "ts": "2026-12-18T06:09:01Z"}
 {"ev": "add", "id": "A-669", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Remint/repin PDF-APPLY-U6 pair when U6 stamp chain live on raised sha (critique pass4 flagged: dead deps R1 CANCELLED/R5 INVALIDATED, R10 HELD, before scene-lines fail)", "evidence": "TestB 0107 critique-fallback pass4 flagged PDF-APPLY-U6-noema-R6; audit C2/C32/C38/C43", "concept": "C321", "ts": "2026-12-18T06:09:18Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T06:10:05Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-18T06:10:05Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T06:10:22Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T06:10:22Z"}
