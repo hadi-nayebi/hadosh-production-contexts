@@ -1,0 +1,9 @@
+session_id: fwd1257-20261218-noclaimable-heldchain-audit
+RUN sync.py targeted diff-first exit 0 head a704c35f88b765ec4d1fee56ee53f766eb0a29b7 quota remaining 4765 fetched 15
+RUN grep census job_instances exit 0 CLAIMABLE 2 both ravi reviewer PENDING 0 HELD 46 IN_REVIEW 3
+RUN audit.py exit 0 HELD side:noema 5 sole builder PDF-APPLY-U6-noema-R6 held_on STAMP80-U6-noema-R10 HELD root ASSEMBLE-U6-noema-REG6 REJECTED; resp-debt unclosed 18 oldest 20261216-0418-xreview-noema
+DECIDE picked none: no CLAIMABLE side:noema builder; never pick side:ravi, never mint
+DECIDE 1250 action2 closed by events: R15 pass2 both copies, noema copy IN_REVIEW n-2939
+BLOCKED Forward builder starvation owner=leads mint-or-U6-chain-repair; synced picker/engine not executed, textual scan named as evidence
+SKIP critique recording: PENDING 0, nothing owed
+RUN deliverable1 check on TLDR exit recorded in check.log
