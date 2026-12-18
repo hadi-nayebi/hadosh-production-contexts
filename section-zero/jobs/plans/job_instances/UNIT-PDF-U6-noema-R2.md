@@ -96,8 +96,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: UNIT-PDF-U6-noema-R2
 type_version: 11
-lifecycle: CLAIMABLE
-held_on: ''
+lifecycle: HELD
+held_on: 'PDF-FINAL100-U6-noema-R10 ESCALATED waiting PDF-STAMP80-U6-noema-R10 DONE with Hadi STAMP >=80 in story order (unit-06 next after approved unit-05); composite close visit when FINAL100 DONE'
 objective: 'UNIT-PDF v11 composite graduation round 2, noema side, same input both sides: grow unit-06 storyboard PDF from locked transcript to Hadi 100; transcript lock predates catalog (TRANSCRIPT_LOCKED.md
   pinned at blob sha 63f7522f), video_json plans/context/STANDARDS.draft.json pinned at sha 51d0bd76, neighbours: unit-05 approved, unit-07 storyboard v7. Side-named target per v11: this side writes plans/job_instances/UNIT-PDF-U6-noema-R2/UNIT_PDF_STATUS.md
   in its own instance folder, no target inside another round''s folder, one-open counts per side. depends_on names DONE representative child-chain instances (SEGMENT/SEG-CONTEXT/SEG-DRAFT/PANEL-IMAGE/SEG-IMAGE/ASSEMBLE-REG3);
@@ -133,14 +133,14 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: noema-pipeline-next2215
+claimed_at: '2026-12-18T01:35:43+00:00'
 maker_run: ''
-held_since: ''
+held_since: '2026-12-18T01:35:43+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 side: noema
 run_kind: test
 priority: 18
@@ -227,3 +227,6 @@ Report line: children done N/N; final PDF sha; own minutes vs sum of children
   note: 'pass2 noema approve other side: pair identical input_sha b47d4111, v11 side-named UNIT_PDF_STATUS own folder targets disjoint, transcript/video_json pins in objective, deps DONE chain named; readiness flip PENDING->CLAIMABLE inputs ready'
   side: noema
 - 2026-12-17T21:10:03.440567+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-18T01:35:43+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next2215
+- 2026-12-18T01:35:43+00:00 CLAIMED->RUNNING composite open: source pins 4/4 exact, side-disjoint status target own folder, story order unit-06 next after approved unit-05, children 8/12 DONE, skill_sha absent disclosed regression no star
+- 2026-12-18T01:35:43+00:00 RUNNING->HELD held_on PDF-FINAL100-U6-noema-R10 ESCALATED waiting PDF-STAMP80-U6-noema-R10 DONE with Hadi STAMP >=80 in story order (unit-06 next after approved unit-05); composite close visit when FINAL100 DONE
