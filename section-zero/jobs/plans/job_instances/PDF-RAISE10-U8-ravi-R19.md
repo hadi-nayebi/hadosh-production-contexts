@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U8-ravi-R19
 type_version: 10
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R19 PDF-RAISE10 v10 (accept_output false): raise unit-08 V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf (sha256 477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9,
   PatrickHand-only) honestly by >= min(pdf_raise_min 5, 79 - work) using its producer consolidation plans/context/units/unit-08/consolidation_v2.json (gate work 68.5 excl reserved fresh_check/approval,
@@ -204,6 +204,7 @@ history:
 - 2026-12-18T10:29:27+00:00 CLAIMED->RUNNING
 - 2026-12-18T10:29:27+00:00 RUNNING->SUBMITTED output plans/context/units/unit-08/unit-08-raise10-ravi-r19.pdf
 - 2026-12-18T10:31:49+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-18T10:36:27+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next0425 sample5 0 wrong renders cold
 held_since: ''
 kill_at: '2026-12-18T10:44:57+00:00'
 step_stamps_missing: true
@@ -217,6 +218,12 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-18T10:31:49+00:00'
+review:
+  by: noema-pipeline-next0425
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong renders viewed cold: pair noema-R19 identical input_sha 45485dd2 SUBMITTED not self-reviewed; submit score_rise 5.1 equals side-review 68.5 to 73.6; raise file 4 change lines pages 2 description wider beat/movement, 3 clock windows, 4 source, 5 comic; pdf blob sha256 2c3994cc 1472681 bytes 5 pages sole PatrickHand-Regular embedded subset; pdftotext cover score withheld and p2 description p3 clock p4 source p5 comic footers present matching renders; skill_sha a3dd52eed574 injected-body verified recomputed equal both copies; verdict yes'
+  at: '2026-12-18T10:36:27+00:00'
+reviewed_at: '2026-12-18T10:36:27+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
