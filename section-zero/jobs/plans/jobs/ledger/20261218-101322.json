@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "TLDR-1010",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1010.md",
+   "hq/lane_wakeup/Context/20261218-1010.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wakeup 1010 picked none exit3 xrev noema-R49 owed",
+  "enqueued_at": 1797606736.5378046
+ }
+]

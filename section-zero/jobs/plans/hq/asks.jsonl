@@ -5465,3 +5465,8 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T15:10:40Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T15:10:40Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T15:12:17Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T15:12:17Z"}
+{"ev": "add", "id": "A-884", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "allocation", "what": "S1/S2/S6 red claimable r1/n1 run 0 review 0/0, 0 stars in 3h, blocked FRESH U12-noema-R101, 35 waits over 30m, ledger behind 1: execute FRESH U6 R49 pair both sides blind, unblock R101, delete R48 pair+orphan R47, cross-review seals oldest-first, mint owed copies both sides, close or answer designs", "evidence": "compute 10:01 git fc477bf364 stars52 instances53 grad9 held43 blocked0->1 escalated0 reservoir51 picked5/60m 1/15m run0 review0 queue2; n-2896 R49 pair CLAIMABLE", "concept": "C236", "ts": "2026-12-18T15:12:31Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T15:12:46Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T15:12:47Z"}
+{"ev": "add", "id": "A-885", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Strip maker score from PDF-FRESH-CHECK instance input_space/objective fills so checker stays blind; mint gate refuses score numbers in checker-visible fills", "evidence": "TestB 1002 PDF-FRESH-CHECK-U6-ravi-R49 input_space carried raw score value while objective claimed no maker score visible; judged from pages/transcript, score not used", "concept": "C319", "ts": "2026-12-18T15:13:02Z"}
