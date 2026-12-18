@@ -4150,3 +4150,9 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T05:56:02Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T05:56:49Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T05:56:50Z"}
+{"ev": "add", "id": "A-662", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Remint/repin PDF-FINAL100-U6-noema-R10 (and pair ravi-R10) when stamp80+apply chain live on raised sha>=99: dep PDF-STAMP80-U6-noema-R10 HELD pin defb3b2b needs remint, STAMPS/pdf_score/segments absent, no skill pin; critique pass3 flagged Context 0056", "evidence": "Context 0056 lane_wake exit5 critique fallback pass3; mint_critique audit HELD p2 C51 no skill pin, record flagged 2026-12-18T05:57:29Z; unit-06 STAMPS.md segments.json pdf_score_defb3b2b absent", "concept": "C322", "ts": "2026-12-18T05:57:52Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T05:57:58Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T05:57:59Z"}
+{"ev": "add", "id": "A-663", "job": "sz-tldr-5min", "kind": "MINT", "resp": "production", "what": "Mint OPS-LANE-WAKEUP-noema-R10 pair identical input or delete+remint ravi-R10; pass2 flagged one-sided, ready pool empty", "evidence": "sprint0053 held worker: WAKEUP-ravi-R10 PENDING pass1 clean pass2 flagged pair absent fresh git; demand 00:57 ready 0 both", "concept": "C430", "ts": "2026-12-18T05:58:27Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-18T05:58:41Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "growth", "ts": "2026-12-18T05:58:41Z"}
