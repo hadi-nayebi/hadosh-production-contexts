@@ -4475,3 +4475,7 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T08:11:51Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T08:11:52Z"}
 {"ev": "add", "id": "A-724", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "remint/repin PDF-FRESH-CHECK U13/U14 pool PROD at graduated v13 (pinned v11 HELD, held_on release condition met: star ledger graduated v13 = current v13) so graduated production is claimable, or name the calibration hold that still applies", "evidence": "Production 0309 census 0 CLAIMABLE/0 SUBMITTED/44 HELD/266 DONE production; PDF-FRESH-CHECK-U13/U14-pool-PROD type_version 11 HELD held_on pin v11 type current v13 star ledger graduated v13 held until reminted at graduated version", "concept": "C319", "ts": "2026-12-18T08:12:05Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T08:13:58Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "communication", "ts": "2026-12-18T08:13:59Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T08:14:01Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T08:14:01Z"}
