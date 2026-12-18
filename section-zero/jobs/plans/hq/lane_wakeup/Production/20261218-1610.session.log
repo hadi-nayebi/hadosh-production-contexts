@@ -1,0 +1,21 @@
+session_id: prod-20261218-1610-1a73fc33
+16:11:03 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1610 --side ravi --run-kind production --claim
+16:11:09 step 1 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked 
+16:11:26 step 2 RUN python3 -c 
+import glob,re,collections
+c=collections.Counter()
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read()
+ if re.search(r'^run_kind: production',t,re.M):
+  m=re.search(r'^lifecycle: (\S+)',t,re.M); c[m.group(1) if m else '?']+=1
+print(dict(c))
+for i in ['PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R','PDF-RAISE10-U6-ravi-R28-R']:
+ try:
+  t=open(f'plans/job_instances/{i}.md').read(); print(i, re.search(r'^lifecycle: (\S+)',t,re.M).group(1), re.search(r'^claimed_by: (.*)',t,re.M).group(1))
+ except Exception as e: print(i,e)
+
+16:11:26 step 2 EXIT 0 {'DONE': 266, 'REJECTED': 5, 'INVALIDATED': 10, 'HELD': 37, 'CANCELLED': 5} PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R IN_REVIEW TestB-1501 PDF-RAISE10-U6-ravi-R28-R INVALIDATED Production-1544 
+16:11:26 step 3 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD && for p in section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-1606.md section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-1606-resp.md section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-1602.md section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R.md section-zero/jobs/plans/job_instances/PDF-RAISE10-U6-ravi-R28-R.md; do echo "$p $(git cat-file -e FETCH_HEAD:$p 2>/dev/null && echo present || echo absent)"; done; git show FETCH_HEAD:section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R.md 2>/dev/null | grep -E '^(lifecycle|claimed_by):'; git show FETCH_HEAD:section-zero/jobs/plans/job_instances/PDF-RAISE10-U6-ravi-R28-R.md 2>/dev/null | grep -E '^(lifecycle|claimed_by):'
+16:11:38 step 3 EXIT 0 0b222754a0 n-2978 pipeline U6 R28-R cold score 74 answering r-2284 section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-1606.md present section-zero/jobs/plans/hq/lane_wakeup/Production/20261218
+16:11:49 DECIDE picked none exit3; REG11-R fresh IN_REVIEW matches local so cross-review now owed to agent; R28-R local INVALIDATED vs fresh SUBMITTED landing divergence
+16:12:12 step 4 RUN python3 plans/context/jobcommit.py TLDR-P1610 wakeup --files plans/hq/lane_wakeup/Production/20261218-1610.md plans/hq/lane_wakeup/Production/20261218-1610.session.log --author ravi

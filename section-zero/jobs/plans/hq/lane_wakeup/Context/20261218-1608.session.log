@@ -1,0 +1,22 @@
+session_id: ctx-worker-20261218-1608-9c258d73
+16:09:28 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format=%H FETCH_HEAD
+16:09:31 step 1 EXIT 0 c981047ea4a096830e3e8057de4ef6fef406b1c2 
+16:09:44 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+16:09:45 step 2 EXIT 0 asks captured 144 lines
+16:10:01 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1608 --side ravi --claim
+16:10:13 step 3 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-LANE-TLDR v12 escalat
+16:10:26 step 4 RUN python3 plans/core/jobs/jobs.py run-checks PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R
+16:10:34 step 4 EXIT 0 check hq_note exit 0 CHECKS GREEN 
+16:10:57 step 5 RUN grep lifecycle/claimed_by/target_files instance; ls deliverables+mask/overlay; sha256 brief/prompt/plate; git ls-tree FETCH_HEAD mask/overlay
+16:10:57 step 5 EXIT 0 inspect captured
+16:11:15 step 6 RUN read P1-plate.png cold; read plans/AGENTS.md house rules
+16:11:15 step 6 EXIT 0 plate dark-void houseboat+cutter three plain axes one origin no text/inset; house rules read
+16:11:27 step 7 RUN extract open ask ids; date
+16:11:27 step 7 EXIT 0 open ids extracted
+16:11:58 DECIDE worker does not stamp fallback review; evidence recommends verdict yes, gate refusal = decision blocked exit fail diagnosis lane, never verdict no
+16:11:58 step 8 RUN write TLDR plans/hq/lane_wakeup/Context/20261218-1608.md
+16:11:58 step 8 EXIT 0 TLDR written
+16:12:13 step 9 RUN python3 plans/context/jobcommit.py TLDR-1608 "Context wakeup 1608 fallback review REG11-R" --files plans/hq/lane_wakeup/Context/20261218-1608.md plans/hq/lane_wakeup/Context/20261218-1608.session.log --author ravi
+16:12:14 step 9 EXIT 35 jobcommit: REFUSED TLDR-1608 - hq/lane_wakeup/Context/20261218-1608.md claims submitted for PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R but job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R.md is not in --files; the seal would
+16:12:22 step 10 RUN jobcommit TLDR-1608 retry with instance+deliverables+submit
+16:12:23 step 10 EXIT 0 2026-12-18 16:12:23 QUEUED TLDR-1608 catalog/done (rowless): Context wakeup 1608 fallback review REG11-R (7 files, depth 2) 

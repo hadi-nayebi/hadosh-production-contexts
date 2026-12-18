@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-P1610",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1610.md",
+   "hq/lane_wakeup/Production/20261218-1610.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1610 picked none caught up, REG11-R xrev now stampable",
+  "enqueued_at": 1797628333.5054803
+ },
+ {
+  "job_id": "TLDR-1608",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1608.md",
+   "hq/lane_wakeup/Context/20261218-1608.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 1608 fallback review REG11-R"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 1608 fallback review REG11-R",
+  "enqueued_at": 1797628343.8262985
+ }
+]
