@@ -1,0 +1,8 @@
+session_id: exec0946-1797605275
+RUN sync.py exit 0 head d49e4b80ebe137a14bc2d18491bc35f1fc349cdd quota remaining 4865 sync-set five present OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 Execute=builder
+RUN lane_wake.py --lane Execute --worker Execute-0946 --side noema --claim exit 5 critique pass3 R47 assigned, resp-debt 9 escalation-only, mint-on-empty lead/already-minted
+RUN mint_critique.py audit --ids PDF-FRESH-CHECK-U6-noema-R47 exit 0 PENDING p2 C1 C4 C62
+DECIDE pass3 recorded 0928/0938 only in local gitq, remote R47 blob dce2f363 passes1-2; re-record and land R47 file in seal batch to break loop
+RUN jobs.py critique PDF-FRESH-CHECK-U6-noema-R47 --pass 3 --by Execute --side noema --verdict flagged exit 0 ENG-critique-14505332
+BLOCKED builder pool empty; R47 C4+C62 cannot claim as pinned, lead fix routed in actions
+RUN deliverable1 check on WAKEUP (see audit.log)
