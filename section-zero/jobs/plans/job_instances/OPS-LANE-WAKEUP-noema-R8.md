@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R8
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R8 OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of the named lane runs as this test instance; report judged against git. Aspect this round: second test lane each
   side (Ravi TestB, Noema Forward) under the named-lane binding (watchdog0500/A-291 fix in lane_wake): the instance is claimed only by its own named lane, report_file sits in that lane folder and deliverable
@@ -115,8 +115,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Forward-2200
+claimed_at: '2026-12-18T03:08:29+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -142,17 +142,23 @@ critique:
   by: ravi-mint-ops
   at: '2026-12-17T21:44:51+00:00'
   verdict: clean
-  note: 'pass1 ravi (mint-ops, two own audit passes p0 clean): same input both sides input_sha 29434c9664d0, second test lane each side (ravi TestB / noema Forward) named-lane binding aspect distinct from R7 Context/Execute, report_file in own lane folder absent, targets side-disjoint, deliverable path/check re-derived to own R8 report, type v15 current, source pins type+lanes+STANDARDS match, minted_by ravi, no MISSING; pass2 Noema only'
+  note: 'pass1 ravi (mint-ops, two own audit passes p0 clean): same input both sides input_sha 29434c9664d0, second test lane each side (ravi TestB / noema Forward) named-lane binding aspect distinct from
+    R7 Context/Execute, report_file in own lane folder absent, targets side-disjoint, deliverable path/check re-derived to own R8 report, type v15 current, source pins type+lanes+STANDARDS match, minted_by
+    ravi, no MISSING; pass2 Noema only'
   side: ravi
 - pass: 2
   by: noema-pipeline-next1656
   at: '2026-12-17T21:59:53+00:00'
   verdict: clean
-  note: 'pass2 noema targeted: pair identical input_sha 29434c96, source pins type b57ba357 + lanes + STANDARDS 51d0bd76, report_file own Forward folder, targets side-disjoint, deliverable own R8 report, named-lane aspect distinct R7, no MISSING; inputs ready'
+  note: 'pass2 noema targeted: pair identical input_sha 29434c96, source pins type b57ba357 + lanes + STANDARDS 51d0bd76, report_file own Forward folder, targets side-disjoint, deliverable own R8 report,
+    named-lane aspect distinct R7, no MISSING; inputs ready'
   side: noema
 history:
 - 2026-12-17T21:44:15+00:00 PLANNED->PENDING minted
 - 2026-12-17T21:59:53+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1656
+- 2026-12-18T03:08:29+00:00 CLAIMABLE->CLAIMED by Forward-2200
+claimed_head: 2806eaf82f37a91b913b51ccf7c597bdfddfee9e
+kill_at: '2026-12-18T03:28:29+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions
