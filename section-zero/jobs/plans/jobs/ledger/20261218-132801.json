@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "TLDR-1313b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint1313 asks A-963 hourly",
+  "enqueued_at": 1797618382.975602
+ },
+ {
+  "job_id": "SWEEP-1328",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1323-resp.md",
+   "hq/team_ravi/context-20261218-1324__context__1324.md",
+   "hq/team_ravi/production-20261218-1325__production__1325.md",
+   "hq/team_ravi/testb-20261218-1324__testb__1324.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
