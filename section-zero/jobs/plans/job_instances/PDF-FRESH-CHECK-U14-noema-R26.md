@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U14-noema-R26
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R26 v12, noema side, unit-14: independently score the v15 blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG6/unit-14.pdf (sha256 33298f2da0710442671c44d558465532db4ad650206354c98e885d04529b2cf9)
   produced by DONE PDF-ASSEMBLE-U14-ravi-REG6 (cover score/changes/gaps withheld, pdf_checks assembled --refuse-maker-score PASS, fonts PatrickHand-Regular only) against transcript and standards; first
@@ -157,19 +157,40 @@ critique:
   by: ravi-mint-pdf2
   at: '2026-12-17T22:24:03+00:00'
   verdict: clean
-  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + pdf_fresh_check blind PASS on a probe-claimed copy): input = DONE PDF-ASSEMBLE-U14-ravi-REG6 unit-14.pdf sha256 33298f2da071 (git blob 9693b35e at fresh head 089b165e), pdffonts PatrickHand-Regular only emb/sub, page 1 score/changes/gaps withheld, pdf_checks assembled 4 pages --refuse-maker-score PASS; source exactly [PDF, transcript, standards] at sha256; chain_makers = registry makers [''Execute-1149'', ''Execute-0416'', ''Context-1102'', ''Production-0441'', ''Context-W101634'']; pair identical; type v12 current; round R26 unused for this type; minted_by ravi; accept_output false. Pass 2 owed by noema.'
+  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + pdf_fresh_check blind PASS on a probe-claimed copy): input = DONE PDF-ASSEMBLE-U14-ravi-REG6 unit-14.pdf sha256 33298f2da071 (git blob 9693b35e
+    at fresh head 089b165e), pdffonts PatrickHand-Regular only emb/sub, page 1 score/changes/gaps withheld, pdf_checks assembled 4 pages --refuse-maker-score PASS; source exactly [PDF, transcript, standards]
+    at sha256; chain_makers = registry makers [''Execute-1149'', ''Execute-0416'', ''Context-1102'', ''Production-0441'', ''Context-W101634'']; pair identical; type v12 current; round R26 unused for this
+    type; minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next1835
   at: '2026-12-17T23:32:17+00:00'
   verdict: clean
-  note: 'pass2 noema targeted: next Ravi-minted pair per n-2664/r-2029 order (minted 2026-12-17T22:24:02/22:24:03Z, pri1); pair identical input_sha 98a295a1, source exactly [unit-14.pdf sha256 33298f2da071, transcript 4036b1c2, standards cd3798bd], dep PDF-ASSEMBLE-U14-ravi-REG6 DONE fresh, transcript/standards/segments f24a162d/panel_map 489cf07b/record 07d710e3 sha256 all match pins fresh, record binds pdf_sha 33298f2d, pdf blob present, no fresh_status for this sha in unit dir, chain_makers filled 5, targets side-disjoint own-instance folders, aspect ending workshop-return closing argument distinct, type v12, accept_output false; inputs ready'
+  note: 'pass2 noema targeted: next Ravi-minted pair per n-2664/r-2029 order (minted 2026-12-17T22:24:02/22:24:03Z, pri1); pair identical input_sha 98a295a1, source exactly [unit-14.pdf sha256 33298f2da071,
+    transcript 4036b1c2, standards cd3798bd], dep PDF-ASSEMBLE-U14-ravi-REG6 DONE fresh, transcript/standards/segments f24a162d/panel_map 489cf07b/record 07d710e3 sha256 all match pins fresh, record binds
+    pdf_sha 33298f2d, pdf blob present, no fresh_status for this sha in unit dir, chain_makers filled 5, targets side-disjoint own-instance folders, aspect ending workshop-return closing argument distinct,
+    type v12, accept_output false; inputs ready'
   side: noema
 history:
 - 2026-12-17T22:20:28+00:00 PLANNED->PENDING minted
 - 2026-12-17T23:32:17+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1835
-- 2026-12-17T23:43:44+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next1848 (clean CLAIMABLE Noema pri1 blind copy, ravi copy CLAIMABLE at probe, checker not in chain_makers; no movable Ravi seal after 0d1dba94 n-2669: recent batches dcbbc4dc/abadd477 carry no Ravi seal, OPS-LANE-RESPOND-ravi-R5-R CLAIMED Context-1840, FRESH U12-ravi-R101-R BLOCKED TestB-1831, Noema seals not self-reviewed)
-- 2026-12-17T23:43:44+00:00 CLAIMED->SUBMITTED output fresh_check_33298f2da0710442671c44d558465532db4ad650206354c98e885d04529b2cf9.md done 0.645 (standards 14 pass 7 fail 47 N/A, panels 6 pass 4 fail P5/P6/P7/P9, report+note checks PASS locally, status done math verified weight1 20/31, pdfscore not importable in sparse local layout)
+- ? 2026-12-17T23:43:44+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next1848 (clean CLAIMABLE Noema pri1 blind copy, ravi copy CLAIMABLE at probe, checker not in chain_makers; no movable Ravi seal after
+    0d1dba94 n-2669
+  : recent batches dcbbc4dc/abadd477 carry no Ravi seal, OPS-LANE-RESPOND-ravi-R5-R CLAIMED Context-1840, FRESH U12-ravi-R101-R BLOCKED TestB-1831, Noema seals not self-reviewed)
+- 2026-12-17T23:43:44+00:00 CLAIMED->SUBMITTED output fresh_check_33298f2da0710442671c44d558465532db4ad650206354c98e885d04529b2cf9.md done 0.645 (standards 14 pass 7 fail 47 N/A, panels 6 pass 4 fail P5/P6/P7/P9,
+  report+note checks PASS locally, status done math verified weight1 20/31, pdfscore not importable in sparse local layout)
+- 2026-12-17T23:56:41+00:00 review-claim by ravi-xreview-1848 expires 2026-12-18T00:26:41+00:00
+- 2026-12-17T23:56:47+00:00 SUBMITTED->IN_REVIEW by ravi-xreview-1848
+- 2026-12-17T23:56:47+00:00 IN_REVIEW->DONE
+reviewed_at: '2026-12-17T23:56:47+00:00'
+review_wait_minutes: 13.1
+review:
+  by: ravi-xreview-1848
+  verdict: 'yes'
+  evidence: 'xreview 1848 (n-2670 ask): run-checks pinned CHECKS GREEN (gate/file/file/hq_note exit0). Sampled 5 vs PDF 33298f2d + transcript: T1 FAIL confirmed P5 caption omits B106.4 first sentence ''So
+    a language model doesnt give a word one number'' (pdftotext p3), T4 PASS transformers once p3 caption not equated, P5 FAIL same omission, P9 FAIL caption carries Chapter One/subscribe but picture sunrise
+    doorway carries no card, V44 PASS PatrickHand-Regular sole font. 0/5 wrong. Done 0.645; ravi partner R26 CLAIMED TestB-1852 not yet sealed, star pending both DONE.'
+  at: '2026-12-17T23:56:47+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

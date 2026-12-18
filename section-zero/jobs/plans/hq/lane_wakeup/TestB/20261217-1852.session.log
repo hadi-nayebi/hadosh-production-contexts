@@ -1,0 +1,19 @@
+session_id: sz-testb-20261217-1852-worker
+18:53:23 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+18:53:26 step 1 EXIT 0 ok
+18:53:29 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1852 --side ravi --claim
+18:53:37 step 2 EXIT 0 ok
+18:54:02 step 3 RUN sed -n 1,120p plans/job_instances/PDF-FRESH-CHECK-U14-ravi-R26.md
+18:54:02 step 3 EXIT 0 ok
+18:54:44 step 4 RUN python3 plans/core/jobs/pdf_fresh_check.py blind plans/job_instances/PDF-FRESH-CHECK-U14-ravi-R26.md --instances-dir plans/job_instances --pdf plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG6/unit-14.pdf --sha 33298f2da0710442671c44d558465532db4ad650206354c98e885d04529b2cf9 --transcript plans/context/units/unit-14/TRANSCRIPT_LOCKED.md --transcript-sha 4036b1c277339a77966eef5d54d2bd2ce8378996784dbf81c3c86fea321c5b10 --video-json plans/context/STANDARDS.draft.json --video-json-sha cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d
+18:58:35 DECIDE seal BLOCKED, no report written: blind gate exit1 chain_makers omits Production-1851 claimed 23:52:51Z after mint, repeat A-493; hand-editing chain_makers forbidden
+18:58:35 BLOCKED step2 blind gate exit1 chain_makers omits Production-1851
+18:58:35 step 5 RUN python3 plans/core/jobs/jobs.py state PDF-FRESH-CHECK-U14-ravi-R26 BLOCKED --note blind gate exit1 chain_makers omits Production-1851 (PDF-ASSEMBLE-U14-noema-REG6 claimed 2026-12-17T23:52:51Z after mint); repeat A-493; remint pair with refreshed chain_makers, never hand-edit
+18:58:36 step 5 EXIT 0 ok
+18:55:00 step 4 EXIT 15 blind first attempt killed at ~50s no output; rerun foreground timeout 110
+18:57:00 step 4b RUN timeout 110 python3 plans/core/jobs/pdf_fresh_check.py blind (same args)
+18:57:57 step 4b EXIT 1 chain_makers omits Production-1851
+18:58:00 step 6 RUN asks.py seen/open/lens --job sz-testb-lane-tldr; grep SUBMITTED/IN_REVIEW registry scan
+18:58:00 step 6 EXIT 0 asks 62 open, lens production; xrev owed 0 for ravi, pass2 R100 owed
+18:59:51 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1852 TestB 1852 PDF-FRESH-CHECK-U14-ravi-R26 BLOCKED blind gate chain_makers omits Production-1851 repeat A-493 --files plans/hq/lane_wakeup/TestB/20261217-1852.md plans/hq/lane_wakeup/TestB/20261217-1852.session.log plans/hq/asks.jsonl --author ravi
+18:59:56 step 8 EXIT 0 ok

@@ -3480,3 +3480,16 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T23:52:21Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T23:52:21Z"}
 {"ev": "add", "id": "A-521", "job": "sz-ctx-lane-tldr", "kind": "NOEMA", "resp": "allocation", "what": "Kill-scan undecided OPS-LANE-RESPOND-noema-R12 past kill_at 2026-12-17T23:46:28Z: noema side kills its own (r-1294), still undecided at Context 1847 pick", "evidence": "Context 1847 lane_wake kill-scan undecided OPS-LANE-RESPOND-noema-R12 side=noema scanner side=ravi past kill_at 2026-12-17T23:46:28+00:00", "concept": "C110", "ts": "2026-12-17T23:52:27Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T23:55:04Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T23:55:04Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T23:57:30Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T23:57:30Z"}
+{"ev": "add", "id": "A-522", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "build_unit_pdf.py must not write untargeted build.log inside instance target dir (or mint must list it in target_files), so seal commit touches exactly target_files without worker deleting builder output", "evidence": "Production 1851 PDF-ASSEMBLE-U14-noema-REG6 build exit 0 wrote build.log beside unit-14.pdf/record.txt, target_files lists only pdf/record/panel_map/submit/instance; worker moved build.log to scratch, checks 8/8 sealed SUBMITTED", "concept": "C316", "ts": "2026-12-17T23:58:04Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-17T23:59:15Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T23:59:54Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T23:59:55Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "growth", "ts": "2026-12-17T23:59:59Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T00:03:34Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "communication", "ts": "2026-12-18T00:03:35Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T00:03:45Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T00:03:45Z"}

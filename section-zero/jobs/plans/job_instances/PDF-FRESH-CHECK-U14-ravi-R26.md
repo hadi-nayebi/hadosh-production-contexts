@@ -82,8 +82,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U14-ravi-R26
 type_version: 12
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: blind gate exit1 chain_makers omits Production-1851 (PDF-ASSEMBLE-U14-noema-REG6 claimed 2026-12-17T23:52:51Z after mint); repeat A-493; remint pair with refreshed chain_makers, never hand-edit
 objective: 'PDF-FRESH-CHECK round R26 v12, ravi side, unit-14: independently score the v15 blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG6/unit-14.pdf (sha256 33298f2da0710442671c44d558465532db4ad650206354c98e885d04529b2cf9)
   produced by DONE PDF-ASSEMBLE-U14-ravi-REG6 (cover score/changes/gaps withheld, pdf_checks assembled --refuse-maker-score PASS, fonts PatrickHand-Regular only) against transcript and standards; first
   blind-eligible input for unit-14 (earlier R2/R13/R14 judged pre-v15 PDFs whose cover carried the maker score). Aspect: ending: unit-14 returns to the workshop to answer the opening question (one number
@@ -116,7 +116,7 @@ deadline: ''
 claimed_by: TestB-1852
 claimed_at: '2026-12-17T23:53:35+00:00'
 maker_run: ''
-held_since: ''
+held_since: '2026-12-17T23:58:35+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -174,6 +174,8 @@ history:
 - 2026-12-17T22:20:24+00:00 PLANNED->PENDING minted
 - 2026-12-17T23:32:17+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1835
 - 2026-12-17T23:53:35+00:00 CLAIMABLE->CLAIMED by TestB-1852
+- 2026-12-17T23:58:35+00:00 CLAIMED->BLOCKED blind gate exit1 chain_makers omits Production-1851 (PDF-ASSEMBLE-U14-noema-REG6 claimed 2026-12-17T23:52:51Z after mint); repeat A-493; remint pair with refreshed
+  chain_makers, never hand-edit
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9

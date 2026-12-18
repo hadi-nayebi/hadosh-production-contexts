@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U10S3-noema-REG5
 type_version: 18
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round 5 (graduated PDF-SEG-DRAFT re-tested at current version; test, no star, accept_output false, FAIL reopens type). Input: unit-10 S3 panels P11,P12,P13,P14,P15 (beats B091.3 B091.4
   B091.5 B094 B094.3) from DONE PDF-SEG-CONTEXT-U10S3-ravi-PROD, a 5-panel segment (earlier regressions were 2-3 panel segments of U7/U8/U12/U13). Objective: redo at current version as calibration evidence;
@@ -221,6 +221,8 @@ history:
 - 2026-12-17T23:45:44+00:00 CLAIMABLE->CLAIMED by Production-1844
 - 2026-12-17T23:48:35+00:00 CLAIMED->RUNNING
 - 2026-12-17T23:48:35+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U10S3-noema-REG5/draft.json
+- 2026-12-17T23:54:47+00:00 SUBMITTED->IN_REVIEW by ravi-Context-agent
+- 2026-12-17T23:54:47+00:00 IN_REVIEW->DONE
 skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
 skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
@@ -231,6 +233,13 @@ paired_makers:
 - TestB
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U10S3-noema-REG5/draft.json
+reviewed_at: '2026-12-17T23:54:47+00:00'
+review_wait_minutes: 6.2
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: cross-review 5/5 panels pins 4/4 check halves pass
+  at: '2026-12-17T23:54:47+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

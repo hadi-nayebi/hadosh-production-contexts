@@ -19,3 +19,6 @@ _No DO LATER findings recorded yet._
 - [L3×I2=6] axis-label carry-over · continuation panel showing the same map seals with axis_labels [] when brief/effect avoid trigger words · r-933 finding, owner assess queueR131
   > Owner (Noema) minor L3xI2=6: U7S1 R4 P2 shows the same local map as P1 (labels floor area/age) but seals unlabelled, so SEG-IMAGE will not letter P2. Fix direction for next DRAFT bump: a panel whose brief/effect says same map/axes as a previous panel carries that panel's axis_labels exactly, checker-bound; until then cross-review samples it. Not a v15 bump alone (no star-loop bump without run need beyond this named line riding the next bump).
 check2 quoting apostrophe | L×I=6
+
+- check apostrophe shell syntax | L×I=4
+Context 1847 check2 balloons_effects_briefs cannot run verbatim exit 2, unescaped apostrophe breaks single-quoted python3 -c, both halves pass separately, repeat A-148 | L×I=6

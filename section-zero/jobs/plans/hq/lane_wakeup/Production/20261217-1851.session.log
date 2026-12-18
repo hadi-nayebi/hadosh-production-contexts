@@ -1,0 +1,38 @@
+session_id: prod-worker-1851-20261217
+18:51:55 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+18:51:57 step 1 EXIT 0 
+18:52:21 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+18:52:21 step 2 EXIT 0 seen
+18:52:21 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+18:52:21 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wake exit 4 NONE claimable (3 Noema-side test skips); PIPELINE.md generated 2026-12-17T03:59:26Z predates 23:28 ruling and lists testing 3/3 ASSET-ADOPT, PDF-FRESH-CHECK, PDF-LEGIBILITY · flaw: allocation · concept: C146 Test slots (3 + lanes) [PARTIAL] · age 251 runs / 1161m
+18:52:21 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+18:52:21 step 4 EXIT 0 growth
+18:52:39 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1851 --side ravi --run-kind production --claim
+18:52:56 step 5 EXIT 0 kill-scan undecided OPS-LANE-RESPOND-noema-R12: side=noema scanner side=ravi past kill_at 2026-12-17T23:46:28+00:00 — owner side kills its own (r-1294)
+18:53:10 step 6 RUN read history files + instance front matter
+18:53:10 step 6 EXIT 0 history+instance read
+18:53:30 step 7 RUN python3 extract instance fills
+18:53:31 step 7 EXIT 0 fills+pins extracted
+18:53:58 step 8 RUN build_unit_pdf --help + prior REG6 record/submit
+18:53:58 step 8 EXIT 0 help+prior read
+18:54:17 step 9 RUN python3 plans/core/pdf/build_unit_pdf.py --instance plans/job_instances/PDF-ASSEMBLE-U14-noema-REG6.md
+18:54:17 step 9 EXIT 1 Traceback (most recent call last):
+18:54:26 DECIDE instance arg is id not path, retry
+18:54:26 step 10 RUN python3 plans/core/pdf/build_unit_pdf.py --instance PDF-ASSEMBLE-U14-noema-REG6
+18:54:31 step 10 EXIT 0 pdf plans/job_instances/PDF-ASSEMBLE-U14-noema-REG6/unit-14.pdf sha 33298f2da0710442671c44d558465532db4ad650206354c98e885d04529b2cf9 log plans/job_instances/PDF-ASSEMBLE-U14-noema-REG6/build.log
+18:54:51 step 11 RUN pdf_checks panel-map --emit
+18:54:51 step 11 EXIT 0 panel_map emitted
+18:54:57 step 12 RUN pdftoppm p1 p2 + pdftotext p1
+18:54:58 step 12 EXIT 0 rendered
+18:55:13 step 13 RUN write submit.md, remove untargeted build.log to scratch
+18:55:13 step 13 EXIT 0 submit written
+18:56:11 step 14 RUN 8 deliverable checks
+18:56:14 step 14 EXIT 0 checks run
+18:56:46 step 15 RUN python3 plans/core/jobs/jobs.py seal PDF-ASSEMBLE-U14-noema-REG6 --output plans/job_instances/PDF-ASSEMBLE-U14-noema-REG6/unit-14.pdf
+18:56:47 step 15 EXIT 0 ENG-COMMIT QUEUED ENG-seal-18564649 5 file(s) 2026-12-17 18:56:47 QUEUED ENG-seal-18564649 catalog/done (rowless): engine seal: PDF-ASSEMBLE-U14-noema-REG6, unit-14., record., panel_map.j, submit (5 files, depth 6)
+18:57:51 step 16 RUN write TLDR 20261217-1851.md
+18:57:51 step 16 EXIT 0 TLDR written
+18:58:04 step 17 RUN asks.py add build.log untargeted
+18:58:04 step 17 EXIT 0 ask added
+18:58:13 step 18 RUN python3 plans/context/jobcommit.py TLDR-P1851 --files instance TLDR log asks
+18:58:16 step 18 EXIT 0 2026-12-17 18:58:16 QUEUED TLDR-P1851 catalog/done (rowless): Production 1851 PDF-ASSEMBLE-U14-noema-REG6 assembled sealed SUBMITTED (8 files, depth 9)
