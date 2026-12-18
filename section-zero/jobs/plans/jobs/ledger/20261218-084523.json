@@ -1,0 +1,49 @@
+[
+ {
+  "job_id": "CLAIM-TestB-0843",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R44.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U8-ravi-R44 by TestB-0843 before work",
+  "enqueued_at": 1797601457.6397173
+ },
+ {
+  "job_id": "CLAIM-Production-0844",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R43.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U9-ravi-R43 by Production-0844 before work",
+  "enqueued_at": 1797601492.8745856
+ },
+ {
+  "job_id": "SWEEP-0845",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-0842__testb__0842.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
