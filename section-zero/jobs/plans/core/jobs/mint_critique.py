@@ -2020,6 +2020,35 @@ def audit(iid, fm, cache, tv):
         if _inh65:
             f.append(("C65", f"open redo carries inherited {_inh65} from the rejected original before executing",
                       "remint redo with maker_run/side_review/review cleared; they are earned by this copy's run"))
+    # C66 pair contract identity (pipeline-next0790): C3 compares pair
+    # source paths/pins/input_sha, but audit never compared the pair's
+    # objective, scope, type_version or priority -- two copies could
+    # carry different work (objective condition learned from a failed
+    # attempt present on one copy only, RAISE10 U8 R18->R19 shape;
+    # WAKEUP R11 non-identical pair) and pass as one star round, so
+    # the pair proves nothing about the same job. An open test round
+    # whose pair exists must match it on objective + scope (side token
+    # normalised) + type_version + priority when both carry them.
+    # Lane rounds exempt (per-side report scope, like C3); production
+    # exempt like C51/C64/C65; dead pair exempt like C3.
+    _pid66 = pair_id(iid)
+    if fm.get("run_kind") == "test" and lc in OPEN and _pid66 and t not in ("OPS-LANE-WAKEUP", "OPS-LANE-RESPOND"):
+        _pfm66 = _fm_of(_pid66, cache)
+        if isinstance(_pfm66, dict) and "_fm_error" not in _pfm66 and _pfm66.get("lifecycle") not in ("INVALIDATED", "KILLED", "REJECTED", "CANCELLED"):
+            _div66 = []
+            _oa, _ob = str(fm.get("objective") or "").strip(), str(_pfm66.get("objective") or "").strip()
+            if _oa and _ob and _oa != _ob:
+                _div66.append("objective")
+            def _norm66(_x):
+                return re.sub(r"-(ravi|noema)-", "-SIDE-", json.dumps(_x, sort_keys=True, default=str))
+            if fm.get("scope") and _pfm66.get("scope") and _norm66(fm.get("scope")) != _norm66(_pfm66.get("scope")):
+                _div66.append("scope")
+            for _k66 in ("type_version", "priority"):
+                if fm.get(_k66) is not None and _pfm66.get(_k66) is not None and fm.get(_k66) != _pfm66.get(_k66):
+                    _div66.append(_k66)
+            if _div66:
+                f.append(("C66", f"paired copy {_pid66} diverges on {_div66} (same round, different contract)",
+                          "remint/repin pair on one objective/scope/version/priority, both copies"))
     out = []
     for x in f:
         if x not in out:
@@ -2244,6 +2273,32 @@ def selftest():
             ({"redo_of": "", "maker_run": "someone"}, False, "C65 non-redo exempt"),
             ({"run_kind": "production", "maker_run": "someone"}, False, "C65 production exempt")):
         chk(_nm65, any(c == "C65" for c, *_ in _a65(_mut65)) == _want65)
+    # C66 plants (pipeline-next0790): pair objective/scope/version/
+    # priority divergence flags; identical pair, dead pair, lane round
+    # and production exempt.
+    _pair66 = {"type_id": "PDF-RAISE10", "lifecycle": "PENDING", "run_kind": "test",
+               "type_version": 10, "version": 10, "priority": 7, "side": "ravi",
+               "objective": "raise unit seven " + "x" * 50,
+               "scope": {"unit": "unit-07", "aspect": "second raise"}}
+    _mine66 = dict(_pair66, side="noema")
+    def _a66(_mut, _pmut=None, _iid="PDF-RAISE10-U7-noema-R99"):
+        _fm = dict(_mine66); _fm.update(_mut)
+        _pf = dict(_pair66); _pf.update(_pmut or {})
+        return audit(_iid, _fm, {pair_id(_iid): _pf}, {"PDF-RAISE10": 10})
+    for _mut66, _pmut66, _want66, _nm66 in (
+            ({"objective": "raise unit seven wider footer " + "x" * 50}, None, True, "C66 pair objective divergence flagged"),
+            ({"scope": {"unit": "unit-07", "aspect": "third raise"}}, None, True, "C66 pair scope divergence flagged"),
+            ({"type_version": 9}, None, True, "C66 pair type_version divergence flagged"),
+            ({"priority": 8}, None, True, "C66 pair priority divergence flagged"),
+            ({}, None, False, "C66 identical pair clean"),
+            ({"objective": "other " + "x" * 50}, {"lifecycle": "INVALIDATED"}, False, "C66 dead pair exempt"),
+            ({"run_kind": "production", "objective": "other " + "x" * 50}, None, False, "C66 production exempt")):
+        chk(_nm66, any(c == "C66" for c, *_ in _a66(_mut66, _pmut66)) == _want66)
+    _lane66 = audit("OPS-LANE-WAKEUP-noema-R99",
+                    dict(_mine66, type_id="OPS-LANE-WAKEUP", objective="wake execute " + "x" * 50),
+                    {"OPS-LANE-WAKEUP-ravi-R99": dict(_pair66, type_id="OPS-LANE-WAKEUP")},
+                    {"OPS-LANE-WAKEUP": 15})
+    chk("C66 lane round exempt", not any(c == "C66" for c, *_ in _lane66))
     a = audit("R-ravi-R1", {"type_id": "PDF-ASSEMBLE", "lifecycle": "HELD", "run_kind": "test", "held_on": "",
                              "type_version": 12, "objective": "x" * 50, "caption_font": V44_FONT}, {}, tv)
     chk("C5 empty held_on", any(c == "C5" for c, *_ in a))
@@ -3918,3 +3973,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
