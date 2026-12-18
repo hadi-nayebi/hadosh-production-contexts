@@ -1,0 +1,11 @@
+session_id: 64d92f51-6568-4165-9285-72810be2aa61
+11:15:02 step 1 RUN git fetch + asks seen/open/lens + prev TLDR/resp check
+11:15:21 step 1 EXIT 0 FETCH_HEAD 70da5a130b; asks seen/open ok lens growth; prev 1059 resp missing
+11:15:21 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1114 --side ravi --claim
+11:15:43 step 2 EXIT 4 NONE claimable SKIPPED PDF-RAISE10-U10-ravi-R24 own-side SUBMITTED; resp-debt 6 oldest 20261216-0944; mint-on-empty lead-only UNIT-PDF U6/U8/U9/U10/U11
+11:15:43 step 3 RUN census lifecycle counts + owed review scan
+11:16:24 step 3 EXIT 0 census DONE 759 HELD 46 CLAIMABLE 1 noema-side IN_REVIEW 1 ravi own-side CLAIMED 1 noema PENDING 1 SUBMITTED 0
+11:16:24 step 4 RUN asks.py add kill-scan undecided PDF-RAISE10-U10-noema-R24
+11:16:55 step 4 EXIT 0 A-912
+11:16:55 DECIDE picked none allowed: no Context reviews/xrev/pass2 owed, IN_REVIEW ravi-side other lead owes
+11:16:55 step 5 RUN write TLDR 20261218-1114.md + jobcommit TLDR-1114

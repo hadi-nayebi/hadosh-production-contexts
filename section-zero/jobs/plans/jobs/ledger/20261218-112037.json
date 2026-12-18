@@ -1,0 +1,213 @@
+[
+ {
+  "job_id": "DEV-1101a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2236.lock"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "deviation round 24: re-rank, merge, glossary, note r-2236",
+  "enqueued_at": 1797610364.5924466
+ },
+ {
+  "job_id": "MANIFESTO-1100",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "manifesto/20261218-11.md"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "manifesto 11:00 streams+asks+time ledger",
+  "enqueued_at": 1797610388.2146208
+ },
+ {
+  "job_id": "MANIFESTO-1100b",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER_HISTORY.jsonl",
+   "jobs/ctx/MANIFESTO-1100b.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "time ledger history",
+  "enqueued_at": 1797610389.5886533
+ },
+ {
+  "job_id": "TLDR-1059",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1059.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "Context 1059 deadline-fallback review evidence PDF-FRESH-CHECK-U6-ravi-R49",
+  "enqueued_at": 1797610407.7710454
+ },
+ {
+  "job_id": "TLDR-1055d",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2237.lock",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint1055 note r-2237 answering n-2903..n-2906 + pipeline-stale ask A-909 + hourly rates",
+  "enqueued_at": 1797610431.5776162
+ },
+ {
+  "job_id": "TLDR-P1110",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1110.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1110 picked none caught up",
+  "enqueued_at": 1797610479.1986175
+ },
+ {
+  "job_id": "TLDR-B1108",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1108.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1108 critique R25 flagged record refused, none claimable",
+  "enqueued_at": 1797610549.405624
+ },
+ {
+  "job_id": "TLDR-1109",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1108-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1108 blocked",
+  "enqueued_at": 1797610602.7297907
+ },
+ {
+  "job_id": "TLDR-1114",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1114.session.log",
+   "hq/lane_wakeup/TestB/20261218-1113-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1113-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context wakeup 1114 picked none exit4"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 1113 accept",
+  "enqueued_at": 1797610617.1109624
+ },
+ {
+  "job_id": "TLDR-P1115",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1115.md",
+   "hq/lane_wakeup/Production/20261218-1115.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1115 picked none caught up",
+  "enqueued_at": 1797610702.5802584
+ },
+ {
+  "job_id": "LIAISON-1113",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261218-1118-2__liaison__1118.md",
+   "hq/team_ravi/liaison-20261218-1118__liaison__1118.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 11:13 n-2907 brief A-914",
+  "enqueued_at": 1797610717.017004
+ },
+ {
+  "job_id": "DASH-1117",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2238.lock",
+   "hq/inbox_ravi/r-2238.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "dashboard 11:01 peer audit note r-2238",
+  "enqueued_at": 1797610759.4135356
+ }
+]

@@ -1,0 +1,32 @@
+session_id: prod-worker-20261218-1115-c7d2
+11:16:28 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+11:16:28 step 2 EXIT 0 seen
+11:16:38 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod1115-asks-open.txt; wc -l ~/workspace/scratch/prod1115-asks-open.txt; head -5 ~/workspace/scratch/prod1115-asks-open.txt; tail -5 ~/workspace/scratch/prod1115-asks-open.txt
+11:16:38 step 3 EXIT 0 162 /home/hatch/workspace/scratch/prod1115-asks-open.txt
+11:16:49 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+11:16:49 step 4 EXIT 0 truth
+11:17:00 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1115 --side ravi --run-kind production --claim
+11:17:10 step 5 EXIT 3 kill-scan undecided PDF-RAISE10-U10-noema-R24: side=noema scanner side=ravi past kill_at 2026-12-18T16:07:44+00:00 — owner side kills its own (r-1294)
+11:17:17 step 6 RUN python3 - <<'PY'
+import pathlib,re,collections
+c=collections.Counter(); live=[]
+for p in pathlib.Path('plans/job_instances').glob('*.md'):
+ t=p.read_text(errors='ignore'); fm=t.split('---')[1] if t.startswith('---') and t.count('---')>=2 else ''
+ g=lambda k:(re.search(rf'^{k}:\s*(.*)$',fm,re.M).group(1).strip().strip(chr(39)+chr(34)) if re.search(rf'^{k}:\s*(.*)$',fm,re.M) else '')
+ lc,rk,side=g('lifecycle'),g('run_kind'),g('side')
+ c[(rk,lc)]+=1
+ if lc in ('CLAIMABLE','CLAIMED','SUBMITTED','IN_REVIEW','PENDING'): live.append((p.stem,rk,lc,side,g('claimed_by'),g('type_id') or p.stem.rsplit('-',2)[0]))
+print('production', {k[1]:v for k,v in sorted(c.items()) if k[0]=='production'})
+print('test-live', [x for x in live if x[1]!='production'])
+print('prod-live', [x for x in live if x[1]=='production'])
+PY
+11:17:21 step 6 EXIT 0 production {'CANCELLED': 5, 'DONE': 266, 'HELD': 37, 'INVALIDATED': 10, 'REJECTED': 5}
+11:17:29 step 7 RUN grep -E '^(lifecycle|run_kind|side|critique|approval|pass|held_on|claimed_by):' plans/job_instances/PDF-RAISE10-U7-ravi-R25.md plans/job_instances/PDF-RAISE10-U10-ravi-R24.md plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49-R.md plans/job_instances/PDF-RAISE10-U10-noema-R24.md; ls plans/hq/lane_wakeup/Production/20261218-1110* ; cd ~/workspace/section-zero/repo && git ls-tree -r --name-only FETCH_HEAD | grep 'lane_wakeup/Production/20261218-111' || true
+11:17:29 step 7 EXIT 0 plans/job_instances/PDF-RAISE10-U7-ravi-R25.md:lifecycle: PENDING
+11:17:37 step 8 RUN sed -n '1,80p' plans/job_instances/PDF-RAISE10-U7-ravi-R25.md | grep -A6 '^critique:'; grep -E 'exit:|a1:' plans/hq/lane_wakeup/Production/20261218-1110-resp.md
+11:17:37 step 8 EXIT 0 exit: none
+11:17:48 step 9 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp production --concept C407 --what 'repair Production 1110 resp (exit: none, a1-a3 routed, no lesson/diagnosis) with paired resp exit pass+lesson or fail+diagnosis, gates exit 0; close resp-debt 0110/0223/0446; gate resp template so exit: none cannot seal/land' --evidence 'Production 1115 lane_wake exit 3 NONE claimable resp-debt 3 oldest 20261218-0110; local 1110-resp exit: none a1-a3 routed, fresh 70da5a130ba2 has no 1110 wake files; census production DONE266 HELD37 claimable0 submitted0 test CLAIMABLE1(noema R49-R) CLAIMED1(noema R24 past kill_at) IN_REVIEW1(ravi R24) PENDING1(R25 critique pass1 clean, pass2 owed noema)'
+11:17:48 step 9 EXIT 0 A-913
+11:17:54 DECIDE picked none exit3, production caught up, no ravi review/xrev/pass2 owed; capacity to graduation support
+11:18:21 step 10 RUN python3 plans/context/jobcommit.py TLDR-P1115 'Production wakeup 1115 picked none caught up' --files plans/hq/lane_wakeup/Production/20261218-1115.md plans/hq/lane_wakeup/Production/20261218-1115.session.log plans/hq/asks.jsonl --author ravi
+11:18:22 step 10 EXIT 0 2026-12-18 11:18:22 QUEUED TLDR-P1115 catalog/done (rowless): Production wakeup 1115 picked none caught up (3 files, depth 1)

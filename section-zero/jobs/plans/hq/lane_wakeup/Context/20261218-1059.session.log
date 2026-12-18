@@ -1,0 +1,15 @@
+session_id: da7fa48d-f521-4371-94b7-08c01ae45717
+10:59:04 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens + prev TLDR read (1055, resp missing)
+11:00:01 step 1 EXIT 0 FETCH_HEAD 0a177a62c8; asks seen/open ok lens production; prev 1055 resp missing
+11:00:01 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1059 --side ravi --claim
+11:01:00 step 2 EXIT 0 REVIEW PDF-FRESH-CHECK-U6-ravi-R49 deadline-fallback, resp-debt 7, mint-on-empty lead-only
+11:01:00 step 3 RUN rerun 4 deliverable checks from instance front matter
+11:10:00 step 3 EXIT 1 blind check no result >9min (runtime restart, log empty); not repeated
+11:02:21 step 4 RUN census + sha256sum + pdfinfo/pdffonts + pdftoppm p2-p4 sample 5 verdicts
+11:04:00 step 4 EXIT 0 sha pinned, 4pp A4, PatrickHand only, sample at most 1/5 wrong (P6 generous)
+11:11:53 DECIDE instance already DONE via manifesto fallback stamp; responder must not re-stamp
+11:12:00 step 5 RUN report/status/note checks only
+11:12:10 step 5 EXIT 0 checks 2,3,4 PASS; SKIP blind rerun (no result >9min, uncertain, expensive)
+11:13:00 step 6 RUN asks.py add blind-check pace
+11:13:05 step 6 EXIT 0 A-908
+11:13:10 step 7 RUN write TLDR 20261218-1059.md + jobcommit TLDR-1059
