@@ -223,6 +223,12 @@ critique:
   verdict: flagged
   note: 'TestB2055 pass3 audit: C3 paired ravi-CAL DONE v8 pins different inputs + STANDARDS.draft.json sha differs, C9 pinned v9<current v11, C46 draft/brief/prompt sources unpinned not path+sha; sources exist (SEG-DRAFT noema DONE), priority30, calibration objective distinct, held_on empty PENDING; third identical flag after pass1 Production + pass2 sprint1822, still PENDING not invalidated/reminted v11 same-input; do not run/approve as-is'
   side: ravi
+- pass: 4
+  by: Context
+  at: '2026-12-18T02:12:08+00:00'
+  verdict: flagged
+  note: 'Context 2111 pass4: audit C3 paired ravi-CAL pins different inputs + STANDARDS sha differ, C9 pinned v9 < current v11, C46 draft.json/brief/prompt sources unpinned (no sha); sources exist on disk, partner ravi-CAL v8 DONE, this PENDING held_on empty; cannot run as same-input current-version pair, remint/repin both sides at v11'
+  side: ravi
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

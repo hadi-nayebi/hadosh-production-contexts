@@ -1,0 +1,17 @@
+session_id: 0ca1bb85-2f39-4151-b2b6-a9a109db1ab8
+21:10:14 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens + prev report list
+21:10:35 step 1 EXIT 0 fetch 4ff1971d9 asks open many lens allocation prev 2104 paired
+21:10:35 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2109 --side ravi --claim
+21:10:52 step 2 EXIT 5 critique pass3 PDF-PANEL-IMAGE-U4S1P3-noema-CAL resp-debt2 sweep-refused
+21:10:52 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U4S1P3-noema-CAL
+21:11:07 step 3 EXIT 0 audit p2 C3 paired pins differ C9 v9<v11 C46 source not locked
+21:11:07 step 4 RUN read instance+partner fm objective sources depends held
+21:11:20 step 4 EXIT 0 PENDING v9 partner DONE v8 source first3 unpinned STANDARDS sha differs
+21:11:20 DECIDE critique flagged: audit C3/C9/C46 unfixed, pair not same input/version, cannot teach clean calibration
+21:11:20 step 5 RUN jobs.py critique PDF-PANEL-IMAGE-U4S1P3-noema-CAL --pass 3 --by TestB --side ravi --verdict flagged
+21:11:36 step 5 EXIT 0 ENG-critique-21112130 queued
+21:11:36 step 6 RUN scan ravi SUBMITTED/IN_REVIEW owed reviews
+21:12:24 step 6 EXIT 0 ravi IN_REVIEW 2, no SUBMITTED, noema PENDING 1
+21:12:24 step 7 RUN asks open to warning line + write TLDR 20261217-2109.md
+21:12:30 step 7 EXIT 0 TLDR written warn 68 repeated asks
+21:12:30 step 8 RUN jobcommit TLDR-B2109 TLDR+session log

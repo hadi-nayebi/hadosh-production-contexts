@@ -1,0 +1,50 @@
+[
+ {
+  "job_id": "ENG-critique-21120832",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-PANEL-IMAGE-U4S1P2-noema-CAL",
+  "enqueued_at": 1797559929.1168084
+ },
+ {
+  "job_id": "TLDR-B2109",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-2109.md",
+   "hq/lane_wakeup/TestB/20261217-2109.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2109 critique pass3 flagged PDF-PANEL-IMAGE-U4S1P3-noema-CAL",
+  "enqueued_at": 1797559950.865054
+ },
+ {
+  "job_id": "SWEEP-2113",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261217-2110__context__2110.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
