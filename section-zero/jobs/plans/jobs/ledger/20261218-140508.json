@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "MANIFESTO-1403",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/manifesto-20261218-1403__manifesto__1403.md",
+   "manifesto/20261218-14.md"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 14:00 stars53 DONE777 ready0/0 A-972/A-973",
+  "enqueued_at": 1797620589.557657
+ },
+ {
+  "job_id": "TLDR-1403",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1403.md",
+   "hq/lane_wakeup/Context/20261218-1403.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup picked-none",
+  "enqueued_at": 1797620685.8065634
+ },
+ {
+  "job_id": "SWEEP-1405",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1359-resp.md",
+   "hq/team_ravi/production-20261218-1402__production__1402.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
