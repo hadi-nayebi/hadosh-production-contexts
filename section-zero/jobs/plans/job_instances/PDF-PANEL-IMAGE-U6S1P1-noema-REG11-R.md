@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R
 type_version: 13
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION/quality round REG11 (graduated PDF-PANEL-IMAGE re-tested at current type v13, first v13 round; run_kind test, no star, accept_output false). Input: unit-06 S1 P1 brief + prompt from
   DONE PDF-SEG-DRAFT-U6S1-ravi-PROD (beat B057), identical both sides. Why now: PDF-FRESH-CHECK-U6 R49 pair DONE on raised PDF sha 10ad5e30f6e6 (done 0.462 ravi / 0.452 noema-R) fails P1 on both sides with
@@ -275,6 +275,7 @@ history:
 - 2026-12-18T20:08:51+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 - '2026-12-18T20:38:17+00:00 IN_REVIEW->IN_REVIEW review reassigned ravi-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-18T20:05:39+00:00, age 33m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-18T21:35:39+00:00 IN_REVIEW->DONE
 claimed_by: TestB-1501
 claimed_at: '2026-12-18T20:02:42+00:00'
 kill_at: '2026-12-18T20:22:42+00:00'
@@ -292,6 +293,14 @@ reassigned_from: ravi-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-18T20:05:39+00:00, age 33m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-18T20:38:17+00:00'
+reviewed_at: '2026-12-18T21:35:39+00:00'
+reviewed_by_fallback: sprint1630 after ?m deadline
+review_wait_minutes: 90.0
+review:
+  by: ravi-sprint1630
+  verdict: 'yes'
+  evidence: 'checks 5/5 rerun green sprint1630; plate viewed: dark void, three plain axes one origin, houseboat+cutter nearly touching, no baked text/collage/grid; provenance sha matches plate'
+  at: '2026-12-18T21:35:39+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

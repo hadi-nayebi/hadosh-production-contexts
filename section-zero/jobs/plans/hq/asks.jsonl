@@ -6346,3 +6346,13 @@
 {"ev": "add", "id": "A-1007", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "allocation", "what": "reallocate idle Production lane capacity to direct unit-PDF production per Hadi 2026-12-18 16:06-16:20 (PDFs direct when machinery fails), or mint claimable direct-PDF jobs for this lane", "evidence": "Production 1621 lane_wake exit3 NONE claimable, production DONE266 HELD37 claimable0 submitted0, only review offered REG11-R ineligible for this lane; AGENTS.md 16:06-16:20 ruling landed while lane idles picked-none", "concept": "C425", "ts": "2026-12-18T21:26:38Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T21:26:45Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T21:26:45Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T21:29:57Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T21:29:57Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T21:32:15Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-18T21:32:16Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T21:32:46Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T21:32:46Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-18T21:33:09Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T21:34:16Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T21:34:50Z"}
+{"ev": "add", "id": "A-1008", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "truth", "what": "fix mint_critique audit C3 to accept a redo (-R) that completes a pair whose other-side copy is already DONE on identical input, instead of flagging no paired copy <other>-R", "evidence": "Production 1629 audit PDF-SEG-CONTEXT-U11S4-noema-REG18-R p1 C3:no paired copy ravi-REG18-R, but ravi REG18 DONE identical 3 pins, redo of KILLED noema REG18; pass2 clean recorded ENG-critique-16340209", "concept": "C430", "ts": "2026-12-18T21:35:33Z"}
