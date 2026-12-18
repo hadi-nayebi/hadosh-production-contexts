@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "CLAIM-TestB-1414",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-PANEL-IMAGE-U6S1P1-ravi-REG11 by TestB-1414 before work",
+  "enqueued_at": 1797621278.9865327
+ },
+ {
+  "job_id": "SWEEP-1415",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-1412__context__1412.md",
+   "hq/team_ravi/production-20261218-1412__production__1412.md",
+   "hq/team_ravi/testb-20261218-1412__testb__1412.md"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
