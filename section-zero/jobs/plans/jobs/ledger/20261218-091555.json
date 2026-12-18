@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-B0913",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0913.md",
+   "hq/lane_wakeup/TestB/20261218-0913.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0913 wakeup picked none exit4",
+  "enqueued_at": 1797603323.8262446
+ },
+ {
+  "job_id": "LIAISON-0913",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261218-0915-2__liaison__0915.md",
+   "hq/team_ravi/liaison-20261218-0915__liaison__0915.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 09:13 brief+audit+asks",
+  "enqueued_at": 1797603335.0007293
+ },
+ {
+  "job_id": "SWEEP-0915",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0911-resp.md",
+   "hq/team_ravi/production-20261218-0913__production__0913.md",
+   "hq/team_ravi/testb-20261218-0913__testb__0913.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
