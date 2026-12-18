@@ -1,0 +1,34 @@
+[
+ {
+  "job_id": "CLAIM-Context-0352",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R38.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U9-ravi-R38 by Context-0352 before work",
+  "enqueued_at": 1797584020.6823123
+ },
+ {
+  "job_id": "SWEEP-0354",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0351__context__0351.md",
+   "hq/team_ravi/context-20261218-0352__context__0352.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

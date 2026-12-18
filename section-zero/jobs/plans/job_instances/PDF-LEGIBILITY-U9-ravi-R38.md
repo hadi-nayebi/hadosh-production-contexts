@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U9-ravi-R38
 type_version: 17
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'LEGIBILITY test round 38 unit-09 at v17, ravi side: judge assembled PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf sha256 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71,
   DONE producer; per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 11 lettered panels 4 pages. aspect: reading order at phone width balloon sequence eye path page turns (distinct R34). Same
@@ -157,8 +157,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-0352
+claimed_at: '2026-12-18T08:53:39+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -234,18 +234,24 @@ critique:
   by: ravi-refill0336
   at: '2026-12-18T08:47:18+00:00'
   verdict: clean
-  note: 'pass1 refill0336 two iterations + remint: R36/R37 invalidated batch flaw input_space aspect stale (demand duplicate); this remint sets input_space aspect distinct, audit p0 clean, identical input_sha pair, deps DONE, pins current. Pass2 owed noema.'
+  note: 'pass1 refill0336 two iterations + remint: R36/R37 invalidated batch flaw input_space aspect stale (demand duplicate); this remint sets input_space aspect distinct, audit p0 clean, identical input_sha
+    pair, deps DONE, pins current. Pass2 owed noema.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next0305
   at: '2026-12-18T08:52:24+00:00'
   verdict: clean
-  note: 'pass2 noema targeted CLEAN: PDF-LEGIBILITY-U9-ravi-R38 pri2 v17 ravi-minted; identical input_sha 5fcf935ca4d8 both copies same source/scope/panel_ids (objective side word only), source pins 8/8 oid exact fresh (STANDARDS.draft 639904e5 current), deps ASSEMBLE-U9-ravi-REG6 DONE record pdf_sha 77d63727 bound + SEG-IMAGE U9S1-R3/S2-S5 PROD DONE, panel_ids 11 lettered 4 pages, chain_makers filled maker TestB-1700, targets side-disjoint absent fresh, held_on empty, pass1 clean present, no MISSING, skill_sha db4120f88ba2 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  note: 'pass2 noema targeted CLEAN: PDF-LEGIBILITY-U9-ravi-R38 pri2 v17 ravi-minted; identical input_sha 5fcf935ca4d8 both copies same source/scope/panel_ids (objective side word only), source pins 8/8
+    oid exact fresh (STANDARDS.draft 639904e5 current), deps ASSEMBLE-U9-ravi-REG6 DONE record pdf_sha 77d63727 bound + SEG-IMAGE U9S1-R3/S2-S5 PROD DONE, panel_ids 11 lettered 4 pages, chain_makers filled
+    maker TestB-1700, targets side-disjoint absent fresh, held_on empty, pass1 clean present, no MISSING, skill_sha db4120f88ba2 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
   side: noema
 history:
 - 2026-12-18T08:46:12+00:00 PLANNED->PENDING minted
 - 2026-12-18T08:52:24+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0305
+- 2026-12-18T08:53:39+00:00 CLAIMABLE->CLAIMED by Context-0352
 held_since: ''
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-18T09:13:39+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
