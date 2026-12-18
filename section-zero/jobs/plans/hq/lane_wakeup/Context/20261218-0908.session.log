@@ -1,0 +1,16 @@
+session_id: ctxw-20261218-0908-a7f3
+09:09:21 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+09:09:22 step 1 EXIT 0 fetch done, head above
+09:09:33 DECIDE fetch exit128 shallow.lock held by concurrent git; step1 EXIT line corrected here, retry fetch once before claim
+09:09:33 step 2 RUN git fetch retry + asks seen/open/lens
+09:09:48 step 2 EXIT 0 FETCH_HEAD d4a2bee453, asks seen ok, lens truth
+09:09:48 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+09:09:48 step 3 EXIT 0 open asks saved scratch
+09:09:54 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0908 --side ravi --claim
+09:10:18 step 4 EXIT 4 NONE claimable, all SKIPPED side/own-side, resp-debt 6
+09:10:18 step 5 RUN census lifecycles + IN_REVIEW/SUBMITTED/CLAIMABLE/PENDING list
+09:10:18 step 5 EXIT 0 census above
+09:10:59 step 6 RUN write TLDR plans/hq/lane_wakeup/Context/20261218-0908.md
+09:10:59 step 6 EXIT 0 TLDR written
+09:10:59 step 7 RUN python3 plans/context/jobcommit.py TLDR-0908 wakeup --files TLDR session.log --author ravi
+09:11:08 step 7 EXIT 0 QUEUED TLDR-0908 depth 2

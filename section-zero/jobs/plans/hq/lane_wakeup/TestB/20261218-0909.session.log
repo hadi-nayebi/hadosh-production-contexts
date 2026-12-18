@@ -1,0 +1,9 @@
+session_id: 5d67c773-bab6-40f5-9b35-a28a65130d8d
+09:09:10 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + asks.py seen/open/lens --job sz-testb-lane-tldr
+09:09:37 step 1 EXIT 0 FETCH_HEAD d4a2bee4 batch 09:09:07; asks open 102 oldest A-37 age 503 runs; lens production
+09:09:40 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0909 --side ravi --claim
+09:09:48 step 2 EXIT 4 NONE claimable; 5 UNIT-PDF mint-on-empty lead-only left, 1 noema-side SKIPPED, ravi-R43/R45 own-side IN_REVIEW awaiting other-side cross-review
+09:10:15 step 3 RUN grep lifecycle SUBMITTED/IN_REVIEW/PENDING plans/job_instances/*.md
+09:10:20 step 3 EXIT 0 only ravi-R43/R45 IN_REVIEW (other side owes xrev); PENDING pass-2 pairs FRESH-CHECK-U6 R48 + LEGIBILITY-U10 R49; R46 DONE
+DECIDE picked none is repeat A-720/A-37/A-614, no new ask minted; pass-2 pairs listed for agent stream 2
+09:10:40 step 4 RUN write TLDR 20261218-0909.md + jobcommit TLDR-B0909 --author ravi
