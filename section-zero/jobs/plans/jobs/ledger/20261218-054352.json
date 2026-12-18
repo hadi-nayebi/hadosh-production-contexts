@@ -1,0 +1,34 @@
+[
+ {
+  "job_id": "ENG-critique-05424886",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-RAISE10-U9-noema-R20.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-RAISE10-U9-noema-R20",
+  "enqueued_at": 1797590569.0012834
+ },
+ {
+  "job_id": "SWEEP-0543",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0535-resp.md",
+   "hq/team_ravi/production-20261218-0540__production__0540.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
