@@ -1,0 +1,12 @@
+session_id: prod-worker-20261217-2154-82ee572d
+21:54:41 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; head OPS-LANE-WAKEUP.md
+21:54:45 step 1 EXIT 0 fetch ok f8e5c13fa, type v15 read
+21:54:50 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2154 --side ravi --run-kind production --claim
+21:55:01 step 2 EXIT 4 NONE claimable, 1 skip OPS-LANE-WAKEUP-noema-R8, blocked own 2, kill-scan 4 noema, WARN unreadable x10 unique
+21:55:10 step 3 RUN cat 20261217-2151.md + -resp.md; asks.py seen/open/lens --job sz-prod-lane-tldr
+21:55:11 step 3 EXIT 0 previous caught up; lens truth
+21:55:28 step 4 RUN asks.py seen/open to scratch; front-matter pool scan
+21:55:28 step 4 EXIT 0 production 261 DONE 37 HELD 0 claimable/submitted/blocked; 48 open asks
+21:55:40 step 5 RUN CAL3 lifecycle grep
+21:55:53 step 6 EXIT 0 8 CAL3 PENDING, pass2 eligibility unverified
+21:55:55 DECIDE production caught up, no MINT ask, capacity to graduation; reviews owed listed for agent
