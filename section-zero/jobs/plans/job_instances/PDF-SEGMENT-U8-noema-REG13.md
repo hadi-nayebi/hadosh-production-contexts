@@ -97,7 +97,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U8-noema-REG13
 type_version: 16
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG13 (graduated PDF-SEGMENT re-tested at the current type version v16; run_kind test, no star, accept_output false, output not accepted into production; a FAIL reopens the
   type as a proposal to Noema). Input: unit-08 locked transcript + compartment; no SEGMENT regression round has ever run on unit-08 (earlier REG rounds: U7 REG1, U6 REG2, U11 REG3, U13 REG4, U12 REG5/REG7,
@@ -158,8 +158,15 @@ critique:
   verdict: clean
   note: 'pass1 minting side (critiqued twice: mint_critique audit p0 clean + manual pair read): clean remint of D19-flagged pair after TLDR-2016b mint skill-pin gate; skill_path+skill_sha b0499f58 pinned at mint, equal both copies; pair input_sha 13192b2a identical; source pins rehashed at clone, deps DONE producers, targets side-disjoint, minted_by ravi, accept_output false. Pass 2 owed by noema.'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next2220
+  at: '2026-12-18T01:37:29+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted: repinned SEGMENT U8 REG13 pair (REG11 empty-skill flagged n-2699, REG12 pass1 C54 flagged superseded) pri11; pair identical input_sha a13192b2, equal non-empty skill_sha cb0499f58e8d verified sha256 of landed skill file both copies D19, source pins 3/3 exact fresh (compartment unit-08, locked transcript, standards), deps none, targets side-disjoint own-instance folders, type v16, accept_output false regression no star, pass1 clean both, no MISSING; inputs ready'
+  side: noema
 history:
 - 2026-12-18T01:26:45+00:00 PLANNED->PENDING minted
+- 2026-12-18T01:37:29+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next2220
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments
