@@ -1,0 +1,45 @@
+[
+ {
+  "job_id": "TLDR-0233",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0233-resp.md",
+   "hq/lane_wakeup/Context/20261218-0233-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-0233.md",
+   "hq/lane_wakeup/Context/20261218-0233.session.log",
+   "hq/lane_wakeup/TestB/20261218-0232-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0232-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 189,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 0233 picked none",
+   "catalog/done: Context lane response 0233"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0232 accept",
+  "enqueued_at": 1797579371.8362684
+ },
+ {
+  "job_id": "TLDR-P0232",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0232.md",
+   "hq/lane_wakeup/Production/20261218-0232.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0232 wakeup picked none caught up resp-debt 2",
+  "enqueued_at": 1797579388.7826765
+ }
+]

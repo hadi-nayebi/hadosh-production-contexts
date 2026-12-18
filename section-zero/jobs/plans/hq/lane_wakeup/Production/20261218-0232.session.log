@@ -1,0 +1,32 @@
+session_id: prod-20261218-0232-84d64c82
+02:31:59 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py
+02:31:59 step 1 EXIT 0 both present
+02:32:00 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v15
+02:32:00 step 2 EXIT 0 read
+02:32:10 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+02:32:13 step 3 EXIT 0 FETCH_HEAD 64d69d5ca7
+02:32:29 step 4 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20
+02:32:29 step 4 EXIT 0 previous 20261218-0226 paired resp present
+02:32:40 step 5 RUN cat plans/hq/lane_wakeup/Production/20261218-0226.md and -resp.md
+02:32:40 step 5 EXIT 0 prior picked none caught up, resp-debt 0110, xrev R12 stamped in resp
+02:33:01 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0232 --side ravi --run-kind production --claim
+02:33:18 step 6 EXIT 3 lane_wake claim (see output in TLDR)
+02:33:37 step 7 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+02:33:37 step 7 EXIT 0 python3
+02:33:37 step 8 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+02:33:38 step 8 EXIT 0 python3
+02:33:38 step 9 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+02:33:38 step 9 EXIT 0 python3
+02:33:53 step 10 RUN python3 recount production instances + unpaired Production wakes
+02:33:54 step 10 EXIT 0 recount done
+02:34:25 step 11 RUN grep lifecycle/claimed_by/kill plans/job_instances/OPS-LANE-RESPOND-noema-R14-R2.md
+02:34:26 step 11 EXIT 0 R14-R2 state read
+02:34:41 step 12 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind LANE --resp communication --concept C276 --what "Close Production resp-debt 20261218-0223 with paired OPS-LANE-RESPOND response" --evidence "Production 0232 lane_wake exit 3 ESCALATION resp-debt debt=2 oldest 20261218-0110; unpaired 0110 and 0223, 0223-resp.md absent"
+02:34:41 step 12 EXIT 0 ask add
+02:34:50 DECIDE production caught up (0 claimable, held calibration/graduation) so no MINT ask; capacity to graduation/resp-debt closure
+02:34:55 DECIDE kill-scan undecided R14-R2 is CLAIMABLE unclaimed, owner-side scanner note only, no new ask; 0223 resp-debt gets A-704
+02:35:17 step 13 RUN write plans/hq/lane_wakeup/Production/20261218-0232.md
+02:35:17 step 13 EXIT 0 TLDR written
+02:35:58 step 14 RUN validate TLDR bound lines once each and picked-none stamps shape; count log RUN/DECIDE
+02:35:58 step 14 EXIT 0 bound lines once, stamps ok, RUN 14 DECIDE 2
+02:35:58 DECIDE queue TLDR-P0232 via jobcommit with TLDR, session log, asks.jsonl (A-704 added)

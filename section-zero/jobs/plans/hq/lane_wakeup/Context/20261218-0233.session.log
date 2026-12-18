@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261218-0233-68888-79225
+02:33:45 step 1 RUN git fetch muse/sz-jobs
+02:33:45 step 1 EXIT 0 head b0d6c7889c
+02:33:56 step 2 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+02:33:56 step 2 EXIT 0 open lines 106 lens above
+02:34:03 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0233 --side ravi --claim
+02:34:23 step 3 EXIT 3 see ctx-wake
+02:34:39 step 4 RUN grep lifecycle census plans/job_instances
+02:34:39 step 4 EXIT 0 census above
+02:35:58 step 5 DECIDE picked none honest exit3 no SUBMITTED/IN_REVIEW owed 2 PENDING ravi awaiting other-side pass2 mint-on-empty lead-only repeat A-301
+02:35:58 step 6 RUN build TLDR 20261218-0233 with asks/lens
+02:35:58 step 6 EXIT 0 TLDR built
+02:36:09 step 7 RUN python3 plans/context/jobcommit.py TLDR-0233 --files TLDR session asks
+02:36:11 step 7 EXIT 0 queued TLDR-0233

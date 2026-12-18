@@ -4388,3 +4388,7 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T07:33:45Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T07:33:56Z"}
 {"ev": "add", "id": "A-704", "job": "sz-prod-lane-tldr", "kind": "LANE", "resp": "communication", "what": "Close Production resp-debt 20261218-0223 with paired OPS-LANE-RESPOND response (exit + lesson/diagnosis) so debt returns to the A-699 0110 item only", "evidence": "Production 0232 lane_wake exit 3 ESCALATION resp-debt debt=2 oldest 20261218-0110; unpaired wakes 20261218-0110 and 20261218-0223, 0223-resp.md absent locally", "concept": "C276", "ts": "2026-12-18T07:34:41Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T07:36:36Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "growth", "ts": "2026-12-18T07:36:37Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T07:37:01Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T07:37:01Z"}
