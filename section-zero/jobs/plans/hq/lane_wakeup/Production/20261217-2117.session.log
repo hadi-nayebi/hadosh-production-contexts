@@ -1,0 +1,20 @@
+session_id: prod-worker-20261217-2117-a7f3
+21:17:34 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; ls -t plans/hq/lane_wakeup/Production | head -20
+21:17:35 step 1 EXIT 0 fetched; prev reports listed
+21:17:44 step 2 RUN git fetch retry + cat prev 2114 wake+resp
+21:17:45 step 2 EXIT 0 fetch retried; prev pair read
+21:17:55 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+21:17:56 step 3 EXIT 0 asks seen/open/lens done
+21:18:02 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2117 --side ravi --run-kind production --claim
+21:18:07 step 4 EXIT 4 lane_wake output in scratch/prod2117-lanewake.txt
+21:18:19 step 5 RUN python scan job_instances lifecycle/run_kind counts + prev pair gates
+21:18:19 step 5 EXIT 0 scan + prev gates done
+21:18:26 step 6 RUN grep -h ^lifecycle: plans/job_instances/*.md | sort | uniq -c; grep -l ^lifecycle:.SUBMITTED etc
+21:18:26 step 6 EXIT 0 lifecycle census done
+21:18:50 step 7 RUN head -60 UNIT-PDF-U6-ravi-R2 + OPS-LANE-WAKEUP-noema-R8 fm grep
+21:18:50 step 7 EXIT 0 claimable fm read
+21:19:12 step 8 RUN write 20261217-2117.md TLDR (python, asks ages parsed)
+21:19:12 step 8 EXIT 0 TLDR written
+21:19:12 DECIDE caught up, no new ask: duplicates A-135/A-543/A-549 open
+21:19:19 step 9 RUN python3 plans/context/jobcommit.py TLDR-P2117 "Production wake 2117 picked none caught up" --files plans/hq/lane_wakeup/Production/20261217-2117.md plans/hq/lane_wakeup/Production/20261217-2117.session.log --author ravi
+21:19:20 step 9 EXIT 0 jobcommit done

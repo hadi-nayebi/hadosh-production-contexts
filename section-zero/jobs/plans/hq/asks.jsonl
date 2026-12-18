@@ -3773,3 +3773,5 @@
 {"ev": "add", "id": "A-577", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "Hadi 21:14 progress question not shared with Noema", "evidence": "share_hadi check 7689654e-9d59-4333-aa8a-75519f603379 UNSHARED; HADI_SHARED tail 18:28 r-2030", "concept": "C247", "ts": "2026-12-18T02:17:43Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T02:17:55Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T02:17:56Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T02:19:44Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T02:19:44Z"}

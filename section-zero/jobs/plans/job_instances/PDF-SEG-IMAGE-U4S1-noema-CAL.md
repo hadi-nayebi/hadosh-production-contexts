@@ -193,6 +193,12 @@ critique:
   verdict: flagged
   note: 'audit HELD p0 C46: 9/13 sources unpinned (draft.json, P1-P4.png, P1-P4.provenance.txt no sha); deps PANEL-IMAGE U4S1P1-P4-noema-CAL all PENDING stale v9 superseded by CAL2 (A-492 class), panel files absent; ravi pair DONE v11 on different per-side inputs; standards pin 903f9070 vs actual 51d0bd76; type v12 current, calibration objective distinct vs approved U4 p2 but cannot run until CAL2 panel chain DONE and sources pinned'
   side: ravi
+- pass: 2
+  by: ravi-sprint2106
+  at: '2026-12-18T02:19:59+00:00'
+  verdict: flagged
+  note: 'pass2 audit2106: C46 sources unpinned (draft.json + P1-P4 png/provenance path-only, no sha) so input identity not locked; HELD on CAL producers; fix = repin every source {path,sha} both copies or remint, never clean-pass'
+  side: ravi
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

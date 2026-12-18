@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-2115",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2115-resp.md",
+   "hq/lane_wakeup/Context/20261217-2115-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2115",
+  "enqueued_at": 1797560358.1042554
+ },
+ {
+  "job_id": "TLDR-P2117",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2117.md",
+   "hq/lane_wakeup/Production/20261217-2117.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wake 2117 picked none caught up",
+  "enqueued_at": 1797560360.9363291
+ },
+ {
+  "job_id": "ENG-critique-02195910",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U4S1-noema-CAL.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-IMAGE-U4S1-noema-CAL",
+  "enqueued_at": 1797560400.4651651
+ }
+]
