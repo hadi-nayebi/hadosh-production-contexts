@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "BLOCKED-0328",
+  "author": "ravi",
+  "files": [
+   "core/jobs/blocked_census.py",
+   "hq/inbox_ravi/_alloc/r-2158.lock",
+   "hq/inbox_ravi/r-2158.md",
+   "job_types/_plan_jobs/PDF-CONSOLIDATE-proposal.md"
+  ],
+  "deletes": [],
+  "lines_added": 416,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "blocked census gate + PDF-CONSOLIDATE proposal + r-2158",
+  "enqueued_at": 1797582589.271391
+ },
+ {
+  "job_id": "TLDR-0328",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0328.md",
+   "hq/lane_wakeup/Context/20261218-0328.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 152,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 0328 picked none exit4 mint starved A-729",
+  "enqueued_at": 1797582601.5682237
+ },
+ {
+  "job_id": "SWEEP-0330",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0322-resp.md",
+   "hq/team_ravi/context-20261218-0328__context__0328.md",
+   "hq/team_ravi/production-20261218-0328__production__0328.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

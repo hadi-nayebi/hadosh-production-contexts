@@ -1,0 +1,17 @@
+session_id: sz-ctx-worker-20261218-0328
+03:28:02 step 1 RUN git fetch muse/sz-jobs + ls lane files
+03:28:02 step 1 EXIT 0 fetch ok, files exist
+03:28:23 step 2 RUN asks.py seen/open/lens + ls previous wakeup
+03:28:23 step 2 EXIT 0 asks+previous listed
+03:28:36 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0328 --side ravi --claim
+03:28:46 step 3 EXIT 4 lane_wake claim output in scratch
+03:28:55 step 4 RUN census lifecycles + owed reviews
+03:28:55 step 4 EXIT 0 census done
+03:29:27 step 5 RUN asks.py add MINT picked-none
+03:29:27 step 5 EXIT 0 ask added
+03:29:48 step 6 RUN write TLDR 20261218-0328.md
+03:29:48 step 6 EXIT 0 TLDR written
+03:30:00 DECIDE picked-none exit4 is mint fault, register A-729 repeat A-728
+03:30:00 BLOCKED step3 no ravi-side claimable, only noema REG1 + lead-only mint-on-empty
+03:30:00 step 7 RUN jobcommit TLDR-0328
+03:30:01 step 7 EXIT 0 jobcommit queued TLDR-0328
