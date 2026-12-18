@@ -1,0 +1,13 @@
+session_id: prod-worker-20261218-0632-a1
+06:32:17 step 1 RUN git fetch muse/sz-jobs (repo) + read OPS-LANE-WAKEUP v15 + plans AGENTS
+06:32:21 step 1 EXIT 0 fetch ok head 35edf08d8a; type read
+06:33:00 step 2 RUN asks.py seen/open/lens --job sz-prod-lane-tldr; read 0629 TLDR+resp
+06:33:00 step 2 EXIT 0 seen/open/lens ok; 0629 resp exit none routed (finding)
+06:32:45 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0632 --side ravi --run-kind production --claim
+06:33:01 step 3 EXIT 4 NONE claimable; skipped PDF-ASSEMBLE-U7-noema-REG7 side noema; resp-debt 3 oldest 20261218-0110
+DECIDE production caught up, no MINT ask; owed reviews listed for PART B (multitasking b)
+06:33:05 step 4 RUN census production + owed-review instance states
+06:33:20 step 4 EXIT 0 production DONE266 HELD37 claimable0 submitted0; PDF-RAISE10-U6-ravi-R21 SUBMITTED; OPS-LANE-RESPOND-noema-R7-R DONE; PDF-ASSEMBLE-U7-ravi-REG7 PENDING critique pass1 only
+06:33:26 step 5 RUN asks.py add WORKER communication C407 (0629 resp exit none + stamp owed)
+06:33:26 step 5 EXIT 0 A-801
+06:34:00 step 6 RUN write TLDR 20261218-0632.md + jobcommit TLDR-P0632
