@@ -1,0 +1,16 @@
+session_id: 8cfc619a-a0a5-44f1-850a-cad16a704e9e
+12:18:45 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; read OPS-LANE-WAKEUP v15 + previous TestB 1216 TLDR/resp
+12:18:55 step 1 EXIT 0 fresh head 7555e21dab batch 12:18:21; previous 1216 paired resp exists
+12:18:55 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1218 --side ravi --claim
+12:19:02 step 2 EXIT 0 kill-scan undecided PDF-RAISE10-U7-noema-R25: side=noema scanner side=ravi past kill_at 2026-12-18T17:18:36+00:00 — owner side kills its own (r-1294) [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none MINT-ON-EMPTY queue UNIT-PDF-U6-ravi-R1
+12:19:10 step 3 RUN read instance PDF-RAISE10-U8-noema-R26 fm + submit + type PDF-RAISE10
+12:20:00 step 3 EXIT 0 IN_REVIEW side_review yes noema-pipeline-next0845, submit score_rise 5.15, raise file 4 lines; new PDF+build.log in fresh git FETCH_HEAD but absent locally (sync lag), partner ravi-R26 DONE
+12:20:00 step 4 RUN extract PDF+build.log blobs from FETCH_HEAD to scratch; rerun 5 deliverable checks (gate/maker/score/changes/note) + readers
+12:21:47 step 4 EXIT 0 gate/maker/score/changes/note all exit 0 (score on FETCH_HEAD blobs, sha b9c80d5d matches seal); readers exit 1 only pdf_fresh_check globbing, known H-PDF-READER-PIN
+12:21:47 step 5 RUN asks seen/open/lens; queue counts; DECIDE verdict evidence yes for agent stamp
+12:21:47 DECIDE cross-review evidence supports yes: 5/5 checks, rise 5.15 to 78.75 under cap 79, 4 cited change lines, partner ravi-R26 DONE same input, side_review yes non-maker; worker does not stamp
+12:21:47 step 5 EXIT 0 asks 109 REPEATED oldest A-37 543 runs/2471m, lens growth; CLAIMABLE 0 SUBMITTED 0 IN_REVIEW 1 (this)
+12:22:06 step 6 RUN write TLDR plans/hq/lane_wakeup/TestB/20261218-1218.md
+12:22:06 step 6 EXIT 0 TLDR written
+12:22:14 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1218 "TestB 1218 cross-review PDF-RAISE10-U8-noema-R26" --files plans/hq/lane_wakeup/TestB/20261218-1218.md plans/hq/lane_wakeup/TestB/20261218-1218.session.log --author ravi
+12:22:15 step 7 EXIT 0 jobcommit TLDR-B1218 queued-or-refused as printed
