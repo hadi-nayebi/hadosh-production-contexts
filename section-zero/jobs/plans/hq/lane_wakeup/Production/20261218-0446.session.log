@@ -1,0 +1,31 @@
+session_id: prod-worker-20261218-0446-233517
+04:46:38 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs; git -C ~/workspace/section-zero/repo rev-parse --short=10 FETCH_HEAD; read prev 0442 wakeup+resp
+04:46:41 step 1 EXIT 0 fresh head above; prev 0442 resp exit none routed
+04:46:46 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+04:46:46 step 2 EXIT 0 seen saved
+04:46:49 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0446 --side ravi --run-kind production --claim
+04:47:02 step 3 EXIT 5 lane_wake output in scratch/prod0446-lane.txt
+04:47:29 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+04:47:29 step 4 EXIT 0 asks open saved; lens exit 0
+04:47:35 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-RAISE10-U8-ravi-R17
+04:47:36 step 5 EXIT 0 audit saved
+04:47:42 step 6 RUN read PDF-RAISE10-U8-ravi-R17 front matter + partner noema-R17
+04:47:42 step 6 EXIT 0 instance read
+04:47:49 step 7 RUN verify R17 deps lifecycles + source paths exist + target absent
+04:47:49 step 7 EXIT 0 deps/sources checked, target absent as expected
+04:48:07 step 8 RUN production+test census, held breakdown, resp-debt ls, 4 review lifecycles
+04:48:07 step 8 EXIT 0 census printed
+04:48:17 step 9 RUN census redo full front matter (step8 truncated read)
+04:48:17 step 9 EXIT 0 census printed
+04:48:23 step 10 RUN python3 plans/core/jobs/jobs.py run-checks PDF-FRESH-CHECK-U8-noema-R39
+04:49:09 step 10 EXIT 0 PDF-FRESH-CHECK-U8-noema-R39 run-checks
+04:49:09 step 10 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U9-noema-R38
+04:49:10 step 10 EXIT 0 PDF-LEGIBILITY-U9-noema-R38 run-checks
+04:49:10 step 10 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-CONTEXT-U11S6-noema-REG17
+04:49:10 step 10 EXIT 1 PDF-SEG-CONTEXT-U11S6-noema-REG17 run-checks
+04:49:10 step 10 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-DRAFT-U7S1-noema-REG1
+04:49:11 step 10 EXIT 1 PDF-SEG-DRAFT-U7S1-noema-REG1 run-checks
+04:49:20 step 11 RUN asks.py add WORKER repair 0442 resp + stamp offered reviews
+04:49:20 step 11 EXIT 0 ask added
+04:49:59 DECIDE picked none caught up; critique R17 pass1 already clean, pass2 non-minting; reviews R39/R38 GREEN REG17/SEG-DRAFT FAIL; 0442 resp exit none
+04:50:07 step 12 RUN python3 plans/context/jobcommit.py TLDR-P0446 wakeup --files plans/hq/lane_wakeup/Production/20261218-0446.md plans/hq/lane_wakeup/Production/20261218-0446.session.log plans/hq/asks.jsonl --author ravi
