@@ -2496,11 +2496,11 @@
    "definition": "Hadi is a gate only where his answer feeds many jobs: PDF stamps, story, visual grammar.",
    "source": "Hadi 2026-12-14 13:04",
    "where": "STAMP80/FINAL100",
-   "status": "IMPLEMENTED",
-   "evidence": "rule; gate types exist; rechecked 2026-12-16 22:38 fresh git 14e4b48eb + glossary_link no failures since 21:38 + newest commits sampled (review_deadline, WAKEUP dual-accept), status unchanged; rechecked 2026-12-17 06:36 fresh git b4d794cf7, prose evidence only, status holds; rechecked 2026-12-17 09:36 fresh git be3f26103 + glossary_link no failures since 13:39Z + newest lane runs sampled (Production 0933 picked none exit 4, ravi claimable-ahead 0/0 in PIPELINE 09:53Z), status holds; rechecked 2026-12-17 13:36 fresh git 3010cc5e0 + glossary_link no failures since 17:37Z + PIPELINE 17:42Z sampled (claimable ravi 0/0 noema 2/2, review overdue 1), status holds; rechecked 2026-12-17 18:36 fresh git a3231b43e batches landing minutely, PIPELINE.md stale 20:28Z stars 38/505 (sprint 18:02 says 40), glossary_link no failures since 22:36Z, status holds",
+   "status": "PARTIAL",
+   "evidence": "regressed 2026-12-17 20:36 fresh git 3b8f25d0a: PDF-FRESH-CHECK-U8-noema-R17 BLOCKED 2026-12-18T01:04:16Z blind gate chain_makers omits makers, glossary_link since last run; no later pass sampled",
    "aliases": "",
    "id": "C178",
-   "last_checked": "2026-12-17T18:40"
+   "last_checked": "2026-12-17T20:37"
   },
   {
    "term": "Held job names its input",

@@ -1,0 +1,88 @@
+session_id: worker-20261217-2035-ctx-a7f3
+20:35:58 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+20:36:01 step 1 EXIT 0 294e288ad
+20:36:06 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx2035-asks-open.txt; echo asks_open_exit:$?; wc -l ~/workspace/scratch/ctx2035-asks-open.txt; head -n 5 ~/workspace/scratch/ctx2035-asks-open.txt
+20:36:07 step 2 EXIT 0 seen
+20:36:11 step 3 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+20:36:12 step 3 EXIT 0 communication
+20:36:12 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2035 --side ravi --claim > ~/workspace/scratch/ctx2035-lane_wake.txt 2>&1; echo lane_wake_exit:$?; cat ~/workspace/scratch/ctx2035-lane_wake.txt
+20:36:27 step 4 EXIT 0 lane_wake_exit:0
+20:36:36 step 5 RUN ls -R plans/job_instances/PDF-SEG-DRAFT-U9S5-noema-REG9 plans/job_instances/PDF-SEG-DRAFT-U9S5-noema-REG9.files 2>&1; echo ---INSTANCE_HEAD---; head -n 120 plans/job_instances/PDF-SEG-DRAFT-U9S5-noema-REG9.md
+20:36:36 step 5 EXIT 0 plans/job_instances/PDF-SEG-DRAFT-U9S5-noema-REG9:
+20:36:45 step 6 RUN sed -n '120,260p' plans/job_instances/PDF-SEG-DRAFT-U9S5-noema-REG9.md; echo ---DRAFT---; cat plans/job_instances/PDF-SEG-DRAFT-U9S5-noema-REG9/draft.json; echo ---SUBMIT---; cat plans/job_instances/PDF-SEG-DRAFT-U9S5-noema-REG9.files/submit.md; echo ---BRIEF---; cat plans/job_instances/PDF-SEG-DRAFT-U9S5-noema-REG9/briefs/P12.txt; echo ---PROMPT---; cat plans/job_instances/PDF-SEG-DRAFT-U9S5-noema-REG9/briefs/P12.prompt.txt
+20:36:45 step 6 EXIT 0 lifecycle: SUBMITTED
+20:36:52 step 7 RUN cat plans/job_instances/PDF-SEG-CONTEXT-U9S5-ravi-PROD/context_pack.md; echo ---TRANSCRIPT_B086---; grep -n -C 3 'B086' plans/context/units/unit-09/TRANSCRIPT_LOCKED.md | head -n 80; echo ---PARTNER---; ls plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-REG9/ 2>&1; grep -E '^(lifecycle|claimed_by):' plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-REG9.md 2>&1; cat plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-REG9/draft.json 2>&1
+20:36:52 step 7 EXIT 0 unit: unit-09
+20:37:05 step 8 RUN python3 - <<'PY'
+import yaml, subprocess
+t=open('plans/job_instances/PDF-SEG-DRAFT-U9S5-noema-REG9.md').read()
+fm=yaml.safe_load(t.split('---')[1])
+for i,d in enumerate(fm['deliverables'],1):
+    p=subprocess.run(d['check'],shell=True,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    print(i,d['kind'],'exit',p.returncode,(p.stdout.strip().splitlines() or [''])[-1][:200])
+PY
+20:37:06 step 8 EXIT 0 1 panel_beat_map exit 0 
+20:37:16 step 9 RUN python3 - <<'PY'
+import yaml, subprocess
+t=open('plans/job_instances/PDF-SEG-DRAFT-U9S5-noema-REG9.md').read()
+fm=yaml.safe_load(t.split('---')[1])
+chk=fm['deliverables'][1]['check']
+for label,cmd in [('bash-full',chk)]:
+    p=subprocess.run(['bash','-c',cmd],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    print(label,'exit',p.returncode,p.stdout.strip()[-300:])
+# halves: jq part before ' && python3', python part after
+jq,py=chk.split(' && python3 -c ',1)
+for label,cmd in [('jq-half',jq),('py-half','python3 -c '+py)]:
+    p=subprocess.run(['bash','-c',cmd],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    print(label,'exit',p.returncode,p.stdout.strip()[-200:])
+PY
+20:37:16 step 9 EXIT 0 bash-full exit 2 s"]) and all(l in pack or l in open("plans/context/units/unit-09/TRANSCRIPT_LOCKED.md").read() for p in d["panels"] for l in p["axis_labels"]) 
+20:37:27 step 10 RUN python3 - <<'PY'
+import json,re
+pack=open('plans/job_instances/PDF-SEG-CONTEXT-U9S5-ravi-PROD/context_pack.md').read()
+tr=open('plans/context/units/unit-09/TRANSCRIPT_LOCKED.md').read()
+d=json.load(open('plans/job_instances/PDF-SEG-DRAFT-U9S5-noema-REG9/draft.json'))
+for p in d['panels']:
+    print(p['panel_id'],'purpose_in_pack',p['purpose'] in pack,'purpose_in_brief',p['purpose'] in p['panel_brief'],'axis',p['axis_labels'],'balloons',len(p['balloons']))
+    for b in p['balloons']: print(' balloon_in_transcript',b['text'] in tr,b['text'])
+print('readout_named_in_pack', 'readout' in pack.lower())
+PY
+echo ---streams-scan---
+grep -l '^lifecycle: SUBMITTED' plans/job_instances/PDF-SEG-DRAFT-U9S5-noema-REG9.md
+grep -E '^(instance_id|lifecycle|claimed_by|side):' plans/job_instances/PDF-SEG-DRAFT-U13S8-ravi-REG10.md plans/job_instances/PDF-SEG-IMAGE-U14S1-ravi-REG7.md plans/job_instances/OPS-LANE-WAKEUP-ravi-R7.md 2>&1 | head -n 30
+20:37:27 step 10 EXIT 0 P12 purpose_in_pack True purpose_in_brief True axis [] balloons 2
+20:37:36 step 11 RUN cd ~/workspace/section-zero/repo && git show FETCH_HEAD:section-zero/jobs/plans/job_instances/PDF-SEG-DRAFT-U9S5-noema-REG9.md 2>/dev/null | grep -E '^(lifecycle|claimed_by|run_by_other_side):' ; git show FETCH_HEAD:section-zero/jobs/plans/job_instances/PDF-SEG-DRAFT-U9S5-noema-REG9/draft.json 2>/dev/null | cmp - ~/workspace/section-zero/polish/plans/job_instances/PDF-SEG-DRAFT-U9S5-noema-REG9/draft.json && echo draft_cmp_remote_head_exit0; date '+%H:%M:%S'
+20:37:36 step 11 EXIT 0 lifecycle: SUBMITTED
+20:38:22 DECIDE review evidence supports verdict yes (balloons/purpose/axis/brief verified, partner same balloons+purpose, check2 quoting fault is type check not draft); worker does not stamp, agent stamps cross-review
+20:38:46 step 12 RUN python3 - <<'PY'
+import re
+asks=open('/home/hatch/workspace/scratch/ctx2035-asks-open.txt').read().strip().splitlines()
+ids=[re.search(r'(A-\d+)',a).group(1) for a in asks]
+head='''[WAKEUP · Context · STANDARD] 2035
+picked: PDF-SEG-DRAFT-U9S5-noema-REG9 (PDF-SEG-DRAFT@v18) review
+stamps: handoff-free; claimed none · submitted none · own 3 min · wall 3 min
+injected: INJECTED: review(PDF-SEG-DRAFT-U9S5-noema-REG9) · type(PDF-SEG-DRAFT@v18)
+checks: 4/5 exit 0 (check2 balloons_effects_briefs exit 2 verbatim shell quoting apostrophe, repeat A-148; jq half exit 0, purpose/balloon substance verified directly step10)
+commit: queued TLDR-2035
+output: cross-review fallback evidence only (worker does not stamp): draft unit-09 S5 single panel P12 B086.6, 2 balloons verbatim in locked transcript (But translation is just one thing a text calculator can do. / Back in English, let's see what else it can calculate., middle pinning sentence carried by added relationship arrows in brief/effect), purpose verbatim from context pack and carried in panel_brief, axis_labels [] (no axes/readouts named in pack), brief+prompt carry panel_id/panel_brief/effect and exact no-text/no-axis lines, draft cmp-equal at remote head 294e288ad lifecycle SUBMITTED claimed_by Production-2024 run_by_other_side ravi-Production; partner ravi-REG9 DONE same input with identical balloons and purpose, axis [] both, brief/effect wording differs only (bright home cluster right vs nearest cluster foreground) same tighten-and-fade visual
+🔀 streams: 3 picked/running 0 build (review pick) · 4 reviews owed 1 this cross-review stamp · 5 xrev owed 1 this + 2 own IN_REVIEW awaiting other side (PDF-SEG-DRAFT-U13S8-ravi-REG10, PDF-SEG-IMAGE-U14S1-ravi-REG7) · 2 pass2 owed 1 OPS-LANE-WAKEUP-ravi-R7 critique gate · 7 commit queued TLDR-2035 ⛔ REVIEW-DEADLINE sweep refused (5 unreadable instances, A-554)
+findings: F1 step8 check2 balloons_effects_briefs exit 2 verbatim shell quoting, jq half exit 0 and substance verified step10, repeat A-148 [L:check]; F2 step4 REVIEW-DEADLINE apply failed 5 unreadable instance YAML, sweep refused, repeat A-554 [L:picker]; F3 step4 ESCALATION resp-debt Context debt=6 oldest 20261216-0944 pick not blocked, repeat A-473 [L:respond]; F4 step4 kill-scan undecided x10 noema-side past kill_at, all already asked [L:picker]; F5 step4 picker deliverables list names draft.json 3x, check count ambiguous, repeat A-100 family [L:picker]
+session: RUN 13 · DECIDE 1 · UNCLEAR 0 · BLOCKED 0 · SKIP 0
+worker_session: worker-20261217-2035-ctx-a7f3
+history_read: none injected
+actions:
+1. Review the output against its input and type (OPS-LANE-RESPOND step 2), decide, and take the step-4 exit: stamp cross-review python3 plans/core/jobs/jobs.py review PDF-SEG-DRAFT-U9S5-noema-REG9 --by ravi-context-agent --verdict yes|no (worker evidence supports yes: checks 4/5 verbatim with check2 quoting fault A-148, balloons+purpose verbatim, partner identical balloons/purpose); PASS → capture the lesson (lesson: line, skill line in same commit when ≥9 craft); FAIL → REJECTED with diagnosis:.
+2. Stamp owed reviews same response after reviewing each where eligible: pass2/critique OPS-LANE-WAKEUP-ravi-R7 owed; 2 own IN_REVIEW copies await other-side cross-review (not this lane).
+3. Verify queued TLDR-2035 landed; route F1 A-148, F2 A-554, F3 A-473, F4 kill-scan repeats, F5 A-100; post end-of-run to team channel + HQ pointer.
+'''
+warn='⚠️ main left '+' '.join(ids)+' open (🔴 REPEATED at ≥2 runs, ages below)'
+lens='🔍 lens: communication — resp-debt debt=6 oldest 20261216-0944 still open (A-473) and picker repeats draft.json 3x in deliverables list (A-100 family); review instruction itself was clear (stamp command named, worker no-stamp explicit)'
+out=head+warn+'\n'+'\n'.join(asks)+'\n'+lens+'\n'
+open('plans/hq/lane_wakeup/Context/20261217-2035.md','w').write(out)
+print('wrote',len(out.splitlines()),'lines asks',len(asks))
+PY
+20:38:46 step 12 EXIT 0 wrote 84 lines asks 66
+20:38:51 step 13 RUN head -n 17 plans/hq/lane_wakeup/Context/20261217-2035.md; grep -c '^picked:' plans/hq/lane_wakeup/Context/20261217-2035.md; grep -c '^worker_session:' plans/hq/lane_wakeup/Context/20261217-2035.md; tail -n 2 plans/hq/lane_wakeup/Context/20261217-2035.md | cut -c1-200
+20:38:51 step 13 EXIT 0 [WAKEUP · Context · STANDARD] 2035
+20:38:58 step 14 RUN python3 plans/context/jobcommit.py TLDR-2035 'Context 2035 cross-review evidence PDF-SEG-DRAFT-U9S5-noema-REG9' --files plans/hq/lane_wakeup/Context/20261217-2035.md plans/hq/lane_wakeup/Context/20261217-2035.session.log --author ravi
+20:38:59 step 14 EXIT 0 2026-12-17 20:38:59 QUEUED TLDR-2035 catalog/done (rowless): Context 2035 cross-review evidence PDF-SEG-DRAFT-U9S5-noema-REG9 (2 files, depth 5)

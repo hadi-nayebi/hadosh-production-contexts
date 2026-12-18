@@ -153,7 +153,13 @@ video_json: plans/context/STANDARDS.draft.json
 input_sha: a13192b2a4d621c727525b985673761fefc6ddb7
 skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
 skill_sha: cb0499f58e8d86e1030337f4cad177b80a5e2ec4d7d60a2cf2ece1618efc55bd
-critique: []
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-18T01:38:43+00:00'
+  verdict: flagged
+  note: 'audit C54 video_json resolve-pin pair missing: STANDARDS.draft.json without embedded video_json/video_json_sha; same flaw as noema REG12 A-559; objective distinct U8 hypersphere aspect, v16 current, not claimable until maker fixes via engine'
+  side: ravi
 history:
 - 2026-12-18T01:25:28+00:00 PLANNED->PENDING minted
 ---

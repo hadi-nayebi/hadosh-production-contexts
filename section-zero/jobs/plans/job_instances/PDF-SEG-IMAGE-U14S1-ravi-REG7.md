@@ -106,7 +106,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U14S1-ravi-REG7
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG7 (graduated PDF-SEG-IMAGE re-tested at the current type version v12; run_kind test, no star, accept_output false, test output not accepted into production; a FAIL reopens
   the type as a proposal to Noema). Input: unit-14 S1, 4 panels P1-P4 (beats B106 | B106.1 | B106.2 | B106.3, two balloons each) from DONE PDF-SEG-DRAFT-U14S1-ravi-PROD and the DONE production plates PDF-PANEL-IMAGE-U14S1P1..P4-ravi-PROD;
@@ -214,12 +214,28 @@ history:
 - 2026-12-18T00:48:52+00:00 CLAIMABLE->CLAIMED by Production-1947
 - 2026-12-18T00:50:47+00:00 CLAIMED->RUNNING
 - 2026-12-18T00:50:47+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-IMAGE-U14S1-ravi-REG7/pages.json
+- 2026-12-18T00:52:42+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- '2026-12-18T01:38:49+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-18T00:50:47+00:00, age 48m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: 4b7a9d751534efc64d426500d6c6e685e25f42b93ab725887bc69a0485df034f
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 kill_at: '2026-12-18T01:08:52+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-SEG-IMAGE-U14S1-ravi-REG7/pages.json
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: checks 4/4
+  at: '2026-12-18T00:52:42+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-18T00:52:42+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-18T00:50:47+00:00, age 48m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-18T01:38:49+00:00'
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

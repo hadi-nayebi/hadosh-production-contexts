@@ -1,0 +1,85 @@
+[
+ {
+  "job_id": "SPEC-2037a",
+  "author": "ravi",
+  "files": [
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 289",
+  "enqueued_at": 1797557917.3558338
+ },
+ {
+  "job_id": "ENG-critique-20384374",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEGMENT-U8-ravi-REG12.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEGMENT-U8-ravi-REG12",
+  "enqueued_at": 1797557924.3754199
+ },
+ {
+  "job_id": "RD-TestB-01384948",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U13S8-ravi-REG10.md",
+   "job_instances/PDF-SEG-IMAGE-U14S1-ravi-REG7.md"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 2 (REVFALLBACK-0034)",
+  "enqueued_at": 1797557930.4767969
+ },
+ {
+  "job_id": "CLAIM-TestB-2038",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEGMENT-U8-ravi-REG13.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEGMENT-U8-ravi-REG13 by TestB-2038 before work",
+  "enqueued_at": 1797557932.3407247
+ },
+ {
+  "job_id": "TLDR-2035",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-2035.md",
+   "hq/lane_wakeup/Context/20261217-2035.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 172,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2035 cross-review evidence PDF-SEG-DRAFT-U9S5-noema-REG9",
+  "enqueued_at": 1797557939.379038
+ }
+]
