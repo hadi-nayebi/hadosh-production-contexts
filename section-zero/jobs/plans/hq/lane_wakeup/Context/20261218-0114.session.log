@@ -1,0 +1,24 @@
+session_id: c6f5c331-7b5d-440a-a53e-8b16f40d9f03
+01:14:28 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%H %s' FETCH_HEAD
+01:14:30 step 1 EXIT 128 fatal: shallow file has changed since we read it
+01:14:30 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0114 --side ravi --claim
+01:14:41 step 2 EXIT 5   report: picked: CRITIQUE-FALLBACK PDF-FINAL100-U10-noema-R20 pass 4 — <verdict>
+01:14:51 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs (retry after shallow race)
+01:14:51 step 3 EXIT 0 1195b9bd batch 01:14:39
+01:14:51 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-FINAL100-U10-noema-R20
+01:14:52 step 4 EXIT 0 audit captured
+01:14:55 step 5 RUN read instance PDF-FINAL100-U10-noema-R20 + partner + deps
+01:14:55 step 5 EXIT 0 instance read
+01:14:59 step 6 RUN check deps sources fresh git
+01:14:59 step 6 EXIT 0 deps/sources checked
+01:15:03 step 7 RUN python3 plans/core/jobs/mint_critique.py record PDF-FINAL100-U10-noema-R20 --pass 4 --by Context --side ravi --fallback --verdict flagged
+01:15:03 step 7 EXIT 0 record captured
+01:15:03 DECIDE verdict flagged: audit HELD C51, deps HELD, STAMPS absent
+01:15:06 step 8 RUN asks seen/open/lens --job sz-ctx-lane-tldr
+01:15:07 step 8 EXIT 0 asks captured
+01:15:17 step 9 RUN asks add MINT FINAL100-U10
+01:15:17 step 9 EXIT 0 ask added
+01:15:37 step 10 RUN write TLDR 20261218-0114.md
+01:15:37 step 10 EXIT 0 TLDR written
+01:16:11 step 11 RUN python3 plans/context/jobcommit.py TLDR-0114 Context-0114-critique-final100-u10 --files TLDR+log+asks --author ravi
+01:16:11 step 11 EXIT 0 jobcommit TLDR-0114
