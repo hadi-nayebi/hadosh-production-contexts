@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U13-ravi-R25
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R25 v12, ravi side, unit-13: independently score the v15 blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG6/unit-13.pdf (sha256 b217123b3ba105aae1543635113a3a37ccd4458bc2bf13f125662176a6415486)
   produced by DONE PDF-ASSEMBLE-U13-ravi-REG6 (cover score/changes/gaps withheld, pdf_checks assembled --refuse-maker-score PASS, fonts PatrickHand-Regular only) against transcript and standards; first
@@ -176,12 +176,19 @@ history:
 - 2026-12-17T23:42:45+00:00 CLAIMABLE->CLAIMED by TestB-1840
 - 2026-12-17T23:49:17+00:00 CLAIMED->RUNNING
 - 2026-12-17T23:49:17+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R25/fresh_check_b217123b3ba105aae1543635113a3a37ccd4458bc2bf13f125662176a6415486.md
+- 2026-12-18T00:03:06+00:00 SUBMITTED->DONE cross-review yes noema-pipeline-next1902 sample5 0 wrong
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T00:02:45+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R25/fresh_check_b217123b3ba105aae1543635113a3a37ccd4458bc2bf13f125662176a6415486.md
+review:
+  by: noema-pipeline-next1902
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: report/status/submit in git, sha b217123b binds record pdf_sha, panel_count 17 panel_map P1-P17 expected_pages 6, status done 0.737=28/38 off V1/V2/V5/V8/V25/V26/V27+P7/P8/P9 matches report, sampled T1 PASS captions blank-guess-training, V1 FAIL no thirteen labelled arrows, V44 PASS sole PatrickHand-Regular, P1 PASS river blank, P7 FAIL unlabelled candidate tiles; maker TestB-1840 non-maker review; verdict yes'
+  at: '2026-12-18T00:03:06+00:00'
+reviewed_at: '2026-12-18T00:03:06+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
