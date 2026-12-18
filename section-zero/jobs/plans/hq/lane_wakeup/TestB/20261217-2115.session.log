@@ -1,0 +1,26 @@
+session_id: 3b1ff08d-669a-46e6-a841-6b398b7fe5a5
+21:15:50 step 0 RUN mkdir/fetch/date/uuid (pre-log setup)
+21:15:50 step 0 EXIT 0 stamp 20261217-2115 fetch ok
+21:15:50 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+21:15:50 step 1 EXIT 0 type file read
+21:15:58 step 2 RUN ls -t plans/hq/lane_wakeup/TestB/ | head -20; asks seen/open/lens
+21:15:59 step 2 EXIT 0 prev list + asks/lens read
+21:16:05 step 3 RUN cat prev 2109.md + resp head
+21:16:05 step 3 EXIT 0 prev pair read
+21:16:17 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2115 --side ravi --claim
+21:16:23 step 4 EXIT 5 lane_wake output saved scratch/testb-2115-lane_wake.txt
+21:16:29 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U4S1P1-noema-CAL
+21:16:31 step 5 EXIT 0 audit done
+21:16:50 step 6 RUN read instance+partner fm, sha256 approved pdf/standards, grep type version
+21:16:50 step 6 EXIT 0 instance/partner/sha/streams read
+21:17:04 step 7 RUN sed instance head 80
+21:17:04 step 7 EXIT 0 full fm read
+21:17:12 step 8 RUN grep objective/source/sha instance
+21:17:12 step 8 EXIT 0 fills read
+21:17:26 DECIDE critique verdict flagged: audit C3/C9/C46, partner DONE v8 different inputs, pinned v9<current v11, draft/brief/prompt unpinned; objective approved-pdf sha256 f9f8d28d matches file (truth lens)
+21:17:26 step 9 RUN python3 plans/core/jobs/jobs.py critique PDF-PANEL-IMAGE-U4S1P1-noema-CAL --pass 4 --by TestB --side ravi --verdict flagged --note ...
+21:17:27 step 9 EXIT 0 critique recorded
+21:18:03 step 10 RUN asks open to scratch + write TLDR 20261217-2115.md (python, warn line parsed)
+21:18:04 step 10 EXIT 0 TLDR written
+21:18:15 step 11 RUN python3 plans/context/jobcommit.py TLDR-B2115 "TestB 2115 critique pass4 flagged" --files TLDR session-log asks.jsonl --author ravi
+21:18:15 step 11 EXIT 0 jobcommit done
