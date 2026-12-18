@@ -5259,3 +5259,18 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T13:44:19Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T13:44:25Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T13:44:25Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T13:44:44Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T13:44:44Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T13:44:44Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "truth", "ts": "2026-12-18T13:44:45Z"}
+{"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-18T13:45:51Z"}
+{"ev": "lens", "job": "sz-deviation-top10", "resp": "production", "ts": "2026-12-18T13:45:52Z"}
+{"ev": "add", "id": "A-855", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main blocks cite pending worker note 5x this window; cite post-delivery r-id naming job", "evidence": "LIAISON08:17 SPRINT08:21 SPRINT08:35 DASHBOARD08:40 SPEC-GAP08:43 all noema pending; r-2211..2216 sent unnamed in chat; n-2874 unanswered", "concept": "C266", "ts": "2026-12-18T13:46:22Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T13:47:06Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T13:47:10Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T13:47:11Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-18T13:47:23Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T13:47:47Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T13:47:48Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T13:47:54Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T13:47:55Z"}

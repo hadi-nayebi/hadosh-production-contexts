@@ -1,0 +1,20 @@
+session_id: cdfa7319-05dc-43cb-957b-c27761f10097
+08:43:46 step 0 RUN date; git fetch origin muse/sz-jobs
+08:43:50 step 0 EXIT 0 fetch_ok 82fa3d3f81
+08:44:03 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0843 --side ravi --claim
+08:44:22 step 1 EXIT 0 claim output in scratch
+08:44:31 step 2 RUN read instructions + instance front matter + history files
+08:44:31 step 2 EXIT 0 instance read
+08:44:43 step 3 RUN pdfinfo/pdffonts/sha256 + grep history instances verdict
+08:44:43 step 3 EXIT 0 pdf info read
+08:44:50 step 4 RUN pdftoppm -png -scale-to-x 400 render + pdftotext -bbox
+08:44:53 step 4 EXIT 0 renders+bbox done
+08:45:27 step 5 RUN write checklist.json + submit.md (13 panels pass, caption_px 8.06)
+08:45:27 DECIDE text-operators: sole PatrickHand-Regular, caption 12pt*400/595.44=8.06px, normalised 21.8>=9 V43, renders viewed p2/p3/p5 no crowding overflow, silent P11/P14 excluded per mint
+08:45:28 step 5 EXIT 0 checklist+submit written
+08:45:37 step 6 RUN python3 plans/core/jobs/jobs.py run-checks --live PDF-LEGIBILITY-U8-ravi-R44
+08:45:38 step 6 EXIT 0 run-checks live
+08:45:58 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U8-ravi-R44 --by TestB-0843 --output checklist
+08:46:00 step 7 EXIT 0 seal
+08:46:08 step 8 RUN write TLDR 20261218-0843.md + jobcommit TLDR-B0843
+08:46:20 step 8 EXIT 0 TLDR written
