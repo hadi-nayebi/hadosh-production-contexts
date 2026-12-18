@@ -1,0 +1,32 @@
+session_id: worker-TestB-20261218-0414-a1
+04:13:30 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+04:13:33 step 1 EXIT 0 fresh fetch muse/sz-jobs
+04:13:45 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+04:13:45 step 2 EXIT 0 seen
+04:13:45 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+04:13:46 step 3 EXIT 0 open asks listed
+04:13:46 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+04:13:46 step 4 EXIT 0 lens printed
+04:14:18 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0414 --side ravi --claim
+04:14:30 step 5 EXIT 0 claim output in scratch/testb-0414-claim.txt
+04:14:50 step 6 RUN read instance+history files+segments+transcript
+04:14:50 step 6 EXIT 0 instance/history read
+04:15:07 step 7 RUN grep B098 transcript; git hash-object sources; FETCH_HEAD paths; lifecycle scan
+04:15:08 step 7 EXIT 0 transcript/sources/lifecycles read
+04:15:22 step 8 RUN lifecycle scan REG16/REG17 pair + SUBMITTED/IN_REVIEW counts
+04:15:23 step 8 EXIT 0 streams scan done
+04:16:03 step 9 RUN write context_pack.md + submit.md for PDF-SEG-CONTEXT-U11S6-ravi-REG17
+04:16:03 step 9 EXIT 0 pack+submit written
+04:16:03 DECIDE critique pass1/2: purpose is story not structural, every claim copied/close-paraphrased from cited source, segment_index 6 prev S5 verified in segments.json against killed wrong-index pair, no lead-out invented
+04:16:08 step 10 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-CONTEXT-U11S6-ravi-REG17
+04:16:11 step 10 EXIT 0 run-checks
+04:16:22 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U11S6-ravi-REG17 --help
+04:16:23 step 11 EXIT 0 seal help
+04:16:30 step 12 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U11S6-ravi-REG17 --output plans/job_instances/PDF-SEG-CONTEXT-U11S6-ravi-REG17/context_pack.md --by TestB-0414
+04:16:31 step 12 EXIT 0 seal
+04:17:25 step 13 RUN write plans/hq/lane_wakeup/TestB/20261218-0414.md
+04:17:25 step 13 EXIT 0 TLDR written
+04:17:34 step 14 RUN python3 plans/context/jobcommit.py TLDR-B0414 "TestB 0414 PDF-SEG-CONTEXT-U11S6-ravi-REG17 submitted" --files plans/hq/lane_wakeup/TestB/20261218-0414.md plans/hq/lane_wakeup/TestB/20261218-0414.session.log --author ravi
+04:17:34 step 14 EXIT 35 jobcommit queued TLDR-B0414
+04:17:42 step 15 RUN python3 plans/context/jobcommit.py TLDR-B0414 with instance+pack+submit+TLDR+log --author ravi (retry after refusal exit35)
+04:17:42 step 15 EXIT 0 jobcommit TLDR-B0414

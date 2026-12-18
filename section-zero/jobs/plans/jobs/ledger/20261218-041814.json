@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-0414",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0414.md",
+   "hq/lane_wakeup/Context/20261218-0414.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 146,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0414 cross-review PDF-LEGIBILITY-U9-noema-R38 fourth offer checks 6/6",
+  "enqueued_at": 1797585451.219436
+ },
+ {
+  "job_id": "TLDR-B0414",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0414.md",
+   "hq/lane_wakeup/TestB/20261218-0414.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0414 PDF-SEG-CONTEXT-U11S6-ravi-REG17 submitted",
+  "enqueued_at": 1797585462.8379402
+ },
+ {
+  "job_id": "SWEEP-0418",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2168.md",
+   "hq/lane_wakeup/Production/20261218-0406-resp.md",
+   "hq/team_ravi/context-20261218-0415__context__0415.md",
+   "hq/team_ravi/production-20261218-0415__production__0415.md"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

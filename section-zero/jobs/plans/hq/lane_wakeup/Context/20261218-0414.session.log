@@ -1,0 +1,10 @@
+session_id: ctx-worker-20261218-0414-1797585345
+04:15:45 step 1 RUN git fetch + asks seen/open/lens
+04:15:52 step 1 EXIT 0 fetch ok asks open 118 lines lens communication
+04:15:52 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0414 --side ravi --claim
+04:16:09 step 2 EXIT 0 REVIEW PDF-LEGIBILITY-U9-noema-R38 cross-review fourth offer resp-debt 6
+04:16:09 step 3 RUN read instance partner submit checklist rerun deliverable checks
+04:17:29 step 3 EXIT 0 checks 6/6 sha/font/renders/checklist verified render-1 viewed partner DONE census CLAIMABLE4
+04:17:29 step 4 DECIDE verdict evidence supports yes; worker does not stamp, agent stamps fourth offer A-749
+04:17:29 step 4 RUN write TLDR 20261218-0414.md + jobcommit TLDR-0414
+04:17:31 step 4 EXIT 0 TLDR written jobcommit queued TLDR-0414
