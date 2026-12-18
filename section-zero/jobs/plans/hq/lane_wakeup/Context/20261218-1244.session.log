@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261218-1244-a86de728
+12:44:40 step 1 RUN cd ~/workspace/section-zero/polish && date; ls OPS-LANE-WAKEUP.md lane_wake.py; mkdir -p lane dir scratch
+12:44:40 step 1 EXIT 0 stamp 20261218-1244 files present
+12:44:40 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md plans/AGENTS.md plans/job_types/AGENTS.md
+12:44:40 step 2 EXIT 0 OPS-LANE-WAKEUP v15 read
+12:44:46 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in repo) ; ls previous lane_wakeup/Context
+12:44:48 step 3 EXIT 0 fresh fetch done, previous files listed
+12:44:52 step 4 RUN head previous 20261218-1241.md and 1241-resp.md; asks seen/open/lens
+12:44:52 step 4 EXIT 0 prev pair read, asks/lens captured
+12:45:01 step 5 RUN asks open > scratch; count; lens communication check
+12:45:02 step 5 EXIT 0 asks captured to scratch
+12:45:07 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1244 --side ravi --claim
+12:45:14 step 6 EXIT recorded in scratch claim file
+12:45:32 DECIDE picked none exit4 all skipped side/review-ownership, mint-on-empty lead-only; no review/xrev/pass2 offered, so MINIMAL TLDR, reuse A-851/A-852 no duplicate asks
+12:45:32 step 7 RUN write TLDR 20261218-1244.md
+12:45:32 step 7 EXIT 0 TLDR written
+12:45:39 step 8 RUN verify R13 lifecycle; bound-line uniqueness check on TLDR
+12:45:39 step 8 EXIT 0 bound lines unique, session RUN corrected to 9
+12:45:48 step 9 RUN python3 plans/context/jobcommit.py TLDR-1244 Context wakeup picked none --files TLDR session.log asks.jsonl --author ravi
+12:45:48 step 9 EXIT jobcommit returned (see TLDR commit queued TLDR-1244)
