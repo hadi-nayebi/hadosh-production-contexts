@@ -6376,3 +6376,7 @@
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-18T21:44:42Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T21:45:48Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T21:45:48Z"}
+{"ev": "add", "id": "A-1013", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main share Hadi 16:40-16:44 x4 + answer n-2979,n-2984..n-2988 by name in post-delivery r-note", "evidence": "share_hadi UNSHARED 59043ca0,6e7432d8,4c0fe123,26847932; r-2286..2293 sent; n-2984 16:37 n-2988 16:45 unnamed; ready0/0 review1 stars55 queue1", "concept": "C266", "ts": "2026-12-18T21:46:52Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T21:46:58Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T21:46:58Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-18T21:47:32Z"}

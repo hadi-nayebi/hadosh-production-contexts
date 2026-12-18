@@ -250,6 +250,12 @@ critique:
   verdict: flagged
   note: 'pass2 noema targeted FLAGGED: PDF-PANEL-IMAGE-U6S1P1-noema-REG12 pri3 v13 ravi-minted REG12 quality round U6S1P1 (graduated type, no star); identical input_sha 866482d5d30d both copies same objective/source/scope/type_version/priority/run_kind/panel_id, source source pins 4/4 oid exact fresh BUT standards_sha minted as git oid 02ed877b55a3 not sha256 of file bytes f7d817700202 (blob API byteSize-asserted recomputed) and composition_ref_sha minted as git oid 263ee3875354 not sha256 a2e3b6094c6b, so type step standards bytes must hash to minted standards_sha STOPs by construction and provenance record-sha-full composition check cannot pass honestly, dep PDF-SEG-DRAFT-U6S1-ravi-PROD DONE, target_files incl submit.md and every deliverable path, output targets side-disjoint absent fresh, held_on empty, pass1 clean, no MISSING, own REG12 targets side-disjoint absent, skill_sha 47434c0c59c6 injected-body verified recomputed equal both copies; stays PENDING, delete+remint clean with sha256-form standards_sha f7d817700202... and composition_ref_sha a2e3b6094c6b..., fresh pass1, never hand-repair'
   side: noema
+- pass: 1
+  by: Context
+  at: '2026-12-18T21:46:59+00:00'
+  verdict: flagged
+  note: 'Context 1643 pass1 as picker+engine direct (two earlier pass1 clean records a1004 21:32Z/TestB 21:35Z not counted by engine): audit p3 clean BUT composition_ref_sha 263ee3875354 git oid not sha256 brief a2e3b6094c6b and standards_sha 02ed877b55a3 git oid not sha256 STANDARDS bytes f7d817700202, both sha256sum verified; same flaw noema pass2 flagged ravi-REG12 21:39Z; delete pair + remint sha256-form pins, never hand-repair (A-991)'
+  side: ravi
 history:
 - 2026-12-18T21:32:00+00:00 PLANNED->PENDING minted
 - 2026-12-18T21:39:02+00:00 PENDING pass2 flagged sha-form defect noema-pipeline-next1130

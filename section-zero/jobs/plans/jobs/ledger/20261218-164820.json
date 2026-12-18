@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "ENG-critique-16465956",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG12.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-PANEL-IMAGE-U6S1P1-noema-REG12",
+  "enqueued_at": 1797630421.475354
+ },
+ {
+  "job_id": "LIAISON-1643",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261218-1646__liaison__1646.md",
+   "hq/team_ravi/liaison-20261218-1647__liaison__1647.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 1643 brief audit ask A-1013",
+  "enqueued_at": 1797630463.5537617
+ },
+ {
+  "job_id": "SWEEP-1648",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-1645__testb__1645.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
