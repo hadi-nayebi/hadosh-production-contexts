@@ -1,0 +1,133 @@
+[
+ {
+  "job_id": "TLDR-0340x",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-LEGIBILITY.review.v17.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "cross-review PDF-LEGIBILITY-U14-noema-R35 checks 6/6 pass, already DONE by ravi-TestB-agent without side_review A-732, no re-stamp",
+  "enqueued_at": 1797583469.0299273
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U11S5-ravi-REG16",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S5-ravi-REG16.md"
+  ],
+  "deletes": [],
+  "lines_added": 166,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U11S5-ravi-REG16",
+  "enqueued_at": 1797583490.477343
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U11S5-noema-REG16",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S5-noema-REG16.md"
+  ],
+  "deletes": [],
+  "lines_added": 166,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U11S5-noema-REG16",
+  "enqueued_at": 1797583510.9961936
+ },
+ {
+  "job_id": "ENG-invalidate-08451320",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R36.md",
+   "job_instances/PDF-SEG-CONTEXT-U11S5-noema-REG16.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-LEGIBILITY-U9-ravi-R36, PDF-SEG-CONTEXT-U11S5-noema-REG16",
+  "enqueued_at": 1797583514.5085483
+ },
+ {
+  "job_id": "ENG-invalidate-08452416",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U9-noema-R36.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-LEGIBILITY-U9-noema-R36",
+  "enqueued_at": 1797583525.2098088
+ },
+ {
+  "job_id": "ENG-invalidate-08453414",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R37.md",
+   "job_instances/PDF-SEG-CONTEXT-U11S5-noema-REG16.md",
+   "job_instances/PDF-SEG-CONTEXT-U11S5-ravi-REG16.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-FRESH-CHECK-U8-ravi-R37, PDF-SEG-CONTEXT-U11S5-noema-REG16, PDF-SEG-CONTEXT-U11S5-ravi-REG16",
+  "enqueued_at": 1797583535.3878055
+ },
+ {
+  "job_id": "TLDR-0340m",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S5-noema-REG16.md",
+   "job_instances/PDF-SEG-CONTEXT-U11S5-ravi-REG16.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint PDF-SEG-CONTEXT U11S5 REG16 pair PENDING pass2 owed noema",
+  "enqueued_at": 1797583537.9835682
+ },
+ {
+  "job_id": "SWEEP-0346",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-0343__testb__0343.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

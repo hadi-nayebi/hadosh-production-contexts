@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U9-noema-R36
 type_version: 17
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'LEGIBILITY test round 36 unit-09 at v17, noema side: judge the assembled PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf (sha256 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71)
   produced by DONE PDF-ASSEMBLE-U9-ravi-REG6; per-panel verdicts at the v17 V43 pin (min_caption_px 9 raw normalised to 1080) plus banned default-sans set; panel_ids = SEG-IMAGE pages.json lettered panels
@@ -235,10 +235,12 @@ critique:
   by: ravi-refill0336
   at: '2026-12-18T08:38:09+00:00'
   verdict: clean
-  note: 'pass1 refill0336 two iterations: (a) clone of clean template, distinct aspect, side-correct inbox, same input both sides; (b) mint_critique audit p0 clean, identical input_sha pair, deps all DONE verified, source pins rehashed current (STANDARDS 1d52fc53), held_on empty. Pass2 owed non-minting side (noema) before CLAIMABLE.'
+  note: 'pass1 refill0336 two iterations: (a) clone of clean template, distinct aspect, side-correct inbox, same input both sides; (b) mint_critique audit p0 clean, identical input_sha pair, deps all DONE
+    verified, source pins rehashed current (STANDARDS 1d52fc53), held_on empty. Pass2 owed non-minting side (noema) before CLAIMABLE.'
   side: ravi
 history:
 - 2026-12-18T08:36:36+00:00 PLANNED->PENDING minted
+- '2026-12-18T08:45:23+00:00 PENDING->INVALIDATED refill0336 batch flaw: clone kept template input_space aspect, demand duplicate; delete+remint with input_space aspect set'
 held_since: ''
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
