@@ -4467,3 +4467,8 @@
 {"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T08:07:07Z"}
 {"ev": "lens", "job": "sz-dashboard-30min", "resp": "communication", "ts": "2026-12-18T08:07:07Z"}
 {"ev": "add", "id": "A-722", "job": "sz-manifesto-hourly", "kind": "NOEMA", "resp": "truth", "what": "stamp graduated_version 13 + graduated_at into PDF-FRESH-CHECK type file (ledger graduated, file unmarked; check_types defects 5->6) and give one-round second opinion on grad-PDF-FRESH-CHECK explainer before Hadi sees it", "evidence": "manifesto 03:00 worker B check_types defect verbatim; explainer built this run hidden_files/explainers/grad-PDF-FRESH-CHECK.png+mp3 170s, A-698 graduation recognized in ledger 07:35Z", "concept": "C319", "ts": "2026-12-18T08:09:09Z"}
+{"ev": "add", "id": "A-723", "job": "sz-dashboard-30min", "kind": "MINT", "resp": "production", "what": "S1/S7 ready 0/0 claimable r0/n0: mint/run producer for id+unit consolidation_v3 U11+U12 (U14 same flaw, U13 none) then remint RAISE10 pairs; owed LANE-WAKEUP/LANE-RESPOND/UNIT-PDF/APPLY/FINAL100/STAMP80 copies in parallel", "evidence": "compute 03:01 git 4ea47b0687 S1 red claimable r0/n0 reservoir 51, funnel pick9/60 run0 review0; r-2153 RAISE10 U11/U12 pairs invalidated id-less consolidation, C61 gate landed", "concept": "C143", "ts": "2026-12-18T08:09:54Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T08:10:41Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T08:10:54Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T08:10:55Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T08:11:00Z"}

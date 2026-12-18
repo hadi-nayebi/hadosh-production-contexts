@@ -156,6 +156,31 @@ def write(path, fm, body):
     # state (repair = set a valid lifecycle, then write succeeds).
     if isinstance(fm, dict) and "lifecycle" in fm and fm.get("lifecycle") not in OK_NEXT:
         raise SystemExit(f"{fm.get('instance_id')}: lifecycle {fm.get('lifecycle')!r} is not a known state {sorted(OK_NEXT)} — use a real lifecycle via mint/state/review so picker, review and deps can see this instance")
+    # GAPS-0236 C110/C407: a verdict stamp must agree with the lifecycle
+    # it sits on. Census 2026-12-18 02:36: 1043 instances, DONE review
+    # yes 704 / true 1 / none 7, REJECTED review no 26/26, side_review
+    # yes only -- agreement by convention only. Planted same-state
+    # write() of DONE+review-no, DONE+side_review-no, DONE+verdict-maybe,
+    # REJECTED+review-yes and IN_REVIEW+side_review-no all landed: the
+    # instance then reads closed/waiting-cross-review while its own
+    # stamp says the opposite, and star/deps read the lifecycle.
+    # Engine writers never produce these (review() stamps then moves
+    # DONE/REJECTED to match; side_review stamp() routes no to
+    # review() and writes only yes into IN_REVIEW; REJECTED+side yes
+    # is a real cross-review no and stays allowed; a stamp kept after
+    # INVALIDATED stays allowed). Legacy verdict true counts as yes.
+    if isinstance(fm, dict):
+        for _key in ("review", "side_review"):
+            _stamp = fm.get(_key)
+            if not isinstance(_stamp, dict) or "verdict" not in _stamp:
+                continue
+            _v = str(_stamp.get("verdict")).strip().lower()
+            if _v not in ("yes", "no", "true", "false"):
+                raise SystemExit(f"{fm.get('instance_id')}: {_key} verdict {_stamp.get('verdict')!r} is not yes|no — a garbage verdict is not a stamp; use review/side_review stamp so the mark is readable")
+            _lc = fm.get("lifecycle")
+            if (_key == "review" and ((_lc == "DONE" and _v in ("no", "false")) or (_lc == "REJECTED" and _v in ("yes", "true")))) \
+                    or (_key == "side_review" and _lc in ("DONE", "IN_REVIEW") and _v in ("no", "false")):
+                raise SystemExit(f"{fm.get('instance_id')}: lifecycle {_lc} contradicts {_key} verdict {_v} — the stamp and the state must agree; use review --verdict {'no' if _lc == 'DONE' else 'yes'} (or side_review stamp) so verdict, redo and lifecycle land together")
     # GAPS-0136 C110: a lifecycle CHANGE on an existing instance must
     # carry its move() history mark. Every move() gate (verdict, claim,
     # seal, readiness, kill, cascade, terminal) is bypassed by hand-
@@ -215,7 +240,7 @@ def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudicat
     # ADJUDICATE-0857: DONE->REJECTED only through review() adjudication of a
     # fallback stamp contradicted by rerun checks, never plain state
     if (via_reactivate and old == "BLOCKED" and new == "CLAIMABLE") or (via_unkill and old == "KILLED" and new == "SUBMITTED") \
-            or (via_adjudication and old == "DONE" and new == "REJECTED"):
+            or (via_adjudication and ((old == "DONE" and new == "REJECTED") or (old == "REJECTED" and new == "DONE"))):
         pass
     elif new not in OK_NEXT.get(old, set()):
         raise SystemExit(f"{fm.get('instance_id')}: {old} -> {new} not allowed")
@@ -2148,6 +2173,83 @@ def _adjudicate_fallback_done(iid, p, fm, body, by, evidence):
     return (f"REJECTED {iid} adjudicated fallback DONE->REJECTED ({'; '.join(_failed)}); "
             f"no redo minted — remint/next round is a lead decision")
 
+_QUEUED_CITE_RX = re.compile(r"(queued|not landed|no ledger|nonexistent|no job_id)[^.]*?\b([A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)+)\b|\b([A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)+)\b[^.]*?(queued|not landed|no ledger|nonexistent|no job_id)", re.I)
+def _plans_root():
+    return os.path.dirname(os.path.abspath(INST))
+def _jobid_state(jobid):
+    """QUEUEDCIT-0305 (OPS-LANE-RESPOND-noema-R14-R2, A-717): a citation's
+    landing state from this tree: 'landed' (ledger entry), 'queued'
+    (pusher queue/inflight), or None (unknown here)."""
+    root = _plans_root()
+    for f in glob.glob(os.path.join(root, "jobs", "ledger", "*.json")):
+        try:
+            if jobid in open(f).read(): return "landed"
+        except OSError: pass
+    for name in ("QUEUE.jsonl", "INFLIGHT.jsonl"):
+        f = os.path.join(root, "context", "gitq", name)
+        try:
+            if os.path.isfile(f) and jobid in open(f).read(): return "queued"
+        except OSError: pass
+    return None
+def _queued_citations(evidence):
+    out = []
+    for m in _QUEUED_CITE_RX.finditer(evidence or ""):
+        jid = m.group(2) or m.group(3)
+        if jid and jid not in out: out.append(jid)
+    return out
+def _queued_citation_refusal(evidence):
+    """QUEUEDCIT-0305: cross-review may not reject solely on a citation
+    that is queued-not-landed (wait for landing / recheck at head) or
+    already landed (stale evidence). An independent defect must be
+    stated without the queued citation."""
+    for jid in _queued_citations(evidence):
+        st = _jobid_state(jid)
+        if st == "queued":
+            return (f"review refused: evidence cites {jid} as queued/not landed, but {jid} is in the "
+                    f"pusher queue — queued is not a defect; wait for landing or recheck at head "
+                    f"before stamping no (QUEUEDCIT-0305)")
+        if st == "landed":
+            return (f"review refused: evidence cites {jid} as queued/nonexistent, but {jid} has a "
+                    f"ledger entry (landed) — stale evidence; recheck at head before stamping no "
+                    f"(QUEUEDCIT-0305)")
+    return None
+
+def _adjudicate_premature_rejection(iid, p, fm, body, by, evidence):
+    """QUEUEDCIT-0305 symmetric adjudication: a REJECTED stamp whose sole
+    cited defect was a queued-not-landed citation, now landed, with pinned
+    deliverable checks rerun green, flips REJECTED->DONE through review()
+    verdict yes. Prior stamp preserved under adjudication; adjudicator is
+    neither maker/maker lane nor prior stamper/lane; other-side gate in
+    _review_gate still applies. Any other REJECTED stands."""
+    prior = fm.get("review") if isinstance(fm.get("review"), dict) else {}
+    if prior.get("verdict") != "no":
+        raise SystemExit(f"review {iid} refused: REJECTED stamp verdict {prior.get('verdict')!r} is not a rejection to adjudicate")
+    cited = _queued_citations(prior.get("evidence") or "")
+    landed = [j for j in cited if _jobid_state(j) == "landed"]
+    if not landed:
+        raise SystemExit(f"review {iid} refused: prior rejection cites no queued citation now landed "
+                         f"(cited {cited or 'none'}) — only a premature queued-citation rejection is adjudicable (QUEUEDCIT-0305)")
+    if by == "check-review" or by == prior.get("by") or (_lane_tok(by) and _lane_tok(by) == _lane_tok(prior.get("by"))):
+        raise SystemExit(f"review refused: adjudicator {by} is the prior stamper {prior.get('by')!r}, their lane, or check-review")
+    if not evidence or len(evidence.strip()) < 8:
+        raise SystemExit("review adjudication needs the evidence (--evidence TEXT, >=8 chars)")
+    import pinned_checks as _pc
+    _green, _lines = _pc.run_checks(fm, os.getcwd())
+    _checks = [l for l in _lines if l.startswith("check ")]
+    if not _checks or any(not re.match(r"^check .+ exit 0$", l) for l in _checks):
+        raise SystemExit(f"review {iid} refused: pinned deliverable checks not green on rerun "
+                         f"({'; '.join(_checks) or 'no checks ran'}) — premature-rejection adjudication needs green checks")
+    t = now()
+    fm["adjudication"] = {"prior_review": prior, "prior_reviewed_at": fm.get("reviewed_at"),
+                          "landed_citations": landed, "check_lines": _checks,
+                          "by": by, "verdict": "yes", "evidence": evidence, "at": iso(t)}
+    fm["review"] = {"by": by, "verdict": "yes", "evidence": evidence, "at": iso(t)}
+    fm["reviewed_at"] = iso(t)
+    move(fm, "DONE", f"adjudication of premature queued-citation rejection by {prior.get('by')}: {evidence}", via_adjudication=True)
+    write(p, fm, body)
+    return f"DONE {iid} adjudicated premature REJECTED->DONE (landed {', '.join(landed)}; checks green)"
+
+
 def review(iid, by, verdict, evidence, hold=""):
     if hold and verdict != "no": raise SystemExit("review --hold only with verdict no (C113 held redo)")
     p = inst_path(iid); fm, body = read(p)
@@ -2167,9 +2269,19 @@ def review(iid, by, verdict, evidence, hold=""):
             raise SystemExit(f"review refused: {iid} review-claimed by {_rc.get('by')} until {_rc.get('expires')} "
                              f"(MAIN-2022l double-review lock, C110/C194) — one reviewer at a time")
         return _adjudicate_fallback_done(iid, p, fm, body, by, evidence)
+    if fm.get("lifecycle") == "REJECTED":
+        if verdict != "yes":
+            raise SystemExit(f"review {iid} refused: lifecycle REJECTED (only verdict yes adjudication of a premature queued-citation rejection restamps it)")
+        if hold:
+            raise SystemExit(f"review {iid} refused: adjudication mints no redo, --hold has nothing to hold")
+        _review_gate(fm, by, verdict)
+        return _adjudicate_premature_rejection(iid, p, fm, body, by, evidence)
     if fm.get("lifecycle") not in ("SUBMITTED", "SEALED", "IN_REVIEW"):
         raise SystemExit(f"review {iid} refused: lifecycle {fm.get('lifecycle')} "
                          f"(only SUBMITTED/SEALED/IN_REVIEW runs are reviewed; DONE only via fallback adjudication)")
+    if verdict == "no":
+        _qr = _queued_citation_refusal(evidence)
+        if _qr: raise SystemExit(_qr)
     _review_gate(fm, by, verdict)
     _rc = _live_review_claim(fm)
     if _rc and _rc.get("by") != by:
@@ -2741,6 +2853,23 @@ def selftest():
     _wm2 = dict(_wm, history=list(_wm["history"])); move(_wm2, "DONE", "evidence", via_review=True)
     write(_wp, _wm2, "body"); assert read(_wp)[0]["lifecycle"] == "DONE"; ok += 1  # engine move + write lands
     ok += expect_fail(write, _wp, {"instance_id": "WRITEMARK", "history": _wm2["history"]}, "body")  # dropping lifecycle refused
+    # GAPS-0236 C110/C407: verdict stamp must agree with lifecycle at write()
+    _vm = {"instance_id": "VERDICTSTAMP", "lifecycle": "DONE", "history": ["t IN_REVIEW->DONE"],
+           "review": {"by": "TestB-agent", "verdict": "yes", "evidence": "ok", "at": "t"}}
+    write(_wp, _vm, "body"); ok += 1  # DONE + review yes lands
+    ok += expect_fail(write, _wp, dict(_vm, review=dict(_vm["review"], verdict="no")), "body")  # DONE + review no refused
+    ok += expect_fail(write, _wp, dict(_vm, review=dict(_vm["review"], verdict="maybe")), "body")  # garbage verdict refused
+    ok += expect_fail(write, _wp, dict(_vm, side_review={"by": "Context-agent", "verdict": "no", "evidence": "bad", "at": "t"}), "body")  # DONE + side no refused
+    assert read(_wp)[0]["review"]["verdict"] == "yes"; ok += 1  # refusals wrote nothing
+    write(_wp, dict(_vm, lifecycle="REJECTED", history=_vm["history"] + ["t DONE->REJECTED"],
+                    review=dict(_vm["review"], verdict="no"),
+                    side_review={"by": "Context-agent", "verdict": "yes", "evidence": "ok", "at": "t"}), "body"); ok += 1  # REJECTED + review no + side yes (cross no) lands
+    ok += expect_fail(write, _wp, dict(_vm, lifecycle="REJECTED", history=_vm["history"] + ["t DONE->REJECTED"]), "body")  # REJECTED + review yes refused
+    _vm2 = {"instance_id": "VERDICTSTAMP", "lifecycle": "IN_REVIEW", "history": ["t SUBMITTED->IN_REVIEW"],
+            "side_review": {"by": "Context-agent", "verdict": "yes", "evidence": "ok", "at": "t"}}
+    _wp2 = os.path.join(_tf.mkdtemp(), "VERDICTSTAMP2.md")
+    write(_wp2, _vm2, "body"); ok += 1  # IN_REVIEW + side yes lands
+    ok += expect_fail(write, _wp2, dict(_vm2, side_review=dict(_vm2["side_review"], verdict="no")), "body")  # IN_REVIEW + side no refused (same-state stamp flip)
     # BACKLOG-W2: ESCALATED exits — rehold to HELD (exact held_on note, strikes reset)
     # and kill to INVALIDATED with reason; reasonless both refused, nothing mutated.
     _er = {"instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}
@@ -3440,6 +3569,25 @@ def selftest():
     ok += expect_fail(review, "ADJ4", "ravi-adjudication", "no", "unresolved pin only, check green")  # unresolved pin alone never flips
     _adj_fm("ADJ5", "false", run_kind="production")
     ok += expect_fail(review, "ADJ5", "ravi-adjudication", "no", "production DONE owes redo design")  # production scope refused
+    # QUEUEDCIT-0305 planted: no-rejection on queued citation refused; premature rejection adjudicated once landed+green
+    _qroot = os.path.dirname(os.path.abspath(INST))
+    os.makedirs(os.path.join(_qroot, "context", "gitq"), exist_ok=True)
+    os.makedirs(os.path.join(_qroot, "jobs", "ledger"), exist_ok=True)
+    open(os.path.join(_qroot, "context", "gitq", "QUEUE.jsonl"), "w").write('{"job_id": "TLDR-Q1"}\n')
+    _adj_fm("ADJ6", "true", lifecycle="IN_REVIEW", side="noema", claimed_by="Learning-0001",
+            reviewed_by_fallback="", reassigned_from="", reassigned_to="",
+            review={})
+    ok += expect_fail(review, "ADJ6", "ravi-Context-agent", "no", "resp_bind --landed exit1 cite nonexistent TLDR-Q1")  # queued citation: wait/recheck
+    assert read(inst_path("ADJ6"))[0]["lifecycle"] == "IN_REVIEW"; ok += 1  # refusal mutates nothing
+    _adj_fm("ADJ7", "true", lifecycle="REJECTED", side="noema", claimed_by="Learning-0001",
+            reviewed_by_fallback="", reassigned_from="", reassigned_to="",
+            review={"by": "ravi-Context-agent", "verdict": "no", "evidence": "resp_bind --landed exit1 cite nonexistent TLDR-Q1", "at": iso(now())})
+    ok += expect_fail(review, "ADJ7", "ravi-adjudication", "yes", "still queued, not landed")  # queued != landed: REJECTED stands
+    open(os.path.join(_qroot, "jobs", "ledger", "20261218-030047.json"), "w").write('{"job_id": "TLDR-Q1"}\n')
+    ok += expect_fail(review, "ADJ7", "ravi-Context-agent", "yes", "prior stamper flips own rejection")  # independent adjudicator
+    _adj7 = review("ADJ7", "ravi-adjudication", "yes", "TLDR-Q1 landed ledger, resp_bind --landed exit0, checks green")
+    _a7 = read(inst_path("ADJ7"))[0]
+    assert _a7["lifecycle"] == "DONE" and _a7["adjudication"]["landed_citations"] == ["TLDR-Q1"] and "REJECTED->DONE" in _adj7; ok += 1  # premature rejection overturned, prior preserved
     os.chdir(_ecwd); INST = _einst; shutil.rmtree(_ed)
     # ENGFIX2-1528 fix 6: one *_sha hash-form rule (mint + C54); counted-bind binds standards_sha as sha256
     assert s256_keys({"deliverables": [{"check": "python3 plans/core/jobs/asset_checks.py counted-bind plans/job_instances/<instance_id>.md <provenance_file> --standards <standards_file>"}]}) == {"standards_sha"}; ok += 1

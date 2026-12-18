@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "QUEUEDCIT-0305",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "hq/inbox_ravi/_alloc/r-2154.lock",
+   "hq/inbox_ravi/r-2154.md"
+  ],
+  "deletes": [],
+  "lines_added": 160,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "queued-citation review gate + premature-rejection adjudication, R14-R2 REJECTED->DONE, note r-2154",
+  "enqueued_at": 1797581381.750709
+ },
+ {
+  "job_id": "TLDR-0305b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0305-resp.md",
+   "hq/lane_wakeup/Context/20261218-0305-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0305 resp",
+  "enqueued_at": 1797581396.1740806
+ },
+ {
+  "job_id": "MANIFESTO-0310",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/manifesto-20261218-0310__manifesto__0310.md",
+   "jobs/ctx/MANIFESTO-0310.md",
+   "manifesto/20261218-03.md"
+  ],
+  "deletes": [],
+  "lines_added": 60,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 03:00: 9/101 graduated, stars 48/505, ESCALATED 7->0, FRESH-CHECK explainer",
+  "enqueued_at": 1797581428.7904422
+ }
+]
