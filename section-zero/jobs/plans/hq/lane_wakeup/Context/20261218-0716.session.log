@@ -1,0 +1,28 @@
+session_id: 9b0dca85-d7a4-4c24-9cbe-9c3a1456331b
+07:16:25 step 1 RUN cat previous 0709 TLDR/resp/log and OPS-LANE-WAKEUP v15 and plans AGENTS files
+07:16:25 step 1 EXIT 0 previous wake paired, type v15 read
+07:16:36 step 2 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs && git -C ~/workspace/section-zero/repo rev-parse FETCH_HEAD
+07:16:40 step 2 EXIT 128 fresh FETCH_HEAD FETCH_HEAD
+07:16:46 step 3 RUN git fetch retry depth1500 muse/sz-jobs (step2 shallow file changed, concurrent fetch)
+07:16:49 step 3 EXIT 0 FETCH_HEAD a0882cd4104d07a36897a8f0b58f59f477d684a6
+07:17:09 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+07:17:09 step 4 EXIT 0 asks seen
+07:17:09 step 5 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+07:17:09 step 5 EXIT 0 asks open
+07:17:09 step 6 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+07:17:10 step 6 EXIT 0 asks lens
+07:17:21 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0716 --side ravi --claim
+07:17:31 step 7 EXIT 0 lane_wake claim (output scratch ctx-0716-lane_wake.txt)
+07:17:38 step 8 RUN ls instance files, head instance/partner/submit/checklist, type PDF-LEGIBILITY front matter
+07:17:38 step 8 EXIT 0 instance submit checklist read
+07:17:47 step 9 RUN partner ravi R40 lifecycle/checklist/submit; pdffonts/pdfinfo unit-07.pdf; sha256
+07:17:47 step 9 EXIT 0 partner and pdf facts read
+07:17:58 step 10 RUN rerun all 6 deliverable checks from instance front matter via yaml parse + shell
+07:17:58 step 10 EXIT 0 deliverable checks rerun (see scratch ctx-0716-checks.txt)
+07:18:06 step 11 RUN sample5 claims: pdf_sha, 12 panels, font not banned, caption math 12*400/595.44, fail_count vs checklist; census lifecycle
+07:18:06 step 11 EXIT 0 sample5 and census
+07:18:44 DECIDE cross-review evidence supports verdict yes for agent stamp: checks 6/6, sample5 5/5, partner ravi R40 identical verdicts, render legible; worker does not stamp
+07:19:21 step 12 RUN OPS-LANE-WAKEUP deliverable1 shape check on 20261218-0716.md
+07:19:21 step 12 EXIT 0 deliverable1 shape check
+07:19:28 step 13 RUN python3 plans/context/jobcommit.py TLDR-0716 Context wakeup cross-review PDF-LEGIBILITY-U7-noema-R40 --files plans/hq/lane_wakeup/Context/20261218-0716.md plans/hq/lane_wakeup/Context/20261218-0716.session.log plans/hq/asks.jsonl --author ravi
+07:19:29 step 13 EXIT 0 jobcommit TLDR-0716 queued

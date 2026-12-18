@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "LIAISON-0717",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2204.lock",
+   "hq/inbox_ravi/r-2204.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "liaison 0713 answer n-2861 n-2862",
+  "enqueued_at": 1797596353.850594
+ },
+ {
+  "job_id": "TLDR-0716",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0716.md",
+   "hq/lane_wakeup/Context/20261218-0716.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup cross-review PDF-LEGIBILITY-U7-noema-R40",
+  "enqueued_at": 1797596369.2193058
+ },
+ {
+  "job_id": "TLDR-P0717",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0717.md",
+   "hq/lane_wakeup/Production/20261218-0717.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0717 picked none, reviews owed R40 pair, resp-debt 3",
+  "enqueued_at": 1797596372.674286
+ }
+]

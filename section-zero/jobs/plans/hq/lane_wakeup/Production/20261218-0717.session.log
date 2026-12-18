@@ -1,0 +1,19 @@
+session_id: prod-worker-20261218-0717-3f9d
+07:17:11 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+07:17:15 step 1 EXIT 0 fresh head a0882cd410 batch 07:16:10
+07:17:20 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md; python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+07:17:21 step 2 EXIT 0 seen ok; open 115 asks A-123..A-825 repeated; lens growth
+07:17:30 step 3 RUN read plans/AGENTS.md plans/job_types/AGENTS.md; head previous 20261218-0712.md + resp
+07:17:31 step 3 EXIT 0 previous picked PDF-LEGIBILITY-U7-ravi-R40 test round, resp exit: none routed
+07:17:47 step 4 DECIDE claim with lane_wake production exactly as body prescribes; take what picker gives, flag run_kind mismatch if any
+07:18:01 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0717 --side ravi --run-kind production --claim
+07:18:10 step 5 EXIT 3 NONE claimable; review offered PDF-LEGIBILITY-U7-noema-R40; resp-debt 3 oldest 20261218-0110
+07:18:20 step 6 RUN census plans/job_instances production lifecycles + SUBMITTED list
+07:18:21 step 6 EXIT 0 production DONE266 HELD37 claimable0 submitted0; SUBMITTED ravi-R40 own + noema-R40 cross
+07:18:44 step 7 RUN git fetch muse/sz-jobs; ls-tree fresh Production 071x; grep PIPELINE head
+07:18:44 step 7 EXIT 0 fresh c8d8facdd6 has 0712 TLDR+log, no 0712 resp; PIPELINE claimable 0 awaiting review 4
+07:18:50 step 8 DECIDE picked none caught up (production 0 claimable/submitted); reviews owed are graduation support for PART B, no production MINT ask
+07:19:02 step 9 RUN asks.py add WORKER C407 (0712 resp repair)
+07:19:02 step 9 EXIT 0 A-826
+07:19:10 step 10 RUN write 20261218-0717.md TLDR picked none + streams + asks
+07:19:10 step 10 EXIT 0 TLDR written
