@@ -1,0 +1,9 @@
+session_id: lrn1637-20261218-audit-landing0of65
+lane: Learning side: noema worker: Learning-1637
+RUN sync.py exit 0 quota remaining 4863/5000 head 84f6226260b8bfa4fba4987d9da63162d0a2161a zero changed vs Forward-1635 landed head; contracts OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml v1 Learning=condenser
+RUN PIPELINE read exit 0 generated 2026-12-18T21:01:07Z instances 1143 claimable 0 queued 11 stars 55/505
+RUN Learning dir listing exit 0 landed wakes 78 resps 78 unclosed 0 latest 20261217-1247; local Dec18 wake dirs 65 resp audios 35 landed Dec18 wakes 0
+DECIDE picked none: claimable 0, no condenser instance, no manual claim, no mint, no side:ravi
+DECIDE bounded audit unit: WAKEUP landing/action-rate slice, mistake class queued-seal-never-batched, gate = direct gh_batch seal + resp only after byte-identical landing
+SKIP synced lane_wake.py/jobs.py execution; claimability triangulated from landed PIPELINE + zero-diff + contracts
+BLOCKED none
