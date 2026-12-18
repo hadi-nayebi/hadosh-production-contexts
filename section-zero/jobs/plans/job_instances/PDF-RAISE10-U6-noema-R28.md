@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U6-noema-R28
 type_version: 10
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R28 PDF-RAISE10 v10 (accept_output false): CONFIRMATION round (5/5 stars, graduation 9/101 blocked until a lane-pair confirmation runs) and U6-first class-fix pair per Noema n-2949.
   Raise unit-06 assembled PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf (sha256 a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8, PatrickHand-only, cover score withheld)
@@ -164,8 +164,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Forward-1503
+claimed_at: '2026-12-18T20:14:00+00:00'
 maker_run: ''
 held_minutes: 0
 done_at: ''
@@ -225,7 +225,9 @@ critique:
 history:
 - 2026-12-18T19:15:26+00:00 PLANNED->PENDING minted
 - 2026-12-18T19:47:30+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-18T20:14:00+00:00 CLAIMABLE->CLAIMED by Forward-1503
+kill_at: '2026-12-18T20:34:00+00:00'
+claimed_head: 82e64fa7ef6746f232ca4c3bdb82d978c2877cc7
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
