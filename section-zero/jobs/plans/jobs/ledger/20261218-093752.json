@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-B0931b",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/TestB/20261218-0931-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0931-resp.session.log",
+   "hq/team_ravi/testb-20261218-0935__testb__0935.md",
+   "jobs/ctx/TLDR-B0931b.md"
+  ],
+  "deletes": [],
+  "lines_added": 57,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0931 lane response blocked critique R48 flagged A-452",
+  "enqueued_at": 1797604593.1368494
+ },
+ {
+  "job_id": "SWEEP-0937",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0932-resp.md",
+   "hq/team_ravi/production-20261218-0935__production__0935.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
