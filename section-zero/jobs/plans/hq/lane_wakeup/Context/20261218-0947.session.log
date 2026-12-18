@@ -1,0 +1,12 @@
+session_id: 5fe807a9-6aa7-4d6f-83a3-25b35fc18fe2
+09:47:38 step 1 RUN git fetch muse/sz-jobs; asks seen/open/lens; ls previous
+09:47:42 step 1 EXIT 0 fetch+asks+prev listed
+09:47:49 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0947 --side ravi --claim
+09:47:58 step 2 EXIT 3 lane_wake output saved scratch
+09:48:11 step 3 RUN census lifecycle counts + pending list
+09:48:11 step 3 EXIT 0 census done
+09:48:28 DECIDE picked none is mint/lane-map fault A-851 repeat, no owed reviews (SUBMITTED/IN_REVIEW/CLAIMED/CLAIMABLE 0), do not duplicate asks
+09:48:28 step 4 RUN write TLDR 20261218-0947.md
+09:49:10 step 4 EXIT 0 TLDR written
+09:49:10 step 5 RUN python3 plans/context/jobcommit.py TLDR-0947 Context wakeup picked none --files plans/hq/lane_wakeup/Context/20261218-0947.md plans/hq/lane_wakeup/Context/20261218-0947.session.log --author ravi
+09:49:12 step 5 EXIT 0 queued TLDR-0947
