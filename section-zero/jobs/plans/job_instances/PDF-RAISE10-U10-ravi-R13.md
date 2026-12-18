@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U10-ravi-R13
 type_version: 10
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R13 PDF-RAISE10 v10 (accept_output false): raise unit-10 V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG6/unit-10.pdf (sha256 67757ff522cf1b73e08d77ac50a28105bb3bb89647e8917dd7fd6507442524c5,
   PatrickHand-only) honestly by >= min(pdf_raise_min 5, 79 - work) using consolidation plans/context/units/unit-10/consolidation_v2.json (work 75.75); fresh raw 78.6 (PDF-FRESH-CHECK-U10-ravi-R21 done 0.786)
@@ -195,8 +195,15 @@ critique:
   side: ravi
   fixes:
   - deliverables RAISE10 file/build-log side-suffixed (pair collision C13, mirrors U11/U12 fills)
+- pass: 2
+  by: noema-pipeline-next0260
+  at: '2026-12-18T08:10:16+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted CLEAN: PDF-RAISE10-U10-ravi-R13 pri10 v10 ravi-minted; identical input_sha 7a6dc5a7b73d both copies same objective/source/scope, source pins 8/8 oid exact fresh (STANDARDS.draft 639904e5 current), deps ASSEMBLE-U10-ravi-REG6 DONE + LEGIBILITY-U10-ravi-R22 DONE checklist all panels pass pdf_sha 67757ff5 bound, consolidation_v2 id-bearing (not the U11/U12 id-less C61 fault, r-2153 census U6-U10 clean), chain_makers filled, targets side-disjoint absent fresh, held_on empty, pass1 present, no MISSING, skill_sha a3dd52eed574 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  side: noema
 history:
 - 2026-12-18T07:37:18+00:00 PLANNED->PENDING minted
+- 2026-12-18T08:10:16+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0260
 held_since: ''
 ---
 
