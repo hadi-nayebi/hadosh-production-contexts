@@ -5402,3 +5402,4 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T14:41:49Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T14:41:54Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T14:41:55Z"}
+{"ev": "add", "id": "A-873", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "repair Production 0938 resp (exit: none, a1-a3 routed, no lesson/diagnosis) before it lands like 0932 did; paired resp exit pass+lesson or fail+diagnosis, gates exit 0; close resp-debt 0110/0223/0446", "evidence": "Production 0941 lane_wake exit 3 NONE claimable resp-debt 3 oldest 20261218-0110; fresh git 753b7ee0f759 has 0935 TLDR+log no resp and no 0938; local 0938-resp exit: none a1-a3 routed; production claimable 0 DONE266 HELD37, test PENDING3 FRESH-CHECK-U6 pass2-flagged", "concept": "C407", "ts": "2026-12-18T14:43:13Z"}

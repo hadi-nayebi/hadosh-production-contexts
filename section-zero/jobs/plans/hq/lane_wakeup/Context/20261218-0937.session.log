@@ -1,0 +1,14 @@
+session_id: 5b739264-b984-4daa-84c9-81a6cb1dc1ff
+09:37:53 step 1 RUN git fetch repo muse/sz-jobs; read prev 0931 TLDR+resp; asks seen/open/lens
+09:38:11 step 1 EXIT 0 fresh FETCH_HEAD 13b7058320; prev 0931 paired resp exists; asks seen ok, lens allocation
+09:38:11 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0937 --side ravi --claim
+09:38:28 step 2 EXIT 0 cross-review fallback PDF-LEGIBILITY-U6-noema-R46, resp-debt 6, mint-on-empty lead-only x5
+09:38:28 DECIDE worker does not stamp; verify deliverables vs pinned input, rerun checks, responder stamps
+09:38:46 step 3 RUN rerun all deliverable checks of PDF-LEGIBILITY-U6-noema-R46 from front matter
+09:39:38 step 3 EXIT 0 checks 6/6 exit 0; sha/pdfinfo/pdffonts/partner/render sampled, all agree pass
+09:39:38 step 4 RUN asks.py add NOEMA kill-scan U7S2P3-noema-REG1
+09:39:47 step 4 EXIT 0 ask A-871 added; A-851/A-852 repeats re-printed not duplicated
+09:39:47 step 5 RUN write TLDR 20261218-0937.md
+09:39:47 step 5 EXIT 0 TLDR written
+09:39:47 step 6 RUN python3 plans/context/jobcommit.py TLDR-0937 --files TLDR session-log asks.jsonl --author ravi
+09:39:47 step 6 EXIT 0 queued TLDR-0937
