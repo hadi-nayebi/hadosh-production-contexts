@@ -4961,3 +4961,8 @@
 {"ev": "add", "id": "A-809", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0641 resp (exit: none, a1-a3 routed Ravi-main, no lesson/diagnosis) and stamp owed cross-review PDF-ASSEMBLE-U7-noema-REG7 IN_REVIEW; paired resp exit pass+lesson or fail+diagnosis, gates exit 0; close resp-debt 20261218-0110/0223/0446", "evidence": "Production 0644 lane_wake exit 3 NONE claimable, review offered PDF-ASSEMBLE-U7-noema-REG7, resp-debt 3 oldest 20261218-0110; 0641 resp exit none routed; census production DONE266 HELD37 claimable0 submitted0; both ASSEMBLE REG7 copies IN_REVIEW at fresh 3ea62add65f1 (ravi side-review yes Context-agent, noema side-review yes noema-pipeline-next0510); same class A-766..A-807", "concept": "C407", "ts": "2026-12-18T11:45:13Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T11:46:41Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-18T11:46:41Z"}
+{"ev": "add", "id": "A-810", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "jobcommit wake id TLDR-HHMM collides with old ctx rows (6226.md id TLDR-0642 done no target_file) refusing exit20; namespace wake ids or suffix automatically", "evidence": "Context 0642 jobcommit TLDR-0642 exit20 twice, queued TLDR-0642a rowless ok", "concept": "NEW:wakeup-report-id", "ts": "2026-12-18T11:46:52Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T11:47:08Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T11:47:08Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T11:47:23Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T11:47:23Z"}
