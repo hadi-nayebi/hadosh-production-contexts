@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-1202",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1202.md",
+   "hq/lane_wakeup/Context/20261218-1202.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 1202 picked none critique already recorded",
+  "enqueued_at": 1797613519.589389
+ },
+ {
+  "job_id": "TLDR-1203",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1202-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1202-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1202 blocked",
+  "enqueued_at": 1797613527.1986873
+ },
+ {
+  "job_id": "SWEEP-1206",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

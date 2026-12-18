@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261218-1202-1a912efa
+12:02:42 step 1 RUN git fetch repo muse/sz-jobs; read OPS-LANE-WAKEUP.md
+12:02:56 step 1 EXIT 0 fetch FETCH_HEAD f3780ed804 type v15 read
+12:02:56 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1202 --side ravi --claim
+12:03:19 step 2 EXIT 5 critique offered OPS-LANE-WAKEUP-noema-R13 pass1; resp-debt 9; mint-on-empty lead-only
+12:03:19 step 3 RUN asks seen/open/lens; critique audit OPS-LANE-WAKEUP-noema-R13; read instance
+12:04:13 step 3 EXIT 0 audit p0 clean; pair same objective/sources/skill pin; census DONE763 HELD46 CLAIMED2 SUBMITTED1 PENDING2 CLAIMABLE0; lens production
+12:04:13 step 4 RUN jobs.py critique OPS-LANE-WAKEUP-noema-R13 pass1 clean by Context side ravi
+12:05:18 step 4 EXIT 1 critique pass1 already recorded TestB flagged 17:03:47Z session-log paths omitted; picker offer stale repeat A-740
+12:05:18 DECIDE picked none; no duplicate critique/asks; route A-740/A-851/A-852 repeats
+12:05:18 step 5 RUN write TLDR 20261218-1202.md
+12:05:18 step 5 EXIT 0 TLDR written
+12:05:18 step 6 RUN jobcommit TLDR-1202 TLDR+session log
+12:05:36 step 6 EXIT 0 jobcommit queued TLDR-1202 depth1
