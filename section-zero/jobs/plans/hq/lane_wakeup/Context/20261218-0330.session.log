@@ -1,0 +1,24 @@
+session_id: ctx-worker-20261218033040-81461
+03:30:52 step 1 RUN git fetch + read OPS-LANE-WAKEUP + asks seen/open/lens
+03:30:58 step 1 EXIT 0 fetch/type/asks read
+03:31:07 step 2 RUN lane_wake claim Context-0330
+03:31:19 step 2 EXIT 0 pick output saved
+03:31:36 step 3 RUN census + previous picked-none TLDR format
+03:31:36 step 3 EXIT 0 census done
+03:32:19 step 4 DECIDE legibility R35 pair now CLAIMABLE locally after sync, re-run picker instead of picked-none
+03:32:19 step 4 RUN lane_wake claim again
+03:32:54 step 4 EXIT 0 second pick saved
+03:33:29 step 5 RUN read history files + instance fills + prior checklist
+03:33:29 step 5 EXIT 0 history+fills read
+03:33:58 step 6 RUN render 400px + pdffonts/pdfinfo + text spans
+03:34:01 step 6 EXIT 0 renders+fonts measured
+03:35:57 step 7 RUN write checklist+submit, jobs.py help
+03:35:57 step 7 EXIT 0 checklist+submit written
+03:36:06 step 8 RUN jobs.py run-checks + seal
+03:36:07 step 8 EXIT 0 checks run
+03:36:19 step 9 RUN seal + census streams
+03:36:21 step 9 EXIT 0 sealed
+03:36:35 step 10 RUN asks add sync-lag + write TLDR
+03:36:36 step 10 EXIT 0 ask added
+03:37:13 step 11 RUN write TLDR + jobcommit TLDR-0330
+03:37:13 step 11 EXIT 0 TLDR written

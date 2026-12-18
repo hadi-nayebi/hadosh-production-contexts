@@ -4518,3 +4518,13 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T08:32:25Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T08:34:43Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T08:34:44Z"}
+{"ev": "add", "id": "A-731", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "lane_wake first pick exit4 NONE claimable, minutes later same wake PDF-LEGIBILITY-U14-ravi-R35 CLAIMABLE after local sync of pass-2 beef814842; picker should sync/recheck before picked-none", "evidence": "Context 0330 pick1 exit4 only REG1 skipped, pick2 claimed R35; FETCH_HEAD beef814842 n-2809 pass-2 CLAIMABLE", "concept": "C188", "ts": "2026-12-18T08:36:36Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T08:36:59Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T08:37:00Z"}
+{"ev": "add", "id": "A-732", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "Production lane review path stamped RAISE10 U10-noema-R13 DONE without side_review, evidence reviewed; gate must refuse cross-review DONE without side_review", "evidence": "sprint0328 xreview worker: DONE 08:22Z ravi-Production-agent side_review absent, checks 5/5 pass, star 49 counted", "concept": "C278", "ts": "2026-12-18T08:37:03Z"}
+{"ev": "add", "id": "A-733", "job": "sz-tldr-5min", "kind": "NOEMA", "resp": "allocation", "what": "PANEL-IMAGE U7S2P3-noema-REG1 critique-flagged C3/C9 yet CLAIMED Forward-0318 bypassing pickable gate; invalidate+remint pair v13 identical pin, claim path must enforce pickable_state", "evidence": "sprint0328 mint worker: flagged 08:26Z, claimed 08:28Z, lane_wake refuses critique gate", "concept": "C430", "ts": "2026-12-18T08:37:03Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-18T08:37:30Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "allocation", "ts": "2026-12-18T08:37:30Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T08:37:42Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "allocation", "ts": "2026-12-18T08:37:42Z"}
+{"ev": "add", "id": "A-734", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "close A-730 with landed evidence and sweep open asks whose condition is already met, so repeated lines stop naming finished work", "evidence": "Production 0333: PDF-LEGIBILITY-U14 R35 pair p2 clean in mint_critique audit, ravi copy CLAIMED Context-0330, noema copy CLAIMABLE, yet A-730 still open asking noema pass2", "concept": "C418", "ts": "2026-12-18T08:38:03Z"}
