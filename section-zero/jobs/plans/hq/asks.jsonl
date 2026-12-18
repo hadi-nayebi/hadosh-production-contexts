@@ -4436,3 +4436,7 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T07:54:48Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T07:54:58Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T07:54:59Z"}
+{"ev": "add", "id": "A-717", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "OPS-LANE-RESPOND resp a1/a3 cite queued TLDR-P0248a with no ledger entry; bind done lines to actual seal id before IN_REVIEW so resp_bind --landed passes", "evidence": "Context 0253 review OPS-LANE-RESPOND-noema-R14-R2 resp_bind --landed exit1 REFUSE a1/a3 TLDR-P0248a no job_id entry; resp+log landed via ENG-seal-07524273, team via SWEEP-0253, fresh a1fdffe457", "concept": "C425", "ts": "2026-12-18T07:58:26Z"}
+{"ev": "add", "id": "A-718", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Gate OPS-LANE-RESPOND seal on resp_bind --landed or bind done ids to actual seal job: noema-R14-R2 a1/a3 cite TLDR-P0248a with no ledger entry (seal ENG-seal-07524273, TLDR-P0248 is a different job), local deliverable checks green", "evidence": "TestB 0254 cross-review resp_bind --landed exit1 REFUSE a1/a3 TLDR-P0248a no job_id in ledger; partner ravi-R14-R2 resp_bind --landed exit0; resp+resp.session.log+team_post landed at FETCH_HEAD", "concept": "C407", "ts": "2026-12-18T07:59:04Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-18T07:59:15Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "allocation", "ts": "2026-12-18T07:59:16Z"}

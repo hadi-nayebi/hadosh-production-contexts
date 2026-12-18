@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-0253",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0253.md",
+   "hq/lane_wakeup/Context/20261218-0253.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 143,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0253 cross-review OPS-LANE-RESPOND-noema-R14-R2 verdict-no evidence resp_bind --landed exit1",
+  "enqueued_at": 1797580728.4194114
+ },
+ {
+  "job_id": "TLDR-P0253",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0253.md",
+   "hq/lane_wakeup/Production/20261218-0253.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0253 PDF-LEGIBILITY-U14-pool-PROD SUBMITTED 10/10 pass",
+  "enqueued_at": 1797580757.8795323
+ }
+]

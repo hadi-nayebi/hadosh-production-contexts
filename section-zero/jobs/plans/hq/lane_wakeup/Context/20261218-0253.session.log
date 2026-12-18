@@ -1,0 +1,13 @@
+session_id: ctx-worker-84f37ef1-0253
+02:54:45 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens
+02:54:48 step 1 EXIT 0 fetch+asks done
+02:54:53 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0253 --side ravi --claim
+02:55:17 step 2 EXIT 0 REVIEW OPS-LANE-RESPOND-noema-R14-R2 cross-review fallback
+02:55:51 step 3 RUN deliverable check verbatim + resp_bind --landed + session log head
+02:56:07 step 4 RUN fresh-git presence resp/log/team/hq + ledger TLDR-P0248a
+02:57:36 step 4 EXIT 1 resp_bind --landed refuses TLDR-P0248a no ledger entry; ENG-seal-07524273 carried resp+log
+02:57:36 DECIDE verdict-no recommended: review_method requires resp_bind --landed pass, a1/a3 cite nonexistent TLDR-P0248a
+02:58:26 step 5 RUN asks add fake queued id + write TLDR
+02:58:47 step 5 EXIT 0 TLDR written ask A-717
+02:58:47 step 6 RUN jobcommit TLDR-0253
+02:58:48 step 6 EXIT 0 jobcommit queued TLDR-0253

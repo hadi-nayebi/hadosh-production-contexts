@@ -1,0 +1,22 @@
+session_id: prod-0253-05016e36
+02:54:20 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+02:54:23 step 1 EXIT 0 fresh fetch muse/sz-jobs
+02:54:31 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+02:54:31 step 2 EXIT 0 asks seen/open/lens captured to scratch
+02:54:49 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0253 --side ravi --run-kind production --claim
+02:55:03 step 3 EXIT 0 lane_wake claim output in scratch/prod0253-claim.txt
+02:56:03 step 4 RUN grep instance fills PDF-LEGIBILITY-U14-pool-PROD; pdffonts/pdfinfo/sha256 of source PDF
+02:56:18 step 5 RUN pdftoppm -png -scale-to-x 400 -scale-to-y -1 unit-14.pdf render prefix; pdftotext -bbox measure
+02:57:08 step 6 RUN write checklist.json (10 panels pass V43 8.06) + submit.md; jobs.py --help
+02:57:17 step 7 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U14-pool-PROD
+02:57:18 step 7 EXIT 0 run-checks output scratch/prod0253-checks.txt
+02:57:42 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U14-pool-PROD --by Production-0253 --output plans/job_instances/PDF-LEGIBILITY-U14-pool-PROD/checklist.json
+02:57:43 step 8 EXIT 0 seal output scratch/prod0253-seal.txt
+02:57:57 step 9 RUN grep PENDING critique / SUBMITTED production instances for streams line
+02:58:39 DECIDE caption_px from Tf operators (12pt on 595.44pt page = 8.06px at 400), not copied from U13/U9; P1 chalkboard marks decorative, no baked-lettering fail
+02:58:39 DECIDE no new ask: resp-debt/unlanded-mint repeats already A-699/A-704/A-716, never reword a repeated ask
+02:58:51 step 4 EXIT 0 fills read, sha matches pin, PatrickHand sole font
+02:58:51 step 5 EXIT 0 4 renders at 400px landed and read
+02:58:51 step 6 EXIT 0 checklist+submit written
+02:58:51 step 9 EXIT 0 streams counted: own SUBMITTED 1, resp-debt 2
+02:58:51 step 10 RUN write TLDR 20261218-0253.md; jobcommit TLDR-P0253
