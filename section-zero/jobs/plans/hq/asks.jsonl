@@ -5184,3 +5184,5 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T13:15:26Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T13:15:26Z"}
 {"ev": "add", "id": "A-848", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main blocks cite pending worker note 3x this window; cite post-delivery r-id naming job", "evidence": "SPRINT 07:54 seq129909 pending; MANIFESTO 08:09 seq130107 pending no label; DASHBOARD 08:12 seq130150 pending; r-2209/r-2210 sent, n-2867..2872 unanswered", "concept": "C266", "ts": "2026-12-18T13:15:34Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T13:16:13Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T13:16:13Z"}

@@ -1,0 +1,14 @@
+session_id: ctx-20261218-0815-worker
+08:15:14 step 1 RUN read OPS-LANE-WAKEUP.md v15 and previous 0811 pair
+08:15:14 step 1 EXIT 0 previous picked none, resp exists
+08:15:19 step 2 RUN git fetch repo muse/sz-jobs; asks seen/open/lens
+08:15:32 step 2 EXIT 0 fetch 0 seen 0 open 0 lens production
+08:15:32 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0815 --side ravi --claim
+08:15:54 step 3 EXIT 4 NONE claimable SKIPPED panel-image noema-side RAISE10 ravi-R23 own-side SUBMITTED resp-debt 6
+08:15:54 step 4 RUN census lifecycle + SUBMITTED/IN_REVIEW/PENDING/CLAIMABLE list + asks open ids
+08:16:29 step 4 EXIT 0 census DONE746 HELD64 PENDING4 SUBMITTED2 CLAIMABLE1 IN_REVIEW0 FETCH_HEAD 186362350e83
+08:16:29 DECIDE picked none exit4 verified no Context-claimable build and no owed Context review/xrev/pass2 eligible; MINIMAL report, repeat A-595 mint ask
+08:16:29 step 5 RUN write TLDR plans/hq/lane_wakeup/Context/20261218-0815.md
+08:16:29 step 5 EXIT 0 TLDR written picked none
+08:16:36 step 6 RUN python3 plans/context/jobcommit.py TLDR-0815 Context 0815 wakeup picked none exit4 --files TLDR session-log asks.jsonl --author ravi
+08:16:42 step 6 EXIT 0 QUEUED TLDR-0815 depth 3
