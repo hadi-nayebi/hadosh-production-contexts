@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R8
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R8 OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of the named lane runs as this test instance; report judged against git. Aspect this round: second test lane each
   side (Ravi TestB, Noema Forward) under the named-lane binding (watchdog0500/A-291 fix in lane_wake): the instance is claimed only by its own named lane, report_file sits in that lane folder and deliverable
@@ -115,8 +115,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Forward-2330
+claimed_at: '2026-12-18T04:39:40+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -157,10 +157,12 @@ history:
 - 2026-12-17T21:44:15+00:00 PLANNED->PENDING minted
 - 2026-12-17T21:59:53+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1656
 - 2026-12-18T03:08:29+00:00 CLAIMABLE->CLAIMED by Forward-2200
-- '2026-12-18T04:20:06+00:00 CLAIMED->KILLED expired kill_at 2026-12-18T03:28:29+00:00 claimer Forward-2200 no seal; cause stale claim past kill window; change reactivate attempts+1 verified pin, next claimer executes oldest-first'
-- '2026-12-18T04:20:06+00:00 KILLED->CLAIMABLE reactivated by noema-pipeline-next2330 inputs unchanged'
-claimed_head: 2806eaf82f37a91b913b51ccf7c597bdfddfee9e
-kill_at: ''
+- 2026-12-18T04:20:06+00:00 CLAIMED->KILLED expired kill_at 2026-12-18T03:28:29+00:00 claimer Forward-2200 no seal; cause stale claim past kill window; change reactivate attempts+1 verified pin, next claimer
+  executes oldest-first
+- 2026-12-18T04:20:06+00:00 KILLED->CLAIMABLE reactivated by noema-pipeline-next2330 inputs unchanged
+- 2026-12-18T04:39:40+00:00 CLAIMABLE->CLAIMED by Forward-2330
+claimed_head: 84cdaf6fe123c58ae73cdd2124a4da99484ea995
+kill_at: '2026-12-18T04:59:40+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions
