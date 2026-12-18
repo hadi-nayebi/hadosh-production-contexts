@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "TLDR-0434",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0434.md",
+   "hq/lane_wakeup/Context/20261218-0434.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 154,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0434 cross-review PDF-LEGIBILITY-U9-noema-R38",
+  "enqueued_at": 1797586591.4165628
+ },
+ {
+  "job_id": "TLDR-P0433",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0433.md",
+   "hq/lane_wakeup/Production/20261218-0433.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0433 picked none caught up reviews owed R39 R38 REG17",
+  "enqueued_at": 1797586626.6775427
+ },
+ {
+  "job_id": "TLDR-B0435",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0435.md",
+   "hq/lane_wakeup/TestB/20261218-0435.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0435 wakeup review R38 evidence",
+  "enqueued_at": 1797586632.6836004
+ },
+ {
+  "job_id": "SWEEP-0437",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0435__context__0435.md",
+   "hq/team_ravi/testb-20261218-0435__testb__0435.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

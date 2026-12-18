@@ -1,0 +1,14 @@
+session_id: 9a6155e9-2df6-4540-8dd3-4973cbb6599e
+04:34:57 step 1 RUN read OPS-LANE-WAKEUP v15 + previous 0431 TLDR/resp + plans AGENTS files
+04:34:57 step 1 EXIT 0 type v15 read; previous pick cross-review R38 unstamped resp-debt 6
+04:35:07 step 2 RUN git fetch muse/sz-jobs; asks.py seen/open/lens --job sz-ctx-lane-tldr
+04:35:19 step 2 EXIT 0 FETCH_HEAD 52bf90c249d3 asks 118 lines lens allocation
+04:35:19 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0434 --side ravi --claim
+04:35:48 step 3 EXIT 0 REVIEW PDF-LEGIBILITY-U9-noema-R38 resp-debt6
+04:35:48 step 4 RUN jobs.py run-checks R38; sha256sum unit-09.pdf; checklist summary; partner/resp0431 lifecycle
+04:35:55 step 4 EXIT 0 checks 6/6 sha match partner DONE resp0431 accept a1 routed unstamped
+04:35:56 step 5 RUN census lifecycles + SUBMITTED/IN_REVIEW/CLAIMABLE ids
+04:36:30 step 5 EXIT 0 census CLAIMABLE0 CLAIMED3 SUBMITTED4 IN_REVIEW1 PENDING2; xrev owed R38+FRESH-CHECK-U8-R39+SEG-CONTEXT-U11S6-REG17+SEG-DRAFT-U7S1-REG1
+04:36:30 DECIDE cross-review evidence only, worker never stamps; repeat A-749/A-473, no new ask; lens allocation = same unstamped pick re-offered
+04:36:30 step 6 RUN write TLDR 20261218-0434.md with asks appended; jobcommit TLDR-0434 --files TLDR session-log asks.jsonl --author ravi
+04:36:45 step 6 EXIT 0 QUEUED TLDR-0434 depth 1

@@ -1,0 +1,18 @@
+session_id: worker-TestB-20261218-0435-a1
+04:35:49 step 1 RUN read OPS-LANE-WAKEUP v15 + recent TestB 0432 pair
+04:35:49 step 1 EXIT 0 type v15 read; previous 0432 review R38 blocked A-752
+04:35:49 step 2 RUN git fetch muse/sz-jobs depth1500
+04:35:52 step 2 EXIT 0 fresh head fetched
+04:35:56 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-testb-lane-tldr
+04:35:57 step 3 EXIT 0 asks seen/open/lens read
+04:36:07 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0435 --side ravi --claim
+04:36:21 step 4 EXIT 0 lane_wake REVIEW R38 cross-review fallback; 5 UNIT-PDF mint-on-empty lead-only left
+04:36:21 step 5 RUN inspect R38 instance + partner + checklist + submit
+04:36:21 step 5 EXIT 0 R38 inspected
+04:36:27 step 6 RUN jobs.py run-checks R38 + sha256 pdf + panel count
+04:36:28 step 6 EXIT 0 run-checks R38
+04:36:35 step 7 RUN scan SUBMITTED/IN_REVIEW/CLAIMABLE owed
+04:36:35 step 7 EXIT 0 owed scan
+04:37:06 DECIDE review evidence only, worker does not stamp; R38 SUBMITTED no side_review, verdict-yes evidence holds, stamp blocked A-752
+04:37:06 step 8 RUN write TLDR 20261218-0435.md + jobcommit TLDR-B0435
+04:37:06 step 8 EXIT 0 TLDR written
