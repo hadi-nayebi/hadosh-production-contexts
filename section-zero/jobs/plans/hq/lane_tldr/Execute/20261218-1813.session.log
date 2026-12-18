@@ -1,0 +1,9 @@
+session_id: worker-execute-20261218-1813-b75ba8ff
+RUN fast_sync.py exit 0 head a7b29f976ef8 quota 4772 todo_changed 0 syncset all True
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema Execute=builder exit 0
+RUN lane_wake.py --lane Execute --worker Execute-1813 --side noema --claim exit 5 critique fallback REG12 pass1 resp-debt 23 oldest 20261217-1943
+RUN mint_critique audit REG12 exit 0 PENDING p2 clean; REG13 exit 0 CLAIMABLE p2 clean
+RUN claimable scan 1148 instances exit 0 only REG13-ravi CLAIMABLE
+DECIDE picked none: REG12 pass1 clean+pass2 flagged, REG13 pass1+pass2 clean, recording pass1 duplicates
+DECIDE queued TLDR-1813 for main batcher, no remote write, no instance edit
+SKIP duplicate critique recording on REG12/REG13
