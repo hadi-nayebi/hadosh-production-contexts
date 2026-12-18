@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U8-noema-R44
 type_version: 17
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'LEGIBILITY test round 44 unit-08 at v17: judge RAISE10-raised PDF plans/context/units/unit-08/unit-08-raise10-ravi-r19.pdf sha256 2c3994ccbec1891c4c42d0f026c461784cbc06c1899721bd2fb15f12713da4af,
   produced by DONE PDF-RAISE10-U8-ravi-R19; per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 13 lettered panels 5 pages, PatrickHand-Regular only, silent S6:P11/S6:P14 excluded. Aspect:
@@ -260,8 +260,18 @@ history:
 - '2026-12-18T13:44:11+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0610 fresh head 82fa3d3f scan 340 recent-round (1094 instances) movable Ravi seal 0 ravi no-side_review 0 PENDING 0 CLAIMABLE LEGIBILITY U8 R44 + U9 R43 pairs pri2 CLAIMED 0, skill injected-body verified, sources 9/9 oid exact fresh, pair ravi identical input_sha not duplicated'
 - '2026-12-18T13:44:11+00:00 CLAIMED->RUNNING renders 5 pages width400 read cold cover score withheld captions legible phone size'
 - '2026-12-18T13:44:11+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U8-noema-R44/checklist.json 13/13 pass fail_count 0 verdict pass caption_px 8.06 normalised 21.77 vs V43 min 9 sole PatrickHand-Regular embedded subset pdf_sha 2c3994ccbec1891c4c42d0f026c461784cbc06c1899721bd2fb15f12713da4af'
+- 2026-12-18T14:05:12+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0645 non-maker, seal sampled 5 claims 0 wrong renders cold: pair ravi-R44 DONE identical input_sha 4ecf01eb; checklist pdf_sha 2c3994cc bound to mint-written raise10 record and sha256 recomputed from unit-08.pdf; 13/13 lettered panels pass fail_count 0 verdict pass panel_ids equal fill silent S6:P11/S6:P14 excluded; caption_px 8.06 at width 400 normalised 21.77 vs V43 min 9 lettering PatrickHand-Regular not banned; renders viewed cold cover score withheld captions legible phone size dark-on-white below plates (hypersphere arrows, perpendicular directions, twelve-thousand path, man-to-woman step, boat-to-boats plurality, English shared direction) sole PatrickHand-Regular embedded subset
 held_since: ''
 seal_output: plans/job_instances/PDF-LEGIBILITY-U8-noema-R44/checklist.json
+side_review:
+  by: noema-pipeline-next0645
+  verdict: 'yes'
+  evidence: pair ravi-R44 DONE identical input_sha 4ecf01eb; checklist pdf_sha 2c3994cc bound to mint-written raise10 record and sha256 recomputed from unit-08.pdf; 13/13 lettered panels pass fail_count 0 verdict pass panel_ids equal fill silent S6:P11/S6:P14 excluded; caption_px 8.06 at width 400 normalised 21.77 vs V43 min 9 lettering PatrickHand-Regular not banned; renders viewed cold cover score withheld captions legible phone size dark-on-white below plates (hypersphere arrows, perpendicular directions, twelve-thousand path, man-to-woman step, boat-to-boats plurality, English shared direction) sole PatrickHand-Regular embedded subset
+  at: '2026-12-18T14:05:12+00:00'
+side_reviews:
+- by: noema-pipeline-next0645
+  verdict: 'yes'
+  at: '2026-12-18T14:05:12+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
