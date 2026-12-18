@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U7-ravi-R25
 type_version: 10
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R25 PDF-RAISE10 v10 (accept_output false): second raise on unit-07 raised PDF plans/context/units/unit-07/unit-07-raise10-ravi-r23.pdf (sha256 7753d78efebec60ffff899f33b5f79e3f796c5c15dac1cb6bbe3f093afa8756a,
   PatrickHand-only, produced by DONE PDF-RAISE10-U7-ravi-R23) honestly by >= min(pdf_raise_min 5, 79 - work) = 5 using consolidation plans/context/units/unit-07/consolidation-raise10-ravi-r23.json (gate
@@ -217,10 +217,26 @@ history:
 - 2026-12-18T16:26:10+00:00 CLAIMABLE->CLAIMED by Production-1125
 - 2026-12-18T16:30:11+00:00 CLAIMED->RUNNING
 - 2026-12-18T16:30:11+00:00 RUNNING->SUBMITTED output plans/context/units/unit-07/unit-07-raise10-ravi-r25.pdf
+- 2026-12-18T17:08:51+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- '2026-12-18T17:10:55+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-18T16:30:11+00:00, age 41m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 held_since: ''
 kill_at: '2026-12-18T16:46:10+00:00'
 step_stamps_missing: true
 seal_output: plans/context/units/unit-07/unit-07-raise10-ravi-r25.pdf
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: worker 1205 fallback review deadline side-review owed
+  at: '2026-12-18T17:08:51+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-18T17:08:51+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-18T16:30:11+00:00, age 41m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-18T17:10:55+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10

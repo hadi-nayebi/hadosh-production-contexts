@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "RD-Context-17105537",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U7-ravi-R25.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 1 (REVFALLBACK-0034)",
+  "enqueued_at": 1797613855.9801881
+ },
+ {
+  "job_id": "SWEEP-1211",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1202-resp.md",
+   "hq/team_ravi/context-20261218-1208-2__context__1208.md",
+   "hq/team_ravi/context-20261218-1208-3__context__1208.md",
+   "hq/team_ravi/context-20261218-1208-4__context__1208.md",
+   "hq/team_ravi/context-20261218-1208__context__1208.md",
+   "hq/team_ravi/production-20261218-1209__production__1209.md",
+   "hq/team_ravi/testb-20261218-1208__testb__1208.md"
+  ],
+  "deletes": [],
+  "lines_added": 84,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
