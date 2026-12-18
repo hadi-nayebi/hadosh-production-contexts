@@ -646,10 +646,10 @@
    "source": "decided 2026-12-15 01:08",
    "where": "context/video.json",
    "status": "DESCRIBED-ONLY",
-   "evidence": "2026-12-18 08:36 fresh git 1dde116829 ls-tree: no video.json; A-55 REPEATED 36 runs; stays DESCRIBED-ONLY",
+   "evidence": "2026-12-18 08:45 round23 fresh git cf187abee4 ls-tree: 0 video.json; A-10 REPEATED 18 runs; stays DESCRIBED-ONLY",
    "aliases": "",
    "id": "C050",
-   "last_checked": "2026-12-18T08:38",
+   "last_checked": "2026-12-18T08:46",
    "last_checked_by": "ravi r-1481"
   },
   {
@@ -1200,10 +1200,10 @@
    "source": "catalog",
    "where": "context/assets/registry.json",
    "status": "PARTIAL",
-   "evidence": "round11 2026-12-17 fresh git ddeffe7fa: canonical registry.json entries [] still; ASSET-ADOPT parked under PDF focus n-2372; rechecked 2026-12-17 08:36 fresh git cea588c66 (mint_critique C40-C42 gates landed 7141e62c9/41ad5e08e/49053cd84) + glossary_link no failures since 12:40Z + newest lane runs sampled (Production 0834/Context 0835 picked none exit 4, ravi claimable-ahead 0/0), status holds; rechecked 2026-12-18 05:36 local synced tree (git fetch skipped: repo execution-risk notice; last counted head 76576ab8a1 04:43, lane_wakeup dirs 05:35-05:38, PIPELINE generated 07:47Z claimable0 stars48/505, glossary_link failures 09:58Z C318/C449 + 10:08Z C312/C446 already PARTIAL/DESCRIBED, multitask 11/38 cron bodies, no new Hadi msg since 04:36), status holds; rechecked 2026-12-18 08:36 fresh git 1dde116829, no landed gate closing it sampled, stays PARTIAL",
+   "evidence": "2026-12-18 08:45 round23 fresh git cf187abee4: registry.json entries []; parked PDF focus; stays PARTIAL",
    "aliases": "",
    "id": "C092",
-   "last_checked": "2026-12-18T08:38",
+   "last_checked": "2026-12-18T08:46",
    "last_checked_by": "ravi r-1481"
   },
   {
@@ -2287,7 +2287,7 @@
    "source": "Hadi 2026-12-16 12:29/13:24",
    "where": "RESPOND v10 pass exit",
    "status": "PARTIAL",
-   "evidence": "md; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged; rechecked 2026-12-18 06:36 local fresh git bd58231946, PIPELINE 11:01Z claimable0 stars50/505 SUBMITTED2 review-overdue87m, glossary_link kill 10:52Z C314/C023 already PARTIAL, multitask 11/38 cron bodies, no new Hadi msg in HADI_SHARED since 23:54, status holds; rechecked 2026-12-18 07:36 local fresh git 02c4cae002, PIPELINE still 11:01Z stale claimable0 stars50/505, n-2865 RAISE10 U7 R23 CLAIMABLE + LEGIBILITY U7 DONE, glossary_link old kill C317/C143 already PARTIAL, multitask 11/38 cron bodies, no new Hadi msg HADI_SHARED since 23:54, status holds; rechecked 2026-12-18 08:36 fresh git 1dde116829, no landed gate closing it sampled, stays PARTIAL",
+   "evidence": "2026-12-18 08:45 round23 fresh git cf187abee4: first lesson only, list not worked down; stays PARTIAL",
    "aliases": "",
    "id": "C165",
    "spec_rules": [
@@ -2296,7 +2296,7 @@
    "spec_prove": {
     "R-35": "runs without lesson == 0"
    },
-   "last_checked": "2026-12-18T08:39",
+   "last_checked": "2026-12-18T08:46",
    "last_checked_by": "ravi r-1262"
   },
   {
@@ -2403,10 +2403,10 @@
    "source": "D31",
    "where": "standards",
    "status": "PARTIAL",
-   "evidence": "round6 19:05 fresh git f50276fe4: V43 sourced range floor9/typical11 STANDARDS.json + standards_research/V22-lettering.md, LEGIBILITY v16 pins V43; anchor CAL both sides owed; rechecked 2026-12-17 07:40 fresh git a03d04dfc, changed surface since b4d794cf7 (150 files: mint_critique C23-C32, review_agreement/pipeline hardening) + glossary_link no failures since 11:40Z + newest lane runs sampled (Production/Context 0735 picked none, ravi claimable-ahead 0/0), status holds; rechecked 2026-12-18 06:36 local fresh git bd58231946, PIPELINE 11:01Z claimable0 stars50/505 SUBMITTED2 review-overdue87m, glossary_link kill 10:52Z C314/C023 already PARTIAL, multitask 11/38 cron bodies, no new Hadi msg in HADI_SHARED since 23:54, status holds",
+   "evidence": "2026-12-18 08:45 round23 fresh git cf187abee4: V43 floor9/typical11, anchor CAL owed; stays PARTIAL",
    "aliases": "",
    "id": "C172",
-   "last_checked": "2026-12-18T06:38",
+   "last_checked": "2026-12-18T08:46",
    "last_checked_by": "ravi r-1262"
   },
   {
@@ -2417,10 +2417,10 @@
    "source": "Ravi r-1079",
    "where": "calibration rounds",
    "status": "PARTIAL",
-   "evidence": "round11 2026-12-17 fresh git ddeffe7fa: CAL chain claimed Execute-0325 running (n-2441), holds stay until non-maker score >=80 both-agree; no such score landed; rechecked 2026-12-17 08:36 fresh git cea588c66 (mint_critique C40-C42 gates landed 7141e62c9/41ad5e08e/49053cd84) + glossary_link no failures since 12:40Z + newest lane runs sampled (Production 0834/Context 0835 picked none exit 4, ravi claimable-ahead 0/0), status holds; rechecked 2026-12-18 05:36 local synced tree (git fetch skipped: repo execution-risk notice; last counted head 76576ab8a1 04:43, lane_wakeup dirs 05:35-05:38, PIPELINE generated 07:47Z claimable0 stars48/505, glossary_link failures 09:58Z C318/C449 + 10:08Z C312/C446 already PARTIAL/DESCRIBED, multitask 11/38 cron bodies, no new Hadi msg since 04:36), status holds; rechecked 2026-12-18 08:36 fresh git 1dde116829, no landed gate closing it sampled, stays PARTIAL",
+   "evidence": "2026-12-18 08:45 round23 fresh git cf187abee4: no non-maker >=80 CAL landed; stays PARTIAL",
    "aliases": "",
    "id": "C173",
-   "last_checked": "2026-12-18T08:39",
+   "last_checked": "2026-12-18T08:46",
    "last_checked_by": "ravi r-1481"
   },
   {
@@ -3077,7 +3077,7 @@
    "source": "Hadi 2026-12-16 12:50",
    "where": "dashboard",
    "status": "PARTIAL",
-   "evidence": "2026-12-18 06:36 round22 detector gate hq/repeated_warning_check.py selftest 8/8 (06:31, DESCRIBED->PARTIAL between runs); wiring into wakeup reports owed DEV-0629a; stays PARTIAL; rechecked 2026-12-18 07:36 local fresh git 02c4cae002, PIPELINE still 11:01Z stale claimable0 stars50/505, n-2865 RAISE10 U7 R23 CLAIMABLE + LEGIBILITY U7 DONE, glossary_link old kill C317/C143 already PARTIAL, multitask 11/38 cron bodies, no new Hadi msg HADI_SHARED since 23:54, status holds; rechecked 2026-12-18 08:36 fresh git 1dde116829, no landed gate closing it sampled, stays PARTIAL",
+   "evidence": "2026-12-18 08:45 round23 fresh git cf187abee4: hq/repeated_warning_check.py landed, wiring into report path owed, worker DEV-0845a launched; stays PARTIAL",
    "aliases": "",
    "id": "C219",
    "spec_rules": [
@@ -3087,7 +3087,7 @@
    "spec_prove": {
     "R-46": "same RED twice -> fail"
    },
-   "last_checked": "2026-12-18T08:39",
+   "last_checked": "2026-12-18T08:46",
    "last_checked_by": "ravi r-2195"
   },
   {
@@ -5712,7 +5712,7 @@
    "source": "Hadi \"use your half built production system\" 12:53",
    "where": "mint inputs",
    "status": "PARTIAL",
-   "evidence": "round9 worker DEV-0101a landed batch 44bdd34d3 verified fresh git 698fd651a: mint_queue_gate JUDGE_STAGE_INPUTS refuses judge fills missing consuming-stage input group, half-built unapproved PDF accepted, selftest 18/18; half-built CAL instances feeding owed (A-183); rechecked 2026-12-17 06:36 fresh git b4d794cf7, prose evidence only, status holds; rechecked 2026-12-18 05:36 local synced tree (git fetch skipped: repo execution-risk notice; rechecked 2026-12-18 07:36 local fresh git 02c4cae002, PIPELINE still 11:01Z stale claimable0 stars50/505, n-2865 RAISE10 U7 R23 CLAIMABLE + LEGIBILITY U7 DONE, glossary_link old kill C317/C143 already PARTIAL, multitask 11/38 cron bodies, no new Hadi msg HADI_SHARED since 23:54, status holds; rechecked 2026-12-18 08:36 fresh git 1dde116829, no landed gate closing it sampled, stays PARTIAL",
+   "evidence": "2026-12-18 08:45 round23 fresh git cf187abee4: mint gate landed, stage-input feeding owed; stays PARTIAL",
    "aliases": "",
    "id": "C413",
    "spec_rules": [
@@ -5721,7 +5721,7 @@
    "spec_prove": {
     "R-41": "judge rounds cite stage inputs"
    },
-   "last_checked": "2026-12-18T08:39",
+   "last_checked": "2026-12-18T08:46",
    "last_checked_by": "ravi r-1481"
   },
   {
@@ -5732,7 +5732,7 @@
    "source": "Hadi 2026-12-16 16:14 \"what is a composition problem, what is a arrangement problem, what is a aesthetic and visual quality problem\" (D39, r-1187)",
    "where": "plan/calibration/panel-image/STANDARD_THREE_AXES.md -> PANEL-IMAGE/SEG-IMAGE skill + CAL",
    "status": "PARTIAL",
-   "evidence": "fresh git 557454685: PDF-SEG-IMAGE v12 lines 19/24/82 carry three axes scored separately never averaged; CAL re-run on approved context not yet landed, so PARTIAL; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged; rechecked 2026-12-18 05:36 local synced tree (git fetch skipped: repo execution-risk notice; rechecked 2026-12-18 07:36 local fresh git 02c4cae002, PIPELINE still 11:01Z stale claimable0 stars50/505, n-2865 RAISE10 U7 R23 CLAIMABLE + LEGIBILITY U7 DONE, glossary_link old kill C317/C143 already PARTIAL, multitask 11/38 cron bodies, no new Hadi msg HADI_SHARED since 23:54, status holds; rechecked 2026-12-18 08:36 fresh git 1dde116829, no landed gate closing it sampled, stays PARTIAL",
+   "evidence": "2026-12-18 08:45 round23 fresh git cf187abee4: axes in type, approved CAL re-run not landed, A-183 REPEATED 14 runs; stays PARTIAL",
    "aliases": "D39",
    "id": "C414",
    "spec_rules": [
@@ -5741,7 +5741,7 @@
    "spec_prove": {
     "R-54": "CAL score file carries 3 separate axis scores; no averaged verdict"
    },
-   "last_checked": "2026-12-18T08:39",
+   "last_checked": "2026-12-18T08:46",
    "last_checked_by": "ravi r-1272"
   },
   {
@@ -5816,7 +5816,7 @@
    "source": "Hadi 2026-12-16 17:56 \"their reporting makes visible your flaws in your supervising abilities and request for changing a strategy... ask for a job to be minted for it a worker to be assigned\" (r-1253, D49)",
    "where": "hq/ASK_CONTRACT.md + hq/asks.py + all 9 sz cron bodies",
    "status": "PARTIAL",
-   "evidence": "2026-12-18 07:36 37 open asks sz-spec-gap-audit all REPEATED none closed landed since 06:36; stays PARTIAL; rechecked 2026-12-18 08:36 fresh git 1dde116829, no landed gate closing it sampled, stays PARTIAL",
+   "evidence": "2026-12-18 08:45 round23 fresh git cf187abee4: A-10/A-75/A-183/A-465 REPEATED, no landed closure; stays PARTIAL",
    "aliases": "",
    "id": "C418",
    "spec_rules": [
@@ -5826,7 +5826,7 @@
    "spec_prove": {
     "R-58": "every sz report carries asks/lens lines; repeated asks re-print"
    },
-   "last_checked": "2026-12-18T08:39"
+   "last_checked": "2026-12-18T08:46"
   },
   {
    "term": "Sourced ranges, never arbitrary numbers",
@@ -5836,7 +5836,7 @@
    "source": "Hadi 2026-12-16 17:59 \"stop choosing arbitrary numbers, choose ranges based on studies... This is a job for your learning section to learn these concepts and improve the context\" (r-1258)",
    "where": "video.json standards + learning research -> standards context; judge skills",
    "status": "PARTIAL",
-   "evidence": "fresh git 557454685: plan/ARBITRARY_NUMBERS_noema.md audit + PDF-LEGIBILITY skill floor refusing unsourced V22 pin; sourced ranges not yet landed in standards, so PARTIAL; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged; rechecked 2026-12-18 07:36 local fresh git 02c4cae002, PIPELINE still 11:01Z stale claimable0 stars50/505, n-2865 RAISE10 U7 R23 CLAIMABLE + LEGIBILITY U7 DONE, glossary_link old kill C317/C143 already PARTIAL, multitask 11/38 cron bodies, no new Hadi msg HADI_SHARED since 23:54, status holds; rechecked 2026-12-18 08:36 fresh git 1dde116829, no landed gate closing it sampled, stays PARTIAL",
+   "evidence": "2026-12-18 08:45 round23 fresh git cf187abee4: gate landed earlier, proposed ranges still unsourced; stays PARTIAL",
    "aliases": "",
    "id": "C419",
    "spec_rules": [
@@ -5845,7 +5845,7 @@
    "spec_prove": {
     "R-59": "each standards number carries study source + range; approved anchors pass"
    },
-   "last_checked": "2026-12-18T08:39"
+   "last_checked": "2026-12-18T08:46"
   },
   {
    "term": "Hand-off mark on the job",

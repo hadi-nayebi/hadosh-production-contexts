@@ -1,0 +1,26 @@
+session_id: ctx-worker-20261218-0847-137557c0
+08:47:44 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+08:47:47 step 1 EXIT 128 fatal: Unable to create '/home/hatch/workspace/section-zero/repo/.git/shallow.lock': File exists.  Another git process seems to be running in this repository, e.g. an editor opened by 'git commit'. Pl
+08:47:47 step 2 RUN git -C /home/hatch/workspace/section-zero/repo rev-parse --short=12 FETCH_HEAD
+08:47:47 step 2 EXIT 128 fatal: Needed a single revision 
+08:47:47 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+08:47:47 step 3 EXIT 0 seen 
+08:47:47 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+08:47:48 step 4 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+08:47:48 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+08:47:48 step 5 EXIT 0 growth 
+08:47:59 step 6 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs (retry after shallow.lock)
+08:48:02 step 6 EXIT 0 fetch retry
+08:48:10 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0847 --side ravi --claim
+08:48:22 step 7 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps MINT-ON-EMPTY queue UNIT-P
+08:48:28 step 8 RUN census lifecycle counts + SUBMITTED/IN_REVIEW/CLAIMABLE ids from plans/job_instances
+08:48:28 step 8 EXIT 0 census done
+08:48:42 step 9 RUN census v2 full-file lifecycle scan
+08:48:43 step 9 EXIT 0 census v2 done
+08:48:52 DECIDE picked none exit4; no duplicate asks, re-print A-851/A-852; census v2 after v1 truncated read
+08:49:12 step 10 RUN write plans/hq/lane_wakeup/Context/20261218-0847.md
+08:49:12 step 10 EXIT 0 TLDR written picked none
+08:49:12 step 11 RUN python3 plans/context/jobcommit.py TLDR-0847 Context-0847-wakeup-picked-none --files plans/hq/lane_wakeup/Context/20261218-0847.md plans/hq/lane_wakeup/Context/20261218-0847.session.log --author ravi
+08:49:13 step 11 EXIT 0 2026-12-18 08:49:13 QUEUED TLDR-0847 report/done: Context 0847 wakeup picked none (3 files, depth 6) 
+08:49:20 step 12 RUN TLDR shape check bound-lines/stamps/worker_session
+08:49:20 step 12 EXIT 0 shape ok

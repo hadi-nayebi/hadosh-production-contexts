@@ -1,0 +1,12 @@
+session_id: prod-0847-9c41a7e2b503
+08:47:39 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py
+08:47:39 step 1 EXIT 0 files exist, stamp 20261218-0847
+08:47:45 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+08:47:50 step 2 EXIT 0 FETCH_HEAD 0099cf90d6
+08:48:00 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+08:48:01 step 3 EXIT 0 131 open all REPEATED A-123..A-849; lens allocation
+08:48:04 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0847 --side ravi --run-kind production --claim
+08:48:17 step 4 EXIT 4 NONE claimable; SKIPPED PDF-PANEL-IMAGE-U7S2P3-noema-REG1 side noema, PDF-LEGIBILITY-U9-noema-R43 side noema; resp-debt 3 oldest 20261218-0110
+08:48:20 step 5 RUN census plans/job_instances lifecycle x run_kind
+08:48:21 step 5 EXIT 0 production DONE266 HELD37 claimable0 submitted-prod0; SUBMITTED test U9-ravi-R43 U9-noema-R43 U8-noema-R44; PENDING R45 pair
+08:48:29 DECIDE picked none caught up (production claimable 0), no duplicate MINT ask; reviews owed listed for PART B, capacity to graduation

@@ -1,0 +1,13 @@
+session_id: bb52f567-1944-4546-b843-69fc14da8730
+08:47:28 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15/RESPOND v16 + prev 0843 pair + asks seen/open/lens
+08:47:28 step 1 EXIT 0 fresh head 1fed8b20cc; asks open 102 oldest A-37; lens allocation
+08:47:28 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0846 --side ravi --claim
+08:47:50 step 2 EXIT 4 NONE claimable, 5 SKIPPED (2 noema side, noema-R44 awaiting own side_review, ravi R44/R43 own SUBMITTED awaiting other-side xrev)
+08:48:04 step 3 RUN grep lifecycle/side_review PDF-LEGIBILITY-U8/U9 R44/R43 instances
+08:48:04 step 3 EXIT 0 ravi-R44 IN_REVIEW side_review yes TestB-agent 13:46:51Z; noema-R44 SUBMITTED awaiting own side_review; ravi-R43 SUBMITTED claimed Production-0844; noema-R43 CLAIMABLE noema-side
+08:48:20 step 4 RUN asks open grep UNIT-PDF + read TestB 0840 TLDR
+08:48:20 step 4 EXIT 0 repeat A-720/A-37, no new ask for a repeat
+DECIDE picked none is correct: no claimable, no TestB-owed stamp (R44 already stamped, R43 is Production-claimed, noema-R44 awaits Noema side stamp before xrev)
+08:48:36 step 5 RUN write TLDR 20261218-0846.md picked none checks 1/1
+08:48:36 step 5 EXIT 0 TLDR written
+08:48:36 step 6 RUN python3 plans/context/jobcommit.py TLDR-B0846 --files TLDR + session log --author ravi

@@ -1,0 +1,125 @@
+[
+ {
+  "job_id": "DEV-0845b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2217.lock",
+   "hq/inbox_ravi/r-2217.md",
+   "plan/DESIGN_LOG.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/GLOSSARY.md",
+   "plan/deviation_queue.json",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 45,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "deviation round23 re-rank: DONE 0/10, 293/454, order kept, r-2217",
+  "enqueued_at": 1797601704.4424694
+ },
+ {
+  "job_id": "DEV-0845a",
+  "author": "ravi",
+  "files": [
+   "hq/report_log.py"
+  ],
+  "deletes": [],
+  "lines_added": 148,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C219 repeated-warning gate wired into report_log wakeup report path",
+  "enqueued_at": 1797601712.4259446
+ },
+ {
+  "job_id": "TLDR-B0846",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0846.md",
+   "hq/lane_wakeup/TestB/20261218-0846.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0846 picked none exit4 repeat A-720",
+  "enqueued_at": 1797601717.2995796
+ },
+ {
+  "job_id": "TLDR-P0847",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0847.md",
+   "hq/lane_wakeup/Production/20261218-0847.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0847 wakeup picked none caught up",
+  "enqueued_at": 1797601726.1725543
+ },
+ {
+  "job_id": "TLDR-0845x",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-LEGIBILITY.review.v17.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "xrev PDF-LEGIBILITY-U8-noema-R44 checks GREEN side_review missing engine refusal A-732",
+  "enqueued_at": 1797601728.1772346
+ },
+ {
+  "job_id": "TLDR-0847",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0847.md",
+   "hq/lane_wakeup/Context/20261218-0847.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0847 wakeup picked none",
+  "enqueued_at": 1797601753.5640633
+ },
+ {
+  "job_id": "SWEEP-0849",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0846-2__context__0846.md",
+   "hq/team_ravi/testb-20261218-0846__testb__0846.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

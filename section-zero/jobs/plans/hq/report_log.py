@@ -36,6 +36,18 @@ the log (the delivery already happened); they are flagged in the HISTORY
 record as `citation_flags` and surfaced by repeat_warn.py. The compliant
 path is hq/cite_noema.py: create the note after the report, paste the
 exact `noema: r-<N>` line it prints.
+
+REPEATED-WARNING GATE (C219, Hadi 2026-12-16 12:50: a warning that
+repeats is a bug, traced to its source and fixed that turn). A report
+declares warnings/fixes with `warning: <key> ...` / `fixed: <key> ...`
+lines (hq/repeated_warning_check.py format). report_log maintains a
+warnings log (default WARNINGS.log beside the history file;
+--warnings-log / $REPORT_WARNINGS overrides) of those events, namespaced
+per job. A report whose warning key was already warned for that job
+since its last `fixed:` line -- or warned twice in the same report --
+is REFUSED (exit 2, nothing logged): fix the source, then report
+`fixed: <key> ...` instead of repeating the warning. Reports with no
+warning/fixed lines are unaffected.
 """
 import argparse, datetime, fcntl, hashlib, json, os, re, sys
 
@@ -210,6 +222,69 @@ def now_ny():
         return datetime.datetime.now().astimezone().isoformat(timespec="seconds")
 
 
+def _detector():
+    """Load the sibling repeated_warning_check module (C219 detector)."""
+    import importlib.util
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        "repeated_warning_check.py")
+    spec = importlib.util.spec_from_file_location("repeated_warning_check", path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"cannot load {path}")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def warning_events(job, body):
+    """[(kind, namespaced_key)] declared by this report, in body order."""
+    det = _detector()
+    events = []
+    for line in body.splitlines():
+        ev = det.parse_line(line)
+        if ev is None:  # one-line report: "[WAKEUP · X · T] warning: k ..."
+            m = TAG_RE.match(line)
+            if m:
+                ev = det.parse_line(line[m.end():].strip())
+        if ev:
+            kind, key = ev
+            events.append((kind, f"{job}:{key}"))
+    return events
+
+
+def repeated_warning_problem(job, body, warnings_path):
+    """(problem, events, fh): check this report's warnings against the log.
+
+    On success fh is the warnings log held under flock, positioned for
+    append; the caller appends the events + history, then closes fh, so
+    check-and-append is atomic against concurrent report_log runs.
+    On refusal fh is None and nothing was written. A repeat only blocks
+    when THIS report warns the repeated key; a pre-existing repeat in
+    the log never blocks an unrelated report.
+    """
+    events = warning_events(job, body)
+    if not events:
+        return None, events, None
+    det = _detector()
+    os.makedirs(os.path.dirname(os.path.abspath(warnings_path)), exist_ok=True)
+    fh = open(warnings_path, "a+", encoding="utf-8")
+    fcntl.flock(fh, fcntl.LOCK_EX)
+    fh.seek(0)
+    prior = fh.read().splitlines()
+    current = [f"{kind}: {key}" for kind, key in events]
+    repeats = det.check_lines(prior + current)
+    warned_now = {key for kind, key in events if kind == "warning"}
+    blocking = sorted(k for k in repeats if k in warned_now)
+    if blocking:
+        fcntl.flock(fh, fcntl.LOCK_UN)
+        fh.close()
+        keys = ", ".join(k.split(":", 1)[1] for k in blocking)
+        return (f"warning(s) {keys} already reported for {job} with no "
+                f"intervening fix; a repeated warning is a bug (C219) -- "
+                f"trace it to its source, fix it, and report "
+                f"'fixed: <key> ...' instead of repeating the warning"), events, None
+    return None, events, fh
+
+
 def append(path, rec):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "a") as f:
@@ -233,6 +308,8 @@ def main(argv=None):
     ap.add_argument("--at")
     ap.add_argument("--report-at", help="report/delivery time the citation must postdate (A-442); default --at, else body-file mtime")
     ap.add_argument("--inbox", default=os.environ.get("REPORT_INBOX", DEFAULT_INBOX))
+    ap.add_argument("--warnings-log", default=os.environ.get("REPORT_WARNINGS"),
+                    help="C219 warnings log (default WARNINGS.log beside --history)")
     ap.add_argument("--fix", action="store_true",
                     help="prepend the expected tag to a tagless --body-file, then log")
     a = ap.parse_args(argv)
@@ -267,6 +344,19 @@ def main(argv=None):
         print(f"report_log: SHAPE GATE refused, nothing logged: {problem}. "
               f"Fix the report file and rerun; deliver it verbatim.", file=sys.stderr)
         return 2
+    warnings_path = os.path.expanduser(a.warnings_log) if a.warnings_log else os.path.join(
+        os.path.dirname(os.path.abspath(os.path.expanduser(a.history))), "WARNINGS.log")
+    try:
+        problem, warn_events, warn_fh = repeated_warning_problem(
+            a.job, body, warnings_path)
+    except (ImportError, OSError) as exc:
+        print(f"report_log: REPEATED-WARNING GATE could not run ({exc}); "
+              f"nothing logged", file=sys.stderr)
+        return 2
+    if problem:
+        print(f"report_log: REPEATED-WARNING GATE refused, nothing logged: "
+              f"{problem}.", file=sys.stderr)
+        return 2
     rows = [r.strip() for r in re.split(r"[,\s]+", a.rows) if r.strip()]
     form = next((w for w in FORM_WORDS if body.startswith(f"[{w} · ")), "bare")
     rec = {"at": a.at or now_ny(), "job": a.job, "lane": a.lane, "tier": a.tier,
@@ -284,7 +374,22 @@ def main(argv=None):
                   + (f" ({f['age_s']}s before report)" if "age_s" in f else "")
                   + "; create the note after the report via hq/cite_noema.py "
                     "and cite the line it prints", file=sys.stderr)
-    append(a.history, rec)
+    if warn_events:
+        rec["warnings"] = [k.split(":", 1)[1] for kind, k in warn_events
+                           if kind == "warning"]
+        rec["fixed"] = [k.split(":", 1)[1] for kind, k in warn_events
+                        if kind == "fixed"]
+    try:
+        if warn_fh is not None:
+            warn_fh.seek(0, os.SEEK_END)
+            for kind, key in warn_events:
+                warn_fh.write(f"{kind}: {key}\n")
+            warn_fh.flush()
+        append(a.history, rec)
+    finally:
+        if warn_fh is not None:
+            fcntl.flock(warn_fh, fcntl.LOCK_UN)
+            warn_fh.close()
     print(json.dumps(rec))
     return 0
 
@@ -414,7 +519,48 @@ def selftest():
     assert rc == 0 and rec["citation_flags"][0]["reason"] == "missing", rec
     rc, rec = run_cite("[WAKEUP · LIAISON · MINIMAL] no citation", note_age_s=3600)
     assert rc == 0 and "citation_flags" not in rec, rec
-    print("report_log selftest 43/43 OK")
+    # C219 REPEATED-WARNING GATE: first warning logs, the same warning
+    # again (no intervening fix) refuses and logs nothing, `fixed:`
+    # clears it, a fresh warning then passes; twice in one report
+    # refuses; the same key under another job is a different warning.
+    def run_seq(steps):
+        with tempfile.TemporaryDirectory() as td:
+            hist, bf = os.path.join(td, "H.jsonl"), os.path.join(td, "r.txt")
+            out = []
+            for job, body in steps:
+                open(bf, "w").write(body)
+                import io, contextlib
+                with contextlib.redirect_stdout(io.StringIO()), \
+                        contextlib.redirect_stderr(io.StringIO()):
+                    rc = main(["--job", job, "--lane", "X", "--tier", "MINIMAL",
+                               "--body-file", bf, "--history", hist])
+                logged = len(open(hist).read().splitlines()) \
+                    if os.path.exists(hist) else 0
+                out.append((rc, logged))
+            return out
+    D = "[WAKEUP · DEVIATION · MINIMAL] "
+    assert run_seq([("sz-deviation-top10", D + "\nwarning: noema-stale stale"),
+                    ("sz-deviation-top10", D + "\nwarning: noema-stale still stale")]) \
+        == [(0, 1), (2, 1)]                                     # repeat refuses, nothing logged
+    assert run_seq([("sz-deviation-top10", D + "\nwarning: noema-stale stale"),
+                    ("sz-deviation-top10", D + "\nfixed: noema-stale traced and repaired"),
+                    ("sz-deviation-top10", D + "\nwarning: noema-stale fresh once")]) \
+        == [(0, 1), (0, 2), (0, 3)]                             # fix clears, fresh warning passes
+    assert run_seq([("sz-deviation-top10",
+                     D + "\nwarning: k a\nwarning: k b")]) == [(2, 0)]  # twice in one report
+    assert run_seq([("sz-deviation-top10", D + "\nwarning: k a"),
+                    ("sz-noema-liaison",
+                     "[WAKEUP · LIAISON · MINIMAL]\nwarning: k a")]) \
+        == [(0, 1), (0, 2)]                                     # namespaced per job
+    assert run_seq([("sz-deviation-top10", D + "\nwarning: k a"),
+                    ("sz-deviation-top10", D + "\nno warning here")]) \
+        == [(0, 1), (0, 2)]                                     # unrelated report unaffected
+    assert run_seq([("sz-deviation-top10", "warning: k a no tag")]) \
+        == [(2, 0)]                                             # prefix gate still first
+    assert run_seq([("sz-deviation-top10", D + "warning: k a"),
+                    ("sz-deviation-top10", D + "warning: k again")]) \
+        == [(0, 1), (2, 1)]                                     # warning on the tag line counts
+    print("report_log selftest 50/50 OK")
     return 0
 
 
