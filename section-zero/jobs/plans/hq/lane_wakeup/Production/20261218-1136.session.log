@@ -1,0 +1,12 @@
+session_id: prod-worker-20261218-1136-44375
+11:37:37 step 1 RUN asks seen/open/lens + read OPS-LANE-WAKEUP + prev 1132
+11:37:37 step 1 EXIT 0 open=167 lens=production prev1132 picked none exit4 resp exit:none
+11:37:37 step 2 RUN cd ../repo && git fetch -q --depth 1500 origin muse/sz-jobs
+11:37:40 step 2 EXIT 0 FETCH_HEAD 9a28ae3d580f
+11:37:40 step 3 RUN lane_wake Production claim production
+11:37:49 step 3 EXIT 0 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+11:38:00 step 4 RUN census instances by run_kind/lifecycle + R25 state + fresh git 1132 files
+11:38:28 step 4 EXIT 0 prod DONE266 HELD37 claimable0 submitted0; test SUBMITTED1 raviR25 CLAIMED1 noemaR25 PENDING2 R26 pass2 owed noema; fresh 9a28ae3d580f has 1125+1132 wake, no 1132-resp
+11:38:28 DECIDE picked none caught up; no new ask, A-919 repeats with 1132 evidence; review owed is R25 own-side stamp for PART B
+11:38:28 step 5 RUN jobcommit TLDR-P1136
+11:38:29 step 5 EXIT 0 queued TLDR-P1136
