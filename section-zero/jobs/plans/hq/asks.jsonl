@@ -3581,3 +3581,7 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T00:47:17Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T00:48:32Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T00:48:32Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T00:50:14Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T00:50:14Z"}
+{"ev": "add", "id": "A-544", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "Local mirror origin/muse/sz-jobs ref stale at e84b57d 2026-12-16 despite git fetch exit 0; fresh-git reads via mirror are ~31h old", "evidence": "sprint1930 stars/landing worker: mirror ref e84b57d 2026-12-16 12:47, fetch exit 0, pusher batches verified landed 0af11b1/4a3b9ab", "concept": "C110", "ts": "2026-12-18T00:50:53Z"}
+{"ev": "add", "id": "A-545", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "SEG-IMAGE REG mint aspect must describe actual plate family: U14S1 REG7 aspect says warm prop-filled WORKSHOP plates, only P1 is workshop, P2-P4 briefs/plates are dark void; mint audit cross-check aspect vs draft panel_brief settings", "evidence": "Production 1947 PDF-SEG-IMAGE-U14S1-ravi-REG7 checks 4/4 viewed P1 warm workshop, P2 dark boats, P3 dark tray arrows, P4 dark glossy arrows; draft briefs P2-P4 say dark void", "concept": "C315", "ts": "2026-12-18T00:50:58Z"}

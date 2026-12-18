@@ -1,0 +1,24 @@
+session_id: sz-prod-20261217-1947-worker
+19:48:19 step 1 RUN ls plans/hq/lane_wakeup/Production/ + cat 20261217-1941.md/resp
+19:48:19 step 1 EXIT 0 previous 1941 paired resp exists
+19:48:30 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+19:49:00 step 2 EXIT 0 seen/open 41 asks lens=production
+19:49:00 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1947 --side ravi --run-kind production --claim
+19:48:52 step 3 EXIT 0 CLAIMED PDF-SEG-IMAGE-U14S1-ravi-REG7 CLAIM-Production-1947 queued, kill-scan 13 noema undecided
+19:49:10 step 4 RUN read instructions file + 6 history files + draft/provenance, verify 11/11 source shas
+19:49:10 step 4 EXIT 0 all sources OK, partner noema-REG7 CLAIMABLE
+19:49:30 step 5 RUN view plates P1-P4
+19:49:30 step 5 EXIT 0 P1 workshop warm, P2-P4 dark void mixed family
+19:49:50 step 6 RUN write pages.json + submit.md (8 balloons bold-only, overlay shas)
+19:49:50 step 6 EXIT 0 written
+19:50:00 step 7 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-IMAGE-U14S1-ravi-REG7
+19:50:00 step 7 EXIT 0 checks 4/4 CHECKS GREEN
+19:50:27 step 8 RUN grep SUBMITTED noema REG / ravi for owed streams
+19:50:27 step 8 EXIT 0 xrev 5 noema SUBMITTED listed
+19:50:48 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U14S1-ravi-REG7 --output pages.json
+19:50:48 step 9 EXIT 0 SUBMITTED ENG-seal-19504758 queued
+DECIDE cohesion stated honestly mixed, not overclaimed (TestB 1930 F4)
+19:51:00 step 10 RUN asks.py add MINT C315 aspect plate family
+19:51:00 step 10 EXIT 0 A-545
+19:51:10 step 11 RUN write TLDR 20261217-1947.md
+19:51:10 step 11 EXIT 0 written

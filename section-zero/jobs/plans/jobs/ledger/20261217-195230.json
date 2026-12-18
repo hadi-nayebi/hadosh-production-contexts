@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "TLDR-1947",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1947.md",
+   "hq/lane_wakeup/Context/20261217-1947.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 106,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Context wakeup PDF-SEGMENT-U9-ravi-REG10",
+  "enqueued_at": 1797555087.0541952
+ },
+ {
+  "job_id": "TLDR-1930c",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2056.lock",
+   "hq/inbox_ravi/r-2056.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint1930 Noema note r-2056 oldest pass2 named, ask A-544 mirror stale, hourly rates",
+  "enqueued_at": 1797555091.1814845
+ },
+ {
+  "job_id": "TLDR-P1947",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-1947.md",
+   "hq/lane_wakeup/Production/20261217-1947.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1947 PDF-SEG-IMAGE-U14S1-ravi-REG7 SUBMITTED checks 4/4",
+  "enqueued_at": 1797555101.2912252
+ }
+]

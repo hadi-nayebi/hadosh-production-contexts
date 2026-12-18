@@ -1,0 +1,22 @@
+session_id: ctx1947-worker-247e3b99
+19:48:06 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+19:48:09 step 1 EXIT 0 fresh git fetched
+19:48:19 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1947 --side ravi --claim
+19:48:29 step 2 EXIT 0 lane_wake claim output in scratch/ctx1947-lane_wake.txt
+19:48:41 step 3 RUN read history files + instance + transcript + compartment
+19:48:57 step 3 EXIT 0 history+transcript read, sources hash-match pins, unit-09
+19:49:22 DECIDE cut S1 B083-B085 carry+translation, S2 B085.1-B086.1 reveal (silent opens), S3 B086.2-B086.3 learned/equations, S4 B086.4-B086.5 calculator+2017 paper, S5 B086.6 return; each beat own panel distinct picture
+19:49:32 step 4 RUN write segments.json + submit.md for PDF-SEGMENT-U9-ravi-REG10
+19:49:32 step 4 EXIT 0 segments.json 5 segments 12 panels + submit.md written
+19:49:41 step 5 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEGMENT-U9-ravi-REG10
+19:49:41 step 5 EXIT 0 run-checks
+19:49:52 step 6 RUN verify beat order/coverage + diff vs pool-PROD + owed reviews scan
+19:50:00 step 6 EXIT 0 beats 12/12 order, carry same segment, identical to pool-PROD, 6 SUBMITTED/IN_REVIEW scanned
+19:50:14 step 7 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+19:50:14 step 7 EXIT 0 asks seen/open/lens
+19:50:39 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEGMENT-U9-ravi-REG10 --output plans/job_instances/PDF-SEGMENT-U9-ravi-REG10/segments.json
+19:50:40 step 8 EXIT 0 seal
+19:51:16 step 9 RUN write TLDR 20261217-1947.md with asks open + lens production
+19:51:16 step 9 EXIT 0 TLDR written
+19:51:25 step 10 RUN python3 plans/context/jobcommit.py TLDR-1947 Context wakeup PDF-SEGMENT-U9-ravi-REG10 --files plans/hq/lane_wakeup/Context/20261217-1947.md plans/hq/lane_wakeup/Context/20261217-1947.session.log plans/hq/asks.jsonl --author ravi
+19:51:27 step 10 EXIT 0 jobcommit TLDR-1947
