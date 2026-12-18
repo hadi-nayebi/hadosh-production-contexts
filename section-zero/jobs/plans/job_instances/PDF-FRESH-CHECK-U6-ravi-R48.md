@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-ravi-R48
 type_version: 13
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R48 v13, unit-06: independently score the RAISE10-raised PDF plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf (sha256 10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb)
   produced by DONE PDF-RAISE10-U6-ravi-R21 from blind ASSEMBLE REG6 sha a7974b9a (cover score/changes/gaps withheld in the PDF, pdf_checks assembled --pages 4 --refuse-maker-score PASS, PatrickHand-Regular
@@ -165,23 +165,42 @@ critique:
   by: sprint0845m
   at: '2026-12-18T13:54:31+00:00'
   verdict: clean
-  note: 'pass1 sprint0845m, 2 critique iterations: iter1 pre-mint fill pair diff only side/inbox/targets, identical objective/source, blind raised PDF cover score withheld, pdf_checks assembled --pages 4 --refuse-maker-score PASS, deps RAISE10-U6-ravi-R21+ASSEMBLE REG6 DONE, chain_makers incl Production-0617/1725; iter2 post-mint audit caught C62 on first R47 pair (instance md not in target_files, stale R33 fill shape) - pair INVALIDATED and reminted R48 with R42 shape, never repaired; R48 audit p0 clean both, identical input_sha b47d41111d5c. Pass2 owed by noema before CLAIMABLE.'
+  note: 'pass1 sprint0845m, 2 critique iterations: iter1 pre-mint fill pair diff only side/inbox/targets, identical objective/source, blind raised PDF cover score withheld, pdf_checks assembled --pages
+    4 --refuse-maker-score PASS, deps RAISE10-U6-ravi-R21+ASSEMBLE REG6 DONE, chain_makers incl Production-0617/1725; iter2 post-mint audit caught C62 on first R47 pair (instance md not in target_files,
+    stale R33 fill shape) - pair INVALIDATED and reminted R48 with R42 shape, never repaired; R48 audit p0 clean both, identical input_sha b47d41111d5c. Pass2 owed by noema before CLAIMABLE.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next0640
   at: '2026-12-18T14:01:58+00:00'
   verdict: flagged
-  note: 'pass2 noema targeted FLAGGED stays PENDING: PDF-FRESH-CHECK-U6-ravi-R48 pri1 v13 ravi-minted; identical input_sha b47d41111d5c both copies same objective/source/scope/chain_makers/input_space, source sha256 pins verified (raised pdf 10ad5e30 in mint-written raise10 record, transcript/standards recomputed current) plus segments/panel_map/assemble-record sha256 recomputed exact, deps RAISE10-U6-ravi-R21 DONE + ASSEMBLE-U6-ravi-REG6 DONE, chain_makers 9 filled, blind cover-withheld cap-landing aspect, target_files incl instance file + submit.md both copies, targets side-disjoint absent fresh, held_on empty, pass1 clean, no MISSING, skill_sha f8e7dc10af7a injected-body verified recomputed equal both copies; BUT report/status deliverable checks pass --assemble-record PDF-ASSEMBLE-U6-ravi-REG6/record.txt whose pdf_sha is pre-raise a7974b9a against judged raised PDF sha256 10ad5e30 - pdf_fresh_check.py raises ASSEMBLE record pdf_sha != judged PDF sha256, fails by construction on both copies, no worker can pass it (same class as LEGIBILITY U8/U9 record mismatch). Owner delete+remint pair clean with mint-written assemble_record carrying raised pdf_sha 10ad5e30 panel_count 10 expected_pages 4 (anchor mode, panel_map unchanged) or corrected checker/type raise-chain record handling, never hand-repair; gate mint_critique deliverable-check pins vs record contents with planted test'
+  note: 'pass2 noema targeted FLAGGED stays PENDING: PDF-FRESH-CHECK-U6-ravi-R48 pri1 v13 ravi-minted; identical input_sha b47d41111d5c both copies same objective/source/scope/chain_makers/input_space,
+    source sha256 pins verified (raised pdf 10ad5e30 in mint-written raise10 record, transcript/standards recomputed current) plus segments/panel_map/assemble-record sha256 recomputed exact, deps RAISE10-U6-ravi-R21
+    DONE + ASSEMBLE-U6-ravi-REG6 DONE, chain_makers 9 filled, blind cover-withheld cap-landing aspect, target_files incl instance file + submit.md both copies, targets side-disjoint absent fresh, held_on
+    empty, pass1 clean, no MISSING, skill_sha f8e7dc10af7a injected-body verified recomputed equal both copies; BUT report/status deliverable checks pass --assemble-record PDF-ASSEMBLE-U6-ravi-REG6/record.txt
+    whose pdf_sha is pre-raise a7974b9a against judged raised PDF sha256 10ad5e30 - pdf_fresh_check.py raises ASSEMBLE record pdf_sha != judged PDF sha256, fails by construction on both copies, no worker
+    can pass it (same class as LEGIBILITY U8/U9 record mismatch). Owner delete+remint pair clean with mint-written assemble_record carrying raised pdf_sha 10ad5e30 panel_count 10 expected_pages 4 (anchor
+    mode, panel_map unchanged) or corrected checker/type raise-chain record handling, never hand-repair; gate mint_critique deliverable-check pins vs record contents with planted test'
   side: noema
 - pass: 3
   by: TestB
   at: '2026-12-18T14:33:47+00:00'
   verdict: flagged
-  note: 'audit p2 clean; 6/6 pins match (pdf/transcript/standards/segments/panel_map/record), deps RAISE10-R21+ASSEMBLE-REG6 DONE, pair noema-R48 same sha PENDING; blind check exit1: source leaks non-blind input unit-06-raise10-ravi-r21.pdf filename (raise10), claimed_by/maker_run empty note; remint blind-safe pdf path before CLAIMABLE, repeat A-452 family'
+  note: 'audit p2 clean; 6/6 pins match (pdf/transcript/standards/segments/panel_map/record), deps RAISE10-R21+ASSEMBLE-REG6 DONE, pair noema-R48 same sha PENDING; blind check exit1: source leaks non-blind
+    input unit-06-raise10-ravi-r21.pdf filename (raise10), claimed_by/maker_run empty note; remint blind-safe pdf path before CLAIMABLE, repeat A-452 family'
+  side: ravi
+  pass2_by_fallback: true
+- pass: 4
+  by: Context
+  at: '2026-12-18T15:07:16+00:00'
+  verdict: flagged
+  note: 'audit p3 C63: deliverable checks pin --assemble-record PDF-ASSEMBLE-U6-ravi-REG6/record.txt pdf_sha=a7974b9a252e != judged raised pdf sha 10ad5e30f6e6, fails by construction; objective/source/depends_on
+    read, raised PDF from RAISE10 R21 but panel_map/record from pre-raise REG6, so round cannot run clean until mint fixes assemble-record binding or checker accepts raise chain'
   side: ravi
   pass2_by_fallback: true
 history:
 - 2026-12-18T13:54:15+00:00 PLANNED->PENDING minted
+- '2026-12-18T15:07:17+00:00 PENDING->INVALIDATED held-clear TLDR-1000: flawed mint, deliverable check fails by construction (assemble-record pdf_sha pre-raise a7974b9a vs judged raised 10ad5e30, pass2
+  flagged both copies), superseded by approved R49 pair same input; delete flawed, never repair (Hadi 14:52)'
 held_since: ''
 ---
 

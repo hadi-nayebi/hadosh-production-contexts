@@ -5459,3 +5459,5 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T15:06:12Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T15:06:13Z"}
 {"ev": "add", "id": "A-882", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "truth", "what": "remint landing auto-invalidates superseded flagged PENDING instances and verifies any deletion claim in the mint note, so dead jobs stop collecting pass-3/4 re-flags", "evidence": "manifesto 10:00 worker A fresh git 279fc6cb3e: R49 pass-1 note claims R48 pair + orphan noema-R47 deleted same commit, all 3 still PENDING; 4 flagged pass-3/4 audits 09:27-09:55 on dead R47/R48", "concept": "C441", "ts": "2026-12-18T15:07:39Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T15:07:51Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T15:07:53Z"}

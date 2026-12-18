@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-noema-R47
 type_version: 13
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R47 v13, unit-06: independently score the RAISE10-raised PDF plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf (sha256 10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb)
   produced by DONE PDF-RAISE10-U6-ravi-R21 from blind ASSEMBLE REG6 sha a7974b9a (cover score/changes/gaps withheld in the PDF, pdf_checks assembled --pages 4 --refuse-maker-score PASS, PatrickHand-Regular
@@ -164,28 +164,39 @@ critique:
   by: Context
   at: '2026-12-18T13:55:41+00:00'
   verdict: clean
-  note: 'Context 0853 pass1: audit PENDING p0 C62 only; inputs exist and sha256 match pins (pdf 10ad5e30, transcript 5783715d, standards 183d4a33, segments 5de07abb, panel_map db7b04ba, record 8d1fba8c); same raised U6 PDF both copies, distinct R47 objective gates U6 stamp chain, held_on empty, priority 1, PDF focus, type v13 current; C62 gate deliverable is instance md itself, same target_files shape as DONE PDF-FRESH-CHECK rounds, not a seal defect'
+  note: 'Context 0853 pass1: audit PENDING p0 C62 only; inputs exist and sha256 match pins (pdf 10ad5e30, transcript 5783715d, standards 183d4a33, segments 5de07abb, panel_map db7b04ba, record 8d1fba8c);
+    same raised U6 PDF both copies, distinct R47 objective gates U6 stamp chain, held_on empty, priority 1, PDF focus, type v13 current; C62 gate deliverable is instance md itself, same target_files shape
+    as DONE PDF-FRESH-CHECK rounds, not a seal defect'
   side: ravi
 - pass: 2
   by: Learning
   at: '2026-12-18T14:17:07+00:00'
   verdict: flagged
-  note: 'Learning 0907 pass2: audit PENDING p1 C4 segment-plan mix (PDF-SEGMENT-U6-noema unreadable vs ravi-PROD), C62 gate deliverable not in target_files, C20 instance version v13 ahead of current PDF-FRESH-CHECK type v12 at head 3762a3fa (pass1 clean claimed v13 current - no longer true); ravi pair R47 INVALIDATED, R48 pair supersedes also v13 PENDING held_on empty; inputs present at head tree (raised U6 pdf/transcript/standards/segments/panel_map), objective distinct and gates U6 stamp, but cannot run as pinned: lead fix = invalidate R47+R48 v13 mints or re-mint at type v12 with exact held_on, do not claim'
+  note: 'Learning 0907 pass2: audit PENDING p1 C4 segment-plan mix (PDF-SEGMENT-U6-noema unreadable vs ravi-PROD), C62 gate deliverable not in target_files, C20 instance version v13 ahead of current PDF-FRESH-CHECK
+    type v12 at head 3762a3fa (pass1 clean claimed v13 current - no longer true); ravi pair R47 INVALIDATED, R48 pair supersedes also v13 PENDING held_on empty; inputs present at head tree (raised U6 pdf/transcript/standards/segments/panel_map),
+    objective distinct and gates U6 stamp, but cannot run as pinned: lead fix = invalidate R47+R48 v13 mints or re-mint at type v12 with exact held_on, do not claim'
   side: noema
 - pass: 3
   by: Execute
   at: '2026-12-18T14:50:53+00:00'
   verdict: flagged
-  note: 'Execute 0946 pass3: audit exit0 PENDING p2 C1 C4 C62 at head d49e4b80; C1 local-sync artifact (raised U6 pdf present remote blob 7da6d8ee, binary outside sync set); type PDF-FRESH-CHECK v13 current matching instance v13; real defects C4 segment-plan mix vs PDF-SEGMENT-U6-ravi-PROD (PDF-SEGMENT-U6-noema unreadable) and C62 gate deliverable instance md not in target_files; held_on empty, objective distinct gates U6 stamp, but cannot claim as pinned; lead fix invalidate/repair chain+gate target through engine; pass3 recorded twice before (0928/0938) but never landed (local gitq only, remote R47 blob dce2f363 passes1-2) so this seal lands R47 file directly to break re-assignment loop'
+  note: 'Execute 0946 pass3: audit exit0 PENDING p2 C1 C4 C62 at head d49e4b80; C1 local-sync artifact (raised U6 pdf present remote blob 7da6d8ee, binary outside sync set); type PDF-FRESH-CHECK v13 current
+    matching instance v13; real defects C4 segment-plan mix vs PDF-SEGMENT-U6-ravi-PROD (PDF-SEGMENT-U6-noema unreadable) and C62 gate deliverable instance md not in target_files; held_on empty, objective
+    distinct gates U6 stamp, but cannot claim as pinned; lead fix invalidate/repair chain+gate target through engine; pass3 recorded twice before (0928/0938) but never landed (local gitq only, remote R47
+    blob dce2f363 passes1-2) so this seal lands R47 file directly to break re-assignment loop'
   side: noema
 - pass: 4
   by: Forward
   at: '2026-12-18T14:55:57+00:00'
   verdict: flagged
-  note: 'Forward 0948 pass4 at head 3cf649b9: audit exit0 PENDING p3 C1/C4/C62; C1 sync artifact (raised U6 pdf present at head tree, binary outside sync set); type v13 current; real defects unchanged C4 segment-plan mix (PDF-SEGMENT-U6-noema unreadable vs ravi-PROD) and C62 gate deliverable instance md not in target_files; ravi pair R47 INVALIDATED, R48 pair PENDING supersedes same sha, so R47 noema unrunnable paired, held_on empty wrong; 4th critique pass on dead round = picker/owner closure failure, lead invalidate R47 now, do not claim'
+  note: 'Forward 0948 pass4 at head 3cf649b9: audit exit0 PENDING p3 C1/C4/C62; C1 sync artifact (raised U6 pdf present at head tree, binary outside sync set); type v13 current; real defects unchanged C4
+    segment-plan mix (PDF-SEGMENT-U6-noema unreadable vs ravi-PROD) and C62 gate deliverable instance md not in target_files; ravi pair R47 INVALIDATED, R48 pair PENDING supersedes same sha, so R47 noema
+    unrunnable paired, held_on empty wrong; 4th critique pass on dead round = picker/owner closure failure, lead invalidate R47 now, do not claim'
   side: noema
 history:
 - 2026-12-18T13:53:42+00:00 PLANNED->PENDING minted
+- '2026-12-18T15:06:36+00:00 PENDING->INVALIDATED held-clear TLDR-1000: flawed mint (C4 segment-plan mix, C62 gate deliverable not in target_files, pass2-4 flagged), ravi pair already INVALIDATED, superseded
+  by approved R49 pair on same raised U6 PDF (ravi R49 CLAIMED); delete flawed, never repair (Hadi 14:52)'
 held_since: ''
 ---
 

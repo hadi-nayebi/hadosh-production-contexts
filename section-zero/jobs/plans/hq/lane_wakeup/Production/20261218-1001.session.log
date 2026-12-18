@@ -1,0 +1,27 @@
+session_id: prod1001-b89c64a2bed3
+10:01:36 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py
+10:01:36 step 1 EXIT 0 type and picker present, stamp 20261218-1001
+10:01:40 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15) + plans/AGENTS.md + plans/job_types/AGENTS.md
+10:02:00 step 2 EXIT 0 worker rules read; resp-debt is escalation not pick block
+10:01:40 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+10:01:43 step 3 EXIT 0 fresh head 1d746e2ac0 seal BLOCKED PDF-FRESH-CHECK-U12-noema-R101
+10:02:04 step 4 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20; cat 20261218-0956.md and 20261218-0956-resp.md
+10:02:04 step 4 EXIT 0 previous picked none, resp exit: none (fault), resp-debt 3 named
+10:02:18 step 5 DECIDE claim production via lane_wake --claim; if none, census streams/reviews/pass2 before MINIMAL
+10:02:39 step 6 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+10:02:45 step 6 EXIT 0 seen
+10:02:45 step 7 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+10:02:53 step 7 EXIT 0 open asks 147 lines to scratch/prod1001-asks-open.txt
+10:02:53 step 8 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+10:03:02 step 8 EXIT 0 lens production
+10:03:02 step 9 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1001 --side ravi --run-kind production --claim
+10:03:27 step 9 EXIT 3 NONE claimable resp-debt 3 oldest 20261218-0110
+10:03:27 step 10 RUN census job_instances by run_kind/lifecycle + pass2 flags + fresh git Production 0953/0956 files
+10:03:48 step 10 EXIT 0 production DONE266 HELD37 claimable0; test PENDING3 CLAIMABLE2 R49 pair, no CLAIMED/SUBMITTED/IN_REVIEW; fresh 8cd21da3e0 has 0953 resp, 0956 TLDR+log no resp
+10:03:48 step 11 RUN grep exit local 0956-resp; git show fresh 0953-resp exit; grep approval/pass2 R49 pair + R47/R48
+10:04:20 step 11 EXIT 0 local 0956 resp exit none a1-a3 routed; fresh 0953 resp exit none landed; R49 ravi CLAIMED TestB-1002, noema CLAIMABLE
+10:04:20 step 12 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp production --concept C407 --what repair-0956-resp --evidence lane_wake-exit3
+10:04:48 step 12 EXIT 0 ask A-881 added
+10:04:48 step 13 RUN write plans/hq/lane_wakeup/Production/20261218-1001.md TLDR STANDARD picked none
+10:05:15 step 13 EXIT 0 TLDR written
+10:05:15 step 14 RUN python3 plans/context/jobcommit.py TLDR-P1001 "Production 1001 wakeup picked none caught up" --files plans/hq/lane_wakeup/Production/20261218-1001.md plans/hq/lane_wakeup/Production/20261218-1001.session.log plans/hq/asks.jsonl --author ravi
