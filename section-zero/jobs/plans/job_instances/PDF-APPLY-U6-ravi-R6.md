@@ -180,6 +180,12 @@ critique:
   note: 'TestB 0110 fallback pass4: audit HELD p3 C2 deps PDF-STAMP80-U6-ravi-R1 CANCELLED + PDF-APPLY-U6-ravi-R5 INVALIDATED, C32/C38/C43 None, held_on re-pin to PDF-STAMP80-U6-ravi-R10 which is itself HELD and not in depends_on, before storyboard-v4 scene-lines exit 1 (no scene lines vs SEGMENT-U6-ravi-PROD), allowed_pages all, pair noema-R6 HELD same chain flagged 0107; remint/repin when stamp chain live on raised sha (A-669)'
   side: ravi
   pass2_by_fallback: true
+- pass: 5
+  by: Execute
+  at: '2026-12-18T22:48:50+00:00'
+  verdict: flagged
+  note: 'Execute 1745 pass5 flagged at head ea401857894e: audit HELD p4 C1/C2/C4/C32/C38/C43; deps PDF-STAMP80-U6-ravi-R1 CANCELLED + PDF-APPLY-U6-ravi-R5 INVALIDATED can never arrive, and held_on re-pin target PDF-STAMP80-U6-ravi-R10 is now INVALIDATED (was HELD at pass4) and still not in depends_on_instances, so no live release path as minted; standards source pin 51d0bd7672ca stale vs tree 02ed877b55a3, other 3/4 source pins exact at head; pair noema-R6 identical input_sha 4bc2d39ccc92 HELD same chain; REG13 pass1 loop skipped (own_passes [] despite clean pass1+2, redo_of no redo history) so took this non-looping owed pass per Execute 1737 action; remint/repin only when a live U6 stamp chain exists on current standards, never hand-edit'
+  side: noema
 minted_by: ravi
 held_since: '2026-12-17T21:09:53+00:00'
 held_count: 2
