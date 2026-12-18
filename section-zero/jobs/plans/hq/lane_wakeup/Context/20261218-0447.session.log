@@ -1,0 +1,46 @@
+session_id: f5992c40-496f-4119-b783-ebcff874fda6
+04:47:46 step 1 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+04:47:46 step 1 EXIT 0 seen
+04:47:46 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0447 --side ravi --claim
+04:47:53 step 2 EXIT 0 kill-scan undecided PDF-PANEL-IMAGE-U7S2P3-noema-REG1: side=noema scanner side=ravi past kill_at 2026-12-18T08:48:02+00:00 — owner side kills its own (r-1294)
+04:48:03 step 3 RUN sed -n '1,120p' plans/job_instances/PDF-SEG-CONTEXT-U11S6-ravi-REG17.md
+04:48:03 step 3 EXIT 0 ---
+04:48:03 step 4 RUN ls -l plans/job_instances/PDF-SEG-CONTEXT-U11S6-ravi-REG17/ plans/job_instances/PDF-SEG-CONTEXT-U11S6-ravi-REG17.files/ && cat plans/job_instances/PDF-SEG-CONTEXT-U11S6-ravi-REG17.files/submit.md
+04:48:03 step 4 EXIT 0 plans/job_instances/PDF-SEG-CONTEXT-U11S6-ravi-REG17.files/:
+04:48:10 step 5 RUN cat plans/job_instances/PDF-SEG-CONTEXT-U11S6-ravi-REG17/context_pack.md
+04:48:11 step 5 EXIT 0 unit: unit-11
+04:48:11 step 6 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-CONTEXT-U11S6-ravi-REG17
+04:48:11 step 6 EXIT 1 pinned plans/context/STANDARDS.draft.json (working file differs from pin; check reads the pinned bytes)
+04:48:34 DECIDE step6 check failed cite-root unprovisioned, retry with SZ_GIT_ROOT=repo mirror per type fill note, not a pack defect yet
+04:48:34 step 7 RUN SZ_GIT_ROOT=$HOME/workspace/section-zero/repo python3 plans/core/jobs/jobs.py run-checks PDF-SEG-CONTEXT-U11S6-ravi-REG17
+04:48:37 step 7 EXIT 0 pinned plans/context/STANDARDS.draft.json (working file differs from pin; check reads the pinned bytes)
+04:48:37 step 8 RUN grep -E 'B098\.[123]|P14|Unit 12|attention' plans/context/units/unit-11/TRANSCRIPT_LOCKED.md | head -20; echo ---segments---; python3 -c "import json; d=json.load(open('plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json')); print(json.dumps(d,indent=1)[:4000])"
+04:48:37 step 8 EXIT 0 Hadi 03:59: Unit 10 locked; open Unit 11. Visual concept (Hadi): zoom back out to the exploded token space (multiple local origins, bending directions), slide i
+04:48:46 step 9 RUN python3 - << 'EOF'
+import glob,re,collections
+c=collections.Counter(); sub=[]; inrev=[]; claim=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read(3000)
+ m=re.search(r'^lifecycle: (\S+)',t,re.M); s=re.search(r'^side: (\S+)',t,re.M)
+ if m:
+  c[m.group(1)]+=1
+  iid=f.split('/')[-1][:-3]
+  if m.group(1)=='SUBMITTED': sub.append((s.group(1) if s else '?',iid))
+  if m.group(1)=='IN_REVIEW': inrev.append((s.group(1) if s else '?',iid))
+  if m.group(1)=='CLAIMABLE': claim.append((s.group(1) if s else '?',iid))
+print(dict(c)); print('SUBMITTED',sub); print('IN_REVIEW',inrev); print('CLAIMABLE',claim)
+EOF
+04:48:47 step 9 EXIT 0 {'INVALIDATED': 4, 'DONE': 17}
+04:48:47 step 10 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx0447_asks.txt; wc -l ~/workspace/scratch/ctx0447_asks.txt; head -5 ~/workspace/scratch/ctx0447_asks.txt; grep -c REPEATED ~/workspace/scratch/ctx0447_asks.txt || true
+04:48:47 step 10 EXIT 0 118 /home/hatch/workspace/scratch/ctx0447_asks.txt
+04:48:47 step 11 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+04:48:47 step 11 EXIT 0 allocation
+04:48:54 step 12 RUN python3 ~/workspace/scratch/census.py
+04:48:54 step 12 EXIT 0 {'DONE': 725, 'INVALIDATED': 198, 'REJECTED': 26, 'KILLED': 18, 'HELD': 64, 'CLAIMED': 3, 'SUBMITTED': 5, 'CANCELLED': 24, 'PENDING': 2, 'IN_REVIEW': 1}
+04:49:17 step 13 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind LANE --resp allocation --concept C188 --what 'lane sync must provision SZ_GIT_ROOT so PDF-SEG-CONTEXT run-checks passes verbatim in polish tree' --evidence 'Context 0447 jobs.py run-checks PDF-SEG-CONTEXT-U11S6-ravi-REG17 exit1 cite root unprovisioned --root . not a git repo; with SZ_GIT_ROOT=section-zero/repo checks 2/2 exit0'
+04:49:17 step 13 EXIT 0 A-765
+04:49:50 DECIDE verdict evidence yes: pack meets closing-segment aspect, only fault is lane cite-root provisioning F3/A-765 not pack
+04:49:50 step 14 RUN python3 ~/workspace/scratch/ctx0447_write.py
+04:49:50 step 14 EXIT 0 asks 118 ids 118 bytes 60743
+04:49:56 step 15 RUN python3 plans/context/jobcommit.py TLDR-0447 "Context wakeup 0447 fallback review evidence PDF-SEG-CONTEXT-U11S6-ravi-REG17" --files plans/hq/lane_wakeup/Context/20261218-0447.md plans/hq/lane_wakeup/Context/20261218-0447.session.log plans/hq/asks.jsonl --author ravi
+04:49:58 step 15 EXIT 0 2026-12-18 04:49:58 QUEUED TLDR-0447 report/done: Context wakeup 0447 fallback review evidence PDF-SEG-CONTEXT-U11S6-ravi-REG17 (4 files, depth 3)

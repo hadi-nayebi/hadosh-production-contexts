@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "TLDR-0430a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-RAISE10.fix.v10.lock.released-20261218T094846"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint0430A stream A: RAISE10 fix lock released after verifying R16 invalidated R17 remint clean; no duplicate work",
+  "enqueued_at": 1797587346.9063451
+ },
+ {
+  "job_id": "TLDR-0448",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0447-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0447-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0447 blocked",
+  "enqueued_at": 1797587353.1046073
+ },
+ {
+  "job_id": "TLDR-0447",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0447.md",
+   "hq/lane_wakeup/Context/20261218-0447.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 183,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wakeup 0447 fallback review evidence PDF-SEG-CONTEXT-U11S6-ravi-REG17",
+  "enqueued_at": 1797587398.3787065
+ },
+ {
+  "job_id": "SWEEP-0450",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0447__context__0447.md",
+   "hq/team_ravi/testb-20261218-0447__testb__0447.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
