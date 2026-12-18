@@ -1,0 +1,106 @@
+[
+ {
+  "job_id": "ENG-review-07592881",
+  "author": "noema",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R14-R2-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 214,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: OPS-LANE-RESPOND-noema-R14-R2-R, OPS-LANE-RESPOND-noema-R14-R2",
+  "enqueued_at": 1797580769.199925
+ },
+ {
+  "job_id": "TLDR-B0254",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0254.md",
+   "hq/lane_wakeup/TestB/20261218-0254.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0254 cross-review OPS-LANE-RESPOND-noema-R14-R2 verdict no evidence resp_bind landed",
+  "enqueued_at": 1797580771.824392
+ },
+ {
+  "job_id": "TLDR-0253b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0253-resp.md",
+   "hq/lane_wakeup/Context/20261218-0253-resp.session.log",
+   "job_instances/OPS-LANE-RESPOND-noema-R14-R2-R.md",
+   "job_types/_later/OPS-LANE-RESPOND.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0253 resp",
+  "enqueued_at": 1797580793.2422974
+ },
+ {
+  "job_id": "TLDR-0255",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0254-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0254-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0254 blocked",
+  "enqueued_at": 1797580821.4026923
+ },
+ {
+  "job_id": "ENG-review-08002594",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U14-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-LEGIBILITY-U14-pool-PROD",
+  "enqueued_at": 1797580825.720057
+ },
+ {
+  "job_id": "SWEEP-0301",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0259__context__0259.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

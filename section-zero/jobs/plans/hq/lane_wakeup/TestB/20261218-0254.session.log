@@ -1,0 +1,28 @@
+session_id: testb-worker-20261218-0254-af6e
+02:54:54 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+02:54:58 step 1 EXIT 0 git fetch muse/sz-jobs
+02:54:58 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+02:54:59 step 2 EXIT 0 asks seen/open/lens captured
+02:55:16 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0254 --side ravi --claim
+02:55:21 step 3 EXIT 0 lane_wake claim
+02:55:59 DECIDE cross-review pick OPS-LANE-RESPOND-noema-R14-R2; worker does not stamp, agent stamps; read instance+partner+deliverable+type v15
+02:55:59 step 4 RUN read instance OPS-LANE-RESPOND-noema-R14-R2 + partner ravi-R14-R2 + deliverable resp + type OPS-LANE-RESPOND v15
+02:56:25 step 4 EXIT 0 instance IN_REVIEW maker Learning-0245, partner ravi-R14-R2 DONE same input, resp read
+02:56:25 step 5 RUN python3 plans/core/jobs/jobs.py run-checks --live OPS-LANE-RESPOND-noema-R14-R2
+02:56:26 step 5 EXIT 0 run-checks live
+02:56:36 step 6 RUN ops_checks lane-pair + lesson_exit_check + resp_bind_check + resp_bind --landed + side_review check on 0015 pair
+02:56:37 step 6 EXIT 0 gate reruns captured
+02:56:48 step 7 RUN ls resp.session.log/team_post/voice + grep hq_pointer HQ.json + git ls-tree FETCH_HEAD resp/team/session + grep ledger TLDR-P0248a
+02:56:49 step 7 EXIT 0 landing evidence captured
+02:57:05 step 8 RUN cat Production 0015 TLDR actions + scan lifecycle counts IN_REVIEW/SUBMITTED/PENDING ravi + check ledger in FETCH_HEAD for TLDR-P0248a
+02:57:44 step 8 EXIT 0 scan captured
+02:58:00 step 9 RUN resp_bind --landed partner ravi-R14-R2 + grep P0248/P0147 local ledger + lifecycle scan full fm
+02:58:02 step 9 EXIT 0 partner landed + scan captured
+02:58:11 step 10 RUN python3 plans/core/jobs/resp_bind_check.py --landed 0015 noema-R14-R2 resp (rerun after ledger 025347)
+02:58:12 step 10 EXIT 1 resp_bind landed rerun
+02:58:32 step 11 RUN grep -r TLDR-P0248a plans/jobs/ledger + grep team_post filename ledger
+02:58:33 step 11 EXIT 0 ledger id search
+02:59:04 step 12 RUN asks.py add LANE resp_bind landed fake done id OPS-LANE-RESPOND-noema-R14-R2
+02:59:04 step 12 EXIT 0 ask added
+02:59:31 step 13 RUN write TLDR 20261218-0254.md + jobcommit TLDR-B0254 --files TLDR+session+asks --author ravi
+02:59:31 step 13 EXIT 0 TLDR jobcommit queued
