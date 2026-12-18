@@ -4828,3 +4828,17 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T11:01:41Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T11:01:59Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T11:02:00Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T11:03:23Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-18T11:03:24Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T11:05:43Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T11:05:49Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T11:05:59Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T11:06:00Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "allocation", "ts": "2026-12-18T11:06:04Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T11:06:17Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T11:06:18Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T11:06:38Z"}
+{"ev": "add", "id": "A-785", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "allocation", "what": "picker claim guard: instance held_on demanding main-pipeline execution refused to lane claims (SEG-DRAFT-U4S1-noema-CAL2 BLOCKED after 3 claim expiries, reactivating produced kill 3); gate in lane_wake with planted test", "evidence": "manifesto 06:00 worker A: 3 expiries zero output, ravi pair DONE same input, no main-pipeline flag in lane_wake.py, reactivate just flips lifecycle", "concept": "C424", "ts": "2026-12-18T11:06:38Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "allocation", "ts": "2026-12-18T11:06:38Z"}
+{"ev": "add", "id": "A-786", "job": "sz-manifesto-hourly", "kind": "NOEMA", "resp": "communication", "what": "Noema side-review stamps: PDF-SEG-DRAFT-U7S1-noema-REG1 SUBMITTED 88m+ and OPS-LANE-RESPOND-noema-R7-R; judgment types, fallback cannot substitute side stamp", "evidence": "manifesto 06:00 worker B: REG1 submitted 09:34Z side_review null, engine side-review-owed; R7-R submitted 10:51Z side_review null", "concept": "C422", "ts": "2026-12-18T11:06:38Z"}
+{"ev": "add", "id": "A-787", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "allocation", "what": "S1/S2/S6 red: claimable r0/n0 claimed 0/0, wait 36m vs work 6m/star, cross-review 2 oldest 88m (SEG-DRAFT-U7S1-noema-REG1, LANE-RESPOND-noema-R7-R): seal both parallel, mint owed LANE-WAKEUP/LANE-RESPOND/UNIT-PDF/APPLY/FINAL100/STAMP80 copies both sides, RAISE10 cap-bound", "evidence": "compute 06:01 git af89f9429a stars50 grad9 funnel pick6/60 pick2/15 run0 review3 held62 blocked1", "concept": "C236", "ts": "2026-12-18T11:06:49Z"}

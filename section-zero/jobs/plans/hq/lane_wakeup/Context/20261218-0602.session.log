@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261218-0602-c3d0
+06:01:55 step 1 RUN git fetch repo muse/sz-jobs; asks seen/open/lens; read prev 0557 resp head
+06:02:00 step 1 EXIT 0 fetch+asks+lens done, prev resp exists
+06:02:08 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0602 --side ravi --claim
+06:02:24 step 2 EXIT 0 lane_wake output scratch/ctx0602-lane_wake.txt
+06:02:37 DECIDE cross-review pick PDF-RAISE10-U9-noema-R20 repeat of 0557, do not claim/rebuild/stamp; verify lifecycle, deliverables, rerun checks, git bytes
+06:02:37 step 3 RUN inspect instance/submit/partner + git FETCH_HEAD paths + local existence
+06:02:52 step 3 EXIT 0 IN_REVIEW local+git af89f942, partner ravi-R20 DONE, submit score_rise 2.00, pdf absent polish present git
+06:02:53 step 4 RUN python3 plans/core/jobs/jobs.py run-checks PDF-RAISE10-U9-noema-R20
+06:03:33 step 4 EXIT 1 run-checks verbatim, see scratch/ctx0602-runchecks.txt
+06:04:08 step 5 RUN extract git pdf+build.log+consolidation to scratch, sha256, pdf_raise10_check score on git bytes
+06:04:11 step 5 EXIT 0 score check on git-extracted pdf+build.log+consolidation
+06:04:40 step 6 RUN write TLDR 20261218-0602.md with asks appendix
+06:04:40 step 6 EXIT 0 TLDR written
+06:04:55 step 7 RUN python3 plans/context/jobcommit.py TLDR-0602 commit TLDR+session log
+06:04:57 step 7 EXIT 14 jobcommit TLDR-0602
+06:05:04 step 8 RUN jobcommit TLDR-0602a after TLDR-0602 refused review-block legacy collision, TLDR commit line updated
+06:05:05 step 8 EXIT 0 jobcommit TLDR-0602a
