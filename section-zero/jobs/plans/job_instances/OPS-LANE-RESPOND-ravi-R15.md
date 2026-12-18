@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R15
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R15 OPS-LANE-RESPOND v16 skill-injected (accept_output false): respond to Context wakeup report 20261218-1227 (critique-fallback picked shape) with owner-accepted convention skill
   injected; aspect: skill pin proof - both copies pin skill_path plans/job_types/_skills/OPS-LANE-RESPOND.skill.md with identical injected-body skill_sha computed at mint (Noema seed, Ravi owner-accepted
@@ -158,9 +158,19 @@ history:
 - 2026-12-18T18:03:05+00:00 CLAIMABLE->CLAIMED by Context-1302
 - 2026-12-18T18:06:33+00:00 CLAIMED->RUNNING
 - 2026-12-18T18:06:33+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R15-resp.md
+- 2026-12-18T18:09:03+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 held_since: ''
 kill_at: '2026-12-18T18:23:05+00:00'
 seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R15-resp.md
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: 1302 builder checks 1/1, TEST resp accept/pass pins 6/6, WAKEUP-noema-R13 DONE
+  at: '2026-12-18T18:09:03+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-18T18:09:03+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

@@ -1,0 +1,22 @@
+[
+ {
+  "job_id": "TLDR-1302",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1302.md",
+   "hq/lane_wakeup/Context/20261218-1302.session.log",
+   "job_instances/OPS-LANE-RESPOND-ravi-R15.md"
+  ],
+  "deletes": [],
+  "lines_added": 70,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wakeup 1302 RESPOND-ravi-R15 submitted, resp gate-refused A-957",
+  "enqueued_at": 1797617295.0751755
+ }
+]

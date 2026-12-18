@@ -1,0 +1,32 @@
+session_id: ctx-worker-20261218-1302-b61e8d87
+13:02:38 step 1 RUN read OPS-LANE-WAKEUP.md v15 + previous TLDR 20261218-1259
+13:02:38 step 1 EXIT 0 type v15 read; previous picked none exit4
+13:02:41 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse FETCH_HEAD
+13:02:45 step 2 EXIT 0 FETCH_HEAD 6b689952873f955ac778f1db6a9de80a43350581
+13:02:50 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1302 --side ravi --claim
+13:03:19 step 3 EXIT 0 lane_wake output in scratch ctx-1302-lane_wake.txt
+13:03:29 step 4 RUN read claim instructions file + history files listed + instance front matter
+13:04:18 step 4 EXIT 0 history 6 files read; prior fails: missing resp session log, unbound team/HQ, routed stamp - avoid all three
+13:04:18 step 5 RUN verify source pins hash-object, TLDR1227 in FETCH_HEAD tree, skill pin both R15 copies, WAKEUP-noema-R13 state
+13:04:39 step 5 EXIT 0 pins 6/6 match; TLDR1227 landed FETCH_HEAD 6b689952873f, 1259 absent; skill pin identical both R15; WAKEUP-noema-R13 IN_REVIEW deliverables 2/2 exit0
+13:04:39 DECIDE accept TLDR1227, stamp WAKEUP-noema-R13 cross-review yes (not routed), lesson none, experience none type OPS-LANE-WAKEUP pending checker
+13:04:39 step 6 RUN python3 plans/core/jobs/jobs.py review OPS-LANE-WAKEUP-noema-R13 --by ravi-context-agent --verdict yes --evidence <deliverables 2/2, side_review yes, skill pin>
+13:04:52 step 6 EXIT 1 review refused missing local Execute session log (sync gap, in FETCH_HEAD)
+13:04:52 step 7 RUN materialize Execute TEST-OPS-LANE-WAKEUP-noema-R13.session.log from FETCH_HEAD; rerun jobs.py review stamp
+13:05:01 step 7 EXIT 0 WAKEUP-noema-R13 DONE, ENG-review-13045324 queued
+13:05:01 step 8 RUN team_post end-of-run re 20261218-1227; hq_append pointer; tts voice note context-20261218-1302-resp.mp3
+13:05:39 step 8 EXIT 0 team_post context-20261218-1305, hq context-lane-20261218-1302-respond-r15-accept, voice mp3 made
+13:05:39 step 9 RUN write TEST-OPS-LANE-RESPOND-ravi-R15-resp.md + resp.session.log
+13:05:46 step 9 EXIT 0 resp + resp session log written
+13:05:46 step 10 RUN instance deliverable check OPS-LANE-RESPOND-ravi-R15 (resp shape + lane-pair + lesson_exit + resp_bind + side_review)
+13:06:00 step 10 EXIT 1 resp_bind hq resp field must be canonical 20261218-1227-resp.md
+13:06:00 step 11 RUN hq_append corrected pointer resp canonical; update resp hq_pointer; rerun deliverable check
+13:06:32 step 11 EXIT 0 deliverable check exit0 (lane-pair, lesson, resp-bind, side_review all pass)
+13:06:32 step 12 RUN asks seen/open/lens sz-ctx-lane-tldr; jobs.py seal OPS-LANE-RESPOND-ravi-R15
+13:07:16 step 12 EXIT 0 asks 132 open lens allocation; sealed SUBMITTED ENG-seal-13063303
+13:07:16 step 13 RUN write TLDR 20261218-1302.md; OPS-LANE-WAKEUP v15 deliverable-1 check
+13:07:26 step 13 EXIT 0 TLDR deliverable-1 check exit0
+13:07:26 step 14 RUN python3 plans/context/jobcommit.py TLDR-1302 "Context wakeup 1302 RESPOND-ravi-R15 submitted" --files <instance resp resp-log TLDR session-log team HQ asks stamped-instance> --author ravi
+13:07:27 step 14 EXIT 34 jobcommit refused TEST resp pairing + experience picked-shape gate
+13:08:03 step 15 RUN asks.py add LANE experience-gate critique picked shape; update TLDR F5; jobcommit TLDR-1302 without resp files (gate refused them)
+13:08:15 step 15 EXIT 0 ask A-957 added; jobcommit TLDR-1302 queued without resp files

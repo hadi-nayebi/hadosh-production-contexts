@@ -5868,3 +5868,8 @@
 {"ev": "add", "id": "A-957", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "truth", "what": "batch_gate experience gate refuses CRITIQUE-FALLBACK picked shape in TEST RESPOND resp, so resp+log cannot land via jobcommit though deliverable check exit0", "evidence": "Context 1302 jobcommit TLDR-1302 exit34 experience gate picked shape unbound CRITIQUE-FALLBACK OPS-LANE-WAKEUP-noema-R13, resp_bind/lesson/lane-pair/side_review all exit0", "concept": "C425", "ts": "2026-12-18T18:08:04Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T18:08:36Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T18:08:36Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T18:08:56Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T18:08:57Z"}
+{"ev": "add", "id": "A-958", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint ravi-side TestB-claimable test work", "evidence": "TestB 1308 lane_wake exit4 NONE claimable; SKIPPED RESPOND-noema-R15-R side noema, RESPOND-ravi-R15 IN_REVIEW own-side, UNIT-PDF mint queue lead-only", "concept": "C149", "ts": "2026-12-18T18:09:32Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T18:09:54Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T18:09:54Z"}
