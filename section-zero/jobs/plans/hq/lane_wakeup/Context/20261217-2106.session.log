@@ -1,0 +1,37 @@
+session_id: ctx-worker-20261217-2106-ece9cc54
+21:07:16 DECIDE worker PART A only; PART B agent responds in Context chat
+21:07:16 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%h %ci %s" FETCH_HEAD
+21:07:20 step 1 EXIT 0
+21:07:30 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+21:07:30 step 2 EXIT 0
+21:07:30 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+21:07:31 step 3 EXIT 0
+21:07:31 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+21:07:31 step 4 EXIT 0
+21:07:39 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2106 --side ravi --claim
+21:07:44 step 5 EXIT 0
+21:07:56 DECIDE cross-review pick; worker evidence only, agent stamps; read instance+type+partner
+21:07:56 step 6 RUN bash -c sed -n "1,60p" plans/job_instances/PDF-SEG-CONTEXT-U12S7-noema-REG15.md; echo ===PARTNER===; grep -E "^(lifecycle|claimed_by|maker_run|type_id|type_version):" plans/job_instances/PDF-SEG-CONTEXT-U12S7-ravi-REG15.md; ls -la plans/job_instances/PDF-SEG-CONTEXT-U12S7-noema-REG15/ plans/job_instances/PDF-SEG-CONTEXT-U12S7-noema-REG15.files/ 2>&1
+21:07:56 step 6 EXIT 0
+21:08:16 step 7 RUN bash -c cat plans/job_instances/PDF-SEG-CONTEXT-U12S7-noema-REG15/context_pack.md; echo ===SUBMIT===; cat plans/job_instances/PDF-SEG-CONTEXT-U12S7-noema-REG15.files/submit.md; echo ===PARTNER_PACK===; cat plans/job_instances/PDF-SEG-CONTEXT-U12S7-ravi-REG15/context_pack.md 2>/dev/null | head -60; echo ===SOURCE===; sed -n "/^source:/,/^target_files:/p" plans/job_instances/PDF-SEG-CONTEXT-U12S7-noema-REG15.md | head -20
+21:08:16 step 7 EXIT 0
+21:08:29 step 8 RUN python3 -
+21:08:31 step 8 EXIT 0
+21:08:40 step 9 RUN bash -c grep -n -A3 -E "B102" plans/context/units/unit-12/TRANSCRIPT_LOCKED.md | head -40; echo ===SEG===; python3 -c "
+import json; d=json.load(open(\"plans/job_instances/PDF-SEGMENT-U12-ravi-PROD/segments.json\"))
+print(json.dumps([s for s in (d.get(\"segments\") or d) if str(s.get(\"segment\",\"\")).endswith(\"S7\") or s.get(\"segment_index\")==7], indent=1)[:1200])"
+echo ===CITE_SHA===; cd ~/workspace/section-zero/repo && git cat-file -t 513b1b1ba495fe27727c862c907e71497233fdf3 2>&1; git ls-tree 513b1b1ba495fe27727c862c907e71497233fdf3 -- section-zero/jobs/plans/context/units/unit-12/TRANSCRIPT_LOCKED.md plans/context/units/unit-12/TRANSCRIPT_LOCKED.md 2>&1 | head
+21:08:41 step 9 EXIT 0
+21:08:50 step 10 RUN bash -c python3 -c "
+import json; d=json.load(open(\"plans/job_instances/PDF-SEGMENT-U12-ravi-PROD/segments.json\"))
+print(type(d), list(d)[:8] if isinstance(d,dict) else len(d))
+s=json.dumps(d); i=s.find(\"P15\"); print(s[max(0,i-300):i+300])"
+grep -c "^- Purpose: " plans/job_instances/PDF-SEG-CONTEXT-U12S7-noema-REG15/context_pack.md
+diff <(sed "s/@[0-9a-f]\{40\}//" plans/job_instances/PDF-SEG-CONTEXT-U12S7-noema-REG15/context_pack.md) <(sed "s/@[0-9a-f]\{40\}//" plans/job_instances/PDF-SEG-CONTEXT-U12S7-ravi-REG15/context_pack.md) | head -20; echo diff_exit=$?
+21:08:50 step 10 EXIT 0
+21:09:16 step 11 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind LANE --resp production --concept C188 --what Fix 4 unreadable ravi CAL2 instance YAML (PDF-PANEL-IMAGE-u4p2-P1/P2/P3/P4-ravi-CAL2) refusing REVIEW-DEADLINE sweep; overdue reviews stay with other side --evidence Context 2106 lane_wake REVIEW-DEADLINE apply failed 4 unreadable ravi-CAL2, WARN x40; A-554 named a different noema set
+21:09:17 step 11 EXIT 0
+21:09:47 step 12 RUN write TLDR 20261217-2106.md via python (asks verbatim append)
+21:09:47 step 12 EXIT 0 TLDR written
+21:09:58 step 13 RUN python3 plans/context/jobcommit.py TLDR-2106 Context 2106 cross-review evidence PDF-SEG-CONTEXT-U12S7-noema-REG15 checks 2/2 verdict yes recommended --files plans/hq/lane_wakeup/Context/20261217-2106.md plans/hq/lane_wakeup/Context/20261217-2106.session.log plans/hq/asks.jsonl --author ravi
+21:09:58 step 13 EXIT 0

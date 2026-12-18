@@ -3753,3 +3753,7 @@
 {"ev": "add", "id": "A-573", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "production", "what": "Fix 4 unreadable ravi CAL2 instance YAML (PDF-PANEL-IMAGE-u4p2-P1/P2/P3/P4-ravi-CAL2) refusing REVIEW-DEADLINE sweep; overdue reviews stay with other side", "evidence": "Context 2106 lane_wake REVIEW-DEADLINE apply failed 4 unreadable ravi-CAL2, WARN x40; A-554 named a different noema set", "concept": "C188", "ts": "2026-12-18T02:09:17Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T02:09:42Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T02:09:42Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T02:10:18Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T02:10:19Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T02:11:15Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T02:11:15Z"}

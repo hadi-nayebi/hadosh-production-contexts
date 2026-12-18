@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-2105",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-2104-resp.md",
+   "hq/lane_wakeup/TestB/20261217-2104-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2104 accept",
+  "enqueued_at": 1797559790.0872803
+ },
+ {
+  "job_id": "TLDR-2106",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2106.md",
+   "hq/lane_wakeup/Context/20261217-2106.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 124,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2106 cross-review evidence PDF-SEG-CONTEXT-U12S7-noema-REG15 checks 2/2 verdict yes recommended",
+  "enqueued_at": 1797559798.6430511
+ },
+ {
+  "job_id": "SWEEP-2111",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2075.md",
+   "hq/lane_wakeup/Production/20261217-2106-resp.md",
+   "hq/team_ravi/production-20261217-2109__production__2109.md"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
