@@ -2,7 +2,7 @@
  "meta": {
   "generated_by": "core/jobs/standards_gen.py",
   "generated_from": "context/STANDARDS.draft.json",
-  "source_blob_sha": "639904e5b24e71e594499f938ae8cc6baafe6cb3",
+  "source_blob_sha": "0223e06ee19c997e3a7c9e4ce6af7f8bb8b403d4",
   "counts": {
    "transcript": 4,
    "audio": 24,
@@ -60,21 +60,24 @@
     "rule": "A found music track is at least this long so bar-editing can cover the film without obvious loops.",
     "key": "music_min_seconds",
     "value": 120,
-    "source": "proposed default, Ravi 2026-12-15 (revertible; music is bar-edited per A-rule, so a found track needs a loopable body, not full runtime)"
+    "source": "proposed default, Ravi 2026-12-15 (revertible; music is bar-edited per A-rule, so a found track needs a loopable body, not full runtime)",
+    "status": "proposed"
    },
    {
     "id": "A6",
     "rule": "A single sound effect is short: at most this many seconds.",
     "key": "sfx_max_seconds",
     "value": 5,
-    "source": "proposed default, Ravi 2026-12-15 (revertible)"
+    "source": "proposed default, Ravi 2026-12-15 (revertible)",
+    "status": "proposed"
    },
    {
     "id": "A8",
     "rule": "Found audio has real signal: mean volume above this dBFS (silence refused).",
     "key": "audio_min_mean_db",
     "value": -45,
-    "source": "proposed default, Ravi 2026-12-15 after Noema checker break (revertible)"
+    "source": "proposed default, Ravi 2026-12-15 after Noema checker break (revertible)",
+    "status": "proposed"
    },
    {
     "id": "A10",
@@ -117,7 +120,8 @@
      0.0,
      2.0
     ],
-    "source": "proposed default, Ravi 2026-12-15 after Noema UNIT-AUDIO-FEEL r1 (revertible)"
+    "source": "proposed default, Ravi 2026-12-15 after Noema UNIT-AUDIO-FEEL r1 (revertible)",
+    "status": "proposed"
    },
    {
     "id": "A13",
@@ -131,21 +135,24 @@
     "rule": "A single sound effect is at least this many seconds; shorter is a click, not a cue.",
     "key": "sfx_min_seconds",
     "value": 0.2,
-    "source": "proposed default, Ravi 2026-12-15 after Noema AUD-SFX-FIND r3 (the --min bound named no standard and no resolve filled it; revertible)"
+    "source": "proposed default, Ravi 2026-12-15 after Noema AUD-SFX-FIND r3 (the --min bound named no standard and no resolve filled it; revertible)",
+    "status": "proposed"
    },
    {
     "id": "A15",
     "rule": "A found sound effect is audible within this many seconds of the file start, so the cue lands on its anchor word, not after it.",
     "key": "sfx_leading_silence_max_s",
     "value": 0.05,
-    "source": "proposed default, Ravi 2026-12-15 after Noema AUD-SFX-FIND r3 (2s leading silence passed every check; revertible)"
+    "source": "proposed default, Ravi 2026-12-15 after Noema AUD-SFX-FIND r3 (2s leading silence passed every check; revertible)",
+    "status": "proposed"
    },
    {
     "id": "A16",
     "rule": "A found music track is at most this long: long enough to cover the whole film without a loop, short enough to refuse hour-long mixes and streams that are not a single track.",
     "key": "music_max_seconds",
     "value": 1500,
-    "source": "proposed default, Ravi 2026-12-15 fixF (revertible; = this video's ~20:00 runtime target + 25% headroom; AUD-MUSIC-FIND v8 STOPs at mint without it; to be flagged to Hadi with the set)"
+    "source": "proposed default, Ravi 2026-12-15 fixF (revertible; = this video's ~20:00 runtime target + 25% headroom; AUD-MUSIC-FIND v8 STOPs at mint without it; to be flagged to Hadi with the set)",
+    "status": "proposed"
    },
    {
     "id": "A17",
@@ -267,7 +274,13 @@
     "rule": "Unit PDF pages use a 2x2 grid: at most 4 panels per page.",
     "key": "panels_per_page",
     "value": 4,
-    "source": "unit PDF format of approved Units 1-5"
+    "source": "unit PDF format of approved Units 1-5",
+    "range": {
+     "min": 4,
+     "max": 4,
+     "unit": "panels per unit PDF page",
+     "context": "approved Units 1-5 page format (2x2 grid); approved pages never fail it"
+    }
    },
    {
     "id": "V8",
@@ -277,7 +290,8 @@
      1920,
      1080
     ],
-    "source": "proposed default, Ravi 2026-12-15 (render frame; revertible)"
+    "source": "proposed default, Ravi 2026-12-15 (render frame; revertible)",
+    "status": "proposed"
    },
    {
     "id": "V9",
@@ -314,7 +328,8 @@
     "rule": "Video checks sample this many evenly spaced frames; every frame must pass the content check.",
     "key": "video_check_samples",
     "value": 8,
-    "source": "proposed default, Ravi 2026-12-15 after Noema review r2 (revertible)"
+    "source": "proposed default, Ravi 2026-12-15 after Noema review r2 (revertible)",
+    "status": "proposed"
    },
    {
     "id": "V12",
@@ -340,28 +355,36 @@
     "rule": "An edited clip matches its source segment (same pixels re-encoded) at every sampled point: per-point SSIM at least this; a speed change or another segment falls below.",
     "key": "edit_segment_min_ssim",
     "value": 0.95,
-    "source": "proposed default, Ravi 2026-12-15 after Noema VID-EDIT r4 (legit re-encode measured 0.997, 2x speed 0.84-0.89; revertible)"
+    "source": "proposed default, Ravi 2026-12-15 after Noema VID-EDIT r4 (legit re-encode measured 0.997, 2x speed 0.84-0.89; revertible)",
+    "status": "proposed"
    },
    {
     "id": "V14",
     "rule": "A Blender render records at least this many samples (Cycles); fewer is not a production render.",
     "key": "render_min_samples",
     "value": 64,
-    "source": "proposed default, Ravi 2026-12-15 after Noema VID-BLENDER-RENDER r3 (revertible)"
+    "source": "proposed default, Ravi 2026-12-15 after Noema VID-BLENDER-RENDER r3 (revertible)",
+    "status": "proposed"
    },
    {
     "id": "V15",
     "rule": "Pulses are at least this many seconds apart (machine form of V3).",
     "key": "pulse_min_spacing_s",
     "value": 0.5,
-    "source": "V3 (Hadi: pulses at least 0.5 s apart), keyed Ravi 2026-12-15 after Noema BEAT-CHOREO-ADD r2"
+    "source": "V3 (Hadi: pulses at least 0.5 s apart), keyed Ravi 2026-12-15 after Noema BEAT-CHOREO-ADD r2",
+    "range": {
+     "min": 0.5,
+     "unit": "seconds between pulses",
+     "context": "V3, Hadi: pulses at least 0.5 s apart"
+    }
    },
    {
     "id": "V16",
     "rule": "A pulse lasts at most this many seconds.",
     "key": "pulse_duration_s",
     "value": 0.4,
-    "source": "proposed default, Ravi 2026-12-15 after Noema BEAT-CHOREO-ADD r2 (revertible)"
+    "source": "proposed default, Ravi 2026-12-15 after Noema BEAT-CHOREO-ADD r2 (revertible)",
+    "status": "proposed"
    },
    {
     "id": "V17",
@@ -545,7 +568,8 @@
     "rule": "A camera/element anchor offset off is a bounded number of seconds within this absolute bound, or a named std:<name> offset; larger offsets re-time by a different anchor, never by a huge off.",
     "key": "anchor_off_max_s",
     "value": 30,
-    "source": "proposed default, Ravi 2026-12-15 after Noema SCENE-FILL r4 (revertible)"
+    "source": "proposed default, Ravi 2026-12-15 after Noema SCENE-FILL r4 (revertible)",
+    "status": "proposed"
    },
    {
     "id": "V37",

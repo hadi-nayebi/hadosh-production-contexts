@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "SPEC-0439a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 628,
+  "lines_removed": 625,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 294",
+  "enqueued_at": 1797586781.5050757
+ },
+ {
+  "job_id": "TLDR-0438",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0437-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0437-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0437 blocked",
+  "enqueued_at": 1797586796.8760726
+ },
+ {
+  "job_id": "SWEEP-0440",
+  "author": "ravi",
+  "files": [
+   "context/STANDARDS.draft.json",
+   "context/STANDARDS.json"
+  ],
+  "deletes": [],
+  "lines_added": 79,
+  "lines_removed": 31,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
