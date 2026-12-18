@@ -5730,3 +5730,7 @@
 {"ev": "add", "id": "A-938", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main blocks cite pending worker note 3x this window (LIAISON 11:48, MANIFESTO 12:09, DASHBOARD 12:13); cite post-delivery r-id naming job; n-2920 unanswered", "evidence": "main chat seq133510/133809/133850 all noema: pending worker note; r-2243..r-2245 sent unnamed in chat; n-2920 12:11 no newer r-note", "concept": "C266", "ts": "2026-12-18T17:16:01Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T17:16:41Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T17:16:42Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T17:16:50Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T17:16:50Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T17:17:50Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-18T17:17:50Z"}

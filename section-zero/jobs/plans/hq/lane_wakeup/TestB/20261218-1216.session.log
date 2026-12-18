@@ -1,0 +1,18 @@
+session_id: 0b79e6a2-f867-47c0-96a7-9c924c83d480
+12:16:22 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; read OPS-LANE-WAKEUP v15 + previous TestB 1210 TLDR
+12:16:22 step 1 EXIT 0 fresh head 13d2f8a031 batch 12:14:31; previous 1210 paired resp exists
+12:16:32 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1216 --side ravi --claim
+12:16:43 step 2 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none MINT-ON-EMPTY queue UNIT-PDF-U6-ravi-R1: UNIT-PDF lanes ['lead'] do not fit this lane ['Tes
+12:16:50 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+12:16:50 step 3 EXIT 0 asks seen/open/lens captured
+12:17:03 step 4 RUN grep -c REPEATED asks; check U8-noema-R26 fm; grep CLAIMABLE/SUBMITTED/IN_REVIEW counts
+12:17:03 step 4 EXIT 0 queue counts captured
+12:17:09 step 5 RUN identify SUBMITTED instance; ls U8-noema-R26 paths
+12:17:10 step 5 EXIT 0 submitted identified
+12:17:20 step 6 RUN grep OPS-LANE-WAKEUP R13 lifecycle/critique; DECIDE picked none exit4
+12:17:20 DECIDE picked none: exit4, CLAIMABLE 0, only candidate U8-noema-R26 awaiting noema side_review, 5 UNIT-PDF lead-only; repeat A-921/A-37 not new ask
+12:17:20 step 6 EXIT 0 pass2 state checked
+12:17:38 step 7 RUN write TLDR plans/hq/lane_wakeup/TestB/20261218-1216.md
+12:17:38 step 7 EXIT 0 TLDR written
+12:17:50 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1216 "TestB 1216 picked none exit4" --files plans/hq/lane_wakeup/TestB/20261218-1216.md plans/hq/lane_wakeup/TestB/20261218-1216.session.log --author ravi
+12:17:53 step 8 EXIT 0 jobcommit TLDR-B1216 queued-or-refused as printed
