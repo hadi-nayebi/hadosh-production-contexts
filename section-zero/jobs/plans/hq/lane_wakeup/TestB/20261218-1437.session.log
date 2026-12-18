@@ -1,0 +1,15 @@
+session_id: testb-1437-38648fe2ea72
+14:38:18 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+14:38:21 step 1 EXIT 0 5f8e89e0fe
+14:38:21 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+14:38:21 step 2 EXIT 0 seen
+14:38:21 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+14:38:21 step 3 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) ·
+14:38:22 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+14:38:22 step 4 EXIT 0 truth
+14:38:22 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1437 --side ravi --claim
+14:38:57 step 5 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+14:39:20 DECIDE picked none exit4; no claimable ravi TestB work, REG11 IN_REVIEW awaits noema cross-review, no owed TestB review/pass2
+14:39:20 step 6 RUN grep lifecycle REG11 pair + asks open count
+14:39:20 step 6 EXIT 0 ravi-REG11 IN_REVIEW claimed TestB-1414; noema-REG11-R CLAIMABLE side noema; 118 open asks
+14:39:26 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1437 "TestB 1437 picked none" --files plans/hq/lane_wakeup/TestB/20261218-1437.md plans/hq/lane_wakeup/TestB/20261218-1437.session.log --author ravi

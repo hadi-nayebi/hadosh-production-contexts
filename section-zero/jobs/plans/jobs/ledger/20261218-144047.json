@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "TLDR-B1437",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1437.md",
+   "hq/lane_wakeup/TestB/20261218-1437.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1437 picked none",
+  "enqueued_at": 1797622767.0801113
+ },
+ {
+  "job_id": "TLDR-1438",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1437-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1437-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed/done: TestB response 1437 accept",
+  "enqueued_at": 1797622797.4738057
+ },
+ {
+  "job_id": "TLDR-P1436",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1436.md",
+   "hq/lane_wakeup/Production/20261218-1436.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1436 critique R16 audit pass1 already recorded, production caught up",
+  "enqueued_at": 1797622804.706469
+ },
+ {
+  "job_id": "SWEEP-1440",
+  "author": "ravi",
+  "files": [
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
