@@ -1,0 +1,17 @@
+session_id: c7491ef5-9a9a-4fdd-b24c-1238d8c2ddb3
+08:34:45 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/job_types/ops/OPS-LANE-RESPOND.md; ls plans/hq/lane_wakeup/TestB/
+08:34:45 step 1 EXIT 0 type files exist, previous 0831 pair present
+08:35:00 step 2 RUN cat plans/hq/lane_wakeup/TestB/20261218-0831.md and resp; head OPS-LANE-WAKEUP.md
+08:35:00 step 2 EXIT 0 previous picked none exit4, wakeup v15 read
+08:35:02 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+08:35:02 step 3 EXIT 0 FETCH_HEAD abd5f070bc batch 08:33:47
+08:35:11 step 4 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+08:35:11 step 4 EXIT 0 asks seen, open list saved, lens truth
+08:35:11 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0834 --side ravi --claim
+08:35:26 step 5 EXIT 4 NONE claimable, 1 SKIPPED noema-side, 5 lead-only mint entries
+08:35:26 step 6 RUN grep lifecycle counts in plans/job_instances
+08:35:26 step 6 EXIT 0 lifecycle census done
+08:35:42 step 7 RUN write TLDR 20261218-0834.md picked-none
+08:35:42 step 7 EXIT 0 TLDR written
+08:35:42 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0834 "TestB 0834 picked none exit4" --files plans/hq/lane_wakeup/TestB/20261218-0834.md plans/hq/lane_wakeup/TestB/20261218-0834.session.log --author ravi
+08:35:43 step 8 EXIT 0 QUEUED TLDR-B0834 (2 files, depth 2)
