@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "ENG-seal-19134914",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R27.files/submit.md",
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R27.md",
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R27/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R27/render-1.png",
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R27/render-2.png",
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R27/render-3.png",
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R27/render-4.png"
+  ],
+  "deletes": [],
+  "lines_added": 98,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-LEGIBILITY-U14-ravi-R27, checklist.j, render-1., render-2., render-3., render-4. +1 more",
+  "enqueued_at": 1797552829.8593886
+ },
+ {
+  "job_id": "SWEEP-1915",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261217-1912__testb__1912.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
