@@ -106,7 +106,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U7S4-noema-REG3
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION (graduated PDF-SEG-IMAGE v12, no star, accept_output false, test output not accepted into production; FAIL reopens type as proposal to Noema): regression round 3 objective: completes
   unit-07 for the PDF push - segment S4, 4 panels P9-P12 = exactly one page at panels_per_page 4, lettering from draft balloons incl silent-panel marking; one producer chain PDF-SEGMENT-U7-ravi-R4 -> PDF-SEG-DRAFT-U7S4-ravi-PROD.
@@ -148,12 +148,12 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: noema-pipeline-next2210
+claimed_at: '2026-12-18T01:32:51+00:00'
 maker_run: ''
 held_since: '2026-12-17T08:06:02+00:00'
 held_minutes: 0
-done_at: ''
+done_at: '2026-12-18T01:32:51+00:00'
 own_minutes: ''
 attempts: 0
 side: noema
@@ -196,8 +196,12 @@ critique:
 held_count: 1
 history:
 - 2026-12-17T08:06:02+00:00 PLANNED->HELD minted
+- 2026-12-18T01:32:51+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next2210
+- 2026-12-18T01:32:51+00:00 CLAIMED->RUNNING
+- 2026-12-18T01:32:51+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-IMAGE-U7S4-noema-REG3/pages.json
 - '2026-12-17T21:02:51+00:00 HELD->PENDING released W3: all panel deps P9-P12 noema-REG3 DONE + sources in fresh git 8f8dfedb; critique pass1 preserved, pass2 owed'
 - '2026-12-17T21:49:41+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1644'
+seal_output: plans/job_instances/PDF-SEG-IMAGE-U7S4-noema-REG3/pages.json
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons
