@@ -123,7 +123,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-u4p2-P4-ravi-CAL3
 type_version: 11
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'PANEL-IMAGE v11 CAL3 approved_panel panel P4 unit-04 page 2 (ravi side, same input both sides): remake approved panel, composition from composition_ref plans/context/units/panel-refs/u4p2-P4-ref.png,
   balloons/cards/labels overlaid from approved pixels, no look score (D41). CALIBRATION C173 (Hadi 2026-12-16 12:53+13:54; no star, no production): current-version calibration round scored by cal_verdict
@@ -260,6 +260,7 @@ history:
 - 2026-12-18T03:21:52+00:00 CLAIMED->RUNNING
 - 2026-12-18T03:21:52+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-u4p2-P4-ravi-CAL3/P4.png
 - 2026-12-18T03:24:07+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-18T03:38:50+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next2245 sample5 0 wrong
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 kill_at: '2026-12-18T03:37:24+00:00'
 step_stamps_missing: true
@@ -273,6 +274,12 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-18T03:24:07+00:00'
+review:
+  by: noema-pipeline-next2245
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: plate 1920x1080 sha256 ee078de4 and image 1920x1080 sha256 313954c5 recomputed from git blobs equal provenance plate_sha/image_sha; composition_ref oid c4e2aa94 equals source pin and sha256 6399ac5d equals provenance composition_ref_sha and instance composition_ref_sha256; provenance ref_kind approved_panel counted_overlays [] standards_sha cd3798bd plan_row bound, submit names instance and image_sha 313954c5; plate viewed cold no text, speedboat top-left teal grid houseboat tray book composition kept vs ref, balloon and SPEED up-arrow label legible, no split inset people or collage, D41 composition+legibility no look score; side-review yes Context-agent maker Context-2216 checks 5/5 comp0.652 halo0.032 seam0.367 inset0.438; skill_sha 47434c0c injected-body form; verdict yes'
+  at: '2026-12-18T03:38:50+00:00'
+reviewed_at: '2026-12-18T03:38:50+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
