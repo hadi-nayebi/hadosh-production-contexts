@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "GAPS-0336b",
+  "author": "ravi",
+  "files": [
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C110/C407 row38 verdict-state stamp gate record; engine local A-ask",
+  "enqueued_at": 1797583762.5656018
+ },
+ {
+  "job_id": "TLDR-0340a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2163.lock",
+   "hq/inbox_ravi/r-2163.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 447,
+  "lines_removed": 359,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0340 Noema note r-2163 answering n-2809..2811, asks A-737, star ledger 49",
+  "enqueued_at": 1797583805.3841472
+ }
+]
