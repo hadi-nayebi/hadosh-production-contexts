@@ -155,7 +155,12 @@ history:
 - 2026-12-18T10:46:12+00:00 CLAIMABLE->CLAIMED by Production-0544
 - 2026-12-18T10:51:16+00:00 CLAIMED->RUNNING
 - 2026-12-18T10:51:16+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R7-resp.md
-- 2026-12-18T11:28:36+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0485 non-maker, seal sampled 5 claims 0 wrong: redo of OPS-LANE-RESPOND-noema-R7 (rejected session-log/resp_bind faults) identical input_sha 8b4f819b, maker Production-0544 not_by next0360; source pins 4/4 oid exact fresh; dep OPS-LANE-WAKEUP-ravi-R4 DONE side_review yes; resp re=TEST-OPS-LANE-WAKEUP-ravi-R4 stem decision accept exit pass findings F1-F5 routed A-99/A-166/A-209/A-156/A-197 matching report, session log present, team_post+hq_pointer bound; submit checks run-checks/resp_bind/side_review exit 0 claimed
+- ? 2026-12-18T11:28:36+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0485 non-maker, seal sampled 5 claims 0 wrong
+  : redo of OPS-LANE-RESPOND-noema-R7 (rejected session-log/resp_bind faults) identical input_sha 8b4f819b, maker Production-0544 not_by next0360; source pins 4/4 oid exact fresh; dep OPS-LANE-WAKEUP-ravi-R4
+    DONE side_review yes; resp re=TEST-OPS-LANE-WAKEUP-ravi-R4 stem decision accept exit pass findings F1-F5 routed A-99/A-166/A-209/A-156/A-197 matching report, session log present, team_post+hq_pointer
+    bound; submit checks run-checks/resp_bind/side_review exit 0 claimed
+- '2026-12-18T11:29:26+00:00 IN_REVIEW->IN_REVIEW review reassigned ravi-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-18T10:51:16+00:00, age 38m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 claimed_by: Production-0544
 claimed_at: '2026-12-18T10:46:12+00:00'
 kill_at: '2026-12-18T11:06:12+00:00'
@@ -169,12 +174,18 @@ seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R7-resp.md
 side_review:
   by: noema-pipeline-next0485
   verdict: 'yes'
-  evidence: redo of OPS-LANE-RESPOND-noema-R7 (rejected session-log/resp_bind faults) identical input_sha 8b4f819b, maker Production-0544 not_by next0360; source pins 4/4 oid exact fresh; dep OPS-LANE-WAKEUP-ravi-R4 DONE side_review yes; resp re=TEST-OPS-LANE-WAKEUP-ravi-R4 stem decision accept exit pass findings F1-F5 routed A-99/A-166/A-209/A-156/A-197 matching report, session log present, team_post+hq_pointer bound; submit checks run-checks/resp_bind/side_review exit 0 claimed
+  evidence: redo of OPS-LANE-RESPOND-noema-R7 (rejected session-log/resp_bind faults) identical input_sha 8b4f819b, maker Production-0544 not_by next0360; source pins 4/4 oid exact fresh; dep OPS-LANE-WAKEUP-ravi-R4
+    DONE side_review yes; resp re=TEST-OPS-LANE-WAKEUP-ravi-R4 stem decision accept exit pass findings F1-F5 routed A-99/A-166/A-209/A-156/A-197 matching report, session log present, team_post+hq_pointer
+    bound; submit checks run-checks/resp_bind/side_review exit 0 claimed
   at: '2026-12-18T11:28:36+00:00'
 side_reviews:
 - by: noema-pipeline-next0485
   verdict: 'yes'
   at: '2026-12-18T11:28:36+00:00'
+reassigned_from: ravi-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-18T10:51:16+00:00, age 38m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-18T11:29:26+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

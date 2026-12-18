@@ -4907,3 +4907,6 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T11:29:49Z"}
 {"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-18T11:29:53Z"}
 {"ev": "lens", "job": "sz-deviation-top10", "resp": "truth", "ts": "2026-12-18T11:29:54Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T11:29:56Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T11:29:56Z"}
+{"ev": "add", "id": "A-796", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0626 resp (exit: none, a1-a4 routed Ravi-main, no lesson/diagnosis) and stamp owed reviews: own-side PDF-RAISE10-U6-ravi-R21 SUBMITTED + OPS-LANE-RESPOND-noema-R7-R now IN_REVIEW; paired resp exit pass+lesson or fail+diagnosis, gates exit 0", "evidence": "Production 0629 lane_wake exit 5 critique-only, resp-debt 3 oldest 20261218-0110; 0626 resp exit none routed; census production DONE266 HELD37 claimable0 submitted0; critique PDF-ASSEMBLE-U7-ravi-REG7 audit p0 clean but pass1 already recorded 11:30Z wake0625, pass2 owed non-minting side; same class A-766..A-794", "concept": "C407", "ts": "2026-12-18T11:30:27Z"}
