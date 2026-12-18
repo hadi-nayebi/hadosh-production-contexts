@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "MANIFESTO-0211",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/manifesto-20261218-0210__manifesto__0210.md",
+   "jobs/ctx/MANIFESTO-0211.md",
+   "manifesto/20261218-02.md"
+  ],
+  "deletes": [],
+  "lines_added": 62,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 02:00 streams + U6-R2 cleared + A-698",
+  "enqueued_at": 1797577867.035819
+ },
+ {
+  "job_id": "SWEEP-0212",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0207-resp.md",
+   "hq/team_ravi/context-20261218-0209__context__0209.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
