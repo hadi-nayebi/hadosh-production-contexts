@@ -1,0 +1,34 @@
+[
+ {
+  "job_id": "CLAIM-Production-2027",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U14S4P10-noema-REG8.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-PANEL-IMAGE-U14S4P10-noema-REG8 by Production-2027 before work",
+  "enqueued_at": 1797557315.5773315
+ },
+ {
+  "job_id": "SWEEP-2029",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2024-resp.md",
+   "hq/team_ravi/production-20261217-2027__production__2027.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
