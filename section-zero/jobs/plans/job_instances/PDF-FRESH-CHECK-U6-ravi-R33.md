@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-ravi-R33
 type_version: 13
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'PDF-FRESH-CHECK CONFIRMATION round R33, ravi side, unit-06: D19 real-path confirmation (5/5 stars, graduation owed) - both sides lane-pair claim, same skill_sha pinned. Independently score PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf
   sha256 a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8 (never fresh-checked) against transcript and standards. Aspect A-635 class: beat codes visible, hand-lettered balloons vs typed
@@ -161,8 +161,15 @@ critique:
   verdict: clean
   note: 'pass1 sprint0043: D19 confirmation R33 U6 REG6 PDF a7974b9a never fresh-checked, 6 pins recomputed sha256 exact, dep ASSEMBLE-U6-ravi-REG6 DONE, chain_makers 8 registry makers, audit clean, same input both sides, priority1, skill_path pinned at claim both sides; pass2 owed non-minting side (Noema) before CLAIMABLE'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next0140
+  at: '2026-12-18T05:53:47+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted CLEAN: PDF-FRESH-CHECK-U6-ravi-R33 pri1 v13 D19 confirmation; skill_sha f8e7dc10af7a injected-body sha verified recomputed from landed skill file equal both copies D19, input_sha b47d4111 identical pair, source sha256 pins 3/3 verified (pdf a7974b9a in ASSEMBLE-U6-ravi-REG6 record, transcript+standards recomputed) plus segments/panel_map/record sha256 recomputed exact, dep ASSEMBLE-U6-ravi-REG6 DONE, chain_makers 8 filled, targets side-disjoint, critique empty at mint (pass2 is first critique), no MISSING; PENDING->CLAIMABLE'
+  side: noema
 history:
 - 2026-12-18T05:48:45+00:00 PLANNED->PENDING minted
+- 2026-12-18T05:53:47+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0140
 held_since: ''
 ---
 
