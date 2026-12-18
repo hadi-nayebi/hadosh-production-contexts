@@ -197,7 +197,13 @@ unit: unit-06
 step_stamps_missing: true
 input_sha: b68ea6a8a3b572a9af5338f23037c4c125c3a07f
 skill_sha: a3dd52eed574208ab8651d6d7681d9ba6b41aa48ba73e68e63dc58ea6a8cd6d9
-critique: []
+critique:
+- pass: 1
+  by: TLDR-0602m
+  at: '2026-12-18T11:11:38+00:00'
+  verdict: clean
+  note: 'pass1 TLDR-0602m mint-stream, 2 critique iterations: iteration1 mint refused unsuffixed RAISE10_<sha> deliverable paths (type template, both copies would collide C13); fixed with side-suffixed deliverables copied from R20 pair, delete nothing (refusal pre-mint). R21 = RAISE10 U6 REG6 blind withheld-cover a7974b9a252e never raised (R5 was REG3), consolidation_v5 id+unit work74.35 headroom4.65 comic/description/clock partials carry it excl noema 0/5, legibility PDF-LEGIBILITY-U6-pool-PROD pass fail0 bound gate exit0 both copies, all 4 HADI_FEEDBACK pinned, neighbours unit-05 approved + unit-07 storyboard-v7 pinned + neighbours.txt both, deps ASSEMBLE-U6-ravi-REG6 + LEGIBILITY pool DONE, identical objective/source/scope/input_sha b68ea6a8 both sides, pri8, targets side-disjoint absent, mint_critique audit p0 clean both. Pass2 owed noema before CLAIMABLE.'
+  side: ravi
 history:
 - 2026-12-18T11:10:45+00:00 PLANNED->PENDING minted
 held_since: ''

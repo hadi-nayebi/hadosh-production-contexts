@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "TLDR-0608",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0607-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0607-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0607 blocked",
+  "enqueued_at": 1797592242.3490028
+ },
+ {
+  "job_id": "ENG-critique-11113663",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U6-ravi-R21.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-RAISE10-U6-ravi-R21",
+  "enqueued_at": 1797592297.5743632
+ },
+ {
+  "job_id": "ENG-critique-11113802",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-RAISE10-U6-noema-R21.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-RAISE10-U6-noema-R21",
+  "enqueued_at": 1797592298.8480759
+ },
+ {
+  "job_id": "TLDR-0602m",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U6-noema-R21.md",
+   "job_instances/PDF-RAISE10-U6-ravi-R21.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint PDF-RAISE10 U6 R21 pair (ravi+noema) REG6 blind input, pass1 clean, pass2 owed noema",
+  "enqueued_at": 1797592304.8590367
+ }
+]
