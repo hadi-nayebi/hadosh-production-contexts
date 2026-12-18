@@ -233,6 +233,12 @@ critique:
   verdict: clean
   note: 'pass1 remint: delete+remint of n-2722 pass2-flagged pre-TLDR-2016b copy; skill_path+skill_sha pinned at mint equal to noema pair copy, input_sha identical pair, same fill/objective/priority 30, C173 calibration; pass2 owed noema'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next2345
+  at: '2026-12-18T02:30:49+00:00'
+  verdict: flagged
+  note: 'pass2 noema targeted FLAGGED: PDF-PANEL-IMAGE-u4p2-P4-ravi-CAL2 pri30 C173 calibration remint; input_sha 047c6700 identical noema pair copy, source pins exact fresh, pass1 clean, no MISSING, BUT skill_sha 47434c0c59c6 does not match sha256 90398693e70a of landed skill file - D19 pin stale, stays PENDING, no CLAIMABLE flip faked; owner repin both copies to landed skill sha256 or delete+remint clean, then pass3; mint skill-pin gate must hash landed file'
+  side: noema
 minted_by: ravi
 history:
 - 2026-12-18T02:23:49+00:00 PLANNED->PENDING minted
