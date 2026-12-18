@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-noema-R33
 type_version: 13
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-FRESH-CHECK CONFIRMATION round R33, noema side, unit-06: D19 real-path confirmation (5/5 stars, graduation owed) - both sides lane-pair claim, same skill_sha pinned. Independently score
   PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf sha256 a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8 (never fresh-checked) against transcript and standards. Aspect A-635 class: beat codes visible,
@@ -111,12 +111,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: noema-pipeline-next0145
+claimed_at: '2026-12-18T05:58:14+00:00'
+maker_run: noema-pipeline-next0145
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T05:58:14+00:00'
+own_minutes: 10
+seal_output: plans/job_instances/PDF-FRESH-CHECK-U6-noema-R33/fresh_check_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8.md
 attempts: 0
 side: noema
 run_kind: test
@@ -170,6 +171,8 @@ critique:
 history:
 - 2026-12-18T05:48:53+00:00 PLANNED->PENDING minted
 - 2026-12-18T05:53:47+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0140
+- 2026-12-18T05:58:14+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0145 (pri1 blind D19 confirmation copy, checker not in chain_makers; no movable Ravi seal scan 280, PENDING RESPOND ravi-R14 already flagged)
+- 2026-12-18T05:58:14+00:00 CLAIMED->SUBMITTED output fresh_check_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8.md done 0.467 (standards 9 pass 11 fail 48 N/A, panels 5 pass 5 fail, report+note checks PASS locally, status done 14/30 weight1 verified, status checker only pdfscore-import local error)
 held_since: ''
 ---
 
