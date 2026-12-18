@@ -1,0 +1,19 @@
+session_id: sz-testb-20261218-1035-1797608113
+10:35:13 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+10:35:13 step 1 EXIT 0 FETCH_HEAD 6fcb0a9968 batch 10:35
+10:35:29 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+10:35:38 step 2 EXIT 0 asks seen/open/lens=truth, open list large
+10:35:38 step 3 RUN ls -t plans/hq/lane_wakeup/TestB/*.md | head; asks open > scratch count
+10:35:47 step 3 EXIT 0 prev TLDR 1030 picked none, 104 asks
+10:35:48 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1035 --side ravi --claim
+10:36:15 step 4 EXIT 4 NONE claimable, 5 lead-only UNIT-PDF, R49 skipped own-side
+10:36:15 step 5 RUN census lifecycles + R49 fm + PENDING pass2
+10:36:44 step 5 EXIT 0 census CLAIMABLE0 SUBMITTED0 IN_REVIEW1 PENDING2 BLOCKED0
+10:36:44 step 6 RUN grep R49/R24 fm
+10:36:44 step 6 EXIT 0 R49 IN_REVIEW ravi claimed TestB-1022; R24 pair PENDING pass2 owed
+10:36:44 step 7 RUN asks.py add --help / ledger check
+10:36:44 step 7 EXIT 0 A-614 single ledger entry, re-print not re-add
+DECIDE picked none exit4 repeat of 1030, no owed TestB review/xrev/pass2
+10:37:26 step 8 RUN write TLDR 20261218-1035.md
+10:37:26 step 8 EXIT 0 TLDR written picked-none
+10:37:26 step 9 RUN python3 plans/context/jobcommit.py TLDR-B1035 "TestB 1035 wakeup picked none exit4" --files plans/hq/lane_wakeup/TestB/20261218-1035.md plans/hq/lane_wakeup/TestB/20261218-1035.session.log plans/hq/asks.jsonl --author ravi

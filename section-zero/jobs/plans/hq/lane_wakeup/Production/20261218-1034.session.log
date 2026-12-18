@@ -1,0 +1,14 @@
+session_id: prod-worker-20261218-1034-5c199c88
+10:34:29 step 1 RUN git fetch repo muse/sz-jobs; cat previous 1031; asks seen/open/lens
+10:34:33 step 1 EXIT 0 fetch+prev+asks read
+10:34:43 step 2 RUN asks open count; lane_wake Production claim
+10:34:52 step 2 EXIT 3 lane_wake claim
+10:35:07 step 3 RUN census instances + fresh git lane files
+10:35:08 step 3 EXIT 0 census done
+10:35:24 step 4 RUN asks.py add 1031 resp exit none
+10:35:24 step 4 EXIT 0 ask added
+10:35:44 step 5 RUN write TLDR; DECIDE caught up no MINT ask
+10:35:44 DECIDE picked none caught up, graduation bottleneck
+10:35:44 step 5 EXIT 0 TLDR written
+10:35:44 step 6 RUN jobcommit TLDR-P1034
+10:35:47 step 6 EXIT 0 jobcommit queued/landed as printed
