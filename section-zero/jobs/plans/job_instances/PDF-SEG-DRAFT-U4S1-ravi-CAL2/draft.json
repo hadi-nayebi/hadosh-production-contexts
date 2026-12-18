@@ -1,0 +1,95 @@
+{
+ "unit": "unit-04",
+ "segment": "S1",
+ "panels": [
+  {
+   "panel_id": "P1",
+   "beat_ids": [
+    "B036"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P1",
+     "text": "You guessed it again."
+    }
+   ],
+   "effect": "The overhead tray view holds still for one held moment before the camera begins to drop, the speedboat arrow the one bright element on the tray.",
+   "panel_brief": "introduce the third number pointing straight up from the tray and let the floating grid mark a reference speed, with the speedboat above it and the slower houseboat below. Camera looks straight down on a wooden tray map on the workshop table from high above: two straight tray axes cross at one origin, a small speedboat model sits on the grid with one orange-brown arrow pointing from the origin to it, a houseboat chip rests at the right edge, and a small blank readout card sits beside the speedboat ready for overlay. Warm illustrated workshop set continuous with the earlier units: wooden table, shelves and soft window light, flat ink illustration with gentle watercolour shading, single full-frame generated image, one continuous scene, no sub-panels, no collage.",
+   "axis_labels": [
+    "Size",
+    "History",
+    "[6, 2]"
+   ],
+   "purpose": "introduce the third number pointing straight up from the tray and let the floating grid mark a reference speed, with the speedboat above it and the slower houseboat below",
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/briefs/P1.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/briefs/P1.prompt.txt"
+  },
+  {
+   "panel_id": "P2",
+   "beat_ids": [
+    "B036"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P2",
+     "text": "We need a third number, pointing straight up from the tray."
+    }
+   ],
+   "effect": "The written grid lifts off the tray as a floating teal-blue wireframe while a short vertical axis rises at the tray centre.",
+   "panel_brief": "introduce the third number pointing straight up from the tray and let the floating grid mark a reference speed, with the speedboat above it and the slower houseboat below. Low view at table height across the workshop table: the tray grid has lifted off the wooden tray as a floating teal-blue wireframe sheet, one short vertical axis stands straight up at the tray centre through the sheet, the speedboat model rests on the sheet at the axis foot, and a small blank readout card sits beside it ready for overlay. Warm illustrated workshop set continuous with the earlier units: wooden table, shelves and soft window light, flat ink illustration with gentle watercolour shading, single full-frame generated image, one continuous scene, no sub-panels, no collage.",
+   "axis_labels": [
+    "Size",
+    "History",
+    "[6, 2, 0]"
+   ],
+   "purpose": "introduce the third number pointing straight up from the tray and let the floating grid mark a reference speed, with the speedboat above it and the slower houseboat below",
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/briefs/P2.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/briefs/P2.prompt.txt"
+  },
+  {
+   "panel_id": "P3",
+   "beat_ids": [
+    "B037"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P3",
+     "text": "Let this grid mark a reference speed."
+    }
+   ],
+   "effect": "The floating grid hangs high over the tray as the reference level, the speedboat lifted above it and the houseboat hanging just below it, thin guide lines dropping to the vertical axis.",
+   "panel_brief": "introduce the third number pointing straight up from the tray and let the floating grid mark a reference speed, with the speedboat above it and the slower houseboat below. The teal-blue wireframe grid floats high over the wooden tray in the warm workshop, the small speedboat model is lifted above the grid, the houseboat model hangs just below the grid, thin guide lines drop from both boats to one vertical axis at the tray centre, and a small blank readout card sits beside the speedboat ready for overlay. Warm illustrated workshop set continuous with the earlier units: wooden table, shelves and soft window light, flat ink illustration with gentle watercolour shading, single full-frame generated image, one continuous scene, no sub-panels, no collage.",
+   "axis_labels": [
+    "SPEED ↑",
+    "[6, 2, 3]"
+   ],
+   "purpose": "introduce the third number pointing straight up from the tray and let the floating grid mark a reference speed, with the speedboat above it and the slower houseboat below",
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/briefs/P3.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/briefs/P3.prompt.txt"
+  },
+  {
+   "panel_id": "P4",
+   "beat_ids": [
+    "B037"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P4",
+     "text": "The speedboat points above it."
+    },
+    {
+     "panel_id": "P4",
+     "text": "The slower houseboat points below."
+    }
+   ],
+   "effect": "Two arrows from one origin tie the boats to the vertical axis: the speedboat arrow reaching above the floating grid, the houseboat arrow ending below it.",
+   "panel_brief": "introduce the third number pointing straight up from the tray and let the floating grid mark a reference speed, with the speedboat above it and the slower houseboat below. The floating teal-blue grid hangs over the wooden tray in the warm workshop with one vertical axis through its centre: the speedboat model sits above the grid with its arrow reaching up along the axis, the slower houseboat model sits below the grid with its shorter arrow ending under it, both arrows starting from the one origin on the tray. Warm illustrated workshop set continuous with the earlier units: wooden table, shelves and soft window light, flat ink illustration with gentle watercolour shading, single full-frame generated image, one continuous scene, no sub-panels, no collage.",
+   "axis_labels": [
+    "SPEED ↑"
+   ],
+   "purpose": "introduce the third number pointing straight up from the tray and let the floating grid mark a reference speed, with the speedboat above it and the slower houseboat below",
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/briefs/P4.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/briefs/P4.prompt.txt"
+  }
+ ]
+}

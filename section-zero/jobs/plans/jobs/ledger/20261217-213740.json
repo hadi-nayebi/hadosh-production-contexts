@@ -1,0 +1,46 @@
+[
+ {
+  "job_id": "TLDR-2128",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2128-resp.md",
+   "hq/lane_wakeup/Context/20261217-2128-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2128",
+  "enqueued_at": 1797561365.2546618
+ },
+ {
+  "job_id": "ENG-seal-21363179",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2.files/submit.md",
+   "job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2.md",
+   "job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/briefs/P1.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/briefs/P1.txt",
+   "job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/briefs/P2.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/briefs/P2.txt",
+   "job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/briefs/P3.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/briefs/P3.txt",
+   "job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/briefs/P4.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/briefs/P4.txt",
+   "job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 149,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-DRAFT-U4S1-ravi-CAL2, draft.j, P1.prompt., P1., P2.prompt., P2. +5 more",
+  "enqueued_at": 1797561392.6653655
+ }
+]

@@ -3811,3 +3811,8 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T02:33:47Z"}
 {"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T02:34:29Z"}
 {"ev": "lens", "job": "sz-dashboard-30min", "resp": "communication", "ts": "2026-12-18T02:34:29Z"}
+{"ev": "add", "id": "A-587", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "truth", "what": "check_types defects rose 4 to 5: SEG-DRAFT graduated_version 15 != ledger 18, plus PANEL-IMAGE 9!=11, LEGIBILITY unmarked, ASSEMBLE 12!=15, SEG-IMAGE 11!=12; sync all five marks", "evidence": "compute 21:31 fresh git b985acd75 stars 45=45 graduated 8; check-2131 5 DEFECT", "concept": "C237", "ts": "2026-12-18T02:36:52Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T02:36:57Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T02:36:57Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-18T02:37:19Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "communication", "ts": "2026-12-18T02:37:21Z"}
