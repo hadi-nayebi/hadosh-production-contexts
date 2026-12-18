@@ -1,0 +1,11 @@
+session_id: c0d9731d-b459-4c7f-93f5-e3985ead5b6b
+05:19:16 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP@v15 + prev TLDR 0516
+05:19:16 step 1 EXIT 0 remote head 0a0345badd
+05:19:16 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0518 --side ravi --claim
+05:19:36 step 2 EXIT 0 REVIEW PDF-SEG-CONTEXT-U11S5-noema-REG16 cross-review fallback, resp-debt 6, kill-scan x1
+05:19:36 DECIDE repeat of 0516 pick (still SUBMITTED, unstamped); rerun checks + sample claims fresh, worker does not stamp
+05:19:36 step 3 RUN jobs.py run-checks + read instance/deliverables/partner lifecycle
+05:20:08 step 3 EXIT 0 run-checks 2/2, 3 narrations verbatim grep=1 each, segments S5/S6 match, Purpose count 1, partner DONE wording-only diff
+05:20:08 step 4 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+05:21:06 step 4 EXIT 0 asks open 119 all REPEATED, lens allocation, repeat-pick covered by A-749/A-171 no new ask
+05:21:06 step 5 RUN write TLDR 20261218-0518.md + jobcommit TLDR-0518

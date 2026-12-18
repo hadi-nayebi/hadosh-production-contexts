@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "ESC-ALARM-N-2761-PIPELINE-NEXT0010",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73787.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-18 05:50 EST",
+  "enqueued_at": 1797589231.47001
+ },
+ {
+  "job_id": "TLDR-0518",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0518.md",
+   "hq/lane_wakeup/Context/20261218-0518.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 148,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0518 cross-review PDF-SEG-CONTEXT-U11S5-noema-REG16 evidence 2/2 checks 5 claims 0 wrong",
+  "enqueued_at": 1797589272.229974
+ },
+ {
+  "job_id": "TLDR-P0518",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0518.md",
+   "hq/lane_wakeup/Production/20261218-0518.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 57,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "production 0518 wakeup picked none caught up",
+  "enqueued_at": 1797589281.9213588
+ },
+ {
+  "job_id": "SWEEP-0522",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0518__context__0518.md",
+   "hq/team_ravi/testb-20261218-0519__testb__0519.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

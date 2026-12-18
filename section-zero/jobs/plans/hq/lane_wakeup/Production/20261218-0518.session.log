@@ -1,0 +1,37 @@
+session_id: prod-0518-92f5b39efeb5
+05:18:50 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+05:18:52 step 1 EXIT 0 
+05:18:52 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+05:18:52 step 2 EXIT 0 seen 
+05:18:52 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+05:18:52 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+05:18:52 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+05:18:52 step 4 EXIT 0 communication 
+05:19:04 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0518 --side ravi --run-kind production --claim
+05:19:13 step 5 EXIT 4 kill-scan undecided PDF-PANEL-IMAGE-U7S2P3-noema-REG1: side=noema scanner side=ravi past kill_at 2026-12-18T08:48:02+00:00 — owner side kills its own (r-1294) [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Prod
+05:19:36 step 6 RUN python3 -c 
+import glob,re,collections
+c=collections.Counter(); held=collections.Counter()
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read(4000)
+ if not re.search(r'^run_kind: production',t,re.M): continue
+ lc=re.search(r'^lifecycle: (\S+)',t,re.M); ty=re.search(r'^type_id: (\S+)',t,re.M)
+ if lc: c[lc.group(1)]+=1
+ if lc and lc.group(1)=='HELD' and ty: held[ty.group(1)]+=1
+print(dict(c)); print('HELD by type',dict(held))
+for i in ['PDF-SEG-CONTEXT-U11S5-noema-REG16','PDF-SEG-DRAFT-U7S1-noema-REG1']:
+ t=open(f'plans/job_instances/{i}.md').read(4000)
+ print(i, re.search(r'^lifecycle: .*',t,re.M).group(0), re.search(r'^claimed_by: .*',t,re.M).group(0) if re.search(r'^claimed_by: .*',t,re.M) else '')
+
+05:19:36 step 6 EXIT 1 Traceback (most recent call last):   File "<string>", line 13, in <module> AttributeError: 'NoneType' object has no attribute 'group' {} HELD by type {} PDF-SEG-CONTEXT-U11S5-noema-REG16 lifecycle: SUBMITTED  
+05:19:36 step 7 RUN ls plans/hq/lane_wakeup/Production/20261218-0110-resp.md plans/hq/lane_wakeup/Production/20261218-0223-resp.md plans/hq/lane_wakeup/Production/20261218-0446-resp.md
+05:19:36 step 7 EXIT 2 ls: cannot access 'plans/hq/lane_wakeup/Production/20261218-0110-resp.md': No such file or directory ls: cannot access 'plans/hq/lane_wakeup/Production/20261218-0223-resp.md': No such file or directory ls: cannot access 'plans/hq/lane_wakeup/Producti
+05:19:36 step 8 RUN git -C /home/hatch/workspace/section-zero/repo ls-tree --name-only FETCH_HEAD plans/hq/lane_wakeup/Production/20261218-0515.md plans/hq/lane_wakeup/Production/20261218-0515-resp.md plans/hq/lane_wakeup/Production/20261218-0510-resp.md
+05:19:36 step 8 EXIT 0 
+05:19:55 step 9 RUN python3 census production full-file
+05:19:55 step 9 EXIT 0 {'DONE': 266, 'REJECTED': 5, 'INVALIDATED': 10, 'HELD': 37, 'CANCELLED': 5} HELD {'PDF-ASSEMBLE': 9, 'PDF-PANEL-IMAGE': 18, 'PDF-SEG-IMAGE': 8, 'PDF-SEG-DRAFT': 2} PDF-SEG-CONTEXT-U11S5-noema-REG16 lifecycle SUBMITTED PDF-SEG-CONTEXT-U11S5-noema-REG1
+05:20:51 step 10 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp communication --concept C407 --what repair-0515-resp-stamp-2-xrev --evidence lane_wake0518-exit4-0515resp-exit-none-not-at-remote
+05:20:51 step 10 EXIT 0 A-776 
+05:21:21 DECIDE picked none caught up, capacity to cross-review per multitasking (b); no MINT ask, coverage complete
+05:21:21 step 11 RUN python3 plans/context/jobcommit.py TLDR-P0518 production-0518-wakeup --files plans/hq/lane_wakeup/Production/20261218-0518.md plans/hq/lane_wakeup/Production/20261218-0518.session.log plans/hq/asks.jsonl --author ravi
+05:21:21 step 11 EXIT 0 2026-12-18 05:21:21 QUEUED TLDR-P0518 catalog/done (rowless): production 0518 wakeup picked none caught up (3 files, depth 6) 
