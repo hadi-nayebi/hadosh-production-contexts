@@ -1,0 +1,44 @@
+[
+ {
+  "job_id": "TLDR-1642a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-2296.lock",
+   "hq/inbox_ravi/_alloc/r-2297.lock",
+   "hq/inbox_ravi/_alloc/r-2298.lock",
+   "hq/inbox_ravi/_alloc/r-2299.lock",
+   "hq/inbox_ravi/r-2296.md",
+   "hq/inbox_ravi/r-2297.md",
+   "hq/inbox_ravi/r-2298.md",
+   "hq/inbox_ravi/r-2299.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 16:40-16:44 structure+examples rulings r-2296..r-2299",
+  "enqueued_at": 1797630491.031746
+ },
+ {
+  "job_id": "TLDR-1643",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1643.md",
+   "hq/lane_wakeup/Context/20261218-1643.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1643 critique REG12 pass1 flagged git-oid pins",
+  "enqueued_at": 1797630504.4933045
+ }
+]
