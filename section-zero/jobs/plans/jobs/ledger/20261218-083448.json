@@ -1,0 +1,93 @@
+[
+ {
+  "job_id": "TLDR-0831",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0831-resp.md",
+   "hq/lane_wakeup/Context/20261218-0831-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-0831.md",
+   "hq/lane_wakeup/Context/20261218-0831.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 69,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 0831 picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0831",
+  "enqueued_at": 1797600751.3571398
+ },
+ {
+  "job_id": "TLDR-B0831",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0831.md",
+   "hq/lane_wakeup/TestB/20261218-0831.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 53,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0831 wakeup picked none exit4",
+  "enqueued_at": 1797600813.0615664
+ },
+ {
+  "job_id": "TLDR-P0832",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0832.md",
+   "hq/lane_wakeup/Production/20261218-0832.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production wakeup 0832 picked none caught up",
+  "enqueued_at": 1797600823.2662578
+ },
+ {
+  "job_id": "TLDR-0832",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0831-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0831-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "review-failed",
+  "what": "TestB response 0831 accept",
+  "enqueued_at": 1797600833.356604
+ },
+ {
+  "job_id": "SWEEP-0834",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0829-resp.md",
+   "hq/team_ravi/production-20261218-0832__production__0832.md",
+   "hq/team_ravi/testb-20261218-0831__testb__0831.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

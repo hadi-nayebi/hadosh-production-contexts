@@ -1,0 +1,10 @@
+session_id: prod-20261218-0832-c4
+08:32:16 step 1 RUN read OPS-LANE-WAKEUP v15 + previous Production 20261218-0829 wakeup/resp
+08:32:16 step 1 EXIT 0 previous picked none exit4 caught up, resp exit none routed (repeat class)
+08:33:00 step 2 RUN git fetch muse/sz-jobs; asks.py seen/open/lens --job sz-prod-lane-tldr
+08:33:00 step 2 EXIT 0 seen ok, open 131 A-123..A-849 all REPEATED, lens allocation; fetch shallow warning
+08:32:35 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0832 --side ravi --run-kind production --claim
+08:32:45 step 3 EXIT 4 NONE claimable, skipped PDF-PANEL-IMAGE-U7S2P3-noema-REG1 side noema; resp-debt 3 oldest 20261218-0110
+08:33:10 step 4 RUN census instances by run_kind/lifecycle + fresh git ls-tree 0826/0829
+08:33:26 step 4 EXIT 0 production DONE266 HELD37 claimable0 submitted0; test PENDING5 CLAIMABLE1(noema); SUBMITTED/IN_REVIEW 0; RAISE10-U7-ravi-R23 DONE (was IN_REVIEW 0829); 0826 resp landed ad6692b68c, 0829 TLDR/resp not in fresh git
+08:33:30 DECIDE picked none caught up, no new ask (A-849 covers resp exit-none class), capacity to graduation

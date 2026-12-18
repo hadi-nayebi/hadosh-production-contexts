@@ -1,0 +1,35 @@
+session_id: 71e3508c-2755-4cfc-918e-d4122a6178e8
+08:31:48 step 1 RUN cd ~/workspace/section-zero/polish && pwd && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py && date
+08:31:48 step 1 EXIT 0 polish dir, wakeup type and picker exist, stamp 20261218-0831
+08:32:00 step 2 RUN read OPS-LANE-WAKEUP.md v15 + plans/AGENTS.md + job_types/AGENTS.md
+08:32:00 step 2 EXIT 0 wakeup type v15 read; resp-debt escalation-only
+08:32:00 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:32:00 step 3 EXIT 0 FETCH_HEAD ad6692b68c batch 08:31:45
+08:32:17 step 4 RUN ls -t plans/hq/lane_wakeup/TestB/ | head -20; cat plans/hq/lane_wakeup/TestB/20261218-0828.md; echo ---RESP---; cat plans/hq/lane_wakeup/TestB/20261218-0828-resp.md
+08:32:17 step 4 EXIT 0 🎯 A-720 MINT · Mint ravi-side claimable PDF-chain test work for TestB or route UNIT-PDF mint-on-empty entries to a lane that fits · evidence TestB 0828 lane_wake REVIEW fallback on
+08:32:17 step 5 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+08:32:17 step 5 EXIT 0 communication
+08:32:22 step 6 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb-0831-asks.txt 2>&1; echo lines:$(wc -l < ~/workspace/scratch/testb-0831-asks.txt); head -5 ~/workspace/scratch/testb-0831-asks.txt; grep -c REPEATED ~/workspace/scratch/testb-0831-asks.txt || true; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+08:32:22 step 6 EXIT 0 allocation
+08:32:28 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0831 --side ravi --claim
+08:32:40 step 7 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED).
+08:32:48 step 8 RUN grep -l '^lifecycle: \(SUBMITTED\|IN_REVIEW\)' plans/job_instances/*.md 2>/dev/null | head -40; echo ---claimable---; grep -l '^lifecycle: CLAIMABLE' plans/job_instances/*.md 2>/dev/null | head -40; echo counts; grep -h '^lifecycle:' plans/job_instances/*.md 2>/dev/null | sort | uniq -c | sort -rn | head -20
+08:32:48 step 8 EXIT 0       1 lifecycle: CLAIMABLE
+08:32:53 step 9 RUN grep -l '^lifecycle: PENDING' plans/job_instances/*.md; date '+%H:%M:%S'
+08:32:53 step 9 EXIT 0 08:32:53
+08:33:01 step 10 RUN for f in plans/job_instances/PDF-LEGIBILITY-U*.md; do grep -q '^lifecycle: PENDING' $f && echo $f && grep -E '^(instance_id|lifecycle|held_on|claimed_by|deadline):' $f; done
+08:33:01 step 10 EXIT 1 claimed_by: ''
+08:33:10 DECIDE picked none is honest: lane_wake exit4, only CLAIMABLE is noema-side REG1 skipped, 5 UNIT-PDF mint entries lead-only, 0 SUBMITTED/IN_REVIEW owed, 5 PENDING legibility not offered as pass2; repeat A-720/A-37 not a new ask
+08:33:24 step 11 RUN python3 -c "
+import re
+t=open('plans/hq/lane_wakeup/TestB/20261218-0831.md').read(); L=t.splitlines()
+assert re.fullmatch(r'\[WAKEUP · TestB · MINIMAL\] 0831', L[0]), L[0]
+for p in ('picked','stamps','checks','commit','findings','session','history_read','actions','worker_session'):
+    assert sum(1 for x in L if re.match(r'^'+p+r':',x))==1, p
+assert 'stamps: handoff-free; claimed none · submitted none · own 2 min · wall 2 min' in L
+assert 'checks: 1/1 exit 0' in L and 'commit: queued TLDR-B0831' in L
+print('TLDR shape OK')
+"
+08:33:24 step 11 EXIT 0 TLDR shape OK
+08:33:28 step 12 RUN python3 plans/context/jobcommit.py TLDR-B0831 'TestB 0831 wakeup picked none exit4' --files plans/hq/lane_wakeup/TestB/20261218-0831.md plans/hq/lane_wakeup/TestB/20261218-0831.session.log --author ravi
+08:33:33 step 12 EXIT 0 2026-12-18 08:33:33 QUEUED TLDR-B0831 report/done: TestB 0831 wakeup picked none exit4 (3 files, depth 3)
