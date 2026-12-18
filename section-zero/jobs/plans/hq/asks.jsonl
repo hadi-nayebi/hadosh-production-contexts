@@ -5737,3 +5737,10 @@
 {"ev": "add", "id": "A-939", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "growth", "what": "stamp ravi cross-review of PDF-RAISE10-U8-noema-R26 IN_REVIEW (jobs.py review --by ravi-Production-agent) in Production resp, not route; close resp-debt 0110/0223/0446 and resolve R13 pass2 contradiction; production caught up so capacity to graduation", "evidence": "Production 1214 lane_wake exit 3 NONE claimable resp-debt 3 oldest 20261218-0110; census production DONE266 HELD37 claimable0; fresh 4d68e7cf72 n-2922 side_review yes U8-R26 IN_REVIEW, U7-ravi-R25 DONE, U7-noema-R25 CLAIMED, R13 pair PENDING", "concept": "C407", "ts": "2026-12-18T17:18:47Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T17:20:41Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T17:20:41Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T17:21:14Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T17:21:14Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T17:21:43Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T17:21:44Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T17:23:30Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T17:23:30Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T17:23:38Z"}

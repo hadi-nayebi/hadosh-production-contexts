@@ -1,0 +1,34 @@
+session_id: prod-worker-20261218-1220-c41f
+12:20:06 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/job_types/ops/OPS-LANE-RESPOND.md plans/job_types/lanes/RESPONSIBILITIES.md && cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+12:20:06 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read
+12:20:10 step 2 RUN ls -t plans/hq/lane_wakeup/Production | head -20; head previous wakeup/resp files
+12:20:10 step 2 EXIT 0 previous 1214 picked none, 1208-resp exit: none routed
+12:20:10 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 FETCH_HEAD
+12:20:13 step 3 EXIT 0 fresh d4dc4cca5cf9167aa508e2e498c66eb1f830f536 batch 12:19:18
+12:20:20 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+12:20:20 step 4 EXIT 0 seen; lens communication
+12:20:25 step 5 RUN git ls-tree FETCH_HEAD plans/job_instances grep RAISE10/R13 (wrong prefix)
+12:20:25 step 5 EXIT 0 empty, prefix is section-zero/jobs/plans/
+12:20:30 step 6 RUN git ls-tree --name-only FETCH_HEAD; git ls-tree -r grep U8-noema-R26/1214
+12:20:32 step 6 EXIT 0 U8 instance at section-zero/jobs/plans/job_instances/, 1214 not yet at remote head
+12:21:00 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1220 --side ravi --run-kind production --claim
+12:21:11 step 7 EXIT 3 NONE claimable, review instead PDF-RAISE10-U8-noema-R26, resp-debt 3 oldest 20261218-0110, kill-scan undecided U7-noema-R25 past kill_at owner-side
+12:21:20 step 8 RUN census python (first fm split) + fresh git grep + asks.py open --job sz-prod-lane-tldr
+12:21:21 step 8 EXIT 0 census script empty (fm split fault), FETCH_HEAD lost in parallel shell, asks 174 open 173 REPEATED oldest A-123 newest A-939
+12:21:30 step 9 RUN ls plans/job_instances; head PDF-RAISE10-U8-noema-R26.md
+12:21:30 step 9 EXIT 0 instance files local, type copy precedes instance fields
+12:21:40 step 10 RUN grep instance_id/lifecycle/claimed_by/side/run_kind on U8-R26, U7-R25 pair, R13 pair
+12:21:40 step 10 EXIT 0 U8-R26 IN_REVIEW noema, U7-noema-R25 CLAIMED, U7-ravi-R25 DONE, R13 pair PENDING
+12:21:50 step 11 RUN census python (exact --- fm bounds)
+12:21:50 step 11 EXIT 0 production DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted0; active test IN_REVIEW1 CLAIMED1 PENDING2
+12:22:01 step 12 RUN ls plans/hq/lane_wakeup/Production/20261218-1214* 20261218-1220*
+12:22:01 step 12 EXIT 0 1214 wake+resp+logs present, no 1220 files yet
+12:22:05 step 13 RUN cat plans/hq/lane_wakeup/Production/20261218-1214-resp.md
+12:22:05 step 13 EXIT 0 exit: none a1-a3 routed, cross-review routed not stamped
+12:22:18 step 14 RUN grep -r prod-worker-20261218-1220 plans/hq/lane_wakeup/Production/
+12:22:18 step 14 EXIT 1 session id unused, unique
+12:22:18 step 15 DECIDE picked none caught up, no new ask (A-939 repeated, never reword), actions stamp-not-route cross-review + resp-debt + R13
+12:22:30 step 16 RUN write 20261218-1220.md + 20261218-1220.session.log
+12:22:30 step 16 EXIT 0 files written
+12:22:40 step 17 RUN python3 plans/context/jobcommit.py TLDR-P1220 "Production 1220 wakeup picked none caught up" --files plans/hq/lane_wakeup/Production/20261218-1220.md plans/hq/lane_wakeup/Production/20261218-1220.session.log --author ravi
+12:22:57 step 17 EXIT 0 QUEUED TLDR-P1220 catalog/done rowless 2 files depth 3

@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "ENG-review-17224932",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-RAISE10-U8-noema-R26.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-RAISE10-U8-noema-R26",
+  "enqueued_at": 1797614570.8867772
+ },
+ {
+  "job_id": "TLDR-1219",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1218-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1218-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1218 accept",
+  "enqueued_at": 1797614572.8106859
+ },
+ {
+  "job_id": "TLDR-P1220",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1220.md",
+   "hq/lane_wakeup/Production/20261218-1220.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 53,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1220 wakeup picked none caught up",
+  "enqueued_at": 1797614577.6109047
+ }
+]
