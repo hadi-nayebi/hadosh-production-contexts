@@ -1,0 +1,15 @@
+session_id: sz-testb-20261218-1619-18c0a162
+16:19:27 step 1 RUN date; ls lane dir; read OPS-LANE-WAKEUP.md v15
+16:19:27 step 1 EXIT 0 stamp 1619, prev 1614 resp present, 1609 resp missing in listing
+16:19:27 step 2 RUN cat 20261218-1614.md and -resp.md
+16:19:27 step 2 EXIT 0 prior wake exit4 none claimable, resp-debt oldest 1603
+16:20:20 step 3 RUN git fetch muse/sz-jobs; asks seen/open/lens
+16:21:09 step 3 EXIT 0 fetch head 362f35d279, asks seen/open 120 open oldest A-37 age 613 runs, lens communication
+16:21:09 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1619 --side ravi --claim
+16:21:46 step 4 EXIT 4 NONE claimable: 5 UNIT-PDF mint-on-empty lead-only left, SKIPPED PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R ran-copy; resp-debt debt=1 oldest 20261218-1603
+16:21:46 DECIDE picked none exit4; repeat A-921 not reworded; no review/xrev/pass2 offered by picker
+16:22:54 step 5 RUN write TLDR 20261218-1619.md (picked none, streams, asks, lens, A-921 repeat)
+16:22:54 step 5 EXIT 0 TLDR written
+16:23:29 step 6 RUN OPS-LANE-WAKEUP deliverable1 check on 20261218-1619.md
+16:29:33 step 6 EXIT 0 deliverable1 check exit 0
+16:29:33 step 7 RUN jobcommit TLDR-B1619 --files TLDR session-log --author ravi
