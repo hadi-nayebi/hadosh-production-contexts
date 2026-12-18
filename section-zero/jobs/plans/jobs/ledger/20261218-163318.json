@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "TLDR-1630a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-2290.lock",
+   "hq/inbox_ravi/_alloc/r-2291.lock",
+   "hq/inbox_ravi/r-2290.md",
+   "hq/inbox_ravi/r-2291.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share two missed Hadi 16:07 direct-PDF messages r-2290 r-2291",
+  "enqueued_at": 1797629479.4974518
+ },
+ {
+  "job_id": "TLDR-1624",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1624.md",
+   "hq/lane_wakeup/Context/20261218-1624.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 66,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1624 fallback review REG11-R fifth wake",
+  "enqueued_at": 1797629500.111674
+ },
+ {
+  "job_id": "MINT-PDF-PANEL-IMAGE-U6S1P1-ravi-REG12",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG12.md"
+  ],
+  "deletes": [],
+  "lines_added": 283,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-PANEL-IMAGE-U6S1P1-ravi-REG12",
+  "enqueued_at": 1797629501.2176332
+ },
+ {
+  "job_id": "MINT-PDF-PANEL-IMAGE-U6S1P1-noema-REG12",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG12.md"
+  ],
+  "deletes": [],
+  "lines_added": 282,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-PANEL-IMAGE-U6S1P1-noema-REG12",
+  "enqueued_at": 1797629521.3366427
+ },
+ {
+  "job_id": "SWEEP-1633",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1621-resp.md",
+   "hq/team_ravi/context-20261218-1628__context__1628.md",
+   "hq/team_ravi/production-20261218-1628__production__1628.md"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
