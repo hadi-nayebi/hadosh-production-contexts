@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "ENG-seal-19552915",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U12S7-ravi-REG8.files/submit.md",
+   "job_instances/PDF-SEG-DRAFT-U12S7-ravi-REG8.md",
+   "job_instances/PDF-SEG-DRAFT-U12S7-ravi-REG8/briefs/P15.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U12S7-ravi-REG8/briefs/P15.txt",
+   "job_instances/PDF-SEG-DRAFT-U12S7-ravi-REG8/briefs/P16.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U12S7-ravi-REG8/briefs/P16.txt",
+   "job_instances/PDF-SEG-DRAFT-U12S7-ravi-REG8/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 72,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-DRAFT-U12S7-ravi-REG8, draft.j, P15.prompt., P15., P16.prompt., P16. +1 more",
+  "enqueued_at": 1797555330.9919481
+ },
+ {
+  "job_id": "ENG-seal-19561224",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U13S8-ravi-REG10.files/submit.md",
+   "job_instances/PDF-SEG-DRAFT-U13S8-ravi-REG10.md",
+   "job_instances/PDF-SEG-DRAFT-U13S8-ravi-REG10/briefs/P17.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U13S8-ravi-REG10/briefs/P17.txt",
+   "job_instances/PDF-SEG-DRAFT-U13S8-ravi-REG10/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-DRAFT-U13S8-ravi-REG10, draft.j, P17.prompt., P17., submit",
+  "enqueued_at": 1797555373.6598778
+ },
+ {
+  "job_id": "SWEEP-1956",
+  "author": "ravi",
+  "files": [
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

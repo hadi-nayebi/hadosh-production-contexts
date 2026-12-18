@@ -1,0 +1,44 @@
+{
+  "panels": [
+    {
+      "panel_id": "P15",
+      "beat_ids": [
+        "B102.2"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P15",
+          "text": "Every page ever written already holds the answers."
+        },
+        {
+          "panel_id": "P15",
+          "text": "Each word is the answer for the words before it."
+        }
+      ],
+      "purpose": "show every page ever written already holds the answers, each word the answer for the words before it, and that guessing the next word well means knowing how every word before it shapes the meaning",
+      "panel_brief": "show every page ever written already holds the answers, each word the answer for the words before it, and that guessing the next word well means knowing how every word before it shapes the meaning. One full-frame scene in a dark computer-space void: a long river of blank page sheets streams past from back to front, each sheet carrying rows of plain cream tiles with no marks on them, one tile near the front lighting warm as its turn comes while a fine thread reaches back from it to the tiles before it, single continuous scene, no sub-panels, no collage.",
+      "effect": "Blank page sheets stream past and one plain cream tile lights warm in turn, a fine thread reaching back from it to the earlier tiles.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U12S7-ravi-REG8/briefs/P15.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U12S7-ravi-REG8/briefs/P15.prompt.txt"
+    },
+    {
+      "panel_id": "P16",
+      "beat_ids": [
+        "B102.3"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P16",
+          "text": "And to guess the next word well, a model has to know how every word before it shapes the meaning."
+        }
+      ],
+      "purpose": "show every page ever written already holds the answers, each word the answer for the words before it, and that guessing the next word well means knowing how every word before it shapes the meaning",
+      "panel_brief": "show every page ever written already holds the answers, each word the answer for the words before it, and that guessing the next word well means knowing how every word before it shapes the meaning. One full-frame scene in a dark computer-space void: one row of plain cream tiles with no marks on them ends in an empty glowing blank tile that waits at the front, fine threads from every earlier tile leaning and converging toward the blank, the threads thickening where many tiles pull together, single continuous scene, no sub-panels, no collage.",
+      "effect": "Fine threads from every earlier plain cream tile lean and converge toward the empty glowing blank tile waiting at the end of the row.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U12S7-ravi-REG8/briefs/P16.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U12S7-ravi-REG8/briefs/P16.prompt.txt"
+    }
+  ]
+}
