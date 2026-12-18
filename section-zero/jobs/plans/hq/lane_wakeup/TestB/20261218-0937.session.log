@@ -1,0 +1,27 @@
+session_id: testb-worker-20261218-0937-a7c1
+09:37:42 step 1 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+09:37:42 step 1 EXIT 0 seen 
+09:37:42 step 2 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+09:37:42 step 2 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+09:37:42 step 3 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+09:37:42 step 3 EXIT 0 allocation 
+09:37:42 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0937 --side ravi --claim
+09:37:56 step 4 EXIT 0 kill-scan undecided PDF-PANEL-IMAGE-U7S2P3-noema-REG1: side=noema scanner side=ravi past kill_at 2026-12-18T14:32:48+00:00 — owner side kills its own (r-1294) [lane TestB] killed now: none · unlock
+09:38:04 step 5 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U6-noema-R46
+09:38:05 step 5 EXIT 0 check checklist exit 0 check pdf_binding exit 0 check render_width exit 0 check render_set exit 0 check font_binding exit 0 check hq_note exit 0 CHECKS GREEN 
+09:38:05 step 6 RUN ls -l plans/job_instances/PDF-LEGIBILITY-U6-noema-R46 plans/job_instances/PDF-LEGIBILITY-U6-noema-R46.files plans/job_instances/PDF-LEGIBILITY-U6-ravi-R46.files
+09:38:05 step 6 EXIT 0 plans/job_instances/PDF-LEGIBILITY-U6-noema-R46: total 392 -rw-rw---- 1 root nogroup   1904 Dec 18 09:34 checklist.json -rw-rw---- 1 root nogroup  10178 Dec 18 09:34 render-1.png -rw-rw---- 1 root nogroup 152868 Dec 18 09:34 render-2.png -rw-rw---- 1 root nogroup 152677 Dec 18 09:34 render-3.png -rw
+09:38:05 step 7 RUN cat plans/job_instances/PDF-LEGIBILITY-U6-noema-R46.files/submit.md
+09:38:05 step 7 EXIT 0 instance: PDF-LEGIBILITY-U6-noema-R46 result: submitted fail_count: 0 verdict: pass  LEGIBILITY U6 R46 noema side executed main-pipeline after claim-expiry revive, renders read cold at width 400 (4 pages, cover score withheld): 10/10 lettered panels pass, 0 silent, captions legible at phone size dar
+09:38:05 step 8 RUN cat plans/job_instances/PDF-LEGIBILITY-U6-noema-R46/checklist.json
+09:38:05 step 8 EXIT 0 {  "pdf_sha": "10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb",  "reader_run": "noema-pipeline-next0695",  "render_width_px": 400,  "measure_method": "text-operators",  "panels": [   {    "panel_id": "S1:P1",    "verdict": "pass",    "rule": "V43",    "fix_type": "PDF-ASSEMBLE",   
+09:38:13 step 9 RUN cat plans/job_instances/PDF-LEGIBILITY-U6-ravi-R46.files/submit.md
+09:38:13 step 9 EXIT 0 instance: PDF-LEGIBILITY-U6-ravi-R46 result: legibility checklist 10/10 pass at render_width_px 400, measure_method text-operators, smallest caption font 12pt PatrickHand-Regular, caption_px 8.06 (12*400/595.44), normalised 21.76 >= V43 min_caption_px 9; renders read, captions dark on white below pa
+09:38:13 step 10 RUN grep -E ^(lifecycle|claimed_by|side_review|reviewed|input_sha|type_version): plans/job_instances/PDF-LEGIBILITY-U6-noema-R46.md plans/job_instances/PDF-LEGIBILITY-U6-ravi-R46.md
+09:38:13 step 10 EXIT 0 plans/job_instances/PDF-LEGIBILITY-U6-noema-R46.md:type_version: 17 plans/job_instances/PDF-LEGIBILITY-U6-noema-R46.md:lifecycle: IN_REVIEW plans/job_instances/PDF-LEGIBILITY-U6-noema-R46.md:claimed_by: noema-pipeline-next0695 plans/job_instances/PDF-LEGIBILITY-U6-noema-R46.md:input_sha: 69e0efaf5b6
+09:38:13 step 11 RUN sha256sum plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf
+09:38:13 step 11 EXIT 0 10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb  plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf 
+09:38:13 step 12 RUN pdfinfo plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf
+09:38:13 step 12 EXIT 0 Creator:         plans/core/pdf/build_unit_pdf.py Producer:        matplotlib pdf backend Custom Metadata: no Metadata Stream: no Tagged:          no UserProperties:  no Suspects:        no Form:            none JavaScript:      no Pages:           4 Encrypted:       no Page size:       595.44 x 841
+09:38:58 DECIDE cross-review evidence supports yes: checks 6/6, partner identical pass, sha/pages/caption sampled true, render-2 captions legible
+09:38:58 step 13 RUN python3 plans/context/jobcommit.py TLDR-B0937 cross-review-evidence --files plans/hq/lane_wakeup/TestB/20261218-0937.md plans/hq/lane_wakeup/TestB/20261218-0937.session.log --author ravi

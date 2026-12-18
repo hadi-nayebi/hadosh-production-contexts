@@ -1,0 +1,17 @@
+session_id: 70eb4ef3-99c9-446d-882c-4e6eb384e4e4
+09:36:07 step 0 RUN date/uuid/ls previous Production wakeup files; read OPS-LANE-WAKEUP v15
+09:36:07 step 0 EXIT 0 stamp 20261218-0935; previous wake 20261218-0932 with resp exit:none
+DECIDE picked-none shape if lane_wake exit 3; no duplicate ask for repeated resp flaw
+09:36:26 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+09:36:26 step 1 EXIT 0 fresh git 13b7058320fd; 0932 TLDR+log landed, no 0932 resp, 0928 resp landed
+09:36:26 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0935 --side ravi --run-kind production --claim
+09:36:38 step 2 EXIT 3 NONE claimable; resp-debt 3 oldest 20261218-0110; kill-scan undecided PDF-PANEL-IMAGE-U7S2P3-noema-REG1 noema side past kill_at
+09:37:31 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open --job sz-prod-lane-tldr; lens --job sz-prod-lane-tldr --next
+09:37:31 step 3 EXIT 0 seen ok; open 140 (139 REPEATED, oldest A-123); lens communication
+09:37:31 step 4 RUN census production/test lifecycle + fresh git ls-tree Production + inspect SUBMITTED/CLAIMED/PENDING instances
+09:37:31 step 4 EXIT 0 production DONE266 HELD37 claimable0 submitted0; test CLAIMED1 SUBMITTED1 PENDING3 IN_REVIEW0
+DECIDE no new ask: 0932 resp exit:none is same flaw as A-868, repeated ask not reworded
+09:37:43 step 5 RUN write TLDR 20261218-0935.md + critique shape twice
+09:37:43 step 5 EXIT 0 TLDR written; picked-none stamps/checks/commit coherent
+09:37:43 step 6 RUN python3 plans/context/jobcommit.py TLDR-P0935 "Production wakeup 0935 picked none caught up" --files plans/hq/lane_wakeup/Production/20261218-0935.md plans/hq/lane_wakeup/Production/20261218-0935.session.log plans/hq/asks.jsonl --author ravi
+09:37:47 step 6 EXIT 0 jobcommit queued TLDR-P0935 (see TLDR commit line)

@@ -5391,3 +5391,7 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T14:37:42Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T14:38:04Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T14:38:04Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T14:39:20Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T14:39:20Z"}
+{"ev": "add", "id": "A-870", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "allocation", "what": "S1/S2/S6 red claimable r0/n1 claimed 0/1 run 1 review 0/0, wait 27m vs work 3m/star, 35 waits over 30m, ledger behind 1: mint owed LANE-WAKEUP/LANE-RESPOND/RAISE10/UNIT-PDF/APPLY/FINAL100/STAMP80 copies both sides, cut cross-review gap, close or answer designs, reconcile ledger", "evidence": "compute 09:31 git 7020bc5c75 stars52 instances53 grad9 held43 blocked0 escalated0 reservoir51 picked11/60m 2/15m run1 review0 queue0", "concept": "C147", "ts": "2026-12-18T14:39:33Z"}
+{"ev": "add", "id": "A-871", "job": "sz-ctx-lane-tldr", "kind": "NOEMA", "resp": "allocation", "what": "Kill-scan undecided PDF-PANEL-IMAGE-U7S2P3-noema-REG1 past kill_at 2026-12-18T14:32:48+00:00: noema side kills its own (r-1294), still CLAIMED at Context 0937 pick", "evidence": "Context 0937 lane_wake kill-scan undecided PDF-PANEL-IMAGE-U7S2P3-noema-REG1 side=noema scanner side=ravi past kill_at 2026-12-18T14:32:48+00:00, census CLAIMED 1 IN_REVIEW 1 CLAIMABLE 0", "concept": "C110", "ts": "2026-12-18T14:39:38Z"}
