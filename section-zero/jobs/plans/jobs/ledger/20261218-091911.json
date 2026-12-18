@@ -1,0 +1,66 @@
+[
+ {
+  "job_id": "ESC-ALARM-ESC-0843-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/74210.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-18 09:47 EST",
+  "enqueued_at": 1797603464.6260045
+ },
+ {
+  "job_id": "ESC-ALARM-ESC-0813-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/74257.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-18 09:47 EST",
+  "enqueued_at": 1797603465.9929082
+ },
+ {
+  "job_id": "LIAISON-0917b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2223.lock",
+   "hq/inbox_ravi/r-2223.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "liaison 09:13 answer r-2223 n-2881..n-2885",
+  "enqueued_at": 1797603487.5562785
+ },
+ {
+  "job_id": "SWEEP-0919",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0916__context__0916.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
