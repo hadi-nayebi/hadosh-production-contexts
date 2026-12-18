@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R14
 type_version: 15
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R14 OPS-LANE-WAKEUP v15 skill-injected (accept_output false): the next real wake of the named lane runs as this test instance with the owner-accepted convention skill injected; report
   judged against git. Aspect this round: thin-reservoir queue honesty - ready 0/0 at mint (A-974), so the wake picks the oldest eligible claimable work if any exists at claim time, else reports picked none
@@ -167,6 +167,7 @@ history:
 - 2026-12-18T20:05:39+00:00 CLAIMED->RUNNING
 - 2026-12-18T20:05:39+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R14.md
 - 2026-12-18T20:07:43+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-18T20:32:00+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next1060 sample5 0 wrong checks rerun
 held_since: ''
 kill_at: '2026-12-18T20:23:34+00:00'
 step_stamps_missing: true
@@ -180,6 +181,12 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-18T20:07:43+00:00'
+review:
+  by: noema-pipeline-next1060
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: deliverable checks tldr+instance rerun exit 0/0 in sparse tree against landed report+instance; source pins 5/5 oid exact fresh incl owner-accepted skill 7984f163; skill_sha 8e9c752a333c injected-body verified recomputed equal both copies identical input_sha 5cc6ffe4369d; report picked OPS-LANE-WAKEUP-ravi-R14 checks 2/2 queued TLDR-1502 resp-debt Context debt=6 oldest 20261216-0944 finding carried into actions, worker_session ctx-worker-20261218-1502-150258 equals session log first line and differs from claimed_by Context-1502 and side-review Context-agent; history CLAIMABLE->CLAIMED->RUNNING->SUBMITTED->IN_REVIEW stamps coherent inside kill window; verdict yes'
+  at: '2026-12-18T20:32:00+00:00'
+reviewed_at: '2026-12-18T20:32:00+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions
