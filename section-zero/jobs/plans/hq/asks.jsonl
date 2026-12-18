@@ -4966,3 +4966,6 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T11:47:08Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T11:47:23Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T11:47:23Z"}
+{"ev": "add", "id": "A-811", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0644 resp (exit: none, a1-a3 routed Ravi-main, no lesson/diagnosis) and close resp-debt 20261218-0110/0223/0446; paired resp exit pass+lesson or fail+diagnosis, gates exit 0", "evidence": "Production 0647 lane_wake exit 3 NONE claimable, resp-debt 3 oldest 20261218-0110; 0644 resp exit none routed; census production DONE266 HELD37 claimable0 submitted0; both ASSEMBLE U7 REG7 copies DONE at fresh a3305a4d3803; same class A-766..A-809", "concept": "C407", "ts": "2026-12-18T11:48:07Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T11:48:39Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T11:48:39Z"}
