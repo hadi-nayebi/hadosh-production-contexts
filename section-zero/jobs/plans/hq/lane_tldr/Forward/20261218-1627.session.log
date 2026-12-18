@@ -1,0 +1,8 @@
+session_id: fwd1627-20261218-picked-none-claimable0
+lane: Forward side: noema worker: Forward-1627
+RUN sync.py exit 0 quota remaining 4992/5000 head ab15d19f0db9bda3854cfe846d89849d547b2c5b compare vs 1624 head 3 commits 8 files 1 instance changed PENDING
+RUN fetch2.py exit 0 n-2982/n-2983/star_holds read; PIPELINE claimable 0 noema-builder 0 queued 11; prev 1624 landed; resp 1624/1621 404; zero pdf in diff
+DECIDE picked none: sole new instance REG18-R PENDING pass2 owed Ravi before CLAIMABLE per n-2982; no manual claim, no mint, no side:ravi, no RAISE10
+DECIDE direct-PDF watch: none landed, cold-score owed to main/responder when Ravi drops path+sha256
+SKIP synced lane_wake.py/jobs.py execution; claimability triangulated from landed PIPELINE + diff + n-2982/n-2983 scans
+BLOCKED none
