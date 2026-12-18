@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261218-1429-ea49202d
+14:29:49 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+14:29:52 step 1 EXIT 0 fresh head 9dc30631e9
+14:29:52 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+14:29:52 step 2 EXIT 0 asks seen
+14:29:52 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+14:29:53 step 3 EXIT 0 asks open 135 lines
+14:29:53 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+14:29:53 step 4 EXIT 0 lens communication
+14:29:58 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1429 --side ravi --claim
+14:30:09 step 5 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-L
+14:30:28 step 6 RUN ls plans/hq/lane_wakeup/Context/20261218-1427* ; grep -oE 'A-[0-9]+' ~/workspace/scratch/ctx-1429-open.txt | sort -u -t- -k2 -n | tr '\n' ' '
+14:30:28 step 6 EXIT 0 resp-debt and open asks checked
+14:30:28 DECIDE picked none exit4; reuse A-962/A-852, no new duplicate asks
+14:30:43 step 7 RUN python3 write TLDR 20261218-1429.md from pick/open outputs
+14:30:43 step 7 EXIT 0 TLDR written
+14:30:50 step 8 RUN python3 plans/context/jobcommit.py TLDR-1429 "Context wakeup 1429 picked none exit4" --files plans/hq/lane_wakeup/Context/20261218-1429.md plans/hq/lane_wakeup/Context/20261218-1429.session.log --author ravi
+14:30:51 step 8 EXIT 0 queued TLDR-1429

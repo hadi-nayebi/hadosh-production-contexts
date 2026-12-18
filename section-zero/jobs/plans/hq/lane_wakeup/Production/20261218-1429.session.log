@@ -1,0 +1,16 @@
+session_id: prod-worker-02ac6b4781ae
+14:29:19 step 1 RUN date; ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/job_types/ops/OPS-LANE-RESPOND.md
+14:29:19 step 1 EXIT 0
+14:29:45 step 2 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs; git log -1 FETCH_HEAD
+14:29:47 step 2 EXIT 0 fresh 9dc30631e929 (first fetch attempt 128 shallow-file race, retry exit 0)
+14:29:51 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open > scratch; lens --next
+14:29:51 step 3 EXIT 0 open 181 lines A-123..A-976; lens communication
+14:29:57 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1429 --side ravi --run-kind production --claim
+14:30:07 step 4 EXIT 4 NONE claimable, SKIPPED noema-REG11-R side noema != ravi, resp-debt 3 oldest 0110
+14:30:28 step 5 RUN python3 census production/IN_REVIEW/SUBMITTED/R28/REG11 from instance front matter; ls resp-debt stamps; grep 1426-resp exit
+14:30:29 step 5 EXIT 0 production DONE266 HELD37 claimable0 submitted0; IN_REVIEW only ravi-REG11 test; 1426-resp exit: none a1-a5 routed
+14:30:34 DECIDE picked none exit4 is caught-up not mint fault: production claimable0, HELD37 calibration holds; no new ask, A-949/A-976 already open
+14:30:34 DECIDE no ravi xrev/pass2 owed: REG11-R side noema, ravi-REG11 waits Noema, R28 pass2 is non-minting Noema
+14:30:40 step 6 RUN write 20261218-1429.md + session log
+14:30:40 step 6 EXIT 0
+14:30:52 step 7 RUN python3 plans/context/jobcommit.py TLDR-P1429 wakeup --files plans/hq/lane_wakeup/Production/20261218-1429.md plans/hq/lane_wakeup/Production/20261218-1429.session.log plans/hq/asks.jsonl --author ravi
