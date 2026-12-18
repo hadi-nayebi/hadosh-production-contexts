@@ -104,7 +104,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U7S1-noema-REG9
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG9 (graduated PDF-SEG-IMAGE re-tested at the current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Clean
   remint of REG4 (A-485): the REG4 ravi copy sealed SUBMITTED while its deliverables were absent from git (orphan seal, REJECTED 2026-12-17T21:36:42Z) and the unclaimed noema copy was deleted; this round
@@ -184,8 +184,15 @@ critique:
   verdict: clean
   note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): A-485 clean remint of REG4 orphan seal (ravi REJECTED, noema deleted unclaimed MINTPDF2-1749); pair input_sha 18192c3c identical to REG4 (same input by design); source = DONE PDF-SEG-DRAFT-U7S1-ravi-R4 draft.json + DONE finished plates PDF-PANEL-IMAGE-U7S1P1-ravi-R2/P2-ravi-R3 png+provenance + unit-07 transcript + standards, git-blob pinned; depends_on names all three producers; aspect = atomic seal (pages.json+submit land with seal); type v12 current; targets side-disjoint; minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next1852
+  at: '2026-12-18T00:00:58+00:00'
+  verdict: clean
+  note: 'pass2 noema other side answering r-2038 (minted_by ravi routing A-519 accepted): pair identical input_sha, pass1 clean audit findings [], sources sha-match/producers DONE/held empty per Ravi critique evidence r-2038 verified pair input_sha + lifecycle PENDING fresh targeted, targets side-disjoint, current type version; readiness flip PENDING->CLAIMABLE inputs ready'
+  side: noema
 history:
 - 2026-12-17T22:49:38+00:00 PLANNED->PENDING minted
+- 2026-12-18T00:00:58+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1852 answering r-2038
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

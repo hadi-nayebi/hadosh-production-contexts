@@ -71,10 +71,10 @@ deliverables:
 hadi_verdict: false
 git_schema: {}
 written_by: Ravi
-reviewed_by: ''
+reviewed_by: noema-pipeline-next1852
 instance_id: OPS-LANE-RESPOND-ravi-R5-R
 type_version: 15
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R5 OPS-LANE-RESPOND v15 (accept_output false), ravi side: respond to the Execute wakeup report produced by OPS-LANE-WAKEUP-noema-R1 (plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R1.md);
   response judged against git. Clean remint of the deleted copy whose target_files named the noema copy''s outputs (C13/C17, audit A-467); same input as DONE pair OPS-LANE-RESPOND-noema-R5-R, own response
@@ -151,6 +151,7 @@ history:
 - 2026-12-17T23:40:56+00:00 CLAIMABLE->CLAIMED by Context-1840
 - 2026-12-17T23:45:26+00:00 CLAIMED->RUNNING
 - 2026-12-17T23:45:26+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-ravi-R5-resp.md
+- 2026-12-18T00:00:58+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next1852 sample5 0 wrong (re stem TEST-OPS-LANE-WAKEUP-noema-R1, picked OPS-LANE-WAKEUP-noema-R1 v14, tldr_commit queued TLDR-P0116, decision accept/flow none consistent, a1/a2 = 2 actions in report, findings F1-F5 routed; resp+report present in git, maker Context-1840 non-maker)
 - 2026-12-17T23:47:39+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 kill_at: '2026-12-18T00:00:56+00:00'
 seal_output: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-ravi-R5-resp.md

@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U8-noema-REG6
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REG6 PDF-ASSEMBLE v15 blindness re-render of unit-08 (noema side, accept_output false): re-assemble the exact input of PDF-ASSEMBLE-U8-ravi-REG5 (same depends_on, segments_file, pages_files,
   score_source_json pin, caption_font PatrickHand-Regular V44) with v15 build_unit_pdf.py, which renders ''score/changes/gaps: withheld'' on the cover; the pinned score stays only in record_file (score_source
@@ -172,10 +172,11 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: noema-pipeline-next1852
+claimed_at: '2026-12-18T00:00:58+00:00'
+done_at: '2026-12-18T00:00:58+00:00'
+own_minutes: 12
+seal_output: unit-08.pdf
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -219,7 +220,7 @@ completes_star_pair: pairs PDF-ASSEMBLE-U8-ravi-REG6 (same input/version v15 bot
 hadi_verdict: false
 held_minutes: 0
 held_since: ''
-maker_run: ''
+maker_run: noema-pipeline-next1852
 input_sha: 55fc09f1f729c23cf89d44c157829d30b9466ead
 critique:
 - pass: 1
@@ -236,6 +237,9 @@ critique:
   side: noema
 history:
 - 2026-12-17T21:14:47+00:00 PLANNED->PENDING minted
+- 2026-12-18T00:00:58+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1629
+- 2026-12-18T00:00:58+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next1852 (clean CLAIMABLE Noema pri5 copy)
+- 2026-12-18T00:00:58+00:00 CLAIMED->SUBMITTED output unit-08.pdf pdf_sha 477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9 (built locally build_unit_pdf.py pinned inputs, deterministic identical sha256 ravi pair, assembled --refuse-maker-score PASS scene-lines PASS panel-map PASS sole PatrickHand-Regular emb/sub yes 5p 15 panels S1-S6)
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
