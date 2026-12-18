@@ -5406,3 +5406,9 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T14:44:33Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T14:44:34Z"}
 {"ev": "add", "id": "A-874", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side instance write omits instance_id/type_id; write() now refuses blank identity on lifecycle fm (GAPS-0936 row 44)", "evidence": "LIFECYCLE_GAPS row 44; census 1104 both present 1104/1104; jobs selftest 698/698", "concept": "C110", "ts": "2026-12-18T14:44:38Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T14:44:52Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T14:44:52Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T14:44:54Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-18T14:44:54Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T14:45:17Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T14:45:17Z"}
