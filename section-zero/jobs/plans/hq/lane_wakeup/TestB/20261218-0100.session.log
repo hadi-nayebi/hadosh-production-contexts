@@ -1,0 +1,19 @@
+session_id: TestB-0100-10cae494
+01:00:35 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+01:00:39 step 1 EXIT 0 fetch done
+01:00:39 step 2 RUN read OPS-LANE-WAKEUP.md v15 + prev TLDR 0055
+01:00:39 step 2 EXIT 0 type+prev read
+01:00:44 step 3 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+01:00:45 step 3 EXIT 0 asks read
+01:00:50 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0100 --side ravi --claim
+01:01:07 step 4 EXIT 0 lane_wake claim
+01:01:11 step 5 RUN read instance+deliverables+partner+type PDF-FRESH-CHECK v13
+01:01:27 step 5 EXIT 0 instance/report/partner read done .467 vs .536
+01:01:27 step 6 RUN sha256sum pdf + pdftotext + render pages + jobs.py run-checks PDF-FRESH-CHECK-U6-noema-R33
+01:03:22 step 6 EXIT 0 sha match, pages viewed, checks 4/4 green, images 355x200
+01:03:22 step 7 RUN lifecycle scan owed reviews/pass2
+01:03:22 step 7 EXIT 0 scan done
+01:04:19 step 8 RUN write TLDR 20261218-0100.md with open asks
+01:04:19 step 8 EXIT 0 TLDR written
+01:04:27 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0100 --files TLDR+session log --author ravi
+01:04:36 step 9 EXIT 0 QUEUED TLDR-B0100 depth 1

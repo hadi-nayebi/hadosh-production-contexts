@@ -202,6 +202,13 @@ critique:
   note: audit HELD p2 clean exit0; read instance+partner noema-R20 same before PDF sha 67757ff5; dep PDF-STAMP80-U10-ravi-R20 HELD, fresh-check R21 DONE 0.786 raw<80, legibility R22 DONE fail_count 0, feedback file absent, allowed_pages all/item-1 pre-stamp placeholders; cannot run as minted until stamp chain live on raised sha and Hadi feedback lands
   side: ravi
   pass2_by_fallback: true
+- pass: 4
+  by: Production
+  at: '2026-12-18T06:03:46+00:00'
+  verdict: flagged
+  note: audit HELD p3 clean exit0; 10/10 source pins match, before sha256 67757ff5 matches objective, scene-lines PASS exit0; dep PDF-STAMP80-U10-ravi-R20 HELD, fresh-check R21 DONE done 0.786 raw<80, legibility R22 DONE, feedback file HADI_FEEDBACK_PDF-STAMP80-U10-ravi-R20.md absent, allowed_pages all/item-1 pre-stamp placeholders, panel_map.json not pre-created and target_paths [] vs type step1 nulls+target_paths; cannot run until stamp chain live on raised sha>=80 with Hadi feedback landed (A-641 pair)
+  side: ravi
+  pass2_by_fallback: true
 held_count: 2
 history:
 - 2026-12-17T22:12:39+00:00 PLANNED->HELD minted

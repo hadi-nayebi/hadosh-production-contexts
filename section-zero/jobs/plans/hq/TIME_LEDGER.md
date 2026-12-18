@@ -2633,3 +2633,43 @@ Wall clock 963.0 min · main active 427.9 min · 836 turns.
 Spiral 7.2 min; top: Audio gate / ear checks / live audio 4.8 min, Unit PDFs (Unit 6/7 panels, arrows) 2.5 min, Noema channel (Drive/git/email/approval cards) 1.2 min.
 Biggest sinks: CATALOG · delivery: sz-tldr-5min 94.4 min; REPORTING · delivery: sz-dashboard-30min 55.2 min; FILM · Audio gate / ear checks / live audio 51.4 min.
 Worker minutes (parallel, not main time): none.
+
+### Last hour (manifesto 2026-12-18 01:04) — 2026-12-18 00:04 – 01:04 EST
+
+Wall clock 60.0 min · main active 29.2 min · 79 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 6.1 | 10.2 | 21.0 |
+| FILM | 2.1 | 3.5 | 7.3 |
+| SYSTEM | 5.2 | 8.7 | 17.9 |
+| SUPERVISE | 2.4 | 4.0 | 8.2 |
+| COMMS-PLUMBING | 0.7 | 1.1 | 2.2 |
+| REPORTING | 12.7 | 21.1 | 43.5 |
+| SIDE-QUEST | 0.0 | 0.0 | 0.0 |
+| SPIRAL | 0.0 | 0.0 | 0.0 |
+| IDLE | 30.8 | 51.4 | — |
+
+Spiral 0.0 min; top: none.
+Biggest sinks: SYSTEM · System: pusher / queue / cron repair / dashboard build 5.2 min; REPORTING · (none) 5.0 min; CATALOG · delivery: sz-tldr-5min 4.2 min.
+Worker minutes (parallel, not main time): none.
+
+### Day (manifesto 2026-12-18 01:04) — 2026-12-17 08:00 – 01:04 EST
+
+Wall clock 1024.0 min · main active 457.5 min · 916 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 100.5 | 9.8 | 22.0 |
+| FILM | 96.3 | 9.4 | 21.1 |
+| SYSTEM | 20.1 | 2.0 | 4.4 |
+| SUPERVISE | 37.5 | 3.7 | 8.2 |
+| COMMS-PLUMBING | 11.0 | 1.1 | 2.4 |
+| REPORTING | 152.0 | 14.8 | 33.2 |
+| SIDE-QUEST | 32.8 | 3.2 | 7.2 |
+| SPIRAL | 7.2 | 0.7 | 1.6 |
+| IDLE | 566.5 | 55.3 | — |
+
+Spiral 7.2 min; top: Audio gate / ear checks / live audio 4.8 min, Unit PDFs (Unit 6/7 panels, arrows) 2.5 min, Noema channel (Drive/git/email/approval cards) 1.2 min.
+Biggest sinks: CATALOG · delivery: sz-tldr-5min 98.7 min; REPORTING · delivery: sz-dashboard-30min 57.9 min; FILM · Audio gate / ear checks / live audio 52.4 min.
+Worker minutes (parallel, not main time): none.

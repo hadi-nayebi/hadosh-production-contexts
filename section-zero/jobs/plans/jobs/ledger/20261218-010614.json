@@ -1,0 +1,108 @@
+[
+ {
+  "job_id": "TLDR-B0100",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0100.md",
+   "hq/lane_wakeup/TestB/20261218-0100.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 114,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0100 cross-review PDF-FRESH-CHECK-U6-noema-R33 evidence, already DONE yes by Production",
+  "enqueued_at": 1797573869.753128
+ },
+ {
+  "job_id": "TLDR-P0102",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0102.md",
+   "hq/lane_wakeup/Production/20261218-0102.session.log",
+   "job_instances/PDF-APPLY-U10-ravi-R20.md"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0102 critique pass4 flagged PDF-APPLY-U10-ravi-R20, production caught up",
+  "enqueued_at": 1797573870.2347958
+ },
+ {
+  "job_id": "MINT-OPS-LANE-WAKEUP-noema-R10",
+  "author": "noema",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-noema-R10.md"
+  ],
+  "deletes": [],
+  "lines_added": 191,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  OPS-LANE-WAKEUP-noema-R10",
+  "enqueued_at": 1797573888.6390142
+ },
+ {
+  "job_id": "TLDR-0101",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0100-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0100-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0100 accept",
+  "enqueued_at": 1797573910.1574254
+ },
+ {
+  "job_id": "MANIFESTO-0105",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/TIME_LEDGER_HISTORY.jsonl",
+   "hq/asks.jsonl",
+   "hq/team_ravi/manifesto-20261218-0105__manifesto__0105.md",
+   "jobs/ctx/MANIFESTO-0105.md",
+   "manifesto/20261218-01.md"
+  ],
+  "deletes": [],
+  "lines_added": 101,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 01:00 stars46 DONE704 BLOCKED0 seal-unblock A-666",
+  "enqueued_at": 1797573914.6241267
+ },
+ {
+  "job_id": "TLDR-0100b",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-noema-R10.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint OPS-LANE-WAKEUP-noema-R10 pair identical input_sha for ravi-R10 (A-663) + pass1 ravi clean; RESPOND R14 pair already identical/ready",
+  "enqueued_at": 1797573916.1384983
+ }
+]

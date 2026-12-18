@@ -1,0 +1,20 @@
+session_id: prod-worker-20261218-0102-a1
+01:02:41 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+01:02:42 step 1 EXIT 0 seen 
+01:02:42 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+01:02:42 step 2 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+01:02:42 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+01:02:43 step 3 EXIT 0 truth 
+01:02:49 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0102 --side ravi --run-kind production --claim
+01:03:07 step 4 EXIT 5 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none CRITIQUE: own role(s) had nothing pickable; 1 test round(s) owe a critique pass this lane may record CRITIQUE JOB (APPROVAL DEADLINE fallback, UNBLOCK-2210): pass 4 on PDF-APPLY-U10-ravi
+01:03:13 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-APPLY-U10-ravi-R20
+01:03:18 step 5 EXIT 0 PDF-APPLY-U10-ravi-R20                        HELD       p3 clean 
+01:03:45 step 6 RUN python3 plans/core/jobs/mint_critique.py record PDF-APPLY-U10-ravi-R20 --pass 4 --by Production --side ravi --fallback --verdict flagged --note <note>
+01:03:46 step 6 EXIT 0 {"pass": 4, "by": "Production", "at": "2026-12-18T06:03:46+00:00", "verdict": "flagged", "note": "audit HELD p3 clean exit0; 10/10 source pins match, before sha256 67757ff5 matches objective, scene-lines PASS exit0; dep PDF-STAMP80-U10-ravi-R20 HELD, fresh-check R21 DONE done 0.786 raw<80, legibilit
+01:04:28 DECIDE critique verdict flagged: dep HELD + fresh raw 0.786<80 + feedback absent; A-641 already covers pair, no duplicate ask
+01:04:28 step 7 RUN grep CLAIMABLE/SUBMITTED/IN_REVIEW counts + PIPELINE head
+01:04:28 step 7 EXIT 0 CLAIMABLE 3 test, SUBMITTED 0, IN_REVIEW 1 ravi R33, PIPELINE 20:28Z stale
+01:04:28 step 8 RUN write TLDR 20261218-0102.md (critique x2: shape/coherence, counts/asks)
+01:04:28 step 8 EXIT 0 TLDR written
+01:04:28 step 9 RUN python3 plans/context/jobcommit.py TLDR-P0102 critique --files TLDR log instance --author ravi
+01:04:30 step 9 EXIT 0 2026-12-18 01:04:30 QUEUED TLDR-P0102 catalog/done (rowless): Production 0102 critique pass4 flagged PDF-APPLY-U10-ravi-R20, production caught up (3 files, depth 2) 

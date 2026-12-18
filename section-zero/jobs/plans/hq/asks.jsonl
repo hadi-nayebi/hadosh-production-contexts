@@ -4173,3 +4173,9 @@
 {"ev": "add", "id": "A-666", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "allocation", "what": "pusher in_scope pull-down refuses context/units PDFs, so seal-atomic holds DONE flips forever (RAISE10-U10-noema-R8 target in fresh git, missing locally); extend pull-down-only to context/units/**/*.pdf with sweepable guard + planted test", "evidence": "manifesto01 worker C: blob d0440b29 in FETCH_HEAD 01:00, absent local, seal hold every cycle; interim PDF materialized locally 01:01 by manifesto, ASSEMBLE-U11-PUSH80 hold correct (submit.md absent both)", "concept": "NEW:seal-atomic-scope", "ts": "2026-12-18T06:04:16Z"}
 {"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T06:04:43Z"}
 {"ev": "lens", "job": "sz-dashboard-30min", "resp": "allocation", "ts": "2026-12-18T06:04:44Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T06:05:28Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T06:05:29Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T06:05:33Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T06:05:34Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T06:05:53Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T06:05:54Z"}
