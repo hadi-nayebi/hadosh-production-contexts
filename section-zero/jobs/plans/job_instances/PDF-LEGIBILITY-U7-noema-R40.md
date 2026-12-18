@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U7-noema-R40
 type_version: 17
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'LEGIBILITY test round 40 unit-07 at v17: judge first chain-assembled unit-07 PDF plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf sha256 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09
   (identical bytes both ASSEMBLE copies, producer PDF-ASSEMBLE-U7-ravi-REG7 DONE), per-panel V43 pin min_caption_px 9 plus banned default-sans; 12 lettered panels, 0 silent, 4 pages. aspect: first-verdict
@@ -232,8 +232,15 @@ critique:
   verdict: clean
   note: audit p0 clean; same objective/pdf_sha256 7ca23f37 both R40 sides, held_on empty, priority 7, type v17=current; producer PDF-ASSEMBLE-U7-ravi-REG7 DONE and 4 PDF-SEG-IMAGE depends DONE, unit-07.pdf sha256 matches pin; aspect first-verdict phone-size balloon legibility gating RAISE10 U7 distinct
   side: ravi
+- pass: 2
+  by: noema-pipeline-next0540
+  at: '2026-12-18T12:10:49+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted CLEAN: PDF-LEGIBILITY-U7-noema-R40 pri7 v17 ravi-minted remint of flagged R39; identical input_sha ff0912e91a19 both copies same objective/source/scope/panel_ids, source pins 7/7 oid exact fresh (STANDARDS.draft 0223e06e current), deps ASSEMBLE-U7-ravi-REG7 DONE record pdf_sha 7ca23f37 bound + SEG-IMAGE U7S1 REG9/S2 REG4/S3 REG4/S4 REG3 DONE, panel_ids 12 lettered 0 silent 4 pages, chain_makers filled maker Context-0635, target_files incl hq_note PDF-LEGIBILITY-U7-noema-R40.files/submit.md both copies (R39 flaw fixed), targets side-disjoint absent fresh, held_on empty, pass1 clean present, no MISSING, skill_sha db4120f88ba2 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  side: noema
 history:
 - 2026-12-18T12:05:27+00:00 PLANNED->PENDING minted
+- 2026-12-18T12:10:49+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0540
 held_since: ''
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
