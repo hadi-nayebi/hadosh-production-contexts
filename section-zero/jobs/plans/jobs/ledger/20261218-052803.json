@@ -1,0 +1,76 @@
+[
+ {
+  "job_id": "TLDR-B0522",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0522-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0522-resp.session.log",
+   "hq/lane_wakeup/TestB/20261218-0522.md",
+   "hq/lane_wakeup/TestB/20261218-0522.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 53,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 0522 fallback review REG1 fifth repeat"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0522 resp blocked side stamp",
+  "enqueued_at": 1797589623.55286
+ },
+ {
+  "job_id": "TLDR-0525a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2184.lock",
+   "hq/inbox_ravi/r-2184.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0525 note r-2184 answering n-2835 n-2836",
+  "enqueued_at": 1797589640.7655196
+ },
+ {
+  "job_id": "TLDR-P0525",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0525.md",
+   "hq/lane_wakeup/Production/20261218-0525.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0525 picked none caught up, SEG-DRAFT xrev owed",
+  "enqueued_at": 1797589657.937042
+ },
+ {
+  "job_id": "SWEEP-0528",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0522-resp.md",
+   "hq/team_ravi/production-20261218-0525__production__0525.md",
+   "hq/team_ravi/testb-20261218-0525__testb__0525.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

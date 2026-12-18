@@ -1,0 +1,7 @@
+session_id: reviews-agent-20261218-0522-b2
+05:27:30 step 1 RUN jobs.py review REG1 deadline stamp attempt
+05:27:31 step 1 EXIT 1 review refused: no side_review yes stamp, own side stamps first (A-732); lifecycle stays SUBMITTED
+05:27:40 step 2 RUN side_review.py stamp --help + deadline logic grep
+05:27:45 step 2 EXIT 0 other side stamp is cross-review not side_review; no deadline bypass for side stamp in code
+DECIDE blocked escalated Ravi-main/Noema side stamp; do not fake own-side stamp
+05:28:00 step 3 RUN write resp + lane_pair/lesson_exit/side_review checks

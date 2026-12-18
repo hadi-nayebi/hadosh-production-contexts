@@ -1,0 +1,11 @@
+session_id: sz-testb-20261218-0522-worker
+05:25:30 step 1 RUN git fetch + asks seen/open/lens + lane_wake claim
+05:25:40 step 1 EXIT 128 git fetch shallow.lock held by another process; FETCH_HEAD 8b0a32ca read later
+05:25:45 step 2 RUN lane_wake.py --lane TestB --worker TestB-0522 --side ravi --claim
+05:25:53 step 2 EXIT 0 REVIEW PDF-SEG-DRAFT-U7S1-noema-REG1 fallback, fifth repeat; REVIEW-DEADLINE side-review-owed commit RD-TestB-10253693; 5 UNIT-PDF mint-on-empty lead-only
+05:26:00 step 3 RUN instance fm + draft.json + partner + REG16 lifecycle read
+05:26:10 step 3 EXIT 0 REG1 SUBMITTED claimed_by noema-pipeline-next0350 side_review none; partner ravi-REG1 DONE; REG16 now DONE
+05:26:20 step 4 RUN deliverable checks 1-5 verbatim from instance fm
+05:26:25 step 4 EXIT 0 checks 4/5 exit 0; check2 exit2 sh syntax quote fault A-153, content otherwise pass
+DECIDE worker does not stamp; agent attempts deadline stamp this wake instead of sixth repeat
+05:27:00 step 5 RUN write TLDR + jobcommit TLDR-B0522
