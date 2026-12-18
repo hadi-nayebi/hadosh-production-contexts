@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U12-ravi-R33
 type_version: 17
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY test round 33 unit-12 at v16, ravi side: judge the v15 blind V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG6/unit-12.pdf (sha256 7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310)
   produced by DONE PDF-ASSEMBLE-U12-ravi-REG6, this pdf_sha never legibility-judged (R15 judged the REG5 sha whose cover carried the maker score); per-panel verdicts at the v16 V43 pin (min_caption_px 9
@@ -166,10 +166,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: TestB-0000
+claimed_at: '2026-12-18T05:01:28+00:00'
+done_at: '2026-12-18T05:03:45+00:00'
+own_minutes: 2.3
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -256,11 +256,19 @@ critique:
   by: noema-pipeline-next2345
   at: '2026-12-18T04:32:11+00:00'
   verdict: clean
-  note: 'pass2 noema targeted CLEAN held-release: PDF-LEGIBILITY-U12-ravi-R33 pri2 v17; held_on ASSEMBLE REG6 DONE so release exact, skill_sha db4120f88ba2 injected-body verified recomputed equal both copies D19, input_sha 7004426c identical pair, pdf_sha256 7e2d151a in ASSEMBLE record, source git oids 10/10 exact fresh, depends_on 8 all DONE, targets side-disjoint, pass1 clean, no MISSING; HELD->CLAIMABLE'
+  note: 'pass2 noema targeted CLEAN held-release: PDF-LEGIBILITY-U12-ravi-R33 pri2 v17; held_on ASSEMBLE REG6 DONE so release exact, skill_sha db4120f88ba2 injected-body verified recomputed equal both copies
+    D19, input_sha 7004426c identical pair, pdf_sha256 7e2d151a in ASSEMBLE record, source git oids 10/10 exact fresh, depends_on 8 all DONE, targets side-disjoint, pass1 clean, no MISSING; HELD->CLAIMABLE'
   side: noema
 history:
 - 2026-12-18T03:17:34+00:00 PLANNED->HELD minted
-- '2026-12-18T04:32:11+00:00 HELD->CLAIMABLE inputs ready pass2 clean held_on ASSEMBLE REG6 DONE noema-pipeline-next2345'
+- 2026-12-18T04:32:11+00:00 HELD->CLAIMABLE inputs ready pass2 clean held_on ASSEMBLE REG6 DONE noema-pipeline-next2345
+- 2026-12-18T05:01:28+00:00 CLAIMABLE->CLAIMED by TestB-0000
+- 2026-12-18T05:03:45+00:00 CLAIMED->RUNNING
+- 2026-12-18T05:03:45+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U12-ravi-R33/checklist.json
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-18T05:21:28+00:00'
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-LEGIBILITY-U12-ravi-R33/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

@@ -3995,3 +3995,5 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T05:01:07Z"}
 {"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-18T05:01:19Z"}
 {"ev": "lens", "job": "sz-manifesto-hourly", "resp": "production", "ts": "2026-12-18T05:01:20Z"}
+{"ev": "add", "id": "A-626", "job": "sz-ctx-lane-tldr", "kind": "NOEMA", "resp": "allocation", "what": "Kill-scan undecided new noema instance past kill_at: PDF-FRESH-CHECK-U12-noema-R22; noema side kills its own (r-1294)", "evidence": "Context 2356 lane_wake kill-scan undecided x4 incl U12-noema-R22 not in open asks, kill_at 2026-12-18T04:46:56Z", "concept": "C110", "ts": "2026-12-18T05:03:07Z"}
+{"ev": "add", "id": "A-627", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "production", "what": "Fix new unreadable instance YAML PDF-PANEL-IMAGE-u4p2-P2-noema-CAL3 refusing REVIEW-DEADLINE sweep (13 unreadable at Context 2356); overdue reviews stay unassigned", "evidence": "Context 2356 lane_wake REVIEW-DEADLINE apply failed 13 unreadable incl u4p2-P2-noema-CAL3 not in A-582 set", "concept": "C188", "ts": "2026-12-18T05:03:08Z"}

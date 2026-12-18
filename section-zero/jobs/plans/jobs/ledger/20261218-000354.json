@@ -1,0 +1,66 @@
+[
+ {
+  "job_id": "CLAIM-TestB-0000",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R33.md",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R33/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R33/render-1.png",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R33/render-2.png",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R33/render-3.png",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R33/render-4.png",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R33/render-5.png",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R33.files/submit.md"
+  ],
+  "deletes": [],
+  "lines_added": 155,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U12-ravi-R33 by TestB-0000 before work",
+  "enqueued_at": 1797570089.6668262
+ },
+ {
+  "job_id": "TLDR-2332n",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2114.lock",
+   "hq/inbox_ravi/_alloc/r-2115.lock",
+   "hq/inbox_ravi/_alloc/r-2116.lock",
+   "hq/inbox_ravi/_alloc/r-2117.lock",
+   "hq/inbox_ravi/_alloc/r-2118.lock",
+   "hq/inbox_ravi/_alloc/r-2119.lock",
+   "hq/inbox_ravi/_alloc/r-2125.lock",
+   "hq/inbox_ravi/r-2125.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 2332 Noema note r-2125 + 6 Hadi shares + asks/hourly",
+  "enqueued_at": 1797570109.1882973
+ },
+ {
+  "job_id": "SWEEP-0003",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-0000__testb__0000.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
