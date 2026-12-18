@@ -1,0 +1,106 @@
+[
+ {
+  "job_id": "TLDR-1156",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1156-resp.md",
+   "hq/lane_wakeup/Context/20261218-1156-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1156",
+  "enqueued_at": 1797613710.3789163
+ },
+ {
+  "job_id": "TLDR-1206",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1206.md",
+   "hq/lane_wakeup/Context/20261218-1206.session.log",
+   "hq/lane_wakeup/TestB/20261218-1205-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1205-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 1206 picked none"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1205 accept",
+  "enqueued_at": 1797613710.4880652
+ },
+ {
+  "job_id": "TLDR-P1202",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1202.md",
+   "hq/lane_wakeup/Production/20261218-1202.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1202 wakeup picked none critique R13 contradiction A-932",
+  "enqueued_at": 1797613713.945062
+ },
+ {
+  "job_id": "TLDR-1159",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1159-resp.md",
+   "hq/lane_wakeup/Context/20261218-1159-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1159",
+  "enqueued_at": 1797613724.6271849
+ },
+ {
+  "job_id": "TLDR-1202",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1202-resp.md",
+   "hq/lane_wakeup/Context/20261218-1202-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1202",
+  "enqueued_at": 1797613736.2201755
+ },
+ {
+  "job_id": "SWEEP-1210",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-1207__context__1207.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

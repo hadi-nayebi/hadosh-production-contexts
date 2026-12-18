@@ -1,0 +1,18 @@
+session_id: prod-worker-20261218-1202-b8e1
+12:03:07 step 1 RUN git fetch depth1500 + asks seen/open/lens
+12:03:17 step 1 EXIT 0 fetch 3369cb3d1276 asks 171 open lens truth
+12:03:17 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1202 --side ravi --run-kind production --claim
+12:04:10 step 2 EXIT 5 nothing production-pickable resp-debt3 critique pass1 offered OPS-LANE-WAKEUP-noema-R13
+DECIDE take critique pass1 (multitasking, graduation support) not idle MINIMAL
+12:04:10 step 3 RUN mint_critique audit OPS-LANE-WAKEUP-noema-R13 + read instance
+12:05:41 step 3 EXIT 0 audit noema p1 already flagged by TestB 12:03, ravi p0 clean audit, 5/5 pins match both, census prod DONE266 HELD37 claimable0 submitted test R25 only
+DECIDE do pass1 on ravi-R13 (still owed) not duplicate noema pass1
+12:05:41 step 4 RUN jobs.py critique OPS-LANE-WAKEUP-ravi-R13 pass1 flagged session-log omission
+12:06:03 step 4 EXIT 1 critique refused pass1 already recorded ravi 12:05 clean by ravi-tldr1140-mint, noema flagged TestB
+12:06:03 step 5 RUN fresh fetch + check 1159 pair and R13 in FETCH_HEAD
+12:07:15 step 5 EXIT 0 fresh 0e844cc7b456 1159 pair landed resp exit none a1-a3 routed
+12:07:15 step 6 RUN asks add R13 clean-vs-flagged session-log omission
+12:07:51 step 6 EXIT 0 A-932 added, 172 open 170 repeated
+12:07:51 step 7 RUN write TLDR 1202 + validate bound lines
+12:08:33 step 7 EXIT 0 TLDR shape ok
+12:08:33 step 8 RUN jobcommit TLDR-P1202 TLDR+session log+asks.jsonl

@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261218120624-839e2fe5
+12:06:35 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; ls previous TLDR/resp
+12:06:37 step 1 EXIT 0 fetched fresh head; previous TLDR read
+12:06:46 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+12:06:46 step 2 EXIT 0 asks seen/open/lens read
+12:07:03 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1206 --side ravi --claim
+12:07:10 step 3 EXIT 0 lane_wake claim output in scratch
+12:07:19 step 4 RUN census job_instances lifecycle + SUBMITTED/IN_REVIEW/PENDING list
+12:07:19 step 4 EXIT 0 census done
+12:07:38 step 5 RUN asks.py add NOEMA kill-scan U8-noema-R26
+12:07:38 step 5 EXIT 0 ask added or refused logged
+12:08:17 DECIDE picked none: lane_wake exit4, only candidate own-side SUBMITTED skipped, mint-on-empty lead-lane only; step3 lane_wake exit was 4 (log line above captured cat exit)
+12:08:17 step 6 RUN write TLDR 20261218-1206.md
+12:08:17 step 6 EXIT 0 TLDR written
+12:08:29 step 7 RUN python3 plans/context/jobcommit.py TLDR-1206 Context wakeup picked none --files TLDR session-log asks.jsonl --author ravi
+12:08:30 step 7 EXIT 0 jobcommit queued TLDR-1206 (see output)
