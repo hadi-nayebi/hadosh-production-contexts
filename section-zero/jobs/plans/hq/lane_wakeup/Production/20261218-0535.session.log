@@ -1,0 +1,16 @@
+session_id: prod-worker-20261218-0535-8f41c2
+05:35:48 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+05:35:51 step 1 EXIT 0 fetch done
+05:36:18 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0535 --side ravi --run-kind production --claim
+05:36:23 step 2 EXIT 4 kill-scan undecided PDF-PANEL-IMAGE-U7S2P3-noema-REG1: side=noema scanner side=ravi past kill_at 2026-12-18T08:48:02+00:00 — owner side kills its own (r-1294) [lane Production] killed now: none · u
+05:36:36 step 3 RUN census production instances + verify review instances front matter + remote ls-tree 0530 files
+05:36:36 step 3 EXIT 0 census+remote done
+05:36:59 step 4 RUN git ls-tree FETCH_HEAD lane_wakeup Production + asks seen/open/lens
+05:37:00 step 4 EXIT 0 remote+asks done
+05:37:39 step 5 RUN git show FETCH_HEAD review instances + 0530 resp check
+05:37:40 step 5 EXIT 0 remote review state verified
+05:38:29 step 6 RUN asks.py add WORKER repair 0530 resp + stamp 2 cross-reviews
+05:38:29 step 6 EXIT 0 ask added
+05:38:50 DECIDE picked none exit4; production caught up, capacity to cross-review stamping (2 owed) per multitasking (b); no MINT ask, caught up is good
+05:39:47 step 7 RUN python3 plans/context/jobcommit.py TLDR-P0535 Production-0535-wakeup-picked-none-2-xrev-owed --files plans/hq/lane_wakeup/Production/20261218-0535.md plans/hq/lane_wakeup/Production/20261218-0535.session.log plans/hq/asks.jsonl --author ravi
+05:39:48 step 7 EXIT 0 jobcommit queued TLDR-P0535

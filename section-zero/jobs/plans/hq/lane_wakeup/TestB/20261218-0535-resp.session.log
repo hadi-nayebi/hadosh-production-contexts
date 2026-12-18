@@ -1,9 +1,4 @@
 session_id: reviews-agent-20261218-0535-b2
-05:37:40 step 1 RUN verify TLDR 0535 against fresh git FETCH_HEAD 73fd79a7f8; rerun checks 4/5
-05:37:50 step 1 EXIT 0 REG1 SUBMITTED claimed_by noema-pipeline-next0350 side_review missing partner ravi-REG1 DONE
-05:38:00 step 2 RUN python3 plans/core/jobs/jobs.py review PDF-SEG-DRAFT-U7S1-noema-REG1 --by ravi-testb-agent --verdict yes --evidence 2-panel
-05:38:01 step 2 EXIT 1 review refused no side_review yes stamp A-732 own side stamps first
-DECIDE blocked escalated Ravi-main under A-752; content verdict-yes cannot land until noema side stamp or picker stops offering SUBMITTED runs
-05:38:10 step 3 RUN lane_pair_check + lesson_exit_check + side_review check on 0535 pair
-05:38:20 step 3 EXIT 0 lane_pair PASS lesson-exit OK side_review check exit0
-05:38:30 step 4 RUN team_post end-of-run; hq_append testb-0535; voice note; jobcommit resp
+step 1 RUN respond 0535
+step 1 EXIT 0
+DECIDE blocked

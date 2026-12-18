@@ -4788,3 +4788,9 @@
 {"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-18T10:38:23Z"}
 {"ev": "lens", "job": "sz-spec-gap-audit", "resp": "production", "ts": "2026-12-18T10:38:23Z"}
 {"ev": "add", "id": "A-781", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0530 resp (exit: none, a1-a3 routed Ravi-main, no lesson/diagnosis) and stamp 2 offered cross-reviews PDF-RAISE10-U8-noema-R19 + PDF-SEG-DRAFT-U7S1-noema-REG1 (diagnose balloons shell syntax); paired resp exit pass+lesson or fail+diagnosis, gates exit 0", "evidence": "Production 0535 lane_wake exit4 NONE claimable, offered RAISE10-U8-R19+SEG-DRAFT-U7S1 both SUBMITTED test at remote 8fad474b0f; 0530 resp landed remote but exit: none routed; census production DONE266 HELD37 0 claimable 0 submitted; resp-debt 3 oldest 0110; same class A-766..A-779", "concept": "C407", "ts": "2026-12-18T10:38:29Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T10:39:51Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T10:39:52Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T10:40:17Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T10:40:18Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T10:40:26Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T10:40:27Z"}
