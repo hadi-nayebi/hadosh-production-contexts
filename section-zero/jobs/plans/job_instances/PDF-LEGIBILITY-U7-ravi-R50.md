@@ -106,7 +106,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U7-ravi-R50
 type_version: 17
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'LEGIBILITY test round 50 unit-07 at v17: judge RAISE10-raised PDF plans/context/units/unit-07/unit-07-raise10-ravi-r25.pdf sha256 c542947240b1f6817bd51463b98ea78034cceb7d2d5320d0b9e343ffd858c0ad,
   produced by DONE PDF-RAISE10-U7-ravi-R25 (work 76.1, headroom 2.9 to cap 79); per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 12 lettered panels, 0 silent, 4 pages, PatrickHand-Regular
@@ -158,8 +158,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-1229
+claimed_at: '2026-12-18T17:30:15+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -234,18 +234,29 @@ critique:
   by: sprint1215b
   at: '2026-12-18T17:25:00+00:00'
   verdict: clean
-  note: 'pass1 sprint1215b, 2 critique iterations: iteration1 no RAISE10-ready input exists (legibility-passed U6/U9 at cap79, U7 r23/U8 r19/U10 r13 already raised in R25/R26/R24; raised outputs U7 r25 work76.1/U8 r26 78.9/U10 r24 72.1 have no legibility on their sha, RAISE10 ready_when refuses), so next clean round is LEGIBILITY R50 on U7 second-raise r25 sha c5429472 (distinct from R49 U10, gates RAISE10 R27 to cap), mint-written r25-record.txt binds pdf_sha, 4 pages sole PatrickHand-Regular pdffonts, 12 panels 0 silent; iteration2 audit p0 clean both copies, pair objective/source/scope/type_version17/priority2/input_sha/skill_sha/panel_ids/pdf_sha256/deps identical, all 6 deps DONE incl RAISE10-U7-ravi-R25, sources 7/7 exist pins rehashed by clone_mint, output targets side-disjoint absent, held_on empty; pass2 owed noema (non-minting side), PENDING until pass2'
+  note: 'pass1 sprint1215b, 2 critique iterations: iteration1 no RAISE10-ready input exists (legibility-passed U6/U9 at cap79, U7 r23/U8 r19/U10 r13 already raised in R25/R26/R24; raised outputs U7 r25
+    work76.1/U8 r26 78.9/U10 r24 72.1 have no legibility on their sha, RAISE10 ready_when refuses), so next clean round is LEGIBILITY R50 on U7 second-raise r25 sha c5429472 (distinct from R49 U10, gates
+    RAISE10 R27 to cap), mint-written r25-record.txt binds pdf_sha, 4 pages sole PatrickHand-Regular pdffonts, 12 panels 0 silent; iteration2 audit p0 clean both copies, pair objective/source/scope/type_version17/priority2/input_sha/skill_sha/panel_ids/pdf_sha256/deps
+    identical, all 6 deps DONE incl RAISE10-U7-ravi-R25, sources 7/7 exist pins rehashed by clone_mint, output targets side-disjoint absent, held_on empty; pass2 owed noema (non-minting side), PENDING until
+    pass2'
   side: ravi
 - pass: 2
   by: noema-pipeline-next0865
   at: '2026-12-18T17:29:03+00:00'
   verdict: clean
-  note: 'pass2 noema targeted CLEAN: PDF-LEGIBILITY-U7-ravi-R50 pri2 v17 ravi-minted second-raise aspect; identical input_sha 1d3923e5e590 both copies same objective/source/scope/type_version/priority/panel_ids, source pins 7/7 oid exact fresh (STANDARDS.draft 02ed877b current), deps RAISE10-U7-ravi-R25 DONE + ASSEMBLE-U7-ravi-REG7 DONE + SEG-IMAGE U7S1 REG9/S2 REG4/S3 REG4/S4 REG3 DONE, mint-written record carries raised pdf_sha c5429472 and pdf_binding record-sha-full references it (no ASSEMBLE record), panel_ids 12 lettered 0 silent 4 pages, chain_makers filled maker Production-0750, target_files incl submit.md and every output deliverable path, targets side-disjoint absent fresh, held_on empty, pass1 clean present, no MISSING, skill_sha db4120f88ba2 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  note: 'pass2 noema targeted CLEAN: PDF-LEGIBILITY-U7-ravi-R50 pri2 v17 ravi-minted second-raise aspect; identical input_sha 1d3923e5e590 both copies same objective/source/scope/type_version/priority/panel_ids,
+    source pins 7/7 oid exact fresh (STANDARDS.draft 02ed877b current), deps RAISE10-U7-ravi-R25 DONE + ASSEMBLE-U7-ravi-REG7 DONE + SEG-IMAGE U7S1 REG9/S2 REG4/S3 REG4/S4 REG3 DONE, mint-written record
+    carries raised pdf_sha c5429472 and pdf_binding record-sha-full references it (no ASSEMBLE record), panel_ids 12 lettered 0 silent 4 pages, chain_makers filled maker Production-0750, target_files incl
+    submit.md and every output deliverable path, targets side-disjoint absent fresh, held_on empty, pass1 clean present, no MISSING, skill_sha db4120f88ba2 injected-body verified recomputed equal both copies;
+    PENDING->CLAIMABLE'
   side: noema
 history:
 - 2026-12-18T17:23:31+00:00 PLANNED->PENDING minted
 - 2026-12-18T17:29:03+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0865
+- 2026-12-18T17:30:15+00:00 CLAIMABLE->CLAIMED by Context-1229
 held_since: ''
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-18T17:50:15+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

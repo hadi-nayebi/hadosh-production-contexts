@@ -1,0 +1,19 @@
+session_id: testb-worker-aececfb84a3f-20261218-1227
+12:27:32 step 1 RUN date + mkdir + head OPS-LANE-WAKEUP.md (v15)
+12:27:32 step 1 EXIT 0 type v15 read
+12:27:45 step 2 RUN git fetch muse/sz-jobs + asks seen/open/lens + prev TLDR/resp read
+12:27:55 step 2 EXIT 128 fetch shallow.lock held by another git process; asks seen/open exit0 (109 open); prev 1222 resp exists
+12:28:06 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1227 --side ravi --claim
+12:28:19 step 3 EXIT 5 critique job OPS-LANE-WAKEUP-noema-R13 pass1, CLAIMABLE 0, 5 lead-only mint-on-empty
+12:28:19 step 4 RUN mint_critique audit OPS-LANE-WAKEUP-noema-R13 + read instance + owed-review census
+12:28:29 step 5 RUN partner/objective/source-sha truth check + owed census
+12:28:53 step 5 EXIT 0 audit clean p0; objective identical both sha4cd2d9d65114; 5/5 source pins match blob; SUBMITTED 0 IN_REVIEW 0 PENDING 4; pass1 already ravi-mint, pass2 owed noema
+12:28:53 DECIDE record critique pass1 clean as lane_wake directed (second independent critique, not pass2 self-approval)
+12:28:53 step 6 RUN jobs.py critique OPS-LANE-WAKEUP-noema-R13 --pass 1 --by TestB --side ravi --verdict clean
+12:29:02 step 6 EXIT 1 pass1 refused already recorded pass2 owed next
+12:29:02 step 7 RUN critique state all 4 PENDING + retry git fetch
+12:29:31 step 7 EXIT 0 all 4 PENDING pass1 recorded pass2 owed; fetch retry exit0 head fc1b1cc0dcb1
+12:29:31 step 8 RUN asks add repeats A-691 A-921
+12:30:04 step 8 EXIT 0 A-691 A-921 existing open, not re-added
+12:30:04 step 9 RUN write TLDR 20261218-1227.md + jobcommit TLDR-B1227
+12:30:04 step 9 EXIT 0 TLDR written
