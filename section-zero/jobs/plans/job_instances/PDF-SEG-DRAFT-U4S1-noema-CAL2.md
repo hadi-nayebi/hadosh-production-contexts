@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U4S1-noema-CAL2
 type_version: 18
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'PDF-SEG-DRAFT draft unit-04 S1 panels P1,P2,P3,P4 (B036,B036,B037,B037) from PDF-SEG-CONTEXT-U4S1-noema-CAL; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production):
   expected output is the same kind as approved Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster comic panels, hand-lettered speech balloons drawn on the art (no typed
@@ -233,6 +233,7 @@ history:
 - 2026-12-18T11:09:27+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0460 main-pipeline same-wake executing session
 - 2026-12-18T11:09:27+00:00 CLAIMED->RUNNING
 - 2026-12-18T11:09:27+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2/draft.json
+- 2026-12-18T11:13:09+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0465 non-maker, seal sampled 5 claims 0 wrong: pair ravi-CAL2 DONE side-specific calibration input by design C3; draft panels P1-P4 beats B036/B036/B037/B037 equal segments_file S1, balloons 1/1/1/2 verbatim locked transcript naming own panel; readouts Size History [6, 2] / [6, 2, 0] / [6, 2, 3] and SPEED up carried in axis_labels none dropped; purpose verbatim context pack carried in panel_brief; brief/prompt files carry panel_id, brief, effect, exact no-text and no-axis-labels lines
 attempt_history:
 - id: PDF-SEG-DRAFT-U4S1-noema-CAL2
   by: Forward-0045
@@ -252,6 +253,15 @@ skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 claimed_head: 5c3a633b5397e2788edfe159bf7f9bf6eee3f3af
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2/draft.json
+side_review:
+  by: noema-pipeline-next0465
+  verdict: 'yes'
+  evidence: pair ravi-CAL2 DONE side-specific calibration input by design C3; draft panels P1-P4 beats B036/B036/B037/B037 equal segments_file S1, balloons 1/1/1/2 verbatim locked transcript naming own panel; readouts Size History [6, 2] / [6, 2, 0] / [6, 2, 3] and SPEED up carried in axis_labels none dropped; purpose verbatim context pack carried in panel_brief; brief/prompt files carry panel_id, brief, effect, exact no-text and no-axis-labels lines
+  at: '2026-12-18T11:13:09+00:00'
+side_reviews:
+- by: noema-pipeline-next0465
+  verdict: 'yes'
+  at: '2026-12-18T11:13:09+00:00'
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 
