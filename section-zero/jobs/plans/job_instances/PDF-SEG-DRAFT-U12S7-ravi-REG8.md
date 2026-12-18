@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U12S7-ravi-REG8
 type_version: 18
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG8 (graduated PDF-SEG-DRAFT re-tested at the current type version v18; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-12 S7 panels P15,P16 (beats B102.2 | B102.3) from DONE PDF-SEG-CONTEXT-U12S7-ravi-PROD and PDF-SEGMENT-U12-ravi-PROD; the only earlier SEG-DRAFT round on unit-12 is U12S3 REG3, never the closing
@@ -216,6 +216,7 @@ history:
 - 2026-12-18T00:55:28+00:00 CLAIMED->RUNNING
 - 2026-12-18T00:55:28+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U12S7-ravi-REG8/draft.json
 - 2026-12-18T00:57:59+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-18T01:08:59+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next2120 sample5 0 wrong
 skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
 skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
@@ -231,6 +232,12 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-18T00:57:59+00:00'
+review:
+  by: noema-pipeline-next2120
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: draft.json/submit/briefs/prompts in git, unit-12 S7 panels P15 B102.2 P16 B102.3 = segments.json S7 no consolidations, balloons verbatim B102.2 two sentences in order and B102.3 exact, purpose verbatim context pack carried in panel_brief both panels, axis_labels [] exact, brief+prompt named per panel with panel_brief effect no-text and no-axis-labels lines, submit bound instance/unit-12/S7, side-review yes, maker Context-1952; verdict yes'
+  at: '2026-12-18T01:08:59+00:00'
+reviewed_at: '2026-12-18T01:08:59+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
