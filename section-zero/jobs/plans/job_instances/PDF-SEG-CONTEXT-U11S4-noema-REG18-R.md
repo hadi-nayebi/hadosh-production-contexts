@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S4-noema-REG18-R
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION redo round REG18-R (redo of KILLED PDF-SEG-CONTEXT-U11S4-noema-REG18: Forward-1518 claim expired at kill_at on unprovisioned pdf_checks cite root, no seal; ravi REG18 DONE, this copy
   completes the pair on identical input) (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
@@ -156,12 +156,22 @@ critique:
     P10 consolidation; minting ravi-R would duplicate DONE copy'
   side: ravi
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U11S4-noema-REG18-R/context_pack.md
+side_review:
+  by: noema-pipeline-next1140
+  verdict: 'yes'
+  evidence: pack header unit-11/S4/index4 carry_in unit-11/S3 standards T1-T4 V1-V45 equals minted standards_ids exactly one Purpose; S4 beats B097/B097.1/B097.2/B097.3 panels P9/P10/P11 vs segments.json, S3 last beat B096.1 container carry-in; P10 consolidation why second sentence joins and total turns carrying story verbatim class vs segments.json; B097/B097.1/B097.2 narration boat-lake-dawn-keeper, lantern far shore, sentence-by-sentence direction carries story vs locked transcript; B097.3 paragraphs-chapters-book direction built from pieces vs transcript, 12/12 claims cited at 41420215, pair ravi-REG18 DONE identical input_sha 501e5161f921, source pins 3/3 oid exact fresh, skill_sha 80910dfcd282 injected-body verified recomputed equal both copies, seal_output in target_files incl submit.md, history coherent
+  at: '2026-12-18T21:47:47+00:00'
+side_reviews:
+- by: noema-pipeline-next1140
+  verdict: 'yes'
+  at: '2026-12-18T21:47:47+00:00'
 history:
 - 2026-12-18T21:26:53+00:00 PLANNED->PENDING minted redo of KILLED PDF-SEG-CONTEXT-U11S4-noema-REG18 by noema-antistall1618; pass2 owed ravi
 - 2026-12-18T21:35:21+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-18T21:42:55+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next1135
 - 2026-12-18T21:42:55+00:00 CLAIMED->RUNNING
 - 2026-12-18T21:42:55+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U11S4-noema-REG18-R/context_pack.md
+- 2026-12-18T21:47:47+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next1140 non-maker sample 5 claims 0 wrong
 maker_run: noema-pipeline-next1135
 claimed_head: ''
 kill_at: '2026-12-18T22:02:55+00:00'
