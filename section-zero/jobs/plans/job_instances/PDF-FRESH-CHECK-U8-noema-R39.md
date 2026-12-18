@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U8-noema-R39
 type_version: 13
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R39 v13, noema side, unit-08: independently score blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf sha256 477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9
   against transcript and standards. aspect: dimension-count legibility 12000 dimensions arrow surface point (distinct R23). Same input both sides. accept_output false.'
@@ -110,12 +110,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: noema-pipeline-next0335
+claimed_at: '2026-12-18T09:18:55+00:00'
+maker_run: noema-pipeline-next0335
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T09:18:55+00:00'
+own_minutes: 10
+seal_output: plans/job_instances/PDF-FRESH-CHECK-U8-noema-R39/fresh_check_477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9.md
 attempts: 0
 side: noema
 run_kind: test
@@ -166,6 +167,8 @@ critique:
 history:
 - 2026-12-18T08:46:42+00:00 PLANNED->PENDING minted
 - 2026-12-18T08:49:37+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0300
+- 2026-12-18T09:18:55+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0335 pri1 blind checker not chain
+- 2026-12-18T09:18:55+00:00 CLAIMED->SUBMITTED done 0.568 standards 11/11 panels 10/5
 held_since: ''
 ---
 
