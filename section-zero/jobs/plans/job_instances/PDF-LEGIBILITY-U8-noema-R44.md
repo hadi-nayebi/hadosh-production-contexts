@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U8-noema-R44
 type_version: 17
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY test round 44 unit-08 at v17: judge RAISE10-raised PDF plans/context/units/unit-08/unit-08-raise10-ravi-r19.pdf sha256 2c3994ccbec1891c4c42d0f026c461784cbc06c1899721bd2fb15f12713da4af,
   produced by DONE PDF-RAISE10-U8-ravi-R19; per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 13 lettered panels 5 pages, PatrickHand-Regular only, silent S6:P11/S6:P14 excluded. Aspect:
@@ -164,10 +164,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: noema-pipeline-next0610
+claimed_at: '2026-12-18T13:44:11+00:00'
+done_at: '2026-12-18T13:44:11+00:00'
+own_minutes: 8
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -257,7 +257,11 @@ critique:
 history:
 - 2026-12-18T13:27:39+00:00 PLANNED->PENDING minted
 - 2026-12-18T13:41:07+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0605
+- '2026-12-18T13:44:11+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0610 fresh head 82fa3d3f scan 340 recent-round (1094 instances) movable Ravi seal 0 ravi no-side_review 0 PENDING 0 CLAIMABLE LEGIBILITY U8 R44 + U9 R43 pairs pri2 CLAIMED 0, skill injected-body verified, sources 9/9 oid exact fresh, pair ravi identical input_sha not duplicated'
+- '2026-12-18T13:44:11+00:00 CLAIMED->RUNNING renders 5 pages width400 read cold cover score withheld captions legible phone size'
+- '2026-12-18T13:44:11+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U8-noema-R44/checklist.json 13/13 pass fail_count 0 verdict pass caption_px 8.06 normalised 21.77 vs V43 min 9 sole PatrickHand-Regular embedded subset pdf_sha 2c3994ccbec1891c4c42d0f026c461784cbc06c1899721bd2fb15f12713da4af'
 held_since: ''
+seal_output: plans/job_instances/PDF-LEGIBILITY-U8-noema-R44/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
