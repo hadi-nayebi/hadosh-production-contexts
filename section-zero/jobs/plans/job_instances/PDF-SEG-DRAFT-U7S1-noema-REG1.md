@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U7S1-noema-REG1
 type_version: 18
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round (Hadi 2026-12-16 23:38-23:42, graduated type re-tested): run_kind test, earns no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL
   reopens the type (proposal to Noema, not settled). PDF-SEG-DRAFT v18 draft unit-07 S1 panels P1,P2 (B066,B067) from PDF-SEG-CONTEXT-U7S1-ravi-R4 context pack. Owed work: unit-07 S1 has no production draft
@@ -201,6 +201,7 @@ history:
 - 2026-12-18T09:34:35+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0350
 - 2026-12-18T09:34:35+00:00 CLAIMED->RUNNING
 - 2026-12-18T09:34:35+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U7S1-noema-REG1/draft.json
+- 2026-12-18T11:15:52+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0470 non-maker, seal sampled 5 claims 0 wrong: pair ravi-REG1 DONE identical input_sha 20337a5f8bb6; draft panels P1/P2 beats B066/B067 equal segments_file S1, balloons 2/2 verbatim locked transcript naming own panel; axis_labels floor area + age both panels; purpose verbatim context pack carried in panel_brief; brief/prompt files carry panel_id, brief, effect, exact no-text and no-axis-labels lines
 run_by_other_side: ravi-Production after 50m claim deadline
 paired_makers:
 - Production
@@ -231,6 +232,15 @@ skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: 9e2cedf5873057bbcc875f267afa6ee6fbddd6e9
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U7S1-noema-REG1/draft.json
+side_review:
+  by: noema-pipeline-next0470
+  verdict: 'yes'
+  evidence: pair ravi-REG1 DONE identical input_sha 20337a5f8bb6; draft panels P1/P2 beats B066/B067 equal segments_file S1, balloons 2/2 verbatim locked transcript naming own panel; axis_labels floor area + age both panels; purpose verbatim context pack carried in panel_brief; brief/prompt files carry panel_id, brief, effect, exact no-text and no-axis-labels lines
+  at: '2026-12-18T11:15:52+00:00'
+side_reviews:
+- by: noema-pipeline-next0470
+  verdict: 'yes'
+  at: '2026-12-18T11:15:52+00:00'
 killed_count: 1
 critique:
 - pass: 1

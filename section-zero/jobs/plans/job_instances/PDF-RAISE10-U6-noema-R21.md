@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U6-noema-R21
 type_version: 10
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R21 PDF-RAISE10 v10 (accept_output false): raise unit-06 V44 blind assembled PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf (sha256 a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8,
   PatrickHand-only, cover score withheld) honestly by >= min(pdf_raise_min 5, 79 - work) = 4.65 using consolidation plans/context/units/unit-06/consolidation_v5.json (gate work 74.35 excl reserved fresh_check/approval,
@@ -204,8 +204,15 @@ critique:
   verdict: clean
   note: 'pass1 TLDR-0602m mint-stream, 2 critique iterations: iteration1 mint refused unsuffixed RAISE10_<sha> deliverable paths (type template, both copies would collide C13); fixed with side-suffixed deliverables copied from R20 pair, delete nothing (refusal pre-mint). R21 = RAISE10 U6 REG6 blind withheld-cover a7974b9a252e never raised (R5 was REG3), consolidation_v5 id+unit work74.35 headroom4.65 comic/description/clock partials carry it excl noema 0/5, legibility PDF-LEGIBILITY-U6-pool-PROD pass fail0 bound gate exit0 both copies, all 4 HADI_FEEDBACK pinned, neighbours unit-05 approved + unit-07 storyboard-v7 pinned + neighbours.txt both, deps ASSEMBLE-U6-ravi-REG6 + LEGIBILITY pool DONE, identical objective/source/scope/input_sha b68ea6a8 both sides, pri8, targets side-disjoint absent, mint_critique audit p0 clean both. Pass2 owed noema before CLAIMABLE.'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next0470
+  at: '2026-12-18T11:15:52+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted CLEAN: PDF-RAISE10-U6-noema-R21 pri8 v10 ravi-minted; identical input_sha b68ea6a8a3b5 both copies same objective/source/scope, source pins 12/12 oid exact fresh (STANDARDS.draft 0223e06e current, 4 HADI_FEEDBACK pinned, neighbours unit-05 approved + unit-07 storyboard-v7), deps ASSEMBLE-U6-ravi-REG6 DONE + LEGIBILITY-U6-pool-PROD DONE pass fail_count 0 bound a7974b9a252e, consolidation_v5 id+unit bearing, deliverable score --source-consolidation-sha 2ec458a5 equals sha256 of pinned consolidation_v5 both copies, chain_makers filled, targets side-disjoint absent fresh (neighbours.txt minted both), held_on empty, pass1 clean, no MISSING, skill_sha a3dd52eed574 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  side: noema
 history:
 - 2026-12-18T11:10:45+00:00 PLANNED->PENDING minted
+- 2026-12-18T11:15:52+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0470
 held_since: ''
 ---
 
