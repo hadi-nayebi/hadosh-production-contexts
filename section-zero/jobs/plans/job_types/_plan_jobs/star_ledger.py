@@ -389,8 +389,14 @@ def parse_attempt(fm):
         src = [src] if src.strip() else []
     # Per-side test registries (ASSET-ADOPT v5 design, both leads agreed):
     # registry-test-ravi.json vs registry-test-noema.json is the same input
-    # slot by construction; the path side token must not break same-input
-    # pairing (sha still compared). v4 pairs pinned it in source.
+    # slot by construction; neither the path side token nor that pin's sha
+    # is input identity (each side appends its own entries, so the copies
+    # diverge by design -- C143/queueR310 in jobs.py mint gate). C092
+    # (2026-12-18): keeping the sha here while rewriting the path to
+    # registry-test-<side>.json defeated norm_side_input's sha-drop (its
+    # ravi|noema token no longer matched), so every ASSET-ADOPT pair whose
+    # test registries had diverged read same_input=False and never starred
+    # (R5/R7 both cross-reviewed yes, 1/5 stars, canonical registry empty).
     # A-629 (2026-12-18): source also arrives as list[str] 'path @sha'
     # (all 71 PDF-FRESH-CHECK instances). Dict-only parsing made input ()
     # on both copies, so same-input was vacuous: a pair judging different
@@ -401,8 +407,10 @@ def parse_attempt(fm):
             return (str(s.get('path')), str(s.get('sha') or ''))
         m = re.match(r'^(.*?)\s+@([0-9a-fA-F]+)$', str(s).strip())
         return (m.group(1), m.group(2)) if m else (str(s).strip(), '')
-    inp = tuple(sorted((re.sub(r'registry-test-(ravi|noema)\.json$', 'registry-test-<side>.json', p), sha)
-                       for p, sha in (_pin(s) for s in src if isinstance(s, (dict, str)) and str(s).strip())))
+    inp = tuple(sorted(
+        (re.sub(r'registry-test-(ravi|noema)\.json$', 'registry-test-<side>.json', p),
+         '' if re.search(r'registry-test-(ravi|noema)\.json$', p) else sha)
+        for p, sha in (_pin(s) for s in src if isinstance(s, (dict, str)) and str(s).strip())))
     own = fm.get('own_minutes')
     try:
         own = float(own)
@@ -1283,9 +1291,27 @@ def selftest():
                          'history': ['2026-12-16T23:25:27+00:00 IN_REVIEW->DONE']})
     check('DONE with empty done_at falls back to history transition (ADOPT U1T plant)',
           _pd['done'], ts('2026-12-16T23:25:27+00:00'))
-    check('per-side test registry path normalizes, sha still compared (ADOPT v4 plant)',
+    check('per-side test registry path+sha are not input identity (C092 plant)',
           parse_attempt({'instance_id': 'T-ravi', 'source': [{'path': 'plans/context/assets/registry-test-ravi.json', 'sha': 'a'}]})['input'],
-          parse_attempt({'instance_id': 'T-noema', 'source': [{'path': 'plans/context/assets/registry-test-noema.json', 'sha': 'a'}]})['input'])
+          parse_attempt({'instance_id': 'T-noema', 'source': [{'path': 'plans/context/assets/registry-test-noema.json', 'sha': 'b'}]})['input'])
+    # C092 end-to-end plant (real ASSET-ADOPT U8T R7 shape): parse_attempt ->
+    # rounds_for with diverged per-side registry shas must star; the old
+    # objquest8 plant fed raw paths to rounds_for and missed parse_attempt
+    # rewriting the path to registry-test-<side>.json before norm_side_input.
+    def _adopt(side, reg_sha, pdf_sha, reviewer, done):
+        return parse_attempt({'instance_id': f'ASSET-ADOPT-U8T-{side}-R7', 'type_id': 'ASSET-ADOPT',
+            'type_version': 7, 'lifecycle': 'DONE', 'done_at': done,
+            'source': [{'path': 'plans/context/units/unit-08/unit-08-storyboard-v2.pdf', 'sha': pdf_sha},
+                       {'path': f'plans/context/assets/registry-test-{side}.json', 'sha': reg_sha}],
+            'review': {'by': reviewer, 'verdict': 'yes', 'at': done}})
+    check('C092 diverged test registries, same asset pin -> star',
+          [x['result'] for x in rounds_for([_adopt('ravi', '1a16c799', '72de1d94', 'noema-Execute-agent', '2026-12-17T03:00:00Z'),
+                                            _adopt('noema', '1c800725', '72de1d94', 'ravi-Context-agent', '2026-12-17T03:05:00Z')])],
+          ['star'])
+    check('C092 diverged test registries, different asset pin -> failed, never star',
+          [x['result'] for x in rounds_for([_adopt('ravi', '1a16c799', '72de1d94', 'noema-Execute-agent', '2026-12-17T03:00:00Z'),
+                                            _adopt('noema', '1c800725', 'deadbeef', 'ravi-Context-agent', '2026-12-17T03:05:00Z')])],
+          ['failed'])
     # A-629 plants: string-form source pins must bind input identity
     _sr = parse_attempt({'instance_id': 'T-U9-ravi-R28', 'type_id': 'PDF-FRESH-CHECK', 'type_version': 13,
                          'lifecycle': 'DONE', 'done_at': '2026-12-18T03:28:07+00:00',

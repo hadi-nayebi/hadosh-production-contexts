@@ -1,0 +1,86 @@
+[
+ {
+  "job_id": "MINT-OPS-LANE-RESPOND-ravi-R15-R",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-ravi-R15-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 194,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  OPS-LANE-RESPOND-ravi-R15-R",
+  "enqueued_at": 1797619278.6771677
+ },
+ {
+  "job_id": "ENG-critique-18415457",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-ravi-R15-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: OPS-LANE-RESPOND-ravi-R15-R",
+  "enqueued_at": 1797619316.9091668
+ },
+ {
+  "job_id": "C092REG-1335",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/star_ledger.py"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C092 root cause: star_ledger parse_attempt kept per-side registry-test sha while rewriting path to <side>, defeating norm_side_input sha-drop; ASSET-ADOPT pairs read different-input and never starred (1/5, canonical registry empty). Drop registry-test pin sha (C143/queueR310: registry pin is not input identity); end-to-end planted tests parse_attempt->rounds_for star/failed; selftest 147/147; real pairs now 3 stars R3/R5/R7",
+  "enqueued_at": 1797619316.9161186
+ },
+ {
+  "job_id": "ENG-seal-13415772",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R15-R.files/submit.md",
+   "job_instances/OPS-LANE-RESPOND-noema-R15-R.md",
+   "hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R15-resp.md",
+   "hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R15-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: OPS-LANE-RESPOND-noema-R15-R, submit",
+  "enqueued_at": 1797619320.2986479
+ },
+ {
+  "job_id": "SWEEP-1343",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-1340__context__1340.md",
+   "hq/team_ravi/context-20261218-1341__context__1341.md",
+   "hq/team_ravi/testb-20261218-1340__testb__1340.md"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
