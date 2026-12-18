@@ -1,0 +1,18 @@
+session_id: ctx-worker-202612181235-b3bf2ddd
+12:35:55 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+12:35:57 step 1 EXIT 0 47a0d867d741
+12:36:05 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; echo ---OPEN---; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr | tail -n 30; echo ---LENS---; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+12:36:06 step 2 EXIT 0 seen
+12:36:13 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx1235-open.txt; wc -l ~/workspace/scratch/ctx1235-open.txt; grep -oE "A-[0-9]+" ~/workspace/scratch/ctx1235-open.txt | sort -u -t- -k2 -n | tr "\n" " "; echo
+12:36:14 step 3 EXIT 0 132 /home/hatch/workspace/scratch/ctx1235-open.txt
+12:36:19 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1235 --side ravi --claim
+12:36:34 step 4 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+12:36:41 step 5 RUN ls -R plans/job_instances/PDF-LEGIBILITY-U7-noema-R50* 2>&1 | head -n 80; echo ===INSTANCE; sed -n "1,120p" plans/job_instances/PDF-LEGIBILITY-U7-noema-R50.md; echo ===SUBMIT; cat plans/job_instances/PDF-LEGIBILITY-U7-noema-R50.files/submit.md 2>&1; echo ===CHECKLIST; cat plans/job_instances/PDF-LEGIBILITY-U7-noema-R50/checklist.json 2>&1
+12:36:41 step 5 EXIT 0 plans/job_instances/PDF-LEGIBILITY-U7-noema-R50.md
+12:36:48 step 6 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U7-noema-R50; echo ---PARTNER---; grep -E "^(lifecycle|claimed_by):" plans/job_instances/PDF-LEGIBILITY-U7-ravi-R50.md; cat plans/job_instances/PDF-LEGIBILITY-U7-ravi-R50.files/submit.md 2>&1; python3 -c "import json; a=json.load(open(\"plans/job_instances/PDF-LEGIBILITY-U7-noema-R50/checklist.json\")); b=json.load(open(\"plans/job_instances/PDF-LEGIBILITY-U7-ravi-R50/checklist.json\")); print(\"noema\",a[\"reader_run\"],a[\"render_width_px\"],[(p[\"panel_id\"],p[\"verdict\"],p[\"caption_px\"]) for p in a[\"panels\"]]); print(\"ravi\",b[\"reader_run\"],b[\"render_width_px\"],[(p[\"panel_id\"],p[\"verdict\"],p[\"caption_px\"]) for p in b[\"panels\"]]); print(\"sha_eq\",a[\"pdf_sha\"]==b[\"pdf_sha\"])"
+12:36:50 step 6 EXIT 0 check checklist exit 0
+12:36:56 step 7 RUN sha256sum plans/context/units/unit-07/unit-07-raise10-ravi-r25.pdf; pdfinfo plans/context/units/unit-07/unit-07-raise10-ravi-r25.pdf 2>/dev/null | grep -E "Pages|Page size"; pdffonts plans/context/units/unit-07/unit-07-raise10-ravi-r25.pdf; python3 -c "print(round(12*400/595.44,2), round(8.06*1080/400,2))"; ls -l plans/job_instances/PDF-LEGIBILITY-U7-noema-R50/render-*.png; grep -E "^(lifecycle|claimed_by|maker_run):" plans/job_instances/PDF-LEGIBILITY-U7-noema-R50.md
+12:36:56 step 7 EXIT 0 c542947240b1f6817bd51463b98ea78034cceb7d2d5320d0b9e343ffd858c0ad  plans/context/units/unit-07/unit-07-raise10-ravi-r25.pdf
+12:37:30 DECIDE cross-review evidence supports yes, worker does not stamp; partner identical, 6/6 checks, sampled claims true
+12:37:36 step 8 RUN python3 plans/context/jobcommit.py TLDR-1235 "Context 1235 cross-review PDF-LEGIBILITY-U7-noema-R50" --files plans/hq/lane_wakeup/Context/20261218-1235.md plans/hq/lane_wakeup/Context/20261218-1235.session.log plans/hq/asks.jsonl --author ravi
+12:37:38 step 8 EXIT 0 2026-12-18 12:37:38 QUEUED TLDR-1235 catalog/done (rowless): Context 1235 cross-review PDF-LEGIBILITY-U7-noema-R50 (3 files, depth 1)
