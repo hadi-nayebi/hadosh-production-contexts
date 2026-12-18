@@ -108,7 +108,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U7S2P3-noema-REG1
 type_version: 9
-lifecycle: KILLED
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION (graduated PDF-PANEL-IMAGE v9, no star, accept_output false, test output not accepted into production without lead re-check; FAIL reopens type as proposal to Noema): regression round
   1 objective: first owed draft_brief panel of unit-07 (S2P3, coverage owed-after-calibration C173, draft DONE) generated from brief+prompt with COMPUTER SPACE style anchors, no lettering in plate, composition/free
@@ -123,7 +123,7 @@ source:
 - path: plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-PROD/briefs/P3.prompt.txt
   sha: e25e73943862d4e6cbf27752061f0599c2280a0f
 - path: plans/context/STANDARDS.draft.json
-  sha: adc2efa65dbe670ad9ad9750bf4a9a50335ef394
+  sha: 639904e5b24e71e594499f938ae8cc6baafe6cb3
 scope:
   video: section-zero
   unit: unit-07
@@ -144,14 +144,14 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Reviews-0238
-claimed_at: '2026-12-17T08:12:50+00:00'
+claimed_by: ''
+claimed_at: ''
 maker_run: ''
 held_since: ''
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 side: noema
 run_kind: test
 accept_output: false
@@ -199,11 +199,12 @@ history:
 - 2026-12-17T05:06:36+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T08:12:50+00:00 CLAIMABLE->CLAIMED by Reviews-0238
 - 2026-12-17T08:34:44+00:00 CLAIMED->KILLED passed kill_at 2026-12-17T08:32:50+00:00 (20 min)
-kill_at: '2026-12-17T08:32:50+00:00'
+- '2026-12-18T08:23:02+00:00 KILLED->CLAIMABLE inputs ready reactivate noema-pipeline-next0270 attempts 0->1 claim fields cleared, pair PDF-PANEL-IMAGE-U7S2P3-ravi-REG1 DONE identical input_sha, skill_sha injected-body verified equal both copies, dep SEG-DRAFT U7S2-ravi-PROD DONE, volatile STANDARDS.draft repin adc2efa65dbe->639904e5b24e; change named at kill: different worker claims within kill window, never merge partial (expired claim Reviews-0238, no seal)'
+kill_at: ''
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
-claimed_head: 861a35acb2a4849db722b3818ab0912772324382
+claimed_head: ''
 killed_count: 1
 ---
 
