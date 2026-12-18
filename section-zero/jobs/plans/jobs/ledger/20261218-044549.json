@@ -1,0 +1,103 @@
+[
+ {
+  "job_id": "LIAISON-0443",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261218-0444-2__liaison__0444.md",
+   "hq/team_ravi/liaison-20261218-0444__liaison__0444.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 04:43 n-2820..2824 brief",
+  "enqueued_at": 1797587066.0382712
+ },
+ {
+  "job_id": "TLDR-0442b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0442-resp.md",
+   "hq/lane_wakeup/Context/20261218-0442-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0442 resp",
+  "enqueued_at": 1797587092.7920783
+ },
+ {
+  "job_id": "ENG-invalidate-09445610",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U8-ravi-R16.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-RAISE10-U8-ravi-R16",
+  "enqueued_at": 1797587097.5842347
+ },
+ {
+  "job_id": "ENG-invalidate-09450881",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-RAISE10-U8-noema-R16.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-RAISE10-U8-noema-R16",
+  "enqueued_at": 1797587109.1914709
+ },
+ {
+  "job_id": "TLDR-P0442",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0442.md",
+   "hq/lane_wakeup/Production/20261218-0442.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0442 picked none reviews owed",
+  "enqueued_at": 1797587129.0999744
+ },
+ {
+  "job_id": "SWEEP-0445",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2175.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
