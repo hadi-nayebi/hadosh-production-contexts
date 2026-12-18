@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "TLDR-2015",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2015.md",
+   "hq/lane_wakeup/Context/20261217-2015.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 100,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2015 cross-review PDF-SEGMENT-U9-noema-REG10 evidence",
+  "enqueued_at": 1797556683.450589
+ },
+ {
+  "job_id": "TLDR-P2015",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-2015.md",
+   "hq/lane_wakeup/Production/20261217-2015.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U13S1-noema-REG10/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 100,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2015 PDF-SEG-CONTEXT-U13S1-noema-REG10 SUBMITTED checks 2/2",
+  "enqueued_at": 1797556723.393588
+ },
+ {
+  "job_id": "SWEEP-2019",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2063.md",
+   "hq/team_ravi/context-20261217-2015__context__2015.md",
+   "hq/team_ravi/testb-20261217-2016__testb__2016.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

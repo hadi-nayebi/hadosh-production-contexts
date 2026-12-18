@@ -1,0 +1,16 @@
+session_id: sz-ctx-20261217-2015-worker
+20:15:47 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+20:15:49 step 1 EXIT 0 fetched muse/sz-jobs
+20:15:56 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2015 --side ravi --claim
+20:16:16 step 2 EXIT 0 REVIEW PDF-SEGMENT-U9-noema-REG10 cross-review fallback, worker does not stamp
+20:16:16 DECIDE cross-review pick: verify deliverables+checks, agent stamps
+20:16:29 step 3 RUN python3 inspect instance+partner front matter and deliverables
+20:16:29 step 3 EXIT 0 inspected both copies
+20:16:58 step 4 RUN deliverable checks 1-3 verbatim for PDF-SEGMENT-U9-noema-REG10
+20:16:58 step 4 EXIT 0 checks 3/3, segments identical to DONE partner, B083-B084 in S1
+20:17:08 step 5 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+20:17:08 step 5 EXIT 0 asks seen/open/lens captured
+20:17:55 step 6 RUN write TLDR 20261217-2015.md with asks open lines appended
+20:17:55 step 6 EXIT 0 TLDR written
+20:17:55 step 7 RUN python3 plans/context/jobcommit.py TLDR-2015 commit TLDR+session log
+20:18:03 step 7 EXIT 0 queued TLDR-2015 (see jobcommit output)

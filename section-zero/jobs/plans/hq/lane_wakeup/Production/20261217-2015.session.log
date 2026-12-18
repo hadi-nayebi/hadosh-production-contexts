@@ -1,0 +1,21 @@
+session_id: prod-worker-20261217-2015-7f3a
+20:14:45 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md + recent Production TLDR/resp
+20:14:45 step 1 EXIT 0 prev 2010 picked none caught up, resp present
+20:15:05 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo, read-only)
+20:15:05 step 2 EXIT 0 fresh head origin/muse/sz-jobs e84b57d5f
+20:15:28 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2015 --side ravi --run-kind production --claim
+20:15:38 step 3 EXIT 0 CLAIMED PDF-SEG-CONTEXT-U13S1-noema-REG10 other-side 31m, INJECTED history/standards/skill/type v12; blocked own FRESH-CHECK pair; kill-scan 14 noema undecided
+20:16:00 step 4 RUN read instructions file + instance + segments.json + unit-13/unit-12 locked transcripts + history files
+20:16:00 step 4 EXIT 0 S1 index1/8 P1/B103 P2/B103.1 P3/B103.2 no consolidations; pins segments/transcript match
+DECIDE purpose wording carries no balloon fragment (A-533/A-547 class); claims copy cited text only (_later embellishment)
+20:16:40 step 5 RUN write context_pack.md + submit.md; pdf_checks context + purpose grep; container_checks note
+20:16:42 step 5 EXIT 0 checks 2/2 PASS
+20:17:06 step 6 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U13S1-noema-REG10 --output .../context_pack.md
+20:17:07 step 6 EXIT 0 SUBMITTED own 1.6 ENG-seal-20170669 queued
+DECIDE fresh-head standards blob ends V37, V41 claim would not resolve there; repoint all cites to c200daa3 where every pinned source blob resolves, recheck
+20:17:40 step 7 RUN git ls-tree c200daa3 sources; sed cites; pdf_checks context rerun
+20:17:42 step 7 EXIT 0 all 4 pinned blobs present at c200daa3; PASS
+20:17:50 step 8 RUN lifecycle census; asks.py seen/open/lens --job sz-prod-lane-tldr
+20:17:52 step 8 EXIT 0 SUBMITTED 3, IN_REVIEW 3, production CLAIMABLE 0 HELD 37; open asks 44; lens production
+20:18:09 step 9 RUN write TLDR 20261217-2015.md + session log; jobcommit TLDR-P2015
+20:18:09 step 9 EXIT 0 queued (see TLDR commit line)
