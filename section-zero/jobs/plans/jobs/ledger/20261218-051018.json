@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-P0505",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0505.md",
+   "hq/lane_wakeup/Production/20261218-0505.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0505 wakeup picked none, 5 cross-reviews owed",
+  "enqueued_at": 1797588543.9423168
+ },
+ {
+  "job_id": "TLDR-B0507",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0507.md",
+   "hq/lane_wakeup/TestB/20261218-0507.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0507 fallback review REG17",
+  "enqueued_at": 1797588583.1439257
+ },
+ {
+  "job_id": "SWEEP-0510",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0507__context__0507.md",
+   "hq/team_ravi/testb-20261218-0508__testb__0508.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

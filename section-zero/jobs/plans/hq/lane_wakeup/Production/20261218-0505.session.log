@@ -1,0 +1,22 @@
+session_id: prod-worker-20261218-0505-7c1e9b
+05:04:41 step 1 RUN date; ls plans/hq/lane_wakeup/Production; read plans/job_types/ops/OPS-LANE-WAKEUP.md
+05:04:41 step 1 EXIT 0 stamp 20261218-0505, type v15 worker layer pick/execute/seal/commit/report
+05:04:50 step 2 RUN read 20261218-0500.md + 20261218-0500.session.log + 20261218-0454-resp.md
+05:04:50 step 2 EXIT 0 prior picked none, 5 cross-reviews owed, resp-debt 3, 0454 resp exit: none
+05:04:57 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; asks.py seen --job sz-prod-lane-tldr
+05:04:57 step 3 EXIT 0 FETCH_HEAD 9e12902567 batch 05:04:31; seen ok
+05:05:00 step 4 RUN asks.py open --job sz-prod-lane-tldr; asks.py lens --job sz-prod-lane-tldr --next
+05:05:00 step 4 EXIT 0 87 open asks A-123..A-770, 86 REPEATED; lens truth
+05:05:08 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0505 --side ravi --run-kind production --claim
+05:05:17 step 5 EXIT 3 NONE claimable; Review instead 5 cross-reviews R7+R39+R38+REG17+SEG-DRAFT-U7S1; ESCALATION resp-debt debt=3 oldest 20261218-0110; kill-scan undecided x3 noema
+05:05:30 step 6 RUN census production instances; lifecycle of 5 review instances + R17 pair; resp presence 0110/0223/0446/0500
+05:05:30 step 6 EXIT 0 production DONE 266 HELD 37 CLAIMABLE 0 SUBMITTED 0; 5 reviews SUBMITTED test noema; R17 pair INVALIDATED both; 0500 resp present, 0110/0223/0446 absent
+05:05:40 step 7 RUN read 20261218-0500-resp.md; git ls-tree FETCH_HEAD 0500 tldr+resp
+05:05:40 step 7 EXIT 0 0500 resp exit: none a1-a4 routed; ls-tree empty, not at remote head 363bbf4e19
+05:05:50 step 8 RUN jobs.py run-checks x5 offered cross-reviews
+05:07:50 step 8 EXIT 0 R39 GREEN R38 GREEN; R7 FAIL missing resp session log, REG17 FAIL cite-root unprovisioned, SEG-DRAFT-U7S1 FAIL balloons
+05:07:56 step 9 RUN asks.py add WORKER C407 repair 0500 resp + stamp 5 cross-reviews
+05:07:56 step 9 EXIT 0 A-771
+05:08:04 step 10 DECIDE picked none is caught-up (no owed-and-unminted graduated production; 0 claimable, 37 HELD) so no MINT ask; wake is not idle: 5 cross-reviews + resp-debt listed for PART B to stamp this response, capacity to graduation support
+05:08:20 step 11 RUN write 20261218-0505.md + session log; jobcommit TLDR-P0505
+05:08:20 step 11 EXIT 0 see TLDR commit line (queued is not landed)
