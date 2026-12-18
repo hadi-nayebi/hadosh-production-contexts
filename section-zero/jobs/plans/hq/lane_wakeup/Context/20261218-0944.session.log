@@ -1,0 +1,9 @@
+session_id: 96c9982e-15fa-4275-a49a-093eef9c664b
+09:44:38 step 1 RUN git fetch + asks seen/open/lens
+09:44:52 step 1 EXIT 0 fetch FETCH_HEAD 3858c0bc92, asks seen/open 128 lines, lens production
+09:44:52 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0944 --side ravi --claim
+09:45:18 step 2 EXIT 3 NONE claimable, resp-debt 6, mint-on-empty lead-only x5
+09:45:18 step 3 RUN census + owed-review scan
+09:45:25 step 3 EXIT 0 census DONE 758 HELD 46 PENDING 3 CLAIMABLE 0 SUBMITTED 0 IN_REVIEW 0 CLAIMED 0, FETCH_HEAD 3858c0bc92, 0941 resp paired
+09:45:33 DECIDE picked none truthful: exit3 + no owed review/xrev/pass2 eligible; repeats A-851/A-852 only, no new ask
+09:45:40 step 4 RUN write TLDR 20261218-0944.md + jobcommit TLDR-0944

@@ -192,7 +192,7 @@ def selftest():
     old = jobs.INST; jobs.INST = d
     try:
         def mk(iid, **kw):
-            fm = {"instance_id": iid, "lifecycle": "SUBMITTED", "run_kind": "test", "claimed_by": "Context-1800",
+            fm = {"instance_id": iid, "type_id": "T-FIXTURE", "lifecycle": "SUBMITTED", "run_kind": "test", "claimed_by": "Context-1800",
                   "done_at": "2026-12-16T23:00:00+00:00", "seal_output": "x", "history": []}  # GAPS-0536: SUBMITTED seal mark
             fm.update(kw)
             if os.path.exists(jobs.inst_path(iid)): os.remove(jobs.inst_path(iid))  # fixture reset, not a lifecycle move (GAPS-0136)

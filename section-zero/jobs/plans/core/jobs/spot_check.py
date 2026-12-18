@@ -86,7 +86,7 @@ def selftest():
     # find ids on both sides of the sampler deterministically
     sel = next(f"T{i}-pool-PROD" for i in range(1000) if selected(f"T{i}-pool-PROD"))
     unsel = next(f"T{i}-pool-PROD" for i in range(1000) if not selected(f"T{i}-pool-PROD"))
-    base = {"side": "pool", "subgroup": "production", "lifecycle": "DONE"}
+    base = {"type_id": "T-FIXTURE", "side": "pool", "subgroup": "production", "lifecycle": "DONE"}
     assert due([dict(base, instance_id=sel)]) == [sel]; ok += 1
     assert due([dict(base, instance_id=unsel)]) == []; ok += 1
     assert due([dict(base, instance_id=sel, spot_check={"by": "ravi", "verdict": "pass", "evidence": "checked output", "at": "2026-12-17"})]) == []; ok += 1
@@ -95,7 +95,7 @@ def selftest():
     with tempfile.TemporaryDirectory() as d:
         old = jobs.INST; jobs.INST = d
         try:
-            fm = dict(base, instance_id=sel, review={"by": "Production-agent", "verdict": "yes"})
+            fm = dict(base, instance_id=sel, review={"by": "Production-agent", "verdict": "yes", "evidence": "sealed", "at": "t"})
             jobs.write(jobs.inst_path(sel), fm, "body\n")
             for bad in [("Production-agent", "pass", "checked output"),   # lane, not lead
                         ("ravi", "pass", "ok"),                          # thin evidence
@@ -108,7 +108,7 @@ def selftest():
             try: stamp(sel, "noema", "pass", "second check here"); raise AssertionError("double")
             except SystemExit: ok += 1
             # sealer cannot spot-check own seal
-            fm3 = dict(base, instance_id=unsel, review={"by": "ravi-main", "verdict": "yes"})
+            fm3 = dict(base, instance_id=unsel, review={"by": "ravi-main", "verdict": "yes", "evidence": "sealed", "at": "t"})
             jobs.write(jobs.inst_path(unsel), fm3, "body\n")
             try: stamp(unsel, "ravi", "pass", "checked my own seal"); raise AssertionError("self")
             except SystemExit: ok += 1
@@ -132,7 +132,8 @@ def selftest():
                              ("sealer embedded", dict(base, instance_id=sel, review={"by": "x-ravi-main"})),
                              ("sealer numeric", dict(base, instance_id=sel, review={"by": 7})),
                              ("id mismatch", dict(base, instance_id=unsel))]:
-                jobs.write(jobs.inst_path(sel), fm, "body\n")
+                try: jobs.write(jobs.inst_path(sel), fm, "body\n")
+                except SystemExit: open(jobs.inst_path(sel), "w").write("---\n" + jobs.yaml.safe_dump(fm, sort_keys=False) + "---\nbody\n")  # messy hand-written instance stamp() must read+refuse (GAPS-0336 stamp gate)
                 try: stamp(sel, "ravi", "pass", "checked output thoroughly"); raise AssertionError(name)
                 except SystemExit: ok += 1
         finally:

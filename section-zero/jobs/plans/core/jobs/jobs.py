@@ -146,6 +146,18 @@ def _strict_json(path):
     return json.load(open(path), object_pairs_hook=no_dup, parse_constant=no_const)
 
 def write(path, fm, body):
+    # GAPS-0936 C110: an instance must carry its identity mark at
+    # write(). Census 2026-12-18 09:36: 1104 instances, instance_id
+    # and type_id present 1104/1104, id == filename 1104/1104 --
+    # clean by convention only. Planted write() with neither, with
+    # instance_id only, and with type_id only all landed: an
+    # identity-less instance cannot be keyed by deps/star/review
+    # (streams 4/5/6) and its hand-offs leave no mark anywhere.
+    # Engine writers always set both (mint/redo/history fixtures);
+    # repair = stamp instance_id + type_id, then write succeeds.
+    if isinstance(fm, dict) and "lifecycle" in fm and (not str(fm.get("instance_id") or "").strip()
+                                 or not str(fm.get("type_id") or "").strip()):  # lifecycle = instance; type files (type_id, no lifecycle) exempt
+        raise SystemExit(f"{path}: instance with no {'instance_id' if not str(fm.get('instance_id') or '').strip() else 'type_id'} identity mark — deps, star and review key on instance_id/type_id; use mint so the identity lands on the instance")
     # GAPS-0036 C110: unknown lifecycle never lands through the engine.
     # Census 2026-12-18 00:36: 1021 instances, 1 PUSH80-BUILT
     # (PDF-ASSEMBLE-U11-ravi-PUSH80, hand-written) -- no OK_NEXT exit, so
@@ -2923,7 +2935,7 @@ def selftest():
     readiness("/"); claim("K697", "w1"); kill_scan(iso(now() + dt.timedelta(minutes=21)))
     reactivate("K697", "different worker executes same wake"); ok += expect_fail(claim, "K697", "w1")  # killed claimer refused
     claim("K697", "w7"); ok += 1                                                                     # different worker ok
-    _kr = {"instance_id": "KILLREASON", "lifecycle": "RUNNING", "history": []}
+    _kr = {"type_id": "T-FIXTURE", "instance_id": "KILLREASON", "lifecycle": "RUNNING", "history": []}
     ok += expect_fail(move, _kr, "KILLED")                                                   # reasonless KILLED refused
     ok += expect_fail(move, _kr, "KILLED", "   ")                                            # whitespace-only reason refused
     assert _kr["lifecycle"] == "RUNNING" and _kr["history"] == []; ok += 1                   # refusal mutates nothing
@@ -2932,7 +2944,7 @@ def selftest():
     move(_kr, "KILLED", "worker stalled, no submit", via_kill=True); assert _kr["lifecycle"] == "KILLED" and "worker stalled" in _kr["history"][-1]; ok += 1  # kill-scan path succeeds
     # GAPS-0736 C110: INVALIDATED/CANCELLED/FAILED need a reason like KILLED
     for _new, _old in (("INVALIDATED", "DONE"), ("CANCELLED", "CLAIMABLE"), ("FAILED", "RUNNING")):
-        _dr = {"instance_id": "DEADREASON", "lifecycle": _old, "history": []}
+        _dr = {"type_id": "T-FIXTURE", "instance_id": "DEADREASON", "lifecycle": _old, "history": []}
         ok += expect_fail(move, _dr, _new)                                               # reasonless dead-end refused
         ok += expect_fail(move, _dr, _new, "   ")                                        # whitespace-only refused
         assert _dr["lifecycle"] == _old and _dr["history"] == []; ok += 1               # refusal mutates nothing
@@ -2951,7 +2963,7 @@ def selftest():
         assert _dr["lifecycle"] == _new and "superseded" in _dr["history"][-1]; ok += 1  # noted succeeds
     # GAPS-0936 C179/C110: waiting hand-offs need a note naming the input/owner
     for _new, _old in (("HELD", "PENDING"), ("BLOCKED", "RUNNING"), ("ESCALATED", "HELD"), ("FROZEN", "PENDING")):
-        _wr = {"instance_id": "WAITREASON", "lifecycle": _old, "history": [], "held_on": ""}
+        _wr = {"type_id": "T-FIXTURE", "instance_id": "WAITREASON", "lifecycle": _old, "history": [], "held_on": ""}
         ok += expect_fail(move, _wr, _new)                                               # reasonless wait refused
         ok += expect_fail(move, _wr, _new, "   ")                                        # whitespace-only refused
         assert _wr["lifecycle"] == _old and _wr["history"] == []; ok += 1               # refusal mutates nothing
@@ -2961,10 +2973,10 @@ def selftest():
     # a stale/empty held_on can no longer survive a noted wait move, and
     # an explicit held_on (mint/readiness/redo) is preserved exactly.
     for _old, _new in (("PENDING", "HELD"), ("CLAIMABLE", "HELD"), ("BLOCKED", "HELD"), ("CLAIMED", "BLOCKED")):
-        _hm = {"instance_id": "HELDMARK", "lifecycle": _old, "history": [], "held_on": "stale old input"}
+        _hm = {"type_id": "T-FIXTURE", "instance_id": "HELDMARK", "lifecycle": _old, "history": [], "held_on": "stale old input"}
         move(_hm, _new, "waiting NEW-INPUT-U6")
         assert _hm["lifecycle"] == _new and _hm["held_on"] == "waiting NEW-INPUT-U6" and _hm.get("held_since"); ok += 1
-    _hm = {"instance_id": "HELDMARK", "lifecycle": "PLANNED", "history": [], "held_on": ""}
+    _hm = {"type_id": "T-FIXTURE", "instance_id": "HELDMARK", "lifecycle": "PLANNED", "history": [], "held_on": ""}
     move(_hm, "HELD", "minted", via_pending=True, held_on="manual hold: owner review")
     assert _hm["held_on"] == "manual hold: owner review"; ok += 1  # explicit held_on preserved, note stays history
     # GAPS-2336 C179/C110: release (CLAIMABLE/PENDING) clears held_on +
@@ -2973,31 +2985,31 @@ def selftest():
     for _old, _new, _kw in (("HELD", "CLAIMABLE", {"via_readiness": True}),
                             ("ESCALATED", "CLAIMABLE", {"via_reactivate": True}),
                             ("HELD", "PENDING", {"via_pending": True})):
-        _rm = {"instance_id": "RELEASEMARK", "lifecycle": _old, "history": [],
+        _rm = {"type_id": "T-FIXTURE", "instance_id": "RELEASEMARK", "lifecycle": _old, "history": [],
                "held_on": "stale old input", "held_since": "2026-12-17T00:00:00+00:00"}
         move(_rm, _new, "inputs ready", **_kw)
         assert _rm["lifecycle"] == _new and _rm["held_on"] == "" and "held_since" not in _rm; ok += 1
-    _rm = {"instance_id": "RELEASEMARK", "lifecycle": "PLANNED", "history": [], "held_on": "stale"}
+    _rm = {"type_id": "T-FIXTURE", "instance_id": "RELEASEMARK", "lifecycle": "PLANNED", "history": [], "held_on": "stale"}
     move(_rm, "PENDING", "minted", via_pending=True, held_on="")
     assert _rm["held_on"] == ""; ok += 1  # mint explicit clear still exact
     # GAPS-0036 C110: unknown lifecycle refused at write(), known/absent ok
     import tempfile as _tf
     _wp = os.path.join(_tf.mkdtemp(), "UNKNOWNMARK.md")
-    ok += expect_fail(write, _wp, {"instance_id": "UNKNOWNMARK", "lifecycle": "PUSH80-BUILT"}, "body")
+    ok += expect_fail(write, _wp, {"type_id": "T-FIXTURE", "instance_id": "UNKNOWNMARK", "lifecycle": "PUSH80-BUILT"}, "body")
     assert not os.path.exists(_wp); ok += 1  # refusal writes nothing
-    write(_wp, {"instance_id": "UNKNOWNMARK", "lifecycle": "SUBMITTED", "claimed_by": "Forward-0001", "done_at": "2026-12-18T05:00:00Z", "seal_output": "x"}, "body")  # GAPS-0536 fixture completed: SUBMITTED now needs its seal mark
+    write(_wp, {"type_id": "T-FIXTURE", "instance_id": "UNKNOWNMARK", "lifecycle": "SUBMITTED", "claimed_by": "Forward-0001", "done_at": "2026-12-18T05:00:00Z", "seal_output": "x"}, "body")  # GAPS-0536 fixture completed: SUBMITTED now needs its seal mark
     assert read(_wp)[0]["lifecycle"] == "SUBMITTED"; ok += 1  # repair to a real state lands
     # GAPS-0136 C110: lifecycle change via write() needs the move() mark
-    _wm = {"instance_id": "WRITEMARK", "lifecycle": "IN_REVIEW", "history": ["t SUBMITTED->IN_REVIEW"], "side_review": {"by": "Context-agent", "verdict": "yes", "evidence": "ok", "at": "t"}}
+    _wm = {"type_id": "T-FIXTURE", "instance_id": "WRITEMARK", "lifecycle": "IN_REVIEW", "history": ["t SUBMITTED->IN_REVIEW"], "side_review": {"by": "Context-agent", "verdict": "yes", "evidence": "ok", "at": "t"}}
     write(_wp, _wm, "body"); ok += 1  # same-state rewrite lands
     ok += expect_fail(write, _wp, dict(_wm, lifecycle="DONE"), "body")  # hand-set verdict refused
     ok += expect_fail(write, _wp, dict(_wm, lifecycle="DONE", history=_wm["history"] + ["t SUBMITTED->DONE"]), "body")  # wrong-origin mark refused
     assert read(_wp)[0]["lifecycle"] == "IN_REVIEW"; ok += 1  # refusals wrote nothing
     _wm2 = dict(_wm, history=list(_wm["history"]), review={"by": "TestB-agent", "verdict": "yes", "evidence": "ok", "at": "t"}); move(_wm2, "DONE", "evidence", via_review=True)
     write(_wp, _wm2, "body"); assert read(_wp)[0]["lifecycle"] == "DONE"; ok += 1  # engine move + write lands
-    ok += expect_fail(write, _wp, {"instance_id": "WRITEMARK", "history": _wm2["history"]}, "body")  # dropping lifecycle refused
+    ok += expect_fail(write, _wp, {"type_id": "T-FIXTURE", "instance_id": "WRITEMARK", "history": _wm2["history"]}, "body")  # dropping lifecycle refused
     # GAPS-0236 C110/C407: verdict stamp must agree with lifecycle at write()
-    _vm = {"instance_id": "VERDICTSTAMP", "lifecycle": "DONE", "history": ["t IN_REVIEW->DONE"],
+    _vm = {"type_id": "T-FIXTURE", "instance_id": "VERDICTSTAMP", "lifecycle": "DONE", "history": ["t IN_REVIEW->DONE"],
            "review": {"by": "TestB-agent", "verdict": "yes", "evidence": "ok", "at": "t"}}
     write(_wp, _vm, "body"); ok += 1  # DONE + review yes lands
     ok += expect_fail(write, _wp, dict(_vm, review=dict(_vm["review"], verdict="no")), "body")  # DONE + review no refused
@@ -3008,20 +3020,20 @@ def selftest():
                     review=dict(_vm["review"], verdict="no"),
                     side_review={"by": "Context-agent", "verdict": "yes", "evidence": "ok", "at": "t"}), "body"); ok += 1  # REJECTED + review no + side yes (cross no) lands
     ok += expect_fail(write, _wp, dict(_vm, lifecycle="REJECTED", history=_vm["history"] + ["t DONE->REJECTED"]), "body")  # REJECTED + review yes refused
-    _vm2 = {"instance_id": "VERDICTSTAMP", "lifecycle": "IN_REVIEW", "history": ["t SUBMITTED->IN_REVIEW"],
+    _vm2 = {"type_id": "T-FIXTURE", "instance_id": "VERDICTSTAMP", "lifecycle": "IN_REVIEW", "history": ["t SUBMITTED->IN_REVIEW"],
             "side_review": {"by": "Context-agent", "verdict": "yes", "evidence": "ok", "at": "t"}}
     _wp2 = os.path.join(_tf.mkdtemp(), "VERDICTSTAMP2.md")
     write(_wp2, _vm2, "body"); ok += 1  # IN_REVIEW + side yes lands
     ok += expect_fail(write, _wp2, dict(_vm2, side_review=dict(_vm2["side_review"], verdict="no")), "body")  # IN_REVIEW + side no refused (same-state stamp flip)
     # GAPS-0336 C110/C407: verdict state must carry its complete stamp
     _wp3 = os.path.join(_tf.mkdtemp(), "STAMPMARK.md")
-    ok += expect_fail(write, _wp3, {"instance_id": "STAMPMARK", "lifecycle": "DONE", "history": ["t IN_REVIEW->DONE"]}, "body")  # DONE no stamp refused
-    ok += expect_fail(write, _wp3, {"instance_id": "STAMPMARK", "lifecycle": "REJECTED", "history": ["t IN_REVIEW->REJECTED"]}, "body")  # REJECTED no stamp refused
-    ok += expect_fail(write, _wp3, {"instance_id": "STAMPMARK", "lifecycle": "IN_REVIEW", "history": ["t SUBMITTED->IN_REVIEW"]}, "body")  # IN_REVIEW no side stamp refused
+    ok += expect_fail(write, _wp3, {"type_id": "T-FIXTURE", "instance_id": "STAMPMARK", "lifecycle": "DONE", "history": ["t IN_REVIEW->DONE"]}, "body")  # DONE no stamp refused
+    ok += expect_fail(write, _wp3, {"type_id": "T-FIXTURE", "instance_id": "STAMPMARK", "lifecycle": "REJECTED", "history": ["t IN_REVIEW->REJECTED"]}, "body")  # REJECTED no stamp refused
+    ok += expect_fail(write, _wp3, {"type_id": "T-FIXTURE", "instance_id": "STAMPMARK", "lifecycle": "IN_REVIEW", "history": ["t SUBMITTED->IN_REVIEW"]}, "body")  # IN_REVIEW no side stamp refused
     ok += expect_fail(write, _wp3, dict(_vm, review={"verdict": "yes"}), "body")  # stamp without by/evidence refused
     ok += expect_fail(write, _wp3, dict(_vm, review="yes"), "body")  # string stamp refused
     assert not os.path.exists(_wp3); ok += 1  # refusals wrote nothing
-    write(_wp3, {"instance_id": "STAMPMARK", "lifecycle": "DONE", "run_kind": "adopted", "history": ["t ADOPT"]}, "body")
+    write(_wp3, {"type_id": "T-FIXTURE", "instance_id": "STAMPMARK", "lifecycle": "DONE", "run_kind": "adopted", "history": ["t ADOPT"]}, "body")
     assert read(_wp3)[0]["lifecycle"] == "DONE"; ok += 1  # adopted DONE exempt
     write(_wp3, dict(_vm, history=_vm["history"] + ["t DONE->DONE"]), "body"); ok += 1  # repair: complete stamp lands
     # GAPS-0436 C179/C116/C110: waiting/claimed/ready state carries its mark
@@ -3035,9 +3047,9 @@ def selftest():
                 {"instance_id": "STATEMARK", "lifecycle": "CLAIMABLE", "history": [], "held_on": "stale input"}):
         ok += expect_fail(write, _wp4, _fm, "body")  # mark-less/stale-mark state refused
     assert not os.path.exists(_wp4); ok += 1  # refusals wrote nothing
-    write(_wp4, {"instance_id": "STATEMARK", "lifecycle": "HELD", "history": [], "held_on": "PDF-ASSEMBLE-U6 DONE"}, "body"); ok += 1  # held_on named lands
-    write(_wp4, {"instance_id": "STATEMARK", "lifecycle": "CLAIMABLE", "history": ["t HELD->CLAIMABLE"], "held_on": "", "claimed_by": ""}, "body"); ok += 1  # clean release lands
-    write(_wp4, {"instance_id": "STATEMARK", "lifecycle": "CLAIMED", "history": ["t HELD->CLAIMABLE", "t CLAIMABLE->CLAIMED"], "claimed_by": "Forward-0001"}, "body"); ok += 1  # claimed_by named lands
+    write(_wp4, {"type_id": "T-FIXTURE", "instance_id": "STATEMARK", "lifecycle": "HELD", "history": [], "held_on": "PDF-ASSEMBLE-U6 DONE"}, "body"); ok += 1  # held_on named lands
+    write(_wp4, {"type_id": "T-FIXTURE", "instance_id": "STATEMARK", "lifecycle": "CLAIMABLE", "history": ["t HELD->CLAIMABLE"], "held_on": "", "claimed_by": ""}, "body"); ok += 1  # clean release lands
+    write(_wp4, {"type_id": "T-FIXTURE", "instance_id": "STATEMARK", "lifecycle": "CLAIMED", "history": ["t HELD->CLAIMABLE", "t CLAIMABLE->CLAIMED"], "claimed_by": "Forward-0001"}, "body"); ok += 1  # claimed_by named lands
     # GAPS-0536 C114/C110: SUBMITTED carries its seal mark
     _wp5 = os.path.join(_tf.mkdtemp(), "SEALMARK.md")
     for _fm in ({"instance_id": "SEALMARK", "lifecycle": "SUBMITTED", "history": []},
@@ -3046,69 +3058,77 @@ def selftest():
                 {"instance_id": "SEALMARK", "lifecycle": "SUBMITTED", "history": [], "claimed_by": "Forward-0001", "done_at": "2026-12-18T05:00:00Z", "seal_output": "  "}):
         ok += expect_fail(write, _wp5, _fm, "body")  # seal-mark-less SUBMITTED refused
     assert not os.path.exists(_wp5); ok += 1  # refusals wrote nothing
-    write(_wp5, {"instance_id": "SEALMARK", "lifecycle": "SUBMITTED", "history": ["t RUNNING->SUBMITTED output x"], "claimed_by": "Forward-0001", "done_at": "2026-12-18T05:00:00Z", "seal_output": "plans/job_instances/SEALMARK.files/submit.md"}, "body"); ok += 1  # complete seal mark lands
+    write(_wp5, {"type_id": "T-FIXTURE", "instance_id": "SEALMARK", "lifecycle": "SUBMITTED", "history": ["t RUNNING->SUBMITTED output x"], "claimed_by": "Forward-0001", "done_at": "2026-12-18T05:00:00Z", "seal_output": "plans/job_instances/SEALMARK.files/submit.md"}, "body"); ok += 1  # complete seal mark lands
     # GAPS-0636 C110: dead-end state carries its reason mark
     _wp6 = os.path.join(_tf.mkdtemp(), "DEADMARK.md")
     for _lc in ("INVALIDATED", "CANCELLED", "KILLED", "FAILED"):
-        ok += expect_fail(write, _wp6, {"instance_id": "DEADMARK", "lifecycle": _lc, "history": []}, "body")  # reason-less dead end refused
-        ok += expect_fail(write, _wp6, {"instance_id": "DEADMARK", "lifecycle": _lc, "history": [f"t CLAIMABLE->{_lc}"]}, "body")  # move line without reason refused
+        ok += expect_fail(write, _wp6, {"type_id": "T-FIXTURE", "instance_id": "DEADMARK", "lifecycle": _lc, "history": []}, "body")  # reason-less dead end refused
+        ok += expect_fail(write, _wp6, {"type_id": "T-FIXTURE", "instance_id": "DEADMARK", "lifecycle": _lc, "history": [f"t CLAIMABLE->{_lc}"]}, "body")  # move line without reason refused
     assert not os.path.exists(_wp6); ok += 1  # refusals wrote nothing
-    write(_wp6, {"instance_id": "DEADMARK", "lifecycle": "INVALIDATED", "history": ["t CLAIMABLE->INVALIDATED upstream PDF-U6 invalidated"]}, "body"); ok += 1  # reasoned dead end lands
+    write(_wp6, {"type_id": "T-FIXTURE", "instance_id": "DEADMARK", "lifecycle": "INVALIDATED", "history": ["t CLAIMABLE->INVALIDATED upstream PDF-U6 invalidated"]}, "body"); ok += 1  # reasoned dead end lands
     # GAPS-0736 C110: terminal state never lands through write()
     _wp7 = os.path.join(_tf.mkdtemp(), "TERMMARK.md")
     for _lc in ("SEALED", "LANDED", "CONDENSED"):
-        ok += expect_fail(write, _wp7, {"instance_id": "TERMMARK", "lifecycle": _lc, "history": []}, "body")  # mark-less terminal refused
-        ok += expect_fail(write, _wp7, {"instance_id": "TERMMARK", "lifecycle": _lc, "history": [f"t DONE->{_lc} forged"]}, "body")  # forged history still refused: no evidence engine
+        ok += expect_fail(write, _wp7, {"type_id": "T-FIXTURE", "instance_id": "TERMMARK", "lifecycle": _lc, "history": []}, "body")  # mark-less terminal refused
+        ok += expect_fail(write, _wp7, {"type_id": "T-FIXTURE", "instance_id": "TERMMARK", "lifecycle": _lc, "history": [f"t DONE->{_lc} forged"]}, "body")  # forged history still refused: no evidence engine
     assert not os.path.exists(_wp7); ok += 1  # refusals wrote nothing
     # GAPS-0836 C110: PLANNED/PENDING carry the mint mark at write()
     _wp8 = os.path.join(_tf.mkdtemp(), "MINTMARK.md")
-    ok += expect_fail(write, _wp8, {"instance_id": "MINTMARK", "lifecycle": "PLANNED", "history": []}, "body")  # pre-mint state on disk refused
-    ok += expect_fail(write, _wp8, {"instance_id": "MINTMARK", "lifecycle": "PENDING", "history": []}, "body")  # mark-less PENDING refused
-    ok += expect_fail(write, _wp8, {"instance_id": "MINTMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING"]}, "body")  # move line without mint note refused
-    ok += expect_fail(write, _wp8, {"instance_id": "MINTMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"], "claimed_by": "w1"}, "body")  # stale claim refused
-    ok += expect_fail(write, _wp8, {"instance_id": "MINTMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"], "held_on": "stale input"}, "body")  # stale wait refused
+    ok += expect_fail(write, _wp8, {"type_id": "T-FIXTURE", "instance_id": "MINTMARK", "lifecycle": "PLANNED", "history": []}, "body")  # pre-mint state on disk refused
+    ok += expect_fail(write, _wp8, {"type_id": "T-FIXTURE", "instance_id": "MINTMARK", "lifecycle": "PENDING", "history": []}, "body")  # mark-less PENDING refused
+    ok += expect_fail(write, _wp8, {"type_id": "T-FIXTURE", "instance_id": "MINTMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING"]}, "body")  # move line without mint note refused
+    ok += expect_fail(write, _wp8, {"type_id": "T-FIXTURE", "instance_id": "MINTMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"], "claimed_by": "w1"}, "body")  # stale claim refused
+    ok += expect_fail(write, _wp8, {"type_id": "T-FIXTURE", "instance_id": "MINTMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"], "held_on": "stale input"}, "body")  # stale wait refused
     assert not os.path.exists(_wp8); ok += 1  # refusals wrote nothing
-    write(_wp8, {"instance_id": "MINTMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"], "claimed_by": "", "held_on": ""}, "body"); ok += 1  # minted PENDING lands
+    write(_wp8, {"type_id": "T-FIXTURE", "instance_id": "MINTMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"], "claimed_by": "", "held_on": ""}, "body"); ok += 1  # minted PENDING lands
+    # GAPS-0936 C110: identity mark at write() — instance_id + type_id
+    _wp9 = os.path.join(_tf.mkdtemp(), "IDENTMARK.md")
+    ok += expect_fail(write, _wp9, {"lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"]}, "body")  # no identity refused
+    ok += expect_fail(write, _wp9, {"instance_id": "IDENTMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"]}, "body")  # no type_id refused
+    ok += expect_fail(write, _wp9, {"type_id": "T-FIXTURE", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"]}, "body")  # no instance_id refused
+    ok += expect_fail(write, _wp9, {"type_id": " ", "instance_id": "IDENTMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"]}, "body")  # blank type_id refused
+    assert not os.path.exists(_wp9); ok += 1  # refusals wrote nothing
+    write(_wp9, {"type_id": "T-FIXTURE", "instance_id": "IDENTMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"]}, "body"); ok += 1  # identified instance lands
     # BACKLOG-W2: ESCALATED exits — rehold to HELD (exact held_on note, strikes reset)
     # and kill to INVALIDATED with reason; reasonless both refused, nothing mutated.
-    _er = {"instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}
+    _er = {"type_id": "T-FIXTURE", "instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}
     ok += expect_fail(move, _er, "HELD")                                                 # reasonless rehold refused
     ok += expect_fail(move, _er, "INVALIDATED")                                          # reasonless kill refused
     assert _er["lifecycle"] == "ESCALATED" and _er["chain_strikes"] == 2 and _er["history"] == []; ok += 1
     move(_er, "HELD", _er["held_on"]); assert _er["lifecycle"] == "HELD" and _er["chain_strikes"] == 0 and "ESCALATED->HELD" in _er["history"][-1]; ok += 1  # rehold succeeds, strikes reset
-    _ek = {"instance_id": "ESCKILL", "lifecycle": "ESCALATED", "history": [], "held_on": "x"}
+    _ek = {"type_id": "T-FIXTURE", "instance_id": "ESCKILL", "lifecycle": "ESCALATED", "history": [], "held_on": "x"}
     move(_ek, "INVALIDATED", "flawed mint: no minted_by, lead-only lane; deleted batch, remint clean", via_invalidate=True)
     assert _ek["lifecycle"] == "INVALIDATED" and "flawed mint" in _ek["history"][-1]; ok += 1  # kill with reason succeeds
     # GAPS-1036 C110/C112: verdicts only through review(), never plain state
     for _new in ("DONE", "REJECTED"):
-        _vr = {"instance_id": "VERDICTMARK", "lifecycle": "IN_REVIEW", "history": []}
+        _vr = {"type_id": "T-FIXTURE", "instance_id": "VERDICTMARK", "lifecycle": "IN_REVIEW", "history": []}
         ok += expect_fail(move, _vr, _new)                                               # reasonless verdict refused
         ok += expect_fail(move, _vr, _new, "looks fine")                                 # noted plain verdict still refused: no stamp/redo
         assert _vr["lifecycle"] == "IN_REVIEW" and _vr["history"] == [] and "review" not in _vr; ok += 1  # refusal mutates nothing
         move(_vr, _new, "evidence", via_review=True); assert _vr["lifecycle"] == _new; ok += 1  # review() path succeeds
     # GAPS-1136 C116/C114: claim/seal only through claim()/seal(), never plain state
     for _new, _old, _kw in (("CLAIMED", "CLAIMABLE", {"via_claim": True}), ("SUBMITTED", "RUNNING", {"via_seal": True})):
-        _cr = {"instance_id": "CLAIMSEALMARK", "lifecycle": _old, "history": []}
+        _cr = {"type_id": "T-FIXTURE", "instance_id": "CLAIMSEALMARK", "lifecycle": _old, "history": []}
         ok += expect_fail(move, _cr, _new)                                               # reasonless plain hand-off refused
         ok += expect_fail(move, _cr, _new, "by w1 / output x")                           # noted plain hand-off still refused: no stamps/gates
         assert _cr["lifecycle"] == _old and _cr["history"] == []; ok += 1               # refusal mutates nothing
         move(_cr, _new, "engine", **_kw); assert _cr["lifecycle"] == _new; ok += 1       # engine path succeeds
     # watchdog1218 via_readiness: plain CLAIMABLE release refused, engine ok
     for _old in ("PENDING", "HELD"):
-        _rr = {"instance_id": "READYMARK", "lifecycle": _old, "history": []}
+        _rr = {"type_id": "T-FIXTURE", "instance_id": "READYMARK", "lifecycle": _old, "history": []}
         ok += expect_fail(move, _rr, "CLAIMABLE")                                       # plain release refused
         ok += expect_fail(move, _rr, "CLAIMABLE", "inputs ready")                       # noted plain still refused: no evaluation ran
         assert _rr["lifecycle"] == _old and _rr["history"] == []; ok += 1               # refusal mutates nothing
         move(_rr, "CLAIMABLE", "inputs ready", via_readiness=True); assert _rr["lifecycle"] == "CLAIMABLE"; ok += 1
     # GAPS-1436: IN_REVIEW only via side_review/review; CLAIMABLE only via readiness/reactivate (all olds)
     for _old in ("SUBMITTED", "SEALED"):
-        _ir = {"instance_id": "INREVIEWMARK", "lifecycle": _old, "history": []}
+        _ir = {"type_id": "T-FIXTURE", "instance_id": "INREVIEWMARK", "lifecycle": _old, "history": []}
         ok += expect_fail(move, _ir, "IN_REVIEW")
         ok += expect_fail(move, _ir, "IN_REVIEW", "side-review yes by Context-agent")
         assert _ir["lifecycle"] == _old and _ir["history"] == []; ok += 1
         move(_ir, "IN_REVIEW", "side-review yes", via_in_review=True); assert _ir["lifecycle"] == "IN_REVIEW"; ok += 1
     for _old in ("KILLED", "ESCALATED", "FAILED"):
-        _rc = {"instance_id": "REACTMARK", "lifecycle": _old, "history": []}
+        _rc = {"type_id": "T-FIXTURE", "instance_id": "REACTMARK", "lifecycle": _old, "history": []}
         ok += expect_fail(move, _rc, "CLAIMABLE")
         ok += expect_fail(move, _rc, "CLAIMABLE", "attempt 2: changed input")
         assert _rc["lifecycle"] == _old and _rc["history"] == []; ok += 1
@@ -3116,7 +3136,7 @@ def selftest():
     # GAPS-1536: SEALED/LANDED/CONDENSED only via terminal engine, never plain
     for _old, _new in (("SUBMITTED", "SEALED"), ("DONE", "LANDED"), ("DONE", "CONDENSED"),
                        ("REJECTED", "CONDENSED"), ("INVALIDATED", "CONDENSED"), ("LANDED", "CONDENSED")):
-        _tm = {"instance_id": "TERMINALMARK", "lifecycle": _old, "history": []}
+        _tm = {"type_id": "T-FIXTURE", "instance_id": "TERMINALMARK", "lifecycle": _old, "history": []}
         ok += expect_fail(move, _tm, _new)
         ok += expect_fail(move, _tm, _new, "landed abc1234 / condensed")
         assert _tm["lifecycle"] == _old and _tm["history"] == []; ok += 1
@@ -3128,7 +3148,7 @@ def selftest():
                             ("CLAIMED", "RUNNING", {"via_running": True}),
                             ("BLOCKED", "RUNNING", {"via_running": True}),
                             ("SUBMITTED", "RUNNING", {"via_running": True})):
-        _pm = {"instance_id": "PENDRUNMARK", "lifecycle": _old, "history": []}
+        _pm = {"type_id": "T-FIXTURE", "instance_id": "PENDRUNMARK", "lifecycle": _old, "history": []}
         ok += expect_fail(move, _pm, _new)
         ok += expect_fail(move, _pm, _new, "plain state note")
         assert _pm["lifecycle"] == _old and _pm["history"] == []; ok += 1
@@ -3137,21 +3157,21 @@ def selftest():
     for _old, _new, _kw in (("CLAIMED", "KILLED", {"via_kill": True}),
                             ("RUNNING", "FAILED", {"via_failed": True}),
                             ("SUBMITTED", "FAILED", {"via_failed": True})):
-        _km = {"instance_id": "KILLFAILMARK", "lifecycle": _old, "history": []}
+        _km = {"type_id": "T-FIXTURE", "instance_id": "KILLFAILMARK", "lifecycle": _old, "history": []}
         ok += expect_fail(move, _km, _new)
         ok += expect_fail(move, _km, _new, "stalled / crashed, plain note")
         assert _km["lifecycle"] == _old and _km["history"] == []; ok += 1
         move(_km, _new, "engine hand-off", **_kw); assert _km["lifecycle"] == _new; ok += 1
     # GAPS-1836: INVALIDATED only via invalidate() cascade, never plain
     for _old in ("PENDING", "CLAIMABLE", "DONE", "ESCALATED"):
-        _im = {"instance_id": "INVALMARK", "lifecycle": _old, "history": []}
+        _im = {"type_id": "T-FIXTURE", "instance_id": "INVALMARK", "lifecycle": _old, "history": []}
         ok += expect_fail(move, _im, "INVALIDATED")
         ok += expect_fail(move, _im, "INVALIDATED", "flawed batch, remint clean")
         assert _im["lifecycle"] == _old and _im["history"] == []; ok += 1
         move(_im, "INVALIDATED", "flawed batch, remint clean", via_invalidate=True); assert _im["lifecycle"] == "INVALIDATED"; ok += 1
     # GAPS-1936: CANCELLED only via cancel() cascade, never plain state
     for _old in ("PLANNED", "PENDING", "HELD", "CLAIMABLE", "CLAIMED", "RUNNING", "ESCALATED"):
-        _cm = {"instance_id": "CANCELMARK", "lifecycle": _old, "history": []}
+        _cm = {"type_id": "T-FIXTURE", "instance_id": "CANCELMARK", "lifecycle": _old, "history": []}
         ok += expect_fail(move, _cm, "CANCELLED")
         ok += expect_fail(move, _cm, "CANCELLED", "story order: superseded")
         assert _cm["lifecycle"] == _old and _cm["history"] == []; ok += 1
@@ -3162,12 +3182,12 @@ def selftest():
                             ("FAILED", "ESCALATED", {"via_escalate": True}),
                             ("PENDING", "FROZEN", {"via_frozen": True}),
                             ("CLAIMABLE", "FROZEN", {"via_frozen": True})):
-        _em = {"instance_id": "ESCFROZMARK", "lifecycle": _old, "history": [], "held_on": "stale"}
+        _em = {"type_id": "T-FIXTURE", "instance_id": "ESCFROZMARK", "lifecycle": _old, "history": [], "held_on": "stale"}
         ok += expect_fail(move, _em, _new)
         ok += expect_fail(move, _em, _new, "plain note: escalate/freeze it")
         assert _em["lifecycle"] == _old and _em["history"] == [] and _em["held_on"] == "stale"; ok += 1
         move(_em, _new, "engine hand-off", **_kw); assert _em["lifecycle"] == _new; ok += 1
-    _hr = {"instance_id": "HELDREACT", "lifecycle": "HELD", "history": []}
+    _hr = {"type_id": "T-FIXTURE", "instance_id": "HELDREACT", "lifecycle": "HELD", "history": []}
     move(_hr, "CLAIMABLE", "attempt 2: changed", via_reactivate=True); assert _hr["lifecycle"] == "CLAIMABLE"; ok += 1  # HELD reactivate not blocked by readiness gate
     ok += expect_fail(reactivate, "C", "")                                                   # no unchanged re-run
     reactivate("C", "split into two beats"); claim("C", "w8"); kill_scan(iso(now() + dt.timedelta(minutes=21)))  # A-697: w1 killed-claimer refused, different worker w8
@@ -3511,12 +3531,12 @@ def selftest():
     for _i in ("REL-A", "REL-B", "REL-STALE", "REL-LEG", "REL-TEST", "REL-SP", "REL-BUMP"): os.remove(inst_path(_i))
     # wake0353 read cache: mutation of a returned fm must not poison later reads,
     # an external rewrite (new size) must be seen, write() must invalidate.
-    _cp = os.path.join(INST, "CACHE.md"); write(_cp, {"instance_id": "CACHE", "lifecycle": "CLAIMABLE"}, "# b\n")
+    _cp = os.path.join(INST, "CACHE.md"); write(_cp, {"type_id": "T-FIXTURE", "instance_id": "CACHE", "lifecycle": "CLAIMABLE"}, "# b\n")
     _f1, _ = read(_cp); _f1["lifecycle"] = "DONE"
     assert read(_cp)[0]["lifecycle"] == "CLAIMABLE"; ok += 1
     open(_cp, "w").write("---\ninstance_id: CACHE\nlifecycle: HELD\nextra: padding-padding\n---\n# b\n")
     assert read(_cp)[0]["lifecycle"] == "HELD"; ok += 1
-    write(_cp, {"instance_id": "CACHE", "lifecycle": "PENDING", "history": ["t HELD->PENDING fixture"]}, "# b\n")
+    write(_cp, {"type_id": "T-FIXTURE", "instance_id": "CACHE", "lifecycle": "PENDING", "history": ["t HELD->PENDING fixture"]}, "# b\n")
     assert read(_cp)[0]["lifecycle"] == "PENDING"; ok += 1
     # Hadi 03:57 lane race: two concurrent claims on one instance -> exactly one wins
     import multiprocessing as _mp
@@ -3604,7 +3624,7 @@ def selftest():
         try: _review_gate(fm, by, v); return True
         except SystemExit: return False
     _sr_yes = {"by": "Context-agent", "verdict": "yes", "evidence": "checks rerun ok", "at": "t"}
-    _tr = {"instance_id": "X-ravi-R1", "run_kind": "test", "side_review": _sr_yes}; _tn = {"instance_id": "X-noema-R1", "run_kind": "test", "side_review": _sr_yes}
+    _tr = {"type_id": "T-FIXTURE", "instance_id": "X-ravi-R1", "run_kind": "test", "side_review": _sr_yes}; _tn = {"instance_id": "X-noema-R1", "run_kind": "test", "side_review": _sr_yes}
     # A-732 plants: cross-review DONE without side_review yes refused every route
     assert not _rg({"instance_id": "X-noema-R13", "run_kind": "test", "side": "noema"}, "ravi-Production-agent", "yes"); ok += 1  # evidence shape: SUBMITTED, no side stamp
     assert not _rg(dict(_tn, side_review={"by": "Forward-agent", "verdict": "no", "evidence": "bad"}), "ravi-Context-agent", "yes"); ok += 1  # side no is not a pass
@@ -3625,7 +3645,7 @@ def selftest():
     assert not _rg({"instance_id": "P-pool-PROD", "run_kind": "production"}, "Production-1913", "yes"); ok += 1  # worker never seals production
     assert _rg({"instance_id": "P-pool-PROD", "run_kind": "production"}, "Production-agent", "yes"); ok += 1    # side chat seals production
     # GAPS-0036 by-vocabulary plants (C137/A-76): bare ids refused on no/production, real vocab passes
-    _pp = {"instance_id": "P-pool-PROD", "run_kind": "production"}
+    _pp = {"type_id": "T-FIXTURE", "instance_id": "P-pool-PROD", "run_kind": "production"}
     for _bad in ("main", "main-1805s", "Context", "queueR311", "tldr1222", "watchdog0643", ""):
         assert not _rg(_pp, _bad, "yes") and not _rg(_tr, _bad, "no"); ok += 1  # unattributable stamp refused
     assert not _rg(_pp, "check-review", "yes"); ok += 1                     # check-review needs a recorded reassignment
@@ -3634,7 +3654,7 @@ def selftest():
         assert _rg(_pp, _good, "yes"); ok += 1                              # census vocabulary still seals
     assert _rg(_tr, "noema-xreview-queueR177", "no"); ok += 1               # cross-side FAIL stamp passes
     # GAPS-0536 paired-maker plants (C278/D64): claim-deadline round, maker/paired lanes refused at stamp
-    _os = {"instance_id": "X-noema-R1", "run_kind": "test", "side": "noema", "claimed_by": "Production-0116", "side_review": _sr_yes,
+    _os = {"type_id": "T-FIXTURE", "instance_id": "X-noema-R1", "run_kind": "test", "side": "noema", "claimed_by": "Production-0116", "side_review": _sr_yes,
            "run_by_other_side": "ravi-Production after 54m claim deadline", "paired_makers": ["Production", "Context"]}
     assert not _rg(_os, "ravi-Production-agent", "yes"); ok += 1            # maker lane cannot close its other-side run
     assert not _rg(_os, "ravi-Context-agent", "yes"); ok += 1               # lane that ran the paired copy cannot either
@@ -3674,7 +3694,7 @@ def selftest():
     open(_os_p(_d6, "notes.txt"), "w").write("x")                              # not an instance
     # REVFALLBACK-0034 planted (Hadi 00:33): deadline-reassigned test run open to any non-maker lane
     _deps = {"UP-1": {"claimed_by": "Execute-2300"}}
-    _rf = {"instance_id": "RF-ravi-R1", "claimed_by": "TestB-2346", "depends_on_instances": ["UP-1"],
+    _rf = {"type_id": "T-FIXTURE", "instance_id": "RF-ravi-R1", "claimed_by": "TestB-2346", "depends_on_instances": ["UP-1"],
            "run_kind": "test", "side": "ravi", "side_review": _sr_yes, "reassigned_from": "noema-cross-review", "reassigned_to": "any-non-maker"}
     assert fallback_refusal(_rf, "TestB-agent", reader=_deps.get) == "reviewer lane testb is the maker lane"; ok += 1     # maker refused
     assert "produced this run's inputs" in fallback_refusal(_rf, "ravi-Execute-agent", reader=_deps.get); ok += 1        # input producer refused
