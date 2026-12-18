@@ -1,0 +1,20 @@
+session_id: d7802c12-c408-4a39-805d-39ad87990f1d
+08:44:46 step 1 RUN date; ls OPS-LANE-WAKEUP lane_wake asks; mkdir lane/scratch
+08:44:46 step 1 EXIT 0 20261218-0844 EST files present
+08:44:46 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md (v15)
+08:44:46 step 2 EXIT 0 read worker steps
+08:44:46 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs in repo
+08:44:46 step 3 EXIT 0 FETCH_HEAD 6d7182546235a511d50182ed1a5a8afe2ca6a7c3
+08:44:46 step 4 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+08:44:46 step 4 EXIT 0 seen; open 125 lines all REPEATED incl A-851 A-852; lens production
+08:44:46 step 5 RUN ls lane_wakeup/Context head; cat 0841.md and 0838-resp.md
+08:44:46 step 5 EXIT 0 prev 0841 picked none exit4 resp-debt6; no 0844 files
+08:44:50 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0844 --side ravi --claim
+08:45:00 step 6 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps MINT-ON-EMPTY queue UNIT-P
+08:45:05 step 7 RUN census instance front matter lifecycle/side; check SUBMITTED/IN_REVIEW owed
+08:45:05 step 7 EXIT 0 census recorded
+08:45:27 DECIDE picked none exit4 mint/lane-map fault not lane fault; no owed review/xrev/pass2; reuse A-851/A-852 no duplicate ask
+08:45:27 step 8 RUN write TLDR 20261218-0844.md
+08:45:27 step 8 EXIT 0 TLDR written
+08:45:38 step 9 RUN python3 plans/context/jobcommit.py TLDR-0844 Context-0844-wakeup-picked-none --files plans/hq/lane_wakeup/Context/20261218-0844.md plans/hq/lane_wakeup/Context/20261218-0844.session.log --author ravi
+08:45:39 step 9 EXIT 0 jobcommit TLDR-0844

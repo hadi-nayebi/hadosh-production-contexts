@@ -1,0 +1,91 @@
+[
+ {
+  "job_id": "TLDR-0844",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0844.md",
+   "hq/lane_wakeup/Context/20261218-0844.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0844 wakeup picked none",
+  "enqueued_at": 1797601539.8938715
+ },
+ {
+  "job_id": "ESC-ALARM-ESC-0543-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73834.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-18 09:15 EST (62028)",
+  "enqueued_at": 1797601556.7456245
+ },
+ {
+  "job_id": "ESC-ALARM-ESC-0643-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/74116.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-18 09:15 EST (62028)",
+  "enqueued_at": 1797601558.0032501
+ },
+ {
+  "job_id": "ENG-seal-08455903",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R44.files/submit.md",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R44.md",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R44/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R44/render-1.png",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R44/render-2.png",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R44/render-3.png",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R44/render-4.png",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R44/render-5.png"
+  ],
+  "deletes": [],
+  "lines_added": 109,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-LEGIBILITY-U8-ravi-R44, checklist.j, render-1., render-2., render-3., render-4. +2 more",
+  "enqueued_at": 1797601560.1320856
+ },
+ {
+  "job_id": "SWEEP-0846",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0841-resp.md",
+   "hq/team_ravi/production-20261218-0843__production__0843.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
