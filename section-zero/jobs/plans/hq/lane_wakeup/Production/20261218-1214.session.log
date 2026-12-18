@@ -1,0 +1,14 @@
+session_id: prod-worker-20261218-1214-a9a7
+12:16:20 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+12:16:23 step 1 EXIT 0 13d2f8a031 batch 12:14:31: 2 jobs
+12:16:41 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+12:16:42 step 2 EXIT 0 seen; open 173 asks A-123..A-936; lens growth
+12:16:56 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1214 --side ravi --run-kind production --claim
+12:17:07 step 3 EXIT 3 NONE claimable; ESCALATION resp-debt Production debt=3 oldest 20261218-0110; running own none
+12:17:20 step 4 RUN python3 census instances production/all lifecycle + CLAIMABLE/SUBMITTED/IN_REVIEW/CLAIMED/PENDING list
+12:17:21 step 4 EXIT 0 production DONE266 HELD37 claimable0 submitted0; PENDING2 OPS-LANE-WAKEUP R13 pair, CLAIMED1 PDF-RAISE10-U7-noema-R25, SUBMITTED1 local PDF-RAISE10-U8-noema-R26
+12:17:40 step 5 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git show FETCH_HEAD instances U8-R26/U7-R25/R13 lifecycle
+12:17:45 step 5 EXIT 0 fresh 4d68e7cf72 n-2922 side_review stamp U8-noema-R26 IN_REVIEW; U7-ravi-R25 DONE; U7-noema-R25 CLAIMED; R13 pair PENDING
+12:18:47 step 6 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp growth --concept C407 --what stamp ravi cross-review U8-R26 IN_REVIEW not route...
+12:18:47 step 6 EXIT 0 A-939
+12:19:00 DECIDE picked none exit 3, production caught up, graduation bottleneck; ravi cross-review owed U8-R26 IN_REVIEW for PART B stamp, R13 pass2 non-minting Noema, resp-debt 3 to close

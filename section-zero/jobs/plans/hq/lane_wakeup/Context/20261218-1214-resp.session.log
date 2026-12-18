@@ -1,0 +1,12 @@
+session_id: ctx-agent-202612181214-1ed0a2b3
+12:17:40 step 1 RUN fetch fresh muse/sz-jobs + verify instance DONE + TLDR remote presence
+12:17:54 step 1 EXIT 0 FETCH_HEAD 28677abfb0d1 instance DONE in remote, TLDR-1214 queued not yet in remote tree
+12:18:00 step 2 RUN team_post end-of-run + hq_append + tts voice
+12:18:30 step 2 EXIT 0 team_post context-20261218-1218 hq context-lane-20261218-1214-respond-accept voice ravi-20261218-1214-context-resp.mp3
+12:18:40 step 3 RUN lane_pair_check + lesson_exit_check + side_review check + resp_bind_check
+12:18:45 step 3 EXIT 0 pair/lesson/side/bind all exit 0
+12:18:50 step 4 RUN jobcommit TLDR-1214r resp bundle --author ravi
+12:19:47 step 4 EXIT 34 jobcommit refused experience gate picked shape unbound, want instance (TYPE@vN)
+12:20:00 step 5 RUN fix picked shape in TLDR+resp to PDF-RAISE10-U7-ravi-R25 (PDF-RAISE10@v10) review, rerun gates
+12:20:10 step 5 EXIT 0 gates rerun pair/lesson/side/bind exit 0
+12:20:15 step 6 RUN jobcommit TLDR-1214r resp bundle incl amended TLDR
