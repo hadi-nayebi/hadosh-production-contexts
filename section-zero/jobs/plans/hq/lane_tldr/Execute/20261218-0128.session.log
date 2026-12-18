@@ -1,0 +1,10 @@
+session_id: exec0128-99bee94d2111
+RUN sync.py exit 0 head 355a8cf7ca6c5e8c9b8e0d58f4fc4aceff4f6e71 quota remaining 4933 todo 33 fetched 33 syncset 5/5 present types TLDR v12 RESPOND v15 Execute builder
+DECIDE copy nested repo/repo fixed cp -an, fetched newer files kept
+RUN lane_wake.py --lane Execute --worker Execute-0128 --side noema --claim exit 4 CLAIM REFUSED OPS-LANE-WAKEUP-noema-R10 claimed Forward-0127 1m ago, ravi R10 skipped side, resp-debt debt=3 oldest 20261217-1943, killed PDF-SEG-DRAFT-U4S1-noema-CAL2
+RUN grep CLAIMABLE census exit 0 count 3: WAKEUP-noema-R10, WAKEUP-ravi-R10, UNIT-PDF-U6-ravi-R2
+RUN audit resp-debt/unreadable/CAL2 exit 0: 1943/2113/2201 no resp, 0102 unlanded local, ravi-R14-R no front matter, CAL2 KILLED Forward-0045
+RUN lane_wake.py second pick exit 4 CLAIM REFUSED Forward-0127 5m ago NONE claimable
+DECIDE picked none, no mint, no side:ravi pick, no resp/team/HQ/voice worker layer
+SKIP OPS-LANE-WAKEUP-ravi-R10 side ravi != noema
+RUN wakeup shape check exit 0 (recorded after run in manifest)
