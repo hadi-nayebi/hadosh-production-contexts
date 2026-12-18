@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P1-ravi-REG11
 type_version: 13
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION/quality round REG11 (graduated PDF-PANEL-IMAGE re-tested at current type v13, first v13 round; run_kind test, no star, accept_output false). Input: unit-06 S1 P1 brief + prompt from
   DONE PDF-SEG-DRAFT-U6S1-ravi-PROD (beat B057), identical both sides. Why now: PDF-FRESH-CHECK-U6 R49 pair DONE on raised PDF sha 10ad5e30f6e6 (done 0.462 ravi / 0.452 noema-R) fails P1 on both sides with
@@ -258,6 +258,7 @@ history:
 - 2026-12-18T19:16:59+00:00 CLAIMED->RUNNING
 - 2026-12-18T19:16:59+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/P1.png
 - 2026-12-18T19:18:22+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-18T19:46:52+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next1025 sample5 0 wrong plate cold
 held_since: ''
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T19:34:36+00:00'
@@ -272,6 +273,12 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-18T19:18:22+00:00'
+review:
+  by: noema-pipeline-next1025
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong plate viewed cold: pair noema-REG11 REJECTED identical input_sha 866482d5d30d not duplicated/self-reviewed, redo REG11-R CLAIMABLE; plate_sha ca88949cbafb recomputed via blob API byteSize-asserted 1564198 plate=image byte-identical counted_overlays empty provenance bound brief/prompt sha256 bound; 1920x1080; plate cold one continuous dark computer-space void scene, cosy wooden houseboat warm lit windows left and grey patrol cutter right solid 3D hulls nearly touching near one point, exactly three plain unlabelled axes meeting at one glowing origin below boats, calm empty top, no text/letters/numbers/balloons/captions/inset boxes/collage split, no second origin/grid/dashed projections; skill_sha 47434c0c59c6 injected-body verified recomputed equal both copies; side-review yes TestB-agent claimed_by TestB-1414; verdict yes'
+  at: '2026-12-18T19:46:52+00:00'
+reviewed_at: '2026-12-18T19:46:52+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
