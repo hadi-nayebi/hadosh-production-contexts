@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R10-R
 type_version: 15
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R10 OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of the named lane runs as this test instance; report judged against git. Aspect this round: LIVE_CAP parallel claim
   (A-445/A-458): a lane holding one live job from an earlier session still picks a second claimable job (cap 2), same-worker or cap reached finishes first; the wakeup report names the live job(s), the cap
@@ -142,8 +142,15 @@ critique:
   verdict: clean
   note: 'pass1 ravi sprint0144b remint after cancel of misrouted R10 (lane Teamwork, no live Ravi Teamwork lane): audit p0 clean, type v15 current, lane Context (live sz-ctx-lane-tldr 3m, ravi WAKEUP pattern R1-R9), report_file Context folder, same LIVE_CAP objective/pins as cancelled R10 and DONE pair noema-R10, priority 10, held_on empty'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next0205
+  at: '2026-12-18T06:59:36+00:00'
+  verdict: clean
+  note: 'pass2 noema: source pins 4/4 oid exact fresh, pair noema-R10 DONE identical input_sha 9c947e079e59 and source pins, lane Context present in lanes.ravi.yaml (misrouted Teamwork R10 cancelled, this remint corrects lane), report_file Context TEST target absent fresh side-disjoint, type v15, priority 10, held_on empty, pass1 clean ravi-mint-0144b; no skill field on OPS type'
+  side: noema
 history:
 - 2026-12-18T06:53:34+00:00 PLANNED->PENDING minted
+- 2026-12-18T06:59:36+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0205
 held_since: ''
 ---
 
