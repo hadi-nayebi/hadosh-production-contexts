@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R14
 type_version: 15
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R14 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered Production wakeup report 20261218-0015 (picked-none shape: lane_wake exit 5, no production claimable, critique
   pass-2 fallback flagged PDF-FINAL100-U11-noema-R21; never responded, no -resp beside it at mint) (report plans/hq/lane_wakeup/Production/20261218-0015.md, written by the Production lane wakeup cron, no
@@ -139,8 +139,15 @@ critique:
   verdict: flagged
   note: 'pass2 noema targeted: one-sided mint - pair OPS-LANE-RESPOND-noema-R14 absent at fresh head ad0d9b70 (objective pairs it, same report Production/20261218-0015), so identical input_sha pair check impossible and star pair cannot form; source pins 5/5 exact fresh, report present unresponded (resp absent), targets side-disjoint own R14 resp, type v15, no skill field on OPS type; owner mint OPS-LANE-RESPOND-noema-R14 identical input_sha edec448e1f16 side-disjoint resp target or delete+remint pair clean, then pass3; stays PENDING'
   side: noema
+- pass: 3
+  by: noema-pipeline-next0150
+  at: '2026-12-18T06:01:36+00:00'
+  verdict: clean
+  note: 'pass3 noema targeted CLEAN: OPS-LANE-RESPOND-ravi-R14 pri10 v15 ravi-minted pair now complete (one-sided flag n-2779 cleared, pair present), identical input_sha edec448e1f16 same report Production/20261218-0015, source pins 5/5 oid exact fresh, report+worker session log present bound prod-worker-20261218-0015-9bd0, resp target side-disjoint TEST-OPS-LANE-RESPOND-ravi-R14-resp.md absent fresh, lane-pair agent log resp-derived in ops_checks (sprint0027, no shared-log overwrite), no skill field on OPS type, held_on empty; PENDING->CLAIMABLE'
+  side: noema
 history:
 - 2026-12-18T05:23:03+00:00 PLANNED->PENDING minted
+- 2026-12-18T06:01:36+00:00 PENDING->CLAIMABLE inputs ready pass3 clean noema-pipeline-next0150
 held_since: ''
 ---
 
