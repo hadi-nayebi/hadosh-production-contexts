@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-0811",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0811-resp.md",
+   "hq/lane_wakeup/Context/20261218-0811-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Context lane response 0811",
+  "enqueued_at": 1797599705.555307
+ },
+ {
+  "job_id": "TLDR-B0813",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0813.md",
+   "hq/lane_wakeup/TestB/20261218-0813.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0813 wakeup picked none exit4, noema R23 DONE cleared",
+  "enqueued_at": 1797599718.0340583
+ },
+ {
+  "job_id": "TLDR-0814",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0813-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0813-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0813 accept",
+  "enqueued_at": 1797599739.3546555
+ }
+]

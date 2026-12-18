@@ -1,0 +1,21 @@
+session_id: worker-testb-20261218-0813-129545-20158
+08:13:38 DECIDE stamp 0813 from NY clock at start; previous pair 0805 present; OPS-LANE-WAKEUP v15 read
+08:13:38 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%h %ci %s" FETCH_HEAD
+08:13:40 step 1 EXIT 0
+08:13:45 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+08:13:45 step 2 EXIT 0
+08:13:45 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+08:13:45 step 3 EXIT 1
+08:13:45 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+08:13:45 step 4 EXIT 0
+08:13:51 step 5 RUN bash -c python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb0813-asks.txt; wc -l ~/workspace/scratch/testb0813-asks.txt; tail -5 ~/workspace/scratch/testb0813-asks.txt
+08:13:51 step 5 EXIT 0
+08:13:58 step 6 RUN bash -c python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0813 --side ravi --claim > ~/workspace/scratch/testb0813-lanewake.txt 2>&1; echo lane_wake_exit=$?; cat ~/workspace/scratch/testb0813-lanewake.txt
+08:14:07 step 6 EXIT 0
+08:14:25 step 7 RUN bash -c for id in PDF-RAISE10-U7-noema-R23 PDF-RAISE10-U7-ravi-R23 PDF-FRESH-CHECK-U7-noema-R42 PDF-PANEL-IMAGE-U7S2P3-noema-REG1; do echo "== $id"; grep -E "^(lifecycle|claimed_by|side_review|reviewed_by|done_at):" plans/job_instances/$id.md 2>&1 | head -8; done
+08:14:25 step 7 EXIT 0
+08:14:48 DECIDE picked none exit4; noema R23 DONE so repeated cross-review cleared; no owed review/pass2 offered; cite repeat A-720/A-37, no new ask
+08:15:13 step 8 RUN bash -c grep -cE "^(picked|stamps|checks|commit|findings|session|history_read|actions|worker_session):" plans/hq/lane_wakeup/TestB/20261218-0813.md && head -1 plans/hq/lane_wakeup/TestB/20261218-0813.md
+08:15:13 step 8 EXIT 0
+08:15:17 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0813 TestB 0813 wakeup picked none exit4, noema R23 DONE cleared --files plans/hq/lane_wakeup/TestB/20261218-0813.md plans/hq/lane_wakeup/TestB/20261218-0813.session.log --author ravi
+08:15:18 step 9 EXIT 0
