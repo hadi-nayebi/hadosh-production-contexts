@@ -184,12 +184,13 @@ source_pdf: plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf
 source_sha: 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71
 unit_dir: plans/context/units/unit-09
 video_json: plans/context/STANDARDS.draft.json
+video_json_sha: 0223e06ee19c997e3a7c9e4ce6af7f8bb8b403d4
 unit: unit-09
 input_sha: cead41b4b46261c083e937f319e71bcb8a1db463
 skill_sha: a3dd52eed574208ab8651d6d7681d9ba6b41aa48ba73e68e63dc58ea6a8cd6d9
 critique: []
 history:
-- 2026-12-18T10:39:06+00:00 PLANNED->PENDING minted
+- 2026-12-18T10:41:31+00:00 PLANNED->PENDING minted
 held_since: ''
 ---
 

@@ -1,0 +1,103 @@
+[
+ {
+  "job_id": "MINT-PDF-RAISE10-U9-ravi-R20",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U9-ravi-R20.files/neighbours.txt",
+   "job_instances/PDF-RAISE10-U9-ravi-R20.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-RAISE10-U9-ravi-R20",
+  "enqueued_at": 1797590494.4556675
+ },
+ {
+  "job_id": "SPEC-0541a",
+  "author": "ravi",
+  "files": [
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 625,
+  "lines_removed": 625,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 293",
+  "enqueued_at": 1797590496.2485695
+ },
+ {
+  "job_id": "TLDR-B0540",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0540.md",
+   "hq/lane_wakeup/TestB/20261218-0540.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0540 wakeup ninth REG1 fallback review",
+  "enqueued_at": 1797590514.2655027
+ },
+ {
+  "job_id": "MINT-PDF-RAISE10-U9-noema-R20",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-RAISE10-U9-noema-R20.files/neighbours.txt",
+   "job_instances/PDF-RAISE10-U9-noema-R20.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-RAISE10-U9-noema-R20",
+  "enqueued_at": 1797590518.0371134
+ },
+ {
+  "job_id": "TLDR-0541",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0540-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0540-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0540 blocked",
+  "enqueued_at": 1797590536.748031
+ },
+ {
+  "job_id": "SWEEP-0542",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0540__context__0540.md",
+   "hq/team_ravi/testb-20261218-0539__testb__0539.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

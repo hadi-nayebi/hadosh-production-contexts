@@ -1,0 +1,9 @@
+session_id: sz-testb-20261218-0540-worker
+05:40:11 step 1 RUN git fetch; asks seen/open/lens
+05:41:00 step 1 EXIT 0 lens=allocation asks REPEATED oldest A-37 fetch lock shallow.lock exists
+05:41:00 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0540 --side ravi --claim
+05:41:30 step 2 EXIT 0 REVIEW PDF-SEG-DRAFT-U7S1-noema-REG1 fallback ninth repeat RD-TestB-10405193
+05:41:30 step 3 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-DRAFT-U7S1-noema-REG1; grep lifecycle/claimed_by/side_review fm; partner lifecycle
+05:41:50 step 3 EXIT 1 checks 4/5 balloons_effects_briefs exit2 syntax A-153 others exit0 partner ravi-REG1 DONE
+05:41:50 DECIDE content verdict-yes evidence only worker does not stamp; ninth repeat fallback is picker finding A-752
+05:42:00 step 4 RUN python3 plans/context/jobcommit.py TLDR-B0540 wakeup --files TLDR session-log asks.jsonl --author ravi
