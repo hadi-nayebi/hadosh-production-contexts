@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-0433",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0432-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0432-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0432 blocked",
+  "enqueued_at": 1797586531.99096
+ },
+ {
+  "job_id": "RD-Context-09353629",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S5-ravi-REG16.md"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 2 (REVFALLBACK-0034)",
+  "enqueued_at": 1797586538.098781
+ }
+]

@@ -4638,3 +4638,6 @@
 {"ev": "lens", "job": "sz-dashboard-30min", "resp": "production", "ts": "2026-12-18T09:33:59Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T09:35:10Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T09:35:11Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T09:35:56Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T09:35:57Z"}
+{"ev": "add", "id": "A-757", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0430 resp: exit none, no lesson/diagnosis, a1-a4 routed Ravi-main while R39+R38+REG17 stayed SUBMITTED; stamp all three cross-reviews, reissue exit pass+lesson or fail+diagnosis, gates exit 0", "evidence": "Production 0433 lane_wake exit4 Review instead R39/R38/REG17 all SUBMITTED checks GREEN rerun 4/4 6/6 2/2; 20261218-0430-resp.md exit: none a1-a4 routed; same class A-744/A-745/A-750/A-753/A-755/A-756", "concept": "C407", "ts": "2026-12-18T09:36:23Z"}
