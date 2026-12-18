@@ -4383,3 +4383,8 @@
 {"ev": "add", "id": "A-703", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "production", "what": "Fix TestB resp seal: 0225 (and 0219) resp a1 bare done queued, no team_post/hq_pointer/voice_note lines, resp_bind_check exit1; resp must run all gates incl resp_bind before commit", "evidence": "TestB 0225 resp_bind REFUSE a-line1 bare queued + missing team_post/hq_pointer/voice_note; lane_pair/lesson exit0", "concept": "C407", "ts": "2026-12-18T07:31:49Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T07:33:06Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T07:33:07Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T07:33:37Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T07:33:38Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T07:33:45Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T07:33:56Z"}
+{"ev": "add", "id": "A-704", "job": "sz-prod-lane-tldr", "kind": "LANE", "resp": "communication", "what": "Close Production resp-debt 20261218-0223 with paired OPS-LANE-RESPOND response (exit + lesson/diagnosis) so debt returns to the A-699 0110 item only", "evidence": "Production 0232 lane_wake exit 3 ESCALATION resp-debt debt=2 oldest 20261218-0110; unpaired wakes 20261218-0110 and 20261218-0223, 0223-resp.md absent locally", "concept": "C276", "ts": "2026-12-18T07:34:41Z"}
