@@ -1,0 +1,10 @@
+session_id: ctx-worker-20261218-0422-cde9bbc6
+04:23:14 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0422 --side ravi --claim
+04:23:21 step 1 EXIT 0 picker output scratch/ctx0422-picker.txt
+04:23:33 step 2 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U9-noema-R38 ; sha256sum PDF; grep lifecycle partner+instance; cat checklist summary
+04:23:53 step 2 EXIT 0 checks 6/6 sha matches pin partner DONE instance SUBMITTED
+04:23:53 step 3 RUN asks.py seen+open+lens --job sz-ctx-lane-tldr
+04:24:21 step 3 EXIT 0 asks seen/open/lens exit 0 lens truth
+04:24:21 DECIDE sixth offer same cross-review, evidence rerun not stamp (worker never stamps), route A-749
+04:24:21 step 4 RUN write TLDR 20261218-0422.md + jobcommit TLDR-0422
+04:24:32 step 4 EXIT 0 jobcommit TLDR-0422 queued

@@ -1,0 +1,29 @@
+session_id: prod-worker-20261218-0420-7c41e9a2
+04:19:25 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/hq/lane_wakeup/Production
+04:19:25 step 1 EXIT 0 type present, latest wakes listed
+04:19:40 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15) + plans/AGENTS.md + plans/job_types/AGENTS.md
+04:19:40 step 2 EXIT 0 worker layer only, resp-debt escalation-only
+04:19:50 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+04:19:55 step 3 EXIT 0 fresh head fb04c7aad6 at fetch
+04:20:00 step 4 RUN cat plans/hq/lane_wakeup/Production/20261218-0415.md and 20261218-0415-resp.md
+04:20:00 step 4 EXIT 0 0415 resp exit: none a1-a4 routed, R38 unstamped
+04:20:26 step 5 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; asks.py open; asks.py lens --next
+04:20:27 step 5 EXIT 0 seen ok, 76 open asks, lens truth
+04:20:40 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0420 --side ravi --run-kind production --claim
+04:20:53 step 6 EXIT 4 NONE claimable, 3 noema-side skips, resp-debt 2, review instead R39+R38, kill-scan undecided x2
+04:21:10 step 7 RUN census plans/job_instances front matter (production/test lifecycles)
+04:21:11 step 7 EXIT 0 production 0 CLAIMABLE/0 SUBMITTED/37 HELD/266 DONE; test ravi IN_REVIEW 2, noema CLAIMABLE 3 CLAIMED 2 SUBMITTED 2
+04:21:30 step 8 RUN python3 plans/core/jobs/jobs.py run-checks PDF-FRESH-CHECK-U8-noema-R39
+04:22:00 step 8 EXIT 0 CHECKS GREEN 4/4
+04:22:00 step 9 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U9-noema-R38
+04:22:15 step 9 EXIT 0 CHECKS GREEN 6/6
+04:22:30 step 10 RUN git fetch fresh head + pusher queue count + glossary concept ids C407/C312
+04:22:55 step 10 EXIT 0 head 40dcbcffdf, queue 6
+04:23:31 step 11 RUN python3 plans/hq/asks.py add WORKER C407 0415 resp repair
+04:23:31 step 11 EXIT 0 A-753
+04:23:32 step 12 RUN python3 plans/hq/asks.py add NOEMA C312 SEG-CONTEXT-U11S5 kill
+04:23:32 step 12 EXIT 0 A-754
+DECIDE picked none is caught-up production, not a MINT ask; reviews owed are the work, listed for agent stamp (worker never stamps)
+DECIDE new asks A-753/A-754 only; repeated asks reprinted, not reworded
+04:24:00 step 13 RUN write plans/hq/lane_wakeup/Production/20261218-0420.md + session log, jobcommit TLDR-P0420
+04:24:00 step 13 EXIT 0 pending jobcommit result in TLDR commit line queued TLDR-P0420
