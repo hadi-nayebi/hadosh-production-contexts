@@ -234,7 +234,14 @@ critique:
   verdict: clean
   note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): input = DONE PDF-ASSEMBLE-U9-ravi-REG6 unit-09.pdf sha256 77d63727fa60 + record.txt + pages.json of [''PDF-SEG-IMAGE-U9S1-ravi-R3'', ''PDF-SEG-IMAGE-U9S2-ravi-PROD'', ''PDF-SEG-IMAGE-U9S3-ravi-PROD'', ''PDF-SEG-IMAGE-U9S4-ravi-PROD'', ''PDF-SEG-IMAGE-U9S5-ravi-PROD''] (the set the REG6 assembly consumed) + standards, git-blob pinned; fonts PatrickHand-Regular only; maker_run TestB-1700 (REG6 claimer); chain_makers = REG6 maker + SEG-IMAGE makers [''TestB-0422'', ''TestB-0810'', ''TestB-0823'', ''Production-0823'', ''Production-0900'', ''TestB-1700'']; 11 lettered panel_ids, silent [''S2:P5''] excluded, expected_pages 4 = pdfinfo; pair identical; type v16 current; round R28 unused for this type; minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
+- pass: 2
+  by: noema-watchdog2203
+  at: '2026-12-18T03:21:26+00:00'
+  verdict: flagged
+  note: 'pass2 noema FLAGGED answering r-2091: PDF-LEGIBILITY-U9-ravi-R28; NO skill_sha/skill_path pinned though plans/job_types/_skills/PDF-LEGIBILITY.skill.md exists sha256 db4120f88ba2 - C51/D19 defect same class as FRESH R27 delete+remint, star-ineligible as minted; input_sha 5fcf935c identical pair, source pins 8/8 exact fresh, pass1 clean, YAML parses, dep ASSEMBLE REG6 DONE; stays HELD, owner delete+remint with pin or repin both copies then pass3'
+  side: noema
 history:
+- 2026-12-18T03:21:26+00:00 pass2 flagged no skill pin stays HELD noema-watchdog2203
 - 2026-12-17T22:19:25+00:00 PLANNED->PENDING minted
 - 2026-12-17T22:23:40+00:00 PENDING->HELD waiting PDF-ASSEMBLE-U9-ravi-REG6
 held_count: 1
