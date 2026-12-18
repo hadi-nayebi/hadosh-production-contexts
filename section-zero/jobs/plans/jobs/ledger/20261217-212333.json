@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "TLDR-2106d",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-SEGMENT.fix.v16.lock",
+   "job_instances/PDF-SEGMENT-U8-noema-REG12.md",
+   "job_instances/PDF-SEGMENT-U8-ravi-REG12.md"
+  ],
+  "deletes": [
+   "job_instances/PDF-SEGMENT-U8-noema-REG12.md",
+   "job_instances/PDF-SEGMENT-U8-ravi-REG12.md"
+  ],
+  "lines_added": 1,
+  "lines_removed": 409,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "delete superseded PDF-SEGMENT U8 REG12 pair (pass1 C54 flagged, superseded by REG13 same input submitted; n-2719..n-2724 delete owed)",
+  "enqueued_at": 1797560543.8668082
+ },
+ {
+  "job_id": "TLDR-2120",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-2119-resp.md",
+   "hq/lane_wakeup/TestB/20261217-2119-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2119 blocked",
+  "enqueued_at": 1797560556.2146602
+ },
+ {
+  "job_id": "MINT-PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL2",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL2.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL2",
+  "enqueued_at": 1797560585.024437
+ }
+]

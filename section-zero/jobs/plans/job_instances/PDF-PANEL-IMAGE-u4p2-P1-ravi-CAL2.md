@@ -222,24 +222,14 @@ overlay_spec_file: plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL2/overlay
 overlay_record_file: plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL2/overlay-record.json
 standards_file: plans/context/STANDARDS.draft.json
 standards_sha: cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d
-same_input_reason: C173 CAL2 current-version calibration rerun on approved U4 anchor; stale-version evidence cannot release hold
+same_input_reason: 'C173 CAL2 delete+remint: pre-TLDR-2016b mint lacked skill pin (n-2722 pass2 flagged); remint under mint skill-pin gate, same approved input both sides'
 input_sha: 9e801ffb49e2d32da96d9653a2218bb85ee39bd5
-critique:
-- pass: 1
-  by: ravi-w9
-  at: '2026-12-17T21:40:04+00:00'
-  verdict: clean
-  note: 'W9 pass1: audit clean, v11 current, approved U4p2 anchor sources sha-pinned identical both sides, thresholds V38-V42, calibration C173'
-  side: ravi
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
+critique: []
 minted_by: ravi
-- pass: 2
-  by: noema-pipeline-next2310
-  at: '2026-12-18T02:02:11+00:00'
-  verdict: flagged
-  note: 'pass2 noema targeted FLAGGED: PANEL-IMAGE u4p2 CAL2 ravi copy pri30 oldest ravi-minted no-pass2; identical input_sha 9e801ffb to noema pair copy, source pins exact fresh, pass1 clean, no MISSING, calibration C173, BUT skill_sha/skill_path absent-empty on ravi copy, skill-verified against landed file fails (landed skill sha256 90398693e70a; noema pair pin stale/unequal) - stays PENDING, no CLAIMABLE flip faked; owner repin ravi copy to landed skill sha256 and pair to equal pin or delete+remint clean, then pass3'
-  side: noema
 history:
-- 2026-12-17T21:38:36+00:00 PLANNED->PENDING minted
+- 2026-12-18T02:23:04+00:00 PLANNED->PENDING minted
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
