@@ -97,7 +97,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U10-noema-REG9
 type_version: 16
-lifecycle: KILLED
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG9 (graduated PDF-SEGMENT v16 re-tested; run_kind test, no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL reopens the type
   as a proposal to Noema). Input: unit-10 locked transcript + compartment, never segmented in any test or regression round (rounds so far U6, U7, U8, U9, U11, U12, U13, U14). Aspect: unit-10 has the densest
@@ -127,14 +127,14 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Execute-1913
-claimed_at: '2026-12-18T00:22:36+00:00'
+claimed_by: ''
+claimed_at: ''
 maker_run: ''
 held_since: ''
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 side: noema
 run_kind: test
 accept_output: false
@@ -175,7 +175,8 @@ history:
 - 2026-12-17T20:43:27.970426+00:00 PENDING->CLAIMABLE inputs ready (pass2 moved into front matter r-1970; was appended to body, picker-invisible)
 - 2026-12-18T00:22:36+00:00 CLAIMABLE->CLAIMED by Execute-1913
 - 2026-12-18T02:16:58+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next2325 past kill_at 2026-12-18T00:42:36+00:00, no seal; cause: claimer Execute-1913 wake ended without seal inside kill window; change: reactivate next unit attempts+1 claim fields cleared, different worker claims oldest-ready, never merge partial
-kill_at: '2026-12-18T00:42:36+00:00'
+kill_at: ''
+- '2026-12-18T04:56:40+00:00 KILLED->CLAIMABLE inputs ready reactivate attempts+1 inputs unchanged skill injected-body verified pair PDF-SEGMENT-U10-ravi-REG9 DONE identical input_sha; cause prior claim expired no seal, change fresh lane claim'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

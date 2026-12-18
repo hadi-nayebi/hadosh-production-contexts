@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S8-noema-REG8
 type_version: 12
-lifecycle: KILLED
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG8 (graduated PDF-SEG-CONTEXT re-tested at the current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-13
   S8 from DONE PDF-SEGMENT-U13-ravi-PROD, the LAST segment of an 8-segment unit (prev S7, no next segment); no SEG-CONTEXT test or regression round has ever run on unit-13 (earlier: U4S1 CAL, U6S1, U7S1,
@@ -104,11 +104,11 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Execute-1743
-claimed_at: '2026-12-17T22:53:59+00:00'
+claimed_by: ''
+claimed_at: ''
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 writer: Noema
 reviewer_writer: Ravi
 side: noema
@@ -157,7 +157,8 @@ history:
 - 2026-12-18T02:16:58+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next2325 past kill_at 2026-12-17T23:13:59+00:00, no seal; cause: claimer Execute-1743 wake ended without seal inside kill window; change: reactivate next unit attempts+1 claim fields cleared, different worker claims oldest-ready, never merge partial
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
-kill_at: '2026-12-17T23:13:59+00:00'
+kill_at: ''
+- '2026-12-18T04:56:40+00:00 KILLED->CLAIMABLE inputs ready reactivate attempts+1 inputs unchanged skill injected-body verified pair PDF-SEG-CONTEXT-U13S8-ravi-REG8 DONE identical input_sha; cause prior claim expired no seal, change fresh lane claim'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
