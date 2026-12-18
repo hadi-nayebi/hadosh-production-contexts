@@ -1,0 +1,14 @@
+session_id: prod-worker-20261218-0708-35514
+07:10:11 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + asks seen/open/lens(truth)
+07:10:11 step 1 EXIT 0 fresh 58d8a71305; asks open many REPEATED; lens truth
+07:10:11 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0708 --side ravi --run-kind production --claim
+07:10:17 step 2 EXIT 3 lane_wake claim (see stdout)
+07:10:30 step 3 RUN census production + fresh-git 0705 resp check + asks count
+07:10:30 step 3 EXIT 0 census+fresh+asks checked
+07:11:03 step 4 RUN full census + fresh 0702/0705 resp presence
+07:11:07 step 4 EXIT 0 census full; 0702 resp landed exit none; 0705 absent at fresh 58d8a71305
+07:11:25 step 5 RUN asks.py add 0705 resp repair
+07:11:25 step 5 EXIT 0 ask added
+07:11:40 DECIDE picked none caught up, no MINT ask, capacity to graduation; new ask A-823 for 0705 resp
+07:11:40 step 6 RUN write TLDR 20261218-0708.md + jobcommit
+07:11:40 step 6 EXIT 0 TLDR written
