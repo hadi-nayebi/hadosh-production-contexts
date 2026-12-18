@@ -6245,3 +6245,12 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-18T20:34:27Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T20:34:42Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T20:34:42Z"}
+{"ev": "add", "id": "A-996", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "allocation", "what": "S1/S2/S6/S7 red claimable r0/n0 run 2 review 4, wait 27m vs work 10m, cross-review 2 oldest 30m: side-review RAISE10 U6-ravi-R28, cross-review WAKEUP-noema-R14 + SEG-CONTEXT REG18, mint owed copies both sides in parallel, close or answer designs D31/D51/D52", "evidence": "compute 15:31 git 45a7c15d11 stars55 both sources grad9 held39 blocked0 escalated0 reservoir51 picked11/60m 4/15m run2 review4 queue11 remaining4956; n-2968 R28 no side_review", "concept": "C236", "ts": "2026-12-18T20:37:25Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T20:37:34Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T20:37:34Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-18T20:37:37Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "truth", "ts": "2026-12-18T20:37:37Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T20:37:55Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T20:37:56Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T20:37:59Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T20:37:59Z"}
