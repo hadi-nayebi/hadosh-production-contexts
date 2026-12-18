@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U7-ravi-R25
 type_version: 10
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R25 PDF-RAISE10 v10 (accept_output false): second raise on unit-07 raised PDF plans/context/units/unit-07/unit-07-raise10-ravi-r23.pdf (sha256 7753d78efebec60ffff899f33b5f79e3f796c5c15dac1cb6bbe3f093afa8756a,
   PatrickHand-only, produced by DONE PDF-RAISE10-U7-ravi-R23) honestly by >= min(pdf_raise_min 5, 79 - work) = 5 using consolidation plans/context/units/unit-07/consolidation-raise10-ravi-r23.json (gate
@@ -114,7 +114,7 @@ source:
 - path: plans/context/units/unit-07/consolidation-raise10-ravi-r23.json
   sha: fdfa79f696e63369c601fb14d015cd20063ba8f3
 - path: plans/context/STANDARDS.draft.json
-  sha: 0223e06ee19c997e3a7c9e4ce6af7f8bb8b403d4
+  sha: 02ed877b55a3918d22303713c825040800d81cb2
 - path: plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf
   sha: 7da6d8ee2c5a402fb06cea8ce3dc4a24a57119b5
 - path: plans/context/units/unit-08/unit-08-raise10-ravi-r19.pdf
@@ -182,7 +182,7 @@ source_consolidation_sha: b87143293a42df864fd842679d9af34e30b79c4065669f6d3b76fb
 unit_dir: plans/context/units/unit-07
 unit: unit-07
 video_json: plans/context/STANDARDS.draft.json
-video_json_sha: 0223e06ee19c997e3a7c9e4ce6af7f8bb8b403d4
+video_json_sha: 02ed877b55a3918d22303713c825040800d81cb2
 input_space: 'unit unit-07; whole raised PDF r23 7753d78efebe; aspect: second raise work71.0 headroom8.0 frames/clock/comic partials, legibility R45 pass'
 hadi_exception: 'Hadi 2026-12-17 12:48/13:19 EST: 100 shared PDF-chain test jobs, distinct real input per round, exact producer dependencies; Hadi 14:15 minting never stops'
 same_input_reason: same source PDF both sides, identical objective/source/scope; new raised-r23 input never raised, distinct from R24 U10 r13
@@ -197,8 +197,15 @@ critique:
   verdict: clean
   note: 'pass1 mint1055, 2 critique iterations: iteration1 dry-fill from R24 second-raise template, source pins 8/8 rehashed exact, targets absent pri7, legibility gate deliverable exit0 on PDF-LEGIBILITY-U7-ravi-R45 DONE pass fail_count0 checklist12/12 pdf_sha 7753d78e, work71.0 headroom8.0 frames/clock/comic partials, deps RAISE10-U7-ravi-R23 DONE + LEGIBILITY R45 DONE, chain_makers Context-0635+Production-0750, neighbours unit-06 r21 + unit-08 r19 pinned sha256 in neighbours.txt; iteration2 mint refused type-rederived RAISE10_<sha> names vs side-suffixed targets, restored template deliverables/review_method with subs applied and reminted PENDING, audit p0 except C3 no paired copy (noema copy owed, lead note asks), skill_sha a3dd52ee, no stale U10/R24 refs outside distinct-from objective text; pass2 owed noema (non-minting side)'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next0785
+  at: '2026-12-18T16:23:58+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted CLEAN: PDF-RAISE10-U7-ravi-R25 pri7 v10 second raise unit-07; pair PDF-RAISE10-U7-noema-R25 minted this commit identical input_sha a005c935f11e same objective/source/scope/deps side-disjoint targets; stale STANDARDS.draft pin repinned 0223e06ee19c to 02ed877b55a3 both copies (volatile-excluded from input_sha, identity unchanged; diff only visual sourcing metadata), source pins 8/8 oid exact fresh after repin, deps RAISE10-U7-ravi-R23 DONE + LEGIBILITY-U7-ravi-R45 DONE, legibility checklist pdf_sha 7753d78e 12/12 pass fail_count 0 note bound, source consolidation sha256 b8714329 recomputed exact vs deliverable check pin, chain_makers Context-0635+Production-0750, target_files incl instance + submit.md + neighbours.txt + every output deliverable, output targets side-disjoint absent fresh neighbours.txt mint-written identical both, held_on empty, pass1 clean, no MISSING, skill_sha a3dd52eed574 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  side: noema
 history:
 - 2026-12-18T16:08:19+00:00 PLANNED->PENDING minted
+- 2026-12-18T16:23:58+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0785 pair minted identical input, STANDARDS pin repinned
 held_since: ''
 ---
 
