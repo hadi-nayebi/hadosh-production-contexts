@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "MANIFESTO-1207",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/manifesto-20261218-1207__manifesto__1207.md",
+   "jobs/ctx/MANIFESTO-1207.md",
+   "manifesto/20261218-12.md"
+  ],
+  "deletes": [],
+  "lines_added": 64,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 12:00 + time ledger + asks + team brief",
+  "enqueued_at": 1797613636.0060337
+ },
+ {
+  "job_id": "SWEEP-1207",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-1205__testb__1205.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
