@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-0821z",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2214.lock",
+   "hq/inbox_ravi/r-2214.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 858,
+  "lines_removed": 423,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint0821 note r-2214 star ledger asks hourly",
+  "enqueued_at": 1797600848.8291497
+ },
+ {
+  "job_id": "TLDR-0833",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0833.md",
+   "hq/lane_wakeup/Context/20261218-0833.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0833 picked none exit4",
+  "enqueued_at": 1797600899.6296403
+ },
+ {
+  "job_id": "SWEEP-0835",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0833__context__0833.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

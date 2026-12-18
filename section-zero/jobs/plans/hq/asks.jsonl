@@ -5232,3 +5232,9 @@
 {"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T13:34:37Z"}
 {"ev": "lens", "job": "sz-dashboard-30min", "resp": "allocation", "ts": "2026-12-18T13:34:38Z"}
 {"ev": "add", "id": "A-853", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "allocation", "what": "S1/S2/S6 red claimable r0/n1 claimed 0/0 run 0 review r1/n0, wait 28m vs work 8m/star, unclaimed PANEL-IMAGE U7S2P3 noema 1943m, 34 waits over 30m, ledger behind 3: claim that pair, mint owed LANE-WAKEUP/LANE-RESPOND/RAISE10/UNIT-PDF/APPLY/FINAL100/STAMP80 copies both sides, close or answer designs, reconcile ledger", "evidence": "compute 08:31 git ad6692b68c stars50 instances53 grad9 held62->43 blocked0 escalated0 reservoir51 picked4/60m 0/15m run0 review1", "concept": "C147", "ts": "2026-12-18T13:34:47Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T13:35:04Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T13:35:05Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T13:35:36Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T13:35:37Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T13:35:41Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T13:35:42Z"}
