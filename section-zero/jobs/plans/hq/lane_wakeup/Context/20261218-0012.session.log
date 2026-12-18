@@ -1,0 +1,26 @@
+session_id: ctx-worker-20261218-0012-3cc81e
+00:12:14 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:12:23 step 1 EXIT 128 
+00:12:23 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+00:12:23 step 2 EXIT 0 seen
+00:12:23 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+00:12:24 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context
+00:12:24 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+00:12:24 step 4 EXIT 0 truth
+00:12:24 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0012 --side ravi --claim
+00:12:37 step 5 EXIT 5 kill-scan undecided OPS-LANE-WAKEUP-noema-R7: side=noema scanner side=ravi past kill_at 2026-12-18T02:30:15+00:00 — owner side kills its own (r-1294)
+00:12:58 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-APPLY-U11-ravi-R21
+00:13:03 step 6 EXIT 0 PDF-APPLY-U11-ravi-R21                        HELD       p2 clean
+00:13:03 step 7 RUN sed -n '1,90p' plans/job_instances/PDF-APPLY-U11-ravi-R21.md
+00:13:03 step 7 EXIT 0 ---
+00:13:47 DECIDE critique pass2 clean: audit clean, before PDF sha256 8a423921 matches objective, partner noema-R21 same input HELD, held_on exact Hadi STAMP80 feedback, priority 19 PDF chain
+00:13:47 step 8 RUN ls -l plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/unit-11.pdf plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json plans/job_instances/PDF-APPLY-U11-noema-R21.md && sha256sum plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/unit-11.pdf
+00:13:47 step 8 EXIT 0 -rw-rw---- 1 root nogroup   17337 Dec 17 22:38 plans/job_instances/PDF-APPLY-U11-noema-R21.md
+00:13:47 step 9 RUN python3 plans/core/jobs/mint_critique.py record PDF-APPLY-U11-ravi-R21 --pass 2 --by Context --side ravi --fallback --verdict clean --note 'pass2 fallback Context: audit HELD p2 clean; objective distinct first Hadi feedback item on REG6 unit-11, before sha256 8a423921 verified on disk, partner PDF-APPLY-U11-noema-R21 same before PDF, held_on exact PDF-STAMP80-U11-ravi-R21 DONE/Hadi stamp with item_id+allowed_pages refill before claim, sources present, priority 19, PDF chain'
+00:13:48 step 9 EXIT 1 
+00:13:48 step 10 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+00:13:56 step 10 EXIT 0 229efa8ebd
+00:14:41 step 11 RUN write TLDR file with asks appended
+00:14:41 step 11 EXIT 0 TLDR written 46193 bytes asks 91
+00:14:41 step 12 RUN python3 plans/context/jobcommit.py TLDR-0012 "Context wakeup 0012 picked none critique race" --files plans/hq/lane_wakeup/Context/20261218-0012.md plans/hq/lane_wakeup/Context/20261218-0012.session.log plans/hq/asks.jsonl --author ravi
+00:14:42 step 12 EXIT 0 2026-12-18 00:14:42 QUEUED TLDR-0012 catalog/done (rowless): Context wakeup 0012 picked none critique race (3 files, depth 3)

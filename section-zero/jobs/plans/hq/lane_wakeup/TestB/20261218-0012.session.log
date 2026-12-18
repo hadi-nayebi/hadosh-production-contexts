@@ -1,0 +1,18 @@
+session_id: testb-20261218-0012-worker
+00:12:29 step 1 RUN git fetch + read prev wake + OPS-LANE-WAKEUP v15
+00:12:39 step 1 EXIT 0 prev 0009 no resp yet, fetch done
+00:12:45 step 2 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+00:12:46 step 2 EXIT 0 asks recorded scratch
+00:12:52 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0012 --side ravi --claim
+00:13:13 step 3 EXIT 0 REVIEW PDF-PANEL-IMAGE-u4p2-P3-noema-CAL3 v11 resp-debt2 review-deadline refused11 mint-on-empty5 lead
+00:13:13 step 4 RUN read instance + type + submit + provenance
+00:13:26 step 5 RUN rerun 5 deliverable checks verbatim via yaml parse
+00:13:36 step 5 EXIT 0 checks rerun see stdout
+00:13:42 step 6 RUN sample5 provenance sha256 + dims + ref pin
+00:13:42 step 6 EXIT 0 sample recorded
+00:14:00 step 7 RUN viewed ref/plate/final DECIDE composition kept text legible pass evidence
+00:14:00 DECIDE verdict-yes evidence for agent stamp, worker does not stamp cross-review
+00:14:20 step 8 RUN write TLDR 20261218-0012.md
+00:14:20 step 8 EXIT 0 TLDR written
+00:14:26 step 9 RUN jobcommit TLDR-B0012 TLDR+session log
+00:14:26 step 9 EXIT 0 jobcommit queued TLDR-B0012

@@ -1,0 +1,12 @@
+session_id: prod-worker-20261218-0011-b3c9
+00:11:46 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 0004 TLDR (no resp yet) + asks seen/open/lens
+00:11:46 step 1 EXIT 0 fetch ca62c75852; asks open many REPEATED; lens communication
+00:11:46 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0011 --side ravi --run-kind production --claim
+00:12:02 step 2 EXIT 5 critique-fallback PDF-APPLY-U11-ravi-R21 pass2; killed PDF-FRESH-CHECK-U14-ravi-R32; 11 unreadable x6 scans
+00:12:02 DECIDE run critique fallback (multitask stream 2), not idle MINIMAL
+00:12:02 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-APPLY-U11-ravi-R21
+00:12:40 step 3 EXIT 0 audit HELD p1 clean; scene-lines baseline PASS; feedback file absent; dep STAMP80-U11-ravi-R21 ESCALATED; panel_map dir absent target_paths []
+00:12:40 step 4 RUN mint_critique record PDF-APPLY-U11-ravi-R21 pass2 fallback flagged
+00:14:09 step 5 RUN write TLDR 0011 + asks seen/open/lens communication + counts SUBMITTED/IN_REVIEW
+00:14:09 step 5 EXIT 0 TLDR written, 51 repeated asks, no new ask (A-612 covers F1)
+00:14:09 step 6 RUN python3 plans/context/jobcommit.py TLDR-P0011 critique-fallback --files instance TLDR session-log asks

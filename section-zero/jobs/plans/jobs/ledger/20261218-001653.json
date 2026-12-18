@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-P0011",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0011.md",
+   "hq/lane_wakeup/Production/20261218-0011.session.log",
+   "job_instances/PDF-APPLY-U11-ravi-R21.md"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0011 critique pass2 fallback flagged PDF-APPLY-U11-ravi-R21, production caught up",
+  "enqueued_at": 1797570850.511287
+ },
+ {
+  "job_id": "TLDR-B0012",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0012.md",
+   "hq/lane_wakeup/TestB/20261218-0012.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0012 cross-review PDF-PANEL-IMAGE-u4p2-P3-noema-CAL3 evidence 5/5",
+  "enqueued_at": 1797570866.4418066
+ },
+ {
+  "job_id": "TLDR-0012",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0012.md",
+   "hq/lane_wakeup/Context/20261218-0012.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 135,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 0012 picked none critique race",
+  "enqueued_at": 1797570882.828488
+ }
+]
