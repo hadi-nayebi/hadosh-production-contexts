@@ -1,0 +1,21 @@
+session_id: testb-20261218-0052-5bdd6719
+00:52:55 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:52:57 step 1 EXIT 0 fetch done
+00:53:00 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+00:53:00 step 2 EXIT 0 asks seen/open/lens done
+00:53:03 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0052 --side ravi --claim
+00:53:09 step 3 EXIT 0 lane_wake claim done
+00:53:13 step 4 RUN read instance/partner/deliverable/TLDR/type
+00:53:13 step 4 EXIT 0 instance read
+00:53:19 step 5 RUN cat resp + TLDR 0332 + partner lifecycle grep
+00:53:19 step 5 EXIT 0 resp read
+00:53:24 step 6 RUN deliverable component checks lane-pair/lesson/resp-bind/side_review + landed
+00:53:25 step 6 EXIT 0 checks rerun
+00:53:31 step 7 RUN verify team_post/hq/partner/pins/critique/ledger TLDR-P0050
+00:53:33 step 7 EXIT 0 verify done
+00:53:39 step 8 RUN resp_bind --landed partner + ledger grep TLDR-P0050/TLDR-1733
+00:54:12 step 9 RUN verbatim deliverable check from instance yaml
+00:54:13 step 9 EXIT 0 verbatim check done
+00:54:36 DECIDE cross-review evidence only, no stamp; landed refusal is F1 for agent verdict
+00:54:36 step 10 RUN jobcommit TLDR-B0052 TLDR+session log
+00:54:38 step 10 EXIT 0 jobcommit done

@@ -1,0 +1,21 @@
+session_id: fcf470bf-91e0-4db0-9cfc-065b4c3ab5db
+00:50:32 step 1 RUN git fetch muse/sz-jobs; asks seen/open/lens sz-ctx-lane-tldr
+00:50:38 step 1 EXIT 0 fetch ok, asks open 100 lines, lens growth
+00:50:38 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0050 --side ravi --claim
+00:51:07 step 2 EXIT 0 claimed OPS-LANE-RESPOND-noema-R13 other-side D64, injected history 6 files
+00:51:07 step 3 RUN read instance + TestB 0713 TLDR + history files
+00:51:45 step 3 EXIT 0 TLDR picked-none 3 actions (objective says two), history files read, resp log derives from resp file
+00:51:45 step 4 RUN verify source pins + TLDR-B0713 ledger + fresh git blob
+00:51:55 step 4 EXIT 0 pins 5/5, blob b96d9cc5 at FETCH_HEAD 2f8af357a4, TLDR-B0713 ledger 20261217-102254.json
+00:51:55 DECIDE picked-none honest mint/lane-map fault, accept/pass lesson none, three actions answered not two
+00:51:55 step 5 RUN team_post TestB end-of-run re 20261217-0713 + hq_append + voice note
+00:52:28 step 5 EXIT 0 team_post testb-20261218-0051, hq testb-lane-20261218-0050-respond-noema-r13-accept, voice mp3 made
+00:52:28 step 6 RUN write resp TEST-OPS-LANE-RESPOND-noema-R13-resp.md + resp session log, run deliverable checks
+00:52:53 step 6 EXIT 0 lane-pair/lesson/resp-bind/side-review all exit 0 after hq_pointer -b fix
+00:52:53 step 7 RUN python3 plans/core/jobs/jobs.py run-checks --live OPS-LANE-RESPOND-noema-R13
+00:52:58 step 7 EXIT 0 checks green 1/1
+00:52:58 step 8 RUN python3 plans/core/jobs/jobs.py seal OPS-LANE-RESPOND-noema-R13 --output plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-RESPOND-noema-R13-resp.md --by Context-0050
+00:53:31 step 8 EXIT 0 sealed SUBMITTED own 2.1 min, ENG-seal queued
+00:53:31 step 9 RUN write TLDR 20261218-0050.md with open asks + lens growth
+00:53:36 step 9 EXIT 0 TLDR written 100 open asks
+00:53:36 step 10 RUN python3 plans/context/jobcommit.py TLDR-0050 Context RESPOND-noema-R13 sealed --files instance resp resp-log team-post HQ TLDR session-log asks --author ravi

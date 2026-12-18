@@ -1,0 +1,125 @@
+[
+ {
+  "job_id": "TLDR-0039b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0039 resp RAISE10 U10 R8 DONE",
+  "enqueued_at": 1797572673.2411132
+ },
+ {
+  "job_id": "TLDR-B0052",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0052.md",
+   "hq/lane_wakeup/TestB/20261218-0052.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 0052 cross-review OPS-LANE-RESPOND-noema-R12 evidence"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0052 cross-review OPS-LANE-RESPOND-noema-R12 evidence",
+  "enqueued_at": 1797573278.5486996
+ },
+ {
+  "job_id": "TLDR-0050b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0050-resp.md",
+   "hq/lane_wakeup/Context/20261218-0050-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-0050.md",
+   "hq/lane_wakeup/Context/20261218-0050.session.log",
+   "job_instances/OPS-LANE-RESPOND-noema-R13.md"
+  ],
+  "deletes": [],
+  "lines_added": 176,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0050 resp RESPOND noema R13 IN_REVIEW",
+  "enqueued_at": 1797573280.91659
+ },
+ {
+  "job_id": "TLDR-0053d",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2138.lock",
+   "hq/inbox_ravi/r-2138.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint0053 note r-2138 answering n-2780-2782, hourly rates, asks",
+  "enqueued_at": 1797573282.8262353
+ },
+ {
+  "job_id": "ENG-review-05551036",
+  "author": "noema",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R12.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: OPS-LANE-RESPOND-noema-R12",
+  "enqueued_at": 1797573311.3418825
+ },
+ {
+  "job_id": "MINT-OPS-LANE-RESPOND-noema-R14",
+  "author": "noema",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R14.md"
+  ],
+  "deletes": [],
+  "lines_added": 181,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  OPS-LANE-RESPOND-noema-R14",
+  "enqueued_at": 1797573328.2887368
+ },
+ {
+  "job_id": "SWEEP-0055",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0049-resp.md",
+   "hq/team_ravi/testb-20261218-0053__testb__0053.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
