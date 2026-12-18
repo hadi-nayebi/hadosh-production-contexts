@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U10-noema-R8
 type_version: 10
-lifecycle: KILLED
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R8 PDF-RAISE10 v10 (accept_output false): raise unit-10 V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf (sha256 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1,
   PatrickHand-only) honestly by >= min(pdf_raise_min 5, 79 - work) using consolidation plans/context/units/unit-10/consolidation_v2.json (work 61.75); pre-stamp raise -- unit-10 has no HADI_FEEDBACK (RAISE10
@@ -148,14 +148,14 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Execute-1858
-claimed_at: '2026-12-18T00:07:21+00:00'
+claimed_by: ''
+claimed_at: ''
 maker_run: ''
 held_since: '2026-12-17T18:52:20+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 run_kind: test
 side: noema
 accept_output: false
@@ -194,7 +194,8 @@ history:
 held_count: 1
 skill_path: plans/job_types/_skills/PDF-RAISE10.skill.md
 skill_sha: a3dd52eed574208ab8651d6d7681d9ba6b41aa48ba73e68e63dc58ea6a8cd6d9
-kill_at: '2026-12-18T00:27:21+00:00'
+kill_at: ''
+- '2026-12-18T05:20:45+00:00 KILLED->CLAIMABLE inputs ready reactivate attempts+1 inputs unchanged identical input_sha pair PDF-RAISE10-U10-ravi-R8 DONE; cause prior claim expired no seal, change fresh lane claim'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
