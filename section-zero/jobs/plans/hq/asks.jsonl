@@ -6139,3 +6139,6 @@
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "communication", "ts": "2026-12-18T19:44:15Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T19:44:21Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T19:44:23Z"}
+{"ev": "add", "id": "A-982", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main minute-check replies cite no r-note 3x this window (14:22,14:24,14:37); cite post-delivery r-id naming job; n-2958..2960 answered r-2264/r-2265", "evidence": "main chat seq136469/136495/136598 no noema citation; r-2263..r-2265 sent unnamed in chat", "concept": "C266", "ts": "2026-12-18T19:45:06Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T19:45:21Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T19:45:22Z"}

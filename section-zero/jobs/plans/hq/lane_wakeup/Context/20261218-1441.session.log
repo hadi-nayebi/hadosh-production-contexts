@@ -1,0 +1,22 @@
+session_id: ctx-worker-20261218-1441-60a16cd8
+14:41:48 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit=$?
+14:41:51 step 1 EXIT 0 fetch_exit=0
+14:41:56 step 2 RUN sed -n '1,220p' plans/job_types/ops/OPS-LANE-WAKEUP.md
+14:41:56 step 2 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+14:42:06 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; echo ---; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; echo ---; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+14:42:07 step 3 EXIT 0 communication
+14:42:41 step 4 RUN ls -t plans/hq/lane_wakeup/Context/ | head -20
+14:42:41 step 4 EXIT 0 20261218-1423.session.log
+14:42:46 step 5 RUN cat plans/hq/lane_wakeup/Context/20261218-1439.md; echo ===RESP1432===; cat plans/hq/lane_wakeup/Context/20261218-1432-resp.md
+14:42:46 step 5 EXIT 0 🎯 A-852 LANE · Close Context resp-debt 7 oldest 20261216-0944 · evidence Context 1432 lane_wake ESCALATION resp-debt debt=7 · flaw: communication
+14:42:51 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1441 --side ravi --claim; echo lane_wake_exit=$?
+14:43:14 step 6 EXIT 0 lane_wake_exit=4
+14:43:22 step 7 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx-1441-open.txt; grep -oE 'A-[0-9]+' ~/workspace/scratch/ctx-1441-open.txt | sort -u -t- -k2 -n | tr '\n' ' '; echo; wc -l ~/workspace/scratch/ctx-1441-open.txt
+14:43:23 step 7 EXIT 0 135 /home/hatch/workspace/scratch/ctx-1441-open.txt
+14:43:29 step 8 RUN grep -oE '^🔴 REPEATED A-[0-9]+|^A-[0-9]+' ~/workspace/scratch/ctx-1441-open.txt | grep -oE 'A-[0-9]+' | tr '\n' ' '; echo; head -3 ~/workspace/scratch/ctx-1441-open.txt | cut -c1-80
+14:43:29 step 8 EXIT 0 🔴 REPEATED A-100 LANE · Picker deliverables list names P2-plate.png twice (i
+14:43:52 DECIDE picked none exit4 is mint/lane-map fault A-962 not lane fault; no duplicate asks, reuse A-962/A-852
+14:43:52 step 9 RUN python3 ~/workspace/scratch/write_tldr_1441.py
+14:43:52 step 9 EXIT 0 wrote 20261218-1441.md own=3min
+14:43:57 step 10 RUN python3 plans/context/jobcommit.py TLDR-1441 'Context 1441 wakeup picked none exit4' --files plans/hq/lane_wakeup/Context/20261218-1441.md plans/hq/lane_wakeup/Context/20261218-1441.session.log plans/hq/asks.jsonl --author ravi; echo jobcommit_exit=$?
+14:43:59 step 10 EXIT 0 jobcommit_exit=0
