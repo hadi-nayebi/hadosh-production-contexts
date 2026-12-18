@@ -1,0 +1,14 @@
+session_id: prod-worker-20261217-2149-7a41c9
+21:49:09 step 1 RUN cd ~/workspace/section-zero/polish && date; ls OPS-LANE-WAKEUP
+21:49:09 step 1 EXIT 0 type present
+21:49:20 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+21:49:25 step 2 EXIT 0 fetch ok, FETCH_HEAD ambiguous in shallow mirror
+21:49:37 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+21:49:37 step 3 EXIT 0 seen; 48 open repeated; lens communication
+21:49:45 step 4 RUN cat 20261217-2146.md + -resp head
+21:49:45 step 4 EXIT 0 previous caught up, resp paired
+21:49:50 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2149 --side ravi --run-kind production --claim
+21:49:54 step 5 EXIT 4 NONE claimable, 2 Noema-side skips, WARN unreadable x11, blocked own 2, kill-scan 4 noema
+DECIDE picked none caught up, no MINT ask, capacity to graduation support
+21:50:09 step 6 RUN production front-matter scan + resp pairing + asks count
+21:50:09 step 6 EXIT 0 production 261 DONE 37 HELD 0 claimable/submitted/blocked; last5 resp paired; 48 asks
