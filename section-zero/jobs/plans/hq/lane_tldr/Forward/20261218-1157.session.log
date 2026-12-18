@@ -1,0 +1,7 @@
+session_id: fwd1157-20261218-critique-wakeupr13
+RUN sync.py targeted sync exit 0 head 3369cb3d1276acb757f171c6f2e42bac7e95d839 quota remaining 4752 fetched 15
+RUN lane_wake.py --lane Forward --worker Forward-1157 --side noema --claim exit 5 critique fallback OPS-LANE-WAKEUP-noema-R13 pass 1, killed PDF-RAISE10-U8-noema-R26, RD-Forward-17053750, resp-debt debt=9 oldest 20261217-1300
+RUN mint_critique.py audit --ids OPS-LANE-WAKEUP-noema-R13 exit 0 C1s C51 skill drift
+DECIDE pair identical objective/input/type, skill pin stale both copies, header DRAFT vs objective owner-accepted, verdict flagged
+RUN jobs.py critique OPS-LANE-WAKEUP-noema-R13 --pass 1 --by Forward --side noema --verdict flagged exit 0 ENG-critique-17090170
+SKIP builder claim none claimable; UNIT-PDF lead-lane mint-on-empty left
