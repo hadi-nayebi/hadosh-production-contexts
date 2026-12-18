@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U7-noema-R42
 type_version: 13
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R42 v13, unit-07: independently score the first chain-assembled blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf (sha256 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09)
   produced by DONE PDF-ASSEMBLE-U7-ravi-REG7 (cover score/changes/gaps withheld, pdf_checks assembled --pages 4 --refuse-maker-score PASS, fonts PatrickHand-Regular only, PDF-LEGIBILITY-U7-noema-R40 DONE
@@ -115,12 +115,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: noema-pipeline-next0575
+claimed_at: '2026-12-18T12:52:50+00:00'
+maker_run: noema-pipeline-next0575
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T12:52:50+00:00'
+own_minutes: 10
+seal_output: plans/job_instances/PDF-FRESH-CHECK-U7-noema-R42/fresh_check_7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09.md
 attempts: 0
 side: noema
 run_kind: test
@@ -173,6 +174,8 @@ critique:
 history:
 - 2026-12-18T12:40:06+00:00 PLANNED->PENDING minted
 - 2026-12-18T12:48:19+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0570
+- 2026-12-18T12:52:50+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0575 pri2 blind checker not chain
+- 2026-12-18T12:52:50+00:00 CLAIMED->SUBMITTED done 0.606 standards 10/11 panels 10/2
 held_since: ''
 ---
 
