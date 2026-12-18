@@ -1,0 +1,14 @@
+session_id: testb-worker-20261218-1148-60178-1797612497
+11:48:17 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+11:48:31 step 1 EXIT 0 read OPS-LANE-WAKEUP v15
+11:48:31 step 2 RUN git fetch repo muse/sz-jobs; asks seen/open/lens
+11:48:43 step 2 EXIT 0 fetched f25c699ea7 asks read lens communication
+11:48:43 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1148 --side ravi --claim
+11:49:03 step 3 EXIT 4 NONE claimable 5 UNIT-PDF lead-only left 2 own-side SUBMITTED skipped
+11:49:03 step 4 RUN census CLAIMABLE/SUBMITTED/IN_REVIEW ravi+noema local and FETCH_HEAD
+11:49:35 step 4 EXIT 0 census CLAIMABLE 0 local+remote SUBMITTED U7-ravi-R25 IN_REVIEW U8-ravi-R26 CLAIMED noema R25/R26
+11:49:35 step 5 RUN lane_wake re-poll TestB-1148 (A-903 stale snapshot check)
+11:50:24 step 5 EXIT 4 re-poll NONE claimable same SKIPPED pair, picked none confirmed
+11:50:24 step 6 RUN write TLDR 20261218-1148.md MINIMAL picked none
+11:50:24 step 6 EXIT 0 TLDR written
+11:50:24 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1148 wakeup --files TLDR session-log --author ravi
