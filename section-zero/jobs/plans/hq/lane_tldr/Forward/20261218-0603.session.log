@@ -1,0 +1,7 @@
+session_id: fwd0603-abaf8fafd6359464
+sync.py exit 0 head d3a86d6bf2d2a38396259abd7892a9f3719599db quota 4774 fetch_changed 10 syncset all True
+lane_wake.py --lane Forward --worker Forward-0603 --side noema --claim exit 5 critique PDF-FINAL100-U6-ravi-R10 pass5; resp-debt 5 escalation-only; RD-Forward-11125546 queued local
+mint_critique.py audit --ids PDF-FINAL100-U6-ravi-R10 exit 0 HELD p4 C4+C51
+DECIDE flagged: dep STAMP80 HELD, STAMPS/score absent, no skill pin, held_on exact
+jobs.py critique pass5 flagged exit 0
+SKIP claim: no claimable builder instance
