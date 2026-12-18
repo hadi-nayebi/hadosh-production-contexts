@@ -1,0 +1,18 @@
+session_id: d9a1a592-72d8-49c3-a966-ae67f2fbc505
+14:27:03 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+14:27:05 step 1 EXIT 0 87fe5933e8 batch 14:26:05: 2 jobs (+44 -0 lines, 6 files)
+14:27:08 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+14:27:08 step 2 EXIT 0 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input). | - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a findin
+14:27:14 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+14:27:15 step 3 EXIT 0 🔴 REPEATED A-967 LANE · Expose picker HISTORY file list in trusted lane_wake stdout or another trusted path so worker can read history before running · evidence: TestB 1331 picker instructions file was safety-flagged and
+14:27:22 step 4 RUN ls -t plans/hq/lane_wakeup/TestB/*.md | head -5; echo ---; cat plans/hq/lane_wakeup/TestB/20261218-1422.md 2>/dev/null | head -60
+14:27:22 step 4 EXIT 0 🎯 A-978 LANE · Pin PDF-PANEL-IMAGE map panels to exactly one origin: forbid second projection point, floor grid and dotted arcs when brief says three plain axes meeting at one origin · evidence TestB 1422 cross-review no
+14:27:29 step 5 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb-1426-asks.txt; wc -l ~/workspace/scratch/testb-1426-asks.txt; head -1 ~/workspace/scratch/testb-1426-asks.txt; tail -1 ~/workspace/scratch/testb-1426-asks.txt; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+14:27:29 step 5 EXIT 0 A-978 LANE · Pin PDF-PANEL-IMAGE map panels to exactly one origin: forbid second projection point, floor grid and dotted arcs when brief says three plain axes meeting at one origin · evidence: TestB 1422 cross-review PDF
+14:27:35 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1426 --side ravi --claim
+14:27:48 step 6 EXIT 4 SKIPPED PDF-PANEL-IMAGE-U6S1P1-ravi-REG11: own-side SUBMITTED: its single review must be the other side's cross-review (a lane stamp would close it to DONE with no star) | NONE claimable. Every candidate was skipped (see
+14:27:54 step 7 RUN grep -E 'A-921|A-37 ' ~/workspace/scratch/testb-1426-asks.txt; date '+%H:%M:%S'
+14:27:54 step 7 EXIT 0 🔴 REPEATED A-921 MINT · Mint ravi-side claimable PDF-chain test work for TestB or route UNIT-PDF mint-on-empty entries to a lane that fits · evidence: TestB 1136 lane_wake exit4 NONE claimable, 5 UNIT-PDF lead-only entri
+14:28:00 DECIDE picked none exit4: no claimable, no owed TestB review/xrev/pass2; repeat A-921 not new ask
+14:28:21 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1426 'TestB wakeup 1426 picked none exit4' --files plans/hq/lane_wakeup/TestB/20261218-1426.md plans/hq/lane_wakeup/TestB/20261218-1426.session.log --author ravi
+14:28:24 step 8 EXIT 0 2026-12-18 14:28:24 QUEUED TLDR-B1426 catalog/done (rowless): TestB wakeup 1426 picked none exit4 (2 files, depth 2)

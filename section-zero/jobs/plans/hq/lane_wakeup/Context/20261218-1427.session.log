@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261218-1427-58a85848
+14:27:32 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short=10 FETCH_HEAD; read prev TLDR/resp
+14:27:33 step 1 EXIT 0 fetch_exit:0 8261c8e472  prev1423 review-pick no resp yet in listing
+14:27:41 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1427 --side ravi --claim
+14:27:54 step 2 EXIT 4 lane_wake output in scratch ctx1427-lane.txt
+14:28:00 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+14:28:01 step 3 EXIT 0 asks output scratch
+14:28:44 step 4 RUN write TLDR 20261218-1427.md (critique x2: picked-none stamps none/none, checks 1/1, commit queued TLDR-1427, findings tagged, actions non-empty; evidence vs lane_wake exit4 + REG11-R/ravi-REG11 states)
+14:28:44 DECIDE picked-none is mint/lane-map fault (lead-lane UNIT-PDF queues, side-skipped pair), not lane fault; repeat A-962/A-852, no new ask minted for a repeated flaw
+14:28:44 step 4 EXIT 0 TLDR written picked-none
+14:28:51 step 5 RUN python3 plans/context/jobcommit.py TLDR-1427 Context-1427-wakeup --files TLDR+log+asks --author ravi
+14:28:52 step 5 EXIT 0 jobcommit TLDR-1427

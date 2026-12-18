@@ -1,0 +1,25 @@
+session_id: prod-worker-d04d8194ec8f
+14:26:53 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+14:26:54 step 1 EXIT 0
+14:26:54 step 2 RUN git -C /home/hatch/workspace/section-zero/repo log -1 --format=%H %ci FETCH_HEAD
+14:26:54 step 2 EXIT 0
+14:26:54 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+14:26:54 step 3 EXIT 0
+14:26:54 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+14:26:54 step 4 EXIT 0
+14:26:54 step 5 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+14:26:54 step 5 EXIT 0
+14:26:54 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1426 --side ravi --run-kind production --claim
+14:27:00 step 6 EXIT 4
+14:27:11 step 7 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr | wc -l
+14:27:12 step 7 EXIT 0
+14:27:12 step 8 RUN grep -E '^(lifecycle|run_kind|side|claimed_by|type_id|minted_by):' plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11.md plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R.md 2>&1
+14:27:12 step 8 EXIT 0
+14:27:12 step 9 RUN grep -l '^run_kind: production' plans/job_instances/*.md | wc -l
+14:27:12 step 9 EXIT 0
+14:27:17 step 10 RUN python3 census production/IN_REVIEW/SUBMITTED/R28 from instance front matter
+14:27:17 step 10 EXIT 0 production DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted0; IN_REVIEW only ravi-REG11 test
+14:27:30 DECIDE picked none exit4 is caught-up not mint fault: production claimable0, HELD37 calibration holds; no new ask, A-949/A-976 already open
+14:27:30 DECIDE REG11 noema cross-review cleared since 1423 (REJECTED, -R CLAIMABLE side noema unlocked by lane_wake); ravi-REG11 IN_REVIEW waits Noema, so ravi xrev owed 0
+14:27:51 step 11 RUN python3 plans/context/jobcommit.py TLDR-P1426 wakeup --files plans/hq/lane_wakeup/Production/20261218-1426.md plans/hq/lane_wakeup/Production/20261218-1426.session.log plans/hq/asks.jsonl --author ravi
+14:27:52 step 11 EXIT 0 queued TLDR-P1426
