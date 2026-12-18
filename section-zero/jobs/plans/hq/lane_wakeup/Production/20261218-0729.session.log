@@ -1,0 +1,31 @@
+session_id: prod-worker-20261218-0729-a1b2c3
+07:30:18 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+07:30:20 step 1 EXIT 0 no output
+07:30:20 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+07:30:20 step 2 EXIT 0 seen
+07:30:30 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+07:30:30 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wake ex
+07:30:39 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+07:30:39 step 4 EXIT 0 growth
+07:30:39 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0729 --side ravi --run-kind production --claim
+07:30:45 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+07:30:54 step 6 RUN python3 -c 
+import glob,re,collections
+c=collections.Counter(); prod=collections.Counter(); sub=[]; inrev=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read()
+ m=re.search(r'^lifecycle: (\S+)',t,re.M); rk=re.search(r'^run_kind: (\S+)',t,re.M)
+ if not m: continue
+ c[m.group(1)]+=1
+ if rk and rk.group(1)=='production': prod[m.group(1)]+=1
+ if m.group(1)=='SUBMITTED': sub.append(f)
+ if m.group(1)=='IN_REVIEW': inrev.append(f)
+print('all',dict(c)); print('production',dict(prod)); print('SUBMITTED',sub[:20]); print('IN_REVIEW',inrev[:20])
+
+07:30:54 step 6 EXIT 0 all {'DONE': 743, 'INVALIDATED': 206, 'REJECTED': 27, 'KILLED': 17, 'HELD': 67, 'CANCELLED': 24, 'IN_REVIEW': 1}
+07:31:06 step 7 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp communication --concept C407 --what repair Production 0726 resp (exit: none, a1-a3 routed Ravi-main, no lesson/diagnosis) and close resp-debt 20261218-0110/0223/0446; cross-review PDF-LEGIBILITY-U7-ravi-R40 IN_REVIEW so lane capacity moves to graduation --evidence Production 0729 lane_wake exit 3 NONE claimable resp-debt 3 oldest 20261218-0110; production DONE266 HELD37 claimable0 submitted0; ravi-R40 IN_REVIEW test, noema-R40 DONE; same class A-766..A-830
+07:31:06 step 7 EXIT 0 A-831
+07:31:15 DECIDE picked-none caught-up, no MINT ask, capacity to graduation
+07:31:15 DECIDE register 0726 resp exit-none as A-831, same class as A-766..A-830
+07:31:34 step 8 RUN python3 plans/context/jobcommit.py TLDR-P0729 Production wakeup 0729 picked none caught up --files plans/hq/lane_wakeup/Production/20261218-0729.md plans/hq/lane_wakeup/Production/20261218-0729.session.log plans/hq/asks.jsonl --author ravi
+07:31:34 step 8 EXIT 0 2026-12-18 07:31:34 QUEUED TLDR-P0729 catalog/done (rowless): Production wakeup 0729 picked none caught up (3 files, depth 5)

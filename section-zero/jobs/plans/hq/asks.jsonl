@@ -5084,3 +5084,9 @@
 {"ev": "add", "id": "A-831", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0726 resp (exit: none, a1-a3 routed Ravi-main, no lesson/diagnosis) and close resp-debt 20261218-0110/0223/0446; cross-review PDF-LEGIBILITY-U7-ravi-R40 IN_REVIEW so lane capacity moves to graduation", "evidence": "Production 0729 lane_wake exit 3 NONE claimable resp-debt 3 oldest 20261218-0110; production DONE266 HELD37 claimable0 submitted0; ravi-R40 IN_REVIEW test, noema-R40 DONE; same class A-766..A-830", "concept": "C407", "ts": "2026-12-18T12:31:06Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T12:32:10Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T12:32:11Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T12:33:08Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T12:33:08Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T12:33:15Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T12:33:16Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T12:33:53Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "growth", "ts": "2026-12-18T12:33:54Z"}
