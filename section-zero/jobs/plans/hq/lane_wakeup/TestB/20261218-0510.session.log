@@ -1,0 +1,14 @@
+session_id: sz-testb-20261218-0510-worker
+05:11:03 step 1 RUN git fetch muse/sz-jobs; asks seen/open/lens; read OPS-LANE-WAKEUP v15 + prev 0507 TLDR
+05:11:05 step 1 EXIT 0 FETCH_HEAD c29a376299 lens production
+05:11:12 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0510 --side ravi --claim
+05:11:20 step 2 EXIT 0 REVIEW PDF-SEG-DRAFT-U7S1-noema-REG1 fallback, own side review none SUBMITTED; 5 UNIT-PDF mint-on-empty lead-only
+05:11:30 step 3 RUN inspect instance/partner/draft/briefs/context pack/transcript B066-B067
+05:12:00 step 3 EXIT 0 P1/B066 P2/B067 balloons verbatim, axis floor area+age both panels, partner ravi-REG1 DONE same balloons/labels/purposes
+05:12:10 step 4 RUN rerun 5 deliverable checks verbatim; jq part alone; purpose/label equivalence; count SUBMITTED/PENDING
+05:12:47 step 4 EXIT 2 checks 4/5 exit 0, check1 balloons_effects_briefs exit2 shell syntax panel'?s? quote (A-153), jq part true, purpose/labels pass
+05:12:50 DECIDE verdict-yes evidence on content (2/2 panels, 4/4 balloons verbatim, readouts floor area/age in axis_labels+briefs, no dropped readout) but stamp blocked: SUBMITTED no side_review (A-752) and check1 unrunnable verbatim (A-153); worker never stamps
+05:13:00 step 5 RUN write TLDR plans/hq/lane_wakeup/TestB/20261218-0510.md
+05:13:00 step 5 EXIT 0 TLDR written
+05:13:05 step 6 RUN python3 plans/context/jobcommit.py TLDR-B0510 "TestB 0510 fallback review PDF-SEG-DRAFT-U7S1-noema-REG1 stamp-blocked" --files plans/hq/lane_wakeup/TestB/20261218-0510.md plans/hq/lane_wakeup/TestB/20261218-0510.session.log --author ravi
+05:13:39 step 6 EXIT 0 jobcommit TLDR-B0510 queued

@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "TLDR-B0510",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0510.md",
+   "hq/lane_wakeup/TestB/20261218-0510.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0510 fallback review PDF-SEG-DRAFT-U7S1-noema-REG1 stamp-blocked",
+  "enqueued_at": 1797588819.3226922
+ },
+ {
+  "job_id": "TLDR-P0510",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0510.md",
+   "hq/lane_wakeup/Production/20261218-0510.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0510 wakeup: picked none caught up, 3 cross-reviews owed R39 GREEN",
+  "enqueued_at": 1797588850.0869012
+ },
+ {
+  "job_id": "TLDR-0511",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0511.md",
+   "hq/lane_wakeup/Context/20261218-0511.session.log",
+   "hq/lane_wakeup/TestB/20261218-0510-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0510-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 171,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 0510 blocked"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 0511 cross-review OPS-LANE-RESPOND-noema-R7 evidence checks fail",
+  "enqueued_at": 1797588852.174422
+ },
+ {
+  "job_id": "SWEEP-0515",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0512__context__0512.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

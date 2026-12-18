@@ -1,0 +1,14 @@
+session_id: 783b9085-4f4f-486e-ab32-c75dc23227c7
+05:12:16 step 1 RUN git fetch repo; asks seen/open/lens; lane_wake --lane Context --worker Context-0511 --side ravi --claim
+05:12:37 step 1 EXIT 0 fetch:0 asks:0 lane:0 
+05:12:43 step 2 RUN jobs.py run-checks OPS-LANE-RESPOND-noema-R7; read instance/deliverable/partner/TLDR
+05:12:44 step 2 EXIT 0 checks captured
+05:12:57 step 3 RUN git ls-tree FETCH_HEAD resp+sessionlog; ls deliverable dir; diff partner resp; cat submit.md
+05:12:57 step 3 EXIT 0 session log absent local+remote check
+05:13:28 step 4 RUN component checks lane-pair/lesson/resp_bind/side_review on R7 pair
+05:13:29 step 4 EXIT 0 component results captured
+05:14:13 step 5 RUN write TLDR 0511 + asks reprint + lens growth
+05:14:14 DECIDE verdict no: run-checks exit1 missing session log + resp_bind 4 refusals; partner DONE same input; worker does not stamp
+05:14:14 step 5 EXIT 0 TLDR written
+05:14:14 step 6 RUN python3 plans/context/jobcommit.py TLDR-0511 --files TLDR sessionlog asks.jsonl --author ravi
+05:14:14 step 6 EXIT 0 queued TLDR-0511

@@ -4734,3 +4734,7 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T10:12:18Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T10:12:19Z"}
 {"ev": "add", "id": "A-774", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0505 resp (exit: none, a1-a4 routed Ravi-main, no lesson/diagnosis) and stamp 3 offered cross-reviews: R39 GREEN, diagnose R7 missing resp session log and SEG-DRAFT-U7S1 balloons shell syntax; paired resp exit pass+lesson or fail+diagnosis, gates exit 0", "evidence": "Production 0510 lane_wake exit3 NONE claimable, offered R7+R39+SEG-DRAFT-U7S1 (R38+REG17 DONE since 0505), checks rerun R39 GREEN R7/SEG-DRAFT FAIL, 20261218-0505-resp.md exit: none and resp not at remote head 4dbadad40d; same class A-766/A-767/A-770/A-771", "concept": "C407", "ts": "2026-12-18T10:13:09Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T10:14:41Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T10:14:42Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T10:15:02Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-18T10:15:03Z"}
