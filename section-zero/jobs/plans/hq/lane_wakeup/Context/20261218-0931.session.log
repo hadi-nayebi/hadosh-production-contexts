@@ -1,0 +1,28 @@
+session_id: ctx-worker-20261218-0931-08b71e2d
+09:32:13 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs; git -C ~/workspace/section-zero/repo rev-parse FETCH_HEAD
+09:32:15 step 1 EXIT 0 fresh FETCH_HEAD recorded
+09:32:15 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+09:32:15 step 2 EXIT 0 asks seen/open and lens recorded
+09:32:25 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0931 --side ravi --claim
+09:32:34 step 3 EXIT 5 lane_wake claim output recorded
+09:33:01 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-FRESH-CHECK-U6-ravi-R48
+09:33:02 step 4 EXIT 0 critique audit recorded
+09:33:08 step 5 RUN read PDF-FRESH-CHECK-U6-ravi-R48 instance front matter objective sources depends held critique
+09:33:08 step 5 EXIT 0 instance read
+09:33:36 step 6 RUN verify R48 inputs exist and pins match (pdf/transcript/standards/segments/panel_map/record) + partner R48 + critique passes
+09:33:37 step 6 EXIT 0 pins and census recorded
+09:33:50 step 7 RUN blind check R48 + check ravi-R47 lifecycle + noema-R47/R48 critique passes
+09:34:57 step 7 EXIT 124 blind check no output >50s killed; pins already verified step6
+09:34:57 step 8 RUN partner lifecycle and critique passes R47/R48
+09:34:57 step 8 EXIT 0 partner check recorded
+09:35:12 step 9 RUN verify assemble record pdf_sha vs judged pdf, type version, full TestB pass3 note
+09:35:12 step 9 EXIT 0 record mismatch and pass3 verified
+09:36:00 DECIDE critique pass3 already recorded TestB 09:33 flagged during wake; do not duplicate, confirm flagged on assemble-record mismatch
+09:36:00 step 10 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C319 --what delete+remint FRESH-CHECK U6 R48 pair record mismatch
+09:36:00 step 10 EXIT 0 ask added recorded
+09:36:28 step 11 RUN write plans/hq/lane_wakeup/Context/20261218-0931.md
+09:36:28 step 11 EXIT 0 TLDR written
+09:36:37 step 12 RUN coherence check TLDR bound lines once stamps none/none checks 2/2 queued TLDR-0931
+09:36:37 step 12 EXIT 0 coherence PASS
+09:36:37 step 13 RUN python3 plans/context/jobcommit.py TLDR-0931 Context wakeup 0931 critique flagged --files TLDR session.log asks.jsonl --author ravi
+09:36:38 step 13 EXIT 0 jobcommit queued TLDR-0931

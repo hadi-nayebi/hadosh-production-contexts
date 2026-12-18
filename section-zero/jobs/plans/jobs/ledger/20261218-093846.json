@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-0931",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0931.md",
+   "hq/lane_wakeup/Context/20261218-0931.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 0931 critique flagged",
+  "enqueued_at": 1797604598.1773038
+ },
+ {
+  "job_id": "TLDR-0932",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0931 blocked",
+  "enqueued_at": 1797604645.5719576
+ }
+]

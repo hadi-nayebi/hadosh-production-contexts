@@ -5383,3 +5383,11 @@
 {"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T14:35:14Z"}
 {"ev": "lens", "job": "sz-dashboard-30min", "resp": "production", "ts": "2026-12-18T14:35:21Z"}
 {"ev": "add", "id": "A-869", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Delete+remint PDF-FRESH-CHECK-U6 R48 pair (and stale noema-R47): assemble record pdf_sha a7974b9a pre-raise vs judged raised PDF 10ad5e30, report/status checks fail by construction; mint-written assemble_record with raised pdf_sha panel_count 10 expected_pages 4 or corrected checker, gate mint_critique pins vs record contents", "evidence": "Context 0931 lane_wake exit5 critique pass3 fallback R48, audit p2, pins 6/6 match, record.txt pdf_sha a7974b9a252e vs judged 10ad5e30f6e6, pass2 noema flagged same, pass3 TestB flagged 14:33:47Z during wake, census PENDING 3 CLAIMABLE 0", "concept": "C319", "ts": "2026-12-18T14:36:00Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T14:36:38Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T14:36:39Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-18T14:37:08Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "truth", "ts": "2026-12-18T14:37:24Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T14:37:42Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T14:37:42Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T14:38:04Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T14:38:04Z"}
