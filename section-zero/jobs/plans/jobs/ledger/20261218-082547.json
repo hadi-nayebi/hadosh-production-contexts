@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "TLDR-P0822",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0822.md",
+   "hq/lane_wakeup/Production/20261218-0822.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0822 picked none caught up",
+  "enqueued_at": 1797600207.7882204
+ },
+ {
+  "job_id": "TLDR-B0819",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0819.md",
+   "hq/lane_wakeup/TestB/20261218-0819.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0819 cross-review PDF-FRESH-CHECK-U7-noema-R42 evidence 4/4 checks sample 0 wrong",
+  "enqueued_at": 1797600228.7571297
+ },
+ {
+  "job_id": "TLDR-0820",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0819-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0819-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0819 accept",
+  "enqueued_at": 1797600249.6511524
+ },
+ {
+  "job_id": "SWEEP-0825",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0822__context__0822.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

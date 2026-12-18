@@ -1,0 +1,17 @@
+session_id: 77818bdd-d648-4d01-b4cf-943fdd8598c4
+08:20:21 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:20:23 step 1 EXIT 0 fresh git fetched
+08:20:37 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+08:20:38 step 2 EXIT 0 asks seen/open/lens captured
+08:20:47 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0819 --side ravi --claim
+08:20:53 step 3 EXIT 0 lane_wake output captured
+08:21:05 step 4 RUN read instance PDF-FRESH-CHECK-U7-noema-R42, partner ravi-R42, type PDF-FRESH-CHECK
+08:21:42 step 5 RUN rerun 4 deliverable checks from instance front matter
+08:21:43 step 5 EXIT 0 deliverable checks rerun
+08:21:59 step 6 RUN yaml-parse deliverables and rerun each check verbatim
+08:23:06 step 6 EXIT 0 checks rerun via yaml
+08:23:38 step 7 RUN pdftoppm -r 100 -png unit-07.pdf scratch; sha256sum; pdffonts; grep transcript houseboat/cutter
+08:23:38 step 7 EXIT 0 sha matches pin, sole PatrickHand-Regular, T1 omission confirmed, pages p2-p4 sampled
+08:23:38 DECIDE recommend agent stamp yes: 4/4 checks exit 0, sampled 5 verdicts 0 wrong (T1 V5 V44 P5 P10); worker does not stamp
+08:23:38 step 8 RUN write TLDR 20261218-0819.md and jobcommit TLDR-B0819
+08:23:47 step 8 EXIT 0 TLDR written, committing
