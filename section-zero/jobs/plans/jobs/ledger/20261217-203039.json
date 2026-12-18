@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-B2027",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-2027.md",
+   "hq/lane_wakeup/TestB/20261217-2027.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup review PDF-SEG-DRAFT-U13S8-noema-REG10",
+  "enqueued_at": 1797557385.0423892
+ },
+ {
+  "job_id": "TLDR-2016e",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2065.lock",
+   "hq/inbox_ravi/r-2065.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint2016 noema note r-2065 asks hourly",
+  "enqueued_at": 1797557393.4942207
+ },
+ {
+  "job_id": "SWEEP-2030",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261217-2027__testb__2027.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

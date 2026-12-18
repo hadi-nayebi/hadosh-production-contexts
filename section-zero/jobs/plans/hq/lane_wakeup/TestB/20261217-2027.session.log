@@ -1,0 +1,20 @@
+session_id: testb-20261217-2027-worker-a7f3
+20:28:00 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+20:28:01 step 1 EXIT 0 fresh git fetched
+20:28:08 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+20:28:08 step 2 EXIT 0 asks
+20:28:08 step 2 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+20:28:08 step 2 EXIT 0 asks
+20:28:08 step 2 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+20:28:08 step 2 EXIT 0 asks
+20:28:16 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2027 --side ravi --claim
+20:28:25 step 3 EXIT 0 lane_wake claim
+20:28:35 step 4 RUN read instance+type+draft+partner
+20:28:35 step 4 EXIT 0 read
+20:28:42 step 5 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-DRAFT-U13S8-noema-REG10
+20:28:43 step 5 EXIT 1 run-checks
+20:28:53 step 6 RUN verify check halves + owed streams scan
+20:28:53 step 6 EXIT 0 halves+scan
+20:29:35 DECIDE review evidence only, worker does not stamp cross-review; verdict yes recommended to agent, F1 is check fault not content
+20:29:44 step 7 RUN python3 plans/context/jobcommit.py TLDR-B2027 TestB wakeup review REG10 --files plans/hq/lane_wakeup/TestB/20261217-2027.md plans/hq/lane_wakeup/TestB/20261217-2027.session.log --author ravi
+20:29:45 step 7 EXIT 0 jobcommit queued TLDR-B2027
