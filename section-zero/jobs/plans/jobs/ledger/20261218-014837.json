@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "LIAISON-0143",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261218-0147-2__liaison__0147.md",
+   "hq/team_ravi/liaison-20261218-0147__liaison__0147.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 01:43 brief n-2791/n-2792 audit missing8",
+  "enqueued_at": 1797576459.0389545
+ },
+ {
+  "job_id": "TLDR-B0145",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0145.md",
+   "hq/lane_wakeup/TestB/20261218-0145.session.log",
+   "job_instances/PDF-FINAL100-U11-ravi-R21.md"
+  ],
+  "deletes": [],
+  "lines_added": 129,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0145 critique-fallback FINAL100-U11-R21 pass4 flagged",
+  "enqueued_at": 1797576462.5191603
+ },
+ {
+  "job_id": "SWEEP-0148",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0142-resp.md",
+   "hq/team_ravi/context-20261218-0145__context__0145.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

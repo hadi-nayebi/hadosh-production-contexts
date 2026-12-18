@@ -211,6 +211,13 @@ critique:
   note: 'Context 0102 pass3 fallback: audit HELD p2 C51 no skill pin; dep PDF-STAMP80-U11-ravi-R21 HELD and APPLY-U11-ravi-R21 HELD; unit-11 STAMPS.md/segments.json/pdf_score_8a423921 absent, scene-lines exit1; source PDF sha256 8a423921 matches pin but chain not live/raw>=99 unproven; remint pair when STAMP80+APPLY live on raised sha>=99 with skill pin/score/segments, repeat A-657'
   side: ravi
   pass2_by_fallback: true
+- pass: 4
+  by: TestB
+  at: '2026-12-18T06:46:55+00:00'
+  verdict: flagged
+  note: 'TestB 0145 pass4 fallback: audit HELD p3 C51 no skill pin; dep PDF-STAMP80-U11-ravi-R21 HELD, APPLY-U11-ravi-R21 HELD, unit-11 STAMPS.md/segments.json/pdf_score_8a423921 absent; 3/3 source pins git hash-object match, pdf sha256 8a423921 matches objective, pair noema-R21 same input_sha ea49d9a1 HELD pass4 flagged 0121; cannot run as minted, remint/repin pair when stamp+apply chain live on raised sha>=99 with skill pin, score file, segments present'
+  side: ravi
+  pass2_by_fallback: true
 held_count: 1
 history:
 - 2026-12-17T22:18:05+00:00 PLANNED->HELD minted
