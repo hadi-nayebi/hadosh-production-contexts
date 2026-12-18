@@ -1,0 +1,9 @@
+session_id: worker-testb-20261218-0004-a1b2c3d4
+00:05:30 step 1 RUN asks seen/open/lens + read OPS-LANE-WAKEUP v15 + prev 0000
+00:05:40 step 1 EXIT 0 lens allocation, resp-debt known
+00:06:00 step 2 RUN lane_wake.py --lane TestB --worker TestB-0004 --side ravi --claim
+00:06:25 step 2 EXIT 0 REVIEW PDF-FRESH-CHECK-U14-noema-R32, sweep refused 13, resp-debt 2
+00:07:00 step 3 RUN read instance/deliverables/partner, rerun 4 deliverable checks verbatim, sha256sum pdf, pdftotext sample
+00:09:00 step 3 EXIT 0 checks 4/4, sha matches, 5 verdicts sampled true
+DECIDE recommend verdict yes to agent; worker does not stamp cross-review
+00:10:00 step 4 RUN write TLDR + session log, jobcommit TLDR-B0004

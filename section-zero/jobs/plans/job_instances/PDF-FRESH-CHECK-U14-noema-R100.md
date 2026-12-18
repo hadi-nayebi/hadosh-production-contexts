@@ -82,8 +82,9 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U14-noema-R100
 type_version: 12
-lifecycle: BLOCKED
-held_on: 'delete/remint R100 pair superseded by clean FRESH U14 R32 pair on ASSEMBLE REG6 cover-withheld sha 33298f2d (R100 pdf bf53f85a REG5 cover renders maker score 66.0 raw 66.0 held<=79, blindness leak; chain_makers predates REG6 producers)'
+lifecycle: INVALIDATED
+held_on: delete/remint R100 pair superseded by clean FRESH U14 R32 pair on ASSEMBLE REG6 cover-withheld sha 33298f2d (R100 pdf bf53f85a REG5 cover renders maker score 66.0 raw 66.0 held<=79, blindness leak;
+  chain_makers predates REG6 producers)
 objective: 'PDF-FRESH-CHECK star-farm round R100 v12, noema side, real owed work: independently score the current V44 unit-14 assembled PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf (sha256
   bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2, PatrickHand-only per pdffonts) against transcript and standards; no fresh_status exists for this sha (every earlier U14 round on it was
   deleted unrun at 14:56). Aspect: the closing unit - judge the final recall/landing of the arc (carry-in from unit-13, last-page close) as well as every standard; unit-14 has one neighbour only. chain_makers
@@ -168,13 +169,17 @@ critique:
 history:
 - 2026-12-17T20:15:01+00:00 PLANNED->PENDING minted
 - 2026-12-18T01:52:58+00:00 CLAIMABLE->CLAIMED by Learning-2037
+- 2026-12-18T04:53:56+00:00 CLAIMED->KILLED expired kill_at 2026-12-18T02:12:58+00:00 claimer Learning-2037 no seal; cause pre-v15 REG5 cover score leak 66.0 + chain_makers predates REG6 producers, change
+  BLOCKED held_on exact delete/remint superseded by R32 pair, never blind-seal leaked input
+- 2026-12-18T04:53:56+00:00 KILLED->BLOCKED held_on delete/remint R100 pair superseded by clean FRESH U14 R32 pair on ASSEMBLE REG6 cover-withheld sha 33298f2d (R100 pdf bf53f85a REG5 cover renders maker
+  score 66.0 raw 66.0 held<=79, blindness leak; chain_makers predates REG6 producers)
+- '2026-12-18T05:09:11+00:00 BLOCKED->INVALIDATED held-clear 00:05: BLOCKED flawed batch delete (Hadi 14:52 delete+remint, never repair): held_on delete/remint, superseded by clean FRESH U14 R32 pair on
+  cover-withheld sha 33298f2d; R100 pinned REG5 cover renders maker score 66 blindness leak, chain_makers predates REG6; YAML history stray lines re-homed under history: so record parses'
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 claimed_head: aa2f98143db647bf8a7f61a65d5d18a5b02aa305
 kill_at: '2026-12-18T02:12:58+00:00'
-- '2026-12-18T04:53:56+00:00 CLAIMED->KILLED expired kill_at 2026-12-18T02:12:58+00:00 claimer Learning-2037 no seal; cause pre-v15 REG5 cover score leak 66.0 + chain_makers predates REG6 producers, change BLOCKED held_on exact delete/remint superseded by R32 pair, never blind-seal leaked input'
-- '2026-12-18T04:53:56+00:00 KILLED->BLOCKED held_on delete/remint R100 pair superseded by clean FRESH U14 R32 pair on ASSEMBLE REG6 cover-withheld sha 33298f2d (R100 pdf bf53f85a REG5 cover renders maker score 66.0 raw 66.0 held<=79, blindness leak; chain_makers predates REG6 producers)'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
