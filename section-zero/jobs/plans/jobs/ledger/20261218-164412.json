@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "TLDR-1632",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1632.md",
+   "hq/lane_wakeup/Context/20261218-1632.session.log",
+   "hq/lane_wakeup/TestB/20261218-1631-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1631-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 72,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 1631 blocked"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1632 fallback review REG11-R DONE by sprint1630",
+  "enqueued_at": 1797629974.1052992
+ },
+ {
+  "job_id": "TLDR-1630n",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2293.lock",
+   "hq/inbox_ravi/r-2293.md",
+   "job_types/_claims/locks/PDF-PANEL-IMAGE.review.v13.lock"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake1630 answer n-2980..2983 REG11-R done REG18-R claimable ledger55",
+  "enqueued_at": 1797630001.4850616
+ },
+ {
+  "job_id": "SWEEP-1644",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-1639__testb__1639.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

@@ -1,0 +1,32 @@
+session_id: ctx-worker-20261218-1632-f5208f10
+16:33:09 step 1 RUN ls OPS-LANE-WAKEUP.md OPS-LANE-RESPOND.md; ls lane_wakeup/Context
+16:33:09 step 1 EXIT 0 types present, latest wake 1624
+16:33:20 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15)
+16:33:20 step 2 EXIT 0 read wakeup type v15
+16:33:20 step 3 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs; git log -1 FETCH_HEAD
+16:33:28 step 3 EXIT 0 8543e2a767 Forward 1627 WAKEUP picked-none claimable0
+16:34:00 step 4 RUN read plans/AGENTS.md plans/job_types/AGENTS.md; cat 20261218-1624.md and 20261218-1624-resp.md
+16:34:00 step 4 EXIT 0 prev wake paired, resp exit none flaw noted F8 repeat
+16:34:16 step 5 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+16:34:16 step 5 EXIT 0 seen
+16:34:42 step 6 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+16:34:43 step 6 EXIT 0 open asks listed
+16:34:50 step 7 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+16:34:51 step 7 EXIT 0 lens printed
+16:34:59 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1632 --side ravi --claim
+16:36:05 step 8 EXIT 0 REVIEW PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R deadline-fallback, resp-debt 6, mint-on-empty lead-only UNIT-PDF U6/U8/U9/U10/U11
+16:36:05 step 9 DECIDE sixth consecutive wake on same stamp-blocked instance (1555,1600,1608,1614,1624,1632); rerun checks + view plate cold, worker does not stamp, agent attempts stamp per v16
+16:36:05 step 10 RUN python3 plans/core/jobs/jobs.py run-checks PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R
+16:36:34 step 10 EXIT 0 run-checks
+16:36:56 step 11 RUN grep lifecycle/claimed_by/target_files/composition_ref instance; ls REG11-R.files; ls P1-mask/overlay files; sha256 brief+plate; cat provenance
+16:36:56 step 11 EXIT 0 lifecycle/targets/provenance read, mask+overlay absent
+16:38:13 step 12 RUN view P1-plate.png cold; sha256 plate/brief/prompt
+16:38:13 step 12 EXIT 0 plate c6ddaa75 dark void houseboat+cutter nearly touching three plain axes one origin no text/inset; brief a2e3b609 prompt e0f72837 match provenance
+16:38:13 step 13 RUN git fetch muse/sz-jobs; git show FETCH_HEAD instance lifecycle/review
+16:38:17 step 13 EXIT 0 fresh git checked
+16:39:44 step 14 RUN write plans/hq/lane_wakeup/Context/20261218-1632.md
+16:39:44 step 14 EXIT 0 TLDR written
+16:39:44 step 15 RUN python3 plans/context/jobcommit.py TLDR-1632 "Context 1632 fallback review REG11-R DONE by sprint1630" --files plans/hq/lane_wakeup/Context/20261218-1632.md plans/hq/lane_wakeup/Context/20261218-1632.session.log plans/hq/asks.jsonl --author ravi
+16:40:21 step 15 EXIT 35 jobcommit REFUSED instance not in --files
+16:40:21 step 16 RUN jobcommit TLDR-1632 with instance+deliverables+submit added
+16:40:39 step 16 EXIT 0 QUEUED TLDR-1632 8 files depth 3
