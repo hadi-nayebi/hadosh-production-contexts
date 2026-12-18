@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P1-ravi-REG11
 type_version: 13
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION/quality round REG11 (graduated PDF-PANEL-IMAGE re-tested at current type v13, first v13 round; run_kind test, no star, accept_output false). Input: unit-06 S1 P1 brief + prompt from
   DONE PDF-SEG-DRAFT-U6S1-ravi-PROD (beat B057), identical both sides. Why now: PDF-FRESH-CHECK-U6 R49 pair DONE on raised PDF sha 10ad5e30f6e6 (done 0.462 ravi / 0.452 noema-R) fails P1 on both sides with
@@ -238,8 +238,15 @@ critique:
   verdict: clean
   note: 'pass1 sprint-mint-1346, 2 critique iterations: iter1 pre-mint type choice checked against pipeline: RAISE10 refused by design (consolidation-raise10-ravi-r21 work 79.0 at unstamped cap, do_not_pick never another raise; R49 fresh 0.462/0.452 on 10ad5e30 flaw is panel content V1/V2/V5/V40/V41/V42/V45, not assembly), ASSEMBLE cannot fix plate content, so PDF-PANEL-IMAGE v13 P1 (fails both R49 sides, collage/inset/baked lettering) is the atomic fix; no open U6 upstream quality pair (only HELD APPLY R6 stamp-gated, ASSEMBLE PROD C173, PANEL P1 pool PROD C173), fills identical core both sides, brief/prompt say no text/labels, counted_overlays [] (no counted element named), standards pins V8 1920x1080 V10 12 V38 0.5 V39 0.15 V40 0.45 V42 0.75 V45 0 style COMPUTER SPACE unit-06; iter2 post-mint mint_critique audit p0 clean both copies, identical input_sha 866482d5d30d both, dep PDF-SEG-DRAFT-U6S1-ravi-PROD DONE, source blob pins recomputed exact, standards_sha f7d817700202 sha256 exact, targets side-disjoint absent, held_on empty, priority 3. Pass2 owed noema (non-minting side) before CLAIMABLE.'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next1010
+  at: '2026-12-18T19:12:40+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted CLEAN: PDF-PANEL-IMAGE-U6S1P1-ravi-REG11 pri3 v13 ravi-minted REG11 quality round U6S1P1 (graduated type, no star); identical input_sha 866482d5d30d both copies same objective/source/scope/type_version/priority/run_kind/panel_id, source pins 4/4 oid exact fresh (STANDARDS.draft 02ed877b current, standards_sha f7d81770 sha256 recomputed blob API byteSize-asserted), dep PDF-SEG-DRAFT-U6S1-ravi-PROD DONE, target_files incl submit.md and every deliverable path, output targets side-disjoint absent fresh, held_on empty, pass1 clean, no MISSING, skill_sha 47434c0c59c6 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  side: noema
 history:
 - 2026-12-18T19:06:58+00:00 PLANNED->PENDING minted
+- 2026-12-18T19:12:40+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1010
 held_since: ''
 ---
 
