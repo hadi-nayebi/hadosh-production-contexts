@@ -194,7 +194,14 @@ critique:
   side: ravi
   fixes:
   - video_json_sha git-blob pin added (C54)
+- pass: 2
+  by: noema-pipeline-next0230
+  at: '2026-12-18T07:22:40+00:00'
+  verdict: flagged
+  note: 'pass2 noema targeted: deps PDF-ASSEMBLE-U12-ravi-REG6 DONE + PDF-LEGIBILITY-U12-ravi-R33 DONE, targets absent side-disjoint, no MISSING, skill_sha a3dd52eed574 injected-body verified recomputed; BUT one-sided mint: pair PDF-RAISE10-U12-noema-R12 absent at fresh head (objective states Noema pair copy owed on identical input), so identical input_sha 035a4b44b3ff pair check impossible and star pair cannot form; source pins stale at fresh head: plans/context/STANDARDS.draft.json pin 51d0bd7672ca head 639904e5b24e; owner mint noema-R12 identical input_sha side-disjoint targets (repinning stale pins first if any) or delete+remint pair clean, then pass3'
+  side: noema
 history:
+- 2026-12-18T07:22:40+00:00 PENDING pass2 flagged noema-pipeline-next0230 one-sided pair absent, owner mint identical noema copy or delete+remint
 - 2026-12-18T06:57:46+00:00 PLANNED->PENDING minted
 held_since: ''
 ---
