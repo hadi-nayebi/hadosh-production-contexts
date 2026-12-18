@@ -146,7 +146,7 @@ deadline: ''
 claimed_by: ''
 claimed_at: ''
 maker_run: ''
-held_since: '2026-12-17T18:03:48+00:00'
+held_since: '2026-12-18T08:08:44+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -170,9 +170,15 @@ image_min_h: 1080
 image_min_std: 12
 hadi_exception: Hadi 2026-12-17 01:46 mint-all reservoir
 input_sha: 9c78100a869b0b18cae4ec4af50646c3589929dd
-held_count: 1
+held_count: 2
 history:
 - 2026-12-17T18:03:48+00:00 PLANNED->HELD minted
+- '2026-12-17T19:56:55+00:00 HELD->ESCALATED producer held twice: PDF-PANEL-IMAGE-U6S1P1-pool-PROD'
+- '2026-12-18T08:08:44+00:00 ESCALATED->HELD C173 production hold on PDF-SEG-IMAGE (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead agreement) + depends_on_instances
+  not DONE: PDF-PANEL-IMAGE-U6S1P1-pool-PROD'
+chain_strikes: 0
+rehold_ack:
+- PDF-PANEL-IMAGE-U6S1P1-pool-PROD
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

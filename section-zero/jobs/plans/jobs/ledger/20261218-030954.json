@@ -1,0 +1,198 @@
+[
+ {
+  "job_id": "ENG-review-03083905",
+  "author": "noema",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R14-R2-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: OPS-LANE-RESPOND-noema-R14-R2-R",
+  "enqueued_at": 1797581319.895071
+ },
+ {
+  "job_id": "ENG-state-03084434",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U6S1-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine state: PDF-SEG-IMAGE-U6S1-pool-PROD",
+  "enqueued_at": 1797581325.3919055
+ },
+ {
+  "job_id": "ENG-review-08084531",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R14-R2.md",
+   "job_instances/PDF-SEG-IMAGE-U6S1-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: OPS-LANE-RESPOND-noema-R14-R2, PDF-SEG-IMAGE-U6S1-pool-PROD",
+  "enqueued_at": 1797581326.165939
+ },
+ {
+  "job_id": "TLDR-0305",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0305.md",
+   "hq/lane_wakeup/Context/20261218-0305.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 157,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup cross-review noema-R14-R2-R",
+  "enqueued_at": 1797581329.2789006
+ },
+ {
+  "job_id": "ENG-state-03085168",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U7S1-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine state: PDF-SEG-IMAGE-U7S1-pool-PROD",
+  "enqueued_at": 1797581332.8748212
+ },
+ {
+  "job_id": "ENG-state-03085373",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U7S2-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine state: PDF-SEG-IMAGE-U7S2-pool-PROD",
+  "enqueued_at": 1797581334.8910372
+ },
+ {
+  "job_id": "ENG-state-03085579",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U7S3-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine state: PDF-SEG-IMAGE-U7S3-pool-PROD",
+  "enqueued_at": 1797581336.2191594
+ },
+ {
+  "job_id": "ENG-cancel-08085560",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U7S1-pool-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U7S2-pool-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U7S3-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine cancel: PDF-SEG-IMAGE-U7S1-pool-PROD, PDF-SEG-IMAGE-U7S2-pool-PROD, PDF-SEG-IMAGE-U7S3-pool-PROD",
+  "enqueued_at": 1797581336.4974942
+ },
+ {
+  "job_id": "ENG-state-03085687",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U7S4-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine state: PDF-SEG-IMAGE-U7S4-pool-PROD",
+  "enqueued_at": 1797581337.134851
+ },
+ {
+  "job_id": "ENG-state-03085798",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U8S1-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine state: PDF-SEG-IMAGE-U8S1-pool-PROD",
+  "enqueued_at": 1797581337.9046881
+ },
+ {
+  "job_id": "ENG-state-03085800",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U9S1-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine state: PDF-SEG-IMAGE-U9S1-pool-PROD",
+  "enqueued_at": 1797581338.9080868
+ },
+ {
+  "job_id": "SWEEP-0309",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

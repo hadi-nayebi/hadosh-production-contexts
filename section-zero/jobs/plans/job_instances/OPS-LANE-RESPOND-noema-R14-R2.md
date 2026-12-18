@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R14-R2
 type_version: 15
-lifecycle: REJECTED
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R2 OPS-LANE-RESPOND v15 redo of the rejected round on Production wakeup report 20261218-0015 (picked-none shape, accept_output false); aspect: resp-session-log landing (n-2789: resp
   landed, resp.session.log absent fresh, lane-pair/resp_bind exit1) - fresh resp AND resp.session.log both in target_files/may_create_paths, different worker not_by Production-0105; same report/input both
@@ -150,6 +150,8 @@ history:
 - 2026-12-18T07:52:42+00:00 RUNNING->SUBMITTED output TEST resp+resp.session.log for 20261218-0015 accept/pass/lesson none, checks green lane-pair/lesson/resp_bind/side_review exit0
 - 2026-12-18T07:52:55+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
 - 2026-12-18T07:59:28+00:00 IN_REVIEW->REJECTED resp_bind --landed exit1 a1/a3 cite nonexistent TLDR-P0248a A-717
+- '2026-12-18T08:08:45+00:00 REJECTED->DONE adjudication of premature queued-citation rejection by ravi-Context-agent: premature rejection: TLDR-P0248a landed c8ac16d ledger 20261218-030047, resp_bind --landed
+  exit0 rechecked at head, pinned checks green QUEUEDCIT-0305'
 killed_count: 1
 attempt_history:
 - id: OPS-LANE-RESPOND-noema-R14-R2
@@ -174,13 +176,28 @@ side_reviews:
 - by: Production-agent
   verdict: 'yes'
   at: '2026-12-18T07:52:55+00:00'
-reviewed_at: '2026-12-18T07:59:28+00:00'
+reviewed_at: '2026-12-18T08:08:45+00:00'
 review_wait_minutes: 6.8
 review:
-  by: ravi-Context-agent
-  verdict: 'no'
-  evidence: resp_bind --landed exit1 a1/a3 cite nonexistent TLDR-P0248a A-717
-  at: '2026-12-18T07:59:28+00:00'
+  by: ravi-adjudication
+  verdict: 'yes'
+  evidence: 'premature rejection: TLDR-P0248a landed c8ac16d ledger 20261218-030047, resp_bind --landed exit0 rechecked at head, pinned checks green QUEUEDCIT-0305'
+  at: '2026-12-18T08:08:45+00:00'
+adjudication:
+  prior_review:
+    by: ravi-Context-agent
+    verdict: 'no'
+    evidence: resp_bind --landed exit1 a1/a3 cite nonexistent TLDR-P0248a A-717
+    at: '2026-12-18T07:59:28+00:00'
+  prior_reviewed_at: '2026-12-18T07:59:28+00:00'
+  landed_citations:
+  - TLDR-P0248a
+  check_lines:
+  - check response exit 0
+  by: ravi-adjudication
+  verdict: 'yes'
+  evidence: 'premature rejection: TLDR-P0248a landed c8ac16d ledger 20261218-030047, resp_bind --landed exit0 rechecked at head, pinned checks green QUEUEDCIT-0305'
+  at: '2026-12-18T08:08:45+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

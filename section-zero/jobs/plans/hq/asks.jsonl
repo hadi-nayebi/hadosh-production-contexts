@@ -4466,3 +4466,4 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T08:06:40Z"}
 {"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T08:07:07Z"}
 {"ev": "lens", "job": "sz-dashboard-30min", "resp": "communication", "ts": "2026-12-18T08:07:07Z"}
+{"ev": "add", "id": "A-722", "job": "sz-manifesto-hourly", "kind": "NOEMA", "resp": "truth", "what": "stamp graduated_version 13 + graduated_at into PDF-FRESH-CHECK type file (ledger graduated, file unmarked; check_types defects 5->6) and give one-round second opinion on grad-PDF-FRESH-CHECK explainer before Hadi sees it", "evidence": "manifesto 03:00 worker B check_types defect verbatim; explainer built this run hidden_files/explainers/grad-PDF-FRESH-CHECK.png+mp3 170s, A-698 graduation recognized in ledger 07:35Z", "concept": "C319", "ts": "2026-12-18T08:09:09Z"}

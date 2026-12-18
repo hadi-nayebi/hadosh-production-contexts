@@ -1,0 +1,28 @@
+session_id: ctx-worker-134303b4-0305
+03:06:10 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+03:06:12 step 1 EXIT 0 1d48873594
+03:06:12 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+03:06:12 step 2 EXIT 0 seen
+03:06:12 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx0305_open.txt; wc -l ~/workspace/scratch/ctx0305_open.txt; head -5 ~/workspace/scratch/ctx0305_open.txt; tail -5 ~/workspace/scratch/ctx0305_open.txt
+03:06:13 step 3 EXIT 0 110 /home/hatch/workspace/scratch/ctx0305_open.txt
+03:06:13 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+03:06:13 step 4 EXIT 0 production
+03:06:13 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0305 --side ravi --claim
+03:06:22 step 5 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+03:06:30 DECIDE picker gave REVIEW cross-review OPS-LANE-RESPOND-noema-R14-R2-R exit0; worker reads/reruns, never stamps
+03:07:10 step 6 RUN python3 plans/core/jobs/ops_checks.py lane-pair plans/hq/lane_wakeup/Production/20261218-0015.md --resp plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-R2-resp.md
+03:07:10 step 6 EXIT 0 lane-pair OK: worker prod-worker-20261218-0015-9bd0 != agent sprint-agent-20261218-0305-r14r2r-noema, both session logs bound
+03:07:10 step 7 RUN python3 plans/core/jobs/lesson_exit_check.py plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-R2-resp.md
+03:07:10 step 7 EXIT 0 lesson-exit OK
+03:07:10 step 8 RUN python3 plans/core/jobs/resp_bind_check.py plans/hq/lane_wakeup/Production/20261218-0015.md plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-R2-resp.md
+03:07:10 step 8 EXIT 0 resp-bind OK
+03:07:10 step 9 RUN python3 plans/core/jobs/resp_bind_check.py --landed plans/hq/lane_wakeup/Production/20261218-0015.md plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-R2-resp.md
+03:07:11 step 9 EXIT 0 resp-bind OK (landed)
+03:07:11 step 10 RUN python3 plans/core/jobs/side_review.py check plans/hq/lane_wakeup/Production/20261218-0015.md plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-R2-resp.md
+03:07:11 step 10 EXIT 0 ok
+03:07:11 step 11 RUN for f in plans/job_types/ops/OPS-LANE-RESPOND.md plans/job_types/lanes/lanes.ravi.yaml plans/job_types/lanes/lanes.noema.yaml plans/context/STANDARDS.draft.json plans/hq/lane_wakeup/Production/20261218-0015.md; do echo "$f $(git -C ~/workspace/section-zero/repo hash-object $f 2>/dev/null || git hash-object ~/workspace/section-zero/polish/$f)"; done; ls -l plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-R2-resp.md plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-R2-resp.session.log plans/hq/team_ravi/production-20261218-0250__production__0250.md; grep -c prod-lane-20261218-0248-r14r2-noema-resp plans/hq/HQ.json || grep -rc prod-lane-20261218-0248-r14r2-noema-resp plans/hq/ | grep -v ':0'
+03:07:11 step 11 EXIT 0 plans/job_types/ops/OPS-LANE-RESPOND.md e4e21fd27436b106de1a68182db75a0eff3ac836
+03:07:27 step 12 RUN git fetch + ls-tree FETCH_HEAD resp/log/instance
+03:07:40 step 12 EXIT 0 fresh FETCH_HEAD f1a9e89aaa resp+resp.session.log+instance present under section-zero/jobs/
+03:08:27 DECIDE verdict yes recommended: 5/5 checks exit0 incl resp_bind --landed, pins 5/5, partner ravi-R14-R2 DONE; worker does not stamp
+03:08:48 step 13 RUN python3 plans/context/jobcommit.py TLDR-0305 Context wakeup cross-review noema-R14-R2-R --files plans/hq/lane_wakeup/Context/20261218-0305.md plans/hq/lane_wakeup/Context/20261218-0305.session.log plans/hq/asks.jsonl --author ravi

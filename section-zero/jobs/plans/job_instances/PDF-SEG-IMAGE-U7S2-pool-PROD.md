@@ -105,7 +105,8 @@ reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U7S2-pool-PROD
 type_version: 12
 lifecycle: HELD
-held_on: 'C173 production hold on PDF-SEG-IMAGE (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead agreement) + depends_on_instances not DONE: PDF-PANEL-IMAGE-U7S2P3-pool-PROD, PDF-PANEL-IMAGE-U7S2P4-pool-PROD'
+held_on: "C173 production hold on PDF-SEG-IMAGE (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead agreement) + depends_on_instances not DONE: PDF-PANEL-IMAGE-U7S2P3-pool-PROD,\n\
+  \  PDF-PANEL-IMAGE-U7S2P4-pool-PROD"
 objective: 'PDF-SEG-IMAGE v12 production reservoir unit-07 S2 panels P3,P4: no production segment-image instance (only test/REG or none; U7S4 none at all). C173 production hold active (production_holds.json,
   re-held 2026-12-17 00:12): reservoir fill only, jobs.mint refuses production of this type until calibration scored by a non-maker and both leads release the hold; do not run before release. Held chain:
   depends on DONE PDF-SEG-DRAFT-U7S2-ravi-PROD and panel instances PDF-PANEL-IMAGE-U7S2P3-pool-PROD,PDF-PANEL-IMAGE-U7S2P4-pool-PROD; future panel image/provenance sources carry no sha (never faked), existing
@@ -144,7 +145,7 @@ deadline: ''
 claimed_by: ''
 claimed_at: ''
 maker_run: ''
-held_since: '2026-12-17T18:03:48+00:00'
+held_since: '2026-12-18T08:08:53+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -168,9 +169,16 @@ image_min_h: 1080
 image_min_std: 12
 hadi_exception: Hadi 2026-12-17 01:46 mint-all reservoir
 input_sha: b0a44639d588a6f56d43a6dc41ae516e2ddd0422
-held_count: 1
+held_count: 2
 history:
 - 2026-12-17T18:03:48+00:00 PLANNED->HELD minted
+- '2026-12-17T19:56:55+00:00 HELD->ESCALATED producer held twice: PDF-PANEL-IMAGE-U7S2P3-pool-PROD,PDF-PANEL-IMAGE-U7S2P4-pool-PROD'
+- "2026-12-18T08:08:53+00:00 ESCALATED->HELD C173 production hold on PDF-SEG-IMAGE (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead agreement) + depends_on_instances\
+  \ not DONE: PDF-PANEL-IMAGE-U7S2P3-pool-PROD,\n  PDF-PANEL-IMAGE-U7S2P4-pool-PROD"
+chain_strikes: 0
+rehold_ack:
+- PDF-PANEL-IMAGE-U7S2P3-pool-PROD
+- PDF-PANEL-IMAGE-U7S2P4-pool-PROD
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

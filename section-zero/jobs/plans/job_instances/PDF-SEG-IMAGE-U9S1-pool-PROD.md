@@ -107,7 +107,8 @@ reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U9S1-pool-PROD
 type_version: 12
 lifecycle: HELD
-held_on: 'C173 production hold on PDF-SEG-IMAGE (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead agreement) + depends_on_instances not DONE: PDF-PANEL-IMAGE-U9S1P1-pool-PROD, PDF-PANEL-IMAGE-U9S1P2-pool-PROD, PDF-PANEL-IMAGE-U9S1P3-pool-PROD, PDF-PANEL-IMAGE-U9S1P4-pool-PROD'
+held_on: "C173 production hold on PDF-SEG-IMAGE (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead agreement) + depends_on_instances not DONE: PDF-PANEL-IMAGE-U9S1P1-pool-PROD,\n\
+  \  PDF-PANEL-IMAGE-U9S1P2-pool-PROD, PDF-PANEL-IMAGE-U9S1P3-pool-PROD, PDF-PANEL-IMAGE-U9S1P4-pool-PROD"
 objective: 'PDF-SEG-IMAGE v12 production reservoir unit-09 S1 panels P1,P2,P3,P4: no production segment-image instance (only test/REG or none; U7S4 none at all). C173 production hold active (production_holds.json,
   re-held 2026-12-17 00:12): reservoir fill only, jobs.mint refuses production of this type until calibration scored by a non-maker and both leads release the hold; do not run before release. Held chain:
   depends on DONE PDF-SEG-DRAFT-U9S1-ravi-CONF and panel instances PDF-PANEL-IMAGE-U9S1P1-pool-PROD,PDF-PANEL-IMAGE-U9S1P2-pool-PROD,PDF-PANEL-IMAGE-U9S1P3-pool-PROD,PDF-PANEL-IMAGE-U9S1P4-pool-PROD; future
@@ -153,7 +154,7 @@ deadline: ''
 claimed_by: ''
 claimed_at: ''
 maker_run: ''
-held_since: '2026-12-17T18:03:48+00:00'
+held_since: '2026-12-18T08:08:58+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -179,9 +180,18 @@ image_min_h: 1080
 image_min_std: 12
 hadi_exception: Hadi 2026-12-17 01:46 mint-all reservoir
 input_sha: 74c6d3da6b1a9bdfe2707c6be9491adee0acf64b
-held_count: 1
+held_count: 2
 history:
 - 2026-12-17T18:03:48+00:00 PLANNED->HELD minted
+- '2026-12-17T19:56:56+00:00 HELD->ESCALATED producer held twice: PDF-PANEL-IMAGE-U9S1P1-pool-PROD,PDF-PANEL-IMAGE-U9S1P2-pool-PROD,PDF-PANEL-IMAGE-U9S1P3-pool-PROD,PDF-PANEL-IMAGE-U9S1P4-pool-PROD'
+- "2026-12-18T08:08:58+00:00 ESCALATED->HELD C173 production hold on PDF-SEG-IMAGE (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead agreement) + depends_on_instances\
+  \ not DONE: PDF-PANEL-IMAGE-U9S1P1-pool-PROD,\n  PDF-PANEL-IMAGE-U9S1P2-pool-PROD, PDF-PANEL-IMAGE-U9S1P3-pool-PROD, PDF-PANEL-IMAGE-U9S1P4-pool-PROD"
+chain_strikes: 0
+rehold_ack:
+- PDF-PANEL-IMAGE-U9S1P1-pool-PROD
+- PDF-PANEL-IMAGE-U9S1P2-pool-PROD
+- PDF-PANEL-IMAGE-U9S1P3-pool-PROD
+- PDF-PANEL-IMAGE-U9S1P4-pool-PROD
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons
