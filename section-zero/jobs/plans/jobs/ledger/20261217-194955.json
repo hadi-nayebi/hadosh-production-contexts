@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "CLAIM-Production-1947",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U14S1-ravi-REG7.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-IMAGE-U14S1-ravi-REG7 by Production-1947 before work",
+  "enqueued_at": 1797554933.4708638
+ },
+ {
+  "job_id": "ENG-seal-19493783",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U13S1-ravi-REG10.files/submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S1-ravi-REG10.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S1-ravi-REG10/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-CONTEXT-U13S1-ravi-REG10, context_pack, submit",
+  "enqueued_at": 1797554978.3732855
+ },
+ {
+  "job_id": "SWEEP-1949",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2055.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
