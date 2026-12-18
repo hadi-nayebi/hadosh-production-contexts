@@ -1,0 +1,29 @@
+session_id: testb-worker-20261217-1946-111080-1797554820
+19:47:07 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+19:47:17 step 1 EXIT 0 fc1d01cfe batch 19:47:01
+19:47:17 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+19:47:22 step 2 EXIT 0 seen/open/lens truth, 64 open asks
+19:47:22 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1946 --side ravi --claim
+19:48:00 step 3 EXIT 0 CLAIMED PDF-SEG-CONTEXT-U13S1-ravi-REG10 kill 01:07:27Z injected history 6 files
+19:48:00 step 4 RUN read instructions file + 6 history files + instance fm
+19:48:08 step 4 EXIT 0 history read: REG7 wrong index flaw, REG8/REG9 shape, _later embellishment/subset
+19:48:08 step 5 RUN instance tail fields + segments.json + unit13 transcript head + unit12 bank grep
+19:48:39 step 5 EXIT 0 S1 first of 8 P1-P3 B103/B103.1/B103.2, producer DONE, U12 bank B099.1/B100.1, lead-out B103.3 surface
+19:48:39 step 6 RUN git ls-tree FETCH_HEAD source paths + rev-parse
+19:49:07 step 6 EXIT 0 FETCH_HEAD 1b047185 source blobs match pins exactly
+19:49:07 step 7 RUN write context_pack.md + submit.md
+19:49:13 step 7 EXIT 0 pack 4383B 17 claims Purpose 1, submit 329B
+19:49:13 step 8 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-CONTEXT-U13S1-ravi-REG10
+19:49:27 step 8 EXIT 0 checks 2/2 CHECKS GREEN
+19:49:27 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U13S1-ravi-REG10
+19:49:37 step 9 EXIT 2 seal needs --output, nothing sealed
+19:49:37 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U13S1-ravi-REG10 --output plans/job_instances/PDF-SEG-CONTEXT-U13S1-ravi-REG10/context_pack.md
+19:49:47 step 10 EXIT 0 SUBMITTED own 2.2 ENG-seal-19493783 queued
+19:49:47 step 11 RUN owed queues scan SUBMITTED/IN_REVIEW by side + pass2 critique gate
+19:50:30 step 11 EXIT 0 own SUBMITTED 1 this, noema SUBMITTED 5 xrev, pass2 1 R100
+19:50:30 DECIDE pack claims verbatim only, carry_in header none per type index1 with unit-12 bank carry as cited claim per objective, lead-out B103.3 claim
+19:50:30 step 12 RUN write TLDR 20261217-1946.md
+19:50:44 step 12 EXIT 0 TLDR written 64 open asks
+19:50:44 step 13 RUN python3 plans/context/jobcommit.py TLDR-B1946 "TestB wakeup PDF-SEG-CONTEXT-U13S1-ravi-REG10" --files plans/hq/lane_wakeup/TestB/20261217-1946.md plans/hq/lane_wakeup/TestB/20261217-1946.session.log --author ravi
+19:50:56 step 13 EXIT 35 jobcommit refused seal files missing from --files
+19:50:56 step 14 RUN python3 plans/context/jobcommit.py TLDR-B1946 with instance+pack+submit+TLDR+log --author ravi

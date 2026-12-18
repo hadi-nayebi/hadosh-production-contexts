@@ -106,7 +106,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U14S1-ravi-REG7
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG7 (graduated PDF-SEG-IMAGE re-tested at the current type version v12; run_kind test, no star, accept_output false, test output not accepted into production; a FAIL reopens
   the type as a proposal to Noema). Input: unit-14 S1, 4 panels P1-P4 (beats B106 | B106.1 | B106.2 | B106.3, two balloons each) from DONE PDF-SEG-DRAFT-U14S1-ravi-PROD and the DONE production plates PDF-PANEL-IMAGE-U14S1P1..P4-ravi-PROD;
@@ -163,8 +163,8 @@ claimed_at: '2026-12-18T00:48:52+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T00:50:47+00:00'
+own_minutes: 1.9
 attempts: 0
 side: ravi
 run_kind: test
@@ -212,10 +212,14 @@ history:
 - 2026-12-17T22:25:43+00:00 PLANNED->PENDING minted
 - 2026-12-18T00:44:44+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next2025
 - 2026-12-18T00:48:52+00:00 CLAIMABLE->CLAIMED by Production-1947
+- 2026-12-18T00:50:47+00:00 CLAIMED->RUNNING
+- 2026-12-18T00:50:47+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-IMAGE-U14S1-ravi-REG7/pages.json
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: 4b7a9d751534efc64d426500d6c6e685e25f42b93ab725887bc69a0485df034f
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 kill_at: '2026-12-18T01:08:52+00:00'
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-SEG-IMAGE-U14S1-ravi-REG7/pages.json
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

@@ -97,7 +97,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U9-ravi-REG10
 type_version: 16
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG10 (graduated PDF-SEGMENT re-tested at the current type version v16; run_kind test, no star, accept_output false, output not accepted into production; a FAIL reopens the
   type as a proposal to Noema). Input: unit-09 locked transcript + compartment; no SEGMENT regression round has ever run on unit-09 (earlier REG rounds: U7 REG1, U6 REG2, U11 REG3, U13 REG4, U12 REG5/REG7,
@@ -132,8 +132,8 @@ claimed_at: '2026-12-18T00:48:26+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T00:50:40+00:00'
+own_minutes: 2.2
 attempts: 0
 side: ravi
 run_kind: test
@@ -170,9 +170,13 @@ history:
 - 2026-12-17T22:31:02+00:00 PLANNED->PENDING minted
 - 2026-12-18T00:47:16+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next2030
 - 2026-12-18T00:48:26+00:00 CLAIMABLE->CLAIMED by Context-1947
+- 2026-12-18T00:50:40+00:00 CLAIMED->RUNNING
+- 2026-12-18T00:50:40+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEGMENT-U9-ravi-REG10/segments.json
 skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
 skill_sha: cb0499f58e8d86e1030337f4cad177b80a5e2ec4d7d60a2cf2ece1618efc55bd
 kill_at: '2026-12-18T01:08:26+00:00'
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-SEGMENT-U9-ravi-REG10/segments.json
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments
