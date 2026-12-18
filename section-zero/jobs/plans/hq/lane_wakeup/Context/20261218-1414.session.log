@@ -1,0 +1,17 @@
+session_id: ctx-worker-20261218-1414-f74fcabb
+14:14:48 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 1411
+14:14:58 step 1 EXIT 0 fetch e84b57d5f2, prev 1411 picked none resp-debt6
+14:14:58 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1414 --side ravi --claim
+14:15:27 step 2 EXIT 5 CRITIQUE JOB pass1 PDF-RAISE10-U6-ravi-R28; resp-debt6; mint-on-empty lead-only
+14:15:27 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-RAISE10-U6-ravi-R28
+14:15:37 step 3 EXIT 0 audit C3:no paired copy PDF-RAISE10-U6-noema-R28
+14:15:37 step 4 RUN read plans/job_instances/PDF-RAISE10-U6-ravi-R28.md + check noema pair existence
+14:16:18 step 4 EXIT 0 pair present same 12 sources skill_sha priority8 held_on empty; re-audit both p1 clean (pair synced 14:15)
+14:16:18 step 5 RUN python3 plans/core/jobs/jobs.py critique PDF-RAISE10-U6-ravi-R28 --pass 1 --by Context --side ravi --verdict clean --note ...
+14:16:30 step 5 EXIT 1 pass1 already recorded ravi-A972-mint clean 19:15:56Z; pass2 owed Noema; independent audit clean
+14:16:30 step 6 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+14:17:05 step 6 EXIT 0 asks seen/open 135 repeated, lens communication; A-852/A-962 still open
+14:17:05 step 7 RUN write TLDR 20261218-1414.md
+14:17:13 step 7 EXIT 0 TLDR written
+14:17:13 step 8 RUN python3 plans/context/jobcommit.py TLDR-1414 Context-1414-wakeup --files plans/hq/lane_wakeup/Context/20261218-1414.md plans/hq/lane_wakeup/Context/20261218-1414.session.log plans/hq/asks.jsonl --author ravi
+14:17:18 step 8 EXIT 0 QUEUED TLDR-1414 depth 5

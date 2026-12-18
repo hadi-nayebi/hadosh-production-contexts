@@ -1,0 +1,20 @@
+session_id: prod-worker-20261218-1414-4e78180d
+14:14:45 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+14:14:49 step 1 EXIT 0 fresh git 864d4b1379
+14:14:49 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr | head -20; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+14:15:00 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1414 --side ravi --run-kind production --claim
+14:15:22 step 3 EXIT 5 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked 
+14:15:30 DECIDE exit5 critique pass1 PDF-RAISE10-U6-ravi-R28, production claimable none, do critique not idle
+14:15:30 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-RAISE10-U6-ravi-R28
+14:15:33 step 4 EXIT 0 audit done
+14:15:42 step 5 RUN read PDF-RAISE10-U6-ravi-R28 + noema-R28 front matter, type version, source pins
+14:15:42 step 5 EXIT 0 read pair
+14:15:52 step 6 RUN verify source pins git hash-object + census production + PIPELINE growth lens
+14:15:53 step 6 EXIT 0 pins+census done
+14:16:14 step 7 RUN python3 plans/core/jobs/jobs.py critique PDF-RAISE10-U6-ravi-R28 --pass 1 --by Production --side ravi --verdict clean --note "..."
+14:16:15 step 7 EXIT 1 critique recorded
+14:16:23 DECIDE pass1 already recorded 19:15Z by ravi-A972-mint during lane_wake scan; pass2 owed non-minting noema side, ravi Production cannot record it
+14:16:47 step 8 RUN asks.py add NOEMA R28 pass2
+14:16:47 step 8 EXIT 0 ask added
+14:17:11 step 9 RUN jobcommit TLDR-P1414
+14:17:12 step 9 EXIT 0 jobcommit queued/landed as printed
