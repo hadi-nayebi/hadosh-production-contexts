@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "MINT-PDF-RAISE10-U7-ravi-R23",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U7-ravi-R23.md"
+  ],
+  "deletes": [],
+  "lines_added": 242,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-RAISE10-U7-ravi-R23",
+  "enqueued_at": 1797595664.340084
+ },
+ {
+  "job_id": "MINT-PDF-RAISE10-U7-noema-R23",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-RAISE10-U7-noema-R23.md"
+  ],
+  "deletes": [],
+  "lines_added": 242,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-RAISE10-U7-noema-R23",
+  "enqueued_at": 1797595671.9451592
+ },
+ {
+  "job_id": "TLDR-0652b",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R40.md",
+   "job_instances/PDF-RAISE10-U7-noema-R23.md",
+   "job_instances/PDF-RAISE10-U7-ravi-R23.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "pass1 critique (2 iterations) LEGIBILITY U7 R40 ravi + RAISE10 U7 R23 pair; audit p0 clean incl C62; pass2 owed other side",
+  "enqueued_at": 1797595706.675432
+ }
+]
