@@ -1,0 +1,38 @@
+session_id: prod-worker-20261218-0712-7c41
+07:12:16 step 1 RUN ls Production lane dir; date
+07:12:16 step 1 EXIT 0 previous wake 0708 present
+07:12:20 step 2 RUN cat 0708 TLDR+resp; sed OPS-LANE-WAKEUP type
+07:12:20 step 2 EXIT 0 0708 picked none, resp exit none routed
+07:12:24 step 3 RUN git fetch muse/sz-jobs depth1500; rev-parse FETCH_HEAD
+07:12:28 step 3 EXIT 0 fresh 74563faf44
+07:12:24 step 4 RUN asks.py seen; asks.py lens --next
+07:12:24 step 4 EXIT 0 seen; lens production
+07:12:31 step 5 RUN git ls-tree FETCH_HEAD grep Production 07xx; asks.py open
+07:12:32 step 5 EXIT 0 0705 TLDR+resp landed, 0708 absent; 114 open asks oldest A-123
+07:12:40 step 6 RUN lane_wake.py --lane Production --worker Production-0712 --side ravi --run-kind production --claim
+07:12:59 step 6 EXIT 0 CLAIMED PDF-LEGIBILITY-U7-ravi-R40, resp-debt 3 oldest 20261218-0110, SKIPPED noema R40 side mismatch
+DECIDE claimed instance is run_kind test accept_output false on Production lane: run what picker gave, flag [L:picker] finding, do not hand-swap
+07:13:05 step 7 RUN read claim instructions file in full
+07:13:05 step 7 EXIT 0 history/standards/skill/type read
+07:13:20 step 8 RUN sed instance front matter; cat ASSEMBLE record; cat SEG pages.json x4
+07:13:20 step 8 EXIT 0 12 panels S1:P1..S4:P12, pdf_sha pin matches objective
+07:13:35 step 9 RUN grep fills; pdffonts; pdfinfo; sha256sum unit-07.pdf
+07:13:35 step 9 EXIT 0 sole font PatrickHand-Regular, 4 pages 595.44pt wide, sha matches pin
+07:13:45 step 10 RUN cat U9 R38 checklist; cat _later/PDF-LEGIBILITY.md
+07:13:45 step 10 EXIT 0 prior pass caption_px 8.06 at 400 text-operators
+07:13:55 step 11 RUN python fitz extract (module absent); pdftohtml -xml; pdftotext
+07:13:58 step 11 EXIT 0 caption fontspec 18 units at 1.5 scale = 12pt, all 12 panel captions present
+07:14:05 step 12 RUN pdftoppm -png -scale-to-x 400 unit-07.pdf render prefix
+07:14:06 step 12 EXIT 0 render-1..4.png
+07:14:15 step 13 RUN read render-2.png and render-4.png visually
+07:14:15 step 13 EXIT 0 captions dark on white below panels, legible, art uncovered
+07:14:25 step 14 RUN grep history files U9 R38 pair, TestB 0503 pair, 0704 log
+07:14:25 step 14 EXIT 0 both U9 DONE; TestB resp exit none noted
+07:14:40 step 15 RUN write checklist.json 12 pass V43 caption_px 8.06; write submit.md fail_count 0 verdict pass
+07:14:40 step 15 EXIT 0 normalised 21.8 vs min 9
+07:14:50 step 16 RUN jobs.py run-checks --live PDF-LEGIBILITY-U7-ravi-R40
+07:14:51 step 16 EXIT 0 checks 6/6 CHECKS GREEN
+07:15:21 step 17 RUN jobs.py seal --by Production-0712
+07:15:22 step 17 EXIT 0 SUBMITTED own 2.4 min, ENG-seal-07152164 queued 7 files
+07:15:35 step 18 RUN asks.py add WORKER C407 0708 resp repair
+07:15:35 step 18 EXIT 0 A-825

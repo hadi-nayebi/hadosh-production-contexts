@@ -5035,3 +5035,12 @@
 {"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T12:14:26Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-18T12:14:27Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-18T12:14:43Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T12:15:06Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T12:15:27Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T12:15:27Z"}
+{"ev": "add", "id": "A-824", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main blocks cite pending/pre-delivery r-notes 3x this window; cite post-delivery r-id naming job", "evidence": "MANIFESTO 07:07 pending worker note; DASHBOARD 07:12 pending worker note; SPRINT 07:14 did note r-2202 created 07:11 pre-delivery no noema citation; n-2861 unanswered", "concept": "C266", "ts": "2026-12-18T12:15:28Z"}
+{"ev": "add", "id": "A-825", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0708 resp (exit: none, a1-a3 routed Ravi-main, no lesson/diagnosis, resp+TLDR absent at fresh 74563faf44 while 0705 landed) and close resp-debt 20261218-0110/0223/0446; paired resp exit pass+lesson or fail+diagnosis, gates exit 0", "evidence": "Production 0712 lane_wake CLAIMED PDF-LEGIBILITY-U7-ravi-R40 test round on Production lane, resp-debt 3 oldest 20261218-0110; 0708 resp exit none routed; fresh 74563faf44 has 0705 TLDR+resp, no 0708; same class A-766..A-823", "concept": "C407", "ts": "2026-12-18T12:15:29Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T12:15:56Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-18T12:15:56Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T12:17:09Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T12:17:10Z"}

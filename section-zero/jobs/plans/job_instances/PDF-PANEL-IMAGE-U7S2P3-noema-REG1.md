@@ -230,6 +230,13 @@ critique:
   note: 'TestB pass2 fallback: audit C3 paired ravi REG1 pins STANDARDS.draft.json at different sha (noema 639904e5 vs ravi adc2efa6) so same-input broken; C9 pinned v9<current v13 (objective says graduated-v9 regression, needs owner confirm pin still intended); lifecycle HELD escalated killed twice, held_on reactivate only Noema main-pipeline same-wake executing session, pair ravi DONE; brief/prompt/draft sources exist. Cannot run as-is; owner fix standards pin + reactivation path before claimable.'
   side: ravi
   pass2_by_fallback: true
+- pass: 3
+  by: Context
+  at: '2026-12-18T12:12:30+00:00'
+  verdict: flagged
+  note: 'Context 0709 pass3 fallback: audit C3 paired ravi REG1 pins STANDARDS.draft.json at different sha (noema 639904e5 vs ravi adc2efa6), C9 pinned v9 < current v13; lifecycle HELD escalated killed twice claim-without-execution, held_on reactivate only Noema main-pipeline same-wake executing session with different worker, pair ravi DONE; dependency PDF-SEG-DRAFT-U7S2-ravi-PROD DONE and draft/brief/prompt sources exist naming P3. Cannot run or approve unchanged; owner must fix same-input standards pin/version intent and reactivation path before claimable.'
+  side: ravi
+  pass2_by_fallback: true
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

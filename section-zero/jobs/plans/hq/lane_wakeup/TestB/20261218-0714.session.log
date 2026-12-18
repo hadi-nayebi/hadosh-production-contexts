@@ -1,0 +1,16 @@
+session_id: sz-testb-20261218-0714-worker
+07:15:19 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+07:15:22 step 1 EXIT 0 head 8f205dda13f3
+07:15:27 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+07:15:27 step 2 EXIT 0 1 lines
+07:15:27 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+07:15:27 step 3 EXIT 0 101 lines
+07:15:27 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+07:15:27 step 4 EXIT 0 1 lines
+07:15:39 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0714 --side ravi --claim
+07:15:51 step 5 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+DECIDE picked none is mint/lane-map fault repeat A-720/A-37, no new ask for repeat, no resp-debt printed
+07:16:36 step 6 RUN write TLDR plans/hq/lane_wakeup/TestB/20261218-0714.md
+07:16:36 step 6 EXIT 0 TLDR written
+07:16:36 step 7 RUN python3 plans/context/jobcommit.py TLDR-B0714 "TestB 0714 wakeup picked none" --files plans/hq/lane_wakeup/TestB/20261218-0714.md plans/hq/lane_wakeup/TestB/20261218-0714.session.log --author ravi
+07:16:37 step 7 EXIT 0 queued TLDR-B0714
