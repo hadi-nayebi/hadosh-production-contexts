@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U14-noema-REG6
 type_version: 15
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REG6 PDF-ASSEMBLE v15 blindness re-render of unit-14 (noema side, accept_output false): re-assemble the exact input of PDF-ASSEMBLE-U14-ravi-REG5 (same depends_on, segments_file, pages_files,
   score_source_json pin, caption_font PatrickHand-Regular V44) with v15 build_unit_pdf.py, which renders ''score/changes/gaps: withheld'' on the cover; the pinned score stays only in record_file (score_source
@@ -227,6 +227,8 @@ history:
 - 2026-12-17T23:52:51+00:00 CLAIMABLE->CLAIMED by Production-1851
 - 2026-12-17T23:56:46+00:00 CLAIMED->RUNNING
 - 2026-12-17T23:56:46+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-ASSEMBLE-U14-noema-REG6/unit-14.pdf
+- 2026-12-18T00:06:05+00:00 SUBMITTED->IN_REVIEW by ravi-TestB-agent
+- 2026-12-18T00:06:05+00:00 IN_REVIEW->DONE
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 9cd0b787182ef8a1af8e82046ef35126b7daff933b03bf45d684bb256e474e30
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
@@ -237,6 +239,13 @@ paired_makers:
 - Context
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-ASSEMBLE-U14-noema-REG6/unit-14.pdf
+reviewed_at: '2026-12-18T00:06:05+00:00'
+review_wait_minutes: 9.3
+review:
+  by: ravi-TestB-agent
+  verdict: 'yes'
+  evidence: TestB 1902 cross checks 8/8
+  at: '2026-12-18T00:06:05+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
