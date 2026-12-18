@@ -1,0 +1,13 @@
+session_id: prod-20261218-0702-1df73aeb
+07:02:56 step 1 RUN read OPS-LANE-WAKEUP + previous 0659 TLDR/resp + asks seen/open/lens
+07:02:56 step 1 EXIT 0 previous picked none caught up; lens communication; open asks listed
+07:02:56 step 2 RUN git fetch muse/sz-jobs in repo
+07:02:56 step 2 EXIT 0 fresh 4d0ff4b14c
+07:02:56 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0702 --side ravi --run-kind production --claim
+07:03:14 step 3 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+07:03:33 step 4 RUN inspect OPS-LANE-WAKEUP-noema-R7 + production census + fresh-git 0659 presence + asks count
+07:03:35 step 4 EXIT 0 review instance inspected; census and asks counted
+07:03:59 step 5 RUN asks.py add repair 0659 resp
+07:04:00 step 5 EXIT 0 ask added
+07:04:36 step 6 RUN write TLDR 20261218-0702.md + jobcommit TLDR-P0702
+07:04:37 step 6 EXIT 0 jobcommit queued TLDR-P0702

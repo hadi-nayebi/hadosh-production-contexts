@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U7-noema-R22
 type_version: 10
-lifecycle: ESCALATED
+lifecycle: INVALIDATED
 held_on: 'producer held twice: PDF-LEGIBILITY-U7-ravi-R39'
 objective: 'Test round R22 PDF-RAISE10 v10 (accept_output false): raise unit-07 V44 chain-assembled PDF plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf (sha256 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09,
   PatrickHand-only, cover score pending/withheld) honestly by >= min(pdf_raise_min 5, 79 - work) = 5 using consolidation plans/context/units/unit-07/consolidation_v7.json (gate work 66.0 excl reserved fresh_check/approval,
@@ -202,6 +202,8 @@ held_count: 1
 history:
 - 2026-12-18T11:52:35+00:00 PLANNED->HELD minted
 - '2026-12-18T11:53:56+00:00 HELD->ESCALATED producer held twice: PDF-LEGIBILITY-U7-ravi-R39'
+- '2026-12-18T12:04:30+00:00 ESCALATED->INVALIDATED delete+remint R23: producer PDF-LEGIBILITY-U7-ravi-R39 flawed (target_files omits hq_note submit.md, n-2857) and being deleted; R23 held on PDF-LEGIBILITY-U7-ravi-R40
+  DONE, never hand-repair'
 chain_strikes: 2
 ---
 
