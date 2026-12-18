@@ -108,7 +108,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U7S2P3-noema-REG1
 type_version: 9
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION (graduated PDF-PANEL-IMAGE v9, no star, accept_output false, test output not accepted into production without lead re-check; FAIL reopens type as proposal to Noema): regression round
   1 objective: first owed draft_brief panel of unit-07 (S2P3, coverage owed-after-calibration C173, draft DONE) generated from brief+prompt with COMPUTER SPACE style anchors, no lettering in plate, composition/free
@@ -207,6 +207,7 @@ history:
 - '2026-12-18T13:04:09+00:00 HELD->CLAIMABLE attempt 2: TLDR-0753h blocked-clearing: escalated HELD since 2026-12-18T10:56Z (>2h, past 30min deadline); root cause claim-without-execution twice (Reviews-0238,
   Forward-0318), type/input not fault, pair ravi REG1 DONE identical input; change: claim fields cleared, next claim must be a different worker in an executing session running lane_wake (never Reviews-0238/Forward-0318,
   never merge partial); claim-deadline fallback applies if unclaimed 30min'
+- 2026-12-18T14:12:48+00:00 CLAIMABLE->CLAIMED by Forward-0903 (executing session, different worker, sources verified at head 57b6f086)
 killed_count: 2
 held_count: 1
 chain_strikes: 0
@@ -255,9 +256,9 @@ changes:
 - 'TLDR-0753h blocked-clearing: escalated HELD since 2026-12-18T10:56Z (>2h, past 30min deadline); root cause claim-without-execution twice (Reviews-0238, Forward-0318), type/input not fault, pair ravi
   REG1 DONE identical input; change: claim fields cleared, next claim must be a different worker in an executing session running lane_wake (never Reviews-0238/Forward-0318, never merge partial); claim-deadline
   fallback applies if unclaimed 30min'
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+claimed_by: Forward-0903
+claimed_at: '2026-12-18T14:12:48+00:00'
+kill_at: '2026-12-18T14:32:48+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
