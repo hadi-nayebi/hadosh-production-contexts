@@ -1,0 +1,12 @@
+session_id: prod-worker-20261217-1958-132887
+19:58:15 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15
+19:58:15 step 1 EXIT 0 fetched, type read
+19:58:37 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1958 --side ravi --run-kind production --claim
+19:58:49 step 2 EXIT 0 lane_wake claim (see scratch/prod_claim.txt)
+20:05:12 step 3 RUN read instructions/history/transcript, render 5 pages pdftoppm, view all
+20:05:12 step 3 EXIT 0 pins match pdf/transcript/standards sha256; 15 panels P1-P15
+20:05:12 step 4 RUN pdf_fresh_check.py blind + jobs.py run-checks
+20:05:12 step 4 EXIT 1 gate blind chain_makers omits 5 makers; report/status exit0; note fixed SUBMITTED token exit0; checks 3/4
+DECIDE seal BLOCKED not SUBMITTED, report/status kept as evidence, never hand-edit chain_makers
+20:05:12 step 5 RUN jobs.py state BLOCKED + asks.py add
+20:05:12 step 5 EXIT 0 ENG-state-20041628 queued; ask A-549

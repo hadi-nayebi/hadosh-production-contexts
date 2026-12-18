@@ -1,0 +1,128 @@
+[
+ {
+  "job_id": "TLDR-P1958",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-1958.session.log",
+   "job_instances/PDF-FRESH-CHECK-U8-noema-R17.files/submit.md",
+   "job_instances/PDF-FRESH-CHECK-U8-noema-R17/fresh_check_6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f.md",
+   "job_instances/PDF-FRESH-CHECK-U8-noema-R17/fresh_status_6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f.json"
+  ],
+  "deletes": [],
+  "lines_added": 125,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1958 FRESH-CHECK U8 R17 BLOCKED blind chain_makers done 0.583",
+  "enqueued_at": 1797555913.1215117
+ },
+ {
+  "job_id": "TLDR-2002b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2002-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2002 resp + ASSEMBLE U12 noema DONE",
+  "enqueued_at": 1797555938.3375204
+ },
+ {
+  "job_id": "MANIFESTO-2006",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "job_types/_reviews/PDF-RAISE10-ravi-resp-vten.md",
+   "jobs/ctx/MANIFESTO-2006.md",
+   "manifesto/20261217-20.md"
+  ],
+  "deletes": [],
+  "lines_added": 66,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 20:00 stars45 DONE634 census fix pusher EOF queued",
+  "enqueued_at": 1797555977.9719934
+ },
+ {
+  "job_id": "TLDR-B2005",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-2005.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wakeup",
+  "enqueued_at": 1797556039.7761755
+ },
+ {
+  "job_id": "TLDR-P2010",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2010.md",
+   "hq/lane_wakeup/Production/20261217-2010.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 84,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Production 2010 wakeup picked none caught up"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2010 wakeup picked none caught up",
+  "enqueued_at": 1797556427.0645854
+ },
+ {
+  "job_id": "ENG-seal-20134727",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U7S2-noema-REG4.files/submit.md",
+   "job_instances/PDF-SEG-IMAGE-U7S2-noema-REG4.md",
+   "job_instances/PDF-SEG-IMAGE-U7S2-noema-REG4/pages.json"
+  ],
+  "deletes": [],
+  "lines_added": 84,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-IMAGE-U7S2-noema-REG4, pages.j, submit",
+  "enqueued_at": 1797556428.0711455
+ },
+ {
+  "job_id": "SWEEP-2014",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-2009-resp.md",
+   "hq/team_ravi/context-20261217-2011__context__2011.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

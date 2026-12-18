@@ -3630,3 +3630,5 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T01:11:51Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T01:11:51Z"}
 {"ev": "add", "id": "A-551", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "Critique pass recorded outside front matter is invisible to picker gate: critique route must refuse or re-home body-appended pass blocks (FRESH-CHECK U14 R100 both copies, OPS-LANE-WAKEUP R7 CLAIMABLE but critique_gate_ok False)", "evidence": "sprint2003 workers: pass2 line198 after --- line160, critique_gate_ok False, Ravi 0 ready", "concept": "C430", "ts": "2026-12-18T01:12:40Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T01:13:50Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T01:13:51Z"}

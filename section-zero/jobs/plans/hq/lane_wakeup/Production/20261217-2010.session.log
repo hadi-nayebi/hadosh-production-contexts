@@ -1,0 +1,22 @@
+session_id: prod-worker-20261217-2010-8c07e8
+20:10:28 step 1 RUN date; ls OPS-LANE-WAKEUP lane_wake asks; mkdir lane/scratch
+20:10:28 step 1 EXIT 0 files present
+20:10:40 step 2 RUN read OPS-LANE-WAKEUP.md; git fetch origin muse/sz-jobs (repo)
+20:10:43 step 2 EXIT 0 v15 read; FETCH_HEAD 8c07e85db
+20:11:00 step 3 RUN read plans/AGENTS.md plans/job_types/AGENTS.md; ls lane_wakeup/Production; asks.py seen/open/lens --job sz-prod-lane-tldr
+20:11:01 step 3 EXIT 0 prev 2005+resp; open asks listed; lens truth
+20:11:10 step 4 RUN cat 20261217-2005.md + resp
+20:11:10 step 4 EXIT 0 prev REG8 SUBMITTED resp blocked independent review
+20:11:05 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2010 --side ravi --run-kind production --claim
+20:11:10 step 5 EXIT 4 NONE claimable, 20 skipped side/lane, blocked own FRESH-CHECK U12-R101/U8-R17, kill-scan 14 noema
+20:11:20 step 6 RUN check PIPELINE production coverage + SUBMITTED owed reviews (grep instances)
+20:11:20 step 6 EXIT 0 PIPELINE gen 2026-12-17T20:28:06Z stale; production HELD calibration C173 in pipeline
+20:11:40 step 7 RUN grep SUBMITTED/IN_REVIEW instances; grep production lifecycle counts
+20:11:55 step 7 EXIT 0 SUBMITTED 2 (SEG-CONTEXT-U11S3-noema-REG9 TestB-2008, SEG-IMAGE-U13S3-ravi-REG8 pickup1953); IN_REVIEW 6 ravi; production CLAIMABLE 0 HELD 37 DONE 261
+20:12:30 step 8 RUN asks.py open > scratch/prod-2010-asks.txt; count repeated; check pipeline-stale asks/glossary
+20:12:35 step 8 EXIT 0 44 open repeated asks; stale PIPELINE is repeat A-123 regenerate, no new ask
+DECIDE picked none exit4 + production 0 claimable/37 HELD calibration = caught up, graduation bottleneck, no MINT ask (Hadi 19:00); reviews owed listed for PART B agent, worker does not stamp
+20:13:32 step 9 RUN write TLDR 20261217-2010.md + append session log
+20:13:40 step 9 EXIT 0 TLDR written 44 asks reprinted; critique pass1 stamps/session fixed
+20:13:45 step 10 RUN jobcommit TLDR-P2010 --files TLDR session.log --author ravi
+20:13:47 step 10 EXIT 0 QUEUED TLDR-P2010 depth 3 (2 files); critique pass2 TLDR shape/asks/streams rechecked
