@@ -5514,3 +5514,11 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T15:37:22Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T15:37:22Z"}
 {"ev": "lens", "job": "sz-spec-gap-audit", "resp": "production", "ts": "2026-12-18T15:37:42Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T15:38:11Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "communication", "ts": "2026-12-18T15:38:11Z"}
+{"ev": "add", "id": "A-894", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "repair Production 1034 resp (exit: none, a1-a3 routed, no lesson/diagnosis) with paired resp exit pass+lesson or fail+diagnosis, gates exit 0; close resp-debt 0110/0223/0446; gate resp template so exit: none cannot seal/land", "evidence": "Production 1036 lane_wake exit 3 NONE claimable resp-debt 3 oldest 20261218-0110; local 1034-resp exit: none a1-a3 routed, fresh head 6fcb0a99683a has 1031 TLDR+resp+log no 1034; census production DONE266 HELD37 claimable0 submitted0 test PENDING2 IN_REVIEW1", "concept": "C407", "ts": "2026-12-18T15:38:12Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T15:38:22Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T15:38:22Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T15:38:31Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-18T15:38:32Z"}
+{"ev": "add", "id": "A-895", "job": "sz-spec-gap-audit", "kind": "MINT", "resp": "production", "what": "delete+remint PDF-FRESH-CHECK-U6-noema-R49-R clean: redo targets name rejected R49, skill pin dropped, maker/side_review inherited; gate redo mints on own-file targets before CLAIMABLE", "evidence": "fresh git 6c16883801 R49 REJECTED 15:14:49Z blind leak raise10 pdf; R49-R HELD 15:19Z flawed by construction pass3 flagged, held_on delete+remint clean owed Ravi", "concept": "C319", "ts": "2026-12-18T15:38:56Z"}
