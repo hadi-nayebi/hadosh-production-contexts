@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261218-0956-94444
+09:57:21 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+09:57:23 step 1 EXIT 0 b95f294c0f
+09:57:23 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+09:57:23 step 2 EXIT 0 seen
+09:57:23 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+09:57:23 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 checks 0,2 exit 0, check1 diff_scope unrerunnable · flaw: truth · concept: C278 Cross-lead review [PARTIAL] · age 504 runs / 2302m 🔴 REPEATED A-89 LANE · Picker review-instead fallback lists own-side SUBMITTED 
+09:57:23 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+09:57:23 step 4 EXIT 0 truth
+09:57:23 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0956 --side ravi --claim
+09:57:33 step 5 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps MINT-ON-EMPTY queue UNIT-PDF-U6-ravi-R1: UNIT-PDF lanes ['lead'] do not fit this lane ['Context', 'builder']; entry left MINT-ON-
+09:57:33 step 6 RUN python3 -c "import glob,re,collections; c=collections.Counter(); lst=[]; [None for f in glob.glob('plans/job_instances/*.md')]; exec(\"for f in sorted(glob.glob('plans/job_instances/*.md')):\\n t=open(f,errors='ignore').read(); m=re.search(r'^lifecycle: (\\S+)',t,re.M); lc=m.group(1) if m else '?'; c[lc]+=1\\n if lc in ('PENDING','CLAIMABLE','SUBMITTED','IN_REVIEW','CLAIMED'): lst.append(lc+' '+f)\" ); print(dict(c)); print(' '.join(lst))"
+09:57:33 step 6 EXIT 0 {'CANCELLED': 26, 'DONE': 758, 'HELD': 46, 'INVALIDATED': 226, 'REJECTED': 27, 'KILLED': 18, 'CLAIMED': 1, 'PENDING': 5} CLAIMED plans/job_instances/PDF-FRESH-CHECK-U12-noema-R101.md PENDING plans/job_instances/PDF-FRESH-CHECK-U6-noema-R47.md PENDING plans/job_instances/PDF-FRESH-CHECK-U6-noema-R48.md PENDING plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49.md PENDING plans/job_instances/PDF-FRESH
+09:57:59 DECIDE picked none exit3; no owed review/xrev/pass2 eligible (SUBMITTED 0 IN_REVIEW 0 CLAIMABLE 0, PENDING 5 FRESH-CHECK U6 R47/R48/R49 pairs A-869, CLAIMED noema U12 R101 other side); repeat asks A-851/A-852 not duplicated
+09:57:59 step 7 RUN write TLDR 20261218-0956.md
+09:57:59 step 7 EXIT 0 TLDR written
+09:57:59 step 8 RUN OPS-LANE-WAKEUP deliverable1 check on TLDR
+09:57:59 step 8 EXIT 1 deliverable1
+09:57:59 step 9 RUN python3 plans/context/jobcommit.py TLDR-0956 Context wakeup picked none --files TLDR session.log --author ravi
+09:58:00 step 9 EXIT 0 2026-12-18 09:58:00 QUEUED TLDR-0956 report/done: Context wakeup picked none (3 files, depth 3)

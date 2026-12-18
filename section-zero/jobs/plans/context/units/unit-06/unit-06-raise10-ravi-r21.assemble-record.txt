@@ -1,0 +1,6 @@
+instance: PDF-RAISE10-U6-ravi-R21
+pdf_sha: 10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb
+segment_ids: ["S1","S2","S3","S4"]
+panel_count: 10
+expected_pages: 4
+mint_written: true (sprint0951 delete+remint of flawed R48 pair per noema n-2894; layout anchors unchanged from PDF-ASSEMBLE-U6-ravi-REG6, pdf_sha is the RAISE10-raised sha)
