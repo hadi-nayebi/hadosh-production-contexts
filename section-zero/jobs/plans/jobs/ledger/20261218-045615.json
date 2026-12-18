@@ -1,0 +1,91 @@
+[
+ {
+  "job_id": "TLDR-0450",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0450.md",
+   "hq/lane_wakeup/Context/20261218-0450.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 179,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup cross-review evidence PDF-LEGIBILITY-U9-noema-R38",
+  "enqueued_at": 1797587572.7646532
+ },
+ {
+  "job_id": "TLDR-0450b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0450-resp.md",
+   "hq/lane_wakeup/Context/20261218-0450-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-0450.md",
+   "hq/lane_wakeup/Context/20261218-0450.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0450 resp",
+  "enqueued_at": 1797587629.781665
+ },
+ {
+  "job_id": "TLDR-P0451",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0451.md",
+   "hq/lane_wakeup/Production/20261218-0451.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0451 picked none, 5 cross-reviews owed",
+  "enqueued_at": 1797587657.8540995
+ },
+ {
+  "job_id": "TLDR-B0453",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0453.md",
+   "hq/lane_wakeup/TestB/20261218-0453.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0453 cross-review R38 evidence, stamp blocked A-752",
+  "enqueued_at": 1797587675.0783353
+ },
+ {
+  "job_id": "SWEEP-0456",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0453__context__0453.md",
+   "hq/team_ravi/testb-20261218-0453__testb__0453.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

@@ -1,0 +1,23 @@
+session_id: prod-worker-20261218-0451-7c4a91
+04:51:16 step 1 RUN date; ls OPS-LANE-WAKEUP type + lane_wake.py; mkdir lane dir
+04:51:16 step 1 EXIT 0 stamp 20261218-0451
+04:51:30 step 2 RUN read OPS-LANE-WAKEUP.md v15; git fetch repo muse/sz-jobs
+04:51:32 step 2 EXIT 128 fetch shallow-file error; FETCH_HEAD a9a2d48de3 n-2827 pipeline cross-review SEG-CONTEXT U11S6-ravi-REG17 DONE
+04:51:40 step 3 RUN read plans/AGENTS.md + job_types/AGENTS.md; ls Production lane dir; asks.py seen/open/lens --job sz-prod-lane-tldr
+04:51:41 step 3 EXIT 0 seen/open exit 0, lens growth; prev 0446 no resp yet, 0442 resp exit none
+04:51:45 step 4 RUN cat 20261218-0446.md + 20261218-0442-resp.md
+04:51:45 step 4 EXIT 0 0446 picked none exit5, reviews R39/R38/REG17/SEG-DRAFT-U7S1 owed
+04:51:38 step 5 RUN grep lifecycle 4 review instances; cat 0446 session log
+04:51:38 step 5 EXIT 0 all 4 SUBMITTED locally
+04:51:48 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0451 --side ravi --run-kind production --claim
+04:51:54 step 6 EXIT 3 lane_wake output scratch/prod0451-lane.txt
+04:52:10 step 7 RUN census production/test front matter; asks.py open saved scratch
+04:52:13 step 7 EXIT 0 production DONE 266 HELD 37 CLAIMABLE 0 SUBMITTED 0; test SUBMITTED 5 CLAIMED 3 PENDING 2; asks open 84
+04:52:20 step 8 RUN jobs.py run-checks OPS-LANE-RESPOND-noema-R7 + R39 + R38 + REG17 + SEG-DRAFT-U7S1
+04:53:33 step 8 EXIT 0 R39/R38 GREEN; R7/REG17/SEG-DRAFT-U7S1 FAIL (see TLDR F4); 0446 resp absent
+04:53:45 step 9 RUN asks.py add WORKER answer 0446 + stamp 5 reviews
+04:53:45 step 9 EXIT 0 A-767 added
+04:53:49 step 10 RUN grep PENDING/CLAIMED instance ids
+04:53:49 step 10 EXIT 0 PENDING RAISE10-U8 ravi/noema R17 pair; CLAIMED 3 kill-scan noema
+04:54:00 DECIDE picked none caught up; 5 cross-reviews owed, 2 GREEN 3 FAIL; capacity to graduation support
+04:54:16 step 11 RUN python3 plans/context/jobcommit.py TLDR-P0451 wakeup --files 0451.md 0451.session.log plans/hq/asks.jsonl --author ravi

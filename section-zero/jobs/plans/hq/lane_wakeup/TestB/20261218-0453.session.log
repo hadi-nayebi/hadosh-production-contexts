@@ -1,0 +1,14 @@
+session_id: TestB-20261218-0453-df0578ee
+04:53:32 step 1 RUN git fetch + asks seen/open/lens
+04:53:41 step 1 EXIT 0 fresh head a9a2d48de3, asks open counted, lens production
+04:53:41 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0453 --side ravi --claim
+04:53:59 step 2 EXIT 0 REVIEW R38 re-offered SUBMITTED no side stamp
+04:53:59 step 3 RUN instance fm + sha256 + partner + owed scan
+04:54:07 step 3 EXIT 0 R38 SUBMITTED no side_review sha exact partner DONE R39+REG17 SUBMITTED
+04:54:07 step 4 RUN deliverable checks verbatim via yaml parse
+04:54:29 step 4 EXIT 0 deliverable checks 6/6 exit 0
+04:54:29 DECIDE verdict-yes evidence holds, stamp blocked SUBMITTED no side_review A-752, no duplicate ask; TLDR-B0450 not at FETCH_HEAD a9a2d48de3
+04:54:29 step 5 RUN write plans/hq/lane_wakeup/TestB/20261218-0453.md
+04:54:29 step 5 EXIT 0 TLDR written
+04:54:34 step 6 RUN python3 plans/context/jobcommit.py TLDR-B0453 --files TLDR session asks.jsonl --author ravi
+04:54:41 step 6 EXIT 0 jobcommit queued TLDR-B0453
