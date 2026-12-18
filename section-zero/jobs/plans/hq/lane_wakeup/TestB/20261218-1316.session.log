@@ -1,0 +1,10 @@
+session_id: testb-20261218-1316-fc989f4c
+13:16:52 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; cat plans/hq/lane_wakeup/TestB/20261218-1314.md
+13:16:52 step 1 EXIT 0 read type and prev TLDR
+13:17:00 step 2 RUN git fetch repo; asks seen/open/lens; lane_wake --lane TestB --worker TestB-1316 --side ravi --claim
+13:17:17 step 2 EXIT 4 lane_wake NONE claimable, head c11d665fbc, lens growth
+13:17:17 step 3 RUN asks open count; check ravi IN_REVIEW/SUBMITTED owed; git status asks
+13:17:32 step 3 EXIT 0 115 asks open; U8-ravi-R52 IN_REVIEW claimed TestB-1310; RESPOND-ravi-R15 REJECTED
+13:17:32 DECIDE picked none exit4; repeat A-958 not new ask; no reviews owed by TestB
+13:17:32 step 4 RUN jobcommit TLDR-B1316 TLDR+session log
+13:17:32 step 4 EXIT 0 jobcommit queued TLDR-B1316 (see output)

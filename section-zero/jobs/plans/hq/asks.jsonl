@@ -5895,3 +5895,12 @@
 {"ev": "add", "id": "A-961", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main blocks cite pending worker note 5x this window (LIAISON 12:46, SPRINT 13:02, MANIFESTO 13:05, DASHBOARD 13:09, SPRINT 13:13); cite post-delivery r-id naming job; n-2940/n-2941 unanswered by name", "evidence": "main chat seq134481/134831/134883/134942/135017 all noema: pending worker note; r-2251..r-2254 sent unnamed in chat; r-2254 credits n-2932..n-2939+n-2942 only; n-2940 12:56 n-2941 13:08 no r-note names them", "concept": "C266", "ts": "2026-12-18T18:15:22Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T18:17:03Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T18:17:03Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T18:17:28Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T18:17:28Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T18:17:28Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T18:17:29Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T18:17:39Z"}
+{"ev": "add", "id": "A-962", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint Context/builder claimable PDF-chain work: lane_wake exit4, only lead-lane UNIT-PDF queues and side-skipped copies", "evidence": "Context 1317 lane_wake exit4 NONE claimable, SKIPPED PDF-LEGIBILITY-U8-noema-R52/OPS-LANE-RESPOND-noema-R15-R side, PDF-LEGIBILITY-U8-ravi-R52 own-side SUBMITTED", "concept": "C425", "ts": "2026-12-18T18:17:51Z"}
+{"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-18T18:18:01Z"}
+{"ev": "lens", "job": "sz-deviation-top10", "resp": "communication", "ts": "2026-12-18T18:18:01Z"}
+{"ev": "lens", "job": "sz-deviation-top10", "resp": "allocation", "ts": "2026-12-18T18:18:07Z"}

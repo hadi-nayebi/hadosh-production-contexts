@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261218-1317-53877-1797617841
+13:17:26 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%H %ci %s" FETCH_HEAD
+13:17:28 step 1 EXIT 0 28aa89795bef5da36c98c3440622ceb365beb703 2026-12-18 18:17:14 +0000 batch 13:17:12: 4 jobs (+81 -1 lines, 9 files)
+13:17:28 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+13:17:28 step 2 EXIT 0 seen
+13:17:28 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+13:17:29 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Co
+13:17:29 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+13:17:29 step 4 EXIT 0 communication
+13:17:36 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1317 --side ravi --claim
+13:17:44 step 5 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+13:17:51 step 6 RUN grep lifecycle counts job_instances
+13:17:51 step 6 EXIT 0 counts printed
+13:18:09 DECIDE picked none exit4; no instance to run, mint fault A-962, resp-debt 6
+13:18:09 step 7 RUN python3 plans/context/jobcommit.py TLDR-1317 Context wakeup 1317 picked none exit4 --files TLDR session asks --author ravi
+13:18:09 step 7 EXIT 0 queued TLDR-1317
+13:18:16 step 8 RUN fix warn ids + requeue jobcommit TLDR-1317
+13:18:17 step 8 EXIT 0 requeued
+13:18:24 step 9 RUN fix warn ids first-match + requeue
+13:18:25 step 9 EXIT 0 requeued
