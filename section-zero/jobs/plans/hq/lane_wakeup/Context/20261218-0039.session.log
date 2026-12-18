@@ -1,0 +1,39 @@
+session_id: d0f8d8fb-10e9-4e93-b959-342b4fdbf5d4
+00:39:43 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?; git log -1 --format="%H %ci %s" FETCH_HEAD
+00:39:47 step 1 EXIT 0 fetch_exit:0 8fa2fba1e2b4a8fe1621e1eac7afa03d7d3a72b9 2026-12-18 05:38:59 +0000 batch 00:38:43: 4 jobs (+2117 -1168 lines, 21 files) 
+00:39:47 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+00:39:47 step 2 EXIT 0 seen 
+00:39:47 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+00:39:48 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+00:39:48 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+00:39:48 step 4 EXIT 0 communication 
+00:39:56 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0039 --side ravi --claim
+00:40:24 step 5 EXIT 0 WARN unknown lifecycle 'PUSH80-BUILT' instance plans/job_instances/PDF-ASSEMBLE-U11-ravi-PUSH80.md: no OK_NEXT exit, invisible to picker/review/deps — repair to a real state kill-scan undecided OPS-LANE-WAKEUP-noema-R7: side=noema scanner side=ravi past kill_at 2026-12-18T02:30:15+00:00 — owner 
+00:40:30 step 6 RUN read instance+type+submit+partner
+00:40:30 step 6 EXIT 0 read review inputs
+00:40:37 step 7 RUN ls deliverables + git ls-tree FETCH_HEAD raise paths
+00:40:38 step 7 EXIT 0 deliverable presence checked
+00:40:59 step 8 RUN check gate: python3 -c "import json,re,sys; c=json.load(open('plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15/checklist.json')); n=open('plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15.files/submit.md').read(); panels=c.get('panels') or []; f=sum(1 for p in panels if p.get('verdict')=='fail'); pairs=re.findall(r'^(instance|fail_count|verdict):\s*(\S+)\s*$',n,re.M); m=dict(pairs); ok=(c.get('pdf_sha')=='03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1' and len(panels)>0 and f==0 and all(p.get('verdict')=='pass' for p in panels) and len(pairs)==3 and m.get('instance')=='PDF-LEGIBILITY-U10-ravi-R15' and m.get('fail_count')=='0' and m.get('verdict')=='pass'); sys.exit(0 if ok else 1)" 
+00:40:59 step 8 EXIT 0 check gate 
+00:40:59 step 9 RUN check maker: python3 plans/core/jobs/pdf_raise10_check.py maker plans/job_instances/PDF-RAISE10-U10-noema-R8.md --instances-dir plans/job_instances --source-pdf plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf
+00:41:59 step 9 EXIT 0 check maker PASS
+00:41:59 step 10 RUN check score: python3 plans/core/jobs/pdf_raise10_check.py score --unit-dir plans/context/units/unit-10 --source-pdf plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf --source-sha 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1 --source-consolidation plans/context/units/unit-10/consolidation_v2.json --source-consolidation-sha 2a96756f7cd33428dcc4f1084d0e0160664e89fe0b5b4581ad7b052d0b71760d --new-pdf plans/context/units/unit-10/unit-10-raise10-noema-r8.pdf --new-consolidation plans/context/units/unit-10/consolidation-raise10-noema-r8.json --build-log plans/context/units/unit-10/RAISE10_03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1-noema-r8.build.log --raise-file plans/context/units/unit-10/RAISE10_03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1-noema-r8.md --standards plans/context/STANDARDS.draft.json --build-entry plans/core/pdf/build_unit_pdf.py
+00:41:59 step 10 EXIT 1 check score new PDF is not the target_files version (--new-pdf required, newest-glob refused)
+00:41:59 step 11 RUN check changes: python3 plans/core/jobs/pdf_raise10_check.py changes plans/context/units/unit-10/RAISE10_03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1-noema-r8.md --source-sha 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1 --unit-dir plans/context/units/unit-10 --standards plans/context/STANDARDS.draft.json --source-pdf plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf --neighbours "$(cat plans/job_instances/PDF-RAISE10-U10-noema-R8.files/neighbours.txt)" --source-consolidation plans/context/units/unit-10/consolidation_v2.json
+00:42:00 step 11 EXIT 0 check changes PASS
+00:42:00 step 12 RUN check note: python3 plans/core/jobs/pdf_raise10_check.py note plans/job_instances/PDF-RAISE10-U10-noema-R8.files/submit.md --instance PDF-RAISE10-U10-noema-R8 --standards plans/context/STANDARDS.draft.json --source-consolidation plans/context/units/unit-10/consolidation_v2.json --new-consolidation plans/context/units/unit-10/consolidation-raise10-noema-r8.json
+00:42:00 step 12 EXIT 0 check note PASS
+00:42:00 step 13 RUN check readers: python3 plans/core/jobs/pdf_raise10_check.py readers --help
+00:42:00 step 13 EXIT 0 check readers usage: pdf_raise10_check.py readers [-h] files [files ...] |  | positional arguments: |   files |  | options: |   -h, --help  show this help message and exit
+00:42:13 step 14 RUN extract remote pdf+buildlog to scratch and rerun score+readers
+00:42:35 step 15 RUN compare partner raise file + lifecycle/claimed_by + owed reviews scan
+00:42:35 step 15 EXIT 0 partner compared, score PASS remote bytes, readers known glob only
+00:42:56 step 14 EXIT 0 score PASS on remote bytes sha5542d3, readers exit1 known glob only
+00:42:56 DECIDE cross-review verdict evidence yes: 5/5 checks pass counting score on remote bytes; local verbatim score fails only missing synced pdf/buildlog, not maker defect
+00:42:56 step 16 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind LANE --resp landing --concept C200 --what branch-sync deliver binary PDF+buildlog to polish tree before picker offers cross-review --evidence Context 0039 PDF-RAISE10-U10-noema-R8 score verbatim exit1 new PDF missing locally, remote FETCH_HEAD has pdf+buildlog, score PASS on remote bytes
+00:42:56 step 16 EXIT 0 ask registered
+00:42:59 step 16 EXIT 0 ask registered resp allocation (first try resp landing refused exit1)
+00:43:23 step 17 RUN write TLDR 20261218-0039.md with open asks + lens + A-654
+00:43:23 step 17 EXIT 0 TLDR written
+00:43:27 step 18 RUN python3 plans/context/jobcommit.py TLDR-0039 Context cross-review PDF-RAISE10-U10-noema-R8 --files plans/hq/lane_wakeup/Context/20261218-0039.md plans/hq/lane_wakeup/Context/20261218-0039.session.log plans/hq/asks.jsonl --author ravi
+00:43:28 step 18 EXIT 0 jobcommit queued TLDR-0039

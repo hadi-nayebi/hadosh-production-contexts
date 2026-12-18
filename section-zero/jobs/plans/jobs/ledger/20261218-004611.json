@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "TLDR-0039",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0039.md",
+   "hq/lane_wakeup/Context/20261218-0039.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 157,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context cross-review PDF-RAISE10-U10-noema-R8",
+  "enqueued_at": 1797572608.8545759
+ },
+ {
+  "job_id": "TLDR-0039b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0039-resp.md",
+   "hq/lane_wakeup/Context/20261218-0039-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-0039.md",
+   "hq/lane_wakeup/Context/20261218-0039.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0039 resp RAISE10 U10 R8 DONE",
+  "enqueued_at": 1797572673.2411132
+ },
+ {
+  "job_id": "TLDR-0043a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2137.lock",
+   "hq/inbox_ravi/r-2137.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0043 note r-2137 answering n-2777..2779, asks, hourly",
+  "enqueued_at": 1797572685.6543016
+ },
+ {
+  "job_id": "SWEEP-0046",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0041-resp.md",
+   "hq/team_ravi/production-20261218-0043__production__0043.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
