@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U10-ravi-R49
 type_version: 17
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'LEGIBILITY test round 49 unit-10 at v17: judge RAISE10-raised PDF plans/context/units/unit-10/unit-10-raise10-ravi-r13.pdf sha256 bdb6d031426be730a79ca287dc8adc6f6e6e139f12d149b69de19f2ffa8952a3,
   produced by DONE PDF-RAISE10-U10-ravi-R13; per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 22 lettered panels, 3 silent (S1:P1,S3:P13,S4:P16), 8 pages, PatrickHand-Regular only. Aspect:
@@ -278,10 +278,20 @@ history:
 - 2026-12-18T14:20:41+00:00 CLAIMABLE->CLAIMED by TestB-0919
 - 2026-12-18T14:23:23+00:00 CLAIMED->RUNNING
 - 2026-12-18T14:23:23+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U10-ravi-R49/checklist.json
+- 2026-12-18T14:24:54+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 held_since: ''
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T14:40:41+00:00'
 seal_output: plans/job_instances/PDF-LEGIBILITY-U10-ravi-R49/checklist.json
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: checks 6/6, 22/22 panels pass
+  at: '2026-12-18T14:24:54+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-18T14:24:54+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
