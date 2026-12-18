@@ -1,0 +1,87 @@
+session_id: worker-20261217-2045-ctx-0c12
+20:45:35 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short FETCH_HEAD
+20:45:37 step 1 EXIT 128 fatal: Needed a single revision
+20:45:37 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2045 --side ravi --claim
+20:45:49 step 2 EXIT 0 contents: instance objective/targets, layer contract, history, standards, skill, style, type instructions (written by lane_wake for this claim; read it in full with the read tool b
+20:46:08 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short FETCH_HEAD; git rev-parse --short origin/muse/sz-jobs
+20:46:11 step 3 EXIT 0 e84b57d5f
+20:46:11 step 4 RUN sed -n '1,90p' plans/job_instances/OPS-LANE-WAKEUP-ravi-R7.md; grep -E '^(instance_id|type_id|type_version|lifecycle|claimed_by|claimed_at|lane|report_file|lead):' plans/job_instances/OPS-LANE-WAKEUP-ravi-R7.md; ls -l plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R7.md 2>&1
+20:46:11 step 4 EXIT 2 ls: cannot access 'plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R7.md': No such file or directory
+20:46:11 step 5 RUN for f in plans/job_instances/OPS-LANE-WAKEUP-ravi-R8.md plans/job_instances/OPS-LANE-WAKEUP-ravi-R9.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.session.log plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R8.md plans/job_types/_later/OPS-LANE-WAKEUP.md; do echo "== $f"; head -c 1200 "$f" 2>&1; echo; done
+20:46:32 step 5 EXIT 1 harness utf8 decode on head -c split; rerun safe step6
+20:46:32 step 6 RUN python3 -c "import pathlib; files=['plans/job_instances/OPS-LANE-WAKEUP-ravi-R8.md','plans/job_instances/OPS-LANE-WAKEUP-ravi-R9.md','plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md','plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.session.log','plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R8.md','plans/job_types/_later/OPS-LANE-WAKEUP.md']; [print('==',f, chr(10), pathlib.Path(f).read_text(errors='replace')[:900]) for f in files]"
+20:46:32 step 6 EXIT 0  experience: minor | type: OPS-LANE-WAKEUP | check2 split on --- truncates front matter inside check text | L×I=6 | parked: plans/job_types/_later/OPS-LANE-WAKEUP.md
+20:46:32 step 7 RUN python3 - <<'PYEOF'
+import hashlib, pathlib
+pins=[('plans/job_types/ops/OPS-LANE-WAKEUP.md','b57ba357d12e754270ea5bb38127d676ef6a402b'),('plans/job_types/lanes/lanes.ravi.yaml','94df39f02405f11b785314a6da9b8c6cca35fbd5'),('plans/job_types/lanes/lanes.noema.yaml','167ebc3f3d3fdc4801509340681847960effa3c5'),('plans/context/STANDARDS.draft.json','51d0bd7672cae558b47a8ee2b412b6fe8527f61f')]
+for p,sha in pins:
+    data=pathlib.Path(p).read_bytes(); blob=b'blob '+str(len(data)).encode()+b'\0'+data; h=hashlib.sha1(blob).hexdigest(); print(p,h,'match' if h==sha else 'DIFF pinned '+sha)
+PYEOF
+20:46:32 step 7 EXIT 0 plans/context/STANDARDS.draft.json 51d0bd7672cae558b47a8ee2b412b6fe8527f61f match
+20:46:32 step 8 RUN ls plans/hq/lane_wakeup/Context/20261217-2040-resp.md 2>&1; head -20 plans/hq/lane_wakeup/Context/20261217-2035-resp.md 2>&1; grep -E '^(lifecycle|claimed_by):' plans/job_instances/OPS-LANE-WAKEUP-ravi-R7.md
+20:46:32 step 8 EXIT 0 claimed_by: Context-2045
+20:46:48 step 9 RUN cat plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R8.md; echo ---R9---; ls plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R9.md 2>&1; cat plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R9.md 2>&1 | head -30
+20:46:48 step 9 EXIT 0 🎯 A-473 LANE · Close Context resp-debt debt=6 oldest 20261216-0944 via resp_debt_check route · evidence Context 1722 ESCALATION debt=6 oldest 20261216-0944, pick not blocked, R9 as
+20:46:48 step 10 RUN python3 plans/core/jobs/jobs.py --help 2>&1 | head -80; python3 plans/core/jobs/jobs.py seal --help 2>&1 | head -80
+20:46:48 step 10 EXIT 0   --no-commit      ENG-COMMIT: skip the auto-queued jobcommit (selftests only)
+20:46:48 step 11 RUN python3 - <<'PYEOF'
+import re,pathlib,collections
+for iid in ['OPS-LANE-WAKEUP-ravi-R8','OPS-LANE-WAKEUP-ravi-R9','OPS-LANE-WAKEUP-ravi-R7']:
+    t=pathlib.Path(f'plans/job_instances/{iid}.md').read_text(errors='replace')
+    for k in ['lifecycle','claimed_by','lane','report_file']:
+        m=re.search(rf'^{k}: (.*)$',t,re.M); print(iid,k,m.group(1) if m else None)
+    print(iid,'history tail', [l for l in t.splitlines() if 'SUBMITTED' in l or 'seal' in l.lower()][-3:])
+PYEOF
+20:46:48 step 11 EXIT 0 OPS-LANE-WAKEUP-ravi-R7 history tail ['- Deliverable checks above exit 0; the instance named is in SUBMITTED/SEALED/BLOCKED/KILLED/DONE with claimed_by starting with the lane, read
+20:47:01 step 12 RUN ls -d plans/job_instances/OPS-LANE-WAKEUP-ravi-R7* plans/job_instances/OPS-LANE-WAKEUP-ravi-R8* 2>&1; python3 plans/core/jobs/jobs.py run-checks --help 2>&1 | head -40
+20:47:01 step 12 EXIT 0   --live      read the working tree instead of the pins (named in output)
+20:47:01 step 13 RUN python3 - <<'PYEOF'
+import pathlib,re,collections
+c=collections.Counter(); examples={}
+for p in pathlib.Path('plans/job_instances').glob('*.md'):
+    t=p.read_text(errors='replace')[:4000]
+    m=re.search(r'^lifecycle: (\S+)',t,re.M)
+    if not m: continue
+    lc=m.group(1)
+    if lc in ('SUBMITTED','IN_REVIEW'):
+        side='noema' if '-noema-' in p.name else 'ravi' if '-ravi-' in p.name else 'other'
+        key=(lc,side); c[key]+=1; examples.setdefault(key,[]).append(p.stem)
+print(dict(c))
+for k,v in examples.items(): print(k, v[:12])
+PYEOF
+20:47:01 step 13 EXIT 0 ('IN_REVIEW', 'ravi') ['PDF-SEG-CONTEXT-U14S4-ravi-REG15']
+20:47:01 step 14 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx2045-asks-open.txt; wc -l ~/workspace/scratch/ctx2045-asks-open.txt; head -5 ~/workspace/scratch/ctx2045-asks-open.txt; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+20:47:01 step 14 EXIT 0 truth
+20:47:22 step 15 RUN ls -R plans/job_instances/OPS-LANE-WAKEUP-ravi-R8.files; cat plans/job_instances/OPS-LANE-WAKEUP-ravi-R8.files/submit.md 2>&1 | head -40
+20:47:22 step 15 EXIT 0 named-lane: lane TestB, claimed_by TestB-1730, report in TestB folder
+20:47:22 step 16 RUN python3 - <<'PYEOF'
+import pathlib,re,collections
+c=collections.Counter(); examples={}
+for p in pathlib.Path('plans/job_instances').glob('*.md'):
+    t=p.read_text(errors='replace')
+    # front matter between first two --- lines
+    lines=t.splitlines(); e=[k for k in range(1,len(lines)) if lines[k].rstrip()=='---']
+    fm=chr(10).join(lines[1:e[0]]) if e else ''
+    m=re.search(r'^lifecycle: (\S+)',fm,re.M)
+    if not m: continue
+    lc=m.group(1)
+    if lc in ('SUBMITTED','IN_REVIEW'):
+        side='noema' if '-noema-' in p.name else 'ravi' if '-ravi-' in p.name else 'other'
+        key=(lc,side); c[key]+=1; examples.setdefault(key,[]).append(p.stem)
+print(dict(c))
+for k,v in sorted(examples.items()): print(k, len(v), v[:15])
+PYEOF
+20:47:22 step 16 EXIT 0 ('SUBMITTED', 'ravi') 1 ['PDF-SEG-IMAGE-U9S5-ravi-REG11']
+20:48:55 DECIDE seal SUBMITTED: pins 4/4, lane Context=report folder=claimed_by Context-2045, resp-debt carried not blocking; checks anticipated 2/2 verified after seal step19
+20:48:55 step 17 RUN python3 write TEST-OPS-LANE-WAKEUP-ravi-R7.md + 20261217-2045.md + OPS-LANE-WAKEUP-ravi-R7.files/submit.md with asks lines
+20:48:55 step 17 EXIT 0 TEST report + TLDR + submit written, asks 66 lines
+20:49:09 step 18 RUN head -25 plans/hq/lane_wakeup/Context/20261217-2040-resp.md; python3 -c "import pathlib; [pathlib.Path(p).write_text(pathlib.Path(p).read_text().replace('session: RUN 21','session: RUN 22').replace('verified by run-checks after seal','verified by run-checks after seal')) for p in ['plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R7.md','plans/hq/lane_wakeup/Context/20261217-2045.md']]"; grep '^session:' plans/hq/lane_wakeup/Context/20261217-2045.md
+20:49:09 step 18 EXIT 0 session: RUN 22 · DECIDE 1 · UNCLEAR 0 · BLOCKED 0 · SKIP 0
+20:49:09 step 19 RUN python3 plans/core/jobs/jobs.py seal OPS-LANE-WAKEUP-ravi-R7 --output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R7.md --by Context-2045
+20:49:11 step 19 EXIT 0 ENG-COMMIT QUEUED ENG-seal-20490903 2 file(s) 2026-12-17 20:49:11 QUEUED ENG-seal-20490903 catalog/done (rowless): engine seal: OPS-LANE-WAKEUP-ravi-R7, submit (2 files, depth 3)
+20:49:11 step 20 RUN python3 plans/core/jobs/jobs.py run-checks --live OPS-LANE-WAKEUP-ravi-R7; echo runchecks_exit:$?; grep -E '^(lifecycle|claimed_by):' plans/job_instances/OPS-LANE-WAKEUP-ravi-R7.md
+20:49:12 step 20 EXIT 0 claimed_by: Context-2045
+20:49:30 step 21 RUN ls -l --time-style=full-iso plans/hq/asks.jsonl plans/hq/lane_wakeup/Context/20261217-2045.md; python3 plans/context/jobcommit.py TLDR-2045 "Context-2045 OPS-LANE-WAKEUP-ravi-R7 wakeup" --files plans/job_instances/OPS-LANE-WAKEUP-ravi-R7.md plans/job_instances/OPS-LANE-WAKEUP-ravi-R7.files/submit.md plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R7.md plans/hq/lane_wakeup/Context/20261217-2045.md plans/hq/lane_wakeup/Context/20261217-2045.session.log plans/hq/asks.jsonl --author ravi
+20:49:31 step 21 EXIT 0 2026-12-17 20:49:31 QUEUED TLDR-2045 catalog/done (rowless): Context-2045 OPS-LANE-WAKEUP-ravi-R7 wakeup (6 files, depth 4)
+20:49:31 step 22 RUN grep -c ' RUN ' plans/hq/lane_wakeup/Context/20261217-2045.session.log; grep -c DECIDE plans/hq/lane_wakeup/Context/20261217-2045.session.log; head -1 plans/hq/lane_wakeup/Context/20261217-2045.session.log; grep -E '^(picked|checks|commit|session|worker_session):' plans/hq/lane_wakeup/Context/20261217-2045.md; cmp plans/hq/lane_wakeup/Context/20261217-2045.md plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R7.md && echo TLDR_EQ_TEST
+20:49:31 step 22 EXIT 0 TLDR_EQ_TEST

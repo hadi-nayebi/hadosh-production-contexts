@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R7
 type_version: 15
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R7 OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of Context runs as this test instance; report judged against git. Aspect this round: first clean WAKEUP round after
   the BADYAML batch (open R3/R5/R6 copies unparseable, deleted W1DEL-1557a under Hadi 14:52 batch-flaw rule); minted from the type file so front matter round-trips through jobs.read, never cloned from a
@@ -120,8 +120,8 @@ claimed_at: '2026-12-18T01:45:46+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T01:49:09+00:00'
+own_minutes: 3.4
 attempts: 0
 side: ravi
 run_kind: test
@@ -152,7 +152,11 @@ critique:
 history:
 - 2026-12-17T21:03:41+00:00 PLANNED->PENDING minted
 - 2026-12-18T01:45:46+00:00 CLAIMABLE->CLAIMED by Context-2045
+- 2026-12-18T01:49:09+00:00 CLAIMED->RUNNING
+- 2026-12-18T01:49:09+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R7.md
 kill_at: '2026-12-18T02:05:46+00:00'
+step_stamps_missing: true
+seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R7.md
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions

@@ -1,0 +1,17 @@
+session_id: prod-worker-20261217-2043-377c27b1
+20:43:56 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + plans AGENTS
+20:43:56 step 1 EXIT 0 head eecf8782c
+20:44:13 step 2 RUN asks seen/open/lens --job sz-prod-lane-tldr
+20:44:13 step 2 EXIT 0 open asks listed, lens communication
+20:44:13 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2043 --side ravi --run-kind production --claim
+20:44:38 step 3 EXIT 0 claimed PDF-SEG-IMAGE-U9S5-ravi-REG11 CLAIM-Production-2043 queued
+20:44:38 step 4 RUN read instructions file + instance/draft/provenance/history
+20:45:36 step 4 EXIT 0 5/5 source pins match git hash-object, draft P12 B086.6 2 balloons axis_labels [], plate viewed dark-void calculator blank cards warm foreground, glossy cinematic not flat comic
+20:45:36 step 5 DECIDE bold **one thing** + **English** (keyword carrying change, skill floor); balloons overlay top, calculator centre uncovered; cohesion flagged honestly, plate is pinned input
+20:45:36 step 6 RUN write pages.json + submit.md (overlay panel_id+text sha, three axes separate)
+20:45:57 step 6 EXIT 0 pages.json + submit.md written
+20:45:57 step 7 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-IMAGE-U9S5-ravi-REG11
+20:46:09 step 7 EXIT 0 checks 4/4 panels_placed page_count lettering hq_note
+20:46:09 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U9S5-ravi-REG11 --by Production-2043 --output plans/job_instances/PDF-SEG-IMAGE-U9S5-ravi-REG11/pages.json
+20:46:52 step 8 EXIT 0 sealed SUBMITTED ENG-seal-20460930 queued
+20:46:52 step 9 RUN write TLDR plans/hq/lane_wakeup/Production/20261217-2043.md then jobcommit TLDR-P2043

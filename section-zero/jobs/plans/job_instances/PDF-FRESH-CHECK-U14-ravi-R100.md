@@ -82,8 +82,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U14-ravi-R100
 type_version: 12
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: blind gate exit1 chain_makers omits Context-W101634,Production-1851; report/status/note exit0 done 0.593; remint pair with refreshed chain_makers, never hand-edit
 objective: 'PDF-FRESH-CHECK star-farm round R100 v12, ravi side, real owed work: independently score the current V44 unit-14 assembled PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf (sha256
   bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2, PatrickHand-only per pdffonts) against transcript and standards; no fresh_status exists for this sha (every earlier U14 round on it was
   deleted unrun at 14:56). Aspect: the closing unit - judge the final recall/landing of the arc (carry-in from unit-13, last-page close) as well as every standard; unit-14 has one neighbour only. chain_makers
@@ -114,7 +114,7 @@ deadline: ''
 claimed_by: TestB-2044
 claimed_at: '2026-12-18T01:44:23+00:00'
 maker_run: ''
-held_since: ''
+held_since: '2026-12-18T01:49:46+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -168,6 +168,7 @@ critique:
 history:
 - 2026-12-17T20:14:59+00:00 PLANNED->PENDING minted
 - 2026-12-18T01:44:23+00:00 CLAIMABLE->CLAIMED by TestB-2044
+- 2026-12-18T01:49:46+00:00 CLAIMED->BLOCKED blind gate exit1 chain_makers omits Context-W101634,Production-1851; report/status/note exit0 done 0.593; remint pair with refreshed chain_makers, never hand-edit
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
