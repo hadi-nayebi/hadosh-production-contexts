@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-P1208r",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/Production/20261218-1208-resp.md",
+   "hq/lane_wakeup/Production/20261218-1208-resp.session.log",
+   "jobs/ctx/TLDR-P1208r.md"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production 1208 resp accept pass lesson none",
+  "enqueued_at": 1797614130.9844825
+ },
+ {
+  "job_id": "ESC-ALARM-ESC-1113-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/74445.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-18 12:45 EST",
+  "enqueued_at": 1797614160.56044
+ },
+ {
+  "job_id": "DASH-1216",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2246.lock",
+   "hq/inbox_ravi/r-2246.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "dashboard 12:01 peer note r-2246",
+  "enqueued_at": 1797614193.5731945
+ }
+]
