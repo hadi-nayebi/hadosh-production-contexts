@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U7-noema-R29
 type_version: 10
-lifecycle: CLAIMED
+lifecycle: KILLED
 held_on: ''
 objective: 'Test round R29 PDF-RAISE10 v10 (accept_output false): third raise on unit-07 raised PDF plans/context/units/unit-07/unit-07-raise10-ravi-r25.pdf (sha256 c542947240b1f6817bd51463b98ea78034cceb7d2d5320d0b9e343ffd858c0ad,
   PatrickHand-only, produced by DONE PDF-RAISE10-U7-ravi-R25) honestly by >= min(pdf_raise_min 5, 79 - work) = 2.9 using consolidation plans/context/units/unit-07/consolidation-raise10-ravi-r25.json (gate
@@ -215,9 +215,11 @@ history:
 - 2026-12-18T19:31:23+00:00 PLANNED->PENDING minted
 - 2026-12-18T19:51:20+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1030
 - 2026-12-18T19:59:47+00:00 CLAIMABLE->CLAIMED by Forward-1448
+- 2026-12-18T20:26:14+00:00 CLAIMED->KILLED passed kill_at 2026-12-18T20:19:47+00:00 (20 min)
 held_since: ''
 claimed_head: 5f8d00a58326651730944e3893607ad94b2b534c
 kill_at: '2026-12-18T20:19:47+00:00'
+killed_count: 1
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
