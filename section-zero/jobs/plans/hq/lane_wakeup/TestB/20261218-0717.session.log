@@ -1,0 +1,16 @@
+session_id: a753b2da-7c0f-443c-ac2f-e8668c50f755
+07:17:20 step 0 RUN mkdir -p plans/hq/lane_wakeup/TestB; date; ls lane dir
+07:17:20 step 0 EXIT 0 stamp 20261218-0717, prior 0714 TLDR present no resp yet
+07:17:30 DECIDE worker PART A only; PART B agent reviews after TLDR lands
+07:18:00 step 1 RUN git fetch repo muse/sz-jobs; read OPS-LANE-WAKEUP.md
+07:18:30 step 1 EXIT 0 fetch ok head 77db16539f; OPS-LANE-WAKEUP v15 read
+07:18:40 step 2 RUN asks.py seen/open/lens; cat prev 0714 TLDR
+07:19:00 step 2 EXIT 2 asks seen/open/lens ok (lens communication, ~101 open, oldest A-37), prev 0714 picked none, resp missing; exit2 only from ls resp absent
+07:19:10 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0717 --side ravi --claim
+07:20:00 step 3 EXIT 0 REVIEW pick PDF-LEGIBILITY-U7-noema-R40 cross-review, do not claim/rebuild, worker does not stamp
+07:20:10 step 4 RUN read checklist/submit/partner; rerun deliverable checks
+07:20:10 step 4 EXIT 0 run-checks 6/6 green; sampled sha/font/renders/caption math/panels 0 wrong; render-2 legible; partner identical; lifecycle DONE 12:20:04Z during wake
+07:20:20 DECIDE do not stamp duplicate cross-review; agent verifies DONE in fresh git
+07:20:40 step 5 RUN write TLDR 20261218-0717.md
+07:20:40 step 5 EXIT 0 TLDR written, asks repeats A-302/A-614/A-720, lens communication
+07:20:50 step 6 RUN python3 plans/context/jobcommit.py TLDR-B0717 "TestB 0717 cross-review evidence PDF-LEGIBILITY-U7-noema-R40" --files plans/hq/lane_wakeup/TestB/20261218-0717.md plans/hq/lane_wakeup/TestB/20261218-0717.session.log plans/hq/asks.jsonl --author ravi

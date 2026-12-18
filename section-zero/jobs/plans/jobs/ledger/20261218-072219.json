@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-B0717",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0717.md",
+   "hq/lane_wakeup/TestB/20261218-0717.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0717 cross-review evidence PDF-LEGIBILITY-U7-noema-R40",
+  "enqueued_at": 1797596478.6793337
+ },
+ {
+  "job_id": "SWEEP-0722",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0717-resp.md",
+   "hq/team_ravi/context-20261218-0720__context__0720.md",
+   "hq/team_ravi/production-20261218-0720__production__0720.md",
+   "hq/team_ravi/testb-20261218-0719__testb__0719.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
