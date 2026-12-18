@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-0859m",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-10/unit-10-raise10-ravi-r13-record.txt",
+   "job_types/_claims/locks/PDF-LEGIBILITY.fix.v17.lock",
+   "jobs/ctx/TLDR-0859m.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "mint LEGIBILITY U10 R49 pair pass1 clean, pass2 owed noema",
+  "enqueued_at": 1797602704.1007867
+ },
+ {
+  "job_id": "DASH-0902",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2221.lock",
+   "hq/inbox_ravi/r-2221.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "dashboard 08:31 peer audit note r-2221",
+  "enqueued_at": 1797602720.5049822
+ },
+ {
+  "job_id": "TLDR-B0901",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0901.md",
+   "hq/lane_wakeup/TestB/20261218-0901.session.log",
+   "job_instances/PDF-LEGIBILITY-U6-ravi-R46.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0901 PDF-LEGIBILITY-U6-ravi-R46 SUBMITTED pass fail_count 0",
+  "enqueued_at": 1797602726.4100714
+ }
+]

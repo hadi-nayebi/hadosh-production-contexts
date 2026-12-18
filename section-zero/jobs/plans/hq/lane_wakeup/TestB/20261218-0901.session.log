@@ -1,0 +1,17 @@
+session_id: bb0882be-2725-4a4e-b21b-4d524b87f982
+09:02:10 step 1 RUN git fetch muse/sz-jobs; asks seen/open/lens --job sz-testb-lane-tldr
+09:02:20 step 1 EXIT 0 fetch e4e96eb82e asks 102 open lens truth
+09:02:30 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0901 --side ravi --claim
+09:02:36 step 2 EXIT 0 CLAIMED PDF-LEGIBILITY-U6-ravi-R46 kill 09:22:36 EST, WARN not on FETCH_HEAD
+09:03:00 step 3 RUN read instructions file, instance R46, history files, R45 checklist; sha256/pdfinfo/pdffonts/pdftotext; Tf operators via zlib
+09:03:40 step 3 EXIT 0 history read; pdf sha matches, 4 pages, PatrickHand-Regular only, smallest Tf 12pt
+09:03:45 step 4 RUN pdftoppm -png -scale-to-x 400 render-1..4; read renders 2-4; write checklist.json + submit.md
+09:04:10 step 4 EXIT 0 renders read, captions legible dark on white, checklist 10/10 pass caption_px 8.06
+09:04:15 step 5 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U6-ravi-R46
+09:04:20 step 5 EXIT 0 checks 6/6 CHECKS GREEN
+09:04:25 step 6 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U6-ravi-R46 --by TestB-0901 --output plans/job_instances/PDF-LEGIBILITY-U6-ravi-R46/checklist.json
+09:04:33 step 6 EXIT 0 SUBMITTED, ENG-seal-09043240 queued
+09:04:40 step 7 RUN write TLDR 20261218-0901.md
+09:04:40 DECIDE verdict pass fail_count 0 by type text-operators formula; em-vs-cap repeat A-173 noted, verdict unchanged normalised 21.8 vs min 9
+09:04:45 step 7 EXIT 0 TLDR written
+09:04:50 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0901 --files TLDR session-log asks.jsonl --author ravi

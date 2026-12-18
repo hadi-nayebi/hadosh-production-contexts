@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U6-ravi-R46
 type_version: 17
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'LEGIBILITY test round 46 unit-06 at v17: judge RAISE10-raised PDF plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf sha256 10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb,
   produced by DONE PDF-RAISE10-U6-ravi-R21; per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 10 lettered panels, 0 silent, 4 pages, PatrickHand-Regular only. Aspect: post-raise smallest
@@ -251,10 +251,20 @@ history:
 - 2026-12-18T14:02:36+00:00 CLAIMABLE->CLAIMED by TestB-0901
 - 2026-12-18T14:04:32+00:00 CLAIMED->RUNNING
 - 2026-12-18T14:04:32+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U6-ravi-R46/checklist.json
+- 2026-12-18T14:06:10+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 held_since: ''
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T14:22:36+00:00'
 seal_output: plans/job_instances/PDF-LEGIBILITY-U6-ravi-R46/checklist.json
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: checks rerun 6/6 exit0, checklist 10/10 pass V43 caption_px 8.06 normalised 21.8 vs min 9, PatrickHand-Regular only, renders 1-4 at 400 read, pdf sha 10ad5e30 bound
+  at: '2026-12-18T14:06:10+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-18T14:06:10+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
