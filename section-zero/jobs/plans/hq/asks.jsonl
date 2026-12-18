@@ -5238,3 +5238,7 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T13:35:37Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T13:35:41Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T13:35:42Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-18T13:37:09Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "allocation", "ts": "2026-12-18T13:37:09Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T13:37:22Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-18T13:37:22Z"}

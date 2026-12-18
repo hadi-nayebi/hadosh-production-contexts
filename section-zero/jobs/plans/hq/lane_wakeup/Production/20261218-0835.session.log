@@ -1,0 +1,18 @@
+session_id: prod-0835-f7f66251
+08:35:28 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -3 FETCH_HEAD
+08:35:36 step 1 EXIT 0 f4ba8e1c31 batch 08:34:48: 5 jobs (+211 -0 lines, 15 files) abd5f070bc batch 08:33:47: 4 jobs (+102 -1 lines, 9 files) ad6692b68c batch 08:31:45: 3 jobs (+410 -0 lines, 9 files) 
+08:35:36 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+08:35:36 step 2 EXIT 0 seen 
+08:35:36 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+08:35:36 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+08:35:36 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+08:35:37 step 4 EXIT 0 truth 
+08:35:50 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0835 --side ravi --run-kind production --claim
+08:36:01 step 5 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps SKIPPED PDF-PANEL-IM
+08:36:07 step 6 RUN census instances + fresh-git 0832 check
+08:36:08 step 6 EXIT 0 census done
+08:36:27 step 7 RUN python3 plans/core/jobs/lesson_exit_check.py plans/hq/lane_wakeup/Production/20261218-0832-resp.md
+08:36:27 step 7 EXIT 0 0832 resp lesson gate
+08:36:27 DECIDE picked none caught up, no new ask (A-849 class covers resp repair, duplicate would inflate)
+08:36:42 step 8 RUN python3 plans/context/jobcommit.py TLDR-P0835 wakeup --files plans/hq/lane_wakeup/Production/20261218-0835.md plans/hq/lane_wakeup/Production/20261218-0835.session.log --author ravi
+08:36:42 step 8 EXIT 0 jobcommit TLDR-P0835
