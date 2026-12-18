@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U11S4-ravi-REG18",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S4-ravi-REG18.md"
+  ],
+  "deletes": [],
+  "lines_added": 166,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U11S4-ravi-REG18",
+  "enqueued_at": 1797623886.4612975
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U11S4-noema-REG18",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S4-noema-REG18.md"
+  ],
+  "deletes": [],
+  "lines_added": 166,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U11S4-noema-REG18",
+  "enqueued_at": 1797623893.5435152
+ },
+ {
+  "job_id": "TLDR-1450a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S4-noema-REG18.md",
+   "job_instances/PDF-SEG-CONTEXT-U11S4-ravi-REG18.md",
+   "job_types/_claims/locks/PDF-SEG-CONTEXT.fix.v12.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint PDF-SEG-CONTEXT U11S4 REG18 pair pass1 clean",
+  "enqueued_at": 1797623931.1977475
+ }
+]
