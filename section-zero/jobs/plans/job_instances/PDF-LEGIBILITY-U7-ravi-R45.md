@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U7-ravi-R45
 type_version: 17
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 45 unit-07 at v17: judge RAISE10-raised PDF plans/context/units/unit-07/unit-07-raise10-ravi-r23.pdf sha256 7753d78efebec60ffff899f33b5f79e3f796c5c15dac1cb6bbe3f093afa8756a,
   produced by DONE PDF-RAISE10-U7-ravi-R23; per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 12 lettered panels, 0 silent, 4 pages, PatrickHand-Regular only. Aspect: post-raise smallest
@@ -253,6 +253,7 @@ history:
 - 2026-12-18T13:55:34+00:00 CLAIMED->RUNNING
 - 2026-12-18T13:55:34+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U7-ravi-R45/checklist.json
 - 2026-12-18T14:03:46+00:00 SUBMITTED->IN_REVIEW side-review yes by sprint0859-review
+- 2026-12-18T14:11:46+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next0655 sample5 0 wrong renders cold
 held_since: ''
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T14:13:55+00:00'
@@ -267,6 +268,12 @@ side_reviews:
 - by: sprint0859-review
   verdict: 'yes'
   at: '2026-12-18T14:03:46+00:00'
+review:
+  by: noema-pipeline-next0655
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong renders viewed cold: checklist pdf_sha 7753d78e equals mint-written raise10 record pdf_sha and sha256 recomputed from unit-07 raise10 pdf, sole PatrickHand-Regular embedded subset pdffonts; 12/12 lettered panels pass fail_count 0 verdict pass bound in submit panel_ids equal fill 0 silent; render set 4 pages width 400 equals checklist render_width_px; caption_px 8.06 at 400 normalised 21.76 vs V43 min 9 lettering_font PatrickHand-Regular not banned; cover score withheld captions dark-on-white below plates legible phone size house local map/cabin-cottage/material third number/shared house direction/boat kinds/concept space no truncation; side-review yes sprint0859-review maker Production-0750 reader Production-0853 not in chain_makers; skill_sha db4120f88ba2 injected-body verified recomputed; verdict yes'
+  at: '2026-12-18T14:11:46+00:00'
+reviewed_at: '2026-12-18T14:11:46+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
