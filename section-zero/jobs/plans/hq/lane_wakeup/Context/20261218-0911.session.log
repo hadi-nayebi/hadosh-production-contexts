@@ -1,0 +1,13 @@
+session_id: ctxw-20261218-0911-b3e9
+09:12:30 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+09:12:33 step 1 EXIT 0 fetch see scratch
+09:12:43 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+09:12:43 step 2 EXIT 0 asks seen/open/lens saved scratch
+09:12:49 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0911 --side ravi --claim
+09:12:59 step 3 EXIT 4 lane_wake see scratch
+09:13:07 step 4 RUN census lifecycles + IN_REVIEW/SUBMITTED/CLAIMABLE/PENDING/CLAIMED list
+09:13:07 step 4 EXIT 0 census saved
+09:13:28 step 5 RUN write TLDR plans/hq/lane_wakeup/Context/20261218-0911.md
+09:13:28 step 5 EXIT 0 TLDR written
+09:13:38 step 6 RUN python3 plans/context/jobcommit.py TLDR-0911 wakeup --files TLDR session.log --author ravi
+09:13:39 step 6 EXIT 0 jobcommit TLDR-0911
