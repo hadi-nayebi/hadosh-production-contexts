@@ -572,6 +572,33 @@ def new_mint_errs(paths, existing, contents):
                         f"(pass 1 + non-minting pass >=2 clean/fixed; mint PENDING for pass 2, rule 28): {p}")
     return errs
 
+# pipeline-next1005 rule 29 (GAPS-1336b mirror, r-2259): jobs.py write()
+# refuses non-positive-integer estimated_minutes and mint_critique C22
+# flags it at critique time, but direct gh_batch manifests bypass both --
+# planted PENDING instances with estimated_minutes soon/1.5/true/0/-5/'8'
+# all validated [] here. The picker sorts the raw estimate in its
+# candidate tuple, so one garbage value TypeErrors pickup lane-wide and
+# 0/negative distorts order/kill bucket. Mirror write() exactly: when
+# present and non-empty the mark must be a bare positive integer token
+# (quoted digit-string refused, as write() refuses str); absent/empty
+# stays allowed (picker default 10, adopted instances carry none).
+# Repair = stamp the positive integer estimate from the type file.
+def estimated_errs(paths, existing, contents):
+    errs = []
+    for p in paths:
+        if not isinstance(p, str) or not INSTANCE_RX.search(p): continue
+        new = (contents or {}).get(p)
+        if new is None: continue  # duplicate-key rule refuses unproven
+        m = re.search(r"(?m)^estimated_minutes:\s*(.*?)\s*$", _fm(new))
+        if not m: continue
+        v = m.group(1).strip()
+        if v in ("", "''", '\"\"', "null", "~"): continue
+        core = re.sub(r"\s+#.*$", "", v).strip()
+        if not (re.fullmatch(r"\+?[0-9]+", core) and int(core) >= 1):
+            errs.append(f"estimated_minutes {v!r} is not a positive integer "
+                        f"(picker sorts the raw estimate; stamp the integer estimate from the type file, rule 29): {p}")
+    return errs
+
 def mint_reset_errs(paths, existing, contents, existing_contents=None):
     """watchdog1108 rule 14: duplicate mint overwriting a landed instance."""
     errs = []
@@ -1313,6 +1340,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
     errs += stamp_errs(paths, existing, contents, existing_contents)
     errs += dead_end_errs(paths, existing, contents, existing_contents)
     errs += new_mint_errs(paths, existing, contents)
+    errs += estimated_errs(paths, existing, contents)
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -1785,6 +1813,15 @@ def selftest():
     assert validate([_mp], set(), {_mp: _minst("PENDING", "test", _p1)}) == []; ok += 1    # PENDING mint exempt (pass 2 owed)
     assert validate([_mp], set(), {_mp: _minst("CLAIMABLE", "production", "")}) == []; ok += 1  # production exempt
     assert validate([_mp], {_mp}, {_mp: _minst("CLAIMABLE", "test", _p1)}, {_mp: _minst("CLAIMABLE", "test", _p1)}) == []; ok += 1  # landed instance not re-gated
+    # pipeline-next1005 rule 29 estimated_minutes plants (r-2259 mirror)
+    _ep = "section-zero/jobs/plans/job_instances/X-R29.md"
+    def _einst(v):
+        return "---\nlifecycle: PENDING\nrun_kind: test\nattempts: 0\n" + ("" if v is None else f"estimated_minutes: {v}\n") + "---\n"
+    for _bad in ("soon", "1.5", "true", "0", "-5", "'8'"):
+        assert any("rule 29" in e for e in validate([_ep], set(), {_ep: _einst(_bad)})); ok += 1  # garbage estimate refused
+    assert validate([_ep], set(), {_ep: _einst("8")}) == []; ok += 1  # positive integer passes
+    assert validate([_ep], set(), {_ep: _einst(None)}) == []; ok += 1  # absent adopted passes
+    assert validate([_ep], set(), {_ep: _einst("''")}) == []; ok += 1  # empty passes (picker default)
     print(f"batch_gate selftest {ok}/{ok} PASS"); return 0
 
 def main(argv):
