@@ -1,0 +1,28 @@
+session_id: sz-prod-20261217-1941-worker
+19:41:21 step 1 RUN cd ~/workspace/section-zero/polish && date; ls OPS-LANE-WAKEUP lane_wake asks
+19:41:21 step 1 EXIT 0 type v15 present
+19:41:30 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+19:41:32 step 2 EXIT 0 FETCH_HEAD 0af11b145 batch 19:41:04
+19:41:40 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+19:41:40 step 3 EXIT 0 37 open repeated asks; lens truth
+19:41:48 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1941 --side ravi --run-kind production --claim
+19:41:56 step 4 EXIT 0 CLAIMED PDF-FRESH-CHECK-U12-noema-R101 other-side 238m CLAIM-Production-1941 queued
+19:42:10 step 5 RUN read instructions file + instance front matter + sha256sum sources
+19:42:10 step 5 EXIT 0 pdf/transcript sha match pins; standards file sha cd3798bd...91d
+19:42:20 step 6 RUN pdf_fresh_check.py blind (gate check)
+19:43:00 step 6 EXIT 1 chain_makers omits Production-1650,noema-pipeline-next2010; minted video_json sha 63 chars not full sha256
+19:42:30 step 7 RUN read transcript, panel_map, record, segments; pdftoppm -r 100 all 5 pages; pdftotext/pdfinfo/pdffonts/pdfimages
+19:42:40 step 7 EXIT 0 5 pages 16 panels PatrickHand only images 355x200 P1 caption omits Language is tricky
+19:43:20 step 8 RUN read renders p2-p5 and history reports U13-R25 U14-R26 _later head
+19:43:20 step 8 EXIT 0 cinematic typed captions no balloons; N/A pattern from passed rounds
+19:44:42 step 9 RUN python report generator
+19:44:42 step 9 EXIT 1 ValueError unpack, nothing written
+19:45:00 step 10 RUN write fresh_check/fresh_status/submit directly
+19:45:00 step 10 EXIT 0 done 0.639 off 10 std + 3 panels
+19:45:20 step 11 RUN pdf_fresh_check.py report/status/note checks
+19:45:20 step 11 EXIT 0 PASS PASS PASS (3/4 with blind)
+19:45:43 step 12 RUN python3 plans/core/jobs/jobs.py state PDF-FRESH-CHECK-U12-noema-R101 BLOCKED --note blind gate cause
+19:45:43 step 12 EXIT 0 BLOCKED ENG-state-19454389 queued
+19:46:00 step 13 RUN asks.py add MINT C319 remint pair full sha + chain_makers
+19:46:00 step 13 EXIT 0 A-543
+DECIDE seal BLOCKED not SUBMITTED: blind gate cannot pass on minted fills, history U14-R26 precedent; report/status kept as evidence

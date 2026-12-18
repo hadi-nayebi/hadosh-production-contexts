@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "TLDR-1944",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1944.md",
+   "hq/lane_wakeup/Context/20261217-1944.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 100,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup review U10 REG6",
+  "enqueued_at": 1797554817.209416
+ },
+ {
+  "job_id": "TLDR-P1941",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-1941.md",
+   "hq/lane_wakeup/Production/20261217-1941.session.log",
+   "job_instances/PDF-FRESH-CHECK-U12-noema-R101.files/submit.md",
+   "job_instances/PDF-FRESH-CHECK-U12-noema-R101/fresh_check_a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd.md",
+   "job_instances/PDF-FRESH-CHECK-U12-noema-R101/fresh_status_a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd.json"
+  ],
+  "deletes": [],
+  "lines_added": 139,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1941 PDF-FRESH-CHECK-U12-noema-R101 BLOCKED blind gate done 0.639",
+  "enqueued_at": 1797554831.3700333
+ },
+ {
+  "job_id": "CLAIM-TestB-1946",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U13S1-ravi-REG10.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U13S1-ravi-REG10 by TestB-1946 before work",
+  "enqueued_at": 1797554847.888353
+ }
+]
