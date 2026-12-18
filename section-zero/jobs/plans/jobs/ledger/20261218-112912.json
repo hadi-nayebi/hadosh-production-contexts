@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "TLDR-1122",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1122.md",
+   "hq/lane_wakeup/Context/20261218-1122.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 1122 cross-review evidence PDF-FRESH-CHECK-U6-noema-R49-R",
+  "enqueued_at": 1797611274.6405716
+ },
+ {
+  "job_id": "SWEEP-1129",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1122-resp.md",
+   "hq/team_ravi/production-20261218-1125__production__1125.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

@@ -1,0 +1,15 @@
+session_id: 32f18eb0-1970-4f1e-86fd-94202ead5c3c
+11:22:15 step 1 RUN date + read plans/job_types/ops/OPS-LANE-WAKEUP.md v15 + previous wakes 1117/1114
+11:22:15 step 1 EXIT 0 type v15; 1117 review fallback no resp yet, 1114 picked none
+11:22:40 step 2 RUN git fetch origin muse/sz-jobs; asks seen/open/lens
+11:22:50 step 2 EXIT 0 FETCH_HEAD b6c678022b; lens allocation; asks 131 open all REPEATED
+11:23:00 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1122 --side ravi --claim
+11:23:30 step 3 EXIT 4 NONE claimable, SKIPPED own-side RAISE10-U10-ravi-R24, Review instead PDF-FRESH-CHECK-U6-noema-R49-R, resp-debt 7, mint-on-empty lead-only
+11:24:00 step 4 RUN read instance+submit+status+partner ravi-R49 + census
+11:24:30 step 4 EXIT 0 IN_REVIEW maker noema-pipeline-next0770 side-review yes next0775 done 0.452; partner DONE done 0.462 same input_sha b47d4111; census DONE761 HELD46 PENDING1 IN_REVIEW1 CLAIMABLE0 SUBMITTED0; RAISE10 U10 pair DONE
+11:25:00 step 5 RUN deliverable checks 0-3 verbatim from instance front matter
+11:26:00 step 5 EXIT 1 checks 3/4: report/status/note PASS, blind exit 1 standards drift pinned 183d4a33 != current f7d81770 local+remote (repeat A-226)
+11:26:30 step 6 RUN sample 5 verdicts vs pdfinfo/pdffonts/pdfimages/pdftotext + partner compare
+11:27:00 step 6 EXIT 0 sample 5/5 correct; partner DONE done 0.462 vs 0.452 convergence
+11:27:10 DECIDE review-instead instance evidenced this wake (multitask: no picked-none while xrev owed); worker does not stamp, agent stamps
+11:27:30 step 7 RUN write TLDR 20261218-1122.md + jobcommit TLDR-1122
