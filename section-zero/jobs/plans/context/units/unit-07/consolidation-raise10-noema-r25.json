@@ -1,0 +1,95 @@
+{
+ "unit": "unit-07",
+ "version": "raise10-ravi-r23",
+ "items": [
+  {
+   "id": "frames",
+   "label": "Frames from our own player",
+   "weight": 15,
+   "done": 0.85,
+   "evidence": "v7 panels_v7off Blender renders in unit-07-storyboard-v7.pdf SHA 2745c885 17pp (occ rebuild row65315); still Blender renders, no panel is a player frame (held 0.6) Raise R25 noema: page-2 captions state the panel source in the PDF itself (deterministic seeded 3D render, prompt and seed logged, not yet a player frame); player frames still owed, so 0.85 not higher."
+  },
+  {
+   "id": "words",
+   "label": "Balloon words exact (locked transcript)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "desc_v7.json 20 panels locked words; fresh_check_v7.md balloons exact on checked panels (held 1.0)"
+  },
+  {
+   "id": "fresh_check",
+   "label": "Panels vs frames/transcript: 0 content, 0 look issues",
+   "weight": 14,
+   "done": 0.95,
+   "evidence": "fresh_check_v7.md 20 CONFIRMED/0 OFF + fresh_check_v7_occ2313.md P3/P8 producer-excluded recheck after occ rebuild; balloon-over-content mask px inside rect P3 0/P8 0 (was P8 4258 boxes-rect / 4498 expanded); held below 1.0: flat house props read as markers not 3D (P7 ~7.5/10)"
+  },
+  {
+   "id": "description",
+   "label": "Every line: time + what moves",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "every panel caption in unit-07-raise10-ravi-r23.pdf now carries its beat window and what moves (P1 433.4-439.4s camera reaches house-arrow tip through P12 501.2-505.9s concept space settles), desc_v7 beat windows printed on the page instead of only in desc_v7.json (raised 0.9->1.0)"
+  },
+  {
+   "id": "clock",
+   "label": "One clock (screen vs JSON times)",
+   "weight": 10,
+   "done": 0.95,
+   "evidence": "one candidate clock printed on all 12 panels, contiguous beat windows 433.4-505.9s from desc_v7, checkable against the JSON on the page; held below 1.0: slots still proposed, no locked take or staging window evidence (raised 0.6->0.85) Raise R25 noema: page-3 captions state one clock, contiguous beat windows 433.4-505.9s on every panel checkable against the JSON; locked take still owed, so 0.95 not 1.0."
+  },
+  {
+   "id": "comic",
+   "label": "Comic-style restyle tested + applied",
+   "weight": 15,
+   "done": 0.98,
+   "evidence": "dark void glowing arrows film style, no cel restyle (held 0.9) Raise R25 noema: page-4 captions state the computer-space comic style in the PDF itself (one generated image, hand lettering overlaid, dark void, one stable style, no per-panel restyle); final look still Hadi's, so 0.98 not 1.0."
+  },
+  {
+   "id": "collage",
+   "label": "Final pages as a real comic collage",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "final page P9-P12 captions complete the collage reading order in PatrickHand hand lettering under each panel, regrouping nature/people-made and people-do into concept space with room for more; 2x2 pages, lettering never covers art (raised 0.9->1.0)"
+  },
+  {
+   "id": "noema",
+   "label": "Noema cross-check / description",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "no Noema cross-check file in unit-07 dir (desc_noema absent, checked 2026-12-14)"
+  },
+  {
+   "id": "transcript",
+   "label": "Transcript locked by Hadi",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "locked 2026-12-13 01:00"
+  },
+  {
+   "id": "approval",
+   "label": "Hadi approval",
+   "weight": 1,
+   "done": 0.0,
+   "evidence": "Hadi look/approval owed; no 80 stamp"
+  }
+ ],
+ "raw": 79.3,
+ "total": 79,
+ "score": 79,
+ "gate": "v7 occ recount row66143 CTXREV-2313-1214 2026-12-14 23:24 EST: raw 79.3 capped 79 unstamped on unit-07-storyboard-v7.pdf SHA 2745c885 (was 006c40bf); pdfscore.py 7: raw 79.3 score 79.0 held<=79 fresh unverified narration false stamped false; desc_v7 occ_path 20/20 + keepout 20/20, consolidation_check 0 defects; P3/P8 balloon mask 0/0; Hadi look owed before any 80 stamp; no stamp/99/MATCH claim",
+ "cap79": true,
+ "eta_final_est": "staging 3D rebuild + row 10628 takes, Noema, Hadi 1% (est.)",
+ "cover_note": "Transcript LOCKED · 20 panels CONFIRMED fresh_check_v7 · keepout 20/20 · occ_path 20/20, P3/P8 balloons clear · REF ok76/mismatch2 of 78 · capped 79, no stamp, Hadi look owed",
+ "left": [
+  "Hadi look / 80 stamp decision on v7 PDF SHA 2745c885",
+  "Player/staging frames (panels are Blender renders, not player frames)",
+  "v7 visual narration (only VISUAL_NARRATION_v4 exists; pdfscore narration:false); fresh_status json with sha (pdfscore fresh unverified)",
+  "Noema cross-check (absent); locked-take clock; final collage hand-font lettering; Hadi approval"
+ ],
+ "changes_title": "What changed in v7 occ rebuild (row65315 + recount row66143)",
+ "changes": [
+  "desc_v7 occ_path set for P5/P8/P12/P13/P14/P16-P20 (was 10/20, stale nocap fallback); PDF rebuilt 17pp SHA 006c40bf->2745c885, P8 balloon top-left clear of incoming line, balloon mask px P3 0/P8 0 inside rect (P9 6/P14 18 named, near-zero)",
+  "consolidation_check mixed-occ_path gate added (planted PASS; U04 8/18 row66063 + U05 26/53 row66103 named); unit-07 0 defects",
+  "Score unchanged raw 79.3 capped 79 unstamped (pdfscore narration false, fresh unverified); no done-value rise, Hadi look owed"
+ ]
+}

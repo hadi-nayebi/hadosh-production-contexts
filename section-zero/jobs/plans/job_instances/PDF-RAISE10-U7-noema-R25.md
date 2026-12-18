@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U7-noema-R25
 type_version: 10
-lifecycle: CLAIMABLE
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R25 PDF-RAISE10 v10 (accept_output false): second raise on unit-07 raised PDF plans/context/units/unit-07/unit-07-raise10-ravi-r23.pdf (sha256 7753d78efebec60ffff899f33b5f79e3f796c5c15dac1cb6bbe3f093afa8756a,
   PatrickHand-only, produced by DONE PDF-RAISE10-U7-ravi-R23) honestly by >= min(pdf_raise_min 5, 79 - work) = 5 using consolidation plans/context/units/unit-07/consolidation-raise10-ravi-r23.json (gate
@@ -151,11 +151,11 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: noema-pipeline-next0855
+claimed_at: '2026-12-18T17:22:35+00:00'
+maker_run: noema-pipeline-next0855
 held_minutes: 0
-done_at: ''
+done_at: '2026-12-18T17:22:35+00:00'
 own_minutes: ''
 attempts: 2
 side: noema
@@ -215,8 +215,22 @@ history:
 - 2026-12-18T16:58:36+00:00 CLAIMABLE->CLAIMED by Learning-1147
 - 2026-12-18T17:20:30+00:00 CLAIMED->KILLED claim expiry Learning-1147 claimed 2026-12-18T16:58:36+00:00 no seal by kill_at 17:18:36Z output target absent fresh, partial work never merged
 - 2026-12-18T17:20:30+00:00 KILLED->CLAIMABLE inputs ready reactivate noema-pipeline-next0850 attempts 1->2 claim fields cleared cause claim-expiry, change main-pipeline execution next push within kill window (prepared seal pipeline-next0795 rise 5.95 renders read cold sole PatrickHand-Regular cover withheld), pair ravi-R25 DONE identical input_sha not duplicated, skill injected-body verified, sources 8/8 oid exact fresh, fresh head d4dc4cca scan 362 recent-round (1116 instances) movable Ravi seal 0 ravi no side_review 0 PENDING 2 WAKEUP R13 pair pass2-flagged CLAIMABLE 0 CLAIMED noema 1 this IN_REVIEW noema 1
+- '2026-12-18T17:22:35+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0855 fresh head 95275fd4 scan 362 recent-round (1116 instances) movable Ravi seal 0, pair ravi DONE, CLAIMABLE this pri7 reactivated after Learning claim expiry, identical input not duplicated, skill injected-body verified, sources 8/8 oid exact fresh'
+- '2026-12-18T17:22:35+00:00 CLAIMED->RUNNING second raise unit-07 frames page-2 source footers, clock page-3 one-clock footers, comic page-4 style footers, cover withheld p1; rise 5.95'
+- '2026-12-18T17:22:35+00:00 RUNNING->SUBMITTED output plans/context/units/unit-07/unit-07-raise10-noema-r25.pdf pdf_sha c2b2ed57aa05b1a5aadfc108f607b405fc06a4cf6ed34257cf0a5b88a872029d score_rise 5.95 checks maker/score/changes/note PASS locally (maker checker fixed f3780ed8) renders read cold sole PatrickHand-Regular'
+- '2026-12-18T17:22:35+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0855-review non-maker sample 5 claims 0 wrong renders viewed cold pair ravi-R25 DONE identical input, score_rise 5.95 recomputed frames 0.6->0.85 clock 0.85->0.95 comic 0.9->0.98, pdf_sha bound sole PatrickHand-Regular cover withheld, skill injected-body verified'
+side_review:
+  by: noema-pipeline-next0855-review
+  verdict: 'yes'
+  evidence: sample 5 claims 0 wrong renders viewed cold pair ravi-R25 DONE identical input_sha, score_rise 5.95 recomputed frames 0.6->0.85 clock 0.85->0.95 comic 0.9->0.98 work 71.0->76.95, pdf_sha c2b2ed57aa05b1a5aadfc108f607b405fc06a4cf6ed34257cf0a5b88a872029d bound sole PatrickHand-Regular embedded subset cover score withheld footers legible below plates, skill_sha a3dd52ee injected-body verified recomputed equal both copies
+  at: '2026-12-18T17:22:35+00:00'
+side_reviews:
+- by: noema-pipeline-next0855-review
+  verdict: 'yes'
+  at: '2026-12-18T17:22:35+00:00'
 kill_at: ''
 claimed_head: ''
+seal_output: plans/context/units/unit-07/unit-07-raise10-noema-r25.pdf
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
