@@ -16,3 +16,4 @@ HQ resp derivation | L×I=4
 - HQ pointer resp field nonexistent resp_bind exit 0 A-453 | L×I=6 (Context 0605)
 - resp_bind HQ resp derived canonical path not TEST resp path A-453 | L×I=6
 resp_bind HQ resp field must be stem-derived path not TEST resp path (1347) | L×I=6
+- a picked-none wake still needs a real PASS/FAIL exit with lesson line, never exit none with verification routed (1453/1456 resps, Production 1459) | L×I=6

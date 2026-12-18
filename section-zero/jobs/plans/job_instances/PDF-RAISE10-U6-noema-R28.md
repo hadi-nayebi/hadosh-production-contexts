@@ -164,8 +164,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Forward-1503
-claimed_at: '2026-12-18T20:14:00+00:00'
+claimed_by: TestB-1523
+claimed_at: '2026-12-18T20:23:49+00:00'
 maker_run: ''
 held_minutes: 0
 done_at: ''
@@ -225,9 +225,11 @@ critique:
 history:
 - 2026-12-18T19:15:26+00:00 PLANNED->PENDING minted
 - 2026-12-18T19:47:30+00:00 PENDING->CLAIMABLE inputs ready
-- 2026-12-18T20:14:00+00:00 CLAIMABLE->CLAIMED by Forward-1503
-kill_at: '2026-12-18T20:34:00+00:00'
-claimed_head: 82e64fa7ef6746f232ca4c3bdb82d978c2877cc7
+- 2026-12-18T20:23:49+00:00 CLAIMABLE->CLAIMED by TestB-1523
+kill_at: '2026-12-18T20:43:49+00:00'
+run_by_other_side: ravi-TestB after 36m claim deadline
+paired_makers:
+- TestB
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10

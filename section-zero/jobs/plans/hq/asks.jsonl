@@ -6175,3 +6175,54 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T19:59:37Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T20:01:55Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T20:01:55Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T20:04:15Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "growth", "ts": "2026-12-18T20:04:16Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T20:04:25Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T20:04:26Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T20:04:53Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-18T20:04:53Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T20:05:23Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T20:05:23Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T20:08:34Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T20:08:35Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T20:08:41Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T20:08:42Z"}
+{"ev": "add", "id": "A-986", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "allocation", "what": "pusher death restart delayed by REST_BLOCK_UNTIL: watchdog held 14:16-14:21 while queue waited; watchdog restart must bypass REST block for local process restart (no GitHub call) with planted test", "evidence": "manifesto15 worker C: pusher dead 14:16:32-14:21:46, watchdog 15s retries held by REST_BLOCK_UNTIL 14:21:34, queue peaked 13", "concept": "C201", "ts": "2026-12-18T20:09:04Z"}
+{"ev": "add", "id": "A-987", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "truth", "what": "redo instance must not inherit critique stamps predating its mint: PANEL-IMAGE noema REG11-R minted 14:26 carries pass-2 14:12 and picker counts it ready; gate in mint/pickable_state with planted test", "evidence": "manifesto15 worker A: REG11-R mint 14:26, inherited pass-2 14:12, ready counted", "concept": "C442", "ts": "2026-12-18T20:09:05Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T20:09:45Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T20:09:46Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T20:11:53Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T20:11:54Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T20:12:18Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T20:12:18Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T20:14:37Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T20:14:38Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T20:14:56Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T20:15:13Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T20:15:14Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T20:15:22Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T20:15:23Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T20:15:42Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-18T20:15:43Z"}
+{"ev": "add", "id": "A-988", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "allocation", "what": "S1/S2/S6/S7 red claimable r0/n2 run 3 review 3, wait 27m vs work 10m, landing queue 15 paused remaining 0: side-review RAISE10 U6-ravi-R28, cross-review WAKEUP-noema-R14, mint owed LANE-RESPOND/APPLY/FINAL100/STAMP80/UNIT-PDF copies both sides in parallel, drain landing queue without freezing streams, close or answer designs D31/D51/D52", "evidence": "compute 15:01 git 82e64fa7ef stars55 both sources grad9 held39 blocked0 escalated0 reservoir51 picked9/60m 5/15m run3 review3 queue15; n-2961..n-2967 pass2/cross-review, R28 no side_review; check_types 0 defects, producer 0 orphans, A-437 clean", "concept": "C236", "ts": "2026-12-18T20:15:55Z"}
+{"ev": "add", "id": "A-989", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main replies cite no/pending r-note this window (SPRINT ~15:03, minute 15:06/15:12, MANIFESTO 15:11); cite post-delivery r-id naming job; n-2962..n-2966 unanswered by name, pusher queue15 rate-limited", "evidence": "main chat seq137149 sprint, seq137209/137323 minute, seq137279 manifesto no visible noema citation; r-2266..r-2271 sent unnamed in chat, r-2270/r-2271 name no n-2962..2966; gitq LOG 15:12 queue15 rate limit", "concept": "C266", "ts": "2026-12-18T20:16:23Z"}
+{"ev": "add", "id": "A-990", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "fix PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R target_files conditional mask/overlay-spec/overlay-record (1505 stamp refused A-747) and land its side-review stamp so ravi cross-review can close it; fresh git still CLAIMED TestB-1501 vs local IN_REVIEW", "evidence": "Production 1514 lane_wake exit4 review offered REG11-R; local IN_REVIEW claimed TestB-1501, fresh 82e64fa7ef CLAIMED; 1505 resp stamp refused target_files missing mask/overlay; A-747 not in 183 open asks for this job", "concept": "C314", "ts": "2026-12-18T20:16:54Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T20:17:28Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T20:17:38Z"}
+{"ev": "add", "id": "A-991", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "truth", "what": "REG11-R instance composition_ref_sha 263ee387 stale vs brief/provenance a2e3b609; mint/redo copy must refresh source pins or check must bind instance pin", "evidence": "Context 1514 sha256 brief a2e3b6094c6b, provenance composition_ref_sha a2e3b609, instance fill 263ee3875354, checks 5/5 pass despite mismatch", "concept": "NEW:composition-ref-sha-pin", "ts": "2026-12-18T20:17:55Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T20:18:17Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-18T20:18:18Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T20:19:16Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T20:19:16Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-18T20:19:19Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T20:20:47Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T20:20:47Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T20:21:17Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T20:21:17Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T20:22:28Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T20:22:29Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T20:23:31Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T20:23:31Z"}
+{"ev": "add", "id": "A-992", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "truth", "what": "PDF-RAISE10 class-fix check must refuse caption-only raise leaving P1-P10 panel codes, typed captions describing large letters instead of hand-lettered balloons, daylight panels and near-empty voids", "evidence": "Context 1521 PDF-RAISE10-U6-ravi-R28 checks 5/5 exit0 rise4.65, rendered p2-p4 P1-P10 codes remain, Large letters only in typed captions, P6/P7/P9 bright daylight, P8 near-empty dark voids", "concept": "C318", "ts": "2026-12-18T20:24:34Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T20:25:17Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T20:25:17Z"}

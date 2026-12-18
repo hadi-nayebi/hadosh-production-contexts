@@ -237,7 +237,10 @@ def write_rest_block(code, res, reset, now=None, path=None):
     """RESTBLOCK-1345 (2026-12-17 13:38: pusher_supervise restarted the paused loop 19 min into a
     403 'API rate limit exceeded' block; the new loop's /rate_limit read said 4697 left, so it called
     GitHub again and got the same 403). Only a 403/429 whose body names a rate limit (or any 429)
-    writes the block; the supervisor refuses to start a loop until it passes. Epoch, plain text."""
+    writes the block; cycle() refuses every GitHub call until it passes (A-986: the
+    supervisor/watchdog still starts the loop locally -- heartbeat, in-flight recovery,
+    queue kept -- so a dead pusher is never held down by the block; only REST waits).
+    Epoch, plain text."""
     now = now or time.time()
     body = str(res).lower()
     if not (code == 429 or 'rate limit' in body or 'secondary rate' in body or 'abuse' in body):
@@ -249,6 +252,16 @@ def write_rest_block(code, res, reset, now=None, path=None):
     return until
 
 
+def rest_block_until(now=None, path=None):
+    """A-986: epoch until which REST calls are refused, 0 when no live block.
+    Missing/garbage/past file = no block (a corrupt stamp must not stall landing)."""
+    try:
+        until = int(open(path or REST_BLOCK).read().strip())
+    except (OSError, ValueError):
+        return 0
+    return until if until > (now or time.time()) else 0
+
+
 def selftest_rest_block():
     import tempfile
     d = tempfile.mkdtemp(prefix='restblock-'); f = d + '/R'; now = 1_000_000
@@ -258,8 +271,36 @@ def selftest_rest_block():
     c2 = write_rest_block(403, {'message': 'Resource not accessible by integration'}, now + 2500, now, f) is None \
         and not os.path.exists(f)
     c3 = write_rest_block(429, {}, None, now, f) == now + 600
-    ok = c1 and c2 and c3
-    print('selftest-rest-block', 'PASS' if ok else 'FAIL', c1, c2, c3)
+    # A-986 plant: live block read back; past/garbage/missing = no block.
+    c4 = rest_block_until(now, f) == now + 600 and rest_block_until(now + 601, f) == 0
+    open(f, 'w').write('garbage\n')
+    c4 = c4 and rest_block_until(now, f) == 0 and rest_block_until(now, d + '/missing') == 0
+    # A-986 plant: cycle() under a live block makes NO GitHub call (the watchdog
+    # may restart the loop locally; REST still waits) and keeps the queue.
+    open(f, 'w').write(f'{int(time.time()) + 600}\n')
+    g = globals(); saved = {k: g.get(k) for k in
+                            ('REST_BLOCK', 'TRANSPORT', 'load_state', 'save_state', 'log_line', 'gh_call_retry')}
+    saved_depth = gitq.depth; logs = []
+    try:
+        g['REST_BLOCK'] = f; g['TRANSPORT'] = 'hybrid'
+        g['load_state'] = lambda: {}
+        g['save_state'] = lambda s: logs.append(('saved', s.get('paused_until')))
+        g['log_line'] = logs.append
+        def _no_github(*a, **k): raise AssertionError('GitHub called under REST_BLOCK')
+        g['gh_call_retry'] = _no_github
+        gitq.depth = lambda: 13
+        msg = cycle()
+        c5 = msg.startswith('PAUSED REST_BLOCK') and 'queue 13' in msg \
+            and any(isinstance(x, tuple) and x[1] > time.time() for x in logs)
+    except AssertionError:
+        c5 = False
+    finally:
+        for k, v in saved.items():
+            if v is None: g.pop(k, None)
+            else: g[k] = v
+        gitq.depth = saved_depth
+    ok = c1 and c2 and c3 and c4 and c5
+    print('selftest-rest-block', 'PASS' if ok else 'FAIL', c1, c2, c3, c4, c5)
     return 0 if ok else 1
 
 
@@ -2005,6 +2046,20 @@ def land(api, head, base_tree, items, msg):
 def cycle(dry=False):
     st = load_state()
     if os.path.exists(STOP) and not dry: return 'stopped (STOP file present)'
+    # A-986 (2026-12-18 14:16-14:21: pusher dead, watchdog restart held by
+    # REST_BLOCK_UNTIL, queue peaked 13): the block gates REST calls, never the
+    # local process. A restarted loop heartbeats and recovers in-flight entries
+    # at once; cycle() refuses every GitHub call (even the free /rate_limit)
+    # until the block passes, so the restart cannot re-hit or extend it.
+    # Pure-git transport spends no REST, so it is exempt.
+    if not dry and globals().get('TRANSPORT', 'rest') != 'git':
+        until = rest_block_until()
+        if until:
+            st['rl'] = {'remaining': 0, 'reset': until, 'at': time.time()}
+            st['paused_until'] = until; save_state(st)
+            msg = (f'PAUSED REST_BLOCK until '
+                   f'{datetime.datetime.fromtimestamp(until, NY):%H:%M:%S} | queue {gitq.depth()}')
+            log_line(msg); return msg
     if dry:
         remaining, reset = 5000, 0
     else:
@@ -2456,6 +2511,10 @@ def main(a):
                 end = time.time() + wait
                 while time.time() < end:                    # idle: local queue check every 60 s, no API
                     time.sleep(min(IDLE_TICK, max(1, end - time.time())))
+                    # A-986: a REST_BLOCK/pause wait can exceed the watchdog's
+                    # 1200s heartbeat bound; heartbeat through the wait so the
+                    # watchdog never kill-restarts a correctly paused loop.
+                    open(HID + 'heartbeat', 'w').write(now_ny().isoformat())
                     if why.startswith('idle') and gitq.depth() > 0: break
                 continue
             wait = max(5, every - (time.time() - t0))
