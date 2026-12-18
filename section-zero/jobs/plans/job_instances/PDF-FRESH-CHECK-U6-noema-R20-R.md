@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-noema-R20-R
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: KILLED
 held_on: ''
 objective: 'PDF-FRESH-CHECK star-farm round R20 v12, noema side, unit-06: independently score the RAISE10-raised unit-06 PDF plans/context/units/unit-06/unit-06-raise10-ravi-r5.pdf (sha256 defb3b2bfe5c6a392078f8ec495fcf7cbad6931f3de9aca90b68c5ecd6700d6a,
   made by PDF-RAISE10-U6-ravi-R5 DONE from PDF-ASSEMBLE-U6-ravi-REG3 with raised captions; no fresh_status exists for this sha). Aspect: does the raise really lift the unit to raw >=80 — judge the new beat/movement
@@ -197,12 +197,14 @@ history:
   executes oldest-first
 - 2026-12-18T04:20:06+00:00 KILLED->CLAIMABLE reactivated by noema-pipeline-next2330 inputs unchanged
 - 2026-12-18T04:25:00+00:00 CLAIMABLE->CLAIMED by Execute-2321
+- 2026-12-18T05:39:16+00:00 CLAIMED->KILLED passed kill_at 2026-12-18T04:45:00+00:00 (20 min)
 claimed_by: Execute-2321
 claimed_at: '2026-12-18T04:25:00+00:00'
 kill_at: '2026-12-18T04:45:00+00:00'
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+killed_count: 1
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

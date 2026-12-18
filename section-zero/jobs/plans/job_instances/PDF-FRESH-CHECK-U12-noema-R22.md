@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U12-noema-R22
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: KILLED
 held_on: ''
 objective: 'PDF-FRESH-CHECK v11 round 22, real owed work: unit-12 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf (sha256 a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd)
   independently score against transcript/visual/structure standards. Same input both sides. Aspect: keyword recall without transcript. Test output not accepted into production (accept_output false). Minted
@@ -158,11 +158,13 @@ history:
 - 2026-12-17T18:44:00+00:00 PLANNED->PENDING minted
 - 2026-12-17T18:44:00+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-18T04:26:56+00:00 CLAIMABLE->CLAIMED by Learning-2307
+- 2026-12-18T05:39:16+00:00 CLAIMED->KILLED passed kill_at 2026-12-18T04:46:56+00:00 (20 min)
 kill_at: '2026-12-18T04:46:56+00:00'
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: 0d2ded231840e7cedb4200c6ebebef427836802e
+killed_count: 1
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

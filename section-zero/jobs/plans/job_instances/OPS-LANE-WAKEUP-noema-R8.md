@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R8
 type_version: 15
-lifecycle: CLAIMED
+lifecycle: KILLED
 held_on: ''
 objective: 'Test round R8 OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of the named lane runs as this test instance; report judged against git. Aspect this round: second test lane each
   side (Ravi TestB, Noema Forward) under the named-lane binding (watchdog0500/A-291 fix in lane_wake): the instance is claimed only by its own named lane, report_file sits in that lane folder and deliverable
@@ -161,8 +161,10 @@ history:
   executes oldest-first
 - 2026-12-18T04:20:06+00:00 KILLED->CLAIMABLE reactivated by noema-pipeline-next2330 inputs unchanged
 - 2026-12-18T04:39:40+00:00 CLAIMABLE->CLAIMED by Forward-2330
+- 2026-12-18T05:39:14+00:00 CLAIMED->KILLED passed kill_at 2026-12-18T04:59:40+00:00 (20 min)
 claimed_head: 84cdaf6fe123c58ae73cdd2124a4da99484ea995
 kill_at: '2026-12-18T04:59:40+00:00'
+killed_count: 1
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions

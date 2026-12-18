@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R7
 type_version: 15
-lifecycle: CLAIMED
+lifecycle: KILLED
 held_on: ''
 objective: 'Test round R7 OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of Execute runs as this test instance; report judged against git. Aspect this round: first clean WAKEUP round after
   the BADYAML batch (open R3/R5/R6 copies unparseable, deleted W1DEL-1557a under Hadi 14:52 batch-flaw rule); minted from the type file so front matter round-trips through jobs.read, never cloned from a
@@ -152,7 +152,9 @@ critique:
 history:
 - 2026-12-17T21:03:55+00:00 PLANNED->PENDING minted
 - 2026-12-18T02:10:15+00:00 CLAIMABLE->CLAIMED by Execute-2058
+- 2026-12-18T05:39:14+00:00 CLAIMED->KILLED passed kill_at 2026-12-18T02:30:15+00:00 (20 min)
 kill_at: '2026-12-18T02:30:15+00:00'
+killed_count: 1
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions
