@@ -4655,3 +4655,7 @@
 {"ev": "add", "id": "A-759", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0433 resp: exit none, no lesson/diagnosis, a1-a4 routed Ravi-main while R39+R38+REG17+SEG-DRAFT-U7S1 stayed SUBMITTED; stamp offered cross-reviews (R39/R38 checks GREEN, REG17 context_pack cite-root FAIL, SEG-DRAFT balloons check FAIL), reissue exit pass+lesson or fail+diagnosis, gates exit 0", "evidence": "Production 0435 lane_wake exit3 Review instead R39/R38/REG17/SEG-DRAFT-U7S1 all SUBMITTED; 20261218-0433-resp.md exit: none a1-a4 routed; same class A-744/A-745/A-750/A-753/A-755/A-756/A-757", "concept": "C407", "ts": "2026-12-18T09:40:24Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T09:41:47Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T09:41:48Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T09:42:34Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T09:42:34Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T09:42:53Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T09:43:08Z"}
