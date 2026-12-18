@@ -1,0 +1,56 @@
+session_id: 17538a73-6d86-426e-afe2-703e49ab5f41
+15:23:29 step 1 RUN grep -m1 '^version:' plans/job_types/ops/OPS-LANE-WAKEUP.md
+15:23:29 step 1 EXIT 0 version: 15
+15:23:29 step 2 RUN bash -c "cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%H %ci %s' FETCH_HEAD"
+15:23:31 step 2 EXIT 0 d716e43129fb550f884bd01711d196af43af2f86 2026-12-18 15:16:07 -0500 Forward-1503 claim PDF-RAISE10-U6-noema-R28
+15:23:31 step 3 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py seen --job sz-testb-lane-tldr
+15:23:31 step 3 EXIT 0 seen
+15:23:31 step 4 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py open --job sz-testb-lane-tldr | head -20
+15:23:31 step 4 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exit4 NO
+15:23:31 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+15:23:31 step 5 EXIT 0 growth
+15:23:42 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1523 --side ravi --claim
+15:24:05 step 6 EXIT 0 kill-scan undecided PDF-RAISE10-U7-noema-R29: side=noema scanner side=ravi past kill_at 2026-12-18T20:19:47+00:00 — owner side kills its own (r-1294)
+15:24:27 step 7 RUN cat plans/job_instances/PDF-RAISE10-U6-noema-R28.md
+15:24:27 step 7 EXIT 0 ---
+15:24:27 step 8 RUN ls -l plans/context/units/unit-06/ | tail -40; cat plans/job_instances/PDF-RAISE10-U6-ravi-R28.files/submit.md 2>/dev/null; grep -E '^(lifecycle|claimed_by|target_files)' -A2 plans/job_instances/PDF-RAISE10-U6-ravi-R28.md | head -40
+15:24:27 step 8 EXIT 0 drwxrws--- 1 root nogroup      944 Dec 13 20:55 panels_v4
+15:24:40 step 9 RUN ls plans/context/units/unit-06/*r28* plans/context/units/unit-06/RAISE10_*ravi-r28* 2>/dev/null; cat plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r28.md; echo ---BUILDLOG---; cat plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r28.build.log
+15:24:40 step 9 EXIT 0 plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r28.build.log
+15:24:40 step 10 RUN python3 -c "import json; d=json.load(open('plans/context/units/unit-06/consolidation_v5.json')); print(json.dumps(d,indent=1)[:6000])"
+15:24:40 step 10 EXIT 0 {
+15:24:40 step 11 RUN head -c 3000 plans/job_types/_later/PDF-RAISE10.md; echo; head -n 30 plans/hq/lane_wakeup/TestB/20261218-1452.md; head -n 40 plans/hq/lane_wakeup/TestB/20261218-1452-resp.md
+15:24:40 step 11 EXIT 0 # PDF-RAISE10 — DO LATER findings
+15:24:53 step 12 RUN python3 - <<'PY'\nimport json\nfor p in ['plans/context/units/unit-06/consolidation_v5.json','plans/context/units/unit-06/consolidation-raise10-ravi-r28.json']:\n d=json.load(open(p)); print(p, [(i['id'],i['done']) for i in d['items']])\nPY
+15:24:53 step 12 EXIT 2 /bin/sh: 1: Syntax error: "(" unexpected
+15:24:53 step 13 RUN python3 plans/core/pdf/build_unit_pdf.py --help; ls plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/; cat plans/job_instances/PDF-RAISE10-U6-noema-R28.files/neighbours.txt
+15:24:53 step 13 EXIT 0 usage: build_unit_pdf.py [-h] [--instance INSTANCE] [--out-dir OUT_DIR]
+15:24:53 step 14 RUN for f in plans/context/units/unit-06/HADI_FEEDBACK_*.md; do echo ==$f; head -c 1200 $f; echo; done
+15:24:53 step 14 EXIT 0 ==plans/context/units/unit-06/HADI_FEEDBACK_20261214-1426.md
+15:25:19 step 15 RUN grep -rn '389.6' plans/context/units/unit-06/ --include='*.json' --include='*.md' | head
+15:25:20 step 15 EXIT 0 plans/context/units/unit-06/groundtruth/words.json:371:"t0": 389.6,
+15:25:20 step 16 RUN python3 -c "import json; a=json.load(open('plans/context/units/unit-06/consolidation_v5.json')); b=json.load(open('plans/context/units/unit-06/consolidation-raise10-ravi-r28.json')); print([(i['id'],i['done']) for i in a['items']]); print([(i['id'],i['done']) for i in b['items']])"
+15:25:20 step 16 EXIT 0 [('frames', 1.0), ('words', 1.0), ('fresh_check', 0.5), ('description', 0.93), ('clock', 0.9), ('comic', 0.76), ('collage', 1.0), ('noema', 0.0), ('transcript', 1.0), ('approval', 0.0)]
+15:25:56 step 17 RUN python3 ~/workspace/scratch/testb1523-make.py
+15:25:56 step 17 EXIT 0 captions+consolidation+raise written
+15:25:56 step 18 RUN mkdir -p ~/workspace/scratch/testb1523/out && python3 plans/core/pdf/build_unit_pdf.py --instance PDF-ASSEMBLE-U6-ravi-REG6 --out-dir /home/hatch/workspace/scratch/testb1523/out --captions /home/hatch/workspace/scratch/testb1523-captions.json --log plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-noema-r28.build.log && ls -l ~/workspace/scratch/testb1523/out && cat plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-noema-r28.build.log
+15:26:05 step 18 EXIT 1 pdf /home/hatch/workspace/scratch/testb1523/out/unit-06.pdf sha 010a726d29e3efcc44860c6e20213b4f114758a420235cfac82c8b713e8ebc0c log plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d2049
+15:26:30 step 19 RUN cat plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-noema-r28.build.log && cp ~/workspace/scratch/testb1523/out/unit-06.pdf plans/context/units/unit-06/unit-06-raise10-noema-r28.pdf && sha256sum plans/context/units/unit-06/unit-06-raise10-noema-r28.pdf && pdftotext plans/context/units/unit-06/unit-06-raise10-noema-r28.pdf - | grep -c 'B0' ; pdftotext plans/context/units/unit-06/unit-06-raise10-noema-r28.pdf - | head -50
+15:26:30 step 19 EXIT 0 command: plans/core/pdf/build_unit_pdf.py --instance PDF-ASSEMBLE-U6-ravi-REG6 --out-dir /home/hatch/workspace/scratch/testb1523/out --captions /home/hatch/workspace/scratch/testb1523-captions.json
+15:26:37 step 20 RUN mkdir -p plans/job_instances/PDF-RAISE10-U6-noema-R28.files && printf 'instance: PDF-RAISE10-U6-noema-R28\nresult: submitted\nscore_rise: 4.65\n' > plans/job_instances/PDF-RAISE10-U6-noema-R28.files/submit.md && cat plans/job_instances/PDF-RAISE10-U6-noema-R28.files/submit.md
+15:26:37 step 20 EXIT 0 instance: PDF-RAISE10-U6-noema-R28
+15:26:37 step 21 RUN python3 plans/core/jobs/jobs.py run-checks PDF-RAISE10-U6-noema-R28
+15:27:03 step 21 EXIT 0 check gate exit 0
+15:27:08 step 22 RUN pdftoppm -png -r 60 -f 2 -l 2 plans/context/units/unit-06/unit-06-raise10-noema-r28.pdf ~/workspace/scratch/testb1523/p && ls ~/workspace/scratch/testb1523/
+15:27:09 step 22 EXIT 0 out
+15:27:21 step 23 RUN python3 plans/core/jobs/jobs.py seal PDF-RAISE10-U6-noema-R28 --output plans/context/units/unit-06/unit-06-raise10-noema-r28.pdf --by TestB-1523
+15:27:22 step 23 EXIT 0 PDF-RAISE10-U6-noema-R28 Test round R28 PDF-RAISE10 v10 (accept_output false): CONFIRMATION round (5/5 stars, graduation 9/101 blocked until a lane-pair confirmation runs) and U6-first class-fix pair 
+15:27:22 step 24 RUN grep -m1 '^lifecycle:' plans/job_instances/PDF-RAISE10-U6-noema-R28.md; date '+%H:%M:%S'; python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb1523-asks.txt; wc -l ~/workspace/scratch/testb1523-asks.txt; grep -E 'A-921|A-985' ~/workspace/scratch/testb1523-asks.txt | head
+15:27:23 step 24 EXIT 0 lifecycle: SUBMITTED
+15:27:55 DECIDE D64 other-side claim accepted from picker; own captions authored distinct from ravi copy, split comic .94 description 1.0 clock .99 = +4.65 to cap 79
+15:28:03 step 25 RUN python3 plans/context/jobcommit.py TLDR-B1523 'TestB wakeup 1523 PDF-RAISE10-U6-noema-R28 submitted' --files plans/job_instances/PDF-RAISE10-U6-noema-R28.md plans/context/units/unit-06/unit-06-raise10-noema-r28.pdf plans/context/units/unit-06/consolidation-raise10-noema-r28.json plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-noema-r28.md plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-noema-r28.build.log plans/job_instances/PDF-RAISE10-U6-noema-R28.files/submit.md plans/job_instances/PDF-RAISE10-U6-noema-R28.files/neighbours.txt plans/hq/lane_wakeup/TestB/20261218-1523.md plans/hq/lane_wakeup/TestB/20261218-1523.session.log plans/hq/asks.jsonl --author ravi
+15:28:03 step 25 EXIT 29 jobcommit: REFUSED TLDR-B1523 - binary/non-UTF8 --files entry context/units/unit-06/unit-06-raise10-noema-r28.pdf (non-UTF8 at byte 10): the pusher binary route carries only job_instances/<id>/ output
+15:28:12 step 26 RUN mkdir -p plans/job_instances/PDF-RAISE10-U6-noema-R28 && cp plans/context/units/unit-06/unit-06-raise10-noema-r28.pdf plans/job_instances/PDF-RAISE10-U6-noema-R28/unit-06-raise10-noema-r28.pdf && sha256sum plans/job_instances/PDF-RAISE10-U6-noema-R28/unit-06-raise10-noema-r28.pdf
+15:28:12 step 26 EXIT 0 010a726d29e3efcc44860c6e20213b4f114758a420235cfac82c8b713e8ebc0c  plans/job_instances/PDF-RAISE10-U6-noema-R28/unit-06-raise10-noema-r28.pdf
+15:28:20 step 27 RUN python3 plans/context/jobcommit.py TLDR-B1523 'TestB wakeup 1523 PDF-RAISE10-U6-noema-R28 submitted' --files plans/job_instances/PDF-RAISE10-U6-noema-R28.md plans/job_instances/PDF-RAISE10-U6-noema-R28/unit-06-raise10-noema-r28.pdf plans/context/units/unit-06/consolidation-raise10-noema-r28.json plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-noema-r28.md plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-noema-r28.build.log plans/job_instances/PDF-RAISE10-U6-noema-R28.files/submit.md plans/job_instances/PDF-RAISE10-U6-noema-R28.files/neighbours.txt plans/hq/lane_wakeup/TestB/20261218-1523.md plans/hq/lane_wakeup/TestB/20261218-1523.session.log plans/hq/asks.jsonl --author ravi
+15:28:23 step 27 EXIT 0 2026-12-18 15:28:23 QUEUED TLDR-B1523 report/done: TestB wakeup 1523 PDF-RAISE10-U6-noema-R28 submitted (11 files, depth 2)

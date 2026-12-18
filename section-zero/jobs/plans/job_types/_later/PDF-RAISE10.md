@@ -15,3 +15,4 @@ experience: minor | type: PDF-RAISE10 | build-log captions override not in targe
 - captions override in scratch not target_files, RAISE10 build not rerunnable from git A-360 | L×I=6
 - captions override in worker scratch not target_files build not rerunnable A-360 | L×I=6 (Context 0524)
 readers check globbing exit1 bound to H-PDF-READER-PIN not instance defect Context 0747 | L×I=6
+checks pass while class checklist unmet visually, panel codes and typed captions survive | L×I=6

@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S4-ravi-REG18
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG18 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-11 S4 (panels P9,P10,P11; beats B097, B097.1+B097.2 consolidated on P10, B097.3) from DONE PDF-SEGMENT-U11-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-11 S4 (earlier unit-11:
@@ -105,8 +105,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-1527
+claimed_at: '2026-12-18T20:28:08+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -141,19 +141,28 @@ critique:
   by: mint1450
   at: '2026-12-18T19:58:41+00:00'
   verdict: clean
-  note: 'pass1 mint1450, 2 critique iterations: iteration1 rejected U6S2 (pdf_checks segments FAIL beats B056/B066 missing; only unit-11 PROD plan PASSes) and fixed stale input_space closing-single-panel + standards_ids missing V45 (current STANDARDS 02ed877b) before mint; iteration2 minted PENDING both copies, mint_critique audit p0 clean both, identical input_sha 501e5161 objective/source/scope/type_version12/priority10/run_kind/segment_index4/prev S3/standards_ids/skill_sha 80910dfc/deps SEGMENT-U11-ravi-PROD DONE + SEG-CONTEXT-U11S3-ravi-PROD DONE, source pins 3/3 rehashed current (segments 633a678c transcript c3276094 standards 02ed877b), S4 panels P9/P10(B097.1+B097.2)/P11 never test/regression (S3 REG9 S5 REG16 S6 REG17), deliverable check --segment S4 --segment-index 4 --prev-segment S3, targets side-disjoint absent, held_on empty, builder lane; pass2 owed noema non-minting side before CLAIMABLE'
+  note: 'pass1 mint1450, 2 critique iterations: iteration1 rejected U6S2 (pdf_checks segments FAIL beats B056/B066 missing; only unit-11 PROD plan PASSes) and fixed stale input_space closing-single-panel
+    + standards_ids missing V45 (current STANDARDS 02ed877b) before mint; iteration2 minted PENDING both copies, mint_critique audit p0 clean both, identical input_sha 501e5161 objective/source/scope/type_version12/priority10/run_kind/segment_index4/prev
+    S3/standards_ids/skill_sha 80910dfc/deps SEGMENT-U11-ravi-PROD DONE + SEG-CONTEXT-U11S3-ravi-PROD DONE, source pins 3/3 rehashed current (segments 633a678c transcript c3276094 standards 02ed877b), S4
+    panels P9/P10(B097.1+B097.2)/P11 never test/regression (S3 REG9 S5 REG16 S6 REG17), deliverable check --segment S4 --segment-index 4 --prev-segment S3, targets side-disjoint absent, held_on empty, builder
+    lane; pass2 owed noema non-minting side before CLAIMABLE'
   side: ravi
 - pass: 2
   by: noema-antistall1508
   at: '2026-12-18T20:21:21+00:00'
   verdict: clean
-  note: 'pass2 noema-antistall1508 targeted CLEAN: PDF-SEG-CONTEXT-U11S4-ravi-REG18 pri10 v12 ravi-minted regression S4; identical input_sha 501e5161f921 both copies same objective/source/scope/type_version/priority/run_kind/skill_path segment_index4 prev S3 standards T1-T4 V1-V45 body sha256 a211737d equal, source pins 3/3 oid exact fresh (segments 633a678c transcript c3276094 STANDARDS.draft 02ed877b current), deps PDF-SEGMENT-U11-ravi-PROD DONE + PDF-SEG-CONTEXT-U11S3-ravi-PROD DONE, target_files incl own instance+context_pack+submit side-disjoint absent outputs, held_on empty, pass1 clean both, no MISSING, skill_sha 80910dfc sha256 skill file recomputed equal both copies; PENDING->CLAIMABLE'
+  note: 'pass2 noema-antistall1508 targeted CLEAN: PDF-SEG-CONTEXT-U11S4-ravi-REG18 pri10 v12 ravi-minted regression S4; identical input_sha 501e5161f921 both copies same objective/source/scope/type_version/priority/run_kind/skill_path
+    segment_index4 prev S3 standards T1-T4 V1-V45 body sha256 a211737d equal, source pins 3/3 oid exact fresh (segments 633a678c transcript c3276094 STANDARDS.draft 02ed877b current), deps PDF-SEGMENT-U11-ravi-PROD
+    DONE + PDF-SEG-CONTEXT-U11S3-ravi-PROD DONE, target_files incl own instance+context_pack+submit side-disjoint absent outputs, held_on empty, pass1 clean both, no MISSING, skill_sha 80910dfc sha256 skill
+    file recomputed equal both copies; PENDING->CLAIMABLE'
   side: noema
 history:
 - 2026-12-18T19:58:05+00:00 PLANNED->PENDING minted
 - 2026-12-18T20:21:21+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall1508
+- 2026-12-18T20:28:08+00:00 CLAIMABLE->CLAIMED by Context-1527
 maker_run: ''
 held_since: ''
+kill_at: '2026-12-18T20:48:08+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
