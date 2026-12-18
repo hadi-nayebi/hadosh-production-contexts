@@ -4797,3 +4797,12 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T10:41:27Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T10:41:28Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T10:42:49Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T10:45:55Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T10:45:55Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T10:46:14Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "communication", "ts": "2026-12-18T10:46:15Z"}
+{"ev": "add", "id": "A-782", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main blocks cite pending worker note 4x this window; cite post-delivery r-id naming job", "evidence": "LIAISON05:17 seq127093, SPRINT05:25 seq127229, DASHBOARD05:42 seq127460, SPEC-GAP05:44 seq127474 all noema: pending worker note; r-2182..2184 exist unnamed in chat; n-2837..2839 unanswered", "concept": "C266", "ts": "2026-12-18T10:47:20Z"}
+{"ev": "add", "id": "A-783", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side SUBMITTED write outside seal/kill-scan/unkill; write() now refuses seal-mark-less SUBMITTED (GAPS-0536)", "evidence": "LIFECYCLE_GAPS row40; census 1073 SUBMITTED2/2 marked; jobs selftest 668/668", "concept": "C114", "ts": "2026-12-18T10:47:27Z"}
+{"ev": "add", "id": "A-784", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py+side_review.py GAPS-0536 seal-mark gate (copy scratch/gaps/*.gaps0536, selftest 668/668) when jobs-engine work-claim frees; lock in same manifest", "evidence": "LIFECYCLE_GAPS row40; gate in local tree; GAPS-0436 gate absent fresh git e7e271b70b", "concept": "C114", "ts": "2026-12-18T10:47:27Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T10:47:57Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-18T10:47:58Z"}

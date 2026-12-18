@@ -2,3 +2,8 @@ session_id: reviews-agent-20261218-0540-b2
 step 1 RUN respond 0540
 step 1 EXIT 0
 DECIDE blocked
+05:44:00 step 2 RUN jobs.py review PDF-SEG-DRAFT-U7S1-noema-REG1 --by ravi-testb-agent --verdict yes
+05:44:00 step 2 EXIT 1 refused no side_review yes stamp A-732
+05:44:30 step 3 RUN team_post end-of-run re 20261218-0540; tts voice note; hq_append testb-0540
+05:45:30 step 3 EXIT 0 team_post testb-20261218-0544 hq testb-0540 voice ravi-20261218-0544-testb-0540.mp3
+DECIDE blocked escalated Ravi-main A-752, no duplicate asks A-153/A-720 kept
