@@ -28,3 +28,5 @@ icon cluster blank surface | L×I=6
 Context 1854 approved-panel overlay ink box clipped SPEED up-arrow glyph; widen label ink box and threshold before compositing, then view final at full size | L×I=6 | run_evidence: PDF-PANEL-IMAGE-u4p2-P4-noema-CAL2
 - unreadable fm scan | L×I=4
 composition check vacuous for draft_brief, truth rests on visual review only | L×I=6
+mint_critique audit must verify sha pins are sha256 of file bytes, not git oids: REG12 audit clean with composition_ref_sha 263ee387/standards_sha 02ed877b git oids vs sha256 a2e3b609/f7d81770 | L×I=9 | run_evidence: PDF-PANEL-IMAGE-U6S1P1-noema-REG12 Context1643
+OWNER-REQUEST mint_critique audit clean verdict misses git-oid sha pins, audit must hash file bytes | L×I=9 | run_evidence: PDF-PANEL-IMAGE-U6S1P1-noema-REG12 Context1643

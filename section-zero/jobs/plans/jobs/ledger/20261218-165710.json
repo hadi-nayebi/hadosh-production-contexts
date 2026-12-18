@@ -1,0 +1,21 @@
+[
+ {
+  "job_id": "TLDR-1643r",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/Context/20261218-1643-resp.session.log",
+   "job_types/_later/PDF-PANEL-IMAGE.md",
+   "jobs/ctx/TLDR-1643r.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 1643 resp critique REG12 flagged blocked gate",
+  "enqueued_at": 1797630823.5539854
+ }
+]
