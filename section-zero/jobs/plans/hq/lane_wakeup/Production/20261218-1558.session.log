@@ -1,0 +1,16 @@
+session_id: prod-20261218-1558-9c31a7e2
+15:57:48 step 1 RUN ls plans/hq/lane_wakeup/Production/ + read plans/job_types/ops/OPS-LANE-WAKEUP.md v15 + MULTITASKING.md
+15:57:48 step 1 EXIT 0 previous wake 1555 present
+15:58:12 step 2 RUN cat 20261218-1555.md + 20261218-1555-resp.md + 20261218-1552-resp.md
+15:58:20 step 2 EXIT 0 1555 picked none caught up, resp present, REG11-R blocked A-990, resp-debt 3
+15:58:22 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+15:58:25 step 3 EXIT 0 fresh head 8a6beb7d04 batch 15:58:19
+15:58:30 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; asks.py open; asks.py lens --next
+15:58:31 step 4 EXIT 0 seen, 184 open asks, lens growth
+15:58:52 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1558 --side ravi --run-kind production --claim
+15:58:58 step 5 EXIT 3 NONE claimable, review offered PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R only, resp-debt 3 oldest 20261218-0110
+15:59:10 step 6 RUN python census local vs fresh FETCH_HEAD for offered/owed reviews + production census
+15:59:11 step 6 EXIT 0 production DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted0; WAKEUP-noema-R14 local+fresh DONE; REG11-R local IN_REVIEW fresh KILLED; R28-R local IN_REVIEW fresh SUBMITTED
+15:59:29 step 7 RUN grep IN_REVIEW/SUBMITTED instances
+15:59:29 step 7 EXIT 0 IN_REVIEW 3 (RESPOND-noema-R16, REG11-R, R28-R), SUBMITTED 0 local
+15:59:40 DECIDE picked none caught up, no production MINT ask, graduation bottleneck; worker never stamps reviews, route owed/blocked reviews in actions; R14 closed, do not re-stamp
