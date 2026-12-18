@@ -1,0 +1,16 @@
+prompt: image-to-image from composition_ref exact layout, one painted graphic-novel panel 1920x1080, warm wooden workshop table, blank cream tray mint rim, brown book at left, speedboat miniature top-left on thin bent rod, teal arrow-grid plane across middle, houseboat teal roof round blue windows centre-right, vertical dashed and solid lines to orange ring on tray, blurred warm workshop windows, ink outlines cel tones one warm light contact shadows, balloon and SPEED label removed calm zones, no text letters numbers, nothing added removed or moved
+model: Muse media.image_gen (image model, no model name exposed to worker)
+seed_or_id: f3beea60-3e42-40b6-b73a-575c97080c57
+plan_row: PDF-PANEL-IMAGE-u4p2-P4-noema-CAL3
+cite: plans/context/units/unit-04-APPROVED-v7.pdf page 2 panel P4 via plans/context/units/panel-refs/u4p2-P4-ref.png
+ref_kind: approved_panel
+composition_ref: plans/context/units/panel-refs/u4p2-P4-ref.png
+composition_ref_sha: 6399ac5dcb85a5304c194fb9fcaaa5ff06942f2769251aa16b7829e640ac11e8
+plate_sha: cda39847a6899de8e37d0320e22497bb4ceb94777675874311b31a4471182a89
+image_sha: c6f3507d3db07a716272b3abf6ec324fa0412980e2c656961892fe9fbea120da
+counted_overlays: []
+count_key: rig_arrow_count
+prompt_strike: []
+standards_file: plans/context/STANDARDS.draft.json
+standards_sha: cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d
+overlay: balloon + SPEED up-arrow label composited from approved pixels (cream/ink mask boxes scaled to 1920x1080, hole-filled dilated feathered), union mask P4-mask.png
