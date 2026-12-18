@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U6-noema-REG6
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REG6 PDF-ASSEMBLE v15 blindness re-render of unit-06 (noema side, accept_output false): re-assemble the exact input of PDF-ASSEMBLE-U6-ravi-REG3 (same segments_file, pages_files, score_source_json
   pin, caption_font PatrickHand-Regular V44) plus the raised captions of PDF-RAISE10-U6-ravi-R5 (plans/job_instances/PDF-RAISE10-U6-ravi-R5.files/captions.json, sha256 f11ab7a7c528043630da999f05cd96617335bec6532b793bdf2bf8fb4c257b68,
@@ -167,10 +167,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: noema-pipeline-next1950
+claimed_at: '2026-12-18T00:28:39+00:00'
+done_at: '2026-12-18T00:28:39+00:00'
+own_minutes: 8
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -210,7 +210,7 @@ completes_star_pair: pairs PDF-ASSEMBLE-U6-ravi-REG6 (same input/version v15 bot
 hadi_verdict: false
 held_minutes: 0
 held_since: ''
-maker_run: ''
+maker_run: noema-pipeline-next1950
 input_sha: 0ad1f884bc117dfe98153718dd29400de0d8b71d
 critique:
 - pass: 1
@@ -225,9 +225,13 @@ critique:
   verdict: clean
   note: 'pass2 noema targeted: pair identical input_sha 0ad1f884, v15 blindness re-render unit-06 caption_font PatrickHand-Regular V44, raised captions RAISE10-U6-ravi-R5 sha256 f11ab7a7, deps RAISE10-U6-ravi-R5 + SEGMENT-U6 + 4 SEG-IMAGE U6 producers DONE verified targeted, targets side-disjoint own REG6 dirs, no MISSING placeholder; inputs ready'
   side: noema
+seal_output: unit-06.pdf
 history:
 - 2026-12-17T21:31:46+00:00 PLANNED->PENDING minted
 - 2026-12-17T22:18:22+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1725
+- 2026-12-18T00:28:39+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next1950 (clean CLAIMABLE Noema pri5 copy, ravi pair DONE identical input_sha)
+- 2026-12-18T00:28:39+00:00 CLAIMED->RUNNING
+- 2026-12-18T00:28:39+00:00 RUNNING->SUBMITTED output unit-06.pdf pdf_sha f982cdee24a75ad443bfe7bfc743f1a3eb57c94f942541c2ad0f8b54dc763fb0 (built locally build_unit_pdf.py pinned sources 9/9 pin-match, assembled --refuse-maker-score PASS scene-lines PASS panel-map emit+recheck PASS record-sha PASS sole PatrickHand-Regular emb/sub yes 4p 10 panels S1-S4; pdf_sha differs ravi pair a7974b9a disclosed)
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
