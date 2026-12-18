@@ -3076,8 +3076,8 @@
    "definition": "A stale/no-data warning shown twice is traced and fixed that turn.",
    "source": "Hadi 2026-12-16 12:50",
    "where": "dashboard",
-   "status": "PARTIAL",
-   "evidence": "2026-12-18 08:45 round23 fresh git cf187abee4: hq/repeated_warning_check.py landed, wiring into report path owed, worker DEV-0845a launched; stays PARTIAL",
+   "status": "IMPLEMENTED",
+   "evidence": "2026-12-18 08:49 DEV-0845a landed f998ab506b: report_log REPEATED-WARNING GATE wired, selftest 50/50 incl 7 planted cases, repeat refused exit2",
    "aliases": "",
    "id": "C219",
    "spec_rules": [
@@ -3087,8 +3087,8 @@
    "spec_prove": {
     "R-46": "same RED twice -> fail"
    },
-   "last_checked": "2026-12-18T08:46",
-   "last_checked_by": "ravi r-2195"
+   "last_checked": "2026-12-18T08:50",
+   "last_checked_by": "ravi r-2217"
   },
   {
    "term": "Objectively wrong = removed everywhere",

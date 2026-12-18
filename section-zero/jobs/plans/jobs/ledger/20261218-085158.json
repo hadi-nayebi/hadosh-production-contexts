@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "DEV-0845c",
+  "author": "ravi",
+  "files": [
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/GLOSSARY.md",
+   "plan/deviation_queue.json",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "deviation round23: C219 IMPLEMENTED DEV-0845a f998ab506b, deviation 292/454, C225 refill",
+  "enqueued_at": 1797601845.145921
+ },
+ {
+  "job_id": "TLDR-B0850",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0850.md",
+   "hq/lane_wakeup/TestB/20261218-0850.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0850 wakeup picked none exit4",
+  "enqueued_at": 1797601901.6709156
+ },
+ {
+  "job_id": "SWEEP-0851",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0849__context__0849.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -1,0 +1,11 @@
+session_id: 2cffbbe8-7809-487c-90e8-f76d5b98b8d8
+08:50:42 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 0846 pair + asks seen/open/lens
+08:50:52 step 1 EXIT 0 fresh head 0b0791c727; asks oldest A-37 age 498 runs; lens truth
+08:50:56 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0850 --side ravi --claim
+08:51:22 step 2 EXIT 4 NONE claimable, 5 UNIT-PDF lead-only, 4 SKIPPED side/own-side
+08:51:22 step 3 RUN grep lifecycle/side_review PDF-LEGIBILITY R43/R44 instances
+08:51:28 step 3 EXIT 0 ravi-R44 DONE, noema-R44/R43 SUBMITTED no side_review, ravi-R43 SUBMITTED Production-0844
+DECIDE picked none correct: no claimable, no TestB-owed stamp; xrev blocked on Noema side stamps; repeat A-720/A-37 no new ask
+08:51:38 step 4 RUN write TLDR 20261218-0850.md picked none checks 1/1
+08:51:38 step 4 EXIT 0 TLDR written
+08:51:41 step 5 RUN python3 plans/context/jobcommit.py TLDR-B0850 --files TLDR + session log --author ravi
