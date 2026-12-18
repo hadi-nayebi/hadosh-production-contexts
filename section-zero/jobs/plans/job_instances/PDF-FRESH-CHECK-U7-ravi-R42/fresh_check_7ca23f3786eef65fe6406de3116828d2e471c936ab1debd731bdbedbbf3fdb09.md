@@ -1,0 +1,86 @@
+sha256: 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09
+## Standards
+- T1 FAIL p3: P7 caption omits houseboat step toward house and cutter toward patrol sentences from locked transcript
+- T2 PASS p2: captions carry narration while panels show homes splitting regrouping and directions joining
+- T3 N/A: no writing years or dimensions claim appears in this unit PDF
+- T4 N/A: no transformer mention appears in this unit PDF captions
+- V1 FAIL p4: no local space shows thirteen labelled arrows from one origin
+- V2 FAIL p4: P12 flat coloured arrow fan floats without real three dimensional geometry
+- V3 N/A: pulse timing belongs to video motion not static PDF
+- V4 N/A: no one dimensional sticker items appear in these panels
+- V5 FAIL p2: typed PatrickHand captions sit below cinematic plates with zero hand lettered balloons inside art
+- V6 FAIL p2: P1 bright parchment map and P2 painted cottage night break dark void background of later panels
+- V7 PASS p2: four panels maximum on each panel page in two column grid
+- V8 N/A: film entry image size cannot be judged from assembled PDF plates
+- V9 N/A: generated image provenance records are not carried inside this PDF
+- V10 PASS p2: panels carry real homes boats arrows and origin content not blank frames
+- V11 N/A: video frame sampling does not apply to static PDF
+- V12 N/A: Blender render similarity does not apply to this PDF
+- V13 N/A: edited clip segment matching does not apply to this PDF
+- V14 N/A: Blender sample count does not apply to this PDF
+- V15 N/A: pulse spacing belongs to timed video not PDF
+- V16 N/A: pulse duration belongs to timed video not PDF
+- V17 N/A: rendered frame panel proof is not present in PDF
+- V18 N/A: animated state motion cannot be judged from static panels
+- V19 N/A: no vector image elements are judged in this PDF
+- V20 N/A: vector stroke width does not apply without vector elements
+- V21 N/A: video frame label font is separate from PDF lettering standards
+- V22 N/A: video frame label size is separate from PDF lettering
+- V23 PASS p2: black captions on white page ground give strong readable contrast
+- V24 N/A: label animation states do not apply to static PDF
+- V25 N/A: no animated local space rig appears in this PDF
+- V26 N/A: rig introduction labels do not apply without a rig
+- V27 N/A: later rig label counts do not apply without a rig
+- V28 N/A: effect preset blend modes are not in this PDF
+- V29 N/A: effect feather range is not in this PDF
+- V30 N/A: found video clip width does not apply to PDF
+- V31 N/A: found video clip height does not apply to PDF
+- V32 N/A: film frame width does not apply to PDF page
+- V33 N/A: film frame height does not apply to PDF page
+- V34 N/A: planned clip length does not apply to static panels
+- V35 N/A: planned clip maximum does not apply to static panels
+- V36 N/A: camera anchor offsets belong to timed JSON not PDF
+- V37 N/A: Blender colour management does not apply to assembled PDF
+- V38 N/A: panel plate composition reference score is not measurable from assembled PDF
+- V39 N/A: no overlaid words sit on panel plates to halo
+- V40 PASS p2: each panel reads as one continuous generated image without collage seam
+- V41 FAIL p2: unit seven computer space category broken by bright parchment map and painted cottage scene
+- V42 PASS p2: panels show no inset quadrant collage corners inside plates
+- V43 PASS p2: caption lettering is large enough to read at page width
+- V44 PASS p1: sole embedded subset font is PatrickHand Regular with no default sans
+- V45 PASS p2: no baked lettering glyph rows appear inside panel plates
+- S1 N/A: structure standard S1 governs system files not this judged PDF page
+- S2 N/A: structure standard S2 governs system files not this judged PDF page
+- S3 N/A: structure standard S3 governs system files not this judged PDF page
+- S4 N/A: structure standard S4 governs system files not this judged PDF page
+- S5 N/A: structure standard S5 governs system files not this judged PDF page
+- S6 N/A: structure standard S6 governs system files not this judged PDF page
+- S7 N/A: structure standard S7 governs system files not this judged PDF page
+- S8 N/A: structure standard S8 governs system files not this judged PDF page
+- S9 N/A: structure standard S9 governs system files not this judged PDF page
+- S10 PASS p1: fresh standard weight one applied equally in status score calculation
+- S11 N/A: structure standard S11 governs system files not this judged PDF page
+- S12 N/A: structure standard S12 governs system files not this judged PDF page
+- S13 N/A: structure standard S13 governs system files not this judged PDF page
+- S14 N/A: structure standard S14 governs system files not this judged PDF page
+- S15 N/A: structure standard S15 governs system files not this judged PDF page
+- S16 N/A: structure standard S16 governs system files not this judged PDF page
+- S17 N/A: structure standard S17 governs system files not this judged PDF page
+- S18 N/A: structure standard S18 governs system files not this judged PDF page
+- S19 N/A: structure standard S19 governs system files not this judged PDF page
+- S20 N/A: structure standard S20 governs system files not this judged PDF page
+## Panels
+- P1 p2 PASS: house arrow tip opens parchment local map with homes spread across two axes
+- P2 p2 PASS: timber cabin and stone cottage sit close together same size at night
+- P3 p2 PASS: vertical third axis beam rises from homes spread on dark local map
+- P4 p2 PASS: coloured arrow groups pull homes apart while same material homes point together
+- P5 p3 PASS: small house cluster arrows draw together into one shared golden direction
+- P6 p3 PASS: three material arrows branch orange red blue from one glowing origin
+- P7 p3 FAIL: boats carry coloured steps but houseboat cutter patrol sport transport steps unidentifiable unlabelled
+- P8 p3 PASS: blue boats left and golden houses right trace back to one origin
+- P9 p4 FAIL: three coloured arrows over boat and house never identify size age speed
+- P10 p4 FAIL: stone pile house boats sequence never labels nature made describe families
+- P11 p4 PASS: patrol yacht sport sailboat transport cargo gather under matching blue arrows
+- P12 p4 FAIL: many coloured directions radiate unlabelled so thirteen anchor directions cannot be counted named
+## Panels without a visual
+none
