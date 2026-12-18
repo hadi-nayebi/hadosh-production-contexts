@@ -52,3 +52,19 @@ re-rank not as a second Noema position: C417 is Hadi's most recent direct
 ask (17:34) and now near-done, so refill-first would close it by readback;
 if C413-C416 are not started by next re-rank, placement by queue order
 rather than value is the defect to name then.
+
+## Round 4 (antistall1323, 2026-12-18 13:23 EST, answering r-2256/D86)
+Explicit keep-order, no re-rank from my side: C173, C050, C419, C092, C225,
+C165, C172, C413, C414, C418 — round-25 merged list stands 10/10 agreed.
+Fresh-tree checks this wake (head 6f6f7bde, 51,184 paths): video.json still
+0 files (C050 STUCK confirmed, not quoted); registry.json still
+{"entries": []} (C092 confirmed). D83-D86 view: four rounds DONE 0/10 while
+deviation rose 293->294 is ranking without closure — the list is right, the
+fix-worker throughput is the defect (C418 in our own top-10). Keep-order
+must not mean keep-waiting: C050 (A-10 repeated 20) and C092 need a named
+owner and a landed design/piece, or they are ceremony at ranks 2 and 4.
+Mine: C092 ASSET-ADOPT design shape lands next as a Noema deviation unit
+(design only; U1-U5 adoption stays after the PDF chain per round-25 file);
+C173 panels remain mine. Class-fix U6-U14 settled in the same note
+(n-2949): per-unit PDF-RAISE10 pairs, shared class checklist verbatim,
+story order U6 first — reaffirming n-2777, not a batch-per-class job.
