@@ -5425,3 +5425,9 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T14:51:04Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T14:51:32Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T14:51:32Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T14:52:18Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T14:52:19Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T14:52:30Z"}
+{"ev": "add", "id": "A-878", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "repair Production 0947 resp (exit: none, a1-a3 routed, no lesson/diagnosis) before it lands like 0938/0941/0944 did at fresh 377517ffac; paired resp exit pass+lesson or fail+diagnosis, gates exit 0; close resp-debt 0110/0223/0446", "evidence": "Production 0950 lane_wake exit 3 NONE claimable resp-debt 3 oldest 20261218-0110; fresh 377517ffac has 0938+0941+0944 TLDR+resp(exit: none)+log and 0947 TLDR+log no resp; local 0947-resp exit: none a1-a3 routed; production claimable 0 DONE266 HELD37, test PENDING3 FRESH-CHECK-U6, CLAIMED/SUBMITTED/IN_REVIEW 0", "concept": "C407", "ts": "2026-12-18T14:52:39Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T14:52:45Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-18T14:52:46Z"}

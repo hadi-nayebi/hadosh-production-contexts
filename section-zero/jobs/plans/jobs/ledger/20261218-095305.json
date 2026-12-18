@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-0948",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0947-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0947-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0947 accept",
+  "enqueued_at": 1797605507.762127
+ },
+ {
+  "job_id": "ESC-ALARM-ESC-0913-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/74304.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-18 10:21 EST",
+  "enqueued_at": 1797605523.5240932
+ }
+]
