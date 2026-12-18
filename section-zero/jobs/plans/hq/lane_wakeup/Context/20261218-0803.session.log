@@ -1,0 +1,23 @@
+session_id: ctx-worker-20261218-0803-edc21cc6
+08:03:31 DECIDE worker PART A only; stamp from NY clock; fresh git then asks then picker claim
+08:03:31 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse FETCH_HEAD
+08:03:35 step 1 EXIT 0 e8ccdbd03c5e5a4ff1bb387a87ff86675f25ab49
+08:03:35 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+08:03:36 step 2 EXIT 0 seen
+08:03:36 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+08:03:36 step 3 EXIT 0 🔴 REPEATED A-810 LANE · jobcommit wake id TLDR-HHMM collides with old ctx rows (6226.md id TLDR-0642 done no target_file) refusing exit20; namespace wake ids or suffix automatically · evidence: Contex
+08:03:36 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+08:03:37 step 4 EXIT 0 communication
+08:03:37 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0803 --side ravi --claim
+08:03:54 step 5 EXIT 0 WORKER: do NOT stamp. Read the deliverables against the type's steps and the pinned input, rerun its deliverable checks, and write findings (each with its command) into your TLDR under `picked: PDF-RA
+08:04:16 DECIDE REVIEW pick fifth offer same instance; worker reruns checks only, never stamps; agent stamps in PART B
+08:04:16 step 6 RUN grep -E '^(lifecycle|claimed_by|type_id|type_version):' plans/job_instances/PDF-RAISE10-U7-noema-R23.md; grep -E '^(lifecycle|claimed_by):' plans/job_instances/PDF-RAISE10-U7-ravi-R23.md; cat plans/job_instances/PDF-RAISE10-U7-noema-R23.files/submit.md
+08:04:16 step 6 EXIT 0 score_rise: 5.40
+08:04:16 step 7 RUN python3 plans/core/jobs/jobs.py run-checks PDF-RAISE10-U7-noema-R23
+08:05:18 step 7 EXIT 0 CHECKS GREEN
+08:05:18 step 8 RUN python3 -c "import glob,re,collections; c=collections.Counter(); [c.update([ (re.search(r'^lifecycle: (\S+)',open(f).read(),re.M) or [None,'?'])[1] ]) for f in glob.glob('plans/job_instances/*.md')]; print(dict(c))"
+08:05:18 step 8 EXIT 0 {'DONE': 745, 'INVALIDATED': 206, 'REJECTED': 27, 'KILLED': 17, 'HELD': 64, 'CANCELLED': 26, 'SUBMITTED': 3, 'PENDING': 2, 'CLAIMABLE': 1}
+08:05:18 step 9 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr | grep -oE 'A-[0-9]+' | sort -u -t- -k2 -n | tr '\n' ' '
+08:05:18 step 9 EXIT 0 A-53 A-89 A-99 A-100 A-136 A-148 A-156 A-158 A-171 A-191 A-193 A-196 A-198 A-200 A-204 A-205 A-218 A-223 A-226 A-244 A-261 A-265 A-268 A-269 A-295 A-297 A-299 A-301 A-322 A-331 A-360 A-361 A-370 A-382
+08:05:45 step 10 RUN python3 plans/context/jobcommit.py TLDR-0803 "Context 0803 wakeup review RAISE10-U7-noema-R23" --files plans/hq/lane_wakeup/Context/20261218-0803.md plans/hq/lane_wakeup/Context/20261218-0803.session.log --author ravi
+08:05:48 step 10 EXIT 0 2026-12-18 08:05:48 QUEUED TLDR-0803 catalog/done (rowless): Context 0803 wakeup review RAISE10-U7-noema-R23 (2 files, depth 1)

@@ -1,0 +1,18 @@
+session_id: prod-0804-1797599065-109496
+08:04:37 step 1 RUN cat plans/hq/lane_wakeup/Production/20261218-0750.md plans/hq/lane_wakeup/Production/20261218-0750-resp.md
+08:04:37 step 1 EXIT 0 previous wake+resp read
+08:04:52 step 2 RUN git fetch repo muse/sz-jobs; asks seen/open/lens
+08:04:57 step 2 EXIT 0 fetch+asks done, open list in scratch
+08:05:17 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0804 --side ravi --run-kind production --claim
+08:05:32 step 3 EXIT 4 lane_wake claim output in scratch/prod0804-claim.txt
+08:05:46 step 4 RUN cat 0747 TLDR; census production; instance frontmatter FRESH-CHECK-U7-noema-R42 RAISE10-U7-noema-R23 RAISE10-U7-ravi-R23
+08:05:47 step 4 EXIT 0 census+review candidates read
+08:05:59 step 5 RUN asks count; grep FRESH-CHECK R42 pass2/approval state
+08:05:59 step 5 EXIT 0 counts read
+08:06:10 step 6 RUN asks.py add WORKER repair 0750 resp + cross-reviews
+08:06:10 step 6 EXIT 0 ask added
+08:06:30 DECIDE production caught up (0 claimable, 37 HELD calibration); no MINT ask, capacity to graduation + owed reviews
+08:06:30 step 7 RUN write TLDR 20261218-0804.md
+08:06:30 step 7 EXIT 0 TLDR written
+08:06:43 step 8 RUN python3 plans/context/jobcommit.py TLDR-P0804 Production wakeup picked none reviews owed --files TLDR session-log asks.jsonl --author ravi
+08:06:45 step 8 EXIT 0 jobcommit queued TLDR-P0804 (see output)
