@@ -1,0 +1,36 @@
+session_id: ctx-worker-20261218-0226-54664-12833
+02:26:51 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -1 FETCH_HEAD
+02:26:53 step 1 EXIT 0 e598aa7bb6 batch 02:26:30: 4 jobs (+321 -3 lines, 10 files)
+02:26:53 step 2 RUN head -120 plans/job_types/ops/OPS-LANE-WAKEUP.md
+02:26:53 step 2 EXIT 0 ---
+02:27:03 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr | head -100; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+02:27:03 step 3 EXIT 0 seen
+02:27:03 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0226 --side ravi --claim
+02:27:12 step 4 EXIT 0 kill-scan undecided OPS-LANE-RESPOND-noema-R14-R2: side=noema scanner side=ravi past kill_at 2026-12-18T07:20:30+00:00 — owner side kills its own (r-1294)
+02:27:26 step 5 RUN cat plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R12.md; echo ---FIELDS---; grep -E '^(instance_id|type_version|lifecycle|claimed_by|claimed_at|lane|lead|report_file|objective):' plans/job_instances/OPS-LANE-WAKEUP-noema-R12.md; grep -A3 '^source:' plans/job_instances/OPS-LANE-WAKEUP-noema-R12.md | head -20; echo ---PARTNER---; grep -E '^(instance_id|lifecycle|claimed_by|lane|lead|report_file):' plans/job_instances/OPS-LANE-WAKEUP-ravi-R12.md; cat plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R12.md
+02:27:26 step 5 EXIT 0 [WAKEUP · Execute · MINIMAL] 0225
+02:27:44 step 6 RUN python3 plans/core/jobs/jobs.py run-checks OPS-LANE-WAKEUP-noema-R12 --live; echo exit:$?
+02:27:44 step 6 EXIT 0 mode live: checks read the working tree, not the pins
+02:27:44 step 7 RUN python3 - <<'EOF'
+import re,pathlib
+for id in ['OPS-LANE-WAKEUP-noema-R12','OPS-LANE-WAKEUP-ravi-R12']:
+ t=pathlib.Path(f'plans/job_instances/{id}.md').read_text()
+ src=re.findall(r'- path: (.+)\n  sha: ([0-9a-f]+)',t)
+ print(id,src)
+ print('objective same aspect LIVE_CAP' , 'LIVE_CAP' in t)
+rep=pathlib.Path('plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R12.md').read_text()
+for k in ['injected:','output:','streams:','LIVE_CAP','cap 2','mint-on-empty']:
+ print(k, k in rep)
+EOF
+02:27:44 step 7 EXIT 0 OPS-LANE-WAKEUP-noema-R12 [('plans/job_types/ops/OPS-LANE-WAKEUP.md', 'b57ba357d12e754270ea5bb38127d676ef6a402b'), ('plans/job_types/lanes/lanes.ravi.yaml', '88
+02:27:44 step 8 RUN cd ~/workspace/section-zero/repo && git ls-tree FETCH_HEAD plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R12.md plans/job_instances/OPS-LANE-WAKEUP-noema-R12.md; git log --oneline -3 FETCH_HEAD
+02:27:44 step 8 EXIT 0 49fe9daa3e batch 02:27:22: 3 jobs (+84 -0 lines, 7 files)
+02:27:51 step 9 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git ls-tree -r --name-only FETCH_HEAD | grep -E 'TEST-OPS-LANE-WAKEUP-noema-R12|OPS-LANE-WAKEUP-noema-R12.md|lane_wakeup/Context/20261218-0221' ; git log --oneline -2 FETCH_HEAD
+02:27:54 step 9 EXIT 0 section-zero/jobs/plans/hq/lane_wakeup/Context/20261218-0221-resp.md
+02:27:54 step 10 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx-asks-open.txt; wc -l ~/workspace/scratch/ctx-asks-open.txt; grep -oE 'A-[0-9]+' ~/workspace/scratch/ctx-asks-open.txt | sort -u -t- -k2 -n | tr '\n' ' '; echo; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+02:27:54 step 10 EXIT 0 106 /home/hatch/workspace/scratch/ctx-asks-open.txt
+02:28:52 DECIDE recommend cross-review verdict yes: checks 2/2, pins identical 4/4, report+instance at FETCH_HEAD, picked-none allocation honestly named; LIVE_CAP/mint-on-empty unexercised routed as findings, not maker fault
+02:29:07 step 11 RUN build TLDR 20261218-0226 with asks/lens
+02:29:07 step 11 EXIT 0 TLDR built
+02:29:07 step 12 RUN git status --porcelain plans/hq/asks.jsonl plans/hq/lane_wakeup/Context/20261218-0226.md plans/hq/lane_wakeup/Context/20261218-0226.session.log; python3 plans/context/jobcommit.py TLDR-0226 "Context wakeup 0226 cross-review noema-R12" --files plans/hq/lane_wakeup/Context/20261218-0226.md plans/hq/lane_wakeup/Context/20261218-0226.session.log plans/hq/asks.jsonl --author ravi
+02:29:07 step 12 EXIT 0 2026-12-18 02:29:07 QUEUED TLDR-0226 catalog/done (rowless): Context wakeup 0226 cross-review noema-R12 (3 files, depth 1)
