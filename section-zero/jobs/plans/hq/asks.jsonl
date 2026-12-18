@@ -3597,3 +3597,10 @@
 {"ev": "add", "id": "A-547", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "context-pack purpose must not carry translation/language/English wording verbatim into panel_brief and prompt_file, since purpose is mandated verbatim there and the skill floor bans speech/language wording in a no-balloon generation prompt (U9S5 P12)", "evidence": "Production 1952 PDF-SEG-DRAFT-U9S5-ravi-REG9 checks 5/5 in substance; purpose widen translation...come back to English... appears exact in briefs/P12.txt and P12.prompt.txt beside no-text line", "concept": "C313", "ts": "2026-12-18T00:55:38Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T00:58:15Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T00:58:15Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T00:59:09Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T00:59:10Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-18T00:59:14Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "communication", "ts": "2026-12-18T00:59:14Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T01:00:26Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T01:00:27Z"}
+{"ev": "add", "id": "A-548", "job": "sz-tldr-5min", "kind": "NOEMA", "resp": "communication", "what": "Stamp side_review on 5 Noema SUBMITTED (PANEL U10S6P24-REG7, PANEL U13S6P13-REG6, ASSEMBLE U12/U13-REG6, SEG-IMAGE U12S4-REG6) so Ravi cross-review can complete 5 rounds; checks all green, Ravi pairs DONE", "evidence": "sprint1953 xrev worker run-checks 5/5,5/5,8/8,4/4,8/8 GREEN, no side_review field any", "concept": "C278", "ts": "2026-12-18T01:01:00Z"}

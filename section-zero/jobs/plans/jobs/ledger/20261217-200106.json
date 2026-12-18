@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "TLDR-B1958",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1958.md",
+   "hq/lane_wakeup/TestB/20261217-1958.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1958 cross-review PDF-ASSEMBLE-U13-noema-REG6 checks 8/8",
+  "enqueued_at": 1797555646.2794838
+ },
+ {
+  "job_id": "ENG-seal-20004832",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U14S4P10-ravi-REG8.files/submit.md",
+   "job_instances/PDF-PANEL-IMAGE-U14S4P10-ravi-REG8.md",
+   "job_instances/PDF-PANEL-IMAGE-U14S4P10-ravi-REG8/P10-mask.png",
+   "job_instances/PDF-PANEL-IMAGE-U14S4P10-ravi-REG8/P10-plate.png",
+   "job_instances/PDF-PANEL-IMAGE-U14S4P10-ravi-REG8/P10.png",
+   "job_instances/PDF-PANEL-IMAGE-U14S4P10-ravi-REG8/P10.provenance.txt"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-PANEL-IMAGE-U14S4P10-ravi-REG8, P10-plate., P10., P10.provenance., submit, P10-mask.",
+  "enqueued_at": 1797555649.5569398
+ },
+ {
+  "job_id": "SWEEP-2001",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1952-resp.md",
+   "hq/team_ravi/context-20261217-1957__context__1957.md",
+   "hq/team_ravi/production-20261217-1957__production__1957.md",
+   "hq/team_ravi/testb-20261217-1958__testb__1958.md"
+  ],
+  "deletes": [],
+  "lines_added": 53,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

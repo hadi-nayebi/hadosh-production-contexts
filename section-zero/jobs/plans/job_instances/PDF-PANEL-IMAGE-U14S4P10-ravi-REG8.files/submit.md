@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U14S4P10-ravi-REG8
+result: P10 plate generated attempt 1, viewed flat comic ink dark workshop, plain wooden table fills lower frame, one small shallow tray at centre glowing warmly with light pooling on tabletop and tray lifted slightly, workshop behind in quiet shadow, no text/lettering/people; upper workshop carries tools/shelves/books (busy behind balloon zone, reviewer to judge); counted_overlays [] so P10.png byte-identical to plate, blank mask; image_sha b1ced9122615021bbd76a6f6f8aa4dc3b71dc8a1f201940029f0bf8deadb507a

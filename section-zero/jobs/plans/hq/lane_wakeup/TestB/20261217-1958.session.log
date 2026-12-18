@@ -1,0 +1,20 @@
+session_id: testb-worker-20261217-195859-134461
+19:58:59 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+19:59:09 step 1 EXIT 0 FETCH_HEAD 441f9db27
+19:59:09 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+19:59:18 step 2 EXIT 0 seen/open/lens growth, 64 open asks
+19:59:18 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1958 --side ravi --claim
+19:59:33 step 3 EXIT 0 REVIEW PDF-ASSEMBLE-U13-noema-REG6 resp-debt2 blocked3 kill-scan14
+19:59:33 step 4 RUN read instance fm + submit + record + partner fm
+19:59:40 step 4 EXIT 0 SUBMITTED 6p17panels sha b217123b partner DONE
+19:59:40 step 5 RUN python3 plans/core/jobs/jobs.py run-checks PDF-ASSEMBLE-U13-noema-REG6
+19:59:51 step 5 EXIT 0 checks 8/8 green
+19:59:51 step 6 RUN sha256sum both REG6 pdfs; pdftotext -f 1 -l 1 noema pdf - | head; grep score leak; panel_map keys
+20:00:00 step 6 EXIT 0 identical sha both sides, cover withheld, panel_map 17
+20:00:00 step 7 RUN owed queues scan SUBMITTED by side + pass2
+20:00:36 step 7 EXIT 0 ravi SUBMITTED 1 IN_REVIEW 6, noema SUBMITTED 5
+20:00:36 DECIDE verdict evidence for agent: yes, checks 8/8, identical sha to DONE ravi pair, blind cover, no score leak
+20:00:36 step 8 RUN write TLDR 20261217-1958.md
+20:00:45 step 8 EXIT 0 TLDR written 64 open asks
+20:00:45 step 9 RUN python3 plans/context/jobcommit.py TLDR-B1958 with TLDR+log --author ravi
+20:00:46 step 9 EXIT 0 jobcommit queued TLDR-B1958
