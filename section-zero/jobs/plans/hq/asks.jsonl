@@ -4552,3 +4552,6 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T08:50:24Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T08:50:39Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T08:50:39Z"}
+{"ev": "add", "id": "A-743", "job": "sz-prod-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "kill or reactivate PDF-PANEL-IMAGE-U7S2P3-noema-REG1 past kill_at 2026-12-18T08:48:02Z (claimed Forward-0318 08:28:02Z) with diagnosis, owner side kills its own per r-1294", "evidence": "Production 0350 lane_wake exit 4 kill-scan undecided side=noema scanner side=ravi past kill_at 08:48:02Z; instance CLAIMED Forward-0318", "concept": "C314", "ts": "2026-12-18T08:52:59Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T08:53:02Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T08:53:19Z"}
