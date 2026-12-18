@@ -1,0 +1,12 @@
+session_id: prod-worker-20261218-1456-1797623796
+14:56:36 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+14:56:39 step 1 EXIT 0 fresh git 227e2da4bd42
+14:56:39 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+14:56:39 step 2 EXIT 0 asks seen/open/lens captured
+14:56:39 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1456 --side ravi --run-kind production --claim
+14:56:44 step 3 EXIT 4 lane_wake output captured
+14:56:56 step 4 RUN census production + R28/R29/R16/REG11 frontmatter + fresh git ls-tree 1453
+14:57:00 step 4 EXIT 0 census DONE266 HELD37 claimable0; R16 both CLAIMABLE pass2 landed n-2964; R28 IN_REVIEW R29 CLAIMED
+14:57:10 DECIDE picked none caught up, no MINT ask, pass2 owed 0, A-976/A-979/A-981 verify-close
+14:57:19 step 5 RUN write TLDR 20261218-1456.md
+14:57:30 step 5 EXIT 0 TLDR written

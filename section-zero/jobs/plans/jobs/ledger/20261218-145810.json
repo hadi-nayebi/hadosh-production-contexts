@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "TLDR-1453b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1453 resp",
+  "enqueued_at": 1797623825.8973105
+ },
+ {
+  "job_id": "CLAIM-Context-1456",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-ravi-R16.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim OPS-LANE-RESPOND-ravi-R16 by Context-1456 before work",
+  "enqueued_at": 1797623862.6807256
+ },
+ {
+  "job_id": "TLDR-P1456",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1456.md",
+   "hq/lane_wakeup/Production/20261218-1456.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1456 picked none caught up",
+  "enqueued_at": 1797623864.9875932
+ },
+ {
+  "job_id": "SWEEP-1458",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1453-resp.md",
+   "hq/team_ravi/context-20261218-1455__context__1455.md",
+   "hq/team_ravi/production-20261218-1455__production__1455.md"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
