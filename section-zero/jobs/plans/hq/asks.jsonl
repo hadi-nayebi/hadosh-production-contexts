@@ -3575,3 +3575,5 @@
 {"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T00:45:13Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "communication", "ts": "2026-12-18T00:45:13Z"}
 {"ev": "add", "id": "A-543", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "remint PDF-FRESH-CHECK U12 R101 pair with full 64-char standards sha and chain_makers including Production-1650 and noema-pipeline-next2010; mint audit must refuse truncated source sha and stale chain_makers at mint", "evidence": "Production 1941 PDF-FRESH-CHECK-U12-noema-R101 blind exit1 chain_makers omits Production-1650,noema-pipeline-next2010; minted video_json sha cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d 63 chars not full sha256; report/status/note exit0 done 0.639 sealed BLOCKED ENG-state-19454389", "concept": "C319", "ts": "2026-12-18T00:46:02Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T00:46:19Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T00:46:19Z"}

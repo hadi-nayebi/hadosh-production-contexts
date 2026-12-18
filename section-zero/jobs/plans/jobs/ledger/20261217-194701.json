@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "LIAISON-1943",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261217-1945__liaison__1945.md",
+   "hq/team_ravi/liaison-20261217-1946__liaison__1946.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison 19:43 brief n-2680..2686",
+  "enqueued_at": 1797554790.4350698
+ },
+ {
+  "job_id": "ENG-review-00463521",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U11-noema-REG6.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-ASSEMBLE-U11-noema-REG6",
+  "enqueued_at": 1797554796.2792575
+ },
+ {
+  "job_id": "TLDR-1943",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1942-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1942-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1942 accept",
+  "enqueued_at": 1797554797.3270853
+ },
+ {
+  "job_id": "SWEEP-1947",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261217-1944__context__1944.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
