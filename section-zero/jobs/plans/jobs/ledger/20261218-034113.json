@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "ESC-ALARM-ESC-0243-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73646.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-18 04:09 EST",
+  "enqueued_at": 1797583210.863145
+ },
+ {
+  "job_id": "REFILL-0336",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2160.lock",
+   "hq/inbox_ravi/r-2160.md",
+   "job_instances/PDF-LEGIBILITY-U9-noema-R36.md",
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R36.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ready-pool refill: LEGIBILITY U9 R36 + FRESH U8 R37 pairs pass1 clean, note r-2160 pass2/xrev owed",
+  "enqueued_at": 1797583223.0638144
+ }
+]
