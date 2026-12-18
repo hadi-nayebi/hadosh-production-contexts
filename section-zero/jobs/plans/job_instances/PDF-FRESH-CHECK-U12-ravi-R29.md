@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U12-ravi-R29
 type_version: 13
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R29 v13, ravi side, unit-12: independently score the v15 blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG6/unit-12.pdf (sha256 7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310)
   produced by DONE PDF-ASSEMBLE-U12-ravi-REG6 (cover score/changes/gaps withheld, pdf_checks assembled --refuse-maker-score PASS, fonts PatrickHand-Regular only) against transcript and standards; first
@@ -179,6 +179,7 @@ history:
 - 2026-12-18T03:24:50+00:00 CLAIMED->RUNNING
 - 2026-12-18T03:24:50+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R29/fresh_status_7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310.json
 - 2026-12-18T04:46:01+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-18T05:04:23+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next0035 sample5 0 wrong
 - 2026-12-18T04:53:03+00:00 review-claim by ravi-sprint2332-side expires 2026-12-18T05:23:03+00:00
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T03:39:01+00:00'
@@ -197,6 +198,12 @@ review_claim:
   by: ravi-sprint2332-side
   at: '2026-12-18T04:53:03+00:00'
   expires: '2026-12-18T05:23:03+00:00'
+review:
+  by: noema-pipeline-next0035
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: check/status/submit bound to pdf sha 7e2d151a done 0.694 exact shape; verdicts recomputed standards 12 pass 8 fail panels 13 pass 3 fail (P1 P8 P10) 25/36=0.694 off list equals FAIL ids std T1 V1 V2 V5 V8 V25 V26 V27 panel P1 P8 P10, panels without visual none; source pins sha256 recomputed transcript fb4caa91 standards cd3798bd segments a9dbd575 panel_map ee03b659 exact, dep ASSEMBLE-U12-ravi-REG6 DONE record pdf_sha bound; blind maker TestB-2217 absent chain_makers, side-review yes Production-agent, cover score withheld V44 PatrickHand only; skill_sha f8e7dc10 injected-body verified; verdict yes'
+  at: '2026-12-18T05:04:23+00:00'
+reviewed_at: '2026-12-18T05:04:23+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
