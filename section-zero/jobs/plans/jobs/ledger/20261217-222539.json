@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "TLDR-2216b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2216-resp.md",
+   "hq/lane_wakeup/Context/20261217-2216-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2216 resp PANEL P4 CAL3 IN_REVIEW",
+  "enqueued_at": 1797564267.3570013
+ },
+ {
+  "job_id": "CLAIM-Context-2223",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U9-ravi-R28.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-FRESH-CHECK-U9-ravi-R28 by Context-2223 before work",
+  "enqueued_at": 1797564277.2363586
+ },
+ {
+  "job_id": "ENG-seal-22245095",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U12-ravi-R29.files/submit.md",
+   "job_instances/PDF-FRESH-CHECK-U12-ravi-R29.md",
+   "job_instances/PDF-FRESH-CHECK-U12-ravi-R29/fresh_check_7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310.md",
+   "job_instances/PDF-FRESH-CHECK-U12-ravi-R29/fresh_status_7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310.json"
+  ],
+  "deletes": [],
+  "lines_added": 115,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-FRESH-CHECK-U12-ravi-R29, fresh_check_7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310, fresh_status_7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310.j, submit",
+  "enqueued_at": 1797564291.0558145
+ },
+ {
+  "job_id": "SWEEP-2225",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2104.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U12-ravi-R29
 type_version: 13
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R29 v13, ravi side, unit-12: independently score the v15 blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG6/unit-12.pdf (sha256 7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310)
   produced by DONE PDF-ASSEMBLE-U12-ravi-REG6 (cover score/changes/gaps withheld, pdf_checks assembled --refuse-maker-score PASS, fonts PatrickHand-Regular only) against transcript and standards; first
@@ -119,8 +119,8 @@ claimed_at: '2026-12-18T03:19:01+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T03:24:50+00:00'
+own_minutes: 5.8
 attempts: 0
 side: ravi
 run_kind: test
@@ -176,8 +176,12 @@ history:
 - 2026-12-18T03:03:17+00:00 PLANNED->PENDING minted
 - 2026-12-18T03:14:14+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next2220
 - 2026-12-18T03:19:01+00:00 CLAIMABLE->CLAIMED by TestB-2217
+- 2026-12-18T03:24:50+00:00 CLAIMED->RUNNING
+- 2026-12-18T03:24:50+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R29/fresh_status_7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310.json
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T03:39:01+00:00'
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R29/fresh_status_7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310.json
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
