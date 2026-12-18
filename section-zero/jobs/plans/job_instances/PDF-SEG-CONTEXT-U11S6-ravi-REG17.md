@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S6-ravi-REG17
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG17 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-11 S6 (single panel P14, beat B098.3) from DONE PDF-SEGMENT-U11-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-11 S6 (earlier unit-11: S3 REG9, S5 REG16). Owed work: production
@@ -163,6 +163,7 @@ history:
 - 2026-12-18T09:18:37+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 - '2026-12-18T09:47:51+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-18T09:16:30+00:00, age 31m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-18T09:51:03+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next0370 sample5 0 wrong
 maker_run: ''
 held_since: ''
 kill_at: '2026-12-18T09:34:26+00:00'
@@ -192,6 +193,12 @@ reassign_check_evidence:
 - sha256 plans/job_instances/PDF-SEG-CONTEXT-U11S6-ravi-REG17/context_pack.md d630ab8edf5899efad484f0fa6b53e7cb80fa6f523421094ef32e16d2d48e083
 - sha256 plans/job_instances/PDF-SEG-CONTEXT-U11S6-ravi-REG17.files/submit.md 399d8b315c96057071b6418af81930353d41f8c00edd15476bd0c46d659171e5
 - sha256 plans/job_instances/PDF-SEG-CONTEXT-U11S6-ravi-REG17/context_pack.md d630ab8edf5899efad484f0fa6b53e7cb80fa6f523421094ef32e16d2d48e083
+review:
+  by: noema-pipeline-next0370
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: segments.json S6 of 6 single panel P14 beat B098.3 consolidations empty, no invented lead-out; B098.1/B098.2 carry-in and B098.3 P14 narration verbatim in pack and locked transcript; exactly one Purpose claim closing on same-word catch; standards header T1-T4 V1-V44 equals minted set; source pins segments 633a678c transcript c3276094 oid exact fresh, volatile STANDARDS.draft pin 639904e5 drifted to 0223e06e after seal disclosed; pair noema-REG17 identical input_sha a67243bc, side-review yes TestB-agent maker TestB-0414; skill_sha 80910dfcd282 injected-body verified recomputed equal both copies; verdict yes'
+  at: '2026-12-18T09:51:03+00:00'
+reviewed_at: '2026-12-18T09:51:03+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
