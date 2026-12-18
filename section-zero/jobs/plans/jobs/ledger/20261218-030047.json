@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "TLDR-P0248a",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "job_instances/OPS-LANE-RESPOND-noema-R14-R2.md",
+   "jobs/ctx/TLDR-P0248a.md"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "OPS-LANE-RESPOND-noema-R14-R2 lane response Production 0248 accept/pass",
+  "enqueued_at": 1797580764.0112724
+ }
+]
