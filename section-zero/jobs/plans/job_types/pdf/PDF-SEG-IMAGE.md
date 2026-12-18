@@ -6,7 +6,7 @@ subgroup: production
 version: 13
 style_examples: true  # C164/D32: inj_style approved+contrast+bad examples at pickup, style_sha pinned at claim
 status: draft-for-review
-graduated_version: 11
+graduated_version: 12
 graduated_at: "2026-12-16T12:51:27+00:00"
 kind: atomic
 children: []

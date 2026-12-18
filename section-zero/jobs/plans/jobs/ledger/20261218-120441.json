@@ -1,0 +1,46 @@
+[
+ {
+  "job_id": "MANIFESTO-1205",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-ASSEMBLE.fix.v16.lock",
+   "job_types/_claims/locks/PDF-FRESH-CHECK.fix.v13.lock",
+   "job_types/_claims/locks/PDF-LEGIBILITY.fix.v17.lock",
+   "job_types/_claims/locks/PDF-PANEL-IMAGE.fix.v13.lock",
+   "job_types/_claims/locks/PDF-SEG-DRAFT.fix.v19.lock",
+   "job_types/_claims/locks/PDF-SEG-IMAGE.fix.v13.lock",
+   "job_types/pdf/PDF-ASSEMBLE.md",
+   "job_types/pdf/PDF-FRESH-CHECK.md",
+   "job_types/pdf/PDF-LEGIBILITY.md",
+   "job_types/pdf/PDF-PANEL-IMAGE.md",
+   "job_types/pdf/PDF-SEG-DRAFT.md",
+   "job_types/pdf/PDF-SEG-IMAGE.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "owner fix: graduated_version marks on 6 PDF types per check_types (0 defects)",
+  "enqueued_at": 1797613394.6929317
+ },
+ {
+  "job_id": "SWEEP-1204",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1159-resp.md",
+   "hq/team_ravi/production-20261218-1201__production__1201.md",
+   "hq/team_ravi/testb-20261218-1202__testb__1202.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

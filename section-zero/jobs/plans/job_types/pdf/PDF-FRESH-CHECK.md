@@ -4,6 +4,8 @@ title: "Independently score one exact PDF sha against the standards"
 group: pdf
 subgroup: pdf-80-path
 version: 13
+graduated_version: 13
+graduated_at: "2026-12-18T13:22:49+00:00"
 style_examples: true  # C164/D32: inj_style approved+contrast+bad examples at pickup, style_sha pinned at claim
 status: draft-for-review
 kind: atomic
