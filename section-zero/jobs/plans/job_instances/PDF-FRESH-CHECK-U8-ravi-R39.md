@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U8-ravi-R39
 type_version: 13
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R39 v13, ravi side, unit-08: independently score blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf sha256 477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9
   against transcript and standards. aspect: dimension-count legibility 12000 dimensions arrow surface point (distinct R23). Same input both sides. accept_output false.'
@@ -157,8 +157,15 @@ critique:
   verdict: clean
   note: 'pass1 refill0336 two iterations + remint: R36/R37 invalidated batch flaw input_space aspect stale (demand duplicate); this remint sets input_space aspect distinct, audit p0 clean, identical input_sha pair, deps DONE, pins current. Pass2 owed noema.'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next0300
+  at: '2026-12-18T08:49:37+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted CLEAN: PDF-FRESH-CHECK-U8-ravi-R39 pri1 v13 ravi-minted; identical input_sha 00dbb592b2c2 both copies same source/scope/chain_makers (objective side word only), source sha256 pins 3/3 verified (pdf 477f9acc in ASSEMBLE-U8-ravi-REG6 record, transcript and standards recomputed) plus segments/panel_map/record sha256 recomputed exact, dep ASSEMBLE-U8-ravi-REG6 DONE, chain_makers 5 filled, blind cover-withheld distinct input_space aspect, targets side-disjoint absent fresh, held_on empty, pass1 clean present, no MISSING, skill_sha f8e7dc10af7a injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  side: noema
 history:
 - 2026-12-18T08:46:21+00:00 PLANNED->PENDING minted
+- 2026-12-18T08:49:37+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0300
 held_since: ''
 ---
 
