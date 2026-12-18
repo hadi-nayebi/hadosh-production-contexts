@@ -1,0 +1,85 @@
+[
+ {
+  "job_id": "TLDR-0619c",
+  "author": "ravi",
+  "files": [
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "hourly rates refresh sprint 0619 stream1/6/7 check",
+  "enqueued_at": 1797593027.4757283
+ },
+ {
+  "job_id": "TLDR-B0622",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0622.md",
+   "hq/lane_wakeup/TestB/20261218-0622.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0622 cross-review OPS-LANE-RESPOND-noema-R7-R checks 5/5",
+  "enqueued_at": 1797593032.792708
+ },
+ {
+  "job_id": "TLDR-P0622",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0622.md",
+   "hq/lane_wakeup/Production/20261218-0622.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0622 picked none caught up, xrev owed noema-R21",
+  "enqueued_at": 1797593049.2756174
+ },
+ {
+  "job_id": "TLDR-0623",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0622-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0622-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0622 blocked",
+  "enqueued_at": 1797593063.0458088
+ },
+ {
+  "job_id": "SWEEP-0624",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0622__context__0622.md",
+   "hq/team_ravi/testb-20261218-0621__testb__0621.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

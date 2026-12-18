@@ -1,0 +1,13 @@
+session_id: testb-43e5b5bd1c77-worker
+06:23:06 step 1 RUN git fetch muse/sz-jobs + read prev 0619 pair
+06:23:06 step 1 EXIT 0 prev 0619 resp blocked side stamp; fetch ok
+06:23:06 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0622 --side ravi --claim
+06:23:20 step 2 EXIT 0 REVIEW OPS-LANE-RESPOND-noema-R7-R cross-review fallback, no build claim
+06:23:20 step 3 RUN read instance fm + resp deliverable + partner
+06:23:31 step 3 EXIT 0 fm SUBMITTED claimed Production-0544 side_review none; deliverable verbatim exit 0 (5 subchecks)
+06:23:31 step 4 RUN partner compare + asks seen/open/lens
+06:23:47 step 4 EXIT 0 partner identical accept/pass; asks 99 open oldest A-37; lens truth
+DECIDE verdict-yes on content; worker does not stamp, agent stamps or routes side-stamp refusal
+06:23:47 step 5 RUN write TLDR 20261218-0622.md
+06:23:47 step 5 EXIT 0 TLDR written checks 5/5
+06:23:47 step 6 RUN jobcommit TLDR-B0622

@@ -1,0 +1,16 @@
+session_id: prod-worker-20261218-0622-052d44da
+06:22:50 step 1 RUN date; ls OPS-LANE-WAKEUP.md lane_wake.py
+06:22:50 step 1 EXIT 0 type v15 present
+06:23:00 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+06:23:02 step 2 EXIT 0 FETCH_HEAD c6fc0ae08f
+06:23:05 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+06:23:05 step 3 EXIT 0 seen ok, open list long (oldest A-123), lens allocation
+06:23:13 step 4 RUN read 0617 TLDR + 0617 resp
+06:23:13 step 4 EXIT 0 0617 resp exit none routed a1-a4, resp-debt 3
+06:23:18 step 5 RUN lane_wake.py --lane Production --worker Production-0622 --side ravi --run-kind production --claim
+06:23:25 step 5 EXIT 3 NONE claimable, review instead PDF-RAISE10-U6-noema-R21, resp-debt 3 oldest 20261218-0110
+06:23:30 step 6 RUN grep lifecycle/run_kind census + SUBMITTED list
+06:23:35 step 6 EXIT 0 production DONE266 HELD37 claimable0 submitted0; SUBMITTED test x3 (ravi-R21, noema-R21, OPS-LANE-RESPOND-noema-R7-R)
+06:23:50 step 7 RUN asks.py add WORKER C407 repair 0617 resp + stamp owed reviews
+06:23:50 step 7 EXIT 0 A-792
+06:23:55 step 8 DECIDE picked none caught up on production; reviews owed go in actions for PART B, worker does not stamp
