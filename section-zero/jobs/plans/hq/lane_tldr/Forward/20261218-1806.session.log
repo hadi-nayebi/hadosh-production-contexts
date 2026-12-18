@@ -1,0 +1,11 @@
+session_id: fwd1806-20261218-reg13-seal-landed
+RUN sync.py targeted diff-first vs 93e5043b503f9474566d106441281f3f46568637 exit 0 head c9801f91ce23971a9d861079fd91edbc9944ec51 1 commit 28 files quota remaining 4808
+RUN contracts OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN instance fetch REG13 noema CLAIMED Forward-1751 kill_at 2026-12-18T23:16:13+00:00; ravi REG13 CLAIMABLE never picked; Forward 1751/1803 WAKEUP+resp fetch 404; r-2310/r-2311 read no Forward action exit 0
+DECIDE finish own open instance before new pick; seal binary blocker is gh_batch utf-8 entries builder, fix route not escalate third wake
+RUN gh_batch.py patch binary base64-blob entries + pace count, backup gh_batch.py.bak-pre-binary-1806 exit 0
+RUN gh_batch.py --selftest 115/115 exit 0; seal --dry-run exit 0 binary_files 3 (was exit 1 UnicodeDecodeError 0x89); text manifest --dry-run exit 0 binary_files 0
+RUN gh_batch.py seal manifest_seal.json exit 0 commit cd6438cb49807df6a018eb0a357f02d5379fa167 files 6 calls 10
+RUN blob readback 6/6 byte-identical at cd6438cb plate/image sha256 0fea07a6f5eba3f3 lifecycle SUBMITTED exit 0 (contents API empty for >1MB PNG, blob API used)
+DECIDE WAKEUP+session queued TLDR-1806 locally per batcher rule (lane lands claim/seal/review/resp only)
+SKIP new claim this wake (own instance held max_claimed until seal; next wake picks)

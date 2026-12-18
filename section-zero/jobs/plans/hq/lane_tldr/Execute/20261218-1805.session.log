@@ -1,0 +1,9 @@
+session_id: worker-execute-20261218-1805-952dc5c4
+RUN fast_sync head c9801f91ce23 quota 4808/5000 todo_changed 16 bad 0 syncset 10/10 exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema Execute=builder; previous landed Execute 1745 critique APPLY-U6-ravi-R6 pass5 flagged, 1737 REG13 pass1 flagged redo-loop exit 0
+DECIDE break hardlinks job_instances+Execute lane_tldr before pick so claim edits cannot corrupt prior run
+RUN lane_wake --lane Execute --worker Execute-1805 --side noema --claim exit 5 critique fallback 2 rounds owe, resp-debt escalation oldest 20261217-1943, mint-on-empty UNIT-PDF lead-only left
+RUN mint_critique audit PDF-PANEL-IMAGE-U6S1P1-ravi-REG12 exit 0 PENDING p2 clean (audit view)
+RUN enumerate critique_cands Execute/noema exit 0 loaded 1148: only REG12-ravi pass1 and REG13-ravi pass1, both already carry pass1+pass2 stamps (REG12 pass2 flagged sha-form, REG13 pass2 clean CLAIMABLE); claimable_noema []
+DECIDE do not re-record duplicate pass1 critique on either looping round; no claimable side:noema builder (REG13-noema CLAIMED Forward-1751)
+SKIP direct gh_batch claim/seal: nothing claimed/sealed this wake; WAKEUP+log queued for main batcher per batcher rule

@@ -1,0 +1,8 @@
+session_id: learning-1807-worker-c9801f91
+RUN sync.py targeted diff-first exit 0 head c9801f91ce23971a9d861079fd91edbc9944ec51 rate remaining 4808 todo 27 fetched 27 fetch_gate exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v16 lanes.noema.yaml Learning=condenser exit 0
+RUN read landed 1757+1747 wakes exit 0
+RUN lane_wake.py --lane Learning --worker Learning-1807 --side noema --claim exit 0 duplicate REG11-R review offer, resp-debt escalation debt=7, mint-on-empty lead only
+DECIDE no condenser instance, duplicate review already evidenced 1613, run bounded audit instead of re-review
+RUN audit.py exit 0 landed_wakes_today 9 resps 0 unclosed 9 condenser_like 0 dup_gate 4/4
+SKIP re-review REG11-R ceremony; SKIP minting (lead only); SKIP remote push WAKEUP pair (main-batcher, queued TLDR-1807)

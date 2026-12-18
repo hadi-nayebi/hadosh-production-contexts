@@ -1,0 +1,10 @@
+session_id: worker-execute-20261218-1809-fae71d93
+RUN fast_sync.py exit 0 head cd6438cb49807df6a018eb0a357f02d5379fa167 quota 4798 todo_changed 6 syncset all present
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema Execute=builder exit 0
+RUN read history Execute 1745 + queued 1805 exit 0
+RUN lane_wake.py --lane Execute --worker Execute-1809 --side noema --claim exit 5 critique fallback 2 owe resp-debt 23 oldest 20261217-1943
+RUN mint_critique audit REG12 exit 0 PENDING p2 clean
+RUN critique_cands Execute/noema over 1579 exit 0 only REG12/REG13 pass1 loops claimable_noema []
+DECIDE picked none: both owed critiques already stamped pass1+pass2, recording duplicates; no claimable builder
+SKIP duplicate critique recording
+DECIDE queued TLDR-1809 for main batcher, no remote write by lane

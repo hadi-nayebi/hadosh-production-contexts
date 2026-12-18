@@ -179,6 +179,20 @@ def redo_created_at(fm):
     for a in fm.get("attempt_history") or []:
         if isinstance(a, dict) and _at(a.get("at")):
             ts.append(_at(a.get("at")))
+    if ts:
+        return min(ts)
+    # Reviews-1748 (REG12/REG13 shape): redo_of is also stamped at mint on
+    # regression rounds that are not engine redos; their history carries
+    # "PLANNED->PENDING minted", never "redo of", so creation was
+    # unprovable and EVERY stamp dropped forever -- picker re-offered
+    # pass 1 on REG12 (already flagged pair-complete) and REG13 (pass1+
+    # pass2 clean, CLAIMABLE) every wake. The earliest history stamp
+    # proves this instance existed from then; inherited stamps predate
+    # it and still drop, stamps recorded on this instance count.
+    for h in fm.get("history") or []:
+        m = re.match(r"-?\s*'?(\S+?)'?\s+", str(h))
+        if m and _at(m.group(1)):
+            ts.append(_at(m.group(1)))
     return min(ts) if ts else None
 def own_passes(fm):
     """Critique passes recorded on THIS instance (A-987: inherited redo
@@ -2221,6 +2235,22 @@ def selftest():
     chk("A-987 fresh redo critique ok", critique_ok(_fresh987) and critique_needed(_fresh987) == 0)
     chk("A-987 redo with unprovable creation drops stamps",
         not critique_ok(dict(_redo987, history=[], attempt_history=[])))
+    # Reviews-1748 plant (REG13 shape): redo_of stamped at mint, history
+    # "minted" not "redo of"; inherited stamps before mint drop, fresh
+    # pass1/pass2 after mint count, gate opens, nothing owed.
+    _mint987 = {"run_kind": "test", "minted_by": "ravi", "redo_of": "X-ravi-REG12",
+                "history": ["2026-12-18T22:00:25+00:00 PLANNED->PENDING minted"],
+                "critique": [
+                    {"pass": 1, "by": "old-mint", "at": "2026-12-18T21:32:23+00:00",
+                     "verdict": "clean", "note": "inherited", "side": "ravi"},
+                    {"pass": 1, "by": "sprint-mint", "at": "2026-12-18T22:01:00+00:00",
+                     "verdict": "clean", "note": "fresh p1", "side": "ravi"},
+                    {"pass": 2, "by": "noema-antistall", "at": "2026-12-18T22:39:00+00:00",
+                     "verdict": "clean", "note": "fresh p2", "side": "noema"}]}
+    chk("Reviews-1748 mint-stamped redo_of fresh critique ok",
+        critique_ok(_mint987) and critique_needed(_mint987) == 0)
+    chk("Reviews-1748 mint-stamped redo_of inherited-only owes pass 1",
+        critique_needed(dict(_mint987, critique=_mint987["critique"][:1])) == 1)
     # audit plants
     tv = {"PDF-ASSEMBLE": 13, "PDF-RAISE10": 9}
     a = audit("A-ravi-R1", {"type_id": "PDF-ASSEMBLE", "lifecycle": "CLAIMABLE", "run_kind": "test", "caption_font": "DejaVuSans",
