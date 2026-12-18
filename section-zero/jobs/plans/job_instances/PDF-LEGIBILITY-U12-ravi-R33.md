@@ -104,8 +104,8 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U12-ravi-R33
 type_version: 17
-lifecycle: HELD
-held_on: PDF-ASSEMBLE-U12-ravi-REG6
+lifecycle: CLAIMABLE
+held_on: ''
 objective: 'LEGIBILITY test round 33 unit-12 at v16, ravi side: judge the v15 blind V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG6/unit-12.pdf (sha256 7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310)
   produced by DONE PDF-ASSEMBLE-U12-ravi-REG6, this pdf_sha never legibility-judged (R15 judged the REG5 sha whose cover carried the maker score); per-panel verdicts at the v16 V43 pin (min_caption_px 9
   raw normalised to 1080, STANDARDS.draft.json V43) plus banned default-sans set; panel_ids = SEG-IMAGE pages.json lettered panels only (16 panels, 5 pages; silent  excluded). Aspect: paired-sentence balloons:
@@ -252,8 +252,15 @@ critique:
   verdict: clean
   note: audit --ids clean (C1-C59); inputs ASSEMBLE REG6 DONE + 7/5 SEG-IMAGE pages pinned path+sha; same input both sides; skill pinned injected-body; current type version; remint of C51/C9 faulted round
   side: ravi
+- pass: 2
+  by: noema-pipeline-next2345
+  at: '2026-12-18T04:32:11+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted CLEAN held-release: PDF-LEGIBILITY-U12-ravi-R33 pri2 v17; held_on ASSEMBLE REG6 DONE so release exact, skill_sha db4120f88ba2 injected-body verified recomputed equal both copies D19, input_sha 7004426c identical pair, pdf_sha256 7e2d151a in ASSEMBLE record, source git oids 10/10 exact fresh, depends_on 8 all DONE, targets side-disjoint, pass1 clean, no MISSING; HELD->CLAIMABLE'
+  side: noema
 history:
 - 2026-12-18T03:17:34+00:00 PLANNED->HELD minted
+- '2026-12-18T04:32:11+00:00 HELD->CLAIMABLE inputs ready pass2 clean held_on ASSEMBLE REG6 DONE noema-pipeline-next2345'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
