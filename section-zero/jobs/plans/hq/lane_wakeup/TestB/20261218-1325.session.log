@@ -1,0 +1,58 @@
+session_id: sz-testb-lane-tldr-20261218-1325-worker
+13:25:54 step 1 RUN cd ~/workspace/section-zero/polish && mkdir -p plans/hq/lane_wakeup/TestB ~/workspace/scratch; create session log
+13:25:54 step 1 EXIT 0 session log created stamp=20261218-1325
+13:25:59 step 2 RUN sed -n "1,260p" plans/job_types/ops/OPS-LANE-WAKEUP.md
+13:25:59 step 2 EXIT 0 read OPS-LANE-WAKEUP type
+13:26:08 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+13:26:08 step 3 EXIT 0 asks seen/open/lens read
+13:26:13 step 4 RUN ls -lt plans/hq/lane_wakeup/TestB | head -30; wc -c plans/hq/lane_wakeup/TestB/20261218-13*.md 2>/dev/null | tail -20
+13:26:14 step 4 EXIT 0 listed previous TestB wake files
+13:26:18 step 5 RUN cat plans/hq/lane_wakeup/TestB/20261218-1322.md; cat plans/hq/lane_wakeup/TestB/20261218-1322-resp.md
+13:26:18 step 5 EXIT 0 read previous wake+resp
+13:26:25 step 6 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD && git log -1 --oneline FETCH_HEAD
+13:26:28 step 6 EXIT 0 fresh git fetched
+13:26:32 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1325 --side ravi --claim
+13:26:38 step 7 EXIT 0 lane_wake claim attempt
+13:26:43 step 8 RUN grep -l " review$" plans/hq/lane_wakeup/TestB/20261218-*.md | tail -5; grep -h "^picked:.*review" plans/hq/lane_wakeup/TestB/20261218-*.md | tail -10
+13:26:43 step 8 EXIT 0 searched prior review-picked wakes
+13:26:47 step 9 RUN cat plans/hq/lane_wakeup/TestB/20261218-1304.md
+13:26:47 step 9 EXIT 0 read prior cross-review wake template
+13:26:54 step 10 RUN grep -A3 "^picked:.* review$" plans/hq/lane_wakeup/TestB/20261218-1222.md plans/hq/lane_wakeup/TestB/20261218-1301.md; grep -H "^checks:" plans/hq/lane_wakeup/TestB/20261218-1222.md plans/hq/lane_wakeup/TestB/20261218-1301.md
+13:26:54 step 10 EXIT 0 prior review checks shapes
+13:26:59 step 11 RUN ls -R plans/job_instances/PDF-LEGIBILITY-U8-noema-R52* 2>/dev/null; sed -n "1,120p" plans/job_instances/PDF-LEGIBILITY-U8-noema-R52.md
+13:26:59 step 11 EXIT 0 read review instance
+13:27:04 step 12 RUN sed -n "140,260p" instance; cat checklist.json; cat submit.md; partner lifecycle/claimed
+13:27:04 step 12 EXIT 0 read checklist submit partner
+13:27:13 step 13 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U8-noema-R52
+13:27:14 step 13 EXIT 0 deliverable checks rerun
+13:27:22 step 14 RUN sample-5-claims python + pdffonts + pdfinfo + partner diff + fresh-git ls-tree
+13:27:24 step 14 EXIT 0 sampled claims partner fresh-git
+13:27:28 step 15 RUN read render-1.png and render-5.png cold
+13:27:36 step 15 EXIT 0 renders legible dark-on-white captions, cover score withheld
+13:27:36 step 16 RUN cat plans/AGENTS.md
+13:27:36 step 16 EXIT 0 read plans house rules
+13:27:43 step 17 RUN grep lifecycle counts SUBMITTED/IN_REVIEW/CLAIMABLE by side in plans/job_instances/*.md
+13:27:43 step 17 EXIT 0 queue counts by lifecycle side kind
+13:27:50 step 18 RUN grep minted_by/critique/held_on PDF-RAISE10-U10-*-R27.md
+13:27:50 step 18 EXIT 0 pass2 eligibility R27 pair
+13:27:59 step 19 RUN sed -n "/^# PDF-LEGIBILITY/,/^## 6/p" plans/job_instances/PDF-LEGIBILITY-U8-noema-R52.md | head -80; asks open count
+13:27:59 step 19 EXIT 0 type body + asks count
+13:28:13 step 20 RUN grep glossary concepts own_minutes/seal/stamp; asks.py add --help
+13:28:13 step 20 EXIT 0 glossary concept for seal-stamp ask
+13:28:19 step 21 RUN glossary id for Seal/Lifecycle/Engine terms
+13:28:19 step 21 EXIT 0 concept ids
+13:28:23 step 22 RUN grep asks-open for claimed_at/done_at/own_minutes stamp asks
+13:28:23 step 22 EXIT 0 existing stamp ask search
+13:28:30 step 23 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind NOEMA --resp truth --concept C114 --what "Record real claim/submit stamps on pipeline seals: claimed_at equals done_at while own_minutes claims 8" --evidence "TestB 1325 cross-review PDF-LEGIBILITY-U8-noema-R52 claimed_at=done_at=2026-12-18T18:22:51Z own_minutes 8 history claim/run/submit same second; partner ravi-R52 claimed 18:11:16Z done 18:13:06Z"
+13:28:30 step 23 EXIT 0 registered seal-stamp ask
+13:28:40 step 24 RUN date; tail previous session log; git status asks.jsonl
+13:28:40 step 24 EXIT 0 clock and log shape
+13:28:46 step 25 RUN ls -l plans/hq/asks.jsonl; tail -2 plans/hq/asks.jsonl; git rev-parse --show-toplevel
+13:28:46 step 25 EXIT 128 asks ledger located
+13:29:04 DECIDE cross-review evidence verdict yes: run-checks 6/6, sample 5 claims 0 wrong, partner DONE same input/verdict; worker does not stamp, agent stamps
+13:29:04 step 26 RUN write plans/hq/lane_wakeup/TestB/20261218-1325.md
+13:29:04 step 26 EXIT 0 TLDR written
+13:29:09 step 27 RUN python bound-line counts on TLDR
+13:29:09 step 27 EXIT 0 bound lines validated
+13:29:15 step 28 RUN python3 plans/context/jobcommit.py TLDR-B1325 "TestB 1325 cross-review PDF-LEGIBILITY-U8-noema-R52 verdict yes evidence" --files plans/hq/lane_wakeup/TestB/20261218-1325.md plans/hq/lane_wakeup/TestB/20261218-1325.session.log plans/hq/asks.jsonl --author ravi
+13:29:37 step 28 EXIT 0 jobcommit queued TLDR-B1325

@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "TLDR-B1325",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1325.md",
+   "hq/lane_wakeup/TestB/20261218-1325.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 78,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 1325 cross-review PDF-LEGIBILITY-U8-noema-R52 verdict yes evidence",
+  "enqueued_at": 1797618577.5773923
+ },
+ {
+  "job_id": "TLDR-1326",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1325-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1325-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1325 accept",
+  "enqueued_at": 1797618605.579921
+ },
+ {
+  "job_id": "TLDR-1329",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1329-resp.md",
+   "hq/lane_wakeup/Context/20261218-1329-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-1329.md",
+   "hq/lane_wakeup/Context/20261218-1329.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1329 picked none exit4 resp-debt6 mint A-962"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1329",
+  "enqueued_at": 1797618638.8876288
+ },
+ {
+  "job_id": "TLDR-B1330",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1330.md",
+   "hq/lane_wakeup/TestB/20261218-1330.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1330 picked none exit4",
+  "enqueued_at": 1797618667.1274595
+ }
+]

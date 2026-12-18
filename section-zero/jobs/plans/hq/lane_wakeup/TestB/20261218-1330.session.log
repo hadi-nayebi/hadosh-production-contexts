@@ -1,0 +1,22 @@
+session_id: TestB-worker-20261218-1330-a7f3
+13:30:08 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch:$?; git log -1 --oneline FETCH_HEAD
+13:30:13 step 1 EXIT 0 f8dda01c67 n-2948 pipeline pass-2 RAISE10 U10 R27 pair CLAIMABLE answering r-2256
+13:30:13 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; echo ---; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; echo ---; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+13:30:14 step 2 EXIT 0 production
+13:30:14 step 3 RUN ls -t plans/hq/lane_wakeup/TestB/*.md | head -5
+13:30:14 step 3 EXIT 0 plans/hq/lane_wakeup/TestB/20261218-1320-resp.md
+13:30:14 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1330 --side ravi --claim
+13:30:42 step 4 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED).
+13:30:54 step 5 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb-1330-asks.txt; wc -l ~/workspace/scratch/testb-1330-asks.txt; head -1 ~/workspace/scratch/testb-1330-asks.txt; tail -3 ~/workspace/scratch/testb-1330-asks.txt
+13:30:54 step 5 EXIT 0 A-964 NOEMA · Record real claim/submit stamps on pipeline seals: claimed_at equals done_at while own_minutes claims 8 · evidence: TestB 1325 cross-review PDF-LEGIBILITY-U8-noema-R5
+13:30:54 step 6 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+13:30:54 step 6 EXIT 0 growth
+13:30:54 step 7 RUN grep -l '^lifecycle: SUBMITTED' plans/job_instances/*-ravi-*.md 2>/dev/null | head -20; echo ---INREV-noema; grep -l '^lifecycle: IN_REVIEW' plans/job_instances/*-noema-*.md 2>/dev/null | head -20; echo ---CLAIMABLE-ravi; grep -l '^lifecycle: CLAIMABLE' plans/job_instances/*-ravi-*.md 2>/dev/null | head -20
+13:30:54 step 7 EXIT 0 ---CLAIMABLE-ravi
+13:30:54 step 8 RUN ls plans/hq/lane_wakeup/TestB/20261218-1325* && grep -c . plans/hq/lane_wakeup/TestB/20261218-1330.session.log
+13:30:54 step 8 EXIT 0 16
+13:31:06 DECIDE picked none exit4, no owed review/pass2 from picker, repeat A-958/A-37 not new ask, lens growth not growing
+13:31:06 step 9 RUN date '+%H:%M %Z'
+13:31:06 step 9 EXIT 0 13:31 EST
+13:31:06 step 10 RUN python3 plans/context/jobcommit.py TLDR-B1330 'TestB 1330 picked none exit4' --files plans/hq/lane_wakeup/TestB/20261218-1330.md plans/hq/lane_wakeup/TestB/20261218-1330.session.log --author ravi
+13:31:07 step 10 EXIT 0 2026-12-18 13:31:07 QUEUED TLDR-B1330 catalog/done (rowless): TestB 1330 picked none exit4 (2 files, depth 4)
