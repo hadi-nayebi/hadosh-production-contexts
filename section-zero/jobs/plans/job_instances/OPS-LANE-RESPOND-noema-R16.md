@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R16
 type_version: 16
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R16 OPS-LANE-RESPOND v16 skill-injected (accept_output false): respond to Context wakeup report 20261218-1417 (picked-none exit-4 shape: every candidate skipped, own-side SUBMITTED
   awaiting other-side cross-review, lead-lane UNIT-PDF queues) with owner-accepted convention skill injected; aspect: picked-none is a mint/lane-map fault, not a lane fault - verify report against git,
@@ -141,8 +141,15 @@ critique:
   verdict: clean
   note: 'Context 1435 pass1: audit p0 clean; read round+partner ravi-R16 identical pinned sources (RESPOND v16 current, lanes, standards, 1417 report, skill) same objective picked-none mint/lane-map aspect distinct, held_on empty exact, inputs exist; can run and teaches picked-none response'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next1035
+  at: '2026-12-18T19:56:20+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted CLEAN: OPS-LANE-RESPOND-noema-R16 pri10 v16 ravi-minted picked-none mint/lane-map aspect Context report 20261218-1417; identical input_sha bb53e6f3250f both copies same objective/source/scope/type_version/priority/run_kind/skill_path, source pins 6/6 oid exact fresh incl owner-accepted RESPOND skill 4330befe and report 5a65156c, resp+session-log targets side-disjoint absent fresh session log in target_files+may_create_paths, deliverable in target_files, held_on empty, pass1 clean both copies, no MISSING, skill_sha ea621cde05e0 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  side: noema
 history:
 - 2026-12-18T19:37:03+00:00 PLANNED->PENDING minted
+- 2026-12-18T19:56:20+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1035
 held_since: ''
 ---
 
