@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "MANIFESTO-1816",
+  "author": "ravi",
+  "files": [
+   "core/jobs/demand_stat.py",
+   "hq/TIME_LEDGER_HISTORY.jsonl",
+   "jobs/ctx/MANIFESTO-1816.md",
+   "manifesto/20261218-18.md"
+  ],
+  "deletes": [],
+  "lines_added": 61,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 18:00 gate fixes C54+A987-remint, streams, competition",
+  "enqueued_at": 1797635898.081671
+ },
+ {
+  "job_id": "TLDR-1815",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1814-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1814-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1814 accept",
+  "enqueued_at": 1797636256.9896345
+ },
+ {
+  "job_id": "SWEEP-1838",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1823.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

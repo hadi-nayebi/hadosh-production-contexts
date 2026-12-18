@@ -123,7 +123,7 @@ def parse(text):
     # inherited pre-redo critique stamps count approved here exactly as
     # the picker gate counts them (not at all). One gate, both readers.
     d["redo_of"] = field(fm, "redo_of")
-    d["history"] = re.findall(r"^- '?\S+.*\bredo of\b.*$", fm, re.M)
+    d["history"] = re.findall(r"^- '?\S+.*(?:\bredo of\b|\bPLANNED->\S+\s+minted\b).*$", fm, re.M)
     d["minted_by"] = field(fm, "minted_by").lower()
     d["input_sha"] = field(fm, "input_sha")
     d["unit"] = (re.search(r"^  unit: *(\S+)", fm, re.M) or [None, ""])[1].strip("'\"")
@@ -529,7 +529,13 @@ def selftest():
     _orig987 = parse(mk2("PDF-PANEL-IMAGE-U6-ravi-REG11", "ravi", "CLAIMABLE",
                          [(1, "ravi", "clean", "sprint-mint-1346", 10),
                           (2, "noema", "clean", "noema-pipe", 20)], t="PDF-PANEL-IMAGE"))
-    ok987 = not approved(_redo987) and approved(_orig987)
+    # REG13 remint lineage: redo_of + normal minted history + fresh passes
+    # after the mint is approved/ready, exactly as the picker gate reads it.
+    _remint987 = parse(mk2("PDF-PANEL-IMAGE-U6-ravi-REG13", "ravi", "CLAIMABLE",
+                         [(1, "ravi", "clean", "sprint1642-mint", 10),
+                          (2, "noema", "clean", "noema-antistall-1739", 20)],
+                         "redo_of: PDF-PANEL-IMAGE-U6-ravi-REG12\n", t="PDF-PANEL-IMAGE"))
+    ok987 = not approved(_redo987) and approved(_orig987) and approved(_remint987)
     print("selftest A-987 inherited redo not approved", "PASS" if ok987 else "FAIL",
           approved(_redo987), approved(_orig987))
     # TLDR-0312h plant: quoted history mint line counts (CAL2 BLOCKED shape);
