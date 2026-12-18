@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U10-ravi-R49
 type_version: 17
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 49 unit-10 at v17: judge RAISE10-raised PDF plans/context/units/unit-10/unit-10-raise10-ravi-r13.pdf sha256 bdb6d031426be730a79ca287dc8adc6f6e6e139f12d149b69de19f2ffa8952a3,
   produced by DONE PDF-RAISE10-U10-ravi-R13; per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 22 lettered panels, 3 silent (S1:P1,S3:P13,S4:P16), 8 pages, PatrickHand-Regular only. Aspect:
@@ -279,6 +279,7 @@ history:
 - 2026-12-18T14:23:23+00:00 CLAIMED->RUNNING
 - 2026-12-18T14:23:23+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U10-ravi-R49/checklist.json
 - 2026-12-18T14:24:54+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-18T14:25:51+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next0680 sample5 0 wrong renders cold
 held_since: ''
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T14:40:41+00:00'
@@ -292,6 +293,12 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-18T14:24:54+00:00'
+review:
+  by: noema-pipeline-next0680
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong renders viewed cold: checklist pdf_sha bdb6d031 equals mint-written raise10 record pdf_sha and sha256 recomputed from unit-10 raise10 pdf, sole PatrickHand-Regular embedded subset pdffonts; 22/22 lettered panels pass fail_count 0 verdict pass bound in submit panel_ids equal fill 3 silent S1:P1/S3:P13/S4:P16 excluded; render set 8 pages width 400 equals checklist render_width_px; caption_px 8.06 at 400 normalised 21.76 vs V43 min 9 lettering_font PatrickHand-Regular not banned; cover score withheld captions dark-on-white below plates legible phone size concept space boatness/text calculator/tokens/boat-house ness/invention idea/ness directions/three-fifty-twelve-thousand dimensions/token space no truncation; side-review yes TestB-agent maker Context-0310 reader TestB-0919 not in chain_makers; skill_sha db4120f88ba2 injected-body verified recomputed; verdict yes'
+  at: '2026-12-18T14:25:51+00:00'
+reviewed_at: '2026-12-18T14:25:51+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
