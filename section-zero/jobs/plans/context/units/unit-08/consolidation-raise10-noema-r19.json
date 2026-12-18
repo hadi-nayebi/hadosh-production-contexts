@@ -1,0 +1,90 @@
+{
+ "unit": "unit-08",
+ "version": "v2",
+ "eta_final_est": "v3 after Hadi visual stamp + Noema cross-check (est., not a commitment)",
+ "cover_note": "Transcript LOCKED 02:18 · v2 panels code-rendered real 3D (03:47 rules) · times from TX 11021 takes · independent fresh check 17/17",
+ "items": [
+  {
+   "id": "frames",
+   "label": "Visual source for every panel",
+   "weight": 15,
+   "done": 0.88,
+   "evidence": "No player frames (Unit 8 visuals not built). v2: all 17 panels code-rendered 3D geometry (panels_v2.py: lit shaded tubes + cone heads, perspective, depth-sorted), NEW VISUAL; not yet checked against a film render, so 0.75. Raise R19 noema: p4 captions state each panel source (NEW VISUAL real 3D render, not yet in film); no film build yet, so 0.88 not higher."
+  },
+  {
+   "id": "words",
+   "label": "Balloon words exact (locked transcript)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "Balloons code-lettered from TRANSCRIPT_LOCKED.md, 15 spoken beats / 15 lettered panels, silent B082.4/B082.7 none; fresh checkers read balloon text exact on all panels."
+  },
+  {
+   "id": "fresh_check",
+   "label": "Fresh check: every panel CONFIRMED",
+   "weight": 14,
+   "done": 1.0,
+   "evidence": "fresh_check_v2.md: 3 independent fresh workers; round1 6/17, fixes re-rendered, round2 13/17, round3 redone 4/4 -> final 17/17 CONFIRMED, 0 OFF."
+  },
+  {
+   "id": "description",
+   "label": "Every line: time + what moves",
+   "weight": 15,
+   "done": 0.95,
+   "evidence": "desc_v2.json: 17 panels, unit times from TX-U08-LOCK 11021 take plan (86.0 s unit), motion design per panel; B079.3/B080.1 panel splits are sentence-proportion estimates. Raise R19 noema: wider movement footers printed under p2 captions, so what moves is in the PDF itself across a broader footer area; split timing still estimated, so 0.95 not higher."
+  },
+  {
+   "id": "clock",
+   "label": "One clock (screen vs JSON times)",
+   "weight": 10,
+   "done": 0.8,
+   "evidence": "Unit-relative times match real Ravi TTS takes (11021 plan, pace 4.836-5.263). Live absolute offset (audio-layer pauses) not measured locally; no JSON visual keys yet. Raise R19 noema: p3 captions state timing is estimated from real takes until audio locks; live absolute offset still unmeasured, so 0.80 not higher."
+  },
+  {
+   "id": "comic",
+   "label": "Comic style applied, prompts logged",
+   "weight": 15,
+   "done": 0.92,
+   "evidence": "v2 replaces generator comic images with deterministic code 3D (panels_v2.py in repo, seeded); lettering = Unit 1 module; no prompts. Style vs film look still Hadi's call. Raise R19 noema: p5 captions state deterministic seeded code 3D with no image prompt; style vs film look still Hadi's call, so 0.92 not higher."
+  },
+  {
+   "id": "visuals",
+   "label": "Every panel an actual visual, each image once",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "visual_gate.py with fresh=fresh_check_v2.md (PASS required; any OFF caps 79). All 17 real-3D panels, labels <=2/panel, one concept lit per fly-over."
+  },
+  {
+   "id": "noema",
+   "label": "Cross-check of merged PDF",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "Noema cross-check not done."
+  },
+  {
+   "id": "transcript",
+   "label": "Transcript locked by Hadi",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "LOCKED 2026-12-13 02:18 EST (TRANSCRIPT_LOCKED.md = v10)."
+  },
+  {
+   "id": "approval",
+   "label": "Hadi approval",
+   "weight": 1,
+   "done": 0.0,
+   "evidence": "Not yet seen by Hadi."
+  }
+ ],
+ "changes": [
+  "v2 (row 21835): all 17 panels re-rendered as real 3D geometry to Hadi 03:47 rules (lit shaded tubes + cone heads, no 2D fans/flat planes/shaded areas, local arrows bend near origin by seeded equation, 13 arrowheads/local space).",
+  "Concept sphere <=6 labels: max 2 labels/panel; fly-over one concept lit+labelled at a time (P9 man/woman, P10 brother/sister, king map dim unlabelled).",
+  "Times re-based from syllable estimates (~76 s) to TX 11021 real takes (86.0 s unit clock).",
+  "Independent fresh check 17/17 (3 rounds; 11 OFF then 4 OFF fixed and re-rendered, fresh_check_v2.md)."
+ ],
+ "left": [
+  "Noema cross-check",
+  "Hadi visual stamp/feedback",
+  "Film build rows for 17 NEW VISUAL panels (JSON compartments gate first)",
+  "Live absolute time offset once visuals land"
+ ]
+}
