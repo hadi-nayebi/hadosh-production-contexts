@@ -1,0 +1,20 @@
+unit: unit-12
+segment: S7
+segment_index: 7
+carry_in: unit-12/S6 translations helped set the first knobs but are limited, so far more equations are needed, and the plentiful simple kind is hiding the next word and guessing it
+standards: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44
+- Purpose: close unit-12 on the next-word hinge: every page already holds the answers, and guessing the next word well means knowing how every word before it shapes the meaning cite: section-zero/jobs/plans/context/units/unit-12/TRANSCRIPT_LOCKED.md @513b1b1ba495fe27727c862c907e71497233fdf3
+- S7 is the seventh and closing segment of unit-12 and holds beats B102.2 and B102.3 in panels P15 (B102.2) and P16 (B102.3), one beat per panel, with no consolidations cite: section-zero/jobs/plans/job_instances/PDF-SEGMENT-U12-ravi-PROD/segments.json @513b1b1ba495fe27727c862c907e71497233fdf3
+- Carry-in from S6: B102 says translations helped set the first knobs, but there are only so many translations and a lot of knobs, so far more equations are needed cite: section-zero/jobs/plans/context/units/unit-12/TRANSCRIPT_LOCKED.md @513b1b1ba495fe27727c862c907e71497233fdf3
+- Carry-in from S6: B102.1 names the plentiful simple kind of equation, hide the next word and guess it, shown as a sentence with a blank at the end cite: section-zero/jobs/plans/context/units/unit-12/TRANSCRIPT_LOCKED.md @513b1b1ba495fe27727c862c907e71497233fdf3
+- Narration B102.2 verbatim: "Every page ever written already holds the answers. Each word is the answer for the words before it." cite: section-zero/jobs/plans/context/units/unit-12/TRANSCRIPT_LOCKED.md @513b1b1ba495fe27727c862c907e71497233fdf3
+- Visual B102.2: text streams past, each next word lighting as its own answer cite: section-zero/jobs/plans/context/units/unit-12/TRANSCRIPT_LOCKED.md @513b1b1ba495fe27727c862c907e71497233fdf3
+- Narration B102.3 verbatim: "And to guess the next word well, a model has to know how every word before it shapes the meaning." cite: section-zero/jobs/plans/context/units/unit-12/TRANSCRIPT_LOCKED.md @513b1b1ba495fe27727c862c907e71497233fdf3
+- Visual B102.3: the blank waits and threads from every word lean toward it, hinging to unit-13 cite: section-zero/jobs/plans/context/units/unit-12/TRANSCRIPT_LOCKED.md @513b1b1ba495fe27727c862c907e71497233fdf3
+- No lead-out past B102.3: S7 is the last segment and B102.3 the last beat of unit-12 cite: section-zero/jobs/plans/job_instances/PDF-SEGMENT-U12-ravi-PROD/segments.json @513b1b1ba495fe27727c862c907e71497233fdf3
+- T1: All 14 unit transcripts are locked; changes enter only as A/B alternates and never block building cite: section-zero/jobs/plans/context/STANDARDS.draft.json @513b1b1ba495fe27727c862c907e71497233fdf3
+- T2: Narration adds meaning; the picture carries motion. Recall phrases echo the earlier exact wording. Reveals are slow and planted. Truth beats symmetry. No repetition cite: section-zero/jobs/plans/context/STANDARDS.draft.json @513b1b1ba495fe27727c862c907e71497233fdf3
+- T4: Transformers are mentioned once and never equated with all language models cite: section-zero/jobs/plans/context/STANDARDS.draft.json @513b1b1ba495fe27727c862c907e71497233fdf3
+- V5: PDF panels use one generated comic/collage image style from one stable prompt; lettering is Noema's handwritten dyslexia-friendly style, toned down, at most two balloons, never covering the picture cite: section-zero/jobs/plans/context/STANDARDS.draft.json @513b1b1ba495fe27727c862c907e71497233fdf3
+- V7: Unit PDF pages use a 2x2 grid: at most 4 panels per page cite: section-zero/jobs/plans/context/STANDARDS.draft.json @513b1b1ba495fe27727c862c907e71497233fdf3
+- V44: Typed lettering in an assembled unit PDF uses the approved Unit 1 hand-lettering font PatrickHand-Regular, embedded and subset; default sans is never the lettering font cite: section-zero/jobs/plans/context/STANDARDS.draft.json @513b1b1ba495fe27727c862c907e71497233fdf3

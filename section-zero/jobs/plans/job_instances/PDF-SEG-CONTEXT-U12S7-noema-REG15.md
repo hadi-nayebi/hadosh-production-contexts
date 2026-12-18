@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U12S7-noema-REG15
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG15 (graduated PDF-SEG-CONTEXT re-tested at the current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-12 S7 (panels P15,P16; beats B102.2 | B102.3) from DONE PDF-SEGMENT-U12-ravi-PROD; earlier SEG-CONTEXT rounds on unit-12: U12S2 REG5/REG6, U12S4 REG3, never the closing segment. Aspect: closing segment
@@ -103,9 +103,9 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
+claimed_by: noema-pipeline-next2320
+claimed_at: '2026-12-18T02:05:44+00:00'
+done_at: '2026-12-18T02:05:44+00:00'
 own_minutes: ''
 attempts: 0
 writer: Noema
@@ -129,7 +129,7 @@ minted_by: ravi
 input_space: unit-12 S7 closing segment (PDF-SEGMENT-U12-ravi-PROD); first unit-12 closing context regression
 hadi_verdict: false
 transcript_sha: f3992f4494fbbc916955c9bb46e9fb8381077e23
-maker_run: ''
+maker_run: noema-pipeline-next2320
 held_minutes: 0
 held_since: ''
 input_sha: 467658f2e09dfa7a508d2c0e7feae999e3f2fa4b
@@ -151,6 +151,10 @@ critique:
 history:
 - 2026-12-18T02:01:20+00:00 PLANNED->PENDING minted
 - 2026-12-18T02:03:57+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next2315
+- 2026-12-18T02:05:44+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next2320
+- 2026-12-18T02:05:44+00:00 CLAIMED->RUNNING
+- 2026-12-18T02:05:44+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U12S7-noema-REG15/context_pack.md
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U12S7-noema-REG15/context_pack.md
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
