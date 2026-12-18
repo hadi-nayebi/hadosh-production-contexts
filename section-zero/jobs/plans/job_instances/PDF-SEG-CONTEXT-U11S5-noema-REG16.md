@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S5-noema-REG16
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: KILLED
 held_on: ''
 objective: 'REGRESSION round REG16 (graduated PDF-SEG-CONTEXT re-tested at the current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-11 S5 (panels P12,P13; beats B098 | B098.1+B098.2 consolidated on P13) from DONE PDF-SEGMENT-U11-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-11 S5 (earlier unit-11: S3
@@ -158,6 +158,7 @@ history:
 - 2026-12-18T08:45:09+00:00 PLANNED->PENDING minted
 - 2026-12-18T08:56:29+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0310
 - 2026-12-18T08:58:11+00:00 CLAIMABLE->CLAIMED by Forward-0355
+- '2026-12-18T10:08:09+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next0390 first kill past kill_at, claimer Forward-0355 no seal, context_pack/submit absent fresh head, never merge partial; cause claim-without-execution-session inside 20min kill window (pair ravi REG16 DONE same input, type/input not fault); change reactivate next unit attempts+1 claim fields cleared different worker claims oldest-ready'
 maker_run: ''
 held_since: ''
 claimed_head: 45ad30c7209391c32589ff4d4141b9645a6d2974

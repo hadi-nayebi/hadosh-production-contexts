@@ -117,8 +117,8 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U4S1-noema-CAL2
 type_version: 18
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'ESCALATED third claim expiry type-vs-input diagnosis (this note): reactivate only main-pipeline same-wake executing session, lane claims refused until picker executes lane_wake, never merge partial'
 objective: 'PDF-SEG-DRAFT draft unit-04 S1 panels P1,P2,P3,P4 (B036,B036,B037,B037) from PDF-SEG-CONTEXT-U4S1-noema-CAL; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production):
   expected output is the same kind as approved Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster comic panels, hand-lettered speech balloons drawn on the art (no typed
   captions under panels), warm illustrated workshop set continuous with Units 1-4, per-panel footer ''Pn · Bnnn · spoken … · frame …''. Scored against that page by a non-maker. CAL2 paired current-version
@@ -227,6 +227,8 @@ history:
 - '2026-12-18T09:13:08+00:00 BLOCKED->CLAIMABLE attempt 3: blocked-clear 04:05 wake: reactivate per held_on diagnosis - different worker executes in same wake with lane_wake.py executed not read as text,
   never merge partial (draft.json/briefs absent at kill), inputs unchanged critique clean, pair ravi CAL2 DONE'
 - 2026-12-18T09:23:38+00:00 CLAIMABLE->CLAIMED by Learning-0407
+- '2026-12-18T10:08:09+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next0390 third claim expiry past kill_at, claimer Learning-0407 no seal, draft.json/briefs absent fresh head, never merge partial; cause claim-without-execution-session third time (Forward-1809, Forward-0045 lane_wake read-as-text, Learning-0407) despite BLOCKED held_on same-wake-execution condition, type/input not fault (pair ravi CAL2 DONE, critique clean, skill pinned); change BLOCKED escalated, reactivate only main-pipeline same-wake executing session, lane claims refused until picker executes lane_wake'
+- '2026-12-18T10:08:09+00:00 KILLED->BLOCKED held_on ESCALATED third claim expiry: reactivate only main-pipeline same-wake executing session, never merge partial'
 attempt_history:
 - id: PDF-SEG-DRAFT-U4S1-noema-CAL2
   by: Forward-0045
