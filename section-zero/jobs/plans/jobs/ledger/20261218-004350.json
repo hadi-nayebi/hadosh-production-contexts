@@ -1,0 +1,108 @@
+[
+ {
+  "job_id": "TLDR-0032",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0031-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0031-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0031 blocked",
+  "enqueued_at": 1797572516.115486
+ },
+ {
+  "job_id": "SPEC-0042a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/GLOSSARY.md",
+   "plan/WORKFLOW_SPEC.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 668,
+  "lines_removed": 624,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 297",
+  "enqueued_at": 1797572533.6285248
+ },
+ {
+  "job_id": "FIX-U02-P24-P26-AB",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73458.md"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "create: fix row for U2 P24-P26 DIFF (row 46882 closed without fix)",
+  "enqueued_at": 1797572548.425131
+ },
+ {
+  "job_id": "LAYER-U02-TWICE-TOKEN",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/APPLY_WAVE.md"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "APPLY_WAVE.md": [
+    4024,
+    4074
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "hold re-check: AUDIO-BASE-100 done/not_a_gate -> released, APPLY_WAVE corrected, asset queued to staging",
+  "enqueued_at": 1797572553.4631524
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261218-004251.json"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch a4cdc6b ledger (2 jobs)",
+  "enqueued_at": 1797572571.703777
+ },
+ {
+  "job_id": "SWEEP-0043",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0038-resp.md",
+   "hq/team_ravi/production-20261218-0040__production__0040.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

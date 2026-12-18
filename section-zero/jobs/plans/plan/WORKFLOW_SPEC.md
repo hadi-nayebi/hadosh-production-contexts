@@ -532,3 +532,13 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "Has there been any update in the PDF so far during the previous runs weren't the minted jobs supposed to do the same thing?" 22:39 (r-2116)
   - where: mint inputs; unit draft pointer; ASSEMBLE/RAISE10
   - prove: `mint gate requires best-so-far input; passing round updates unit draft pointer in fresh git`
+
+## UNIT ALIGNMENT + PDF BOARD (23:49-23:54)
+- **R-115** Per-unit alignment wakeup for every 100%-approved unit: recurring check of video/JSON/assets/live vs approved PDF+transcript, flags drift, wakes a side chat to fix; video changes only through A/B variants vs the main video; approved unit is the consolidated quality reference
+  - Hadi: "every unit we are going to start to have developed this recurring job that we continue to check to see what is off in our video then it will be produced as an AB testing. So the video will only change through AB testing" 23:53 (r-2123); Unit 1 100%/reference investigation 23:52 (r-2127)
+  - where: per-unit UNIT-ALIGN wakeup cron/type; unit-0N-doneness-audit.md; A/B route
+  - prove: `recurring alignment job exists per 100% unit (U1-U5), runs on schedule, flags land as A/B variants only, no direct main-video change`
+- **R-116** Dashboard page 1 = U1-U14 PDF board (state, score, chain/off-chain, panels needing images, alignment, next Hadi stamp story order); old dashboard page 2; cap 1800x3360
+  - Hadi: "we are focusing on building every PDF So make sure that the the dashboard gets adjusted based on this" 23:54 (r-2124)
+  - where: sz-dashboard-30min cron; pdf_board.py/draw.py; files/dashboard/
+  - prove: `every dashboard run renders page-1 PDF board + page 2 within cap, counts agree with STAMPS/push80 scores in fresh git`

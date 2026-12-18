@@ -1,0 +1,30 @@
+[
+ {
+  "job_id": "ALIGN-U01-TEXT-B009NOTE",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "align/done: b001-005 B007 why-string reworded to locked wording (transformer 1 string->0); unit-01 _readme B009 split note (s1=U1 PDF v9, s2-3=U2 PDF v5)",
+  "files": [
+   "system/scenes/section-zero/b001-005.json",
+   "system/scenes/section-zero/unit-01.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "a4cdc6bc0336d83c898099e81ae0891f7147fbe3"
+ },
+ {
+  "job_id": "ALIGN-U02-TWICE-ASSET",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "align/done: twice token asset (P051-T, sha256 6cecfad1...816b6) into staging assets/unit-02; unit-02 asset path+sha measured (row 29772 input)",
+  "files": [
+   "system/scenes/assets/unit-02/twice-token@2x.png",
+   "system/scenes/section-zero/unit-02.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "a4cdc6bc0336d83c898099e81ae0891f7147fbe3"
+ }
+]
