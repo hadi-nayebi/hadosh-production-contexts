@@ -1,0 +1,7 @@
+session_id: exec1520-09ffc2412aa7
+RUN sync.py exit 0 head d716e43129fb550f884bd01711d196af43af2f86 quota 4785 todo 13 syncset 5/5 TLDR v12 RESPOND v16 Execute=builder
+RUN lane_wake.py --lane Execute --worker Execute-1520 --side noema --claim exit 4 NONE claimable
+DECIDE picked none: RESPOND-noema-R16 claim-refused Learning-1507; RAISE10-U6-ravi-R28 own-side review owed; WAKEUP-noema-R14 cross-review owed
+SKIP resp-debt 16 escalation-only, does not block pick (v12)
+RUN deliverable check1 on 20261218-1520.md (see seal log)
+RUN gh_batch seal WAKEUP+log+2 KILLED instances (pickup-fix direct seal landing)
