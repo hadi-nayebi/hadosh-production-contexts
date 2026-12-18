@@ -1,0 +1,14 @@
+session_id: sz-testb-20261218-1130-worker
+11:30:30 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens + read prev TLDR
+11:30:39 step 1 EXIT 0 fetch ok asks seen/open lens=allocation
+11:30:39 step 2 RUN lane_wake --lane TestB --worker TestB-1130 --side ravi --claim
+11:31:05 step 2 EXIT 4 NONE claimable 5 lead-only UNIT-PDF 2 SKIPPED RAISE10 pair
+11:31:05 step 3 RUN census lifecycles + critique/pass2 owed check
+11:31:36 step 3 EXIT 0 census CLAIMABLE1 noema SUBMITTED1 ravi IN_REVIEW0
+11:31:36 step 4 RUN verify critique pass2 state RAISE10 U7 pair + prev picked-none format
+11:32:03 step 4 EXIT 0 pair critique verified prev format read
+11:32:03 step 5 RUN write TLDR 20261218-1130.md
+11:32:03 DECIDE picked none: exit4, no claimable/review/xrev/pass2 owed by TestB
+11:32:03 step 5 EXIT 0 TLDR written
+11:32:03 step 6 RUN jobcommit TLDR-B1130 TLDR+session log
+11:32:12 step 6 EXIT 0 commit queued TLDR-B1130

@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "TLDR-P1125",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1125.md",
+   "hq/lane_wakeup/Production/20261218-1125.session.log",
+   "jobs/ctx/TLDR-P1125.md"
+  ],
+  "deletes": [],
+  "lines_added": 65,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production 1125 PDF-RAISE10-U7-ravi-R25 submitted checks 4/5",
+  "enqueued_at": 1797611503.086549
+ },
+ {
+  "job_id": "TLDR-B1130",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1130.md",
+   "hq/lane_wakeup/TestB/20261218-1130.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1130 wakeup picked none exit4",
+  "enqueued_at": 1797611524.2910533
+ },
+ {
+  "job_id": "TLDR-1131",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1131.md",
+   "hq/lane_wakeup/Context/20261218-1131.session.log",
+   "hq/lane_wakeup/TestB/20261218-1130-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1130-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 1130 accept"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context-1131-picked-none",
+  "enqueued_at": 1797611553.4399195
+ },
+ {
+  "job_id": "SWEEP-1135",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-1132__testb__1132.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

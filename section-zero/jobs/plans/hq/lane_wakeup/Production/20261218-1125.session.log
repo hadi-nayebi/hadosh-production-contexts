@@ -1,0 +1,22 @@
+session_id: prod-worker-20261218-1125-cea405a4
+11:25:41 step 1 RUN read OPS-LANE-WAKEUP type v15; mkdir lane/scratch
+11:25:41 step 1 EXIT 0 type read
+11:25:49 step 2 RUN git fetch repo muse/sz-jobs; asks seen/open/lens; read prev 1122 pair
+11:26:03 step 2 EXIT 0 fetch d45461ec; asks open 165 lines; lens allocation; prev 1122 paired resp exit none
+11:26:03 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1125 --side ravi --run-kind production --claim
+11:26:17 step 3 EXIT 0 lane_wake output in scratch
+11:26:29 step 4 RUN read instructions 732 lines; inspect instance/consolidation/history files
+11:27:24 step 4 EXIT 0 source 4pp 12 panels; P1/P2 bright vs dark rest; captions-only build entry
+11:27:24 step 5 RUN pdfscore unit 7; neighbour pdftotext heads; history files
+11:28:39 step 5 EXIT 0 pdfscore.py absent at that path; neighbours carry Comic footers; work 71.0
+11:28:39 DECIDE frames 0.6->0.80 clock 0.85->0.94 comic 0.9->0.98 rise 5.1; every panel source/comic footer, P5-P8 one-clock footer
+11:28:39 step 6 RUN write captions.json + RAISE10 md + consolidation r25, build via build_unit_pdf.py
+11:28:59 step 6 EXIT 0 built sha c542947240b1 work 76.1 rise 5.1
+11:28:59 step 7 RUN 5 deliverable checks verbatim from instance front matter
+11:30:11 step 7 EXIT 1 checks 4/5 maker chain_makers Context-0635 non-producer; visual no overflow
+11:30:11 BLOCKED maker check mint fault, instance not hand-edited
+11:30:11 step 8 RUN jobs.py seal PDF-RAISE10-U7-ravi-R25 --output plans/context/units/unit-07/unit-07-raise10-ravi-r25.pdf --by Production-1125
+11:30:55 step 8 EXIT 0 sealed SUBMITTED ENG-seal-11301144 queued
+11:30:55 step 9 RUN asks add A-917; write TLDR; jobcommit TLDR-P1125
+11:31:22 step 9 EXIT 0 TLDR written; committing
+11:31:40 step 10 RUN jobcommit TLDR-P1125 text files only after binary refusal
