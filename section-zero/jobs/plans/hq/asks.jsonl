@@ -5634,3 +5634,9 @@
 {"ev": "lens", "job": "sz-dashboard-30min", "resp": "truth", "ts": "2026-12-18T16:36:03Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T16:36:38Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T16:36:38Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T16:37:03Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T16:37:03Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-18T16:37:25Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "growth", "ts": "2026-12-18T16:37:25Z"}
+{"ev": "add", "id": "A-921", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint ravi-side claimable PDF-chain test work for TestB or route UNIT-PDF mint-on-empty entries to a lane that fits", "evidence": "TestB 1136 lane_wake exit4 NONE claimable, 5 UNIT-PDF lead-only entries left, only candidate PDF-RAISE10-U7-ravi-R25 own-side SUBMITTED", "concept": "C149", "ts": "2026-12-18T16:38:00Z"}
+{"ev": "add", "id": "A-922", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "production", "what": "diagnose claim-expiry kill PDF-RAISE10-U10-noema-R24 (no seal by kill_at) and gate seal-or-handoff before claim expiry", "evidence": "glossary_link since 2026-12-18T16:06Z fresh git 9a28ae3d58 KILLED 16:09:51Z; C118 IMPLEMENTED->PARTIAL, C318 already PARTIAL", "concept": "C118", "ts": "2026-12-18T16:38:09Z"}
