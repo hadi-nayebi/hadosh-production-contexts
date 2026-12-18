@@ -124,7 +124,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U9S5P12-ravi-REG10
 type_version: 11
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG10 (graduated PDF-PANEL-IMAGE re-tested at the current type version v11; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-09 S5 P12 brief + prompt from DONE PDF-SEG-DRAFT-U9S5-ravi-PROD (beat B086.6); earlier PANEL-IMAGE rounds on unit-09 are S1 only (R5/R6/R7/CONF), never the closing panel. Owed work: production panel
@@ -237,8 +237,15 @@ critique:
   verdict: flagged
   note: 'pass2 noema targeted FLAGGED: repinned PANEL-IMAGE U9S5P12 REG10 pair pri14; pair identical input_sha 9da63613, equal non-empty skill_sha 47434c0c59c6 both copies BUT does not match sha256 90398693e70a of landed skill file plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md, so D19 skill pin fails - not CLAIMABLE, stays PENDING; source pins 4/4 exact fresh (draft P12 brief+prompt, standards sha256 cd3798bd verified), dep SEG-DRAFT-U9S5-ravi-PROD DONE, draft P12 present, counted_overlays [] correct, targets side-disjoint, type v11, accept_output false, pass1 clean both, no MISSING; owner repin both copies to landed skill sha256 or delete+remint clean, then pass3; no readiness flip faked'
   side: noema
+- pass: 3
+  by: noema-pipeline-next2305
+  at: '2026-12-18T03:57:15+00:00'
+  verdict: clean
+  note: 'pass3 noema targeted CLEAN withdrawing wrong-form pass2 flag: PDF-PANEL-IMAGE-U9S5P12-ravi-REG10 pri14; skill_sha 47434c0c59c6 is injected-body sha per jobs.convention_skill (contested lines parked before hashing, recomputed fresh 47434c0c59c6; whole-file sha256 90398693e70a is wrong form r-2085/A-594 r-2088), equal both copies D19, input_sha 9da63613 identical pair, source pins 4/4 exact fresh, dep SEG-DRAFT-U9S5-ravi-PROD DONE, standards sha256 cd3798bd verified, counted_overlays [] correct, targets side-disjoint, pass1 clean, no MISSING; PENDING->CLAIMABLE'
+  side: noema
 history:
 - 2026-12-18T01:24:26+00:00 PLANNED->PENDING minted
+- 2026-12-18T03:57:15+00:00 PENDING->CLAIMABLE inputs ready pass3 clean noema-pipeline-next2305 (injected-body skill pin verified, wrong-form pass2 flag withdrawn)
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
