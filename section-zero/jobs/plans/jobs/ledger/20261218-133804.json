@@ -1,0 +1,62 @@
+[
+ {
+  "job_id": "TLDR-1333a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2258.lock",
+   "hq/inbox_ravi/r-2258.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint1333 answer n-2948 streams staffed",
+  "enqueued_at": 1797618988.872525
+ },
+ {
+  "job_id": "TLDR-P1335",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1335.md",
+   "hq/lane_wakeup/Production/20261218-1335.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1335 picked none caught up",
+  "enqueued_at": 1797619006.2912505
+ },
+ {
+  "job_id": "SWEEP-1338",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-10/RAISE10_cfd10812eec0b91598bc48cb50d7410f1d82e61bb29249cda704127019e63611-ravi-r27.md",
+   "context/units/unit-10/consolidation-raise10-ravi-r27.json",
+   "hq/lane_wakeup/Production/20261218-1332-resp.md",
+   "hq/team_ravi/context-20261218-1334__context__1334.md",
+   "hq/team_ravi/production-20261218-1334__production__1334.md"
+  ],
+  "deletes": [],
+  "lines_added": 139,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "RAISE10_cfd10812eec0b91598bc48cb50d7410f1d82e61bb29249cda704127019e63611-ravi-r27.md": [
+    0,
+    1106
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

@@ -1,0 +1,18 @@
+session_id: prod-1335-f8db80dc5f4845e5
+13:35:17 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md + date
+13:35:17 step 1 EXIT 0 stamp 20261218-1335
+13:35:20 step 2 RUN read OPS-LANE-WAKEUP v15 + git fetch muse/sz-jobs (repo)
+13:35:23 step 2 EXIT 0 fresh ef025b2b04 then 82cb8c390a
+13:35:25 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+13:35:26 step 3 EXIT 0 seen ok, 180 open A-123..A-949, lens allocation
+13:35:30 step 4 RUN read previous 20261218-1332.md
+13:35:30 step 4 EXIT 0 picked none, RAISE10 noema CLAIMABLE then
+13:35:40 step 5 RUN lane_wake.py --lane Production --worker Production-1335 --side ravi --run-kind production --claim
+13:35:48 step 5 EXIT 4 NONE claimable, skipped OPS-LANE-RESPOND-noema-R15-R side, resp-debt 3 oldest 0110
+13:36:00 step 6 RUN census instance files + read 1332-resp + fresh ls-tree
+13:36:02 step 6 EXIT 128 census ok prod DONE266 HELD37 claimable0; FETCH_HEAD ref needed -- separator, reran
+13:36:10 step 7 RUN git fetch + log/ls-tree FETCH_HEAD -- + asks open to scratch
+13:36:14 step 7 EXIT 0 fresh 82cb8c390a, 1332 TLDR in tree, 1332-resp not, 180 asks
+13:36:22 step 8 RUN grep lifecycle/claimed_by RAISE10 R27 pair + R15-R
+13:36:22 step 8 EXIT 0 both RAISE10 CLAIMED (TestB-1331, Forward-1321), R15-R CLAIMABLE noema
+13:36:30 step 9 DECIDE picked none eligible: production caught up, no ravi review/xrev/pass2 owed; no MINT ask, A-949 not reworded
