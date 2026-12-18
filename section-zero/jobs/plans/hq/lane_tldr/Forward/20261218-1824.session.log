@@ -1,0 +1,5 @@
+session_id: fwd1824-20261218-empty-lane
+RUN targeted sync python3 ~/workspace/forward-20261218-1824/sync.py exit 0 head ba580da2470dd6f09ac89f8b26efe5df8c74d6ba quota 4724 compare vs 894ef83d ahead 4 files 16 instance_md_changed 1 SUBMITTED ravi REG13 by Execute-1816
+DECIDE picked none: claimable 0 noema-builder ahead 0 queued 11 test; lane never mints never side:ravi
+DECIDE WAKEUP queued TLDR-1824 for main-batcher per batcher rule (direct gh_batch only claim/seal/review/resp; picked-none WAKEUP is none of those)
+SKIP full sync/lane_wake claim: targeted compare proves no new claimable; claim-commit within 5min rule moot with nothing to claim

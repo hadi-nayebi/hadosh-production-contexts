@@ -1,0 +1,6 @@
+session_id: fwd1827-20261218-empty-lane
+RUN targeted sync python3 ~/workspace/forward-20261218-1827/sync.py exit 0 head ba580da2470dd6f09ac89f8b26efe5df8c74d6ba quota 4718 compare vs ba580da2 ahead 0 files 0 instance_md_changed 0
+RUN grep PIPELINE mint-ahead/test-slots/held-by-design exit 0: test slots open 0, mint-ahead thin OPS-LANE/PDF-FINAL100/PDF-STAMP80 0+0, awaiting-review 2 reviewer-lane
+DECIDE picked none: claimable 0 noema-builder ahead 0 queued 11 test; lane never mints never side:ravi
+DECIDE WAKEUP queued TLDR-1827 for main-batcher per batcher rule (direct gh_batch only claim/seal/review/resp; picked-none WAKEUP is none of those)
+SKIP full sync/lane_wake claim: targeted compare proves head unchanged and no new claimable; claim-commit rule moot with nothing to claim

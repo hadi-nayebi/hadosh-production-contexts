@@ -1,0 +1,8 @@
+session_id: learning-1827-worker-ba580da2
+RUN sync.py exit 0 head ba580da2470dd6f09ac89f8b26efe5df8c74d6ba quota remaining 4714 compare ahead 13 changed 93
+RUN contracts OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml v1 Learning=condenser
+RUN instance_changed REG12/REG13 builder only; no condenser minted; picked none
+RUN fetch2.py exit 0 REG13 pair both SUBMITTED reviewed_by empty; REG11-R 404 at head
+RUN audit.py exit 0 resp_gap 11/89 pair_review_gate 4/4 pipeline_age 146m
+DECIDE cross-review owed gate; DECIDE resp gate-or-park owner main; DECIDE PIPELINE stale do not cite
+SKIP minting (lane never mints); SKIP side:ravi pick; SKIP direct push of WAKEUP pair (batcher rule, queued TLDR-1827)
