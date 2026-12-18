@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-0139",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0138-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0138-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0138 blocked",
+  "enqueued_at": 1797576216.8341005
+ },
+ {
+  "job_id": "TLDR-B0141",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0141.md",
+   "hq/lane_wakeup/TestB/20261218-0141.session.log",
+   "job_instances/PDF-APPLY-U10-ravi-R20.md"
+  ],
+  "deletes": [],
+  "lines_added": 129,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0141 critique-fallback PDF-APPLY-U10-ravi-R20 pass5 flagged",
+  "enqueued_at": 1797576255.5236619
+ },
+ {
+  "job_id": "SWEEP-0144",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0142__context__0142.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

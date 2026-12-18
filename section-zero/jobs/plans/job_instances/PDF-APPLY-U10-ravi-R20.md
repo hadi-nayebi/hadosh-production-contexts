@@ -209,6 +209,13 @@ critique:
   note: audit HELD p3 clean exit0; 10/10 source pins match, before sha256 67757ff5 matches objective, scene-lines PASS exit0; dep PDF-STAMP80-U10-ravi-R20 HELD, fresh-check R21 DONE done 0.786 raw<80, legibility R22 DONE, feedback file HADI_FEEDBACK_PDF-STAMP80-U10-ravi-R20.md absent, allowed_pages all/item-1 pre-stamp placeholders, panel_map.json not pre-created and target_paths [] vs type step1 nulls+target_paths; cannot run until stamp chain live on raised sha>=80 with Hadi feedback landed (A-641 pair)
   side: ravi
   pass2_by_fallback: true
+- pass: 5
+  by: TestB
+  at: '2026-12-18T06:43:32+00:00'
+  verdict: flagged
+  note: 'TestB 0141 critique-fallback pass5: audit HELD p4 clean, pair same input_sha aa49a60e, 10/10 source pins git hash-object match both copies, before sha256 67757ff5 matches objective; cannot run as minted: dep PDF-STAMP80-U10-ravi-R20 HELD (LEGIBILITY R22 + FRESH R21 raw>=80 chain), HADI_FEEDBACK files absent both copies; held/remint when stamp chain live with Hadi feedback landed (A-640/A-641 cover, noema copy pass5 flagged 0134 same flags)'
+  side: ravi
+  pass2_by_fallback: true
 held_count: 2
 history:
 - 2026-12-17T22:12:39+00:00 PLANNED->HELD minted
