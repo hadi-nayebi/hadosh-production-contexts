@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U10-noema-R49
 type_version: 17
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY test round 49 unit-10 at v17: judge RAISE10-raised PDF plans/context/units/unit-10/unit-10-raise10-ravi-r13.pdf sha256 bdb6d031426be730a79ca287dc8adc6f6e6e139f12d149b69de19f2ffa8952a3,
   produced by DONE PDF-RAISE10-U10-ravi-R13; per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 22 lettered panels, 3 silent (S1:P1,S3:P13,S4:P16), 8 pages, PatrickHand-Regular only. Aspect:
@@ -166,10 +166,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: noema-pipeline-next0670
+claimed_at: '2026-12-18T14:22:02+00:00'
+done_at: '2026-12-18T14:22:02+00:00'
+own_minutes: 8
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -269,7 +269,11 @@ critique:
 history:
 - 2026-12-18T14:04:28+00:00 PLANNED->PENDING minted
 - 2026-12-18T14:18:54+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0665
+- '2026-12-18T14:22:02+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0670 fresh head d2325d20 scan 350 recent-round (1104 instances) movable Ravi seal 0 ravi no-side_review 0 PENDING FRESH-CHECK U6 R48 pair + orphan R47 pass2-flagged CLAIMABLE LEGIBILITY U10 R49 pair pri2 CLAIMED noema LEGIBILITY-U6-noema-R46 elsewhere not duplicated, skill injected-body verified, sources 9/9 oid exact fresh, pair ravi identical input_sha not duplicated'
+- '2026-12-18T14:22:02+00:00 CLAIMED->RUNNING renders 8 pages width400 read cold cover score withheld captions legible phone size'
+- '2026-12-18T14:22:02+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U10-noema-R49/checklist.json 22/22 pass fail_count 0 verdict pass caption_px 8.06 normalised 21.77 vs V43 min 9 sole PatrickHand-Regular embedded subset pdf_sha bdb6d031426be730a79ca287dc8adc6f6e6e139f12d149b69de19f2ffa8952a3'
 held_since: ''
+seal_output: plans/job_instances/PDF-LEGIBILITY-U10-noema-R49/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
