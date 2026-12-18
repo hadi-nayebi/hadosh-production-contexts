@@ -1,0 +1,18 @@
+session_id: testb-worker-58b8d576-c3bd-4b82-8ae9-0d1202cab78e
+09:24:55 step 1 RUN ls plans/hq/lane_wakeup/TestB/; date; uuidgen
+09:24:55 step 1 EXIT 127 listed prior lane files; uuidgen missing, used python uuid
+09:25:18 step 2 RUN read OPS-LANE-WAKEUP.md, 20261218-0919.md, MULTITASKING.md
+09:25:40 step 2 EXIT 0 OPS-LANE-WAKEUP v15 + prev 0919 TLDR + MULTITASKING read; plans AGENTS read
+09:25:40 step 3 RUN git fetch muse/sz-jobs; asks seen/open/lens
+09:25:47 step 3 EXIT 0 fetch 0bc567efc9; asks seen/open exit0 lens production
+09:25:47 step 4 RUN lane_wake --lane TestB --worker TestB-0924 --side ravi --claim
+09:26:23 step 4 EXIT 0 REVIEW PDF-LEGIBILITY-U10-noema-R49 cross-review fallback, do not claim/stamp
+09:26:23 step 5 RUN read instance fm, type v17, checklist, submit, partner checklist
+09:26:39 step 5 EXIT 0 checklist 22 pass caption 8.06 partner identical verdicts submit fail0 pass
+09:26:39 step 6 RUN extract+run all deliverable checks verbatim; fm lifecycle/claimed; pdf sha/fonts/pages; renders; streams owed counts
+09:27:09 step 6 EXIT 0 checks 6/6 verbatim; IN_REVIEW side_review yes noema-pipeline-next0675; sha bdb6d031 match; renders 8x400
+09:27:09 step 7 RUN view render-2.png; partner fm DONE; asks open count
+09:27:09 step 7 EXIT 0 captions legible phone size; ravi-R49 DONE side_review yes; 102 asks open
+09:27:09 DECIDE recommend cross-review verdict yes: 5 sampled claims all true, partner identical, 6/6 checks; worker does not stamp
+09:27:36 step 8 RUN write TLDR 20261218-0924.md; jobcommit TLDR-B0924 TLDR+session log
+09:27:58 step 8 EXIT 0 QUEUED TLDR-B0924 depth 2; TLDR session RUN corrected to 8 and requeued same id

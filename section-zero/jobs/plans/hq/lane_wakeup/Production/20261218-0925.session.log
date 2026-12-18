@@ -1,0 +1,15 @@
+session_id: prod-worker-20261218-0925-1797603973
+09:26:13 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+09:26:13 step 1 EXIT 0 seen
+09:26:13 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr | tail -30
+09:26:13 step 2 EXIT 0 A-864 WORKER · repair Production 0917 resp (exit: none, a1-a3 routed, no lesson/diagnosis, absent from fresh git 4f4c88d3dafd) before it lands like 0911/0913 did unrepaired; paired resp exit pass+less
+09:26:13 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+09:26:14 step 3 EXIT 0 truth
+09:26:14 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0925 --side ravi --run-kind production --claim
+09:26:19 step 4 EXIT 3 NONE claimable. Review instead (non-maker): ['PDF-LEGIBILITY-U10-noema-R49']
+09:26:35 DECIDE lane_wake exit 3 NONE claimable, review offered PDF-LEGIBILITY-U10-noema-R49; verify its lifecycle before claiming xrev owed; production caught up if claimable 0
+09:27:30 step 5 RUN asks.py add 0922 resp repair + census/fresh checks (see output)
+09:27:30 step 5 EXIT 0 ask added (see TLDR)
+09:27:53 step 6 RUN write TLDR 20261218-0925.md
+09:27:53 step 6 EXIT 0 TLDR written
+09:27:53 step 7 RUN python3 plans/context/jobcommit.py TLDR-P0925 wakeup --files TLDR log asks.jsonl --author ravi

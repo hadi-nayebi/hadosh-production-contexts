@@ -1,0 +1,92 @@
+[
+ {
+  "job_id": "ENG-review-14271733",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U10-noema-R49.md"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-LEGIBILITY-U10-noema-R49",
+  "enqueued_at": 1797604038.7368708
+ },
+ {
+  "job_id": "TLDR-B0924",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0924.md",
+   "hq/lane_wakeup/TestB/20261218-0924.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 0924 cross-review PDF-LEGIBILITY-U10-noema-R49 evidence 6/6"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0924 cross-review PDF-LEGIBILITY-U10-noema-R49 evidence 6/6",
+  "enqueued_at": 1797604056.8219173
+ },
+ {
+  "job_id": "TLDR-P0925",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0925.md",
+   "hq/lane_wakeup/Production/20261218-0925.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0925 picked none xrev owed U10-noema-R49",
+  "enqueued_at": 1797604073.6820393
+ },
+ {
+  "job_id": "TLDR-0925",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0924-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0924-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0924 accept",
+  "enqueued_at": 1797604125.9483886
+ },
+ {
+  "job_id": "SWEEP-0930",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0922-resp.md",
+   "hq/team_ravi/context-20261218-0927__context__0927.md",
+   "hq/team_ravi/production-20261218-0925__production__0925.md",
+   "hq/team_ravi/testb-20261218-0924__testb__0924.md",
+   "hq/team_ravi/testb-20261218-0925__testb__0925.md"
+  ],
+  "deletes": [],
+  "lines_added": 62,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

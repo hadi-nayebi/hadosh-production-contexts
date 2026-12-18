@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U10-noema-R49
 type_version: 17
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 49 unit-10 at v17: judge RAISE10-raised PDF plans/context/units/unit-10/unit-10-raise10-ravi-r13.pdf sha256 bdb6d031426be730a79ca287dc8adc6f6e6e139f12d149b69de19f2ffa8952a3,
   produced by DONE PDF-RAISE10-U10-ravi-R13; per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 22 lettered panels, 3 silent (S1:P1,S3:P13,S4:P16), 8 pages, PatrickHand-Regular only. Aspect:
@@ -258,32 +258,56 @@ critique:
   by: sprint0859m
   at: '2026-12-18T14:04:53+00:00'
   verdict: clean
-  note: 'pass1 sprint0859m, 2 critique iterations: iter1 pre-mint fill pair diff only side/inbox/targets, identical objective/source/scope, neutral mint-written plans/context/units/unit-10/unit-10-raise10-ravi-r13-record.txt pdf_sha bdb6d031426b (no self-id path), deps RAISE10-U10-ravi-R13+ASSEMBLE REG6+6 SEG-IMAGE PROD all DONE, maker Context-0310 last in chain_makers, panel_ids 22 lettered + 3 silent from R22/SEG-IMAGE pages.json; iter2 post-mint mint_critique audit p0 clean both, identical input_sha a38e15266288, pdfinfo 8pp PatrickHand-Regular only, raised sha never legibility-judged (grep pdf_file only producer). Pass2 owed by noema (non-minting side) before CLAIMABLE.'
+  note: 'pass1 sprint0859m, 2 critique iterations: iter1 pre-mint fill pair diff only side/inbox/targets, identical objective/source/scope, neutral mint-written plans/context/units/unit-10/unit-10-raise10-ravi-r13-record.txt
+    pdf_sha bdb6d031426b (no self-id path), deps RAISE10-U10-ravi-R13+ASSEMBLE REG6+6 SEG-IMAGE PROD all DONE, maker Context-0310 last in chain_makers, panel_ids 22 lettered + 3 silent from R22/SEG-IMAGE
+    pages.json; iter2 post-mint mint_critique audit p0 clean both, identical input_sha a38e15266288, pdfinfo 8pp PatrickHand-Regular only, raised sha never legibility-judged (grep pdf_file only producer).
+    Pass2 owed by noema (non-minting side) before CLAIMABLE.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next0665
   at: '2026-12-18T14:18:54+00:00'
   verdict: clean
-  note: 'pass2 noema targeted CLEAN: PDF-LEGIBILITY-U10-noema-R49 pri2 v17 ravi-minted post-raise aspect; identical input_sha a38e15266288 both copies same objective/source/scope/panel_ids, source pins 9/9 oid exact fresh (STANDARDS.draft 0223e06e current), deps RAISE10-U10-ravi-R13 DONE + ASSEMBLE-U10-ravi-REG6 DONE + SEG-IMAGE U10S1-S6 PROD DONE, mint-written record carries raised pdf_sha bdb6d031 and pdf_binding record-sha-full references it (no ASSEMBLE record), panel_ids 22 lettered 3 silent excluded 8 pages, chain_makers filled maker Context-0310, target_files incl hq_note PDF-LEGIBILITY-U10-noema-R49.files/submit.md and every output deliverable path, targets side-disjoint absent fresh, held_on empty, pass1 clean present, no MISSING, skill_sha db4120f88ba2 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  note: 'pass2 noema targeted CLEAN: PDF-LEGIBILITY-U10-noema-R49 pri2 v17 ravi-minted post-raise aspect; identical input_sha a38e15266288 both copies same objective/source/scope/panel_ids, source pins
+    9/9 oid exact fresh (STANDARDS.draft 0223e06e current), deps RAISE10-U10-ravi-R13 DONE + ASSEMBLE-U10-ravi-REG6 DONE + SEG-IMAGE U10S1-S6 PROD DONE, mint-written record carries raised pdf_sha bdb6d031
+    and pdf_binding record-sha-full references it (no ASSEMBLE record), panel_ids 22 lettered 3 silent excluded 8 pages, chain_makers filled maker Context-0310, target_files incl hq_note PDF-LEGIBILITY-U10-noema-R49.files/submit.md
+    and every output deliverable path, targets side-disjoint absent fresh, held_on empty, pass1 clean present, no MISSING, skill_sha db4120f88ba2 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
   side: noema
 history:
 - 2026-12-18T14:04:28+00:00 PLANNED->PENDING minted
 - 2026-12-18T14:18:54+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0665
-- '2026-12-18T14:22:02+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0670 fresh head d2325d20 scan 350 recent-round (1104 instances) movable Ravi seal 0 ravi no-side_review 0 PENDING FRESH-CHECK U6 R48 pair + orphan R47 pass2-flagged CLAIMABLE LEGIBILITY U10 R49 pair pri2 CLAIMED noema LEGIBILITY-U6-noema-R46 elsewhere not duplicated, skill injected-body verified, sources 9/9 oid exact fresh, pair ravi identical input_sha not duplicated'
-- '2026-12-18T14:22:02+00:00 CLAIMED->RUNNING renders 8 pages width400 read cold cover score withheld captions legible phone size'
-- '2026-12-18T14:22:02+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U10-noema-R49/checklist.json 22/22 pass fail_count 0 verdict pass caption_px 8.06 normalised 21.77 vs V43 min 9 sole PatrickHand-Regular embedded subset pdf_sha bdb6d031426be730a79ca287dc8adc6f6e6e139f12d149b69de19f2ffa8952a3'
-- 2026-12-18T14:24:04+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0675 non-maker, seal sampled 5 claims 0 wrong renders cold: pair ravi-R49 identical input_sha a38e1526; checklist pdf_sha bdb6d031 bound to mint-written raise10 record and sha256 recomputed from unit-10.pdf; 22/22 lettered panels pass fail_count 0 verdict pass panel_ids equal fill 3 silent S1:P1/S3:P13/S4:P16 excluded; caption_px 8.06 at width 400 normalised 21.77 vs V43 min 9 lettering PatrickHand-Regular not banned; renders viewed cold 8 pages cover score withheld captions legible phone size dark-on-white below plates (concept space boatness, text calculator, tokens, boat/house ness, invention idea, ness directions, three/fifty/twelve-thousand dimensions, token space) sole PatrickHand-Regular embedded subset
+- 2026-12-18T14:22:02+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0670 fresh head d2325d20 scan 350 recent-round (1104 instances) movable Ravi seal 0 ravi no-side_review 0 PENDING FRESH-CHECK U6 R48
+  pair + orphan R47 pass2-flagged CLAIMABLE LEGIBILITY U10 R49 pair pri2 CLAIMED noema LEGIBILITY-U6-noema-R46 elsewhere not duplicated, skill injected-body verified, sources 9/9 oid exact fresh, pair ravi
+  identical input_sha not duplicated
+- 2026-12-18T14:22:02+00:00 CLAIMED->RUNNING renders 8 pages width400 read cold cover score withheld captions legible phone size
+- 2026-12-18T14:22:02+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U10-noema-R49/checklist.json 22/22 pass fail_count 0 verdict pass caption_px 8.06 normalised 21.77 vs V43 min 9 sole
+  PatrickHand-Regular embedded subset pdf_sha bdb6d031426be730a79ca287dc8adc6f6e6e139f12d149b69de19f2ffa8952a3
+- ? 2026-12-18T14:24:04+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0675 non-maker, seal sampled 5 claims 0 wrong renders cold
+  : pair ravi-R49 identical input_sha a38e1526; checklist pdf_sha bdb6d031 bound to mint-written raise10 record and sha256 recomputed from unit-10.pdf; 22/22 lettered panels pass fail_count 0 verdict pass
+    panel_ids equal fill 3 silent S1:P1/S3:P13/S4:P16 excluded; caption_px 8.06 at width 400 normalised 21.77 vs V43 min 9 lettering PatrickHand-Regular not banned; renders viewed cold 8 pages cover score
+    withheld captions legible phone size dark-on-white below plates (concept space boatness, text calculator, tokens, boat/house ness, invention idea, ness directions, three/fifty/twelve-thousand dimensions,
+    token space) sole PatrickHand-Regular embedded subset
+- 2026-12-18T14:27:17+00:00 IN_REVIEW->DONE
 held_since: ''
 seal_output: plans/job_instances/PDF-LEGIBILITY-U10-noema-R49/checklist.json
 side_review:
   by: noema-pipeline-next0675
   verdict: 'yes'
-  evidence: pair ravi-R49 identical input_sha a38e1526; checklist pdf_sha bdb6d031 bound to mint-written raise10 record and sha256 recomputed from unit-10.pdf; 22/22 lettered panels pass fail_count 0 verdict pass panel_ids equal fill 3 silent S1:P1/S3:P13/S4:P16 excluded; caption_px 8.06 at width 400 normalised 21.77 vs V43 min 9 lettering PatrickHand-Regular not banned; renders viewed cold 8 pages cover score withheld captions legible phone size dark-on-white below plates (concept space boatness, text calculator, tokens, boat/house ness, invention idea, ness directions, three/fifty/twelve-thousand dimensions, token space) sole PatrickHand-Regular embedded subset
+  evidence: pair ravi-R49 identical input_sha a38e1526; checklist pdf_sha bdb6d031 bound to mint-written raise10 record and sha256 recomputed from unit-10.pdf; 22/22 lettered panels pass fail_count 0 verdict
+    pass panel_ids equal fill 3 silent S1:P1/S3:P13/S4:P16 excluded; caption_px 8.06 at width 400 normalised 21.77 vs V43 min 9 lettering PatrickHand-Regular not banned; renders viewed cold 8 pages cover
+    score withheld captions legible phone size dark-on-white below plates (concept space boatness, text calculator, tokens, boat/house ness, invention idea, ness directions, three/fifty/twelve-thousand
+    dimensions, token space) sole PatrickHand-Regular embedded subset
   at: '2026-12-18T14:24:04+00:00'
 side_reviews:
 - by: noema-pipeline-next0675
   verdict: 'yes'
   at: '2026-12-18T14:24:04+00:00'
+reviewed_at: '2026-12-18T14:27:17+00:00'
+review_wait_minutes: 5.2
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: 6 checks exit0, 22/22 pass, caption metrics verified
+  at: '2026-12-18T14:27:17+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
