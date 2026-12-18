@@ -1,0 +1,16 @@
+session_id: testb-worker-20261218-1404-855bf28a
+14:05:09 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs && git -C ~/workspace/section-zero/repo log --oneline -1 FETCH_HEAD
+14:05:14 step 1 EXIT 0 fresh head checked
+14:05:25 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb1404-asks.txt; head -5 ~/workspace/scratch/testb1404-asks.txt; grep -c REPEATED ~/workspace/scratch/testb1404-asks.txt; wc -l ~/workspace/scratch/testb1404-asks.txt; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+14:05:29 step 2 EXIT 0 asks seen/open/lens recorded
+14:05:35 step 3 RUN cat plans/hq/lane_wakeup/TestB/20261218-1401.md; cat plans/hq/lane_wakeup/TestB/20261218-1401-resp.md
+14:05:35 step 3 EXIT 0 previous wake paired resp present
+14:05:39 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1404 --side ravi --claim
+14:06:11 step 4 EXIT 3 lane_wake result recorded
+14:06:21 step 5 RUN grep -rl '^lifecycle: SUBMITTED' plans/job_instances/*.md; grep -rl '^lifecycle: IN_REVIEW' plans/job_instances/*.md; grep -E '^(lifecycle|claimed_by):' plans/job_instances/OPS-LANE-RESPOND-ravi-R15-R.md
+14:06:21 step 5 EXIT 0 queue lifecycle counts checked
+14:06:34 DECIDE picked none exit3 verified: zero SUBMITTED and zero IN_REVIEW instances, RESPOND-ravi-R15-R DONE, no review/xrev/pass2 owed by TestB; mint ask repeat A-921/A-37 not reworded
+14:06:40 step 6 RUN python3 -c tldr-shape-check plans/hq/lane_wakeup/TestB/20261218-1404.md
+14:06:40 step 6 EXIT 0 tldr shape checked
+14:06:45 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1404 "TestB 1404 picked none exit3 lane starved" --files plans/hq/lane_wakeup/TestB/20261218-1404.md plans/hq/lane_wakeup/TestB/20261218-1404.session.log plans/hq/asks.jsonl --author ravi
+14:06:47 step 7 EXIT 0 jobcommit queued
