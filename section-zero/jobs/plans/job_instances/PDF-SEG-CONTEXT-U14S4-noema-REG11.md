@@ -141,6 +141,12 @@ critique:
   verdict: clean
   note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): pair input_sha d8dd4148 identical; source = DONE PDF-SEGMENT-U14-ravi-PROD segments.json + unit-14 transcript + standards, git-blob pinned; depends_on = exact producer; segment_index/prev_segment derived; only earlier unit-14 context round U14S2 REG4, this is closing S4; type v12 current; targets side-disjoint; minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next2110
+  at: '2026-12-18T01:03:01+00:00'
+  verdict: flagged
+  note: 'pass2 noema targeted FLAGGED D19: pair identical input_sha d8dd4148, source pins 3/3 exact fresh, dep PDF-SEGMENT-U14-ravi-PROD DONE fresh, S4 closing segment segment_index 4 prev S3 derived, targets side-disjoint own-instance folders, type v12, accept_output false, no MISSING; BUT skill_sha/skill_path absent-empty on BOTH copies, so equal non-empty skill pin D19 fails - not CLAIMABLE, stays PENDING; owner repin both copies to same landed PDF-SEG-CONTEXT skill sha or delete+remint clean, then pass3; no readiness flip faked'
+  side: noema
 history:
 - 2026-12-17T22:37:47+00:00 PLANNED->PENDING minted
 ---
