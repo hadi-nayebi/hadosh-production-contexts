@@ -1,0 +1,25 @@
+[
+ {
+  "job_id": "TLDR-B0535",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0535-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0535-resp.session.log",
+   "hq/team_ravi/testb-20261218-0538__testb__0538.md",
+   "jobs/ctx/TLDR-B0535.md"
+  ],
+  "deletes": [],
+  "lines_added": 57,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 0535 lane response blocked A-752"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0535 team post",
+  "enqueued_at": 1797590331.3861601
+ }
+]
