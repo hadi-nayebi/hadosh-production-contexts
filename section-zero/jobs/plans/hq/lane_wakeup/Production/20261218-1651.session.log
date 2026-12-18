@@ -1,0 +1,39 @@
+session_id: prod-worker-20261218-1651-97086
+16:52:00 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+16:52:03 step 1 EXIT 0 
+16:52:03 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+16:52:03 step 2 EXIT 0 seen 
+16:52:03 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+16:52:03 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+16:52:03 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+16:52:03 step 4 EXIT 0 communication 
+16:52:45 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1651 --side ravi --run-kind production --claim
+16:52:50 step 5 EXIT 5 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps CRITIQUE: own role(s
+16:53:01 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S1P1-noema-REG12
+16:53:01 step 6 EXIT 0 PDF-PANEL-IMAGE-U6S1P1-noema-REG12            PENDING    p4 clean 
+16:53:01 step 7 RUN grep -H -E ^(lifecycle|run_kind|claimed_by|critique|held_on|priority): plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG12.md plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG12.md
+16:53:01 step 7 EXIT 0 plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG12.md:lifecycle: PENDING plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG12.md:held_on: '' plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG12.md:claimed_by: '' plans/job_instances/PDF-PANEL-
+16:53:36 step 8 RUN git -C /home/hatch/workspace/section-zero/repo log -1 --format=%H %ci %s FETCH_HEAD
+16:53:36 step 8 EXIT 0 f817aa0e805c27dd650012fb44c0c0be58b9bf43 2026-12-18 21:53:21 +0000 batch 16:53:19: 2 jobs (+59 -0 lines, 6 files) 
+16:53:36 step 9 RUN python3 -c 
+import glob,re,collections
+c=collections.Counter(); sub=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read(4000)
+ def g(k):
+  m=re.search(rf'^{k}: (.+)$',t,re.M); return m.group(1).strip(chr(39)) if m else ''
+ if g('run_kind')=='production':
+  c[g('lifecycle')]+=1
+  if g('lifecycle') in ('SUBMITTED','IN_REVIEW'): sub.append((f,g('lifecycle'),g('claimed_by')))
+print(dict(c)); print('submitted/inreview',sub[:20])
+
+16:53:36 step 9 EXIT 0 {} submitted/inreview [] 
+16:54:06 step 10 RUN python3 census production lifecycle full-file
+16:54:07 step 10 EXIT 0 {'DONE': 266, 'REJECTED': 5, 'INVALIDATED': 10, 'HELD': 37, 'CANCELLED': 5} [] 
+16:54:30 DECIDE critique pass1 on REG12 already recorded clean twice (a1004-worker 21:32Z, TestB 21:35Z); do not record third duplicate, verify only
+16:54:30 DECIDE production caught up claimable0 submitted0; no new MINT ask, reuse A-1007/A-1010/A-380/A-949
+16:54:30 DECIDE lens communication: pass2 owed Noema repeatedly communicated via asks but not recorded; duplicate offer is picker communication fault A-380
+16:55:41 step 11 RUN write TLDR plans/hq/lane_wakeup/Production/20261218-1651.md
+16:55:41 step 11 EXIT 0 wrote TLDR
+16:55:41 step 12 RUN python3 plans/context/jobcommit.py TLDR-P1651 Production1651 --files plans/hq/lane_wakeup/Production/20261218-1651.md plans/hq/lane_wakeup/Production/20261218-1651.session.log --author ravi
+16:55:43 step 12 EXIT 0 2026-12-18 16:55:43 QUEUED TLDR-P1651 catalog/done (rowless): Production 1651 wakeup: production caught up, REG12 critique duplicate verified (2 files, depth 2) 

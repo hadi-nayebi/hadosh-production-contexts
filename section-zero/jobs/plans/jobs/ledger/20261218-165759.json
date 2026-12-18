@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-B1652",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1652.md",
+   "hq/lane_wakeup/TestB/20261218-1652.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1652 picked-none flagged REG12 critique refused",
+  "enqueued_at": 1797630943.8800116
+ },
+ {
+  "job_id": "TLDR-P1651",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1651.md",
+   "hq/lane_wakeup/Production/20261218-1651.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 63,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1651 wakeup: production caught up, REG12 critique duplicate verified",
+  "enqueued_at": 1797630943.884566
+ },
+ {
+  "job_id": "TLDR-1653",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1652-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1652-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1652 accept",
+  "enqueued_at": 1797631011.3077152
+ }
+]
