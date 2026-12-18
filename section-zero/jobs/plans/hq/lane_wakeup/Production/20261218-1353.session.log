@@ -1,0 +1,12 @@
+session_id: prod1353-8f2c41d7
+13:53:17 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+13:53:19 step 1 EXIT 128 fatal: shallow file has changed since we read it; local polish tree used, carries 13:52 IN_REVIEW stamp
+13:53:31 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+13:53:31 step 2 EXIT 0 seen; 180 open A-123..A-949 all REPEATED; lens truth
+13:53:43 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1353 --side ravi --run-kind production --claim
+13:53:51 step 3 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110; Review instead (non-maker): PDF-RAISE10-U10-noema-R27
+13:54:00 step 4 RUN census plans/job_instances production lifecycles + R27/R15-R front matter
+13:54:00 step 4 EXIT 0 production DONE266 HELD37 claimable0 submitted0; noema-R27 IN_REVIEW side_review yes; ravi-R27 IN_REVIEW; RESPOND-ravi-R15-R SUBMITTED Context-1347
+13:54:33 step 5 RUN ls plans/context/units/unit-10/unit-10-raise10-noema-r27.pdf
+13:54:33 step 5 EXIT 1 No such file in local polish tree; consolidation-raise10-noema-r27.json present
+13:54:40 DECIDE picked none production caught up, but cross-review owed 1 (noema-R27) so wake is not idle; PART B stamps it after fresh-git PDF verification, worker never stamps
