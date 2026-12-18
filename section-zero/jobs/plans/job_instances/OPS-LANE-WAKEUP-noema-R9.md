@@ -85,8 +85,9 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R9
 type_version: 15
-lifecycle: HELD
-held_on: 'owner repin plans/job_types/lanes/lanes.ravi.yaml pin 94df39f02405f11b785314a6da9b8c6cca35fbd5 -> 88d53d2ddde951bbec53bf2f27ad3e03eaf8489e with pass3, or delete+remint pair clean; source sha differs at fresh head, do not start (type Start rule)'
+lifecycle: CANCELLED
+held_on: owner repin plans/job_types/lanes/lanes.ravi.yaml pin 94df39f02405f11b785314a6da9b8c6cca35fbd5 -> 88d53d2ddde951bbec53bf2f27ad3e03eaf8489e with pass3, or delete+remint pair clean; source sha differs
+  at fresh head, do not start (type Start rule)
 objective: 'Test round R9 OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of the named lane runs as this test instance; report judged against git. Aspect this round: resp-debt escalation path
   (v12 do_not_pick_when, Noema n-2348): unanswered previous wakeup reports in the lane never block the pick; lane_wake prints the ESCALATION resp-debt stamp (count + oldest) and the run carries it into
   findings AND a numbered action for the side-chat agent (Context carried debt 5-6, oldest 20261216-0944, in its 0332/1555 reports); debt 0 is stated as ''resp-debt 0''. Same type version, source pins and
@@ -159,8 +160,12 @@ history:
 - 2026-12-17T22:05:25+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1701
 - 2026-12-18T01:41:32+00:00 CLAIMABLE->CLAIMED by Execute-2028
 - 2026-12-18T02:10:05+00:00 CLAIMED->KILLED passed kill_at 2026-12-18T02:01:32+00:00 (20 min)
-- 2026-12-18T07:05:13+00:00 KILLED->CLAIMABLE inputs ready reactivate noema-pipeline-next0210 attempts 0->1 inputs unchanged, pair OPS-LANE-WAKEUP-ravi-R9 DONE identical input_sha, critique pass1/pass2 clean both copies, lane Execute; change: different worker claims within kill window, never merge partial (killed once expired claim no seal)
+- ? 2026-12-18T07:05:13+00:00 KILLED->CLAIMABLE inputs ready reactivate noema-pipeline-next0210 attempts 0->1 inputs unchanged, pair OPS-LANE-WAKEUP-ravi-R9 DONE identical input_sha, critique pass1/pass2
+    clean both copies, lane Execute; change
+  : different worker claims within kill window, never merge partial (killed once expired claim no seal)
 - 2026-12-18T07:12:08+00:00 CLAIMABLE->HELD noema-pipeline-next0215 source pin stale lanes.ravi.yaml 94df39f02405 != head 88d53d2ddde9, resp-debt 0 verified but do-not-start on differing source sha
+- '2026-12-18T07:33:38+00:00 HELD->CANCELLED TLDR-0227c stream4-6 clear: stale source pin lanes.ravi.yaml 94df39f0 != head 88d53d2d, held_on delete+remint-or-repin; pair ravi-R9 DONE and later round R12
+  DONE both sides, so pinned copy can never run and remint would duplicate a superseded round; cancel flawed copy, no remint'
 kill_at: ''
 killed_count: 1
 ---

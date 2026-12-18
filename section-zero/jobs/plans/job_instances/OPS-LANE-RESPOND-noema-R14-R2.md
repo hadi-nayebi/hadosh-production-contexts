@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R14-R2
 type_version: 15
-lifecycle: CLAIMED
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R2 OPS-LANE-RESPOND v15 redo of the rejected round on Production wakeup report 20261218-0015 (picked-none shape, accept_output false); aspect: resp-session-log landing (n-2789: resp
   landed, resp.session.log absent fresh, lane-pair/resp_bind exit1) - fresh resp AND resp.session.log both in target_files/may_create_paths, different worker not_by Production-0105; same report/input both
@@ -83,11 +83,11 @@ source:
 - path: plans/job_types/ops/OPS-LANE-RESPOND.md
   sha: e4e21fd27436b106de1a68182db75a0eff3ac836
 - path: plans/job_types/lanes/lanes.ravi.yaml
-  sha: 94df39f02405f11b785314a6da9b8c6cca35fbd5
+  sha: 88d53d2ddde951bbec53bf2f27ad3e03eaf8489e
 - path: plans/job_types/lanes/lanes.noema.yaml
   sha: 167ebc3f3d3fdc4801509340681847960effa3c5
 - path: plans/context/STANDARDS.draft.json
-  sha: 51d0bd7672cae558b47a8ee2b412b6fe8527f61f
+  sha: 639904e5b24e71e594499f938ae8cc6baafe6cb3
 - path: plans/hq/lane_wakeup/Production/20261218-0015.md
   sha: 61460681c7182f3c574261734e333d0b05d471f1
 scope:
@@ -108,13 +108,11 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Learning-0147
-claimed_at: '2026-12-18T07:00:30+00:00'
 maker_run: ''
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 tldr_file: plans/hq/lane_wakeup/Production/20261218-0015.md
 response_file: plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-R2-resp.md
 lane: Production
@@ -144,8 +142,22 @@ history:
 - 2026-12-18T06:48:39+00:00 PLANNED->PENDING minted
 - 2026-12-18T06:53:02+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-18T07:00:30+00:00 CLAIMABLE->CLAIMED by Learning-0147
-kill_at: '2026-12-18T07:20:30+00:00'
-claimed_head: a9c8d08b049c3758e9b2017d8d10f6c983ac3804
+- 2026-12-18T07:33:48+00:00 CLAIMED->KILLED passed kill_at 2026-12-18T07:20:30+00:00 (20 min)
+- '2026-12-18T07:34:07+00:00 KILLED->CLAIMABLE attempt 1: TLDR-0227c: claimed Learning-0147 02:00 EST past kill_at 02:20 no seal; kill-scan then reactivate, different worker claims and executes same wake,
+  never merge partial'
+killed_count: 1
+attempt_history:
+- id: OPS-LANE-RESPOND-noema-R14-R2
+  by: Learning-0147
+  at: '2026-12-18T07:34:07+00:00'
+  verdict: killed/reactivated
+  cause: 'TLDR-0227c: claimed Learning-0147 02:00 EST past kill_at 02:20 no seal; kill-scan then reactivate, different worker claims and executes same wake, never merge partial'
+changes:
+- 'TLDR-0227c: claimed Learning-0147 02:00 EST past kill_at 02:20 no seal; kill-scan then reactivate, different worker claims and executes same wake, never merge partial'
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
+chain_strikes: 0
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

@@ -1,0 +1,65 @@
+[
+ {
+  "job_id": "ENG-cancel-07333889",
+  "author": "noema",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-noema-R9.md"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine cancel: OPS-LANE-WAKEUP-noema-R9",
+  "enqueued_at": 1797579221.2074928
+ },
+ {
+  "job_id": "ENG-kill-scan-07335420",
+  "author": "noema",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R14-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine kill-scan: OPS-LANE-RESPOND-noema-R14-R2",
+  "enqueued_at": 1797579235.4513216
+ },
+ {
+  "job_id": "ENG-reactivate-07341919",
+  "author": "noema",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R14-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine reactivate: OPS-LANE-RESPOND-noema-R14-R2",
+  "enqueued_at": 1797579264.018529
+ },
+ {
+  "job_id": "SWEEP-0235",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0232__context__0232.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
