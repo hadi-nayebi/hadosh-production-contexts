@@ -1,0 +1,12 @@
+session_id: a41e30d9-1ed4-4468-84f8-037018cf3452
+09:11:52 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo); read OPS-LANE-WAKEUP v15 + previous TestB 0909 TLDR/resp
+09:11:52 step 1 EXIT 0 FETCH_HEAD 7a2a9883ad batch 09:10:59; previous picked none exit4
+09:12:01 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open --job sz-testb-lane-tldr; lens --job sz-testb-lane-tldr --next
+09:12:01 step 2 EXIT 0 asks captured to scratch/testb-asks.txt
+09:12:30 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0911 --side ravi --claim
+09:12:37 step 3 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none MINT-ON-EMPTY queue UNIT-PDF-U6-ravi-R1: UNIT-PDF lanes ['lead'] do not fit this lane ['TestB', 'builder', 'reviewer']; entry left MINT-ON-EMPTY queue UNIT-PDF-U8-ravi-R3: UNIT-PDF lanes ['le
+09:12:45 step 4 RUN grep lifecycle SUBMITTED/IN_REVIEW/PENDING/CLAIMABLE plans/job_instances/*.md (front matter)
+09:12:45 step 4 EXIT 0 lifecycle scan printed
+DECIDE picked none is repeat A-720/A-37, no new ask minted; PENDING pass-2 pairs + noema-R47 listed for agent stream 2
+09:13:10 step 5 RUN write TLDR 20261218-0911.md + jobcommit TLDR-B0911 --author ravi
+09:13:15 step 5 EXIT 0 jobcommit TLDR-B0911 queued

@@ -1,0 +1,15 @@
+session_id: prod-worker-20261218-0911-34663
+09:11:10 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+09:11:10 step 1 EXIT 0 seen 
+09:11:10 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+09:11:10 step 2 EXIT 0 133 lines
+09:11:10 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+09:11:10 step 3 EXIT 0 production
+09:11:10 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0911 --side ravi --run-kind production --claim
+09:11:15 step 4 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps SKIPPED PDF-PANEL-IM
+09:11:27 step 5 RUN census job_instances lifecycle/run_kind + git ls-tree FETCH_HEAD resp check
+09:12:26 step 5 EXIT 0 census script truncated front matter at 4000 chars, redo full parse; fresh git 7a2a9883ad, 0905 resp absent, 0859/0902 resp now landed
+09:12:42 step 6 RUN asks.py add WORKER repair 0905 resp exit none concept C407
+09:12:42 step 6 EXIT 0 A-860
+09:13:03 step 7 RUN write 20261218-0911.md TLDR + jobcommit TLDR-P0911
+DECIDE picked none caught up, capacity to graduation: pass2 5 + Noema xrev 2 owed, ravi xrev 0, no production mint ask
