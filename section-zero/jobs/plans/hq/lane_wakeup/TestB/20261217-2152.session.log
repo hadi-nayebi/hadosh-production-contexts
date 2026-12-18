@@ -1,0 +1,14 @@
+session_id: TestB-worker-20261217-2152-c41d
+21:52:53 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+21:52:58 step 1 EXIT 0 fresh git fetched
+21:52:58 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+21:52:58 step 2 EXIT 0 seen 
+21:52:58 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+21:52:58 step 3 EXIT 0 70 lines
+21:52:58 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+21:52:58 step 4 EXIT 0 allocation 
+21:53:04 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2152 --side ravi --claim
+21:53:11 step 5 EXIT 4 WARN unreadable instance plans/job_instances/OPS-LANE-RESPOND-noema-R12.md: mapping values are not allowed in this context
+21:53:36 step 6 RUN write TLDR plans/hq/lane_wakeup/TestB/20261217-2152.md (picked none, asks/lens appended)
+21:53:36 step 6 EXIT 0 TLDR written
+21:53:36 step 7 RUN python3 plans/context/jobcommit.py TLDR-B2152 "TestB wakeup 2152 picked none" --files plans/hq/lane_wakeup/TestB/20261217-2152.md plans/hq/lane_wakeup/TestB/20261217-2152.session.log --author ravi

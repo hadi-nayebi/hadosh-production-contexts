@@ -1,0 +1,13 @@
+session_id: prod-worker-20261217-2151-ad78cad8
+21:51:56 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + previous 2149 pair
+21:51:56 step 1 EXIT 0 fetch 4d8c28015, 2149 caught up with paired resp
+21:52:15 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2151 --side ravi --run-kind production --claim
+21:52:10 step 2 EXIT 4 NONE claimable, 1 skip OPS-LANE-WAKEUP-noema-R8, 10 unique unreadable fm, blocked own 2, kill-scan 4 noema
+21:52:40 step 3 RUN front-matter scan production/submitted/blocked/claimable
+21:52:40 step 3 EXIT 0 production 261 DONE 37 HELD 0 CLAIMABLE; submitted PDF-LEGIBILITY-U4-noema-CAL9 test
+21:53:00 step 4 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+21:53:00 step 4 EXIT 0 seen ok, 48 open repeated, lens allocation
+21:53:15 step 5 RUN check claimable test fm + CAL3 presence
+21:53:15 step 5 EXIT 0 UNIT-PDF-U6-ravi-R2 + FRESH-CHECK-U6-noema-R20-R test not offered, correct gating
+DECIDE picked none caught up, no MINT ask, capacity to graduation; reviews owed listed for agent
+21:54:01 step 6 RUN python3 plans/context/jobcommit.py TLDR-P2151 "Production wakeup 2151 picked none caught up" --files plans/hq/lane_wakeup/Production/20261217-2151.md plans/hq/lane_wakeup/Production/20261217-2151.session.log plans/hq/asks.jsonl --author ravi
