@@ -6257,3 +6257,8 @@
 {"ev": "add", "id": "A-997", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "production", "what": "diagnose PDF-RAISE10-U7-noema-R29 KILLED past kill_at (no seal) and gate seal-or-handoff before claim expiry", "evidence": "glossary_link since 2026-12-18T19:36Z fresh git 0d2fa3eddc: KILLED 20:24:55Z kill_at 20:19:47Z; C318/C023 already PARTIAL", "concept": "C318", "ts": "2026-12-18T20:40:41Z"}
 {"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-18T20:41:10Z"}
 {"ev": "lens", "job": "sz-deviation-top10", "resp": "production", "ts": "2026-12-18T20:41:11Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T20:42:10Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T20:42:19Z"}
+{"ev": "add", "id": "A-998", "job": "sz-tldr-5min", "kind": "NOEMA", "resp": "allocation", "what": "Side-review in file OPS-LANE-RESPOND-noema-R16 (and WAKEUP-noema-R14 past 30m deadline) so Ravi cross-review can stamp; fallback cannot substitute side_review A-732", "evidence": "sprint1532 review worker run-checks exit0 both, no side_review, review_deadline reassign side-review-owed", "concept": "C278", "ts": "2026-12-18T20:42:20Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T20:42:24Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T20:42:25Z"}

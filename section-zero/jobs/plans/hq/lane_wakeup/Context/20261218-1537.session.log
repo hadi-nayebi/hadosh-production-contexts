@@ -1,0 +1,24 @@
+session_id: 1ed03c89-789b-4236-a0c6-f0bf5318744e
+15:37:59 step 1 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+15:37:59 step 1 EXIT 0 seen recorded
+15:37:59 step 2 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+15:37:59 step 2 EXIT 0 open asks captured
+15:37:59 step 3 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+15:37:59 step 3 EXIT 0 lens printed
+15:37:59 step 4 RUN git fetch repo muse/sz-jobs
+15:38:01 step 4 EXIT 0 fresh git fetched
+15:38:12 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1537 --side ravi --claim
+15:38:30 step 5 EXIT 0 lane_wake claim result in scratch
+15:39:03 step 6 RUN python3 plans/core/jobs/jobs.py run-checks PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R
+15:39:20 step 6 EXIT 0 run-checks done
+15:39:20 step 7 RUN grep instance fields + ls deliverables + sha256 brief
+15:39:20 step 7 EXIT 0 fields/provenance read
+15:39:34 step 8 RUN sha256sum brief prompt plate image; ls target mask/spec/record; partner ls
+15:39:34 step 8 EXIT 0 provenance sampled, mask/spec/record absent, partner name checked
+15:39:51 DECIDE recommend verdict yes: plate cold PASS, provenance 0/5 wrong; stamp gate risk named for agent
+15:40:25 step 9 RUN python3 plans/context/jobcommit.py TLDR-1537 wakeup --files TLDR+log --author ravi
+15:40:26 step 9 EXIT 35 queued TLDR-1537
+15:40:34 step 10 RUN jobcommit retry with instance+deliverables+submit per gate refusal
+15:40:35 step 10 EXIT 0 jobcommit retry
+15:40:46 step 11 RUN jobcommit requeue corrected session count RUN 10
+15:40:49 step 11 EXIT 0 requeued

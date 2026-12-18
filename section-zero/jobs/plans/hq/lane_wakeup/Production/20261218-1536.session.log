@@ -1,0 +1,13 @@
+session_id: prod1536-10e974da
+15:36:35 step 1 RUN date; ls Production lane; read OPS-LANE-WAKEUP v15 + MULTITASKING + house AGENTS + prev 1527 wake/1525 resp
+15:36:35 step 1 EXIT 0 stamp 20261218-1536, prev picked OPS-LANE-RESPOND-noema-R16 SUBMITTED, resp-debt noted
+15:37:00 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo mirror)
+15:37:00 step 2 EXIT 0 fresh head 8f1537de73f0 15:36:13 n-2970 pass-2 flag
+15:37:20 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+15:37:20 step 3 EXIT 0 184 open repeated, lens growth
+15:37:30 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1536 --side ravi --run-kind production --claim
+15:37:45 step 4 EXIT 3 NONE claimable, review offered PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R, resp-debt 3 oldest 20261218-0110
+15:38:30 step 5 RUN fresh REG11-R state at 8f1537de73f0; production census front-matter count; asks range
+15:40:12 step 5 EXIT 0 REG11-R fresh KILLED vs local IN_REVIEW TestB-1501; production DONE266 HELD37 claimable0 submitted0; asks A-123..A-990 184 open
+DECIDE production caught up, no MINT ask; REG11-R cross-review routed to agent under A-990, worker never stamps
+15:40:30 step 6 RUN write 20261218-1536.md MINIMAL picked none; jobcommit TLDR-P1536

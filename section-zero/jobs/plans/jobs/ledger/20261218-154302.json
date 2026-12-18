@@ -1,0 +1,206 @@
+[
+ {
+  "job_id": "TLDR-B1501",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB-1501 panel U6S1P1 REG11-R redo one origin",
+  "enqueued_at": 1797624431.2300675
+ },
+ {
+  "job_id": "TLDR-1507",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1507 cross-review PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R checks 5/5 plate PASS",
+   "catalog/done: Context 1507 cross-review PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R checks 5/5 plate PASS fetch-failed"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1507 cross-review REG11-R checks 5/5 plate PASS",
+  "enqueued_at": 1797624784.6148682
+ },
+ {
+  "job_id": "TLDR-1507d",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1507 resp",
+  "enqueued_at": 1797624905.7027886
+ },
+ {
+  "job_id": "TLDR-1514",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1514 cross-review REG11-R evidence, stamp gate A-977",
+  "enqueued_at": 1797625125.1992812
+ },
+ {
+  "job_id": "TLDR-1514b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1514 resp",
+  "enqueued_at": 1797625207.2107673
+ },
+ {
+  "job_id": "TLDR-1532",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1532 cross-review REG11-R evidence",
+  "enqueued_at": 1797626215.1740913
+ },
+ {
+  "job_id": "TLDR-1532b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1532 resp",
+  "enqueued_at": 1797626290.669309
+ },
+ {
+  "job_id": "MINT-PDF-RAISE10-U6-noema-R28-R",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-RAISE10-U6-noema-R28-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 262,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-RAISE10-U6-noema-R28-R",
+  "enqueued_at": 1797626391.386609
+ },
+ {
+  "job_id": "TLDR-1532a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U6-noema-R28-R.files/neighbours.txt",
+   "job_instances/PDF-RAISE10-U6-noema-R28-R.md",
+   "job_instances/PDF-RAISE10-U6-ravi-R28-R.files/neighbours.txt",
+   "job_types/_claims/locks/PDF-RAISE10.fix.v10.lock"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "delete flawed RAISE10 R28-R engine redo, remint clean pinned pair both sides pass1 clean awaiting Noema pass2 A-993",
+  "enqueued_at": 1797626423.101638
+ },
+ {
+  "job_id": "TLDR-1537",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1537.md",
+   "hq/lane_wakeup/Context/20261218-1537.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 1537 REG11-R fallback review evidence"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 1537 REG11-R fallback review evidence",
+  "enqueued_at": 1797626435.5745907
+ },
+ {
+  "job_id": "TLDR-P1536",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1536.md",
+   "hq/lane_wakeup/Production/20261218-1536.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1536 wakeup picked none production caught up",
+  "enqueued_at": 1797626443.2775187
+ },
+ {
+  "job_id": "SPEC-1536a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 417,
+  "lines_removed": 417,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 295",
+  "enqueued_at": 1797626487.09831
+ }
+]
