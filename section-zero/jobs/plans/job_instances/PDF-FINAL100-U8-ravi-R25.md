@@ -212,6 +212,13 @@ critique:
   note: 'TestB 0113 fallback pass3: audit HELD p2 C51 no skill pin (convention skill exists); dep PDF-STAMP80-U8-ravi-R25 HELD awaiting LEGIBILITY-U8-ravi-R24 pass + FRESH-CHECK-U8-ravi-R23 raw>=80, APPLY-U8-ravi-R25 HELD, unit-08 STAMPS.md absent so no stamp-80 row, FINAL100 raw>=99 gate unmet; pdf sha256 477f9acc matches pin, pair noema-R25 same input_sha HELD same chain flagged Context 0111; remint/repin when stamp+apply live on raised sha (A-670)'
   side: ravi
   pass2_by_fallback: true
+- pass: 4
+  by: Context
+  at: '2026-12-18T06:48:03+00:00'
+  verdict: flagged
+  note: 'Context 0145 truth lens: audit HELD p3 C51 no skill pin (convention skill exists); instance HELD on PDF-STAMP80-U8-ravi-R25 DONE stamp>=80 + APPLY child, both deps HELD; unit-08 STAMPS.md segments.json pdf_score_477f... absent; cannot run as minted, remint/repin when stamp80+apply chain live on raised sha>=99'
+  side: ravi
+  pass2_by_fallback: true
 held_count: 2
 history:
 - 2026-12-17T22:34:03+00:00 PLANNED->HELD minted

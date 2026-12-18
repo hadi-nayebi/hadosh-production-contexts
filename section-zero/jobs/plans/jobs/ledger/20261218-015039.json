@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-0145",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0145.md",
+   "hq/lane_wakeup/Context/20261218-0145.session.log",
+   "job_instances/PDF-FINAL100-U8-ravi-R25.md"
+  ],
+  "deletes": [],
+  "lines_added": 154,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 0145 picked none critique flagged"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 0145 session counts",
+  "enqueued_at": 1797576575.3296432
+ },
+ {
+  "job_id": "SWEEP-0150",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0144-resp.md",
+   "hq/team_ravi/production-20261218-0147__production__0147.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
