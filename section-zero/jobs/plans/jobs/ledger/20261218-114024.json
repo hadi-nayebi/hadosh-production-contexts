@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-B1136",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1136.md",
+   "hq/lane_wakeup/TestB/20261218-1136.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1136 picked none exit4",
+  "enqueued_at": 1797611901.0952747
+ },
+ {
+  "job_id": "SPEC-1138a",
+  "author": "ravi",
+  "files": [
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 293",
+  "enqueued_at": 1797611934.2440622
+ },
+ {
+  "job_id": "SWEEP-1140",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-1137-2__context__1137.md",
+   "hq/team_ravi/context-20261218-1137-3__context__1137.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

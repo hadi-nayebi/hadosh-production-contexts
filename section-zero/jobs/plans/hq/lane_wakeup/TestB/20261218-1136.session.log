@@ -1,0 +1,24 @@
+session_id: testb-20261218-1136-3da512a3c856
+11:36:36 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+11:36:37 step 1 EXIT 0 29a2af05e5 
+11:36:37 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+11:36:38 step 2 EXIT 0 seen 
+11:36:38 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+11:36:38 step 3 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+11:36:38 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+11:36:38 step 4 EXIT 0 production 
+11:36:38 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1136 --side ravi --claim
+11:36:48 step 5 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none MINT-ON-EMPTY queue UNIT-PDF-U6-ravi-R1: UNIT-PDF lanes ['lead'] do not fit this lane ['Tes
+11:37:08 step 6 RUN bash -c grep -h "^lifecycle:" plans/job_instances/*.md 2>/dev/null | sort | uniq -c; echo ---; grep -l "^lifecycle: \(CLAIMABLE\|SUBMITTED\|IN_REVIEW\)" plans/job_instances/*.md | while read f; do echo "$f $(grep -m1 "^lifecycle:" $f) $(grep -m1 "^claimed_by:" $f) $(grep -m1 "^side:" $f)"; done
+11:37:08 step 6 EXIT 0      26 lifecycle: CANCELLED       1 lifecycle: CLAIMED     762 lifecycle: DONE      46 lifecycle: HELD     230 lifecycle: INVALIDATED      18 lifecycle: KILLED       2 lifecycle: PENDING      28 lifecycle: REJECTED       1 lifecycle: SUBMITTED --- plans/job_instances/PDF-RAISE10-U7-ravi-R25.md life
+11:37:08 step 7 RUN bash -c cd ~/workspace/section-zero/repo && git show FETCH_HEAD:plans/job_instances/PDF-RAISE10-U7-ravi-R25.md 2>/dev/null | grep -E "^(lifecycle|claimed_by|side):" ; git ls-tree --name-only FETCH_HEAD plans/job_instances/ | grep RAISE10-U7; git rev-parse --short=10 FETCH_HEAD
+11:37:08 step 7 EXIT 0 29a2af05e5 
+11:37:35 step 8 RUN git show FETCH_HEAD ravi/noema R25 lifecycle
+11:37:35 step 8 EXIT 0 fresh R25 states read
+11:37:43 step 9 RUN grep PENDING instances
+11:37:43 step 9 EXIT 0 pending listed
+11:38:00 step 10 RUN asks.py add MINT production C149 picked-none repeat A-720
+11:38:00 step 10 EXIT 0 ask registered
+11:38:19 DECIDE picked-none exit4, mint/lane-map fault repeat A-720, no stamp owed by TestB
+11:38:19 step 11 RUN jobcommit TLDR-B1136
+11:38:21 step 11 EXIT 0 queued TLDR-B1136

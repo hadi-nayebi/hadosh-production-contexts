@@ -1559,11 +1559,11 @@
    "definition": "Syncing git never resets a claimed job back to claimable.",
    "source": "2026-12-16 03:21",
    "where": "branchsync.reconcile",
-   "status": "IMPLEMENTED",
-   "evidence": "-16 22:38 fresh git 14e4b48eb + glossary_link no failures since 21:38 + newest commits sampled (review_deadline, WAKEUP dual-accept), status unchanged; rechecked 2026-12-17 06:36 fresh git b4d794cf7, prose evidence only, status holds; rechecked 2026-12-18 01:36 fresh git 1582b86466 (71 commits since 00:40, PIPELINE generated 06:12:50Z stars 47/505 claimable 2 ravi 0, glossary_link only already-PARTIAL C407/C422), status holds; rechecked 2026-12-18 05:36 local synced tree (git fetch skipped: repo execution-risk notice; last counted head 76576ab8a1 04:43, lane_wakeup dirs 05:35-05:38, PIPELINE generated 07:47Z claimable0 stars48/505, glossary_link failures 09:58Z C318/C449 + 10:08Z C312/C446 already PARTIAL/DESCRIBED, multitask 11/38 cron bodies, no new Hadi msg since 04:36), status holds; rechecked 2026-12-18 08:36 fresh git 1dde116829, no landed gate closing it sampled, stays IMPLEMENTED",
+   "status": "PARTIAL",
+   "evidence": "regressed 2026-12-18 11:36 fresh git 9a28ae3d58: glossary_link since 16:06Z PDF-RAISE10-U10-noema-R24 KILLED 16:09:51Z claim expiry Execute-1040 claimed 15:47:44Z no seal by kill_at 16:07:44Z output absent; no later pass sampled",
    "aliases": "",
    "id": "C118",
-   "last_checked": "2026-12-18T08:38"
+   "last_checked": "2026-12-18T11:38"
   },
   {
    "term": "Identity fields frozen after claim",
