@@ -1,0 +1,8 @@
+session_id: exec1025-1797608012
+RUN sync.py exit 0 head 990bd780e6f0 quota remaining 4976 todo 13 fetched 13 syncset five True types TLDR v12 RESPOND v16 Execute=builder
+RUN lane_wake.py --lane Execute --worker Execute-1025 --side noema --claim exit 5 critique pass4 R49-R resp-debt 10
+RUN mint_critique.py audit R49-R exit 0 HELD p3 C1 C3 C4 C17 C43 C50 C51
+DECIDE flagged confirm HELD delete+remint held_on exact, C1 sync artifact
+RUN jobs.py critique R49-R --pass 4 --by Execute --side noema --verdict flagged exit 0 ENG-critique-15353087
+BLOCKED builder pool empty, R49-R flawed by construction never execute
+RUN write WAKEUP+session log, gh_batch seal direct

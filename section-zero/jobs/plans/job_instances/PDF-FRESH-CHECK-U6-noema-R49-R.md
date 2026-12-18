@@ -190,6 +190,12 @@ critique:
   at: '2026-12-18T15:19:00+00:00'
   verdict: flagged
   note: 'pass3 noema-pipeline-next0740 targeted FLAGGED (inherited pass1/pass2 critique names rejected original, not this redo) redo copy flawed by construction: target_files/may_create_paths/all deliverable paths+checks name rejected PDF-FRESH-CHECK-U6-noema-R49 not PDF-FRESH-CHECK-U6-noema-R49-R (executing would overwrite the rejected seal targets), skill_path/skill_sha dropped (pair pin f8e7dc10af7a injected-body verified recomputed), maker_run noema-pipeline-next0720 and side_review by next0725 inherited from rejected seal, critique pass1+pass2 inherited naming rejected original; identical input_sha b47d41111d5c, rejection cause blind raise10-filename leak already fixed dfe27c09; CLAIMABLE->HELD, delete+remint clean owed Ravi, never hand-repair'
+- pass: 4
+  by: Execute
+  at: '2026-12-18T15:35:30+00:00'
+  verdict: flagged
+  note: 'pass4 Execute-1025 flagged confirm HELD: audit exit0 p3 C17 target_files+may_create_paths name foreign rejected R49 not R49-R, C51 skill pin dropped (f8e7dc10af7a owed), C3 no ravi-R49-R pair, C43/C50 clock+history malformed inherited, maker_run/side_review inherited; C1 pdf missing is sync artifact (binary not fetched, remote blob exists per pass2 pins), C4 segment mix; held_on exact delete+remint clean already named, never execute/hand-repair this copy, lead delete+remint paired identical input b47d41111d5c'
+  side: noema
 not_by:
 - noema-pipeline-next0720
 reviewer_cause: gate check exit1 blind leak unit-06 raise10 pdf in source; file/hq exit0
