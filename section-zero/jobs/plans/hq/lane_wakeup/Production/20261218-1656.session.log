@@ -1,0 +1,28 @@
+session_id: prod-worker-20261218-1656-779b7da7
+16:57:38 step 1 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py seen --job sz-prod-lane-tldr
+16:57:38 step 1 EXIT 0 seen
+16:57:38 step 2 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py open --job sz-prod-lane-tldr
+16:57:38 step 2 EXIT 0 🔴 REPEATED A-1010 NOEMA · record critique pass2 (non-minting side) on PDF-PANEL-IMAGE-U6S1P1 REG12 pair so pair can go CLAIMABLE; picker duplicate critique assi
+16:57:38 step 3 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+16:57:38 step 3 EXIT 0 allocation
+16:58:19 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1656 --side ravi --run-kind production --claim
+16:58:38 step 4 EXIT 5   report: picked: CRITIQUE PDF-PANEL-IMAGE-U6S1P1-noema-REG12 pass 1 — <verdict>
+16:59:02 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S1P1-noema-REG12 PDF-PANEL-IMAGE-U6S1P1-ravi-REG12
+16:59:03 step 5 EXIT 2 mint_critique.py: error: unrecognized arguments: PDF-PANEL-IMAGE-U6S1P1-ravi-REG12
+16:59:18 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S1P1-noema-REG12
+16:59:20 step 6 EXIT 0 PDF-PANEL-IMAGE-U6S1P1-noema-REG12            PENDING    p4 clean
+16:59:30 step 7 RUN python3 -c 
+import glob,re,collections
+c=collections.Counter(); sub=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read()
+ lc=re.findall(r'^lifecycle: (\S+)',t,re.M); rk=re.findall(r'^run_kind: (\S+)',t,re.M)
+ if lc and rk and rk[-1]=='production':
+  c[lc[-1]]+=1
+  if lc[-1] in ('SUBMITTED','CLAIMABLE','IN_REVIEW'): sub.append((f.split('/')[-1],lc[-1]))
+print('production',dict(c)); print(sub)
+
+16:59:32 step 7 EXIT 0 []
+17:00:29 DECIDE not re-recording REG12 critique pass1: already clean twice (a1004-worker 21:32Z, TestB 21:35Z), audit p4 clean; pass2 owed Noema A-1010
+17:00:29 DECIDE production caught up claimable0 submitted0: no MINT ask, capacity to graduation/direct-PDF A-1007
+17:00:29 DECIDE resp-debt 3 oldest 20261218-0110 carried as finding/action, not a pick block
