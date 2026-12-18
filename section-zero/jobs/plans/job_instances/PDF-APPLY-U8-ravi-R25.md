@@ -91,7 +91,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-APPLY-U8-ravi-R25
 type_version: 7
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: 'PDF-STAMP80-U8-ravi-R25 DONE (chain: PDF-FRESH-CHECK-U8-ravi-R23 + PDF-LEGIBILITY-U8-ravi-R24 on PDF-ASSEMBLE-U8-ravi-REG6 sha256 477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9
   -> STAMP80 packet -> Hadi stamp) writing plans/context/units/unit-08/HADI_FEEDBACK_PDF-STAMP80-U8-ravi-R25.md; the first feedback item (item_id pinned in front matter) = item 1 in that file -- confirm/re-fill
   item_id and allowed_pages from it before claim; if Hadi''s verdict carries no feedback item, invalidate this round (no apply owed). No feedback exists yet; none is invented.'
@@ -191,7 +191,8 @@ critique:
   by: ravi-sprint0012-mintapprove
   at: '2026-12-18T05:22:03+00:00'
   verdict: clean
-  note: 'pass2 fallback (approval deadline, pass1 >30m, non-maker non-input-producer): audit p1 clean both copies, same input both sides, distinct objective first Hadi feedback item at STAMP80-U8 R25, exact hold on STAMP80 DONE chain sha256 477f9acc; inputs exist per audit'
+  note: 'pass2 fallback (approval deadline, pass1 >30m, non-maker non-input-producer): audit p1 clean both copies, same input both sides, distinct objective first Hadi feedback item at STAMP80-U8 R25, exact
+    hold on STAMP80 DONE chain sha256 477f9acc; inputs exist per audit'
   side: ravi
   pass2_by_fallback: true
 held_count: 2
@@ -201,6 +202,7 @@ history:
 - '2026-12-18T05:20:50+00:00 ESCALATED->HELD PDF-STAMP80-U8-ravi-R25 DONE (chain: PDF-FRESH-CHECK-U8-ravi-R23 + PDF-LEGIBILITY-U8-ravi-R24 on PDF-ASSEMBLE-U8-ravi-REG6 sha256 477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9
   -> STAMP80 packet -> Hadi stamp) writing plans/context/units/unit-08/HADI_FEEDBACK_PDF-STAMP80-U8-ravi-R25.md; the first feedback item (item_id pinned in front matter) = item 1 in that file -- confirm/re-fill
   item_id and allowed_pages from it before claim; if Hadi''s verdict carries no feedback item, invalidate this round (no apply owed). No feedback exists yet; none is invented.'
+- 2026-12-18T13:24:52+00:00 HELD->INVALIDATED upstream PDF-STAMP80-U8-ravi-R25 invalidated
 chain_strikes: 0
 rehold_ack:
 - PDF-STAMP80-U8-ravi-R25

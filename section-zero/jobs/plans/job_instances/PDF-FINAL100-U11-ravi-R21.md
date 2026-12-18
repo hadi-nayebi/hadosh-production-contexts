@@ -107,7 +107,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FINAL100-U11-ravi-R21
 type_version: 11
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: HELD until PDF-STAMP80-U11-ravi-R21 DONE with a Hadi STAMP row >=80 on sha256 8a423921c83366501a97931afab66380923988ecc8918a638e034e778e633277 and every PDF-APPLY child of PDF-STAMP80-U11-ravi-R21
   (PDF-APPLY-U11-ravi-R21) DONE or invalidated for no feedback item; applied_notes and the pinned sha re-pin at release to the PDF Hadi stamped (APPLY may rebuild it)
 objective: 'PDF-FINAL100 round R21 v11, ravi side, unit-11: final-100 packet + shared-pack copy for unit-11 after PDF-STAMP80-U11-ravi-R21 (Hadi stamp-80) and its APPLY child PDF-APPLY-U11-ravi-R21; pinned
@@ -195,32 +195,39 @@ critique:
   by: ravi-approve2
   at: '2026-12-17T22:18:32+00:00'
   verdict: clean
-  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit-11.pdf sha256 8a423921, type current, deps exact (ASSEMBLE-U11-ravi-REG6 DONE, LEGIBILITY-U11-ravi-R23, FRESH-CHECK-U11-ravi-R22 same sha, prev PDF-STAMP80-U10-<side>-R20), no template residue, audit clean x2; replaces batch-flawed R6 deleted DEL-1717'
+  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit-11.pdf sha256 8a423921, type current, deps exact (ASSEMBLE-U11-ravi-REG6 DONE, LEGIBILITY-U11-ravi-R23, FRESH-CHECK-U11-ravi-R22 same sha, prev PDF-STAMP80-U10-<side>-R20),
+    no template residue, audit clean x2; replaces batch-flawed R6 deleted DEL-1717'
   side: ravi
 - pass: 2
   by: Production
   at: '2026-12-18T05:20:47+00:00'
   verdict: flagged
-  note: 'Production 0019 critique pass2 fallback: audit HELD p1 C51 no skill pin (convention skill sha 369e4d1d); dep PDF-STAMP80-U11-ravi-R21 ESCALATED not DONE stamp>=80, APPLY child not DONE; unit-11 STAMPS.md, pdf_score_8a423921 file and segments.json absent, scene-lines cannot pass; held_on correctly names STAMP80+APPLY but round cannot run as minted, remint/repin pair when chain live on raised sha>=99 (A-634 covers pair)'
+  note: 'Production 0019 critique pass2 fallback: audit HELD p1 C51 no skill pin (convention skill sha 369e4d1d); dep PDF-STAMP80-U11-ravi-R21 ESCALATED not DONE stamp>=80, APPLY child not DONE; unit-11
+    STAMPS.md, pdf_score_8a423921 file and segments.json absent, scene-lines cannot pass; held_on correctly names STAMP80+APPLY but round cannot run as minted, remint/repin pair when chain live on raised
+    sha>=99 (A-634 covers pair)'
   side: ravi
   pass2_by_fallback: true
 - pass: 3
   by: Context
   at: '2026-12-18T06:03:38+00:00'
   verdict: flagged
-  note: 'Context 0102 pass3 fallback: audit HELD p2 C51 no skill pin; dep PDF-STAMP80-U11-ravi-R21 HELD and APPLY-U11-ravi-R21 HELD; unit-11 STAMPS.md/segments.json/pdf_score_8a423921 absent, scene-lines exit1; source PDF sha256 8a423921 matches pin but chain not live/raw>=99 unproven; remint pair when STAMP80+APPLY live on raised sha>=99 with skill pin/score/segments, repeat A-657'
+  note: 'Context 0102 pass3 fallback: audit HELD p2 C51 no skill pin; dep PDF-STAMP80-U11-ravi-R21 HELD and APPLY-U11-ravi-R21 HELD; unit-11 STAMPS.md/segments.json/pdf_score_8a423921 absent, scene-lines
+    exit1; source PDF sha256 8a423921 matches pin but chain not live/raw>=99 unproven; remint pair when STAMP80+APPLY live on raised sha>=99 with skill pin/score/segments, repeat A-657'
   side: ravi
   pass2_by_fallback: true
 - pass: 4
   by: TestB
   at: '2026-12-18T06:46:55+00:00'
   verdict: flagged
-  note: 'TestB 0145 pass4 fallback: audit HELD p3 C51 no skill pin; dep PDF-STAMP80-U11-ravi-R21 HELD, APPLY-U11-ravi-R21 HELD, unit-11 STAMPS.md/segments.json/pdf_score_8a423921 absent; 3/3 source pins git hash-object match, pdf sha256 8a423921 matches objective, pair noema-R21 same input_sha ea49d9a1 HELD pass4 flagged 0121; cannot run as minted, remint/repin pair when stamp+apply chain live on raised sha>=99 with skill pin, score file, segments present'
+  note: 'TestB 0145 pass4 fallback: audit HELD p3 C51 no skill pin; dep PDF-STAMP80-U11-ravi-R21 HELD, APPLY-U11-ravi-R21 HELD, unit-11 STAMPS.md/segments.json/pdf_score_8a423921 absent; 3/3 source pins
+    git hash-object match, pdf sha256 8a423921 matches objective, pair noema-R21 same input_sha ea49d9a1 HELD pass4 flagged 0121; cannot run as minted, remint/repin pair when stamp+apply chain live on raised
+    sha>=99 with skill pin, score file, segments present'
   side: ravi
   pass2_by_fallback: true
 held_count: 1
 history:
 - 2026-12-17T22:18:05+00:00 PLANNED->HELD minted
+- 2026-12-18T13:26:01+00:00 HELD->INVALIDATED upstream PDF-STAMP80-U10-ravi-R20 invalidated
 ---
 
 # PDF-FINAL100 — Take a Hadi-stamped unit PDF to a real 99 and record his final 100

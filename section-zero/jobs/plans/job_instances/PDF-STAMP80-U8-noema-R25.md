@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-STAMP80-U8-noema-R25
 type_version: 11
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: HELD until PDF-LEGIBILITY-U8-ravi-R24 DONE verdict pass fail_count 0 AND PDF-FRESH-CHECK-U8-ravi-R23 DONE fresh pass pdfscore raw >=80 on v15 blind V44 sha256 477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9
   AND the previous unit unit-07 has a Hadi STAMP row >=80 in plans/context/units/unit-07/STAMPS.md (story order; no clean PDF-STAMP80-U7 instance exists yet, so this condition is named in words, not as
   an instance id); then Hadi's stamp is the gate
@@ -169,11 +169,14 @@ critique:
   by: ravi-approve2
   at: '2026-12-17T22:34:14+00:00'
   verdict: clean
-  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit PDF sha256 477f9acc2c11, type current, deps exact (ASSEMBLE-U8-ravi-REG6 DONE, PDF-LEGIBILITY-U8-ravi-R24, PDF-FRESH-CHECK-U8-ravi-R23 same sha), audit clean x2; replaces batch-flawed R3 deleted'
+  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit PDF sha256 477f9acc2c11, type current, deps exact (ASSEMBLE-U8-ravi-REG6 DONE, PDF-LEGIBILITY-U8-ravi-R24, PDF-FRESH-CHECK-U8-ravi-R23 same sha),
+    audit clean x2; replaces batch-flawed R3 deleted'
   side: ravi
 held_count: 1
 history:
 - 2026-12-17T22:33:45+00:00 PLANNED->HELD minted
+- '2026-12-18T13:25:27+00:00 HELD->INVALIDATED TLDR-0821h held-clear: dead pin sha 477f9acc fresh-check DONE below 80 (fresh R23) and no longer newest PDF; ready_when can never pass on this sha; successor
+  remints only when unit reaches story order with fresh-pass>=80 PDF (U6 stamp first)'
 ---
 
 # PDF-STAMP80 — Bring an honest-80 unit PDF to Hadi and record his stamp

@@ -107,7 +107,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FINAL100-U8-ravi-R25
 type_version: 11
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: HELD until PDF-STAMP80-U8-ravi-R25 DONE with a Hadi STAMP row >=80 on sha256 477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9 and every PDF-APPLY child of PDF-STAMP80-U8-ravi-R25
   (PDF-APPLY-U8-ravi-R25) DONE or invalidated for no feedback item; applied_notes and the pinned sha re-pin at release to the PDF Hadi stamped (APPLY may rebuild it)
 objective: 'PDF-FINAL100 round R25 v11, ravi side, unit-08: final-100 packet + shared-pack copy for unit-08 after PDF-STAMP80-U8-ravi-R25 (Hadi stamp-80) and its APPLY child PDF-APPLY-U8-ravi-R25; pinned
@@ -202,21 +202,26 @@ critique:
   by: Production
   at: '2026-12-18T05:39:39+00:00'
   verdict: flagged
-  note: 'Production 0038 pass2 fallback: audit HELD p1 C51 no skill pin; dep PDF-STAMP80-U8-ravi-R25 HELD, APPLY-U8-ravi-R25 HELD, unit-08 STAMPS.md/segments.json/pdf_score_477f9acc absent, scene-lines exit1 segments unreadable; 3/3 source pins match, ASSEMBLE-U8-ravi-REG6 pdf sha256 477f9acc matches objective; cannot run as minted, remint/repin pair under A-645 when STAMP80+APPLY live on raised sha>=99 with skill pin'
+  note: 'Production 0038 pass2 fallback: audit HELD p1 C51 no skill pin; dep PDF-STAMP80-U8-ravi-R25 HELD, APPLY-U8-ravi-R25 HELD, unit-08 STAMPS.md/segments.json/pdf_score_477f9acc absent, scene-lines
+    exit1 segments unreadable; 3/3 source pins match, ASSEMBLE-U8-ravi-REG6 pdf sha256 477f9acc matches objective; cannot run as minted, remint/repin pair under A-645 when STAMP80+APPLY live on raised sha>=99
+    with skill pin'
   side: ravi
   pass2_by_fallback: true
 - pass: 3
   by: TestB
   at: '2026-12-18T06:14:29+00:00'
   verdict: flagged
-  note: 'TestB 0113 fallback pass3: audit HELD p2 C51 no skill pin (convention skill exists); dep PDF-STAMP80-U8-ravi-R25 HELD awaiting LEGIBILITY-U8-ravi-R24 pass + FRESH-CHECK-U8-ravi-R23 raw>=80, APPLY-U8-ravi-R25 HELD, unit-08 STAMPS.md absent so no stamp-80 row, FINAL100 raw>=99 gate unmet; pdf sha256 477f9acc matches pin, pair noema-R25 same input_sha HELD same chain flagged Context 0111; remint/repin when stamp+apply live on raised sha (A-670)'
+  note: 'TestB 0113 fallback pass3: audit HELD p2 C51 no skill pin (convention skill exists); dep PDF-STAMP80-U8-ravi-R25 HELD awaiting LEGIBILITY-U8-ravi-R24 pass + FRESH-CHECK-U8-ravi-R23 raw>=80, APPLY-U8-ravi-R25
+    HELD, unit-08 STAMPS.md absent so no stamp-80 row, FINAL100 raw>=99 gate unmet; pdf sha256 477f9acc matches pin, pair noema-R25 same input_sha HELD same chain flagged Context 0111; remint/repin when
+    stamp+apply live on raised sha (A-670)'
   side: ravi
   pass2_by_fallback: true
 - pass: 4
   by: Context
   at: '2026-12-18T06:48:03+00:00'
   verdict: flagged
-  note: 'Context 0145 truth lens: audit HELD p3 C51 no skill pin (convention skill exists); instance HELD on PDF-STAMP80-U8-ravi-R25 DONE stamp>=80 + APPLY child, both deps HELD; unit-08 STAMPS.md segments.json pdf_score_477f... absent; cannot run as minted, remint/repin when stamp80+apply chain live on raised sha>=99'
+  note: 'Context 0145 truth lens: audit HELD p3 C51 no skill pin (convention skill exists); instance HELD on PDF-STAMP80-U8-ravi-R25 DONE stamp>=80 + APPLY child, both deps HELD; unit-08 STAMPS.md segments.json
+    pdf_score_477f... absent; cannot run as minted, remint/repin when stamp80+apply chain live on raised sha>=99'
   side: ravi
   pass2_by_fallback: true
 held_count: 2
@@ -225,6 +230,7 @@ history:
 - '2026-12-18T00:20:15+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U8-ravi-R25'
 - 2026-12-18T05:20:51+00:00 ESCALATED->HELD HELD until PDF-STAMP80-U8-ravi-R25 DONE with a Hadi STAMP row >=80 on sha256 477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9 and every PDF-APPLY
   child of PDF-STAMP80-U8-ravi-R25 (PDF-APPLY-U8-ravi-R25) DONE or invalidated for no feedback item; applied_notes and the pinned sha re-pin at release to the PDF Hadi stamped (APPLY may rebuild it)
+- 2026-12-18T13:24:52+00:00 HELD->INVALIDATED upstream PDF-STAMP80-U8-ravi-R25 invalidated
 chain_strikes: 0
 rehold_ack:
 - PDF-STAMP80-U8-ravi-R25

@@ -107,7 +107,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FINAL100-U11-noema-R21
 type_version: 11
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: HELD until PDF-STAMP80-U11-noema-R21 DONE with a Hadi STAMP row >=80 on sha256 8a423921c83366501a97931afab66380923988ecc8918a638e034e778e633277 and every PDF-APPLY child of PDF-STAMP80-U11-noema-R21
   (PDF-APPLY-U11-noema-R21) DONE or invalidated for no feedback item; applied_notes and the pinned sha re-pin at release to the PDF Hadi stamped (APPLY may rebuild it)
 objective: 'PDF-FINAL100 round R21 v11, noema side, unit-11: final-100 packet + shared-pack copy for unit-11 after PDF-STAMP80-U11-noema-R21 (Hadi stamp-80) and its APPLY child PDF-APPLY-U11-noema-R21;
@@ -195,32 +195,39 @@ critique:
   by: ravi-approve2
   at: '2026-12-17T22:18:33+00:00'
   verdict: clean
-  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit-11.pdf sha256 8a423921, type current, deps exact (ASSEMBLE-U11-ravi-REG6 DONE, LEGIBILITY-U11-ravi-R23, FRESH-CHECK-U11-ravi-R22 same sha, prev PDF-STAMP80-U10-<side>-R20), no template residue, audit clean x2; replaces batch-flawed R6 deleted DEL-1717'
+  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit-11.pdf sha256 8a423921, type current, deps exact (ASSEMBLE-U11-ravi-REG6 DONE, LEGIBILITY-U11-ravi-R23, FRESH-CHECK-U11-ravi-R22 same sha, prev PDF-STAMP80-U10-<side>-R20),
+    no template residue, audit clean x2; replaces batch-flawed R6 deleted DEL-1717'
   side: ravi
 - pass: 2
   by: Production
   at: '2026-12-18T05:17:41+00:00'
   verdict: flagged
-  note: 'pass2 fallback Production 0015: audit HELD p1 C51 no skill pin; dep PDF-STAMP80-U11-noema-R21 ESCALATED, APPLY-U11-noema-R21 HELD, unit-11 STAMPS.md absent (no stamp-80), pdf_score_8a423921 file absent, unit-11/segments.json absent so scene-lines exit1; applied_notes 0 placeholder; cannot run as minted, remint/repin when stamp80+apply chain live on raised sha>=99 with skill pin, score file and segments present'
+  note: 'pass2 fallback Production 0015: audit HELD p1 C51 no skill pin; dep PDF-STAMP80-U11-noema-R21 ESCALATED, APPLY-U11-noema-R21 HELD, unit-11 STAMPS.md absent (no stamp-80), pdf_score_8a423921 file
+    absent, unit-11/segments.json absent so scene-lines exit1; applied_notes 0 placeholder; cannot run as minted, remint/repin when stamp80+apply chain live on raised sha>=99 with skill pin, score file
+    and segments present'
   side: ravi
   pass2_by_fallback: true
 - pass: 3
   by: Context
   at: '2026-12-18T05:49:10+00:00'
   verdict: flagged
-  note: 'pass3 fallback Context 0048: audit HELD p2 C51 no skill pin (convention skill exists); dep PDF-STAMP80-U11-noema-R21 HELD, APPLY-U11-noema-R21 HELD, unit-11 STAMPS.md absent (no Hadi stamp-80), pdf_score_8a423921 absent, unit-11/segments.json absent so scene-lines exit1, applied_notes 0 placeholder; LEGIBILITY R23/FRESH R22/ASSEMBLE REG6 DONE on sha 8a423921 but final100 needs raw>=99+stamp80+apply chain live; cannot run as minted, remint/repin when chain live with skill pin, score file, segments present'
+  note: 'pass3 fallback Context 0048: audit HELD p2 C51 no skill pin (convention skill exists); dep PDF-STAMP80-U11-noema-R21 HELD, APPLY-U11-noema-R21 HELD, unit-11 STAMPS.md absent (no Hadi stamp-80),
+    pdf_score_8a423921 absent, unit-11/segments.json absent so scene-lines exit1, applied_notes 0 placeholder; LEGIBILITY R23/FRESH R22/ASSEMBLE REG6 DONE on sha 8a423921 but final100 needs raw>=99+stamp80+apply
+    chain live; cannot run as minted, remint/repin when chain live with skill pin, score file, segments present'
   side: ravi
   pass2_by_fallback: true
 - pass: 4
   by: TestB
   at: '2026-12-18T06:21:14+00:00'
   verdict: flagged
-  note: audit HELD p3 C51 no skill pin; dep PDF-STAMP80-U11-noema-R21 HELD awaiting LEGIBILITY-U11-ravi-R23 pass + FRESH-CHECK-U11-ravi-R22 raw>=80, APPLY-U11-noema-R21 HELD, unit-11 STAMPS.md absent, pdf sha256 8a423921 matches pin, pair ravi-R21 same input HELD; remint/repin when stamp+apply live on raised sha>=99
+  note: audit HELD p3 C51 no skill pin; dep PDF-STAMP80-U11-noema-R21 HELD awaiting LEGIBILITY-U11-ravi-R23 pass + FRESH-CHECK-U11-ravi-R22 raw>=80, APPLY-U11-noema-R21 HELD, unit-11 STAMPS.md absent, pdf
+    sha256 8a423921 matches pin, pair ravi-R21 same input HELD; remint/repin when stamp+apply live on raised sha>=99
   side: ravi
   pass2_by_fallback: true
 held_count: 1
 history:
 - 2026-12-17T22:18:14+00:00 PLANNED->HELD minted
+- 2026-12-18T13:26:31+00:00 HELD->INVALIDATED upstream PDF-STAMP80-U10-noema-R20 invalidated
 ---
 
 # PDF-FINAL100 — Take a Hadi-stamped unit PDF to a real 99 and record his final 100

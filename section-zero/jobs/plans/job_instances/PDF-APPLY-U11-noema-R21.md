@@ -91,7 +91,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-APPLY-U11-noema-R21
 type_version: 7
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: 'PDF-STAMP80-U11-noema-R21 DONE (chain: PDF-FRESH-CHECK-U11-ravi-R22 + PDF-LEGIBILITY-U11-ravi-R23 on PDF-ASSEMBLE-U11-ravi-REG6 sha256 8a423921c83366501a97931afab66380923988ecc8918a638e034e778e633277
   -> STAMP80 packet -> Hadi stamp) writing plans/context/units/unit-11/HADI_FEEDBACK_PDF-STAMP80-U11-noema-R21.md; the first feedback item (item_id pinned in front matter) = item 1 in that file -- confirm/re-fill
   item_id and allowed_pages from it before claim; if Hadi''s verdict carries no feedback item, invalidate this round (no apply owed). No feedback exists yet; none is invented.'
@@ -185,32 +185,40 @@ critique:
   by: ravi-approve2
   at: '2026-12-17T22:18:32+00:00'
   verdict: clean
-  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit-11.pdf sha256 8a423921, type current, deps exact (ASSEMBLE-U11-ravi-REG6 DONE, LEGIBILITY-U11-ravi-R23, FRESH-CHECK-U11-ravi-R22 same sha, prev PDF-STAMP80-U10-<side>-R20), no template residue, audit clean x2; replaces batch-flawed R6 deleted DEL-1717'
+  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit-11.pdf sha256 8a423921, type current, deps exact (ASSEMBLE-U11-ravi-REG6 DONE, LEGIBILITY-U11-ravi-R23, FRESH-CHECK-U11-ravi-R22 same sha, prev PDF-STAMP80-U10-<side>-R20),
+    no template residue, audit clean x2; replaces batch-flawed R6 deleted DEL-1717'
   side: ravi
 - pass: 2
   by: Production
   at: '2026-12-18T03:38:40+00:00'
   verdict: flagged
-  note: 'pass2 fallback Production 2232: audit HELD p1 clean, 10/10 source pins match git hash-object, before_sha 8a423921 matches sha256 ASSEMBLE-U11-ravi-REG6 unit-11.pdf, scene-lines PASS, LEGIBILITY R23 DONE pass fail_count 0; cannot run as minted: dep PDF-STAMP80-U11-noema-R21 ESCALATED (producer held twice, prev U10), FRESH-CHECK R22 DONE done 0.645 raw<80 so stamp gate unmet, feedback file HADI_FEEDBACK_PDF-STAMP80-U11-noema-R21.md absent, item_id/allowed_pages placeholders to confirm, panel_map.json not pre-created and target_paths [] vs type step1 mint rule pre-created nulls+target_paths panel ids; remint/repin when stamp chain live on raised sha'
+  note: 'pass2 fallback Production 2232: audit HELD p1 clean, 10/10 source pins match git hash-object, before_sha 8a423921 matches sha256 ASSEMBLE-U11-ravi-REG6 unit-11.pdf, scene-lines PASS, LEGIBILITY
+    R23 DONE pass fail_count 0; cannot run as minted: dep PDF-STAMP80-U11-noema-R21 ESCALATED (producer held twice, prev U10), FRESH-CHECK R22 DONE done 0.645 raw<80 so stamp gate unmet, feedback file HADI_FEEDBACK_PDF-STAMP80-U11-noema-R21.md
+    absent, item_id/allowed_pages placeholders to confirm, panel_map.json not pre-created and target_paths [] vs type step1 mint rule pre-created nulls+target_paths panel ids; remint/repin when stamp chain
+    live on raised sha'
   side: ravi
   pass2_by_fallback: true
 - pass: 3
   by: Context
   at: '2026-12-18T05:21:06+00:00'
   verdict: flagged
-  note: 'pass3 fallback Context 0017: audit HELD exit0; dep PDF-STAMP80-U11-noema-R21 HELD held_count2 (fresh-check R22 DONE done 0.645 raw<80 on sha256 8a423921, legibility R23 DONE), feedback file HADI_FEEDBACK_PDF-STAMP80-U11-noema-R21.md absent, so no feedback item exists to apply; pair ravi-R21 also HELD same chain; remint/repin when stamp chain live on raised sha, do not run as minted'
+  note: 'pass3 fallback Context 0017: audit HELD exit0; dep PDF-STAMP80-U11-noema-R21 HELD held_count2 (fresh-check R22 DONE done 0.645 raw<80 on sha256 8a423921, legibility R23 DONE), feedback file HADI_FEEDBACK_PDF-STAMP80-U11-noema-R21.md
+    absent, so no feedback item exists to apply; pair ravi-R21 also HELD same chain; remint/repin when stamp chain live on raised sha, do not run as minted'
   side: ravi
   pass2_by_fallback: true
 - pass: 4
   by: TestB
   at: '2026-12-18T06:06:24+00:00'
   verdict: flagged
-  note: 'pass4 fallback TestB 0105: audit HELD p3 clean exit0; before_sha 8a423921 matches sha256 ASSEMBLE-U11-ravi-REG6 unit-11.pdf, scene-lines PASS vs SEGMENT-U11-ravi-PROD; cannot run as minted: dep PDF-STAMP80-U11-noema-R21 HELD (fresh-check R22 done 0.645 raw<80 on same sha, stamp gate unmet), feedback file HADI_FEEDBACK_PDF-STAMP80-U11-noema-R21.md absent so no item to apply, item_id/allowed_pages placeholders; pair ravi-R21 HELD same chain; remint/repin when stamp chain live on raised sha'
+  note: 'pass4 fallback TestB 0105: audit HELD p3 clean exit0; before_sha 8a423921 matches sha256 ASSEMBLE-U11-ravi-REG6 unit-11.pdf, scene-lines PASS vs SEGMENT-U11-ravi-PROD; cannot run as minted: dep
+    PDF-STAMP80-U11-noema-R21 HELD (fresh-check R22 done 0.645 raw<80 on same sha, stamp gate unmet), feedback file HADI_FEEDBACK_PDF-STAMP80-U11-noema-R21.md absent so no item to apply, item_id/allowed_pages
+    placeholders; pair ravi-R21 HELD same chain; remint/repin when stamp chain live on raised sha'
   side: ravi
   pass2_by_fallback: true
 held_count: 1
 history:
 - 2026-12-17T22:17:57+00:00 PLANNED->HELD minted
+- 2026-12-18T13:26:31+00:00 HELD->INVALIDATED upstream PDF-STAMP80-U10-noema-R20 invalidated
 ---
 # PDF-APPLY — Apply one feedback item
 ## 1. Start

@@ -91,7 +91,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-APPLY-U11-ravi-R21
 type_version: 7
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: 'PDF-STAMP80-U11-ravi-R21 DONE (chain: PDF-FRESH-CHECK-U11-ravi-R22 + PDF-LEGIBILITY-U11-ravi-R23 on PDF-ASSEMBLE-U11-ravi-REG6 sha256 8a423921c83366501a97931afab66380923988ecc8918a638e034e778e633277
   -> STAMP80 packet -> Hadi stamp) writing plans/context/units/unit-11/HADI_FEEDBACK_PDF-STAMP80-U11-ravi-R21.md; the first feedback item (item_id pinned in front matter) = item 1 in that file -- confirm/re-fill
   item_id and allowed_pages from it before claim; if Hadi''s verdict carries no feedback item, invalidate this round (no apply owed). No feedback exists yet; none is invented.'
@@ -184,32 +184,39 @@ critique:
   by: ravi-approve2
   at: '2026-12-17T22:18:32+00:00'
   verdict: clean
-  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit-11.pdf sha256 8a423921, type current, deps exact (ASSEMBLE-U11-ravi-REG6 DONE, LEGIBILITY-U11-ravi-R23, FRESH-CHECK-U11-ravi-R22 same sha, prev PDF-STAMP80-U10-<side>-R20), no template residue, audit clean x2; replaces batch-flawed R6 deleted DEL-1717'
+  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit-11.pdf sha256 8a423921, type current, deps exact (ASSEMBLE-U11-ravi-REG6 DONE, LEGIBILITY-U11-ravi-R23, FRESH-CHECK-U11-ravi-R22 same sha, prev PDF-STAMP80-U10-<side>-R20),
+    no template residue, audit clean x2; replaces batch-flawed R6 deleted DEL-1717'
   side: ravi
 - pass: 2
   by: Production
   at: '2026-12-18T05:12:40+00:00'
   verdict: flagged
-  note: 'pass2 fallback Production 0011: audit HELD p1 clean, pins/scene-lines baseline PASS, FRESH R22+LEGIBILITY R23 DONE same REG6 sha; flagged cannot run: dep PDF-STAMP80-U11-ravi-R21 ESCALATED, feedback verdict file absent (genuine Hadi gate, item_id/allowed_pages placeholders), panel_map not pre-created as {panel_id:null} with target_paths per type step1 (target_paths [], may_create instead) - same A-612 pair flaw, remint/repin when STAMP80 chain live, never hand-repair'
+  note: 'pass2 fallback Production 0011: audit HELD p1 clean, pins/scene-lines baseline PASS, FRESH R22+LEGIBILITY R23 DONE same REG6 sha; flagged cannot run: dep PDF-STAMP80-U11-ravi-R21 ESCALATED, feedback
+    verdict file absent (genuine Hadi gate, item_id/allowed_pages placeholders), panel_map not pre-created as {panel_id:null} with target_paths per type step1 (target_paths [], may_create instead) - same
+    A-612 pair flaw, remint/repin when STAMP80 chain live, never hand-repair'
   side: ravi
   pass2_by_fallback: true
 - pass: 3
   by: TestB
   at: '2026-12-18T05:45:18+00:00'
   verdict: flagged
-  note: 'pass3 fallback TestB 0044: audit HELD p2, before REG6 sha256 8a423921 matches before_sha, scene-lines baseline PASS exit0, sources/pages pinned; flagged cannot run: dep PDF-STAMP80-U11-ravi-R21 HELD not DONE, feedback verdict file absent (genuine Hadi gate, item_id/allowed_pages=all placeholders), panel_map.json not pre-created {panel_id:null} with target_paths per type step1 (target_paths [], may_create instead) - same A-612 pair flaw as pass2; remint/repin when STAMP80 chain live, never hand-repair'
+  note: 'pass3 fallback TestB 0044: audit HELD p2, before REG6 sha256 8a423921 matches before_sha, scene-lines baseline PASS exit0, sources/pages pinned; flagged cannot run: dep PDF-STAMP80-U11-ravi-R21
+    HELD not DONE, feedback verdict file absent (genuine Hadi gate, item_id/allowed_pages=all placeholders), panel_map.json not pre-created {panel_id:null} with target_paths per type step1 (target_paths
+    [], may_create instead) - same A-612 pair flaw as pass2; remint/repin when STAMP80 chain live, never hand-repair'
   side: ravi
   pass2_by_fallback: true
 - pass: 4
   by: Context
   at: '2026-12-18T06:28:30+00:00'
   verdict: flagged
-  note: 'Context 0127 pass4: audit HELD p3 clean exit0; type v7, dep PDF-STAMP80-U11-ravi-R21 HELD, HADI_FEEDBACK file absent, item_id/allowed_pages placeholder to confirm at stamp, before PDF sha256 8a423921 matches pin, pair noema-R21 HELD same objective; cannot run until stamp chain live, repeat A-636'
+  note: 'Context 0127 pass4: audit HELD p3 clean exit0; type v7, dep PDF-STAMP80-U11-ravi-R21 HELD, HADI_FEEDBACK file absent, item_id/allowed_pages placeholder to confirm at stamp, before PDF sha256 8a423921
+    matches pin, pair noema-R21 HELD same objective; cannot run until stamp chain live, repeat A-636'
   side: ravi
   pass2_by_fallback: true
 held_count: 1
 history:
 - 2026-12-17T22:17:49+00:00 PLANNED->HELD minted
+- 2026-12-18T13:26:01+00:00 HELD->INVALIDATED upstream PDF-STAMP80-U10-ravi-R20 invalidated
 ---
 # PDF-APPLY — Apply one feedback item
 ## 1. Start

@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U7-ravi-R23
 type_version: 10
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R23 PDF-RAISE10 v10 (accept_output false): raise unit-07 V44 chain-assembled PDF plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf (sha256 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09,
   PatrickHand-only, cover score pending/withheld) honestly by >= min(pdf_raise_min 5, 79 - work) = 5 using consolidation plans/context/units/unit-07/consolidation_v7.json (gate work 66.0 excl reserved fresh_check/approval,
@@ -214,6 +214,9 @@ history:
 - 2026-12-18T12:52:03+00:00 CLAIMABLE->CLAIMED by Production-0750
 - 2026-12-18T12:58:40+00:00 CLAIMED->RUNNING
 - 2026-12-18T12:58:40+00:00 RUNNING->SUBMITTED output plans/context/units/unit-07/unit-07-raise10-ravi-r23.pdf
+- 2026-12-18T13:27:51+00:00 SUBMITTED->IN_REVIEW side-review yes by ravi-sprint0821-agent
+- '2026-12-18T13:29:27+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-18T12:58:40+00:00, age 31m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 attempt_history:
 - id: PDF-RAISE10-U7-ravi-R23
   by: TestB-0737
@@ -232,6 +235,21 @@ skill_path: plans/job_types/_skills/PDF-RAISE10.skill.md
 skill_sha: a3dd52eed574208ab8651d6d7681d9ba6b41aa48ba73e68e63dc58ea6a8cd6d9
 step_stamps_missing: true
 seal_output: plans/context/units/unit-07/unit-07-raise10-ravi-r23.pdf
+side_review:
+  by: ravi-sprint0821-agent
+  verdict: 'yes'
+  evidence: 'sprint0821 side-review: run-checks 5/5 exit 0 CHECKS GREEN; score_rise 5.0 recomputed work 66.0->71.0 description 0.9->1.0x15 clock 0.6->0.85x10 collage 0.9->1.0x10 reserved unchanged; 3 change
+    lines p2 description STD:T2 p3 clock STD:S2 p4 collage STD:V5 sampled true on cold renders: all 12 captions carry sequential beat windows 433.4-505.9s (0.5s gaps, clock held 0.85 not 1.0) plus movement
+    text, PatrickHand sole embedded font, new pdf sha256 7753d78e bound in build log, 4 pages; pair noema-R23 DONE identical input_sha c975735f'
+  at: '2026-12-18T13:27:51+00:00'
+side_reviews:
+- by: ravi-sprint0821-agent
+  verdict: 'yes'
+  at: '2026-12-18T13:27:51+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-18T12:58:40+00:00, age 31m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-18T13:29:27+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10

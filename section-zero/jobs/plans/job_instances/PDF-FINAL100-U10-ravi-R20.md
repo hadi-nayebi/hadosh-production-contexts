@@ -107,7 +107,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FINAL100-U10-ravi-R20
 type_version: 11
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: HELD until PDF-STAMP80-U10-ravi-R20 DONE with a Hadi STAMP row >=80 on sha256 67757ff522cf1b73e08d77ac50a28105bb3bb89647e8917dd7fd6507442524c5 and every PDF-APPLY child of PDF-STAMP80-U10-ravi-R20
   (PDF-APPLY-U10-ravi-R20) DONE or invalidated for no feedback item; applied_notes and the pinned sha re-pin at release to the PDF Hadi stamped (APPLY may rebuild it)
 objective: 'PDF-FINAL100 round R20 v11, ravi side, unit-10: final-100 packet + shared-pack copy for unit-10 after PDF-STAMP80-U10-ravi-R20 (Hadi stamp-80) and its APPLY child PDF-APPLY-U10-ravi-R20; pinned
@@ -209,14 +209,16 @@ critique:
   by: Production
   at: '2026-12-18T05:45:20+00:00'
   verdict: flagged
-  note: audit HELD p2 C51 no skill pin; dep PDF-STAMP80-U10-ravi-R20 HELD and APPLY-U10-ravi-R20 HELD; unit-10 STAMPS.md/segments.json/pdf_score_67757ff5 absent, scene-lines exit1; ASSEMBLE-U10-ravi-REG6 pdf sha256 67757ff5 matches objective; cannot run as minted, remint/repin pair when STAMP80+APPLY live on raised sha>=99 (A-653 noema copy, same pair)
+  note: audit HELD p2 C51 no skill pin; dep PDF-STAMP80-U10-ravi-R20 HELD and APPLY-U10-ravi-R20 HELD; unit-10 STAMPS.md/segments.json/pdf_score_67757ff5 absent, scene-lines exit1; ASSEMBLE-U10-ravi-REG6
+    pdf sha256 67757ff5 matches objective; cannot run as minted, remint/repin pair when STAMP80+APPLY live on raised sha>=99 (A-653 noema copy, same pair)
   side: ravi
   pass2_by_fallback: true
 - pass: 4
   by: TestB
   at: '2026-12-18T06:18:03+00:00'
   verdict: flagged
-  note: 'TestB 0116 fallback: audit HELD p3 C51 no skill pin; dep PDF-STAMP80-U10-ravi-R20 HELD awaiting LEGIBILITY-U10-ravi-R22 + FRESH-CHECK-U10-ravi-R21 raw>=80, APPLY-U10-ravi-R20 HELD, unit-10 STAMPS.md absent, pdf sha256 67757ff5 matches pin, pair noema-R20 same input HELD; remint/repin when stamp+apply live on raised sha>=99 (A-653/A-672)'
+  note: 'TestB 0116 fallback: audit HELD p3 C51 no skill pin; dep PDF-STAMP80-U10-ravi-R20 HELD awaiting LEGIBILITY-U10-ravi-R22 + FRESH-CHECK-U10-ravi-R21 raw>=80, APPLY-U10-ravi-R20 HELD, unit-10 STAMPS.md
+    absent, pdf sha256 67757ff5 matches pin, pair noema-R20 same input HELD; remint/repin when stamp+apply live on raised sha>=99 (A-653/A-672)'
   side: ravi
   pass2_by_fallback: true
 - pass: 5
@@ -232,6 +234,7 @@ history:
 - '2026-12-17T23:01:32+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U10-ravi-R20'
 - 2026-12-18T05:20:45+00:00 ESCALATED->HELD HELD until PDF-STAMP80-U10-ravi-R20 DONE with a Hadi STAMP row >=80 on sha256 67757ff522cf1b73e08d77ac50a28105bb3bb89647e8917dd7fd6507442524c5 and every PDF-APPLY
   child of PDF-STAMP80-U10-ravi-R20 (PDF-APPLY-U10-ravi-R20) DONE or invalidated for no feedback item; applied_notes and the pinned sha re-pin at release to the PDF Hadi stamped (APPLY may rebuild it)
+- 2026-12-18T13:26:01+00:00 HELD->INVALIDATED upstream PDF-STAMP80-U10-ravi-R20 invalidated
 chain_strikes: 0
 rehold_ack:
 - PDF-STAMP80-U10-ravi-R20

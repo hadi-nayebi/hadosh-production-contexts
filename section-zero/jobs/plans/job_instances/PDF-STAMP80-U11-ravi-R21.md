@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-STAMP80-U11-ravi-R21
 type_version: 11
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: HELD until PDF-LEGIBILITY-U11-ravi-R23 DONE verdict pass fail_count 0 AND PDF-FRESH-CHECK-U11-ravi-R22 DONE fresh pass pdfscore raw >=80 on v15 blind V44 sha256 8a423921c83366501a97931afab66380923988ecc8918a638e034e778e633277
   AND PDF-STAMP80-U10-ravi-R20 DONE (previous unit unit-10 stamped, story order); then Hadi's stamp is the gate
 objective: 'PDF-STAMP80 round R21 v11, ravi side, unit-11: bring the v15 blind (cover score withheld) V44 PatrickHand assembled PDF plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/unit-11.pdf (sha256 8a423921c83366501a97931afab66380923988ecc8918a638e034e778e633277),
@@ -178,6 +178,7 @@ history:
 - '2026-12-17T23:01:32+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U10-ravi-R20'
 - 2026-12-18T05:20:48+00:00 ESCALATED->HELD HELD until PDF-LEGIBILITY-U11-ravi-R23 DONE verdict pass fail_count 0 AND PDF-FRESH-CHECK-U11-ravi-R22 DONE fresh pass pdfscore raw >=80 on v15 blind V44 sha256
   8a423921c83366501a97931afab66380923988ecc8918a638e034e778e633277 AND PDF-STAMP80-U10-ravi-R20 DONE (previous unit unit-10 stamped, story order); then Hadi's stamp is the gate
+- 2026-12-18T13:26:01+00:00 HELD->INVALIDATED upstream PDF-STAMP80-U10-ravi-R20 invalidated
 chain_strikes: 0
 rehold_ack:
 - PDF-STAMP80-U10-ravi-R20

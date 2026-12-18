@@ -65,81 +65,86 @@ compartment: unit
 info_flow: transcript->PDF
 deliverables:
 - kind: checklist
-  path: plans/job_instances/PDF-LEGIBILITY-U9-noema-R41/checklist.json
-  check: jq -e --arg sha 1cab63adffd97f4df30b17a20471d773d92d142b405c7aa0dc068a59833cc29f --argjson ids '["S1:P1","S1:P2","S1:P3","S1:P4","S2:P6","S2:P7","S3:P8","S3:P9","S4:P10","S4:P11","S5:P12"]' --arg
-    maker TestB-0548 --argjson rules '["V5","V7","V20","V43","V23","T2","T3"]' --argjson fixids '["PDF-SEG-IMAGE","PDF-PANEL-IMAGE","PDF-SEG-DRAFT","PDF-ASSEMBLE"]' --argjson chain '["TestB-0422","TestB-0810","TestB-0823","Production-0823","Production-0900","TestB-1700","TestB-0548"]'
+  path: plans/job_instances/PDF-LEGIBILITY-U8-noema-R44/checklist.json
+  check: jq -e --arg sha 2c3994ccbec1891c4c42d0f026c461784cbc06c1899721bd2fb15f12713da4af --argjson ids '["S1:P1","S1:P2","S2:P3","S3:P4","S3:P5","S3:P6","S4:P7","S4:P8","S4:P9","S5:P10","S6:P12","S6:P13","S6:P15"]'
+    --arg maker Context-0524 --argjson rules '["V5","V7","V20","V43","V23","T2","T3"]' --argjson fixids '["PDF-SEG-IMAGE","PDF-PANEL-IMAGE","PDF-SEG-DRAFT","PDF-ASSEMBLE"]' --argjson chain '["TestB-0407","TestB-0819","Context-0821","Context-1053","Production-1053","TestB-1055","Production-1659","Context-0524"]'
     --argjson minpx 9 --argjson banned '["Helvetica","Helvetica-Bold","DejaVuSans","Arial","LiberationSans"]' '.render_width_px as $rw | .measure_method as $mm | ($mm=="text-operators" or $mm=="render-cap-height")
     and ([.panels[]|select((.lettering_font=="raster-hand-lettered") != ($mm=="render-cap-height"))]|length==0) and .pdf_sha==$sha and (.reader_run|type=="string" and length>0) and .reader_run!=$maker and
     (.reader_run as $rr|(($chain|index($rr))==null)) and ($ids|length)>0 and ($ids|unique|length)==($ids|length) and ([.panels[].panel_id]|sort)==($ids|sort) and (.render_width_px|type=="number" and .>=360
     and .<=430) and ([.panels[]|select(.verdict!="pass" and .verdict!="fail")]|length==0) and ([.panels[]|select((.rule|type)!="string" or (.rule as $r|($rules|index($r))==null))]|length==0) and ([.panels[]|select(.verdict=="fail")|select((.fix_type|type)!="string"
     or (.fix_type as $f|($fixids|index($f))==null))]|length==0) and ([.panels[]|select(has("caption_px")|not)]|length==0) and ([.panels[]|select(.caption_px!=null and ((.caption_px|type)!="number" or .caption_px<0))]|length==0)
     and ([.panels[]|select(.verdict=="pass")|select((.caption_px|type)!="number" or (.caption_px*1080/$rw)<$minpx)]|length==0) and ([.panels[]|select(.verdict=="pass")|select((.lettering_font|type)!="string"
-    or (.lettering_font as $f|($banned|index($f))!=null))]|length==0)' plans/job_instances/PDF-LEGIBILITY-U9-noema-R41/checklist.json
+    or (.lettering_font as $f|($banned|index($f))!=null))]|length==0)' plans/job_instances/PDF-LEGIBILITY-U8-noema-R44/checklist.json
 - kind: pdf_binding
-  path: plans/context/units/unit-09/unit-09-raise10-ravi-r20.pdf
-  check: test "$(sha256sum plans/context/units/unit-09/unit-09-raise10-ravi-r20.pdf | cut -d' ' -f1)" = "1cab63adffd97f4df30b17a20471d773d92d142b405c7aa0dc068a59833cc29f" && python3 plans/core/jobs/asset_checks.py
-    record-sha-full plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/record.txt pdf_sha plans/context/units/unit-09/unit-09-raise10-ravi-r20.pdf
+  path: plans/context/units/unit-08/unit-08-raise10-ravi-r19.pdf
+  check: test "$(sha256sum plans/context/units/unit-08/unit-08-raise10-ravi-r19.pdf | cut -d' ' -f1)" = "2c3994ccbec1891c4c42d0f026c461784cbc06c1899721bd2fb15f12713da4af" && python3 plans/core/jobs/asset_checks.py
+    record-sha-full plans/context/units/unit-08/unit-08-raise10-ravi-r19-record.txt pdf_sha plans/context/units/unit-08/unit-08-raise10-ravi-r19.pdf
 - kind: render_width
-  path: plans/job_instances/PDF-LEGIBILITY-U9-noema-R41/render-1.png
-  check: python3 -c "import struct,json; d=open('plans/job_instances/PDF-LEGIBILITY-U9-noema-R41/render-1.png','rb').read(24); assert d[:8]==bytes([137,80,78,71,13,10,26,10]); w=struct.unpack('>I',d[16:20])[0];
-    c=json.load(open('plans/job_instances/PDF-LEGIBILITY-U9-noema-R41/checklist.json')); assert 360<=w<=430 and w==c['render_width_px'], (w,c['render_width_px']); print(w)"
+  path: plans/job_instances/PDF-LEGIBILITY-U8-noema-R44/render-1.png
+  check: python3 -c "import struct,json; d=open('plans/job_instances/PDF-LEGIBILITY-U8-noema-R44/render-1.png','rb').read(24); assert d[:8]==bytes([137,80,78,71,13,10,26,10]); w=struct.unpack('>I',d[16:20])[0];
+    c=json.load(open('plans/job_instances/PDF-LEGIBILITY-U8-noema-R44/checklist.json')); assert 360<=w<=430 and w==c['render_width_px'], (w,c['render_width_px']); print(w)"
 - kind: render_set
-  path: plans/job_instances/PDF-LEGIBILITY-U9-noema-R41/render
-  check: python3 -c "import glob,struct; fs=sorted(glob.glob('plans/job_instances/PDF-LEGIBILITY-U9-noema-R41/render-*.png')); assert len(fs)==4, len(fs); import json; cw=json.load(open('plans/job_instances/PDF-LEGIBILITY-U9-noema-R41/checklist.json'))['render_width_px'];
+  path: plans/job_instances/PDF-LEGIBILITY-U8-noema-R44/render
+  check: python3 -c "import glob,struct; fs=sorted(glob.glob('plans/job_instances/PDF-LEGIBILITY-U8-noema-R44/render-*.png')); assert len(fs)==5, len(fs); import json; cw=json.load(open('plans/job_instances/PDF-LEGIBILITY-U8-noema-R44/checklist.json'))['render_width_px'];
     ws=[struct.unpack('>I',open(f,'rb').read(24)[16:20])[0] for f in fs]; assert all(w==cw for w in ws), (ws,cw); print(len(fs),ws)"
 - kind: font_binding
-  path: plans/context/units/unit-09/unit-09-raise10-ravi-r20.pdf
-  check: python3 -c "import subprocess,json,sys; out=subprocess.run(['pdffonts','plans/context/units/unit-09/unit-09-raise10-ravi-r20.pdf'],capture_output=True,text=True).stdout; fonts=sorted({l.split()[0].split('+')[-1]
-    for l in out.splitlines()[2:] if l.strip()}); c=json.load(open('plans/job_instances/PDF-LEGIBILITY-U9-noema-R41/checklist.json')); mm=c['measure_method']; ok=(fonts==[]) if mm=='render-cap-height' else
+  path: plans/context/units/unit-08/unit-08-raise10-ravi-r19.pdf
+  check: python3 -c "import subprocess,json,sys; out=subprocess.run(['pdffonts','plans/context/units/unit-08/unit-08-raise10-ravi-r19.pdf'],capture_output=True,text=True).stdout; fonts=sorted({l.split()[0].split('+')[-1]
+    for l in out.splitlines()[2:] if l.strip()}); c=json.load(open('plans/job_instances/PDF-LEGIBILITY-U8-noema-R44/checklist.json')); mm=c['measure_method']; ok=(fonts==[]) if mm=='render-cap-height' else
     (bool(fonts) and all(p['lettering_font'] in fonts for p in c['panels'])); print(fonts,mm); sys.exit(0 if ok else 1)"
 - kind: hq_note
-  path: plans/job_instances/PDF-LEGIBILITY-U9-noema-R41.files/submit.md
-  check: python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-LEGIBILITY-U9-noema-R41.files/submit.md --instance PDF-LEGIBILITY-U9-noema-R41 --keys result,fail_count,verdict && python3
-    -c "import json,re,sys; c=json.load(open('plans/job_instances/PDF-LEGIBILITY-U9-noema-R41/checklist.json')); n=open('plans/job_instances/PDF-LEGIBILITY-U9-noema-R41.files/submit.md').read(); f=sum(1
+  path: plans/job_instances/PDF-LEGIBILITY-U8-noema-R44.files/submit.md
+  check: python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-LEGIBILITY-U8-noema-R44.files/submit.md --instance PDF-LEGIBILITY-U8-noema-R44 --keys result,fail_count,verdict && python3
+    -c "import json,re,sys; c=json.load(open('plans/job_instances/PDF-LEGIBILITY-U8-noema-R44/checklist.json')); n=open('plans/job_instances/PDF-LEGIBILITY-U8-noema-R44.files/submit.md').read(); f=sum(1
     for p in c['panels'] if p['verdict']=='fail'); m=dict(re.findall(r'^(fail_count|verdict):\s*(\S+)\s*$',n,re.M)); sys.exit(0 if m.get('fail_count')==str(f) and m.get('verdict')==('fail' if f else 'pass')
     else 1)"
 git_schema: {}
 ab_role: none
 ab_existing: replace
 written_by: Noema
-instance_id: PDF-LEGIBILITY-U9-noema-R41
+instance_id: PDF-LEGIBILITY-U8-noema-R44
 type_version: 17
 lifecycle: PENDING
 held_on: ''
-objective: 'LEGIBILITY test round 41 unit-09 at v17: judge RAISE10-raised PDF plans/context/units/unit-09/unit-09-raise10-ravi-r20.pdf sha256 1cab63adffd97f4df30b17a20471d773d92d142b405c7aa0dc068a59833cc29f,
-  produced by DONE PDF-RAISE10-U9-ravi-R20; per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 11 lettered panels 4 pages, PatrickHand-Regular only. Aspect: smallest balloon and caption size
-  after the raise edits at phone width (distinct from R38 reading-order on the pre-raise sha; this sha never legibility-judged, verdict gates the next RAISE10). Same input both sides. accept_output false.'
+objective: 'LEGIBILITY test round 44 unit-08 at v17: judge RAISE10-raised PDF plans/context/units/unit-08/unit-08-raise10-ravi-r19.pdf sha256 2c3994ccbec1891c4c42d0f026c461784cbc06c1899721bd2fb15f12713da4af,
+  produced by DONE PDF-RAISE10-U8-ravi-R19; per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 13 lettered panels 5 pages, PatrickHand-Regular only, silent S6:P11/S6:P14 excluded. Aspect:
+  post-raise caption and wider p2 footer crowding at phone width (distinct from R24 surface-point aspect on the pre-raise sha and R43 unit-09 smallest-balloon aspect; this raised sha never legibility-judged,
+  verdict pass fail_count 0 gates the next RAISE10 on consolidation-raise10-ravi-r19 work 73.6 in raise band). Remint of flagged R42 pair (n-2872): mint-written unit-08-raise10-ravi-r19-record.txt carries
+  raised pdf_sha 2c3994cc, pdf_binding record-sha-full passes. Same input both sides. accept_output false.'
 source:
-- path: plans/context/units/unit-09/unit-09-raise10-ravi-r20.pdf
-  sha: 1947d6ceb4325e26ecc168efa2d8db00bc771d50
-- path: plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/record.txt
-  sha: 111452b034dfecab3dc2c00704dce191eb48e5a9
-- path: plans/job_instances/PDF-SEG-IMAGE-U9S1-ravi-R3/pages.json
-  sha: dc6eea620950d72f1b7613524425fe5de36dab2e
-- path: plans/job_instances/PDF-SEG-IMAGE-U9S2-ravi-PROD/pages.json
-  sha: 17af0a33ff2c27672b15aa701bda7a0fed81e4da
-- path: plans/job_instances/PDF-SEG-IMAGE-U9S3-ravi-PROD/pages.json
-  sha: e5cded569555904900d984ccd7897ce5f8e50917
-- path: plans/job_instances/PDF-SEG-IMAGE-U9S4-ravi-PROD/pages.json
-  sha: dadbf851dd1e97226ad039fb5c768f1ce879bc18
-- path: plans/job_instances/PDF-SEG-IMAGE-U9S5-ravi-PROD/pages.json
-  sha: c3dcdb71b56df5e841ca1d401314126aacf6e0d0
+- path: plans/context/units/unit-08/unit-08-raise10-ravi-r19.pdf
+  sha: 3f8c6c129752b7e6cc60336b35262c5c3a5ffabd
+- path: plans/context/units/unit-08/unit-08-raise10-ravi-r19-record.txt
+  sha: 056df4418e1b702cd4bfe57262dd4021e61f8ab7
+- path: plans/job_instances/PDF-SEG-IMAGE-U8S1-ravi-R2/pages.json
+  sha: 10d7bec07a0103c054b77eea053a860472944bab
+- path: plans/job_instances/PDF-SEG-IMAGE-U8S2-ravi-PROD/pages.json
+  sha: 602a46e7d04a2cb00dd4bace34f4554bc3112317
+- path: plans/job_instances/PDF-SEG-IMAGE-U8S3-ravi-PROD/pages.json
+  sha: 145ad0c6248ef80347d27f135fd3e90750a0324c
+- path: plans/job_instances/PDF-SEG-IMAGE-U8S4-ravi-PROD/pages.json
+  sha: 9596cf905c6b123060584c08f24e92da67ce0aed
+- path: plans/job_instances/PDF-SEG-IMAGE-U8S5-ravi-PROD/pages.json
+  sha: ce4665c2aef462724f27a28aba8e8e50e00220f9
+- path: plans/job_instances/PDF-SEG-IMAGE-U8S6-ravi-PROD/pages.json
+  sha: 351f083c4344d51227a6dc30d754be1d96b43295
 - path: plans/context/STANDARDS.draft.json
   sha: 0223e06ee19c997e3a7c9e4ce6af7f8bb8b403d4
 scope:
   video: section-zero
-  unit: unit-09
+  unit: unit-08
   segment: ''
   scene: ''
   beat: ''
 target_files:
-- plans/job_instances/PDF-LEGIBILITY-U9-noema-R41.md
-- plans/job_instances/PDF-LEGIBILITY-U9-noema-R41/checklist.json
-- plans/job_instances/PDF-LEGIBILITY-U9-noema-R41/render-1.png
-- plans/job_instances/PDF-LEGIBILITY-U9-noema-R41/render-2.png
-- plans/job_instances/PDF-LEGIBILITY-U9-noema-R41/render-3.png
-- plans/job_instances/PDF-LEGIBILITY-U9-noema-R41/render-4.png
-- plans/job_instances/PDF-LEGIBILITY-U9-noema-R41.files/submit.md
+- plans/job_instances/PDF-LEGIBILITY-U8-noema-R44.md
+- plans/job_instances/PDF-LEGIBILITY-U8-noema-R44/checklist.json
+- plans/job_instances/PDF-LEGIBILITY-U8-noema-R44/render-1.png
+- plans/job_instances/PDF-LEGIBILITY-U8-noema-R44/render-2.png
+- plans/job_instances/PDF-LEGIBILITY-U8-noema-R44/render-3.png
+- plans/job_instances/PDF-LEGIBILITY-U8-noema-R44/render-4.png
+- plans/job_instances/PDF-LEGIBILITY-U8-noema-R44/render-5.png
+- plans/job_instances/PDF-LEGIBILITY-U8-noema-R44.files/submit.md
 target_paths: []
 may_create_paths:
 - /measure_method
@@ -148,13 +153,14 @@ may_create_paths:
 - /render_width_px
 - /panels
 depends_on_instances:
-- PDF-RAISE10-U9-ravi-R20
-- PDF-ASSEMBLE-U9-ravi-REG6
-- PDF-SEG-IMAGE-U9S1-ravi-R3
-- PDF-SEG-IMAGE-U9S2-ravi-PROD
-- PDF-SEG-IMAGE-U9S3-ravi-PROD
-- PDF-SEG-IMAGE-U9S4-ravi-PROD
-- PDF-SEG-IMAGE-U9S5-ravi-PROD
+- PDF-RAISE10-U8-ravi-R19
+- PDF-ASSEMBLE-U8-ravi-REG6
+- PDF-SEG-IMAGE-U8S1-ravi-R2
+- PDF-SEG-IMAGE-U8S2-ravi-PROD
+- PDF-SEG-IMAGE-U8S3-ravi-PROD
+- PDF-SEG-IMAGE-U8S4-ravi-PROD
+- PDF-SEG-IMAGE-U8S5-ravi-PROD
+- PDF-SEG-IMAGE-U8S6-ravi-PROD
 parent_instance: ''
 redo_of: ''
 deadline: ''
@@ -167,36 +173,40 @@ writer: Noema
 reviewer_writer: Ravi
 hadi_verdict: false
 silent_panel_ids:
-- S2:P5
+- S6:P11
+- S6:P14
 side: noema
 run_kind: test
 priority: 2
 accept_output: false
-checklist_file: plans/job_instances/PDF-LEGIBILITY-U9-noema-R41/checklist.json
-pdf_file: plans/context/units/unit-09/unit-09-raise10-ravi-r20.pdf
-pdf_sha256: 1cab63adffd97f4df30b17a20471d773d92d142b405c7aa0dc068a59833cc29f
-record_file: plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/record.txt
+checklist_file: plans/job_instances/PDF-LEGIBILITY-U8-noema-R44/checklist.json
+pdf_file: plans/context/units/unit-08/unit-08-raise10-ravi-r19.pdf
+pdf_sha256: 2c3994ccbec1891c4c42d0f026c461784cbc06c1899721bd2fb15f12713da4af
+record_file: plans/context/units/unit-08/unit-08-raise10-ravi-r19-record.txt
 panel_ids:
 - S1:P1
 - S1:P2
-- S1:P3
-- S1:P4
-- S2:P6
-- S2:P7
-- S3:P8
-- S3:P9
-- S4:P10
-- S4:P11
-- S5:P12
-maker_run: TestB-0548
+- S2:P3
+- S3:P4
+- S3:P5
+- S3:P6
+- S4:P7
+- S4:P8
+- S4:P9
+- S5:P10
+- S6:P12
+- S6:P13
+- S6:P15
+maker_run: Context-0524
 chain_makers:
-- TestB-0422
-- TestB-0810
-- TestB-0823
-- Production-0823
-- Production-0900
-- TestB-1700
-- TestB-0548
+- TestB-0407
+- TestB-0819
+- Context-0821
+- Context-1053
+- Production-1053
+- TestB-1055
+- Production-1659
+- Context-0524
 rule_ids:
 - V5
 - V7
@@ -210,11 +220,11 @@ fix_type_ids:
 - PDF-PANEL-IMAGE
 - PDF-SEG-DRAFT
 - PDF-ASSEMBLE
-render_prefix: plans/job_instances/PDF-LEGIBILITY-U9-noema-R41/render
-render_file: plans/job_instances/PDF-LEGIBILITY-U9-noema-R41/render-1.png
+render_prefix: plans/job_instances/PDF-LEGIBILITY-U8-noema-R44/render
+render_file: plans/job_instances/PDF-LEGIBILITY-U8-noema-R44/render-1.png
 lead_inbox: inbox_noema
 min_caption_px: 9
-expected_pages: 4
+expected_pages: 5
 banned_fonts:
 - Helvetica
 - Helvetica-Bold
@@ -222,29 +232,24 @@ banned_fonts:
 - Arial
 - LiberationSans
 minted_by: ravi
-hadi_exception: 'Hadi 2026-12-17 12:48/13:19 EST: 100 shared PDF-chain test jobs, distinct real input per round; mint0742 Context lane empty, raised U9 sha never legibility-judged'
-input_space: 'unit-09 RAISE10-raised PDF 1cab63adffd9 (PDF-RAISE10-U9-ravi-R20) legibility; aspect: smallest balloon/caption after raise at phone width'
-completes_star_pair: true
+hadi_exception: 'Hadi 2026-12-17 12:48/13:19 EST: 100 shared PDF-chain test jobs, distinct real input per round; sprint0753 RAISE10 depth 1/2 but no clean RAISE10 input (U11-U14 consolidation id-less, U8/U10
+  raised sha legibility-unjudged, U6/U9 raised at cap 79, U7 R23 open), raised U8 sha never legibility-judged and gates next RAISE10'
+input_space: 'unit-08 RAISE10-raised PDF 2c3994ccbec1 (PDF-RAISE10-U8-ravi-R19) legibility; aspect: post-raise caption/wider-p2-footer crowding at phone width'
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 step_stamps_missing: true
+completes_star_pair: true
 held_minutes: 0
-input_sha: bde0dd61fcd93abf186d1e6b466046536f4bed96
+input_sha: 4ecf01eb87bdc99cd7226f7726a0fdfc76abb0f6
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 critique:
 - pass: 1
-  by: mint0742
-  at: '2026-12-18T12:50:37+00:00'
+  by: sprint0821m
+  at: '2026-12-18T13:28:07+00:00'
   verdict: clean
-  note: 'pass1 mint0742, 2 critique iterations: iter1 pair diff only side/inbox/targets, identical objective/source/input_sha bde0dd61fcd9, audit p0 clean both, deps RAISE10-U9-ravi-R20 DONE + ASSEMBLE REG6 DONE + SEG-IMAGE deps DONE, raised pdf sha256 1cab63adffd9 verified 4pp PatrickHand-Regular only, no prior LEGIBILITY on this sha (R38 was pre-raise 77d63727), skill_sha db4120f88ba2 pinned, pri2, targets side-disjoint absent; iter2 re-audit p0 clean, maker_run/chain_makers end TestB-0548 raise maker, U11 RAISE10 remint refused: consolidation_v2 still id-less (A-708 flaw unfixed), FRESH claim held mint0734; pass2 owed non-maker side (noema) before CLAIMABLE'
+  note: 'pass1 sprint0821m, 2 critique iterations: iter1 pre-mint fill pair diff only side/inbox/targets, identical objective/source; first record path naming ravi instance refused noema mint (self_id gate), deleted unlanded ravi mint, reminted both with neutral mint-written plans/context/units/unit-08/unit-08-raise10-ravi-r19-record.txt pdf_sha 2c3994ccbec1; iter2 post-mint audit p0 clean, identical input_sha 4ecf01eb87bd, pdf_binding check exit0 record-sha-full OK both copies, deps RAISE10-U8-ravi-R19+ASSEMBLE REG6+6 SEG-IMAGE DONE, 13 panels/5pp, targets absent, pri2. Pass2 owed noema.'
   side: ravi
-- pass: 2
-  by: noema-pipeline-next0580
-  at: '2026-12-18T12:56:53+00:00'
-  verdict: flagged
-  note: 'pass2 noema targeted FLAGGED stays PENDING: PDF-LEGIBILITY-U9-noema-R41 pri2 v17 ravi-minted; identical input_sha bde0dd61fcd9 both copies same objective/source/scope/panel_ids, source pins 8/8 oid exact fresh (STANDARDS.draft 0223e06e current), deps RAISE10-U9-ravi-R20 DONE + ASSEMBLE-U9-ravi-REG6 DONE + SEG-IMAGE U9S1-R3/S2-S5-PROD DONE, panel_ids 11 lettered 4 pages, chain_makers filled maker TestB-0548, target_files incl submit.md, targets side-disjoint absent fresh, held_on empty, pass1 clean, no MISSING, skill_sha db4120f88ba2 injected-body verified recomputed equal both copies; BUT pdf_binding deliverable check runs record-sha-full on ASSEMBLE-U9-ravi-REG6/record.txt whose pdf_sha is pre-raise 77d63727, against raised PDF sha256 1cab63ad - check fails by construction on both copies, no worker can pass it (same class as RAISE R17 score-pin). Owner delete+remint pair clean with mint-written record_file carrying raised pdf_sha 1cab63ad (anchor mode) or corrected pdf_binding, never hand-repair; gate mint_critique deliverable-check pins vs record contents with planted test'
-  side: noema
 history:
-- 2026-12-18T12:49:53+00:00 PLANNED->PENDING minted
+- 2026-12-18T13:27:39+00:00 PLANNED->PENDING minted
 held_since: ''
 ---
 # PDF-LEGIBILITY — Legibility proof phone size

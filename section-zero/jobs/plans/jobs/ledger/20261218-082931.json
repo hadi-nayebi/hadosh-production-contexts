@@ -1,0 +1,99 @@
+[
+ {
+  "job_id": "TLDR-0821h",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-APPLY-U10-noema-R20.md",
+   "job_instances/PDF-APPLY-U10-ravi-R20.md",
+   "job_instances/PDF-APPLY-U11-noema-R21.md",
+   "job_instances/PDF-APPLY-U11-ravi-R21.md",
+   "job_instances/PDF-APPLY-U8-noema-R25.md",
+   "job_instances/PDF-APPLY-U8-ravi-R25.md",
+   "job_instances/PDF-FINAL100-U10-noema-R20.md",
+   "job_instances/PDF-FINAL100-U10-ravi-R20.md",
+   "job_instances/PDF-FINAL100-U11-noema-R21.md",
+   "job_instances/PDF-FINAL100-U11-ravi-R21.md",
+   "job_instances/PDF-FINAL100-U8-noema-R25.md",
+   "job_instances/PDF-FINAL100-U8-ravi-R25.md",
+   "job_instances/PDF-STAMP80-U10-noema-R20.md",
+   "job_instances/PDF-STAMP80-U10-ravi-R20.md",
+   "job_instances/PDF-STAMP80-U11-noema-R21.md",
+   "job_instances/PDF-STAMP80-U11-ravi-R21.md",
+   "job_instances/PDF-STAMP80-U8-noema-R25.md",
+   "job_instances/PDF-STAMP80-U8-ravi-R25.md"
+  ],
+  "deletes": [],
+  "lines_added": 141,
+  "lines_removed": 59,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "held-clear: invalidate 18 dead-pin STAMP80/APPLY/FINAL100 U8/U10/U11 both sides (fresh DONE 63.9/78.6/64.5 <80 on pinned sha, sha no longer newest; successor remints at story order with fresh-pass>=80)",
+  "enqueued_at": 1797600423.438108
+ },
+ {
+  "job_id": "TLDR-0821r",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U7-ravi-R23.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "side-review yes PDF-RAISE10-U7-ravi-R23 IN_REVIEW awaiting Noema cross-review",
+  "enqueued_at": 1797600480.6585057
+ },
+ {
+  "job_id": "TLDR-0821m",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-08/unit-08-raise10-ravi-r19-record.txt",
+   "context/units/unit-09/unit-09-raise10-ravi-r20-record.txt",
+   "job_instances/PDF-LEGIBILITY-U8-noema-R44.md",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R44.md",
+   "job_instances/PDF-LEGIBILITY-U9-noema-R43.md",
+   "jobs/ctx/TLDR-0821m.md",
+   "job_instances/PDF-LEGIBILITY-U8-noema-R42.md",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R42.md",
+   "job_instances/PDF-LEGIBILITY-U9-noema-R41.md",
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R41.md"
+  ],
+  "deletes": [
+   "job_instances/PDF-LEGIBILITY-U8-noema-R42.md",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R42.md",
+   "job_instances/PDF-LEGIBILITY-U9-noema-R41.md",
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R41.md"
+  ],
+  "lines_added": 826,
+  "lines_removed": 1080,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "delete flagged LEGIBILITY U9 R41 + U8 R42 pairs (pdf_binding pre-raise record, n-2869/n-2872), remint U9 R43 + U8 R44 pairs with mint-written raise records carrying raised pdf_sha, pass1 clean",
+  "enqueued_at": 1797600493.74428
+ },
+ {
+  "job_id": "TLDR-P0826",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0826.md",
+   "hq/lane_wakeup/Production/20261218-0826.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0826 picked none caught up critique R43 pass1 clean",
+  "enqueued_at": 1797600501.6593626
+ }
+]

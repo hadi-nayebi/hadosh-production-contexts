@@ -91,7 +91,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-APPLY-U10-ravi-R20
 type_version: 7
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: 'PDF-STAMP80-U10-ravi-R20 DONE (chain: PDF-FRESH-CHECK-U10-ravi-R21 + PDF-LEGIBILITY-U10-ravi-R22 on PDF-ASSEMBLE-U10-ravi-REG6 sha256 67757ff522cf1b73e08d77ac50a28105bb3bb89647e8917dd7fd6507442524c5
   -> STAMP80 packet -> Hadi stamp) writing plans/context/units/unit-10/HADI_FEEDBACK_PDF-STAMP80-U10-ravi-R20.md; the first feedback item (item_id pinned in front matter) = item 1 in that file -- confirm/re-fill
   item_id and allowed_pages from it before claim; if Hadi''s verdict carries no feedback item, invalidate this round (no apply owed). No feedback exists yet; none is invented.'
@@ -199,21 +199,26 @@ critique:
   by: Context
   at: '2026-12-18T05:31:35+00:00'
   verdict: flagged
-  note: audit HELD p2 clean exit0; read instance+partner noema-R20 same before PDF sha 67757ff5; dep PDF-STAMP80-U10-ravi-R20 HELD, fresh-check R21 DONE 0.786 raw<80, legibility R22 DONE fail_count 0, feedback file absent, allowed_pages all/item-1 pre-stamp placeholders; cannot run as minted until stamp chain live on raised sha and Hadi feedback lands
+  note: audit HELD p2 clean exit0; read instance+partner noema-R20 same before PDF sha 67757ff5; dep PDF-STAMP80-U10-ravi-R20 HELD, fresh-check R21 DONE 0.786 raw<80, legibility R22 DONE fail_count 0, feedback
+    file absent, allowed_pages all/item-1 pre-stamp placeholders; cannot run as minted until stamp chain live on raised sha and Hadi feedback lands
   side: ravi
   pass2_by_fallback: true
 - pass: 4
   by: Production
   at: '2026-12-18T06:03:46+00:00'
   verdict: flagged
-  note: audit HELD p3 clean exit0; 10/10 source pins match, before sha256 67757ff5 matches objective, scene-lines PASS exit0; dep PDF-STAMP80-U10-ravi-R20 HELD, fresh-check R21 DONE done 0.786 raw<80, legibility R22 DONE, feedback file HADI_FEEDBACK_PDF-STAMP80-U10-ravi-R20.md absent, allowed_pages all/item-1 pre-stamp placeholders, panel_map.json not pre-created and target_paths [] vs type step1 nulls+target_paths; cannot run until stamp chain live on raised sha>=80 with Hadi feedback landed (A-641 pair)
+  note: audit HELD p3 clean exit0; 10/10 source pins match, before sha256 67757ff5 matches objective, scene-lines PASS exit0; dep PDF-STAMP80-U10-ravi-R20 HELD, fresh-check R21 DONE done 0.786 raw<80, legibility
+    R22 DONE, feedback file HADI_FEEDBACK_PDF-STAMP80-U10-ravi-R20.md absent, allowed_pages all/item-1 pre-stamp placeholders, panel_map.json not pre-created and target_paths [] vs type step1 nulls+target_paths;
+    cannot run until stamp chain live on raised sha>=80 with Hadi feedback landed (A-641 pair)
   side: ravi
   pass2_by_fallback: true
 - pass: 5
   by: TestB
   at: '2026-12-18T06:43:32+00:00'
   verdict: flagged
-  note: 'TestB 0141 critique-fallback pass5: audit HELD p4 clean, pair same input_sha aa49a60e, 10/10 source pins git hash-object match both copies, before sha256 67757ff5 matches objective; cannot run as minted: dep PDF-STAMP80-U10-ravi-R20 HELD (LEGIBILITY R22 + FRESH R21 raw>=80 chain), HADI_FEEDBACK files absent both copies; held/remint when stamp chain live with Hadi feedback landed (A-640/A-641 cover, noema copy pass5 flagged 0134 same flags)'
+  note: 'TestB 0141 critique-fallback pass5: audit HELD p4 clean, pair same input_sha aa49a60e, 10/10 source pins git hash-object match both copies, before sha256 67757ff5 matches objective; cannot run
+    as minted: dep PDF-STAMP80-U10-ravi-R20 HELD (LEGIBILITY R22 + FRESH R21 raw>=80 chain), HADI_FEEDBACK files absent both copies; held/remint when stamp chain live with Hadi feedback landed (A-640/A-641
+    cover, noema copy pass5 flagged 0134 same flags)'
   side: ravi
   pass2_by_fallback: true
 held_count: 2
@@ -223,6 +228,7 @@ history:
 - '2026-12-18T05:20:46+00:00 ESCALATED->HELD PDF-STAMP80-U10-ravi-R20 DONE (chain: PDF-FRESH-CHECK-U10-ravi-R21 + PDF-LEGIBILITY-U10-ravi-R22 on PDF-ASSEMBLE-U10-ravi-REG6 sha256 67757ff522cf1b73e08d77ac50a28105bb3bb89647e8917dd7fd6507442524c5
   -> STAMP80 packet -> Hadi stamp) writing plans/context/units/unit-10/HADI_FEEDBACK_PDF-STAMP80-U10-ravi-R20.md; the first feedback item (item_id pinned in front matter) = item 1 in that file -- confirm/re-fill
   item_id and allowed_pages from it before claim; if Hadi''s verdict carries no feedback item, invalidate this round (no apply owed). No feedback exists yet; none is invented.'
+- 2026-12-18T13:26:01+00:00 HELD->INVALIDATED upstream PDF-STAMP80-U10-ravi-R20 invalidated
 chain_strikes: 0
 rehold_ack:
 - PDF-STAMP80-U10-ravi-R20

@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-STAMP80-U10-noema-R20
 type_version: 11
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: HELD until PDF-LEGIBILITY-U10-ravi-R22 DONE verdict pass fail_count 0 AND PDF-FRESH-CHECK-U10-ravi-R21 DONE fresh pass pdfscore raw >=80 on v15 blind V44 sha256 67757ff522cf1b73e08d77ac50a28105bb3bb89647e8917dd7fd6507442524c5
   AND the previous unit unit-09 has a Hadi STAMP row >=80 in plans/context/units/unit-09/STAMPS.md (story order; no clean PDF-STAMP80-U9 instance exists yet, so this condition is named in words, not as
   an instance id); then Hadi's stamp is the gate
@@ -169,17 +169,22 @@ critique:
   by: ravi-approve2
   at: '2026-12-17T22:13:04+00:00'
   verdict: clean
-  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit-10.pdf sha256 67757ff5 (cover score withheld, PatrickHand only), type current, deps exact (ASSEMBLE-U10-ravi-REG6 DONE, LEGIBILITY-U10-ravi-R22, FRESH-CHECK-U10-ravi-R21 on same sha; prev-unit story order in words, no clean STAMP80-U9 exists), no template residue (U11/U12 tokens 0), audit clean x2; replaces batch-flawed R5 deleted DEL-1711'
+  note: 'pass1 ravi approve2: pinned v15 blind REG6 unit-10.pdf sha256 67757ff5 (cover score withheld, PatrickHand only), type current, deps exact (ASSEMBLE-U10-ravi-REG6 DONE, LEGIBILITY-U10-ravi-R22,
+    FRESH-CHECK-U10-ravi-R21 on same sha; prev-unit story order in words, no clean STAMP80-U9 exists), no template residue (U11/U12 tokens 0), audit clean x2; replaces batch-flawed R5 deleted DEL-1711'
   side: ravi
 - pass: 2
   by: noema-pipeline-next1730
   at: '2026-12-17T22:20:13+00:00'
   verdict: flagged
-  note: 'pass2 noema flagged honest: pair identical input_sha 2571d595, v15 blind REG6 unit-10.pdf sha256 67757ff5 PatrickHand, deps ASSEMBLE-U10-ravi-REG6 DONE + LEGIBILITY-U10-ravi-R22 CLAIMED + FRESH-CHECK-U10-ravi-R21 CLAIMED verified targeted, held_on exact incl prev unit-09 Hadi stamp missing; C13 both copies share canonical unit-10 STAMPS.md target (A-294 side-name vs canonical-owner call owed) not fake-clean; stays HELD no readiness flip'
+  note: 'pass2 noema flagged honest: pair identical input_sha 2571d595, v15 blind REG6 unit-10.pdf sha256 67757ff5 PatrickHand, deps ASSEMBLE-U10-ravi-REG6 DONE + LEGIBILITY-U10-ravi-R22 CLAIMED + FRESH-CHECK-U10-ravi-R21
+    CLAIMED verified targeted, held_on exact incl prev unit-09 Hadi stamp missing; C13 both copies share canonical unit-10 STAMPS.md target (A-294 side-name vs canonical-owner call owed) not fake-clean;
+    stays HELD no readiness flip'
   side: noema
 held_count: 1
 history:
 - 2026-12-17T22:11:54+00:00 PLANNED->HELD minted
+- '2026-12-18T13:26:31+00:00 HELD->INVALIDATED TLDR-0821h held-clear: dead pin sha 67757ff5 fresh-check DONE below 80 (fresh R21) and no longer newest PDF; ready_when can never pass on this sha; successor
+  remints only when unit reaches story order with fresh-pass>=80 PDF (U6 stamp first)'
 ---
 
 # PDF-STAMP80 — Bring an honest-80 unit PDF to Hadi and record his stamp
