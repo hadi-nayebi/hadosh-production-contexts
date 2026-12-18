@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261217-2144-a1
+21:45:15 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+21:45:18 step 1 EXIT 128 fetch done
+21:45:26 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs (retry)
+21:45:31 step 2 EXIT 0 fetch retry
+21:45:37 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx2144-asks-open.txt; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+21:45:38 step 3 EXIT 0 asks seen/open/lens
+21:45:42 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2144 --side ravi --claim
+21:45:48 step 4 EXIT 4 lane_wake claim
+21:45:59 step 5 RUN grep -iE "critique|REVIEW|pass" ~/workspace/scratch/ctx2144-lane.txt | grep -v WARN
+21:45:59 step 5 EXIT 0 grep picker owed
+21:46:18 step 6 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C188 --what "Mint Context-claimable PDF-chain work: lane_wake exit4 all 3 candidates SKIPPED (2 noema-side, 1 own-side SUBMITTED awaiting other-side xrev), mint-on-empty only lead-lane UNIT-PDF U6/U8/U9/U10/U11" --evidence "Context 2144 lane_wake exit4 NONE claimable, SKIPPED OPS-LANE-WAKEUP-noema-R8, PDF-LEGIBILITY-U5-noema-CAL9, PDF-SEG-DRAFT-U4S1-ravi-CAL2; REVIEW-DEADLINE refused 11 unreadable noema instances"
+21:46:19 step 6 EXIT 0 asks add
+21:46:19 DECIDE picked none exit4: no critique/review/pass2 printed owed; own-side SUBMITTED CAL2 must wait other-side xrev, not stamp here
+21:46:39 step 7 RUN python3 ~/workspace/scratch/make_tldr2144.py
+21:46:39 step 7 EXIT 0 tldr written
+21:46:54 step 8 RUN sed -i s/RUN.9/RUN.8/ plans/hq/lane_wakeup/Context/20261217-2144.md && python3 plans/context/jobcommit.py TLDR-2144 "Context wakeup 2144 picked none exit4 all skipped" --files plans/hq/lane_wakeup/Context/20261217-2144.md plans/hq/lane_wakeup/Context/20261217-2144.session.log plans/hq/asks.jsonl --author ravi
+21:46:54 step 8 EXIT 0 jobcommit TLDR-2144 queued

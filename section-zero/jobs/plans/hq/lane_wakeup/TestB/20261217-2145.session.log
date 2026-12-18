@@ -1,0 +1,18 @@
+session_id: TestB-worker-20261217-2145-992e
+21:45:48 step 1 RUN date; ls prev wake; cat OPS-LANE-WAKEUP v15 + prev 2142 TLDR/resp
+21:45:48 step 1 EXIT 0 stamp 2145 free, prev 2142 paired, type v15 read
+21:45:58 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo mirror)
+21:46:02 step 2 EXIT 0 fresh head 8bfc2a40b
+21:46:02 step 3 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+21:46:03 step 3 EXIT 0 asks seen/open/lens captured scratch/testb2145-asks.txt
+21:46:14 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2145 --side ravi --claim
+21:46:27 step 4 EXIT 5 lane_wake output captured scratch/testb2145-wake.txt
+21:46:35 step 5 RUN mint_critique audit PDF-SEG-IMAGE-U4S1-noema-CAL; read instance front matter
+21:47:07 step 5 EXIT 0 audit p3: pinned v12<current v13, draft/panel sources unpinned, partner ravi-CAL DONE v11, panel P1-P4 PENDING dirs missing, HELD held_on exact
+21:47:07 DECIDE record critique pass4 flagged, no engine fix by worker (remint at v13 same-input is mint owner)
+21:47:07 step 6 RUN jobs.py critique PDF-SEG-IMAGE-U4S1-noema-CAL --pass 4 --by TestB --side ravi --verdict flagged
+21:47:08 step 6 EXIT 0 ENG-COMMIT QUEUED ENG-critique-21470822 1 file(s) 2026-12-17 21:47:08 QUEUED ENG-critique-21470822 catalog/done (rowless): engine critique: PDF-SEG-IMAGE-U4S1-noema-CAL (1 files, depth 4)
+21:47:46 step 7 RUN write TLDR 2145 + asks/lens lines
+21:47:46 step 7 EXIT 0 TLDR written
+21:47:46 step 8 RUN jobcommit TLDR-B2145 TLDR+session log
+21:47:47 step 8 EXIT 0 jobcommit queued TLDR-B2145

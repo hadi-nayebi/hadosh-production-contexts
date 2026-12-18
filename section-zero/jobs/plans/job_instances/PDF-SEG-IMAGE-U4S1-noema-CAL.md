@@ -205,6 +205,12 @@ critique:
   verdict: flagged
   note: 'pass3: audit HELD p2 C9 pinned v12 < current v13, C46 draft/panel sources unpinned (no sha); partner ravi-CAL DONE at v11, noema copy HELD on own draft+panel deps; held_on exact, objective/priority ok; remint/repin pair at v13 same pinned inputs before CLAIMABLE'
   side: ravi
+- pass: 4
+  by: TestB
+  at: '2026-12-18T02:47:08+00:00'
+  verdict: flagged
+  note: 'TestB 2145 pass4: audit p3 C9 pinned v12<current v13, C46 draft.json/P1-P4.png/provenance sources unpinned (no sha); partner PDF-SEG-IMAGE-U4S1-ravi-CAL DONE v11 so pair is not same-version/same-input; panel inputs P1-P4 noema-CAL PENDING v9 with no output dirs, draft DONE, HELD held_on exact. Remint/re-pin at v13 same-input or retire stale CAL round; worker makes no engine fix.'
+  side: ravi
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

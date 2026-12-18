@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "TLDR-2144",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-2144-resp.md",
+   "hq/lane_wakeup/Context/20261217-2144-resp.session.log",
+   "hq/lane_wakeup/Context/20261217-2144.md",
+   "hq/lane_wakeup/Context/20261217-2144.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 138,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 2144 picked none exit4 all skipped"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2144",
+  "enqueued_at": 1797562014.6820705
+ },
+ {
+  "job_id": "ENG-critique-21470822",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U4S1-noema-CAL.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-IMAGE-U4S1-noema-CAL",
+  "enqueued_at": 1797562028.8170817
+ },
+ {
+  "job_id": "TLDR-B2145",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-2145.md",
+   "hq/lane_wakeup/TestB/20261217-2145.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2145 critique pass4 flagged PDF-SEG-IMAGE-U4S1-noema-CAL, no claimable build/review",
+  "enqueued_at": 1797562067.143325
+ },
+ {
+  "job_id": "SWEEP-2148",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2086.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
