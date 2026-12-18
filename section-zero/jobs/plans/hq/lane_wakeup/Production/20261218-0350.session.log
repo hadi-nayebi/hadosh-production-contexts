@@ -1,0 +1,28 @@
+session_id: prod-worker-20261218-0350-b1
+03:50:19 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --format="%H %ci" FETCH_HEAD
+03:50:22 step 1 EXIT 0 df2ea3de3231ce37279b3dbbd2b5e3212f852231 2026-12-18 03:49:48 -0500
+03:50:39 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+03:50:39 step 2 EXIT 0 seen 
+03:50:39 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+03:50:39 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wake exit 4 NONE claimable (3 Noema-side test skips); PIPELINE.md generated 2026-12-17T03:59:26Z preda
+03:50:39 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+03:50:39 step 4 EXIT 0 truth 
+03:50:51 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0350 --side ravi --run-kind production --claim
+03:50:59 step 5 EXIT 4 kill-scan undecided PDF-PANEL-IMAGE-U7S2P3-noema-REG1: side=noema scanner side=ravi past kill_at 2026-12-18T08:48:02+00:00 — owner side kills its own (r-1294) [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=2 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2
+03:51:26 DECIDE lane_wake exit 4 none production-pickable; check multitask streams (reviews/xrev/pass2/census) before picked none
+03:51:26 step 6 RUN python census plans/job_instances/*.md production + live lifecycles
+03:51:28 step 6 EXIT 0 production {'DONE': 266, 'REJECTED': 5, 'INVALIDATED': 8, 'HELD': 39, 'CANCELLED': 5} held_by_type {'PDF-ASSEMBLE': 9, 'PDF-PANEL-IMAGE': 18, 'PDF-SEG-IMAGE': 8, 'PDF-SEG-DRAFT': 2, 'PDF-FRESH-CHECK': 2} ('BLOCKED', 'test', 'noema', 'PDF-SEG-DRAFT-U4S1-noema-CAL2', 'Forward-0045', 'ESCALATED second kill type-vs-input diagnosis (this note): reactivate only to a ') ('CLAIMABLE', 'test', 'noema', 'PDF-FRESH-CHECK-U8-noema-R39', '', '') ('CLAIMABLE', 'test', 'noema', 'PDF-SEG-DRAFT-U7S1-noema-REG1',
+03:51:47 step 7 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-FRESH-CHECK-U8-ravi-R39 PDF-FRESH-CHECK-U8-noema-R39 PDF-SEG-DRAFT-U7S1-noema-REG1
+03:51:48 step 7 EXIT 2 usage: mint_critique.py [-h] {audit,record,ok,selftest} ... mint_critique.py: error: unrecognized arguments: PDF-FRESH-CHECK-U8-noema-R39 PDF-SEG-DRAFT-U7S1-noema-REG1 
+03:51:48 step 8 RUN grep lifecycle/claimed/kill PANEL-IMAGE-U7S2P3-noema-REG1 + ls resp-debt 0110/0223 + pusher queue
+03:51:48 step 8 EXIT 0 type_id: PDF-PANEL-IMAGE instance_id: PDF-PANEL-IMAGE-U7S2P3-noema-REG1 type_version: 9 lifecycle: CLAIMED claimed_by: Forward-0318 claimed_at: '2026-12-18T08:28:02+00:00' kill_at: '2026-12-18T08:48:02+00:00' plans/hq/lane_wakeup/Production/20261218-0110.md plans/hq/lane_wakeup/Production/20261218-0110.session.log plans/hq/lane_wakeup/Production/20261218-0223.md plans/hq/lane_wakeup/Production/202
+03:52:07 step 9 RUN mint_critique audit each R39/SEG-DRAFT id separately
+03:52:10 step 9 EXIT 0 == PDF-FRESH-CHECK-U8-ravi-R39 PDF-FRESH-CHECK-U8-ravi-R39                   CLAIMED    p2 clean exit:0 == PDF-FRESH-CHECK-U8-noema-R39 PDF-FRESH-CHECK-U8-noema-R39                  CLAIMABLE  p2 clean exit:0 == PDF-SEG-DRAFT-U7S1-noema-REG1 PDF-SEG-DRAFT-U7S1-noema-REG1                 CLAIMABLE  p1 C3:paired copy PDF-SEG-DRAFT-U7S1-ravi-REG1 pins same source at different sha ['plans/context/STANDARDS.draft.json']; C9:pinned v18 < current v19; C45:minted_by None / writer None name no minting si
+03:52:59 step 10 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind NOEMA --resp production --concept C314 (PANEL-IMAGE kill overdue)
+03:52:59 step 10 EXIT 0 A-743 
+03:53:22 step 11 RUN asks open tail + census re-verify
+03:53:22 step 11 EXIT 0 open rechecked
+03:53:30 step 12 RUN write TLDR 20261218-0350.md
+03:54:00 step 12 EXIT 0 TLDR written
+03:54:20 step 13 RUN python3 plans/context/jobcommit.py TLDR-P0350 "Production wakeup 0350 picked none caught up" --files plans/hq/lane_wakeup/Production/20261218-0350.md plans/hq/lane_wakeup/Production/20261218-0350.session.log plans/hq/asks.jsonl --author ravi
+03:54:21 step 13 EXIT 0 jobcommit TLDR-P0350 queued
