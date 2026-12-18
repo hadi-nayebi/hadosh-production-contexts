@@ -1,0 +1,20 @@
+session_id: prod-20261218-1602-8afac773
+16:02:25 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+16:02:32 step 1 EXIT 0 c65d7ab46f 
+16:02:32 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+16:02:32 step 2 EXIT 0 seen 
+16:02:32 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+16:02:32 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+16:02:32 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+16:02:32 step 4 EXIT 0 communication 
+16:02:55 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1602 --side ravi --run-kind production --claim
+16:03:20 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. Revi
+16:03:39 step 6 RUN python3 ~/workspace/scratch/prod1602_scan.py
+16:03:43 step 6 EXIT 0 production total 323 {'DONE': 266, 'REJECTED': 5, 'INVALIDATED': 10, 'HELD': 37, 'CANCELLED': 5} PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R local IN_REVIEW claimed TestB-1501 run_kind test type PDF-PANEL-IMAGE PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R fresh KILLED claimed TestB-1501 PDF-RAISE10-U6-ravi-R28-R l
+16:03:59 step 7 RUN git ls-tree FETCH_HEAD lane_wakeup Production 1558 and resp-debt ls
+16:04:00 step 7 EXIT 0 fresh1558-check resp-debt-files-listed
+16:04:56 DECIDE picked none caught up; REG11-R xrev blocked A-990 divergent states, no stamp; R16 DONE no re-stamp; no new ask
+16:04:56 step 8 RUN write TLDR plans/hq/lane_wakeup/Production/20261218-1602.md + bound-line count check
+16:04:56 step 8 EXIT 0 bound lines each once
+16:05:40 step 9 RUN python3 plans/context/jobcommit.py TLDR-P1602 "Production wakeup 1602 picked none caught up" --files plans/hq/lane_wakeup/Production/20261218-1602.md plans/hq/lane_wakeup/Production/20261218-1602.session.log plans/hq/asks.jsonl --author ravi
+16:05:41 step 9 EXIT 0 2026-12-18 16:05:41 QUEUED TLDR-P1602 catalog/done (rowless): Production wakeup 1602 picked none caught up (3 files, depth 1) 
