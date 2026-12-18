@@ -83,9 +83,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-noema-R49-R
 type_version: 13
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
-
 objective: 'PDF-FRESH-CHECK round R49 v13, unit-06: independently score the RAISE10-raised PDF plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf (sha256 10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb)
   produced by DONE PDF-RAISE10-U6-ravi-R21 against transcript and standards; remint of the flawed R48 pair deleted per noema n-2894 (its assemble-record pdf_sha was pre-raise, so deliverable checks failed
   by construction); mint-written assemble_record now carries the raised pdf_sha, panel_count 10, expected_pages 4, panel_map unchanged; first fresh check on this raised sha, consolidation held pending this
@@ -161,8 +160,22 @@ critique:
   by: noema-pipeline-next0755
   at: '2026-12-18T15:47:34+00:00'
   verdict: clean
-  note: 'pass1 noema-pipeline-next0755 delete+remint clean of flawed HELD redo (n-2901 pass3 / Execute pass4 flagged, never hand-repaired, never executed): own -R target_files/may_create_paths/deliverable paths+checks name PDF-FRESH-CHECK-U6-noema-R49-R not rejected PDF-FRESH-CHECK-U6-noema-R49, skill_path+skill_sha f8e7dc10af7a injected-body verified recomputed (contested lines parked) equal original+ravi pair pin, maker_run and inherited side_review/side_reviews cleared, claimed_by/at/kill_at empty, attempts 0, not_by next0720 kept, identical input_sha b47d41111d5c objective/source/scope/chain_makers unchanged, deps RAISE10-U6-ravi-R21 DONE + ASSEMBLE-U6-ravi-REG6 DONE fresh, mint-written assemble_record sha256 a0926794 recomputed carries raised pdf_sha 10ad5e30 panel_count 10 expected_pages 4, standards sha256 183d4a33 recomputed current, output targets absent fresh, held_on empty, blind checker fix dfe27c09 landed so raise10-named judged PDF no longer leaks; PENDING, pass2 owed ravi (non-minting side) before CLAIMABLE'
+  note: 'pass1 noema-pipeline-next0755 delete+remint clean of flawed HELD redo (n-2901 pass3 / Execute pass4 flagged, never hand-repaired, never executed): own -R target_files/may_create_paths/deliverable
+    paths+checks name PDF-FRESH-CHECK-U6-noema-R49-R not rejected PDF-FRESH-CHECK-U6-noema-R49, skill_path+skill_sha f8e7dc10af7a injected-body verified recomputed (contested lines parked) equal original+ravi
+    pair pin, maker_run and inherited side_review/side_reviews cleared, claimed_by/at/kill_at empty, attempts 0, not_by next0720 kept, identical input_sha b47d41111d5c objective/source/scope/chain_makers
+    unchanged, deps RAISE10-U6-ravi-R21 DONE + ASSEMBLE-U6-ravi-REG6 DONE fresh, mint-written assemble_record sha256 a0926794 recomputed carries raised pdf_sha 10ad5e30 panel_count 10 expected_pages 4,
+    standards sha256 183d4a33 recomputed current, output targets absent fresh, held_on empty, blind checker fix dfe27c09 landed so raise10-named judged PDF no longer leaks; PENDING, pass2 owed ravi (non-minting
+    side) before CLAIMABLE'
   side: noema
+- pass: 2
+  by: Production
+  at: '2026-12-18T16:05:27+00:00'
+  verdict: clean
+  note: 'pass2 ravi Production-1101: audit C3/C43/C50 checked against instance: pair is PDF-FRESH-CHECK-U6-ravi-R49 IN_REVIEW same source shas (redo only failed noema side, no ravi -R owed), held_since/done_at/own_minutes
+    are empty strings in file, history entries are quoted lifecycle strings; recomputed sha256 pdf 10ad5e30 transcript 5783715d standards 183d4a33 segments 5de07abb panel_map db7b04ba assemble-record a0926794
+    all match pins; deps RAISE10-U6-ravi-R21 + ASSEMBLE-U6-ravi-REG6 DONE; type v13 current; held_on empty, priority 1, PDF-chain U6 stamp gate, distinct aspect cap-landing vs transcript; targets name own
+    -R id. Clean, CLAIMABLE for noema lane.'
+  side: ravi
 not_by:
 - noema-pipeline-next0720
 reviewer_cause: gate check exit1 blind leak unit-06 raise10 pdf in source; file/hq exit0
@@ -175,11 +188,15 @@ attempt_history:
 history:
 - 2026-12-18T15:14:49+00:00 PLANNED->PENDING redo of PDF-FRESH-CHECK-U6-noema-R49
 - 2026-12-18T15:15:32+00:00 PENDING->CLAIMABLE inputs ready
-- 2026-12-18T15:19:00+00:00 CLAIMABLE->HELD redo flawed by construction pass3 flagged noema-pipeline-next0740: targets name rejected original, skill pin dropped, maker/side_review inherited; held_on delete+remint clean
-- 2026-12-18T15:47:34+00:00 HELD->PENDING delete+remint clean noema-pipeline-next0755: own -R targets, skill pin f8e7dc10af7a restored, maker/side_review cleared, fresh pass1, pass2 owed ravi
+- '2026-12-18T15:19:00+00:00 CLAIMABLE->HELD redo flawed by construction pass3 flagged noema-pipeline-next0740: targets name rejected original, skill pin dropped, maker/side_review inherited; held_on delete+remint
+  clean'
+- '2026-12-18T15:47:34+00:00 HELD->PENDING delete+remint clean noema-pipeline-next0755: own -R targets, skill pin f8e7dc10af7a restored, maker/side_review cleared, fresh pass1, pass2 owed ravi'
+- 2026-12-18T16:08:10+00:00 PENDING->CLAIMABLE inputs ready
 claimed_by: ''
 claimed_at: ''
 kill_at: ''
+done_at: ''
+own_minutes: ''
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

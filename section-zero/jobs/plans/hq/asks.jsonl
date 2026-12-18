@@ -5555,3 +5555,16 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T15:54:43Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T15:56:18Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T15:56:18Z"}
+{"ev": "add", "id": "A-902", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "repair Production 1049 resp (exit: none, a1-a3 routed, no lesson/diagnosis) with paired resp exit pass+lesson or fail+diagnosis, gates exit 0; close resp-debt 0110/0223/0446; gate resp template so exit: none cannot seal/land", "evidence": "Production 1053 lane_wake exit 3 NONE claimable resp-debt 3 oldest 20261218-0110; local 1039/1042/1049 resp all exit: none; fresh c8e3357b7031 has 1039/1042 wake+resp and 1049 TLDR landed, 1049 resp not landed; census production DONE266 HELD37 claimable0 submitted0 test CLAIMED2 IN_REVIEW1 PENDING1", "concept": "C407", "ts": "2026-12-18T15:57:20Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T15:58:55Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-18T15:58:56Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T15:59:20Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T15:59:25Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-18T15:59:54Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "allocation", "ts": "2026-12-18T15:59:58Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T16:01:47Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T16:01:51Z"}
+{"ev": "add", "id": "A-903", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "lane_wake exit4 snapshot goes stale during its 72s scan: RAISE10-U10 R24 pair landed mid-scan and only a worker census re-poll claimed ravi R24; picker should re-scan once before NONE claimable", "evidence": "TestB 1048 first lane_wake exit4 NONE claimable, census CLAIMABLE 2 (PDF-RAISE10-U10-ravi/noema-R24 mtime 10:49:59 during scan), second lane_wake claimed PDF-RAISE10-U10-ravi-R24", "concept": "C188", "ts": "2026-12-18T16:02:13Z"}
+{"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-18T16:02:46Z"}
+{"ev": "lens", "job": "sz-deviation-top10", "resp": "growth", "ts": "2026-12-18T16:02:50Z"}
+{"ev": "add", "id": "A-904", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "repair Production 1053 resp (exit: none, no lesson/diagnosis) with paired resp exit pass+lesson or fail+diagnosis, gates exit 0; close resp-debt 0110/0223/0446; gate resp template so exit: none cannot seal/land", "evidence": "Production 1101 lane_wake exit 5 NONE production claimable resp-debt 3 oldest 20261218-0110, critique pass2 clean recorded ENG-critique-11053009 queued; local 1049/1053 resp both exit: none; fresh 67b5b525aa53; lifecycle DONE758 HELD46 CLAIMED1 IN_REVIEW1 PENDING1 SUBMITTED1 claimable0", "concept": "C407", "ts": "2026-12-18T16:07:01Z"}
