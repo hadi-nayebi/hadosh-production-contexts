@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261218-0732-b4805c0d
+07:33:08 step 1 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+07:33:15 step 1 EXIT 0 asks seen/open 122 lines lens allocation
+07:33:15 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0732 --side ravi --claim
+07:33:38 step 2 EXIT 4 lane_wake NONE claimable SKIPPED PDF-LEGIBILITY-U7-ravi-R40 own-side; mint-on-empty UNIT-PDF lead only; resp-debt 6
+07:33:38 step 3 RUN census lifecycle counts + grep A-595/A-473 in asks open + instance R40 front matter
+07:34:23 step 3 EXIT 0 census DONE 743 HELD 67 IN_REVIEW 1 CLAIMABLE 0 SUBMITTED 0; R40 IN_REVIEW claimed Production-0712 partner noema DONE; 122 open asks
+07:34:23 DECIDE picked none is mint/lane-map fault A-595 repeat, no owed review/xrev/pass2 for Context; resp-debt A-473 repeat
+07:34:23 step 4 RUN write TLDR 20261218-0732.md
+07:34:38 step 4 EXIT 0 TLDR written
+07:34:38 step 5 RUN python3 plans/context/jobcommit.py TLDR-0732 "Context wakeup 0732 picked none exit4" --files plans/hq/lane_wakeup/Context/20261218-0732.md plans/hq/lane_wakeup/Context/20261218-0732.session.log plans/hq/asks.jsonl --author ravi
+07:34:39 step 5 EXIT 0 jobcommit queued TLDR-0732
