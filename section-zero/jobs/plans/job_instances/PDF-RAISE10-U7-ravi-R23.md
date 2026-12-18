@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U7-ravi-R23
 type_version: 10
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R23 PDF-RAISE10 v10 (accept_output false): raise unit-07 V44 chain-assembled PDF plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf (sha256 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09,
   PatrickHand-only, cover score pending/withheld) honestly by >= min(pdf_raise_min 5, 79 - work) = 5 using consolidation plans/context/units/unit-07/consolidation_v7.json (gate work 66.0 excl reserved fresh_check/approval,
@@ -211,6 +211,7 @@ history:
 - '2026-12-18T12:39:37+00:00 CLAIMED->BLOCKED worker step4: claim instructions file failed safety check, contents not acted on; agent to route/reactivate after review'
 - '2026-12-18T12:49:44+00:00 BLOCKED->CLAIMABLE attempt 1: sprint0742-held: worker-side false block (TestB-0737 step4 claim-instructions safety check, no deliverables touched); identical-input noema copy
   R23 ran and SUBMITTED 12:44Z proving instance inputs/instructions sound; route to a different worker, not TestB-0737; inputs unchanged'
+- 2026-12-18T12:52:03+00:00 CLAIMABLE->CLAIMED by Production-0750
 attempt_history:
 - id: PDF-RAISE10-U7-ravi-R23
   by: TestB-0737
@@ -221,10 +222,12 @@ attempt_history:
 changes:
 - 'sprint0742-held: worker-side false block (TestB-0737 step4 claim-instructions safety check, no deliverables touched); identical-input noema copy R23 ran and SUBMITTED 12:44Z proving instance inputs/instructions
   sound; route to a different worker, not TestB-0737; inputs unchanged'
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+claimed_by: Production-0750
+claimed_at: '2026-12-18T12:52:03+00:00'
+kill_at: '2026-12-18T13:12:03+00:00'
 chain_strikes: 0
+skill_path: plans/job_types/_skills/PDF-RAISE10.skill.md
+skill_sha: a3dd52eed574208ab8651d6d7681d9ba6b41aa48ba73e68e63dc58ea6a8cd6d9
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10

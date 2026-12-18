@@ -1,0 +1,21 @@
+session_id: ctx-worker-20261218-0747-860c77a4
+07:47:14 step 1 RUN date; ls lane_wakeup/Context; read OPS-LANE-WAKEUP v15
+07:47:14 step 1 EXIT 0 prev wake 0742 resp present
+07:47:30 step 2 RUN cat prev 0742 TLDR + session log
+07:47:30 step 2 EXIT 0 prev picked none exit4 resp-debt 6 A-595/A-473
+07:47:46 step 3 RUN git fetch muse/sz-jobs; asks seen/open/lens --job sz-ctx-lane-tldr
+07:47:52 step 3 EXIT 0 FETCH_HEAD c34bc663df98 asks open 122 lens communication
+07:47:52 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0747 --side ravi --claim
+07:48:11 step 4 EXIT 0 REVIEW PDF-RAISE10-U7-noema-R23 cross-review fallback resp-debt 6 mint-on-empty lead only
+07:48:11 step 5 RUN read instance PDF-RAISE10-U7-noema-R23 front matter + submit + report + partner state
+07:48:45 step 5 EXIT 2 instance SUBMITTED claimed noema-pipeline-next0565 raise 5.40 partner ravi BLOCKED; new pdf+build.log absent local, present FETCH_HEAD
+07:48:45 step 6 RUN materialize pdf+build.log from FETCH_HEAD, sha256 vs history 5e1fa487; pdf_raise10_check readers --help
+07:49:01 step 6 EXIT 0 pdf sha256 5e1fa487 matches history build.log command+sha bound
+07:49:01 step 7 RUN rerun 5 deliverable checks verbatim + readers check
+07:49:37 step 7 EXIT 0 deliverable checks 5/5 exit 0 census DONE744 HELD65 SUBMITTED1 PENDING2 CLAIMABLE0
+07:49:37 step 8 RUN pdf_raise10_check readers on 4 reader scripts; pdftotext new pdf; consolidation diff keys
+07:50:31 step 8 EXIT 1 readers pdf_fresh_check globbing known H-PDF-READER-PIN not instance defect; pdf text page2 source footers present; consolidation frames .6->.8 description .9->.98 comic .9->.98 = +5.40
+07:50:31 DECIDE materialize pdf+build.log from FETCH_HEAD before verbatim checks, sha verified vs history, repeat A-654
+07:50:31 step 9 RUN write TLDR 20261218-0747.md
+07:50:32 step 9 EXIT 0 TLDR written
+07:50:32 step 10 RUN python3 plans/context/jobcommit.py TLDR-0747 --files TLDR session asks.jsonl pdf build.log --author ravi
