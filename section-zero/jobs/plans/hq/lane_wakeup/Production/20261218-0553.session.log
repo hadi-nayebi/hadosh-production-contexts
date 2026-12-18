@@ -1,0 +1,16 @@
+session_id: worker-prod-20261218-0553-m4q9
+05:53:19 step 1 RUN date; cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+05:53:19 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read
+05:53:30 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+05:53:30 step 2 EXIT 0 seen; 95+ open asks repeated (full list truncated in tool, range checked later)
+05:54:00 step 3 RUN cat plans/hq/lane_wakeup/Production/20261218-0544.md and -resp.md
+05:54:00 step 3 EXIT 0 prev picked OPS-LANE-RESPOND-noema-R7-R SUBMITTED; resp exit none routed (finding class)
+05:54:20 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next; git fetch repo muse/sz-jobs
+05:54:20 step 4 EXIT 0 lens growth; remote 26e913c5fd
+05:54:00 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0553 --side ravi --run-kind production --claim
+05:54:33 step 5 EXIT 4 NONE claimable; SKIPPED PDF-RAISE10-U9-noema-R20 side noema; review offered PDF-RAISE10-U8-noema-R19 PDF-SEG-DRAFT-U7S1-noema-REG1; resp-debt 3 oldest 20261218-0110
+05:54:40 step 6 RUN production census + asks count + inspect offered cross-reviews
+05:54:40 step 6 EXIT 0 production DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted0; asks 95 open A-123..A-781; RAISE10-U8-R19 IN_REVIEW submit score_rise 5.75; SEG-DRAFT-U7S1-REG1 SUBMITTED draft.json deliverable, no .files/submit.md
+DECIDE picked none exit4 is caught-up (production 0 claimable/submitted), not a MINT fault; no new ask (same class A-766..A-781, never reword repeated)
+05:55:00 step 7 RUN write TLDR 20261218-0553.md + jobcommit TLDR-P0553
+05:55:26 step 7 EXIT 0 TLDR written

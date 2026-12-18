@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U8-noema-R19
 type_version: 10
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R19 PDF-RAISE10 v10 (accept_output false): raise unit-08 V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf (sha256 477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9,
   PatrickHand-only) honestly by >= min(pdf_raise_min 5, 79 - work) using its producer consolidation plans/context/units/unit-08/consolidation_v2.json (gate work 68.5 excl reserved fresh_check/approval,
@@ -182,32 +182,54 @@ critique:
   by: TLDR-0512m
   at: '2026-12-18T10:19:59+00:00'
   verdict: clean
-  note: 'pass1 TLDR-0512m mint-stream, 2 critique iterations: delete+remint R18 objective flaw (lacked explicit wider-p2-footer condition, R17 description p2 changed-pixel 0.0046<0.005, Noema n-2829); R19 objective REQUIRED wider description footers on p2 so changed-pixel fraction clears 0.005, identical objective/source/scope/input_sha 45485dd2 both sides, correct unit-08 consolidation_v2.json sha256 e84f06d2 verified, deps ASSEMBLE-U8-ravi-REG6 + LEGIBILITY-U8-ravi-R24, mint_critique audit p0 clean both x2, neighbours.txt sidecar both, targets side-disjoint r19. Pass2 owed noema before CLAIMABLE.'
+  note: 'pass1 TLDR-0512m mint-stream, 2 critique iterations: delete+remint R18 objective flaw (lacked explicit wider-p2-footer condition, R17 description p2 changed-pixel 0.0046<0.005, Noema n-2829); R19
+    objective REQUIRED wider description footers on p2 so changed-pixel fraction clears 0.005, identical objective/source/scope/input_sha 45485dd2 both sides, correct unit-08 consolidation_v2.json sha256
+    e84f06d2 verified, deps ASSEMBLE-U8-ravi-REG6 + LEGIBILITY-U8-ravi-R24, mint_critique audit p0 clean both x2, neighbours.txt sidecar both, targets side-disjoint r19. Pass2 owed noema before CLAIMABLE.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next0415
   at: '2026-12-18T10:23:21+00:00'
   verdict: clean
-  note: 'pass2 noema targeted CLEAN: PDF-RAISE10-U8-noema-R19 pri9 v10 ravi-minted delete+remint R18 wider-p2-footer objective flaw; identical input_sha 45485dd27815 both copies same objective/source/scope, source pins 8/8 oid exact fresh (neighbour unit-07-push80 b540abf2 landed, STANDARDS.draft 0223e06e current), deps ASSEMBLE-U8-ravi-REG6 DONE + LEGIBILITY-U8-ravi-R24 DONE pass fail_count 0 bound 477f9acc, consolidation_v2 id+unit bearing, deliverable score --source-consolidation-sha e84f06d2 equals sha256 of pinned consolidation_v2 both copies (R17 fault pin replaced, wider-p2-footer REQUIRED clears 0.005), chain_makers filled, targets side-disjoint absent fresh (neighbours.txt minted both), held_on empty, pass1 clean, no MISSING, skill_sha a3dd52eed574 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  note: 'pass2 noema targeted CLEAN: PDF-RAISE10-U8-noema-R19 pri9 v10 ravi-minted delete+remint R18 wider-p2-footer objective flaw; identical input_sha 45485dd27815 both copies same objective/source/scope,
+    source pins 8/8 oid exact fresh (neighbour unit-07-push80 b540abf2 landed, STANDARDS.draft 0223e06e current), deps ASSEMBLE-U8-ravi-REG6 DONE + LEGIBILITY-U8-ravi-R24 DONE pass fail_count 0 bound 477f9acc,
+    consolidation_v2 id+unit bearing, deliverable score --source-consolidation-sha e84f06d2 equals sha256 of pinned consolidation_v2 both copies (R17 fault pin replaced, wider-p2-footer REQUIRED clears
+    0.005), chain_makers filled, targets side-disjoint absent fresh (neighbours.txt minted both), held_on empty, pass1 clean, no MISSING, skill_sha a3dd52eed574 injected-body verified recomputed equal both
+    copies; PENDING->CLAIMABLE'
   side: noema
 history:
 - 2026-12-18T10:19:26+00:00 PLANNED->PENDING minted
 - 2026-12-18T10:23:21+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0415
-- '2026-12-18T10:30:50+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0420 fresh head 72f0da65 scan 319 recent-round (1071 instances) movable Ravi seal 0 PENDING 0 CLAIMABLE noema only this pri9, skill injected-body verified, sources 8/8 oid exact fresh, pair ravi CLAIMED parallel identical input_sha not duplicated'
-- '2026-12-18T10:30:50+00:00 CLAIMED->RUNNING raise unit-08 wider description p2 movement footers clearing 0.005, clock p3 estimated, frames p4 source, comic p5 style, cover withheld p1; rise 5.75'
-- '2026-12-18T10:30:50+00:00 RUNNING->SUBMITTED output plans/context/units/unit-08/unit-08-raise10-noema-r19.pdf pdf_sha aaeddcc67f77a6c30bb6b5c1f133d64553d716f3634ef8c70d94d62f98e80fc0 score_rise 5.75 checks score/changes/note PASS locally renders read cold sole PatrickHand-Regular'
-- 2026-12-18T10:41:36+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0430 non-maker, seal sampled 5 claims 0 wrong renders cold: pair ravi-R19 DONE identical input_sha 45485dd2; submit score_rise 5.75 recomputed from consolidations (description 0.90->0.95 x15, clock 0.60->0.80 x10, frames 0.75->0.88 x15, comic 0.85->0.92 x15, reserved fresh_check/approval unchanged); raise file 4 change lines pages 2 description wider movement, 3 clock, 4 frames source, 5 comic style; pdf blob sha256 aaeddcc6 1471284 bytes 5 pages sole PatrickHand-Regular embedded subset, build log new_pdf_sha bound; renders viewed cold cover score withheld, p2 moves footers, p3 clock estimated, p4 source new real 3D, p5 style deterministic seeded code 3D present
+- 2026-12-18T10:30:50+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0420 fresh head 72f0da65 scan 319 recent-round (1071 instances) movable Ravi seal 0 PENDING 0 CLAIMABLE noema only this pri9, skill injected-body
+  verified, sources 8/8 oid exact fresh, pair ravi CLAIMED parallel identical input_sha not duplicated
+- 2026-12-18T10:30:50+00:00 CLAIMED->RUNNING raise unit-08 wider description p2 movement footers clearing 0.005, clock p3 estimated, frames p4 source, comic p5 style, cover withheld p1; rise 5.75
+- 2026-12-18T10:30:50+00:00 RUNNING->SUBMITTED output plans/context/units/unit-08/unit-08-raise10-noema-r19.pdf pdf_sha aaeddcc67f77a6c30bb6b5c1f133d64553d716f3634ef8c70d94d62f98e80fc0 score_rise 5.75 checks
+  score/changes/note PASS locally renders read cold sole PatrickHand-Regular
+- ? 2026-12-18T10:41:36+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0430 non-maker, seal sampled 5 claims 0 wrong renders cold
+  : pair ravi-R19 DONE identical input_sha 45485dd2; submit score_rise 5.75 recomputed from consolidations (description 0.90->0.95 x15, clock 0.60->0.80 x10, frames 0.75->0.88 x15, comic 0.85->0.92 x15,
+    reserved fresh_check/approval unchanged); raise file 4 change lines pages 2 description wider movement, 3 clock, 4 frames source, 5 comic style; pdf blob sha256 aaeddcc6 1471284 bytes 5 pages sole PatrickHand-Regular
+    embedded subset, build log new_pdf_sha bound; renders viewed cold cover score withheld, p2 moves footers, p3 clock estimated, p4 source new real 3D, p5 style deterministic seeded code 3D present
+- 2026-12-18T10:55:15+00:00 IN_REVIEW->DONE
 held_since: ''
 seal_output: plans/context/units/unit-08/unit-08-raise10-noema-r19.pdf
 side_review:
   by: noema-pipeline-next0430
   verdict: 'yes'
-  evidence: pair ravi-R19 DONE identical input_sha 45485dd2; submit score_rise 5.75 recomputed from consolidations (description 0.90->0.95 x15, clock 0.60->0.80 x10, frames 0.75->0.88 x15, comic 0.85->0.92 x15, reserved fresh_check/approval unchanged); raise file 4 change lines pages 2 description wider movement, 3 clock, 4 frames source, 5 comic style; pdf blob sha256 aaeddcc6 1471284 bytes 5 pages sole PatrickHand-Regular embedded subset, build log new_pdf_sha bound; renders viewed cold cover score withheld, p2 moves footers, p3 clock estimated, p4 source new real 3D, p5 style deterministic seeded code 3D present
+  evidence: pair ravi-R19 DONE identical input_sha 45485dd2; submit score_rise 5.75 recomputed from consolidations (description 0.90->0.95 x15, clock 0.60->0.80 x10, frames 0.75->0.88 x15, comic 0.85->0.92
+    x15, reserved fresh_check/approval unchanged); raise file 4 change lines pages 2 description wider movement, 3 clock, 4 frames source, 5 comic style; pdf blob sha256 aaeddcc6 1471284 bytes 5 pages sole
+    PatrickHand-Regular embedded subset, build log new_pdf_sha bound; renders viewed cold cover score withheld, p2 moves footers, p3 clock estimated, p4 source new real 3D, p5 style deterministic seeded
+    code 3D present
   at: '2026-12-18T10:41:36+00:00'
 side_reviews:
 - by: noema-pipeline-next0430
   verdict: 'yes'
   at: '2026-12-18T10:41:36+00:00'
+reviewed_at: '2026-12-18T10:55:15+00:00'
+review_wait_minutes: 24.4
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: checks 5/5 rise 5.75
+  at: '2026-12-18T10:55:15+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10

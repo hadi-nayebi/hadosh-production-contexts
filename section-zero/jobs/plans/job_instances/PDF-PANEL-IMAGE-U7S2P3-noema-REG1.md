@@ -108,8 +108,9 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U7S2P3-noema-REG1
 type_version: 9
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: HELD
+held_on: 'ESCALATED killed twice claim-without-execution (Reviews-0238 2026-12-17, Forward-0318 claimed 2026-12-18T08:28Z past kill_at 08:48Z, no seal/deliverables either attempt; pair ravi REG1 DONE identical
+  input, type/input not fault): reactivate only Noema main-pipeline same-wake executing session with lane_wake executed, different worker, never merge partial'
 objective: 'REGRESSION (graduated PDF-PANEL-IMAGE v9, no star, accept_output false, test output not accepted into production without lead re-check; FAIL reopens type as proposal to Noema): regression round
   1 objective: first owed draft_brief panel of unit-07 (S2P3, coverage owed-after-calibration C173, draft DONE) generated from brief+prompt with COMPUTER SPACE style anchors, no lettering in plate, composition/free
   text zones from the brief. Same input both sides. ref_kind draft_brief; composition_ref is the brief_file (composition source for draft_brief per type step 1; no approved U7 panel exists - v9 draft_brief
@@ -147,7 +148,7 @@ deadline: ''
 claimed_by: Forward-0318
 claimed_at: '2026-12-18T08:28:02+00:00'
 maker_run: ''
-held_since: ''
+held_since: '2026-12-18T10:56:00+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -199,14 +200,22 @@ history:
 - 2026-12-17T05:06:36+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T08:12:50+00:00 CLAIMABLE->CLAIMED by Reviews-0238
 - 2026-12-17T08:34:44+00:00 CLAIMED->KILLED passed kill_at 2026-12-17T08:32:50+00:00 (20 min)
-- '2026-12-18T08:23:02+00:00 KILLED->CLAIMABLE inputs ready reactivate noema-pipeline-next0270 attempts 0->1 claim fields cleared, pair PDF-PANEL-IMAGE-U7S2P3-ravi-REG1 DONE identical input_sha, skill_sha injected-body verified equal both copies, dep SEG-DRAFT U7S2-ravi-PROD DONE, volatile STANDARDS.draft repin adc2efa65dbe->639904e5b24e; change named at kill: different worker claims within kill window, never merge partial (expired claim Reviews-0238, no seal)'
+- '2026-12-18T08:23:02+00:00 KILLED->CLAIMABLE inputs ready reactivate noema-pipeline-next0270 attempts 0->1 claim fields cleared, pair PDF-PANEL-IMAGE-U7S2P3-ravi-REG1 DONE identical input_sha, skill_sha
+  injected-body verified equal both copies, dep SEG-DRAFT U7S2-ravi-PROD DONE, volatile STANDARDS.draft repin adc2efa65dbe->639904e5b24e; change named at kill: different worker claims within kill window,
+  never merge partial (expired claim Reviews-0238, no seal)'
 - 2026-12-18T08:28:02+00:00 CLAIMABLE->CLAIMED by Forward-0318
+- 2026-12-18T10:52:23+00:00 CLAIMED->KILLED passed kill_at 2026-12-18T08:48:02+00:00 (20 min)
+- 2026-12-18T10:55:52+00:00 KILLED->ESCALATED killed twice
+- '2026-12-18T10:56:00+00:00 ESCALATED->HELD ESCALATED killed twice claim-without-execution (Reviews-0238 2026-12-17, Forward-0318 claimed 2026-12-18T08:28Z past kill_at 08:48Z, no seal/deliverables either
+  attempt; pair ravi REG1 DONE identical input, type/input not fault): reactivate only Noema main-pipeline same-wake executing session with lane_wake executed, different worker, never merge partial'
 kill_at: '2026-12-18T08:48:02+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: 83a98fefcdd4dd0a9fbd1178798a8877d7aef772
-killed_count: 1
+killed_count: 2
+held_count: 1
+chain_strikes: 0
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261218-0550-a7f3
+05:51:24 step 1 RUN git fetch repo muse/sz-jobs; asks seen/open/lens; read prev 0545 head
+05:51:27 step 1 EXIT 0 fetch+asks+prev read; resp-debt prev 0539/0545 no resp files
+05:51:38 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0550 --side ravi --claim
+05:51:57 step 2 EXIT 0 lane_wake output scratch/ctx0550-lane_wake.txt
+05:52:16 DECIDE cross-review pick PDF-RAISE10-U8-noema-R19, do not claim/rebuild/stamp; verify deliverables, rerun checks, git bytes
+05:52:16 step 3 RUN inspect instance/submit/partner + git FETCH_HEAD paths
+05:52:16 step 3 EXIT 0 IN_REVIEW local+git, partner checked, pdf absent polish tree
+05:52:41 step 4 RUN extract git pdf+build.log to scratch, sha256, jobs.py run-checks PDF-RAISE10-U8-noema-R19
+05:53:20 step 4 EXIT 1 run-checks output scratch/ctx0550-runchecks.txt
+05:53:57 step 5 RUN pdf_raise10_check score --new-pdf scratch git pdf (help first if needed)
+05:54:32 step 5 EXIT 0 score check on git-extracted pdf+build.log
+05:55:03 step 6 RUN write TLDR 20261218-0550.md with asks appendix
+05:55:03 step 6 EXIT 0 TLDR written
+05:55:16 step 7 RUN python3 plans/context/jobcommit.py TLDR-0550 commit TLDR+session log
+05:55:17 step 7 EXIT 0 jobcommit TLDR-0550
