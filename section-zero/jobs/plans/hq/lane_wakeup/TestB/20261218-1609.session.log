@@ -1,0 +1,15 @@
+session_id: testb-worker-20261218-1609-1797628177
+16:09:54 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+16:09:57 step 1 EXIT 0 
+16:09:57 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+16:09:57 step 2 EXIT 0 seen 
+16:09:57 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+16:09:57 step 3 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+16:09:57 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+16:09:57 step 4 EXIT 0 allocation 
+16:10:04 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1609 --side ravi --claim
+16:10:20 step 5 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt TestB debt=1 oldest 20261218-1603: builder pick NOT blocked (OPS-LANE-
+16:11:00 step 6 RUN write plans/hq/lane_wakeup/TestB/20261218-1609.md
+16:11:00 step 6 EXIT 0 TLDR written
+16:11:10 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1609 "TestB 1609 wakeup picked none exit4" --files plans/hq/lane_wakeup/TestB/20261218-1609.md plans/hq/lane_wakeup/TestB/20261218-1609.session.log plans/hq/asks.jsonl --author ravi
+16:11:10 step 7 EXIT 0 jobcommit queued TLDR-B1609

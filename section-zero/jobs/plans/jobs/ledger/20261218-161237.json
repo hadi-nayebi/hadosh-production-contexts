@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "ENG-invalidate-21105740",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U6-ravi-R28-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-RAISE10-U6-ravi-R28-R",
+  "enqueued_at": 1797628259.491121
+ },
+ {
+  "job_id": "MANIFESTO-1610",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/TIME_LEDGER_HISTORY.jsonl",
+   "hq/asks.jsonl",
+   "hq/team_ravi/manifesto-20261218-1610__manifesto__1610.md",
+   "manifesto/20261218-16.md"
+  ],
+  "deletes": [],
+  "lines_added": 99,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 16:00 streams reviews census stale6",
+  "enqueued_at": 1797628260.8147292
+ },
+ {
+  "job_id": "TLDR-B1609",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1609.md",
+   "hq/lane_wakeup/TestB/20261218-1609.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1609 wakeup picked none exit4",
+  "enqueued_at": 1797628270.5944223
+ },
+ {
+  "job_id": "SWEEP-1612",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2285.md",
+   "hq/lane_wakeup/Production/20261218-1606-resp.md",
+   "hq/team_ravi/context-20261218-1609__context__1609.md",
+   "hq/team_ravi/production-20261218-1610__production__1610.md",
+   "hq/team_ravi/testb-20261218-1609__testb__1609.md"
+  ],
+  "deletes": [],
+  "lines_added": 64,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

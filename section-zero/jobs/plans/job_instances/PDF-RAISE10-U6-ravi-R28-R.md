@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U6-ravi-R28-R
 type_version: 10
-lifecycle: SUBMITTED
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'Test round R28-R redo PDF-RAISE10 v10 (accept_output false): CONFIRMATION redo round (R28 ravi REJECTED class checklist A-992, flawed engine redo deleted A-993, both copies reminted clean pinned)
   (5/5 stars, graduation 9/101 blocked until a lane-pair confirmation runs) and U6-first class-fix pair per Noema n-2949. Raise unit-06 assembled PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf
@@ -233,9 +233,21 @@ history:
 - 2026-12-18T20:45:25+00:00 CLAIMABLE->CLAIMED by Production-1544
 - 2026-12-18T20:49:21+00:00 CLAIMED->RUNNING
 - 2026-12-18T20:49:21+00:00 RUNNING->SUBMITTED output plans/context/units/unit-06/unit-06-raise10-ravi-r28-r.pdf
+- 2026-12-18T20:52:18+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- '2026-12-18T21:10:56+00:00 IN_REVIEW->INVALIDATED RAISE10 FREEZE (Hadi 2026-12-18 16:06 EST: U6 raise is nothing like approved U1-U5). Source is the off-chain push80 base of the wrong kind; +3..+5 raises
+  cannot reach the approved continuous-comic kind. Batch-flaw rule: whole batch stopped, never hand-repaired. Output is not star/graduation evidence until both leads agree. Record plans/plan/RAISE10_FREEZE_20261218.md'
 held_since: ''
 kill_at: '2026-12-18T21:05:25+00:00'
 seal_output: plans/context/units/unit-06/unit-06-raise10-ravi-r28-r.pdf
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: 'viewed p2: captions hand-lettered no beat codes dark computer space axis words big; P1 bright collage and builder P-codes named F2/F3 input/check layer; checks 5/5 work cap79'
+  at: '2026-12-18T20:52:18+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-18T20:52:18+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10

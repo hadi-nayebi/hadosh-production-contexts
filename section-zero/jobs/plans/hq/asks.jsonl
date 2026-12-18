@@ -6321,3 +6321,8 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T21:10:14Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T21:10:15Z"}
 {"ev": "lens", "job": "sz-dashboard-30min", "resp": "allocation", "ts": "2026-12-18T21:10:52Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T21:11:49Z"}
+{"ev": "close", "id": "A-994", "evidence": "instance OPS-LANE-WAKEUP-noema-R14 DONE side-review TestB-agent cross ravi-Context-agent; star ledger TLDR-1542xrev stars 56", "ts": "2026-12-18T21:11:53Z"}
+{"ev": "close", "id": "A-998", "evidence": "instance OPS-LANE-RESPOND-noema-R16 DONE side-review noema-pipeline-next1090 cross ravi-TestB-agent; WAKEUP-noema-R14 DONE", "ts": "2026-12-18T21:11:53Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T21:12:21Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T21:12:21Z"}
