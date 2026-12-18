@@ -204,6 +204,13 @@ critique:
   note: 'Production 0019 critique pass2 fallback: audit HELD p1 C51 no skill pin (convention skill sha 369e4d1d); dep PDF-STAMP80-U11-ravi-R21 ESCALATED not DONE stamp>=80, APPLY child not DONE; unit-11 STAMPS.md, pdf_score_8a423921 file and segments.json absent, scene-lines cannot pass; held_on correctly names STAMP80+APPLY but round cannot run as minted, remint/repin pair when chain live on raised sha>=99 (A-634 covers pair)'
   side: ravi
   pass2_by_fallback: true
+- pass: 3
+  by: Context
+  at: '2026-12-18T06:03:38+00:00'
+  verdict: flagged
+  note: 'Context 0102 pass3 fallback: audit HELD p2 C51 no skill pin; dep PDF-STAMP80-U11-ravi-R21 HELD and APPLY-U11-ravi-R21 HELD; unit-11 STAMPS.md/segments.json/pdf_score_8a423921 absent, scene-lines exit1; source PDF sha256 8a423921 matches pin but chain not live/raw>=99 unproven; remint pair when STAMP80+APPLY live on raised sha>=99 with skill pin/score/segments, repeat A-657'
+  side: ravi
+  pass2_by_fallback: true
 held_count: 1
 history:
 - 2026-12-17T22:18:05+00:00 PLANNED->HELD minted
