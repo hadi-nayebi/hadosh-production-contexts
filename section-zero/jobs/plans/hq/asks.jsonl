@@ -3724,3 +3724,6 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T01:58:23Z"}
 {"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-18T01:58:55Z"}
 {"ev": "lens", "job": "sz-manifesto-hourly", "resp": "allocation", "ts": "2026-12-18T01:58:56Z"}
+{"ev": "add", "id": "A-566", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Engine seal must refuse SUBMITTED when deliverable check fails: OPS-LANE-RESPOND-noema-R8 sealed with lane-pair/lesson/resp_bind parts exit 1 (copied session log, exit none with lesson, no team_post/hq_pointer/voice_note)", "evidence": "Context 2057 review OPS-LANE-RESPOND-noema-R8 deliverable check verbatim exit1 parts 2/5 pass, instance SUBMITTED at remote head, partner ravi-R8 DONE with binding lines present", "concept": "C425", "ts": "2026-12-18T01:59:47Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T02:00:20Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T02:00:20Z"}

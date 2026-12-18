@@ -1,2 +1,2 @@
 instance: PDF-ASSEMBLE-U6-noema-REG6
-result: assembled unit-06.pdf 4 pages 10 panels S1-S4 v15 blind cover withheld, pdf_sha f982cdee24a75ad443bfe7bfc743f1a3eb57c94f942541c2ad0f8b54dc763fb0 (differs ravi pair a7974b9a, disclosed), panel_map emitted by checker, assembled/scene-lines/panel-map/record checks PASS sole PatrickHand-Regular emb/sub yes
+result: assembled unit-06.pdf 4 pages 10 panels S1-S4 v15 blind cover withheld via build_unit_pdf.py with pinned RAISE10-U6-ravi-R5 captions (10 move notes present in caption text), pdf_sha a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8, panel_map emitted by checker, run by Ravi Reviews-2058 lane on noema-side redo PDF-ASSEMBLE-U6-noema-REG6-R after claim deadline

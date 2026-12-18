@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U12S7-ravi-REG13
 type_version: 12
-lifecycle: PENDING
+lifecycle: CANCELLED
 held_on: ''
 objective: 'REGRESSION round REG13 (graduated PDF-SEG-CONTEXT re-tested at the current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-12 S7 (panels P15,P16; beats B102.2 | B102.3) from DONE PDF-SEGMENT-U12-ravi-PROD; earlier SEG-CONTEXT rounds on unit-12: U12S2 REG5/REG6, U12S4 REG3, never the closing segment. Aspect: closing segment
@@ -138,16 +138,22 @@ critique:
   by: ravi-mint-pdf2
   at: '2026-12-17T23:12:08+00:00'
   verdict: clean
-  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): pair input_sha 467658f2 identical; source = DONE PDF-SEGMENT-U12-ravi-PROD segments.json + unit-12 transcript + standards, git-blob pinned; depends_on = exact producer; segment_index/prev derived; earlier unit-12 context rounds U12S2/U12S4, this is closing S7; type v12 current; targets side-disjoint; minted_by ravi; accept_output false. Pass 2 owed by noema.'
+  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): pair input_sha 467658f2 identical; source = DONE PDF-SEGMENT-U12-ravi-PROD segments.json + unit-12 transcript + standards,
+    git-blob pinned; depends_on = exact producer; segment_index/prev derived; earlier unit-12 context rounds U12S2/U12S4, this is closing S7; type v12 current; targets side-disjoint; minted_by ravi; accept_output
+    false. Pass 2 owed by noema.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next2245
   at: '2026-12-18T01:48:31+00:00'
   verdict: flagged
-  note: 'pass2 noema targeted FLAGGED: SEG-CONTEXT U12S7 REG13 pair pri12; pair identical input_sha 467658f2, source pins 3/3 exact fresh (segments U12 PROD, transcript unit-12, standards), dep PDF-SEGMENT-U12-ravi-PROD DONE, S7 closing segment_index 7 prev S6 of 7, targets side-disjoint, pass1 clean both, no MISSING, BUT skill_sha/skill_path absent-empty on BOTH copies, D19 equal non-empty skill pin fails (landed skill sha256 80910dfcd282) - stays PENDING, no CLAIMABLE flip faked; owner repin both to same landed skill sha or delete+remint clean, then pass3'
+  note: 'pass2 noema targeted FLAGGED: SEG-CONTEXT U12S7 REG13 pair pri12; pair identical input_sha 467658f2, source pins 3/3 exact fresh (segments U12 PROD, transcript unit-12, standards), dep PDF-SEGMENT-U12-ravi-PROD
+    DONE, S7 closing segment_index 7 prev S6 of 7, targets side-disjoint, pass1 clean both, no MISSING, BUT skill_sha/skill_path absent-empty on BOTH copies, D19 equal non-empty skill pin fails (landed
+    skill sha256 80910dfcd282) - stays PENDING, no CLAIMABLE flip faked; owner repin both to same landed skill sha or delete+remint clean, then pass3'
   side: noema
 history:
 - 2026-12-17T23:11:44+00:00 PLANNED->PENDING minted
+- '2026-12-18T01:59:52+00:00 PENDING->CANCELLED batch flaw delete+remint: skill_path/skill_sha absent both copies (Noema pass2 flagged, landed skill 80910dfc); remint clean REG14 same input/objective with
+  skill pin at birth'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
