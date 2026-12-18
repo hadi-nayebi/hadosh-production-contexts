@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "TLDR-0953",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0952-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0952-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0952 blocked",
+  "enqueued_at": 1797606106.4199898
+ },
+ {
+  "job_id": "TLDR-0959",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0959-resp.md",
+   "hq/lane_wakeup/Context/20261218-0959-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0959",
+  "enqueued_at": 1797606115.5813816
+ },
+ {
+  "job_id": "SWEEP-1004",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/lane_wakeup/Production/20261218-0956-resp.md",
+   "hq/team_ravi/context-20261218-1001__context__1001.md",
+   "hq/team_ravi/production-20261218-1001__production__1001.md",
+   "hq/team_ravi/testb-20261218-1001__testb__1001.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 102,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
