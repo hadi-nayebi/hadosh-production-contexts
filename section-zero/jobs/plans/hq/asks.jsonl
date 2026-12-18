@@ -3834,3 +3834,5 @@
 {"ev": "add", "id": "A-594", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "production", "what": "Pass-2 skill-pin check must compare injected-body hash (convention_skill) not whole-file sha256; wrong-form flag deleted a clean CAL2 batch", "evidence": "sprint2130b: body sha256 47434c0c59c68950 = pinned 47434c0c59c6; whole-file 90398693e70a; n-2729 flagged, CAL3 pass1 notes carry evidence", "concept": "C430", "ts": "2026-12-18T02:43:13Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T02:43:31Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T02:43:31Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T02:45:16Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T02:45:16Z"}

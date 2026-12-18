@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-B2142",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-2142.md",
+   "hq/lane_wakeup/TestB/20261217-2142.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2142 critique pass4 flagged PDF-PANEL-IMAGE-U4S1P4-noema-CAL",
+  "enqueued_at": 1797561866.6646595
+ },
+ {
+  "job_id": "TLDR-2140",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2140-resp.md",
+   "hq/lane_wakeup/Context/20261217-2140-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2140",
+  "enqueued_at": 1797561897.5711653
+ },
+ {
+  "job_id": "SWEEP-2145",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2084.md",
+   "hq/lane_wakeup/Production/20261217-2139-resp.md",
+   "hq/team_ravi/production-20261217-2142__production__2142.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

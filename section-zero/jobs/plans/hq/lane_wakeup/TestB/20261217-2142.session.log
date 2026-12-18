@@ -1,0 +1,18 @@
+session_id: TestB-worker-20261217-2142-c41d
+21:42:48 step 1 RUN date; ls prev wake; cat OPS-LANE-WAKEUP v15
+21:42:48 step 1 EXIT 0 stamp 2142 free, prev 2138 paired, type v15 read
+21:42:48 step 2 RUN git fetch origin muse/sz-jobs (repo mirror)
+21:42:52 step 2 EXIT 0 fresh head b9a8fc03f
+21:42:52 step 3 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+21:42:52 step 3 EXIT 0 asks seen/open/lens captured
+21:43:01 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2142 --side ravi --claim
+21:43:07 step 4 EXIT 5 lane_wake output captured scratch/testb2142-wake.txt
+21:43:16 step 5 RUN mint_critique audit PDF-PANEL-IMAGE-U4S1P4-noema-CAL; read instance front matter
+21:43:42 step 5 EXIT 0 audit p3: paired inputs differ, STANDARDS sha differ, v9<current v11, source not sha-locked; partner ravi-CAL DONE v8, this PENDING v9
+21:43:42 DECIDE record critique pass4 flagged, no engine fix by worker (remint at v11 same-input is mint owner)
+21:43:42 step 6 RUN jobs.py critique PDF-PANEL-IMAGE-U4S1P4-noema-CAL --pass 4 --by TestB --side ravi --verdict flagged
+21:43:45 step 6 EXIT 0 critique pass4 flagged recorded or refused (see TLDR)
+21:44:19 step 7 RUN write TLDR 2142 + asks/lens lines
+21:44:19 step 7 EXIT 0 TLDR written
+21:44:25 step 8 RUN jobcommit TLDR-B2142 TLDR+session log
+21:44:26 step 8 EXIT 0 jobcommit queued TLDR-B2142
