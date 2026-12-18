@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-0659",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0659-resp.md",
+   "hq/lane_wakeup/Context/20261218-0659-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-0659.md",
+   "hq/lane_wakeup/Context/20261218-0659.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 64,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context 0659 wakeup picked none exit4"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0659",
+  "enqueued_at": 1797595288.662047
+ },
+ {
+  "job_id": "TLDR-0652a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/mint_critique.py"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint_critique C62: target_files must cover output deliverables (n-2857 LEGIBILITY U7 R39 hq_note omitted); planted selftest R39-shape flags, clean passes",
+  "enqueued_at": 1797595302.3479447
+ },
+ {
+  "job_id": "SWEEP-0704",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/team_ravi/testb-20261218-0700__testb__0700.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

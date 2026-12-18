@@ -815,6 +815,36 @@ def audit(iid, fm, cache, tv):
                 if _tm and _tm.group(1) != iid:
                     f.append(("C17", f"{_k} names foreign instance {_tm.group(1)} (run would seal against another copy)",
                               "retarget to this instance both copies, or remint"))
+    # C62 target_files covers every output deliverable (n-2857: LEGIBILITY
+    # U7 R39 both copies omitted deliverable hq_note <id>.files/submit.md
+    # from target_files; seal touches exactly target_files and the hq_note
+    # check reads that submit.md, yet audit p0 passed clean). Flag any
+    # deliverable path absent from target_files unless it is an input or a
+    # producer's file (in source, or under a foreign instance dir — gate /
+    # pdf_binding / font_binding checks read those, the run never writes
+    # them), or a directory covered by targets under it. A render_set dir
+    # (.../<id>/render) is covered by its render-<n>.png sibling targets.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        _tg62 = [str(v.get("path", "") if isinstance(v, dict) else v).strip()
+                 for v in fm.get("target_files") or []]
+        _src62 = {_src(s)[0] for s in fm.get("source") or []}
+        for _d62 in fm.get("deliverables") or []:
+            if not isinstance(_d62, dict):
+                continue
+            _dp = str(_d62.get("path") or "").strip().rstrip("/")
+            if not _dp or _dp in _tg62 or _dp in _src62:
+                continue
+            _fm62 = re.search(r"job_instances/([A-Za-z0-9-]+?)(?:\.md|\.files/|/|$)", _dp)
+            if _fm62 and _fm62.group(1) != iid:
+                continue   # producer/input file under a foreign instance
+            if any(_tg.startswith(_dp + "/") for _tg in _tg62):
+                continue   # directory deliverable covered by targets under it
+            if str(_d62.get("kind") or "") == "render_set" and \
+                    any(re.fullmatch(re.escape(_dp) + r"-\d+\.png", _tg) for _tg in _tg62):
+                continue   # render dir covered by render-<n>.png targets
+            f.append(("C62", f"deliverable {_d62.get('kind')} {_dp} not in target_files "
+                             "(seal touches exactly target_files; output would never land)",
+                      "delete both copies; remint with every deliverable path in target_files"))
     # C18 dependency graph is acyclic at this round (queueR406): C2 checks a
     # producer exists and is not dead, but a round depending on itself — or on
     # a producer that depends back on it — waits on its own output forever,
@@ -1946,6 +1976,35 @@ def selftest():
             chk(_nm, any(c == "C61" for c, *_ in a) == _want)
     finally:
         ROOT = _root0
+    # C62 plants (n-2857): R39 shape (hq_note submit.md omitted, render_set
+    # covered by render-<n>.png, pdf_binding on producer PDF exempt) flags
+    # once; clean shape with submit.md in target_files passes; a unit-dir
+    # output deliverable omitted from target_files flags too.
+    _c62 = {"type_id": "PDF-LEGIBILITY", "lifecycle": "HELD", "run_kind": "test",
+            "held_on": "PDF-ASSEMBLE-U7-ravi-REG7 DONE", "type_version": 17, "version": 17,
+            "objective": "x" * 50, "side": "ravi", "instance_id": "PDF-LEGIBILITY-U7-ravi-R39",
+            "source": [{"path": "plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf", "sha": ""}],
+            "target_files": ["plans/job_instances/PDF-LEGIBILITY-U7-ravi-R39.md",
+                             "plans/job_instances/PDF-LEGIBILITY-U7-ravi-R39/checklist.json",
+                             "plans/job_instances/PDF-LEGIBILITY-U7-ravi-R39/render-1.png"],
+            "deliverables": [
+                {"kind": "checklist", "path": "plans/job_instances/PDF-LEGIBILITY-U7-ravi-R39/checklist.json"},
+                {"kind": "pdf_binding", "path": "plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf"},
+                {"kind": "render_set", "path": "plans/job_instances/PDF-LEGIBILITY-U7-ravi-R39/render"},
+                {"kind": "hq_note", "path": "plans/job_instances/PDF-LEGIBILITY-U7-ravi-R39.files/submit.md"}]}
+    a = audit("PDF-LEGIBILITY-U7-ravi-R39", dict(_c62), {}, {"PDF-LEGIBILITY": 17})
+    chk("C62 R39 shape flags omitted hq_note once",
+        [c for c, *_ in a].count("C62") == 1 and any("submit.md" in m for c, m, *_ in a if c == "C62"))
+    _c62clean = dict(_c62, target_files=_c62["target_files"] +
+                     ["plans/job_instances/PDF-LEGIBILITY-U7-ravi-R39.files/submit.md"])
+    a = audit("PDF-LEGIBILITY-U7-ravi-R39", _c62clean, {}, {"PDF-LEGIBILITY": 17})
+    chk("C62 clean shape (submit.md targeted, render_set covered) passes",
+        not any(c == "C62" for c, *_ in a))
+    _c62unit = dict(_c62clean, deliverables=_c62["deliverables"] +
+                    [{"kind": "file", "path": "plans/context/units/unit-07/unit-07-raise10-ravi-r22.pdf"}])
+    a = audit("PDF-LEGIBILITY-U7-ravi-R39", _c62unit, {}, {"PDF-LEGIBILITY": 17})
+    chk("C62 unit-dir output omitted from target_files flagged",
+        any(c == "C62" for c, *_ in a))
     a = audit("R-ravi-R1", {"type_id": "PDF-ASSEMBLE", "lifecycle": "HELD", "run_kind": "test", "held_on": "",
                              "type_version": 12, "objective": "x" * 50, "caption_font": V44_FONT}, {}, tv)
     chk("C5 empty held_on", any(c == "C5" for c, *_ in a))

@@ -1,0 +1,17 @@
+session_id: ctx-worker-20261218-0659-3ed5f886
+06:59:24 step 1 RUN date; ls Context lane_wakeup tail; head OPS-LANE-WAKEUP.md; cat 0656 TLDR/resp + 0653 session log
+06:59:24 step 1 EXIT 0 type v15; previous 0656 picked none exit3 resp present, A-595/A-473 repeats
+06:59:51 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+06:59:54 step 2 EXIT 0 fresh head dc64da4fea batch 06:59:08: 3 jobs (+118 -15 lines, 10 files)
+07:00:00 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open --job sz-ctx-lane-tldr; lens --job sz-ctx-lane-tldr --next
+07:00:00 step 3 EXIT 0 asks seen/open/lens scratch ctx-0659-asks.txt
+07:00:14 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0659 --side ravi --claim
+07:00:27 step 4 EXIT 4 lane_wake claim scratch ctx-0659-lane_wake.txt
+07:00:36 step 5 RUN grep lifecycle census plans/job_instances/*.md; list SUBMITTED/IN_REVIEW/CLAIMABLE ids; ls 0656 resp
+07:00:36 step 5 EXIT 0 census scratch ctx-0659-census.txt
+07:00:50 step 6 DECIDE picked none exit4; reuse repeated A-595 MINT ask no duplicate add; census CLAIMABLE1(noema) SUBMITTED0 IN_REVIEW0 DONE741 HELD67
+07:00:50 step 6 EXIT 0 TLDR written 20261218-0659.md
+07:00:59 step 7 RUN parse OPS-LANE-WAKEUP deliverables by exact --- lines, run check1 report_file=20261218-0659.md
+07:00:59 step 7 EXIT 0 deliverable1 check
+07:01:23 step 8 RUN python3 plans/context/jobcommit.py TLDR-0659 "Context 0659 wakeup picked none exit4" --files plans/hq/lane_wakeup/Context/20261218-0659.md plans/hq/lane_wakeup/Context/20261218-0659.session.log plans/hq/asks.jsonl --author ravi
+07:01:28 step 8 EXIT 0 jobcommit TLDR-0659
