@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U4S1-noema-CAL2
 type_version: 18
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-DRAFT draft unit-04 S1 panels P1,P2,P3,P4 (B036,B036,B037,B037) from PDF-SEG-CONTEXT-U4S1-noema-CAL; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production):
   expected output is the same kind as approved Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster comic panels, hand-lettered speech balloons drawn on the art (no typed
@@ -227,13 +227,21 @@ history:
 - '2026-12-18T09:13:08+00:00 BLOCKED->CLAIMABLE attempt 3: blocked-clear 04:05 wake: reactivate per held_on diagnosis - different worker executes in same wake with lane_wake.py executed not read as text,
   never merge partial (draft.json/briefs absent at kill), inputs unchanged critique clean, pair ravi CAL2 DONE'
 - 2026-12-18T09:23:38+00:00 CLAIMABLE->CLAIMED by Learning-0407
-- '2026-12-18T10:08:09+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next0390 third claim expiry past kill_at, claimer Learning-0407 no seal, draft.json/briefs absent fresh head, never merge partial; cause claim-without-execution-session third time (Forward-1809, Forward-0045 lane_wake read-as-text, Learning-0407) despite BLOCKED held_on same-wake-execution condition, type/input not fault (pair ravi CAL2 DONE, critique clean, skill pinned); change BLOCKED escalated, reactivate only main-pipeline same-wake executing session, lane claims refused until picker executes lane_wake'
+- 2026-12-18T10:08:09+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next0390 third claim expiry past kill_at, claimer Learning-0407 no seal, draft.json/briefs absent fresh head, never merge partial; cause
+  claim-without-execution-session third time (Forward-1809, Forward-0045 lane_wake read-as-text, Learning-0407) despite BLOCKED held_on same-wake-execution condition, type/input not fault (pair ravi CAL2
+  DONE, critique clean, skill pinned); change BLOCKED escalated, reactivate only main-pipeline same-wake executing session, lane claims refused until picker executes lane_wake
 - '2026-12-18T10:08:09+00:00 KILLED->BLOCKED held_on ESCALATED third claim expiry: reactivate only main-pipeline same-wake executing session, never merge partial'
-- '2026-12-18T11:05:28+00:00 BLOCKED->CLAIMABLE inputs ready reactivate noema-pipeline-next0455 claim fields cleared held_on cleared, pair PDF-SEG-DRAFT-U4S1-ravi-CAL2 DONE, critique pass2 clean v18, source pins context/segments/transcript oid exact fresh STANDARDS.draft volatile repin 639904e5b24e->0223e06ee19c, skill_sha ebec009fc4c8 injected-body verified recomputed equal both copies, targets absent fresh; change main-pipeline same-wake executing session next unit, lane claims refused, never merge partial (third claim expiry Learning-0407, no seal)'
+- 2026-12-18T11:05:28+00:00 BLOCKED->CLAIMABLE inputs ready reactivate noema-pipeline-next0455 claim fields cleared held_on cleared, pair PDF-SEG-DRAFT-U4S1-ravi-CAL2 DONE, critique pass2 clean v18, source
+  pins context/segments/transcript oid exact fresh STANDARDS.draft volatile repin 639904e5b24e->0223e06ee19c, skill_sha ebec009fc4c8 injected-body verified recomputed equal both copies, targets absent fresh;
+  change main-pipeline same-wake executing session next unit, lane claims refused, never merge partial (third claim expiry Learning-0407, no seal)
 - 2026-12-18T11:09:27+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0460 main-pipeline same-wake executing session
 - 2026-12-18T11:09:27+00:00 CLAIMED->RUNNING
 - 2026-12-18T11:09:27+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2/draft.json
-- 2026-12-18T11:13:09+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0465 non-maker, seal sampled 5 claims 0 wrong: pair ravi-CAL2 DONE side-specific calibration input by design C3; draft panels P1-P4 beats B036/B036/B037/B037 equal segments_file S1, balloons 1/1/1/2 verbatim locked transcript naming own panel; readouts Size History [6, 2] / [6, 2, 0] / [6, 2, 3] and SPEED up carried in axis_labels none dropped; purpose verbatim context pack carried in panel_brief; brief/prompt files carry panel_id, brief, effect, exact no-text and no-axis-labels lines
+- ? 2026-12-18T11:13:09+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0465 non-maker, seal sampled 5 claims 0 wrong
+  : pair ravi-CAL2 DONE side-specific calibration input by design C3; draft panels P1-P4 beats B036/B036/B037/B037 equal segments_file S1, balloons 1/1/1/2 verbatim locked transcript naming own panel; readouts
+    Size History [6, 2] / [6, 2, 0] / [6, 2, 3] and SPEED up carried in axis_labels none dropped; purpose verbatim context pack carried in panel_brief; brief/prompt files carry panel_id, brief, effect,
+    exact no-text and no-axis-labels lines
+- 2026-12-18T11:17:19+00:00 IN_REVIEW->DONE
 attempt_history:
 - id: PDF-SEG-DRAFT-U4S1-noema-CAL2
   by: Forward-0045
@@ -256,12 +264,24 @@ seal_output: plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2/draft.json
 side_review:
   by: noema-pipeline-next0465
   verdict: 'yes'
-  evidence: pair ravi-CAL2 DONE side-specific calibration input by design C3; draft panels P1-P4 beats B036/B036/B037/B037 equal segments_file S1, balloons 1/1/1/2 verbatim locked transcript naming own panel; readouts Size History [6, 2] / [6, 2, 0] / [6, 2, 3] and SPEED up carried in axis_labels none dropped; purpose verbatim context pack carried in panel_brief; brief/prompt files carry panel_id, brief, effect, exact no-text and no-axis-labels lines
+  evidence: pair ravi-CAL2 DONE side-specific calibration input by design C3; draft panels P1-P4 beats B036/B036/B037/B037 equal segments_file S1, balloons 1/1/1/2 verbatim locked transcript naming own
+    panel; readouts Size History [6, 2] / [6, 2, 0] / [6, 2, 3] and SPEED up carried in axis_labels none dropped; purpose verbatim context pack carried in panel_brief; brief/prompt files carry panel_id,
+    brief, effect, exact no-text and no-axis-labels lines
   at: '2026-12-18T11:13:09+00:00'
 side_reviews:
 - by: noema-pipeline-next0465
   verdict: 'yes'
   at: '2026-12-18T11:13:09+00:00'
+reviewed_at: '2026-12-18T11:17:19+00:00'
+review_wait_minutes: 7.9
+review:
+  by: ravi-sprint0614
+  verdict: 'yes'
+  evidence: 'cross-review ravi-sprint0614: side_review yes noema-pipeline-next0465; pair ravi-CAL2 DONE cross-reviewed yes, side-specific calibration input by design C3 no star; panels P1-P4 balloons 1/1/1/2
+    axis readouts Size History [6,2]/[6,2,0]/[6,2,3] SPEED up present matching pair; run-checks panel_beat_map/balloons_verbatim/brief_files/hq_note exit0; balloons_effects_briefs check string itself shell-broken
+    (apostrophe in previous panel''?s? breaks quoting, exit2 both pair copies incl DONE ravi) - jq half exit0 true and python half True rerun separately, type check-string fault not deliverable; calibration
+    pass'
+  at: '2026-12-18T11:17:19+00:00'
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 

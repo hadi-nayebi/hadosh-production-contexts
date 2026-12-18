@@ -197,11 +197,17 @@ history:
   change'
 - 2026-12-17T07:31:41+00:00 CLAIMABLE->CLAIMED by Reviews-0208
 - 2026-12-17T08:42:34+00:00 CLAIMED->KILLED passed kill_at 2026-12-17T07:51:41+00:00 (20 min)
-- '2026-12-18T08:39:50+00:00 KILLED->CLAIMABLE inputs ready reactivate noema-pipeline-next0290 attempts 2->3 claim fields cleared, pair PDF-SEG-DRAFT-U7S1-ravi-REG1 DONE identical input_sha, skill_sha injected-body verified equal both copies, dep SEG-CONTEXT U7S1-ravi-R4 DONE, volatile STANDARDS.draft repin 443b3db78fb0->639904e5b24e; change named at kill: different worker claims within kill window, never merge partial (expired claim Reviews-0208, no seal)'
+- '2026-12-18T08:39:50+00:00 KILLED->CLAIMABLE inputs ready reactivate noema-pipeline-next0290 attempts 2->3 claim fields cleared, pair PDF-SEG-DRAFT-U7S1-ravi-REG1 DONE identical input_sha, skill_sha injected-body
+  verified equal both copies, dep SEG-CONTEXT U7S1-ravi-R4 DONE, volatile STANDARDS.draft repin 443b3db78fb0->639904e5b24e; change named at kill: different worker claims within kill window, never merge
+  partial (expired claim Reviews-0208, no seal)'
 - 2026-12-18T09:34:35+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0350
 - 2026-12-18T09:34:35+00:00 CLAIMED->RUNNING
 - 2026-12-18T09:34:35+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U7S1-noema-REG1/draft.json
-- 2026-12-18T11:15:52+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0470 non-maker, seal sampled 5 claims 0 wrong: pair ravi-REG1 DONE identical input_sha 20337a5f8bb6; draft panels P1/P2 beats B066/B067 equal segments_file S1, balloons 2/2 verbatim locked transcript naming own panel; axis_labels floor area + age both panels; purpose verbatim context pack carried in panel_brief; brief/prompt files carry panel_id, brief, effect, exact no-text and no-axis-labels lines
+- ? 2026-12-18T11:15:52+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0470 non-maker, seal sampled 5 claims 0 wrong
+  : pair ravi-REG1 DONE identical input_sha 20337a5f8bb6; draft panels P1/P2 beats B066/B067 equal segments_file S1, balloons 2/2 verbatim locked transcript naming own panel; axis_labels floor area + age
+    both panels; purpose verbatim context pack carried in panel_brief; brief/prompt files carry panel_id, brief, effect, exact no-text and no-axis-labels lines
+- '2026-12-18T11:18:28+00:00 IN_REVIEW->IN_REVIEW review reassigned ravi-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-18T09:34:35+00:00, age 104m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 run_by_other_side: ravi-Production after 50m claim deadline
 paired_makers:
 - Production
@@ -235,7 +241,8 @@ seal_output: plans/job_instances/PDF-SEG-DRAFT-U7S1-noema-REG1/draft.json
 side_review:
   by: noema-pipeline-next0470
   verdict: 'yes'
-  evidence: pair ravi-REG1 DONE identical input_sha 20337a5f8bb6; draft panels P1/P2 beats B066/B067 equal segments_file S1, balloons 2/2 verbatim locked transcript naming own panel; axis_labels floor area + age both panels; purpose verbatim context pack carried in panel_brief; brief/prompt files carry panel_id, brief, effect, exact no-text and no-axis-labels lines
+  evidence: pair ravi-REG1 DONE identical input_sha 20337a5f8bb6; draft panels P1/P2 beats B066/B067 equal segments_file S1, balloons 2/2 verbatim locked transcript naming own panel; axis_labels floor area
+    + age both panels; purpose verbatim context pack carried in panel_brief; brief/prompt files carry panel_id, brief, effect, exact no-text and no-axis-labels lines
   at: '2026-12-18T11:15:52+00:00'
 side_reviews:
 - by: noema-pipeline-next0470
@@ -247,8 +254,13 @@ critique:
   by: Production
   at: '2026-12-18T08:42:50+00:00'
   verdict: flagged
-  note: 'Production 0340 pass1: audit C3 pair ravi-REG1 DONE pins STANDARDS.draft.json adc2efa6 vs noema 639904e5 (not same input; 03:39Z reactivate repinned only noema copy), C9 pinned v18 < current v19 (objective says current v18), C45 minted_by/writer None so pass2 non-minting cannot bind; context/segments/transcript shas match pair, dep SEG-CONTEXT-U7S1-ravi-R4 DONE, held_on empty exact'
+  note: 'Production 0340 pass1: audit C3 pair ravi-REG1 DONE pins STANDARDS.draft.json adc2efa6 vs noema 639904e5 (not same input; 03:39Z reactivate repinned only noema copy), C9 pinned v18 < current v19
+    (objective says current v18), C45 minted_by/writer None so pass2 non-minting cannot bind; context/segments/transcript shas match pair, dep SEG-CONTEXT-U7S1-ravi-R4 DONE, held_on empty exact'
   side: ravi
+reassigned_from: ravi-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-18T09:34:35+00:00, age 104m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-18T11:18:28+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

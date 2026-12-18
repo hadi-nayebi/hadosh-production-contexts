@@ -29,3 +29,6 @@ Context 1952 balloons_effects_briefs exit 2 shell quoting in type v18 semantics 
 - check2 balloons_effects_briefs verbatim shell quoting apostrophe A-148 | L×I=6
 - check2 balloons_effects_briefs verbatim shell quoting A-148 | L×I=6
 - check2 balloons_effects_briefs verbatim shell quoting A-148 | L×I=6
+
+- check apostrophe shell syntax | L×I=4
+- balloons_effects_briefs check shell syntax error A-148 | L×I=6 (Context 0614)
