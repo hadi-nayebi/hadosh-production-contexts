@@ -1,0 +1,11 @@
+session_id: prod-worker-20261217-2049-e6152ba8
+20:49:22 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + asks seen/open/lens + prev 2043 pair
+20:49:22 step 1 EXIT 0 fresh head 2bec7f1ab, 47 open asks, lens allocation, prev resp present
+20:49:29 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2049 --side ravi --run-kind production --claim
+20:49:35 step 2 EXIT 4 kill-scan undecided OPS-LANE-RESPOND-noema-R12: side=noema scanner side=ravi past kill_at 2026-12-17T23:46:28+00:00 — owner side kills its own (r-1294) kill-scan undecided OPS-LANE-RESPOND-noema-R13
+20:50:39 step 3 RUN verify review-owed + blocked-own front matter + PIPELINE coverage
+20:50:39 step 3 EXIT 0 4 SUBMITTED noema cross-review owed, 2 BLOCKED own, production queued 0 claimable 0
+20:50:39 DECIDE picked none exit4 is not idle: cross-review stream 5 is the work, PART B stamps; no new MINT ask, production caught up, graduation/cross-review is bottleneck
+20:50:49 step 4 RUN write TLDR 20261217-2049.md with asks/lens/streams
+20:50:49 step 4 EXIT 0 picked none shape, checks 1/1, 47 asks re-printed
+20:50:49 step 5 RUN python3 plans/context/jobcommit.py TLDR-P2049 wakeup --files TLDR session-log asks.jsonl --author ravi

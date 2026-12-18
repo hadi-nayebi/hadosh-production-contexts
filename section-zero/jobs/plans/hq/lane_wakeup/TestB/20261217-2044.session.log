@@ -1,0 +1,17 @@
+session_id: TestB-worker-20261217-2044-172691e6
+20:44:07 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + previous 2038 TLDR (resp pending)
+20:44:10 step 1 EXIT 0 fresh head fetched, previous 2038 resp not yet present (resp-debt)
+20:44:17 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2044 --side ravi --claim
+20:44:33 step 2 EXIT 0 CLAIMED PDF-FRESH-CHECK-U14-ravi-R100, resp-debt 2, kill-scan 12 noema undecided
+20:44:33 step 3 RUN read instructions file 746 lines + history files
+20:46:58 step 3 EXIT 0 history 6 files read, shas all match pins, blind gate exit1 chain_makers omits Context-W101634,Production-1851, PDF 4pp 10 panels rendered and viewed
+20:46:58 DECIDE judge fully anyway (report/status/note can pass, seal BLOCKED on blind gate, never hand-edit chain_makers); P5 caption omits B106.4 first sentence, P6 no transformers name, P9 no Chapter One card
+20:48:51 step 4 RUN write fresh_check + fresh_status + submit, run report/status/note checks verbatim
+20:49:16 step 4 EXIT 0 report/status/note exit0, done 0.593, blind exit1 so checks 3/4
+20:49:16 step 5 RUN asks.py seen/open/lens + owed review counts
+20:49:45 step 5 EXIT 0 asks open 67 lines, lens allocation, A-493 repeat covers stale chain_makers
+20:49:45 step 6 RUN python3 plans/core/jobs/jobs.py state PDF-FRESH-CHECK-U14-ravi-R100 BLOCKED --note blind gate exit1 chain_makers omits Context-W101634,Production-1851; report/status/note exit0 done 0.593
+20:50:26 step 6 EXIT 0 BLOCKED sealed, ENG-state-20494682 queued
+20:50:26 BLOCKED blind gate chain_makers omits Context-W101634,Production-1851 (mint fault, A-493 repeat)
+20:50:26 step 7 RUN write TLDR 20261217-2044.md + jobcommit TLDR-B2044
+20:50:37 step 7 EXIT 0 TLDR written, jobcommit TLDR-B2044 queued

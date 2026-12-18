@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "LIAISON-2043",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/team_ravi/liaison-20261217-2048-2__liaison__2048.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 20:43 brief n-2704..n-2716 + end-of-run",
+  "enqueued_at": 1797558530.9683318
+ },
+ {
+  "job_id": "TLDR-B2044",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-2044.md",
+   "hq/lane_wakeup/TestB/20261217-2044.session.log",
+   "job_instances/PDF-FRESH-CHECK-U14-ravi-R100.files/submit.md",
+   "job_instances/PDF-FRESH-CHECK-U14-ravi-R100/fresh_check_bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2.md",
+   "job_instances/PDF-FRESH-CHECK-U14-ravi-R100/fresh_status_bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2.json"
+  ],
+  "deletes": [],
+  "lines_added": 136,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2044 PDF-FRESH-CHECK-U14-ravi-R100 BLOCKED blind gate, done 0.593",
+  "enqueued_at": 1797558637.9169023
+ },
+ {
+  "job_id": "TLDR-P2049",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2049.md",
+   "hq/lane_wakeup/Production/20261217-2049.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 2049 picked none exit4, 4 cross-reviews owed",
+  "enqueued_at": 1797558650.7533002
+ },
+ {
+  "job_id": "SWEEP-2051",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2043-resp.md",
+   "hq/team_ravi/production-20261217-2048__production__2048.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
