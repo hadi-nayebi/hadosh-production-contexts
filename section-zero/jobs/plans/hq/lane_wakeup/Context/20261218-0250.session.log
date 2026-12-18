@@ -1,0 +1,22 @@
+session_id: ctx-worker-fa68b457-0250
+02:50:49 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0250 --side ravi --claim
+02:50:57 step 1 EXIT 0 claim output in scratch
+02:51:07 step 2 RUN read instance + history files
+02:51:07 step 2 EXIT 0 instance+history read
+02:51:19 step 3 RUN pdffonts/pdfinfo/sha + prior checklist format
+02:51:19 step 3 EXIT 0 fonts/pages measured
+02:51:28 step 4 RUN extract text font sizes + render 400px
+02:51:29 step 4 EXIT 0 renders done
+02:51:46 step 5 RUN measure Tf sizes via stream decompress + bbox
+02:51:46 step 5 EXIT 0 Tf sizes measured
+02:52:05 step 6 RUN write checklist.json + submit.md
+02:52:05 step 6 EXIT 0 checklist+submit written
+02:52:09 step 7 RUN jobs.py run-checks PDF-LEGIBILITY-U13-pool-PROD
+02:52:10 step 7 EXIT 0 run-checks
+02:52:16 step 8 RUN asks seen/open/lens + owed-review scan
+02:52:16 step 8 EXIT 0 asks+scan
+02:52:37 step 9 RUN jobs.py seal PDF-LEGIBILITY-U13-pool-PROD --by Context-0250
+02:52:38 step 9 EXIT 0 seal
+02:53:10 DECIDE verdict pass all 17: caption 12pt PatrickHand 8.06px@400 normalised 21.77 vs min 9 V43, no banned font, renders read clear
+02:53:31 step 10 RUN jobcommit TLDR-0250
+02:53:32 step 10 EXIT 0 jobcommit

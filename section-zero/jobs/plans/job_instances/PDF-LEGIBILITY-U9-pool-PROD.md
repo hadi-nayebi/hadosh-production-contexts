@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U9-pool-PROD
 type_version: 17
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Production PDF-LEGIBILITY v17 (graduated 5/5, one shared pool, either side claims): judge unit-09 blind V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf (sha256 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71)
   at phone size; production verdict bound to checklist for the unit-09 RAISE10/STAMP80 chain (test round PDF-LEGIBILITY-U9-ravi-R34 passed fail_count 0 on this sha, production pool instance owed per PIPELINE
@@ -249,9 +249,18 @@ history:
 - 2026-12-18T07:48:47+00:00 CLAIMABLE->CLAIMED by TestB-0246
 - 2026-12-18T07:51:47+00:00 CLAIMED->RUNNING
 - 2026-12-18T07:51:47+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U9-pool-PROD/checklist.json
+- 2026-12-18T07:54:08+00:00 SUBMITTED->IN_REVIEW by TestB-agent
+- 2026-12-18T07:54:08+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-18T08:08:47+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 seal_output: plans/job_instances/PDF-LEGIBILITY-U9-pool-PROD/checklist.json
+reviewed_at: '2026-12-18T07:54:08+00:00'
+review_wait_minutes: 2.4
+review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: checks 6/6 11/11 panels V43 pass caption 8.06
+  at: '2026-12-18T07:54:08+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
