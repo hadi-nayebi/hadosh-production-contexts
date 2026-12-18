@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U9-noema-R28
 type_version: 13
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R28 v13, noema side, unit-09: independently score the v15 blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf (sha256 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71)
   produced by DONE PDF-ASSEMBLE-U9-ravi-REG6 (cover score/changes/gaps withheld, pdf_checks assembled --refuse-maker-score PASS, fonts PatrickHand-Regular only) against transcript and standards; first blind-eligible
@@ -114,13 +114,14 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: noema-pipeline-next2225
+claimed_at: '2026-12-18T03:19:22+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T03:19:22+00:00'
+own_minutes: 10
+seal_output: plans/job_instances/PDF-FRESH-CHECK-U9-noema-R28/fresh_check_77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71.md
 attempts: 0
 side: noema
 run_kind: test
@@ -171,6 +172,8 @@ critique:
 history:
 - 2026-12-18T03:02:50+00:00 PLANNED->PENDING minted
 - 2026-12-18T03:14:14+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next2220
+- 2026-12-18T03:19:22+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next2225 (pri1 blind star-pair copy, checker not in chain_makers; no movable Ravi seal, SEG-IMAGE U7S2/U7S3 REG4 pairs already DONE)
+- 2026-12-18T03:19:22+00:00 CLAIMED->SUBMITTED output fresh_check_77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71.md done 0.719 (standards 11 pass 9 fail 48 N/A, panels 12 pass 0 fail, report+note checks PASS locally, status done 23/32 weight1 verified)
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
