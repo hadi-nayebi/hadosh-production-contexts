@@ -1,0 +1,20 @@
+session_id: prod-20261218-1244-c7a91e04
+12:44:38 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?
+12:44:40 step 1 EXIT 0 fetch_exit:0 
+12:44:40 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+12:44:41 step 2 EXIT 0 seen 
+12:44:41 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+12:44:41 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+12:44:41 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+12:44:41 step 4 EXIT 0 production 
+12:44:47 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1244 --side ravi --run-kind production --claim
+12:44:54 step 5 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent
+12:45:06 step 6 RUN python3 census production/review/pass2 states
+12:45:06 step 6 EXIT 0 production census {};;
+12:45:19 step 7 RUN grep lifecycle/side/run_kind R15/R13/R50 + production CLAIMABLE/SUBMITTED census
+12:45:19 step 7 EXIT 0 R15/R13/R50 states + production census read
+12:45:19 DECIDE picked none exit4, no ravi production/review owed per census; caught up, capacity to graduation; no MINT ask
+12:45:40 DECIDE critique1 shape: picked-none stamps none/none, checks 1/1, queued TLDR-P1244, bound lines once
+12:45:40 DECIDE critique2 facts: exit4 skipped only noema-R15; production DONE266 HELD37 claimable0 submitted0; R50 both DONE now; no new ask, A-949 already covers R15/R13/resp-debt
+12:45:40 step 8 RUN python3 plans/context/jobcommit.py TLDR-P1244 Production-1244-wakeup --files plans/hq/lane_wakeup/Production/20261218-1244.md plans/hq/lane_wakeup/Production/20261218-1244.session.log --author ravi
+12:45:41 step 8 EXIT 0 2026-12-18 12:45:41 QUEUED TLDR-P1244 catalog/done (rowless): Production 1244 wakeup picked none caught up (2 files, depth 4) 

@@ -1,0 +1,92 @@
+[
+ {
+  "job_id": "TLDR-B1244",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1244.md",
+   "hq/lane_wakeup/TestB/20261218-1244.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1244 wakeup picked none exit4",
+  "enqueued_at": 1797615917.2058966
+ },
+ {
+  "job_id": "DASH-1245",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2251.lock",
+   "hq/inbox_ravi/r-2251.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "dashboard 12:31 peer audit r-2251",
+  "enqueued_at": 1797615934.5606477
+ },
+ {
+  "job_id": "TLDR-1245",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1244-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1244-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1244 accept",
+  "enqueued_at": 1797615939.0712845
+ },
+ {
+  "job_id": "TLDR-P1244",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1244.md",
+   "hq/lane_wakeup/Production/20261218-1244.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1244 wakeup picked none caught up",
+  "enqueued_at": 1797615941.918232
+ },
+ {
+  "job_id": "SWEEP-1246",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1229-resp.md",
+   "hq/team_ravi/context-20261218-1243-2__context__1243.md",
+   "hq/team_ravi/context-20261218-1243-3__context__1243.md",
+   "hq/team_ravi/context-20261218-1244__context__1244.md",
+   "hq/team_ravi/testb-20261218-1244__testb__1244.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 72,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
