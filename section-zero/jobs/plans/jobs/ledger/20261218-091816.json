@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-P0913",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0913.md",
+   "hq/lane_wakeup/Production/20261218-0913.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 71,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production wakeup 0913 picked none caught up",
+  "enqueued_at": 1797603402.524909
+ },
+ {
+  "job_id": "SYNC-MERGE-0918",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73881.md",
+   "jobs/ctx/73928.md",
+   "jobs/ctx/73975.md",
+   "jobs/ctx/74022.md",
+   "jobs/ctx/74069.md",
+   "jobs/ctx/74163.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 23,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0918",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-0915__testb__0915.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
