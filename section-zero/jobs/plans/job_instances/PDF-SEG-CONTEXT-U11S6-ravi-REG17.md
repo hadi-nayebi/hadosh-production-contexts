@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S6-ravi-REG17
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG17 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-11 S6 (single panel P14, beat B098.3) from DONE PDF-SEGMENT-U11-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-11 S6 (earlier unit-11: S3 REG9, S5 REG16). Owed work: production
@@ -106,8 +106,8 @@ redo_of: ''
 deadline: ''
 claimed_by: TestB-0414
 claimed_at: '2026-12-18T09:14:26+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T09:16:30+00:00'
+own_minutes: 2.1
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -158,9 +158,12 @@ history:
 - 2026-12-18T08:58:08+00:00 PLANNED->PENDING minted
 - 2026-12-18T09:12:41+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0330
 - 2026-12-18T09:14:26+00:00 CLAIMABLE->CLAIMED by TestB-0414
+- 2026-12-18T09:16:30+00:00 CLAIMED->RUNNING
+- 2026-12-18T09:16:30+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U11S6-ravi-REG17/context_pack.md
 maker_run: ''
 held_since: ''
 kill_at: '2026-12-18T09:34:26+00:00'
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U11S6-ravi-REG17/context_pack.md
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

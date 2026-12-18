@@ -1,0 +1,17 @@
+unit: unit-11
+segment: S6
+segment_index: 6
+carry_in: unit-11/S5 a prompt is a direction in the context window, one more piece points the whole window somewhere new, and steering is promised for later in the series
+standards: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44
+- Purpose: close the unit on the catch in adding, that the same word does not always point the same way, so the direction story ends on its limit rather than on the steering promise cite: section-zero/jobs/plans/context/units/unit-11/TRANSCRIPT_LOCKED.md @3f6aafdb166f1e8d6c94265f5cf34862fdfb8326
+- S6 is the closing segment, index 6 of 6, with the single panel P14 holding the single beat B098.3 and no consolidations, so the unit ends on one panel and no lead-out segment or extra panel is invented cite: section-zero/jobs/plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json @3f6aafdb166f1e8d6c94265f5cf34862fdfb8326
+- Carry-in from S5: B098.1 narration verbatim: "Add one more piece, and the whole window points somewhere new. That's how a prompt changes what the model does." cite: section-zero/jobs/plans/context/units/unit-11/TRANSCRIPT_LOCKED.md @3f6aafdb166f1e8d6c94265f5cf34862fdfb8326
+- Carry-in from S5: B098.2 narration verbatim: "Later in this series, we'll see how far that steering can go." cite: section-zero/jobs/plans/context/units/unit-11/TRANSCRIPT_LOCKED.md @3f6aafdb166f1e8d6c94265f5cf34862fdfb8326
+- Panel P14 narration B098.3 verbatim: "But adding has a catch. The same word doesn't always point the same way." cite: section-zero/jobs/plans/context/units/unit-11/TRANSCRIPT_LOCKED.md @3f6aafdb166f1e8d6c94265f5cf34862fdfb8326
+- Panel P14 visual note B098.3: hold, pointing on to Unit 12 (attention, bank), recorded in the transcript as a hold note and not drawn as a further segment or panel in this unit cite: section-zero/jobs/plans/context/units/unit-11/TRANSCRIPT_LOCKED.md @3f6aafdb166f1e8d6c94265f5cf34862fdfb8326
+- T1: all 14 unit transcripts are locked; changes enter only as A/B alternates and never block building, so the B098.3 words above are copied, never reworded cite: section-zero/jobs/plans/context/STANDARDS.draft.json @3f6aafdb166f1e8d6c94265f5cf34862fdfb8326
+- T2: narration adds meaning and the picture carries motion; recall phrases echo the earlier exact wording, so "point the same way" keeps the unit direction wording cite: section-zero/jobs/plans/context/STANDARDS.draft.json @3f6aafdb166f1e8d6c94265f5cf34862fdfb8326
+- V5: PDF panels use one generated comic/collage image style from one stable prompt; lettering is handwritten dyslexia-friendly, toned down, at most two balloons, never covering the picture cite: section-zero/jobs/plans/context/STANDARDS.draft.json @3f6aafdb166f1e8d6c94265f5cf34862fdfb8326
+- V7: unit PDF pages use a 2x2 grid, at most 4 panels per page cite: section-zero/jobs/plans/context/STANDARDS.draft.json @3f6aafdb166f1e8d6c94265f5cf34862fdfb8326
+- V41: unit-11 style category is COMPUTER SPACE cite: section-zero/jobs/plans/context/STANDARDS.draft.json @3f6aafdb166f1e8d6c94265f5cf34862fdfb8326
+- V44: typed lettering in an assembled unit PDF uses the approved Unit 1 hand-lettering font PatrickHand-Regular, embedded and subset; default sans is never the lettering font cite: section-zero/jobs/plans/context/STANDARDS.draft.json @3f6aafdb166f1e8d6c94265f5cf34862fdfb8326

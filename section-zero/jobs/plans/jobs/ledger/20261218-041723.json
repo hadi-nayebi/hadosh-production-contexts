@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-0411b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0411-resp.md",
+   "hq/lane_wakeup/Context/20261218-0411-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0411 resp",
+  "enqueued_at": 1797585369.1859567
+ },
+ {
+  "job_id": "ENG-seal-04163019",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S6-ravi-REG17.files/submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U11S6-ravi-REG17.md",
+   "job_instances/PDF-SEG-CONTEXT-U11S6-ravi-REG17/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-CONTEXT-U11S6-ravi-REG17, context_pack, submit",
+  "enqueued_at": 1797585391.435365
+ }
+]
