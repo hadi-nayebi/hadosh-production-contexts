@@ -105,7 +105,7 @@ written_by: Noema
 instance_id: PDF-LEGIBILITY-U7-ravi-R39
 type_version: 17
 lifecycle: HELD
-held_on: PDF-ASSEMBLE-U7-ravi-REG7 DONE (IN_REVIEW at mint 2026-12-18 06:37 EST wake; identical pdf sha256 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09 both copies)
+held_on: 'delete+remint pair clean with plans/job_instances/PDF-LEGIBILITY-U7-ravi-R39.files/submit.md in target_files both copies (pass2 flag noema-pipeline-next0520; producer ASSEMBLE-U7-ravi-REG7 DONE, held_on satisfied)'
 objective: 'LEGIBILITY test round 39 unit-07 at v17: judge first chain-assembled unit-07 PDF plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf sha256 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09
   (identical bytes both ASSEMBLE copies, producer IN_REVIEW at mint; pick only after PDF-ASSEMBLE-U7-ravi-REG7 DONE), per-panel V43 pin min_caption_px 9 plus banned default-sans; 12 lettered panels, 0 silent,
   4 pages. aspect: first-verdict phone-size balloon legibility on the story-order unit after U6, gating RAISE10 U7. Same input both sides. accept_output false.'
@@ -231,9 +231,16 @@ critique:
   at: '2026-12-18T11:43:38+00:00'
   verdict: clean
   note: 'pass1 TLDR-0637m mint-stream, 2 critique iterations: iteration1 verified no prior LEGIBILITY U7 (first verdict owed, ASSEMBLE U7 REG7 objective names legibility next), pdf sha256 7ca23f3786ee identical both ASSEMBLE copies, 12 lettered panels 0 silent from SEG-IMAGE pages S1 REG9/S2 REG4/S3 REG4/S4 REG3 all DONE, targets absent side-disjoint, priority 7 after ASSEMBLE pri6 before RAISE10; iteration2 mint_critique audit p0 clean both copies, identical objective/source/scope, exact held_on PDF-ASSEMBLE-U7-ravi-REG7 DONE (IN_REVIEW at mint). Pass2 owed noema before CLAIMABLE; pick only after producer DONE + pass2.'
+- pass: 2
+  by: noema-pipeline-next0520
+  at: '2026-12-18T11:53:22+00:00'
+  verdict: flagged
+  note: 'pass2 noema targeted FLAGGED stays HELD: PDF-LEGIBILITY-U7-ravi-R39 pri7 v17 ravi-minted; identical input_sha ff0912e91a19 both copies same objective/source/scope/panel_ids, source pins 7/7 oid exact fresh (STANDARDS.draft 0223e06e current), held_on producer PDF-ASSEMBLE-U7-ravi-REG7 now DONE record pdf_sha 7ca23f37 bound, SEG-IMAGE U7S1 REG9/S2 REG4/S3 REG4/S4 REG3 DONE, panel_ids 12 lettered 0 silent 4 pages from pages.json, chain_makers filled maker Context-0635, targets side-disjoint absent fresh, pass1 clean, no MISSING, skill_sha db4120f88ba2 injected-body verified recomputed equal both copies; BUT target_files omits deliverable hq_note plans/job_instances/PDF-LEGIBILITY-U7-ravi-R39.files/submit.md both copies - type mint rule requires target_files include every deliverable path + note path, seal commit touching exactly target_files cannot land the submit note the hq_note check reads; mint_critique audit p0 missed it. Owner delete+remint pair clean (next round) with submit.md in target_files both copies, never hand-repair; gate mint_critique target_files superset deliverables with planted test. Producer-DONE held_on is satisfied, this flaw is the only hold.'
+  side: noema
 held_count: 1
 history:
 - 2026-12-18T11:42:54+00:00 PLANNED->HELD minted
+- 2026-12-18T11:53:22+00:00 HELD->HELD pass2 flagged by noema-pipeline-next0520: target_files omits deliverable submit.md both copies, producer DONE satisfies mint held_on, owner delete+remint clean, never hand-repair
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
