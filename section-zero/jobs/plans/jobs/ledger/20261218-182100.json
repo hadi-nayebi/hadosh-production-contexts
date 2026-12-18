@@ -1,0 +1,43 @@
+[
+ {
+  "job_id": "TLDR-B1747r",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "jobs/ctx/TLDR-B1747r.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 1747 resp accept pass picked none",
+  "enqueued_at": 1797634891.5889788
+ },
+ {
+  "job_id": "SWEEP-1820",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2312.md",
+   "hq/inbox_ravi/r-2313.md",
+   "hq/lane_wakeup/Context/20261218-1752-resp.md",
+   "hq/lane_wakeup/Context/20261218-1752.md",
+   "hq/lane_wakeup/Production/20261218-1805-resp.md",
+   "hq/lane_wakeup/Production/20261218-1805.md",
+   "hq/lane_wakeup/TestB/20261218-1804.md",
+   "hq/team_ravi/context-20261218-1808__context__1808.md",
+   "hq/team_ravi/production-20261218-1814__production__1814.md",
+   "hq/team_ravi/testb-20261218-1813__testb__1813.md"
+  ],
+  "deletes": [],
+  "lines_added": 151,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]
