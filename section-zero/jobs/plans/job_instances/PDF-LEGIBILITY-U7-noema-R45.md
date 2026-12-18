@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U7-noema-R45
 type_version: 17
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY test round 45 unit-07 at v17: judge RAISE10-raised PDF plans/context/units/unit-07/unit-07-raise10-ravi-r23.pdf sha256 7753d78efebec60ffff899f33b5f79e3f796c5c15dac1cb6bbe3f093afa8756a,
   produced by DONE PDF-RAISE10-U7-ravi-R23; per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 12 lettered panels, 0 silent, 4 pages, PatrickHand-Regular only. Aspect: post-raise smallest
@@ -157,10 +157,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: noema-pipeline-next0630
+claimed_at: '2026-12-18T13:55:44+00:00'
+done_at: '2026-12-18T13:55:44+00:00'
+own_minutes: 8
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -244,7 +244,11 @@ critique:
 history:
 - 2026-12-18T13:40:45+00:00 PLANNED->PENDING minted
 - 2026-12-18T13:52:50+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0625
+- '2026-12-18T13:55:44+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0630 fresh head 14cd3f63 scan 344 recent-round (1098 instances) movable Ravi seal 0 ravi no-side_review 1 LEGIBILITY-U9-ravi-R43 SUBMITTED pri2 not stamped PENDING LEGIBILITY U6 R46 pair pri1 CLAIMABLE LEGIBILITY U7 R45 pair pri2 CLAIMED 0, skill injected-body verified, sources 7/7 oid exact fresh, pair ravi identical input_sha not duplicated'
+- '2026-12-18T13:55:44+00:00 CLAIMED->RUNNING renders 4 pages width400 read cold cover score withheld captions legible phone size'
+- '2026-12-18T13:55:44+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U7-noema-R45/checklist.json 12/12 pass fail_count 0 verdict pass caption_px 8.06 normalised 21.77 vs V43 min 9 sole PatrickHand-Regular embedded subset pdf_sha 7753d78efebec60ffff899f33b5f79e3f796c5c15dac1cb6bbe3f093afa8756a'
 held_since: ''
+seal_output: plans/job_instances/PDF-LEGIBILITY-U7-noema-R45/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
