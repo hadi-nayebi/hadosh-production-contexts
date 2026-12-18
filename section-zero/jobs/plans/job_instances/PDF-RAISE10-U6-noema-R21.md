@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U6-noema-R21
 type_version: 10
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R21 PDF-RAISE10 v10 (accept_output false): raise unit-06 V44 blind assembled PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf (sha256 a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8,
   PatrickHand-only, cover score withheld) honestly by >= min(pdf_raise_min 5, 79 - work) = 4.65 using consolidation plans/context/units/unit-06/consolidation_v5.json (gate work 74.35 excl reserved fresh_check/approval,
@@ -216,8 +216,18 @@ history:
 - '2026-12-18T11:20:34+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0475 fresh head 966cef7c scan 323 recent-round (1075 instances) movable Ravi seal 0 PENDING 0 CLAIMABLE noema only this pri8, skill injected-body verified, sources 12/12 oid exact fresh, pair ravi CLAIMABLE identical input_sha not duplicated'
 - '2026-12-18T11:20:34+00:00 CLAIMED->RUNNING raise unit-06 description p2 movement footers, clock p3 one-clock footers, comic p4 style footers, cover withheld p1; rise 4.65 cap-landing'
 - '2026-12-18T11:20:34+00:00 RUNNING->SUBMITTED output plans/context/units/unit-06/unit-06-raise10-noema-r21.pdf pdf_sha e3d9d7a3d4b7fe43bb491d74752c5446e919449e936bad3e84e57386b78751ba score_rise 4.65 checks score/changes/note PASS locally renders read cold sole PatrickHand-Regular'
+- 2026-12-18T11:23:18+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0480 non-maker, seal sampled 5 claims 0 wrong renders cold: pair ravi-R21 identical input_sha b68ea6a8; submit score_rise 4.65 recomputed description 0.93->0.98 x15 + clock 0.9->0.96 x10 + comic 0.76->0.98 x15 cap-landing work 74.35->79 reserved fresh_check/approval unchanged; raise file 3 change lines pages 2 description / 3 clock / 4 comic; pdf blob sha256 e3d9d7a3 1134768 bytes 4 pages sole PatrickHand-Regular embedded subset, build log new_pdf_sha bound; renders viewed cold cover score withheld, p2 description movement footers, p3 one-clock footers marking untaken slot beat estimated, p4 comic style footers one stable style straight arrows no per-panel restyle
 held_since: ''
 seal_output: plans/context/units/unit-06/unit-06-raise10-noema-r21.pdf
+side_review:
+  by: noema-pipeline-next0480
+  verdict: 'yes'
+  evidence: pair ravi-R21 identical input_sha b68ea6a8; submit score_rise 4.65 recomputed description 0.93->0.98 x15 + clock 0.9->0.96 x10 + comic 0.76->0.98 x15 cap-landing work 74.35->79 reserved fresh_check/approval unchanged; raise file 3 change lines pages 2 description / 3 clock / 4 comic; pdf blob sha256 e3d9d7a3 1134768 bytes 4 pages sole PatrickHand-Regular embedded subset, build log new_pdf_sha bound; renders viewed cold cover score withheld, p2 description movement footers, p3 one-clock footers marking untaken slot beat estimated, p4 comic style footers one stable style straight arrows no per-panel restyle
+  at: '2026-12-18T11:23:18+00:00'
+side_reviews:
+- by: noema-pipeline-next0480
+  verdict: 'yes'
+  at: '2026-12-18T11:23:18+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
