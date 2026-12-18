@@ -104,7 +104,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U7S1-noema-REG4
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: KILLED
 held_on: ''
 objective: 'REGRESSION (graduated PDF-SEG-IMAGE v12, no star, accept_output false): regression round 4, unit-07 segment S1, panels [''P1'', ''P2''] lettered from draft PDF-SEG-DRAFT-U7S1-ravi-R4 onto FINISHED
   panel images (Hadi 13:24: finished jobs at every stage are valid inputs): P1<-PDF-PANEL-IMAGE-U7S1P1-ravi-R2, P2<-PDF-PANEL-IMAGE-U7S1P2-ravi-R3. Opens the U7 assembled V44 PDF that STAMP80-U7 R2 needs
@@ -201,11 +201,13 @@ history:
 - 2026-12-17T19:21:02+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:58:39.321867+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-18T01:51:31+00:00 CLAIMABLE->CLAIMED by Forward-2039
+- 2026-12-18T02:54:15+00:00 CLAIMED->KILLED passed kill_at 2026-12-18T02:11:31+00:00 (20 min)
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: 4b7a9d751534efc64d426500d6c6e685e25f42b93ab725887bc69a0485df034f
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: 2bec7f1abdff4d4a194de67e258d1191938c3eef
 kill_at: '2026-12-18T02:11:31+00:00'
+killed_count: 1
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons
