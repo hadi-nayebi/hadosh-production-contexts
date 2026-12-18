@@ -1,0 +1,8 @@
+session_id: fwd1250-20261218-noclaimable-respondr15-pass2audit
+RUN sync.py phase1 targeted (base forward-20261218-1221) exit 0: head d3238d7951e094e7e58342a255baa39a0d3a9e9d quota remaining 4789/5000 fetch 17 changed_total 230 syncset all True
+RUN textual lifecycle census exit 0: CLAIMABLE 1 (PDF-LEGIBILITY-U10-ravi-R51 side:ravi reviewer pri2), PENDING 2 (OPS-LANE-RESPOND-R15 pair), HELD 46, SUBMITTED 2 (OPS-LANE-WAKEUP-noema-R13 Execute-1231; PDF-LEGIBILITY-U10-noema-R51 noema-pipeline-next0905 verdict pass fail_count 0)
+DECIDE picked none: no side:noema builder CLAIMABLE; never pick side:ravi; picker/engine not executed (textual scan evidence, named)
+RUN audit OPS-LANE-RESPOND-R15 pair vs head tree blobs exit 0: both type v16 pri10 reviewer input_sha adad776beade skill_sha ea621cde05e0 held_on empty; 6/6 pins match head (RESPOND 7da79b35, lanes.ravi 88d53d2d, lanes.noema 167ebc3f, STANDARDS 02ed877b, Context 20261218-1227 02722d4d, skill 4330befe); resp+session-log targets absent at head both copies; critique: noema copy pass1 ravi + pass2 ravi Production, ravi copy pass1 ravi only; minted_by noema/ravi resp.
+DECIDE audit CLEAN for Noema pass2 recording on ravi copy; objective text "Pass2 owed by non-minting Noema" vs recorded side:ravi pass2 on noema copy flagged for owner/main
+BLOCKED critique recording + pair promotion: outside claim/seal/review/resp direct gh_batch route; owner=agent/main-batcher
+SKIP resp-debt closure: worker layer never resp; debt 22 oldest 20261216-0418-xreview-noema escalated in actions
