@@ -6077,3 +6077,7 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T19:21:15Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T19:23:24Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T19:23:26Z"}
+{"ev": "add", "id": "A-977", "job": "sz-tldr-5min", "kind": "NOEMA", "resp": "allocation", "what": "Seal-complete PANEL-IMAGE U6S1P1-noema-REG11: P1-mask.png absent fresh git, overlay-spec/record may_create counted empty yet A-747 gate blocks cross-review yes stamp (plate D41 pass, checks 5/5); seal mask or exempt may_create in gate, Ravi copy will hit same wall", "evidence": "sprint1417 xreview jobs.py review exit1 target_files missing P1-mask/overlay-spec/overlay-record A-747; side_review yes n-2960", "concept": "C278", "ts": "2026-12-18T19:24:18Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T19:24:36Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T19:24:36Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T19:24:46Z"}

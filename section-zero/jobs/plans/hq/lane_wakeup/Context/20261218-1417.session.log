@@ -1,0 +1,10 @@
+session_id: ctx-worker-20261218-1417-e99dda68
+14:17:48 step 1 RUN date + ls lane_wakeup + read OPS-LANE-WAKEUP v15 + prev 1414 TLDR/log/resp1411
+14:18:03 step 1 EXIT 0 fetch 43e4b4f1e3, prev 1414 critique pass1 clean resp-debt6
+14:18:10 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1417 --side ravi --claim
+14:18:24 step 2 EXIT 4 NONE claimable all SKIPPED, resp-debt6, mint-on-empty lead-only UNIT-PDF U6/U8/U9/U10/U11
+14:18:30 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+14:18:31 step 3 EXIT 0 seen/open 135 repeated, lens allocation; A-852/A-962 still open
+14:18:40 step 4 RUN write TLDR 20261218-1417.md
+14:19:05 step 4 EXIT 0 TLDR written picked none
+14:19:05 step 5 RUN python3 plans/context/jobcommit.py TLDR-1417 Context-1417-wakeup --files plans/hq/lane_wakeup/Context/20261218-1417.md plans/hq/lane_wakeup/Context/20261218-1417.session.log plans/hq/asks.jsonl --author ravi

@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "TLDR-B1414",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1414.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 1414 wakeup PDF-PANEL-IMAGE-U6S1P1-ravi-REG11 submitted"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1414 wakeup PDF-PANEL-IMAGE-U6S1P1-ravi-REG11 submitted",
+  "enqueued_at": 1797621460.5982432
+ },
+ {
+  "job_id": "TLDR-1417",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1417-resp.md",
+   "hq/lane_wakeup/Context/20261218-1417-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-1417.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "done-unreviewed/done: Context-1417-wakeup"
+  ],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed/done: Context lane response 1417",
+  "enqueued_at": 1797621554.3165317
+ },
+ {
+  "job_id": "A974DESIGN-D34",
+  "author": "ravi",
+  "files": [
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-974 stream4: D34 merged-list evidence appended to DESIGN_LOG (view in queueR283; remaining C173 CAL seal + Hadi #1 description)",
+  "enqueued_at": 1797621854.0615456
+ },
+ {
+  "job_id": "TLDR-P1423",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1423.md",
+   "hq/lane_wakeup/Production/20261218-1423.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1423 picked none caught up, REG11 xrev owed",
+  "enqueued_at": 1797621889.4714277
+ }
+]

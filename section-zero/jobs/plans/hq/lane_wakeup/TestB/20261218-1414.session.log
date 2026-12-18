@@ -1,0 +1,41 @@
+session_id: testb-worker-20261218-1414-0f915029
+14:14:10 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -1 FETCH_HEAD
+14:14:14 step 1 EXIT 0 864d4b1379 batch 14:13:48: 7 jobs (+394 -8 lines, 18 files)
+14:14:14 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+14:14:15 step 2 EXIT 0 seen
+14:14:15 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+14:14:15 step 3 EXIT 0 🔴 REPEATED A-967 LANE · Expose picker HISTORY file list in trusted lane_wake stdout or another trusted path so worker can read history before running · evidence: TestB 1331 picker 
+14:14:15 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+14:14:15 step 4 EXIT 0 production
+14:14:15 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1414 --side ravi --claim
+14:14:44 step 5 EXIT 0 contents: instance objective/targets, layer contract, history, standards, skill, style, type instructions (written by lane_wake for this claim; read it in full with the read tool b
+14:15:09 step 6 RUN sed -n '1,140p' plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11.md
+14:15:09 step 6 EXIT 0 - path: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/draft.json
+14:15:09 step 7 RUN cat plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.txt; echo ---PROMPT---; cat plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.prompt.txt; echo ---SHAS---; sha256sum plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/draft.json plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.txt plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.prompt.txt plans/context/STANDARDS.draft.json
+14:15:09 step 7 EXIT 0 f7d817700202098d0ee408c0d717dc0a9a46651acc3a1a2204db740f7111db29  plans/context/STANDARDS.draft.json
+14:15:09 step 8 RUN for f in plans/job_instances/PDF-PANEL-IMAGE-U11S2P4-noema-REG5.md plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG10.md plans/hq/lane_wakeup/TestB/20261218-0232.md plans/hq/lane_wakeup/TestB/20261218-0236.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md plans/job_types/_later/PDF-PANEL-IMAGE.md; do echo "== $f"; head -c 900 "$f" 2>&1; echo; done
+14:15:09 step 8 EXIT 0 For
+14:15:44 step 9 RUN media.image_gen prompt-file verbatim lines2+ plus COMPUTER SPACE style line 1920x1080
+14:16:42 step 10 RUN python3 -c "from PIL import Image; im=Image.open('/home/hatch/workspace/imagine_media/media-generation-purpose-expose-the-limit-of-th-0-611c4efb-cbfc-405f-9cc0-124207f74795.webp').convert('RGB'); assert im.size==(1920,1080), im.size; im.save('plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/P1-plate.png'); Image.new('L',(1920,1080),0).save('plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/P1-mask.png')" && cp plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/P1-plate.png plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/P1.png && sha256sum plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/P1-plate.png plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/P1.png plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.txt plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.prompt.txt
+14:16:43 step 10 EXIT 0 e0f7283736eb97e88db545e8b4e850e78d7965bf4efa3fa294cde2fc09669a07  plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.prompt.txt
+14:16:43 DECIDE viewed attempt1: cosy wooden houseboat left + grey patrol cutter right, hulls nearly touching, exactly three plain unlabelled axes from one glowing origin, dark void, no lettering/inset/collage; seal attempt1, no retry
+14:16:43 step 11 RUN python3 plans/core/jobs/asset_checks.py dims plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/P1-plate.png --min-w 1920 --min-h 1080 && python3 plans/core/jobs/asset_checks.py content plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/P1-plate.png --min-std 12 && python3 plans/core/jobs/asset_checks.py still-ext plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/P1-plate.png && python3 plans/core/jobs/pdf_panel_checks.py single plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/P1-plate.png --max-seam 0.45 --max-inset 0.75 && python3 plans/core/jobs/pdf_panel_checks.py lettering plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/P1-plate.png --max-rows 0
+14:16:49 step 11 EXIT 0 PASS lettering glyph-rows 0 [] <= 0.0 (words overlaid, never baked, D40)
+14:16:49 step 12 RUN test draft_brief != approved_panel
+14:16:49 step 12 EXIT 0 no output
+14:16:49 step 13 RUN python3 plans/core/jobs/asset_checks.py dims plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/P1.png --min-w 1920 --min-h 1080 && test "$(sha256sum < plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/P1.png)" = "$(sha256sum < plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/P1-plate.png)"
+14:16:49 step 13 EXIT 0 OK 1920x1080 ok
+14:16:49 step 14 RUN python3 plans/core/jobs/asset_checks.py provenance plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/P1.provenance.txt --require prompt,model,seed_or_id,plan_row,cite,ref_kind,composition_ref && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/P1.provenance.txt composition_ref_sha plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.txt && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/P1.provenance.txt plate_sha plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/P1-plate.png && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/P1.provenance.txt image_sha plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/P1.png && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/P1.provenance.txt prompt_sha plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.prompt.txt && python3 plans/core/jobs/asset_checks.py counted-bind plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11.md plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/P1.provenance.txt --standards plans/context/STANDARDS.draft.json --overlay-record plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/overlay-record.json
+14:16:50 step 14 EXIT 0 OK counted_overlays empty: no counted element claimed
+14:16:50 step 15 RUN python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11.files/submit.md --instance PDF-PANEL-IMAGE-U6S1P1-ravi-REG11 --keys result
+14:16:50 step 15 EXIT 0 note: PASS
+14:16:58 step 16 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U6S1P1-ravi-REG11 --output plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/P1.png --by TestB-1414
+14:17:00 step 16 EXIT 0 ENG-COMMIT QUEUED ENG-seal-14165948 6 file(s) 2026-12-18 14:17:00 QUEUED ENG-seal-14165948 catalog/done (rowless): engine seal: PDF-PANEL-IMAGE-U6S1P1-ravi-REG11, P1-plate., P1., P1.provenance., submi
+14:17:00 step 17 RUN grep -E '^(lifecycle|claimed_by):' plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11.md | head -2; date '+%H:%M:%S'
+14:17:00 step 17 EXIT 0 14:17:00
+14:17:31 step 18 RUN write TLDR plans/hq/lane_wakeup/TestB/20261218-1414.md
+14:17:31 step 18 EXIT 0 TLDR written
+14:17:31 step 19 RUN python3 plans/context/jobcommit.py TLDR-B1414 "TestB 1414 wakeup PDF-PANEL-IMAGE-U6S1P1-ravi-REG11 submitted" --files plans/hq/lane_wakeup/TestB/20261218-1414.md plans/hq/lane_wakeup/TestB/20261218-1414.session.log plans/hq/asks.jsonl --author ravi
+14:17:32 step 19 EXIT 35 jobcommit REFUSED instance+deliverables not in --files; retry with them (step 20)
+14:17:39 step 20 RUN python3 plans/context/jobcommit.py TLDR-B1414 --files instance+deliverables+submit+TLDR+session+asks --author ravi
+14:17:49 step 20 EXIT 0 QUEUED TLDR-B1414 9 files depth 6; TLDR session RUN corrected 19->20 to match log

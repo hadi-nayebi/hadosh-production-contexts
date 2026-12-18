@@ -1,0 +1,16 @@
+session_id: prod-worker-20261218-1423
+14:23:16 step 1 RUN cd ~/workspace/section-zero/polish && date && ls OPS-LANE-WAKEUP/RESPOND && git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+14:23:19 step 1 EXIT 0 stamp 20261218-1423, fetch ok
+14:23:20 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+14:23:22 step 2 EXIT 0 seen; 181 open asks; lens truth
+14:23:30 step 3 RUN ls -t plans/hq/lane_wakeup/Production | head -20; asks.py open | wc -l/tail
+14:23:31 step 3 EXIT 0 previous 1420 pair present; 181 open, latest A-976
+14:23:40 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1423 --side ravi --run-kind production --claim
+14:23:47 step 4 EXIT 3 NONE claimable; resp-debt 3 oldest 20261218-0110; Review instead PDF-PANEL-IMAGE-U6S1P1-noema-REG11
+14:23:55 step 5 RUN sed REG11 instance; cat 1420-resp; git rev-parse FETCH_HEAD
+14:23:56 step 5 EXIT 0 1420-resp exit: none routed; fresh 8f4faa95e4
+14:24:05 step 6 RUN grep REG11/R28 front matter; production census attempt
+14:24:05 step 6 EXIT 0 REG11 IN_REVIEW test side noema; R28 pair PENDING minted_by ravi
+14:24:15 step 7 RUN python3 production census from front matter
+14:24:15 step 7 EXIT 0 DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted0
+DECIDE production caught up, no MINT ask; REG11 is PART B cross-review stamp, worker does not stamp; A-976/A-949 already open, no duplicate ask
