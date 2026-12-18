@@ -206,6 +206,13 @@ skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: ''
 killed_count: 1
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-18T08:26:03+00:00'
+  verdict: flagged
+  note: 'Production 0322 pass1: audit CLAIMABLE p0 C3 pair ravi-REG1 (DONE) pins plans/context/STANDARDS.draft.json at different sha so copies are not same-input; C9 pinned type v9 < current v13 (graduated v9, regression objective) so round does not test current type; sources draft/brief/prompt shas match pair. Flagged: remint/repin both copies at same standards sha and current version or record regression-at-graduated-v9 exemption in audit.'
+  side: ravi
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
