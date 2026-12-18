@@ -63,20 +63,20 @@ compartment: segment
 info_flow: transcript->PDF
 deliverables:
 - kind: context_pack
-  path: plans/job_instances/PDF-SEG-CONTEXT-U14S4-ravi-REG14/context_pack.md
-  check: 'python3 plans/core/jobs/pdf_checks.py context plans/job_instances/PDF-SEG-CONTEXT-U14S4-ravi-REG14/context_pack.md --unit unit-14 --segment S4 --segment-index 4 --prev-segment S3 --standards-ids
+  path: plans/job_instances/PDF-SEG-CONTEXT-U14S4-ravi-REG15/context_pack.md
+  check: 'python3 plans/core/jobs/pdf_checks.py context plans/job_instances/PDF-SEG-CONTEXT-U14S4-ravi-REG15/context_pack.md --unit unit-14 --segment S4 --segment-index 4 --prev-segment S3 --standards-ids
     "T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44" --root . && test
-    "$(grep -c ''^- Purpose: '' plans/job_instances/PDF-SEG-CONTEXT-U14S4-ravi-REG14/context_pack.md)" = 1'
+    "$(grep -c ''^- Purpose: '' plans/job_instances/PDF-SEG-CONTEXT-U14S4-ravi-REG15/context_pack.md)" = 1'
 - kind: hq_note
-  path: plans/job_instances/PDF-SEG-CONTEXT-U14S4-ravi-REG14.files/submit.md
-  check: python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-SEG-CONTEXT-U14S4-ravi-REG14.files/submit.md --instance PDF-SEG-CONTEXT-U14S4-ravi-REG14 --keys result
+  path: plans/job_instances/PDF-SEG-CONTEXT-U14S4-ravi-REG15.files/submit.md
+  check: python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-SEG-CONTEXT-U14S4-ravi-REG15.files/submit.md --instance PDF-SEG-CONTEXT-U14S4-ravi-REG15 --keys result
 git_schema: {}
 written_by: Noema
-instance_id: PDF-SEG-CONTEXT-U14S4-ravi-REG14
+instance_id: PDF-SEG-CONTEXT-U14S4-ravi-REG15
 type_version: 12
 lifecycle: PENDING
 held_on: ''
-objective: 'REGRESSION round REG14 (graduated PDF-SEG-CONTEXT re-tested at the current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
+objective: 'REGRESSION round REG15 (graduated PDF-SEG-CONTEXT re-tested at the current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-14 S4 (panels P9,P10; beats B107.3 | B107.4) from DONE PDF-SEGMENT-U14-ravi-PROD; the only earlier SEG-CONTEXT round on unit-14 is U14S2 REG4, never the closing segment. Aspect: closing segment (index
   4 of 4, prev S3) - the pack must carry the S3->S4 hand-off and the end-card close (Chapter One, subscribe, the picture comes with us) with no lead-out invented past B107.4, from the locked transcript
   only. Same input both sides.'
@@ -94,9 +94,9 @@ scope:
   scene: ''
   beat: ''
 target_files:
-- plans/job_instances/PDF-SEG-CONTEXT-U14S4-ravi-REG14.md
-- plans/job_instances/PDF-SEG-CONTEXT-U14S4-ravi-REG14/context_pack.md
-- plans/job_instances/PDF-SEG-CONTEXT-U14S4-ravi-REG14.files/submit.md
+- plans/job_instances/PDF-SEG-CONTEXT-U14S4-ravi-REG15.md
+- plans/job_instances/PDF-SEG-CONTEXT-U14S4-ravi-REG15/context_pack.md
+- plans/job_instances/PDF-SEG-CONTEXT-U14S4-ravi-REG15.files/submit.md
 target_paths: []
 may_create_paths: []
 depends_on_instances:
@@ -121,7 +121,7 @@ lead_inbox: inbox_ravi
 unit_dir: plans/context/units/unit-14
 transcript: plans/context/units/unit-14/TRANSCRIPT_LOCKED.md
 standards_file: plans/context/STANDARDS.draft.json
-context_pack: plans/job_instances/PDF-SEG-CONTEXT-U14S4-ravi-REG14/context_pack.md
+context_pack: plans/job_instances/PDF-SEG-CONTEXT-U14S4-ravi-REG15/context_pack.md
 segment_index: 4
 prev_segment: S3
 git_root: .
@@ -132,12 +132,19 @@ hadi_verdict: false
 transcript_sha: c7f202d1bdd409bf52b4c0c71abdfb293973e734
 held_minutes: 0
 held_since: ''
+maker_run: ''
 input_sha: d8dd4148a6902625b96d28c306731482850d3d2d
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
-critique: []
+critique:
+- pass: 1
+  by: ravi-tldr2016b
+  at: '2026-12-18T01:27:00+00:00'
+  verdict: clean
+  note: 'pass1 minting side (critiqued twice: mint_critique audit p0 clean + manual pair read): clean remint of D19-flagged pair after TLDR-2016b mint skill-pin gate; skill_path+skill_sha 0910dfcd pinned at mint, equal both copies; pair input_sha 8dd4148a identical; source pins rehashed at clone, deps DONE producers, targets side-disjoint, minted_by ravi, accept_output false. Pass 2 owed by noema.'
+  side: ravi
 history:
-- 2026-12-18T01:24:45+00:00 PLANNED->PENDING minted
+- 2026-12-18T01:26:33+00:00 PLANNED->PENDING minted
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

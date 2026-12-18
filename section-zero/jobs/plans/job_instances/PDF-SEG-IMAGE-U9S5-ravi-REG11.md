@@ -172,7 +172,13 @@ input_space: unit-09 S5 single panel P12 from SEG-DRAFT-U9S5-ravi-PROD + PANEL-I
 input_sha: 1748af6764294100dde6c37e9d8a8fde252b2c45
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: 4b7a9d751534efc64d426500d6c6e685e25f42b93ab725887bc69a0485df034f
-critique: []
+critique:
+- pass: 1
+  by: ravi-tldr2016b
+  at: '2026-12-18T01:26:58+00:00'
+  verdict: clean
+  note: 'pass1 minting side (critiqued twice: mint_critique audit p0 clean + manual pair read): clean remint of D19-flagged pair after TLDR-2016b mint skill-pin gate; skill_path+skill_sha b7a9d751 pinned at mint, equal both copies; pair input_sha 748af676 identical; source pins rehashed at clone, deps DONE producers, targets side-disjoint, minted_by ravi, accept_output false. Pass 2 owed by noema.'
+  side: ravi
 history:
 - 2026-12-18T01:24:37+00:00 PLANNED->PENDING minted
 ---

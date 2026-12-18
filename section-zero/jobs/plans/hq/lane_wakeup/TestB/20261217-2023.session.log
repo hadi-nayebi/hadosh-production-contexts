@@ -1,0 +1,22 @@
+session_id: testb-worker-20261217-2023-188387-1797557023
+20:23:50 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+20:23:53 step 1 EXIT 0 fresh git fetched
+20:23:58 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+20:23:59 step 2 EXIT 0 asks seen/open/lens captured
+20:24:04 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2023 --side ravi --claim
+20:24:10 step 3 EXIT 0 lane_wake output captured
+20:24:23 step 4 RUN sed instance+partner+submit+draft; ls briefs; grep deliverables type PDF-SEG-DRAFT
+20:24:23 step 4 EXIT 0 instance read
+20:24:36 step 5 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-DRAFT-U12S7-noema-REG8; grep fills; diff balloons/purpose vs partner
+20:24:37 step 5 EXIT 0 checks rerun, diff captured
+20:24:46 step 6 RUN run-checks partner ravi-REG8; grep balloons_effects_briefs check text both instances
+20:24:46 step 6 EXIT 0 partner checks compared
+20:24:59 step 7 RUN extract balloons_effects_briefs jq program from instance YAML and run it directly on draft.json; grep balloons in transcript; grep purpose in context pack
+20:24:59 step 7 EXIT 0 jq direct + verbatim greps captured
+20:25:12 step 8 RUN yaml-parse front matter, run balloons_effects_briefs check string as parsed; also run jq program extracted between first quote pair
+20:25:12 step 8 EXIT 0 parsed check run captured
+20:25:31 step 9 RUN jq half alone; python half with panel'?s? apostrophe escaped in scratch only (instance untouched)
+20:25:32 step 9 EXIT 0 halves proven
+20:26:27 DECIDE verdict evidence yes: balloons verbatim transcript B102.2/B102.3 in order max2, purpose verbatim context pack, axis [] both, blank slot unlettered, partner DONE identical balloons/purpose/axis/beats brief wording variation only; balloons_effects_briefs exit2 is v18 check apostrophe fault repeat A-153, identical on DONE partner, jq half true and python half exit0 with panel.?s? in scratch, content not maker fault
+20:26:34 step 10 RUN write TLDR plans/hq/lane_wakeup/TestB/20261217-2023.md then jobcommit TLDR-B2023
+20:26:35 step 10 EXIT 0 TLDR written, jobcommit queued
