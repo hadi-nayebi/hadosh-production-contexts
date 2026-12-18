@@ -1,0 +1,50 @@
+[
+ {
+  "job_id": "TLDR-0144a",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R14-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "pass2 clean OPS-LANE-RESPOND-noema-R14-R2 (approve0144, non-minting ravi)",
+  "enqueued_at": 1797576712.231311
+ },
+ {
+  "job_id": "TLDR-B0148",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0148.md",
+   "hq/lane_wakeup/TestB/20261218-0148.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 120,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0148 critique pass1 clean OPS-LANE-RESPOND-noema-R14-R2",
+  "enqueued_at": 1797576722.0264173
+ },
+ {
+  "job_id": "SWEEP-0152",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/production-20261218-0150__production__0150.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
