@@ -1,0 +1,22 @@
+session_id: prod-worker-20261218-0117-c41d
+01:17:20 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/job_types/ops/OPS-LANE-RESPOND.md; date
+01:17:20 step 1 EXIT 0 type files present, stamp 20261218-0117 EST
+01:17:36 step 2 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20
+01:17:36 step 2 EXIT 0 previous wake 0114 with resp, 0110 resp missing
+01:17:40 step 3 RUN cat plans/hq/lane_wakeup/Production/20261218-0114.md 20261218-0114-resp.md 20261218-0110.md
+01:17:40 step 3 EXIT 0 both picked none caught up, 0110 resp-debt carried
+01:17:45 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+01:17:47 step 4 EXIT 0 fresh head c99012b873 n-2787 pipeline execute PANEL-IMAGE U11S2P4-noema-REG5 SUBMITTED
+01:17:50 step 5 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+01:17:50 step 5 EXIT 0 seen; 60 open asks all REPEATED, oldest A-123 age 330 runs / 1547m
+01:17:55 step 6 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+01:17:55 step 6 EXIT 0 lens truth
+01:18:02 step 7 RUN python3 extract first ask id per open line
+01:18:02 step 7 EXIT 0 60 ids A-123..A-668
+01:18:05 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0117 --side ravi --run-kind production --claim
+01:18:10 step 8 EXIT 3 NONE claimable; ESCALATION resp-debt debt=1 oldest 20261218-0110; Review instead (non-maker): PDF-PANEL-IMAGE-U11S2P4-noema-REG5
+01:18:15 step 9 RUN grep instance_id/lifecycle/run_kind/side/claimed_by plans/job_instances/PDF-PANEL-IMAGE-U11S2P4-noema-REG5.md
+01:18:15 step 9 EXIT 0 SUBMITTED test noema claimed_by noema-pipeline-next0165
+01:18:25 step 10 RUN python3 recount CLAIMABLE/SUBMITTED/IN_REVIEW front matter in plans/job_instances/
+01:18:25 step 10 EXIT 0 CLAIMABLE 1 test ravi UNIT-PDF-U6-ravi-R2; SUBMITTED 1 test noema REG5; IN_REVIEW 2 test ravi; production CLAIMABLE 0
+01:18:30 step 10 DECIDE picked none production caught up, cross-review REG5 routed to PART B in actions, no duplicate MINT ask (caught up, A-135 covers test claiming)

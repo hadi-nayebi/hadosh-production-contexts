@@ -1,0 +1,28 @@
+session_id: d9a43415-8a54-42bd-ab00-883254e05277
+01:16:54 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+01:16:55 step 1 EXIT 0 fresh git fetch
+01:17:03 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+01:17:03 step 2 EXIT 0 see stdout
+01:17:03 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+01:17:03 step 3 EXIT 0 see stdout
+01:17:03 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+01:17:03 step 4 EXIT 0 see stdout
+01:17:16 step 5 RUN cat plans/hq/lane_wakeup/TestB/20261218-0113.md; cat plans/hq/lane_wakeup/TestB/20261218-0113-resp.md
+01:17:16 step 5 EXIT 0 previous pair read
+01:17:23 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0116 --side ravi --claim
+01:17:30 step 6 EXIT 5 lane_wake claim, output scratch/testb-0116-lane_wake.txt
+01:17:40 step 7 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-FINAL100-U10-ravi-R20
+01:17:41 step 7 EXIT 0 audit output scratch
+01:17:41 step 8 RUN read instance PDF-FINAL100-U10-ravi-R20 and pair noema-R20 front matter
+01:17:41 step 8 EXIT 0 instance pair read
+01:17:53 step 9 RUN check deps STAMP80/APPLY U10 both sides, STAMPS, source pins
+01:17:53 step 9 EXIT 0 deps checked
+01:17:57 step 10 RUN grep FINAL100-U10 asks ledger + verify pdf sha pin
+01:17:57 step 10 EXIT 0 grep done
+01:18:03 DECIDE critique verdict flagged: HELD chain, C51, STAMPS absent, covered A-653/A-672, no duplicate ask
+01:18:03 step 11 RUN python3 plans/core/jobs/mint_critique.py record PDF-FINAL100-U10-ravi-R20 --pass 4 --by TestB --side ravi --fallback --verdict flagged --note "..."
+01:18:03 step 11 EXIT 0 critique recorded
+01:18:24 step 12 RUN write TLDR plans/hq/lane_wakeup/TestB/20261218-0116.md with open asks + lens
+01:18:24 step 12 EXIT 0 TLDR written
+01:18:29 step 13 RUN git status --porcelain relevant + jobcommit TLDR-B0116
+01:18:38 step 13 EXIT 0 jobcommit TLDR-B0116 queued/landed per stdout
