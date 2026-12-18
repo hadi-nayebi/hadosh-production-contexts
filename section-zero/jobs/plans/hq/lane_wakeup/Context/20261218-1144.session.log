@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261218-1144-a1
+11:44:41 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens
+11:44:45 step 1 EXIT 0 fetch+asks done see scratch
+11:44:59 step 2 RUN asks open to file + lane_wake claim Context-1144
+11:45:09 step 2 EXIT 0 lane_wake done
+11:45:18 step 3 RUN census lifecycle counts + owed reviews
+11:45:19 step 3 EXIT 0 census done
+11:45:46 step 4 RUN write TLDR 1144
+11:45:46 DECIDE picked none exit4, reuse A-851/A-852 no duplicate asks
+11:45:46 step 4 EXIT 0 TLDR written
+11:46:07 step 5 RUN jobcommit TLDR-1144
+11:46:08 step 5 EXIT 0 jobcommit queued TLDR-1144
