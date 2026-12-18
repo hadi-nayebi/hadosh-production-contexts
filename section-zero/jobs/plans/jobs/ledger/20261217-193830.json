@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-1931",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1930-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1930-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1930 accept",
+  "enqueued_at": 1797554245.2572663
+ },
+ {
+  "job_id": "CLAIM-Production-1936",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U12S4-noema-REG6.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-IMAGE-U12S4-noema-REG6 by Production-1936 before work",
+  "enqueued_at": 1797554253.1722927
+ }
+]

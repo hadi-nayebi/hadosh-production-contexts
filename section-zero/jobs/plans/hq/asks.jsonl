@@ -3558,3 +3558,7 @@
 {"ev": "lens", "job": "sz-spec-gap-audit", "resp": "production", "ts": "2026-12-18T00:37:10Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T00:37:13Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T00:37:19Z"}
+{"ev": "add", "id": "A-537", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "allocation", "what": "S7 pickup imbalance r3/n22, 9 unclaimed pairs oldest 846m, wait 162m vs work 44m/star despite +2 stars; Noema lanes claim oldest pairs, cross-review same wake", "evidence": "compute 19:31 fresh git e5e963ada S1/S2 red picked 31/60m run 14 review 5", "concept": "C188", "ts": "2026-12-18T00:37:32Z"}
+{"ev": "add", "id": "A-538", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "truth", "what": "Stars agree 45=45 but LEGIBILITY/ASSEMBLE marks still 2 check_types defects (ASSEMBLE 12 vs ledger 15); sync marks", "evidence": "compute 19:31 fresh git e5e963ada ledger_check disagree False; check_types 2 DEFECT", "concept": "C237", "ts": "2026-12-18T00:37:33Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T00:38:19Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T00:38:20Z"}
