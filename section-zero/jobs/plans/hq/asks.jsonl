@@ -4645,3 +4645,8 @@
 {"ev": "lens", "job": "sz-spec-gap-audit", "resp": "truth", "ts": "2026-12-18T09:37:21Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T09:37:37Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T09:37:37Z"}
+{"ev": "add", "id": "A-758", "job": "sz-dashboard-30min", "kind": "MINT", "resp": "production", "what": "S1/S7 RAISE10 U8 R16 pair PENDING: repin neighbour unit-07-push80-v5 absent at head or delete+remint pair clean, then pass3; owed LANE-WAKEUP/LANE-RESPOND/UNIT-PDF/APPLY/FINAL100/STAMP80 copies both sides in parallel", "evidence": "compute 04:31 git 362d19662d S1 red claimable r0/n1 reservoir 51; n-2822 pass-2 flagged RAISE10 U8 R16 neighbour absent, SEG-CONTEXT U11S5/S6-ravi side-review owed", "concept": "C143", "ts": "2026-12-18T09:37:48Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T09:38:08Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T09:38:08Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T09:38:11Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T09:38:45Z"}
