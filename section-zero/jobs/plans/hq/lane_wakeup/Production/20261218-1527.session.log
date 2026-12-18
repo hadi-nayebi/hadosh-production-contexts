@@ -1,0 +1,26 @@
+session_id: prod1527-2d20162a
+15:27:41 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md; date
+15:27:41 step 1 EXIT 0 type v15 present, stamp 20261218-1527
+15:28:00 step 2 RUN read OPS-LANE-WAKEUP.md, plans/AGENTS.md, job_types/AGENTS.md, previous 1525 wake+resp
+15:28:00 step 2 EXIT 0 previous picked none exit4, REG11-R cross-review blocked A-990, resp-debt 3
+15:28:10 step 3 RUN git fetch --depth 1500 origin muse/sz-jobs (repo mirror)
+15:28:10 step 3 EXIT 0 fresh head 44cdd0c22fd9, 1514/1518/1521/1525 wakes landed, REG11-R fresh CLAIMED vs local IN_REVIEW
+15:28:20 step 4 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+15:28:20 step 4 EXIT 0 184 open A-123..A-990 repeated, lens production
+15:28:37 step 5 RUN lane_wake.py --lane Production --worker Production-1527 --side ravi --run-kind production --claim
+15:28:37 step 5 EXIT 0 CLAIMED OPS-LANE-RESPOND-noema-R16 other-side 32m claim deadline, resp-debt 3 oldest 20261218-0110, skipped PDF-SEG-CONTEXT-U11S4-noema-REG18
+15:29:00 step 6 RUN read claim instructions + history 6 files + TLDR 20261218-1417
+15:29:00 step 6 EXIT 0 RESPOND v16, target TEST resp in Context, partner ravi-R16 accept lesson none
+15:29:30 step 7 RUN hash-object pins, fresh REG11 lifecycles, asks grep
+15:29:30 step 7 EXIT 0 pins 6/6, 1417 landed, REG11 ravi DONE noema REJECTED, A-852/A-962 present
+15:30:10 step 8 RUN team_post Context end-of-run re 20261218-1417; hq_append; tts voice note
+15:30:38 step 8 EXIT 0 team context-20261218-1530, HQ context-lane-20261218-1527-respond-noema-r16-accept once, voice new
+15:31:00 step 9 RUN write TEST-OPS-LANE-RESPOND-noema-R16-resp.md + resp session log
+15:31:00 step 9 EXIT 0 accept flow none exit pass lesson none a1/a2 done queued TLDR-P1527
+15:31:30 step 10 RUN lane-pair, lesson_exit_check, resp_bind_check, side_review check, jobs run-checks --live
+15:31:59 step 10 EXIT 0 all exit 0, checks 5/5
+15:32:25 step 11 RUN jobs.py seal OPS-LANE-RESPOND-noema-R16 --by Production-1527 --output TEST resp
+15:32:26 step 11 EXIT 0 SUBMITTED own 3.8 min, ENG-seal-15322523 queued instance only
+15:32:43 step 12 RUN production census count run_kind production
+15:32:43 step 12 EXIT 0 DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted0
+DECIDE D64 other-side test claim taken as picker gave it; production caught up, no production MINT ask

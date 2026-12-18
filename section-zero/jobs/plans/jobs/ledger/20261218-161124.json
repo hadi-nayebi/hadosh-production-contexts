@@ -1,0 +1,21 @@
+[
+ {
+  "job_id": "TLDR-P1527",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1527.session.log",
+   "jobs/ctx/TLDR-P1527.md"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production 1527 OPS-LANE-RESPOND-noema-R16 SUBMITTED accept/pass to Context 1417, production caught up",
+  "enqueued_at": 1797626112.4939375
+ }
+]
