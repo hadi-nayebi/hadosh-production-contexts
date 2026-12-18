@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U8-ravi-R24
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 24 unit-08 at v16, ravi side: judge the v15 blind V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf (sha256 477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9)
   produced by DONE PDF-ASSEMBLE-U8-ravi-REG6, this pdf_sha never legibility-judged (R15 judged the REG5 sha whose cover carried the maker score); per-panel verdicts at the v16 V43 pin (min_caption_px 9
@@ -259,12 +259,19 @@ history:
 - 2026-12-18T00:13:07+00:00 CLAIMABLE->CLAIMED by TestB-1912
 - 2026-12-18T00:15:47+00:00 CLAIMED->RUNNING
 - 2026-12-18T00:15:47+00:00 RUNNING->SUBMITTED output 13/13 pass V43 caption 8.06@400 norm 21.76 PatrickHand sole font renders 1-5
+- 2026-12-18T00:18:47+00:00 SUBMITTED->DONE cross-review yes noema-pipeline-next1930 sample5 0 wrong
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T00:33:07+00:00'
 step_stamps_missing: true
 seal_output: 13/13 pass V43 caption 8.06@400 norm 21.76 PatrickHand sole font renders 1-5
+review:
+  by: noema-pipeline-next1930
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: checklist/submit/renders1-5 in git, checklist pdf_sha 477f9acc = instance pdf_sha256 pin, 13/13 exact panel_ids S1:P1..S6:P15 (silent S6:P11/P14 excluded) pass V43 caption_px 8.06 render400 normalised 21.76 vs floor 9, lettering PatrickHand-Regular not banned, reader TestB-1912 not maker Production-1659 and not in chain_makers, submit fail_count 0 verdict pass bound to checklist, expected_pages 5 renders present; verdict yes'
+  at: '2026-12-18T00:18:47+00:00'
+reviewed_at: '2026-12-18T00:18:47+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
