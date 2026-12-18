@@ -6152,3 +6152,10 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T19:47:57Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T19:48:00Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T19:48:01Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T19:50:35Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T19:50:35Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T19:50:39Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T19:50:40Z"}
+{"ev": "add", "id": "A-985", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "production", "what": "Strip panel codes and tiny in-image labels at assemble/panel layer; put captions override in RAISE10 target_files so the raise rebuilds from git", "evidence": "TestB 1447 PDF-RAISE10-U6-ravi-R28 captions stripped beat codes 0 left, but P1-P10 codes drawn by build_unit_pdf.py and tiny labels baked in P1 art remain, captions json only in scratch testb1447-captions.json not target_files", "concept": "C318", "ts": "2026-12-18T19:51:20Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T19:51:29Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-18T19:51:29Z"}

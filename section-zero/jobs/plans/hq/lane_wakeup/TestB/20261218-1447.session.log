@@ -1,0 +1,35 @@
+session_id: testb-20261218-1447-worker-15b4
+14:47:14 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+14:47:15 step 1 EXIT 0 0493e6ef98f4 
+14:47:15 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+14:47:15 step 2 EXIT 0 seen 
+14:47:15 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+14:47:16 step 3 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+14:47:16 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+14:47:16 step 4 EXIT 0 communication 
+14:47:22 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1447 --side ravi --claim
+14:47:42 step 5 EXIT 0 [lane TestB] killed now: none · unlocked: 2 ['PDF-RAISE10-U6-noema-R28', 'PDF-RAISE10-U6-ravi-R28'] · running own: none · blocked own (agent's to route): none SKIPPED PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R: side noema != ravi SKIPPED PDF-RAISE10-U6-noema-R28: side noema != ravi claim-commit queued 
+14:48:00 DECIDE history read 6 files; repeat check-bound build, captions in scratch noted A-360, view renders
+14:49:10 DECIDE class-fix via captions only: strip beat codes, plain moves, large axis words, real spoken times; comic .76->.96 p2, description .93->1 p3, clock .9->.96 p4, rise 4.65 to cap 79; panel codes/tiny in-image labels baked, finding
+14:49:10 step 6 RUN python3 ~/workspace/scratch/testb1447-make.py
+14:49:10 step 6 EXIT 0 captions+consolidation+raise file written rise 4.65
+14:49:21 step 7 RUN python3 plans/core/pdf/build_unit_pdf.py --instance PDF-ASSEMBLE-U6-ravi-REG6 --out-dir /home/hatch/workspace/scratch/testb1447/out --captions /home/hatch/workspace/scratch/testb1447-captions.json --log plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r28.build.log
+14:49:29 step 7 EXIT 0 build done
+14:50:03 step 8 RUN python3 -c import json,re,sys; c=json.load(open('plans/job_instances/PDF-LEGIBILITY-U6-pool-PROD/checklist.json')); n=open('plans/job_instances/PDF-LEGIBILITY-U6-pool-PROD.files/submit.md').read(); panels=c.get('panels') or []; f=sum(1 for p in panels if p.get('verdict')=='fail'); pairs=re.findall(r'^(instance|fail_count|verdict):\s*(\S+)\s*$',n,re.M); m=dict(pairs); ok=(c.get('pdf_sha')=='a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8' and len(panels)>0 and f==0 and all(p.get('verdict')=='pass' for p in panels) and len(pairs)==3 and m.get('instance')=='PDF-LEGIBILITY-U6-pool-PROD' and m.get('fail_count')=='0' and m.get('verdict')=='pass'); sys.exit(0 if ok else 1)
+14:50:03 step 8 EXIT 0 
+14:50:03 step 9 RUN python3 plans/core/jobs/pdf_raise10_check.py maker plans/job_instances/PDF-RAISE10-U6-ravi-R28.md --instances-dir plans/job_instances --source-pdf plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf
+14:50:25 step 9 EXIT 0 PASS 
+14:50:25 step 10 RUN python3 plans/core/jobs/pdf_raise10_check.py score --unit-dir plans/context/units/unit-06 --source-pdf plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf --source-sha a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8 --source-consolidation plans/context/units/unit-06/consolidation_v5.json --source-consolidation-sha 2ec458a55c98ecb1a5e7b9204df3aac063e27b3d5737dfaa56bdb7942dcbf014 --new-pdf plans/context/units/unit-06/unit-06-raise10-ravi-r28.pdf --new-consolidation plans/context/units/unit-06/consolidation-raise10-ravi-r28.json --build-log plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r28.build.log --raise-file plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r28.md --standards plans/context/STANDARDS.draft.json --build-entry plans/core/pdf/build_unit_pdf.py
+14:50:29 step 10 EXIT 0 PASS 
+14:50:29 step 11 RUN bash -c python3 plans/core/jobs/pdf_raise10_check.py changes plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r28.md --source-sha a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8 --unit-dir plans/context/units/unit-06 --standards plans/context/STANDARDS.draft.json --source-pdf plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf --neighbours "$(cat plans/job_instances/PDF-RAISE10-U6-ravi-R28.files/neighbours.txt)" --source-consolidation plans/context/units/unit-06/consolidation_v5.json
+14:50:29 step 11 EXIT 0 PASS 
+14:50:29 step 12 RUN python3 plans/core/jobs/pdf_raise10_check.py note plans/job_instances/PDF-RAISE10-U6-ravi-R28.files/submit.md --instance PDF-RAISE10-U6-ravi-R28 --standards plans/context/STANDARDS.draft.json --source-consolidation plans/context/units/unit-06/consolidation_v5.json --new-consolidation plans/context/units/unit-06/consolidation-raise10-ravi-r28.json
+14:50:29 step 12 EXIT 0 PASS 
+14:50:47 step 13 RUN python3 plans/core/jobs/jobs.py seal PDF-RAISE10-U6-ravi-R28 --output plans/context/units/unit-06/unit-06-raise10-ravi-r28.pdf --by TestB-1447
+14:50:49 step 13 EXIT 0 seal
+14:51:19 step 14 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind LANE --resp production --concept C318 --what strip panel codes and tiny in-image labels at assemble/panel layer, captions override in target_files so raise rebuilds from git
+14:51:20 step 14 EXIT 0 ask added
+14:51:42 step 15 RUN python3 plans/context/jobcommit.py TLDR-B1447 TestB-1447-raise10-u6-r28 --files instance+targets+TLDR+session-log+asks --author ravi
+14:51:50 step 15 EXIT 29 queued TLDR-B1447
+14:52:11 step 16 RUN jobcommit retry with instance-folder PDF copy
+14:52:13 step 16 EXIT 0 queued TLDR-B1447 with instance-folder pdf copy

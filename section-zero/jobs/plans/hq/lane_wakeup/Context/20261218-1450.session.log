@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261218-1450-229333
+14:50:24 step 1 RUN git fetch + read OPS-LANE-WAKEUP + asks seen/open/lens
+14:50:35 step 1 EXIT 0 fetch ok, type v15 head read
+14:50:35 step 2 RUN sed type body + asks seen/open/lens
+14:50:41 step 2 EXIT 0 type+asks read (asks open long)
+14:50:41 step 3 RUN asks open>scratch; lane_wake --lane Context --worker Context-1450 --side ravi --claim
+14:51:01 step 3 EXIT 4 NONE claimable, 3 skipped, resp-debt 6
+14:51:01 step 4 RUN grep SUBMITTED instances census
+14:51:10 step 4 EXIT 0 submitted 1 claimable 2 (both noema)
+14:51:10 step 5 RUN ls latest Context wakeup reports
+14:51:16 step 5 EXIT 0 latest 1447 paired
+14:51:16 step 6 RUN cat 1447 tldr
+14:51:36 step 6 EXIT 0 1447 shape read
+14:51:36 step 7 RUN write TLDR 1450 + git status
+14:51:43 step 7 EXIT 0 TLDR written, 137 open asks listed
+14:51:43 DECIDE picked none is mint/lane-map fault repeat A-962, no duplicate ask added
+14:51:43 step 8 RUN TLDR shape check
+14:51:48 step 8 EXIT 0 shape ok
+14:51:48 step 9 RUN jobcommit TLDR-1450
+14:51:49 step 9 EXIT 0 jobcommit done

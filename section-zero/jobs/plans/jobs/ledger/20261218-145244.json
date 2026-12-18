@@ -1,0 +1,44 @@
+[
+ {
+  "job_id": "TLDR-1450",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1450-resp.md",
+   "hq/lane_wakeup/Context/20261218-1450-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-1450.md",
+   "hq/lane_wakeup/Context/20261218-1450.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 70,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context 1450 wakeup picked none exit4"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1450",
+  "enqueued_at": 1797623509.6485083
+ },
+ {
+  "job_id": "TLDR-B1447",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1447.md",
+   "hq/lane_wakeup/TestB/20261218-1447.session.log",
+   "job_instances/PDF-RAISE10-U6-ravi-R28/unit-06-raise10-ravi-r28.pdf",
+   "jobs/ctx/TLDR-B1447.md"
+  ],
+  "deletes": [],
+  "lines_added": 67,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 1447 PDF-RAISE10-U6-ravi-R28 submitted rise 4.65",
+  "enqueued_at": 1797623533.284308
+ }
+]
