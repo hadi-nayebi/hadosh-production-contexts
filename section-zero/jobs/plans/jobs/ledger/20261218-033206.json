@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "TLDR-0328a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2159.lock",
+   "hq/inbox_ravi/r-2159.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake0328 note r-2159 answering n-2806..2808, asks, hourly",
+  "enqueued_at": 1797582639.5884066
+ },
+ {
+  "job_id": "TLDR-0328",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0328-resp.md",
+   "hq/lane_wakeup/Context/20261218-0328-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0328",
+  "enqueued_at": 1797582642.277037
+ },
+ {
+  "job_id": "TLDR-B0329",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0329.md",
+   "hq/lane_wakeup/TestB/20261218-0329.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0329 picked none",
+  "enqueued_at": 1797582664.1088932
+ },
+ {
+  "job_id": "SWEEP-0332",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-0328__testb__0328.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
