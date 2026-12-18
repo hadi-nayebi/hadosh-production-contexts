@@ -1,0 +1,16 @@
+session_id: prod-0811-1797599494-127345
+08:11:34 step 1 RUN cat previous Production 20261218-0808 wakeup; read OPS-LANE-WAKEUP v15
+08:11:34 step 1 EXIT 0 previous picked none caught up, reviews owed RAISE10 ravi/noema R23 + FRESH-CHECK noema R42, resp-debt 3
+08:11:34 step 2 RUN git fetch repo muse/sz-jobs; asks seen/open/lens --job sz-prod-lane-tldr
+08:11:49 step 2 EXIT 0 fetch ok; asks open 129 lines; lens growth
+08:11:49 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0811 --side ravi --run-kind production --claim
+08:12:52 step 3 EXIT 4 NONE claimable skipped PDF-PANEL-IMAGE-U7S2P3-noema-REG1 side noema; review instead PDF-FRESH-CHECK-U7-noema-R42; resp-debt 3 oldest 20261218-0110
+08:12:52 step 4 RUN census production; frontmatter RAISE10 ravi/noema R23 FRESH-CHECK noema R42; 0808 resp read; fresh git tree check 0808
+08:13:11 step 4 EXIT 0 census production DONE266 HELD37 CANCELLED5 INVALIDATED10 REJECTED5 claimable0 submitted-prod0; own RAISE10-U7-ravi-R23 SUBMITTED, xrev FRESH-CHECK-U7-noema-R42 SUBMITTED, RAISE10-U7-noema-R23 now DONE; 0808 TLDR in fresh git, 0808 resp absent
+08:13:11 step 5 RUN asks.py add WORKER repair 0808 resp + stamp reviews
+08:13:34 step 5 EXIT 0 ask A-847 added
+08:13:34 DECIDE production caught up (0 claimable, 37 HELD); no MINT ask, capacity to graduation + owed reviews; RAISE10-noema DONE drops xrev owed to 1
+08:13:34 step 6 RUN write TLDR 20261218-0811.md; grep bound-line counts
+08:13:43 step 6 EXIT 0 TLDR written, 9 bound lines
+08:13:43 step 7 RUN python3 plans/context/jobcommit.py TLDR-P0811 Production wakeup picked none reviews owed --files TLDR session-log asks.jsonl --author ravi
+08:13:48 step 7 EXIT 0 jobcommit QUEUED TLDR-P0811 depth 4
