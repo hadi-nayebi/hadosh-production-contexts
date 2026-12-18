@@ -6254,3 +6254,6 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T20:37:56Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T20:37:59Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T20:37:59Z"}
+{"ev": "add", "id": "A-997", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "production", "what": "diagnose PDF-RAISE10-U7-noema-R29 KILLED past kill_at (no seal) and gate seal-or-handoff before claim expiry", "evidence": "glossary_link since 2026-12-18T19:36Z fresh git 0d2fa3eddc: KILLED 20:24:55Z kill_at 20:19:47Z; C318/C023 already PARTIAL", "concept": "C318", "ts": "2026-12-18T20:40:41Z"}
+{"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-18T20:41:10Z"}
+{"ev": "lens", "job": "sz-deviation-top10", "resp": "production", "ts": "2026-12-18T20:41:11Z"}

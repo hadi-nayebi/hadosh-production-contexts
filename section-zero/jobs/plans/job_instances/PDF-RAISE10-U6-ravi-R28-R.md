@@ -77,23 +77,23 @@ deliverables:
     and len(panels)>0 and f==0 and all(p.get('verdict')=='pass' for p in panels) and len(pairs)==3 and m.get('instance')=='PDF-LEGIBILITY-U6-pool-PROD' and m.get('fail_count')=='0' and m.get('verdict')=='pass');
     sys.exit(0 if ok else 1)"
 - kind: gate
-  path: plans/job_instances/PDF-RAISE10-U6-ravi-R28.md
-  check: python3 plans/core/jobs/pdf_raise10_check.py maker plans/job_instances/PDF-RAISE10-U6-ravi-R28.md --instances-dir plans/job_instances --source-pdf plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf
+  path: plans/job_instances/PDF-RAISE10-U6-ravi-R28-R.md
+  check: python3 plans/core/jobs/pdf_raise10_check.py maker plans/job_instances/PDF-RAISE10-U6-ravi-R28-R.md --instances-dir plans/job_instances --source-pdf plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf
 - kind: file
-  path: plans/context/units/unit-06/unit-06-raise10-ravi-r28.pdf
+  path: plans/context/units/unit-06/unit-06-raise10-ravi-r28-r.pdf
   check: python3 plans/core/jobs/pdf_raise10_check.py score --unit-dir plans/context/units/unit-06 --source-pdf plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf --source-sha a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8
-    --source-consolidation plans/context/units/unit-06/consolidation_v5.json --source-consolidation-sha 2ec458a55c98ecb1a5e7b9204df3aac063e27b3d5737dfaa56bdb7942dcbf014 --new-pdf plans/context/units/unit-06/unit-06-raise10-ravi-r28.pdf
-    --new-consolidation plans/context/units/unit-06/consolidation-raise10-ravi-r28.json --build-log plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r28.build.log
-    --raise-file plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r28.md --standards plans/context/STANDARDS.draft.json --build-entry plans/core/pdf/build_unit_pdf.py
+    --source-consolidation plans/context/units/unit-06/consolidation_v5.json --source-consolidation-sha 2ec458a55c98ecb1a5e7b9204df3aac063e27b3d5737dfaa56bdb7942dcbf014 --new-pdf plans/context/units/unit-06/unit-06-raise10-ravi-r28-r.pdf
+    --new-consolidation plans/context/units/unit-06/consolidation-raise10-ravi-r28-r.json --build-log plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r28-r.build.log
+    --raise-file plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r28-r.md --standards plans/context/STANDARDS.draft.json --build-entry plans/core/pdf/build_unit_pdf.py
 - kind: file
-  path: plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r28.md
-  check: python3 plans/core/jobs/pdf_raise10_check.py changes plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r28.md --source-sha a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8
-    --unit-dir plans/context/units/unit-06 --standards plans/context/STANDARDS.draft.json --source-pdf plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf --neighbours "$(cat plans/job_instances/PDF-RAISE10-U6-ravi-R28.files/neighbours.txt)"
+  path: plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r28-r.md
+  check: python3 plans/core/jobs/pdf_raise10_check.py changes plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r28-r.md --source-sha a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8
+    --unit-dir plans/context/units/unit-06 --standards plans/context/STANDARDS.draft.json --source-pdf plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf --neighbours "$(cat plans/job_instances/PDF-RAISE10-U6-ravi-R28-R.files/neighbours.txt)"
     --source-consolidation plans/context/units/unit-06/consolidation_v5.json
 - kind: hq_note
-  path: plans/job_instances/PDF-RAISE10-U6-ravi-R28.files/submit.md
-  check: python3 plans/core/jobs/pdf_raise10_check.py note plans/job_instances/PDF-RAISE10-U6-ravi-R28.files/submit.md --instance PDF-RAISE10-U6-ravi-R28 --standards plans/context/STANDARDS.draft.json --source-consolidation
-    plans/context/units/unit-06/consolidation_v5.json --new-consolidation plans/context/units/unit-06/consolidation-raise10-ravi-r28.json
+  path: plans/job_instances/PDF-RAISE10-U6-ravi-R28-R.files/submit.md
+  check: python3 plans/core/jobs/pdf_raise10_check.py note plans/job_instances/PDF-RAISE10-U6-ravi-R28-R.files/submit.md --instance PDF-RAISE10-U6-ravi-R28-R --standards plans/context/STANDARDS.draft.json
+    --source-consolidation plans/context/units/unit-06/consolidation_v5.json --new-consolidation plans/context/units/unit-06/consolidation-raise10-ravi-r28-r.json
 hadi_verdict: false
 git_schema: {}
 written_by: Ravi
@@ -102,17 +102,18 @@ instance_id: PDF-RAISE10-U6-ravi-R28-R
 type_version: 10
 lifecycle: PENDING
 held_on: ''
-objective: 'Test round R28 PDF-RAISE10 v10 (accept_output false): CONFIRMATION round (5/5 stars, graduation 9/101 blocked until a lane-pair confirmation runs) and U6-first class-fix pair per Noema n-2949.
-  Raise unit-06 assembled PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf (sha256 a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8, PatrickHand-only, cover score withheld)
-  honestly by >= min(pdf_raise_min 5, 79 - work) = 4.65 using consolidation plans/context/units/unit-06/consolidation_v5.json (gate work 74.35 excl reserved fresh_check/approval, sha256 2ec458a55c98ecb1a5e7b9204df3aac063e27b3d5737dfaa56bdb7942dcbf014);
-  every change serves the identical shared class checklist verbatim: "strip beat/panel codes and page headers, hand-lettered balloons (typed boxes fail), fill near-empty dark voids, enlarge tiny labels/chips,
-  computer-space continuity (U14 workshop return excepted)" -- aspect: class-fix raise on the story-order unit (U6 first, then U7-U14 story order), headroom to cap 4.65 carried by comic 0.76/15 + description
-  0.93/15 + clock 0.9/10 partials (noema 0/5 is not the worker''s to claim). Source choice: newest gate-passing U6 PDF -- push80 unit-06-push80-20261217.pdf (sha256 4303ef7ca04a) has no PDF-LEGIBILITY instance
-  and no producing instance for chain_makers, and both raised r21 PDFs sit at work 79.0 cap (no raise headroom), so the class-fix raise re-runs on the REG6 source with the class checklist as its distinct
-  objective; done per unit downstream = fresh-check >=80 + legibility pass on the raised sha, then STAMP80 in story order. All 4 HADI_FEEDBACK files for unit-06 pinned in source; every change cites a standard
-  [STD:], Hadi feedback [HADI:] or a pinned neighbour page [NB:]. Legibility bound to PDF-LEGIBILITY-U6-pool-PROD DONE verdict pass fail_count 0 on this sha (10/10 panels); a verdict fail would route by
-  its checklist fix_type, never into a raise. Confirmation counts only as a real lane pair: each copy claimed by a side-chat lane (claimed_by carrying a lane token -- Context/TestB ravi side, Execute/Forward/Reviews/Learning
-  noema side; a pipeline/main claim does not count), equal skill_sha pinned at mint, cross-review by the other side. Same input both sides; test round, not approval.'
+objective: 'Test round R28-R redo PDF-RAISE10 v10 (accept_output false): CONFIRMATION redo round (R28 ravi REJECTED class checklist A-992, flawed engine redo deleted A-993, both copies reminted clean pinned)
+  (5/5 stars, graduation 9/101 blocked until a lane-pair confirmation runs) and U6-first class-fix pair per Noema n-2949. Raise unit-06 assembled PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf
+  (sha256 a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8, PatrickHand-only, cover score withheld) honestly by >= min(pdf_raise_min 5, 79 - work) = 4.65 using consolidation plans/context/units/unit-06/consolidation_v5.json
+  (gate work 74.35 excl reserved fresh_check/approval, sha256 2ec458a55c98ecb1a5e7b9204df3aac063e27b3d5737dfaa56bdb7942dcbf014); every change serves the identical shared class checklist verbatim: "strip
+  beat/panel codes and page headers, hand-lettered balloons (typed boxes fail), fill near-empty dark voids, enlarge tiny labels/chips, computer-space continuity (U14 workshop return excepted)" -- aspect:
+  class-fix raise on the story-order unit (U6 first, then U7-U14 story order), headroom to cap 4.65 carried by comic 0.76/15 + description 0.93/15 + clock 0.9/10 partials (noema 0/5 is not the worker''s
+  to claim). Source choice: newest gate-passing U6 PDF -- push80 unit-06-push80-20261217.pdf (sha256 4303ef7ca04a) has no PDF-LEGIBILITY instance and no producing instance for chain_makers, and both raised
+  r21 PDFs sit at work 79.0 cap (no raise headroom), so the class-fix raise re-runs on the REG6 source with the class checklist as its distinct objective; done per unit downstream = fresh-check >=80 + legibility
+  pass on the raised sha, then STAMP80 in story order. All 4 HADI_FEEDBACK files for unit-06 pinned in source; every change cites a standard [STD:], Hadi feedback [HADI:] or a pinned neighbour page [NB:].
+  Legibility bound to PDF-LEGIBILITY-U6-pool-PROD DONE verdict pass fail_count 0 on this sha (10/10 panels); a verdict fail would route by its checklist fix_type, never into a raise. Confirmation counts
+  only as a real lane pair: each copy claimed by a side-chat lane (claimed_by carrying a lane token -- Context/TestB ravi side, Execute/Forward/Reviews/Learning noema side; a pipeline/main claim does not
+  count), equal skill_sha pinned at mint, cross-review by the other side. Same input both sides; test round, not approval.'
 source:
 - path: plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf
   sha: f730640bf9beecff6a465389bf131bec62f29b7c
@@ -145,26 +146,31 @@ scope:
   scene: ''
   beat: ''
 target_files:
-- plans/job_instances/PDF-RAISE10-U6-ravi-R28.md
-- plans/context/units/unit-06/unit-06-raise10-ravi-r28.pdf
-- plans/context/units/unit-06/consolidation-raise10-ravi-r28.json
-- plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r28.md
-- plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r28.build.log
-- plans/job_instances/PDF-RAISE10-U6-ravi-R28.files/submit.md
-- plans/job_instances/PDF-RAISE10-U6-ravi-R28.files/neighbours.txt
+- plans/job_instances/PDF-RAISE10-U6-ravi-R28-R.md
+- plans/context/units/unit-06/unit-06-raise10-ravi-r28-r.pdf
+- plans/context/units/unit-06/consolidation-raise10-ravi-r28-r.json
+- plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r28-r.md
+- plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r28-r.build.log
+- plans/job_instances/PDF-RAISE10-U6-ravi-R28-R.files/submit.md
+- plans/job_instances/PDF-RAISE10-U6-ravi-R28-R.files/neighbours.txt
 target_paths: []
 may_create_paths:
-- plans/context/units/unit-06/unit-06-raise10-ravi-r28.pdf
-- plans/context/units/unit-06/consolidation-raise10-ravi-r28.json
-- plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r28.md
-- plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r28.build.log
+- plans/context/units/unit-06/unit-06-raise10-ravi-r28-r.pdf
+- plans/context/units/unit-06/consolidation-raise10-ravi-r28-r.json
+- plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r28-r.md
+- plans/context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r28-r.build.log
 depends_on_instances:
 - PDF-ASSEMBLE-U6-ravi-REG6
 - PDF-LEGIBILITY-U6-pool-PROD
 parent_instance: ''
-redo_of: PDF-RAISE10-U6-ravi-R28
+redo_of: ''
 deadline: ''
+claimed_by: ''
+claimed_at: ''
+maker_run: ''
 held_minutes: 0
+done_at: ''
+own_minutes: ''
 attempts: 0
 run_kind: test
 side: ravi
@@ -175,6 +181,7 @@ minted_by: ravi
 priority: 8
 chain_makers:
 - Production-1725
+skill_path: plans/job_types/_skills/PDF-RAISE10.skill.md
 build_entry: plans/core/pdf/build_unit_pdf.py
 legibility_checklist: plans/job_instances/PDF-LEGIBILITY-U6-pool-PROD/checklist.json
 legibility_instance: PDF-LEGIBILITY-U6-pool-PROD
@@ -189,40 +196,26 @@ unit: unit-06
 input_space: 'unit unit-06; whole assembled PDF REG6 a7974b9a252e; aspect: confirmation + U6-first class-fix raise work74.35 headroom4.65, shared class checklist n-2949, legibility pool-PROD pass'
 same_input_reason: 'deliberate confirmation/class-fix rerun of the R21 REG6 input: raised r21 outputs at work79.0 cap cannot raise, push80 PDF has no legibility/producer gate pass; same source PDF both
   sides, identical objective/source/scope, distinct class-checklist objective per n-2949, distinct from R27 U10'
-new_pdf: unit-06-raise10-ravi-r28.pdf
-new_consolidation: consolidation-raise10-ravi-r28.json
+new_pdf: unit-06-raise10-ravi-r28-r.pdf
+new_consolidation: consolidation-raise10-ravi-r28-r.json
 video_json_sha: 02ed877b55a3918d22303713c825040800d81cb2
-neighbours: '"$(cat plans/job_instances/PDF-RAISE10-U6-ravi-R28.files/neighbours.txt)"'
-input_sha: 9c84db8e06638ab96aa3fb31a863cb7d0a65ada9
-reassigned_from: noema-cross-review
-reassigned_to: fallback-lane
-reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-18T19:50:48+00:00, age 30m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
-reassigned_at: '2026-12-18T20:20:59+00:00'
-reviewed_by_fallback: context after ?m deadline
+neighbours: '"$(cat plans/job_instances/PDF-RAISE10-U6-ravi-R28-R.files/neighbours.txt)"'
+step_stamps_missing: true
 not_by:
 - TestB-1447
-reviewer_cause: 'checks 5/5 but class checklist unmet: P1-P10 codes, typed captions, daylight breaks dark continuity A-992'
-attempt_history:
-- id: PDF-RAISE10-U6-ravi-R28
-  by: TestB-1447
-  at: '2026-12-18T20:26:57+00:00'
-  verdict: 'no'
-  cause: 'checks 5/5 but class checklist unmet: P1-P10 codes, typed captions, daylight breaks dark continuity A-992'
-history:
-- 2026-12-18T20:26:57+00:00 PLANNED->PENDING redo of PDF-RAISE10-U6-ravi-R28
+reviewer_cause: 'checks 5/5 but class checklist unmet: P1-P10 codes, typed captions, daylight breaks dark continuity A-992; flawed engine redo deleted+reminted clean pair A-993'
+input_sha: 9c84db8e06638ab96aa3fb31a863cb7d0a65ada9
+skill_sha: a3dd52eed574208ab8651d6d7681d9ba6b41aa48ba73e68e63dc58ea6a8cd6d9
 critique:
 - pass: 1
-  by: TestB
-  at: '2026-12-18T20:30:53+00:00'
-  verdict: flagged
-  note: 'TestB 1529 pass1: audit C3 no paired PDF-RAISE10-U6-noema-R28-R, C17/C65 target_files/deliverables name rejected original PDF-RAISE10-U6-ravi-R28 not own -R files, C43 claimed_by/maker_run/claimed_at/held_since/done_at/own_minutes None, C51/C65 skill pin dropped vs a3dd52eed574; objective/source same U6 REG6 input but redo cannot seal against own files; flag left for engine/mint owner delete+remint, no hand edit'
+  by: ravi-TLDR-1532a-mint
+  at: '2026-12-18T20:40:13+00:00'
+  verdict: clean
+  note: 'pass1 ravi TLDR-1532a delete+remint A-993, 2 critique iterations: iter1 flawed engine redo PDF-RAISE10-U6-ravi-R28-R audit C3 no pair C17/C65 targets name rejected original C43 null claim fields C51/C65 skill pin dropped, deleted it; clone_mint dry fill + template deliverables side-suffixed (type re-derive shared RAISE10 build.log refused mint exit1, fill carried own -r28-r deliverables) minted pair via jobs.py mint exit0 both. iter2 mint_critique audit p0 clean both twice, objective/source/scope/input_sha 9c84db8e0663/skill_sha a3dd52eed574/pri8/type v10 identical, targets own -R28-R/-r28-r side-disjoint absent on disk, neighbours.txt copied identical both, not_by failed/prior makers, PENDING awaiting Noema pass2 non-minting side before CLAIMABLE'
   side: ravi
-- pass: 2
-  by: noema-pipeline-next1065
-  at: '2026-12-18T20:36:08+00:00'
-  verdict: flagged
-  note: 'pass2 noema targeted FLAGGED stays PENDING: PDF-RAISE10-U6-ravi-R28-R pri8 v10 ravi redo of REJECTED PDF-RAISE10-U6-ravi-R28, identical input_sha 9c84db8e0663 and objective to original and pair noema-R28 (DONE), source pins 12/12 oid exact fresh; BUT (1) skill_path/skill_sha dropped entirely vs original/pair pin a3dd52eed574 injected-body verified recomputed from landed PDF-RAISE10.skill.md, D19 equal-pin impossible, and (2) target_files/deliverables name rejected original PDF-RAISE10-U6-ravi-R28(.files) and r28 pdf/consolidation/note, no own -R target anywhere, so an honest seal would overwrite rejected original files or land outside target_files (C65 class), and (3) pass1 already flagged not clean/fixed. Owner delete+remint redo clean: own -R instance/pdf/consolidation/note/build-log/submit/neighbours targets, skill_path plans/job_types/_skills/PDF-RAISE10.skill.md + skill_sha a3dd52eed574208ab8651d6d7681d9ba6b41aa48ba73e68e63dc58ea6a8cd6d9 retained, reviewer_cause class checklist (strip P1-P10 codes, hand-letter captions, dark computer-space continuity) explicit in objective, fresh pass1 clean, never hand-repair this file'
-  side: noema
+history:
+- 2026-12-18T20:39:20+00:00 PLANNED->PENDING minted
+held_since: ''
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
