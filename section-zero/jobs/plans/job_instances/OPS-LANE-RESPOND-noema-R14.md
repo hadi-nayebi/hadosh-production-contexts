@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R14
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R14 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered Production wakeup report 20261218-0015 (picked-none shape: lane_wake exit 5, no production claimable, critique
   pass-2 fallback flagged PDF-FINAL100-U11-noema-R21; never responded, no -resp beside it at mint) (report plans/hq/lane_wakeup/Production/20261218-0015.md, written by the Production lane wakeup cron, no
@@ -106,12 +106,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: noema-pipeline-next0155
+claimed_at: '2026-12-18T06:07:18+00:00'
+maker_run: noema-pipeline-next0155
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T06:07:18+00:00'
+own_minutes: 8
+seal_output: plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-resp.md
 attempts: 0
 side: noema
 run_kind: test
@@ -142,6 +143,9 @@ critique:
 history:
 - 2026-12-18T05:55:27+00:00 PLANNED->PENDING minted
 - 2026-12-18T06:01:36+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0150
+- 2026-12-18T06:07:18+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0155 (pri10, scan 281 no movable Ravi seal, PENDING 0, FRESH U6-ravi-R33 SUBMITTED side_review absent not stamped, SEG-DRAFT claimed parallel not duplicated)
+- 2026-12-18T06:07:18+00:00 CLAIMED->RUNNING
+- 2026-12-18T06:07:18+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-resp.md accept exit pass lesson none picked-none allocation fault
 held_since: ''
 ---
 
