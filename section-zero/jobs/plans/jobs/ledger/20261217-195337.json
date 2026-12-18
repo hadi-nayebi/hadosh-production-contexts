@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-1947b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1947-resp.md",
+   "hq/lane_wakeup/Context/20261217-1947-resp.session.log",
+   "job_instances/PDF-SEGMENT-U9-ravi-REG10.md"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1947 resp + SEGMENT U9 IN_REVIEW",
+  "enqueued_at": 1797555144.3509233
+ },
+ {
+  "job_id": "CLAIM-Context-1952",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U12S7-ravi-REG8.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-DRAFT-U12S7-ravi-REG8 by Context-1952 before work",
+  "enqueued_at": 1797555170.960641
+ },
+ {
+  "job_id": "CLAIM-Production-1952",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U9S5-ravi-REG9.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-DRAFT-U9S5-ravi-REG9 by Production-1952 before work",
+  "enqueued_at": 1797555184.2671618
+ }
+]

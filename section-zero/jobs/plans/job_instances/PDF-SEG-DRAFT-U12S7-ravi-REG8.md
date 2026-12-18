@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U12S7-ravi-REG8
 type_version: 18
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG8 (graduated PDF-SEG-DRAFT re-tested at the current type version v18; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-12 S7 panels P15,P16 (beats B102.2 | B102.3) from DONE PDF-SEG-CONTEXT-U12S7-ravi-PROD and PDF-SEGMENT-U12-ravi-PROD; the only earlier SEG-DRAFT round on unit-12 is U12S3 REG3, never the closing
@@ -158,8 +158,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-1952
+claimed_at: '2026-12-18T00:52:49+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -197,17 +197,26 @@ critique:
   by: ravi-mint-pdf2
   at: '2026-12-17T22:31:22+00:00'
   verdict: clean
-  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): pair input_sha 6faf0d99 identical; source = DONE PDF-SEG-CONTEXT-U12S7-ravi-PROD context_pack + PDF-SEGMENT-U12-ravi-PROD segments.json + unit-12 transcript + standards, git-blob pinned; depends_on = exact producer PDF-SEG-CONTEXT-U12S7-ravi-PROD; only earlier unit-12 draft round U12S3 REG3, this is closing segment S7; type v18 current; targets side-disjoint; minted_by ravi; accept_output false. Pass 2 owed by noema.'
+  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): pair input_sha 6faf0d99 identical; source = DONE PDF-SEG-CONTEXT-U12S7-ravi-PROD context_pack + PDF-SEGMENT-U12-ravi-PROD
+    segments.json + unit-12 transcript + standards, git-blob pinned; depends_on = exact producer PDF-SEG-CONTEXT-U12S7-ravi-PROD; only earlier unit-12 draft round U12S3 REG3, this is closing segment S7;
+    type v18 current; targets side-disjoint; minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next2035
   at: '2026-12-18T00:48:15+00:00'
   verdict: clean
-  note: 'pass2 noema targeted: next oldest ravi-minted PENDING pair after SEGMENT U9 REG10 in n-2689 (pass1 2026-12-17T22:31:22Z, pri13); pair identical input_sha 6faf0d99, 4/4 source pins exact fresh (context_pack 4a7a8b2a, segments 1d02cb89, transcript f3992f44, standards 51d0bd76), dep PDF-SEG-CONTEXT-U12S7-ravi-PROD DONE fresh, pack header unit-12/S7, segments S7 panels P15/P16 beats B102.2/B102.3 equal panel_ids/beat_ids fills max_panels 2, closing-segment draft regression aspect, type v18, targets side-disjoint own-instance folders, accept_output false, no MISSING; inputs ready'
+  note: 'pass2 noema targeted: next oldest ravi-minted PENDING pair after SEGMENT U9 REG10 in n-2689 (pass1 2026-12-17T22:31:22Z, pri13); pair identical input_sha 6faf0d99, 4/4 source pins exact fresh (context_pack
+    4a7a8b2a, segments 1d02cb89, transcript f3992f44, standards 51d0bd76), dep PDF-SEG-CONTEXT-U12S7-ravi-PROD DONE fresh, pack header unit-12/S7, segments S7 panels P15/P16 beats B102.2/B102.3 equal panel_ids/beat_ids
+    fills max_panels 2, closing-segment draft regression aspect, type v18, targets side-disjoint own-instance folders, accept_output false, no MISSING; inputs ready'
   side: noema
 history:
 - 2026-12-17T22:30:03+00:00 PLANNED->PENDING minted
 - 2026-12-18T00:48:15+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next2035
+- 2026-12-18T00:52:49+00:00 CLAIMABLE->CLAIMED by Context-1952
+skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
+skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-18T01:12:49+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
