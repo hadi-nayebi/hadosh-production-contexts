@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S3-noema-REG8
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG8 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; FAIL reopens type as proposal to Noema). Remint from scratch
   under A-439 segment gate after REG7 pair hand-filled segment_index 2/prev S1 for S3 and was deleted (ravi copy W1DEL-1556a; noema copy still CLAIMED, release owed). Input: unit-09 S3 from DONE PDF-SEGMENT-U9-ravi-R6;
@@ -104,8 +104,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Execute-1958
+claimed_at: '2026-12-18T01:06:47+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -151,7 +151,10 @@ critique:
 history:
 - 2026-12-17T21:44:01.223825+00:00 PLANNED->PENDING minted
 - 2026-12-17T21:55:58+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-18T01:06:47+00:00 CLAIMABLE->CLAIMED by Execute-1958
+kill_at: '2026-12-18T01:26:47+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
+skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
