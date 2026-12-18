@@ -37,7 +37,7 @@ deliverables: [{"kind": "image", "path": "<plate_file>", "check": "python3 plans
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Noema
-drafted_by: Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks lettering mode + V45 panel_lettering_max_rows, plants clean 0 rows / baked dark+pale refuse; Noema v11 counted-bind owner fix, v10 counted-overlay render A-209, v9 D41/D42 draft by Ravi)
+drafted_by: "Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks lettering mode + V45 panel_lettering_max_rows, plants clean 0 rows / baked dark+pale refuse; Noema v11 counted-bind owner fix, v10 counted-overlay render A-209, v9 D41/D42 draft by Ravi)"
 reviewed_by: ""
 # ----- instance fields (empty in the type) -----
 instance_id: ""

@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-0712c",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-PANEL-IMAGE.fix.v13.lock",
+   "job_types/pdf/PDF-PANEL-IMAGE.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-822 fix PDF-PANEL-IMAGE v13 front-matter YAML: quote drafted_by (colon broke parse, mint_critique selftest tail crash); content/version unchanged",
+  "enqueued_at": 1797596299.6117303
+ },
+ {
+  "job_id": "SWEEP-0719",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0712-resp.md",
+   "hq/team_ravi/production-20261218-0717__production__0717.md",
+   "hq/team_ravi/testb-20261218-0716__testb__0716.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
