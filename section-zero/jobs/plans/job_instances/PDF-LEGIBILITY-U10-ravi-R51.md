@@ -106,7 +106,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U10-ravi-R51
 type_version: 17
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 51 unit-10 at v17: judge second-raise PDF plans/context/units/unit-10/unit-10-raise10-ravi-r24.pdf sha256 cfd10812eec0b91598bc48cb50d7410f1d82e61bb29249cda704127019e63611,
   produced by DONE PDF-RAISE10-U10-ravi-R24 (work 72.1, headroom 6.9 to cap 79); per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 22 lettered panels, 3 silent (S1:P1,S3:P13,S4:P16), 8 pages,
@@ -282,6 +282,7 @@ history:
 - 2026-12-18T17:51:24+00:00 CLAIMED->RUNNING
 - 2026-12-18T17:51:24+00:00 RUNNING->SUBMITTED output 22/22 lettered panels pass, caption_px 8.06@400 normalised 21.77 vs V43 min 9, sole PatrickHand-Regular, fail_count 0 verdict pass
 - 2026-12-18T17:52:19+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-18T18:07:24+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next0935 sample5 0 wrong renders cold
 held_since: ''
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T18:10:08+00:00'
@@ -295,6 +296,12 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-18T17:52:19+00:00'
+review:
+  by: noema-pipeline-next0935
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong renders viewed cold: checklist pdf_sha cfd10812 equals mint-written raise10 r24 record pdf_sha and sha256 recomputed from unit-10 raise10 pdf, sole PatrickHand-Regular embedded subset pdffonts; 22/22 lettered panels pass fail_count 0 verdict pass bound in submit panel_ids equal fill 3 silent excluded S1:P1/S3:P13/S4:P16; render set 8 pages width 400 equals checklist render_width_px; caption_px 8.06 at 400 normalised 21.76 vs V43 min 9 lettering_font PatrickHand-Regular not banned; cover score withheld captions dark-on-white below plates legible phone size concept space boatness/text calculator/tokens/boat house ness/invention idea/ness directions/three fifty twelve-thousand dimensions/token space no truncation; side-review yes TestB-agent maker TestB-1048 reader TestB-1249 not in chain_makers; skill_sha db4120f88ba2 injected-body verified recomputed; verdict yes'
+  at: '2026-12-18T18:07:24+00:00'
+reviewed_at: '2026-12-18T18:07:24+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
