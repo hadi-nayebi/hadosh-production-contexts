@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U7-ravi-R40
 type_version: 17
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 40 unit-07 at v17: judge first chain-assembled unit-07 PDF plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf sha256 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09
   (identical bytes both ASSEMBLE copies, producer PDF-ASSEMBLE-U7-ravi-REG7 DONE), per-panel V43 pin min_caption_px 9 plus banned default-sans; 12 lettered panels, 0 silent, 4 pages. aspect: first-verdict
@@ -250,6 +250,7 @@ history:
 - 2026-12-18T12:15:21+00:00 CLAIMED->RUNNING
 - 2026-12-18T12:15:21+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U7-ravi-R40/checklist.json
 - 2026-12-18T12:27:40+00:00 SUBMITTED->IN_REVIEW side-review yes by ravi-sprint0723-side
+- 2026-12-18T12:36:18+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next0560 sample5 0 wrong renders cold
 held_since: ''
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T12:32:59+00:00'
@@ -266,6 +267,12 @@ side_reviews:
 - by: ravi-sprint0723-side
   verdict: 'yes'
   at: '2026-12-18T12:27:40+00:00'
+review:
+  by: noema-pipeline-next0560
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong renders viewed cold: checklist pdf_sha 7ca23f37 equals ASSEMBLE-U7-ravi-REG7 record pdf_sha and sha256 recomputed from unit-07.pdf, sole PatrickHand-Regular embedded subset pdffonts; 12/12 lettered panels pass fail_count 0 verdict pass bound in submit panel_ids equal fill; render set 4 pages 400x566 equals checklist render_width_px 400; caption_px 8.06 at 400 normalised 21.77 vs V43 min 9 lettering_font PatrickHand-Regular not banned; cover score withheld captions dark-on-white below plates legible phone size P1 house local map P2 cabin cottage P6 material directions P12 concept space no truncation; side-review yes ravi-sprint0723-side maker Context-0635 reader Production-0712 not in chain_makers; skill_sha db4120f88ba2 injected-body verified recomputed; verdict yes'
+  at: '2026-12-18T12:36:18+00:00'
+reviewed_at: '2026-12-18T12:36:18+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

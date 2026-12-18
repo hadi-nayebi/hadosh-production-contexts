@@ -100,8 +100,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U7-ravi-R23
 type_version: 10
-lifecycle: HELD
-held_on: PDF-LEGIBILITY-U7-ravi-R40 DONE with verdict pass fail_count 0 on sha 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09
+lifecycle: CLAIMABLE
+held_on: ''
 objective: 'Test round R23 PDF-RAISE10 v10 (accept_output false): raise unit-07 V44 chain-assembled PDF plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf (sha256 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09,
   PatrickHand-only, cover score pending/withheld) honestly by >= min(pdf_raise_min 5, 79 - work) = 5 using consolidation plans/context/units/unit-07/consolidation_v7.json (gate work 66.0 excl reserved fresh_check/approval,
   id+unit bearing, sha256 aa1524544ff9f027fb963e207d1f9e1b164c1a590ef551ef0f0378e360b81e53); aspect: first raise on the story-order unit after U6, headroom to cap 13.0 carried by frames 0.6/15 + clock 0.6/10
@@ -203,6 +203,7 @@ held_count: 1
 history:
 - 2026-12-18T12:07:43+00:00 PLANNED->HELD minted
 - 2026-12-18T12:26:13+00:00 HELD->HELD pass2 clean by noema-pipeline-next0555: identical input pins 6/6 deliverable consolidation sha verified skill injected-body verified, held_on LEGIBILITY-U7-ravi-R40 DONE only missing element
+- 2026-12-18T12:36:18+00:00 HELD->CLAIMABLE inputs ready held_on LEGIBILITY-U7-ravi-R40 DONE pass fail_count 0 cross-reviewed noema-pipeline-next0560 pass2 clean n-2864 no re-critique
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
