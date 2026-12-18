@@ -1,0 +1,50 @@
+session_id: worker-testb-20261218-1353-62a48765
+13:54:15 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+13:54:17 step 1 EXIT 0 09f414eda2 batch 13:53:52: 2 jobs (+162 -4 lines, 11 files)
+13:54:17 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+13:54:17 step 2 EXIT 0 seen
+13:54:17 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+13:54:18 step 3 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) ·
+13:54:18 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+13:54:18 step 4 EXIT 0 communication
+13:54:18 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1353 --side ravi --claim
+13:54:25 step 5 EXIT 0 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+13:54:35 step 6 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb-1353-open.txt; wc -l ~/workspace/scratch/testb-1353-open.txt; head -5 ~/workspace/scratch/testb-1353-open.txt
+13:54:35 step 6 EXIT 0 117 /home/hatch/workspace/scratch/testb-1353-open.txt
+13:54:35 step 7 RUN sed -n '1,120p' plans/job_instances/PDF-RAISE10-U10-noema-R27.md
+13:54:35 step 7 EXIT 0 ---
+13:54:35 step 8 RUN ls -l plans/context/units/unit-10/unit-10-raise10-noema-r27.pdf plans/context/units/unit-10/RAISE10_cfd10812eec0b91598bc48cb50d7410f1d82e61bb29249cda704127019e63611-noema-r27.md plans/job_instances/PDF-RAISE10-U10-noema-R27.files/submit.md && cat plans/job_instances/PDF-RAISE10-U10-noema-R27.files/submit.md
+13:54:35 step 8 EXIT 2 -rw-rw---- 1 root nogroup 584 Dec 18 13:53 plans/context/units/unit-10/RAISE10_cfd10812eec0b91598bc48cb50d7410f1d82e61bb29249cda704127019e63611-noema-r27.md
+13:54:43 step 9 RUN cat plans/job_instances/PDF-RAISE10-U10-noema-R27.files/submit.md; echo ---RAISE---; cat plans/context/units/unit-10/RAISE10_cfd10812eec0b91598bc48cb50d7410f1d82e61bb29249cda704127019e63611-noema-r27.md; echo ---LS---; ls plans/context/units/unit-10/ | grep -i r27
+13:54:43 step 9 EXIT 0 instance: PDF-RAISE10-U10-noema-R27
+13:54:43 step 10 RUN git ls-tree -r --name-only FETCH_HEAD | grep -E 'raise10-noema-r27|RAISE10_cfd10812.*noema-r27|PDF-RAISE10-U10-noema-R27'
+13:54:44 step 10 EXIT 0 section-zero/jobs/plans/context/units/unit-10/RAISE10_cfd10812eec0b91598bc48cb50d7410f1d82e61bb29249cda704127019e63611-noema-r27.build.log
+13:54:44 step 11 RUN grep -E '^(lifecycle|claimed_by|maker_run|done_at):' plans/job_instances/PDF-RAISE10-U10-ravi-R27.md; ls -l plans/context/units/unit-10/*ravi-r27* 2>&1 | head
+13:54:44 step 11 EXIT 0 lifecycle: IN_REVIEW
+13:54:44 step 12 RUN sed -n '120,260p' plans/job_instances/PDF-RAISE10-U10-noema-R27.md
+13:54:44 step 12 EXIT 0 - path: plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/unit-11.pdf
+13:55:00 step 13 RUN git show FETCH_HEAD:section-zero/jobs/plans/context/units/unit-10/unit-10-raise10-noema-r27.pdf > ~/workspace/section-zero/polish/plans/context/units/unit-10/unit-10-raise10-noema-r27.pdf && git show FETCH_HEAD:section-zero/jobs/plans/context/units/unit-10/RAISE10_cfd10812eec0b91598bc48cb50d7410f1d82e61bb29249cda704127019e63611-noema-r27.build.log > ~/workspace/section-zero/polish/plans/context/units/unit-10/RAISE10_cfd10812eec0b91598bc48cb50d7410f1d82e61bb29249cda704127019e63611-noema-r27.build.log && sha256sum ~/workspace/section-zero/polish/plans/context/units/unit-10/unit-10-raise10-noema-r27.pdf && cat ~/workspace/section-zero/polish/plans/context/units/unit-10/RAISE10_cfd10812eec0b91598bc48cb50d7410f1d82e61bb29249cda704127019e63611-noema-r27.build.log
+13:55:07 step 13 EXIT 0 79f180a9c519787d816af0ea616a8b7374dace978006a93e1338dcc3e3d2af9f  /home/hatch/workspace/section-zero/polish/plans/context/units/unit-10/unit-10-raise10-noema-r2
+13:55:07 step 14 RUN python3 -c "import json,re,sys; c=json.load(open('plans/job_instances/PDF-LEGIBILITY-U10-ravi-R51/checklist.json')); n=open('plans/job_instances/PDF-LEGIBILITY-U10-ravi-R51.files/submit.md').read(); panels=c.get('panels') or []; f=sum(1 for p in panels if p.get('verdict')=='fail'); pairs=re.findall(r'^(instance|fail_count|verdict):\s*(\S+)\s*$',n,re.M); m=dict(pairs); ok=(c.get('pdf_sha')=='cfd10812eec0b91598bc48cb50d7410f1d82e61bb29249cda704127019e63611' and len(panels)>0 and f==0 and all(p.get('verdict')=='pass' for p in panels) and len(pairs)==3 and m.get('instance')=='PDF-LEGIBILITY-U10-ravi-R51' and m.get('fail_count')=='0' and m.get('verdict')=='pass'); sys.exit(0 if ok else 1)"
+13:55:07 step 14 EXIT 0 no output
+13:55:07 step 15 RUN python3 plans/core/jobs/pdf_raise10_check.py maker plans/job_instances/PDF-RAISE10-U10-noema-R27.md --instances-dir plans/job_instances --source-pdf plans/context/units/unit-10/unit-10-raise10-ravi-r24.pdf
+13:55:45 step 15 EXIT 0 PASS
+13:55:45 step 16 RUN python3 plans/core/jobs/pdf_raise10_check.py score --unit-dir plans/context/units/unit-10 --source-pdf plans/context/units/unit-10/unit-10-raise10-ravi-r24.pdf --source-sha cfd10812eec0b91598bc48cb50d7410f1d82e61bb29249cda704127019e63611 --source-consolidation plans/context/units/unit-10/consolidation-raise10-ravi-r24.json --source-consolidation-sha 7b2cf23ae8a8f4fa03740ead87a3068615c4068ecca904414b8109c810714c60 --new-pdf plans/context/units/unit-10/unit-10-raise10-noema-r27.pdf --new-consolidation plans/context/units/unit-10/consolidation-raise10-noema-r27.json --build-log plans/context/units/unit-10/RAISE10_cfd10812eec0b91598bc48cb50d7410f1d82e61bb29249cda704127019e63611-noema-r27.build.log --raise-file plans/context/units/unit-10/RAISE10_cfd10812eec0b91598bc48cb50d7410f1d82e61bb29249cda704127019e63611-noema-r27.md --standards plans/context/STANDARDS.draft.json --build-entry plans/core/pdf/build_unit_pdf.py
+13:55:52 step 16 EXIT 0 PASS
+13:55:52 step 17 RUN python3 plans/core/jobs/pdf_raise10_check.py changes plans/context/units/unit-10/RAISE10_cfd10812eec0b91598bc48cb50d7410f1d82e61bb29249cda704127019e63611-noema-r27.md --source-sha cfd10812eec0b91598bc48cb50d7410f1d82e61bb29249cda704127019e63611 --unit-dir plans/context/units/unit-10 --standards plans/context/STANDARDS.draft.json --source-pdf plans/context/units/unit-10/unit-10-raise10-ravi-r24.pdf --neighbours "$(cat plans/job_instances/PDF-RAISE10-U10-noema-R27.files/neighbours.txt)" --source-consolidation plans/context/units/unit-10/consolidation-raise10-ravi-r24.json
+13:55:52 step 17 EXIT 0 PASS
+13:55:52 step 18 RUN python3 plans/core/jobs/pdf_raise10_check.py note plans/job_instances/PDF-RAISE10-U10-noema-R27.files/submit.md --instance PDF-RAISE10-U10-noema-R27 --standards plans/context/STANDARDS.draft.json --source-consolidation plans/context/units/unit-10/consolidation-raise10-ravi-r24.json --new-consolidation plans/context/units/unit-10/consolidation-raise10-noema-r27.json
+13:55:52 step 18 EXIT 0 PASS
+13:55:52 step 19 RUN python3 plans/core/jobs/pdf_raise10_check.py readers --help 2>&1 | head -40
+13:55:52 step 19 EXIT 0 usage: pdf_raise10_check.py readers [-h] files [files ...]
+13:56:02 step 20 RUN python3 plans/core/jobs/pdf_raise10_check.py readers plans/core/jobs/pdf_fresh_check.py plans/core/jobs/pdf_checks.py plans/core/jobs/stamp_check.py plans/core/jobs/composite_check.py; echo readers_exit:$?
+13:56:02 step 20 EXIT 0 plans/core/jobs/pdf_fresh_check.py:878: reader picks a PDF/consolidation version by listing files ('pdfs = sorted(glob.glob(os.path.join(ud, "*storyboard-v*.pdf
+13:56:02 step 21 RUN diff plans/context/units/unit-10/RAISE10_cfd10812eec0b91598bc48cb50d7410f1d82e61bb29249cda704127019e63611-ravi-r27.md plans/context/units/unit-10/RAISE10_cfd10812eec0b91598bc48cb50d7410f1d82e61bb29249cda704127019e63611-noema-r27.md; echo diff_exit:$?; cat plans/job_instances/PDF-RAISE10-U10-ravi-R27.files/submit.md
+13:56:02 step 21 EXIT 0 2,8c2,4
+13:56:02 step 22 RUN mkdir -p ~/workspace/scratch/testb1353 && pdftoppm -png -r 80 -f 2 -l 3 plans/context/units/unit-10/unit-10-raise10-noema-r27.pdf ~/workspace/scratch/testb1353/p && pdftoppm -png -r 80 -f 6 -l 6 plans/context/units/unit-10/unit-10-raise10-noema-r27.pdf ~/workspace/scratch/testb1353/q && ls ~/workspace/scratch/testb1353/
+13:56:07 step 22 EXIT 0 p-2.png
+13:56:07 step 23 RUN python3 -c "import json; a=json.load(open('plans/context/units/unit-10/consolidation-raise10-ravi-r24.json')); b=json.load(open('plans/context/units/unit-10/consolidation-raise10-noema-r27.json')); print(sorted(set(a)|set(b))); [print(k, a.get(k)!=b.get(k)) for k in sorted(set(a)|set(b))]"
+13:56:07 step 23 EXIT 0 ['changes', 'changes_title', 'cover_note', 'eta_final_est', 'items', 'left', 'unit', 'version']
+13:56:28 step 24 RUN grep -H -E '^(lifecycle|claimed_by|side):' plans/job_instances/PDF-RAISE10-U10-ravi-R27.md plans/job_instances/OPS-LANE-RESPOND-ravi-R15-R.md plans/job_instances/PDF-RAISE10-U10-noema-R27.md; date '+%H:%M:%S'; grep -c '^🔴' ~/workspace/scratch/testb-1353-open.txt; tail -3 ~/workspace/scratch/testb-1353-open.txt
+13:56:28 step 24 EXIT 0 plans/job_instances/PDF-RAISE10-U10-ravi-R27.md:lifecycle: IN_REVIEW
+13:56:28 DECIDE cross-review evidence supports yes: checks 5/5, footers viewed p2/p3/p6, readers only known globbing; worker does not stamp, agent stamps

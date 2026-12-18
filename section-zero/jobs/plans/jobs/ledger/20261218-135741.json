@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-B1353",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1353.md",
+   "hq/lane_wakeup/TestB/20261218-1353.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 70,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1353 cross-review PDF-RAISE10-U10-noema-R27 evidence yes checks 5/5",
+  "enqueued_at": 1797620222.099237
+ },
+ {
+  "job_id": "TLDR-1346be",
+  "author": "ravi",
+  "files": [
+   "job_instances/UNIT-PDF-U6-ravi-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "rehold UNIT-PDF-U6-ravi-R2 on exact Hadi stamp gate",
+  "enqueued_at": 1797620234.266599
+ },
+ {
+  "job_id": "SWEEP-1357",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1353-resp.md",
+   "hq/team_ravi/production-20261218-1355__production__1355.md",
+   "hq/team_ravi/testb-20261218-1353__testb__1353.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

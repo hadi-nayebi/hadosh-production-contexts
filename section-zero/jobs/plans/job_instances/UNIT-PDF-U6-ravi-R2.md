@@ -97,9 +97,8 @@ reviewed_by: ''
 instance_id: UNIT-PDF-U6-ravi-R2
 type_version: 11
 lifecycle: HELD
-held_on: 'PDF-FINAL100-U6-ravi-R10 HELD waiting PDF-STAMP80-U6-ravi-R10 DONE with Hadi STAMP >=80 in story order (unit-06 next after approved unit-05); composite close requires all 12 child types DONE,
-  STAMP80/APPLY/FINAL100 held on that stamp, so no lane work exists now (lead-only default_lane/side_chats [lead]: idle-fallback and claim-deadline both skip lead, CLAIMABLE since 2026-12-17T21:10Z unpickable
-  ~9h); mirrors UNIT-PDF-U6-noema-R2 HELD; release when FINAL100 DONE (manifesto 02:00 worker C)'
+held_on: 'Hadi stamp gate chain: honest-80 unit-06 PDF (newest blind raised sha 10ad5e30 fresh-check R49 DONE 0.462/0.452 below 80; STAMP80/FINAL100 R10 dead pins invalidated TLDR-1346b) then STAMP80 remint
+  + Hadi STAMP >=80 in story order (unit-05 approved), APPLY children, FINAL100; composite close requires all 12 child types DONE'
 objective: 'UNIT-PDF v11 composite graduation round 2, ravi side, same input both sides: grow unit-06 storyboard PDF from locked transcript to Hadi 100; transcript lock predates catalog (TRANSCRIPT_LOCKED.md
   pinned at blob sha 63f7522f), video_json plans/context/STANDARDS.draft.json pinned at sha 51d0bd76, neighbours: unit-05 approved, unit-07 storyboard v7. Side-named target per v11: this side writes plans/job_instances/UNIT-PDF-U6-ravi-R2/UNIT_PDF_STATUS.md
   in its own instance folder, no target inside another round''s folder, one-open counts per side. depends_on names DONE representative child-chain instances (SEGMENT/SEG-CONTEXT/SEG-DRAFT/PANEL-IMAGE/SEG-IMAGE/ASSEMBLE-REG3);
@@ -138,7 +137,7 @@ deadline: ''
 claimed_by: ''
 claimed_at: ''
 maker_run: ''
-held_since: '2026-12-18T07:07:23+00:00'
+held_since: '2026-12-18T18:57:13+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -183,7 +182,9 @@ history:
 - '2026-12-18T07:07:23+00:00 CLAIMABLE->HELD PDF-FINAL100-U6-ravi-R10 HELD waiting PDF-STAMP80-U6-ravi-R10 DONE with Hadi STAMP >=80 in story order (unit-06 next after approved unit-05); composite close
   requires all 12 child types DONE, STAMP80/APPLY/FINAL100 held on that stamp, so no lane work exists now (lead-only default_lane/side_chats [lead]: idle-fallback and claim-deadline both skip lead, CLAIMABLE
   since 2026-12-17T21:10Z unpickable ~9h); mirrors UNIT-PDF-U6-noema-R2 HELD; release when FINAL100 DONE (manifesto 02:00 worker C)'
-held_count: 1
+- '2026-12-18T18:57:13+00:00 HELD->HELD Hadi stamp gate chain: honest-80 unit-06 PDF (newest blind raised sha 10ad5e30 fresh-check R49 DONE 0.462/0.452 below 80; STAMP80/FINAL100 R10 dead pins invalidated
+  TLDR-1346b) then STAMP80 remint + Hadi STAMP >=80 in story order (unit-05 approved), APPLY children, FINAL100; composite close requires all 12 child types DONE'
+held_count: 2
 ---
 
 # UNIT-PDF — Grow one unit's storyboard PDF from locked transcript to Hadi's 100
