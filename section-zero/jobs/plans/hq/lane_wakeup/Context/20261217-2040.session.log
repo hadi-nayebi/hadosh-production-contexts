@@ -1,0 +1,29 @@
+session_id: worker-20261217-2040-ctx-b41e
+20:40:22 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short FETCH_HEAD
+20:40:25 step 1 EXIT 0 fetch done head above
+20:40:30 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2040 --side ravi --claim
+20:40:40 step 2 EXIT 0 pick output in scratch ctx2040-pick.txt
+20:40:52 step 3 RUN sed -n 1,120p plans/job_instances/PDF-SEG-DRAFT-U13S8-ravi-REG10.md; ls -R plans/job_instances/PDF-SEG-DRAFT-U13S8-ravi-REG10* 2>/dev/null; cat plans/job_instances/PDF-SEG-DRAFT-U13S8-ravi-REG10/draft.json
+20:40:52 step 3 EXIT 0 instance and draft read
+20:41:01 step 4 RUN grep lifecycle/claimed_by/submitted instance; cat context_pack; grep transcript B104.6; cat briefs; cat submit.md; partner noema REG10 draft
+20:41:01 step 4 EXIT 0 inputs read
+20:41:09 step 5 RUN python3 extract deliverable checks from instance front matter and run each verbatim via shell
+20:41:10 step 5 EXIT 0 checks rerun, exits above
+20:41:24 step 6 RUN python3 direct substance verify check2 conditions (balloons<=2, purpose in pack+brief, axis empty no trigger, brief/prompt paths, no balloon wording in brief)
+20:41:24 step 6 EXIT 0 substance verified
+20:41:35 step 7 RUN git -C repo show FETCH_HEAD:plans/job_instances/PDF-SEG-DRAFT-U13S8-ravi-REG10/draft.json cmp local; grep lifecycle remote instance
+20:41:36 step 7 EXIT 0 remote verified
+20:41:52 step 8 RUN git -C repo show origin/muse/sz-jobs draft cmp + lifecycle
+20:41:52 step 8 EXIT 0 remote verified origin/muse/sz-jobs
+20:42:19 step 9 RUN git show origin/muse/sz-jobs:section-zero/jobs/plans/job_instances/PDF-SEG-DRAFT-U13S8-ravi-REG10/draft.json cmp; lifecycle
+20:42:19 step 9 EXIT 0 remote cmp equal
+20:42:54 step 10 RUN python3 scan job_instances lifecycle IN_REVIEW/SUBMITTED ravi counts
+20:42:54 step 10 EXIT 0 owed scan done
+20:43:11 step 11 RUN grep review/history tail instance after lifecycle DONE flip
+20:43:11 step 11 EXIT 0 flip evidence above
+20:43:27 step 12 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open --job sz-ctx-lane-tldr; lens --job sz-ctx-lane-tldr --next
+20:43:27 step 12 EXIT 0 asks captured
+20:44:14 step 13 RUN python3 assemble TLDR 20261217-2040.md with asks lines
+20:44:14 step 13 EXIT 0 TLDR written
+20:44:25 step 14 RUN python3 plans/context/jobcommit.py TLDR-2040 Context-2040-fallback-review-evidence --files plans/hq/lane_wakeup/Context/20261217-2040.md plans/hq/lane_wakeup/Context/20261217-2040.session.log --author ravi
+20:44:26 step 14 EXIT 0 jobcommit queued TLDR-2040

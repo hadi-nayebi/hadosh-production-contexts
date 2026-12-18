@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "TLDR-2039",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-2038-resp.md",
+   "hq/lane_wakeup/TestB/20261217-2038-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2038 accept",
+  "enqueued_at": 1797558228.7000709
+ },
+ {
+  "job_id": "CLAIM-Production-2043",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U9S5-ravi-REG11.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-IMAGE-U9S5-ravi-REG11 by Production-2043 before work",
+  "enqueued_at": 1797558259.372342
+ },
+ {
+  "job_id": "CLAIM-TestB-2044",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U14-ravi-R100.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-FRESH-CHECK-U14-ravi-R100 by TestB-2044 before work",
+  "enqueued_at": 1797558264.1366372
+ },
+ {
+  "job_id": "TLDR-2040",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-2040.md",
+   "hq/lane_wakeup/Context/20261217-2040.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 113,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2040 fallback review evidence PDF-SEG-DRAFT-U13S8-ravi-REG10",
+  "enqueued_at": 1797558266.3679688
+ }
+]

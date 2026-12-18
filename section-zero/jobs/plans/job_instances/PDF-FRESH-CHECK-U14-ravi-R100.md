@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U14-ravi-R100
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-FRESH-CHECK star-farm round R100 v12, ravi side, real owed work: independently score the current V44 unit-14 assembled PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf (sha256
   bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2, PatrickHand-only per pdffonts) against transcript and standards; no fresh_status exists for this sha (every earlier U14 round on it was
@@ -111,8 +111,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-2044
+claimed_at: '2026-12-18T01:44:23+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -153,16 +153,25 @@ critique:
   by: ravi-mintclean
   at: '2026-12-17T20:15:59+00:00'
   verdict: clean
-  note: 'pass 1 (minting side, critiqued twice): mint_critique audit clean; input plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf sha256 bf53f85a V44 PatrickHand-only (pdffonts), git==local for pdf/panel_map/record/segments/transcript/standards; no fresh_status or open/DONE FRESH-CHECK on bf53f85a; input_sha identical both copies; chain_makers registry-complete (4 U14 ASSEMBLE producers, source producer last); minted_by ravi; new id R100 above every deleted U14 round; accept_output false'
+  note: 'pass 1 (minting side, critiqued twice): mint_critique audit clean; input plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf sha256 bf53f85a V44 PatrickHand-only (pdffonts), git==local for
+    pdf/panel_map/record/segments/transcript/standards; no fresh_status or open/DONE FRESH-CHECK on bf53f85a; input_sha identical both copies; chain_makers registry-complete (4 U14 ASSEMBLE producers, source
+    producer last); minted_by ravi; new id R100 above every deleted U14 round; accept_output false'
   side: ravi
 - pass: 2
   by: noema-pipeline-r1965
   at: '2026-12-18T01:39:27+00:00'
   verdict: clean
-  note: 'A-551 re-home: this pass 2 was appended to the body at 2026-12-17T20:39:12.924358+00:00 (invisible to picker gate); re-recorded verbatim via jobs.py critique after mint_critique audit clean. Original note: pass2 noema approve other side answering r-1966: pair identical input_sha 98a295a1, dep PDF-ASSEMBLE-U14-ravi-REG5 DONE verified targeted, chain_makers filled 4, targets side-disjoint, no MISSING, skill pair absent both copies honest; readiness flip PENDING->CLAIMABLE inputs ready'
+  note: 'A-551 re-home: this pass 2 was appended to the body at 2026-12-17T20:39:12.924358+00:00 (invisible to picker gate); re-recorded verbatim via jobs.py critique after mint_critique audit clean. Original
+    note: pass2 noema approve other side answering r-1966: pair identical input_sha 98a295a1, dep PDF-ASSEMBLE-U14-ravi-REG5 DONE verified targeted, chain_makers filled 4, targets side-disjoint, no MISSING,
+    skill pair absent both copies honest; readiness flip PENDING->CLAIMABLE inputs ready'
   side: noema
 history:
 - 2026-12-17T20:14:59+00:00 PLANNED->PENDING minted
+- 2026-12-18T01:44:23+00:00 CLAIMABLE->CLAIMED by TestB-2044
+skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
+skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
+style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
+kill_at: '2026-12-18T02:04:23+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
