@@ -1,0 +1,80 @@
+session_id: prod-0844-f7e674980bf2
+08:44:41 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%H %ci %s' FETCH_HEAD
+08:44:44 step 1 EXIT 0 bf05234b53fe0d3011b00c30adb63fbdb130ac1a 2026-12-18 13:44:31 +0000 batch 08:44:21: 1 jobs (+37 -0 lines, 4 files)
+08:44:44 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+08:44:44 step 2 EXIT 0 seen
+08:44:44 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr | tail -5; python3 plans/hq/asks.py open --job sz-prod-lane-tldr | wc -l
+08:44:44 step 3 EXIT 0 🔴 REPEATED A-842 WORKER · repair Production 0747 resp (exit: none, a1-a4 routed Ravi-main, no lesson/diagnosis), close resp-debt 20261218-0110/0223/0446, and cr
+08:44:44 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+08:44:44 step 4 EXIT 0 communication
+08:44:44 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0844 --side ravi --run-kind production --claim
+08:44:56 step 5 EXIT 0 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+08:45:16 step 6 RUN for f in plans/job_instances/PDF-LEGIBILITY-U7-noema-R40.md plans/job_instances/PDF-LEGIBILITY-U7-ravi-R40.md plans/hq/lane_wakeup/TestB/20261218-0837.md plans/hq/lane_wakeup/TestB/20261218-0840.md plans/hq/lane_wakeup/TestB/20261218-0840.session.log plans/job_types/_later/PDF-LEGIBILITY.md; do echo "== $f $(wc -l <$f 2>/dev/null) lines"; grep -E '^(picked|checks|output|findings|history_read):' $f 2>/dev/null | head -6; tail -5 $f 2>/dev/null; done
+08:45:16 step 6 EXIT 0 == plans/job_instances/PDF-LEGIBILITY-U7-noema-R40.md 294 lines
+08:45:16 step 7 RUN grep -E '^(instance_id|type_version|lifecycle|run_kind|claimed_by|claimed_at|checklist_file|pdf_file|pdf_sha256|record_file|panel_ids|maker_run|chain_makers|rule_ids|fix_type_ids|render_prefix|render_file|min_caption_px|expected_pages|banned_fonts|accept_output|side|lane|lead):' plans/job_instances/PDF-LEGIBILITY-U9-ravi-R43.md
+08:45:16 step 7 EXIT 0 instance_id: PDF-LEGIBILITY-U9-ravi-R43
+08:45:16 step 8 RUN ls -l plans/context/units/unit-09/unit-09-raise10-ravi-r20.pdf && sha256sum plans/context/units/unit-09/unit-09-raise10-ravi-r20.pdf && cat plans/context/units/unit-09/unit-09-raise10-ravi-r20-record.txt && pdfinfo plans/context/units/unit-09/unit-09-raise10-ravi-r20.pdf | head -12 && pdffonts plans/context/units/unit-09/unit-09-raise10-ravi-r20.pdf
+08:45:16 step 8 EXIT 0 -rw-rw---- 1 root nogroup 1233344 Dec 18 05:51 plans/context/units/unit-09/unit-09-raise10-ravi-r20.pdf
+08:45:23 step 9 RUN mkdir -p plans/job_instances/PDF-LEGIBILITY-U9-ravi-R43 plans/job_instances/PDF-LEGIBILITY-U9-ravi-R43.files && pdftoppm -png -scale-to-x 400 -scale-to-y -1 plans/context/units/unit-09/unit-09-raise10-ravi-r20.pdf plans/job_instances/PDF-LEGIBILITY-U9-ravi-R43/render && ls -l plans/job_instances/PDF-LEGIBILITY-U9-ravi-R43/ && python3 -c "from PIL import Image; import glob; [print(f, Image.open(f).size) for f in sorted(glob.glob('plans/job_instances/PDF-LEGIBILITY-U9-ravi-R43/render-*.png'))]"
+08:45:24 step 9 EXIT 0 total 384
+08:45:24 step 10 RUN python3 -c "import fitz; print(fitz.__doc__)" 2>&1 | head -3; pdftotext -layout plans/context/units/unit-09/unit-09-raise10-ravi-r20.pdf - | head -80
+08:45:24 step 10 EXIT 0 Traceback (most recent call last):
+08:45:37 step 11 RUN ls plans/job_instances/ | grep -i 'LEGIBILITY-U9' ; for d in plans/job_instances/PDF-LEGIBILITY-U9-*/checklist.json; do echo == $d; cat $d; echo; done | head -120
+08:45:37 step 11 EXIT 0 PDF-LEGIBILITY-U9-noema-R14
+08:45:37 step 12 RUN python3 - <<'PY2'
+try:
+ import pdfminer; print('pdfminer ok')
+except Exception as e: print(e)
+try:
+ import PyPDF2; print('PyPDF2 ok')
+except Exception as e: print(e)
+try:
+ import pypdf; print('pypdf ok')
+except Exception as e: print(e)
+PY2
+08:45:37 step 12 EXIT 0 No module named 'pdfminer'
+08:45:37 step 13 RUN pdftotext -bbox -f 2 -l 2 plans/context/units/unit-09/unit-09-raise10-ravi-r20.pdf - | head -60
+08:45:37 step 13 EXIT 0 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xht
+08:45:46 step 14 RUN python3 - <<'PY2'
+import re,zlib
+data=open('plans/context/units/unit-09/unit-09-raise10-ravi-r20.pdf','rb').read()
+sizes={}
+for m in re.finditer(rb'stream\r?\n(.*?)\r?\nendstream',data,re.S):
+    try: s=zlib.decompress(m.group(1))
+    except Exception: continue
+    for tf in re.finditer(rb'/([A-Za-z0-9+_-]+)\s+([0-9.]+)\s+Tf',s):
+        sizes[(tf.group(1).decode(),float(tf.group(2)))]=sizes.get((tf.group(1).decode(),float(tf.group(2))),0)+1
+print(sizes)
+print('caption_px at 400 for 12pt',12*400/595.44,'normalised1080',12*1080/595.44)
+PY2
+08:45:46 step 14 EXIT 0 {('F1', 22.0): 1, ('F1', 13.0): 20, ('F1', 12.0): 39}
+08:45:46 step 15 RUN grep -A30 '^deliverables:' plans/job_instances/PDF-LEGIBILITY-U9-ravi-R43.md | head -60; grep -E '^  check:' plans/job_instances/PDF-LEGIBILITY-U9-ravi-R43.md
+08:45:46 step 15 EXIT 0 deliverables:
+08:46:07 step 16 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U9-ravi-R43
+08:46:08 step 16 EXIT 0 check checklist exit 0
+08:46:08 step 17 RUN python3 plans/core/jobs/jobs.py seal --help
+08:46:08 step 17 EXIT 0 usage: jobs.py seal [-h] --output OUTPUT [--by BY] [--no-commit] instance
+08:46:17 step 18 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U9-ravi-R43 --by Production-0844 --output plans/job_instances/PDF-LEGIBILITY-U9-ravi-R43/checklist.json
+08:46:20 step 18 EXIT 0 PDF-LEGIBILITY-U9-ravi-R43 LEGIBILITY test round 43 unit-09 at v17: judge RAISE10-raised PDF plans/context/units/unit-09/unit-09-raise10-ravi-r20.pdf sha256 1ca
+08:46:20 step 19 RUN grep -E '^(lifecycle|claimed_by|claimed_at|done_at|own_minutes):' plans/job_instances/PDF-LEGIBILITY-U9-ravi-R43.md; date '+%H:%M:%S'
+08:46:20 step 19 EXIT 0 lifecycle: SUBMITTED
+08:46:20 step 20 RUN python3 - <<'PY2'
+import glob,re,collections
+c=collections.Counter(); prod=collections.Counter(); sub=[]; pend=[]; claim=[]
+for f in glob.glob('plans/job_instances/*.md'):
+    t=open(f,errors='ignore').read()
+    m=re.search(r'^lifecycle: (\S+)',t,re.M); rk=re.search(r'^run_kind: (\S+)',t,re.M); side=re.search(r'^side: (\S+)',t,re.M)
+    if not m: continue
+    c[m.group(1)]+=1
+    if rk and rk.group(1)=='production': prod[m.group(1)]+=1
+    if m.group(1) in ('SUBMITTED','IN_REVIEW'): sub.append((f.split('/')[-1][:-3],m.group(1),side.group(1) if side else '?'))
+    if m.group(1)=='PENDING': pend.append(f.split('/')[-1][:-3])
+    if m.group(1)=='CLAIMABLE': claim.append((f.split('/')[-1][:-3],side.group(1) if side else '?'))
+print('all',dict(c)); print('production',dict(prod)); print('submitted/in_review',sub); print('pending',pend); print('claimable',claim)
+PY2
+08:46:20 step 20 EXIT 0 all {'DONE': 748, 'INVALIDATED': 225, 'REJECTED': 27, 'KILLED': 17, 'HELD': 46, 'CANCELLED': 26, 'CLAIMABLE': 2, 'SUBMITTED': 3, 'PENDING': 2}
+08:46:51 DECIDE lane_wake claimed test-kind R43 on production lane while production claimable=0; ran it as graduation support per multitasking, flagged F3 for agent/main
+08:46:51 step 21 RUN python3 plans/context/jobcommit.py TLDR-P0844 "Production wakeup 0844 PDF-LEGIBILITY-U9-ravi-R43 SUBMITTED" --files plans/hq/lane_wakeup/Production/20261218-0844.md plans/hq/lane_wakeup/Production/20261218-0844.session.log plans/hq/asks.jsonl --author ravi
+08:46:53 step 21 EXIT 35 jobcommit: REFUSED TLDR-P0844 - hq/lane_wakeup/Production/20261218-0844.md claims submitted for PDF-LEGIBILITY-U9-ravi-R43 but job_instances/PDF-LEGIBILITY-U9-r
+08:47:01 step 22 RUN python3 plans/context/jobcommit.py TLDR-P0844 "Production wakeup 0844 PDF-LEGIBILITY-U9-ravi-R43 SUBMITTED" --files plans/job_instances/PDF-LEGIBILITY-U9-ravi-R43.md plans/job_instances/PDF-LEGIBILITY-U9-ravi-R43/checklist.json plans/job_instances/PDF-LEGIBILITY-U9-ravi-R43/render-1.png plans/job_instances/PDF-LEGIBILITY-U9-ravi-R43/render-2.png plans/job_instances/PDF-LEGIBILITY-U9-ravi-R43/render-3.png plans/job_instances/PDF-LEGIBILITY-U9-ravi-R43/render-4.png plans/job_instances/PDF-LEGIBILITY-U9-ravi-R43.files/submit.md plans/hq/lane_wakeup/Production/20261218-0844.md plans/hq/lane_wakeup/Production/20261218-0844.session.log plans/hq/asks.jsonl --author ravi
+08:47:02 step 22 EXIT 0 2026-12-18 08:47:02 QUEUED TLDR-P0844 catalog/done (rowless): Production wakeup 0844 PDF-LEGIBILITY-U9-ravi-R43 SUBMITTED (10 files, depth 6)

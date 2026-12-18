@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "TLDR-0844",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0844-resp.md",
+   "hq/lane_wakeup/Context/20261218-0844-resp.session.log",
+   "hq/lane_wakeup/TestB/20261218-0843-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0843-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context lane response 0844"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0843 accept",
+  "enqueued_at": 1797601617.6580377
+ },
+ {
+  "job_id": "TLDR-P0844",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0844.md",
+   "hq/lane_wakeup/Production/20261218-0844.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 98,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0844 PDF-LEGIBILITY-U9-ravi-R43 SUBMITTED",
+  "enqueued_at": 1797601622.7346656
+ },
+ {
+  "job_id": "LIAISON-0846",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261218-0846-2__liaison__0846.md",
+   "hq/team_ravi/liaison-20261218-0846__liaison__0846.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison 0843 brief n-2874 ask A-855",
+  "enqueued_at": 1797601646.649775
+ },
+ {
+  "job_id": "SWEEP-0848",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0846__context__0846.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
