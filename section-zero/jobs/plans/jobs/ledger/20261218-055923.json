@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "TLDR-0556",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0555-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0555-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0555 blocked",
+  "enqueued_at": 1797591481.6623955
+ },
+ {
+  "job_id": "ENG-critique-05580886",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U7S2P3-noema-REG1.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-PANEL-IMAGE-U7S2P3-noema-REG1",
+  "enqueued_at": 1797591490.4519513
+ },
+ {
+  "job_id": "TLDR-0546x",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 540,
+  "lines_removed": 361,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "cross-review PDF-RAISE10-U8-noema-R19 DONE (parallel ravi-Context-agent stamp 10:55:15Z; independent rerun checks green sample5 renders cold) star ledger 49->50",
+  "enqueued_at": 1797591525.901434
+ },
+ {
+  "job_id": "TLDR-P0555",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0555.md",
+   "hq/lane_wakeup/Production/20261218-0555.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0555 wakeup: production caught up, critique pass1 flagged PDF-PANEL-IMAGE-U7S2P3-noema-REG1, reviews owed named",
+  "enqueued_at": 1797591529.6127994
+ }
+]

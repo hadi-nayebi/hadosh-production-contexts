@@ -216,6 +216,13 @@ claimed_head: 83a98fefcdd4dd0a9fbd1178798a8877d7aef772
 killed_count: 2
 held_count: 1
 chain_strikes: 0
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-18T10:58:08+00:00'
+  verdict: flagged
+  note: 'Production 0555 pass1: audit C3 paired ravi REG1 pins STANDARDS.draft.json at different sha + C9 pinned v9 < current v13; instance HELD escalated killed twice claim-without-execution, held_on exact (reactivate only Noema main-pipeline same-wake executing session, different worker, never merge partial); inputs draft.json/brief/prompt named with shas, objective distinct draft_brief S2P3; not claimable as minted - remint/reactivate at current version by owner, do not run unchanged'
+  side: ravi
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
