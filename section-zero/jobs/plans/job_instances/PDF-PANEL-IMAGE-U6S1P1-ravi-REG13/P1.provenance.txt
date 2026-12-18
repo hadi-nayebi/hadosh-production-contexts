@@ -1,0 +1,15 @@
+prompt: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.prompt.txt verbatim plus COMPUTER SPACE style line and negative guards (exactly three plain axes one origin; no floor grid, dashed projections, dotted arcs, second origin, inset boxes, sub-panels or collage split) for REG11 reviewer cause A-978 and REG13 aspect V1/V2/V5/V40/V41/V42/V45
+model: Muse image generation (media.image_gen)
+seed_or_id: 5252f060-a31a-4f9e-99be-a6acfb3472b7 (retry 1; first plate c48509e2 seam 0.472 > V40 0.45 refused, retry axes diagonal none horizontal/full-width)
+plan_row: PDF-PANEL-IMAGE-U6S1P1-ravi-REG13
+cite: brief P1 unit-06 S1 beat B057, PDF-SEG-DRAFT-U6S1-ravi-PROD
+ref_kind: draft_brief
+composition_ref: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.txt
+composition_ref_sha: a2e3b6094c6b991d4c7b931e76afc7fbe0112b92447255879327b9b4f5ff4908
+prompt_sha: e0f7283736eb97e88db545e8b4e850e78d7965bf4efa3fa294cde2fc09669a07
+plate_sha: e2d85f3b62807fe2c9cff979ff2ff8a7ec12c71056005d42a7123837c992ed98
+image_sha: e2d85f3b62807fe2c9cff979ff2ff8a7ec12c71056005d42a7123837c992ed98
+counted_overlays: []
+count_key: rig_arrow_count
+prompt_strike: []
+standards_sha: f7d817700202098d0ee408c0d717dc0a9a46651acc3a1a2204db740f7111db29
