@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "ESC-ALARM-ESC-0043-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73505.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-18 02:03 EST",
+  "enqueued_at": 1797575610.1607585
+ },
+ {
+  "job_id": "TLDR-B0131",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0131.md",
+   "hq/lane_wakeup/TestB/20261218-0131.session.log",
+   "job_instances/PDF-FINAL100-U6-ravi-R10.md"
+  ],
+  "deletes": [],
+  "lines_added": 121,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0131 critique-fallback FINAL100-U6-ravi-R10 pass4 flagged",
+  "enqueued_at": 1797575618.345836
+ },
+ {
+  "job_id": "TLDR-0130",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0130-resp.md",
+   "hq/lane_wakeup/Context/20261218-0130-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0130",
+  "enqueued_at": 1797575631.7242143
+ },
+ {
+  "job_id": "TLDR-P0132",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0132.md",
+   "hq/lane_wakeup/Production/20261218-0132.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0132 wakeup picked none caught up",
+  "enqueued_at": 1797575637.4250958
+ }
+]

@@ -213,6 +213,13 @@ critique:
   note: 'Context 0059 critique fallback pass3: audit HELD p2 C51 no skill pin; dep PDF-STAMP80-U6-ravi-R10 HELD blind-safe raised PDF owed, pin defb3b2b needs remint; unit-06 STAMPS.md segments.json pdf_score_defb3b2b absent; source PDF sha defb3b2b matches pin but superseded upstream; pair noema-R10 pass3 flagged A-662. Cannot run as minted; remint pair when STAMP80+APPLY live on raised sha>=99 with skill pin/score/segments.'
   side: ravi
   pass2_by_fallback: true
+- pass: 4
+  by: TestB
+  at: '2026-12-18T06:32:56+00:00'
+  verdict: flagged
+  note: 'TestB 0131 critique fallback pass4: audit HELD p3 C51 no skill pin; pair same input_sha 000d15cb3218, source pins 3/3 git hash-object match both copies, raised PDF sha256 defb3b2b matches held_on; dep PDF-STAMP80-U6-ravi-R10 HELD (blind-safe raised PDF owed, no Hadi stamp-80), unit-06 STAMPS.md + pdf_score_defb3b2b absent, both copies share canonical STAMPS/shared-pack targets (A-294). Cannot run as minted; held/remint when STAMP80+APPLY DONE on sha raw>=99 with skill pin/score/segments.'
+  side: ravi
+  pass2_by_fallback: true
 held_count: 2
 history:
 - 2026-12-17T18:44:39+00:00 PLANNED->HELD minted

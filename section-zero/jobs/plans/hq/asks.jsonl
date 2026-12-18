@@ -4257,3 +4257,5 @@
 {"ev": "add", "id": "A-679", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Remint/repin PDF-FINAL100-U6 R10 pair when U6 stamp+apply chain live on raised sha>=99 (critique pass4 flagged both copies: C51 no skill pin, STAMPS/pdf_score absent, shared canonical targets)", "evidence": "TestB 0131 critique-fallback pass4 flagged PDF-FINAL100-U6-ravi-R10 (partner noema-R10 pass4 flagged 0128); dep PDF-STAMP80-U6-ravi-R10 HELD blind-safe raised PDF owed, unit-06 STAMPS.md absent", "concept": "NEW:PDF-FINAL100", "ts": "2026-12-18T06:33:06Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T06:33:29Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T06:33:29Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T06:34:29Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-18T06:34:30Z"}

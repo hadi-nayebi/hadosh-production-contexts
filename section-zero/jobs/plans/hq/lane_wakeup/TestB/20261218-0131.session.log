@@ -1,0 +1,12 @@
+session_id: worker-TestB-0131-20261218-a1
+01:31:46 step 1 RUN git fetch muse/sz-jobs; asks seen/open/lens; read OPS-LANE-WAKEUP v15 + prev 0128 TLDR/resp
+01:32:00 step 1 EXIT 0 fresh head 355a8cf7ca; 82 open asks; lens allocation
+01:32:31 step 2 RUN lane_wake --lane TestB --worker TestB-0131 --side ravi --claim
+01:32:31 step 2 EXIT 5 critique-fallback PDF-FINAL100-U6-ravi-R10 pass4; resp-debt2; mint-on-empty 5 lead-only; unreadable R14-R
+01:32:56 step 3 RUN mint_critique audit + pin/STAMPS/pdf_score verification
+01:32:56 step 3 EXIT 0 audit HELD p3 C51; pins 3/3 match both copies same input_sha; STAMPS/pdf_score absent; dep STAMP80 HELD
+01:32:56 DECIDE flagged not clean: cannot run as minted until STAMP80+APPLY live on raised sha>=99 with skill pin/score/segments; shared canonical targets A-294
+01:32:56 step 4 RUN mint_critique record PDF-FINAL100-U6-ravi-R10 --pass 4 --by TestB --side ravi --fallback --verdict flagged
+01:32:56 step 4 EXIT 0 pass4 flagged recorded
+01:33:00 step 5 RUN asks add MINT FINAL100-U6 remint; write TLDR; jobcommit TLDR-B0131
+01:33:20 step 5 EXIT 0 TLDR written with 83 open asks, lens allocation, A-679

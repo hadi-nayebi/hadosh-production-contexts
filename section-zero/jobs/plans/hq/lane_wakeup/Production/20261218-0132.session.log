@@ -1,0 +1,14 @@
+session_id: sz-prod-20261218-0132-worker
+01:32:18 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+01:32:18 step 1 EXIT 0 read v15
+01:32:42 step 2 RUN asks seen/open/lens + fetch + read 0129 pair
+01:32:42 step 2 EXIT 0 lens truth, 61 open asks
+01:32:42 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0132 --side ravi --run-kind production --claim
+01:32:50 step 3 EXIT 4 lane_wake NONE claimable production; SKIPPED OPS-LANE-WAKEUP-noema-R10 side, ravi-R10 Teamwork-bound; resp-debt debt=1 oldest 20261218-0110; WARN unreadable OPS-LANE-RESPOND-ravi-R14-R x9
+01:33:05 step 4 RUN python3 recount plans/job_instances by lifecycle/run_kind
+01:33:05 step 4 EXIT 0 CLAIMABLE production 0 test 1 (UNIT-PDF-U6-ravi-R2) plus 2 Teamwork R10 test; SUBMITTED 0 IN_REVIEW 0; HELD production 37 ESCALATED production 7 UNREADABLE 1
+DECIDE picked none caught up, no reviews/xrev/pass2 owed, no new ask (all findings already open asks A-678/A-660/A-135)
+01:33:20 step 5 RUN git fetch muse/sz-jobs + ls-tree verify R10 pair, 0110 resp, R14-R
+01:33:20 step 5 EXIT 0 fresh head b81cc004d9; noema-R10 now exists (A-660 premise stale); 0110 has TLDR+log no resp; R14-R present
+01:34:00 step 6 RUN write TLDR 20261218-0132.md + jobcommit TLDR-P0132
+01:33:55 step 6 EXIT 0 TLDR written, committing
