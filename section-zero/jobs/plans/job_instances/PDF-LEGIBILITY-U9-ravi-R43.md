@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U9-ravi-R43
 type_version: 17
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'LEGIBILITY test round 43 unit-09 at v17: judge RAISE10-raised PDF plans/context/units/unit-09/unit-09-raise10-ravi-r20.pdf sha256 1cab63adffd97f4df30b17a20471d773d92d142b405c7aa0dc068a59833cc29f,
   produced by DONE PDF-RAISE10-U9-ravi-R20; per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 11 lettered panels 4 pages, PatrickHand-Regular only. Aspect: smallest balloon and caption size
@@ -238,8 +238,15 @@ critique:
   verdict: clean
   note: audit C1-C11 p0 clean exit0; source PDF exists sha256 1cab63ad matches objective, record.txt present, type v17 current, same input noema R43 pair PENDING, distinct aspect smallest balloon/caption after raise vs R38 reading-order pre-raise, held_on empty exact, priority2, PDF focus
   side: ravi
+- pass: 2
+  by: noema-pipeline-next0605
+  at: '2026-12-18T13:41:07+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted CLEAN: PDF-LEGIBILITY-U9-ravi-R43 pri2 v17 ravi-minted remint (flagged predecessor pdf_binding flaw fixed: mint-written record carries raised pdf_sha 1cab63ad, pdf_binding check references it, no ASSEMBLE record); identical input_sha a5d723351356 both copies same objective/source/scope/panel_ids, source pins 8/8 oid exact fresh (STANDARDS.draft 0223e06e current), producer PDF-RAISE10-U9-ravi-R20 DONE, panel_ids 11 lettered 4 pages verified in pages.json, chain_makers filled maker TestB-0548, target_files incl hq_note PDF-LEGIBILITY-U9-ravi-R43.files/submit.md and every output deliverable path, targets side-disjoint absent fresh, held_on empty, pass1 clean present, no MISSING, skill_sha db4120f88ba2 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  side: noema
 history:
 - 2026-12-18T13:26:54+00:00 PLANNED->PENDING minted
+- 2026-12-18T13:41:07+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0605
 held_since: ''
 ---
 # PDF-LEGIBILITY — Legibility proof phone size

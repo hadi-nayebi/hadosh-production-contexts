@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U8-noema-R44
 type_version: 17
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'LEGIBILITY test round 44 unit-08 at v17: judge RAISE10-raised PDF plans/context/units/unit-08/unit-08-raise10-ravi-r19.pdf sha256 2c3994ccbec1891c4c42d0f026c461784cbc06c1899721bd2fb15f12713da4af,
   produced by DONE PDF-RAISE10-U8-ravi-R19; per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 13 lettered panels 5 pages, PatrickHand-Regular only, silent S6:P11/S6:P14 excluded. Aspect:
@@ -248,8 +248,15 @@ critique:
   verdict: clean
   note: 'pass1 sprint0821m, 2 critique iterations: iter1 pre-mint fill pair diff only side/inbox/targets, identical objective/source; first record path naming ravi instance refused noema mint (self_id gate), deleted unlanded ravi mint, reminted both with neutral mint-written plans/context/units/unit-08/unit-08-raise10-ravi-r19-record.txt pdf_sha 2c3994ccbec1; iter2 post-mint audit p0 clean, identical input_sha 4ecf01eb87bd, pdf_binding check exit0 record-sha-full OK both copies, deps RAISE10-U8-ravi-R19+ASSEMBLE REG6+6 SEG-IMAGE DONE, 13 panels/5pp, targets absent, pri2. Pass2 owed noema.'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next0605
+  at: '2026-12-18T13:41:07+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted CLEAN: PDF-LEGIBILITY-U8-noema-R44 pri2 v17 ravi-minted remint (flagged predecessor pdf_binding flaw fixed: mint-written record carries raised pdf_sha 2c3994cc, pdf_binding check references it, no ASSEMBLE record); identical input_sha 4ecf01eb87bd both copies same objective/source/scope/panel_ids, source pins 9/9 oid exact fresh (STANDARDS.draft 0223e06e current), producer PDF-RAISE10-U8-ravi-R19 DONE, panel_ids 13 lettered 5 pages verified in pages.json, chain_makers filled maker Context-0524, target_files incl hq_note PDF-LEGIBILITY-U8-noema-R44.files/submit.md and every output deliverable path, targets side-disjoint absent fresh, held_on empty, pass1 clean present, no MISSING, skill_sha db4120f88ba2 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  side: noema
 history:
 - 2026-12-18T13:27:39+00:00 PLANNED->PENDING minted
+- 2026-12-18T13:41:07+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0605
 held_since: ''
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
