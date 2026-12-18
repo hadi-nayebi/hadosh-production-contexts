@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U12-ravi-R12
 type_version: 10
-lifecycle: BLOCKED
+lifecycle: INVALIDATED
 held_on: 'step2/3 mint/input fault: pinned source consolidation plans/context/units/unit-12/consolidation_v2.json (sha256 d77df96e) items carry no id and doc has no unit field; pdf_raise10_check score item_map
   refuses every source item without id and changes known_items is {None}, so no change line can name a known item and score check cannot exit 0; fix is remint on an id+unit-bearing consolidation (both R12
   copies), never hand-edit pinned source'
@@ -222,8 +222,10 @@ history:
 - '2026-12-18T07:42:42+00:00 CLAIMED->BLOCKED step2/3 mint/input fault: pinned source consolidation plans/context/units/unit-12/consolidation_v2.json (sha256 d77df96e) items carry no id and doc has no unit
   field; pdf_raise10_check score item_map refuses every source item without id and changes known_items is {None}, so no change line can name a known item and score check cannot exit 0; fix is remint on
   an id+unit-bearing consolidation (both R12 copies), never hand-edit pinned source'
+- '2026-12-18T07:56:05+00:00 BLOCKED->INVALIDATED batch flaw A-708/A-709: pinned consolidation_v2.json items lack id, doc lacks unit; pair copies invalidated TLDR-0251a; remint on fixed consolidation'
 held_since: '2026-12-18T07:42:42+00:00'
-kill_at: '2026-12-18T07:57:53+00:00'
+kill_at: '2026-12-18T08:11:16+00:00'
+paused_minutes: 13.4
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10

@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U11-ravi-R11
 type_version: 10
-lifecycle: BLOCKED
+lifecycle: INVALIDATED
 held_on: step2/3 source consolidation_v2.json pinned sha 25b23e50 items lack id fields (10/10); changes/score checks cannot name items; mint/input fault A-708, not hand-patched
 objective: 'Test round R11 PDF-RAISE10 v10 (accept_output false): raise unit-11 V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/unit-11.pdf (sha256 8a423921c83366501a97931afab66380923988ecc8918a638e034e778e633277,
   PatrickHand-only) honestly by >= min(pdf_raise_min 5, 79 - work) using consolidation plans/context/units/unit-11/consolidation_v2.json (work 72.0); pre-stamp raise -- unit-11 has no HADI_FEEDBACK (RAISE10
@@ -218,8 +218,10 @@ history:
 - 2026-12-18T07:33:31+00:00 PENDING->CLAIMABLE inputs ready pass3 clean noema-pipeline-next0245 pair minted identical input, STANDARDS pin repinned
 - 2026-12-18T07:37:35+00:00 CLAIMABLE->CLAIMED by TestB-0236
 - 2026-12-18T07:41:24+00:00 CLAIMED->BLOCKED step2/3 source consolidation_v2.json pinned sha 25b23e50 items lack id fields (10/10); changes/score checks cannot name items; mint/input fault A-708, not hand-patched
+- '2026-12-18T07:56:01+00:00 BLOCKED->INVALIDATED batch flaw A-708: pinned consolidation_v2.json items lack id, doc lacks unit; pair copies invalidated TLDR-0251a; remint on fixed consolidation'
 held_since: '2026-12-18T07:41:24+00:00'
-kill_at: '2026-12-18T07:57:35+00:00'
+kill_at: '2026-12-18T08:12:12+00:00'
+paused_minutes: 14.6
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10

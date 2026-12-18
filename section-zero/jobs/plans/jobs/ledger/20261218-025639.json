@@ -1,0 +1,66 @@
+[
+ {
+  "job_id": "TLDR-0251b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/mint_critique.py"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C61 critique gate: RAISE10 audit delegates to mint_input_gate raise_headroom_errors, id-less consolidation refused at critique approval (A-708)",
+  "enqueued_at": 1797580537.9205408
+ },
+ {
+  "job_id": "ENG-invalidate-02560231",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U11-ravi-R11.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-RAISE10-U11-ravi-R11",
+  "enqueued_at": 1797580562.5384603
+ },
+ {
+  "job_id": "ENG-invalidate-02560654",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U12-ravi-R12.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-RAISE10-U12-ravi-R12",
+  "enqueued_at": 1797580566.6613822
+ },
+ {
+  "job_id": "SWEEP-0256",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0254__context__0254.md",
+   "hq/team_ravi/testb-20261218-0254__testb__0254.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

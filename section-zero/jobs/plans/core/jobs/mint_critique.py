@@ -701,6 +701,20 @@ def audit(iid, fm, cache, tv):
                 _why = self_pass_reason(_ps[:_i], _p)
                 if _why:
                     f.append(("C58", f"pass {_n} is a self-pass: {_why}", "record a real non-minting pass; it does not count toward CLAIMABLE"))
+    # C61 RAISE10 source consolidation shape/headroom (A-708): U11-R11/U12-R12
+    # pinned consolidation_v2.json with label-only items (no id, no unit);
+    # mint_input_gate (d) now refuses that at mint, but critique audit never
+    # read the consolidation, so already-minted copies passed pass1/2/3 clean
+    # and BLOCKED on the lane (pdf_raise10_check known_items={None}). Same
+    # rule, one owner: delegate to mint_input_gate.raise_headroom_errors so
+    # critique approval refuses exactly what mint refuses.
+    if t == "PDF-RAISE10" and str(fm.get("run_kind") or "") == "test" and lc in OPEN:
+        if HERE not in sys.path:
+            sys.path.insert(0, HERE)
+        import mint_input_gate as _mig
+        _fill = dict(fm); _fill.setdefault("instance_id", iid)
+        for _e in _mig.raise_headroom_errors(t, _fill, ROOT):
+            f.append(("C61", _e, "invalidate both copies; mint an id+unit-bearing consolidation version (producer) and remint (A-708)"))
     # C7 feedback source
     if t in FEEDBACK_TYPES:
         unit = str((fm.get("scope") or {}).get("unit", ""))
@@ -1909,6 +1923,29 @@ def selftest():
     a = audit("R-ravi-R1", {"type_id": "PDF-RAISE10", "lifecycle": "CLAIMABLE", "run_kind": "test", "scope": {"unit": "unit-99"},
                              "type_version": 9, "objective": "x" * 50}, {}, tv)
     chk("C7 RAISE10 pre-stamp no feedback not flagged (RAISEFB)", not any(c == "C7" for c, *_ in a))
+    # C61 plants (A-708): id-less/unit-less consolidation flagged, id+unit clean.
+    # ROOT is swapped to a temp tree so the plant never reads live unit files.
+    global ROOT
+    _root0 = ROOT
+    try:
+        _ud = os.path.join(d, "plans", "context", "units", "unit-99")
+        os.makedirs(_ud)
+        open(os.path.join(_ud, "consolidation_noid.json"), "w").write(json.dumps(
+            {"items": [{"label": "x", "weight": 50, "done": 0.5},
+                       {"label": "y", "weight": 50, "done": 0.5}]}))
+        open(os.path.join(_ud, "consolidation_id.json"), "w").write(json.dumps(
+            {"unit": "unit-99", "items": [{"id": "comic", "weight": 86, "done": 0.8645},
+                                          {"id": "fresh_check", "weight": 14, "done": 0.5}]}))
+        ROOT = d
+        for _fn, _want, _nm in (("consolidation_noid.json", True, "C61 id-less consolidation flagged (A-708)"),
+                                ("consolidation_id.json", False, "C61 id+unit consolidation clean (A-708)")):
+            a = audit("R-ravi-R1", {"type_id": "PDF-RAISE10", "lifecycle": "CLAIMABLE", "run_kind": "test",
+                                    "scope": {"unit": "unit-99"}, "unit_dir": "plans/context/units/unit-99",
+                                    "source_consolidation": f"plans/context/units/unit-99/{_fn}",
+                                    "type_version": 9, "objective": "x" * 50}, {}, tv)
+            chk(_nm, any(c == "C61" for c, *_ in a) == _want)
+    finally:
+        ROOT = _root0
     a = audit("R-ravi-R1", {"type_id": "PDF-ASSEMBLE", "lifecycle": "HELD", "run_kind": "test", "held_on": "",
                              "type_version": 12, "objective": "x" * 50, "caption_font": V44_FONT}, {}, tv)
     chk("C5 empty held_on", any(c == "C5" for c, *_ in a))
