@@ -1,0 +1,20 @@
+session_id: TestB-1912-8e033eec
+19:12:50 step 1 RUN git fetch repo muse/sz-jobs
+19:12:52 step 1 EXIT 0 fresh git fetched
+19:12:52 step 2 RUN asks seen/open/lens
+19:12:53 step 2 EXIT 0 asks seen/open/lens recorded
+19:13:00 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1912 --side ravi --claim
+19:13:13 step 3 EXIT 0 lane_wake claim output in scratch
+19:13:36 step 4 RUN read history files + instance fm
+19:13:57 step 5 RUN pdffonts/pdfinfo/sha + history heads
+19:14:08 step 6 RUN render 400 + measure text operators
+19:14:09 step 6 EXIT 0 renders+measure
+19:15:20 step 7 RUN write checklist+submit, run-checks
+19:15:27 step 7 EXIT 0 checklist+submit written, run-checks
+19:15:47 step 8 RUN jobs.py seal PDF-LEGIBILITY-U8-ravi-R24
+19:15:48 step 8 EXIT 0 seal
+19:16:46 DECIDE render 400px, caption 12pt text-operators 8.06, all 13 pass V43, silent P11/P14 excluded
+19:16:46 step 9 RUN jobcommit TLDR-B1912 TLDR+session log
+19:16:56 step 9 EXIT 35 jobcommit TLDR-B1912 queued
+19:17:18 step 10 RUN jobcommit TLDR-B1912 retry with instance+deliverables (refused exit35 step9)
+19:17:18 step 10 EXIT 0 jobcommit TLDR-B1912

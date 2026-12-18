@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "ENG-review-00163183",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-noema-R24.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-LEGIBILITY-U8-noema-R24",
+  "enqueued_at": 1797552992.2455614
+ },
+ {
+  "job_id": "TLDR-1911b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1911-resp.md",
+   "hq/lane_wakeup/Context/20261217-1911-resp.session.log",
+   "job_instances/PDF-LEGIBILITY-U8-noema-R24.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1911 resp + LEGIBILITY U8 noema DONE",
+  "enqueued_at": 1797553006.043398
+ },
+ {
+  "job_id": "TLDR-B1912",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1912.md",
+   "hq/lane_wakeup/TestB/20261217-1912.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1912 wakeup PDF-LEGIBILITY-U8-ravi-R24 SUBMITTED 13/13 pass",
+  "enqueued_at": 1797553038.842362
+ }
+]
