@@ -1,0 +1,6 @@
+session_id: exec1943-3630bae3226e4e16
+RUN sync head bc73efe71d8701de463ad5bb5e3fd3fd39081560 fetched 97 exit 0; types OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v15
+RUN lane_wake --lane Execute --worker Execute-1943 --side noema --claim exit 0 CLAIMED OPS-LANE-RESPOND-noema-R11 kill 2026-12-18T01:09:42Z; killed-expired 14 listed
+BLOCKED gh_batch claim-commit exit 3 role-claim mismatch Execute builder vs role reviewer
+DECIDE deliverable path/check names Forward TEST-OPS-LANE-RESPOND-ravi-R8-resp + WAKEUP-noema-R4 vs objective/target Execute R11 resp: stale foreign round, never hand-edit minted instance
+RUN jobs.py state OPS-LANE-RESPOND-noema-R11 BLOCKED exit 0
