@@ -6106,3 +6106,6 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T19:32:54Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T19:33:06Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T19:33:07Z"}
+{"ev": "add", "id": "A-979", "job": "sz-prod-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "record critique pass2 (non-minting side) on PDF-RAISE10-U7 R29 pair so the pair can go CLAIMABLE behind U6 R28 confirmation", "evidence": "Production 1432 lane_wake exit5 critique pass1 ravi-R29 clean ENG-critique-14335814 queued, audit p0 clean, 8/8 pins identical both sides, both R29 PENDING minted_by ravi; production DONE266 HELD37 claimable0", "concept": "C318", "ts": "2026-12-18T19:34:52Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T19:35:06Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T19:35:07Z"}

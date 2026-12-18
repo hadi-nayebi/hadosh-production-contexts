@@ -1,0 +1,17 @@
+session_id: b1080a48-cb8b-4533-b184-bb81c4b3f6ef
+14:32:08 step 1 RUN read OPS-LANE-WAKEUP v15 head + previous TestB 1428 TLDR/session
+14:32:08 step 1 EXIT 0 type v15 read; prev picked none exit4
+14:32:13 step 2 RUN git fetch muse/sz-jobs depth1500 + asks seen/open/lens
+14:32:23 step 2 EXIT 0 fresh head 65963bd3f6; asks 118 open oldest A-37 age585; lens communication
+14:32:23 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1431 --side ravi --claim
+14:32:49 step 3 EXIT 5 CRITIQUE pass1 PDF-RAISE10-U7-noema-R29, 2 rounds owe critique, 5 UNIT-PDF lead-only left
+14:32:49 step 4 RUN mint_critique audit PDF-RAISE10-U7-noema-R29
+14:32:58 step 4 EXIT 0 audit PENDING p0 clean
+14:32:58 step 5 RUN read instance fm PDF-RAISE10-U7-noema-R29 + partner ravi copy
+14:33:22 step 5 EXIT 0 both PENDING v10=current priority9 held_on empty same source shas/objective, critique []
+14:33:22 DECIDE critique pass1 clean: audit p0, same input both sides, distinct third-raise objective, exact held_on empty
+14:33:22 step 6 RUN jobs.py critique PDF-RAISE10-U7-noema-R29 --pass 1 --by TestB --side ravi --verdict clean
+14:33:34 step 6 EXIT 0 critique pass1 clean recorded, ENG-critique-14332439 queued
+14:33:34 step 7 RUN census CLAIMABLE/SUBMITTED/IN_REVIEW + asks repeats A-921/A-37 grep
+14:34:04 step 7 EXIT 0 SUBMITTED 0 IN_REVIEW ravi-REG11 (noema xrev) CLAIMABLE noema-REG11-R only; 118/118 REPEATED
+14:34:04 step 8 RUN jobcommit TLDR-B1431 TLDR+session.log

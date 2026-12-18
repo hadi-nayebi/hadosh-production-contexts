@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "TLDR-B1431",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1431.md",
+   "hq/lane_wakeup/TestB/20261218-1431.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1431 critique PDF-RAISE10-U7-noema-R29 pass1 clean",
+  "enqueued_at": 1797622444.6095107
+ },
+ {
+  "job_id": "TLDR-1426b",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U7-noema-R29.files/neighbours.txt",
+   "job_instances/PDF-RAISE10-U7-ravi-R29.files/neighbours.txt",
+   "job_types/_claims/locks/PDF-RAISE10.fix.v10.lock"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint PDF-RAISE10 U7 R29 pair class-fix third raise, pass1 clean, pass2 owed noema",
+  "enqueued_at": 1797622458.493323
+ },
+ {
+  "job_id": "TLDR-1432",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1431-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1431-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1431 blocked",
+  "enqueued_at": 1797622477.8194892
+ },
+ {
+  "job_id": "ENG-critique-14345289",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-ravi-R14.md"
+  ],
+  "deletes": [],
+  "lines_added": 199,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: OPS-LANE-WAKEUP-ravi-R14",
+  "enqueued_at": 1797622493.2172604
+ }
+]
