@@ -1,0 +1,16 @@
+session_id: ctx-2111-1797559867
+21:11:15 step 1 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+21:11:15 step 1 EXIT 0 asks seen/open/lens captured
+21:11:26 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2111 --side ravi --claim
+21:11:32 step 2 EXIT 5 lane_wake claim output in scratch
+21:11:41 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U4S1P2-noema-CAL
+21:11:41 step 3 EXIT 0 audit captured
+21:11:54 step 4 RUN ls sources; grep lifecycle/held/type_version both CAL copies
+21:11:54 step 4 EXIT 0 sources exist, pair differs per audit
+21:11:54 DECIDE critique verdict flagged: C3/C9/C46 are mint faults, cannot run as same-input v11 pair; no engine fix by worker, route remint/repin
+21:12:08 step 5 RUN python3 plans/core/jobs/jobs.py critique PDF-PANEL-IMAGE-U4S1P2-noema-CAL --pass 4 --by Context --side ravi --verdict flagged
+21:12:09 step 5 EXIT 0 critique flagged recorded
+21:12:29 step 6 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production
+21:12:29 step 6 EXIT 0 ask added
+21:12:56 step 7 RUN python3 plans/context/jobcommit.py TLDR-2111 critique-flagged --files TLDR session-log asks
+21:12:57 step 7 EXIT 0 jobcommit queued

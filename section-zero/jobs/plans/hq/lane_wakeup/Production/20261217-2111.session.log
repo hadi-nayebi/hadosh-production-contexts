@@ -1,0 +1,14 @@
+session_id: prod-worker-2111-1797559927
+21:11:56 step 1 RUN cd ~/workspace/section-zero/polish && read OPS-LANE-WAKEUP.md
+21:11:56 step 1 EXIT 0 type v15 read
+21:12:12 step 2 RUN git fetch repo + read prev wakeup 2109
+21:12:16 step 2 EXIT 0 prev read
+21:12:24 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2111 --side ravi --run-kind production --claim
+21:12:29 step 3 EXIT 4 lane_wake done
+21:12:39 step 4 RUN scan instances + asks seen/open/lens
+21:12:39 step 4 EXIT 0 scan+asks
+21:12:48 step 5 RUN lens growth check PIPELINE head
+21:12:49 step 5 EXIT 0 lens growth noted, prod claimable 0
+21:13:19 DECIDE picked none exit4 caught up, no MINT ask, graduation bottleneck
+21:13:19 step 6 RUN write TLDR 2111 + jobcommit TLDR-P2111
+21:13:20 step 6 EXIT 0 jobcommit TLDR-P2111

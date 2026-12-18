@@ -3757,3 +3757,6 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T02:10:19Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T02:11:15Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T02:11:15Z"}
+{"ev": "add", "id": "A-574", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Remint/repin PDF-PANEL-IMAGE-U4S1P2 CAL pair at v11 same pinned inputs both sides and mint Context claimable work; lane_wake exit5 only critique offered", "evidence": "Context 2111 critique pass4 flagged PDF-PANEL-IMAGE-U4S1P2-noema-CAL audit C3 paired ravi-CAL different inputs/STANDARDS sha C9 v9<v11 C46 unpinned draft sources; ENG-critique-21120832 queued", "concept": "C314", "ts": "2026-12-18T02:12:29Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T02:12:39Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T02:12:39Z"}
