@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "TLDR-1931",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1931.md",
+   "hq/lane_wakeup/Context/20261217-1931.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 107,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 1931 cross-review evidence PDF-SEG-IMAGE-U7S1-noema-REG9",
+  "enqueued_at": 1797554128.4127836
+ }
+]
