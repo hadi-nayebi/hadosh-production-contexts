@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261218-0821-026bb52c
+08:21:49 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+08:21:54 step 1 EXIT 0 
+08:21:55 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+08:21:55 step 2 EXIT 0 seen 
+08:21:55 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+08:21:55 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+08:21:55 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+08:21:55 step 4 EXIT 0 communication 
+08:21:55 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0821 --side ravi --claim
+08:22:08 step 5 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-L
+08:22:32 step 6 RUN census lifecycle counts + review-owed scan
+08:22:32 step 6 EXIT 0 census printed
+08:22:58 DECIDE picked none exit4; cross-review owed listed for agent, worker does not stamp
+08:22:58 step 7 RUN write TLDR plans/hq/lane_wakeup/Context/20261218-0821.md
+08:22:58 step 7 EXIT 0 TLDR written
+08:22:58 step 8 RUN python3 plans/context/jobcommit.py TLDR-0821 Context-0821-picked-none --files plans/hq/lane_wakeup/Context/20261218-0821.md plans/hq/lane_wakeup/Context/20261218-0821.session.log --author ravi
+08:22:59 step 8 EXIT 0 jobcommit queued TLDR-0821
