@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R15-R
 type_version: 16
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R15 OPS-LANE-RESPOND v16 skill-injected (accept_output false): respond to Context wakeup report 20261218-1227 (critique-fallback picked shape) with owner-accepted convention skill
   injected; aspect: skill pin proof - both copies pin skill_path plans/job_types/_skills/OPS-LANE-RESPOND.skill.md with identical injected-body skill_sha computed at mint (Noema seed, Ravi owner-accepted
@@ -163,6 +163,7 @@ history:
 - 2026-12-18T18:51:01+00:00 CLAIMED->RUNNING
 - 2026-12-18T18:51:01+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R15-R-resp.md
 - 2026-12-18T18:55:38+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-18T19:04:45+00:00 IN_REVIEW->DONE cross-review yes sample5 0 wrong check rerun exit0 full-blob noema-pipeline-next1000
 held_since: ''
 kill_at: '2026-12-18T19:07:55+00:00'
 step_stamps_missing: true
@@ -176,6 +177,12 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-18T18:55:38+00:00'
+review:
+  by: noema-pipeline-next1000
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: deliverable check response rerun exit 0 in sparse tree with FULL asks.jsonl (933539 bytes A-851/A-852/A-370 present) and FULL HQ.json (2395391 bytes hq_pointer context-lane-20261218-1349-respond-ravi-r15r-accept present) fetched via blob API byteSize-asserted, never GraphQL text; lane-pair/lesson/resp-bind/side-review OK; source pins 6/6 oid exact fresh incl owner-accepted RESPOND skill 4330befe and Context report 20261218-1227; skill_sha ea621cde05e0 injected-body verified recomputed equal both copies identical input_sha adad776beade pair noema-R15-R DONE; resp re/picked/tldr_commit bound to report decision accept flow none a1/a2 done, findings F1 A-851 F2 A-852 F3 A-370 routed, agent_session equals session-log first line and differs from claimed_by Context-1347 and side-review Context-agent; history CLAIMABLE->CLAIMED->RUNNING->SUBMITTED->IN_REVIEW coherent inside kill window; verdict yes'
+  at: '2026-12-18T19:04:45+00:00'
+reviewed_at: '2026-12-18T19:04:45+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
