@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-0130",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wakeup 0130 picked none exit4 sole candidate Teamwork",
+  "enqueued_at": 1797575552.598962
+ },
+ {
+  "job_id": "SYNC-MERGE-0133",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73277.md",
+   "jobs/ctx/73324.md",
+   "jobs/ctx/73371.md",
+   "jobs/ctx/73418.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0133",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0129-resp.md",
+   "hq/team_ravi/production-20261218-0131__production__0131.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
