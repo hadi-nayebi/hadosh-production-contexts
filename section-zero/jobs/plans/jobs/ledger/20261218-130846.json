@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-P1305",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1305.md",
+   "hq/lane_wakeup/Production/20261218-1305.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1305 picked none caught up, RESPOND-noema-R15 cross-review owed",
+  "enqueued_at": 1797617225.8076122
+ },
+ {
+  "job_id": "TLDR-1302x",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R15-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 216,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "cross-review RESPOND-noema-R15 REJECTED resp_bind --landed fail a1/team_post/hq; -R minted",
+  "enqueued_at": 1797617232.8300447
+ },
+ {
+  "job_id": "TLDR-B1304",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1304.md",
+   "hq/lane_wakeup/TestB/20261218-1304.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 1304 cross-review OPS-LANE-RESPOND-noema-R15 verdict-no evidence resp_bind exit1",
+  "enqueued_at": 1797617268.3148336
+ }
+]

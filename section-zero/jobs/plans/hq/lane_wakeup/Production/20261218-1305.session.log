@@ -1,0 +1,20 @@
+session_id: prod-1305-1797617199
+13:05:19 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md; date; ls Production lane_wakeup tail
+13:05:19 step 1 EXIT 0 type present, stamp 20261218-1305, previous wake 1302
+13:05:25 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + read OPS-LANE-WAKEUP.md v15 + 1302 TLDR/resp
+13:05:30 step 2 EXIT 0 fresh head 7ea043b495 then; 1302 picked none exit 4, resp exit: none routed a1-a3
+13:05:39 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open (head); lens --next
+13:05:39 step 3 EXIT 0 seen; open truncated by head pipe; lens communication
+13:05:45 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > scratch file; wc/head/tail
+13:05:45 step 4 EXIT 0 180 open, all REPEATED, A-123..A-949
+13:05:49 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1305 --side ravi --run-kind production --claim
+13:06:04 step 5 EXIT 3 NONE claimable, Review instead OPS-LANE-RESPOND-noema-R15, resp-debt 3 oldest 20261218-0110
+13:06:10 step 6 RUN census plans/job_instances/*.md by run_kind/lifecycle + resp-debt file ls
+13:06:16 step 6 EXIT 0 production DONE266 HELD37 claimable0 submitted0; debt wakes 0110/0223/0446 have no -resp files
+13:06:20 step 7 RUN front-matter parse RESPOND/WAKEUP R15/R13 + git fetch fresh head + ls-tree
+13:06:24 step 7 EXIT 1 grep window missed lifecycle key; data printed: RESPOND-noema-R15 IN_REVIEW claimed noema-pipeline-next0915, RESPOND-ravi-R15 CLAIMED Context-1302, WAKEUP R13 pair DONE, fresh head 088f7f2543
+13:06:39 DECIDE picked none caught up (no MINT ask); cross-review RESPOND-noema-R15 is stampable by PART B in this response, not routed; A-949 already open, not reworded
+13:06:45 step 8 RUN write 20261218-1305.md TLDR + this session log
+13:06:45 step 8 EXIT 0 files written
+13:06:50 step 9 RUN python3 plans/context/jobcommit.py TLDR-P1305 ... --files TLDR + session log --author ravi
+13:06:50 step 9 EXIT 0 queued TLDR-P1305 (result recorded in TLDR commit line; verify landing in fresh git, PART B action 3)

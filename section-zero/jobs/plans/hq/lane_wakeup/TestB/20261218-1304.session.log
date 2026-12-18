@@ -1,0 +1,28 @@
+session_id: sz-testb-20261218-1304-a7a13ac9
+13:04:56 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+13:04:56 step 1 EXIT 0 read OPS-LANE-WAKEUP type
+13:05:02 step 2 RUN git fetch muse/sz-jobs; ls lane_wakeup/TestB tail; asks seen/open/lens
+13:05:05 step 2 EXIT 0 fetch+prev+asks done
+13:05:12 step 3 RUN cat previous 1301 TLDR and resp head; asks open count
+13:05:12 step 3 EXIT 0 previous pair read
+13:05:18 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1304 --side ravi --claim
+13:05:33 step 5 RUN cat 1301 resp; asks summary head/tail
+13:05:33 step 5 EXIT 0 resp+asks summary
+13:05:34 step 4 EXIT 0 lane_wake claim
+13:05:40 step 6 RUN inspect instance, deliverable resp, partner, Context 1227 TLDR
+13:05:40 step 6 EXIT 0 inspected review inputs
+13:05:47 step 7 RUN jobs.py run-checks OPS-LANE-RESPOND-noema-R15; partner lifecycle/resp; fm keys both
+13:05:49 step 7 EXIT 0 checks+partner inspected
+13:05:58 step 8 RUN individual checks lane-pair lesson resp_bind side_review
+13:06:00 step 8 EXIT 0 subchecks done
+13:06:16 step 9 RUN grep prior review TLDR checks shapes; owed reviews census
+13:06:16 step 9 EXIT 0 shapes+census
+13:06:23 step 10 RUN fresh git ls-tree resp/instance; grep asks resp_bind
+13:06:25 step 10 EXIT 0 fresh git verified
+13:07:21 DECIDE cross-review verdict no: resp_bind_check exit1 (a1 routed unowned, team_post re, hq_pointer unbound) despite skill pin equal and lane-pair/lesson/side_review exit0
+13:07:21 step 11 RUN asks.py add NOEMA resp_bind R15
+13:07:21 step 11 EXIT 0 ask added
+13:07:45 step 12 RUN write TLDR 20261218-1304.md; jobcommit TLDR-B1304
+13:07:48 step 12 EXIT 0 jobcommit queued TLDR-B1304
+13:07:55 step 13 RUN verify TLDR bound lines and session counts
+13:07:55 step 13 EXIT 0 TLDR verified queued
