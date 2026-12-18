@@ -5963,3 +5963,10 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T18:41:23Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T18:41:49Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T18:41:50Z"}
+{"ev": "add", "id": "A-969", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side write path stamps non-integer estimated_minutes or relies on 0/negative ordering; deadline mark next?", "evidence": "LIFECYCLE_GAPS row48; census 1127 est 1122 positive int; GAPS-1336b selftest 728/728", "concept": "C109", "ts": "2026-12-18T18:43:35Z"}
+{"ev": "add", "id": "A-970", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-1336b estimate gate (copy scratch/gaps/jobs.py.gaps1336b, selftest 728/728) if jobcommit queues/refuses singleton", "evidence": "row48; gate in local tree", "concept": "C109", "ts": "2026-12-18T18:43:40Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T18:44:35Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "truth", "ts": "2026-12-18T18:44:35Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T18:44:48Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T18:44:48Z"}
+{"ev": "add", "id": "A-971", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main blocks cite pending worker note 6x this window (LIAISON 13:16, DEVIATION 13:19, SPRINT 13:26, SPRINT 13:33, DASHBOARD 13:38, SPEC-GAP 13:41); cite post-delivery r-id naming job; n-2945/n-2946/n-2949/n-2950/n-2951 unanswered by name", "evidence": "main chat seq135085/135158/135266/135377/135450/135502 all noema: pending worker note; r-2255..r-2258 sent unnamed in chat; r-2258 credits n-2948 only; n-2945 13:21 n-2946 13:23 n-2949 13:37 n-2950 13:40 n-2951 13:43 no r-note names them", "concept": "C266", "ts": "2026-12-18T18:45:04Z"}

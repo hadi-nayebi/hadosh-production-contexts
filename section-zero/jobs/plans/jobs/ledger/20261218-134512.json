@@ -1,0 +1,42 @@
+[
+ {
+  "job_id": "TLDR-B1340",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1340.md",
+   "hq/lane_wakeup/TestB/20261218-1340.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 57,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 1340 critique OPS-LANE-RESPOND-ravi-R15-R pass1 flagged duplicate",
+  "enqueued_at": 1797619389.3318086
+ },
+ {
+  "job_id": "TLDR-1341",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1341.md",
+   "hq/lane_wakeup/Context/20261218-1341.session.log",
+   "hq/lane_wakeup/TestB/20261218-1340-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1340-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 70,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context 1341 review OPS-LANE-RESPOND-noema-R15-R"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 1340 blocked",
+  "enqueued_at": 1797619407.40734
+ }
+]

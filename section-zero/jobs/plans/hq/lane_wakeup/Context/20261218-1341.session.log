@@ -1,0 +1,30 @@
+session_id: sess-ctx-worker-20261218-1341-a1
+13:41:36 DECIDE worker PART A only; session log created first per body; stamp 20261218-1341
+13:41:45 step 1 RUN read OPS-LANE-WAKEUP.md v15 and previous pair 1338
+13:41:45 step 1 EXIT 0 previous pair read
+13:41:45 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+13:41:49 step 2 EXIT 0 fresh fetch
+13:41:49 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+13:41:49 step 3 EXIT 0 asks seen
+13:41:49 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+13:41:49 step 4 EXIT 0 asks open
+13:41:49 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+13:41:50 step 5 EXIT 0 asks lens
+13:41:57 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1341 --side ravi --claim
+13:42:13 step 6 EXIT 0 lane_wake claim output in scratch ctx-1341-lane_wake.txt
+13:42:23 step 7 RUN read instance front matter, deliverable resp, source TLDR 20261218-1227, partner instance
+13:42:23 step 7 EXIT 0 instance/deliverable/source read
+13:42:38 step 8 RUN python3 plans/core/jobs/ops_checks.py lane-pair plans/hq/lane_wakeup/Context/20261218-1227.md --resp plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R15-resp.md
+13:42:38 step 8 EXIT 0 check8
+13:42:38 step 9 RUN python3 plans/core/jobs/lesson_exit_check.py plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R15-resp.md
+13:42:39 step 9 EXIT 0 check9
+13:42:39 step 10 RUN python3 plans/core/jobs/resp_bind_check.py plans/hq/lane_wakeup/Context/20261218-1227.md plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R15-resp.md
+13:42:39 step 10 EXIT 0 check10
+13:42:39 step 11 RUN python3 plans/core/jobs/side_review.py check plans/hq/lane_wakeup/Context/20261218-1227.md plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R15-resp.md
+13:42:40 step 11 EXIT 0 check11
+13:42:49 step 12 RUN python3 bound-field shape check resp vs source 1227 + census reviews owed + open ask ids
+13:42:49 step 12 EXIT 0 shape/census/asks
+13:43:25 step 13 RUN write plans/hq/lane_wakeup/Context/20261218-1341.md TLDR review pick
+13:43:25 step 13 EXIT 0 TLDR written
+13:43:25 step 14 RUN python3 plans/context/jobcommit.py TLDR-1341 "Context 1341 review OPS-LANE-RESPOND-noema-R15-R" --files plans/hq/lane_wakeup/Context/20261218-1341.md plans/hq/lane_wakeup/Context/20261218-1341.session.log plans/hq/asks.jsonl --author ravi
+13:43:27 step 14 EXIT 0 jobcommit TLDR-1341 queued
