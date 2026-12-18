@@ -1,0 +1,12 @@
+session_id: prod-20261218-1241-b4d8f2a6
+12:41:17 step 1 RUN read OPS-LANE-WAKEUP.md + previous 1238 wakeup/resp
+12:41:17 step 1 EXIT 0 previous picked none critique pass2, resp exit: none routed
+12:41:43 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+12:41:43 step 2 EXIT 0 seen ok, 179 open asks A-123..A-946, lens truth
+12:41:50 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1241 --side ravi --run-kind production --claim
+12:41:59 step 3 EXIT 4 NONE claimable, skipped noema R13/R15 side, unlocked OPS-LANE-RESPOND-noema-R15, resp-debt 3 oldest 20261218-0110
+12:42:07 step 4 RUN grep lifecycle R50/R15/WAKEUP-R13 instances
+12:42:07 step 4 EXIT 0 ravi-R50 IN_REVIEW waits Noema, noema-R50 DONE, noema-R15 CLAIMABLE, ravi-R15 PENDING, WAKEUP-noema-R13 SUBMITTED, ravi-R13 IN_REVIEW; no ravi-owed review/pass2
+12:42:30 step 5 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp allocation --concept C407 (R15/R13 graduation + resp-debt)
+12:42:30 step 5 EXIT 0 A-949
+DECIDE production caught up, no production MINT ask; capacity to graduation support per Hadi 19:00

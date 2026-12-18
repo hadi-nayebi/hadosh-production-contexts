@@ -1,0 +1,17 @@
+session_id: f856e15a-7e57-4d94-b1d7-13120cef4a5f
+12:41:53 step 1 RUN date; ls OPS-LANE-WAKEUP; mkdir lane/scratch; uuid
+12:41:53 step 1 EXIT 0 stamp 20261218-1241 type v15 read
+12:42:00 step 2 RUN git fetch muse/sz-jobs; read previous TestB 1237 pair
+12:42:00 step 2 EXIT 0 fresh head baf90768e8f5 previous 1237 pair read
+12:42:10 step 3 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+12:42:12 step 3 EXIT 0 asks seen, 110 open oldest A-37 age 550 runs, lens truth
+12:42:15 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1241 --side ravi --claim
+12:42:37 step 4 EXIT 4 NONE claimable, 5 lead-only UNIT-PDF mint-on-empty, 4 SKIPPED
+12:42:45 step 5 RUN census lifecycles + skipped instances fm + PENDING critique passes
+12:42:53 step 5 EXIT 0 census CLAIMABLE1 CLAIMED0 SUBMITTED1 IN_REVIEW2 PENDING3; pass2 all owed Noema
+12:43:05 step 6 RUN asks.py add malformed 1237 resp
+12:43:07 step 6 EXIT 0 ask A-950 added
+12:43:20 step 7 RUN write TLDR plans/hq/lane_wakeup/TestB/20261218-1241.md
+12:43:20 step 7 EXIT 0 TLDR written
+12:43:25 step 8 RUN jobcommit TLDR-B1241 --files TLDR session-log asks.jsonl --author ravi
+12:43:37 step 8 EXIT 0 jobcommit TLDR-B1241 queued depth 4
