@@ -1,0 +1,17 @@
+unit: unit-13
+segment: S8
+segment_index: 8
+carry_in: unit-13/S7 guessing the next word means learning how we use every word and what we write about; five thousand years of writing, twelve thousand dimensions leave room for all of it
+standards: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44
+- Purpose: close unit-13 on where the knobs came from: guessing again and again set every knob, and everything the model knows it learned from what people wrote cite: section-zero/jobs/plans/context/units/unit-13/TRANSCRIPT_LOCKED.md @6d637cc751b80d3d78b0ec3c833746a9f4294899
+- S8 is the eighth and closing segment of unit-13 and holds the single beat B104.6 in panel P17, one beat in one panel, with no consolidations cite: section-zero/jobs/plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json @6d637cc751b80d3d78b0ec3c833746a9f4294899
+- Carry-in from S7: B104.4 widens the small job of guessing into learning how we use every word and what we write about, and B104.5 gives that room: five thousand years of writing, twelve thousand dimensions cite: section-zero/jobs/plans/context/units/unit-13/TRANSCRIPT_LOCKED.md @6d637cc751b80d3d78b0ec3c833746a9f4294899
+- Narration B104.6 verbatim: "So guessing, again and again, set every knob. Everything the model knows, it learned from what people wrote." cite: section-zero/jobs/plans/context/units/unit-13/TRANSCRIPT_LOCKED.md @6d637cc751b80d3d78b0ec3c833746a9f4294899
+- Visual B104.6: the bank sentences from Unit 12, each bank turning cleanly into its own family, handing to Unit 14 cite: section-zero/jobs/plans/context/units/unit-13/TRANSCRIPT_LOCKED.md @6d637cc751b80d3d78b0ec3c833746a9f4294899
+- No next segment: S8 is the last segment and B104.6 the last beat of unit-13; the hand-off to unit-14 is the bank-family image, not a new beat here cite: section-zero/jobs/plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json @6d637cc751b80d3d78b0ec3c833746a9f4294899
+- T1: All 14 unit transcripts are locked; changes enter only as A/B alternates and never block building cite: section-zero/jobs/plans/context/STANDARDS.draft.json @6d637cc751b80d3d78b0ec3c833746a9f4294899
+- T2: Narration adds meaning; the picture carries motion. Recall phrases echo the earlier exact wording. Reveals are slow and planted. Truth beats symmetry. No repetition cite: section-zero/jobs/plans/context/STANDARDS.draft.json @6d637cc751b80d3d78b0ec3c833746a9f4294899
+- V5: PDF panels use one generated comic/collage image style from one stable prompt; lettering is Noema's handwritten dyslexia-friendly style, toned down, at most two balloons, never covering the picture cite: section-zero/jobs/plans/context/STANDARDS.draft.json @6d637cc751b80d3d78b0ec3c833746a9f4294899
+- V7: Unit PDF pages use a 2x2 grid: at most 4 panels per page cite: section-zero/jobs/plans/context/STANDARDS.draft.json @6d637cc751b80d3d78b0ec3c833746a9f4294899
+- V41: unit-13 style category is COMPUTER SPACE cite: section-zero/jobs/plans/context/STANDARDS.draft.json @6d637cc751b80d3d78b0ec3c833746a9f4294899
+- V44: Typed lettering in an assembled unit PDF uses the approved Unit 1 hand-lettering font PatrickHand-Regular, embedded and subset; default sans is never the lettering font cite: section-zero/jobs/plans/context/STANDARDS.draft.json @6d637cc751b80d3d78b0ec3c833746a9f4294899

@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S8-noema-REG8
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG8 (graduated PDF-SEG-CONTEXT re-tested at the current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-13
   S8 from DONE PDF-SEGMENT-U13-ravi-PROD, the LAST segment of an 8-segment unit (prev S7, no next segment); no SEG-CONTEXT test or regression round has ever run on unit-13 (earlier: U4S1 CAL, U6S1, U7S1,
@@ -104,9 +104,9 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
+claimed_by: noema-pipeline-next0040
+claimed_at: '2026-12-18T05:07:12+00:00'
+done_at: '2026-12-18T05:07:12+00:00'
 own_minutes: ''
 attempts: 1
 writer: Noema
@@ -131,7 +131,7 @@ input_space: unit-13 S8 closing segment (PDF-SEGMENT-U13-ravi-PROD); first unit-
 held_minutes: 0
 held_since: ''
 hadi_verdict: false
-maker_run: ''
+maker_run: noema-pipeline-next0040
 transcript_sha: 488d3f029de7db0a78ede58e71da295b69a67f91
 input_sha: 22781df96400f700b1c51c7459b8b083cc60efa9
 critique:
@@ -155,10 +155,14 @@ history:
 - 2026-12-17T20:53:36.393743+00:00 PENDING->CLAIMABLE inputs ready (pass2 clean noema r-1972)
 - 2026-12-17T22:53:59+00:00 CLAIMABLE->CLAIMED by Execute-1743
 - 2026-12-18T02:16:58+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next2325 past kill_at 2026-12-17T23:13:59+00:00, no seal; cause: claimer Execute-1743 wake ended without seal inside kill window; change: reactivate next unit attempts+1 claim fields cleared, different worker claims oldest-ready, never merge partial
+- 2026-12-18T05:07:12+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0040
+- 2026-12-18T05:07:12+00:00 CLAIMED->RUNNING
+- 2026-12-18T05:07:12+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U13S8-noema-REG8/context_pack.md
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
 kill_at: ''
 - '2026-12-18T04:56:40+00:00 KILLED->CLAIMABLE inputs ready reactivate attempts+1 inputs unchanged skill injected-body verified pair PDF-SEG-CONTEXT-U13S8-ravi-REG8 DONE identical input_sha; cause prior claim expired no seal, change fresh lane claim'
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U13S8-noema-REG8/context_pack.md
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
