@@ -1,0 +1,85 @@
+[
+ {
+  "job_id": "TLDR-B0302",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0302.md",
+   "hq/lane_wakeup/TestB/20261218-0302.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0302 picked none exit4",
+  "enqueued_at": 1797581021.6988015
+ },
+ {
+  "job_id": "ENG-invalidate-08041229",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U13-ravi-R14.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-RAISE10-U13-ravi-R14",
+  "enqueued_at": 1797581053.0623286
+ },
+ {
+  "job_id": "ENG-invalidate-08042043",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-RAISE10-U13-noema-R14.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-RAISE10-U13-noema-R14",
+  "enqueued_at": 1797581061.6959383
+ },
+ {
+  "job_id": "ENG-invalidate-08043021",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U14-ravi-R15.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-RAISE10-U14-ravi-R15",
+  "enqueued_at": 1797581071.4931464
+ },
+ {
+  "job_id": "SWEEP-0304",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0300-resp.md",
+   "hq/team_ravi/context-20261218-0302__context__0302.md",
+   "hq/team_ravi/production-20261218-0302__production__0302.md",
+   "hq/team_ravi/testb-20261218-0302__testb__0302.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

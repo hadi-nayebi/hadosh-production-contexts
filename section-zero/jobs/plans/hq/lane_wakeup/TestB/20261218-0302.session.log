@@ -1,0 +1,17 @@
+session_id: testb-worker-20261218-0302-150cd6ab
+03:02:36 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+03:02:41 step 1 EXIT 0 
+03:02:41 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+03:02:41 step 2 EXIT 0 seen 
+03:02:41 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+03:02:41 step 3 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+03:02:41 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+03:02:41 step 4 EXIT 0 growth 
+03:02:41 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0302 --side ravi --claim
+03:02:52 step 5 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none MINT-ON-EMPTY queue UNIT-PDF-U6-ravi-R1: UNIT-PDF lanes ['lead'] do not fit this lane ['Tes
+03:03:00 step 6 RUN queue scan lifecycle counts + ravi PENDING/SUBMITTED/IN_REVIEW/CLAIMABLE list
+03:03:01 step 6 EXIT 0 queue scanned
+03:03:40 step 7 RUN write TLDR 20261218-0302.md
+03:03:40 step 7 EXIT 0 TLDR written
+03:03:40 step 8 RUN jobcommit TLDR-B0302 --files TLDR+session --author ravi
+03:03:41 step 8 EXIT 0 queued TLDR-B0302
