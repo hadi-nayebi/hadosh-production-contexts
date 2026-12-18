@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U7-ravi-R25
 type_version: 10
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R25 PDF-RAISE10 v10 (accept_output false): second raise on unit-07 raised PDF plans/context/units/unit-07/unit-07-raise10-ravi-r23.pdf (sha256 7753d78efebec60ffff899f33b5f79e3f796c5c15dac1cb6bbe3f093afa8756a,
   PatrickHand-only, produced by DONE PDF-RAISE10-U7-ravi-R23) honestly by >= min(pdf_raise_min 5, 79 - work) = 5 using consolidation plans/context/units/unit-07/consolidation-raise10-ravi-r23.json (gate
@@ -219,6 +219,7 @@ history:
 - 2026-12-18T16:30:11+00:00 RUNNING->SUBMITTED output plans/context/units/unit-07/unit-07-raise10-ravi-r25.pdf
 - 2026-12-18T17:08:51+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 - '2026-12-18T17:10:55+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-18T16:30:11+00:00, age 41m, no cross-review stamp
+- 2026-12-18T17:14:12+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next0840 sample5 0 wrong renders cold
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 held_since: ''
 kill_at: '2026-12-18T16:46:10+00:00'
@@ -237,6 +238,12 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-18T16:30:11+00:00, age 41m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-18T17:10:55+00:00'
+review:
+  by: noema-pipeline-next0840
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong renders viewed cold 4 pages: pair noema-R25 identical input_sha a005c935 not self-reviewed; submit score_rise 5.10 recomputed work 71.0->76.1 frames 0.6->0.8 p2 plate-source footers clock 0.85->0.94 p3 one-clock span footers comic 0.9->0.98 p4 comic footers reserved fresh_check/approval/noema unchanged; raise file 3 change lines pages 2/3/4; pdf sha256 c5429472 bound build log new_pdf_sha and git blob byteSize, sole PatrickHand-Regular embedded subset pdffonts; cover score withheld, footers legible below plates; side-review yes TestB-agent claimed_by Production-1125; skill_sha a3dd52ee injected-body verified recomputed equal both copies; verdict yes'
+  at: '2026-12-18T17:14:12+00:00'
+reviewed_at: '2026-12-18T17:14:12+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
