@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261218-0505-23885-1797588342
+05:05:51 step 1 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+05:05:53 step 1 EXIT 0 asks seen/open/lens captured
+05:06:01 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0505 --side ravi --claim
+05:06:28 step 2 EXIT 0 lane_wake output captured
+05:06:37 step 3 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U9-noema-R38
+05:06:39 step 3 EXIT 0 run-checks captured
+05:06:46 step 4 RUN sha256sum+pdfinfo+pdffonts+checklist+submit sample
+05:06:46 step 4 EXIT 0 sampled claims captured
+05:07:15 DECIDE cross-review evidence complete 6/6 + 5 sampled claims verified fresh; worker does not stamp, action1 directs agent stamp yes; 6th wake re-offer after routed resps A-749
+05:07:15 step 5 RUN write TLDR 0505 + asks reprint + lens truth
+05:07:15 step 5 EXIT 0 TLDR written
+05:07:21 step 6 RUN python3 plans/context/jobcommit.py TLDR-0505 Context wakeup 0505 cross-review PDF-LEGIBILITY-U9-noema-R38 evidence 6/6 --files plans/hq/lane_wakeup/Context/20261218-0505.md plans/hq/lane_wakeup/Context/20261218-0505.session.log plans/hq/asks.jsonl --author ravi
+05:07:24 step 6 EXIT 0 jobcommit queued

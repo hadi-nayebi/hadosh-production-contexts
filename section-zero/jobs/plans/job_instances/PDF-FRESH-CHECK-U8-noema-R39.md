@@ -165,21 +165,32 @@ critique:
   by: ravi-refill0336
   at: '2026-12-18T08:47:21+00:00'
   verdict: clean
-  note: 'pass1 refill0336 two iterations + remint: R36/R37 invalidated batch flaw input_space aspect stale (demand duplicate); this remint sets input_space aspect distinct, audit p0 clean, identical input_sha pair, deps DONE, pins current. Pass2 owed noema.'
+  note: 'pass1 refill0336 two iterations + remint: R36/R37 invalidated batch flaw input_space aspect stale (demand duplicate); this remint sets input_space aspect distinct, audit p0 clean, identical input_sha
+    pair, deps DONE, pins current. Pass2 owed noema.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next0300
   at: '2026-12-18T08:49:37+00:00'
   verdict: clean
-  note: 'pass2 noema targeted CLEAN: PDF-FRESH-CHECK-U8-noema-R39 pri1 v13 ravi-minted; identical input_sha 00dbb592b2c2 both copies same source/scope/chain_makers (objective side word only), source sha256 pins 3/3 verified (pdf 477f9acc in ASSEMBLE-U8-ravi-REG6 record, transcript and standards recomputed) plus segments/panel_map/record sha256 recomputed exact, dep ASSEMBLE-U8-ravi-REG6 DONE, chain_makers 5 filled, blind cover-withheld distinct input_space aspect, targets side-disjoint absent fresh, held_on empty, pass1 clean present, no MISSING, skill_sha f8e7dc10af7a injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  note: 'pass2 noema targeted CLEAN: PDF-FRESH-CHECK-U8-noema-R39 pri1 v13 ravi-minted; identical input_sha 00dbb592b2c2 both copies same source/scope/chain_makers (objective side word only), source sha256
+    pins 3/3 verified (pdf 477f9acc in ASSEMBLE-U8-ravi-REG6 record, transcript and standards recomputed) plus segments/panel_map/record sha256 recomputed exact, dep ASSEMBLE-U8-ravi-REG6 DONE, chain_makers
+    5 filled, blind cover-withheld distinct input_space aspect, targets side-disjoint absent fresh, held_on empty, pass1 clean present, no MISSING, skill_sha f8e7dc10af7a injected-body verified recomputed
+    equal both copies; PENDING->CLAIMABLE'
   side: noema
 history:
 - 2026-12-18T08:46:42+00:00 PLANNED->PENDING minted
 - 2026-12-18T08:49:37+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0300
 - 2026-12-18T09:18:55+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0335 pri1 blind checker not chain
 - 2026-12-18T09:18:55+00:00 CLAIMED->SUBMITTED done 0.568 standards 11/11 panels 10/5
-- 2026-12-18T10:05:06+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0385 non-maker, seal sampled: done 0.568 recomputed 21/37 standards 11 pass 11 fail 47 N/A panels 10 pass 5 fail, T1 P3 twelve-thousand omitted, V5 typed captions, V44 sole PatrickHand, blind cover withheld
+- 2026-12-18T10:05:06+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0385 non-maker, seal sampled: done 0.568 recomputed 21/37 standards 11 pass 11 fail 47 N/A panels 10 pass 5 fail, T1
+    P3 twelve-thousand omitted, V5 typed captions, V44 sole PatrickHand, blind cover withheld
+- '2026-12-18T10:06:20+00:00 IN_REVIEW->IN_REVIEW review reassigned ravi-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-18T09:18:55+00:00, age 47m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 held_since: ''
+reassigned_from: ravi-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-18T09:18:55+00:00, age 47m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-18T10:06:20+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

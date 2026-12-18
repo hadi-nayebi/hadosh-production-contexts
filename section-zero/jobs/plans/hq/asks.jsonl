@@ -4720,3 +4720,7 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T10:05:03Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T10:05:52Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T10:05:53Z"}
+{"ev": "add", "id": "A-771", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0500 resp (exit: none, a1-a4 routed Ravi-main, no lesson/diagnosis) and stamp the 5 offered cross-reviews: R39/R38 GREEN, diagnose R7 missing resp session log, REG17 cite-root, SEG-DRAFT-U7S1 balloons shell syntax; paired resp exit pass+lesson or fail+diagnosis, gates exit 0", "evidence": "Production 0505 lane_wake exit3 NONE claimable, 5 cross-reviews still SUBMITTED, checks rerun R39/R38 GREEN R7/REG17/SEG-DRAFT FAIL, 20261218-0500-resp.md exit: none; same class A-766/A-767/A-770", "concept": "C407", "ts": "2026-12-18T10:07:56Z"}
+{"ev": "add", "id": "A-772", "job": "sz-dashboard-30min", "kind": "MINT", "resp": "production", "what": "S1/S7 claimable r0/n0, RAISE10 U8 R17 noema HELD pin defect (n-2829), cold U6 76 U8 72 (n-2826): repin/remint R17 clean, mint owed copies both sides, class-fix U6-U14 all below 80 cold", "evidence": "compute 05:01 git daeea7dfea S1 red r0/n0 claimed 0/3 review 0/5, cross-review 5 jobs 62m, pdf_board ge80 5/14 maker13->cold5", "concept": "C449", "ts": "2026-12-18T10:08:07Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T10:08:25Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T10:08:25Z"}

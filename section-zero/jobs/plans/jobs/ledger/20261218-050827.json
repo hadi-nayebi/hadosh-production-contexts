@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "RD-Context-10062010",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U8-noema-R39.md",
+   "job_instances/PDF-LEGIBILITY-U9-noema-R38.md"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 3 (REVFALLBACK-0034)",
+  "enqueued_at": 1797588382.1712782
+ },
+ {
+  "job_id": "TLDR-0505",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0505.md",
+   "hq/lane_wakeup/Context/20261218-0505.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 155,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 0505 cross-review PDF-LEGIBILITY-U9-noema-R38 evidence 6/6",
+  "enqueued_at": 1797588444.245472
+ },
+ {
+  "job_id": "MINT-PDF-RAISE10-U8-ravi-R18",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U8-ravi-R18.files/neighbours.txt",
+   "job_instances/PDF-RAISE10-U8-ravi-R18.md"
+  ],
+  "deletes": [],
+  "lines_added": 225,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-RAISE10-U8-ravi-R18",
+  "enqueued_at": 1797588460.260065
+ }
+]
