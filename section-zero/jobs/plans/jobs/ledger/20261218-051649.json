@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-0511",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/Context/20261218-0511-resp.md",
+   "hq/lane_wakeup/Context/20261218-0511-resp.session.log",
+   "hq/team_ravi/context-20261218-0514__context__0514.md",
+   "jobs/ctx/TLDR-0511.md"
+  ],
+  "deletes": [],
+  "lines_added": 57,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0511 resp cross-review R7 verdict no REJECTED redo minted",
+  "enqueued_at": 1797588932.869126
+ },
+ {
+  "job_id": "TLDR-B0513",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0513.md",
+   "hq/lane_wakeup/TestB/20261218-0513.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 0513 fallback review PDF-SEG-DRAFT-U7S1-noema-REG1 stamp-blocked repeat"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0513 fallback review PDF-SEG-DRAFT-U7S1-noema-REG1 stamp-blocked repeat",
+  "enqueued_at": 1797588943.957024
+ },
+ {
+  "job_id": "SWEEP-0516",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-0514__testb__0514.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
