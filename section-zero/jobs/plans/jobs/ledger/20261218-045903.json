@@ -1,0 +1,41 @@
+[
+ {
+  "job_id": "TLDR-0456",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0456.md",
+   "hq/lane_wakeup/Context/20261218-0456.session.log",
+   "hq/lane_wakeup/TestB/20261218-0455-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0455-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 192,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 0455 blocked",
+   "catalog/done: Context 0456 wakeup cross-review PDF-LEGIBILITY-U9-noema-R38"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0456 wakeup cross-review PDF-LEGIBILITY-U9-noema-R38",
+  "enqueued_at": 1797587868.0250041
+ },
+ {
+  "job_id": "ENG-state-04581686",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U8-ravi-R17.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine state: PDF-RAISE10-U8-ravi-R17",
+  "enqueued_at": 1797587897.6932209
+ }
+]

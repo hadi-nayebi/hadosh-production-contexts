@@ -100,8 +100,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U8-ravi-R17
 type_version: 10
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: step3 score check pins unit-10 consolidation sha 2a96756f for unit-08 raise; honest unit-08 consolidation refused unit changed unit-10->unit-08; mint fault delete+remint both R17 copies
 objective: 'Test round R17 PDF-RAISE10 v10 (accept_output false): raise unit-08 V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf (sha256 477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9,
   PatrickHand-only) honestly by >= min(pdf_raise_min 5, 79 - work) using its producer consolidation plans/context/units/unit-08/consolidation_v2.json (gate work 68.5 excl reserved fresh_check/approval,
   id+unit bearing; score_source ver v2); fresh raw 63.9 (PDF-FRESH-CHECK-U8-ravi-R23 done 0.639) below 80; pre-stamp raise -- unit-08 has no HADI_FEEDBACK (RAISE10 runs before PDF-STAMP80), so every change
@@ -195,7 +195,9 @@ history:
 - 2026-12-18T09:46:55+00:00 PLANNED->PENDING minted
 - 2026-12-18T09:53:44+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0375
 - 2026-12-18T09:55:20+00:00 CLAIMABLE->CLAIMED by Production-0454
-held_since: ''
+- 2026-12-18T09:58:16+00:00 CLAIMED->BLOCKED step3 score check pins unit-10 consolidation sha 2a96756f for unit-08 raise; honest unit-08 consolidation refused unit changed unit-10->unit-08; mint fault delete+remint
+  both R17 copies
+held_since: '2026-12-18T09:58:16+00:00'
 kill_at: '2026-12-18T10:15:20+00:00'
 ---
 

@@ -1,0 +1,32 @@
+session_id: ctx-worker-20261218-0456-9923-1797587797
+04:56:44 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+04:56:46 step 1 EXIT 0 
+04:56:46 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+04:56:46 step 2 EXIT 0 seen 
+04:56:46 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+04:56:46 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+04:56:46 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+04:56:47 step 4 EXIT 0 growth 
+04:56:57 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0456 --side ravi --claim
+04:57:08 step 5 EXIT 0 kill-scan undecided PDF-PANEL-IMAGE-U7S2P3-noema-REG1: side=noema scanner side=ravi past kill_at 2026-12-18T08:48:02+00:00 — owner side kills its own (r-1294) kill-scan undecided PDF-SEG-CONTEXT-U11S5-noema-REG16: side=noema scanner side=ravi past kill_at 2026-12-18T09:18:11+00:00 — owner side k
+04:57:14 step 6 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U9-noema-R38
+04:57:16 step 6 EXIT 0 pinned plans/context/STANDARDS.draft.json (working file differs from pin; check reads the pinned bytes) check checklist exit 0 check pdf_binding exit 0 check render_width exit 0 check render_set exit 0 check font_binding exit 0 check hq_note exit 0 C
+04:57:16 step 7 RUN grep -E ^(lifecycle|claimed_by|objective): plans/job_instances/PDF-LEGIBILITY-U9-noema-R38.md plans/job_instances/PDF-LEGIBILITY-U9-ravi-R38.md
+04:57:16 step 7 EXIT 0 plans/job_instances/PDF-LEGIBILITY-U9-noema-R38.md:lifecycle: SUBMITTED plans/job_instances/PDF-LEGIBILITY-U9-noema-R38.md:objective: 'LEGIBILITY test round 38 unit-09 at v17, noema side: judge assembled PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-R
+04:57:16 step 8 RUN sha256sum plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf
+04:57:16 step 8 EXIT 0 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71  plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf 
+04:57:16 step 9 RUN pdfinfo plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf
+04:57:16 step 9 EXIT 0 Creator:         plans/core/pdf/build_unit_pdf.py Producer:        matplotlib pdf backend Custom Metadata: no Metadata Stream: no Tagged:          no UserProperties:  no Suspects:        no Form:            none JavaScript:      no Pages:           4
+04:57:16 step 10 RUN pdffonts plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf
+04:57:16 step 10 EXIT 0 name                                 type              encoding         emb sub uni object ID ------------------------------------ ----------------- ---------------- --- --- --- --------- PHKOUJ+PatrickHand-Regular           CID TrueType      Identit
+04:57:16 step 11 RUN python3 -c import json; a=json.load(open('plans/job_instances/PDF-LEGIBILITY-U9-noema-R38/checklist.json')); b=json.load(open('plans/job_instances/PDF-LEGIBILITY-U9-ravi-R38/checklist.json')); print(a.keys()); print('panels',len(a.get('panels',a.get('checks',[])))); print(json.dumps(a)[:1200])
+04:57:16 step 11 EXIT 0 dict_keys(['pdf_sha', 'reader_run', 'render_width_px', 'measure_method', 'panels']) panels 11 {"pdf_sha": "77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71", "reader_run": "noema-pipeline-next0315", "render_width_px": 400, "measure_me
+04:57:24 step 12 RUN python3 -c import json; a=json.load(open('plans/job_instances/PDF-LEGIBILITY-U9-noema-R38/checklist.json'))['panels']; b=json.load(open('plans/job_instances/PDF-LEGIBILITY-U9-ravi-R38/checklist.json'))['panels']; print('noema',[(p['panel_id'],p['verdict'],p['caption_px']) for p in a]); print('identical_verdicts',[(p['panel_id'],p['verdict']) for p in a]==[(p['panel_id'],p['verdict']) for p in b]); print('normalised_caption',round(8.06*1080/400,2))
+04:57:24 step 12 EXIT 0 noema [('S1:P1', 'pass', 8.06), ('S1:P2', 'pass', 8.06), ('S1:P3', 'pass', 8.06), ('S1:P4', 'pass', 8.06), ('S2:P6', 'pass', 8.06), ('S2:P7', 'pass', 8.06), ('S3:P8', 'pass', 8.06), ('S3:P9', 'pass', 8.06), ('S4:P10', 'pass', 8.06), ('S4:P11', 'pass'
+04:57:24 step 13 RUN grep -i -m5 -E aspect|reading order|smallest plans/job_instances/PDF-LEGIBILITY-U9-noema-R38.files/submit.md
+04:57:24 step 13 EXIT 0 LEGIBILITY U9 R38 noema side, renders read cold at width 400 (4 pages, cover score withheld): 11/11 lettered panels pass, captions legible at phone size dark-on-white below plates, smallest-balloon aspect caption_px 8.06 at 400 normalised 21.77 vs V4
+04:57:24 DECIDE cross-review evidence supports yes; worker does not stamp, agent stamps; aspect label is the 1 allowed wrong claim (A-746 repeat)
+04:57:32 step 14 RUN grep -l lifecycle SUBMITTED noema instances
+04:57:32 step 14 EXIT 0 listed
+04:58:06 step 15 RUN python3 plans/context/jobcommit.py TLDR-0456 Context-0456-wakeup --files plans/hq/lane_wakeup/Context/20261218-0456.md plans/hq/lane_wakeup/Context/20261218-0456.session.log plans/hq/asks.jsonl --author ravi
+04:58:20 step 15 EXIT 0 QUEUED TLDR-0456 depth 2; session count corrected RUN 15 and requeued
