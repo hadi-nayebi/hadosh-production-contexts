@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261218-0959-97043
+10:00:05 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+10:00:07 step 1 EXIT 0 8a729b3595
+10:00:07 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+10:00:07 step 2 EXIT 0 seen
+10:00:07 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx0959-asks.txt; wc -l ~/workspace/scratch/ctx0959-asks.txt; head -c 2000 ~/workspace/scratch/ctx0959-asks.txt
+10:00:07 step 3 EXIT 0 128 /home/hatch/workspace/scratch/ctx0959-asks.txt 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 checks 0,2 exit 0, check1 diff_scope unrerunnable · flaw: truth · concept: C278 Cross-lead review [PARTIAL] · age 505 runs / 2305m 🔴 REPEATED A-89 LANE · Picker review-instead fallback lists own-side SUBMITTED runs ravi side cannot cross-review · evidence: Context 2130 and 2133 lane_wake exit 4 review-instead ASSET-ADOPT-U7T-ravi-R8, PDF-PANEL-IMAGE-u4p2-P2
+10:00:07 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+10:00:08 step 4 EXIT 0 production
+10:00:08 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0959 --side ravi --claim
+10:00:18 step 5 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps MINT-ON-EMPTY queue UNIT-PDF-U6-ravi-R1: UNIT-PDF lanes ['lead'] do not fit this lane ['Context', 'builder']; entry left MINT-ON-EMPTY queue UNIT-PDF-U8-ravi-R3: UNIT-PDF lanes ['lead'] do not fit this lane ['Context', 'builder']; entry left MINT-ON-EMPTY queue UNIT-PDF-U9-ravi-R4: UNIT-PDF lanes ['lead'] do not fit this lane [
+10:00:29 step 6 RUN census job_instances lifecycle
+10:00:29 step 6 EXIT 0 {'CANCELLED': 26, 'DONE': 758, 'HELD': 46, 'INVALIDATED': 226, 'REJECTED': 27, 'KILLED': 18, 'CLAIMED': 1, 'PENDING': 5} CLAIMED PDF-FRESH-CHECK-U12-noema-R101.md PENDING PDF-FRESH-CHECK-U6-noema-R47.md PENDING PDF-FRESH-CHECK-U6-noema-R48.md PENDING PDF-FRESH-CHECK-U6-noema-R49.md PENDING PDF-FRESH-CHECK-U6-ravi-R48.md PENDING PDF-FRESH-CHECK-U6-ravi-R49.md
+10:00:46 DECIDE picked none exit3; no owed review/xrev/pass2 eligible (SUBMITTED 0 IN_REVIEW 0 CLAIMABLE 0, PENDING 5 FRESH-CHECK U6 pairs A-869, CLAIMED noema U12 R101 other side); repeat asks A-851/A-852 not duplicated
+10:00:46 step 7 RUN write TLDR 20261218-0959.md
+10:00:46 step 7 EXIT 0 TLDR written
+10:00:56 step 8 RUN OPS-LANE-WAKEUP deliverable1 check on TLDR
+10:00:56 step 8 EXIT 0 deliverable1
+10:01:11 step 9 RUN python3 plans/context/jobcommit.py TLDR-0959 'Context wakeup picked none' --files plans/hq/lane_wakeup/Context/20261218-0959.md plans/hq/lane_wakeup/Context/20261218-0959.session.log --author ravi
+10:01:13 step 9 EXIT 0 2026-12-18 10:01:13 QUEUED TLDR-0959 report/done: Context wakeup picked none (3 files, depth 3)

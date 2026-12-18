@@ -1,0 +1,39 @@
+session_id: sz-testb-20261218-0952-worker
+09:55:20 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+09:55:23 step 1 EXIT 0 fresh fetch; head 912456c2a2
+09:55:36 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+09:55:36 step 2 EXIT 0 seen 
+09:55:48 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+09:55:48 step 3 EXIT 0 103 lines
+09:56:04 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+09:56:04 step 4 EXIT 0 truth
+09:56:10 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0952 --side ravi --claim
+09:56:17 step 5 EXIT 3 lane_wake
+09:56:25 step 6 RUN census lifecycle counts in plans/job_instances
+09:56:25 step 6 EXIT 0 census
+09:56:42 step 7 RUN git fresh head + previous TLDR/resp + CLAIMED instance check
+09:56:44 step 7 EXIT 0 fresh check
+09:57:01 step 8 RUN re-census after sync + fresh ls-tree section-zero/jobs/plans/hq/lane_wakeup/TestB
+09:57:02 step 8 EXIT 0 re-census
+09:57:14 step 9 RUN inspect PENDING PDF-FRESH-CHECK-U6-ravi-R49 critique + partner
+09:57:14 step 9 EXIT 0 R49 inspect
+09:57:35 DECIDE R49 pair landed mid-wake PENDING critique empty; re-run picker for critique/pass2 eligibility before picked-none
+09:57:35 step 10 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0952 --side ravi --claim
+09:57:44 step 10 EXIT 5 lane_wake second
+09:58:53 step 11 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-FRESH-CHECK-U6-noema-R48
+09:58:54 step 11 EXIT 0 audit
+09:59:06 step 12 RUN read R48 objective/source/deps/held/critique passes + R49 pair state
+09:59:06 step 12 EXIT 0 read round
+09:59:22 step 13 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-FRESH-CHECK-U6-noema-R49 PDF-FRESH-CHECK-U6-ravi-R49
+09:59:22 step 13 EXIT 2 audit R49
+09:59:41 step 14 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-FRESH-CHECK-U6-noema-R49,PDF-FRESH-CHECK-U6-ravi-R49
+09:59:41 step 14 EXIT 0 audit R49 comma
+09:59:55 DECIDE pass4 flagged: audit p3 C63 assemble-record pdf_sha a7974b9a != judged 10ad5e30 fails by construction; R49 pair audit p1 clean supersedes, R47/R48 batch delete not repair
+09:59:55 step 15 RUN python3 plans/core/jobs/mint_critique.py record PDF-FRESH-CHECK-U6-noema-R48 --pass 4 --by TestB --side ravi --fallback --verdict flagged --note <C63 evidence>
+09:59:56 step 15 EXIT 0 record pass4
+10:00:24 step 16 RUN write TLDR plans/hq/lane_wakeup/TestB/20261218-0952.md
+10:00:24 step 16 EXIT 0 TLDR written
+10:00:42 step 17 RUN python3 plans/context/jobcommit.py TLDR-B0952 TestB-0952-critique-fallback-R48-pass4-flagged --files plans/job_instances/PDF-FRESH-CHECK-U6-noema-R48.md plans/hq/lane_wakeup/TestB/20261218-0952.md plans/hq/lane_wakeup/TestB/20261218-0952.session.log plans/hq/asks.jsonl --author ravi
+10:00:44 step 17 EXIT 0 jobcommit queued TLDR-B0952
+10:00:51 step 18 RUN verify TLDR bound lines + session log first line
+10:00:51 step 18 EXIT 0 bound lines present

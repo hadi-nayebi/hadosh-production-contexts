@@ -1,0 +1,22 @@
+session_id: prod0956-56402fd9da51
+09:57:38 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+09:57:41 step 1 EXIT 0 no output
+09:57:41 step 2 RUN git -C /home/hatch/workspace/section-zero/repo log -1 --format=%H %ci FETCH_HEAD
+09:57:41 step 2 EXIT 0 b95f294c0f8d561bea8566563defc09459a6c29d 2026-12-18 14:56:55 +0000
+09:57:47 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0956 --side ravi --run-kind production --claim
+09:57:55 step 3 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+09:58:07 step 4 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py seen --job sz-prod-lane-tldr
+09:58:07 step 4 EXIT 0 seen
+09:58:07 step 5 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+09:58:07 step 5 EXIT 0 truth
+09:58:21 step 6 RUN python3 /home/hatch/workspace/scratch/prod0956_census.py
+09:58:22 step 6 EXIT 0 production {'DONE': 266, 'REJECTED': 5, 'INVALIDATED': 10, 'HELD': 37, 'CANCELLED': 5}
+09:58:43 step 7 RUN git -C /home/hatch/workspace/section-zero/repo ls-tree --name-only FETCH_HEAD section-zero/jobs/plans/hq/lane_wakeup/Production/
+09:58:43 step 7 EXIT 0 section-zero/jobs/plans/hq/lane_wakeup/Production/20261216-2256-resp.md
+09:59:21 step 8 RUN python3 plans/hq/asks.py add --help
+09:59:21 step 8 EXIT 1 REFUSED kind  not in ['MINT', 'WORKER', 'NOEMA', 'LANE', 'HADI']
+09:59:39 step 9 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp production --concept C407 --what repair Production 0953 resp (exit: none, a1-a3 routed, no lesson/diagnosis) before it lands like 0950 did at fresh b95f294c; paired resp exit pass+lesson or fail+diagnosis, gates exit 0; close resp-debt 0110/0223/0446 --evidence Production 0956 lane_wake exit 3 NONE claimable resp-debt 3 oldest 20261218-0110; fresh b95f294c has 0950 TLDR+resp(exit: none)+log and 0953 TLDR+log no resp, local 0953-resp exit: none a1-a3 routed; production DONE266 HELD37 claimable0 submitted0, test PENDING5 CLAIMED1
+09:59:39 step 9 EXIT 0 A-880
+10:00:11 DECIDE picked none exit3 is caught-up not mint fault; no production review/xrev/pass2-clean owed by ravi (R49 pass2 owed noema); new ask A-880 for 0953 resp repair
+10:00:17 step 10 RUN python3 plans/context/jobcommit.py TLDR-P0956 Production 0956 wakeup picked none caught up --files plans/hq/lane_wakeup/Production/20261218-0956.md plans/hq/lane_wakeup/Production/20261218-0956.session.log plans/hq/asks.jsonl --author ravi
+10:00:18 step 10 EXIT 0 2026-12-18 10:00:18 QUEUED TLDR-P0956 catalog/done (rowless): Production 0956 wakeup picked none caught up (3 files, depth 1)

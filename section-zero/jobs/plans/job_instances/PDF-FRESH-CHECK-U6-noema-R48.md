@@ -179,6 +179,13 @@ critique:
   verdict: flagged
   note: 'pass3 Learning-0917 FLAGGED stays PENDING held_on empty: mint_critique audit PENDING p2 C4 segment-plan mix (PDF-SEGMENT-U6-noema unreadable vs PDF-SEGMENT-U6-ravi-PROD) + C20 type_version v13 ahead of current PDF-FRESH-CHECK v12; pair ravi R48 identical v13 PENDING same objective/source pins, so defect is pair-wide not side-specific; pass2 already flagged assemble-record pdf_sha pre-raise a7974b9a vs judged raised 10ad5e30 failing report/status checks by construction, still unfixed at head 4f4c88d3; recurrence: second consecutive flagged pass on same pair with no owner fix landed between pass2 14:01Z and this wake, minting ahead of type version + record mismatch both escaped pass1 clean. Owner lead: invalidate/remint pair at v12 with readable segment plan + raised-sha assemble record or exact held_on, never hand-repair, do not claim; gate mint_critique C4/C20 at mint time with planted test so v-ahead pins refuse before queueing'
   side: noema
+- pass: 4
+  by: TestB
+  at: '2026-12-18T14:59:56+00:00'
+  verdict: flagged
+  note: 'TestB 0952 critique fallback pass4: audit p3 C63 deliverable check --assemble-record PDF-ASSEMBLE-U6-ravi-REG6/record.txt pdf_sha=a7974b9a252e != judged raised PDF sha 10ad5e30f6e6, fails by construction both R48 copies, passes 2-3 already flagged same; R49 pair minted audit p1 clean both copies supersedes R48, so delete R47/R48 batch under A-877 never hand-repair; objective/source same raised PDF, held_on empty, no new aspect R48 can teach'
+  side: ravi
+  pass2_by_fallback: true
 history:
 - 2026-12-18T13:54:22+00:00 PLANNED->PENDING minted
 held_since: ''

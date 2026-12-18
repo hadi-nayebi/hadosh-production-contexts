@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "TLDR-P0956",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0956.md",
+   "hq/lane_wakeup/Production/20261218-0956.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0956 wakeup picked none caught up",
+  "enqueued_at": 1797606018.4057572
+ },
+ {
+  "job_id": "TLDR-B0952",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0952.md",
+   "hq/lane_wakeup/TestB/20261218-0952.session.log",
+   "job_instances/PDF-FRESH-CHECK-U6-noema-R48.md"
+  ],
+  "deletes": [],
+  "lines_added": 65,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB-0952-critique-fallback-R48-pass4-flagged",
+  "enqueued_at": 1797606044.563566
+ },
+ {
+  "job_id": "TLDR-0959",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0959.md",
+   "hq/lane_wakeup/Context/20261218-0959.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wakeup picked none",
+  "enqueued_at": 1797606073.3195717
+ },
+ {
+  "job_id": "SWEEP-1002",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0958__context__0958.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
