@@ -1,0 +1,13 @@
+session_id: testb-521ff3e106f8-worker
+06:25:53 step 1 RUN git fetch muse/sz-jobs + read prev 0622 pair
+06:25:55 step 1 EXIT 0 fetch done prev pair present
+06:25:58 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0625 --side ravi --claim
+06:26:08 step 2 EXIT 0 REVIEW OPS-LANE-RESPOND-noema-R7-R cross-review fallback again, no build claim
+06:26:15 step 3 RUN deliverable check verbatim + partner + fm fields
+06:26:22 step 3 EXIT 0 deliverable verbatim exit 0 (5 subchecks); fm SUBMITTED Production-0544 side_review none; partner ravi-R7 DONE side_review yes
+06:26:22 step 4 RUN asks seen/open/lens
+06:26:28 step 4 EXIT 0 asks open counted; lens production
+DECIDE verdict-yes on content; worker does not stamp, agent must attempt jobs.py review stamp this wake (prior wakes blocked without attempting)
+06:26:45 step 5 RUN write TLDR 20261218-0625.md
+06:26:45 step 5 EXIT 0 TLDR written checks 5/5
+06:26:45 step 6 RUN jobcommit TLDR-B0625

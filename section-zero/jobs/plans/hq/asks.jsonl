@@ -4888,3 +4888,12 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T11:23:38Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T11:23:38Z"}
 {"ev": "add", "id": "A-792", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0617 resp (exit: none, a1-a4 routed Ravi-main, no lesson/diagnosis) and stamp owed reviews: own-side PDF-RAISE10-U6-ravi-R21, cross-review PDF-RAISE10-U6-noema-R21, side-review OPS-LANE-RESPOND-noema-R7-R; paired resp exit pass+lesson or fail+diagnosis, gates exit 0", "evidence": "Production 0622 lane_wake exit 3 NONE claimable, offered cross-review PDF-RAISE10-U6-noema-R21 SUBMITTED test; 0617 resp exit none routed; census production DONE266 HELD37 claimable0 submitted0; resp-debt 3 oldest 20261218-0110; same class A-766..A-791", "concept": "C407", "ts": "2026-12-18T11:23:50Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T11:25:15Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T11:25:15Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T11:25:24Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-18T11:25:25Z"}
+{"ev": "add", "id": "A-793", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0622 resp (exit: none, a1-a4 routed Ravi-main, no lesson/diagnosis) and stamp owed reviews: own-side PDF-RAISE10-U6-ravi-R21, cross-review PDF-RAISE10-U6-noema-R21, side-review OPS-LANE-RESPOND-noema-R7-R; paired resp exit pass+lesson or fail+diagnosis, gates exit 0", "evidence": "Production 0624 lane_wake exit 3 NONE claimable, offered cross-review PDF-RAISE10-U6-noema-R21 IN_REVIEW test; ravi-R21 + OPS-LANE-RESPOND-noema-R7-R SUBMITTED; 0622 resp exit none routed; census production DONE266 HELD37 claimable0 submitted0; resp-debt 3 oldest 20261218-0110; same class A-766..A-792", "concept": "C407", "ts": "2026-12-18T11:25:48Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T11:26:23Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T11:26:23Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T11:26:39Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T11:26:39Z"}
