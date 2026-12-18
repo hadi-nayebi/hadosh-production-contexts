@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261218-0720-d0d4cb88
+07:20:48 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+07:20:48 step 1 EXIT 0 read OPS-LANE-WAKEUP type file
+07:21:14 step 2 RUN git fetch muse/sz-jobs + read prev 0716 tldr/resp
+07:21:17 step 2 EXIT 0 fetched fresh head, prev pair read
+07:21:27 step 3 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+07:21:27 step 3 EXIT 0 asks seen/open/lens done
+07:21:36 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0720 --side ravi --claim
+07:21:43 step 4 EXIT 4 lane_wake claim output in scratch
+07:21:55 step 5 RUN census lifecycle + SUBMITTED/IN_REVIEW/CLAIMABLE list + R40 pair front matter
+07:21:55 step 5 EXIT 0 census done
+07:22:02 step 6 RUN extract open ask ids + A-595/A-473 lines from asks open output
+07:22:02 step 6 EXIT 0 ask ids extracted
+07:22:27 DECIDE picked none is legitimate: census CLAIMABLE 0, sole SUBMITTED own-side ravi R40 awaiting other-side xrev, no owed review/xrev/pass2 for Context; report MINIMAL with A-595/A-473 repeats
+07:22:55 step 7 RUN write TLDR 20261218-0720.md + read plans/AGENTS.md
+07:22:55 step 7 EXIT 0 TLDR written, house rules read
+07:23:04 step 8 RUN python3 plans/context/jobcommit.py TLDR-0720 picked-none Context wakeup --files TLDR session.log asks.jsonl --author ravi
+07:23:06 step 8 EXIT 0 jobcommit TLDR-0720 queued

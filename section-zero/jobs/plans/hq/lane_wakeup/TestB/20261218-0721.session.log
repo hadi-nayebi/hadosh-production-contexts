@@ -1,0 +1,12 @@
+session_id: 2501e33b-7e32-4258-9f97-17bf569c3cab
+07:22:21 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:22:30 step 1 EXIT 0 fetched ecc96a6477
+07:22:30 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+07:22:40 step 2 EXIT 0 asks open listed, lens allocation
+07:22:40 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr | wc -l; ls resp-debt check 0714/0717
+07:22:47 step 3 EXIT 0 asks=101 resp 0714+0717 present
+07:22:47 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0721 --side ravi --claim
+07:23:26 step 4 EXIT 4 NONE claimable, 5 UNIT-PDF lead-only, 1 own-side SUBMITTED skipped
+07:23:26 DECIDE picked none MINIMAL, repeat A-720/A-614/A-37, no new ask for repeat
+07:23:26 step 5 RUN write TLDR 20261218-0721.md + jobcommit TLDR-B0721
+07:23:26 step 5 EXIT 0 TLDR written
