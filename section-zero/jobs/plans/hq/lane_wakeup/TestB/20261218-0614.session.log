@@ -1,0 +1,12 @@
+session_id: testb-0e5b3fe5c4f2-worker
+06:14:11 step 1 RUN git fetch muse/sz-jobs
+06:14:13 step 1 EXIT 0 fresh git fetched
+06:14:13 step 2 RUN asks.py seen/open/lens
+06:14:14 step 2 EXIT 0 asks read
+06:14:20 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0614 --side ravi --claim
+06:14:35 step 3 EXIT 0 REVIEW OPS-LANE-RESPOND-noema-R7-R cross-review fallback
+06:14:44 step 4 RUN deliverable checks OPS-LANE-RESPOND-noema-R7-R (5 parts)
+06:15:10 step 4 EXIT 0 deliverable checks 5/5 exit 0, partner ravi-R7 resp accept/pass same findings routing
+06:15:10 DECIDE verdict-yes evidence for agent stamp; worker does not stamp cross-review
+06:15:20 step 5 RUN write TLDR 20261218-0614.md and jobcommit TLDR-B0614
+06:15:18 step 5 EXIT 0 TLDR written
