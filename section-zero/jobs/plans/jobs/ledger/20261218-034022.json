@@ -1,0 +1,34 @@
+[
+ {
+  "job_id": "SYNC-MERGE-0340",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73418.md",
+   "jobs/ctx/73505.md",
+   "jobs/ctx/73599.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0340",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0337__context__0337.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
