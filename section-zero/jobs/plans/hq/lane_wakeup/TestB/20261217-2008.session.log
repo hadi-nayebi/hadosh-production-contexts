@@ -1,0 +1,30 @@
+session_id: testb-worker-20261217-200818-158228-14889
+20:08:40 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+20:08:43 step 1 EXIT 0 fetch done
+20:08:51 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2008 --side ravi --claim
+20:09:00 step 2 EXIT 0 kill-scan undecided OPS-LANE-RESPOND-noema-R12: side=noema scanner side=ravi past kill_at 2026-12-17T23:46:28+00:00 — owner side kills its own (r-1294) kill-scan undecided OPS-LANE-RESPOND-noema-R13: side=noema scanner side=ravi past kill_at 2026-12-17T23:02:40+00:00 — owner side kills its own (
+20:09:18 step 3 RUN cat instance + history files (6) + segments + transcript grep
+20:09:18 step 3 EXIT 0 history+instance read 417 lines
+20:09:30 step 4 RUN cat segments.json + transcript B09x + REG10 pack + PROD pack ls
+20:09:30 step 4 EXIT 0 inputs read
+20:09:38 step 5 RUN git FETCH_HEAD + ls-tree source blobs vs pins
+20:09:47 step 5 RUN git FETCH_HEAD + ls-tree source blobs vs pins
+20:09:47 step 5 EXIT 0 FETCH_HEAD 8c07e85d blobs= pins segments 633a678c transcript c3276094 standards 51d0bd76
+20:10:19 step 6 RUN write context_pack.md + submit.md
+20:10:19 step 6 EXIT 0 pack+submit written
+20:10:27 step 7 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-CONTEXT-U11S3-noema-REG9
+20:10:28 step 7 EXIT 0 run-checks
+20:10:35 step 8 RUN lifecycle counts SUBMITTED/IN_REVIEW/BLOCKED
+20:10:35 step 8 EXIT 0 counts
+20:10:59 step 9 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+20:11:00 step 9 EXIT 0 seen
+20:11:00 step 10 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+20:11:00 step 10 EXIT 0 open 64 lines
+20:11:00 step 11 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+20:11:00 step 11 EXIT 0 lens
+20:11:14 step 12 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U11S3-noema-REG9 --output plans/job_instances/PDF-SEG-CONTEXT-U11S3-noema-REG9/context_pack.md
+20:11:15 step 12 EXIT 0 seal
+20:11:58 DECIDE other-side deadline build: verbatim claims only, index3/prevS2 verified in segments.json before writing, worker seals SUBMITTED and does not stamp
+20:12:04 step 13 RUN python3 plans/context/jobcommit.py TLDR-B2008 wakeup --files plans/hq/lane_wakeup/TestB/20261217-2008.md plans/hq/lane_wakeup/TestB/20261217-2008.session.log plans/hq/asks.jsonl --author ravi
+20:12:15 step 13 EXIT 35 jobcommit refused instance not in files
+20:12:15 step 14 RUN python3 plans/context/jobcommit.py TLDR-B2008 wakeup --files instance+pack+submit+TLDR+log+asks --author ravi

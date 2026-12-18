@@ -1,0 +1,17 @@
+session_id: sz-ctx-20261217-2011-worker
+20:11:40 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + asks seen/open/lens
+20:11:40 step 1 EXIT 0 head 8c07e85db; lens communication; open asks captured
+20:12:00 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2011 --side ravi --claim
+20:12:15 step 2 EXIT 0 CLAIMED PDF-SEG-IMAGE-U7S2-noema-REG4 other-side 253m D64, INJECTED history 4 lines 6 files, resp-debt debt=6, kill-scan undecided x14 noema-side
+20:12:20 step 3 RUN read instructions file + instance/draft/provenance/history files + partner ravi-REG4 DONE shape
+20:12:20 step 3 EXIT 0 draft P3/P4 balloons+axis_labels read; _later cohesion notes read
+20:12:40 step 4 RUN view P3.png P4.png + git hash-object 7 sources
+20:12:40 step 4 EXIT 0 pins 7/7 match; P3 gold third-axis centre top void corners, P4 13 arrows origin top void, one dark-void miniature family
+20:13:07 step 5 RUN write pages.json + submit.md (overlay text_shas) from draft fills
+20:13:07 step 5 EXIT 0 written panel_images sha-bound
+20:13:20 step 6 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-IMAGE-U7S2-noema-REG4
+20:13:20 step 6 EXIT 0 checks 4/4 panels_placed page_count lettering hq_note
+20:13:48 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U7S2-noema-REG4 --output pages.json
+20:13:48 step 7 EXIT 0 SUBMITTED run_by_other_side ravi-Context 253m, ENG-seal-20134727 queued
+20:14:00 step 8 DECIDE no new ask: resp-debt/kill-scan/critique-gate repeats already open A-473 + kill asks; lens communication = resp-debt debt=6 oldest 20261216-0944 still unclosed
+20:14:00 step 8 RUN write TLDR + jobcommit TLDR-2011

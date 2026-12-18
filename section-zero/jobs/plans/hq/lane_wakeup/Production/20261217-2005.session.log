@@ -1,0 +1,26 @@
+session_id: prod-worker-20261217-2005-452f36
+20:05:52 step 1 RUN date; ls OPS-LANE-WAKEUP.md lane_wake.py; mkdir -p lane_wakeup/Production scratch
+20:05:52 step 1 EXIT 0 20261217-2005 EST, files present
+20:06:00 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md; git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+20:06:10 step 2 EXIT 0 fetch 452f36c4b CLAIM-Learning-1957
+20:06:13 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2005 --side ravi --run-kind production --claim
+20:06:23 step 3 EXIT 0 CLAIMED PDF-SEG-CONTEXT-U9S3-noema-REG8 other-side 190m, INJECTED history/standards/skill/type v12, claim-commit queued CLAIM-Production-2005; kill-scan 14 undecided noema; blocked own FRESH-CHECK U12-R101 U8-R17
+20:06:30 step 4 RUN read scratch/claims/Production-2005-PDF-SEG-CONTEXT-U9S3-noema-REG8.md in full
+20:06:35 step 4 EXIT 0 objective REG8 index3/prevS2, targets pack+submit
+20:06:35 step 5 RUN sed instance front matter; cat PDF-SEGMENT-U9-ravi-R6/segments.json
+20:06:35 step 5 EXIT 0 S3 third of five, P8/B086.2 P9/B086.3, no consolidations, pins segments 58959399 transcript c0e02195 standards 51d0bd76
+20:06:40 step 6 RUN head 6 history files + PROD pack + transcript B086 grep
+20:06:40 step 6 EXIT 0 REG7 wrong-index lesson, REG9/REG10 passed shape, PROD standards only to V37
+20:06:45 step 7 RUN cat REG10 context_pack; git cat-file pins; git hash-object 3 sources
+20:06:45 step 7 EXIT 0 local blobs equal all 3 pins exactly
+20:07:00 step 8 RUN asks.py seen/open/lens --job sz-prod-lane-tldr; git fetch repo; ls-tree FETCH_HEAD 3 source paths
+20:07:10 step 8 EXIT 0 seen/open 0, lens allocation, FETCH_HEAD 452f36c4b blobs = pins
+20:07:49 step 9 RUN write context_pack.md (3943B) + submit.md (371B)
+20:07:49 step 9 EXIT 0 purpose avoids balloon fragment and language/translation wording (A-533/A-547), carry_in unit-09/S2
+20:07:56 step 10 RUN pdf_checks.py context ... --unit unit-09 --segment S3 --segment-index 3 --prev-segment S2 --standards-ids "T1..V44" --root . && purpose-count=1; container_checks.py note submit --keys result
+20:07:58 step 10 EXIT 0 PASS + note PASS, checks 2/2
+20:08:08 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U9S3-noema-REG8 --output .../context_pack.md
+20:08:09 step 11 EXIT 0 SUBMITTED own 1.8, ENG-seal-20080808 queued depth 18
+20:08:20 step 12 RUN read previous Production 1958 TLDR shape; scan SUBMITTED noema; build asks warning line
+20:08:20 step 12 EXIT 0 shape copied, warning line from asks open output
+DECIDE claimed job is run_kind test other-side despite production lane body: run what picker gave, finding repeat A-135, agent routes

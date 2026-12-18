@@ -1,0 +1,172 @@
+[
+ {
+  "job_id": "TLDR-2006",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-2005-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2005 accept",
+  "enqueued_at": 1797556088.5782123
+ },
+ {
+  "job_id": "TLDR-2005a",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-2005.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 2005 review PDF-PANEL-IMAGE-U10S6P24-noema-REG7 checks 5/5",
+  "enqueued_at": 1797556093.385085
+ },
+ {
+  "job_id": "TLDR-P2005",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2005.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2005 PDF-SEG-CONTEXT-U9S3-noema-REG8 SUBMITTED checks 2/2",
+  "enqueued_at": 1797556171.1397939
+ },
+ {
+  "job_id": "TLDR-2005b",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-2005-resp.session.log",
+   "hq/lane_wakeup/Context/20261217-2005.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2005 resp + PANEL U10S6P24 noema DONE",
+  "enqueued_at": 1797556171.9008484
+ },
+ {
+  "job_id": "TLDR-2009",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-2009.session.log",
+   "hq/lane_wakeup/TestB/20261217-2008-resp.md",
+   "hq/lane_wakeup/TestB/20261217-2008-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 2009 cross-review PDF-SEG-CONTEXT-U9S3-noema-REG8 evidence checks 2/2 sampled 5/5"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2008 accept",
+  "enqueued_at": 1797556261.4955516
+ },
+ {
+  "job_id": "TLDR-2009b",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-2009-resp.session.log",
+   "hq/lane_wakeup/Context/20261217-2009.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2009 resp + SEG-CONTEXT U9S3 noema already DONE",
+  "enqueued_at": 1797556312.535467
+ },
+ {
+  "job_id": "TLDR-B2008",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-2008.md",
+   "hq/lane_wakeup/TestB/20261217-2008.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wakeup",
+  "enqueued_at": 1797556335.8447697
+ },
+ {
+  "job_id": "TLDR-2003d",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2062.lock",
+   "hq/inbox_ravi/r-2062.md",
+   "plan/DESIGN_LOG.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint2003 note r-2062 skill-pin evidence + D76-78 settled + A-551",
+  "enqueued_at": 1797556407.5186331
+ },
+ {
+  "job_id": "TLDR-2011",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-2011.md",
+   "hq/lane_wakeup/Context/20261217-2011.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 98,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2011 wakeup PDF-SEG-IMAGE-U7S2-noema-REG4 SUBMITTED checks 4/4",
+  "enqueued_at": 1797556478.2930312
+ },
+ {
+  "job_id": "SWEEP-2015",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261217-2013__testb__2013.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

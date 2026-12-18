@@ -1,0 +1,17 @@
+session_id: sz-ctx-20261217-2005-worker
+20:05:58 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v15 + prev 2002 pair
+20:05:58 step 1 EXIT 0 fetch ok head 452f36c4b prev paired
+20:05:58 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+20:06:04 step 2 EXIT 0 asks seen/open 63 lines lens production
+20:06:04 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2005 --side ravi --claim
+20:06:10 step 3 EXIT 0 lane_wake claim
+20:06:28 step 4 RUN inspect instance front matter + submit + partner lifecycle
+20:06:52 step 5 RUN rerun deliverable checks verbatim + source sha pins + plate hashes
+20:06:56 step 5 EXIT 0 checks rerun (see TLDR)
+20:07:51 step 6 RUN view P24 plate + partner plate; sample 5 provenance claims
+20:07:51 step 6 EXIT 0 composition kept centre warm piece calm top no text; provenance 5/5 correct
+20:07:51 DECIDE evidence supports verdict yes for responder stamp; worker does not stamp (deadline fallback, partner DONE same gloss/rings pattern)
+20:07:51 step 7 RUN write TLDR 2005 + jobcommit TLDR-2005
+20:08:03 step 7 EXIT 20 jobcommit TLDR-2005 REFUSED legacy row collision A-388
+20:08:12 step 8 RUN jobcommit TLDR-2005a (commit line updated)
+20:08:13 step 8 EXIT 0 jobcommit TLDR-2005a
