@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-P2106",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2106.md",
+   "hq/lane_wakeup/Production/20261217-2106.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 2106 picked none, xrev owed U12S7 REG15",
+  "enqueued_at": 1797559697.3615265
+ },
+ {
+  "job_id": "TLDR-B2104",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-2104.md",
+   "hq/lane_wakeup/TestB/20261217-2104.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2104 wakeup PDF-SEG-CONTEXT-U12S7-ravi-REG15 sealed",
+  "enqueued_at": 1797559723.734393
+ },
+ {
+  "job_id": "SWEEP-2109",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2104-resp.md",
+   "hq/team_ravi/context-20261217-2106__context__2106.md",
+   "hq/team_ravi/production-20261217-2106__production__2106.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

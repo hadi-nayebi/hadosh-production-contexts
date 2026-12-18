@@ -3749,3 +3749,4 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T02:07:30Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T02:07:31Z"}
 {"ev": "add", "id": "A-572", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Gate SEG-CONTEXT mint on ready_when segments check or fix checker cross-unit beats: U12 producer segments.json fails pdf_checks segments (beats missing B086.5 B098, order differs) yet REG15 pair minted CLAIMABLE", "evidence": "TestB 2104 pdf_checks segments PDF-SEGMENT-U12-ravi-PROD exit1 beats missing B086.5 B098; critique pass1 noted same pre-existing", "concept": "C311", "ts": "2026-12-18T02:07:55Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-18T02:08:31Z"}

@@ -1,0 +1,10 @@
+session_id: prod-worker-20261217-2106-a1
+21:06:21 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+21:06:21 step 1 EXIT 0 read v15
+21:06:41 step 2 RUN git fetch repo muse/sz-jobs; asks seen/open/lens
+21:06:53 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2106 --side ravi --run-kind production --claim
+21:07:02 step 3 EXIT 4 WARN unreadable instance plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL2.md: while parsing a block mapping
+21:07:16 step 4 RUN python scan lifecycle SUBMITTED/IN_REVIEW/CLAIMABLE production
+21:07:17 step 4 EXIT 0 scan done
+21:08:16 DECIDE picked none exit4, xrev owed 1 listed in actions, no new ask (duplicates)
+21:08:16 step 5 RUN python3 plans/context/jobcommit.py TLDR-P2106 wakeup --files TLDR+log --author ravi

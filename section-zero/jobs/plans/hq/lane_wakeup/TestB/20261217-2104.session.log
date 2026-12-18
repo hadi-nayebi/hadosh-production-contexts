@@ -1,0 +1,23 @@
+session_id: c3b275e6-bcf4-469d-92ed-22cdbca14768
+21:04:34 step 1 RUN date; ls TestB lane files; read OPS-LANE-WAKEUP v15 + prev TLDR 2059
+21:04:34 step 1 EXIT 0 prev 2059 TLDR+resp present
+21:04:44 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs in repo mirror
+21:04:57 step 2 EXIT 0 fresh head f3e16283d batch 21:04:18
+21:04:57 step 3 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+21:05:07 step 3 EXIT 0 68 open asks repeated, lens communication
+21:05:07 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2104 --side ravi --claim
+21:05:30 step 4 EXIT 0 CLAIMED PDF-SEG-CONTEXT-U12S7-ravi-REG15 kill 02:25:15Z resp-debt2 kill-scan14 review-deadline refused 4 unreadable CAL2
+21:05:30 step 5 RUN read instructions file + 6 history files + instance fm + example pack + segments/transcript
+21:06:29 step 5 EXIT 0 history 6 files read, S7=P15/B102.2+P16/B102.3, S6=B102/B102.1, producer DONE, cite commit f3e16283d85e paths resolve
+21:06:29 step 6 RUN write context_pack.md + submit.md for PDF-SEG-CONTEXT-U12S7-ravi-REG15
+21:06:37 step 6 EXIT 0 pack 20 lines submit 2 lines
+21:06:37 step 7 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-CONTEXT-U12S7-ravi-REG15
+21:06:57 step 7 EXIT 0 checks 2/2 green
+21:06:57 step 8 RUN jobs.py seal PDF-SEG-CONTEXT-U12S7-ravi-REG15 --output context_pack --by TestB-2104
+21:07:55 step 8 EXIT 0 sealed SUBMITTED own 1.7min ENG-seal-21065820 queued
+21:07:55 step 9 RUN pdf_checks segments on producer + asks.py add LANE truth C311
+21:08:35 step 9 EXIT 0 A-572 registered, A-552 repeat
+21:08:35 DECIDE pack claims close-paraphrase only per _later embellishment finding; cite commit f3e16283d85e where source blobs resolve
+21:08:35 step 10 RUN write TLDR 20261217-2104.md; jobcommit TLDR-B2104 --files TLDR session.log asks.jsonl --author ravi
+21:08:43 step 10 EXIT 35 jobcommit refused: instance+deliverables+submit must ride TLDR commit
+21:08:43 step 11 RUN jobcommit TLDR-B2104 with instance pack submit TLDR session asks --author ravi
