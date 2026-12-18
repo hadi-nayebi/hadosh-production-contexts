@@ -1,0 +1,14 @@
+session_id: prod-1308-1797617328
+13:08:48 step 1 RUN git fetch origin muse/sz-jobs (repo) + read OPS-LANE-WAKEUP v15 + plans AGENTS
+13:08:48 step 1 EXIT 0 fresh e909b66de4
+13:08:48 step 2 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+13:08:48 step 2 EXIT 0 seen ok, open huge list, lens allocation
+13:08:48 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1308 --side ravi --run-kind production --claim
+13:08:57 step 3 EXIT 4 [lane Production] killed now: none · unlocked: 1 ['OPS-LANE-RESPOND-noema-R15-R'] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the miss
+13:09:30 step 4 RUN census production instances + asks open count + prev 1305 resp
+13:09:30 step 4 EXIT 0 production DONE266 HELD37 claimable0 submitted0; asks open 180; 1305-resp exit:none routed
+13:09:30 step 5 RUN grep RESPOND R15 pair + redo; git fetch fresh
+13:09:30 step 5 EXIT 0 noema-R15 REJECTED, noema-R15-R CLAIMABLE noema, ravi-R15 IN_REVIEW Context-1302; fresh 8a4a322ee7
+13:09:30 DECIDE picked none exit4 is caught-up not mint fault; no new ask, A-949 already covers R15/resp-debt
+13:09:30 step 6 RUN write TLDR 20261218-1308.md and jobcommit TLDR-P1308
+13:09:30 step 6 EXIT 0 TLDR written, jobcommit next

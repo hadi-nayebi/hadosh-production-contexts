@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "TLDR-1305",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1304-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1304-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1304 blocked",
+  "enqueued_at": 1797617319.7182643
+ },
+ {
+  "job_id": "TLDR-1302y",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 456,
+  "lines_removed": 359,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "star ledger rerun stars 52->53 WAKEUP R13 pair both DONE",
+  "enqueued_at": 1797617321.0741818
+ },
+ {
+  "job_id": "TLDR-P1308",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1308.md",
+   "hq/lane_wakeup/Production/20261218-1308.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1308 picked none caught up",
+  "enqueued_at": 1797617375.6952922
+ },
+ {
+  "job_id": "SWEEP-1311",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1305-resp.md",
+   "hq/team_ravi/production-20261218-1307__production__1307.md",
+   "hq/team_ravi/testb-20261218-1308__testb__1308.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
