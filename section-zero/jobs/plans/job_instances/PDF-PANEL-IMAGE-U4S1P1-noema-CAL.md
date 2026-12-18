@@ -223,6 +223,12 @@ critique:
   verdict: flagged
   note: 'sprint1822 pass3 audit: C3 paired ravi-CAL pins different inputs + STANDARDS.draft.json sha differs, C9 pinned v9<current v11, C46 draft/brief/prompt sources unpinned; sources exist, priority 30, PDF-focus calibration objective distinct, held_on empty PENDING; stale CAL superseded by CAL2, invalidate, do not approve'
   side: ravi
+- pass: 4
+  by: TestB
+  at: '2026-12-18T02:17:26+00:00'
+  verdict: flagged
+  note: 'TestB 2115 pass4: audit C3 paired ravi-CAL DONE v8 pins different inputs + STANDARDS.draft.json sha differs, C9 pinned v9 < current v11, C46 draft/brief/prompt sources unpinned not path+sha locked; objective approved-pdf sha256 f9f8d28d matches file, held_on empty PENDING; repeat A-315 fourth pass same unfixed family, delete/remint pair at v11 same locked inputs or release'
+  side: ravi
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

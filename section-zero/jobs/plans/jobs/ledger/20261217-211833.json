@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "ENG-critique-21172700",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-PANEL-IMAGE-U4S1P1-noema-CAL",
+  "enqueued_at": 1797560247.6668375
+ },
+ {
+  "job_id": "TLDR-2106c",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 606,
+  "lines_removed": 422,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger regen 45 stars 8 graduated verified, REG rounds counted no new star",
+  "enqueued_at": 1797560267.599309
+ },
+ {
+  "job_id": "TLDR-2115",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2115.md",
+   "hq/lane_wakeup/Context/20261217-2115.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 111,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 2115 picked none critique pass4 flagged CAL2",
+  "enqueued_at": 1797560293.6217828
+ },
+ {
+  "job_id": "SWEEP-2118",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2077.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

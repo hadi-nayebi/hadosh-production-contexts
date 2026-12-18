@@ -1,0 +1,17 @@
+session_id: ctx-worker-20261217-2115-w1
+21:15:31 step 1 RUN read OPS-LANE-WAKEUP.md v15
+21:15:31 step 1 EXIT 0 type read
+21:15:40 step 2 RUN git fetch muse/sz-jobs + asks seen/open/lens
+21:16:00 step 2 EXIT 0 fetch 9fd09fb9 asks open 70 lens production
+21:16:00 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2115 --side ravi --claim
+21:16:10 step 3 EXIT 5 nothing claimable critique pass4 PDF-PANEL-IMAGE-U4S1P2-noema-CAL2 owed6 resp-debt6
+21:16:10 step 4 RUN mint_critique audit PDF-PANEL-IMAGE-U4S1P2-noema-CAL2
+21:17:00 step 4 EXIT 0 audit only C3 paired inputs differ input_sha 95e8da24 vs 42a852f9 v11 current partner HELD
+21:17:00 step 5 RUN jobs.py critique PDF-PANEL-IMAGE-U4S1P2-noema-CAL2 --pass 4 flagged
+21:17:30 step 5 EXIT 0 critique flagged ENG-critique-21171246 queued
+21:18:00 step 6 RUN asks.py add MINT A-575 + NOEMA A-576
+21:18:00 step 6 EXIT 0 A-575 A-576
+21:18:10 step 7 RUN write TLDR 20261217-2115.md + jobcommit TLDR-2115
+21:18:20 step 7 EXIT 0 TLDR written
+21:16:10 DECIDE exit5 critique offered, run critique pass4 instead of idling
+21:18:30 step 8 RUN jobcommit TLDR-2115
