@@ -2049,6 +2049,27 @@ def audit(iid, fm, cache, tv):
             if _div66:
                 f.append(("C66", f"paired copy {_pid66} diverges on {_div66} (same round, different contract)",
                           "remint/repin pair on one objective/scope/version/priority, both copies"))
+    # C67 lane session-log target (pipeline-next0930, n-2925 shape):
+    # OPS-LANE-WAKEUP R13 pair first landed PENDING with neither copy
+    # carrying a session-log path in target_files/may_create_paths,
+    # while the type body step 3 requires <stamp>.session.log committed
+    # beside the report (D16 worker_session binding) -- an honest seal
+    # would land a file outside target_files or omit the bound log, yet
+    # audit passed it (C62 covers deliverable paths only, the log is a
+    # body-required output, not a deliverable). An open test lane round
+    # (WAKEUP/RESPOND, the types whose bodies require the log) must
+    # carry a .session.log in BOTH target_files (seal touches it) and
+    # may_create_paths (creation permitted). Production exempt like
+    # C51/C64-C66; closed rounds exempt (log already landed or dead).
+    if fm.get("run_kind") == "test" and lc in OPEN and t in ("OPS-LANE-WAKEUP", "OPS-LANE-RESPOND"):
+        def _logs67(_k):
+            return [str(_v.get("path", "") if isinstance(_v, dict) else _v).strip()
+                    for _v in fm.get(_k) or []
+                    if str(_v.get("path", "") if isinstance(_v, dict) else _v).strip().endswith(".session.log")]
+        _miss67 = [_k for _k in ("target_files", "may_create_paths") if not _logs67(_k)]
+        if _miss67:
+            f.append(("C67", f"lane round body requires a .session.log beside the report (D16) but {_miss67} carry none",
+                      "delete both copies; remint with side-disjoint .session.log in target_files + may_create_paths, never hand-repair"))
     out = []
     for x in f:
         if x not in out:
@@ -2299,6 +2320,32 @@ def selftest():
                     {"OPS-LANE-WAKEUP-ravi-R99": dict(_pair66, type_id="OPS-LANE-WAKEUP")},
                     {"OPS-LANE-WAKEUP": 15})
     chk("C66 lane round exempt", not any(c == "C66" for c, *_ in _lane66))
+    # C67 plants (pipeline-next0930, n-2925 WAKEUP R13 shape): lane
+    # round missing session-log target/may_create flags; both present
+    # clean; production, non-lane and closed exempt.
+    _lane67 = {"type_id": "OPS-LANE-WAKEUP", "lifecycle": "PENDING", "run_kind": "test",
+               "type_version": 15, "version": 15, "priority": 10, "side": "noema",
+               "objective": "wake execute " + "x" * 50,
+               "target_files": ["plans/job_instances/OPS-LANE-WAKEUP-noema-R99.md",
+                                "plans/hq/lane_wakeup/Execute/TEST-WAKE.session.log"],
+               "may_create_paths": ["plans/hq/lane_wakeup/Execute/TEST-WAKE.session.log"]}
+    def _a67(_mut):
+        _fm = dict(_lane67); _fm.update(_mut)
+        return audit("OPS-LANE-WAKEUP-noema-R99", _fm, {}, {"OPS-LANE-WAKEUP": 15})
+    for _mut67, _want67, _nm67 in (
+            ({"target_files": ["plans/job_instances/OPS-LANE-WAKEUP-noema-R99.md"],
+              "may_create_paths": []}, True, "C67 lane round no session-log anywhere flagged"),
+            ({"may_create_paths": []}, True, "C67 session-log target only flagged"),
+            ({"target_files": ["plans/job_instances/OPS-LANE-WAKEUP-noema-R99.md"]},
+             True, "C67 session-log may_create only flagged"),
+            ({}, False, "C67 session-log in both clean"),
+            ({"run_kind": "production", "target_files": [], "may_create_paths": []},
+             False, "C67 production exempt"),
+            ({"lifecycle": "DONE", "target_files": [], "may_create_paths": []},
+             False, "C67 closed round exempt"),
+            ({"type_id": "PDF-RAISE10", "target_files": [], "may_create_paths": []},
+             False, "C67 non-lane type exempt")):
+        chk(_nm67, any(c == "C67" for c, *_ in _a67(_mut67)) == _want67)
     a = audit("R-ravi-R1", {"type_id": "PDF-ASSEMBLE", "lifecycle": "HELD", "run_kind": "test", "held_on": "",
                              "type_version": 12, "objective": "x" * 50, "caption_font": V44_FONT}, {}, tv)
     chk("C5 empty held_on", any(c == "C5" for c, *_ in a))
