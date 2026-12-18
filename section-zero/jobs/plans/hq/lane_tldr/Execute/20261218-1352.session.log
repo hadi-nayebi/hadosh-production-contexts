@@ -1,0 +1,7 @@
+session_id: exec-1352-ecfd7b56aee6
+RUN sync.py exit 0 head 63c5538ba9c9 quota remaining 4818 todo 13 fetched 13 syncset 5/5 TLDR v12 RESPOND v16 Execute builder
+RUN lane_wake.py --lane Execute --worker Execute-1352 --side noema --claim exit 5 critique PDF-APPLY-U6-noema-R6 pass 5, resp-debt 15 escalation-only
+RUN mint_critique.py audit --ids PDF-APPLY-U6-noema-R6 exit 0 HELD C1 C2 C4 C32 C38 C43
+DECIDE verdict flagged: dead deps, held_on re-pin target R10 INVALIDATED at head; leave flag for leads, do not unhold/fix by hand
+RUN jobs.py critique PDF-APPLY-U6-noema-R6 --pass 5 --by Execute --side noema --verdict flagged exit 0 ENG-critique-19042843
+SKIP minting/picking side:ravi or lead-lane UNIT-PDF entries

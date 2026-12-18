@@ -180,6 +180,12 @@ critique:
   note: 'TestB 0107 pass4 fallback: audit HELD p3 C2 depends_on PDF-STAMP80-U6-noema-R1 CANCELLED + PDF-APPLY-U6-noema-R5 INVALIDATED can never arrive, C32 hadi_verdict None C38 held_minutes None C43 maker_run None; held_on says re-pin to PDF-STAMP80-U6-noema-R10 DONE but R10 itself HELD (raised U6 PDF + fresh>=80 + Hadi stamp) and not in depends_on; before storyboard-v4 scene-lines exit1 no scene lines vs SEGMENT-U6-ravi-PROD, allowed_pages all; objective item U6-20261214-1920-item1 distinct, pair ravi-R6 HELD same chain; remint/repin when stamp chain live on raised sha, never run on dead deps'
   side: ravi
   pass2_by_fallback: true
+- pass: 5
+  by: Execute
+  at: '2026-12-18T19:04:28+00:00'
+  verdict: flagged
+  note: 'Execute 1352 pass5: audit HELD p4 C1 source missing HADI_FEEDBACK_20261214-1920.md locally, C2 deps PDF-STAMP80-U6-noema-R1 CANCELLED + PDF-APPLY-U6-noema-R5 INVALIDATED can never arrive, C4 segment plan unreadable vs SEGMENT-U6-ravi-PROD, C32 hadi_verdict None C38 held_minutes None C43 maker_run None; held_on re-pin target PDF-STAMP80-U6-noema-R10 is now INVALIDATED at head 63c5538b, so held_on itself stale; pair ravi-R6 HELD same dead chain, objective arrows item1 distinct but round cannot run as minted; leads remint/repin APPLY U6 pair to live stamp chain once raised U6 PDF+fresh>=80+Hadi stamp, never unhold on dead deps'
+  side: noema
 minted_by: ravi
 held_since: '2026-12-17T21:09:53+00:00'
 held_count: 2
