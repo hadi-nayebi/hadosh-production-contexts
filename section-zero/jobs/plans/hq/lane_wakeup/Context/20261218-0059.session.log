@@ -1,0 +1,15 @@
+session_id: 36def909-88de-46b7-ae78-e8b79769cd24
+00:59:34 step 1 RUN git fetch repo muse/sz-jobs; asks seen/open/lens sz-ctx-lane-tldr
+00:59:43 step 1 EXIT 0 fetch ok FETCH_HEAD 1e43459175, asks open 102 lines, lens truth
+00:59:43 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0059 --side ravi --claim
+01:00:09 step 2 EXIT 5 nothing claimable, critique fallback pass3 PDF-FINAL100-U6-ravi-R10, resp-debt 6, mint-on-empty lead-only x5
+01:00:09 step 3 RUN mint_critique audit PDF-FINAL100-U6-ravi-R10; read instance
+01:00:39 step 3 EXIT 0 audit HELD p2 C51 no skill pin, dep STAMP80-ravi-R10 HELD blind-safe remint-needed, STAMPS/segments/pdf_score absent, source pdf sha defb3b2b matches pin
+01:00:39 DECIDE critique flagged: cannot run as minted, same faults pass1/pass2 flagged and pair noema-R10 pass3 A-662, remint when STAMP80+APPLY live on raised sha>=99
+01:00:39 step 4 RUN mint_critique record PDF-FINAL100-U6-ravi-R10 pass3 flagged fallback
+01:00:57 step 4 EXIT 0 pass3 flagged recorded 2026-12-18T06:00:40Z
+01:00:57 step 5 RUN lens truth check; no new ask, repeats A-301/A-473/A-662 already open
+01:00:57 step 5 EXIT 0 lens truth repeat A-662, picked-none repeat A-301, resp-debt repeat A-473
+01:00:57 step 6 RUN write TLDR 20261218-0059.md with open asks + lens truth
+01:00:57 step 6 EXIT 0 TLDR written
+01:01:08 step 7 RUN python3 plans/context/jobcommit.py TLDR-0059 Context picked-none critique FINAL100-U6-ravi-R10 pass3 flagged --files TLDR session-log asks instance --author ravi

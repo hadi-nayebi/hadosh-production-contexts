@@ -4164,3 +4164,5 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T06:00:45Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T06:01:14Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-18T06:01:15Z"}
+{"ev": "add", "id": "A-664", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "mint_critique record stamps pass2_by_fallback:true on a pass-3 critique record; stamp must name actual pass", "evidence": "Context 0056/0059 F4: critique pass3 FINAL100-U6 R10 pair recorded with pass2_by_fallback:true", "concept": "C430", "ts": "2026-12-18T06:01:50Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T06:02:42Z"}

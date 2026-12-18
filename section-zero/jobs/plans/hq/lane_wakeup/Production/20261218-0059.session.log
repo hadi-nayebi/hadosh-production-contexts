@@ -1,0 +1,17 @@
+session_id: prod-worker-20261218-0059-a1
+00:59:35 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+00:59:40 step 1 EXIT 128 shallow.lock held by concurrent fetch; lock gone on recheck
+01:00:00 step 2 RUN git fetch retry + read OPS-LANE-WAKEUP v15 + plans AGENTS
+01:00:10 step 2 EXIT 0 FETCH_HEAD 1e43459175 2026-12-18 00:59:23
+01:00:15 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+01:00:20 step 3 EXIT 0 seen ok; 59 open asks all REPEATED; lens allocation
+01:00:25 step 4 RUN read prior Production 20261218-0057 TLDR
+01:00:30 step 4 EXIT 0 picked none critique pass4 flagged, resp present
+01:00:16 step 5 RUN lane_wake.py --lane Production --worker Production-0059 --side ravi --run-kind production --claim
+01:00:38 step 5 EXIT 3 NONE claimable; review instead PDF-FRESH-CHECK-U6-noema-R33
+01:00:45 step 6 RUN verify R33 local + fresh git; count SUBMITTED/CLAIMABLE
+01:00:55 step 6 EXIT 0 R33 SUBMITTED fresh f4a2023052 claimed_by noema-pipeline-next0145 done 0.467; SUBMITTED 1 CLAIMABLE 1 (UNIT-PDF-U6-ravi-R2 test)
+01:00:59 step 7 RUN PIPELINE.md allocation lens check
+01:01:05 step 7 EXIT 0 generated 2026-12-17T20:28:06Z stale ~4.5h CLAIMABLE 15 vs local 1
+DECIDE picked none caught up, xrev owed to PART B, no new ask (F2 stale PIPELINE covered by A-123 class)
+01:01:20 step 8 RUN write TLDR 20261218-0059.md + jobcommit TLDR-P0059
