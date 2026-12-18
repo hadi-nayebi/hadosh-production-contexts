@@ -1,0 +1,9 @@
+session_id: sz-testb-20261218-0138-worker-a1
+01:38:42 step 1 RUN cd repo git fetch muse/sz-jobs; asks seen/open/lens
+01:38:54 step 1 EXIT 0 fetch ok asks open printed lens production
+01:38:54 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0138 --side ravi --claim
+01:39:10 step 2 EXIT 0 REVIEW OPS-LANE-WAKEUP-noema-R10 cross-review fallback
+01:39:10 step 3 RUN read instance+deliverable+partner, rerun checks
+01:40:14 step 3 EXIT 0 checks 2/2 green, no Teamwork session log, mint-on-empty not run, live job verified CLAIMED Forward-0045
+01:40:14 step 4 RUN asks add session-log finding; write TLDR; jobcommit TLDR-B0138
+01:40:33 step 4 EXIT 0 TLDR written asks appended A-683 added

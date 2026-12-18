@@ -4268,3 +4268,14 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T06:36:00Z"}
 {"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-18T06:37:57Z"}
 {"ev": "lens", "job": "sz-spec-gap-audit", "resp": "growth", "ts": "2026-12-18T06:37:57Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T06:38:40Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T06:38:40Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T06:38:43Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T06:38:44Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T06:38:48Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T06:38:48Z"}
+{"ev": "add", "id": "A-681", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "production", "what": "fix resp_bind team_post HQ absent so OPS-LANE-RESPOND side-chat review seals instead of REJECTED; prove R14 pair passes both sides", "evidence": "glossary_link since 05:40Z fresh git 1582b86466: OPS-LANE-RESPOND-noema-R14-R REJECTED 2026-12-18T06:25:02Z resp_bind exit1 team_post HQ absent; C407/C422 already PARTIAL", "concept": "C407", "ts": "2026-12-18T06:40:05Z"}
+{"ev": "add", "id": "A-682", "job": "sz-spec-gap-audit", "kind": "MINT", "resp": "growth", "what": "fix UNPICKABLE CLAIMABLE UNIT-PDF-U6-ravi-R2 mint (side/run_kind/role) and mint PDF-RAISE10 ravi-builder depth 0/2 so ravi lanes claim", "evidence": "PIPELINE generated 2026-12-18T06:12:50Z fresh git 1582b86466: RED UNPICKABLE 1, RED LANE EMPTY ravi-builder, claimable ravi 0/0 noema 1/1, stars 47/505", "concept": "C439", "ts": "2026-12-18T06:40:05Z"}
+{"ev": "add", "id": "A-683", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "production", "what": "WAKEUP test report landed without session log beside it (Teamwork R10): type step3 requires session log committed beside wakeup report, folder holds report only, SKIP 1 unexplained", "evidence": "TestB 0138 cross-review OPS-LANE-WAKEUP-noema-R10 ls Teamwork = TEST report only, session RUN3 SKIP1, run-checks 2/2 exit0 does not bind session log", "concept": "NEW:session-log", "ts": "2026-12-18T06:40:14Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T06:41:44Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T06:41:50Z"}

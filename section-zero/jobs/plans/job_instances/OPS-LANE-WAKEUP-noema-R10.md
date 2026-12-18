@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R10
 type_version: 15
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R10 OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of the named lane runs as this test instance; report judged against git. Aspect this round: LIVE_CAP parallel claim
   (A-445/A-458): a lane holding one live job from an earlier session still picks a second claimable job (cap 2), same-worker or cap reached finishes first; the wakeup report names the live job(s), the cap
@@ -141,13 +141,15 @@ critique:
   by: ravi
   at: '2026-12-18T06:05:06+00:00'
   verdict: clean
-  note: 'pass1 ravi (two own audit passes p0 clean): pair for ravi-R10 minted identical input_sha 9c947e079e59 same LIVE_CAP aspect/objective/pins, type v15, side noema lead noema lane Teamwork, priority 10, held_on empty; resolves A-663 one-sided flag, pass2 owed noema (non-minting side)'
+  note: 'pass1 ravi (two own audit passes p0 clean): pair for ravi-R10 minted identical input_sha 9c947e079e59 same LIVE_CAP aspect/objective/pins, type v15, side noema lead noema lane Teamwork, priority
+    10, held_on empty; resolves A-663 one-sided flag, pass2 owed noema (non-minting side)'
   side: ravi
 - pass: 2
   by: noema-pipeline-next0180
   at: '2026-12-18T06:31:17+00:00'
   verdict: clean
-  note: 'pass2 noema targeted CLEAN: OPS-LANE-WAKEUP-noema-R10 pri10 v15 ravi-minted, pair ravi-R10 CLAIMABLE identical input_sha 9c947e079e59 LIVE_CAP aspect, source pins 4/4 oid exact fresh, lane Teamwork lead inbox_noema, targets side-disjoint TEST-OPS-LANE-WAKEUP-noema-R10.md absent fresh, held_on empty deps none, skills_to_load empty no skill pin on OPS type; PENDING->CLAIMABLE'
+  note: 'pass2 noema targeted CLEAN: OPS-LANE-WAKEUP-noema-R10 pri10 v15 ravi-minted, pair ravi-R10 CLAIMABLE identical input_sha 9c947e079e59 LIVE_CAP aspect, source pins 4/4 oid exact fresh, lane Teamwork
+    lead inbox_noema, targets side-disjoint TEST-OPS-LANE-WAKEUP-noema-R10.md absent fresh, held_on empty deps none, skills_to_load empty no skill pin on OPS type; PENDING->CLAIMABLE'
   side: noema
 history:
 - 2026-12-18T06:04:46+00:00 PLANNED->PENDING minted
@@ -155,7 +157,16 @@ history:
 - 2026-12-18T06:35:27+00:00 CLAIMABLE->CLAIMED by Teamwork-0135 (pri10, scan 284 movable Ravi seal 0, PENDING 0, CLAIMABLE noema only this WAKEUP, SEG-DRAFT CLAIMED parallel past kill_at not duplicated)
 - 2026-12-18T06:35:27+00:00 CLAIMED->RUNNING
 - 2026-12-18T06:35:27+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Teamwork/TEST-OPS-LANE-WAKEUP-noema-R10.md picked none LIVE_CAP 1 live no second claimable checks 1/1
+- 2026-12-18T06:41:22+00:00 SUBMITTED->IN_REVIEW by ravi-Production-agent
+- 2026-12-18T06:41:22+00:00 IN_REVIEW->DONE
 held_since: ''
+reviewed_at: '2026-12-18T06:41:22+00:00'
+review_wait_minutes: 5.9
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: submitted verified
+  at: '2026-12-18T06:41:22+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions
