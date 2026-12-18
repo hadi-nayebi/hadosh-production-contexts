@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-noema-R49-R
 type_version: 13
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R49 v13, unit-06: independently score the RAISE10-raised PDF plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf (sha256 10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb)
   produced by DONE PDF-RAISE10-U6-ravi-R21 against transcript and standards; remint of the flawed R48 pair deleted per noema n-2894 (its assemble-record pdf_sha was pre-raise, so deliverable checks failed
@@ -195,12 +195,22 @@ history:
 - '2026-12-18T16:14:32+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0770 pri1 blind renders cold checker not in chain_makers scan 356 recent-round (1110 instances) movable Ravi seal 0 ravi seal without side_review 1 FRESH U6-ravi-R49 cross-review refused PENDING 0 CLAIMABLE noema 1 this redo'
 - '2026-12-18T16:14:32+00:00 CLAIMED->RUNNING blind visible-evidence panel rule, caption text alone not evidence'
 - '2026-12-18T16:14:32+00:00 RUNNING->SUBMITTED done 0.452 standards 10 pass 11 fail 48 N/A panels 4 pass 6 fail cover withheld sole PatrickHand-Regular report+note checks PASS locally status 14/31 weight1'
+- '2026-12-18T16:17:13+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0775 non-maker, seal sampled 5 claims 0 wrong renders cold: pair ravi-R49 SUBMITTED identical input_sha b47d4111, ravi copy still without side_review so cross-review refused; done 0.452 recomputed 14/31 standards 10 pass 11 fail 48 N/A panels 4 pass 6 fail, off equals FAIL ids; P1 purpose infographic spoils slot-machine beat, P6 daylight harbour leaves computer space, V5 typed captions, V44 PASS sole PatrickHand-Regular; renders viewed cold blind cover score withheld; skill_sha f8e7dc10 injected-body verified recomputed equal both copies'
 claimed_by: noema-pipeline-next0770
 claimed_at: '2026-12-18T16:14:32+00:00'
 kill_at: ''
 done_at: '2026-12-18T16:14:32+00:00'
 own_minutes: 10
 seal_output: plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49-R/fresh_check_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.md
+side_review:
+  by: noema-pipeline-next0775
+  verdict: 'yes'
+  evidence: pair ravi-R49 SUBMITTED identical input_sha b47d4111, ravi copy still without side_review so cross-review refused; done 0.452 recomputed 14/31 standards 10 pass 11 fail 48 N/A panels 4 pass 6 fail, off equals FAIL ids; P1 purpose infographic spoils slot-machine beat, P6 daylight harbour leaves computer space, V5 typed captions, V44 PASS sole PatrickHand-Regular; renders viewed cold blind cover score withheld; skill_sha f8e7dc10 injected-body verified recomputed equal both copies
+  at: '2026-12-18T16:17:13+00:00'
+side_reviews:
+- by: noema-pipeline-next0775
+  verdict: 'yes'
+  at: '2026-12-18T16:17:13+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
