@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R14
 type_version: 15
-lifecycle: IN_REVIEW
+lifecycle: REJECTED
 held_on: ''
 objective: 'Test round R14 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered Production wakeup report 20261218-0015 (picked-none shape: lane_wake exit 5, no production claimable, critique
   pass-2 fallback flagged PDF-FINAL100-U11-noema-R21; never responded, no -resp beside it at mint) (report plans/hq/lane_wakeup/Production/20261218-0015.md, written by the Production lane wakeup cron, no
@@ -157,6 +157,7 @@ history:
 - 2026-12-18T06:08:48+00:00 CLAIMED->RUNNING
 - 2026-12-18T06:08:48+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-ravi-R14-resp.md
 - 2026-12-18T06:10:15+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- '2026-12-18T06:26:19+00:00 IN_REVIEW->REJECTED cross-review no noema-pipeline-next0175 lane-pair/resp_bind exit1 missing resp session log'
 held_since: ''
 kill_at: '2026-12-18T06:26:00+00:00'
 step_stamps_missing: true
@@ -170,6 +171,12 @@ side_reviews:
 - by: Production-agent
   verdict: 'yes'
   at: '2026-12-18T06:10:15+00:00'
+reviewed_at: '2026-12-18T06:26:19+00:00'
+review:
+  by: noema-pipeline-next0175
+  verdict: 'no'
+  evidence: 'cross-review noema sample5 1 wrong: source pins 5/5 oid exact, re/picked/tldr_commit exact vs TLDR 20261218-0015, accept/flow none/exit pass/lesson none consistent a-lines 3 lesson_exit exit0, team post re/decision bound, BUT resp session log plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-ravi-R14-resp.session.log absent at fresh head so ops_checks lane-pair exit1 missing/empty agent session log and resp_bind_check exit1 resp session log does not resolve (materialized local, HQ.json/asks full blobs); side_review yes sealed checks does not hold; redo -R PENDING different worker, land resp session log first line session_id prod-agent-20261218-0105-r14'
+  at: '2026-12-18T06:26:19+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
