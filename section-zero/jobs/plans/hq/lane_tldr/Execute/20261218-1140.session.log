@@ -1,0 +1,8 @@
+session_id: exec1140-1797612474
+RUN sync.py exit 0 head f25c699ea7d0 quota remaining 4835 todo 9 fetched 9 syncset five True types TLDR v12 RESPOND v16 Execute=builder
+RUN lane_wake.py --lane Execute --worker Execute-1140 --side noema --claim exit 5 critique pass5 PDF-STAMP80-U6-noema-R10 resp-debt 11 parallel live R25 Execute-1125
+RUN mint_critique.py audit PDF-STAMP80-U6-noema-R10 exit 0 HELD p4 C4 C51 C66
+DECIDE flagged confirm HELD remint on new sha, held_on exact
+RUN jobs.py critique PDF-STAMP80-U6-noema-R10 --pass 5 --by Execute --side noema --verdict flagged exit 0 ENG-critique-16524027
+BLOCKED builder pool empty for this lane / STAMP80 held_on unmet never execute
+RUN write WAKEUP+session log, gh_batch seal direct

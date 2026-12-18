@@ -187,6 +187,12 @@ critique:
   note: 'pass4 fallback TestB flagged: audit HELD p3 C51 no skill pin (PDF-STAMP80.skill.md exists, not pinned); source pdf sha256 defb3b2b verified on disk, deps RAISE10-U6-ravi-R5 + LEGIBILITY-U6-noema-R21 DONE, type v11; BUT held_on unmet unchanged since pass3: blind-safe raised U6 PDF absent, ASSEMBLE-U6-noema-REG6 REJECTED, FRESH-CHECK-U6-noema-R20 REJECTED (R20-R CLAIMED, not DONE), pdf_score_defb3b2b file missing, C13 shared canonical STAMPS/pdf_score targets stands; stays HELD, remint on new sha, no readiness flip, teaches nothing new until remint'
   side: ravi
   pass2_by_fallback: true
+- pass: 5
+  by: Execute
+  at: '2026-12-18T16:52:40+00:00'
+  verdict: flagged
+  note: 'pass5 Execute flagged: audit exit0 HELD p4 C4 segment-plan mix vs PDF-SEGMENT-U6-ravi-PROD (PDF-SEGMENT-U6-noema unreadable), C51 no skill pin (PDF-STAMP80.skill.md f93c232a6853 exists), C66 paired ravi-R10 objective diverges; held_on unmet unchanged: blind-safe raised U6 PDF absent, ASSEMBLE-U6-noema-REG6 REJECTED, no FRESH-CHECK pair DONE on new sha, pdf_score_defb3b2b missing; deps RAISE10-U6-ravi-R5 + LEGIBILITY-U6-noema-R21 DONE, type v11; stays HELD remint on new sha, no readiness flip'
+  side: noema
 held_count: 1
 history:
 - 2026-12-17T18:39:28+00:00 PLANNED->HELD minted
