@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-2035b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2035-resp.md",
+   "hq/lane_wakeup/Context/20261217-2035-resp.session.log",
+   "job_types/_later/PDF-SEG-DRAFT.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2035 resp + SEG-DRAFT U9S5 DONE + later",
+  "enqueued_at": 1797558013.2352128
+ },
+ {
+  "job_id": "TLDR-2031d",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 465,
+  "lines_removed": 378,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger rerun 20:38: stars 45 graduated 8, no new star; Noema SUBMITTED checks 4 green 1 check-string fail",
+  "enqueued_at": 1797558024.1383169
+ },
+ {
+  "job_id": "CLAIM-Production-2040",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U14S4-ravi-REG15.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U14S4-ravi-REG15 by Production-2040 before work",
+  "enqueued_at": 1797558031.6348524
+ }
+]
