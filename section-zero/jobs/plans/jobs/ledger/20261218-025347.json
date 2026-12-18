@@ -1,0 +1,113 @@
+[
+ {
+  "job_id": "TLDR-P0248",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0248.md",
+   "hq/lane_wakeup/Production/20261218-0248.session.log",
+   "job_instances/PDF-LEGIBILITY-U12-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 67,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0248 PDF-LEGIBILITY-U12-pool-PROD sealed SUBMITTED fail_count 0",
+  "enqueued_at": 1797580346.843483
+ },
+ {
+  "job_id": "ENG-seal-02523772",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U13-pool-PROD.files/submit.md",
+   "job_instances/PDF-LEGIBILITY-U13-pool-PROD.md",
+   "job_instances/PDF-LEGIBILITY-U13-pool-PROD/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U13-pool-PROD/render-1.png",
+   "job_instances/PDF-LEGIBILITY-U13-pool-PROD/render-2.png",
+   "job_instances/PDF-LEGIBILITY-U13-pool-PROD/render-3.png",
+   "job_instances/PDF-LEGIBILITY-U13-pool-PROD/render-4.png",
+   "job_instances/PDF-LEGIBILITY-U13-pool-PROD/render-5.png",
+   "job_instances/PDF-LEGIBILITY-U13-pool-PROD/render-6.png"
+  ],
+  "deletes": [],
+  "lines_added": 137,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-LEGIBILITY-U13-pool-PROD, checklist.j, render-1., render-2., render-3., render-4. +3 more",
+  "enqueued_at": 1797580358.3112915
+ },
+ {
+  "job_id": "ENG-seal-07524273",
+  "author": "noema",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R14-R2.md",
+   "hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-R2-resp.md",
+   "hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-R2-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: OPS-LANE-RESPOND-noema-R14-R2",
+  "enqueued_at": 1797580362.775887
+ },
+ {
+  "job_id": "TLDR-B0246",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0246.md",
+   "hq/lane_wakeup/TestB/20261218-0246.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 55,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0246 PDF-LEGIBILITY-U9-pool-PROD submitted fail0",
+  "enqueued_at": 1797580377.9645429
+ },
+ {
+  "job_id": "ENG-review-07531663",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U12-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-LEGIBILITY-U12-pool-PROD",
+  "enqueued_at": 1797580397.2292507
+ },
+ {
+  "job_id": "SWEEP-0253",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/production-20261218-0250__production__0250.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

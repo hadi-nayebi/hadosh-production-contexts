@@ -1,0 +1,29 @@
+session_id: prod-0248-a735b05e
+02:48:31 step 1 RUN read OPS-LANE-WAKEUP type + bounded_agent_jobs skill
+02:48:31 step 1 EXIT 0 type v15 read
+02:48:40 step 2 RUN cat 20261218-0244.md; git fetch muse/sz-jobs
+02:48:45 step 2 EXIT 0 prev picked none caught up, resp exists, FETCH_HEAD d25504de0a
+02:48:50 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+02:48:51 step 3 EXIT 0 66 open asks, lens growth
+02:48:55 step 4 RUN lane_wake.py --lane Production --worker Production-0248 --side ravi --run-kind production --claim
+02:49:05 step 4 EXIT 0 CLAIMED PDF-LEGIBILITY-U12-pool-PROD, resp-debt debt=2 oldest 20261218-0110, U13/U14 also unlocked, WARN instance not on FETCH_HEAD
+02:49:10 step 5 RUN read claim instructions file (572 lines) + history files
+02:49:20 step 5 EXIT 0 history read, no repeat of killed/rejected shapes
+02:49:25 step 6 RUN pdffonts/pdfinfo/sha256sum/record.txt on unit-12.pdf
+02:49:26 step 6 EXIT 0 PatrickHand-Regular sole font, 5 pages, sha 7e2d151a matches pin
+02:49:35 step 7 RUN pdftoppm -png -scale-to-x 400 unit-12.pdf render; pdftotext layout+bbox
+02:49:36 step 7 EXIT 0 5 renders at 400px, captions extracted
+02:49:45 step 8 RUN read renders 1-5 visually
+02:50:10 step 8 EXIT 0 all 16 captions legible dark on white; P9/P13/P15 baked microtext illegible
+02:50:35 step 9 RUN parse PDF Tf operators for caption size
+02:50:43 step 9 EXIT 0 caption 12pt = 8.06px at 400, 21.8 normalised vs V43 floor 9
+DECIDE verdict pass fail_count 0, baked microtext routed as ask not caption fail (type measures caption lettering; R33 same sha fail 0)
+02:50:50 step 10 RUN write checklist.json (16 pass) + submit.md
+02:50:51 step 10 EXIT 0 written
+02:51:00 step 11 RUN jobs.py run-checks PDF-LEGIBILITY-U12-pool-PROD
+02:51:01 step 11 EXIT 0 6/6 CHECKS GREEN
+02:51:20 step 12 RUN jobs.py seal PDF-LEGIBILITY-U12-pool-PROD --by Production-0248
+02:51:25 step 12 EXIT 0 SUBMITTED, ENG-seal-02512483 queued 8 files
+02:51:35 step 13 RUN asks.py add MINT C314 baked microtext U12
+02:51:36 step 13 EXIT 0 A-715
+DECIDE TLDR STANDARD, resp-debt and FETCH_HEAD warn as findings

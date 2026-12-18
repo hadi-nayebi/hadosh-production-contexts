@@ -1,0 +1,36 @@
+session_id: testb-worker-20261218-0246-a91c
+02:48:08 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+02:48:12 step 1 EXIT 0 git fetch muse/sz-jobs
+02:48:18 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+02:48:18 step 2 EXIT 0 asks seen/open/lens captured
+02:48:25 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0246 --side ravi --claim
+02:48:57 step 3 EXIT 0 lane_wake claim
+02:49:00 DECIDE picker claimed PDF-LEGIBILITY-U9-pool-PROD production pool; run exactly as type v17, read history before judging
+02:49:00 step 4 RUN read instructions file + history files + instance front matter
+02:49:39 step 4 EXIT 0 history+instance read; prior R34 same sha pass fail0, renders/checklist shape noted
+02:49:39 step 5 RUN sha256sum pdf; pdffonts pdf; pdfinfo pdf; pdftotext -layout pdf - | head -n 80
+02:49:39 step 5 EXIT 0 pdf sha/fonts/info/text measured
+02:49:53 step 6 RUN python3 measure text-operator font sizes (pypdf/pdfminer) caption cap px at 400
+02:49:53 step 6 EXIT 0 font sizes measured
+02:50:02 step 7 RUN pdftotext -bbox measure word heights; check fitz/pdfminer availability
+02:50:02 step 7 EXIT 0 bbox heights measured
+02:50:11 step 8 RUN python3 zlib-decompress PDF streams, list Tf font-size operators
+02:50:11 step 8 EXIT 0 Tf operators listed
+02:50:22 step 9 RUN mkdir -p plans/job_instances/PDF-LEGIBILITY-U9-pool-PROD && pdftoppm -png -scale-to-x 400 -scale-to-y -1 plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf plans/job_instances/PDF-LEGIBILITY-U9-pool-PROD/render && ls -l plans/job_instances/PDF-LEGIBILITY-U9-pool-PROD/
+02:50:23 step 9 EXIT 0 renders at 400px written
+02:50:59 step 10 RUN write checklist.json (11 panels pass V43) + submit.md fail_count 0 verdict pass
+02:50:59 step 10 EXIT 0 checklist+submit written
+02:51:05 step 11 RUN python3 plans/core/jobs/jobs.py check PDF-LEGIBILITY-U9-pool-PROD
+02:51:06 step 11 EXIT 2 jobs.py check
+02:51:17 step 12 RUN jobs.py run-checks --help; jobs.py check --changed <target files> PDF-LEGIBILITY-U9-pool-PROD
+02:51:17 step 12 EXIT 1 jobs.py check with changed
+02:51:28 step 13 RUN jobs.py check --changed <all 7 target files> PDF-LEGIBILITY-U9-pool-PROD; jobs.py run-checks --live PDF-LEGIBILITY-U9-pool-PROD
+02:51:29 step 13 EXIT 0 check=0 run-checks-live=0
+02:51:46 step 14 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U9-pool-PROD --output plans/job_instances/PDF-LEGIBILITY-U9-pool-PROD/checklist.json --by TestB-0246
+02:51:47 step 14 EXIT 0 seal SUBMITTED
+02:51:58 step 15 RUN scan SUBMITTED/IN_REVIEW/PENDING instances + asks open count
+02:51:58 step 15 EXIT 0 streams/asks scan
+02:52:20 step 16 RUN asks.py add LANE unlanded-mint claim WARN PDF-LEGIBILITY-U9-pool-PROD
+02:52:20 step 16 EXIT 0 ask added
+02:52:55 step 17 RUN write TLDR 20261218-0246.md + jobcommit TLDR-B0246 --files instance+TLDR+session+asks --author ravi
+02:52:58 step 17 EXIT 0 TLDR jobcommit queued
