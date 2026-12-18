@@ -1,0 +1,49 @@
+[
+ {
+  "job_id": "SPEC-1036a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 646,
+  "lines_removed": 625,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 292",
+  "enqueued_at": 1797608484.4176173
+ },
+ {
+  "job_id": "SWEEP-1052",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2233.md",
+   "hq/lane_wakeup/Context/20261218-1038-resp.md",
+   "hq/lane_wakeup/Production/20261218-1039-resp.md",
+   "hq/lane_wakeup/Production/20261218-1039.md",
+   "hq/lane_wakeup/Production/20261218-1042-resp.md",
+   "hq/lane_wakeup/Production/20261218-1042.md",
+   "hq/lane_wakeup/TestB/20261218-1040-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1040.md",
+   "hq/lane_wakeup/TestB/20261218-1044.md",
+   "hq/team_ravi/context-20261218-1042__context__1042.md",
+   "hq/team_ravi/context-20261218-1048__context__1048.md",
+   "hq/team_ravi/production-20261218-1042__production__1042.md",
+   "hq/team_ravi/production-20261218-1047__production__1047.md",
+   "hq/team_ravi/testb-20261218-1044__testb__1044.md",
+   "hq/team_ravi/testb-20261218-1048__testb__1048.md"
+  ],
+  "deletes": [],
+  "lines_added": 218,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 15 drifted text files"
+ }
+]

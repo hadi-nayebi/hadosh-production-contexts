@@ -5530,3 +5530,24 @@
 {"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-18T15:41:36Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T15:41:44Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T15:41:45Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T15:42:35Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T15:42:36Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T15:43:49Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T15:43:51Z"}
+{"ev": "add", "id": "A-897", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "allocation", "what": "S1/S2/S6 red claimable r0/n0 claimed 0/0 run 0 review r1/n0, 0 stars in 3h, 35 waits over 30m, ledger behind 1: delete+remint FRESH U6-noema-R49-R clean, cross-review Ravi R49 seal, mint owed LANE-WAKEUP/LANE-RESPOND/RAISE10/UNIT-PDF/APPLY/FINAL100/STAMP80 copies both sides, close or answer designs, reconcile ledger", "evidence": "compute 10:31 git 6fcb0a9968 stars52 instances53 grad9 PDF held44 blocked0 escalated0 reservoir51 picked3/60m 0/15m run0 review1 queue13; n-2901 redo HELD flawed, r-2231 divergence 0.613 vs 0.462", "concept": "C147", "ts": "2026-12-18T15:43:53Z"}
+{"ev": "add", "id": "A-898", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "repair Production 1039 resp (exit: none, a1-a3 routed, no lesson/diagnosis) with paired resp exit pass+lesson or fail+diagnosis, gates exit 0; close resp-debt 0110/0223/0446; gate resp template so exit: none cannot seal/land", "evidence": "Production 1042 lane_wake exit 3 NONE claimable resp-debt 3 oldest 20261218-0110; local 1039-resp exit: none a1-a3 routed, fresh ce15fb3dfc67 has 1036 TLDR+resp+log landed no 1039; census production DONE266 HELD37 claimable0 submitted0 test PENDING3 IN_REVIEW1", "concept": "C407", "ts": "2026-12-18T15:45:39Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T15:45:46Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T15:45:47Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T15:45:59Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-18T15:46:02Z"}
+{"ev": "add", "id": "A-899", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main blocks cite pending worker note 2x this window (SPRINT 10:15, SPRINT 10:35); cite post-delivery r-id naming job; n-2902 unanswered", "evidence": "main chat seq132144 sprint pending 10:15, seq132395 sprint pending 10:35; r-2229 10:21 dashboard, r-2230 10:22 liaison, r-2231 10:33 predate sprint 10:35 and name no sprint; n-2902 10:41 no newer r-note", "concept": "C266", "ts": "2026-12-18T15:47:40Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T15:47:40Z"}
+{"ev": "add", "id": "A-900", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side instance write uses side/run_kind outside ravi/noema/pool + test/production/adopted, or non-adopted run_kind without side; write() now refuses (GAPS-1036 row 45)", "evidence": "LIFECYCLE_GAPS row 45; census 1110 values clean by convention; jobs selftest 706/706", "concept": "C422", "ts": "2026-12-18T15:47:48Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T15:47:53Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T15:47:55Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T15:48:24Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T15:48:26Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T15:49:54Z"}
+{"ev": "add", "id": "A-901", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "repair Production 1042 resp (exit: none, a1-a3 routed, no lesson/diagnosis) with paired resp exit pass+lesson or fail+diagnosis, gates exit 0; close resp-debt 0110/0223/0446; gate resp template so exit: none cannot seal/land", "evidence": "Production 1049 lane_wake exit 3 NONE claimable resp-debt 3 oldest 20261218-0110; local 1042-resp exit: none a1-a3 routed, fresh 6b61ef2775 has no 1039/1042 wake files; census production DONE266 HELD37 claimable0 submitted0 test CLAIMABLE2 IN_REVIEW1 PENDING1", "concept": "C407", "ts": "2026-12-18T15:51:15Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T15:52:14Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T15:52:15Z"}
