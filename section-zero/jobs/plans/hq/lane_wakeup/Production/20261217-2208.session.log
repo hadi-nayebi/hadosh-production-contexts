@@ -1,0 +1,7 @@
+session_id: prod-worker-2208-1797563320
+22:08:57 step 1 RUN git fetch + read OPS-LANE-WAKEUP + asks seen/open/lens
+22:08:57 step 1 EXIT 0 asks open many repeated, lens allocation
+22:08:57 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2208 --side ravi --run-kind production --claim
+22:09:56 step 2 EXIT 4 NONE claimable, skipped OPS-LANE-WAKEUP-noema-R8 side, blocked own 2, unreadable x20 unique
+22:09:56 DECIDE picked none caught up, no new ask (blocked pair A-543/A-549, A-605 open)
+22:09:56 step 3 RUN write TLDR 20261217-2208.md + jobcommit TLDR-P2208

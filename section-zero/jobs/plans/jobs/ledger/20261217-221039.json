@@ -1,0 +1,114 @@
+[
+ {
+  "job_id": "TLDR-B2207",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-2207.md",
+   "hq/lane_wakeup/TestB/20261217-2207.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 2207 picked none",
+  "enqueued_at": 1797563360.3644783
+ },
+ {
+  "job_id": "MANIFESTO-2200-1217",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-2200-1217.md",
+   "hq/team_ravi/manifesto-20261217-2206__manifesto__2206.md",
+   "jobs/ctx/MANIFESTO-2200-1217.md",
+   "manifesto/20261217-22.md",
+   "job_types/_reviews/PDF-RAISE10-ravi-resp-v10.md"
+  ],
+  "deletes": [
+   "job_types/_reviews/PDF-RAISE10-ravi-resp-v10.md"
+  ],
+  "lines_added": 64,
+  "lines_removed": 20,
+  "beat_bytes": {
+   "MANIFESTO-2200-1217.md": [
+    0,
+    576
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 22:00 streams mint18 approve6 picked11 review6 xrev8 stars0; resp-v10 duplicate deletion queued with path in files; A-603",
+  "enqueued_at": 1797563365.888837
+ },
+ {
+  "job_id": "TLDR-2205",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-2205.md",
+   "hq/lane_wakeup/Context/20261217-2205.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 124,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup picked none exit4",
+  "enqueued_at": 1797563367.2625008
+ },
+ {
+  "job_id": "TLDR-P2208",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2208.md",
+   "hq/lane_wakeup/Production/20261217-2208.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2208 wakeup picked none caught up",
+  "enqueued_at": 1797563397.7337775
+ },
+ {
+  "job_id": "TLDR-2208",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-2207-resp.md",
+   "hq/lane_wakeup/TestB/20261217-2207-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2207 accept",
+  "enqueued_at": 1797563404.6417422
+ },
+ {
+  "job_id": "SWEEP-2210",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2203-resp.md",
+   "hq/team_ravi/production-20261217-2208__production__2208.md",
+   "hq/team_ravi/testb-20261217-2207__testb__2207.md"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
