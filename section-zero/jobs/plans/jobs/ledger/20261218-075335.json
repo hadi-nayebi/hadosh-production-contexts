@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "LIAISON-0743",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2210.lock",
+   "hq/inbox_ravi/r-2210.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 07:43 answer r-2210",
+  "enqueued_at": 1797598363.2589643
+ },
+ {
+  "job_id": "SWEEP-0753",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0747-resp.md",
+   "hq/team_ravi/context-20261218-0751__context__0751.md",
+   "hq/team_ravi/production-20261218-0750__production__0750.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
