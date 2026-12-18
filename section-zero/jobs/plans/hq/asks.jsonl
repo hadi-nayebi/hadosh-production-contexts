@@ -4370,3 +4370,5 @@
 {"ev": "add", "id": "A-702", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint TestB-bound ravi test instance or rebind OPS-LANE-WAKEUP-ravi-R12: only ravi CLAIMABLE is Context-bound, TestB picked none 0219", "evidence": "TestB 0219 lane_wake --claim exit3 NONE claimable; --top exit4 SKIPPED OPS-LANE-WAKEUP-ravi-R12 named lane Context != TestB, noema-R12 side noema; scan CLAIMABLE2 SUBMITTED0 IN_REVIEW0 PENDING2 HELD65/1035; 5 mint-on-empty UNIT-PDF lead-only left", "concept": "C149", "ts": "2026-12-18T07:23:06Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T07:25:21Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T07:25:21Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T07:27:03Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T07:27:03Z"}

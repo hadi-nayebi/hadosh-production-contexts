@@ -1,0 +1,27 @@
+session_id: prod-20261218-0223-927afe9b
+02:23:46 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py
+02:23:46 step 1 EXIT 0 paths present
+02:23:46 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v15
+02:23:46 step 2 EXIT 0 type read
+02:23:46 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+02:23:46 step 3 EXIT 0 FETCH_HEAD 3ef5280c3c
+02:23:46 step 4 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+02:23:46 step 4 EXIT 0 63 open repeated asks; lens growth
+02:23:46 step 5 RUN read plans/AGENTS.md and plans/job_types/AGENTS.md
+02:23:46 step 5 EXIT 0 house rules read
+02:23:46 step 6 RUN ls plans/hq/lane_wakeup/Production | tail -30
+02:23:46 step 6 EXIT 0 previous 0220 TLDR+resp present
+02:23:46 step 7 RUN read 20261218-0220.md and 20261218-0220-resp.md
+02:23:46 step 7 EXIT 0 prior picked none caught up; resp-debt 0110 still named
+02:23:46 DECIDE use stamp 0223 for this scheduled occurrence to avoid overwriting 0220 pair
+02:23:55 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0223 --side ravi --run-kind production --claim
+02:24:01 step 8 EXIT 4 lane_wake output saved scratch/prod-0223-lane-wake.txt
+02:24:15 step 9 RUN python recount production instances by lifecycle and held reasons
+02:24:16 step 9 EXIT 0 recount written scratch/prod-0223-recount.txt
+02:24:26 step 10 RUN find PIPELINE and check growth lens
+02:24:28 step 10 EXIT 0 pipeline files listed
+02:24:34 step 11 RUN grep growth lines plans/plan/PIPELINE.md
+02:24:34 step 11 EXIT 0 growth lines read
+02:25:28 step 12 RUN write plans/hq/lane_wakeup/Production/20261218-0223.md
+02:25:28 step 12 EXIT 0 TLDR written
+02:25:50 DECIDE picked none caught up; graduation/calibration bottleneck; resp-debt A-699 already open, growth A-682/A-692 already open, no duplicate ask; queue TLDR-P0223 via jobcommit

@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-P0223",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0223.md",
+   "hq/lane_wakeup/Production/20261218-0223.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0223 picked none caught up",
+  "enqueued_at": 1797578751.3793905
+ },
+ {
+  "job_id": "TLDR-0221b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0221-resp.md",
+   "hq/lane_wakeup/Context/20261218-0221-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0221 resp",
+  "enqueued_at": 1797578796.5425057
+ },
+ {
+  "job_id": "SWEEP-0227",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-0225__testb__0225.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
