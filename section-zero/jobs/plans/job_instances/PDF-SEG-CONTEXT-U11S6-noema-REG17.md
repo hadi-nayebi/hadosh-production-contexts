@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S6-noema-REG17
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG17 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-11 S6 (single panel P14, beat B098.3) from DONE PDF-SEGMENT-U11-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-11 S6 (earlier unit-11: S3 REG9, S5 REG16). Owed work: production
@@ -173,6 +173,7 @@ history:
     catch, standards T1-T4 V1-V44, carry_in S5 direction hand-off
 - '2026-12-18T10:08:44+00:00 IN_REVIEW->IN_REVIEW review reassigned ravi-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-18T09:25:01+00:00, age 44m, no cross-review stamp (Hadi
   22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-18T10:10:04+00:00 IN_REVIEW->DONE
 maker_run: noema-pipeline-next0340
 held_since: ''
 reassigned_from: ravi-cross-review
@@ -191,6 +192,14 @@ reassign_check_evidence:
 - sha256 plans/job_instances/PDF-SEG-CONTEXT-U11S6-noema-REG17/context_pack.md 94f289e193fcbbd57c6d9c88e2371bb8aa03bd0443ecd92bee5d7602fae67330
 - sha256 plans/job_instances/PDF-SEG-CONTEXT-U11S6-noema-REG17.files/submit.md b28efada86af468b5d391fa0f9d7c9e028147afe6f6a11c0bbefb7fcd4f62c12
 - sha256 plans/job_instances/PDF-SEG-CONTEXT-U11S6-noema-REG17/context_pack.md 94f289e193fcbbd57c6d9c88e2371bb8aa03bd0443ecd92bee5d7602fae67330
+reviewed_at: '2026-12-18T10:10:04+00:00'
+reviewed_by_fallback: testb after ?m deadline
+review_wait_minutes: 45.0
+review:
+  by: ravi-TestB-agent
+  verdict: 'yes'
+  evidence: 'TestB 0507: checks 2/2 exit 0, 5 sampled claims verified, partner ravi-REG17 DONE same input'
+  at: '2026-12-18T10:10:04+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
