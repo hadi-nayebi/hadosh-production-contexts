@@ -1,0 +1,9 @@
+session_id: fwd1115-73a1396d1a6f
+RUN sync.py phase1 targeted exit 0 head 2d6f9f144fd07d1238259dd47bfdd58bcee7b413 quota 4811/5000 fetched 17
+DECIDE merged nested base copy, census complete 1111 instances
+RUN lane_wake.py --lane Forward --worker Forward-1115 --side noema --claim exit 0 INJECTED review PDF-RAISE10-U10-ravi-R24
+RUN fetch 11 review-target files exit 0
+RUN deliverable checks 1-5 verbatim exit 0 each (checks.log)
+RUN readers pdf_checks/stamp_check/composite_check exit 0; pdf_fresh_check exit 1 known H-PDF-READER-PIN
+DECIDE review verdict yes, rise 5.05, partner same input/skill, no defect difference
+SKIP claim/stamp/mint — worker review only, responder stamps
