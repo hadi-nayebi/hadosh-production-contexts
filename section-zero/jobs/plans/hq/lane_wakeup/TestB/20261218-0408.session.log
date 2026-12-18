@@ -1,0 +1,22 @@
+session_id: worker-TestB-20261218-0408-a1
+04:09:04 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+04:09:07 step 1 EXIT 0 no output
+04:09:18 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+04:09:18 step 2 EXIT 0 seen
+04:09:19 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+04:09:19 step 3 EXIT 0 🔴 REPEATED A-720 MINT · Mint ravi-side claimable PDF-chain test work for TestB or route UNIT-PDF mint-on-empty entries to a lane that fits: picked none, 5 UNIT-PDF entries lanes [l
+04:09:19 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+04:09:19 step 4 EXIT 0 allocation
+04:09:35 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0408 --side ravi --claim
+04:09:44 step 5 EXIT 0 WORKER: do NOT stamp. Read the deliverables against the type's steps and the pinned input, rerun its deliverable checks, and write findings (each with its command) into your TLDR u
+04:10:47 step 6 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U9-noema-R38
+04:10:48 step 6 EXIT 0 CHECKS GREEN
+04:10:48 step 7 RUN pdffonts plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf
+04:10:48 step 7 EXIT 0 PHKOUJ+PatrickHand-Regular           CID TrueType      Identity-H       yes yes yes     39  0
+04:10:48 step 8 RUN sha256sum plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf
+04:10:48 step 8 EXIT 0 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71  plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf
+04:12:07 DECIDE cross-review verdict-yes evidence: 6/6 checks, 5/5 sampled claims, partner panels equal; worker does not stamp
+04:12:33 step 9 RUN write plans/hq/lane_wakeup/TestB/20261218-0408.md
+04:12:33 step 9 EXIT 0 TLDR written
+04:12:33 step 10 RUN python3 plans/context/jobcommit.py TLDR-B0408 TestB 0408 cross-review PDF-LEGIBILITY-U9-noema-R38 verdict-yes evidence --files plans/hq/lane_wakeup/TestB/20261218-0408.md plans/hq/lane_wakeup/TestB/20261218-0408.session.log --author ravi
+04:12:36 step 10 EXIT 0 2026-12-18 04:12:35 QUEUED TLDR-B0408 catalog/done (rowless): TestB 0408 cross-review PDF-LEGIBILITY-U9-noema-R38 verdict-yes evidence (2 files, depth 4)

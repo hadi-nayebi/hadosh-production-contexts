@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "TLDR-0406b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0406-resp.md",
+   "hq/lane_wakeup/Context/20261218-0406-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0406 resp",
+  "enqueued_at": 1797585148.0922153
+ },
+ {
+  "job_id": "TLDR-B0408",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0408.md",
+   "hq/lane_wakeup/TestB/20261218-0408.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0408 cross-review PDF-LEGIBILITY-U9-noema-R38 verdict-yes evidence",
+  "enqueued_at": 1797585155.9884167
+ }
+]
