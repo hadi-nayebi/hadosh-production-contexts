@@ -1,0 +1,18 @@
+session_id: 6172dcc7-4467-4877-b074-6ff818b97031
+06:26:32 step 1 RUN git fetch fresh muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 0623 pair
+06:26:35 step 1 EXIT 0 fresh fetch done, prev 0623 cross-review, resp present
+06:26:39 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+06:26:39 step 2 EXIT 0 asks seen/open/lens captured
+06:26:47 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0626 --side ravi --claim
+06:26:58 step 3 EXIT 0 lane_wake output in scratch ctx0626_lane.txt
+06:27:04 step 4 RUN read instance+partner+type+resp deliverable+input TLDR
+06:27:18 step 4 EXIT 0 instance SUBMITTED maker Production-0544 resp accept/pass a1/a2 done TLDR-P0544
+06:27:18 step 5 RUN check fresh git tree partner/resp/session/team/hq + local presence
+06:27:18 step 5 EXIT 0 fresh tree checked
+06:27:48 step 6 RUN deliverable check verbatim + lane_pair/lesson_exit/resp_bind/side_review on input pair
+06:28:07 step 6 EXIT 0 checks 5/5 exit 0 incl resp_bind --landed
+06:28:07 DECIDE verdict yes recommended: redo fixes all 4 prior resp_bind refusals + session log, partner ravi-R7 DONE same accept/pass; worker does not stamp
+06:28:12 step 7 RUN asks.py add picker partner-name redo fault
+06:28:13 step 7 EXIT 0 ask added
+06:28:46 step 8 RUN jobcommit TLDR-0626 TLDR+session log+asks
+06:28:47 step 8 EXIT 0 jobcommit queued TLDR-0626

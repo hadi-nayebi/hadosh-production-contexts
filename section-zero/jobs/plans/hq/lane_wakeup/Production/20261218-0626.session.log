@@ -1,0 +1,21 @@
+session_id: prod-03d983c52064
+06:26:35 step 1 RUN date; ls OPS-LANE-WAKEUP/lane_wake/asks
+06:26:35 step 1 EXIT 0 type v15 present
+06:26:40 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+06:26:42 step 2 EXIT 0 FETCH_HEAD 5b00ab2c18 batch 06:24:56
+06:26:51 step 3 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20
+06:26:51 step 3 EXIT 0 prev 0624 tldr+resp present
+06:27:00 step 4 RUN cat 20261218-0624.md + 0624-resp.md
+06:27:00 step 4 EXIT 0 prev picked none, resp exit none routed (finding)
+06:27:00 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0626 --side ravi --run-kind production --claim
+06:27:10 step 5 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110
+06:27:15 step 6 RUN grep lifecycle census + SUBMITTED/IN_REVIEW scan plans/job_instances
+06:27:15 step 6 EXIT 0 SUBMITTED ravi-R21 + OPS-LANE-RESPOND-noema-R7-R; IN_REVIEW none; noema-R21 DONE
+06:27:20 step 7 RUN production census python + asks.py seen/open/lens --job sz-prod-lane-tldr
+06:27:21 step 7 EXIT 0 production DONE266 HELD37 claimable0 submitted0; 99 open asks A-123..A-793; lens production
+DECIDE picked none caught up, no MINT ask; capacity to graduation/review support
+06:27:49 step 8 RUN grep critique PDF-PANEL-IMAGE-U7S2P3-noema-REG1
+06:27:49 step 8 EXIT 0 pass1 flagged only, pass2 owed other side, HELD
+06:28:00 step 9 RUN asks.py add WORKER C407 repair 0624 resp + stamp owed reviews
+06:28:00 step 9 EXIT 0 A-794
+06:28:10 step 10 RUN write 20261218-0626.md TLDR + jobcommit TLDR-P0626
