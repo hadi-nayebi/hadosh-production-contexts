@@ -1,0 +1,6 @@
+session_id: prod-worker-20261218-0035-a1
+DECIDE duplicate 0035 wake detected 00:37: TLDR+resp already present (picked none, critique pass2 flagged PDF-FINAL100-U8-noema-R25, A-645); original log overwritten by duplicate check, reconstructed honestly here, no second lane_wake claim run
+00:37:07 step 1 RUN read OPS-LANE-WAKEUP + asks seen/open/lens + git fetch (duplicate check)
+00:37:30 step 1 EXIT 0 TLDR 20261218-0035.md + resp already present; asks open includes A-645 from this wake
+00:38:00 step 2 RUN lane_pair_check.py + lesson_exit_check.py on 0035 pair
+00:38:01 step 2 EXIT 0 pair PASS, lesson-exit OK

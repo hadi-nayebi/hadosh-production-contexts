@@ -180,6 +180,13 @@ critique:
   note: 'pass3 fallback Production flagged: audit HELD p2 C51 no skill pin; 2/2 source pins match (c1b69160/51d0bd76, sha256 defb3b2b), deps RAISE10-R5+LEGIBILITY-R21 DONE, legibility gate 10/10 pass exit0; held_on unmet - blind-safe raised sha absent, ASSEMBLE-U6-noema-REG6 REJECTED so pair not DONE, no FRESH-CHECK pair on new sha, pdf_score_defb3b2b file missing, C13 shared canonical STAMPS/pdf_score targets (pass1/2 flagged); stays HELD, remint pair per A-611'
   side: ravi
   pass2_by_fallback: true
+- pass: 4
+  by: TestB
+  at: '2026-12-18T05:33:47+00:00'
+  verdict: flagged
+  note: 'TestB fallback pass4: audit HELD p3 C51 no skill pin (PDF-STAMP80.skill.md exists); source pdf sha256 defb3b2b verified, RAISE10-U6-ravi-R5 + LEGIBILITY-U6-ravi-R21 + ASSEMBLE-U6-ravi-REG6 DONE, but held_on unmet: blind-safe raised U6 PDF absent, no FRESH-CHECK pair DONE on new sha, pdf_score_defb3b2b missing; stays HELD, remint on new sha with skill pin'
+  side: ravi
+  pass2_by_fallback: true
 held_count: 1
 history:
 - 2026-12-17T18:39:41+00:00 PLANNED->HELD minted

@@ -1,0 +1,14 @@
+session_id: cd31da74-11c1-4ccb-bf3a-f9cc2b0dabeb
+00:35:11 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15
+00:35:11 step 1 EXIT 0 fresh head e623fd2420
+00:35:11 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+00:35:21 step 2 EXIT 0 asks seen/open lens=growth, prior 0031 critique pass4
+00:35:21 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0035 --side ravi --claim
+00:35:48 step 3 EXIT 4 NONE claimable, resp-debt 4, claim refused U14-ravi-R32 by Learning-2337
+00:35:48 step 4 RUN scan instances SUBMITTED/IN_REVIEW + critique owed check
+00:35:58 step 4 EXIT 0 no SUBMITTED/IN_REVIEW instances, reviews owed 0
+00:35:58 DECIDE picked none exit4 is mint starvation, cite repeat A-37 not reword; agent confirms
+00:36:09 step 5 RUN write TLDR 20261218-0035.md + asks add A-644
+00:36:09 step 5 EXIT 0 TLDR written
+00:36:09 step 6 RUN python3 plans/context/jobcommit.py TLDR-B0035 --files TLDR session-log asks.jsonl --author ravi
+00:36:17 step 6 EXIT 0 QUEUED TLDR-B0035 depth 7

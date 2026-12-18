@@ -166,6 +166,13 @@ critique:
   verdict: flagged
   note: audit HELD p1 C2 deps PDF-STAMP80-U6-noema-R1 CANCELLED + PDF-APPLY-U6-noema-R5 INVALIDATED can never arrive, held_on names PDF-STAMP80-U6-noema-R10 DONE not in depends_on_instances; C32 hadi_verdict None C38 held_minutes None C43 maker_run None; v7 current, ravi R6 pair same objective/sources HELD same stale deps; remint/repair deps to R10 chain or invalidate reservoir R6
   side: ravi
+- pass: 3
+  by: Context
+  at: '2026-12-18T05:35:19+00:00'
+  verdict: flagged
+  note: 'Context 0033 critique fallback pass3: audit HELD p2 C2 depends_on PDF-STAMP80-U6-noema-R1 CANCELLED and PDF-APPLY-U6-noema-R5 INVALIDATED (inputs can never arrive), C32 hadi_verdict None, C38 held_minutes None, C43 maker_run None; held_on itself says release needs re-pin to PDF-STAMP80-U6-noema-R10 DONE carrying Hadi U6 feedback item1, never run on dead deps; objective distinct (arrows item U6-20261214-1920-item1) but round cannot run as minted until repin/remint'
+  side: ravi
+  pass2_by_fallback: true
 minted_by: ravi
 held_since: '2026-12-17T21:09:53+00:00'
 held_count: 2

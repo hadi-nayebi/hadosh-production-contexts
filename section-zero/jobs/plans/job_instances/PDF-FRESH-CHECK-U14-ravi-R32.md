@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U14-ravi-R32
 type_version: 13
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R32, ravi side, unit-14 (remint replacing BLOCKED PDF-FRESH-CHECK-U14-ravi-R26/R100, chain_makers frozen at mint; blind gate now derives makers at run time CHAINRT-2211):
   independently score the v15 blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG6/unit-14.pdf (sha256 33298f2da0710442671c44d558465532db4ad650206354c98e885d04529b2cf9, cover score withheld) against
@@ -114,8 +114,8 @@ redo_of: ''
 deadline: ''
 maker_run: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T05:42:35+00:00'
+own_minutes: 4.1
 attempts: 1
 side: ravi
 run_kind: test
@@ -175,6 +175,9 @@ history:
 - 2026-12-18T05:11:48+00:00 CLAIMED->KILLED passed kill_at 2026-12-18T05:11:03+00:00 (20 min)
 - '2026-12-18T05:34:34+00:00 KILLED->CLAIMABLE attempt 1: fresh lane claim: prior claim Learning-2337 passed kill_at 2026-12-18T05:11:03Z no seal no partial output; inputs unchanged identical input_sha
   98a295a1 pair PDF-FRESH-CHECK-U14-noema-R32 DONE; audit findings [] p2 clean, 6/6 pins recomputed, skill injected-body f8e7dc10 verified equal both copies'
+- 2026-12-18T05:38:28+00:00 CLAIMABLE->CLAIMED by TestB-0037
+- 2026-12-18T05:42:35+00:00 CLAIMED->RUNNING
+- 2026-12-18T05:42:35+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U14-ravi-R32/fresh_check_33298f2da0710442671c44d558465532db4ad650206354c98e885d04529b2cf9.md
 run_by_other_side: noema-Learning after 65m claim deadline
 paired_makers:
 - Learning
@@ -190,10 +193,13 @@ attempt_history:
 changes:
 - 'fresh lane claim: prior claim Learning-2337 passed kill_at 2026-12-18T05:11:03Z no seal no partial output; inputs unchanged identical input_sha 98a295a1 pair PDF-FRESH-CHECK-U14-noema-R32 DONE; audit
   findings [] p2 clean, 6/6 pins recomputed, skill injected-body f8e7dc10 verified equal both copies'
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+claimed_by: TestB-0037
+claimed_at: '2026-12-18T05:38:28+00:00'
+kill_at: '2026-12-18T05:58:28+00:00'
 chain_strikes: 0
+style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-FRESH-CHECK-U14-ravi-R32/fresh_check_33298f2da0710442671c44d558465532db4ad650206354c98e885d04529b2cf9.md
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

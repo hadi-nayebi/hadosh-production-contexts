@@ -1,0 +1,28 @@
+session_id: prod-worker-0030-1797571871
+00:31:17 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+00:31:21 step 1 EXIT 0 
+00:31:21 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+00:31:22 step 2 EXIT 0 seen
+00:31:22 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+00:31:22 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show
+00:31:22 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+00:31:23 step 4 EXIT 0 allocation
+00:31:28 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0030 --side ravi --run-kind production --claim
+00:31:55 step 5 EXIT 5 kill-scan undecided OPS-LANE-WAKEUP-noema-R7: side=noema scanner side=ravi past kill_at 2026-12-18T02:30:15+00:00 — owner side kills its own (r-1294)
+00:32:01 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-FINAL100-U6-ravi-R5
+00:32:06 step 6 EXIT 0 PDF-FINAL100-U6-ravi-R5                       HELD       p1 C2:depends_on PDF-STAMP80-U6-ravi-R5 is INVALIDATED (input can never arrive); C3:no paired copy PDF-
+00:32:06 step 7 RUN grep -R PDF-FINAL100-U6-ravi-R5 plans/job_instances/PDF-FINAL100-U6-ravi-R5.md plans/hq/lane_wakeup/Production/20261218-0027.md
+00:32:06 step 7 EXIT 0 plans/job_instances/PDF-FINAL100-U6-ravi-R5.md:  path: plans/context/units/unit-06/HADI_PACKET_PDF-FINAL100-U6-ravi-R5.md
+00:32:14 step 8 RUN python3 scratch-read PDF-FINAL100-U6-ravi-R5 front matter + deps + sources
+00:32:14 step 8 EXIT 0 instance_id: PDF-FINAL100-U6-ravi-R5
+00:32:25 step 9 RUN git hash-object sources + ls R10 successor + CLAIMABLE/SUBMITTED recount
+00:32:35 step 9 EXIT 0 plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf pin 5bad382d actual 5bad382d match True
+00:32:41 step 10 RUN python3 plans/core/jobs/mint_critique.py record PDF-FINAL100-U6-ravi-R5 --pass 2 --by Production --side ravi --fallback --verdict flagged --note <evidence>
+00:32:43 step 10 EXIT 0 {"pass": 2, "by": "Production", "at": "2026-12-18T05:32:42+00:00", "verdict": "flagged", "note": "Production 0030 fallback pass2: audit HELD p1 C2 dep PDF-STAMP
+00:32:50 step 11 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind MINT --resp production --concept C322 --what <invalidate superseded FINAL100 U6 R5> --evidence <Production 0030>
+00:32:52 step 11 EXIT 0 A-642
+00:34:24 DECIDE critique verdict flagged: dep INVALIDATED, no pair, superseded by R10
+00:34:24 step 12 RUN write plans/hq/lane_wakeup/Production/20261218-0030.md
+00:34:24 step 12 EXIT 0 TLDR written
+00:34:29 step 13 RUN python3 plans/context/jobcommit.py TLDR-P0030 Production-0030-wakeup --files plans/hq/lane_wakeup/Production/20261218-0030.md plans/hq/lane_wakeup/Production/20261218-0030.session.log plans/hq/asks.jsonl --author ravi
+00:34:31 step 13 EXIT 0 2026-12-18 00:34:31 QUEUED TLDR-P0030 catalog/done (rowless): Production 0030 wakeup critique FINAL100-U6-ravi-R5 flagged (3 files, depth 5)

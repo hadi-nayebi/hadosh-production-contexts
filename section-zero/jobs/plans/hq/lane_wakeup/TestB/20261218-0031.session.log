@@ -1,0 +1,19 @@
+session_id: testb-20261218-0031-worker-5ea6533a
+00:31:55 step 1 RUN read OPS-LANE-WAKEUP v15 + prior TestB 0026 TLDR/log + MULTITASKING
+00:31:55 step 1 EXIT 0 prior wake critique pass4 flagged, resp-debt 6, reviews owed 0
+00:32:00 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:32:04 step 2 EXIT 0 fresh fetch done
+00:32:09 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0031 --side ravi --claim
+00:32:57 step 3 EXIT 5 see scratch/testb-0031-lane_wake.txt
+00:33:02 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-STAMP80-U6-ravi-R10
+00:33:06 step 4 EXIT 0 audit saved scratch
+00:33:10 step 5 RUN read instance PDF-STAMP80-U6-ravi-R10 front matter + deps + prior critique passes
+00:33:46 step 5 EXIT 0 HELD held_on unmet pdf_score missing REG6 DONE but no blind-safe raised PDF/fresh pair; reviews owed scan none
+00:33:46 DECIDE verdict flagged: held_on unmet, C51 no skill pin, pdf_score_defb3b2b missing, remint on new sha; worker records critique only, agent responds
+00:33:46 step 6 RUN python3 plans/core/jobs/mint_critique.py record PDF-STAMP80-U6-ravi-R10 --pass 4 --by TestB --side ravi --fallback --verdict flagged
+00:33:47 step 6 EXIT 0 critique pass4 flagged recorded
+00:33:52 step 7 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+00:34:14 step 7 EXIT 0 73 open asks, lens production, repeats A-315/A-614 cited not reworded
+00:34:14 step 8 RUN write TLDR 20261218-0031.md with asks/lens/streams
+00:34:14 step 8 EXIT 0 TLDR written
+00:34:19 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0031 --files TLDR session-log instance asks.jsonl --author ravi
