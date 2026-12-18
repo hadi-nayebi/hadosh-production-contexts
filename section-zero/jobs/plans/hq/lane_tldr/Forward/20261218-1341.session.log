@@ -1,0 +1,9 @@
+session_id: fwd1341-20261218-critique-stamp80u6-pass6
+RUN sync.py targeted diff-first exit 0 head ad601024f57c427e402c141cc1cbdba683cebf36 quota remaining 4901 fetched 7
+RUN lane_wake.py --lane Forward --worker Forward-1341 --side noema --claim exit 5 (running own PDF-RAISE10-U10-noema-R27 Forward-1321; CRITIQUE pass 6 PDF-STAMP80-U6-noema-R10)
+RUN mint_critique.py audit --ids PDF-STAMP80-U6-noema-R10 exit 0 HELD p5 C4 C51 C66
+RUN jobs.py critique PDF-STAMP80-U6-noema-R10 --pass 6 --by Forward --side noema --verdict flagged exit 0
+DECIDE flagged not clean: C4/C51/C66 stand, held_on unmet, ASSEMBLE-U6-noema-REG6 REJECTED; stays HELD remint on new sha
+DECIDE no second claim while Forward-1321 live (kill 2026-12-18T18:51:29+00:00); picker offered critique only
+BLOCKED resp-debt Forward debt=16 oldest 20261217-1300 (agent/main to close, not pick-blocking)
+SKIP reviewer/side:ravi picks; minting (leads only)
