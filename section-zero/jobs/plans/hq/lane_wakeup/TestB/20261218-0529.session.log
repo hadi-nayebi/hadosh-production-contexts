@@ -1,0 +1,16 @@
+session_id: sz-testb-20261218-0529-worker
+05:29:43 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 0522 pair
+05:29:50 step 1 EXIT 0 FETCH_HEAD a67c520046 prev resp present
+05:30:00 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0529 --side ravi --claim
+05:30:10 step 2 EXIT 0 REVIEW PDF-SEG-DRAFT-U7S1-noema-REG1 fallback, RD-TestB-10300482, 5 UNIT-PDF mint-on-empty lead-only
+05:30:20 step 3 RUN read instance fm + draft.json + partner ravi-REG1
+05:30:25 step 3 EXIT 0 noema SUBMITTED claimed_by noema-pipeline-next0350 side_review missing, partner DONE, P1/B066 P2/B067 balloons, axis floor area+age both
+05:30:35 step 4 RUN rerun 5 deliverable checks verbatim
+05:30:40 step 4 EXIT 2 checks 4/5, balloons_effects_briefs shell syntax, verbatim PASS
+05:30:50 step 5 RUN same check under bash
+05:30:52 step 5 EXIT 2 syntax near '(' confirms A-153 quoting fault
+05:31:00 step 6 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+05:31:10 step 6 EXIT 0 97 open, lens production, A-752/A-153/A-720 repeated
+05:31:15 DECIDE content verdict-yes evidence only, worker does not stamp; agent attempts deadline stamp
+05:31:25 step 7 RUN write TLDR 20261218-0529.md + jobcommit TLDR-B0529
+05:31:30 step 7 EXIT 0 TLDR written, jobcommit next

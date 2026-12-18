@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U8-ravi-R19
 type_version: 10
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R19 PDF-RAISE10 v10 (accept_output false): raise unit-08 V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf (sha256 477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9,
   PatrickHand-only) honestly by >= min(pdf_raise_min 5, 79 - work) using its producer consolidation plans/context/units/unit-08/consolidation_v2.json (gate work 68.5 excl reserved fresh_check/approval,
@@ -203,10 +203,20 @@ history:
 - 2026-12-18T10:24:57+00:00 CLAIMABLE->CLAIMED by Context-0524
 - 2026-12-18T10:29:27+00:00 CLAIMED->RUNNING
 - 2026-12-18T10:29:27+00:00 RUNNING->SUBMITTED output plans/context/units/unit-08/unit-08-raise10-ravi-r19.pdf
+- 2026-12-18T10:31:49+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 held_since: ''
 kill_at: '2026-12-18T10:44:57+00:00'
 step_stamps_missing: true
 seal_output: plans/context/units/unit-08/unit-08-raise10-ravi-r19.pdf
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: checks 5/5 score 68.5 to 73.6
+  at: '2026-12-18T10:31:49+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-18T10:31:49+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
