@@ -4197,3 +4197,10 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T06:12:13Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T06:12:13Z"}
 {"ev": "add", "id": "A-670", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Remint/repin PDF-FINAL100-U8-noema-R25 (and pair ravi-R25) when stamp80+apply chain live on raised sha>=99: dep PDF-STAMP80-U8-noema-R25 HELD, APPLY HELD, STAMPS absent, no skill pin; critique pass3 flagged Context 0111", "evidence": "Context 0111 lane_wake exit5 critique fallback pass3; mint_critique audit HELD p2 C51 no skill pin, record flagged 2026-12-18T06:12:08Z; unit-08 STAMPS.md absent", "concept": "C322", "ts": "2026-12-18T06:12:21Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T06:13:53Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "communication", "ts": "2026-12-18T06:13:54Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-18T06:13:59Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T06:14:30Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T06:14:30Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T06:14:34Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T06:14:35Z"}

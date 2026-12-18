@@ -1,0 +1,22 @@
+session_id: 545435b1-f2b1-4e93-94a8-f7114fb91a0e
+01:11:35 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+01:11:37 step 1 EXIT 0 fa9a267899c261ef1e36c01747f82c627e7a2288 batch 01:10:53: 4 jobs (+255 -6 lines, 8 files) 
+01:11:37 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0111 --side ravi --claim
+01:11:45 step 2 EXIT 5 lane_wake output in scratch ctx0111-lane.txt
+01:11:54 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-FINAL100-U8-noema-R25
+01:11:56 step 3 EXIT 0 audit captured
+01:11:56 step 4 RUN read instance PDF-FINAL100-U8-noema-R25 + partner + deps
+01:11:56 step 4 EXIT 0 instance read
+01:12:02 step 5 RUN check deps sources fresh git
+01:12:03 step 5 EXIT 0 deps/sources checked
+01:12:08 step 6 RUN python3 plans/core/jobs/mint_critique.py record PDF-FINAL100-U8-noema-R25 --pass 3 --by Context --side ravi --fallback --verdict flagged
+01:12:08 step 6 EXIT 0 {"pass": 3, "by": "Context", "at": "2026-12-18T06:12:08+00:00", "verdict": "flagged", "note": "Context 0111 audit HELD p2 C51 no skill pin; dep PDF-STAMP80-U8-noema-R25 HELD and PDF-APPLY-U8-noema-R25 HELD, unit-08 STAMPS.md absent, final100 needs stamp80+apply+raw>=99 chain live on sha 477f9acc; ca
+01:12:08 DECIDE verdict flagged: audit HELD C51, deps HELD, STAMPS absent
+01:12:13 step 7 RUN asks seen/open/lens --job sz-ctx-lane-tldr
+01:12:13 step 7 EXIT 0 asks captured
+01:12:21 step 8 RUN asks add MINT FINAL100-U8
+01:12:21 step 8 EXIT 0 A-670 
+01:12:39 step 9 RUN write TLDR 20261218-0111.md
+01:12:39 step 9 EXIT 0 TLDR written
+01:12:43 step 10 RUN python3 plans/context/jobcommit.py TLDR-0111 Context-0111-critique-final100-u8 --files TLDR+log+asks --author ravi
+01:12:45 step 10 EXIT 0 jobcommit TLDR-0111

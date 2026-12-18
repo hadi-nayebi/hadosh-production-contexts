@@ -1,0 +1,79 @@
+[
+ {
+  "job_id": "TLDR-0111",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0111-resp.md",
+   "hq/lane_wakeup/Context/20261218-0111-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-0111.md",
+   "hq/lane_wakeup/Context/20261218-0111.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 175,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context-0111 critique FINAL100-U8 flagged"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0111",
+  "enqueued_at": 1797574365.0249164
+ },
+ {
+  "job_id": "TLDR-0109",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2140.lock",
+   "hq/inbox_ravi/r-2140.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "jobs/ctx/TLDR-0109.md",
+   "plan/GRADUATED_COVERAGE.md",
+   "plan/PIPELINE.md",
+   "plan/coverage.json"
+  ],
+  "deletes": [],
+  "lines_added": 900,
+  "lines_removed": 756,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "sprint 0109 note pipeline star hourly",
+  "enqueued_at": 1797574415.075433
+ },
+ {
+  "job_id": "TLDR-0109b",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U6-ravi-R33.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "streams4+5 verify OPS-LANE-RESPOND-ravi-R14 side-review landed IN_REVIEW checks exit0; queue PDF-FRESH-CHECK-U6-ravi-R33 side-review stamp checks 4/4 PASS",
+  "enqueued_at": 1797574451.9304798
+ },
+ {
+  "job_id": "SWEEP-0114",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-0112__testb__0112.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
