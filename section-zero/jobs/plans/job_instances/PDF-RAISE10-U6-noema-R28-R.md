@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U6-noema-R28-R
 type_version: 10
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R28-R redo PDF-RAISE10 v10 (accept_output false): CONFIRMATION redo round (R28 ravi REJECTED class checklist A-992, flawed engine redo deleted A-993, both copies reminted clean pinned)
   (5/5 stars, graduation 9/101 blocked until a lane-pair confirmation runs) and U6-first class-fix pair per Noema n-2949. Raise unit-06 assembled PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf
@@ -165,8 +165,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Reviews-1538
+claimed_at: '2026-12-18T20:51:57+00:00'
 maker_run: ''
 held_minutes: 0
 done_at: ''
@@ -211,18 +211,29 @@ critique:
   by: ravi-TLDR-1532a-mint
   at: '2026-12-18T20:40:14+00:00'
   verdict: clean
-  note: 'pass1 ravi TLDR-1532a delete+remint A-993, 2 critique iterations: iter1 flawed engine redo PDF-RAISE10-U6-ravi-R28-R audit C3 no pair C17/C65 targets name rejected original C43 null claim fields C51/C65 skill pin dropped, deleted it; clone_mint dry fill + template deliverables side-suffixed (type re-derive shared RAISE10 build.log refused mint exit1, fill carried own -r28-r deliverables) minted pair via jobs.py mint exit0 both. iter2 mint_critique audit p0 clean both twice, objective/source/scope/input_sha 9c84db8e0663/skill_sha a3dd52eed574/pri8/type v10 identical, targets own -R28-R/-r28-r side-disjoint absent on disk, neighbours.txt copied identical both, not_by failed/prior makers, PENDING awaiting Noema pass2 non-minting side before CLAIMABLE'
+  note: 'pass1 ravi TLDR-1532a delete+remint A-993, 2 critique iterations: iter1 flawed engine redo PDF-RAISE10-U6-ravi-R28-R audit C3 no pair C17/C65 targets name rejected original C43 null claim fields
+    C51/C65 skill pin dropped, deleted it; clone_mint dry fill + template deliverables side-suffixed (type re-derive shared RAISE10 build.log refused mint exit1, fill carried own -r28-r deliverables) minted
+    pair via jobs.py mint exit0 both. iter2 mint_critique audit p0 clean both twice, objective/source/scope/input_sha 9c84db8e0663/skill_sha a3dd52eed574/pri8/type v10 identical, targets own -R28-R/-r28-r
+    side-disjoint absent on disk, neighbours.txt copied identical both, not_by failed/prior makers, PENDING awaiting Noema pass2 non-minting side before CLAIMABLE'
   side: ravi
 - pass: 2
   by: noema-pipeline-next1080
   at: '2026-12-18T20:48:27+00:00'
   verdict: clean
-  note: 'pass2 noema targeted CLEAN: PDF-RAISE10-U6-noema-R28-R pri8 v10 ravi-minted confirmation redo class-fix U6-first, reviewer_cause class checklist explicit in objective (strip beat/panel codes+headers, hand-lettered balloons, fill dark voids, enlarge labels, computer-space continuity); identical input_sha 9c84db8e0663 source/scope/skill_path/skill_sha to pair ravi-R28-R CLAIMED, source pins 12/12 oid exact fresh (STANDARDS.draft 02ed877b current), source pdf sha256 a7974b9a252e + consolidation sha256 2ec458a55c98 recomputed blob API byteSize-asserted equal deliverable-check pins, deps ASSEMBLE-U6-ravi-REG6 DONE + LEGIBILITY-U6-pool-PROD DONE pass fail_count0 10/10 pdf_sha a7974b9a252e, chain_makers Production-1725, own -R28-R/-r28-r targets incl submit.md+neighbours, output targets absent fresh neighbours mint-written verified vs pinned neighbour PDFs, claimed/maker/side_review/review cleared, not_by TestB-1523, held_on empty, pass1 clean, no MISSING, skill_sha a3dd52eed574 injected-body verified recomputed equal pair; PENDING->CLAIMABLE, lane claim only counts confirmation'
+  note: 'pass2 noema targeted CLEAN: PDF-RAISE10-U6-noema-R28-R pri8 v10 ravi-minted confirmation redo class-fix U6-first, reviewer_cause class checklist explicit in objective (strip beat/panel codes+headers,
+    hand-lettered balloons, fill dark voids, enlarge labels, computer-space continuity); identical input_sha 9c84db8e0663 source/scope/skill_path/skill_sha to pair ravi-R28-R CLAIMED, source pins 12/12
+    oid exact fresh (STANDARDS.draft 02ed877b current), source pdf sha256 a7974b9a252e + consolidation sha256 2ec458a55c98 recomputed blob API byteSize-asserted equal deliverable-check pins, deps ASSEMBLE-U6-ravi-REG6
+    DONE + LEGIBILITY-U6-pool-PROD DONE pass fail_count0 10/10 pdf_sha a7974b9a252e, chain_makers Production-1725, own -R28-R/-r28-r targets incl submit.md+neighbours, output targets absent fresh neighbours
+    mint-written verified vs pinned neighbour PDFs, claimed/maker/side_review/review cleared, not_by TestB-1523, held_on empty, pass1 clean, no MISSING, skill_sha a3dd52eed574 injected-body verified recomputed
+    equal pair; PENDING->CLAIMABLE, lane claim only counts confirmation'
   side: noema
 history:
 - 2026-12-18T20:39:39+00:00 PLANNED->PENDING minted
 - 2026-12-18T20:48:27+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1080
+- 2026-12-18T20:51:57+00:00 CLAIMABLE->CLAIMED by Reviews-1538
 held_since: ''
+claimed_head: df26b3763bb2ff944a33abff01543e62fa3a2c16
+kill_at: '2026-12-18T21:11:57+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
