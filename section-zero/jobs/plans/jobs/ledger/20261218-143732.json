@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-1429",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1429-resp.md",
+   "hq/lane_wakeup/Context/20261218-1429-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1429",
+  "enqueued_at": 1797622550.5687933
+ },
+ {
+  "job_id": "TLDR-1426d",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2265.lock",
+   "hq/inbox_ravi/r-2265.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint1426 note r-2265 asks hourly",
+  "enqueued_at": 1797622577.0068548
+ },
+ {
+  "job_id": "SWEEP-1437",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-1435__context__1435.md",
+   "hq/team_ravi/testb-20261218-1434__testb__1434.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
