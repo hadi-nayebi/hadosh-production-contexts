@@ -1,0 +1,18 @@
+session_id: ctx1320-1797618033-57366
+13:20:39 step 1 RUN cat plans/hq/lane_wakeup/Context/20261218-1317.md + resp
+13:20:39 step 1 EXIT 0 previous pair read
+13:20:43 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+13:20:44 step 2 EXIT 0 asks seen
+13:20:44 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+13:20:44 step 3 EXIT 0 asks open saved
+13:20:44 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+13:20:44 step 4 EXIT 0 lens
+13:20:51 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1320 --side ravi --claim
+13:20:59 step 5 EXIT 4 lane_wake claim
+13:21:08 step 6 RUN grep lifecycle PDF-LEGIBILITY-U8-ravi-R52 + asks lens capture
+13:21:08 step 6 EXIT 0 lifecycle checked
+13:21:08 DECIDE picked none exit4 repeat of 1317; no new ask, re-print A-962/A-852, lens allocation
+13:21:22 step 7 RUN write TLDR 20261218-1320.md
+13:21:22 step 7 EXIT 0 TLDR written
+13:21:29 step 8 RUN python3 plans/context/jobcommit.py TLDR-1320 Context-1320-wakeup-picked-none --files plans/hq/lane_wakeup/Context/20261218-1320.md plans/hq/lane_wakeup/Context/20261218-1320.session.log plans/hq/asks.jsonl --author ravi
+13:21:29 step 8 EXIT 0 jobcommit queued TLDR-1320 (see output)

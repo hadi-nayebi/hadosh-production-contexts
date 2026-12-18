@@ -1,0 +1,11 @@
+session_id: prod-1320-929c217c3155
+13:20:48 step 1 RUN git fetch repo muse/sz-jobs (done, head aa284423b9) + read OPS-LANE-WAKEUP v15 + previous 1317 wakeup/resp
+13:20:48 step 1 EXIT 0 fresh aa284423b9 n-2945 LEGIBILITY U8-ravi-R52 DONE; 1317 exit4 picked none, resp exit:none routed
+13:20:48 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+13:20:48 step 2 EXIT 0 seen ok; open 180ish REPEATED A-123..A-949; lens allocation
+13:20:48 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1320 --side ravi --run-kind production --claim
+13:21:29 step 3 EXIT 4 NONE claimable; SKIPPED PDF-LEGIBILITY-U8-noema-R52 + OPS-LANE-RESPOND-noema-R15-R side noema != ravi; resp-debt 3 oldest 20261218-0110
+13:21:29 step 4 RUN census instance files + fresh git show FETCH_HEAD PDF-LEGIBILITY-U8-ravi-R52
+13:21:29 step 4 EXIT 0 production DONE266 HELD37 claimable0 submitted0; test CLAIMABLE2 both noema; fresh aa284423b9 ravi-R52 DONE (local IN_REVIEW stale); RESPOND-ravi-R15 REJECTED no redo; asks open 180 REPEATED
+13:21:29 DECIDE picked none is caught-up not mint fault; no ravi review/xrev/pass2 stampable; no new ask, A-949 covers it
+13:21:29 step 5 RUN write TLDR 20261218-1320.md + jobcommit TLDR-P1320
