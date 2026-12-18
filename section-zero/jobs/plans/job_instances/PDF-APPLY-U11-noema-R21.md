@@ -201,6 +201,13 @@ critique:
   note: 'pass3 fallback Context 0017: audit HELD exit0; dep PDF-STAMP80-U11-noema-R21 HELD held_count2 (fresh-check R22 DONE done 0.645 raw<80 on sha256 8a423921, legibility R23 DONE), feedback file HADI_FEEDBACK_PDF-STAMP80-U11-noema-R21.md absent, so no feedback item exists to apply; pair ravi-R21 also HELD same chain; remint/repin when stamp chain live on raised sha, do not run as minted'
   side: ravi
   pass2_by_fallback: true
+- pass: 4
+  by: TestB
+  at: '2026-12-18T06:06:24+00:00'
+  verdict: flagged
+  note: 'pass4 fallback TestB 0105: audit HELD p3 clean exit0; before_sha 8a423921 matches sha256 ASSEMBLE-U11-ravi-REG6 unit-11.pdf, scene-lines PASS vs SEGMENT-U11-ravi-PROD; cannot run as minted: dep PDF-STAMP80-U11-noema-R21 HELD (fresh-check R22 done 0.645 raw<80 on same sha, stamp gate unmet), feedback file HADI_FEEDBACK_PDF-STAMP80-U11-noema-R21.md absent so no item to apply, item_id/allowed_pages placeholders; pair ravi-R21 HELD same chain; remint/repin when stamp chain live on raised sha'
+  side: ravi
+  pass2_by_fallback: true
 held_count: 1
 history:
 - 2026-12-17T22:17:57+00:00 PLANNED->HELD minted

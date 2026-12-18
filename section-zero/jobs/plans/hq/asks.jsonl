@@ -4180,3 +4180,5 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T06:05:53Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T06:05:54Z"}
 {"ev": "add", "id": "A-667", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Remint/repin PDF-APPLY-U11 pair when U11 stamp chain live on raised sha (critique pass4 flagged: stamp gate unmet fresh 0.645, no feedback file)", "evidence": "TestB 0105 critique-fallback pass4 flagged PDF-APPLY-U11-noema-R21; dep PDF-STAMP80-U11-noema-R21 HELD, HADI_FEEDBACK file absent", "concept": "C321", "ts": "2026-12-18T06:07:11Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T06:08:11Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T06:08:11Z"}
