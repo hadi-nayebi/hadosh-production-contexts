@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "TLDR-0753n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2212.lock",
+   "hq/inbox_ravi/r-2212.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0753 Noema note r-2212: side_review + pass2 asks, picker fix credited",
+  "enqueued_at": 1797599907.0378945
+ },
+ {
+  "job_id": "TLDR-B0818",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0818.md",
+   "hq/lane_wakeup/TestB/20261218-0818.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0818 picked none",
+  "enqueued_at": 1797599953.8386774
+ },
+ {
+  "job_id": "TLDR-0819",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0818-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0818-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0818 accept",
+  "enqueued_at": 1797599978.2401721
+ },
+ {
+  "job_id": "SWEEP-0820",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0817__context__0817.md",
+   "hq/team_ravi/testb-20261218-0817__testb__0817.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
