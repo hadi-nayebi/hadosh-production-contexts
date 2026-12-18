@@ -13,3 +13,4 @@ respond deliverable binding: resp session log missing and a-lines routed without
 respond redo binding: resp session log/team_post/HQ pointer missing in tree seals SUBMITTED, lane-pair/resp_bind exit 1 (Context 0122, OPS-LANE-RESPOND-noema-R14-R) L×I=6
 HQ resp derivation | L×I=4
 - resp_bind --landed fails when a-lines cite nonexistent queued commit though resp+log+team landed under other ids A-717 | L×I=6
+- HQ pointer resp field nonexistent resp_bind exit 0 A-453 | L×I=6 (Context 0605)

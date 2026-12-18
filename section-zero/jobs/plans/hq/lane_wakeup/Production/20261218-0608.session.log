@@ -1,0 +1,21 @@
+session_id: worker-prod-20261218-0608-x7k2
+06:08:06 step 1 RUN date + ls OPS-LANE-WAKEUP/lane_wake/asks + mkdir lane_wakeup/Production scratch
+06:08:06 step 1 EXIT 0 stamp 20261218-0608 files present
+06:08:10 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15) + git fetch -q --depth 1500 origin muse/sz-jobs in repo
+06:08:12 step 2 EXIT 0 fetch ok remote a9dec3ae7f batch 06:07:45
+06:08:20 step 3 RUN read plans/AGENTS.md + plans/job_types/AGENTS.md
+06:08:20 step 3 EXIT 0 house rules read
+06:08:25 step 4 RUN ls lane_wakeup/Production + asks.py seen/open/lens --job sz-prod-lane-tldr
+06:08:25 step 4 EXIT 0 prev 0605 paired; open asks many REPEATED oldest A-123; lens truth
+06:08:40 step 5 RUN read 20261218-0605.md + 20261218-0605-resp.md
+06:08:40 step 5 EXIT 0 prev caught up DONE266 HELD37; resp exit none routed a1-a4
+06:08:53 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0608 --side ravi --run-kind production --claim
+06:09:01 step 6 EXIT 4 NONE claimable; SKIPPED PDF-SEG-DRAFT-U4S1-noema-CAL2 side noema; Review instead PDF-SEG-DRAFT-U7S1-noema-REG1; resp-debt 3 oldest 20261218-0110
+06:09:10 step 7 RUN census production lifecycle + owed ids local state + git fetch muse/sz-jobs + remote lifecycle checks
+06:09:30 step 7 EXIT 0 production DONE266 HELD37 claimable0 submitted0; remote 5c3a633b53 RAISE10-U9 DONE, SEG-DRAFT-U7S1 SUBMITTED no submit.md, OPS-LANE-RESPOND-R7-R SUBMITTED, 0605-resp absent remote
+06:09:43 step 8 RUN asks.py open --job sz-prod-lane-tldr > scratch count
+06:09:43 step 8 EXIT 0 95 open all REPEATED A-123..A-781
+DECIDE picked none caught up, STANDARD not idle MINIMAL: reviews owed listed for PART B same wake; no duplicate ask for 0605 resp exit-none (same class A-766..A-781)
+06:10:00 step 9 RUN write 20261218-0608.md TLDR + shape check bound lines once
+06:10:05 step 9 EXIT 0 TLDR written bound lines once each
+06:10:05 step 10 RUN python3 plans/context/jobcommit.py TLDR-P0608 "Production wakeup 0608 picked none caught up reviews owed" --files plans/hq/lane_wakeup/Production/20261218-0608.md plans/hq/lane_wakeup/Production/20261218-0608.session.log plans/hq/asks.jsonl --author ravi

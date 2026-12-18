@@ -1,0 +1,9 @@
+session_id: testb-bc19e9c00b53-worker
+06:08:35 step 1 RUN git fetch + asks seen/open/lens + prev TLDR read
+06:08:37 step 1 EXIT 0 fetch+asks done (see output)
+06:08:52 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0607 --side ravi --claim
+06:09:08 step 2 EXIT 0 REVIEW PDF-SEG-DRAFT-U7S1-noema-REG1 cross-review fallback, side-review-owed
+06:09:08 step 3 RUN jobs.py run-checks PDF-SEG-DRAFT-U7S1-noema-REG1 + instance fm + draft/partner compare
+06:09:36 step 3 EXIT 0 checks 4/5 check2 syntax A-153, balloons/axis identical partner DONE, verbatim vs TRANSCRIPT_vA3
+06:09:36 DECIDE verdict-yes evidence for agent stamp, worker does not stamp; repeat of 0605 pick = A-752 loop
+06:09:53 step 4 RUN jobcommit TLDR-B0607
