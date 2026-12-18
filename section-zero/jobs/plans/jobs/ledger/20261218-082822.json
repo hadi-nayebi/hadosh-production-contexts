@@ -1,0 +1,108 @@
+[
+ {
+  "job_id": "TLDR-P0824",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0824.md",
+   "hq/lane_wakeup/Production/20261218-0824.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0824 picked none caught up",
+  "enqueued_at": 1797600329.7632172
+ },
+ {
+  "job_id": "TLDR-0824r",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/Context/20261218-0824-resp.md",
+   "hq/lane_wakeup/Context/20261218-0824-resp.session.log",
+   "hq/team_ravi/context-20261218-0825__context__0825.md",
+   "jobs/ctx/TLDR-0824r.md"
+  ],
+  "deletes": [],
+  "lines_added": 85,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context-0824-resp",
+  "enqueued_at": 1797600414.1597457
+ },
+ {
+  "job_id": "TLDR-B0825",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0825.md",
+   "hq/lane_wakeup/TestB/20261218-0825.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "picked-none",
+  "enqueued_at": 1797600420.6383758
+ },
+ {
+  "job_id": "ENG-critique-08272573",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R43.md"
+  ],
+  "deletes": [],
+  "lines_added": 260,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-LEGIBILITY-U9-ravi-R43",
+  "enqueued_at": 1797600447.8700387
+ },
+ {
+  "job_id": "TLDR-0826",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0825-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0825-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0825 accept",
+  "enqueued_at": 1797600449.541035
+ },
+ {
+  "job_id": "SWEEP-0828",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0824-resp.md",
+   "hq/team_ravi/production-20261218-0826__production__0826.md",
+   "hq/team_ravi/testb-20261218-0825__testb__0825.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

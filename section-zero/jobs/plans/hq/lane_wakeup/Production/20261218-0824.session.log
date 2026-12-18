@@ -1,0 +1,16 @@
+session_id: prod-20261218-0824-a1
+08:23:52 step 1 RUN cd ~/workspace/section-zero/polish && date; ls plans/job_types/ops/OPS-LANE-WAKEUP.md; cat MULTITASKING.md
+08:23:52 step 1 EXIT 0 stamp 20261218-0823 scheduled, type+multitasking present
+08:24:02 step 2 RUN ls -t plans/hq/lane_wakeup/Production/; cat 20261218-0822.md and 20261218-0822-resp.md
+08:24:02 step 2 EXIT 0 previous wake picked none exit4; 0822 resp exit: none, a1-a3 routed Ravi-main, no lesson/diagnosis
+08:24:10 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 FETCH_HEAD; git ls-tree FETCH_HEAD Production 0822/0818-resp
+08:24:15 step 3 EXIT 0 fresh head 1d0c0070e5d6 batch 08:23:56; 0818-resp landed, 0822 TLDR+resp not yet in fresh git
+08:24:22 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0824 --side ravi --run-kind production --claim
+08:24:36 step 4 EXIT 4 NONE claimable; SKIPPED PDF-PANEL-IMAGE-U7S2P3-noema-REG1 side noema; ESCALATION resp-debt debt=3 oldest 20261218-0110; running own none
+08:24:40 step 5 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; asks.py open --job sz-prod-lane-tldr; asks.py lens --job sz-prod-lane-tldr --next
+08:24:41 step 5 EXIT 0 seen ok; open 131 lines all REPEATED oldest A-123 newest A-849; lens production
+08:24:50 step 6 RUN python3 census plans/job_instances run_kind=production + lifecycle of RAISE10/FRESH-CHECK/PANEL instances; ls resp-debt stamps; grep exit: 0822/0818 resp
+08:24:51 step 6 EXIT 0 production DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted-prod0; own PDF-RAISE10-U7-ravi-R23 test SUBMITTED; RAISE10-noema-R23 DONE; FRESH-CHECK-noema-R42 DONE; 0822+0818 resp exit: none
+08:25:02 step 7 DECIDE picked none caught up, no duplicate ask (A-849 covers resp exit:none class + resp-debt + own RAISE10 stamp); actions carry review/stamp/repair to PART B
+08:25:30 step 8 RUN python3 plans/context/jobcommit.py TLDR-P0824 "Production wakeup 0824 picked none caught up" --files plans/hq/lane_wakeup/Production/20261218-0824.md plans/hq/lane_wakeup/Production/20261218-0824.session.log plans/hq/asks.jsonl --author ravi
+08:25:29 step 8 EXIT 0 QUEUED TLDR-P0824 catalog/done rowless 3 files depth 5

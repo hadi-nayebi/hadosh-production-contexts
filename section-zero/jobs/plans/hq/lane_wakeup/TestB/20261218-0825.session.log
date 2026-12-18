@@ -1,0 +1,11 @@
+session_id: 4e4b2946-872f-4161-88fb-c1f1162073a8
+08:26:02 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev TLDR/resp 0824
+08:26:09 step 1 EXIT 0 FETCH_HEAD above prev 0824 picked-none resp present
+08:26:13 step 2 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+08:26:14 step 2 EXIT 0 asks seen/open/lens above
+08:26:20 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0825 --side ravi --claim
+08:26:55 step 3 EXIT 4 NONE claimable 5 UNIT-PDF lead-only 1 side-noema 1 own-side SUBMITTED
+08:26:55 DECIDE picked none repeat A-720/A-37 no new ask for repeat lens production
+08:26:55 step 4 RUN write TLDR 20261218-0825.md + jobcommit TLDR-B0825
+08:26:55 step 4 EXIT 0 TLDR written
+08:26:55 step 5 RUN python3 plans/context/jobcommit.py TLDR-B0825 picked-none --files plans/hq/lane_wakeup/TestB/20261218-0825.md plans/hq/lane_wakeup/TestB/20261218-0825.session.log --author ravi
