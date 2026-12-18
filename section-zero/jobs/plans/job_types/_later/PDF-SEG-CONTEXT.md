@@ -14,3 +14,4 @@ Format: `- [L×I=score] class · why · source` then the finding text.
 
 objective round stale on context REG mints L×I=6
 cite sha truncation | L×I=6
+- standards-claim subset diverges same input, type sets no floor for which standards claims a pack must carry | L×I=6
