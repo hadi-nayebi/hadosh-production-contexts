@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U9-ravi-R20
 type_version: 10
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R20 PDF-RAISE10 v10 (accept_output false): raise unit-09 V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf (sha256 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71,
   PatrickHand-only) honestly by >= min(pdf_raise_min 5, 79 - work) = 2 using consolidation plans/context/units/unit-09/consolidation_v3.json (gate work 77.0 excl reserved fresh_check/approval, id+unit bearing,
@@ -195,8 +195,15 @@ critique:
   verdict: clean
   note: 'pass1 TLDR-0525m mint-stream, 2 critique iterations: iteration1 caught clone sha-remap chain corrupting source pin (U8 template) + C54 video_json pin pair missing; delete+remint both copies with exact source pins + video_json_sha git-blob form. R20 = RAISE10 U9 cap-landing remint of invalidated R10 (REG5+absent LEGIBILITY R20) on REG6 77d63727, consolidation_v3 work77 headroom2 comic-partial, LEGIBILITY R38 pass fail0 bound, deps DONE, identical objective/source/scope/input_sha cead41b4 both sides, pri8, targets side-disjoint absent, neighbours.txt both, skill_sha a3dd52ee, mint_critique audit p0 clean both. Pass2 owed noema before CLAIMABLE.'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next0435
+  at: '2026-12-18T10:46:10+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted CLEAN: PDF-RAISE10-U9-ravi-R20 pri8 v10 ravi-minted; identical input_sha cead41b4b462 both copies same objective/source/scope, source pins 8/8 oid exact fresh (STANDARDS.draft 0223e06e current, neighbours ASSEMBLE U8/U10 REG6), deps ASSEMBLE-U9-ravi-REG6 DONE + LEGIBILITY-U9-ravi-R38 DONE pass fail_count 0 bound 77d63727, consolidation_v3 id+unit bearing, deliverable score --source-consolidation-sha cfd9d64d equals sha256 of pinned consolidation_v3 both copies, chain_makers filled, targets side-disjoint absent fresh (neighbours.txt minted both), held_on empty, no MISSING, skill_sha a3dd52eed574 injected-body verified recomputed equal both copies, pass1 clean; PENDING->CLAIMABLE'
+  side: noema
 history:
 - 2026-12-18T10:41:31+00:00 PLANNED->PENDING minted
+- 2026-12-18T10:46:10+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0435
 held_since: ''
 ---
 
