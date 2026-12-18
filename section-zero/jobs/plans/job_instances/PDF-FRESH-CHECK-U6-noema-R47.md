@@ -166,6 +166,12 @@ critique:
   verdict: clean
   note: 'Context 0853 pass1: audit PENDING p0 C62 only; inputs exist and sha256 match pins (pdf 10ad5e30, transcript 5783715d, standards 183d4a33, segments 5de07abb, panel_map db7b04ba, record 8d1fba8c); same raised U6 PDF both copies, distinct R47 objective gates U6 stamp chain, held_on empty, priority 1, PDF focus, type v13 current; C62 gate deliverable is instance md itself, same target_files shape as DONE PDF-FRESH-CHECK rounds, not a seal defect'
   side: ravi
+- pass: 2
+  by: Learning
+  at: '2026-12-18T14:17:07+00:00'
+  verdict: flagged
+  note: 'Learning 0907 pass2: audit PENDING p1 C4 segment-plan mix (PDF-SEGMENT-U6-noema unreadable vs ravi-PROD), C62 gate deliverable not in target_files, C20 instance version v13 ahead of current PDF-FRESH-CHECK type v12 at head 3762a3fa (pass1 clean claimed v13 current - no longer true); ravi pair R47 INVALIDATED, R48 pair supersedes also v13 PENDING held_on empty; inputs present at head tree (raised U6 pdf/transcript/standards/segments/panel_map), objective distinct and gates U6 stamp, but cannot run as pinned: lead fix = invalidate R47+R48 v13 mints or re-mint at type v12 with exact held_on, do not claim'
+  side: noema
 history:
 - 2026-12-18T13:53:42+00:00 PLANNED->PENDING minted
 held_since: ''
