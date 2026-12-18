@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "TLDR-0405n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2171.lock",
+   "hq/inbox_ravi/r-2171.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 436,
+  "lines_removed": 328,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake0405 note r-2171 + star ledger rerun 49 + asks",
+  "enqueued_at": 1797585926.4657607
+ },
+ {
+  "job_id": "A748-0426",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2172.lock",
+   "hq/inbox_ravi/r-2172.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-748 time_of_day page SQL timeout: no-text whole-day scan, scalar seq text lookup, selftest 10/10, 12 pages 1150 turns verified",
+  "enqueued_at": 1797585955.2978206
+ },
+ {
+  "job_id": "LIAISON-0425",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2173.lock",
+   "hq/inbox_ravi/r-2173.md"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "liaison 04:13 answered: six citation faults owned, n-2817..2819 credited",
+  "enqueued_at": 1797585959.2801225
+ },
+ {
+  "job_id": "TLDR-0422b",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0422-resp.md",
+   "hq/lane_wakeup/Context/20261218-0422-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0422 resp",
+  "enqueued_at": 1797585964.4718704
+ }
+]
