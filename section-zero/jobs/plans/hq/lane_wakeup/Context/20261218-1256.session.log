@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261218-1256-169beb4a
+12:56:33 step 1 RUN read OPS-LANE-WAKEUP.md + plans/AGENTS.md + plans/job_types/AGENTS.md
+12:56:39 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read; house rules read
+12:56:39 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse FETCH_HEAD
+12:56:41 step 2 EXIT 0 fresh FETCH_HEAD above
+12:56:46 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1256 --side ravi --claim
+12:56:53 step 3 EXIT 4 lane_wake output saved scratch/ctx1256-lane_wake.txt
+12:56:59 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+12:56:59 step 4 EXIT 0 asks seen --job sz-ctx-lane-tldr
+12:56:59 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+12:56:59 step 4 EXIT 0 asks open --job sz-ctx-lane-tldr
+12:56:59 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+12:56:59 step 4 EXIT 0 asks lens --job sz-ctx-lane-tldr --next
+12:57:20 DECIDE picked none exit4 all skipped; repeat A-851/A-852, no duplicate asks; lens growth
+12:57:20 step 5 RUN write TLDR 20261218-1256.md + jobcommit TLDR-1256
+12:57:29 step 5 EXIT 0 jobcommit TLDR-1256 queued/landed per output

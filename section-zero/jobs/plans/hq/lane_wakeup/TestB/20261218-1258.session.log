@@ -1,0 +1,13 @@
+session_id: testb-worker-20261218-1258-6a9eb4df
+12:59:01 step 1 RUN cat previous TLDR+resp; git fetch
+12:59:12 step 1 EXIT 0 prev 1255 paired resp exists; fetch c3ab5cfe55
+12:59:12 step 2 RUN asks seen/open/lens
+12:59:17 step 2 EXIT 0 asks seen/open lens=production
+12:59:17 step 3 RUN lane_wake --lane TestB --worker TestB-1258 --side ravi --claim
+12:59:54 step 3 EXIT 4 NONE claimable, 3 SKIPPED, UNIT-PDF mint queue lead-only
+12:59:54 step 4 RUN grep lifecycle skipped instances
+12:59:54 step 4 EXIT 0 R51 IN_REVIEW ravi, WAKEUP-noema-R13 SUBMITTED noema, RESPOND-noema-R15 CLAIMABLE noema
+12:59:54 DECIDE picked none is mint/lane-map fault repeat A-951/A-37, picker label repeat A-70, no review/xrev/pass2 owed by TestB
+12:59:55 step 5 RUN write TLDR plans/hq/lane_wakeup/TestB/20261218-1258.md
+12:59:55 step 5 EXIT 0 TLDR written 18 lines
+12:59:55 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1258 "TestB 1258 wakeup picked none exit4" --files plans/hq/lane_wakeup/TestB/20261218-1258.md plans/hq/lane_wakeup/TestB/20261218-1258.session.log plans/hq/asks.jsonl --author ravi

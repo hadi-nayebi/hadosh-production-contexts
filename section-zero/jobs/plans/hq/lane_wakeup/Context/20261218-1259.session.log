@@ -1,0 +1,24 @@
+session_id: ctx-worker-20261218-1259-84b03b0a
+12:59:38 step 1 RUN read OPS-LANE-WAKEUP.md v15 + plans/AGENTS.md + plans/job_types/AGENTS.md + previous TLDR 20261218-1256
+12:59:38 step 1 EXIT 0 type v15 and house rules read; previous picked none exit4
+12:59:38 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse FETCH_HEAD
+12:59:39 step 2 EXIT 0 fresh FETCH_HEAD recorded above
+12:59:44 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1259 --side ravi --claim
+12:59:57 step 3 EXIT 4 lane_wake output in scratch ctx-1259-lane_wake.txt
+13:00:04 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open --job sz-ctx-lane-tldr; lens --job sz-ctx-lane-tldr --next
+13:00:05 step 4 EXIT 0 asks seen/open/lens run, open list in scratch
+13:00:14 step 5 RUN extract open ask ids; git ls-tree FETCH_HEAD Context 1256 TLDR in repo mirror
+13:00:15 step 5 EXIT 0 open ids extracted; 1256 presence checked in FETCH_HEAD
+13:00:21 step 6 RUN parse open ask ids from line starts; check 1256 TLDR path in FETCH_HEAD tree
+13:00:22 step 6 EXIT 0 ask ids parsed from line starts; 1256 tree presence checked
+13:00:38 DECIDE picked none exit4 same skipped set as 1256; repeat A-851/A-852, no duplicate asks; resp-debt 6 carried as finding
+13:00:38 step 7 RUN write TLDR plans/hq/lane_wakeup/Context/20261218-1259.md from lane_wake + asks outputs
+13:00:39 step 7 EXIT 0 TLDR written, 132 open ask ids on warning line
+13:00:45 step 8 RUN OPS-LANE-WAKEUP v15 deliverable-1 check on 20261218-1259.md
+13:00:45 step 8 EXIT 1 deliverable-1 check on TLDR
+13:01:01 step 8 RUN OPS-LANE-WAKEUP v15 deliverable-1 check via yaml front matter on 20261218-1259.md (retry after json parse fail in extraction, not TLDR)
+13:01:02 step 8 EXIT 0 deliverable-1 check on TLDR
+13:01:11 step 8 RUN fix TLDR session RUN count to 11 and own/wall 4 min; rerun deliverable-1 check
+13:01:12 step 8 EXIT 0 TLDR counts fixed, deliverable-1 check rerun
+13:01:16 step 9 RUN python3 plans/context/jobcommit.py TLDR-1259 "Context wakeup 1259 picked none exit4" --files plans/hq/lane_wakeup/Context/20261218-1259.md plans/hq/lane_wakeup/Context/20261218-1259.session.log --author ravi
+13:01:21 step 9 EXIT 0 jobcommit TLDR-1259 queued

@@ -1,0 +1,12 @@
+session_id: prod-worker-20261218-1259-a1
+13:00:06 step 1 RUN git fetch muse/sz-jobs + read prev 1257/1255-resp
+13:00:06 step 1 EXIT 0 fresh 3ff94c6b4f34, prev picked none exit4, resp-debt 3
+13:00:06 step 2 RUN asks seen/open/lens
+13:00:13 step 2 EXIT 0 asks seen/open 180 open A-123..A-949, lens production
+13:00:13 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1300 --side ravi --run-kind production --claim
+13:01:05 step 3 EXIT 4 NONE claimable, skipped OPS-LANE-RESPOND-noema-R15 side noema != ravi, ESCALATION resp-debt debt=3 oldest 20261218-0110
+13:01:05 step 4 RUN census production instances + fresh git check
+13:01:05 step 4 EXIT 0 production DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted0; fresh 3ff94c6b4f34, 125x wakes not at fresh head
+13:01:05 DECIDE picked none, production caught up, no MINT ask, A-949 already open not reworded
+13:01:05 step 5 RUN write TLDR 20261218-1259.md + jobcommit TLDR-P1259
+13:01:05 step 5 EXIT 0 TLDR written

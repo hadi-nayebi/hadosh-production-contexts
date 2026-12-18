@@ -1,0 +1,37 @@
+session_id: prod-worker-20261218-1255-5631
+12:55:55 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+12:55:58 step 1 EXIT 0 
+12:55:58 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+12:55:58 step 2 EXIT 0 seen 
+12:55:58 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+12:55:59 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+12:55:59 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+12:55:59 step 4 EXIT 0 allocation 
+12:55:59 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1255 --side ravi --run-kind production --claim
+12:56:09 step 5 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked 
+12:56:16 step 6 RUN git -C /home/hatch/workspace/section-zero/repo rev-parse --short=10 FETCH_HEAD
+12:56:16 step 6 EXIT 128 fatal: Needed a single revision 
+12:56:16 step 7 RUN python3 -c 
+import glob,re,collections
+c=collections.Counter(); rows=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read(); fm=t.split('---')[1] if t.startswith('---') else ''
+ g=lambda k:(re.search(rf'^{k}: (.+)$',fm,re.M) or [None,''])[1].strip().strip(chr(34)+chr(39))
+ rk,lc=g('run_kind'),g('lifecycle')
+ if rk=='production': c[lc]+=1
+ if lc in ('SUBMITTED','IN_REVIEW','CLAIMABLE','PENDING','CLAIMED','BLOCKED'): rows.append((lc,rk,g('instance_id'),g('side'),g('claimed_by')))
+print('production',dict(c))
+for r in sorted(rows): print(r)
+
+12:56:20 step 7 EXIT 0 production {'DONE': 266, 'REJECTED': 5, 'INVALIDATED': 10, 'HELD': 37, 'CANCELLED': 5} ('CLAIMABLE', 'test', 'OPS-LANE-RESPOND-noema-R15', 'noema', '') ('IN_REVIEW', 'test', 'PDF-LEGIBILITY-U10-ravi-R51', 'ravi', 'TestB-1249') ('PENDING', 'test', 'OP
+12:56:20 step 8 RUN git -C /home/hatch/workspace/section-zero/repo ls-tree --name-only FETCH_HEAD section-zero/jobs/plans/hq/lane_wakeup/Production/
+12:56:20 step 8 EXIT 128 fatal: Not a valid object name FETCH_HEAD 
+12:56:27 step 9 RUN git -C /home/hatch/workspace/section-zero/repo branch -a
+12:56:27 step 9 EXIT 0 * main   remotes/audit/szjobs   remotes/origin/HEAD -> origin/main   remotes/origin/main   remotes/origin/muse/section-zero-polish   remotes/origin/muse/sz-jobs   remotes/origin/muse/sz-next   remotes/origin/sz-jobs-fixB   remotes/pdffocus/head   rem
+12:56:27 step 10 RUN git -C /home/hatch/workspace/section-zero/repo log --oneline -3 origin/muse/sz-jobs
+12:56:27 step 10 EXIT 0 e84b57d5f2 ASSET-PLAN-U3-noema-R1 BLOCKED step 5 plan_check claimed_head git binding; Execute 1237 TLDR 53d0cfcf0b batch 12:46:38: 3 jobs (+225 -0 lines, 7 files) c91553372e PDF-ASSEMBLE-U8-noema-R5 lane TLDR Forward 1233 
+12:56:38 step 11 RUN git ls-tree fresh Production125x + R51/R15 instances
+12:56:39 step 11 EXIT 0 fresh e84b57d5f2 checked
+12:56:56 DECIDE picked none exit4, production caught up, no ravi xrev/pass2 stampable, A-949 already open not reworded
+12:56:56 step 12 RUN python3 plans/context/jobcommit.py TLDR-P1255 wake --files TLDR log asks
+12:57:04 step 12 EXIT 0 jobcommit TLDR-P1255

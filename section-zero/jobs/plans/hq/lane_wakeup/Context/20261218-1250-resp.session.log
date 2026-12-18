@@ -1,0 +1,9 @@
+session_id: ctx-20261218-1250-agent
+18:23:00 step 1 RUN verify
+18:23:05 step 1 EXIT 0
+18:23:06 step 2 RUN gates
+18:23:15 step 2 EXIT 0 PASS
+18:23:16 step 3 RUN team hq jobcommit
+12:52:35 step 2 EXIT 0 lane_pair PASS lesson-exit OK side_review check 0
+12:52:35 step 3 RUN team_post end-of-run; HQ pointer already present ctx-lane-20261218-1250-resp adopted no duplicate; jobcommit resp
+12:52:42 step 3 EXIT 0 team_post context-20261218-1252-2 HQ adopted ctx-lane-20261218-1250-resp resp commit queued TLDR-1250

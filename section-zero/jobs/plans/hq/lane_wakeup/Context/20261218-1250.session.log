@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261218-1250-b6d907fa
+12:51:02 step 1 RUN git fetch repo muse/sz-jobs; asks seen/open/lens; read OPS-LANE-WAKEUP/RESPOND heads
+12:51:17 step 1 EXIT 0 asks seen/open132/lens truth; fetch exit128 shallow.lock held by another process, retry at verify
+12:51:17 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1250 --side ravi --claim
+12:51:52 step 2 EXIT 4 NONE claimable SKIPPED PDF-LEGIBILITY-U10-noema-R51 side, RESPOND-noema-R15 side, PDF-LEGIBILITY-U10-ravi-R51 own-side SUBMITTED xrev-only, WAKEUP-noema-R13 awaiting own side_review; mint-on-empty UNIT-PDF lead only; resp-debt 6 oldest 20261216-0944
+12:51:52 DECIDE picked none exit4, no review/xrev/pass2 offered to Context-ravi, MINIMAL TLDR, reuse A-851/A-852 no duplicate asks
+12:51:52 step 3 RUN write TLDR 20261218-1250.md
+12:51:52 step 3 EXIT 0 TLDR written, open asks 132
+12:51:52 step 4 RUN bound-line uniqueness check on TLDR
+12:51:56 step 4 EXIT 0 bound lines unique
+12:51:56 step 5 RUN python3 plans/context/jobcommit.py TLDR-1250 Context wakeup picked none --files TLDR session.log asks.jsonl --author ravi
+12:52:04 step 5 EXIT 0 QUEUED TLDR-1250 depth 3
