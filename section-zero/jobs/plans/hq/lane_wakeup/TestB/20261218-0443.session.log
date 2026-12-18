@@ -1,0 +1,20 @@
+session_id: TestB-20261218-0443-f67c8ae836
+04:44:49 step 1 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+04:44:49 step 1 EXIT 0 seen 
+04:44:49 step 2 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+04:44:50 step 2 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+04:44:56 step 3 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+04:44:56 step 3 EXIT 0 communication 
+04:44:56 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0443 --side ravi --claim
+04:45:10 step 4 EXIT 0 kill-scan undecided PDF-PANEL-IMAGE-U7S2P3-noema-REG1: side=noema scanner side=ravi past kill_at 2026-12-18T08:48:02+00:00 — owner side kills its own (r-1294) kill-scan undecided PDF-SEG-CONTEXT-U11
+04:45:52 step 5 RUN python3 /home/hatch/workspace/scratch/testb-0443-check1.py
+04:45:52 step 5 EXIT 0 plans/job_instances/PDF-LEGIBILITY-U9-noema-R38.md lifecycle: SUBMITTED claimed_by: noema-pipeline-next0315 side_review: MISSING type_version: 17 instance_id: PDF-LEGIBILITY-U9-noema-R38 plans/job_ins
+04:46:07 DECIDE scratch helper collision with another lane, switched to unique runlog-testb0443.sh; two failed check attempts exit127/126 not instance findings
+04:46:07 step 6 RUN python3 /home/hatch/workspace/scratch/testb-0443-deliv.py
+04:46:07 step 6 EXIT 0 n_checks 0 {'checklist_file': 'plans/job_instances/PDF-LEGIBILITY-U9-noema-R38/checklist.json', 'pdf_file': 'plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf', 'pdf_sha256': None, 'record_fil
+04:46:20 step 7 RUN python3 /home/hatch/workspace/scratch/testb-0443-deliv2.py
+04:46:21 step 7 EXIT 0 n 6 checklist exit 0 true  pdf_binding exit 0 OK pdf_sha full sha matches 77d63727fa60  render_width exit 0 400  render_set exit 0 4 [400, 400, 400, 400]  font_binding exit 0 ['PatrickHand-Regular'] t
+04:46:31 step 8 RUN python3 /home/hatch/workspace/scratch/testb-0443-owed.py
+04:46:31 step 8 EXIT 0 PDF-FRESH-CHECK-U8-noema-R39 lifecycle: SUBMITTED side_review MISSING PDF-SEG-CONTEXT-U11S6-noema-REG17 lifecycle: SUBMITTED side_review MISSING PDF-SEG-CONTEXT-U11S6-ravi-REG17 lifecycle: IN_REVIEW s
+04:46:52 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0443 TestB 0443 wakeup: R38 cross-review evidence 6/6, stamp blocked A-752 --files plans/hq/lane_wakeup/TestB/20261218-0443.md plans/hq/lane_wakeup/TestB/20261218-0443.session.log plans/hq/asks.jsonl --author ravi
+04:46:54 step 9 EXIT 0 2026-12-18 04:46:54 QUEUED TLDR-B0443 catalog/done (rowless): TestB 0443 wakeup: R38 cross-review evidence 6/6, stamp blocked A-752 (3 files, depth 2) 

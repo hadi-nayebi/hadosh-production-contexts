@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "TLDR-0444",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0444.md",
+   "hq/lane_wakeup/Context/20261218-0444.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 159,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wakeup 0444 cross-review evidence PDF-LEGIBILITY-U9-noema-R38",
+  "enqueued_at": 1797587205.3079078
+ },
+ {
+  "job_id": "TLDR-B0443",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0443.md",
+   "hq/lane_wakeup/TestB/20261218-0443.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0443 wakeup: R38 cross-review evidence 6/6, stamp blocked A-752",
+  "enqueued_at": 1797587214.4815037
+ },
+ {
+  "job_id": "MINT-PDF-RAISE10-U8-ravi-R17",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U8-ravi-R17.md"
+  ],
+  "deletes": [],
+  "lines_added": 223,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-RAISE10-U8-ravi-R17",
+  "enqueued_at": 1797587219.2797887
+ },
+ {
+  "job_id": "SWEEP-0447",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0444__context__0444.md",
+   "hq/team_ravi/testb-20261218-0444__testb__0444.md",
+   "plan/deviation_queue.json"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

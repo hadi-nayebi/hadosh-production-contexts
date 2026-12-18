@@ -1,6 +1,6 @@
 {
- "t": "2026-12-18T04:13-05:00",
- "source": "sz-deviation-top10 round 21; C416 DONE round20, C419 refill; deviation 295/454 before closure, 294/454 after; no new Noema list (n-2819 pipeline), order kept, r-2168",
+ "t": "2026-12-18T04:43-05:00",
+ "source": "round21 update; C037 DONE DEV-0413b 76576ab8a1, C219 refill, deviation 293/454, r-2175",
  "hadi_gated_excluded": [
   "C223",
   "C018"
@@ -9,7 +9,6 @@
   "C173",
   "C050",
   "C092",
-  "C037",
   "C165",
   "C172",
   "C413",
