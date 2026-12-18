@@ -1,0 +1,19 @@
+session_id: testb-worker-20261218-0931-9f3a
+09:31:43 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+09:32:09 step 1 EXIT 0 fresh head b3e7b74925
+09:32:09 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+09:32:09 step 2 EXIT 0 asks/lens
+09:32:09 step 2 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+09:32:09 step 2 EXIT 0 asks/lens
+09:32:09 step 2 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+09:32:09 step 2 EXIT 0 asks/lens
+09:32:18 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0931 --side ravi --claim
+09:32:24 step 3 EXIT 5 lane_wake output in scratch/testb-0931-lane_wake.txt
+09:32:30 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-FRESH-CHECK-U6-ravi-R48
+09:32:32 step 4 EXIT 0 audit
+09:32:51 step 5 RUN sha256sum sources + grep deps lifecycle + blind check
+09:33:47 step 5 EXIT 1 blind exit1 source leaks raise10 filename; 6/6 pins match, deps DONE
+09:33:47 step 6 RUN python3 plans/core/jobs/mint_critique.py record PDF-FRESH-CHECK-U6-ravi-R48 --pass 3 --by TestB --side ravi --fallback --verdict flagged --note <blind leak>
+09:33:47 step 6 EXIT 0 critique pass3 flagged recorded
+09:34:00 DECIDE verdict flagged not clean: blind check exit1 raise10 filename leak blocks runnable blind check despite pins/deps/pair clean
+09:34:32 step 7 RUN write TLDR 20261218-0931.md + jobcommit TLDR-B0931

@@ -1,0 +1,24 @@
+session_id: 5436bc3e-dde5-4dc7-8988-2655d65ef8df
+09:32:04 step 0 RUN date/uuid/ls previous Production wakeup files
+09:32:04 step 0 EXIT 0 stamp 20261218-0932; previous wake 20261218-0928 with resp
+DECIDE read OPS-LANE-WAKEUP v15, bounded_agent_jobs skill, MULTITASKING, plans AGENTS files before claim
+09:32:24 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+09:32:26 step 1 EXIT 0 fresh git fetched
+09:32:35 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0932 --side ravi --run-kind production --claim
+09:32:46 step 2 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+09:33:00 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+09:33:00 step 3 EXIT 0 asks seen 1 lines
+09:33:00 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+09:33:01 step 3 EXIT 0 asks open 139 lines
+09:33:01 step 3 RUN python3 plans/hq/asks.py lens --next --job sz-prod-lane-tldr
+09:33:01 step 3 EXIT 0 asks lens --next 1 lines
+09:33:12 step 4 RUN census asks open counts + production/test lifecycle census + fresh git ls-tree Production wake files
+09:33:13 step 4 EXIT 0 census done
+09:33:30 step 5 RUN inspect PENDING FRESH-CHECK + CLAIMED panel instance front matter; check 0928 resp shape
+09:33:30 step 5 EXIT 0 pending/pass2 inspected
+09:33:57 step 6 RUN asks.py add WORKER repair 0928 resp C407; growth lens check PIPELINE/star counts
+09:33:57 step 6 EXIT 0 ask added; growth lens checked
+09:34:35 step 7 RUN write TLDR 20261218-0932.md + shape check
+09:34:35 step 7 EXIT 0 TLDR written shape ok
+09:34:41 step 8 RUN python3 plans/context/jobcommit.py TLDR-P0932 wakeup --files TLDR session-log asks.jsonl --author ravi
+09:34:43 step 8 EXIT 0 jobcommit done
