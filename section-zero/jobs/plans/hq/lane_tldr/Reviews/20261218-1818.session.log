@@ -1,0 +1,6 @@
+session_id: Reviews-1818
+sync.py exit 0 head 2c9763ac8e4e3fcbdf84d95fe62721dfe03b4a47 core_remaining 4764 todo 10 fetched
+lane_wake.py --lane Reviews --worker Reviews-1818 --side noema --claim exit 4 NONE claimable (REG13-ravi CLAIM REFUSED Execute-1816 local ledger; REG13-noema own-side SUBMITTED skipped)
+empty_pick_choice critique queue [] exit 0; mint_critique audit REG13 pair + REG12-ravi exit 0 p2 clean
+jobs.all_inst census CLAIMABLE 1 SUBMITTED 1 PENDING 1 HELD 45 DONE 788
+DECIDE nothing claimable for reviewer; no duplicate claim; WAKEUP+log landed direct per pickup fix
