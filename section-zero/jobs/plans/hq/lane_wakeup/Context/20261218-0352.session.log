@@ -1,0 +1,39 @@
+session_id: ctx-worker-20261218-0352-f40cb365
+03:51:53 step 1 RUN ls lane_wakeup/Context + OPS-LANE-WAKEUP/RESPOND presence + date
+03:51:53 step 1 EXIT 0 type files present, latest wake 0341, stamp 20261218-0352
+03:52:22 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + rev-parse FETCH_HEAD
+03:52:22 step 2 EXIT 0 FETCH_HEAD 130c645894 batch 03:51:18
+03:52:30 step 3 RUN head 0341-resp.md + 0341.session.log (previous wake + response)
+03:52:30 step 3 EXIT 0 0341 resp present accept/pass lesson none, A-739/A-740 routed
+03:53:18 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+03:53:18 step 4 EXIT 0 seen recorded
+03:53:33 step 5 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; asks.py lens --next
+03:53:33 step 5 EXIT 0 open lines=116 lens=allocation
+03:53:33 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0352 --side ravi --claim
+03:53:43 step 6 EXIT 0 lane_wake output lines=11
+03:54:05 step 7 RUN read claim instructions file Context-0352-PDF-LEGIBILITY-U9-ravi-R38.md in full (572 lines)
+03:54:05 step 7 EXIT 0 objective U9 R38 reading-order aspect, 11 panels 4 pages, min_caption_px V43=9
+03:54:40 step 8 RUN read instance front matter + 6 HISTORY files heads
+03:54:40 step 8 EXIT 0 claimed_by Context-0352, panel_ids 11 silent S2:P5, history pass shapes noted
+03:55:25 step 9 RUN sha256sum+record+pdfinfo+pdffonts+pdftotext unit-09.pdf; Tf operator scan
+03:55:25 step 9 EXIT 0 sha matches pin, 4 pages A4 portrait 595.44pt, sole PatrickHand-Regular, Tf 12/13/22pt, reading order P1-P12 left-right top-bottom
+03:55:25 step 10 RUN pdftoppm -png -scale-to-x 400 -scale-to-y -1 unit-09.pdf render prefix
+03:55:27 step 10 EXIT 0 renders 1-4 at 400px, caption_px 8.06 normalised 21.77
+03:56:21 step 11 RUN read renders 2-3-4 at 400px (reading order aspect)
+03:56:21 step 11 EXIT 0 P1-P12 2x2 left-right top-bottom, captions under panels dark-on-white readable, page turns P4-P5/P8-P9 in order, silent P5 no caption
+03:56:32 step 12 RUN write checklist.json (11 pass V43 8.06@400) + submit.md fail_count 0 verdict pass
+03:56:32 step 12 EXIT 0 written
+03:56:32 step 13 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U9-ravi-R38
+03:56:33 step 13 EXIT 0 deliverable checks output in scratch
+03:56:45 step 14 RUN census instances lifecycle/side (streams) + resp-debt
+03:56:45 step 14 EXIT 0 census done
+03:57:11 step 15 RUN census redo full front matter
+03:57:11 step 15 EXIT 0 CLAIMABLE 3 noema, CLAIMED ravi R38+noema REG1, IN_REVIEW 1 ravi FRESH-CHECK-U8-R39, PENDING REG16 pair pass2 owed noema, SUBMITTED 0
+03:57:11 step 16 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U9-ravi-R38 --by Context-0352 --output checklist+submit+renders
+03:57:13 step 16 EXIT 0 seal output in scratch
+03:58:14 step 17 RUN write TLDR 20261218-0352.md with asks open verbatim + lens allocation
+03:58:14 step 17 EXIT 0 TLDR written
+03:58:35 step 18 RUN python3 plans/context/jobcommit.py TLDR-0352 wakeup --files TLDR session-log asks.jsonl --author ravi
+03:58:36 step 18 EXIT 35 jobcommit output in scratch
+03:58:48 step 19 RUN jobcommit TLDR-0352 retry with instance+deliverables+submit (refusal exit35 named missing files)
+03:58:49 step 19 EXIT 0 jobcommit retry output in scratch

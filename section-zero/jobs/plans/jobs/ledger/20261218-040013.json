@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "TLDR-0350",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0349 accept",
+  "enqueued_at": 1797584323.9035873
+ },
+ {
+  "job_id": "TLDR-0352a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S6-noema-REG17.md",
+   "job_instances/PDF-SEG-CONTEXT-U11S6-ravi-REG17.md",
+   "job_types/_claims/locks/PDF-SEG-CONTEXT.fix.v12.lock"
+  ],
+  "deletes": [],
+  "lines_added": 331,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint PDF-SEG-CONTEXT U11S6 REG17 pair pri13 pass1 clean, pass2 owed noema",
+  "enqueued_at": 1797584328.6721053
+ },
+ {
+  "job_id": "TLDR-0352",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0352.md",
+   "hq/lane_wakeup/Context/20261218-0352.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 173,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 0352 PDF-LEGIBILITY-U9-ravi-R38 submitted",
+  "enqueued_at": 1797584329.1798203
+ },
+ {
+  "job_id": "LIAISON-0359",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2166.lock",
+   "hq/inbox_ravi/r-2166.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-2166 answer n-2810..n-2813, A-738 citation faults owned",
+  "enqueued_at": 1797584373.9082577
+ }
+]
