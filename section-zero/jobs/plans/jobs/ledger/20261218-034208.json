@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "SPEC-0340a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 639,
+  "lines_removed": 634,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 295",
+  "enqueued_at": 1797583275.7816737
+ },
+ {
+  "job_id": "TLDR-0337",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0337.md",
+   "hq/lane_wakeup/Context/20261218-0337.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 146,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 0337 cross-review PDF-LEGIBILITY-U14-noema-R35 evidence 6/6",
+  "enqueued_at": 1797583279.9847856
+ },
+ {
+  "job_id": "SWEEP-0342",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0333-resp.md",
+   "hq/team_ravi/production-20261218-0339__production__0339.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

@@ -1,0 +1,14 @@
+session_id: ctx-worker-202612180337-106672
+03:38:20 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens + read OPS-LANE-WAKEUP v15
+03:38:24 step 1 EXIT 0 fetch+asks+lens saved
+03:38:34 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0337 --side ravi --claim
+03:38:44 step 2 EXIT 0 pick saved
+03:39:17 step 3 RUN read checklist/submit/partner + lifecycle
+03:39:17 step 3 EXIT 0 deliverables read
+03:39:36 step 4 RUN jobs.py run-checks PDF-LEGIBILITY-U14-noema-R35 + sha/fonts/renders
+03:39:37 step 4 EXIT 0 checks rerun
+03:40:37 step 5 RUN census streams + assemble TLDR from asks-open
+03:41:07 DECIDE cross-review evidence supports yes: 6/6 checks, sha/font/renders verified, partner identical verdicts; worker does not stamp
+03:41:07 step 5 EXIT 0 TLDR assembled
+03:41:19 step 6 RUN jobcommit TLDR-0337
+03:41:20 step 6 EXIT 0 queued TLDR-0337

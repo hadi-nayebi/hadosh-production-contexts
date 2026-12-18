@@ -4530,3 +4530,8 @@
 {"ev": "add", "id": "A-734", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "close A-730 with landed evidence and sweep open asks whose condition is already met, so repeated lines stop naming finished work", "evidence": "Production 0333: PDF-LEGIBILITY-U14 R35 pair p2 clean in mint_critique audit, ravi copy CLAIMED Context-0330, noema copy CLAIMABLE, yet A-730 still open asking noema pass2", "concept": "C418", "ts": "2026-12-18T08:38:03Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T08:38:23Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T08:38:23Z"}
+{"ev": "add", "id": "A-735", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "truth", "what": "Stars headline 48 both sources but bar shows +2 instance-only; reconcile ledger vs instances or label scope", "evidence": "draw 03:39 git bfb859f9c4 stars=48 graduated=9, p2 bar +2 instance-only; compute testing stars 48 both sources", "concept": "C237", "ts": "2026-12-18T08:40:29Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T08:40:46Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T08:40:47Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T08:41:06Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-18T08:41:07Z"}
