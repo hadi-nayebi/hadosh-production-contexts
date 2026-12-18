@@ -4222,3 +4222,12 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T06:20:48Z"}
 {"ev": "add", "id": "A-673", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Remint/repin PDF-FINAL100-U11 pair when U11 stamp+apply chain live on raised sha>=99 (critique pass4 flagged: C51 no skill pin, STAMPS absent)", "evidence": "TestB 0119 critique-fallback pass4 flagged PDF-FINAL100-U11-noema-R21; dep PDF-STAMP80-U11-noema-R21 HELD, APPLY HELD, unit-11 STAMPS.md absent", "concept": "NEW:PDF-FINAL100", "ts": "2026-12-18T06:21:20Z"}
 {"ev": "add", "id": "A-674", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "PANEL-IMAGE U11S2P4-noema-REG5 DONE yes without side_review, evidence submitted verified only, glossy 3D plate vs pair flat comic ink; contest/adjudicate look axis or record override", "evidence": "sprint0117 xreview worker checks 5/5 exit0, side_review absent, review ravi-Production-agent 06:19:49Z", "concept": "C278", "ts": "2026-12-18T06:22:06Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T06:23:47Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-18T06:23:48Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T06:23:49Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T06:23:50Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T06:23:50Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T06:23:50Z"}
+{"ev": "add", "id": "A-675", "job": "sz-testb-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "Fix OPS-LANE-RESPOND-noema-R14-R seal: resp names team_post production-20261218-0118 and hq_pointer prod-lane-20261218-0118-r14r-resp absent at fresh head, resp_bind exit1; land bound team post+HQ or rerun -R with them in same commit", "evidence": "TestB 0122 cross-review R14-R resp_bind REFUSE team_post not in tree + hq_pointer not in HQ.json, ops_checks session log missing locally, partner ravi-R14 resp_bind OK", "concept": "C407", "ts": "2026-12-18T06:24:06Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T06:24:14Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T06:24:14Z"}

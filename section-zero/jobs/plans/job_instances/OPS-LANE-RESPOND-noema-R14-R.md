@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R14-R
 type_version: 15
-lifecycle: SUBMITTED
+lifecycle: REJECTED
 held_on: ''
 objective: 'Test round R14 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered Production wakeup report 20261218-0015 (picked-none shape: lane_wake exit 5, no production claimable, critique
   pass-2 fallback flagged PDF-FINAL100-U11-noema-R21; never responded, no -resp beside it at mint) (report plans/hq/lane_wakeup/Production/20261218-0015.md, written by the Production lane wakeup cron, no
@@ -154,6 +154,8 @@ history:
 - 2026-12-18T06:14:09+00:00 CLAIMABLE->CLAIMED by Learning-0107
 - 2026-12-18T06:20:51+00:00 CLAIMED->RUNNING
 - 2026-12-18T06:20:51+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-resp.md
+- 2026-12-18T06:25:02+00:00 SUBMITTED->IN_REVIEW by ravi-TestB-agent
+- 2026-12-18T06:25:02+00:00 IN_REVIEW->REJECTED resp_bind exit1 team_post HQ absent
 claimed_by: Learning-0107
 claimed_at: '2026-12-18T06:14:09+00:00'
 kill_at: '2026-12-18T06:34:09+00:00'
@@ -162,6 +164,13 @@ step_stamps_missing: true
 done_at: '2026-12-18T06:20:51+00:00'
 own_minutes: 6.7
 seal_output: plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-resp.md
+reviewed_at: '2026-12-18T06:25:02+00:00'
+review_wait_minutes: 4.2
+review:
+  by: ravi-TestB-agent
+  verdict: 'no'
+  evidence: resp_bind exit1 team_post HQ absent
+  at: '2026-12-18T06:25:02+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

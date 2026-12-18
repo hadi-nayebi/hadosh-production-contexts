@@ -1,0 +1,104 @@
+[
+ {
+  "job_id": "TLDR-B0122",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0122.md",
+   "hq/lane_wakeup/TestB/20261218-0122.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 123,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "cross-review OPS-LANE-RESPOND-noema-R14-R verdict-no evidence",
+  "enqueued_at": 1797575074.8516064
+ },
+ {
+  "job_id": "TLDR-P0123",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0123.md",
+   "hq/lane_wakeup/Production/20261218-0123.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0123 picked none caught up xrev R14-R owed",
+  "enqueued_at": 1797575078.2463708
+ },
+ {
+  "job_id": "ENG-review-06250313",
+  "author": "noema",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R14-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: OPS-LANE-RESPOND-noema-R14-R",
+  "enqueued_at": 1797575103.8468966
+ },
+ {
+  "job_id": "TLDR-0122",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0122.md",
+   "hq/lane_wakeup/Context/20261218-0122.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 162,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0122 cross-review OPS-LANE-RESPOND-noema-R14-R verdict-no evidence checks 3/5",
+  "enqueued_at": 1797575105.226507
+ },
+ {
+  "job_id": "TLDR-0123",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0122-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0122-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0122 blocked",
+  "enqueued_at": 1797575105.7384298
+ },
+ {
+  "job_id": "SWEEP-0125",
+  "author": "ravi",
+  "files": [
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

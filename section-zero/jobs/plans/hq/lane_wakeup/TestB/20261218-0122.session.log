@@ -1,0 +1,18 @@
+session_id: 74d3a120-3f6d-4f2d-91f0-b1ff0f0c5bee
+01:23:00 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP + previous TLDR/resp
+01:23:02 step 1 EXIT 0 fetch done, prev pair exists
+01:23:02 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0122 --side ravi --claim
+01:23:12 step 2 EXIT 0 REVIEW OPS-LANE-RESPOND-noema-R14-R cross-review fallback
+01:23:12 step 3 RUN read instance+partner+type+input TLDR+deliverable resp
+01:23:22 step 3 EXIT 0 instance SUBMITTED Learning-0107, resp+partner+TLDR read, both accept/pass/none
+01:23:22 step 4 RUN deliverable checks ops_checks+lesson+resp_bind+side_review
+01:23:48 step 4 EXIT 1 ops_checks+resp_bind fail (missing log locally, team_post/HQ absent), lesson+side_review exit 0
+01:23:48 step 5 RUN fresh-git verify team_post/HQ/session-log at FETCH_HEAD + asks seen/open/lens
+01:24:06 step 5 EXIT 0 fresh head has resp+log 071d481435 no team_post/HQ, asks open 79 lens production
+01:24:06 step 6 RUN asks.py add NOEMA resp team_post/HQ missing R14-R
+01:24:28 step 6 EXIT 0 ask A-675 added
+01:24:28 DECIDE verdict no evidence: resp_bind fail team_post/HQ absent fresh head, partner OK; worker does not stamp
+01:24:28 step 7 RUN write TLDR 20261218-0122.md with open asks + lens + A-675
+01:24:28 step 7 EXIT 0 TLDR written
+01:24:33 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0122 cross-review OPS-LANE-RESPOND-noema-R14-R verdict-no evidence --files TLDR session-log asks.jsonl --author ravi
+01:24:34 step 8 EXIT 0 jobcommit queued TLDR-B0122

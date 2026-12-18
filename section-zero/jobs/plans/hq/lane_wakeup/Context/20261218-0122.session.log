@@ -1,0 +1,40 @@
+session_id: 697a6ccc-0dbf-4754-9a2d-1d43e81368c6
+01:22:37 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+01:22:39 step 1 EXIT 0 
+01:22:39 step 2 RUN git -C /home/hatch/workspace/section-zero/repo rev-parse --short FETCH_HEAD
+01:22:39 step 2 EXIT 0 808651c05e 
+01:22:45 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0122 --side ravi --claim
+01:22:51 step 3 EXIT 0 kill-scan undecided PDF-SEG-DRAFT-U4S1-noema-CAL2: side=noema scanner side=ravi past kill_at 2026-12-18T06:18:38+00:00 — owner side kills its own (r-1294) [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context deb
+01:22:56 step 4 RUN sed instance+deliverable+partner+input heads
+01:22:56 step 4 EXIT 0 lines=164
+01:23:03 step 5 RUN ls partner + claimed_by + deliverable check extract
+01:23:03 step 5 EXIT 1 plans/job_instances/OPS-LANE-RESPOND-noema-R14-R.md plans/job_instances/OPS-LANE-RESPOND-noema-R14.md plans/job_instances/OPS-LANE-RESPOND-ravi-R14.md plans/job_instances/OPS-LANE-RESPOND-noema-R14-R.md:lifecycle: SUBMITTED plans/job_instances/OPS-LANE-RESPOND-noema-R14-R.md:maker_run: noema-pipelin
+01:23:10 step 6 RUN python3 plans/core/jobs/ops_checks.py lane-pair plans/hq/lane_wakeup/Production/20261218-0015.md --resp plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-resp.md
+01:23:10 step 6 EXIT 1 REFUSED: agent session log plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-resp.session.log missing or empty 
+01:23:10 step 7 RUN python3 plans/core/jobs/lesson_exit_check.py plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-resp.md
+01:23:10 step 7 EXIT 0 lesson-exit OK 
+01:23:10 step 8 RUN python3 plans/core/jobs/resp_bind_check.py plans/hq/lane_wakeup/Production/20261218-0015.md plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-resp.md
+01:23:10 step 8 EXIT 1 REFUSE resp session log does not resolve (fail-closed, A-253): 'learning-0107-agent-r14r plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-resp.session.log' REFUSE team_post file plans/hq/team_ravi/production-20261218-0118__production__
+01:23:10 step 9 RUN python3 plans/core/jobs/side_review.py check plans/hq/lane_wakeup/Production/20261218-0015.md plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-resp.md
+01:23:10 step 9 EXIT 0 
+01:23:18 step 10 RUN git ls-tree FETCH_HEAD resp/session/team paths + inline bound-lines check
+01:23:18 step 10 EXIT 0 fatal: Not a valid object name FETCH_HEAD ls-tree exit 128 picked exact True commit exact ['queued TLDR-P0015'] ['queued TLDR-P0015'] a-lines ['a1: done queued RESP-Learning-0107', 'a2: done queued RESP-Learning-0107', 'a3: done queued RESP-Learning-0107'] decision/flow/exit/lesson ['decision: accep
+01:23:27 step 11 RUN git show --stat 071d481435 + ls-tree FETCH_HEAD section-zero paths
+01:23:29 step 11 EXIT 0 071d481435 OPS-LANE-RESPOND-noema-R14-R lane response Production 0118 accept/pass RESP-Learning-0107  .../TEST-OPS-LANE-RESPOND-noema-R14-resp.md        | 24 +++++++++++-----------  ...EST-OPS-LANE-RESPOND-noema-R14-resp.session.log |  9 ++++----  .../job_instances/OPS-LANE-RESPOND-noema-R14-R.md  |
+01:23:34 step 12 RUN resp_bind_check --landed + git grep HQ pointer FETCH_HEAD
+01:23:36 step 12 EXIT 0 REFUSE resp session log does not resolve (fail-closed, A-253): 'learning-0107-agent-r14r plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-resp.session.log' REFUSE a1 done RESP-Learning-0107 has no job_id entry in plans/jobs/ledger (queued never landed, or fake id) REFUSE a2 done RESP-
+01:23:41 step 13 RUN fetch + origin/muse/sz-jobs tree grep team/hq/session
+01:23:44 step 13 EXIT 0 e84b57d5f2 hq grep exit 1 
+01:24:07 step 14 RUN cat partner resp + find session/team files
+01:24:08 step 14 EXIT 0 [LANE RESPONSE] Production 0105 re: 20261218-0015 picked: none — lane_wake exit 5, no production claimable, CRITIQUE-FALLBACK pass 2 on PDF-FINAL100-U11-noema-R21 flagged; production caught up → graduation is the bottleneck tldr_commit: queued TL
+01:24:13 step 15 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+01:24:14 step 15 EXIT 0 lines=1
+01:24:14 step 16 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+01:24:14 step 16 EXIT 0 lines=105
+01:24:14 step 17 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+01:24:14 step 17 EXIT 0 lines=1
+01:24:38 step 18 RUN recheck session/team/hq presence + lane-pair/resp_bind
+01:24:39 step 18 EXIT 0 ls: cannot access 'plans/hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-resp.session.log': No such file or directory ls: cannot access 'plans/hq/team_ravi/production-20261218-0118__production__0118.md': No such file or directory 0 REFUSED: agent session log plans/hq/lane_wakeup/Production
+01:24:58 DECIDE verdict evidence no: checks 3/5, lane-pair+resp_bind exit 1 on missing session log/team_post/hq_pointer in tree, a2 done overclaims owed reviews; worker does not stamp, agent stamps no
+01:25:04 step 19 RUN python3 plans/context/jobcommit.py TLDR-0122 Context 0122 cross-review OPS-LANE-RESPOND-noema-R14-R verdict-no evidence checks 3/5 --files plans/hq/lane_wakeup/Context/20261218-0122.md plans/hq/lane_wakeup/Context/20261218-0122.session.log plans/hq/asks.jsonl --author ravi
+01:25:05 step 19 EXIT 0 2026-12-18 01:25:05 QUEUED TLDR-0122 catalog/done (rowless): Context 0122 cross-review OPS-LANE-RESPOND-noema-R14-R verdict-no evidence checks 3/5 (3 files, depth 4) 
