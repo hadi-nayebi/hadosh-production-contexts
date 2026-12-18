@@ -3899,3 +3899,6 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T03:04:58Z"}
 {"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T03:05:00Z"}
 {"ev": "lens", "job": "sz-dashboard-30min", "resp": "allocation", "ts": "2026-12-18T03:05:01Z"}
+{"ev": "add", "id": "A-604", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "allocation", "what": "S2 worsened: 0 stars in 3h, 10 blocked oldest 317m, picked fell 23 to 11/60m claimable r2/n2; unblock oldest FRESH/LANE-RESPOND rounds in parallel, cross-review same wake", "evidence": "compute 22:01 fresh git 02240b495 stars 45=45 graduated 8/101, S2 red 0 stars/3h blocked 10 oldest 317m, funnel picked 11/60m run 5 review 2", "concept": "C236", "ts": "2026-12-18T03:06:13Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T03:06:14Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T03:06:14Z"}

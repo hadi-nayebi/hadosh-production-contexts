@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-2202",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2202.md",
+   "hq/lane_wakeup/Context/20261217-2202.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 132,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup picked none exit5 critique misrouted",
+  "enqueued_at": 1797563127.559043
+ },
+ {
+  "job_id": "SWEEP-2206",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
