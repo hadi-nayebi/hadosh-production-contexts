@@ -1,0 +1,2 @@
+instance: PDF-SEG-CONTEXT-U11S5-noema-REG16
+result: context pack for unit-11 S5 penultimate segment panels P12/P13 beats B098/B098.1/B098.2 consolidated on P13, carry_in from S4 direction-built-from-pieces, exactly one Purpose claim, every claim cited at head sha, standards line equals minted T1-T4 V1-V44 set; pdf_checks context purpose-count checks pass locally (cite root unprovisioned on this VM, cites verified against git head blob oids)

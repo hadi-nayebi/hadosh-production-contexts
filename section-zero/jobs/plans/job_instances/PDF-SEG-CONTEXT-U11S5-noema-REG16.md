@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S5-noema-REG16
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG16 (graduated PDF-SEG-CONTEXT re-tested at the current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-11 S5 (panels P12,P13; beats B098 | B098.1+B098.2 consolidated on P13) from DONE PDF-SEGMENT-U11-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-11 S5 (earlier unit-11: S3
@@ -105,10 +105,11 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: noema-pipeline-next0400
+claimed_at: '2026-12-18T10:14:59+00:00'
+done_at: '2026-12-18T10:14:59+00:00'
+own_minutes: 7
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U11S5-noema-REG16/context_pack.md
 attempts: 1
 writer: Noema
 reviewer_writer: Ravi
@@ -160,9 +161,11 @@ history:
 - 2026-12-18T08:58:11+00:00 CLAIMABLE->CLAIMED by Forward-0355
 - '2026-12-18T10:08:09+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next0390 first kill past kill_at, claimer Forward-0355 no seal, context_pack/submit absent fresh head, never merge partial; cause claim-without-execution-session inside 20min kill window (pair ravi REG16 DONE same input, type/input not fault); change reactivate next unit attempts+1 claim fields cleared different worker claims oldest-ready'
 - '2026-12-18T10:12:27+00:00 KILLED->CLAIMABLE inputs ready reactivate noema-pipeline-next0395 attempts 0->1 claim fields cleared, pair PDF-SEG-CONTEXT-U11S5-ravi-REG16 DONE identical input_sha 421b0205, source pins segments 633a678c transcript c3276094 oid exact fresh STANDARDS.draft volatile repin 639904e5->0223e06ee19c, skill_sha 80910dfc injected-body verified recomputed equal both copies, targets absent fresh; change different worker executes same-wake next unit, never merge partial (first kill expired claim Forward-0355, no seal)'
-maker_run: ''
+- 2026-12-18T10:14:59+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0400 pri12
+- 2026-12-18T10:14:59+00:00 CLAIMED->SUBMITTED context pack unit-11 S5 P12/P13 B098/B098.1/B098.2 consolidated P13 purpose1 cites head sha standards T1-T4 V1-V44 pdf_checks context clean except cite root unprovisioned note PASS skill injected-body verified
+maker_run: noema-pipeline-next0400
 held_since: ''
-claimed_head: ''
+claimed_head: fb995b681529e4108972cfede8a4e095b2db2393
 kill_at: ''
 ---
 # PDF-SEG-CONTEXT — Segment context pack
