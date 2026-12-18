@@ -1,0 +1,23 @@
+session_id: 4ac722f0-6f6a-43b0-9940-5c91031b1bc7
+06:19:56 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:19:58 step 1 EXIT 0 git fetch done
+06:19:58 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+06:20:03 step 2 EXIT 0 OPS-LANE-WAKEUP v15 read
+06:20:03 step 3 RUN cat plans/hq/lane_wakeup/TestB/20261218-0617.md; ls resp
+06:20:03 step 3 EXIT 0 previous wake read, resp missing if listed absent
+06:20:07 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+06:20:08 step 4 EXIT 0 asks seen/open/lens read
+06:20:12 step 5 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr | wc -l; lane_wake claim TestB-0619
+06:20:43 step 5 EXIT 0 lane_wake REVIEW OPS-LANE-RESPOND-noema-R7-R, asks open 98
+06:20:43 step 6 RUN read instance+partner+deliverable+input TLDR front matter
+06:20:52 step 6 EXIT 0 resp accept exit pass lesson none, partner file absent locally
+06:20:52 step 7 RUN fm fields, partner variants, comms files, session logs
+06:20:52 step 7 EXIT 0 comms checked
+06:20:58 step 8 RUN partner fm + deliverable check components 1-5
+06:21:05 step 9 RUN full deliverable check verbatim via yaml extract
+06:21:06 step 9 EXIT 0 full check run (see above)
+06:21:17 step 10 RUN asks.py add partner-name picker fault
+06:21:17 step 10 EXIT 0 ask add attempted
+06:21:32 DECIDE verdict-yes evidence: deliverable check verbatim exit 0 (5/5 components), resp accept/pass/lesson none, a1/a2 done, findings F1-F5 routed, comms bound, partner ravi-R7 identical decision; SUBMITTED no side stamp but picker deadline-fallback instructs cross stamp
+06:21:32 step 11 RUN write TLDR 20261218-0619.md and jobcommit TLDR-B0619
+06:21:32 step 11 EXIT 0 TLDR written

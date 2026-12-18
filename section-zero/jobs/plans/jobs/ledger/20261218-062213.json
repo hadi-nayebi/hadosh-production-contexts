@@ -1,0 +1,98 @@
+[
+ {
+  "job_id": "TLDR-0617b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0617-resp.md",
+   "hq/lane_wakeup/Context/20261218-0617-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0617 resp",
+  "enqueued_at": 1797592828.0762336
+ },
+ {
+  "job_id": "TLDR-0619",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2193.lock",
+   "hq/inbox_ravi/r-2193.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0619 note r-2193 answering n-2847",
+  "enqueued_at": 1797592834.0761583
+ },
+ {
+  "job_id": "ENG-seal-06211337",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U6-ravi-R21.files/submit.md",
+   "job_instances/PDF-RAISE10-U6-ravi-R21.md",
+   "context/units/unit-06/unit-06-raise10-ravi-r21.pdf",
+   "context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r21.build.log"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-RAISE10-U6-ravi-R21, submit, neighbours.",
+  "enqueued_at": 1797592875.254674
+ },
+ {
+  "job_id": "TLDR-B0619",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0619.md",
+   "hq/lane_wakeup/TestB/20261218-0619.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0619 cross-review OPS-LANE-RESPOND-noema-R7-R checks 5/5 verdict-yes evidence",
+  "enqueued_at": 1797592893.746337
+ },
+ {
+  "job_id": "SWEEP-0622",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-06/RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r21.md",
+   "context/units/unit-06/consolidation-raise10-ravi-r21.json",
+   "hq/team_ravi/testb-20261218-0619__testb__0619.md"
+  ],
+  "deletes": [],
+  "lines_added": 105,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "RAISE10_a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8-ravi-r21.md": [
+    0,
+    537
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
