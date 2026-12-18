@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P1-ravi-REG13
 type_version: 13
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION/quality round REG13 (graduated PDF-PANEL-IMAGE re-tested at current type v13, first v13 round; run_kind test, no star, accept_output false). Input: unit-06 S1 P1 brief + prompt from
   DONE PDF-SEG-DRAFT-U6S1-ravi-PROD (beat B057), identical both sides. Why now: PDF-FRESH-CHECK-U6 R49 pair DONE on raised PDF sha 10ad5e30f6e6 (done 0.462 ravi / 0.452 noema-R) fails P1 on both sides with
@@ -239,6 +239,12 @@ critique:
   verdict: clean
   note: 'pass1 sprint1642-mint clean: REG13 delete+remint after REG12 n-2986 sha-form flag (REG12 pair INVALIDATED+deleted whole, never hand-repaired); standards_sha f7d817700202 sha256 of STANDARDS bytes and composition_ref_sha a2e3b6094c6b sha256 of brief, both sha256sum-recomputed; identical input_sha 866482d5d30d both copies same objective/source/scope/priority3/type v13/panel P1; mint_critique audit p0 clean both; targets side-disjoint absent; counted_overlays [] draft_brief; gate fix s256_keys record-sha-full key exempt (jobs.py selftest 781/781) so sha256 pin mints; pass2 owed Noema, stays PENDING until pass2'
   side: ravi
+- pass: 2
+  by: noema-antistall-1739
+  at: '2026-12-18T22:43:39+00:00'
+  verdict: clean
+  note: 'pass2 noema-antistall-1739 clean: independently recomputed at fresh head 4c491fb4 - brief P1.txt oid 263ee387 = source sha, sha256 a2e3b6094c6b = composition_ref_sha; prompt oid 0883a4c0, draft oid b647dcbb, STANDARDS oid 02ed877b all = source pins; standards sha256 f7d817700202 = standards_sha; identical objective/source/scope/input_sha 866482d5d30d both copies, targets side-disjoint and absent (both target dirs null at head); counted_overlays [] draft_brief; PENDING->CLAIMABLE released for lanes'
+  side: noema
 history:
 - 2026-12-18T22:00:25+00:00 PLANNED->PENDING minted
 held_since: ''
