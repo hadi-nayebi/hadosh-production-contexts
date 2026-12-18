@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-1215b",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/unit-07-raise10-ravi-r25-record.txt",
+   "job_instances/PDF-LEGIBILITY-U7-noema-R50.md",
+   "job_instances/PDF-LEGIBILITY-U7-ravi-R50.md",
+   "jobs/ctx/TLDR-1215b.md"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "mint LEGIBILITY U7 R50 pair pass1 clean on raised r25 sha c5429472, gates RAISE10 R27",
+  "enqueued_at": 1797614725.8216922
+ },
+ {
+  "job_id": "TLDR-P1223",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1223.md",
+   "hq/lane_wakeup/Production/20261218-1223.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1223 wakeup picked none caught up, U7 cross-review owed",
+  "enqueued_at": 1797614767.1595116
+ },
+ {
+  "job_id": "SWEEP-1226",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1220-resp.md",
+   "hq/team_ravi/production-20261218-1223__production__1223.md",
+   "hq/team_ravi/testb-20261218-1222__testb__1222.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

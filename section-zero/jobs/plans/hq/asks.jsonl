@@ -5748,3 +5748,6 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T17:24:02Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T17:24:48Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T17:24:48Z"}
+{"ev": "add", "id": "A-940", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "stamp ravi cross-review of PDF-RAISE10-U7-noema-R25 IN_REVIEW (jobs.py review --by ravi-Production-agent) in Production resp, not route; close resp-debt 0110/0223/0446; LEGIBILITY R50 pass2 owed non-minting Noema; production caught up so capacity to graduation", "evidence": "Production 1223 lane_wake exit 5 NONE production claimable resp-debt 3 oldest 20261218-0110, critique R50 pass1 already clean sprint1215b; census production DONE266 HELD37 claimable0 submitted0, test IN_REVIEW1 noema U7-R25 side_review yes 17:22Z, PENDING2 LEGIBILITY R50 pair pass2 noema; fresh 5326a7245b63 U8-R26 DONE, 1220-resp exit: none routed", "concept": "C407", "ts": "2026-12-18T17:25:29Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T17:26:59Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T17:26:59Z"}
