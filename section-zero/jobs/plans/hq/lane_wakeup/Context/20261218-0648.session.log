@@ -1,0 +1,24 @@
+session_id: ctx-worker-20261218-0648-843c5a6d
+06:48:37 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?
+06:48:39 step 1 EXIT 0 fetch_exit:0 
+06:48:39 step 2 RUN cat plans/hq/lane_wakeup/Context/20261218-0642.md
+06:48:39 step 2 EXIT 0 [WAKEUP · Context · STANDARD] 0642 picked: PDF-ASSEMBLE-U7-noema-REG7 review (PDF-ASSEMBLE@v16) stamps: handoff-free; claimed 06:42 · submitted 06:43 · own 1 min · wall 1 min injected: INJECTED: 
+06:48:39 step 3 RUN cat plans/hq/lane_wakeup/Context/20261218-0642-resp.md
+06:48:39 step 3 EXIT 0 [LANE RESPONSE] Context 0642 re: 20261218-0642 picked: PDF-ASSEMBLE-U7-noema-REG7 review (PDF-ASSEMBLE@v16) tldr_commit: queued TLDR-0642a agent_session: ctx-agent-20261218-0642-9f31 session_log: plan
+06:48:39 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+06:48:39 step 4 EXIT 0 seen 
+06:48:39 step 5 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+06:48:39 step 5 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+06:48:39 step 6 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+06:48:39 step 6 EXIT 0 production 
+06:48:51 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0648 --side ravi --claim
+06:48:59 step 7 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps MINT-ON-EMPTY queue UNIT-P
+06:49:05 step 8 RUN census CLAIMABLE/SUBMITTED/IN_REVIEW in plans/job_instances
+06:49:05 step 8 EXIT 0 {'INVALIDATED': 8, 'DONE': 101, 'KILLED': 1, 'CANCELLED': 4} 
+06:49:18 step 9 RUN census full front-matter lifecycle
+06:49:18 step 9 EXIT 0 {'DONE': 729, 'INVALIDATED': 202, 'REJECTED': 25, 'KILLED': 16, 'HELD': 67, 'CANCELLED': 20} 
+06:49:31 DECIDE picked none exit3, census zero CLAIMABLE/SUBMITTED/IN_REVIEW, reuse repeated A-595 mint ask not new
+06:49:31 step 10 RUN write TLDR 20261218-0648.md
+06:49:31 step 10 EXIT 0 TLDR written
+06:49:41 step 11 RUN python3 plans/context/jobcommit.py TLDR-0648 "Context 0648 picked none queue empty" --files plans/hq/lane_wakeup/Context/20261218-0648.md plans/hq/lane_wakeup/Context/20261218-0648.session.log --author ravi
+06:49:42 step 11 EXIT 0 2026-12-18 06:49:42 QUEUED TLDR-0648 catalog/done (rowless): Context 0648 picked none queue empty (2 files, depth 1) 

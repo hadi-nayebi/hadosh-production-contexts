@@ -1,0 +1,30 @@
+session_id: testb-worker-202612180652-f47a485c
+06:53:05 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:53:09 step 1 EXIT 0 no output
+06:53:09 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+06:53:09 step 2 EXIT 0 seen
+06:53:09 step 2 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+06:53:09 step 2 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) ·
+06:53:09 step 2 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+06:53:09 step 2 EXIT 0 truth
+06:53:09 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0652 --side ravi --claim
+06:53:16 step 3 EXIT 3 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+06:53:16 step 4 RUN python3 - <<'PYEOF'
+import glob,re,collections
+c=collections.Counter(); rows=[]
+for f in glob.glob("plans/job_instances/*.md"):
+    t=open(f,errors="ignore").read()
+    m=re.search(r"^lifecycle:\s*(\S+)",t,re.M)
+    if m and m.group(1) in ("SUBMITTED","IN_REVIEW"):
+        cb=re.search(r"^claimed_by:\s*(.*)$",t,re.M)
+        rows.append((f,m.group(1),cb.group(1) if cb else ""))
+        c[m.group(1)]+=1
+print(dict(c), "total", len(rows))
+for r in rows[:40]: print(r)
+PYEOF
+06:53:16 step 4 EXIT 0 {} total 0
+06:53:45 DECIDE picked none exit3, no owed review (0 SUBMITTED/IN_REVIEW), repeat A-720 not reminted as new ask
+06:53:45 step 5 RUN python3 -c 'import re,sys; t=open("plans/hq/lane_wakeup/TestB/20261218-0652.md").read(); L=t.splitlines(); assert L[0]=="[WAKEUP · TestB · MINIMAL] 0652"; assert sum(1 for x in L if x.startswith("picked: none"))==1; assert "claimed none · submitted none" in t; assert "checks: 1/1 exit 0" in t; assert "commit: queued TLDR-B0652" in t; print("bound-line check OK")'
+06:53:45 step 5 EXIT 0 bound-line check OK
+06:53:45 step 6 RUN python3 plans/context/jobcommit.py TLDR-B0652 "TestB wakeup picked none" --files plans/hq/lane_wakeup/TestB/20261218-0652.md plans/hq/lane_wakeup/TestB/20261218-0652.session.log --author ravi
+06:53:46 step 6 EXIT 0 2026-12-18 06:53:46 QUEUED TLDR-B0652 report/done: TestB wakeup picked none (3 files, depth 7)

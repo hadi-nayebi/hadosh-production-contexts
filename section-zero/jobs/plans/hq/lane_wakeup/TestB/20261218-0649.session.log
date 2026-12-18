@@ -1,0 +1,20 @@
+session_id: testb-worker-202612180649-46b914e3
+06:50:05 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:50:07 step 1 EXIT 0 fresh git fetched
+06:50:11 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+06:50:11 step 2 EXIT 0 asks seen --job sz-testb-lane-tldr
+06:50:11 step 2 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+06:50:11 step 2 EXIT 0 asks open --job sz-testb-lane-tldr
+06:50:11 step 2 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+06:50:11 step 2 EXIT 0 asks lens --job sz-testb-lane-tldr --next
+06:50:18 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0649 --side ravi --claim
+06:51:20 BLOCKED step 3 lane_wake call interrupted by service restart, no claim applied (grep TestB-0649 only old records), retrying once
+06:51:20 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0649 --side ravi --claim
+06:51:30 step 3 EXIT 3 lane_wake claim retry
+06:51:41 step 4 RUN python3 scan SUBMITTED/IN_REVIEW front matter
+06:51:41 step 4 EXIT 0 owed-review scan
+06:51:51 DECIDE picked none exit3, no owed review (0 SUBMITTED/IN_REVIEW), repeat A-720 not reminted as new ask
+06:52:04 step 5 RUN python3 bound-line check on 20261218-0649.md
+06:52:04 step 5 EXIT 0 bound-line check
+06:52:09 step 6 RUN python3 plans/context/jobcommit.py TLDR-B0649 TestB wakeup picked none --files plans/hq/lane_wakeup/TestB/20261218-0649.md plans/hq/lane_wakeup/TestB/20261218-0649.session.log --author ravi
+06:52:16 step 6 EXIT 0 jobcommit queued
