@@ -3858,3 +3858,7 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T02:51:08Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T02:51:09Z"}
 {"ev": "add", "id": "A-598", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint Context-claimable PDF-chain work: lane_wake exit4 all candidates SKIPPED, mint-on-empty only lead-lane UNIT-PDF; repeat A-595/A-597", "evidence": "Context 2150 lane_wake exit4 NONE claimable, SKIPPED OPS-LANE-WAKEUP-noema-R8, PDF-SEG-DRAFT-U4S1-ravi-CAL2; REVIEW-DEADLINE refused 11 unreadable noema instances; resp-debt 6 oldest 20261216-0944", "concept": "C188", "ts": "2026-12-18T02:51:23Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T02:52:50Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T02:52:50Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T02:52:58Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T02:52:58Z"}

@@ -1524,14 +1524,42 @@ def audit(iid, fm, cache, tv):
     # (watchdog0903) landed during this wake's pace waits --
     # credited, not duplicated; this unit is C51 on the fresh
     # parent.
-    if fm.get("run_kind") == "test" and lc in OPEN and \
-            ("skill_path" in fm or "skill_sha" in fm):
+    # TLDR-2145c: C51 read shape only, never value, and absent pair
+    # was clean -- so PDF-SEG-CONTEXT-U9S5-ravi-REG12 (no pin at all)
+    # audited clean while Noema pass2 flagged it, and the correctly
+    # pinned PDF-PANEL-IMAGE-U9S5P12-ravi-REG10 + u4p2 CAL3 batch
+    # (skill_sha 47434c0c = sha256 of the INJECTED BODY, contested
+    # lines parked out, lane_wake.skill_for / jobs.convention_skill)
+    # was flagged against the file-bytes sha256 90398693. One rule,
+    # in the gate: an open test round whose type has a convention
+    # skill must pin that path + the injected-body sha; the audit
+    # finding names the expected sha so pass 2 compares the same
+    # number the picker injects, never the file bytes.
+    if fm.get("run_kind") == "test" and lc in OPEN:
         _sp, _ss = fm.get("skill_path"), fm.get("skill_sha")
-        if not isinstance(_sp, str) or not _sp.strip() or \
-                not isinstance(_ss, str) or \
-                not re.fullmatch(r"[0-9a-f]{40,64}", _ss.strip()):
-            f.append(("C51", f"skill_path {_sp!r} / skill_sha {_ss!r} is not a whole skill pin pair (skill-injected proof)",
-                      "pin skill_path + skill_sha together at mint, both copies"))
+        _conv = os.path.join(PLANS, "job_types", "_skills",
+                             "%s.skill.md" % fm.get("type_id"))
+        _want = None
+        if os.path.exists(_conv):
+            _txt = open(_conv, encoding="utf-8").read()
+            if _txt.strip():
+                _body = "\n".join(ln for ln in _txt.splitlines()
+                                  if "[contested" not in ln.lower()).strip() + "\n"
+                _want = hashlib.sha256(_body.encode()).hexdigest()
+        if "skill_path" in fm or "skill_sha" in fm:
+            if not isinstance(_sp, str) or not _sp.strip() or \
+                    not isinstance(_ss, str) or \
+                    not re.fullmatch(r"[0-9a-f]{40,64}", _ss.strip()):
+                f.append(("C51", f"skill_path {_sp!r} / skill_sha {_ss!r} is not a whole skill pin pair (skill-injected proof)",
+                          "pin skill_path + skill_sha together at mint, both copies"))
+            elif _want and _sp.strip() == \
+                    "plans/job_types/_skills/%s.skill.md" % fm.get("type_id") and \
+                    _ss.strip() != _want:
+                f.append(("C51", f"skill_sha {_ss.strip()[:12]} != injected-body sha256 {_want[:12]} of {_sp.strip()} (contested lines parked out; file-bytes hash is not the pin)",
+                          "repin both copies to the injected-body sha, then pass 3"))
+        elif _want:
+            f.append(("C51", f"no skill pin; type {fm.get('type_id')} has convention skill plans/job_types/_skills/{fm.get('type_id')}.skill.md injected-body sha256 {_want[:12]}",
+                      "repin both copies to the injected-body sha, then pass 3"))
     # C52 authorship names who wrote and who reviewed the type
     # (queueR430): instances carry written_by/reviewed_by from the
     # type file -- but audit never read either, so an open test
@@ -3046,8 +3074,15 @@ def selftest():
                    _fm, {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
                    {"PDF-FRESH-CHECK": 12}))
     chk("C51 pinned pair clean", not _c51({}))
-    chk("C51 absent pair clean",
-        not _c51({"skill_path": None, "skill_sha": None}))
+    # TLDR-2145c plants: absent pin on a type WITH a convention skill
+    # flags (REG12 shape); a well-formed but wrong-value pin flags
+    # (file-bytes hash instead of injected-body hash, REG10 shape).
+    chk("C51 absent pair flagged (convention skill exists)",
+        _c51({"skill_path": None, "skill_sha": None}))
+    chk("C51 wrong-value pin flagged", _c51({"skill_sha": "0" * 64}))
+    chk("C51 production absent pin clean",
+        not _c51({"run_kind": "production",
+                  "skill_path": None, "skill_sha": None}))
     chk("C51 path-only flagged", _c51({"skill_sha": None}))
     chk("C51 sha-only flagged", _c51({"skill_path": None}))
     chk("C51 garbage sha flagged", _c51({"skill_sha": "xyz"}))

@@ -1,0 +1,42 @@
+[
+ {
+  "job_id": "TLDR-2145c",
+  "author": "ravi",
+  "files": [
+   "core/jobs/mint_critique.py",
+   "job_instances/PDF-SEG-CONTEXT-U9S5-noema-REG12.md",
+   "job_instances/PDF-SEG-CONTEXT-U9S5-ravi-REG12.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C51 skill-pin value gate (injected-body sha) + repin SEG-CONTEXT U9S5 REG12 pair; REG10/CAL3 pins proven correct",
+  "enqueued_at": 1797562343.7722678
+ },
+ {
+  "job_id": "TLDR-2150",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2150-resp.md",
+   "hq/lane_wakeup/Context/20261217-2150-resp.session.log",
+   "hq/lane_wakeup/TestB/20261217-2149-resp.md",
+   "hq/lane_wakeup/TestB/20261217-2149-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 2149 accept"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2150",
+  "enqueued_at": 1797562347.3740666
+ }
+]

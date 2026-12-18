@@ -125,6 +125,8 @@ segment_index: 5
 prev_segment: S4
 git_root: .
 standards_ids: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44
+skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
+skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
 minted_by: ravi
 input_space: unit-09 S5 closing segment (PDF-SEGMENT-U9-ravi-R6); first unit-09 closing context regression
 hadi_verdict: false
