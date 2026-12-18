@@ -1,0 +1,12 @@
+session_id: reviews-2353-7c20c396
+RUN sync.py exit 0 head 7c20c396f80d8ae296d69036489b58e88ae7a622 todo 30 fetched 30 rate remaining 4873
+RUN lane_wake.py --lane Reviews --worker Reviews-2353 --side noema --top 5 exit 0 INJECTED review PDF-SEG-DRAFT-U4S1-ravi-CAL2 resp-debt debt=7
+RUN fetch.py exit 0 deliverables present blob-verified 13 files
+RUN review.py exit 0 checks 4/5 exit 0 check[1] exit 2 shell syntax, panels 4 balloons verbatim 5/5
+RUN readout/purpose/label binding python exit 0 all present
+DECIDE verdict PASS recommended, worker does not stamp
+DECIDE kill-scan 5 KILLED prepared for main batcher, not worker-landed (other lanes' claims)
+BLOCKED resp-debt debt=7 oldest 20261216-2248 agent/main to close
+SKIP critique-gated reviewer instances, owed CRITIQUE jobs leads mint
+SKIP side:ravi instances
+SKIP builder fallthrough, reviewer lane only
