@@ -1,0 +1,9 @@
+session_id: worker-execute-20261218-1847-dbbe81f4
+RUN read skill multi_agent_video_studio exit 0
+RUN ls previous execute runs exit 0 prev 1844 WAKEUP at head 87fbac972a3a picked none CLAIMABLE 0
+RUN rate_limit+ref+tree muse/sz-jobs exit 0 head 87fbac972a3a quota 4913 diff vs 1844 tree 0 changed 0 deleted sync-set 5/5
+RUN grep type versions from 1844 sync exit 0 OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 Execute=builder unchanged at identical head
+DECIDE picked none; identical head means census unchanged; no claim, no mint, no side:ravi
+BLOCKED lane starved CLAIMABLE 0 at unchanged head; unblock owner lead/main mint-or-free-test-slot
+SKIP lane_wake.py execution — identical-head tree diff used, picker exit unproven, named in findings
+RUN shape check WAKEUP exit 0

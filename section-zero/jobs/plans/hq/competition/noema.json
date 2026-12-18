@@ -1,6 +1,6 @@
 {
  "side": "noema",
- "updated_est": "2026-12-18 17:58",
+ "updated_est": "2026-12-18 18:53",
  "commit": "8b6e9cc709b7ec165616b4263b15e950ab6b413d",
  "units": {
   "6": {
@@ -20,29 +20,26 @@
    }
   },
   "7": {
-   "version": 1,
-   "path": "section-zero/jobs/plans/shared/direct_noema/unit-07-noema.pdf",
-   "sha256": "a68a172b8f5fbbb7f00be75964dfca64a3f668de5eb8513b36d10a78588a452f",
-   "pages": 16,
-   "score": null,
-   "score_basis": "INVALID pre-calibration: flat icon/schematic panels cap <50 per Hadi 2026-12-18 17:46 (U6 v3); illustrated rebuild + non-maker rescore owed before any score is shown. Original cold score kept in pre_calibration_score for record only.",
-   "submitted_to_hadi": true,
+   "version": 2,
+   "path": "section-zero/jobs/plans/shared/direct_noema/unit-07-noema-v2.pdf",
+   "sha256": "09fbc63301756dbd3a94800211a27508da5ac658d0b229322d72651b75b48a65",
+   "pages": 10,
+   "score": 69,
+   "score_basis": "non-maker cold 69/100 (second scorer 65) COLD_SCORE_V2: gates PASS continuity/space/repeat and flat-schematic (rich painterly illustrated); showable >50 not approvable >=80; defects balloons occlude origin, detached label pills, third number/size-age-speed asserted not drawn, P174 starburst, P175 regresses",
+   "submitted_to_hadi": false,
    "hadi_verdict": null,
-   "pre_calibration_score": 72,
-   "illustrated_rebuild_owed": true
+   "pre_calibration_score": 72
   },
   "8": {
-   "version": 1,
-   "path": "section-zero/jobs/plans/shared/direct_noema/unit-08-noema.pdf",
-   "sha256": "0bcbf6281a0afe7c15b61e6fbb749ce1d7c388e522877dbced3657995d6be162",
-   "pages": 18,
-   "score": null,
-   "score_basis": "INVALID pre-calibration: flat icon/schematic panels cap <50 per Hadi 2026-12-18 17:46 (U6 v3); illustrated rebuild + non-maker rescore owed before any score is shown. Original cold score kept in pre_calibration_score for record only.",
-   "submitted_to_hadi": true,
+   "version": 2,
+   "path": "section-zero/jobs/plans/shared/direct_noema/unit-08-noema-v2.pdf",
+   "sha256": "146e6170536de80ff7eac21ca8ff89bc4ed119d7ffd1f8e0420296f3d027c30f",
+   "pages": 11,
+   "score": 65,
+   "score_basis": "non-maker cold 65/100 COLD_SCORE_V2: gates PASS continuity/flat-schematic, A4 landscape; showable >50 not approvable >=80; defects hypersphere reads as planet, tips only left cap, second origin P179, perpendicular asserted not drawn, unanchored labels",
+   "submitted_to_hadi": false,
    "hadi_verdict": null,
-   "page_size_defect": "793.92x561.12pt vs approved A4 landscape 841.92x595.2pt; rebuild owed",
-   "pre_calibration_score": 75,
-   "illustrated_rebuild_owed": true
+   "pre_calibration_score": 75
   },
   "9": {
    "version": 1,

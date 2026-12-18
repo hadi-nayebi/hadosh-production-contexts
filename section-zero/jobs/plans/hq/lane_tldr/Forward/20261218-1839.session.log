@@ -1,0 +1,8 @@
+session_id: worker-forward-20261218-1839-31b4d0e3
+sync targeted diff vs 1745 tree: head 0694520ab764 quota 4924/5000, 171 changed total, 31 picker-relevant fetched, sync-set 14/14 present exit 0; broad sync killed DECIDE targeted only (5402 missing-local todo)
+read OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16 lanes.noema.yaml Forward builder max_claimed 1; prev Forward 1827 picked none resp missing
+lane_wake --lane Forward --worker Forward-1839 --side noema --claim exit 0 REVIEW fallback PDF-PANEL-IMAGE-U6S1P1-ravi-REG13 cross-review, resp-debt 19 oldest 20261218-1351 escalation-only; UNIT-PDF U6-U11 lead-lane left; own noema REG13 SUBMITTED skipped own-side
+deliverable checks verbatim rerun: check1 exit 3 unreadable size plate, check2 exit 0, check3 exit 3 unreadable size image, check4 exit 3 duplicate key prompt, check5 exit 1 duplicate result lines
+sha256 plate/image e3b0c442 empty, blob e69de29 empty at head; provenance duplicate prompt/model/seed/plan/cite/plate_sha/image_sha, plate_sha 8a503458 and e2d85f3b neither matches; composition_ref_sha a2e3b609 prompt_sha e0f72837 standards_sha f7d81770 match
+partner noema REG13 plate 1114167 bytes sha 0fea07a6 provenance clean single keys DECIDE ravi copy reject, worker does not stamp, responder stamps verdict no
+BLOCKED none; UNCLEAR none; SKIP stamp (responder-owned)
