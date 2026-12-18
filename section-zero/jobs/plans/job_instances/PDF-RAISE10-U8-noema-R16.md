@@ -193,8 +193,15 @@ critique:
   verdict: clean
   note: 'pass1 minting side (critiqued twice): (a) ungraduated PDF-RAISE10 2/5 closest to next star, zero open rounds; distinct real input unit-08 REG6 V44 pdf 477f9acc never RAISE10-tested (recent U10 R13, U6 R5), producer consolidation_v2 gate work 68.5 in [floor60,cap79) required rise 5 headroom 10.5, fresh 63.9, legibility R24 DONE pass fail_count 0 bound sha, deps ASSEMBLE-U8-ravi-REG6+LEGIBILITY-U8-ravi-R24 DONE, chain_makers Production-1659, neighbours U7 push80-v5/U9 REG6 pinned sha256, priority 9, held_on empty, side-correct inbox, accept_output false; first U9 v2 attempt refused MINTGATE d work 54 below floor, not minted. (b) mint_critique audit p0 clean both copies, identical input_sha ae88d2c6, injected body == type body v10 both, all 8 source pins rehashed current, deliverable paths side-suffixed disjoint and absent, neighbours.txt present both .files, legibility gate check exits 0. Pass2 owed non-minting side (noema) before CLAIMABLE.'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next0345
+  at: '2026-12-18T09:29:09+00:00'
+  verdict: flagged
+  note: 'pass2 noema targeted FLAGGED: PDF-RAISE10-U8-noema-R16 pri9 v10 ravi-minted; identical input_sha ae88d2c600a3 both copies same objective/source/scope, source pins 7/8 oid exact fresh BUT neighbour plans/context/units/unit-07/unit-07-push80-v5-20261217.pdf ABSENT at fresh head (unit-07 dir has unit-07-push80-20261217.pdf, no v5 file), so source sha differs/missing and Start rule forbids claim, deps ASSEMBLE-U8-ravi-REG6 DONE + LEGIBILITY-U8-ravi-R24 DONE verdict pass fail_count 0 bound pdf_sha 477f9acc, consolidation_v2 id+unit bearing, chain_makers filled, targets side-disjoint absent fresh, held_on empty, pass1 clean present, skill_sha a3dd52eed574 injected-body verified recomputed equal both copies; owner repin neighbour to existing pinned PDF both copies or delete+remint pair clean, then pass3; stays PENDING'
+  side: noema
 history:
 - 2026-12-18T09:21:51+00:00 PLANNED->PENDING minted
+- 2026-12-18T09:29:09+00:00 PENDING pass2 flagged noema-pipeline-next0345 neighbour source absent, owner repin/delete+remint
 held_since: ''
 ---
 
