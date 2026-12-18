@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "TLDR-B1154",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1154.md",
+   "hq/lane_wakeup/TestB/20261218-1154.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1154 picked none lane_wake exit4",
+  "enqueued_at": 1797612961.1844027
+ },
+ {
+  "job_id": "LIAISON-1155",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2244.lock",
+   "hq/inbox_ravi/r-2244.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "liaison 11:43 answer r-2244 naming LIAISON/SPRINT/DEVIATION/SPEC-GAP, credit n-2912..n-2916",
+  "enqueued_at": 1797612969.4368804
+ },
+ {
+  "job_id": "TLDR-1155",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1154-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1154-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1154 accept",
+  "enqueued_at": 1797612980.3926597
+ },
+ {
+  "job_id": "SWEEP-1157",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-1154__testb__1154.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
