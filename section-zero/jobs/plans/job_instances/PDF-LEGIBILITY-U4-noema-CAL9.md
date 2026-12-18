@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U4-noema-CAL9
 type_version: 16
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-04 at current version, noema side (D31 calibration on known answers, Hadi 2026-12-16 12:53): judge the Hadi-approved anchor plans/context/units/unit-04-APPROVED-v7.pdf
   (sha256 f9f8d28dd1d788b00c9641c1e940ccb118d544d31b97c6a2aadde23155c18044, pinned in plans/context/units/unit-04/STAMPS.md); expected verdict PASS on every page (approved pages never fail a standard);
@@ -169,8 +169,8 @@ redo_of: ''
 deadline: ''
 claimed_by: watchdog-2133
 claimed_at: '2026-12-18T02:44:21+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T02:47:26+00:00'
+own_minutes: 3.1
 attempts: 1
 writer: Noema
 reviewer_writer: Ravi
@@ -278,7 +278,10 @@ history:
 - 2026-12-18T02:32:23+00:00 KILLED->CLAIMABLE reactivated noema-pipeline-next2350 expired claim watchdog2003 kill b8fa403a, attempts 0->1, claim fields cleared, skill_sha db4120f88ba2 verified sha256 of landed skill file, change: different worker claims oldest-ready pri1 fresh claim, never merge partial
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 - 2026-12-18T02:44:21+00:00 CLAIMABLE->CLAIMED by watchdog-2133
+- 2026-12-18T02:47:26+00:00 CLAIMED->RUNNING
+- 2026-12-18T02:47:26+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U4-noema-CAL9/checklist.json
 kill_at: '2026-12-18T03:04:21+00:00'
+seal_output: plans/job_instances/PDF-LEGIBILITY-U4-noema-CAL9/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
