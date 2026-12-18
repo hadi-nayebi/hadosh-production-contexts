@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R9
 type_version: 15
-lifecycle: KILLED
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R9 OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of the named lane runs as this test instance; report judged against git. Aspect this round: resp-debt escalation path
   (v12 do_not_pick_when, Noema n-2348): unanswered previous wakeup reports in the lane never block the pick; lane_wake prints the ESCALATION resp-debt stamp (count + oldest) and the run carries it into
@@ -116,14 +116,14 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Execute-2028
-claimed_at: '2026-12-18T01:41:32+00:00'
+claimed_by: ''
+claimed_at: ''
 maker_run: ''
 held_since: ''
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 side: noema
 run_kind: test
 accept_output: false
@@ -159,7 +159,8 @@ history:
 - 2026-12-17T22:05:25+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1701
 - 2026-12-18T01:41:32+00:00 CLAIMABLE->CLAIMED by Execute-2028
 - 2026-12-18T02:10:05+00:00 CLAIMED->KILLED passed kill_at 2026-12-18T02:01:32+00:00 (20 min)
-kill_at: '2026-12-18T02:01:32+00:00'
+- 2026-12-18T07:05:13+00:00 KILLED->CLAIMABLE inputs ready reactivate noema-pipeline-next0210 attempts 0->1 inputs unchanged, pair OPS-LANE-WAKEUP-ravi-R9 DONE identical input_sha, critique pass1/pass2 clean both copies, lane Execute; change: different worker claims within kill window, never merge partial (killed once expired claim no seal)
+kill_at: ''
 killed_count: 1
 ---
 
