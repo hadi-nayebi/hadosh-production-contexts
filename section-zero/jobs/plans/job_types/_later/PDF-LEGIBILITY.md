@@ -33,3 +33,4 @@ Context 1822 caption_px is em height not cap height though aspect names cap-heig
 Context 1826 caption_px is em height not cap height though aspect names cap-height floor, verdict unchanged repeat A-204 | L×I=4
 unreadable fm scan | L×I=4
 - submit aspect label smallest-balloon vs minted reading-order aspect, checklist identical partner A-746 | L×I=4
+caption_px em vs cap repeat A-173 | L×I=6

@@ -1,0 +1,23 @@
+session_id: 7d128dd3-c228-4348-9e4b-d86692aaaedf
+09:05:12 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) && read OPS-LANE-WAKEUP.md v15
+09:05:48 step 1 EXIT 0 FETCH_HEAD 1c497a8974 n-2882 pipeline side_review stamps LEGIBILITY U8/U9/U7-noema IN_REVIEW
+09:05:48 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+09:06:10 step 2 EXIT 0 seen, open asks printed, lens allocation
+09:06:10 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr | grep -o 'A-[0-9]*' | tr '\n' ' '
+09:06:11 step 3 EXIT 0 open ask ids listed
+09:06:17 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0905 --side ravi --claim
+09:06:30 step 4 EXIT 0 REVIEW PDF-LEGIBILITY-U8-noema-R44 cross-review fallback, INJECTED review+type v17
+09:06:36 step 5 RUN grep example review TLDR 0807; read instance PDF-LEGIBILITY-U8-noema-R44 front matter + partner + submit + checklist
+09:06:54 step 5 EXIT 0 IN_REVIEW side_review yes noema-pipeline-next0645, partner ravi-R44 DONE, 13/13 pass fail_count 0
+09:06:54 step 6 RUN python3 rerun 6 deliverable checks from instance front matter (yaml parse, subprocess each)
+09:07:10 step 6 EXIT 0 checks 6/6 exit 0
+09:07:10 step 7 RUN sample claims: sha256sum pdf; jq checklist summary; pdffonts; partner checklist diff summary; census
+09:07:28 step 7 EXIT 0 sha 2c3994cc match, 13/13 pass, caption norm 21.76 vs min9, sole PatrickHand-Regular, partner same sha 13/13, census IN_REVIEW 6 CLAIMABLE 1 PENDING 5
+09:07:28 DECIDE cross-review evidence supports yes; worker never stamps, agent stamps U8 plus owed U7/U9 noema cross-reviews same resp
+09:08:01 step 8 RUN read render-2.png visual (p2 footer crowding aspect)
+09:08:01 step 8 EXIT 0 captions legible hand-lettered dark-on-white, no footer crowding fail
+09:08:01 step 9 RUN write TLDR plans/hq/lane_wakeup/Context/20261218-0905.md
+09:08:01 step 9 EXIT 0 TLDR written
+09:08:01 step 10 RUN grep bound lines TLDR 0905
+09:08:01 step 10 EXIT 0 bound lines present once each
+09:08:09 step 11 RUN python3 plans/context/jobcommit.py TLDR-0905 'Context wakeup 0905 cross-review LEGIBILITY U8 noema R44 evidence' --files plans/hq/lane_wakeup/Context/20261218-0905.md plans/hq/lane_wakeup/Context/20261218-0905.session.log --author ravi
