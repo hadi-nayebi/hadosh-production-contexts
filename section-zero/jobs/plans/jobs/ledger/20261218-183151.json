@@ -1,0 +1,214 @@
+[
+ {
+  "job_id": "DEV-1749",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2312.lock"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Deviation round27: round26 DONE 0/10, deviation 297/456 up2, keep-order 10 agreed, D92, r-2312 to Noema",
+  "enqueued_at": 1797635214.9669945
+ },
+ {
+  "job_id": "TLDR-1752",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1752.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 1752 critique duplicate clean REG13 p2",
+  "enqueued_at": 1797635221.1702332
+ },
+ {
+  "job_id": "SPEC-1736a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 297",
+  "enqueued_at": 1797635360.6571553
+ },
+ {
+  "job_id": "TLDR-1757a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2313.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint1757 answer n-3001 n-3002 calibration cap REG13 pickup diagnosis",
+  "enqueued_at": 1797635407.8595996
+ },
+ {
+  "job_id": "TLDR-B1804",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1804.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1804 picked none lane_wake exit5 REG13 critique re-offer",
+  "enqueued_at": 1797635531.6662347
+ },
+ {
+  "job_id": "TLDR-P1805",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1805.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1805 picked none REG13 stale critique",
+  "enqueued_at": 1797635533.281819
+ },
+ {
+  "job_id": "TLDR-1805",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1804-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1804-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1804 accept",
+  "enqueued_at": 1797635631.0713894
+ },
+ {
+  "job_id": "CLAIM-Context-1809",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13.md",
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1-plate.png",
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1.png",
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1.provenance.txt",
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13.files/submit.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-PANEL-IMAGE-U6S1P1-ravi-REG13 by Context-1809 before work",
+  "enqueued_at": 1797635664.7845058
+ },
+ {
+  "job_id": "LIAISON-1813",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261218-1818__liaison__1818.md",
+   "hq/team_ravi/liaison-20261218-1819__liaison__1819.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 1813 n-3004 brief audit asks",
+  "enqueued_at": 1797636008.3812923
+ },
+ {
+  "job_id": "TLDR-P1815",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1815.md",
+   "hq/lane_wakeup/Production/20261218-1815.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1815 wakeup picked none caught up",
+  "enqueued_at": 1797636069.2622023
+ },
+ {
+  "job_id": "TLDR-B1814",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1814.md",
+   "hq/lane_wakeup/TestB/20261218-1814.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1814 picked none exit4 REG13 in flight",
+  "enqueued_at": 1797636125.261569
+ },
+ {
+  "job_id": "SWEEP-1831",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/inbox_ravi/r-2314.md",
+   "hq/lane_wakeup/Production/20261218-1815-resp.md",
+   "hq/team_ravi/manifesto-20261218-1816__manifesto__1816.md",
+   "hq/team_ravi/production-20261218-1823__production__1823.md",
+   "hq/team_ravi/testb-20261218-1823__testb__1823.md"
+  ],
+  "deletes": [],
+  "lines_added": 97,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

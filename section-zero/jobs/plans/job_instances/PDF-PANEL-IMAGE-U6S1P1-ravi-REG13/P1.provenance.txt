@@ -1,3 +1,8 @@
+prompt: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.prompt.txt (prompt file verbatim lines 2+, P1 panel-id header omitted, plus style line flat ink comic dark computer-space void one continuous scene exactly three plain unlabelled axes one origin two solid 3D boats calm top, negative line no inset boxes/sub-panels/collage split/daylight/room/people/HUD/floor grid/dashed/dotted/second origin/extra axes/glossy cinematic photo render, 1920x1080; attempt 1 sealed)
+model: Muse media.image_gen (image model, no model name exposed to worker)
+seed_or_id: 85a45f8f-fe93-408e-9530-f5fb977d6aa9
+plan_row: PDF-PANEL-IMAGE-U6S1P1-ravi-REG13
+cite: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.txt
 prompt: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.prompt.txt verbatim plus COMPUTER SPACE style line and negative guards (exactly three plain axes one origin; no floor grid, dashed projections, dotted arcs, second origin, inset boxes, sub-panels or collage split) for REG11 reviewer cause A-978 and REG13 aspect V1/V2/V5/V40/V41/V42/V45
 model: Muse image generation (media.image_gen)
 seed_or_id: 5252f060-a31a-4f9e-99be-a6acfb3472b7 (retry 1; first plate c48509e2 seam 0.472 > V40 0.45 refused, retry axes diagonal none horizontal/full-width)
@@ -7,6 +12,8 @@ ref_kind: draft_brief
 composition_ref: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.txt
 composition_ref_sha: a2e3b6094c6b991d4c7b931e76afc7fbe0112b92447255879327b9b4f5ff4908
 prompt_sha: e0f7283736eb97e88db545e8b4e850e78d7965bf4efa3fa294cde2fc09669a07
+plate_sha: 8a5034586d64394d366ba9c172438cc4772eea731656c570830d4c776dc1a01a
+image_sha: 8a5034586d64394d366ba9c172438cc4772eea731656c570830d4c776dc1a01a
 plate_sha: e2d85f3b62807fe2c9cff979ff2ff8a7ec12c71056005d42a7123837c992ed98
 image_sha: e2d85f3b62807fe2c9cff979ff2ff8a7ec12c71056005d42a7123837c992ed98
 counted_overlays: []

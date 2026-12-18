@@ -1,0 +1,25 @@
+session_id: ctx-worker-20261218-1752-37293
+17:53:17 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?; git log -1 --oneline FETCH_HEAD
+17:54:53 step 1 EXIT 0
+17:55:36 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+17:55:38 step 2 EXIT 0
+17:55:38 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+17:55:41 step 3 EXIT 0
+17:55:41 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+17:55:44 step 4 EXIT 0
+17:56:03 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1752 --side ravi --claim
+17:58:58 step 5 EXIT 5
+17:59:24 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S1P1-noema-REG13
+17:59:31 step 6 EXIT 0
+18:01:17 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1752 --side ravi --top 10
+18:03:34 step 7 EXIT 5
+18:03:59 step 8 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S1P1-ravi-REG13 PDF-PANEL-IMAGE-U6S1P1-noema-REG13
+18:04:05 step 8 EXIT 2
+18:04:28 step 9 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S1P1-ravi-REG13
+18:04:32 step 9 EXIT 0
+18:04:50 step 10 RUN bash -c grep -c "verdict: clean" plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13.md plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG13.md; grep -E "^(lifecycle|claimed_by):" plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-*-REG13.md
+18:04:51 step 10 EXIT 0
+18:05:47 DECIDE critique offer duplicate: pass1+pass2 clean recorded both REG13 copies, audit p2 clean, no duplicate record written
+18:05:47 DECIDE ravi REG13 CLAIMABLE but scope busy (noema copy CLAIMED Forward-1751 same scope), picker offered only duplicate critique
+18:06:43 step 11 RUN python3 plans/context/jobcommit.py TLDR-1752 Context wakeup 1752 critique duplicate clean REG13 p2 --files plans/hq/lane_wakeup/Context/20261218-1752.md plans/hq/lane_wakeup/Context/20261218-1752.session.log plans/hq/asks.jsonl --author ravi
+18:07:02 step 11 EXIT 0

@@ -1,0 +1,22 @@
+session_id: prod-worker-20261218-1805-1e5613b1
+18:05:10 DECIDE read OPS-LANE-WAKEUP v15 + plans AGENTS + previous 1756 wake (picked none, resp not yet present); Production only graduated production, shared pool
+18:05:10 step 1 RUN ls -lt plans/hq/lane_wakeup/Production | head -40; date
+18:05:10 step 1 EXIT 0 latest 20261218-1756.md, no 1756-resp yet; 20261218-1805 EST
+18:05:45 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 FETCH_HEAD; python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+18:06:00 step 2 EXIT 0 fresh head c9801f91ce23971a9d861079fd91edbc9944ec51 batch 18:04:37; asks seen
+18:06:24 step 3 RUN uuidgen | cut -c1-8
+18:06:24 step 3 EXIT 127 uuidgen not found; session id via python uuid next
+18:06:45 step 4 RUN python3 -c uuid4 hex[:8]
+18:06:45 step 4 EXIT 0 1e5613b1
+18:07:30 step 5 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+18:07:36 step 5 EXIT 0 open asks 188 lines (A-123..A-1018, REPEATED); lens production
+18:07:36 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1805 --side ravi --run-kind production --claim
+18:09:25 step 6 EXIT 5 killed none unlocked 0 running own none blocked own none; ESCALATION resp-debt debt=3 oldest 20261218-0110; CRITIQUE pass1 offered PDF-PANEL-IMAGE-U6S1P1-ravi-REG13
+18:09:25 DECIDE exit5 critique offer is same stale REG13 offer as 1756 (p2 clean CLAIMABLE then); verify audit/lifecycle/census before any duplicate critique (A-380)
+18:09:25 step 7 RUN mint_critique audit REG13 ravi; grep lifecycle/claimed_by/critique both REG13; production census; ls 1756-resp; fresh git ls-tree 1756/1748
+18:09:56 step 7 EXIT 0 audit ravi-REG13 CLAIMABLE p2 clean exit0; ravi CLAIMABLE unclaimed test, noema CLAIMED Forward-1751 test; production DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 open0; 1756-resp present; fresh git c9801f91ce has 1748 pair landed, 1756 not yet
+18:10:34 step 8 RUN grep exit-none/lesson asks open; read 1756-resp
+18:10:34 step 8 EXIT 0 188/188 REPEATED; A-707 already open for exit:none gate; 1756-resp exit: none no lesson/diagnosis, a1-a5 routed Ravi-main
+18:10:34 DECIDE lens production: production caught up, no MINT ask; capacity to graduation/direct-PDF competition A-1007; no duplicate critique, no duplicate ask
+18:11:07 step 9 RUN python3 plans/context/jobcommit.py TLDR-P1805 "Production 1805 picked none REG13 stale critique" --files plans/hq/lane_wakeup/Production/20261218-1805.md plans/hq/lane_wakeup/Production/20261218-1805.session.log plans/hq/asks.jsonl --author ravi
+18:12:13 step 9 EXIT 0 QUEUED TLDR-P1805 catalog/done (rowless): Production 1805 picked none REG13 stale critique (3 files, depth 6)

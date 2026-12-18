@@ -1,0 +1,14 @@
+session_id: testb-1804-767563dd
+18:04:57 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+18:05:08 step 1 EXIT 0 fresh fetch muse/sz-jobs
+18:05:27 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+18:05:33 step 2 EXIT 0 asks seen/open/lens captured
+18:06:02 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1804 --side ravi --claim
+18:08:32 step 3 EXIT 5 lane_wake claim captured
+18:08:54 step 4 RUN grep critique/lifecycle PDF-PANEL-IMAGE-U6S1P1-ravi-REG13 and noema-REG13
+18:08:54 step 4 EXIT 0 critique records inspected
+18:10:40 DECIDE picked none: lane_wake exit5, critique pass1 on ravi-REG13 already recorded clean pass1+pass2, not re-recorded; no review/xrev/pass2 offered
+18:10:41 step 5 EXIT 0 TLDR written
+18:11:36 step 5 RUN write TLDR plans/hq/lane_wakeup/TestB/20261218-1804.md
+18:11:36 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1804 wakeup --files plans/hq/lane_wakeup/TestB/20261218-1804.md plans/hq/lane_wakeup/TestB/20261218-1804.session.log plans/hq/asks.jsonl --author ravi
+18:12:12 step 6 EXIT 0 jobcommit TLDR-B1804

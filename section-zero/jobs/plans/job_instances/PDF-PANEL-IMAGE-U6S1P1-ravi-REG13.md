@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P1-ravi-REG13
 type_version: 13
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION/quality round REG13 (graduated PDF-PANEL-IMAGE re-tested at current type v13, first v13 round; run_kind test, no star, accept_output false). Input: unit-06 S1 P1 brief + prompt from
   DONE PDF-SEG-DRAFT-U6S1-ravi-PROD (beat B057), identical both sides. Why now: PDF-FRESH-CHECK-U6 R49 pair DONE on raised PDF sha 10ad5e30f6e6 (done 0.462 ravi / 0.452 noema-R) fails P1 on both sides with
@@ -169,12 +169,12 @@ depends_on_instances:
 parent_instance: ''
 redo_of: PDF-PANEL-IMAGE-U6S1P1-ravi-REG12
 deadline: ''
-claimed_by: Execute-1816
-claimed_at: '2026-12-18T23:18:49+00:00'
+claimed_by: Context-1809
+claimed_at: '2026-12-18T23:14:07+00:00'
 maker_run: ''
 held_minutes: 0
-done_at: '2026-12-18T23:22:44+00:00'
-own_minutes: 3.9
+done_at: '2026-12-18T23:27:21+00:00'
+own_minutes: 13.2
 attempts: 0
 side: ravi
 run_kind: test
@@ -229,6 +229,7 @@ overlay_record_file: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/overl
 standards_file: plans/context/STANDARDS.draft.json
 standards_sha: f7d817700202098d0ee408c0d717dc0a9a46651acc3a1a2204db740f7111db29
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+step_stamps_missing: true
 input_sha: 866482d5d30d81d131cb07b0e307b1a62c323adb
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 critique:
@@ -251,26 +252,23 @@ critique:
   side: noema
 history:
 - 2026-12-18T22:00:25+00:00 PLANNED->PENDING minted
-- 2026-12-18T23:18:49+00:00 CLAIMABLE->CLAIMED by Execute-1816
-- 2026-12-18T23:22:44+00:00 CLAIMED->RUNNING
-- 2026-12-18T23:22:44+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1.png
+- 2026-12-18T23:14:07+00:00 CLAIMABLE->CLAIMED by Context-1809
+- 2026-12-18T23:27:21+00:00 CLAIMED->RUNNING
+- 2026-12-18T23:27:21+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1.png
+- 2026-12-18T23:29:15+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 held_since: ''
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
-kill_at: '2026-12-18T23:38:49+00:00'
-run_by_other_side: noema-Execute after 35m claim deadline
-paired_makers:
-- Execute
-- Forward
-step_stamps:
-- step: verify-claim
-  at: '2026-12-18T23:21:25+00:00'
-- step: generate-plate
-  at: '2026-12-18T23:21:25+00:00'
-- step: overlay
-  at: '2026-12-18T23:21:25+00:00'
-- step: provenance
-  at: '2026-12-18T23:21:26+00:00'
+kill_at: '2026-12-18T23:34:07+00:00'
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1.png
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: checks 5/5 per worker, plate 1920x1080 dark void boats three axes; wake timed out before TLDR, sealed SUBMITTED
+  at: '2026-12-18T23:29:15+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-18T23:29:15+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

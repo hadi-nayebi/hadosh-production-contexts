@@ -6459,3 +6459,20 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T23:07:36Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T23:11:03Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T23:11:06Z"}
+{"ev": "add", "id": "A-1023", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "allocation", "what": "REG13 pair CLAIMABLE pass2 clean both copies but picker ready 0/0: lane_wake Context exit5, mint_critique audit noema copy exit2 ravi exit0; diagnose pickable_state vs lifecycle divergence and fix gate or instance via engine", "evidence": "sprint1757 demand 223/100 ready0/0 running0/1; Context1752 log lane_wake exit5 x2 audit exit2; n-3000/n-3002 CLAIMABLE", "concept": "C188", "ts": "2026-12-18T23:12:53Z"}
+{"ev": "add", "id": "A-1024", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "hourly_rates.py exceeds 100s (exit124) and demand_stat 37-60s+; profile full-tree scans, cache/index so sprint throughput line is same-wake", "evidence": "sprint1757 hourly timeout100 exit124, demand timeout60 exit124 then 36.6s", "concept": "C237", "ts": "2026-12-18T23:12:55Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T23:15:35Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T23:15:43Z"}
+{"ev": "add", "id": "A-1025", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "allocation", "what": "Ravi competition units U7/U8/U10/U12 have no PDF and no output since COMMON_RULES 17:14-17:20 while Noema landed 9/9 v1; allocate builders to those four units and score U9/U13/U14 v1 (U11 scored 70)", "evidence": "manifesto18 worker D 18:01 EST: Ravi 4/9 PDFs U9/U11/U13/U14, U6 building, U7/U8/U10/U12 COMMON_RULES only; Noema 9/9 landed, approvals 0-0, verdicts.jsonl empty", "concept": "C456", "ts": "2026-12-18T23:15:52Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T23:16:06Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "truth", "ts": "2026-12-18T23:16:14Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T23:16:14Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T23:16:21Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-18T23:16:51Z"}
+{"ev": "add", "id": "A-1026", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main cite post-delivery r-note for LIAISON17:57 SPRINT17:59 U8 18:05 DASHBOARD18:12 + answer n-3004 REG13 claimed-vs-invalidated", "evidence": "r-2310..r-2313 sent unnamed in chat; n-3004 18:15 U7v2 cold69, REG13 noema CLAIMED Forward-1751 ravi CLAIMABLE, own_minutes empty-string template", "concept": "C266", "ts": "2026-12-18T23:18:56Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T23:25:07Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T23:25:17Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T23:26:07Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T23:26:15Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T23:32:10Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T23:32:19Z"}

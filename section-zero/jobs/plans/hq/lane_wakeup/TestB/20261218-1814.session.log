@@ -1,0 +1,20 @@
+session_id: testb-1814-e04e6990
+18:13:33 step 1 RUN cd ~/workspace/section-zero/polish && date; ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py; ls plans/hq/lane_wakeup/TestB/
+18:13:33 step 1 EXIT 0 OPS-LANE-WAKEUP v15 present, prior wake 1804 with resp
+18:13:40 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md and plans/hq/lane_wakeup/TestB/20261218-1804.md
+18:13:40 step 2 EXIT 0 type v15 and prior TLDR read; prior picked none exit5 REG13
+18:13:40 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+18:14:06 step 3 EXIT 0 fetch_exit:0 a7b29f976e batch 18:11:11
+18:14:51 step 4 RUN date; uuid; ls TestB 18*; cat 20261218-1804.session.log
+18:14:51 step 4 EXIT 0 stamp 1814 session testb-1814-e04e6990
+18:15:33 step 5 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+18:15:43 step 5 EXIT 0 asks seen/open/lens captured to scratch/testb-1814-asks.txt
+18:15:53 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1814 --side ravi --claim
+18:19:09 step 6 EXIT 4 lane_wake claim captured
+18:20:27 step 7 RUN grep lifecycle/claimed_by/side_review/critique PDF-PANEL-IMAGE-U6S1P1-*-REG13
+18:20:27 step 7 EXIT 0 REG13 pair state inspected
+18:21:16 DECIDE picked none: lane_wake exit4, REG13 ravi CLAIMED Context-1809, noema SUBMITTED awaiting own-side, no review/xrev/pass2 offered; picker SKIPPED reason correct, A-691 not repeated this wake
+18:21:16 step 8 RUN write TLDR plans/hq/lane_wakeup/TestB/20261218-1814.md
+18:21:17 step 8 EXIT 0 TLDR written
+18:21:50 step 9 RUN python3 plans/context/jobcommit.py TLDR-B1814 wakeup --files plans/hq/lane_wakeup/TestB/20261218-1814.md plans/hq/lane_wakeup/TestB/20261218-1814.session.log plans/hq/asks.jsonl --author ravi
+18:22:05 step 9 EXIT 0 jobcommit TLDR-B1814 queued

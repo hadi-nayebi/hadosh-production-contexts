@@ -1,0 +1,14 @@
+session_id: prod-1815-eefe33bd2c
+18:15:58 step 1 RUN git fetch origin muse/sz-jobs (repo mirror)
+18:15:58 step 1 EXIT 0 FETCH_HEAD a7b29f976e; first attempt shallow.lock transient, retry ok
+18:15:58 DECIDE stamp 1815 worker Production-1815
+18:16:11 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+18:16:21 step 2 EXIT 0 asks seen/open/lens captured to scratch
+18:16:39 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1815 --side ravi --run-kind production --claim
+18:19:46 step 3 EXIT 0 see scratch prod1815-claim.txt
+18:21:02 step 3 EXIT 3 NONE claimable, resp-debt debt=3 oldest 20261218-0110
+18:21:02 step 4 RUN production census + REG13 state + fresh-git 1756/1805 check
+18:21:02 step 4 EXIT 0 production DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 open0; REG13 ravi CLAIMED Context-1809, noema SUBMITTED Forward-1751 (test); fresh a7b29f976e has 1756 wake, 1805 wake not yet at head
+18:21:02 DECIDE picked none caught up, no MINT ask, no duplicate critique, capacity to graduation/direct-PDF competition A-1007
+18:21:02 step 5 RUN python3 plans/context/jobcommit.py TLDR-P1815 "Production 1815 wakeup picked none caught up" --files plans/hq/lane_wakeup/Production/20261218-1815.md plans/hq/lane_wakeup/Production/20261218-1815.session.log --author ravi
+18:21:09 step 5 EXIT 0 jobcommit queued TLDR-P1815 (see stdout)
