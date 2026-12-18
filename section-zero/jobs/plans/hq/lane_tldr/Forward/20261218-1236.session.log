@@ -1,0 +1,11 @@
+session_id: fwd1236-20261218-noclaimable-respondr15-legibilityr51audit
+RUN sync.py targeted diff vs forward-1212 tree exit 0 head 0312f772d13cf0f0aaa245d1a2e32353ee391b88 quota remaining 4886 fetched 19 syncset all True (cp -a ownership warnings only, files copied)
+RUN textual scan grep lifecycle job_instances/*.md exit 0 CLAIMABLE 0 PENDING 4 HELD 46 SUBMITTED 1 IN_REVIEW 2 DONE 767
+RUN read 1221 WAKEUP, OPS-LANE-TLDR v12, OPS-LANE-RESPOND v16, lanes.noema.yaml Forward builder max_claimed 1
+RUN audit.py pass2 OPS-LANE-RESPOND-noema-R15 vs ravi-R15 exit 0 clean: identical objective/v16/pri10/input_sha adad776b/skill_sha ea621cde/held_on empty; 6/6 pins == head blobs (RESPOND.md 7da79b35, lanes.ravi 88d53d2d, lanes.noema 167ebc3f, STANDARDS 02ed877b, Context 1227 02722d4d, skill 4330befe); resp+log targets absent
+RUN audit.py pass2 PDF-LEGIBILITY-U10-noema-R51 vs ravi-R51 exit 0 clean: identical objective/v17/pri2/input_sha 1e089330/skill_sha db4120f8/held_on empty; 9/9 pins == head blobs (r24 pdf ccce3d00, record 5a04d774, pages 67367eb6/e3cd8e93/e1a77c7f/ce0d0669/d8fcf85d/ba64f711, STANDARDS 02ed877b); checklist/render/submit targets absent
+RUN resp-debt count exit 0 unclosed 16 oldest 20261216-0418-xreview-noema
+BLOCKED synced lane_wake.py/jobs.py critique not executed this wake; picker/critique-recording exits not claimed, textual evidence named for agent/main
+DECIDE picked none honest shape checks 1/1 rather than claiming picker/critique exits not run
+DECIDE TLDR pair via direct gh_batch seal route per pickup fix; all other pushes main batcher
+SKIP minting (lanes never mint), side:ravi, resp/team/HQ (agent layer)
