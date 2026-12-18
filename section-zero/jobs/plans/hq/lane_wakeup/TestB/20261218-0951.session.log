@@ -1,0 +1,26 @@
+session_id: sz-testb-20261218-0951-worker
+09:52:16 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+09:52:18 step 1 EXIT 0
+09:52:18 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+09:52:18 step 2 EXIT 0
+09:52:18 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+09:52:18 step 3 EXIT 0
+09:52:18 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+09:52:19 step 4 EXIT 0
+09:52:29 step 5 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > scratch
+09:52:30 step 5 EXIT 0 asks captured
+09:52:36 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0951 --side ravi --claim
+09:52:43 step 6 EXIT 3 lane_wake
+09:52:51 step 7 RUN census lifecycle counts in plans/job_instances
+09:52:51 step 7 EXIT 0 census
+09:52:51 step 8 RUN git fresh head check
+09:52:51 step 8 EXIT 0 fresh head
+09:52:59 step 9 RUN inspect 3 PENDING critique fields
+09:52:59 step 9 EXIT 0 pending inspect
+09:53:15 DECIDE picked none exit3; no review/xrev owed census 0; pass2 3 PENDING flagged deadline not reached; repeat A-720/A-37/A-877 no new ask
+09:53:31 step 10 RUN write TLDR plans/hq/lane_wakeup/TestB/20261218-0951.md
+09:53:31 step 10 EXIT 0 TLDR written
+09:53:45 step 11 RUN python3 plans/context/jobcommit.py TLDR-B0951 TestB-0951-wakeup-picked-none --files plans/hq/lane_wakeup/TestB/20261218-0951.md plans/hq/lane_wakeup/TestB/20261218-0951.session.log plans/hq/asks.jsonl --author ravi
+09:53:45 step 11 EXIT 0 jobcommit queued TLDR-B0951
+09:53:45 step 12 RUN verify TLDR bound lines
+09:53:45 step 12 EXIT 0 bound lines present

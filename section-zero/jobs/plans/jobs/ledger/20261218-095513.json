@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-B0951",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0951.md",
+   "hq/lane_wakeup/TestB/20261218-0951.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 0951 wakeup picked none exit3"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0951 wakeup picked none exit3",
+  "enqueued_at": 1797605625.7607038
+ },
+ {
+  "job_id": "TLDR-0952",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0951-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0951-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0951 accept",
+  "enqueued_at": 1797605669.7241435
+ },
+ {
+  "job_id": "SWEEP-0955",
+  "author": "ravi",
+  "files": [
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
