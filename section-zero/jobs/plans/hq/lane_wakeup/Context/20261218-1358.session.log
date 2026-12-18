@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261218-1358-5a38a06e
+13:58:40 step 1 RUN git fetch fresh muse/sz-jobs + read OPS-LANE-WAKEUP v15 + previous 1354/1353
+13:58:40 step 1 EXIT 0 type v15 read, prev 1354 review pick no resp yet, 1353 picked-none
+13:58:44 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+13:58:46 step 2 EXIT 0 fresh head fetched
+13:58:53 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+13:58:56 step 3 EXIT 0 seen/open 135 lines lens=growth
+13:59:00 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1358 --side ravi --claim
+13:59:32 step 4 EXIT 4 NONE claimable, resp-debt 7, UNIT-PDF lead-lane only, 2 own-side SUBMITTED skipped
+13:59:32 step 5 RUN grep lifecycle/claimed_by PDF-RAISE10-U10-noema-R27 PDF-RAISE10-U10-ravi-R27 OPS-LANE-RESPOND-ravi-R15-R; git status --porcelain
+13:59:58 step 5 EXIT 0 noema-R27 DONE, ravi-R27 IN_REVIEW, RESPOND-R15-R IN_REVIEW, both other-side review
+13:59:58 DECIDE picked none is mint/lane-map fault A-962 repeat, no new ask reworded
+13:59:58 step 6 RUN write TLDR 20261218-1358.md + OPS-LANE-WAKEUP deliverable-1 check
+14:00:17 step 6 EXIT 0 TLDR written, deliverable-1 check exit 0 (1/1)
+14:00:27 step 7 RUN python3 plans/context/jobcommit.py TLDR-1358 Context wakeup picked-none --files TLDR session-log asks.jsonl --author ravi
+14:00:43 step 7 EXIT 0 queued TLDR-1358 depth 2
