@@ -1,0 +1,65 @@
+session_id: 251ebf83-163e-4eb3-9e07-9ac883ed552d
+02:12:59 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+02:12:59 step 1 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+02:13:07 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+02:13:11 step 2 EXIT 0 e7f8555dde batch 02:12:09: 2 jobs (+110 -0 lines, 7 files)
+02:13:16 step 3 RUN cat plans/hq/lane_wakeup/Production/20261218-0205-resp.md
+02:13:16 step 3 EXIT 0 🎯 A-699 LANE · Close Production resp-debt 20261218-0110 with a paired OPS-LANE-RESPOND response (exit + lesson/diagnosis) so wakeup reports stop repeating debt=1 · evidence Product
+02:13:29 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr > ~/workspace/scratch/asks-seen-0212.txt 2>&1; echo seen_exit:$?; wc -l ~/workspace/scratch/asks-seen-0212.txt; python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/asks-open-0212.txt 2>&1; echo open_exit:$?; wc -l ~/workspace/scratch/asks-open-0212.txt; head -5 ~/workspace/scratch/asks-open-0212.txt; tail -5 ~/workspace/scratch/asks-open-0212.txt; echo ---LENS---; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+02:13:29 step 4 EXIT 0 allocation
+02:13:45 step 5 RUN python3 - <<PY
+import re
+t=open("/home/hatch/workspace/scratch/asks-open-0212.txt").read().splitlines()
+ids=[]; rep=0
+for l in t:
+ m=re.search(r"(A-\d+)",l)
+ if m: ids.append(m.group(1))
+ if "REPEATED" in l: rep+=1
+print(len(ids), rep, " ".join(ids))
+print(t[0].split("age")[-1] if t else "")
+PY
+02:13:45 step 5 EXIT 0  344 runs / 1602m
+02:14:04 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0212 --side ravi --run-kind production --claim; echo LANE_WAKE_EXIT:$?
+02:14:11 step 6 EXIT 0 LANE_WAKE_EXIT:3
+02:14:21 step 7 RUN python3 - <<PY
+import pathlib,re,collections
+rows=[]
+for p in pathlib.Path("plans/job_instances").glob("*.md"):
+ t=p.read_text(errors="ignore")
+ if not t.startswith("---"): 
+  rows.append((p.stem,"UNREADABLE","","","","")); continue
+ parts=t.split("---",2)
+ fm=parts[1] if len(parts)>2 else ""
+ def g(k):
+  m=re.search(rf"^{k}:\s*(.*)$",fm,re.M); return m.group(1).strip().strip(chr(34)+chr(39)) if m else ""
+ rows.append((p.stem,g("lifecycle"),g("run_kind"),g("type_id"),g("claimed_by"),g("held_on")[:80]))
+for lc in ["CLAIMABLE","SUBMITTED","IN_REVIEW","CLAIMED","PENDING","HELD","BLOCKED","ESCALATED","UNREADABLE"]:
+ sel=[r for r in rows if r[1]==lc]
+ prod=[r for r in sel if r[2]=="production"]
+ print(lc,len(sel),"production",len(prod))
+ for r in prod[:20]: print(" ",r)
+print("prod claimable",[r[0] for r in rows if r[1]=="CLAIMABLE" and r[2]=="production"])
+print("prod submitted/inreview",[(r[0],r[1],r[4]) for r in rows if r[1] in ("SUBMITTED","IN_REVIEW") and r[2]=="production"])
+PY
+ls plans/hq/lane_wakeup/Production/20261218-0110* 2>&1; ls plans/hq/lane_wakeup/Production/20261218-0205-resp.md
+02:14:22 step 7 EXIT 0 plans/hq/lane_wakeup/Production/20261218-0205-resp.md
+02:14:29 step 8 RUN grep -lE "^lifecycle: (CLAIMED|PENDING|BLOCKED)$" plans/job_instances/*.md | while read f; do echo ===$f; grep -E "^(lifecycle|run_kind|type_id|claimed_by|lane|side):" "$f"; done; grep -E "^(lifecycle|run_kind):" plans/job_instances/PDF-LEGIBILITY-U6-pool-PROD.md
+02:14:30 step 8 EXIT 0 run_kind: production
+02:14:39 step 9 RUN python3 plans/core/jobs/lesson_exit_check.py plans/hq/lane_wakeup/Production/20261218-0205-resp.md; echo lesson_exit:$?; python3 plans/core/jobs/lane_pair_check.py plans/hq/lane_wakeup/Production/20261218-0205.md plans/hq/lane_wakeup/Production/20261218-0205-resp.md; echo pair_exit:$?
+02:14:39 step 9 EXIT 0 pair_exit:0
+02:14:53 step 10 RUN git -C ~/workspace/section-zero/polish status --porcelain -- plans/hq/asks.jsonl plans/hq/lane_wakeup/Production/20261218-0212.session.log 2>/dev/null; ls -la plans/hq/asks.jsonl; date "+%H:%M:%S"
+02:14:53 step 10 EXIT 0 02:14:53
+02:15:10 DECIDE production caught up (0 claimable/submitted/in-review production; 37 HELD + 7 ESCALATED production all C173 calibration or not-graduated); resp-debt 0110 already A-699, no duplicate ask, no MINT ask
+02:15:20 step 11 RUN python3 - <<PY
+import re
+t=open("plans/hq/lane_wakeup/Production/20261218-0212.md").read(); L=t.splitlines()
+assert re.fullmatch(r"\[WAKEUP · Production · MINIMAL\] 0212",L[0])
+for p in ("picked","stamps","checks","commit","findings","session","history_read","actions","worker_session"):
+ assert sum(1 for x in L if re.match(rf"^{p}:",x))==1,p
+assert "stamps: handoff-free; claimed none · submitted none · own 3 min · wall 4 min" in L
+assert "checks: 1/1 exit 0" in L and "commit: queued TLDR-P0212" in L
+print("TLDR shape OK")
+PY
+02:15:20 step 11 EXIT 0 TLDR shape OK
+02:15:26 step 12 RUN python3 plans/context/jobcommit.py TLDR-P0212 "Production wakeup 0212 picked none caught up, resp-debt 0110" --files plans/hq/lane_wakeup/Production/20261218-0212.md plans/hq/lane_wakeup/Production/20261218-0212.session.log plans/hq/asks.jsonl --author ravi; echo JOBCOMMIT_EXIT:$?
+02:15:27 step 12 EXIT 0 JOBCOMMIT_EXIT:0
