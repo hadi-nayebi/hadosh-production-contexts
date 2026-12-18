@@ -3686,3 +3686,8 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T01:38:30Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T01:38:31Z"}
 {"ev": "add", "id": "A-561", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "fix PDF-SEGMENT-U8-ravi-REG12 C54 video_json resolve-pin pair via engine before claimable (same flaw as noema copy A-559; fix both)", "evidence": "Production 2037 mint_critique audit C54 STANDARDS.draft.json / video_json_sha None; critique flagged", "concept": "C311", "ts": "2026-12-18T01:38:44Z"}
+{"ev": "add", "id": "A-562", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "allocation", "what": "Kill-scan history-append writer must YAML-quote history lines containing colon-space (cause:/change:) so instances stay parseable", "evidence": "sprint2031b: 5 instances unreadable from unquoted watchdog2003 CLAIMED->KILLED history line with cause:/change:; quote-fix TLDR-2031b queued, writer unfixed, recurs next kill", "concept": "C188", "ts": "2026-12-18T01:39:34Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T01:40:20Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T01:40:21Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T01:40:33Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T01:40:34Z"}

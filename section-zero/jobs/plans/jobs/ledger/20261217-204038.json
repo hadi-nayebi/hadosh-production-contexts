@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-P2037",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-2037.md",
+   "hq/lane_wakeup/Production/20261217-2037.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 2037 picked none critique REG12 flagged",
+  "enqueued_at": 1797557957.449278
+ },
+ {
+  "job_id": "ENG-review-01395843",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U9S5-noema-REG9.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-DRAFT-U9S5-noema-REG9",
+  "enqueued_at": 1797557998.7604957
+ },
+ {
+  "job_id": "SWEEP-2040",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2067.md",
+   "hq/lane_wakeup/Production/20261217-2032-resp.md",
+   "hq/team_ravi/production-20261217-2037__production__2037.md",
+   "hq/team_ravi/testb-20261217-2037__testb__2037.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

@@ -1,0 +1,18 @@
+session_id: prod-worker-2037-1797557881
+20:38:01 step 1 RUN git fetch repo
+20:38:06 step 1 EXIT 0 fetch done
+20:38:06 step 2 RUN lane_wake claim production
+20:38:17 step 2 EXIT 0 lane_wake see scratch
+20:38:30 step 3 RUN mint_critique audit PDF-SEGMENT-U8-ravi-REG12
+20:38:30 step 3 EXIT 0 audit
+20:38:30 step 4 RUN read instance REG12 ravi+noema
+20:38:30 step 4 EXIT 0 read
+20:38:30 step 5 RUN asks seen/open/lens
+20:38:31 step 5 EXIT 0 asks
+20:38:43 step 6 RUN jobs critique flagged REG12 ravi
+20:38:44 step 6 EXIT 0 critique flagged
+20:38:44 step 7 RUN asks add ravi REG12
+20:38:44 step 7 EXIT 0 ask add
+20:39:08 step 8 RUN write TLDR + jobcommit
+20:39:16 DECIDE critique flagged not clean C54; production caught up no MINT for empty lane, A-561 for REG12 fix
+20:39:17 step 8 EXIT 0 jobcommit queued TLDR-P2037
