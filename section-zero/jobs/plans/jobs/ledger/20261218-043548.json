@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-B0432",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0432.md",
+   "hq/lane_wakeup/TestB/20261218-0432.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0432 wakeup: R38 cross-review evidence, stamp blocked A-752",
+  "enqueued_at": 1797586497.5960555
+ },
+ {
+  "job_id": "TLDR-0431b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0431-resp.md",
+   "hq/lane_wakeup/Context/20261218-0431-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0431 resp",
+  "enqueued_at": 1797586523.5678835
+ },
+ {
+  "job_id": "SWEEP-0435",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0430-resp.md",
+   "hq/team_ravi/production-20261218-0433__production__0433.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

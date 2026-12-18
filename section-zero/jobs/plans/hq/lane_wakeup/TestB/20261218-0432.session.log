@@ -1,0 +1,18 @@
+session_id: worker-TestB-20261218-0432-a1
+04:32:13 step 1 RUN read bounded_agent_jobs skill + OPS-LANE-WAKEUP v15 + recent TestB 0425 pair
+04:32:29 step 1 EXIT 0 type v15 read; previous pair 0425 resp blocked A-752
+04:33:01 step 2 RUN git fetch muse/sz-jobs depth1500
+04:33:04 step 2 EXIT 0 fresh head fetched
+04:33:11 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-testb-lane-tldr
+04:33:12 step 3 EXIT 0 asks seen/open/lens read
+04:33:22 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0432 --side ravi --claim
+04:33:39 step 4 EXIT 0 lane_wake claim
+04:33:46 step 5 RUN inspect R38 instance + partner + checklist + submit
+04:33:46 step 5 EXIT 0 R38 inspected
+04:33:52 step 6 RUN grep lifecycle R38 + jobs.py run-checks R38 + sha256 pdf
+04:33:54 step 6 EXIT 0 run-checks R38
+04:34:04 step 7 RUN scan SUBMITTED/IN_REVIEW/PENDING pass2 owed
+04:34:04 step 7 EXIT 0 owed scan
+04:34:27 DECIDE review evidence only, worker does not stamp; R38 SUBMITTED no side_review, verdict-yes evidence holds, stamp blocked A-752
+04:34:27 step 8 RUN write TLDR 20261218-0432.md
+04:34:57 step 8 EXIT 0 jobcommit TLDR-B0432 queued
