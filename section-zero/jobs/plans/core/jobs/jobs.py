@@ -276,6 +276,24 @@ def write(path, fm, body):
                     _ok_ts = False
             if not _ok_ts:
                 raise SystemExit(f"{fm.get('instance_id')}: {_tk} {_tv2!r} is not an ISO datetime — kill-scan, seal and review parse it with parse_t and one garbage stamp crashes those streams; stamp the ISO instant or clear it so the time mark is readable")
+    # GAPS-1636 C179/C193/C110: the counter marks, when present,
+    # must be non-negative integers at write(). Census 2026-12-18
+    # 16:36: 1121 readable instances, held_count 288,
+    # chain_strikes 104, killed_count 47, all non-negative int --
+    # clean by convention only. Planted write() with
+    # two/1.5/True/-1 in each all landed: move() HELD does
+    # held_count+1, readiness chain_strikes+1 (>=2 escalates),
+    # kill_scan killed_count+1 (>=2 escalates) -- a string
+    # crashes those streams, a negative silently delays
+    # escalation. Absent stays allowed (never held/killed).
+    # Repair = stamp the integer count from the engine or clear.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        for _ck in ("held_count", "chain_strikes", "killed_count"):
+            _cv = fm.get(_ck)
+            if _cv is None:
+                continue
+            if isinstance(_cv, bool) or not isinstance(_cv, int) or _cv < 0:
+                raise SystemExit(f"{fm.get('instance_id')}: {_ck} {_cv!r} is not a non-negative integer — move/readiness/kill-scan increment it and compare it to the escalation threshold, so one garbage counter crashes or silently delays escalation; stamp the integer count or clear it so the counter mark is readable")
     # GAPS-0036 C110: unknown lifecycle never lands through the engine.
     # Census 2026-12-18 00:36: 1021 instances, 1 PUSH80-BUILT
     # (PDF-ASSEMBLE-U11-ravi-PUSH80, hand-written) -- no OK_NEXT exit, so
@@ -3285,6 +3303,14 @@ def selftest():
             ok += expect_fail(write, _wp15, dict(_own, side="ravi", run_kind="test", **{_tk: _bad}), "body")  # garbage timestamp refused
     assert not os.path.exists(_wp15); ok += 1  # refusals wrote nothing
     write(_wp15, dict(_own, side="ravi", run_kind="test", claimed_at="2026-12-18T15:36:00+00:00", kill_at="2026-12-18T15:56:00+00:00", done_at="2026-12-12 18:26", held_since=""), "body"); ok += 1  # ISO + legacy space form + empty land
+    # GAPS-1636 C179/C193/C110: counter marks readable at write()
+    _wp16 = os.path.join(_tf.mkdtemp(), "CNTMARK.md")
+    for _ck in ("held_count", "chain_strikes", "killed_count"):
+        for _bad in ("two", 1.5, True, -1):
+            ok += expect_fail(write, _wp16, dict(_own, side="ravi", run_kind="test", **{_ck: _bad}), "body")  # garbage counter refused
+    assert not os.path.exists(_wp16); ok += 1  # refusals wrote nothing
+    write(_wp16, dict(_own, side="ravi", run_kind="test", held_count=0, chain_strikes=2, killed_count=1), "body"); ok += 1  # integer counters land
+    write(_wp16, dict(_own, side="ravi", run_kind="test"), "body"); ok += 1  # absent counters land
     # BACKLOG-W2: ESCALATED exits — rehold to HELD (exact held_on note, strikes reset)
     # and kill to INVALIDATED with reason; reasonless both refused, nothing mutated.
     _er = {"type_id": "T-FIXTURE", "instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}

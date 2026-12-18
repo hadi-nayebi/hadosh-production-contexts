@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "GAPS-1636a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "hq/inbox_ravi/_alloc/r-2295.lock",
+   "hq/inbox_ravi/r-2295.md",
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "GAPS-1636 counter marks readable gate row51",
+  "enqueued_at": 1797630347.0205865
+ },
+ {
+  "job_id": "SWEEP-1647",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2294.md",
+   "hq/lane_wakeup/Production/20261218-1639-resp.md",
+   "hq/team_ravi/production-20261218-1644__production__1644.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
