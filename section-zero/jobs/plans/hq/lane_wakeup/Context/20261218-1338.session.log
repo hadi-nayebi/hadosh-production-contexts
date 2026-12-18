@@ -1,0 +1,28 @@
+session_id: sess-ctx-worker-20261218-1338-a1
+13:38:12 DECIDE worker PART A only; session log created first per body; stamp 20261218-1338
+13:38:45 step 1 RUN read plans/AGENTS.md plans/job_types/AGENTS.md OPS-LANE-WAKEUP.md v15
+13:38:45 step 1 EXIT 0 house rules + wakeup type v15 read
+13:38:45 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+13:38:48 step 2 EXIT 0 fresh fetch
+13:38:48 step 3 RUN ls -t plans/hq/lane_wakeup/Context/ | head -20
+13:38:48 step 3 EXIT 0 previous wakeup listed
+13:38:48 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+13:38:49 step 4 EXIT 0 asks seen
+13:38:49 step 5 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+13:38:49 step 5 EXIT 0 asks open
+13:38:49 step 6 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+13:38:49 step 6 EXIT 0 asks lens
+13:38:54 step 7 RUN cat plans/hq/lane_wakeup/Context/20261218-1335.md plans/hq/lane_wakeup/Context/20261218-1335-resp.md
+13:38:54 step 7 EXIT 0 previous pair read
+13:39:00 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1338 --side ravi --claim
+13:39:21 step 8 EXIT 4 lane_wake claim output in scratch ctx-1338-lane_wake.txt
+13:39:33 step 9 RUN grep lifecycle SUBMITTED/IN_REVIEW plans/job_instances/*.md; asks.py open ids extract
+13:39:34 step 9 EXIT 0 census + open ask ids extracted
+13:39:42 step 10 RUN grep front matter PDF-RAISE10-U10-ravi-R27 lifecycle/claimed_by/type
+13:39:42 step 10 EXIT 0 own-side SUBMITTED confirmed, cross-review owed by other side
+13:40:10 step 11 RUN write plans/hq/lane_wakeup/Context/20261218-1338.md TLDR picked-none
+13:40:10 step 11 EXIT 0 TLDR written
+13:40:10 step 12 RUN python3 shape check TLDR bound lines once, picked-none stamps, commit queued TLDR-1338
+13:40:10 step 12 EXIT 0 TLDR shape check
+13:40:25 step 13 RUN python3 plans/context/jobcommit.py TLDR-1338 "Context 1338 picked none exit4" --files plans/hq/lane_wakeup/Context/20261218-1338.md plans/hq/lane_wakeup/Context/20261218-1338.session.log plans/hq/asks.jsonl --author ravi
+13:40:27 step 13 EXIT 0 jobcommit TLDR-1338 queued
