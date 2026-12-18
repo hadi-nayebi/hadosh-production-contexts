@@ -104,7 +104,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U7S2-noema-REG4
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION (graduated PDF-SEG-IMAGE v12, no star, accept_output false): regression round 4, unit-07 segment S2, panels [''P3'', ''P4''] lettered from draft PDF-SEG-DRAFT-U7S2-ravi-PROD onto
   FINISHED panel images (Hadi 13:24: finished jobs at every stage are valid inputs): P3<-PDF-PANEL-IMAGE-U7S2P3-ravi-REG1, P4<-PDF-PANEL-IMAGE-U7S2P4-noema-REG1. Opens the U7 assembled V44 PDF that STAMP80-U7
@@ -204,6 +204,7 @@ history:
 - 2026-12-18T01:13:47+00:00 CLAIMED->RUNNING
 - 2026-12-18T01:13:47+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-IMAGE-U7S2-noema-REG4/pages.json
 - 2026-12-18T01:15:46+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-18T01:20:12+00:00 IN_REVIEW->DONE
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: 4b7a9d751534efc64d426500d6c6e685e25f42b93ab725887bc69a0485df034f
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
@@ -223,6 +224,13 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-18T01:15:46+00:00'
+reviewed_at: '2026-12-18T01:20:12+00:00'
+review_wait_minutes: 6.4
+review:
+  by: ravi-TestB-agent
+  verdict: 'yes'
+  evidence: TestB 2016 cross checks 4/4
+  at: '2026-12-18T01:20:12+00:00'
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

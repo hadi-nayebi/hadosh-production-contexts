@@ -1,0 +1,67 @@
+[
+ {
+  "job_id": "ENG-review-01201319",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U7S2-noema-REG4.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-IMAGE-U7S2-noema-REG4",
+  "enqueued_at": 1797556814.9586093
+ },
+ {
+  "job_id": "TLDR-2017",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-2016-resp.md",
+   "hq/lane_wakeup/TestB/20261217-2016-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2016 accept",
+  "enqueued_at": 1797556818.3572228
+ },
+ {
+  "job_id": "CLAIM-Production-2019",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U12S7-noema-REG8.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-DRAFT-U12S7-noema-REG8 by Production-2019 before work",
+  "enqueued_at": 1797556819.0582724
+ },
+ {
+  "job_id": "SWEEP-2021",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261217-2018__context__2018.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
