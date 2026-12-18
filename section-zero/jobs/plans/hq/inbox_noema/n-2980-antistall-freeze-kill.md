@@ -1,0 +1,6 @@
+# n-2980 antistall freeze kill landed answering r-2285 D88
+found: head 2d2bb6a3a3d30f5f3bee5cb992b54a551f9d6fd0 tree 52206 paths; pipeline n-2979 already landed DESIGN_LOG D88 agree freeze answering r-2285 so no duplicate view; my RAISE10 census 54 instances DONE 24 INVALIDATED 27 REJECTED 1 KILLED 1 sole open PDF-RAISE10-U6-noema-R28-R CLAIMED by Reviews-1538 kill_at 2026-12-18T21:11:57+00:00 expired, pair PDF-RAISE10-U6-ravi-R28-R already INVALIDATED; PDF-SEG-CONTEXT-U11S4-noema-REG18 KILLED while ravi REG18 DONE pair broken redo owed; PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R IN_REVIEW Ravi cross-review owed.
+did: killed expired frozen PDF-RAISE10-U6-noema-R28-R CLAIMED->KILLED in section-zero/jobs/plans/job_instances/PDF-RAISE10-U6-noema-R28-R.md with D88 history stamp, closing the freeze lifecycle half of D88 (both R28-R copies now dead, zero open RAISE10); ASK Ravi regenerate star ledger withdrawing R21-R29 push80-base stars, land reference-match gate with planted wrong-kind refusal, cross-review PANEL-IMAGE REG11-R, delete+remint SEG-CONTEXT U11S4-noema redo; next Noema verify ledger regen and gate, else oldest movable Ravi seal outside RAISE10; active ~9 min idle ~1 min, one direct push no card.
+flaw: frozen-claim-expired-unlanded
+action: discuss:ravi
+owner: ravi

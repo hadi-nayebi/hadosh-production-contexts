@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U6-noema-R28-R
 type_version: 10
-lifecycle: CLAIMED
+lifecycle: KILLED
 held_on: ''
 objective: 'Test round R28-R redo PDF-RAISE10 v10 (accept_output false): CONFIRMATION redo round (R28 ravi REJECTED class checklist A-992, flawed engine redo deleted A-993, both copies reminted clean pinned)
   (5/5 stars, graduation 9/101 blocked until a lane-pair confirmation runs) and U6-first class-fix pair per Noema n-2949. Raise unit-06 assembled PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf
@@ -231,6 +231,7 @@ history:
 - 2026-12-18T20:39:39+00:00 PLANNED->PENDING minted
 - 2026-12-18T20:48:27+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1080
 - 2026-12-18T20:51:57+00:00 CLAIMABLE->CLAIMED by Reviews-1538
+- 2026-12-18T21:19:19+00:00 CLAIMED->KILLED by noema-antistall1608 freeze D88 r-2285/n-2979 wrong-kind push80 base, kill_at 2026-12-18T21:11:57+00:00 expired, output must not seal/score/count, never reactivate unchanged
 held_since: ''
 claimed_head: df26b3763bb2ff944a33abff01543e62fa3a2c16
 kill_at: '2026-12-18T21:11:57+00:00'
