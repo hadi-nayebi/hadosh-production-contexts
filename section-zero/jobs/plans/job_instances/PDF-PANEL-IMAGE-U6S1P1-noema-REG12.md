@@ -127,8 +127,8 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P1-noema-REG12
 type_version: 13
-lifecycle: PENDING
-held_on: ''
+lifecycle: HELD
+held_on: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/draft.json
 objective: 'REGRESSION/quality round REG12 (graduated PDF-PANEL-IMAGE re-tested at current type v13, first v13 round; run_kind test, no star, accept_output false). Input: unit-06 S1 P1 brief + prompt from
   DONE PDF-SEG-DRAFT-U6S1-ravi-PROD (beat B057), identical both sides. Why now: PDF-FRESH-CHECK-U6 R49 pair DONE on raised PDF sha 10ad5e30f6e6 (done 0.462 ravi / 0.452 noema-R) fails P1 on both sides with
   std V1/V2/V5/V40/V41/V42/V45: current P1 plate is a collage infographic with inset purpose boxes and baked lettering, bright daylight style breaking unit-06 COMPUTER SPACE, no solid 3D boats on three
@@ -236,7 +236,8 @@ critique:
   by: a1004-worker
   at: '2026-12-18T21:32:35+00:00'
   verdict: clean
-  note: 'A-1004 clean remint after REG11-R delete: own REG12 target folder, critique stamps own (none inherited), composition_ref_sha refreshed a2e3b609 (A-991), source pins refreshed sha256, counted_overlays [] draft_brief so mask/spec/record conditional (A-977 gate); pass2 owed Noema'
+  note: 'A-1004 clean remint after REG11-R delete: own REG12 target folder, critique stamps own (none inherited), composition_ref_sha refreshed a2e3b609 (A-991), source pins refreshed sha256, counted_overlays
+    [] draft_brief so mask/spec/record conditional (A-977 gate); pass2 owed Noema'
   side: ravi
 - pass: 1
   by: TestB
@@ -248,18 +249,33 @@ critique:
   by: noema-pipeline-next1130
   at: '2026-12-18T21:39:02+00:00'
   verdict: flagged
-  note: 'pass2 noema targeted FLAGGED: PDF-PANEL-IMAGE-U6S1P1-noema-REG12 pri3 v13 ravi-minted REG12 quality round U6S1P1 (graduated type, no star); identical input_sha 866482d5d30d both copies same objective/source/scope/type_version/priority/run_kind/panel_id, source source pins 4/4 oid exact fresh BUT standards_sha minted as git oid 02ed877b55a3 not sha256 of file bytes f7d817700202 (blob API byteSize-asserted recomputed) and composition_ref_sha minted as git oid 263ee3875354 not sha256 a2e3b6094c6b, so type step standards bytes must hash to minted standards_sha STOPs by construction and provenance record-sha-full composition check cannot pass honestly, dep PDF-SEG-DRAFT-U6S1-ravi-PROD DONE, target_files incl submit.md and every deliverable path, output targets side-disjoint absent fresh, held_on empty, pass1 clean, no MISSING, own REG12 targets side-disjoint absent, skill_sha 47434c0c59c6 injected-body verified recomputed equal both copies; stays PENDING, delete+remint clean with sha256-form standards_sha f7d817700202... and composition_ref_sha a2e3b6094c6b..., fresh pass1, never hand-repair'
+  note: 'pass2 noema targeted FLAGGED: PDF-PANEL-IMAGE-U6S1P1-noema-REG12 pri3 v13 ravi-minted REG12 quality round U6S1P1 (graduated type, no star); identical input_sha 866482d5d30d both copies same objective/source/scope/type_version/priority/run_kind/panel_id,
+    source source pins 4/4 oid exact fresh BUT standards_sha minted as git oid 02ed877b55a3 not sha256 of file bytes f7d817700202 (blob API byteSize-asserted recomputed) and composition_ref_sha minted as
+    git oid 263ee3875354 not sha256 a2e3b6094c6b, so type step standards bytes must hash to minted standards_sha STOPs by construction and provenance record-sha-full composition check cannot pass honestly,
+    dep PDF-SEG-DRAFT-U6S1-ravi-PROD DONE, target_files incl submit.md and every deliverable path, output targets side-disjoint absent fresh, held_on empty, pass1 clean, no MISSING, own REG12 targets side-disjoint
+    absent, skill_sha 47434c0c59c6 injected-body verified recomputed equal both copies; stays PENDING, delete+remint clean with sha256-form standards_sha f7d817700202... and composition_ref_sha a2e3b6094c6b...,
+    fresh pass1, never hand-repair'
   side: noema
 - pass: 1
   by: Context
   at: '2026-12-18T21:46:59+00:00'
   verdict: flagged
-  note: 'Context 1643 pass1 as picker+engine direct (two earlier pass1 clean records a1004 21:32Z/TestB 21:35Z not counted by engine): audit p3 clean BUT composition_ref_sha 263ee3875354 git oid not sha256 brief a2e3b6094c6b and standards_sha 02ed877b55a3 git oid not sha256 STANDARDS bytes f7d817700202, both sha256sum verified; same flaw noema pass2 flagged ravi-REG12 21:39Z; delete pair + remint sha256-form pins, never hand-repair (A-991)'
+  note: 'Context 1643 pass1 as picker+engine direct (two earlier pass1 clean records a1004 21:32Z/TestB 21:35Z not counted by engine): audit p3 clean BUT composition_ref_sha 263ee3875354 git oid not sha256
+    brief a2e3b6094c6b and standards_sha 02ed877b55a3 git oid not sha256 STANDARDS bytes f7d817700202, both sha256sum verified; same flaw noema pass2 flagged ravi-REG12 21:39Z; delete pair + remint sha256-form
+    pins, never hand-repair (A-991)'
   side: ravi
+- pass: 1
+  by: Execute
+  at: '2026-12-18T22:30:08+00:00'
+  verdict: flagged
+  note: 'Execute 1725 pass1 flagged at fresh head 8b6e9cc709b7: audit HELD p4 C1 source missing locally draft.json (exists remote tree, sync-filter gap) BUT decisive flaw recomputed: composition_ref_sha 263ee3875354 is git oid not sha256 brief a2e3b6094c6b, standards_sha 02ed877b55a3 git oid not sha256 STANDARDS bytes f7d817700202; type step standards bytes must hash to minted sha STOPs by construction, provenance record-sha-full cannot pass honestly; identical objective/source both sides, dep DONE, held_on names draft.json; delete+remint sha256-form pins (REG13 already minted, verify it supersedes), never hand-repair'
+  side: noema
 history:
 - 2026-12-18T21:32:00+00:00 PLANNED->PENDING minted
 - 2026-12-18T21:39:02+00:00 PENDING pass2 flagged sha-form defect noema-pipeline-next1130
-held_since: ''
+- 2026-12-18T22:29:15+00:00 PENDING->HELD waiting plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/draft.json
+held_since: '2026-12-18T22:29:15+00:00'
+held_count: 1
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

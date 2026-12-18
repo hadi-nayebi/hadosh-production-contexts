@@ -1,0 +1,9 @@
+session_id: exec1725-critiquereg12
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema Execute=builder exit 0
+DECIDE wait cooldown/core reset 22:28:38Z before GitHub (1719 action) no call before
+RUN sync.py quota 5000/5000 head 8b6e9cc709b7 fetched 11 sync-set 5/5 exit 0
+RUN lane_wake.py --lane Execute --worker Execute-1725 --side noema --claim exit 5 critique REG12 resp-debt 20
+RUN mint_critique audit REG12 HELD p4 C1 draft.json local-missing exit 0
+RUN sha256sum brief a2e3b6094c6b STANDARDS f7d817700202 vs minted git oids exit 0
+RUN jobs.py critique REG12 pass1 Execute noema flagged --no-commit exit 0
+SKIP claim none claimable; REG13 supersedes with correct pins
