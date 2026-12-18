@@ -845,6 +845,74 @@ def audit(iid, fm, cache, tv):
             f.append(("C62", f"deliverable {_d62.get('kind')} {_dp} not in target_files "
                              "(seal touches exactly target_files; output would never land)",
                       "delete both copies; remint with every deliverable path in target_files"))
+    # C63 deliverable-check pins vs record/file contents (n-2869/n-2872/n-2881:
+    # LEGIBILITY U9 R41 + U8 R42 pdf_binding record-sha-full read the pre-raise
+    # ASSEMBLE record against the raised PDF, FRESH-CHECK U6 R48 --assemble-record
+    # likewise, RAISE10 U8 R17 --source-consolidation-sha != consolidation file;
+    # every copy failed by construction, no worker could pass, yet audit passed
+    # clean because C1/C1e check source/embedded pins, never the pins embedded
+    # in deliverable check commands). Flag, deduped per check string:
+    # record-sha-full <record> <key> <file> where record key != sha256(file);
+    # --assemble-record <record> where its pdf_sha != --sha pin / sha256(--pdf);
+    # --<x>-sha <64hex> where the paired --<x>[-pdf|-file] file exists and its
+    # sha256 != pin. Absent files skip (output not built / producer waiting);
+    # STANDARDS paths skip (injected at pickup, C1 precedent).
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        _seen63 = set()
+        def _sha63(_path):
+            _fp = os.path.join(ROOT, _path)
+            if "/context/STANDARDS" in _path or not os.path.isfile(_fp):
+                return None
+            return hashlib.sha256(open(_fp, "rb").read()).hexdigest()
+        def _flag63(_msg):
+            if _msg not in _seen63:
+                _seen63.add(_msg)
+                f.append(("C63", _msg,
+                          "delete both copies; remint with mint-written record/pin carrying the judged file sha, never hand-repair"))
+        for _d63 in fm.get("deliverables") or []:
+            _chk63 = str(_d63.get("check") or "") if isinstance(_d63, dict) else ""
+            if not _chk63:
+                continue
+            for _rec, _key, _file in re.findall(
+                    r"record-sha-full\s+(\S+)\s+(\w+)\s+(\S+)", _chk63):
+                _rp = os.path.join(ROOT, _rec)
+                _actual = _sha63(_file)
+                if _actual and os.path.isfile(_rp):
+                    _m = re.search(rf"^{_key}:\s*([0-9a-f]{{64}})",
+                                   open(_rp, encoding="utf-8", errors="replace").read(), re.M)
+                    if _m and _m.group(1) != _actual:
+                        _flag63(f"deliverable check record-sha-full {_rec} {_key}={_m.group(1)[:12]} "
+                                f"!= sha256({_file})={_actual[:12]} (fails by construction)")
+            _flags = dict(re.findall(r"--([a-z0-9-]+)\s+(\S+)", _chk63))
+            _arec = _flags.get("assemble-record")
+            if _arec:
+                _rp = os.path.join(ROOT, _arec)
+                _judged = _flags.get("sha") if re.fullmatch(r"[0-9a-f]{64}", _flags.get("sha") or "") else None
+                _judged = _judged or (_sha63(_flags["pdf"]) if _flags.get("pdf") else None)
+                if _judged and os.path.isfile(_rp):
+                    _m = re.search(r"^pdf_sha:\s*([0-9a-f]{64})",
+                                   open(_rp, encoding="utf-8", errors="replace").read(), re.M)
+                    if _m and _m.group(1) != _judged:
+                        _flag63(f"deliverable check --assemble-record {_arec} pdf_sha={_m.group(1)[:12]} "
+                                f"!= judged pdf sha {_judged[:12]} (fails by construction)")
+            for _name, _pin in _flags.items():
+                if not re.fullmatch(r"[0-9a-f]{64}", _pin):
+                    continue
+                if _name == "sha":
+                    _cands = ["pdf"]
+                elif _name.endswith("-sha"):
+                    _b = _name[:-4]
+                    _cands = [_b, _b + "-pdf", _b + "-file"]
+                else:
+                    continue
+                for _c in _cands:
+                    _path = _flags.get(_c)
+                    if _path:
+                        _actual = _sha63(_path)
+                        if _actual and _actual != _pin:
+                            _flag63(f"deliverable check --{_name} {_pin[:12]} != sha256({_path})="
+                                    f"{_actual[:12]} (fails by construction)")
+                        break
     # C18 dependency graph is acyclic at this round (queueR406): C2 checks a
     # producer exists and is not dead, but a round depending on itself — or on
     # a producer that depends back on it — waits on its own output forever,
@@ -2005,6 +2073,42 @@ def selftest():
     a = audit("PDF-LEGIBILITY-U7-ravi-R39", _c62unit, {}, {"PDF-LEGIBILITY": 17})
     chk("C62 unit-dir output omitted from target_files flagged",
         any(c == "C62" for c, *_ in a))
+    # C63 plants (n-2869/n-2872/n-2881 shapes): record/pin mismatch in a
+    # deliverable check flags; matching record/pin clean; absent output skips.
+    _root63 = ROOT
+    try:
+        _d63 = os.path.join(d, "c63", "plans", "context", "units", "unit-99")
+        os.makedirs(_d63)
+        _pdf63 = os.path.join(_d63, "unit-99.pdf"); open(_pdf63, "wb").write(b"%PDF-plant")
+        _psha63 = hashlib.sha256(b"%PDF-plant").hexdigest()
+        _cons63 = os.path.join(_d63, "consolidation.json"); open(_cons63, "w").write("{}")
+        _csha63 = hashlib.sha256(b"{}").hexdigest()
+        open(os.path.join(_d63, "record_bad.txt"), "w").write("pdf_sha: " + "a" * 64 + "\n")
+        open(os.path.join(_d63, "record_ok.txt"), "w").write(f"pdf_sha: {_psha63}\n")
+        ROOT = os.path.join(d, "c63")
+        def _a63(_check):
+            return audit("PDF-LEGIBILITY-U99-ravi-R1",
+                         {"type_id": "PDF-LEGIBILITY", "lifecycle": "PENDING", "run_kind": "test",
+                          "type_version": 17, "version": 17, "objective": "x" * 50, "side": "ravi",
+                          "target_files": ["plans/job_instances/PDF-LEGIBILITY-U99-ravi-R1.md"],
+                          "deliverables": [{"kind": "pdf_binding", "path": "plans/context/units/unit-99/unit-99.pdf",
+                                            "check": _check}]},
+                         {}, {"PDF-LEGIBILITY": 17})
+        _u = "plans/context/units/unit-99/"
+        chk("C63 record-sha-full pre-raise record flagged (R41/R42 shape)",
+            any(c == "C63" for c, *_ in _a63(f"asset_checks.py record-sha-full {_u}record_bad.txt pdf_sha {_u}unit-99.pdf")))
+        chk("C63 record-sha-full matching record clean (R44 shape)",
+            not any(c == "C63" for c, *_ in _a63(f"asset_checks.py record-sha-full {_u}record_ok.txt pdf_sha {_u}unit-99.pdf")))
+        chk("C63 assemble-record pdf_sha != judged --sha flagged (FRESH R48 shape)",
+            any(c == "C63" for c, *_ in _a63(f"pdf_fresh_check.py report x.md --pdf {_u}unit-99.pdf --sha {_psha63} --assemble-record {_u}record_bad.txt")))
+        chk("C63 assemble-record matching clean",
+            not any(c == "C63" for c, *_ in _a63(f"pdf_fresh_check.py report x.md --pdf {_u}unit-99.pdf --sha {_psha63} --assemble-record {_u}record_ok.txt")))
+        chk("C63 --source-consolidation-sha mismatch flagged (RAISE R17 shape)",
+            any(c == "C63" for c, *_ in _a63(f"pdf_raise10_check.py score --source-consolidation {_u}consolidation.json --source-consolidation-sha {'b' * 64}")))
+        chk("C63 matching pin + absent output pin clean",
+            not any(c == "C63" for c, *_ in _a63(f"pdf_raise10_check.py score --source-consolidation {_u}consolidation.json --source-consolidation-sha {_csha63} --new-pdf {_u}not-built.pdf --new-pdf-sha {'c' * 64}")))
+    finally:
+        ROOT = _root63
     a = audit("R-ravi-R1", {"type_id": "PDF-ASSEMBLE", "lifecycle": "HELD", "run_kind": "test", "held_on": "",
                              "type_version": 12, "objective": "x" * 50, "caption_font": V44_FONT}, {}, tv)
     chk("C5 empty held_on", any(c == "C5" for c, *_ in a))
