@@ -1,0 +1,16 @@
+session_id: sz-testb-20261218-0503-worker
+05:04:08 step 1 RUN git fetch muse/sz-jobs; asks seen/open/lens; ls previous TestB
+05:04:10 step 1 EXIT 0 fetch+asks+prev listed
+05:04:23 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0503 --side ravi --claim
+05:04:30 step 2 EXIT 0 lane_wake output in scratch/testb-0503-lane_wake.txt
+05:04:37 step 3 RUN inspect R38 instance/type/checklist/partner; sha256 pdf
+05:04:37 step 3 EXIT 0 inspected R38
+05:04:48 step 4 RUN rerun R38 deliverable checks from instance fm; grep lifecycle/claimed/side_review
+05:04:49 step 4 EXIT 0 deliverable checks rerun (see counts in TLDR)
+05:04:58 step 5 RUN count asks, R38 picks, owed xrev states
+05:04:58 step 5 EXIT 0 counts gathered
+05:05:31 DECIDE review pick only, worker never stamps; verdict evidence ready but side stamp missing
+05:05:31 step 6 RUN write TLDR plans/hq/lane_wakeup/TestB/20261218-0503.md
+05:05:31 step 6 EXIT 0 TLDR written
+05:05:37 step 7 RUN python3 plans/context/jobcommit.py TLDR-B0503 --files TLDR+session.log --author ravi
+05:05:38 step 7 EXIT 0 jobcommit TLDR-B0503 queued

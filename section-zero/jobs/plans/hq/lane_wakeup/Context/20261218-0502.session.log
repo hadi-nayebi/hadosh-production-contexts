@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261218-0502-18724-1797588156
+05:02:36 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetched; git log --oneline -3 FETCH_HEAD
+05:02:41 step 1 EXIT 0 fetched
+05:02:41 step 1 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+05:02:41 step 1 EXIT 0 seen
+05:02:41 step 1 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+05:02:42 step 1 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 checks 0,2
+05:02:42 step 1 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+05:02:42 step 1 EXIT 0 allocation
+05:02:42 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0502 --side ravi --claim
+05:03:03 step 2 EXIT 0 kill-scan undecided PDF-PANEL-IMAGE-U7S2P3-noema-REG1: side=noema scanner side=ravi past kill_at 2026-12-18T08:48:02+00:00 — owner side kills its own (r-1294)
+05:03:14 step 3 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U9-noema-R38
+05:03:16 step 3 EXIT 0 pinned plans/context/STANDARDS.draft.json (working file differs from pin; check reads the pinned bytes)
+05:03:16 step 3 RUN sha256sum plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf; pdfinfo plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf | head -20; pdffonts plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf; cat plans/job_instances/PDF-LEGIBILITY-U9-noema-R38.files/submit.md
+05:03:16 step 3 EXIT 0 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71  plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf
+05:04:02 DECIDE cross-review evidence complete 6/6 + 5 sampled claims verified; worker does not stamp, action1 directs agent stamp yes (aspect label = 1 allowed wrong claim, A-746); 5th wake re-offer after routed resps A-749
+05:04:02 step 4 RUN write TLDR 0502 + asks reprint (119 ids) + lens allocation
+05:04:02 step 4 EXIT 0 TLDR written 137 lines
+05:04:02 step 5 RUN python3 plans/context/jobcommit.py TLDR-0502 "Context wakeup 0502 cross-review PDF-LEGIBILITY-U9-noema-R38 evidence 6/6" --files plans/hq/lane_wakeup/Context/20261218-0502.md plans/hq/lane_wakeup/Context/20261218-0502.session.log plans/hq/asks.jsonl --author ravi
+05:04:06 step 5 EXIT 0 2026-12-18 05:04:06 QUEUED TLDR-0502 end/review-failed: Context wakeup 0502 cross-review PDF-LEGIBILITY-U9-noema-R38 evidence 6/6 (4 files, depth 2)

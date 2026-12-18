@@ -2753,3 +2753,43 @@ Wall clock 1147.0 min · main active 490.6 min · 1056 turns.
 Spiral 7.2 min; top: Audio gate / ear checks / live audio 4.8 min, Unit PDFs (Unit 6/7 panels, arrows) 2.5 min, Noema channel (Drive/git/email/approval cards) 1.2 min.
 Biggest sinks: CATALOG · delivery: sz-tldr-5min 104.0 min; REPORTING · delivery: sz-dashboard-30min 60.2 min; REPORTING · (none) 58.3 min.
 Worker minutes (parallel, not main time): none.
+
+### Last hour (manifesto 2026-12-18 05:03) — 2026-12-18 04:03 – 05:03 EST
+
+Wall clock 60.0 min · main active 12.9 min · 75 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 1.4 | 2.3 | 10.9 |
+| FILM | 1.0 | 1.7 | 7.9 |
+| SYSTEM | 1.8 | 3.0 | 14.1 |
+| SUPERVISE | 0.0 | 0.0 | 0.0 |
+| COMMS-PLUMBING | 0.7 | 1.1 | 5.2 |
+| REPORTING | 8.0 | 13.3 | 62.0 |
+| SIDE-QUEST | 0.0 | 0.0 | 0.0 |
+| SPIRAL | 0.0 | 0.0 | 0.0 |
+| IDLE | 47.1 | 78.5 | — |
+
+Spiral 0.0 min; top: none.
+Biggest sinks: REPORTING · (none) 5.8 min; SYSTEM · System: pusher / queue / cron repair / dashboard build 1.8 min; CATALOG · delivery: sz-tldr-5min 1.4 min.
+Worker minutes (parallel, not main time): none.
+
+### Day (manifesto 2026-12-18 05:03) — 2026-12-17 08:00 – 05:03 EST
+
+Wall clock 1263.0 min · main active 517.0 min · 1199 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 110.4 | 8.7 | 21.4 |
+| FILM | 101.0 | 8.0 | 19.5 |
+| SYSTEM | 37.4 | 3.0 | 7.2 |
+| SUPERVISE | 36.8 | 2.9 | 7.1 |
+| COMMS-PLUMBING | 12.2 | 1.0 | 2.4 |
+| REPORTING | 179.1 | 14.2 | 34.7 |
+| SIDE-QUEST | 32.8 | 2.6 | 6.3 |
+| SPIRAL | 7.2 | 0.6 | 1.4 |
+| IDLE | 746.0 | 59.1 | — |
+
+Spiral 7.2 min; top: Audio gate / ear checks / live audio 4.8 min, Unit PDFs (Unit 6/7 panels, arrows) 2.5 min, Noema channel (Drive/git/email/approval cards) 1.2 min.
+Biggest sinks: CATALOG · delivery: sz-tldr-5min 108.5 min; REPORTING · (none) 67.1 min; REPORTING · delivery: sz-dashboard-30min 61.7 min.
+Worker minutes (parallel, not main time): none.
