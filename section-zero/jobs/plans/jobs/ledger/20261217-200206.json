@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "TLDR-1953b",
+  "author": "ravi",
+  "files": [
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1953 asks A-548 side-review owed hourly",
+  "enqueued_at": 1797555678.212176
+ },
+ {
+  "job_id": "ENG-review-01013339",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U13-noema-REG6.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-ASSEMBLE-U13-noema-REG6",
+  "enqueued_at": 1797555694.4610376
+ },
+ {
+  "job_id": "TLDR-1958",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-1958.md",
+   "hq/lane_wakeup/Context/20261217-1958.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 103,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 1958 PDF-PANEL-IMAGE-U14S4P10-ravi-REG8 sealed",
+  "enqueued_at": 1797555695.53737
+ },
+ {
+  "job_id": "TLDR-1959",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-1958-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1958-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1958 accept",
+  "enqueued_at": 1797555695.5737662
+ }
+]

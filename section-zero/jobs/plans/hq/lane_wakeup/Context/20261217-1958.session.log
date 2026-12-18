@@ -1,0 +1,22 @@
+session_id: ctx1958-worker-96a70320
+19:58:08 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+19:58:10 step 1 EXIT 0 fresh git fetched
+19:58:24 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1958 --side ravi --claim
+19:58:35 step 2 EXIT 0 lane_wake output in ~/workspace/scratch/ctx1958-lane_wake.txt
+19:59:01 step 3 RUN read history files + instance + brief/prompt
+19:59:01 step 3 EXIT 0 inputs in ~/workspace/scratch/ctx1958-inputs.txt
+19:59:23 DECIDE draft_brief counted []: prompt verbatim lines2+ plus workshop comic style line, one tray centre glowing on wooden table lower frame, quiet shadow, calm top zone for balloon, no people/figures/text; image=plate byte-identical, blank mask
+19:59:23 step 4 RUN media.image_gen 1920x1080 prompt verbatim + workshop style
+20:00:00 step 4 EXIT 0 plate viewed: one shallow tray centre glowing warm on wooden table lower frame, workshop quiet shadow, comic ink, no text/people; upper workshop busy with tools/shelves
+20:00:00 step 5 RUN convert plate PNG + image copy + blank mask + provenance + submit
+20:00:03 step 5 EXIT 0 plate/image/mask/provenance/submit written
+20:00:11 step 6 RUN python3 plans/core/jobs/jobs.py run-checks PDF-PANEL-IMAGE-U14S4P10-ravi-REG8
+20:00:17 step 6 EXIT 0 checks in ~/workspace/scratch/ctx1958-checks.txt
+20:00:26 step 7 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr + owed reviews scan
+20:00:27 step 7 EXIT 0 asks in ~/workspace/scratch/ctx1958-asks.txt
+20:00:48 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U14S4P10-ravi-REG8 --output plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-ravi-REG8/P10.png
+20:00:49 step 8 EXIT 0 seal in ~/workspace/scratch/ctx1958-seal.txt
+20:01:19 step 9 RUN write TLDR + jobcommit TLDR-1958
+20:01:26 step 9 EXIT 35 jobcommit in ~/workspace/scratch/ctx1958-commit.txt
+20:01:34 step 10 RUN jobcommit retry with instance+deliverables+submit
+20:01:35 step 10 EXIT 0 jobcommit retry in ~/workspace/scratch/ctx1958-commit2.txt
