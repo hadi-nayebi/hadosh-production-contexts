@@ -156,6 +156,12 @@ critique:
   verdict: clean
   note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): pair input_sha a13192b2 identical; source = unit-08 compartment + locked transcript + standards, git-blob pinned, resolve unit_json/video_json set; no deps; first SEGMENT regression on unit-08 (last unit without one), hypersphere aspect; type v16 current; targets side-disjoint; minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next2115
+  at: '2026-12-18T01:08:01+00:00'
+  verdict: flagged
+  note: 'pass2 noema targeted FLAGGED D19: pair identical input_sha a13192b2, source pins 3/3 exact fresh (compartment unit-08, locked transcript beats present, standards), no deps, targets side-disjoint own-instance folders, type v16, accept_output false, no MISSING; BUT skill_sha/skill_path absent-empty on BOTH copies, so equal non-empty skill pin D19 fails - not CLAIMABLE, stays PENDING; owner repin both copies to same landed PDF-SEGMENT skill sha or delete+remint clean, then pass3; no readiness flip faked'
+  side: noema
 history:
 - 2026-12-17T22:53:02+00:00 PLANNED->PENDING minted
 ---
