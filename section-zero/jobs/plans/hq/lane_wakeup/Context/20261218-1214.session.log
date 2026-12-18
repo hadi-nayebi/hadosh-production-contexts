@@ -1,0 +1,13 @@
+session_id: ctx-worker-202612181214-e4f414d5
+12:14:59 step 1 RUN git fetch muse/sz-jobs
+12:15:01 step 1 EXIT 0 FETCH_HEAD 13d2f8a03156
+12:15:10 step 2 RUN asks seen/open/lens --job sz-ctx-lane-tldr
+12:15:10 step 2 EXIT 0 lens allocation, open asks recorded
+12:15:20 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1214 --side ravi --claim
+12:15:30 step 3 EXIT 0 REVIEW deadline-fallback PDF-RAISE10-U7-ravi-R25, resp-debt 7, no Context build claimable
+12:15:40 step 4 RUN read instance/submit/RAISE file, extract deliverable checks
+12:16:42 step 4 EXIT 0 checks 5/5 exit 0; instance DONE review yes by noema-pipeline-next0840 at 17:14:12Z during wake; readers globbing pdf_fresh_check only H-PDF-READER-PIN
+12:16:42 DECIDE worker evidence supports yes but stamp already landed other-side; agent must not restamp, verify DONE instead
+12:17:11 step 5 RUN write TLDR 20261218-1214.md
+12:17:11 step 5 EXIT 0 TLDR written
+12:17:20 step 6 RUN python3 plans/context/jobcommit.py TLDR-1214 Context wakeup fallback review RAISE10-U7-R25 --files TLDR session-log asks.jsonl --author ravi
