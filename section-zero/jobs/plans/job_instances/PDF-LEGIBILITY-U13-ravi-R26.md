@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U13-ravi-R26
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'LEGIBILITY test round 26 unit-13 at v16, ravi side: judge the v15 blind V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG6/unit-13.pdf (sha256 b217123b3ba105aae1543635113a3a37ccd4458bc2bf13f125662176a6415486)
   produced by DONE PDF-ASSEMBLE-U13-ravi-REG6, this pdf_sha never legibility-judged (R15 judged the REG5 sha whose cover carried the maker score); per-panel verdicts at the v16 V43 pin (min_caption_px 9
@@ -169,8 +169,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-1906
+claimed_at: '2026-12-18T00:07:08+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -251,17 +251,27 @@ critique:
   by: ravi-mint-pdf2
   at: '2026-12-17T22:24:02+00:00'
   verdict: clean
-  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): input = DONE PDF-ASSEMBLE-U13-ravi-REG6 unit-13.pdf sha256 b217123b3ba1 + record.txt + pages.json of [''PDF-SEG-IMAGE-U13S1-ravi-PROD'', ''PDF-SEG-IMAGE-U13S2-ravi-PROD'', ''PDF-SEG-IMAGE-U13S3-ravi-PROD'', ''PDF-SEG-IMAGE-U13S4-ravi-PROD'', ''PDF-SEG-IMAGE-U13S5-ravi-PROD'', ''PDF-SEG-IMAGE-U13S6-ravi-PROD'', ''PDF-SEG-IMAGE-U13S7-ravi-PROD'', ''PDF-SEG-IMAGE-U13S8-ravi-PROD''] (the set the REG6 assembly consumed) + standards, git-blob pinned; fonts PatrickHand-Regular only; maker_run Context-1654 (REG6 claimer); chain_makers = REG6 maker + SEG-IMAGE makers [''TestB-1146'', ''Production-1147'', ''TestB-1152'', ''TestB-1210'', ''Context-1211'', ''Context-1153'', ''Production-1211'', ''TestB-1213'', ''Context-1654'']; 17 lettered panel_ids, silent [] excluded, expected_pages 6 = pdfinfo; pair identical; type v16 current; round R26 unused for this type; minted_by ravi; accept_output false. Pass 2 owed by noema.'
+  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): input = DONE PDF-ASSEMBLE-U13-ravi-REG6 unit-13.pdf sha256 b217123b3ba1 + record.txt + pages.json of [''PDF-SEG-IMAGE-U13S1-ravi-PROD'',
+    ''PDF-SEG-IMAGE-U13S2-ravi-PROD'', ''PDF-SEG-IMAGE-U13S3-ravi-PROD'', ''PDF-SEG-IMAGE-U13S4-ravi-PROD'', ''PDF-SEG-IMAGE-U13S5-ravi-PROD'', ''PDF-SEG-IMAGE-U13S6-ravi-PROD'', ''PDF-SEG-IMAGE-U13S7-ravi-PROD'',
+    ''PDF-SEG-IMAGE-U13S8-ravi-PROD''] (the set the REG6 assembly consumed) + standards, git-blob pinned; fonts PatrickHand-Regular only; maker_run Context-1654 (REG6 claimer); chain_makers = REG6 maker
+    + SEG-IMAGE makers [''TestB-1146'', ''Production-1147'', ''TestB-1152'', ''TestB-1210'', ''Context-1211'', ''Context-1153'', ''Production-1211'', ''TestB-1213'', ''Context-1654'']; 17 lettered panel_ids,
+    silent [] excluded, expected_pages 6 = pdfinfo; pair identical; type v16 current; round R26 unused for this type; minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next1852
   at: '2026-12-18T00:00:58+00:00'
   verdict: clean
-  note: 'pass2 noema other side answering r-2038 (minted_by ravi routing A-519 accepted): pair identical input_sha, pass1 clean audit findings [], sources sha-match/producers DONE/held empty per Ravi critique evidence r-2038 verified pair input_sha + lifecycle PENDING fresh targeted, targets side-disjoint, current type version; readiness flip PENDING->CLAIMABLE inputs ready'
+  note: 'pass2 noema other side answering r-2038 (minted_by ravi routing A-519 accepted): pair identical input_sha, pass1 clean audit findings [], sources sha-match/producers DONE/held empty per Ravi critique
+    evidence r-2038 verified pair input_sha + lifecycle PENDING fresh targeted, targets side-disjoint, current type version; readiness flip PENDING->CLAIMABLE inputs ready'
   side: noema
 history:
 - 2026-12-17T22:20:15+00:00 PLANNED->PENDING minted
 - 2026-12-18T00:00:58+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1852 answering r-2038
+- 2026-12-18T00:07:08+00:00 CLAIMABLE->CLAIMED by TestB-1906
+skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
+skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-18T00:27:08+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

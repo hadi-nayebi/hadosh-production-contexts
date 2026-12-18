@@ -1,0 +1,49 @@
+[
+ {
+  "job_id": "CLAIM-TestB-1906",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R26.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U13-ravi-R26 by TestB-1906 before work",
+  "enqueued_at": 1797552429.8663216
+ },
+ {
+  "job_id": "ENG-review-00073278",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U8-noema-REG6.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-ASSEMBLE-U8-noema-REG6",
+  "enqueued_at": 1797552453.3799133
+ },
+ {
+  "job_id": "SWEEP-1908",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261217-1906__testb__1906.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
