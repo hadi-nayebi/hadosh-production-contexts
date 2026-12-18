@@ -1,0 +1,16 @@
+session_id: 9ebd3139-120d-4aab-9e45-9a21bd12988c
+09:41:46 step 1 RUN date; read OPS-LANE-WAKEUP.md v15; ls Production lane_wakeup
+09:41:46 step 1 EXIT 0 stamp 20261218-0941, previous 0938 TLDR+resp local
+09:42:10 step 2 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+09:42:10 step 2 EXIT 0 seen ok, open 141 lines A-123..A-872, lens truth
+09:42:24 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs in repo; grep exit/a1-a3 0938 resp
+09:42:24 step 3 EXIT 0 fresh head 753b7ee0f759 batch 09:39:59; 0938 resp exit: none a1-a3 routed
+DECIDE claim production via lane_wake --run-kind production; multitask streams census + asks in same wake
+09:42:30 step 4 RUN git ls-tree fresh 0932/0935/0938; python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0941 --side ravi --run-kind production --claim
+09:42:41 step 4 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110; fresh has 0935 TLDR+log no resp, no 0938
+09:42:57 step 5 RUN census run_kind x lifecycle; asks.py open count; FRESH-CHECK-U6 ls/grep
+09:42:57 step 5 EXIT 0 production DONE266 HELD37 claimable0 submitted0; test PENDING3 CLAIMED/SUBMITTED/IN_REVIEW 0; asks 141 open 140 REPEATED
+09:43:13 step 6 RUN grep FRESH R47/R48 lifecycle/pass2; asks.py add WORKER production C407 repair 0938 resp exit: none
+09:43:13 step 6 EXIT 0 FRESH-CHECK-U6 noema-R47 + ravi-R48 PENDING pass2-flagged delete+remint owed owner; ask A-873
+DECIDE picked none caught up, no MINT ask; capacity to graduation (FRESH delete+remint) and resp exit repair
+09:43:30 step 7 RUN write 20261218-0941.md + session log; jobcommit TLDR-P0941

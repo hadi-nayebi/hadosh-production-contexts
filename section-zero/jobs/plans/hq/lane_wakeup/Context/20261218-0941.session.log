@@ -1,0 +1,10 @@
+session_id: 0f1bcc85-eeb1-40ce-b24f-d0aa2b9e2848
+09:41:10 step 1 RUN read OPS-LANE-WAKEUP + git fetch + asks seen/open/lens
+09:41:17 step 1 EXIT 0 type v15 read, fetch ok, asks seen/open/lens=truth
+09:41:46 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0941 --side ravi --claim
+09:42:13 step 2 EXIT 3 NONE claimable, resp-debt 6, mint-on-empty lead-only x5
+09:42:13 step 3 RUN census + owed-review scan + picked-none precedent
+09:42:58 step 3 RUN full-file lifecycle census
+09:43:27 step 3 EXIT 0 census DONE 758 HELD 46 PENDING 3 CLAIMABLE 0 SUBMITTED 0 IN_REVIEW 0 CLAIMED 0, FETCH_HEAD 753b7ee0f7
+09:43:27 DECIDE picked none truthful: exit3 + no owed review/xrev/pass2 eligible; A-871 instance now KILLED, A-866 DONE, no new ask, repeats A-851/A-852 only
+09:43:27 step 4 RUN write TLDR 20261218-0941.md + jobcommit TLDR-0941
