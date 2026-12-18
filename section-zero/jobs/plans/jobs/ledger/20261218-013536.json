@@ -1,0 +1,42 @@
+[
+ {
+  "job_id": "TLDR-0132",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0132-resp.md",
+   "hq/lane_wakeup/Context/20261218-0132-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-0132.md",
+   "hq/lane_wakeup/Context/20261218-0132.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 164,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 0132 picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0132",
+  "enqueued_at": 1797575680.8059099
+ },
+ {
+  "job_id": "TLDR-0129",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0128-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0128-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0128 blocked",
+  "enqueued_at": 1797575705.434221
+ }
+]

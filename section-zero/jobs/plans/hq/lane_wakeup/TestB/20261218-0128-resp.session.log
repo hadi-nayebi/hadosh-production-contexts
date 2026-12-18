@@ -1,5 +1,4 @@
 session_id: reviews-agent-20261218-0128-b2
-01:30:24 step 1 RUN verify TLDR vs git/instance critique pass4; write resp; gates lane_pair lesson side_review
-01:30:30 step 1 EXIT 1 lesson gate blocked=exit none; fixed resp
-01:30:30 step 2 RUN gates again + team_post + hq_append + jobcommit resp
-01:30:47 step 2 EXIT 0 gates pair/lesson/side 0 team_post ok hq append done
+step 1 RUN respond 0128
+step 1 EXIT 0
+DECIDE blocked

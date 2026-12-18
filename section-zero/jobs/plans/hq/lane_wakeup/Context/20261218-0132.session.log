@@ -1,0 +1,15 @@
+session_id: a97c40e8-f9c6-4305-8f95-d4fce12e0915
+01:33:04 step 1 RUN pwd; date; ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/hq/lane_wakeup/Context/
+01:33:04 step 1 EXIT 0 polish dir, stamp 20261218-0133, type present
+01:33:20 step 2 RUN ls -t plans/hq/lane_wakeup/Context/; cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+01:33:20 step 2 EXIT 0 OPS-LANE-WAKEUP v15 read; latest 0130 no resp yet
+01:33:27 step 3 RUN git fetch repo muse/sz-jobs; asks seen/open/lens; lane_wake --lane Context --worker Context-0132 --side ravi --claim
+01:33:35 step 3 EXIT 0 fetch b81cc004d9; asks open 105 lines; lens production
+01:33:35 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0132 --side ravi --claim
+01:34:31 step 4 EXIT 4 NONE claimable; SKIPPED noema-R10 side, ravi-R10 lane Teamwork; resp-debt 6; 5 UNIT-PDF lead-only
+01:34:31 step 5 RUN grep A-301/A-473 in open asks
+01:34:31 step 5 EXIT 0 repeats A-301 mint, A-473 resp-debt; no A-677/678 in open list
+DECIDE picked none exit4 is mint/lane-map fault repeat A-301, no new ask reworded
+01:34:31 step 6 RUN assemble TLDR 20261218-0132.md with open asks + lens production
+01:34:40 step 6 EXIT 0 TLDR assembled 105 open asks
+01:34:40 step 7 RUN python3 plans/context/jobcommit.py TLDR-0132 "Context wakeup 0132 picked none exit4" --files plans/hq/lane_wakeup/Context/20261218-0132.md plans/hq/lane_wakeup/Context/20261218-0132.session.log plans/hq/asks.jsonl --author ravi
