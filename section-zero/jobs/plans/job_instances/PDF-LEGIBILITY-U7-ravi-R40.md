@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U7-ravi-R40
 type_version: 17
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'LEGIBILITY test round 40 unit-07 at v17: judge first chain-assembled unit-07 PDF plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf sha256 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09
   (identical bytes both ASSEMBLE copies, producer PDF-ASSEMBLE-U7-ravi-REG7 DONE), per-panel V43 pin min_caption_px 9 plus banned default-sans; 12 lettered panels, 0 silent, 4 pages. aspect: first-verdict
@@ -249,10 +249,23 @@ history:
 - 2026-12-18T12:12:59+00:00 CLAIMABLE->CLAIMED by Production-0712
 - 2026-12-18T12:15:21+00:00 CLAIMED->RUNNING
 - 2026-12-18T12:15:21+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U7-ravi-R40/checklist.json
+- 2026-12-18T12:27:40+00:00 SUBMITTED->IN_REVIEW side-review yes by ravi-sprint0723-side
 held_since: ''
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T12:32:59+00:00'
 seal_output: plans/job_instances/PDF-LEGIBILITY-U7-ravi-R40/checklist.json
+side_review:
+  by: ravi-sprint0723-side
+  verdict: 'yes'
+  evidence: 'run-checks CHECKS GREEN (checklist/pdf_binding/render_width/render_set/font_binding/hq_note exit0); sample 5+: pdf sha256 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09 =
+    checklist pdf_sha = ASSEMBLE-U7-ravi-REG7 record pdf_sha, 4 pages 595.44pt; 12/12 panels S1:P1..S4:P12 pass V43 = minted panel_ids, fail_count 0 verdict pass; caption 12pt/595.44*400=8.06px normalised
+    21.76 vs min 9; pdffonts sole PHKOUJ+PatrickHand-Regular embedded, not banned; renders 1-4 all 400x566, viewed render-2/4 captions legible dark-on-white below art no balloon coverage; pair noema-R40
+    same input/verdict 12/12 (untouched); maker claimed_by/reader Production-0712, maker_run Context-0635, reviewer non-maker'
+  at: '2026-12-18T12:27:40+00:00'
+side_reviews:
+- by: ravi-sprint0723-side
+  verdict: 'yes'
+  at: '2026-12-18T12:27:40+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

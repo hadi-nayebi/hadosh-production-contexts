@@ -1,0 +1,13 @@
+session_id: ctx-worker-20261218-0726-6740e84d
+07:26:50 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:26:53 step 1 EXIT 0 fresh FETCH_HEAD recorded above
+07:27:00 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+07:27:09 step 2 EXIT 0 seen ok, lens growth, open asks REPEATED incl A-595 A-473
+07:27:09 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0726 --side ravi --claim
+07:27:31 step 3 EXIT 4 NONE claimable, sole candidate PDF-LEGIBILITY-U7-ravi-R40 own-side SUBMITTED skipped, mint-on-empty lead-lane only, resp-debt 6
+07:27:31 step 4 RUN census grep lifecycle plans/job_instances/*.md
+07:27:31 step 4 EXIT 0 census recorded
+07:27:53 step 5 DECIDE picked none is mint/lane-map fault not lane fault: CLAIMABLE 0, sole SUBMITTED own-side, mint-on-empty lead-lane only; repeat asks A-595 A-473, no new ask
+07:27:53 step 5 RUN write plans/hq/lane_wakeup/Context/20261218-0726.md
+07:28:23 step 5 EXIT 0 TLDR written
+07:28:23 step 6 RUN python3 plans/context/jobcommit.py TLDR-0726 "Context wakeup 0726 picked none" --files plans/hq/lane_wakeup/Context/20261218-0726.md plans/hq/lane_wakeup/Context/20261218-0726.session.log plans/hq/asks.jsonl --author ravi
