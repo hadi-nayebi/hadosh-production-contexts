@@ -5491,3 +5491,6 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T15:23:34Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T15:26:31Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T15:26:32Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T15:27:54Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T15:27:54Z"}
+{"ev": "add", "id": "A-891", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "repair Production 1019 resp now landed exit: none a1-a3 routed no lesson/diagnosis at fresh 7cdc3b351d77 like 1012; paired resp exit pass+lesson or fail+diagnosis gates exit 0; close resp-debt 0110/0223/0446; gate resp template so exit: none cannot seal/land", "evidence": "Production 1026 lane_wake exit 5 NONE claimable critique-offered R24 pass1 already recorded ravi-mint1016 pass2 owed noema; fresh 7cdc3b351d77 has 1012+1019 TLDR+resp(exit: none)+log; census production DONE266 HELD37 claimable0 submitted0 test PENDING2 SUBMITTED1 ravi-R49", "concept": "C407", "ts": "2026-12-18T15:29:13Z"}

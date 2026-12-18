@@ -1,0 +1,30 @@
+session_id: testb-worker-78a8d194-2943-45a7-ace5-b0a938fd5606
+10:23:32 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+10:23:34 step 1 EXIT 0 b5c03475f4 batch 10:23:11: 4 jobs (+93 -11 lines, 9 files)
+10:23:34 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+10:23:34 step 2 EXIT 0 seen
+10:23:34 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+10:23:34 step 3 EXIT 0 open asks saved
+10:23:34 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+10:23:34 step 4 EXIT 0 lens
+10:23:34 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1022 --side ravi --claim
+10:23:54 step 5 EXIT 0 claim output saved
+10:25:06 step 6 RUN read history files listed in claim (24 files) + instructions tail
+10:25:06 step 6 EXIT 0 history files read/skimmmed
+10:25:06 step 7 RUN census job_instances lifecycle/side + owed reviews
+10:25:06 step 7 EXIT 0 census
+10:25:06 step 8 RUN python3 plans/core/jobs/jobs.py --help
+10:25:06 step 8 EXIT 0 jobs-help
+10:25:15 step 9 RUN python3 plans/core/jobs/jobs.py run-checks PDF-FRESH-CHECK-U6-ravi-R49
+10:26:29 step 9 EXIT 0 run-checks
+10:27:06 DECIDE reactivated instance, prior 1002 report/status/note intact, blind checker fix n-2900 landed, seal after 4/4 checks; do not re-judge or hand-edit
+10:27:06 step 10 RUN sha256sum pdf + head fresh_check
+10:27:06 step 10 EXIT 0 sha verified
+10:27:06 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-FRESH-CHECK-U6-ravi-R49 --output plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R49/fresh_check_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.md --by TestB-1022
+10:27:07 step 11 EXIT 0 seal
+10:27:29 step 12 RUN asks.py add A-885 exact-what dedupe
+10:27:39 step 12 EXIT 0 ask deduped
+10:28:26 step 13 RUN write plans/hq/lane_wakeup/TestB/20261218-1022.md
+10:28:26 step 13 EXIT 0 TLDR written
+10:28:26 step 14 RUN python3 plans/context/jobcommit.py TLDR-B1022 TestB-1022-R49-sealed --files plans/hq/lane_wakeup/TestB/20261218-1022.md plans/hq/lane_wakeup/TestB/20261218-1022.session.log plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R49.md plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R49/fresh_check_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.md plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R49/fresh_status_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.json plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R49.files/submit.md plans/hq/asks.jsonl --author ravi
+10:28:27 step 14 EXIT 0 jobcommit
