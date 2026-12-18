@@ -123,7 +123,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-u4p2-P2-ravi-CAL3
 type_version: 11
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'PANEL-IMAGE v11 CAL3 approved_panel panel P2 unit-04 page 2 (ravi side, same input both sides): remake approved panel, composition from composition_ref plans/context/units/panel-refs/u4p2-P2-ref.png,
   balloons/cards/labels overlaid from approved pixels, no look score (D41). CALIBRATION C173 (Hadi 2026-12-16 12:53+13:54; no star, no production): current-version calibration round scored by cal_verdict
@@ -225,12 +225,6 @@ standards_sha: cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d
 same_input_reason: 'C173 CAL3 batch delete+remint TLDR-2130b: CAL2 batch flaw (u4p2 ravi skill_sha 47434c0c stale vs landed 90398693 n-2729; U4S1 draft_brief pairs side-specific inputs input_sha differ
   Context-2128); CAL3 approved_panel same input both sides, skill pin re-derived at mint'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
-- pass: 2
-  by: noema-pipeline-next2155
-  at: '2026-12-18T02:55:05+00:00'
-  verdict: flagged
-  note: 'pass2 noema targeted FLAGGED: PDF-PANEL-IMAGE-u4p2-P2-ravi-CAL3 pri30 C173 calibration CAL3; input_sha c39359fe identical pair copy, source pins 6/6 exact fresh, deps none, counted_overlays [] correct, targets side-disjoint, pass1 clean, no MISSING, BUT skill_sha 47434c0c59c6 does not match sha256 90398693e70a of landed PDF-PANEL-IMAGE skill file - D19 pin stale/wrong, stays PENDING, no CLAIMABLE flip faked; owner repin both copies to landed skill sha256 or delete+remint clean, then pass3; mint skill-pin gate must hash landed file not body'
-  side: noema
 minted_by: ravi
 input_sha: c39359fe50aca9791eed13e875851343f741d864
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
@@ -241,8 +235,21 @@ critique:
   verdict: clean
   note: 'pass1 CAL3 batch remint TLDR-2130b: approved_panel same input both sides (pair input_sha identical), v11 current, priority 30, sources pinned/exist, mint_critique audit p0 clean; skill_sha 47434c0c59c6 is CORRECT injected-body hash (jobs.convention_skill parks [contested lines; recomputed body sha256 47434c0c59c68950, whole-file sha256 90398693e70a differs by that parking) so n-2729 stale-pin flag used wrong hash form, do not re-flag; pass2 by non-minting side owed before CLAIMABLE'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next2155
+  at: '2026-12-18T02:55:05+00:00'
+  verdict: flagged
+  note: 'pass2 noema targeted FLAGGED: PDF-PANEL-IMAGE-u4p2-P2-ravi-CAL3 pri30 C173 calibration CAL3; input_sha c39359fe identical pair copy, source pins 6/6 exact fresh, deps none, counted_overlays [] correct, targets side-disjoint, pass1 clean, no MISSING, BUT skill_sha 47434c0c59c6 does not match sha256 90398693e70a of landed PDF-PANEL-IMAGE skill file - D19 pin stale/wrong, stays PENDING, no CLAIMABLE flip faked; owner repin both copies to landed skill sha256 or delete+remint clean, then pass3; mint skill-pin gate must hash landed file not body'
+  side: noema
+- pass: 3
+  by: noema-pipeline-next2215
+  at: '2026-12-18T03:09:44+00:00'
+  verdict: clean
+  note: 'pass3 noema targeted CLEAN withdrawing n-2734 wrong-form flag: PDF-PANEL-IMAGE-u4p2-P2-ravi-CAL3 pri30 C173; skill_sha 47434c0c59c6 is injected-body sha per jobs.convention_skill (contested lines parked before hashing, verified fresh in jobs.py; whole-file sha256 90398693e70a is wrong form r-2085/A-594 r-2088), equal both copies D19, input_sha c39359fe identical pair, source pins 6/6 exact fresh, deps none, counted_overlays [] correct, targets side-disjoint, pass1 clean, no MISSING; stray pass2 block moved into critique list; PENDING->CLAIMABLE'
+  side: noema
 history:
 - 2026-12-18T02:38:25+00:00 PLANNED->PENDING minted
+- 2026-12-18T03:09:44+00:00 PENDING->CLAIMABLE inputs ready pass3 clean noema-pipeline-next2215
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
