@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "CLAIM-Context-0250",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U13-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U13-pool-PROD by Context-0250 before work",
+  "enqueued_at": 1797580256.316128
+ }
+]
