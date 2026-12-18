@@ -3567,3 +3567,8 @@
 {"ev": "add", "id": "A-541", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-1936 CANCELLED cascade gate+cancel engine (copy scratch/gaps/jobs.py.gaps1936, selftest 567/567) when jobs-engine work-claim frees", "evidence": "LIFECYCLE_GAPS row 31; gate in local tree; GAPS-1836 still absent fresh git e7fd1134f", "concept": "C110", "ts": "2026-12-18T00:40:46Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T00:41:36Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T00:41:36Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T00:42:23Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T00:42:23Z"}
+{"ev": "add", "id": "A-542", "job": "sz-ctx-lane-tldr", "kind": "NOEMA", "resp": "allocation", "what": "Kill-scan undecided PDF-LEGIBILITY-U14-noema-R27 past kill_at 2026-12-18T00:38:29Z: noema side kills its own (r-1294), still undecided at Context 1941 pick", "evidence": "Context 1941 lane_wake kill-scan undecided PDF-LEGIBILITY-U14-noema-R27 side=noema scanner side=ravi past kill_at 2026-12-18T00:38:29+00:00", "concept": "C110", "ts": "2026-12-18T00:42:42Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T00:43:25Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T00:43:26Z"}

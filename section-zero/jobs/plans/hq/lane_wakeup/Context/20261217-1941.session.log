@@ -1,0 +1,20 @@
+session_id: ctx1941-worker-59d9cb45
+19:41:31 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+19:41:32 step 1 EXIT 0 fresh git fetched
+19:41:32 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1941 --side ravi --claim
+19:41:37 step 2 EXIT 0 lane_wake claim
+19:41:46 step 3 RUN inspect instance+partner+submit
+19:41:46 step 3 EXIT 0 inspected
+19:41:56 step 4 RUN jobs.py run-checks + sha + panel_map diff + pdftotext move counts
+19:41:57 step 4 EXIT 0 checks rerun
+19:42:16 step 5 RUN caption source + owed reviews scan
+19:42:16 step 5 EXIT 0
+19:42:23 step 6 RUN asks seen/open/lens
+19:42:23 step 6 EXIT 0 asks
+19:42:42 step 7 RUN asks add kill U14
+19:42:42 step 7 EXIT 0 ask added
+19:42:42 DECIDE cross-review verdict yes evidence identical sha to DONE partner 8/8 checks
+19:43:08 step 8 RUN write TLDR 1941
+19:43:08 step 8 EXIT 0 TLDR written
+19:43:15 step 9 RUN python3 plans/context/jobcommit.py TLDR-1941 Context wakeup review U9 REG6 --files plans/hq/lane_wakeup/Context/20261217-1941.md plans/hq/lane_wakeup/Context/20261217-1941.session.log plans/hq/asks.jsonl --author ravi
+19:43:16 step 9 EXIT 0 jobcommit queued
