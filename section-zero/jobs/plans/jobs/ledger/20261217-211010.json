@@ -1,0 +1,43 @@
+[
+ {
+  "job_id": "MANIFESTO-2100-1217",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-2100-1217.md",
+   "hq/asks.jsonl",
+   "hq/team_ravi/manifesto-20261217-2106__manifesto__2106.md",
+   "jobs/ctx/MANIFESTO-2100-1217.md",
+   "manifesto/20261217-21.md"
+  ],
+  "deletes": [],
+  "lines_added": 67,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "MANIFESTO-2100-1217.md": [
+    0,
+    502
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 21:00 streams mint14 approve6 stars0 DONE665 claimable3; delete duplicate resp-v10 census fix; A-569",
+  "enqueued_at": 1797559742.4821525
+ },
+ {
+  "job_id": "ENG-review-02090442",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S7-noema-REG15.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-CONTEXT-U12S7-noema-REG15",
+  "enqueued_at": 1797559745.3516366
+ }
+]
