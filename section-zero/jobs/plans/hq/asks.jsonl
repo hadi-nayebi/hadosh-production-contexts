@@ -4073,3 +4073,11 @@
 {"ev": "add", "id": "A-642", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "invalidate superseded PDF-FINAL100-U6-ravi-R5 (dep STAMP80 R5 INVALIDATED, no noema pair, R10 successor already HELD) so critique queue stops spending Production wakes on it; remint only via R10 chain when STAMP80+APPLY live on raised sha>=99 with skill pin", "evidence": "Production 0030 critique pass2 fallback flagged: audit HELD p1 C2/C3/C51, held_on names STAMP80-U6-ravi-R10 successor, FINAL100-U6-ravi-R10 HELD, 4/4 pins match, STAMPS.md absent", "concept": "C322", "ts": "2026-12-18T05:32:52Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T05:33:52Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T05:33:53Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T05:35:03Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T05:35:04Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T05:35:11Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T05:35:11Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T05:35:20Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T05:35:20Z"}
+{"ev": "add", "id": "A-643", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Remint/repin PDF-APPLY-U6-noema-R6 to PDF-STAMP80-U6-noema-R10: depends_on PDF-STAMP80-U6-noema-R1 CANCELLED and PDF-APPLY-U6-noema-R5 INVALIDATED, critique pass3 flagged Context 0033", "evidence": "Context 0033 lane_wake exit5 critique fallback pass3; mint_critique audit HELD p2 C2 dead deps C32/C38/C43 null fields; record flagged 2026-12-18T05:35:19Z; held_on requires re-pin to R10", "concept": "C321", "ts": "2026-12-18T05:35:55Z"}
+{"ev": "add", "id": "A-644", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint or unstick ravi-side claimable work for TestB: exit4 NONE claimable, only ravi candidate PDF-FRESH-CHECK-U14-ravi-R32 already CLAIMED by Learning-2337 on fresh git (stale local sync), 3 noema candidates skipped", "evidence": "TestB 0035 lane_wake exit4 NONE claimable CLAIM REFUSED U14-ravi-R32 Learning-2337; resp-debt 4", "concept": "C149", "ts": "2026-12-18T05:35:58Z"}

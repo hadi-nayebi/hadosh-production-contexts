@@ -1,0 +1,192 @@
+[
+ {
+  "job_id": "TLDR-P0021",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0021.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0021 wakeup: picked none, critique pass2 fallback flagged FINAL100-U6-noema-R10, A-637",
+  "enqueued_at": 1797571419.377612
+ },
+ {
+  "job_id": "MINTSTAMP-0021",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "hq/_workclaims/jobs-engine.lock"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint stamps C43/C38/C32 empty clocks (reservoir: fresh fills audited p0, pass2 never clean, never CLAIMABLE) + planted selftest; OPS-LANE-WAKEUP-ravi-R10 + OPS-LANE-RESPOND-ravi-R14 delete+remint, audit clean x2, pass1 recorded, pass2 owed noema",
+  "enqueued_at": 1797571454.0955346
+ },
+ {
+  "job_id": "ENG-review-05250792",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U5-noema-CAL9.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-LEGIBILITY-U5-noema-CAL9",
+  "enqueued_at": 1797571510.4655895
+ },
+ {
+  "job_id": "ENG-review-05251232",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P2-noema-CAL3.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-PANEL-IMAGE-u4p2-P2-noema-CAL3",
+  "enqueued_at": 1797571514.9690793
+ },
+ {
+  "job_id": "ENG-review-05251620",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P3-noema-CAL3.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-PANEL-IMAGE-u4p2-P3-noema-CAL3",
+  "enqueued_at": 1797571520.0847907
+ },
+ {
+  "job_id": "ENG-review-05252115",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEGMENT-U10-noema-REG9.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEGMENT-U10-noema-REG9",
+  "enqueued_at": 1797571523.4559062
+ },
+ {
+  "job_id": "TLDR-B0022",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0022.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0022 cross-review PDF-LEGIBILITY-U4-noema-CAL9",
+  "enqueued_at": 1797571537.5836625
+ },
+ {
+  "job_id": "TLDR-0023",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0023.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0023 cross-review PDF-LEGIBILITY-U4-noema-CAL9 evidence",
+  "enqueued_at": 1797571553.5912492
+ },
+ {
+  "job_id": "A606-YAMLREPAIR-0026",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U11S2P4-noema-REG5.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P2-noema-CAL2.md",
+   "job_instances/PDF-RAISE10-U10-noema-R8.md",
+   "job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 21,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-606 history-split repair remaining 6 corrupt instance records via jobcommit --repair-yaml route (3 CLAIMABLE picker-blocked, 3 KILLED)",
+  "enqueued_at": 1797571591.86321
+ },
+ {
+  "job_id": "TLDR-P0024",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0024.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0024 critique pass2 flagged PDF-FINAL100-U6-ravi-R10, production caught up",
+  "enqueued_at": 1797571593.9091809
+ },
+ {
+  "job_id": "SWEEP-0036",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-02/APPLY_WAVE.md",
+   "hq/lane_wakeup/Context/20261218-0030-resp.md",
+   "hq/lane_wakeup/Context/20261218-0030.md",
+   "hq/team_ravi/context-20261218-0033__context__0033.md"
+  ],
+  "deletes": [],
+  "lines_added": 145,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "APPLY_WAVE.md": [
+    3758,
+    4024
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

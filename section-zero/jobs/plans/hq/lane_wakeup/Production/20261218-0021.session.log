@@ -1,0 +1,17 @@
+session_id: prod-worker-0021-1797571260
+00:21:34 step 1 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+00:21:35 step 1 EXIT 0 seen; 52 open asks oldest A-123 age 311 runs; lens production
+00:21:55 step 2 RUN git fetch repo muse/sz-jobs; lane_wake.py --lane Production --worker Production-0021 --side ravi --run-kind production --claim
+00:22:26 step 2 EXIT 5 fetch shallow.lock held by another process; lane_wake exit 5 CRITIQUE-FALLBACK pass2 PDF-FINAL100-U6-noema-R10, 9 critique rounds owed, kill-scan 5 noema, WARN 6 unreadable instances
+00:22:30 step 3 RUN mint_critique.py audit --ids PDF-FINAL100-U6-noema-R10; read instance
+00:22:38 step 3 EXIT 0 audit HELD p1 C51 no skill pin
+00:22:40 step 4 RUN read dep STAMP80-U6-noema-R10 + ravi pair; ls STAMPS/segments/pdf_score; pdf_checks scene-lines
+00:22:42 step 4 EXIT 1 dep HELD blind-safe raised PDF owed; STAMPS.md segments.json pdf_score_defb3b2b absent; scene-lines exit 1
+00:22:53 step 5 DECIDE critique verdict flagged, cannot run as minted
+00:22:53 step 5 RUN mint_critique.py record PDF-FINAL100-U6-noema-R10 --pass 2 --by Production --side ravi --fallback --verdict flagged; recount CLAIMABLE/SUBMITTED/IN_REVIEW
+00:22:56 step 5 EXIT 0 flagged recorded; CLAIMABLE 1 test UNIT-PDF-U6-ravi-R2, ravi IN_REVIEW 0, noema SUBMITTED 5 IN_REVIEW 1
+00:23:05 step 6 RUN asks.py add MINT C322 FINAL100 U6 R10 remint
+00:23:05 step 6 EXIT 0 A-637
+00:23:10 step 7 RUN asks.py open recount; check 0019 resp paired
+00:23:12 step 7 EXIT 0 53 open asks; 0019 resp exists
+00:23:30 step 8 RUN write TLDR + session log; jobcommit TLDR-P0021

@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U5-noema-CAL9
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-05 at current version, noema side (D31 calibration on known answers, Hadi 2026-12-16 12:53): judge the Hadi-approved anchor plans/context/units/unit-05-APPROVED-v7.pdf
   (sha256 cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d, pinned in plans/context/units/unit-05/STAMPS.md); expected verdict PASS on every page (approved pages never fail a standard);
@@ -291,20 +291,32 @@ history:
 - 2026-12-17T20:27:53.537571+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T22:30:56+00:00 CLAIMABLE->CLAIMED by Reviews-1718
 - '2026-12-18T01:12:35+00:00 CLAIMED->KILLED kill-scan watchdog2003 past kill_at, no seal; cause: claimer Reviews-1718 wake timed out, no seal; change: different Reviews worker, targeted-fetch inputs before
-- '2026-12-18T04:20:06+00:00 CLAIMED->KILLED expired kill_at 2026-12-18T03:07:24+00:00 claimer Reviews-2138 no seal; cause stale claim past kill window; change reactivate attempts+1 verified pin, next claimer executes oldest-first'
-- '2026-12-18T04:20:06+00:00 KILLED->CLAIMABLE reactivated by noema-pipeline-next2330 inputs unchanged'
   claim'
-- ? 2026-12-18T02:32:23+00:00 KILLED->CLAIMABLE reactivated noema-pipeline-next2350 expired claim watchdog2003 kill b8fa403a, attempts 0->1, claim fields cleared, skill_sha db4120f88ba2 verified sha256
-    of landed skill file, change
-  : different worker claims oldest-ready pri1 fresh claim, never merge partial
+- '2026-12-18T02:32:23+00:00 KILLED->CLAIMABLE reactivated noema-pipeline-next2350 expired claim watchdog2003 kill b8fa403a, attempts 0->1, claim fields cleared, skill_sha db4120f88ba2 verified sha256 of
+  landed skill file, change: different worker claims oldest-ready pri1 fresh claim, never merge partial'
 - 2026-12-18T02:47:24+00:00 CLAIMABLE->CLAIMED by Reviews-2138
-- '2026-12-18T04:24:03+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next2335b pri1 reactivated copy, ravi pair DONE identical input, reader not maker approved-anchor'
-- '2026-12-18T04:24:03+00:00 CLAIMED->RUNNING'
-- '2026-12-18T04:24:03+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U5-noema-CAL9/checklist.json anchor calibration 23 pass balloon pages caption_px 5 render400, 14 fail null-caption non-balloon pages by construction, renders 1-37 landed, submit fail_count 14 verdict fail'
+- 2026-12-18T04:20:06+00:00 CLAIMED->KILLED expired kill_at 2026-12-18T03:07:24+00:00 claimer Reviews-2138 no seal; cause stale claim past kill window; change reactivate attempts+1 verified pin, next claimer
+  executes oldest-first
+- 2026-12-18T04:20:06+00:00 KILLED->CLAIMABLE reactivated by noema-pipeline-next2330 inputs unchanged
+- 2026-12-18T04:24:03+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next2335b pri1 reactivated copy, ravi pair DONE identical input, reader not maker approved-anchor
+- 2026-12-18T04:24:03+00:00 CLAIMED->RUNNING
+- 2026-12-18T04:24:03+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U5-noema-CAL9/checklist.json anchor calibration 23 pass balloon pages caption_px 5 render400, 14 fail null-caption
+  non-balloon pages by construction, renders 1-37 landed, submit fail_count 14 verdict fail
+- 2026-12-18T05:25:06+00:00 SUBMITTED->IN_REVIEW by ravi-Reviews-agent
+- 2026-12-18T05:25:06+00:00 IN_REVIEW->DONE
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: 6b2168d6705463bd45a98faa38bf664a2a5c704a
 kill_at: ''
 seal_output: plans/job_instances/PDF-LEGIBILITY-U5-noema-CAL9/checklist.json
+reviewed_at: '2026-12-18T05:25:06+00:00'
+review_wait_minutes: 61.0
+review:
+  by: ravi-Reviews-agent
+  verdict: 'yes'
+  evidence: 'cross-review ravi: A-606 history-split repaired via jobcommit --repair-yaml route (11 entries incl split-quoted claim fragment and ?-wrapped entry, scalars preserved), fm parses; pinned checks
+    rerun 6/6 green; sampled renders p8/p19/p24/p30 viewed: no balloon lettering, correctly fail null (ravi pair over-passed those 4), 23 pass at 5px@400=13.5 norm vs V43 9, 14 fail non-balloon by construction;
+    calibration type/mint finding, run faithfully executed'
+  at: '2026-12-18T05:25:06+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

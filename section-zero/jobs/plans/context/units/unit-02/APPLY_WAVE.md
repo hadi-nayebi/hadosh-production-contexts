@@ -24,13 +24,13 @@ Released by Hadi's approval of the Unit 2 storyboard v5 at 100% (2026-12-13 21:4
 | 29652 | UPDF-VERIFY-U02-FRAMES-2 | B013-B015 | reviews | pending | `plans/context/units/unit-02/VERIFY.md` | - |
 | 29692 | UPDF-VERIFY-U02-FRAMES-3 | B016-B018 | reviews | pending | `plans/context/units/unit-02/VERIFY.md` | - |
 | 29732 | UPDF-VERIFY-U02-FRAMES-4 | B019-B021 | reviews | pending | `plans/context/units/unit-02/VERIFY.md` | - |
-| 29772 | LAYER-U02-TWICE-TOKEN | B013-B015 | noema | pending | `system/scenes/section-zero (B013–B015 fragment)` | AUDIO-BASE-100 |
+| 29772 | LAYER-U02-TWICE-TOKEN | B013-B015 | noema | pending | `system/scenes/section-zero (B013–B015 fragment)` | none (AUDIO-BASE-100 released, see note) |
 
 ## Order
 1. Beat-file anchors 29005–29532 (context, muse/sz-jobs) now, in parallel.
 2. 29572 anchors VERIFY flips to pending when all 13 anchors are done; different fresh worker.
 3. Frame VERIFY 29612/29652/29692/29732 (reviews) read staging now, read-only, one render at a time. The twice token is expected absent (TARGET) until 29772.
-4. 29772 LAYER twice token (noema execute), held waiting_for AUDIO-BASE-100; after it lands, re-run 29652 (B013–B015).
+4. 29772 LAYER twice token (noema execute), NOT held: AUDIO-BASE-100 is `status: done` + `not_a_gate` (Hadi 2026-12-14 13:04/13:13; row file unparked 13:15). Released here 2026-12-18 00:33 EST (U1/U2 audit follow-up); asset landed to staging `system/scenes/assets/unit-02/twice-token@2x.png` sha256 6cecfad1…816b6. After it lands, re-run 29652 (B013–B015).
 5. Visual-narration appendix for the approved PDF: row 28605 UPDF-NARR-U02 (per-panel descriptions + Visual Storytelling), approval unchanged.
 
 ## Found, not minted (with reason)

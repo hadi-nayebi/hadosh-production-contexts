@@ -1,4 +1,5 @@
 ---
+
 type_id: PDF-PANEL-IMAGE
 title: One generated panel image, composition kept
 group: pdf
@@ -239,17 +240,16 @@ critique:
     standards_sha sha256 counted-bind), no MISSING, accept_output false'
   side: noema
 history:
-- 2026-12-17T20:46:51+00:00 PLANNED->PENDING minted
-- 2026-12-17T20:53:36.393743+00:00 PENDING->CLAIMABLE inputs ready (pass2 clean noema r-1972)
-- 2026-12-18T01:17:36+00:00 CLAIMABLE->CLAIMED by Forward-2009
-- 2026-12-18T02:16:58+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next2325 past kill_at 2026-12-18T01:37:36+00:00, no seal; cause: claimer Forward-2009 wake ended without seal inside kill window; change: reactivate next unit attempts+1 claim fields cleared, different worker claims oldest-ready, never merge partial
+- '2026-12-17T20:46:51+00:00 PLANNED->PENDING minted'
+- '2026-12-17T20:53:36.393743+00:00 PENDING->CLAIMABLE inputs ready (pass2 clean noema r-1972)'
+- '2026-12-18T01:17:36+00:00 CLAIMABLE->CLAIMED by Forward-2009'
+- '2026-12-18T02:16:58+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next2325 past kill_at 2026-12-18T01:37:36+00:00, no seal; cause: claimer Forward-2009 wake ended without seal inside kill window; change: reactivate next unit attempts+1 claim fields cleared, different worker claims oldest-ready, never merge partial'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: 283a0ee792a10ec55501538dc81c46d8877f39b0
 kill_at: '2026-12-18T01:37:36+00:00'
 ---
-
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
 
 ## 1. Start

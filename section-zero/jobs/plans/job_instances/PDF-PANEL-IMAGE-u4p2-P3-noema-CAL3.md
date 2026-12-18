@@ -124,7 +124,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-u4p2-P3-noema-CAL3
 type_version: 11
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'PANEL-IMAGE v11 CAL3 approved_panel panel P3 unit-04 page 2 (noema side, same input both sides): remake approved panel, composition from composition_ref plans/context/units/panel-refs/u4p2-P3-ref.png,
   balloons/cards/labels overlaid from approved pixels, no look score (D41). CALIBRATION C173 (Hadi 2026-12-16 12:53+13:54; no star, no production): current-version calibration round scored by cal_verdict
@@ -261,6 +261,7 @@ history:
 - 2026-12-18T04:53:41+00:00 CLAIMED->RUNNING
 - 2026-12-18T04:53:41+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-noema-CAL3/P3.png
 - 2026-12-18T04:57:29+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-18T05:25:16+00:00 IN_REVIEW->DONE
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 kill_at: '2026-12-18T05:06:29+00:00'
 run_by_other_side: ravi-Context after 96m claim deadline
@@ -278,6 +279,14 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-18T04:57:29+00:00'
+reviewed_at: '2026-12-18T05:25:16+00:00'
+review_wait_minutes: 31.6
+review:
+  by: ravi-Reviews-agent
+  verdict: 'yes'
+  evidence: 'cross-review ravi (Reviews lane ran neither copy, paired_makers Context/Production): pinned checks rerun 5/5 green (image/composition/overlay/provenance/hq_note); final P3.png viewed: balloon
+    ''Let this grid mark a reference speed'', [6, 2, 3] card and SPEED arrow legible, tray/grid/boats/book coherent, no split/inset'
+  at: '2026-12-18T05:25:16+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

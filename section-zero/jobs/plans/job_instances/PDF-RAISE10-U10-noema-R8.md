@@ -1,4 +1,5 @@
 ---
+
 type_id: PDF-RAISE10
 title: Review-edit a unit PDF to raise its honest score by about 10
 group: pdf
@@ -186,18 +187,17 @@ critique:
     inputs ready'
   side: noema
 history:
-- 2026-12-17T18:49:51+00:00 PLANNED->PENDING minted
-- 2026-12-17T18:52:20+00:00 PENDING->HELD waiting PDF-LEGIBILITY-U10-ravi-R15
+- '2026-12-17T18:49:51+00:00 PLANNED->PENDING minted'
+- '2026-12-17T18:52:20+00:00 PENDING->HELD waiting PDF-LEGIBILITY-U10-ravi-R15'
 - '2026-12-17T21:02:50+00:00 HELD->PENDING released W3: deps PDF-ASSEMBLE-U10-ravi-REG5 + PDF-LEGIBILITY-U10-ravi-R15 DONE in fresh git 8f8dfedb; critique pass1 preserved, pass2 owed'
-- 2026-12-18T00:07:21+00:00 CLAIMABLE->CLAIMED by Execute-1858
-- 2026-12-18T02:16:58+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next2325 past kill_at 2026-12-18T00:27:21+00:00, no seal; cause: claimer Execute-1858 wake ended without seal inside kill window; change: reactivate next unit attempts+1 claim fields cleared, different worker claims oldest-ready, never merge partial
+- '2026-12-18T00:07:21+00:00 CLAIMABLE->CLAIMED by Execute-1858'
+- '2026-12-18T02:16:58+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next2325 past kill_at 2026-12-18T00:27:21+00:00, no seal; cause: claimer Execute-1858 wake ended without seal inside kill window; change: reactivate next unit attempts+1 claim fields cleared, different worker claims oldest-ready, never merge partial'
+- '2026-12-18T05:20:45+00:00 KILLED->CLAIMABLE inputs ready reactivate attempts+1 inputs unchanged identical input_sha pair PDF-RAISE10-U10-ravi-R8 DONE; cause prior claim expired no seal, change fresh lane claim'
 held_count: 1
 skill_path: plans/job_types/_skills/PDF-RAISE10.skill.md
 skill_sha: a3dd52eed574208ab8651d6d7681d9ba6b41aa48ba73e68e63dc58ea6a8cd6d9
 kill_at: ''
-- '2026-12-18T05:20:45+00:00 KILLED->CLAIMABLE inputs ready reactivate attempts+1 inputs unchanged identical input_sha pair PDF-RAISE10-U10-ravi-R8 DONE; cause prior claim expired no seal, change fresh lane claim'
 ---
-
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
 
 ## 1. Start

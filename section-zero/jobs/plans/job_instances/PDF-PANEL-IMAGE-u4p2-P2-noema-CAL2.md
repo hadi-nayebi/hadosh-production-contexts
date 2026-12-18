@@ -1,4 +1,5 @@
 ---
+
 type_id: PDF-PANEL-IMAGE
 title: One generated panel image, composition kept
 group: pdf
@@ -241,17 +242,16 @@ critique:
   side: ravi
 minted_by: noema
 history:
-- 2026-12-17T21:39:11+00:00 PLANNED->PENDING minted
-- 2026-12-17T22:44:11+00:00 PENDING->CLAIMABLE inputs ready
-- 2026-12-17T23:45:22+00:00 CLAIMABLE->CLAIMED by Learning-1827
-- 2026-12-18T02:16:58+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next2325 past kill_at 2026-12-18T00:05:22+00:00, no seal; cause: claimer Learning-1827 wake ended without seal inside kill window; change: reactivate next unit attempts+1 claim fields cleared, different worker claims oldest-ready, never merge partial
+- '2026-12-17T21:39:11+00:00 PLANNED->PENDING minted'
+- '2026-12-17T22:44:11+00:00 PENDING->CLAIMABLE inputs ready'
+- '2026-12-17T23:45:22+00:00 CLAIMABLE->CLAIMED by Learning-1827'
+- '2026-12-18T02:16:58+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next2325 past kill_at 2026-12-18T00:05:22+00:00, no seal; cause: claimer Learning-1827 wake ended without seal inside kill window; change: reactivate next unit attempts+1 claim fields cleared, different worker claims oldest-ready, never merge partial'
 kill_at: '2026-12-18T00:05:22+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 claimed_head: 2aa54e743c93ef39972a0a2233d606c946c0e477
 ---
-
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
 
 ## 1. Start

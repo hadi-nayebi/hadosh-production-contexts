@@ -1,0 +1,16 @@
+session_id: testb-20261218-0022-worker-df47c538
+00:23:20 step 1 RUN read OPS-LANE-WAKEUP v15 + prior TestB 0019 TLDR/log
+00:23:20 step 1 EXIT 0 prior wake review CAL3 third issue, resp-debt 4
+00:23:20 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:23:45 step 2 EXIT 0 fresh fetch HEAD 770335df28
+00:23:45 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0022 --side ravi --claim
+00:24:20 step 3 EXIT 0 REVIEW PDF-LEGIBILITY-U4-noema-CAL9 resp-debt5 sweep refused 6
+00:24:20 step 4 RUN grep instance fm + cat submit + checklist head
+00:24:50 step 4 EXIT 0 SUBMITTED watchdog-2133 fail_count24 verdict fail p2-p6 pass null rest
+00:24:50 step 5 RUN 6 deliverable checks verbatim + partner + sha/pdffonts
+00:25:10 step 5 EXIT 0 checks 6/6 partner ravi DONE identical fail24 viewed p1 p2 p10 p29
+00:25:10 step 6 RUN asks seen/open/lens + add anchor panel_ids ask
+00:26:00 DECIDE verdict-yes evidence: 6/6 checks, 5/5 sampled, fail is mint construction not maker error; worker does not stamp
+00:26:00 step 7 RUN write TLDR 20261218-0022.md with asks/lens/streams
+00:26:00 step 7 EXIT 0 TLDR written
+00:26:00 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0022 ... --files TLDR session-log asks.jsonl --author ravi

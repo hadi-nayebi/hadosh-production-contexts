@@ -352,6 +352,19 @@ def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudicat
             if _m:
                 fm["rehold_ack"] = [x.strip() for x in _m.group(1).split(",") if x.strip()]; break
     if new == "CLAIMABLE": fm["claimed_by"] = fm["claimed_at"] = fm["kill_at"] = ""  # clear stale claim (2340 reactivation kept Context-2340)
+    # GAPS-2336 C179/C110: release clears the wait mark in move() itself.
+    # Census 2026-12-17 23:36: 1017 instances CLAIMABLE 4 (all held_on
+    # clean) only because readiness/reactivate/release_graduated each
+    # remember fm["held_on"]="" by hand before the move; planted
+    # HELD/ESCALATED->CLAIMABLE and HELD->PENDING kept held_on="stale old
+    # input" + held_since -- and pickable_state excludes CLAIMABLE with
+    # held_on, so one forgotten clear makes a ready job silently
+    # unpickable (stream 3). Mirror of GAPS-2136 (wait stamps held_on):
+    # CLAIMABLE/PENDING clear held_on/held_since unless the caller passes
+    # held_on= explicitly (mint PENDING passes "").
+    if new in ("CLAIMABLE", "PENDING"):
+        fm["held_on"] = held_on if held_on is not None else ""
+        if not fm["held_on"]: fm.pop("held_since", None)
     fm["lifecycle"] = new
     fm.setdefault("history", []).append(f"{iso(t)} {old}->{new}" + (f" {note}" if note else ""))
 
@@ -1073,6 +1086,19 @@ def mint(tid, fill):
     fm["size_bucket"], fm["kill_at_minutes"] = b, 2 * b
     fm["lifecycle"] = "PLANNED"
     move(fm, "HELD" if fill.get("held_on") else "PENDING", "minted", via_pending=True, held_on=fill.get("held_on") or "")
+    # C43/C38/C32 mint stamps (2026-12-18 reservoir diagnosis): audit requires
+    # claimed_by/maker_run id strings, claimed_at/held_since/done_at ISO-or-empty,
+    # own_minutes empty-or-number, held_minutes int, hadi_verdict bool on every
+    # open test round, but mint stamped none of them and move() pops held_since
+    # on PENDING -- a fresh mint from a clean fill (OPS-LANE-WAKEUP-ravi-R10,
+    # OPS-LANE-RESPOND-ravi-R14) audited C43 p0, so pass 2 could never record
+    # clean and the fill never became CLAIMABLE. Clone fills carrying the
+    # template stamps masked it. Stamp the empty defaults at mint, after move.
+    for _k, _v in (("claimed_by", ""), ("maker_run", ""), ("claimed_at", ""),
+                   ("held_since", ""), ("done_at", ""), ("own_minutes", ""),
+                   ("held_minutes", 0), ("hadi_verdict", False)):
+        if not isinstance(fm.get(_k), type(_v)) or fm.get(_k) is None:
+            fm[_k] = _v
     iid = fill.get("instance_id") or f"{tid}-{fill.get('scope',{}).get('unit','x')}-{now().strftime('%H%M%S')}"
     fm["instance_id"] = iid
     p = inst_path(iid)
@@ -2338,6 +2364,9 @@ def selftest():
     assert mint("T-DECL", dict(_decl, instance_id="DECLTEST", panel_ids='["P1"]', lead_inbox="inbox_noema", run_kind="test", side="noema")) == "DECLTEST"; ok += 1
     _tfm, _ = read(inst_path("DECLTEST"))
     assert _tfm["lifecycle"] == "PENDING"; ok += 1  # test rounds of ungraduated types mint normally
+    assert _tfm["claimed_by"] == "" and _tfm["maker_run"] == "" and _tfm["claimed_at"] == "" \
+        and _tfm["held_since"] == "" and _tfm["done_at"] == "" and _tfm["own_minutes"] == "" \
+        and _tfm["held_minutes"] == 0 and _tfm["hadi_verdict"] is False; ok += 1  # C43/C38/C32 mint stamps: fresh test mint carries audit-clean empty clocks, never None
     ok += expect_fail(mint, "T-DECL", dict(_decl, instance_id="DECLREGPROD", panel_ids='["P1"]', lead_inbox="inbox_noema", run_kind="production", side="noema", registry_file="plans/context/assets/registry-test-noema.json"))  # MAIN-1743a test registry refused in production mint
     ok += expect_fail(mint, "T-DECL", dict(_decl, instance_id="DECLREGCANON", panel_ids='["P1"]', lead_inbox="inbox_ravi", run_kind="test", side="ravi", registry_file="plans/context/assets/registry.json"))  # MAIN-1743a test round refused canonical registry
     ok += expect_fail(mint, "T-DECL", dict(_decl, instance_id="DECLREGSIDE", panel_ids='["P1"]', lead_inbox="inbox_ravi", run_kind="test", side="ravi", registry_file="plans/context/assets/registry-test-noema.json"))  # MAIN-1743a wrong-side test copy refused
@@ -2615,6 +2644,19 @@ def selftest():
     _hm = {"instance_id": "HELDMARK", "lifecycle": "PLANNED", "history": [], "held_on": ""}
     move(_hm, "HELD", "minted", via_pending=True, held_on="manual hold: owner review")
     assert _hm["held_on"] == "manual hold: owner review"; ok += 1  # explicit held_on preserved, note stays history
+    # GAPS-2336 C179/C110: release (CLAIMABLE/PENDING) clears held_on +
+    # held_since in move(); a stale wait mark can no longer make a ready
+    # job silently unpickable, explicit held_on= still wins.
+    for _old, _new, _kw in (("HELD", "CLAIMABLE", {"via_readiness": True}),
+                            ("ESCALATED", "CLAIMABLE", {"via_reactivate": True}),
+                            ("HELD", "PENDING", {"via_pending": True})):
+        _rm = {"instance_id": "RELEASEMARK", "lifecycle": _old, "history": [],
+               "held_on": "stale old input", "held_since": "2026-12-17T00:00:00+00:00"}
+        move(_rm, _new, "inputs ready", **_kw)
+        assert _rm["lifecycle"] == _new and _rm["held_on"] == "" and "held_since" not in _rm; ok += 1
+    _rm = {"instance_id": "RELEASEMARK", "lifecycle": "PLANNED", "history": [], "held_on": "stale"}
+    move(_rm, "PENDING", "minted", via_pending=True, held_on="")
+    assert _rm["held_on"] == ""; ok += 1  # mint explicit clear still exact
     # BACKLOG-W2: ESCALATED exits — rehold to HELD (exact held_on note, strikes reset)
     # and kill to INVALIDATED with reason; reasonless both refused, nothing mutated.
     _er = {"instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}

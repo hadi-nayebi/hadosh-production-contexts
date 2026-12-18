@@ -1,0 +1,20 @@
+session_id: ctx-20261218-0023-worker-001
+00:23:36 step 1 RUN read OPS-LANE-WAKEUP.md + list Context lane dir + date + previous TLDR 0017 head
+00:23:36 step 1 EXIT 0 type v15, latest TLDR 0017 picked none exit5 critique fallback
+00:23:40 step 2 RUN git fetch fresh muse/sz-jobs depth 1500
+00:23:46 step 2 EXIT 0 FETCH_HEAD 770335df287a
+00:23:51 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0023 --side ravi --claim
+00:24:21 step 3 EXIT 0 REVIEW PDF-LEGIBILITY-U4-noema-CAL9 cross-review fallback; resp-debt 6; review-deadline refused 6 unreadable
+00:24:21 step 4 RUN read instance PDF-LEGIBILITY-U4-noema-CAL9 + type file + submit.md + checklist.json head
+00:24:47 step 4 EXIT 0 instance SUBMITTED watchdog-2133, checklist 29 panels 5 pass 24 fail null, submit verdict fail
+00:24:47 step 5 RUN rerun 6 deliverable checks from instance front matter + sample 5 claims (sha, renders, counts, normalised px, pdffonts)
+00:25:11 step 5 EXIT 0 checks 6/6 exit 0, sampled claims 5/5 true
+00:25:11 DECIDE cross-review evidence supports agent stamp yes (truthful FAIL verdict); calibration expected-PASS fault is mint/type [L:mint]
+00:25:11 step 6 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+00:25:24 step 6 EXIT 0 asks open 93 lines, lens communication
+00:25:24 step 7 RUN asks.py add MINT PDF-LEGIBILITY-U4-noema-CAL9 calibration panel_ids
+00:25:47 step 7 EXIT 0 ask A-639 added
+00:25:47 step 8 RUN write TLDR 20261218-0023.md + shape check
+00:25:52 step 8 EXIT 0 TLDR written 111 lines
+00:25:52 step 9 RUN jobcommit TLDR-0023
+00:25:53 step 9 EXIT 0 jobcommit TLDR-0023

@@ -1,4 +1,5 @@
 ---
+
 type_id: PDF-SEG-DRAFT
 title: Segment draft layout+balloons+effects
 group: pdf
@@ -213,17 +214,16 @@ critique:
   side: ravi
 minted_by: noema
 history:
-- 2026-12-17T21:34:59+00:00 PLANNED->PENDING minted
-- 2026-12-17T22:27:19+00:00 PENDING->CLAIMABLE inputs ready
-- 2026-12-17T23:20:27+00:00 CLAIMABLE->CLAIMED by Forward-1809
-- 2026-12-18T02:16:58+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next2325 past kill_at 2026-12-17T23:40:27+00:00, no seal; cause: claimer Forward-1809 wake ended without seal inside kill window; change: reactivate next unit attempts+1 claim fields cleared, different worker claims oldest-ready, never merge partial
+- '2026-12-17T21:34:59+00:00 PLANNED->PENDING minted'
+- '2026-12-17T22:27:19+00:00 PENDING->CLAIMABLE inputs ready'
+- '2026-12-17T23:20:27+00:00 CLAIMABLE->CLAIMED by Forward-1809'
+- '2026-12-18T02:16:58+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next2325 past kill_at 2026-12-17T23:40:27+00:00, no seal; cause: claimer Forward-1809 wake ended without seal inside kill window; change: reactivate next unit attempts+1 claim fields cleared, different worker claims oldest-ready, never merge partial'
 kill_at: '2026-12-17T23:40:27+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
 skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 claimed_head: 5f0f6f005e6da1534538831c343f713cd265fe03
 ---
-
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 
 ## 1. Start
