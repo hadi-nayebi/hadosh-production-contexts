@@ -5912,3 +5912,5 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T18:20:44Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T18:21:08Z"}
 {"ev": "add", "id": "A-963", "job": "sz-tldr-5min", "kind": "MINT", "resp": "production", "what": "Mint OPS-LANE-RESPOND-ravi-R15-R redo: ravi R15 REJECTED 13:14 EST, no redo in remote tree, pair cannot re-earn star", "evidence": "sprint1313 side worker fresh git c11d665f: side_review yes Context 13:09, cross-review REJECTED noema 13:14 check exit1 asks/hq_pointer, rerun now exit0 binding landed after; only noema-R15-R exists", "concept": "C278", "ts": "2026-12-18T18:21:51Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T18:22:58Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T18:22:58Z"}
