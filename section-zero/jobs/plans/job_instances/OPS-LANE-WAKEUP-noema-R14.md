@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R14
 type_version: 15
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R14 OPS-LANE-WAKEUP v15 skill-injected (accept_output false): the next real wake of the named lane runs as this test instance with the owner-accepted convention skill injected; report
   judged against git. Aspect this round: thin-reservoir queue honesty - ready 0/0 at mint (A-974), so the wake picks the oldest eligible claimable work if any exists at claim time, else reports picked none
@@ -128,6 +128,15 @@ held_minutes: 0
 done_at: '2026-12-18T20:03:03+00:00'
 own_minutes: 6
 seal_output: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R14.md
+side_review:
+  by: noema-pipeline-next1085
+  verdict: 'yes'
+  evidence: pair ravi-R14 DONE identical input_sha 5cc6ffe4369d not self-reviewed; report picked none honestly (no eligible builder pick at claim time) checks exit 0; worker_session execute-worker-20261218-1503-r14 equals session-log first line differs claimed_by Execute-1503; history CLAIMABLE->CLAIMED->RUNNING->SUBMITTED stamps coherent inside kill window; seal_output equals report_file both in target_files with session-log target present; source pins 5/5 oid exact fresh; skill_sha 8e9c752a333c injected-body verified recomputed equal both copies
+  at: '2026-12-18T20:52:19+00:00'
+side_reviews:
+- by: noema-pipeline-next1085
+  verdict: 'yes'
+  at: '2026-12-18T20:52:19+00:00'
 attempts: 0
 report_file: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R14.md
 lane: Execute
@@ -163,6 +172,7 @@ history:
 - 2026-12-18T20:03:03+00:00 CLAIMABLE->CLAIMED by Execute-1503 (pri10, scan 387 movable Ravi seal 0, PENDING 2, CLAIMABLE noema 5 none eligible builder pick)
 - 2026-12-18T20:03:03+00:00 CLAIMED->RUNNING
 - 2026-12-18T20:03:03+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R14.md picked none no eligible builder pick thin-reservoir checks 1/1 skill_sha 8e9c752a333c injected-body verified
+- SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next1085 non-maker at 2026-12-18T20:52:19+00:00 sample 5 claims 0 wrong ->IN_REVIEW
 held_since: ''
 ---
 
