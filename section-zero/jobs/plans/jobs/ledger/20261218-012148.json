@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-0117",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0117.md",
+   "hq/lane_wakeup/Context/20261218-0117.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 147,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context-0117-xrev-panel-image-u11s2p4-reg5",
+  "enqueued_at": 1797574830.9627497
+ },
+ {
+  "job_id": "SWEEP-0121",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-0119__testb__0119.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

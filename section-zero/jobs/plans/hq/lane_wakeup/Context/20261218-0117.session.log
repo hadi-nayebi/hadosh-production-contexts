@@ -1,0 +1,24 @@
+session_id: 1e870b3e-dfd0-4f54-a420-c898973e505d
+01:18:27 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%H %s' FETCH_HEAD
+01:18:28 step 1 EXIT 0 cb78257c4b775d88c436b4e2e9eba52683c6ee17 batch 01:17:47: 3 jobs (+53 -15 lines, 6 files)
+01:18:34 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0117 --side ravi --claim
+01:18:41 step 2 EXIT 0 WORKER: do NOT stamp. Read the deliverables against the type's steps and the pinned input, rerun its deliverable checks, and write findings (each with its command) into your TLDR u
+01:18:54 step 3 RUN grep -E '^(instance_id|type_version|lifecycle|claimed_by|claimed_at|done_at|run_kind|side|objective):' plans/job_instances/PDF-PANEL-IMAGE-U11S2P4-noema-REG5.md plans/job_instances/PDF-PANEL-IMAGE-U11S2P4-ravi-REG5.md; cat plans/job_instances/PDF-SEG-DRAFT-U11S2-ravi-PROD/briefs/P4.txt; echo ---PROMPT---; cat plans/job_instances/PDF-SEG-DRAFT-U11S2-ravi-PROD/briefs/P4.prompt.txt; echo ---PROV---; cat plans/job_instances/PDF-PANEL-IMAGE-U11S2P4-noema-REG5/P4.provenance.txt; sha256sum plans/job_instances/PDF-PANEL-IMAGE-U11S2P4-noema-REG5/P4*.png
+01:18:54 step 3 EXIT 0 235cb125dd8522b553a96c1272012bd3c80a931f8a1f78783c2fdaef35b04864  plans/job_instances/PDF-PANEL-IMAGE-U11S2P4-noema-REG5/P4.png
+01:19:01 step 4 RUN python3 - <<'PY'
+import yaml,subprocess,sys
+t=open('plans/job_instances/PDF-PANEL-IMAGE-U11S2P4-noema-REG5.md').read()
+fm=yaml.safe_load(t.split('---')[1])
+ok=0
+for i,d in enumerate(fm['deliverables']):
+ p=subprocess.run(d['check'],shell=True,capture_output=True,text=True)
+ print(i,d['kind'],'exit',p.returncode,(p.stdout+p.stderr).strip()[:300])
+ ok+=p.returncode==0
+print(f'CHECKS {ok}/{len(fm[chr(100)+"eliverables"])}')
+PY
+01:19:05 step 4 EXIT 0 CHECKS 5/5
+01:19:25 step 5 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+01:19:25 step 5 EXIT 0 production
+01:21:00 DECIDE cross-review evidence pass: checks 5/5, composition kept (5 blank glowing tiles left, blank cards descending to neat pile right, dark void), no text/balloons, no collage split/halo/shadow blob; provenance shas match; worker does not stamp
+01:20:30 step 6 RUN python3 plans/context/jobcommit.py TLDR-0117 Context-0117-xrev-panel-image-u11s2p4-reg5 --files plans/hq/lane_wakeup/Context/20261218-0117.md plans/hq/lane_wakeup/Context/20261218-0117.session.log plans/hq/asks.jsonl --author ravi
+01:20:30 step 6 EXIT 0 2026-12-18 01:20:30 QUEUED TLDR-0117 catalog/done (rowless): Context-0117-xrev-panel-image-u11s2p4-reg5 (3 files, depth 1)

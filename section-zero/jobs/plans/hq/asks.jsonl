@@ -4220,3 +4220,4 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T06:20:43Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T06:20:48Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T06:20:48Z"}
+{"ev": "add", "id": "A-673", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Remint/repin PDF-FINAL100-U11 pair when U11 stamp+apply chain live on raised sha>=99 (critique pass4 flagged: C51 no skill pin, STAMPS absent)", "evidence": "TestB 0119 critique-fallback pass4 flagged PDF-FINAL100-U11-noema-R21; dep PDF-STAMP80-U11-noema-R21 HELD, APPLY HELD, unit-11 STAMPS.md absent", "concept": "NEW:PDF-FINAL100", "ts": "2026-12-18T06:21:20Z"}
