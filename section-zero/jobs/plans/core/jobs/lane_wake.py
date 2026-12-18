@@ -1836,6 +1836,31 @@ def selftest():
     except ValueError: ok += 1  # 74 unit outside 1-14 STOPs before claim, no guessed space
     r = inj_style({"type_id": "PDF-SEGMENT", "scope": {"unit": "unit-09"}, "style_examples": True}, "Zz", _sr)
     assert r[1].startswith("computer_space@") and "unit-05-APPROVED" in r[2]; ok += 1  # 74h C164 fm declaration alone (type not in STYLE_TYPES) injects — the type-file style_examples: true path
+    # 74i C164: every STYLE_TYPES type file declares style_examples: true (the fm mint copies into
+    # instances) — SEG-DRAFT/PANEL-IMAGE lacked it until DEV-2344b; a missing declaration fails here
+    import glob as _glob
+    _proot = os.path.abspath(os.path.join(HERE, "..", ".."))
+    for _tid in sorted(STYLE_TYPES):
+        _hits = [h for h in _glob.glob(os.path.join(_proot, "job_types", "*", _tid + ".md"))
+                 if not os.path.basename(os.path.dirname(h)).startswith("_")]
+        assert len(_hits) == 1 and jobs.read(_hits[0])[0].get("style_examples") is True, (_tid, _hits)
+    ok += 1
+    # 74j C164: style_sha pinned at claim end-to-end — picker computes style_for, jobs.claim writes
+    # the pin into the instance fm, inj_style then injects against that pin (never PIN-MISMATCH);
+    # style=False (no examples) clears a stale pin instead of leaving it
+    _inst0 = jobs.INST; jobs.INST = os.path.join(d, "inst74j"); os.makedirs(jobs.INST)
+    try:
+        _fm74 = dict(instance_id="C164-PIN-TEST", type_id="PDF-SEG-DRAFT", style_examples=True,
+                     scope={"unit": "unit-09"}, lifecycle="CLAIMABLE", kill_at_minutes=20)
+        jobs.write(jobs.inst_path("C164-PIN-TEST"), dict(_fm74, style_sha="0" * 64), "BODY\n")
+        _st = style_for(_fm74, _sr); assert _st and _st[0] == "computer_space"
+        _claimed = jobs.claim("C164-PIN-TEST", "selftest", skill=None, style=_st[2])
+        assert _claimed["style_sha"] == _st[2] and jobs.read(jobs.inst_path("C164-PIN-TEST"))[0]["style_sha"] == _st[2]
+        assert inj_style(_claimed, "Zz", _sr)[1].endswith(_st[2][:12]); ok += 1
+        jobs.write(jobs.inst_path("C164-PIN-TEST2"), dict(_fm74, instance_id="C164-PIN-TEST2", style_sha="0" * 64), "BODY\n")
+        assert "style_sha" not in jobs.claim("C164-PIN-TEST2", "selftest", skill=None, style=False); ok += 1
+    finally:
+        jobs.INST = _inst0
     # 75 failed claim-commit records in the ledger (watchdog1628): the
     # next wake's refusal names the failed claimer and first_unrefused
     # falls through instead of re-handing the unclaimable instance

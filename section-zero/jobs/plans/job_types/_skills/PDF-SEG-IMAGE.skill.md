@@ -14,3 +14,8 @@ decision: The type binds the seal — panel order, page count, lettering verbati
 - decision: Handwritten dyslexia-friendly comic lettering, toned down: varied letterforms and sizes, keywords bigger and bold, lesser parts thinner and smaller; arrows visible, never covered by balloons (Hadi 2026-12-12 lettering standard; Units 1-5 approved PDFs).
 
 ## Hadi's feedback (highest authority; add as it arrives — none yet; lines here carry Hadi-Ref)
+
+## Layer roles (C415, Hadi 2026-12-16 16:19 r-1190)
+- floor: The PDF is the early reference direction and asset source, never updated to match assets. Never regenerate, revise or re-place a panel so it matches a finished asset, and never send the PDF back to fix object drift. Cite: C415.
+- decision: Judge this layer on composition/direction, lettering, and extractability (each object clear, separable, at a usable angle/light so the asset layer can cut it out and recreate it once). Cross-panel object drift is not a PDF fail: consistency is completed at the asset layer, composited back via JSON, so drift is flagged forward to ASSET-PLAN, never fixed here. Cite: C415, STANDARD_THREE_AXES.md layer scope.
+- floor: Before sealing, run `python3 plans/core/jobs/layer_role_check.py <submit-note>`; a refusal means the note conflates the PDF and asset layers — fix the verdict/route, never weaken the check. Cite: C415 gate, selftest planted.

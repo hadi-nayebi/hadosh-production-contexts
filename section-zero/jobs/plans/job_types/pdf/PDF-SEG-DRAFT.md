@@ -3,7 +3,8 @@ type_id: PDF-SEG-DRAFT
 title: "Segment draft layout+balloons+effects"
 group: pdf
 subgroup: production
-version: 18
+version: 19
+style_examples: true  # C164/D32: inj_style approved+contrast+bad examples at pickup, style_sha pinned at claim
 status: draft-for-review
 graduated_version: 15
 graduated_at: "2026-12-16T18:14:57+00:00"

@@ -1,0 +1,33 @@
+session_id: prod-worker-2232-1797564827
+22:34:04 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+22:34:04 step 1 EXIT 0 seen 
+22:34:04 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+22:34:05 step 2 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+22:34:05 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+22:34:06 step 3 EXIT 0 allocation 
+22:34:20 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2232 --side ravi --run-kind production --claim
+22:36:09 BLOCKED step 4 service restart during lane_wake scan, no claim found, retrying
+22:36:09 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2232 --side ravi --run-kind production --claim
+22:36:18 step 5 EXIT 5 kill-scan undecided OPS-LANE-WAKEUP-noema-R7: side=noema scanner side=ravi past kill_at 2026-12-18T02:30:15+00:00 — owner side kills its own (r-1294) kill-scan undecided OPS-LANE-WAKEUP-noema-R8: side=noema scanner side=ravi past kill_at 2026-12-18T03:28:29+00:00 — owner side kills its own (r-12
+22:36:34 DECIDE exit5 no production claimable; critique fallback pass2 PDF-APPLY-U11-noema-R21 is the work, production caught up
+22:36:34 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-APPLY-U11-noema-R21
+22:36:35 step 6 EXIT 0 PDF-APPLY-U11-noema-R21                       HELD       p1 clean 
+22:37:11 step 7 RUN ls -l plans/job_instances/PDF-APPLY-U11-noema-R21/ plans/context/units/unit-11/HADI_FEEDBACK_PDF-STAMP80-U11-noema-R21.md
+22:37:11 step 7 EXIT 0 ls -l plans/job_instances/PDF-APPLY-U11-noema-R21/ plans/context/units/unit-11/HADI_FEEDBACK_PDF-STAMP80-U11-noema-R21.md
+22:37:11 step 7 RUN grep -E '^(lifecycle|claimed_by|maker_run):' plans/job_instances/PDF-STAMP80-U11-noema-R21.md plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6.md plans/job_instances/PDF-FRESH-CHECK-U11-ravi-R22.md plans/job_instances/PDF-LEGIBILITY-U11-ravi-R23.md
+22:37:11 step 7 EXIT 0 grep -E '^(lifecycle|claimed_by|maker_run):' plans/job_instances/PDF-STAMP80-U11-noema-R21.md plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6.md plans/job_instances/PDF-FRESH-CHECK-U11-ravi-R22.md plans/job_instances/PDF-LEGIBILITY-U11-ravi-R23.md
+22:37:11 step 7 RUN sha256sum plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/unit-11.pdf
+22:37:11 step 7 EXIT 0 sha256sum plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/unit-11.pdf
+22:37:11 step 7 RUN python3 plans/core/jobs/pdf_checks.py scene-lines plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/unit-11.pdf --expect-ids-from plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json
+22:37:12 step 7 EXIT 0 python3 plans/core/jobs/pdf_checks.py scene-lines plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/unit-11.pdf --expect-ids-from plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json
+22:38:39 DECIDE critique flagged: audit HELD p1 clean, pins 10/10, scene-lines PASS, before_sha matches, but dep STAMP80 ESCALATED, fresh done 0.645<80, feedback absent, panel_map not pre-created target_paths [] vs type step1
+22:38:39 step 8 RUN python3 plans/core/jobs/mint_critique.py record PDF-APPLY-U11-noema-R21 --pass 2 --by Production --side ravi --fallback --verdict flagged --note <evidence>
+22:38:40 step 8 EXIT 0 {"pass": 2, "by": "Production", "at": "2026-12-18T03:38:40+00:00", "verdict": "flagged", "note": "pass2 fallback Production 2232: audit HELD p1 clean, 10/10 source pins match git hash-object, before_sha 8a423921 matches sha256 ASSEMBLE-U11-ravi-REG6 
+22:38:55 step 9 RUN python3 scan SUBMITTED/IN_REVIEW counts
+22:38:58 step 9 EXIT 0 counts above
+22:39:58 step 10 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind MINT --resp production --concept C321 --what remint/repin PDF-APPLY U11 R21 pair when stamp chain live --evidence critique pass2 flagged 2232
+22:39:58 step 10 EXIT 0 A-612 
+22:41:20 step 11 RUN write TLDR 20261217-2232.md
+22:41:20 step 11 EXIT 0 TLDR written
+22:41:30 step 12 RUN python3 plans/context/jobcommit.py TLDR-P2232 critique-pass2-flagged-APPLY-U11 --files plans/job_instances/PDF-APPLY-U11-noema-R21.md plans/hq/lane_wakeup/Production/20261217-2232.md plans/hq/lane_wakeup/Production/20261217-2232.session.log plans/hq/asks.jsonl --author ravi
+22:41:37 step 12 EXIT 0 2026-12-17 22:41:37 QUEUED TLDR-P2232 catalog/done (rowless): Production 2232 critique pass2 flagged PDF-APPLY-U11-noema-R21, production caught up (4 files, depth 6) 

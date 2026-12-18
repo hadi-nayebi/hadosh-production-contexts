@@ -1,0 +1,19 @@
+session_id: prod-worker-2332-1797568414
+23:34:04 step 1 RUN git fetch muse/sz-jobs (repo mirror)
+23:34:04 step 1 EXIT 0 head 4a6ef81b n-2756 pass-2 LEGIBILITY pairs CLAIMABLE
+23:34:04 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+23:34:04 step 2 EXIT 0 seen recorded
+23:34:04 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+23:34:04 step 3 EXIT 0 open asks listed
+23:34:04 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+23:34:04 step 4 EXIT 0 lens truth
+23:34:28 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2332 --side ravi --run-kind production --claim
+23:34:43 step 5 EXIT 4 WARN unreadable instance plans/job_instances/OPS-LANE-RESPOND-noema-R12.md: mapping values are not allowed in this context WARN unreadable instance plans/job_instances/OPS-LANE-RESPOND-noema-R13.md: mapping values are not allowed in this context WARN unreadable instance plans/job_instances/PDF-LEGIB
+23:35:03 step 6 RUN python3 scan SUBMITTED/IN_REVIEW/CLAIMABLE counts by side
+23:35:04 step 6 EXIT 0 
+23:35:04 DECIDE exit4 no production claimable; 3 D64 candidates refused stale local sync, already claimed/submitted fresh git
+23:35:55 step 6 EXIT 0 scan rerun via scratch script (heredoc empty)
+23:40:09 step 7 RUN write TLDR 20261217-2332.md
+23:40:09 step 7 EXIT 0 TLDR written, critique x2 shape/stamps/checks/commit coherent
+23:40:25 step 8 RUN python3 plans/context/jobcommit.py TLDR-P2332 production-caught-up-reviews-owed --files plans/hq/lane_wakeup/Production/20261217-2332.md plans/hq/lane_wakeup/Production/20261217-2332.session.log --author ravi
+23:40:31 step 8 EXIT 0 queued TLDR-P2332

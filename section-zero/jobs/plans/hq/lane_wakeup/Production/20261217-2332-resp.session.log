@@ -1,0 +1,32 @@
+session_id: prod-agent-2332-8850
+23:41:15 step 1 RUN python3 plans/core/jobs/pdf_fresh_check.py blind plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R29.md --instances-dir plans/job_instances --pdf plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG6/unit-12.pdf
+23:41:15 step 1 EXIT 2 usage: pdf_fresh_check.py blind [-h] --instances-dir INSTANCES_DIR --pdf PDF                                 --sha SHA --transcript TRANSCRIPT                                 --transcript-sha TRANSCRI
+23:41:15 step 2 RUN python3 plans/core/jobs/pdf_fresh_check.py report plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R29/fresh_check_7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310.md --pdf plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG6/unit-12.pdf
+23:41:15 step 2 EXIT 2 usage: pdf_fresh_check.py report [-h] --pdf PDF --standards STANDARDS --panels                                  PANELS --panels-sha PANELS_SHA --panel-map                                  PANEL_MAP --
+23:41:15 step 3 RUN python3 plans/core/jobs/pdf_fresh_check.py status plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R29/fresh_status_7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310.json --pdf plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG6/unit-12.pdf
+23:41:15 step 3 EXIT 2 usage: pdf_fresh_check.py status [-h] --pdf PDF --report REPORT --standards                                  STANDARDS [--groups GROUPS] --panels PANELS                                  --panels-sha P
+23:41:15 step 4 RUN python3 plans/core/jobs/pdf_fresh_check.py note plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R29.files/submit.md --instance PDF-FRESH-CHECK-U12-ravi-R29 --status plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R29/fresh_status_7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310.json
+23:41:15 step 4 EXIT 0 PASS 
+23:41:16 step 5 RUN python3 plans/core/jobs/pdf_fresh_check.py blind plans/job_instances/PDF-FRESH-CHECK-U9-noema-R28.md --instances-dir plans/job_instances --pdf plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf
+23:41:16 step 5 EXIT 2 usage: pdf_fresh_check.py blind [-h] --instances-dir INSTANCES_DIR --pdf PDF                                 --sha SHA --transcript TRANSCRIPT                                 --transcript-sha TRANSCRI
+23:41:16 step 6 RUN python3 plans/core/jobs/pdf_fresh_check.py report plans/job_instances/PDF-FRESH-CHECK-U9-noema-R28/fresh_check_77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71.md --pdf plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf
+23:41:16 step 6 EXIT 2 usage: pdf_fresh_check.py report [-h] --pdf PDF --standards STANDARDS --panels                                  PANELS --panels-sha PANELS_SHA --panel-map                                  PANEL_MAP --
+23:41:16 step 7 RUN python3 plans/core/jobs/pdf_fresh_check.py status plans/job_instances/PDF-FRESH-CHECK-U9-noema-R28/fresh_status_77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71.json --pdf plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf
+23:41:16 step 7 EXIT 2 usage: pdf_fresh_check.py status [-h] --pdf PDF --report REPORT --standards                                  STANDARDS [--groups GROUPS] --panels PANELS                                  --panels-sha P
+23:41:16 step 8 RUN python3 plans/core/jobs/pdf_fresh_check.py note plans/job_instances/PDF-FRESH-CHECK-U9-noema-R28.files/submit.md --instance PDF-FRESH-CHECK-U9-noema-R28 --status plans/job_instances/PDF-FRESH-CHECK-U9-noema-R28/fresh_status_77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71.json
+23:41:16 step 8 EXIT 0 PASS 
+23:42:12 step 9 RUN python3 plans/core/jobs/jobs.py run-checks PDF-FRESH-CHECK-U12-ravi-R29
+23:43:38 step 9 EXIT 0 run-checks PDF-FRESH-CHECK-U12-ravi-R29
+23:43:38 step 10 RUN python3 plans/core/jobs/jobs.py run-checks PDF-FRESH-CHECK-U9-noema-R28
+23:45:44 step 10 EXIT 1 run-checks PDF-FRESH-CHECK-U9-noema-R28
+23:46:01 DECIDE U12 run-checks GREEN stamp side_review yes; U9 gate exit1 unreadable registry producer PDF-RAISE10-U10-noema-R8, route not reject
+23:46:01 step 11 RUN python3 plans/core/jobs/side_review.py stamp PDF-FRESH-CHECK-U12-ravi-R29 --by Production-agent --verdict yes --evidence run-checks GREEN 4/4 done 0.694
+23:46:02 step 11 EXIT 0 side_review stamped U12
+23:46:59 step 12 RUN team_post end-of-run + hq_append + voice note
+23:48:48 step 12 EXIT 0 team_post production-20261217-2346 hq prod-lane-20261217-2332-resp voice ravi-20261217-2332-prod-lane.mp3
+23:48:48 step 13 RUN lane_pair_check + lesson_exit_check + side_review check
+23:49:05 step 13 EXIT 0 pair/lesson/side gates PASS
+23:49:05 step 14 RUN jobcommit TLDR-P2332r resp+U12 stamp+team+HQ
+23:49:05 step 14 EXIT 0 queued TLDR-P2332r
+23:49:19 DECIDE jobcommit refused a2 routed Ravi-main no owned item; cite A-321
+23:49:24 step 14 EXIT 0 queued TLDR-P2332r after a2 A-321

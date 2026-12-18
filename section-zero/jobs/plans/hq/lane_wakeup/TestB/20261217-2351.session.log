@@ -1,0 +1,21 @@
+session_id: worker-testb-20261217-2351-b5d7e7fe
+23:52:09 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+23:52:11 step 1 EXIT 0 0d6df4882 claim Learning-2337 PDF-FRESH-CHECK-U14-ravi-R32 
+23:52:11 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+23:52:12 step 2 EXIT 0 seen 
+23:52:12 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+23:52:12 step 3 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+23:52:12 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+23:52:12 step 4 EXIT 0 production 
+23:52:22 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2351 --side ravi --claim
+23:52:36 step 5 EXIT 0 WARN unreadable instance plans/job_instances/OPS-LANE-RESPOND-noema-R12.md: mapping values are not allowed in this context WARN unreadable instance plans/job_instances/OPS-LANE-RESPOND-noema-R13.md: mapping values are not allowed in this context WARN unreadable instance plans/job_instances/PDF-LEGIB
+23:52:56 step 6 RUN bash -c sed -n "1,120p" plans/job_instances/PDF-PANEL-IMAGE-u4p2-P4-noema-CAL3.md; echo ---SUBMIT---; cat plans/job_instances/PDF-PANEL-IMAGE-u4p2-P4-noema-CAL3.files/submit.md; echo ---PROV---; cat plans/job_instances/PDF-PANEL-IMAGE-u4p2-P4-noema-CAL3/P4.provenance.txt; ls -l plans/job_instances/PDF-PANEL-IMAGE-u4p2-P4-noema-CAL3/ plans/context/units/panel-refs/u4p2-P4-ref.png; grep -E "lifecycle|claimed_by|claimed_at|done_at|side_review|review" plans/job_instances/PDF-PANEL-IMAGE-u4p2-P4-noema-CAL3.md | head -30
+23:52:56 step 6 EXIT 0 --- type_id: PDF-PANEL-IMAGE title: One generated panel image, composition kept group: pdf subgroup: production version: 11 status: draft-for-review graduated_version: 9 graduated_at: '2026-12-17T01:20:55+00:00' kind: atomic children: [] ow
+23:52:56 step 7 RUN bash -c grep -E "lifecycle|claimed_by|done_at" plans/job_instances/PDF-PANEL-IMAGE-u4p2-P4-ravi-CAL3.md 2>/dev/null; cat plans/job_instances/PDF-PANEL-IMAGE-u4p2-P4-ravi-CAL3.files/submit.md 2>/dev/null | head -60
+23:52:56 step 7 EXIT 0 pick_when: lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope lifecycle: IN_REVIEW claimed_by: Context-2216 done_at: '2026-12-18T03:21:52+00:00' If any `source` path is missing or its sha differs: do n
+23:53:14 step 8 RUN python3 plans/core/jobs/jobs.py run-checks PDF-PANEL-IMAGE-u4p2-P4-noema-CAL3
+23:53:24 step 8 EXIT 0 check image exit 0 check composition exit 0 check overlay exit 0 check provenance exit 0 check hq_note exit 0 CHECKS GREEN 
+23:53:24 step 9 RUN sha256sum ref plate image and provenance sample
+23:53:24 step 9 EXIT 0 shas match provenance
+23:54:13 DECIDE viewed ref/plate/P4: composition kept speedboat/grid/houseboat/tray/book, plate no text, balloon+SPEED legible, no split/halo; provenance sample 5/5 correct; recommend verdict yes
+23:54:25 step 10 RUN python3 plans/context/jobcommit.py TLDR-B2351 TestB-2351-cross-review-P4-noema-CAL3 --files plans/hq/lane_wakeup/TestB/20261217-2351.md plans/hq/lane_wakeup/TestB/20261217-2351.session.log --author ravi

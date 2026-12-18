@@ -106,7 +106,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U7S3-noema-REG2
 type_version: 12
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: plans/job_instances/PDF-PANEL-IMAGE-U7S3P6-noema-REG2/P6.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-noema-REG2/P7.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P8-noema-REG2/P8.png
 objective: 'REGRESSION (graduated PDF-SEG-IMAGE v12, no star, accept_output false, test output not accepted into production without lead re-check; FAIL reopens type as proposal to Noema): regression round
   2 objective: different segment unit-07 S3, 4 panels P5-P8 = exactly one page at panels_per_page 4, lettering incl silent-panel marking; coverage gap PDF-SEG-IMAGE unit-07 S3 draft DONE, panels owed. Same
@@ -186,13 +186,15 @@ critique:
   by: noema-pipeline-next1644
   at: '2026-12-17T21:49:41+00:00'
   verdict: flagged
-  note: 'pass1 noema targeted: deps draft+PANEL P5-P8 DONE and sources present, draft pin 7b3c4a06 + transcript b7665d70 match, BUT STANDARDS pin adc2efa6 stale vs fresh git 51d0bd76; owner repin or delete+remint, no readiness flip'
+  note: 'pass1 noema targeted: deps draft+PANEL P5-P8 DONE and sources present, draft pin 7b3c4a06 + transcript b7665d70 match, BUT STANDARDS pin adc2efa6 stale vs fresh git 51d0bd76; owner repin or delete+remint,
+    no readiness flip'
   side: noema
 history:
 - 2026-12-17T04:55:26+00:00 PLANNED->PENDING minted
 - 2026-12-17T04:56:52+00:00 PENDING->HELD waiting PDF-PANEL-IMAGE-U7S3P5-noema-REG2,PDF-PANEL-IMAGE-U7S3P6-noema-REG2,PDF-PANEL-IMAGE-U7S3P7-noema-REG2,PDF-PANEL-IMAGE-U7S3P8-noema-REG2,plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-noema-REG2/P5.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P6-noema-REG2/P6.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-noema-REG2/P7.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P8-noema-REG2/P8.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-noema-REG2/P5.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S3P6-noema-REG2/P6.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-noema-REG2/P7.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S3P8-noema-REG2/P8.provenance.txt
 - '2026-12-17T21:02:50+00:00 HELD->PENDING released W3: all panel deps P5-P8 noema-REG2 DONE + sources in fresh git 8f8dfedb; critique owed before CLAIMABLE'
 - 2026-12-17T21:06:46+00:00 PENDING->HELD waiting plans/job_instances/PDF-PANEL-IMAGE-U7S3P6-noema-REG2/P6.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-noema-REG2/P7.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P8-noema-REG2/P8.png
+- 2026-12-18T04:39:04+00:00 HELD->INVALIDATED superseded by REG4 DONE both sides same segment; held on panel deps that can never arrive; close-out 2026-12-17
 held_count: 2
 ---
 

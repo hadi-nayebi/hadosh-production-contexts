@@ -1,0 +1,22 @@
+session_id: sz-testb-20261217-2343-acfd45b9
+23:44:44 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+23:44:46 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr > ~/workspace/scratch/testb2343/asks.txt 2>&1; echo seen:$?; python3 plans/hq/asks.py open --job sz-testb-lane-tldr >> ~/workspace/scratch/testb2343/asks.txt 2>&1; echo open:$?; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next >> ~/workspace/scratch/testb2343/asks.txt 2>&1; echo lens:$?; wc -l ~/workspace/scratch/testb2343/asks.txt; tail -5 ~/workspace/scratch/testb2343/asks.txt
+23:44:48 step 2 EXIT 0 truth
+23:44:51 step 1 EXIT 0 31312a014 n-2761 pipeline kill-reactivate PANEL u4p2-P3-noema-CAL3 answering r-2107
+23:45:00 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2343 --side ravi --claim > ~/workspace/scratch/testb2343/claim.txt 2>&1; echo EXIT:$?; cat ~/workspace/scratch/testb2343/claim.txt
+23:45:33 step 3 EXIT 0 WORKER: do NOT stamp. Read the deliverables against the type's steps and the pinned input, rerun its deliverable checks, and write findings (each with its comma
+23:45:52 step 4 RUN ls -la plans/job_instances/PDF-FRESH-CHECK-U12-noema-R29-R* plans/job_instances/PDF-FRESH-CHECK-U12-noema-R29* 2>&1 | head -40; echo ---FM---; sed -n "1,55p" plans/job_instances/PDF-FRESH-CHECK-U12-noema-R29-R.md; echo ---SUBMIT---; cat plans/job_instances/PDF-FRESH-CHECK-U12-noema-R29-R.files/submit.md 2>/dev/null || cat plans/job_instances/PDF-FRESH-CHECK-U12-noema-R29.files/submit.md
+23:45:52 step 4 EXIT 0 done: 0.774
+23:46:06 step 5 RUN grep -E "^(instance_id|lifecycle|claimed_by|claimed_at|maker_run|done_at|type_version|side|redo_of):" plans/job_instances/PDF-FRESH-CHECK-U12-noema-R29-R.md plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R29-R.md 2>/dev/null; echo ---STATUS---; cat plans/job_instances/PDF-FRESH-CHECK-U12-noema-R29/fresh_status_*.json; echo; ls plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R29*/ 2>/dev/null; cat plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R29/fresh_status_*.json 2>/dev/null; echo ---CHECKS---; python3 plans/core/jobs/jobs.py run-checks PDF-FRESH-CHECK-U12-noema-R29-R; echo runchecks_exit:$?
+23:47:42 step 5 EXIT 0 runchecks_exit:0
+23:47:59 step 6 RUN cat plans/job_instances/PDF-FRESH-CHECK-U12-noema-R29/fresh_check_*.md; echo ===PARTNER-OFF===; grep -E "^- (T1|V1|V2|V5|V8|V25|V26|V27|V43|P1|P8|P10) " plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R29/fresh_check_*.md; echo ===PDF===; sha256sum plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG6/unit-12.pdf; pdfinfo plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG6/unit-12.pdf | head -8; pdftotext plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG6/unit-12.pdf - | head -60
+23:47:59 step 6 EXIT 0 P8
+23:48:17 step 7 RUN mkdir -p ~/workspace/scratch/testb2343/pages && pdftoppm -png -r 70 plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG6/unit-12.pdf ~/workspace/scratch/testb2343/pages/p && ls ~/workspace/scratch/testb2343/pages && grep -iE "floor:.*(V43|lettering|balloon)" plans/job_types/_skills/PDF-FRESH-CHECK.skill.md | head -5
+23:48:19 step 7 EXIT 0 - floor: Never bind an undecided numeric standard value, including the proposed V22 lettering value, as if Hadi had ruled it; judge against the pinned standards
+23:49:05 step 8 RUN git status --porcelain | head -30; echo ---ASKSHEAD---; head -3 ~/workspace/scratch/testb2343/asks.txt; grep -c "REPEATED" ~/workspace/scratch/testb2343/asks.txt; date "+%H:%M"
+23:49:05 step 8 EXIT 0 23:49
+23:49:00 DECIDE sample T1/V5/V43/P2/P10 against rendered p2/p4; 1/5 wrong (V43) so recommend verdict yes per review_method at-most-1-wrong; V25-27 N/A-vs-FAIL and P1 divergence routed as calibration finding, not verdict-changing
+23:49:30 step 9 RUN write plans/hq/lane_wakeup/TestB/20261217-2343.md from claim/checks/sample/asks
+23:49:31 step 9 EXIT 0 warn asks: 71
+23:50:04 step 10 RUN python3 plans/context/jobcommit.py TLDR-B2343 "TestB 2343 cross-review PDF-FRESH-CHECK-U12-noema-R29-R recommend yes 1/5 wrong" --files plans/hq/lane_wakeup/TestB/20261217-2343.md plans/hq/lane_wakeup/TestB/20261217-2343.session.log --author ravi; echo jobcommit_exit:$?
+23:50:06 step 10 EXIT 0 jobcommit_exit:0

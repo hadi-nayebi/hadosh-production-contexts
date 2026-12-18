@@ -688,6 +688,18 @@ def deviation_consumer(plans):
     import deviation_check
     return deviation_check.verdict(plans)
 
+def layer_role_consumer(plans):
+    # C415 (DEV-2344a): PDF vs asset layer roles -- the role lines in
+    # the SEG-IMAGE/ASSET-PLAN skills are the worker-facing rule; if a
+    # later edit drops them, --check refuses instead of the deviation
+    # silently returning to DESCRIBED-ONLY. Note scanning runs from
+    # the skills before seal (layer_role_check.py <submit-note>).
+    import layer_role_check
+    errs = layer_role_check.check_surfaces(plans)
+    if errs:
+        return 1, "REFUSED C415 layer roles: " + "; ".join(errs)
+    return 0, "C415 layer roles present in SEG-IMAGE + ASSET-PLAN skills"
+
 def skill_bias_consumer(plans):
     # queueR327: skill_bias_check was an orphan checker (rule-20 audit,
     # queueR323) -- D32 one-sided bias gate ran only standalone, so
@@ -1203,6 +1215,18 @@ def main(argv):
             def check(b, a, allow, deps): return [], []
         _ic, _im = isolation_consumer(iso=_BrokenIso)
         assert _ic == 1 and "silent" in _im, _im  # 48 broken refuses
+        # C415 plants: layer-role consumer -- complete surfaces pass,
+        # a dropped role line refuses fail-closed
+        import layer_role_check as _lrc
+        with tempfile.TemporaryDirectory() as td:
+            for _rel, _needles in _lrc.SURFACES.items():
+                _p = os.path.join(td, _rel)
+                os.makedirs(os.path.dirname(_p), exist_ok=True)
+                open(_p, "w").write(" ".join(_needles))
+            assert layer_role_consumer(td)[0] == 0  # C415 honest passes
+            open(os.path.join(td, "job_types/_skills/ASSET-PLAN.skill.md"),
+                 "w").write("role lines dropped")
+            assert layer_role_consumer(td)[0] == 1  # C415 dropped refuses
         # objquest79 plants: review-overdue RED line
         _ir = [{"type_id": "FC", "instance_id": "FC-U9-ravi-R7", "lifecycle": "IN_REVIEW",
                 "side": "ravi", "history": ["2026-12-17T05:37:57+00:00 SUBMITTED->IN_REVIEW stamp"]},
@@ -1313,7 +1337,9 @@ def main(argv):
         # queueR327: skill-bias consumer (orphan checker wiring).
         scode, smsg = skill_bias_consumer(PLANS); print(smsg)
         icode, imsg = isolation_consumer(); print(imsg)
-        return dcode or wcode or rcode or vcode or mcode or scode or icode
+        # C415: layer-role consumer (DEV-2344a).
+        lcode, lmsg = layer_role_consumer(PLANS); print(lmsg)
+        return dcode or wcode or rcode or vcode or mcode or scode or icode or lcode
     write_atomic(dest, text)
     print(f"wrote {dest} ({len(text.splitlines())} lines)")
     # A-86: GRADUATED_COVERAGE.md sat 4h+ stale beside a fresh PIPELINE.md; regenerate it from the same run

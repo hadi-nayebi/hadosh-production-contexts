@@ -1,0 +1,38 @@
+session_id: sz-testb-20261217-2332-00741a47
+23:33:00 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+23:33:03 step 1 EXIT 0 4a6ef81b9 n-2756 pipeline pass-2 LEGIBILITY U9 R34 + U12 R33 pairs CLAIMABLE answering r-2107
+23:33:19 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+23:33:19 step 2 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+23:33:38 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; echo ---OPEN---; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; echo ---LENS---; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+23:33:38 step 3 EXIT 0 allocation
+23:34:16 step 4 RUN cat plans/hq/lane_wakeup/TestB/20261217-2226.md; echo ---RESP---; head -30 plans/hq/lane_wakeup/TestB/20261217-2226-resp.md
+23:34:16 step 4 EXIT 0 🎯 A-552 LANE · Fix unreadable instance YAML blocking REVIEW-DEADLINE sweep (repeat, not reworded) · evidence TestB 2226 sweep refused 9 unreadable · flaw: picke
+23:34:25 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2332 --side ravi --claim
+23:34:43 step 5 EXIT 0 WARN unreadable instance plans/job_instances/PDF-SEGMENT-U10-noema-REG9.md: mapping values are not allowed in this context
+23:35:02 step 6 RUN python3 plans/core/jobs/jobs.py run-checks PDF-FRESH-CHECK-U9-noema-R28; echo ---FM---; sed -n '1,60p' plans/job_instances/PDF-FRESH-CHECK-U9-noema-R28.md
+23:35:51 step 6 EXIT 0 - kind: gate
+23:36:02 step 7 RUN cat plans/job_instances/PDF-FRESH-CHECK-U9-noema-R28/fresh_status_*.json; echo ---PARTNER---; cat plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R28/fresh_status_*.json 2>/dev/null; echo ---SUBMIT---; cat plans/job_instances/PDF-FRESH-CHECK-U9-noema-R28.files/submit.md
+23:36:02 step 7 EXIT 0 done: 0.719
+23:36:14 step 8 RUN grep -E '^(std|panel):' plans/job_instances/PDF-FRESH-CHECK-U9-noema-R28/fresh_check_*.md | head -100; echo ---DIFF---; diff <(grep -E '^(std|panel):' plans/job_instances/PDF-FRESH-CHECK-U9-noema-R28/fresh_check_*.md | cut -d' ' -f1,2) <(grep -E '^(std|panel):' plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R28/fresh_check_*.md | cut -d' ' -f1,2)
+23:36:14 step 8 EXIT 2 /bin/sh: 1: Syntax error: "(" unexpected
+23:36:31 step 8 RUN bash -c "grep -E '^(std|panel):' plans/job_instances/PDF-FRESH-CHECK-U9-noema-R28/fresh_check_*.md; echo ---DIFF---; diff <(grep -E '^(std|panel):' plans/job_instances/PDF-FRESH-CHECK-U9-noema-R28/fresh_check_*.md | cut -d' ' -f1,2) <(grep -E '^(std|panel):' plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R28/fresh_check_*.md | cut -d' ' -f1,2); true"
+23:36:31 step 8 EXIT 0 ---DIFF---
+23:36:42 step 9 RUN head -60 plans/job_instances/PDF-FRESH-CHECK-U9-noema-R28/fresh_check_*.md
+23:36:42 step 9 EXIT 0 - S10 N/A: fresh weight is scoring rule not PDF property
+23:37:02 step 10 RUN bash -c "sed -n '60,120p' plans/job_instances/PDF-FRESH-CHECK-U9-noema-R28/fresh_check_*.md; echo ---DIFF---; diff <(grep -E '^- [A-Z]' plans/job_instances/PDF-FRESH-CHECK-U9-noema-R28/fresh_check_*.md | cut -d' ' -f2,3) <(grep -E '^- [A-Z]' plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R28/fresh_check_*.md | cut -d' ' -f2,3); true"
+23:37:02 step 10 EXIT 0 > V42 N/A:
+23:37:15 step 11 RUN bash -c "diff <(grep -E '^- P[0-9]' plans/job_instances/PDF-FRESH-CHECK-U9-noema-R28/fresh_check_*.md | awk '{print \, \}') <(grep -E '^- P[0-9]' plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R28/fresh_check_*.md | awk '{print \, \}'); ls -l plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf; sha256sum plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf; mkdir -p ~/workspace/scratch/testb2332 && pdftoppm -png -r 80 plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf ~/workspace/scratch/testb2332/p && ls ~/workspace/scratch/testb2332"
+23:37:17 step 11 EXIT 0 awk: cmd. line:1:        ^ backslash not last character on line
+23:38:00 step 12 RUN bash -c "grep -E '^- (T1|T2|V5|V8|V41|V43|P3|P7|P10) ' plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R28/fresh_check_*.md; echo ---SKILL---; cat plans/job_types/_skills/PDF-FRESH-CHECK.skill.md 2>/dev/null | head -40"
+23:38:00 step 12 EXIT 0 2. floor: Never graduate or trust this judge on uncalibrated rounds alone; anchor and negative-control evidence come first — bad: PANEL-IMAGE and SEG-IMAGE grad
+23:38:28 step 13 RUN bash -c "grep -E '^- P[0-9]+ ' plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R28/fresh_check_*.md; pdftotext plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf - | head -40"
+23:38:28 step 13 EXIT 0 of them: bateau, Boot, fune, ghayegh.
+23:40:06 step 14 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C147 --what 'Skip lead-lane UNIT-PDF mint-queue entries in TestB mint-on-empty scan or route them to lead lane: 5 entries (U6/U8/U9/U10/U11) left at queue head every wake' --evidence 'TestB 2332 lane_wake MINT-ON-EMPTY x5 UNIT-PDF lanes lead do not fit TestB, entry left; cross-review issued instead' 
+23:40:06 step 14 EXIT 0 A-614
+23:40:35 step 15 RUN python3 ~/workspace/scratch/make_tldr2332.py
+23:40:35 DECIDE recommend verdict yes: sample T2/V5/V41/P3 correct, V43 wrong =1/5 within review_method threshold; gate fail is unreadable-producer fault not maker fault
+23:40:35 step 15 EXIT 0 warn asks: 72 RUN 18
+23:40:52 step 16 RUN grep -c ' RUN ' plans/hq/lane_wakeup/TestB/20261217-2332.session.log; wc -l plans/hq/lane_wakeup/TestB/20261217-2332.md; git -C ~/workspace/section-zero/polish status --porcelain -- plans/hq/lane_wakeup/TestB/20261217-2332.md plans/hq/lane_wakeup/TestB/20261217-2332.session.log plans/hq/asks.jsonl 2>/dev/null; ls plans/hq/asks.jsonl
+23:40:52 step 16 EXIT 0 plans/hq/asks.jsonl
+23:41:29 step 17 RUN python3 plans/context/jobcommit.py TLDR-B2332 'TestB 2332 cross-review PDF-FRESH-CHECK-U9-noema-R28 recommend yes sample 1/5 wrong checks 3/4' --files plans/hq/lane_wakeup/TestB/20261217-2332.md plans/hq/lane_wakeup/TestB/20261217-2332.session.log plans/hq/asks.jsonl --author ravi
+23:41:31 step 17 EXIT 0 2026-12-17 23:41:31 QUEUED TLDR-B2332 catalog/done (rowless): TestB 2332 cross-review PDF-FRESH-CHECK-U9-noema-R28 recommend yes sample 1/5 wrong checks 3/4 (3 

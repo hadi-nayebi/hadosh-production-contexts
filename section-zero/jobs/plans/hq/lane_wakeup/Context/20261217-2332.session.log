@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261217-2332-19986-1797568364
+23:33:19 step 1 RUN read OPS-LANE-WAKEUP.md + plans AGENTS
+23:33:19 step 1 EXIT 0 type v15 read
+23:33:40 step 2 RUN git fetch muse/sz-jobs + asks seen/open/lens + prev wakeup ls
+23:33:44 step 2 EXIT 0 fetch+asks done
+23:34:27 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2332 --side ravi --claim
+23:35:21 step 3 EXIT 0 claim output in scratch
+23:35:51 step 4 RUN read history files + instance front matter
+23:36:06 step 5 RUN verify source shas + render PDF pages + panel_map/segments/transcript
+23:38:13 step 6 RUN write fresh_check/status/submit + deliverable checks
+23:38:13 DECIDE V5/P8/P10 FAIL per rendered pages, correcting prior attempt; done over PASS/FAIL only
+23:40:38 step 6 EXIT 0 checks 4/4
+23:40:49 step 7 RUN jobs.py seal PDF-FRESH-CHECK-U12-noema-R29-R --by Context-2332
+23:41:27 step 7 EXIT 0 SUBMITTED done 0.774
+23:41:27 step 8 RUN write TLDR + jobcommit TLDR-2332
+23:42:06 step 8 EXIT 0 TLDR written

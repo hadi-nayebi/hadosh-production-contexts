@@ -1,0 +1,25 @@
+session_id: ctx-worker-20261217-2344-39515-1797569102
+23:45:02 step 1 RUN read OPS-LANE-WAKEUP.md v15 + plans AGENTS + prev 2332 TLDR/session
+23:45:02 step 1 EXIT 0 type v15 read, prev resp exists
+23:45:25 step 2 RUN git fetch muse/sz-jobs + asks seen/open/lens
+23:45:35 step 2 EXIT 0 fetch+asks done, open lines 87
+23:45:57 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2344 --side ravi --claim
+23:46:55 step 3 EXIT 0 claim output in scratch ctx2344-claim.txt
+23:47:23 step 4 RUN read claim instructions + history files
+23:48:56 step 5 RUN verify source blob shas + claimed_by + standards_sha
+23:48:56 step 5 EXIT 0 sources verified (see output)
+23:50:12 step 6 RUN media.image_gen plate from u4p2-P3-ref 1920x1080
+23:51:36 step 6 EXIT 0 plate viewed composition kept no text
+23:51:36 step 7 RUN overlay balloon+card+SPEED from ref pixels, write plate/image/mask
+23:52:59 step 7 EXIT 0 comp 0.758 seam 0.339 inset 0.492 halo 0.0686 final viewed
+23:52:59 step 8 RUN write provenance+submit, run 5 deliverable checks
+23:53:29 step 8 EXIT 0 checks 5/5
+23:53:29 step 9 RUN jobs.py seal PDF-PANEL-IMAGE-u4p2-P3-noema-CAL3 --by Context-2344
+23:53:29 step 9 EXIT 2 seal
+23:53:40 step 9 RUN jobs.py seal --output P3.png --by Context-2344 (retry with required flag)
+23:53:45 step 9 EXIT 0 seal
+23:54:32 step 10 RUN asks add kill-scan + stale-candidate, write TLDR, jobcommit TLDR-2344
+23:55:16 DECIDE plate accepted first generation comp 0.758 no retry (D41 gate, no look iteration)
+23:55:16 step 10 EXIT 0 TLDR written
+23:55:36 step 11 RUN jobcommit TLDR-2344 retry with instance+deliverables (refusal fix)
+23:55:38 step 11 EXIT 0 jobcommit TLDR-2344

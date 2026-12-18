@@ -106,7 +106,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U7S3-ravi-REG2-R
 type_version: 12
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: PDF-PANEL-IMAGE-U7S3P5-ravi-REG2-R,PDF-PANEL-IMAGE-U7S3P6-ravi-REG2,PDF-PANEL-IMAGE-U7S3P7-ravi-REG2,PDF-PANEL-IMAGE-U7S3P8-ravi-REG2,plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2-R/P5.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P6-ravi-REG2/P6.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2/P7.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P8-ravi-REG2/P8.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2-R/P5.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S3P6-ravi-REG2/P6.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2/P7.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S3P8-ravi-REG2/P8.provenance.txt
 objective: 'REGRESSION (graduated PDF-SEG-IMAGE v12, no star, accept_output false, test output not accepted into production without lead re-check; FAIL reopens type as proposal to Noema): regression round
   2 objective: different segment unit-07 S3, 4 panels P5-P8 = exactly one page at panels_per_page 4, lettering incl silent-panel marking; coverage gap PDF-SEG-IMAGE unit-07 S3 draft DONE, panels owed. Same
@@ -184,7 +184,16 @@ input_sha: 64bb87a49ae19b64f9578bba5b82033aed4d7b2d
 history:
 - 2026-12-17T06:50:16+00:00 PLANNED->PENDING minted
 - 2026-12-17T06:50:45+00:00 PENDING->HELD waiting PDF-PANEL-IMAGE-U7S3P5-ravi-REG2-R,PDF-PANEL-IMAGE-U7S3P6-ravi-REG2,PDF-PANEL-IMAGE-U7S3P7-ravi-REG2,PDF-PANEL-IMAGE-U7S3P8-ravi-REG2,plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2-R/P5.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P6-ravi-REG2/P6.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2/P7.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P8-ravi-REG2/P8.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2-R/P5.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S3P6-ravi-REG2/P6.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2/P7.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S3P8-ravi-REG2/P8.provenance.txt
+- 2026-12-18T04:39:19+00:00 HELD->INVALIDATED superseded by REG4 DONE both sides same segment; held on panel deps that can never arrive; close-out 2026-12-17
 held_count: 1
+critique:
+- pass: 1
+  by: MINTCRIT
+  at: '2026-12-17T07:12:42+00:00'
+  verdict: clean
+  note: 'MINTCRIT pass 1 (C1-C11: inputs exist+pass incl V44 font/feedback file/one producer chain, same input both sides, distinct objective, exact held_on, priority, PDF focus, current type version):
+    C3:no paired copy PDF-SEG-IMAGE-U7S3-noema-REG2-R — -R redo pairs with the other side''s original round'
+  side: ravi
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

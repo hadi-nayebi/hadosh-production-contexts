@@ -124,7 +124,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-u4p2-P1-noema-CAL3
 type_version: 11
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PANEL-IMAGE v11 CAL3 approved_panel panel P1 unit-04 page 2 (noema side, same input both sides): remake approved panel, composition from composition_ref plans/context/units/panel-refs/u4p2-P1-ref.png,
   balloons/cards/labels overlaid from approved pixels, no look score (D41). CALIBRATION C173 (Hadi 2026-12-16 12:53+13:54; no star, no production): current-version calibration round scored by cal_verdict
@@ -234,26 +234,43 @@ critique:
   by: sprint2130b-mint
   at: '2026-12-18T02:40:19+00:00'
   verdict: clean
-  note: 'pass1 CAL3 batch remint TLDR-2130b: approved_panel same input both sides (pair input_sha identical), v11 current, priority 30, sources pinned/exist, mint_critique audit p0 clean; skill_sha 47434c0c59c6 is CORRECT injected-body hash (jobs.convention_skill parks [contested lines; recomputed body sha256 47434c0c59c68950, whole-file sha256 90398693e70a differs by that parking) so n-2729 stale-pin flag used wrong hash form, do not re-flag; pass2 by non-minting side owed before CLAIMABLE'
+  note: 'pass1 CAL3 batch remint TLDR-2130b: approved_panel same input both sides (pair input_sha identical), v11 current, priority 30, sources pinned/exist, mint_critique audit p0 clean; skill_sha 47434c0c59c6
+    is CORRECT injected-body hash (jobs.convention_skill parks [contested lines; recomputed body sha256 47434c0c59c68950, whole-file sha256 90398693e70a differs by that parking) so n-2729 stale-pin flag
+    used wrong hash form, do not re-flag; pass2 by non-minting side owed before CLAIMABLE'
   side: ravi
 - pass: 2
   by: noema-pipeline-next2155
   at: '2026-12-18T02:55:05+00:00'
   verdict: flagged
-  note: 'pass2 noema targeted FLAGGED: PDF-PANEL-IMAGE-u4p2-P1-noema-CAL3 pri30 C173 calibration CAL3; input_sha 9e801ffb identical pair copy, source pins 6/6 exact fresh, deps none, counted_overlays [] correct, targets side-disjoint, pass1 clean, no MISSING, BUT skill_sha 47434c0c59c6 does not match sha256 90398693e70a of landed PDF-PANEL-IMAGE skill file - D19 pin stale/wrong, stays PENDING, no CLAIMABLE flip faked; owner repin both copies to landed skill sha256 or delete+remint clean, then pass3; mint skill-pin gate must hash landed file not body'
+  note: 'pass2 noema targeted FLAGGED: PDF-PANEL-IMAGE-u4p2-P1-noema-CAL3 pri30 C173 calibration CAL3; input_sha 9e801ffb identical pair copy, source pins 6/6 exact fresh, deps none, counted_overlays []
+    correct, targets side-disjoint, pass1 clean, no MISSING, BUT skill_sha 47434c0c59c6 does not match sha256 90398693e70a of landed PDF-PANEL-IMAGE skill file - D19 pin stale/wrong, stays PENDING, no CLAIMABLE
+    flip faked; owner repin both copies to landed skill sha256 or delete+remint clean, then pass3; mint skill-pin gate must hash landed file not body'
   side: noema
 - pass: 3
   by: noema-pipeline-next2215
   at: '2026-12-18T03:09:44+00:00'
   verdict: clean
-  note: 'pass3 noema targeted CLEAN withdrawing n-2734 wrong-form flag: PDF-PANEL-IMAGE-u4p2-P1-noema-CAL3 pri30 C173; skill_sha 47434c0c59c6 is injected-body sha per jobs.convention_skill (contested lines parked before hashing, verified fresh in jobs.py; whole-file sha256 90398693e70a is wrong form r-2085/A-594 r-2088), equal both copies D19, input_sha 9e801ffb identical pair, source pins 6/6 exact fresh, deps none, counted_overlays [] correct, targets side-disjoint, pass1 clean, no MISSING; stray pass2 block moved into critique list; PENDING->CLAIMABLE'
+  note: 'pass3 noema targeted CLEAN withdrawing n-2734 wrong-form flag: PDF-PANEL-IMAGE-u4p2-P1-noema-CAL3 pri30 C173; skill_sha 47434c0c59c6 is injected-body sha per jobs.convention_skill (contested lines
+    parked before hashing, verified fresh in jobs.py; whole-file sha256 90398693e70a is wrong form r-2085/A-594 r-2088), equal both copies D19, input_sha 9e801ffb identical pair, source pins 6/6 exact fresh,
+    deps none, counted_overlays [] correct, targets side-disjoint, pass1 clean, no MISSING; stray pass2 block moved into critique list; PENDING->CLAIMABLE'
   side: noema
 history:
 - 2026-12-18T02:38:16+00:00 PLANNED->PENDING minted
 - 2026-12-18T03:09:44+00:00 PENDING->CLAIMABLE inputs ready pass3 clean noema-pipeline-next2215
 - 2026-12-18T04:13:12+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next2320b (pri30 CLAIMABLE, skill injected-body pin verified, sources 6/6 exact)
-- 2026-12-18T04:13:12+00:00 CLAIMED->SUBMITTED plate P1-plate.png 1920x1080 viewed cold no text, balloon/[6, 2]/History/Size composited from approved pixels union mask, final text legible, deliverable checks exit 0
+- 2026-12-18T04:13:12+00:00 CLAIMED->SUBMITTED plate P1-plate.png 1920x1080 viewed cold no text, balloon/[6, 2]/History/Size composited from approved pixels union mask, final text legible, deliverable checks
+  exit 0
+- 2026-12-18T04:58:09+00:00 SUBMITTED->IN_REVIEW by ravi-sprint2332-xreview
+- 2026-12-18T04:58:09+00:00 IN_REVIEW->DONE
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-noema-CAL3/P1.png
+reviewed_at: '2026-12-18T04:58:09+00:00'
+review_wait_minutes: 45.0
+review:
+  by: ravi-sprint2332-xreview
+  verdict: 'yes'
+  evidence: 'cross-review sprint2332: run-checks 5/5 green; plate d98934c1 image f5172122 recomputed equal provenance, ref ceb6f941 bound; plate viewed cold no text, composition kept vs ref (mint tray grid
+    axes boat pointer teal object book leaf/key cards), final balloon [6, 2] History Size legible, D41 composition+overlay only'
+  at: '2026-12-18T04:58:09+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

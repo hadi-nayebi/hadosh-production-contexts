@@ -187,6 +187,13 @@ critique:
   verdict: clean
   note: 'pass1 ravi approve2: pinned v15 blind REG6 unit-11.pdf sha256 8a423921, type current, deps exact (ASSEMBLE-U11-ravi-REG6 DONE, LEGIBILITY-U11-ravi-R23, FRESH-CHECK-U11-ravi-R22 same sha, prev PDF-STAMP80-U10-<side>-R20), no template residue, audit clean x2; replaces batch-flawed R6 deleted DEL-1717'
   side: ravi
+- pass: 2
+  by: Production
+  at: '2026-12-18T03:38:40+00:00'
+  verdict: flagged
+  note: 'pass2 fallback Production 2232: audit HELD p1 clean, 10/10 source pins match git hash-object, before_sha 8a423921 matches sha256 ASSEMBLE-U11-ravi-REG6 unit-11.pdf, scene-lines PASS, LEGIBILITY R23 DONE pass fail_count 0; cannot run as minted: dep PDF-STAMP80-U11-noema-R21 ESCALATED (producer held twice, prev U10), FRESH-CHECK R22 DONE done 0.645 raw<80 so stamp gate unmet, feedback file HADI_FEEDBACK_PDF-STAMP80-U11-noema-R21.md absent, item_id/allowed_pages placeholders to confirm, panel_map.json not pre-created and target_paths [] vs type step1 mint rule pre-created nulls+target_paths panel ids; remint/repin when stamp chain live on raised sha'
+  side: ravi
+  pass2_by_fallback: true
 held_count: 1
 history:
 - 2026-12-17T22:17:57+00:00 PLANNED->HELD minted

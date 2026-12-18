@@ -1,0 +1,22 @@
+session_id: worker-testb-20261217-2355-75508b49
+23:56:16 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+23:56:18 step 1 EXIT 0 cb8d49eb01 n-2763 pipeline kill-block FRESH U14-noema-R100 answering r-2107
+23:56:28 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+23:56:28 step 2 EXIT 0 seen
+23:56:28 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+23:56:28 step 3 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exit4 NO
+23:56:28 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+23:56:29 step 4 EXIT 0 growth
+23:56:37 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2355 --side ravi --claim
+23:56:54 step 5 EXIT 0 kill-scan undecided OPS-LANE-WAKEUP-noema-R7: side=noema scanner side=ravi past kill_at 2026-12-18T02:30:15+00:00 — owner side kills its own (r-1294)
+23:57:06 step 6 RUN sed -n '1,140p' plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-noema-CAL3.md; echo ---SUBMIT---; cat plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-noema-CAL3.files/submit.md; echo ---PROV---; cat plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-noema-CAL3/P1.provenance.txt; ls -l plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-noema-CAL3/ plans/context/units/panel-refs/u4p2-P1-ref.png
+23:57:06 step 6 EXIT 0 ---
+23:57:15 step 7 RUN grep -E '^(lifecycle|claimed_by|done_at):' plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL3.md 2>/dev/null; grep -E '^(lifecycle|claimed_by|done_at):' plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-noema-CAL3.md
+23:57:15 step 7 EXIT 0 lifecycle: IN_REVIEW
+23:57:15 step 8 RUN python3 plans/core/jobs/jobs.py run-checks PDF-PANEL-IMAGE-u4p2-P1-noema-CAL3
+23:57:31 step 8 EXIT 0 check image exit 0
+23:58:03 step 9 RUN sha256sum plans/context/units/panel-refs/u4p2-P1-ref.png plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-noema-CAL3/P1-plate.png plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-noema-CAL3/P1.png; grep -E '^(ref_kind|composition_ref|composition_ref_sha|plate_sha|image_sha):' plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-noema-CAL3/P1.provenance.txt
+23:58:03 step 9 EXIT 0 ceb6f9419227d3434eaca3a392e9698344062d1c9ce8c17906f56d0b488ecf2b  plans/context/units/panel-refs/u4p2-P1-ref.png
+23:58:57 DECIDE viewed ref/plate/P1: composition kept (mint tray grid/axes, boat+pointer lower centre, teal covered object right, book+leaf/key cards left), plate no text, balloon+[6, 2]+History/Size legible, no split/halo; provenance sample 5/5 correct; recommend verdict yes
+23:59:14 step 10 RUN python3 plans/context/jobcommit.py TLDR-B2355 TestB-2355-cross-review-P1-noema-CAL3 --files plans/hq/lane_wakeup/TestB/20261217-2355.md plans/hq/lane_wakeup/TestB/20261217-2355.session.log --author ravi
+23:59:16 step 10 EXIT 0 2026-12-17 23:59:16 QUEUED TLDR-B2355 catalog/done (rowless): TestB-2355-cross-review-P1-noema-CAL3 (2 files, depth 9)

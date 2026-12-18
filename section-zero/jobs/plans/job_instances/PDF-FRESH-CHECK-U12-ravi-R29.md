@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U12-ravi-R29
 type_version: 13
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R29 v13, ravi side, unit-12: independently score the v15 blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG6/unit-12.pdf (sha256 7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310)
   produced by DONE PDF-ASSEMBLE-U12-ravi-REG6 (cover score/changes/gaps withheld, pdf_checks assembled --refuse-maker-score PASS, fonts PatrickHand-Regular only) against transcript and standards; first
@@ -178,10 +178,25 @@ history:
 - 2026-12-18T03:19:01+00:00 CLAIMABLE->CLAIMED by TestB-2217
 - 2026-12-18T03:24:50+00:00 CLAIMED->RUNNING
 - 2026-12-18T03:24:50+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R29/fresh_status_7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310.json
+- 2026-12-18T04:46:01+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-18T04:53:03+00:00 review-claim by ravi-sprint2332-side expires 2026-12-18T05:23:03+00:00
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T03:39:01+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R29/fresh_status_7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310.json
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: 'Production 2332 agent reran jobs.py run-checks: gate/file/file/hq_note all exit 0 CHECKS GREEN; fresh_status done 0.694 sha 7e2d151a; report sampled standards/panels coherent'
+  at: '2026-12-18T04:46:01+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-18T04:46:01+00:00'
+review_claim:
+  by: ravi-sprint2332-side
+  at: '2026-12-18T04:53:03+00:00'
+  expires: '2026-12-18T05:23:03+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

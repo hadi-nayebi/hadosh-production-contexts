@@ -3,7 +3,8 @@ type_id: PDF-PANEL-IMAGE
 title: "One generated panel image, composition kept"
 group: pdf
 subgroup: production
-version: 11
+version: 12
+style_examples: true  # C164/D32: inj_style approved+contrast+bad examples at pickup, style_sha pinned at claim
 status: draft-for-review
 graduated_version: 9
 graduated_at: "2026-12-17T01:20:55+00:00"

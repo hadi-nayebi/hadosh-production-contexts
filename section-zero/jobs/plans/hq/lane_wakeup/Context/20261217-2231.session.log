@@ -1,0 +1,11 @@
+session_id: ctx-worker-20261217-2231-a7f3
+22:32:00 step 1 RUN git fetch + asks + lane_wake claim
+22:32:00 step 1 EXIT 0 fetch ok, asks seen/open exit0, lens communication
+22:32:30 step 2 RUN lane_wake --lane Context --worker Context-2231 --side ravi --claim
+22:32:41 step 2 EXIT 0 REVIEW PDF-SEG-CONTEXT-U9S5-noema-REG12 cross-review, worker does not stamp; resp-debt 6, REVIEW-DEADLINE 9 unreadable, kill-scan x7 noema
+22:33:00 step 3 RUN read instance+pack+submit; deliverable checks verbatim; transcript B086.4-B086.6; segments.json S5; partner diff
+22:33:20 step 3 EXIT 0 checks 2/2 exit0; sampled Purpose/S5-P12-B086.6/carry-in/narration/visual/no-lead-out all true vs transcript+segments; partner same substance, adds T4, splits carry-in
+22:33:38 step 4 RUN git cat-file cite sha 81849e01; git log FETCH_HEAD
+22:33:38 step 4 EXIT 0 cite sha is a commit; FETCH_HEAD vanished repeat A-502
+DECIDE verdict evidence supports yes, stamp is agent-only per picker instruction
+22:35:39 step 5 RUN jobcommit TLDR-2231
