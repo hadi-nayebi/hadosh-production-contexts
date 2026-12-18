@@ -1,0 +1,12 @@
+session_id: prod-worker-20261218-0333-a1
+03:33:49 step 0 RUN date + ls type/asks/lane_wake; mkdir lane dir
+03:33:49 step 0 EXIT 0 stamp 20261218-0333, files exist
+03:34:00 step 1 RUN git fetch repo; asks seen/open/lens; ls prev Production wakes
+03:35:00 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0333 --side ravi --run-kind production --claim
+03:35:12 step 2 EXIT 4 NONE claimable, SKIPPED PDF-LEGIBILITY-U14-noema-R35 side noema != ravi; resp-debt 2 oldest 0110
+03:35:20 step 3 RUN census production + SUBMITTED/IN_REVIEW + mint_critique audit + LEGIBILITY R35 pair state
+03:37:30 step 4 RUN asks.py add stale A-730 close sweep
+03:37:30 step 3 EXIT 0 census production 0 CLAIMABLE/0 SUBMITTED/39 HELD/266 DONE, 0 SUBMITTED/0 IN_REVIEW overall; audit p2 clean R35
+03:38:03 step 4 EXIT 0 asks add A-734 stale-ask sweep
+03:38:10 step 5 RUN write TLDR 20261218-0333.md and jobcommit TLDR-P0333
+DECIDE picked none caught up: only candidate is noema-side test R35, production owed is HELD behind graduation/calibration (A-724/A-727), no MINT ask

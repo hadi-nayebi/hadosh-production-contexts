@@ -4528,3 +4528,5 @@
 {"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-18T08:37:42Z"}
 {"ev": "lens", "job": "sz-dashboard-30min", "resp": "allocation", "ts": "2026-12-18T08:37:42Z"}
 {"ev": "add", "id": "A-734", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "close A-730 with landed evidence and sweep open asks whose condition is already met, so repeated lines stop naming finished work", "evidence": "Production 0333: PDF-LEGIBILITY-U14 R35 pair p2 clean in mint_critique audit, ravi copy CLAIMED Context-0330, noema copy CLAIMABLE, yet A-730 still open asking noema pass2", "concept": "C418", "ts": "2026-12-18T08:38:03Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T08:38:23Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T08:38:23Z"}
