@@ -1,0 +1,10 @@
+session_id: prod-20261218-0818-a1
+08:18:40 step 1 RUN git fetch + asks seen/open/lens
+08:18:56 step 1 EXIT 0 fetch ok; asks seen/open/lens allocation; previous 0815 read
+08:18:56 step 2 RUN lane_wake claim production
+08:19:15 step 2 EXIT 4 NONE claimable skipped PDF-PANEL-IMAGE-U7S2P3-noema-REG1 side noema; resp-debt 3 oldest 0110
+08:19:15 step 3 RUN census + owed reviews + fresh-git resp check + asks count
+08:20:53 step 3 EXIT 0 census DONE266 HELD37 claimable0; RAISE10 R23 SUBMITTED own, FRESH R42 IN_REVIEW xrev; 0815 resp absent fresh git exit none; asks 131 open 130 repeated
+08:20:53 DECIDE picked-none caught up, no duplicate ask (A-849 covers resp class), reviews to PART B actions
+08:20:53 step 4 RUN jobcommit TLDR-P0818
+08:20:54 step 4 EXIT 0 jobcommit queued TLDR-P0818 (see output)

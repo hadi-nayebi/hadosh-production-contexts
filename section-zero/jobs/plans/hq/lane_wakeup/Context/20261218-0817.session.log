@@ -1,0 +1,14 @@
+session_id: ctx-20261218-0817-worker
+08:17:38 step 1 RUN read OPS-LANE-WAKEUP.md v15, plans AGENTS, previous 0815 pair
+08:17:38 step 1 EXIT 0 previous picked none exit4, resp exists
+08:18:10 step 2 RUN git fetch repo muse/sz-jobs; asks seen/open/lens
+08:18:20 step 2 EXIT 0 fetch 0 FETCH_HEAD 2af15bdbb649 seen 0 open 0 lens growth
+08:18:20 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0817 --side ravi --claim
+08:18:49 step 3 EXIT 4 NONE claimable SKIPPED panel-image noema-side RAISE10 ravi-R23 own-side SUBMITTED resp-debt 6 oldest 20261216-0944 mint-on-empty lead-lane UNIT-PDF U6/U8/U9/U10/U11
+08:18:49 step 4 RUN census lifecycle + SUBMITTED/IN_REVIEW/PENDING/CLAIMABLE list + asks open ids
+08:20:11 step 4 EXIT 0 corrected census DONE746 HELD64 PENDING4 SUBMITTED1 IN_REVIEW1 CLAIMABLE1; FRESH-CHECK-U7-noema-R42 IN_REVIEW side-stamped 08:18 EST xrev owed
+08:20:11 DECIDE picked none exit4 verified no Context-claimable build; list FRESH-CHECK noema IN_REVIEW as cross-review owed for PART B; MINIMAL report repeat A-595/A-473 no new duplicate asks
+08:20:11 step 5 RUN write TLDR plans/hq/lane_wakeup/Context/20261218-0817.md
+08:20:24 step 5 EXIT 0 TLDR written picked none
+08:20:24 step 6 RUN python3 plans/context/jobcommit.py TLDR-0817 Context 0817 wakeup picked none exit4 --files TLDR session-log asks.jsonl --author ravi
+08:20:39 step 6 EXIT 0 QUEUED TLDR-0817 depth 1
