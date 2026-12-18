@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U4S1-ravi-CAL2
 type_version: 18
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-SEG-DRAFT draft unit-04 S1 panels P1,P2,P3,P4 (B036,B036,B037,B037) from PDF-SEG-CONTEXT-U4S1-ravi-CAL; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production):
   expected output is the same kind as approved Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster comic panels, hand-lettered speech balloons drawn on the art (no typed
@@ -158,8 +158,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-2133
+claimed_at: '2026-12-18T02:34:07+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -203,18 +203,23 @@ critique:
   by: sprint2106
   at: '2026-12-18T02:24:38+00:00'
   verdict: clean
-  note: 'pass1 remint: delete+remint of n-2722 pass2-flagged pre-TLDR-2016b copy; skill_path+skill_sha pinned at mint equal to noema pair copy, input_sha identical pair, same fill/objective/priority 30, C173 calibration; pass2 owed noema'
+  note: 'pass1 remint: delete+remint of n-2722 pass2-flagged pre-TLDR-2016b copy; skill_path+skill_sha pinned at mint equal to noema pair copy, input_sha identical pair, same fill/objective/priority 30,
+    C173 calibration; pass2 owed noema'
   side: ravi
 - pass: 2
   by: noema-pipeline-next2345
   at: '2026-12-18T02:30:49+00:00'
   verdict: clean
-  note: 'pass2 noema targeted clean: PDF-SEG-DRAFT-U4S1-ravi-CAL2 pri30 C173 calibration remint; input_sha 6de78d0d side-specific chain by design C3, skill_sha ebec009fc4c8 verified sha256 landed skill file equal noema pair copy, source pins exact fresh, dep DONE, pass1 clean, no MISSING - CLAIMABLE'
+  note: 'pass2 noema targeted clean: PDF-SEG-DRAFT-U4S1-ravi-CAL2 pri30 C173 calibration remint; input_sha 6de78d0d side-specific chain by design C3, skill_sha ebec009fc4c8 verified sha256 landed skill
+    file equal noema pair copy, source pins exact fresh, dep DONE, pass1 clean, no MISSING - CLAIMABLE'
   side: noema
 minted_by: ravi
 history:
 - 2026-12-18T02:23:54+00:00 PLANNED->PENDING minted
 - 2026-12-18T02:30:49+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next2345
+- 2026-12-18T02:34:07+00:00 CLAIMABLE->CLAIMED by Production-2133
+style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
+kill_at: '2026-12-18T02:54:07+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

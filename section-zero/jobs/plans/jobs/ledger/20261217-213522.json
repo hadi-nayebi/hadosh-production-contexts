@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "TLDR-2126",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-2125-resp.md",
+   "hq/lane_wakeup/TestB/20261217-2125-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2125 blocked",
+  "enqueued_at": 1797561194.8439572
+ },
+ {
+  "job_id": "CLAIM-Production-2133",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-DRAFT-U4S1-ravi-CAL2 by Production-2133 before work",
+  "enqueued_at": 1797561250.6736054
+ },
+ {
+  "job_id": "SWEEP-2135",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261217-2133__testb__2133.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
