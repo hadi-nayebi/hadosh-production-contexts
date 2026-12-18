@@ -127,8 +127,8 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P1-noema-REG13
 type_version: 13
-lifecycle: PENDING
-held_on: ''
+lifecycle: HELD
+held_on: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/draft.json
 objective: 'REGRESSION/quality round REG13 (graduated PDF-PANEL-IMAGE re-tested at current type v13, first v13 round; run_kind test, no star, accept_output false). Input: unit-06 S1 P1 brief + prompt from
   DONE PDF-SEG-DRAFT-U6S1-ravi-PROD (beat B057), identical both sides. Why now: PDF-FRESH-CHECK-U6 R49 pair DONE on raised PDF sha 10ad5e30f6e6 (done 0.462 ravi / 0.452 noema-R) fails P1 on both sides with
   std V1/V2/V5/V40/V41/V42/V45: current P1 plate is a collage infographic with inset purpose boxes and baked lettering, bright daylight style breaking unit-06 COMPUTER SPACE, no solid 3D boats on three
@@ -236,11 +236,22 @@ critique:
   by: sprint1642-mint
   at: '2026-12-18T22:02:02+00:00'
   verdict: clean
-  note: 'pass1 sprint1642-mint clean: REG13 delete+remint after REG12 n-2986 sha-form flag (REG12 pair INVALIDATED+deleted whole, never hand-repaired); standards_sha f7d817700202 sha256 of STANDARDS bytes and composition_ref_sha a2e3b6094c6b sha256 of brief, both sha256sum-recomputed; identical input_sha 866482d5d30d both copies same objective/source/scope/priority3/type v13/panel P1; mint_critique audit p0 clean both; targets side-disjoint absent; counted_overlays [] draft_brief; gate fix s256_keys record-sha-full key exempt (jobs.py selftest 781/781) so sha256 pin mints; pass2 owed Noema, stays PENDING until pass2'
+  note: 'pass1 sprint1642-mint clean: REG13 delete+remint after REG12 n-2986 sha-form flag (REG12 pair INVALIDATED+deleted whole, never hand-repaired); standards_sha f7d817700202 sha256 of STANDARDS bytes
+    and composition_ref_sha a2e3b6094c6b sha256 of brief, both sha256sum-recomputed; identical input_sha 866482d5d30d both copies same objective/source/scope/priority3/type v13/panel P1; mint_critique audit
+    p0 clean both; targets side-disjoint absent; counted_overlays [] draft_brief; gate fix s256_keys record-sha-full key exempt (jobs.py selftest 781/781) so sha256 pin mints; pass2 owed Noema, stays PENDING
+    until pass2'
   side: ravi
+- pass: 1
+  by: Execute
+  at: '2026-12-18T22:43:23+00:00'
+  verdict: flagged
+  note: 'Execute 1737 pass1 FLAGGED gate defects, inputs clean: audit HELD p1 C1 draft.json missing locally only (sync-filter gap); at fresh head f728e590a54c draft.json exists remote tree oid b647dcbb2bdd exact source pin, brief 263ee3875354 prompt 0883a4c02696 exact pins, so held_on names a present pinned input and HELD is stale; composition_ref_sha a2e3b6094c6b and standards_sha f7d817700202 sha256sum-recomputed exact (REG12 sha-form flaw fixed), pair identical objective/source/input_sha 866482d5d30d except side targets/inbox, type v13 pri3 dep DONE; BUT redo_of REG12 with history carrying no ''redo of'' line and no attempt_history makes mint_critique.redo_created_at None -> own_passes [] -> every critique stamp invisible, critique_needed loops pass1 forever (picker re-offered REG12 pass1 after Execute 1725 flagged stamp; sprint1642 pass1 clean on REG13 likewise invisible), gate can never open; fix owner lead/engine: redo_created_at fall back to minted history line or mint writes redo-of history, then re-evaluate; never hand-edit instance'
+  side: noema
 history:
 - 2026-12-18T22:00:50+00:00 PLANNED->PENDING minted
-held_since: ''
+- 2026-12-18T22:39:34+00:00 PENDING->HELD waiting plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/draft.json
+held_since: '2026-12-18T22:39:34+00:00'
+held_count: 1
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

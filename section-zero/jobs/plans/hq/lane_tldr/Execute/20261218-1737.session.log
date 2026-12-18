@@ -1,0 +1,9 @@
+session_id: exec1737-critiquereg13
+RUN sync.py quota 4933/5000 head f728e590a54c fetched 6 sync-set 5/5 v12/v16 exit 0
+RUN lane_wake.py --lane Execute --worker Execute-1737 --side noema --claim exit 5 critique REG12 resp-debt 21
+DECIDE REG12 pass1 stale loop (1725 flagged) take next owed REG13 pass1
+RUN critique_cands list 4 owed: REG12/REG13x2 own_passes 0 redo, PDF-APPLY-U6-ravi-R6 pass5 exit 0
+RUN mint_critique audit REG13 pair HELD p1 C1 draft.json local-missing exit 0
+RUN sha256sum brief a2e3b6094c6b STANDARDS f7d817700202 exact; remote tree draft oid b647dcbb2bdd exact pin exit 0
+RUN jobs.py critique REG13 pass1 Execute noema flagged --no-commit exit 0
+SKIP claim none claimable
