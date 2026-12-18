@@ -1,0 +1,109 @@
+[
+ {
+  "job_id": "TLDR-B2226",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-2226.md",
+   "hq/lane_wakeup/TestB/20261217-2226.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2226 cross-review U12-noema-R29 recommend no",
+  "enqueued_at": 1797564695.3336346
+ },
+ {
+  "job_id": "TLDR-P2228",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-2228.md",
+   "hq/lane_wakeup/Production/20261217-2228.session.log",
+   "job_instances/PDF-STAMP80-U6-ravi-R10.md"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2228 wakeup: picked none caught up, critique pass3 fallback flagged PDF-STAMP80-U6-ravi-R10",
+  "enqueued_at": 1797564710.7402444
+ },
+ {
+  "job_id": "ENG-review-22315291",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U12-noema-R29-R.md",
+   "job_instances/PDF-FRESH-CHECK-U12-noema-R29.md"
+  ],
+  "deletes": [],
+  "lines_added": 243,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-FRESH-CHECK-U12-noema-R29-R, PDF-FRESH-CHECK-U12-noema-R29",
+  "enqueued_at": 1797564713.5514684
+ },
+ {
+  "job_id": "TLDR-2227b",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-2107.lock",
+   "hq/inbox_ravi/r-2107.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 22:29 PDF80 demand r-2107",
+  "enqueued_at": 1797564732.0671008
+ },
+ {
+  "job_id": "TLDR-2223b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2223-resp.md",
+   "hq/lane_wakeup/Context/20261217-2223-resp.session.log",
+   "job_instances/PDF-FRESH-CHECK-U9-ravi-R28.md",
+   "job_types/_later/PDF-FRESH-CHECK.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2223 resp FRESH U9 R28 IN_REVIEW",
+  "enqueued_at": 1797564735.1402743
+ },
+ {
+  "job_id": "SWEEP-2233",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2106.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U9-ravi-R28
 type_version: 13
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R28 v13, ravi side, unit-09: independently score the v15 blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf (sha256 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71)
   produced by DONE PDF-ASSEMBLE-U9-ravi-REG6 (cover score/changes/gaps withheld, pdf_checks assembled --refuse-maker-score PASS, fonts PatrickHand-Regular only) against transcript and standards; first blind-eligible
@@ -178,10 +178,20 @@ history:
 - 2026-12-18T03:24:36+00:00 CLAIMABLE->CLAIMED by Context-2223
 - 2026-12-18T03:28:07+00:00 CLAIMED->RUNNING
 - 2026-12-18T03:28:07+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R28/fresh_status_77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71.json
+- 2026-12-18T03:31:54+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T03:44:36+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R28/fresh_status_77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71.json
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: blind fresh unit-09 done 0.643 18/28 off std T2 V1 V2 V5 V25 V26 V27 panel P3 P7 P10; blind gate exit1 registry unreadable A-582
+  at: '2026-12-18T03:31:54+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-18T03:31:54+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

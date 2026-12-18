@@ -1,0 +1,17 @@
+session_id: prod-worker-2228-1797564503
+22:28:30 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP + prior 2223 pair
+22:28:30 step 1 EXIT 0 fetch ok d30c5cc1a, prior paired
+22:28:40 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2228 --side ravi --run-kind production --claim
+22:29:00 step 2 EXIT 5 no production pickable; CRITIQUE-FALLBACK pass3 PDF-STAMP80-U6-ravi-R10 owed >=30m; 6 critique rounds owe; 9 unreadable WARN; kill-scan 7 noema past kill_at
+22:29:05 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+22:29:10 step 3 EXIT 0 47 open asks (46 REPEATED + A-611), lens communication
+22:29:15 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-STAMP80-U6-ravi-R10
+22:29:20 step 4 EXIT 0 audit HELD p2 C51 no skill pin
+22:29:25 step 5 RUN read ravi R10 instance; pdf_score ls; deps lifecycle
+22:29:25 step 5 EXIT 1 pdf_score missing; HELD held_on blind-safe sha absent, pass1/2 flagged C13; ASSEMBLE ravi DONE noema REJECTED, RAISE10/LEGIBILITY DONE
+22:29:35 step 6 RUN pins hash-object + sha256sum + legibility gate + SUBMITTED/IN_REVIEW scan + resp pairing check
+22:29:40 step 6 EXIT 0 pins 2/2 match c1b69160/51d0bd76 sha256 defb3b2b legibility 10/10 pass exit0; SUBMITTED 6 (2 ravi 4 noema) IN_REVIEW 6 ravi; prior 2223 paired
+DECIDE verdict flagged: held_on unmet + C51 + missing pdf_score + C13 shared canonical targets, stays HELD; covered by A-611 pair remint, no duplicate ask
+22:29:50 step 7 RUN mint_critique.py record PDF-STAMP80-U6-ravi-R10 --pass 3 --by Production --side ravi --fallback --verdict flagged
+22:30:30 step 7 EXIT 0 pass3 flagged recorded 2026-12-18T03:30:26Z
+22:30:40 step 8 RUN write TLDR 20261217-2228.md + session log; jobcommit TLDR-P2228 --files instance TLDR log asks.jsonl

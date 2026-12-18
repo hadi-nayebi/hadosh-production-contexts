@@ -1,0 +1,20 @@
+session_id: testb-worker-2226-bfb3a41e
+22:27:30 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+22:27:34 step 1 EXIT 0 
+22:27:34 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+22:27:34 step 2 EXIT 0 seen 
+22:27:34 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+22:27:34 step 3 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+22:27:34 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+22:27:34 step 4 EXIT 0 communication 
+22:27:47 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2226 --side ravi --claim
+22:27:53 step 5 EXIT 0 WARN unreadable instance plans/job_instances/OPS-LANE-RESPOND-noema-R12.md: mapping values are not allowed in this context WARN unreadable instance plans/job_instances/OPS-LANE-RESPOND-noema-R13.md: mapping values are not allowed in this context WARN unreadable instance plans/job_instances/PDF-LEGIB
+22:28:05 step 6 RUN ls instance+deliverables, cat submit/status head
+22:28:05 step 6 EXIT 0 deliverables listed
+22:28:23 step 7 RUN sha256sum+pdfinfo+pdffonts+pdftotext unit-12.pdf
+22:28:23 step 7 EXIT 0 pdf verified
+22:29:37 step 8 RUN python3 plans/core/jobs/jobs.py run-checks PDF-FRESH-CHECK-U12-noema-R29
+22:30:14 step 8 EXIT 0 run-checks
+22:31:20 DECIDE cross-review sample T1/V44/V8 correct, V5/P8/P10 wrong (>1) so recommend verdict no
+22:31:34 step 9 RUN jobcommit TLDR-B2226
+22:31:35 step 9 EXIT 0 jobcommit
