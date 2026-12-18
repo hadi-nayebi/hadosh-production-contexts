@@ -1,0 +1,56 @@
+session_id: prod2210-ad767c69
+22:11:15 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+22:11:15 step 1 EXIT 0
+22:11:15 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+22:11:15 step 2 EXIT 0
+22:11:32 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2210 --side ravi --run-kind production --claim
+22:11:51 step 3 EXIT 0
+22:12:08 step 4 RUN sed -n 1,120p plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3.md
+22:12:08 step 4 EXIT 0
+22:12:17 step 5 RUN sed -n 120,220p plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3.md
+22:12:17 step 5 EXIT 0
+22:12:27 step 6 RUN sed -n 220,280p plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3.md
+22:12:27 step 6 EXIT 0
+22:12:42 step 7 RUN bash -c for p in plans/context/units/unit-04-APPROVED-v7.pdf plans/context/STANDARDS.draft.json plans/context/units/panel-refs/u4p2-P1-ref.png plans/context/units/panel-refs/u4p2-P2-ref.png plans/context/units/panel-refs/u4p2-P3-ref.png plans/context/units/panel-refs/u4p2-P4-ref.png; do echo "$p $(git hash-object $p)"; done
+22:12:43 step 7 EXIT 0
+22:12:58 step 8 RUN bash -c sed -n "1,80p" ~/workspace/goals/section-zero-polish-through-language-space/files/calibration/d40-pilot/overlay.py; echo ===PROMPTS===; grep -n -A6 -i "P3" ~/workspace/goals/section-zero-polish-through-language-space/files/calibration/d40-pilot/prompts.md | head -60; ls ~/workspace/goals/section-zero-polish-through-language-space/files/calibration/d40-pilot/plates/
+22:12:58 step 8 EXIT 0
+22:13:17 step 9 RUN media.image_gen edit u4p2-P3-ref.png -> plate (no lettering, composition kept)
+22:14:01 step 9 EXIT 0 plate generated 1920x1080, viewed: composition kept, no lettering
+22:14:01 step 10 RUN python3 /home/hatch/workspace/scratch/prod2210/overlay.py
+22:14:10 step 10 EXIT 0
+22:14:18 step 11 RUN bash -c python3 plans/core/jobs/asset_checks.py dims plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3-plate.png --min-w 1920 --min-h 1080 && python3 plans/core/jobs/asset_checks.py content plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3-plate.png --min-std 12 && python3 plans/core/jobs/asset_checks.py still-ext plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3-plate.png && python3 plans/core/jobs/pdf_panel_checks.py single plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3-plate.png --max-seam 0.45 --max-inset 0.75
+22:14:20 step 11 EXIT 1
+22:14:20 step 12 RUN python3 plans/core/jobs/pdf_panel_checks.py comp plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3-plate.png plans/context/units/panel-refs/u4p2-P3-ref.png --min 0.5
+22:14:21 step 12 EXIT 0
+22:14:21 step 13 RUN bash -c python3 plans/core/jobs/asset_checks.py dims plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3.png --min-w 1920 --min-h 1080 && python3 plans/core/jobs/pdf_panel_checks.py halo plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3.png plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3-plate.png plans/context/units/panel-refs/u4p2-P3-ref.png --masks plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3-mask.png --max 0.15
+22:14:25 step 13 EXIT 0
+22:14:44 step 14 RUN media.image_gen retry plate, negative seam line (seam 0.461>0.45)
+22:15:12 step 14 EXIT 0 retry plate generated
+22:15:17 step 15 RUN bash -c python3 plans/core/jobs/pdf_panel_checks.py single ~/workspace/scratch/prod2210/plate2.png --max-seam 0.45 --max-inset 0.75; python3 plans/core/jobs/pdf_panel_checks.py comp ~/workspace/scratch/prod2210/plate2.png plans/context/units/panel-refs/u4p2-P3-ref.png --min 0.5
+22:15:21 step 15 EXIT 0
+22:15:45 step 16 RUN python3 /home/hatch/workspace/scratch/prod2210/overlay.py
+22:15:50 step 16 EXIT 0
+22:16:13 step 17 RUN write provenance + submit.md
+22:16:13 step 17 EXIT 0 plate_sha a094babce6555e10f91ea35b5553bf9643c17e78cd5350b6103bfacf2a5bacad image_sha 4fa4a689c6eb75520f8cbc7418f3f9ad783c09ca091b9a034577ad3de8c1e812
+22:16:13 step 18 RUN bash -c python3 plans/core/jobs/asset_checks.py dims plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3-plate.png --min-w 1920 --min-h 1080 && python3 plans/core/jobs/asset_checks.py content plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3-plate.png --min-std 12 && python3 plans/core/jobs/asset_checks.py still-ext plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3-plate.png && python3 plans/core/jobs/pdf_panel_checks.py single plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3-plate.png --max-seam 0.45 --max-inset 0.75
+22:16:21 step 18 EXIT 0
+22:16:21 step 19 RUN python3 plans/core/jobs/pdf_panel_checks.py comp plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3-plate.png plans/context/units/panel-refs/u4p2-P3-ref.png --min 0.5
+22:16:23 step 19 EXIT 0
+22:16:23 step 20 RUN bash -c python3 plans/core/jobs/asset_checks.py dims plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3.png --min-w 1920 --min-h 1080 && python3 plans/core/jobs/pdf_panel_checks.py halo plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3.png plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3-plate.png plans/context/units/panel-refs/u4p2-P3-ref.png --masks plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3-mask.png --max 0.15
+22:16:26 step 20 EXIT 0
+22:16:26 step 21 RUN bash -c python3 plans/core/jobs/asset_checks.py provenance plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3.provenance.txt --require prompt,model,seed_or_id,plan_row,cite,ref_kind,composition_ref && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3.provenance.txt composition_ref_sha plans/context/units/panel-refs/u4p2-P3-ref.png && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3.provenance.txt plate_sha plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3-plate.png && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3.provenance.txt image_sha plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3.png && python3 plans/core/jobs/asset_checks.py counted-bind plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3.md plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3.provenance.txt --standards plans/context/STANDARDS.draft.json --overlay-record plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/overlay-record.json
+22:16:28 step 21 EXIT 0
+22:16:28 step 22 RUN python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3.files/submit.md --instance PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3 --keys result
+22:16:28 step 22 EXIT 0
+22:16:50 step 23 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3 --output plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3.png --by Production-2210
+22:16:53 step 23 EXIT 0
+22:17:01 step 24 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+22:17:01 step 24 EXIT 0
+22:17:44 DECIDE attempt1 seam 0.461>0.45, one retry with negative seam line per type step 2
+22:17:44 step 25 RUN write TLDR plans/hq/lane_wakeup/Production/20261217-2210.md
+22:17:44 step 25 EXIT 0 TLDR written
+22:17:44 step 26 RUN python3 plans/context/jobcommit.py TLDR-P2210 Production 2210 wakeup: PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3 sealed SUBMITTED checks 5/5 --files plans/hq/lane_wakeup/Production/20261217-2210.md plans/hq/lane_wakeup/Production/20261217-2210.session.log plans/hq/asks.jsonl --author ravi
+22:17:46 step 26 EXIT 35
+22:17:56 step 27 RUN python3 plans/context/jobcommit.py TLDR-P2210 Production 2210 wakeup: PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3 sealed SUBMITTED checks 5/5 --files plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3.md plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3-plate.png plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3.png plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3-mask.png plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3/P3.provenance.txt plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL3.files/submit.md plans/hq/lane_wakeup/Production/20261217-2210.md plans/hq/lane_wakeup/Production/20261217-2210.session.log plans/hq/asks.jsonl --author ravi
+22:18:01 step 27 EXIT 0
