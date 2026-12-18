@@ -1,0 +1,17 @@
+session_id: prod-20261218-1544-f95a8190
+15:45:19 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+15:45:19 step 1 EXIT 0 seen 
+15:45:19 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+15:45:20 step 2 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+15:45:20 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+15:45:20 step 3 EXIT 0 allocation 
+15:45:20 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1544 --side ravi --run-kind production --claim
+15:45:32 step 4 EXIT 0 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked 
+15:46:23 DECIDE history read: prior R28 rejected for codes/typed/daylight; this run must strip codes, hand-letter balloons, dark continuity
+15:47:58 step 5 RUN build_unit_pdf captions prod1544
+15:48:45 step 6 RUN deliverable checks x5
+15:48:51 step 7 RUN jobs.py run-checks PDF-RAISE10-U6-ravi-R28-R
+15:49:21 step 8 RUN jobs.py seal PDF-RAISE10-U6-ravi-R28-R --by Production-1544
+15:49:51 step 8 EXIT 0 sealed SUBMITTED checks 5/5
+15:49:30 DECIDE TLDR STANDARD: picked test confirmation on Production lane (picker gave it, A-135 already open); findings name builder P-codes + P1/P9 image continuity honestly, not claimed fixed
+15:50:01 step 9 RUN jobcommit retry binary under instance folder exit29 first

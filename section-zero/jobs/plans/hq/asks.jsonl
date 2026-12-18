@@ -6277,3 +6277,6 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T20:48:10Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T20:48:10Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-18T20:49:38Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T20:50:22Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T20:50:23Z"}
+{"ev": "close", "id": "A-993", "evidence": "instance PDF-RAISE10-U6-ravi-R28-R clean remint landed 540ea16, pass-2 clean n-2972, claimed Production-1544; r-2282", "ts": "2026-12-18T20:50:54Z"}

@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-B1501",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB-1501 panel U6S1P1 REG11-R redo one origin",
+  "enqueued_at": 1797624431.2300675
+ },
+ {
+  "job_id": "TLDR-1507",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1507 cross-review PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R checks 5/5 plate PASS",
+   "catalog/done: Context 1507 cross-review PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R checks 5/5 plate PASS fetch-failed"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1507 cross-review REG11-R checks 5/5 plate PASS",
+  "enqueued_at": 1797624784.6148682
+ },
+ {
+  "job_id": "TLDR-P1544",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1544.md",
+   "hq/lane_wakeup/Production/20261218-1544.session.log",
+   "job_instances/PDF-RAISE10-U6-ravi-R28-R/unit-06-raise10-ravi-r28-r.pdf",
+   "jobs/ctx/TLDR-P1544.md"
+  ],
+  "deletes": [],
+  "lines_added": 53,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production 1544 PDF-RAISE10-U6-ravi-R28-R SUBMITTED checks 5/5",
+  "enqueued_at": 1797627005.2985933
+ }
+]
