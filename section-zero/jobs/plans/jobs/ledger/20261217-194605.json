@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "TLDR-1941b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1941-resp.md",
+   "hq/lane_wakeup/Context/20261217-1941-resp.session.log",
+   "hq/lane_wakeup/Context/20261217-1941.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1941 resp + ASSEMBLE U9 noema already DONE",
+  "enqueued_at": 1797554691.3819382
+ },
+ {
+  "job_id": "TLDR-B1942",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-1942.md",
+   "hq/lane_wakeup/TestB/20261217-1942.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup cross-review PDF-ASSEMBLE-U11-noema-REG6",
+  "enqueued_at": 1797554741.5769134
+ },
+ {
+  "job_id": "ENG-state-19454389",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U12-noema-R101.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine state: PDF-FRESH-CHECK-U12-noema-R101",
+  "enqueued_at": 1797554743.4564388
+ },
+ {
+  "job_id": "SWEEP-1946",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261217-1942__testb__1942.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -1,0 +1,26 @@
+session_id: testb-worker-20261217-1942-106526-1797554592
+19:43:23 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+19:43:25 step 1 EXIT 0 4a3b9ab1b batch 19:42:11: 4 jobs (+97 -5 lines, 9 files)
+19:43:25 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+19:43:25 step 2 EXIT 0 seen
+19:43:25 step 2 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+19:43:26 step 2 EXIT 0 open asks listed
+19:43:26 step 2 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+19:43:26 step 2 EXIT 0 allocation
+19:43:35 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1942 --side ravi --claim
+19:43:40 step 3 EXIT 0 kill-scan undecided OPS-LANE-RESPOND-noema-R12: side=noema scanner side=ravi past kill_at 2026-12-17T23:46:28+00:00 — owner side kills its own (r-1294) kill-scan undecided OPS-LANE-RESPOND-noema-R13: side=noema scanner side=ravi past kill_at 2026-12-17T23:02:40+00:00 — owner side kills its own (
+19:43:49 step 4 RUN head instance+partner fm; cat submit+record both sides
+19:43:49 step 4 EXIT 0 instance+partner read
+19:43:58 step 5 RUN python3 plans/core/jobs/jobs.py run-checks PDF-ASSEMBLE-U11-noema-REG6; head fm both
+19:43:59 step 5 EXIT 0 checks rerun
+19:44:11 step 6 RUN partner cmp + pdfinfo + pdftotext cover + sha256 + fm lifecycle/claimed
+19:44:11 step 6 EXIT 0 partner/pdf compared
+19:44:20 step 7 RUN pdftoppm render U11 REG6 pages 1-5 lowres
+19:44:21 step 7 EXIT 0 rendered
+19:44:55 step 8 RUN fresh-git cmp instance files at FETCH_HEAD + owed queues scan
+19:45:00 step 8 EXIT 0 fresh-git + queues checked
+19:45:41 DECIDE cross-review yes evidence: checks 8/8, pdf+panel_map byte-identical partner DONE, cover withheld viewed p1/p3/p5, atomic seal cmp OK FETCH_HEAD; early-picker/resp-debt lane faults not maker reject
+19:45:41 step 9 RUN write TLDR plans/hq/lane_wakeup/TestB/20261217-1942.md
+19:45:41 step 9 EXIT 0 TLDR written
+19:45:41 step 10 RUN python3 plans/context/jobcommit.py TLDR-B1942 "TestB wakeup cross-review PDF-ASSEMBLE-U11-noema-REG6" --files plans/hq/lane_wakeup/TestB/20261217-1942.md plans/hq/lane_wakeup/TestB/20261217-1942.session.log --author ravi
+19:45:41 step 10 EXIT 0 queued TLDR-B1942
