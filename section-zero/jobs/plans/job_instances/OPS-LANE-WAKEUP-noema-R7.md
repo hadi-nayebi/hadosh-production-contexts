@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R7
 type_version: 15
-lifecycle: KILLED
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R7 OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of Execute runs as this test instance; report judged against git. Aspect this round: first clean WAKEUP round after
   the BADYAML batch (open R3/R5/R6 copies unparseable, deleted W1DEL-1557a under Hadi 14:52 batch-flaw rule); minted from the type file so front matter round-trips through jobs.read, never cloned from a
@@ -94,11 +94,11 @@ source:
 - path: plans/job_types/ops/OPS-LANE-WAKEUP.md
   sha: b57ba357d12e754270ea5bb38127d676ef6a402b
 - path: plans/job_types/lanes/lanes.ravi.yaml
-  sha: 94df39f02405f11b785314a6da9b8c6cca35fbd5
+  sha: 88d53d2ddde951bbec53bf2f27ad3e03eaf8489e
 - path: plans/job_types/lanes/lanes.noema.yaml
   sha: 167ebc3f3d3fdc4801509340681847960effa3c5
 - path: plans/context/STANDARDS.draft.json
-  sha: 51d0bd7672cae558b47a8ee2b412b6fe8527f61f
+  sha: 0223e06ee19c997e3a7c9e4ce6af7f8bb8b403d4
 scope:
   video: section-zero
   unit: ops-lanes
@@ -115,14 +115,14 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Execute-2058
-claimed_at: '2026-12-18T02:10:15+00:00'
+claimed_by: ''
+claimed_at: ''
 maker_run: ''
 held_since: ''
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 side: noema
 run_kind: test
 accept_output: false
@@ -153,7 +153,8 @@ history:
 - 2026-12-17T21:03:55+00:00 PLANNED->PENDING minted
 - 2026-12-18T02:10:15+00:00 CLAIMABLE->CLAIMED by Execute-2058
 - 2026-12-18T05:39:14+00:00 CLAIMED->KILLED passed kill_at 2026-12-18T02:30:15+00:00 (20 min)
-kill_at: '2026-12-18T02:30:15+00:00'
+- '2026-12-18T11:57:30+00:00 KILLED->CLAIMABLE inputs ready reactivate noema-pipeline-next0525 attempts 0->1 claim fields cleared, pair OPS-LANE-WAKEUP-ravi-R7 DONE identical input_sha, volatile repins plans/job_types/lanes/lanes.ravi.yaml 94df39f02405->88d53d2ddde9, plans/context/STANDARDS.draft.json 51d0bd7672ca->0223e06ee19c, no skill field on OPS type; change: different worker claims within kill window, never merge partial (killed once expired claim Execute-2058, no seal, report target absent)'
+kill_at: ''
 killed_count: 1
 ---
 
