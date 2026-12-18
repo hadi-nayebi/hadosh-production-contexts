@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U8-ravi-R39
 type_version: 13
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R39 v13, ravi side, unit-08: independently score blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf sha256 477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9
   against transcript and standards. aspect: dimension-count legibility 12000 dimensions arrow surface point (distinct R23). Same input both sides. accept_output false.'
@@ -174,6 +174,7 @@ history:
 - 2026-12-18T08:55:12+00:00 CLAIMED->RUNNING
 - 2026-12-18T08:55:12+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R39/fresh_check_477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9.md
 - 2026-12-18T08:56:44+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-18T09:04:44+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next0320 sample5 0 wrong
 held_since: ''
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T09:10:46+00:00'
@@ -187,6 +188,12 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-18T08:56:44+00:00'
+review:
+  by: noema-pipeline-next0320
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong viewed cold rendered PDF sha256 477f9acc verified: T1 FAIL P3 caption omits GPT twelve-thousand sentence and P8 omits king to queen, V5 FAIL typed PatrickHand captions below plates zero hand-lettered balloons, V44 PASS sole PatrickHand-Regular embedded subset pdffonts, P5 FAIL near-black panel faint path hides local maps, P7 FAIL baked glyph pairs unreadable neighbourhood labels; check/status/submit bound pdf sha done 0.625 recomputed 20/32 standards 11 pass 6 fail panels 9 pass 6 fail off equals FAIL ids std T1 T2 V1 V2 V5 V45 panel P1 P2 P3 P5 P7 P8 panels without visual none; pins sha256 recomputed transcript e82e5292 standards 1d52fc53 segments 1608aec9 panel_map 546ddbbc record 7732d845 exact dep ASSEMBLE-U8-ravi-REG6 DONE record pdf_sha bound; blind maker TestB-0349 absent chain_makers side-review yes TestB-agent cover score withheld; skill_sha f8e7dc10 injected-body verified; verdict yes'
+  at: '2026-12-18T09:04:44+00:00'
+reviewed_at: '2026-12-18T09:04:44+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
