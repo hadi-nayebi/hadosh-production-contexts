@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-1417n",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2264.lock"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint1417 note r-2264 + star ledger 55 + asks",
+  "enqueued_at": 1797621737.1810138
+ },
+ {
+  "job_id": "TLDR-1417b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1417 resp",
+  "enqueued_at": 1797621763.7930143
+ },
+ {
+  "job_id": "ENG-review-19262697",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R.md",
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11.md"
+  ],
+  "deletes": [],
+  "lines_added": 345,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R, PDF-PANEL-IMAGE-U6S1P1-noema-REG11",
+  "enqueued_at": 1797621987.4792984
+ }
+]

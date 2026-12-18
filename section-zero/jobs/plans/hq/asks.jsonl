@@ -6084,3 +6084,7 @@
 {"ev": "add", "id": "A-978", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Pin PDF-PANEL-IMAGE map panels to exactly one origin: forbid second projection point, floor grid and dotted arcs when brief says three plain axes meeting at one origin", "evidence": "TestB 1422 cross-review PDF-PANEL-IMAGE-U6S1P1-noema-REG11 checks 5/5 seam 0.372 inset 0.271 lettering 0, viewed plate second bright origin mid-bottom with vertical to cutter, dashed projections, grid plane and dotted arcs; partner ravi-REG11 same input claims exactly three axes one origin", "concept": "C314", "ts": "2026-12-18T19:25:12Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T19:25:34Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T19:25:34Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T19:26:51Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-18T19:26:52Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T19:26:54Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T19:26:54Z"}
