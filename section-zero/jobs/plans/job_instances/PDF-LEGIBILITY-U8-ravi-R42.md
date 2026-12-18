@@ -247,6 +247,12 @@ critique:
   verdict: clean
   note: 'pass1 sprint0753m, 2 critique iterations: iter1 pre-mint fill diff only side/inbox/targets, no duplicate LEGIBILITY on raised sha 2c3994ccbec1, targets absent; iter2 post-mint mint_critique audit p0 clean both, identical objective/source/input_sha aae6de70f4c4, deps RAISE10-U8-ravi-R19+ASSEMBLE REG6+6 SEG-IMAGE all DONE, 9 sources exist at pin, side-disjoint targets absent, 13 panels/5 pages PatrickHand-only, work73.6 gates next RAISE10; no clean RAISE10 input existed (U11-U14 id-less consolidation, U8/U10 raised legibility-unjudged, U6/U9 cap79, U7 R23 open). Pass2 owed non-maker (noema), not self-passed.'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next0595
+  at: '2026-12-18T13:11:47+00:00'
+  verdict: flagged
+  note: 'pass2 noema targeted FLAGGED stays PENDING: PDF-LEGIBILITY-U8-ravi-R42 pri2 v17 ravi-minted; identical input_sha aae6de70f4c4 both copies same objective/source/scope/panel_ids, source pins 9/9 oid exact fresh (STANDARDS.draft 0223e06e current), deps RAISE10-U8-ravi-R19 DONE + ASSEMBLE-U8-ravi-REG6 DONE + SEG-IMAGE U8S1-R2/S2-S6-PROD DONE, panel_ids 13 lettered 5 pages, chain_makers filled maker Context-0524, target_files incl submit.md, targets side-disjoint absent fresh, held_on empty, pass1 clean, no MISSING, skill_sha db4120f88ba2 injected-body verified recomputed equal both copies; BUT pdf_binding deliverable check runs record-sha-full on ASSEMBLE-U8-ravi-REG6/record.txt whose pdf_sha is pre-raise 477f9acc, against raised PDF sha256 2c3994cc - check fails by construction on both copies, no worker can pass it (same class as RAISE R17 score-pin). Owner delete+remint pair clean with mint-written record_file carrying raised pdf_sha 2c3994cc (anchor mode) or corrected pdf_binding, never hand-repair; gate mint_critique deliverable-check pins vs record contents with planted test'
+  side: noema
 history:
 - 2026-12-18T13:07:36+00:00 PLANNED->PENDING minted
 held_since: ''
