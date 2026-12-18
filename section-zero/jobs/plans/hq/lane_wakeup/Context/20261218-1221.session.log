@@ -1,0 +1,16 @@
+session_id: ctx-worker-202612181221-1612f979
+12:21:35 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:21:38 step 1 EXIT 0 FETCH_HEAD 3756422ee0bd
+12:21:43 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+12:21:51 step 2 EXIT 0 lens/open recorded in scratch
+12:21:57 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1221 --side ravi --claim
+12:22:03 step 3 EXIT 0 kill-scan undecided PDF-RAISE10-U7-noema-R25: side=noema scanner side=ravi past kill_at 2026-12-18T17:18:36+00:00 — owner side kills its own (r-1294) [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=8 o
+12:22:10 step 4 RUN read instance/submit/RAISE/type, census
+12:22:29 step 5 RUN python3 plans/core/jobs/jobs.py run-checks PDF-RAISE10-U8-noema-R26
+12:22:44 step 6 RUN partner + readers check
+12:23:01 step 5 EXIT 0 run-checks
+12:23:18 step 6 EXIT 1 readers globbing pdf_fresh_check.py:878/880 only known H-PDF-READER-PIN; partner ravi-R26 DONE rise 5.3
+12:23:18 DECIDE worker evidence supports cross-review yes: 5/5 checks, rise 5.15>=5, 4 cited lines; agent stamps, worker does not
+12:23:36 step 7 RUN write TLDR 20261218-1221.md
+12:23:36 step 7 EXIT 0 TLDR written
+12:23:45 step 8 RUN python3 plans/context/jobcommit.py TLDR-1221 Context wakeup cross-review RAISE10-U8-noema-R26 --files TLDR session-log asks.jsonl --author ravi
