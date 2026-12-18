@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "TLDR-B0304",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/TestB/20261218-0304-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0304-resp.session.log",
+   "hq/team_ravi/testb-20261218-0309__testb__0309.md",
+   "jobs/ctx/TLDR-B0304.md"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0304 resp accept/pass cross-review DONE",
+  "enqueued_at": 1797581422.4796293
+ },
+ {
+  "job_id": "TLDR-0305b",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U10-ravi-R13.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "pass2 fallback approval PDF-RAISE10 U10 R13 pair (approval deadline, clean)",
+  "enqueued_at": 1797581450.4115932
+ },
+ {
+  "job_id": "TLDR-0305",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0304-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0304-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0304 accept",
+  "enqueued_at": 1797581456.8531115
+ },
+ {
+  "job_id": "SWEEP-0311",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0305-resp.md",
+   "hq/team_ravi/production-20261218-0309__production__0309.md"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
