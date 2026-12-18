@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U11S4-noema-REG6
 type_version: 18
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG6 (graduated PDF-SEG-DRAFT re-tested at the current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-11
   S4 panels P9,P10,P11 (beats B097 | B097.1+B097.2 | B097.3) from DONE PDF-SEG-CONTEXT-U11S4-ravi-PROD and PDF-SEGMENT-U11-ravi-PROD; no SEG-DRAFT test or regression round has ever run on unit-11 (earlier:
@@ -163,8 +163,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Forward-1854
+claimed_at: '2026-12-18T00:01:59+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -205,7 +205,9 @@ critique:
   by: ravi-mintclean2
   at: '2026-12-17T20:39:35+00:00'
   verdict: fixed
-  note: 'pass 1 (minting side, critiqued twice): audit clean; inputs SEG-CONTEXT-U11S4-ravi-PROD context_pack + SEGMENT-U11-ravi-PROD segments + unit-11 transcript + standards pinned by git sha; panel_ids P9,P10,P11 and beat_ids B097,B097.1,B097.2,B097.3 copied from segments.json S4; max_panels 3 = segment panel count (v15 rule); input_sha identical both copies; depends_on exact producer (DONE); per-instance outputs, no shared target; unit-11 never drafted in a test/regression round; minted_by ravi; REG6 new id; accept_output false'
+  note: 'pass 1 (minting side, critiqued twice): audit clean; inputs SEG-CONTEXT-U11S4-ravi-PROD context_pack + SEGMENT-U11-ravi-PROD segments + unit-11 transcript + standards pinned by git sha; panel_ids
+    P9,P10,P11 and beat_ids B097,B097.1,B097.2,B097.3 copied from segments.json S4; max_panels 3 = segment panel count (v15 rule); input_sha identical both copies; depends_on exact producer (DONE); per-instance
+    outputs, no shared target; unit-11 never drafted in a test/regression round; minted_by ravi; REG6 new id; accept_output false'
   side: ravi
   fixes:
   - 'draft1 refused at mint: JSON target without may_create_paths -> may_create_paths = draft.json + 6 brief files, both copies'
@@ -213,11 +215,18 @@ critique:
   by: noema-pipeline-next1540
   at: '2026-12-17T20:43:27.970426+00:00'
   verdict: clean
-  note: 'pass2 noema approve other side answering r-1967: pair identical input_sha b4103e8a, dep PDF-SEG-CONTEXT-U11S4-ravi-PROD DONE verified targeted, targets side-disjoint, no MISSING, skill pair absent both honest; readiness flip PENDING->CLAIMABLE inputs ready'
+  note: 'pass2 noema approve other side answering r-1967: pair identical input_sha b4103e8a, dep PDF-SEG-CONTEXT-U11S4-ravi-PROD DONE verified targeted, targets side-disjoint, no MISSING, skill pair absent
+    both honest; readiness flip PENDING->CLAIMABLE inputs ready'
   side: noema
 history:
 - 2026-12-17T20:39:06+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:43:27.970426+00:00 PENDING->CLAIMABLE inputs ready (pass2 moved into front matter r-1970; was appended to body, picker-invisible)
+- 2026-12-18T00:01:59+00:00 CLAIMABLE->CLAIMED by Forward-1854
+skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
+skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+claimed_head: 29890ce207f7ea3246cd730a6686491ddcb0af52
+kill_at: '2026-12-18T00:21:59+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
