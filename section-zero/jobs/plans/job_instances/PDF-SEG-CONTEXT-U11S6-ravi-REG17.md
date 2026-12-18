@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S6-ravi-REG17
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG17 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-11 S6 (single panel P14, beat B098.3) from DONE PDF-SEGMENT-U11-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-11 S6 (earlier unit-11: S3 REG9, S5 REG16). Owed work: production
@@ -160,10 +160,38 @@ history:
 - 2026-12-18T09:14:26+00:00 CLAIMABLE->CLAIMED by TestB-0414
 - 2026-12-18T09:16:30+00:00 CLAIMED->RUNNING
 - 2026-12-18T09:16:30+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U11S6-ravi-REG17/context_pack.md
+- 2026-12-18T09:18:37+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- '2026-12-18T09:47:51+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-18T09:16:30+00:00, age 31m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 maker_run: ''
 held_since: ''
 kill_at: '2026-12-18T09:34:26+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U11S6-ravi-REG17/context_pack.md
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: checks 2/2
+  at: '2026-12-18T09:18:37+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-18T09:18:37+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-18T09:16:30+00:00, age 31m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-18T09:47:51+00:00'
+reassign_check_evidence:
+- pinned plans/context/STANDARDS.draft.json (working file differs from pin; check reads the pinned bytes)
+- check context_pack exit 1
+- 'nc must provision the cited repo
+
+  cite root unprovisioned: --root ''.'' is not a git repo here and no SZ_GIT_ROOT/.git ancestor — lane sync must provision the cited repo
+
+  cite root unprovisioned: --root ''.'' is not a git repo here and no SZ_GIT_ROOT/.git ancestor — lane sync must provision the cited repo'
+- check hq_note exit 0
+- sha256 plans/job_instances/PDF-SEG-CONTEXT-U11S6-ravi-REG17/context_pack.md d630ab8edf5899efad484f0fa6b53e7cb80fa6f523421094ef32e16d2d48e083
+- sha256 plans/job_instances/PDF-SEG-CONTEXT-U11S6-ravi-REG17.files/submit.md 399d8b315c96057071b6418af81930353d41f8c00edd15476bd0c46d659171e5
+- sha256 plans/job_instances/PDF-SEG-CONTEXT-U11S6-ravi-REG17/context_pack.md d630ab8edf5899efad484f0fa6b53e7cb80fa6f523421094ef32e16d2d48e083
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

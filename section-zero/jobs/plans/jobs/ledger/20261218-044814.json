@@ -1,0 +1,140 @@
+[
+ {
+  "job_id": "LIAISON-0445",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2176.lock",
+   "hq/inbox_ravi/r-2176.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "liaison 04:43 answered n-2820..2824",
+  "enqueued_at": 1797587228.7275476
+ },
+ {
+  "job_id": "MINT-PDF-RAISE10-U8-noema-R17",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-RAISE10-U8-noema-R17.md"
+  ],
+  "deletes": [],
+  "lines_added": 229,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-RAISE10-U8-noema-R17",
+  "enqueued_at": 1797587232.807011
+ },
+ {
+  "job_id": "DEV-0447",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/DEV-0447.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "--files",
+  "enqueued_at": 1797587240.1803544
+ },
+ {
+  "job_id": "TLDR-0444",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0443-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0443-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0443 blocked",
+  "enqueued_at": 1797587241.6702971
+ },
+ {
+  "job_id": "RD-Context-09475297",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S6-ravi-REG17.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 2 (REVFALLBACK-0034)",
+  "enqueued_at": 1797587272.686818
+ },
+ {
+  "job_id": "TLDR-0444b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0444-resp.md",
+   "hq/lane_wakeup/Context/20261218-0444-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0444 resp",
+  "enqueued_at": 1797587278.607471
+ },
+ {
+  "job_id": "DASH-0448",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2178.lock",
+   "hq/inbox_ravi/r-2178.md",
+   "job_instances/PDF-RAISE10-U8-noema-R17.files/neighbours.txt",
+   "job_instances/PDF-RAISE10-U8-noema-R17.md",
+   "job_instances/PDF-RAISE10-U8-ravi-R17.files/neighbours.txt",
+   "job_instances/PDF-RAISE10-U8-ravi-R17.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "dashboard 04:31 peer note r-2178 + RAISE10 U8 R17 delete-remint (n-2822)",
+  "enqueued_at": 1797587280.8116684
+ },
+ {
+  "job_id": "SWEEP-0448",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0442-resp.md",
+   "hq/team_ravi/production-20261218-0446__production__0446.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

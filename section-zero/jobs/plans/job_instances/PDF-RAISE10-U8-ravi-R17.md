@@ -172,7 +172,13 @@ same_input_reason: delete+remint of R16 flawed neighbour pin (n-2822); same sour
 input_sha: 45485dd27815291105034a5de73ceefeca958b18
 skill_path: plans/job_types/_skills/PDF-RAISE10.skill.md
 skill_sha: a3dd52eed574208ab8651d6d7681d9ba6b41aa48ba73e68e63dc58ea6a8cd6d9
-critique: []
+critique:
+- pass: 1
+  by: ravi-main
+  at: '2026-12-18T09:47:33+00:00'
+  verdict: clean
+  note: 'pass1 minting side critiqued twice: (a) delete+remint R16 n-2822 neighbour absent, R17 neighbour landed U7 push80 bece7f02, STANDARDS 0223e06e current, identical input_sha 45485dd2 both, deps DONE, targets side-disjoint absent, neighbours.txt both; first mint attempts refused queueR273 unsuffixed build-log/neighbours.txt, fixed via suffixed deliverables + neighbours target, not hand-repaired instance. (b) mint_input_gate OK both, mint_critique audit p0 clean both, all 8 source pins blob-match fresh git 80e68f92. Pass2 owed noema.'
+  side: ravi
 minted_by: ravi
 history:
 - 2026-12-18T09:46:55+00:00 PLANNED->PENDING minted
