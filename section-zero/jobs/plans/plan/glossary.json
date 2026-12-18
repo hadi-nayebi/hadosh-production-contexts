@@ -475,12 +475,12 @@
    "definition": "A beat or scene can hold several coexisting versions; Hadi picks later, the default plays meanwhile.",
    "source": "Hadi 2026-12-11 21:29",
    "where": "unit variants[]",
-   "status": "DESCRIBED-ONLY",
-   "evidence": "round5 18:11 fresh git 5854553de: no A/B variant built or swapped at compartment; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged; rechecked 2026-12-16 22:38 fresh git 14e4b48eb + glossary_link no failures since 21:38 + newest commits sampled (review_deadline, WAKEUP dual-accept), status unchanged; rechecked 2026-12-18 03:36 fresh git c6d7da7c10 (PIPELINE generated 07:47Z claimable0 all lanes picked1 stars48/505, batches landing every minute queue5, glossary_link C407/C318 already PARTIAL and C203 superseded by later DONE), status holds",
+   "status": "PARTIAL",
+   "evidence": "ab_isolation_check.py landed selftest 8/8 rerun 4b7fcd9968; real variant swap not yet built",
    "aliases": "",
    "id": "C037",
-   "last_checked": "2026-12-18T03:39",
-   "last_checked_by": "ravi r-1262"
+   "last_checked": "2026-12-18T04:17",
+   "last_checked_by": "ravi r-2168"
   },
   {
    "term": "A/B unit = scene",
@@ -5770,8 +5770,8 @@
    "definition": "Each PDF panel art is one generated image, aesthetically clean and stable, with text/notes/labels overlaid in the approved composition style; no collage or video-screenshot panel art. Asset layer flags remaining inconsistency and creates independent assets. Approved U1-U5 art may be re-made as single images at ~80 for re-stamp, pilot first.",
    "source": "Hadi 2026-12-16 16:24 \"the whole image should be a generated image so that it is aesthetically clean… text can be overlaid\" (D40, r-1193)",
    "where": "PDF-PANEL-IMAGE v-next + ASSET-PLAN flag rows + approved-remake pilot",
-   "status": "PARTIAL",
-   "evidence": "fresh git 557454685: PDF-PANEL-IMAGE v9 one generated plate + composited overlays, no lettering baked; ASSET-PLAN flag rows + approved-remake pilot still owed, so PARTIAL; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged; rechecked 2026-12-18 03:36 fresh git c6d7da7c10 (PIPELINE generated 07:47Z claimable0 all lanes picked1 stars48/505, batches landing every minute queue5, glossary_link C407/C318 already PARTIAL and C203 superseded by later DONE), status holds",
+   "status": "IMPLEMENTED",
+   "evidence": "baked-lettering gate pdf_panel_checks selftest 10/10 + ASSET-PLAN flag_reason plan_check 170/170, DEV-0202a, landed 4b7fcd9968 fresh git 3f6aafdb16",
    "aliases": "D40",
    "id": "C416",
    "spec_rules": [
@@ -5780,8 +5780,8 @@
    "spec_prove": {
     "R-56": "type requires single generated image + overlay; ASSET-PLAN reason consistency|motion; pilot at ~80"
    },
-   "last_checked": "2026-12-18T03:40",
-   "last_checked_by": "ravi r-1272"
+   "last_checked": "2026-12-18T04:17",
+   "last_checked_by": "ravi r-2168"
   },
   {
    "term": "Hourly three-bucket rates + parallel orchestration",
