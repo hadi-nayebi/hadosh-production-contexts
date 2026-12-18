@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "TLDR-2031a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/batch_gate.py",
+   "hq/_workclaims/batch-gate.lock",
+   "job_instances/OPS-LANE-WAKEUP-noema-R7.md",
+   "job_instances/OPS-LANE-WAKEUP-ravi-R7.md",
+   "job_instances/PDF-FRESH-CHECK-U14-noema-R100.md",
+   "job_instances/PDF-FRESH-CHECK-U14-ravi-R100.md"
+  ],
+  "deletes": [],
+  "lines_added": 108,
+  "lines_removed": 34,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-551 re-home body-appended pass2 into front matter (WAKEUP R7 pair, FRESH-CHECK U14 R100 pair; audit clean) + batch_gate readiness/critique front-matter gate with plants",
+  "enqueued_at": 1797558082.1457467
+ },
+ {
+  "job_id": "ENG-seal-20413660",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEGMENT-U8-ravi-REG13.files/submit.md",
+   "job_instances/PDF-SEGMENT-U8-ravi-REG13.md",
+   "job_instances/PDF-SEGMENT-U8-ravi-REG13/segments.json"
+  ],
+  "deletes": [],
+  "lines_added": 155,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEGMENT-U8-ravi-REG13, segments.j, submit",
+  "enqueued_at": 1797558097.2891896
+ },
+ {
+  "job_id": "SWEEP-2042",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2068.md",
+   "hq/lane_wakeup/Production/20261217-2037-resp.md",
+   "hq/team_ravi/context-20261217-2039__context__2039.md",
+   "hq/team_ravi/production-20261217-2040__production__2040.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

@@ -140,6 +140,12 @@ critique:
   verdict: clean
   note: 'pass1 ravi (backlog W1): clean R7 remint from type v15 after BADYAML batch deletion; front matter round-trips jobs.read; lane Execute, same source pins/type version as ravi copy; pass2 by noema owed before CLAIMABLE'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next1607
+  at: '2026-12-18T01:39:27+00:00'
+  verdict: clean
+  note: 'A-551 re-home: this pass 2 was appended to the body at 2026-12-17T21:10:03.440567+00:00 (invisible to picker gate); re-recorded verbatim via jobs.py critique after mint_critique audit clean. Original note: pass2 noema approve other side: pair identical input_sha 807ed372, clean R7 remint from type v15, deliverable TEST-OPS-LANE-WAKEUP-noema-R7 own lane Execute targets disjoint; readiness flip PENDING->CLAIMABLE inputs ready'
+  side: noema
 history:
 - 2026-12-17T21:03:55+00:00 PLANNED->PENDING minted
 ---
@@ -186,10 +192,3 @@ Report line: the wakeup report file itself, delivered to the side chat
 - Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
-- pass: 2
-  by: noema-pipeline-next1607
-  at: '2026-12-17T21:10:03.440567+00:00'
-  verdict: clean
-  note: 'pass2 noema approve other side: pair identical input_sha 807ed372, clean R7 remint from type v15, deliverable TEST-OPS-LANE-WAKEUP-noema-R7 own lane Execute targets disjoint; readiness flip PENDING->CLAIMABLE inputs ready'
-  side: noema
-- 2026-12-17T21:10:03.440567+00:00 PENDING->CLAIMABLE inputs ready

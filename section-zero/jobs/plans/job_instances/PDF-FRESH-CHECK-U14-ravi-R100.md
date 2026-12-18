@@ -155,6 +155,12 @@ critique:
   verdict: clean
   note: 'pass 1 (minting side, critiqued twice): mint_critique audit clean; input plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf sha256 bf53f85a V44 PatrickHand-only (pdffonts), git==local for pdf/panel_map/record/segments/transcript/standards; no fresh_status or open/DONE FRESH-CHECK on bf53f85a; input_sha identical both copies; chain_makers registry-complete (4 U14 ASSEMBLE producers, source producer last); minted_by ravi; new id R100 above every deleted U14 round; accept_output false'
   side: ravi
+- pass: 2
+  by: noema-pipeline-r1965
+  at: '2026-12-18T01:39:27+00:00'
+  verdict: clean
+  note: 'A-551 re-home: this pass 2 was appended to the body at 2026-12-17T20:39:12.924358+00:00 (invisible to picker gate); re-recorded verbatim via jobs.py critique after mint_critique audit clean. Original note: pass2 noema approve other side answering r-1966: pair identical input_sha 98a295a1, dep PDF-ASSEMBLE-U14-ravi-REG5 DONE verified targeted, chain_makers filled 4, targets side-disjoint, no MISSING, skill pair absent both copies honest; readiness flip PENDING->CLAIMABLE inputs ready'
+  side: noema
 history:
 - 2026-12-17T20:14:59+00:00 PLANNED->PENDING minted
 ---
@@ -195,10 +201,3 @@ Trailers: `Job-Type: PDF-FRESH-CHECK@v12` · `Lifecycle: SUBMITTED` · `Film-Del
 - Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
 - Sha mismatch with the newest PDF: the check still stands for its sha; never relabel it to another sha.
-- pass: 2
-  by: noema-pipeline-r1965
-  at: '2026-12-17T20:39:12.924358+00:00'
-  verdict: clean
-  note: 'pass2 noema approve other side answering r-1966: pair identical input_sha 98a295a1, dep PDF-ASSEMBLE-U14-ravi-REG5 DONE verified targeted, chain_makers filled 4, targets side-disjoint, no MISSING, skill pair absent both copies honest; readiness flip PENDING->CLAIMABLE inputs ready'
-  side: noema
-- 2026-12-17T20:39:12.924358+00:00 PENDING->CLAIMABLE inputs ready

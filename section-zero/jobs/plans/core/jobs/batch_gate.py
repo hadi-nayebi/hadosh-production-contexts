@@ -128,6 +128,14 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    line with TYPE = picked type. Deeper shape (parked verbatim, commit
    cite) stays lesson_exit_check's deliverable check; this binds
    presence at landing, which neither push path did (n-2422).
+25. Seal/forward identity (A-556): a forward move from CLAIMED/RUNNING/
+   SUBMITTED/SEALED/IN_REVIEW must keep the landed claimed_by (and
+   claimed_at on seal) while the claim is fresh (kill_at not passed),
+   and always once past CLAIMED -- a second executor's stale copy sealed
+   over a fresh lane claim and the worker's seal then refused
+   SUBMITTED->SUBMITTED. Claim+seal from CLAIMABLE and stale-claim
+   rescue stay legal; jobcommit imports this validate(), so both push
+   paths enforce it.
 Usage:
   batch_gate.py --manifest manifest.json [--tree-file tree.json]
   batch_gate.py --selftest
@@ -291,7 +299,7 @@ def _restore_ok(old, new, nlc, existing=None, inst_path=None):
             return True
     return False
 
-def lifecycle_errs(paths, existing, contents, existing_contents=None):
+def lifecycle_errs(paths, existing, contents, existing_contents=None, now=None):
     errs = []
     for p in paths:
         if not isinstance(p, str) or not INSTANCE_RX.search(p): continue
@@ -304,6 +312,42 @@ def lifecycle_errs(paths, existing, contents, existing_contents=None):
             errs.append(f"instance lifecycle unparseable (old {olc!r} new {nlc!r}): {p}"); continue
         if nat < oat:
             errs.append(f"instance attempts regress {oat}->{nat}: {p}")
+        # A-556 rule 25: seal/forward identity. A second executor's stale
+        # copy sealed over a fresh landed claim (lane claimed
+        # PDF-SEG-DRAFT-U13S8-noema-REG10 01:26:09Z, noema-pipeline-next2145
+        # sealed SUBMITTED 01:26:23Z; worker seal refused
+        # SUBMITTED->SUBMITTED): lifecycle edges allowed CLAIMED->SUBMITTED
+        # and same-lifecycle overwrites skipped entirely, and neither
+        # checked claimed_by. Forward moves (claim/seal/review path) must
+        # keep the landed claimed_by (and claimed_at on seal) while the
+        # claim is fresh (old kill_at not passed; unparseable = fresh),
+        # and always once past CLAIMED (SUBMITTED+). Claim+seal from
+        # CLAIMABLE (old claimed_by empty) and stale-claim rescue stay
+        # legal; reactivate/kill/block clear or keep the claim under
+        # their own gates and are exempt here.
+        if olc in ("CLAIMED", "RUNNING", "SUBMITTED", "SEALED", "IN_REVIEW") \
+                and nlc in ("CLAIMED", "RUNNING", "SUBMITTED", "SEALED", "IN_REVIEW", "DONE", "REJECTED"):
+            def _idf(text, name):
+                m = re.search(r"(?m)^" + name + r":\s*(.+?)\s*$", _fm(text or ""))
+                v = m.group(1).strip("'\"") if m else ""
+                return v if v and v not in ("''", '""', "[]", "{}") else ""
+            _ocb, _ncb = _idf(old, "claimed_by"), _idf((contents or {}).get(p), "claimed_by")
+            _oca, _nca = _idf(old, "claimed_at"), _idf((contents or {}).get(p), "claimed_at")
+            _swap = bool(_ocb) and _ncb != _ocb
+            _reseal = olc in ("CLAIMED", "RUNNING") and nlc in ("SUBMITTED", "SEALED") \
+                and bool(_oca) and bool(_nca) and _nca != _oca
+            if _swap or _reseal:
+                _fresh = True
+                try:
+                    _ka = dt.datetime.fromisoformat(_idf(old, "kill_at"))
+                    if _ka.tzinfo is None: _ka = _ka.replace(tzinfo=dt.timezone.utc)
+                    _fresh = (now or dt.datetime.now(dt.timezone.utc)) <= _ka
+                except Exception:
+                    _fresh = True
+                if olc in ("SUBMITTED", "SEALED", "IN_REVIEW") or _fresh:
+                    errs.append(f"seal/forward over landed claim by another actor: claimed_by {_ocb!r}->{_ncb!r} "
+                                f"claimed_at {_oca!r}->{_nca!r} {olc}->{nlc} (A-556, fresh claim or past CLAIMED): {p}")
+                    continue
         if olc == nlc: continue
         if olc == "KILLED" and nlc in ("SUBMITTED", "DONE"):
             if _restore_ok(old, (contents or {}).get(p) or "", nlc, existing, p): continue
@@ -338,10 +382,27 @@ def lifecycle_errs(paths, existing, contents, existing_contents=None):
         # via_readiness stamp field. Reactivate states above keep their
         # attempts-increment gate.
         if nlc == "CLAIMABLE" and olc in ("PLANNED", "PENDING", "HELD"):
-            _hist_new = [ln.strip() for ln in _new.splitlines() if "->CLAIMABLE inputs ready" in ln]
-            _hist_old = {ln.strip() for ln in (old or "").splitlines()}
+            # A-551 (sprint2031): the readiness mark and critique passes count
+            # only in front matter -- a body-appended "- pass: 2 ... / PENDING
+            # ->CLAIMABLE inputs ready" fragment (OPS-LANE-WAKEUP R7, FRESH
+            # U14 R100) satisfied the whole-file search while the picker gate
+            # read critique_ok False. Test rounds also need the critique gate
+            # itself (mint_critique.critique_ok), not just the history mark.
+            _hist_new = [ln.strip() for ln in _fm(_new).splitlines() if "->CLAIMABLE inputs ready" in ln]
+            _hist_old = {ln.strip() for ln in _fm(old or "").splitlines()}
             if not _fld("via_readiness") and not [ln for ln in _hist_new if ln not in _hist_old]:
-                errs.append(f"lifecycle {olc}->CLAIMABLE without readiness mark (plain-state release bypass, r-1848): {p}"); continue
+                errs.append(f"lifecycle {olc}->CLAIMABLE without readiness mark in front matter (plain-state/body-appended release bypass, r-1848/A-551): {p}"); continue
+            if _fld("run_kind") == "test":
+                try:
+                    import os as _os, yaml as _yaml
+                    _sys_path = _os.path.dirname(_os.path.abspath(__file__))
+                    if _sys_path not in sys.path: sys.path.insert(0, _sys_path)
+                    import mint_critique as _mc
+                    _crit_ok = _mc.critique_ok(_yaml.safe_load(_fm(_new)) or {})
+                except Exception:
+                    _crit_ok = False
+                if not _crit_ok:
+                    errs.append(f"lifecycle {olc}->CLAIMABLE test round without critique gate (front-matter pass 1 + non-minting pass >=2 clean/fixed, A-551): {p}"); continue
         if nlc in ("CLAIMED", "RUNNING") and olc in ("PLANNED", "PENDING", "HELD", "CLAIMABLE"):
             _miss = [k for k in ("claimed_by", "claimed_at", "kill_at") if not _fld(k)]
             if _miss:
@@ -1059,7 +1120,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
                     if not isinstance(msgs, list):
                         errs.append(f"HQ.json messages is not a list: {p}")
     errs += claim_errs(paths, existing, contents, existing_contents, now)
-    errs += lifecycle_errs(paths, existing, contents, existing_contents)
+    errs += lifecycle_errs(paths, existing, contents, existing_contents, now)
     errs += result_freshness_errs(paths, contents)
     errs += mint_reset_errs(paths, existing, contents, existing_contents)
     errs += pipeline_errs(paths, contents)
@@ -1284,6 +1345,15 @@ def selftest():
     assert validate([inst], {inst}, {inst: LCM("SUBMITTED", _cm + _sm)}, {inst: LCM("RUNNING", _cm)}) == []; ok += 1  # honest seal ok
     assert validate([inst], {inst}, {inst: LC("SUBMITTED",0)}, {inst: LC("CLAIMABLE",0)}); ok += 1       # plain claim+seal refused
     assert validate([inst], {inst}, {inst: LCM("SUBMITTED", _cm + _sm)}, {inst: LC("CLAIMABLE",0)}) == []; ok += 1  # claim+seal one commit ok
+    # A-556 seal-identity plants: other actor over fresh landed claim refused, claimer/stale ok
+    _lane = "claimed_by: Context-2025\nclaimed_at: 2026-12-18T01:26:09+00:00\nkill_at: 2026-12-18T01:46:09+00:00\n"
+    _pipe = "claimed_by: noema-pipeline-next2145\nclaimed_at: 2026-12-18T01:26:23+00:00\nkill_at: 2026-12-18T01:46:23+00:00\n"
+    _t556 = dt.datetime(2026, 12, 18, 1, 26, 23, tzinfo=dt.timezone.utc)
+    assert validate([inst], {inst}, {inst: LCM("SUBMITTED", _pipe + _sm)}, {inst: LCM("CLAIMED", _lane)}, now=_t556); ok += 1  # A-556 pipeline seal over fresh lane claim refused
+    assert validate([inst], {inst}, {inst: LCM("SUBMITTED", _lane + _sm)}, {inst: LCM("CLAIMED", _lane)}, now=_t556) == []; ok += 1  # claimer seals own fresh claim ok
+    assert validate([inst], {inst}, {inst: LCM("CLAIMED", _pipe)}, {inst: LCM("CLAIMED", _lane)}, now=_t556); ok += 1  # same-lifecycle claim steal refused
+    assert validate([inst], {inst}, {inst: LCM("SUBMITTED", _pipe + _sm)}, {inst: LCM("SUBMITTED", _lane + _sm)}, now=_t556); ok += 1  # reseal past CLAIMED by another refused
+    assert validate([inst], {inst}, {inst: LCM("SUBMITTED", _pipe + _sm)}, {inst: LCM("CLAIMED", _lane)}, now=dt.datetime(2026, 12, 18, 2, 0, tzinfo=dt.timezone.utc)) == []; ok += 1  # stale-claim rescue seal ok
     assert validate([inst], {inst}, {inst: LC("DONE",0)}, {inst: LC("SUBMITTED",0)}) == []; ok += 1      # legacy sealed stamp not re-gated
     assert validate([inst], {inst}, {inst: LC("DONE",0)}, {inst: LC("CLAIMABLE",0)}); ok += 1            # maker self-DONE refused
     assert validate([inst], {inst}, {inst: LC("REJECTED",0)}, {inst: LC("CLAIMED",0)}); ok += 1          # maker self-REJECT refused
@@ -1295,6 +1365,14 @@ def selftest():
     assert validate([inst], {inst}, {inst: LC("CLAIMABLE",0)}, {inst: LC("HELD",0)}); ok += 1           # plain HELD release refused
     assert validate([inst], {inst}, {inst: RH("CLAIMABLE", [_rd])}, {inst: LC("PENDING",0)}) == []; ok += 1  # honest readiness mark ok
     assert validate([inst], {inst}, {inst: RH("CLAIMABLE", [_rd])}, {inst: RH("PENDING", [_rd])}); ok += 1   # stale copied mark refused
+    # A-551 plants (sprint2031): body-appended critique+readiness fragment refused;
+    # test round with fm mark but no fm critique refused; honest fm critique ok
+    _bodyfrag = RH("CLAIMABLE", []).replace("history:\n", "run_kind: test\nminted_by: ravi\nhistory:\n") + "- pass: 2\n  by: noema-x\n  verdict: clean\n  note: 'x'\n  side: noema\n- " + _rd + "\n"
+    assert validate([inst], {inst}, {inst: _bodyfrag}, {inst: LC("PENDING", 0)}); ok += 1               # body-appended pass+mark refused
+    _nomark_crit = RH("CLAIMABLE", [_rd]).replace("history:\n", "run_kind: test\nminted_by: ravi\ncritique:\n- pass: 1\n  by: ravi-x\n  at: '2026-12-17T17:00:00+00:00'\n  verdict: clean\n  note: 'p1'\n  side: ravi\nhistory:\n")
+    assert validate([inst], {inst}, {inst: _nomark_crit}, {inst: LC("PENDING", 0)}); ok += 1            # test, fm mark, pass2 missing refused
+    _honest = _nomark_crit.replace("history:\n", "- pass: 2\n  by: noema-x\n  at: '2026-12-17T17:10:00+00:00'\n  verdict: clean\n  note: 'p2'\n  side: noema\nhistory:\n")
+    assert validate([inst], {inst}, {inst: _honest}, {inst: LC("PENDING", 0)}) == []; ok += 1          # honest fm pass1+pass2 ok
     # watchdog1048 result-freshness plants (r-1045)
     inst = "section-zero/jobs/plans/job_instances/X-U1-noema-PROD.md"
     sub = "section-zero/jobs/plans/hq/inbox_noema/X-U1-noema-PROD-submit.md"
