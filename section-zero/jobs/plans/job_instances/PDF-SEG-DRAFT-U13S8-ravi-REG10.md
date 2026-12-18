@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U13S8-ravi-REG10
 type_version: 18
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG10 (graduated PDF-SEG-DRAFT re-tested at the current type version v18; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-13 S8 panel P17 (beat B104.6) from DONE PDF-SEG-CONTEXT-U13S8-ravi-PROD and PDF-SEGMENT-U13-ravi-PROD; the only earlier SEG-DRAFT round on unit-13 is U13S5 REG4, never the closing segment. Owed work:
@@ -211,6 +211,7 @@ history:
 - 2026-12-18T00:56:12+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U13S8-ravi-REG10/draft.json
 - 2026-12-18T00:58:32+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 - '2026-12-18T01:38:49+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-18T00:56:12+00:00, age 43m, no cross-review stamp
+- 2026-12-18T01:41:07+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next2235 sample5 0 wrong
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
 skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
@@ -231,6 +232,12 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-18T00:56:12+00:00, age 43m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-18T01:38:49+00:00'
+review:
+  by: noema-pipeline-next2235
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: draft.json submit brief prompt in git, unit-13 S8 single panel P17 beat B104.6 equals segments.json S8 no consolidations, 2 balloons verbatim locked transcript B104.6 narration sentences in order max_balloons 2, purpose verbatim context pack carried in panel_brief, axis_labels [] exact, brief+prompt named per panel, source pins pack segments transcript exact fresh, dep SEG-CONTEXT-U13S8-ravi-PROD DONE, submit bound instance P17 B104.6; side-review yes TestB-agent maker TestB-1954; verdict yes'
+  at: '2026-12-18T01:41:07+00:00'
+reviewed_at: '2026-12-18T01:41:07+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
