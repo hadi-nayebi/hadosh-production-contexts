@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "TLDR-0508b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0508-resp.md",
+   "hq/lane_wakeup/Context/20261218-0508-resp.session.log",
+   "job_types/_later/PDF-FRESH-CHECK.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0508 resp",
+  "enqueued_at": 1797588736.859694
+ },
+ {
+  "job_id": "MANIFESTO-0512",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "jobs/ctx/MANIFESTO-0512.md",
+   "manifesto/20261218-05.md"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 05:00 streams, R17 invalidated R18 reminted, A-773",
+  "enqueued_at": 1797588744.8525217
+ },
+ {
+  "job_id": "MANIFESTO-0513",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/manifesto-20261218-0511__manifesto__0511.md",
+   "jobs/ctx/MANIFESTO-0513.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto end-of-run team brief",
+  "enqueued_at": 1797588757.974602
+ },
+ {
+  "job_id": "SWEEP-0513",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-0510__testb__0510.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
