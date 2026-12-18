@@ -1,0 +1,83 @@
+[
+ {
+  "job_id": "MINT-PDF-FRESH-CHECK-U9-noema-R28",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U9-noema-R28.md"
+  ],
+  "deletes": [],
+  "lines_added": 204,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-FRESH-CHECK-U9-noema-R28",
+  "enqueued_at": 1797562972.8414288
+ },
+ {
+  "job_id": "MINT-PDF-FRESH-CHECK-U12-ravi-R29",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U12-ravi-R29.md"
+  ],
+  "deletes": [],
+  "lines_added": 204,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-FRESH-CHECK-U12-ravi-R29",
+  "enqueued_at": 1797562999.8463833
+ },
+ {
+  "job_id": "MINT-PDF-FRESH-CHECK-U12-noema-R29",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U12-noema-R29.md"
+  ],
+  "deletes": [],
+  "lines_added": 204,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-FRESH-CHECK-U12-noema-R29",
+  "enqueued_at": 1797563019.3688881
+ },
+ {
+  "job_id": "TLDR-B2201",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-2201.md",
+   "hq/lane_wakeup/TestB/20261217-2201.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 2201 picked none exit4",
+  "enqueued_at": 1797563034.8659346
+ },
+ {
+  "job_id": "SWEEP-2204",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261217-2202__context__2202.md",
+   "hq/team_ravi/testb-20261217-2201__testb__2201.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

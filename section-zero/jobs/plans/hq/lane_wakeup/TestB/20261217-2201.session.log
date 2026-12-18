@@ -1,0 +1,14 @@
+session_id: testb-worker-2201-19858a5e
+22:01:51 step 1 RUN git fetch + read OPS-LANE-WAKEUP v15 + prev TLDR 2159
+22:01:55 step 1 EXIT 0 fetch done prev read
+22:02:04 step 2 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+22:02:05 step 2 EXIT 0 asks captured lens above
+22:02:13 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2201 --side ravi --claim
+22:02:38 step 3 EXIT 4 lane_wake captured
+22:03:12 step 4 RUN write TLDR 2201 from lane/asks captures
+22:03:12 step 4 EXIT 0 TLDR written
+22:03:42 DECIDE step4 first write failed sid path typo, retry corrected, RUN count 6
+22:03:42 step 5 RUN write TLDR 2201 corrected
+22:03:43 step 5 EXIT 0 TLDR written
+22:03:53 step 6 RUN python3 plans/context/jobcommit.py TLDR-B2201 wakeup picked-none --files TLDR session-log asks.jsonl --author ravi
+22:03:54 step 6 EXIT 0 jobcommit queued TLDR-B2201
