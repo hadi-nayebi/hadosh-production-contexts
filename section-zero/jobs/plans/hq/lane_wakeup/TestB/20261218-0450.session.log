@@ -1,0 +1,14 @@
+session_id: TestB-20261218-0450-79cea179
+04:50:13 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens
+04:50:13 step 1 EXIT 0 fresh head 033a0ec7bb, 97 open asks, lens truth
+04:50:13 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0450 --side ravi --claim
+04:50:30 step 2 EXIT 0 REVIEW R38 cross-review fallback re-offered, SUBMITTED no side stamp
+04:50:30 step 3 RUN instance fm + sha256 + partner + owed scan
+04:50:46 step 3 EXIT 0 R38 SUBMITTED claimed_by noema-pipeline-next0315 no side_review, sha exact, partner DONE, R39+noema-REG17 SUBMITTED no stamp, ravi-REG17 DONE
+04:50:46 step 4 RUN deliverable checks verbatim via yaml parse
+04:51:41 step 4 EXIT 0 deliverable checks 6/6 exit 0
+04:51:41 DECIDE verdict-yes evidence holds, stamp blocked SUBMITTED no side_review A-752, no duplicate ask; TLDR-B0447 verified landed at FETCH_HEAD
+04:51:41 step 5 RUN write plans/hq/lane_wakeup/TestB/20261218-0450.md
+04:51:41 step 5 EXIT 0 TLDR written
+04:51:41 step 6 RUN python3 plans/context/jobcommit.py TLDR-B0450 --files TLDR session asks.jsonl --author ravi
+04:51:44 step 6 EXIT 0 jobcommit queued TLDR-B0450

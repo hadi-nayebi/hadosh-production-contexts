@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "TLDR-B0450",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0450.md",
+   "hq/lane_wakeup/TestB/20261218-0450.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0450 cross-review R38 evidence, stamp blocked A-752",
+  "enqueued_at": 1797587504.6759803
+ },
+ {
+  "job_id": "TLDR-B0450b",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0450-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0450-resp.session.log",
+   "hq/team_ravi/testb-20261218-0452__testb__0452.md",
+   "jobs/ctx/TLDR-B0450b.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0450 resp blocked A-752 cross-review stamp",
+  "enqueued_at": 1797587570.6667323
+ },
+ {
+  "job_id": "TLDR-0451",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0450-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0450-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0450 blocked",
+  "enqueued_at": 1797587600.1591132
+ }
+]
