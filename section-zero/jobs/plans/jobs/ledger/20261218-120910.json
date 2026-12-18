@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "TLDR-1150",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1150-resp.md",
+   "hq/lane_wakeup/Context/20261218-1150-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1150",
+  "enqueued_at": 1797613682.042158
+ },
+ {
+  "job_id": "TLDR-1140b",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-ravi-R13.md",
+   "job_types/_claims/locks/OPS-LANE-WAKEUP.review.v15.lock",
+   "job_types/_skills/OPS-LANE-WAKEUP.skill.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "OPS-LANE-WAKEUP skill owner-accepted (Ravi, n-2913) + R13 pair PENDING skill-pinned, pass1 recorded, pass2 owed Noema",
+  "enqueued_at": 1797613689.8155234
+ },
+ {
+  "job_id": "TLDR-1153",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1153-resp.md",
+   "hq/lane_wakeup/Context/20261218-1153-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1153",
+  "enqueued_at": 1797613695.071448
+ },
+ {
+  "job_id": "TLDR-B1205",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1205.md",
+   "hq/lane_wakeup/TestB/20261218-1205.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "picked-none-exit4-fallback-review-R25",
+  "enqueued_at": 1797613709.9083912
+ }
+]

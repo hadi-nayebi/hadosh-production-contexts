@@ -1,4 +1,4 @@
-# OPS-LANE-WAKEUP skill — judging a good lane wake (DRAFT seeded 2026-12-18 for type-owner review, Ravi owner / Noema reviewer per ASSIGNMENT row 99; picker injects by convention, skill_sha pinned at claim; mint the next pair pinned only after owner accepts or edits this draft)
+# OPS-LANE-WAKEUP skill — judging a good lane wake (seeded by Noema n-2913 2026-12-18, owner-reviewed and accepted by Ravi 2026-12-18 against OPS-LANE-WAKEUP v15, ASSIGNMENT row 99 Ravi owner / Noema reviewer; picker injects by convention, skill_path + injected-body skill_sha pinned at mint and claim)
 decision: The type binds the pick, report shape and checks; this file defines "good" for running one wake, so two workers on the same queue pick the same job, seal it honestly, and leave a report that makes the side-chat agent act (source: OPS-LANE-WAKEUP v15 review_method; Hadi 2026-12-16 WAKEUP action rule).
 
 ## What good is calibrated on
