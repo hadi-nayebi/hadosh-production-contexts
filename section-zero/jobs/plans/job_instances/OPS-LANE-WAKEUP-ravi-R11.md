@@ -143,7 +143,14 @@ critique:
   verdict: clean
   note: 'pass1 ravi sprint0144b: audit p0 clean incl new C60 live-lane gate, type v15, lane Context live, report_file Context, fresh source pins incl lanes.ravi.yaml live flags, same LIVE_CAP objective/input as cancelled misrouted R10, pair noema-R10 DONE; pass2 owed non-minting lane'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next0215
+  at: '2026-12-18T07:12:08+00:00'
+  verdict: flagged
+  note: 'pass2 noema targeted: source lane Context live, report target absent side-disjoint, no MISSING, type v15, no skill field on OPS type; BUT source pins stale at fresh head plans/context/STANDARDS.draft.json pin 51d0bd7672ca head 639904e5b24e and pair OPS-LANE-WAKEUP-noema-R10 DONE input_sha 9c947e079e59 != this fd74b67457d3 (lanes.ravi pin moved after noema copy sealed), so identical-input star pair cannot form and pass1 same-input claim does not hold; owner mint noema-R11 identical input_sha fd74b67457d3 side-disjoint Execute report or delete+remint pair clean, then pass3'
+  side: noema
 history:
+- 2026-12-18T07:12:08+00:00 PENDING pass2 flagged noema-pipeline-next0215 pair input_sha mismatch, owner mint identical noema copy or delete+remint
 - 2026-12-18T06:58:16+00:00 PLANNED->PENDING minted
 held_since: ''
 ---
