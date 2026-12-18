@@ -1,0 +1,7 @@
+session_id: execute-worker-20261218-1503-r14
+RUN scan 387 recent-round (1141 instances) exit 0 movable Ravi seal 0 PENDING 2 CLAIMABLE noema 5 CLAIMED ravi 1
+RUN verify source pins 5/5 oid exact fresh + skill_sha 8e9c752a333c injected-body recomputed equal both copies exit 0
+DECIDE picked none: no eligible builder pick for Execute side noema (PANEL redo empty skill_sha, RAISE confirmation copies lane-reserved, RESPOND agent-layer, this WAKEUP test itself); mint-on-empty not run
+SKIP cross-review RAISE10 U6-ravi-R28 + U7-ravi-R29 SUBMITTED without side_review in file, Ravi side-review owed
+SKIP execute PANEL-IMAGE REG11-R CLAIMABLE pri3 empty skill_sha D19-ineligible
+RUN deliverable checks 1/1 exit 0

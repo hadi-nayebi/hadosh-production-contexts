@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R14
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R14 OPS-LANE-WAKEUP v15 skill-injected (accept_output false): the next real wake of the named lane runs as this test instance with the owner-accepted convention skill injected; report
   judged against git. Aspect this round: thin-reservoir queue honesty - ready 0/0 at mint (A-974), so the wake picks the oldest eligible claimable work if any exists at claim time, else reports picked none
@@ -121,12 +121,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: Execute-1503
+claimed_at: '2026-12-18T20:03:03+00:00'
+maker_run: Execute-1503
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T20:03:03+00:00'
+own_minutes: 6
+seal_output: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R14.md
 attempts: 0
 report_file: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R14.md
 lane: Execute
@@ -159,6 +160,9 @@ critique:
 history:
 - 2026-12-18T19:36:51+00:00 PLANNED->PENDING minted
 - 2026-12-18T19:59:54+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1040
+- 2026-12-18T20:03:03+00:00 CLAIMABLE->CLAIMED by Execute-1503 (pri10, scan 387 movable Ravi seal 0, PENDING 2, CLAIMABLE noema 5 none eligible builder pick)
+- 2026-12-18T20:03:03+00:00 CLAIMED->RUNNING
+- 2026-12-18T20:03:03+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R14.md picked none no eligible builder pick thin-reservoir checks 1/1 skill_sha 8e9c752a333c injected-body verified
 held_since: ''
 ---
 
