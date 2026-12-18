@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U9-ravi-R20
 type_version: 10
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R20 PDF-RAISE10 v10 (accept_output false): raise unit-09 V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf (sha256 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71,
   PatrickHand-only) honestly by >= min(pdf_raise_min 5, 79 - work) = 2 using consolidation plans/context/units/unit-09/consolidation_v3.json (gate work 77.0 excl reserved fresh_check/approval, id+unit bearing,
@@ -213,10 +213,20 @@ history:
 - 2026-12-18T10:49:07+00:00 CLAIMABLE->CLAIMED by TestB-0548
 - 2026-12-18T10:52:49+00:00 CLAIMED->RUNNING
 - 2026-12-18T10:52:49+00:00 RUNNING->SUBMITTED output plans/context/units/unit-09/unit-09-raise10-ravi-r20.pdf
+- 2026-12-18T10:54:54+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 held_since: ''
 kill_at: '2026-12-18T11:09:07+00:00'
 step_stamps_missing: true
 seal_output: plans/context/units/unit-09/unit-09-raise10-ravi-r20.pdf
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: 'TestB 0548: checks 5/5 exit 0, comic 0.8 to 0.9333, work 77 to 79'
+  at: '2026-12-18T10:54:54+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-18T10:54:54+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10

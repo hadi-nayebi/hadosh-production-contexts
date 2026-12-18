@@ -1,0 +1,22 @@
+[
+ {
+  "job_id": "TLDR-B0548",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0548.md",
+   "hq/lane_wakeup/TestB/20261218-0548.session.log",
+   "job_instances/PDF-RAISE10-U9-ravi-R20.md",
+   "jobs/ctx/TLDR-B0548.md"
+  ],
+  "deletes": [],
+  "lines_added": 64,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0548 PDF-RAISE10-U9-ravi-R20 submitted checks 5/5",
+  "enqueued_at": 1797591256.0509021
+ }
+]
