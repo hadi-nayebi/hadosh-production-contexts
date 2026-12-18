@@ -168,7 +168,6 @@ lead_inbox: inbox_ravi
 writer: Ravi
 minted_by: ravi
 chain_makers:
-- Context-0635
 - Production-0750
 - Production-1125
 build_entry: plans/core/pdf/build_unit_pdf.py
@@ -194,7 +193,13 @@ skill_path: plans/job_types/_skills/PDF-RAISE10.skill.md
 step_stamps_missing: true
 input_sha: e0c5b2c2993b4135c3e9a21b6ac86aae2a326b27
 skill_sha: a3dd52eed574208ab8651d6d7681d9ba6b41aa48ba73e68e63dc58ea6a8cd6d9
-critique: []
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-18T19:33:58+00:00'
+  verdict: clean
+  note: 'audit p0 clean; read objective/sources/held_on: U7 class-fix raise on r25 PDF work76.1 raise>=2.9, legibility R50 pass fail0 bound, 8/8 source pins identical both sides, priority9, held_on empty, distinct aspect after U6 R28; pass2 owed non-minting Noema (minted_by ravi)'
+  side: ravi
 history:
 - 2026-12-18T19:31:14+00:00 PLANNED->PENDING minted
 held_since: ''

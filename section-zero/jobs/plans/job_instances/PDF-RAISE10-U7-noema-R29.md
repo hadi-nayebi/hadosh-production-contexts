@@ -168,7 +168,6 @@ lead_inbox: inbox_noema
 writer: Ravi
 minted_by: ravi
 chain_makers:
-- Context-0635
 - Production-0750
 - Production-1125
 build_entry: plans/core/pdf/build_unit_pdf.py
@@ -194,7 +193,13 @@ skill_path: plans/job_types/_skills/PDF-RAISE10.skill.md
 step_stamps_missing: true
 input_sha: e0c5b2c2993b4135c3e9a21b6ac86aae2a326b27
 skill_sha: a3dd52eed574208ab8651d6d7681d9ba6b41aa48ba73e68e63dc58ea6a8cd6d9
-critique: []
+critique:
+- pass: 1
+  by: TestB
+  at: '2026-12-18T19:33:24+00:00'
+  verdict: clean
+  note: 'TestB 1431 pass1: mint_critique audit PENDING p0 clean exit0; type v10 current; same source PDF/consolidation/standards shas and objective as ravi-R29 partner; held_on empty, priority 9, PDF-chain third raise on unit-07 r25 PDF, legibility gate bound to PDF-LEGIBILITY-U7-ravi-R50 pass fail_count 0; runnable and teaches third-raise behaviour'
+  side: ravi
 history:
 - 2026-12-18T19:31:23+00:00 PLANNED->PENDING minted
 held_since: ''
