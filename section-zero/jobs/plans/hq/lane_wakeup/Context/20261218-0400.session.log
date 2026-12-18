@@ -1,0 +1,37 @@
+session_id: ctx-worker-20261218-0400-7ecd40e3
+04:01:03 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short FETCH_HEAD
+04:01:05 step 1 EXIT 0 ec0ef154c7 lines=2
+04:01:13 step 2 RUN head previous wake 20261218-0352.md + check 0352-resp presence
+04:01:13 step 2 EXIT 0 [WAKEUP · Context · STANDARD] 0352 lines=22
+04:01:13 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+04:01:13 step 3 EXIT 0 seen lines=1
+04:01:13 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+04:01:14 step 4 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6 lines=116
+04:01:14 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+04:01:14 step 5 EXIT 0 truth lines=1
+04:01:34 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0400 --side ravi --claim
+04:01:40 step 6 EXIT 0 kill-scan undecided PDF-PANEL-IMAGE-U7S2P3-noema-REG1: side=noema scanner side=ravi past kill_at 2026-12-18T08:48:02+00:00 — owner side kills its own (r-1294) lines=18
+04:02:33 step 7 RUN read instance front matter PDF-LEGIBILITY-U9-noema-R38 + partner ravi-R38 + ls deliverables
+04:02:33 step 7 EXIT 0 --- lines=97
+04:02:42 step 8 RUN grep lifecycle/claimed_by/objective noema-R38 + cat checklist.json + submit.md + partner checklist summary
+04:02:42 step 8 EXIT 0 instance_id: PDF-LEGIBILITY-U9-noema-R38 lines=118
+04:02:52 step 9 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U9-noema-R38
+04:02:53 step 9 EXIT 0 check checklist exit 0 lines=7
+04:03:05 step 10 RUN sha256sum unit-09.pdf + pdfinfo + pdffonts + render dims (sample 5 claims)
+04:03:06 step 10 EXIT 0 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71  plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf lines=10
+04:03:24 step 11 RUN read render-2.png + render-4.png at 400px (reading-order aspect)
+04:03:24 step 11 EXIT 0 P1-P4 and P9-P12 2x2 left-right top-bottom, captions under panels legible dark-on-white, page sequence in order
+04:03:24 step 12 RUN census instances lifecycle/side for streams + pass2 owed
+04:03:24 step 12 EXIT 0 ('CANCELLED', 'noema') 2 lines=14
+04:03:31 step 13 RUN census redo grep lifecycle SUBMITTED/IN_REVIEW/CLAIMABLE/PENDING in job_instances
+04:03:31 step 13 EXIT 0 plans/job_instances/PDF-FRESH-CHECK-U8-noema-R39.md lifecycle: CLAIMABLE lines=10
+04:03:42 step 14 RUN grep critique/pass2 REG17 pair + claimed_by open instances
+04:03:42 step 14 EXIT 0 plans/job_instances/PDF-SEG-CONTEXT-U11S6-ravi-REG17.md:review_method: sample 5 claims from the pack (not the report), resolve each cite at its sha; pass only if <=1/5 wrong, with  lines=18
+04:04:58 step 15 RUN python3 plans/hq/asks.py add --help (resp values)
+04:04:58 step 15 EXIT 0 REFUSED kind  not in ['MINT', 'WORKER', 'NOEMA', 'LANE', 'HADI'] lines=1
+04:05:06 step 16 RUN asks.py add LANE aspect-label mismatch noema R38 submit vs minted reading-order aspect
+04:05:06 step 16 EXIT 0 A-746 lines=1
+04:05:36 step 17 RUN write TLDR 20261218-0400.md with asks open verbatim + lens truth + A-746
+04:05:36 step 17 EXIT 0 135 lines 116 ask ids lines=1
+04:05:58 step 18 RUN python3 plans/context/jobcommit.py TLDR-0400 Context wakeup cross-review --files TLDR session-log asks.jsonl --author ravi
+04:05:59 step 18 EXIT 0 2026-12-18 04:05:59 QUEUED TLDR-0400 catalog/done (rowless): Context wakeup 0400 cross-review PDF-LEGIBILITY-U9-noema-R38 (3 files, depth 4) lines=1
