@@ -2393,3 +2393,43 @@ Wall clock 603.0 min · main active 301.2 min · 495 turns.
 Spiral 6.2 min; top: Audio gate / ear checks / live audio 4.8 min, Unit PDFs (Unit 6/7 panels, arrows) 1.4 min, Noema channel (Drive/git/email/approval cards) 1.2 min.
 Biggest sinks: CATALOG · delivery: sz-tldr-5min 85.8 min; FILM · Audio gate / ear checks / live audio 34.4 min; REPORTING · delivery: sz-noema-liaison 26.4 min.
 Worker minutes (parallel, not main time): none.
+
+### Last hour (manifesto 2026-12-17 19:06) — 2026-12-17 18:06 – 19:06 EST
+
+Wall clock 60.0 min · main active 20.9 min · 59 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 2.9 | 4.8 | 13.9 |
+| FILM | 4.9 | 8.2 | 23.5 |
+| SYSTEM | 3.6 | 5.9 | 17.1 |
+| SUPERVISE | 2.5 | 4.1 | 11.8 |
+| COMMS-PLUMBING | 0.0 | 0.0 | 0.0 |
+| REPORTING | 7.0 | 11.7 | 33.7 |
+| SIDE-QUEST | 0.0 | 0.0 | 0.0 |
+| SPIRAL | 0.0 | 0.0 | 0.0 |
+| IDLE | 39.1 | 65.2 | — |
+
+Spiral 0.0 min; top: none.
+Biggest sinks: FILM · Audio gate / ear checks / live audio 4.9 min; REPORTING · (none) 4.1 min; SYSTEM · System: pusher / queue / cron repair / dashboard build 3.6 min.
+Worker minutes (parallel, not main time): none.
+
+### Day (manifesto 2026-12-17 19:06) — 2026-12-17 08:00 – 19:06 EST
+
+Wall clock 666.0 min · main active 322.7 min · 557 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 89.2 | 13.4 | 27.6 |
+| FILM | 63.7 | 9.6 | 19.7 |
+| SYSTEM | 8.2 | 1.2 | 2.6 |
+| SUPERVISE | 24.6 | 3.7 | 7.6 |
+| COMMS-PLUMBING | 10.4 | 1.6 | 3.2 |
+| REPORTING | 89.4 | 13.4 | 27.7 |
+| SIDE-QUEST | 31.0 | 4.6 | 9.6 |
+| SPIRAL | 6.2 | 0.9 | 1.9 |
+| IDLE | 343.3 | 51.5 | — |
+
+Spiral 6.2 min; top: Audio gate / ear checks / live audio 4.8 min, Unit PDFs (Unit 6/7 panels, arrows) 1.4 min, Noema channel (Drive/git/email/approval cards) 1.2 min.
+Biggest sinks: CATALOG · delivery: sz-tldr-5min 89.2 min; FILM · Audio gate / ear checks / live audio 39.2 min; REPORTING · (none) 28.1 min.
+Worker minutes (parallel, not main time): none.

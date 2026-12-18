@@ -1,0 +1,121 @@
+[
+ {
+  "job_id": "ENG-seal-19084324",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U7S1-ravi-REG9.files/submit.md",
+   "job_instances/PDF-SEG-IMAGE-U7S1-ravi-REG9.md",
+   "job_instances/PDF-SEG-IMAGE-U7S1-ravi-REG9/pages.json"
+  ],
+  "deletes": [],
+  "lines_added": 79,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-IMAGE-U7S1-ravi-REG9, pages.j, submit",
+  "enqueued_at": 1797552524.411019
+ },
+ {
+  "job_id": "TLDR-1902a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2043.lock",
+   "hq/inbox_ravi/r-2043.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1902 note r-2043 answering n-2671 n-2672 D76-78 re-ask",
+  "enqueued_at": 1797552536.4573958
+ },
+ {
+  "job_id": "MANIFESTO-1900",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/asks.jsonl",
+   "hq/team_ravi/manifesto-20261217-1908__manifesto__1908.md",
+   "job_types/_reviews/PDF-RAISE10-ravi-resp-v10.md",
+   "jobs/ctx/MANIFESTO-1900.md",
+   "manifesto/20261217-19.md"
+  ],
+  "deletes": [],
+  "lines_added": 118,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 19:00 streams+LEGIBILITY explainer note+RAISE10 packet",
+  "enqueued_at": 1797552542.969059
+ },
+ {
+  "job_id": "TLDR-1902s",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 449,
+  "lines_removed": 317,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger rerun: 43->45 stars (FRESH-CHECK U8 R23 star3, U13 R25 star4), graduated 8/101",
+  "enqueued_at": 1797552548.4343626
+ },
+ {
+  "job_id": "TLDR-P1905",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-1905.md",
+   "hq/lane_wakeup/Production/20261217-1905.session.log",
+   "job_instances/PDF-SEG-IMAGE-U7S1-ravi-REG9.files/submit.md",
+   "job_instances/PDF-SEG-IMAGE-U7S1-ravi-REG9.md",
+   "job_instances/PDF-SEG-IMAGE-U7S1-ravi-REG9/pages.json"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1905 PDF-SEG-IMAGE-U7S1-ravi-REG9 sealed SUBMITTED checks 4/4",
+  "enqueued_at": 1797552563.7914944
+ },
+ {
+  "job_id": "ENG-seal-19093266",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R26.files/submit.md",
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R26.md",
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R26/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R26/render-1.png",
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R26/render-2.png",
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R26/render-3.png",
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R26/render-4.png",
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R26/render-5.png",
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R26/render-6.png"
+  ],
+  "deletes": [],
+  "lines_added": 155,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-LEGIBILITY-U13-ravi-R26, checklist.j, render-1., render-2., render-3., render-4. +3 more",
+  "enqueued_at": 1797552572.7023993
+ }
+]
