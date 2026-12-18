@@ -37,7 +37,7 @@ def _read(path):
     except OSError:
         return None
 
-def check_pair(tldr_text, resp_text, strict_session=False, exists=os.path.exists, tldr_path="", read_text=None):
+def check_pair(tldr_text, resp_text, strict_session=False, exists=os.path.exists, tldr_path="", read_text=None, resp_path=""):
     errs = []
     # Bound values (OPS-LANE-RESPOND v9; wake0243): picked/tldr_commit copy
     # the TLDR lines exactly, session_log names the derived worker log,
@@ -105,8 +105,14 @@ def check_pair(tldr_text, resp_text, strict_session=False, exists=os.path.exists
     if tldr_path.endswith(".md"):
         stem = tldr_path[:-3]
         reader = read_text or _read
+        # sprint0027 (n-2775/n-2776): agent log derives from the RESP
+        # file stem, not the shared report stem, so side-disjoint
+        # TEST-<instance>-resp.md copies answering one report never share
+        # <stamp>-resp.session.log. Normal <stamp>-resp.md is unchanged;
+        # no resp_path (legacy callers) keeps the old derivation.
+        rstem = resp_path[:-3] if resp_path.endswith(".md") else stem + "-resp"
         for label, log_path, ids in (("worker", stem + ".session.log", wk),
-                                     ("agent", stem + "-resp.session.log", ag)):
+                                     ("agent", rstem + ".session.log", ag)):
             if len(ids) != 1:
                 continue
             text = reader(log_path)
@@ -212,6 +218,24 @@ def selftest():
         got = 1 if errs else 0
         print(("PASS " if got == want else "FAIL ") + name + (f" {errs}" if got != want else ""))
         fails += got != want
+    # sprint0027 planted: both sides answer the same report; each
+    # side-disjoint resp binds its own log, shared log belongs to neither.
+    for side, agid in (("ravi", "sess-ravi-12"), ("noema", "sess-noema-12")):
+        side_resp = stem.replace("20261216-0150", f"TEST-OPS-LANE-RESPOND-{side}-R12-resp")
+        side_logs = {stem + ".session.log": good_logs[stem + ".session.log"],
+                     side_resp + ".session.log": f"session_id: {agid}\nstep 1 RUN {side}\n"}
+        side_r = good_r.replace("sess-agent-1", agid)
+        errs = check_pair(good_t, side_r, True, exists=lambda p: True,
+                          tldr_path=stem + ".md", read_text=side_logs.get,
+                          resp_path=side_resp + ".md")
+        print(("PASS " if not errs else "FAIL ") + f"side-disjoint {side} resp log passes" + (f" {errs}" if errs else ""))
+        fails += bool(errs)
+    orphan = stem.replace("20261216-0150", "TEST-OPS-LANE-RESPOND-noema-R99-resp")
+    errs = check_pair(good_t, good_r, True, exists=lambda p: True,
+                      tldr_path=stem + ".md", read_text=good_logs.get,
+                      resp_path=orphan + ".md")
+    print(("PASS " if errs else "FAIL ") + "side resp without own log refused (no shared fallback)")
+    fails += not errs
     # log existence: run from plans/ parent so relative paths resolve; fall back to always-true for the clean cases
     for name, t, r, strict, want in cases:
         errs = check_pair(t, r, strict, exists=lambda p: "2099" not in p,
@@ -220,7 +244,7 @@ def selftest():
         print(("PASS " if got == want else "FAIL ") + name + (f" {errs}" if got != want else ""))
         fails += got != want
     cf, cn = census_selftest()
-    print(f"selftest {len(cases)+len(log_cases)+cn-fails-cf}/{len(cases)+len(log_cases)+cn}")
+    print(f"selftest {len(cases)+len(log_cases)+cn+3-fails-cf}/{len(cases)+len(log_cases)+cn+3}")
     return 1 if fails + cf else 0
 
 if __name__ == "__main__":
@@ -244,7 +268,7 @@ if __name__ == "__main__":
             print(f"RED LANE PICK-BLOCKED {lane}: resp-debt {len(debt)} oldest {debt[0]} -- noema do_not_pick_when claims nothing until resps close (ravi lanes: debt named, own rule)")
         print("lane_pair_check census:", "RED debt" if debt_total else "PASS", debt_total)
         sys.exit(1 if debt_total else 0)
-    errs = check_pair(open(a.tldr).read(), open(a.resp).read(), a.strict_session, tldr_path=a.tldr)
+    errs = check_pair(open(a.tldr).read(), open(a.resp).read(), a.strict_session, tldr_path=a.tldr, resp_path=a.resp)
     for e in errs:
         print("REFUSE", e)
     print("lane_pair_check:", "FAIL" if errs else "PASS", a.tldr, a.resp)

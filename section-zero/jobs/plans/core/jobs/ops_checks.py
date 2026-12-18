@@ -80,7 +80,10 @@ Subcommands (exit 0 pass, 1 refused with reason, 2 usage/unreadable):
           D16 session binding: TLDR carries exactly one worker_session id, resp exactly
           one agent_session id, the two differ; resp session_log names the worker log
           (<tldr stem>.session.log beside the TLDR, exact derived path) and both that
-          log and <stem>-resp.session.log exist non-empty carrying exactly one
+          log and the resp's own log (<resp stem>.session.log, so a normal
+          <stamp>-resp.md keeps <stamp>-resp.session.log while side-disjoint
+          TEST-<instance>-resp.md copies never share one log) exist non-empty
+          carrying exactly one
           session_id line equal to their side's id (copied id without its log refuses;
           ids are self-reported, this raises the bar, it is not proof of authorship)
   --selftest   planted good/bad cases for every subcommand
@@ -3135,7 +3138,15 @@ def cmd_lane_pair(a):
     if not ag: return fail("resp needs exactly one agent_session: <id> line")
     if w == ag: return fail(f"agent_session == worker_session ({w}): worker crossed into agent layer (D16)")
     stem = tldr[:-3] if tldr.endswith(".md") else tldr
-    wlog, rlog = stem + ".session.log", stem + "-resp.session.log"
+    # sprint0027 (n-2775/n-2776): derive the agent log from the RESP file,
+    # not the shared report stem. Both sides answering one report write
+    # side-disjoint TEST-<instance>-resp.md files; deriving from the report
+    # forced both onto <stamp>-resp.session.log, so the second side could
+    # only seal by overwriting the first side's bound log. A normal
+    # <stamp>-resp.md still derives <stamp>-resp.session.log (unchanged),
+    # matching batch_gate's resp-derived rlog.
+    rstem = resp[:-3] if resp.endswith(".md") else resp
+    wlog, rlog = stem + ".session.log", rstem + ".session.log"
     named = re.findall(r"^session_log: (.+)$", r, re.M)
     if named != [wlog]:
         return fail(f"resp session_log {named} != worker log {wlog!r} (exact derived path)")
@@ -5476,6 +5487,24 @@ def selftest():
     lp_good = w("lp/20260101-0100-resp.md",
                 "[LANE RESPONSE] Execute 0100\nagent_session: agent-sess-2\nsession_log: " + lp_wlog + "\n")
     t(run(cmd_lane_pair, {"record": lp_t, "resp": lp_good}) == 0, "lane-pair good pair")
+    # sprint0027 planted (n-2775/n-2776): two sides answering the SAME
+    # report with side-disjoint resp files each bind their OWN log; the
+    # shared <stamp>-resp.session.log (agent-sess-2) is neither side's.
+    lp_side_logs = []
+    for side, agid in (("ravi", "ravi-agent-12"), ("noema", "noema-agent-12")):
+        lp_side_logs.append(w(f"lp/TEST-OPS-LANE-RESPOND-{side}-R12-resp.session.log",
+                              f"session_id: {agid}\nRUN {side} exit 0\n"))
+        lp_side_resp = w(f"lp/TEST-OPS-LANE-RESPOND-{side}-R12-resp.md",
+                         f"[LANE RESPONSE] Execute 0100\nagent_session: {agid}\nsession_log: " + lp_wlog + "\n")
+        t(run(cmd_lane_pair, {"record": lp_t, "resp": lp_side_resp}) == 0,
+          f"lane-pair side-disjoint {side} resp log passes on shared report")
+    t(lp_side_logs[0] != lp_side_logs[1], "lane-pair ravi/noema resp logs are disjoint paths")
+    # ...and no fallback to the shared log: a side resp whose own log is
+    # absent refuses even though <stamp>-resp.session.log exists.
+    lp_orphan = w("lp/TEST-OPS-LANE-RESPOND-noema-R99-resp.md",
+                  "[LANE RESPONSE] Execute 0100\nagent_session: agent-sess-2\nsession_log: " + lp_wlog + "\n")
+    t(run(cmd_lane_pair, {"record": lp_t, "resp": lp_orphan}) != 0,
+      "lane-pair side resp without own log refused (no shared-log fallback)")
     w("lp/20260101-0100.session.log", "RUN x exit 0\nsession_id: worker-sess-1\n")
     t(run(cmd_lane_pair, {"record": lp_t, "resp": lp_good}) == 1, "lane-pair buried worker session_id refused (first line only)")
     w("lp/20260101-0100.session.log", "session_id: worker-sess-1\nRUN x exit 0\n")

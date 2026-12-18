@@ -1,0 +1,8 @@
+session_id: testb-agent-20261217-1734-r13
+17:40:19 step 1 RUN verify 0713 report + session log in remote tree f1db98b0, pins 5/5, TLDR-B0713 ledger
+17:40:19 step 1 EXIT 0 blob b96d9cc5 = pin, ledger 20261217-102254.json
+17:40:19 DECIDE picked-none honest mint/lane-map fault repeat A-324, three actions answered
+17:40:19 step 2 RUN team_post + hq_append + voice note
+17:40:19 step 2 EXIT 0  testb-lane-20261217-1734-respond-r13-accept
+decision: accept
+exit: pass

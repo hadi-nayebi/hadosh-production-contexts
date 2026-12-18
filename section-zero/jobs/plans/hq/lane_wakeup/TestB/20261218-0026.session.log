@@ -1,0 +1,16 @@
+session_id: testb-20261218-0026-worker-20faeaa9
+00:26:21 step 1 RUN read OPS-LANE-WAKEUP v15 + prior TestB 0022 TLDR/log + MULTITASKING
+00:26:21 step 1 EXIT 0 prior wake review CAL9, resp-debt 5, CAL3 stamp owed
+00:26:31 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:26:35 step 2 EXIT 0 fresh fetch done
+00:26:40 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0026 --side ravi --claim
+00:27:16 step 3 EXIT 5 CRITIQUE-FALLBACK PDF-STAMP80-U6-noema-R10 pass4 resp-debt6 sweep n/a mint-on-empty 5 lead-only
+00:27:16 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-STAMP80-U6-noema-R10
+00:28:07 step 4 EXIT 0 audit HELD p3 C51 no skill pin; held_on unmet, pdf_score missing, REG6 noema REJECTED
+00:28:07 step 5 RUN mint_critique record pass4 flagged + scan SUBMITTED/IN_REVIEW owed
+00:28:57 DECIDE verdict flagged: held_on unmet unchanged since pass3, no readiness flip; worker records critique only, agent responds
+00:28:57 step 6 RUN asks seen/open/lens (lens truth)
+00:28:57 step 6 EXIT 0 73 open asks, repeats A-315/A-614 cited not reworded
+00:28:57 step 7 RUN write TLDR 20261218-0026.md with asks/lens/streams
+00:28:57 step 7 EXIT 0 TLDR written
+00:28:57 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0026 ... --files TLDR session-log instance asks.jsonl --author ravi

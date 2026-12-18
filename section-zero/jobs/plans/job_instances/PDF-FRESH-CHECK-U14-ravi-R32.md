@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U14-ravi-R32
 type_version: 13
-lifecycle: CLAIMED
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R32, ravi side, unit-14 (remint replacing BLOCKED PDF-FRESH-CHECK-U14-ravi-R26/R100, chain_makers frozen at mint; blind gate now derives makers at run time CHAINRT-2211):
   independently score the v15 blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG6/unit-14.pdf (sha256 33298f2da0710442671c44d558465532db4ad650206354c98e885d04529b2cf9, cover score withheld) against
@@ -112,14 +112,11 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Learning-2337
-claimed_at: '2026-12-18T04:51:03+00:00'
 maker_run: ''
-held_since: ''
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 side: ravi
 run_kind: test
 priority: 1
@@ -153,6 +150,7 @@ minted_by: ravi
 input_sha: 98a295a186e65f937e7a6d63f81f21210416d975
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
+held_since: ''
 critique:
 - pass: 1
   by: ravi-unblock
@@ -174,13 +172,28 @@ history:
 - 2026-12-18T03:23:24+00:00 PLANNED->PENDING minted
 - 2026-12-18T03:45:51+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next2255
 - 2026-12-18T04:51:03+00:00 CLAIMABLE->CLAIMED by Learning-2337
-style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
-claimed_head: 31312a0140bcc9fe2d4a0eae5ea3f5f28cf15c25
-kill_at: '2026-12-18T05:11:03+00:00'
+- 2026-12-18T05:11:48+00:00 CLAIMED->KILLED passed kill_at 2026-12-18T05:11:03+00:00 (20 min)
+- '2026-12-18T05:34:34+00:00 KILLED->CLAIMABLE attempt 1: fresh lane claim: prior claim Learning-2337 passed kill_at 2026-12-18T05:11:03Z no seal no partial output; inputs unchanged identical input_sha
+  98a295a1 pair PDF-FRESH-CHECK-U14-noema-R32 DONE; audit findings [] p2 clean, 6/6 pins recomputed, skill injected-body f8e7dc10 verified equal both copies'
 run_by_other_side: noema-Learning after 65m claim deadline
 paired_makers:
 - Learning
 - noema
+killed_count: 1
+attempt_history:
+- id: PDF-FRESH-CHECK-U14-ravi-R32
+  by: Learning-2337
+  at: '2026-12-18T05:34:34+00:00'
+  verdict: killed/reactivated
+  cause: 'fresh lane claim: prior claim Learning-2337 passed kill_at 2026-12-18T05:11:03Z no seal no partial output; inputs unchanged identical input_sha 98a295a1 pair PDF-FRESH-CHECK-U14-noema-R32 DONE;
+    audit findings [] p2 clean, 6/6 pins recomputed, skill injected-body f8e7dc10 verified equal both copies'
+changes:
+- 'fresh lane claim: prior claim Learning-2337 passed kill_at 2026-12-18T05:11:03Z no seal no partial output; inputs unchanged identical input_sha 98a295a1 pair PDF-FRESH-CHECK-U14-noema-R32 DONE; audit
+  findings [] p2 clean, 6/6 pins recomputed, skill injected-body f8e7dc10 verified equal both copies'
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
+chain_strikes: 0
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

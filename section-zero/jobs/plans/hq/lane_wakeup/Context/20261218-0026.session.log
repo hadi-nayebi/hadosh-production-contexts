@@ -1,0 +1,22 @@
+session_id: ctx-20261218-0026-worker-001
+00:26:50 step 1 RUN read OPS-LANE-WAKEUP.md v15 + previous TLDR 20261218-0023.md + plans AGENTS files
+00:26:50 step 1 EXIT 0 type v15, previous picked review PDF-LEGIBILITY-U4-noema-CAL9, resp-debt 6
+00:26:50 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs in repo
+00:26:55 step 2 EXIT 0 FETCH_HEAD fetched
+00:27:01 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0026 --side ravi --claim
+00:27:23 step 3 EXIT 5 lane_wake output in scratch ctx0026
+00:27:32 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-APPLY-U10-noema-R20
+00:27:36 step 4 EXIT 0 audit output scratch ctx0026-audit
+00:27:41 step 5 RUN read instance PDF-APPLY-U10-noema-R20 head + partner ravi-R20 + sources existence
+00:28:05 step 5 EXIT 0 instance HELD, stamp HELD, fresh done 0.786, legibility pass fail_count 0, feedback absent, sources 10/10 exist
+00:28:05 DECIDE critique pass3 flagged: cannot run as minted until stamp chain live on raised sha >=80 and Hadi feedback lands; audit HELD p2 clean is shape only
+00:28:05 step 6 RUN mint_critique record PDF-APPLY-U10-noema-R20 pass3 fallback flagged
+00:28:06 step 6 EXIT 0 record flagged
+00:28:12 step 7 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+00:28:14 step 7 EXIT 0 asks open/lens captured
+00:28:20 step 8 RUN asks.py add MINT PDF-APPLY-U10-noema-R20 stamp chain
+00:28:20 step 8 EXIT 0 ask added
+00:28:35 step 9 RUN write TLDR 20261218-0026.md + shape check
+00:28:35 step 9 EXIT 0 TLDR written
+00:28:46 step 10 RUN jobcommit TLDR-0026
+00:29:07 step 10 EXIT 0 jobcommit TLDR-0026

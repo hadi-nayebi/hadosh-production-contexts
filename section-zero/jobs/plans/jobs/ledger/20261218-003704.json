@@ -1,0 +1,109 @@
+[
+ {
+  "job_id": "TLDR-0023b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0023-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0023 resp LEGIBILITY U4 CAL9 DONE",
+  "enqueued_at": 1797571618.5099103
+ },
+ {
+  "job_id": "TLDR-0026",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0026-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-0026.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 0026 picked none critique pass3 PDF-APPLY-U10-noema-R20 flagged"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0026",
+  "enqueued_at": 1797571747.5768902
+ },
+ {
+  "job_id": "TLDR-B0026",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0026.session.log",
+   "job_instances/PDF-STAMP80-U6-noema-R10.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0026 critique pass4 PDF-STAMP80-U6-noema-R10 flagged",
+  "enqueued_at": 1797571750.489602
+ },
+ {
+  "job_id": "TLDR-0027y",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_pair_check.py",
+   "core/jobs/ops_checks.py",
+   "hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R12-resp.session.log",
+   "hq/lane_wakeup/TestB/TEST-OPS-LANE-RESPOND-ravi-R13-resp.session.log",
+   "job_types/_claims/locks/OPS-LANE-RESPOND.fix.v15.lock"
+  ],
+  "deletes": [],
+  "lines_added": 72,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "side-disjoint resp session log derivation (n-2775/n-2776): ops_checks lane-pair + lane_pair_check derive agent log from resp stem, planted two-sided tests, ravi R12/R13 logs migrated to side paths",
+  "enqueued_at": 1797572044.4273665
+ },
+ {
+  "job_id": "TLDR-0027z",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U14-ravi-R32.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "reactivate clean KILLED PDF-FRESH-CHECK-U14-ravi-R32 CLAIMABLE pair DONE identical input_sha skill injected-body verified audit clean",
+  "enqueued_at": 1797572151.942448
+ },
+ {
+  "job_id": "SWEEP-0037",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0030.md",
+   "hq/lane_wakeup/TestB/20261218-0031.md"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
