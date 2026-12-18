@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "LIAISON-0643",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261218-0644-2__liaison__0644.md",
+   "hq/team_ravi/liaison-20261218-0644__liaison__0644.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 06:43 n-2853/2854 brief A-808",
+  "enqueued_at": 1797594291.8421023
+ },
+ {
+  "job_id": "TLDR-B0643",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0643.md",
+   "hq/lane_wakeup/TestB/20261218-0643.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0643 cross-review PDF-ASSEMBLE-U7-noema-REG7 checks 8/8 stamp eligible",
+  "enqueued_at": 1797594305.5565004
+ },
+ {
+  "job_id": "SWEEP-0645",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0641-resp.md",
+   "hq/team_ravi/context-20261218-0642__context__0642.md",
+   "hq/team_ravi/production-20261218-0643__production__0643.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

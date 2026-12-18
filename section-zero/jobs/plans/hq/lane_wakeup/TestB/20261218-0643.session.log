@@ -1,0 +1,11 @@
+session_id: testb-worker-20261218064349-ab2512c3
+06:43:54 step 1 RUN git fetch fresh + read OPS-LANE-WAKEUP + asks seen/open/lens
+06:43:59 step 1 EXIT 0 fetch 34cd56d294 type v15 read prev 0640 no resp yet
+06:43:59 step 2 RUN asks seen/open/lens + lane_wake --claim
+06:44:08 step 2 EXIT 0 asks seen, lens growth
+06:44:08 step 3 RUN lane_wake --lane TestB --worker TestB-0643 --side ravi --claim
+06:44:25 step 3 EXIT 0 REVIEW PDF-ASSEMBLE-U7-noema-REG7 IN_REVIEW own-side yes now
+06:44:25 DECIDE cross-review evidence only, worker never stamps; repeat of 0640 pick now stamp-eligible
+06:44:40 step 4 RUN rerun 8 deliverable checks verbatim + partner compare
+06:44:48 step 4 EXIT 0 checks 8/8 partner IN_REVIEW identical pdf_sha/input_sha
+06:45:00 step 5 RUN write TLDR + jobcommit TLDR-B0643
