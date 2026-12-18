@@ -1,0 +1,14 @@
+session_id: sz-testb-20261218-1113-worker
+11:17:18 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15
+11:17:18 step 1 EXIT 0 FETCH_HEAD 70da5a130b; previous wake 1108 has resp
+11:17:27 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1113 --side ravi --claim
+11:17:37 step 2 EXIT 4 kill-scan undecided PDF-RAISE10-U10-noema-R24: side=noema scanner side=ravi past kill_at 2026-12-18T16:07:44+00:00 — owner side kills its own (r-1294) [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none MINT-ON-EMPTY queue UNIT-PDF-U6-ravi-R
+11:17:45 step 3 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+11:17:45 step 3 EXIT 0 asks seen/open/lens read
+11:17:56 step 4 RUN census instances + asks count
+11:17:57 step 4 EXIT 0 census done
+11:18:36 DECIDE picked none exit4; list fresh xrev owed in actions, no stamp by worker
+11:18:36 step 5 RUN write TLDR 20261218-1113.md
+11:18:36 step 5 EXIT 0 TLDR written
+11:18:42 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1113 --files TLDR+session log --author ravi
+11:18:42 step 6 EXIT 0 jobcommit TLDR-B1113

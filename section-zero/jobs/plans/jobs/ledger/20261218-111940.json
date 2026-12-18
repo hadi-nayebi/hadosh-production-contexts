@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "TLDR-P1101",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1101.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Production 1101 critique pass2 clean R49-R, production caught up"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1101 critique pass2 clean R49-R, production caught up (session count corrected)",
+  "enqueued_at": 1797610130.9706051
+ },
+ {
+  "job_id": "TLDR-1049",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1048-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 1048 accept",
+  "enqueued_at": 1797610164.761835
+ },
+ {
+  "job_id": "TLDR-B1113",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1113.md",
+   "hq/lane_wakeup/TestB/20261218-1113.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1113 wakeup picked none exit4",
+  "enqueued_at": 1797610722.575198
+ },
+ {
+  "job_id": "SWEEP-1119",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1114.md",
+   "hq/lane_wakeup/TestB/20261218-1108-resp.md",
+   "hq/team_ravi/context-20261218-1116__context__1116.md",
+   "hq/team_ravi/testb-20261218-1116__testb__1116.md"
+  ],
+  "deletes": [],
+  "lines_added": 60,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
