@@ -4137,3 +4137,10 @@
 {"ev": "add", "id": "A-658", "job": "sz-tldr-5min", "kind": "NOEMA", "resp": "allocation", "what": "Pass2 FRESH-CHECK U6 R33 pair (confirmation round, priority1) so Ravi lanes unidle", "evidence": "sprint0043 mint worker: R33 pair PENDING pass1 clean both, gate refuses minting-side pass2, Ravi ready 0", "concept": "C430", "ts": "2026-12-18T05:52:33Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T05:53:00Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T05:53:00Z"}
+{"ev": "add", "id": "A-659", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "batch_gate lane-resp mirror must derive worker log/paired TLDR from resp re: stem for TEST-OPS-LANE-RESPOND-*-resp.md, not resp filename, so a check-passing TEST resp can land via jobcommit", "evidence": "Production 0050 OPS-LANE-RESPOND-noema-R12 deliverable verbatim exit 0 (lane-pair/lesson/resp-bind/side_review 0) but jobcommit TLDR-P0050 exit 34: session_log 20261217-0332.session.log != derived TEST-OPS-LANE-RESPOND-noema-R12.session.log and paired TLDR TEST-...R12.md demanded", "concept": "C407", "ts": "2026-12-18T05:53:39Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T05:54:11Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-18T05:54:11Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T05:54:29Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T05:54:29Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T05:54:31Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T05:54:31Z"}
