@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R14-R2-R
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R2 OPS-LANE-RESPOND v15 redo of the rejected round on Production wakeup report 20261218-0015 (picked-none shape, accept_output false); aspect: resp-session-log landing (n-2789: resp
   landed, resp.session.log absent fresh, lane-pair/resp_bind exit1) - fresh resp AND resp.session.log both in target_files/may_create_paths, different worker not_by Production-0105; same report/input both
@@ -166,9 +166,17 @@ reviewer_cause: resp_bind --landed exit1 a1/a3 cite nonexistent TLDR-P0248a A-71
 history:
 - 2026-12-18T07:59:28+00:00 PLANNED->PENDING redo of OPS-LANE-RESPOND-noema-R14-R2
 - 2026-12-18T08:00:07+00:00 PENDING->CLAIMABLE inputs ready
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+- 2026-12-18T08:03:16+00:00 CLAIMABLE->CLAIMED by Sprint-0305c
+- 2026-12-18T08:04:02+00:00 CLAIMED->RUNNING
+- 2026-12-18T08:04:02+00:00 RUNNING->SUBMITTED output TEST resp+resp.session.log redo for 20261218-0015 accept/pass/lesson none, a1/a3 done TLDR-P0248a landed, checks green run-checks/resp_bind --landed
+  exit0
+claimed_by: Sprint-0305c
+claimed_at: '2026-12-18T08:03:16+00:00'
+kill_at: '2026-12-18T08:23:16+00:00'
+step_stamps_missing: true
+done_at: '2026-12-18T08:04:02+00:00'
+own_minutes: 0.8
+seal_output: TEST resp+resp.session.log redo for 20261218-0015 accept/pass/lesson none, a1/a3 done TLDR-P0248a landed, checks green run-checks/resp_bind --landed exit0
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

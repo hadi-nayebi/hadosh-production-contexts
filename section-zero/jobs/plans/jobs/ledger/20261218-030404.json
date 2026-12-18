@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "ENG-claim-08031698",
+  "author": "noema",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R14-R2-R.md",
+   "hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-R2-resp.md",
+   "hq/lane_wakeup/Production/TEST-OPS-LANE-RESPOND-noema-R14-R2-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine claim: OPS-LANE-RESPOND-noema-R14-R2-R",
+  "enqueued_at": 1797581008.4148278
+ }
+]
