@@ -1,0 +1,17 @@
+session_id: worker-prod-20261218-0605-m4q9
+06:05:43 step 1 RUN git fetch (repo) + read OPS-LANE-WAKEUP v15 + prev 0555 TLDR/resp
+06:05:43 step 1 EXIT 0 fetch ok 134f9c111b; prev caught up, resp exit none routed
+06:05:43 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+06:05:43 step 2 EXIT 0 seen
+06:05:49 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+06:05:49 step 3 EXIT 0 open asks listed to scratch
+06:05:49 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+06:06:01 step 4 EXIT 0 lens allocation
+06:06:01 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0605 --side ravi --run-kind production --claim
+06:06:41 step 5 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110; Review instead PDF-SEG-DRAFT-U7S1-noema-REG1
+06:06:41 step 6 RUN census production + check owed ids lifecycle
+06:07:18 step 6 EXIT 0 production DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted0; SUBMITTED test OPS-LANE-RESPOND-noema-R7-R (own) + PDF-SEG-DRAFT-U7S1-noema-REG1 (xrev, no .files/submit.md); RAISE10-U9 local DONE
+06:07:18 step 7 RUN git fetch repo + show FETCH_HEAD lifecycles
+06:07:18 step 7 EXIT 0 remote ddd5c8b648 SEG-DRAFT SUBMITTED, RAISE10-U9 IN_REVIEW (local DONE not landed), OPS-LANE-RESPOND-R7-R SUBMITTED, PANEL-IMAGE-U7S2P3 HELD
+06:07:18 DECIDE picked none caught up graduation bottleneck, no MINT ask; reviews owed named for PART B same-wake stamping, never idle MINIMAL; 0555 resp exit-none is same class A-766..A-781 no duplicate ask
+06:07:42 step 8 RUN python3 plans/context/jobcommit.py TLDR-P0605 --files TLDR session-log asks.jsonl --author ravi

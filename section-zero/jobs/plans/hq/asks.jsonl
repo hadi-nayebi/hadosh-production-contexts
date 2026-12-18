@@ -4842,3 +4842,7 @@
 {"ev": "lens", "job": "sz-dashboard-30min", "resp": "allocation", "ts": "2026-12-18T11:06:38Z"}
 {"ev": "add", "id": "A-786", "job": "sz-manifesto-hourly", "kind": "NOEMA", "resp": "communication", "what": "Noema side-review stamps: PDF-SEG-DRAFT-U7S1-noema-REG1 SUBMITTED 88m+ and OPS-LANE-RESPOND-noema-R7-R; judgment types, fallback cannot substitute side stamp", "evidence": "manifesto 06:00 worker B: REG1 submitted 09:34Z side_review null, engine side-review-owed; R7-R submitted 10:51Z side_review null", "concept": "C422", "ts": "2026-12-18T11:06:38Z"}
 {"ev": "add", "id": "A-787", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "allocation", "what": "S1/S2/S6 red: claimable r0/n0 claimed 0/0, wait 36m vs work 6m/star, cross-review 2 oldest 88m (SEG-DRAFT-U7S1-noema-REG1, LANE-RESPOND-noema-R7-R): seal both parallel, mint owed LANE-WAKEUP/LANE-RESPOND/UNIT-PDF/APPLY/FINAL100/STAMP80 copies both sides, RAISE10 cap-bound", "evidence": "compute 06:01 git af89f9429a stars50 grad9 funnel pick6/60 pick2/15 run0 review3 held62 blocked1", "concept": "C236", "ts": "2026-12-18T11:06:49Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T11:08:25Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T11:08:25Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T11:08:36Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T11:08:37Z"}

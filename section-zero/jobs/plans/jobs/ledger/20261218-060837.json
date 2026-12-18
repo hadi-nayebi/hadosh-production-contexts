@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "TLDR-B0605",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0605.md",
+   "hq/lane_wakeup/TestB/20261218-0605.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0605 cross-review REG1 evidence",
+  "enqueued_at": 1797592054.669334
+ },
+ {
+  "job_id": "TLDR-P0605",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0605.md",
+   "hq/lane_wakeup/Production/20261218-0605.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0605 wakeup: production caught up, xrev SEG-DRAFT + side-review R7-R owed named",
+  "enqueued_at": 1797592062.9201143
+ },
+ {
+  "job_id": "TLDR-0606",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0605-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0605-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0605 blocked",
+  "enqueued_at": 1797592084.0020182
+ },
+ {
+  "job_id": "SWEEP-0608",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0605__context__0605.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

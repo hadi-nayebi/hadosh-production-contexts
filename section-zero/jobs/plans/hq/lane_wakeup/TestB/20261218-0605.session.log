@@ -1,0 +1,9 @@
+session_id: testb-eccea9b0c441-worker
+06:05:56 step 1 RUN git fetch + asks seen/open/lens
+06:06:00 step 1 EXIT 0 fetch+asks done
+06:06:12 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0605 --side ravi --claim
+06:06:40 step 2 EXIT 0 REVIEW PDF-SEG-DRAFT-U7S1-noema-REG1
+06:06:40 step 3 RUN jobs.py run-checks + instance fm + partner
+06:07:20 step 3 EXIT 0 checks 4/5 check2 syntax A-153, balloons verbatim partner identical
+06:07:20 DECIDE verdict-yes evidence for agent stamp, worker does not stamp
+06:07:33 step 4 RUN jobcommit TLDR-B0605
