@@ -1,0 +1,20 @@
+session_id: testb-worker-20261218-0944-42c2
+09:44:31 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+09:44:33 step 1 EXIT 0 2b74fce7be batch 09:43:47: 3 jobs (+123 -0 lines, 9 files)
+09:44:33 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+09:44:33 step 2 EXIT 0 seen
+09:44:33 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+09:44:34 step 3 EXIT 0 open 102 lines
+09:44:34 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+09:44:34 step 4 EXIT 0 lens
+09:44:41 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0944 --side ravi --claim
+09:44:51 step 5 EXIT 3 lane_wake
+09:45:06 step 6 RUN python3 -c lifecycle census plans/job_instances
+09:45:06 step 6 EXIT 0 census
+09:46:24 step 7 RUN grep -h lifecycle census plans/job_instances/*.md
+09:46:24 step 7 EXIT 0 census2
+09:46:24 DECIDE picked none exit3 verified census 0 CLAIMABLE/SUBMITTED/IN_REVIEW/CLAIMED 3 PENDING, repeat A-720/A-37 no new ask
+09:47:00 step 8 RUN grep -c bound lines plans/hq/lane_wakeup/TestB/20261218-0944.md
+09:47:00 step 8 EXIT 0 bound-lines-9
+09:47:00 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0944 TestB wakeup picked none --files plans/hq/lane_wakeup/TestB/20261218-0944.md plans/hq/lane_wakeup/TestB/20261218-0944.session.log plans/hq/asks.jsonl --author ravi
+09:47:01 step 9 EXIT 0 jobcommit

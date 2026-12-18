@@ -1,0 +1,18 @@
+session_id: d12c2f59-6c0f-4b78-a381-97ef84ada210
+09:44:20 step 1 RUN date; read OPS-LANE-WAKEUP.md v15; ls Production lane_wakeup; cat 0941 TLDR+resp
+09:44:20 step 1 EXIT 0 stamp 20261218-0944, previous 0941 TLDR+resp local, resp exit: none
+09:44:39 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs in repo; ls-tree fresh 0935/0938/0941/0944
+09:44:42 step 2 EXIT 0 fresh head 2b74fce7be35; 0935 TLDR+resp+log, 0938 TLDR+log no resp, no 0941
+DECIDE claim production via lane_wake --run-kind production; multitask streams census + asks in same wake
+09:44:50 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0944 --side ravi --run-kind production --claim
+09:44:57 step 3 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110
+09:45:10 step 4 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+09:45:11 step 4 EXIT 0 seen ok, open 142 A-123..A-873 141 REPEATED, lens production
+09:45:30 step 5 RUN census run_kind x lifecycle from instance front matter; grep FRESH-CHECK-U6 R47/R48
+09:45:31 step 5 EXIT 0 production DONE266 HELD37 claimable0 submitted0; test PENDING3 CLAIMED/SUBMITTED/IN_REVIEW 0; FRESH pair PENDING pass2-flagged
+09:45:50 step 6 RUN git show fresh 0935-resp exit/a1-a3; grep local 0938/0941 resp exit
+09:45:52 step 6 EXIT 0 fresh 0935 resp exit: none a1-a3 routed; local 0941 resp repeats exit: none
+09:46:05 step 7 RUN asks.py add WORKER production C407 repair 0941 resp exit: none
+09:46:06 step 7 EXIT 0 ask A-875
+DECIDE picked none caught up, no MINT ask; capacity to graduation (FRESH delete+remint) and resp exit repair
+09:46:24 step 8 RUN write 20261218-0944.md + session log; jobcommit TLDR-P0944
