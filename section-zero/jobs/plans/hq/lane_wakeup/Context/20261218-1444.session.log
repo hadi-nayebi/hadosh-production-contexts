@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261218-1444-65474f45
+14:45:10 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit=$?
+14:45:13 step 1 EXIT 0 fetch_exit=0
+14:45:16 step 2 RUN sed -n '1,260p' plans/job_types/ops/OPS-LANE-WAKEUP.md
+14:45:16 step 2 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+14:45:21 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; echo ---OPEN---; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx-1444-open.txt; wc -l ~/workspace/scratch/ctx-1444-open.txt; head -5 ~/workspace/scratch/ctx-1444-open.txt; echo ---LENS---; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+14:45:22 step 3 EXIT 0 allocation
+14:45:28 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1444 --side ravi --claim; echo lane_wake_exit=$?
+14:45:41 step 4 EXIT 0 lane_wake_exit=4
+14:45:45 step 5 RUN grep -oE 'A-[0-9]+' ~/workspace/scratch/ctx-1444-open.txt | sort -u -t- -k2 -n | tr '\n' ' '; echo; date '+%H:%M:%S'
+14:45:45 step 5 EXIT 0 14:45:45
+14:45:52 step 6 RUN grep -oE '^(🔴 REPEATED )?A-[0-9]+' ~/workspace/scratch/ctx-1444-open.txt | grep -oE 'A-[0-9]+' | tr '\n' ' '; echo; wc -l < ~/workspace/scratch/ctx-1444-open.txt
+14:45:52 step 6 EXIT 0 135
+14:46:00 DECIDE picked none exit4 is mint/lane-map fault A-962 not lane fault; no duplicate asks, reuse A-962/A-852; lens allocation checked
+14:46:04 step 7 RUN python3 ~/workspace/scratch/write_tldr_1444.py && cat plans/hq/lane_wakeup/Context/20261218-1444.md
+14:46:04 step 7 EXIT 0 🎯 A-852 LANE · Close Context resp-debt 6 oldest 20261216-0944 · evidence Context 1444 lane_wake ESCALATION resp-debt debt=6 · flaw: communication
+14:46:12 step 8 RUN python3 plans/context/jobcommit.py TLDR-1444 'Context 1444 wakeup picked none exit4' --files plans/hq/lane_wakeup/Context/20261218-1444.md plans/hq/lane_wakeup/Context/20261218-1444.session.log plans/hq/asks.jsonl --author ravi; echo jobcommit_exit=$?
+14:46:12 step 8 EXIT 0 jobcommit_exit=0

@@ -1,0 +1,78 @@
+[
+ {
+  "job_id": "TLDR-1445",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1444-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1444-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1444 accept",
+  "enqueued_at": 1797623158.1144557
+ },
+ {
+  "job_id": "GAPS-1436c",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2266.lock",
+   "hq/inbox_ravi/r-2266.md",
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C188/C110 deadline gate row49 note r-2266 asks A-983 A-984 (engine copy scratch/gaps/jobs.py.gaps1436b selftest740)",
+  "enqueued_at": 1797623163.1142564
+ },
+ {
+  "job_id": "TLDR-1444",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1444-resp.md",
+   "hq/lane_wakeup/Context/20261218-1444-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-1444.md",
+   "hq/lane_wakeup/Context/20261218-1444.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 61,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1444 wakeup picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1444",
+  "enqueued_at": 1797623172.4627044
+ },
+ {
+  "job_id": "TLDR-1437a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U6-noema-R28.md",
+   "job_instances/PDF-RAISE10-U6-ravi-R28.md"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "R28 pass2 approval-deadline bypass",
+  "enqueued_at": 1797623218.791459
+ }
+]

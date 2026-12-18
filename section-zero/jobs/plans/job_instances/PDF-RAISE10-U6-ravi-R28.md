@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U6-ravi-R28
 type_version: 10
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R28 PDF-RAISE10 v10 (accept_output false): CONFIRMATION round (5/5 stars, graduation 9/101 blocked until a lane-pair confirmation runs) and U6-first class-fix pair per Noema n-2949.
   Raise unit-06 assembled PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf (sha256 a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8, PatrickHand-only, cover score withheld)
@@ -164,8 +164,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-1447
+claimed_at: '2026-12-18T19:47:35+00:00'
 maker_run: ''
 held_minutes: 0
 done_at: ''
@@ -206,11 +206,27 @@ critique:
   by: ravi-A972-mint
   at: '2026-12-18T19:15:56+00:00'
   verdict: clean
-  note: 'pass1 ravi-A972 mint, 2 critique iterations: iteration1 source census -- push80 unit-06-push80-20261217.pdf sha256 4303ef7ca04a has no PDF-LEGIBILITY instance and no producer for chain_makers (gate fail), raised r21 PDFs work79.0 cap no headroom, so source = REG6 assembled a7974b9a252e work74.35 headroom4.65 floor60 legibility PDF-LEGIBILITY-U6-pool-PROD DONE pass fail0 10/10 gate exit0, chain_makers Production-1725, 4 HADI_FEEDBACK pinned, neighbours U5 approved + U7 raise10-ravi-r25; objective identical both sides carrying n-2949 class checklist verbatim + confirmation lane-pair rule, source/scope identical, targets side-disjoint absent, pins recompute. iteration2 minted R28 both (next free round, R27 U10 last), mint_critique audit p0 clean both, identical input_sha 9c84db8e0663, equal skill_sha a3dd52ee pinned, pri8, PENDING awaiting Noema pass2 (non-minting side); confirmation needs lane-token claimed_by both sides + other-side cross-review, pipeline claim does not count.'
+  note: 'pass1 ravi-A972 mint, 2 critique iterations: iteration1 source census -- push80 unit-06-push80-20261217.pdf sha256 4303ef7ca04a has no PDF-LEGIBILITY instance and no producer for chain_makers (gate
+    fail), raised r21 PDFs work79.0 cap no headroom, so source = REG6 assembled a7974b9a252e work74.35 headroom4.65 floor60 legibility PDF-LEGIBILITY-U6-pool-PROD DONE pass fail0 10/10 gate exit0, chain_makers
+    Production-1725, 4 HADI_FEEDBACK pinned, neighbours U5 approved + U7 raise10-ravi-r25; objective identical both sides carrying n-2949 class checklist verbatim + confirmation lane-pair rule, source/scope
+    identical, targets side-disjoint absent, pins recompute. iteration2 minted R28 both (next free round, R27 U10 last), mint_critique audit p0 clean both, identical input_sha 9c84db8e0663, equal skill_sha
+    a3dd52ee pinned, pri8, PENDING awaiting Noema pass2 (non-minting side); confirmation needs lane-token claimed_by both sides + other-side cross-review, pipeline claim does not count.'
   side: ravi
+- pass: 2
+  by: ravi-APPR-1437
+  at: '2026-12-18T19:46:36+00:00'
+  verdict: clean
+  note: 'pass2 approval-deadline fallback (UNBLOCK-2210, pass1 19:15:56Z, >30m owed, non-minter non-input-maker critic), 2 critique iterations: iter1 mint_critique audit clean both copies (findings []),
+    pair diff only side/instance/lead_inbox/side-disjoint targets+new_pdf/new_consolidation/neighbours path/history time; objective, source list+pins, source_sha a7974b9a252e, consolidation sha 2ec458a55c98,
+    input_sha 9c84db8e0663, skill_sha a3dd52ee, video_json_sha, priority 8, type v10 identical both. iter2 re-audit clean both, still PENDING pass1-only, neighbours.txt identical content, side targets absent,
+    depends producers Production-1725/Production-0156 not this critic; verdict clean.'
+  side: ravi
+  pass2_by_fallback: true
 history:
 - 2026-12-18T19:15:08+00:00 PLANNED->PENDING minted
-held_since: ''
+- 2026-12-18T19:47:30+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-18T19:47:35+00:00 CLAIMABLE->CLAIMED by TestB-1447
+kill_at: '2026-12-18T20:07:35+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10

@@ -6146,3 +6146,5 @@
 {"ev": "add", "id": "A-984", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-1436b deadline gate (copy scratch/gaps/jobs.py.gaps1436b, selftest 740/740) if jobcommit queues/refuses singleton", "evidence": "row49; gate in local tree", "concept": "C188", "ts": "2026-12-18T19:45:44Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T19:45:57Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T19:45:57Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T19:47:15Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T19:47:16Z"}
