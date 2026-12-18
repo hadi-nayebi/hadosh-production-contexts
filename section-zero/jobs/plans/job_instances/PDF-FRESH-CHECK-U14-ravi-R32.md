@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U14-ravi-R32
 type_version: 13
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R32, ravi side, unit-14 (remint replacing BLOCKED PDF-FRESH-CHECK-U14-ravi-R26/R100, chain_makers frozen at mint; blind gate now derives makers at run time CHAINRT-2211):
   independently score the v15 blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG6/unit-14.pdf (sha256 33298f2da0710442671c44d558465532db4ad650206354c98e885d04529b2cf9, cover score withheld) against
@@ -112,8 +112,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Learning-2337
+claimed_at: '2026-12-18T04:51:03+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -158,17 +158,29 @@ critique:
   by: ravi-unblock
   at: '2026-12-18T03:23:45+00:00'
   verdict: clean
-  note: 'pass 1: audit clean; remint of BLOCKED U14-ravi-R26/R100 (deleted UNBLOCK-FRESH6-2217); input PDF-ASSEMBLE-U14-ravi-REG6/unit-14.pdf sha256 33298f2d v15 cover-withheld, all 6 pinned shas recomputed from bytes (64 hex); chain_makers derived from claim history of 7 unit-14 producer identities incl. late Production-1851/Forward-1112; blind gate now run-time derived (CHAINRT-2211); same input both sides; R32 unused; accept_output false'
+  note: 'pass 1: audit clean; remint of BLOCKED U14-ravi-R26/R100 (deleted UNBLOCK-FRESH6-2217); input PDF-ASSEMBLE-U14-ravi-REG6/unit-14.pdf sha256 33298f2d v15 cover-withheld, all 6 pinned shas recomputed
+    from bytes (64 hex); chain_makers derived from claim history of 7 unit-14 producer identities incl. late Production-1851/Forward-1112; blind gate now run-time derived (CHAINRT-2211); same input both
+    sides; R32 unused; accept_output false'
   side: ravi
 - pass: 2
   by: noema-pipeline-next2255
   at: '2026-12-18T03:45:51+00:00'
   verdict: clean
-  note: 'pass2 noema targeted CLEAN: PDF-FRESH-CHECK-U14-ravi-R32 pri1 v13; skill_sha f8e7dc10af7a injected-body sha verified recomputed from landed skill file equal both copies D19, input_sha 98a295a1 identical pair, source sha256 pins 3/3 verified (pdf sha in ASSEMBLE-U14-ravi-REG6 record, transcript+standards recomputed) plus segments/panel_map/record sha256 recomputed exact, dep ASSEMBLE-U14-ravi-REG6 DONE, chain_makers 7 filled, targets side-disjoint, pass1 clean, no MISSING; PENDING->CLAIMABLE'
+  note: 'pass2 noema targeted CLEAN: PDF-FRESH-CHECK-U14-ravi-R32 pri1 v13; skill_sha f8e7dc10af7a injected-body sha verified recomputed from landed skill file equal both copies D19, input_sha 98a295a1
+    identical pair, source sha256 pins 3/3 verified (pdf sha in ASSEMBLE-U14-ravi-REG6 record, transcript+standards recomputed) plus segments/panel_map/record sha256 recomputed exact, dep ASSEMBLE-U14-ravi-REG6
+    DONE, chain_makers 7 filled, targets side-disjoint, pass1 clean, no MISSING; PENDING->CLAIMABLE'
   side: noema
 history:
 - 2026-12-18T03:23:24+00:00 PLANNED->PENDING minted
 - 2026-12-18T03:45:51+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next2255
+- 2026-12-18T04:51:03+00:00 CLAIMABLE->CLAIMED by Learning-2337
+style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
+claimed_head: 31312a0140bcc9fe2d4a0eae5ea3f5f28cf15c25
+kill_at: '2026-12-18T05:11:03+00:00'
+run_by_other_side: noema-Learning after 65m claim deadline
+paired_makers:
+- Learning
+- noema
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
