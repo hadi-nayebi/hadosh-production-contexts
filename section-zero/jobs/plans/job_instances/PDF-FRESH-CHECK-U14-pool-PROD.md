@@ -81,8 +81,9 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U14-pool-PROD
 type_version: 11
-lifecycle: HELD
-held_on: PDF-FRESH-CHECK not graduated (star ledger) — production instance held until graduation, then released by readiness (r-1208, MAIN-1945p)
+lifecycle: INVALIDATED
+held_on: PDF-FRESH-CHECK not graduated at the pinned/current version (pin v11, type current v13, star ledger graduated v13; post-graduation bump unproven) — held until the pinned version is proven or reminted
+  at the graduated version (TLDR-0022a)
 objective: 'PDF-FRESH-CHECK production (pre-minted HELD, Hadi 2026-12-16 19:40; MAIN-1945p): independently score unit-14 assembled PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-R3/unit-14.pdf (sha256 1793ccc28a837bbbaee19c58739f7ea40bab5c187d06c95305caafb98e517502)
   against transcript/visual/structure standards, blind non-maker. One production pool instance, either side claims after PDF-FRESH-CHECK graduates; released by readiness at graduation.'
 source:
@@ -128,6 +129,8 @@ input_sha: 98a295a186e65f937e7a6d63f81f21210416d975
 held_count: 1
 history:
 - 2026-12-17T00:52:45+00:00 PLANNED->HELD minted
+- '2026-12-18T09:07:45+00:00 HELD->INVALIDATED manifesto04: obsolete v11 pin, type+graduated v13, scores superseded ASSEMBLE-R3 sha; current REG6 pdf already DONE fresh-check R32 both sides; release correctly
+  refused by version gate'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

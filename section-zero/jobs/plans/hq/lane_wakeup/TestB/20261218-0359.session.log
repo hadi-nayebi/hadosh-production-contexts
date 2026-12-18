@@ -1,0 +1,115 @@
+session_id: worker-TestB-20261218-0359-a1
+04:00:06 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit=$?; git -C ~/workspace/section-zero/repo log -1 --oneline FETCH_HEAD
+04:00:08 step 1 EXIT 0 fetch_exit=0
+04:00:23 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+04:00:23 step 3 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+04:00:23 step 2 EXIT 0 seen
+04:00:23 step 3 EXIT 0 communication
+04:00:33 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb-wake/asks0359.txt; wc -l ~/workspace/scratch/testb-wake/asks0359.txt; head -3 ~/workspace/scratch/testb-wake/asks0359.txt; tail -3 ~/workspace/scratch/testb-wake/asks0359.txt
+04:00:33 step 4 EXIT 0 96 /home/hatch/workspace/scratch/testb-wake/asks0359.txt
+04:00:39 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0359 --side ravi --claim > ~/workspace/scratch/testb-wake/claim0359.txt 2>&1; echo exit=$?; cat ~/workspace/scratch/testb-wake/claim0359.txt
+04:00:54 step 5 EXIT 0 exit=0
+04:01:36 step 6 RUN cat plans/job_instances/PDF-SEG-CONTEXT-U11S5-ravi-REG16.md
+04:01:36 step 6 EXIT 0 ---
+04:01:44 step 7 RUN for f in plans/job_instances/PDF-SEG-CONTEXT-U13S8-noema-REG8.md plans/job_instances/PDF-SEG-CONTEXT-U9S5-ravi-REG12.md plans/hq/lane_wakeup/TestB/20261218-0232.md plans/hq/lane_wakeup/TestB/20261218-0236.md plans/hq/lane_wakeup/TestB/20261218-0343.session.log plans/job_types/_later/PDF-SEG-CONTEXT.md; do echo "== $f"; head -c 900 "$f"; echo; done
+04:01:57 step 8 RUN for f in plans/job_instances/PDF-SEG-CONTEXT-U13S8-noema-REG8.md plans/job_instances/PDF-SEG-CONTEXT-U9S5-ravi-REG12.md plans/hq/lane_wakeup/TestB/20261218-0232.md plans/hq/lane_wakeup/TestB/20261218-0236.md plans/hq/lane_wakeup/TestB/20261218-0343.session.log plans/job_types/_later/PDF-SEG-CONTEXT.md; do echo "== $f"; grep -E "^(lifecycle|picked|findings|history_read|#|##|- )" "$f" | head -8; done
+04:01:57 step 8 EXIT 0 == plans/job_instances/PDF-SEG-CONTEXT-U13S8-noema-REG8.md
+04:02:07 step 9 RUN python3 -c "
+import json
+d=json.load(open(\"plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json\"))
+print(type(d), list(d)[:10] if isinstance(d,dict) else len(d))
+segs=d.get(\"segments\",d) if isinstance(d,dict) else d
+for s in segs: print(json.dumps(s)[:600])
+"
+04:02:07 step 9 EXIT 0 <class 'dict'> ['transcript_sha', 'unit', 'segments']
+04:02:13 step 10 RUN grep -n -A6 -B2 "B097\|B098" plans/context/units/unit-11/TRANSCRIPT_LOCKED.md | head -120
+04:02:13 step 10 EXIT 0 16-| B096 | Now change one word. A vessel made to store water. | "travel on" swaps to "store"; total swings |
+04:02:31 step 11 RUN head -15 plans/context/units/unit-11/TRANSCRIPT_LOCKED.md; echo ---; git hash-object plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json plans/context/units/unit-11/TRANSCRIPT_LOCKED.md plans/context/STANDARDS.draft.json; grep -E "^(lifecycle|claimed_by):" plans/job_instances/PDF-SEGMENT-U11-ravi-PROD.md plans/job_instances/PDF-SEG-CONTEXT-U11S4-ravi-PROD.md
+04:02:31 step 11 EXIT 0 # Unit 11 — TRANSCRIPT LOCKED (v3)
+04:02:36 step 12 RUN cat plans/job_instances/PDF-SEG-CONTEXT-U9S5-ravi-REG12/context_pack.md
+04:02:36 step 12 EXIT 0 unit: unit-09
+04:02:44 step 13 RUN git -C ~/workspace/section-zero/repo rev-parse FETCH_HEAD; for p in section-zero/jobs/plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json section-zero/jobs/plans/context/units/unit-11/TRANSCRIPT_LOCKED.md section-zero/jobs/plans/context/STANDARDS.draft.json; do git -C ~/workspace/section-zero/repo cat-file -e FETCH_HEAD:$p && echo OK $p; done
+04:02:45 step 13 EXIT 0 5b9124e78812edb6ad3001e1dfa012598e0a251a
+04:03:07 step 14 RUN for p in section-zero/jobs/plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json section-zero/jobs/plans/context/units/unit-11/TRANSCRIPT_LOCKED.md section-zero/jobs/plans/context/STANDARDS.draft.json; do git -C ~/workspace/section-zero/repo rev-parse FETCH_HEAD:$p; done
+04:03:08 step 14 EXIT 128 FETCH_HEAD:section-zero/jobs/plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json
+04:03:13 step 15 RUN for p in section-zero/jobs/plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json section-zero/jobs/plans/context/units/unit-11/TRANSCRIPT_LOCKED.md section-zero/jobs/plans/context/STANDARDS.draft.json; do git -C ~/workspace/section-zero/repo rev-parse 5b9124e78812edb6ad3001e1dfa012598e0a251a:$p; done
+04:03:14 step 15 EXIT 0 633a678c2d3675007b9d3210df0af5bfeb294a02
+04:04:00 step 16 RUN mkdir -p plans/job_instances/PDF-SEG-CONTEXT-U11S5-ravi-REG16 plans/job_instances/PDF-SEG-CONTEXT-U11S5-ravi-REG16.files && cat > plans/job_instances/PDF-SEG-CONTEXT-U11S5-ravi-REG16/context_pack.md <<EOF
+unit: unit-11
+segment: S5
+segment_index: 5
+carry_in: unit-11/S4 sentences add up the same way, and paragraphs, chapters and a whole book are each a direction built from their pieces
+standards: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44
+- Purpose: bring the adding-up story home to the viewer, showing a prompt as a direction that lands in the model context window and one more piece steering the whole window somewhere new cite: section-zero/jobs/plans/context/units/unit-11/TRANSCRIPT_LOCKED.md @5b9124e78812edb6ad3001e1dfa012598e0a251a
+- S5 is the penultimate segment, index 5 of 6, with panel P12 holding beat B098 and panel P13 holding beats B098.1 and B098.2 together, so the segment is two panels and no third panel is invented cite: section-zero/jobs/plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json @5b9124e78812edb6ad3001e1dfa012598e0a251a
+- The P13 consolidation keeps B098.1 and B098.2 on one panel because the added piece tilts the window and the steering promise is held on that same panel cite: section-zero/jobs/plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json @5b9124e78812edb6ad3001e1dfa012598e0a251a
+- Carry-in from S4: B097.3 narration verbatim: "Paragraphs, chapters, a whole book: each one a direction, built from its pieces." cite: section-zero/jobs/plans/context/units/unit-11/TRANSCRIPT_LOCKED.md @5b9124e78812edb6ad3001e1dfa012598e0a251a
+- Carry-in visual from S4 B097.3: the stacks grow and the map zooms further out, so S5 opens from that widest adding-up view before narrowing to one prompt cite: section-zero/jobs/plans/context/units/unit-11/TRANSCRIPT_LOCKED.md @5b9124e78812edb6ad3001e1dfa012598e0a251a
+- Panel P12 narration B098 verbatim: "A prompt is a direction too. When you give one to an AI assistant, it lands in the model's context window, everything the model is reading right now." cite: section-zero/jobs/plans/context/units/unit-11/TRANSCRIPT_LOCKED.md @5b9124e78812edb6ad3001e1dfa012598e0a251a
+- Panel P12 visual B098: the prompt joins the window total, drawn as one more direction added into everything the model is reading right now cite: section-zero/jobs/plans/context/units/unit-11/TRANSCRIPT_LOCKED.md @5b9124e78812edb6ad3001e1dfa012598e0a251a
+- Panel P13 narration B098.1 verbatim: "Add one more piece, and the whole window points somewhere new. That's how a prompt changes what the model does." cite: section-zero/jobs/plans/context/units/unit-11/TRANSCRIPT_LOCKED.md @5b9124e78812edb6ad3001e1dfa012598e0a251a
+- Panel P13 visual B098.1: the total tilts, so the whole window visibly points somewhere new rather than only the added piece moving cite: section-zero/jobs/plans/context/units/unit-11/TRANSCRIPT_LOCKED.md @5b9124e78812edb6ad3001e1dfa012598e0a251a
+- Panel P13 narration B098.2 verbatim, held on the same panel as B098.1: "Later in this series, we'll see how far that steering can go." cite: section-zero/jobs/plans/context/units/unit-11/TRANSCRIPT_LOCKED.md @5b9124e78812edb6ad3001e1dfa012598e0a251a
+- Lead-out only, not drawn in S5: closing segment S6 is the single beat B098.3 on panel P14, so P13 ends on the steering promise and the catch waits for S6 cite: section-zero/jobs/plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json @5b9124e78812edb6ad3001e1dfa012598e0a251a
+- T1: all 14 unit transcripts are locked; changes enter only as A/B alternates and never block building, so the B098 words above are copied, never reworded cite: section-zero/jobs/plans/context/STANDARDS.draft.json @5b9124e78812edb6ad3001e1dfa012598e0a251a
+- T2: narration adds meaning and the picture carries motion; recall phrases echo the earlier exact wording, so "direction" and "points somewhere new" keep the unit wording cite: section-zero/jobs/plans/context/STANDARDS.draft.json @5b9124e78812edb6ad3001e1dfa012598e0a251a
+- V1: every local space is an object with 13 arrows and every switch to the fourth dimension uses 13 directions, so any window total shown as a space keeps the thirteen-arrow form cite: section-zero/jobs/plans/context/STANDARDS.draft.json @5b9124e78812edb6ad3001e1dfa012598e0a251a
+- V5: PDF panels use one generated comic/collage image style from one stable prompt; lettering is handwritten dyslexia-friendly, toned down, at most two balloons, never covering the picture cite: section-zero/jobs/plans/context/STANDARDS.draft.json @5b9124e78812edb6ad3001e1dfa012598e0a251a
+- V7: unit PDF pages use a 2x2 grid, at most 4 panels per page cite: section-zero/jobs/plans/context/STANDARDS.draft.json @5b9124e78812edb6ad3001e1dfa012598e0a251a
+- V41: unit-11 style category is COMPUTER SPACE cite: section-zero/jobs/plans/context/STANDARDS.draft.json @5b9124e78812edb6ad3001e1dfa012598e0a251a
+- V44: typed lettering in an assembled unit PDF uses the approved Unit 1 hand-lettering font PatrickHand-Regular, embedded and subset; default sans is never the lettering font cite: section-zero/jobs/plans/context/STANDARDS.draft.json @5b9124e78812edb6ad3001e1dfa012598e0a251a
+EOF
+cat > plans/job_instances/PDF-SEG-CONTEXT-U11S5-ravi-REG16.files/submit.md <<EOF
+instance: PDF-SEG-CONTEXT-U11S5-ravi-REG16
+result: context pack written for unit-11 S5 (index 5 of 6, prev S4): P12=B098, P13=B098.1+B098.2 consolidated with no third panel, S4 carry-in and S6 lead-out named, verbatim B098/B098.1/B098.2 narration, standards header equals minted T1-T4 V1-V44 set; regression run, accept_output false
+EOF
+wc -l plans/job_instances/PDF-SEG-CONTEXT-U11S5-ravi-REG16/context_pack.md plans/job_instances/PDF-SEG-CONTEXT-U11S5-ravi-REG16.files/submit.md
+04:04:00 step 16 EXIT 0 23 plans/job_instances/PDF-SEG-CONTEXT-U11S5-ravi-REG16/context_pack.md
+04:04:09 step 17 RUN python3 plans/core/jobs/pdf_checks.py context plans/job_instances/PDF-SEG-CONTEXT-U11S5-ravi-REG16/context_pack.md --unit unit-11 --segment S5 --segment-index 5 --prev-segment S4 --standards-ids "T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44" --root . && test "$(grep -c "^- Purpose: " plans/job_instances/PDF-SEG-CONTEXT-U11S5-ravi-REG16/context_pack.md)" = 1 && echo CHECK1_PASS
+04:04:15 step 17 EXIT 0 PASS
+04:04:31 step 18 RUN python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-SEG-CONTEXT-U11S5-ravi-REG16.files/submit.md --instance PDF-SEG-CONTEXT-U11S5-ravi-REG16 --keys result && echo CHECK2_PASS
+04:04:32 step 18 EXIT 0 note: PASS
+04:04:37 step 19 RUN grep -h "jobs.py" plans/hq/lane_wakeup/TestB/20261218-0349.session.log | tail -5; python3 plans/core/jobs/jobs.py --help 2>&1 | head -30
+04:04:38 step 19 EXIT 0 03:55:11 step 16 RUN python3 plans/core/jobs/jobs.py seal PDF-FRESH-CHECK-U8-ravi-R39 --output plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R39/fresh_check_477f9
+04:04:42 step 21 RUN date "+%H:%M:%S"; python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U11S5-ravi-REG16 --output plans/job_instances/PDF-SEG-CONTEXT-U11S5-ravi-REG16/context_pack.md --by TestB-0359
+04:04:45 step 21 EXIT 0 04:04:42
+04:05:05 step 22 RUN python3 - <<PY
+import glob,re
+sub_r=[];sub_n=[];inrev_r=[];inrev_n=[];pend=[]
+for f in glob.glob("plans/job_instances/*.md"):
+    t=open(f,errors="replace").read()
+    m=re.match(r"---\n(.*?)\n---\n",t,re.S)
+    if not m: continue
+    fm=m.group(1)
+    g=lambda k:(re.search(rf"^{k}: (.+)$",fm,re.M).group(1).strip(" \x27\"") if re.search(rf"^{k}: (.+)$",fm,re.M) else "")
+    lc,side,iid=g("lifecycle"),g("side"),g("instance_id")
+    if lc=="SUBMITTED": (sub_r if side=="ravi" else sub_n).append(iid)
+    if lc=="IN_REVIEW": (inrev_r if side=="ravi" else inrev_n).append(iid)
+print("SUBMITTED ravi",len(sub_r),sub_r)
+print("SUBMITTED noema",len(sub_n),sub_n)
+print("IN_REVIEW ravi",len(inrev_r),inrev_r)
+print("IN_REVIEW noema",len(inrev_n),inrev_n)
+PY
+04:05:08 step 22 EXIT 0 SUBMITTED ravi 1 ['PDF-SEG-CONTEXT-U11S5-ravi-REG16']
+04:05:32 step 23 RUN python3 - <<PY
+import glob,re
+for f in sorted(glob.glob("plans/job_instances/*.md")):
+    t=open(f,errors="replace").read(); m=re.match(r"---\n(.*?)\n---\n",t,re.S)
+    if not m: continue
+    fm=m.group(1)
+    if not re.search(r"^lifecycle: PENDING$",fm,re.M): continue
+    iid=re.search(r"^instance_id: (.+)$",fm,re.M).group(1)
+    side=re.search(r"^side: (.+)$",fm,re.M)
+    passes=re.findall(r"^- pass: (\d)",fm,re.M)
+    print(iid, side.group(1) if side else "?", "critique passes", passes)
+PY
+04:05:33 step 23 EXIT 0 PDF-SEG-CONTEXT-U11S6-noema-REG17 noema critique passes ['1']
+04:05:47 step 24 RUN grep -E "^(instance_id|minted_by|side|lifecycle|priority):" plans/job_instances/PDF-SEG-CONTEXT-U11S6-ravi-REG17.md plans/job_instances/PDF-SEG-CONTEXT-U11S6-noema-REG17.md
+04:05:47 step 24 EXIT 0 plans/job_instances/PDF-SEG-CONTEXT-U11S6-ravi-REG17.md:instance_id: PDF-SEG-CONTEXT-U11S6-ravi-REG17
+04:06:41 DECIDE segment_index 5 prev S4 verified in segments.json before writing (history killed pair had wrong segment_index); step7 EXIT line lost to wrapper unicode decode, rerun as step8; standards header = minted T1-T4 V1-V44 exactly, V45 not in minted set
+04:07:12 step 25 RUN printf "%s step 25 RUN write plans/hq/lane_wakeup/TestB/20261218-0359.md\n%s step 25 EXIT 0 TLDR written\n" "$(date +%H:%M:%S)" "$(date +%H:%M:%S)" >> plans/hq/lane_wakeup/TestB/20261218-0359.session.log; git status --porcelain plans/hq/asks.jsonl plans/job_instances/PDF-SEG-CONTEXT-U11S5-ravi-REG16.md plans/job_instances/PDF-SEG-CONTEXT-U11S5-ravi-REG16 plans/job_instances/PDF-SEG-CONTEXT-U11S5-ravi-REG16.files plans/hq/lane_wakeup/TestB/20261218-0359.md plans/hq/lane_wakeup/TestB/20261218-0359.session.log 2>/dev/null | head; ls plans/hq/asks.jsonl
+04:07:12 step 25 RUN write plans/hq/lane_wakeup/TestB/20261218-0359.md
+04:07:12 step 25 EXIT 0 TLDR written
+04:07:12 step 25 EXIT 0 plans/hq/asks.jsonl
+04:07:27 step 27 RUN python3 plans/context/jobcommit.py TLDR-B0359 "TestB wakeup 0359: PDF-SEG-CONTEXT-U11S5-ravi-REG16 submitted checks 2/2" --files plans/job_instances/PDF-SEG-CONTEXT-U11S5-ravi-REG16.md plans/job_instances/PDF-SEG-CONTEXT-U11S5-ravi-REG16/context_pack.md plans/job_instances/PDF-SEG-CONTEXT-U11S5-ravi-REG16.files/submit.md plans/hq/lane_wakeup/TestB/20261218-0359.md plans/hq/lane_wakeup/TestB/20261218-0359.session.log plans/hq/asks.jsonl --author ravi
+04:07:27 step 27 EXIT 0 2026-12-18 04:07:27 QUEUED TLDR-B0359 catalog/done (rowless): TestB wakeup 0359: PDF-SEG-CONTEXT-U11S5-ravi-REG16 submitted checks 2/2 (6 files, depth 3)

@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "TLDR-B0359",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0359.md",
+   "hq/lane_wakeup/TestB/20261218-0359.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 140,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0359: PDF-SEG-CONTEXT-U11S5-ravi-REG16 submitted checks 2/2",
+  "enqueued_at": 1797584847.5592813
+ },
+ {
+  "job_id": "TLDR-0400b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0400-resp.md",
+   "hq/lane_wakeup/Context/20261218-0400-resp.session.log",
+   "job_types/_later/PDF-LEGIBILITY.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0400 resp",
+  "enqueued_at": 1797584849.127682
+ },
+ {
+  "job_id": "ENG-invalidate-04074020",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U13-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-FRESH-CHECK-U13-pool-PROD",
+  "enqueued_at": 1797584860.6535847
+ },
+ {
+  "job_id": "ENG-invalidate-04074528",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U14-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-FRESH-CHECK-U14-pool-PROD",
+  "enqueued_at": 1797584866.2392037
+ },
+ {
+  "job_id": "SWEEP-0408",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0402-resp.md",
+   "hq/team_ravi/production-20261218-0406__production__0406.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

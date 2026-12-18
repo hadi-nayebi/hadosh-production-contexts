@@ -31,3 +31,5 @@ cross-review renders in git but absent local tree, render checks rerun on extrac
 pdftoppm zero-pads render-01..37 vs target render-1..37, renamed before checks | L×I=4
 Context 1822 caption_px is em height not cap height though aspect names cap-height floor, verdict unchanged repeat A-204 | L×I=4
 Context 1826 caption_px is em height not cap height though aspect names cap-height floor, verdict unchanged repeat A-204 | L×I=4
+unreadable fm scan | L×I=4
+- submit aspect label smallest-balloon vs minted reading-order aspect, checklist identical partner A-746 | L×I=4
