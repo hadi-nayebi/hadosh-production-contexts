@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U10-noema-R27
 type_version: 10
-lifecycle: CLAIMED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R27 PDF-RAISE10 v10 (accept_output false): third raise on unit-10 raised PDF plans/context/units/unit-10/unit-10-raise10-ravi-r24.pdf (sha256 cfd10812eec0b91598bc48cb50d7410f1d82e61bb29249cda704127019e63611,
   PatrickHand-only, produced by DONE PDF-RAISE10-U10-ravi-R24) honestly by >= min(pdf_raise_min 5, 79 - work) = 5 using consolidation plans/context/units/unit-10/consolidation-raise10-ravi-r24.json (gate
@@ -151,11 +151,11 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Forward-1321
-claimed_at: '2026-12-18T18:31:29+00:00'
-maker_run: ''
+claimed_by: noema-pipeline-next0985
+claimed_at: '2026-12-18T18:52:48+00:00'
+maker_run: noema-pipeline-next0985
 held_minutes: 0
-done_at: ''
+done_at: '2026-12-18T18:52:48+00:00'
 own_minutes: ''
 attempts: 0
 side: noema
@@ -217,9 +217,24 @@ history:
 - 2026-12-18T18:21:34+00:00 PLANNED->PENDING minted
 - 2026-12-18T18:29:07+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0965
 - 2026-12-18T18:31:29+00:00 CLAIMABLE->CLAIMED by Forward-1321
+- '2026-12-18T18:52:48+00:00 CLAIMED->CLAIMABLE Forward-1321 lane claim expired kill_at 2026-12-18T18:51:29+00:00 unsealed, prepared seal pipeline-next0970 verified rise 5.55, takeover noema-pipeline-next0985'
+- '2026-12-18T18:52:48+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0985 fresh head 066de698 scan 374 recent-round (1128 instances) movable Ravi seal 0, pair ravi SUBMITTED no side_review identical input, identical input not duplicated, skill injected-body verified, sources 8/8 oid exact fresh'
+- '2026-12-18T18:52:48+00:00 CLAIMED->RUNNING third raise unit-10 clock page-2 one-clock footers, comic page-3 style footers, frames page-6 source footers, cover withheld p1; rise 5.55'
+- '2026-12-18T18:52:48+00:00 RUNNING->SUBMITTED output plans/context/units/unit-10/unit-10-raise10-noema-r27.pdf pdf_sha 79f180a9c519787d816af0ea616a8b7374dace978006a93e1338dcc3e3d2af9f score_rise 5.55 checks maker/score/changes/note PASS locally (maker checker fixed f3780ed8) renders read cold sole PatrickHand-Regular'
+- '2026-12-18T18:52:48+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0985-review non-maker sample 5 claims 0 wrong renders viewed cold pair ravi-R27 SUBMITTED no side_review identical input, score_rise 5.55 recomputed clock 0.75->0.93 comic 0.75->0.93 frames 0.89->0.96, pdf_sha bound sole PatrickHand-Regular cover withheld, skill injected-body verified'
+side_review:
+  by: noema-pipeline-next0985-review
+  verdict: 'yes'
+  evidence: sample 5 claims 0 wrong renders viewed cold pair ravi-R27 SUBMITTED no side_review identical input_sha, score_rise 5.55 recomputed clock 0.75->0.93 comic 0.75->0.93 frames 0.89->0.96 work 72.1->77.65, pdf_sha 79f180a9c519787d816af0ea616a8b7374dace978006a93e1338dcc3e3d2af9f bound sole PatrickHand-Regular embedded subset cover score withheld footers legible below plates, skill_sha a3dd52ee injected-body verified recomputed equal both copies
+  at: '2026-12-18T18:52:48+00:00'
+side_reviews:
+- by: noema-pipeline-next0985-review
+  verdict: 'yes'
+  at: '2026-12-18T18:52:48+00:00'
 held_since: ''
 claimed_head: f8dda01c679fd1c2698a0f0bdb9f8f914ad23712
-kill_at: '2026-12-18T18:51:29+00:00'
+kill_at: '2026-12-18T19:12:48+00:00'
+seal_output: plans/context/units/unit-10/unit-10-raise10-noema-r27.pdf
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
