@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-P2101",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2101.md",
+   "hq/lane_wakeup/Production/20261217-2101.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 2101 picked none cross-review REG6-R owed",
+  "enqueued_at": 1797559376.8392355
+ },
+ {
+  "job_id": "TLDR-B2059",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-2059.md",
+   "hq/lane_wakeup/TestB/20261217-2059.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2059 cross-review OPS-LANE-RESPOND-noema-R8 checks 1/4",
+  "enqueued_at": 1797559390.8727021
+ },
+ {
+  "job_id": "SWEEP-2104",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/lane_wakeup/Production/20261217-2058-resp.md",
+   "hq/team_ravi/context-20261217-2101__context__2101.md",
+   "hq/team_ravi/production-20261217-2101__production__2101.md"
+  ],
+  "deletes": [],
+  "lines_added": 81,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

@@ -1,0 +1,17 @@
+session_id: 06c0f068-59be-4c29-b372-d38169bea006
+20:59:25 step 1 RUN date; ls TestB lane files; read OPS-LANE-WAKEUP v15 + prev TLDR 2055; read plans/AGENTS.md + job_types/AGENTS.md
+20:59:53 step 1 EXIT 0 stamp 20261217-2059, prev 2055 TLDR+resp present
+20:59:53 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs in repo mirror
+21:00:00 step 2 EXIT 0 fresh head 39e6a60ce271 batch 20:59:08
+21:00:00 step 3 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+21:00:10 step 3 EXIT 0 67 open asks repeated, lens growth
+21:00:31 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2059 --side ravi --claim
+21:00:39 step 4 EXIT 0 REVIEW OPS-LANE-RESPOND-noema-R8 cross-review fallback, resp-debt 2, kill-scan undecided 13, mint-on-empty 5 lead UNIT-PDF, SKIPPED 3 ravi IN_REVIEW labelled SUBMITTED
+21:00:39 step 5 RUN read instance fm + Forward TEST resp + report + ravi partner resp; jobs.py run-checks OPS-LANE-RESPOND-noema-R8
+21:01:00 step 5 EXIT 1 check response exit 1 lane-pair session_id mismatch ctx-w101634 vs noema-pipeline-next2300-respond-r8
+21:01:00 step 6 RUN sub-checks lane-pair/lesson_exit/resp_bind/side_review on R4 report + R8 resp; ls Forward 0615 pair
+21:01:31 step 6 EXIT 1 lane-pair 1, lesson 1 (exit none carries lesson), bind 1 (a4 unowned, comm lines missing), side_review 0; 0615-resp exists, objective never-responded false
+21:01:31 DECIDE cross-review evidence is verdict-no: sealed resp fails own checks, worker does not stamp, agent stamps; register A-567 NOEMA, repeat A-400
+21:01:31 step 7 RUN asks.py add NOEMA truth C407 (R8 seal checks) --job sz-testb-lane-tldr
+21:02:00 step 7 EXIT 0 A-567
+21:02:29 step 8 RUN write TLDR 20261217-2059.md + session log; jobcommit TLDR-B2059 --files TLDR session.log asks.jsonl --author ravi

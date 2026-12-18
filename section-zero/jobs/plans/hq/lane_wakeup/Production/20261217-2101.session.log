@@ -1,0 +1,16 @@
+session_id: prod-worker-20261217-2101-a7f3
+21:01:18 step 1 RUN read OPS-LANE-WAKEUP v15 + ls Production lane files
+21:01:18 step 1 EXIT 0 type read, prev 2058 present
+21:01:30 step 2 RUN cat 2058 TLDR + ls resp + git fetch depth1500
+21:01:35 step 2 EXIT 0 resp present; fetch shallow-file race, retried
+21:01:40 step 3 RUN git fetch retry + asks seen/open/lens
+21:01:52 step 3 EXIT 0 fetch f9461f1c; seen ok; open 47; lens communication
+21:01:56 step 4 RUN lane_wake --lane Production --worker Production-2101 --side ravi --run-kind production --claim
+21:02:02 step 4 EXIT 4 NONE claimable, skipped noema R8/R7, review instead PDF-ASSEMBLE-U6-noema-REG6-R, kill-scan 14, blocked own 2
+21:02:05 step 5 RUN front-matter scan SUBMITTED/IN_REVIEW/BLOCKED/CLAIMABLE + REG6-R head
+21:02:06 step 5 EXIT 0 SUBMITTED 1 REG6-R, IN_REVIEW 3 ravi, CLAIMABLE UNIT-PDF-U6-ravi-R2 test
+21:02:10 step 6 RUN head PIPELINE + cat 2058 resp + UNIT-PDF fields
+21:02:20 step 6 EXIT 0 PIPELINE 20:28:06Z queued production 0 stars 38/505 stale; resp paired
+DECIDE picked none caught up, no MINT ask (Hadi 19:00), capacity to cross-review REG6-R
+21:02:40 step 7 RUN write TLDR 20261217-2101.md + session log
+21:02:40 step 7 EXIT 0 written
