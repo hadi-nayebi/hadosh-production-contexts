@@ -1,0 +1,20 @@
+session_id: 1beed081-2332-4e6f-8cac-bd96e9203985
+20:51:30 step 1 RUN date; mkdir lane dir; git fetch muse/sz-jobs in repo
+20:51:33 step 1 EXIT 0 fresh head 3f3d7820d batch 20:50:43
+20:51:40 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md (v15)
+20:51:40 step 2 EXIT 0 read worker steps, TLDR shape, resp-debt rule
+20:52:07 step 3 RUN asks seen/open/lens + previous TLDR 2044 read
+20:52:07 step 3 EXIT 0 58 open asks repeated, lens truth, prev resp present
+20:52:07 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2051 --side ravi --claim
+20:52:45 step 4 EXIT 0 REVIEW PDF-SEG-IMAGE-U9S5-noema-REG11 cross-review fallback, resp-debt 2
+20:52:45 step 5 RUN jobs.py run-checks PDF-SEG-IMAGE-U9S5-noema-REG11; partner/draft/transcript compare
+20:54:09 step 5 EXIT 0 run-checks 4/4 GREEN; partner pages diff bold-only; transcript B086.6 verbatim; image_sha matches
+20:54:09 step 6 RUN view P12.png plate; diff pages.json pair; grep skill bold floor
+20:54:09 step 6 EXIT 0 glossy cinematic calculator plate blank cards arrows warm foreground, no baked text; bold 3/balloon noema vs 1 ravi
+20:54:09 step 7 RUN lifecycle of 4 SKIPPED ravi copies; input_sha both copies
+20:54:09 step 7 EXIT 0 all 4 IN_REVIEW not SUBMITTED; input_sha 1748af67 identical
+20:54:09 DECIDE stamp recommendation yes for agent: checks/lettering/composition pass, bold+cohesion are unpinned-craft repeats A-558/A-536 not a maker reject; worker does not stamp
+20:54:09 step 8 RUN asks open parse to warn line; write TLDR 20261217-2051.md
+20:54:18 step 8 EXIT 0 TLDR written, 67 open asks on warn line
+20:54:18 step 9 RUN python3 plans/context/jobcommit.py TLDR-B2051 cross-review SEG-IMAGE U9S5 REG11 --files TLDR session.log --author ravi
+20:54:18 step 9 EXIT 0 jobcommit TLDR-B2051

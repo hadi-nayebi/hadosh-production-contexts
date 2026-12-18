@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "ENG-review-01540203",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U14S4-noema-REG15.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-CONTEXT-U14S4-noema-REG15",
+  "enqueued_at": 1797558843.6466599
+ },
+ {
+  "job_id": "ENG-review-01540406",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U9S5-noema-REG11.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-IMAGE-U9S5-noema-REG11",
+  "enqueued_at": 1797558845.6675792
+ },
+ {
+  "job_id": "TLDR-B2051",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-2051.md",
+   "hq/lane_wakeup/TestB/20261217-2051.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 2051 cross-review PDF-SEG-IMAGE-U9S5-noema-REG11 checks 4/4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2051 cross-review PDF-SEG-IMAGE-U9S5-noema-REG11 checks 4/4 session count fix",
+  "enqueued_at": 1797558858.528716
+ },
+ {
+  "job_id": "SWEEP-2055",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261217-2052__context__2052.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

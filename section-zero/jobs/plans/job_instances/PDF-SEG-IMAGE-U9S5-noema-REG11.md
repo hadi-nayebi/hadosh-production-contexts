@@ -103,7 +103,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U9S5-noema-REG11
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG11 (graduated PDF-SEG-IMAGE re-tested at the current type version v12; run_kind test, no star, accept_output false, test output not accepted into production; a FAIL reopens
   the type as a proposal to Noema). Input: unit-09 S5, single panel P12 (beat B086.6) from DONE PDF-SEG-DRAFT-U9S5-ravi-PROD and the DONE production plate PDF-PANEL-IMAGE-U9S5P12-noema-PROD; the only earlier
@@ -177,13 +177,16 @@ critique:
   by: ravi-tldr2016b
   at: '2026-12-18T01:26:59+00:00'
   verdict: clean
-  note: 'pass1 minting side (critiqued twice: mint_critique audit p0 clean + manual pair read): clean remint of D19-flagged pair after TLDR-2016b mint skill-pin gate; skill_path+skill_sha b7a9d751 pinned at mint, equal both copies; pair input_sha 748af676 identical; source pins rehashed at clone, deps DONE producers, targets side-disjoint, minted_by ravi, accept_output false. Pass 2 owed by noema.'
+  note: 'pass1 minting side (critiqued twice: mint_critique audit p0 clean + manual pair read): clean remint of D19-flagged pair after TLDR-2016b mint skill-pin gate; skill_path+skill_sha b7a9d751 pinned
+    at mint, equal both copies; pair input_sha 748af676 identical; source pins rehashed at clone, deps DONE producers, targets side-disjoint, minted_by ravi, accept_output false. Pass 2 owed by noema.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next2235
   at: '2026-12-18T01:41:07+00:00'
   verdict: clean
-  note: 'pass2 noema targeted clean: SEG-IMAGE U9S5 REG11 pair pri15; pair identical input_sha 1748af67, equal non-empty skill_sha 4b7a9d751534 verified sha256 of landed skill file plans/job_types/_skills/PDF-SEG-IMAGE.skill.md both copies D19 satisfied; source pins 5/5 exact fresh (draft P12, panel plate+provenance, transcript, standards), deps SEG-DRAFT-U9S5-ravi-PROD + PANEL-IMAGE-U9S5P12-noema-PROD DONE, draft panels [P12], targets side-disjoint, type v12, accept_output false, pass1 clean both, no MISSING; inputs ready'
+  note: 'pass2 noema targeted clean: SEG-IMAGE U9S5 REG11 pair pri15; pair identical input_sha 1748af67, equal non-empty skill_sha 4b7a9d751534 verified sha256 of landed skill file plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
+    both copies D19 satisfied; source pins 5/5 exact fresh (draft P12, panel plate+provenance, transcript, standards), deps SEG-DRAFT-U9S5-ravi-PROD + PANEL-IMAGE-U9S5P12-noema-PROD DONE, draft panels [P12],
+    targets side-disjoint, type v12, accept_output false, pass1 clean both, no MISSING; inputs ready'
   side: noema
 history:
 - 2026-12-18T01:24:41+00:00 PLANNED->PENDING minted
@@ -191,7 +194,16 @@ history:
 - 2026-12-18T01:50:06+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next2250
 - 2026-12-18T01:50:06+00:00 CLAIMED->RUNNING
 - 2026-12-18T01:50:06+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-IMAGE-U9S5-noema-REG11/pages.json
+- 2026-12-18T01:54:04+00:00 SUBMITTED->IN_REVIEW by ravi-Production-agent
+- 2026-12-18T01:54:04+00:00 IN_REVIEW->DONE
 seal_output: plans/job_instances/PDF-SEG-IMAGE-U9S5-noema-REG11/pages.json
+reviewed_at: '2026-12-18T01:54:04+00:00'
+review_wait_minutes: 4.0
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: cross-review checks pass
+  at: '2026-12-18T01:54:04+00:00'
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

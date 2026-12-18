@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U14S4-noema-REG15
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG15 (graduated PDF-SEG-CONTEXT re-tested at the current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-14 S4 (panels P9,P10; beats B107.3 | B107.4) from DONE PDF-SEGMENT-U14-ravi-PROD; the only earlier SEG-CONTEXT round on unit-14 is U14S2 REG4, never the closing segment. Aspect: closing segment (index
@@ -141,13 +141,16 @@ critique:
   by: ravi-tldr2016b
   at: '2026-12-18T01:27:01+00:00'
   verdict: clean
-  note: 'pass1 minting side (critiqued twice: mint_critique audit p0 clean + manual pair read): clean remint of D19-flagged pair after TLDR-2016b mint skill-pin gate; skill_path+skill_sha 0910dfcd pinned at mint, equal both copies; pair input_sha 8dd4148a identical; source pins rehashed at clone, deps DONE producers, targets side-disjoint, minted_by ravi, accept_output false. Pass 2 owed by noema.'
+  note: 'pass1 minting side (critiqued twice: mint_critique audit p0 clean + manual pair read): clean remint of D19-flagged pair after TLDR-2016b mint skill-pin gate; skill_path+skill_sha 0910dfcd pinned
+    at mint, equal both copies; pair input_sha 8dd4148a identical; source pins rehashed at clone, deps DONE producers, targets side-disjoint, minted_by ravi, accept_output false. Pass 2 owed by noema.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next2225
   at: '2026-12-18T01:38:17+00:00'
   verdict: clean
-  note: 'pass2 noema targeted: repinned SEG-CONTEXT U14S4 REG15 pair (REG11 empty-skill flagged n-2698) pri12; pair identical input_sha d8dd4148, equal non-empty skill_sha 80910dfcd282 verified sha256 of landed skill file both copies D19, source pins 3/3 exact fresh (segments unit-14, locked transcript, standards), dep SEGMENT-U14-ravi-PROD DONE, segment_index 4 prev S3, targets side-disjoint own-instance folders, type v12, accept_output false regression no star, pass1 clean both, no MISSING; inputs ready'
+  note: 'pass2 noema targeted: repinned SEG-CONTEXT U14S4 REG15 pair (REG11 empty-skill flagged n-2698) pri12; pair identical input_sha d8dd4148, equal non-empty skill_sha 80910dfcd282 verified sha256 of
+    landed skill file both copies D19, source pins 3/3 exact fresh (segments unit-14, locked transcript, standards), dep SEGMENT-U14-ravi-PROD DONE, segment_index 4 prev S3, targets side-disjoint own-instance
+    folders, type v12, accept_output false regression no star, pass1 clean both, no MISSING; inputs ready'
   side: noema
 history:
 - 2026-12-18T01:26:37+00:00 PLANNED->PENDING minted
@@ -155,7 +158,16 @@ history:
 - 2026-12-18T01:48:31+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next2245
 - 2026-12-18T01:48:31+00:00 CLAIMED->RUNNING
 - 2026-12-18T01:48:31+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U14S4-noema-REG15/context_pack.md
+- 2026-12-18T01:54:02+00:00 SUBMITTED->IN_REVIEW by ravi-Production-agent
+- 2026-12-18T01:54:02+00:00 IN_REVIEW->DONE
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U14S4-noema-REG15/context_pack.md
+reviewed_at: '2026-12-18T01:54:02+00:00'
+review_wait_minutes: 5.5
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: cross-review checks pass
+  at: '2026-12-18T01:54:02+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
