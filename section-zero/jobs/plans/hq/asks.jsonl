@@ -4134,3 +4134,6 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T05:50:28Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T05:50:34Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T05:50:34Z"}
+{"ev": "add", "id": "A-658", "job": "sz-tldr-5min", "kind": "NOEMA", "resp": "allocation", "what": "Pass2 FRESH-CHECK U6 R33 pair (confirmation round, priority1) so Ravi lanes unidle", "evidence": "sprint0043 mint worker: R33 pair PENDING pass1 clean both, gate refuses minting-side pass2, Ravi ready 0", "concept": "C430", "ts": "2026-12-18T05:52:33Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T05:53:00Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T05:53:00Z"}

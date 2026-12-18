@@ -1,5 +1,4 @@
 ---
-
 type_id: OPS-LANE-RESPOND
 title: Side-chat agent reviews every job its wakeup job did, acts, and communicates
 group: ops
@@ -75,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R13
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R13 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered TestB wakeup report (picked-none shape: lane_wake exit 4, nothing claimable, mint-on-empty refused by backlog
   freeze; two actions; never responded, no -resp beside it, worker session log present) (report plans/hq/lane_wakeup/TestB/20261217-0713.md, written by the TestB lane wakeup cron, no producing instance);
@@ -107,13 +106,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-0050
+claimed_at: '2026-12-18T05:50:52+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T05:52:59+00:00'
+own_minutes: 2.1
 attempts: 1
 side: noema
 run_kind: test
@@ -147,13 +146,22 @@ critique:
     no MISSING placeholder; inputs ready'
   side: noema
 history:
-- '2026-12-17T21:41:38+00:00 PLANNED->PENDING minted'
-- '2026-12-17T22:05:25+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1701'
-- '2026-12-17T22:42:40+00:00 CLAIMABLE->CLAIMED by Learning-1727'
-- '2026-12-18T02:16:58+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next2325 past kill_at 2026-12-17T23:02:40+00:00, no seal; cause: claimer Learning-1727 wake ended without seal inside kill window; change: reactivate next unit attempts+1 claim fields cleared, different worker claims oldest-ready, never merge partial'
-- '2026-12-18T05:20:45+00:00 KILLED->CLAIMABLE inputs ready reactivate attempts+1 inputs unchanged identical input_sha pair OPS-LANE-RESPOND-ravi-R13 DONE; cause prior claim expired no seal, change fresh lane claim'
-claimed_head: 4c8016c3da709d92b1ec5d107b385d0152fed012
-kill_at: ''
+- 2026-12-17T21:41:38+00:00 PLANNED->PENDING minted
+- 2026-12-17T22:05:25+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1701
+- 2026-12-17T22:42:40+00:00 CLAIMABLE->CLAIMED by Learning-1727
+- '2026-12-18T02:16:58+00:00 CLAIMED->KILLED kill-scan noema-pipeline-next2325 past kill_at 2026-12-17T23:02:40+00:00, no seal; cause: claimer Learning-1727 wake ended without seal inside kill window; change:
+  reactivate next unit attempts+1 claim fields cleared, different worker claims oldest-ready, never merge partial'
+- 2026-12-18T05:20:45+00:00 KILLED->CLAIMABLE inputs ready reactivate attempts+1 inputs unchanged identical input_sha pair OPS-LANE-RESPOND-ravi-R13 DONE; cause prior claim expired no seal, change fresh
+  lane claim
+- 2026-12-18T05:50:52+00:00 CLAIMABLE->CLAIMED by Context-0050
+- 2026-12-18T05:52:59+00:00 CLAIMED->RUNNING
+- 2026-12-18T05:52:59+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-RESPOND-noema-R13-resp.md
+kill_at: '2026-12-18T06:10:52+00:00'
+run_by_other_side: ravi-Context after 30m claim deadline
+paired_makers:
+- Context
+- TestB
+seal_output: plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-RESPOND-noema-R13-resp.md
 ---
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
 

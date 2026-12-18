@@ -1,0 +1,103 @@
+[
+ {
+  "job_id": "TLDR-0039b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0039 resp RAISE10 U10 R8 DONE",
+  "enqueued_at": 1797572673.2411132
+ },
+ {
+  "job_id": "TLDR-0043a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U6-ravi-R33.md",
+   "job_types/_claims/locks/PDF-FRESH-CHECK.fix.v13.lock"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: blocked-clear: PDF-ASSEMBLE-U11-ravi-PUSH80 unknown lifecycle PUSH80-BUILT -> DONE (recorded cross-review yes, GAPS-0036 repair)"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint PDF-FRESH-CHECK U6 R33 D19 confirmation pair pass1 clean",
+  "enqueued_at": 1797572931.1598308
+ },
+ {
+  "job_id": "CLAIM-Production-0050",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R12.md",
+   "hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R12-resp.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim OPS-LANE-RESPOND-noema-R12 by Production-0050 before work",
+  "enqueued_at": 1797573046.8428257
+ },
+ {
+  "job_id": "CLAIM-Context-0050",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R13.md",
+   "hq/lane_wakeup/TestB/TEST-OPS-LANE-RESPOND-noema-R13-resp.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim OPS-LANE-RESPOND-noema-R13 by Context-0050 before work",
+  "enqueued_at": 1797573054.429959
+ },
+ {
+  "job_id": "ENG-critique-05512663",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U6-ravi-R33.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-FRESH-CHECK-U6-ravi-R33",
+  "enqueued_at": 1797573087.1013207
+ },
+ {
+  "job_id": "SWEEP-0053",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0050__context__0050.md",
+   "hq/team_ravi/testb-20261218-0050__testb__0050.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
