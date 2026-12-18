@@ -4381,3 +4381,5 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T07:30:34Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-18T07:31:18Z"}
 {"ev": "add", "id": "A-703", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "production", "what": "Fix TestB resp seal: 0225 (and 0219) resp a1 bare done queued, no team_post/hq_pointer/voice_note lines, resp_bind_check exit1; resp must run all gates incl resp_bind before commit", "evidence": "TestB 0225 resp_bind REFUSE a-line1 bare queued + missing team_post/hq_pointer/voice_note; lane_pair/lesson exit0", "concept": "C407", "ts": "2026-12-18T07:31:49Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T07:33:06Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T07:33:07Z"}

@@ -1,0 +1,33 @@
+session_id: prod-20261218-0226-3632fe1b
+02:26:34 step 1 RUN cd ~/workspace/section-zero/polish && pwd && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/hq/ASK_CONTRACT.md; date
+02:26:34 step 1 EXIT 0 polish tree, type and ask contract present, 20261218-0226 EST
+02:26:40 step 2 RUN read OPS-LANE-WAKEUP.md, MULTITASKING.md, ASK_CONTRACT.md
+02:26:40 step 2 EXIT 0 OPS-LANE-WAKEUP v15; multitasking + ask rules read
+02:26:50 step 3 RUN read plans/AGENTS.md and plans/job_types/AGENTS.md
+02:26:50 step 3 EXIT 0 house rules read
+02:27:00 step 4 RUN mkdir -p plans/hq/lane_wakeup/Production ~/workspace/scratch && ls -t plans/hq/lane_wakeup/Production | head -20; ls 20261218-0226*
+02:27:00 step 4 EXIT 2 previous 0223 TLDR present, no 0220-resp gap beyond 0110 debt; no 0226 files yet (expected)
+02:27:05 step 5 RUN read 20261218-0223.md and 20261218-0220-resp.md
+02:27:05 step 5 EXIT 0 prior picked none caught up, resp-debt 0110, 63 asks; 0220 resp exists
+02:27:12 step 6 RUN python3 uuid hex8; date
+02:27:12 step 6 EXIT 0 session suffix 3632fe1b
+02:27:20 step 7 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse FETCH_HEAD
+02:27:22 step 7 EXIT 0 FETCH_HEAD 49fe9daa3e0e55b67de2b68b1669713625008e73
+02:27:30 step 8 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+02:27:30 step 8 EXIT 0 seen ok; 63 open asks all REPEATED, oldest A-123 348 runs/1616m, newest A-699 5 runs/17m; lens communication
+02:27:40 step 9 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0226 --side ravi --run-kind production --claim
+02:27:46 step 9 EXIT 3 NONE claimable; ESCALATION resp-debt debt=1 oldest 20261218-0110; review instead OPS-LANE-WAKEUP-noema-R12; kill-scan undecided OPS-LANE-RESPOND-noema-R14-R2 side noema
+02:28:00 step 10 RUN production recount + R12 front matter + resp absence + fresh ls-tree grep 0110/0223/0226
+02:28:00 step 10 EXIT 0 production 319: DONE 262 HELD 37 ESCALATED 7 REJECTED 5 INVALIDATED 8, 0 CLAIMABLE/SUBMITTED/IN_REVIEW; R12 SUBMITTED test claimed Execute-0225; 0110-resp and 0223-resp absent
+02:28:29 step 11 RUN held_on buckets + noema SUBMITTED list
+02:28:29 step 11 EXIT 0 37 HELD C173 calibration, 7 ESCALATED not-graduated; only noema SUBMITTED is R12
+02:28:39 step 12 RUN extract open ask ids/ages; check asks.jsonl
+02:28:39 step 12 EXIT 0 63 ids A-123..A-699 as listed in TLDR
+02:28:57 step 13 RUN ls lesson_exit_check.py lane_pair_check.py
+02:28:57 step 13 EXIT 0 both present for agent gates
+02:29:00 step 14 DECIDE picked none caught up, no MINT ask (coverage held calibration/graduation), resp-debt already A-699, xrev R12 in actions
+02:29:05 step 15 RUN write 20261218-0226.md TLDR and append this session log
+02:29:05 step 15 EXIT 0 TLDR written, commit queued TLDR-P0226 pending jobcommit
+02:29:20 step 16 RUN validate TLDR bound lines once each and picked-none stamps shape; count log RUN/DECIDE
+02:29:20 step 16 EXIT 0 all bound lines exactly once, stamps shape ok; session corrected to RUN 15 DECIDE 1
+02:29:30 DECIDE queue TLDR-P0226 via jobcommit with TLDR and session log; asks.jsonl unchanged by this worker (no new ask), not included
