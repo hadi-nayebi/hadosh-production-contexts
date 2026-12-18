@@ -6058,3 +6058,20 @@
 {"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T19:15:27Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-18T19:15:28Z"}
 {"ev": "add", "id": "A-975", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main blocks cite pending/no r-note 4x this window (LIAISON 13:46, SPRINT 13:46, minute-fix 14:03, panel 14:11); cite post-delivery r-id naming job; n-2957 unanswered", "evidence": "main chat seq135582/135578 pending worker note, seq135900/136083 no noema citation; r-2260/r-2261 cited OK manifesto/dashboard; n-2957 14:09 no r-note names it, r-2262 answers n-2952..2956 only", "concept": "C266", "ts": "2026-12-18T19:15:56Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T19:16:30Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T19:16:30Z"}
+{"ev": "add", "id": "A-976", "job": "sz-prod-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "record critique pass2 (non-minting side) on PDF-RAISE10-U6 R28 pair so CONFIRMATION lane-pair runs and PDF-RAISE10 graduation 9/101 unblocks; picker duplicate critique assignment is already-open A-380", "evidence": "Production 1414 lane_wake exit5 critique pass1 ravi-R28, audit p0 clean, 12/12 pins match, record refused already recorded 19:15Z by ravi-A972-mint; both R28 PENDING minted_by ravi; production DONE266 HELD37 claimable0", "concept": "C320", "ts": "2026-12-18T19:16:47Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T19:18:03Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-18T19:18:04Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T19:18:15Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T19:18:16Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T19:18:30Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T19:18:30Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T19:18:31Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T19:18:31Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T19:20:30Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T19:20:30Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T19:20:36Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T19:20:36Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T19:21:15Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T19:21:15Z"}

@@ -1,0 +1,14 @@
+session_id: testb-worker-20261218-1418-a7f3
+14:18:22 step 1 RUN git fetch + read prev TLDR/resp + asks seen/open/lens
+14:18:30 step 1 EXIT 0 fetch ok, prev 1414 submitted REG11, resp 1411 exists, 1414 resp debt pending
+14:18:30 step 2 RUN asks seen/open/lens
+14:18:37 step 2 EXIT 0 asks open counted, lens growth
+14:18:37 step 3 RUN lane_wake claim TestB
+14:18:56 step 3 EXIT 4 NONE claimable, 5 UNIT-PDF lead-only, REG11 pair skipped
+14:18:56 step 4 RUN owed reviews scan SUBMITTED/IN_REVIEW + pass2 pending
+14:19:05 step 4 EXIT 0 ravi REG11 IN_REVIEW (xrev noema), noema REG11 CLAIMABLE hers, 1414-resp exists, no TestB owed stamps
+14:19:27 DECIDE picked-none TLDR, reprint repeat A-921/A-37 not reworded, no new ask
+14:19:27 step 5 RUN write TLDR 20261218-1418.md
+14:19:27 step 5 EXIT 0 TLDR written
+14:19:27 step 6 RUN jobcommit TLDR-B1418
+14:19:36 step 6 EXIT 0 QUEUED TLDR-B1418 depth 12

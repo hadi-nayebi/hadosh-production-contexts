@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U6S1P1-ravi-REG11
+result: SUBMITTED plate P1-plate.png and byte-identical P1.png (1920x1080, draft_brief, counted_overlays [], no lettering), blank P1-mask.png, provenance full shas; viewed attempt 1 sealed: cosy wooden houseboat left with warm lit windows and grey patrol cutter right as solid 3D boats, hulls nearly touching near one point, exactly three plain unlabelled axes meeting at one glowing origin below them, dark computer-space void, calm empty top, one continuous scene, no text/letters/numbers/balloons/captions/inset boxes/collage split.

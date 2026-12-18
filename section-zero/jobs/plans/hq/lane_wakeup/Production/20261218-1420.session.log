@@ -1,0 +1,10 @@
+session_id: prod-worker-20261218-1420
+14:20:49 step 1 RUN git fetch origin muse/sz-jobs; read OPS-LANE-WAKEUP v15; asks seen/open/lens
+14:20:49 step 1 EXIT 0 fresh f7b077e17c; lens allocation; open asks 181+ REPEATED
+14:20:49 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1420 --side ravi --run-kind production --claim
+14:21:06 step 2 EXIT 4 NONE claimable skipped PDF-PANEL-IMAGE-U6S1P1-noema-REG11 side noema; resp-debt 3 oldest 0110
+14:21:06 step 3 RUN census production + R28 pair + open ask count
+14:21:29 step 3 EXIT 0 production DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted0 in_review0; R28 pair PENDING minted_by ravi pass2 owed Noema A-976; 1417-resp exit none
+14:21:29 DECIDE picked none caught up, no duplicate ask, lens allocation = R28 pass2/resp-debt already A-976/A-949
+14:21:29 step 4 RUN write TLDR + jobcommit TLDR-P1420
+14:21:29 step 4 EXIT 0 TLDR written

@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P1-ravi-REG11
 type_version: 13
-lifecycle: CLAIMED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION/quality round REG11 (graduated PDF-PANEL-IMAGE re-tested at current type v13, first v13 round; run_kind test, no star, accept_output false). Input: unit-06 S1 P1 brief + prompt from
   DONE PDF-SEG-DRAFT-U6S1-ravi-PROD (beat B057), identical both sides. Why now: PDF-FRESH-CHECK-U6 R49 pair DONE on raised PDF sha 10ad5e30f6e6 (done 0.462 ravi / 0.452 noema-R) fails P1 on both sides with
@@ -173,8 +173,8 @@ claimed_by: TestB-1414
 claimed_at: '2026-12-18T19:14:36+00:00'
 maker_run: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T19:16:59+00:00'
+own_minutes: 2.4
 attempts: 0
 side: ravi
 run_kind: test
@@ -255,9 +255,23 @@ history:
 - 2026-12-18T19:06:58+00:00 PLANNED->PENDING minted
 - 2026-12-18T19:12:40+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1010
 - 2026-12-18T19:14:36+00:00 CLAIMABLE->CLAIMED by TestB-1414
+- 2026-12-18T19:16:59+00:00 CLAIMED->RUNNING
+- 2026-12-18T19:16:59+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/P1.png
+- 2026-12-18T19:18:22+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 held_since: ''
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T19:34:36+00:00'
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/P1.png
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: checks 5/5; plate viewed 8/10 warm houseboat vs grey cutter three axes dark void no lettering
+  at: '2026-12-18T19:18:22+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-18T19:18:22+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

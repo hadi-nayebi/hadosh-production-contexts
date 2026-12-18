@@ -1,0 +1,14 @@
+session_id: testb-worker-20261218-1420-5975b4b4
+14:20:30 step 1 RUN git fetch fresh muse/sz-jobs + read OPS-LANE-WAKEUP + prev TLDR 1418
+14:20:30 step 1 EXIT 0 fetch ok f7b077e17c, prev picked none exit4
+14:20:37 step 2 RUN asks seen/open/lens --job sz-testb-lane-tldr
+14:20:37 step 2 EXIT 0 seen ok, open list printed (oldest A-37 age 581 runs), lens communication
+14:20:42 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1420 --side ravi --claim
+14:20:55 step 3 EXIT 4 NONE claimable, 5 UNIT-PDF lead-only, REG11 pair skipped
+14:20:55 step 4 RUN owed reviews scan SUBMITTED/IN_REVIEW + prev resp existence
+14:21:08 step 4 EXIT 0 no SUBMITTED instances, ravi REG11 IN_REVIEW (xrev noema), noema REG11 CLAIMABLE hers, 1418-resp exists, no TestB owed stamps
+14:21:08 DECIDE picked-none TLDR, reprint repeat A-921/A-37 not reworded, no new ask
+14:21:08 step 5 RUN write TLDR 20261218-1420.md
+14:21:08 step 5 EXIT 0 TLDR written
+14:21:08 step 6 RUN jobcommit TLDR-B1420
+14:21:15 step 6 EXIT 0 QUEUED TLDR-B1420 depth 16

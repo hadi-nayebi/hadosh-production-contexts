@@ -9,7 +9,7 @@ Exit 0 = queued, 1 = failed, 3 = claim lost (another owner holds the local claim
 30 = status-done flip under another lane's live review claim (row 46194), 31 = duplicate front-matter keys (row 48079),
 33 = --files path missing locally AND on muse/sz-jobs (refused by name, never silently dropped;
 a path missing locally but present on the branch queues as a deletion),
-34 = batch_gate mirror refusal (alloc pairing / duplicate id / rules 15-20),
+34 = batch_gate mirror refusal (alloc pairing / duplicate id / rules 15-21, 29),
 35 = lane TLDR claims submitted without the instance file in --files (seal would not land, Context 0508),
 37 = deletion of a live instance (fresh lifecycle CLAIMED/RUNNING/SUBMITTED/IN_REVIEW; W1DEL-1557a),
 38 = job_types/_reviews/*.md filename the review census grammar cannot parse (resp-v10, 2026-12-17),
@@ -1740,6 +1740,10 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
     # landed at the pinned blob or ride the same commit set (r-1330
     # guard, mirrored objquest28; this route also auto-adds unlanded
     # text pins in unlanded_pin_errors, the shared check refuses).
+    # 29 estimated_minutes (TLDR-1417g, Noema n-2957): an instance's
+    # estimate, when present, must be a bare positive integer -- the
+    # picker sorts the raw value, so soon/1.5/true/0/-5/'8' crash or
+    # distort pickup lane-wide; absent stays allowed (picker default).
     mirror_errs = []
     if bg is not None:
         _singleton_rels = {k[len('plans/'):] for k in bg.SINGLETONS}
@@ -1795,6 +1799,7 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
             _existing()
             mirror_errs += bg.pin_landed_errs(manifest, set(existing), _cmap,
                                               existing if isinstance(existing, dict) else (_remote_map_cache[0] or {}))
+            mirror_errs += bg.estimated_errs(manifest, set(existing), _cmap)
         mirror_errs = [e.replace(PRE, 'plans/') for e in mirror_errs]
     if not any(_INBOX_GATE_RX.match(r) or _LANE_RESP_GATE_RX.match(r)
                or r == 'hq/HQ.json' for r in rels):
@@ -2119,6 +2124,23 @@ def test_inbox_batch_gate():
     case('rule21: pin rides same commit ok', inbox_batch_gate_errors(
         ['job_instances/X-R8.md', _ref21], {}, [],
         {'job_instances/X-R8.md': _inst21, _ref21: 'REF body\n'}) == [])
+    # Rule 29 estimated_minutes mirror (TLDR-1417g, Noema n-2957):
+    # garbage estimates refused at enqueue on this route too; bare
+    # positive integer and absent allowed (batch_gate.estimated_errs).
+    def _est29(v):
+        return ('---\nlifecycle: PENDING\nrun_kind: test\nattempts: 0\n'
+                + ('' if v is None else f'estimated_minutes: {v}\n') + '---\n')
+    for _bad29 in ('soon', '1.5', 'true', '0', '-5', "'8'"):
+        case(f'rule29: estimated_minutes {_bad29} refused', any(
+            'rule 29' in e for e in inbox_batch_gate_errors(
+                ['job_instances/ZZPLANT29-R1.md'], set(), [],
+                {'job_instances/ZZPLANT29-R1.md': _est29(_bad29)})))
+    case('rule29: integer estimate ok', inbox_batch_gate_errors(
+        ['job_instances/ZZPLANT29-R1.md'], set(), [],
+        {'job_instances/ZZPLANT29-R1.md': _est29('8')}) == [])
+    case('rule29: absent estimate ok', inbox_batch_gate_errors(
+        ['job_instances/ZZPLANT29-R1.md'], set(), [],
+        {'job_instances/ZZPLANT29-R1.md': _est29(None)}) == [])
     case('non-numeric note exempt',
          inbox_batch_gate_errors(['hq/inbox_ravi/r-git-123.md'], set(), []) == [])
     resp = 'hq/lane_tldr/Context/20261216-9999-resp.md'

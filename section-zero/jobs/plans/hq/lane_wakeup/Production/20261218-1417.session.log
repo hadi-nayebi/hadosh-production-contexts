@@ -1,0 +1,13 @@
+session_id: prod1417-dd3dafe58df0
+14:18:07 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+14:18:15 step 1 EXIT 0 fresh head 43e4b4f1e312
+14:18:15 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+14:18:21 step 2 EXIT 0 seen ok, 181 open asks A-123..A-976, lens communication
+14:18:21 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1417 --side ravi --run-kind production --claim
+14:18:42 step 3 EXIT 4 NONE claimable, skipped noema REG11, resp-debt 3 oldest 0110
+14:18:42 step 4 RUN census production + reviews owed via grep front matter
+14:18:30 step 4 EXIT 0 production census DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted0 in_review0; R28 pair PENDING minted_by ravi
+14:19:00 step 5 RUN ls 1414/0110/0223/0446 + grep 1414-resp exit
+14:19:00 step 5 EXIT 0 1414-resp exists exit:none a1-a4 routed; resp-debt 0110/0223/0446 still no resp
+DECIDE picked none caught up, no new ask (A-949/A-976 already open, never reword repeated)
+14:19:20 step 6 RUN python3 plans/context/jobcommit.py TLDR-P1417 ... --files report+log --author ravi
