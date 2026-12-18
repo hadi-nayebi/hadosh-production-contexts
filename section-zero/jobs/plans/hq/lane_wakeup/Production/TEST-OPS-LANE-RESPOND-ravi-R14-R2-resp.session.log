@@ -1,0 +1,6 @@
+session_id: prod-agent-20261218-0147-r14r2
+01:48:38 step 1 RUN verify source pins 5/5 and fresh git TLDR 20261218-0015 blob 61460681 at FETCH_HEAD 2ab140fa
+01:50:00 step 1 EXIT 0 pins 5/5 exact, old R14 resp.session.log absent fresh (n-2789 cause)
+01:50:30 step 2 RUN team_post end-of-run re 20261218-0015 and hq_append prod-lane-20261218-0147-r14r2-resp
+01:50:40 step 2 EXIT 0 team post + HQ pointer bound accept
+01:51:00 DECIDE accept exit pass lesson none; fresh resp+resp.session.log both written as target_files
