@@ -104,7 +104,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U7S1-ravi-REG9
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG9 (graduated PDF-SEG-IMAGE re-tested at the current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Clean
   remint of REG4 (A-485): the REG4 ravi copy sealed SUBMITTED while its deliverables were absent from git (orphan seal, REJECTED 2026-12-17T21:36:42Z) and the unclaimed noema copy was deleted; this round
@@ -200,12 +200,19 @@ history:
 - 2026-12-18T00:06:22+00:00 CLAIMABLE->CLAIMED by Production-1905
 - 2026-12-18T00:08:43+00:00 CLAIMED->RUNNING
 - 2026-12-18T00:08:43+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-IMAGE-U7S1-ravi-REG9/pages.json
+- 2026-12-18T00:23:05+00:00 SUBMITTED->DONE cross-review yes noema-pipeline-next1935 sample5 0 wrong
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: 4b7a9d751534efc64d426500d6c6e685e25f42b93ab725887bc69a0485df034f
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T00:26:22+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-SEG-IMAGE-U7S1-ravi-REG9/pages.json
+review:
+  by: noema-pipeline-next1935
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: pages.json/submit present in git (atomic seal, REG4 orphan not repeated), segment S1 panel_ids P1,P2 panel_count 2 one page draft order, silent none exact, 4 balloons verbatim draft text bold-keyword only, axis_labels P1 floor area/age P2 empty exact as draft, panel_images prompt_sha/image_sha bound in provenance records, source pins draft 55fb2f9a prov 78cd2793/d231afb1 exact, submit overlay shas recomputed exact for all 4 balloons, arrangement/cohesion pass stated with plate render-family difference named honestly, overlays in pages.json never baked; maker Production-1905; verdict yes'
+  at: '2026-12-18T00:23:05+00:00'
+reviewed_at: '2026-12-18T00:23:05+00:00'
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons
