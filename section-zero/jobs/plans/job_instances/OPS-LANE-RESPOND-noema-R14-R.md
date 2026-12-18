@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R14-R
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R14 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered Production wakeup report 20261218-0015 (picked-none shape: lane_wake exit 5, no production claimable, critique
   pass-2 fallback flagged PDF-FINAL100-U11-noema-R21; never responded, no -resp beside it at mint) (report plans/hq/lane_wakeup/Production/20261218-0015.md, written by the Production lane wakeup cron, no
@@ -151,9 +151,11 @@ attempt_history:
 history:
 - 2026-12-18T06:09:43+00:00 PLANNED->PENDING redo of OPS-LANE-RESPOND-noema-R14
 - 2026-12-18T06:10:36+00:00 PENDING->CLAIMABLE inputs ready
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+- 2026-12-18T06:14:09+00:00 CLAIMABLE->CLAIMED by Learning-0107
+claimed_by: Learning-0107
+claimed_at: '2026-12-18T06:14:09+00:00'
+kill_at: '2026-12-18T06:34:09+00:00'
+claimed_head: fa9a267899c261ef1e36c01747f82c627e7a2288
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
