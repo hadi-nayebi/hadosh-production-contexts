@@ -5934,3 +5934,9 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T18:30:13Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T18:30:14Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-18T18:30:54Z"}
+{"ev": "add", "id": "A-965", "job": "sz-tldr-5min", "kind": "MINT", "resp": "production", "what": "Mint PDF-FRESH-CHECK pair on current U6 PDF sha be18a76e (fresh unverified, pdfscore raw 81.4 capped 79); if fresh-pass raw >=80 remint STAMP80 pair on that sha (R10 pins stale defb3b2b) to unblock chain to Hadi stamp", "evidence": "sprint1327 held worker: held 6 all U6 stamp chain, STAMP80 R10 held_on needs fresh-check pair DONE on be18a76e, none exists (R49 on older pin)", "concept": "C147", "ts": "2026-12-18T18:31:44Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-18T18:31:44Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T18:32:07Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T18:32:07Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T18:32:42Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T18:32:48Z"}

@@ -1,0 +1,32 @@
+session_id: prod-1329-c2eab61e60d2065f
+13:30:05 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+13:30:05 step 1 EXIT 0 seen
+13:30:05 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+13:30:05 step 2 EXIT 0 🔴 REPEATED A-949 WORKER · run OPS-LANE-RESPOND R15 pair (noema-R15 CLAIMABLE unlocked 12:41, ravi-R15 PENDING) and WAKEUP R13 cross-reviews; close resp-debt 0110/0223/0446 + exit:n
+13:30:05 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+13:30:06 step 3 EXIT 0 growth
+13:30:11 step 4 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+13:30:15 step 4 EXIT 0 no output
+13:30:18 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1329 --side ravi --run-kind production --claim
+13:30:42 step 5 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED).
+13:31:01 step 6 RUN python3 -c 
+import os,re,collections,glob
+prod=collections.Counter(); test=collections.Counter(); interesting=[]
+for p in glob.glob('plans/job_instances/*.md'):
+    L=open(p,errors='ignore').read().splitlines()
+    e=[k for k in range(1,len(L)) if L[k].rstrip()=='---'] if L and L[0].rstrip()=='---' else []
+    fm=chr(10).join(L[1:e[0]]) if e else ''
+    g=lambda k: (re.search(rf'^{k}:\s*(.*)$',fm,re.M).group(1).strip().strip(chr(34)+chr(39)) if re.search(rf'^{k}:\s*(.*)$',fm,re.M) else '')
+    lc,rk,i=g('lifecycle'),g('run_kind'),os.path.basename(p)[:-3]
+    (prod if rk=='production' else test)[lc]+=1
+    if lc in ('CLAIMABLE','SUBMITTED','IN_REVIEW','CLAIMED','PENDING'):
+        interesting.append((i,rk,lc,g('claimed_by')))
+print('production',dict(sorted(prod.items()))); print('test/other',dict(sorted(test.items())))
+for x in sorted(interesting): print(x)
+
+13:31:01 step 6 EXIT 0 ('PDF-RAISE10-U10-ravi-R27', 'test', 'PENDING', '')
+13:31:14 step 7 RUN git -C /home/hatch/workspace/section-zero/repo ls-tree --name-only FETCH_HEAD section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-1326.md section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-1326-resp.md
+13:31:15 step 7 EXIT 0 section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-1326.md
+13:31:30 DECIDE picked none is eligible: no ravi production claimable and no ravi review/xrev/pass2 owed (R52 DONE, RAISE10 R27 pass2 owed noema); capacity to graduation support, no production MINT ask
+13:31:43 step 8 RUN python3 plans/context/jobcommit.py TLDR-P1329 Production 1329 wakeup picked none caught up --files plans/hq/lane_wakeup/Production/20261218-1329.md plans/hq/lane_wakeup/Production/20261218-1329.session.log --author ravi
+13:31:44 step 8 EXIT 0 2026-12-18 13:31:44 QUEUED TLDR-P1329 catalog/done (rowless): Production 1329 wakeup picked none caught up (2 files, depth 3)
