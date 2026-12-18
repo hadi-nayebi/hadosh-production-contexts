@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "SPEC-1937a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/GLOSSARY.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 288",
+  "enqueued_at": 1797554303.6636086
+ },
+ {
+  "job_id": "SWEEP-1939",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1930-resp.md",
+   "hq/team_ravi/context-20261217-1936__context__1936.md",
+   "hq/team_ravi/production-20261217-1936__production__1936.md",
+   "hq/team_ravi/testb-20261217-1937__testb__1937.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
