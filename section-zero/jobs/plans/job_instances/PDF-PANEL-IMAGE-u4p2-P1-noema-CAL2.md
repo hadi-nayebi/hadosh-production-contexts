@@ -244,7 +244,7 @@ history:
 - 2026-12-17T21:39:02+00:00 PLANNED->PENDING minted
 - 2026-12-17T22:44:11+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T23:35:40+00:00 CLAIMABLE->CLAIMED by Forward-1824
-- 2026-12-18T01:12:35+00:00 CLAIMED->KILLED kill-scan watchdog2003 past kill_at, no seal; cause: claimer Forward-1824 blocked: panel-refs/u4p2-P1-ref.png missing from targeted sync, no seal; change: claimer targeted-fetches panel-refs before claim, different worker
+- '2026-12-18T01:12:35+00:00 CLAIMED->KILLED kill-scan watchdog2003 past kill_at, no seal; cause: claimer Forward-1824 blocked: panel-refs/u4p2-P1-ref.png missing from targeted sync, no seal; change: claimer targeted-fetches panel-refs before claim, different worker'
 kill_at: '2026-12-17T23:55:40+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777

@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-2031b",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U14-noema-R27.md",
+   "job_instances/PDF-LEGIBILITY-U4-noema-CAL9.md",
+   "job_instances/PDF-LEGIBILITY-U5-noema-CAL9.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P1-noema-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P3-noema-CAL2.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-554 quote-fix unquoted cause/change colons in KILLED history lines of 5 noema instances so YAML parses and review-deadline sweep runs",
+  "enqueued_at": 1797557868.2855716
+ },
+ {
+  "job_id": "ENG-review-01375760",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U14S1-noema-REG7.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-IMAGE-U14S1-noema-REG7",
+  "enqueued_at": 1797557878.6857257
+ },
+ {
+  "job_id": "TLDR-2034",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-2033-resp.md",
+   "hq/lane_wakeup/TestB/20261217-2033-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2033 accept",
+  "enqueued_at": 1797557879.8605638
+ }
+]

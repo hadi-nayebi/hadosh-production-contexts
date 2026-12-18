@@ -239,7 +239,7 @@ history:
 - 2026-12-17T22:20:35+00:00 PLANNED->PENDING minted
 - 2026-12-18T00:00:58+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1852 answering r-2038
 - 2026-12-18T00:18:29+00:00 CLAIMABLE->CLAIMED by noema-watchdog1903 answering r-2042 (pri2 Noema star-pair copy, reader not in chain_makers)
-- 2026-12-18T01:12:35+00:00 CLAIMED->KILLED kill-scan watchdog2003 past kill_at, no seal; cause: claimer wake timed out before checklist/seal (A-535/A-542 r-2058); change: watchdog streams do not claim reviewer copies, Reviews lane claims next, different worker
+- '2026-12-18T01:12:35+00:00 CLAIMED->KILLED kill-scan watchdog2003 past kill_at, no seal; cause: claimer wake timed out before checklist/seal (A-535/A-542 r-2058); change: watchdog streams do not claim reviewer copies, Reviews lane claims next, different worker'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

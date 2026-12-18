@@ -290,7 +290,7 @@ history:
 - 2026-12-17T18:06:58+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:27:53.537571+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T22:30:56+00:00 CLAIMABLE->CLAIMED by Reviews-1718
-- 2026-12-18T01:12:35+00:00 CLAIMED->KILLED kill-scan watchdog2003 past kill_at, no seal; cause: claimer Reviews-1718 wake timed out, no seal; change: different Reviews worker, targeted-fetch inputs before claim
+- '2026-12-18T01:12:35+00:00 CLAIMED->KILLED kill-scan watchdog2003 past kill_at, no seal; cause: claimer Reviews-1718 wake timed out, no seal; change: different Reviews worker, targeted-fetch inputs before claim'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: 49fd95ff77219d470f5ebbfd7b780c33d50be6ee
 kill_at: '2026-12-17T22:50:56+00:00'
