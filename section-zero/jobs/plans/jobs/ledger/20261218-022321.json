@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "CLAIM-Context-0221",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-ravi-R12.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim OPS-LANE-WAKEUP-ravi-R12 by Context-0221 before work",
+  "enqueued_at": 1797578536.2517164
+ },
+ {
+  "job_id": "TLDR-P0220",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0220.md",
+   "hq/lane_wakeup/Production/20261218-0220.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0220 picked none caught up",
+  "enqueued_at": 1797578536.4447818
+ }
+]

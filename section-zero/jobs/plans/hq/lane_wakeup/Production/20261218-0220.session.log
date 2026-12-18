@@ -1,0 +1,18 @@
+session_id: prod-20261218-0220-7688cc09
+02:19:37 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py
+02:19:37 step 1 EXIT 0 all present; stamp 20261218-0219
+02:19:56 step 2 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20
+02:19:56 step 2 EXIT 0 previous wake 0216 with resp present
+02:20:00 step 3 RUN cat plans/hq/lane_wakeup/Production/20261218-0216.md and -resp.md
+02:20:00 step 3 EXIT 0 prior picked none caught up, resp-debt 0110, 63 asks
+02:20:13 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+02:20:13 step 4 EXIT 0 fresh head 910698014b3f n-2799
+02:20:20 step 5 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; asks.py open; asks.py lens --next
+02:20:20 step 5 EXIT 0 seen; 63 open asks all REPEATED; lens production
+02:20:37 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0220 --side ravi --run-kind production --claim
+02:20:50 step 6 EXIT 3 NONE claimable; ESCALATION resp-debt debt=1 oldest 20261218-0110; no review/xrev/pass2 offered
+02:21:05 step 7 RUN recount production instances by lifecycle; ls 20261218-0110.md and -resp.md
+02:21:05 step 7 EXIT 0 DONE 262 HELD 37 ESCALATED 7 REJECTED 5 INVALIDATED 8, 0 CLAIMABLE/SUBMITTED/IN_REVIEW; 0110-resp.md absent
+02:21:20 step 8 RUN list HELD/ESCALATED production held_on reasons
+02:21:20 step 8 EXIT 0 all 44 calibration C173 or not-graduated holds; caught up, no MINT ask
+DECIDE picked none caught up; graduation/calibration is bottleneck; resp-debt routed, A-699 already open, no duplicate ask
