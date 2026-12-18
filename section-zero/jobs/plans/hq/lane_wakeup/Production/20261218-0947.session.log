@@ -1,0 +1,22 @@
+session_id: ceed9d8a-9563-44b6-9d9a-2e98bb93167f
+09:47:52 step 1 RUN date; ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/hq/asks.py plans/core/jobs/lane_wake.py
+09:47:52 step 1 EXIT 0 stamp 20261218-0947, type/asks/picker present
+09:47:55 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo mirror, read-only)
+09:47:58 step 2 EXIT 0 fresh head d49e4b80eb batch 09:47:47
+09:48:00 step 3 RUN read OPS-LANE-WAKEUP v15 + MULTITASKING.md + plans/job_types AGENTS.md; read previous wake 20261218-0944.md
+09:48:00 step 3 EXIT 0 previous wake picked none caught up, resp-debt 3
+09:48:05 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open --job sz-prod-lane-tldr; lens --job sz-prod-lane-tldr --next
+09:48:06 step 4 EXIT 0 seen ok; open list long (counted step 8); lens growth
+09:48:31 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0947 --side ravi --run-kind production --claim
+09:48:37 step 5 EXIT 3 NONE claimable; ESCALATION resp-debt Production debt=3 oldest 20261218-0110; running own none
+09:48:40 step 6 RUN git fetch fresh + ls-tree FETCH_HEAD lane_wakeup/Production/20261218-09(35|38|41|44); grep exit/a-lines local 20261218-0944-resp.md
+09:48:43 step 6 EXIT 0 fresh eb654ea01f has 0938+0941 TLDR+resp+log, 0944 TLDR+log no resp; local 0944-resp exit: none a1-a3 routed
+09:48:45 step 7 RUN python census plans/job_instances front matter by run_kind/lifecycle
+09:48:46 step 7 EXIT 0 production DONE266 HELD37 claimable0 submitted0; test PENDING3 (FRESH-CHECK-U6 noema-R47/noema-R48/ravi-R48) CLAIMED/SUBMITTED/IN_REVIEW 0
+09:48:50 step 8 RUN grep pass2/critique on the 3 PENDING; git show fresh 0938/0941 resp exit lines; asks.py open counted to scratch
+09:49:13 step 8 EXIT 0 0938/0941 resps landed exit: none a1-a3 routed; asks open 143, 142 REPEATED, A-123..A-875
+09:49:20 step 9 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp production --concept C407 (repair 0944 resp exit:none class)
+09:49:20 step 9 EXIT 0 A-876
+DECIDE picked none is caught up, not a mint fault: production claimable/submitted 0, DONE266 HELD37, no MINT ask; capacity to graduation (FRESH-CHECK-U6 PENDING trio) and resp repair
+DECIDE no production review/xrev/pass2-clean owed: SUBMITTED/IN_REVIEW 0 both kinds; only resp-debt 3 + exit:none resp class
+09:49:27 step 10 RUN write 20261218-0947.md TLDR + this session log; jobcommit TLDR-P0947 with asks.jsonl
