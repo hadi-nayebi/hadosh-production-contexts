@@ -1,0 +1,8 @@
+session_id: fwd1015-20261218-critique-r49r
+RUN sync.py targeted diff exit 0 head cb948d049a8ec69d8a46325d3f29544ea045f93e quota 4715/5000 fetched 7
+RUN lane_wake.py --lane Forward --worker Forward-1015 --side noema --claim exit 5 critique fallback PDF-FRESH-CHECK-U6-noema-R49-R pass4, resp-debt debt=6 escalation-only
+DECIDE no claimable builder instance; critique fallback, no claim, no mint
+RUN mint_critique.py audit --ids PDF-FRESH-CHECK-U6-noema-R49-R exit 0 HELD p3 C1/C3/C4/C17/C43/C50/C51
+DECIDE flagged: C1 sync artifact (pdf present at head tree), C3/C17/C51 real, inherited maker/side_review, pass3 flagged same, held_on exact delete+remint, ravi-R49 BLOCKED, noema-R49 REJECTED
+RUN jobs.py critique PDF-FRESH-CHECK-U6-noema-R49-R --pass 4 --by Forward --side noema --verdict flagged exit 0 ENG-critique-15262688 queued
+SKIP claim/seal of instance (critique only); TLDR pair via direct gh_batch seal/review route
