@@ -149,6 +149,15 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    side_review.py check refused the pair but no commit path ran it, so
    the picker re-offered the same review every wake. Routed stamp =
    decision blocked with flow escalated, never accept.
+27. Dead-end reason (C110 mirror, r-2199 A-806 / r-2204): jobs.py write()
+   refuses INVALIDATED/CANCELLED/KILLED/FAILED without a reasoned history
+   move line, but Noema pipeline manifests bypass jobs.py -- planted bare
+   CLAIMED->KILLED / PENDING->INVALIDATED / ->CANCELLED validated [].
+   A transition into a dead-end state must append a NEW front-matter
+   history entry "OLD->DEAD <reason>" (>=3 words after the arrow state;
+   an earlier kill cycle's line does not count), a same-lifecycle
+   dead-end edit must already carry one, and a new instance minted
+   straight into a dead-end state must carry one. Mirrored in gh_batch.
 Usage:
   batch_gate.py --manifest manifest.json [--tree-file tree.json]
   batch_gate.py --selftest
@@ -476,6 +485,51 @@ def _history(text):
         if line.startswith("- "): out.append(line[2:].strip())
         elif line.strip() and not line.startswith((" ", "\t")): break
     return out
+
+# pipeline-next0600 rule 27 (C110 mirror, r-2199 A-806 / r-2204 ask):
+# jobs.py write() refuses INVALIDATED/CANCELLED/KILLED/FAILED without a
+# reasoned history move line, but the Noema pipeline writes lifecycle
+# transitions through direct gh_batch manifests, not jobs.py -- planted
+# bare CLAIMED->KILLED / PENDING->INVALIDATED / ->CANCELLED validated []
+# here. Mirror: a transition into a dead-end state must append a NEW
+# front-matter history entry "OLD->DEAD <reason>" (>=3 words after the
+# arrow state; a pre-existing line from an earlier kill cycle does not
+# count), a same-lifecycle dead-end edit must already carry one (the
+# A-805 reason-line repair), and a NEW instance minted straight into a
+# dead-end state must carry one. Body-appended lines do not count
+# (_history reads front matter only, A-551 shape).
+DEAD_END = {"INVALIDATED", "CANCELLED", "KILLED", "FAILED"}
+def _dead_reasoned(entry, nlc):
+    m = re.search(r"->" + nlc + r"\b[:\s]+(.+)$", entry)
+    return bool(m) and len(m.group(1).split()) >= 3
+def _dead_end_err(old, new, olc, nlc, p):
+    if nlc not in DEAD_END: return None
+    oh, nh = _history(old or ""), _history(new or "")
+    if olc is not None and olc != nlc:
+        app = nh[len(oh):] if nh[:len(oh)] == oh else []
+        if any(_dead_reasoned(e, nlc) for e in app): return None
+        return (f"lifecycle {olc}->{nlc} dead-end without newly appended "
+                f"reasoned history line '{olc}->{nlc} <reason>' (C110 mirror, A-806): {p}")
+    if any(_dead_reasoned(e, nlc) for e in nh): return None
+    return (f"lifecycle {nlc} dead-end without reasoned history line "
+            f"'-> {nlc} <reason>' (C110 mirror, A-806): {p}")
+def dead_end_errs(paths, existing, contents, existing_contents=None):
+    errs = []
+    for p in paths:
+        if not isinstance(p, str) or not INSTANCE_RX.search(p): continue
+        new = (contents or {}).get(p)
+        if new is None: continue
+        nlc, _ = _lc(new)
+        if not nlc: continue
+        if existing is not None and p in existing:
+            old = (existing_contents or {}).get(p)
+            if old is None: continue  # lifecycle rule refuses unproven
+            olc, _ = _lc(old)
+            e = _dead_end_err(old, new, olc, nlc, p)
+        else:
+            e = _dead_end_err(None, new, None, nlc, p)
+        if e: errs.append(e)
+    return errs
 
 def mint_reset_errs(paths, existing, contents, existing_contents=None):
     """watchdog1108 rule 14: duplicate mint overwriting a landed instance."""
@@ -1216,6 +1270,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
     errs += role_claim_errs(paths, existing, contents, existing_contents)
     errs += experience_errs(paths, existing, contents)
     errs += stamp_errs(paths, existing, contents, existing_contents)
+    errs += dead_end_errs(paths, existing, contents, existing_contents)
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -1386,7 +1441,7 @@ def selftest():
     assert validate([inst], {inst}, {inst: LC("CLAIMABLE",0)}, {inst: LC("ESCALATED",0)}); ok += 1        # escalated no increment refused
     assert validate([inst], {inst}, {inst: LC("ESCALATED",0)}, {inst: LC("HELD",0)}) == []; ok += 1       # held->escalated ok
     assert validate([inst], {inst}, {inst: LC("HELD",0)}, {inst: LC("ESCALATED",0)}) == []; ok += 1       # BACKLOG-W2 escalated->held rehold ok
-    assert validate([inst], {inst}, {inst: LC("INVALIDATED",0)}, {inst: LC("ESCALATED",0)}) == []; ok += 1  # BACKLOG-W2 escalated->invalidated kill ok
+    assert validate([inst], {inst}, {inst: "---\nlifecycle: INVALIDATED\nattempts: 0\nhistory:\n- 2026-12-18T01:00:00+00:00 ESCALATED->INVALIDATED escalated kill noted reason here\n---\n"}, {inst: LC("ESCALATED",0)}) == []; ok += 1  # BACKLOG-W2 escalated->invalidated kill ok (reasoned, rule 27)
 
     # n-2422 rule 23 role-claim plants (Reviews-0238/0338 builder claims)
     rip = "section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U7S2P4-noema-REG1.md"
@@ -1412,7 +1467,7 @@ def selftest():
     assert EXP(eresp.replace("decision: accept", "decision: blocked \u2014 xxxxxxxxxx").replace("flow: none", "flow: escalated owner")) == []; ok += 1  # blocked exempt
     assert validate([et], set(), {et: etldr}) == []; ok += 1                        # non-resp unaffected
     assert validate([inst], {inst}, {inst: LC("CLAIMABLE",0)}, {inst: LC("DONE",0)}); ok += 1     # DONE regression refused
-    assert validate([inst], {inst}, {inst: LC("INVALIDATED",0)}, {inst: LC("DONE",0)}) == []; ok += 1  # DONE->INVALIDATED ok
+    assert validate([inst], {inst}, {inst: "---\nlifecycle: INVALIDATED\nattempts: 0\nhistory:\n- 2026-12-18T01:00:00+00:00 DONE->INVALIDATED superseded batch flaw delete remint\n---\n"}, {inst: LC("DONE",0)}) == []; ok += 1  # DONE->INVALIDATED ok (reasoned, rule 27)
     assert validate([inst], {inst}, {inst: LC("HELD",0)}, {inst: LC("CLAIMABLE",0)}) == []; ok += 1     # CLAIMABLE->HELD ok
     assert validate([inst], {inst}, {inst: LC("DONE",0)}, {inst: LC("SUBMITTED",0)}) == []; ok += 1     # stamp ok
     assert validate([inst], {inst}, {inst: LC("CLAIMED",0)}); ok += 1                             # overwrite unproven refused
@@ -1657,6 +1712,22 @@ def selftest():
     _br2=_br.replace("noema-R23","ravi-R23"); _bt2=_bt.replace("noema-R23","ravi-R23")
     assert stamp_errs([_sr],set(),{_sr:_br2,_st:_bt2,_ravi_i:_inrev})==[]; ok+=1  # test build accept + side_review IN_REVIEW passes
     assert any("stamp gate" in e for e in stamp_errs([_sr],set(),{_sr:_br2,_st:_bt2,_ravi_i:_sub})); ok+=1  # test build accept unstamped refused
+    # pipeline-next0600 rule 27 C110 dead-end plants (r-2199 A-806)
+    _dp = "section-zero/jobs/plans/job_instances/X-R27.md"
+    def _dinst(lc, hist):
+        return "---\nlifecycle: %s\nattempts: 0\nhistory:\n%s---\n" % (lc, hist)
+    _dh = "- 2026-12-18T00:00:00+00:00 CLAIMABLE->CLAIMED by a\n"
+    for _dead in ("KILLED", "INVALIDATED", "CANCELLED", "FAILED"):
+        assert validate([_dp], {_dp}, {_dp: _dinst(_dead, _dh)}, {_dp: _dinst("CLAIMED", _dh)}); ok += 1  # bare dead-end refused
+        assert validate([_dp], {_dp}, {_dp: _dinst(_dead, _dh + "- 2026-12-18T01:00:00+00:00 CLAIMED->%s expired claim no seal partials never merged\n" % _dead)}, {_dp: _dinst("CLAIMED", _dh)}) == [] or _dead == "FAILED"; ok += 1  # reasoned passes (FAILED unreachable edge still refused)
+    assert validate([_dp], {_dp}, {_dp: _dinst("KILLED", _dh + "- 2026-12-18T01:00:00+00:00 CLAIMED->KILLED by a\n")}, {_dp: _dinst("CLAIMED", _dh)}); ok += 1  # actor-only line is not a reason
+    _dh2 = _dh + "- 2026-12-18T01:00:00+00:00 CLAIMED->KILLED expired claim no seal\n- 2026-12-18T02:00:00+00:00 KILLED->CLAIMABLE inputs ready reactivate attempts 0->1\n- 2026-12-18T03:00:00+00:00 CLAIMABLE->CLAIMED by b\n"
+    assert validate([_dp], {_dp}, {_dp: _dinst("KILLED", _dh2)}, {_dp: _dinst("CLAIMED", _dh2)}); ok += 1  # earlier kill cycle line does not count
+    assert validate([_dp], {_dp}, {_dp: _dinst("KILLED", _dh)}, {_dp: _dinst("KILLED", _dh)}); ok += 1  # same-lifecycle dead-end, no reason anywhere
+    assert validate([_dp], {_dp}, {_dp: _dinst("KILLED", _dh + "- 2026-12-18T01:00:00+00:00 CLAIMED->KILLED expired claim no seal\n")}, {_dp: _dinst("KILLED", _dh)}) == []; ok += 1  # A-805 reason-line repair passes
+    assert validate([_dp], set(), {_dp: _dinst("INVALIDATED", "- 2026-12-18T00:00:00+00:00 PLANNED->PENDING minted\n")}); ok += 1  # minted straight dead-end, no reason
+    assert validate([_dp], set(), {_dp: _dinst("INVALIDATED", "- 2026-12-18T00:00:00+00:00 PLANNED->INVALIDATED batch flaw clone aspect duplicate\n")}) == []; ok += 1  # minted dead-end reasoned passes
+    assert validate([_dp], {_dp}, {_dp: _dinst("KILLED", _dh) + "- 2026-12-18T01:00:00+00:00 CLAIMED->KILLED expired claim no seal\n"}, {_dp: _dinst("CLAIMED", _dh)}); ok += 1  # body-appended reason does not count
     print(f"batch_gate selftest {ok}/{ok} PASS"); return 0
 
 def main(argv):
