@@ -4006,3 +4006,11 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T05:05:32Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T05:05:56Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-18T05:05:57Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T05:06:36Z"}
+{"ev": "add", "id": "A-629", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "truth", "what": "Ledger behind instances again: stars ledger 45 instances 46, graduated ledger 8 instances 9, ledger 132m old; sync ledger or name instance-only star", "evidence": "compute 00:01 fresh git 157e03c4c ledger_check disagree True instance_only 1 graduated_instances 9; check_types 5 defects", "concept": "C237", "ts": "2026-12-18T05:06:59Z"}
+{"ev": "add", "id": "A-630", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "allocation", "what": "S2/S7 cross-review 10 waiting oldest 147m, 0 stars in 3h: stamp oldest-first in parallel (SEG-DRAFT-U4S1-ravi-CAL2, LEGIBILITY-U4-noema-CAL9), mint owed S1 copies only where no open copy", "evidence": "compute 00:01 git 157e03c4c S1 r3/n1 S2 red 0 stars/3h s2_current cross-review 10 147m funnel picked 15/60m run 7 review 12", "concept": "C236", "ts": "2026-12-18T05:06:59Z"}
+{"ev": "add", "id": "A-631", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "growth", "what": "PDF board growth: U1-U5 align not checked, U10 score 79 below 80 with p10/p13 images owed, U6-U14 await stamp off-chain except U10 chain; run alignment audits and raise U10", "evidence": "pdf_board 00:03 git 157e03c4c approved 5 await 9 ge80 13/14 next U6; U10 79 need p10 p13; align none U1-U5", "concept": "C071", "ts": "2026-12-18T05:07:00Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T05:08:43Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T05:08:44Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T05:09:04Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T05:09:04Z"}
