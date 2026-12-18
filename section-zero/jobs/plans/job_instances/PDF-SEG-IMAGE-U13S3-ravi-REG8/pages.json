@@ -1,0 +1,78 @@
+{
+  "segment": "S3",
+  "panel_ids": [
+    "P6",
+    "P7",
+    "P8"
+  ],
+  "panel_count": 3,
+  "panel_images": [
+    {
+      "panel_id": "P6",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S3P6-noema-PROD/P6.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S3P6-noema-PROD/P6.provenance.txt",
+      "prompt_sha": "c390b1d09cf49e040269d4c8abf662ea4195a6bf0154a3e27101dcd91585d225",
+      "image_sha": "f3ccab3ae950d13af9cafbbcd14b3a6a940fbd100c6ca733a1b38aa97abfecd2"
+    },
+    {
+      "panel_id": "P7",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S3P7-noema-PROD/P7.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S3P7-noema-PROD/P7.provenance.txt",
+      "prompt_sha": "2dd0f2a73dd14d4f51b01e3498fd85c325c1b3608ab88108c06bf6203806b20d",
+      "image_sha": "147534f6944b24522c1d0bdab46e0a706c79307fe1e76948a2552253019c29f4"
+    },
+    {
+      "panel_id": "P8",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S3P8-noema-PROD/P8.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S3P8-noema-PROD/P8.provenance.txt",
+      "prompt_sha": "195c91e6aa6ccb8f4c45f2e6d99a20cce992b9975553f387a037e21a3b0a3285",
+      "image_sha": "88582d43ce84ce460dac65bdd396e1156e01c3e1a5398c9f9354da803ab4479b"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P6",
+          "lettering": "Look **closer**."
+        },
+        {
+          "panel_id": "P7",
+          "lettering": "The area around the point keeps **shrinking**, but it never narrows to just one word."
+        },
+        {
+          "panel_id": "P7",
+          "lettering": "Fields, town, village: a few always sit **nearby**."
+        },
+        {
+          "panel_id": "P8",
+          "lettering": "The **closer** a word is, the more likely it is to be picked."
+        },
+        {
+          "panel_id": "P8",
+          "lettering": "Usually it's the **nearest**. Sometimes, the one just beside it. This time, town."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P6",
+          "labels": []
+        },
+        {
+          "panel_id": "P7",
+          "labels": []
+        },
+        {
+          "panel_id": "P8",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}

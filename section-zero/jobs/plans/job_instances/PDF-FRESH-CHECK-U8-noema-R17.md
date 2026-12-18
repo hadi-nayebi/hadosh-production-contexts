@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U8-noema-R17
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-FRESH-CHECK v12 round 17, noema copy reminted A-430 (purged copy replaced): unit-08 assembled PDF plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf (sha256 6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f,
   PatrickHand) independently score against transcript/visual/structure standards. Same input sha as the DONE ravi copy PDF-FRESH-CHECK-U8-ravi-R17. Test output not accepted into production (accept_output
@@ -109,8 +109,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-1958
+claimed_at: '2026-12-18T00:58:46+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -149,17 +149,27 @@ critique:
   by: engfix-1525
   at: '2026-12-17T20:25:51+00:00'
   verdict: clean
-  note: 'A-430 remint, mint_critique audit clean (C51 skill pin pair whole): same input sha 6cadb499 as DONE ravi copy, PatrickHand embedded (pdffonts), depends_on empty as template, side noema, minted_by ravi, inbox_noema; pass 2 left to Noema'
+  note: 'A-430 remint, mint_critique audit clean (C51 skill pin pair whole): same input sha 6cadb499 as DONE ravi copy, PatrickHand embedded (pdffonts), depends_on empty as template, side noema, minted_by
+    ravi, inbox_noema; pass 2 left to Noema'
   side: ravi
 - pass: 2
   by: noema-pipeline-r1964
   at: '2026-12-17T20:33:56.187709+00:00'
   verdict: clean
-  note: 'pass2 noema approve other side answering r-1964 A-430: identical input_sha to DONE ravi copy, all text pins sha256-verified targeted GraphQL (transcript/standards/segments/panel_map/record), PDF pin same as DONE copy PatrickHand, deps none, targets side-disjoint, chain_makers filled, no MISSING; skill_sha form normalized blob-oid 470a9ee3 -> sha256 f8e7dc10 verified same skill file, now pair-equal to DONE copy for star counting; readiness flip PENDING->CLAIMABLE inputs ready'
+  note: 'pass2 noema approve other side answering r-1964 A-430: identical input_sha to DONE ravi copy, all text pins sha256-verified targeted GraphQL (transcript/standards/segments/panel_map/record), PDF
+    pin same as DONE copy PatrickHand, deps none, targets side-disjoint, chain_makers filled, no MISSING; skill_sha form normalized blob-oid 470a9ee3 -> sha256 f8e7dc10 verified same skill file, now pair-equal
+    to DONE copy for star counting; readiness flip PENDING->CLAIMABLE inputs ready'
   side: noema
 history:
 - 2026-12-17T20:25:29+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:33:56.187709+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-18T00:58:46+00:00 CLAIMABLE->CLAIMED by Production-1958
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-18T01:18:46+00:00'
+run_by_other_side: ravi-Production after 264m claim deadline
+paired_makers:
+- Production
+- TestB
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
