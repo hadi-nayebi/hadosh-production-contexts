@@ -83,9 +83,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-ravi-R49
 type_version: 13
-lifecycle: BLOCKED
-held_on: 'blind deliverable check fails by construction: pdf_fresh_check blind exit1 source leaks non-blind inputs because minted PDF path contains raise10 matching RAISE10 regex; report/status/note checks
-  exit0 done 0.462 recorded; fix is delete+remint R49 pair under neutral PDF filename same sha or narrow blind regex to path segments, owner Ravi-main/production; worker must not hand-edit minted instance'
+lifecycle: CLAIMABLE
+held_on: ''
 objective: 'PDF-FRESH-CHECK round R49 v13, unit-06: independently score the RAISE10-raised PDF plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf (sha256 10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb)
   produced by DONE PDF-RAISE10-U6-ravi-R21 against transcript and standards; remint of the flawed R48 pair deleted per noema n-2894 (its assemble-record pdf_sha was pre-raise, so deliverable checks failed
   by construction); mint-written assemble_record now carries the raised pdf_sha, panel_count 10, expected_pages 4, panel_map unchanged; first fresh check on this raised sha, consolidation held pending this
@@ -116,13 +115,11 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: TestB-1002
-claimed_at: '2026-12-18T15:03:32+00:00'
 maker_run: ''
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 side: ravi
 run_kind: test
 priority: 1
@@ -158,8 +155,6 @@ input_space: 'unit-06 RAISE10-raised PDF 10ad5e30f6e6 (PDF-RAISE10-U6-ravi-R21);
 minted_by: ravi
 same_input_reason: 'delete+remint flawed R48 pair per noema n-2894: assemble-record pdf_sha pre-raise failed by construction; R49 mint-written record carries raised pdf_sha'
 input_sha: b47d41111d5ca4e14d315e8c6cecb1f54a11690f
-skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
-skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 critique:
 - pass: 1
   by: sprint0951-mint
@@ -188,9 +183,20 @@ history:
 - '2026-12-18T15:12:03+00:00 CLAIMED->BLOCKED blind deliverable check fails by construction: pdf_fresh_check blind exit1 source leaks non-blind inputs because minted PDF path contains raise10 matching RAISE10
   regex; report/status/note checks exit0 done 0.462 recorded; fix is delete+remint R49 pair under neutral PDF filename same sha or narrow blind regex to path segments, owner Ravi-main/production; worker
   must not hand-edit minted instance'
-held_since: '2026-12-18T15:12:03+00:00'
-style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
-kill_at: '2026-12-18T15:23:32+00:00'
+- '2026-12-18T15:22:17+00:00 BLOCKED->CLAIMABLE attempt 1: blind source-leak checker fix landed by Noema n-2900 (judged raise10-named PDF exempt, selftest 144/144); run-checks GREEN 10:2x ET; reactivate
+  BLOCKED->CLAIMABLE for reviewer lane to seal'
+attempt_history:
+- id: PDF-FRESH-CHECK-U6-ravi-R49
+  by: TestB-1002
+  at: '2026-12-18T15:22:17+00:00'
+  verdict: killed/reactivated
+  cause: blind source-leak checker fix landed by Noema n-2900 (judged raise10-named PDF exempt, selftest 144/144); run-checks GREEN 10:2x ET; reactivate BLOCKED->CLAIMABLE for reviewer lane to seal
+changes:
+- blind source-leak checker fix landed by Noema n-2900 (judged raise10-named PDF exempt, selftest 144/144); run-checks GREEN 10:2x ET; reactivate BLOCKED->CLAIMABLE for reviewer lane to seal
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
+chain_strikes: 0
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

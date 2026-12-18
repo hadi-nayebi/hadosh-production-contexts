@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "TLDR-B1017",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1017.md",
+   "hq/lane_wakeup/TestB/20261218-1017.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1017 picked none exit4",
+  "enqueued_at": 1797607301.2328138
+ },
+ {
+  "job_id": "ENG-reactivate-15222801",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U6-ravi-R49.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine reactivate: PDF-FRESH-CHECK-U6-ravi-R49",
+  "enqueued_at": 1797607350.2385187
+ },
+ {
+  "job_id": "LIAISON-1022b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2230.lock",
+   "hq/inbox_ravi/r-2230.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "liaison answer 10:13 credit n-2897..n-2901",
+  "enqueued_at": 1797607350.9280548
+ },
+ {
+  "job_id": "TLDR-1018",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1017-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1017-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 1017 accept",
+  "enqueued_at": 1797607351.0197327
+ }
+]

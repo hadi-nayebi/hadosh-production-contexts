@@ -1,0 +1,22 @@
+session_id: testb-worker-7ed9a127-07d1-4047-8bb9-e9397bc91f1f
+10:17:53 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+10:17:55 step 1 EXIT 0
+10:17:55 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+10:17:55 step 2 EXIT 0
+10:17:55 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+10:17:55 step 3 EXIT 1
+10:17:55 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+10:17:55 step 4 EXIT 0
+10:18:10 step 5 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > scratch
+10:18:10 step 5 EXIT 0 open asks 104
+10:18:24 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1017 --side ravi --claim
+10:18:32 step 6 EXIT 4 claim output saved
+10:18:49 step 7 RUN census job_instances lifecycle/side
+10:18:49 step 7 EXIT 0 census
+10:19:00 DECIDE picked none exit4, no owed reviews, mint queue lane mismatch is finding
+10:20:21 step 8 RUN asks.py add A-614/A-452 exact-what dedupe with 1017 evidence
+10:20:22 step 8 EXIT 0 asks deduped
+10:21:39 step 9 RUN write plans/hq/lane_wakeup/TestB/20261218-1017.md
+10:21:39 step 9 EXIT 0 TLDR written
+10:21:39 step 10 RUN python3 plans/context/jobcommit.py TLDR-B1017 picked-none --files plans/hq/lane_wakeup/TestB/20261218-1017.md plans/hq/lane_wakeup/TestB/20261218-1017.session.log plans/hq/asks.jsonl --author ravi
+10:21:41 step 10 EXIT 0 jobcommit
