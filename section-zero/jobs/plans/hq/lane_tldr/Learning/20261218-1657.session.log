@@ -1,0 +1,9 @@
+session_id: lrn1657-20261218-ratelimit403-recurrence-audit
+lane: Learning side: noema worker: Learning-1657
+RUN sync.py exit 1 quota remaining 4722/5000 then git/ref 403 API rate limit exceeded 2026-12-18 21:58:19 UTC
+RUN ref-check exit 403 same rate-limit message; hard stop, no further GitHub calls
+RUN local audit exit 0 Dec18 dirs 66 resp audios 37 landed Dec18 wakes 1 (1637 at 0f2de519e4f2); 1647 pair local-only with resp audio produced
+DECIDE picked none: fresh claimability unverifiable under rate limit, no claim/mint/side:ravi
+DECIDE bounded audit: budget-blindness recurrence twice, gate = quota not permission proof, first 403/429 terminal + local manifest
+BLOCKED GitHub secondary rate limit despite quota 4722 remaining; owner responder/main after reset 17:28:38 EST
+SKIP lane_wake.py picker execution; no fresh sync set to run it against

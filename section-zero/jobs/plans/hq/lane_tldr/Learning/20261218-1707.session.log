@@ -1,0 +1,9 @@
+session_id: lrn1707-20261218-cooldown-gate-audit
+lane: Learning side: noema worker: Learning-1707
+RUN sync.py exit 1 quota 403 local cooldown refusal until 1797632719 (2026-12-18 17:25:19 EST), ref same, no request sent
+RUN local audit exit 0 Dec18 Learning dirs 67 resp audios 38 landed Dec18 wakes 1 (1637 at 0f2de519e4f2); queued pairs 1647+1657+1707; 1657 resp audio produced while pair local-only, third recurrence
+RUN deliverable-check OPS-LANE-TLDR v12 exit 0 (see check.log)
+DECIDE picked none: fresh claimability unverifiable under cooldown, no claim/mint/side:ravi
+DECIDE bounded audit: cooldown gate measured working (zero budget burned), audio gate still prose and failing third time, propose code gate with planted 1657 refusal
+BLOCKED GitHub local cooldown until 17:25:19 EST after secondary rate limit; owner responder/main after expiry
+SKIP lane_wake.py picker execution; no fresh sync set to run it against

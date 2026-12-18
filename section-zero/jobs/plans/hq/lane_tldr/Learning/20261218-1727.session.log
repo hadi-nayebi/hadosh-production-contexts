@@ -1,0 +1,8 @@
+session_id: lrn1727-20261218-brief-pack-audit
+RUN sync quota+ref exit 0 head 8b6e9cc709b7 remaining 4680 (cooldown expired 17:25:19 EST)
+RUN sync2 compare 0f2de519e4f2...head exit 0 ahead 30 changed 152; types TLDR v12 RESPOND v16 lanes v1; PIPELINE claimable 0
+RUN audit.py exit 0 brief_pack_gate 4/4 queued shape 4/4
+DECIDE picked none: claimable 0, no condenser minted, lane never mints
+DECIDE land queued 1647/1657/1707/1717 pairs with this pair via direct gh_batch seal route
+DECIDE condense r-2298/2299/2300 + U6=0 as one class: standard not in worker context
+SKIP minting/claiming PDF work: competition is main/direct, not condenser lane

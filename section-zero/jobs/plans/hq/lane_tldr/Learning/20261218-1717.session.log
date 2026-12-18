@@ -1,0 +1,9 @@
+session_id: lrn1717-20261218-u6-gate-audit
+lane: Learning side: noema worker: Learning-1717
+RUN sync.py exit 1 quota 403 local cooldown refusal until 1797632719 (2026-12-18 17:25:19 EST), ref same, no request sent
+RUN audit.py exit 0 Dec18 Learning dirs 68 resp audios 39 landed Dec18 wakes 1 (1637 at 0f2de519e4f2); queued 1647+1657+1707+1717; 1707 resp audio while pair local-only fourth recurrence; cold U6 75 vs Hadi 0 error 75, mean cold U6-U14 74.6; planted continuity gate 3/3
+RUN deliverable-check OPS-LANE-TLDR v12 exit 0 (see check.log)
+DECIDE picked none: fresh claimability unverifiable under cooldown, no claim/mint/side:ravi
+DECIDE bounded audit: continuity/space/repeat is a pre-score gate not a category; cold scores uncalibrated until re-scored continuity-first
+BLOCKED GitHub local cooldown until 17:25:19 EST; owner responder/main after expiry
+SKIP lane_wake.py picker execution; no fresh sync set to run it against
