@@ -5308,3 +5308,6 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T14:02:41Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T14:02:43Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T14:02:48Z"}
+{"ev": "add", "id": "A-856", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "allocation", "what": "picker gate: PDF-PANEL-IMAGE-U7S2P3-noema-REG1 critique pass-4 FLAGGED 08:53 yet lifecycle CLAIMABLE (demand_stat ready excludes it, picker must too); gate in lane_wake pickable_state with planted test", "evidence": "manifesto 09:00 worker A fresh git a026b19ced 08:58 EST: CLAIMABLE total 3, ready 1/1 = LEGIBILITY-U6-R46 pair only, REG1 flagged pass-4 08:53 still CLAIMABLE", "concept": "C442", "ts": "2026-12-18T14:03:32Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T14:03:59Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T14:04:00Z"}

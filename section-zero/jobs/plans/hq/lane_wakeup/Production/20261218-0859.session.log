@@ -1,0 +1,9 @@
+session_id: prod-0859-1797602423
+08:59:46 step 1 RUN read OPS-LANE-WAKEUP.md + previous 0856 wake/resp + git fetch muse/sz-jobs
+09:00:00 step 1 EXIT 0 previous paired but resp exit:none; fetch head a026b19ced
+09:00:27 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0859 --side ravi --run-kind production --claim
+09:00:50 step 2 EXIT 4 NONE claimable skipped 2 noema-side resp-debt=3 oldest 20261218-0110
+09:01:12 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr + census grep lifecycle
+09:01:19 step 3 EXIT 0 census SUBMITTED 5 legibility, CLAIMABLE 3 test (U6 R46 pair + PANEL-IMAGE REG1 noema), PENDING 3 FRESH-CHECK, HELD 46; asks open 131 repeated, lens communication
+09:01:19 DECIDE picked none caught up, no duplicate ask for exit:none class A-849, actions carry owed reviews
+09:01:36 step 4 RUN write TLDR 20261218-0859.md + jobcommit TLDR-P0859
