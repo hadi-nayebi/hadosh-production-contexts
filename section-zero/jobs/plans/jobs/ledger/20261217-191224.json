@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-B1906",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1906.md",
+   "hq/lane_wakeup/TestB/20261217-1906.session.log",
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R26.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 1906 PDF-LEGIBILITY-U13-ravi-R26 wakeup"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1906 PDF-LEGIBILITY-U13-ravi-R26 wakeup session count fix",
+  "enqueued_at": 1797552653.436737
+ },
+ {
+  "job_id": "CLAIM-Production-1910",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R27.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U14-ravi-R27 by Production-1910 before work",
+  "enqueued_at": 1797552679.8450527
+ },
+ {
+  "job_id": "SWEEP-1912",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2044.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

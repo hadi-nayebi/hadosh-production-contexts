@@ -1,0 +1,21 @@
+session_id: sz-testb-20261217-1906-worker
+19:06:49 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+19:06:50 step 1 EXIT 0 fresh git fetched
+19:06:56 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1906 --side ravi --claim
+19:07:18 step 2 EXIT 0 claim output saved scratch/testb-1906-claim.txt
+19:07:45 step 3 RUN sed instance front matter; cat history files heads; ls instance dir
+19:08:23 step 3 EXIT 0 instance+history read, pdf 6p PatrickHand sha matches pin
+19:08:23 step 4 RUN pdftotext -bbox + python Tf scan for caption size
+19:08:42 step 4 EXIT 0 Tf sizes 22/13/12pt, caption 12pt => 8.06px at 400
+19:08:42 step 5 RUN pdftoppm -png -scale-to-x 400 -scale-to-y -1 unit-13.pdf render prefix; ls renders
+19:09:04 step 5 EXIT 0 renders 6x 400x566, captions readable dark-on-white sampled p2+p5
+19:09:04 step 6 RUN write checklist.json + submit.md; jobs.py run-checks instance
+19:09:31 step 6 EXIT 0 run-checks GREEN 6/6
+19:09:31 step 7 RUN jobs.py seal instance --output checklist; asks seen/open/lens
+19:10:30 DECIDE 17/17 pass V43 (8.06px@400 normalised 21.76>9, PatrickHand not banned, captions readable sampled); seal SUBMITTED
+19:10:30 step 7 EXIT 0 sealed SUBMITTED ENG-seal-19093266 queued, asks seen/open/lens read
+19:10:30 step 8 RUN jobcommit TLDR-B1906 TLDR+session log+asks.jsonl
+19:10:31 step 8 EXIT 0 jobcommit TLDR-B1906 queued
+19:10:52 step 8 EXIT 35 jobcommit refused instance not in --files, fix once
+19:10:52 step 9 RUN jobcommit TLDR-B1906 with instance+checklist+renders+submit+TLDR+session+asks
+19:10:53 step 9 EXIT 0 jobcommit TLDR-B1906 queued with instance files
