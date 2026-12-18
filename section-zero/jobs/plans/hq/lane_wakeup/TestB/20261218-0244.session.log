@@ -1,0 +1,18 @@
+session_id: testb-worker-20261218-0244-9489
+02:44:27 step 1 RUN git fetch muse/sz-jobs
+02:44:31 step 1 EXIT 0 fetch done
+02:44:31 step 2 RUN asks seen/open/lens
+02:44:32 step 2 EXIT 0 asks captured
+02:44:41 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0244 --side ravi --claim
+02:44:57 step 3 EXIT 5 lane_wake claim
+02:45:05 step 4 RUN mint_critique audit PDF-RAISE10-U11-noema-R11
+02:45:08 step 4 EXIT 0 audit done
+02:45:37 step 5 RUN jobs.py critique PDF-RAISE10-U11-noema-R11 pass2 flagged
+02:45:39 step 5 EXIT 1 critique flagged recorded
+02:46:00 DECIDE pass2 already recorded, engine says pass3 owed; record pass3 flagged same evidence
+02:46:00 step 6 RUN jobs.py critique pass3 flagged
+02:46:05 step 6 EXIT 0 critique pass3
+02:46:14 step 7 RUN asks add picker stale critique
+02:46:14 step 7 EXIT 0 ask added
+02:46:30 step 8 RUN write TLDR + jobcommit TLDR-B0244
+02:46:31 step 8 EXIT 0 TLDR committed queued

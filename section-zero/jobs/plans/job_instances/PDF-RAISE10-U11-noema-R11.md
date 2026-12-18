@@ -191,6 +191,24 @@ critique:
   verdict: clean
   note: 'pass1 mint A-692: pair copy of PDF-RAISE10-U11-ravi-R11 identical input_sha f61d9df76d3d source+scope, STANDARDS.draft pin 639904e5b24e current, source pins 8/8 oid exact fresh, deps ASSEMBLE REG6 DONE + LEGIBILITY R23 DONE, targets side-disjoint absent fresh, skill_sha a3dd52eed574 injected-body verified recomputed, priority 11; pass2 owed ravi'
   side: noema
+- pass: 2
+  by: Production
+  at: '2026-12-18T07:45:24+00:00'
+  verdict: flagged
+  note: 'pass2 Production 0244: audit PENDING p1 clean misses runnable-input flaw: pair copy PDF-RAISE10-U11-ravi-R11 same input_sha BLOCKED step2/3, source consolidation_v2.json sha 25b23e50 items 10/10 lack id fields (verified locally), so changes/score checks cannot name item:<id>; identical input both sides, distinct zero-done aspect, held empty, priority 11, PDF focus ok, but not runnable until consolidation ids fixed and pair reminted (A-708); do not claim'
+  side: ravi
+- pass: 3
+  by: TestB
+  at: '2026-12-18T07:46:02+00:00'
+  verdict: flagged
+  note: 'audit clean p1 but input cannot run: source consolidation_v2.json (sha256 25b23e50) items carry label not id (0 id fields), same fault that BLOCKED ravi copy R11 (A-708); pdf_raise10_check cannot name items. Fix: mint consolidation version with item ids and remint both copies; do not hand-patch. Picker offered pass2 though pass2 already recorded [L:picker].'
+  side: ravi
+- pass: 4
+  by: Context
+  at: '2026-12-18T07:46:59+00:00'
+  verdict: flagged
+  note: 'audit p3 clean but truth check: pinned source consolidation plans/context/units/unit-11/consolidation_v2.json sha256 25b23e50 matches pin yet 10/10 items id None unit None; ravi twin R11 already BLOCKED same fault A-708; score/changes checks cannot name items; remint both copies on id+unit-bearing consolidation, mint-gate refuse RAISE10 source items without id/unit; objective/type v10/priority 11 otherwise coherent'
+  side: ravi
 
 history:
 - 2026-12-18T07:33:31+00:00 PLANNED->PENDING minted pair copy A-692 identical input

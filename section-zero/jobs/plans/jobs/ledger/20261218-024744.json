@@ -1,0 +1,105 @@
+[
+ {
+  "job_id": "TLDR-0237b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0237-resp.md",
+   "hq/lane_wakeup/Context/20261218-0237-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0237 resp",
+  "enqueued_at": 1797579924.675915
+ },
+ {
+  "job_id": "ENG-critique-02452560",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-RAISE10-U11-noema-R11.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-RAISE10-U11-noema-R11",
+  "enqueued_at": 1797579928.019138
+ },
+ {
+  "job_id": "ENG-critique-02460237",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-RAISE10-U11-noema-R11.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-RAISE10-U11-noema-R11",
+  "enqueued_at": 1797579964.981848
+ },
+ {
+  "job_id": "TLDR-0242e",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2150.lock",
+   "hq/inbox_ravi/r-2150.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0242 noema note r-2150 hourly asks",
+  "enqueued_at": 1797579974.0935898
+ },
+ {
+  "job_id": "TLDR-B0244",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0244.md",
+   "hq/lane_wakeup/TestB/20261218-0244.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0244 picked none, critique pass3 flagged R11",
+  "enqueued_at": 1797579991.6933975
+ },
+ {
+  "job_id": "SWEEP-0247",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0245__context__0245.md",
+   "hq/team_ravi/testb-20261218-0244__testb__0244.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
