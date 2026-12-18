@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "TLDR-2159",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2159.md",
+   "hq/lane_wakeup/Context/20261217-2159.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 116,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup picked none exit4",
+  "enqueued_at": 1797562881.5709457
+ },
+ {
+  "job_id": "TLDR-2152r",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-LEGIBILITY.review.v17.lock",
+   "job_types/_claims/locks/PDF-SEG-DRAFT.review.v18.lock"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "cross-review LEGIBILITY U4-noema-CAL9 checks 6/6 verdict fail-by-construction verified; engine review stamp refused YAML ParserError line279 landed instance; SEG-DRAFT U4S1-ravi-CAL2 already side-stamped",
+  "enqueued_at": 1797562890.2874048
+ },
+ {
+  "job_id": "TLDR-2160",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-2159-resp.md",
+   "hq/lane_wakeup/TestB/20261217-2159-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2159 accept",
+  "enqueued_at": 1797562901.679638
+ },
+ {
+  "job_id": "SWEEP-2202",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-2157-resp.md",
+   "hq/team_ravi/production-20261217-2159__production__2159.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
