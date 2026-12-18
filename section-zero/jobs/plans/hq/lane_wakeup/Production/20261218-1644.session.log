@@ -1,0 +1,32 @@
+session_id: prod-worker-20261218-1644-7f3a
+16:44:24 step 1 RUN cd ~/workspace/section-zero/polish && date && ls OPS-LANE-WAKEUP.md lane_wake.py asks.py && sed -n '1,240p' plans/job_types/ops/OPS-LANE-WAKEUP.md
+16:44:24 step 1 EXIT 0 read OPS-LANE-WAKEUP v15 fresh type
+16:44:34 step 2 RUN mkdir -p plans/hq/lane_wakeup/Production ~/workspace/scratch && ls -1 plans/hq/lane_wakeup/Production/ | tail -20
+16:44:34 step 2 EXIT 0 previous wake 20261218-1639 with resp present; no 1644 collision
+16:45:37 step 3 RUN cat plans/hq/lane_wakeup/Production/20261218-1639.md and -resp.md
+16:45:37 step 3 EXIT 0 previous 1639 critique duplicate verified, resp present exit none, resp-debt 3, A-1007/A-1010
+16:45:37 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+16:45:39 step 4 EXIT 0 fresh git f5c6d475579e
+16:45:47 step 5 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open --job sz-prod-lane-tldr; lens --job sz-prod-lane-tldr --next
+16:45:48 step 5 EXIT 0 asks seen/open/lens captured to scratch prod1644-asks.txt
+16:46:32 step 6 RUN grep -c open asks in prod1644-asks.txt
+16:46:32 step 6 EXIT 0 187 open asks A-123..A-1010 lens growth
+16:46:32 DECIDE AGENTS.md 16:44 update noted: PDF/visual worker briefs must attach actual reference page images, carry into direct-PDF action under A-1007
+16:46:32 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1644 --side ravi --run-kind production --claim
+16:46:38 step 7 EXIT 5 lane_wake output captured scratch prod1644-lane_wake.txt
+16:47:05 step 8 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S1P1-noema-REG12
+16:47:06 step 8 EXIT 0 audit REG12 captured
+16:47:18 step 9 RUN grep frontmatter critique/lifecycle/minted_by/priority/held_on/sources both REG12 copies + census production/test
+16:47:19 step 9 EXIT 0 REG12 pair + census captured
+16:47:59 step 10 RUN grep -n critique/lifecycle/minted_by/source sha both REG12 + census via grep lifecycle/run_kind
+16:47:59 step 10 EXIT 0 REG12 critique stamps + census captured
+16:48:14 DECIDE AGENTS 16:46 update: direct-PDF briefs carry whole approved U1-U5 collection page images + prev last frame, common-rules first, compare >=3 units; carry under A-1007
+16:48:14 step 11 RUN compare REG12 source blocks both copies; check REG18-R SUBMITTED side/claimed_by/side_review
+16:48:14 step 11 EXIT 1 REG12 source diff + REG18-R state captured
+16:48:34 step 12 RUN git status --porcelain -- plans/hq/asks.jsonl plans/hq/lane_wakeup/Production/20261218-1644.session.log; date
+16:48:34 step 12 EXIT 0 status checked
+16:48:34 DECIDE do not re-record REG12 pass1: already clean by a1004-worker 21:32Z both copies, audit clean, source identical; pass2 owed Noema A-1010; duplicate offer A-380
+16:49:39 step 13 RUN write plans/hq/lane_wakeup/Production/20261218-1644.md TLDR
+16:49:39 step 13 EXIT 0 TLDR written
+16:50:07 step 14 RUN python3 plans/context/jobcommit.py TLDR-P1644 "Production 1644 wakeup critique REG12 duplicate verified production caught up" --files plans/hq/lane_wakeup/Production/20261218-1644.md plans/hq/lane_wakeup/Production/20261218-1644.session.log plans/hq/asks.jsonl --author ravi
+16:50:08 step 14 EXIT 0 jobcommit TLDR-P1644 queued
