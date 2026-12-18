@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-1848a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2041.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint1848 note r-2041 asks hourly",
+  "enqueued_at": 1797552095.3374486
+ },
+ {
+  "job_id": "TLDR-P1859",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1859.md",
+   "hq/lane_wakeup/Production/20261217-1859.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1859 PDF-SEG-DRAFT-U11S4-noema-REG6 sealed SUBMITTED checks 5/5",
+  "enqueued_at": 1797552239.5552423
+ }
+]

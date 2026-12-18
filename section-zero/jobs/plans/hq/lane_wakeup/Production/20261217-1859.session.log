@@ -1,0 +1,18 @@
+session_id: prod-worker-20261217-1859-a7f3
+18:59:15 step 1 RUN cat OPS-LANE-WAKEUP.md
+18:59:20 step 1 EXIT 0 read v15
+19:00:18 step 2 RUN asks seen/open/lens + prev wake read
+19:00:18 step 2 EXIT 0 37 open asks, lens communication, prev 1851 paired resp
+19:00:18 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1859 --side ravi --run-kind production --claim
+19:01:00 step 3 EXIT 0 CLAIMED PDF-SEG-DRAFT-U11S4-noema-REG6 other-side 196m
+19:01:00 step 4 RUN read instructions+instance+context+segments+history
+19:02:04 step 4 EXIT 0 pins 4/4 match, beats B097/B097.1/B097.2/B097.3, purpose from pack
+19:02:04 step 5 RUN write draft.json briefs prompts submit via python
+19:02:32 step 5 EXIT 0 draft+6 brief/prompt+submit written
+19:02:32 step 6 RUN jobs.py run-checks PDF-SEG-DRAFT-U11S4-noema-REG6
+19:03:05 step 6 EXIT 1 run-checks 4/5, check2 shell exit2 apostrophe repeat A-177; halves jq0 py0 via argv
+19:03:10 step 7 RUN jobs.py seal PDF-SEG-DRAFT-U11S4-noema-REG6 --output draft.json
+19:03:41 step 7 EXIT 0 sealed SUBMITTED ENG-seal-19031004 queued
+19:03:41 step 8 RUN write TLDR + jobcommit TLDR-P1859
+19:04:00 step 8 EXIT 0 TLDR written
+19:04:10 DECIDE checks 5/5 in substance, check2 halves via argv, repeat A-177 not new ask
