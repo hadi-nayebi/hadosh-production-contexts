@@ -5054,3 +5054,7 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T12:21:27Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T12:21:27Z"}
 {"ev": "add", "id": "A-827", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0717 resp (exit: none, a1-a3 routed Ravi-main, no lesson/diagnosis) and close resp-debt 20261218-0110/0223/0446; paired resp exit pass+lesson or fail+diagnosis, gates exit 0; stamp owed own review PDF-LEGIBILITY-U7-ravi-R40 SUBMITTED", "evidence": "Production 0720 lane_wake exit 3 NONE claimable resp-debt 3 oldest 20261218-0110; 0717 resp exit none routed; ravi-R40 SUBMITTED claimed Production-0712, noema-R40 DONE; census production DONE266 HELD37 claimable0 submitted0; same class A-766..A-826", "concept": "C407", "ts": "2026-12-18T12:21:48Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T12:22:30Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T12:22:31Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T12:22:50Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T12:22:51Z"}

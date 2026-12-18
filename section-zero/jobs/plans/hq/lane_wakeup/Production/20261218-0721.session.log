@@ -1,0 +1,12 @@
+session_id: prod-worker-20261218-0721-7c41
+07:20:10 step 1 RUN git fetch origin muse/sz-jobs; read OPS-LANE-WAKEUP v15
+07:20:14 step 1 EXIT 0 fetched; type read
+07:20:20 step 2 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+07:20:21 step 2 EXIT 0 116 open asks A-123..A-826 repeated; lens communication
+07:20:30 step 3 RUN lane_wake.py --lane Production --worker Production-0720 --side ravi --run-kind production --claim
+07:20:38 step 3 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110
+07:20:50 step 4 RUN census production + R40 pair + fresh git ls-tree
+07:21:34 step 4 EXIT 0 production DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted0; ravi-R40 SUBMITTED, noema-R40 DONE; 0717 resp exit none routed
+07:21:48 step 5 RUN asks.py add WORKER C407 repair 0717 resp + resp-debt + stamp ravi-R40
+07:21:48 step 5 EXIT 0 A-827
+07:22:00 step 6 DECIDE picked none caught up -> graduation bottleneck; owed own review named for PART B, no MINT ask
