@@ -1,0 +1,20 @@
+session_id: testb-worker-20261218-0325-7f3a91c2
+03:26:05 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+03:26:13 step 1 EXIT 0 7c44b9f5e9 batch 03:25:09
+03:26:13 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+03:26:27 step 2 EXIT 0 seen
+03:26:27 step 3 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+03:26:32 step 3 EXIT 0 growth
+03:26:32 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+03:26:48 step 4 EXIT 0 96 lines all REPEATED oldest A-37 age 411 runs newest A-720
+03:26:48 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0325 --side ravi --claim
+03:27:02 step 5 EXIT 4 NONE claimable 5 UNIT-PDF lead-only SKIPPED noema REG1 side, ravi R13 own-side SUBMITTED
+03:27:02 step 6 RUN python3 plans/core/jobs/demand_stat.py
+03:27:12 step 6 EXIT 0 minted 180/100 ravi 0 ready 0 running 1 waiting review noema 0/0/0 stars 48 graduated 9/101
+03:27:12 step 7 RUN grep -l lifecycle SUBMITTED and IN_REVIEW plans/job_instances/*.md
+03:28:16 step 7 EXIT 0 no SUBMITTED/IN_REVIEW locally; R13 DONE claimed Context-0310 modified 03:26 during wake; CLAIMABLE only noema REG1; PENDING ravi R35 pass2 owed noema
+03:28:16 DECIDE picked none valid exit4; no owed review/xrev/pass2 for TestB; starvation is existing A-720, no duplicate ask
+03:28:24 step 8 RUN python3 shape-check 20261218-0325.md bound lines
+03:28:29 step 8 EXIT 0 shape ok
+03:28:29 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0325 "TestB 0325 wakeup picked none exit4" --files plans/hq/lane_wakeup/TestB/20261218-0325.md plans/hq/lane_wakeup/TestB/20261218-0325.session.log plans/hq/asks.jsonl --author ravi
+03:28:38 step 9 EXIT 0 queued TLDR-B0325
