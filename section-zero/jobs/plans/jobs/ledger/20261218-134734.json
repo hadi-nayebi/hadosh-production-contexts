@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "LIAISON-1343",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261218-1345-2__liaison__1345.md",
+   "hq/team_ravi/liaison-20261218-1345__liaison__1345.md"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 13:43 brief n-2943..2951 ask A-971",
+  "enqueued_at": 1797619530.167195
+ },
+ {
+  "job_id": "SYNC-MERGE-1347",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/74492.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]

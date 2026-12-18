@@ -5972,3 +5972,9 @@
 {"ev": "add", "id": "A-971", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main blocks cite pending worker note 6x this window (LIAISON 13:16, DEVIATION 13:19, SPRINT 13:26, SPRINT 13:33, DASHBOARD 13:38, SPEC-GAP 13:41); cite post-delivery r-id naming job; n-2945/n-2946/n-2949/n-2950/n-2951 unanswered by name", "evidence": "main chat seq135085/135158/135266/135377/135450/135502 all noema: pending worker note; r-2255..r-2258 sent unnamed in chat; r-2258 credits n-2948 only; n-2945 13:21 n-2946 13:23 n-2949 13:37 n-2950 13:40 n-2951 13:43 no r-note names them", "concept": "C266", "ts": "2026-12-18T18:45:04Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T18:45:12Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T18:45:19Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T18:46:42Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T18:46:48Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T18:47:18Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T18:47:19Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T18:47:27Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-18T18:47:27Z"}
