@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S4-noema-REG18-R
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION redo round REG18-R (redo of KILLED PDF-SEG-CONTEXT-U11S4-noema-REG18: Forward-1518 claim expired at kill_at on unprovisioned pdf_checks cite root, no seal; ravi REG18 DONE, this copy
   completes the pair on identical input) (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
@@ -106,10 +106,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: PDF-SEG-CONTEXT-U11S4-noema-REG18
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: noema-pipeline-next1135
+claimed_at: '2026-12-18T21:42:55+00:00'
+done_at: '2026-12-18T21:42:55+00:00'
+own_minutes: 5
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -155,12 +155,16 @@ critique:
     scope unit-11 S4, type v12 graduated, priority10, held_on empty, accept_output false); deps PDF-SEGMENT-U11-ravi-PROD DONE + PDF-SEG-CONTEXT-U11S3-ravi-PROD DONE, inputs present; distinct aspect mid-unit
     P10 consolidation; minting ravi-R would duplicate DONE copy'
   side: ravi
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U11S4-noema-REG18-R/context_pack.md
 history:
 - 2026-12-18T21:26:53+00:00 PLANNED->PENDING minted redo of KILLED PDF-SEG-CONTEXT-U11S4-noema-REG18 by noema-antistall1618; pass2 owed ravi
 - 2026-12-18T21:35:21+00:00 PENDING->CLAIMABLE inputs ready
-maker_run: ''
+- 2026-12-18T21:42:55+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next1135
+- 2026-12-18T21:42:55+00:00 CLAIMED->RUNNING
+- 2026-12-18T21:42:55+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U11S4-noema-REG18-R/context_pack.md
+maker_run: noema-pipeline-next1135
 claimed_head: ''
-kill_at: ''
+kill_at: '2026-12-18T22:02:55+00:00'
 killed_count: 0
 ---
 # PDF-SEG-CONTEXT — Segment context pack
