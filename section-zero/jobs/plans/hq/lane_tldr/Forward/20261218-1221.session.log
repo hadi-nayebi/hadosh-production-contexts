@@ -1,0 +1,9 @@
+session_id: fwd1221-20261218-noclaimable-legibilityr50audit
+RUN sync.py phase1 targeted diff vs forward-1142 tree exit 0 head 1dbaf2453b20fce5a18aca647f86a0004e8e4580 quota remaining 4989 fetched 18 syncset all True
+BLOCKED execution-risk system notice on sync exec result: synced lane_wake.py/jobs.py/mint_critique.py not executed this wake; no exception taken
+RUN textual scan grep lifecycle CLAIMABLE job_instances/*.md exit 0 count 0
+RUN read 1212 + 1157 WAKEUPs, OPS-LANE-TLDR v12, OPS-LANE-RESPOND v16, lanes.noema.yaml Forward builder max_claimed 1
+RUN textual critique pass2 audit PDF-LEGIBILITY-U7-noema-R50 vs ravi-R50: identical objective/type_version17/priority2/input_sha1d3923e5/skill_sha db4120f8/held_on empty; diffs only side-disjoint targets absent at head; 7/7 source pins == head blob shas (r25 pdf 5ea493c1, record a887bf33, pages 40929c1c/a719c5e6/da2b3ec7/4cbdb639, STANDARDS 02ed877b); verdict clean, recording blocked
+DECIDE picked none honest shape checks 1/1 (sync) rather than claiming picker/critique exits not run
+DECIDE TLDR pair via direct gh_batch seal route per pickup fix; all other pushes main batcher
+SKIP minting (lanes never mint), side:ravi, resp/team/HQ (agent layer)
