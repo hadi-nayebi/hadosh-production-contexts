@@ -225,6 +225,12 @@ standards_sha: cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d
 same_input_reason: 'C173 CAL3 batch delete+remint TLDR-2130b: CAL2 batch flaw (u4p2 ravi skill_sha 47434c0c stale vs landed 90398693 n-2729; U4S1 draft_brief pairs side-specific inputs input_sha differ
   Context-2128); CAL3 approved_panel same input both sides, skill pin re-derived at mint'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+- pass: 2
+  by: noema-pipeline-next2155
+  at: '2026-12-18T02:55:05+00:00'
+  verdict: flagged
+  note: 'pass2 noema targeted FLAGGED: PDF-PANEL-IMAGE-u4p2-P4-ravi-CAL3 pri30 C173 calibration CAL3; input_sha 047c6700 identical pair copy, source pins 6/6 exact fresh, deps none, counted_overlays [] correct, targets side-disjoint, pass1 clean, no MISSING, BUT skill_sha 47434c0c59c6 does not match sha256 90398693e70a of landed PDF-PANEL-IMAGE skill file - D19 pin stale/wrong, stays PENDING, no CLAIMABLE flip faked; owner repin both copies to landed skill sha256 or delete+remint clean, then pass3; mint skill-pin gate must hash landed file not body'
+  side: noema
 minted_by: ravi
 input_sha: 047c67009b38f30d81ac502746b004944be77fe3
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
