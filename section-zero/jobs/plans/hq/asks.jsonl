@@ -4091,3 +4091,8 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T05:38:18Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T05:38:20Z"}
 {"ev": "add", "id": "A-646", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Remint/repin PDF-APPLY-U6-ravi-R6 to PDF-STAMP80-U6-ravi-R10: depends_on PDF-STAMP80-U6-ravi-R1 CANCELLED and PDF-APPLY-U6-ravi-R5 INVALIDATED, critique pass3 flagged Context 0037 (pair of A-643 noema-R6)", "evidence": "Context 0037 lane_wake exit5 critique fallback pass3; mint_critique audit HELD p2 C2 dead deps C32/C38/C43 null fields; record flagged 2026-12-18T05:38:33Z; held_on requires re-pin to R10, R10 itself HELD", "concept": "C321", "ts": "2026-12-18T05:38:40Z"}
+{"ev": "add", "id": "A-647", "job": "sz-dashboard-30min", "kind": "MINT", "resp": "growth", "what": "Cold scores below 80: U7 74 U9 71 U10 76 U11 73 U12 74 U13 72 U14 78 (n-2767/n-2771/n-2777), U6/U8 maker-only 80/81 cold pending; mint per-unit class-fix jobs U6-U14 oldest-first with shared checklist (strip beat codes/headers, hand-letter balloons, fill voids, enlarge labels) before any stamp queue", "evidence": "pdf_board 00:36 git e623fd242 ge80 7/14 was 13/14 on maker scores; r-2131 class defect accepted; n-2777 view per-unit + shared checklist", "concept": "C449", "ts": "2026-12-18T05:38:59Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T05:38:59Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T05:38:59Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T05:39:47Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T05:39:48Z"}
