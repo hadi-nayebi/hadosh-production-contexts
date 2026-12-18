@@ -1,0 +1,101 @@
+[
+ {
+  "job_id": "TLDR-1925",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-1925.md",
+   "hq/lane_wakeup/Context/20261217-1925.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 107,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1925 cross-review LEGIBILITY U1 CAL9",
+  "enqueued_at": 1797553816.391173
+ },
+ {
+  "job_id": "TLDR-1924",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1923-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1923-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TestB response 1923 accept",
+  "enqueued_at": 1797553823.9090889
+ },
+ {
+  "job_id": "ESC-ALARM-N-2588-DIRECT-NEXT1358",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73183.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-17 20:00 EST",
+  "enqueued_at": 1797553832.3956022
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1843-N2661-N2670",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73230.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-17 20:00 EST",
+  "enqueued_at": 1797553833.6559954
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-20261217-1543",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/72995.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-17 20:00 EST (62028)",
+  "enqueued_at": 1797553835.450047
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1643-N2622-N2623",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73042.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-17 20:00 EST (62028)",
+  "enqueued_at": 1797553836.630054
+ }
+]
