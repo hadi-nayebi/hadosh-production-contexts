@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261218-0221-48520-8511
+02:21:20 step 1 RUN ls lane_wakeup + read OPS-LANE-WAKEUP v15 + previous 0217 pair head
+02:21:38 step 1 EXIT 0 previous picked none exit3, no 022x files
+02:21:51 step 2 RUN git fetch repo muse/sz-jobs
+02:21:51 step 2 EXIT 0 fetched c666bdeb6e
+02:21:56 step 3 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+02:21:57 step 3 EXIT 0 seen/open/lens captured to scratch
+02:22:10 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0221 --side ravi --claim
+02:22:17 step 4 EXIT 0 lane_wake output captured
+02:22:38 step 5 RUN read history 6 files + instance front matter + source sha verify
+02:24:34 step 5 EXIT 0 history 6 files read, pins 4/4 git-blob match, lane Context claimed_by Context-0221
+02:24:34 DECIDE LIVE_CAP aspect: running own none at claim so cap 0/2 before, 1/2 after R12, second-claim path not exercised this wake; mint-on-claim refused exact gate, no mint-on-empty (claim succeeded)
+02:24:34 step 6 RUN build TEST report + TLDR 20261218-0221 with asks/lens
+02:24:34 step 6 EXIT 0 report built
+02:24:53 step 7 RUN python3 plans/core/jobs/jobs.py seal OPS-LANE-WAKEUP-ravi-R12 --output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R12.md --by Context-0221
+02:24:54 step 7 EXIT 0 seal output captured
+02:25:04 step 8 RUN python3 plans/core/jobs/jobs.py run-checks OPS-LANE-WAKEUP-ravi-R12 --live
+02:25:05 step 8 EXIT 0 run-checks captured
+02:25:13 step 9 RUN python3 plans/context/jobcommit.py TLDR-0221 Context wakeup R12 --files instance TEST TLDR session submit asks --author ravi
+02:25:14 step 9 EXIT 0 jobcommit captured queued TLDR-0221
