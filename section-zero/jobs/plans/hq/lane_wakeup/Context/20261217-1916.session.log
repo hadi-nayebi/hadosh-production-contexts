@@ -1,0 +1,15 @@
+session_id: ctx-worker-1916-1797553024
+19:17:23 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens + read prev wake
+19:17:26 step 1 EXIT 0 fetch+asks+prev read
+19:17:40 step 2 RUN python3 plans/hq/asks.py open/lens (saved) + lane_wake --claim
+19:18:00 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1916 --side ravi --claim
+19:18:09 step 3 EXIT 0 lane_wake claim output saved
+19:18:29 step 4 RUN read instance+partner+submit+checklist
+19:18:29 step 4 EXIT 0 read
+19:18:50 step 5 RUN jobs.py run-checks PDF-LEGIBILITY-U13-noema-R26 + sha/pdfinfo/pdffonts/renders
+19:18:53 step 5 EXIT 0 checks+sample
+19:19:09 step 6 RUN asks.py add kill-scan U9-R20
+19:19:10 step 6 EXIT 0 ask added
+19:19:50 DECIDE review evidence pass: checks 6/6, sample 5/5, partner agrees; worker does not stamp
+19:19:50 step 7 RUN write TLDR + jobcommit TLDR-1916
+19:19:56 step 7 EXIT 0 TLDR bound lines once

@@ -1,0 +1,67 @@
+[
+ {
+  "job_id": "TLDR-1916",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-1916.md",
+   "hq/lane_wakeup/Context/20261217-1916.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 92,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 1916 review PDF-LEGIBILITY-U13-noema-R26",
+  "enqueued_at": 1797553197.2130485
+ },
+ {
+  "job_id": "ENG-review-00200497",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U13-noema-R26.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-LEGIBILITY-U13-noema-R26",
+  "enqueued_at": 1797553205.173546
+ },
+ {
+  "job_id": "ENG-review-00201232",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U11S4-noema-REG6.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-DRAFT-U11S4-noema-REG6",
+  "enqueued_at": 1797553212.9427526
+ },
+ {
+  "job_id": "SWEEP-1921",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261217-1918__testb__1918.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
