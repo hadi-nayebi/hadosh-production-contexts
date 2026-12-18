@@ -1,0 +1,20 @@
+session_id: prod-worker-20261218-0402-61323ae6
+04:02:16 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0402 --side ravi --run-kind production --claim
+04:02:28 step 1 EXIT 4 kill-scan undecided PDF-PANEL-IMAGE-U7S2P3-noema-REG1: side=noema scanner side=ravi past kill_at 2026-12-18T08:48:02+00:00 — owner side kills its own (r-1294) [lane Production] killed now: none · u
+04:02:28 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+04:02:29 step 2 EXIT 0 seen 
+04:02:29 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+04:02:29 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+04:02:29 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+04:02:29 step 4 EXIT 0 growth 
+04:02:42 step 5 RUN grep -E ^(instance_id|type_id|type_version|lifecycle|run_kind|side|claimed_by|claimed_at|maker_run|side_review|review|done_at): plans/job_instances/PDF-LEGIBILITY-U9-noema-R38.md
+04:02:42 step 5 EXIT 0 type_id: PDF-LEGIBILITY instance_id: PDF-LEGIBILITY-U9-noema-R38 type_version: 17 lifecycle: SUBMITTED claimed_by: noema-pipeline-next0315 claimed_at: '2026-12-18T09:00:52+00:00' done_at: '2026-12-18T09:00:52+00:00' side: noema run_kind: test maker_run: TestB-1700 
+04:02:42 step 6 RUN ls plans/job_instances/PDF-LEGIBILITY-U9-noema-R38.files/
+04:02:44 step 6 EXIT 0 submit.md 
+04:03:43 step 7 RUN python3 deliverable-checks PDF-LEGIBILITY-U9-noema-R38 (6 checks from front matter)
+04:03:43 step 7 EXIT 0 6 deliverable checks executed, see TLDR
+04:03:56 step 8 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp communication --concept C407 --what repair Production 0355 resp exit none...
+04:03:56 step 8 EXIT 0 ask added
+04:04:38 DECIDE picked none production (exit 4) but review owed PDF-LEGIBILITY-U9-noema-R38 per lane_wake; worker verified 6/6 checks, stamp is agent PART B
+04:04:47 step 9 RUN python3 plans/context/jobcommit.py TLDR-P0402 wakeup --files plans/hq/lane_wakeup/Production/20261218-0402.md plans/hq/lane_wakeup/Production/20261218-0402.session.log plans/hq/asks.jsonl --author ravi
+04:05:04 step 9 EXIT 0 QUEUED TLDR-P0402 depth 4
