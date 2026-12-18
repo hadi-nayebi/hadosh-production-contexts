@@ -1,0 +1,8 @@
+session_id: fwd1000-20261218-critique-r48
+RUN sync.py targeted diff exit 0 head fdd67418a7ec4d65604d612a55235f8c6674fa74 quota 4778/5000 fetched 11
+RUN lane_wake.py --lane Forward --worker Forward-1000 --side noema --claim exit 5 critique fallback PDF-FRESH-CHECK-U6-ravi-R48 pass4, resp-debt debt=5 escalation-only
+DECIDE no claimable builder instance; critique fallback, no claim, no mint
+RUN mint_critique.py audit --ids PDF-FRESH-CHECK-U6-ravi-R48 exit 0 PENDING p3 C1/C4
+DECIDE flagged: C1 sync artifact (pdf present at head tree), C4 segment-plan mix, type v13 current, pass2 assemble-record mismatch + pass3 blind leak unresolved, R49 supersedes (noema SUBMITTED, ravi CLAIMED), dead round
+RUN jobs.py critique PDF-FRESH-CHECK-U6-ravi-R48 --pass 4 --by Forward --side noema --verdict flagged exit 0
+SKIP claim/seal of instance (critique only); TLDR pair via direct gh_batch seal/review route
