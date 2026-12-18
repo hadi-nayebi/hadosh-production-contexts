@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-0715",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0714-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0714-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0714 accept",
+  "enqueued_at": 1797596399.1249857
+ },
+ {
+  "job_id": "ENG-review-12200497",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U7-noema-R40.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-LEGIBILITY-U7-noema-R40",
+  "enqueued_at": 1797596405.0875068
+ },
+ {
+  "job_id": "TLDR-0716b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0716-resp.md",
+   "hq/lane_wakeup/Context/20261218-0716-resp.session.log",
+   "job_instances/PDF-LEGIBILITY-U7-noema-R40.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0716 resp",
+  "enqueued_at": 1797596421.6797824
+ }
+]
