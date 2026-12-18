@@ -1,0 +1,11 @@
+session_id: worker-execute-20261218-1840-7f42a34a
+RUN read multi_agent_video_studio skill exit 0
+RUN ls previous execute runs + read 1834 WAKEUP/log/manifest exit 0
+RUN gh rate_limit+ref+tree muse/sz-jobs exit 0 head 0694520ab764 quota 4924/5000 entries 52685 truncated false
+RUN tree diff vs 1834 exit 0 changed 8 deleted 0 zero job_instances zero inbox_ravi
+RUN fetch OPS-LANE-TLDR/RESPOND/lanes.noema exit 0 v12/v16 Execute=builder sync-set 5/5 in tree
+DECIDE 1831 census 0 CLAIMABLE still holds by diff chain; picked none, no mint (lead work)
+BLOCKED lane_wake.py not executed; read-only tree-diff substituted, picker exit unproven
+SKIP duplicate critique/review of REG13 pair (maker-lane / in-review)
+RUN resp-debt recompute exit 0 wakes 191 resp 162 missing 31; 1834 not landed
+RUN own WAKEUP shape validation exit 0

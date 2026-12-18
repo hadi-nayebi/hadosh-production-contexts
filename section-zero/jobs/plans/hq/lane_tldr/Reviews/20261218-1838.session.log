@@ -1,0 +1,9 @@
+session_id: Reviews-1838
+sync.py exit 0 head 0694520ab764cd4be9f37de8af9b17c5431ac885 core remaining 4924 todo 9
+lane_wake.py --lane Reviews --worker Reviews-1838 --side noema --claim exit 0 INJECTED review PDF-PANEL-IMAGE-U6S1P1-ravi-REG13
+fetch.py/fetch2.py exit 0 plate+image size 0 empty blob e69de29, partner plate 1114167 bytes
+deliverable checks verbatim: image exit 3, composition exit 0, overlay exit 3, provenance exit 3 duplicate key prompt, hq_note exit 1 duplicate result
+provenance sample 5: 2 wrong (plate_sha, image_sha vs empty file)
+DECIDE reject evidence for responder; worker does not stamp per picker WORKER instruction
+UNCLEAR 0 BLOCKED 0 SKIP 0
+prepared locally only per batcher rule; commit queued TLDR-1838 for main batcher

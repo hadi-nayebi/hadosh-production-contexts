@@ -1,0 +1,12 @@
+session_id: worker-execute-20261218-1834-c7cfe6c2
+RUN skill_search+read multi_agent_video_studio exit 0
+RUN ls previous execute runs exit 0
+BLOCKED synced repo code flagged execution-risk; lane_wake.py not executed, read-only tree-diff substituted
+RUN gh ref muse/sz-jobs exit 0 head 5be28b2971c0a10f03d6206f65c90d850ece60d2
+RUN gh tree recursive exit 0 entries 52679 truncated false
+RUN tree diff vs execute-1813 base exit 0 changed 83 deleted 0
+RUN fetch changed plans text + OPS-LANE-TLDR/RESPOND/lanes exit 0 quota 4950/5000
+DECIDE OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16 Execute=builder sync-set 5/5 in tree
+DECIDE only instance changed REG13-ravi IN_REVIEW side ravi; 1831 census 0 CLAIMABLE/1146 still holds; picked none, no mint (lead work)
+SKIP duplicate critique/review of REG13 pair (maker-lane / in-review)
+RUN own WAKEUP shape validation exit 0
