@@ -1,0 +1,8 @@
+session_id: context-0050-respond-noema-r13-fcf470bf
+00:50:52 step 1 RUN claimed OPS-LANE-RESPOND-noema-R13 via Context lane_wake other-side D64, read injected instructions and history
+00:51:30 step 2 RUN verify 0713 report pins 5/5, blob at FETCH_HEAD, TLDR-B0713 ledger, worker log
+00:51:30 DECIDE picked-none honest mint/lane-map fault accept pass lesson none, three actions answered
+00:51:55 step 3 RUN team_post + hq_append + voice note
+00:52:30 step 4 RUN write resp and run deliverable checks
+decision: accept
+exit: pass

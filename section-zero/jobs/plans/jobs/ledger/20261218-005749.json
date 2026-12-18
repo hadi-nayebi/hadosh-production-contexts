@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-0050",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_tldr/Context/20261216-0050-resp.session.log",
+   "hq/lane_wakeup/TestB/20261218-0049-resp.session.log",
+   "hq/lane_wakeup/TestB/TEST-OPS-LANE-RESPOND-noema-R13-resp.session.log",
+   "jobs/ctx/TLDR-0050.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: TestB response 0049 blocked"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context OPS-LANE-RESPOND-noema-R13 sealed SUBMITTED accept/pass TestB 0713",
+  "enqueued_at": 1797573218.0379865
+ },
+ {
+  "job_id": "TLDR-0053",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0053-resp.md",
+   "hq/lane_wakeup/Context/20261218-0053-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0053",
+  "enqueued_at": 1797573406.854969
+ },
+ {
+  "job_id": "SWEEP-0057",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261218-0055__testb__0055.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
