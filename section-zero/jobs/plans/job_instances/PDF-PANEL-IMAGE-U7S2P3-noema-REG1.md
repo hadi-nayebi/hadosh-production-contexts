@@ -208,7 +208,7 @@ history:
   Forward-0318), type/input not fault, pair ravi REG1 DONE identical input; change: claim fields cleared, next claim must be a different worker in an executing session running lane_wake (never Reviews-0238/Forward-0318,
   never merge partial); claim-deadline fallback applies if unclaimed 30min'
 - 2026-12-18T14:12:48+00:00 CLAIMABLE->CLAIMED by Forward-0903 (executing session, different worker, sources verified at head 57b6f086)
-- 2026-12-18T14:34:23+00:00 CLAIMED->KILLED passed kill_at 2026-12-18T14:32:48+00:00 (20 min)
+- 2026-12-18T14:39:26+00:00 CLAIMED->KILLED passed kill_at 2026-12-18T14:32:48+00:00 (20 min)
 killed_count: 3
 held_count: 1
 chain_strikes: 0
