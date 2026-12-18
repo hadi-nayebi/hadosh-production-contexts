@@ -1,0 +1,20 @@
+session_id: prod-worker-20261218-0147-406a4ced
+01:47:52 step 1 RUN git fetch muse/sz-jobs
+01:47:54 step 1 EXIT 0 fetch ok
+01:48:15 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+01:48:15 step 2 EXIT 0 seen 
+01:48:15 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+01:48:15 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Pro
+01:48:15 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+01:48:15 step 4 EXIT 0 truth 
+01:48:32 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0147 --side ravi --run-kind production --claim
+01:48:45 step 5 EXIT 0 kill-scan undecided PDF-SEG-DRAFT-U4S1-noema-CAL2: side=noema scanner side=ravi past kill_at 2026-12-18T06:18:38+00:00 — owner side kills its own (r-1294) [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Producti
+01:49:07 step 6 RUN read instance+TLDR0015+prev resp+history files
+01:50:26 step 7 RUN team_post+hQ+write TEST resp+resp.session.log
+01:50:50 step 7 EXIT 0 resp+log written, team/HQ bound
+01:51:06 step 8 RUN jobs.py run-checks OPS-LANE-RESPOND-ravi-R14-R2
+01:51:07 step 8 EXIT 0 run-checks
+01:51:13 step 9 RUN jobs.py seal OPS-LANE-RESPOND-ravi-R14-R2 --by Production-0147
+01:51:14 step 9 EXIT 0 seal
+01:51:30 DECIDE TLDR STANDARD, resp-debt 0110 carried as finding, no new ask (A-668/A-634 already open)
+01:52:16 step 10 RUN jobcommit TLDR-P0147
