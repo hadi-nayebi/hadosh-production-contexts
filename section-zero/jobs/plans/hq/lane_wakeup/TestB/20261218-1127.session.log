@@ -1,0 +1,22 @@
+session_id: sz-testb-20261218-1127-worker
+11:27:59 step 1 RUN git fetch + read OPS-LANE-WAKEUP + asks seen/open/lens
+11:28:02 step 1 EXIT 0 read type and asks
+11:28:15 step 2 RUN asks open to scratch + lane_wake claim TestB
+11:28:22 step 2 EXIT 0 claim output in scratch
+11:28:29 step 3 RUN mint_critique audit PDF-RAISE10-U7-noema-R25 + read instance
+11:28:30 step 3 EXIT 0 audit read
+11:28:40 step 4 RUN verify pair/sources/critique state for R25
+11:28:40 step 4 EXIT 0 pair and sources verified
+11:28:47 step 5 RUN jobs.py critique PDF-RAISE10-U7-noema-R25 pass2 clean
+11:28:49 step 5 EXIT 0 critique recorded
+11:28:57 step 6 RUN census lifecycles + lens check communication
+11:28:57 step 6 EXIT 0 census done
+11:29:04 step 7 RUN full census + read previous TestB TLDR format
+11:29:04 step 7 EXIT 0 census and format read
+11:29:18 step 8 RUN grep prior CRITIQUE TLDR format + verify pass2 in instance
+11:29:18 step 8 EXIT 0 format verified
+11:29:38 step 9 RUN write TLDR 20261218-1127.md
+11:29:38 DECIDE critique verdict clean: audit p1 clean, pair present, sources/deps verified
+11:29:38 step 9 EXIT 0 TLDR written
+11:29:46 step 10 RUN jobcommit TLDR-B1127 TLDR+session log
+11:29:47 step 10 EXIT 0 commit queued TLDR-B1127

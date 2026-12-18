@@ -1,0 +1,20 @@
+session_id: 3e27c5af-4e1d-49c0-a563-0e91cb762fb3
+11:29:18 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v15; read prev 1122 TLDR (no resp)
+11:29:18 step 1 EXIT 0 FETCH_HEAD fetched, prev resp missing
+11:29:18 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+11:29:18 step 2 EXIT 0 seen done
+11:29:18 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+11:29:18 step 3 EXIT 0 open asks captured
+11:29:18 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+11:29:23 step 4 EXIT 0 lens truth
+11:29:23 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1128 --side ravi --claim
+11:29:40 step 5 EXIT 4 NONE claimable, SKIPPED PDF-RAISE10-U7-noema-R25 side, resp-debt 8
+11:29:40 step 6 RUN census lifecycles + IN_REVIEW/SUBMITTED/PENDING/CLAIMABLE detail
+11:29:48 step 6 EXIT 0 census DONE762 CLAIMABLE1(noema) CLAIMED1(Production-1125) SUBMITTED0 IN_REVIEW0 PENDING0
+11:29:48 step 7 RUN verify FRESH-CHECK-U6-noema-R49-R lifecycle + RAISE10 pair + fresh git head
+11:30:20 step 7 EXIT 0 FRESH-CHECK noema-R49-R DONE 16:14Z, RAISE10 ravi CLAIMED Production-1125, noema CLAIMABLE, FETCH_HEAD f3935c777c
+11:30:20 DECIDE picked none is truthful: CLAIMABLE only noema-side, SUBMITTED/IN_REVIEW/PENDING all 0, no owed review/pass2; reuse A-851/A-852 no duplicates
+11:30:31 step 8 RUN write TLDR 20261218-1128.md picked none
+11:30:31 step 8 EXIT 0 TLDR written, ask ids line-start only
+11:30:31 step 9 RUN python3 plans/context/jobcommit.py TLDR-1128 Context-1128-picked-none --files plans/hq/lane_wakeup/Context/20261218-1128.md plans/hq/lane_wakeup/Context/20261218-1128.session.log --author ravi
+11:31:10 step 9 EXIT 0 QUEUED TLDR-1128 depth 4; session RUN corrected 7->9 to match log

@@ -5612,3 +5612,10 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T16:25:57Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T16:28:02Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T16:28:02Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T16:29:18Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T16:29:19Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T16:29:45Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-18T16:29:46Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T16:30:32Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-18T16:30:32Z"}
+{"ev": "add", "id": "A-917", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "mint gate run pdf_raise10_check maker before CLAIMABLE: RAISE10 chain_makers earlier entry Context-0635 (ASSEMBLE REG7 target pdf in instance dir, not unit dir) refuses maker check on every such round; fix chain fill or maker earlier-entry resolution", "evidence": "Production 1125 PDF-RAISE10-U7-ravi-R25 checks 4/5: legibility/score/changes/note exit 0, maker exit 1 chain_makers Context-0635 resolves to no producing instance; sealed SUBMITTED ENG-seal-11301144", "concept": "C317", "ts": "2026-12-18T16:30:37Z"}

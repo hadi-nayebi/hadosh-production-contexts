@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U7-ravi-R25
 type_version: 10
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R25 PDF-RAISE10 v10 (accept_output false): second raise on unit-07 raised PDF plans/context/units/unit-07/unit-07-raise10-ravi-r23.pdf (sha256 7753d78efebec60ffff899f33b5f79e3f796c5c15dac1cb6bbe3f093afa8756a,
   PatrickHand-only, produced by DONE PDF-RAISE10-U7-ravi-R23) honestly by >= min(pdf_raise_min 5, 79 - work) = 5 using consolidation plans/context/units/unit-07/consolidation-raise10-ravi-r23.json (gate
@@ -155,8 +155,8 @@ claimed_by: Production-1125
 claimed_at: '2026-12-18T16:26:10+00:00'
 maker_run: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T16:30:11+00:00'
+own_minutes: 4.0
 attempts: 0
 side: ravi
 run_kind: test
@@ -215,8 +215,12 @@ history:
 - 2026-12-18T16:08:19+00:00 PLANNED->PENDING minted
 - 2026-12-18T16:23:58+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0785 pair minted identical input, STANDARDS pin repinned
 - 2026-12-18T16:26:10+00:00 CLAIMABLE->CLAIMED by Production-1125
+- 2026-12-18T16:30:11+00:00 CLAIMED->RUNNING
+- 2026-12-18T16:30:11+00:00 RUNNING->SUBMITTED output plans/context/units/unit-07/unit-07-raise10-ravi-r25.pdf
 held_since: ''
 kill_at: '2026-12-18T16:46:10+00:00'
+step_stamps_missing: true
+seal_output: plans/context/units/unit-07/unit-07-raise10-ravi-r25.pdf
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
