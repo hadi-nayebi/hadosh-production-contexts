@@ -1,0 +1,22 @@
+session_id: ctx-worker-20261218-0927-e8747c0e
+09:27:37 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+09:27:55 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read; previous 0923 TLDR no resp yet, 0920 paired
+09:27:55 step 2 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs; git -C ~/workspace/section-zero/repo rev-parse FETCH_HEAD
+09:28:07 step 2 EXIT 0 FETCH_HEAD 71e24650a7 batch 09:27:02
+09:28:07 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+09:28:14 step 3 EXIT 0 asks seen/open 125 lines lens growth
+09:28:14 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0927 --side ravi --claim
+09:28:33 step 4 EXIT 3 NONE claimable resp-debt6 mint-on-empty lead only
+09:28:33 step 5 RUN census lifecycle counts + CLAIMABLE/SUBMITTED/IN_REVIEW/PENDING lists
+09:28:49 step 5 EXIT 0 census DONE757 HELD46 PENDING3 CLAIMED2 CLAIMABLE0 SUBMITTED0 IN_REVIEW0; 0923 resp exists R49 DONE
+09:28:49 step 6 RUN extract open ask ids and tail A-850..852
+09:29:04 step 6 EXIT 0 125 open asks A-53..A-852; A-851/A-852 repeats
+09:29:04 DECIDE picked none legitimate: exit3 + census CLAIMABLE0 SUBMITTED0 IN_REVIEW0, no owed review/xrev/pass2 eligible; repeats A-851/A-852 not new asks
+09:29:19 step 7 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind NOEMA --resp allocation --concept C110 --what kill-scan undecided PDF-LEGIBILITY-U6-noema-R46 past kill_at
+09:29:45 step 7 EXIT 0 asks add A-866 NOEMA kill-scan R46
+09:29:45 step 8 RUN write plans/hq/lane_wakeup/Context/20261218-0927.md
+09:29:52 step 8 EXIT 0 TLDR written
+09:29:52 step 9 RUN picked-none coherence check on TLDR (stamps none/none, checks 1/1, queued TLDR-0927, bound lines once)
+09:29:59 step 9 EXIT 0 check PASS
+09:29:59 step 10 RUN python3 plans/context/jobcommit.py TLDR-0927 "Context wakeup 0927 picked none" --files plans/hq/lane_wakeup/Context/20261218-0927.md plans/hq/lane_wakeup/Context/20261218-0927.session.log plans/hq/asks.jsonl --author ravi
+09:30:18 step 10 EXIT 0 QUEUED TLDR-0927 depth 1

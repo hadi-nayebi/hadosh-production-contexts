@@ -1,0 +1,12 @@
+session_id: testb-worker-20261218-0928-52260
+09:29:00 step 1 RUN git fetch repo
+09:29:02 step 1 EXIT 0 fetch done
+09:29:02 step 2 RUN asks seen/open/lens
+09:29:02 step 2 EXIT 0 asks done
+09:29:26 step 3 RUN lane_wake --lane TestB --worker TestB-0928 --side ravi --claim
+09:29:34 step 3 EXIT 0 claim output saved
+09:29:55 step 4 RUN queue census + remote head
+09:29:55 step 4 EXIT 0 census done
+09:30:11 DECIDE picked none is repeat A-720/A-37, no new ask minted
+09:30:11 step 5 RUN write TLDR + jobcommit TLDR-B0928
+09:30:11 step 5 EXIT 0 TLDR written
