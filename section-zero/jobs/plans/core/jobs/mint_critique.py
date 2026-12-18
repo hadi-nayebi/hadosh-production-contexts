@@ -1936,6 +1936,41 @@ def audit(iid, fm, cache, tv):
             f.append(("C60", f"named lane {_nl} is not a live {side} lane (live: {sorted(_live)}); "
                              f"{_bound} binds this round to a lane that never wakes",
                       "cancel + remint routed to a live lane of this side"))
+    # C64 claim window can fire (pipeline-next0730, r-2225 ask 2): OPEN
+    # excludes CLAIMED/RUNNING, so no audit rule ever read the absolute
+    # kill_at -- planted CLAIMED rounds with kill_at before claimed_at,
+    # 10h after it (bucket 10, kill_at_minutes 20), missing, or garbage
+    # audited with findings identical to the honest window. Claim-expiry
+    # kills (LEGIBILITY U6-noema-R46 n-2890/91, PANEL REG1) are the cost
+    # when the window is wrong the other way: an inverted kill_at kills
+    # on first scan, an overlong one never fires and the round sits
+    # claimed unmeasured. A claimed/running test round must carry a
+    # parseable claimed_at + kill_at with 0 < kill_at-claimed_at ==
+    # kill_at_minutes when stamped (1min tolerance), else <=120min
+    # (2x the 60min max bucket). Production exempt like C14-C60.
+    if fm.get("run_kind") == "test" and lc in ("CLAIMED", "RUNNING"):
+        def _ts64(_k):
+            _v = fm.get(_k)
+            if not isinstance(_v, str) or not _v.strip():
+                return None
+            try:
+                _t = dt.datetime.fromisoformat(_v.strip().replace("Z", "+00:00"))
+            except ValueError:
+                return None
+            return _t if _t.tzinfo else _t.replace(tzinfo=dt.timezone.utc)
+        _ca64, _ka64 = _ts64("claimed_at"), _ts64("kill_at")
+        if _ca64 is None or _ka64 is None:
+            f.append(("C64", f"claimed round without parseable claimed_at/kill_at "
+                             f"({fm.get('claimed_at')!r} / {fm.get('kill_at')!r}); kill clock cannot fire",
+                      "restamp claimed_at + kill_at = claimed_at + kill_at_minutes at claim"))
+        else:
+            _win64 = (_ka64 - _ca64).total_seconds() / 60.0
+            _km64 = fm.get("kill_at_minutes")
+            _km64 = _km64 if isinstance(_km64, int) and not isinstance(_km64, bool) and _km64 > 0 else None
+            if _win64 <= 0 or (_km64 is not None and abs(_win64 - _km64) > 1) or (_km64 is None and _win64 > 120):
+                f.append(("C64", f"kill_at window {_win64:g}min from claimed_at "
+                                 f"(kill_at_minutes {_km64!r}); inverted or overlong claim window",
+                          "restamp kill_at = claimed_at + kill_at_minutes (2x size_bucket)"))
     out = []
     for x in f:
         if x not in out:
@@ -2109,6 +2144,21 @@ def selftest():
             not any(c == "C63" for c, *_ in _a63(f"pdf_raise10_check.py score --source-consolidation {_u}consolidation.json --source-consolidation-sha {_csha63} --new-pdf {_u}not-built.pdf --new-pdf-sha {'c' * 64}")))
     finally:
         ROOT = _root63
+    # C64 plants (pipeline-next0730): claimed window inverted / overlong /
+    # missing / garbage flags; honest window and unclaimed round clean.
+    _c64 = {"type_id": "PDF-LEGIBILITY", "lifecycle": "CLAIMED", "run_kind": "test",
+            "type_version": 17, "version": 17, "objective": "x" * 50, "side": "noema",
+            "claimed_by": "Execute-1", "claimed_at": "2026-12-18T10:00:00+00:00",
+            "size_bucket": 10, "kill_at_minutes": 20}
+    for _mut64, _want64, _nm64 in (
+            ({"kill_at": "2026-12-18T09:50:00+00:00"}, True, "C64 inverted kill_at flagged"),
+            ({"kill_at": "2026-12-18T20:00:00+00:00"}, True, "C64 overlong kill_at flagged"),
+            ({}, True, "C64 missing kill_at flagged"),
+            ({"kill_at": "soon"}, True, "C64 garbage kill_at flagged"),
+            ({"kill_at": "2026-12-18T10:20:00+00:00"}, False, "C64 honest window clean"),
+            ({"lifecycle": "CLAIMABLE"}, False, "C64 unclaimed round exempt")):
+        a = audit("PDF-LEGIBILITY-U7-noema-R99", dict(_c64, **_mut64), {}, {"PDF-LEGIBILITY": 17})
+        chk(_nm64, any(c == "C64" for c, *_ in a) == _want64)
     a = audit("R-ravi-R1", {"type_id": "PDF-ASSEMBLE", "lifecycle": "HELD", "run_kind": "test", "held_on": "",
                              "type_version": 12, "objective": "x" * 50, "caption_font": V44_FONT}, {}, tv)
     chk("C5 empty held_on", any(c == "C5" for c, *_ in a))
