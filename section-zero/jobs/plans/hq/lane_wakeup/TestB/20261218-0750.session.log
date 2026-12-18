@@ -1,0 +1,32 @@
+session_id: worker-testb-20261218-0750-ddb51725
+07:51:00 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+07:51:02 step 1 EXIT 0 e230c2efbc82
+07:51:02 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+07:51:02 step 2 EXIT 0 seen
+07:51:02 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr | head -n 120
+07:51:03 step 3 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exit4 NO
+07:51:03 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+07:51:03 step 4 EXIT 0 communication
+07:51:07 step 5 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr | wc -l; python3 plans/hq/asks.py open --job sz-testb-lane-tldr | tail -n 5
+07:51:08 step 5 EXIT 0 102
+07:51:08 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0750 --side ravi --claim
+07:51:31 step 6 EXIT 0 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+07:52:08 step 7 RUN for f in plans/job_instances/PDF-FRESH-CHECK-U8-noema-R39.md plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R39.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-RESPOND-noema-R13-resp.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-RESPOND-ravi-R13-resp.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md plans/job_types/_later/PDF-FRESH-CHECK.md; do echo "== $f"; head -n 5 "$f"; done
+07:52:08 step 7 EXIT 0 == plans/job_instances/PDF-FRESH-CHECK-U8-noema-R39.md
+07:52:08 step 8 RUN sha256sum plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf plans/context/units/unit-07/TRANSCRIPT_LOCKED.md plans/context/STANDARDS.draft.json plans/job_instances/PDF-SEGMENT-U7-ravi-R4/segments.json plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/panel_map.json plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/record.txt; cat plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/record.txt; cat plans/job_instances/PDF-SEGMENT-U7-ravi-R4/segments.json; cat plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/panel_map.json
+07:52:08 step 8 EXIT 0 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09  plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf
+07:52:17 step 9 RUN mkdir -p ~/workspace/scratch/u7r42 && pdftoppm -r 100 -png plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf ~/workspace/scratch/u7r42/p && ls ~/workspace/scratch/u7r42 && pdfinfo plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf | head -n 12 && pdffonts plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf
+07:52:22 step 9 EXIT 0 p-1.png
+07:52:22 step 10 RUN pdftotext -layout plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf - | head -n 200
+07:52:22 step 10 EXIT 0 Unit 7
+07:52:40 step 11 RUN cat plans/context/units/unit-07/TRANSCRIPT_LOCKED.md
+07:52:40 step 11 EXIT 0 # Unit 7 — TRANSCRIPT LOCKED (Hadi 2026-12-13 01:00 EST: "lock this as our one version")
+07:53:56 step 12 RUN python3 ~/workspace/scratch/write_u7r42.py
+07:53:56 step 12 EXIT 0 std 10P/6F panels 8P/4F done 0.643 off ['std:T1', 'std:V1', 'std:V2', 'std:V5', 'std:V6', 'std:V41', 'panel:P7', 'panel:P9', 'panel:P10', 'panel:P12']
+07:54:00 step 13 RUN python3 plans/core/jobs/jobs.py run-checks --live PDF-FRESH-CHECK-U7-ravi-R42
+07:55:32 step 13 EXIT 0 mode live: checks read the working tree, not the pins
+07:55:39 step 14 RUN python3 plans/core/jobs/jobs.py seal PDF-FRESH-CHECK-U7-ravi-R42 --by TestB-0750 --output plans/job_instances/PDF-FRESH-CHECK-U7-ravi-R42/fresh_status_7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09.json
+07:55:41 step 14 EXIT 0 PDF-FRESH-CHECK-U7-ravi-R42 PDF-FRESH-CHECK round R42 v13, unit-07: independently score the first chain-assembled blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf (sha256 7ca23f
+07:56:38 DECIDE scored cold from rendered pages+transcript only, N/A excluded from done, V5/V41 FAIL typed captions/off-space P1-P2, P7/P9/P10/P12 FAIL unlabelled/omitted steps
+07:56:38 step 15 RUN python3 plans/context/jobcommit.py TLDR-B0750 "TestB 0750 PDF-FRESH-CHECK-U7-ravi-R42 done 0.643" --files <instance+report+status+submit+TLDR+session log> --author ravi
+07:56:39 step 15 EXIT 0 queued TLDR-B0750

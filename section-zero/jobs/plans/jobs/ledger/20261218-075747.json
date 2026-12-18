@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-B0750",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0750.md",
+   "hq/lane_wakeup/TestB/20261218-0750.session.log",
+   "job_instances/PDF-FRESH-CHECK-U7-ravi-R42.md"
+  ],
+  "deletes": [],
+  "lines_added": 60,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0750 PDF-FRESH-CHECK-U7-ravi-R42 done 0.643",
+  "enqueued_at": 1797598599.4592369
+ },
+ {
+  "job_id": "TLDR-0754",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0754.md",
+   "hq/lane_wakeup/Context/20261218-0754.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Context wakeup 0754 review PDF-RAISE10-U7-noema-R23 third offer checks 5/5",
+  "enqueued_at": 1797598637.473935
+ },
+ {
+  "job_id": "SWEEP-0757",
+  "author": "ravi",
+  "files": [
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

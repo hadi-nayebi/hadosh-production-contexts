@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261218-0754-f6f8c07c
+07:54:35 step 1 RUN date; ls lane_wakeup/Context; read OPS-LANE-WAKEUP v15 + plans AGENTS; cat prev 0751 TLDR+resp
+07:54:35 step 1 EXIT 0 prev wake 0751 review RAISE10-U7-noema-R23 resp present, resp a1 routed no stamp
+07:54:46 step 2 RUN git fetch muse/sz-jobs; asks seen/open/lens --job sz-ctx-lane-tldr
+07:55:00 step 2 EXIT 0 FETCH_HEAD 5c92012ebcf5 asks open 122 lines lens production
+07:55:00 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0754 --side ravi --claim
+07:55:23 step 3 EXIT 0 REVIEW PDF-RAISE10-U7-noema-R23 third offer, resp-debt 6, mint-on-empty lead only
+07:55:23 step 4 RUN read instance front matter + submit + partner; census lifecycle
+07:55:37 step 4 EXIT 0 noema SUBMITTED claimed_by noema-pipeline-next0565 partner ravi-R23 CLAIMED Production-0750 census DONE744 HELD65 SUBMITTED2 CLAIMED2 PENDING2
+07:55:37 step 5 RUN python3 plans/core/jobs/jobs.py run-checks PDF-RAISE10-U7-noema-R23
+07:56:31 step 5 EXIT 0 run-checks 5/5 exit 0 CHECKS GREEN pdf sha256 5e1fa487bd6d score_rise 5.40
+07:56:31 DECIDE third offer of same cross-review (0747, 0751, 0754): both prior resps accepted with a1 routed and no jobs.py review stamp, repeat A-171/A-749; rerun checks, agent must stamp this wake or picker re-offers again
+07:56:31 step 6 RUN write TLDR 20261218-0754.md
+07:57:02 step 6 EXIT 0 TLDR written
+07:57:15 step 7 RUN python3 plans/context/jobcommit.py TLDR-0754 --files TLDR session asks.jsonl --author ravi
+07:57:26 step 7 EXIT 0 QUEUED TLDR-0754 depth 2

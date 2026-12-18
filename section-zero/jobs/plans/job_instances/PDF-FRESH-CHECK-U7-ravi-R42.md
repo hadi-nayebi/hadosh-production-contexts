@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U7-ravi-R42
 type_version: 13
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R42 v13, unit-07: independently score the first chain-assembled blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U7-ravi-REG7/unit-07.pdf (sha256 7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09)
   produced by DONE PDF-ASSEMBLE-U7-ravi-REG7 (cover score/changes/gaps withheld, pdf_checks assembled --pages 4 --refuse-maker-score PASS, fonts PatrickHand-Regular only, PDF-LEGIBILITY-U7-noema-R40 DONE
@@ -184,10 +184,20 @@ history:
 - 2026-12-18T12:51:17+00:00 CLAIMABLE->CLAIMED by TestB-0750
 - 2026-12-18T12:55:40+00:00 CLAIMED->RUNNING
 - 2026-12-18T12:55:40+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U7-ravi-R42/fresh_status_7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09.json
+- 2026-12-18T12:57:40+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 held_since: ''
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T13:11:17+00:00'
 seal_output: plans/job_instances/PDF-FRESH-CHECK-U7-ravi-R42/fresh_status_7ca23f3786eef65fe6406de3116828d2e471c936ab1debd731bdbedbbf3fdb09.json
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: TestB 0750 checks 4/4 done 0.643
+  at: '2026-12-18T12:57:40+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-18T12:57:40+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
