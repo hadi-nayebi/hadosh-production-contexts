@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U6-ravi-R46
 type_version: 17
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY test round 46 unit-06 at v17: judge RAISE10-raised PDF plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf sha256 10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb,
   produced by DONE PDF-RAISE10-U6-ravi-R21; per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 10 lettered panels, 0 silent, 4 pages, PatrickHand-Regular only. Aspect: post-raise smallest
@@ -159,8 +159,8 @@ redo_of: ''
 deadline: ''
 claimed_by: TestB-0901
 claimed_at: '2026-12-18T14:02:36+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T14:04:32+00:00'
+own_minutes: 1.9
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -249,9 +249,12 @@ history:
 - 2026-12-18T13:52:10+00:00 PLANNED->PENDING minted
 - 2026-12-18T13:58:28+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0635
 - 2026-12-18T14:02:36+00:00 CLAIMABLE->CLAIMED by TestB-0901
+- 2026-12-18T14:04:32+00:00 CLAIMED->RUNNING
+- 2026-12-18T14:04:32+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U6-ravi-R46/checklist.json
 held_since: ''
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T14:22:36+00:00'
+seal_output: plans/job_instances/PDF-LEGIBILITY-U6-ravi-R46/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

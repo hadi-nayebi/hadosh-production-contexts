@@ -104,7 +104,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U9-ravi-R43
 type_version: 17
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'LEGIBILITY test round 43 unit-09 at v17: judge RAISE10-raised PDF plans/context/units/unit-09/unit-09-raise10-ravi-r20.pdf sha256 1cab63adffd97f4df30b17a20471d773d92d142b405c7aa0dc068a59833cc29f,
   produced by DONE PDF-RAISE10-U9-ravi-R20; per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 11 lettered panels 4 pages, PatrickHand-Regular only. Aspect: smallest balloon and caption size
@@ -254,10 +254,21 @@ history:
 - 2026-12-18T13:44:50+00:00 CLAIMABLE->CLAIMED by Production-0844
 - 2026-12-18T13:46:18+00:00 CLAIMED->RUNNING
 - 2026-12-18T13:46:18+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U9-ravi-R43/checklist.json
+- 2026-12-18T14:03:46+00:00 SUBMITTED->IN_REVIEW side-review yes by sprint0859-review
 held_since: ''
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T14:04:50+00:00'
 seal_output: plans/job_instances/PDF-LEGIBILITY-U9-ravi-R43/checklist.json
+side_review:
+  by: sprint0859-review
+  verdict: 'yes'
+  evidence: 'sprint0859 review: run-checks 6/6 GREEN (checklist pdf_binding render_width render_set font_binding hq_note), checklist 11/11 pass fail_count0 verdict pass pdf_sha 1cab63ad caption_px8.06 norm21.77
+    vs V43min9 PatrickHand only, render-2 viewed captions legible phone width, reader Production-0844 not reviewer, maker TestB-0548'
+  at: '2026-12-18T14:03:46+00:00'
+side_reviews:
+- by: sprint0859-review
+  verdict: 'yes'
+  at: '2026-12-18T14:03:46+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
