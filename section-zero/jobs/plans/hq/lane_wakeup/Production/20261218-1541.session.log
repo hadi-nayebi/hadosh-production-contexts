@@ -1,0 +1,9 @@
+session_id: prod1541-af25ebf3
+15:42:33 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 1536 TLDR/resp + asks seen/open/lens
+15:42:33 step 1 EXIT 0 fresh head 9fae2c8398, asks open 184, lens communication
+15:42:33 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1541 --side ravi --run-kind production --claim
+15:43:03 step 2 EXIT 3 NONE claimable, review offered PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R, resp-debt 3 oldest 20261218-0110
+15:43:03 step 3 RUN grep REG11-R local + fresh git show + production census
+15:43:45 step 3 EXIT 0 REG11-R local IN_REVIEW TestB-1501 vs fresh KILLED 9fae2c8398; production DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted0
+15:43:45 DECIDE picked none caught up, no new MINT ask; A-990/A-949 already open, lens communication = resp-debt
+15:44:10 step 4 RUN python3 plans/context/jobcommit.py TLDR-P1541 Production-1541-picked-none-caught-up --files plans/hq/lane_wakeup/Production/20261218-1541.md plans/hq/lane_wakeup/Production/20261218-1541.session.log --author ravi

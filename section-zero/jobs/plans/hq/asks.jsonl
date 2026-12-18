@@ -6265,3 +6265,5 @@
 {"ev": "add", "id": "A-999", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side hand-written claimed_at/kill_at/done_at/held_since outside jobs.py claim/seal/move; name any non-ISO timestamp form still in use", "evidence": "LIFECYCLE_GAPS row 50; census 1141 all ISO by convention; GAPS-1536 gate jobs selftest 759/759", "concept": "C116", "ts": "2026-12-18T20:43:22Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T20:43:43Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T20:43:43Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T20:44:19Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "truth", "ts": "2026-12-18T20:44:19Z"}
