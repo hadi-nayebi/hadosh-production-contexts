@@ -1,0 +1,32 @@
+session_id: ctx-worker-20261218-0807-434f6d19
+08:07:42 DECIDE worker PART A only; stamp 0807 NY clock; read OPS-LANE-WAKEUP v15 + previous 0803 pair before claim
+08:07:42 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md + ls lane_wakeup/Context
+08:07:42 step 1 EXIT 0 OPS-LANE-WAKEUP v15; previous 0803 TLDR+resp present
+08:07:42 step 2 RUN cat 20261218-0803.md + 0803-resp.md + 0803.session.log
+08:07:42 step 2 EXIT 0 0803 review re-offer fifth time; resp blocked stamp refused no side_review yes A-732
+08:07:49 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in repo) && git rev-parse FETCH_HEAD
+08:07:51 step 3 EXIT 0 4a3df44870bd3b14dc4027be0915a48bb8ad9371 
+08:08:00 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+08:08:00 step 4 EXIT 0 seen 
+08:08:00 step 5 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+08:08:01 step 5 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+08:08:01 step 6 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+08:08:01 step 6 EXIT 0 allocation 
+08:08:07 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0807 --side ravi --claim
+08:08:18 step 7 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps MINT-ON-EMPTY queue UNIT-P
+08:08:47 DECIDE REVIEW pick sixth offer same instance; worker reruns checks only, never stamps; 0803 resp stamp refused no side_review yes A-732 so action routes own-side stamp first
+08:08:47 step 8 RUN grep A-732/A-171/A-749/A-595/A-473 in asks open output; grep lifecycle/claimed_by both R23 instances; cat noema-R23 submit.md
+08:08:55 step 8 EXIT 0 both R23 SUBMITTED; noema claimed_by noema-pipeline-next0565 partner Production-0750; score_rise 5.40; A-732 not in open list
+08:09:01 step 9 RUN python3 plans/core/jobs/jobs.py run-checks PDF-RAISE10-U7-noema-R23
+08:09:26 step 9 EXIT 0 check gate exit 0 check gate exit 0 check file exit 0 check file exit 0 check hq_note exit 0 CHECKS GREEN 
+08:09:33 step 10 RUN lifecycle census over plans/job_instances/*.md + open ask ids from asks output
+08:09:42 step 10 EXIT 0 DONE 745 HELD 64 IN_REVIEW 1 SUBMITTED 2 PENDING 4 CLAIMABLE 1
+08:09:42 step 11 RUN list SUBMITTED/IN_REVIEW/CLAIMABLE instance ids with claimed_by
+08:09:53 step 11 EXIT 0 RAISE10-U7-noema-R23 now IN_REVIEW (SUBMITTED at pick); FRESH-CHECK-U7-noema-R42 SUBMITTED; ravi-R23 SUBMITTED; CLAIMABLE panel-image noema-side
+08:09:53 step 12 RUN grep review/side lines in PDF-RAISE10-U7-noema-R23.md
+08:10:06 step 12 EXIT 0 side-review yes by noema-pipeline-next0590 2026-12-18T13:08:08Z SUBMITTED->IN_REVIEW; cross-review stamp now unblocked
+08:10:06 DECIDE action1 agent stamps cross-review this wake now side_review yes landed; checks 5/5 evidence
+08:10:53 step 13 RUN write TLDR plans/hq/lane_wakeup/Context/20261218-0807.md
+08:10:53 step 13 EXIT 0 TLDR written
+08:11:02 step 14 RUN python3 plans/context/jobcommit.py TLDR-0807 "Context 0807 wakeup review RAISE10-U7-noema-R23" --files plans/hq/lane_wakeup/Context/20261218-0807.md plans/hq/lane_wakeup/Context/20261218-0807.session.log plans/hq/asks.jsonl --author ravi
+08:11:03 step 14 EXIT 0 2026-12-18 08:11:03 QUEUED TLDR-0807 catalog/done (rowless): Context 0807 wakeup review RAISE10-U7-noema-R23 (3 files, depth 1) 
