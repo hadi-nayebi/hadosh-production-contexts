@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R7
 type_version: 15
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R7 OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of Execute runs as this test instance; report judged against git. Aspect this round: first clean WAKEUP round after
   the BADYAML batch (open R3/R5/R6 copies unparseable, deleted W1DEL-1557a under Hadi 14:52 batch-flaw rule); minted from the type file so front matter round-trips through jobs.read, never cloned from a
@@ -123,6 +123,15 @@ held_minutes: 0
 done_at: '2026-12-18T12:00:16+00:00'
 own_minutes: 6
 seal_output: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R7.md
+side_review:
+  by: noema-pipeline-next0535
+  verdict: 'yes'
+  evidence: pair OPS-LANE-WAKEUP-ravi-R7 DONE identical input_sha 807ed3720f4b; source pins 4/4 oid exact fresh; report picked none empty claimable queue except this test checks 1/1 findings F1 picker/LEGIBILITY U7 remint owed F2 Execute cap not blocker actions present; session log present worker_session matches report; deliverable check exit 0 locally; no skill field on OPS type
+  at: '2026-12-18T12:03:16+00:00'
+side_reviews:
+- by: noema-pipeline-next0535
+  verdict: 'yes'
+  at: '2026-12-18T12:03:16+00:00'
 attempts: 1
 side: noema
 run_kind: test
@@ -158,6 +167,7 @@ history:
 - 2026-12-18T12:00:16+00:00 CLAIMABLE->CLAIMED by Execute-0700 (pri10, scan 327 movable Ravi seal 0, PENDING 0, CLAIMABLE noema only this WAKEUP targeted, LEGIBILITY U7 R39 HELD flagged)
 - 2026-12-18T12:00:16+00:00 CLAIMED->RUNNING
 - 2026-12-18T12:00:16+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R7.md picked none empty claimable queue checks 1/1
+- 2026-12-18T12:03:16+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0535 non-maker, seal sampled 5 claims 0 wrong: pair OPS-LANE-WAKEUP-ravi-R7 DONE identical input_sha 807ed3720f4b; source pins 4/4 oid exact fresh; report picked none empty claimable queue except this test checks 1/1 findings F1 picker/LEGIBILITY U7 remint owed F2 Execute cap not blocker actions present; session log present worker_session matches report; deliverable check exit 0 locally; no skill field on OPS type
 kill_at: ''
 killed_count: 1
 ---
