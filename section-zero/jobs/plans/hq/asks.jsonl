@@ -3790,3 +3790,5 @@
 {"ev": "add", "id": "A-582", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "production", "what": "Fix 10 unreadable noema instance YAML refusing REVIEW-DEADLINE sweep at Context 2124 (OPS-LANE-RESPOND R12/R13, FRESH-CHECK U9 R13, LEGIBILITY U9 R20, PANEL-IMAGE U11S2P4 REG5 + u4p2-P2 CAL2, RAISE10 U10 R8, SEG-CONTEXT U13S8 REG8, SEG-DRAFT U4S1 CAL2, SEGMENT U10 REG9); overdue reviews stay unassigned", "evidence": "Context 2124 lane_wake REVIEW-DEADLINE apply failed 10 unreadable, WARN repeated, reviews stay with other side; A-554/A-573 named different sets", "concept": "C188", "ts": "2026-12-18T02:26:04Z"}
 {"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-18T02:26:08Z"}
 {"ev": "lens", "job": "sz-deviation-top10", "resp": "truth", "ts": "2026-12-18T02:26:09Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T02:27:05Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T02:27:06Z"}

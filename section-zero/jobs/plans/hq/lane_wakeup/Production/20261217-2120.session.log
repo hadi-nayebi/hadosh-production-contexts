@@ -1,0 +1,12 @@
+session_id: prod-worker-20261217-2120-b41c
+21:20:53 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 2117 pair + asks seen/open/lens
+21:20:53 step 1 EXIT 0 fetch c27b0386a; prev resp present; lens truth; 47 open asks repeated
+21:21:00 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2120 --side ravi --run-kind production --claim
+21:21:07 step 2 EXIT 0 lane_wake claim (see scratch prod2120)
+21:21:36 step 3 RUN sha256sum sources + blind check + pdftotext/render + read history files
+21:24:34 step 3 EXIT 1 blind exit1 chain_makers omits 5 + unreadable registry producer + source leak; pins 6/6 match; report/status/note exit0 done 0.484
+21:24:34 step 4 RUN jobs.py seal PDF-FRESH-CHECK-U6-noema-R20
+21:26:10 step 4 EXIT 0 seal SUBMITTED ENG-seal-21243469 queued own 3.5; state BLOCKED refused SUBMITTED->BLOCKED
+21:26:10 DECIDE honest TLDR checks 3/4 submitted, shape conflict is finding not false BLOCKED stamp
+21:26:10 step 5 RUN asks add A-580 + write TLDR + jobcommit TLDR-P2120
+21:26:10 step 5 EXIT 0 TLDR written

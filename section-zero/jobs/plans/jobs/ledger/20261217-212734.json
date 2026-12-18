@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-P2120",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-2120.md",
+   "hq/lane_wakeup/Production/20261217-2120.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2120 wakeup PDF-FRESH-CHECK-U6-noema-R20 done 0.484 blind exit1",
+  "enqueued_at": 1797560780.0690362
+ },
+ {
+  "job_id": "TLDR-2123",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-2122-resp.md",
+   "hq/lane_wakeup/TestB/20261217-2122-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2122 blocked",
+  "enqueued_at": 1797560829.2124739
+ }
+]
