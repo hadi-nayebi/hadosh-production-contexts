@@ -1,0 +1,31 @@
+session_id: prod-worker-0722-49705-1797596560
+07:22:47 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch:$?
+07:22:50 step 1 EXIT 0 fetch:0 
+07:22:50 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+07:22:50 step 2 EXIT 0 seen 
+07:22:50 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+07:22:50 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+07:22:50 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+07:22:51 step 4 EXIT 0 allocation 
+07:23:03 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0722 --side ravi --run-kind production --claim
+07:23:11 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+07:23:20 step 6 RUN python3 -c 
+import glob,re,collections
+c=collections.Counter(); sub=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read(4000)
+ def g(k):
+  m=re.search(r'^'+k+r':\s*(.*)$',t,re.M); return m.group(1).strip().strip('"') if m else ''
+ if g('run_kind')=='production': c[g('lifecycle')]+=1
+ if g('lifecycle') in ('SUBMITTED','IN_REVIEW'): sub.append((f.split('/')[-1][:-3],g('run_kind'),g('lifecycle'),g('claimed_by'),g('side')))
+print('production',dict(c))
+for s in sorted(sub): print(s)
+
+07:23:20 step 6 EXIT 0 production {} 
+07:23:43 step 7 RUN grep lifecycle/run_kind R40 pair + SUBMITTED census
+07:23:43 step 7 EXIT 0 ravi-R40 status above
+07:23:53 step 8 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp allocation --concept C425 --what repair-0721-resp...
+07:23:53 step 8 EXIT 0 A-828 
+07:24:05 DECIDE picked none exit3; owed review is test ravi-R40 for PART B; no production mint ask, caught up
+07:24:05 step 9 RUN write TLDR + jobcommit TLDR-P0722
+07:24:14 step 9 EXIT 0 jobcommit TLDR-P0722 queued/landed per output
