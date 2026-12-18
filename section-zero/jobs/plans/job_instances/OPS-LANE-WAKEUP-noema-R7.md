@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R7
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R7 OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of Execute runs as this test instance; report judged against git. Aspect this round: first clean WAKEUP round after
   the BADYAML batch (open R3/R5/R6 copies unparseable, deleted W1DEL-1557a under Hadi 14:52 batch-flaw rule); minted from the type file so front matter round-trips through jobs.read, never cloned from a
@@ -115,13 +115,14 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: Execute-0700
+claimed_at: '2026-12-18T12:00:16+00:00'
+maker_run: Execute-0700
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T12:00:16+00:00'
+own_minutes: 6
+seal_output: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R7.md
 attempts: 1
 side: noema
 run_kind: test
@@ -154,6 +155,9 @@ history:
 - 2026-12-18T02:10:15+00:00 CLAIMABLE->CLAIMED by Execute-2058
 - 2026-12-18T05:39:14+00:00 CLAIMED->KILLED passed kill_at 2026-12-18T02:30:15+00:00 (20 min)
 - '2026-12-18T11:57:30+00:00 KILLED->CLAIMABLE inputs ready reactivate noema-pipeline-next0525 attempts 0->1 claim fields cleared, pair OPS-LANE-WAKEUP-ravi-R7 DONE identical input_sha, volatile repins plans/job_types/lanes/lanes.ravi.yaml 94df39f02405->88d53d2ddde9, plans/context/STANDARDS.draft.json 51d0bd7672ca->0223e06ee19c, no skill field on OPS type; change: different worker claims within kill window, never merge partial (killed once expired claim Execute-2058, no seal, report target absent)'
+- 2026-12-18T12:00:16+00:00 CLAIMABLE->CLAIMED by Execute-0700 (pri10, scan 327 movable Ravi seal 0, PENDING 0, CLAIMABLE noema only this WAKEUP targeted, LEGIBILITY U7 R39 HELD flagged)
+- 2026-12-18T12:00:16+00:00 CLAIMED->RUNNING
+- 2026-12-18T12:00:16+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R7.md picked none empty claimable queue checks 1/1
 kill_at: ''
 killed_count: 1
 ---
