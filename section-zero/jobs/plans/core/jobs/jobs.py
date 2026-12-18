@@ -1910,6 +1910,12 @@ def s256_keys(tfm):
             out |= set(re.findall(r"<([A-Za-z0-9_]+_sha)>", c))
         for tool, keys in S256_TOOL_KEYS.items():
             if tool in c: out |= set(keys)
+        # sprint1642 (n-2986 PANEL-IMAGE REG12): asset_checks record-sha-full
+        # requires the named record key to be full 64-hex sha256 of its file
+        # (composition_ref_sha vs brief), but the key is a bare argument, not
+        # a <token>, so it was never exempt and the correct sha256 pin could
+        # not mint -- minters fell back to git oids, which pass2 then flags.
+        out |= set(re.findall(r"record-sha-full\s+\S+\s+([A-Za-z0-9_]+_sha)\b", c))
     return out
 
 def killed_claimers(fm):
@@ -4185,6 +4191,14 @@ def quoting_selftest(d, base):
     assert h64 in c; ok += 1
     try: mint_q("Q19", ["python3 plans/core/jobs/pdf_checks.py scene-lines <f> --before-sha <before_sha>"],
                 {"f": "s_ok.json", "before_sha": h64}); raise AssertionError("Q19 minted")
+    except SystemExit: ok += 1
+    # 19 sprint1642: 64-hex *_sha named as record-sha-full key mints (PANEL-IMAGE
+    # composition_ref_sha, n-2986); a different unbound 64-hex *_sha still refuses
+    mint_q("Q20", ["python3 plans/core/jobs/asset_checks.py record-sha-full <rec> composition_ref_sha <f>"],
+           {"rec": "s_ok.json", "f": "s_ok.json"}, fill_extra={"composition_ref_sha": h64})
+    assert read(inst_path("Q20"))[0]["composition_ref_sha"] == h64; ok += 1
+    try: mint_q("Q21", ["python3 plans/core/jobs/asset_checks.py record-sha-full <rec> plate_sha <f>"],
+                {"rec": "s_ok.json", "f": "s_ok.json", "composition_ref_sha": h64}); raise AssertionError("Q21 minted")
     except SystemExit: ok += 1
     return ok
 

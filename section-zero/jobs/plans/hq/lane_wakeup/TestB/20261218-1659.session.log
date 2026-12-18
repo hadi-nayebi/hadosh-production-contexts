@@ -1,0 +1,13 @@
+session_id: testb-worker-20261218-1659-165942
+17:00:25 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15
+17:00:25 step 1 EXIT 0 FETCH_HEAD 38bea8cc53
+17:00:58 step 2 RUN asks seen/open/lens allocation
+17:00:58 step 2 EXIT 0 open asks listed, lens allocation
+17:00:58 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1659 --side ravi --claim
+17:01:39 step 3 EXIT 5 no claimable, critique pass1 REG12 offered, resp-debt 2 oldest 1603
+17:01:39 step 4 RUN mint_critique audit REG12 + critique records + pin check
+17:03:30 step 4 EXIT 0 audit p4 clean, pins git-oid mismatch sha256 verified, critique clean x2 flagged x2
+17:03:30 DECIDE do not re-record critique pass1 on flagged REG12; picked none, route delete+remint A-1014
+17:03:30 step 5 RUN write TLDR 20261218-1659.md
+17:03:42 step 5 EXIT 0 TLDR written 20 lines
+17:03:42 step 6 RUN jobcommit TLDR-B1659

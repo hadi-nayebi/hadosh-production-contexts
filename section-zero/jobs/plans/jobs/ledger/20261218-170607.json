@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-1642m",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "hq/_workclaims/jobs-engine.lock",
+   "job_types/_claims/locks/PDF-PANEL-IMAGE.fix.v13.lock"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PANEL-IMAGE U6S1P1 REG12 delete+remint REG13 sha256 pins + s256_keys record-sha-full gate fix (n-2986)",
+  "enqueued_at": 1797631377.8785365
+ },
+ {
+  "job_id": "TLDR-B1659",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1659.md",
+   "hq/lane_wakeup/TestB/20261218-1659.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1659 picked none REG12 flagged critique re-offered",
+  "enqueued_at": 1797631428.785847
+ },
+ {
+  "job_id": "SWEEP-1706",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1656-resp.md",
+   "hq/team_ravi/production-20261218-1701__production__1701.md"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
