@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-1215a",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-noema-R13.md",
+   "job_instances/OPS-LANE-WAKEUP-ravi-R13.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 25,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "delete+remint OPS-LANE-WAKEUP R13 pair clean PENDING session-log targets pass1 clean A-934",
+  "enqueued_at": 1797614928.8227344
+ },
+ {
+  "job_id": "TLDR-1227",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1227.md",
+   "hq/lane_wakeup/Context/20261218-1227.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1227 critique-fallback OPS-LANE-WAKEUP-noema-R13 clean audit duplicate pass1 refused",
+  "enqueued_at": 1797614952.0181015
+ },
+ {
+  "job_id": "SWEEP-1230",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1223-resp.md",
+   "hq/team_ravi/production-20261218-1226__production__1226.md",
+   "hq/team_ravi/testb-20261218-1227__testb__1227.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

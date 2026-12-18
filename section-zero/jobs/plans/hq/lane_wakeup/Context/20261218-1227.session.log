@@ -1,0 +1,13 @@
+session_id: ctx-worker-202612181227-a49c42fd
+12:27:45 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens + read OPS-LANE-WAKEUP v15 prev TLDR 1225
+12:27:52 step 1 EXIT 0 FETCH_HEAD 1dbaf2453b20 lens growth asks open 132 lines
+12:27:52 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1227 --side ravi --claim
+12:28:11 step 2 EXIT 5 critique-only OPS-LANE-WAKEUP-noema-R13 pass1 resp-debt 9 no build claimable
+12:28:11 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids OPS-LANE-WAKEUP-noema-R13
+12:28:15 step 3 EXIT 0 audit p0 clean
+12:28:15 step 4 RUN read instance OPS-LANE-WAKEUP-noema-R13 + partner ravi-R13 + census
+12:28:32 step 4 EXIT 0 same objective/source pins both sides skill file present census DONE766 HELD46 PENDING4
+12:28:32 DECIDE critique clean: audit p0, v15 current, identical objective+5 source pins, held_on empty, skill pin matches objective
+12:28:32 step 5 RUN python3 plans/core/jobs/jobs.py critique OPS-LANE-WAKEUP-noema-R13 --pass 1 --by Context --side ravi --verdict clean --note ...
+12:29:08 step 5 EXIT 1 critique record refused duplicate: pass1 already recorded ravi-tldr1215-mint 17:28:29Z, pass2 owed non-minting Noema (repeat A-370)
+12:29:08 step 6 RUN write TLDR 20261218-1227.md + jobcommit TLDR-1227

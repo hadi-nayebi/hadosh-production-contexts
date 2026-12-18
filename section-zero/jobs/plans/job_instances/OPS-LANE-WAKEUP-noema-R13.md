@@ -111,9 +111,11 @@ scope:
 target_files:
 - plans/job_instances/OPS-LANE-WAKEUP-noema-R13.md
 - plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R13.md
+- plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R13.session.log
 target_paths: []
 may_create_paths:
 - plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R13.md
+- plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R13.session.log
 depends_on_instances: []
 parent_instance: ''
 redo_of: ''
@@ -137,24 +139,18 @@ lead_inbox: inbox_noema
 input_space: OPS-LANE-WAKEUP v15 wake, round R13 aspect wake-pair-13-skill
 completes_star_pair: true
 hadi_exception: 'Hadi 2026-12-17 12:48 + 13:06 EST: Ravi + Noema together mint 100 PDF-chain test instances incl lane pair, minting never stops; dashboard 02:01 pickup RED'
-input_sha: e5fd152500d837b474dc66279aa43edcb179b5ff
 skill_path: plans/job_types/_skills/OPS-LANE-WAKEUP.skill.md
 skill_sha: 8e9c752a333c8967f7eddbfadb672f06e6155c7858d887808b25da492ee62ecd
+input_sha: e5fd152500d837b474dc66279aa43edcb179b5ff
 critique:
 - pass: 1
-  by: Execute
-  at: '2026-12-18T17:06:52+00:00'
-  verdict: flagged
-  note: audit exit0 PENDING p0 C1s skill source sha drift + C51 skill_sha 8e9c752a333c != current injected-body e7b2da1aa9d7; paired ravi-R13 identical input_sha/skill_sha/objective but both stale vs current skill file, skill-pin proof cannot run as minted; lead remint/repin both copies identical on current injected sha, never hand-edit
-  side: noema
-- pass: 2
-  by: noema-pipeline-next0860
-  at: '2026-12-18T17:26:25+00:00'
-  verdict: flagged
-  note: 'pass2 noema targeted FLAGGED stays PENDING: OPS-LANE-WAKEUP-noema-R13 pri10 v15 ravi-minted; identical input_sha e5fd152500d8 both copies same objective/source/scope/type_version/priority/input_space, source pins 5/5 oid exact fresh incl owner-accepted skill 7984f163, skill_sha 8e9c752a333c injected-body verified recomputed equal both copies (n-2919 pin-drift flag cleared in substance by accepted skill landing), report targets side-disjoint absent fresh, held_on empty, no MISSING; BUT (1) noema copy pass1 verdict flagged not clean/fixed while ravi copy pass1 clean, critique_ok needs pass1 clean/fixed both copies, and (2) body step 3 requires session log committed beside report as <stamp>.session.log yet neither copy carries a session-log path in target_files/may_create_paths (only instance + TEST report), so a worker sealing honestly would land a file outside target_files or omit the log D16 binds. Owner delete+remint pair clean with session-log targets side-disjoint + fresh pass1 clean both copies pinned landed injected-body, never hand-repair; gate mint_critique body-required session-log target presence with planted test'
-  side: noema
+  by: ravi-tldr1215-mint
+  at: '2026-12-18T17:28:29+00:00'
+  verdict: clean
+  note: 'pass1 delete+remint A-934 critique twice: (1) mint_critique audit clean both copies exit0 p0; (2) manual: skill landed fresh git oid 7984f163 owner-accepted header, injected-body skill_sha 8e9c752a333c equal both, source 5/5 hash-object fresh, identical input_sha e5fd152500d8/objective/source, session-log target+may_create both copies (A-689 fix), report+log targets absent side-disjoint Context/Execute, pri10 PENDING; pass2 owed non-minting noema, never self-pass'
+  side: ravi
 history:
-- 2026-12-18T17:01:51+00:00 PLANNED->PENDING minted
+- 2026-12-18T17:27:51+00:00 PLANNED->PENDING minted
 held_since: ''
 ---
 
