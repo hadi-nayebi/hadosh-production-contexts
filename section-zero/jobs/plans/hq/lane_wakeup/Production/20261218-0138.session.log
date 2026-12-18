@@ -1,0 +1,16 @@
+session_id: sz-prod-20261218-0138-worker
+01:38:18 step 1 RUN date; ls OPS-LANE-WAKEUP.md lane_wake.py asks.py
+01:38:18 step 1 EXIT 0 files present, stamp 20261218-0138
+01:38:30 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+01:38:30 step 2 EXIT 0 seen; 61 open all REPEATED oldest A-123 337 runs/1567m; lens growth
+01:38:40 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+01:38:42 step 3 EXIT 0 FETCH_HEAD 078bf1f67e
+01:38:50 step 4 RUN read prior Production 20261218-0135.md + -resp.md
+01:38:50 step 4 EXIT 0 picked none caught up, resp-debt 0110, A-678/A-660 flagged
+01:39:00 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0138 --side ravi --run-kind production --claim
+01:39:06 step 5 EXIT 4 NONE claimable production; SKIPPED OPS-LANE-WAKEUP-ravi-R10 bound Teamwork; Review instead OPS-LANE-WAKEUP-noema-R10; resp-debt debt=1 oldest 20261218-0110; WARN unreadable OPS-LANE-RESPOND-ravi-R14-R x9
+01:39:20 step 6 RUN recount plans/job_instances lifecycles + PIPELINE grep + 0110 ls
+01:39:20 step 6 EXIT 0 production CLAIMABLE 0 SUBMITTED 0 HELD 37 ESCALATED 7; test CLAIMABLE 2 SUBMITTED 1 (noema-R10); UNREADABLE 1; PIPELINE 06:12Z stars 47/505 claimable-ahead ravi 0/0
+01:39:40 step 7 RUN git ls-tree/show FETCH_HEAD noema-R10 + 0110/0135 files
+01:39:48 step 7 EXIT 0 fresh head noema-R10 SUBMITTED Teamwork-0135 test; 0110 TLDR+log landed no resp; 0135 TLDR+log landed
+01:39:55 step 8 DECIDE picked none caught up on production, but cross-review owed (noema-R10) goes in actions for PART B stamp; no new ask (all findings already A-123/A-305/A-660/A-678 or resp-debt)

@@ -105,12 +105,18 @@ def parse(text):
         by = re.search(r"^  by: *(.+)$", blk, re.M)
         at = re.search(r"^  at: *(\S+)", blk, re.M)
         note = re.search(r"^  note: *(\S.*)$", blk, re.M)
+        # TLDR-0133a: approval-deadline fallback passes (UNBLOCK-2210) carry
+        # pass2_by_fallback: true; dropping it made critique_ok read a valid
+        # same-side fallback pass3 as a self-pass (OPS-LANE-WAKEUP-ravi-R10
+        # CLAIMABLE+pickable, demand ready 0). One gate, both readers (W4).
+        fb = re.search(r"^  pass2_by_fallback: *(true|True)\s*$", blk, re.M)
         passes.append({"pass": int(m.group(1)),
                        "side": side.group(1).strip("'\"") if side else "",
                        "verdict": ver.group(1).strip("'\"").lower() if ver else "",
                        "by": by.group(1).strip().strip("'\"") if by else "",
                        "at": at.group(1).strip("'\"") if at else "",
                        "note": note.group(1).strip() if note else "",
+                       "pass2_by_fallback": bool(fb),
                        "fixes": ["x"] if re.search(r"^  fixes:", blk, re.M) else None})
     d["passes"] = passes
     d["minted_by"] = field(fm, "minted_by").lower()
@@ -321,8 +327,9 @@ def line(sides, pairs, one_sided, stars, grad, led_age):
 
 def selftest():
     def mk(iid, side, lc, passes, minted="2026-12-17T18:00:00+00:00", rk="test", t="PDF-LEGIBILITY"):
-        crit = "".join("- pass: %d\n  by: %s\n  at: '2026-12-17T18:%02d:00+00:00'\n  verdict: %s\n  side: %s\n  note: checked\n"
-                       % (p[0], (p[3] if len(p) > 3 else "%s-crit%d" % (p[1], p[0])), (p[4] if len(p) > 4 else 10 * p[0]), p[2], p[1]) for p in passes)
+        crit = "".join("- pass: %d\n  by: %s\n  at: '2026-12-17T%02d:%02d:00+00:00'\n  verdict: %s\n  side: %s\n  note: checked\n%s"
+                       % (p[0], (p[3] if len(p) > 3 else "%s-crit%d" % (p[1], p[0])), 18 + (p[4] if len(p) > 4 else 10 * p[0]) // 60, (p[4] if len(p) > 4 else 10 * p[0]) % 60, p[2], p[1],
+                          "  pass2_by_fallback: true\n" if len(p) > 5 and p[5] else "") for p in passes)
         return ("---\ntype_id: %s\ninstance_id: %s\nlifecycle: %s\nside: %s\nrun_kind: %s\ncritique:\n%shistory:\n- %s PLANNED->PENDING minted\n---\n"
                 % (t, iid, lc, side, rk, crit, minted))
     docs = [
@@ -460,7 +467,17 @@ def selftest():
            and su["ravi"].get("claimable") == 1 and su["ravi"].get("pending") == 1
            and su["noema"].get("minted") == 1 and su["noema"].get("held") == 1 and pu == 1)
     print("selftest UNIT-PDF lead-not-ready", "PASS" if ok9 else "FAIL", su, pu)
-    ok = ok and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 and ok8 and ok9
+    # TLDR-0133a plants, both ways: same-side fallback pass3 >=30m after the
+    # flagged pass2 counts ready ONLY with pass2_by_fallback: true parsed
+    # (OPS-LANE-WAKEUP-ravi-R10 shape); unflagged identical shape stays pending.
+    fbshape = [(1, "ravi", "clean", "ravi-mint-0021", 0), (2, "ravi", "flagged", "Production", 35, True),
+               (3, "ravi", "clean", "Context", 70, True)]
+    sfb, _, _ = count([parse(mk2("OPS-LANE-WAKEUP-ravi-R10", "ravi", "CLAIMABLE", fbshape, t="OPS-LANE-WAKEUP")),
+                       parse(mk2("OPS-LANE-WAKEUP-ravi-R11", "ravi", "CLAIMABLE",
+                                 [(a, b, c, d, e) for a, b, c, d, e, *_ in fbshape], t="OPS-LANE-WAKEUP"))], DEFAULT_SINCE)
+    ok10 = sfb["ravi"].get("claimable") == 1 and sfb["ravi"].get("pending") == 1 and sfb["ravi"].get("approved") == 1
+    print("selftest fallback-pass ready", "PASS" if ok10 else "FAIL", sfb["ravi"])
+    ok = ok and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 and ok8 and ok9 and ok10
     print("selftest", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 

@@ -1,0 +1,87 @@
+[
+ {
+  "job_id": "MINT-OPS-LANE-RESPOND-ravi-R14-R2",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-ravi-R14-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 186,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  OPS-LANE-RESPOND-ravi-R14-R2",
+  "enqueued_at": 1797575987.1811507
+ },
+ {
+  "job_id": "ENG-critique-06400162",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-ravi-R14-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: OPS-LANE-RESPOND-ravi-R14-R2",
+  "enqueued_at": 1797576001.4814324
+ },
+ {
+  "job_id": "TLDR-0133a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/demand_stat.py",
+   "job_instances/OPS-LANE-RESPOND-ravi-R14-R.md"
+  ],
+  "deletes": [
+   "job_instances/OPS-LANE-RESPOND-ravi-R14-R.md"
+  ],
+  "lines_added": 20,
+  "lines_removed": 161,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "delete malformed RESPOND-ravi-R14-R (no front matter, resp target existed, no session-log target; reminted R14-R2) + demand_stat parse pass2_by_fallback so fallback pass3 counts ready (WAKEUP-ravi-R10)",
+  "enqueued_at": 1797576002.162049
+ },
+ {
+  "job_id": "TLDR-P0138",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0138.md",
+   "hq/lane_wakeup/Production/20261218-0138.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0138 picked none caught up, xrev owed noema-R10",
+  "enqueued_at": 1797576024.456425
+ },
+ {
+  "job_id": "SWEEP-0140",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0135-resp.md",
+   "hq/team_ravi/production-20261218-0138__production__0138.md",
+   "hq/team_ravi/testb-20261218-0138__testb__0138.md"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
