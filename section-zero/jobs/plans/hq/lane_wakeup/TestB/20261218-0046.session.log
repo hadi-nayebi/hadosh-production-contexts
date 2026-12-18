@@ -1,0 +1,16 @@
+session_id: testb-20261218-0046-93c2a113
+00:47:05 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+00:47:07 step 1 EXIT 0 fresh head read
+00:47:11 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+00:47:12 step 2 EXIT 0 asks seen/open/lens captured
+00:47:16 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0046 --side ravi --claim
+00:47:36 step 3 EXIT 4 lane_wake output captured
+00:47:41 step 4 RUN grep lifecycle SUBMITTED/IN_REVIEW ravi instances; check U14-R32, resp-debt, critique owed
+00:47:41 step 4 EXIT 0 owed-review scan done
+00:48:02 step 5 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind LANE --resp truth --concept C110 (PUSH80-BUILT unknown lifecycle)
+00:48:02 step 5 EXIT 0 ask added
+00:48:18 DECIDE picked none: lane_wake exit4 all candidates skipped, no owed review/cross-review/pass2 for TestB; repeats A-644/A-614, new A-656
+00:48:18 step 6 RUN write TLDR plans/hq/lane_wakeup/TestB/20261218-0046.md
+00:48:18 step 6 EXIT 0 TLDR written
+00:48:22 step 7 RUN python3 plans/context/jobcommit.py TLDR-B0046 "TestB 0046 picked none exit4" --files plans/hq/lane_wakeup/TestB/20261218-0046.md plans/hq/lane_wakeup/TestB/20261218-0046.session.log plans/hq/asks.jsonl --author ravi
+00:48:22 step 7 EXIT 0 jobcommit queued

@@ -4125,3 +4125,5 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T05:47:18Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T05:47:19Z"}
 {"ev": "add", "id": "A-656", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Repair PDF-ASSEMBLE-U11-ravi-PUSH80 unknown lifecycle PUSH80-BUILT to a real state; invisible to picker/review/deps", "evidence": "TestB 0046 lane_wake exit4 WARN unknown lifecycle PUSH80-BUILT plans/job_instances/PDF-ASSEMBLE-U11-ravi-PUSH80.md claimed_by Context-1646", "concept": "C110", "ts": "2026-12-18T05:48:02Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T05:48:31Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T05:48:31Z"}

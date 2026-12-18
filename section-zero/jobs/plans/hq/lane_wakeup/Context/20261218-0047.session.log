@@ -1,0 +1,10 @@
+session_id: cde3c746-6c47-4420-ae4a-941f4111cdfe
+00:47:11 step 1 RUN asks seen/open/lens sz-ctx-lane-tldr
+00:47:11 step 1 EXIT 0 open 99 lines lens truth
+00:47:11 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0047 --side ravi --claim
+00:47:28 step 2 EXIT 4 WARN unknown lifecycle 'PUSH80-BUILT' instance plans/job_instances/PDF-ASSEMBLE-U11-ravi-PUSH80.md: no OK_NEXT exit, invisible to picker/review/deps — repair to a real state
+00:47:51 DECIDE picked none exit4, no critique/review/pass2 printed; repeat A-301 not reworded
+00:47:51 step 3 RUN write TLDR 20261218-0047.md with open asks + lens truth + A-301
+00:47:51 step 3 EXIT 0 TLDR written
+00:47:51 step 4 RUN python3 plans/context/jobcommit.py TLDR-0047 "Context picked-none exit4" --files plans/hq/lane_wakeup/Context/20261218-0047.md plans/hq/lane_wakeup/Context/20261218-0047.session.log --author ravi
+00:47:54 step 4 EXIT 0 queued TLDR-0047
