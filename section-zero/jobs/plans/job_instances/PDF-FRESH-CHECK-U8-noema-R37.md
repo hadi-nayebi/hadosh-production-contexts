@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U8-noema-R37
 type_version: 13
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R37 v13, noema side, unit-08: independently score the blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf (sha256 477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9)
   produced by DONE PDF-ASSEMBLE-U8-ravi-REG6 against transcript and standards. Aspect: dimension-count legibility - whether the roughly 12000-dimensions claim and arrow-as-surface-point image read clearly
@@ -156,10 +156,12 @@ critique:
   by: ravi-refill0336
   at: '2026-12-18T08:38:09+00:00'
   verdict: clean
-  note: 'pass1 refill0336 two iterations: (a) clone of clean template, distinct aspect, side-correct inbox, same input both sides; (b) mint_critique audit p0 clean, identical input_sha pair, deps all DONE verified, source pins rehashed current (STANDARDS 1d52fc53), held_on empty. Pass2 owed non-minting side (noema) before CLAIMABLE.'
+  note: 'pass1 refill0336 two iterations: (a) clone of clean template, distinct aspect, side-correct inbox, same input both sides; (b) mint_critique audit p0 clean, identical input_sha pair, deps all DONE
+    verified, source pins rehashed current (STANDARDS 1d52fc53), held_on empty. Pass2 owed non-minting side (noema) before CLAIMABLE.'
   side: ravi
 history:
 - 2026-12-18T08:37:12+00:00 PLANNED->PENDING minted
+- '2026-12-18T08:45:44+00:00 PENDING->INVALIDATED refill0336 batch flaw: clone kept template input_space aspect, demand duplicate; delete+remint with input_space aspect set'
 held_since: ''
 ---
 
