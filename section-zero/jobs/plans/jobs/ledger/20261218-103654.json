@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "TLDR-1031",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1030-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1030-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1030 accept",
+  "enqueued_at": 1797608097.364682
+ },
+ {
+  "job_id": "TLDR-1033",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1033-resp.md",
+   "hq/lane_wakeup/Context/20261218-1033-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-1033.md",
+   "hq/lane_wakeup/Context/20261218-1033.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 76,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context 1033 wakeup picked none exit3"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1033",
+  "enqueued_at": 1797608134.0579057
+ },
+ {
+  "job_id": "ESC-ALARM-ESC-0943-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/74351.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-18 11:05 EST",
+  "enqueued_at": 1797608156.5085866
+ },
+ {
+  "job_id": "SWEEP-1036",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1031-resp.md",
+   "hq/team_ravi/production-20261218-1034__production__1034.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
