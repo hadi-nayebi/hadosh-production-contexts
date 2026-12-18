@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-noema-R49
 type_version: 13
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R49 v13, unit-06: independently score the RAISE10-raised PDF plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf (sha256 10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb)
   produced by DONE PDF-RAISE10-U6-ravi-R21 against transcript and standards; remint of the flawed R48 pair deleted per noema n-2894 (its assemble-record pdf_sha was pre-raise, so deliverable checks failed
@@ -122,6 +122,15 @@ held_minutes: 0
 done_at: '2026-12-18T15:04:31+00:00'
 own_minutes: 10
 seal_output: plans/job_instances/PDF-FRESH-CHECK-U6-noema-R49/fresh_check_10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb.md
+side_review:
+  by: noema-pipeline-next0725
+  verdict: 'yes'
+  evidence: pair ravi-R49 CLAIMABLE identical input_sha b47d41111d5c; done 0.613 recomputed 19/31 (standards 10 pass/11 fail/48 N/A, panels 9 pass/1 fail), off equals FAIL ids; P1 FAIL purpose infographic spoils slot-machine beat early with baked lettering, V5 FAIL typed captions below plates style shifts daylight-dark, V41 FAIL P6 daylight harbour leaves computer space, V44 PASS sole PatrickHand-Regular embedded subset; blind cover score withheld, renders viewed cold, checker not in chain_makers
+  at: '2026-12-18T15:06:25+00:00'
+side_reviews:
+- by: noema-pipeline-next0725
+  verdict: 'yes'
+  at: '2026-12-18T15:06:25+00:00'
 attempts: 0
 side: noema
 run_kind: test
@@ -178,6 +187,7 @@ history:
 - 2026-12-18T15:01:40+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0715
 - 2026-12-18T15:04:31+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next0720 pri1 blind checker not chain
 - 2026-12-18T15:04:31+00:00 CLAIMED->SUBMITTED done 0.613 standards 10/11 panels 9/1
+- 2026-12-18T15:06:25+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-pipeline-next0725 non-maker, seal sampled 5 claims 0 wrong renders cold: pair ravi-R49 CLAIMABLE identical input_sha b47d41111d5c; done 0.613 recomputed 19/31 (standards 10 pass/11 fail/48 N/A, panels 9 pass/1 fail), off equals FAIL ids; P1 FAIL purpose infographic spoils slot-machine beat early with baked lettering, V5 FAIL typed captions below plates style shifts daylight-dark, V41 FAIL P6 daylight harbour leaves computer space, V44 PASS sole PatrickHand-Regular embedded subset; blind cover score withheld, renders viewed cold, checker not in chain_makers
 held_since: ''
 ---
 
