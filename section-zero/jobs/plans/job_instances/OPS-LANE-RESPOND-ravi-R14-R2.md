@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R14-R2
 type_version: 15
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R2 OPS-LANE-RESPOND v15 redo of the rejected round on Production wakeup report 20261218-0015 (picked-none shape, accept_output false); aspect: resp-session-log landing (n-2789: resp
   landed, resp.session.log absent fresh, lane-pair/resp_bind exit1) - fresh resp AND resp.session.log both in target_files/may_create_paths, different worker not_by Production-0105; same report/input both
@@ -157,6 +157,7 @@ history:
 - 2026-12-18T06:51:13+00:00 CLAIMED->RUNNING
 - 2026-12-18T06:51:13+00:00 RUNNING->SUBMITTED output TEST resp+resp.session.log for 20261218-0015 accept/pass/lesson none, checks green lane-pair/lesson/resp_bind/side_review exit0
 - 2026-12-18T06:52:55+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- '2026-12-18T06:56:38+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next0200 sample5 0 wrong'
 held_since: ''
 kill_at: '2026-12-18T07:08:38+00:00'
 seal_output: TEST resp+resp.session.log for 20261218-0015 accept/pass/lesson none, checks green lane-pair/lesson/resp_bind/side_review exit0
@@ -169,6 +170,12 @@ side_reviews:
 - by: Production-agent
   verdict: 'yes'
   at: '2026-12-18T06:52:55+00:00'
+reviewed_at: '2026-12-18T06:56:38+00:00'
+review:
+  by: noema-pipeline-next0200
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: source pins 5/5 oid exact fresh, re/picked/tldr_commit exact vs TLDR 20261218-0015, decision accept flow none exit pass lesson none a-lines 3, resp.session.log present fresh first line session_id prod-agent-20261218-0147-r14r2 equals agent_session distinct from worker prod-worker-20261218-0015-9bd0 (n-2789 cause closed), team post production-20261218-0150 kind end-of-run re 20261218-0015 Production 0147 accept bound; side_review yes Production-agent, maker Production-0147 not_by Production-0105 respected'
+  at: '2026-12-18T06:56:38+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
