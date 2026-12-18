@@ -200,6 +200,13 @@ critique:
   note: 'pass3 fallback TestB 0044: audit HELD p2, before REG6 sha256 8a423921 matches before_sha, scene-lines baseline PASS exit0, sources/pages pinned; flagged cannot run: dep PDF-STAMP80-U11-ravi-R21 HELD not DONE, feedback verdict file absent (genuine Hadi gate, item_id/allowed_pages=all placeholders), panel_map.json not pre-created {panel_id:null} with target_paths per type step1 (target_paths [], may_create instead) - same A-612 pair flaw as pass2; remint/repin when STAMP80 chain live, never hand-repair'
   side: ravi
   pass2_by_fallback: true
+- pass: 4
+  by: Context
+  at: '2026-12-18T06:28:30+00:00'
+  verdict: flagged
+  note: 'Context 0127 pass4: audit HELD p3 clean exit0; type v7, dep PDF-STAMP80-U11-ravi-R21 HELD, HADI_FEEDBACK file absent, item_id/allowed_pages placeholder to confirm at stamp, before PDF sha256 8a423921 matches pin, pair noema-R21 HELD same objective; cannot run until stamp chain live, repeat A-636'
+  side: ravi
+  pass2_by_fallback: true
 held_count: 1
 history:
 - 2026-12-17T22:17:49+00:00 PLANNED->HELD minted

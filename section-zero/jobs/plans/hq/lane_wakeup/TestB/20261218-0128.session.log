@@ -1,0 +1,10 @@
+session_id: worker-TestB-0128-20261218-a1
+01:28:56 step 1 RUN git fetch repo muse/sz-jobs; asks seen/open/lens; lane_wake TestB claim
+01:29:07 step 1 EXIT 0 fetch ok asks seen/open/lens exit0 lens=communication
+01:29:07 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0128 --side ravi --claim
+01:29:16 step 2 EXIT 5 critique-fallback pass4 PDF-FINAL100-U6-noema-R10 resp-debt2 mint-on-empty5 lead-only
+01:29:16 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-FINAL100-U6-noema-R10
+01:29:43 step 3 EXIT 0 audit HELD p3 C51 no skill pin; pins 3/3 hash-object match; STAMPS/pdf_score absent; DECIDE flagged
+01:29:43 step 4 RUN mint_critique record pass4 flagged fallback
+01:30:13 step 4 EXIT 0 record pass4 flagged; asks add A-677
+01:30:13 step 5 RUN write TLDR 20261218-0128.md + jobcommit TLDR-B0128

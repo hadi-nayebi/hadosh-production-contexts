@@ -7,8 +7,8 @@ state of his live demand (12:48: 100 minted PDF-chain test jobs, one shared
 target, cross-approved, picked, starred). This script is the only source of
 that line, so the number is counted, never typed.
 
-Counts PDF-chain TEST instances (run_kind: test; type PDF-* or OPS-LANE-WAKEUP
-/ OPS-LANE-RESPOND) minted since --since (default the 12:48 EST ruling,
+Counts PDF-chain TEST instances (run_kind: test; type PDF-*, UNIT-PDF or
+OPS-LANE-WAKEUP / OPS-LANE-RESPOND) minted since --since (default the 12:48 EST ruling,
 2026-12-17T17:48Z), per side, by stage:
   minted      instance exists in git, not INVALIDATED/KILLED
   approved    >=2 critique passes, at least one by the non-minting side,
@@ -74,7 +74,11 @@ def pin_ref(ref, run=subprocess.run, sleep=time.sleep, attempts=5):
 
 
 def is_chain(type_id):
-    return type_id.startswith("PDF-") or type_id in ("OPS-LANE-WAKEUP", "OPS-LANE-RESPOND")
+    # TLDR-0123c: UNIT-PDF is the composite parent of the PDF chain, minted
+    # under the same 100-job demand (hadi_exception on UNIT-PDF-U6-*-R2), but
+    # "UNIT-PDF" does not start with "PDF-", so the pair was invisible in
+    # every funnel stage (minted/approved/held), not just ready.
+    return type_id.startswith("PDF-") or type_id in ("UNIT-PDF", "OPS-LANE-WAKEUP", "OPS-LANE-RESPOND")
 
 
 def field(fm, key):
@@ -89,7 +93,10 @@ def parse(text):
     end = text.find("\n---", 3)
     fm = text[3:end] if end > 0 else text
     d = {k: field(fm, k) for k in ("instance_id", "type_id", "side", "run_kind", "lifecycle",
-                                   "held_on", "claimed_by")}
+                                   "held_on", "claimed_by", "default_lane")}
+    _sc = re.search(r"^side_chats:\n((?:- .*\n?)+)", fm, re.M)
+    d["side_chats"] = re.findall(r"^- (\S+)\s*$", _sc.group(1), re.M) if _sc else \
+        ([field(fm, "side_chats").strip("[]")] if field(fm, "side_chats").strip("[]") else [])
     passes = []
     for m in re.finditer(r"^- pass: *(\d+)\n((?:  .*\n?)+)", fm, re.M):
         blk = m.group(2)
@@ -200,6 +207,18 @@ def count(insts, since, fonts_of=None):
             # W4: pickable_state refuses held_on/claimed_by CLAIMABLE rows;
             # counting them ready contradicted the picker the same way.
             stage = "pending"
+        if stage == "claimable":
+            # TLDR-0123c: pickable_state does not check lane role. A lead-only
+            # instance (default_lane/side_chats = lead; lanes.<side>.yaml maps
+            # lead->[main], main never consumes lane work, and lane_wake's
+            # idle/other-side fallbacks refuse lead/main by design) is main's
+            # queue, never a lane's ready-to-pick. UNIT-PDF-U6-ravi-R2 sat
+            # CLAIMABLE+approved with ready 0 and no funnel stage named why.
+            _names = {d.get("default_lane")} | set(d.get("side_chats") or [])
+            _names.discard("")
+            _names.discard(None)
+            if _names and _names <= {"lead", "main"}:
+                stage = "pending"
         if stage == "claimable" and fonts_of is not None:
             # GATE4-1415 audit subcount only: picker offers a bad-font round
             # (mint gate should have refused it), so ready stays pickable-
@@ -425,7 +444,23 @@ def selftest():
     sr, _, _ = count(rj, DEFAULT_SINCE)
     ok8 = sr["noema"].get("held") == 2 and sr["noema"].get("rejected") == 1 and sr["noema"].get("minted") == 3
     print("selftest REJECTED not held", "PASS" if ok8 else "FAIL", sr["noema"])
-    ok = ok and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 and ok8
+    # TLDR-0123c plants, both ways: UNIT-PDF is PDF-chain (counted minted/
+    # approved) but a lead-only CLAIMABLE copy is main's queue, not lane
+    # ready-to-pick; the same type naming a builder lane IS ready, proving
+    # the demotion is the lane role, not the type.
+    up = [parse(mk2("UNIT-PDF-U6-ravi-R2", "ravi", "CLAIMABLE", gp,
+                    "default_lane: lead\nside_chats:\n- lead\n", t="UNIT-PDF")),
+          parse(mk2("UNIT-PDF-U7-ravi-R2", "ravi", "CLAIMABLE", gp,
+                    "default_lane: builder\nside_chats:\n- builder\n", t="UNIT-PDF")),
+          parse(mk2("UNIT-PDF-U6-noema-R2", "noema", "HELD",
+                    [(1, "noema", "clean", "mintx", 10), (2, "ravi", "clean", "Ravi-Q", 40)],
+                    "default_lane: lead\nside_chats:\n- lead\n", t="UNIT-PDF"))]
+    su, pu, _ou = count(up, DEFAULT_SINCE)
+    ok9 = (su["ravi"].get("minted") == 2 and su["ravi"].get("approved") == 2
+           and su["ravi"].get("claimable") == 1 and su["ravi"].get("pending") == 1
+           and su["noema"].get("minted") == 1 and su["noema"].get("held") == 1 and pu == 1)
+    print("selftest UNIT-PDF lead-not-ready", "PASS" if ok9 else "FAIL", su, pu)
+    ok = ok and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 and ok8 and ok9
     print("selftest", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 
@@ -456,7 +491,7 @@ def main(argv):
     else:
         print(line(sides, pairs, one, tot.get("stars", "?"), tot.get("graduated", "?"), age))
         # source line carries a sha: it belongs in the audit block, not Hadi's lines
-        print("audit: demand_stat fresh git %s %s; test instances minted since %s; approved = mint_critique.critique_ok (the picker gate, file order); duplicates (type+unit+input+aspect) once; ready to pick = lane_wake.pickable_state exactly (CLAIMABLE, no held_on/claimed_by, critique gate), bad-font = audit subset of ready, good-font CLAIMABLE refused for self-pass: ravi %d · noema %d (counted in not ready yet)"
+        print("audit: demand_stat fresh git %s %s; test instances minted since %s; approved = mint_critique.critique_ok (the picker gate, file order); duplicates (type+unit+input+aspect) once; ready to pick = lane_wake.pickable_state (CLAIMABLE, no held_on/claimed_by, critique gate) and not lead-only (lead = main's queue, no lane picks it; UNIT-PDF counted in minted/approved/held), bad-font = audit subset of ready, good-font CLAIMABLE refused for self-pass: ravi %d · noema %d (counted in not ready yet)"
               % (head[0] if head else "?", head[1][11:16] if len(head) > 1 else "", since[11:16] + "Z",
                  sides["ravi"].get("self_pass_refused", 0), sides["noema"].get("self_pass_refused", 0)))
     return 0

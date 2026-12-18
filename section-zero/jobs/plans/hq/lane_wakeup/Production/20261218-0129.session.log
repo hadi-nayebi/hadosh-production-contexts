@@ -1,0 +1,15 @@
+session_id: prod-worker-20261218-0129-139608
+01:29:39 DECIDE worker PART A only; prior 0126 TLDR+resp read, caught up, resp-debt 0110
+01:29:39 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens
+01:29:39 step 1 EXIT 0 fresh head 141139cb4b; 60 open asks repeated; lens allocation
+01:29:43 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0129 --side ravi --run-kind production --claim
+01:29:48 step 2 EXIT 4 WARN unreadable instance plans/job_instances/OPS-LANE-RESPOND-ravi-R14-R.md: plans/job_instances/OPS-LANE-RESPOND-ravi-R14-R.md: no front matter WARN unreadable instance plans/job_instances/OPS-LANE-RESPOND-ravi-R14-R.md: plans/job_instances/OPS-LANE-RESPOND-ravi-R14-R.md: no front matter WARN unrea
+01:29:58 step 3 RUN recount instances + fresh head + resp-debt + unreadable check
+01:30:08 step 3 EXIT 0 CLAIMABLE production 0 test ravi 2 HELD prod 37 ESCALATED prod 7 unreadable 1 resp0110 absent
+01:30:08 DECIDE picked none caught up, no MINT ask for production; unreadable R14-R is new mint fault not covered by A-671/A-675 noema asks
+01:30:08 step 4 RUN asks.py add unreadable R14-R
+01:30:08 step 4 EXIT 0 ask added
+01:30:23 step 5 RUN write TLDR 20261218-0129.md
+01:30:23 step 5 EXIT 0 TLDR written
+01:30:27 step 6 RUN python3 plans/context/jobcommit.py TLDR-P0129 wakeup --files TLDR log asks --author ravi
+01:30:27 step 6 EXIT 0 jobcommit TLDR-P0129

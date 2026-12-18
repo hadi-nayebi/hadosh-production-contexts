@@ -1,0 +1,96 @@
+[
+ {
+  "job_id": "TLDR-0127",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0127-resp.md",
+   "hq/lane_wakeup/Context/20261218-0127-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-0127.md",
+   "hq/lane_wakeup/Context/20261218-0127.session.log",
+   "job_instances/PDF-APPLY-U11-ravi-R21.md"
+  ],
+  "deletes": [],
+  "lines_added": 184,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 0127 picked none critique pass4 flagged PDF-APPLY-U11-ravi-R21"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0127",
+  "enqueued_at": 1797575371.053066
+ },
+ {
+  "job_id": "TLDR-B0128",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0128.md",
+   "hq/lane_wakeup/TestB/20261218-0128.session.log",
+   "job_instances/PDF-FINAL100-U6-noema-R10.md"
+  ],
+  "deletes": [],
+  "lines_added": 115,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB-0128-critique-FINAL100-U6-R10",
+  "enqueued_at": 1797575414.155134
+ },
+ {
+  "job_id": "TLDR-0123c",
+  "author": "ravi",
+  "files": [
+   "core/jobs/demand_stat.py"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "demand_stat: count UNIT-PDF in PDF-chain funnel, lead-only CLAIMABLE is main queue not lane ready (UNIT-PDF-U6-ravi-R2 pickup diagnosis)",
+  "enqueued_at": 1797575427.1741025
+ },
+ {
+  "job_id": "TLDR-P0129",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0129.md",
+   "hq/lane_wakeup/Production/20261218-0129.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0129 picked none caught up",
+  "enqueued_at": 1797575427.6879904
+ },
+ {
+  "job_id": "SWEEP-0130",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0126-resp.md",
+   "hq/team_ravi/context-20261218-0127__context__0127.md",
+   "hq/team_ravi/production-20261218-0127__production__0127.md",
+   "hq/team_ravi/testb-20261218-0127__testb__0127.md"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
