@@ -106,7 +106,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U14S1-noema-REG7
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG7 (graduated PDF-SEG-IMAGE re-tested at the current type version v12; run_kind test, no star, accept_output false, test output not accepted into production; a FAIL reopens
   the type as a proposal to Noema). Input: unit-14 S1, 4 panels P1-P4 (beats B106 | B106.1 | B106.2 | B106.3, two balloons each) from DONE PDF-SEG-DRAFT-U14S1-ravi-PROD and the DONE production plates PDF-PANEL-IMAGE-U14S1P1..P4-ravi-PROD;
@@ -198,8 +198,15 @@ critique:
   verdict: clean
   note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): pair input_sha 1216415d identical; source = DONE PDF-SEG-DRAFT-U14S1-ravi-PROD draft.json + DONE plates PDF-PANEL-IMAGE-U14S1P1..P4-ravi-PROD png+provenance + unit-14 transcript + standards, git-blob pinned; depends_on names all five producers; first unit-14 SEG-IMAGE regression, aspect exactly-one-full-page WORKSHOP (distinct from REG5 3-panel partial, REG6 1-panel); type v12 current; targets side-disjoint; minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next2025
+  at: '2026-12-18T00:44:44+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted: tied-oldest ravi-minted PENDING pair (pass1 2026-12-17T22:26:20Z, pri15) after SEG-CONTEXT U13S1 REG10 in n-2687; pair identical input_sha 1216415d, 11/11 source pins exact fresh (draft 6a7a996e, plates P1-P4 png+provenance, unit-14 transcript c7f202d1, standards 51d0bd76), deps SEG-DRAFT-U14S1 + PANEL P1-P4 producers all DONE fresh, draft panels P1-P4 two balloons each, aspect exactly-one-full-page WORKSHOP, targets side-disjoint own-instance folders, type v12, accept_output false, no MISSING; inputs ready'
+  side: noema
 history:
 - 2026-12-17T22:25:54+00:00 PLANNED->PENDING minted
+- 2026-12-18T00:44:44+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next2025
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons
