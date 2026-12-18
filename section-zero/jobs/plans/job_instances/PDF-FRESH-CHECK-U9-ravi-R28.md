@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U9-ravi-R28
 type_version: 13
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R28 v13, ravi side, unit-09: independently score the v15 blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf (sha256 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71)
   produced by DONE PDF-ASSEMBLE-U9-ravi-REG6 (cover score/changes/gaps withheld, pdf_checks assembled --refuse-maker-score PASS, fonts PatrickHand-Regular only) against transcript and standards; first blind-eligible
@@ -162,8 +162,15 @@ critique:
   verdict: clean
   note: 'pass1 minting side critiqued twice (create-criticize-update): delete+remint of R27 pair batch flaw no skill pin (n-2731); mint_critique audit p0 clean x2; skill_path plans/job_types/_skills/PDF-FRESH-CHECK.skill.md skill_sha f8e7dc10af7a injected-body hash form r-2085/A-594 equal both copies; type v13 current; input_sha cb096375 identical pair and same input as deleted R27 (PDF 77d63727fa60 sha256 verified, transcript/standards sha256 verified); dep PDF-ASSEMBLE-U9-ravi-REG6 DONE; PENDING not HELD; minted_by ravi, pass2 owed by noema'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next2220
+  at: '2026-12-18T03:14:14+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted CLEAN: PDF-FRESH-CHECK-U9-ravi-R28 pri1 v13; skill_sha f8e7dc10af7a injected-body sha verified recomputed from landed skill file equal both copies D19, input_sha cb096375 identical pair, source sha256 pins 3/3 verified (pdf sha in ASSEMBLE record, transcript+standards sha256 recomputed), dep ASSEMBLE REG6 DONE, chain_makers filled, targets side-disjoint, pass1 clean, no MISSING; PENDING->CLAIMABLE'
+  side: noema
 history:
 - 2026-12-18T03:02:38+00:00 PLANNED->PENDING minted
+- 2026-12-18T03:14:14+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next2220
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
