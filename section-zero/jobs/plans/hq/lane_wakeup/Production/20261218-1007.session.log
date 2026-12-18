@@ -1,0 +1,35 @@
+session_id: prod1007-e53a91afe3b3
+10:07:44 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs && git -C ~/workspace/section-zero/repo rev-parse --short=12 FETCH_HEAD && git -C ~/workspace/section-zero/repo ls-tree --name-only FETCH_HEAD plans/hq/lane_wakeup/Production/ | tail -12
+10:07:51 step 1 EXIT 0 91ee01da3345
+10:07:51 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+10:07:51 step 2 EXIT 0 seen
+10:07:51 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+10:07:52 step 3 EXIT 0 A-881 WORKER · repair Production 0956 resp (exit: none, a1-a3 routed, no lesson/diagnosis) before it lands like 0953 did at fresh 8cd21da3e0; paired resp exit pass+lesson or fail+diagnosis, gates exit
+10:07:52 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+10:07:53 step 4 EXIT 0 growth
+10:07:53 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1007 --side ravi --run-kind production --claim
+10:08:20 step 5 EXIT 3 NONE claimable.
+10:09:00 step 6 RUN git -C ~/workspace/section-zero/repo ls-tree --name-only FETCH_HEAD section-zero/jobs/plans/hq/lane_wakeup/Production/ | tail -15
+10:09:00 step 6 EXIT 0 section-zero/jobs/plans/hq/lane_wakeup/Production/TEST-OPS-LANE-WAKEUP-ravi-R3.md
+10:09:00 step 7 RUN python3 - <<'PY'
+import glob,re,collections
+c=collections.Counter(); rows=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read(4000)
+ def g(k):
+  m=re.search(rf'^{k}:\s*"?([^"\n]*)',t,re.M); return m.group(1).strip() if m else ''
+ lc,rk,side,cb=g('lifecycle'),g('run_kind'),g('side'),g('claimed_by')
+ c[(rk or '?',lc)]+=1
+ if lc in ('CLAIMABLE','CLAIMED','SUBMITTED','IN_REVIEW','PENDING'):
+  rows.append((rk,lc,side,cb,f.split('/')[-1][:-3]))
+print(dict(sorted(c.items())))
+for r in sorted(rows): print(r)
+PY
+10:09:01 step 7 EXIT 0 {('?', ''): 993, ('?', 'CANCELLED'): 4, ('?', 'DONE'): 96, ('?', 'INVALIDATED'): 8, ('?', 'KILLED'): 1, ('adopted', 'DONE'): 5}
+10:09:01 step 8 RUN ls plans/hq/lane_wakeup/Production/20261218-1001* plans/hq/lane_wakeup/Production/20261218-0956* 2>&1; grep -H '^exit:' plans/hq/lane_wakeup/Production/20261218-1001-resp.md plans/hq/lane_wakeup/Production/20261218-0956-resp.md 2>&1
+10:09:01 step 8 EXIT 0 plans/hq/lane_wakeup/Production/20261218-0956-resp.md:exit: none
+10:10:34 DECIDE picked none exit3 is caught-up (production claimable/submitted 0, HELD37, no MINT ask); cross-review owed is noema R49 IN_REVIEW, ravi R49 still CLAIMED TestB-1002
+10:10:34 step 9 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp production --concept C407 --what "repair Production 1001 resp (exit: none, a1-a3 routed, no lesson/diagnosis) before it lands like 0956 did at fresh 91ee01da3345; paired resp exit pass+lesson or fail+diagnosis, gates exit 0; close resp-debt 0110/0223/0446" --evidence "Production 1007 lane_wake exit 3 NONE claimable resp-debt 3 oldest 20261218-0110; fresh 91ee01da3345 has 0956 TLDR+resp(exit: none)+log, no 1001 files; local 1001-resp exit: none a1-a3 routed; production DONE266 HELD37 claimable0 submitted0, test CLAIMED1 ravi R49 IN_REVIEW1 noema R49"
+10:10:34 step 9 EXIT 0 A-883
+10:10:48 step 10 RUN python3 plans/context/jobcommit.py TLDR-P1007 "Production wakeup 1007 picked none caught up" --files plans/hq/lane_wakeup/Production/20261218-1007.md plans/hq/lane_wakeup/Production/20261218-1007.session.log plans/hq/asks.jsonl --author ravi
+10:10:48 step 10 EXIT 0 queued TLDR-P1007

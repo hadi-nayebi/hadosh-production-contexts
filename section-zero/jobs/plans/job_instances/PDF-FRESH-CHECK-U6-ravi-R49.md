@@ -83,8 +83,9 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-ravi-R49
 type_version: 13
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'blind deliverable check fails by construction: pdf_fresh_check blind exit1 source leaks non-blind inputs because minted PDF path contains raise10 matching RAISE10 regex; report/status/note checks
+  exit0 done 0.462 recorded; fix is delete+remint R49 pair under neutral PDF filename same sha or narrow blind regex to path segments, owner Ravi-main/production; worker must not hand-edit minted instance'
 objective: 'PDF-FRESH-CHECK round R49 v13, unit-06: independently score the RAISE10-raised PDF plans/context/units/unit-06/unit-06-raise10-ravi-r21.pdf (sha256 10ad5e30f6e6b9d0a65485c16366da3cd27b811de9128f134f3fd9065f0bd6fb)
   produced by DONE PDF-RAISE10-U6-ravi-R21 against transcript and standards; remint of the flawed R48 pair deleted per noema n-2894 (its assemble-record pdf_sha was pre-raise, so deliverable checks failed
   by construction); mint-written assemble_record now carries the raised pdf_sha, panel_count 10, expected_pages 4, panel_map unchanged; first fresh check on this raised sha, consolidation held pending this
@@ -184,7 +185,10 @@ history:
 - 2026-12-18T14:56:59+00:00 PLANNED->PENDING minted
 - 2026-12-18T15:01:40+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0715
 - 2026-12-18T15:03:32+00:00 CLAIMABLE->CLAIMED by TestB-1002
-held_since: ''
+- '2026-12-18T15:12:03+00:00 CLAIMED->BLOCKED blind deliverable check fails by construction: pdf_fresh_check blind exit1 source leaks non-blind inputs because minted PDF path contains raise10 matching RAISE10
+  regex; report/status/note checks exit0 done 0.462 recorded; fix is delete+remint R49 pair under neutral PDF filename same sha or narrow blind regex to path segments, owner Ravi-main/production; worker
+  must not hand-edit minted instance'
+held_since: '2026-12-18T15:12:03+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T15:23:32+00:00'
 ---

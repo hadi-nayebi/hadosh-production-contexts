@@ -5464,3 +5464,4 @@
 {"ev": "add", "id": "A-883", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "repair Production 1001 resp (exit: none, a1-a3 routed, no lesson/diagnosis) before it lands like 0956 did at fresh 91ee01da3345; paired resp exit pass+lesson or fail+diagnosis, gates exit 0; close resp-debt 0110/0223/0446", "evidence": "Production 1007 lane_wake exit 3 NONE claimable resp-debt 3 oldest 20261218-0110; fresh 91ee01da3345 has 0956 TLDR+resp(exit: none)+log, no 1001 files; local 1001-resp exit: none a1-a3 routed; production DONE266 HELD37 claimable0 submitted0, test CLAIMED1 ravi R49 IN_REVIEW1 noema R49", "concept": "C407", "ts": "2026-12-18T15:10:34Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T15:10:40Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T15:10:40Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T15:12:17Z"}
