@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-1326",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1326.md",
+   "hq/lane_wakeup/Context/20261218-1326.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context-1326-wakeup-review-U8-noema-R52",
+  "enqueued_at": 1797618471.179448
+ },
+ {
+  "job_id": "TLDR-P1326",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1326.md",
+   "hq/lane_wakeup/Production/20261218-1326.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1326 picked none, R52 xrev owed",
+  "enqueued_at": 1797618472.5760925
+ }
+]

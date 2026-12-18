@@ -1,0 +1,20 @@
+session_id: prod-1326-920059e44706475a
+13:26:47 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -2 FETCH_HEAD
+13:26:49 step 1 EXIT 0 2ee43e1a42 batch 13:26:07: 2 jobs (+59 -0 lines, 5 files)
+13:26:49 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+13:26:49 step 2 EXIT 0 seen
+13:26:49 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+13:26:49 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show
+13:26:49 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+13:26:50 step 4 EXIT 0 production
+13:26:57 DECIDE fresh 2ee43e1a42 shows LEGIBILITY-U8-noema-R52 IN_REVIEW; cross-review owed by ravi, list in actions for PART B stamp
+13:26:57 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1326 --side ravi --run-kind production --claim
+13:27:03 step 5 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+13:27:13 step 6 RUN python3 -
+13:27:14 step 6 EXIT 0 production {'CANCELLED': 5, 'HELD': 37, 'INVALIDATED': 10, 'DONE': 266, 'REJECTED': 5}
+13:27:19 step 7 RUN bash -c ls plans/job_instances/PDF-LEGIBILITY-U8-noema-R52.files/ 2>&1; head -60 plans/job_instances/PDF-LEGIBILITY-U8-noema-R52.files/submit.md 2>&1; grep -E "side_review|review|verdict|pdf_sha|score" plans/job_instances/PDF-LEGIBILITY-U8-noema-R52.md | head -20
+13:27:19 step 7 EXIT 0 submit.md
+13:27:42 step 8 RUN write plans/hq/lane_wakeup/Production/20261218-1326.md
+13:27:42 step 8 EXIT 0 TLDR written, bound lines once, picked-none shape
+13:27:51 step 9 RUN python3 plans/context/jobcommit.py TLDR-P1326 "Production wakeup 1326 picked none, R52 xrev owed" --files plans/hq/lane_wakeup/Production/20261218-1326.md plans/hq/lane_wakeup/Production/20261218-1326.session.log plans/hq/asks.jsonl --author ravi
+13:27:52 step 9 EXIT 0 jobcommit TLDR-P1326

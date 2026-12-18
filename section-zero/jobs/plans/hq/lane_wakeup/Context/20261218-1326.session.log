@@ -1,0 +1,37 @@
+session_id: 1aef55c4-6d51-4202-9b1c-f4efa3728265
+13:26:40 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?; git log -1 --oneline FETCH_HEAD 2>&1 | head -1
+13:26:42 step 1 EXIT 0 2ee43e1a42 batch 13:26:07: 2 jobs (+59 -0 lines, 5 files)
+13:26:42 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+13:26:42 step 2 EXIT 0 seen
+13:26:42 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+13:26:42 step 3 EXIT 0 🔴 REPEATED A-962 MINT · Mint Context/builder claimable PDF-chain work: lane_wake exit4, only lead-lane UNIT-PDF queues and side-skipped copies · evidence: Context 1317 lane_wake exit4 NONE claimable, 
+13:26:42 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+13:26:42 step 4 EXIT 0 growth
+13:26:49 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1326 --side ravi --claim
+13:26:55 step 5 EXIT 0 WORKER: do NOT stamp. Read the deliverables against the type's steps and the pinned input, rerun its deliverable checks, and write findings (each with its command) into your TLDR under `picked: PDF-LE
+13:27:08 step 6 RUN cat plans/job_instances/PDF-LEGIBILITY-U8-noema-R52/checklist.json; echo ---SUBMIT---; cat plans/job_instances/PDF-LEGIBILITY-U8-noema-R52.files/submit.md; echo ---PARTNER---; grep -E '^(lifecycle|claimed_by|instance_id)
+13:27:08 step 6 EXIT 0 -rw-rw---- 1 root nogroup 100187 Dec 18 13:23 render-5.png
+13:27:08 step 7 RUN python3 - <<'EOF'
+import yaml,subprocess,sys
+# yaml may not exist
+EOF
+13:27:08 step 7 EXIT 0 no output
+13:27:14 step 8 RUN deliverable-check-1 jq -e --arg sha a12ae3e8e1674abe24f7a5f7dec61f539210705bcff36f2808da5f33024d409b --argjson ids '["S1:P1","S1:P2","S2:P3","S3:P4","S3:P5","S3:P6","S4:P7","S4:P8","S4:P9","S5:P10","S
+13:27:14 step 8 EXIT 0 true
+13:27:14 step 9 RUN deliverable-check-2 test "$(sha256sum plans/context/units/unit-08/unit-08-raise10-ravi-r26.pdf | cut -d' ' -f1)" = "a12ae3e8e1674abe24f7a5f7dec61f539210705bcff36f2808da5f33024d409b" && python3 plans/c
+13:27:14 step 9 EXIT 0 OK pdf_sha full sha matches a12ae3e8e167
+13:27:14 step 10 RUN deliverable-check-3 python3 -c "import struct,json; d=open('plans/job_instances/PDF-LEGIBILITY-U8-noema-R52/render-1.png','rb').read(24); assert d[:8]==bytes([137,80,78,71,13,10,26,10]); w=struct.unpa
+13:27:15 step 10 EXIT 0 400
+13:27:15 step 11 RUN deliverable-check-4 python3 -c "import glob,struct; fs=sorted(glob.glob('plans/job_instances/PDF-LEGIBILITY-U8-noema-R52/render-*.png')); assert len(fs)==5, len(fs); import json; cw=json.load(open('pl
+13:27:15 step 11 EXIT 0 5 [400, 400, 400, 400, 400]
+13:27:15 step 12 RUN deliverable-check-5 python3 -c "import subprocess,json,sys; out=subprocess.run(['pdffonts','plans/context/units/unit-08/unit-08-raise10-ravi-r26.pdf'],capture_output=True,text=True).stdout; fonts=sort
+13:27:15 step 12 EXIT 0 ['PatrickHand-Regular'] text-operators
+13:27:15 step 13 RUN deliverable-check-6 python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-LEGIBILITY-U8-noema-R52.files/submit.md --instance PDF-LEGIBILITY-U8-noema-R52 --keys result,fail_count,ver
+13:27:15 step 13 EXIT 0 note: PASS
+13:27:21 step 14 RUN partner checklist compare + pdffonts/pdfinfo/sha256
+13:27:21 step 14 EXIT 0 partner agree / fonts+sha checked
+13:27:44 DECIDE cross-review evidence supports yes: checks 6/6, partner ravi-R52 identical ids/verdicts/caption_px/font/sha, render-2 captions legible at 400px; worker does not stamp, agent stamps; repeats A-852/A-962, no new ask
+13:27:44 step 15 RUN write TLDR 20261218-1326.md
+13:27:44 step 15 EXIT 0 TLDR written, 135 open asks re-printed
+13:27:50 step 16 RUN python3 plans/context/jobcommit.py TLDR-1326 Context-1326-wakeup-review-U8-noema-R52 --files plans/hq/lane_wakeup/Context/20261218-1326.md plans/hq/lane_wakeup/Context/20261218-1326.session.log plans/hq/asks.jsonl --author ravi
+13:27:51 step 16 EXIT 0 2026-12-18 13:27:51 QUEUED TLDR-1326 catalog/done (rowless): Context-1326-wakeup-review-U8-noema-R52 (3 files, depth 1)
