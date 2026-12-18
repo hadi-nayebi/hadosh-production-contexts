@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-0620",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-0620.md",
+   "hq/lane_wakeup/Context/20261218-0620.session.log",
+   "hq/lane_wakeup/TestB/20261218-0619-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0619-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: TestB response 0619 blocked"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0620 cross-review repeat OPS-LANE-RESPOND-noema-R7-R verdict yes evidence",
+  "enqueued_at": 1797592916.9753406
+ },
+ {
+  "job_id": "TLDR-P0617",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0617.md",
+   "hq/lane_wakeup/Production/20261218-0617.session.log",
+   "jobs/ctx/TLDR-P0617.md"
+  ],
+  "deletes": [],
+  "lines_added": 60,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production 0617 PDF-RAISE10-U6-ravi-R21 submitted checks 5/5",
+  "enqueued_at": 1797592933.226695
+ },
+ {
+  "job_id": "SWEEP-0622",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0620__context__0620.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

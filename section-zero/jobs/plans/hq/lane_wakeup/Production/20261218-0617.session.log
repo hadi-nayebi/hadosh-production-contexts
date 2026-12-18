@@ -1,0 +1,26 @@
+session_id: prod-worker-20261218-0617-67258787
+06:17:40 step 1 RUN git fetch muse/sz-jobs; read previous 0614 pair
+06:17:42 step 1 EXIT 0 fetched; prev pair read
+06:17:47 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0617 --side ravi --run-kind production --claim
+06:18:03 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+06:18:03 step 3 EXIT 0 asks checked
+06:18:04 step 2 EXIT 0 lane_wake claim
+06:18:16 step 4 RUN read history files + instance front matter
+06:18:16 step 4 EXIT 0 history+instance read
+06:18:33 step 5 RUN inspect build_unit_pdf, REG6 fills, R20 build log, source pdf text, Hadi feedback heads
+06:18:33 step 5 EXIT 0 build context read
+06:19:12 step 6 RUN reconstruct source captions, scratch rebuild, compare sha
+06:19:17 step 6 EXIT 0 scratch rebuild compared
+06:19:53 step 7 RUN build raise captions+consolidation+raise file, build_unit_pdf to scratch, copy to target
+06:19:59 step 7 EXIT 0 raise built
+06:20:12 step 8 RUN five deliverable checks
+06:20:55 step 8 EXIT 0 checks run
+06:21:13 step 9 RUN jobs.py seal PDF-RAISE10-U6-ravi-R21
+06:21:15 step 9 EXIT 0 seal
+06:21:24 step 10 RUN asks count, owed review lifecycles, add ask for 0614 resp
+06:21:25 step 10 EXIT 0 asks+reviews checked
+06:21:44 DECIDE comic 0.76->1.0 (+3.6) + description 0.93->1.0 (+1.05) = +4.65 exact cap landing, pages 2 and 3 separate proofs
+06:21:44 step 11 RUN jobcommit TLDR-P0617 with instance targets + TLDR + session log + asks
+06:21:44 step 11 EXIT 29 jobcommit queued
+06:22:11 step 12 RUN jobcommit TLDR-P0617 text files only (binary refused step 11)
+06:22:13 step 12 EXIT 0 jobcommit text queued

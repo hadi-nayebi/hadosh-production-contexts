@@ -1,0 +1,18 @@
+session_id: 34251a1f-3298-49f6-811c-4500f4bca260
+06:20:42 step 1 RUN date/pwd/ls type file; read OPS-LANE-WAKEUP v15 + plans AGENTS
+06:20:42 step 1 EXIT 0 20261218-0620 EST type present
+06:20:48 step 2 RUN git fetch muse/sz-jobs; ls prev wake; asks seen/open/lens
+06:20:52 step 2 EXIT 0 fetch+asks done
+06:20:55 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0620 --side ravi --claim
+06:21:03 step 3 EXIT 0 lane_wake output in scratch
+06:21:09 step 4 RUN grep lifecycle instance+partner; cat deliverable resp; cat input TLDR head
+06:21:09 step 4 EXIT 0 resp+partner read
+06:21:17 step 5 RUN jobs.py run-checks OPS-LANE-RESPOND-noema-R7-R; lane-pair/lesson/resp-bind/side_review checks on TEST pair
+06:21:20 step 5 EXIT 0 checks rerun
+06:21:27 step 6 RUN git ls-tree FETCH_HEAD resp+instance; grep lifecycle fresh; ls team_post; grep HQ pointer; cat 0617-resp
+06:21:28 step 6 EXIT 0 fresh git+team/HQ+0617resp read
+06:21:48 DECIDE verdict yes recommended: checks 5/5, partner same accept/findings, team/HQ bound; repeat pick because 0617 resp routed a1 to A-99 instead of stamping, instance still SUBMITTED reviewed_by empty; worker does not stamp
+06:21:48 step 7 RUN write TLDR 20261218-0620.md
+06:21:48 step 7 EXIT 0 TLDR written
+06:21:54 step 8 RUN python3 plans/context/jobcommit.py TLDR-0620 "Context 0620 cross-review repeat OPS-LANE-RESPOND-noema-R7-R verdict yes evidence" --files plans/hq/lane_wakeup/Context/20261218-0620.md plans/hq/lane_wakeup/Context/20261218-0620.session.log --author ravi
+06:21:58 step 8 EXIT 0 jobcommit queued TLDR-0620
