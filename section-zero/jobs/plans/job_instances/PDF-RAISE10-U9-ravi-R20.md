@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U9-ravi-R20
 type_version: 10
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R20 PDF-RAISE10 v10 (accept_output false): raise unit-09 V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG6/unit-09.pdf (sha256 77d63727fa60b4c48159781d233e9c84468975e07dbe678017e246212c251b71,
   PatrickHand-only) honestly by >= min(pdf_raise_min 5, 79 - work) = 2 using consolidation plans/context/units/unit-09/consolidation_v3.json (gate work 77.0 excl reserved fresh_check/approval, id+unit bearing,
@@ -214,6 +214,7 @@ history:
 - 2026-12-18T10:52:49+00:00 CLAIMED->RUNNING
 - 2026-12-18T10:52:49+00:00 RUNNING->SUBMITTED output plans/context/units/unit-09/unit-09-raise10-ravi-r20.pdf
 - 2026-12-18T10:54:54+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-18T11:00:50+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next0450 sample5 0 wrong renders cold
 held_since: ''
 kill_at: '2026-12-18T11:09:07+00:00'
 step_stamps_missing: true
@@ -227,6 +228,12 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-18T10:54:54+00:00'
+review:
+  by: noema-pipeline-next0450
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong renders viewed cold: pair noema-R20 identical input_sha cead41b4 IN_REVIEW not self-reviewed; submit score_rise 2.0 equals comic 0.8 to 0.9333 x15 work 77 to 79 cap-landing; raise file 1 change line page 2 comic computer-space footers P1-P4; pdf blob sha256 1cab63ad 1233344 bytes 4 pages sole PatrickHand-Regular embedded subset build log new_pdf_sha bound; pdftotext cover score withheld and page-2 comic footers one image per panel lettering overlaid dark computer-space void present matching renders; skill_sha a3dd52eed574 injected-body verified recomputed equal both copies; verdict yes'
+  at: '2026-12-18T11:00:50+00:00'
+reviewed_at: '2026-12-18T11:00:50+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
