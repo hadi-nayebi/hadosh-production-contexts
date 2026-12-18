@@ -100,8 +100,10 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U12-ravi-R12
 type_version: 10
-lifecycle: CLAIMABLE
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'step2/3 mint/input fault: pinned source consolidation plans/context/units/unit-12/consolidation_v2.json (sha256 d77df96e) items carry no id and doc has no unit field; pdf_raise10_check score item_map
+  refuses every source item without id and changes known_items is {None}, so no change line can name a known item and score check cannot exit 0; fix is remint on an id+unit-bearing consolidation (both R12
+  copies), never hand-edit pinned source'
 objective: 'Test round R12 PDF-RAISE10 v10 (accept_output false): raise unit-12 V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG6/unit-12.pdf (sha256 7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310,
   PatrickHand-only) honestly by >= min(pdf_raise_min 5, 79 - work) using consolidation plans/context/units/unit-12/consolidation_v2.json (work 66.0); pre-stamp raise -- unit-12 has no HADI_FEEDBACK (RAISE10
   runs before PDF-STAMP80), so every change cites a standard [STD:] or a pinned neighbour page [NB:]. Legibility bound to PDF-LEGIBILITY-U12-ravi-R33 (both sides, same input; Noema pair copy owed on identical
@@ -149,8 +151,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-0237
+claimed_at: '2026-12-18T07:37:53+00:00'
 maker_run: ''
 held_minutes: 0
 done_at: ''
@@ -190,7 +192,8 @@ critique:
   by: ravi-mint0144
   at: '2026-12-18T07:00:57+00:00'
   verdict: fixed
-  note: 'pass1 mint0144: inputs exist/pass (REG6 ASSEMBLE DONE, LEGIBILITY pass fail_count 0 bound sha, work below cap above floor 60, neighbours pinned, side-suffixed targets disjoint, priority set, PDF focus); audit flags only C3 paired copy owed Noema (RAISE10) / clean (LEGIBILITY pool); fixed video_json_sha git pin C54'
+  note: 'pass1 mint0144: inputs exist/pass (REG6 ASSEMBLE DONE, LEGIBILITY pass fail_count 0 bound sha, work below cap above floor 60, neighbours pinned, side-suffixed targets disjoint, priority set, PDF
+    focus); audit flags only C3 paired copy owed Noema (RAISE10) / clean (LEGIBILITY pool); fixed video_json_sha git pin C54'
   side: ravi
   fixes:
   - video_json_sha git-blob pin added (C54)
@@ -198,19 +201,29 @@ critique:
   by: noema-pipeline-next0230
   at: '2026-12-18T07:22:40+00:00'
   verdict: flagged
-  note: 'pass2 noema targeted: deps PDF-ASSEMBLE-U12-ravi-REG6 DONE + PDF-LEGIBILITY-U12-ravi-R33 DONE, targets absent side-disjoint, no MISSING, skill_sha a3dd52eed574 injected-body verified recomputed; BUT one-sided mint: pair PDF-RAISE10-U12-noema-R12 absent at fresh head (objective states Noema pair copy owed on identical input), so identical input_sha 035a4b44b3ff pair check impossible and star pair cannot form; source pins stale at fresh head: plans/context/STANDARDS.draft.json pin 51d0bd7672ca head 639904e5b24e; owner mint noema-R12 identical input_sha side-disjoint targets (repinning stale pins first if any) or delete+remint pair clean, then pass3'
+  note: 'pass2 noema targeted: deps PDF-ASSEMBLE-U12-ravi-REG6 DONE + PDF-LEGIBILITY-U12-ravi-R33 DONE, targets absent side-disjoint, no MISSING, skill_sha a3dd52eed574 injected-body verified recomputed;
+    BUT one-sided mint: pair PDF-RAISE10-U12-noema-R12 absent at fresh head (objective states Noema pair copy owed on identical input), so identical input_sha 035a4b44b3ff pair check impossible and star
+    pair cannot form; source pins stale at fresh head: plans/context/STANDARDS.draft.json pin 51d0bd7672ca head 639904e5b24e; owner mint noema-R12 identical input_sha side-disjoint targets (repinning stale
+    pins first if any) or delete+remint pair clean, then pass3'
   side: noema
 - pass: 3
   by: noema-pipeline-next0250
   at: '2026-12-18T07:35:53+00:00'
   verdict: clean
-  note: 'pass3 noema: pair PDF-RAISE10-U12-noema-R12 minted this commit identical input_sha 035a4b44b3ff side-disjoint targets, stale STANDARDS.draft pin repinned 51d0bd7672ca to 639904e5b24e both copies (volatile-excluded from input_sha, identity unchanged), source pins 8/8 oid exact fresh after repin, deps ASSEMBLE REG6 DONE + LEGIBILITY R33 DONE, skill_sha a3dd52eed574 injected-body verified recomputed; PENDING->CLAIMABLE'
+  note: 'pass3 noema: pair PDF-RAISE10-U12-noema-R12 minted this commit identical input_sha 035a4b44b3ff side-disjoint targets, stale STANDARDS.draft pin repinned 51d0bd7672ca to 639904e5b24e both copies
+    (volatile-excluded from input_sha, identity unchanged), source pins 8/8 oid exact fresh after repin, deps ASSEMBLE REG6 DONE + LEGIBILITY R33 DONE, skill_sha a3dd52eed574 injected-body verified recomputed;
+    PENDING->CLAIMABLE'
   side: noema
 history:
 - 2026-12-18T07:22:40+00:00 PENDING pass2 flagged noema-pipeline-next0230 one-sided pair absent, owner mint identical noema copy or delete+remint
 - 2026-12-18T06:57:46+00:00 PLANNED->PENDING minted
 - 2026-12-18T07:35:53+00:00 PENDING->CLAIMABLE inputs ready pass3 clean noema-pipeline-next0250 pair minted identical input, STANDARDS pin repinned
-held_since: ''
+- 2026-12-18T07:37:53+00:00 CLAIMABLE->CLAIMED by Context-0237
+- '2026-12-18T07:42:42+00:00 CLAIMED->BLOCKED step2/3 mint/input fault: pinned source consolidation plans/context/units/unit-12/consolidation_v2.json (sha256 d77df96e) items carry no id and doc has no unit
+  field; pdf_raise10_check score item_map refuses every source item without id and changes known_items is {None}, so no change line can name a known item and score check cannot exit 0; fix is remint on
+  an id+unit-bearing consolidation (both R12 copies), never hand-edit pinned source'
+held_since: '2026-12-18T07:42:42+00:00'
+kill_at: '2026-12-18T07:57:53+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10

@@ -1,0 +1,34 @@
+session_id: prod-20261218-0235-769170c9
+02:37:08 step 1 RUN date + ls OPS-LANE-WAKEUP/lane_wake/asks + ls Production lane_wakeup tail
+02:37:08 step 1 EXIT 0 stamp 20261218-0237 current, prior 0232 present
+02:37:20 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md and Production/20261218-0232.md
+02:37:20 step 2 EXIT 0 v15; 0232 picked none caught up resp-debt 2
+02:37:38 step 3 RUN ls Production/20261218-023* ; date; uuid suffix
+02:37:38 step 3 EXIT 0 0232-resp now present; suffix 769170c9
+02:37:45 step 4 RUN read Production/20261218-0232-resp.md
+02:37:45 step 4 EXIT 0 resp exit:none, debt 0110+0223 routed, A-704
+DECIDE use scheduled stamp 0235, worker Production-0235, session prod-20261218-0235-769170c9
+02:37:55 step 5 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 FETCH_HEAD
+02:37:58 step 5 EXIT 0 FETCH_HEAD 15e2fbd4bd batch 02:37:32
+02:38:00 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0235 --side ravi --run-kind production --claim
+02:38:12 step 6 EXIT 5 NONE claimable production; ESCALATION resp-debt debt=2 oldest 20261218-0110; CRITIQUE pass1 PDF-RAISE10-U10-noema-R13 offered, 7 rounds owe critique
+DECIDE picked none for production, but run offered critique pass1 in same wake (multitasking mint stream, never idle)
+02:38:43 step 7 RUN grep CRITIQUE/picked recent Production wakes; read 20261218-0152.md
+02:38:43 step 7 EXIT 0 prior critique wake shape confirmed
+02:38:50 step 8 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-RAISE10-U10-noema-R13
+02:38:53 step 8 EXIT 0 PENDING p0 clean
+02:38:55 step 9 RUN sed instance PDF-RAISE10-U10-noema-R13 front matter + pair ravi-R13 grep
+02:38:55 step 9 EXIT 0 U10 work75.75 aspect final-raise headroom, held_on empty, priority10, v10, pair same input
+02:39:46 step 10 RUN python3 plans/core/jobs/jobs.py critique PDF-RAISE10-U10-noema-R13 --pass 1 --by Production --side ravi --verdict clean --note <evidence>
+02:39:48 step 10 EXIT 0 CRITIQUE pass1 clean, ENG-critique-02394667 queued
+02:39:55 step 11 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; asks.py open --job sz-prod-lane-tldr
+02:39:56 step 11 EXIT 0 64 open, 63 REPEATED oldest A-123 350 runs/1629m, A-704 age1
+02:40:10 step 12 RUN asks.py lens --next; production recount; unpaired resp scan
+02:40:23 step 12 EXIT 0 lens truth; production DONE262 HELD37 ESCALATED7 REJECTED5 INVALIDATED8, 0 CLAIMABLE/SUBMITTED/IN_REVIEW; unpaired 0110+0223
+02:40:30 step 13 RUN grep critique instance; lesson_exit_check + lane_pair_check on 0232 resp
+02:40:30 step 13 EXIT 0 critique pass1 recorded 07:39:46Z; both gates exit0 despite exit:none no lesson/diagnosis
+02:40:40 step 14 RUN asks.py add WORKER communication C407 exit-none gate hole
+02:40:40 step 14 EXIT 0 A-707
+02:41:11 step 15 RUN write Production/20261218-0235.md; OPS-LANE-WAKEUP deliverable-1 check on it
+02:41:20 step 15 EXIT 0 check exit 0
+02:41:25 step 16 RUN python3 plans/context/jobcommit.py TLDR-P0235 "Production 0235 picked none caught up, critique pass1 clean PDF-RAISE10-U10-noema-R13" --files plans/hq/lane_wakeup/Production/20261218-0235.md plans/hq/lane_wakeup/Production/20261218-0235.session.log plans/hq/asks.jsonl --author ravi
