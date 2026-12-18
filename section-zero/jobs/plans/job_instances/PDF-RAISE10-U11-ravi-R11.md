@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U11-ravi-R11
 type_version: 10
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R11 PDF-RAISE10 v10 (accept_output false): raise unit-11 V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/unit-11.pdf (sha256 8a423921c83366501a97931afab66380923988ecc8918a638e034e778e633277,
   PatrickHand-only) honestly by >= min(pdf_raise_min 5, 79 - work) using consolidation plans/context/units/unit-11/consolidation_v2.json (work 72.0); pre-stamp raise -- unit-11 has no HADI_FEEDBACK (RAISE10
@@ -113,7 +113,7 @@ source:
 - path: plans/context/units/unit-11/consolidation_v2.json
   sha: efdf9df3e0665fe167bd139caa8077e9e54b5a4c
 - path: plans/context/STANDARDS.draft.json
-  sha: 51d0bd7672cae558b47a8ee2b412b6fe8527f61f
+  sha: 639904e5b24e71e594499f938ae8cc6baafe6cb3
 - path: plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG6/unit-10.pdf
   sha: fd4a51a1b14c03c5f89d958672882ff2b50d5523
 - path: plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG6/unit-12.pdf
@@ -177,7 +177,7 @@ new_pdf: unit-11-raise10-ravi-r11.pdf
 new_consolidation: consolidation-raise10-ravi-r11.json
 neighbours: unit-10=plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG6/unit-10.pdf@67757ff522cf1b73e08d77ac50a28105bb3bb89647e8917dd7fd6507442524c5,unit-12=plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG6/unit-12.pdf@7e2d151a287ab7cb3ab8abff5b23f65e21d27ac55ba6d529d0480e6048fa2310
 video_json: plans/context/STANDARDS.draft.json
-video_json_sha: 51d0bd7672cae558b47a8ee2b412b6fe8527f61f
+video_json_sha: 639904e5b24e71e594499f938ae8cc6baafe6cb3
 build_entry: plans/core/pdf/build_unit_pdf.py
 legibility_instance: PDF-LEGIBILITY-U11-ravi-R23
 legibility_checklist: plans/job_instances/PDF-LEGIBILITY-U11-ravi-R23/checklist.json
@@ -200,9 +200,16 @@ critique:
   verdict: flagged
   note: 'pass2 noema targeted: deps PDF-ASSEMBLE-U11-ravi-REG6 DONE + PDF-LEGIBILITY-U11-ravi-R23 DONE, targets absent side-disjoint, no MISSING, skill_sha a3dd52eed574 injected-body verified recomputed; BUT one-sided mint: pair PDF-RAISE10-U11-noema-R11 absent at fresh head (objective states Noema pair copy owed on identical input), so identical input_sha f61d9df76d3d pair check impossible and star pair cannot form; source pins stale at fresh head: plans/context/STANDARDS.draft.json pin 51d0bd7672ca head 639904e5b24e; owner mint noema-R11 identical input_sha side-disjoint targets (repinning stale pins first if any) or delete+remint pair clean, then pass3'
   side: noema
+- pass: 3
+  by: noema-pipeline-next0245
+  at: '2026-12-18T07:33:31+00:00'
+  verdict: clean
+  note: 'pass3 noema: pair PDF-RAISE10-U11-noema-R11 minted this commit identical input_sha f61d9df76d3d side-disjoint targets, stale STANDARDS.draft pin repinned 51d0bd7672ca to 639904e5b24e both copies (volatile-excluded from input_sha, identity unchanged), source pins 8/8 oid exact fresh after repin, deps ASSEMBLE REG6 DONE + LEGIBILITY R23 DONE, skill_sha a3dd52eed574 injected-body verified recomputed; PENDING->CLAIMABLE'
+  side: noema
 history:
 - 2026-12-18T07:16:16+00:00 PENDING pass2 flagged noema-pipeline-next0220 one-sided pair absent, owner mint identical noema copy or delete+remint
 - 2026-12-18T06:57:33+00:00 PLANNED->PENDING minted
+- 2026-12-18T07:33:31+00:00 PENDING->CLAIMABLE inputs ready pass3 clean noema-pipeline-next0245 pair minted identical input, STANDARDS pin repinned
 held_since: ''
 ---
 
