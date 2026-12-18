@@ -3587,3 +3587,13 @@
 {"ev": "add", "id": "A-545", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "SEG-IMAGE REG mint aspect must describe actual plate family: U14S1 REG7 aspect says warm prop-filled WORKSHOP plates, only P1 is workshop, P2-P4 briefs/plates are dark void; mint audit cross-check aspect vs draft panel_brief settings", "evidence": "Production 1947 PDF-SEG-IMAGE-U14S1-ravi-REG7 checks 4/4 viewed P1 warm workshop, P2 dark boats, P3 dark tray arrows, P4 dark glossy arrows; draft briefs P2-P4 say dark void", "concept": "C315", "ts": "2026-12-18T00:50:58Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T00:52:52Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-18T00:52:52Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T00:54:24Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T00:54:24Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-18T00:54:33Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-18T00:54:34Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T00:54:45Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T00:54:45Z"}
+{"ev": "add", "id": "A-546", "job": "sz-ctx-lane-tldr", "kind": "NOEMA", "resp": "allocation", "what": "Kill-scan undecided PDF-FRESH-CHECK-U9-noema-R13 past kill_at 2026-12-18T00:49:30Z: noema side kills its own (r-1294), still undecided at Context 1952 pick", "evidence": "Context 1952 lane_wake kill-scan undecided PDF-FRESH-CHECK-U9-noema-R13 side=noema scanner side=ravi past kill_at 2026-12-18T00:49:30+00:00", "concept": "C110", "ts": "2026-12-18T00:55:21Z"}
+{"ev": "add", "id": "A-547", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "context-pack purpose must not carry translation/language/English wording verbatim into panel_brief and prompt_file, since purpose is mandated verbatim there and the skill floor bans speech/language wording in a no-balloon generation prompt (U9S5 P12)", "evidence": "Production 1952 PDF-SEG-DRAFT-U9S5-ravi-REG9 checks 5/5 in substance; purpose widen translation...come back to English... appears exact in briefs/P12.txt and P12.prompt.txt beside no-text line", "concept": "C313", "ts": "2026-12-18T00:55:38Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T00:58:15Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T00:58:15Z"}

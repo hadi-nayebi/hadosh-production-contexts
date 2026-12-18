@@ -1,0 +1,26 @@
+session_id: ctx1952-worker-c74d1231
+19:52:35 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+19:52:37 step 1 EXIT 0 fresh git fetched
+19:52:44 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1952 --side ravi --claim
+19:52:52 step 2 EXIT 0 lane_wake claim output in ~/workspace/scratch/ctx1952-lane_wake.txt
+19:53:06 step 3 RUN read history files + instance + context_pack + segments + transcript B102
+19:53:06 step 3 EXIT 0 inputs in ~/workspace/scratch/ctx1952-inputs.txt
+19:54:00 DECIDE P15 two verbatim balloons (page stream, one tile lights, thread back), P16 one verbatim balloon (threads lean to waiting blank); purpose verbatim in both briefs; plain unmarked tiles, no comic-collage wording, axis_labels [] (no axes named)
+19:54:00 step 4 RUN python3 ~/workspace/scratch/ctx1952_write.py
+19:54:00 step 4 EXIT 0 draft+briefs+prompts+submit written
+19:54:05 step 5 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-DRAFT-U12S7-ravi-REG8
+19:54:06 step 5 EXIT 1 run-checks output in ~/workspace/scratch/ctx1952-checks.txt
+19:54:25 step 6 RUN semantic verify balloons_effects_briefs halves (jq+python) + owed reviews scan
+19:54:25 step 6 EXIT 0 semantic halves pass; shell exit2 is known A-148 quoting
+19:54:45 step 7 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+19:54:45 step 7 EXIT 0 asks seen/open/lens in ~/workspace/scratch/ctx1952-asks.txt
+19:55:20 step 8 RUN asks.py add NOEMA kill-scan PDF-FRESH-CHECK-U9-noema-R13
+19:55:21 step 8 EXIT 0 ask add output in ~/workspace/scratch/ctx1952-ask-add.txt
+19:55:28 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U12S7-ravi-REG8 --output plans/job_instances/PDF-SEG-DRAFT-U12S7-ravi-REG8/draft.json
+19:55:31 step 9 EXIT 0 seal output in ~/workspace/scratch/ctx1952-seal.txt
+19:56:14 step 10 RUN write TLDR 20261217-1952.md with asks open + lens growth
+19:56:14 step 10 EXIT 0 TLDR written
+19:56:25 step 11 RUN python3 plans/context/jobcommit.py TLDR-1952 Context wakeup PDF-SEG-DRAFT-U12S7-ravi-REG8 --files plans/hq/lane_wakeup/Context/20261217-1952.md plans/hq/lane_wakeup/Context/20261217-1952.session.log plans/hq/asks.jsonl --author ravi
+19:56:26 step 11 EXIT 35 jobcommit TLDR-1952
+19:56:38 step 12 RUN python3 plans/context/jobcommit.py TLDR-1952 with instance+deliverables+submit+TLDR+log+asks --author ravi (retry after exit35 gate)
+19:56:38 step 12 EXIT 0 jobcommit TLDR-1952 retry

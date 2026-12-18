@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "TLDR-1952",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1952.md",
+   "hq/lane_wakeup/Context/20261217-1952.session.log",
+   "job_instances/PDF-SEG-DRAFT-U12S7-ravi-REG8.md"
+  ],
+  "deletes": [],
+  "lines_added": 128,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup PDF-SEG-DRAFT-U12S7-ravi-REG8",
+  "enqueued_at": 1797555398.7347498
+ },
+ {
+  "job_id": "TLDR-P1952",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-1952.md",
+   "hq/lane_wakeup/Production/20261217-1952.session.log",
+   "job_instances/PDF-SEG-DRAFT-U9S5-ravi-REG9.md"
+  ],
+  "deletes": [],
+  "lines_added": 62,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1952 PDF-SEG-DRAFT-U9S5-ravi-REG9 SUBMITTED",
+  "enqueued_at": 1797555399.7798011
+ },
+ {
+  "job_id": "TLDR-1953a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2058.lock",
+   "hq/inbox_ravi/r-2058.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1953 Noema note r-2058 pass2 reciprocity side-review correction",
+  "enqueued_at": 1797555418.9493165
+ },
+ {
+  "job_id": "TLDR-B1954",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-1954.md",
+   "hq/lane_wakeup/TestB/20261217-1954.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup PDF-SEG-DRAFT-U13S8-ravi-REG10",
+  "enqueued_at": 1797555448.36
+ }
+]

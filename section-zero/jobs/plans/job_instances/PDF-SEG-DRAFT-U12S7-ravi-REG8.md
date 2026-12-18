@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U12S7-ravi-REG8
 type_version: 18
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG8 (graduated PDF-SEG-DRAFT re-tested at the current type version v18; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-12 S7 panels P15,P16 (beats B102.2 | B102.3) from DONE PDF-SEG-CONTEXT-U12S7-ravi-PROD and PDF-SEGMENT-U12-ravi-PROD; the only earlier SEG-DRAFT round on unit-12 is U12S3 REG3, never the closing
@@ -215,12 +215,22 @@ history:
 - 2026-12-18T00:52:49+00:00 CLAIMABLE->CLAIMED by Context-1952
 - 2026-12-18T00:55:28+00:00 CLAIMED->RUNNING
 - 2026-12-18T00:55:28+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U12S7-ravi-REG8/draft.json
+- 2026-12-18T00:57:59+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
 skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T01:12:49+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U12S7-ravi-REG8/draft.json
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: checks 4/5 check2 quoting semantics pass
+  at: '2026-12-18T00:57:59+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-18T00:57:59+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

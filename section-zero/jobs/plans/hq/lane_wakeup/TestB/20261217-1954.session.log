@@ -1,0 +1,23 @@
+session_id: testb-worker-20261217-1954-122804-1797555249
+19:54:16 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+19:54:23 step 1 EXIT 0 FETCH_HEAD 24b7f7f59
+19:54:23 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+19:54:35 step 2 EXIT 0 seen/open/lens production, 64 open asks
+19:54:35 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1954 --side ravi --claim
+19:54:55 step 3 EXIT 0 CLAIMED PDF-SEG-DRAFT-U13S8-ravi-REG10 kill 01:14:40Z resp-debt2 blocked3 kill-scan14
+19:54:55 step 4 RUN read instructions + history files + instance fm + context pack + segments
+19:55:46 step 4 EXIT 0 history read REG7/REG6/1923 pair/TEST-R2/_later, source blobs = pins, S8 P17 B104.6
+19:55:46 step 5 RUN write draft.json + briefs/P17.txt + P17.prompt.txt + submit.md
+19:55:51 step 5 EXIT 0 draft+brief+prompt+submit written
+19:55:51 step 6 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-DRAFT-U13S8-ravi-REG10
+19:56:04 step 6 EXIT 1 checks 4/5, balloons_effects_briefs exit2 sh syntax (panel apostrophe quoting, A-153)
+19:56:04 step 7 RUN verify check2 halves semantics (jq-equivalent + purpose/trig python)
+19:56:11 step 7 EXIT 0 check2 semantics PASS
+19:56:11 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U13S8-ravi-REG10 --output plans/job_instances/PDF-SEG-DRAFT-U13S8-ravi-REG10/draft.json
+19:56:38 step 8 EXIT 0 SUBMITTED own 1.5 ENG-seal-19561224 queued
+19:56:38 step 9 RUN owed queues scan SUBMITTED/IN_REVIEW by side + pass2
+19:57:19 step 9 EXIT 0 own SUBMITTED 3 (this+U12S7-REG8+U9S5-REG9), noema SUBMITTED 5 xrev, IN_REVIEW ravi 3, pass2 R100
+19:57:19 DECIDE one panel one visual idea: bank sentence strips turning into glowing families, knobs stay in balloons, axis_labels [] no axes named, purpose verbatim in brief
+19:57:19 step 10 RUN write TLDR 20261217-1954.md
+19:57:27 step 10 EXIT 0 TLDR written 64 open asks
+19:57:27 step 11 RUN python3 plans/context/jobcommit.py TLDR-B1954 with instance+draft+brief+prompt+submit+TLDR+log --author ravi

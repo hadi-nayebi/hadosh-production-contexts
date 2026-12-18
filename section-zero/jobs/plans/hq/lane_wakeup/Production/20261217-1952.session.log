@@ -1,0 +1,32 @@
+session_id: prod-worker-20261217-1952-121059
+19:52:50 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+19:52:52 step 1 EXIT 0 1d6292dfa batch 19:52:30: 3 jobs (+172 -11 lines, 9 files) 
+19:52:52 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+19:52:52 step 2 EXIT 0 seen 
+19:52:52 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+19:52:52 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+19:52:52 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+19:52:52 step 4 EXIT 0 growth 
+19:52:59 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1952 --side ravi --run-kind production --claim
+19:53:05 step 5 EXIT 0 kill-scan undecided OPS-LANE-RESPOND-noema-R12: side=noema scanner side=ravi past kill_at 2026-12-17T23:46:28+00:00 — owner side kills its own (r-1294) kill-scan undecided OPS-LANE-RESPOND-noema-R13: side=noema scanner side=ravi past kill_at 2026-12-17T23:02:40+00:00 — owner side kills its own (
+19:53:20 step 6 RUN read instance+context+segments+history
+19:53:21 step 6 EXIT 0 read inputs
+19:53:53 step 7 RUN verify claimed_by+source shas+transcript B086.6
+19:53:53 step 7 EXIT 0 shas checked
+DECIDE one panel P12, 2 balloons, axis_labels [] no axes shown, purpose verbatim in brief
+19:54:13 step 8 RUN write draft.json briefs/P12.txt briefs/P12.prompt.txt submit.md
+19:54:13 step 8 EXIT 0 draft+brief+prompt+submit written
+19:54:19 step 9 RUN jobs.py run-checks PDF-SEG-DRAFT-U9S5-ravi-REG9 (or extracted checks)
+19:54:24 step 9 EXIT 1 check panel_beat_map exit 0 check balloons_effects_briefs exit 2 /bin/sh: 1: Syntax error: "(" unexpected check balloons_verbatim exit 0 check brief_files exit 0 check hq_note exit 0 CHECKS FAIL 
+19:54:37 step 10 RUN verify balloons_effects_briefs halves via argv (A-177 quoting)
+19:54:37 step 10 EXIT 0 halves verified
+19:54:56 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U9S5-ravi-REG9 --output plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-REG9/draft.json
+19:54:56 step 11 EXIT 0 ENG-COMMIT QUEUED ENG-seal-19545672 5 file(s) 2026-12-17 19:54:56 QUEUED ENG-seal-19545672 catalog/done (rowless): engine seal: PDF-SEG-DRAFT-U9S5-ravi-REG9, draft.j, P12.prompt., P12., submit (5 files, depth 2) PDF-SEG-DRAFT-U9S5-ravi-REG9 REGRESSION round REG9 (graduated PDF-SEG-DRAFT re-tested at
+19:55:05 step 12 RUN list SUBMITTED instances for streams line
+19:55:05 step 12 EXIT 0 streams listed
+19:55:38 step 13 RUN asks.py add purpose-language-in-prompt
+19:55:38 step 13 EXIT 0 A-547 
+19:56:28 step 14 RUN python3 plans/context/jobcommit.py TLDR-P1952 wakeup --files plans/hq/lane_wakeup/Production/20261217-1952.md plans/hq/lane_wakeup/Production/20261217-1952.session.log plans/hq/asks.jsonl --author ravi
+19:56:30 step 14 EXIT 35 jobcommit: REFUSED TLDR-P1952 - hq/lane_wakeup/Production/20261217-1952.md claims submitted for PDF-SEG-DRAFT-U9S5-ravi-REG9 but job_instances/PDF-SEG-DRAFT-U9S5-ravi-REG9.md is not in --files; the seal would not land (Context 0508). Add the instance + deliverables + submit note and commit again 
+19:56:38 step 15 RUN jobcommit TLDR-P1952 with instance+deliverables+submit
+19:56:39 step 15 EXIT 0 2026-12-17 19:56:39 QUEUED TLDR-P1952 catalog/done (rowless): Production wakeup 1952 PDF-SEG-DRAFT-U9S5-ravi-REG9 SUBMITTED (8 files, depth 2) 
