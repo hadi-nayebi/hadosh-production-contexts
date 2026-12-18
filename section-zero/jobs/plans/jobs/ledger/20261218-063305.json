@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "ENG-critique-06312225",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U7-noema-REG7.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-ASSEMBLE-U7-noema-REG7",
+  "enqueued_at": 1797593483.4948213
+ },
+ {
+  "job_id": "DEV-0629a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2195.lock",
+   "hq/inbox_ravi/r-2195.md",
+   "hq/repeated_warning_check.py",
+   "plan/DESIGN_LOG.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/GLOSSARY.md",
+   "plan/deviation_queue.json",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 207,
+  "lines_removed": 27,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "deviation round22: C219 detector gate + top10 re-rank order kept",
+  "enqueued_at": 1797593507.9565716
+ },
+ {
+  "job_id": "SWEEP-0633",
+  "author": "ravi",
+  "files": [
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

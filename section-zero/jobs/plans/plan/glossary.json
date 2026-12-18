@@ -3076,8 +3076,8 @@
    "definition": "A stale/no-data warning shown twice is traced and fixed that turn.",
    "source": "Hadi 2026-12-16 12:50",
    "where": "dashboard",
-   "status": "DESCRIBED-ONLY",
-   "evidence": "fresh git 2b9f449e1: repeated warnings still prose (review overdue, TLDR paths 6580); no detector gate landed, stays DESCRIBED-ONLY; rechecked 2026-12-17 17:36 fresh git d6c974cb2 batches landing minutely, PIPELINE.md stale 20:28Z stars 38/505, glossary_link 7 KILLED + 1 REJECTED since 21:36Z, status holds; rechecked 2026-12-17 18:36 fresh git a3231b43e batches landing minutely, PIPELINE.md stale 20:28Z stars 38/505 (sprint 18:02 says 40), glossary_link no failures since 22:36Z, status holds; rechecked 2026-12-18 05:36 local synced tree (git fetch skipped: repo execution-risk notice; last counted head 76576ab8a1 04:43, lane_wakeup dirs 05:35-05:38, PIPELINE generated 07:47Z claimable0 stars48/505, glossary_link failures 09:58Z C318/C449 + 10:08Z C312/C446 already PARTIAL/DESCRIBED, multitask 11/38 cron bodies, no new Hadi msg since 04:36), status holds",
+   "status": "PARTIAL",
+   "evidence": "round22 2026-12-18 detector gate hq/repeated_warning_check.py selftest 8/8 repeat-without-fix exits1; wiring into wakeup reports owed DEV-0629a",
    "aliases": "",
    "id": "C219",
    "spec_rules": [
@@ -3087,7 +3087,8 @@
    "spec_prove": {
     "R-46": "same RED twice -> fail"
    },
-   "last_checked": "2026-12-18T05:40"
+   "last_checked": "2026-12-18T06:31",
+   "last_checked_by": "ravi r-2195"
   },
   {
    "term": "Objectively wrong = removed everywhere",

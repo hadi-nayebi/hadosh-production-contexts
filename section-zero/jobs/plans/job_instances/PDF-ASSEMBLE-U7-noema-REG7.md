@@ -106,7 +106,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U7-noema-REG7
 type_version: 16
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REG7 PDF-ASSEMBLE regression unit-07 (accept_output false): first chain assembly of unit-07 from DONE SEG-IMAGE pages S1 REG9 P1-P2, S2 REG4 P3-P4, S3 REG4 P5-P8, S4 REG3 P9-P12 on SEGMENT U7
   R4 segments; unlocks U7 legibility then RAISE10 second round in story order (r-2193/n-2847 agreed U7 first). Same input both sides.'
@@ -202,18 +202,21 @@ critique:
   by: ravi
   at: '2026-12-18T11:30:04+00:00'
   verdict: clean
-  note: 'pass1 twice-checked wake0625: identical input_sha f5aaa225f404 both copies, deps SEGMENT-U7-ravi-R4 + SEG-IMAGE U7 S1 REG9/S2 REG4/S3 REG4/S4 REG3 all DONE pages exist P1-P12, held_on empty, accept_output false, skill_sha 9cd0b787182e pinned'
+  note: 'pass1 twice-checked wake0625: identical input_sha f5aaa225f404 both copies, deps SEGMENT-U7-ravi-R4 + SEG-IMAGE U7 S1 REG9/S2 REG4/S3 REG4/S4 REG3 all DONE pages exist P1-P12, held_on empty, accept_output
+    false, skill_sha 9cd0b787182e pinned'
 - pass: 2
   by: Context
   at: '2026-12-18T11:31:22+00:00'
   verdict: clean
-  note: 'pass2 Context0629 non-maker second look: mint_critique audit p1 clean; objective/sources/depends/held_on empty read; 6 sources exist both copies identical, deps SEGMENT-U7-ravi-R4 + SEG-IMAGE S1REG9/S2REG4/S3REG4/S4REG3, type v16, priority6, accept_output false, distinct first U7 chain assembly; runnable'
+  note: 'pass2 Context0629 non-maker second look: mint_critique audit p1 clean; objective/sources/depends/held_on empty read; 6 sources exist both copies identical, deps SEGMENT-U7-ravi-R4 + SEG-IMAGE S1REG9/S2REG4/S3REG4/S4REG3,
+    type v16, priority6, accept_output false, distinct first U7 chain assembly; runnable'
   side: ravi
 minted_by: noema
 history:
 - 2026-12-18T11:29:48+00:00 PLANNED->PENDING minted
+- 2026-12-18T11:32:04+00:00 PENDING->CLAIMABLE inputs ready
 maker_run: ''
-held_since: ''
+kill_at: ''
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
