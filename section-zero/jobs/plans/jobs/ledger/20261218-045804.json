@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "TLDR-B0455",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-0455.md",
+   "hq/lane_wakeup/TestB/20261218-0455.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0455 wakeup: R38 cross-review evidence, stamp blocked A-752",
+  "enqueued_at": 1797587846.6017032
+ },
+ {
+  "job_id": "TLDR-0452s",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 415,
+  "lines_removed": 360,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger rerun",
+  "enqueued_at": 1797587853.6078765
+ },
+ {
+  "job_id": "SWEEP-0458",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-0455__context__0455.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
