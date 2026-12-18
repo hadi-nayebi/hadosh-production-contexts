@@ -1,0 +1,10 @@
+session_id: sess-ctx-respond-20261218-1456-r16
+14:59:37 step 1 RUN fetch fresh muse/sz-jobs head 227e2da4bd; read 20261218-1417 report + session log
+14:59:37 step 1 EXIT 0 picked none exit4, worker_session matches log first line
+14:59:37 step 2 RUN verify source pins 6/6 hash-object, REG11 lifecycle, asks A-852/A-962 in plans/hq/asks.jsonl
+14:59:37 step 2 EXIT 0 pins match, REG11 ravi DONE noema REJECTED, asks present
+14:59:37 DECIDE accept picked-none mint/lane-map fault A-962 not lane fault, lesson none, no stamp action to route
+14:59:37 step 3 RUN team_post --re 20261218-1417 accept-first + hq_append context-lane-20261218-1456-respond-ravi-r16-accept
+14:59:37 step 3 EXIT 0 team context-20261218-1459 hq ok
+14:59:37 step 4 RUN write TEST-OPS-LANE-RESPOND-ravi-R16-resp.md a1/a2 done queued TLDR-1456
+14:59:37 step 4 EXIT 0 resp written

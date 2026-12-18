@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R16
 type_version: 16
-lifecycle: CLAIMED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R16 OPS-LANE-RESPOND v16 skill-injected (accept_output false): respond to Context wakeup report 20261218-1417 (picked-none exit-4 shape: every candidate skipped, own-side SUBMITTED
   awaiting other-side cross-review, lead-lane UNIT-PDF queues) with owner-accepted convention skill injected; aspect: picked-none is a mint/lane-map fault, not a lane fault - verify report against git,
@@ -115,8 +115,8 @@ claimed_by: Context-1456
 claimed_at: '2026-12-18T19:57:42+00:00'
 maker_run: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T19:59:53+00:00'
+own_minutes: 2.2
 attempts: 0
 lane: Context
 side: ravi
@@ -156,8 +156,22 @@ history:
 - 2026-12-18T19:36:58+00:00 PLANNED->PENDING minted
 - 2026-12-18T19:56:20+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1035
 - 2026-12-18T19:57:42+00:00 CLAIMABLE->CLAIMED by Context-1456
+- 2026-12-18T19:59:53+00:00 CLAIMED->RUNNING
+- 2026-12-18T19:59:53+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R16-resp.md
+- 2026-12-18T20:02:37+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 held_since: ''
 kill_at: '2026-12-18T20:17:42+00:00'
+step_stamps_missing: true
+seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R16-resp.md
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: checks 5/5, TEST resp accept/pass bound to 1417
+  at: '2026-12-18T20:02:37+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-18T20:02:37+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

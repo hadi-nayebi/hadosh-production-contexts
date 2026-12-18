@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261218-1456-237389
+14:57:36 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+14:57:36 step 1 EXIT 0 head 227e2da4bd n-2964
+14:57:36 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1456 --side ravi --claim
+14:57:50 step 2 EXIT 0 CLAIMED OPS-LANE-RESPOND-ravi-R16 INJECTED history 5 lines 6 files type v16
+14:58:13 step 3 RUN cat instance R16 + 1417 TLDR + R15-R resp + history files
+14:58:34 step 3 EXIT 0 1417 picked-none exit4 actions2 findings F1-F3; R15-R model binds team/HQ/asks fresh
+14:58:48 step 4 RUN verify pins/asks/REG11/1417-log/ledger TLDR-1417 + asks seen/open/lens
+14:58:56 step 4 EXIT 0 pins 6/6 asks A-852/A-962 present REG11 ravi DONE noema REJECTED lens communication
+14:59:09 step 5 RUN team_post --from Context --to main --kind end-of-run --re 20261218-1417 + hq_append context-lane-20261218-1456-respond-ravi-r16-accept
+14:59:22 step 5 EXIT 0 team context-20261218-1459 hq context-lane-20261218-1456-respond-ravi-r16-accept
+14:59:22 DECIDE accept picked-none 1417 mint/lane-map fault A-962 not lane fault, lesson none, no stamp action in actions so none routed
+14:59:44 step 6 RUN jobs.py run-checks --live OPS-LANE-RESPOND-ravi-R16 + lesson/lane_pair/resp_bind/side_review
+14:59:53 step 6 EXIT 0 run-checks GREEN lesson/pair/bind/side exit0
+14:59:53 step 7 RUN jobs.py seal OPS-LANE-RESPOND-ravi-R16 --output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R16-resp.md --by Context-1456 --no-commit
+15:00:15 step 7 EXIT 0 sealed SUBMITTED own 2.2 min
+15:00:15 step 8 RUN write 20261218-1456.md TLDR + jobcommit TLDR-1456 --author ravi
+15:00:38 step 8 EXIT 34 jobcommit refused resp pairing TEST stem; retry including paired 1417 report+log
+15:01:13 DECIDE jobcommit gate refuses TEST resp pairing (R15-R resp landed via SWEEP drift); queue TLDR-1456 without TEST resp/team, route gate fault
+15:01:27 step 8 EXIT 0 QUEUED TLDR-1456 (7 files depth2) without TEST resp/team per gate refusal F3

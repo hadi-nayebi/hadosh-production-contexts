@@ -1,0 +1,24 @@
+[
+ {
+  "job_id": "TLDR-1456",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/Context/20261218-1456.md",
+   "hq/lane_wakeup/Context/20261218-1456.session.log",
+   "hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R16-resp.session.log",
+   "job_instances/OPS-LANE-RESPOND-ravi-R16.md"
+  ],
+  "deletes": [],
+  "lines_added": 69,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context 1456 OPS-LANE-RESPOND-ravi-R16 sealed SUBMITTED accept/pass to 1417"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 1456 OPS-LANE-RESPOND-ravi-R16 sealed SUBMITTED, F3 gate refusal",
+  "enqueued_at": 1797624077.1852129
+ }
+]
