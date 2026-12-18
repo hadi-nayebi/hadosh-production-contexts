@@ -1,0 +1,10 @@
+session_id: testb-worker-911556d13597-20261218-1230
+12:30:49 step 1 RUN git fetch + asks seen/open/lens + prev TLDR/resp read
+12:30:55 step 1 EXIT 0 fetch head fec23aa979df; asks seen/open exit0; lens production
+12:31:00 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1230 --side ravi --claim
+12:31:17 step 2 EXIT 4 NONE claimable; 1 SKIPPED noema-side; 5 lead-only mint-on-empty
+12:31:17 step 3 RUN census lifecycle + critique state PENDING
+12:31:37 step 3 EXIT 0 census CLAIMABLE1(noema) PENDING2(R13 pair pass2 owed noema) SUBMITTED0 IN_REVIEW0 CLAIMED1 ravi LEGIBILITY R50 by Context-1229
+12:31:37 step 4 RUN asks add repeat A-921 MINT
+12:31:51 step 4 EXIT 0 A-921 existing open, not re-added
+12:31:51 step 5 RUN write TLDR 20261218-1230.md + jobcommit TLDR-B1230

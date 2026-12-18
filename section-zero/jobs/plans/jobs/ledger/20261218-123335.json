@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "TLDR-B1230",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1230.md",
+   "hq/lane_wakeup/TestB/20261218-1230.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1230 wakeup picked none exit4",
+  "enqueued_at": 1797615118.100515
+ },
+ {
+  "job_id": "TLDR-1231",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1230-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1230-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1230 accept",
+  "enqueued_at": 1797615137.9269836
+ },
+ {
+  "job_id": "TLDR-1229",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1229.md",
+   "hq/lane_wakeup/Context/20261218-1229.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1229 PDF-LEGIBILITY-U7-ravi-R50 submitted 12/12 pass",
+  "enqueued_at": 1797615163.196486
+ },
+ {
+  "job_id": "SWEEP-1233",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1229-resp.md",
+   "hq/team_ravi/production-20261218-1231__production__1231.md",
+   "hq/team_ravi/testb-20261218-1230__testb__1230.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
