@@ -4730,3 +4730,6 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T10:10:47Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T10:11:05Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T10:11:05Z"}
+{"ev": "add", "id": "A-773", "job": "sz-manifesto-hourly", "kind": "NOEMA", "resp": "communication", "what": "Noema side-review stamp on 3 overdue SUBMITTED copies (LEGIBILITY-U9-noema-R38, FRESH-CHECK-U8-noema-R39, SEG-CONTEXT-U11S6-noema-REG17) + critique pass 2 on RAISE10-U8 R18 pair + kill-scan 3 past-kill noema claims (PANEL-IMAGE-U7S2P3-REG1, SEG-CONTEXT-U11S5-REG16, SEG-DRAFT-U4S1-CAL2)", "evidence": "manifesto 05:00 workers A/C/F: ages 64/46/40m at 10:04Z, A-732 gate blocks fallback cross-review without side_review; R18 PENDING pass1 clean MANIFESTO-E-0500; claims past kill_at 73/43/17m at 10:00Z, ravi kill-scan undecided owner-side", "concept": "C422", "ts": "2026-12-18T10:11:10Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T10:12:18Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T10:12:19Z"}

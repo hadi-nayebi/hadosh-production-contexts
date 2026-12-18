@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261218-0508-30466-1797588536
+05:08:56 step 1 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+05:08:57 step 1 EXIT 0 /home/hatch/workspace/scratch/ctx0508/asks.txt lines=121
+05:08:57 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0508 --side ravi --claim
+05:09:08 step 2 EXIT 0 /home/hatch/workspace/scratch/ctx0508/lane.txt lines=21
+05:09:19 step 3 RUN python3 plans/core/jobs/jobs.py run-checks PDF-FRESH-CHECK-U8-noema-R39
+05:10:07 step 3 EXIT 0 /home/hatch/workspace/scratch/ctx0508/checks.txt lines=6
+05:10:21 step 4 RUN sha256sum plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf; pdfinfo plans/job_instances/PDF-ASSEMBLE-U8-ravi-RE
+05:10:21 step 4 EXIT 0 sampled lines=37
+05:10:21 step 5 RUN grep -E '^(lifecycle|claimed_by|objective):' plans/job_instances/PDF-FRESH-CHECK-U8-noema-R39.md; grep -E '^(lifecycle|c
+05:10:21 step 5 EXIT 0 sampled lines=25
+05:10:21 step 6 RUN diff -u plans/job_instances/PDF-FRESH-CHECK-U8-noema-R39/fresh_check_*.md plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R3
+05:10:21 step 6 EXIT 0 sampled lines=120
+05:10:21 step 7 RUN pdftotext -layout plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf - | head -120
+05:10:21 step 7 EXIT 0 sampled lines=98
+05:11:21 DECIDE cross-review evidence complete 4/4 + 5 sampled claims verified; worker does not stamp, action1 directs agent stamp yes; panels identical to partner, standards diverge 10 verdicts
+05:11:21 step 8 RUN write TLDR 0508 + asks reprint + lens production
+05:11:21 step 8 EXIT 0 TLDR written asks=119
+05:11:21 step 9 RUN python3 plans/context/jobcommit.py TLDR-0508 "Context wakeup 0508 cross-review PDF-FRESH-CHECK-U8-noema-R39 evidence 4/4" --files plans/hq/lane_wakeup/Context/20261218-0508.md plans/hq/lane_wakeup/Context/20261218-0508.session.log plans/hq/asks.jsonl --author ravi
+05:11:21 step 9 EXIT 0 jobcommit 2026-12-18 05:11:21 QUEUED TLDR-0508 catalog/done (rowless): Context wakeup 0508 cross-review PDF-FRESH-CHECK-U8-noema-R

@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "ENG-review-claim-10111302",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U8-noema-R39.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review-claim: PDF-FRESH-CHECK-U8-noema-R39",
+  "enqueued_at": 1797588674.9492223
+ },
+ {
+  "job_id": "ENG-review-10111580",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U8-noema-R39.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-FRESH-CHECK-U8-noema-R39",
+  "enqueued_at": 1797588676.4828298
+ },
+ {
+  "job_id": "TLDR-0508",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-0508.md",
+   "hq/lane_wakeup/Context/20261218-0508.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 160,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 0508 cross-review PDF-FRESH-CHECK-U8-noema-R39 evidence 4/4",
+  "enqueued_at": 1797588681.8204074
+ },
+ {
+  "job_id": "SWEEP-0512",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0505-resp.md",
+   "hq/team_ravi/production-20261218-0510__production__0510.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

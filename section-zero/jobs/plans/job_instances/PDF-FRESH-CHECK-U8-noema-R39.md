@@ -83,7 +83,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U8-noema-R39
 type_version: 13
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R39 v13, noema side, unit-08: independently score blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf sha256 477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9
   against transcript and standards. aspect: dimension-count legibility 12000 dimensions arrow surface point (distinct R23). Same input both sides. accept_output false.'
@@ -186,11 +186,23 @@ history:
     P3 twelve-thousand omitted, V5 typed captions, V44 sole PatrickHand, blind cover withheld
 - '2026-12-18T10:06:20+00:00 IN_REVIEW->IN_REVIEW review reassigned ravi-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-18T09:18:55+00:00, age 47m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-18T10:11:13+00:00 review-claim by ravi-sprint-agent expires 2026-12-18T10:41:13+00:00
+- 2026-12-18T10:11:15+00:00 IN_REVIEW->DONE
 held_since: ''
 reassigned_from: ravi-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-18T09:18:55+00:00, age 47m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-18T10:06:20+00:00'
+reviewed_at: '2026-12-18T10:11:15+00:00'
+reviewed_by_fallback: sprint after ?m deadline
+review_wait_minutes: 52.3
+review:
+  by: ravi-sprint-agent
+  verdict: 'yes'
+  evidence: 'sprint xrev: run-checks 4/4 exit 0 CHECKS GREEN; sampled 5/5: pdf sha256 477f9acc recomputed matches ASSEMBLE-U8-ravi-REG6 unit-08.pdf, sole embedded font PatrickHand-Regular (pdffonts, V44
+    PASS), T1 FAIL verified P3 caption omits twelve-thousand sentence (transcript B079.3) and king/queen (B080.1) absent captions, counts standards 11 PASS/11 FAIL/47 N/A panels 10/5 done 21/37=0.568 recomputed,
+    V5 FAIL typed captions below plates in pdftotext; side_review yes noema-pipeline-next0385 present, past 30m deadline reassigned fallback-lane'
+  at: '2026-12-18T10:11:15+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
