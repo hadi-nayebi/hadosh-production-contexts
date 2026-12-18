@@ -1,0 +1,20 @@
+session_id: prod-worker-20261218-0641-b7
+06:41:16 step 1 RUN date; ls OPS-LANE-WAKEUP.md asks.py lane_wake.py; mkdir -p lane_wakeup/Production scratch
+06:41:16 step 1 EXIT 0 20261218-0641 EST, files present
+06:41:20 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md; asks.py seen/open/lens --job sz-prod-lane-tldr
+06:41:22 step 2 EXIT 0 seen ok; open list truncated in tool (A-123..A-804, repeated); lens production
+06:41:30 step 3 RUN cat plans/AGENTS.md plans/job_types/AGENTS.md; ls -t lane_wakeup/Production
+06:41:30 step 3 EXIT 0 house rules read; latest 20261218-0638 pair
+06:41:35 step 4 RUN cat 20261218-0638.md and -resp.md
+06:41:35 step 4 EXIT 0 picked none caught up DONE266 HELD37; resp exit none routed (fault class)
+06:42:00 step 5 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) ; git log -1 FETCH_HEAD
+06:42:02 step 5 EXIT 0 aa9aea9696 n-2854 pipeline cross-review RAISE10 U6-ravi-R21 DONE
+06:42:05 step 6 RUN grep lifecycle PDF-RAISE10-U6-ravi-R21; lane_wake.py --lane Production --worker Production-0641 --side ravi --run-kind production --claim
+06:42:14 step 6 EXIT 3 NONE claimable; resp-debt 3 oldest 20261218-0110; Review instead PDF-ASSEMBLE-U7-noema-REG7
+06:42:15 step 7 RUN census production lifecycle + ASSEMBLE/RAISE10/PANEL states; asks.py open > scratch
+06:42:15 step 7 EXIT 0 production DONE266 HELD37 claimable0 submitted0; ASSEMBLE ravi+noema REG7 both SUBMITTED; RAISE10 local IN_REVIEW vs fresh DONE; asks 104 open
+DECIDE picked none is caught-up (no MINT ask); owed ASSEMBLE reviews go in actions for PART B agent to stamp this wake (worker never stamps/reviews)
+06:42:20 step 8 RUN asks.py add WORKER C407 repair 0638 resp exit none
+06:42:20 step 8 EXIT 0 A-807
+06:43:00 step 9 RUN write 20261218-0641.md TLDR + session log
+06:43:00 step 9 EXIT 0 TLDR written, checks 1/1

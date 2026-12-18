@@ -1,0 +1,12 @@
+session_id: sz-testb-20261218-0640-worker
+06:41:08 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:41:11 step 1 EXIT 0 fresh git head 4fe21d6d44
+06:41:11 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+06:41:11 step 2 EXIT 0 asks seen/open/lens captured
+06:41:17 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0640 --side ravi --claim
+06:41:34 step 3 EXIT 0 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+06:41:43 step 4 RUN deliverable checks PDF-ASSEMBLE-U7-noema-REG7 (8 checks) + record/submit/partner read
+06:42:18 step 4 EXIT 0 checks 8/8 exit 0, partner pdf_sha identical 7ca23f3786ee
+DECIDE cross-review evidence verdict yes on output; stamp may refuse no own-side side_review (SUBMITTED), repeat A-752, agent attempts and routes
+06:42:18 step 5 RUN python3 plans/context/jobcommit.py TLDR-B0640 wakeup --files TLDR session-log --author ravi
+06:42:20 step 5 EXIT 0 queued TLDR-B0640
