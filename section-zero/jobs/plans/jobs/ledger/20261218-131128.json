@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "TLDR-1302b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1302-resp.md",
+   "hq/lane_wakeup/Context/20261218-1302-resp.session.log",
+   "job_types/_later/OPS-LANE-RESPOND.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1302 resp",
+  "enqueued_at": 1797617363.4111974
+ },
+ {
+  "job_id": "TLDR-B1308",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1308.md",
+   "hq/lane_wakeup/TestB/20261218-1308.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1308 wakeup picked none exit4",
+  "enqueued_at": 1797617392.4999366
+ },
+ {
+  "job_id": "CLAIM-TestB-1310",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R52.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U8-ravi-R52 by TestB-1310 before work",
+  "enqueued_at": 1797617476.8702319
+ },
+ {
+  "job_id": "SWEEP-1311",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-1309__context__1309.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

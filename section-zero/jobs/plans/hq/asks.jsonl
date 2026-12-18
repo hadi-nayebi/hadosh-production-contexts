@@ -5874,3 +5874,5 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T18:09:54Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T18:09:54Z"}
 {"ev": "add", "id": "A-959", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint Context/builder claimable PDF-chain work: lane_wake exit4, only lead-lane UNIT-PDF queues and side-skipped RESPOND R15 copies", "evidence": "Context 1309 lane_wake exit4 NONE claimable; SKIPPED OPS-LANE-RESPOND-noema-R15-R side noema, OPS-LANE-RESPOND-ravi-R15 own-side SUBMITTED; UNIT-PDF U6/U8/U9/U10/U11 queues lanes lead do not fit Context/builder", "concept": "C149", "ts": "2026-12-18T18:10:12Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T18:11:08Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T18:11:08Z"}
