@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U6-ravi-R28-R
 type_version: 10
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R28-R redo PDF-RAISE10 v10 (accept_output false): CONFIRMATION redo round (R28 ravi REJECTED class checklist A-992, flawed engine redo deleted A-993, both copies reminted clean pinned)
   (5/5 stars, graduation 9/101 blocked until a lane-pair confirmation runs) and U6-first class-fix pair per Noema n-2949. Raise unit-06 assembled PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf
@@ -169,8 +169,8 @@ claimed_by: Production-1544
 claimed_at: '2026-12-18T20:45:25+00:00'
 maker_run: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T20:49:21+00:00'
+own_minutes: 3.9
 attempts: 0
 run_kind: test
 side: ravi
@@ -231,8 +231,11 @@ history:
 - 2026-12-18T20:39:20+00:00 PLANNED->PENDING minted
 - 2026-12-18T20:43:44+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1075
 - 2026-12-18T20:45:25+00:00 CLAIMABLE->CLAIMED by Production-1544
+- 2026-12-18T20:49:21+00:00 CLAIMED->RUNNING
+- 2026-12-18T20:49:21+00:00 RUNNING->SUBMITTED output plans/context/units/unit-06/unit-06-raise10-ravi-r28-r.pdf
 held_since: ''
 kill_at: '2026-12-18T21:05:25+00:00'
+seal_output: plans/context/units/unit-06/unit-06-raise10-ravi-r28-r.pdf
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10

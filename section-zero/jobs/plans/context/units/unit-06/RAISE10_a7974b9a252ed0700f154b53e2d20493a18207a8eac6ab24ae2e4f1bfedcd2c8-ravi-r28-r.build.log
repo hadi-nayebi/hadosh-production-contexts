@@ -1,0 +1,2 @@
+command: plans/core/pdf/build_unit_pdf.py --instance PDF-ASSEMBLE-U6-ravi-REG6 --out-dir /home/hatch/workspace/scratch/prod1544/out --captions /home/hatch/workspace/scratch/prod1544-captions.json
+new_pdf_sha: bc1eb797c320c2216aeae3292a2d57ab8544eb92e078cf6a02eb49d61770664a
