@@ -1,0 +1,64 @@
+{
+  "segment": "S1",
+  "panel_ids": [
+    "P1",
+    "P2"
+  ],
+  "panel_count": 2,
+  "panel_images": [
+    {
+      "panel_id": "P1",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U7S1P1-ravi-R2/P1.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U7S1P1-ravi-R2/P1.provenance.txt",
+      "prompt_sha": "6c11d3413e7763e1631b9f65cb1d1e030082de181ef7053ef640ce0db8e71ea1",
+      "image_sha": "2883eebb14f973e83da2c2f65205cc670585f388ad48ab35d75cc6ca1f32fd3f"
+    },
+    {
+      "panel_id": "P2",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U7S1P2-ravi-R3/P2.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U7S1P2-ravi-R3/P2.provenance.txt",
+      "prompt_sha": "648c3d44b2ece4280c13dc74465a5c8e8eab84329908e8b6731aa68946a630df",
+      "image_sha": "a32cb6474e0140507babd0009fce8a4273b948541728ff0ac8bf9de52641e095"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P1",
+        "P2"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P1",
+          "lettering": "At the tip of the house arrow, we have a **local map** again."
+        },
+        {
+          "panel_id": "P1",
+          "lettering": "Just like the boats, homes spread out by **floor area** and **age**."
+        },
+        {
+          "panel_id": "P2",
+          "lettering": "A **timber cabin** and a **stone cottage** land close together."
+        },
+        {
+          "panel_id": "P2",
+          "lettering": "Same size, same age. What would **tell them apart**?"
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P1",
+          "labels": [
+            "floor area",
+            "age"
+          ]
+        },
+        {
+          "panel_id": "P2",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}

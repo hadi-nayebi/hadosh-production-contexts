@@ -104,7 +104,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U7S1-noema-REG9
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG9 (graduated PDF-SEG-IMAGE re-tested at the current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Clean
   remint of REG4 (A-485): the REG4 ravi copy sealed SUBMITTED while its deliverables were absent from git (orphan seal, REJECTED 2026-12-17T21:36:42Z) and the unclaimed noema copy was deleted; this round
@@ -146,13 +146,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: noema-pipeline-next1940
+claimed_at: '2026-12-18T00:24:29+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T00:24:29+00:00'
+own_minutes: 3
 attempts: 0
 side: noema
 run_kind: test
@@ -193,6 +193,10 @@ critique:
 history:
 - 2026-12-17T22:49:38+00:00 PLANNED->PENDING minted
 - 2026-12-18T00:00:58+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1852 answering r-2038
+- 2026-12-18T00:24:29+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next1940
+- 2026-12-18T00:24:29+00:00 CLAIMED->RUNNING
+- 2026-12-18T00:24:29+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-IMAGE-U7S1-noema-REG9/pages.json
+seal_output: plans/job_instances/PDF-SEG-IMAGE-U7S1-noema-REG9/pages.json
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons
