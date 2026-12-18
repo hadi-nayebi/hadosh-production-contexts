@@ -1,0 +1,34 @@
+session_id: prod-worker-20261218-1031-142298
+10:31:35 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?
+10:31:38 step 1 EXIT 0 fetch_exit:0 
+10:31:38 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+10:31:38 step 2 EXIT 0 seen 
+10:31:38 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+10:31:38 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+10:31:38 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+10:31:38 step 4 EXIT 0 production 
+10:31:38 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1031 --side ravi --run-kind production --claim
+10:31:44 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked 
+10:32:16 step 6 RUN bash -c cd ~/workspace/section-zero/repo && git rev-parse FETCH_HEAD && git ls-tree --name-only FETCH_HEAD section-zero/jobs/plans/hq/lane_wakeup/Production/ | tail -12
+10:32:16 step 6 EXIT 0 990bd780e6f0c1efb65b30f4194f58ae4f266450 section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-1019.md section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-1019.session.log section-zero/job
+10:32:16 step 7 RUN grep -E ^(exit|lesson|diagnosis): plans/hq/lane_wakeup/Production/20261218-1026-resp.md
+10:32:16 step 7 EXIT 0 exit: none 
+10:32:16 step 8 RUN python3 -c 
+import glob,re,collections
+c=collections.Counter(); det=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read()[:3000]
+ lc=re.search(r'^lifecycle: (\S+)',t,re.M); rk=re.search(r'^run_kind: (\S+)',t,re.M)
+ if lc: c[(rk.group(1) if rk else '?',lc.group(1))]+=1
+ if lc and lc.group(1) in ('CLAIMABLE','SUBMITTED','PENDING','IN_REVIEW'): det.append((f.split('/')[-1],rk.group(1) if rk else '?',lc.group(1)))
+print(dict(c)); print(det[:30])
+
+10:32:16 step 8 EXIT 0 {('?', 'INVALIDATED'): 4, ('?', 'DONE'): 12, ('adopted', 'DONE'): 5} [] 
+10:32:52 step 9 RUN grep census lifecycle/run_kind plans/job_instances/*.md
+10:32:52 step 9 EXIT 0 census above
+10:33:11 DECIDE production caught up DONE266 HELD37 claimable0 submitted0, no MINT ask; 1026 resp exit:none is new instance of A-891 class
+10:33:11 step 10 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp production --concept C407 --what repair Production 1026 resp exit:none before it lands; paired resp exit pass+lesson or fail+diagnosis gates exit 0; close resp-debt 0110/0223/0446; gate resp template so exit:none cannot seal/land
+10:33:12 step 10 EXIT 0 ask added above
+10:33:40 step 11 RUN write plans/hq/lane_wakeup/Production/20261218-1031.md
+10:33:40 step 11 EXIT 0 TLDR written
+10:33:40 step 12 RUN python3 plans/context/jobcommit.py TLDR-P1031 Production 1031 wakeup picked none caught up --files plans/hq/lane_wakeup/Production/20261218-1031.md plans/hq/lane_wakeup/Production/20261218-1031.session.log plans/hq/asks.jsonl --author ravi

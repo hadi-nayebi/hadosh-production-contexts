@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "TLDR-P1031",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1031.md",
+   "hq/lane_wakeup/Production/20261218-1031.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 60,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1031 wakeup picked none caught up",
+  "enqueued_at": 1797608021.6101134
+ },
+ {
+  "job_id": "TLDR-1016a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2231.lock",
+   "hq/inbox_ravi/r-2231.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1016 note r-2231 answering n-2897..n-2901, asks, hourly",
+  "enqueued_at": 1797608024.2509434
+ }
+]
