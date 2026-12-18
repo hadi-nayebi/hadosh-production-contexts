@@ -1,0 +1,14 @@
+session_id: testb-worker-1747-8aa1a4d8
+17:47:00 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1747 --side ravi --claim
+17:50:00 step 1 EXIT 5 nothing pickable; CRITIQUE pass1 REG13 offered; resp-debt debt=2 oldest 20261218-1603; 5 UNIT-PDF lead-only mint-on-empty
+17:50:53 step 2 RUN grep critique/lifecycle plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG13.md
+17:50:53 step 2 EXIT 0 pass1 clean sprint1642-mint, lifecycle CLAIMABLE
+17:51:00 step 3 DECIDE REG13 pass2 clean noema-antistall-1739 and both copies CLAIMABLE, so retry picker once instead of picked-none while work ready
+17:51:32 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1747 --side ravi --claim
+17:54:30 step 3 EXIT 5 same: nothing pickable, pass1 re-offered
+17:55:00 step 4 RUN grep lane/role/side plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13.md
+17:55:00 step 4 EXIT 0 side ravi run_kind test role builder, fits TestB builder/reviewer
+17:55:30 step 5 RUN git fetch muse/sz-jobs and log FETCH_HEAD
+17:56:00 step 5 EXIT 0 head a23cffd075 n-3002 REG13 claimable
+17:56:30 step 6 DECIDE never choose by hand; picked none with F1 picker finding repeat A-691, F2 repeat A-921, resp-debt F3
+17:57:00 step 6 RUN write TLDR + session log, jobcommit TLDR-B1747

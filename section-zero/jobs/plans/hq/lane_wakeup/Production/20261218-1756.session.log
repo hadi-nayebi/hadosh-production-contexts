@@ -1,0 +1,23 @@
+session_id: prod-worker-20261218-1756-9ed01e66
+17:58:24 DECIDE read OPS-LANE-WAKEUP v15 + previous 1748 wake/resp; Production only graduated production, shared pool
+17:58:24 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+17:58:41 step 1 EXIT 0 fresh head 6399e24df4 
+17:58:41 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+17:58:42 step 2 EXIT 0 asks seen
+17:58:42 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+17:58:42 step 3 EXIT 0 asks open lines 188
+17:58:42 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+17:58:43 step 4 EXIT 0 lens truth 
+17:59:01 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1756 --side ravi --run-kind production --claim
+18:00:51 step 5 EXIT 5 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps CRITIQUE: own role(s) had nothing pickable; 1 test round(s) owe a critique pass this lane may record 
+18:01:25 step 6 RUN production census python front-matter count
+18:01:25 step 6 EXIT 0 DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted0 pending0
+18:01:25 DECIDE lane_wake exit5 critique pass1 ravi-REG13 offered; verify audit/lifecycle before any duplicate critique (A-380 class, 1748 noema copy stale)
+18:01:25 step 7 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S1P1-ravi-REG13 PDF-PANEL-IMAGE-U6S1P1-noema-REG13
+18:01:28 step 7 EXIT 2 usage: mint_critique.py [-h] {audit,record,ok,selftest} ... mint_critique.py: error: unrecognized arguments: PDF-PANEL-IMAGE-U6S1P1-noema-REG13 
+18:01:28 step 8 RUN grep lifecycle/claimed_by/critique REG13 both copies + fresh git ls-tree 1748/1734
+18:01:35 step 8 EXIT 0 REG13 lifecycle/critique + fresh-head check recorded in scratch output
+18:02:01 step 9 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S1P1-ravi-REG13
+18:02:08 step 9 EXIT 0 PDF-PANEL-IMAGE-U6S1P1-ravi-REG13             CLAIMABLE  p2 clean 
+18:03:19 step 10 RUN python3 plans/context/jobcommit.py TLDR-P1756 "Production 1756 picked none REG13 stale critique" --files plans/hq/lane_wakeup/Production/20261218-1756.md plans/hq/lane_wakeup/Production/20261218-1756.session.log plans/hq/asks.jsonl --author ravi
+18:03:37 step 10 EXIT 0 2026-12-18 18:03:36 QUEUED TLDR-P1756 catalog/done (rowless): Production 1756 picked none REG13 stale critique (3 files, depth 3) 

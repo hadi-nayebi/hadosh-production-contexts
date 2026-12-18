@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "TLDR-B1747",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1747.md",
+   "hq/lane_wakeup/TestB/20261218-1747.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1747 wakeup picked none REG13 CLAIMABLE not offered",
+  "enqueued_at": 1797634688.963079
+ },
+ {
+  "job_id": "TLDR-P1756",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1756.md",
+   "hq/lane_wakeup/Production/20261218-1756.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Production 1756 picked none REG13 stale critique"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1756 picked none REG13 stale critique",
+  "enqueued_at": 1797635016.396373
+ },
+ {
+  "job_id": "TLDR-1748",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1747-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1747-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1747 accept",
+  "enqueued_at": 1797635056.2934144
+ },
+ {
+  "job_id": "SWEEP-1811",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1756-resp.md",
+   "hq/team_ravi/production-20261218-1805__production__1805.md",
+   "hq/team_ravi/testb-20261218-1758__testb__1758.md",
+   "hq/team_ravi/testb-20261218-1803__testb__1803.md"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
