@@ -4587,3 +4587,7 @@
 {"ev": "add", "id": "A-750", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "gate Production resp a1 done against the owed cross-review instance lifecycle: 0402 resp exit pass lesson none a1 done, but PDF-LEGIBILITY-U9-noema-R38 still SUBMITTED and lane_wake 0406 re-offers it; stamp it and refuse resp done while the named review is unstamped", "evidence": "20261218-0402-resp.md a1 done queued TLDR-P0402; census 0406 R38 lifecycle SUBMITTED; lane_wake 0406 Review instead PDF-LEGIBILITY-U9-noema-R38; checks rerun 6/6 exit 0", "concept": "C407", "ts": "2026-12-18T09:12:12Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T09:12:22Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T09:12:23Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T09:13:45Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-18T09:13:46Z"}
+{"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-18T09:14:16Z"}
+{"ev": "lens", "job": "sz-deviation-top10", "resp": "allocation", "ts": "2026-12-18T09:14:16Z"}

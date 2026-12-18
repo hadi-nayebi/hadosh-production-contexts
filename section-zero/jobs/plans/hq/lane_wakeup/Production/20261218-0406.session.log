@@ -1,0 +1,33 @@
+session_id: prod-worker-20261218-0406-8f42c1a7
+04:06:03 DECIDE read fresh OPS-LANE-WAKEUP v15, MULTITASKING, ASK_CONTRACT, plans AGENTS files, previous Production 0402 wakeup and 0355 resp before claiming
+04:08:15 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%H %cI %s" FETCH_HEAD
+04:08:18 step 1 EXIT 0 ae2a23902c09295bc6ade7b85bb0c1b9a444f628 2026-12-18T09:06:23+00:00 batch 04:06:21: 1 jobs (+172 -0 lines, 3 files)
+04:08:23 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0406 --side ravi --run-kind production --claim
+04:08:33 step 2 EXIT 4 kill-scan undecided PDF-PANEL-IMAGE-U7S2P3-noema-REG1: side=noema scanner side=ravi past kill_at 2026-12-18T08:48:02+00:00 — owner side kills its own (r-1294)
+04:08:45 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+04:08:45 step 3 EXIT 0 seen
+04:08:50 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+04:08:50 step 4 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wake exit 4 NONE claimable (3 Noema-side test s
+04:08:59 step 5 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+04:08:59 step 5 EXIT 0 communication
+04:09:21 step 6 RUN grep -RIn "queue" plans/context/jobcommit.py | head -40; ls plans/hq/lane_wakeup/Production/20261218-0110* plans/hq/lane_wakeup/Production/20261218-0223* plans/hq/lane_wakeup/Production/20261218-0402* 2>&1; grep -H "^exit:" plans/hq/lane_wakeup/Production/20261218-0350-resp.md plans/hq/lane_wakeup/Production/20261218-0355-resp.md 2>&1
+04:09:21 step 6 EXIT 0 7:Exit 0 = queued, 1 = failed, 3 = claim lost (another owner holds the local claim lock), 4 = duplicate id,
+04:10:01 step 7 RUN python3 ~/workspace/scratch/prod0406_census.py
+04:10:01 step 7 EXIT 0 production lifecycle {'DONE': 266, 'REJECTED': 5, 'INVALIDATED': 10, 'HELD': 37, 'CANCELLED': 5}
+04:10:11 step 8 RUN sed -n "1,220p" plans/job_instances/PDF-LEGIBILITY-U9-noema-R38.md; echo ---SUBMIT---; cat plans/job_instances/PDF-LEGIBILITY-U9-noema-R38.files/submit.md
+04:10:11 step 8 EXIT 0 ---
+04:10:42 step 9 RUN grep -nE "critique|pass_?2|approval" plans/job_instances/PDF-SEG-DRAFT-U7S1-noema-REG1.md | head -30; grep -RIl "^lifecycle: IN_REVIEW" plans/job_instances/*.md | head -20
+04:10:43 step 9 EXIT 0 231:critique:
+04:10:48 step 10 RUN python3 ~/workspace/scratch/prod0406_checks.py
+04:10:49 step 10 EXIT 0 checklist exit 0 true
+04:10:57 step 11 RUN grep -RIn "QUEUE =" plans/context plans/core 2>/dev/null | head -20; ls -la ~/workspace/goals/section-zero-polish-through-language-space/hidden_files/gitq/ 2>&1 | head -30
+04:11:31 step 11 EXIT 0 plans/context/gitq.py:32:QUEUE = QD + 'QUEUE.jsonl'
+04:11:42 step 12 RUN sed -n "1,45p" plans/context/gitq.py; tail -5 ~/workspace/goals/section-zero-polish-through-language-space/hidden_files/gitq/LOG.md
+04:11:42 step 12 EXIT 0 #!/usr/bin/env python3
+04:11:49 step 13 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr | python3 -c "import re,sys; rows=[]; [rows.append((m.group(1),m.group(2))) for l in sys.stdin if (m:=re.search(r\"(A-\d+).*age (\d+) runs\",l))]; print(len(rows)); print(\" \".join(f\"{a}({age})\" for a,age in rows))"
+04:11:49 step 13 EXIT 0 75
+04:12:12 step 14 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp communication --concept C407 --what "gate Production resp a1 done against the owed cross-review instance lifecycle: 0402 resp exit pass lesson none a1 done, but PDF-LEGIBILITY-U9-noema-R38 still SUBMITTED and lane_wake 0406 re-offers it; stamp it and refuse resp done while the named review is unstamped" --evidence "20261218-0402-resp.md a1 done queued TLDR-P0402; census 0406 R38 lifecycle SUBMITTED; lane_wake 0406 Review instead PDF-LEGIBILITY-U9-noema-R38; checks rerun 6/6 exit 0"
+04:12:12 step 14 EXIT 0 A-750
+04:12:12 DECIDE picked none production (exit 4, caught up) but cross-review PDF-LEGIBILITY-U9-noema-R38 still owed and re-offered after 0402 resp claimed a1 done; worker reran checks 6/6, stamp is agent PART B, defect registered A-750
+04:13:34 step 15 RUN python3 plans/context/jobcommit.py TLDR-P0406 "Production wakeup 0406 picked none caught up, R38 cross-review re-offered checks 6/6, A-750" --files plans/hq/lane_wakeup/Production/20261218-0406.md plans/hq/lane_wakeup/Production/20261218-0406.session.log plans/hq/asks.jsonl --author ravi
+04:13:35 step 15 EXIT 0 2026-12-18 04:13:35 QUEUED TLDR-P0406 catalog/done (rowless): Production wakeup 0406 picked none caught up, R38 cross-review re-offered checks 6/6, A-750 (3 files, depth 5)
