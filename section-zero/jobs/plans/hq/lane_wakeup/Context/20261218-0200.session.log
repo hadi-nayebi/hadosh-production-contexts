@@ -1,0 +1,18 @@
+session_id: 52f928bd-d9dc-4b7f-aa68-e384a6e6451a
+02:00:06 step 1 RUN ls lane_wakeup/Context + cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+02:00:07 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read; previous stamp 0155
+02:00:20 step 2 RUN cat 20261218-0155.md + session log head + resp
+02:00:20 step 2 EXIT 0 previous picked none exit5, resp paired accept
+02:00:41 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + date + uuid
+02:00:43 step 3 EXIT 0 FETCH_HEAD 6dbef8ead1 n-2795 pipeline pass2
+02:01:22 step 4 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+02:01:22 step 4 EXIT 0 seen; open 105 lines; lens communication
+02:01:22 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0200 --side ravi --claim
+02:01:32 step 5 EXIT 4 lane_wake claim output in scratch ctx-0200-lane.txt
+02:01:51 step 6 RUN grep lifecycle SUBMITTED/IN_REVIEW/CLAIMABLE in plans/job_instances (streams 4/5/2 census)
+02:01:51 step 6 EXIT 0 census done
+02:02:31 DECIDE picked none exit4; no reviews/xrev/pass2 printed by lane_wake; repeat asks A-301/A-473 not reworded
+02:02:31 step 7 RUN python3 assemble TLDR 20261218-0200 from scratch ctx-0200-open.txt
+02:02:31 step 7 EXIT 0 TLDR written
+02:02:52 step 8 RUN python3 plans/context/jobcommit.py TLDR-0200 "Context 0200 picked none exit4" --files plans/hq/lane_wakeup/Context/20261218-0200.md plans/hq/lane_wakeup/Context/20261218-0200.session.log plans/hq/asks.jsonl --author ravi
+02:03:07 step 8 EXIT 0 jobcommit queued TLDR-0200

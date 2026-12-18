@@ -212,6 +212,20 @@ critique:
   note: 'pass3 fallback Production 0041 flagged: audit HELD p2 C51 no skill pin (convention skill sha256 369e4d1d); dep PDF-STAMP80-U10-noema-R20 HELD and APPLY-U10-noema-R20 HELD, pair ravi R20 HELD; unit-10 STAMPS.md/segments.json/pdf_score_67757ff5 absent, scene-lines exit1; pinned ASSEMBLE-U10-ravi-REG6 pdf sha256 67757ff5 matches objective; cannot run as minted, remint/repin when STAMP80+APPLY live on raised sha>=99 with skill pin'
   side: ravi
   pass2_by_fallback: true
+- pass: 4
+  by: Context
+  at: '2026-12-18T06:15:03+00:00'
+  verdict: flagged
+  note: Context 0114 audit HELD p3 C51 no skill pin; dep PDF-STAMP80-U10-noema-R20 HELD and PDF-APPLY-U10-noema-R20 HELD, unit-10 STAMPS.md absent, final100 needs stamp80+apply+raw>=99 chain live on sha 67757ff5; cannot run as minted, remint/repin when chain live
+  side: ravi
+  pass2_by_fallback: true
+- pass: 5
+  by: TestB
+  at: '2026-12-18T07:02:27+00:00'
+  verdict: flagged
+  note: 'TestB 0159 fallback pass5 flagged: audit HELD p4 C51 no skill pin (convention skill sha 369e4d1d5657); dep PDF-STAMP80-U10-noema-R20 HELD on legibility/fresh>=80, no Hadi stamp; STAMPS.md/segments.json/shared unit-10.pdf absent; both copies share canonical STAMPS/shared targets; remint/repin when stamp+apply chain live'
+  side: ravi
+  pass2_by_fallback: true
 held_count: 2
 history:
 - 2026-12-17T22:12:22+00:00 PLANNED->HELD minted

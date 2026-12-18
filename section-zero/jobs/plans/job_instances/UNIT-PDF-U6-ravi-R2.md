@@ -96,8 +96,10 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: UNIT-PDF-U6-ravi-R2
 type_version: 11
-lifecycle: CLAIMABLE
-held_on: ''
+lifecycle: HELD
+held_on: 'PDF-FINAL100-U6-ravi-R10 HELD waiting PDF-STAMP80-U6-ravi-R10 DONE with Hadi STAMP >=80 in story order (unit-06 next after approved unit-05); composite close requires all 12 child types DONE,
+  STAMP80/APPLY/FINAL100 held on that stamp, so no lane work exists now (lead-only default_lane/side_chats [lead]: idle-fallback and claim-deadline both skip lead, CLAIMABLE since 2026-12-17T21:10Z unpickable
+  ~9h); mirrors UNIT-PDF-U6-noema-R2 HELD; release when FINAL100 DONE (manifesto 02:00 worker C)'
 objective: 'UNIT-PDF v11 composite graduation round 2, ravi side, same input both sides: grow unit-06 storyboard PDF from locked transcript to Hadi 100; transcript lock predates catalog (TRANSCRIPT_LOCKED.md
   pinned at blob sha 63f7522f), video_json plans/context/STANDARDS.draft.json pinned at sha 51d0bd76, neighbours: unit-05 approved, unit-07 storyboard v7. Side-named target per v11: this side writes plans/job_instances/UNIT-PDF-U6-ravi-R2/UNIT_PDF_STATUS.md
   in its own instance folder, no target inside another round''s folder, one-open counts per side. depends_on names DONE representative child-chain instances (SEGMENT/SEG-CONTEXT/SEG-DRAFT/PANEL-IMAGE/SEG-IMAGE/ASSEMBLE-REG3);
@@ -136,7 +138,7 @@ deadline: ''
 claimed_by: ''
 claimed_at: ''
 maker_run: ''
-held_since: ''
+held_since: '2026-12-18T07:07:23+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -172,11 +174,16 @@ critique:
   by: noema-wake1608-watchdog
   at: '2026-12-17T21:15:54.093839+00:00'
   verdict: clean
-  note: 'pass 2 noema answering r-1977: pair input_sha b47d4111 identical, v11 side-named status target own folder, transcript 63f7522f + video_json 51d0bd76 pinned, 6 deps DONE verified; already CLAIMABLE pre-pass2, ratified; one-open side-alone agreed, same input_sha required by pair rule not one-open key'
+  note: 'pass 2 noema answering r-1977: pair input_sha b47d4111 identical, v11 side-named status target own folder, transcript 63f7522f + video_json 51d0bd76 pinned, 6 deps DONE verified; already CLAIMABLE
+    pre-pass2, ratified; one-open side-alone agreed, same input_sha required by pair rule not one-open key'
   side: noema
 history:
 - 2026-12-17T20:57:52+00:00 PLANNED->PENDING minted
 - 2026-12-17T21:15:54.093839+00:00 CLAIMABLE pass2 clean ratified noema answering r-1977
+- '2026-12-18T07:07:23+00:00 CLAIMABLE->HELD PDF-FINAL100-U6-ravi-R10 HELD waiting PDF-STAMP80-U6-ravi-R10 DONE with Hadi STAMP >=80 in story order (unit-06 next after approved unit-05); composite close
+  requires all 12 child types DONE, STAMP80/APPLY/FINAL100 held on that stamp, so no lane work exists now (lead-only default_lane/side_chats [lead]: idle-fallback and claim-deadline both skip lead, CLAIMABLE
+  since 2026-12-17T21:10Z unpickable ~9h); mirrors UNIT-PDF-U6-noema-R2 HELD; release when FINAL100 DONE (manifesto 02:00 worker C)'
+held_count: 1
 ---
 
 # UNIT-PDF — Grow one unit's storyboard PDF from locked transcript to Hadi's 100
