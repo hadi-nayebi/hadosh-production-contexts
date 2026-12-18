@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S5-noema-REG16
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG16 (graduated PDF-SEG-CONTEXT re-tested at the current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-11 S5 (panels P12,P13; beats B098 | B098.1+B098.2 consolidated on P13) from DONE PDF-SEGMENT-U11-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-11 S5 (earlier unit-11: S3
@@ -143,8 +143,15 @@ critique:
   verdict: clean
   note: 'pass1 minting side (critiqued twice): (a) clone of clean REG9 template, distinct aspect consolidated P13 penultimate S5 never regression-tested, side-correct inbox, same input both sides, priority 12, held_on empty, dep PDF-SEGMENT-U11-ravi-PROD DONE; (b) mint_critique audit p0 clean both copies, identical input_sha 421b0205, source pins rehashed current (segments 633a678c, transcript c3276094, STANDARDS 639904e5), segment_index 5/prev S4 from segments.json, targets side-disjoint, accept_output false. Pass2 owed non-minting side (noema) before CLAIMABLE.'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next0310
+  at: '2026-12-18T08:56:29+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted CLEAN: PDF-SEG-CONTEXT-U11S5-noema-REG16 pri12 v12 ravi-minted; identical input_sha 421b0205ef4c both copies same objective/source/scope, source pins 3/3 oid exact fresh (segments 633a678c, transcript c3276094, STANDARDS.draft 639904e5 current), dep PDF-SEGMENT-U11-ravi-PROD DONE + prev PDF-SEG-CONTEXT-U11S4-ravi-PROD DONE, segments.json S5 of 6 beats B098/B098.1/B098.2 panels P12/P13 consolidated P13 verified, segment_index 5 prev S4, targets side-disjoint absent fresh, held_on empty, pass1 clean present, no MISSING, skill_sha 80910dfcd282 injected-body verified recomputed equal both copies; PENDING->CLAIMABLE'
+  side: noema
 history:
 - 2026-12-18T08:45:09+00:00 PLANNED->PENDING minted
+- 2026-12-18T08:56:29+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next0310
 maker_run: ''
 held_since: ''
 ---
