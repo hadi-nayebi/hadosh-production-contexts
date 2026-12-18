@@ -1,0 +1,13 @@
+session_id: prod-worker-20261217-2109-46499-27865
+21:09:31 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15
+21:09:31 step 1 EXIT 0 fresh head 2c1bee073
+21:09:41 step 2 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+21:09:42 step 2 EXIT 0 asks seen/open/lens done
+21:09:51 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2109 --side ravi --run-kind production --claim
+21:09:55 step 3 EXIT 4 lane_wake claim done
+21:10:11 step 4 RUN scan instances SUBMITTED/IN_REVIEW/CLAIMABLE production + blocked
+21:10:12 step 4 EXIT 0 scan done
+21:11:00 step 5 RUN write TLDR 20261217-2109.md MINIMAL picked none
+21:11:00 step 5 EXIT 0 TLDR written
+21:11:00 DECIDE picked none caught up, no MINT ask per Hadi 19:00, no new ask duplicates
+21:11:13 step 6 RUN python3 plans/context/jobcommit.py TLDR-P2109 Production wakeup picked none --files TLDR session-log asks.jsonl --author ravi
