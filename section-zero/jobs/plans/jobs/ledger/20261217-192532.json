@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "CLAIM-Production-1923",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U10S6P24-noema-REG7.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-PANEL-IMAGE-U10S6P24-noema-REG7 by Production-1923 before work",
+  "enqueued_at": 1797553499.9735007
+ },
+ {
+  "job_id": "TLDR-1921",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1921.md",
+   "hq/lane_wakeup/Context/20261217-1921.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 95,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 1921 review PDF-SEG-DRAFT-U14S3-noema-REG7",
+  "enqueued_at": 1797553500.2602026
+ }
+]

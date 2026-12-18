@@ -1,0 +1,14 @@
+session_id: ctx-worker-1921-1797553308
+19:21:48 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens + read prev wake
+19:22:01 step 1 EXIT 0 fetch ok, asks seen/open saved, lens truth, prev 1916+resp present
+19:22:01 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1921 --side ravi --claim
+19:22:40 step 2 EXIT 0 REVIEW PDF-SEG-DRAFT-U14S3-noema-REG7 fallback, resp-debt 6, kill-scan x11
+19:22:40 step 3 RUN read instance+partner+draft+briefs+submit+type
+19:23:05 step 3 EXIT 0 draft P6-P8 workshop briefs, partner DONE same balloons/purpose
+19:23:05 step 4 RUN jobs.py run-checks + transcript/context sample
+19:24:53 step 4 EXIT 1 run-checks 4/5 verbatim, check2 exit2 quoting A-148; transcript/context sample read
+19:24:53 step 5 RUN balloons_effects_briefs jq+python halves separately
+19:24:53 step 5 EXIT 0 jq half true exit0, python half exit0
+19:24:53 DECIDE review evidence pass: sample 3/3 panels 0 wrong, partner DONE agrees, check fault is type quoting not maker; worker does not stamp
+19:24:53 step 6 RUN write TLDR + jobcommit TLDR-1921
+19:24:59 step 6 EXIT 0 TLDR bound lines once, 59 open asks appended
