@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U10-ravi-R24
 type_version: 10
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R24 PDF-RAISE10 v10 (accept_output false): second raise on unit-10 raised PDF plans/context/units/unit-10/unit-10-raise10-ravi-r13.pdf (sha256 bdb6d031426be730a79ca287dc8adc6f6e6e139f12d149b69de19f2ffa8952a3,
   PatrickHand-only, produced by DONE PDF-RAISE10-U10-ravi-R13) honestly by >= min(pdf_raise_min 5, 79 - work) = 5 using consolidation plans/context/units/unit-10/consolidation-raise10-ravi-r13.json (gate
@@ -216,6 +216,7 @@ history:
 - 2026-12-18T16:03:56+00:00 CLAIMED->RUNNING
 - 2026-12-18T16:03:56+00:00 RUNNING->SUBMITTED output plans/context/units/unit-10/unit-10-raise10-ravi-r24.pdf
 - 2026-12-18T16:08:03+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-18T16:20:35+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next0780 sample5 0 wrong renders cold
 held_since: ''
 kill_at: '2026-12-18T16:11:19+00:00'
 step_stamps_missing: true
@@ -229,6 +230,12 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-18T16:08:03+00:00'
+review:
+  by: noema-pipeline-next0780
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong renders viewed cold 8 pages: pair noema-R24 IN_REVIEW identical input_sha 98ef2a60 not self-reviewed; submit score_rise 5.05 recomputed work 67.05->72.10 description 0.9->1.0 p6 movement footers clock 0.5->0.75 p7 estimated windows frames 0.82->0.89 p8 source footer reserved fresh_check/approval/noema and comic unchanged; raise file 3 change lines pages 6/7/8; pdf sha256 cfd10812 bound build log new_pdf_sha and git blob byteSize, sole PatrickHand-Regular embedded subset pdffonts; cover score withheld, p6/p7/p8 footers legible below plates; side-review yes TestB-agent maker TestB-1048; skill_sha a3dd52ee injected-body verified recomputed equal both copies; verdict yes'
+  at: '2026-12-18T16:20:35+00:00'
+reviewed_at: '2026-12-18T16:20:35+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
