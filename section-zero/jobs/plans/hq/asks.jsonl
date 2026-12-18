@@ -5068,3 +5068,9 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T12:25:33Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T12:25:34Z"}
 {"ev": "add", "id": "A-829", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "communication", "what": "repair Production 0722 resp (exit: none, a1-a3 routed Ravi-main, no lesson/diagnosis) and close resp-debt 20261218-0110/0223/0446; stamp owed own review PDF-LEGIBILITY-U7-ravi-R40 SUBMITTED so lane capacity moves to graduation", "evidence": "Production 0725 lane_wake exit 3 NONE claimable resp-debt 3 oldest 20261218-0110; 0722 resp exit none routed; sole SUBMITTED ravi-R40 test claimed Production-0712, noema-R40 DONE; same class A-766..A-828", "concept": "C407", "ts": "2026-12-18T12:25:47Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T12:27:00Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-18T12:27:00Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T12:27:02Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-18T12:27:02Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T12:27:07Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T12:27:07Z"}

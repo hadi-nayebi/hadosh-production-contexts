@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-P0725",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-0725.md",
+   "hq/lane_wakeup/Production/20261218-0725.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0725 picked none caught up, ravi-R40 review owed",
+  "enqueued_at": 1797596769.9152741
+ },
+ {
+  "job_id": "TLDR-0725",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-0724-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0724-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0724 accept",
+  "enqueued_at": 1797596786.3784645
+ },
+ {
+  "job_id": "SWEEP-0727",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-0722-resp.md",
+   "hq/team_ravi/production-20261218-0724__production__0724.md",
+   "hq/team_ravi/testb-20261218-0725__testb__0725.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

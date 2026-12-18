@@ -1,0 +1,9 @@
+session_id: prod-worker-20261218-0725-51783
+07:25:00 step 1 RUN git fetch muse/sz-jobs + lane_wake claim Production production
+07:25:53 step 1 EXIT 0 fetch 04153762d0; prev 0722 picked none, resp exit none routed
+07:25:53 step 2 RUN lane_wake --lane Production --worker Production-0725 --side ravi --run-kind production --claim
+07:25:53 step 2 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110
+07:25:53 step 3 RUN census SUBMITTED + asks seen/open/lens
+07:25:53 step 3 EXIT 0 sole SUBMITTED PDF-LEGIBILITY-U7-ravi-R40 test claimed Production-0712; noema-R40 DONE; 118 open asks A-123..A-828; lens truth
+07:25:53 DECIDE production caught up, no MINT ask; owed own review + resp repair routed to PART B; added A-829
+07:25:53 step 4 RUN write TLDR + jobcommit TLDR-P0725
