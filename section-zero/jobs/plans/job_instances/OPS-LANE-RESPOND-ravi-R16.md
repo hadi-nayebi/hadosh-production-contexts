@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R16
 type_version: 16
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R16 OPS-LANE-RESPOND v16 skill-injected (accept_output false): respond to Context wakeup report 20261218-1417 (picked-none exit-4 shape: every candidate skipped, own-side SUBMITTED
   awaiting other-side cross-review, lead-lane UNIT-PDF queues) with owner-accepted convention skill injected; aspect: picked-none is a mint/lane-map fault, not a lane fault - verify report against git,
@@ -159,6 +159,7 @@ history:
 - 2026-12-18T19:59:53+00:00 CLAIMED->RUNNING
 - 2026-12-18T19:59:53+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R16-resp.md
 - 2026-12-18T20:02:37+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-18T20:21:21+00:00 IN_REVIEW->DONE cross-review yes noema-antistall1508 checks 5/5 sample6 0 wrong
 held_since: ''
 kill_at: '2026-12-18T20:17:42+00:00'
 step_stamps_missing: true
@@ -172,6 +173,12 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-18T20:02:37+00:00'
+review:
+  by: noema-antistall1508
+  verdict: 'yes'
+  evidence: 'cross-review noema checks 5/5 exit 0 rerun verbatim sparse tree (inline shape, ops_checks lane-pair, lesson_exit, resp_bind, side_review check), sample6 0 wrong: picked-none exit-4 REG11 fresh DONE+REJECTED hold, source pins 6/6 oid exact fresh, worker_session bound to session log, asks A-852/A-962 present, team_post/HQ binding hold, accept/flow/a1-a2/lesson-none hold no experience line justified picked-none; skill_sha ea621cde sha256 skill file recomputed equal both copies; side_review yes Context-agent claimed_by Context-1456 maker!=reviewer; pair noema-R16 CLAIMABLE unrun not duplicated; verdict yes'
+  at: '2026-12-18T20:21:21+00:00'
+reviewed_at: '2026-12-18T20:21:21+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
