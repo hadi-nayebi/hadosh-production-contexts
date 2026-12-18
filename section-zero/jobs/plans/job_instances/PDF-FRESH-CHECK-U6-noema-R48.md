@@ -167,6 +167,12 @@ critique:
   verdict: clean
   note: 'pass1 sprint0845m, 2 critique iterations: iter1 pre-mint fill pair diff only side/inbox/targets, identical objective/source, blind raised PDF cover score withheld, pdf_checks assembled --pages 4 --refuse-maker-score PASS, deps RAISE10-U6-ravi-R21+ASSEMBLE REG6 DONE, chain_makers incl Production-0617/1725; iter2 post-mint audit caught C62 on first R47 pair (instance md not in target_files, stale R33 fill shape) - pair INVALIDATED and reminted R48 with R42 shape, never repaired; R48 audit p0 clean both, identical input_sha b47d41111d5c. Pass2 owed by noema before CLAIMABLE.'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next0640
+  at: '2026-12-18T14:01:58+00:00'
+  verdict: flagged
+  note: 'pass2 noema targeted FLAGGED stays PENDING: PDF-FRESH-CHECK-U6-noema-R48 pri1 v13 ravi-minted; identical input_sha b47d41111d5c both copies same objective/source/scope/chain_makers/input_space, source sha256 pins verified (raised pdf 10ad5e30 in mint-written raise10 record, transcript/standards recomputed current) plus segments/panel_map/assemble-record sha256 recomputed exact, deps RAISE10-U6-ravi-R21 DONE + ASSEMBLE-U6-ravi-REG6 DONE, chain_makers 9 filled, blind cover-withheld cap-landing aspect, target_files incl instance file + submit.md both copies, targets side-disjoint absent fresh, held_on empty, pass1 clean, no MISSING, skill_sha f8e7dc10af7a injected-body verified recomputed equal both copies; BUT report/status deliverable checks pass --assemble-record PDF-ASSEMBLE-U6-ravi-REG6/record.txt whose pdf_sha is pre-raise a7974b9a against judged raised PDF sha256 10ad5e30 - pdf_fresh_check.py raises ASSEMBLE record pdf_sha != judged PDF sha256, fails by construction on both copies, no worker can pass it (same class as LEGIBILITY U8/U9 record mismatch). Owner delete+remint pair clean with mint-written assemble_record carrying raised pdf_sha 10ad5e30 panel_count 10 expected_pages 4 (anchor mode, panel_map unchanged) or corrected checker/type raise-chain record handling, never hand-repair; gate mint_critique deliverable-check pins vs record contents with planted test'
+  side: noema
 history:
 - 2026-12-18T13:54:22+00:00 PLANNED->PENDING minted
 held_since: ''
