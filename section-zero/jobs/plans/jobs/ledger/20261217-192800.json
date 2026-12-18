@@ -1,0 +1,21 @@
+[
+ {
+  "job_id": "TLDR-1912d",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2050.lock",
+   "hq/inbox_ravi/r-2050.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 368,
+  "lines_removed": 292,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1912 note r-2050 + asks + hourly/ledger",
+  "enqueued_at": 1797553626.5715919
+ }
+]
