@@ -12,6 +12,7 @@ a path missing locally but present on the branch queues as a deletion),
 34 = batch_gate mirror refusal (alloc pairing / duplicate id / rules 15-20),
 35 = lane TLDR claims submitted without the instance file in --files (seal would not land, Context 0508),
 37 = deletion of a live instance (fresh lifecycle CLAIMED/RUNNING/SUBMITTED/IN_REVIEW; W1DEL-1557a),
+38 = job_types/_reviews/*.md filename the review census grammar cannot parse (resp-v10, 2026-12-17),
 --test runs planted tests.
 Old direct-to-GitHub version: jobcommit_direct.DISABLED.py (do not use).
 
@@ -240,6 +241,60 @@ def test_seal_files_gate():
           and seal_without_instance([('hq/lane_wakeup/TestB/20261217-1601.md',
               blocked.replace('submitted none (BLOCKED)', 'submitted none'))]) == [])
     print('SEAL-FILES-GATE-TEST', 'PASS' if ok else 'FAIL')
+    return ok
+
+_REVIEW_NAME_OK = (
+    re.compile(r"^.+-(ravi|noema)-r\d+\.md$"),          # canonical review
+    re.compile(r"^.+-(ravi|noema)-resp\d+\.md$"),       # owner response resp<N>
+    re.compile(r"^.+-(ravi|noema)-resp-[a-z]+\.md$"),   # named owner note resp-<word>
+)
+_REVIEW_NONCANONICAL = re.compile(r"(?:^|-)(?:attack|probe|crossreview)(?:-|$)")
+
+def review_name_offenders(rels):
+    """REVIEW-NAME GATE (MANIFESTO-2200-GATE, 2026-12-17): PDF-RAISE10-ravi-
+    resp-v10.md landed 19:10 and review_census.py REFUSED for 3 hours --
+    resp-v10 matches neither resp<N> nor resp-<word>. Mirror the census
+    filename grammar (job_types/review_census.py latest_reviews) at the
+    queue door: a present job_types/_reviews/*.md whose name the census
+    cannot parse refuses (exit 38) instead of landing and refusing every
+    census after it. Deletions never reach here (callers pass present
+    files only), so removing a bad name stays queueable. rels are
+    plans-relative; returns offending relpaths."""
+    out = []
+    for rel in rels:
+        m = re.match(r"^job_types/_reviews/([^/]+\.md)$", rel)
+        if not m or m.group(1) == "README.md":
+            continue
+        name = m.group(1)
+        if any(rx.match(name) for rx in _REVIEW_NAME_OK):
+            continue
+        if _REVIEW_NONCANONICAL.search(name[:-3]):
+            continue
+        out.append(rel)
+    return out
+
+def test_review_name_gate():
+    bad = "job_types/_reviews/PDF-RAISE10-ravi-resp-v10.md"
+    ok_names = [
+        "job_types/_reviews/PDF-RAISE10-ravi-resp-vten.md",
+        "job_types/_reviews/PDF-RAISE10-ravi-resp-legib.md",
+        "job_types/_reviews/PDF-RAISE10-ravi-resp10.md",
+        "job_types/_reviews/PDF-RAISE10-noema-r11.md",
+        "job_types/_reviews/REVIEW-CHECK-GATE-noema-attack-1213.md",
+        "job_types/_reviews/X-ONE-ravi-probe-1.md",
+        "job_types/_reviews/X-ONE-ravi-crossreview-job3.md",
+        "job_types/_reviews/README.md",
+        "job_types/_later/PDF-RAISE10-ravi-resp-v10.md",
+        "context/jobcommit.py",
+    ]
+    refused = review_name_offenders([bad] + ok_names)
+    also_bad = review_name_offenders(["job_types/_reviews/X-ONE-noema-rX.md"])
+    print("planted resp-v10:", "REFUSED" if refused == [bad] else "PASSED-BAD", refused)
+    print("planted resp-vten/canonical/resp10/attack/probe/crossreview/README:",
+          "PASS" if not review_name_offenders(ok_names) else "REFUSED-BAD")
+    print("planted rX:", "REFUSED" if also_bad else "PASSED-BAD", also_bad)
+    ok = refused == [bad] and not review_name_offenders(ok_names) and bool(also_bad)
+    print("REVIEW-NAME-GATE-TEST", "PASS" if ok else "FAIL")
     return ok
 
 def lesson_dup_ids(text):
@@ -2121,6 +2176,7 @@ def main(argv):
         ok = test_dup_fm_gate() and ok
         ok = test_fm_yaml_gate() and ok
         ok = test_seal_files_gate() and ok
+        ok = test_review_name_gate() and ok
         ok = test_control_gate() and ok
         ok = test_plans_root() and ok
         ok = test_delete_queue() and ok
@@ -2153,6 +2209,8 @@ def main(argv):
         return 0 if test_delete_live_gate() else 1
     if argv == ['--test-report-phantom']:
         return 0 if test_report_phantom() else 1
+    if argv == ['--test-review-name-gate']:
+        return 0 if test_review_name_gate() else 1
     if len(argv) < 2 or argv[0].startswith('-'):
         print(__doc__); return 1
     job_id, what = argv[0], argv[1]
@@ -2195,6 +2253,18 @@ def main(argv):
                       f'under its worker (W1DEL-1557a) - let it finish, or kill/reclaim it first, '
                       f'then delete and commit again')
             return 37
+    # REVIEW-NAME GATE (exit 38): present _reviews/*.md the census grammar
+    # cannot parse refuses before any side effect; deletions excluded above.
+    if extra_present and job_only is not True:
+        _rn = review_name_offenders(
+            [os.path.relpath(p, os.path.realpath(L)) for p in extra_present])
+        if _rn:
+            for _r in _rn:
+                print(f'jobcommit: REFUSED {job_id} - {_r} filename is unparseable by '
+                      'review_census.py (canonical <TYPE>-<ravi|noema>-r<N>.md, owner '
+                      'resp<N>.md, named resp-<word>.md, or attack/probe/crossreview note); '
+                      'rename it (e.g. resp-v10 -> resp-vten or resp10) and commit again')
+            return 38
     # BATCH-GATE MIRROR (exit 34): alloc pairing + duplicate inbox id,
     # before any row mint/held-locally side effect. See inbox_batch_gate_errors.
     if extra_present and job_only is not True:
@@ -2229,6 +2299,12 @@ def main(argv):
         for _pa in _pin_add:
             print(f'jobcommit: {job_id} auto-adds pinned input {os.path.relpath(_pa, os.path.realpath(L))} (not landed; a CLAIMABLE instance never lands before its pins)')
             _files.append(_pa)
+        _rn = review_name_offenders(   # exit 38: pin auto-adds included
+            [os.path.relpath(_f, os.path.realpath(L)) for _f in _files])
+        if _rn:
+            for _r in _rn:
+                print(f'jobcommit: REFUSED {job_id} - {_r} filename is unparseable by review_census.py; rename it and commit again')
+            return 38
         if dry_run:
             print(f'jobcommit: DRY-RUN {job_id} rowless files={len(_files)} deletions={len(_drels)}')
             for _f in _files: print('  ' + os.path.relpath(_f, L))
@@ -2614,6 +2690,15 @@ def main(argv):
               'lock same --files set; rule 16 work-claim lock; rule 17 found/did '
               'binding; rule 18 expiry; rule 19 append-only registry; rule 20 new checker + executable consumer same --files set), then commit again')
         return 34
+    # REVIEW-NAME GATE at enqueue (exit 38): whole commit set, so a bad
+    # _reviews name held in <row>.files before this gate also refuses here.
+    _rn = review_name_offenders(
+        [os.path.relpath(os.path.realpath(_f), os.path.realpath(L)) for _f in files])
+    if _rn:
+        for _r in _rn:
+            print(f'jobcommit: REFUSED {job_id} - {_r} filename is unparseable by '
+                  'review_census.py; rename it (resp-<word> or resp<N>) and commit again')
+        return 38
     _live_del = live_delete_offenders(delete_rels)   # held .deletes flush re-checked (exit 37)
     if _live_del:
         for _r, _lc, _by, _src in _live_del:

@@ -1,0 +1,11 @@
+session_id: testb-worker-2205-3f46fcd1
+22:05:27 step 1 RUN git fetch origin muse/sz-jobs (repo mirror) + read OPS-LANE-WAKEUP v15 + prev 2201 pair
+22:05:27 step 1 EXIT 0 fetch ok; prev 2201 picked none exit4 resp accept
+22:05:27 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2205 --side ravi --claim
+22:06:40 step 2 EXIT 4 NONE claimable, 2 SKIPPED, resp-debt 2, review-deadline refused 20 unreadable
+22:06:40 step 3 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+22:06:40 step 3 EXIT 0 70 open asks, lens allocation
+22:06:40 DECIDE picked none MINIMAL, repeat asks A-37/A-464/A-552 not reworded, no new ask
+22:06:40 step 4 RUN write TLDR 20261217-2205.md + critique twice (bound lines once, none/none stamps, queued TLDR-B2205, actions non-empty)
+22:06:40 step 4 EXIT 0 TLDR written
+22:06:48 step 5 RUN python3 plans/context/jobcommit.py TLDR-B2205 "TestB wakeup 2205 picked none" --files plans/hq/lane_wakeup/TestB/20261217-2205.md plans/hq/lane_wakeup/TestB/20261217-2205.session.log --author ravi

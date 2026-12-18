@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "TLDR-2202",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-2202-resp.md",
+   "hq/lane_wakeup/Context/20261217-2202-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2202",
+  "enqueued_at": 1797563206.2011201
+ },
+ {
+  "job_id": "TLDR-B2205",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-2205.md",
+   "hq/lane_wakeup/TestB/20261217-2205.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 2205 picked none",
+  "enqueued_at": 1797563209.1438832
+ },
+ {
+  "job_id": "MANIFESTO-2200-GATE",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py"
+  ],
+  "deletes": [],
+  "lines_added": 85,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review-name gate exit38: refuse queueing _reviews filenames census cannot parse (resp-v10 refused census 3h); planted test resp-v10 refused, resp-vten/canonical accepted",
+  "enqueued_at": 1797563223.4505198
+ },
+ {
+  "job_id": "SWEEP-2207",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261217-2204__testb__2204.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
