@@ -1818,6 +1818,8 @@ def selftest():
     try: style_for(_sf(15), _sr); raise AssertionError
     except AssertionError: raise
     except ValueError: ok += 1  # 74 unit outside 1-14 STOPs before claim, no guessed space
+    r = inj_style({"type_id": "PDF-SEGMENT", "scope": {"unit": "unit-09"}, "style_examples": True}, "Zz", _sr)
+    assert r[1].startswith("computer_space@") and "unit-05-APPROVED" in r[2]; ok += 1  # 74h C164 fm declaration alone (type not in STYLE_TYPES) injects — the type-file style_examples: true path
     # 75 failed claim-commit records in the ledger (watchdog1628): the
     # next wake's refusal names the failed claimer and first_unrefused
     # falls through instead of re-handing the unclaimable instance

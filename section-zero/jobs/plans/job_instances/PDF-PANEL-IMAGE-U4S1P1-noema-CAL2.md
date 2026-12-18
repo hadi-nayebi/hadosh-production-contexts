@@ -256,6 +256,12 @@ critique:
   verdict: flagged
   note: 'sprint1822 pass4 audit: C3 paired ravi-CAL2 pins different inputs, input_sha 278acbf1b7a6 vs 7fe49c6e40ad, so pair is not same-input; v11 current, sources pinned/exist, priority 30, PDF-focus calibration objective distinct, held_on empty PENDING; flag for same-input remint or settled calibration exception, do not approve'
   side: ravi
+- pass: 5
+  by: Context
+  at: '2026-12-18T02:30:48+00:00'
+  verdict: flagged
+  note: 'Context 2128 pass5: audit C3 paired ravi-CAL2 pins different inputs input_sha 278acbf1 vs 7fe49c6e partner HELD on own draft chain; v11 both, standards cd3798bd same, priority 30 both; same-input pair impossible as minted, delete+remint/repin same pinned draft inputs both sides or settle calibration C3 exception in audit'
+  side: ravi
 minted_by: noema
 history:
 - 2026-12-17T21:37:32+00:00 PLANNED->PENDING minted

@@ -1,0 +1,44 @@
+[
+ {
+  "job_id": "ENG-critique-21304800",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL2.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-PANEL-IMAGE-U4S1P1-noema-CAL2",
+  "enqueued_at": 1797561049.130639
+ },
+ {
+  "job_id": "DEV-2125b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_wake.py",
+   "hq/_workclaims/lane-wake.lock",
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/PDF-ASSEMBLE.fix.v15.lock",
+   "job_types/_claims/locks/PDF-FRESH-CHECK.fix.v12.lock",
+   "job_types/_claims/locks/PDF-LEGIBILITY.fix.v16.lock",
+   "job_types/_claims/locks/PDF-SEG-IMAGE.fix.v12.lock",
+   "job_types/pdf/PDF-ASSEMBLE.md",
+   "job_types/pdf/PDF-FRESH-CHECK.md",
+   "job_types/pdf/PDF-LEGIBILITY.md",
+   "job_types/pdf/PDF-SEG-IMAGE.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C164 style_examples fm declaration on 4 claimed PDF types (SEG-IMAGE v13, ASSEMBLE v16, LEGIBILITY v17, FRESH-CHECK v13) + lane_wake selftest plant 74h declaration-path injection + INDEX rebuild; SEG-DRAFT/PANEL-IMAGE held ravi/sprint2106 skipped",
+  "enqueued_at": 1797561078.6490245
+ }
+]

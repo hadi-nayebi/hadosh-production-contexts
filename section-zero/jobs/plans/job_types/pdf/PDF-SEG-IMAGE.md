@@ -3,7 +3,8 @@ type_id: PDF-SEG-IMAGE
 title: "Place panels and letter balloons"
 group: pdf
 subgroup: production
-version: 12
+version: 13
+style_examples: true  # C164/D32: inj_style approved+contrast+bad examples at pickup, style_sha pinned at claim
 status: draft-for-review
 graduated_version: 11
 graduated_at: "2026-12-16T12:51:27+00:00"

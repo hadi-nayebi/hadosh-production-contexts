@@ -3,7 +3,8 @@ type_id: PDF-ASSEMBLE
 title: "Assemble unit PDF"
 group: pdf
 subgroup: production
-version: 15
+version: 16
+style_examples: true  # C164/D32: inj_style approved+contrast+bad examples at pickup, style_sha pinned at claim
 status: draft-for-review
 graduated_version: 12
 graduated_at: "2026-12-16T18:57:33+00:00"

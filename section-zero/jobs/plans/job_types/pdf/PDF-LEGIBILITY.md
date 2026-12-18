@@ -3,7 +3,8 @@ type_id: PDF-LEGIBILITY
 title: "Legibility proof phone size"
 group: pdf
 subgroup: review
-version: 16
+version: 17
+style_examples: true  # C164/D32: inj_style approved+contrast+bad examples at pickup, style_sha pinned at claim
 status: draft-for-review
 kind: atomic
 children: []

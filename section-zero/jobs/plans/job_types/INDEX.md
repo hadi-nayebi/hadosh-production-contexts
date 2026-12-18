@@ -7,7 +7,7 @@ Do not edit by hand. Rebuild: `python3 build_index.py`. Check: `python3 build_in
 
 **By owner (writer):** Noema 53 · Ravi 48
 
-**Verdict now:** accept 89 · problems 5 · stale 7  ·  **Kind:** atomic 94 · composite 7
+**Verdict now:** accept 89 · problems 3 · stale 9  ·  **Kind:** atomic 94 · composite 7
 
 Verdict = latest review by the assigned reviewer: accept, problems, or stale (it reviewed an older version).
 Later = parked DO LATER findings in `_later/<TYPE>.md`.
@@ -27,11 +27,11 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [PDF-SEG-CONTEXT](pdf/PDF-SEG-CONTEXT.md) | Segment context pack | Noema | Ravi | atomic | 7 | transcript->PDF | segment | 12 | accept (r12) | 2 |
 | [PDF-SEG-DRAFT](pdf/PDF-SEG-DRAFT.md) | Segment draft layout+balloons+effects | Noema | Ravi | atomic | 9 | transcript->PDF | segment | 18 | problems (r19) | 4 |
 | [PDF-PANEL-IMAGE](pdf/PDF-PANEL-IMAGE.md) | One generated panel image, composition kept | Noema | Ravi | atomic | 8 | transcript->PDF | segment | 11 | problems (r11) | 0 |
-| [PDF-SEG-IMAGE](pdf/PDF-SEG-IMAGE.md) | Place panels and letter balloons | Noema | Ravi | atomic | 6 | transcript->PDF | segment | 12 | problems (r13) | 1 |
-| [PDF-ASSEMBLE](pdf/PDF-ASSEMBLE.md) | Assemble unit PDF | Noema | Ravi | atomic | 8 | transcript->PDF | unit | 15 | stale (r14) | 4 |
-| [PDF-LEGIBILITY](pdf/PDF-LEGIBILITY.md) | Legibility proof phone size | Noema | Ravi | atomic | 8 | transcript->PDF | unit | 16 | problems (r12) | 4 |
+| [PDF-SEG-IMAGE](pdf/PDF-SEG-IMAGE.md) | Place panels and letter balloons | Noema | Ravi | atomic | 6 | transcript->PDF | segment | 13 | stale (r13) | 1 |
+| [PDF-ASSEMBLE](pdf/PDF-ASSEMBLE.md) | Assemble unit PDF | Noema | Ravi | atomic | 8 | transcript->PDF | unit | 16 | stale (r15) | 4 |
+| [PDF-LEGIBILITY](pdf/PDF-LEGIBILITY.md) | Legibility proof phone size | Noema | Ravi | atomic | 8 | transcript->PDF | unit | 17 | stale (r12) | 4 |
 | [PDF-RAISE10](pdf/PDF-RAISE10.md) | Review-edit a unit PDF to raise its honest score by about 10 | Ravi | Noema | atomic | 10 | transcript->PDF | unit | 10 | stale (r11) | 2 |
-| [PDF-FRESH-CHECK](pdf/PDF-FRESH-CHECK.md) | Independently score one exact PDF sha against the standards | Ravi | Noema | atomic | 10 | review | unit | 12 | stale (r10) | 5 |
+| [PDF-FRESH-CHECK](pdf/PDF-FRESH-CHECK.md) | Independently score one exact PDF sha against the standards | Ravi | Noema | atomic | 10 | review | unit | 13 | stale (r10) | 5 |
 | [PDF-STAMP80](pdf/PDF-STAMP80.md) | Bring an honest-80 unit PDF to Hadi and record his stamp | Ravi | Noema | atomic | 6 | review | unit | 11 | accept (r11) | 0 |
 | [PDF-APPLY](pdf/PDF-APPLY.md) | Apply one feedback item | Noema | Ravi | atomic | 5 | transcript->PDF | unit | 7 | accept (r9) | 2 |
 | [PDF-FINAL100](pdf/PDF-FINAL100.md) | Take a Hadi-stamped unit PDF to a real 99 and record his final 100 | Ravi | Noema | atomic | 7 | review | unit | 11 | accept (r11) | 8 |
