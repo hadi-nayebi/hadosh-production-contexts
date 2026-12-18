@@ -230,6 +230,28 @@ def write(path, fm, body):
         _em = fm.get("estimated_minutes")
         if _em is not None and _em != "" and (isinstance(_em, bool) or not isinstance(_em, int) or _em < 1):
             raise SystemExit(f"{fm.get('instance_id')}: estimated_minutes {_em!r} is not a positive integer — the picker sorts the raw estimate and one garbage value crashes pickup for the lane; stamp the integer estimate from the type file so the size mark is readable")
+    # GAPS-1436b C188/C110: the deadline mark, when present, must be
+    # an ISO date/datetime string at write(). Census 2026-12-18
+    # 14:36: 1139 instances, deadline '' on 1133, '2026-12-16' on 1,
+    # absent on 5 -- clean by convention only. Planted write() with
+    # deadline=soon/123/1.5/True/2026-13-99/12/18/2026 all landed:
+    # the picker sorts the raw value (jobs next_for, lane_wake
+    # pick), so an int deadline TypeErrors pickup for the whole
+    # lane on a priority tie (stream 3) and a garbage string
+    # silently reorders it. Absent/empty stays allowed (picker
+    # default '9999'). Repair = stamp an ISO date or clear it.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        _dl = fm.get("deadline")
+        if _dl is not None and _dl != "":
+            _ok_dl = False
+            if isinstance(_dl, str):
+                try:
+                    import datetime as _dt
+                    _dt.datetime.fromisoformat(_dl.strip().replace("Z", "+00:00")); _ok_dl = True
+                except ValueError:
+                    _ok_dl = False
+            if not _ok_dl:
+                raise SystemExit(f"{fm.get('instance_id')}: deadline {_dl!r} is not an ISO date — the picker sorts the raw deadline and one garbage value crashes or reorders pickup for the lane; stamp an ISO date (YYYY-MM-DD) or clear it so the order mark is readable")
     # GAPS-0036 C110: unknown lifecycle never lands through the engine.
     # Census 2026-12-18 00:36: 1021 instances, 1 PUSH80-BUILT
     # (PDF-ASSEMBLE-U11-ravi-PUSH80, hand-written) -- no OK_NEXT exit, so
@@ -2530,7 +2552,10 @@ def review(iid, by, verdict, evidence, hold=""):
     if iid.endswith("-R"):
         return f"ESCALATE {iid}: second failure — diagnose type vs input, no third blind retry"
     new = dict(fm); rid = iid + "-R"
-    for k in ("claimed_by", "claimed_at", "done_at", "own_minutes", "kill_at", "review", "reviewed_at", "review_wait_minutes", "history", "seal_output", "skill_path", "skill_sha", "style_sha", "review_claim", "step_stamps", "step_stamps_missing"): new.pop(k, None)  # GAPS-0836 redo starts a fresh timeline
+    # A-987 (REG11-R): critique + side_review(s) + maker_run are earned by THIS
+    # copy's mint/run, never inherited -- copying them let the redo open
+    # CLAIMABLE on the rejected original's pass1/pass2 (audit C65 shape).
+    for k in ("claimed_by", "claimed_at", "done_at", "own_minutes", "kill_at", "review", "reviewed_at", "review_wait_minutes", "history", "seal_output", "skill_path", "skill_sha", "style_sha", "review_claim", "step_stamps", "step_stamps_missing", "critique", "side_review", "side_reviews", "maker_run"): new.pop(k, None)  # GAPS-0836 redo starts a fresh timeline
     trail = list(fm.get("attempt_history") or []) + [{"id": iid, "by": fm.get("claimed_by"), "at": fm["review"]["at"], "verdict": verdict, "cause": evidence}]
     new.update(instance_id=rid, redo_of=iid, not_by=[fm.get("claimed_by")], reviewer_cause=evidence, attempt_history=trail, lifecycle="PLANNED")
     move(new, "PENDING", f"redo of {iid}", via_pending=True)
@@ -2975,12 +3000,19 @@ def selftest():
     assert list(_ptrs({"entries": [{"id": "E2", "x": 1}]}, {"entries": [{"id": "E1"}, {"id": "E2", "x": 1}]})) == [("/entries/E1", "add")]; ok += 1  # sprint1751 concurrent prepend shifts index, id pairing stays clean
     assert _inside("/entries/E2", ["/entries/E2"]) and not _inside("/entries/E3", ["/entries/E2"]); ok += 1  # sprint1751 may_create binds one entry only
     assert any("unlisted" in e for e in check("A", ["u.json", "x.md"])); ok += 1             # extra file refused
+    _a987, _a987b = read(inst_path("A"))  # A-987 plant: stamps the redo must not inherit
+    _a987.update(critique=[{"pass": 1, "by": "ravi-mint", "at": "2026-12-18T19:07:38+00:00", "verdict": "clean", "note": "p1", "side": "ravi"},
+                           {"pass": 2, "by": "noema-pipe", "at": "2026-12-18T19:12:40+00:00", "verdict": "clean", "note": "p2", "side": "noema"}],
+                 side_review={"by": "Context-agent", "verdict": "yes", "evidence": "viewed", "at": "2026-12-18T19:19:45+00:00"}, side_reviews=[{"by": "Context-agent", "verdict": "yes", "at": "2026-12-18T19:19:45+00:00"}],
+                 maker_run="w1-run")
+    write(inst_path("A"), _a987, _a987b)
     stamp = seal("A", "u.json"); assert "Job-Type: T-FILL@v1" in stamp; ok += 1
     ok += expect_fail(review, "A", "w1", "yes", "self")                                      # maker can't review
     rid = review("A", "Reviews-agent", "no", "wrong text"); assert rid == "A-R"; ok += 1                 # redo minted
     _af = read(inst_path("A"))[0]; assert _af["reviewed_at"] == _af["review"]["at"] and _af["review_wait_minutes"] >= 0; ok += 1  # D15 stamp+wait
     assert "reviewed_at" not in read(inst_path("A-R"))[0]; ok += 1                            # D15 redo clears stamp
     fm = read(inst_path("A-R"))[0]; assert fm["not_by"] == ["w1"] and fm["redo_of"] == "A"; ok += 1
+    assert not any(k in fm for k in ("critique", "side_review", "side_reviews", "maker_run")); ok += 1  # A-987 redo inherits no critique/review stamps
     readiness("/"); ok += expect_fail(claim, "A-R", "w1")                                    # failed worker can't redo
     claim("A-R", "w3"); seal("A-R", "u.json")
     assert review("A-R", "Reviews-agent", "no", "still wrong").startswith("ESCALATE"); ok += 1          # 2nd failure escalates
@@ -3194,6 +3226,14 @@ def selftest():
     assert not os.path.exists(_wp13); ok += 1  # refusals wrote nothing
     write(_wp13, dict(_own, side="ravi", run_kind="test", estimated_minutes=8), "body"); ok += 1  # integer estimate lands
     write(_wp13, dict(_own, run_kind="adopted"), "body"); ok += 1  # absent estimate (adopted/default) lands
+    # GAPS-1436b C188/C110: deadline mark readable at write()
+    _wp14 = os.path.join(_tf.mkdtemp(), "DLMARK.md")
+    for _bad in ("soon", 123, 1.5, True, "2026-13-99", "12/18/2026"):
+        ok += expect_fail(write, _wp14, dict(_own, side="ravi", run_kind="test", deadline=_bad), "body")  # garbage deadline refused
+    assert not os.path.exists(_wp14); ok += 1  # refusals wrote nothing
+    write(_wp14, dict(_own, side="ravi", run_kind="test", deadline="2026-12-16"), "body"); ok += 1  # ISO date lands
+    write(_wp14, dict(_own, side="ravi", run_kind="test", deadline=""), "body"); ok += 1  # empty deadline (default 9999) lands
+    write(_wp14, dict(_own, side="ravi", run_kind="test"), "body"); ok += 1  # absent deadline lands
     # BACKLOG-W2: ESCALATED exits — rehold to HELD (exact held_on note, strikes reset)
     # and kill to INVALIDATED with reason; reasonless both refused, nothing mutated.
     _er = {"type_id": "T-FIXTURE", "instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}

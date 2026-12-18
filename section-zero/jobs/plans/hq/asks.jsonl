@@ -6226,3 +6226,4 @@
 {"ev": "add", "id": "A-992", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "truth", "what": "PDF-RAISE10 class-fix check must refuse caption-only raise leaving P1-P10 panel codes, typed captions describing large letters instead of hand-lettered balloons, daylight panels and near-empty voids", "evidence": "Context 1521 PDF-RAISE10-U6-ravi-R28 checks 5/5 exit0 rise4.65, rendered p2-p4 P1-P10 codes remain, Large letters only in typed captions, P6/P7/P9 bright daylight, P8 near-empty dark voids", "concept": "C318", "ts": "2026-12-18T20:24:34Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T20:25:17Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-18T20:25:17Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T20:27:12Z"}

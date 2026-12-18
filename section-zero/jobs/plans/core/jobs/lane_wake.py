@@ -579,7 +579,7 @@ def critique_cands(insts, lane, side):
         if fm.get("lifecycle") not in CRITIQUE_STATES or str(fm.get("run_kind") or "") != "test": continue
         n = _mc.critique_needed(fm)
         if not n: continue
-        prev = [str(x.get("by", "")).split("-")[0].lower() for x in _mc.passes(fm)]
+        prev = [str(x.get("by", "")).split("-")[0].lower() for x in _mc.own_passes(fm)]  # A-987 inherited redo stamps exclude nobody
         if lane.lower() in prev: continue                                    # a second look, never the same lane
         if n >= 2 and _mc.minting_side(fm) in (side, ""):                   # minting side never records pass 2+ ...
             # ... unless the UNBLOCK-2210 approval deadline passed (>=30m owed): any non-minter,

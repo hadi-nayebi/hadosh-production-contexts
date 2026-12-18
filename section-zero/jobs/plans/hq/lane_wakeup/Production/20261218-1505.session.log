@@ -1,0 +1,20 @@
+session_id: prod-worker-20261218-1505-1797624384
+15:05:01 step 1 RUN date + ls OPS-LANE-WAKEUP/lane_wake/asks
+15:05:01 step 1 EXIT 0 type v15 present
+15:05:20 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md + plans/AGENTS.md + plans/job_types/AGENTS.md
+15:05:20 step 2 EXIT 0 read
+15:05:30 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+15:05:30 step 3 EXIT 0 seen; open 183 lines A-123..A-981; lens allocation
+15:05:40 step 4 RUN read previous Production 20261218-1459.md
+15:05:40 step 4 EXIT 0 picked none exit4, resp-debt 3 oldest 0110, production DONE266 HELD37 claimable0
+15:05:45 step 5 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse FETCH_HEAD
+15:05:49 step 5 EXIT 0 fresh head b14536c6fb8b
+DECIDE follow 1459 pattern, verify fresh state before any ask; no duplicate ask if unchanged
+15:06:10 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1505 --side ravi --run-kind production --claim
+15:06:32 step 6 EXIT 4 NONE claimable; SKIPPED PDF-RAISE10-U6-noema-R28 and OPS-LANE-RESPOND-noema-R16 side noema; Review instead PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R; resp-debt 3 oldest 0110
+15:06:50 step 7 RUN git ls-tree FETCH_HEAD Production 1456/1459 + production census from instance front matter
+15:06:55 step 7 EXIT 0 fresh b14536c6fb8b has 1459 TLDR+log and 1456 resp, not 1459 resp; production DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted0
+15:07:09 step 8 RUN grep lifecycle REG11-R/R28/R29/R16 both sides; read 1459-resp
+15:07:09 step 8 EXIT 0 REG11-R SUBMITTED TestB-1501; ravi R28/R29/R16 IN_REVIEW; noema R28/R16 CLAIMABLE R29 CLAIMED Forward-1448; 1459 resp exit pass with lesson
+DECIDE picked none is correct for production; cross-review REG11-R is PART B stamp, worker never stamps; no new ask, A-949/A-976/A-979/A-981 already open
+15:07:50 step 9 RUN python3 plans/context/jobcommit.py TLDR-P1505 "Production 1505 picked none exit4 xrev REG11-R" --files plans/hq/lane_wakeup/Production/20261218-1505.md plans/hq/lane_wakeup/Production/20261218-1505.session.log --author ravi

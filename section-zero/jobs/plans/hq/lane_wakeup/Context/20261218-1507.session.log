@@ -1,0 +1,30 @@
+session_id: ctx-worker-20261218-1507-7be02470
+15:07:22 step 1 RUN cd ~/workspace/section-zero/polish && pwd && date && ls/sed plans/job_types/ops/OPS-LANE-WAKEUP.md
+15:07:22 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read; stamp 20261218-1507
+15:07:40 step 2 RUN ls -t plans/hq/lane_wakeup/Context | head -20; uuidgen
+15:07:40 step 2 EXIT 0 previous wake 1502 picked OPS-LANE-WAKEUP-ravi-R14 submitted 15:05; resp 1456 present
+15:07:55 step 3 RUN cat plans/hq/lane_wakeup/Context/20261218-1502.md and 1456-resp.md
+15:07:55 step 3 EXIT 0 resp-debt 6 oldest 20261216-0944 known; thin reservoir known
+DECIDE use stamp 1507 worker Context-1507, session id above; worker only Part A, reviews routed in actions
+15:08:25 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+15:08:41 step 5 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+15:08:53 step 5 EXIT 0 seen ok, open 135 lines, lens truth
+15:09:01 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1507 --side ravi --claim
+15:09:40 step 6 EXIT 0 REVIEW PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R cross-review fallback, worker does not stamp
+DECIDE picked is other-side IN_REVIEW cross-review; worker reruns checks + visual review, agent stamps
+15:10:05 step 7 RUN read REG11-R instance, submit.md, provenance, brief, prompt
+15:10:05 step 7 EXIT 0 IN_REVIEW claimed TestB-1501, counted_overlays [], draft_brief
+15:10:05 step 8 RUN python rerun all 5 deliverable checks from REG11-R front matter
+15:10:47 step 8 EXIT 0 deliverable checks 5/5 exit 0, seam 0.222 inset 0.229 lettering 0
+15:10:47 step 9 RUN view P1-plate.png; sha256sum plate/image/brief/prompt; partner and source pin check
+15:11:24 step 4 EXIT 128 git fetch connection reset, FETCH_HEAD 82e64fa7ef stale
+15:11:24 step 9 EXIT 0 plate viewed PASS composition, provenance 0/5 wrong, source pins 4/4, partner ravi REG11 DONE arrowheads vs plain axes here
+15:11:34 step 10 RUN write TLDR 20261218-1507.md then jobcommit TLDR-1507
+15:12:14 step 10 EXIT 0 TLDR written
+15:12:14 step 11 RUN python3 plans/context/jobcommit.py TLDR-1507 cross-review REG11-R --files TLDR session-log asks.jsonl --author ravi
+15:12:42 step 11 EXIT 35 jobcommit REFUSED cross-review TLDR read as submitted seal, instance not in files
+DECIDE add instance+deliverables+submit note unchanged bytes per gate remedy, note F5
+15:13:02 step 12 RUN jobcommit TLDR-1507 with instance+deliverables+submit added
+15:13:04 step 12 EXIT 0 jobcommit retry done
+15:13:18 step 13 RUN correct fetch exit in log, add F6, requeue TLDR-1507
+15:13:33 step 13 EXIT 0 requeued TLDR-1507 with F6

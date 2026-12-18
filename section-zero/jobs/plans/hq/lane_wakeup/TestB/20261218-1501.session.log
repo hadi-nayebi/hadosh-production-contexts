@@ -1,0 +1,31 @@
+session_id: sz-testb-worker-20261218-150140
+15:01:48 step 1 RUN read OPS-LANE-WAKEUP v15 + plans AGENTS + previous 1452 TLDR (no resp yet)
+15:01:48 step 1 EXIT 0 wakeup type and resp-debt 1452 noted
+15:01:54 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; asks.py open; asks.py lens --next
+15:01:55 step 2 EXIT 0 asks seen/open/lens saved scratch/testb1501
+15:02:07 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+15:02:10 step 3 EXIT 0 fresh git fetch
+15:02:18 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1501 --side ravi --claim
+15:03:00 step 4 EXIT 0 lane_wake claim
+15:03:09 step 5 RUN sed instance PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R; grep type_id PDF-PANEL-IMAGE; ls instance files dir
+15:03:09 step 5 EXIT 0 instance read
+15:03:20 step 6 RUN sed rest instance; grep lifecycle/claimed original+partner; ls REG11 dir; cat brief+prompt
+15:03:20 step 6 EXIT 0 redo target paths point at REG11 not REG11-R
+15:03:30 step 7 RUN grep redo target pattern in recent -R instances; cat skill PDF-PANEL-IMAGE; cat original submit+provenance
+15:03:30 step 7 EXIT 0 skill+redo pattern read
+15:03:50 step 8 RUN sha256sum sources+standards; git hash-object sources; ls partner plate
+15:03:50 step 8 EXIT 0 source pins checked
+15:04:07 step 9 RUN media.image_gen 1920x1080 prompt verbatim + redo negatives (one origin, no grid/dashed/dotted/arcs/second point)
+15:04:07 DECIDE redo cause A-978 named artifacts get negative line upfront per type step2 retry rule; history: original plate viewed, partner DONE, A-978/A-967/A-985 read in asks
+15:04:46 step 10 RUN convert webp to P1-plate.png+P1.png identical; write provenance+submit
+15:04:48 step 10 EXIT 0 plate+image installed viewed clean one origin three axes
+15:05:05 step 11 RUN write P1.provenance.txt + submit.md for REG11-R redo
+15:05:05 step 11 EXIT 0 provenance+submit written
+15:05:14 step 12 RUN 5 deliverable checks verbatim from instance
+15:05:28 step 12 EXIT 0 checks run individual exits above
+15:05:38 step 13 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R --output plate --by TestB-1501
+15:05:40 step 13 EXIT 0 seal
+15:06:44 step 14 RUN write TLDR 20261218-1501.md
+15:06:44 step 14 EXIT 0 TLDR written
+15:06:59 step 15 RUN python3 plans/context/jobcommit.py TLDR-B1501 TestB-1501-panel-u6s1p1-reg11r --files instance+plate+image+provenance+submit+TLDR+session-log+asks --author ravi
+15:07:11 step 15 EXIT 0 jobcommit TLDR-B1501

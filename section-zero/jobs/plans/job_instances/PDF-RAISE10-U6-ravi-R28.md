@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U6-ravi-R28
 type_version: 10
-lifecycle: SUBMITTED
+lifecycle: REJECTED
 held_on: ''
 objective: 'Test round R28 PDF-RAISE10 v10 (accept_output false): CONFIRMATION round (5/5 stars, graduation 9/101 blocked until a lane-pair confirmation runs) and U6-first class-fix pair per Noema n-2949.
   Raise unit-06 assembled PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf (sha256 a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8, PatrickHand-only, cover score withheld)
@@ -228,9 +228,34 @@ history:
 - 2026-12-18T19:47:35+00:00 CLAIMABLE->CLAIMED by TestB-1447
 - 2026-12-18T19:50:48+00:00 CLAIMED->RUNNING
 - 2026-12-18T19:50:48+00:00 RUNNING->SUBMITTED output plans/context/units/unit-06/unit-06-raise10-ravi-r28.pdf
+- 2026-12-18T19:53:07+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- '2026-12-18T20:20:59+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-18T19:50:48+00:00, age 30m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- '2026-12-18T20:26:57+00:00 IN_REVIEW->REJECTED checks 5/5 but class checklist unmet: P1-P10 codes, typed captions, daylight breaks dark continuity A-992'
 kill_at: '2026-12-18T20:07:35+00:00'
 step_stamps_missing: true
 seal_output: plans/context/units/unit-06/unit-06-raise10-ravi-r28.pdf
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: checks 5/5, beat codes 0, rise 4.65
+  at: '2026-12-18T19:53:07+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-18T19:53:07+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-18T19:50:48+00:00, age 30m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-18T20:20:59+00:00'
+reviewed_at: '2026-12-18T20:26:57+00:00'
+reviewed_by_fallback: context after ?m deadline
+review_wait_minutes: 36.1
+review:
+  by: ravi-Context-agent
+  verdict: 'no'
+  evidence: 'checks 5/5 but class checklist unmet: P1-P10 codes, typed captions, daylight breaks dark continuity A-992'
+  at: '2026-12-18T20:26:57+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10

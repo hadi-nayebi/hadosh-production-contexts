@@ -156,6 +156,41 @@ def self_pass_reason(earlier, p, now=None):
         return f"recorded {abs((t - t1).total_seconds()):.0f}s after pass 1 (< {SELF_PASS_WINDOW_S}s: not a second look)"
     return ""
 
+# A-987 (manifesto 15:00, REG11-R shape): a redo copy inherits the rejected
+# original's critique block verbatim (jobs.py review() copied the whole fm),
+# so pass1 19:07 + pass2 19:12 on PDF-PANEL-IMAGE-U6S1P1-noema-REG11 opened
+# its redo (minted 19:26) CLAIMABLE 33s later with no critique of the redo
+# itself -- audit C65 flagged copied critique, but critique_ok (the picker /
+# readiness / batch gate) never read redo_of, so the picker counted it ready.
+# A critique stamp counts only for the instance that existed when it was
+# recorded: on a redo (redo_of set) passes stamped before the redo's own
+# creation (history "redo of" entry, else the attempt_history rejection that
+# minted it) are inherited marks, dropped like GATE4 self-passes; a redo
+# whose creation time cannot be proven drops every stamp (fail closed, the
+# engine stamps history on every redo). Non-redo rounds unchanged.
+def redo_created_at(fm):
+    if not str(fm.get("redo_of") or "").strip():
+        return None
+    ts = []
+    for h in fm.get("history") or []:
+        m = re.match(r"-?\s*'?(\S+?)'?\s+.*\bredo of\b", str(h))  # history lines may carry the YAML "- " item prefix
+        if m and _at(m.group(1)):
+            ts.append(_at(m.group(1)))
+    for a in fm.get("attempt_history") or []:
+        if isinstance(a, dict) and _at(a.get("at")):
+            ts.append(_at(a.get("at")))
+    return min(ts) if ts else None
+def own_passes(fm):
+    """Critique passes recorded on THIS instance (A-987: inherited redo
+    stamps predate the redo and never count toward its gate)."""
+    ps = passes(fm)
+    if not str(fm.get("redo_of") or "").strip():
+        return ps
+    t0 = redo_created_at(fm)
+    if t0 is None:
+        return []
+    return [p for p in ps if _at(p.get("at")) and _at(p.get("at")) >= t0]
+
 # APPROVAL DEADLINE (UNBLOCK-2210; Hadi 2026-12-17 22:08-22:11 "solve the blockers" / "we will
 # bypass it"; mirror of D63 review deadline and D64 claim deadline, REVFALLBACK-0034/CLAIMDL-0041):
 # a test round whose pass 2+ has been owed >= APPROVAL_DEADLINE_MIN after its latest pass may take
@@ -163,7 +198,7 @@ def self_pass_reason(earlier, p, now=None):
 # produce its inputs, either side; recorded pass2_by_fallback: true. Source of 30: D63/D64.
 APPROVAL_DEADLINE_MIN = 30
 def _latest_at(fm):
-    ts = [t for t in (_at(p.get("at")) for p in passes(fm)) if t]
+    ts = [t for t in (_at(p.get("at")) for p in own_passes(fm)) if t]  # A-987 inherited stamps start no clock
     return max(ts) if ts else None
 def pass2_fallback_due(fm, now=None):
     if str(fm.get("run_kind", "")).strip() != "test": return False
@@ -204,7 +239,7 @@ def critique_ok(fm):
     the hand-off mark existed with no gate behind it (Hadi 19:51)."""
     if str(fm.get("run_kind", "")).strip() != "test":
         return True
-    ps = passes(fm)
+    ps = own_passes(fm)  # A-987: inherited redo stamps never open the gate
     try:
         nums = sorted(int(p.get("pass")) for p in ps)
     except (TypeError, ValueError):
@@ -242,7 +277,7 @@ def critique_needed(fm):
         return 0
     if critique_ok(fm):
         return 0
-    ps = passes(fm)
+    ps = own_passes(fm)  # A-987: inherited redo stamps never open the gate
     try:
         nums = [int(p["pass"]) for p in ps]
     except (TypeError, ValueError):
@@ -272,14 +307,14 @@ def may_record(fm, n, by, by_side="", fallback=False):
     critic who recorded an earlier pass (an iteration needs a second look)."""
     if n < 1:
         return False, "pass numbers start at 1"
-    owed = critique_needed(fm) or (max([int(p["pass"]) for p in passes(fm)] or [0]) + 1)
+    owed = critique_needed(fm) or (max([int(p["pass"]) for p in own_passes(fm)] or [0]) + 1)
     if n < owed:
         return False, f"pass {n} refused: already recorded (pass {owed} is owed next); a re-recorded pass is not a second look"
     if n != owed and n > owed:
         return False, f"pass {n} refused: pass {owed} is owed first"
     if not str(by or "").strip():
         return False, f"pass {n} refused: critic (by) is empty"
-    if n == 1 and passes(fm):
+    if n == 1 and own_passes(fm):  # A-987: inherited stamps do not make pass 1 "late"
         # late pass 1 (see critique_needed): minting side only, shown by side
         side = _side_of(by_side) or _side_of(by)
         ms = minting_side(fm)
@@ -297,10 +332,10 @@ def may_record(fm, n, by, by_side="", fallback=False):
                 return False, f"pass {n} refused: approval deadline not reached ({APPROVAL_DEADLINE_MIN}m after latest pass)"
             if _stream(by) == _stream(fm.get("minted_by")) or _stream(by) in input_makers(fm):
                 return False, f"pass {n} refused: {by} minted this round or produced its inputs (approval-deadline fallback excludes them)"
-        if by and any(str(p.get("by", "")).strip().lower() == by.strip().lower() for p in passes(fm)):
+        if by and any(str(p.get("by", "")).strip().lower() == by.strip().lower() for p in own_passes(fm)):
             return False, f"pass {n} refused: {by} already recorded a pass on this round; pass 2 needs another critic"
         # GATE4-1415: same stream, side mislabel, or <60 s after pass 1 is a self-pass.
-        _why = self_pass_reason(passes(fm), {"by": by, "side": by_side}, now=dt.datetime.now(dt.timezone.utc))
+        _why = self_pass_reason(own_passes(fm), {"by": by, "side": by_side}, now=dt.datetime.now(dt.timezone.utc))
         if _why:
             return False, f"pass {n} refused: {_why} (GATE4 self-pass)"
         # GATE4-1415: the side label must be the recording lead's (SZ_AUTHOR) when known.
@@ -2162,6 +2197,30 @@ def selftest():
     chk("flagged latest not ok", not critique_ok(load(p)[0]))
     prod = {"run_kind": "production"}
     chk("production not gated", critique_ok(prod) and critique_needed(prod) == 0)
+    # A-987 plants (REG11-R shape): redo inheriting the original's pass1/pass2
+    # stamped before the redo existed never opens the gate; fresh passes
+    # recorded on the redo itself do; owed restarts at pass 1 and pass 1 is
+    # recordable (not "late"), pass 2 before it refused.
+    _redo987 = {"run_kind": "test", "minted_by": "ravi", "redo_of": "X-noema-REG11",
+                "history": ["2026-12-18T19:26:26+00:00 PLANNED->PENDING redo of X-noema-REG11"],
+                "critique": [
+                    {"pass": 1, "by": "sprint-mint-1346", "at": "2026-12-18T19:07:38+00:00",
+                     "verdict": "clean", "note": "inherited p1", "side": "ravi"},
+                    {"pass": 2, "by": "noema-pipeline-next1010", "at": "2026-12-18T19:12:40+00:00",
+                     "verdict": "clean", "note": "inherited p2", "side": "noema"}]}
+    chk("A-987 inherited redo critique not ok", not critique_ok(_redo987))
+    chk("A-987 inherited redo owes pass 1", critique_needed(_redo987) == 1)
+    chk("A-987 redo pass 1 recordable", may_record(_redo987, 1, "ravi-mint", by_side="ravi")[0])
+    chk("A-987 redo pass 2 before fresh pass 1 refused",
+        not may_record(_redo987, 2, "noema-pipe", by_side="noema")[0])
+    _fresh987 = dict(_redo987, critique=_redo987["critique"] + [
+        {"pass": 1, "by": "ravi-mint", "at": "2026-12-18T19:30:00+00:00",
+         "verdict": "clean", "note": "fresh p1", "side": "ravi"},
+        {"pass": 2, "by": "noema-pipe", "at": "2026-12-18T19:35:00+00:00",
+         "verdict": "clean", "note": "fresh p2", "side": "noema"}])
+    chk("A-987 fresh redo critique ok", critique_ok(_fresh987) and critique_needed(_fresh987) == 0)
+    chk("A-987 redo with unprovable creation drops stamps",
+        not critique_ok(dict(_redo987, history=[], attempt_history=[])))
     # audit plants
     tv = {"PDF-ASSEMBLE": 13, "PDF-RAISE10": 9}
     a = audit("A-ravi-R1", {"type_id": "PDF-ASSEMBLE", "lifecycle": "CLAIMABLE", "run_kind": "test", "caption_font": "DejaVuSans",

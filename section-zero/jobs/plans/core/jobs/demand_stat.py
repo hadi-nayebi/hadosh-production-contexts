@@ -119,6 +119,11 @@ def parse(text):
                        "pass2_by_fallback": bool(fb),
                        "fixes": ["x"] if re.search(r"^  fixes:", blk, re.M) else None})
     d["passes"] = passes
+    # A-987: redo_of + its history creation line ride into critique_ok, so
+    # inherited pre-redo critique stamps count approved here exactly as
+    # the picker gate counts them (not at all). One gate, both readers.
+    d["redo_of"] = field(fm, "redo_of")
+    d["history"] = re.findall(r"^- '?\S+.*\bredo of\b.*$", fm, re.M)
     d["minted_by"] = field(fm, "minted_by").lower()
     d["input_sha"] = field(fm, "input_sha")
     d["unit"] = (re.search(r"^  unit: *(\S+)", fm, re.M) or [None, ""])[1].strip("'\"")
@@ -166,6 +171,8 @@ def approved(d):
     a second minting-side pass >=2 also counted. One gate, both readers."""
     return critique_ok({"run_kind": d.get("run_kind") or "test",
                         "minted_by": d.get("minted_by") or d.get("side"),
+                        "redo_of": d.get("redo_of") or "",
+                        "history": d.get("history") or [],
                         "critique": d["passes"]})
 
 
@@ -510,6 +517,21 @@ def selftest():
                                  [(a, b, c, d, e) for a, b, c, d, e, *_ in fbshape], t="OPS-LANE-WAKEUP"))], DEFAULT_SINCE)
     ok10 = sfb["ravi"].get("claimable") == 1 and sfb["ravi"].get("pending") == 1 and sfb["ravi"].get("approved") == 1
     print("selftest fallback-pass ready", "PASS" if ok10 else "FAIL", sfb["ravi"])
+    # A-987 plant: redo inheriting pre-redo pass1/pass2 (REG11-R shape) is
+    # neither approved nor ready here, exactly as the picker gate reads it;
+    # the same stamps on the original (no redo_of) stay approved.
+    _redo987 = parse(mk2("PDF-PANEL-IMAGE-U6-ravi-REG11-R", "ravi", "CLAIMABLE",
+                         [(1, "ravi", "clean", "sprint-mint-1346", 10),
+                          (2, "noema", "clean", "noema-pipe", 20)],
+                         "redo_of: PDF-PANEL-IMAGE-U6-ravi-REG11\n", t="PDF-PANEL-IMAGE")
+                     .replace("- 2026-12-17T18:00:00+00:00 PLANNED->PENDING minted",
+                              "- 2026-12-17T19:00:00+00:00 PLANNED->PENDING redo of PDF-PANEL-IMAGE-U6-ravi-REG11"))
+    _orig987 = parse(mk2("PDF-PANEL-IMAGE-U6-ravi-REG11", "ravi", "CLAIMABLE",
+                         [(1, "ravi", "clean", "sprint-mint-1346", 10),
+                          (2, "noema", "clean", "noema-pipe", 20)], t="PDF-PANEL-IMAGE"))
+    ok987 = not approved(_redo987) and approved(_orig987)
+    print("selftest A-987 inherited redo not approved", "PASS" if ok987 else "FAIL",
+          approved(_redo987), approved(_orig987))
     # TLDR-0312h plant: quoted history mint line counts (CAL2 BLOCKED shape);
     # quoted pre-demand mint still excluded.
     qd = [parse(mk("PDF-SEG-DRAFT-U4S1-noema-CAL2", "noema", "BLOCKED", gp, t="PDF-SEG-DRAFT")
@@ -541,7 +563,7 @@ def selftest():
     ok12 = (sdl["ravi"] == {"duplicates": 1, "minted": 1, "approved": 1, "running": 1}
             and sdl["noema"] == {"duplicates": 2, "minted": 2, "approved": 2, "held": 1, "done": 1})
     print("selftest dup live-copy stage", "PASS" if ok12 else "FAIL", sdl)
-    ok = ok and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 and ok8 and ok9 and ok10 and ok11 and ok12
+    ok = ok and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 and ok8 and ok9 and ok10 and ok11 and ok12 and ok987
     print("selftest", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 

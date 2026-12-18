@@ -1,0 +1,11 @@
+session_id: prod-20261218-1511-a7c3e912
+15:11:34 step 1 RUN cd ~/workspace/section-zero/polish; read OPS-LANE-WAKEUP.md; git fetch origin muse/sz-jobs
+15:11:40 step 1 EXIT 0 fresh head 82e64fa7ef
+15:12:00 step 2 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+15:12:02 step 2 EXIT 0 183 open, lens production
+15:12:40 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1511 --side ravi --run-kind production --claim
+15:12:57 step 3 EXIT 4 NONE claimable, skipped noema R28/R16, review offered REG11-R, resp-debt 3 oldest 0110
+15:13:06 step 4 RUN census production instances + REG11-R front matter
+15:13:06 step 4 EXIT 0 DONE266 HELD37 claimable0 submitted0, REG11-R IN_REVIEW TestB-1501
+15:13:20 step 5 DECIDE picked none caught up, no MINT ask, actions carry xrev + resp-debt
+15:13:30 step 6 RUN write TLDR + session log, jobcommit TLDR-P1511

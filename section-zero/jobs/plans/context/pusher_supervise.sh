@@ -23,10 +23,14 @@ WATCH_GRACE=${SZ_WATCH_GRACE:-300}
 SELF=$(readlink -f "$0")
 wlog() { echo "$(date '+%F %T') $*" >> "$HID/watch.log"; }
 LAST_HELD=""
-start_pusher() { # respects STOP + REST_BLOCK; held logged once per state, not per poll
+start_pusher() { # respects STOP only; held logged once per state, not per poll
   if [ -f "$HID/STOP" ]; then [ "$LAST_HELD" = STOP ] || wlog "held: STOP file"; LAST_HELD=STOP; return 0; fi
+  # A-986 (2026-12-18 14:16-14:21: dead pusher, watchdog restart held by
+  # REST_BLOCK_UNTIL, queue peaked 13): local restart bypasses the REST block.
+  # Starting the process makes no GitHub call; pusher.py cycle() refuses every
+  # REST call until the block passes, so the restart cannot re-hit GitHub.
   if [ -f "$HID/REST_BLOCK_UNTIL" ] && [ "$(date +%s)" -lt "$(cat "$HID/REST_BLOCK_UNTIL" 2>/dev/null || echo 0)" ]; then
-    [ "$LAST_HELD" = REST ] || wlog "held: REST_BLOCK_UNTIL $(cat "$HID/REST_BLOCK_UNTIL")"; LAST_HELD=REST; return 0; fi
+    wlog "starting under REST_BLOCK_UNTIL $(cat "$HID/REST_BLOCK_UNTIL") (local restart bypass; REST waits in cycle)"; fi
   LAST_HELD=""
   GH_CALLER=pusher TMPDIR="$HID/tmp" setsid nohup bash -c "$PUSHER_CMD" >> "$HID/pusher.out" 2>&1 < /dev/null &
   echo "$(date +%s) $!" > "$HID/watch_started"   # A-628: grace anchor
@@ -98,6 +102,14 @@ EOF
   dt=$(( $(date +%s) - t0 ))
   if [ -n "$pid2" ] && [ "$dt" -le 10 ]; then echo "kill->restart: pid $pid1 -> $pid2 in ${dt}s (test poll 1s; production poll ${WATCH_POLL}s, bound 60s)"
   else echo "FAIL 3 no restart within 10s of kill (pid2='${pid2:-none}')"; fail=1; fi
+  # A-986 plant: live REST_BLOCK must NOT hold the local restart (14:16-14:21
+  # queue peaked 13 behind a dead pusher); STOP still holds (next check).
+  echo $(( $(date +%s) + 600 )) > "$T/REST_BLOCK_UNTIL"; kill -9 "$pid2" 2>/dev/null; pid3=""
+  for i in $(seq 1 40); do sleep 0.5; p=$(cat "$T/pusher.pid" 2>/dev/null)
+    if [ -n "$p" ] && [ "$p" != "$pid2" ] && kill -0 "$p" 2>/dev/null; then pid3=$p; break; fi; done
+  if [ -n "$pid3" ]; then echo "REST_BLOCK bypass: local restart under live block (pid $pid2 -> $pid3)"; pid2=$pid3
+  else echo "FAIL 7 restart held by REST_BLOCK_UNTIL"; fail=1; fi
+  rm -f "$T/REST_BLOCK_UNTIL"
   touch "$T/STOP"; kill -9 "$pid2" 2>/dev/null; sleep 4
   p=$(cat "$T/pusher.pid"); if [ "$p" != "$pid2" ] && kill -0 "$p" 2>/dev/null; then
     echo "FAIL 4 restarted despite STOP file"; fail=1; else echo "STOP respected: no restart"; fi
@@ -114,7 +126,7 @@ EOF
   else echo "FAIL 6 no restart after grace expiry (starts $(cat "$T/starts"))"; fail=1; fi
   kill "$(cat "$T/watch.pid" 2>/dev/null)" 2>/dev/null; pkill -f "$T/fake_pusher.sh" 2>/dev/null
   echo "--- watch.log ---"; cat "$T/watch.log"
-  [ "$fail" = 0 ] && echo "pusher watchdog selftest PASS 6/6" || echo "pusher watchdog selftest FAIL"
+  [ "$fail" = 0 ] && echo "pusher watchdog selftest PASS 7/7" || echo "pusher watchdog selftest FAIL"
   rm -rf "$T"; exit $fail
 fi
 # REV-1143 L-567: expired waiting dl scan on every wake (gate only fired on commit-set; restart orphaned dl11:30 rows x3)
@@ -154,10 +166,13 @@ if [ -f "$HID/pusher.pid" ] && kill -0 "$(cat "$HID/pusher.pid")" 2>/dev/null; t
   kill "$(cat "$HID/pusher.pid")" 2>/dev/null; sleep 1
 fi
 [ -f "$HID/STOP" ] && { echo "pusher stopped by STOP file; not starting"; exit 0; }
-# RESTBLOCK-1345: a GitHub 403/429 naming a rate limit writes REST_BLOCK_UNTIL (epoch); no loop starts
-# before it passes, so restarts never re-hit a refusing provider (13:38 restart re-hit the 13:19 block).
+# RESTBLOCK-1345 + A-986: a GitHub 403/429 naming a rate limit writes REST_BLOCK_UNTIL
+# (epoch). The wake path starts the loop locally anyway (A-986 bypass, same as the
+# watchdog): cycle() in pusher.py refuses every GitHub call until it passes, so the
+# restart never re-hits a refusing provider (13:38 restart re-hit the 13:19 block)
+# and a dead pusher is never held down with the queue growing behind it.
 if [ -f "$HID/REST_BLOCK_UNTIL" ] && [ "$(date +%s)" -lt "$(cat "$HID/REST_BLOCK_UNTIL" 2>/dev/null || echo 0)" ]; then
-  echo "pusher not started: GitHub rate-limit block until $(date -d @"$(cat "$HID/REST_BLOCK_UNTIL")" +%H:%M:%S)"; exit 0; fi
+  echo "starting under GitHub rate-limit block until $(date -d @"$(cat "$HID/REST_BLOCK_UNTIL")" +%H:%M:%S) (local restart bypass; REST waits in cycle)"; fi
 # HYBRID-1345: reads via anonymous git fetch (0 REST calls), writes = REST tree+commit+PATCH (3/batch, was ~22-30 REST calls/cycle).
 # Full git push (0 REST) needs a github.com credential: Hadi decision. Fallback: --transport rest.
 GH_CALLER=pusher TMPDIR="$HID/tmp" setsid nohup bash -c "$PUSHER_CMD" >> "$HID/pusher.out" 2>&1 < /dev/null &

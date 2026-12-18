@@ -1,0 +1,14 @@
+session_id: prod-20261218-1514-11a6b1f3
+15:15:36 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15/RESPOND v16 + prev 1511 pair
+15:15:37 step 1 EXIT 0 fresh 82e64fa7ef6746f232ca4c3bdb82d978c2877cc7 prev picked none resp exit none routed
+15:15:37 step 2 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+15:15:37 step 2 EXIT 0 seen ok open 183 A-123..A-981 lens growth
+15:15:37 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1514 --side ravi --run-kind production --claim
+15:16:04 step 3 EXIT 4 NONE claimable skips RAISE10-U6-noema-R28 RESPOND-noema-R16 side noema review REG11-R resp-debt3
+15:16:04 step 4 RUN census production instances + REG11-R front matter + fresh git REG11-R
+15:16:54 step 4 EXIT 0 census DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted0; REG11-R local IN_REVIEW TestB-1501 fresh CLAIMED; resp-debt files 0110/0223/0446 no resp
+15:16:54 DECIDE picked none caught up no production MINT ask; REG11 xrev + resp-debt to agent actions; add ask for REG11 target_files/landing blocker not in open list
+15:16:54 step 5 RUN asks.py add REG11 blocker
+15:17:16 step 5 EXIT 0 A-990 added
+15:17:16 step 6 RUN write TLDR 20261218-1514 + deliverable check + jobcommit TLDR-P1514
+15:17:16 step 6 EXIT 0 TLDR written

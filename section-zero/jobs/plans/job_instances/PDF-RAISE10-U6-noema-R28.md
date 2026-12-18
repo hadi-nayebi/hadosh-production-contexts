@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U6-noema-R28
 type_version: 10
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R28 PDF-RAISE10 v10 (accept_output false): CONFIRMATION round (5/5 stars, graduation 9/101 blocked until a lane-pair confirmation runs) and U6-first class-fix pair per Noema n-2949.
   Raise unit-06 assembled PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf (sha256 a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8, PatrickHand-only, cover score withheld)
@@ -168,8 +168,8 @@ claimed_by: TestB-1523
 claimed_at: '2026-12-18T20:23:49+00:00'
 maker_run: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T20:27:21+00:00'
+own_minutes: 3.5
 attempts: 0
 run_kind: test
 side: noema
@@ -226,10 +226,14 @@ history:
 - 2026-12-18T19:15:26+00:00 PLANNED->PENDING minted
 - 2026-12-18T19:47:30+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-18T20:23:49+00:00 CLAIMABLE->CLAIMED by TestB-1523
+- 2026-12-18T20:27:21+00:00 CLAIMED->RUNNING
+- 2026-12-18T20:27:21+00:00 RUNNING->SUBMITTED output plans/context/units/unit-06/unit-06-raise10-noema-r28.pdf
 kill_at: '2026-12-18T20:43:49+00:00'
 run_by_other_side: ravi-TestB after 36m claim deadline
 paired_makers:
 - TestB
+step_stamps_missing: true
+seal_output: plans/context/units/unit-06/unit-06-raise10-noema-r28.pdf
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10

@@ -1,0 +1,16 @@
+session_id: 2374e037-08c4-4b55-8082-8b0fcdfd1087
+15:21:15 step 1 RUN read OPS-LANE-WAKEUP v15 + plans AGENTS + previous 1514 pair; git fetch; asks seen/open/lens
+15:21:43 step 1 EXIT 0 fetch d716e43129fb 15:16; asks open 102 ids; lens growth
+15:21:43 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1521 --side ravi --claim
+15:22:05 step 2 EXIT 0 REVIEW PDF-RAISE10-U6-ravi-R28 deadline fallback, resp-debt 6, no build offered
+15:22:05 step 3 RUN inspect instance/type/deliverables; jobs.py run-checks PDF-RAISE10-U6-ravi-R28
+15:24:34 step 3 EXIT 0 checks 5/5; visual FAIL class checklist P1-P10 codes, typed captions describe large letters, P6/P7/P9 daylight, P8 voids; readers exit1 known globbing only
+15:24:34 DECIDE recommend fallback verdict no on merits despite checks 5/5; agent stamps
+15:24:34 step 4 RUN asks.py add LANE class-checklist gate
+15:25:19 step 4 EXIT 0 A-992 added; TLDR written
+15:25:19 step 5 RUN jobcommit TLDR-1521 TLDR+log+asks
+15:25:30 step 5 EXIT 35 jobcommit refused: instance not in files; retry with instance+deliverables+submit
+15:25:30 step 6 RUN jobcommit TLDR-1521 with instance files
+15:25:40 step 6 EXIT 29 binary PDF outside instance folder refused; retry text files only
+15:25:40 step 7 RUN jobcommit TLDR-1521 text files
+15:25:56 step 7 EXIT 0 QUEUED TLDR-1521 depth1; session count corrected RUN7, requeue

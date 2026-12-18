@@ -1,0 +1,14 @@
+session_id: prod1521-9234e35a
+15:21:57 step 1 RUN read OPS-LANE-WAKEUP.md v15 and previous 1518 wake / 1514 resp
+15:21:57 step 1 EXIT 0 previous picked none exit4, REG11-R xrev blocked A-990, resp-debt 3
+15:22:28 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+15:22:28 step 2 EXIT 0 fresh d716e43129 15:16:07 Forward-1503 claim PDF-RAISE10-U6-noema-R28
+15:22:28 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+15:22:38 step 3 EXIT 0 seen ok, open 184, lens allocation
+15:22:38 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1521 --side ravi --run-kind production --claim
+15:23:10 step 4 EXIT 4 NONE claimable, skipped R28/R16 side noema, review offered REG11-R, resp-debt 3
+15:23:10 step 5 RUN census production instances + REG11-R local/fresh + TLDR-P1518 in fresh
+15:23:51 step 5 EXIT 0 census DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted0; REG11-R local IN_REVIEW TestB-1501 vs fresh CLAIMED TestB-1501 d716e43129; no 1514/1518 wake in fresh tree
+15:23:51 DECIDE picked none caught up, no duplicate ask; A-990/A-949 already open; lens allocation
+15:23:51 step 6 RUN write TLDR 20261218-1521.md and jobcommit TLDR-P1521
+15:24:10 step 6 EXIT 0 TLDR written

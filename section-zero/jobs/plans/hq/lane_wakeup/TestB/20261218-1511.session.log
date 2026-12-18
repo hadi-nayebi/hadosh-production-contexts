@@ -1,0 +1,14 @@
+session_id: sz-testb-1511-worker-20261218
+15:11:50 step 1 RUN git fetch repo muse/sz-jobs
+15:11:53 step 1 EXIT 0 fetch done
+15:11:53 step 2 RUN asks seen/open/lens
+15:11:55 step 2 EXIT 0 asks done
+15:12:22 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1511 --side ravi --claim
+15:12:38 step 3 EXIT 0 lane_wake done
+15:12:51 step 4 RUN count open asks; check candidate lifecycles
+15:12:52 step 4 EXIT 0 candidates IN_REVIEW/SUBMITTED as labelled
+15:13:10 DECIDE lane_wake exit 4 NONE claimable (step3 EXIT line recorded shell echo exit; picker exit is 4 per stdout)
+15:13:10 step 5 RUN write TLDR 20261218-1511.md
+15:13:10 step 5 EXIT 0 TLDR written
+15:13:10 step 6 RUN jobcommit TLDR-B1511
+15:13:12 step 6 EXIT 0 jobcommit queued TLDR-B1511

@@ -1,0 +1,15 @@
+session_id: sz-testb-worker-20261218-150802
+15:08:09 step 1 RUN read OPS-LANE-WAKEUP v15 + previous 1501 TLDR (no resp yet)
+15:08:09 step 1 EXIT 0 wakeup type v15, resp-debt 1501 noted
+15:08:34 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-testb-lane-tldr
+15:08:46 step 2 EXIT 0 asks seen/open 119 lines, lens production
+15:08:46 step 3 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs
+15:09:12 step 3 EXIT 128 git fetch connection reset, proceeding on local tree
+15:09:12 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1508 --side ravi --claim
+15:10:10 step 4 EXIT 4 NONE claimable, all candidates SKIPPED
+15:10:10 step 5 RUN grep lifecycle/claimed_by skipped candidates; grep A-921/A-37 open asks
+15:10:21 step 5 EXIT 0 candidates IN_REVIEW/SUBMITTED/CLAIMABLE-noema verified, no TestB-eligible review
+15:10:21 DECIDE picked none exit4 is mint/lane-map fault repeat A-921/A-37, not TestB review debt; no new ask reworded
+15:11:02 step 6 RUN write TLDR 20261218-1508.md picked-none MINIMAL
+15:11:03 step 6 EXIT 0 TLDR written
+15:11:03 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1508 --files TLDR+session log --author ravi

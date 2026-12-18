@@ -1,0 +1,92 @@
+{
+ "unit": "unit-06",
+ "version": "raise10-noema-r28",
+ "items": [
+  {
+   "id": "frames",
+   "label": "Frames from our own player",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "groundtruth/v1: 21 staging renders 371.4-432.5 s (capture2 --only via render_slot heavy lane, work/u04-staging copy; fragments b056-060/b061-065 blob-exact to muse/sz-next fc85c6d) + the same frames with only the skel-cap-b057..b065 caption nodes removed (nocap, scratch); INDEX.csv per panel = time, beat, frame, JSON path"
+  },
+  {
+   "id": "words",
+   "label": "Balloon words exact (locked transcript)",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "balloons unchanged from v4, diff 0 vs TRANSCRIPT_LOCKED.md (measured); history->age is a visible axis-card relabel only (C6)"
+  },
+  {
+   "id": "fresh_check",
+   "label": "Panels vs frames: 0 content, 0 look issues",
+   "weight": 14,
+   "done": 0.5,
+   "evidence": "producer measured checks only (geometry straight-from-origin, grid falloff, palette_check, device bbox, balloon diff 0); fresh producer-excluded check on exact v5 sha still owed (row 53129)"
+  },
+  {
+   "id": "description",
+   "label": "Every line: real spoken time + what moves",
+   "weight": 15,
+   "done": 1.0,
+   "evidence": "desc_v1.json: 21 panels, moves 21/21 from our frames + node why cue times (built / NEW VISUAL / film-today named on every new panel); ASR take times on 20/21 panels (B059.1 has no take: proposed slot 389.35-391.35 s); B060 times are the old take"
+  },
+  {
+   "id": "clock",
+   "label": "One clock (screen vs JSON times)",
+   "weight": 10,
+   "done": 0.99,
+   "evidence": "CLOCK_TABLE.md: staging JSON beat windows vs ASR speech per beat, no panel outside its window; left: B059.1 has no window until row 10372 lands"
+  },
+  {
+   "id": "comic",
+   "label": "Comic-style restyle tested + applied",
+   "weight": 15,
+   "done": 0.94,
+   "evidence": "v5: all 20 panels re-rendered once in Blender with C1-C10 + 53609/53649/53689/53729; P8/P9 classic grey reel machine = premium slot_v2 asset facing camera, right third (Hadi 14:56)"
+  },
+  {
+   "id": "collage",
+   "label": "Final pages as a real comic collage",
+   "weight": 10,
+   "done": 1.0,
+   "evidence": "4 collage pages, 20 panels, every image once (P14 merged duplicate); all panels clear real 3D or wireframe 3D"
+  },
+  {
+   "id": "noema",
+   "label": "Cross-check of merged PDF",
+   "weight": 5,
+   "done": 0.0,
+   "evidence": "Noema has not cross-checked Unit 6 v1 yet"
+  },
+  {
+   "id": "transcript",
+   "label": "Transcript locked by Hadi",
+   "weight": 5,
+   "done": 1.0,
+   "evidence": "Hadi 23:53 EST: TRANSCRIPT_LOCKED.md (v3)"
+  },
+  {
+   "id": "approval",
+   "label": "Hadi approval",
+   "weight": 1,
+   "done": 0.0,
+   "evidence": "Hadi's last 1%"
+  }
+ ],
+ "raw": 81.35,
+ "gate": "capped 79 until Hadi stamps (CARRY_CHECK_U5 score rule); hadi_score 75 applies to v4 sha only",
+ "cap79": true,
+ "eta_final_est": "awaiting Hadi stamp (v4 = 75 at 14:26; v5 capped 79)",
+ "cover_note": "B057-B065+B059.1 \u00b7 transcript LOCKED \u00b7 NOT STAMPED",
+ "left": [
+  "Fresh producer-excluded check on exact v5 sha incl. C1-C12 (row 53129)",
+  "Noema cross-check (5 pts)",
+  "Audio B059.1+B060 takes (row 10372)",
+  "Hadi stamp + last 1%"
+ ],
+ "changed": "v4->v5: U5 carry, marker+boatness, cream tags, history->age, wire boats, far shot, capped score",
+ "score": 79.0,
+ "hadi_score": 75,
+ "hadi_score_sha": "bfd980f5ce995712127bfc5ed0164c19adc9b9a097dc823060f340164776e074",
+ "hadi_score_at": "2026-12-14 14:26 EST"
+}
