@@ -1,0 +1,18 @@
+session_id: ctx-worker-202612181210-6a7c50f9
+12:10:43 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:10:45 step 1 EXIT 0 FETCH_HEAD 9a43051ee8c4
+12:10:45 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+12:10:45 step 2 EXIT 0 asks seen/open/lens read
+12:10:50 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1210 --side ravi --claim
+12:10:57 step 3 EXIT 0 lane_wake claim output in scratch
+12:11:14 step 4 RUN census + read instance/submit/type deliverable checks
+12:11:40 step 4 EXIT 0 instance IN_REVIEW claimed_by Production-1125, 5 deliverables listed
+12:11:40 step 5 RUN rerun 5 deliverable checks from instance front matter
+12:12:03 step 5 EXIT 0 deliverable checks rerun, see scratch
+12:12:20 step 6 RUN census via git ls-tree FETCH_HEAD + readers check + asks ids
+12:13:12 step 6 EXIT 0 readers exit1 pdf_fresh_check globbing only (H-PDF-READER-PIN, not instance defect); census local DONE750 HELD46 CLAIMED1 SUBMITTED1 IN_REVIEW1
+12:13:12 DECIDE review evidence supports yes: 5/5 deliverable checks exit0, score_rise 5.10 in submit, 3 change lines frames/clock/comic each STD/NB cited
+12:13:12 step 7 RUN write TLDR 20261218-1210.md
+12:13:12 step 7 EXIT 0 TLDR written
+12:13:12 step 8 RUN python3 plans/context/jobcommit.py TLDR-1210 Context wakeup fallback review RAISE10-U7-R25 --files TLDR session-log --author ravi
+12:13:14 step 8 EXIT 0 jobcommit TLDR-1210
