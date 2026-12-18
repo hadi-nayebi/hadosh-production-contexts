@@ -1,0 +1,11 @@
+session_id: testb-worker-20261218-1603-1797627807
+16:03:49 step 1 RUN git fetch + asks seen/open/lens
+16:03:53 step 1 EXIT 0 fetch/asks/lens done
+16:04:02 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1603 --side ravi --claim
+16:04:12 step 2 EXIT 4 lane_wake output in scratch/testb1603-wake.txt
+16:04:25 step 3 RUN grep A-921 asks + prev resp check
+16:04:25 step 3 EXIT 0 asks/prev checked
+16:04:48 step 4 RUN write TLDR 20261218-1603.md
+16:04:48 step 4 EXIT 0 TLDR written
+16:05:03 step 5 RUN jobcommit TLDR-B1603
+16:05:03 step 5 EXIT 0 queued TLDR-B1603
