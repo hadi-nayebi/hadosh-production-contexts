@@ -142,6 +142,13 @@ critique:
   verdict: clean
   note: 'pass1 ravi (two own audit passes p0 clean after delete+remint under C43 mint-stamp gate): type v15 current, source pins hash-object match, lane Teamwork builder, distinct aspect LIVE_CAP parallel claim, same objective/pins for noema-R10 pair, held_on empty, priority 10'
   side: ravi
+- pass: 2
+  by: Production
+  at: '2026-12-18T05:55:21+00:00'
+  verdict: flagged
+  note: 'pass2 fallback Production 0054: audit PENDING p1 clean, type v15 current, 4/4 source pins hash-object match, LIVE_CAP=2 real in lane_wake.py:82 with selftests, distinct LIVE_CAP aspect, held_on empty, deps none; FLAGGED pair OPS-LANE-WAKEUP-noema-R10 absent locally and in fresh git FETCH_HEAD 2f67143e (objective and pass1 note claim same objective/pins for pair) so round cannot run two-sided/star until noema copy minted same input or objective corrected'
+  side: ravi
+  pass2_by_fallback: true
 history:
 - 2026-12-18T05:22:38+00:00 PLANNED->PENDING minted
 held_since: ''

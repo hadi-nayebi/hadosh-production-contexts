@@ -1,0 +1,16 @@
+session_id: prod-worker-20261218-0054-a1
+00:54:20 step 1 RUN read OPS-LANE-WAKEUP v15 + previous Production 0050 TLDR/resp
+00:54:20 step 1 EXIT 0 previous resp present, OPS-LANE-RESPOND-noema-R12 DONE
+00:54:25 step 2 RUN git fetch muse/sz-jobs + asks seen/open/lens
+00:54:27 step 2 EXIT 0 FETCH_HEAD 2f67143e, 58 open asks, lens growth
+00:54:40 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0054 --side ravi --run-kind production --claim
+00:54:54 step 3 EXIT 5 no production claimable, CRITIQUE-FALLBACK pass 2 OPS-LANE-WAKEUP-ravi-R10 owed >=30m
+00:55:00 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids OPS-LANE-WAKEUP-ravi-R10
+00:55:01 step 4 EXIT 0 PENDING p1 clean
+00:55:05 step 5 RUN read instance objective/sources/deps + hash-object 4 pins + pair existence local/fresh git + LIVE_CAP grep
+00:55:10 step 5 EXIT 0 4/4 pins match, LIVE_CAP=2 lane_wake.py:82, pair noema-R10 absent both
+00:55:10 DECIDE verdict flagged: pair named in objective/pass1 does not exist, round cannot run two-sided
+00:55:21 step 6 RUN mint_critique.py record OPS-LANE-WAKEUP-ravi-R10 --pass 2 --by Production --side ravi --fallback --verdict flagged
+00:55:21 step 6 EXIT 0 pass2 flagged recorded
+00:55:30 step 7 RUN asks.py add MINT pair-missing
+00:55:30 step 7 EXIT 0 A-660

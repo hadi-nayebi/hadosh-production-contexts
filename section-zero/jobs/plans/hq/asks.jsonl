@@ -4146,3 +4146,7 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-18T05:54:31Z"}
 {"ev": "add", "id": "A-660", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "mint OPS-LANE-WAKEUP-noema-R10 same input/objective/pins as ravi-R10 or correct ravi objective; mint audit must refuse a round naming a pair instance that does not exist", "evidence": "Production 0054 critique pass2 fallback flagged: audit p1 clean 4/4 pins match v15 LIVE_CAP real, but noema-R10 absent locally and fresh git 2f67143e; objective/pass1 claim pair same objective/pins", "concept": "C425", "ts": "2026-12-18T05:55:31Z"}
 {"ev": "add", "id": "A-661", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint OPS-LANE-WAKEUP-noema-R10 same input_sha 9c947e07/pins as ravi-R10 or delete+remint pair; critique pass2 flagged partner absent", "evidence": "Context 0053 lane_wake exit5 critique pass2 OPS-LANE-WAKEUP-ravi-R10 audit PENDING p1 clean pins 4/4, partner absent local+FETCH_HEAD 2f67143ee5, Production recorded flagged pass2 2026-12-18T05:55:21Z, Context record refused already recorded", "concept": "C425", "ts": "2026-12-18T05:55:38Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T05:56:02Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T05:56:02Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T05:56:49Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-18T05:56:50Z"}
