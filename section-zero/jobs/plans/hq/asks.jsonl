@@ -5654,3 +5654,15 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T16:42:15Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T16:42:15Z"}
 {"ev": "add", "id": "A-924", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "truth", "what": "confirm no Noema writer sets priority as string/float; name any that does", "evidence": "LIFECYCLE_GAPS row 46; census 1061 integer priorities; GAPS-1136 gate jobs 712/712", "concept": "C228", "ts": "2026-12-18T16:42:28Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T16:44:45Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-18T16:44:45Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T16:45:03Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-18T16:45:04Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-18T16:45:17Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-18T16:45:18Z"}
+{"ev": "add", "id": "A-925", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Fix PDF-RAISE10 chain_makers mint: Production-1659 (PDF-ASSEMBLE-U8-ravi-REG6, pdf in job_instances dir) resolves to no producer in unit-08, maker check fails both R26 copies by construction; mint gate must run maker check before CLAIMABLE", "evidence": "TestB 1140 PDF-RAISE10-U8-ravi-R26 checks 4/5, maker exit1 chain_makers Production-1659 non-producer, same exit1 on noema-R26", "concept": "C412", "ts": "2026-12-18T16:46:06Z"}
+{"ev": "add", "id": "A-926", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main blocks cite pending worker note 5x this window (SPRINT 11:17, LIAISON 11:19, DEVIATION 11:20, SPRINT 11:34, SPEC-GAP 11:42); cite post-delivery r-id naming job; n-2912..n-2914 unanswered", "evidence": "main chat seq132892/132942/132951/133148/133270 all noema: pending worker note; r-2238..r-2242 sent unnamed in chat; n-2912 11:35 n-2913 11:39 n-2914 11:41 no r-note names them (r-2242 gaps priority)", "concept": "C266", "ts": "2026-12-18T16:46:13Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-18T16:47:56Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-18T16:47:56Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-18T16:48:33Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-18T16:48:34Z"}

@@ -1,0 +1,12 @@
+session_id: prod-worker-20261218-1144-c9
+11:44:58 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + previous 1141 wake/resp
+11:44:58 step 1 EXIT 0 FETCH_HEAD ccef8a4c2b batch 11:43; prev 1141 picked none, resp exit none
+11:45:03 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+11:45:16 step 2 EXIT 0 asks seen/open 167 open oldest A-123; lens allocation
+11:45:16 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1144 --side ravi --run-kind production --claim
+11:45:38 step 3 EXIT 4 NONE claimable; SKIPPED PDF-RAISE10-U8-noema-R26 side noema; resp-debt 3 oldest 0110
+11:45:38 step 4 RUN census production/test lifecycles + R25/R26 status + fresh git file check
+11:46:15 step 4 EXIT 0 production DONE266 HELD37 claimable0 submitted0; test SUBMITTED1 ravi R25 CLAIMED2 CLAIMABLE1 noema R26; fresh ccef8a4c2b has 1136-resp/1138 pair/1141 wake, no 1141-resp
+11:46:15 DECIDE picked none exit4; production caught up, owed stream is own-side review R25 for PART B; no new ask, repeats A-919/A-917
+11:47:28 step 5 RUN python3 plans/context/jobcommit.py TLDR-P1144 "Production 1144 picked none caught up R25 review owed" --files plans/hq/lane_wakeup/Production/20261218-1144.md plans/hq/lane_wakeup/Production/20261218-1144.session.log plans/hq/asks.jsonl --author ravi
+11:47:37 step 5 EXIT 0 QUEUED TLDR-P1144 depth 1; corrected session RUN count to 5 and re-queued

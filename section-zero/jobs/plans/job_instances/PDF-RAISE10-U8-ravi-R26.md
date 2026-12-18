@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U8-ravi-R26
 type_version: 10
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R26 PDF-RAISE10 v10 (accept_output false): second raise on unit-08 raised PDF plans/context/units/unit-08/unit-08-raise10-ravi-r19.pdf (sha256 2c3994ccbec1891c4c42d0f026c461784cbc06c1899721bd2fb15f12713da4af,
   PatrickHand-only, produced by DONE PDF-RAISE10-U8-ravi-R19) honestly by >= min(pdf_raise_min 5, 79 - work) = 5 using consolidation plans/context/units/unit-08/consolidation-raise10-ravi-r19.json (gate
@@ -218,9 +218,19 @@ history:
 - 2026-12-18T16:42:32+00:00 CLAIMABLE->CLAIMED by TestB-1140
 - 2026-12-18T16:45:42+00:00 CLAIMED->RUNNING
 - 2026-12-18T16:45:42+00:00 RUNNING->SUBMITTED output plans/context/units/unit-08/unit-08-raise10-ravi-r26.pdf
+- 2026-12-18T16:47:58+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 held_since: ''
 kill_at: '2026-12-18T17:02:32+00:00'
 seal_output: plans/context/units/unit-08/unit-08-raise10-ravi-r26.pdf
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: raise produced score_rise 5.3 checks 4/5 maker fail finding
+  at: '2026-12-18T16:47:58+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-18T16:47:58+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10

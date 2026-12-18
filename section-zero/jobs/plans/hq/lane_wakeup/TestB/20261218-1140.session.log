@@ -1,0 +1,29 @@
+session_id: testb-worker-20261218-1140-49157-1797612052
+11:41:04 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+11:41:04 step 1 EXIT 0 read wakeup type
+11:41:14 step 2 RUN git fetch repo muse/sz-jobs; asks seen/open/lens
+11:41:18 step 2 EXIT 0 fetched and asks read
+11:41:28 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1140 --side ravi --claim
+11:41:46 step 3 EXIT 4 lane_wake output saved scratch
+11:41:53 step 4 RUN census CLAIMABLE/SUBMITTED/IN_REVIEW/CLAIMED/PENDING + U8 R26 files
+11:41:54 step 4 EXIT 0 census done
+11:42:26 step 5 RUN lane_wake re-poll after remote CLAIMABLE vs local PENDING (A-903 pattern)
+11:42:37 step 5 EXIT 0 re-poll done
+11:42:58 step 6 RUN read instance fills, history files, consolidation, R19 raise
+11:42:58 step 6 EXIT 0 instance read
+11:43:13 step 7 RUN read history 6 files + build_unit_pdf captions handling
+11:43:13 step 7 EXIT 0 history read
+11:43:56 step 8 RUN build captions override + build_unit_pdf REG6
+11:44:03 step 8 EXIT 0 pdf built scratch
+11:44:18 step 9 RUN write target pdf/consolidation/raise/buildlog/submit
+11:44:18 step 9 EXIT 0 targets written rise 5.3
+11:44:25 step 10 RUN 5 deliverable checks verbatim
+11:44:53 step 10 EXIT 0 checks run
+11:45:42 step 11 RUN jobs.py seal PDF-RAISE10-U8-ravi-R26
+11:45:42 step 11 EXIT 0 seal attempted
+11:46:06 step 12 RUN asks add chain_makers mint flaw
+11:46:06 step 12 EXIT 0 ask registered
+11:46:26 step 13 RUN jobcommit TLDR-B1140
+11:46:26 step 13 EXIT 0 jobcommit queued
+11:47:32 step 14 RUN jobcommit TLDR-B1140 text files only
+11:47:34 step 14 EXIT 0 jobcommit text queued
