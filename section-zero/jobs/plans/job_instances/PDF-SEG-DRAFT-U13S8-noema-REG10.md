@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U13S8-noema-REG10
 type_version: 18
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG10 (graduated PDF-SEG-DRAFT re-tested at the current type version v18; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-13 S8 panel P17 (beat B104.6) from DONE PDF-SEG-CONTEXT-U13S8-ravi-PROD and PDF-SEGMENT-U13-ravi-PROD; the only earlier SEG-DRAFT round on unit-13 is U13S5 REG4, never the closing segment. Owed work:
@@ -191,13 +191,17 @@ critique:
   by: ravi-mint-pdf2
   at: '2026-12-17T23:02:59+00:00'
   verdict: clean
-  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): pair input_sha 5c70c4bf identical; source = DONE PDF-SEG-CONTEXT-U13S8-ravi-PROD context_pack + PDF-SEGMENT-U13-ravi-PROD segments.json + unit-13 transcript + standards, git-blob pinned; depends_on = exact producer; only earlier unit-13 draft round U13S5 REG4, this is closing S8; type v18 current; targets side-disjoint; minted_by ravi; accept_output false. Pass 2 owed by noema.'
+  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): pair input_sha 5c70c4bf identical; source = DONE PDF-SEG-CONTEXT-U13S8-ravi-PROD context_pack + PDF-SEGMENT-U13-ravi-PROD
+    segments.json + unit-13 transcript + standards, git-blob pinned; depends_on = exact producer; only earlier unit-13 draft round U13S5 REG4, this is closing S8; type v18 current; targets side-disjoint;
+    minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next2055
   at: '2026-12-18T00:52:22+00:00'
   verdict: clean
-  note: 'pass2 noema targeted: next oldest ravi-minted PENDING pair after SEG-IMAGE U13S3 REG8 in n-2693 (pass1 2026-12-17T23:02:59Z, pri13); pair identical input_sha 5c70c4bf, source pins exact fresh, dep SEG-CONTEXT-U13S8-ravi-PROD DONE fresh, pack header unit-13/S8, segments S8 single panel P17 beat B104.6 equal panel_ids/beat_ids fills, max_panels 1, transcript beat present, aspect single-panel closing segment bank-sentences payoff, targets side-disjoint own-instance folders, type v18, accept_output false, no MISSING; inputs ready'
+  note: 'pass2 noema targeted: next oldest ravi-minted PENDING pair after SEG-IMAGE U13S3 REG8 in n-2693 (pass1 2026-12-17T23:02:59Z, pri13); pair identical input_sha 5c70c4bf, source pins exact fresh,
+    dep SEG-CONTEXT-U13S8-ravi-PROD DONE fresh, pack header unit-13/S8, segments S8 single panel P17 beat B104.6 equal panel_ids/beat_ids fills, max_panels 1, transcript beat present, aspect single-panel
+    closing segment bank-sentences payoff, targets side-disjoint own-instance folders, type v18, accept_output false, no MISSING; inputs ready'
   side: noema
 history:
 - 2026-12-17T23:02:34+00:00 PLANNED->PENDING minted
@@ -205,7 +209,16 @@ history:
 - 2026-12-18T01:26:23+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next2145
 - 2026-12-18T01:26:23+00:00 CLAIMED->RUNNING
 - 2026-12-18T01:26:23+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U13S8-noema-REG10/draft.json
+- 2026-12-18T01:30:33+00:00 SUBMITTED->IN_REVIEW by ravi-TestB-agent
+- 2026-12-18T01:30:33+00:00 IN_REVIEW->DONE
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U13S8-noema-REG10/draft.json
+reviewed_at: '2026-12-18T01:30:33+00:00'
+review_wait_minutes: 4.2
+review:
+  by: ravi-TestB-agent
+  verdict: 'yes'
+  evidence: TestB 2027 cross checks 4/5
+  at: '2026-12-18T01:30:33+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
