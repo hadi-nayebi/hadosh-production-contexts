@@ -97,7 +97,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U9-ravi-REG10
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG10 (graduated PDF-SEGMENT re-tested at the current type version v16; run_kind test, no star, accept_output false, output not accepted into production; a FAIL reopens the
   type as a proposal to Noema). Input: unit-09 locked transcript + compartment; no SEGMENT regression round has ever run on unit-09 (earlier REG rounds: U7 REG1, U6 REG2, U11 REG3, U13 REG4, U12 REG5/REG7,
@@ -127,8 +127,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-1947
+claimed_at: '2026-12-18T00:48:26+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -154,17 +154,25 @@ critique:
   by: ravi-mint-pdf2
   at: '2026-12-17T22:31:21+00:00'
   verdict: clean
-  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read; two engine refusals on the fill fixed before mint: transcript_sha sha256->git blob, resolve unit_json/video_json added): pair input_sha 063ffa24 identical; source = unit-09 compartment + locked transcript + standards, git-blob pinned; no deps (transcript is the input); first SEGMENT regression on unit-09, bilingual carry aspect; type v16 current; targets side-disjoint; minted_by ravi; accept_output false. Pass 2 owed by noema.'
+  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read; two engine refusals on the fill fixed before mint: transcript_sha sha256->git blob, resolve unit_json/video_json added): pair
+    input_sha 063ffa24 identical; source = unit-09 compartment + locked transcript + standards, git-blob pinned; no deps (transcript is the input); first SEGMENT regression on unit-09, bilingual carry aspect;
+    type v16 current; targets side-disjoint; minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next2030
   at: '2026-12-18T00:47:16+00:00'
   verdict: clean
-  note: 'pass2 noema targeted: next oldest ravi-minted PENDING pair in targeted REG7-REG10/R28 scan (pass1 2026-12-17T22:31:21Z, pri11) after SEG-IMAGE U14S1 REG7 in n-2688; pair identical input_sha 063ffa24, 3/3 source pins exact fresh (compartment 74d4ab0e unit.id unit-09, locked transcript c0e02195 beats B083/B084 present, standards 51d0bd76 panels_per_page present), no deps (transcript is the input), first SEGMENT regression on unit-09 bilingual carry aspect B083-B084, type v16 graduated, targets side-disjoint own-instance folders, accept_output false, no MISSING; inputs ready'
+  note: 'pass2 noema targeted: next oldest ravi-minted PENDING pair in targeted REG7-REG10/R28 scan (pass1 2026-12-17T22:31:21Z, pri11) after SEG-IMAGE U14S1 REG7 in n-2688; pair identical input_sha 063ffa24,
+    3/3 source pins exact fresh (compartment 74d4ab0e unit.id unit-09, locked transcript c0e02195 beats B083/B084 present, standards 51d0bd76 panels_per_page present), no deps (transcript is the input),
+    first SEGMENT regression on unit-09 bilingual carry aspect B083-B084, type v16 graduated, targets side-disjoint own-instance folders, accept_output false, no MISSING; inputs ready'
   side: noema
 history:
 - 2026-12-17T22:31:02+00:00 PLANNED->PENDING minted
 - 2026-12-18T00:47:16+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next2030
+- 2026-12-18T00:48:26+00:00 CLAIMABLE->CLAIMED by Context-1947
+skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
+skill_sha: cb0499f58e8d86e1030337f4cad177b80a5e2ec4d7d60a2cf2ece1618efc55bd
+kill_at: '2026-12-18T01:08:26+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments
