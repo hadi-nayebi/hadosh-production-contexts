@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-B0302a",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/TestB/20261218-0302-resp.md",
+   "hq/lane_wakeup/TestB/20261218-0302-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB lane response 0302 accept picked none",
+  "enqueued_at": 1797581067.2179558
+ },
+ {
+  "job_id": "ENG-invalidate-08043721",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-RAISE10-U14-noema-R15.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-RAISE10-U14-noema-R15",
+  "enqueued_at": 1797581077.895096
+ },
+ {
+  "job_id": "TLDR-0305a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-RAISE10.fix.v10.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "RAISE10 U13R14+U14R15 batch flaw: C61 audit verified, 4 PENDING invalidated via engine, no consolidation producer type in catalog (closest PDF-RAISE10/UNIT-PDF), claim lock",
+  "enqueued_at": 1797581095.114846
+ }
+]

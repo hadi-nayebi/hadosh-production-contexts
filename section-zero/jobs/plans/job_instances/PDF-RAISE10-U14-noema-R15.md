@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U14-noema-R15
 type_version: 10
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'Test round R15 PDF-RAISE10 v10 (accept_output false): raise unit-14 V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG6/unit-14.pdf (sha256 33298f2da0710442671c44d558465532db4ad650206354c98e885d04529b2cf9,
   PatrickHand-only) honestly by >= min(pdf_raise_min 5, 79 - work) using consolidation plans/context/units/unit-14/consolidation_v2.json (work 66.0); fresh raw 62.1 (PDF-FRESH-CHECK-U14-ravi-R32 done 0.621)
@@ -189,12 +189,16 @@ critique:
   by: ravi-mint0227
   at: '2026-12-18T07:39:51+00:00'
   verdict: fixed
-  note: 'pass1 mint0227 two iterations: (a) fills checked inputs exist/sha pins match, pair source identical, targets disjoint/absent, priority set, legibility DONE pass fail_count 0 bound sha, work in [floor60,cap79), neighbours pinned, PDF focus; (b) first mint refused unsuffixed RAISE10 deliverable paths, fixed side-suffixed deliverables in all 6 fills before minting; mint_critique audit p0 clean all 6; A-700 U6/U8 substituted: consolidation work 81.35/82.5 at/past cap 79, RAISE10 infeasible (MINTGATE d), minted clean U13/U14 pairs instead, U10 as asked'
+  note: 'pass1 mint0227 two iterations: (a) fills checked inputs exist/sha pins match, pair source identical, targets disjoint/absent, priority set, legibility DONE pass fail_count 0 bound sha, work in
+    [floor60,cap79), neighbours pinned, PDF focus; (b) first mint refused unsuffixed RAISE10 deliverable paths, fixed side-suffixed deliverables in all 6 fills before minting; mint_critique audit p0 clean
+    all 6; A-700 U6/U8 substituted: consolidation work 81.35/82.5 at/past cap 79, RAISE10 infeasible (MINTGATE d), minted clean U13/U14 pairs instead, U10 as asked'
   side: ravi
   fixes:
   - deliverables RAISE10 file/build-log side-suffixed (pair collision C13, mirrors U11/U12 fills)
 history:
 - 2026-12-18T07:39:10+00:00 PLANNED->PENDING minted
+- '2026-12-18T08:04:36+00:00 PENDING->INVALIDATED batch flaw C61/A-708: source consolidation id-less/unit-less, pdf_raise10_check cannot name items, round can only BLOCK; invalidated both copies, remint
+  only on producer-made id+unit consolidation_v3 (r-2153)'
 held_since: ''
 ---
 
