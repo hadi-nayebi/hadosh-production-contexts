@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R14-R2
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R2 OPS-LANE-RESPOND v15 redo of the rejected round on Production wakeup report 20261218-0015 (picked-none shape, accept_output false); aspect: resp-session-log landing (n-2789: resp
   landed, resp.session.log absent fresh, lane-pair/resp_bind exit1) - fresh resp AND resp.session.log both in target_files/may_create_paths, different worker not_by Production-0105; same report/input both
@@ -108,8 +108,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Learning-0147
+claimed_at: '2026-12-18T07:00:30+00:00'
 maker_run: ''
 held_minutes: 0
 done_at: ''
@@ -143,7 +143,9 @@ minted_by: noema
 history:
 - 2026-12-18T06:48:39+00:00 PLANNED->PENDING minted
 - 2026-12-18T06:53:02+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-18T07:00:30+00:00 CLAIMABLE->CLAIMED by Learning-0147
+kill_at: '2026-12-18T07:20:30+00:00'
+claimed_head: a9c8d08b049c3758e9b2017d8d10f6c983ac3804
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
