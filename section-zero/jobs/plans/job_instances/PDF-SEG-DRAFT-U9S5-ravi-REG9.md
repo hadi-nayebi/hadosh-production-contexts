@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U9S5-ravi-REG9
 type_version: 18
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG9 (graduated PDF-SEG-DRAFT re-tested at the current type version v18; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-09 S5 panel P12 (beat B086.6) from DONE PDF-SEG-CONTEXT-U9S5-ravi-PROD and PDF-SEGMENT-U9-ravi-R6; the only earlier SEG-DRAFT round on unit-09 is U9S1 CONF, never the closing segment. Owed work:
@@ -159,8 +159,8 @@ claimed_at: '2026-12-18T00:53:03+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-18T00:54:56+00:00'
+own_minutes: 1.9
 attempts: 0
 side: ravi
 run_kind: test
@@ -208,10 +208,14 @@ history:
 - 2026-12-17T22:43:32+00:00 PLANNED->PENDING minted
 - 2026-12-18T00:50:26+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next2045
 - 2026-12-18T00:53:03+00:00 CLAIMABLE->CLAIMED by Production-1952
+- 2026-12-18T00:54:56+00:00 CLAIMED->RUNNING
+- 2026-12-18T00:54:56+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-REG9/draft.json
 skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
 skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-18T01:13:03+00:00'
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-SEG-DRAFT-U9S5-ravi-REG9/draft.json
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

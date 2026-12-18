@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "CLAIM-TestB-1954",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U13S8-ravi-REG10.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-DRAFT-U13S8-ravi-REG10 by TestB-1954 before work",
+  "enqueued_at": 1797555280.8958795
+ },
+ {
+  "job_id": "ENG-seal-19545672",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U9S5-ravi-REG9.files/submit.md",
+   "job_instances/PDF-SEG-DRAFT-U9S5-ravi-REG9.md",
+   "job_instances/PDF-SEG-DRAFT-U9S5-ravi-REG9/briefs/P12.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U9S5-ravi-REG9/briefs/P12.txt",
+   "job_instances/PDF-SEG-DRAFT-U9S5-ravi-REG9/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-DRAFT-U9S5-ravi-REG9, draft.j, P12.prompt., P12., submit",
+  "enqueued_at": 1797555296.9516118
+ },
+ {
+  "job_id": "SWEEP-1955",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2057.md",
+   "hq/lane_wakeup/Production/20261217-1947-resp.md",
+   "hq/team_ravi/production-20261217-1952__production__1952.md"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
