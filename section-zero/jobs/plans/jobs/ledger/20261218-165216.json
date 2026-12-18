@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "TLDR-B1646",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1646.md",
+   "hq/lane_wakeup/TestB/20261218-1646.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1646 picked-none flagged REG12 critique refused",
+  "enqueued_at": 1797630667.047596
+ },
+ {
+  "job_id": "ENG-review-21511297",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S4-noema-REG18-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-CONTEXT-U11S4-noema-REG18-R",
+  "enqueued_at": 1797630672.9933944
+ },
+ {
+  "job_id": "TLDR-1642x",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S4-noema-REG18-R.md",
+   "job_types/_claims/locks/PDF-SEG-CONTEXT.review.v12.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "cross-review DONE PDF-SEG-CONTEXT-U11S4-noema-REG18-R checks green",
+  "enqueued_at": 1797630689.514037
+ },
+ {
+  "job_id": "SWEEP-1652",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-1650__context__1650.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

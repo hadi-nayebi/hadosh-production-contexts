@@ -6381,3 +6381,5 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-18T21:46:58Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-18T21:47:32Z"}
 {"ev": "add", "id": "A-1014", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Delete+remint flawed PDF-PANEL-IMAGE-U6S1P1 REG12 pair with sha256-form standards_sha/composition_ref_sha pins and a mint gate refusing git-oid pins; never hand-repair, stop re-offering critique pass1 on the flagged pair", "evidence": "TestB 1646 lane_wake exit5 offered critique pass1 noema-REG12; records pass1 clean x2, pass2 flagged noema 21:39Z, pass1 flagged Context 21:46Z; audit labels p4 clean; standards_sha minted 02ed877b55a3 vs sha256sum STANDARDS f7d817700202, composition_ref_sha 263ee3875354 git oid not sha256 a2e3b6094c6b; lifecycle still PENDING", "concept": "C441", "ts": "2026-12-18T21:50:05Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-18T21:52:03Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-18T21:52:03Z"}
