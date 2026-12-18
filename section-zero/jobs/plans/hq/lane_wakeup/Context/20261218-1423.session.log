@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261218-1423-29fa572e
+14:23:41 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short=10 FETCH_HEAD; read prev 1420 TLDR
+14:23:42 step 1 EXIT 0 fetch_exit:0 8f4faa95e4  prev1420 picked-none resp-debt noted
+14:23:47 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1423 --side ravi --claim
+14:23:58 step 2 EXIT 0 lane_wake output in scratch ctx1423-lane.txt
+14:24:24 step 3 RUN rerun 5 deliverable checks for PDF-PANEL-IMAGE-U6S1P1-noema-REG11 + view plate + partner compare
+14:24:30 step 3 EXIT 0 checks rerun see stdout
+14:25:34 step 4 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+14:25:34 step 4 EXIT 0 asks output scratch
+14:26:16 step 5 RUN write TLDR 20261218-1423.md (critique x2: shape/stamps/commit/findings; evidence vs brief D41)
+14:26:16 DECIDE support cross-review yes in actions, F3 elaboration not D41 forbidden trait, worker does not stamp
+14:26:16 step 5 EXIT 0 TLDR written review pick
+14:26:25 step 6 RUN python3 plans/context/jobcommit.py TLDR-1423 Context-1423-wakeup --files TLDR+log+asks --author ravi
+14:26:25 step 6 EXIT 0 jobcommit TLDR-1423

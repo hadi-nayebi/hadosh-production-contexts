@@ -1,0 +1,49 @@
+session_id: testb-worker-20261218-1422-df9b99c7
+14:23:09 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -3 FETCH_HEAD
+14:23:12 step 1 EXIT 0 43e4b4f1e3 n-2959 pipeline execute PANEL-IMAGE U6S1P1-noema-REG11 SUBMITTED answering r-2262
+14:23:15 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1422 --side ravi --claim
+14:23:28 step 2 EXIT 0 WORKER: do NOT stamp. Read the deliverables against the type's steps and the pinned input, rerun its deliverable checks, and write findings (each with its command) into your TLDR under `picked: PDF-PA
+14:23:40 step 3 RUN ls -la plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11* 2>&1; ls -la plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11/ plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11.files/ 2>&1; head -80 plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11.md
+14:23:40 step 3 EXIT 0 - counted_overlays
+14:23:45 step 4 RUN grep -E '^(lifecycle|claimed_by|claimed_at|instance_id|type_version|ref_kind|composition_ref|composition_ref_sha|plate_file|image_file|provenance_file|draft_file|prompt_file|brief_file|panel_id|width|height|style_category|counted_overlays|source|target_files):' -A3 plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11.md | head -80; echo ---SUBMIT---; cat plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11.files/submit.md; echo ---PROV---; cat plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11/P1.provenance.txt; echo ---SHA---; sha256sum plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11/P1-plate.png plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11/P1.png
+14:23:45 step 4 EXIT 0 e41e45cec565f61c27a22f6ad376be13893cda050015727c3334adf73e04d347  plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11/P1.png
+14:23:50 step 5 RUN python3 - <<'PY'
+import yaml,re
+t=open('plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11.md').read()
+fm=t.split('---')[1]
+d=yaml.safe_load(fm)
+for i,dl in enumerate(d.get('deliverables') or []):
+    print(i, dl.get('kind'), dl.get('path'))
+    print(' check:', str(dl.get('check'))[:600])
+print('brief/prompt source shas', d.get('source'))
+PY
+14:23:50 step 5 EXIT 0 brief/prompt source shas [{'path': 'plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/draft.json', 'sha': 'b647dcbb2bdd527fc51b59309afed718509686d5'}, {'path': 'plans/job_instances/PDF-SEG-DRAFT-U6S1-r
+14:23:56 step 6 RUN python3 - <<'PY'
+import yaml,subprocess
+t=open('plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG11.md').read()
+d=yaml.safe_load(t.split('---')[1])
+for i,dl in enumerate(d['deliverables']):
+    p=subprocess.run(dl['check'],shell=True,capture_output=True,text=True)
+    print(i,dl['kind'],'exit',p.returncode,(p.stdout+p.stderr).strip()[:300])
+PY
+14:24:04 step 6 EXIT 0 4 hq_note exit 0 note: PASS
+14:24:15 step 7 RUN cat plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.txt; echo ---PROMPT---; cat plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.prompt.txt; echo ---PARTNER---; grep -E '^(lifecycle|claimed_by):' plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11.md; cat plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11.files/submit.md 2>/dev/null; sha256sum plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/P1-plate.png 2>/dev/null
+14:24:15 step 7 EXIT 0 ca88949cbafb059db0888c6cbfaa7e3ade09382ef3559f8c894de5ea9f6d1967  plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG11/P1-plate.png
+14:24:36 step 8 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr | head -40; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+14:24:36 step 8 EXIT 0 BrokenPipeError: [Errno 32] Broken pipe
+14:24:46 step 9 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next; python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb-1422-asks.txt; wc -l ~/workspace/scratch/testb-1422-asks.txt; grep -E 'A-921|A-37 ' ~/workspace/scratch/testb-1422-asks.txt | head -5
+14:24:46 step 9 EXIT 0 🔴 REPEATED A-921 MINT · Mint ravi-side claimable PDF-chain test work for TestB or route UNIT-PDF mint-on-empty entries to a lane that fits · evidence: TestB 1136 lane_wake exit4 NONE claimable, 5 UNIT
+14:25:12 DECIDE verdict evidence no on composition only: checks/provenance pass, plate adds second bright origin/projection grid vs brief one origin; agent stamps
+14:25:12 step 10 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind LANE --resp truth --concept C314 --what 'Pin PDF-PANEL-IMAGE map panels to exactly one origin: forbid second projection point, floor grid and dotted arcs when brief says three plain axes meeting at one origin' --evidence 'TestB 1422 cross-review PDF-PANEL-IMAGE-U6S1P1-noema-REG11 checks 5/5 seam 0.372 inset 0.271 lettering 0, viewed plate second bright origin mid-bottom with vertical to cutter, dashed projections, grid plane and dotted arcs; partner ravi-REG11 same input claims exactly three axes one origin'
+14:25:12 step 10 EXIT 0 A-978
+14:25:32 step 11 RUN python3 -c "
+import re
+t=open('plans/hq/lane_wakeup/TestB/20261218-1422.md').read(); L=t.splitlines()
+for p in ('picked','stamps','checks','commit','findings','session','history_read','actions','worker_session'):
+    print(p, sum(1 for x in L if re.match(r'^'+p+r':',x)))
+print(L[0])
+print('actions numbered', [x[:2] for x in L if re.match(r'^[12]\. ',x)])
+"; cat plans/hq/lane_wakeup/TestB/20261218-1422.session.log
+14:25:32 step 11 EXIT 0 "; cat plans/hq/lane_wakeup/TestB/20261218-1422.session.log
+14:25:37 step 12 RUN python3 plans/context/jobcommit.py TLDR-B1422 'TestB 1422 cross-review PDF-PANEL-IMAGE-U6S1P1-noema-REG11 checks 5/5 verdict evidence no composition second origin' --files plans/hq/lane_wakeup/TestB/20261218-1422.md plans/hq/lane_wakeup/TestB/20261218-1422.session.log plans/hq/asks.jsonl --author ravi
+14:25:37 step 12 EXIT 0 2026-12-18 14:25:37 QUEUED TLDR-B1422 catalog/done (rowless): TestB 1422 cross-review PDF-PANEL-IMAGE-U6S1P1-noema-REG11 checks 5/5 verdict evidence no composition second origin (3 files, depth 6)

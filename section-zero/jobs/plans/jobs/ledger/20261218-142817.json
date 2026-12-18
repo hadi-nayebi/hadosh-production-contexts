@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "TLDR-B1422",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1422.md",
+   "hq/lane_wakeup/TestB/20261218-1422.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 72,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1422 cross-review PDF-PANEL-IMAGE-U6S1P1-noema-REG11 checks 5/5 verdict evidence no composition second origin",
+  "enqueued_at": 1797621937.7550464
+ },
+ {
+  "job_id": "TLDR-1423",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1423.md",
+   "hq/lane_wakeup/Context/20261218-1423.session.log",
+   "hq/lane_wakeup/TestB/20261218-1422-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1422-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context-1423-wakeup"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1422 blocked",
+  "enqueued_at": 1797621985.611116
+ },
+ {
+  "job_id": "SWEEP-1428",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1423-resp.md",
+   "hq/team_ravi/context-20261218-1425__context__1425.md",
+   "hq/team_ravi/production-20261218-1425__production__1425.md"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
