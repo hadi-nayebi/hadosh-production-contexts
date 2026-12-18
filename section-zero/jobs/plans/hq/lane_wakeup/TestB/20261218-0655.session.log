@@ -1,0 +1,24 @@
+session_id: testb-worker-202612180655-64fb9e81
+06:56:19 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+06:56:21 step 1 EXIT 0 99438e4fc0 batch 06:56:07: 9 jobs (+908 -0 lines, 31 files)
+06:56:26 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr | head -20; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+06:56:27 step 2 EXIT 0 seen
+06:56:32 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb-0655-asks.txt; wc -l ~/workspace/scratch/testb-0655-asks.txt; tail -3 ~/workspace/scratch/testb-0655-asks.txt
+06:56:32 step 3 EXIT 0 100 /home/hatch/workspace/scratch/testb-0655-asks.txt
+06:56:35 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0655 --side ravi --claim
+06:56:47 step 4 EXIT 3 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+06:56:52 step 5 RUN python3 -c "
+import glob,re,collections
+c=collections.Counter();rows=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read(); m=re.search(r'^lifecycle:\s*(\S+)',t,re.M)
+ if m and m.group(1) in ('SUBMITTED','IN_REVIEW'):
+  c[m.group(1)]+=1; rows.append((f,m.group(1)))
+print(dict(c),'total',len(rows)); print(rows[:20])
+"; ls plans/hq/lane_wakeup/TestB/20261218-0646* plans/hq/lane_wakeup/TestB/20261218-0652* 2>/dev/null
+06:56:53 step 5 EXIT 0 {} total 0
+06:57:16 DECIDE picked none exit3, no owed review (0 SUBMITTED/IN_REVIEW), repeat A-720/A-37 not reminted as new ask
+06:57:16 step 6 RUN python3 -c 'import re; t=open("plans/hq/lane_wakeup/TestB/20261218-0655.md").read(); L=t.splitlines(); assert L[0]=="[WAKEUP · TestB · MINIMAL] 0655"; assert sum(1 for x in L if x.startswith("picked: none"))==1; assert "claimed none · submitted none" in t; assert "checks: 1/1 exit 0" in t; assert "commit: queued TLDR-B0655" in t; print("bound-line check OK")'
+06:57:16 step 6 EXIT 0 bound-line check OK
+06:57:21 step 7 RUN python3 plans/context/jobcommit.py TLDR-B0655 'TestB wakeup picked none' --files plans/hq/lane_wakeup/TestB/20261218-0655.md plans/hq/lane_wakeup/TestB/20261218-0655.session.log --author ravi
+06:57:24 step 7 EXIT 0 2026-12-18 06:57:24 QUEUED TLDR-B0655 report/done: TestB wakeup picked none (3 files, depth 2)
