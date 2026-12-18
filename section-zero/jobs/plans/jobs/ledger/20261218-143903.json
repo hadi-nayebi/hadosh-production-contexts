@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "TLDR-B1434",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1434.md",
+   "hq/lane_wakeup/TestB/20261218-1434.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1434 picked none exit4",
+  "enqueued_at": 1797622580.661274
+ },
+ {
+  "job_id": "TLDR-1435",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1434-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1434-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1434 accept",
+  "enqueued_at": 1797622605.279212
+ },
+ {
+  "job_id": "ENG-critique-14380095",
+  "author": "noema",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R16.md"
+  ],
+  "deletes": [],
+  "lines_added": 190,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: OPS-LANE-RESPOND-noema-R16",
+  "enqueued_at": 1797622681.0693045
+ },
+ {
+  "job_id": "SWEEP-1439",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1432-resp.md",
+   "hq/team_ravi/context-20261218-1435-2__context__1435.md",
+   "hq/team_ravi/production-20261218-1436__production__1436.md",
+   "hq/team_ravi/testb-20261218-1436__testb__1436.md"
+  ],
+  "deletes": [],
+  "lines_added": 55,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
