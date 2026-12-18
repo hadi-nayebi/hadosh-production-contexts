@@ -1,0 +1,15 @@
+session_id: 003e5667-016c-44f2-8ca8-94721f5a137b
+20:55:42 step 1 RUN date; git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v15 + prev TLDR 2051 (no resp yet)
+20:55:50 step 1 EXIT 0 fresh head 0d2e776cf batch 20:55:05
+20:55:50 step 2 RUN asks seen/open/lens --job sz-testb-lane-tldr
+20:55:57 step 2 EXIT 0 67 open asks repeated, lens production
+20:55:57 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2055 --side ravi --claim
+20:56:24 step 3 EXIT 5 CRITIQUE PDF-PANEL-IMAGE-U4S1P2-noema-CAL pass 3, resp-debt 2, blocked own 4
+20:56:24 step 4 RUN mint_critique audit PDF-PANEL-IMAGE-U4S1P2-noema-CAL; read instance fm
+20:57:30 step 4 EXIT 0 audit C3/C9/C46 flagged; partner ravi-CAL DONE v8 diff inputs; pass1+2 already flagged same; IN_REVIEW ravi 3, SUBMITTED noema 1
+20:57:30 DECIDE verdict flagged pass3, leave flag: invalidate/remint is mint owner, worker must not hand-fix; repeat flag = production finding
+20:57:30 step 5 RUN jobs.py critique PDF-PANEL-IMAGE-U4S1P2-noema-CAL --pass 3 --by TestB --side ravi --verdict flagged
+20:58:23 step 5 EXIT 0 critique pass3 flagged recorded ENG-critique-20573054 queued
+20:58:23 step 6 RUN write TLDR 20261217-2055.md with warn/lens/asks
+20:58:35 step 6 EXIT 0 TLDR written, 67 open asks on warn line
+20:58:35 step 7 RUN jobcommit TLDR-B2055 --files TLDR session.log asks.jsonl if changed --author ravi

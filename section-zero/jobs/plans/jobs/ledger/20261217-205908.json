@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-2049e",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2073.lock",
+   "hq/inbox_ravi/r-2073.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 2049 note r-2073 pass2 request + side_review finding",
+  "enqueued_at": 1797559093.7528014
+ },
+ {
+  "job_id": "CLAIM-Reviews-2058",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U6-noema-REG6-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-ASSEMBLE-U6-noema-REG6-R by Reviews-2058 before work",
+  "enqueued_at": 1797559107.7040262
+ },
+ {
+  "job_id": "TLDR-B2055",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-2055.md",
+   "hq/lane_wakeup/TestB/20261217-2055.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "critique PANEL-IMAGE U4S1P2 CAL pass3 flagged",
+  "enqueued_at": 1797559116.4702723
+ }
+]

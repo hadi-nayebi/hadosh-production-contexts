@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U6-noema-REG6-R
 type_version: 15
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REG6 PDF-ASSEMBLE v15 blindness re-render of unit-06 (noema side, accept_output false): re-assemble the exact input of PDF-ASSEMBLE-U6-ravi-REG3 (same segments_file, pages_files, score_source_json
   pin, caption_font PatrickHand-Regular V44) plus the raised captions of PDF-RAISE10-U6-ravi-R5 (plans/job_instances/PDF-RAISE10-U6-ravi-R5.files/captions.json, sha256 f11ab7a7c528043630da999f05cd96617335bec6532b793bdf2bf8fb4c257b68,
@@ -235,6 +235,14 @@ attempt_history:
   cause: caption text stripped 10 move notes vs pinned captions.json A-539
 history:
 - 2026-12-18T00:40:54+00:00 PLANNED->PENDING redo of PDF-ASSEMBLE-U6-noema-REG6
+- 2026-12-18T00:41:36+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-18T01:58:27+00:00 CLAIMABLE->CLAIMED by Reviews-2058
+claimed_by: Reviews-2058
+claimed_at: '2026-12-18T01:58:27+00:00'
+kill_at: '2026-12-18T02:18:27+00:00'
+skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
+skill_sha: 9cd0b787182ef8a1af8e82046ef35126b7daff933b03bf45d684bb256e474e30
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
