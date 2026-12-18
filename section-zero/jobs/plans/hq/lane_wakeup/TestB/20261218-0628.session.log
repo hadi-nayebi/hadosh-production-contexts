@@ -1,0 +1,13 @@
+session_id: testb-f2b33ba040d9-worker
+06:29:04 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; read prev 0625 TLDR/resp presence
+06:29:10 step 1 EXIT 0 fetch ok head 9cef04f977 prev 0625 resp present
+06:29:15 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0628 --side ravi --claim
+06:29:39 step 2 EXIT 0 REVIEW OPS-LANE-RESPOND-noema-R7-R deadline-reassigned fallback, own side review yes IN_REVIEW, no build claim, 5 UNIT-PDF mint-on-empty lead-only
+06:29:39 step 3 RUN read instance fm + deliverable resp + partner existence
+06:29:56 step 3 EXIT 0 deliverable check verbatim exit 0 (5 subchecks); fm IN_REVIEW Production-0544 side_review yes noema-pipeline-next0485; partner ravi-R7 DONE identical accept/pass/lesson none
+06:29:56 step 4 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+06:30:07 step 4 EXIT 0 asks 99 open oldest A-37 age 457 runs/2120m repeats A-720/A-752/A-788/A-790; lens growth
+DECIDE verdict-yes on content now stampable: side_review yes IN_REVIEW landed (noema-pipeline-next0485), worker does not stamp, agent stamps fallback review this wake
+06:30:25 step 5 RUN write TLDR 20261218-0628.md
+06:30:25 step 5 EXIT 0 TLDR written checks 5/5
+06:30:25 step 6 RUN python3 plans/context/jobcommit.py TLDR-B0628 --files TLDR+sessionlog --author ravi

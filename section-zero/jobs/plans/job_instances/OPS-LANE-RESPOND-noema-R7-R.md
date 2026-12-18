@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R7-R
 type_version: 15
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R7 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered Context R4 wakeup report (Ravi primary lane, near-empty queue pick), never responded to (report plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R4.md,
   produced by OPS-LANE-WAKEUP-ravi-R4); response judged against git. Same report both sides. Minted per Hadi 2026-12-17 12:48/13:06 100-job order.'
@@ -161,6 +161,7 @@ history:
     bound; submit checks run-checks/resp_bind/side_review exit 0 claimed
 - '2026-12-18T11:29:26+00:00 IN_REVIEW->IN_REVIEW review reassigned ravi-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-18T10:51:16+00:00, age 38m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-18T11:30:50+00:00 IN_REVIEW->DONE
 claimed_by: Production-0544
 claimed_at: '2026-12-18T10:46:12+00:00'
 kill_at: '2026-12-18T11:06:12+00:00'
@@ -186,6 +187,14 @@ reassigned_from: ravi-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-18T10:51:16+00:00, age 38m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-18T11:29:26+00:00'
+reviewed_at: '2026-12-18T11:30:50+00:00'
+reviewed_by_fallback: testb after ?m deadline
+review_wait_minutes: 39.6
+review:
+  by: ravi-TestB-agent
+  verdict: 'yes'
+  evidence: 'TestB 0628: checks 5/5 exit 0, side_review yes IN_REVIEW'
+  at: '2026-12-18T11:30:50+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
