@@ -27,8 +27,8 @@
       "why": "LAYER-B056-2 main assets: held 13-arrow fan end-on round the shared origin, the pose the cut's look-back settles in (B056.md EVENTS CTX-C-B056, cut 366.9-370.9; notes.py:19 shot 51 registered projection around the mean); copies of b057-fan rays/origin so B057 inherits it unchanged (b056-060.style.md rule 1)"
      },
      {
-      "layer": "skel-cap-b056",
-      "why": "skeleton caption card on top of void+fan (placeholder, review only; final render has no burned captions)"
+      "layer": "vb-keyframes",
+      "why": "VIDEO BUILD BEAT-B056 (W3, 2026-12-19; W15 seam fix): beat container = accepted-PDF keyframe stills with camera motion/dissolves timed to the words (beat.visual.nodes); opens on B055's last frame (P135 f2 carry, reused asset) and swings past the tips to P114 on 'Now look back', matched-origin settle to P141 pose on 'As the shafts line up', ghost print arriving through 'comes back into view'; opaque, drawn over the legacy fragment picture"
      }
     ],
     "camera": {
@@ -40,30 +40,432 @@
        ],
        "pose": "look-back-off-axis",
        "off_axis_deg": 38,
-       "why": "LAYER-B056-3 (row 3213) camera: opens just past the tips beside the white average arrow looking back down it toward the local origin, about 38 degrees off axis so every head reads as a cone (approved Unit 5 v7 P26/P114 TARGET, beat-local 0.1-3.3s); one continuous settle toward the axis from here, never broken into parts. Declaration only: b056-fan is still end-on 2D paths, the true 3D look-back picture is owned by rows 41731/30225 (parked AUDIO-BASE-100), so no node/timing/picture change in this row",
+       "why": "LAYER-B056-3 camera, W15 seam fix (RV-B2 major): B056 opens on B055's exact last frame (P135 f2, close on the tips, boatness glow steady - 'the glow stays into B056'), held through the lead-in, then ONE continuous swing past the tips on 'Now look back' (0.25-1.34 s, landed on 'back') into the P114 look-back: camera just past the tips beside the white average arrow looking back down it toward the local origin, about 38 degrees off axis so every head reads as a cone (approved Unit 5 v7 P114 TARGET); the boatness glow fades as the P114 marker (the only glow in frame) emerges from it. Then slow push toward the marker through 'toward the local origin'.",
        "src": "plans/context/B056.md unit_pdf_apply P26/P114 + plans/context/units/unit-05/VISUAL_NARRATION_v6d.md P114 (38deg off axis, settles toward axis)"
       },
       {
        "at": [
         "@B056",
-        3.4
+        4.95
        ],
        "pose": "settled-near-axis",
        "off_axis_deg": 9,
        "ease": "easeInOutSine",
        "hold": true,
-       "why": "settle lands as the second sentence starts ('As the shafts line up'): shafts lined up head-on, thirteen tips spread in the second photograph's arrangement, camera about 9 degrees off axis (P27 built on-axis; P141 TARGET 9deg refinement, beat-local 3.4-8.4s), then held unbroken to beat end so B057 inherits the held fan (camera locked B057-B060, b056-060.style.md fan row). Beat-local offsets only, no absolute film second",
+       "why": "settle toward the axis runs on 'As the shafts line up' (4.00-4.95 s, landed on 'up,'): P114 marker and P141 origin are matched to the same screen point while the fan foreshortens head-on, thirteen tips spread in the second photograph's arrangement, camera about 9 degrees off axis (P141 TARGET); then held unbroken to beat end so B057 inherits the held fan (camera locked B057-B060). Beat-local offsets only, no absolute film second",
        "src": "plans/context/B056.md unit_pdf_apply P27/P141 + plans/context/b056-060.style.md fan row (camera locked B057-B060)"
       }
      ]
-    }
+    },
+    "nodes": [
+     {
+      "id": "vb-b056-bg",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       8.435
+      ],
+      "style": {
+       "background": "#0a0b0e"
+      },
+      "src": "plans/context/units/unit-05-APPROVED-v7.pdf#P114,P141",
+      "why": "opaque void backing for the beat container (computer void colour of the U5/U6 panels), so nothing of the legacy fragment picture shows through cross-dissolves"
+     },
+     {
+      "id": "vb-b056-k1-P114",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       5.1
+      ],
+      "why": "U5 P114 TARGET, arrived at by the seam swing (W15): under the opaque B055 carry at 0, its marker offset onto the boatness glow (x+130,y-55, scale 1.15); on 'Now look back' 0.25-1.34 the carry expands past camera and fades while P114 settles to exact panel framing (scale 1, x/y 0) landed on 'back' 1.34 - looking back from beyond the tips, marker the only glow; then slow push toward the local origin marker (scale 1->1.06 about it) through 'toward the local origin' (to 3.9), and the matched-origin settle 4.0-4.95 (scale ->1.13, x/y ->-24 so its marker lands on the P141 origin point 640,353) under the incoming head-on fan",
+      "tracks": {
+       "scale": [
+        [
+         0,
+         1.15
+        ],
+        [
+         0.25,
+         1.15,
+         "hold"
+        ],
+        [
+         1.34,
+         1.0,
+         "smooth"
+        ],
+        [
+         3.9,
+         1.06,
+         "linear"
+        ],
+        [
+         4.95,
+         1.13,
+         "smooth"
+        ]
+       ],
+       "x": [
+        [
+         0,
+         130
+        ],
+        [
+         0.25,
+         130,
+         "hold"
+        ],
+        [
+         1.34,
+         0,
+         "smooth"
+        ],
+        [
+         4.0,
+         0,
+         "hold"
+        ],
+        [
+         4.95,
+         -24,
+         "smooth"
+        ]
+       ],
+       "y": [
+        [
+         0,
+         -55
+        ],
+        [
+         0.25,
+         -55,
+         "hold"
+        ],
+        [
+         1.34,
+         0,
+         "smooth"
+        ],
+        [
+         4.0,
+         0,
+         "hold"
+        ],
+        [
+         4.95,
+         -24,
+         "smooth"
+        ]
+       ]
+      },
+      "origin": [
+       0.519,
+       0.523
+      ],
+      "src": "plans/context/units/unit-05-APPROVED-v7.pdf#P114",
+      "style": {
+       "overflow": "hidden"
+      },
+      "children": [
+       {
+        "id": "vb-b056-k1-P114--u05-p114-plate",
+        "type": "image",
+        "asset": "u05-p114-plate",
+        "box": [
+         -10.0,
+         -8.0,
+         1299.2,
+         730.8
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P114 (page 29) :: asset line u05-p114-plate (REUSED, review-pass)"
+       }
+      ],
+      "w27_swap": {
+       "was_asset": "vb-u5-P114",
+       "layers": [
+        "u05-p114-plate"
+       ],
+       "fit": {
+        "scale": 1.015,
+        "offset": [
+         -10.0,
+         -8.0
+        ]
+       },
+       "composite_mean_vs_old": 2.193,
+       "by": "W27 2026-12-19 (asset-line swap; timing/tracks/origin/box unchanged)"
+      }
+     },
+     {
+      "id": "vb-b056-k0-carry-P135f2",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "origin": [
+       0.73,
+       0.37
+      ],
+      "time": [
+       0,
+       1.34
+      ],
+      "why": "SEAM CARRY (W15, RV-B2 major): B055's exact last frame (P135 f2 close on the tips, boatness tag steady glow, scale 1.02 origin 0.73/0.37 = b055-k8 end state) held through the lead-in to 'Now' 0.25, then the camera swings past the tips on 'Now look back' 0.25-1.34: frame expands about the tag (scale ->1.42) and drifts left/down (x->-90,y->+35) as the tips pass camera, glow fading out (opacity 1->0.72 by 'look' 0.80 ->0 on 'back' 1.34) into P114's marker - one continuous move, no cut (P135 f2 'the glow stays into B056'; P114 'looking back from beyond the tips')",
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         0.25,
+         1,
+         "hold"
+        ],
+        [
+         0.8,
+         0.72,
+         "smooth"
+        ],
+        [
+         1.34,
+         0,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         0,
+         1.02
+        ],
+        [
+         0.25,
+         1.022,
+         "linear"
+        ],
+        [
+         1.34,
+         1.42,
+         "smooth"
+        ]
+       ],
+       "x": [
+        [
+         0,
+         0
+        ],
+        [
+         0.25,
+         0,
+         "hold"
+        ],
+        [
+         1.34,
+         -90,
+         "smooth"
+        ]
+       ],
+       "y": [
+        [
+         0,
+         0
+        ],
+        [
+         0.25,
+         0,
+         "hold"
+        ],
+        [
+         1.34,
+         35,
+         "smooth"
+        ]
+       ]
+      },
+      "src": "plans/context/units/unit-05-APPROVED-v7.pdf#P135 frame 2 (PDF p28), reused B055 still assets/unit-05/b055-k8.jpg",
+      "children": [
+       {
+        "id": "vb-b056-k0-carry-P135f2--u05-p135-plate",
+        "type": "image",
+        "asset": "u05-p135-plate",
+        "box": [
+         -266.0,
+         -84.0,
+         1564.8,
+         880.2
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P135 (page 28) :: asset line u05-p135-plate (REUSED, review-pass)"
+       },
+       {
+        "id": "vb-b056-k0-carry-P135f2--u05-p135-f2-overlay",
+        "type": "image",
+        "asset": "u05-p135-f2-overlay",
+        "box": [
+         -266.0,
+         -84.0,
+         1564.8,
+         880.2
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P135 (page 28) — P135 frame 2 :: asset line u05-p135-f2-overlay (NEW, review-pass)"
+       }
+      ],
+      "w27_swap": {
+       "was_asset": "vb-u5-b055-k8",
+       "layers": [
+        "u05-p135-plate",
+        "u05-p135-f2-overlay"
+       ],
+       "fit": {
+        "scale": 1.2225,
+        "offset": [
+         -266.0,
+         -84.0
+        ],
+        "note": "same fit as B055 b055-k8 (u5-b055-k8) so the B055->B056 seam stays one frame"
+       },
+       "composite_mean_vs_old": 3.629,
+       "by": "W27 2026-12-19 (asset-line swap; timing/tracks/origin/box unchanged)"
+      },
+      "style": {
+       "overflow": "hidden"
+      }
+     },
+     {
+      "id": "vb-b056-k2-P141bare",
+      "type": "image",
+      "asset": "vb-u6-P1f2",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.0,
+       8.435
+      ],
+      "why": "P141 pose without the ghost print, settled into on 'As the shafts line up' (4.00-4.95, landed on 'up,'): matched-origin camera settle (W15 minor fix) - P114's marker is tracked onto this fan's origin point (640,353) while this still eases scale 1.10->1.0 about that origin and fades in, so the shafts foreshorten head-on round the local origin instead of a plain dissolve; held to beat end under the ghost print",
+      "tracks": {
+       "opacity": [
+        [
+         4.0,
+         0
+        ],
+        [
+         4.95,
+         1,
+         "smooth"
+        ]
+       ],
+       "scale": [
+        [
+         4.0,
+         1.1
+        ],
+        [
+         4.95,
+         1.0,
+         "smooth"
+        ]
+       ]
+      },
+      "origin": [
+       0.5,
+       0.49
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P1 frame 2 (from plans/context/units/unit-05-APPROVED-v7.pdf#P141)"
+     },
+     {
+      "id": "vb-b056-k3-P141",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       5.49,
+       8.435
+      ],
+      "why": "U5 P141 TARGET: the second photograph's pattern (ghost print at 20%) comes back into view through the line itself (W15 minor fix): fades in from 'pattern' 5.49 (0.30 by 'photograph' 6.40) to full only on 'view.' 7.91, so it is at full strength ~0.5 s to the beat end plus B057's U6 P1 fade-out 0.2-0.9 - about one second at strength per P141 ('roughly one second and then out'), not ~3 s; end frame still = exact first frame of Unit 6 (U6 v16 P1 frame 1), so the B056->B057 carry is unbroken",
+      "tracks": {
+       "opacity": [
+        [
+         5.49,
+         0
+        ],
+        [
+         6.4,
+         0.3,
+         "smooth"
+        ],
+        [
+         7.91,
+         1,
+         "smooth"
+        ]
+       ]
+      },
+      "src": "plans/context/units/unit-05-APPROVED-v7.pdf#P141",
+      "style": {
+       "overflow": "hidden"
+      },
+      "children": [
+       {
+        "id": "vb-b056-k3-P141--u05-p141-plate-native1280",
+        "type": "image",
+        "asset": "u05-p141-plate-native1280",
+        "box": [
+         -4.0,
+         -6.0,
+         1289.6,
+         725.4
+        ],
+        "src": "plans/context/units/unit-05-APPROVED-v7.pdf :: U5 v7 P141 (page 30) :: asset line u05-p141-plate-native1280 (NEW, review-pass)"
+       }
+      ],
+      "w27_swap": {
+       "was_asset": "vb-u5-P141",
+       "layers": [
+        "u05-p141-plate-native1280"
+       ],
+       "fit": {
+        "scale": 1.0075,
+        "offset": [
+         -4.0,
+         -6.0
+        ]
+       },
+       "composite_mean_vs_old": 1.65,
+       "by": "W27 2026-12-19 (asset-line swap; timing/tracks/origin/box unchanged)"
+      }
+     }
+    ]
    },
    "skeleton": {
     "job": "SKEL-B056",
     "context": "plans/context/B056.md",
     "plan_ready": "no",
-    "maturity": "skeleton",
-    "next": "LAYER-B056-1..5 (background/space, main assets, camera, pulses, pace check)"
+    "maturity": "built",
+    "next": "LAYER-B056-1..5 (background/space, main assets, camera, pulses, pace check)",
+    "built_by": "BEAT-B056 (video build W3); seam/settle/ghost fix W15 2026-12-19 (RV-B2)"
    },
    "timing": {
     "src": [
@@ -91,8 +493,269 @@
       "why": "13-arrow fan + houseboat/cutter chips + size/age/speed cues on live speech words (LAYER-B057-PICTURE)"
      },
      {
-      "layer": "skel-cap-b057",
-      "why": "skeleton caption card (placeholder, transparent over picture)"
+      "layer": "vb-keyframes",
+      "why": "VIDEO BUILD BEAT-B057 (W3, 2026-12-19): beat container = accepted-PDF keyframe stills with camera motion/dissolves timed to the words (beat.visual.nodes); opaque, drawn over the legacy fragment picture"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "vb-b057-bg",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       5.729
+      ],
+      "style": {
+       "background": "#0a0b0e"
+      },
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) (panel void colour)",
+      "why": "opaque void backing for the beat container (computer void colour of the U5/U6 panels), so nothing of the legacy fragment picture shows through cross-dissolves"
+     },
+     {
+      "id": "vb-b057-k1-P141",
+      "type": "image",
+      "asset": "vb-u5-P141",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       1.0
+      ],
+      "why": "U6 v16 P1 frame 1 = U5 P141, the frame B056 ended on (no cut)",
+      "src": "plans/context/units/unit-05-APPROVED-v7.pdf#P141"
+     },
+     {
+      "id": "vb-b057-k3-P2",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       1.0,
+       5.729
+      ],
+      "why": "U6 v16 P2 LOCAL wide frame: arrives from scale 1.55 about the local origin as the pull back ends; lands on \"limit.\" (1.94 s)",
+      "tracks": {
+       "scale": [
+        [
+         1.0,
+         1.55
+        ],
+        [
+         1.95,
+         1.0
+        ]
+       ],
+       "x": [
+        [
+         1.0,
+         80
+        ],
+        [
+         1.95,
+         0
+        ]
+       ],
+       "y": [
+        [
+         1.0,
+         16
+        ],
+        [
+         1.95,
+         0
+        ]
+       ]
+      },
+      "origin": [
+       0.4375,
+       0.468
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P2",
+      "children": [
+       {
+        "id": "vb-b057-k3-P2-plate",
+        "type": "image",
+        "asset": "u06-p02-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p02 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P2 | asset line u06-p02-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "vb-b057-k3-P2-overlay",
+        "type": "image",
+        "asset": "u06-p02-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p02 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P2 | asset line u06-p02-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:vb-u6-P2",
+       "to": [
+        "u06-p02-plate",
+        "u06-p02-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "vb-b057-k2-P1f2",
+      "type": "image",
+      "asset": "vb-u6-P1f2",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.2,
+       1.95
+      ],
+      "why": "U6 v16 P1 frame 2: the ghost print fades into the void (0.2-0.9 s), then one slow pull back off-axis (0.9-1.95 s, scale 1->0.62, origin carried onto P2's origin) while it dissolves into P2",
+      "tracks": {
+       "opacity": [
+        [
+         0.2,
+         0
+        ],
+        [
+         0.9,
+         1
+        ],
+        [
+         1.2,
+         1
+        ],
+        [
+         1.95,
+         0
+        ]
+       ],
+       "scale": [
+        [
+         0.9,
+         1.0
+        ],
+        [
+         1.95,
+         0.62
+        ]
+       ],
+       "x": [
+        [
+         0.9,
+         0
+        ],
+        [
+         1.95,
+         -80
+        ]
+       ],
+       "y": [
+        [
+         0.9,
+         0
+        ],
+        [
+         1.95,
+         -16
+        ]
+       ]
+      },
+      "origin": [
+       0.5,
+       0.49
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P1 frame 2 (from plans/context/units/unit-05-APPROVED-v7.pdf#P141)"
+     },
+     {
+      "id": "vb-b057-k4-P3",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.3,
+       5.729
+      ],
+      "why": "U6 v16 P3 on \"The houseboat and the cutter came close\" (2.58 s): same held frame, houseboat and cutter stay lit, the rest dim",
+      "tracks": {
+       "opacity": [
+        [
+         2.3,
+         0
+        ],
+        [
+         2.75,
+         1
+        ]
+       ]
+      },
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P3",
+      "children": [
+       {
+        "id": "vb-b057-k4-P3-plate",
+        "type": "image",
+        "asset": "u06-p03-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p03 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P3 | asset line u06-p03-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "vb-b057-k4-P3-overlay",
+        "type": "image",
+        "asset": "u06-p03-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p03 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P3 | asset line u06-p03-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:vb-u6-P3",
+       "to": [
+        "u06-p03-plate",
+        "u06-p03-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
      }
     ]
    },
@@ -100,8 +763,9 @@
     "job": "SKEL-B057",
     "context": "plans/context/B057.md",
     "plan_ready": "no",
-    "maturity": "skeleton",
-    "next": "LAYER-B057-1..5 (background/space, main assets, camera, pulses, pace check)"
+    "maturity": "built",
+    "next": "LAYER-B057-1..5 (background/space, main assets, camera, pulses, pace check)",
+    "built_by": "BEAT-B057 (video build W3)"
    },
    "timing": {
     "src": [
@@ -129,8 +793,273 @@
       "why": "LAYER-B058-2 main assets: continued 13-arrow fan/axes/chips + sequential home/patrol wire cues above void, below caption card (B058.md EVENTS/PICTURE; ARC-8)"
      },
      {
-      "layer": "skel-cap-b058",
-      "why": "skeleton caption card (placeholder, transparent over picture)"
+      "layer": "vb-keyframes",
+      "why": "VIDEO BUILD BEAT-B058 (W3, 2026-12-19): beat container = accepted-PDF keyframe stills with camera motion/dissolves timed to the words (beat.visual.nodes); opaque, drawn over the legacy fragment picture"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "vb-b058-bg",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       7.073
+      ],
+      "style": {
+       "background": "#0a0b0e"
+      },
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) (panel void colour)",
+      "why": "opaque void backing for the beat container (computer void colour of the U5/U6 panels), so nothing of the legacy fragment picture shows through cross-dissolves"
+     },
+     {
+      "id": "vb-b058-k0-P3",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       1.4
+      ],
+      "why": "U6 v16 P3 held from B057 (LOCAL camera held, no move)",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P3",
+      "children": [
+       {
+        "id": "vb-b058-k0-P3-plate",
+        "type": "image",
+        "asset": "u06-p03-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p03 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P3 | asset line u06-p03-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "vb-b058-k0-P3-overlay",
+        "type": "image",
+        "asset": "u06-p03-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p03 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P3 | asset line u06-p03-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:vb-u6-P3",
+       "to": [
+        "u06-p03-plate",
+        "u06-p03-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "vb-b058-k1-P4",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.7,
+       7.073
+      ],
+      "why": "U6 v16 P4 on \"designed to be a home\" (0.80-1.48 s): houseboat wire draws on at its tip",
+      "tracks": {
+       "opacity": [
+        [
+         0.7,
+         0
+        ],
+        [
+         1.3,
+         1
+        ]
+       ]
+      },
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P4",
+      "children": [
+       {
+        "id": "vb-b058-k1-P4-plate",
+        "type": "image",
+        "asset": "u06-p04-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p04 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P4 | asset line u06-p04-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "vb-b058-k1-P4-overlay",
+        "type": "image",
+        "asset": "u06-p04-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p04 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P4 | asset line u06-p04-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:vb-u6-P4",
+       "to": [
+        "u06-p04-plate",
+        "u06-p04-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "vb-b058-k2-P5",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.2,
+       7.073
+      ],
+      "why": "U6 v16 P5 on \"The other was built to patrol\" (2.24-3.30 s): light moves to the cutter, its wire draws on",
+      "tracks": {
+       "opacity": [
+        [
+         2.2,
+         0
+        ],
+        [
+         2.8,
+         1
+        ]
+       ]
+      },
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P5",
+      "children": [
+       {
+        "id": "vb-b058-k2-P5-plate",
+        "type": "image",
+        "asset": "u06-p05-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p05 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P5 | asset line u06-p05-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "vb-b058-k2-P5-overlay",
+        "type": "image",
+        "asset": "u06-p05-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p05 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P5 | asset line u06-p05-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:vb-u6-P5",
+       "to": [
+        "u06-p05-plate",
+        "u06-p05-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "vb-b058-k3-P6",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.1,
+       7.073
+      ],
+      "why": "U6 v16 P6 on \"Where could we put that difference on our three axes?\" (4.28 s): size, age, speed flare",
+      "tracks": {
+       "opacity": [
+        [
+         4.1,
+         0
+        ],
+        [
+         4.6,
+         1
+        ]
+       ]
+      },
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P6",
+      "children": [
+       {
+        "id": "vb-b058-k3-P6-plate",
+        "type": "image",
+        "asset": "u06-p06-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p06 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P6 | asset line u06-p06-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "vb-b058-k3-P6-overlay",
+        "type": "image",
+        "asset": "u06-p06-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p06 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P6 | asset line u06-p06-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:vb-u6-P6",
+       "to": [
+        "u06-p06-plate",
+        "u06-p06-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
      }
     ]
    },
@@ -138,8 +1067,9 @@
     "job": "SKEL-B058",
     "context": "plans/context/B058.md",
     "plan_ready": "no",
-    "maturity": "skeleton",
-    "next": "LAYER-B058-1..5 (background/space, main assets, camera, pulses, pace check)"
+    "maturity": "built",
+    "next": "LAYER-B058-1..5 (background/space, main assets, camera, pulses, pace check)",
+    "built_by": "BEAT-B058 (video build W3)"
    },
    "timing": {
     "src": [
@@ -167,19 +1097,221 @@
       "why": "LAYER-B059-2 main assets: static 13-arrow fan + size/age/speed axes + houseboat/cutter chips continued from B058 end pose to B060 regroup start pose, plus 4 \"?\" slot chips on \"many more properties\", above void, below caption card (B059.md:357 GAPCLOSE-B059-1045; ARC-8)"
      },
      {
-      "layer": "skel-cap-b059",
-      "why": "skeleton caption card (placeholder, transparent over picture)"
+      "layer": "vb-keyframes",
+      "why": "VIDEO BUILD BEAT-B059 (W3, 2026-12-19): beat container = accepted-PDF keyframe stills with camera motion/dissolves timed to the words (beat.visual.nodes); opaque, drawn over the legacy fragment picture"
      }
     ],
     "space_layer": "LAYER-B059-1 settled: b059-void computer-void plate is first visual layer, node time 380.490854-387.218333 = film 382.624187-389.351666, covering B059 exactly with no black gap at either seam; skeleton black stays behind the void, no second plate added; plans/context/B059.md:358, plans/context/B059.md:471, plans/context/B059.md:735",
-    "camera_layer": "LAYER-B059-3 settled: locked camera, one unbroken hold film 382.624187-389.351666, scale 1 / angle 0 keys at both ends only, no intermediate keys; cut 384.600-391.267 static CONFIRMED B059.md:364, ARC-8"
+    "camera_layer": "LAYER-B059-3 settled: locked camera, one unbroken hold film 382.624187-389.351666, scale 1 / angle 0 keys at both ends only, no intermediate keys; cut 384.600-391.267 static CONFIRMED B059.md:364, ARC-8",
+    "nodes": [
+     {
+      "id": "vb-b059-bg",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       6.727
+      ],
+      "style": {
+       "background": "#0a0b0e"
+      },
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) (panel void colour)",
+      "why": "opaque void backing for the beat container (computer void colour of the U5/U6 panels), so nothing of the legacy fragment picture shows through cross-dissolves"
+     },
+     {
+      "id": "vb-b059-k0-P6",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       2.4
+      ],
+      "why": "U6 v16 P6 held from B058 (LOCAL camera held)",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P6",
+      "children": [
+       {
+        "id": "vb-b059-k0-P6-plate",
+        "type": "image",
+        "asset": "u06-p06-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p06 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P6 | asset line u06-p06-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "vb-b059-k0-P6-overlay",
+        "type": "image",
+        "asset": "u06-p06-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p06 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P6 | asset line u06-p06-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:vb-u6-P6",
+       "to": [
+        "u06-p06-plate",
+        "u06-p06-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "vb-b059-k1-P7",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       1.8,
+       6.727
+      ],
+      "why": "U6 v16 P7 on \"many more properties\" (2.10-2.72 s): the three axes dim",
+      "tracks": {
+       "opacity": [
+        [
+         1.8,
+         0
+        ],
+        [
+         2.4,
+         1
+        ]
+       ]
+      },
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P7",
+      "children": [
+       {
+        "id": "vb-b059-k1-P7-plate",
+        "type": "image",
+        "asset": "u06-p07-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p07 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P7 | asset line u06-p07-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "vb-b059-k1-P7-overlay",
+        "type": "image",
+        "asset": "u06-p07-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p07 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P7 | asset line u06-p07-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:vb-u6-P7",
+       "to": [
+        "u06-p07-plate",
+        "u06-p07-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "vb-b059-k2-P8",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       3.4,
+       6.727
+      ],
+      "why": "U6 v16 P8 on \"We chose three\" (3.52-3.78 s): size, age, speed come back brighter",
+      "tracks": {
+       "opacity": [
+        [
+         3.4,
+         0
+        ],
+        [
+         3.9,
+         1
+        ]
+       ]
+      },
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P8",
+      "children": [
+       {
+        "id": "vb-b059-k2-P8-plate",
+        "type": "image",
+        "asset": "u06-p08-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p08 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P8 | asset line u06-p08-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "vb-b059-k2-P8-overlay",
+        "type": "image",
+        "asset": "u06-p08-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p08 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P8 | asset line u06-p08-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:vb-u6-P8",
+       "to": [
+        "u06-p08-plate",
+        "u06-p08-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     }
+    ]
    },
    "skeleton": {
     "job": "SKEL-B059",
     "context": "plans/context/B059.md",
     "plan_ready": "no",
-    "maturity": "skeleton",
-    "next": "LAYER-B059-1..5 (background/space, main assets, camera, pulses, pace check)"
+    "maturity": "built",
+    "next": "LAYER-B059-1..5 (background/space, main assets, camera, pulses, pace check)",
+    "built_by": "BEAT-B059 (video build W3)"
    },
    "timing": {
     "src": [
@@ -211,8 +1343,359 @@
       "why": "slot-machine dials (LAYER-B059-1-SLOT row 11742): strip+lever in during the line, three dials roll decelerating through the ~2 s silent roll with zero readable labels, settle one by one before B060; fan/void held beneath"
      },
      {
-      "layer": "skel-cap-b059.1",
-      "why": "skeleton caption card (placeholder, transparent over picture)"
+      "layer": "vb-keyframes",
+      "why": "VIDEO BUILD BEAT-B059.1 (W3, 2026-12-19): beat container = accepted-PDF keyframe stills with camera motion/dissolves timed to the words (beat.visual.nodes); opaque, drawn over the legacy fragment picture"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "vb-b0591-bg",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       3.697
+      ],
+      "style": {
+       "background": "#0a0b0e"
+      },
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) (panel void colour)",
+      "why": "opaque void backing for the beat container (computer void colour of the U5/U6 panels), so nothing of the legacy fragment picture shows through cross-dissolves"
+     },
+     {
+      "id": "vb-b0591-k1-P9",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.2,
+       3.697
+      ],
+      "why": "U6 v16 P9 OPEN on \"So let's choose a different three\" (0.25-1.67 s): one ease right into open space reveals the machine (frame slides in from +180 px)",
+      "tracks": {
+       "x": [
+        [
+         0.2,
+         180
+        ],
+        [
+         1.5,
+         0
+        ]
+       ]
+      },
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P9",
+      "children": [
+       {
+        "id": "vb-b0591-k1-P9-plate",
+        "type": "image",
+        "asset": "u06-p09-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p09 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P9 | asset line u06-p09-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "vb-b0591-k1-P9-overlay",
+        "type": "image",
+        "asset": "u06-p09-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p09 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P9 | asset line u06-p09-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:vb-u6-P9",
+       "to": [
+        "u06-p09-plate",
+        "u06-p09-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "vb-b0591-k0-P8",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       1.5
+      ],
+      "why": "U6 v16 P8 held from B059, then the camera eases right (frame slides -180 px) and dissolves into P9",
+      "tracks": {
+       "opacity": [
+        [
+         0.6,
+         1
+        ],
+        [
+         1.4,
+         0
+        ]
+       ],
+       "x": [
+        [
+         0.2,
+         0
+        ],
+        [
+         1.5,
+         -180
+        ]
+       ]
+      },
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P8",
+      "children": [
+       {
+        "id": "vb-b0591-k0-P8-plate",
+        "type": "image",
+        "asset": "u06-p08-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p08 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P8 | asset line u06-p08-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "vb-b0591-k0-P8-overlay",
+        "type": "image",
+        "asset": "u06-p08-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p08 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P8 | asset line u06-p08-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:vb-u6-P8",
+       "to": [
+        "u06-p08-plate",
+        "u06-p08-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "vb-b0591-k2-P10f1",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       1.95,
+       3.697
+      ],
+      "why": "U6 v16 P10 frame 1, silent roll: pull 1, reel 1 stops on price, arrows swing a third",
+      "tracks": {
+       "opacity": [
+        [
+         1.95,
+         0
+        ],
+        [
+         2.15,
+         1
+        ]
+       ]
+      },
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P10 frame 1",
+      "children": [
+       {
+        "id": "vb-b0591-k2-P10f1-plate",
+        "type": "image",
+        "asset": "u06-p10-f1-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p10-f1 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P10 frame 1 | asset line u06-p10-f1-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "vb-b0591-k2-P10f1-overlay",
+        "type": "image",
+        "asset": "u06-p10-f1-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p10-f1 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P10 frame 1 | asset line u06-p10-f1-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:vb-u6-P10f1",
+       "to": [
+        "u06-p10-f1-plate",
+        "u06-p10-f1-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "vb-b0591-k3-P10f2",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.55,
+       3.697
+      ],
+      "why": "U6 v16 P10 frame 2, silent roll: pull 2, carrying lands",
+      "tracks": {
+       "opacity": [
+        [
+         2.55,
+         0
+        ],
+        [
+         2.75,
+         1
+        ]
+       ]
+      },
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P10 frame 2",
+      "children": [
+       {
+        "id": "vb-b0591-k3-P10f2-plate",
+        "type": "image",
+        "asset": "u06-p10-f2-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p10-f2 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P10 frame 2 | asset line u06-p10-f2-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "vb-b0591-k3-P10f2-overlay",
+        "type": "image",
+        "asset": "u06-p10-f2-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p10-f2 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P10 frame 2 | asset line u06-p10-f2-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:vb-u6-P10f2",
+       "to": [
+        "u06-p10-f2-plate",
+        "u06-p10-f2-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "vb-b0591-k4-P10f3",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       3.15,
+       3.697
+      ],
+      "why": "U6 v16 P10 frame 3, silent roll: pull 3 starts, reel 3 still spinning (held into B060)",
+      "tracks": {
+       "opacity": [
+        [
+         3.15,
+         0
+        ],
+        [
+         3.35,
+         1
+        ]
+       ]
+      },
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P10 frame 3",
+      "children": [
+       {
+        "id": "vb-b0591-k4-P10f3-plate",
+        "type": "image",
+        "asset": "u06-p10-f3-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p10-f3 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P10 frame 3 | asset line u06-p10-f3-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "vb-b0591-k4-P10f3-overlay",
+        "type": "image",
+        "asset": "u06-p10-f3-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p10-f3 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P10 frame 3 | asset line u06-p10-f3-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:vb-u6-P10f3",
+       "to": [
+        "u06-p10-f3-plate",
+        "u06-p10-f3-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
      }
     ]
    },
@@ -220,8 +1703,9 @@
     "job": "TX-U06-LOCK",
     "context": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md",
     "plan_ready": "no",
-    "maturity": "skeleton",
-    "next": "B060 axis relabel (price/carry/time) + ear/phone check"
+    "maturity": "built",
+    "next": "B060 axis relabel (price/carry/time) + ear/phone check",
+    "built_by": "BEAT-B059.1 (video build W3)"
    },
    "timing": {
     "src": [
@@ -241,16 +1725,459 @@
    "visual": {
     "layers": [
      {
-      "layer": "skel-cap-b060",
-      "why": "skeleton caption card on black (placeholder)"
-     },
-     {
       "layer": "b060-void",
       "why": "computer void background (LAYER-B060-1)"
      },
      {
       "layer": "b060-fan",
       "why": "LAYER-B060-2 main assets: 13-ray purpose regroup + origin halo/dot + axes exit + riding houseboat/cutter chips + 4 category labels/connectors (B060.md ASSETS A2-A6; ARC-8 reorder by purpose; 13 arrows, cruise ship withheld to B061); pulses row 3238: fan group on 'boats'/'directions', 4 category labels on 'uses' (SYNC.md rules 1/9) | TX-U06-LOCK (row 10372): locked B060 axes are price / carrying / time on board (composite purpose, never one purpose axis); category labels regroup on the new axes (visual relabel is a later LAYER job)."
+     },
+     {
+      "layer": "vb-keyframes",
+      "why": "VIDEO BUILD BEAT-B060 (W3, 2026-12-19): beat container = accepted-PDF keyframe stills with camera motion/dissolves timed to the words (beat.visual.nodes); opaque, drawn over the legacy fragment picture"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "vb-b060-bg",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       8.154
+      ],
+      "style": {
+       "background": "#0a0b0e"
+      },
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31) (panel void colour)",
+      "why": "opaque void backing for the beat container (computer void colour of the U5/U6 panels), so nothing of the legacy fragment picture shows through cross-dissolves"
+     },
+     {
+      "id": "vb-b060-k0-P10f3",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       0.6
+      ],
+      "why": "U6 v16 P10 frame 3 held from B059.1",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P10 frame 3",
+      "children": [
+       {
+        "id": "vb-b060-k0-P10f3-plate",
+        "type": "image",
+        "asset": "u06-p10-f3-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p10-f3 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P10 frame 3 | asset line u06-p10-f3-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "vb-b060-k0-P10f3-overlay",
+        "type": "image",
+        "asset": "u06-p10-f3-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p10-f3 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P10 frame 3 | asset line u06-p10-f3-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:vb-u6-P10f3",
+       "to": [
+        "u06-p10-f3-plate",
+        "u06-p10-f3-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "vb-b060-k1-P11",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.15,
+       5.9
+      ],
+      "why": "U6 v16 P11 on \"Try price, how much a boat can carry, and the time people spend on board\" (0.29-4.56 s): reel 3 lands time aboard, OPEN camera held",
+      "tracks": {
+       "opacity": [
+        [
+         0.15,
+         0
+        ],
+        [
+         0.45,
+         1
+        ]
+       ]
+      },
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P11",
+      "children": [
+       {
+        "id": "vb-b060-k1-P11-plate",
+        "type": "image",
+        "asset": "u06-p11-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p11 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P11 | asset line u06-p11-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "vb-b060-k1-P11-overlay",
+        "type": "image",
+        "asset": "u06-p11-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p11 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P11 | asset line u06-p11-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:vb-u6-P11",
+       "to": [
+        "u06-p11-plate",
+        "u06-p11-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "vb-b060-k2-P12t000",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       5.15,
+       6.05
+      ],
+      "why": "U6 v16 P12 move on \"Together, they turn boats with similar uses toward similar directions\" (5.38 s on): camera eases OPEN->NCAM, machine slides out right, arrows finish their swing; keyframe t000 of 5 (W24 2026-12-19: strip compressed to 5.15-7.35 so P12B, the PDF's own B060 frame, lands on \"toward similar directions\")",
+      "tracks": {
+       "opacity": [
+        [
+         5.15,
+         0
+        ],
+        [
+         5.55,
+         1
+        ]
+       ]
+      },
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P12 t=0.00",
+      "children": [
+       {
+        "id": "vb-b060-k2-P12t000-plate",
+        "type": "image",
+        "asset": "u06-p12-f1-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p12-f1 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P12 t=0.00 | asset line u06-p12-f1-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "vb-b060-k2-P12t000-overlay",
+        "type": "image",
+        "asset": "u06-p12-f1-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p12-f1 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P12 t=0.00 | asset line u06-p12-f1-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:vb-u6-P12t000",
+       "to": [
+        "u06-p12-f1-plate",
+        "u06-p12-f1-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "vb-b060-k3-P12t025",
+      "type": "image",
+      "asset": "vb-u6-P12t025",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       5.6,
+       6.5
+      ],
+      "why": "U6 v16 P12 move on \"Together, they turn boats with similar uses toward similar directions\" (5.38 s on): camera eases OPEN->NCAM, machine slides out right, arrows finish their swing; keyframe t025 of 5 (W24 2026-12-19: strip compressed to 5.15-7.35 so P12B, the PDF's own B060 frame, lands on \"toward similar directions\")",
+      "tracks": {
+       "opacity": [
+        [
+         5.6,
+         0
+        ],
+        [
+         6.0,
+         1
+        ]
+       ]
+      },
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P12 t=0.25"
+     },
+     {
+      "id": "vb-b060-k4-P12t050",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       6.05,
+       6.95
+      ],
+      "why": "U6 v16 P12 move on \"Together, they turn boats with similar uses toward similar directions\" (5.38 s on): camera eases OPEN->NCAM, machine slides out right, arrows finish their swing; keyframe t050 of 5 (W24 2026-12-19: strip compressed to 5.15-7.35 so P12B, the PDF's own B060 frame, lands on \"toward similar directions\")",
+      "tracks": {
+       "opacity": [
+        [
+         6.05,
+         0
+        ],
+        [
+         6.45,
+         1
+        ]
+       ]
+      },
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P12 t=0.50",
+      "children": [
+       {
+        "id": "vb-b060-k4-P12t050-plate",
+        "type": "image",
+        "asset": "u06-p12-f2-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p12-f2 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P12 t=0.50 | asset line u06-p12-f2-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "vb-b060-k4-P12t050-overlay",
+        "type": "image",
+        "asset": "u06-p12-f2-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p12-f2 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P12 t=0.50 | asset line u06-p12-f2-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:vb-u6-P12t050",
+       "to": [
+        "u06-p12-f2-plate",
+        "u06-p12-f2-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "vb-b060-k5-P12t075",
+      "type": "image",
+      "asset": "vb-u6-P12t075",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       6.5,
+       7.4
+      ],
+      "why": "U6 v16 P12 move on \"Together, they turn boats with similar uses toward similar directions\" (5.38 s on): camera eases OPEN->NCAM, machine slides out right, arrows finish their swing; keyframe t075 of 5 (W24 2026-12-19: strip compressed to 5.15-7.35 so P12B, the PDF's own B060 frame, lands on \"toward similar directions\")",
+      "tracks": {
+       "opacity": [
+        [
+         6.5,
+         0
+        ],
+        [
+         6.9,
+         1
+        ]
+       ]
+      },
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P12 t=0.75"
+     },
+     {
+      "id": "vb-b060-k6-P12t100",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       6.95,
+       7.6
+      ],
+      "why": "U6 v16 P12 move on \"Together, they turn boats with similar uses toward similar directions\" (5.38 s on): camera eases OPEN->NCAM, machine slides out right, arrows finish their swing; keyframe t100 of 5 (W24 2026-12-19: strip compressed to 5.15-7.35 so P12B, the PDF's own B060 frame, lands on \"toward similar directions\")",
+      "tracks": {
+       "opacity": [
+        [
+         6.95,
+         0
+        ],
+        [
+         7.35,
+         1
+        ]
+       ]
+      },
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P12 t=1.00",
+      "children": [
+       {
+        "id": "vb-b060-k6-P12t100-plate",
+        "type": "image",
+        "asset": "u06-p12-f3-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "plate layer of u06-p12-f3 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P12 t=1.00 | asset line u06-p12-f3-plate (out/unit-06/REGISTRY.json, review-pass)"
+       },
+       {
+        "id": "vb-b060-k6-P12t100-overlay",
+        "type": "image",
+        "asset": "u06-p12-f3-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "why": "overlay layer of u06-p12-f3 (asset line, review-pass)",
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P12 t=1.00 | asset line u06-p12-f3-overlay (out/unit-06/REGISTRY.json, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:vb-u6-P12t100",
+       "to": [
+        "u06-p12-f3-plate",
+        "u06-p12-f3-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "vb-b060-k7-P12B",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       7.2,
+       8.154
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         7.2,
+         0
+        ],
+        [
+         7.55,
+         1
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "vb-b060-k7-P12B-plate",
+        "type": "image",
+        "asset": "u06-p12b-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P13 (code P12B) | asset line u06-p12b-plate (out/unit-06/REGISTRY.json, review-pass)",
+        "why": "P12B plate (picture, no lettering) layer of the landed P12B frame"
+       },
+       {
+        "id": "vb-b060-k7-P12B-overlay",
+        "type": "image",
+        "asset": "u06-p12b-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P13 (code P12B) | asset line u06-p12b-overlay (out/unit-06/REGISTRY.json, review-pass)",
+        "why": "P12B overlay (axis words, tags, leaders) layer of the landed P12B frame"
+       }
+      ],
+      "why": "U6 v16 P13 (code P12B) belongs to B060: CHOREOGRAPHY v5 'New full frame P13 (code P12B) lands \"Together, they turn...\"', settled NCAM after the P12 ease; lands on \"toward\" (B060.w23 7.205), fully in by 7.55 and held to the beat end (~0.6 s) = the frame B061 carries in. Asset line plate+overlay (composite vs W3 still vb-u6-P12B mean diff 0.10/255).",
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)#P13 (code P12B)"
      }
     ]
    },
@@ -258,8 +2185,9 @@
     "job": "SKEL-B060",
     "context": "plans/context/B060.md",
     "plan_ready": "no",
-    "maturity": "skeleton",
-    "next": "LAYER-B060-1..5 (background/space, main assets, camera, pulses, pace check)"
+    "maturity": "built",
+    "next": "LAYER-B060-1..5 (background/space, main assets, camera, pulses, pace check)",
+    "built_by": "BEAT-B060 (video build W3)"
    },
    "timing": {
     "src": [
@@ -13889,86 +15817,6 @@
     ]
    },
    {
-    "id": "skel-cap-b056",
-    "type": "image",
-    "asset": "skel-cap-b056",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     415.830941,
-     424.265483
-    ],
-    "why": "SKEL-B056: caption card = the approved words, on black, until picture layers land."
-   },
-   {
-    "id": "skel-cap-b057",
-    "type": "image",
-    "asset": "skel-cap-b057",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     424.265483,
-     429.994108
-    ],
-    "why": "SKEL-B057: caption card = the approved words, on black, until picture layers land."
-   },
-   {
-    "id": "skel-cap-b058",
-    "type": "image",
-    "asset": "skel-cap-b058",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     429.994108,
-     437.066983
-    ],
-    "why": "SKEL-B058: caption card = the approved words, on black, until picture layers land."
-   },
-   {
-    "id": "skel-cap-b059",
-    "type": "image",
-    "asset": "skel-cap-b059",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     437.066983,
-     443.794462
-    ],
-    "why": "SKEL-B059: caption card = the approved words, on black, until picture layers land."
-   },
-   {
-    "id": "skel-cap-b060",
-    "type": "image",
-    "asset": "skel-cap-b060",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     447.49117,
-     456.240357
-    ],
-    "why": "SKEL-B060: caption card = the approved words, on black, until picture layers land."
-   },
-   {
     "id": "b0591-slot",
     "type": "group",
     "box": [
@@ -14711,22 +16559,6 @@
       }
      }
     ]
-   },
-   {
-    "id": "skel-cap-b059.1",
-    "type": "image",
-    "asset": "skel-cap-b059.1",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     443.794462,
-     447.49117
-    ],
-    "why": "skeleton caption card B059.1 (TX-U06-LOCK row 10372)"
    }
   ]
  },
@@ -14890,6 +16722,196 @@
    "src": "assets/skeleton/captions/B059.1.png",
    "sha256": "81f3dd0cc054da0a9bf435b530659355a930b2b1c050b4166239904f548f5a6d",
    "note": "skeleton caption card (placeholder, replaced by picture layers); TX-U06-LOCK row 10372"
+  },
+  "vb-u5-P141": {
+   "src": "assets/unit-05/vb-u5-P141.png",
+   "sha256": "2b25fcd18fbac223f53f272aeee1d27c0af188eeef56aafe016f3c41f11a2cab",
+   "note": "U5 v7 PDF storyboard 27/27 P141 TARGET (B056 3.4-8.4 s): shafts lined up, ghost of the second print at 20%; scene frame cropped, no caption band (1280x720 keyframe still, VIDEO BUILD W3; real assets replace it later)"
+  },
+  "vb-u6-P1f2": {
+   "src": "assets/unit-06/vb-u6-P1f2-noghost.png",
+   "sha256": "e73d6a90f9e7438caf6909c5b1d7585326ed06145b2795ca8b901838d572af1d",
+   "note": "U6 v16 PDF P1 frame 2: P141 pixels with the ghost print faded into the void (panels4.P1 algorithm, applied to the same P141 crop) (1280x720 keyframe still, VIDEO BUILD W3; real assets replace it later)"
+  },
+  "vb-u6-P12t025": {
+   "src": "assets/unit-06/vb-u6-P12t025.png",
+   "sha256": "82701d0a8a5ef6bd17cd22ae5173a44a6dc4b52630f34e0038d026b7412fe471",
+   "note": "U6 v16 PDF P12 move OPEN->NCAM at t=0.25 (in-between rendered by the P12 code) (1280x720 keyframe still, VIDEO BUILD W3; real assets replace it later)"
+  },
+  "vb-u6-P12t075": {
+   "src": "assets/unit-06/vb-u6-P12t075.png",
+   "sha256": "a8191fb9e3a5735171a5dc2f3b3cdf72b2fcf7ed83ccbe705ccaab79befbb9f3",
+   "note": "U6 v16 PDF P12 move at t=0.75 (in-between rendered by the P12 code) (1280x720 keyframe still, VIDEO BUILD W3; real assets replace it later)"
+  },
+  "u06-p12b-plate": {
+   "src": "assets/unit-06/lib/u06-p12b-plate.png",
+   "sha256": "2c46e297861a8a03f2b419c4ff6f41598dd5a3a9de80daf35d2618048b78d0c7",
+   "note": "asset line u06-p12b-plate (NEW, AB1, review-pass): U6 v16 PDF P13 [code P12B] 1920x1080 plate, no tags/balloon"
+  },
+  "u06-p12b-overlay": {
+   "src": "assets/unit-06/lib/u06-p12b-overlay.png",
+   "sha256": "39e4a9b3e162b90ff08f8ceefb90c72021f7f0a061e0dda8ff2432aa1ed9b808",
+   "note": "asset line u06-p12b-overlay (NEW, AB1, review-pass): U6 v16 P13 [code P12B] RGBA axis words/tags/leaders"
+  },
+  "u05-p114-plate": {
+   "src": "assets/unit-05/lib/u05-p114-plate.png",
+   "sha256": "d7a99e9e1d4b52904247f735bbe86de6eb9df54290c599192b0d5f197444ad60",
+   "note": "asset line REUSED u05-p114-plate (U5 v7 P114 (page 29)); pinned polish/plans/context/units/unit-05/v6bwork/render/p114.png; review-pass AR1 [W27 swap 2026-12-19]"
+  },
+  "u05-p141-plate-native1280": {
+   "src": "assets/unit-05/lib/u05-p141-plate-native1280.png",
+   "sha256": "fa43ddab1b01e4cad9c06838d97f2e8c50f83f1a8566fc56836b02820920f938",
+   "note": "asset line NEW u05-p141-plate-native1280 (U5 v7 P141 (page 30)); out/unit-05 file; review-pass AR1 [W27 swap 2026-12-19]"
+  },
+  "u06-p02-plate": {
+   "src": "assets/unit-06/lib/u06-p02-plate.png",
+   "sha256": "afa2a0e455a76a3c995f0b5c5908eba5c4c05750b5bd1b14b60085e4e40c8e4f",
+   "note": "asset line u06-p02-plate (NEW, builder AB1, review-pass by AR1): U6 v16 P2 (page 3); out/unit-06/u06-p02-plate.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p02-overlay": {
+   "src": "assets/unit-06/lib/u06-p02-overlay.png",
+   "sha256": "7cae5d1a7b71c844d3277c4f93081006faf82482f287b9e9e1e4b93848b9caef",
+   "note": "asset line u06-p02-overlay (NEW, builder AB1, review-pass by AR1): U6 v16 P2 (page 3); out/unit-06/u06-p02-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p03-plate": {
+   "src": "assets/unit-06/lib/u06-p03-plate.png",
+   "sha256": "428b62413e6631cb38b36e899e6689a11ba77078155144b8c4ee1ec4d9c31552",
+   "note": "asset line u06-p03-plate (NEW, builder AB1, review-pass by AR1): U6 v16 P3 (page 4); out/unit-06/u06-p03-plate.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p03-overlay": {
+   "src": "assets/unit-06/lib/u06-p03-overlay.png",
+   "sha256": "72ffa5f6bccc0d9ddfcc20f1068ee059a25ac0acc1437b51a3e696fce489f02f",
+   "note": "asset line u06-p03-overlay (NEW, builder AB1, review-pass by AR1): U6 v16 P3 (page 4); out/unit-06/u06-p03-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p04-plate": {
+   "src": "assets/unit-06/lib/u06-p04-plate.png",
+   "sha256": "689441bafd87dbc1d7ed19420978084cadb864707b45c07c615801bb8148db43",
+   "note": "asset line u06-p04-plate (NEW, builder AB1, review-pass by AR1): U6 v16 P4 (page 4); out/unit-06/u06-p04-plate.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p04-overlay": {
+   "src": "assets/unit-06/lib/u06-p04-overlay.png",
+   "sha256": "7588c39c0cdfa882ce8d8054fe141748174b5bd5f731e218106d62a7a6ceb51a",
+   "note": "asset line u06-p04-overlay (NEW, builder AB1, review-pass by AR1): U6 v16 P4 (page 4); out/unit-06/u06-p04-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p05-plate": {
+   "src": "assets/unit-06/lib/u06-p05-plate.png",
+   "sha256": "b40039b87741be1aeb37b7d3fedb7509fb962ee399ffd4a4cad9488a7fc8f442",
+   "note": "asset line u06-p05-plate (NEW, builder AB1, review-pass by AR1): U6 v16 P5 (page 5); out/unit-06/u06-p05-plate.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p05-overlay": {
+   "src": "assets/unit-06/lib/u06-p05-overlay.png",
+   "sha256": "ce746c561b976b1a53d52b6fb1301902c20a9fcd8e04f3f9a2a6559dee6b52b2",
+   "note": "asset line u06-p05-overlay (NEW, builder AB1, review-pass by AR1): U6 v16 P5 (page 5); out/unit-06/u06-p05-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p06-plate": {
+   "src": "assets/unit-06/lib/u06-p06-plate.png",
+   "sha256": "c02dda1c320ff125a6bcb1b500bd2f649bd75b366c51ee47088950e3b6ff099c",
+   "note": "asset line u06-p06-plate (NEW, builder AB1, review-pass by AR1): U6 v16 P6 (page 5); out/unit-06/u06-p06-plate.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p06-overlay": {
+   "src": "assets/unit-06/lib/u06-p06-overlay.png",
+   "sha256": "2300a41964fa1f9c84f963635f0e4f69a25cfc9a641221d95b19509d9cb15f1b",
+   "note": "asset line u06-p06-overlay (NEW, builder AB1, review-pass by AR1): U6 v16 P6 (page 5); out/unit-06/u06-p06-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p07-plate": {
+   "src": "assets/unit-06/lib/u06-p07-plate.png",
+   "sha256": "7de3de84c9f35734818c501316cc95a231eb40b04beae36941f5b448664bcc5a",
+   "note": "asset line u06-p07-plate (NEW, builder AB1, review-pass by AR1): U6 v16 P7 (page 6); out/unit-06/u06-p07-plate.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p07-overlay": {
+   "src": "assets/unit-06/lib/u06-p07-overlay.png",
+   "sha256": "3452136fcd4dd587cc1e29e7d392c16fe149aff4df4bde466b72ae5766d5d731",
+   "note": "asset line u06-p07-overlay (NEW, builder AB1, review-pass by AR1): U6 v16 P7 (page 6); out/unit-06/u06-p07-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p08-plate": {
+   "src": "assets/unit-06/lib/u06-p08-plate.png",
+   "sha256": "c0fd37c24dca5ac1b6fee3403b2be22afb0d7ff478adb69672410bda5b384c2e",
+   "note": "asset line u06-p08-plate (NEW, builder AB1, review-pass by AR1): U6 v16 P8 (page 6); out/unit-06/u06-p08-plate.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p08-overlay": {
+   "src": "assets/unit-06/lib/u06-p08-overlay.png",
+   "sha256": "051c37e23b3b3320c2ae0a39781dfa5d92d64b3283e02ef5d054fef115343b1c",
+   "note": "asset line u06-p08-overlay (NEW, builder AB1, review-pass by AR1): U6 v16 P8 (page 6); out/unit-06/u06-p08-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p09-plate": {
+   "src": "assets/unit-06/lib/u06-p09-plate.png",
+   "sha256": "842bbba319d0b4e44cfa38b123c74e7c926c200c91c3214bb9d0285f86cbf2d1",
+   "note": "asset line u06-p09-plate (NEW, builder AB1, review-pass by AR1): U6 v16 P9 (page 7); out/unit-06/u06-p09-plate.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p09-overlay": {
+   "src": "assets/unit-06/lib/u06-p09-overlay.png",
+   "sha256": "242d1c593da221ca582862f08b6d4e1a2404827ce7bd69f29ba58ec787e43038",
+   "note": "asset line u06-p09-overlay (NEW, builder AB1, review-pass by AR1): U6 v16 P9 (page 7); out/unit-06/u06-p09-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p10-f1-plate": {
+   "src": "assets/unit-06/lib/u06-p10-f1-plate.png",
+   "sha256": "ea0a93567c4d292084c575c2a140b0492772d2d4d4633e3fc8705b39538b7143",
+   "note": "asset line u06-p10-f1-plate (NEW, builder AB1, review-pass by AR1): U6 v16 P10 (page 7) frame 1; out/unit-06/u06-p10-f1-plate.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p10-f1-overlay": {
+   "src": "assets/unit-06/lib/u06-p10-f1-overlay.png",
+   "sha256": "fe3654bfdf39664c78ef10053a9d0d40553ab3c5ca7dc6991710e18792ed3e26",
+   "note": "asset line u06-p10-f1-overlay (NEW, builder AB1, review-pass by AR1): U6 v16 P10 (page 7) frame 1; out/unit-06/u06-p10-f1-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p10-f2-plate": {
+   "src": "assets/unit-06/lib/u06-p10-f2-plate.png",
+   "sha256": "b0664f314fb61c285dd8ef18530c3b1133caa95ffe9a09f7f514ce8fff92c21e",
+   "note": "asset line u06-p10-f2-plate (NEW, builder AB1, review-pass by AR1): U6 v16 P10 (page 7) frame 2; out/unit-06/u06-p10-f2-plate.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p10-f2-overlay": {
+   "src": "assets/unit-06/lib/u06-p10-f2-overlay.png",
+   "sha256": "56a0be29a861bf84b59e3c772aabc083c0d5a7e5f7a5f434b9e82319fd0d0a42",
+   "note": "asset line u06-p10-f2-overlay (NEW, builder AB1, review-pass by AR1): U6 v16 P10 (page 7) frame 2; out/unit-06/u06-p10-f2-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p10-f3-plate": {
+   "src": "assets/unit-06/lib/u06-p10-f3-plate.png",
+   "sha256": "4a90bdf2e35e430b521a0f445437d32e4ea54f28770b8fff6af59b2854897f0a",
+   "note": "asset line u06-p10-f3-plate (NEW, builder AB1, review-pass by AR1): U6 v16 P10 (page 7) frame 3; out/unit-06/u06-p10-f3-plate.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p10-f3-overlay": {
+   "src": "assets/unit-06/lib/u06-p10-f3-overlay.png",
+   "sha256": "69dbe0d410897b798946307b6dd9bfe077f74bee247a96e2c07180ca42b31a0a",
+   "note": "asset line u06-p10-f3-overlay (NEW, builder AB1, review-pass by AR1): U6 v16 P10 (page 7) frame 3; out/unit-06/u06-p10-f3-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p11-plate": {
+   "src": "assets/unit-06/lib/u06-p11-plate.png",
+   "sha256": "e944d1fd37b527450b241802c4d9c1f334718d1a8b99f7a0201d8a719d4a3b08",
+   "note": "asset line u06-p11-plate (NEW, builder AB1, review-pass by AR4): U6 v16 P11 (page 8); out/unit-06/u06-p11-plate.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p11-overlay": {
+   "src": "assets/unit-06/lib/u06-p11-overlay.png",
+   "sha256": "e1200259c5ec4fc8734f47bcc1c2b6e651115425419f6643a5a907cdb5587113",
+   "note": "asset line u06-p11-overlay (NEW, builder AB1, review-pass by AR4): U6 v16 P11 (page 8); out/unit-06/u06-p11-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p12-f1-plate": {
+   "src": "assets/unit-06/lib/u06-p12-f1-plate.png",
+   "sha256": "7e7f0bd9e01a9a04164591821023bce766afa9a45f8a7610f770f0ad2a8bdb5a",
+   "note": "asset line u06-p12-f1-plate (NEW, builder AB1, review-pass by AR4): U6 v16 P12 (page 8) frame 1; out/unit-06/u06-p12-f1-plate.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p12-f1-overlay": {
+   "src": "assets/unit-06/lib/u06-p12-f1-overlay.png",
+   "sha256": "afd71e5ef0b1f981905ba2c4f8412e5b44560333efa1b7f394d6c12b330f1e50",
+   "note": "asset line u06-p12-f1-overlay (NEW, builder AB1, review-pass by AR4): U6 v16 P12 (page 8) frame 1; out/unit-06/u06-p12-f1-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p12-f2-plate": {
+   "src": "assets/unit-06/lib/u06-p12-f2-plate.png",
+   "sha256": "477145943839e300d77e4a892bd2ef58a6da82c9b8252ea26250e240c1eff74b",
+   "note": "asset line u06-p12-f2-plate (NEW, builder AB1, review-pass by AR4): U6 v16 P12 (page 8) frame 2; out/unit-06/u06-p12-f2-plate.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p12-f2-overlay": {
+   "src": "assets/unit-06/lib/u06-p12-f2-overlay.png",
+   "sha256": "c6434db9a95b9e65c0337c1f99b123aee501b4bb3d78c9cd32d4a270ce2da892",
+   "note": "asset line u06-p12-f2-overlay (NEW, builder AB1, review-pass by AR4): U6 v16 P12 (page 8) frame 2; out/unit-06/u06-p12-f2-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p12-f3-plate": {
+   "src": "assets/unit-06/lib/u06-p12-f3-plate.png",
+   "sha256": "b05a531b5803a0cbf6ab16b40e5ec1c7950f89609739557f6d1ad97caf59cbc9",
+   "note": "asset line u06-p12-f3-plate (NEW, builder AB1, review-pass by AR4): U6 v16 P12 (page 8) frame 3; out/unit-06/u06-p12-f3-plate.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p12-f3-overlay": {
+   "src": "assets/unit-06/lib/u06-p12-f3-overlay.png",
+   "sha256": "53140ac1e4f6c24713e6be1f8b17adf932b7a823bd72cd2d558cf5ca16200889",
+   "note": "asset line u06-p12-f3-overlay (NEW, builder AB1, review-pass by AR4): U6 v16 P12 (page 8) frame 3; out/unit-06/u06-p12-f3-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
   }
  },
  "audio_runs": {

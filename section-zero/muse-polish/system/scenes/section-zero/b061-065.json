@@ -14,10 +14,6 @@
    "visual": {
     "layers": [
      {
-      "layer": "skel-cap-b061",
-      "why": "skeleton caption card on black (placeholder)"
-     },
-     {
       "layer": "b061-void",
       "why": "computer void background (LAYER-B061-1)"
      },
@@ -329,13 +325,263 @@
       "layer": "b061-label-houseboat",
       "why": "houseboat label at FULL legibility from the moment the fan is up (node 402.046 = voice onset), never a grey ghost (B062.md GAPCLOSE-B062-0815 DECIDED; cut ghost 406.6-407.0 = defect, B062.md CTX-C EVENTS). New asset void-houseboat.png made "
      }
-    ]
+    ],
+    "nodes": [
+     {
+      "id": "b061-k-p12b",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       1.2
+      ],
+      "children": [
+       {
+        "id": "b061-k-p12b-plate",
+        "type": "image",
+        "asset": "u06-p12b-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P13 (code P12B, a B060 panel) + CHOREOGRAPHY.md A4/A5 | asset line u06-p12b-plate (review-pass)",
+        "why": "carry-in plate, identical to B060's last frame"
+       },
+       {
+        "id": "b061-k-p12b-overlay",
+        "type": "image",
+        "asset": "u06-p12b-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P13 (code P12B, a B060 panel) + CHOREOGRAPHY.md A4/A5 | asset line u06-p12b-overlay (review-pass)",
+        "why": "carry-in lettering overlay, identical to B060's last frame"
+       }
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P13 (code P12B, a B060 panel) + CHOREOGRAPHY.md A4/A5",
+      "why": "Carry-in only: P12B is B060's panel (PDF map + CHOREOGRAPHY v5 'lands \"Together, they turn...\"'), landed and held there; B061 opens on the same asset-line pixels B060 ends on (no seam pop) and keeps it only under the P13 dissolve (0.45-1.2), then it ends. W24 2026-12-19 (was: held 0-7.87 as B061 base, staging crop b061/p12b.jpg)."
+     },
+     {
+      "id": "b061-k-p13",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.45,
+       7.871687
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P14 (code P13) + transcript B061 \"Some boats carry goods.\"",
+      "why": "P13 goods bundle lights; complete before \"goods\" (B061.w04 1.194 + 0.246 = 1.44).",
+      "tracks": {
+       "opacity": [
+        [
+         0.45,
+         0
+        ],
+        [
+         1.2,
+         1
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b061-k-p13-plate",
+        "type": "image",
+        "asset": "u06-p13-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P14 (code P13) + transcript B061 \"Some boats carry goods.\" | asset line u06-p13-plate (out/unit-06/REGISTRY.json, review-pass)",
+        "why": "plate layer of u06-p13 (asset line, review-pass)"
+       },
+       {
+        "id": "b061-k-p13-overlay",
+        "type": "image",
+        "asset": "u06-p13-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P14 (code P13) + transcript B061 \"Some boats carry goods.\" | asset line u06-p13-overlay (out/unit-06/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u06-p13 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:u6-b061-p13",
+       "to": [
+        "u06-p13-plate",
+        "u06-p13-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b061-k-p13b",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.1,
+       7.871687
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P15 (code P13B) + transcript B061 \"Others are built for sport or patrol.\"",
+      "why": "P13B sport + patrol light, from \"others\" (w05 2.22) to \"sport\" (w09 2.92).",
+      "tracks": {
+       "opacity": [
+        [
+         2.1,
+         0
+        ],
+        [
+         2.6,
+         1
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b061-k-p13b-plate",
+        "type": "image",
+        "asset": "u06-p13b-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P15 (code P13B) + transcript B061 \"Others are built for sport or patrol.\" | asset line u06-p13b-plate (out/unit-06/REGISTRY.json, review-pass)",
+        "why": "plate layer of u06-p13b (asset line, review-pass)"
+       },
+       {
+        "id": "b061-k-p13b-overlay",
+        "type": "image",
+        "asset": "u06-p13b-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P15 (code P13B) + transcript B061 \"Others are built for sport or patrol.\" | asset line u06-p13b-overlay (out/unit-06/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u06-p13b (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:u6-b061-p13b",
+       "to": [
+        "u06-p13b-plate",
+        "u06-p13b-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b061-k-p14",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.25,
+       7.871687
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P16 (code P14) + transcript B061 \"A cruise ship and a houseboat...\"",
+      "why": "P14 staying aboard: cruise ship + houseboat wires, lands on \"cruise\" (w13 4.374+0.246 = 4.62).",
+      "tracks": {
+       "opacity": [
+        [
+         4.25,
+         0
+        ],
+        [
+         4.65,
+         1
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b061-k-p14-plate",
+        "type": "image",
+        "asset": "u06-p14-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P16 (code P14) + transcript B061 \"A cruise ship and a houseboat...\" | asset line u06-p14-plate (out/unit-06/REGISTRY.json, review-pass)",
+        "why": "plate layer of u06-p14 (asset line, review-pass)"
+       },
+       {
+        "id": "b061-k-p14-overlay",
+        "type": "image",
+        "asset": "u06-p14-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P16 (code P14) + transcript B061 \"A cruise ship and a houseboat...\" | asset line u06-p14-overlay (out/unit-06/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u06-p14 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:u6-b061-p14",
+       "to": [
+        "u06-p14-plate",
+        "u06-p14-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     }
+    ],
+    "source": {
+     "pdf": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)",
+     "panels": [
+      "U6 v16 P13 (PDF P14)",
+      "U6 v16 P13B (PDF P15)",
+      "U6 v16 P14 (PDF P16)",
+      "U6 v16 P12B (PDF P13) carry-in from B060 only (0-1.2 s under the P13 dissolve), not a B061 panel"
+     ],
+     "choreography": "unit-06/CHOREOGRAPHY.md",
+     "job": "BEAT-B061",
+     "builder": "W4"
+    }
    },
    "skeleton": {
     "job": "SKEL-B061",
     "context": "plans/context/B061.md",
     "plan_ready": "no",
-    "maturity": "skeleton",
+    "maturity": "built",
     "next": "LAYER-B061-1..5 (background/space, main assets, camera, pulses, pace check)"
    },
    "timing": {
@@ -355,10 +601,6 @@
    },
    "visual": {
     "layers": [
-     {
-      "layer": "skel-cap-b062",
-      "why": "skeleton caption card on black (placeholder)"
-     },
      {
       "layer": "b062-void",
       "why": "computer void background (LAYER-B062-1)"
@@ -579,13 +821,176 @@
       "layer": "b062-label-houseboat",
       "why": "houseboat label at FULL legibility from the moment the fan is up (node 402.046 = voice onset), never a grey ghost (B062.md GAPCLOSE-B062-0815 DECIDED; cut ghost 406.6-407.0 = defect, B062.md CTX-C EVENTS). New asset void-houseboat.png made "
      }
-    ]
+    ],
+    "nodes": [
+     {
+      "id": "b062-push",
+      "type": "views",
+      "views": [
+       [
+        "u6-b062-p15",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b062-push01",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b062-push02",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b062-push03",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b062-push04",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b062-push05",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b062-push06",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b062-push07",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b062-push08",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b062-push09",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b062-push10",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b062-push11",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b062-push12",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b062-push13",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b062-push14",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b062-push15",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b062-p16",
+        0,
+        0,
+        1280,
+        720
+       ]
+      ],
+      "interpolate": "blend",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       7.125917
+      ],
+      "tracks": {
+       "pose": [
+        [
+         1.4,
+         0
+        ],
+        [
+         3.4,
+         16,
+         "linear"
+        ]
+       ]
+      },
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P17-P18 (code P15-P16) + CHOREOGRAPHY.md CUT/B1 + transcript B062",
+      "why": "The one planned cut to FA (P15) on \"Look at the houseboat\" (beat start); one push FA->FB (camL ease baked into the renders) from \"that\" (B062.w05 1.187+0.25 = 1.44) to \"boatness\" (w12 3.17+0.25 = 3.42), dashed step fading in over the second half; P16 held through \"Where does that direction come from?\"."
+     }
+    ],
+    "source": {
+     "pdf": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)",
+     "panels": [
+      "U6 v16 P15 (PDF P17)",
+      "U6 v16 P16 (PDF P18)"
+     ],
+     "choreography": "unit-06/CHOREOGRAPHY.md",
+     "job": "BEAT-B062",
+     "builder": "W4"
+    }
    },
    "skeleton": {
     "job": "SKEL-B062",
     "context": "plans/context/B062.md",
     "plan_ready": "no",
-    "maturity": "skeleton",
+    "maturity": "built",
     "next": "LAYER-B062-1..5 (background/space, main assets, camera, pulses, pace check)"
    },
    "timing": {
@@ -605,10 +1010,6 @@
    },
    "visual": {
     "layers": [
-     {
-      "layer": "skel-cap-b063",
-      "why": "skeleton caption card on black (placeholder)"
-     },
      {
       "layer": "b063-void",
       "why": "computer void background (LAYER-B063-1)"
@@ -897,13 +1298,388 @@
       "layer": "b063-copy-head",
       "why": "LAYER-B063-B065-1 copy to common origin"
      }
-    ]
+    ],
+    "nodes": [
+     {
+      "id": "b063-copy",
+      "type": "views",
+      "views": [
+       [
+        "u6-b062-p16",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-pull01",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-pull02",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-pull03",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-pull04",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-pull05",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-pull06",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-pull07",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-pull08",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-pull09",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-pull10",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-pull11",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-pull12",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-pull13",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-pull14",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-pull15",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-pull16",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-pull17",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-pull18",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-pull19",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-pull20",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-pull21",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-pull22",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-pull23",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-pull24",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-pull25",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-p17a",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-grow01",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-grow02",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-grow03",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-grow04",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-grow05",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-grow06",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-grow07",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-grow08",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-grow09",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-grow10",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-grow11",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-grow12",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-grow13",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-grow14",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-grow15",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-grow16",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-grow17",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b063-p17b",
+        0,
+        0,
+        1280,
+        720
+       ]
+      ],
+      "interpolate": "blend",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       7.678104
+      ],
+      "tracks": {
+       "pose": [
+        [
+         0.55,
+         0
+        ],
+        [
+         3.7,
+         25,
+         "linear"
+        ],
+        [
+         3.75,
+         26,
+         "linear"
+        ],
+        [
+         4.5,
+         26,
+         "linear"
+        ],
+        [
+         6.8,
+         44,
+         "linear"
+        ]
+       ]
+      },
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P19-P20 (code P17A-P17B) + CHOREOGRAPHY.md B2 + transcript B063",
+      "why": "Pull straight back FB->HC with the copy of the step sliding down the shafts from \"take a copy\" (w02 0.58+0.25) to \"origin\" (w13 3.46+0.25 = 3.71); copy turns gold on landing (P17A); grows from \"As the copy grows\" (w14 4.31+0.25 = 4.56) to \"same way\" (w22 6.60+0.25 = 6.85), ending on P17B."
+     }
+    ],
+    "source": {
+     "pdf": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)",
+     "panels": [
+      "U6 v16 P17A (PDF P19)",
+      "U6 v16 P17B (PDF P20)",
+      "U6 v16 P16 (PDF P18) as carry-in"
+     ],
+     "choreography": "unit-06/CHOREOGRAPHY.md",
+     "job": "BEAT-B063",
+     "builder": "W4"
+    }
    },
    "skeleton": {
     "job": "SKEL-B063",
     "context": "plans/context/B063.md",
     "plan_ready": "no",
-    "maturity": "skeleton",
+    "maturity": "built",
     "next": "LAYER-B063-1..5 (background/space, main assets, camera, pulses, pace check)"
    },
    "timing": {
@@ -923,10 +1699,6 @@
    },
    "visual": {
     "layers": [
-     {
-      "layer": "skel-cap-b064",
-      "why": "skeleton caption card on black (placeholder)"
-     },
      {
       "layer": "b064-void",
       "why": "computer void background (LAYER-B064-1)"
@@ -1199,13 +1971,304 @@
       "layer": "b064-origin",
       "why": "common origin dot (purpose_return.py:124 r 3.6 ink (171,189,177) BGR, drawn r 4.7 as b062-origin); on top, handed on to B065 (B064.md:181)."
      }
-    ]
+    ],
+    "nodes": [
+     {
+      "id": "b064-grow",
+      "type": "views",
+      "views": [
+       [
+        "u6-b063-p17b",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b064-grow01",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b064-grow02",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b064-grow03",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b064-grow04",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b064-grow05",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b064-grow06",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b064-grow07",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b064-grow08",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b064-grow09",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b064-grow10",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b064-grow11",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b064-grow12",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b064-grow13",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b064-grow14",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b064-grow15",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b064-grow16",
+        0,
+        0,
+        1280,
+        720
+       ]
+      ],
+      "interpolate": "blend",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       7.402708
+      ],
+      "tracks": {
+       "pose": [
+        [
+         0.35,
+         0
+        ],
+        [
+         2.35,
+         16,
+         "linear"
+        ]
+       ]
+      },
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P21-P22 (code P18-P18B) + CHOREOGRAPHY.md B3 + transcript B064",
+      "why": "HC held: the gold copy keeps growing from \"That step points\" to the house."
+     },
+     {
+      "id": "b064-k-p18",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       2.3,
+       7.402708
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P21-P22 (code P18-P18B) + CHOREOGRAPHY.md B3 + transcript B064",
+      "why": "P18: house wire + \"house\" tag land on \"house\" (B064.w09 2.42+0.25 = 2.67).",
+      "tracks": {
+       "opacity": [
+        [
+         2.3,
+         0
+        ],
+        [
+         2.7,
+         1
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b064-k-p18-plate",
+        "type": "image",
+        "asset": "u06-p18-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P21-P22 (code P18-P18B) + CHOREOGRAPHY.md B3 + transcript B064 | asset line u06-p18-plate (out/unit-06/REGISTRY.json, review-pass)",
+        "why": "plate layer of u06-p18 (asset line, review-pass)"
+       },
+       {
+        "id": "b064-k-p18-overlay",
+        "type": "image",
+        "asset": "u06-p18-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P21-P22 (code P18-P18B) + CHOREOGRAPHY.md B3 + transcript B064 | asset line u06-p18-overlay (out/unit-06/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u06-p18 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:u6-b064-p18",
+       "to": [
+        "u06-p18-plate",
+        "u06-p18-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     },
+     {
+      "id": "b064-k-p18b",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       3.15,
+       7.402708
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P21-P22 (code P18-P18B) + CHOREOGRAPHY.md B3 + transcript B064",
+      "why": "P18B: house dims, the step at the houseboat glows gold, from \"It is part\" (w10 3.22+0.25 = 3.47).",
+      "tracks": {
+       "opacity": [
+        [
+         3.15,
+         0
+        ],
+        [
+         3.5,
+         1
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b064-k-p18b-plate",
+        "type": "image",
+        "asset": "u06-p18b-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P21-P22 (code P18-P18B) + CHOREOGRAPHY.md B3 + transcript B064 | asset line u06-p18b-plate (out/unit-06/REGISTRY.json, review-pass)",
+        "why": "plate layer of u06-p18b (asset line, review-pass)"
+       },
+       {
+        "id": "b064-k-p18b-overlay",
+        "type": "image",
+        "asset": "u06-p18b-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P21-P22 (code P18-P18B) + CHOREOGRAPHY.md B3 + transcript B064 | asset line u06-p18b-overlay (out/unit-06/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u06-p18b (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:u6-b064-p18b",
+       "to": [
+        "u06-p18b-plate",
+        "u06-p18b-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     }
+    ],
+    "source": {
+     "pdf": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)",
+     "panels": [
+      "U6 v16 P18 (PDF P21)",
+      "U6 v16 P18B (PDF P22)"
+     ],
+     "choreography": "unit-06/CHOREOGRAPHY.md",
+     "job": "BEAT-B064",
+     "builder": "W4"
+    }
    },
    "skeleton": {
     "job": "SKEL-B064",
     "context": "plans/context/B064.md",
     "plan_ready": "no",
-    "maturity": "skeleton",
+    "maturity": "built",
     "next": "LAYER-B064-1..5 (background/space, main assets, camera, pulses, pace check)"
    },
    "timing": {
@@ -1228,10 +2291,6 @@
      {
       "layer": "b065-void",
       "why": "computer void background (LAYER-B065-1; context/B065.md:437 + :62, b061-065.style.md:12 dark void throughout)"
-     },
-     {
-      "layer": "skel-cap-b065",
-      "why": "skeleton caption card on black (placeholder)"
      },
      {
       "layer": "b065-fan",
@@ -1561,13 +2620,392 @@
       "layer": "b065-house-tipdot",
       "why": "LAYER-B065-2 house-tip dot at mean tip"
      }
-    ]
+    ],
+    "nodes": [
+     {
+      "id": "b065-push",
+      "type": "views",
+      "views": [
+       [
+        "u6-b064-p18b",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push01",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push02",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push03",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push04",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push05",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push06",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push07",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push08",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push09",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push10",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push11",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push12",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push13",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push14",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push15",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push16",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push17",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push18",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push19",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push20",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push21",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push22",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push23",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push24",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push25",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push26",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push27",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push28",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-p19",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push3-01",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push3-02",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push3-03",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push3-04",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push3-05",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push3-06",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push3-07",
+        0,
+        0,
+        1280,
+        720
+       ],
+       [
+        "u6-b065-push3-08",
+        0,
+        0,
+        1280,
+        720
+       ]
+      ],
+      "interpolate": "blend",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       6.982313
+      ],
+      "tracks": {
+       "pose": [
+        [
+         0.3,
+         0
+        ],
+        [
+         3.9,
+         29,
+         "linear"
+        ],
+        [
+         4.95,
+         37,
+         "linear"
+        ]
+       ]
+      },
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P23-P24 (code P19-P20) + CHOREOGRAPHY.md B4-B5 + HANDOVER-to-U07-v12 + transcript B065",
+      "why": "One push along the gold house arrow from \"As we draw closer\" (w01 0+0.25) to P19 at \"cluster\" (w11 3.89+0.25 = 4.14): boats, step and wires fade, the ten thin arrows split from the gold shaft; the push continues past P19."
+     },
+     {
+      "id": "b065-k-p20",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.75,
+       6.982313
+      ],
+      "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P23-P24 (code P19-P20) + CHOREOGRAPHY.md B4-B5 + HANDOVER-to-U07-v12 + transcript B065",
+      "why": "P20 held beside the tip: ten kinds of house round the gold average, lands on \"The direction\" (w12 4.99+0.25 = 5.24) and holds to the end = Unit 7 frame 1 (HANDOVER-to-U07-v12 picture).",
+      "tracks": {
+       "opacity": [
+        [
+         4.75,
+         0
+        ],
+        [
+         5.2,
+         1
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b065-k-p20-plate",
+        "type": "image",
+        "asset": "u06-p20-plate",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P23-P24 (code P19-P20) + CHOREOGRAPHY.md B4-B5 + HANDOVER-to-U07-v12 + transcript B065 | asset line u06-p20-plate (out/unit-06/REGISTRY.json, review-pass)",
+        "why": "plate layer of u06-p20 (asset line, review-pass)"
+       },
+       {
+        "id": "b065-k-p20-overlay",
+        "type": "image",
+        "asset": "u06-p20-overlay",
+        "box": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "src": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf P23-P24 (code P19-P20) + CHOREOGRAPHY.md B4-B5 + HANDOVER-to-U07-v12 + transcript B065 | asset line u06-p20-overlay (out/unit-06/REGISTRY.json, review-pass)",
+        "why": "overlay layer of u06-p20 (asset line, review-pass)"
+       }
+      ],
+      "w28_swap": {
+       "replaced_still": "was:u6-b065-p20",
+       "to": [
+        "u06-p20-plate",
+        "u06-p20-overlay"
+       ],
+       "note": "W28 2026-12-19: PDF still -> asset-line layered asset (timing/box/tracks/layering unchanged; no balloon/caption layer: the replaced still had none)"
+      }
+     }
+    ],
+    "source": {
+     "pdf": "your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v16.pdf (Hadi accepted 2026-12-19 13:31)",
+     "panels": [
+      "U6 v16 P19 (PDF P23)",
+      "U6 v16 P20 (PDF P24, handover)"
+     ],
+     "choreography": "unit-06/CHOREOGRAPHY.md",
+     "job": "BEAT-B065",
+     "builder": "W4"
+    }
    },
    "skeleton": {
     "job": "SKEL-B065",
     "context": "plans/context/B065.md",
     "plan_ready": "no",
-    "maturity": "skeleton",
+    "maturity": "built",
     "next": "LAYER-B065-1..5 (background/space, main assets, camera, pulses, pace check)"
    },
    "timing": {
@@ -12417,86 +13855,6 @@
       ]
      ]
     }
-   },
-   {
-    "id": "skel-cap-b061",
-    "type": "image",
-    "asset": "skel-cap-b061",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     463.378168,
-     471.249855
-    ],
-    "why": "SKEL-B061: caption card = the approved words, on black, until picture layers land."
-   },
-   {
-    "id": "skel-cap-b062",
-    "type": "image",
-    "asset": "skel-cap-b062",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     471.249855,
-     478.375772
-    ],
-    "why": "SKEL-B062: caption card = the approved words, on black, until picture layers land."
-   },
-   {
-    "id": "skel-cap-b063",
-    "type": "image",
-    "asset": "skel-cap-b063",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     478.375772,
-     486.053876
-    ],
-    "why": "SKEL-B063: caption card = the approved words, on black, until picture layers land."
-   },
-   {
-    "id": "skel-cap-b064",
-    "type": "image",
-    "asset": "skel-cap-b064",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     486.053876,
-     493.456584
-    ],
-    "why": "SKEL-B064: caption card = the approved words, on black, until picture layers land."
-   },
-   {
-    "id": "skel-cap-b065",
-    "type": "image",
-    "asset": "skel-cap-b065",
-    "box": [
-     0,
-     0,
-     1280,
-     720
-    ],
-    "time": [
-     493.456584,
-     500.438897
-    ],
-    "why": "SKEL-B065: caption card = the approved words, on black, until picture layers land."
    }
   ]
  },
@@ -12590,6 +13948,646 @@
    "src": "assets/skeleton/captions/B065.png",
    "sha256": "da90f0ff75bdebd319bb93a6deba7cdb7cc8fbd655325e1f2e1a582891ee1315",
    "note": "skeleton caption card (placeholder, replaced by picture layers)"
+  },
+  "u6-b062-p15": {
+   "src": "assets/unit-06/b062/p15.jpg",
+   "sha256": "62803c41c821be994de6fff8895d54e27657a95bbbc4270e90511365878a31f9",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): P15 far side view FA"
+  },
+  "u6-b062-push01": {
+   "src": "assets/unit-06/b062/push01.jpg",
+   "sha256": "96a1f32e20084168ac1121a1edcb1b7040c786f4e15f5d60e7c140617413e356",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FA->FB push push:0.062500"
+  },
+  "u6-b062-push02": {
+   "src": "assets/unit-06/b062/push02.jpg",
+   "sha256": "0393e1a79f8bf06eadcdc207ee347d9a05ea0d85cec3f41d5175e706d9cc7ddb",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FA->FB push push:0.125000"
+  },
+  "u6-b062-push03": {
+   "src": "assets/unit-06/b062/push03.jpg",
+   "sha256": "6b0493ef2dde46f91553e55a7596242950b0196fed6f515768885cac95c19d76",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FA->FB push push:0.187500"
+  },
+  "u6-b062-push04": {
+   "src": "assets/unit-06/b062/push04.jpg",
+   "sha256": "2964de262c46b67ff07ff1a3a1316e36d0d57e9eddbcd75db64035cef3dda24d",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FA->FB push push:0.250000"
+  },
+  "u6-b062-push05": {
+   "src": "assets/unit-06/b062/push05.jpg",
+   "sha256": "da8b1ffcd382df3af3b7f51122a60deff54da5b76b13512c1652601e567fc22c",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FA->FB push push:0.312500"
+  },
+  "u6-b062-push06": {
+   "src": "assets/unit-06/b062/push06.jpg",
+   "sha256": "6bd62f8de614efdc8062435b065b01dc8a8eced93369699d8863e3f4199cf9aa",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FA->FB push push:0.375000"
+  },
+  "u6-b062-push07": {
+   "src": "assets/unit-06/b062/push07.jpg",
+   "sha256": "fa8ec4d83649859b9af4994489544f13857d9a946eff4430daadea73e44b7ee1",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FA->FB push push:0.437500"
+  },
+  "u6-b062-push08": {
+   "src": "assets/unit-06/b062/push08.jpg",
+   "sha256": "a4541622ee8e7a71ea5637c9c0e7ee3138bd5b640458ba284449d822de63c9a8",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FA->FB push push:0.500000"
+  },
+  "u6-b062-push09": {
+   "src": "assets/unit-06/b062/push09.jpg",
+   "sha256": "89ae386a54e387eaea4ea0e0c44d05399cde1808ff38f84ab27363eca5b93435",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FA->FB push push:0.562500"
+  },
+  "u6-b062-push10": {
+   "src": "assets/unit-06/b062/push10.jpg",
+   "sha256": "3ca578e8b40539d78a401d70e642d7c616253c23c3af8eb812c4998d6443f27d",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FA->FB push push:0.625000"
+  },
+  "u6-b062-push11": {
+   "src": "assets/unit-06/b062/push11.jpg",
+   "sha256": "e1ed00560a6894a2585605d527d9f1ef30778791caa6c1d8e6f343116efe231b",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FA->FB push push:0.687500"
+  },
+  "u6-b062-push12": {
+   "src": "assets/unit-06/b062/push12.jpg",
+   "sha256": "40f49215f13d62dd27a3a6b27574eb9070768abf84e18c6191582b3ab51ccccf",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FA->FB push push:0.750000"
+  },
+  "u6-b062-push13": {
+   "src": "assets/unit-06/b062/push13.jpg",
+   "sha256": "c9538f09c408f3f297bbd1892241b964e1f9c835f117fce21270f44a25401181",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FA->FB push push:0.812500"
+  },
+  "u6-b062-push14": {
+   "src": "assets/unit-06/b062/push14.jpg",
+   "sha256": "cf7e8b296e63bc476f47f22e0f15201aed71d2e5a70e3f923ce3c1bc021ac3f5",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FA->FB push push:0.875000"
+  },
+  "u6-b062-push15": {
+   "src": "assets/unit-06/b062/push15.jpg",
+   "sha256": "1c8ca2871edee3438ed81a7b33c54415f699dd964838dc02ec6a998f6b94fbcc",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FA->FB push push:0.937500"
+  },
+  "u6-b062-p16": {
+   "src": "assets/unit-06/b062/p16.jpg",
+   "sha256": "dc89198786911614c076293dd474a6c203131e19aeeb803ad9997cfc2ec2c4a3",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): P16 at FB, dashed step"
+  },
+  "u6-b063-pull01": {
+   "src": "assets/unit-06/b063/pull01.jpg",
+   "sha256": "a243cdf12d1e1dbe53cbc7f7eb54066a807e564cb8fb140a3f583373ffbb7ffe",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FB->HC pull back, copy slides pull:0.040000"
+  },
+  "u6-b063-pull02": {
+   "src": "assets/unit-06/b063/pull02.jpg",
+   "sha256": "11ec4dc1beb44f480f08d2e7b0b72d4c5520fd0e0f3157ac4fe22fc1895a0a30",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FB->HC pull back, copy slides pull:0.080000"
+  },
+  "u6-b063-pull03": {
+   "src": "assets/unit-06/b063/pull03.jpg",
+   "sha256": "c9a61d463250019bb1357d7319d6f1ae63e5bc14bef54b9a2e737b74e14f8018",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FB->HC pull back, copy slides pull:0.120000"
+  },
+  "u6-b063-pull04": {
+   "src": "assets/unit-06/b063/pull04.jpg",
+   "sha256": "63b44be37962b866c24479e198ac9b9d94a9599d05f19c673a6f1f8a93f6d71e",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FB->HC pull back, copy slides pull:0.160000"
+  },
+  "u6-b063-pull05": {
+   "src": "assets/unit-06/b063/pull05.jpg",
+   "sha256": "ec7a400f06e01d04c99562ba63a0584ea4183942491a200d2aedcf9c7c759270",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FB->HC pull back, copy slides pull:0.200000"
+  },
+  "u6-b063-pull06": {
+   "src": "assets/unit-06/b063/pull06.jpg",
+   "sha256": "6d28495273fa5c107955ed3a4c40c5181d6523a594e804b9f062dca061154028",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FB->HC pull back, copy slides pull:0.240000"
+  },
+  "u6-b063-pull07": {
+   "src": "assets/unit-06/b063/pull07.jpg",
+   "sha256": "e2be8b9cb303ebd269d99003e03eef4e1a0bdaf72256a038cb0f95fbce8dd32b",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FB->HC pull back, copy slides pull:0.280000"
+  },
+  "u6-b063-pull08": {
+   "src": "assets/unit-06/b063/pull08.jpg",
+   "sha256": "ea61d2de45ba6a92a4833c72b54d1ae8eaabc052075c8b8a4619e790847aa13b",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FB->HC pull back, copy slides pull:0.320000"
+  },
+  "u6-b063-pull09": {
+   "src": "assets/unit-06/b063/pull09.jpg",
+   "sha256": "60e35519f2210524d81f877b256eb104249682ba8c8e1adec2823dc7741b2f4b",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FB->HC pull back, copy slides pull:0.360000"
+  },
+  "u6-b063-pull10": {
+   "src": "assets/unit-06/b063/pull10.jpg",
+   "sha256": "b352325254cd1046a3de29674f503af221506dba115ebfd76f88f0ef56c74b3a",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FB->HC pull back, copy slides pull:0.400000"
+  },
+  "u6-b063-pull11": {
+   "src": "assets/unit-06/b063/pull11.jpg",
+   "sha256": "2d8c6aef6dcfa3cd6ff5790017c68c7cb936af194b53fb8eed5801ebccb13a08",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FB->HC pull back, copy slides pull:0.440000"
+  },
+  "u6-b063-pull12": {
+   "src": "assets/unit-06/b063/pull12.jpg",
+   "sha256": "ddc156a3a689d94fec335231e21ffba0f7828734b24879804b4836dd473e0198",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FB->HC pull back, copy slides pull:0.480000"
+  },
+  "u6-b063-pull13": {
+   "src": "assets/unit-06/b063/pull13.jpg",
+   "sha256": "210aaba9e7d95ccebc4adb7bf9dbec339c5ad5ccdf38e1760649c047e1a019f2",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FB->HC pull back, copy slides pull:0.520000"
+  },
+  "u6-b063-pull14": {
+   "src": "assets/unit-06/b063/pull14.jpg",
+   "sha256": "0de322f40493f769e4a7fc042caac7f20e5c537e63ba754fe5e9bc70202db350",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FB->HC pull back, copy slides pull:0.560000"
+  },
+  "u6-b063-pull15": {
+   "src": "assets/unit-06/b063/pull15.jpg",
+   "sha256": "966b5661a8acfd527c15fda31b30a747d66ad2792775b12edc5d4803495eb864",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FB->HC pull back, copy slides pull:0.600000"
+  },
+  "u6-b063-pull16": {
+   "src": "assets/unit-06/b063/pull16.jpg",
+   "sha256": "1b6bb2099a522ee3a43d2fbef34ddd559283171485e1ab59cd530a0bc7b0a08b",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FB->HC pull back, copy slides pull:0.640000"
+  },
+  "u6-b063-pull17": {
+   "src": "assets/unit-06/b063/pull17.jpg",
+   "sha256": "a16c311ac8ff67f496d9c8661a2c20b40976e009b1a9f0f46433a76b721e7e99",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FB->HC pull back, copy slides pull:0.680000"
+  },
+  "u6-b063-pull18": {
+   "src": "assets/unit-06/b063/pull18.jpg",
+   "sha256": "f93c84e1ae4c48b2db66297ce27ef8ca2aeb81ed01c686ce7821d120c9f49617",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FB->HC pull back, copy slides pull:0.720000"
+  },
+  "u6-b063-pull19": {
+   "src": "assets/unit-06/b063/pull19.jpg",
+   "sha256": "387aa5cdde6f7b58867030bc7efcccfeebb4ea4c4815468d60a211e3cc1c76cf",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FB->HC pull back, copy slides pull:0.760000"
+  },
+  "u6-b063-pull20": {
+   "src": "assets/unit-06/b063/pull20.jpg",
+   "sha256": "65b66ac2583023096363ebd3f2902f59f693d7acebaba4ab58a06c9697023d2e",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FB->HC pull back, copy slides pull:0.800000"
+  },
+  "u6-b063-pull21": {
+   "src": "assets/unit-06/b063/pull21.jpg",
+   "sha256": "d3710421eeaa34a68742766ff373e38088cd704d96f2d4d2ae564a4df998efb8",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FB->HC pull back, copy slides pull:0.840000"
+  },
+  "u6-b063-pull22": {
+   "src": "assets/unit-06/b063/pull22.jpg",
+   "sha256": "95a2f20a30da9583a8e039d0779857d3b6ffe2b82f81aea26b2181d26064b925",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FB->HC pull back, copy slides pull:0.880000"
+  },
+  "u6-b063-pull23": {
+   "src": "assets/unit-06/b063/pull23.jpg",
+   "sha256": "f358fffc582f10f1acd9749739f44d3225def1cf5b1640cfc9fe03f6a077401c",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FB->HC pull back, copy slides pull:0.920000"
+  },
+  "u6-b063-pull24": {
+   "src": "assets/unit-06/b063/pull24.jpg",
+   "sha256": "3fb836000dc65ab8c565c9c7af946a7275fd96bb55bfdb5250601021cb7265da",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FB->HC pull back, copy slides pull:0.960000"
+  },
+  "u6-b063-pull25": {
+   "src": "assets/unit-06/b063/pull25.jpg",
+   "sha256": "c3df74f662308361e612f01bd245300518c779f8407155d783e4fb24c71a5326",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): FB->HC pull back, copy slides pull:1.000000"
+  },
+  "u6-b063-p17a": {
+   "src": "assets/unit-06/b063/p17a.jpg",
+   "sha256": "fc10b1538e32490612d74704c764635a53d692b6c567d6dacb75b03f73d85bbe",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): P17A copy landed gold at the common origin"
+  },
+  "u6-b063-grow01": {
+   "src": "assets/unit-06/b063/grow01.jpg",
+   "sha256": "c1ee9be13f82c0025f83038ece04a4e7a6e8e6570475ee8232480b6abb5fac07",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows grow:1.441015"
+  },
+  "u6-b063-grow02": {
+   "src": "assets/unit-06/b063/grow02.jpg",
+   "sha256": "c93ffb59d739258bd8b3bb8fe14a7f4f7fd2a7727600da2cd92a80b8ea176cf5",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows grow:1.557750"
+  },
+  "u6-b063-grow03": {
+   "src": "assets/unit-06/b063/grow03.jpg",
+   "sha256": "b812e410c4da488fc0b6b3950cf5d6e83b8e5b6bc1d1e63c4b58739a249c1f12",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows grow:1.740741"
+  },
+  "u6-b063-grow04": {
+   "src": "assets/unit-06/b063/grow04.jpg",
+   "sha256": "fb105b34eaaeb26824d4720562cd2ddcbaaa6f9a263b6154f6bd44336434c2e5",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows grow:1.980521"
+  },
+  "u6-b063-grow05": {
+   "src": "assets/unit-06/b063/grow05.jpg",
+   "sha256": "6822a8f630f07bd2394fb1daabdc54a035dd93c4634333a192ecc2807e5069a9",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows grow:2.267627"
+  },
+  "u6-b063-grow06": {
+   "src": "assets/unit-06/b063/grow06.jpg",
+   "sha256": "eac8b7fcc87a80310bb751127f43bd1b6eaa622aba867e995128bbbe13e8b6a8",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows grow:2.592593"
+  },
+  "u6-b063-grow07": {
+   "src": "assets/unit-06/b063/grow07.jpg",
+   "sha256": "b4409582cb6a93e08dd2cf8b280b2d17fe906a214d8d068d45422c70b2c026ce",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows grow:2.945953"
+  },
+  "u6-b063-grow08": {
+   "src": "assets/unit-06/b063/grow08.jpg",
+   "sha256": "9b9c07fc5b8dd01038d27ad9afabff7c145e81225f6194ff8ff27082bc114fc9",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows grow:3.318244"
+  },
+  "u6-b063-grow09": {
+   "src": "assets/unit-06/b063/grow09.jpg",
+   "sha256": "bc97b31837a0535d75d46237228daca65719ae79dbbb8f7d9a788019faba607d",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows grow:3.700000"
+  },
+  "u6-b063-grow10": {
+   "src": "assets/unit-06/b063/grow10.jpg",
+   "sha256": "18f1eeb9de6927d25663af3795178f72844b7980e906d3fcb903eb9d0b3db60c",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows grow:4.081756"
+  },
+  "u6-b063-grow11": {
+   "src": "assets/unit-06/b063/grow11.jpg",
+   "sha256": "baef97e2f74ba5431b651ae7b252b6a94d78a952e361f1ab56e15e7630ea5ef9",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows grow:4.454047"
+  },
+  "u6-b063-grow12": {
+   "src": "assets/unit-06/b063/grow12.jpg",
+   "sha256": "6579f7a0a7a1ce919f5c2ecf8ae8203663aff3e7f5b9f18b1af61eead3496c69",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows grow:4.807407"
+  },
+  "u6-b063-grow13": {
+   "src": "assets/unit-06/b063/grow13.jpg",
+   "sha256": "6e020155963d9e35e81946e34c66c6049d88be2f4d7f6ba64f2208f0988867cb",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows grow:5.132373"
+  },
+  "u6-b063-grow14": {
+   "src": "assets/unit-06/b063/grow14.jpg",
+   "sha256": "094111cd34c494dc57a725c63fd6bf5c7f815193328b86f3fbad6255153d6f5a",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows grow:5.419479"
+  },
+  "u6-b063-grow15": {
+   "src": "assets/unit-06/b063/grow15.jpg",
+   "sha256": "f9217efc2e34c70da113e7299fd1995d78b173bca23736dfe7e645961e9aecf2",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows grow:5.659259"
+  },
+  "u6-b063-grow16": {
+   "src": "assets/unit-06/b063/grow16.jpg",
+   "sha256": "f19955ed2ee23ec22df379551440a8f2b5572749e0210aef680ae11a03278c26",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows grow:5.842250"
+  },
+  "u6-b063-grow17": {
+   "src": "assets/unit-06/b063/grow17.jpg",
+   "sha256": "c0a56dc1f39f990a0cf5152447b9361adf24c7daf9e90d1ec4e09f3cd6449b6c",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows grow:5.958985"
+  },
+  "u6-b063-p17b": {
+   "src": "assets/unit-06/b063/p17b.jpg",
+   "sha256": "cbb7b81bed053fe1a92b952ef53818d53859493ea79c2361d2541d166ddb1977",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): P17B copy grown, parallel to the step"
+  },
+  "u6-b064-grow01": {
+   "src": "assets/unit-06/b064/grow01.jpg",
+   "sha256": "55b0bfd912263117d11e7c465165dfba72b1d23814751c5f3e62f1933f974561",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows toward the house grow:6.039307:0.349438"
+  },
+  "u6-b064-grow02": {
+   "src": "assets/unit-06/b064/grow02.jpg",
+   "sha256": "a93ecc69c4f201b97f5cb3960b6c1c8cb8f905f9f24c4e9bb48ab6c47efdeb09",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows toward the house grow:6.150391:0.347852"
+  },
+  "u6-b064-grow03": {
+   "src": "assets/unit-06/b064/grow03.jpg",
+   "sha256": "67aabdd97dbcfcfa28a16210eb2494f09c38fc73718636fad1d2087d333376b9",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows toward the house grow:6.322998:0.345386"
+  },
+  "u6-b064-grow04": {
+   "src": "assets/unit-06/b064/grow04.jpg",
+   "sha256": "9603f80100e58a77089337b511dabf179919488b8e734caa27fe07ba2089225e",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows toward the house grow:6.546875:0.342187"
+  },
+  "u6-b064-grow05": {
+   "src": "assets/unit-06/b064/grow05.jpg",
+   "sha256": "b983d42a245be0488ab8b5c52bd9318d10b77a1a7872a0a792e55132e9ed2e81",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows toward the house grow:6.811768:0.338403"
+  },
+  "u6-b064-grow06": {
+   "src": "assets/unit-06/b064/grow06.jpg",
+   "sha256": "2010775bd825769b97eb8cc81ddd255895df298a730416ddf9de350fb4b2678c",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows toward the house grow:7.107422:0.334180"
+  },
+  "u6-b064-grow07": {
+   "src": "assets/unit-06/b064/grow07.jpg",
+   "sha256": "ac20da131b6d2af8cc8ac80a1bc2c933388c58522c3140b759d6443f645fd53b",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows toward the house grow:7.423584:0.329663"
+  },
+  "u6-b064-grow08": {
+   "src": "assets/unit-06/b064/grow08.jpg",
+   "sha256": "f26158625a5328677eea5aad55a4719e5f1dfde0d14c49fc2516bbae98ed10e3",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows toward the house grow:7.750000:0.325000"
+  },
+  "u6-b064-grow09": {
+   "src": "assets/unit-06/b064/grow09.jpg",
+   "sha256": "615bc71d619323e6bae2e2a6d1d5ab63fd24c1138266b6eb7bbe2667e2636dc5",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows toward the house grow:8.076416:0.320337"
+  },
+  "u6-b064-grow10": {
+   "src": "assets/unit-06/b064/grow10.jpg",
+   "sha256": "dd83031bc76690e008212007c796dc2ced9ad20ec763c9e11a3cb70df11637b4",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows toward the house grow:8.392578:0.315820"
+  },
+  "u6-b064-grow11": {
+   "src": "assets/unit-06/b064/grow11.jpg",
+   "sha256": "3332903569c28ca48de6fcaadd9c55aac0689c5c31d9266c1b83f3bc3941cd00",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows toward the house grow:8.688232:0.311597"
+  },
+  "u6-b064-grow12": {
+   "src": "assets/unit-06/b064/grow12.jpg",
+   "sha256": "5bd1e5b697d3c89e09275c1c0e7dde9575303ed3b1ca3dd13952ededf49cc320",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows toward the house grow:8.953125:0.307812"
+  },
+  "u6-b064-grow13": {
+   "src": "assets/unit-06/b064/grow13.jpg",
+   "sha256": "8cbabcd6e6592eef8ef063535fb1f80e35abcd4d90e449f17d139ce1bd34722f",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows toward the house grow:9.177002:0.304614"
+  },
+  "u6-b064-grow14": {
+   "src": "assets/unit-06/b064/grow14.jpg",
+   "sha256": "a7011221d14f9f630dbd42cb2fbd40d8ea1aaf8372346c574f9743bdc84ffb89",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows toward the house grow:9.349609:0.302148"
+  },
+  "u6-b064-grow15": {
+   "src": "assets/unit-06/b064/grow15.jpg",
+   "sha256": "87a61cb086ee61f0a9cb691d66df546da94b2605da7abf73d418d45c31a08e3c",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows toward the house grow:9.460693:0.300562"
+  },
+  "u6-b064-grow16": {
+   "src": "assets/unit-06/b064/grow16.jpg",
+   "sha256": "860a1d53f734bbe5e4225192da5d2db6de098144dc6854aa21ff31db98a2fee2",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): copy grows toward the house grow:9.500000:0.300000"
+  },
+  "u6-b064-p18b": {
+   "src": "assets/unit-06/b064/p18b.jpg",
+   "sha256": "878096fdf281b75fa002f357bb9bfb17b353be19e73e38442462971890cbb359",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): P18B house dims, step glows gold"
+  },
+  "u6-b065-push01": {
+   "src": "assets/unit-06/b065/push01.jpg",
+   "sha256": "ae15dddd485f95dc8fa92f2c83a4e932a57a54128ee6a64e7786c20385cbecb2",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): HC->house_cam push push2:0.034483"
+  },
+  "u6-b065-push02": {
+   "src": "assets/unit-06/b065/push02.jpg",
+   "sha256": "50d572307de73499a5a927e56c2ddceaa084833791a7ff026ea20fff87506900",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): HC->house_cam push push2:0.068966"
+  },
+  "u6-b065-push03": {
+   "src": "assets/unit-06/b065/push03.jpg",
+   "sha256": "b1a1c69ce0d44f5040c5e8ff9fabb4ccd1d4a25f5bffecd60a1bd1f9748a4e23",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): HC->house_cam push push2:0.103448"
+  },
+  "u6-b065-push04": {
+   "src": "assets/unit-06/b065/push04.jpg",
+   "sha256": "038e8b61420d32e4023e8ed2c724084abc8dcd4d278212ba00e2fb3f5d039891",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): HC->house_cam push push2:0.137931"
+  },
+  "u6-b065-push05": {
+   "src": "assets/unit-06/b065/push05.jpg",
+   "sha256": "1b3d902367895992250ecf0ed1909820d6038cbadc40d2d54b4782a092492012",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): HC->house_cam push push2:0.172414"
+  },
+  "u6-b065-push06": {
+   "src": "assets/unit-06/b065/push06.jpg",
+   "sha256": "ed80cb7ad8b44cfbb40753cf8795bcefc1423256c4ef9b37c62b1745ec394684",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): HC->house_cam push push2:0.206897"
+  },
+  "u6-b065-push07": {
+   "src": "assets/unit-06/b065/push07.jpg",
+   "sha256": "01b13a8fb7076676ea9456be09ff860b6f86bc4388142a7890121342a6f8b43e",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): HC->house_cam push push2:0.241379"
+  },
+  "u6-b065-push08": {
+   "src": "assets/unit-06/b065/push08.jpg",
+   "sha256": "83c85a7eafd4dca2f461c91b45c1cb0720f073a20e8e5fa705053dc6fa0fe5c0",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): HC->house_cam push push2:0.275862"
+  },
+  "u6-b065-push09": {
+   "src": "assets/unit-06/b065/push09.jpg",
+   "sha256": "e44a442de14ddbdb6470f78f1e3f669c0081a1d89baa5fc538282c66b9d3ae74",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): HC->house_cam push push2:0.310345"
+  },
+  "u6-b065-push10": {
+   "src": "assets/unit-06/b065/push10.jpg",
+   "sha256": "f1e81aa8155408e7bdc2445de20e4989dd548d524eeebb70bf8dcb7eca63e797",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): HC->house_cam push push2:0.344828"
+  },
+  "u6-b065-push11": {
+   "src": "assets/unit-06/b065/push11.jpg",
+   "sha256": "1608d9a50e323d3bff8afaee0de1bdd78d86561b2d3b6ca6e7d5d152ac69ee06",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): HC->house_cam push push2:0.379310"
+  },
+  "u6-b065-push12": {
+   "src": "assets/unit-06/b065/push12.jpg",
+   "sha256": "922fc3007190f0180a8ebfdd2dc9d4525d1caaf8caced9e7e359269bc63a3d9e",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): HC->house_cam push push2:0.413793"
+  },
+  "u6-b065-push13": {
+   "src": "assets/unit-06/b065/push13.jpg",
+   "sha256": "995bb91c8cbc3b2cc367c915afdb23255ec33fd8e80dc29a53d0ca8d235b24f5",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): HC->house_cam push push2:0.448276"
+  },
+  "u6-b065-push14": {
+   "src": "assets/unit-06/b065/push14.jpg",
+   "sha256": "aec14d1e8058f2f62b1ec2c392674000cca808c32f7823d8ce81d1eb310b7bc7",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): HC->house_cam push push2:0.482759"
+  },
+  "u6-b065-push15": {
+   "src": "assets/unit-06/b065/push15.jpg",
+   "sha256": "16fa530462a3c2a462a7aa9ab0ab999fb24b2c0213b441cfaf27a787bc3092ba",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): HC->house_cam push push2:0.517241"
+  },
+  "u6-b065-push16": {
+   "src": "assets/unit-06/b065/push16.jpg",
+   "sha256": "31574ecdc31392ff2ae5a219bf9a8418cec7a2b41aac0a7a7380613280805707",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): HC->house_cam push push2:0.551724"
+  },
+  "u6-b065-push17": {
+   "src": "assets/unit-06/b065/push17.jpg",
+   "sha256": "a7d011b4023c6d64e1ee9fb931024f5477b2e6394c48ed56897ba9f1733fbdee",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): HC->house_cam push push2:0.586207"
+  },
+  "u6-b065-push18": {
+   "src": "assets/unit-06/b065/push18.jpg",
+   "sha256": "a66bfce569dfd2bb8678613585ce5e566d2df14bde7001e8b3339b8020858bf2",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): HC->house_cam push push2:0.620690"
+  },
+  "u6-b065-push19": {
+   "src": "assets/unit-06/b065/push19.jpg",
+   "sha256": "e1a866d788f7dcc173cbcb05b7ca16d24b467175754d31144cbacf5739ab6db9",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): HC->house_cam push push2:0.655172"
+  },
+  "u6-b065-push20": {
+   "src": "assets/unit-06/b065/push20.jpg",
+   "sha256": "9c67627bfb580ac589b7946bdd30da423a272c64951a323c156c87d5e911f366",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): HC->house_cam push push2:0.689655"
+  },
+  "u6-b065-push21": {
+   "src": "assets/unit-06/b065/push21.jpg",
+   "sha256": "e2f238b554ebc4a5ea3855162d765c842907e1608e75d59eda4d30d373b18d1b",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): HC->house_cam push push2:0.724138"
+  },
+  "u6-b065-push22": {
+   "src": "assets/unit-06/b065/push22.jpg",
+   "sha256": "0bf71b3d6f92d646de1e03316720555b82abc7e6ea5d86a5b717a0094f030604",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): HC->house_cam push push2:0.758621"
+  },
+  "u6-b065-push23": {
+   "src": "assets/unit-06/b065/push23.jpg",
+   "sha256": "5f39e15a2dc6c82d3ed6f8c7259ffce5155a407b1b1be259b9f54c65393de193",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): HC->house_cam push push2:0.793103"
+  },
+  "u6-b065-push24": {
+   "src": "assets/unit-06/b065/push24.jpg",
+   "sha256": "0b12753b0c1ee5f5e4b41b70a6144b8c019188b2c4c78d23a3b33f8024437308",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): HC->house_cam push push2:0.827586"
+  },
+  "u6-b065-push25": {
+   "src": "assets/unit-06/b065/push25.jpg",
+   "sha256": "e7a42ea2b25e01af376ce964bf57846941e1bc0b5d94e722c68d3c427ad1abe2",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): HC->house_cam push push2:0.862069"
+  },
+  "u6-b065-push26": {
+   "src": "assets/unit-06/b065/push26.jpg",
+   "sha256": "8cc32e14c5f3c1650b5f421188310bb101ce22440a34754af904ab86bd12f1c2",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): HC->house_cam push push2:0.896552"
+  },
+  "u6-b065-push27": {
+   "src": "assets/unit-06/b065/push27.jpg",
+   "sha256": "f3f96f791f93be0277e62f948ae5edaf4b31a2436400657fbd6e7d4d6e5a7803",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): HC->house_cam push push2:0.931034"
+  },
+  "u6-b065-push28": {
+   "src": "assets/unit-06/b065/push28.jpg",
+   "sha256": "0f816ad359f3de28ebc14e55b2e0dec7aa36f719876223613a0939f37fee5acb",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): HC->house_cam push push2:0.965517"
+  },
+  "u6-b065-p19": {
+   "src": "assets/unit-06/b065/p19.jpg",
+   "sha256": "8463b35ca06963832f9a8d20eaf18f5c4e72d568ba7d9a21dfe67fc6bcf14513",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): P19 halfway, the house arrow splitting"
+  },
+  "u6-b065-push3-01": {
+   "src": "assets/unit-06/b065/push3-01.jpg",
+   "sha256": "d0182a6563a9d3711fc669fbe9dfd4a9a1aa9e32ba9af22f7079eb52440386eb",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): push continues past P19 push3:0.125000"
+  },
+  "u6-b065-push3-02": {
+   "src": "assets/unit-06/b065/push3-02.jpg",
+   "sha256": "f31df0df3056d849d93f158d472dcbc90a09d55698efcf3c8ed38fafad853217",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): push continues past P19 push3:0.250000"
+  },
+  "u6-b065-push3-03": {
+   "src": "assets/unit-06/b065/push3-03.jpg",
+   "sha256": "a29d1afacb91f147cc38b61a036525aeb5b1229a432136ff855faa14151f5931",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): push continues past P19 push3:0.375000"
+  },
+  "u6-b065-push3-04": {
+   "src": "assets/unit-06/b065/push3-04.jpg",
+   "sha256": "3731a5f562051fdc2a1ee6bb338502ab39347f52adab0e5080291d6e7eaa05cc",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): push continues past P19 push3:0.500000"
+  },
+  "u6-b065-push3-05": {
+   "src": "assets/unit-06/b065/push3-05.jpg",
+   "sha256": "824f96e50faa9db412e88c57d2a1b429ab62a4367bd8af1bab311f3a0b3d0f42",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): push continues past P19 push3:0.625000"
+  },
+  "u6-b065-push3-06": {
+   "src": "assets/unit-06/b065/push3-06.jpg",
+   "sha256": "4c7d74f9e88dec33485cd810ffe53d236a36a355e06f56ba8f091968f7521144",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): push continues past P19 push3:0.750000"
+  },
+  "u6-b065-push3-07": {
+   "src": "assets/unit-06/b065/push3-07.jpg",
+   "sha256": "5a61fc40941be027bc53bc2cb13663bfa73da93587b3990f5c11780e2e81cbc9",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): push continues past P19 push3:0.875000"
+  },
+  "u6-b065-push3-08": {
+   "src": "assets/unit-06/b065/push3-08.jpg",
+   "sha256": "52146bc25abc2932636a2832725ca878096c14a04cddbbb1899fe1c7dd5ab2ae",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): push continues past P19 push3:1.000000"
+  },
+  "u6-b065-p20": {
+   "src": "assets/unit-06/b065/p20.jpg",
+   "sha256": "47cebfd84f7593fc2079b410e351fcbb7a54cc40ef0ad8ebcc76374952a6c1e5",
+   "note": "U6 v16 panel code (w4-u6render/moves.py, balloon + page caption dropped, picture pixels identical to panels4/): P20 = PDF P24 = HANDOVER-to-U07-v12 picture (balloon + caption dropped)"
+  },
+  "u06-p13-plate": {
+   "src": "assets/unit-06/lib/u06-p13-plate.png",
+   "sha256": "6beda997e3bbc50ece9f1675a089dd067a23a72a69d50c8d93b7a47797db53cc",
+   "note": "asset line u06-p13-plate (NEW, builder AB2, review-pass by AR3): U6 v16 P14 (page 9), panels4/P13.png; out/unit-06/u06-p13-plate.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p13-overlay": {
+   "src": "assets/unit-06/lib/u06-p13-overlay.png",
+   "sha256": "8c6da0d748b590f5ecc9d1847496ca50e0970fa683e210673e49ce4e0d3a23ca",
+   "note": "asset line u06-p13-overlay (NEW, builder AB2, review-pass by AR3): U6 v16 P14 (page 9), panels4/P13.png; out/unit-06/u06-p13-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p13b-plate": {
+   "src": "assets/unit-06/lib/u06-p13b-plate.png",
+   "sha256": "6653fe78bda56fca4497a12905417d4e70a2dc1b1422dc049a1d7f31cd54a820",
+   "note": "asset line u06-p13b-plate (NEW, builder AB2, review-pass by AR3): U6 v16 P15 (page 9), panels4/P13B.png; out/unit-06/u06-p13b-plate.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p13b-overlay": {
+   "src": "assets/unit-06/lib/u06-p13b-overlay.png",
+   "sha256": "27af827e7e38317d905dff301436b66186d89c349adb7f3bed820e7cece04416",
+   "note": "asset line u06-p13b-overlay (NEW, builder AB2, review-pass by AR3): U6 v16 P15 (page 9), panels4/P13B.png; out/unit-06/u06-p13b-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p14-plate": {
+   "src": "assets/unit-06/lib/u06-p14-plate.png",
+   "sha256": "bdff30803d773e28905454c147193a27793b77d6a792bd86c05ed781c9609ee3",
+   "note": "asset line u06-p14-plate (NEW, builder AB2, review-pass by AR3): U6 v16 P16 (page 10), panels4/P14.png; out/unit-06/u06-p14-plate.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p14-overlay": {
+   "src": "assets/unit-06/lib/u06-p14-overlay.png",
+   "sha256": "80fb04cfbceff4fdbfc5c1636fad842ce9d4e75c3b59e710026c8b817ccc992c",
+   "note": "asset line u06-p14-overlay (NEW, builder AB2, review-pass by AR3): U6 v16 P16 (page 10), panels4/P14.png; out/unit-06/u06-p14-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p18-plate": {
+   "src": "assets/unit-06/lib/u06-p18-plate.png",
+   "sha256": "f0f7a816b8823299ac7952d57ad5a4795fb2755beb0b052e0a2855e77a2cf9c3",
+   "note": "asset line u06-p18-plate (NEW, builder AB2, review-pass by AR3): U6 v16 P21 (page 12), panels4/P18.png; out/unit-06/u06-p18-plate.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p18-overlay": {
+   "src": "assets/unit-06/lib/u06-p18-overlay.png",
+   "sha256": "4fd59ad396f76593d674e850d9625c9608be272a0c20f63d9ca5d2b7ee999910",
+   "note": "asset line u06-p18-overlay (NEW, builder AB2, review-pass by AR3): U6 v16 P21 (page 12), panels4/P18.png; out/unit-06/u06-p18-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p18b-plate": {
+   "src": "assets/unit-06/lib/u06-p18b-plate.png",
+   "sha256": "d3046e422705e79b117a45f020267d1ccb544e536a1a33376ec5d82bf403e73a",
+   "note": "asset line u06-p18b-plate (NEW, builder AB2, review-pass by AR3): U6 v16 P22 (page 13), panels4/P18B.png; out/unit-06/u06-p18b-plate.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p18b-overlay": {
+   "src": "assets/unit-06/lib/u06-p18b-overlay.png",
+   "sha256": "3e60d5c49f5b2a88a713907f9beb59d7d20605e3e35bac481ffe76ac153269de",
+   "note": "asset line u06-p18b-overlay (NEW, builder AB2, review-pass by AR3): U6 v16 P22 (page 13), panels4/P18B.png; out/unit-06/u06-p18b-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p20-plate": {
+   "src": "assets/unit-06/lib/u06-p20-plate.png",
+   "sha256": "d51102e944a0e01db74f7eaf433e97d43b675c747b34c45938ca830653205b58",
+   "note": "asset line u06-p20-plate (NEW, builder AB2, review-pass by AR3): U6 v16 P24 (page 14), panels4/P20.png; out/unit-06/u06-p20-plate.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
+  },
+  "u06-p20-overlay": {
+   "src": "assets/unit-06/lib/u06-p20-overlay.png",
+   "sha256": "f19b58ec377ea3192382118c7934ba641cec8de7762d4192c6a6642d4ef28ef6",
+   "note": "asset line u06-p20-overlay (NEW, builder AB2, review-pass by AR3): U6 v16 P24 (page 14), panels4/P20.png; out/unit-06/u06-p20-overlay.png copied unchanged; 1920x1080 shown in the same 1280x720 stage box as the still it replaces (W28 swap, no stretch beyond the previous node)"
   }
  },
  "audio_runs": {
