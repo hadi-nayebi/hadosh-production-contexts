@@ -1,0 +1,7 @@
+session_id: ctx-20261219-0805-agent
+08:07:21 step 1 RUN verify TLDR vs fresh fetch + REG17/REG29 lifecycle + read RESPOND type
+08:07:21 step 1 EXIT 0 picked none verified, REG17 SUBMITTED noema / IN_REVIEW ravi, REG29 PENDING ravi, CLAIMABLE 0
+08:07:21 step 2 RUN lane_pair_check + lesson_exit_check + side_review check
+08:07:35 step 2 EXIT 0 gates pair/lesson/side all exit 0
+08:07:35 step 3 RUN team_post end-of-run + hq_append + voice + jobcommit resp
+08:08:14 step 3 EXIT 0 team_post + HQ append + voice note ok
