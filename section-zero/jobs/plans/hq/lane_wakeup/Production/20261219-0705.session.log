@@ -1,0 +1,16 @@
+session_id: prod-worker-20261219-0705-a7f3
+07:05:29 step 1 RUN cd ~/workspace/section-zero/polish && cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+07:05:29 step 1 EXIT 0 read OPS-LANE-WAKEUP v15
+07:05:34 step 2 RUN cat previous 0702 tldr+resp; git fetch repo; asks seen/open/lens
+07:05:43 step 2 EXIT 0 prev 0702 picked-none resp exit-none; fetch 6714fc5f19 exit0; asks seen/open exit0 lens communication
+07:05:49 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0705 --side ravi --run-kind production --claim
+07:05:54 step 3 EXIT 5 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=5 oldest 20261218-0110: builder pick NOT blocked 
+07:05:59 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-CONTEXT-U13S7-noema-REG28
+07:06:03 step 4 EXIT 0 audit PENDING p0 clean
+07:06:03 step 5 RUN read instance PDF-SEG-CONTEXT-U13S7-noema-REG28 + ravi copy + sources exist
+07:06:50 DECIDE critique offer stale: pass1 by mint0702 at 12:06:05Z landed after lane_wake snapshot, pass2 owed by noema (minted_by ravi); re-run lane_wake per CRITIQUE JOB STALE rule
+07:06:50 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0705 --side ravi --run-kind production --claim
+07:06:54 step 6 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=5 oldest 20261218-0110: builder pick NOT blocked 
+07:07:02 step 7 RUN check review-offer instances lifecycle/claimed_by/side + production census
+07:07:13 step 7 EXIT 0 census DONE267/HELD37 total325 0 claimable/submitted; review offer 2 noema IN_REVIEW; resps 128/132 exit none
+07:07:40 step 8 RUN write TLDR 20261219-0705.md; python3 plans/context/jobcommit.py TLDR-P0705 'Production wakeup 0705 picked none caught up, 2 xrev owed' --files plans/hq/lane_wakeup/Production/20261219-0705.md plans/hq/lane_wakeup/Production/20261219-0705.session.log plans/hq/asks.jsonl --author ravi

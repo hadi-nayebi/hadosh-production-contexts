@@ -1,0 +1,14 @@
+session_id: ctx-worker-4767846306bd
+07:05:30 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:05:32 step 1 EXIT 0 fresh git fetch
+07:05:32 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+07:05:32 step 2 EXIT 0 asks seen/open/lens done
+07:05:42 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0705 --side ravi --claim
+07:05:48 step 3 EXIT 0 lane_wake claim done
+07:05:54 DECIDE picker REVIEW fallback PDF-SEG-DRAFT-U13S6-noema-REG15, worker reviews no stamp
+07:05:54 step 4 RUN read instance + partner + deliverables + type
+07:06:12 step 5 RUN rerun 5 deliverable checks verbatim from instance front matter
+07:06:12 step 5 EXIT 0 checks rerun recorded above
+07:06:39 step 6 RUN write TLDR 20261219-0705.md and jobcommit TLDR-0705
+07:06:39 DECIDE verdict evidence yes: 2/2 panels sampled (review_method sample 5, only 2 exist) 0 wrong, checks 5/5, no readout labels named in pack to drop, partner diff wording only
+07:06:39 step 6 EXIT 0 TLDR written

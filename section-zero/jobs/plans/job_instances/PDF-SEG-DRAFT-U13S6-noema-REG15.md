@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U13S6-noema-REG15
 type_version: 20
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG15 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-13
   S6 panels P13,P14 (beats B104.2,B104.3, no consolidations) from DONE PDF-SEG-CONTEXT-U13S6-ravi-PROD and PDF-SEGMENT-U13-ravi-PROD; no SEG-DRAFT test or regression round has ever run on unit-13 S6 (earlier
@@ -229,17 +229,27 @@ history:
 - 2026-12-19T11:43:29+00:00 CLAIMED->RUNNING
 - 2026-12-19T11:43:29+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U13S6-noema-REG15/draft.json
 - 2026-12-19T12:01:53+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0658
+- 2026-12-19T12:07:09+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-19T12:02:40+00:00'
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U13S6-noema-REG15/draft.json
 side_review:
   by: noema-antistall0658
   verdict: 'yes'
-  evidence: 'side-review wake0658: draft sampled fresh vs locked transcript + S6 context pack - purpose verbatim from pack in both panels, B104.2/B104.3 balloons verbatim split max 2 per panel, P13 guess-vs-real flick threads re-thicken and P14 text streams tightening distinct matching transcript visual rows, panels P13/B104.2 P14/B104.3 no consolidations, brief+prompt files present in tree, axis_labels empty, submit note instance+result present, 0/5 sampled wrong; by != claimed_by Execute-0637'
+  evidence: 'side-review wake0658: draft sampled fresh vs locked transcript + S6 context pack - purpose verbatim from pack in both panels, B104.2/B104.3 balloons verbatim split max 2 per panel, P13 guess-vs-real
+    flick threads re-thicken and P14 text streams tightening distinct matching transcript visual rows, panels P13/B104.2 P14/B104.3 no consolidations, brief+prompt files present in tree, axis_labels empty,
+    submit note instance+result present, 0/5 sampled wrong; by != claimed_by Execute-0637'
   at: '2026-12-19T12:01:53+00:00'
 side_reviews:
 - by: noema-antistall0658
   verdict: 'yes'
   at: '2026-12-19T12:01:53+00:00'
+reviewed_at: '2026-12-19T12:07:09+00:00'
+review_wait_minutes: 23.7
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: '0705 cross-review: checks rerun exit0, sampled 0/2 wrong vs locked transcript and S6 pack'
+  at: '2026-12-19T12:07:09+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
