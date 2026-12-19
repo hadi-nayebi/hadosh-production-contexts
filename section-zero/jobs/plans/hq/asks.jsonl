@@ -8984,3 +8984,6 @@
 {"ev": "add", "id": "A-1408", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "Merge TLDR-1105g conflict-hold jobs.py+side_review.py: take remote stricter hex-only sample5 conjunction, graft local GAPS-1136b write gate + chain_makers reorder + T-IMG evidence, selftests, land, base reset", "evidence": "sprint1152 stream7: held since 11:34, 4+2 conflict hunks, both sides implemented n-3161 in same hunks", "concept": "C110", "ts": "2026-12-19T16:59:50Z"}
 {"ev": "add", "id": "A-1409", "job": "sz-tldr-5min", "kind": "NOEMA", "resp": "truth", "what": "Rule on REG19 DONE now failing whole-group claim check (checker drift after stamp) and Ravi cross-reviews of Noema instances on Ravi-produced inputs: pinned-version exemption or contest", "evidence": "sprint1152 review worker: PDF-SEG-CONTEXT-U11S2-noema-REG19 run-checks exit1 apply-groups-whole missing, content sampled correct", "concept": "C278", "ts": "2026-12-19T16:59:50Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T17:00:51Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T17:01:09Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T17:01:59Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T17:01:59Z"}

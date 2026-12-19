@@ -1,0 +1,40 @@
+[
+ {
+  "job_id": "TLDR-1152d",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2503.lock",
+   "hq/inbox_ravi/r-2503.md",
+   "jobs/ctx/TLDR-1152d.md",
+   "plan/GRADUATED_COVERAGE.md",
+   "plan/HOURLY_RATES.md",
+   "plan/PIPELINE.md",
+   "plan/coverage.json"
+  ],
+  "deletes": [],
+  "lines_added": 310,
+  "lines_removed": 58,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "sprint1152 noema note r-2503 pipeline regen asks",
+  "enqueued_at": 1797699654.1442833
+ },
+ {
+  "job_id": "SWEEP-1201",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-1159__context__1159.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

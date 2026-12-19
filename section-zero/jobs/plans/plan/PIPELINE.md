@@ -1,19 +1,21 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-19T11:54:47Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-19T16:59:06Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 1198: CANCELLED 27, CLAIMABLE 2, DONE 819, HELD 40, INVALIDATED 249, IN_REVIEW 1, KILLED 21, PENDING 2, REJECTED 35, SUBMITTED 2. Claimable now 2 (noema/test 2, ravi/test 0); awaiting review 3 (side-chat reviewed, cross-review only: 1).
+Instances 1237: CANCELLED 27, DONE 858, HELD 40, INVALIDATED 249, KILLED 21, PENDING 4, REJECTED 37, SUBMITTED 1. Claimable now 0 (noema/test 0, ravi/test 0); awaiting review 1 (side-chat reviewed, cross-review only: 0).
 Catalog: 101 counted + 2 unlisted drafts (OPS-LANE-TLDR, TLDR-NOEMA); star denominator 505.
 
-PICKUP FUNNEL: queued 0 (test 0 + production 0) -> pending 2 -> claimable 2 -> picked 0 -> awaiting-review 3 -> done 819 | held 40 | blocked 0 | stars 58/505
+PICKUP FUNNEL: queued 0 (test 0 + production 0) -> pending 4 -> claimable 0 -> picked 0 -> awaiting-review 1 -> done 858 | held 40 | blocked 0 | stars 58/505
 
 CATALOG GAP REVIEW DUE (graduated=11): write plan/gap_reviews/GAP-10.md (both leads; 0+ new types, added to the list, never worked straight away; Hadi 2026-12-16 12:40)
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 6/3: ASSET-ADOPT, OPS-LANE, PDF-APPLY, PDF-FINAL100, PDF-STAMP80, UNIT-PDF, Hadi 2026-12-16 12:19; TLDR/lane types 1, uncapped)
 MINT-AHEAD THIN (<2 open+queued test depth): OPS-LANE 0 open + 0 queued, PDF-APPLY 0 open + 0 queued, PDF-FINAL100 0 open + 0 queued, PDF-STAMP80 0 open + 0 queued, per-lane owed: ravi-builder PDF-APPLY 0/2 (open 0 + queued 0), ravi-reviewer PDF-APPLY 0/2 (open 0 + queued 0), noema-builder PDF-APPLY 0/2 (open 0 + queued 0), noema-reviewer PDF-APPLY 0/2 (open 0 + queued 0) — mint-on-claim consumes queue fills at claim and queued fills count toward depth; still thin = lead/sprint enqueues fills for the owed side
-CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 2, noema-reviewer 2 (role x side, picker classification: test rounds side-bound, production pool both sides)
+CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 0, noema-reviewer 0 (role x side, picker classification: test rounds side-bound, production pool both sides)
 HELD-BY-DESIGN ASSET-ADOPT: owed depth ravi-builder 0/2, ravi-reviewer 0/2, noema-builder 1/2, noema-reviewer 1/2 waits on ASSET-ADOPT-U12T-noema-R13 held_on MINTCRIT pass1 (Hadi 01:30 create-criticize-update): PDF focus Hadi 2026-12-16 23:28 - asset-layer test rounds wait; release when focus lifts — mint-ahead/RED LANE EMPTY yield until the named input lands (r-1624, agreed n-2430)
 HELD-BY-DESIGN UNIT-PDF: owed depth ravi-builder 1/2, noema-builder 1/2 waits on UNIT-PDF-U6-noema-R2 held_on FINAL100 gate (refreshed wake0638 answering r-2461, both copies): Hadi stamped unit-06 80 on 2026-12-18 (below-80 premise in prior text stale); unit-06-ravi-v16 — mint-ahead/RED LANE EMPTY yield until the named input lands (r-1624, agreed n-2430)
 RED LANE EMPTY ravi-builder: 0 claimable while rounds owed: PDF-APPLY (stars 0/5, ravi open+queued test depth 0/2 = open 0 + queued 0) — mint for ravi-builder this run; another lane's claimable does not feed it
 RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: PDF-APPLY (stars 0/5, ravi open+queued test depth 0/2 = open 0 + queued 0) — mint for ravi-reviewer this run; another lane's claimable does not feed it
+RED LANE EMPTY noema-builder: 0 claimable while rounds owed: PDF-APPLY (stars 0/5, noema open+queued test depth 0/2 = open 0 + queued 0) — mint for noema-builder this run; another lane's claimable does not feed it
+RED LANE EMPTY noema-reviewer: 0 claimable while rounds owed: PDF-APPLY (stars 0/5, noema open+queued test depth 0/2 = open 0 + queued 0) — mint for noema-reviewer this run; another lane's claimable does not feed it
 RED GRADUATED NO PRODUCTION OPS-LANE-WAKEUP: graduated (stars 5/5) with 0 production instances and no active production hold — mint its production pool this run or record a hold in job_types/_plan_jobs/production_holds.json
 RED GRADUATED NO PRODUCTION PDF-RAISE10: graduated (stars 5/5) with 0 production instances and no active production hold — mint its production pool this run or record a hold in job_types/_plan_jobs/production_holds.json
 
@@ -27,7 +29,7 @@ RED GRADUATED NO PRODUCTION PDF-RAISE10: graduated (stars 5/5) with 0 production
   - ASSET-ADOPT-U4-ravi-R1 CANCELLED since 2026-12-18T08:34:22+00:00 held_on ASSET-ADOPT not graduated: absent from star ledger (0 stars; graduated 6/101 are the PDF types), so lane_wake run_kind_gate refuses run_kind production; minted early sprint 1638. Release: ASSET-ADOPT
   - ASSET-ADOPT-U5-noema-R1 CANCELLED since 2026-12-18T08:35:02+00:00 held_on ASSET-ADOPT not graduated (star ledger) — production instance held until graduation, then reactivate (r-1208/r-1211, queueR302)
 - OPS-LANE v? stars 0/5 | no instances
-- OPS-LANE-RESPOND v16 stars 0/5 post-star versions [15, 16] | DONE 22, INVALIDATED 10, REJECTED 8
+- OPS-LANE-RESPOND v16 stars 0/5 post-star versions [16] | DONE 22, INVALIDATED 10, REJECTED 8
 - PDF-APPLY v7 stars 0/5 post-star versions [7] | CANCELLED 4, INVALIDATED 23
   - PDF-APPLY-U6-noema-R1 CANCELLED since 2026-12-17T07:02:01+00:00 held_on waits PDF-STAMP80-U6-noema-R1 DONE carrying the Hadi U6 feedback item this round applies, on the rebuilt U6 PDF (itself waiting on chain (A-138 fixed 00:40): PDF-ASSEMBLE-U6-ravi-REG3 (FONT-0110:
   - PDF-APPLY-U6-noema-R2 CANCELLED since 2026-12-17T07:02:06+00:00 held_on waits PDF-STAMP80-U6-noema-R1 DONE carrying the Hadi U6 feedback item this round applies, on the rebuilt U6 PDF (itself waiting on chain (A-138 fixed 00:40): PDF-ASSEMBLE-U6-ravi-REG3 (FONT-0110:
@@ -71,8 +73,6 @@ RED GRADUATED NO PRODUCTION PDF-RAISE10: graduated (stars 5/5) with 0 production
   - PDF-LEGIBILITY-U4-noema-CAL2 CANCELLED since 2026-12-17T07:03:53+00:00 held_on V22 sourced-range research running (Hadi 17:59); release when range binds
 - PDF-PANEL-IMAGE v13 stars 5/5 | DONE 112, HELD 18, INVALIDATED 1, REJECTED 2
   - PDF-PANEL-IMAGE-U6S1P1-pool-PROD HELD since 2026-12-17T18:06:59+00:00 held_on C173 production hold on PDF-PANEL-IMAGE (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead agreement)
-  - PDF-PANEL-IMAGE-U6S2P3-noema-REG15 CLAIMABLE since 2026-12-19T11:45:42+00:00
-  - PDF-PANEL-IMAGE-U6S2P3-ravi-REG15 IN_REVIEW since 2026-12-19T11:50:13+00:00
   - PDF-PANEL-IMAGE-U7S1P1-pool-PROD HELD since 2026-12-17T18:06:59+00:00 held_on C173 production hold on PDF-PANEL-IMAGE (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead agreement)
   - PDF-PANEL-IMAGE-U7S1P2-pool-PROD HELD since 2026-12-17T18:06:59+00:00 held_on C173 production hold on PDF-PANEL-IMAGE (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead agreement)
   - PDF-PANEL-IMAGE-U7S2P3-pool-PROD HELD since 2026-12-17T18:06:59+00:00 held_on C173 production hold on PDF-PANEL-IMAGE (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead agreement)
@@ -92,20 +92,20 @@ RED GRADUATED NO PRODUCTION PDF-RAISE10: graduated (stars 5/5) with 0 production
   - PDF-PANEL-IMAGE-U9S1P4-pool-PROD HELD since 2026-12-17T18:07:00+00:00 held_on C173 production hold on PDF-PANEL-IMAGE (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead agreement)
 - PDF-RAISE10 v10 stars 5/5 | no instances
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 50, INVALIDATED 2
-  - PDF-SEG-CONTEXT-U11S2-noema-REG19 SUBMITTED since 2026-12-19T11:51:46+00:00
   - PDF-SEG-CONTEXT-U12S7-noema-REG13 CANCELLED since 2026-12-18T01:59:57+00:00
   - PDF-SEG-CONTEXT-U12S7-noema-REG14 CANCELLED since 2026-12-18T02:00:57+00:00
   - PDF-SEG-CONTEXT-U12S7-ravi-REG13 CANCELLED since 2026-12-18T01:59:52+00:00
   - PDF-SEG-CONTEXT-U12S7-ravi-REG14 CANCELLED since 2026-12-18T02:00:51+00:00
-  - PDF-SEG-CONTEXT-U13S5-noema-REG26 CLAIMABLE since 2026-12-19T11:50:51+00:00
+  - PDF-SEG-CONTEXT-U6S3-noema-REG39-R SUBMITTED since 2026-12-19T16:52:58+00:00
+  - PDF-SEG-CONTEXT-U6S4-noema-REG40 PENDING since 2026-12-19T16:48:27+00:00
+  - PDF-SEG-CONTEXT-U6S4-ravi-REG40 PENDING since 2026-12-19T16:48:23+00:00
+  - PDF-SEG-CONTEXT-U7S2-noema-REG41 PENDING since 2026-12-19T16:56:36+00:00
+  - PDF-SEG-CONTEXT-U7S2-ravi-REG41 PENDING since 2026-12-19T16:56:32+00:00
 - PDF-SEG-DRAFT v20 stars 5/5 | DONE 48, HELD 2, INVALIDATED 1
-  - PDF-SEG-DRAFT-U13S6-noema-REG15 SUBMITTED since 2026-12-19T11:43:29+00:00
   - PDF-SEG-DRAFT-U7S1-pool-PROD HELD since 2026-12-17T18:05:18+00:00 held_on C173 production hold on PDF-SEG-DRAFT (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead agreement) + depends_on_instances not DONE: PDF-SEG-CONTEXT-U7S1-pool-PROD
   - PDF-SEG-DRAFT-U9S1-pool-PROD HELD since 2026-12-17T18:05:18+00:00 held_on C173 production hold on PDF-SEG-DRAFT (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead agreement) + depends_on_instances not DONE: PDF-SEG-CONTEXT-U9S1-pool-PROD
-- PDF-SEG-IMAGE v13 stars 5/5 post-star versions [13] | DONE 42, HELD 8, INVALIDATED 3
+- PDF-SEG-IMAGE v13 stars 5/5 | DONE 42, HELD 8, INVALIDATED 3
   - PDF-SEG-IMAGE-U11S1-pool-PROD HELD since 2026-12-17T18:03:48+00:00 held_on C173 production hold on PDF-SEG-IMAGE (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead agreement)
-  - PDF-SEG-IMAGE-U13S8-noema-REG12 PENDING since 2026-12-19T11:49:47+00:00
-  - PDF-SEG-IMAGE-U13S8-ravi-REG12 PENDING since 2026-12-19T11:49:42+00:00
   - PDF-SEG-IMAGE-U6S1-pool-PROD HELD since 2026-12-18T08:08:44+00:00 held_on C173 production hold on PDF-SEG-IMAGE (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead agreement) + depends_on_instances not DONE: PDF-PANEL-IMAGE-U6S1P1-pool-PROD
   - PDF-SEG-IMAGE-U7S1-pool-PROD HELD since 2026-12-18T08:08:51+00:00 held_on C173 production hold on PDF-SEG-IMAGE (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead agreement) + depends_on_instances not DONE: PDF-PANEL-IMAGE-U7S1P1-pool-PROD,\n\
   - PDF-SEG-IMAGE-U7S2-pool-PROD HELD since 2026-12-18T08:08:53+00:00 held_on C173 production hold on PDF-SEG-IMAGE (calibration vs approved U1-U5; release: current-version CAL scored by non-maker >=80 + fresh both-lead agreement) + depends_on_instances not DONE: PDF-PANEL-IMAGE-U7S2P3-pool-PROD,\n\
