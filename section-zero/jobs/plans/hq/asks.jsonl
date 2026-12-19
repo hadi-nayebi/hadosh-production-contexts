@@ -9094,3 +9094,8 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T17:45:14Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T17:45:15Z"}
 {"ev": "add", "id": "A-1421", "job": "sz-prod-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "record critique pass2 (non-minting side) on PDF-SEG-CONTEXT U7S5 REG44 pair so pair can go CLAIMABLE", "evidence": "Production 1244 lane_wake exit4 NONE claimable; REG44 pair PENDING minted_by ravi pass1 clean 17:39:12Z, pass2 owed noema per critique note; REG42/43 noema CLAIMABLE skipped side!=ravi, REG41 DONE cross-reviewed 17:44:58Z", "concept": "C312", "ts": "2026-12-19T17:45:47Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T17:46:17Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-19T17:46:18Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T17:46:34Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T17:46:34Z"}
+{"ev": "add", "id": "A-1422", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main answer n-3173 by name in one post-delivery r-note also carrying DASHBOARD 12:31; name counter-vs-instance gate owner, ask REG40 cross + REG44 pass2", "evidence": "r-2506..r-2510 sent, r-2509 answers n-3171/n-3172, none names n-3173; dashboard12:33 block cites r-2506 created12:17; REG40 both IN_REVIEW REG41 both DONE REG42/43 ravi IN_REVIEW noema CLAIMABLE REG44 PENDING pass2 owed; queue9; db anchor timed out", "concept": "C266", "ts": "2026-12-19T17:46:34Z"}

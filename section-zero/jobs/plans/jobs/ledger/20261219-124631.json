@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-1241",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1241-resp.md",
+   "hq/lane_wakeup/Context/20261219-1241-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-1241.md",
+   "hq/lane_wakeup/Context/20261219-1241.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 87,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1241 picked none exit4 REG44 pass2 owed noema"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1241",
+  "enqueued_at": 1797702319.3404381
+ },
+ {
+  "job_id": "ENG-review-12460856",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U6S4-noema-REG40.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-CONTEXT-U6S4-noema-REG40",
+  "enqueued_at": 1797702369.4609754
+ },
+ {
+  "job_id": "SWEEP-1246",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1240-resp.md",
+   "hq/team_ravi/production-20261219-1244__production__1244.md"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

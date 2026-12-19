@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S4-noema-REG40
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG40 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S4 (panels P7-P10; beats B062 B063 B064 B065) from DONE PDF-SEGMENT-U6-ravi-PROD; earlier unit-06 SEG-CONTEXT pairs never covered S4 (only ravi PROD copy), and S4 is the next unpaired segment after REG39
@@ -164,6 +164,7 @@ history:
 - 2026-12-19T17:42:33+00:00 CLAIMED->RUNNING
 - 2026-12-19T17:42:33+00:00 RUNNING->SUBMITTED output context_pack.md
 - 2026-12-19T17:44:17+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-19T17:46:08+00:00 IN_REVIEW->DONE
 maker_run: Production-1240
 kill_at: '2026-12-19T18:01:00+00:00'
 run_by_other_side: ravi-Production after 34m claim deadline
@@ -181,6 +182,15 @@ side_reviews:
 - by: Production-agent
   verdict: 'yes'
   at: '2026-12-19T17:44:17+00:00'
+reviewed_at: '2026-12-19T17:46:08+00:00'
+review_wait_minutes: 3.6
+review:
+  by: ravi-sprint1242
+  verdict: 'yes'
+  evidence: 'cross-review sprint1242: checks rerun pdf_checks PASS purpose-count 1; sampled 5 claims wrong-count 0/5 cites resolved @030f346907228a14209d951830dffdad1faf0dfe blob transcript/segments/standards:
+    (1) Purpose houseboat step to origin house-cluster average (2) S4 index4of4 P7-P10 B062-B065 (3) P7 balloon verbatim B062 (4) P9 balloon verbatim B064 (5) P10 balloon verbatim B065; side_review yes
+    present'
+  at: '2026-12-19T17:46:08+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
