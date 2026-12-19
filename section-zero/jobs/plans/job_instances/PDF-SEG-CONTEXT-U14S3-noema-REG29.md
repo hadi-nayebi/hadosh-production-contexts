@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U14S3-noema-REG29
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG29 (graduated PDF-SEG-CONTEXT re-tested at the current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-14 S3 (panels P6,P7,P8; beats B107 | B107.1 | B107.2) from DONE PDF-SEGMENT-U14-ravi-PROD; earlier SEG-CONTEXT rounds on unit-14 are U14S2 REG4 and U14S4 REG15, never S3. Aspect: bridge segment (index
@@ -152,11 +152,21 @@ critique:
   note: 'pass2 clean noema-antistall0808 head 8a773e96: pair diff only side/lead_inbox/own targets/critique/history, input_sha 6d365ae3 and skill_sha 80910dfc identical both copies, all 3 source pins blob-match fresh tree (segments 4da04a1e, transcript c7f202d1, standards 02ed877b), dep PDF-SEGMENT-U14-ravi-PROD DONE, segments.json S3 panels P6/P7/P8 beats B107/B107.1/B107.2 exact, scope unit-14/S3/index3/prevS2 pri4 held_on empty, target outputs absent in tree, no prior U14S3 context regression pair; C3 closed by twin mint'
   side: noema
 minted_by: ravi
+side_review:
+  by: noema-antistall0818
+  verdict: 'yes'
+  evidence: '0818 side-review head a54669ad: header unit-14/S3/index3 exact, standards line equals minted T1-T4+V1-V44 set, carry_in unit-14/S2 first token exact naming adjusted-arrow/meaning-into-numbers hold, exactly one Purpose claim (story purpose, not structural), 10/10 claim lines cited, balloons B107/B107.1/B107.2 verbatim in locked transcript c7f202d1, visuals match transcript rows (2017 paper card, timeline to ChatGPT, unlabelled markers), S4 Chapter One/subscribe lead-out explicitly excluded from P6-P8, submit instance+result present, maker Forward-0812 != reviewer, 0/5 sampled wrong'
+  at: '2026-12-19T13:21:43+00:00'
+side_reviews:
+- by: noema-antistall0818
+  verdict: 'yes'
+  at: '2026-12-19T13:21:43+00:00'
 history:
 - 2026-12-19T13:09:37+00:00 PLANNED->PENDING minted
 - 2026-12-19T13:12:32+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0808
 - 2026-12-19T13:15:35+00:00 CLAIMABLE->CLAIMED Forward-0812
 - 2026-12-19T13:16:49+00:00 CLAIMED->SUBMITTED Forward-0812 context_pack+submit sealed
+- 2026-12-19T13:21:43+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0818
 maker_run: fwd0812-20261219-reg29
 ---
 # PDF-SEG-CONTEXT — Segment context pack
