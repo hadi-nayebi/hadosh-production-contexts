@@ -1414,11 +1414,11 @@
    "definition": "Each output has a command that proves it, plus a planted failure that the command refuses.",
    "source": "2026-12-15",
    "where": "types; review_check.py",
-   "status": "IMPLEMENTED",
-   "evidence": "es since 23:36Z, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-19 00:40 fresh git 272c45d2fd, glossary_link no failures since 2026-12-19T04:42Z, commits since 3a1eb544a5 sampled (PDF versions/inbox/lane_tldr/checks) no landed gate closing or regressing it, stays IMPLEMENTED; rechecked 2026-12-19 04:36 fresh git bdf838fe61, glossary_link since 2026-12-19T08:36Z one rejection already-PARTIAL C406/C023, PIPELINE 09:23Z claimable0 all lanes pending0 awaiting-review1 stars55/505, no new Hadi msg (HADI_SHARED last 22:41), no landed gate closing or regressing it sampled, stays IMPLEMENTED",
+   "status": "PARTIAL",
+   "evidence": "GAPS-0436 2026-12-19 04:36: census 1172, contract marks clean by convention only, planted 13/13 garbage standards_groups/instance_fill/deliverables landed pre-fix (core/jobs/jobs.py write); gate + selftest 951/951, LIFECYCLE_GAPS row62",
    "aliases": "",
    "id": "C108",
-   "last_checked": "2026-12-19T04:38"
+   "last_checked": "2026-12-19T04:42"
   },
   {
    "term": "Size bucket and kill",

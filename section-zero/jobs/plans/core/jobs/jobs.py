@@ -529,6 +529,38 @@ def write(path, fm, body):
                 or (isinstance(_sb, int) and not isinstance(_sb, bool)
                     and _sb in BUCKETS and _km != 2 * _sb)):
             raise SystemExit(f"{fm.get('instance_id')}: kill_at_minutes {_km!r} is not twice size_bucket {_sb!r} — claim() sets kill_at from it raw, so a garbage or mismatched value crashes pickup or kills at claim; stamp kill_at_minutes as 2x the size bucket so the kill mark is readable")
+    # GAPS-0436 C108/C110: the contract marks (standards_groups,
+    # instance_fill, deliverables), when present, must be readable
+    # at write(). Census 2026-12-19 04:36: 1172 instances, all
+    # three lists on 1167 (absent 5 adopted), standards/fill
+    # entries all non-empty strings, 4866 deliverables all dicts
+    # {check,kind,path[,input]} -- clean by convention only.
+    # Planted write() standards_groups=visual/[123]/[""],
+    # instance_fill=objective/[123]/[""], deliverables=x/
+    # [banana]/[123]/[{kind:file}]/[{check:""}]/[{check:123}]/
+    # [{check:..,kind:123}] all landed 13/13: a string list
+    # iterates characters in standards injection / fill lookup,
+    # and a deliverable with no readable check is a proof command
+    # review/seal silently skip (C108), so DONE can land unproven.
+    # types_lint/review_checks check type files / review time;
+    # write() is the door every instance passes. Absent/None/
+    # empty stays allowed (adopted/legacy). Repair = stamp the
+    # lists and {kind,path,check} records from the type file.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        for _ck in ("standards_groups", "instance_fill"):
+            _cv = fm.get(_ck)
+            if _cv is not None and (not isinstance(_cv, list) or any(
+                    not isinstance(_e, str) or not _e.strip() for _e in _cv)):
+                raise SystemExit(f"{fm.get('instance_id')}: {_ck} {_cv!r} is not a list of non-empty names — standards injection and fill lookup read it raw, so a string iterates characters and a garbage entry injects/loads nothing; stamp {_ck} as a list of names from the type file so the contract mark is readable")
+        _dv = fm.get("deliverables")
+        if _dv is not None and (not isinstance(_dv, list) or any(
+                not isinstance(_e, dict)
+                or not isinstance(_e.get("check"), str) or not _e.get("check").strip()
+                or any(_f in _e and (not isinstance(_e[_f], str) or not _e[_f].strip())
+                       for _f in ("kind", "path"))
+                or ("input" in _e and not isinstance(_e["input"], (bool, str)))
+                for _e in _dv)):
+            raise SystemExit(f"{fm.get('instance_id')}: deliverables {_dv!r} is not a list of {{kind,path,check}} records — seal/review run each check raw, so a garbage entry is silently skipped and DONE lands unproven; stamp deliverables as records with a non-empty check command from the type file so the proof mark is readable")
     # GAPS-0036 C110: unknown lifecycle never lands through the engine.
     # Census 2026-12-18 00:36: 1021 instances, 1 PUSH80-BUILT
     # (PDF-ASSEMBLE-U11-ravi-PUSH80, hand-written) -- no OK_NEXT exit, so
@@ -3803,6 +3835,19 @@ def selftest():
     write(_wp26, dict(_own, side="ravi", run_kind="test", size_bucket=10, kill_at_minutes=20), "body"); ok += 1  # bucket pair lands
     write(_wp26, dict(_own, side="ravi", run_kind="test", kill_at_minutes=20), "body"); ok += 1  # kill-only legacy lands
     write(_wp26, dict(_own, side="ravi", run_kind="test", size_bucket=None, kill_at_minutes=None), "body"); ok += 1  # absent/None lands (adopted)
+    # GAPS-0436 C108/C110: contract marks readable at write()
+    _wp27 = os.path.join(_tf.mkdtemp(), "CONTRACTMARK.md")
+    for _bad in ({"standards_groups": "visual"}, {"standards_groups": [123]},
+                 {"standards_groups": [""]}, {"instance_fill": "objective"},
+                 {"instance_fill": [123]}, {"instance_fill": [""]},
+                 {"deliverables": "x"}, {"deliverables": ["banana"]},
+                 {"deliverables": [123]}, {"deliverables": [{"kind": "file"}]},
+                 {"deliverables": [{"check": ""}]}, {"deliverables": [{"check": 123}]},
+                 {"deliverables": [{"check": "true", "kind": 123}]}):
+        ok += expect_fail(write, _wp27, dict(_own, side="ravi", run_kind="test", **_bad), "body")  # garbage contract mark refused
+    assert not os.path.exists(_wp27); ok += 1  # refusals wrote nothing
+    write(_wp27, dict(_own, side="ravi", run_kind="test", standards_groups=["visual"], instance_fill=["objective"], deliverables=[{"kind": "file", "path": "x.md", "check": "true"}, {"kind": "gate", "input": True, "path": "y.md", "check": "true"}]), "body"); ok += 1  # contract marks land
+    write(_wp27, dict(_own, side="ravi", run_kind="test", standards_groups=None, instance_fill=[], deliverables=[]), "body"); ok += 1  # absent/None/empty lands (adopted)
     # BACKLOG-W2: ESCALATED exits — rehold to HELD (exact held_on note, strikes reset)
     # and kill to INVALIDATED with reason; reasonless both refused, nothing mutated.
     _er = {"type_id": "T-FIXTURE", "instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}

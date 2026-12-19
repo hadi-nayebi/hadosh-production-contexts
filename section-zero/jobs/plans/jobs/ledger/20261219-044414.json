@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "GAPS-0436a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "hq/inbox_ravi/_alloc/r-2444.lock",
+   "hq/inbox_ravi/r-2444.md",
+   "plan/GLOSSARY.md",
+   "plan/LIFECYCLE_GAPS.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 63,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C108 contract-mark write gate row62 selftest951",
+  "enqueued_at": 1797673345.656868
+ },
+ {
+  "job_id": "SWEEP-0444",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-0441__testb__0441.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
