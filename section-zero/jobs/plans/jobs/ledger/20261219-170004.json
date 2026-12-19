@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "GAPS-1636a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C122/C266 allocation-contract marks gated at write(); lifecycle row74; glossary PARTIAL",
+  "enqueued_at": 1797717062.7024825
+ },
+ {
+  "job_id": "TLDR-P1656",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1656.md",
+   "hq/lane_wakeup/Production/20261219-1656.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1656 picked none caught up",
+  "enqueued_at": 1797717459.406381
+ },
+ {
+  "job_id": "SWEEP-1659",
+  "author": "ravi",
+  "files": [
+   "context/assets/U5_REVIEW_EVIDENCE.md",
+   "context/assets/registry.json",
+   "hq/team_ravi/context-20261219-1656__context__1656.md"
+  ],
+  "deletes": [],
+  "lines_added": 651,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "U5_REVIEW_EVIDENCE.md": [
+    0,
+    6752
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

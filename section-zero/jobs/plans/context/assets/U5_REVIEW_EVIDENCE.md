@@ -1,0 +1,68 @@
+# U5 asset review evidence — 2026-12-19 (Ravi non-maker reviewers RV1/RV2/RV3; Noema stopped 16:42)
+
+Reference: plans/context/units/unit-05/unit-05-storyboard-v7.pdf sha256 cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d (= unit-05-APPROVED-v7).
+Builders AB5/AB5b; reviewers did not build. Each: file sha = registry sha, pin sha = pin_sha256, visual compare vs named PDF page. 61/61 PASS, 0 FAIL.
+Reviews: hidden_files/assets_line/reviews/U5-REVIEW-RV1.md, RV2.md, RV3.md (goal section-zero-polish-through-language-space).
+
+## id · verdict · reviewer · built file sha256
+- u05-p01-plate · PASS · RV1 · d51a2da63ae9f2a541a048eefde00b650fbe8dfda7a30724ee397656d05da922
+- u05-p02-plate · PASS · RV2 · 6cb2ff98b5c0ac029164cb2768a609fa5c5e57beaae87f3e3ec18c57026f4d16
+- u05-p03-plate · PASS · RV3 · 0cf6b70e3fb5e91fa818f9eb2cd7468ce885ee0cb5235f2af32713c05ce43f9b
+- u05-p04-plate · PASS · RV1 · 564f4420157ac1eb736fc2ce5408638d92e2e94d79047610b261881622a7b81d
+- u05-p05-plate · PASS · RV2 · 18da127ce0c2cee38592eca0435feb570b0faa3a689133ff5726b772ff3900fb
+- u05-p06-plate · PASS · RV3 · 516a5163adc732976c48e05d2f975d8e5df085a34333f383547034c3a17a9c98
+- u05-p07-plate · PASS · RV1 · 89ce68334c8832f7c03ed284246b8a6a2da4258d8aeface3067281dada5dd716
+- u05-p08-plate · PASS · RV2 · a0f4f05c05b5dc71fcfdf085a6495b2205204f20d3a20e4e8890a23abf385249
+- u05-p09-plate · PASS · RV3 · 2ab8536280e623c8b39ecf64da2bb11771aaa4c5e6cf3a467633f936ffc94fa4
+- u05-p10-plate · PASS · RV1 · b3d3ceea18c6a7aecccfa45925e136bba8c11a0b0f1d2f3d6f5a9143f3260ba0
+- u05-p107-plate · PASS · RV2 · 279b65b5a5304e37c5342c7d81d5e72509b713dd76a5f5654f824cfef8b0263e
+- u05-p108-f1-plate · PASS · RV3 · b03591e5933b1786c9d46c1ea30ad686d91176121f786d98427e6ab882aad7ae
+- u05-p108-f2-plate · PASS · RV1 · f0db1bff7435f6644b8e25564f015badf19b7d7cbaff3b7bf8254db48cdb21bf
+- u05-p108-f3-plate · PASS · RV2 · 9d3afc244b159ec240208ec6e15d515728f6241c218b9970df11a8a358e09435
+- u05-p11-plate · PASS · RV3 · 7fda67e326b2024b1e15a1b22c4d6e8b2a789cb3cbfb02320c4e0b93654bd406
+- u05-p12-plate · PASS · RV1 · cbfece9699115143868d30704bdba121d2c28cb25f373fae185d5bba7468f357
+- u05-p120-arrows · PASS · RV2 · da65abe75e7362ec0bbeb4117d9bdde46f088839f4a9db964df4092d13cefd44
+- u05-p120-f1-plate · PASS · RV3 · 07cb790d4e62992473734cd59d658e70ee81f85abf72b9e2ae425403f3f40d2f
+- u05-p120-f2-plate · PASS · RV1 · fb7d2ea86192f358e4f17a666e543945d8bccfb53eb8591007390b7ef2a13704
+- u05-p120-f3-plate · PASS · RV2 · a5a30769e610d58729949b05f4310b1963f76f7756c5f2ea4b14cca0c7187710
+- u05-p120-f4-plate · PASS · RV3 · 0c4426e4cff5fe3a037a3477cf172015314ba166b88d08c981e02b7c3f52eb0c
+- u05-p121-f1-plate · PASS · RV1 · 5379ae61d5326ea7c38a833bf158fcef43f425dbb971d1c7117e37d2ca009323
+- u05-p121-f2-plate · PASS · RV2 · c7f6c6493dbbda0331cd134ff1709458e49d603106fac449d3098e65b90a95d9
+- u05-p121-f3-plate · PASS · RV3 · 00679d3eb531ca097d5914e2c19c40531340c4fd2c08c41044eff6983f6b8566
+- u05-p122-f1-plate · PASS · RV1 · 83e3c94b43d5d1a6cfd361203ac5790369940647cb7dc2d42433df25c76b4d4c
+- u05-p122-f2-plate · PASS · RV2 · 3df9037a6764e7b1d0d5e5ac582b98039ff663865495fa7d5598e5bd1e0b05f7
+- u05-p122-f3-plate · PASS · RV3 · 502b6838863b53b8012343b24af5ddb7ebb52baf2cc8fec03517d365f50cf557
+- u05-p13-plate · PASS · RV1 · 479c1d6592dba21b9a41267c39988b04f520748249a6347c18a1d66982783c3d
+- u05-p14-plate · PASS · RV2 · cb3b0e1b98250457151250b81cbd27c0943339a35527c2e75ad8c5a63e5aa87b
+- u05-p15-plate · PASS · RV3 · 3868f4d63d5ba4dc8550a3219f15927404a03000c1a27deb414262bc9840758f
+- u05-p16-plate · PASS · RV1 · 95bb108f5b21166e351d5c8f32b58e580704cc0f59fea936c2505fde9e0ee555
+- u05-p17-plate · PASS · RV2 · 672acc1a18f0f48a2cf665805030dd4016ad9fcd4d70ef2cb1678259268caaeb
+- u05-p18-plate · PASS · RV3 · 60468ac58ce2522b3960396a36d65d28fc27344a6e7d592222444e42843617ca
+- u05-p19-plate · PASS · RV1 · 5a92efd4437733a7bd5596afd77d35023951ad5a3ff1fcc98552330a337f5ec4
+- u05-p20-plate · PASS · RV2 · b5e2e542b951459bf3d0dcb451a536466c09d5285dddd63d6f6d486a4636eadc
+- u05-p21-plate · PASS · RV3 · 0bb95b04249a1136f019eaa0fb9d2239f2b18e28951e9a2e3ff6b80a082f3c09
+- u05-p22-plate · PASS · RV1 · ac86bc96813bb86f9f1d82c921cdb6aef3275d49913a0c60e3a8a6ea8da98708
+- u05-p23-plate · PASS · RV2 · 19d23bb7aa1fc8aa5db2005ebbd3c45496d0c0d0d4f25d0041783ba662848c3e
+- u05-p24-plate · PASS · RV3 · feeb436d88e0cd89db1a24d3575e92879c2dcf4db10f76b9fce5d19ed27ef159
+- u05-p25-plate · PASS · RV1 · f2d6a7eb777b6d59b88b95a55aeb35654e71f491900b91f0f0296b19bce91a30
+- u05-p124-f1-plate · PASS · RV2 · 1fdfd0843837f3604edfbdc7d8473a9582be31b3c983e97f8876bf129205afa9
+- u05-p124-f2-plate · PASS · RV3 · f46600dcee5509125b5fd2841f16979a2623ca561360ef4c55014e662eed69d7
+- u05-p126-f1-plate · PASS · RV1 · fa9538ada99dcaa0490bd6ac5e2bf7cf38f4947d5ae848546420a4dfaeefe05a
+- u05-p109-plate · PASS · RV2 · 7f3120e6ab107cb66a595a7280acd021e22f1bead7a4afb1243b819cd988df27
+- u05-p134-f1-plate · PASS · RV3 · 5f3ed4a64987b994d096126259948f88f4108422fce8a5c2d6e083af8e29c196
+- u05-p134-f2-plate · PASS · RV1 · af2b7ba36f594f02ed022799d1a97f04c987327202d4c31878674e06b891d890
+- u05-p135-plate · PASS · RV2 · fd3106759f7b239dd696540fa95e52a301ad5809a3f995e898f37b4f94cbe729
+- u05-print-first · PASS · RV3 · 836428e09b4e299beadb2f385b3793f67fdc851763c8fddaee898dc457cd8ecc
+- u05-wire-canoe · PASS · RV1 · 7654d3cc2f39fcfdd12f6e6b2539761d0ac8e7d36f48c852d0af5d83fe61ca75
+- u05-wire-carrack · PASS · RV2 · e48ac8befa5dbcdf5c09d367122a5130547990ba451d2d71be71a2fd9b9bcd1c
+- u05-wire-coracle · PASS · RV3 · 394c5b90d3607f40235529f1cd88e12080892a6180c05658028434e38ffe989b
+- u05-wire-cutter · PASS · RV1 · 0cccba743c9aedda5c442271d60b731858d68fa87d2f8b4e64f4e06043caa0b6
+- u05-wire-galleon · PASS · RV2 · 3bb9aaa19c49c9af02c10d200129ab23f5b346afbe8f4e985d119e1844227528
+- u05-wire-houseboat · PASS · RV3 · e8d6b39d1afcd79bba89775d0609689de5a9dba613e99808f3972342fad47882
+- u05-wire-hovercraft · PASS · RV1 · 69fcd4e43f8e313ed15c7cde6498cd31740565869d74f8be0471d26d1a5e4815
+- u05-wire-kayak · PASS · RV2 · 0a9c7faf2926732859170c0267f6cb8b78fcb3e507f5620ccf26c7e066e5175d
+- u05-wire-longship · PASS · RV3 · bd4123987112906d610355c76298f645545cd622d2ab53fd87a619c52bb8276f
+- u05-wire-runabout · PASS · RV1 · ac3fc9ed2327572ae7916bc09a33d4c021d5591cb1c8869543e5154345acc25f
+- u05-wire-speedboat · PASS · RV2 · 33e9b7a063810eea47cdd84cda602883bc70a001a4628e4b07babc07296f866d
+- u05-wire-trireme · PASS · RV3 · 2fd53c310966083d197243643289066df33d1457f375d856d7cab4d0de965ea4
+- u05-wire-yacht · PASS · RV1 · b7a6376a6c630cd58782c18f1245625fd30f11c5283771939fe3e6701926e64d

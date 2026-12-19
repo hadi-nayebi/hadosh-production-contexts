@@ -1,0 +1,13 @@
+session_id: prod-worker-20261219-1656-a1
+16:55:57 step 1 RUN read OPS-LANE-WAKEUP v15 + plans AGENTS + previous 1653 TLDR/resp; asks.py seen/open/lens --job sz-prod-lane-tldr
+16:55:57 step 1 EXIT 0 seen ok; open 218 A-123..A-1484; lens allocation
+16:56:10 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo, read-only)
+16:56:13 step 2 EXIT 0 FETCH_HEAD 26b8364e4c5
+16:56:26 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1656 --side ravi --run-kind production --claim
+16:56:40 step 3 EXIT 4 NONE claimable; SKIPPED PDF-SEG-DRAFT-U7S5-noema-REG48 side noema != ravi; resp-debt 6 oldest 20261218-0110
+16:56:53 step 4 RUN census production instances + open anywhere + REG48 critique records
+16:56:53 step 4 EXIT 0 production 325 DONE 267 HELD 37 CLAIMABLE 0 SUBMITTED 0; open only REG48 pair: ravi CLAIMED TestB-1655, noema CLAIMABLE; pass2 clean 21:55:13Z both copies
+16:56:53 DECIDE picked none caught up, no MINT ask; pass2 remainder of A-1484 done, no duplicate ask; capacity to graduation
+16:57:00 step 5 RUN write TLDR 20261219-1656.md + session log
+16:57:00 step 5 EXIT 0 TLDR written
+16:57:00 step 6 RUN python3 plans/context/jobcommit.py TLDR-P1656 "Production wakeup 1656 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-1656.md plans/hq/lane_wakeup/Production/20261219-1656.session.log --author ravi
