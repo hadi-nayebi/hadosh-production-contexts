@@ -1,0 +1,16 @@
+session_id: testb-worker-20261219-0845-a1
+08:45:27 step 1 RUN git fetch muse/sz-jobs depth1500 + asks seen/open/lens
+08:45:30 step 1 EXIT 0 fresh head fetched
+08:45:39 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0845 --side ravi --claim
+08:45:45 step 2 EXIT 4 lane_wake claim result in scratch
+08:45:58 step 3 RUN verify skipped lifecycles + CLAIMABLE scan
+08:45:58 step 3 EXIT 0 lifecycles verified CLAIMABLE scan done
+08:46:07 step 4 RUN list PENDING instances
+08:46:07 step 4 EXIT 0 pending listed
+08:46:23 step 5 RUN asks.py add MINT picked-none
+08:46:23 step 5 EXIT 0 mint ask registered
+08:46:40 DECIDE picked none exit4, no eligible review/pass2 for this lane, REG32 approval routed to main
+08:46:40 step 6 RUN write TLDR 20261219-0845.md
+08:46:40 step 6 EXIT 0 TLDR written
+08:46:40 step 7 RUN jobcommit TLDR-B0845
+08:46:41 step 7 EXIT 0 jobcommit queued TLDR-B0845
