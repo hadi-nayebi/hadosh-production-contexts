@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-P1036",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1036.md",
+   "hq/lane_wakeup/Production/20261219-1036.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 55,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1036 picked none, stale PIPELINE A-1378",
+  "enqueued_at": 1797694767.6738794
+ },
+ {
+  "job_id": "TLDR-B1037",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1037.md",
+   "hq/lane_wakeup/TestB/20261219-1037.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1037 picked none exit4 REG37 bound noema",
+  "enqueued_at": 1797694767.9005067
+ },
+ {
+  "job_id": "TLDR-1038",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1037-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1037-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 1037 accept",
+  "enqueued_at": 1797694794.0218396
+ }
+]

@@ -8767,3 +8767,11 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T15:37:13Z"}
 {"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-19T15:37:15Z"}
 {"ev": "lens", "job": "sz-spec-gap-audit", "resp": "allocation", "ts": "2026-12-19T15:37:15Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T15:38:12Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T15:38:13Z"}
+{"ev": "add", "id": "A-1378", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "truth", "what": "regenerate PIPELINE.md on sprint cadence or stamp its age in lane wakes: fresh-git copy generated 2026-12-19T11:54:47Z still served at 15:38Z saying CLAIMABLE 2 noema/test while raw instances show 0 CLAIMABLE/PENDING, so lanes read a 3.7h-old funnel", "evidence": "Production 1036 lane_wake exit3 NONE claimable; git show FETCH_HEAD PIPELINE generated 11:54:47Z claimable2; local grep lifecycle CLAIMABLE/PENDING 0 at 15:37Z", "concept": "C439", "ts": "2026-12-19T15:38:54Z"}
+{"ev": "add", "id": "A-1379", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi-side test work for TestB: lane_wake exit4 NONE claimable 1037, REG37 pair both SUBMITTED bound to noema stamps, 0 eligible for TestB", "evidence": "TestB 1037 lane_wake exit4 NONE claimable, resp-debt 7 oldest 20261218-1603, fresh head e771eb47036b", "concept": "C149", "ts": "2026-12-19T15:38:56Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T15:40:02Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T15:40:03Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T15:40:30Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T15:40:30Z"}

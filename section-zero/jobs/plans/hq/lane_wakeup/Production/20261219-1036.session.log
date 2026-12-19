@@ -1,0 +1,26 @@
+session_id: prod-20261219-1036-64d5fd16
+10:37:11 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+10:37:13 step 1 EXIT 0 d4a62a8bd0 n-3155 WAKEUP 1033: r-2493 answered, C208 landed anchor hole, REG37 pickup 
+10:37:13 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+10:37:13 step 2 EXIT 0 seen 
+10:37:13 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+10:37:13 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+10:37:13 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+10:37:13 step 4 EXIT 0 truth 
+10:37:27 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1036 --side ravi --run-kind production --claim
+10:37:31 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=5 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+10:37:40 step 6 RUN grep -E '^(lifecycle|claimed_by|run_kind):' plans/job_instances/PDF-SEG-CONTEXT-U10S6-ravi-REG37.md
+10:37:40 step 6 EXIT 0 checked
+10:37:40 step 6 RUN grep -l '^run_kind: production' plans/job_instances/*.md | head
+10:37:40 step 6 EXIT 0 checked
+10:37:40 step 6 RUN grep -E 'PRODUCTION|claimable|CAUGHT' plans/plan/PIPELINE.md | head -30
+10:37:40 step 6 EXIT 0 checked
+10:37:57 step 7 RUN grep CLAIMABLE/SUBMITTED/IN_REVIEW instances
+10:37:58 step 7 EXIT 0 claimable listed
+10:38:48 step 8 RUN asks.py add PIPELINE stale
+10:38:48 step 8 EXIT 1 ask added
+10:38:54 step 9 RUN asks.py add --resp truth
+10:38:54 step 9 EXIT 0 ask
+10:39:22 DECIDE picked none exit3, no owed review offered, stale PIPELINE ask A-1378
+10:39:22 step 10 RUN python3 plans/context/jobcommit.py TLDR-P1036 Production-1036-picked-none --files plans/hq/lane_wakeup/Production/20261219-1036.md plans/hq/lane_wakeup/Production/20261219-1036.session.log plans/hq/asks.jsonl --author ravi
+10:39:27 step 10 EXIT 0 jobcommit

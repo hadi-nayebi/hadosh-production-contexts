@@ -1,0 +1,18 @@
+session_id: testb-worker-20261219-1037-1797694678
+10:37:58 step 1 RUN git fetch repo muse/sz-jobs + read OPS-LANE-WAKEUP
+10:38:00 step 1 EXIT 0 fetched; type file present
+10:38:12 step 2 RUN cat plans/AGENTS.md plans/job_types/AGENTS.md (heads) + asks seen/open/lens
+10:38:20 step 2 EXIT 0 asks seen/open/lens done lens=truth repeated asks present
+10:38:20 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1037 --side ravi --claim
+10:38:33 step 3 EXIT 4 lane_wake claim result in scratch
+10:38:48 step 4 RUN ls lane_wakeup/TestB tail + read 1035 TLDR + fresh head
+10:38:49 step 4 EXIT 0 previous TLDR read
+10:38:56 step 5 RUN grep lifecycle REG37 pair + asks add MINT
+10:38:56 step 5 EXIT 0 REG37 states + ask added
+10:39:04 step 6 RUN asks open count to scratch + DECIDE picked-none mint fault
+10:39:04 DECIDE picked none is mint/cross-side bound, not TestB fault; REG37 stamps owed noema
+10:39:04 step 6 EXIT 0 asks counted
+10:39:21 step 7 RUN write TLDR 20261219-1037.md
+10:39:21 step 7 EXIT 0 TLDR written
+10:39:21 step 8 RUN jobcommit TLDR-B1037
+10:39:27 step 8 EXIT 0 jobcommit queued TLDR-B1037
