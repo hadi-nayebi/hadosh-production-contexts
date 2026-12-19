@@ -1,0 +1,14 @@
+session_id: testb-worker-20261219-1055-a1
+10:55:57 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+10:55:58 step 1 EXIT 0 fetch done, head above
+10:56:06 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+10:56:06 step 2 EXIT 0 asks seen/open/lens printed
+10:56:19 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1055 --side ravi --claim
+10:56:26 step 3 EXIT 4 picker output in scratch/testb-1055-picker.txt
+10:56:34 step 4 RUN grep lifecycle/claimed_by on 4 skipped instances; asks open count; git head
+10:56:34 step 4 EXIT 0 lifecycles/count/head printed
+10:56:34 DECIDE picked none exit4, all stamps bound to noema, mint ask repeats A-37/A-1380 not re-added as new wording per ask contract
+10:56:55 step 5 RUN write TLDR 20261219-1055.md and shape-check it; git status asks
+10:56:55 step 5 EXIT 0 TLDR written, shape grep ok
+10:57:03 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1055 "TestB 1055 picked none exit4" --files plans/hq/lane_wakeup/TestB/20261219-1055.md plans/hq/lane_wakeup/TestB/20261219-1055.session.log plans/hq/asks.jsonl --author ravi
+10:57:05 step 6 EXIT 0 jobcommit queued TLDR-B1055 (see output)
