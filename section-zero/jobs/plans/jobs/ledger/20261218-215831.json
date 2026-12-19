@@ -1,0 +1,41 @@
+[
+ {
+  "job_id": "TLDR-2152a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2356.lock",
+   "hq/inbox_ravi/_alloc/r-2357.lock",
+   "hq/inbox_ravi/r-2357.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint2152: share Hadi 21:46 r-2356, answer n-3039 r-2357, asks+hourly",
+  "enqueued_at": 1797648997.040234
+ },
+ {
+  "job_id": "SWEEP-2158",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-2150-resp.md",
+   "hq/team_ravi/context-20261218-2155__context__2155.md",
+   "hq/team_ravi/production-20261218-2155__production__2155.md",
+   "hq/team_ravi/testb-20261218-2155__testb__2155.md"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
