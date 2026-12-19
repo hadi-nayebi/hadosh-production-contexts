@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-B0831",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0831.md",
+   "hq/lane_wakeup/TestB/20261219-0831.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0831 cross-review REG30 noema",
+  "enqueued_at": 1797687292.8117797
+ },
+ {
+  "job_id": "ENG-review-13352641",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S1-noema-REG30.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-CONTEXT-U11S1-noema-REG30",
+  "enqueued_at": 1797687327.4839482
+ },
+ {
+  "job_id": "TLDR-0832",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0831-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0831-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "review-failed",
+  "what": "TestB response 0831 blocked",
+  "enqueued_at": 1797687331.4815366
+ }
+]

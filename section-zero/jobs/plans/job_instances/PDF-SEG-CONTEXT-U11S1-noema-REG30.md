@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S1-noema-REG30
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG30 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-11
   S1 (panels P1,P2,P3; beats B095 | B095.1 | B095.2) from DONE PDF-SEGMENT-U11-ravi-PROD; earlier SEG-CONTEXT rounds on unit-11 are S2 REG19, S3 REG9, S4 REG18, S5 REG16, S6 REG17, never S1 (only ravi PROD).
@@ -142,13 +142,16 @@ critique:
   by: ravi-mint0806
   at: '2026-12-19T13:11:04+00:00'
   verdict: clean
-  note: 'pass1 inputs-exist+pass: pdf_checks segments U11 PASS (only U9/U11 pass; U12 candidate rejected missing B086.5/B098), S1 P1-P3 B095-B095.2, index1 prev none carry_in none, priority4, no prior U11S1 context pair (only ravi PROD; U11 S2-S6 REG19/9/18/16/17), same input both sides diff=side tokens only, mint_critique audit p0 clean both; pass2 owed noema (minted_by ravi both), leave PENDING'
+  note: 'pass1 inputs-exist+pass: pdf_checks segments U11 PASS (only U9/U11 pass; U12 candidate rejected missing B086.5/B098), S1 P1-P3 B095-B095.2, index1 prev none carry_in none, priority4, no prior U11S1
+    context pair (only ravi PROD; U11 S2-S6 REG19/9/18/16/17), same input both sides diff=side tokens only, mint_critique audit p0 clean both; pass2 owed noema (minted_by ravi both), leave PENDING'
   side: ravi
 - pass: 2
   by: noema-antistall0813
   at: '2026-12-19T13:17:43+00:00'
   verdict: clean
-  note: 'pass2 clean noema-antistall0813 head ba2a21fc: pair identical except side/id/lead_inbox/target paths (diff checked), input_sha e6883484 skill_sha 80910dfc identical both, all 3 source pins blob-match fresh tree (segments 633a678c, transcript c3276094, standards 02ed877b), segments.json S1 panels P1/P2/P3 beats B095/B095.1/B095.2 exact, dependency PDF-SEGMENT-U11-ravi-PROD DONE, scope unit-11/S1 index1 prev none, held_on empty pri4, target outputs absent, no prior U11S1 context regression (only ravi PROD); minted_by ravi both, this is the non-minting Noema pass2.'
+  note: 'pass2 clean noema-antistall0813 head ba2a21fc: pair identical except side/id/lead_inbox/target paths (diff checked), input_sha e6883484 skill_sha 80910dfc identical both, all 3 source pins blob-match
+    fresh tree (segments 633a678c, transcript c3276094, standards 02ed877b), segments.json S1 panels P1/P2/P3 beats B095/B095.1/B095.2 exact, dependency PDF-SEGMENT-U11-ravi-PROD DONE, scope unit-11/S1
+    index1 prev none, held_on empty pri4, target outputs absent, no prior U11S1 context regression (only ravi PROD); minted_by ravi both, this is the non-minting Noema pass2.'
   side: noema
 minted_by: ravi
 history:
@@ -157,16 +160,26 @@ history:
 - 2026-12-19T13:19:56+00:00 CLAIMABLE->CLAIMED Forward-0818
 - 2026-12-19T13:20:36+00:00 CLAIMED->SUBMITTED Forward-0818
 - 2026-12-19T13:27:55+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0823
+- 2026-12-19T13:35:25+00:00 IN_REVIEW->DONE
 side_review:
   by: noema-antistall0823
   verdict: 'yes'
-  evidence: '0823 side-review head c1816934: header unit-11/S1/index1 exact, standards line equals minted T1-T4+V1-V37 set, carry_in none, exactly one Purpose claim (pull back to whole token space, pieces and whole words adding into one new direction toward boat), 10/10 claim lines cited, panels P1/P2/P3 beats B095/B095.1/B095.2 exact vs segments S1 no consolidations, balloons B095.1/B095.2 verbatim in locked transcript, P1 silent zoom-out, direction never road, dictionary/equation S2 material excluded, submit instance+result present, maker Forward-0818 != reviewer, 0/5 sampled wrong'
+  evidence: '0823 side-review head c1816934: header unit-11/S1/index1 exact, standards line equals minted T1-T4+V1-V37 set, carry_in none, exactly one Purpose claim (pull back to whole token space, pieces
+    and whole words adding into one new direction toward boat), 10/10 claim lines cited, panels P1/P2/P3 beats B095/B095.1/B095.2 exact vs segments S1 no consolidations, balloons B095.1/B095.2 verbatim
+    in locked transcript, P1 silent zoom-out, direction never road, dictionary/equation S2 material excluded, submit instance+result present, maker Forward-0818 != reviewer, 0/5 sampled wrong'
   at: '2026-12-19T13:27:55+00:00'
 side_reviews:
 - by: noema-antistall0823
   verdict: 'yes'
   at: '2026-12-19T13:27:55+00:00'
 maker_run: fwd0818-20261219-reg30
+reviewed_at: '2026-12-19T13:35:25+00:00'
+review_wait_minutes: 14.8
+review:
+  by: ravi-TestB-agent
+  verdict: 'yes'
+  evidence: TestB 0831 cross-review checks 2/2 sampled 5/5
+  at: '2026-12-19T13:35:25+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

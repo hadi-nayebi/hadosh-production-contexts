@@ -8449,3 +8449,4 @@
 {"ev": "add", "id": "A-1321", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint/approve ravi-side TestB-claimable test work ahead: 0831 picker gave only cross-review fallback noema REG30, CLAIMABLE 0, REG31 pass2 owed Noema", "evidence": "TestB 0831 lane_wake exit0 REVIEW PDF-SEG-CONTEXT-U11S1-noema-REG30, SKIPPED ravi REG17+REG30 IN_REVIEW, scan CLAIMABLE0 IN_REVIEW3, fresh head 825962eb1e; repeats A-37/A-1320", "concept": "C149", "ts": "2026-12-19T13:34:11Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T13:34:52Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T13:34:52Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T13:35:54Z"}

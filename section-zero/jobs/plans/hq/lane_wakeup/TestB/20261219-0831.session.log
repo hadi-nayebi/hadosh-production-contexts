@@ -1,0 +1,26 @@
+session_id: TestB-0831-worker-20261219
+08:32:33 step 1 RUN git fetch fresh muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 0828 pair
+08:32:33 step 1 EXIT 0 head 825962eb1e, prev picked none
+08:32:33 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+08:32:33 step 2 EXIT 0 seen done
+08:32:33 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+08:32:33 step 3 EXIT 0 open captured
+08:32:33 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+08:32:33 step 4 EXIT 0 lens printed
+08:32:41 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0831 --side ravi --claim
+08:32:50 step 5 EXIT 0 lane_wake output captured
+08:33:06 step 6 RUN read instance/type/deliverables/partner for REG30 noema
+08:33:06 step 6 EXIT 0 read
+08:33:26 step 7 RUN rerun 2 deliverable checks verbatim
+08:33:28 step 7 EXIT 0 checks rerun
+08:33:28 step 8 RUN sample5 claims vs transcript/segments + partner diff
+08:33:28 step 8 EXIT 0 sampled
+08:33:54 step 9 RUN verify direction-never-road + cite sha resolves + owed scan
+08:33:55 step 9 EXIT 0 verified
+08:34:11 DECIDE cross-review evidence supports yes: checks 2/2, sampled 5 claims 0 wrong, partner diff is legitimate variation; worker does not stamp
+08:34:11 step 10 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what mint ravi TestB claimable --evidence 0831 CLAIMABLE0
+08:34:11 step 10 EXIT 0 ask added
+08:34:21 step 11 RUN write TLDR 20261219-0831.md
+08:34:21 step 11 EXIT 0 TLDR written
+08:34:21 step 12 RUN jobcommit TLDR-B0831
+08:34:52 step 12 EXIT 0 jobcommit queued TLDR-B0831 (see output)
