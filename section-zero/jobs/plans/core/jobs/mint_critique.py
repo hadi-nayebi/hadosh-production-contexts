@@ -87,34 +87,11 @@ def type_version(t):
     return None
 
 
-_PIN_FORM_CACHE = {}
-def pin_hash_form(t, pk, sk):
-    """GATE4-1415 (r-1908): which hash the type's deliverable checks compare for <pk>/<sk>.
-    'git' when a check runs `git hash-object <pk>` against <sk> (40-hex blob id, SEG-DRAFT/SEG-IMAGE),
-    else 'sha256' (64-hex). Read from the type file, never assumed."""
-    key = (t, pk, sk)
-    if key not in _PIN_FORM_CACHE:
-        form = "sha256"
-        for p in glob.glob(os.path.join(PLANS, "job_types", "*", str(t) + ".md")):
-            if "/_later/" in p or "/_reviews/" in p:
-                continue
-            txt = open(p, encoding="utf-8").read()
-            if re.search(r"git hash-object <%s>\)? *= *<%s>" % (re.escape(pk), re.escape(sk)), txt):
-                form = "git"
-            elif str(sk).endswith("_sha"):
-                # ENGFIX2-1528 fix 6: same rule as jobs.py mint (jobs.s256_keys) -- a *_sha the type's
-                # checks do not bind through a sha256 tool is a git blob id (40 hex), never sha256 by
-                # default; before, C54 demanded 64-hex where mint refused it (SEG-CONTEXT
-                # transcript_sha, PANEL-IMAGE standards_sha).
-                try:
-                    import jobs as _jobs
-                    _tfm, _ = _jobs.read(p)
-                    form = "sha256" if sk in _jobs.s256_keys(_tfm) else "git"
-                except (Exception, SystemExit):
-                    pass   # unreadable type file: keep the sha256 default (C54 fails closed on mismatch)
-            break
-        _PIN_FORM_CACHE[key] = form
-    return _PIN_FORM_CACHE[key]
+# A-1269 (n-3112): pair table + form resolver live in pin_pairs.py, shared
+# with clone_mint re-pin so minter and critic cannot drift on the pair list.
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from pin_pairs import PIN_PAIRS, pin_hash_form, hash_pin, pin_hexlen
 PIN_FORMS_OF = pin_hash_form   # selftests swap this
 
 
@@ -638,13 +615,16 @@ def audit(iid, fm, cache, tv):
     # C1e embedded resolve pins: blind/done checks enforce *_sha fields against the
     # file itself, so a stale one refuses at run time even when source pins are fresh
     # (U11-R8: video_json_sha abf1da27 vs STANDARDS.draft.json actual cd3798bd).
-    for _pk, _sk in (("video_json", "video_json_sha"), ("transcript", "transcript_sha"),
-                     ("panel_list", "segments_sha"), ("panel_map", "panel_map_sha"),
-                     ("assemble_record", "assemble_record_sha"), ("pdf", "sha")):
+    # A-1269: every PIN_PAIRS pair value-checked in the form the type's
+    # checks compare (40-hex git oid or 64-hex sha256); before, only 64-hex
+    # pins were checked, so REG14's stale 40-hex segments_sha (U11 oid vs
+    # U13 panel_list) audited clean. Wrong-length pins are C54's shape flag.
+    for _pk, _sk, _form in PIN_PAIRS:
         _pp, _pin = str(fm.get(_pk) or ""), str(fm.get(_sk) or "")
-        if _pp and re.fullmatch(r"[0-9a-f]{64}", _pin):
+        _resolved = PIN_FORMS_OF(fm.get("type_id"), _pk, _sk) if _form == "type" else _form
+        if _pp and re.fullmatch(r"[0-9a-f]{%d}" % pin_hexlen(_resolved), _pin):
             _fp = os.path.join(ROOT, _pp)
-            if os.path.exists(_fp) and hashlib.sha256(open(_fp, "rb").read()).hexdigest() != _pin:
+            if os.path.exists(_fp) and hash_pin(_fp, _resolved) != _pin:
                 f.append(("C1e", f"embedded {_sk} stale vs {_pp}", "repin embedded sha both copies"))
     # C2 depends_on exist and are not dead
     for d in deps:
@@ -1897,14 +1877,7 @@ def audit(iid, fm, cache, tv):
         # 263ee387...) audited clean; both are sha256 pins on
         # PDF-PANEL-IMAGE (counted-bind / record-sha-full, jobs.s256_keys),
         # resolved per type by PIN_FORMS_OF like every pair below.
-        for _pk, _sk in (("video_json", "video_json_sha"),
-                         ("transcript", "transcript_sha"),
-                         ("panel_list", "segments_sha"),
-                         ("panel_map", "panel_map_sha"),
-                         ("assemble_record", "assemble_record_sha"),
-                         ("standards_file", "standards_sha"),
-                         ("composition_ref", "composition_ref_sha"),
-                         ("pdf", "sha"), ("pdf_file", "pdf_sha256")):
+        for _pk, _sk, _form in PIN_PAIRS:   # A-1269 shared table (pin_pairs.py)
             if _pk == "pdf_file" and \
                     str(fm.get("pdf_file") or "").strip() in [str(x).strip() for x in fm.get("target_files") or []] and \
                     _sk not in fm:
@@ -1913,7 +1886,7 @@ def audit(iid, fm, cache, tv):
                            # (in target_files), its sha cannot exist at mint; an input pdf_file (not in target_files) still needs the pin.
             if _pk in fm or _sk in fm:
                 _pp, _pin = fm.get(_pk), fm.get(_sk)
-                _form = PIN_FORMS_OF(fm.get("type_id"), _pk, _sk)   # GATE4-1415 r-1908: the form the type check compares
+                _form = PIN_FORMS_OF(fm.get("type_id"), _pk, _sk) if _form == "type" else _form   # GATE4-1415 r-1908: the form the type check compares
                 _hexn = 40 if _form == "git" else 64
                 if not isinstance(_pp, str) or not _pp.strip() or \
                         not isinstance(_pin, str) or \
@@ -2759,6 +2732,26 @@ def selftest():
     chk("C1e embedded video_json_sha stale flagged", any(c == "C1e" for c, *_ in a))
     a = audit("F-ravi-R1", dict(_base, source=[f"{_tf} @{_good}"], video_json_sha=_good), {}, {"PDF-FRESH-CHECK": 12})
     chk("C1 string-source + embedded fresh clean", not any(c in ("C1", "C1s", "C1e") for c, *_ in a))
+    # A-1269 plants (REG14/n-3112): panel_list at U13 segments, segments_sha
+    # at the U11 git oid must REFUSE (C1e, 40-hex git form); the U13 oid is
+    # clean; the same pair on PDF-FRESH-CHECK is sha256-form and a stale
+    # 64-hex pin refuses too. Live-layout only; sparse checkouts skip.
+    _u13seg = "plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json"
+    if os.path.exists(os.path.join(ROOT, _u13seg)):
+        _reg14 = {"type_id": "PDF-SEG-DRAFT", "lifecycle": "PENDING", "run_kind": "test",
+                  "type_version": 19, "objective": "x" * 50, "panel_list": _u13seg,
+                  "segments_sha": "633a678c2d3675007b9d3210df0af5bfeb294a02"}  # U11 oid
+        a = audit("PDF-SEG-DRAFT-U13S6-ravi-REG14", _reg14, {}, {"PDF-SEG-DRAFT": 19})
+        chk("A-1269 C1e REG14 stale 40-hex segments_sha refused", any(c == "C1e" for c, *_ in a))
+        a = audit("PDF-SEG-DRAFT-U13S6-ravi-REG15",
+                  dict(_reg14, segments_sha="5f9da1b0a8e0fc9a0fc1d3086920c393e1fc03ae"), {}, {"PDF-SEG-DRAFT": 19})
+        chk("A-1269 C1e fresh U13 segments_sha clean", not any(c == "C1e" for c, *_ in a))
+        _seg256 = hashlib.sha256(open(os.path.join(ROOT, _u13seg), "rb").read()).hexdigest()
+        _fc = dict(_reg14, type_id="PDF-FRESH-CHECK", segments_sha="0" * 64)
+        a = audit("F-ravi-R1", _fc, {}, {"PDF-FRESH-CHECK": 12})
+        chk("A-1269 C1e stale 64-hex segments_sha refused", any(c == "C1e" for c, *_ in a))
+        a = audit("F-ravi-R1", dict(_fc, segments_sha=_seg256), {}, {"PDF-FRESH-CHECK": 12})
+        chk("A-1269 C1e fresh 64-hex segments_sha clean", not any(c == "C1e" for c, *_ in a))
     # GAPS-0436 C430 plants: hand-edited marks must not open the gate
     _g = {"run_kind": "test", "minted_by": "ravi", "critique": [
         {"pass": 1, "by": "Ravi", "side": "ravi", "verdict": "clean", "note": "p1"},

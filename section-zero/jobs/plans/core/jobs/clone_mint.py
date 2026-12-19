@@ -18,6 +18,9 @@ import argparse, glob, json, os, re, subprocess, sys
 import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from pin_pairs import PIN_PAIRS, pair_form, hash_pin   # A-1269 shared with mint_critique C1e/C54
 PLANS = os.path.abspath(os.path.join(HERE, "..", ".."))
 ROOT = os.path.dirname(PLANS)
 INST = os.path.join(PLANS, "job_instances")
@@ -100,6 +103,49 @@ def synthesize_pins(fill):
             fill[k[:-5] + "_sha"] = src_sha[v]
     return fill
 
+def repin_pins(fill, tid, root=ROOT):
+    """A-1269 (n-3112): re-hash every PIN_PAIRS pair present in the fill, in
+    the form the type's checks compare (40-hex git oid / 64-hex sha256).
+    Before, only a *_sha whose stem is itself a fill key was re-pinned, so
+    panel_list/segments_sha (stem `segments`) carried the template's stale
+    U11 oid into a U13 clone (REG14). A pair whose path is an output target
+    (pdf_file in target_files, C54 exemption) is never re-pinned. Generic
+    stem pairs outside the table keep the old re-hash. Returns {old: new}
+    for pins that moved, so copied checks carrying the old pin move too."""
+    remap = {}
+    targets = {str(x.get("path", "") if isinstance(x, dict) else x).strip()
+               for x in fill.get("target_files") or []}
+    handled = set()
+    for pk, sk, form in PIN_PAIRS:
+        handled.add(sk)
+        pp = fill.get(pk)
+        if not isinstance(pp, str) or not pp.strip() or pp.strip() in targets:
+            continue
+        p = os.path.join(root, pp.strip())
+        if not os.path.exists(p):
+            continue
+        new = hash_pin(p, pair_form(tid, pk, sk, form))
+        if not new:
+            continue
+        old = str(fill.get(sk) or "")
+        if old and not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", old):
+            continue   # a truncated/other-convention pin (16-hex ASSET transcript_sha) is not ours to rewrite
+        if old and old != new:
+            remap[old] = new
+        fill[sk] = new
+    for k in [k for k in fill if k.endswith("_sha") and k not in handled
+              and k[:-4] in fill and isinstance(fill[k[:-4]], str)]:
+        p = os.path.join(root, fill[k[:-4]])
+        if os.path.exists(p) and len(str(fill[k])) == 40:
+            if fill[k] != gitsha(p): remap[str(fill[k])] = gitsha(p)
+            fill[k] = gitsha(p)
+        elif os.path.exists(p) and len(str(fill[k])) == 64:
+            import hashlib
+            _new = hashlib.sha256(open(p, "rb").read()).hexdigest()
+            if fill[k] != _new: remap[str(fill[k])] = _new
+            fill[k] = _new
+    return remap
+
 def build(template, new_id, subs, sets):
     fm = fm_of(os.path.join(INST, template + ".md"))
     tid = fm["type_id"]
@@ -152,18 +198,7 @@ def build(template, new_id, subs, sets):
                 prod = re.search(r"job_instances/([^/]+)/", s["path"])
                 if not (prod and os.path.exists(os.path.join(INST, prod.group(1) + ".md"))):
                     missing.append(s["path"])
-    for k in [k for k in fill if k.endswith("_sha") and k[:-4] in fill and isinstance(fill[k[:-4]], str)]:
-        p = os.path.join(ROOT, fill[k[:-4]])
-        if os.path.exists(p) and len(str(fill[k])) == 40:
-            if fill[k] != gitsha(p): remap[str(fill[k])] = gitsha(p)
-            fill[k] = gitsha(p)
-        elif os.path.exists(p) and len(str(fill[k])) == 64:
-            # sha256-form pins (video_json_sha/transcript_sha) re-hash too:
-            # FRESH-CHECK R11 clone carried a stale video_json_sha (C1e).
-            import hashlib
-            _new = hashlib.sha256(open(p, "rb").read()).hexdigest()
-            if fill[k] != _new: remap[str(fill[k])] = _new
-            fill[k] = _new
+    remap.update(repin_pins(fill, tid))
     # MINTCRIT pass2 (SEGMENT U12/U14 REG5/6 carried U13's transcript sha inside the copied check): a
     # re-pinned sha must move everywhere the old one was written, deliverable checks included.
     if remap:
@@ -172,8 +207,9 @@ def build(template, new_id, subs, sets):
             if len(o) >= 12: txt = txt.replace(o, n)
         fill = json.loads(txt)
     synthesize_pins(fill)
-    if fill.get("standards_sha"):
-        fill.setdefault("resolve", {})["standards_sha"] = fill["standards_sha"]
+    for _pk, _sk, _form in PIN_PAIRS:
+        if fill.get(_sk):
+            fill.setdefault("resolve", {})[_sk] = fill[_sk]
     return tid, fill, missing
 
 def main():
@@ -241,6 +277,30 @@ def selftest():
     f = synthesize_pins({"standards_file": "x.json", "standards_sha": "keep",
                          "source": [{"path": "x.json", "sha": "other"}]})
     cases.append(("existing pin never overwritten", f["standards_sha"] == "keep"))
+    # A-1269 plants (REG14/n-3112): panel_list at U13 segments with
+    # segments_sha at the U11 git oid re-pins to U13 (40-hex git form on
+    # PDF-SEG-DRAFT); the same pair on PDF-FRESH-CHECK re-pins sha256-form.
+    # Live-layout only; sparse checkouts skip instead of crashing.
+    _u13seg = "plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json"
+    if os.path.exists(os.path.join(ROOT, _u13seg)):
+        _f = {"panel_list": _u13seg,
+              "segments_sha": "633a678c2d3675007b9d3210df0af5bfeb294a02"}  # U11 oid
+        _remap = repin_pins(_f, "PDF-SEG-DRAFT")
+        cases.append(("A-1269 REG14 segments_sha re-pinned to U13 git oid",
+                      _f["segments_sha"] == "5f9da1b0a8e0fc9a0fc1d3086920c393e1fc03ae"
+                      and _remap.get("633a678c2d3675007b9d3210df0af5bfeb294a02")
+                          == "5f9da1b0a8e0fc9a0fc1d3086920c393e1fc03ae"))
+        import hashlib as _hl
+        _f = {"panel_list": _u13seg, "segments_sha": "0" * 64}
+        repin_pins(_f, "PDF-FRESH-CHECK")
+        cases.append(("A-1269 segments_sha re-pinned sha256-form",
+                      _f["segments_sha"] == _hl.sha256(
+                          open(os.path.join(ROOT, _u13seg), "rb").read()).hexdigest()))
+        _f = {"pdf_file": _u13seg, "pdf_sha256": "0" * 64,
+              "target_files": [_u13seg]}
+        repin_pins(_f, "PDF-ASSEMBLE")
+        cases.append(("A-1269 output pdf_file never re-pinned",
+                      _f["pdf_sha256"] == "0" * 64))
     bad = [name for name, ok in cases if not ok]
     # A-282 plant: cloning the skewed LEGIBILITY CAL7 template (embedded
     # version 13, type v16) must not carry any type-owned key into the fill.

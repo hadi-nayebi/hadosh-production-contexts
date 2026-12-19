@@ -1,0 +1,38 @@
+session_id: prod-worker-20261219-0647-e934
+06:47:26 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+06:47:29 step 1 EXIT 0 7d8fc2798c
+06:47:29 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+06:47:30 step 2 EXIT 0 seen
+06:47:30 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr | head -5; python3 plans/hq/asks.py open --job sz-prod-lane-tldr | wc -l
+06:47:30 step 3 EXIT 0 BrokenPipeError: [Errno 32] Broken pipe
+06:47:30 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+06:47:30 step 4 EXIT 0 growth
+06:47:30 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0647 --side ravi --run-kind production --claim
+06:47:40 step 5 EXIT 0 contents: instance objective/targets, layer contract, history, standards, skill, style, type instructions (written by lane_wake for this claim; read it in full with the read tool before step 2)
+06:47:40 step 6 RUN python3 - << 'PY2'
+import glob,re,collections
+c=collections.Counter(); tot=0; sub=[]; claim=[]; killed=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read(4000)
+ if 'run_kind: production' not in t: continue
+ tot+=1; m=re.search(r'^lifecycle: (\S+)',t,re.M); lc=m.group(1) if m else '?'; c[lc]+=1
+ if lc=='SUBMITTED': sub.append(f)
+ if lc=='CLAIMABLE': claim.append(f)
+print('production total',tot,dict(c)); print('SUBMITTED',sub[:10]); print('CLAIMABLE',claim[:10])
+PY2
+06:47:40 step 6 EXIT 0 CLAIMABLE []
+06:47:40 step 7 RUN ls plans/hq/lane_wakeup/Production/20261219-*.md | grep -v resp | wc -l; grep -l '^exit: none' plans/hq/lane_wakeup/Production/20261219-*-resp.md 2>/dev/null | wc -l; ls plans/hq/lane_wakeup/Production/20261219-*-resp.md | wc -l
+06:47:40 step 7 EXIT 0 126
+06:47:40 step 8 RUN grep -l 'PDF-SEG-CONTEXT-U13S5-noema-REG26' plans/job_instances/*.md; grep -E '^(lifecycle|claimed_by|kill_at|claimed_at):' plans/job_instances/PDF-SEG-CONTEXT-U13S5-noema-REG26.md 2>/dev/null || echo nofile
+06:47:40 step 8 EXIT 0 kill_at: '2026-12-19T11:42:05+00:00'
+06:47:40 DECIDE sid=prod-worker-20261219-0647-e934 stamp=20261219-0647
+06:48:56 step 9 RUN mkdir -p plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-ravi-REG15 plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-ravi-REG15.files && python3 -c "from PIL import Image; im=Image.open('/home/hatch/workspace/scratch/prod0647/media-generation-purpose-choose-a-different-thr-0-eef2fa5d-7ad7-4348-92fa-3b393f5389f6.webp').convert('RGB'); print(im.size); im=im.resize((1920,1080)); im.save('plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-ravi-REG15/P3-plate.png'); Image.new('L',(1920,1080),0).save('plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-ravi-REG15/P3-mask.png')" && cp plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-ravi-REG15/P3-plate.png plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-ravi-REG15/P3.png && ls -l plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-ravi-REG15
+06:48:57 step 9 EXIT 0 -rw-rw---- 1 root nogroup 1988517 Dec 19 06:48 P3.png
+06:48:57 step 10 RUN write provenance+submit (seal_prep.py)
+06:48:57 step 10 EXIT 0 plate_sha b734f6bdc25a
+06:48:57 step 11 RUN python3 plans/core/jobs/jobs.py run-checks PDF-PANEL-IMAGE-U6S2P3-ravi-REG15
+06:49:05 step 11 EXIT 0 CHECKS GREEN
+06:49:14 step 12 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U6S2P3-ravi-REG15 --output plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-ravi-REG15/P3.png --by Production-0647
+06:49:43 step 12 EXIT 0 sealed SUBMITTED ENG-seal-06491412 queued
+06:49:43 step 13 RUN python3 plans/context/jobcommit.py TLDR-P0647 "Production 0647 PDF-PANEL-IMAGE-U6S2P3-ravi-REG15 sealed" --files plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-ravi-REG15.md plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-ravi-REG15/P3-plate.png plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-ravi-REG15/P3.png plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-ravi-REG15/P3-mask.png plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-ravi-REG15/P3.provenance.txt plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-ravi-REG15.files/submit.md plans/hq/lane_wakeup/Production/20261219-0647.md plans/hq/lane_wakeup/Production/20261219-0647.session.log --author ravi
+06:49:43 DECIDE attempt1 icons rejected, attempt2 sealed; test-regression pick flagged F2/A-135 not refused (picker is only claimer)

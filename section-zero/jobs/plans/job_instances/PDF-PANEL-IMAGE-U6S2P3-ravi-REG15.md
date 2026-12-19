@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S2P3-ravi-REG15
 type_version: 13
-lifecycle: CLAIMED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION/quality round REG15 (graduated PDF-PANEL-IMAGE re-tested at current type v13; run_kind test, no star, accept_output false). Input: unit-06 S2 P3 brief + prompt from DONE PDF-SEG-DRAFT-U6S2-ravi-PROD,
   identical both sides, different real input from REG14 U6S1P2 and REG13 U6S1P1; no PANEL-IMAGE regression has run on unit-06 S2 P3. Aspect: one generated plate, no lettering (V45 max 0 glyph rows), no
@@ -169,11 +169,11 @@ redo_of: ''
 deadline: ''
 claimed_by: Production-0647
 claimed_at: '2026-12-19T11:47:36+00:00'
-maker_run: ''
+maker_run: Production-0647
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T11:49:14+00:00'
+own_minutes: 1.6
 attempts: 0
 side: ravi
 run_kind: test
@@ -256,8 +256,21 @@ history:
 - 2026-12-19T11:41:13+00:00 PLANNED->PENDING minted
 - 2026-12-19T11:45:42+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0643
 - 2026-12-19T11:47:36+00:00 CLAIMABLE->CLAIMED by Production-0647
+- 2026-12-19T11:49:14+00:00 CLAIMED->RUNNING
+- 2026-12-19T11:49:14+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-ravi-REG15/P3.png
+- 2026-12-19T11:50:13+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-19T12:07:36+00:00'
+seal_output: plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-ravi-REG15/P3.png
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: plate 1920x1080 5/5 viewed
+  at: '2026-12-19T11:50:13+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-19T11:50:13+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
