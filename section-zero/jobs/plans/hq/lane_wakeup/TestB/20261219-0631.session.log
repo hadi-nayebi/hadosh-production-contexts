@@ -1,0 +1,23 @@
+session_id: testb-worker-20261219-0631-114765e0
+06:31:49 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:31:51 step 1 EXIT 0 fetched muse/sz-jobs
+06:31:55 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+06:31:55 step 2 EXIT 0 asks seen/open/lens
+06:31:58 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0631 --side ravi --claim
+06:32:07 step 3 EXIT 0 picker output in scratch
+06:32:10 DECIDE exit5 critique fallback is eligible work, do pass1; also scan owed reviews
+06:32:10 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-DRAFT-U13S6-noema-REG14
+06:32:10 step 4 EXIT 0 audit done
+06:32:16 step 5 RUN grep instance fields + scan lifecycles
+06:32:16 step 5 EXIT 0 fields+scan
+06:32:21 step 6 RUN check partner/inputs/history REG14
+06:32:21 step 6 EXIT 0 partner/inputs
+06:32:26 step 7 RUN grep owed PENDING/IN_REVIEW/CLAIMED minted_by side critique
+06:32:26 step 7 EXIT 0 owed scan
+06:32:31 step 8 RUN python3 plans/core/jobs/jobs.py critique PDF-SEG-DRAFT-U13S6-noema-REG14 --pass 1 --by TestB --side ravi --verdict flagged --note ...
+06:32:33 step 8 EXIT 0 critique attempt recorded above
+06:32:37 step 9 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 ...
+06:32:37 step 9 EXIT 0 ask added
+06:32:45 step 10 RUN write TLDR 20261219-0631.md
+06:32:56 step 10 EXIT 0 TLDR written
+06:32:56 step 11 RUN python3 plans/context/jobcommit.py TLDR-B0631 critique-flagged-REG14 --files plans/hq/lane_wakeup/TestB/20261219-0631.md plans/hq/lane_wakeup/TestB/20261219-0631.session.log plans/hq/asks.jsonl plans/job_instances/PDF-SEG-DRAFT-U13S6-noema-REG14.md --author ravi

@@ -1,0 +1,115 @@
+[
+ {
+  "job_id": "CLAIM-Context-0632",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U13S5-ravi-REG26.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U13S5-ravi-REG26 by Context-0632 before work",
+  "enqueued_at": 1797679958.986549
+ },
+ {
+  "job_id": "TLDR-0629m",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U13S6-noema-REG15.md",
+   "job_instances/PDF-SEG-DRAFT-U13S6-ravi-REG15.md",
+   "job_types/_claims/locks/PDF-SEG-DRAFT.fix.v20.lock"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint PDF-SEG-DRAFT U13S6 REG15 pair pass1 clean (REG14 invalidated whole: stale U11 segments_sha); pass2 owed noema",
+  "enqueued_at": 1797679960.3558002
+ },
+ {
+  "job_id": "TLDR-B0631",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0631.md",
+   "hq/lane_wakeup/TestB/20261219-0631.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0631 critique flagged REG14 invalidated, no claimable",
+  "enqueued_at": 1797679976.5762546
+ },
+ {
+  "job_id": "TLDR-0632",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0632.md",
+   "hq/lane_wakeup/Context/20261219-0632.session.log",
+   "hq/lane_wakeup/TestB/20261219-0631-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0631-resp.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U13S5-ravi-REG26.files/submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S5-ravi-REG26.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S5-ravi-REG26/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 126,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 0631 blocked"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0632 PDF-SEG-CONTEXT-U13S5-ravi-REG26 submitted",
+  "enqueued_at": 1797679991.3723013
+ },
+ {
+  "job_id": "TLDR-P0632",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-0632.md",
+   "hq/lane_wakeup/Production/20261219-0632.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 78,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0632 wakeup picked none caught up xrev cleared",
+  "enqueued_at": 1797679994.9484468
+ },
+ {
+  "job_id": "ENG-seal-06333149",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U13S5-ravi-REG26.files/submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S5-ravi-REG26.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S5-ravi-REG26/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-CONTEXT-U13S5-ravi-REG26, context_pack, submit",
+  "enqueued_at": 1797680012.420476
+ }
+]

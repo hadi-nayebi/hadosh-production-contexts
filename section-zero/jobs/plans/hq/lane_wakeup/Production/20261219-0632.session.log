@@ -1,0 +1,56 @@
+session_id: prod-worker-20261219-0632-a7f3
+06:32:29 step 1 RUN cat plans/hq/lane_wakeup/Production/20261219-0629.md; echo ---RESP---; cat plans/hq/lane_wakeup/Production/20261219-0629-resp.md
+06:32:29 step 1 EXIT 0 [WAKEUP · Production · MINIMAL] 0629
+06:32:33 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+06:32:34 step 2 EXIT 0 01996aa606
+06:32:37 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; echo EXIT_SEEN:$?
+06:32:37 step 3 EXIT 0 seen
+06:32:37 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr | head -60
+06:32:37 step 4 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it 
+06:32:41 step 5 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod0632-asks.txt; echo count=$(wc -l < ~/workspace/scratch/prod0632-asks.txt); head -1 ~/workspace/scratch/prod0632-asks.txt | cut -c1-120; tail -1 ~/workspace/scratch/prod0632-asks.txt | cut -c1-200
+06:32:41 step 5 EXIT 0 count=195
+06:32:41 step 6 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+06:32:41 step 6 EXIT 0 growth
+06:32:44 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0632 --side ravi --run-kind production --claim
+06:32:48 step 7 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+06:32:53 step 8 RUN python3 - <<'PY'
+import glob,re,collections
+prod=collections.Counter(); sub=[]; inrev_noema=[]; inrev_ravi=[]
+for f in glob.glob('plans/job_instances/*.md'):
+    t=open(f,errors='ignore').read()
+    m=re.match(r'---\n(.*?)\n---\n',t,re.S)
+    if not m: continue
+    fm=m.group(1)
+    g=lambda k:(re.search(rf'^{k}:\s*(.*)$',fm,re.M).group(1).strip().strip(chr(39)+chr(34)) if re.search(rf'^{k}:\s*(.*)$',fm,re.M) else '')
+    iid,lc,rk=g('instance_id'),g('lifecycle'),g('run_kind')
+    if rk=='production': prod[lc]+=1
+    if lc=='SUBMITTED': sub.append((iid,rk))
+    if lc=='IN_REVIEW' and 'noema' in iid: inrev_noema.append(iid)
+    if lc=='IN_REVIEW' and 'ravi' in iid: inrev_ravi.append(iid)
+print('production',dict(prod),'total',sum(prod.values()))
+print('SUBMITTED all',sub[:20],len(sub))
+print('IN_REVIEW noema',inrev_noema)
+print('IN_REVIEW ravi count',len(inrev_ravi),inrev_ravi[:10])
+for i in ['PDF-SEG-CONTEXT-U13S2-noema-REG24','PDF-SEG-CONTEXT-U13S4-noema-REG25','PDF-SEG-CONTEXT-U13S2-ravi-REG24','PDF-SEG-CONTEXT-U13S4-ravi-REG25']:
+    try:
+        t=open(f'plans/job_instances/{i}.md').read(); print(i,re.search(r'^lifecycle: (.*)$',t,re.M).group(1))
+    except Exception as e: print(i,'absent')
+PY
+06:32:53 step 8 EXIT 0 production {'DONE': 267, 'REJECTED': 5, 'INVALIDATED': 11, 'HELD': 37, 'CANCELLED': 5} total 325
+06:32:57 step 9 RUN python3 - <<'PY'
+import glob,os,re
+wakes=sorted(glob.glob('plans/hq/lane_wakeup/Production/2026*.md'))
+wakes=[w for w in wakes if not w.endswith('-resp.md')]
+missing=[os.path.basename(w)[:-3] for w in wakes if not os.path.exists(w[:-3]+'-resp.md')]
+print('wakes',len(wakes),'missing_resp',missing)
+resps=glob.glob('plans/hq/lane_wakeup/Production/20261219-*-resp.md')
+none=sum(1 for r in resps if re.search(r'^exit: none',open(r,errors='ignore').read(),re.M))
+print('today resps',len(resps),'exit_none',none)
+PY
+06:32:57 step 9 EXIT 0 wakes 770 missing_resp ['20261218-0110', '20261218-0223', '20261218-0446', '20261219-0150', '20261219-0620']
+06:33:00 DECIDE picked none exit 3 with 0 SUBMITTED and 0 noema IN_REVIEW: caught up, no MINT ask, capacity to graduation
+06:33:00 DECIDE ravi REG25 IN_REVIEW is Noema cross-review owed, not this lane; resp-debt 5 and exit:none 119/121 routed under existing asks, not reworded
+06:33:00 step 10 RUN write plans/hq/lane_wakeup/Production/20261219-0632.md
+06:33:00 step 10 EXIT 0 TLDR written picked none checks 1/1
+06:33:14 step 11 RUN python3 plans/context/jobcommit.py TLDR-P0632 'Production 0632 wakeup picked none caught up xrev cleared' --files plans/hq/lane_wakeup/Production/20261219-0632.md plans/hq/lane_wakeup/Production/20261219-0632.session.log plans/hq/asks.jsonl --author ravi
+06:33:14 step 11 EXIT 0 2026-12-19 06:33:14 QUEUED TLDR-P0632 catalog/done (rowless): Production 0632 wakeup picked none caught up xrev cleared (3 files, depth 7)

@@ -200,7 +200,13 @@ panel_list: plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json
 segments_sha: 5f9da1b0a8e0fc9a0fc1d3086920c393e1fc03ae
 input_sha: a2630df0c3c17a37f04801a8ea25e55422692d6f
 skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
-critique: []
+critique:
+- pass: 1
+  by: mint0629
+  at: '2026-12-19T11:32:35+00:00'
+  verdict: clean
+  note: 'pass1 mint0629, 2 iterations: it1 REG14 pair cloned from REG13 templates audit p0 clean both, but manual pin check caught segments_sha 633a678c = U11 segments sha while panel_list points at U13 segments 5f9da1b0 (clone_mint rehash misses segments_sha, no segments key) - batch invalidated whole via jobs.py invalidate both copies, never repaired. it2 REG15 remint with segments_sha pinned 5f9da1b0 explicit: audit p0 clean both copies, all 4 source pins match git hash-object actuals (context e922c95d, segments 5f9da1b0, transcript 488d3f02, standards 02ed877b), input_sha a2630df0 identical both, panels P13/P14 beats B104.2/B104.3 max_balloons2 max_panels2, deps PDF-SEG-CONTEXT-U13S6-ravi-PROD DONE, first SEG-DRAFT regression on unit-13 S6 (earlier U13 S5 REG4 S8 REG10), targets side-disjoint absent, held_on empty pri3, zero U11/unit-11 remnants, pair diff only side paths/id; pass2 owed non-minting noema both copies, left PENDING, never self-pass. CONTEXT type skipped this wake: fix lock held mint0619 exit3, REG26 ravi copy PENDING pass2 owed noema verified'
+  side: ravi
 minted_by: ravi
 history:
 - 2026-12-19T11:32:22+00:00 PLANNED->PENDING minted
