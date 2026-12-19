@@ -1,0 +1,12 @@
+session_id: prod-worker-20261219-0053-1797659714
+00:55:14 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + previous 0050 wake/resp
+00:55:41 step 1 EXIT 0 FETCH_HEAD 323dfba1d2
+00:55:41 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0053 --side ravi --run-kind production --claim
+00:56:17 step 2 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked 
+00:56:35 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+00:56:35 step 3 EXIT 0/0/0 asks seen/open/lens recorded scratch
+00:56:35 step 4 RUN recompute production counts + U6/U7/U8 STATUS/scores + resp-debt disk check
+00:56:35 step 4 EXIT 0 {'DONE': 266, 'REJECTED': 5, 'INVALIDATED': 10, 'HELD': 37, 'CANCELLED': 5} HELD reasons: {"'C173 calibration hold (production_holds.json, re-held 00:07 r-1447) + pinned ty": 2, "'C173 production hold on PDF-ASSEMBLE (calibration vs approved U1-U5; r
+00:57:34 DECIDE caught up not mint fault; no new MINT ask; scores U6v13=94 U7v10=90 U8v7=66 now in STATUS; existing A-949/A-707/A-1007 cover findings
+00:57:34 step 5 RUN write TLDR 20261219-0053.md + jobcommit TLDR-P0053
+00:57:35 step 5 EXIT 0 queued TLDR-P0053

@@ -1,0 +1,22 @@
+session_id: testb-worker-20261219-0055
+00:56:55 step 1 RUN git fetch muse/sz-jobs + rev-parse FETCH_HEAD
+00:56:58 step 1 EXIT 128 fatal: Unable to create '/home/hatch/workspace/section-zero/repo/.git/shallow.lock': File exists.  Another git process seems to be running in this repository, e.g. an editor opened by 'git commit'. Please make sure all processes are terminated then try again. If it still fails, a git process may have crashed in this repository earlier: remove the file manually to continue. 
+00:57:20 step 2 RUN git fetch retry muse/sz-jobs + rev-parse FETCH_HEAD
+00:57:27 step 2 EXIT 0 c0a0fa7144 
+00:57:42 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+00:57:42 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+00:57:42 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+00:57:42 step 3 EXIT 0 seen
+00:57:42 step 4 EXIT 0 open 169 lines
+00:57:42 step 5 EXIT 0 lens truth
+00:57:59 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0055 --side ravi --claim
+00:58:33 step 6 EXIT 3 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt TestB debt=5 oldest 20261218-1603: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+00:58:42 step 7 RUN census CLAIMABLE/SUBMITTED/IN_REVIEW + prev 0053 resp check
+00:58:45 step 7 EXIT 0 census done
+00:59:00 step 8 RUN grep lifecycle census plans/job_instances/*.md
+00:59:00 step 8 EXIT 0 DONE791 INVALIDATED242 HELD40 REJECTED34 CANCELLED27 KILLED21 total1155 zero CLAIMABLE/SUBMITTED/IN_REVIEW prev0053_resp_missing
+00:59:00 DECIDE picked none exit3, census 0 owed, reprint repeated A-1125/A-1126 not new; fetch lock retry succeeded
+00:59:26 step 9 RUN write TLDR 20261219-0055.md
+00:59:26 step 9 EXIT 0 TLDR written
+00:59:26 step 10 RUN python3 plans/context/jobcommit.py TLDR-B0055 TestB-0055-picked-none --files plans/hq/lane_wakeup/TestB/20261219-0055.md plans/hq/lane_wakeup/TestB/20261219-0055.session.log --author ravi
+00:59:56 step 10 EXIT 0 2026-12-19 00:59:55 QUEUED TLDR-B0055 catalog/done (rowless): TestB-0055-picked-none (2 files, depth 6) 

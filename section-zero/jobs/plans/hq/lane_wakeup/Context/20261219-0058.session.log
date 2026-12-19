@@ -1,0 +1,10 @@
+session_id: worker-ctx-20261219-0058-a
+00:58:50 step 1 RUN ls plans/hq/lane_wakeup/Context/; read OPS-LANE-WAKEUP.md v15; read 20261219-0055.md paired resp present
+00:58:50 step 1 EXIT 0 previous wake 0055 paired, type v15
+00:58:50 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo mirror); python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0058 --side ravi --claim
+00:59:13 step 2 EXIT 3 fetch 0; lane_wake NONE claimable, resp-debt debt=6 oldest 20261216-0944, killed/running/blocked none
+00:59:13 step 2 DECIDE picked none is mint starvation not lane fault, census+asks to confirm
+00:59:13 step 3 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr; lifecycle census
+00:59:36 step 3 EXIT 0 seen ok, 145 open all REPEATED oldest A-53, lens truth, census DONE 791 INVALIDATED 242 HELD 40 REJECTED 34 CANCELLED 27 KILLED 21 zero CLAIMABLE/SUBMITTED/IN_REVIEW
+00:59:36 step 4 RUN write TLDR plans/hq/lane_wakeup/Context/20261219-0058.md; jobcommit TLDR-0058 --files plans/hq/lane_wakeup/Context/20261219-0058.md plans/hq/lane_wakeup/Context/20261219-0058.session.log --author ravi
+00:59:44 step 4 EXIT 0 TLDR written, jobcommit next

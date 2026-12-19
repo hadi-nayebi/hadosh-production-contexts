@@ -1,0 +1,18 @@
+session_id: prod-worker-20261219-0058-e201c8765562
+00:58:12 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:58:16 step 1 EXIT 0 FETCH_HEAD 511c2c5f968a r-2400 claims U6 v13 + U7 v10
+00:58:45 step 2 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20; uuid; date
+00:58:45 step 2 EXIT 0 previous wake 20261219-0053 with resp; session suffix e201c8765562
+00:59:00 step 3 RUN cat 20261219-0053.md and 20261219-0053-resp.md
+00:59:00 step 3 EXIT 0 picked none caught up, resp-debt 3, resp exit: none again
+00:59:10 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; asks.py lens --next
+00:59:10 step 4 EXIT 0 seen; lens production
+00:59:15 step 5 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+00:59:15 step 5 EXIT 0 191 open, all REPEATED, A-123..A-1043
+00:59:23 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0058 --side ravi --run-kind production --claim
+01:00:05 step 6 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110; running own none
+01:00:10 step 7 RUN recompute production counts from raw front matter; ls resp-debt stamps; cat U6/U7/U8 STATUS.json; ls newest PDFs
+01:00:15 step 7 EXIT 0 DONE266 HELD37 all C173, open 0; no -resp for 0110/0223/0446; U6 v14/v14t + U7 v11 PDFs newer than STATUS, U8 v8 rendering
+01:00:29 step 8 RUN ls -lt unit-06/07/08 dirs
+01:00:29 step 8 EXIT 0 U6 v14 00:59 v14t 01:00, U7 v11 00:59, U8 no v8 pdf yet
+DECIDE picked none is caught up (HELD all C173 calibration), no MINT ask; capacity to graduation/direct PDF under A-1007

@@ -1,0 +1,18 @@
+session_id: prod-worker-20261219-0101-a7f3
+01:01:32 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py; mkdir lane_wakeup/Production
+01:01:32 step 1 EXIT 0 type and tools present
+01:01:40 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md + plans/AGENTS.md + plans/job_types/AGENTS.md
+01:01:40 step 2 EXIT 0 OPS-LANE-WAKEUP v15 read
+01:01:50 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open --job sz-prod-lane-tldr; lens --job sz-prod-lane-tldr --next
+01:01:52 step 3 EXIT 0 seen; 191 open all REPEATED A-123..A-1043; lens growth
+01:02:00 step 4 RUN read plans/hq/lane_wakeup/Production/20261219-0058.md and 0058-resp.md
+01:02:00 step 4 EXIT 0 previous caught up, resp exit: none again
+01:02:10 step 5 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo mirror)
+01:02:13 step 5 EXIT 0 FETCH_HEAD b70edc68499f n-3065
+01:02:20 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0101 --side ravi --run-kind production --claim
+01:02:38 step 6 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110; no review/xrev/pass2 offered
+01:02:59 step 7 RUN ls -lt unit-06/07/08 dirs + STATUS.json heads
+01:02:59 step 7 EXIT 0 U6 v14/v14t + U7 v11 unscored, STATUS v13/94 and v10/90; U8 v7/66 v8 rendering
+01:03:12 step 8 RUN recompute production lifecycle counts from instance front matter; ls missing resp files
+01:03:12 step 8 EXIT 0 DONE266 HELD37 all C173 calibration, 0 claimable/submitted/claimed/in-review; resp-debt files absent
+DECIDE picked none caught up, no MINT ask (calibration-held, coverage complete); route resp-debt/exit:none/scoring/reallocation via existing asks

@@ -1,0 +1,18 @@
+session_id: testb-worker-20261219-0100
+01:00:47 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+01:01:00 step 1 EXIT 0 fresh head b70edc6849
+01:01:00 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+01:01:06 step 2 EXIT 0 seen
+01:01:06 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+01:01:16 step 3 EXIT 0 open 169 lines oldest A-37 age 710 runs/3231m
+01:01:16 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+01:01:23 step 4 EXIT 0 lens production
+01:01:23 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0100 --side ravi --claim
+01:02:01 step 5 EXIT 3 NONE claimable resp-debt debt=6 oldest 20261218-1603 running own none blocked own none
+01:02:01 step 6 RUN grep lifecycle census plans/job_instances/*.md + prev resp check
+01:02:01 step 6 EXIT 0 DONE791 INVALIDATED242 HELD40 REJECTED34 CANCELLED27 KILLED21 total1155 zero CLAIMABLE/SUBMITTED/IN_REVIEW prev0055_resp_exists prev0053_resp_missing
+01:02:01 DECIDE picked none exit3 census 0 owed reviews reprint repeated A-1125/A-1126 not new asks debt now 6
+01:02:32 step 7 RUN write TLDR 20261219-0100.md
+01:02:32 step 7 EXIT 0 TLDR written critique pass1 shape/stamps/commit-id ok pass2 asks/lens/streams/debt6 ok
+01:02:32 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0100 TestB-0100-picked-none --files plans/hq/lane_wakeup/TestB/20261219-0100.md plans/hq/lane_wakeup/TestB/20261219-0100.session.log --author ravi
+01:02:41 step 8 EXIT 0 QUEUED TLDR-B0100 depth 12

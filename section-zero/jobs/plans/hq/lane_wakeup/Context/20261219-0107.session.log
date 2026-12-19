@@ -1,0 +1,14 @@
+session_id: worker-ctx-20261219-0107-a
+01:07:25 step 1 RUN date; cat plans/job_types/ops/OPS-LANE-WAKEUP.md; cat plans/hq/lane_wakeup/Context/20261219-0102.md and -resp.md
+01:07:25 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read, previous wake 0102 picked none exit 3 with paired resp
+01:07:32 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+01:07:38 step 2 EXIT 0 fresh head 85a117b319
+01:07:47 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+01:07:49 step 3 EXIT 0 asks seen/open/lens captured, lens communication
+01:07:56 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0107 --side ravi --claim
+01:08:19 step 4 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none NONE claimable. 
+01:08:32 step 5 RUN grep -h ^lifecycle: plans/job_instances/*.md | sort | uniq -c; check Context wakeup files for missing -resp pairs
+01:08:32 step 5 EXIT 0 DONE 791 INVALIDATED 242 HELD 40 REJECTED 34 CANCELLED 27 KILLED 21, zero CLAIMABLE/SUBMITTED/IN_REVIEW, no missing resp locally
+01:08:32 step 6 DECIDE picked none is a mint fault not lane fault: fresh head 85a117b319, census zero claimable and zero owed reviews, unchanged since 0102; repeat A-1069/A-1105, no new duplicate ask
+01:09:02 step 7 RUN python3 plans/context/jobcommit.py TLDR-0107 "Context wakeup 0107 picked none" --files plans/hq/lane_wakeup/Context/20261219-0107.md plans/hq/lane_wakeup/Context/20261219-0107.session.log plans/hq/asks.jsonl --author ravi
+01:09:05 step 7 EXIT 0 jobcommit queued TLDR-0107

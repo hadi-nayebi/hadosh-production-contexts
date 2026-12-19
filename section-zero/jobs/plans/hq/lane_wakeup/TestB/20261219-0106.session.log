@@ -1,0 +1,12 @@
+session_id: testb-worker-20261219-0106
+01:06:58 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+01:07:00 step 1 EXIT 0 fetch ok
+01:07:10 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; asks.py seen/open/lens --job sz-testb-lane-tldr
+01:07:20 step 2 EXIT 0 wakeup v15 read; asks 169 open all REPEATED oldest A-37; lens communication
+01:07:30 step 3 RUN cat plans/hq/lane_wakeup/TestB/20261219-0103.md and -resp.md
+01:07:31 step 3 EXIT 0 previous picked none exit3 resp exists, resp-debt 6 oldest 20261218-1603
+01:07:33 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0106 --side ravi --claim
+01:08:15 step 4 EXIT 3 NONE claimable, running own none, blocked own none, ESCALATION resp-debt debt=6 oldest 20261218-1603, no mint-on-empty line
+01:08:25 step 5 RUN census grep lifecycle plans/job_instances/*.md; git rev-parse FETCH_HEAD
+01:08:26 step 5 EXIT 0 1155 instances, 0 CLAIMABLE/SUBMITTED/IN_REVIEW, fresh head 85a117b319, 0053 resp still missing
+01:08:30 step 6 DECIDE picked none is honest: no owed review/cross-review/pass-2 exists (0 SUBMITTED/IN_REVIEW); re-print A-1125/A-1126, never re-mint a repeated ask

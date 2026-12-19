@@ -1,0 +1,4 @@
+session_id: ctx-20261219-0100-backfill-1150
+01:00:00 step 1 RUN backfill review read TLDR and worker session log, verify ledger landing
+01:00:30 step 1 EXIT 0 picked none mint fault, ledger 20261216-115143 TLDR+log landed
+01:00:40 DECIDE decision accept exit pass lesson none picked-none mint fault backfill A-852
