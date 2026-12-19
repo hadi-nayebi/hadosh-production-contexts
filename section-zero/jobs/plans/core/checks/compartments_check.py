@@ -17,7 +17,9 @@ Per unit NN in 1..14:
 Checks (one JSON finding per line on stdout):
   C1 compartment-missing   no compartment file (AC1 shape)
   C2 compartment-bad       unparseable / wrong unit.id / no beats
-  C3 transcript-missing    no locked transcript (A1 shape)
+  C3 transcript-missing    no locked transcript (A1 shape); canonical must be a
+                           non-empty file, non-canonical head must say LOCKED
+                           without NOT LOCKED/UNLOCKED (Noema n-3049)
 
 Usage:
   python3 plans/core/checks/compartments_check.py [--plans DIR] [--units 1-14]
@@ -30,6 +32,7 @@ import argparse
 import glob
 import json
 import os
+import re
 import sys
 import tempfile
 
@@ -40,7 +43,7 @@ def locked_transcript(plans, n):
     """Return (path, canonical) for the unit's locked transcript, or (None, False)."""
     d = os.path.join(plans, "context", "units", "unit-%02d" % n)
     canonical = os.path.join(d, "TRANSCRIPT_LOCKED.md")
-    if os.path.exists(canonical):
+    if os.path.isfile(canonical) and os.path.getsize(canonical) > 0:
         return canonical, True
     for path in sorted(glob.glob(os.path.join(d, "TRANSCRIPT*.md"))):
         try:
@@ -48,7 +51,8 @@ def locked_transcript(plans, n):
                 head = "".join(fh.readline() for _ in range(5))
         except OSError:
             continue
-        if "LOCKED" in head:
+        if (re.search(r"\bLOCKED\b", head)
+                and not re.search(r"\bNOT\s+LOCKED\b|\bUNLOCKED\b", head)):
             return path, False
     return None, False
 
@@ -66,10 +70,14 @@ def check(plans, lo, hi):
             try:
                 with open(path) as fh:
                     unit = json.load(fh)["unit"]
-                if unit.get("id") != uid or not unit.get("beats"):
-                    raise ValueError("unit.id=%r beats=%s"
-                                     % (unit.get("id"), len(unit.get("beats") or [])))
-            except (ValueError, KeyError, json.JSONDecodeError) as exc:
+                beats = unit.get("beats") if isinstance(unit, dict) else None
+                if (not isinstance(unit, dict) or unit.get("id") != uid
+                        or not isinstance(beats, list) or not beats
+                        or any(not isinstance(b, dict) or not b.get("id") for b in beats)):
+                    raise ValueError("unit.id=%r beats-shape=%s"
+                                     % (unit.get("id") if isinstance(unit, dict) else None,
+                                        type(beats).__name__))
+            except (ValueError, KeyError, TypeError, AttributeError, json.JSONDecodeError) as exc:
                 findings.append({"unit": uid, "check": "C2 compartment-bad",
                                  "value": str(exc),
                                  "expected": "parses, unit.id == %s, beats non-empty" % uid})
@@ -122,6 +130,34 @@ def selftest():
         lambda r: _plant(r, 1, transcript=None), ["C3"])
     run("LOCKED-headed TRANSCRIPT_v1 passes (unit-02 shape)",
         lambda r: _plant(r, 1, transcript="v1"), [])
+    def not_locked(r):
+        _plant(r, 1, transcript=None)
+        d = os.path.join(r, "context", "units", "unit-01")
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "TRANSCRIPT_v9.md"), "w").write("# status: NOT LOCKED - draft, UNLOCKED\n")
+    run("planted C3 NOT LOCKED head", not_locked, ["C3"])
+    def empty_canonical(r):
+        _plant(r, 1, transcript=None)
+        d = os.path.join(r, "context", "units", "unit-01")
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "w").close()
+    run("planted C3 empty canonical", empty_canonical, ["C3"])
+    def dir_canonical(r):
+        _plant(r, 1, transcript=None)
+        os.makedirs(os.path.join(r, "context", "units", "unit-01", "TRANSCRIPT_LOCKED.md"))
+    run("planted C3 canonical is directory", dir_canonical, ["C3"])
+    def beats_null(r):
+        _plant(r, 1)
+        path = os.path.join(r, "context", "compartments", "unit-01.json")
+        doc = json.load(open(path)); doc["unit"]["beats"] = [None]
+        json.dump(doc, open(path, "w"))
+    run("planted C2 beats [null]", beats_null, ["C2"])
+    def beats_str(r):
+        _plant(r, 1)
+        path = os.path.join(r, "context", "compartments", "unit-01.json")
+        doc = json.load(open(path)); doc["unit"]["beats"] = "B001"
+        json.dump(doc, open(path, "w"))
+    run("planted C2 beats string", beats_str, ["C2"])
     run("planted C1+C3 both missing",
         lambda r: _plant(r, 1, compartment=False, transcript=None), ["C1", "C3"])
 

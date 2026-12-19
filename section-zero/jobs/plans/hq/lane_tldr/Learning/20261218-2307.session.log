@@ -1,0 +1,7 @@
+session_id: learning-2307-worker-001b590a
+RUN sync.py exit 0 quota remaining 4696/5000 head 001b590aeab541cb9dc1679e0289610bee344db1 compare ahead 6 changed 52 contracts TLDR v12 RESPOND v16 lanes v1
+RUN audit.py exit 0 unclosed 37 resp_window Context1/Production2/TestB1 total4 noema_wakes 8 resps 0 tree 53966 truncated=False instances 1591 condenser [] closure_gate 3/3
+DECIDE picked none: no CLAIMABLE side:noema condenser instance; bounded WAKEUP action-rate audit run instead, tenth window
+DECIDE missing resp for 2257 noted, claim nothing blocked per pickup fix; resp debt is the finding
+DECIDE commit queued TLDR-2307 for main batcher; lane lands only claim/seal/review/resp direct, this wake pair is main-batcher work
+SKIP minting (leads mint, lanes pick); SKIP side:ravi

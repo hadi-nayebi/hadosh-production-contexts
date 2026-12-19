@@ -21,7 +21,10 @@ Checks (one JSON finding per line on stdout):
   H2 seam-owner-one-side  only one neighbour names an owner
   H3 seam-owner-disagree  both name an owner, different owners
   H4 carry-pair-mismatch  carry_out != carry_in (incl. one side absent)
-  H5 seam-uncheckable     a neighbouring compartment file is missing
+  H5 seam-uncheckable     a neighbouring compartment file is missing / beats malformed
+  H6 seam-owner-invalid   owner named in both files but null/empty/not a neighbour
+                          (value-validation fix, Noema n-3049: agreement on a
+                          bogus owner previously passed exit 0)
 
 Usage:
   python3 plans/core/checks/hinge_check.py [--plans DIR] [--units 1-14]
@@ -69,8 +72,16 @@ def check(plans, lo, hi):
                              "value": "missing " + os.path.relpath(missing, plans),
                              "expected": "both neighbouring compartment files present"})
             continue
+        beats = a.get("beats")
+        if (not isinstance(beats, list) or not beats
+                or not isinstance(beats[-1], dict)
+                or not isinstance(beats[-1].get("id"), str) or not beats[-1]["id"]):
+            findings.append({"seam": seam, "check": "H5 seam-uncheckable",
+                             "value": "unit-%02d beats empty/malformed" % n,
+                             "expected": "non-empty beats list of dicts with id"})
+            continue
         seams += 1
-        beat = a["beats"][-1]["id"]
+        beat = beats[-1]["id"]
         oa, ob = seam_owners(a, beat), seam_owners(b, beat)
         base = {"seam": seam, "beat": beat}
         if not oa and not ob:
@@ -81,7 +92,13 @@ def check(plans, lo, hi):
             findings.append({**base, "check": "H2 seam-owner-one-side",
                              "value": {"unit-%02d" % n: oa, "unit-%02d" % (n + 1): ob},
                              "expected": "both files name same owner for %s" % beat})
-        elif set(oa) != set(ob) or len(set(oa)) != 1:
+        if oa and ob and set(oa) == set(ob) and len(set(oa)) == 1:
+            owner = next(iter(set(oa)))
+            if owner not in ("unit-%02d" % n, "unit-%02d" % (n + 1)):
+                findings.append({**base, "check": "H6 seam-owner-invalid",
+                                 "value": {"unit-%02d" % n: oa, "unit-%02d" % (n + 1): ob},
+                                 "expected": "owner is one of the two neighbour unit ids"})
+        elif oa and ob and (set(oa) != set(ob) or len(set(oa)) != 1):
             findings.append({**base, "check": "H3 seam-owner-disagree",
                              "value": {"unit-%02d" % n: oa, "unit-%02d" % (n + 1): ob},
                              "expected": "one identical owner in both files"})
@@ -147,6 +164,23 @@ def selftest():
         _write_unit(root, 2, ["B010"], {"carry_in": [], "seam_owner": so})
     run("planted H4 carry mismatch", carry_bad, ["H4"])
 
+    def null_owner(root):
+        so = [{"beat": "B009", "owner": None}]
+        _write_unit(root, 1, ["B009"], {"carry_out": carry, "seam_owner": so})
+        _write_unit(root, 2, ["B010"], {"carry_in": carry, "seam_owner": so})
+    run("planted H6 null owner both sides", null_owner, ["H6"])
+
+    def bogus_owner(root):
+        so = [{"beat": "B009", "owner": "unit-99"}]
+        _write_unit(root, 1, ["B009"], {"carry_out": carry, "seam_owner": so})
+        _write_unit(root, 2, ["B010"], {"carry_in": carry, "seam_owner": so})
+    run("planted H6 bogus owner both sides", bogus_owner, ["H6"])
+
+    def empty_beats(root):
+        _write_unit(root, 1, [], {"carry_out": carry})
+        _write_unit(root, 2, ["B010"], {"carry_in": carry})
+    run("planted H5 empty beats no crash", empty_beats, ["H5"])
+
     def missing(root):
         _write_unit(root, 1, ["B009"], {"carry_out": carry})
     run("planted H5 missing neighbour", missing, ["H5"])
@@ -170,7 +204,7 @@ def main(argv=None):
     try:
         lo, hi = (int(x) for x in args.units.split("-"))
         findings, seams = check(args.plans, lo, hi)
-    except (ValueError, KeyError, json.JSONDecodeError) as exc:
+    except (ValueError, KeyError, TypeError, IndexError, AttributeError, json.JSONDecodeError) as exc:
         print("hinge_check: unreadable data: %s" % exc, file=sys.stderr)
         return 2
     for f in findings:

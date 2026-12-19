@@ -9,7 +9,8 @@ This checker makes that convention break impossible to reintroduce silently.
 
 Data: plans/context/compartments/unit-NN.json, units 1-8. A TARGET pulse is
 any dict {"kind": "TARGET", "at": <beat-local seconds>, "word": "B032.w01"}
-under a beat's visual. Word t0 is take-local (audio.words.items); the voice
+anywhere under a beat (not only beat.visual — a misplaced pulse is still a
+pulse; value-validation fix, Noema n-3049). Word t0 is take-local (audio.words.items); the voice
 starts at audio.lead_s in the beat frame, so a correct pulse satisfies:
   at >= lead_s            (never before the voice starts)
   |(at - lead_s) - t0| <= tol
@@ -23,6 +24,7 @@ Checks (one JSON finding per line on stdout):
   T4 at-not-numeric    pulse at missing/not a number (cannot be checked)
   T5 lead-missing      beat has TARGET pulses but no audio.lead_s
   T6 unit-file-missing compartment file absent (coverage gap, e.g. unit-04)
+  T7 word-t0-invalid   word t0 missing/not a finite non-bool number
 
 Usage:
   python3 plans/core/checks/target_lead_check.py [--plans DIR] [--units 1-8] [--tol 0.20]
@@ -33,6 +35,7 @@ Summary JSON (incl. TARGET count per unit) on stderr.
 """
 import argparse
 import json
+import math
 import os
 import sys
 import tempfile
@@ -41,10 +44,14 @@ PLANS = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 EPS = 1e-9
 
 
+def _finite(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
 def pulses(obj):
     """Yield every TARGET pulse dict under obj."""
     if isinstance(obj, dict):
-        if obj.get("kind") == "TARGET" and ("at" in obj or "word" in obj):
+        if obj.get("kind") == "TARGET":
             yield obj
         for v in obj.values():
             yield from pulses(v)
@@ -68,7 +75,7 @@ def check(plans, lo, hi, tol):
             unit = json.load(fh)["unit"]
         counts[uid] = 0
         for beat in unit["beats"]:
-            found = list(pulses(beat.get("visual") or {}))
+            found = list(pulses(beat))
             counts[uid] += len(found)
             if not found:
                 continue
@@ -78,12 +85,12 @@ def check(plans, lo, hi, tol):
             for p in found:
                 base = {"unit": uid, "beat": beat["id"], "word": p.get("word"),
                         "at": p.get("at"), "lead_s": lead}
-                if not isinstance(p.get("at"), (int, float)):
+                if not _finite(p.get("at")):
                     findings.append({**base, "check": "T4 at-not-numeric",
                                      "value": p.get("at"),
                                      "expected": "numeric beat-local at"})
                     continue
-                if not isinstance(lead, (int, float)):
+                if not _finite(lead):
                     findings.append({**base, "check": "T5 lead-missing",
                                      "value": lead, "expected": "audio.lead_s present"})
                     continue
@@ -96,6 +103,11 @@ def check(plans, lo, hi, tol):
                     findings.append({**base, "check": "T3 word-unresolved",
                                      "value": p.get("word"),
                                      "expected": "word id in beat audio.words.items"})
+                    continue
+                if not _finite(w.get("t0")):
+                    findings.append({**base, "check": "T7 word-t0-invalid",
+                                     "value": w.get("t0"),
+                                     "expected": "finite numeric word t0"})
                     continue
                 diff = (p["at"] - lead) - w["t0"]
                 if abs(diff) > tol:
@@ -157,6 +169,23 @@ def selftest():
                                                   "word": "B001.w01"})]),
         ["T5"])
     run("planted T6 unit file missing", lambda r: None, ["T6"])
+    run("planted T4 bare TARGET no at/word",
+        lambda r: _write_unit(r, 1, [_beat(0.10, {"kind": "TARGET"})]), ["T4"])
+    run("planted T4 NaN at",
+        lambda r: _write_unit(r, 1, [_beat(0.57, {"kind": "TARGET", "at": float("nan"),
+                                                  "word": "B001.w01"})]), ["T4"])
+    run("planted T4 bool at",
+        lambda r: _write_unit(r, 1, [_beat(0.867, {"kind": "TARGET", "at": True,
+                                                   "word": "B001.w01"})]), ["T4"])
+    run("planted T5 NaN lead",
+        lambda r: _write_unit(r, 1, [_beat(float("nan"), {"kind": "TARGET", "at": 0.72,
+                                                          "word": "B001.w01"})]), ["T5"])
+    def outside_visual(r):
+        b = _beat(0.57, {"kind": "TARGET", "at": 0.72, "word": "B001.w01"})
+        b["pulse"] = b["visual"]["layers"][0].pop("pulse")
+        b["pulse"]["at"] = 0.15
+        _write_unit(r, 1, [b])
+    run("planted T1+T2 pulse outside visual", outside_visual, ["T1", "T2"])
 
     failed = 0
     for name, ok, got, want in cases:
@@ -178,7 +207,7 @@ def main(argv=None):
     try:
         lo, hi = (int(x) for x in args.units.split("-"))
         findings, counts = check(args.plans, lo, hi, args.tol)
-    except (ValueError, KeyError, json.JSONDecodeError) as exc:
+    except (ValueError, KeyError, TypeError, IndexError, AttributeError, json.JSONDecodeError) as exc:
         print("target_lead_check: unreadable data: %s" % exc, file=sys.stderr)
         return 2
     for f in findings:
