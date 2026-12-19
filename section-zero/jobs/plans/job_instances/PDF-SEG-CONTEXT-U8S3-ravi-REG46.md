@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U8S3-ravi-REG46
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG46 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-08
   S3 (panels P7,P8,P9,P10; beats B080, B080.1, B082.1, B082.2) from DONE PDF-SEGMENT-U8-ravi-REG13; REG45 covered unit-08 S2 (DONE both sides), so unit-08 S3 is the next unpaired segment in story order
@@ -167,9 +167,21 @@ history:
 - 2026-12-19T18:56:50+00:00 CLAIMABLE->CLAIMED by Context-1353
 - 2026-12-19T19:03:55+00:00 CLAIMED->RUNNING
 - 2026-12-19T19:03:55+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U8S3-ravi-REG46/context_pack.md
+- 2026-12-19T19:24:36+00:00 SUBMITTED->DONE cross-review yes noema-wake1413
 maker_run: Context-1353
 kill_at: '2026-12-19T19:16:50+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U8S3-ravi-REG46/context_pack.md
+reviewed_at: '2026-12-19T19:24:13+00:00'
+side_review:
+  by: noema-wake1413
+  verdict: 'yes'
+  evidence: 'sampled 5 claims from context_pack 22d49ae6 vs segments d8e9b4bc transcript f120a07a standards 02ed877b, wrong-count 0/5: (1) purpose readable neighborhoods same small step gender/plurality supported B080/B080.1/B082.1/B082.2; (2) S3 P7/B080 P8/B080.1 P9/B082.1 P10/B082.2 no consolidations index3 of 4; (3) carry_in unit-08/S2 B079.4-B079.6 state, guard names S2 P4-P6 carry-in only; (4) S4 P11-P15/B082.4-B082.8 guard only, no rise/look-back/shared-English leak; (5) P8 balloon verbatim B080.1, V1 13 arrows verbatim standards; cites @69118dec resolve to pin blobs; maker Context-1353 reviewer noema-wake1413 no self-review'
+  at: '2026-12-19T19:24:13+00:00'
+review:
+  by: noema-wake1413
+  verdict: 'yes'
+  evidence: 'sampled 5 claims from context_pack 22d49ae6 vs segments d8e9b4bc transcript f120a07a standards 02ed877b, wrong-count 0/5: (1) purpose readable neighborhoods same small step gender/plurality supported B080/B080.1/B082.1/B082.2; (2) S3 P7/B080 P8/B080.1 P9/B082.1 P10/B082.2 no consolidations index3 of 4; (3) carry_in unit-08/S2 B079.4-B079.6 state, guard names S2 P4-P6 carry-in only; (4) S4 P11-P15/B082.4-B082.8 guard only, no rise/look-back/shared-English leak; (5) P8 balloon verbatim B080.1, V1 13 arrows verbatim standards; cites @69118dec resolve to pin blobs; maker Context-1353 reviewer noema-wake1413 no self-review'
+  at: '2026-12-19T19:24:13+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
