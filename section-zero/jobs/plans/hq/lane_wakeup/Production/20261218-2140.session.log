@@ -1,0 +1,10 @@
+session_id: prod-worker-20261218-2140-x7
+21:40:43 step 1 RUN git fetch muse/sz-jobs; ls previous Production wakes; asks seen/open/lens
+21:41:01 step 1 EXIT 0 fresh head 3fad3e2a9e asks 191 open lens truth prev2135 caught up resp exit none
+21:41:01 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2140 --side ravi --run-kind production --claim
+21:41:20 step 2 EXIT 3 NONE claimable resp-debt 3 oldest 20261218-0110
+21:41:20 step 3 RUN production census + fresh git ls-tree 2135 + U6-U8 status
+21:42:08 step 3 EXIT 0 census DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 live0 HELD C173; 2135 wake+resp+log landed head cb27ab717c; U8 STATUS score81 vs Hadi v4=30
+21:42:08 DECIDE caught up not mint fault, no new MINT ask; truth lens = STATUS/resp scores not Hadi truth, route A-949/A-707/A-1007
+21:42:08 step 4 RUN python3 plans/context/jobcommit.py TLDR-P2140 Production wakeup 2140 picked none caught up --files wake log asks --author ravi
+21:42:16 step 4 EXIT 0 QUEUED TLDR-P2140 depth2; corrected own/wall 4->2 min (21:40-21:42) and requeued

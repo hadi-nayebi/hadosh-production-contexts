@@ -1,0 +1,121 @@
+[
+ {
+  "job_id": "SPEC-2140a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 305",
+  "enqueued_at": 1797648055.0761962
+ },
+ {
+  "job_id": "TLDR-2138",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-2137-resp.md",
+   "hq/lane_wakeup/TestB/20261218-2137-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2137 blocked",
+  "enqueued_at": 1797648055.177573
+ },
+ {
+  "job_id": "ESC-ALARM-ESC-2043-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/75472.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-18 22:11 EST",
+  "enqueued_at": 1797648089.6879115
+ },
+ {
+  "job_id": "MINTONCLAIM-TestB-2140",
+  "author": "ravi",
+  "files": [
+   "job_instances/UNIT-PDF-U9-ravi-R4.md",
+   "job_types/_plan_jobs/mint_queue.json"
+  ],
+  "deletes": [],
+  "lines_added": 241,
+  "lines_removed": 161,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint-on-claim top-up UNIT-PDF-U9-ravi-R4",
+  "enqueued_at": 1797648106.232944
+ },
+ {
+  "job_id": "TLDR-P2140",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-2140.md",
+   "hq/lane_wakeup/Production/20261218-2140.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Production wakeup 2140 picked none caught up"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 2140 picked none caught up",
+  "enqueued_at": 1797648128.742585
+ },
+ {
+  "job_id": "ENG-critique-21422664",
+  "author": "ravi",
+  "files": [
+   "job_instances/UNIT-PDF-U9-ravi-R4.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: UNIT-PDF-U9-ravi-R4",
+  "enqueued_at": 1797648147.7554286
+ },
+ {
+  "job_id": "SWEEP-2143",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-2140__context__2140.md",
+   "hq/team_ravi/testb-20261218-2140__testb__2140.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
