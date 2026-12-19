@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "MANIFESTO-1214",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER_HISTORY.jsonl",
+   "jobs/ctx/MANIFESTO-1214.md",
+   "manifesto/20261219-12.md"
+  ],
+  "deletes": [],
+  "lines_added": 57,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 12:00 streams mint7/pass2-3 reservoir0 conflict-hold REG39R wrong-side stamp escalated",
+  "enqueued_at": 1797700506.1584337
+ },
+ {
+  "job_id": "TLDR-1211b",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-1211-resp.md",
+   "hq/lane_wakeup/Context/20261219-1211-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1211 resp REG39-R DONE",
+  "enqueued_at": 1797700618.2207682
+ },
+ {
+  "job_id": "TLDR-1213",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1212-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1212-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 1212 blocked",
+  "enqueued_at": 1797700650.665083
+ },
+ {
+  "job_id": "SWEEP-1218",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261219-1216__liaison__1216.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
