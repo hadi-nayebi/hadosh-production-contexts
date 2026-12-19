@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S3-noema-REG22
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG22 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-13 S3 (panels P6,P7,P8; beats B103.5,B103.6,B103.7) from DONE PDF-SEGMENT-U13-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-13 S3 (earlier unit-13: S1 REG10, S2 REG21, S8
@@ -165,6 +165,8 @@ history:
 - 2026-12-19T10:51:33+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0548
 - '2026-12-19T11:07:11+00:00 IN_REVIEW->SUBMITTED stamp-field repair per r-2455 A-732: antistall transition landed lifecycle without side_review field; re-stamping via side_review.py'
 - 2026-12-19T11:07:15+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0603
+- 2026-12-19T11:08:56+00:00 review-claim by ravi-sprint0604-xrev expires 2026-12-19T11:38:56+00:00
+- 2026-12-19T11:08:56+00:00 IN_REVIEW->DONE
 maker_run: Forward-0545
 kill_at: '2026-12-19T11:07:11+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U13S3-noema-REG22/context_pack.md
@@ -179,6 +181,14 @@ side_reviews:
 - by: noema-antistall0603
   verdict: 'yes'
   at: '2026-12-19T11:07:15+00:00'
+reviewed_at: '2026-12-19T11:08:56+00:00'
+review_wait_minutes: 20.5
+review:
+  by: ravi-sprint0604-xrev
+  verdict: 'yes'
+  evidence: 'cross-review sprint0604: pinned checks 2/2 exit0 rerun; P6-P8 B103.5-B103.7 narration exact vs locked transcript, carry_in unit-13/S2, exactly one Purpose, cites at 22247153; side_review noema-antistall0603
+    yes at fresh 6b82b480'
+  at: '2026-12-19T11:08:56+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

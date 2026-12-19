@@ -1,0 +1,27 @@
+session_id: testb-worker-bc38d036-ff33-4100-866e-d48737a1cb4b
+06:07:43 step 1 RUN ls TestB tail; read OPS-LANE-WAKEUP.md head
+06:07:43 step 1 EXIT 0 v15 read, previous 0604 present
+06:07:50 step 2 RUN cat 20261219-0604.md and session log
+06:07:50 step 2 EXIT 0 0604 claimed REG23 ravi submitted, resp-debt 6, reservoir CLAIMABLE 0 after claim
+06:07:58 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+06:08:03 step 3 EXIT 0 fresh head c1fdae3a52e5 batch 06:07:54
+06:08:03 step 4 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+06:08:07 step 4 EXIT 0 seen; 245 open oldest A-37 age 804 runs/3538m latest A-1253; lens communication
+06:08:07 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0607 --side ravi --claim
+06:08:22 step 5 EXIT 5 no claimable; CRITIQUE pass1 PDF-SEG-CONTEXT-U13S2-noema-REG24; resp-debt 6 oldest 20261218-1603; WARN REG21 pair files missing
+06:08:22 step 6 RUN grep picked CRITIQUE examples; cat TestB 0307
+06:08:22 step 6 EXIT 0 critique TLDR shape confirmed
+06:08:22 step 7 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-CONTEXT-U13S2-noema-REG24
+06:08:28 step 7 EXIT 0 audit PENDING p1 clean
+06:08:28 step 8 RUN read REG24 noema+ravi instances; compare source/objective/deps; check deps lifecycle; segments S2; transcript B103.3/4
+06:08:39 step 8 EXIT 0 same 3 source shas both sides, deps DONE, S2 P4=B103.3 P5=B103.4, type v12 held empty; critique pass1 already mint0604 ravi clean, pass2 owed non-minting noema
+DECIDE attempt picker-instructed pass1 record to prove state; do not self-pass pass2 as minting side ravi
+06:08:39 step 9 RUN python3 plans/core/jobs/jobs.py critique PDF-SEG-CONTEXT-U13S2-noema-REG24 --pass 1 --by TestB --side ravi --verdict clean --note audit-clean-same-input-deps-DONE
+06:08:44 step 9 EXIT 1 pass1 refused already recorded, pass2 owed next
+06:08:44 step 10 RUN lifecycle scan SEG-CONTEXT REG19-REG24 + REG13/22/23; ls REG21 files
+06:08:50 step 10 EXIT 0 scan PENDING 3 IN_REVIEW 3 SUBMITTED 1 CLAIMABLE 0; REG21 files deleted; REG24 pair PENDING pass2 owed noema
+06:08:50 step 11 RUN asks.py add NOEMA pass2 REG24
+06:09:02 step 11 EXIT 0 A-1254
+06:09:02 step 12 RUN write TLDR 20261219-0607.md
+06:09:02 step 12 EXIT 0 TLDR written
+06:09:05 step 13 RUN python3 plans/context/jobcommit.py TLDR-B0607 TestB-0607-critique-REG24-already-recorded --files plans/hq/lane_wakeup/TestB/20261219-0607.md plans/hq/lane_wakeup/TestB/20261219-0607.session.log plans/hq/asks.jsonl --author ravi

@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U11S1-noema-REG13
 type_version: 20
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG13 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Remint of
   REG11 pair invalidated: v19 embedded balloons_effects_briefs check bash -n exit 2 both copies (panel apostrophe quoting), fixed in v20 with mint_critique C70 bash-n gate; REG11 noema BLOCKED and ravi
@@ -238,6 +238,8 @@ history:
 - 2026-12-19T10:55:53+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0553
 - '2026-12-19T11:07:11+00:00 IN_REVIEW->SUBMITTED stamp-field repair per r-2455 A-732: antistall transition landed lifecycle without side_review field; re-stamping via side_review.py'
 - 2026-12-19T11:07:15+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0603
+- 2026-12-19T11:08:55+00:00 review-claim by ravi-sprint0604-xrev expires 2026-12-19T11:38:55+00:00
+- 2026-12-19T11:08:55+00:00 IN_REVIEW->DONE
 side_review:
   by: noema-antistall0603
   verdict: 'yes'
@@ -248,6 +250,14 @@ side_reviews:
 - by: noema-antistall0603
   verdict: 'yes'
   at: '2026-12-19T11:07:15+00:00'
+reviewed_at: '2026-12-19T11:08:55+00:00'
+review_wait_minutes: 17.6
+review:
+  by: ravi-sprint0604-xrev
+  verdict: 'yes'
+  evidence: 'cross-review sprint0604: pinned checks 5/5 exit0 rerun; P1 silent B095 no balloons, P2/P3 balloons verbatim max2, purpose verbatim from S1 pack, briefs/prompts present; side_review noema-antistall0603
+    yes at fresh 6b82b480'
+  at: '2026-12-19T11:08:55+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
