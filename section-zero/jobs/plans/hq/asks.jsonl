@@ -7626,3 +7626,13 @@
 {"ev": "add", "id": "A-1190", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main cite post-delivery r-note naming DASHBOARD 03:34/U8v11-shown decision; answer n-3080 by name", "evidence": "dashboard delivery 03:34 no response block seen; r-2433..r-2436 sent, none names dashboard; n-3080 03:42 unanswered; xrev ravi IN_REVIEW x3 noema SUBMITTED x2; RAISE10 R30 pair PENDING pass2", "concept": "C266", "ts": "2026-12-19T08:44:45Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T08:45:23Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T08:45:24Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T08:47:21Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T08:47:22Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T08:47:24Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T08:47:25Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T08:47:26Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T08:47:28Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T08:47:28Z"}
+{"ev": "add", "id": "A-1191", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint a TestB-bound ravi test round: lane_wake exit4 at 0346, both CLAIMABLE are noema-side RESPOND R17/R18, ravi WAKEUP R15/R16 + RESPOND R17/R18 own-side awaiting other-side cross-review, TestB idle; repeats A-1189/A-37", "evidence": "TestB 0346 lane_wake exit4 NONE claimable; SKIPPED RESPOND-noema-R17/R18 side, WAKEUP-ravi-R15/R16 + RESPOND-ravi-R17/R18 own-side awaiting other-side cross-review, WAKEUP-noema-R15/R16 awaiting own-side side_review; CLAIMABLE 2 IN_REVIEW 4 SUBMITTED 2; resp-debt 6 oldest 20261218-1603; fresh head de519357e4", "concept": "C149", "ts": "2026-12-19T08:47:35Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T08:48:11Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-19T08:48:11Z"}
