@@ -1,0 +1,38 @@
+session_id: Context-1329-worker-1797704995
+13:30:05 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+13:30:07 step 1 EXIT 0 fresh head 50ba91051e
+13:30:26 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+13:30:26 step 2 EXIT 0 asks seen/open/lens read
+13:30:39 step 3 RUN python3 count open asks in ctx1329-asks.txt; tail lens
+13:30:39 step 3 EXIT 0 open 254 oldest A-53 lens growth
+13:30:54 DECIDE open count is 198 lines (regex A- count 254 double-counts evidence refs); oldest A-53 lens growth
+13:31:03 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1329 --side ravi --claim
+13:31:09 step 4 EXIT 5 lane_wake claim exit 5
+13:31:15 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-DRAFT-U6S3-noema-REG19
+13:31:15 step 5 EXIT 0 audit exit 0
+13:31:25 step 6 RUN read instance PDF-SEG-DRAFT-U6S3-noema-REG19 + partner ravi-REG19 front matter/objective/sources/depends/held
+13:31:25 step 6 EXIT 0 round+partner read
+13:31:54 step 7 RUN sed front matter noema-REG19 + diff fills vs ravi partner + producer lifecycles REG39/PROD
+13:31:54 step 7 EXIT 0 fm diff producers read
+13:32:09 step 8 RUN grep instance fills noema-REG19; type version; input files exist; census CLAIMABLE/PENDING/SUBMITTED/IN_REVIEW
+13:32:09 step 8 EXIT 0 fills/type/inputs/census read
+13:32:24 step 9 RUN sed 129,198 noema-REG19; critique both REG19; IN_REVIEW ids; PENDING ids
+13:32:24 step 9 EXIT 0 source/critique/census ids read
+13:32:45 DECIDE critique pass1 clean: audit p0, same input both sides (diff only draft path), producers REG39+PROD DONE, P6/B061, v20 current, priority 10 PDF-chain, held_on empty exact depends REG39
+13:32:45 step 10 RUN python3 plans/core/jobs/jobs.py critique PDF-SEG-DRAFT-U6S3-noema-REG19 --pass 1 --by Context --side ravi --verdict clean --note <evidence>
+13:32:45 step 10 EXIT 0 critique recorded exit 0
+13:32:59 step 11 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-DRAFT-U6S3-ravi-REG19,PDF-SEG-DRAFT-U6S2-ravi-REG18,PDF-SEG-DRAFT-U6S2-noema-REG18
+13:32:59 step 11 EXIT 0 audit2 exit 0
+13:33:13 DECIDE second owed critique is ravi-REG19 p0 clean same input; record pass1 in same wake (multitask, no idle)
+13:33:13 step 12 RUN python3 plans/core/jobs/jobs.py critique PDF-SEG-DRAFT-U6S3-ravi-REG19 --pass 1 --by Context --side ravi --verdict clean --note <evidence>
+13:33:14 step 12 EXIT 0 critique2 recorded exit 0
+13:33:38 step 13 RUN python3 plans/hq/asks.py add --help
+13:33:39 step 13 EXIT 1 asks add help read
+13:33:53 step 14 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C149 --what <pass2 REG19> --evidence <Context 1329>
+13:33:54 step 14 EXIT 0 ask add exit 0
+13:34:05 step 15 RUN write TLDR 20261219-1329.md
+13:34:31 step 15 EXIT 0 TLDR written
+13:34:31 step 16 RUN TLDR shape check bound lines once, stamps none/none, checks, commit, actions, worker_session matches log
+13:34:31 step 16 EXIT 0 TLDR shape ok
+13:34:41 step 17 RUN python3 plans/context/jobcommit.py TLDR-1329 "Context 1329 critique REG19 pass1 clean" --files plans/hq/lane_wakeup/Context/20261219-1329.md plans/hq/lane_wakeup/Context/20261219-1329.session.log plans/hq/asks.jsonl --author ravi
+13:34:41 step 17 EXIT 0 queued TLDR-1329 exit 0

@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1243-1219",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/76647.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-19 14:04 EST",
+  "enqueued_at": 1797705267.4384875
+ },
+ {
+  "job_id": "TLDR-1329",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1329.md",
+   "hq/lane_wakeup/Context/20261219-1329.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 60,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1329 critique REG19 pass1 clean",
+  "enqueued_at": 1797705281.8763628
+ }
+]
