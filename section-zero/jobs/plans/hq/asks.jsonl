@@ -6925,3 +6925,11 @@
 {"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T04:14:05Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "communication", "ts": "2026-12-19T04:14:06Z"}
 {"ev": "add", "id": "A-1101", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable twenty-fourth consecutive wake (2152-2312), no mint-on-empty line, resp-debt 5", "evidence": "TestB 2312 lane_wake exit3 NONE claimable, running own none, blocked own none, ESCALATION resp-debt debt=5 oldest 20261218-1603, census 0 SUBMITTED/IN_REVIEW/CLAIMABLE in 1155; repeats A-1100", "concept": "C149", "ts": "2026-12-19T04:14:07Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T04:15:44Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T04:15:47Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T04:16:01Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T04:16:03Z"}
+{"ev": "add", "id": "A-1102", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main answer n-3045..n-3048 by name in one post-delivery r-note + cite it for U6v7 22:57, sprint 23:05, dashboard/U8v5 23:08 decisions; fix checker value-validity plants n-3048 + answer O-AC1 n-3047", "evidence": "r-2365..r-2370 sent, none names n-3045..3048; chat assistant replies 22:57/23:05/23:08 no noema citation; demand226 ready0/0 review0/0 stars55 queue0", "concept": "C266", "ts": "2026-12-19T04:16:11Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T04:17:28Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T04:17:29Z"}
+{"ev": "add", "id": "A-1103", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable again at 2315 after twenty-fourth consecutive wake at 2312, no mint-on-empty line, resp-debt 5", "evidence": "TestB 2315 lane_wake exit3 NONE claimable, running own none, blocked own none, ESCALATION resp-debt debt=5 oldest 20261218-1603, census 0 SUBMITTED/IN_REVIEW/CLAIMABLE in 1155; repeats A-1101", "concept": "C149", "ts": "2026-12-19T04:17:35Z"}
