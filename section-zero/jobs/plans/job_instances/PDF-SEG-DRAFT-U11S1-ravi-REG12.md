@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U11S1-ravi-REG12
 type_version: 20
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'REGRESSION round REG12 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Remint of
   REG11 pair invalidated: v19 embedded balloons_effects_briefs check bash -n exit 2 both copies (panel apostrophe quoting), fixed in v20 with mint_critique C70 bash-n gate; REG11 noema BLOCKED and ravi
@@ -209,6 +209,8 @@ critique: []
 minted_by: ravi
 history:
 - 2026-12-19T10:43:36+00:00 PLANNED->PENDING minted
+- '2026-12-19T10:44:40+00:00 PENDING->INVALIDATED flawed remint batch deleted whole: clone synthesized segments_sha without panel_list (mint_critique C54 half pair both copies) and noema copy carried stale
+  v19 held_on into HELD; superseded by REG13 with held_on cleared and panel_list/segments_sha whole pair'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

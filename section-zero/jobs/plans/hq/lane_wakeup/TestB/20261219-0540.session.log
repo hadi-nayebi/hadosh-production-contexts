@@ -1,0 +1,12 @@
+session_id: TestB-worker-20261219-0540-237454c5
+05:40:28 step 1 RUN git fetch + asks seen/open/lens + lane_wake claim
+05:40:51 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0540 --side ravi --claim
+05:41:23 step 2 EXIT 0 CLAIMED PDF-LEGIBILITY-U8-noema-R53 other-side 60m resp-debt6
+05:41:23 step 3 RUN read instructions file + instance + type
+05:43:16 step 4 RUN write checklist+submit, jobs.py run-checks/check
+05:43:29 step 5 RUN jobs.py seal PDF-LEGIBILITY-U8-noema-R53 --by TestB-0540
+05:41:30 DECIDE other-side D64 claim accepted as picker gave it; measure independently, do not copy partner R53 verdict
+05:42:30 step 4 EXIT 0 renders 5 at 400px viewed p2/p3, pdffonts PatrickHand-Regular only, caption 12pt=8.06px normalised 21.76, checklist 13 pass, run-checks 6/6
+05:43:30 step 5 EXIT 0 seal SUBMITTED own 2.4min ENG-seal-05432971 queued
+05:44:00 step 6 RUN asks add A-1238 + write TLDR + jobcommit TLDR-B0540
+05:44:25 step 6 EXIT 0 TLDR written, jobcommit next

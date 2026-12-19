@@ -7955,3 +7955,6 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T10:43:51Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T10:43:54Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T10:43:55Z"}
+{"ev": "add", "id": "A-1238", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Pass2/mint ravi-side TestB-claimable test work: after D64 other-side LEGIBILITY-U8-noema-R53 sealed 0540, 0 CLAIMABLE local, 7 PENDING SEG-CONTEXT REG19-REG22 awaiting pass2", "evidence": "TestB 0540 picker OTHER-SIDE noema 60m claimed R53, sealed SUBMITTED checks 6/6; local scan CLAIMABLE 0, PENDING 7 (U11S2-noema-REG19,U12S5 ravi/noema REG20,U13S2 ravi/noema REG21,U13S3 ravi/noema REG22); resp-debt 6 oldest 20261218-1603; fresh head 7b648f6e89f5; repeats A-37/A-1235", "concept": "C149", "ts": "2026-12-19T10:44:04Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T10:44:26Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-19T10:44:26Z"}

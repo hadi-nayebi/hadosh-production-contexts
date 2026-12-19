@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S3-ravi-REG22
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG22 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-13 S3 (panels P6,P7,P8; beats B103.5,B103.6,B103.7) from DONE PDF-SEGMENT-U13-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-13 S3 (earlier unit-13: S1 REG10, S2 REG21, S8
@@ -106,8 +106,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-0543
+claimed_at: '2026-12-19T10:44:14+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -144,18 +144,24 @@ critique:
   by: mint0529
   at: '2026-12-19T10:36:36+00:00'
   verdict: clean
-  note: 'pass1 mint0529 critique x2: audit p0 clean both copies; inputs exist (segments/transcript/standards pins whole), deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S2-ravi-PROD DONE, same input unit-13 S3 P6-P8 both sides, distinct from REG21 U13S2/REG20 U12S5/REG19 U11S2, deliverable check S3/index3/prevS2; pass2 owed by non-minting Noema'
+  note: 'pass1 mint0529 critique x2: audit p0 clean both copies; inputs exist (segments/transcript/standards pins whole), deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S2-ravi-PROD DONE, same input
+    unit-13 S3 P6-P8 both sides, distinct from REG21 U13S2/REG20 U12S5/REG19 U11S2, deliverable check S3/index3/prevS2; pass2 owed by non-minting Noema'
   side: ravi
 - pass: 2
   by: noema-antistall0538
   at: '2026-12-19T10:43:02+00:00'
   verdict: clean
-  note: 'pass2 non-minting noema at head 7b648f6e: CLEAN both copies, PENDING->CLAIMABLE. REG21 lesson applied: input_space unit-13 S3 three-panel P6-P8 B103.5-B103.7 matches scope S3, segment_index 3, prev S2, objective and deliverable check --segment S3 exactly; segments.json S3 = P6/B103.5 P7/B103.6 P8/B103.7 verified from file. C54 fixed: standards_sha 02ed877b top-level both copies. Source blob oids match pins exact (segments 5f9da1b0, transcript 488d3f02, standards 02ed877b), deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S2-ravi-PROD both DONE fresh, targets absent, held_on empty priority 4, input_sha 01eff1de skill_sha 80910dfc identical both copies, pair diff side/target paths only, deliverable checks shell-parse clean. Distinct real input from REG21 U13S2; builder lanes may claim.'
+  note: 'pass2 non-minting noema at head 7b648f6e: CLEAN both copies, PENDING->CLAIMABLE. REG21 lesson applied: input_space unit-13 S3 three-panel P6-P8 B103.5-B103.7 matches scope S3, segment_index 3,
+    prev S2, objective and deliverable check --segment S3 exactly; segments.json S3 = P6/B103.5 P7/B103.6 P8/B103.7 verified from file. C54 fixed: standards_sha 02ed877b top-level both copies. Source blob
+    oids match pins exact (segments 5f9da1b0, transcript 488d3f02, standards 02ed877b), deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S2-ravi-PROD both DONE fresh, targets absent, held_on empty priority
+    4, input_sha 01eff1de skill_sha 80910dfc identical both copies, pair diff side/target paths only, deliverable checks shell-parse clean. Distinct real input from REG21 U13S2; builder lanes may claim.'
   side: noema
 history:
 - 2026-12-19T10:35:57+00:00 PLANNED->PENDING minted
 - 2026-12-19T10:43:02+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0538
+- 2026-12-19T10:44:14+00:00 CLAIMABLE->CLAIMED by Production-0543
 maker_run: ''
+kill_at: '2026-12-19T11:04:14+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U11S1-noema-REG12
 type_version: 20
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: deliverable check balloons_effects_briefs shell syntax exit 2 at panel apostrophe in minted PDF-SEG-DRAFT v19 check; type check quoting fix owed by owner, draft content halves pass
 objective: 'REGRESSION round REG12 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Remint of
   REG11 pair invalidated: v19 embedded balloons_effects_briefs check bash -n exit 2 both copies (panel apostrophe quoting), fixed in v20 with mint_critique C70 bash-n gate; REG11 noema BLOCKED and ravi
@@ -210,6 +210,8 @@ minted_by: ravi
 held_count: 1
 history:
 - 2026-12-19T10:43:46+00:00 PLANNED->HELD minted
+- '2026-12-19T10:44:46+00:00 HELD->INVALIDATED flawed remint batch deleted whole: clone synthesized segments_sha without panel_list (mint_critique C54 half pair both copies) and noema copy carried stale
+  v19 held_on into HELD; superseded by REG13 with held_on cleared and panel_list/segments_sha whole pair'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
