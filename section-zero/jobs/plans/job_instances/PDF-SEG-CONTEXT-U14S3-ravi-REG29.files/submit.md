@@ -1,0 +1,2 @@
+instance: PDF-SEG-CONTEXT-U14S3-ravi-REG29
+result: context pack for unit-14 S3 (P6/B107, P7/B107.1, P8/B107.2) written at plans/job_instances/PDF-SEG-CONTEXT-U14S3-ravi-REG29/context_pack.md; carry_in unit-14/S2, exactly one Purpose claim, birth-of-transformers and timeline lines verbatim from locked transcript, no Chapter One/subscribe lead-out from S4; deliverable checks run by worker, review pending side-chat agent

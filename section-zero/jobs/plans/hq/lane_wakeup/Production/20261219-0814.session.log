@@ -1,0 +1,21 @@
+session_id: prod-0814-73edecb01aee
+08:14:18 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:14:22 step 1 EXIT 0 FETCH_HEAD 6537663bc5 batch 08:13:33
+08:14:50 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+08:14:50 step 2 EXIT 0 seen
+08:14:50 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+08:14:50 step 3 EXIT 0 196 open, A-123..A-1287 REPEATED
+08:14:51 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+08:14:51 step 4 EXIT 0 production
+08:15:04 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0814 --side ravi --run-kind production --claim
+08:15:17 step 5 EXIT 0 CLAIMED PDF-SEG-CONTEXT-U14S3-ravi-REG29, resp-debt 5 oldest 20261218-0110, INJECTED history(4 lines, 6 files) skill PDF-SEG-CONTEXT@80910dfcd282 type v12
+08:15:27 step 6 RUN read claim instructions, instance, segments.json, TRANSCRIPT_LOCKED.md, _later/PDF-SEG-CONTEXT.md, REG28 pair instances, TestB 0728/0813 session logs, TestB 0811 wakeup, previous Production 0811 wakeup+resp
+08:15:40 step 6 EXIT 0 S3 P6-P8 B107/B107.1/B107.2 prev S2 verified; REG28 pack shape/cite form read
+08:16:00 step 7 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git ls-tree FETCH_HEAD -- section-zero/jobs/plans/context/units/unit-14/TRANSCRIPT_LOCKED.md section-zero/jobs/plans/job_instances/PDF-SEGMENT-U14-ravi-PROD/segments.json section-zero/jobs/plans/context/STANDARDS.draft.json
+08:16:04 step 7 EXIT 0 FETCH_HEAD 3b1da63ca201dbf234341953deffed926c6d5c27; blob shas match source pins c7f202d1/4da04a1e/02ed877b
+08:16:10 DECIDE write context_pack.md + submit.md: one Purpose, verbatim B106.4/B106.5 carry-in and B107/B107.1/B107.2, T4 transformers-once, V41 unit-14 WORKSHOP, S4 boundary named only to forbid Chapter One/subscribe lead-out on P8
+08:16:47 step 8 RUN python3 plans/core/jobs/pdf_checks.py context plans/job_instances/PDF-SEG-CONTEXT-U14S3-ravi-REG29/context_pack.md --unit unit-14 --segment S3 --segment-index 3 --prev-segment S2 --standards-ids "T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44" --root . && test purpose-count = 1; python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-SEG-CONTEXT-U14S3-ravi-REG29.files/submit.md --instance PDF-SEG-CONTEXT-U14S3-ravi-REG29 --keys result
+08:16:51 step 8 EXIT 0 PASS + note PASS, checks 2/2
+08:17:16 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U14S3-ravi-REG29 --output plans/job_instances/PDF-SEG-CONTEXT-U14S3-ravi-REG29/context_pack.md --by Production-0814
+08:17:29 step 9 EXIT 0 SUBMITTED own_minutes 2.3, ENG-COMMIT QUEUED ENG-seal-08172829
+08:17:43 DECIDE findings: resp-debt 5 repeats A-949; test regression on Production lane repeats A-135, picker gave it under --run-kind production so ran it rather than idling; no new ask

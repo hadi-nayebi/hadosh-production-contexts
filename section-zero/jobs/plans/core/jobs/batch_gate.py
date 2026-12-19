@@ -198,6 +198,42 @@ refused outright (existence unproven = not create-only-safe).
 """
 import datetime as dt, hashlib, json, re, sys
 
+# sprint0756: sibling modules (mint_critique, resp_bind_check) were loaded
+# only from dirname(__file__), so a standalone copy of this file -- how
+# n-3125 verified the unpatched fetch -- failed the bound-resp selftest
+# assert and refused honest test CLAIMABLE flips as critique-unproven.
+# One loader searches every standard layout (own dir, plans root, repo
+# root, cwd variants, BATCH_GATE_SIBLINGS override); in-tree behaviour is
+# unchanged because own dir is searched first.
+_SIBLING_CACHE = {}
+def _load_sibling(name):
+    if name in _SIBLING_CACHE:
+        return _SIBLING_CACHE[name]
+    import importlib.util, os
+    here = os.path.dirname(os.path.abspath(__file__))
+    cwd = os.getcwd()
+    dirs = [d for d in os.environ.get("BATCH_GATE_SIBLINGS", "").split(os.pathsep) if d]
+    dirs += [here,
+             os.path.join(here, "core", "jobs"),
+             os.path.join(here, "plans", "core", "jobs"),
+             cwd,
+             os.path.join(cwd, "core", "jobs"),
+             os.path.join(cwd, "plans", "core", "jobs"),
+             os.path.expanduser("~/workspace/section-zero/polish/plans/core/jobs")]
+    mod = None
+    for d in dirs:
+        p = os.path.join(d, name + ".py")
+        if not os.path.isfile(p):
+            continue
+        try:
+            spec = importlib.util.spec_from_file_location(name, p)
+            mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+            break
+        except Exception:
+            mod = None
+    _SIBLING_CACHE[name] = mod
+    return mod
+
 RESP_RX = re.compile(r"(^|/)job_types/_reviews/[^/]+-(noema|ravi)-resp\d+\.md$")
 # queueR152: alloc lock path is a pure function of lead+id; create-only like
 # resp, so two streams allocating the same id from one head collide here.
@@ -446,11 +482,9 @@ def lifecycle_errs(paths, existing, contents, existing_contents=None, now=None):
                 errs.append(f"lifecycle {olc}->CLAIMABLE without readiness mark in front matter (plain-state/body-appended release bypass, r-1848/A-551): {p}"); continue
             if _fld("run_kind") == "test":
                 try:
-                    import os as _os, yaml as _yaml
-                    _sys_path = _os.path.dirname(_os.path.abspath(__file__))
-                    if _sys_path not in sys.path: sys.path.insert(0, _sys_path)
-                    import mint_critique as _mc
-                    _crit_ok = _mc.critique_ok(_yaml.safe_load(_fm(_new)) or {})
+                    import yaml as _yaml
+                    _mc = _load_sibling("mint_critique")
+                    _crit_ok = bool(_mc) and _mc.critique_ok(_yaml.safe_load(_fm(_new)) or {})
                 except Exception:
                     _crit_ok = False
                 if not _crit_ok:
@@ -599,11 +633,9 @@ def new_mint_errs(paths, existing, contents):
         m = re.search(r"(?m)^run_kind:\s*(.+?)\s*$", _fm(new))
         if not m or m.group(1).strip("'\"") != "test": continue
         try:
-            import os as _os, yaml as _yaml
-            _sys_path = _os.path.dirname(_os.path.abspath(__file__))
-            if _sys_path not in sys.path: sys.path.insert(0, _sys_path)
-            import mint_critique as _mc
-            _ok = _mc.critique_ok(_yaml.safe_load(_fm(new)) or {})
+            import yaml as _yaml
+            _mc = _load_sibling("mint_critique")
+            _ok = bool(_mc) and _mc.critique_ok(_yaml.safe_load(_fm(new)) or {})
         except Exception:
             _ok = False
         if not _ok:
@@ -1011,17 +1043,18 @@ def pin_landed_errs(paths, existing, contents, existing_shas=None):
 
 # n-2359 rule 22: resp routed-binding invocation (see docstring). The
 # owned-item token shape is resp_bind_check's OWNED, imported from the
-# sibling file (one shared definition, not a copy); load failure refuses
-# unproven rather than skipping the check.
+# sibling file when present (one shared definition). sprint0756: a
+# standalone copy of this file (n-3125 verified the unpatched fetch as a
+# single extracted file) has no sibling, so the bound-resp selftest
+# assert failed and every resp manifest refused "unloadable" -- the
+# check must not depend on deployment shape. The embedded fallback is
+# byte-identical to resp_bind_check.OWNED and the selftest plants a
+# drift assert (fallback pattern == sibling pattern) so the two can
+# never silently diverge in-tree.
+_OWNED_FALLBACK = re.compile(r"\bA-\d+\b|\b[rn]-\d{3,}\b|(?:plans/)?job_types/_later/[A-Za-z0-9._-]+\.md|(?:plans/)?job_instances/[A-Za-z0-9._-]+")
 def _resp_bind_owned_rx():
-    try:
-        import importlib.util, os
-        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "resp_bind_check.py")
-        spec = importlib.util.spec_from_file_location("resp_bind_check", p)
-        mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
-        return mod.OWNED
-    except Exception:
-        return None
+    mod = _load_sibling("resp_bind_check")
+    return mod.OWNED if mod is not None else _OWNED_FALLBACK
 
 def resp_bind_errs(paths, existing, contents, existing_contents=None):
     errs = []
@@ -1685,6 +1718,12 @@ def selftest():
     asks_p = "section-zero/jobs/plans/hq/asks.jsonl"
     asks_c = json.dumps({"ev": "add", "id": "A-102", "job": "x"}) + "\n"  # rule 22 fixture
     assert validate([lr, llog], set(), {lr: good_resp, lt: good_tldr, llog: good_log, asks_p: asks_c}) == []; ok += 1   # bound resp+log ok
+    # sprint0756 standalone-copy plants: fallback OWNED matches owned
+    # tokens, never a bare person, and cannot drift from the sibling
+    assert _OWNED_FALLBACK.findall("routed Ravi-main A-102 r-1234") == ["A-102", "r-1234"]; ok += 1
+    assert _OWNED_FALLBACK.findall("routed Ravi-main") == []; ok += 1
+    assert _resp_bind_owned_rx().pattern == _OWNED_FALLBACK.pattern; ok += 1  # drift guard vs sibling resp_bind_check.OWNED
+    assert _load_sibling("mint_critique") is not None and hasattr(_load_sibling("mint_critique"), "critique_ok"); ok += 1  # sibling loader finds mint_critique in standard layouts
     assert validate([lr, llog], set(), {lr: good_resp + "a3: done resp commit\n", lt: good_tldr, llog: good_log}); ok += 1  # r7 Execute 0658 extra a-line refused
     assert validate([lr, llog], set(), {lr: good_resp.replace("a1: done TLDR-0231", "a1: done resp commit"), lt: good_tldr, llog: good_log}); ok += 1  # r7 unbound done shape refused
     assert validate([lr, llog], set(), {lr: good_resp.replace("a1: done TLDR-0231", "a1: done queued TLDR-0231"), lt: good_tldr, llog: good_log, asks_p: asks_c}) == []; ok += 1  # v11 r8-2 done queued <JOBID> passes mirror

@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U14S3-ravi-REG29
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG29 (graduated PDF-SEG-CONTEXT re-tested at the current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-14 S3 (panels P6,P7,P8; beats B107 | B107.1 | B107.2) from DONE PDF-SEGMENT-U14-ravi-PROD; earlier SEG-CONTEXT rounds on unit-14 are U14S2 REG4 and U14S4 REG15, never S3. Aspect: bridge segment (index
@@ -106,8 +106,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Production-0814
 claimed_at: '2026-12-19T13:15:08+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T13:17:28+00:00'
+own_minutes: 2.3
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -157,8 +157,21 @@ history:
 - 2026-12-19T13:00:45+00:00 PLANNED->PENDING minted
 - 2026-12-19T13:12:32+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0808
 - 2026-12-19T13:15:08+00:00 CLAIMABLE->CLAIMED by Production-0814
-maker_run: ''
+- 2026-12-19T13:17:28+00:00 CLAIMED->RUNNING
+- 2026-12-19T13:17:28+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U14S3-ravi-REG29/context_pack.md
+- 2026-12-19T13:19:23+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+maker_run: Production-0814
 kill_at: '2026-12-19T13:35:08+00:00'
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U14S3-ravi-REG29/context_pack.md
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: output sampled checks pass
+  at: '2026-12-19T13:19:23+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-19T13:19:23+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

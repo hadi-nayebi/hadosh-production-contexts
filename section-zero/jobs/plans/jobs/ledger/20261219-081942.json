@@ -1,0 +1,99 @@
+[
+ {
+  "job_id": "ENG-seal-08172829",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U14S3-ravi-REG29.files/submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U14S3-ravi-REG29.md",
+   "job_instances/PDF-SEG-CONTEXT-U14S3-ravi-REG29/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-CONTEXT-U14S3-ravi-REG29, context_pack, submit",
+  "enqueued_at": 1797686249.2867317
+ },
+ {
+  "job_id": "TLDR-0812a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/batch_gate.py",
+   "hq/_workclaims/batch-gate.lock"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 20,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "batch_gate sibling-loader fix",
+  "enqueued_at": 1797686261.9791265
+ },
+ {
+  "job_id": "TLDR-0816",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0816-resp.md",
+   "hq/lane_wakeup/Context/20261219-0816-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0816.md",
+   "hq/lane_wakeup/Context/20261219-0816.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 65,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 0816 picked none exit4 mint starved",
+   "catalog/done: Context 0816 picked none exit4 mint starved"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0816",
+  "enqueued_at": 1797686293.407437
+ },
+ {
+  "job_id": "TLDR-P0814",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-0814.md",
+   "hq/lane_wakeup/Production/20261219-0814.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U14S3-ravi-REG29.files/submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U14S3-ravi-REG29.md",
+   "job_instances/PDF-SEG-CONTEXT-U14S3-ravi-REG29/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0814 REG29 context pack sealed",
+  "enqueued_at": 1797686315.2009666
+ },
+ {
+  "job_id": "TLDR-B0816",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0816.md",
+   "hq/lane_wakeup/TestB/20261219-0816.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0816 picked none",
+  "enqueued_at": 1797686331.074985
+ }
+]
