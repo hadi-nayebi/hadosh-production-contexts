@@ -566,3 +566,21 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "I want to see both yours and Noima's versions for number six right now" 19:37
   - where: competition PDFs both sides (section-zero-pdfs-ravi/unit-NN + plans/shared/direct_noema/); main-chat delivery; verdicts.jsonl
   - prove: `both U6 PDFs attached/shown in one message with calibrated scores, Hadi verdict recorded per side; repeatable for U7-U14 on ask`
+
+## FEEDBACK SCOPE + CHOREOGRAPHY + U6-U8 FOCUS + NOEMA REVIEW ROLE (2026-12-18 20:17-21:37)
+- **R-121** Hadi feedback scope: a note on a specific panel/part stays with that unit and part; only feedback he words generally carries to other units/videos
+  - Hadi: "Feedbacks on one video can also help other videos if it is general enough" 20:17 (r-2332); "fewer camera moves very specific to that part of the video in the unit six. Don't generalize if something for a specific part of a video" 20:34 (r-2334)
+  - where: _hadi_feedback/ notes per unit; worker briefs; AGENTS.md rule
+  - prove: `each feedback note tagged general vs unit/part-specific; briefs for other units carry only general-tagged notes, checked before launch`
+- **R-122** Choreography first: one continuous planned camera path per unit (distance, angle, what moves, which line lands at each keyframe) written before images; panels are keyframes cut from it; second half as rich as first; scorer checks choreography explicitly
+  - Hadi: U7 Ravi v1=60 "you have the proper visual graph... you don't have the proper visual choreography" 21:02 (r-2336); U8 v4=30 sphere stays central character, fly over surface, points rise into flower-form 3D lens, back to 13 arrows 21:21-21:24 (r-2343/r-2345)
+  - where: CHOREOGRAPHY.md per unit before images; builder + independent choreography critic; scorer rubric
+  - prove: `CHOREOGRAPHY.md landed before panel images for U6-U8, critic verdict recorded, scorer line for choreography in every score`
+- **R-123** U6-U8 focus: all U9-U14 versions rejected/stopped; improve U6, U7, U8 to 80-100% with Hadi before any other unit; PDF settles structure/choreography/grammar with keyframe collage images only, no real assets yet, one shared U6-U8 visual grammar in prompting
+  - Hadi: "stop the workers in later stages... stable unit six, seven and eight as we go from one concept space to language space" 21:25 (r-2346); "improve unit six seven and eight to 100% before we move on to the other one... identify your visual grammar and continue that in your prompting" 21:32 (r-2349)
+  - where: section-zero-pdfs-ravi/unit-06..08 + VISUAL_GRAMMAR_U6-U8.md; U9-U14 workers stopped, finals salvaged
+  - prove: `no U9-U14 builder running, U6-U8 builders+critics running in parallel, shared grammar file used in prompts, Hadi scores rising to 80+ in story order`
+- **R-124** Noema review role: Noema leaves PDF image-making (competition failed) and reviews U1-U5 (approved PDFs vs video/JSON/audio/assets/camera/timing/render), each flag self-reviewed up to five passes before it counts, ~a dozen verified flags, Hadi+Ravi evaluate real vs fake
+  - Hadi: "is there any other activity that you can give to Noema?... more helpful on what it has been able to demonstrate quality" 21:34 (r-2350); "put Noema on review on the first five units... every flag should be self-reviewed by Noema up to five times to become an actual flag... when it brings you back a dozen problems, then we can evaluate it" 21:37 (r-2351)
+  - where: procedure note r-2352 to Noema; her flag list in git inbox_noema; Ravi grading vs U1/U2 audits withheld from her
+  - prove: `procedure sent, Noema flag list landed with 5-pass self-review per flag, Ravi/Hadi real-vs-fake evaluation recorded`

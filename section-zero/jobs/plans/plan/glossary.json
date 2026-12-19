@@ -6467,6 +6467,70 @@
     "R-119"
    ],
    "last_checked": "2026-12-18T19:55"
+  },
+  {
+   "term": "Hadi feedback scope: general only when he says it generally",
+   "level": "SYSTEM",
+   "group": "pdf-chain",
+   "definition": "A Hadi note on a specific panel or part of a video stays with that unit and part. Only feedback he words generally carries to other units or videos. Generalising a part-specific note (e.g. fewer camera moves in one part of Unit 6) to other units is an error to revert.",
+   "source": "Hadi 2026-12-18 20:17 (r-2332): 'Feedbacks on one video can also help other videos if it is general enough'; 20:34 (r-2334): 'fewer camera moves very specific to that part of the video in the unit six. Don't generalize if something for a specific part of a video.'",
+   "where": "_hadi_feedback/ per-unit notes; worker briefs; AGENTS.md feedback-scope rule",
+   "status": "DESCRIBED-ONLY",
+   "evidence": "2026-12-18 21:36 fresh git 332e23ce7b: rule in AGENTS.md prose + r-2332/r-2334 inbox notes only; no general-vs-specific tag or brief check gate sampled in git",
+   "aliases": "",
+   "id": "C458",
+   "spec_rules": [
+    "R-121"
+   ],
+   "last_checked": "2026-12-18T21:36"
+  },
+  {
+   "term": "Choreography first: panels are keyframes of one camera path",
+   "level": "SYSTEM",
+   "group": "pdf-chain",
+   "definition": "Every unit PDF worker writes the choreography before images: one continuous camera path (distance, angle, what moves while it moves, which transcript line lands at each keyframe), then cuts panels as keyframes. No unplanned distance/look jumps; the second half is as rich as the first; the scorer checks choreography explicitly. A unit's central character (e.g. the U8 sphere) persists through its scene.",
+   "source": "Hadi 2026-12-18 21:02 (r-2336) U7 Ravi v1=60: proper visual graph/elements, not proper visual choreography; 21:21-21:24 (r-2343/r-2345) U8 v4=30: sphere is central character, fly over dots/regions, points rise into flower-form 3D lens, back to 13 arrows.",
+   "where": "CHOREOGRAPHY.md per unit before images; builder + independent choreography critic per unit; scorer rubric",
+   "status": "PARTIAL",
+   "evidence": "2026-12-18 21:36 fresh git 332e23ce7b n-3037 D95 choreography/ledger gate row, CHOREOGRAPHY_INTENT.md exists U6/U7 in git; no landed gate refusing images before CHOREOGRAPHY.md or scorer choreography line sampled",
+   "aliases": "",
+   "id": "C459",
+   "spec_rules": [
+    "R-122"
+   ],
+   "last_checked": "2026-12-18T21:36"
+  },
+  {
+   "term": "U6-U8 focus before any other unit; PDF settles structure, no real assets",
+   "level": "SYSTEM",
+   "group": "pdf-chain",
+   "definition": "All U9-U14 versions are rejected and their workers stopped (finals salvaged only). All capacity improves U6, U7, U8 to 80-100% with Hadi, in story order, as one bridge from concept space to language space, before any other unit. The PDF settles structure, choreography and visual grammar with keyframe collage images only, no real assets yet, prompting from one shared U6-U8 visual grammar.",
+   "source": "Hadi 2026-12-18 21:25 (r-2346): stop later-stage workers, stable U6/U7/U8 concept-to-language bridge; 21:32 (r-2349): all U9-U14 garbage, improve U6-U8 to 100% before moving on, identify visual grammar and continue it in prompting, no need to create assets.",
+   "where": "section-zero-pdfs-ravi/unit-06..08, VISUAL_GRAMMAR_U6-U8.md, finals-u9-u14 salvage; builders + choreography critics in parallel",
+   "status": "PARTIAL",
+   "evidence": "2026-12-18 21:36 Ravi U9-U14 workers stopped 21:26, finals sent, grammar+critic workers launched (r-2346/r-2349); fresh git 332e23ce7b n-3037 D95 pause-U9+ row; U6=75 U7=60 U8=30, none at 80 yet",
+   "aliases": "",
+   "id": "C460",
+   "spec_rules": [
+    "R-123"
+   ],
+   "last_checked": "2026-12-18T21:36"
+  },
+  {
+   "term": "Noema review role: U1-U5 flags self-reviewed five times",
+   "level": "SYSTEM",
+   "group": "team",
+   "definition": "Noema leaves PDF image-making, where the competition showed no useful delivery, and works where she has shown quality: reviewing the first five units, approved PDFs versus the produced video and its JSON, audio, assets, camera movement and timing. Every flag is self-reviewed by Noema up to five times before it becomes an actual flag; she brings back about a dozen problems and Hadi and Ravi evaluate real versus fake problems.",
+   "source": "Hadi 2026-12-18 21:34 (r-2350): another activity for Noema where she has demonstrated quality; 21:37 (r-2351): put Noema on review on the first five units, every flag self-reviewed up to five times, a dozen problems then we evaluate, she completely failed the competition.",
+   "where": "procedure note r-2352; Noema flag list via git inbox_noema; Ravi grading against U1/U2 audits withheld from her",
+   "status": "PARTIAL",
+   "evidence": "2026-12-18 21:36 procedure note r-2352 written 21:37, proposal r-2350; no Noema flag list or 5-pass self-review record in fresh git 332e23ce7b yet",
+   "aliases": "",
+   "id": "C461",
+   "spec_rules": [
+    "R-124"
+   ],
+   "last_checked": "2026-12-18T21:36"
   }
  ],
  "flows": [
