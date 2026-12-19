@@ -7770,3 +7770,14 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T09:35:33Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T09:36:06Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T09:36:07Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-19T09:37:48Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "communication", "ts": "2026-12-19T09:37:49Z"}
+{"ev": "add", "id": "A-1206", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "communication", "what": "gate lane wakeup report stamps against done_at/own_minutes so a report cannot claim 03:35/5min when seal says 08:33Z/1.6min; remint OPS-LANE-WAKEUP R15 pair clean", "evidence": "glossary_link since 2026-12-19T08:36Z fresh git bdf838fe61: OPS-LANE-WAKEUP-ravi-R15 REJECTED 2026-12-19T08:51:36Z cross-review no, checks 2/2 exit0 but stamp mismatch; C406/C023 already PARTIAL", "concept": "C406", "ts": "2026-12-19T09:38:01Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T09:38:07Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T09:38:09Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T09:38:31Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T09:38:34Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T09:38:39Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T09:38:40Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-19T09:38:59Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T09:38:59Z"}

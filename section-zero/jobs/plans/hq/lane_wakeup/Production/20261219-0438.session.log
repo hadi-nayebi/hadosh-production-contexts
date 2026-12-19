@@ -1,0 +1,18 @@
+session_id: c77215ba-5905-4699-bdc2-1b16bb15d069
+04:38:18 step 1 RUN date; ls OPS-LANE-WAKEUP.md lane_wake.py; ls Production lane dir
+04:38:18 step 1 EXIT 0 type and picker present, previous wake 0435
+04:38:20 step 2 RUN cat OPS-LANE-WAKEUP.md; cat 20261219-0435.md and -resp.md
+04:38:20 step 2 EXIT 0 previous picked none caught up, resp exit none
+04:38:25 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo); asks.py seen/open/lens --job sz-prod-lane-tldr
+04:38:34 step 3 EXIT 0 fresh head f64b5eb5bc, 193 open asks, lens allocation (open head pipe BrokenPipe in display only)
+04:38:35 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0438 --side ravi --run-kind production --claim
+04:39:04 step 4 EXIT 5 NONE claimable production; ESCALATION resp-debt debt=4 oldest 20261218-0110; CRITIQUE pass2 owed PDF-LEGIBILITY-U8-noema-R53
+04:38:50 step 5 RUN production census front-matter parse; ls unit-08 STATUS
+04:39:10 step 5 EXIT 0 DONE267 HELD37 REJECTED5 INVALIDATED11 CANCELLED5, 0 open; U8 v13 scored 78 v14 rendering, no v14 PDF
+04:39:15 step 6 RUN mint_critique.py audit --ids PDF-LEGIBILITY-U8-noema-R53; read objective/source/depends/held_on
+04:39:18 step 6 EXIT 0 p1 clean, distinct final-raise sha aspect, held_on empty priority2 v17
+04:39:20 step 7 RUN sha256sum raise10 pdf; cat record; check deps lifecycle
+04:39:20 step 7 EXIT 0 sha 4f73984b matches pin+record, deps DONE
+04:39:24 step 8 RUN jobs.py critique PDF-LEGIBILITY-U8-noema-R53 --pass 2 --by Production --side ravi --verdict clean
+04:39:27 step 8 EXIT 0 CRITIQUE pass2 clean, ENG-critique-04392574 queued
+DECIDE production caught up not mint fault; do owed pass2 instead of idle MINIMAL

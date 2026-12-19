@@ -1,0 +1,87 @@
+[
+ {
+  "job_id": "ENG-critique-04392561",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-noema-R53.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-LEGIBILITY-U8-noema-R53",
+  "enqueued_at": 1797673166.3291051
+ },
+ {
+  "job_id": "TLDR-P0438",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0438.md",
+   "hq/lane_wakeup/Production/20261219-0438.session.log",
+   "job_instances/PDF-LEGIBILITY-U8-noema-R53.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0438 picked none caught up pass2 critique clean",
+  "enqueued_at": 1797673184.5329535
+ },
+ {
+  "job_id": "TLDR-0439b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2443.lock",
+   "hq/inbox_ravi/r-2443.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-2443 answering n-3086-3088, R40 pass2 ask",
+  "enqueued_at": 1797673185.4241176
+ },
+ {
+  "job_id": "TLDR-0438",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0438.md",
+   "hq/lane_wakeup/Context/20261219-0438.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wakeup 0438 critique pass2 clean nothing claimable",
+  "enqueued_at": 1797673218.9169354
+ },
+ {
+  "job_id": "SWEEP-0440",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0435-resp.md",
+   "hq/team_ravi/production-20261219-0437__production__0437.md"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

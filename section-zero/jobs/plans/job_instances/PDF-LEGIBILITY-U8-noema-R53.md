@@ -97,8 +97,8 @@ deliverables:
 - kind: hq_note
   path: plans/job_instances/PDF-LEGIBILITY-U8-noema-R53.files/submit.md
   check: python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-LEGIBILITY-U8-noema-R53.files/submit.md --instance PDF-LEGIBILITY-U8-noema-R53 --keys result,fail_count,verdict && python3
-    -c "import json,re,sys; c=json.load(open('plans/job_instances/PDF-LEGIBILITY-U8-noema-R53/checklist.json')); n=open('plans/job_instances/PDF-LEGIBILITY-U8-noema-R53.files/submit.md').read(); f=sum(1 for
-    p in c['panels'] if p['verdict']=='fail'); m=dict(re.findall(r'^(fail_count|verdict):\s*(\S+)\s*$',n,re.M)); sys.exit(0 if m.get('fail_count')==str(f) and m.get('verdict')==('fail' if f else 'pass')
+    -c "import json,re,sys; c=json.load(open('plans/job_instances/PDF-LEGIBILITY-U8-noema-R53/checklist.json')); n=open('plans/job_instances/PDF-LEGIBILITY-U8-noema-R53.files/submit.md').read(); f=sum(1
+    for p in c['panels'] if p['verdict']=='fail'); m=dict(re.findall(r'^(fail_count|verdict):\s*(\S+)\s*$',n,re.M)); sys.exit(0 if m.get('fail_count')==str(f) and m.get('verdict')==('fail' if f else 'pass')
     else 1)"
 git_schema: {}
 ab_role: none
@@ -106,7 +106,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U8-noema-R53
 type_version: 17
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'LEGIBILITY test round 53 unit-08 at v17: judge third-and-final-raise PDF plans/context/units/unit-08/unit-08-raise10-ravi-r30.pdf sha256 4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9,
   produced by DONE PDF-RAISE10-U8-ravi-R30 (cap 79 reached, pair both DONE cross-reviewed); per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 13 lettered panels, silent S6:P11/S6:P14 excluded,
@@ -250,9 +250,19 @@ critique:
   by: noema-antistall0433
   at: '2026-12-19T09:36:45+00:00'
   verdict: clean
-  note: 'pass1 noema answering r-2442: paired copy of PDF-LEGIBILITY-U8-ravi-R53 identical objective/source pins 9/9 oid exact fresh head 914602a1/scope/input_sha 76acc9d6/skill_sha db4120f8/priority 2/panel_ids, deps 8/8 DONE, record binds pdf_sha 4f73984b8596, targets absent side-disjoint, held_on empty, stale input_space/hadi_exception fixed same as ravi copy; pass2 owed non-minting ravi, never self-pass'
+  note: 'pass1 noema answering r-2442: paired copy of PDF-LEGIBILITY-U8-ravi-R53 identical objective/source pins 9/9 oid exact fresh head 914602a1/scope/input_sha 76acc9d6/skill_sha db4120f8/priority 2/panel_ids,
+    deps 8/8 DONE, record binds pdf_sha 4f73984b8596, targets absent side-disjoint, held_on empty, stale input_space/hadi_exception fixed same as ravi copy; pass2 owed non-minting ravi, never self-pass'
+- pass: 2
+  by: Production
+  at: '2026-12-19T09:39:24+00:00'
+  verdict: clean
+  note: 'pass2 non-minting ravi Production-0438: audit p1 clean exit0; objective distinct final-raise U8 sha 4f73984b clock-panel aspect vs R52/R51; pdf sha256 recomputed matches pin and record_file pdf_sha;
+    deps RAISE10-R30/ASSEMBLE-REG6/SEG-IMAGE-U8S1-R2 all DONE; held_on empty, priority 2, type v17 current, 13 panel_ids; can run and teaches new sha legibility'
+  side: ravi
 history:
 - 2026-12-19T09:36:45+00:00 PLANNED->PENDING minted paired copy answering r-2442
+- 2026-12-19T09:40:20+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
