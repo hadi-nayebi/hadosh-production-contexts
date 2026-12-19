@@ -1,0 +1,16 @@
+session_id: ctx-worker-202612182101-2101
+21:01:20 step 1 RUN asks seen/open/lens + read OPS-LANE-WAKEUP v15 + previous 2046 pair
+21:01:20 step 1 EXIT 0 asks 140 open repeated, lens growth, prev 2046 paired
+21:01:46 step 2 RUN git fetch muse/sz-jobs
+21:01:46 step 2 EXIT 0 fresh head 991d617356
+21:02:04 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2101 --side ravi --claim
+21:05:41 step 3 EXIT 0 lane_wake review pick REG13-R output in scratch ctx-2101-lane.txt (service restart after output written)
+21:06:00 step 4 RUN cat brief/provenance/submit + partner state + view plate
+21:06:00 step 4 EXIT 0 brief/prov/submit read, plate viewed: houseboat+cutter overlapping, 3 axes one origin, dark void, no lettering/collage
+21:06:30 step 5 RUN python3 plans/core/jobs/jobs.py run-checks PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R --live
+21:08:05 step 5 EXIT 0 run-checks live 5/5 CHECKS GREEN
+21:08:21 DECIDE recommend yes: D41 composition kept, checks 5/5, provenance sampled 5/5 true; worker does not stamp fallback review
+21:08:30 step 6 RUN write TLDR 20261218-2101.md
+21:08:30 step 6 EXIT 0 TLDR written
+21:08:40 step 7 RUN python3 plans/context/jobcommit.py TLDR-2101 wakeup --files TLDR session.log --author ravi
+21:08:57 step 7 EXIT 0 jobcommit TLDR-2101 queued

@@ -1,0 +1,14 @@
+session_id: ctx-worker-202612182046-2046
+20:49:09 step 1 RUN asks seen/open/lens + read OPS-LANE-WAKEUP v15 + fresh git fetch + previous 2031 pair
+20:49:09 step 1 EXIT 0 asks 140 open repeated, lens production, fresh head 78bf2fcf21, prev 2031 paired
+20:49:09 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2046 --side ravi --claim
+20:52:56 step 2 EXIT 0 lane_wake output in scratch ctx-2046-lane.txt
+20:53:46 step 3 RUN cat brief/provenance/submit + partner state + jobs run-checks
+20:54:42 step 3 EXIT 0 brief/prov/submit read, plate+partner viewed: three axes one origin, warm houseboat chimney, cutter searchlight, single marker, no lettering; partner cleaner/smaller boats
+20:54:42 step 4 RUN python3 plans/core/jobs/jobs.py run-checks PDF-PANEL-IMAGE-U6S1P2-noema-REG14 --live
+20:57:06 step 4 EXIT 0 run-checks live
+20:58:31 DECIDE recommend yes: D41 composition kept, checks 5/5, provenance 5/5 sampled true; worker does not stamp fallback review
+20:58:31 step 5 RUN write TLDR 20261218-2046.md
+20:58:32 step 5 EXIT 0 TLDR written
+20:58:33 step 6 RUN python3 plans/context/jobcommit.py TLDR-2046 wakeup --files TLDR session.log --author ravi
+20:59:12 step 6 EXIT 0 jobcommit TLDR-2046 queued

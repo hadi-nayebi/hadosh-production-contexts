@@ -6620,3 +6620,14 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T02:01:21Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T02:01:44Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T02:01:48Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T02:06:42Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T02:07:30Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T02:11:25Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T02:11:28Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T02:13:39Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T02:14:08Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "truth", "ts": "2026-12-19T02:14:35Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T02:14:39Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T02:14:42Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T02:14:59Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T02:15:20Z"}

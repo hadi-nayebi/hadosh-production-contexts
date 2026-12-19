@@ -1,0 +1,18 @@
+session_id: testb-20261218-2042-174499210
+20:42:48 step 1 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+20:42:50 step 1 EXIT 0 seen 
+20:42:50 step 2 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+20:42:53 step 2 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+20:42:53 step 3 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+20:42:56 step 3 EXIT 0 production 
+20:43:11 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2042 --side ravi --claim
+20:49:10 BLOCKED step4 first claim tool timeout 180s, no output, no process; rerun backgrounded
+20:49:19 step 5 RUN timeout 500 python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2042 --side ravi --claim
+20:53:51 step 5 EXIT 0 REVIEW-DEADLINE PDF-PANEL-IMAGE-U6S1P2-noema-REG14: reassigned -> fallback-lane REVIEW-DEADLINE commit: RD-TestB-01521656 exit 0 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt TestB debt=3 oldest 20261218-1603: builde
+20:54:10 step 6 RUN inspect REG14 instance/type/deliverables/partner
+20:54:26 step 7 RUN python3 plans/core/jobs/jobs.py run-checks PDF-PANEL-IMAGE-U6S1P2-noema-REG14 --live
+20:56:52 step 7 EXIT 0 mode live: checks read the working tree, not the pins check image exit 0 check composition exit 0 check overlay exit 0 check provenance exit 0 check hq_note exit 0 CHECKS GREEN 
+20:57:49 DECIDE fallback review evidence pass D41 checks 5/5 viewed plate vs brief+partner, worker does not stamp
+20:57:49 step 8 RUN write TLDR plans/hq/lane_wakeup/TestB/20261218-2042.md
+20:57:49 step 8 EXIT 0 TLDR written
+20:57:49 step 9 RUN python3 plans/context/jobcommit.py TLDR-B2042 TestB-2042-fallback-review-REG14 --files plans/hq/lane_wakeup/TestB/20261218-2042.md plans/hq/lane_wakeup/TestB/20261218-2042.session.log --author ravi

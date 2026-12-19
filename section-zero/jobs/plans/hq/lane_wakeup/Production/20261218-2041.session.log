@@ -1,0 +1,17 @@
+session_id: prod-worker-20261218-2041-a7c2
+20:41:23 step 1 RUN read OPS-LANE-WAKEUP v15 + asks seen/open/lens + prev 2029 wake/resp
+20:42:48 step 1 EXIT 0 type+prev read; asks open huge (count next step); lens=production
+20:43:59 step 2 RUN git fetch repo muse/sz-jobs
+20:44:06 step 2 EXIT 0 fresh head 78bf2fcf213b asks counted lens read
+20:45:55 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2041 --side ravi --run-kind production --claim
+20:48:58 step 3 EXIT 124 lane_wake timeout 180s no output, claim state unknown
+20:51:57 BLOCKED step 3 lane_wake timeout 180s; rerun timeout 500 same worker id (claim lock decides, no hand edit)
+20:51:57 step 4 RUN timeout 500 python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2041 --side ravi --run-kind production --claim
+20:55:45 step 4 EXIT 5 lane_wake rerun output scratch prod2041-lanewake2.txt
+20:56:10 step 5 RUN inspect noema-REG13-R instance + 1948 critique wake + fresh head state
+20:56:30 step 5 EXIT 0 instance inspected; 1948 pass1 was pre-reactivation
+20:57:04 step 6 RUN mint_critique audit noema-REG13-R + production census + REG14 review state
+20:57:42 step 6 EXIT 0 audit clean p2, census done
+DECIDE do not re-record critique pass1: pass1 Context + pass2 noema already on instance, audit clean; picker duplicate offer is finding A-380
+20:59:50 step 7 RUN write TLDR 2041 + jobcommit TLDR-P2041 wakeup+log
+21:00:08 step 7 EXIT 0 jobcommit TLDR-P2041 queued/landed as printed
