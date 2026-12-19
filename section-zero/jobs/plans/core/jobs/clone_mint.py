@@ -27,7 +27,7 @@ RUNTIME = {"lifecycle", "held_on", "held_since", "held_minutes", "held_count", "
            "changes", "claimed_by", "claimed_at", "kill_at", "done_at", "own_minutes", "attempts", "maker_run",
            "side_review", "side_reviews", "review", "reviewed_at", "reviewed_by_fallback", "review_wait_minutes",
            "reassigned_from", "reassigned_to", "reassign_reason", "reassigned_at", "seal_output", "input_sha",
-           "chain_strikes", "skill_sha", "style_sha", "critique", "run_by_other_side", "paired_makers",
+           "chain_strikes", "skill_sha", "style_sha", "critique", "minted_by", "run_by_other_side", "paired_makers",
            "type_version", "redo_of", "deadline", "reassign_check_evidence", "check_evidence", "review_deadline_at", "claim_deadline_at"}
 
 def fm_of(path):
@@ -64,6 +64,11 @@ def normalize_fill(fill, tf, set_keys, new_id):
         m = re.search(r"-(noema|ravi)(?:-|$)", new_id)
         if m:
             fill["side"] = m.group(1)
+    # n-3095: minted_by is the physical minter of THIS copy; a template's
+    # stamp is never inherited (declared instance_fill could keep it past
+    # RUNTIME). jobs.py mint restamps from SZ_AUTHOR / explicit --set.
+    if "minted_by" not in set_keys:
+        fill.pop("minted_by", None)
     side = fill.get("side")
     if "lead_inbox" not in set_keys and side in ("noema", "ravi"):
         fill["lead_inbox"] = f"inbox_{side}"
@@ -79,6 +84,20 @@ def normalize_fill(fill, tf, set_keys, new_id):
         fill["held_minutes"] = 0
     if not isinstance(fill.get("held_since"), str):
         fill["held_since"] = ""
+    return fill
+
+def synthesize_pins(fill):
+    # TLDR-0519a: REG19/REG20 SEG-CONTEXT pairs minted with standards_file
+    # present but standards_sha absent (mint_critique C54 half-pair), because
+    # the template carried no pin and clone only re-hashed existing pins.
+    # The same path already sits in `source` with its sha; copy that pin so
+    # the embedded pair is whole at mint, never critique-fixed afterwards.
+    src_sha = {s["path"]: s["sha"] for s in fill.get("source") or []
+               if isinstance(s, dict) and s.get("path") and s.get("sha")}
+    for k, v in list(fill.items()):
+        if k.endswith("_file") and isinstance(v, str) and v in src_sha \
+                and not fill.get(k[:-5] + "_sha"):
+            fill[k[:-5] + "_sha"] = src_sha[v]
     return fill
 
 def build(template, new_id, subs, sets):
@@ -152,6 +171,9 @@ def build(template, new_id, subs, sets):
         for o, n in remap.items():
             if len(o) >= 12: txt = txt.replace(o, n)
         fill = json.loads(txt)
+    synthesize_pins(fill)
+    if fill.get("standards_sha"):
+        fill.setdefault("resolve", {})["standards_sha"] = fill["standards_sha"]
     return tid, fill, missing
 
 def main():
@@ -204,6 +226,21 @@ def selftest():
                   and f["held_minutes"] == 5 and f["held_since"] == "t"))
     f = normalize_fill({"side": "noema"}, {"hadi_verdict": True}, set(), "X-noema-R1")
     cases.append(("type verdict mint-derived", "hadi_verdict" not in f))
+    f = normalize_fill({"side": "ravi", "minted_by": "ravi"}, {}, set(),
+                       "PDF-LEGIBILITY-U9-noema-R15")
+    cases.append(("template minted_by stripped", "minted_by" not in f
+                  and f["side"] == "noema"))
+    f = normalize_fill({"side": "noema", "minted_by": "ravi"}, {}, {"minted_by"},
+                       "PDF-LEGIBILITY-U9-noema-R15")
+    cases.append(("explicit minted_by kept", f["minted_by"] == "ravi"))
+    f = synthesize_pins({"standards_file": "plans/context/STANDARDS.draft.json",
+                         "source": [{"path": "plans/context/STANDARDS.draft.json",
+                                     "sha": "02ed877b55a3918d22303713c825040800d81cb2"}]})
+    cases.append(("missing standards pin synthesized from source (C54)",
+                  f.get("standards_sha") == "02ed877b55a3918d22303713c825040800d81cb2"))
+    f = synthesize_pins({"standards_file": "x.json", "standards_sha": "keep",
+                         "source": [{"path": "x.json", "sha": "other"}]})
+    cases.append(("existing pin never overwritten", f["standards_sha"] == "keep"))
     bad = [name for name, ok in cases if not ok]
     # A-282 plant: cloning the skewed LEGIBILITY CAL7 template (embedded
     # version 13, type v16) must not carry any type-owned key into the fill.

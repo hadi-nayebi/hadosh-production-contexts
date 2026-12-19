@@ -1,0 +1,15 @@
+session_id: prod-worker-20261219-0521-8f3a21c9
+05:21:36 step 1 RUN date + ls OPS-LANE-WAKEUP/lane_wake/asks + mkdir lane_wakeup/Production
+05:21:36 step 1 EXIT 0 stamp 20261219-0521, files present
+05:21:40 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md; git fetch -q --depth 1500 origin muse/sz-jobs in repo
+05:21:47 step 2 EXIT 0 type v15 read; fetch exit 0 FETCH_HEAD 93c904e65d batch 05:21
+05:22:00 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr; read previous 0519 wake
+05:22:00 step 3 EXIT 0 seen ok, 195 open asks, lens allocation; 0519 picked none caught up resp-debt 4
+05:22:12 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0521 --side ravi --run-kind production --claim
+05:22:18 step 4 EXIT 4 NONE claimable, PDF-LEGIBILITY-U8-noema-R53 skipped side noema != ravi, ESCALATION resp-debt debt=4 oldest 20261218-0110
+05:22:30 step 5 RUN production census recompute + REG19/REG20 lifecycle grep + 0519 resp head
+05:22:36 step 5 EXIT 0 DONE267 HELD37 CLAIMABLE0 SUBMITTED0; REG19/REG20 PENDING; 0519 resp exit: none
+DECIDE picked none is caught up (held for calibration/graduation), not a mint fault; no new ask, A-949/A-707/A-1007/A-1228 already open
+05:23:04 step 6 RUN asks.py open count to scratch
+05:23:04 step 6 EXIT 0 195 open, 195 REPEATED
+05:23:30 step 7 RUN write 20261219-0521.md + session log, jobcommit TLDR-P0521
