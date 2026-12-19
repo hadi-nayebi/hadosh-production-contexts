@@ -1,0 +1,22 @@
+[
+ {
+  "job_id": "TLDR-0747r",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/Context/20261219-0747-resp.md",
+   "hq/lane_wakeup/Context/20261219-0747-resp.session.log",
+   "hq/team_ravi/context-20261219-0749__context__0749.md",
+   "jobs/ctx/TLDR-0747r.md"
+  ],
+  "deletes": [],
+  "lines_added": 57,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0747 resp accept picked none",
+  "enqueued_at": 1797684606.1922646
+ }
+]

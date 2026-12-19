@@ -1,0 +1,7 @@
+session_id: 11fa7d0e-54a8-4423-af4d-6cfbf21b3f41
+07:49:07 step 1 RUN git fetch origin muse/sz-jobs (repo) + verify census/REG13 states
+07:49:31 step 1 EXIT 0 FETCH_HEAD b2f7fc2f61 batch 07:48:46 (first fetch 128 shallow-changed, retry exit 0); census matches TLDR
+07:49:31 step 2 RUN write resp 20261219-0747-resp.md + gates lane_pair/lesson_exit/side_review
+07:49:36 step 2 EXIT 0 gates pair/lesson/side all exit 0
+07:49:36 step 3 RUN team_post end-of-run + hq_append context-0747-resp + voice note + jobcommit TLDR-0747r
+07:50:03 step 3 EXIT 0 team_post context-0749, hq context-0747-resp, voice ravi-20261219-0747-context.mp3, gates rerun exit 0
