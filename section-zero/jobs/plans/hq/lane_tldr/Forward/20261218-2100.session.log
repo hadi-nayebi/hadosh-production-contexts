@@ -1,0 +1,8 @@
+session_id: fwd2100-20261218-reg13ravi-fallback-review
+sync.py exit 0 head 991d617356d8 quota 4885 census 1150 0 CLAIMABLE noema
+fetch2.py exit 0 prev Forward 2045, r-2334, n-3031
+lane_wake.py --lane Forward --worker Forward-2100 --side noema --claim exit 0 fallback review REG13-ravi-R, SKIPPED REG13-noema-R own-side SUBMITTED, resp-debt 2 oldest 2030
+fetch3.py exit 0 deliverables P1/P1-plate/P1-mask/provenance/submit/brief
+jobs.py run-checks PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R --live exit 0 5/5
+DECIDE verdict YES recommended; worker does not stamp, responder stamps
+SKIP own-side REG13-noema-R review (cross-review only)

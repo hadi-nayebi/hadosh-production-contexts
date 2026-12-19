@@ -1,0 +1,8 @@
+session_id: fwd2112-20261218-picked-none-reg13rejected
+sync.py exit 0 head 23971cf7ba3d quota 4842 census 1150 0 CLAIMABLE 0 SUBMITTED
+fetch2.py exit 0 changed 4 vs 2109 head (n-3033, REG13-noema-R, DESIGN_LOG, lock)
+lane_wake.py --lane Forward --worker Forward-2112 --side noema --claim exit 3 NONE claimable, resp-debt 2 oldest 2030
+deliverable check OPS-LANE-TLDR v12 exit 0
+DECIDE picked none drained; REG13-noema-R REJECTED-ESCALATED n-3033, no redo minted
+DECIDE no claim/seal/review write this wake, queued TLDR-2112 for main batcher
+SKIP REG13-noema-R stamp (rejected, lead reactivate-with-change only)

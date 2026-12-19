@@ -1,0 +1,7 @@
+session_id: learning-2117-worker-311c0fe9
+RUN sync.py exit 0 (head 311c0fe9b09b2fcbfcec1e4bdadc69480773c35c, quota 4833/5000, compare since f6e3f0e2 ahead 3 changed 37, OPS-LANE-TLDR v12, OPS-LANE-RESPOND v16, lanes.noema.yaml v1 Learning=condenser, learning wakes 104 resps 78 unclosed 26 latest landed 2047, condenser_named [])
+RUN audit.py exit 0 (2057/2107 not landed, learning_changed [], n-3033 REG13 REJECTED seam 0.494, n-3034 attempt2 CLAIMABLE + APPLY-R6 INVALIDATED, r-2336..2341 normalized distinct 1, tree 53199 paths truncated=False instances 1586 condenser [], dedupe_gate 3/3)
+DECIDE picked none: no CLAIMABLE side:noema condenser instance; sole CLAIMABLE REG13-noema-R is builder role, not Learning; never mint, never side:ravi
+DECIDE bounded audit unit: duplicate inbox-note class r-2336..2341 + resp-debt/landing-lag escalation; REG13 maker-process lesson already gated in n-3034, no duplicate gate claimed
+DECIDE commit queued TLDR-2117 for main batcher per BATCHER RULE; no remote write attempted
+SKIP lane_wake.py --claim: full-tree census condenser [] proves picker would return none; claim nothing

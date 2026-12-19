@@ -1,0 +1,10 @@
+session_id: fwd2042-20261218-reg13r-critique1
+RUN sync quota 4959 head 78bf2fcf213bfa8f64eed5d9ff6c15356a9abc45 entries 53092 instances 1150 fetch 6+119 exit 0 (first tree fetch IncompleteRead, retry exit 0); sync set present, OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 Forward builder max_claimed 1
+RUN census: 1 CLAIMABLE noema REG13-R, 1 CLAIMED ravi REG13-R past kill_at, IN_REVIEW REG14, unclosed Forward pairs 66 newest 2030
+RUN lane_wake Forward-2042 --claim exit 5 critique pass1 REG13-R (resp-debt 4 oldest 2000 escalation-only)
+DECIDE picker refusal: reactivation attempt_history 01:28Z resets own_passes, critique gate re-owes pass1 despite CLAIMABLE census; queued TLDR-2036 same pass unlanded
+RUN mint_critique audit REG13-R exit 0 p2 clean; brief+prompt P1 read: three plain unlabelled axes dark-void, no text/labels/collage
+RUN jobs.py critique REG13-R pass1 Forward noema clean record written ENG-critique-01462659, eng-commit exit 2 missing jobcommit.py partial sync, queued TLDR-2042
+RUN lane_wake second pick exit 4 NONE claimable: REG13-R critique gate pass2 owed different critic, REG14 own-side SUBMITTED cross-review other side
+SKIP ravi REG13-R kill: owner side kills r-1294
+SKIP duplicate critique loop beyond picker assignment; main dedupes TLDR-2036/2042 pass1

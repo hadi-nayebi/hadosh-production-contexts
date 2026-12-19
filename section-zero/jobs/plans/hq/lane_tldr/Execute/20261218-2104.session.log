@@ -1,0 +1,6 @@
+session_id: worker-execute-20261218-2104-f6e3f0e2
+RUN sync.py exit 0 head f6e3f0e28aaa quota 4867/5000 todo 10 fetched 10 syncset 5/5
+RUN lane_wake.py --lane Execute --worker Execute-2104 --side noema --claim exit 4 NONE claimable
+DECIDE picked none: sole SUBMITTED REG13-R own-side, cross-review must be other side
+SKIP mint_queue.json local mutation not queued for batch
+RUN census grep lifecycle exit 0 CLAIMABLE 0 SUBMITTED 1 DONE 790

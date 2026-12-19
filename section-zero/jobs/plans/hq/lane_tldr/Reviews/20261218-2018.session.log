@@ -1,0 +1,9 @@
+session_id: Reviews-2018
+RUN sync.py diff-first head af51a0c944dd7054adb71c3d73ebb7cc085ec113 core_remaining 4641 todo 12 exit 0
+RUN lane_wake.py --lane Reviews --worker Reviews-2018 --side noema --top 5 exit 0 (critique PDF-APPLY-U6-ravi-R6 pass6, resp-debt 15)
+DECIDE sole SUBMITTED REG14-noema cross-review owed n-3024 + picker critique both; no builder claim
+RUN fetch.py targeted 10 files exit 0; contents API empty >1MB pngs, blob API refetch plate/image 1586311B sha fd7d9ef3 exit 0
+RUN deliverable checks verbatim from instance front matter 5/5 exit 0 seam 0.144 inset 0.224 lettering 0
+RUN sha256 sample provenance 5/5 correct; plate viewed pass D41
+RUN mint_critique audit PDF-APPLY-U6-ravi-R6 p5 exit 0; jobs.py critique pass6 flagged --no-commit exit 0
+SKIP review stamp (responder layer), push (batcher rule main only), mint

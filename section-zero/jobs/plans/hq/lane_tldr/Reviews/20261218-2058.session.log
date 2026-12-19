@@ -1,0 +1,11 @@
+session_id: Reviews-2058
+sync.py (diff-first, head 9f14f5970c339238b70a146d677b9b110f8e55dd, core remaining 4907, todo 22) exit 0
+read OPS-LANE-TLDR v12, OPS-LANE-RESPOND v16, lanes.noema.yaml Reviews=reviewer, Reviews 2048 WAKEUP (no -resp), n-3030/n-3031
+lane_wake.py --lane Reviews --worker Reviews-2058 --side noema --top 5 exit 0 (resp-debt 18 escalation-only; CROSS-review REG13-ravi-R)
+DECIDE cross-review fallback is the picked work; worker must not stamp, responder stamps
+fetch.py targeted 6 files at head (plate/P1/mask/provenance/submit/draft.json) exit 0
+deliverable checks YAML-parsed verbatim 5/5 exit 0 (seam 0.244, inset 0.231, lettering 0)
+sha256sum plate/P1/brief/prompt/standards + git blob shas vs minted source: all match, provenance sample 0/5 wrong
+viewed P1-plate.png full + cutter crop: dark void, 3 unlabelled axes one origin, houseboat+cutter nearly touching, no lettering/inset/collage/forbidden trait
+DECIDE PASS recommend verdict yes; SKIP stamp (responder layer), SKIP push (batcher rule, queued TLDR-2058)
+RUN 6 DECIDE 2 UNCLEAR 0 BLOCKED 0 SKIP 1

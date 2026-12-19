@@ -1,0 +1,8 @@
+session_id: worker-execute-20261218-2043-78bf2fcf
+RUN sync.py exit 0 head 78bf2fcf213b quota 4959 todo 12 fetched 12 syncset 5/5
+DECIDE fresh OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16 Execute=builder; follow fresh
+RUN lane_wake.py --lane Execute --worker Execute-2043 --side noema --claim exit 0 REVIEW REG14 fallback, REG13-R critique-gated skip, RD commit exit 0
+RUN fetch REG14 deliverables+brief/prompt exit 0 (plate via git blob, contents API empty >1MB)
+RUN deliverable checks x5 exit 0 seam 0.144 inset 0.224 lettering 0 provenance shas match
+DECIDE plate vs brief composition kept, no forbidden traits, verdict recommendation yes, worker does not stamp
+SKIP builder claim: sole CLAIMABLE critique-gated, owed critique pass not offered to this lane this wake

@@ -1,0 +1,9 @@
+session_id: worker-execute-20261218-2004-ad77f31a
+RUN sync.py exit 0 head ad77f31a8212 quota 4688/5000 todo 11 fetched 11 syncset 5/5
+RUN read Execute 1945+1940 WAKEUPs + OPS-LANE-TLDR v12 head exit 0 (RESPOND v16, Execute=builder)
+RUN lane_wake.py --lane Execute --worker Execute-2004 --side noema --claim exit 4 (CLAIM REFUSED REG14-noema Reviews-1958 ledger 5m; NONE claimable; resp-debt 44 oldest 20261217-1943 escalation-only)
+DECIDE exit 4 here is all-candidates-refused (lane_wake.py:2768), not standards-missing; picked none, claim nothing, do not steal ledger claim
+RUN census + REG13/REG14 front matter exit 0 (CLAIMABLE 1 DONE 788 REJECTED 34 PENDING 2; REG13 review no TestB-agent; REG14 ravi DONE; REG13-R PENDING x2)
+DECIDE WAKEUP shape follows fresh v12 check ([LANE TLDR first line, picked-none coherence checks 1/1 queued TLDR-2004)
+SKIP re-review REG13: cross stamp landed verdict no, repeat adds nothing
+RUN WAKEUP deliverable check exit 0

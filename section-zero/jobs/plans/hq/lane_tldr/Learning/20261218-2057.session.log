@@ -1,0 +1,7 @@
+session_id: learning-2057-worker-9f14f597
+RUN sync.py exit 0 head 9f14f5970c33 quota 4918/5000 compare ahead5 changed63 contracts TLDR v12 RESPOND v16 lanes v1
+RUN audit.py exit 0 tree53151 truncatedFalse condenser0 unclosed26 learning_resps_window0 scope_gate5/5
+DECIDE picked none: no condenser instance in full-tree census; bounded audit instead; never mint/side:ravi
+DECIDE condense closure progress + feedback-scope gate r-2332/r-2334: general propagates, part-specific local, unscoped refuse
+DECIDE queue TLDR-2057 for main batcher; lane pushes only claim/seal/review/resp direct
+SKIP lane_wake --claim: no local tree/picker inputs synced, condenser census empty full-tree at head

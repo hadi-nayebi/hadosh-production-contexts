@@ -1,0 +1,10 @@
+session_id: Reviews-2008
+sync.py exit 0 head d89232af213d048e3e986e7cc6d03222d84768fa core_remaining 4683 todo 18
+lane_wake.py --lane Reviews --worker Reviews-2008 --side noema --top 10 exit 0 candidate REG14-noema builder only
+DECIDE not claim builder instance: role-gate refusal precedent n-3022 Reviews-1958
+backlog census: SUBMITTED 0 IN_REVIEW 0 CLAIMABLE 2 builder
+mint_critique audit --ids REG13-R pair,REG14-noema exit 0; ok noema-R exit 1 needs pass 2
+standards sha256 recomputed f7d81770 matches; input_sha identical 866482d5d30d; dep DONE
+mint_critique record REG13-noema-R --pass 2 --by Reviews-2008 --side noema --verdict clean exit 0; ok exit 0
+jobs.py readiness --no-commit exit 0 promoted only REG13-noema-R PENDING->CLAIMABLE
+SKIP push: batcher rule, prepared locally for main

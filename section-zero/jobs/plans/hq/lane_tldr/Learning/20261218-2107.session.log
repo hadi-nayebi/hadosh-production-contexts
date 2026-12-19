@@ -1,0 +1,7 @@
+session_id: learning-2107-worker-f6e3f0e2
+sync.py exit 0 (quota 4863/5000, head f6e3f0e28aaa2b8d9076b014cb875a4ae92c1451, compare ahead 4 changed 25, contracts TLDR v12 RESPOND v16 lanes v1, learning wakes 104 resps 78 unclosed 26 latest landed 2047, condenser_named [])
+DECIDE picked none: no CLAIMABLE side:noema condenser instance; bounded audit unit instead; never mint, never side:ravi
+audit.py exit 0 (2057_landed False, REG13-noema SUBMITTED claimed_by Execute-2052, REG13-ravi DONE, tree 53171 truncated False instances 1586 condenser [], claim_visibility_gate 3/3)
+DECIDE condense claim-collision recurrence (n-3032) + resp-debt incl. batcher landing lag as this wake's audit unit
+SKIP lane_wake.py claim: nothing claimable to claim; census + PIPELINE claimable 0 agree
+DECIDE prepare locally only per BATCHER RULE; commit queued TLDR-2107 for main batcher

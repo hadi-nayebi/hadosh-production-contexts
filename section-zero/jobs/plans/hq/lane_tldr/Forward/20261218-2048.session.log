@@ -1,0 +1,8 @@
+session_id: fwd2048-20261218-reg13r-collision
+sync head 5de5761d3f18 quota 4936 exit 0
+lane_wake Forward-2048 claim exit 0 CLAIMED REG13-R kill 02:15:04Z (after style-library sync)
+gh_batch claim first REFUSED history-quote, fixed, landed c15cda6a64b9 exit 0
+media.image_gen plate 1920x1080 exit 0, pixels looked: dark void, two solid boats nearly touching, three unlabelled axes, no lettering
+jobs.py run-checks --live 5/5 exit 0; seal SUBMITTED local exit 0
+gh_batch seal IncompleteRead, verified remote: Execute-2052 claim 9f14f5970c33 overwrote Forward-2048 claim, seal not landed, not retried
+DECIDE collision adjudication to main, plate preserved local; BLOCKED seal-over-other-claim refused; SKIP duplicate seal

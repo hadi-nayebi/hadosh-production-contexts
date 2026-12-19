@@ -1,0 +1,5 @@
+session_id: worker-execute-20261218-2110-23971cf7
+RUN fetch.py rate/head/tree/types exit 0 head 23971cf7ba3d unchanged since 2107 quota 4842 sync-set 5/5 resp_debt 58 OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16
+DECIDE same head as 2107 verified picked-none => no claimable exists, no re-pick attempt on stale pool; lane never mints/reactivates
+BLOCKED no CLAIMABLE side:noema builder instance at fresh head; reactivate-with-change owner main/Ravi
+DECIDE picked none MINIMAL, prepare WAKEUP+log locally queued TLDR-2110 for main batcher per batcher rule

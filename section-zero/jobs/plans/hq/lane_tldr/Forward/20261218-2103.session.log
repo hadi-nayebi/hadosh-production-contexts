@@ -1,0 +1,8 @@
+session_id: fwd2103-20261218-picked-none-drained
+sync.py exit 0 head f6e3f0e28aaa quota 4867 census 1150 0 CLAIMABLE
+fetch2.py exit 0 19 changed files vs 2100 head, n-3032 r-2335 REG13-ravi DONE
+lane_wake.py --lane Forward --worker Forward-2103 --side noema --claim exit 4 NONE claimable, SKIPPED REG13-noema-R own-side SUBMITTED, resp-debt 2 oldest 2030
+deliverable check OPS-LANE-TLDR v12 exit 0
+DECIDE picked none drained; Forward-2100 fallback stamp superseded by n-3032
+DECIDE no claim/seal/review write this wake, queued TLDR-2103 for main batcher
+SKIP own-side REG13-noema-R review (cross-review only)

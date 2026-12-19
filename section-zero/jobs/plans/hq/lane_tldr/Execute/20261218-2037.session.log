@@ -1,0 +1,11 @@
+session_id: worker-execute-20261218-2037-acb5990c
+RUN sync.py exit 0 head acb5990c3235 quota 4975 syncset 5/5 todo4 fetched4 types v12/v16 Execute=builder
+RUN read Execute 2019 WAKEUP + local queued 2034; resp tail old, debt escalation only
+DECIDE fast-pick before resp audit per pickup fix
+RUN lane_wake.py --lane Execute --worker Execute-2037 --side noema --claim exit 5 critique pass1 REG13-R-noema, resp-debt 50, ravi REG13-R past kill owner-side
+RUN census CLAIMABLE1 CLAIMED1 IN_REVIEW1 DONE788
+RUN mint_critique audit REG13-R-noema exit 0 p2 clean
+DECIDE gate defect: own_passes [] because redo_created_at=attempt_history reactivation 01:28Z drops pass1 00:54Z pass2 01:11Z
+RUN jobs.py critique pass1 Execute clean recorded, ENG-COMMIT exit 34 queued main batcher
+BLOCKED builder claim of sole CLAIMABLE by critique gate defect; pass2 owed different lane / engine fix owner lead-main
+SKIP hand-claim (picker is only claimer), minting, resp/team/HQ (agent layer), remote push (batcher rule, critique edit queued)

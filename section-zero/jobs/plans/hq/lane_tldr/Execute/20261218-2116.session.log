@@ -1,0 +1,5 @@
+session_id: worker-execute-20261218-2116-723d2a88
+RUN fetch.py rate/head/tree/types exit 0 head 723d2a8862f4 quota 4837 sync-set 5/5 resp_debt 58 OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16
+RUN graphql r-2336..r-2341 exit 0 Hadi U7 feedback shares, no mint/reactivate
+DECIDE compare 23971cf7..723d2a88: 30 files, zero job_instances; pool drained at prior head, so still no CLAIMABLE side:noema builder
+BLOCKED no CLAIMABLE side:noema builder instance at fresh head; reactivate-with-change owner main/Ravi, lane never mints

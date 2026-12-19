@@ -1,0 +1,11 @@
+session_id: worker-execute-20261218-2107-23971cf7
+RUN fetch1.py rate/head/tree exit 0 head f6e3f0e28aaa quota 4854 sync-set 5/5 resp_debt 58
+RUN fetch2.py code-search CLAIMABLE 0 hits; types OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16 Execute=builder exit 0
+DECIDE local 2049 sync grep: sole CLAIMABLE was REG13-R-noema; verify transitions since via compare, not stale pick
+RUN fetch3.py recent commits exit 0 no new noema instance minted
+RUN fetch4.py compare 5de5761d..f6e3f0e2 exit 0 only REG13-R/REG14/APPLY-U6 instance files changed; REG13-R SUBMITTED claimed Execute-2052
+RUN fetch5.py head moved 23971cf7ba3d exit 0 APPLY-U6 INVALIDATED REG14 DONE REG13-ravi DONE quota 4843
+RUN fetch6.py compare f6e3f0e2..23971cf7 exit 0 n-3033 REG13-noema rejected
+RUN fetch7.py n-3033 + REG13-R exit 0 lifecycle REJECTED seam 0.494 ESCALATE no redo auto-minted
+BLOCKED no CLAIMABLE side:noema builder instance at fresh head; reactivate-with-change owner main/Ravi, lane never mints
+DECIDE picked none MINIMAL, prepare WAKEUP+log locally queued TLDR-2107 for main batcher per batcher rule

@@ -1,0 +1,8 @@
+session_id: fwd2115-20261218-picked-none-drained
+sync.py exit 0 head 723d2a8862f4 quota 4837 census 1150 0 CLAIMABLE 0 SUBMITTED 41 HELD
+fetch2.py exit 0 changed 30 vs 2112 head (batch 21:15, r-2336..r-2341, Ravi lane pairs)
+lane_wake.py --lane Forward --worker Forward-2115 --side noema --claim exit 3 NONE claimable, resp-debt 2 oldest 2030
+deliverable check OPS-LANE-TLDR v12 exit 0
+DECIDE picked none drained; no claimable builder instance, PDF-ASSEMBLE pool HELD C173
+DECIDE no claim/seal/review write this wake, queued TLDR-2115 for main batcher
+SKIP r-2336..r-2341 U7 scoring/choreography (lead/main matter, no lane instance)
