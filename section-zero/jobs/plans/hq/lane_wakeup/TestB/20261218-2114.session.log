@@ -1,0 +1,9 @@
+session_id: testb-worker-20261218211418-7980
+21:14:30 step 1 RUN git fetch + asks seen/open/lens + prev TLDR read
+21:14:42 step 1 EXIT 0 fetch/asks/prev read
+21:14:59 step 2 RUN lane_wake --lane TestB --claim
+21:16:55 step 2 EXIT 0 picker output in scratch
+21:17:44 step 3 DECIDE picked none exit4; no new ask, A-37/A-921 already open repeated
+21:17:44 step 3 RUN write TLDR + jobcommit TLDR-B2114
+21:17:44 step 3 EXIT 0 TLDR written
+21:17:49 step 4 EXIT 0 jobcommit queued TLDR-B2114
