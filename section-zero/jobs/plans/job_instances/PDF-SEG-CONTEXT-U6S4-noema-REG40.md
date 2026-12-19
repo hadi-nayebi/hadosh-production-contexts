@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S4-noema-REG40
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG40 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S4 (panels P7-P10; beats B062 B063 B064 B065) from DONE PDF-SEGMENT-U6-ravi-PROD; earlier unit-06 SEG-CONTEXT pairs never covered S4 (only ravi PROD copy), and S4 is the next unpaired segment after REG39
@@ -163,6 +163,7 @@ history:
 - 2026-12-19T17:41:00+00:00 CLAIMABLE->CLAIMED by Production-1240
 - 2026-12-19T17:42:33+00:00 CLAIMED->RUNNING
 - 2026-12-19T17:42:33+00:00 RUNNING->SUBMITTED output context_pack.md
+- 2026-12-19T17:44:17+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
 maker_run: Production-1240
 kill_at: '2026-12-19T18:01:00+00:00'
 run_by_other_side: ravi-Production after 34m claim deadline
@@ -170,6 +171,16 @@ paired_makers:
 - Production
 step_stamps_missing: true
 seal_output: context_pack.md
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: 'sampled 5 claims: (1) purpose houseboat step back origin average house cluster; (2) S4 segment 4 of 4 P7-P10 B062-B065; (3) P7 balloon exact B062; (4) P9 balloon exact B064; (5) P10 balloon
+    exact B065; wrong-count 0/5, cites resolved @030f3469'
+  at: '2026-12-19T17:44:17+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-19T17:44:17+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

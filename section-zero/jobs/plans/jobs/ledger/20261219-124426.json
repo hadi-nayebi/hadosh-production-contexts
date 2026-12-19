@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "TLDR-P1240",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1240.md",
+   "hq/lane_wakeup/Production/20261219-1240.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U6S4-noema-REG40.md"
+  ],
+  "deletes": [],
+  "lines_added": 56,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1240 REG40-noema context pack submitted",
+  "enqueued_at": 1797702195.5035818
+ },
+ {
+  "job_id": "GAPS-1236a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2510.lock",
+   "hq/inbox_ravi/r-2510.md",
+   "plan/GLOSSARY.md",
+   "plan/LIFECYCLE_GAPS.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C059/C110 pause/count mark gate row70",
+  "enqueued_at": 1797702199.22685
+ },
+ {
+  "job_id": "TLDR-B1242",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1242.md",
+   "hq/lane_wakeup/TestB/20261219-1242.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1242 wakeup picked none exit4",
+  "enqueued_at": 1797702231.0141232
+ }
+]

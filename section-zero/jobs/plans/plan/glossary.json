@@ -763,11 +763,11 @@
    "definition": "Pauses between beats are JSON numbers, not silence baked into audio.",
    "source": "Hadi 2026-12-13",
    "where": "unit JSON pause_after_s",
-   "status": "IMPLEMENTED",
-   "evidence": "es since 22:04Z, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-19 00:40 fresh git 272c45d2fd, glossary_link no failures since 2026-12-19T04:42Z, commits since 3a1eb544a5 sampled (PDF versions/inbox/lane_tldr/checks) no landed gate closing or regressing it, stays IMPLEMENTED; rechecked 2026-12-19 12:36 fresh git b12cac96e7 (glossary_link since 16:36Z no failures, PIPELINE 16:59Z claimable0 all lanes awaiting1 stars58/505, no new Hadi in HADI_SHARED), status holds",
+   "status": "PARTIAL",
+   "evidence": "GAPS-1236 2026-12-19: paused_minutes garbage landed write() 8/8 planted (plans/core/jobs/jobs.py GAPS-1236 gate); census 1243 paused 51 applied_notes 16 clean by convention only",
    "aliases": "",
    "id": "C059",
-   "last_checked": "2026-12-19T12:38"
+   "last_checked": "2026-12-19T12:41"
   },
   {
    "term": "Audio base layer",

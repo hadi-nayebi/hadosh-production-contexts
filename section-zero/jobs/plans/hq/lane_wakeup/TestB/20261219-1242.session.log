@@ -1,0 +1,14 @@
+session_id: TestB-worker-20261219-1242-ae2a42e2
+12:43:07 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+12:43:11 step 1 EXIT 0 12cd951ccc56
+12:43:11 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+12:43:11 step 2 EXIT 0 seen
+12:43:11 step 3 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+12:43:11 step 3 EXIT 0 production
+12:43:11 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1242 --side ravi --claim
+12:43:17 step 4 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+12:43:25 step 5 RUN grep lifecycle/claimed_by for 7 skipped instances + asks open summary
+12:43:25 step 5 EXIT 0 lifecycles verified, asks open summarized
+12:43:50 DECIDE picked none exit4 is mint/side fault not worker skip; no stamp from this lane on IN_REVIEW copies
+12:43:50 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1242 ... --files TLDR + session log --author ravi
+12:43:51 step 6 EXIT 0 jobcommit queued TLDR-B1242

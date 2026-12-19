@@ -1,0 +1,24 @@
+session_id: prod-1240-b8562893
+12:40:35 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs
+12:40:42 step 1 EXIT 0 no output
+12:40:42 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+12:40:42 step 2 EXIT 0 seen
+12:40:42 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr | head -60
+12:40:43 step 3 EXIT 0 BrokenPipeError: [Errno 32] Broken pipe
+12:40:43 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+12:40:43 step 4 EXIT 0 communication
+12:40:53 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1240 --side ravi --run-kind production --claim
+12:41:04 step 5 EXIT 0 CLAIMED PDF-SEG-CONTEXT-U6S4-noema-REG40 other-side noema 34m D64, resp-debt 5 oldest 20261218-0110
+12:41:10 step 6 RUN read instructions file + history files (REG41, REG39-R, TestB 1236 + logs, _later)
+12:41:20 step 6 EXIT 0 history read, partner pack not copied
+12:41:25 step 7 RUN read segments.json + transcript B061-B065 + REG39-R pack; pin check 3 sources
+12:41:30 step 7 EXIT 0 all 3 pins match local blobs exactly
+12:41:40 step 8 RUN git fetch muse/sz-jobs; rev-parse FETCH_HEAD blobs for 3 cite paths
+12:41:45 step 8 EXIT 0 HEAD 030f346907228a14209d951830dffdad1faf0dfe, blobs = pins
+12:41:50 step 8 DECIDE build pack from sources only, exact balloons, whole standards, no S3 repeat, no U7 material
+12:42:20 step 9 RUN write context_pack.md + submit.md; pdf_checks context + purpose grep; container_checks note
+12:42:27 step 9 EXIT 0 CHECK1 PASS exit0, CHECK2 note PASS exit0
+12:42:30 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U6S4-noema-REG40 --output context_pack.md --by Production-1240
+12:42:33 step 10 EXIT 0 SUBMITTED own 1.6 min, ENG-seal-12423340 queued
+12:42:40 step 11 RUN grep REG40-43 lifecycles for streams line
+12:42:41 step 11 EXIT 0 ravi REG40/42/43 + noema REG41 IN_REVIEW, noema REG42/43 CLAIMABLE
