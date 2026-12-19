@@ -1,0 +1,18 @@
+session_id: prod0720-0e219d05
+07:20:35 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+07:20:37 step 1 EXIT 0
+07:20:37 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+07:20:37 step 2 EXIT 0
+07:20:37 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+07:20:37 step 3 EXIT 0
+07:20:42 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+07:20:42 step 4 EXIT 0 196 lines
+07:20:42 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0720 --side ravi --run-kind production --claim
+07:20:47 step 5 EXIT 4
+07:20:54 step 6 RUN python census job_instances lifecycle/run_kind + IN_REVIEW
+07:20:55 step 6 EXIT 0
+07:21:01 step 7 RUN sed skill line20 + grep exit 0717-resp
+07:21:01 step 7 EXIT 0
+07:21:01 DECIDE picked none exit4, production caught up, no new ask (A-1287/A-1007/A-949 already open, not reworded)
+07:21:13 step 8 RUN python3 plans/context/jobcommit.py TLDR-P0720 wakeup --files TLDR+log --author ravi
+07:21:13 step 8 EXIT 0
