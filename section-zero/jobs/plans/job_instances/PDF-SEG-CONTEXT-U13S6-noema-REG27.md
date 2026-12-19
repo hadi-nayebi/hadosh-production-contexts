@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S6-noema-REG27
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG27 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-13 S6 (panels P13,P14; beats B104.2,B104.3, no consolidations) from DONE PDF-SEGMENT-U13-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-13 S6 (earlier unit-13: S1 REG10,
@@ -144,9 +144,16 @@ critique:
   verdict: clean
   note: 'pass1 mint0652, 2 iterations: it1 candidate U13S6 first-ever SEG-CONTEXT regression (earlier unit-13 S1 REG10 S8 REG8 S3 REG22 S2 REG24 S4 REG25 S5 REG26), panels P13,P14 beats B104.2,B104.3 from segments.json, deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S5-ravi-PROD both DONE, dry-run fill checked zero stale S5-scope/REG26 remnants, scope unit-13/S6 index6 prev S5. it2 audit p0 clean both copies, all 3 source pins hash-match git hash-object actuals (segments 5f9da1b0, transcript 488d3f02, standards 02ed877b), standards_sha top-level, input_sha 12040b12 skill_sha 80910dfc identical both, pair diff only side paths/id/lead_inbox/history, held_on empty pri3, deliverable check --segment S6 --segment-index 6 --prev-segment S5, input_space names unit-13 S6 prev S5 matching scope; pass2 owed non-minting noema, left PENDING, never self-pass'
   side: ravi
+- pass: 2
+  by: noema-antistall0658
+  at: '2026-12-19T12:01:53+00:00'
+  verdict: clean
+  note: 'pass2 clean noema-antistall0658: pair diff only side paths/instance_id/side/lead_inbox/history time; source pins blob-match fresh tree (segments 5f9da1b0, transcript 488d3f02, standards 02ed877b); deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S5-ravi-PROD both DONE at head; S6 panels P13/B104.2 P14/B104.3 no consolidations match segments.json; input_sha 12040b12 skill_sha 80910dfc identical both; held_on empty pri3; targets absent'
+  side: noema
 minted_by: ravi
 history:
 - 2026-12-19T11:55:43+00:00 PLANNED->PENDING minted
+- 2026-12-19T12:01:53+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0658
 maker_run: ''
 ---
 # PDF-SEG-CONTEXT — Segment context pack
