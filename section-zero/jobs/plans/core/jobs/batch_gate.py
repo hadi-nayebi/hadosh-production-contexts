@@ -202,6 +202,15 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    carriers (field, no context_pack deliverable -- downstream jobs
    consuming the pack) and deliverable-only instances are untouched.
    Census 2026-12-19: 133 both-carriers, 0 mismatched, 46 field-only.
+37. Cross-review sample-5 evidence (n-3168 unit 2, cross door of the
+   n-3164 side mirror): the side door bound side_review evidence, but a
+   direct batch stamp writing the review (cross) field bypassed jobs.py
+   sample5_evidence_refusal the same way -- planted thin cross "cites
+   resolved 0/5 sha checked" validated []. A changed review field (vs
+   landed bytes; absent landed bytes bind, fail-closed like rule 34) on
+   a sample-5 test type with verdict yes must carry wrong-count +
+   cite/blob hex + enumerated sampled claims. Legacy unchanged review
+   exempt; verdict no and production/adopted exempt (jobs.py scope).
 Usage:
   batch_gate.py --manifest manifest.json [--tree-file tree.json] [--head <sha>]
   batch_gate.py --selftest
@@ -1524,6 +1533,52 @@ def side_review_errs(paths, existing, contents, existing_contents=None):
                         f"({'; '.join(bad)}; stamp via side_review.py stamp, rule 34): {p}")
     return errs
 
+# sprint1222 rule 37: cross-review sample-5 door (n-3168 unit 2).
+# Trigger = review field newly written/changed vs landed bytes (or no
+# landed bytes supplied: bind, fail-closed as rule 34) on a sample-5
+# test type, verdict yes. Then evidence needs the n-3161 conjunction:
+# wrong-count AND cite/blob hex AND enumerated sampled claims -- the
+# same three legs as the n-3164 side mirror above, hex token required
+# (bare cite/blob/sha words do not count). Legacy unchanged review,
+# verdict no, and production/adopted are exempt (jobs.py scope).
+def cross_review_errs(paths, existing, contents, existing_contents=None):
+    errs = []
+    for p in paths:
+        if not isinstance(p, str) or not INSTANCE_RX.search(p):
+            continue
+        new = (contents or {}).get(p)
+        if new is None:
+            continue  # duplicate-key rule refuses unproven
+        fm = _sr_fm(new)
+        if not re.search(r"sample[- ]?5", str(fm.get("review_method") or ""), re.I):
+            continue
+        if str(fm.get("run_kind") or "").strip().lower() in ("production", "adopted"):
+            continue
+        rv = fm.get("review")
+        if not isinstance(rv, dict) or not rv:
+            continue
+        if rv.get("verdict") is not True and \
+                str(rv.get("verdict") or "").strip().lower() != "yes":
+            continue
+        in_tree = existing is not None and p in existing
+        old = (existing_contents or {}).get(p) if in_tree else None
+        if old is not None and _sr_fm(old).get("review") == rv:
+            continue  # legacy unchanged review exempt (n-3168 plant)
+        ev = str(rv.get("evidence") or "")
+        _missing = []
+        if not re.search(r"\b[01]\s*(?:/\s*5|of\s+5)\b", ev):
+            _missing.append("wrong-count (0/5 or 1/5)")
+        if not re.search(r"\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b", ev, re.I):
+            _missing.append("cite/blob hex token (bare cite/blob/sha words do not count)")
+        if len(re.findall(r"\(\d+\)", ev)) < 3 and ev.count(",") + ev.count(";") < 3:
+            _missing.append("enumerated sampled claims ((1)..(5) or a claim list)")
+        if _missing:
+            errs.append("cross-review sample-5 evidence missing "
+                        + " + ".join(_missing)
+                        + " (n-3161 conjunction, batch cross mirror, rule 37; "
+                        + f"stamp via jobs.py review): {p}")
+    return errs
+
 # n-3141 rule 35: ledger-quote gate. A note/dashboard quoting star-ledger
 # numbers (stars / graduated counts) must name the ledger head it read on
 # the same line (ledger@<hex>), and that head must be the head at queue
@@ -1800,6 +1855,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
     errs += kind_errs(paths, existing, contents, existing_contents)
     errs += list_mark_errs(paths, existing, contents, existing_contents)
     errs += side_review_errs(paths, existing, contents, existing_contents)
+    errs += cross_review_errs(paths, existing, contents, existing_contents)
     errs += ledger_quote_errs(paths, existing, contents, existing_contents, head)
     errs += context_pack_errs(paths, existing, contents, existing_contents)
     # split seal: new instance output/submit note must carry its instance
@@ -2415,6 +2471,28 @@ def selftest():
                          "cites 63f7522f wrong-count 0/5")
     assert _sval(_good_cross, old=_inrev) == []; ok += 1
     assert _sval(_good_cross, old=_good_cross) == []; ok += 1
+
+    # sprint1222 rule 37 cross-door plants (n-3168 unit 2): thin cross
+    # refuses naming hex+enumerated, good cross passes, legacy unchanged
+    # passes, verdict-no exempt, validate wires it.
+    _good_ev = ("sampled 5 - (1) Purpose, (2) panels, (3) balloon, "
+                "(4) carry_in, (5) axes; cites 63f7522f, wrong-count 0/5")
+    def _cinst(ev, verdict="yes"):
+        return _sinst("DONE", _s5m + _stamp.replace(
+            "checks 2/2 sampled exact", _good_ev)
+            + "review:\n  by: noema-Forward-agent\n  verdict: " + verdict
+            + "\n  evidence: " + ev
+            + "\n  at: '2026-12-19T07:00:00-05:00'\n")
+    _thin_cross = _cinst("cites resolved 0/5 sha checked")
+    _cerrs = _sval(_thin_cross)
+    assert any("cross-review sample-5 evidence missing" in e
+               and "cite/blob hex" in e and "enumerated" in e
+               for e in _cerrs); ok += 1  # thin cross refuses, legs named
+    assert _sval(_cinst(_good_ev)) == []; ok += 1  # good cross passes
+    assert _sval(_thin_cross, old=_thin_cross) == []; ok += 1  # legacy unchanged passes
+    assert _sval(_cinst("cites resolved 0/5 sha checked", verdict="no")) == []; ok += 1  # verdict no exempt
+    assert any("rule 37" in e for e in cross_review_errs(
+        [_sp], {_sp}, {_sp: _thin_cross}, {_sp: _sub})); ok += 1  # direct fn refuses
 
     # Rule 35 ledger-quote plants (n-3141): quote 58/11 citing fca153c6
     # at a later head without the stale label refuses; labelled passes.

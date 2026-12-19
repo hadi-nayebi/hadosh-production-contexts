@@ -1,0 +1,18 @@
+session_id: prod-20261219-1224-w1
+12:26:22 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+12:26:22 step 1 EXIT 0 seen
+12:26:23 step 2 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+12:26:23 step 2 EXIT 0 communication
+12:26:28 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+12:26:28 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it 
+12:26:50 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1224 --side ravi --run-kind production --claim
+12:26:58 step 4 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+12:27:13 step 5 RUN python3 /home/hatch/workspace/scratch/prod1224_census.py
+12:27:13 step 5 EXIT 0 production {'DONE': 267, 'REJECTED': 5, 'INVALIDATED': 11, 'HELD': 37, 'CANCELLED': 5} open []
+12:27:19 step 6 RUN python3 plans/core/jobs/lesson_exit_check.py plans/hq/lane_wakeup/Production/20261219-1221-resp.md
+12:27:19 step 6 EXIT 0 lesson-exit OK
+12:27:19 step 7 RUN python3 plans/core/jobs/lane_pair_check.py plans/hq/lane_wakeup/Production/20261219-1221.md plans/hq/lane_wakeup/Production/20261219-1221-resp.md
+12:27:20 step 7 EXIT 0 lane_pair_check: PASS plans/hq/lane_wakeup/Production/20261219-1221.md plans/hq/lane_wakeup/Production/20261219-1221-resp.md
+12:27:40 DECIDE picked none exit4, production 0 open, no review/xrev/pass2 owed ravi-side; caught up, capacity to graduation
+12:28:10 step 8 RUN python3 plans/context/jobcommit.py TLDR-P1224 Production wakeup 1224 picked none production caught up --files plans/hq/lane_wakeup/Production/20261219-1224.md plans/hq/lane_wakeup/Production/20261219-1224.session.log plans/hq/asks.jsonl --author ravi
+12:28:10 step 8 EXIT 0 2026-12-19 12:28:10 QUEUED TLDR-P1224 catalog/done (rowless): Production wakeup 1224 picked none production caught up (3 files, depth 3)

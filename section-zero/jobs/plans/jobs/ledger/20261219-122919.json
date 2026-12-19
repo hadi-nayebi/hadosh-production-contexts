@@ -1,0 +1,95 @@
+[
+ {
+  "job_id": "TLDR-1223",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1223-resp.md",
+   "hq/lane_wakeup/Context/20261219-1223-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-1223.md",
+   "hq/lane_wakeup/Context/20261219-1223.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 73,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context 1223 picked none exit4"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1223",
+  "enqueued_at": 1797701258.3147097
+ },
+ {
+  "job_id": "TLDR-B1223",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1223.md",
+   "hq/lane_wakeup/TestB/20261219-1223.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 1223 picked none exit4 REG40/41"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1223 asks ledger seen",
+  "enqueued_at": 1797701260.5307903
+ },
+ {
+  "job_id": "TLDR-1224",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1223-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1223-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1223 accept",
+  "enqueued_at": 1797701289.4505985
+ },
+ {
+  "job_id": "TLDR-P1224",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1224.md",
+   "hq/lane_wakeup/Production/20261219-1224.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1224 picked none production caught up",
+  "enqueued_at": 1797701290.572935
+ },
+ {
+  "job_id": "SYNC-MERGE-1229",
+  "author": "ravi",
+  "files": [
+   "core/jobs/batch_gate.py"
+  ],
+  "deletes": [],
+  "lines_added": 78,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]
