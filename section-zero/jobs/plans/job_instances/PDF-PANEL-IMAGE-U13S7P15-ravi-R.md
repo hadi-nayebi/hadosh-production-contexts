@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U13S7P15-ravi-R
 type_version: 13
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'PANEL-IMAGE plate REDO for Unit 13 S7 panel P15 from DONE PDF-SEG-DRAFT-U13S7-ravi-PROD draft (briefs/P15.txt + briefs/P15.prompt.txt), redo_of PDF-PANEL-IMAGE-U13S7P15-noema-PROD per Noema
   n-3128/n-3129: plate redo, not override. run_kind test, accept_output false: PDF-PANEL-IMAGE production mint refused by active C173 calibration hold (both leads agreed, n-2210), so redo runs as test like
@@ -267,6 +267,7 @@ history:
 - 2026-12-19T13:34:31+00:00 CLAIMED->RUNNING
 - 2026-12-19T13:34:31+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U13S7P15-ravi-R/P15-plate.png
 - 2026-12-19T13:40:08+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-19T13:47:16+00:00 IN_REVIEW->DONE cross-review yes by noema-antistall0843
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-19T13:51:04+00:00'
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-U13S7P15-ravi-R/P15-plate.png
@@ -279,6 +280,12 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-19T13:40:08+00:00'
+review:
+  by: noema-antistall0843
+  verdict: 'yes'
+  evidence: '0843 cross-review head f9ae6668: plate viewed at 1920x1080, one small warm glowing ribbon centre in vast sea of plain glowing tiles and blank pages, dark void, composition matches brief P15; forbidden: readable icons absent (no music/brain/city/mountain/glyph/pictogram on any tile), text/letters/numbers absent, seam/inset absent; plate sha256 a6645ebb matches provenance plate_sha and image_sha, plate==image bytes (counted_overlays []), maker Context-0830 != reviewer and != Execute-1137, side yes Context-agent present, 0/5 sampled wrong'
+  at: '2026-12-19T13:47:16+00:00'
+reviewed_at: '2026-12-19T13:47:16+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

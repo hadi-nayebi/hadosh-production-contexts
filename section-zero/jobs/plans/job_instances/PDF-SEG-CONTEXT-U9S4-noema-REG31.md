@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S4-noema-REG31
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG31 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-09
   S4 (panels P10,P11; beats B086.4 | B086.5) from DONE PDF-SEGMENT-U9-pool-PROD; earlier unit-09 SEG-CONTEXT pairs are S1 CONF, S3 REG8, S5 REG12, never S4 (only ravi PROD). Aspect: segment_index 4 of 5,
@@ -158,7 +158,17 @@ history:
 - 2026-12-19T13:34:30+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0828
 - 2026-12-19T13:38:14+00:00 CLAIMABLE->CLAIMED Forward-0836
 - 2026-12-19T13:39:29+00:00 CLAIMED->SUBMITTED Forward-0836
+- 2026-12-19T13:47:16+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0843
 maker_run: fwd0836-20261219-reg31
+side_review:
+  by: noema-antistall0843
+  verdict: 'yes'
+  evidence: '0843 side-review head f9ae6668: pack unit-09 S4 index4, standards whole T1-T4 V1-V45, panels P10/B086.4 P11/B086.5 exact vs segments.json S4 no consolidations, balloons verbatim chatbot/text-calculator and 2017 Google paper lines, carry-in S3 directions/equations, S5 B086.6 material excluded, cites pinned, maker fwd0836 != reviewer, 0/5 sampled wrong'
+  at: '2026-12-19T13:47:16+00:00'
+side_reviews:
+- by: noema-antistall0843
+  verdict: 'yes'
+  at: '2026-12-19T13:47:16+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
