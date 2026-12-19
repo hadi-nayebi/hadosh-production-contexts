@@ -1,0 +1,32 @@
+session_id: sz-testb-20261219-0252-fca32b5d
+02:53:09 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+02:53:09 step 1 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+02:53:15 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%H %ci %s' FETCH_HEAD
+02:53:17 step 2 EXIT 128 fatal: shallow file has changed since we read it
+02:53:17 step 3 RUN ls -t plans/hq/lane_wakeup/TestB/ | head -20
+02:53:17 step 3 EXIT 0 20261219-0237.session.log
+02:53:28 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%H %ci %s' FETCH_HEAD
+02:53:29 step 4 EXIT 0 1599eb9716764d7aa5d9f0197f88269fdccc66d3 2026-12-19 07:53:21 +0000 batch 02:53:20: 3 jobs (+124 -3 lines, 12 files)
+02:53:34 step 5 RUN cat plans/hq/lane_wakeup/TestB/20261219-0249.md plans/hq/lane_wakeup/TestB/20261219-0249-resp.md
+02:53:34 step 5 EXIT 0 🎯 A-1166 MINT · Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable at 0249, 0 ready both sides · evidence TestB 0249 lane_wake exi
+02:53:39 step 6 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+02:53:39 step 6 EXIT 0 seen
+02:53:39 step 7 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr | head -30
+02:53:39 step 7 EXIT 0 BrokenPipeError: [Errno 32] Broken pipe
+02:53:48 step 8 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb-0252-asks.txt; wc -l ~/workspace/scratch/testb-0252-asks.txt; head -1 ~/workspace/scratch/testb-0252-asks.txt; tail -3 ~/workspace/scratch/testb-0252-asks.txt
+02:53:49 step 8 EXIT 0 A-1166 MINT · Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable at 0249, 0 ready both sides · evidence: TestB 0249 lane_wake exit
+02:53:49 step 9 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+02:53:49 step 9 EXIT 0 communication
+02:53:52 step 10 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0252 --side ravi --claim
+02:54:05 step 10 EXIT 3 NONE claimable.
+02:54:12 step 11 RUN ls plans/core/jobs/ | grep -i -E 'demand|stat|board' ; grep -rl demand_stat plans/core/jobs/*.py plans/hq/*.py 2>/dev/null | head
+02:54:12 step 11 EXIT 0 plans/hq/report_log.py
+02:54:16 step 12 RUN python3 plans/core/jobs/demand_stat.py --help 2>&1 | head -20
+02:54:16 step 12 EXIT 0 unknown arg --help
+02:54:20 step 13 RUN python3 plans/core/jobs/demand_stat.py
+02:54:28 step 13 EXIT 0 audit: demand_stat fresh git 1599eb9716 07:53; test instances minted since 17:48Z; approved = mint_critique.critique_ok (the picker gate, file order); duplicates (type+unit+input+a
+02:54:36 DECIDE picked none exit3, no job to run; TLDR MINIMAL with MINT ask per ask contract
+02:54:36 step 14 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what 'Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable at 0252, 0 ready both sides' --evidence 'TestB 0252 lane_wake exit3 NONE claimable, fresh head 1599eb9716, demand_stat 226/100 minted 0 ready/0 running/0 waiting review both sides, resp-debt 6 oldest 20261218-1603; repeats A-1166/A-37'
+02:54:36 step 14 EXIT 0 A-1168
+02:55:04 step 15 RUN python3 plans/context/jobcommit.py TLDR-B0252 'TestB 0252 wakeup picked none exit3' --files plans/hq/lane_wakeup/TestB/20261219-0252.md plans/hq/lane_wakeup/TestB/20261219-0252.session.log plans/hq/asks.jsonl --author ravi
+02:55:04 step 15 EXIT 0 2026-12-19 02:55:04 QUEUED TLDR-B0252 catalog/done (rowless): TestB 0252 wakeup picked none exit3 (3 files, depth 3)

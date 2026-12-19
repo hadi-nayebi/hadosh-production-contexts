@@ -1,0 +1,17 @@
+session_id: ctx-worker-20261219-0253-132981-4807
+02:53:33 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+02:53:35 step 1 EXIT 0 fresh git fetched
+02:53:50 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+02:53:50 step 2 EXIT 0 seen
+02:53:50 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+02:53:50 step 3 EXIT 0 open
+02:53:50 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+02:53:50 step 4 EXIT 0 lens
+02:53:55 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0253 --side ravi --claim
+02:54:09 step 5 EXIT 3 lane_wake claim
+02:54:09 step 6 RUN census lifecycle counts in plans/job_instances
+02:54:09 step 6 EXIT 0 census
+02:54:26 DECIDE picked none exit3, no owed reviews in census, repeat A-1069/A-1105 not new ask
+02:54:26 step 7 RUN write TLDR 20261219-0253.md
+02:54:26 step 7 EXIT 0 TLDR written
+02:54:33 step 8 RUN python3 plans/context/jobcommit.py TLDR-0253 "Context 0253 picked none" --files plans/hq/lane_wakeup/Context/20261219-0253.md plans/hq/lane_wakeup/Context/20261219-0253.session.log plans/hq/asks.jsonl --author ravi
