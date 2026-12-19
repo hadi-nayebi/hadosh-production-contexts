@@ -1,0 +1,21 @@
+session_id: 0a2af770-56c2-40fa-90b5-32611b92db49
+16:39:19 step 1 RUN date + ls TestB + head OPS-LANE-WAKEUP.md
+16:39:19 step 1 EXIT 0 type v15 read, prev 1636 resp present
+16:39:30 step 2 RUN cat 20261219-1636.md + resp
+16:39:30 step 2 EXIT 0 picked none exit4 prev
+16:39:30 step 3 RUN git fetch muse/sz-jobs + asks seen/open
+16:39:35 step 3 EXIT 0 asks seen/open ok 316 open; git fetch shallow.lock exists (concurrent)
+16:39:45 step 4 RUN asks lens --next + open count
+16:39:46 step 4 EXIT 0 lens production, 316 asks
+16:40:00 step 5 RUN git fetch retry
+16:40:05 step 5 EXIT 0 FETCH_HEAD 92061598707
+16:40:05 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1639 --side ravi --claim
+16:41:10 step 6 EXIT 4 NONE claimable, 7 SKIPPED awaiting noema own-side side_review or cross-review, resp-debt 11 oldest 20261218-1603, RD-TestB-21404330 exit 0
+16:40:20 step 7 RUN grep lifecycle counts plans/job_instances
+16:40:23 step 7 EXIT 0 CLAIMABLE 0 PENDING 0 SUBMITTED 4 IN_REVIEW 3
+16:40:30 step 8 RUN list SUBMITTED/IN_REVIEW front matter
+16:40:32 step 8 EXIT 0 4 noema SUBMITTED REG20/REG21/REG22/REG47, 3 ravi IN_REVIEW REG21/REG22/REG47
+16:41:28 DECIDE picked none exit4, no TestB-eligible review/xrev/pass2; repeat A-37 not reworded
+16:41:30 step 9 RUN write TLDR 20261219-1639.md
+16:41:30 step 9 EXIT 0 written
+16:41:40 step 10 RUN python3 plans/context/jobcommit.py TLDR-B1639 "TestB 1639 picked none exit4" --files plans/hq/lane_wakeup/TestB/20261219-1639.md plans/hq/lane_wakeup/TestB/20261219-1639.session.log --author ravi

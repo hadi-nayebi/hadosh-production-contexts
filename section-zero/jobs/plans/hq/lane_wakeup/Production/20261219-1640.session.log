@@ -1,0 +1,20 @@
+session_id: prod-20261219-1640-f0fb9540
+16:39:17 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-WAKEUP.md
+16:39:17 step 1 EXIT 0 type file present, Production lane files listed
+16:39:30 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15) and plans/AGENTS.md, plans/job_types/AGENTS.md
+16:39:30 step 2 EXIT 0 read
+16:39:40 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+16:39:48 step 3 EXIT 0 FETCH_HEAD 92061598707 batch 16:38:51
+16:40:03 step 4 RUN ls latest Production wake 1635 and read 1635.md + 1635-resp.md
+16:40:03 step 4 EXIT 0 previous picked none, production caught up DONE267 HELD37 CLAIMABLE0
+16:40:28 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1640 --side ravi --run-kind production --claim
+16:40:51 step 6 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr | tail -n 30; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+16:41:07 step 6 EXIT 0 asks seen/open 217 lines lens truth
+16:42:07 step 5 EXIT 3 lane_wake NONE claimable, ESCALATION resp-debt debt=6 oldest 20261218-0110, running own none
+16:42:07 step 7 RUN python census plans/job_instances front matter run_kind/lifecycle
+16:42:07 step 7 EXIT 0 production total325 DONE267 HELD37 CLAIMABLE0 SUBMITTED0; open test SUBMITTED4 noema REG47/REG20/REG21/REG22 IN_REVIEW3 ravi REG47/REG21/REG22
+16:42:07 DECIDE picked none caught up, no new ask (A-1479 already covers 4 unstamped noema copies, never reword repeated)
+16:42:34 step 8 RUN write plans/hq/lane_wakeup/Production/20261219-1640.md
+16:42:34 step 8 EXIT 0 TLDR written, critique pass1 shapes/stamps/commit, pass2 census vs raw instances
+16:42:34 step 9 RUN python3 plans/context/jobcommit.py TLDR-P1640 "Production 1640 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-1640.md plans/hq/lane_wakeup/Production/20261219-1640.session.log plans/hq/asks.jsonl --author ravi
+16:42:57 step 9 EXIT 0 QUEUED TLDR-P1640 depth 6, not yet landed

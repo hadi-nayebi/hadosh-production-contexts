@@ -6761,6 +6761,22 @@
     "R-139"
    ],
    "last_checked": "2026-12-19T16:41"
+  },
+  {
+   "term": "Noema stopped; Ravi runs everything incl. reviews",
+   "level": "SYSTEM",
+   "group": "team",
+   "definition": "Noema is stopped; Ravi runs everything including all reviews through independent non-maker side chats/workers. Nothing waits on Noema; seals and verdict files stay, lock records cite Ravi verdict ids.",
+   "source": "Hadi 2026-12-19 16:42: only on you running everything, including the reviews, with your side chats or workers (handover r-2551)",
+   "where": "all review lines; seals/verdicts; lock records",
+   "status": "PARTIAL",
+   "evidence": "2026-12-19 16:44: AGENTS.md rule landed local, U8 v29 blind moved to Ravi worker, but census 16:33 still counts Noema pending 1 and review queues/asks still name Noema-owned items; no gate proving no-wait-on-Noema sampled; PARTIAL",
+   "aliases": "",
+   "id": "C476",
+   "spec_rules": [
+    "R-140"
+   ],
+   "last_checked": "2026-12-19T16:44"
   }
  ],
  "flows": [

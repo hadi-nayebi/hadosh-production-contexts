@@ -1,0 +1,10 @@
+session_id: ctx-worker-20261219-1638-a7f3
+16:38:11 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev wake list
+16:38:11 step 1 EXIT 0 remote head 4925b26897d, prev 1635 paired resp exists
+16:39:00 step 2 RUN asks seen/open/lens
+16:39:00 step 2 EXIT 0 open asks many oldest A-53 lens truth
+16:39:10 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1638 --side ravi --claim
+16:39:55 step 3 EXIT 4 NONE claimable SKIPPED 7 (3 ravi IN_REVIEW, 4 noema SUBMITTED awaiting own-side)
+16:40:00 step 4 RUN census + asks count + fresh fetch
+16:40:00 step 4 EXIT 0 DONE 878 SUBMITTED 4 IN_REVIEW 3 HELD 40, 205 open asks, fresh 92061598707
+16:40:10 step 5 DECIDE picked none is mint-ahead fault, no stamp owed this lane; write TLDR and queue jobcommit TLDR-1638

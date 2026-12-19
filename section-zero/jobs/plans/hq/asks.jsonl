@@ -9487,3 +9487,6 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T21:41:50Z"}
 {"ev": "add", "id": "A-1480", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "production", "what": "finish U1 to real 100% all layers (beats review-passed, real asset needs table pinned+reviewed), land unit-01 LOCK record with Hadi stamp, gate post-lock changes to A/B variants only; unit-02 LOCK alone does not prove story-order lock", "evidence": "Hadi 16:18 r-2547/r-2548; fresh git 4925b26897d locks/unit-02.LOCK.json only, census 16:33 U1 33% 0/14 done", "concept": "C475", "ts": "2026-12-19T21:42:12Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T21:42:12Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T21:43:28Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T21:43:29Z"}
+{"ev": "add", "id": "A-1481", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "allocation", "what": "reassign every Noema-owned review/ask to independent non-maker Ravi workers/side chats and prove no queue waits on Noema; blind scores stay independent", "evidence": "Hadi 16:42 Noema stopped r-2551; census 16:33 noema_pending 1, open asks still Noema-owned", "concept": "C476", "ts": "2026-12-19T21:44:25Z"}
