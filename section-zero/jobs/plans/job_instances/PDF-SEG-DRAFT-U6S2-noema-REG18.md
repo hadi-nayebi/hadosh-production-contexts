@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U6S2-noema-REG18
 type_version: 20
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG18 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S2 panels P3,P4,P5 beats B059,B059.1,B060 from DONE PDF-SEG-CONTEXT-U6S2-ravi-REG38 context pack (same pack both sides) and DONE PDF-SEGMENT-U6-ravi-PROD segments.json. Why this fill: mint_queue empty,
@@ -229,6 +229,12 @@ history:
 - 2026-12-19T18:53:42+00:00 PENDING->CLAIMABLE inputs ready picker flip noema-wake1348 pass2 clean held_on empty
 - 2026-12-19T18:56:49+00:00 CLAIMABLE->CLAIMED Forward-1354
 - 2026-12-19T18:59:14+00:00 CLAIMED->SUBMITTED Forward-1354
+- 2026-12-19T19:08:15+00:00 SUBMITTED->IN_REVIEW side_review yes noema-wake1358
+side_review:
+  by: noema-wake1358
+  verdict: 'yes'
+  evidence: 'sampled 5 claims from draft blob f324966d vs pinned pack c977c19e segments 3a7e1415 transcript 63f7522f standards 02ed877b, wrong-count 0/5: (1) panels P3/B059 P4/B059.1 P5/B060 exact vs segments S2, none invented; (2) all 5 balloons verbatim transcript+pack, max 2 per panel; (3) purpose verbatim in every panel and panel_brief, effects match pack visuals; (4) axis labels size/age/speed then price/carrying capacity/time on board verbatim, no S1 repeat no S3 leak; (5) briefs P3/P4/P5 txt+prompt all present with panel tokens and no-text lines'
+  at: '2026-12-19T19:08:15+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

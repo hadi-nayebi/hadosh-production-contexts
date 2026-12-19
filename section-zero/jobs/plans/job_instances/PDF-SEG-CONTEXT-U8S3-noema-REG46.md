@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U8S3-noema-REG46
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG46 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-08
   S3 (panels P7,P8,P9,P10; beats B080, B080.1, B082.1, B082.2) from DONE PDF-SEGMENT-U8-ravi-REG13; REG45 covered unit-08 S2 (DONE both sides), so unit-08 S3 is the next unpaired segment in story order
@@ -167,9 +167,15 @@ history:
 - 2026-12-19T18:55:49+00:00 CLAIMABLE->CLAIMED by Execute-1351
 - 2026-12-19T18:58:45+00:00 CLAIMED->RUNNING
 - 2026-12-19T18:58:45+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U8S3-noema-REG46/context_pack.md
+- 2026-12-19T19:08:15+00:00 SUBMITTED->IN_REVIEW side_review yes noema-wake1358
 maker_run: Execute-1351
 kill_at: '2026-12-19T19:15:49+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U8S3-noema-REG46/context_pack.md
+side_review:
+  by: noema-wake1358
+  verdict: 'yes'
+  evidence: 'sampled 5 claims from pack blob b3421310 vs pinned segments d8e9b4bc transcript f120a07a standards 02ed877b cites @8b4b518e, wrong-count 0/5: (1) Purpose surface neighborhoods read, same step gender, repeated steps plurality ok vs B080/B082.1/B082.2; (2) S3 index 3 of 4 P7/B080 P8/B080.1 P9/B082.1 P10/B082.2 no consolidations ok vs segments.json; (3) P8 balloon verbatim B080.1 man-woman brother-sister king-queen ok; (4) S4 P11-P15 B082.4-B082.8 rise/look-back/shared-English excluded, S2 carry-in only ok; (5) V1 13 arrows/13 directions verbatim, standards T1-T4 V1-V45 whole-group ok'
+  at: '2026-12-19T19:08:15+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

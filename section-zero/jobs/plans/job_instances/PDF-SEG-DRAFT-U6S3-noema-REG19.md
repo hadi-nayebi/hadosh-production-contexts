@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U6S3-noema-REG19
 type_version: 20
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG19 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S3 panel P6 beat B061 from DONE PDF-SEG-CONTEXT-U6S3-ravi-REG39 context pack (same pack both sides) and DONE PDF-SEGMENT-U6-ravi-PROD segments.json. Why this fill: REG18 U6S2 draft pair minted ahead and
@@ -217,6 +217,12 @@ history:
 - 2026-12-19T18:53:42+00:00 PENDING->CLAIMABLE inputs ready picker flip noema-wake1348 pass2 clean held_on empty
 - 2026-12-19T19:02:25+00:00 CLAIMABLE->CLAIMED Forward-1400
 - 2026-12-19T19:04:36+00:00 CLAIMED->SUBMITTED Forward-1400
+- 2026-12-19T19:08:15+00:00 SUBMITTED->IN_REVIEW side_review yes noema-wake1358
+side_review:
+  by: noema-wake1358
+  verdict: 'yes'
+  evidence: 'sampled 5 claims from draft blob f56faa69 vs pinned pack 1632cbce segments 3a7e1415 transcript 63f7522f standards 02ed877b, wrong-count 0/5: (1) panel P6/B061 only exact vs segments S3, none invented; (2) balloon goods/sport/patrol verbatim B061; (3) balloon cruise ship/houseboat stay aboard verbatim B061, 2 balloons cover beat; (4) purpose verbatim in panel_brief, goods/sport/patrol apart cruise/houseboat together, axes price/carrying capacity/time on board, inside arrow space; (5) briefs P6 txt+prompt present with tokens and no-text lines'
+  at: '2026-12-19T19:08:15+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
