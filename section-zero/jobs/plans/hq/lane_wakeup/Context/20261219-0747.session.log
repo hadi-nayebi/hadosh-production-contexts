@@ -1,0 +1,14 @@
+session_id: ab045c70-4fce-4264-8203-74efc3ac0b4a
+07:47:58 step 0 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+07:48:06 step 0 EXIT 0 FETCH_HEAD 71a8862786 batch 07:47:48
+07:48:06 step 1 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+07:48:10 step 1 EXIT 0 asks seen/open/lens captured
+07:48:10 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0747 --side ravi --claim
+07:48:23 step 2 EXIT 4 NONE claimable, SKIPPED REG13 ravi+noema
+07:48:23 step 3 RUN census SUBMITTED/IN_REVIEW/PENDING/CLAIMABLE ravi/noema + REG13/REG15-R state
+07:48:51 step 3 EXIT 0 census SUBMITTED 1 noema, IN_REVIEW 1 ravi, PENDING 1 noema
+07:48:51 DECIDE picked none exit4, reuse A-1279/A-1288, no new ask wording
+07:48:51 step 4 RUN write TLDR 20261219-0747.md
+07:48:51 step 4 EXIT 0 TLDR written
+07:48:51 step 5 RUN python3 plans/context/jobcommit.py TLDR-0747 "Context 0747 picked none" --files plans/hq/lane_wakeup/Context/20261219-0747.md plans/hq/lane_wakeup/Context/20261219-0747.session.log --author ravi
+07:48:52 step 5 EXIT 0 queued TLDR-0747
