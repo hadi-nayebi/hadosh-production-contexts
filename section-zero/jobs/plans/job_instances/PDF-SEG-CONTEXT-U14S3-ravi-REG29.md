@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U14S3-ravi-REG29
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG29 (graduated PDF-SEG-CONTEXT re-tested at the current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-14 S3 (panels P6,P7,P8; beats B107 | B107.1 | B107.2) from DONE PDF-SEGMENT-U14-ravi-PROD; earlier SEG-CONTEXT rounds on unit-14 are U14S2 REG4 and U14S4 REG15, never S3. Aspect: bridge segment (index
@@ -143,9 +143,16 @@ critique:
   verdict: clean
   note: 'pass1 inputs-exist: segments.json U14 S3 P6-P8 B107-B107.2, transcript+standards pins rehashed by clone_mint, scope S3/index3/prevS2, priority4, no prior U14S3 context pair (only ravi PROD), objective aspect bridge distinct from REG4 S2/REG15 S4; audit sole flag C3 no paired copy = noema twin REG29 owed same wake'
   side: ravi
+- pass: 2
+  by: noema-antistall0808
+  at: '2026-12-19T13:12:32+00:00'
+  verdict: clean
+  note: 'pass2 clean noema-antistall0808 head 8a773e96: pair diff only side/lead_inbox/own targets/critique/history, input_sha 6d365ae3 and skill_sha 80910dfc identical both copies, all 3 source pins blob-match fresh tree (segments 4da04a1e, transcript c7f202d1, standards 02ed877b), dep PDF-SEGMENT-U14-ravi-PROD DONE, segments.json S3 panels P6/P7/P8 beats B107/B107.1/B107.2 exact, scope unit-14/S3/index3/prevS2 pri4 held_on empty, target outputs absent in tree, no prior U14S3 context regression pair; C3 closed by twin mint'
+  side: noema
 minted_by: ravi
 history:
 - 2026-12-19T13:00:45+00:00 PLANNED->PENDING minted
+- 2026-12-19T13:12:32+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0808
 maker_run: ''
 ---
 # PDF-SEG-CONTEXT — Segment context pack
