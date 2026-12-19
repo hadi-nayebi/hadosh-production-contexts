@@ -1,0 +1,6 @@
+session_id: Execute-1658-worker
+RUN read skill multi_agent_video_studio + Execute 1655 wake/manifest/log/fetch exit 0
+RUN fetch.py fresh head b76948720867 quota 4823 compare 26b8364e4c5b ahead 1 files 10 exit 0
+RUN fetch OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v16 + lanes.noema.yaml Execute builder + REG48-noema PENDING exit 0
+DECIDE picked none: zero job_instances in delta, no CLAIMABLE side:noema; breaker/r-2551 stop stands
+SKIP census/resp-debt audit and claim: delta-only cheap exit, fifth picked-none

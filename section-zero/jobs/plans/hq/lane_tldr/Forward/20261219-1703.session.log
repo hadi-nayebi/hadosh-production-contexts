@@ -1,0 +1,6 @@
+session_id: Forward-1703-worker
+RUN read Forward 1700 wake+manifest+sync exit 0 (picked none, head 1e1851ebe5a0, REG48-noema CLAIMABLE unclaimed under r-2551 stop, twelfth picked-none)
+RUN fetch.py gh_push.call quota/head/compare exit 0 quota 4778 head 5c914a1009fa ahead 2 delta 21 files; fresh OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Forward builder max_claimed 1 byte-identical to 1700 (md5 match); REG48-noema re-read lifecycle CLAIMED claimed_by Execute-1701 side noema, REG48-ravi IN_REVIEW TestB-1655
+DECIDE picked none: no CLAIMABLE side:noema builder in delta or at head; r-2551/n-3214 stop also forbids Noema claim; Execute-1701 claim flagged for main/Ravi reconciliation, no duplicate claim
+SKIP lane_wake.py picker/claim (nothing CLAIMABLE; stop ruling); SKIP remote push of wake pair (main-batcher owns, batcher rule; no claim/seal to land direct under pickup fix)
+RUN WAKEUP shape check on wake file exit 0 (v12 checker binds old TLDR prefix; WAKEUP prefix substituted per Hadi rename + body, lag flagged in findings)

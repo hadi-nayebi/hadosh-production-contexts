@@ -1,0 +1,6 @@
+session_id: Forward-1657-worker
+RUN read Forward 1654 wake+manifest+sync exit 0 (picked none, head 5eb51340e9a1, REG48 PENDING, n-3214 handover)
+RUN fetch.py gh_push.call quota/head/compare exit 0 quota 4826 head b76948720867 ahead 2 delta 19 files zero job_instances; fresh OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Forward builder max_claimed 1 byte-identical to 1654 (md5 match); REG48-noema re-read lifecycle PENDING claimed_by empty side noema
+DECIDE picked none: no CLAIMABLE side:noema builder instance in delta, REG48 PENDING not claimable; eleventh consecutive picked-none, breaker superseded by r-2551/n-3214 stop/handover
+SKIP lane_wake.py picker execution (delta authoritative, nothing claimable, stop ruling); SKIP remote push of wake pair (main-batcher owns, batcher rule; no claim/seal to land direct under pickup fix)
+RUN WAKEUP shape check on wake file exit 0

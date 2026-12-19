@@ -1,0 +1,9 @@
+session_id: Reviews-1658-worker
+RUN sync.py gh_push.call quota/head/trees exit 0 quota 4817 head 355d447805ebd0b43ca9c06205d4b92f5b830ed9 todo 18 fetched 18 exact sync-set present
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Reviews reviewer + previous 1648 exit 0; REG21/22/47-ravi DONE verified
+RUN lane_wake.py --lane Reviews --worker Reviews-1658 --side noema --claim exit 0 picked REG20-ravi deadline-reassigned fallback, resp-debt 135
+RUN instance deliverable checks verbatim 5/5 exit 0; sample P7-P10 balloons verbatim, axis_labels [] no readout in pack, partner identical 0 wrong
+DECIDE verdict yes; seal BLOCKED only responder fallback stamp + batcher landing
+DECIDE batcher rule local-only, commit queued TLDR-1658 owner main-batcher
+BLOCKED responder stamp + main batcher landing (remote write forbidden this lane)
+SKIP mint/stamp/push/audio/resp (worker layer, batcher rule)
