@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S6-noema-REG27
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG27 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-13 S6 (panels P13,P14; beats B104.2,B104.3, no consolidations) from DONE PDF-SEGMENT-U13-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-13 S6 (earlier unit-13: S1 REG10,
@@ -142,13 +142,19 @@ critique:
   by: mint0652
   at: '2026-12-19T11:56:01+00:00'
   verdict: clean
-  note: 'pass1 mint0652, 2 iterations: it1 candidate U13S6 first-ever SEG-CONTEXT regression (earlier unit-13 S1 REG10 S8 REG8 S3 REG22 S2 REG24 S4 REG25 S5 REG26), panels P13,P14 beats B104.2,B104.3 from segments.json, deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S5-ravi-PROD both DONE, dry-run fill checked zero stale S5-scope/REG26 remnants, scope unit-13/S6 index6 prev S5. it2 audit p0 clean both copies, all 3 source pins hash-match git hash-object actuals (segments 5f9da1b0, transcript 488d3f02, standards 02ed877b), standards_sha top-level, input_sha 12040b12 skill_sha 80910dfc identical both, pair diff only side paths/id/lead_inbox/history, held_on empty pri3, deliverable check --segment S6 --segment-index 6 --prev-segment S5, input_space names unit-13 S6 prev S5 matching scope; pass2 owed non-minting noema, left PENDING, never self-pass'
+  note: 'pass1 mint0652, 2 iterations: it1 candidate U13S6 first-ever SEG-CONTEXT regression (earlier unit-13 S1 REG10 S8 REG8 S3 REG22 S2 REG24 S4 REG25 S5 REG26), panels P13,P14 beats B104.2,B104.3 from
+    segments.json, deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S5-ravi-PROD both DONE, dry-run fill checked zero stale S5-scope/REG26 remnants, scope unit-13/S6 index6 prev S5. it2 audit p0 clean
+    both copies, all 3 source pins hash-match git hash-object actuals (segments 5f9da1b0, transcript 488d3f02, standards 02ed877b), standards_sha top-level, input_sha 12040b12 skill_sha 80910dfc identical
+    both, pair diff only side paths/id/lead_inbox/history, held_on empty pri3, deliverable check --segment S6 --segment-index 6 --prev-segment S5, input_space names unit-13 S6 prev S5 matching scope; pass2
+    owed non-minting noema, left PENDING, never self-pass'
   side: ravi
 - pass: 2
   by: noema-antistall0658
   at: '2026-12-19T12:01:53+00:00'
   verdict: clean
-  note: 'pass2 clean noema-antistall0658: pair diff only side paths/instance_id/side/lead_inbox/history time; source pins blob-match fresh tree (segments 5f9da1b0, transcript 488d3f02, standards 02ed877b); deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S5-ravi-PROD both DONE at head; S6 panels P13/B104.2 P14/B104.3 no consolidations match segments.json; input_sha 12040b12 skill_sha 80910dfc identical both; held_on empty pri3; targets absent'
+  note: 'pass2 clean noema-antistall0658: pair diff only side paths/instance_id/side/lead_inbox/history time; source pins blob-match fresh tree (segments 5f9da1b0, transcript 488d3f02, standards 02ed877b);
+    deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S5-ravi-PROD both DONE at head; S6 panels P13/B104.2 P14/B104.3 no consolidations match segments.json; input_sha 12040b12 skill_sha 80910dfc identical
+    both; held_on empty pri3; targets absent'
   side: noema
 minted_by: ravi
 history:
@@ -158,18 +164,29 @@ history:
 - 2026-12-19T12:04:43+00:00 CLAIMED->RUNNING Execute-0701 pack built P13-P14
 - 2026-12-19T12:04:43+00:00 RUNNING->SUBMITTED Execute-0701 sealed
 - 2026-12-19T12:07:58+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0703
+- 2026-12-19T12:13:57+00:00 IN_REVIEW->DONE
 maker_run: exec0701-20261219-reg27-context
 kill_at: '2026-12-19T12:23:38+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U13S6-noema-REG27/context_pack.md
 side_review:
   by: noema-antistall0703
   verdict: 'yes'
-  evidence: 'side-review wake0703: pack sampled fresh vs locked transcript - B104.2/B104.3 balloons verbatim, visual guess-vs-real flick threads re-thicken and text streams guess points tighten match transcript rows, exactly one Purpose, carry_in unit-13/S5, standards T1-T4 V1-V45 whole, panels P13/B104.2 P14/B104.3 no consolidations, submit note instance+result present, 0/5 sampled wrong; by != claimed_by Execute-0701'
+  evidence: 'side-review wake0703: pack sampled fresh vs locked transcript - B104.2/B104.3 balloons verbatim, visual guess-vs-real flick threads re-thicken and text streams guess points tighten match transcript
+    rows, exactly one Purpose, carry_in unit-13/S5, standards T1-T4 V1-V45 whole, panels P13/B104.2 P14/B104.3 no consolidations, submit note instance+result present, 0/5 sampled wrong; by != claimed_by
+    Execute-0701'
   at: '2026-12-19T12:07:58+00:00'
 side_reviews:
 - by: noema-antistall0703
   verdict: 'yes'
   at: '2026-12-19T12:07:58+00:00'
+reviewed_at: '2026-12-19T12:13:57+00:00'
+review_wait_minutes: 9.2
+review:
+  by: ravi-sprint0711-xreview
+  verdict: 'yes'
+  evidence: '0711 cross-review: deliverable checks rerun exit0 (pdf_checks context PASS, exactly one Purpose, container note PASS); sampled 5 claims 0/5 wrong vs locked transcript B104.2/B104.3 verbatim
+    balloons+visuals and segments.json S6 P13/P14 no consolidations, carry_in unit-13/S5, standards T1-T4 V1-V45 whole'
+  at: '2026-12-19T12:13:57+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
