@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U10S3-noema-REG34
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG34 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-10
   S3 (panels P11,P12,P13,P14,P15; beats B091.3 | B091.4 | B091.5 | B094 | B094.3) from DONE PDF-SEGMENT-U10-ravi-PROD; earlier unit-10 SEG-CONTEXT pairs are S1 CONF, S1 REG2 and S2 REG33, never S3 (only
@@ -159,7 +159,17 @@ history:
 - 2026-12-19T14:24:45+00:00 PENDING->CLAIMABLE inputs ready critique pass2 clean by noema-antistall0918
 - 2026-12-19T14:27:21+00:00 CLAIMABLE->CLAIMED Forward-0921
 - 2026-12-19T14:29:31+00:00 CLAIMED->SUBMITTED Forward-0921
+- 2026-12-19T14:35:00+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0928
 maker_run: fwd0921-20261219-reg34
+side_review:
+  by: noema-antistall0928
+  verdict: 'yes'
+  evidence: 'side-review noema-antistall0928: pack unit-10 S3 index3 carry_in unit-10/S2 standards whole T1-T4 V1-V45, exactly one Purpose, panels P11-P15 beats B091.3/B091.4/B091.5/B094/B094.3 per segments.json blob 18763a19, sampled 5/5 balloons+visuals verbatim vs TRANSCRIPT_LOCKED blob 42c28f33 (P11 every invention, P12 new/useful/clever ness lines, P13 silent ~2s arrows combine origin 2, P14 ness itself quality of being, P15 steps point direction boat borrowed), S2 boat/house carry-in only, S4 B094.2/B088 excluded, submit instance+result present, maker Forward-0921 != reviewer, 0/5 wrong'
+  at: '2026-12-19T14:35:00+00:00'
+side_reviews:
+- by: noema-antistall0928
+  verdict: 'yes'
+  at: '2026-12-19T14:35:00+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
