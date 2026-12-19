@@ -8189,3 +8189,4 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T11:59:33Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T11:59:48Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T11:59:48Z"}
+{"ev": "add", "id": "A-1278", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint Context/ravi claimable work: lane_wake exit 4 at 0659, no ravi CLAIMABLE exists, lane starved", "evidence": "Context 0659 lane_wake exit 4 NONE claimable SKIPPED 4 (3 noema SUBMITTED awaiting own-side side_review, 1 ravi IN_REVIEW awaiting noema cross-review)", "concept": "C149", "ts": "2026-12-19T12:00:00Z"}

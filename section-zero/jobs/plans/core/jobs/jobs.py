@@ -696,8 +696,8 @@ def write(path, fm, body):
             raise SystemExit(f"{fm.get('instance_id')}: lifecycle {_lc} with no held_on — a waiting job must name the exact input/owner it waits on; use state --note/held_on so readiness can release it")
         if _lc in ("CLAIMED", "RUNNING") and not str(fm.get("claimed_by") or "").strip():
             raise SystemExit(f"{fm.get('instance_id')}: lifecycle {_lc} with no claimed_by — a claimed job must name its owner; use claim so the claim lock and kill scan can see who holds it")
-        if _lc == "CLAIMABLE" and (str(fm.get("claimed_by") or "").strip() or str(fm.get("held_on") or "").strip()):
-            raise SystemExit(f"{fm.get('instance_id')}: lifecycle CLAIMABLE with stale claimed_by/held_on mark — a ready job carrying a wait/claim mark is silently unpickable; release through readiness/reactivate so the marks clear with the state")
+        if _lc == "CLAIMABLE" and (str(fm.get("claimed_by") or "").strip() or str(fm.get("claimed_at") or "").strip() or str(fm.get("kill_at") or "").strip() or str(fm.get("held_on") or "").strip()):
+            raise SystemExit(f"{fm.get('instance_id')}: lifecycle CLAIMABLE with stale claimed_by/claimed_at/kill_at/held_on mark — a ready job carrying a wait/claim mark is silently unpickable; release through readiness/reactivate so the marks clear with the state")
     # GAPS-0536 C114/C110: a SUBMITTED state must carry its seal mark
     # at write(), not only via seal(). Census 2026-12-18 05:36: 1073
     # instances, SUBMITTED 2/2 claimed_by+done_at+seal_output -- clean
@@ -769,8 +769,10 @@ def write(path, fm, body):
         _hist = fm.get("history") if isinstance(fm.get("history"), list) else []
         if not any(re.search(r"->PENDING\s+\S", str(h)) for h in _hist) \
                 or str(fm.get("claimed_by") or "").strip() \
+                or str(fm.get("claimed_at") or "").strip() \
+                or str(fm.get("kill_at") or "").strip() \
                 or str(fm.get("held_on") or "").strip():
-            raise SystemExit(f"{fm.get('instance_id')}: lifecycle PENDING with no mint mark or stale claimed_by/held_on — a pending job must carry its ->PENDING minted/redo/released history with claim/wait marks clear; use mint/readiness so the hand-off mark lands on the instance")
+            raise SystemExit(f"{fm.get('instance_id')}: lifecycle PENDING with no mint mark or stale claimed_by/claimed_at/kill_at/held_on — a pending job must carry its ->PENDING minted/redo/released history with claim/wait marks clear; use mint/readiness so the hand-off mark lands on the instance")
     # GAPS-0136 C110: a lifecycle CHANGE on an existing instance must
     # carry its move() history mark. Every move() gate (verdict, claim,
     # seal, readiness, kill, cascade, terminal) is bypassed by hand-
@@ -785,6 +787,15 @@ def write(path, fm, body):
         try: _old_fm, _ = read(path)
         except BaseException: _old_fm = {}
         _old, _new = _old_fm.get("lifecycle"), fm.get("lifecycle")
+        # TLDR-0652y (n-3114 REG26): a CLAIMED stamp may only land on a
+        # CLAIMABLE copy. claim() already refuses lifecycle != CLAIMABLE
+        # on the copy it reads, but a hand/forged-history write() flipped
+        # PENDING->CLAIMED (claimed_at predating the mint stamp, pass1
+        # only, no pass2 queue ever owned it) -- the history-mark check
+        # below accepted the forged line. Refuse the transition itself
+        # at write time; same-state CLAIMED rewrites stay allowed.
+        if _new == "CLAIMED" and _old in OK_NEXT and _old not in ("CLAIMABLE", "CLAIMED"):
+            raise SystemExit(f"{fm.get('instance_id')}: CLAIMED stamp on a {_old} copy refused — a claim may only land on CLAIMABLE (pass2/readiness first); use readiness then claim --by <Lane>-HHMM so critique gate and claim marks land in order")
         if _old in OK_NEXT and _new != _old:
             _oh = _old_fm.get("history") if isinstance(_old_fm.get("history"), list) else []
             _nh = fm.get("history") if isinstance(fm.get("history"), list) else []
@@ -3729,6 +3740,16 @@ def selftest():
     ok += expect_fail(write, _wp8, {"type_id": "T-FIXTURE", "instance_id": "MINTMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"], "held_on": "stale input"}, "body")  # stale wait refused
     assert not os.path.exists(_wp8); ok += 1  # refusals wrote nothing
     write(_wp8, {"type_id": "T-FIXTURE", "instance_id": "MINTMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"], "claimed_by": "", "held_on": ""}, "body"); ok += 1  # minted PENDING lands
+    # TLDR-0652y (n-3114 REG26): CLAIMED stamp on a PENDING copy refused at
+    # write time, even with a forged history line; claim-time marks alone
+    # on PENDING/CLAIMABLE refused too. CLAIMABLE->CLAIMED still lands.
+    _pend = {"type_id": "T-FIXTURE", "instance_id": "MINTMARK", "lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"], "claimed_by": "", "held_on": ""}
+    ok += expect_fail(write, _wp8, dict(_pend, claimed_at="2026-12-19T11:22:05+00:00", kill_at="2026-12-19T11:42:05+00:00"), "body")  # claim marks on PENDING refused
+    ok += expect_fail(write, _wp8, dict(_pend, lifecycle="CLAIMED", claimed_by="Forward-0621", claimed_at="2026-12-19T11:22:05+00:00", kill_at="2026-12-19T11:42:05+00:00", history=_pend["history"] + ["t PENDING->CLAIMED by Forward-0621"]), "body")  # CLAIMED stamp on PENDING copy refused
+    assert read(_wp8)[0]["lifecycle"] == "PENDING"; ok += 1  # refusals left PENDING intact
+    write(_wp8, dict(_pend, lifecycle="CLAIMABLE", history=_pend["history"] + ["t PENDING->CLAIMABLE inputs ready"]), "body"); ok += 1  # readiness release lands
+    ok += expect_fail(write, _wp8, dict(_pend, lifecycle="CLAIMABLE", claimed_at="2026-12-19T11:22:05+00:00", history=_pend["history"] + ["t PENDING->CLAIMABLE inputs ready"]), "body")  # stale claimed_at on CLAIMABLE refused
+    write(_wp8, dict(_pend, lifecycle="CLAIMED", claimed_by="Forward-0621", claimed_at="2026-12-19T11:44:00+00:00", kill_at="2026-12-19T12:04:00+00:00", history=_pend["history"] + ["t PENDING->CLAIMABLE inputs ready", "t CLAIMABLE->CLAIMED by Forward-0621"]), "body"); ok += 1  # claim on CLAIMABLE lands
     # GAPS-0936 C110: identity mark at write() — instance_id + type_id
     _wp9 = os.path.join(_tf.mkdtemp(), "IDENTMARK.md")
     ok += expect_fail(write, _wp9, {"lifecycle": "PENDING", "history": ["t PLANNED->PENDING minted"]}, "body")  # no identity refused
@@ -3784,7 +3805,7 @@ def selftest():
         for _bad in ("soon", 123, True, "2026-13-99T99:99"):
             ok += expect_fail(write, _wp15, dict(_own, side="ravi", run_kind="test", **{_tk: _bad}), "body")  # garbage timestamp refused
     assert not os.path.exists(_wp15); ok += 1  # refusals wrote nothing
-    write(_wp15, dict(_own, side="ravi", run_kind="test", claimed_at="2026-12-18T15:36:00+00:00", kill_at="2026-12-18T15:56:00+00:00", done_at="2026-12-12 18:26", held_since=""), "body"); ok += 1  # ISO + legacy space form + empty land
+    write(_wp15, dict(_own, side="ravi", run_kind="test", lifecycle="CLAIMED", claimed_by="Forward-0001", claimed_at="2026-12-18T15:36:00+00:00", kill_at="2026-12-18T15:56:00+00:00", done_at="2026-12-12 18:26", held_since=""), "body"); ok += 1  # ISO + legacy space form + empty land (CLAIMED: TLDR-0652y refuses claim marks on PENDING)
     # GAPS-1636 C179/C193/C110: counter marks readable at write()
     _wp16 = os.path.join(_tf.mkdtemp(), "CNTMARK.md")
     for _ck in ("held_count", "chain_strikes", "killed_count"):

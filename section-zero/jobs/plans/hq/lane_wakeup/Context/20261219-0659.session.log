@@ -1,0 +1,15 @@
+session_id: ctx-worker-20261219-0659-1797681567
+06:59:33 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v15
+06:59:33 step 1 EXIT 0 fetch_ok head 83a17a59d5
+06:59:33 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+06:59:44 step 2 EXIT 0 seen ok, 157+ open asks, lens truth
+06:59:44 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0659 --side ravi --claim
+06:59:55 step 3 EXIT 4 NONE claimable SKIPPED 4
+06:59:55 DECIDE picked none, mint fault, census + ask count
+06:59:55 step 4 RUN asks.py open count; grep lifecycle census candidates
+07:00:00 step 4 EXIT 0 158 open 157 repeated; census SUBMITTED 3 noema IN_REVIEW 1 ravi; 0656 resp paired
+07:00:00 step 5 RUN asks.py add MINT C149
+07:00:07 step 5 EXIT 0 A-1278
+07:00:07 step 6 RUN write TLDR 20261219-0659.md
+07:00:07 step 6 EXIT 0 TLDR written
+07:00:07 step 7 RUN jobcommit TLDR-0659

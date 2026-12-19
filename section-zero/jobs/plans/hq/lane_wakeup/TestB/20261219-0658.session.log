@@ -1,0 +1,7 @@
+session_id: testb-worker-20261219-0658-1e083596
+06:58:56 step 1 RUN git fetch muse/sz-jobs; asks seen/open/lens; lane_wake --lane TestB --worker TestB-0658 --side ravi --claim
+06:59:10 step 1 EXIT 4 lane_wake NONE claimable, 4 SKIPPED, resp-debt 6 oldest 20261218-1603, fresh 1f1d6d96cd, asks 254 open oldest A-37 820 runs, lens allocation
+06:59:10 step 2 RUN grep lifecycle counts in plans/job_instances
+06:59:19 step 2 EXIT 0 0 CLAIMABLE, 3 noema SUBMITTED, 1 ravi IN_REVIEW, 4 PENDING pass2
+06:59:19 DECIDE picked none exit4 is mint/pass2 fault, not lane fault; no owed ravi review/xrev/pass2 stampable by TestB
+06:59:19 step 3 RUN jobcommit TLDR-B0658 TLDR+session log
