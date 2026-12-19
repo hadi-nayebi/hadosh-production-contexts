@@ -1,0 +1,85 @@
+[
+ {
+  "job_id": "SPEC-1642a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/WORKFLOW_SPEC.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 328",
+  "enqueued_at": 1797716644.0254912
+ },
+ {
+  "job_id": "MINT-PDF-SEG-DRAFT-U7S5-ravi-REG48",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U7S5-ravi-REG48.md"
+  ],
+  "deletes": [],
+  "lines_added": 258,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-DRAFT-U7S5-ravi-REG48",
+  "enqueued_at": 1797716660.9442809
+ },
+ {
+  "job_id": "MINT-PDF-SEG-DRAFT-U7S5-noema-REG48",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U7S5-noema-REG48.md"
+  ],
+  "deletes": [],
+  "lines_added": 258,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-DRAFT-U7S5-noema-REG48",
+  "enqueued_at": 1797716687.6030786
+ },
+ {
+  "job_id": "TLDR-1641",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-1641.md",
+   "hq/lane_wakeup/Context/20261219-1641.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 1641 picked none exit 4, reviews routed Ravi fallback",
+  "enqueued_at": 1797716700.6198046
+ },
+ {
+  "job_id": "SWEEP-1647",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1640-resp.md",
+   "hq/team_ravi/production-20261219-1643__production__1643.md",
+   "hq/team_ravi/testb-20261219-1642__testb__1642.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

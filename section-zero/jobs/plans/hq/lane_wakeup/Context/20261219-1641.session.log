@@ -1,0 +1,23 @@
+session_id: ctx-worker-20261219-1641-18fc50
+16:40:49 step 1 RUN date + ls OPS-LANE-WAKEUP/lane_wake/Context dir
+16:40:49 step 1 EXIT 0 type+picker present, prev wakes through 1635 listed
+16:40:55 step 2 RUN read OPS-LANE-WAKEUP.md v15 + git fetch --depth 1500 origin muse/sz-jobs
+16:41:04 step 2 EXIT 0 fetch 0, remote head 92061598707 batch 16:38:51
+16:41:10 step 3 RUN read plans/AGENTS.md + plans/job_types/AGENTS.md
+16:41:10 step 3 EXIT 0 house rules read
+16:41:16 step 4 RUN ls Context 20261219-16* + cat 1638 TLDR/resp/session
+16:41:30 step 4 EXIT 0 1638 pair already exists (picked none exit4, resp accept); DECIDE use fresh stamp 1641, never overwrite 1638
+16:41:49 step 5 RUN asks.py seen --job sz-ctx-lane-tldr
+16:41:49 step 5 EXIT 0 seen
+16:42:11 step 6 RUN asks.py open --job sz-ctx-lane-tldr; asks.py lens --job sz-ctx-lane-tldr --next
+16:42:19 step 6 EXIT 0 open 205 oldest A-53 repeated, lens production
+16:42:19 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1641 --side ravi --claim
+16:43:14 step 7 EXIT 4 NONE claimable SKIPPED 7 (3 ravi IN_REVIEW, 4 noema SUBMITTED awaiting own-side)
+16:43:14 step 8 RUN census lifecycle counts + fresh fetch head
+16:43:54 step 8 EXIT 0 DONE 878 SUBMITTED 4 noema IN_REVIEW 3 ravi HELD 40; fresh head e08ab0a23ad batch 16:42:31 (concurrent fetch shallow.lock, head read from origin ref)
+16:43:54 DECIDE picked none is mint-ahead/allocation fault, no own-side stamp or eligible cross-review owed this lane; reuse open A-1476, never reword a repeated ask into a new one
+16:43:54 step 9 RUN write TLDR 20261219-1641.md + bound-line check
+16:43:54 step 9 EXIT 0 TLDR written, bound lines once each
+16:44:40 step 10 RUN grep lifecycle/times 7 SKIPPED instances after Hadi 16:42 Noema-stopped ruling
+16:44:40 step 10 EXIT 0 REG47 pair+REG20 submitted ~15:46-15:50 EST past 30m deadline, REG21/REG22 pairs ~16:25 EST; DECIDE amend TLDR actions to Ravi non-maker fallback, nothing waits on Noema
+16:44:53 step 11 RUN python3 plans/context/jobcommit.py TLDR-1641 Context wakeup picked none exit4 --files TLDR+session --author ravi

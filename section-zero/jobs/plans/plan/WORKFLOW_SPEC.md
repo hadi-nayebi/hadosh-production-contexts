@@ -650,3 +650,15 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "I want the dashboards to be in a time series style so that I can see across different dashboards not just one snapshot." 15:22 (r-2538)
   - where: sz-dashboard-30min cron; census/history.jsonl; bridge-*-ts renders
   - prove: `both boards render every key number as a line across runs from census history, current value at line end, missing points are gaps never invented, recurrence proven across runs`
+
+## LOCK 100% UNITS (2026-12-19 16:18)
+- **R-139** A unit locks only when PDF, JSON and assets are all 100% complete together; locked units stay stable while the rest is built, changes only via A/B variant; U1 lock-first in story order
+  - Hadi: "When will you finish the unit one so I can approve and lock it... We have to start locking units that are 100% complete." 16:18 (r-2547); "100% at all levels PDFs the JSON, the asset, when they are all 100% complete we are going to lock them" 16:18 (r-2548)
+  - where: plans/context/locks/unit-NN.LOCK.json (PDF sha + unit JSON sha + asset shas + verdict ids); video_build/assets STATUS; Hadi lock stamp
+  - prove: `each locked unit has a LOCK record in git whose three layers are each 100% (real needs table, every beat/scene/unit review-passed), Hadi stamp recorded, post-lock changes only as A/B variants; never 100% from an empty needs table`
+
+## NOEMA STOPPED; RAVI RUNS EVERYTHING (2026-12-19 16:42)
+- **R-140** Noema is stopped; Ravi runs everything including all reviews, through independent non-maker side chats/workers; nothing waits on Noema
+  - Hadi: "it's going to be only on you running everything. Including the reviews. With your side chats or with your workers" 16:42 (AGENTS.md; handover r-2551)
+  - where: every review line (beat/scene/unit, PDF, blind score); seals/verdict files; lock records cite Ravi verdict ids; Noema-sharing dormant
+  - prove: `every review verdict is by a non-maker, non-input-producer Ravi worker/side chat, no queue waits on Noema, blind scores independent`

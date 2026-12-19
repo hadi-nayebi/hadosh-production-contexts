@@ -9490,3 +9490,11 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T21:43:28Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T21:43:29Z"}
 {"ev": "add", "id": "A-1481", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "allocation", "what": "reassign every Noema-owned review/ask to independent non-maker Ravi workers/side chats and prove no queue waits on Noema; blind scores stay independent", "evidence": "Hadi 16:42 Noema stopped r-2551; census 16:33 noema_pending 1, open asks still Noema-owned", "concept": "C476", "ts": "2026-12-19T21:44:25Z"}
+{"ev": "add", "id": "A-1482", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Picker still blocks all 7 candidates on noema side-review/cross-review after Hadi 16:42 Noema stopped, Ravi runs all reviews: allow Ravi non-maker fallback stamps", "evidence": "TestB 1642 lane_wake exit4, 4 noema SUBMITTED awaiting own-side, 3 ravi IN_REVIEW awaiting other side", "concept": "C188", "ts": "2026-12-19T21:45:08Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T21:45:25Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-19T21:45:27Z"}
+{"ev": "add", "id": "A-1483", "job": "sz-noema-liaison", "kind": "WORKER", "resp": "communication", "what": "main take over n-3212 Ravi-side (Noema stopped 16:42): fix shared skill_pin_errs pin-equality major + rule39 minors with plants/mirror_check, DONE-stamp REG21/22-ravi on n-3211 cross-PASS, cross-review REG21/22-noema + REG47/20 with non-maker Ravi reviewers; decide pause Noema liaison/minute checks + formal-share Hadi16:42 or mark dormant", "evidence": "n-3212 unnamed in r-2550/r-2551; Hadi16:42 UNSHARED 8bf4f3ca but r-2551 handover; demand317 ready0/0 running0/0 review4/4 stars58 queue19", "concept": "C266", "ts": "2026-12-19T21:46:31Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T21:46:42Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T21:46:42Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T21:46:43Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T21:46:44Z"}
