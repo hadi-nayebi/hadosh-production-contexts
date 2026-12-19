@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "ENG-review-11302250",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U13S4-noema-REG25.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-CONTEXT-U13S4-noema-REG25",
+  "enqueued_at": 1797679822.9785237
+ },
+ {
+  "job_id": "TLDR-0629",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0629.md",
+   "hq/lane_wakeup/Context/20261219-0629.session.log",
+   "hq/lane_wakeup/TestB/20261219-0628-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0628-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 71,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 0628 blocked"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0629 cross-review REG24 evidence",
+  "enqueued_at": 1797679823.8943844
+ },
+ {
+  "job_id": "ENG-review-11305071",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U13S2-noema-REG24.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-CONTEXT-U13S2-noema-REG24",
+  "enqueued_at": 1797679850.6792908
+ }
+]

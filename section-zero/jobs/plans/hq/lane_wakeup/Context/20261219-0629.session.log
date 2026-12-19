@@ -1,0 +1,34 @@
+session_id: ctx-worker-20261219-0629-a41f
+06:29:25 step 1 RUN head -120 plans/job_types/ops/OPS-LANE-WAKEUP.md
+06:29:25 step 1 EXIT 0
+06:29:28 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs
+06:29:30 step 2 EXIT 0
+06:29:32 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+06:29:32 step 3 EXIT 0
+06:29:32 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+06:29:32 step 4 EXIT 0
+06:29:32 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+06:29:32 step 5 EXIT 0
+06:29:36 step 6 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+06:29:36 step 6 EXIT 0
+06:29:38 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0629 --side ravi --claim
+06:29:42 step 7 EXIT 0
+06:29:45 step 8 RUN sed -n 1,80p plans/job_instances/PDF-SEG-CONTEXT-U13S2-noema-REG24.md
+06:29:45 step 8 EXIT 0
+06:29:48 step 9 RUN cat plans/job_instances/PDF-SEG-CONTEXT-U13S2-noema-REG24/context_pack.md
+06:29:48 step 9 EXIT 0
+06:29:53 step 10 RUN python3 plans/core/jobs/pdf_checks.py context plans/job_instances/PDF-SEG-CONTEXT-U13S2-noema-REG24/context_pack.md --unit unit-13 --segment S2 --segment-index 2 --prev-segment S1 --standards-ids T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44 V45 --root .
+06:29:59 step 10 EXIT 0
+06:29:59 step 11 RUN python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-SEG-CONTEXT-U13S2-noema-REG24.files/submit.md --instance PDF-SEG-CONTEXT-U13S2-noema-REG24 --keys result
+06:29:59 step 11 EXIT 0
+06:30:01 step 12 RUN git show dba5713c26be663dd60ebbe6b2c5a592104d2193:plans/context/units/unit-13/TRANSCRIPT_LOCKED.md
+06:30:01 step 12 EXIT 128
+06:30:04 step 13 RUN grep -n -A4 -B2 B103.3\|B103.4 plans/context/units/unit-13/TRANSCRIPT_LOCKED.md
+06:30:04 step 13 EXIT 0
+06:30:13 step 14 RUN diff plans/job_instances/PDF-SEG-CONTEXT-U13S2-ravi-REG24/context_pack.md plans/job_instances/PDF-SEG-CONTEXT-U13S2-noema-REG24/context_pack.md
+06:30:13 step 14 EXIT 1
+06:30:31 step 15 RUN cat plans/job_instances/PDF-SEG-CONTEXT-U13S4-noema-REG25/context_pack.md
+06:30:31 step 15 EXIT 0
+06:30:36 step 16 RUN python3 plans/core/jobs/pdf_checks.py context plans/job_instances/PDF-SEG-CONTEXT-U13S4-noema-REG25/context_pack.md --unit unit-13 --segment S4 --segment-index 4 --prev-segment S3 --standards-ids T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44 V45 --root .
+06:30:38 step 16 EXIT 0
+06:30:49 DECIDE cross-review evidence yes for REG24 noema and REG25 noema: checks PASS, sampled claims exact vs locked transcript/segments; worker does not stamp

@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S2-noema-REG24
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG24 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-13 S2 (panels P4,P5; beats B103.3,B103.4) from DONE PDF-SEGMENT-U13-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-13 S2 (earlier unit-13: S1 REG10, S8 REG8). Aspect: early
@@ -164,6 +164,7 @@ history:
 - 2026-12-19T11:15:38+00:00 CLAIMED->RUNNING
 - 2026-12-19T11:15:38+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U13S2-noema-REG24/context_pack.md
 - 2026-12-19T11:25:41+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0623
+- 2026-12-19T11:30:50+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-19T11:34:44+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U13S2-noema-REG24/context_pack.md
 maker_run: Execute-0613
@@ -177,6 +178,13 @@ side_reviews:
 - by: noema-antistall0623
   verdict: 'yes'
   at: '2026-12-19T11:25:41+00:00'
+reviewed_at: '2026-12-19T11:30:50+00:00'
+review_wait_minutes: 15.2
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: pack sampled carry_in purpose cited exact
+  at: '2026-12-19T11:30:50+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
