@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "TLDR-2247",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-2247-resp.md",
+   "hq/lane_wakeup/Context/20261218-2247-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2247",
+  "enqueued_at": 1797652438.5272048
+ },
+ {
+  "job_id": "TLDR-B2250",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-2250.md",
+   "hq/lane_wakeup/TestB/20261218-2250.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2250 picked none eighteenth wake, mint ask A-1094",
+  "enqueued_at": 1797652440.6335883
+ },
+ {
+  "job_id": "TLDR-2251",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-2250-resp.md",
+   "hq/lane_wakeup/TestB/20261218-2250-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2250 accept",
+  "enqueued_at": 1797652494.3289843
+ },
+ {
+  "job_id": "TLDR-P2253",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-2253.md",
+   "hq/lane_wakeup/Production/20261218-2253.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 2253 picked none caught up U8v5 55",
+  "enqueued_at": 1797652516.561252
+ },
+ {
+  "job_id": "SWEEP-2256",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-2253__context__2253.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

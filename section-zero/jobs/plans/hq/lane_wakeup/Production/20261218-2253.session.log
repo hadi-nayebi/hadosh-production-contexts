@@ -1,0 +1,13 @@
+session_id: prod-worker-20261218-2253-b71c
+22:52:09 step 1 RUN ls + read OPS-LANE-WAKEUP + git fetch muse/sz-jobs
+22:52:21 step 1 EXIT 0 fetch d4b1e53ac1; type v15 read
+22:52:30 step 2 RUN asks seen/open/lens + read 2248 wake/resp
+22:52:32 step 2 EXIT 0 seen/open/lens 0; 2248 resp exit: none; lens growth; open asks truncated in tool, count via prior 191
+22:53:15 step 3 RUN check U6/U7/U8 STATUS/PDFs/score-v5
+22:53:15 step 3 EXIT 0 U6 v7 PDF 22:49 STATUS v6; U7 v4 Hadi80; U8 score-v5 55/100, build6.py 22:50 v6 in progress
+22:53:29 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2253 --side ravi --run-kind production --claim
+22:54:10 step 4 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110; running own none
+22:54:46 step 5 RUN production census + U6/U7/U8 pdf listing
+22:54:46 step 5 EXIT 0 production DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted0 live0; U8 score-v5 55/100
+DECIDE picked none caught up, no MINT ask; capacity to graduation/direct PDF (A-1007)
+22:55:12 step 6 RUN jobcommit TLDR-P2253

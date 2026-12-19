@@ -1,0 +1,18 @@
+session_id: testb-worker-20261218-2250-111994-1797652269
+22:51:19 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; git fetch in repo
+22:51:20 step 1 EXIT 0 read wakeup type
+22:51:33 step 2 RUN cat previous TLDR/resp; git fetch repo
+22:51:33 step 2 EXIT 0 previous pair read
+22:51:54 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2250 --side ravi --claim
+22:52:21 step 3 EXIT 3 lane_wake claim
+22:52:34 step 4 RUN census lifecycles + asks seen/open/lens
+22:52:37 step 4 EXIT 0 census+asks
+22:52:51 step 5 RUN grep lifecycle census + asks open count
+22:52:53 step 5 EXIT 0 census grep
+22:53:09 step 6 RUN asks.py add MINT picked-none
+22:53:09 step 6 EXIT 0 ask added
+22:53:24 step 7 RUN write TLDR 20261218-2250.md
+DECIDE picked none exit3, no owed reviews in census, mint ask A-1094
+22:53:58 step 7 EXIT 0 TLDR written
+22:53:58 step 8 RUN python3 plans/context/jobcommit.py TLDR-B2250 TestB-2250-picked-none --files TLDR session-log asks
+22:54:00 step 8 EXIT 0 jobcommit queued TLDR-B2250
