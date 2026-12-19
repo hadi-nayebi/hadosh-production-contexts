@@ -1,0 +1,5 @@
+session_id: worker-execute-20261219-0152-df296417
+RUN sync.py prev c42ce436657c -> head df296417bac2 exit 0, quota 4808/5000, 3 commits 22 files zero job_instances, sync5 5/5, TLDR@v12 RESPOND@v16
+DECIDE picked none: no CLAIMABLE side:noema, demand complete lanes starved r-2413, minting forbidden for lane
+DECIDE batcher rule: prepare locally queued TLDR-0152, no remote push, no approval card
+RUN write WAKEUP+session log+manifest locally exit 0

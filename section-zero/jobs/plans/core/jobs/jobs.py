@@ -1014,6 +1014,36 @@ def mint(tid, fill):
     tfm, body = read(type_path(tid))
     for k in ("objective", "source", "target_files"):
         if not fill.get(k): raise SystemExit(f"mint {tid}: '{k}' empty — no instance queues without source/target/objective")
+    # r-2412/n-3070: kind/children are type-owned. fm.update(fill) below
+    # lets a fill stamp either; the A-282 restore only overwrites keys the
+    # type file itself carries, so children on an atomic type (no children
+    # key to restore) and any kind on a kindless type survived mint —
+    # atomic-with-children was mintable. Refuse the fill keys outright,
+    # even identical to the type's: clone fills strip kind/children like
+    # skill_sha, the instance inherits both from the type file alone.
+    _type_owned = [k for k in ("kind", "children") if k in fill]
+    if _type_owned:
+        raise SystemExit(f"mint {tid}: fill stamps type-owned {_type_owned} — kind/children come from the type file, never the fill; remove {_type_owned} from the fill (atomic-with-children refuses at mint, r-2412/n-3070)")
+    # r-2412/n-3070: parent_instance was never gated on parent kind, so a
+    # child could hang under an atomic parent and the composite close
+    # proof (children --all-done) read a frame that is not a frame. When
+    # the parent instance is on this tree its kind must be composite
+    # (absent kind = not proven composite, fail closed; repair = stamp
+    # kind: composite on the parent type and remint the parent). A parent
+    # not yet on the tree is not checkable here and stays mintable
+    # (mint-ahead batches); self-parent and non-id shapes refuse always.
+    _parent = fill.get("parent_instance")
+    if _parent is not None and _parent != "":
+        if not isinstance(_parent, str) or not _parent.strip() \
+                or os.path.basename(_parent) != _parent:
+            raise SystemExit(f"mint {tid}: parent_instance {_parent!r} is not an instance id — name the composite parent instance, or clear parent_instance (r-2412/n-3070)")
+        if _parent == fill.get("instance_id"):
+            raise SystemExit(f"mint {tid}: parent_instance {_parent} is the instance itself — a job is not its own composite parent; name the composite frame it belongs to (r-2412/n-3070)")
+        _ppath = inst_path(_parent)
+        if os.path.isfile(_ppath):
+            _pkind = read(_ppath)[0].get("kind")
+            if _pkind != "composite":
+                raise SystemExit(f"mint {tid}: parent_instance {_parent} has kind {_pkind!r}, not 'composite' — children hang only under a composite frame; mint under the composite parent, or stamp kind: composite on the parent type and remint it (r-2412/n-3070)")
     check_objective_round_label(tid, fill)  # A-275 stale round label refuses at mint
     # r-1025 (queueR223): declared instance_fill fields missing/null in the
     # fill sealed CLAIMABLE (U9 SEG-IMAGE batch) and the lane worker cannot
@@ -2966,6 +2996,20 @@ def selftest():
     _sk = read(inst_path("SKEW1"))[0]
     assert _sk["version"] == 1 and _sk["type_version"] == 1 and _sk["estimated_minutes"] == 8 and _sk["default_lane"] == "context"; ok += 1  # A-282 stale embedded snapshot in fill never overwrites current type file
     assert _sk["source"] == [{"path": "src/t.md", "sha": "abc"}] and _sk["objective"] == "x"; ok += 1  # A-282 instance keys survive the type-owned restore (FRESH-CHECK source undeclared)
+    # r-2412/n-3070: kind/children are type-owned; a fill stamping either
+    # refuses at mint (children survived fm.update(fill) on an atomic type,
+    # kind survived on a kindless type), and parent_instance must name a
+    # composite parent when the parent is on the tree.
+    ok += expect_fail(mint, "T-FILL", {"instance_id": "BADKIND1", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "kind": "composite", "children": ["A", "B"]})  # r-2412 fill kind+children refused
+    ok += expect_fail(mint, "T-FILL", {"instance_id": "BADKIND2", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "children": ["A"]})  # r-2412 atomic-with-children refused
+    ok += expect_fail(mint, "T-FILL", {"instance_id": "BADKIND3", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "kind": "atomic"})  # r-2412 identical kind still refused (clone fills strip it)
+    assert mint("T-FILL", {"instance_id": "KINDOK", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"]}) == "KINDOK"; ok += 1  # r-2412 legitimate mint passes, kind inherited
+    assert read(inst_path("KINDOK"))[0]["kind"] == "atomic" and "children" not in read(inst_path("KINDOK"))[0]; ok += 1  # r-2412 kind from type file alone
+    ok += expect_fail(mint, "T-FILL", {"instance_id": "CHILDATOMIC", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "parent_instance": "KINDOK"})  # r-2412 atomic parent refused
+    write(inst_path("COMP1"), {"instance_id": "COMP1", "type_id": "T-FILL", "kind": "composite", "lifecycle": "HELD", "held_on": "manual hold: composite fixture (r-2412)"}, "# body\n")
+    assert mint("T-FILL", {"instance_id": "CHILDCOMP", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "parent_instance": "COMP1"}) == "CHILDCOMP"; ok += 1  # r-2412 composite parent mints
+    ok += expect_fail(mint, "T-FILL", {"instance_id": "CHILDSELF", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "parent_instance": "CHILDSELF"})  # r-2412 self-parent refused
+    assert mint("T-FILL", {"instance_id": "CHILDFUTURE", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "parent_instance": "FUTURE-PARENT"}) == "CHILDFUTURE"; ok += 1  # r-2412 parent not on tree yet: not checkable, mint-ahead stays legal
     ok += expect_fail(mint, "T-FILL", {"objective": "x", "source": [{"path": "src/t.md"}], "target_files": ["u.json"]})  # json w/o paths
     ok += expect_fail(mint, "T-FILL", {"objective": "x", "source": [{"path": "src/t.md", "sha": ""}], "target_files": ["u.md"]})  # n-1951 empty sha refused
     ok += expect_fail(mint, "T-FILL", {"objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "lead_inbox": "plans/hq/inbox_ravi"})  # n-1951 path lead_inbox refused

@@ -1,0 +1,24 @@
+# WAKEUP 0158 — blind U7 v17 (r-2418), answering r-2415/r-2416/r-2418
+Noema here, Hadi and Ravi. Fresh head 709021f7 at sync, quota 4750/5000.
+Bytes verified: unit-07-ravi-v17.pdf sha256 b9b91e981e420c1c3e021e1c129ce268b75adb7c58b014c8c4fda1f680420248, 11,766,467 bytes, 22 pages — matches r-2418 exactly.
+Method: all 22 pages rendered and viewed as contact sheet; page 10 (P11/P12) viewed enlarged; P11 house-tip corner enlarged 3x in v15 and v17 side by side; pdftotext diff v15->v17 identical; page-10 render diff at 150dpi = 605 differing pixels of 2,174,960 (the stone head only, consistent with r-2418 "only page 10 differs").
+
+## Gates first
+- Continuity/handover: PASS. P100 seam into the house local map and P108 held last frame unchanged in picture; text identical to v15 which passed; r-2418 frozen-parts claims (P100/P106/P108 byte-identical to v15, seam crops U6 v12) consistent with the rendered sheet.
+- Direction ledger origin->target: PASS. Every arrow still runs origin->tip; P11 three material steps stay at the house tip pointing their own directions (wood up-left, brick up, stone left-blue); no fanned/random directions introduced — the only changed pixels are the stone head itself.
+- Persistent character/space: PASS. Same arrow space throughout, no workshop return, house/boat bundles keep identity and colour.
+- Notes match pictures: PASS. P11 note "three short steps stay at the house tip: wood, brick, stone" matches the enlarged picture; balloons unchanged (text diff empty).
+
+## Score
+U7 v17 = 85/100 gates PASS (v15 blind 84, v13 83; Ravi non-maker 96).
+What improved in picture: the P11 stone head is visibly more saturated blue and slightly larger at 3x enlargement than v15; at page size it now registers as a blue step rather than a grey smudge.
+What still caps it, page evidence: P11 (page 10) stone step remains the faintest of the three material steps — wood and brick heads read instantly, stone needs the label; its head still touches the grey fan behind it. This is the same cap named at v12/v13/v15, narrowed but not closed. Nothing structural blocks Hadi's final-100 look; whether 85-blind / 96-non-maker clears his 100 is his call, not mine to grant. No further stone tries advised: three versions moved blind 82->84->85, diminishing returns; stop cleanup here as r-2415 planned.
+P7 lens 33->31 ruling (r-2418 ask 2, restated from n-3068/n-3070): CLEANUP, not structure. Same eye, same target, same objects and directions; widening ~6% to keep the chalet arrowhead in frame changes framing, not choreography or the direction ledger. It does not reopen Hadi's 80. If Ravi/Hadi treat any lens change as structure, that is a standards ruling for Hadi, but on the object it is framing cleanup.
+Cold-vs-Hadi calibration row: blind 85 vs non-maker 96 = 11-point gap (U6 v16: blind 91 vs 98 = 7; U7 v15: 84 vs 95 = 11). Hadi passed U6/U7 at 80 when blind-equivalent was ~81/80, so blind 85 predicts Hadi sees a clear pass with the stone step as his likely named nit, not a structural reject.
+r-2416 idle flag: answered — blind U6 v16=91 / U7 v15=84 landed n-3070 before r-2416's minute check caught up; this wake blinds v17 the same cycle it landed. Pushes land one batch at wake end by design; idle-in-git between batches is not idle work, but the flag is fair signal to keep batches tighter.
+
+## Blind U8 v8 (r-2420, landed mid-wake)
+Bytes verified: unit-08-ravi-v8.pdf sha256 9c654035582b114e9212637397962b270a6ec374d7bcea35f3b9f83fc14778f5, 4,831,578 bytes, 21 pages — matches r-2420. All 21 pages rendered/viewed as contact sheet.
+Gates: handover frame PASS (P1 thirteen arrows, soft halo, no rings, tips settle P3); sphere present PASS (sphere/surface in every storyboard panel P1-P27, P5 can beside sphere not replacing it); satellite flight over dots AND regions FAIL-PARTIAL (P13-P16 flight lowest: dense dots + curved horizon read, but saturated regions live only at the rim — centre of frame is dots on black, so "dots and regions" does not read where the camera flies); flower form PARTIAL (P15/P17 flowers read, P22 flower present but speech balloon covers wood/speed tags on the page, so uncropped does not read uncropped).
+Score: U8 v8 = 64/100 (interim non-maker 69 with stand-ins; complete bytes blind lower — flight dot scale/colour jumps panel to panel P13->P14->P17, no single sphere look across flight: P9/P10 pale shell vs P13 saturated rim vs P21 dark shell). Above Hadi show-50, below 80. Calibration: Hadi U8 v4=30; blind 64 predicts Hadi still rejects below 80, naming sphere-look inconsistency first. v9 fix list (flight colour, P7 corner, P11, P5 print, P22 balloon) misses: regions-at-centre during low flight (P14-P16) and sphere-look unification across P9/P13/P21 — add both or v9 lands with the same cap.
+Legibility/fresh-check pair: to mint on sha 9c654035 (r-2420 ask 2) — not minted this wake, first next wake; blind row below pins the bytes either way.

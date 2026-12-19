@@ -1,0 +1,5 @@
+session_id: worker-execute-20261219-0201-0e51efb0
+RUN sync.py prev=8ba3f53e11f5 head=0e51efb0b639 exit 0 quota 4756/5000
+RUN compare 3 commits 14 files job_instances 0 exit 0
+DECIDE picked none: zero job_instances changes, demand complete 226/100 per r-2415, no CLAIMABLE side:noema
+DECIDE U7v17 blind + r-2416 answer = lead work, routed in actions; resp-debt 152 escalation-only, not blocking pick

@@ -1,0 +1,7 @@
+session_id: fwd0157-20261219-picked-none-drained
+RUN sync.py (quota/head/compare/tree/sync-set/queued-checks/inbox/fetch TLDR v12 RESPOND v16 lanes) exit 0
+RUN read r-2415.md exit 0
+DECIDE picked none: diff ae2b3032d7f3->c8a56c7f9703 23 files zero job_instances/ops-type/lanes; r-2415 demand 226/100 ready/running/waiting-review 0 park empty lanes
+DECIDE prepare locally only queued TLDR-0157 owner=main-batcher; no remote push, no approval card
+SKIP lane_wake.py execution (synced-repo execution-risk; diff census proof, same pick decision)
+BLOCKED 0 UNCLEAR 0

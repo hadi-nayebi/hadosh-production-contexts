@@ -1,0 +1,7 @@
+session_id: learning-0147-worker-c42ce436
+RUN sync exit 0 (head c42ce436657c06ee9de139a79ebf84810075c571, quota 4831/5000, tree 55314 paths truncated=False, OPS-LANE-TLDR v12, OPS-LANE-RESPOND v16, lanes.noema.yaml v1 Learning=condenser, learning wakes 128 resps 78 unclosed 50 latest landed 0117, 0057+0127+0137 queued not in git, condenser_named [], sync-set all present)
+RUN audit exit 0 (r-2410..r-2414 present, blind_scores.jsonl 200 12 rows thru U6v15=90/U7v13=83, U6v16/U7v15 asks supersede, Noema lane unclosed 147+140+44+50=381, PIPELINE stale 586 min)
+DECIDE picked none: no CLAIMABLE side:noema condenser instance; never mint, never side:ravi
+DECIDE bounded audit unit: blind ledger closed since 0137 + moving-target fourth cycle ledger-visible + resp-debt accelerating +15/10min
+DECIDE commit queued TLDR-0147 for main batcher per BATCHER RULE; no remote write attempted
+SKIP lane_wake.py --claim: full-tree census condenser [] proves picker would return none; claim nothing

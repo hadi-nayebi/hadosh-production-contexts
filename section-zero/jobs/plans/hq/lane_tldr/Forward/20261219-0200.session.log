@@ -1,0 +1,6 @@
+session_id: fwd0200-20261219-picked-none-drained
+RUN sync.py exit 0 head 0e51efb0b6391fe3917e5dacc71b0f267b3d66fc quota 4756/5000 tree 55376 not truncated, compare ahead 38 from 6c89f913307f, sync set present
+RUN fetch2.py exit 0 r-2416 n-3070 blind/U1-U5 main work, PDF-LEGIBILITY-U7-ravi-PROD side ravi reviewer INVALIDATED, -R side ravi reviewer DONE
+DECIDE picked none: CLAIMABLE side:noema builder 0 stands, lane_wake.py not executed synced-repo execution-risk, diff proof instead
+DECIDE queued TLDR-0200 local only per batcher rule, owner main-batcher, no remote push
+SKIP claim/seal: nothing claimable
