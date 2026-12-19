@@ -8987,3 +8987,10 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T17:01:09Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T17:01:59Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T17:01:59Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T17:02:05Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T17:02:05Z"}
+{"ev": "add", "id": "A-1410", "job": "sz-prod-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "record critique pass2 (non-minting side) on PDF-SEG-CONTEXT U7S2 REG41 pair so pair can go CLAIMABLE", "evidence": "Production 1200 lane_wake exit3 NONE claimable; REG41 pair PENDING minted_by ravi pass1 clean, pass2 owed noema per critique note, production DONE267 HELD37 0 open", "concept": "C312", "ts": "2026-12-19T17:02:09Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T17:03:32Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T17:03:32Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T17:03:39Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-19T17:03:39Z"}

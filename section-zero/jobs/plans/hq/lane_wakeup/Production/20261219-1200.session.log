@@ -1,0 +1,19 @@
+session_id: prod-worker-20261219-1200-8c41
+12:00:41 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + previous 1156 pair
+12:00:41 step 1 EXIT 0 fresh head 161494734a3c; 1156 picked none, resp exit: none
+12:00:51 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+12:00:51 step 2 EXIT 0 seen 
+12:01:00 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+12:01:00 step 3 EXIT 0 open_lines=204
+12:01:09 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+12:01:09 step 4 EXIT 0 truth 
+12:01:20 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1200 --side ravi --run-kind production --claim
+12:01:24 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=5 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+12:01:36 step 6 RUN census production lifecycle + open instances from plans/job_instances front matter
+12:01:36 step 6 EXIT 0 production {'CANCELLED': 5, 'HELD': 37, 'INVALIDATED': 11, 'DONE': 267, 'REJECTED': 5} open_total 5 
+12:01:58 step 7 RUN grep REG41 asks + PIPELINE generated stamp check
+12:01:58 step 7 EXIT 0 REG41 not in open asks; census raw-verified
+12:02:09 step 8 RUN python3 plans/hq/asks.py add REG41 pass2
+12:02:09 step 8 EXIT 0 A-1410 
+12:02:51 DECIDE picked none exit3 is caught-up not mint fault except A-1372; REG41 pass2 is new ask A-1410
+12:02:51 step 9 RUN python3 plans/context/jobcommit.py TLDR-P1200 Production-1200-picked-none --files plans/hq/lane_wakeup/Production/20261219-1200.md plans/hq/lane_wakeup/Production/20261219-1200.session.log plans/hq/asks.jsonl --author ravi

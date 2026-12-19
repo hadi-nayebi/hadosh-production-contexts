@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1113-1219",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/76459.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-19 12:32 EST",
+  "enqueued_at": 1797699775.0486844
+ },
+ {
+  "job_id": "TLDR-P1200",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1200.md",
+   "hq/lane_wakeup/Production/20261219-1200.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1200 picked none caught up REG41 pass2 ask",
+  "enqueued_at": 1797699777.5357003
+ },
+ {
+  "job_id": "TLDR-1201",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-1201.md",
+   "hq/lane_wakeup/Context/20261219-1201.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 1201 wakeup picked none REG40 REG41 pass2 owed",
+  "enqueued_at": 1797699809.9680233
+ }
+]

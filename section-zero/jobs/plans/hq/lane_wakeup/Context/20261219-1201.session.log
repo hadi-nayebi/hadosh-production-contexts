@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261219-1201-54946
+12:01:52 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+12:01:56 step 1 EXIT 0 fetch done see scratch
+12:02:05 step 2 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+12:02:05 step 2 EXIT 0 asks done
+12:02:20 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1201 --side ravi --claim
+12:02:27 step 3 EXIT 4 lane_wake done
+12:02:38 step 4 RUN census REG40 REG41 REG39-R pusher prev-resp
+12:02:38 step 4 EXIT 0 census done
+12:03:12 DECIDE picked-none mint/approval starvation, A-1405 repeated no new ask
+12:03:27 step 5 RUN jobcommit TLDR-1201
+12:03:30 step 5 EXIT 0 queued TLDR-1201
