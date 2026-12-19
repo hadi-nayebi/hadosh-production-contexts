@@ -7714,3 +7714,13 @@
 {"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T09:14:55Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-19T09:14:56Z"}
 {"ev": "add", "id": "A-1201", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main cite post-delivery r-note naming DASHBOARD 04:04/U8v12-shown decision", "evidence": "dashboard delivery 04:04 U8v12 shown voice04:06 no response block seen; r-2437..r-2440 sent, none names dashboard; n-3080..n-3083 answered by name; noema waiting-review4 side-stamp gated; queue0", "concept": "C266", "ts": "2026-12-19T09:15:14Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T09:16:32Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-19T09:16:33Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T09:16:44Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-19T09:16:45Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T09:17:36Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T09:17:37Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T09:17:39Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T09:17:40Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T09:18:09Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T09:18:09Z"}
