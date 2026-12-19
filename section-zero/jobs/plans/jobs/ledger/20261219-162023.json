@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "LIAISON-1613",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261219-1617-2__liaison__1617.md",
+   "hq/team_ravi/liaison-20261219-1617__liaison__1617.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 1613 n-3205..3207 brief ask A-1477",
+  "enqueued_at": 1797715089.6093078
+ },
+ {
+  "job_id": "TLDR-1554c",
+  "author": "ravi",
+  "files": [
+   "core/jobs/commit_check.py"
+  ],
+  "deletes": [],
+  "lines_added": 82,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "rules 40/41 gates: SUBMITTED/DONE target-existence (n-3203 phantom REG20) + CLAIMABLE skill_sha pin vs pair (n-3204 REG47), shared batch_gate/commit_check, jobcommit mirror, planted tests",
+  "enqueued_at": 1797715113.614779
+ },
+ {
+  "job_id": "TLDR-P1617",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1617.md",
+   "hq/lane_wakeup/Production/20261219-1617.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1617 picked none caught up",
+  "enqueued_at": 1797715137.8991203
+ },
+ {
+  "job_id": "SWEEP-1620",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1614-resp.md",
+   "hq/team_ravi/production-20261219-1616__production__1616.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

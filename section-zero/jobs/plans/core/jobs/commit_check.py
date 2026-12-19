@@ -154,6 +154,47 @@ def check(files, msg, before, after, now, types_dir=TYPES):
             errs.append(f"trailer Lifecycle {tr['Lifecycle']} != job file {sb}")
         if sa == "BLOCKED" and sb == "HELD" and tr.get("Lifecycle") != "HELD":
             errs.append("held seal: BLOCKED->HELD requires trailer Lifecycle: HELD")
+        # Rule 40/41 shared with batch_gate (n-3203 phantom submit,
+        # n-3204 REG47 skill pin): these bind regardless of git_schema
+        # kind -- the submit target check below only ran when a schema
+        # existed for the kind, and DONE never checked targets at all,
+        # so REG20-ravi sealed SUBMITTED over 404 draft/briefs/submit.
+        if sb in ("SUBMITTED", "DONE") and sa != sb:
+            cond = {c.get("path") for c in b.get("conditional_targets") or []
+                    if isinstance(c, dict)}
+            named = [t for t in b.get("target_files") or []
+                     if isinstance(t, str) and t not in cond]
+            if isinstance(b.get("seal_output"), str) \
+                    and b["seal_output"].startswith(("plans/", "section-zero/")) \
+                    and b["seal_output"] not in named \
+                    and b["seal_output"] not in cond:
+                named.append(b["seal_output"])
+            for t in named:
+                rel = t[len("plans/"):] if t.startswith("plans/") else t
+                if t in files or rel in files:
+                    continue
+                if os.path.exists(os.path.join(after, t)) \
+                        or os.path.exists(os.path.join(after, rel)):
+                    continue
+                errs.append(f"phantom submit (rule 40): {jf} -> {sb} but "
+                            f"target {t} absent from commit and after "
+                            f"tree (land the real output or do not seal)")
+        if sb == "CLAIMABLE" and sa != "CLAIMABLE":
+            pin = str(b.get("skill_sha") or "").strip().strip("'\"")
+            m = re.search(r"-(ravi|noema)-", jf)
+            if pin in ("", "-") and m:
+                pair = (jf[:m.start()] + "-"
+                        + ("noema" if m.group(1) == "ravi" else "ravi")
+                        + "-" + jf[m.end():])
+                for cand in (pair, os.path.join("plans", pair)):
+                    pfm = fm_of(os.path.join(after, cand))
+                    ppin = str(pfm.get("skill_sha") or "").strip().strip("'\"")
+                    if ppin and ppin != "-":
+                        errs.append(f"CLAIMABLE skill pin missing (rule 41): "
+                                    f"{jf} skill_sha empty/'-' while pair "
+                                    f"{pair} carries {ppin[:12]} (pin both "
+                                    f"copies at mint, D19)")
+                        break
         k = kind_of(sa, sb); sch = schema_for(b.get("type_id", ""), types_dir).get(k) or {}
         if k == "other" or not sch: continue
         targets = set(b.get("target_files") or [])
@@ -373,7 +414,47 @@ def selftest():
         assert check([rd], "x", B, A, now, T) == []; ok += 1  # gate-invalid resp may be corrected once
         os.remove(os.path.join(A, rd))
         assert any("resp_create_only" in x for x in check([rd], "x", B, A, now, T)); ok += 1  # deletion refused
-        print(f"commit_check selftest PASS {ok}/37")
+        # Rules 40/41 (n-3203/n-3204): phantom submit + CLAIMABLE pin.
+        # REG20-ravi shape: instance .md only, named targets absent.
+        def raw_job(d, name, fm):
+            os.makedirs(os.path.join(d, "job_instances"), exist_ok=True)
+            open(os.path.join(d, "job_instances", name), "w").write(
+                "---\n" + yaml.safe_dump(fm) + "---\n")
+        shutil.rmtree(B, True); shutil.rmtree(A, True)
+        _reg = {"type_id": "PDF-SEG-DRAFT",
+                "instance_id": "PDF-SEG-DRAFT-U6S4-ravi-REG20",
+                "target_files": ["plans/job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/draft.json",
+                                 "plans/job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20.files/submit.md"],
+                "seal_output": "plans/job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/draft.json"}
+        raw_job(B, "PDF-SEG-DRAFT-U6S4-ravi-REG20.md", {**_reg, "lifecycle": "RUNNING"})
+        raw_job(A, "PDF-SEG-DRAFT-U6S4-ravi-REG20.md", {**_reg, "lifecycle": "SUBMITTED"})
+        _jf = "job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20.md"
+        assert any("phantom submit (rule 40)" in x and "draft.json" in x
+                   for x in check([_jf], "x", B, A, now, T)); ok += 1
+        raw_job(B, "PDF-SEG-DRAFT-U6S4-ravi-REG20.md", {**_reg, "lifecycle": "IN_REVIEW"})
+        raw_job(A, "PDF-SEG-DRAFT-U6S4-ravi-REG20.md", {**_reg, "lifecycle": "DONE"})
+        assert any("phantom submit (rule 40)" in x
+                   for x in check([_jf], "x", B, A, now, T)); ok += 1  # DONE over 404
+        os.makedirs(os.path.join(A, "job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20"), exist_ok=True)
+        os.makedirs(os.path.join(A, "job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20.files"), exist_ok=True)
+        open(os.path.join(A, "job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/draft.json"), "w").write("{}")
+        open(os.path.join(A, "job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20.files/submit.md"), "w").write("result: x")
+        assert not any("rule 40" in x for x in check([_jf], "x", B, A, now, T)); ok += 1
+        # REG47 front matter: noema CLAIMABLE skill_sha '-', ravi pinned.
+        shutil.rmtree(B, True); shutil.rmtree(A, True)
+        _pin = "80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4"
+        raw_job(B, "PDF-SEG-CONTEXT-U8S4-noema-REG47.md",
+                {"type_id": "PDF-SEG-CONTEXT", "lifecycle": "PENDING", "skill_sha": "-"})
+        raw_job(A, "PDF-SEG-CONTEXT-U8S4-noema-REG47.md",
+                {"type_id": "PDF-SEG-CONTEXT", "lifecycle": "CLAIMABLE", "skill_sha": "-"})
+        raw_job(A, "PDF-SEG-CONTEXT-U8S4-ravi-REG47.md",
+                {"type_id": "PDF-SEG-CONTEXT", "lifecycle": "CLAIMABLE", "skill_sha": _pin})
+        _nf = "job_instances/PDF-SEG-CONTEXT-U8S4-noema-REG47.md"
+        assert any("rule 41" in x for x in check([_nf], "x", B, A, now, T)); ok += 1
+        raw_job(A, "PDF-SEG-CONTEXT-U8S4-noema-REG47.md",
+                {"type_id": "PDF-SEG-CONTEXT", "lifecycle": "CLAIMABLE", "skill_sha": _pin})
+        assert not any("rule 41" in x for x in check([_nf], "x", B, A, now, T)); ok += 1
+        print(f"commit_check selftest PASS {ok}/42")
     finally:
         shutil.rmtree(td, True)
 
