@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261219-0144-17e99aaf
+01:45:15 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit=$?; git rev-parse --short FETCH_HEAD
+01:45:17 step 1 EXIT 0 59e1fcfc07
+01:45:22 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0144 --side ravi --claim
+01:45:33 step 2 EXIT 3 NONE claimable.
+01:45:40 step 3 RUN grep -h '^lifecycle:' plans/job_instances/*.md 2>/dev/null | sort | uniq -c | sort -rn; echo total=$(ls plans/job_instances/*.md | wc -l)
+01:45:40 step 3 EXIT 0 total=1157
+01:45:54 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr | head -c 3000; echo; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+01:45:54 step 4 EXIT 0 BrokenPipeError: [Errno 32] Broken pipe
+01:46:06 step 5 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx0144_open.txt; wc -l ~/workspace/scratch/ctx0144_open.txt; grep -c REPEATED ~/workspace/scratch/ctx0144_open.txt; head -1 ~/workspace/scratch/ctx0144_open.txt | cut -c1-120; grep -E 'A-1069|A-1105' ~/workspace/scratch/ctx0144_open.txt | cut -c1-200
+01:46:06 step 5 EXIT 0 🔴 REPEATED A-1105 MINT · Mint Context-lane claimable work: lane_wake exit 3 NONE claimable at 2319, resp-debt debt=7 · evidence: Context 2319 lane_wake exit 3 NONE claimable, ESCAL
+01:46:47 DECIDE picked none mint fault: lane_wake exit3, census zero active, no reviews owed; resp-debt 0138 to agent
+01:46:47 step 6 RUN write TLDR 20261219-0144.md
+01:46:47 step 6 EXIT 0 TLDR written
+01:46:55 step 7 RUN python3 plans/context/jobcommit.py TLDR-0144 'Context wakeup 0144 picked none mint fault resp-debt 0138' --files plans/hq/lane_wakeup/Context/20261219-0144.md plans/hq/lane_wakeup/Context/20261219-0144.session.log --author ravi
+01:46:55 step 7 EXIT 0 2026-12-19 01:46:55 QUEUED TLDR-0144 catalog/done (rowless): Context wakeup 0144 picked none mint fault resp-debt 0138 (2 files, depth 1)
