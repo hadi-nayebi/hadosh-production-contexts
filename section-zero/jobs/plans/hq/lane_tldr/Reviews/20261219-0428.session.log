@@ -1,0 +1,9 @@
+session_id: Reviews-0428
+RUN sync head feb8da987c704fe6698c16b596f9eb281711d6fa rate remaining 4335 exit 0
+RUN tree recursive 57059 entries truncated false exit 0
+RUN diff vs wake0418 tree changed 69, instances changed 3 exit 0
+RUN fetch 17 blobs diff-first (types v12/v16, lanes, lane_wake, jobs, history, production_holds, 0408/0418, n-3086, R16/R17/R30/R53) exit 0
+RUN lane_wake --lane Reviews --worker Reviews-0428 --side noema --top 5 exit 4 NONE claimable
+DECIDE resp-debt v12 escalation-only, pick not blocked; picked-none diff-proof from 0418 census + 3 changed instances, no new mint
+DECIDE batcher rule: prepare locally only, commit queued TLDR-0428, owner=main-batcher
+SKIP claim/stamp/mint/push/audio (nothing claimable; batcher rule)
