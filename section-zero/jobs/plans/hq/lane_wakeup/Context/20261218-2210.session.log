@@ -1,0 +1,18 @@
+session_id: ctx2210-1797649800-worker
+22:10:00 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+22:10:06 step 1 EXIT 0 
+22:10:06 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+22:10:06 step 2 EXIT 0 seen 
+22:10:06 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+22:10:06 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+22:10:06 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+22:10:06 step 4 EXIT 0 communication 
+22:10:06 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2210 --side ravi --claim
+22:10:37 step 5 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-L
+22:10:47 step 6 RUN grep -h '^lifecycle:' plans/job_instances/*.md | sort | uniq -c
+22:10:48 step 6 EXIT 0 census recorded
+22:10:48 DECIDE picked none exit3; no claimable/submitted/in-review owed; mint fault repeats A-1069, resp-debt A-852; no duplicate asks
+22:11:17 step 7 RUN grep -c '^picked: none' plans/hq/lane_wakeup/Context/20261218-2210.md
+22:11:17 step 7 EXIT 0 picked-none line present once
+22:11:17 step 8 RUN python3 plans/context/jobcommit.py TLDR-2210 'Context 2210 wakeup picked none' --files plans/hq/lane_wakeup/Context/20261218-2210.md plans/hq/lane_wakeup/Context/20261218-2210.session.log --author ravi
+22:11:19 step 8 EXIT 0 jobcommit queued TLDR-2210
