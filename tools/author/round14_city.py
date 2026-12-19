@@ -49,7 +49,7 @@ W['stage'] = {"saturation": 0.38, "contrast": 0.45, "mid": "#4a4258", "knee": 0.
           "the camera visits) are never graded, so they alone carry the accent colour, the brightest values, the sharpest edges and nearly all motion"),
   "rule": "ground: saturation (HSV S) under 0.30 and values between about 15% and 60%; figure: the only things above 0.45 saturation or 70% value"}
 for pl in W['plates']:
-    if pl['id'] in ('page17_title', 'page17_p1', 'page17_p3', 'room1', 'room2', 'room3', 'room4'):
+    if pl['id'] in ('page17_title', 'page17_p1', 'page17_p3', 'page17_p4', 'room1', 'room2', 'room3', 'room4'):
         pl['figure'] = True
         pl['figure_why'] = "round 15: a character of its shot (the page being written; the shop room whose job is shown), so it is never graded with the place"
 LG = W['city']['lights']

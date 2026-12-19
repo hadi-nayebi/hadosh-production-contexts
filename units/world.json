@@ -44676,6 +44676,42 @@
    "figure_why": "round 15: a character of its shot (the page being written; the shop room whose job is shown), so it is never graded with the place"
   },
   {
+   "id": "page17_p4",
+   "asset": "page_2017_soft",
+   "at": [
+    -299.662,
+    4.622,
+    -29.488
+   ],
+   "size": [
+    4.453,
+    6.074
+   ],
+   "gain": 0.88,
+   "opacity": [
+    [
+     0,
+     1
+    ]
+   ],
+   "tracks": {
+    "at": [
+     [
+      0,
+      [
+       -299.662,
+       4.622,
+       -29.488
+      ]
+     ]
+    ]
+   },
+   "why": "round 15 (stills at 111 s: with the engine's room plate stepped aside for the rendered study, the last sheet, where the translation and the Transformer are written, was the render's own sheet, so the stage grade turned it grey and it read as part of the room, not the page): the last page is the paper plate again, a figure like the pages above it, at full cream (a page of the paper, cut from the same render, so it is lit like the sheet under it)",
+   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street",
+   "figure": true,
+   "figure_why": "round 15: a character of its shot (the page being written; the shop room whose job is shown), so it is never graded with the place"
+  },
+  {
    "id": "room17",
    "asset": "room_2017_blank_soft",
    "at": [

@@ -77,6 +77,7 @@ PAGES = {   # front to back: the title page, then three blank pages, then the sh
             "the paper's first page (its title, authors, abstract): read as it is named; it lifts during 'People had long hoped', ending as the page under it is written on (round 8, r7 review B1: a lift at the line's start showed a blank page for 1.5 s), comes back down for 'A team at Google built...' (the team and its idea are on it) and lifts again for 'look back'"),
   "p1": (0.05, "page_2017", [("@tryit.i-0.9", True)], "page 1: the hope (understand and translate) at the top, then, under it, the way in (predict the next word) and, after the title page has come and gone for the team, the same sentence looking back (round 9, r8 review B1: one sentence per page turned the page on every line; now lines gather on one page and it turns only when the idea changes, at 'Try it')"),
   "p3": (0.03, "page_2017", [("@tested.Tested", True)], "page 3: the viewer's own guess (boat, horse); it lifts as 'Tested on translation' begins"),
+  "p4": (0.012, "page_2017", [], "round 15 (stills at 111 s: with the engine's room plate stepped aside for the rendered study, the last sheet, where the translation and the Transformer are written, was the render's own sheet, so the stage grade turned it grey and it read as part of the room, not the page): the last page is the paper plate again, a figure like the pages above it, at full cream"),
 }
 POFF = {}
 for k, (dz, asset, ev, why) in PAGES.items():
