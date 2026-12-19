@@ -171,6 +171,12 @@ critique:
   verdict: flagged
   note: 'audit HELD p1: C1s registry-test-noema sha drift; C3 paired ravi-R13 pins different inputs (per-side registry); C45 minted_by/writer None so pass2 non-minting cannot bind; C49 role storyboard-pdf not builder|reviewer|condenser|lead; C66 pair diverges objective. Read both instances: noema HELD on PDF-focus asset wait, ravi pair DONE, same asset/evidence/pdf_sha. Flag left, no engine fix: remint/repair is mint owner, asset round held under PDF focus.'
   side: ravi
+- pass: 3
+  by: Context
+  at: '2026-12-19T23:21:08+00:00'
+  verdict: flagged
+  note: 'Context 1818 pass3: audit p2 C1s registry-test-noema sha drift, C3 paired ravi-R13 pins different inputs, C45 minted_by/writer None, C49 role storyboard-pdf not builder|reviewer|condenser|lead, C66 paired objective diverges; HELD on MINTCRIT pass1 PDF-focus asset wait is exact; do not release until pair reminted same-input/objective with routing role and fresh registry sha'
+  side: ravi
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

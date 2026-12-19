@@ -750,6 +750,214 @@ def write(path, fm, body):
         _rat = fm.get("reassigned_at")
         if _rat is not None and _rat != "" and not _iso_ok(_rat):
             raise SystemExit(f"{fm.get('instance_id')}: reassigned_at {_rat!r} is not a timezone-aware ISO instant \u2014 deadline ordering parses it raw and a naive/date-only stamp carries no instant; stamp the tz-aware ISO instant from review-deadline or clear it so the time mark is readable")
+    # GAPS-1136b C121/C110: the graduated pair mark
+    # (graduated_version + graduated_at) must be a whole readable
+    # pair at write(). Census 2026-12-19 11:36: 1233 instances,
+    # 329 carry the pair (285 test + 44 production), every
+    # graduated_version a positive int <= version and every
+    # graduated_at a tz-aware ISO string -- clean by convention
+    # only (mint_critique C55 flags open test rounds at audit,
+    # production and closed rounds exempt, write() never did).
+    # Planted write() half pair, string/zero/bool/float/future
+    # graduated_version and garbage/number/date-only
+    # graduated_at all landed 10/10: a forged or half graduation
+    # mark lets a round claim a graduated type/version the star
+    # ledger never graduated (stream 6, production pin 3).
+    # Absent/None pair stays allowed (ungraduated shape).
+    # Repair = stamp the ledger pair, or drop both.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        _gv, _ga = fm.get("graduated_version"), fm.get("graduated_at")
+        if _gv is not None or _ga is not None:
+            _ver = fm.get("version")
+            if not isinstance(_gv, int) or isinstance(_gv, bool) or _gv < 1 \
+                    or (isinstance(_ver, int) and not isinstance(_ver, bool)
+                        and _gv > _ver) or not _iso_ok(_ga):
+                raise SystemExit(f"{fm.get('instance_id')}: graduated_version {_gv!r} / graduated_at {_ga!r} is not a whole graduated pair \u2014 a half or garbage mark claims a graduation the star ledger never made; stamp graduated_version (last star version) + graduated_at (tz-aware ISO) together, or drop both, so the graduation mark is readable")
+    # GAPS-1236 C059/C110: the pause/note count marks, when present,
+    # must be readable numbers at write(). Census 2026-12-19 12:36:
+    # 1241 instances, paused_minutes on 51 (all non-negative float,
+    # max 2803.9), applied_notes on 16 (all int 0) -- clean by
+    # convention only. Planted write() paused_minutes="5"/-1/True/[]
+    # and applied_notes="3"/-1/True/1.5 all landed 8/8: move()
+    # un-hold does paused_minutes + paused and shifts kill_at by it,
+    # so a string crashes the un-hold (stream 3) and a negative
+    # fakes a shorter pause / earlier kill; applied_notes is the
+    # FINAL100 notes-applied count, garbage fakes cleanup progress.
+    # C059 was IMPLEMENTED, contradicted. Absent/None/empty allowed.
+    # Repair = stamp the measured pause / integer count, or clear.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        _pm = fm.get("paused_minutes")
+        if _pm is not None and _pm != "":
+            if isinstance(_pm, bool) or not isinstance(_pm, (int, float)) \
+                    or _pm < 0 or _pm != _pm or _pm == float("inf"):
+                raise SystemExit(f"{fm.get('instance_id')}: paused_minutes {_pm!r} is not a non-negative number \u2014 move() adds the un-hold pause to it and shifts kill_at by it, so one garbage value crashes the un-hold or fakes a shorter pause; stamp the measured minutes or clear it so the pause mark is readable")
+        _an = fm.get("applied_notes")
+        if _an is not None and _an != "":
+            if isinstance(_an, bool) or not isinstance(_an, int) or _an < 0:
+                raise SystemExit(f"{fm.get('instance_id')}: applied_notes {_an!r} is not a non-negative integer \u2014 it is the notes-applied count cleanup reads, so garbage fakes progress; stamp the integer count or clear it so the count mark is readable")
+    # GAPS-1336 C112/C191/C110: the redo/attempt trail marks, when
+    # present, must be readable at write(). Census 2026-12-19 13:36:
+    # 1249 instances, attempt_history on 80 (82 dict entries
+    # {id,by,at,verdict,cause} all strings, at tz-aware 82/82, by
+    # empty on 16, + 3 string entries), changes on 57 (60 strings),
+    # redo_of on 1244 (45 non-empty), parent_instance on 1244 (all
+    # empty), reviewer_cause on 34 (all strings) -- clean by
+    # convention only. Planted write() attempt_history string /
+    # [123] / [{id:123}] / [{cause only}], changes string / [123] /
+    # [""], redo_of 123 / {} / self, parent_instance [] / 123 /
+    # self and reviewer_cause {} all landed 14/14: redo() does
+    # list(attempt_history) (a string becomes one entry per
+    # character) and reactivate() appends to it raw, so garbage
+    # crashes or erases the trail history injection reads (stream
+    # 3 pickup/run, 4 review); a self redo/parent loops the frame.
+    # Absent/None/empty allowed. Repair = stamp the trail via
+    # review/reactivate, or clear it so the mark is readable.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        _ah = fm.get("attempt_history")
+        if _ah is not None and _ah != "":
+            _ah_ok = isinstance(_ah, list) and all(
+                (isinstance(_e, str) and _e.strip()) or
+                (isinstance(_e, dict)
+                 and all(isinstance(_e.get(_k), str) and _e.get(_k).strip()
+                         for _k in ("id", "verdict", "cause"))
+                 and _iso_ok(_e.get("at"))
+                 and (_e.get("by") is None or isinstance(_e.get("by"), str)))
+                for _e in _ah)
+            if not _ah_ok:
+                raise SystemExit(f"{fm.get('instance_id')}: attempt_history {_ah!r} is not a list of {{id,by,at,verdict,cause}} records — redo/reactivate extend it raw and history injection reads it, so garbage crashes the redo or erases what earlier attempts found; stamp it via review/reactivate or clear it so the trail mark is readable")
+        _chg = fm.get("changes")
+        if _chg is not None and _chg != "":
+            if not isinstance(_chg, list) or not all(
+                    isinstance(_e, str) and _e.strip() for _e in _chg):
+                raise SystemExit(f"{fm.get('instance_id')}: changes {_chg!r} is not a list of change lines — reactivate appends the change raw and history reads it, so garbage fakes or crashes the never-rerun-unchanged proof; stamp the change lines or clear it so the mark is readable")
+        for _rk3 in ("redo_of", "parent_instance", "reviewer_cause"):
+            _rv3 = fm.get(_rk3)
+            if _rv3 is not None and not isinstance(_rv3, str):
+                raise SystemExit(f"{fm.get('instance_id')}: {_rk3} {_rv3!r} is not a string mark — redo/composite checks match it against instance ids raw, so garbage silently unlinks the redo/parent; stamp the instance id (or cause) or clear it so the trail mark is readable")
+            if _rk3 != "reviewer_cause" and _rv3 and _rv3 == fm.get("instance_id"):
+                raise SystemExit(f"{fm.get('instance_id')}: {_rk3} {_rv3!r} is the instance itself — a self redo/parent loops the frame and composite close never settles; stamp the real predecessor/parent instance id or clear it so the trail mark is readable")
+    # GAPS-1436 C098/C110: the type-contract marks copied onto the
+    # instance, when present, must be readable at write(). Census
+    # 2026-12-19 14:36: 1251 instances, title/group/subgroup/status/
+    # owner/film_or_system on 1246, all strings, group pdf/asset/ops,
+    # status draft-for-review, owner lane, film_or_system film/system
+    # -- clean by convention only. mint_critique C30/C31 checks owner/
+    # film_or_system/group/status on open test rounds only (production
+    # and closed exempt). Planted write() title 123/blank, group []/
+    # banana, subgroup {}, status banana/123, owner nobody/123,
+    # film_or_system banana/[] all landed 11/11: allocation reads
+    # owner, credit reads film_or_system, graduation shelving reads
+    # group/status, so garbage makes the round claimable by nobody or
+    # everybody and credits the wrong axis (stream 1 mint, 3 pickup,
+    # 6 stars). C098 was IMPLEMENTED, contradicted. Absent/None/empty
+    # allowed. Repair = restamp from the type, or clear the mark.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        for _tk in ("title", "subgroup"):
+            _tv = fm.get(_tk)
+            if _tv is not None and _tv != "" and not (isinstance(_tv, str) and _tv.strip()):
+                raise SystemExit(f"{fm.get('instance_id')}: {_tk} {_tv!r} is not a readable type-contract mark \u2014 restamp it from the type or clear it so the instance names its job")
+        for _tk, _vocab in (("group", ("transcript", "pdf", "json", "asset", "ab", "review", "delivery", "ops", "system")),
+                            ("status", ("draft-for-review", "agreed", "retired")),
+                            ("owner", ("lane", "main", "adhoc")),
+                            ("film_or_system", ("film", "system"))):
+            _tv = fm.get(_tk)
+            if _tv is not None and _tv != "" and not (isinstance(_tv, str) and _tv.strip().lower() in _vocab):
+                raise SystemExit(f"{fm.get('instance_id')}: {_tk} {_tv!r} is not one of {'|'.join(_vocab)} \u2014 allocation, credit and graduation shelving read it raw, so garbage shelves or credits the round wrong; restamp it from the type or clear it so the mark is readable")
+    # GAPS-1536 C124/C110: the routing-contract marks copied onto the
+    # instance, when present, must be readable at write(). Census
+    # 2026-12-19 15:36: 1255 instances, ready_when/pick_when/
+    # do_not_pick_when/output/review_method/reviewer/info_flow/
+    # compartment/written_by on 1250, all non-empty strings, info_flow
+    # transcript->PDF/review/PDF->assets/ops, compartment segment/
+    # unit/none, reviewer non-maker, written_by Ravi/Noema -- clean by
+    # convention only; type files carry the wider vocab (info_flow
+    # assets->JSON etc, compartment video/scene/beat). Planted write()
+    # ready_when 123/blank, pick_when {}, do_not_pick_when [], output
+    # 123, review_method {}, reviewer 123, info_flow banana/[],
+    # compartment banana/123, written_by nobody/123 all landed 13/13:
+    # picker/maker-exclusion read do_not_pick_when, review reads
+    # reviewer/review_method, compartment depth reads compartment, so
+    # garbage routes, reviews or shelves the round wrong (stream 3
+    # pickup, 4 review, 5 xrev). C124 was IMPLEMENTED, contradicted.
+    # Absent/None/empty allowed. Repair = restamp from type, or clear.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        for _rk in ("ready_when", "pick_when", "do_not_pick_when", "output",
+                    "review_method", "reviewer"):
+            _rv = fm.get(_rk)
+            if _rv is not None and _rv != "" and not (isinstance(_rv, str) and _rv.strip()):
+                raise SystemExit(f"{fm.get('instance_id')}: {_rk} {_rv!r} is not a readable routing-contract mark \u2014 restamp it from the type or clear it so the instance names its route")
+        for _rk, _vocab in (("info_flow", ("transcript", "transcript->PDF", "transcript->assets", "PDF->assets", "assets->JSON", "assets+PDF->JSON", "assets->assets", "JSON->live", "A/B", "review", "ops")),
+                            ("compartment", ("video", "unit", "scene", "beat", "segment", "none")),
+                            ("written_by", ("ravi", "noema"))):
+            _rv = fm.get(_rk)
+            if _rv is not None and _rv != "" and not (isinstance(_rv, str) and (_rv.strip() in _vocab or _rv.strip().lower() in _vocab)):
+                raise SystemExit(f"{fm.get('instance_id')}: {_rk} {_rv!r} is not one of {'|'.join(_vocab)} \u2014 routing, review and compartment depth read it raw, so garbage shelves the round wrong; restamp it from the type or clear it so the mark is readable")
+    # GAPS-1636 C122/C266/C110: the allocation-contract marks copied
+    # onto the instance, when present, must be readable at write().
+    # Census 2026-12-19 16:36: 1259 instances DONE878 HELD40
+    # SUBMITTED4 IN_REVIEW3, lead_inbox 1095 (inbox_ravi640
+    # inbox_noema452 legacy ravi3), ab_role/ab_existing 1032
+    # (none/variant-scoped; refuse/replace/record), role 956
+    # (builder/reviewer/storyboard-pdf/approved-unit-pdf; types add
+    # lead/condenser), writer 925 + reviewer_writer 672 (Ravi/Noema),
+    # minted_by 612 (ravi/noema/ravi-mint0242) -- clean by convention
+    # only. Planted write() lead_inbox path/banana/123, ab_role
+    # banana/[], ab_existing banana/123, role banana/{}, writer
+    # nobody/123, reviewer_writer nobody/[], minted_by nobody/123/
+    # spaced-token all landed 16/16: lead_inbox is joined into a
+    # submit path, minting_side reads minted_by/writer for pass-2
+    # ownership, and role/A-B marks state who may pick and how an
+    # existing variant is treated, so garbage misroutes the hand-off,
+    # fakes the minting side, or shelves the round wrong (stream 1
+    # mint, 2 approve, 3 pickup, 4 review). C122/C266 were
+    # IMPLEMENTED, contradicted. Absent/None/empty allowed; legacy
+    # bare lead names and physical-minter tokens stay readable.
+    # Repair = restamp from the type/mint, or clear the mark.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        for _ak, _vocab in (("lead_inbox", ("inbox_ravi", "inbox_noema", "ravi", "noema")),
+                            ("ab_role", ("none", "initiator", "variant-scoped", "resolver")),
+                            ("ab_existing", ("refuse", "replace", "record")),
+                            ("role", ("builder", "reviewer", "lead", "condenser", "storyboard-pdf", "approved-unit-pdf")),
+                            ("writer", ("ravi", "noema")),
+                            ("reviewer_writer", ("ravi", "noema"))):
+            _av = fm.get(_ak)
+            if _av is not None and _av != "" and not (isinstance(_av, str) and _av.strip().lower() in _vocab):
+                raise SystemExit(f"{fm.get('instance_id')}: {_ak} {_av!r} is not one of {'|'.join(_vocab)} \u2014 allocation, A/B handling and minting-side ownership read it raw, so garbage misroutes or miscredits the round; restamp it from the type or clear it so the mark is readable")
+        _mb = fm.get("minted_by")
+        if _mb is not None and _mb != "" and not (isinstance(_mb, str) and re.fullmatch(r"(ravi|noema)(-[a-z0-9][a-z0-9_-]*)?", _mb.strip().lower())):
+            raise SystemExit(f"{fm.get('instance_id')}: minted_by {_mb!r} is not a readable physical-minter mark \u2014 pass-2 ownership reads it raw, so garbage fakes the minting side; restamp it at mint or clear it so the mark is readable")
+    # GAPS-1736 C143/C120/C002/C110: the schema/input-pin marks
+    # copied onto the instance, when present, must be readable at
+    # write(). Census 2026-12-19 17:36: 1265 instances DONE887
+    # HELD40 SUBMITTED2 IN_REVIEW1 CLAIMABLE1, version 1260 (all
+    # positive int), git_schema 1260 (all {}), input_sha 819 (all
+    # 40-hex sha1), transcript 414 / hadi_exception 744 /
+    # input_space 522 / reviewed_by 594 (all strings) -- clean by
+    # convention only. Planted write() version banana/0/True/1.5,
+    # git_schema banana/[]/123, input_sha banana/123/abc123,
+    # transcript/hadi_exception/input_space/reviewed_by non-string
+    # all landed 18/18: mint_critique int(version) and same-input
+    # input_sha compare, commit_check git_schema merge, and the
+    # backlog-freeze hadi_exception bypass read them raw, so
+    # garbage crashes critique, fakes a same/varied input, drops
+    # the commit schema, or fakes a Hadi exception (stream 1
+    # mint, 2 approve, 6 stars, 7 landing). C002 was IMPLEMENTED,
+    # contradicted. Absent/None/empty allowed.
+    # Repair = restamp from the type/mint, or clear the mark.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        _ver2 = fm.get("version")
+        if _ver2 is not None and _ver2 != "" and not (isinstance(_ver2, int) and not isinstance(_ver2, bool) and _ver2 >= 1):
+            raise SystemExit(f"{fm.get('instance_id')}: version {_ver2!r} is not a positive integer \u2014 critique and graduation read it raw, so garbage crashes or fakes the type version; restamp it from the type or clear it so the mark is readable")
+        _gs = fm.get("git_schema")
+        if _gs is not None and _gs != "" and not isinstance(_gs, dict):
+            raise SystemExit(f"{fm.get('instance_id')}: git_schema {_gs!r} is not a mapping \u2014 commit_check merges it raw, so garbage drops the commit schema; restamp it from the type or clear it so the mark is readable")
+        _ish = fm.get("input_sha")
+        if _ish is not None and _ish != "" and not (isinstance(_ish, str) and re.fullmatch(r"[0-9a-f]{40}", _ish.strip())):
+            raise SystemExit(f"{fm.get('instance_id')}: input_sha {_ish!r} is not a 40-hex input pin \u2014 same-input/vary checks compare it raw, so garbage fakes a varied or identical input; restamp it at mint or clear it so the mark is readable")
+        for _sk2 in ("transcript", "hadi_exception", "input_space", "reviewed_by"):
+            _sv = fm.get(_sk2)
+            if _sv is not None and _sv != "" and not (isinstance(_sv, str) and _sv.strip()):
+                raise SystemExit(f"{fm.get('instance_id')}: {_sk2} {_sv!r} is not a readable string mark \u2014 mint/critique read it raw, so garbage fakes the input, exception or reviewer it names; restamp it at mint or clear it so the mark is readable")
     # GAPS-0036 C110: unknown lifecycle never lands through the engine.
     # Census 2026-12-18 00:36: 1021 instances, 1 PUSH80-BUILT
     # (PDF-ASSEMBLE-U11-ravi-PUSH80, hand-written) -- no OK_NEXT exit, so
@@ -1447,9 +1655,12 @@ def chain_makers_required(fm):
     exclude and stay mintable/pickable without the mark; the approved-
     anchor calibration shape (maker_run approved-anchor, LEGIBILITY
     anchor mode) has no producer by design and chain_makers=[] there."""
-    # n-3168 narrowing (settles r-2502 conflict): the do_not door binds
-    # even the approved-anchor shape; the anchor exemption covers only
-    # the declared-fill door below (LEGIBILITY calibration, no producer).
+    # n-3155/n-3161 + n-3168 narrowing (settles r-2502 conflict): the
+    # approved-anchor exemption never overrides a do_not_pick_when chain
+    # contract -- planted reviewer naming chain_makers there with
+    # maker_run approved-anchor read required False, opening both doors
+    # for a non-LEGIBILITY type. Exemption is only the declared-fill
+    # anchor shape below (no do_not contract; LEGIBILITY calibration).
     if "chain_makers" in str(fm.get("do_not_pick_when") or ""): return True
     if str(fm.get("maker_run") or "") == "approved-anchor": return False
     return fm.get("default_lane") == "reviewer" and \
@@ -3029,17 +3240,31 @@ def sample5_evidence_refusal(fm, evidence):
                 method = ""
     if not re.search(r"\bsampl\w*[\s-]+5\b", method, re.I): return None
     ev = str(evidence)
-    _missing = []
+    # n-3161: conjunction, not disjunction. The OR form passed on any
+    # single token ("cites resolved", "0/5", "sha checked") with zero
+    # sampled claims named, and the REG38-noema cross stamp wore exactly
+    # those tokens in one sentence. All three legs are now required:
+    # wrong-count AND cite/blob/sha reference AND a sampled-claim
+    # enumeration marker (numbered (1)..(3)+ list, a "sampled 5 ...:"
+    # clause list, or >=3 semicolon clauses -- the n-3159/n-3160 shape).
+    # Merged 2026-12-19 (TLDR-1703b conflict): hex leg is remote's stricter
+    # form (bare cite/blob/sha words never count, matching batch rule 34);
+    # enumeration shapes are local's. All three legs required.
+    missing = []
     if not re.search(r"\b[01]\s*(?:/\s*5|of\s+5)\b", ev):
-        _missing.append("wrong-count (0/5 or 1/5)")
+        missing.append("wrong-count (0/5 or 1/5)")
     if not re.search(r"\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b", ev, re.I):
-        _missing.append("cite/blob hex token (bare cite/blob/sha words do not count)")
-    if len(re.findall(r"\(\d+\)", ev)) < 3 and ev.count(",") + ev.count(";") < 3:
-        _missing.append("enumerated sampled claims ((1)..(5) or a claim list)")
-    if not _missing: return None
+        missing.append("cite/blob hex token (bare cite/blob/sha words do not count)")
+    _num = len(re.findall(r"\([1-5]\)", ev))
+    _m = re.search(r"\bsampled\s+5\b[^:;]{0,240}[:;](.*)", ev, re.I | re.S)
+    _enum = _num >= 3 or ev.count(";") >= 3 or bool(
+        _m and len(re.findall(r"[,;]", _m.group(1))) >= 2)
+    if not _enum:
+        missing.append("enumerated sampled claims ((1)..(5) list or 'sampled 5 ...:' clause list)")
+    if not missing: return None
     return (f"sample-5 type {fm.get('type_id')} ({fm.get('instance_id')}) review evidence "
-            f"missing {' + '.join(_missing)} — name the enumerated sampled claims, "
-            f"the wrong-count and the cites/blobs resolved (n-3153/n-3161 conjunction)")
+            f"missing {' + '.join(missing)} — a sample-5 yes stamp needs all three: "
+            f"enumerated sampled claims, wrong-count and cites/blobs resolved (n-3153/n-3161)")
 
 def _review_gate(fm, by, verdict, evidence=None):
     """MAIN-1950r (Hadi 2026-12-16 19:47: review is the side chat's responsibility).
@@ -3095,7 +3320,7 @@ def _review_gate(fm, by, verdict, evidence=None):
                          f"({fm.get('instance_id')}) evidence must name the brief forbidden traits checked "
                          f"(forbidden: <trait> absent/present) (A-1301)")
     # n-3153: cross-review yes on a sample-5 type must carry checkable
-    # sample evidence (wrong-count and/or cite/blob reference); the
+    # sample evidence (enumerated claims + wrong-count + cite/blob); the
     # REG36-noema thin stamp "Sampled context pack correct" had neither.
     # Same scope as A-1301: test instances, verdict yes, before every
     # fallback return (deadline fallback/check-review and premature-
@@ -3156,6 +3381,17 @@ def _review_gate(fm, by, verdict, evidence=None):
         if s not in ("ravi", "noema"):
             _m = re.search(r"-(ravi|noema)(-|$)", fm.get("instance_id", "")); s = _m.group(1) if _m else ""
         t = (by or "").split("-")[0].lower()
+        # SINGLE-LEAD CROSS-REVIEW (Hadi 2026-12-19 16:42: Noema stopped,
+        # Ravi runs everything including reviews; sprint rewrite 16:49):
+        # a ravi-side test run closes by an independent Ravi stream that
+        # is neither the maker lane, nor the side-review lane, nor an
+        # input-producer lane (fallback_refusal). Unproven maker (no
+        # claimed_by) stays refused: independence must be provable.
+        if s == "ravi" and t == "ravi":
+            _bt, _mt = _lane_tok(by), _lane_tok(fm.get("claimed_by"))
+            _srt = _lane_tok((fm.get("side_review") or {}).get("by")) if isinstance(fm.get("side_review"), dict) else ""
+            if _bt and _mt and _bt not in (_mt, _srt) and not fallback_refusal(fm, by):
+                return
         if s in ("ravi", "noema") and t != ("noema" if s == "ravi" else "ravi"):
             raise SystemExit(f"review refused: test run {fm.get('instance_id')} ({s} side) closes DONE only by the "
                              f"other side's cross-review (--by {'noema' if s == 'ravi' else 'ravi'}-...); the side chat's "
@@ -4428,6 +4664,101 @@ def selftest():
     assert not os.path.exists(_wp32); ok += 1  # refusals wrote nothing
     write(_wp32, dict(_own, side="ravi", run_kind="test", reassigned_from="noema-cross-review", reassigned_to="fallback-lane", reassign_reason="review deadline 30m exceeded", reassigned_at="2026-12-19T10:36:00+00:00", reviewed_by_fallback="testb after 31m deadline", run_by_other_side="ravi-Production after 31m claim deadline"), "body"); ok += 1  # bypass marks land
     write(_wp32, dict(_own, side="ravi", run_kind="test", reassigned_from="", reassigned_to=None, reassigned_at=""), "body"); ok += 1  # absent/None/empty lands
+    # GAPS-1136b C121/C110: graduated pair mark readable at write()
+    _wp33 = os.path.join(_tf.mkdtemp(), "GRADMARK.md")
+    _ga = "2026-12-16T18:57:33+00:00"
+    for _bad in ({"graduated_version": 12}, {"graduated_at": _ga},
+                 {"graduated_version": "12", "graduated_at": _ga},
+                 {"graduated_version": 0, "graduated_at": _ga},
+                 {"graduated_version": True, "graduated_at": _ga},
+                 {"graduated_version": 12.0, "graduated_at": _ga},
+                 {"graduated_version": 99, "graduated_at": _ga},
+                 {"graduated_version": 12, "graduated_at": "yesterday"},
+                 {"graduated_version": 12, "graduated_at": 123},
+                 {"graduated_version": 12, "graduated_at": "2026-12-16"}):
+        ok += expect_fail(write, _wp33, dict(_own, side="ravi", run_kind="test", version=14, **_bad), "body")  # garbage graduated pair refused
+    assert not os.path.exists(_wp33); ok += 1  # refusals wrote nothing
+    write(_wp33, dict(_own, side="ravi", run_kind="test", version=14, graduated_version=12, graduated_at=_ga), "body"); ok += 1  # graduated pair lands
+    write(_wp33, dict(_own, side="ravi", run_kind="test", graduated_version=None, graduated_at=None), "body"); ok += 1  # absent/None pair lands
+    # GAPS-1236 C059/C110: pause/note count marks readable at write()
+    _wp34 = os.path.join(_tf.mkdtemp(), "PAUSEMARK.md")
+    for _bad in ({"paused_minutes": "5"}, {"paused_minutes": -1},
+                 {"paused_minutes": True}, {"paused_minutes": []},
+                 {"paused_minutes": float("nan")},
+                 {"applied_notes": "3"}, {"applied_notes": -1},
+                 {"applied_notes": True}, {"applied_notes": 1.5}):
+        ok += expect_fail(write, _wp34, dict(_own, side="ravi", run_kind="test", **_bad), "body")  # garbage pause/count mark refused
+    assert not os.path.exists(_wp34); ok += 1  # refusals wrote nothing
+    write(_wp34, dict(_own, side="ravi", run_kind="test", paused_minutes=5.2, applied_notes=0), "body"); ok += 1  # pause/count marks land
+    write(_wp34, dict(_own, side="ravi", run_kind="test", paused_minutes=None, applied_notes=""), "body"); ok += 1  # absent/None/empty lands
+    # GAPS-1336 C112/C191/C110: redo/attempt trail marks readable at write()
+    _wp35 = os.path.join(_tf.mkdtemp(), "TRAILMARK.md")
+    for _bad in ({"attempt_history": "w9 failed"},
+                 {"attempt_history": [123]},
+                 {"attempt_history": [{"id": 123}]},
+                 {"attempt_history": [{"cause": "x"}]},
+                 {"attempt_history": [{"id": "A-1", "by": "w1", "at": "soon", "verdict": "no", "cause": "x"}]},
+                 {"changes": "fixed it"}, {"changes": [123]},
+                 {"changes": [""]},
+                 {"redo_of": 123}, {"redo_of": {}},
+                 {"parent_instance": []}, {"parent_instance": 123},
+                 {"redo_of": "OWNMARK"}, {"parent_instance": "OWNMARK"},
+                 {"reviewer_cause": {}}):
+        ok += expect_fail(write, _wp35, dict(_own, side="ravi", run_kind="test", **_bad), "body")  # garbage trail mark refused
+    assert not os.path.exists(_wp35); ok += 1  # refusals wrote nothing
+    write(_wp35, dict(_own, side="ravi", run_kind="test", attempt_history=[{"id": "OWNMARK-0", "by": "", "at": "2026-12-19T13:36:00+00:00", "verdict": "no", "cause": "bad input"}, "w9 failed once"], changes=["split the input"], redo_of="OWNMARK-0", parent_instance="", reviewer_cause="bad input"), "body"); ok += 1  # trail marks land
+    write(_wp35, dict(_own, side="ravi", run_kind="test", attempt_history=None, changes="", redo_of=None), "body"); ok += 1  # absent/None/empty lands
+    # GAPS-1436 C098/C110: type-contract marks readable at write()
+    _wp36 = os.path.join(_tf.mkdtemp(), "TYPEMARK.md")
+    for _bad in ({"title": 123}, {"title": "  "}, {"group": []},
+                 {"group": "banana"}, {"subgroup": {}},
+                 {"status": "banana"}, {"status": 123},
+                 {"owner": "nobody"}, {"owner": 123},
+                 {"film_or_system": "banana"}, {"film_or_system": []}):
+        ok += expect_fail(write, _wp36, dict(_own, side="ravi", run_kind="test", **_bad), "body")  # garbage type mark refused
+    assert not os.path.exists(_wp36); ok += 1  # refusals wrote nothing
+    write(_wp36, dict(_own, side="ravi", run_kind="test", title="One panel", group="pdf", subgroup="production", status="draft-for-review", owner="lane", film_or_system="film"), "body"); ok += 1  # type marks land
+    write(_wp36, dict(_own, side="ravi", run_kind="test", title=None, group="", owner=None, film_or_system=""), "body"); ok += 1  # absent/None/empty lands
+    # GAPS-1536 C124/C110: routing-contract marks readable at write()
+    _wp37 = os.path.join(_tf.mkdtemp(), "ROUTEMARK.md")
+    for _bad in ({"ready_when": 123}, {"ready_when": "  "},
+                 {"pick_when": {}}, {"do_not_pick_when": []},
+                 {"output": 123}, {"review_method": {}},
+                 {"reviewer": 123}, {"info_flow": "banana"},
+                 {"info_flow": []}, {"compartment": "banana"},
+                 {"compartment": 123}, {"written_by": "nobody"},
+                 {"written_by": 123}):
+        ok += expect_fail(write, _wp37, dict(_own, side="ravi", run_kind="test", **_bad), "body")  # garbage routing mark refused
+    assert not os.path.exists(_wp37); ok += 1  # refusals wrote nothing
+    write(_wp37, dict(_own, side="ravi", run_kind="test", ready_when="depends DONE", pick_when="CLAIMABLE", do_not_pick_when="maker own work", output="panel image", review_method="sample 5", reviewer="non-maker", info_flow="transcript->PDF", compartment="segment", written_by="Ravi"), "body"); ok += 1  # routing marks land
+    write(_wp37, dict(_own, side="ravi", run_kind="test", ready_when=None, info_flow="", compartment=None, written_by=""), "body"); ok += 1  # absent/None/empty lands
+    # GAPS-1636 C122/C266/C110: allocation-contract marks readable at write()
+    _wp38 = os.path.join(_tf.mkdtemp(), "ALLOCMARK.md")
+    for _bad in ({"lead_inbox": "plans/hq/inbox_ravi"}, {"lead_inbox": "banana"},
+                 {"lead_inbox": 123}, {"ab_role": "banana"},
+                 {"ab_role": []}, {"ab_existing": "banana"},
+                 {"ab_existing": 123}, {"role": "banana"},
+                 {"role": {}}, {"writer": "nobody"},
+                 {"writer": 123}, {"reviewer_writer": "nobody"},
+                 {"reviewer_writer": []}, {"minted_by": "nobody"},
+                 {"minted_by": 123}, {"minted_by": "ravi-mint0242-x y"}):
+        ok += expect_fail(write, _wp38, dict(_own, side="ravi", run_kind="test", **_bad), "body")  # garbage allocation mark refused
+    assert not os.path.exists(_wp38); ok += 1  # refusals wrote nothing
+    write(_wp38, dict(_own, side="ravi", run_kind="test", lead_inbox="inbox_ravi", ab_role="variant-scoped", ab_existing="record", role="builder", writer="Ravi", reviewer_writer="Noema", minted_by="ravi-mint0242"), "body"); ok += 1  # allocation marks land
+    write(_wp38, dict(_own, side="ravi", run_kind="test", lead_inbox="ravi", ab_role=None, role="", writer=None, minted_by=""), "body"); ok += 1  # legacy/absent/None/empty lands
+    # GAPS-1736 C143/C120/C002/C110: schema/input-pin marks readable at write()
+    _wp39 = os.path.join(_tf.mkdtemp(), "SCHEMAMARK.md")
+    for _bad in ({"version": "banana"}, {"version": 0}, {"version": True},
+                 {"version": 1.5}, {"git_schema": "banana"}, {"git_schema": []},
+                 {"git_schema": 123}, {"input_sha": "banana"}, {"input_sha": 123},
+                 {"input_sha": "abc123"}, {"transcript": 123}, {"transcript": []},
+                 {"hadi_exception": 123}, {"hadi_exception": {}},
+                 {"input_space": 123}, {"input_space": []},
+                 {"reviewed_by": 123}, {"reviewed_by": {}}):
+        ok += expect_fail(write, _wp39, dict(_own, side="ravi", run_kind="test", **_bad), "body")  # garbage schema/input mark refused
+    assert not os.path.exists(_wp39); ok += 1  # refusals wrote nothing
+    write(_wp39, dict(_own, side="ravi", run_kind="test", version=12, git_schema={}, input_sha="a"*40, transcript="plans/context/units/unit-06/TRANSCRIPT_LOCKED.md", hadi_exception="Hadi 2026-12-17 mint-all", input_space="unit-06 whole-unit PDF", reviewed_by=""), "body"); ok += 1  # schema/input marks land
+    write(_wp39, dict(_own, side="ravi", run_kind="test", version=None, git_schema=None, input_sha="", transcript=None, hadi_exception="", input_space=None), "body"); ok += 1  # absent/None/empty lands
     # C208 mint bind plants: reviewer-role round naming chain_makers in
     # do_not_pick_when refuses empty/absent at mint, passes with makers;
     # reviewer type declaring it in instance_fill (LEGIBILITY shape)
@@ -4449,7 +4780,9 @@ def selftest():
           "instance_fill": ["objective", "source", "target_files", "maker_run", "chain_makers"]}, "# body\n")
     ok += expect_fail(mint, "T-CHAINLEG", dict(_cr, instance_id="LEGEMPTY", maker_run="TestB-0001", chain_makers=[]))  # C208 declared-fill reviewer empty refuses
     assert mint("T-CHAINLEG", dict(_cr, instance_id="LEGANCHOR", maker_run="approved-anchor", chain_makers=[])) == "LEGANCHOR"; ok += 1  # C208 anchor calibration: no producer by design
-    ok += expect_fail(mint, "T-CHAINREV", dict(_cr, instance_id="REVANCHOR", maker_run="approved-anchor", chain_makers=[]))  # n-3168 anchor does not exempt do_not door
+    ok += expect_fail(mint, "T-CHAINREV", dict(_cr, instance_id="ANCHORDONOT", maker_run="approved-anchor", chain_makers=[]))  # n-3155/n-3161 anchor never overrides do_not chain contract
+    assert chain_makers_required({"maker_run": "approved-anchor", "do_not_pick_when": "worker in chain_makers"}) is True; ok += 1
+    assert chain_makers_required({"maker_run": "approved-anchor", "do_not_pick_when": "maker own work", "default_lane": "reviewer", "instance_fill": ["maker_run", "chain_makers"]}) is False; ok += 1  # LEG anchor shape still exempt
     write(os.path.join(TYPES, "json", "T-REVPLAIN.md"), {"type_id": "T-REVPLAIN", "version": 1, "kind": "atomic",
           "default_lane": "reviewer", "side_chats": ["reviewer"], "estimated_minutes": 8}, "# body\n")
     assert mint("T-REVPLAIN", dict(_cr, instance_id="REVPLAINOK")) == "REVPLAINOK"; ok += 1  # C208 no chain contract: no mark owed
@@ -5036,10 +5369,13 @@ def selftest():
     critique(_ct, 1, "MINTCRIT", "pass1 clean", side="ravi")
     _bf, _bb = read(inst_path(_ct)); _bf["critique"][0]["at"] = iso(now() - dt.timedelta(seconds=180)); write(inst_path(_ct), _bf, _bb)  # GAPS-1436: GATE4-1415 refuses pass>=2 <60s after pass1; plant backdates pass1 (a real second look)
     assert "CRIT-ravi-R1" not in readiness("/"); ok += 1                                        # 1 pass still refused
-    ok += expect_fail(critique, _ct, 2, "Execute-0150", "own side", "clean", None, "ravi")     # minting side never records pass 2
+    # Single-lead (Hadi 2026-12-19 16:42, mint_critique): side label alone
+    # never refuses pass 2 — a distinct stream on the minting side records
+    # it. What still refuses: the bare minting lead (distinctness from the
+    # minter stream unprovable) and the pass-1 critic itself.
+    ok += expect_fail(critique, _ct, 2, "ravi", "bare minting lead", "clean", None, "ravi")  # bare lead is not a distinct stream
     ok += expect_fail(critique, _ct, 2, "MINTCRIT", "same critic", "clean", None, "noema")     # pass-1 critic cannot be pass-2 critic
-    ok += expect_fail(critique, _ct, 2, "Context-0150", "no side", "clean", None, "")          # side unknown fails closed
-    critique(_ct, 2, "Forward-0150", "pass2 flagged objective", "flagged", None, "noema")
+    critique(_ct, 2, "Execute-0150", "pass2 flagged objective", "flagged", None, "ravi")       # distinct stream, minting side: records (single-lead)
     assert "CRIT-ravi-R1" not in readiness("/"); ok += 1                                        # newest pass flagged: still refused
     critique(_ct, 3, "TestB-0151", "pass3 fixed", "fixed", ["reminted objective"], "noema")
     assert "CRIT-ravi-R1" in readiness("/") and read(inst_path(_ct))[0]["lifecycle"] == "CLAIMABLE"; ok += 1  # >=2 passes, newest clean/fixed -> CLAIMABLE
@@ -5072,7 +5408,7 @@ def selftest():
     _img = dict(_tn, type_id="PDF-SEG-IMAGE")
     assert not _rge(_img, "ravi-Context-agent", "yes", "output sampled vs input"); ok += 1  # REG15-R evidence refused
     assert not _rge(dict(_tn, type_id="PDF-PANEL-IMAGE"), "ravi-Context-agent", "yes", "checks rerun, composition kept"); ok += 1
-    assert _rge(_img, "ravi-Context-agent", "yes", "sampled 0/5 wrong; forbidden: readable-icon tiles absent, plain dials kept"); ok += 1  # trait line accepted
+    assert _rge(_img, "ravi-Context-agent", "yes", "sampled 5 claims vs brief blob 18763a19, 0/5 wrong: (1) P3 plate; (2) P4 plate; (3) dials plain; (4) axes labelled; (5) balloons absent; forbidden: readable-icon tiles absent, plain dials kept"); ok += 1  # trait line + sample-5 conjunction (image types are sample-5 too, n-3161)
     assert _rge(_tn, "ravi-Context-agent", "yes", "output sampled vs input"); ok += 1  # non-image yes unaffected
     assert _rge(_img, "ravi-Context-agent", "no", "readable icons present on plate"); ok += 1  # rejection stays open
     assert not _rge(dict(_img, reassigned_from="ravi-cross-review", reassigned_to="any-non-maker"), "ravi-Reviews-agent", "yes", "checks rerun ok"); ok += 1  # fallback cross-yes gated too
@@ -5083,15 +5419,17 @@ def selftest():
     assert not _rge(_s5fm, "ravi-Production-agent", "yes", "Sampled context pack correct"); ok += 1  # REG36-noema thin stamp refused
     assert _rge(_s5fm, "ravi-Production-agent", "yes",
                 "sampled 5 claims vs TRANSCRIPT_LOCKED blob 42c28f33 at cited sha 63373b98: P19-P22 balloons verbatim, S6 excluded, standards blob 02ed877b; 0/5 wrong"); ok += 1  # n-3151 detailed stamp passes
-    assert not _rge(_s5fm, "ravi-Production-agent", "yes", "sampled 5 claims, 1/5 wrong"); ok += 1  # n-3161: wrong-count alone refused (conjunction)
-    assert not _rge(_s5fm, "ravi-Production-agent", "yes", "sampled claims vs segments.json blob 18763a19"); ok += 1  # n-3161: cite/blob alone refused
-    assert not _rge(_s5fm, "ravi-Production-agent", "yes", "cites resolved"); ok += 1  # n-3161 plant: bare cite word refused
-    assert not _rge(_s5fm, "ravi-Production-agent", "yes", "0/5"); ok += 1  # n-3161 plant: bare wrong-count refused
-    assert not _rge(_s5fm, "ravi-Production-agent", "yes", "sha checked"); ok += 1  # n-3161 plant: bare sha word refused
-    assert not _rge(_s5fm, "ravi-Production-agent", "yes",
-                    "sample-5 claims checked against cited transcript/visual standards, wrong-count 0/5, cites resolved in context_pack.md"); ok += 1  # REG38-noema thin cross stamp refused
+    # n-3161 conjunction plants: every single-token / two-leg shape refuses
+    for _thin in ("cites resolved", "0/5", "sha checked",
+                  "sampled 5 claims, 1/5 wrong",
+                  "sampled claims vs segments.json blob 18763a19",
+                  "sample-5 claims checked against cited transcript/visual standards, wrong-count 0/5, cites resolved in context_pack.md",
+                  "sampled 5 claims vs blob 18763a19, 0/5 wrong"):
+        assert not _rge(_s5fm, "ravi-Production-agent", "yes", _thin), _thin; ok += 1
     assert _rge(_s5fm, "ravi-Production-agent", "yes",
-                "sample-5: (1) Purpose claim, (2) panels/beats, (3) balloon verbatim, (4) carry_in, (5) no repeat; cites TRANSCRIPT_LOCKED.md @20fb631f5996 segments.json @20fb631f5996, wrong-count 0/5"); ok += 1  # enumerated + hex + wrong-count passes
+                "cross sampled 5 claims from pack vs pinned transcript 42c28f33 segments 18763a19 standards 02ed877b, wrong-count 0/5: (1) Purpose = B088.6/B088.7; (2) S6 index 6 of 6 P23-P25 one beat each; (3) P23 balloon verbatim; (4) P25 hold, no Unit 11 beyond handoff; (5) whole-group claims present"); ok += 1  # n-3160 enumerated shape passes
+    assert _rge(_s5fm, "ravi-Production-agent", "yes",
+                "Sampled 5 of 10 pack claims vs pinned transcript 42c28f33 / segments 18763a19 / standards 02ed877b: Purpose = B088.6/B088.7/B094.1; S6 index 6 of 6 P23-P25; P23/P24/P25 balloons verbatim; no S5 repeat. Wrong 0/5"); ok += 1  # n-3159 semicolon enumeration passes
     assert not _rge(_s5fm, "ravi-Production-agent", "yes", "checked 20261219, pack correct"); ok += 1  # bare date/number is no cite
     assert _rge(_s5fm, "ravi-Production-agent", "no", "pack wrong"); ok += 1  # rejection stays open
     assert _rge(dict(_s5fm, run_kind="production"), "Production-agent", "yes", "Sampled context pack correct"); ok += 1  # production seal out of scope (A-1301 precedent)
@@ -5113,6 +5451,13 @@ def selftest():
     assert not _rg(_tr, "Context-agent", "yes"); ok += 1            # own-side lane agent cannot close a test run
     assert not _rg(_tr, "ravi-tldr1900", "yes"); ok += 1            # own lead cannot close its own test run
     assert _rg(_tr, "noema-Reviews-agent", "yes"); ok += 1          # other side's cross-review closes
+    # SINGLE-LEAD plants (Hadi 2026-12-19 16:42): independent Ravi stream closes a ravi run
+    _sl = dict(_tr, side="ravi", claimed_by="TestB-1655",
+               side_review={"by": "TestB-agent", "verdict": "yes", "evidence": "checks 5/5", "at": "2026-12-19T22:01:35+00:00"})
+    assert _rg(_sl, "ravi-sprint1703-cross", "yes"); ok += 1        # distinct stream, non-maker: closes
+    assert not _rg(_sl, "ravi-TestB-agent", "yes"); ok += 1         # maker lane never closes own run
+    assert not _rg(_sl, "TestB-agent", "yes"); ok += 1              # side-review lane is not the cross-review
+    assert not _rg(dict(_sl, claimed_by=""), "ravi-sprint1703-cross", "yes"); ok += 1  # unproven maker: independence unprovable
     assert _rg(_tn, "ravi-Context-agent", "yes"); ok += 1           # ravi lane agent cross-reviews noema run
     assert _rg(_tr, "Context-agent", "no"); ok += 1                 # own-side FAIL path stays open (reject + -R)
     assert not _rg(_tn, "ravi-Context-1942", "yes"); ok += 1        # worker claim id never reviews

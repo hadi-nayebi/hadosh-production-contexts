@@ -10702,3 +10702,23 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T23:10:55Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T23:10:57Z"}
 {"ev": "close", "id": "A-55", "evidence": "r-2552 context/video.json core/jobs/build_gate.py core/jobs/live_verify.py plan/glossary.json C050 IMPLEMENTED deviation 334->333", "ts": "2026-12-19T23:10:59Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T23:12:15Z"}
+{"ev": "add", "id": "A-1507", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "REG52 pair scope.segment=S2 while objective/pack/draft are S4 P11-P15; mint scope fill must derive from segment fill", "evidence": "TestB 1804 scope S2 pack segment S4 draft S4 checks 5/5", "concept": "NEW:scope-segment-fill", "ts": "2026-12-19T23:12:16Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T23:12:17Z"}
+{"ev": "add", "id": "A-1504", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "REG52 pair scope.segment=S2 while objective/pack/draft are S4 P11-P15; mint scope fill must derive from segment fill", "evidence": "TestB 1804 scope S2, pack segment S4, draft S4 checks 5/5", "concept": "NEW:scope-segment-fill", "ts": "2026-12-19T23:13:00Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T23:14:39Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T23:15:30Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T23:15:33Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T23:19:26Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T23:19:28Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T23:20:19Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T23:20:21Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T23:20:31Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T23:20:32Z"}
+{"ev": "add", "id": "A-1508", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Remint ASSET-ADOPT-U12T R13 pair same-input/objective with routing role and fresh registry sha before release; pass3 flagged, HELD asset-layer", "evidence": "Context 1818 audit p2 C1s registry-test-noema sha drift, C3 paired ravi-R13 different inputs, C45 minted_by None, C49 role storyboard-pdf not routing role, C66 objective diverges; critique pass3 flagged ENG-critique-18210927", "concept": "C375", "ts": "2026-12-19T23:22:44Z"}
+{"ev": "add", "id": "A-1509", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "mint paired copy PDF-SEG-DRAFT-U9S2-noema-REG53 same input as ravi REG53 before CLAIMABLE; Ravi lanes A/B run both copies, nothing waits on Noema", "evidence": "Production 1820 critique pass1 flagged ENG-critique-18231056: audit C3 no paired copy; 4/4 pins match, dep REG32 DONE, scope S2=segment S2", "concept": "C313", "ts": "2026-12-19T23:23:53Z"}
+{"ev": "add", "id": "A-1510", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Picker must not offer critique pass to a lane barred as input producer, nor a stale pass number already recorded: TestB offered REG53 pass1, Production had recorded pass1 flagged, pass2 refused because TestB-0850 produced input REG32", "evidence": "TestB 1820 lane_wake exit5 CRITIQUE pass1 PDF-SEG-DRAFT-U9S2-ravi-REG53; jobs.py critique pass1 exit1 already recorded Production 23:23Z, pass2 exit1 critic TestB produced inputs testb-0850; queue CLAIMABLE0 PENDING2 REG53 pair", "concept": "C188", "ts": "2026-12-19T23:24:29Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T23:26:55Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T23:26:58Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T23:27:34Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T23:27:38Z"}

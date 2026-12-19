@@ -17,7 +17,10 @@ This module gives the side chat its own stamp, separate from the cross-review sl
           SUBMITTED -> IN_REVIEW (glossary C110: the IN REVIEW state = the side chat
           reviewed it, waiting ONLY on the other lead's cross-review); no -> jobs.review(no)
           (REJECTED + engine -R, the RESPOND FAIL path). Production -> refused
-          (production is sealed by jobs.py review, RESPOND step 5).
+          (production is sealed by jobs.py review, RESPOND step 5). Re-stamp: an
+          IN_REVIEW, or DONE-with-yes-cross-review, test run whose side evidence
+          fails the sample-5/hex gate may be re-stamped with hex evidence; the
+          old stamp stays in the trail and a DONE cross-review is preserved.
   revert  <iid> --reason TEXT
           a TEST instance closed DONE by an own-side review: that review becomes its
           side_review, lifecycle IN_REVIEW, so the cross-review slot is free.
@@ -83,8 +86,38 @@ def stamp(iid, by, verdict, evidence):
         raise SystemExit(f"side-review {iid} refused: production instance — seal with jobs.py review (RESPOND step 5)")
     if _kind(fm) != "test":
         raise SystemExit(f"side-review {iid} refused: run_kind {fm.get('run_kind')!r} unreadable — refusing, not guessing test")
+    _restamp = False
     if _lc(fm) not in ("SUBMITTED", "SEALED"):
-        raise SystemExit(f"side-review {iid} refused: lifecycle {fm.get('lifecycle')} (only SUBMITTED/SEALED runs are side-reviewed)")
+        # n-3181 action 2 / REG44-ravi: an IN_REVIEW stamp whose evidence
+        # fails the sample-5 gate cannot land (jobcommit rule 34) and could
+        # not be re-stamped — a trap. Re-stamp route: IN_REVIEW + existing
+        # side_review evidence refused by the same gate = replace it, old
+        # stamp kept in side_reviews trail. Valid evidence still refuses.
+        # REG48-ravi (2026-12-19): same trap one step later — cross-review
+        # closed IN_REVIEW->DONE over a side stamp with no hex token, so
+        # the DONE instance itself was unlandable (rule 34) and no route
+        # could repair the side evidence without erasing the cross-review.
+        # DONE re-stamp therefore also allowed, only over gate-invalid
+        # side evidence and only with a yes cross-review already on file
+        # to preserve (review/reviewed_at untouched, lifecycle stays DONE).
+        _old = fm.get("side_review") if isinstance(fm.get("side_review"), dict) else {}
+        # jobcommit rule 34 is stricter than sample5 gate: bare cite/blob
+        # words do not count, a hex token must be present (REG44 evidence
+        # passed sample5 yet was unlandable). Invalid = either gate refuses.
+        _old_ev = str(_old.get("evidence") or "")
+        def _has_hex(ev):
+            return any(any(c.isdigit() for c in tok) and any(c.isalpha() for c in tok)
+                       for tok in re.findall(r"\b[0-9a-f]{7,40}\b", ev))
+        _rv = fm.get("review") if isinstance(fm.get("review"), dict) else {}
+        _done_preservable = (_lc(fm) == "DONE" and _norm(_rv.get("verdict")) == "yes"
+                             and _norm(_rv.get("by")) and _norm(by) != _norm(_rv.get("by")))
+        if (_lc(fm) == "IN_REVIEW" or _done_preservable) and verdict == "yes" and _old_ev \
+                and (jobs.sample5_evidence_refusal(fm, _old_ev) or not _has_hex(_old_ev)):
+            if not _has_hex(str(evidence or "")):
+                raise SystemExit(f"side-review {iid} refused: re-stamp evidence needs a cite/blob hex token (bare cite/blob/sha words are unlandable, rule 34)")
+            _restamp = True
+        else:
+            raise SystemExit(f"side-review {iid} refused: lifecycle {fm.get('lifecycle')} (only SUBMITTED/SEALED runs are side-reviewed; IN_REVIEW/DONE re-stamp only over gate-invalid evidence, DONE only preserving a yes cross-review by another reviewer)")
     if _norm(by) == _norm(fm.get("claimed_by")) and _norm(by):
         raise SystemExit("reviewer is the maker")
     if is_cross(fm, by):
@@ -109,10 +142,19 @@ def stamp(iid, by, verdict, evidence):
     if verdict == "no":
         return jobs.review(iid, by, "no", evidence) or "REJECTED"
     t = jobs.iso(jobs.now())
+    if _restamp:
+        fm.setdefault("side_reviews", []).append(
+            dict(fm["side_review"], superseded_at=t, superseded_reason="evidence failed sample-5 gate, unlandable (n-3181)"))
     fm["side_review"] = {"by": by, "verdict": "yes", "evidence": evidence, "at": t}
     fm.setdefault("side_reviews", []).append({"by": by, "verdict": "yes", "at": t})
-    jobs.move(fm, "IN_REVIEW", f"side-review yes by {by}", via_in_review=True)  # GAPS-1336: stamp above is the mark
+    if _restamp:
+        _lc_now = _lc(fm)
+        fm.setdefault("history", []).append(f"{t} {_lc_now}->{_lc_now} side-review re-stamp yes by {by} over gate-invalid evidence")
+    else:
+        jobs.move(fm, "IN_REVIEW", f"side-review yes by {by}", via_in_review=True)  # GAPS-1336: stamp above is the mark
     jobs.write(p, fm, body)
+    if _restamp and _lc(fm) == "DONE":
+        return f"{iid} side-review re-stamped yes by {by}; DONE preserved, cross-review kept"
     return f"{iid} side-reviewed yes by {by}; IN_REVIEW — waiting only on the other side's cross-review"
 
 def revert(iid, reason):
@@ -226,7 +268,7 @@ def selftest():
         mk("T-IMG-noema-R1", type_id="PDF-PANEL-IMAGE")
         try: stamp("T-IMG-noema-R1", "Context-agent", "yes", "reran checks, composition kept"); raise AssertionError("forbidden-gate")
         except SystemExit: ok += 1  # image yes without forbidden-trait line refused (n-3120)
-        stamp("T-IMG-noema-R1", "Context-agent", "yes", "reran checks; forbidden: readable-icon tiles absent, plain dials kept; sampled 5 provenance claims 0/5 wrong")
+        stamp("T-IMG-noema-R1", "Context-agent", "yes", "reran checks; forbidden: readable-icon tiles absent, plain dials kept; sampled 5 claims vs brief blob 18763a19, 0/5 wrong: (1) plate; (2) dials; (3) axes; (4) balloons; (5) provenance")  # n-3161 conjunction
         fm, _ = jobs.read(jobs.inst_path("T-IMG-noema-R1")); assert fm["lifecycle"] == "IN_REVIEW"; ok += 1  # with trait line passes
         # n-3153/n-3161 plants: sample-5 side yes needs wrong-count AND cite/blob hex AND enumerated claims
         mk("T-S5-ravi-R1", type_id="PDF-SEG-CONTEXT",
@@ -237,8 +279,55 @@ def selftest():
                    "sample-5 claims checked against cited standards, wrong-count 0/5, cites resolved in context_pack.md"); raise AssertionError("sample5-token")
         except SystemExit: ok += 1  # n-3161 REG38 thin token stamp refused at side stamp too
         stamp("T-S5-ravi-R1", "Context-agent", "yes",
-              "sampled 5 claims vs TRANSCRIPT_LOCKED blob 42c28f33 at cited sha 4934b74f: (1) Purpose, (2) panels/beats, (3) P19-P22 verbatim, (4) carry_in, (5) no repeat; 0/5 wrong")
+              "sampled 5 claims vs TRANSCRIPT_LOCKED blob 42c28f33 at cited sha 4934b74f, 0/5 wrong: (1) Purpose; (2) P19 balloon; (3) P20 balloon; (4) P21 visual; (5) P22 visual")
         fm, _ = jobs.read(jobs.inst_path("T-S5-ravi-R1")); assert fm["lifecycle"] == "IN_REVIEW"; ok += 1  # n-3151 detailed stamp passes
+        # n-3181 REG44 trap: IN_REVIEW over gate-invalid evidence re-stamps;
+        # IN_REVIEW over valid evidence refuses (no double stamp)
+        mk("T-S5-ravi-R2", type_id="PDF-SEG-CONTEXT", lifecycle="IN_REVIEW",
+           review_method="sample 5 claims from the pack, resolve each cite at its sha; pass only if <=1/5 wrong, with evidence",
+           side_review={"by": "Context-agent", "verdict": "yes", "evidence": "checks 2/2 exit 0; sampled 5 claims: locked balloons exact, whole standards, wrong-count 0/5, cites in pack", "at": "2026-12-19T17:49:50+00:00"},
+           side_reviews=[{"by": "Context-agent", "verdict": "yes", "at": "2026-12-19T17:49:50+00:00"}])
+        stamp("T-S5-ravi-R2", "ravi-sprint1324", "yes",
+              "sampled 5 claims vs pack blob 8961e061 cites @72882f85, 0/5 wrong: (1) Purpose; (2) index; (3) P10 balloon; (4) P12 balloon; (5) carry-in")
+        fm, _ = jobs.read(jobs.inst_path("T-S5-ravi-R2"))
+        assert fm["lifecycle"] == "IN_REVIEW" and fm["side_review"]["by"] == "ravi-sprint1324" \
+            and any(s.get("superseded_reason") for s in fm["side_reviews"]); ok += 1  # trap re-stamp lands, old kept
+        try: stamp("T-S5-ravi-R2", "ravi-sprint1324", "yes",
+                   "sampled 5 claims vs pack blob 8961e061 cites @72882f85, 0/5 wrong: (1) a; (2) b; (3) c; (4) d; (5) e"); raise AssertionError("double-stamp")
+        except SystemExit: ok += 1  # valid evidence never re-stamped
+        # REG48 trap: DONE over gate-invalid (no-hex) side evidence re-stamps,
+        # cross-review preserved byte-for-byte; hex-less re-stamp refuses;
+        # DONE without a yes cross-review never re-stamps (revert's case)
+        _cross = {"by": "ravi-Production-agent", "verdict": "yes",
+                  "evidence": "sampled (1) P10 B078 (2) P11 B081 (3) P12 B082 (4) P13 B079 (5) verbatim; wrong 0/5; cites @b7665d70ee2b blobs resolved",
+                  "at": "2026-12-19T22:12:47+00:00"}
+        mk("T-S5-ravi-R3", type_id="PDF-SEG-DRAFT", lifecycle="DONE", claimed_by="TestB-1655",
+           review_method="sample 5 panels from the draft, pass only if <=1/5 wrong, with evidence",
+           side_review={"by": "TestB-agent", "verdict": "yes",
+                        "evidence": "sampled claims: (1) P10 balloon, (2) P11 balloon, (3) axis_labels [], (4) purpose pack-verbatim, (5) briefs match; wrong-count 0/5; cites/blob/sha draft.json checked, checks 5/5",
+                        "at": "2026-12-19T22:01:35+00:00"},
+           side_reviews=[{"by": "TestB-agent", "verdict": "yes", "at": "2026-12-19T22:01:35+00:00"}],
+           review=dict(_cross), reviewed_at="2026-12-19T22:12:47+00:00")
+        try: stamp("T-S5-ravi-R3", "ravi-sprint1725", "yes",
+                   "sampled 5 claims, 0/5 wrong, cites resolved: (1) P10; (2) P11; (3) P12; (4) P13; (5) briefs"); raise AssertionError("done-restamp-hexless")
+        except SystemExit: ok += 1  # re-stamp without hex still unlandable, refused
+        stamp("T-S5-ravi-R3", "ravi-sprint1725", "yes",
+              "sampled 5 claims vs transcript blob b7665d70ee2b, 0/5 wrong: (1) P10 B078; (2) P11 B081; (3) P12 B082; (4) P13 B079; (5) briefs verbatim")
+        fm, _ = jobs.read(jobs.inst_path("T-S5-ravi-R3"))
+        assert fm["lifecycle"] == "DONE" and fm["review"] == _cross and fm["reviewed_at"] == "2026-12-19T22:12:47+00:00" \
+            and fm["side_review"]["by"] == "ravi-sprint1725" \
+            and any(s.get("superseded_reason") for s in fm["side_reviews"]) \
+            and any("DONE->DONE side-review re-stamp" in h for h in fm["history"]); ok += 1  # DONE re-stamp lands, cross kept
+        try: stamp("T-S5-ravi-R3", "ravi-sprint1725", "yes",
+                   "sampled 5 claims vs transcript blob b7665d70ee2b, 0/5 wrong: (1) a; (2) b; (3) c; (4) d; (5) e"); raise AssertionError("done-double-stamp")
+        except SystemExit: ok += 1  # valid DONE side evidence never re-stamped
+        mk("T-S5-ravi-R4", type_id="PDF-SEG-DRAFT", lifecycle="DONE", claimed_by="TestB-1655",
+           review_method="sample 5 panels from the draft, pass only if <=1/5 wrong, with evidence",
+           side_review={"by": "TestB-agent", "verdict": "yes", "evidence": "sampled claims: (1) a, (2) b, (3) c, (4) d, (5) e; wrong-count 0/5; cites checked",
+                        "at": "2026-12-19T22:01:35+00:00"})
+        try: stamp("T-S5-ravi-R4", "ravi-sprint1725", "yes",
+                   "sampled 5 claims vs transcript blob b7665d70ee2b, 0/5 wrong: (1) a; (2) b; (3) c; (4) d; (5) e"); raise AssertionError("done-no-cross")
+        except SystemExit: ok += 1  # DONE with no cross-review to preserve refuses
         mk("T-P-pool-PROD", run_kind="production")
         try: stamp("T-P-pool-PROD", "Production-agent", "yes", "reran checks ok"); raise AssertionError("prod")
         except SystemExit: ok += 1  # production refused (seal path is jobs.review)
