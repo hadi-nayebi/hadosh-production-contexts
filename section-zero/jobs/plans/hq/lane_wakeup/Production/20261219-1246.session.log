@@ -1,0 +1,30 @@
+session_id: prod-worker-20261219-1246-b2
+12:46:44 step 1 RUN date; ls OPS-LANE-WAKEUP.md lane_wake.py; mkdir -p lane_wakeup/Production scratch
+12:46:44 step 1 EXIT 0 stamp 20261219-1246 EST, files present
+12:46:50 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md
+12:46:50 step 2 EXIT 0 v15 read
+12:46:55 step 3 RUN read plans/AGENTS.md and plans/job_types/AGENTS.md
+12:46:55 step 3 EXIT 0 house rules read
+12:47:00 step 4 RUN git fetch -q --depth 1500 origin muse/sz-jobs; git log FETCH_HEAD; ls lane_wakeup/Production tail
+12:47:04 step 4 EXIT 0 fetch 0, head 72882f85cd 12:46:43Z batch, prev 1244 + resp present
+12:47:10 step 5 RUN cat 20261219-1244.md and 20261219-1244-resp.md
+12:47:10 step 5 EXIT 0 prev picked none exit4, resp present
+12:47:20 step 6 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+12:47:20 step 6 EXIT 0 seen 0, open 207 lines, lens truth
+12:47:30 step 7 RUN lane_wake.py --lane Production --worker Production-1246 --side ravi --run-kind production --claim
+12:47:35 step 7 EXIT 4 NONE claimable, SKIPPED REG43+REG44 noema side, resp-debt 5 oldest 20261218-0110
+12:47:45 step 8 RUN grep lifecycle/claimed_by REG42/43/44 pairs; grep IN_REVIEW/SUBMITTED instances
+12:47:45 step 8 EXIT 0 REG42-noema SUBMITTED Execute-1231, REG44-ravi CLAIMED Context-1246, 3 IN_REVIEW ravi
+12:47:55 step 9 RUN python lifecycle counts (truncated read) + git fetch FETCH_HEAD
+12:47:59 step 9 EXIT 0 counts unreliable (2000-char read), head 3547b39628; recount by grep next
+12:48:05 step 10 RUN ls plans/job_instances counts
+12:48:05 step 10 EXIT 0 1243 instance files
+12:48:10 step 11 RUN grep -h lifecycle counts; production CLAIMABLE; SUBMITTED list
+12:48:10 step 11 EXIT 0 CLAIMABLE 2 (both noema test), CLAIMED 1, IN_REVIEW 3, SUBMITTED 1, production CLAIMABLE 0
+12:48:18 step 12 RUN grep REG43|REG44 asks-open scratch
+12:48:18 step 12 EXIT 0 A-1414/A-1421 pass2 asks now superseded by CLAIMABLE pairs
+12:48:22 step 13 RUN asks.py add --help
+12:48:22 step 13 EXIT 0 refused empty kind, syntax confirmed from body
+12:48:29 step 14 RUN asks.py add NOEMA run REG43+REG44 noema, side-review REG42-noema
+12:48:29 step 14 EXIT 0 A-1424
+12:48:35 step 15 DECIDE picked none caught up, no own review/xrev/pass2 owed, capacity to graduation support

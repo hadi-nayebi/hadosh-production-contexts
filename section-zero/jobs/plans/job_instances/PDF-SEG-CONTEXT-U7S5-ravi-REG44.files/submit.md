@@ -1,0 +1,2 @@
+instance: PDF-SEG-CONTEXT-U7S5-ravi-REG44
+result: submitted unit-07 S5 context pack (panels P10 P11 P12 P13, beats B078 B081 B082 B079, segment_index 5 of 5, carry_in unit-07/S4) at plans/job_instances/PDF-SEG-CONTEXT-U7S5-ravi-REG44/context_pack.md; 13 cited claims, exactly one Purpose claim, standards T1-T4 V1-V45 whole groups, cites at fresh head 72882f85cddf where segments 8f82a9dd, transcript b7665d70 and standards 02ed877b blobs match the instance pins
