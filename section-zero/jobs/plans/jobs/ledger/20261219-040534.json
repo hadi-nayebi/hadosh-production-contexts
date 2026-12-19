@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "TLDR-B0402",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0402.md",
+   "hq/lane_wakeup/TestB/20261219-0402.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0402 picked none exit4",
+  "enqueued_at": 1797671075.7316952
+ },
+ {
+  "job_id": "ENG-seal-04044210",
+  "author": "noema",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R18.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: OPS-LANE-RESPOND-noema-R18",
+  "enqueued_at": 1797671084.215402
+ },
+ {
+  "job_id": "TLDR-0403",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0402-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0402-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TestB response 0402 accept",
+  "enqueued_at": 1797671092.3477225
+ },
+ {
+  "job_id": "SWEEP-0405",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-0402__testb__0402.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
