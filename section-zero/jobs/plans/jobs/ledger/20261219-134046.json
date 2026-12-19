@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "GAPS-1236a",
+  "author": "ravi",
+  "files": [
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 491,
+  "lines_removed": 442,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C059/C110 pause/count mark gate row70",
+  "enqueued_at": 1797702199.22685
+ },
+ {
+  "job_id": "TLDR-P1338",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1338.md",
+   "hq/lane_wakeup/Production/20261219-1338.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production wakeup 1338 picked none caught up",
+  "enqueued_at": 1797705567.5165493
+ },
+ {
+  "job_id": "SWEEP-1340",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1333-resp.md",
+   "hq/team_ravi/production-20261219-1337__production__1337.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
