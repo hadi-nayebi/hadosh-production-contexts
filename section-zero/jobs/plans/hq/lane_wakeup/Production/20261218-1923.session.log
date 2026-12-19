@@ -1,0 +1,19 @@
+session_id: prod-worker-20261218-1923-8f3a1c7d
+19:23:35 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/job_types/ops/OPS-LANE-WAKEUP.md
+19:23:35 step 1 EXIT 0 stamp 20261218-1923, type present
+19:24:07 step 2 RUN ls -t plans/hq/lane_wakeup/Production/ | head -30; cat 20261218-1917.md + resp
+19:24:07 step 2 EXIT 0 previous 1917 picked none caught up, resp exit: none (A-707 class), resp-debt 3
+19:25:24 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+19:25:24 step 3 EXIT 0 fresh head b0534fd759 batch 19:23:40 5 jobs
+19:26:04 step 4 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+19:26:04 step 4 EXIT 0 seen ok, open 189 all REPEATED A-123..A-1033, lens communication
+19:26:04 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1923 --side ravi --run-kind production --claim
+19:29:13 step 5 EXIT 4 NONE claimable, SKIPPED PDF-PANEL-IMAGE-U6S1P2-noema-REG14 side noema, resp-debt 3 oldest 20261218-0110
+19:29:13 step 6 RUN production census + REG14/REG13-R lifecycle grep
+19:29:13 step 6 EXIT 0 production DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 open0 submitted0; ravi-REG14 CLAIMED Context-1918 test, noema-REG14 CLAIMABLE test, REG13-R PENDING
+19:29:13 step 7 RUN git log FETCH_HEAD + ls-tree Production 1917
+19:29:13 step 7 EXIT 0 fresh 183f056237 noema-REG14 claimed Forward-1912; 1917 wake+log landed, 1917-resp not at fresh head
+19:29:13 DECIDE picked none caught up, no critique/review/pass2 offered, no new MINT ask; existing A-1007/A-1033/A-707/A-949 carry the faults
+19:29:13 step 8 RUN write 20261218-1923.md TLDR MINIMAL
+19:29:13 step 8 EXIT 0 TLDR written
+19:29:13 step 9 RUN python3 plans/context/jobcommit.py TLDR-P1923 --files TLDR + session log --author ravi

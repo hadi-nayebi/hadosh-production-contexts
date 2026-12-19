@@ -1,0 +1,76 @@
+[
+ {
+  "job_id": "TLDR-B1926",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1926.md",
+   "hq/lane_wakeup/TestB/20261218-1926.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup picked none",
+  "enqueued_at": 1797640167.5079644
+ },
+ {
+  "job_id": "ENG-seal-19292355",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U6S1P2-ravi-REG14.files/submit.md",
+   "job_instances/PDF-PANEL-IMAGE-U6S1P2-ravi-REG14.md",
+   "job_instances/PDF-PANEL-IMAGE-U6S1P2-ravi-REG14/P2-mask.png",
+   "job_instances/PDF-PANEL-IMAGE-U6S1P2-ravi-REG14/P2-plate.png",
+   "job_instances/PDF-PANEL-IMAGE-U6S1P2-ravi-REG14/P2.png",
+   "job_instances/PDF-PANEL-IMAGE-U6S1P2-ravi-REG14/P2.provenance.txt"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-PANEL-IMAGE-U6S1P2-ravi-REG14, P2-plate., P2., P2.provenance., submit, P2-mask.",
+  "enqueued_at": 1797640171.720069
+ },
+ {
+  "job_id": "TLDR-P1923",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1923.md",
+   "hq/lane_wakeup/Production/20261218-1923.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1923 picked none caught up",
+  "enqueued_at": 1797640174.4992397
+ },
+ {
+  "job_id": "TLDR-1927",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1926-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1926-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1926 accept",
+  "enqueued_at": 1797640213.7488241
+ }
+]

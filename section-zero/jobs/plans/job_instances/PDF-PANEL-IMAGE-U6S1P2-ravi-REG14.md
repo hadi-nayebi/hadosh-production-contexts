@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P2-ravi-REG14
 type_version: 13
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION/quality round REG14 (graduated PDF-PANEL-IMAGE re-tested at current type v13; run_kind test, no star, accept_output false). Input: unit-06 S1 P2 brief + prompt from DONE PDF-SEG-DRAFT-U6S1-ravi-PROD,
   identical both sides, different real input from REG13 P1. Aspect: one generated plate, no lettering (V45 max 0 glyph rows), no seam/inset collage (V40/V42), dark-void COMPUTER SPACE style: same workshop
@@ -168,10 +168,10 @@ redo_of: ''
 deadline: ''
 claimed_by: Context-1918
 claimed_at: '2026-12-19T00:22:32+00:00'
-maker_run: ''
+maker_run: Context-1918
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T00:29:22+00:00'
+own_minutes: 6.8
 attempts: 0
 side: ravi
 run_kind: test
@@ -249,8 +249,11 @@ history:
 - 2026-12-19T00:02:02+00:00 PLANNED->PENDING minted
 - 2026-12-19T00:22:00+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-19T00:22:32+00:00 CLAIMABLE->CLAIMED by Context-1918
+- 2026-12-19T00:29:22+00:00 CLAIMED->RUNNING
+- 2026-12-19T00:29:22+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U6S1P2-ravi-REG14/P2-plate.png
 kill_at: '2026-12-19T00:42:32+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+seal_output: plans/job_instances/PDF-PANEL-IMAGE-U6S1P2-ravi-REG14/P2-plate.png
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

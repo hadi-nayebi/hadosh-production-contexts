@@ -1,0 +1,14 @@
+session_id: 89644f13-bac5-4e58-96a7-f3a42e0d54a0
+19:26:21 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+19:26:31 step 1 EXIT 0 fetch done
+19:26:43 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+19:26:48 step 2 EXIT 0 asks seen/open/lens
+19:27:00 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1926 --side ravi --claim
+19:28:14 step 3 EXIT 4 lane_wake claim
+19:28:54 step 4 RUN grep lifecycle/claimed_by REG14+REG13 instances; git rev-parse FETCH_HEAD
+19:28:56 step 4 EXIT 0 verified REG14/REG13
+19:29:23 DECIDE picked none exit4 is true: ravi REG14 CLAIMED Context-1918, noema REG14 side-skipped, noema REG13 awaiting own-side side_review; repeat A-921 not new ask
+19:29:24 step 5 RUN write TLDR 20261218-1926.md + jobcommit TLDR-B1926
+19:29:24 step 5 EXIT 0 TLDR written
+19:29:24 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1926 TestB wakeup picked none --files plans/hq/lane_wakeup/TestB/20261218-1926.md plans/hq/lane_wakeup/TestB/20261218-1926.session.log plans/hq/asks.jsonl --author ravi
+19:29:27 step 6 EXIT 0 jobcommit queued TLDR-B1926

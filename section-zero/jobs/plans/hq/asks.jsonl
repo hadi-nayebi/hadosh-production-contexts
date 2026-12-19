@@ -6522,3 +6522,9 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T00:25:27Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T00:26:44Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T00:26:48Z"}
+{"ev": "add", "id": "A-1035", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "production", "what": "Fix engine review() redo path: rewrite instance-owned paths to -R id, re-pin skill/style, stamp C43 identity (route redo through mint stamping) with planted test; every rejection currently mints a flagged redo", "evidence": "sprint1915 diagnosis: REG13-R targets point at rejected REG13, skill pin dropped, identity null (n-3014); jobs.py review ~2769 copies fm verbatim, bypasses mint ~1455/1470", "concept": "C110", "ts": "2026-12-19T00:29:34Z"}
+{"ev": "add", "id": "A-1036", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "allocation", "what": "Trigger readiness() in same wake as pass-2 record so clean pair flips PENDING->CLAIMABLE without waiting for a later wake", "evidence": "sprint1915: REG14 pair pass2 clean 19:11 EST sat PENDING ready 0/0 until readiness ran ~19:22; mint_critique.record only appends stamp", "concept": "C188", "ts": "2026-12-19T00:29:36Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T00:30:45Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T00:30:47Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T00:31:11Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T00:31:15Z"}
