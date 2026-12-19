@@ -1,0 +1,22 @@
+session_id: testb-worker-20261219-1258-50fc2885
+12:59:14 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+12:59:18 step 1 EXIT 0 no output
+12:59:18 step 2 RUN git -C ~/workspace/section-zero/repo rev-parse FETCH_HEAD
+12:59:18 step 2 EXIT 0 097a25d3d0d067a05dc9d1e55da31e5919097bef
+12:59:18 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+12:59:18 step 3 EXIT 0 seen
+12:59:18 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+12:59:18 step 4 EXIT 0 🔴 REPEATED A-1417 LANE · Fix REVIEW-DEADLINE fallback for PDF-SEG-CONTEXT-U6S4-ravi-REG40: fallback stamp refused, evidence missing wrong-count and cite/blob/sha, so overdue cross-
+12:59:18 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+12:59:18 step 5 EXIT 0 growth
+12:59:24 step 6 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb1258-open.txt; wc -l ~/workspace/scratch/testb1258-open.txt; head -5 ~/workspace/scratch/testb1258-open.txt
+12:59:24 step 6 EXIT 0 🔴 REPEATED A-66 LANE · Pin ASSET-PLAN producer/granularity rules: same U1 input gave 39 rows noema (IMG-GENERATE objects, 15 balloon rows, music) vs 51 ravi (BL-MODEL objects, 1 ba
+12:59:24 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1258 --side ravi --claim
+12:59:34 step 7 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED).
+12:59:39 step 8 RUN for id in PDF-SEG-CONTEXT-U7S5-noema-REG44 PDF-SEG-CONTEXT-U6S4-ravi-REG40 PDF-SEG-CONTEXT-U7S3-ravi-REG42 PDF-SEG-CONTEXT-U7S4-noema-REG43 PDF-SEG-CONTEXT-U7S5-ravi-REG44; do echo ==$id; grep -E '^(lifecycle|claimed_by|claimed_at|done_at|type_id|type_version):' plans/job_instances/$id.md | head -6; done; date -u '+now %Y-%m-%dT%H:%M:%SZ'
+12:59:39 step 8 EXIT 0 now 2026-12-19T17:59:39Z
+12:59:47 step 9 RUN grep -nE 'CLAIMABLE|17:4|history|approved' plans/job_instances/PDF-SEG-CONTEXT-U7S5-noema-REG44.md | head -30
+12:59:47 step 9 EXIT 0 165:- 2026-12-19T17:46:41+00:00 PENDING->CLAIMABLE inputs ready
+13:00:08 DECIDE picked none: exit4, 0 eligible TestB test/review/pass2; noema REG44 CLAIMABLE 17:46:41Z 13m old inside 30m claim deadline fallback 18:16:41Z; ravi REG40/REG42/REG44 IN_REVIEW noema cross-review; noema REG43 SUBMITTED awaiting own-side stamp
+13:00:14 step 10 RUN python3 plans/context/jobcommit.py TLDR-B1258 'TestB 1258 wakeup picked none exit4' --files plans/hq/lane_wakeup/TestB/20261219-1258.md plans/hq/lane_wakeup/TestB/20261219-1258.session.log plans/hq/asks.jsonl --author ravi
+13:00:20 step 10 EXIT 0 2026-12-19 13:00:19 QUEUED TLDR-B1258 catalog/done (rowless): TestB 1258 wakeup picked none exit4 (3 files, depth 1)

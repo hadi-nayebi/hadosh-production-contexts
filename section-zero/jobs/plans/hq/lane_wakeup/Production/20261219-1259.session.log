@@ -1,0 +1,13 @@
+session_id: prod-worker-20261219-1259-x7k2
+12:59:45 step 1 RUN date; ls previous wakeup; read OPS-LANE-WAKEUP v15; git fetch muse/sz-jobs
+12:59:45 step 1 EXIT 0 previous 1256 resp exists; fetch exit128 shallow changed, FETCH_HEAD 097a25d3 12:58 batch
+12:59:51 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+13:00:03 step 2 EXIT 0 seen/open/lens truth; open asks huge list saved tool output
+13:00:03 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1259 --side ravi --run-kind production --claim
+13:00:25 step 3 EXIT 4 NONE claimable SKIPPED REG44-noema side!=ravi resp-debt6
+13:00:25 step 4 RUN python scan production counts, SUBMITTED/IN_REVIEW, asks open count, fresh head
+13:00:43 step 4 EXIT 0 production325 DONE267 HELD37 CLAIMABLE0 SUBMITTED0 IN_REVIEW3 ravi REG40/42/44 open_asks208; FETCH_HEAD ref gone after shallow fetch exit128, earlier FETCH_HEAD 097a25d3
+13:00:43 DECIDE picked none caught up graduation bottleneck, no own review/xrev/pass2 stamp owed, no new MINT ask (A-1424 covers REG44-noema)
+13:01:05 step 5 RUN write TLDR 20261219-1259
+13:01:05 step 5 EXIT 0 TLDR written
+13:01:05 step 6 RUN python3 plans/context/jobcommit.py TLDR-P1259 "Production 1259 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-1259.md plans/hq/lane_wakeup/Production/20261219-1259.session.log plans/hq/asks.jsonl --author ravi

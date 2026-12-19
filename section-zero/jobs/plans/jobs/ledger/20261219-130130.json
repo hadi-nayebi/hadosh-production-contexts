@@ -1,0 +1,94 @@
+[
+ {
+  "job_id": "TLDR-B1258",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1258.md",
+   "hq/lane_wakeup/TestB/20261219-1258.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1258 wakeup picked none exit4",
+  "enqueued_at": 1797703219.9333925
+ },
+ {
+  "job_id": "TLDR-1258",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1258-resp.md",
+   "hq/lane_wakeup/Context/20261219-1258-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-1258.md",
+   "hq/lane_wakeup/Context/20261219-1258.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 71,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1258 picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1258",
+  "enqueued_at": 1797703220.7196977
+ },
+ {
+  "job_id": "TLDR-1259",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1258-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1258-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1258 accept",
+  "enqueued_at": 1797703240.743504
+ },
+ {
+  "job_id": "TLDR-P1259",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1259.md",
+   "hq/lane_wakeup/Production/20261219-1259.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1259 picked none caught up",
+  "enqueued_at": 1797703265.7597966
+ },
+ {
+  "job_id": "SWEEP-1301",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-1258__context__1258.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
