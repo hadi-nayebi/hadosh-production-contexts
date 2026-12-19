@@ -1,0 +1,18 @@
+session_id: testb-worker-20261219-1153-c47d
+11:53:30 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs && git -C ~/workspace/section-zero/repo rev-parse --short=10 FETCH_HEAD
+11:53:33 step 1 EXIT 0 962f00d814
+11:53:33 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+11:53:33 step 2 EXIT 0 seen
+11:53:33 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+11:53:33 step 3 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 190
+11:53:33 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+11:53:33 step 4 EXIT 0 truth
+11:53:33 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1153 --side ravi --claim
+11:53:38 step 5 EXIT 3 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+11:53:38 step 6 RUN grep lifecycle counts plans/job_instances
+11:53:38 step 6 EXIT 0 {'INVALIDATED': 4, 'DONE': 17} claimable=[] pending=[] submitted=[] inrev=[]
+11:54:31 DECIDE step6 python count read only first 3000 chars and undercounted; grep lifecycle recount is authoritative: DONE 858 HELD 40 PENDING 2 CLAIMED 1 (REG39-R) CLAIMABLE 0 SUBMITTED 0 IN_REVIEW 0; picked none exit3, reprint A-37, no new ask
+11:54:31 step 7 RUN shape check TLDR bound lines
+11:54:31 step 7 EXIT 0 shape ok
+11:54:31 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1153 "TestB wakeup picked none" --files plans/hq/lane_wakeup/TestB/20261219-1153.md plans/hq/lane_wakeup/TestB/20261219-1153.session.log --author ravi
+11:54:32 step 8 EXIT 0 queued TLDR-B1153
