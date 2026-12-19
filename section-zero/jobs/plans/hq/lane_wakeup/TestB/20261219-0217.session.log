@@ -1,0 +1,22 @@
+session_id: d0423c62-5fcc-4481-bbca-0b95b85d9cb4
+02:17:08 step 0 RUN date; ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py
+02:17:08 step 0 EXIT 0 stamp 20261219-0217 free, type and picker exist
+02:17:20 step 1 RUN read OPS-LANE-WAKEUP.md v15; ls -t plans/hq/lane_wakeup/TestB
+02:17:20 step 1 EXIT 0 latest 0210 paired resp present
+02:17:30 step 2 RUN read plans/AGENTS.md, plans/job_types/AGENTS.md, 20261219-0210.md, 20261219-0210-resp.md, 20261219-0210.session.log
+02:17:30 step 2 EXIT 0 previous picked-none exit3 mint fault A-1147, resp paired
+02:17:42 step 3 RUN git fetch repo muse/sz-jobs; asks.py seen/open/lens --job sz-testb-lane-tldr
+02:17:59 step 3 EXIT 0 fresh head 667776d6c3, asks open 178 oldest A-37 729 runs/3308m, lens production
+02:17:59 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0217 --side ravi --claim
+02:18:08 step 4 EXIT 3 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt TestB debt=6 oldest 20261218-1603: builder pick NOT blocked (OPS-LANE-
+02:18:18 step 5 RUN census lifecycles plans/job_instances; list SUBMITTED/IN_REVIEW/CLAIMABLE/CLAIMED
+02:18:18 step 5 EXIT 0 census recorded above, interesting listed
+02:18:27 step 6 RUN asks.py add MINT C149 picked-none 0217
+02:18:27 step 6 EXIT 0 ask added (see output)
+02:18:42 DECIDE picked none exit3 is mint fault A-1149; lens production = test lane produced nothing because queue empty, 0 SUBMITTED/IN_REVIEW so no review/xrev/pass2 owed
+02:18:42 step 7 RUN write plans/hq/lane_wakeup/TestB/20261219-0217.md
+02:18:42 step 7 EXIT 0 TLDR written picked none
+02:19:01 step 8 RUN TLDR shape check picked-none
+02:19:01 step 8 EXIT 0 shape_ok
+02:19:01 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0217 TestB-0217-picked-none --files plans/hq/lane_wakeup/TestB/20261219-0217.md plans/hq/lane_wakeup/TestB/20261219-0217.session.log plans/hq/asks.jsonl --author ravi
+02:19:02 step 9 EXIT 0 queued TLDR-B0217

@@ -1,0 +1,11 @@
+session_id: ctx-worker-20261219-0217-7fbb8f4f
+02:17:34 step 1 RUN git fetch muse/sz-jobs + previous report + asks seen/open
+02:17:50 step 1 EXIT 0 fetch ok, prev 0214 paired, asks open huge list saved next
+02:18:03 step 2 RUN lane_wake --lane Context --worker Context-0217 --side ravi --claim
+02:18:24 step 2 EXIT 3 NONE claimable, killed none running none blocked none
+02:18:24 step 3 RUN census + asks open count + lens next
+02:18:50 DECIDE no new ask: picked-none mint fault already A-1069/A-1105, duplicate forbidden
+02:18:50 step 4 RUN write TLDR 20261219-0217.md + jobcommit TLDR-0217
+02:18:50 step 4 EXIT 0 TLDR written
+02:18:50 step 5 RUN jobcommit TLDR-0217 + verify
+02:18:59 step 5 EXIT 0 QUEUED TLDR-0217 depth 1

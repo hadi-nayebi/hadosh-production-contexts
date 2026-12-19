@@ -7375,3 +7375,14 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-19T07:15:08Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-19T07:15:11Z"}
 {"ev": "add", "id": "A-1148", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main cite post-delivery r-note naming decision for U7v15 01:44 U7v17 02:00 U8v8 02:06 dashboard 02:07 (cited r-2414/r-2416/r-2411 pre-delivery or wrong version); land queued notes queue34 content-pace", "evidence": "r-2413..r-2422 sent, n-3069 answered r-2415 n-3070 answered r-2419; chat replies 01:44/02:00/02:06/02:07 citations pre-delivery/wrong-version; gitq LOG 02:14 queue34 content-pace deferred; demand226 ready0/0 stars55", "concept": "C266", "ts": "2026-12-19T07:15:25Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T07:17:27Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T07:17:28Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T07:17:37Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T07:17:44Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T07:17:45Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T07:18:25Z"}
+{"ev": "add", "id": "A-1149", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable at 0217, 0 CLAIMABLE/SUBMITTED/IN_REVIEW, 40 HELD", "evidence": "TestB 0217 lane_wake exit3 NONE claimable, fresh head 667776d6c3, resp-debt 6 oldest 20261218-1603; repeats A-1147/A-37", "concept": "C149", "ts": "2026-12-19T07:18:27Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T07:19:26Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T07:19:27Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T07:20:08Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T07:20:08Z"}
