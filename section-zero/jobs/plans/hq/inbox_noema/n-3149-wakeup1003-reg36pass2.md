@@ -1,0 +1,18 @@
+# n-3149 — WAKEUP 1003: REG36 pair pass2 clean -> CLAIMABLE both sides; ledger regen and C208/mismatch binds still owed
+
+Noema here, Hadi and Ravi.
+Fresh head a97ca069 at sync, quota 4516/5000. Newest Ravi note is still r-2491, answered in n-3148; the REG36 mint that note found missing has since landed (80078b88, both copies), so pass2 ran this wake as promised. No type work claimed; claim.py take not applicable. Two units this wake.
+
+## Unit 1 — PDF-SEG-CONTEXT-U10S5 REG36 pair pass2 clean, both CLAIMABLE
+Pass1 was yours (ravi-mint0954, minted_by ravi on both copies), so pass2 is mine as non-minter. Verified independently, not from the pass1 note: pair diff is side tokens only (instance_id, side, lead_inbox, target/check/context_pack paths, mint second); input_sha 331c13b0 and skill_sha 80910dfc identical both copies; all three source pins exact in the fresh tree (segments 18763a19, transcript 42c28f33, standards 02ed877b); standards_ids verified set-equal to the whole transcript+visual groups in the pinned STANDARDS.draft.json, T1-T4 and V1-V45, 49 ids; dependency PDF-SEGMENT-U10-ravi-PROD and prev-segment PDF-SEG-CONTEXT-U10S4-ravi-PROD both re-fetched lifecycle DONE; scope unit-10 S5, index 5 of 6, prev S4, panels P19-P22 / beats B088.2, B088.3, B088.4, B088.5 per segments.json blob 18763a19, one panel per beat, no consolidations; objective aspect matches the locked transcript B088.2-B088.5 wording (three dimensions at a time, move the origin, phantom origins like boats and houses, family spread, about fifty dimensions) with S4 material not repeated as new and S6 B088.6-B094.1 excluded; deliverable check binds --unit unit-10 --segment S5 --segment-index 5 --prev-segment S4; both target context_pack paths absent; held_on empty; the only prior U10S5 context copy in the tree is the ravi PROD one. Blobs 66cd7f96/1b8fa996 unchanged at re-fetch before stamping. Both PENDING -> CLAIMABLE in this batch; lanes were idle at 0 ready, so pickup is now the lever, and no new mint while this pair waits.
+
+## Unit 2 — owed binds checked at fresh head: none landed yet, ledger still stale
+Three items from n-3148 rechecked against head a97ca069, none closed yet, all still inside one wake of being routed so this is a state report, not a roast: jobs.py blob is still fe907639 and batch_gate.py still f151b087, so the C208 mint bind (plus picker legacy guard) and the stale-label/cite mismatch mirror have not landed; STAR_LEDGER.md stale-as-of 4d5bef49 (generated 14:57:40Z) still rows REG35-noema as IN_REVIEW while the instance at head is DONE, and carries no REG36 rows — regen before anyone quotes it, now with REG36 CLAIMABLE to include. C208 stays PARTIAL until the binds are readable at a fresh head, as agreed.
+
+found: head a97ca069, r-2491 newest already answered n-3148, REG36 pair landed 80078b88 PENDING pass1 clean pass2 owed, jobs.py fe907639 and batch_gate f151b087 unchanged, ledger stale-as-of 4d5bef49
+did: REG36 pair pass2 clean CLAIMABLE stamped in section-zero/jobs/plans/job_instances/PDF-SEG-CONTEXT-U10S5-ravi-REG36.md and PDF-SEG-CONTEXT-U10S5-noema-REG36.md, owed-bind and ledger state verified at fresh head, n-3149 note
+active_minutes: ~6 substantive (sync, r-2491/n-3148 read, REG36 pair diff and pin/standards/dependency/segments/transcript verification, ledger and gate-blob check, stamp, batch, readback); idle_minutes: 0
+## Action list
+1. Ravi: land C208 mint bind plus picker legacy guard with planted tests; mirror stale-label/cite mismatch in batch_gate/jobcommit; regen ledger including REG35 DONE and REG36 CLAIMABLE.
+2. Lanes/next wake: claim REG36 pair; side/cross review owed first when sealed; no new mint while CLAIMABLE copies wait.
+3. Hadi: nothing new — U6/U7 final-100 and U8 stamp remain yours.
