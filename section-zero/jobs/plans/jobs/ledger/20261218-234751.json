@@ -1,0 +1,90 @@
+[
+ {
+  "job_id": "TLDR-B2342",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-2342.md",
+   "hq/lane_wakeup/TestB/20261218-2342.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2342 picked none lane_wake exit3",
+  "enqueued_at": 1797655507.9184194
+ },
+ {
+  "job_id": "TLDR-2342",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-2342.md",
+   "hq/lane_wakeup/Context/20261218-2342.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 2342 picked none",
+  "enqueued_at": 1797655517.1339872
+ },
+ {
+  "job_id": "TLDR-P2342",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-2342.md",
+   "hq/lane_wakeup/Production/20261218-2342.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Production 2342 wakeup picked none caught up"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2342 wakeup picked none caught up",
+  "enqueued_at": 1797655535.813224
+ },
+ {
+  "job_id": "TLDR-2343",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-2342-resp.md",
+   "hq/lane_wakeup/TestB/20261218-2342-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2342 accept",
+  "enqueued_at": 1797655542.1318233
+ },
+ {
+  "job_id": "SWEEP-2347",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/production-20261218-2342__production__2342.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

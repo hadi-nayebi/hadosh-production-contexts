@@ -1,0 +1,13 @@
+session_id: ctx-worker-20261218-2342-7e98832a
+23:43:11 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v15; read prev 2339 pair
+23:43:11 step 1 EXIT 0 fetch head 2eddb37e10; prev pair exists
+23:43:29 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open --job sz-ctx-lane-tldr; lens --job sz-ctx-lane-tldr --next
+23:43:41 step 2 EXIT 0 asks seen ok, open 145 lines, lens truth
+23:43:41 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2342 --side ravi --claim
+23:44:20 step 3 EXIT 3 NONE claimable, resp-debt debt=6 oldest 20261216-0944
+23:44:21 step 4 RUN census lifecycle counts in plans/job_instances
+23:45:08 step 4 EXIT 0 census DONE791 HELD40 zero CLAIMABLE/SUBMITTED/IN_REVIEW
+23:45:08 DECIDE picked none is mint fault repeat A-1069/A-1105, resp-debt repeat A-852, no new duplicate asks
+23:45:08 step 5 RUN OPS-LANE-WAKEUP deliverable check1 on 20261218-2342.md
+23:45:16 step 5 EXIT 0 deliverable check1 exit 0
+23:45:16 step 6 RUN python3 plans/context/jobcommit.py TLDR-2342 "Context wakeup 2342 picked none" --files plans/hq/lane_wakeup/Context/20261218-2342.md plans/hq/lane_wakeup/Context/20261218-2342.session.log --author ravi
