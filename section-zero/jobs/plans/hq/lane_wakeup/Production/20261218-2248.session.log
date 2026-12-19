@@ -1,0 +1,19 @@
+session_id: prod-worker-20261218-2248-5e62
+22:48:55 step 1 RUN cd ~/workspace/section-zero/polish && date; ls plans/hq/lane_wakeup/Production/ | tail -20; cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+22:48:55 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read; previous wake 2244, resp 2241 present
+22:49:10 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log --oneline -3 FETCH_HEAD; cat plans/hq/lane_wakeup/Production/20261218-2244.md; cat plans/hq/lane_wakeup/Production/20261218-2241-resp.md
+22:49:14 step 2 EXIT 0 fetch ok head c1b68cdfc7; 2244 picked none caught up resp-debt 3; 2241 resp exit: none
+DECIDE follow PART A worker only; PART B review/lesson is side-chat agent action
+22:49:35 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2248 --side ravi --run-kind production --claim
+22:49:42 step 3 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110
+22:49:50 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+22:49:50 step 4 EXIT 0 seen ok; open head shown (BrokenPipe on head truncation only); lens production
+22:49:55 step 5 RUN asks open to scratch + count; production census python; ls U6/U7/U8; cat STATUS.json x3
+22:49:57 step 5 EXIT 0 191 open all REPEATED A-123..A-1043; census DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 live0; U6 v7 PDF 22:49 STATUS still v6; U7 v4; U8 v5 WIP unscored
+22:50:16 step 6 RUN ls U7/U8 pdfs; ls Production 2244*/0110*/0223*/0446*
+22:50:16 step 6 EXIT 0 no U7 v5/U8 v6 PDF; 2244-resp exists; resp-debt 0110/0223/0446 still no resp
+22:50:20 step 7 RUN cat plans/hq/lane_wakeup/Production/20261218-2244-resp.md
+22:50:20 step 7 EXIT 0 2244 resp exit: none, no lesson/diagnosis
+DECIDE picked none caught up, no MINT ask; route resp-debt/exit-none/U6v7-score under A-949/A-707/A-1007, no reworded asks
+22:50:40 step 8 RUN write plans/hq/lane_wakeup/Production/20261218-2248.md MINIMAL picked none
+22:50:40 step 8 EXIT 0 TLDR written checks 1/1 commit queued TLDR-P2248
