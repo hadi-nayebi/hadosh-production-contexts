@@ -1,0 +1,11 @@
+session_id: testb-0323-dff3384d
+03:23:34 step 1 RUN git fetch repo + asks seen/open/lens --job sz-testb-lane-tldr + read prev 0319 pair + OPS-LANE-WAKEUP v15
+03:23:52 step 1 EXIT 0 fetch 5a5e3dd819 asks open 199 oldest A-37 age 750 runs/3374m lens growth prev 0319 resp present
+03:23:52 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0323 --side ravi --claim
+03:24:10 step 2 EXIT 3 NONE claimable resp-debt 6 oldest 20261218-1603 running own none blocked own none
+03:24:10 step 3 RUN python3 plans/core/jobs/demand_stat.py
+03:24:24 step 3 EXIT 0 demand 230/100 ravi 0 ready/0 running/0 waiting review noema 0/0/0 stars 55 graduated 9/101 fresh 23cba44caf
+03:24:24 DECIDE picked none is mint fault repeats A-1178/A-37; growth lens: 230/100 minted but stars 55 graduated 9/101 unchanged, 0 ready both sides
+03:24:24 step 4 RUN asks.py add MINT picked-none
+03:25:10 step 4 EXIT 0 ask A-1180
+03:25:10 step 5 RUN write TLDR + jobcommit TLDR-B0323

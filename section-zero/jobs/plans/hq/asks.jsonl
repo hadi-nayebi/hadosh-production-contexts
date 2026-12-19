@@ -7570,3 +7570,9 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T08:23:34Z"}
 {"ev": "add", "id": "A-1179", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "truth", "what": "sync unit-07 STATUS.json score_file/compare pointers to v17 (score 96) so board readers do not follow v16 files for the current version", "evidence": "Production 0322 lens truth: unit-07 STATUS version v17 score 96 but score_file unit-07-ravi-v16-score.md and compare v16, while unit-07-ravi-v17-score.md exists on disk; U8 STATUS v10 score 72 matches score-v10.md 72/100 so A-1154 premise superseded", "concept": "C463", "ts": "2026-12-19T08:24:08Z"}
 {"ev": "add", "id": "A-1180", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable at 0323, 0 ready both sides", "evidence": "TestB 0323 lane_wake exit3 NONE claimable, fresh head 5a5e3dd819, demand_stat 230/100 minted 0 ready/0 running/0 waiting review both sides stars 55 graduated 9/101, resp-debt 6 oldest 20261218-1603; repeats A-1178/A-37", "concept": "C149", "ts": "2026-12-19T08:24:25Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T08:25:07Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T08:25:07Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T08:25:24Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-19T08:25:33Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T08:26:14Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T08:26:15Z"}

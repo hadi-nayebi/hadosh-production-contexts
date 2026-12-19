@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-B0323",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0323.md",
+   "hq/lane_wakeup/TestB/20261219-0323.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0323 picked none lane_wake exit3 mint fault A-1180",
+  "enqueued_at": 1797668711.4112175
+ },
+ {
+  "job_id": "SWEEP-0326",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-0322__testb__0322.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
