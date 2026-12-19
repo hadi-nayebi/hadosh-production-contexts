@@ -1,0 +1,16 @@
+session_id: prod-worker-20261219-1329-a
+13:29:33 step 1 RUN cd ~/workspace/section-zero/polish && date; ls OPS-LANE-WAKEUP.md lane_wake.py asks.py
+13:29:33 step 1 EXIT 0 files present
+13:29:40 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+13:29:42 step 2 EXIT 0 fetch_ok d5d8cbd89977
+13:29:50 step 3 RUN read OPS-LANE-WAKEUP v15 + plans/AGENTS.md + job_types/AGENTS.md + prev 1326 TLDR/resp/session log
+13:30:10 step 3 EXIT 0 prev picked none caught up, resp-debt 6, REG45-noema DONE, REG44/45-ravi IN_REVIEW await Noema
+13:30:15 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+13:30:16 step 4 EXIT 0 seen; open 211 all REPEATED A-123..A-1435; lens growth
+13:30:25 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1329 --side ravi --run-kind production --claim
+13:30:32 step 5 EXIT 3 NONE claimable; ESCALATION resp-debt debt=6 oldest 20261218-0110; running own none
+13:30:40 step 6 RUN census production + SUBMITTED/IN_REVIEW + REG44/REG45 lifecycle (full front matter); git fetch muse/sz-jobs
+13:31:00 step 6 EXIT 0 production 325 DONE267 HELD37 REJECTED5 INVALIDATED11 CANCELLED5 CLAIMABLE0 SUBMITTED0; SUBMITTED none anywhere; IN_REVIEW REG44-ravi+REG45-ravi only, noema copies DONE; fresh head 7d56baeecd
+13:31:54 step 7 RUN growth lens: head plans/plan/PIPELINE.md (gen 2026-12-19T16:59:06Z) + grep open asks for GAP-10/graduated-no-production
+13:32:00 step 7 EXIT 0 graduated 11 stars 58/505 claimable 0; GAP-10 due A-1350, OPS-LANE-WAKEUP/PDF-RAISE10 no production A-1372, PDF-APPLY depth 0 A-163: already asked, no duplicate
+13:32:00 step 8 DECIDE caught up, no MINT ask (production coverage complete/held, graduation bottleneck); no new ask, growth findings already A-1350/A-1372/A-163; A-1435 xrev target DONE, main to close
