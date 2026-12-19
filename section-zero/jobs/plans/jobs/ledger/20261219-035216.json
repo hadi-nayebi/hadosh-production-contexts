@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "TLDR-P0350",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0350.md",
+   "hq/lane_wakeup/Production/20261219-0350.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0350 picked none caught up",
+  "enqueued_at": 1797670272.5382988
+ },
+ {
+  "job_id": "TLDR-0350",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0350-resp.md",
+   "hq/lane_wakeup/Context/20261219-0350-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0350.md",
+   "hq/lane_wakeup/Context/20261219-0350.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 61,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context wakeup 0350 picked none exit4"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0350",
+  "enqueued_at": 1797670279.6521235
+ },
+ {
+  "job_id": "TLDR-0347x",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/OPS-LANE-WAKEUP.review.v15.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "xrev0347 OPS-LANE-WAKEUP review lock takeover; noema R15/R16 cross-review checks green, stamp refused A-732 no side_review",
+  "enqueued_at": 1797670324.3468628
+ },
+ {
+  "job_id": "SWEEP-0352",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-0349__context__0349.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -1,0 +1,16 @@
+session_id: prod-worker-20261219-0350-a73ba7ac
+03:50:18 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md + previous 0347 wake/resp
+03:50:18 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read; 0347 caught up resp-debt 4 exit:none resp
+03:50:30 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+03:50:32 step 2 EXIT 0 fresh head ecca17c7dc
+03:50:40 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+03:50:40 step 3 EXIT 0 seen ok; 193 open A-123..A-1179; lens communication
+03:50:45 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0350 --side ravi --run-kind production --claim
+03:50:53 step 4 EXIT 4 NONE claimable; resp-debt 4 oldest 20261218-0110; skips noema R17/R18 side
+03:50:55 step 5 RUN production census from plans/job_instances front matter
+03:50:55 step 5 EXIT 0 DONE 267 HELD 37 REJECTED 5 INVALIDATED 11 CANCELLED 5; 0 claimable
+03:50:57 step 6 RUN ls unit-08 + STATUS.json
+03:50:57 step 6 EXIT 0 U8 v11 73, v12 rendering, no v12 PDF; U6 v16/U7 v17 latest PDFs
+03:50:59 step 7 RUN write 20261219-0350.md + session log
+03:50:59 step 7 EXIT 0 TLDR MINIMAL picked none
+DECIDE caught up not mint fault; no new ask, A-707/A-949/A-1007/A-1179 cover findings
