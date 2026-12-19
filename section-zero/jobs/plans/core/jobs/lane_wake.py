@@ -2343,6 +2343,34 @@ def selftest():
     assert "--fallback" in critique_job_text(2, "APD-ravi-R1", "Reviews", "ravi", fm=_afm); ok += 1
     _stale = critique_job_text(1, "APD-ravi-R1", "Context", "ravi", fm=_afm)  # A-740 plant: pass1 already on file
     assert "already recorded" in _stale and "--pass 1" not in _stale and "pass 2 owed" in _stale, _stale; ok += 1
+    # A-1049 plant: UNIT-PDF v11 named lane lead/[lead] (main never consumes lane work), so
+    # Context/builder lanes starved beside unpickable parents (Context 2110 picked none).
+    # Read the REAL type files: a CLAIMABLE UNIT-PDF instance carrying the type's lanes must
+    # be offered by jobs.next_for to Context, while the Hadi-gate children stay lead-only.
+    import re as _re1049
+    def _type_lanes1049(tid):
+        _tp = os.path.join(HERE, "..", "..", "job_types", "pdf", tid + ".md")
+        _tx = open(_tp).read()
+        _dl = _re1049.search(r"^default_lane:\s*(\S+)", _tx, _re1049.M).group(1)
+        _sc = _re1049.search(r"^side_chats:\s*\[(.*?)\]", _tx, _re1049.M).group(1)
+        return _dl, [x.strip().strip("\"'") for x in _sc.split(",") if x.strip()]
+    _up_dl, _up_sc = _type_lanes1049("UNIT-PDF")
+    assert (_up_dl, _up_sc) == ("builder", ["builder"]), (_up_dl, _up_sc); ok += 1   # A-1049 UNIT-PDF is builder-lane, never lead
+    _old_types1049, _old_all1049 = jobs.TYPES, jobs.all_inst
+    jobs.TYPES = os.path.abspath(os.path.join(HERE, "..", "..", "job_types"))
+    _plant1049 = [("p", {"instance_id": "UNIT-PDF-U6-ravi-R99", "type_id": "UNIT-PDF", "lifecycle": "CLAIMABLE",
+                         "side": "ravi", "run_kind": "test", "priority": 1, "default_lane": _up_dl, "side_chats": _up_sc,
+                         "filter_tags": ["pdf"], "scope": {"unit": "unit-06"}, "target_files": []}, "BODY"),
+                  ("p", {"instance_id": "PDF-STAMP80-U6-ravi-R99", "type_id": "PDF-STAMP80", "lifecycle": "CLAIMABLE",
+                         "side": "ravi", "run_kind": "test", "priority": 1,
+                         "default_lane": _type_lanes1049("PDF-STAMP80")[0], "side_chats": _type_lanes1049("PDF-STAMP80")[1],
+                         "filter_tags": ["pdf"], "scope": {"unit": "unit-06"}, "target_files": []}, "BODY")]
+    jobs.all_inst = lambda: iter(_plant1049)
+    try:
+        _offered1049 = [c[2] for c in jobs.next_for("Context", top=10)]
+    finally:
+        jobs.TYPES, jobs.all_inst = _old_types1049, _old_all1049
+    assert _offered1049 == ["UNIT-PDF-U6-ravi-R99"], _offered1049; ok += 1   # A-1049 Context/builder offered UNIT-PDF; lead STAMP80 never offered
     print(f"lane_wake selftest PASS {ok}/{ok}")   # ENGFIX-1507a: denominator was a stale literal 196 (ok was already 211)
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only

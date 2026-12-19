@@ -1,0 +1,10 @@
+session_id: ab13f393-11fd-42c6-9978-07c85394c8e2
+21:18:42 step 0 RUN cd ~/workspace/section-zero/polish && mkdir -p plans/hq/lane_wakeup/TestB ~/workspace/scratch && git fetch origin muse/sz-jobs (repo)
+21:18:42 step 0 EXIT 0 fetch ok, stamp 20261218-2118
+21:19:07 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2118 --side ravi --claim
+21:20:17 step 1 EXIT 3 NONE claimable; resp-debt debt=4 oldest 20261218-1603; 5 UNIT-PDF mint-on-empty entries lead-only do not fit TestB
+21:20:30 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-testb-lane-tldr
+21:21:05 step 2 EXIT 0 124 open asks all REPEATED oldest A-37; lens production
+21:21:05 DECIDE picked none is mint/lane-map fault, reuse open A-37 not a duplicate ask
+21:21:10 step 3 RUN write TLDR 20261218-2118.md and jobcommit TLDR-B2118
+21:21:22 step 3 EXIT 0 TLDR written

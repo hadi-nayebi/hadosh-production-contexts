@@ -1,0 +1,15 @@
+session_id: prod2117-1e9849a5ad8a
+21:17:57 step 1 RUN date; ls OPS-LANE-WAKEUP.md lane_wake.py asks.py; mkdir -p lane_wakeup/Production scratch
+21:17:57 step 1 EXIT 0 stamp 20261218-2117 files present
+21:18:00 step 2 RUN read OPS-LANE-WAKEUP.md v15; git fetch -q --depth 1500 origin muse/sz-jobs
+21:18:10 step 2 EXIT 0 FETCH_HEAD 311c0fe9b0 n-3034
+21:18:20 step 3 RUN read plans/AGENTS.md plans/job_types/AGENTS.md; ls -t lane_wakeup/Production; cat 20261218-2112.md + resp
+21:18:20 step 3 EXIT 0 prev picked none caught up, resp exit: none no lesson/diagnosis
+DECIDE claim production via lane_wake, census reviews/pass2 owed in same wake (multitasking)
+21:19:15 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2117 --side ravi --run-kind production --claim
+21:20:37 step 4 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110; running own none
+21:20:40 step 5 RUN production census from instance front matter; asks.py seen/open/lens --job sz-prod-lane-tldr
+21:21:00 step 5 EXIT 0 DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 live0 claimable0 submitted0; asks 191 open all REPEATED; lens truth
+21:21:43 step 6 RUN grep A-949/A-1007/A-380 in asks; ls resp-debt 0110/0223/0446
+21:21:43 step 6 EXIT 0 all three asks still open; resp-debt wakes have no -resp files
+DECIDE picked none is caught up, not mint fault; no new ask (A-949/A-1007 already open, never reword repeated)

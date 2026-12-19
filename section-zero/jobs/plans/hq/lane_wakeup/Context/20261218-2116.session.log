@@ -1,0 +1,16 @@
+session_id: ctx-worker-202612182116-2116
+21:16:10 step 1 RUN ls -t plans/hq/lane_wakeup/Context/ | head -30; cat 20261218-2110.md + session log + 20261218-2101-resp.md; read plans/job_types/ops/OPS-LANE-WAKEUP.md v15
+21:16:54 step 1 EXIT 0 previous wake 2110 picked none exit4, 2110-resp now present, type v15 read
+21:17:26 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open --job sz-ctx-lane-tldr; lens --job sz-ctx-lane-tldr --next
+21:17:32 step 2 EXIT 0 asks seen/open/lens captured to scratch/ctx-2116-asks.txt
+21:18:11 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+21:18:20 step 3 EXIT 0 fresh head 311c0fe9b0
+21:18:29 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2116 --side ravi --claim
+21:19:47 step 4 EXIT 3 lane_wake output captured scratch/ctx-2116-pick.txt
+21:20:19 step 5 RUN write TLDR 20261218-2116.md (picked none, exit 3)
+21:20:19 step 5 EXIT 0 TLDR written picked none
+21:20:19 DECIDE picked none per exit 3; no review/pass2 offered by picker, lead-only mint queues are a mint/lane-map fault for agent/main
+21:20:34 step 6 RUN OPS-LANE-WAKEUP v15 deliverable1 check on 20261218-2116.md (extracted from type)
+21:20:35 step 6 EXIT 0 deliverable1 TLDR shape check
+21:20:56 step 7 RUN python3 plans/context/jobcommit.py TLDR-2116 wakeup --files plans/hq/lane_wakeup/Context/20261218-2116.md plans/hq/lane_wakeup/Context/20261218-2116.session.log --author ravi
+21:21:00 step 7 EXIT 0 jobcommit TLDR-2116 queued

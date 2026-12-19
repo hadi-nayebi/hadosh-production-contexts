@@ -3,13 +3,13 @@ type_id: UNIT-PDF
 title: "Grow one unit's storyboard PDF from locked transcript to Hadi's 100"
 group: pdf
 subgroup: composite
-version: 11
+version: 12
 status: draft-for-review
 kind: composite
 children: ["PDF-SEGMENT", "PDF-SEG-CONTEXT", "PDF-SEG-DRAFT", "PDF-PANEL-IMAGE", "PDF-SEG-IMAGE", "PDF-ASSEMBLE", "PDF-LEGIBILITY", "PDF-RAISE10", "PDF-FRESH-CHECK", "PDF-STAMP80", "PDF-APPLY", "PDF-FINAL100"]
 owner: lane
-default_lane: lead
-side_chats: ["lead"]
+default_lane: builder
+side_chats: ["builder"]
 filter_tags: ["pdf", "composite", "unit", "transcript-ready"]
 ready_when: "depends_on TX-AMEND instance DONE at source sha recording the transcript lock (or the lock predates the catalog: TRANSCRIPT_LOCKED.md pinned in source at sha); video_json and transcript both pinned in source at sha; drafting never waits on another unit; neighbour PDFs pinned in source at sha"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
@@ -60,7 +60,7 @@ attempts: 0
 # UNIT-PDF — Grow one unit's storyboard PDF from locked transcript to Hadi's 100
 
 ## 1. Start
-The parent of one unit's PDF line. Its own work is only minting the children in dependency order (all at once when the transcript locks), one batched close visit, and closing when the final is stamped. It never draws, writes panels or scores. Drafting runs in parallel across units; only Hadi's stamps follow story order. Own minutes: claim 1 + mint 5 + status 2 + one batched close visit 1 + seal 1 = 10. Side-named targets (v11): each side writes plans/job_instances/<instance_id>/UNIT_PDF_STATUS.md in its own instance folder; no target ever sits inside another round's folder, and one-open counts per side so both copies of a test round can claim and close.
+The parent of one unit's PDF line. Its own work is only minting the children in dependency order (all at once when the transcript locks), one batched close visit, and closing when the final is stamped. It never draws, writes panels or scores. Drafting runs in parallel across units; only Hadi's stamps follow story order. Own minutes: claim 1 + mint 5 + status 2 + one batched close visit 1 + seal 1 = 10. Builder lane (v12, A-1049): this composite is claimed and run by a builder lane (Context/TestB), never lead — main never consumes lane work, so a lead lane starved every builder lane while this parent sat unpickable; the Hadi-gate children PDF-STAMP80/PDF-FINAL100 stay lead. Side-named targets (v11): each side writes plans/job_instances/<instance_id>/UNIT_PDF_STATUS.md in its own instance folder; no target ever sits inside another round's folder, and one-open counts per side so both copies of a test round can claim and close.
 
 If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.
 
@@ -91,7 +91,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> unit PDF line closed`
-Trailers: `Job-Type: UNIT-PDF@v11` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: UNIT-PDF@v12` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 Report line: children done N/N; final PDF sha; own minutes vs sum of children
 
 ## 6. Failure

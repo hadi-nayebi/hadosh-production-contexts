@@ -1,0 +1,11 @@
+session_id: 5eee65cf-150c-4df8-b44b-ab6b2f67b935
+21:22:56 step 0 RUN cd ~/workspace/section-zero/polish && mkdir -p plans/hq/lane_wakeup/TestB ~/workspace/scratch; read OPS-LANE-WAKEUP v15 and previous 2118 pair
+21:22:56 step 0 EXIT 0 stamp 20261218-2122 worker_session 5eee65cf-150c-4df8-b44b-ab6b2f67b935
+21:23:07 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+21:23:14 step 1 EXIT 0 fresh git fetched
+21:23:14 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2122 --side ravi --claim
+21:25:21 step 2 EXIT 4 NONE claimable; resp-debt debt=4 oldest 20261218-1603; 5 UNIT-PDF mint-on-empty failed unresolved segments_file/unit_num; 1 SKIPPED noema side
+21:25:21 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-testb-lane-tldr
+21:25:21 step 3 EXIT 0 124 open asks all REPEATED oldest A-37; lens growth
+21:25:21 DECIDE picked none is mint fault (unresolved UNIT-PDF fills), reuse open A-37 not a duplicate ask; no REVIEW/pass2 printed so owed 0/0/0
+21:25:41 step 4 RUN write TLDR 20261218-2122.md and jobcommit TLDR-B2122 --files TLDR session-log --author ravi

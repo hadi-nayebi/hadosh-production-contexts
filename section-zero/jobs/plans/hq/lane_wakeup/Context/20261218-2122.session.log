@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261218-2122-a1
+21:22:05 step 1 RUN cd polish; read OPS-LANE-WAKEUP v15 head
+21:22:05 step 1 EXIT 0 type read
+21:22:42 step 2 RUN git fetch; asks seen/open/lens
+21:22:43 step 2 EXIT 0 fetch 4909c9e193 lens truth many repeated asks
+21:22:43 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2122 --side ravi --claim
+21:24:18 step 3 EXIT 4 lane_wake output in scratch
+21:25:34 step 4 RUN asks add UNIT-PDF placeholder; scan owed reviews
+21:25:34 step 4 EXIT 0 ask added, owed reviews local 0
+21:26:01 step 5 RUN write TLDR; jobcommit TLDR-2122
+DECIDE picked none exit4 is mint fault, new ask A-1052, no duplicate for resp-debt A-852
+21:26:14 step 5 EXIT 0 TLDR queued TLDR-2122
+21:27:05 step 6 RUN jobcommit TLDR-2122 refused exit20 old row 9688 done collision; retry TLDR-2122a
+21:27:09 step 6 EXIT 0 queued TLDR-2122a

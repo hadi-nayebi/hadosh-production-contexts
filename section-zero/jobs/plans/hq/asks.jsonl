@@ -6649,3 +6649,7 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T02:25:24Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T02:25:26Z"}
 {"ev": "add", "id": "A-1052", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Fix UNIT-PDF mint-on-empty fill.resolve for segments_file and unit_num so Context mint-on-empty can mint U6/U8/U9/U10/U11", "evidence": "Context 2122 lane_wake exit 4, MINT-ON-EMPTY UNIT-PDF-U6-ravi-R1/U8-R3/U9-R4/U10-R5/U11-R6 failed unresolved placeholders segments_file unit_num, only candidate SKIPPED noema REG13-R", "concept": "C310", "ts": "2026-12-19T02:25:34Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T02:27:04Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T02:27:05Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T02:28:24Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T02:28:25Z"}
