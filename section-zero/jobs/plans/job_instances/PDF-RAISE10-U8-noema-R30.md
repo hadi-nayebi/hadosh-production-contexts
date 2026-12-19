@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U8-noema-R30
 type_version: 10
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R30 PDF-RAISE10 v10 (accept_output false): third and final raise on unit-08 second-raise PDF plans/context/units/unit-08/unit-08-raise10-ravi-r26.pdf (sha256 a12ae3e8e1674abe24f7a5f7dec61f539210705bcff36f2808da5f33024d409b,
   PatrickHand-only, produced by DONE PDF-RAISE10-U8-ravi-R26) honestly by >= min(pdf_raise_min 5, 79 - work) = 0.1 to the unstamped cap 79 using consolidation plans/context/units/unit-08/consolidation-raise10-ravi-r26.json
@@ -151,9 +151,9 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: Execute-0352
+claimed_at: '2026-12-19T08:53:06+00:00'
+maker_run: Execute-0352
 held_since: ''
 held_minutes: 0
 done_at: ''
@@ -191,7 +191,7 @@ same_input_reason: same source PDF both sides, identical objective/source/scope;
 completes_star_pair: true
 skill_path: plans/job_types/_skills/PDF-RAISE10.skill.md
 step_stamps_missing: true
-claimed_head: ''
+claimed_head: 193a11974385e6173c69a9ba253feb6321000e60
 input_sha: c88d844e171b8907150277fff3c4394c84eda58b
 skill_sha: a3dd52eed574208ab8651d6d7681d9ba6b41aa48ba73e68e63dc58ea6a8cd6d9
 critique:
@@ -210,6 +210,8 @@ critique:
 history:
 - 2026-12-19T08:43:29+00:00 PLANNED->PENDING minted
 - 2026-12-19T08:51:36+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0338
+- 2026-12-19T08:53:06+00:00 CLAIMABLE->CLAIMED by Execute-0352
+kill_at: '2026-12-19T09:13:06+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
