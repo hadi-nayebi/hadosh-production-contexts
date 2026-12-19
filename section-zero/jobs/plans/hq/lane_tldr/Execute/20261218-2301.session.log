@@ -1,0 +1,5 @@
+session_id: worker-execute-20261218-2301-0512ba50
+RUN fetch.py exit 0 head 0512ba50549d quota 4722/5000 compare 798acc70a0b5...0512ba50549d 2 commits 13 files zero job_instances
+RUN grep r-2370 exit 0 three checkers built hinge_check 6/6 H1 seam-no-owner 11 seams
+DECIDE picked none: no CLAIMABLE side:noema builder instance minted; n-3046 builders stopped ready 0/0 unchanged
+DECIDE queued TLDR-2301 for main batcher per batcher rule; claim/seal direct route not used as nothing claimed

@@ -1,0 +1,5 @@
+session_id: worker-execute-20261218-2304-001b590a
+RUN fetch.py exit 0 head 001b590aeab5 quota 4706/5000 compare 0512ba50549d...001b590aeab5 2 commits 24 files zero job_instances
+RUN grep n-3047 exit 0 lane drain 10, builders stopped ready 0/0, Execute 2255/2258 landed
+DECIDE picked none: no CLAIMABLE side:noema builder instance minted; n-3047 builders stopped ready 0/0 unchanged
+DECIDE queued TLDR-2304 for main batcher per batcher rule; claim/seal direct route not used as nothing claimed
