@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U7S5-ravi-REG48
 type_version: 20
-lifecycle: CLAIMED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG48 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S5 panels P10,P11,P12,P13 beats B078,B081,B082,B079 from DONE PDF-SEG-CONTEXT-U7S5-ravi-REG44 context pack (same pack both sides) and DONE PDF-SEGMENT-U7-pool-PROD segments.json. Why this fill: REG21
@@ -171,11 +171,11 @@ redo_of: ''
 deadline: ''
 claimed_by: TestB-1655
 claimed_at: '2026-12-19T21:55:46+00:00'
-maker_run: ''
+maker_run: TestB-1655
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T21:59:18+00:00'
+own_minutes: 3.5
 attempts: 0
 side: ravi
 run_kind: test
@@ -235,8 +235,22 @@ history:
 - 2026-12-19T21:44:17+00:00 PLANNED->PENDING minted
 - 2026-12-19T21:55:42+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-19T21:55:46+00:00 CLAIMABLE->CLAIMED by TestB-1655
+- 2026-12-19T21:59:18+00:00 CLAIMED->RUNNING
+- 2026-12-19T21:59:18+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U7S5-ravi-REG48/draft.json
+- 2026-12-19T22:01:35+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 kill_at: '2026-12-19T22:15:46+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+seal_output: plans/job_instances/PDF-SEG-DRAFT-U7S5-ravi-REG48/draft.json
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: 'sampled claims: (1) P10 balloon B078 verbatim Size age speed, (2) P11 balloon B081 verbatim regroup, (3) axis_labels [] on panels, (4) purpose pack-verbatim concept space, (5) briefs match
+    beats B078 B081; wrong-count 0/5; cites/blob/sha draft.json checked, checks 5/5'
+  at: '2026-12-19T22:01:35+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-19T22:01:35+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

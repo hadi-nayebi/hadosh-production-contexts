@@ -1,0 +1,25 @@
+session_id: testb-20261219-1655-623ebe27
+16:55:06 step 1 RUN read OPS-LANE-WAKEUP.md v15 + previous 1652 TLDR
+16:55:06 step 1 EXIT 0 previous picked none, no resp yet, CLAIMABLE 0
+16:55:30 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-testb-lane-tldr
+16:55:30 step 2 EXIT 0 seen ok, 317 open asks, lens growth
+16:56:00 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs
+16:56:00 step 3 EXIT 0 fetch ok
+16:56:10 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1655 --side ravi --claim
+16:56:37 step 4 EXIT 0 CLAIMED PDF-SEG-DRAFT-U7S5-ravi-REG48 kill 22:15:46Z, INJECTED history 2 lines 6 files
+16:57:10 step 5 RUN read instructions file + instance fills + context pack + segments + transcript beats + history files
+16:57:10 step 5 EXIT 0 all 4 source shas match pinned; P10 B078 P11 B081 P12 B082 P13 B079
+16:58:00 step 6 DECIDE one continuous pull-back in dark computer-space void, same origin; P13 carries all 13 anchor labels in axis_labels/brief, no sphere, no S4 repeat
+16:58:00 step 7 RUN write draft.json + 4 briefs + 4 prompts + submit.md via python generator
+16:58:30 step 7 EXIT 0 draft+briefs+prompts+submit written
+16:58:40 step 8 RUN python3 plans/core/jobs/jobs.py run-checks --live PDF-SEG-DRAFT-U7S5-ravi-REG48
+16:58:40 step 8 EXIT 1 balloons_effects_briefs false, other 4 exit 0; purpose field missing from panels
+16:59:00 step 9 DECIDE fix own output: add purpose field verbatim from context pack to each panel, rerun checks
+16:59:10 step 10 RUN jobs.py run-checks --live again
+16:59:10 step 10 EXIT 0 CHECKS GREEN 5/5
+16:59:30 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U7S5-ravi-REG48 --output plans/job_instances/PDF-SEG-DRAFT-U7S5-ravi-REG48/draft.json --by TestB-1655
+16:59:28 step 11 EXIT 0 SUBMITTED, ENG-COMMIT QUEUED ENG-seal-16591842 11 files
+16:59:40 step 12 RUN write TLDR plans/hq/lane_wakeup/TestB/20261219-1655.md
+16:59:40 step 12 EXIT 0 TLDR written, checks 5/5
+16:59:50 step 13 RUN python3 plans/context/jobcommit.py TLDR-B1655 --files instance TLDR session log --author ravi
+17:00:10 step 13 EXIT 0 jobcommit TLDR-B1655 queued (see TLDR commit line)

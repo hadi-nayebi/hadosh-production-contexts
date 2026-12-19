@@ -9614,3 +9614,154 @@
 {"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-19T21:59:38Z"}
 {"ev": "lens", "job": "sz-manifesto-hourly", "resp": "production", "ts": "2026-12-19T21:59:39Z"}
 {"ev": "add", "id": "A-1489", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "production", "what": "Single-lead pass2 follow-ups: lane_wake critique text still says approval-deadline owed 30m, batch_gate PENDING-to-CLAIMED mirror still side-based, demand_stat approved() lacks depends_on_instances so input-maker pass2 invisible", "evidence": "sprint1649 gate worker: mint_critique selftest 556/556 REG48 pass2 recorded claimable claimed TestB-1655; three stale surfaces named in handoff", "concept": "C188", "ts": "2026-12-19T22:00:10Z"}
+{"ev": "reject", "id": "A-10", "why": "Duplicate of newer kept ask A-55 (same fault family)", "ts": "2026-12-19T22:00:49Z"}
+{"ev": "reject", "id": "A-23", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, Ravi runs everything incl reviews, absorbed by A-1481", "ts": "2026-12-19T22:00:49Z"}
+{"ev": "reject", "id": "A-37", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1486 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:00:50Z"}
+{"ev": "reject", "id": "A-38", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:00:51Z"}
+{"ev": "reject", "id": "A-39", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, Ravi runs everything incl reviews, absorbed by A-1481", "ts": "2026-12-19T22:00:51Z"}
+{"ev": "reject", "id": "A-41", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1481 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:00:52Z"}
+{"ev": "reject", "id": "A-44", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1481 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:00:52Z"}
+{"ev": "reject", "id": "A-46", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, Ravi runs everything incl reviews, absorbed by A-1481", "ts": "2026-12-19T22:00:53Z"}
+{"ev": "reject", "id": "A-50", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1486 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:00:53Z"}
+{"ev": "reject", "id": "A-53", "why": "Duplicate of newer kept ask A-85 (same fault family)", "ts": "2026-12-19T22:00:54Z"}
+{"ev": "reject", "id": "A-57", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, Ravi runs everything incl reviews, absorbed by A-1481", "ts": "2026-12-19T22:00:54Z"}
+{"ev": "reject", "id": "A-59", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:00:54Z"}
+{"ev": "reject", "id": "A-63", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, Ravi runs everything incl reviews, absorbed by A-1481", "ts": "2026-12-19T22:00:56Z"}
+{"ev": "add", "id": "A-1490", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "stamp non-maker review on PDF-SEG-DRAFT-U7S5-ravi-REG48 (SUBMITTED TestB-1655 16:55 EST) and run PDF-SEG-DRAFT-U7S5-noema-REG48 by claim-deadline fallback when due ~17:25 EST; nothing waits on Noema", "evidence": "Production 1658 lane_wake exit4 SKIPPED noema REG48 side!=ravi; census production DONE267 HELD37 CLAIMABLE0 SUBMITTED0; only SUBMITTED instance is ravi REG48; Hadi 2026-12-19 16:42 Noema stopped", "concept": "C407", "ts": "2026-12-19T22:00:56Z"}
+{"ev": "reject", "id": "A-64", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:00:56Z"}
+{"ev": "reject", "id": "A-70", "why": "Duplicate of newer kept ask A-356 (same fault family)", "ts": "2026-12-19T22:00:58Z"}
+{"ev": "reject", "id": "A-75", "why": "Stale snapshot superseded by 2026-12-19 state (Noema stopped 16:42, U6/U7 accepted, U8 v29 landed 0a240fc8, two-board time-series dashboards) and A-1480..A-1486", "ts": "2026-12-19T22:00:58Z"}
+{"ev": "reject", "id": "A-76", "why": "Duplicate of newer kept ask A-91 (same fault family)", "ts": "2026-12-19T22:00:58Z"}
+{"ev": "reject", "id": "A-78", "why": "Stale snapshot superseded by 2026-12-19 state (Noema stopped 16:42, U6/U7 accepted, U8 v29 landed 0a240fc8, two-board time-series dashboards) and A-1480..A-1486", "ts": "2026-12-19T22:00:59Z"}
+{"ev": "reject", "id": "A-81", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, Ravi runs everything incl reviews, absorbed by A-1481", "ts": "2026-12-19T22:00:59Z"}
+{"ev": "reject", "id": "A-84", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1481 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:01:00Z"}
+{"ev": "reject", "id": "A-89", "why": "Duplicate of newer kept ask A-361 (same fault family)", "ts": "2026-12-19T22:01:01Z"}
+{"ev": "reject", "id": "A-93", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, Ravi runs everything incl reviews, absorbed by A-1481", "ts": "2026-12-19T22:01:01Z"}
+{"ev": "reject", "id": "A-106", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1482 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:01:01Z"}
+{"ev": "reject", "id": "A-107", "why": "Stale snapshot superseded by 2026-12-19 state (Noema stopped 16:42, U6/U7 accepted, U8 v29 landed 0a240fc8, two-board time-series dashboards) and A-1480..A-1486", "ts": "2026-12-19T22:01:02Z"}
+{"ev": "reject", "id": "A-109", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1482 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:01:02Z"}
+{"ev": "reject", "id": "A-121", "why": "Duplicate of newer kept ask A-196 (same fault family)", "ts": "2026-12-19T22:01:03Z"}
+{"ev": "reject", "id": "A-123", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:01:03Z"}
+{"ev": "reject", "id": "A-125", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:01:05Z"}
+{"ev": "reject", "id": "A-127", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:01:05Z"}
+{"ev": "reject", "id": "A-128", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:01:06Z"}
+{"ev": "reject", "id": "A-129", "why": "Stale snapshot superseded by 2026-12-19 state (Noema stopped 16:42, U6/U7 accepted, U8 v29 landed 0a240fc8, two-board time-series dashboards) and A-1480..A-1486", "ts": "2026-12-19T22:01:07Z"}
+{"ev": "reject", "id": "A-130", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:01:07Z"}
+{"ev": "reject", "id": "A-131", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:01:07Z"}
+{"ev": "reject", "id": "A-133", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1486 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:01:08Z"}
+{"ev": "reject", "id": "A-136", "why": "Duplicate of newer kept ask A-369 (same fault family)", "ts": "2026-12-19T22:01:09Z"}
+{"ev": "reject", "id": "A-137", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:01:09Z"}
+{"ev": "reject", "id": "A-139", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:01:10Z"}
+{"ev": "reject", "id": "A-142", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:01:11Z"}
+{"ev": "reject", "id": "A-143", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:01:11Z"}
+{"ev": "reject", "id": "A-144", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:01:11Z"}
+{"ev": "reject", "id": "A-145", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:01:12Z"}
+{"ev": "reject", "id": "A-146", "why": "Duplicate of newer kept ask A-268 (same fault family)", "ts": "2026-12-19T22:01:12Z"}
+{"ev": "reject", "id": "A-147", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:01:13Z"}
+{"ev": "reject", "id": "A-148", "why": "Duplicate of newer kept ask A-177 (same fault family)", "ts": "2026-12-19T22:01:13Z"}
+{"ev": "reject", "id": "A-153", "why": "Duplicate of newer kept ask A-177 (same fault family)", "ts": "2026-12-19T22:01:14Z"}
+{"ev": "reject", "id": "A-154", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1486 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:01:15Z"}
+{"ev": "reject", "id": "A-155", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1486 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:01:15Z"}
+{"ev": "reject", "id": "A-156", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1486 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:01:16Z"}
+{"ev": "reject", "id": "A-160", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1486 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:01:17Z"}
+{"ev": "reject", "id": "A-162", "why": "Duplicate of newer kept ask A-200 (same fault family)", "ts": "2026-12-19T22:01:17Z"}
+{"ev": "reject", "id": "A-163", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:01:17Z"}
+{"ev": "reject", "id": "A-164", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, Ravi runs everything incl reviews, absorbed by A-1481", "ts": "2026-12-19T22:01:18Z"}
+{"ev": "reject", "id": "A-171", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1484 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:01:18Z"}
+{"ev": "reject", "id": "A-172", "why": "Duplicate of newer kept ask A-196 (same fault family)", "ts": "2026-12-19T22:01:19Z"}
+{"ev": "reject", "id": "A-173", "why": "Duplicate of newer kept ask A-204 (same fault family)", "ts": "2026-12-19T22:01:19Z"}
+{"ev": "reject", "id": "A-176", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1482 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:01:20Z"}
+{"ev": "reject", "id": "A-179", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1482 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:01:20Z"}
+{"ev": "reject", "id": "A-182", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1482 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:01:21Z"}
+{"ev": "reject", "id": "A-183", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:01:23Z"}
+{"ev": "reject", "id": "A-186", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1486 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:01:23Z"}
+{"ev": "reject", "id": "A-187", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1481 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:01:24Z"}
+{"ev": "reject", "id": "A-191", "why": "Duplicate of newer kept ask A-268 (same fault family)", "ts": "2026-12-19T22:01:24Z"}
+{"ev": "reject", "id": "A-192", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1482 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:01:25Z"}
+{"ev": "reject", "id": "A-193", "why": "Duplicate of newer kept ask A-346 (same fault family)", "ts": "2026-12-19T22:01:26Z"}
+{"ev": "reject", "id": "A-197", "why": "Duplicate of newer kept ask A-422 (same fault family)", "ts": "2026-12-19T22:01:26Z"}
+{"ev": "reject", "id": "A-202", "why": "Stale snapshot superseded by 2026-12-19 state (Noema stopped 16:42, U6/U7 accepted, U8 v29 landed 0a240fc8, two-board time-series dashboards) and A-1480..A-1486", "ts": "2026-12-19T22:01:27Z"}
+{"ev": "reject", "id": "A-204", "why": "Duplicate of newer kept A-960 (caption_px quantity)", "ts": "2026-12-19T22:01:27Z"}
+{"ev": "reject", "id": "A-205", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1481 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:01:28Z"}
+{"ev": "reject", "id": "A-208", "why": "Duplicate of newer kept ask A-413 (same fault family)", "ts": "2026-12-19T22:01:29Z"}
+{"ev": "reject", "id": "A-210", "why": "Duplicate of newer kept ask A-268 (same fault family)", "ts": "2026-12-19T22:01:30Z"}
+{"ev": "reject", "id": "A-211", "why": "Duplicate of newer kept ask A-185 (same fault family)", "ts": "2026-12-19T22:01:30Z"}
+{"ev": "reject", "id": "A-218", "why": "Duplicate of newer kept ask A-185 (same fault family)", "ts": "2026-12-19T22:01:31Z"}
+{"ev": "reject", "id": "A-225", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1484 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:01:32Z"}
+{"ev": "reject", "id": "A-226", "why": "Duplicate of newer kept ask A-413 (same fault family)", "ts": "2026-12-19T22:01:32Z"}
+{"ev": "reject", "id": "A-228", "why": "Duplicate of newer kept ask A-417 (same fault family)", "ts": "2026-12-19T22:01:33Z"}
+{"ev": "reject", "id": "A-232", "why": "Stale snapshot superseded by 2026-12-19 state (Noema stopped 16:42, U6/U7 accepted, U8 v29 landed 0a240fc8, two-board time-series dashboards) and A-1480..A-1486", "ts": "2026-12-19T22:01:34Z"}
+{"ev": "reject", "id": "A-233", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1486 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:01:35Z"}
+{"ev": "reject", "id": "A-234", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1484 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:01:36Z"}
+{"ev": "reject", "id": "A-239", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1482 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:01:37Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T22:01:37Z"}
+{"ev": "reject", "id": "A-240", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1482 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:01:37Z"}
+{"ev": "reject", "id": "A-244", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1482 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:01:38Z"}
+{"ev": "reject", "id": "A-252", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:01:38Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T22:01:38Z"}
+{"ev": "reject", "id": "A-254", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:01:39Z"}
+{"ev": "reject", "id": "A-258", "why": "Duplicate of newer kept ask A-369 (same fault family)", "ts": "2026-12-19T22:01:40Z"}
+{"ev": "reject", "id": "A-261", "why": "Duplicate of newer kept ask A-369 (same fault family)", "ts": "2026-12-19T22:01:40Z"}
+{"ev": "reject", "id": "A-262", "why": "Duplicate of newer kept A-654 (binary sync before cross-review)", "ts": "2026-12-19T22:01:41Z"}
+{"ev": "reject", "id": "A-265", "why": "Duplicate of newer kept ask A-268 (same fault family)", "ts": "2026-12-19T22:01:41Z"}
+{"ev": "reject", "id": "A-269", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:01:42Z"}
+{"ev": "reject", "id": "A-272", "why": "Duplicate of newer kept ask A-413 (same fault family)", "ts": "2026-12-19T22:01:43Z"}
+{"ev": "reject", "id": "A-274", "why": "Stale snapshot superseded by 2026-12-19 state (Noema stopped 16:42, U6/U7 accepted, U8 v29 landed 0a240fc8, two-board time-series dashboards) and A-1480..A-1486", "ts": "2026-12-19T22:01:43Z"}
+{"ev": "reject", "id": "A-278", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1486 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:01:43Z"}
+{"ev": "reject", "id": "A-279", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:01:44Z"}
+{"ev": "reject", "id": "A-283", "why": "Duplicate of newer kept A-522 (build.log target_files)", "ts": "2026-12-19T22:01:45Z"}
+{"ev": "reject", "id": "A-285", "why": "Duplicate of newer kept ask A-451 (same fault family)", "ts": "2026-12-19T22:01:45Z"}
+{"ev": "reject", "id": "A-291", "why": "Duplicate of newer kept ask A-297 (same fault family)", "ts": "2026-12-19T22:01:46Z"}
+{"ev": "reject", "id": "A-292", "why": "Duplicate of newer kept A-629 (ledger behind instances)", "ts": "2026-12-19T22:01:48Z"}
+{"ev": "reject", "id": "A-293", "why": "Duplicate of newer kept ask A-422 (same fault family)", "ts": "2026-12-19T22:01:48Z"}
+{"ev": "reject", "id": "A-294", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:01:48Z"}
+{"ev": "reject", "id": "A-295", "why": "Duplicate of newer kept ask A-369 (same fault family)", "ts": "2026-12-19T22:01:49Z"}
+{"ev": "reject", "id": "A-299", "why": "Duplicate of newer kept ask A-451 (same fault family)", "ts": "2026-12-19T22:01:50Z"}
+{"ev": "reject", "id": "A-301", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1486 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:01:51Z"}
+{"ev": "reject", "id": "A-302", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1486 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:01:51Z"}
+{"ev": "reject", "id": "A-305", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1486 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:01:52Z"}
+{"ev": "reject", "id": "A-309", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, Ravi runs everything incl reviews, absorbed by A-1481", "ts": "2026-12-19T22:01:53Z"}
+{"ev": "reject", "id": "A-310", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:01:54Z"}
+{"ev": "reject", "id": "A-311", "why": "Stale snapshot superseded by 2026-12-19 state (Noema stopped 16:42, U6/U7 accepted, U8 v29 landed 0a240fc8, two-board time-series dashboards) and A-1480..A-1486", "ts": "2026-12-19T22:01:55Z"}
+{"ev": "reject", "id": "A-314", "why": "Duplicate of newer kept ask A-369 (same fault family)", "ts": "2026-12-19T22:01:55Z"}
+{"ev": "reject", "id": "A-315", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1486 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:01:56Z"}
+{"ev": "reject", "id": "A-317", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1482 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:01:57Z"}
+{"ev": "reject", "id": "A-321", "why": "Duplicate of newer kept ask A-422 (same fault family)", "ts": "2026-12-19T22:01:58Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T22:01:59Z"}
+{"ev": "reject", "id": "A-322", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:01:59Z"}
+{"ev": "reject", "id": "A-323", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:02:00Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T22:02:00Z"}
+{"ev": "reject", "id": "A-324", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1486 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:02:00Z"}
+{"ev": "reject", "id": "A-325", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, Ravi runs everything incl reviews, absorbed by A-1481", "ts": "2026-12-19T22:02:01Z"}
+{"ev": "reject", "id": "A-326", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, Ravi runs everything incl reviews, absorbed by A-1481", "ts": "2026-12-19T22:02:02Z"}
+{"ev": "reject", "id": "A-327", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, Ravi runs everything incl reviews, absorbed by A-1481", "ts": "2026-12-19T22:02:03Z"}
+{"ev": "reject", "id": "A-328", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, Ravi runs everything incl reviews, absorbed by A-1481", "ts": "2026-12-19T22:02:03Z"}
+{"ev": "reject", "id": "A-331", "why": "Duplicate of newer kept ask A-340 (same fault family)", "ts": "2026-12-19T22:02:04Z"}
+{"ev": "reject", "id": "A-333", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, Ravi runs everything incl reviews, absorbed by A-1481", "ts": "2026-12-19T22:02:04Z"}
+{"ev": "reject", "id": "A-336", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1486 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:02:05Z"}
+{"ev": "reject", "id": "A-338", "why": "Duplicate of newer kept ask A-413 (same fault family)", "ts": "2026-12-19T22:02:05Z"}
+{"ev": "reject", "id": "A-341", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, Ravi runs everything incl reviews, absorbed by A-1481", "ts": "2026-12-19T22:02:06Z"}
+{"ev": "reject", "id": "A-344", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, Ravi runs everything incl reviews, absorbed by A-1481", "ts": "2026-12-19T22:02:06Z"}
+{"ev": "reject", "id": "A-345", "why": "Duplicate of newer kept ask A-346 (same fault family)", "ts": "2026-12-19T22:02:06Z"}
+{"ev": "reject", "id": "A-347", "why": "Stale snapshot superseded by 2026-12-19 state (Noema stopped 16:42, U6/U7 accepted, U8 v29 landed 0a240fc8, two-board time-series dashboards) and A-1480..A-1486", "ts": "2026-12-19T22:02:07Z"}
+{"ev": "reject", "id": "A-348", "why": "Stale snapshot superseded by 2026-12-19 state (Noema stopped 16:42, U6/U7 accepted, U8 v29 landed 0a240fc8, two-board time-series dashboards) and A-1480..A-1486", "ts": "2026-12-19T22:02:08Z"}
+{"ev": "reject", "id": "A-349", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, Ravi runs everything incl reviews, absorbed by A-1481", "ts": "2026-12-19T22:02:09Z"}
+{"ev": "reject", "id": "A-351", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1486 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:02:10Z"}
+{"ev": "reject", "id": "A-352", "why": "Duplicate of newer kept ask A-369 (same fault family)", "ts": "2026-12-19T22:02:11Z"}
+{"ev": "reject", "id": "A-353", "why": "Stale snapshot superseded by 2026-12-19 state (Noema stopped 16:42, U6/U7 accepted, U8 v29 landed 0a240fc8, two-board time-series dashboards) and A-1480..A-1486", "ts": "2026-12-19T22:02:11Z"}
+{"ev": "reject", "id": "A-354", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1486 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:02:11Z"}
+{"ev": "reject", "id": "A-355", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1486 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:02:12Z"}
+{"ev": "reject", "id": "A-359", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1484 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:02:12Z"}
+{"ev": "reject", "id": "A-360", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:02:12Z"}
+{"ev": "reject", "id": "A-364", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, Ravi runs everything incl reviews, absorbed by A-1481", "ts": "2026-12-19T22:02:13Z"}
+{"ev": "reject", "id": "A-370", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1486 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:02:13Z"}
+{"ev": "reject", "id": "A-373", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, Ravi runs everything incl reviews, absorbed by A-1481", "ts": "2026-12-19T22:02:14Z"}
+{"ev": "reject", "id": "A-380", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1486 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:02:14Z"}
+{"ev": "reject", "id": "A-382", "why": "Duplicate of newer kept A-1453 (lane_wake claim latency)", "ts": "2026-12-19T22:02:14Z"}
+{"ev": "reject", "id": "A-385", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, Ravi runs everything incl reviews, absorbed by A-1481", "ts": "2026-12-19T22:02:15Z"}
+{"ev": "reject", "id": "A-388", "why": "Duplicate of newer kept A-810 (TLDR-HHMM id collision)", "ts": "2026-12-19T22:02:15Z"}
+{"ev": "reject", "id": "A-392", "why": "Duplicate of newer kept ask A-413 (same fault family)", "ts": "2026-12-19T22:02:15Z"}
+{"ev": "reject", "id": "A-393", "why": "Stale lane-starvation/mint-ahead/cross-review snapshot superseded by A-1482 and 2026-12-19 16:42 Ravi-runs-everything ruling", "ts": "2026-12-19T22:02:16Z"}
+{"ev": "reject", "id": "A-394", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:02:16Z"}
+{"ev": "reject", "id": "A-395", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:02:17Z"}
+{"ev": "reject", "id": "A-397", "why": "PDF-chain test/competition ask superseded: competition ended 2026-12-18 21:37, U6 v16/U7 v17 accepted final 2026-12-19 13:31, U9-U14 structures done", "ts": "2026-12-19T22:02:17Z"}
