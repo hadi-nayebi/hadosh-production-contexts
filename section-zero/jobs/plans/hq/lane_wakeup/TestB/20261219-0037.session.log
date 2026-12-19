@@ -1,0 +1,13 @@
+session_id: testb-worker-202612190037-03df45f5
+00:38:03 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+00:39:01 step 1 EXIT 128 then retry EXIT 0 head 272c45d2fd (shallow file changed, retry ok)
+00:39:01 step 1 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; asks.py open --job sz-testb-lane-tldr; asks.py lens --job sz-testb-lane-tldr --next
+00:39:09 step 1 EXIT 0 seen/open 169 lines oldest A-37 age 703 runs/3209m lens allocation
+DECIDE previous 0033 TLDR picked none exit3 and resp exists; OPS-LANE-WAKEUP v15 read
+00:39:09 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0037 --side ravi --claim
+00:39:29 step 2 EXIT 3 NONE claimable resp-debt 5 oldest 20261218-1603 running/blocked own none
+00:39:29 step 3 RUN grep lifecycle census plans/job_instances/*.md
+00:39:29 step 3 EXIT 0 census 1155 total DONE791 INVALIDATED242 HELD40 REJECTED34 CANCELLED27 KILLED21, 0 CLAIMABLE/SUBMITTED/IN_REVIEW/CLAIMED/RUNNING/PENDING
+DECIDE picked none true exit3; no owed reviews from census; route mint+resp-debt, never hand-pick, repeated asks re-printed not re-minted; lens allocation checked
+00:39:55 step 4 RUN python3 plans/context/jobcommit.py TLDR-B0037 "TestB 0037 picked none exit3" --files plans/hq/lane_wakeup/TestB/20261219-0037.md plans/hq/lane_wakeup/TestB/20261219-0037.session.log --author ravi
+00:40:04 step 4 EXIT 0 queued TLDR-B0037

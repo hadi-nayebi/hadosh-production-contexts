@@ -1,0 +1,20 @@
+session_id: sz-ctx-20261219-0037-worker
+00:38:03 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -3 FETCH_HEAD
+00:38:05 step 1 EXIT 0
+00:38:05 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+00:38:05 step 2 EXIT 0
+00:38:05 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+00:38:05 step 3 EXIT 0
+00:38:05 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+00:38:05 step 4 EXIT 0
+00:38:11 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0037 --side ravi --claim
+00:38:26 step 5 EXIT 3
+00:38:39 step 6 RUN bash -c grep -h "^lifecycle:" plans/job_instances/*.md 2>/dev/null | sort | uniq -c | sort -rn
+00:38:39 step 6 EXIT 0
+00:38:39 step 7 RUN bash -c cd ~/workspace/section-zero/repo && git log --oneline -1 FETCH_HEAD; ls ~/workspace/section-zero/polish/plans/hq/lane_wakeup/Context/20261219-0034-resp.md && head -n 20 ~/workspace/section-zero/polish/plans/hq/lane_wakeup/Context/20261219-0034-resp.md
+00:38:40 step 7 EXIT 0
+00:39:01 DECIDE picked none exit3, census zero CLAIMABLE/SUBMITTED/IN_REVIEW, mint fault, reuse A-1069/A-852 no duplicates
+00:39:01 step 8 RUN write TLDR 20261219-0037.md
+00:39:01 step 8 EXIT 0 TLDR written
+00:39:01 step 9 RUN python3 plans/context/jobcommit.py TLDR-0037 Context wakeup 0037 picked none mint fault --files plans/hq/lane_wakeup/Context/20261219-0037.md plans/hq/lane_wakeup/Context/20261219-0037.session.log --author ravi
+00:39:02 step 9 EXIT 0

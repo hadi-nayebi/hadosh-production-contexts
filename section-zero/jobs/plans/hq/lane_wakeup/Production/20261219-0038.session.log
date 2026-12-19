@@ -1,0 +1,20 @@
+session_id: prod-worker-20261219-0038-a41f
+00:38:19 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py; date
+00:38:19 step 1 EXIT 0 files present, stamp 20261219-0038 EST
+00:38:25 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v15; read plans/AGENTS.md; read plans/job_types/AGENTS.md
+00:38:25 step 2 EXIT 0 type + house rules read
+00:38:30 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo, read-only)
+00:38:33 step 3 EXIT 0 FETCH_HEAD 272c45d2fd batch 00:37:45
+00:38:40 step 4 RUN asks.py seen/open/lens --job sz-prod-lane-tldr; ls lane_wakeup/Production | head
+00:38:41 step 4 EXIT 0 seen ok; open list large; lens truth
+00:38:45 step 5 RUN wc/head 20261219-0035.md (previous wake)
+00:38:45 step 5 EXIT 0 0035 picked none caught up, resp-debt 3, U6 v11/92 U7 v8/87 U8 v7 unscored
+00:38:50 step 6 RUN asks.py open > scratch/prod0038-open.txt; wc/grep; ls resp-debt stamps
+00:38:50 step 6 EXIT 0 191 open all REPEATED A-123..A-1043; 0110/0223/0446 have no -resp on disk
+00:38:56 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0038 --side ravi --run-kind production --claim
+00:39:03 step 7 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110; no review/xrev/pass2 offered
+00:39:10 step 8 RUN count production instances by lifecycle; read unit-06/07/08 STATUS.json
+00:39:11 step 8 EXIT 0 production DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted0; U6 v12/93 updated 00:36 structural_diffs 3; U7 v8/87; U8 v7 score null
+00:39:21 step 9 RUN cat 20261219-0035-resp.md; ls unit-06-ravi-v12.pdf
+00:39:21 step 9 EXIT 0 0035 resp again exit: none no lesson/diagnosis; v12 pdf present 14.3MB 00:31
+00:39:30 step 10 DECIDE picked none caught up (coverage complete, no MINT ask); truth lens flags exit:none repeat + U6 v12 structural_diffs 3 to verify against stamp-80 no-structural-change rule

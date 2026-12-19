@@ -1,0 +1,16 @@
+session_id: prod-worker-20261219-0035-1797658596
+00:35:21 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; ls previous Production wakes
+00:35:21 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read; previous 0032 + resp present
+00:35:21 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo, read-only)
+00:35:23 step 2 EXIT 0 FETCH_HEAD 2fe5c6f33a batch 00:35:29
+00:35:30 step 3 RUN cat 20261219-0032.md + 0032-resp.md; asks.py seen/open/lens --job sz-prod-lane-tldr
+00:35:40 step 3 EXIT 0 prev0032 caught-up resp exit:none; asks open 191, lens allocation
+00:35:45 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0035 --side ravi --run-kind production --claim
+00:35:51 step 4 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110
+00:36:10 step 5 RUN resp-debt + SUBMITTED/production lifecycle + U6/U7/U8 STATUS.json checks
+00:36:24 step 5 EXIT 0 resp-debt 0110/0223/0446 no -resp on disk; SUBMITTED 0; production DONE266 HELD37; U6 v11/92 U7 v8/87 U8 v7 unscored no delta
+00:36:24 DECIDE picked none caught-up, no MINT ask, capacity to graduation/direct PDF under A-1007
+00:37:00 step 6 RUN write TLDR 20261219-0035.md + session log, then jobcommit TLDR-P0035
+00:37:00 step 6 EXIT 0 TLDR + session log written
+00:37:37 step 7 RUN python3 plans/context/jobcommit.py TLDR-P0035 Production-0035-picked-none --files plans/hq/lane_wakeup/Production/20261219-0035.md plans/hq/lane_wakeup/Production/20261219-0035.session.log --author ravi
+00:37:37 step 7 EXIT 0 QUEUED TLDR-P0035 (3 files, depth 1)
