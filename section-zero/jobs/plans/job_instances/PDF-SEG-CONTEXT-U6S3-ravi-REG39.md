@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S3-ravi-REG39
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG39 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S3 (panel P6; beat B061) from DONE PDF-SEGMENT-U6-ravi-PROD; earlier unit-06 SEG-CONTEXT pairs never covered S3 (only ravi PROD copy), and S3 is the earliest story-order segment with no context pair after
@@ -164,6 +164,7 @@ history:
 - 2026-12-19T16:38:15+00:00 CLAIMED->RUNNING
 - 2026-12-19T16:38:15+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U6S3-ravi-REG39/context_pack.md
 - 2026-12-19T16:40:32+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-19T16:44:52+00:00 IN_REVIEW->DONE
 maker_run: TestB-1134
 kill_at: '2026-12-19T16:55:57+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U6S3-ravi-REG39/context_pack.md
@@ -177,6 +178,15 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-19T16:40:32+00:00'
+reviewed_at: '2026-12-19T16:44:52+00:00'
+review_wait_minutes: 6.6
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'cross n-3166 sampled 5 claims vs pinned transcript 63f7522f segments 3a7e1415 standards 02ed877b wrong-count 0/5 cites @c7b5c10abcf4 resolve to pinned blobs: (1) Purpose sort boats by use cruise+houseboat
+    together B061+S2 axes ok; (2) S3 index 3 of 4 P6 beat B061 alone no consolidations ok; (3) P6 balloon verbatim B061 ok; (4) cruise/houseboat near by time-on-board others separate by use ok; (5) whole-group
+    claims 13-arrows narration-adds-meaning apply-groups-whole cited to standards resolving 02ed877b ok'
+  at: '2026-12-19T16:44:52+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

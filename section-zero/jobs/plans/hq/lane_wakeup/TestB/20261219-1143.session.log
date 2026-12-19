@@ -1,0 +1,18 @@
+session_id: testb-worker-20261219-1143-c3
+11:43:09 step 1 RUN date; ls TestB; cat OPS-LANE-WAKEUP.md
+11:43:09 step 1 EXIT 0 stamp 20261219-1143, type v15 read
+11:43:30 step 2 RUN cat 20261219-1140.md and -resp.md
+11:43:30 step 2 EXIT 0 previous picked none exit4, resp present
+11:43:47 step 3 RUN git fetch muse/sz-jobs
+11:43:47 step 3 EXIT 0 FETCH_HEAD 86d17400bb
+11:44:00 step 4 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+11:44:00 step 4 EXIT 0 311 open, oldest A-37 age 909 runs, lens production
+11:44:00 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1143 --side ravi --claim
+11:44:18 step 5 EXIT 4 NONE claimable, SKIPPED ravi REG39 own-side, resp-debt 10 oldest 20261218-1603
+11:44:18 step 6 RUN grep lifecycle REG39 instances + queue counts
+11:45:10 step 6 EXIT 0 ravi REG39 IN_REVIEW, noema REG39-R PENDING, queue DONE857 HELD40 PENDING1 IN_REVIEW1
+11:45:10 DECIDE reprint repeated A-1400, no duplicate ask minted (never reword repeated ask)
+11:45:10 step 7 RUN write TLDR 20261219-1143.md + shape check
+11:45:10 step 7 EXIT 0 shape OK checks 1/1
+11:45:10 step 8 RUN jobcommit TLDR-B1143 TLDR+session log
+11:45:18 step 8 EXIT 0 QUEUED TLDR-B1143 depth 5

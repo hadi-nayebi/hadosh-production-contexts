@@ -8939,3 +8939,5 @@
 {"ev": "add", "id": "A-1404", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-1136b graduated-pair gate + GAPS-1036 deadline-bypass gate (copy scratch/gaps/jobs.py.gaps1136b) when jobs.py conflict hold TLDR-1105g frees; verify in fresh git", "evidence": "fresh git c7b5c10abc jobs.py has 0 reassigned_from (GAPS-1036 not landed); pusher CONFLICT-HOLD TLDR-1105g core/jobs/jobs.py 11:37; gate local, planted 10 refuse + 3 land, census 329 pairs 0 would-refuse", "concept": "C121", "ts": "2026-12-19T16:44:00Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T16:44:35Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T16:44:35Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T16:45:46Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-19T16:45:46Z"}

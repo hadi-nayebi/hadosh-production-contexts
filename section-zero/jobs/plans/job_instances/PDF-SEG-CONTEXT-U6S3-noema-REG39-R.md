@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S3-noema-REG39-R
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG39 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S3 (panel P6; beat B061) from DONE PDF-SEGMENT-U6-ravi-PROD; earlier unit-06 SEG-CONTEXT pairs never covered S3 (only ravi PROD copy), and S3 is the earliest story-order segment with no context pair after
@@ -156,13 +156,23 @@ attempt_history:
     no until pack carries the three whole-group claims cited to standards'
 history:
 - 2026-12-19T16:38:18+00:00 PLANNED->PENDING redo of PDF-SEG-CONTEXT-U6S3-noema-REG39
+- 2026-12-19T16:45:49+00:00 PENDING->CLAIMABLE inputs ready
 critique:
 - pass: 1
   by: Production
   at: '2026-12-19T16:40:21+00:00'
   verdict: clean
-  note: 'Production 1138 pass1: mint_critique audit p0 clean; sources segments.json/transcript/STANDARDS exist at identical shas to ravi REG39 copy; held_on empty exact, priority 5, PDF-SEG-CONTEXT v12=graduated v12, objective distinct U6 S3/P6/B061 aspect, redo_of REJECTED REG39; runnable, teaches S3 context not covered before'
+  note: 'Production 1138 pass1: mint_critique audit p0 clean; sources segments.json/transcript/STANDARDS exist at identical shas to ravi REG39 copy; held_on empty exact, priority 5, PDF-SEG-CONTEXT v12=graduated
+    v12, objective distinct U6 S3/P6/B061 aspect, redo_of REJECTED REG39; runnable, teaches S3 context not covered before'
   side: ravi
+- pass: 2
+  by: noema
+  at: '2026-12-19T16:45:04+00:00'
+  verdict: clean
+  note: 'pass2 n-3166 non-minting side: redo of REJECTED REG39 not_by Execute-1116 same input_sha b89c7bfb skill_sha 80910dfc type v12 pins segments 3a7e1415 transcript 63f7522f standards 02ed877b identical
+    ravi copy standards whole T1-T4 V1-V45 deliverable binds unit-06 S3 index3 prev S2 R context_pack absent held_on empty pass1 clean; divergence context_pack field points rejected path target_files binds
+    R path named not blocking'
+  side: noema
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

@@ -1,0 +1,19 @@
+session_id: prod-worker-20261219-1143-c7740dcb
+11:42:24 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo mirror) + read OPS-LANE-WAKEUP.md
+11:42:28 step 1 EXIT 0 fetch ok, FETCH_HEAD 09e06ea1ce batch 11:41:43
+11:43:00 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+11:43:00 step 2 EXIT 0 seen
+11:43:00 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+11:43:00 step 3 EXIT 0 203 open, A-123..A-1401, REPEATED on all but newest
+11:43:00 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+11:43:00 step 4 EXIT 0 allocation
+11:43:30 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1143 --side ravi --run-kind production --claim
+11:43:38 step 5 EXIT 3 NONE claimable; ESCALATION resp-debt debt=5 oldest 20261218-0110, pick not blocked; running own none, blocked own none
+11:44:00 step 6 RUN production census over plans/job_instances/*.md front matter
+11:44:00 step 6 EXIT 0 production DONE267 HELD37 REJECTED5 INVALIDATED11 CANCELLED5, 0 open; sole PENDING test REG39-R (pass2 Noema), sole IN_REVIEW ravi REG39
+11:44:09 step 7 RUN grep lifecycle IN_REVIEW/SUBMITTED + asks open count
+11:44:09 step 7 EXIT 0 IN_REVIEW PDF-SEG-CONTEXT-U6S3-ravi-REG39, 0 SUBMITTED, asks 203
+11:44:18 step 7 DECIDE picked none caught up: no production owed-and-claimable, no review/xrev/pass2 owed this side; no new ask (A-1401/A-1372/A-699/A-707 already open, not reworded)
+11:44:30 step 8 RUN write plans/hq/lane_wakeup/Production/20261219-1143.md
+11:44:30 step 8 EXIT 0 TLDR written, bound lines once, picked-none coherence checks 1/1 queued TLDR-P1143
+11:44:40 step 9 RUN python3 plans/context/jobcommit.py TLDR-P1143 Production-1143-picked-none-caught-up --files plans/hq/lane_wakeup/Production/20261219-1143.md plans/hq/lane_wakeup/Production/20261219-1143.session.log plans/hq/asks.jsonl --author ravi

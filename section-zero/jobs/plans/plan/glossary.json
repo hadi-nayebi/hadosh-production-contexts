@@ -1598,11 +1598,11 @@
    "definition": "Production instances must run the version the type graduated at.",
    "source": "12-16",
    "where": "lane_wake.py",
-   "status": "IMPLEMENTED",
-   "evidence": "es since 23:36Z, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-19 00:40 fresh git 272c45d2fd, glossary_link no failures since 2026-12-19T04:42Z, commits since 3a1eb544a5 sampled (PDF versions/inbox/lane_tldr/checks) no landed gate closing or regressing it, stays IMPLEMENTED; rechecked 2026-12-19 04:36 fresh git bdf838fe61, glossary_link since 2026-12-19T08:36Z one rejection already-PARTIAL C406/C023, PIPELINE 09:23Z claimable0 all lanes pending0 awaiting-review1 stars55/505, no new Hadi msg (HADI_SHARED last 22:41), no landed gate closing or regressing it sampled, stays IMPLEMENTED; rechecked 2026-12-19 09:36 fresh git 3612961100 (68 commits since 06b3f88cab, glossary_link since 13:39Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi stars58/505), status holds",
+   "status": "PARTIAL",
+   "evidence": "GAPS-1136b 2026-12-19 11:36: graduated_version/graduated_at pair clean by convention only (329 pairs census), planted half/garbage pair landed 10/10 through write() pre-fix; mint_critique C55 audits open test rounds only, production/closed exempt; write() gate added local, landing queued",
    "aliases": "",
    "id": "C121",
-   "last_checked": "2026-12-19T09:38"
+   "last_checked": "2026-12-19T11:43"
   },
   {
    "term": "A/B role",
