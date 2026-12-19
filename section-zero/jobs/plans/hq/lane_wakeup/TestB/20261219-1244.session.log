@@ -1,0 +1,19 @@
+session_id: TestB-worker-20261219-1244-ef81027f
+12:45:02 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+12:45:14 step 1 EXIT 0 fresh head 017051a26fc8
+12:45:14 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+12:45:21 step 2 EXIT 0 seen ok open listed lens growth
+12:45:21 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > scratch count
+12:45:27 step 3 EXIT 0 314 open asks A-37 oldest 928 runs newest A-1417
+12:45:27 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1244 --side ravi --claim
+12:45:45 step 4 EXIT 0 REVIEW PDF-SEG-CONTEXT-U6S4-noema-REG40 cross-review fallback maker Production-1240 resp-debt 10
+12:45:45 step 5 RUN read instance fm + type + deliverables
+12:45:55 step 5 EXIT 0 pack 11 claims carry_in S3 purpose 1 cites @030f3469 maker Production-1240 IN_REVIEW
+12:45:55 step 6 RUN deliverable checks verbatim (2)
+12:46:09 step 6 EXIT 0 checks 2/2 PASS
+12:46:09 step 7 RUN sample5 cite resolve at 030f3469 + transcript/segments/standards grep
+12:46:27 step 7 EXIT 0 sample5 0/5 wrong cite blob 63f7522 matches pin
+12:46:27 step 8 RUN partner ravi REG40 compare + queue lifecycles
+12:47:02 step 8 EXIT 0 partner diff visual-claims only queue ravi REG40/42/43 IN_REVIEW noema REG42 SUBMITTED REG43 CLAIMABLE
+12:47:02 DECIDE cross-review evidence supports yes 0/5 wrong, worker does not stamp
+12:47:41 step 9 RUN python3 plans/context/jobcommit.py TLDR-B1244 TestB cross-review REG40 --files plans/hq/lane_wakeup/TestB/20261219-1244.md plans/hq/lane_wakeup/TestB/20261219-1244.session.log --author ravi
