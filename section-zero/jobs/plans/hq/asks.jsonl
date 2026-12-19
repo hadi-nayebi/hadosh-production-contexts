@@ -6776,3 +6776,11 @@
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-19T03:15:05Z"}
 {"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T03:15:26Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "truth", "ts": "2026-12-19T03:15:27Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T03:15:36Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T03:15:37Z"}
+{"ev": "close", "id": "A-1072", "evidence": "UNIT-PDF-U10-ravi-R5 + UNIT-PDF-U11-ravi-R6 already INVALIDATED via engine 2026-12-19T02:59:10Z A-1060 flawed batch (C3/C62, conflicts Hadi 21:32 U6-U8 only), landed git commit 3fa31ff40f batch 22:00:51 EST; verified FETCH_HEAD lifecycle INVALIDATED both, jobs.py list --state PENDING empty, demand_stat 226/100 ready 0 running 0 fresh git fcf2a3d991", "ts": "2026-12-19T03:16:18Z"}
+{"ev": "close", "id": "A-1050", "evidence": "premise superseded by Hadi rulings: U8 v4 scored 30 21:24 EST, U9-U14 rejected/stopped 21:25-21:32 EST, U6-U8 only until 80-90; the >=80 checkpoints (U8 v4 81x2, U11 v4, U14 v3) are not stamp evidence and must not be presented; stale UNIT-PDF U10/U11 invalidated commit 3fa31ff40f, PENDING list empty", "ts": "2026-12-19T03:16:23Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T03:16:35Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T03:16:36Z"}
+{"ev": "add", "id": "A-1076", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable eighth consecutive wake (2152/2155/2157/2200/2204/2207/2212/2215), no mint-on-empty line, resp-debt 5", "evidence": "TestB 2215 lane_wake exit3 NONE claimable, running own none, blocked own none, ESCALATION resp-debt debt=5 oldest 20261218-1603; repeats A-1066/A-1067/A-1068/A-1070/A-1071/A-1074/A-1075", "concept": "C149", "ts": "2026-12-19T03:16:42Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T03:17:16Z"}

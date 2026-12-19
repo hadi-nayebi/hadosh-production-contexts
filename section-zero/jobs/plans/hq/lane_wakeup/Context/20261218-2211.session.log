@@ -1,0 +1,21 @@
+session_id: ctx2211-1797649942-worker
+22:12:32 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+22:12:37 step 1 EXIT 0 fresh fetch muse/sz-jobs
+22:12:48 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+22:12:48 step 2 EXIT 0 seen 
+22:12:59 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+22:13:00 step 3 EXIT 0 144 open lines; A-53 A-89 A-100 A-136 A-148 A-156 A-171 A-99 A-99 A-191 A-193 A-196 A-198 A-158 A-200 A-204 A-205 A-218 A-223 A-226 
+22:13:14 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+22:13:15 step 4 EXIT 0 allocation 
+22:13:30 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2211 --side ravi --claim
+22:13:49 step 5 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+22:14:01 step 6 RUN grep -h '^lifecycle:' plans/job_instances/*.md | sort | uniq -c
+22:14:01 step 6 EXIT 0      27 lifecycle: CANCELLED;    791 lifecycle: DONE;     40 lifecycle: HELD;    242 lifecycle: INVALIDATED;     21 lifecycle: KILLED;     34 lifecycle: REJECTED;
+22:14:21 DECIDE picked none exit3; census 0 CLAIMABLE/SUBMITTED/IN_REVIEW/PENDING so no review/xrev/pass2 owed; mint fault repeats A-1069, resp-debt A-852; no duplicate asks
+22:14:30 step 7 RUN python3 scratch-check OPS-LANE-WAKEUP deliverable1 on plans/hq/lane_wakeup/Context/20261218-2211.md
+22:14:30 step 7 EXIT 1 OPS-LANE-WAKEUP deliverable1 TLDR shape
+22:14:54 DECIDE step7 extraction escaping flawed; reran deliverable1 via json.loads parse exit 0 on 2211 and 2210; TLDR session RUN updated 8 to 9
+22:14:54 step 8 RUN python3 json-parse OPS-LANE-WAKEUP deliverable1 check on 20261218-2211.md
+22:14:54 step 8 EXIT 0 deliverable1 exit0
+22:15:05 step 9 RUN python3 plans/context/jobcommit.py TLDR-2211 'Context 2211 wakeup picked none' --files plans/hq/lane_wakeup/Context/20261218-2211.md plans/hq/lane_wakeup/Context/20261218-2211.session.log --author ravi
+22:15:10 step 9 EXIT 0 2026-12-18 22:15:09 QUEUED TLDR-2211 catalog/done (rowless): Context 2211 wakeup picked none (2 files, depth 3) 

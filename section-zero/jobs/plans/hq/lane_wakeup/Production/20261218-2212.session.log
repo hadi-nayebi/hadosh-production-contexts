@@ -1,0 +1,12 @@
+session_id: prod-worker-20261218-2212-a1
+22:12:59 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+22:12:59 step 1 EXIT 0 read v15
+22:13:00 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+22:13:05 step 2 EXIT 0 head b2ec16194c
+22:13:10 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+22:13:12 step 3 EXIT 0 open 191 repeated, lens allocation
+22:13:45 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2212 --side ravi --run-kind production --claim
+22:13:57 step 4 EXIT 3 NONE claimable, resp-debt 3 oldest 20261218-0110
+22:14:10 step 5 RUN production census + U6/U7/U8 STATUS + fresh-git landing check
+22:14:20 step 5 EXIT 0 DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 live0; 2209 wake landed c81ea7910c, resp not yet
+22:15:05 DECIDE picked none caught up, no MINT ask (HELD37 C173 calibration), existing asks A-949/A-707/A-1007 cover findings, no duplicate ask
