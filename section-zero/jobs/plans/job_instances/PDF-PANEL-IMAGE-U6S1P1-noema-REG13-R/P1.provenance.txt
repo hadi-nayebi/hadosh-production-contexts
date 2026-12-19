@@ -1,0 +1,15 @@
+prompt: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.prompt.txt verbatim plus style line: COMPUTER SPACE dark void, one shared light, no inset boxes, no collage split, no seam, no labels
+model: media.image_gen
+seed_or_id: 25b4166b-6e9d-4d0b-8f63-f0b0285e3d99
+plan_row: PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R
+cite: PDF-SEG-DRAFT-U6S1-ravi-PROD briefs/P1.txt + P1.prompt.txt
+ref_kind: draft_brief
+composition_ref: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.txt
+composition_ref_sha: a2e3b6094c6b991d4c7b931e76afc7fbe0112b92447255879327b9b4f5ff4908
+prompt_sha: e0f7283736eb97e88db545e8b4e850e78d7965bf4efa3fa294cde2fc09669a07
+plate_sha: 9e78d375a2074de55d6ce3adde55624085ab7563f115c4ff89518579bb491e6a
+image_sha: 9e78d375a2074de55d6ce3adde55624085ab7563f115c4ff89518579bb491e6a
+counted_overlays: []
+count_key: rig_arrow_count
+prompt_strike: []
+standards_sha: f7d817700202098d0ee408c0d717dc0a9a46651acc3a1a2204db740f7111db29

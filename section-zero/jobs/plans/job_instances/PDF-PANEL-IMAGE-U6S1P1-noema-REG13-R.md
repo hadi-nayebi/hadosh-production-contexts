@@ -127,7 +127,9 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R
 type_version: 13
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
+seal_output: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R/P1.png
+seal_review: pending
 held_on: ''
 objective: 'REGRESSION/quality round REG13 (graduated PDF-PANEL-IMAGE re-tested at current type v13, first v13 round; run_kind test, no star, accept_output false). Input: unit-06 S1 P1 brief + prompt from
   DONE PDF-SEG-DRAFT-U6S1-ravi-PROD (beat B057), identical both sides. Why now: PDF-FRESH-CHECK-U6 R49 pair DONE on raised PDF sha 10ad5e30f6e6 (done 0.462 ravi / 0.452 noema-R) fails P1 on both sides with
@@ -169,10 +171,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: PDF-PANEL-IMAGE-U6S1P1-noema-REG13
 deadline: ''
-maker_run: ''
+maker_run: Execute-2052
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T02:02:00+00:00'
+own_minutes: 8
 attempts: 1
 ref_kind: draft_brief
 composition_ref: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.txt
@@ -254,6 +256,7 @@ history:
   substitute'
 - '2026-12-19T01:47:43+00:00 CLAIMABLE->CLAIMABLE not_by += Forward-2012 (failed generation worker named in reactivate change; Reviews-2038 flagged missing exclusion, n-3030)'
 - 2026-12-19T01:57:10+00:00 CLAIMABLE->CLAIMED by Execute-2052
+- 2026-12-19T02:02:00+00:00 CLAIMED->SUBMITTED by Execute-2052 plate viewed on-brief own checks pass
 attempt_history:
 - id: PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R
   by: Forward-2012
