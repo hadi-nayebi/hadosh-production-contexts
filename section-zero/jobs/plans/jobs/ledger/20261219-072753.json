@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-B0725",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0725.md",
+   "hq/lane_wakeup/TestB/20261219-0725.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0725 picked none exit4",
+  "enqueued_at": 1797683212.6318164
+ },
+ {
+  "job_id": "TLDR-0726",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0725-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0725-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0725 accept",
+  "enqueued_at": 1797683231.8633022
+ },
+ {
+  "job_id": "SWEEP-0727",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0723-resp.md",
+   "hq/team_ravi/context-20261219-0725__context__0725.md",
+   "hq/team_ravi/testb-20261219-0725__testb__0725.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
