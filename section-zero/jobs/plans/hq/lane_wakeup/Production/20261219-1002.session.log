@@ -1,0 +1,16 @@
+session_id: prod-worker-20261219-1002-c7
+10:02:17 step 1 RUN date; ls OPS-LANE-WAKEUP.md lane_wake.py; mkdir -p lane_wakeup/Production scratch
+10:02:17 step 1 EXIT 0 stamp 20261219-1002, type v15 present
+10:02:20 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo, read-only)
+10:02:22 step 2 EXIT 0 FETCH_HEAD 188e7d6d4e02 2026-12-19 15:01:59 +0000
+10:02:30 step 3 RUN read OPS-LANE-WAKEUP.md v15 + previous 0959 TLDR/resp
+10:02:41 step 3 EXIT 0 previous picked none caught up, resp paired
+10:02:45 step 4 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+10:02:46 step 4 EXIT 0 seen; open 198 lines all REPEATED; lens allocation
+10:02:52 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1002 --side ravi --run-kind production --claim
+10:02:58 step 5 EXIT 3 NONE claimable; ESCALATION resp-debt debt=5 oldest 20261218-0110, pick not blocked; running own none
+10:03:05 step 6 RUN census job_instances production lifecycle + open overall + no-resp list
+10:03:06 step 6 EXIT 0 production DONE 267 HELD 37 REJECTED 5 INVALIDATED 11 CANCELLED 5; open_all 0; no-resp 0110/0223/0446/0150/0620
+10:03:13 step 7 RUN grep A-699/A-1007/A-1350 in asks open output
+10:03:13 step 7 EXIT 0 all three still open REPEATED, not reworded
+10:03:20 step 8 DECIDE picked none caught up, no MINT ask (coverage complete/held), capacity to graduation; no review/xrev/pass2 owed (0 open)

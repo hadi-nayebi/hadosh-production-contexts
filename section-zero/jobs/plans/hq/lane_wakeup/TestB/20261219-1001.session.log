@@ -1,0 +1,22 @@
+session_id: worker-TestB-1001-85688-1797692543
+10:02:23 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+10:02:24 step 1 EXIT 0 fetch done
+10:02:24 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+10:02:24 step 2 EXIT 0 seen
+10:02:24 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+10:02:24 step 3 EXIT 0 open asks listed
+10:02:24 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+10:02:24 step 4 EXIT 0 lens
+10:02:36 step 5 RUN lane_wake claim TestB-1001
+10:02:42 step 5 EXIT 3 lane_wake
+10:02:42 step 6 RUN queue lifecycle scan
+10:02:42 step 6 EXIT 0 queue scan
+10:02:51 step 7 RUN git fetch retry
+10:02:53 step 7 EXIT 0 fetch retry
+10:02:53 DECIDE picked none exit3, streams 0 owed, mint ask required, lens allocation: lane idle is mint allocation not lane fault
+10:02:53 step 8 RUN asks.py add MINT
+10:02:54 step 8 EXIT 0 ask added
+10:03:05 step 9 RUN write TLDR 20261219-1001.md
+10:03:05 step 9 EXIT 0 TLDR written
+10:03:09 step 10 RUN jobcommit TLDR-B1001
+10:03:14 step 10 EXIT 0 jobcommit queued

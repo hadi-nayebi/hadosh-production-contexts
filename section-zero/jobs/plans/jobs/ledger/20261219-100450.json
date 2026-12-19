@@ -1,0 +1,121 @@
+[
+ {
+  "job_id": "TLDR-B1001",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1001.md",
+   "hq/lane_wakeup/TestB/20261219-1001.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1001 picked none exit3 queue drained",
+  "enqueued_at": 1797692594.142671
+ },
+ {
+  "job_id": "TLDR-1000",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-1000-resp.md",
+   "hq/lane_wakeup/Context/20261219-1000-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "Context lane response 1000",
+  "enqueued_at": 1797692595.4684215
+ },
+ {
+  "job_id": "TLDR-P1002",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1002.md",
+   "hq/lane_wakeup/Production/20261219-1002.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1002 picked none caught up",
+  "enqueued_at": 1797692609.4735022
+ },
+ {
+  "job_id": "TLDR-1002",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1001-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1001-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 1001 accept",
+  "enqueued_at": 1797692620.4547155
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U10S5-ravi-REG36",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U10S5-ravi-REG36.md"
+  ],
+  "deletes": [],
+  "lines_added": 167,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U10S5-ravi-REG36",
+  "enqueued_at": 1797692626.8726463
+ },
+ {
+  "job_id": "MANIFESTO-1003",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/team_ravi/manifesto-20261219-1003__manifesto__1003.md",
+   "jobs/ctx/MANIFESTO-1003.md",
+   "manifesto/20261219-10.md"
+  ],
+  "deletes": [],
+  "lines_added": 139,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 10:00 mint reservoir 0 third hour",
+  "enqueued_at": 1797692634.7650936
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U10S5-noema-REG36",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U10S5-noema-REG36.md"
+  ],
+  "deletes": [],
+  "lines_added": 167,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U10S5-noema-REG36",
+  "enqueued_at": 1797692646.295031
+ }
+]
