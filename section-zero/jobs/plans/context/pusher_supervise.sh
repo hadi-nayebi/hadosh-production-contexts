@@ -65,8 +65,18 @@ check_once() { # one watchdog tick: restart iff pid dead, or alive with heartbea
   start_pusher
 }
 ensure_watcher() { # single detached --watch loop; flock inside it is the real guard
-  local wpid; wpid=$(cat "$HID/watch.pid" 2>/dev/null)
-  [ -n "$wpid" ] && kill -0 "$wpid" 2>/dev/null && return 0
+  local wpid wage; wpid=$(cat "$HID/watch.pid" 2>/dev/null)
+  if [ -n "$wpid" ] && kill -0 "$wpid" 2>/dev/null; then
+    # A-1131: a watcher started before watch.heartbeat existed never stamps;
+    # missing/stale stamp (>120s, pidfile itself older than that) = stale-code
+    # watcher: restart it so the liveness stamp starts. A just-started watcher
+    # stamps on its first loop iteration, well inside 120s.
+    wage=$(( $(date +%s) - $(stat -c %Y "$HID/watch.heartbeat" 2>/dev/null || echo 0) ))
+    [ "$wage" -le 120 ] && return 0
+    [ $(( $(date +%s) - $(stat -c %Y "$HID/watch.pid" 2>/dev/null || echo 0) )) -lt 120 ] && return 0
+    echo "watchdog pid $wpid watch.heartbeat ${wage}s stale: restarting watcher (A-1131)"
+    kill "$wpid" 2>/dev/null; sleep 1
+  fi
   setsid nohup bash "$SELF" --watch >> "$HID/watch.log" 2>&1 < /dev/null &
   echo "pusher watchdog started (launcher pid $!, poll ${WATCH_POLL}s)"
 }
