@@ -1,0 +1,11 @@
+session_id: ctx2206-1797649611-worker
+22:06:51 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+22:07:15 step 1 EXIT 0 fetch ok head 7f2f101935
+22:07:15 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+22:07:41 step 2 EXIT 0 asks seen/open/lens exit 0, lens growth, A-1069/A-852/A-1060 repeated
+22:07:41 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2206 --side ravi --claim
+22:08:17 step 3 EXIT 3 NONE claimable, resp-debt debt=6 oldest 20261216-0944
+22:08:17 step 4 RUN grep lifecycle census plans/job_instances/*.md
+22:08:39 step 4 EXIT 0 census DONE791 INVALIDATED242 HELD40 REJECTED34 CANCELLED27 KILLED21, 0 CLAIMABLE/SUBMITTED/IN_REVIEW/PENDING
+22:08:39 DECIDE picked none is mint fault not lane fault: exit3 + census zero eligible, repeat A-1069, no duplicate ask
+22:08:39 step 5 RUN write TLDR 20261218-2206.md + jobcommit TLDR-2206

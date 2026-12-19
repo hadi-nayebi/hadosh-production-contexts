@@ -1,0 +1,14 @@
+session_id: prod2205-c083875d8f3f
+22:05:53 step 1 RUN date + ls OPS-LANE-WAKEUP.md head
+22:05:53 step 1 EXIT 0 type v15 read
+22:06:17 step 2 RUN asks seen/open/lens + git fetch + lane_wake claim
+22:06:40 step 2 EXIT 0 asks seen ok open191 repeated lens growth; fetch head 7f2f101935
+22:06:40 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2205 --side ravi --run-kind production --claim
+22:06:40 step 3 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110; killed none unlocked 0 running own none
+22:07:00 step 4 RUN production census front-matter + U6/U7/U8 STATUS + latest resp exit
+22:07:00 step 4 EXIT 0 DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 total323 claimable0 submitted0 live0 HELD all C173; U6 v4 score pending, U7 v3 pending, U8 v4 score81 non-maker no hadi field; 2202-resp exit: none
+22:07:44 step 5 RUN git ls-tree FETCH_HEAD 2202 presence
+22:08:30 step 5 EXIT 128 shallow.lock held by concurrent fetch; 2202 landing unverified this wake, first fetch head 7f2f101935 stands
+DECIDE picked none caught up, no MINT ask (HELD all C173 calibration), capacity to graduation/direct U6-U8 per A-1007
+22:09:00 step 6 RUN write TLDR 2205 + jobcommit TLDR-P2205
+22:09:02 step 6 EXIT 0 jobcommit TLDR-P2205 queued

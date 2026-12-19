@@ -1,0 +1,20 @@
+session_id: 171e581a-4357-48a2-bf15-faeed1187bd4
+22:07:15 step 1 RUN date; ls OPS-LANE-WAKEUP/RESPOND; mkdir lane/scratch
+22:07:15 step 1 EXIT 0 stamp 20261218-2207, type files present
+22:07:30 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+22:07:30 step 2 EXIT 0 v15 read
+22:08:00 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs
+22:08:00 step 3 EXIT 0 FETCH_HEAD 7f2f101935
+22:09:00 step 4 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+22:09:00 step 4 EXIT 0 133 open, 132 REPEATED, lens production
+22:09:30 step 5 RUN cat 20261218-2204.md + resp
+22:09:30 step 5 EXIT 0 prior picked none fifth wake
+22:10:00 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2207 --side ravi --claim
+22:10:25 step 6 EXIT 3 NONE claimable; running own none; blocked own none; ESCALATION resp-debt debt=5 oldest 20261218-1603; no mint-on-empty line
+22:10:40 step 7 RUN grep lifecycle census plans/job_instances/*.md
+22:10:40 step 7 EXIT 0 1155 instances, 0 SUBMITTED/IN_REVIEW/CLAIMABLE; DONE 791 HELD 40 etc
+22:11:00 step 8 RUN asks.py add MINT production C149 sixth picked-none
+22:11:00 step 8 EXIT 0 A-1074
+22:11:30 step 9 DECIDE picked none is real: picker exit3 + census zero reviewable; mint fault, do not hand-pick
+22:12:00 step 9 RUN write TLDR 20261218-2207.md
+22:12:00 step 9 EXIT 0 written
