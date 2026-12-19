@@ -1,0 +1,19 @@
+session_id: c2339044-07cb-41eb-bd84-d875e1dfe0b1
+16:36:51 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+16:36:54 step 1 EXIT 0 fresh git fetch
+16:36:54 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md
+16:36:55 step 2 EXIT 0 type read head
+16:37:04 step 3 RUN ls -l repo shallow.lock; ps git
+16:37:05 step 3 EXIT 0 prev wake read; fetch lock present
+16:37:11 step 4 RUN git fetch retry + asks seen/open/lens
+16:37:16 step 4 EXIT 0 fetch/asks done
+16:37:23 step 5 RUN lane_wake --lane TestB --worker TestB-1636 --side ravi --claim
+16:37:54 step 5 EXIT see lane_exit lane_wake done
+16:38:10 step 6 RUN queue counts + candidate lifecycles
+16:38:11 step 6 EXIT 0 counts verified
+16:38:11 DECIDE picked none exit4; no TestB-eligible review/xrev/pass2; repeat A-37 mint ask, no new ask
+16:38:27 DECIDE correction step1 fetch exit128 shallow.lock, step4 retry exit0 head 4925b26897d
+16:38:27 step 7 RUN write TLDR 20261219-1636.md
+16:38:27 step 7 EXIT 0 TLDR written
+16:38:45 step 8 RUN jobcommit TLDR-B1636 wakeup report + session log
+16:38:47 step 8 EXIT 0 jobcommit queued TLDR-B1636

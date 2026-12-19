@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261219-1635-ef095a28
+16:35:53 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+16:35:58 step 1 EXIT 0 e14dfe275cc1
+16:35:58 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+16:35:59 step 2 EXIT 0 seen
+16:35:59 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx1635-asks.txt; wc -l
+16:36:00 step 3 EXIT 0 205 open asks
+16:36:00 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+16:36:00 step 4 EXIT 0 allocation
+16:36:09 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1635 --side ravi --claim
+16:36:40 step 5 EXIT 4 REVIEW-DEADLINE PDF-SEG-DRAFT-U6S4-noema-REG20: side-review-owed -> -
+16:36:53 step 6 RUN census lifecycle + REG rows + grep A-1476 asks
+16:37:00 step 6 EXIT 0 census done
+16:37:22 DECIDE picked none exit4; no stream-4/5/2 stamp eligible this lane; reuse A-1476, no new ask
+16:37:29 step 7 RUN python3 plans/context/jobcommit.py TLDR-1635 'Context wakeup 1635 picked none exit4' --files plans/hq/lane_wakeup/Context/20261219-1635.md plans/hq/lane_wakeup/Context/20261219-1635.session.log plans/hq/asks.jsonl --author ravi
+16:37:38 step 7 EXIT 0 queued TLDR-1635

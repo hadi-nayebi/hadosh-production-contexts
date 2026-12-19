@@ -1,0 +1,37 @@
+session_id: prod-20261219-1635-6a50d4ef
+16:36:23 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+16:36:23 step 1 EXIT 0 seen
+16:36:35 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+16:36:36 step 2 EXIT 0 A-1479 NOEMA · stamp Noema side reviews on PDF-SEG-CONTEXT-U8S4-noema-REG47, PDF-SEG-DRAFT-U6S4-noema-REG20, PDF-SEG-DRAFT-U7S2-noema-REG21 and PDF-SEG-DRAFT-U7S3-noema-REG22 (all 
+16:36:41 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+16:36:42 step 3 EXIT 0 allocation
+16:36:52 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1635 --side ravi --run-kind production --claim
+16:37:14 step 4 EXIT 3 NONE claimable.
+16:37:31 step 5 RUN python3 -c 
+import pathlib,re,collections
+prod=collections.Counter(); ts=[]; ir=[]
+for p in pathlib.Path('plans/job_instances').glob('*.md'):
+ t=p.read_text(errors='ignore'); m=re.match(r'---\n(.*?)\n---',t,re.S)
+ if not m: continue
+ fm=m.group(1)
+ g=lambda k: (re.search(rf'^{k}:\s*(.*)$',fm,re.M).group(1).strip().strip(chr(34)+chr(39)) if re.search(rf'^{k}:\s*(.*)$',fm,re.M) else '')
+ if g('run_kind')=='production': prod[g('lifecycle')]+=1
+ if g('run_kind')=='test' and g('lifecycle')=='SUBMITTED': ts.append(p.stem)
+ if g('lifecycle')=='IN_REVIEW': ir.append(p.stem)
+print('production',dict(prod)); print('testSUBMITTED',sorted(ts)); print('IN_REVIEW',sorted(ir))
+
+16:37:38 step 5 EXIT 0 IN_REVIEW ['PDF-SEG-CONTEXT-U8S4-ravi-REG47', 'PDF-SEG-DRAFT-U7S2-ravi-REG21', 'PDF-SEG-DRAFT-U7S3-ravi-REG22']
+16:37:38 DECIDE picked none exit3, production caught up, no duplicate ask (A-1479 already open), route xrev stamps to agent/Noema
+16:38:19 step 6 RUN python3 -c 
+import re
+t=open('plans/hq/lane_wakeup/Production/20261219-1635.md').read(); L=t.splitlines()
+assert L[0]=='[WAKEUP · Production · MINIMAL] 1635'
+assert sum(x.startswith('picked: none') for x in L)==1
+assert any(re.match(r'^stamps: handoff-free; claimed none · submitted none · own [0-9.]+ min · wall [0-9.]+ min',x) for x in L)
+assert 'checks: 1/1 exit 0' in L and 'commit: queued TLDR-P1635' in L
+assert any(x.startswith('worker_session: prod-20261219-1635-') for x in L)
+print('tldr coherence ok')
+
+16:38:20 step 6 EXIT 0 tldr coherence ok
+16:38:42 step 7 RUN python3 plans/context/jobcommit.py TLDR-P1635 Production wakeup 1635 picked none caught up --files plans/hq/lane_wakeup/Production/20261219-1635.md plans/hq/lane_wakeup/Production/20261219-1635.session.log plans/hq/asks.jsonl --author ravi
+16:38:44 step 7 EXIT 0 2026-12-19 16:38:44 QUEUED TLDR-P1635 catalog/done (rowless): Production wakeup 1635 picked none caught up (3 files, depth 5)

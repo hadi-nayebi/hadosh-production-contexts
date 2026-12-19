@@ -9478,3 +9478,12 @@
 {"ev": "lens", "job": "sz-spec-gap-audit", "resp": "truth", "ts": "2026-12-19T21:38:17Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T21:38:24Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T21:38:25Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T21:39:23Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-19T21:39:24Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T21:39:34Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T21:39:46Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T21:40:51Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T21:40:53Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T21:41:50Z"}
+{"ev": "add", "id": "A-1480", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "production", "what": "finish U1 to real 100% all layers (beats review-passed, real asset needs table pinned+reviewed), land unit-01 LOCK record with Hadi stamp, gate post-lock changes to A/B variants only; unit-02 LOCK alone does not prove story-order lock", "evidence": "Hadi 16:18 r-2547/r-2548; fresh git 4925b26897d locks/unit-02.LOCK.json only, census 16:33 U1 33% 0/14 done", "concept": "C475", "ts": "2026-12-19T21:42:12Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T21:42:12Z"}
