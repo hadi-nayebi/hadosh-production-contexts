@@ -1,0 +1,30 @@
+session_id: ctx-0338-40e3b4f0
+03:38:05 DECIDE stamp 20261219-0338 worker Context-0338, read OPS-LANE-WAKEUP v15 and plans/job_types AGENTS before claiming
+03:38:27 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:38:30 step 1 EXIT 0 fresh git fetched
+03:38:35 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0338 --side ravi --claim
+03:38:53 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+03:38:54 step 3 EXIT 0/0 asks seen/open captured
+03:39:03 step 2 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED OPS-LANE-WAKEUP-noema-R16: side noema != ravi SKIPPED OPS-LANE-RESPOND-noema-R17:
+03:39:16 step 4 RUN read instance OPS-LANE-RESPOND-ravi-R17 + history files + 0259 report
+03:39:38 step 5 RUN read history 6 files (R16 both, TestB 0336, TestB R2, TestB R8, _later RESPOND)
+03:39:39 step 5 EXIT 0 history read
+03:39:45 step 6 RUN verify source pins hash-object + asks A-1069/A-1105 + TLDR-0259 ledger
+03:39:53 step 7 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+03:39:53 step 7 EXIT 0 lens captured
+03:40:00 step 8 RUN team_post end-of-run re 20261219-0259 + hq_append pointer
+03:40:00 step 8 EXIT 0 team_post done
+03:40:06 step 9 RUN python3 plans/context/hq_append.py append ~/workspace/scratch/ctx0338-hq.json
+03:40:14 step 9 EXIT 0 hq pointer appended
+03:40:32 step 10 RUN python3 plans/core/jobs/jobs.py run-checks OPS-LANE-RESPOND-ravi-R17
+03:40:36 step 10 EXIT 1 deliverable checks
+03:40:49 step 11 RUN hq_append corrected pointer resp=20261219-0259-resp.md body names TEST resp (R16 shape)
+03:40:56 step 11 EXIT 0 corrected HQ pointer
+03:41:01 step 12 RUN python3 plans/core/jobs/jobs.py run-checks OPS-LANE-RESPOND-ravi-R17 (rerun)
+03:41:03 step 12 EXIT 0 deliverable checks rerun
+03:41:11 step 13 RUN python3 plans/core/jobs/jobs.py seal OPS-LANE-RESPOND-ravi-R17 --output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R17-resp.md --by Context-0338
+03:41:19 step 13 EXIT 0 sealed
+03:41:51 step 14 RUN python3 plans/context/jobcommit.py TLDR-0338 --files instance TEST-resp resp-log TLDR session-log team HQ --author ravi
+03:41:52 step 14 EXIT 34 queued TLDR-0338
+03:42:24 step 15 RUN jobcommit TLDR-0338 without TEST resp/team (A-957 gate, sweep lands)
+03:42:25 step 15 EXIT 0 queued TLDR-0338
