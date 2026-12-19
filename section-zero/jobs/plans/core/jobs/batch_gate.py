@@ -220,6 +220,37 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    named panel is outside panel_ids. Legacy unchanged evidence exempt;
    instances without a panel_ids fill untouched (context packs name
    segment panels they do not own).
+39. Note lifecycle claim (n-3197 plant, r-2532/r-2533 class): a NEW inbox
+   note asserting an instance DONE/CLAIMABLE/SEALED ("<id> is DONE",
+   "<id> DONE", "DONE: <id>", "lifecycle DONE for <id>"; full id or
+   REG<n>[-ravi|-noema] shorthand) must match that instance's lifecycle
+   in the manifest-or-tree contents supplied, else refuse; a claim whose
+   instance lifecycle is not supplied refuses unproven (carrier supplies
+   the instance file). Negated/future/quoted mentions in the same clause
+   (not/once/will/claimed/prose/quoted-claim:/-> ...) are not assertions.
+   Census 2026-12-19: 56 assertive claims in the last 120 notes; vs
+   today's lifecycle 13 refuse, every one CLAIMABLE->DONE moved since
+   the note landed, 0 false DONE claims. Bare REG<n> matching several instances
+   binds only when the claimed state matches none of them.
+40. Phantom submit (n-3203): REG20-ravi flipped SUBMITTED in a batch
+   carrying only the instance .md -- draft.json, briefs and submit note
+   all 404 at head, a star-eligible seal over nothing. An instance
+   ENTERING SUBMITTED or DONE (flip or mint-straight) refuses unless
+   every target_files path (and seal_output) exists in the resulting
+   tree (manifest union existing tree; conditional_targets exempt --
+   commit_check owns their outcome logic). Same-state edits of legacy
+   SUBMITTED/DONE are not re-gated (census 2026-12-19: 56 DONE targets
+   absent locally, mostly unsynced binaries -- entering is the gated
+   move, as rule 34). Ravi mirrors in jobcommit + commit_check.
+41. CLAIMABLE skill pin (n-3204): REG47-noema reached CLAIMABLE (then
+   SUBMITTED) with no skill_sha while REG47-ravi carried 80910dfc --
+   D19 star evidence invalid for the pair, identity fields frozen
+   after claim. An instance ENTERING CLAIMABLE (flip or mint) with
+   skill_sha missing/empty/"-" refuses when its pair copy
+   (-ravi- <-> -noema-) carries a pin; pair in tree/manifest without
+   content supplied refuses unproven. No pair / pair also unpinned
+   passes (production and skill-less types stay legal). Ravi mirrors
+   in jobcommit + commit_check.
 Usage:
   batch_gate.py --manifest manifest.json [--tree-file tree.json] [--head <sha>]
   batch_gate.py --selftest
@@ -1767,6 +1798,211 @@ def context_pack_errs(paths, existing, contents, existing_contents=None):
                     f"rule 36): {p}")
     return errs
 
+_CLAIM_TOK = (r"([A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+){2,}"
+              r"|REG\d+-(?:ravi|noema)|REG\d+)")
+_CLAIM_PATS = (
+    (re.compile(_CLAIM_TOK + r"\s+is\s+(?:now\s+|already\s+)?"
+                r"(DONE|CLAIMABLE|SEALED)\b"), False),
+    (re.compile(_CLAIM_TOK + r"\s+(DONE|CLAIMABLE|SEALED)\b"), False),
+    (re.compile(r"\b(DONE|CLAIMABLE|SEALED)\s*:\s*" + _CLAIM_TOK), True),
+    (re.compile(r"\blifecycle\s+(DONE|CLAIMABLE|SEALED)\s+for\s+"
+                + _CLAIM_TOK), True),
+)
+_CLAIM_EXEMPT = re.compile(
+    r"(?i)\b(not|never|once|until|will|would|should|must|owed|claims?"
+    r"|claimed|prose|false|withdrawn|retract\w*|quoted-claim|if|when"
+    r"|land\w*|close\w*|cross\w*|stamp\w*|awaiting|before|needs?"
+    r"|becomes?|flip\w*|mint\w*|still|while|only|except|but)\b"
+    r"|->|\u2192|\"|\u201c")
+
+def _note_claims(text):
+    """(token, claimed_lifecycle) assertive claims in a note body."""
+    out, seen = [], set()
+    for pat, swapped in _CLAIM_PATS:
+        for m in pat.finditer(text or ""):
+            tok, lc = ((m.group(2), m.group(1)) if swapped
+                       else (m.group(1), m.group(2)))
+            window = re.split(r"[.;\n]",
+                              text[max(0, m.start() - 60):m.start()])[-1]
+            if _CLAIM_EXEMPT.search(window):
+                continue
+            if re.match(r"\s+(claims?|count|pairs?|both)\b",
+                        text[m.end():m.end() + 12]):
+                continue
+            if (tok, lc) not in seen:
+                seen.add((tok, lc)); out.append((tok, lc))
+    return out
+
+def note_claim_errs(paths, existing, contents, existing_contents=None):
+    errs = []
+    contents = contents or {}
+    existing_contents = existing_contents or {}
+    # instance id -> lifecycle, from every supplied instance text
+    # (manifest contents win over landed existing_contents)
+    lifecycles = {}
+    for src in (existing_contents, contents):
+        for q, text in src.items():
+            if isinstance(q, str) and INSTANCE_RX.search(q) and text:
+                iid = q.rsplit("/", 1)[-1][:-len(".md")]
+                lc, _ = _lc(text)
+                if lc:
+                    lifecycles[iid] = lc
+    known = set(lifecycles)
+    for q in list(existing or ()) + list(paths):
+        if isinstance(q, str) and INSTANCE_RX.search(q):
+            known.add(q.rsplit("/", 1)[-1][:-len(".md")])
+    for p in paths:
+        if not isinstance(p, str) or not NOTE_RX.search(p):
+            continue
+        if existing is not None and p in existing:
+            continue  # existing note correction exempt (alloc rule shape)
+        text = contents.get(p)
+        if text is None:
+            continue  # content absent: alloc/note-action gates own it
+        if existing_contents.get(p) == text:
+            continue
+        for tok, claimed in _note_claims(text):
+            if tok in known:
+                matches = [tok]
+            else:
+                # shorthand REG46-noema names ...-noema-REG46 in tree
+                _sh = re.fullmatch(r"REG(\d+)-(ravi|noema)", tok)
+                _suf = (f"-{_sh.group(2)}-REG{_sh.group(1)}" if _sh
+                        else "-" + tok)
+                matches = sorted(i for i in known if i.endswith(_suf))
+            if not matches:
+                if re.fullmatch(r"REG\d+(-(ravi|noema))?", tok):
+                    continue  # shorthand for an unminted round: no bind
+                errs.append(
+                    f"note lifecycle claim unproven: {tok} claimed "
+                    f"{claimed} but no such instance in tree/manifest "
+                    f"(land the instance or drop the claim, rule 39): {p}")
+                continue
+            states = {lifecycles[i] for i in matches if i in lifecycles}
+            if not states:
+                errs.append(
+                    f"note lifecycle claim unproven: {tok} claimed "
+                    f"{claimed} but instance lifecycle not supplied "
+                    f"(carrier must supply {matches[0]}.md content, "
+                    f"rule 39): {p}")
+            elif claimed not in states:
+                errs.append(
+                    f"note lifecycle claim false: {tok} claimed "
+                    f"{claimed} but lifecycle is "
+                    f"{'/'.join(sorted(states))} in tree/manifest "
+                    f"(prose DONE over a live instance, rule 39): {p}")
+            elif len(matches) == 1 and states != {claimed}:
+                errs.append(
+                    f"note lifecycle claim false: {tok} claimed "
+                    f"{claimed} but lifecycle is "
+                    f"{'/'.join(sorted(states))} (rule 39): {p}")
+            # bare shorthand matching several instances, claimed state
+            # true of one: ambiguous shorthand, not a provable falsehood
+    return errs
+
+def _fm_dict(text):
+    try:
+        import yaml as _yaml
+        d = _yaml.safe_load(_fm(text or ""))
+        return d if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+def _entering(p, existing, contents, existing_contents, states):
+    """(new_fm, True) when manifest instance p enters one of `states`:
+    new mint in that state, or old lifecycle (when supplied) differs.
+    Old content unsupplied for a landed instance = entering unproven,
+    treated as entering (lifecycle rule 12 already refuses that shape)."""
+    text = (contents or {}).get(p)
+    if text is None:
+        return None, False
+    fm = _fm_dict(text)
+    if fm.get("lifecycle") not in states:
+        return fm, False
+    if existing is not None and p in existing:
+        old = (existing_contents or {}).get(p)
+        if old is not None and _lc(old)[0] == fm.get("lifecycle"):
+            return fm, False  # same-state legacy edit, not re-gated
+    return fm, True
+
+def target_existence_errs(paths, existing, contents, existing_contents=None):
+    """Rule 40 (n-3203 phantom submit): entering SUBMITTED/DONE, every
+    named target must exist in manifest union existing tree."""
+    errs = []
+    pathset = {p for p in paths if isinstance(p, str)}
+    for p in paths:
+        if not isinstance(p, str) or not INSTANCE_RX.search(p):
+            continue
+        fm, entering = _entering(p, existing, contents,
+                                 existing_contents, ("SUBMITTED", "DONE"))
+        if not entering:
+            continue
+        cond = {c.get("path") for c in fm.get("conditional_targets") or []
+                if isinstance(c, dict)}
+        targets = [t for t in fm.get("target_files") or []
+                   if isinstance(t, str) and t not in cond]
+        if isinstance(fm.get("seal_output"), str) \
+                and fm["seal_output"].startswith(("plans/", "section-zero/")) \
+                and fm["seal_output"] not in targets \
+                and fm["seal_output"] not in cond:
+            targets.append(fm["seal_output"])
+        prefix = p.split("plans/job_instances/")[0]
+        for t in targets:
+            cand = t if t.startswith("section-zero/") else prefix + t
+            if cand in pathset:
+                continue
+            if existing is None:
+                errs.append(f"phantom submit unproven (no tree given, "
+                            f"rule 40): {p} -> {fm.get('lifecycle')} "
+                            f"target {t} not in manifest")
+            elif cand not in existing:
+                errs.append(f"phantom submit (rule 40): {p} -> "
+                            f"{fm.get('lifecycle')} but target {t} absent "
+                            f"from manifest and tree (land the real "
+                            f"output in this batch or do not seal)")
+    return errs
+
+def _skill_pin(text):
+    v = _fm_dict(text).get("skill_sha")
+    v = str(v).strip().strip("'\"") if v is not None else ""
+    return v if v and v != "-" else ""
+
+def skill_pin_errs(paths, existing, contents, existing_contents=None):
+    """Rule 41 (n-3204 REG47): entering CLAIMABLE unpinned while the
+    pair copy carries a skill_sha pin refuses (D19)."""
+    errs = []
+    pathset = {p for p in paths if isinstance(p, str)}
+    for p in paths:
+        if not isinstance(p, str) or not INSTANCE_RX.search(p):
+            continue
+        text = (contents or {}).get(p)
+        fm, entering = _entering(p, existing, contents,
+                                 existing_contents, ("CLAIMABLE",))
+        if not entering or _skill_pin(text):
+            continue
+        m = re.search(r"-(ravi|noema)-", p)
+        if not m:
+            continue
+        pair = (p[:m.start()] + "-"
+                + ("noema" if m.group(1) == "ravi" else "ravi")
+                + "-" + p[m.end():])
+        pair_text = (contents or {}).get(pair)
+        if pair_text is None:
+            pair_text = (existing_contents or {}).get(pair)
+        if pair_text is None:
+            if pair in pathset or (existing is not None and pair in existing):
+                errs.append(f"CLAIMABLE skill pin unproven (rule 41): {p} "
+                            f"has no skill_sha and pair {pair} content "
+                            f"not supplied (carrier must supply it)")
+            continue
+        pin = _skill_pin(pair_text)
+        if pin:
+            errs.append(f"CLAIMABLE skill pin missing (rule 41): {p} "
+                        f"skill_sha empty/'-' while pair {pair} carries "
+                        f"{pin[:12]} (pin both copies at mint, D19; an "
+                        f"unpinned copy can never earn the pair star)")
+    return errs
+
 def validate(paths, existing=None, contents=None, existing_contents=None, now=None, existing_shas=None, head=None):
     errs = []
     for p in paths:
@@ -1915,6 +2151,9 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
     errs += evidence_panel_errs(paths, existing, contents, existing_contents)
     errs += ledger_quote_errs(paths, existing, contents, existing_contents, head)
     errs += context_pack_errs(paths, existing, contents, existing_contents)
+    errs += note_claim_errs(paths, existing, contents, existing_contents)
+    errs += target_existence_errs(paths, existing, contents, existing_contents)
+    errs += skill_pin_errs(paths, existing, contents, existing_contents)
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -2630,6 +2869,99 @@ def selftest():
     assert any("rule 38" in e for e in validate(
         [_p38], set(), {_p38: _pinst(_false_ev)})); ok += 1  # validate wires it
 
+    # Rule 39 note-claim plants (n-3197): note asserting DONE over
+    # lifecycle IN_REVIEW refuses (her exact plant, alloc included);
+    # true claim passes; shorthand binds; quoted/negated/future exempt;
+    # unproven refuses; validate wires it.
+    _nc_note = "section-zero/jobs/plans/hq/inbox_ravi/r-9998-x.md"
+    _nc_lock = "section-zero/jobs/plans/hq/inbox_ravi/_alloc/r-9998.lock"
+    _nc_inst = ("section-zero/jobs/plans/job_instances/"
+                "PDF-SEG-CONTEXT-U8S3-noema-REG46.md")
+    def _nc(text, lc="IN_REVIEW", existing=None, ec=None):
+        ex = {_nc_inst} if existing is None else existing
+        e = {_nc_inst: f"---\nlifecycle: {lc}\n---\n"} if ec is None else ec
+        return note_claim_errs([_nc_note, _nc_lock], ex,
+                               {_nc_note: text}, e)
+    assert any("rule 39" in e and "IN_REVIEW" in e for e in _nc(
+        "PDF-SEG-CONTEXT-U8S3-noema-REG46 is DONE\n")); ok += 1
+    assert _nc("PDF-SEG-CONTEXT-U8S3-noema-REG46 is DONE\n",
+               lc="DONE") == []; ok += 1  # true claim passes
+    assert any("rule 39" in e for e in _nc("REG46-noema DONE.\n")); ok += 1
+    assert _nc("REG46-noema DONE.\n", lc="DONE") == []; ok += 1
+    assert _nc("r-2532 claimed REG46-noema DONE in prose, withdrawn\n") == []; ok += 1
+    assert _nc("REG46-noema is not DONE yet\n") == []; ok += 1
+    assert _nc("cross REG46-noema once the stamp lands, then DONE\n") == []; ok += 1
+    assert _nc("quoted-claim: REG46-noema DONE (r-2532)\n") == []; ok += 1
+    assert any("unproven" in e and "rule 39" in e
+               for e in _nc("REG46-noema DONE.\n", ec={})); ok += 1
+    assert any("rule 39" in e for e in validate(
+        [_nc_note, _nc_lock], {_nc_inst},
+        {_nc_note: "PDF-SEG-CONTEXT-U8S3-noema-REG46 is DONE\n"
+                   "found: x\ndid: y r-9998\n"},
+        {_nc_inst: "---\nlifecycle: IN_REVIEW\n---\n"})); ok += 1
+    assert validate(
+        [_nc_note, _nc_lock], {_nc_inst},
+        {_nc_note: "PDF-SEG-CONTEXT-U8S3-noema-REG46 is DONE\n"},
+        {_nc_inst: "---\nlifecycle: DONE\n---\n"}) == []; ok += 1
+
+    # Rule 40 phantom-submit plants (n-3203 REG20-ravi shape: instance
+    # .md only in manifest, draft/briefs/submit absent from tree).
+    _ph = ("section-zero/jobs/plans/job_instances/"
+           "PDF-SEG-DRAFT-U6S4-ravi-REG20.md")
+    _ph_t = ["plans/job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20.md",
+             "plans/job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/draft.json",
+             "plans/job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/briefs/P7.txt",
+             "plans/job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20.files/submit.md"]
+    def _ph_inst(lc):
+        return ("---\nlifecycle: " + lc + "\ntarget_files:\n"
+                + "".join(f"- {t}\n" for t in _ph_t)
+                + "seal_output: " + _ph_t[1] + "\n---\n")
+    _ph_old = {_ph: "---\nlifecycle: RUNNING\n---\n"}
+    assert any("rule 40" in e and "draft.json" in e for e in
+               target_existence_errs([_ph], {_ph}, {_ph: _ph_inst("SUBMITTED")},
+                                     _ph_old)); ok += 1  # phantom shape refused
+    assert any("rule 40" in e for e in validate(
+        [_ph], {_ph}, {_ph: _ph_inst("SUBMITTED")}, _ph_old)); ok += 1
+    _ph_full = [_ph] + ["section-zero/jobs/" + t for t in _ph_t[1:]]
+    assert target_existence_errs(_ph_full, {_ph},
+                                 {_ph: _ph_inst("SUBMITTED")}, _ph_old) == []; ok += 1
+    assert target_existence_errs([_ph], set(_ph_full),
+                                 {_ph: _ph_inst("SUBMITTED")}, _ph_old) == []; ok += 1  # targets already in tree
+    assert any("rule 40" in e for e in target_existence_errs(
+        [_ph], {_ph}, {_ph: _ph_inst("DONE")},
+        {_ph: "---\nlifecycle: IN_REVIEW\n---\n"})); ok += 1  # DONE over 404 refused
+    assert target_existence_errs([_ph], {_ph}, {_ph: _ph_inst("DONE")},
+                                 {_ph: _ph_inst("DONE")}) == []; ok += 1  # legacy same-state exempt
+    assert any("unproven" in e and "rule 40" in e for e in
+               target_existence_errs([_ph], None, {_ph: _ph_inst("SUBMITTED")})); ok += 1
+
+    # Rule 41 skill-pin plants (n-3204 REG47 front matter: noema copy
+    # skill_sha '-' / absent, ravi copy pinned 80910dfc...).
+    _sp_n = ("section-zero/jobs/plans/job_instances/"
+             "PDF-SEG-CONTEXT-U8S4-noema-REG47.md")
+    _sp_r = _sp_n.replace("-noema-", "-ravi-")
+    _sp_pin = "80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4"
+    def _sp_inst(sha_line):
+        return "---\nlifecycle: CLAIMABLE\n" + sha_line + "---\n"
+    _sp_pair = {_sp_r: _sp_inst(f"skill_sha: {_sp_pin}\n")}
+    assert any("rule 41" in e for e in skill_pin_errs(
+        [_sp_n], {_sp_n, _sp_r}, {_sp_n: _sp_inst("skill_sha: '-'\n")},
+        {**_sp_pair, _sp_n: "---\nlifecycle: PENDING\n---\n"})); ok += 1  # '-' refused
+    assert any("rule 41" in e for e in skill_pin_errs(
+        [_sp_n], {_sp_r}, {_sp_n: _sp_inst("")}, _sp_pair)); ok += 1  # absent, mint-straight refused
+    assert any("rule 41" in e for e in validate(
+        [_sp_n], {_sp_r}, {_sp_n: _sp_inst("skill_sha: ''\n")},
+        _sp_pair)); ok += 1  # validate wires it
+    assert skill_pin_errs([_sp_n], {_sp_r},
+                          {_sp_n: _sp_inst(f"skill_sha: {_sp_pin}\n")},
+                          _sp_pair) == []; ok += 1  # pinned both passes
+    assert skill_pin_errs([_sp_n], set(), {_sp_n: _sp_inst("")},
+                          {}) == []; ok += 1  # no pair passes
+    assert skill_pin_errs([_sp_n], {_sp_r}, {_sp_n: _sp_inst("")},
+                          {_sp_r: _sp_inst("")}) == []; ok += 1  # pair unpinned passes
+    assert any("unproven" in e and "rule 41" in e for e in skill_pin_errs(
+        [_sp_n], {_sp_r}, {_sp_n: _sp_inst("")}, {})); ok += 1  # pair content unsupplied
+
     print(f"batch_gate selftest {ok}/{ok} PASS"); return 0
 
 def main(argv):
@@ -2677,6 +3009,51 @@ def main(argv):
                     if alocal:
                         try: contents[asks_key] = open(alocal, encoding="utf-8", errors="replace").read()
                         except Exception: pass  # absent -> rule 22 tree/fail-closed path
+    # rule 39: a note's lifecycle claim binds to the instance file;
+    # supply it from beside the note's local tree when not in manifest.
+    import os as _os
+    for path, local in list(files.items()):
+        if not NOTE_RX.search(path) or path not in contents:
+            continue
+        for tok, _claimed in _note_claims(contents[path]):
+            cands = [tok] if not re.fullmatch(r"REG\d+(-(ravi|noema))?", tok) else []
+            for iid in cands:
+                key = path.split("plans/")[0] + f"plans/job_instances/{iid}.md"
+                if key in contents:
+                    continue
+                ilocal = (local.split("/plans/")[0]
+                          + f"/plans/job_instances/{iid}.md"
+                          if "/plans/" in local else None)
+                if ilocal and _os.path.isfile(ilocal):
+                    try:
+                        contents[key] = open(ilocal, encoding="utf-8",
+                                             errors="replace").read()
+                    except Exception:
+                        pass
+    # rule 41: a CLAIMABLE instance's pair copy content, from beside
+    # the instance's local tree when not in the manifest.
+    for path, local in list(files.items()):
+        if not INSTANCE_RX.search(path) or path not in contents:
+            continue
+        m = re.search(r"-(ravi|noema)-", path)
+        if not m:
+            continue
+        pair = (path[:m.start()] + "-"
+                + ("noema" if m.group(1) == "ravi" else "ravi")
+                + "-" + path[m.end():])
+        if pair in contents:
+            continue
+        plocal = files.get(pair)
+        if not plocal and "/plans/job_instances/" in local:
+            plocal = (local.split("/plans/job_instances/")[0]
+                      + "/plans/job_instances/"
+                      + pair.rsplit("/", 1)[-1])
+        if plocal and _os.path.isfile(plocal):
+            try:
+                contents[pair] = open(plocal, encoding="utf-8",
+                                      errors="replace").read()
+            except Exception:
+                pass
     errs = validate(list(files), existing, contents, head=head)
     for e in errs: print(f"REFUSED {e}", file=sys.stderr)
     return 3 if errs else 0

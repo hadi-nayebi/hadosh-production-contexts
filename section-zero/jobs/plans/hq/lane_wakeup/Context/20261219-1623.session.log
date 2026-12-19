@@ -1,0 +1,10 @@
+session_id: f292c99a-8b97-4ba2-880a-71284038966c
+16:24:34 step 1 RUN git fetch repo muse/sz-jobs + rev-parse FETCH_HEAD; asks seen/open/lens --job sz-ctx-lane-tldr
+16:24:47 step 1 EXIT 0 FETCH_HEAD 96f2049992fe, asks seen, open 205 oldest A-53, lens production
+16:24:47 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1623 --side ravi --claim
+16:25:36 step 2 EXIT 4 NONE claimable SKIPPED 3 (ravi REG47 IN_REVIEW, noema REG20+REG47 awaiting own-side stamps)
+16:25:36 step 3 RUN census lifecycle counts + REG21/REG22/REG47/REG20 state from instance front matter
+16:26:11 step 3 EXIT 0 census DONE 878 CLAIMED 4 SUBMITTED 2 IN_REVIEW 1 HELD 40; REG21+REG22 pairs claimed 1621-1623, PENDING 0
+DECIDE picked none exit4 SKIPPED 3; A-1476 pass2 half now claimed/running, reuse same ask for remaining mint-ahead half, no review owed this lane
+16:26:11 step 4 RUN write TLDR 20261219-1623.md + jobcommit TLDR-1623
+16:26:21 step 4 EXIT 0 TLDR written, jobcommit TLDR-1623 queued next

@@ -1,0 +1,16 @@
+session_id: prod-20261219-1621-2bcf3d97
+16:22:26 step 1 RUN git fetch + read prev 1619 + asks seen/open/lens
+16:22:37 step 1 EXIT 128 fetch shallow.lock held by concurrent process; prev 1619 picked none caught up
+16:22:47 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1621 --side ravi --run-kind production --claim
+16:23:31 step 2 EXIT 0 lane_wake claim (see scratch/prod1621-lanewake.txt)
+16:23:55 step 3 RUN read instance+context+segments+transcript+history
+16:24:57 step 4 RUN write draft.json briefs prompts submit for REG21 P3/P4
+16:25:16 step 5 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-DRAFT-U7S2-ravi-REG21
+16:25:45 step 6 RUN jobs.py seal PDF-SEG-DRAFT-U7S2-ravi-REG21 --output draft.json --by Production-1621
+16:26:10 step 3 EXIT 0 sources pin-match 054972ce/8f82a9dd/b7665d70/02ed877b, history 6 files read
+16:26:10 step 4 EXIT 0 draft+briefs+prompts+submit written P3/P4
+16:26:10 step 5 EXIT 0 run-checks 5/5 CHECKS GREEN
+16:26:10 step 6 EXIT 0 seal SUBMITTED own 2.6m ENG-seal-16254651 queued
+16:26:10 DECIDE axis_labels floor area/age/what it's built from both panels (axis named, labels verbatim pack/transcript)
+16:26:10 DECIDE run_kind test regression claimed by production picker under instance hadi_exception; ran it, finding F2, A-135 already open
+16:26:41 step 7 RUN jobcommit TLDR-P1621 instance+TLDR+log

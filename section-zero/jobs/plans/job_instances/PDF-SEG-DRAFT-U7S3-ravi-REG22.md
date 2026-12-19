@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U7S3-ravi-REG22
 type_version: 20
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG22 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S3 panels P5,P6 beats B071,B076 from DONE PDF-SEG-CONTEXT-U7S3-ravi-REG42 context pack (same pack both sides) and DONE PDF-SEGMENT-U7-pool-PROD segments.json. Why this fill: REG20 covered unit-06 S4 draft;
@@ -223,9 +223,20 @@ history:
 - 2026-12-19T21:25:00+00:00 CLAIMABLE->CLAIMED by TestB-1623
 - 2026-12-19T21:27:33+00:00 CLAIMED->RUNNING
 - 2026-12-19T21:27:33+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-REG22/draft.json
+- 2026-12-19T21:30:40+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-19T21:45:00+00:00'
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-REG22/draft.json
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: 'sampled 5 claims: (1) P5 balloon verbatim B071 pulling back house local space, (2) P6 balloon verbatim B076 differences don''t vanish, (3) P6 balloon verbatim B076 material step wood brick
+    stone, (4) axis_labels [] both panels no axis named, (5) purpose pack-verbatim pull back house; wrong-count 0/5, cites/blobs resolved fresh head 96f2049992fe, checks 5/5'
+  at: '2026-12-19T21:30:40+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-19T21:30:40+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
