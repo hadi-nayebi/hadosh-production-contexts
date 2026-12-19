@@ -1,0 +1,10 @@
+session_id: ctx-worker-20261219-0447-143566-1797673645
+04:47:28 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v15; read previous wakeup 0444
+04:47:28 step 1 EXIT 0 previous read, resp check done
+04:47:31 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+04:47:32 step 2 EXIT 0 asks seen/open/lens read
+04:47:39 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0447 --side ravi --claim
+04:47:51 step 3 EXIT 4 lane_wake claim output in scratch
+04:47:55 DECIDE picked none exit4 same R53 pair ineligible; resp-debt 0444 missing resp is escalation not pick block; reuse A-1069 no duplicate ask
+04:48:07 step 4 RUN write TLDR 20261219-0447.md and jobcommit TLDR-0447
+04:48:11 step 4 EXIT 0 TLDR written, critique pass shape/stamps/commit/actions

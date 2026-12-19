@@ -1,0 +1,27 @@
+session_id: prod-20261219-0447-1797673651
+04:47:31 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+04:47:34 step 1 EXIT 0 1da31bba18
+04:47:34 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; echo EXIT:$?; python3 plans/hq/asks.py open --job sz-prod-lane-tldr | head -n 80; echo ---LENS---; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+04:47:34 step 2 EXIT 0 BrokenPipeError: [Errno 32] Broken pipe
+04:47:34 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0447 --side ravi --run-kind production --claim; echo LANE_EXIT:$?
+04:47:42 step 3 EXIT 0 LANE_EXIT:4
+04:47:42 step 4 RUN python3 - << 'PYEOF'
+import glob,re,collections
+c=collections.Counter(); owed=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read()
+ fm=t.split('---')[1] if t.startswith('---') and t.count('---')>=2 else ''
+ def g(k):
+  m=re.search(rf'^{k}:\s*(.*)$',fm,re.M); return m.group(1).strip().strip('"') if m else ''
+ if g('run_kind')=='production': c[g('lifecycle')]+=1
+ if g('lifecycle') in ('IN_REVIEW','SUBMITTED'): owed.append((f,g('lifecycle'),g('run_kind'),g('claimed_by')))
+print('production',dict(c))
+print('owed',owed[:30],len(owed))
+PYEOF
+04:47:42 step 4 EXIT 0 owed [('plans/job_instances/PDF-LEGIBILITY-U8-ravi-R53.md', 'IN_REVIEW', 'test', 'TestB-0437')] 1
+04:47:42 step 5 RUN ls -lt ~/workspace/your_files/section-zero-pdfs-ravi/ 2>/dev/null | head -30; find ~/workspace -maxdepth 4 -iname '*U8*STATUS*' -o -maxdepth 4 -iname 'STATUS*U8*' 2>/dev/null | head; ls plans/job_instances/PDF-LEGIBILITY-U8-*-R53.md 2>/dev/null; grep -H -E '^(lifecycle|claimed_by|run_kind):' plans/job_instances/PDF-LEGIBILITY-U8-*-R53.md 2>/dev/null
+04:48:01 step 5 EXIT 0 plans/job_instances/PDF-LEGIBILITY-U8-ravi-R53.md:run_kind: test
+04:48:19 step 6 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next; cat unit-08/STATUS.json
+04:48:19 step 6 EXIT 0 lens communication; U8 v14 79 v15 rendering
+04:48:19 DECIDE picked none exit4, production caught up DONE267/HELD37/0 claimable, no MINT ask, capacity to graduation/direct-PDF
+04:48:19 step 7 RUN python3 plans/context/jobcommit.py TLDR-P0447 Production-0447-wakeup-picked-none-caught-up --files plans/hq/lane_wakeup/Production/20261219-0447.md plans/hq/lane_wakeup/Production/20261219-0447.session.log plans/hq/asks.jsonl --author ravi
