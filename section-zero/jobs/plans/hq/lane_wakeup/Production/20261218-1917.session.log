@@ -1,0 +1,16 @@
+session_id: prod-worker-20261218-1917-c41d9e02
+19:17:24 step 1 RUN date + ls OPS-LANE-WAKEUP.md + ls Production lane dir
+19:17:24 step 1 EXIT 0 stamp 20261218-1917, previous wake 1902 + resp present
+19:17:40 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo, read-only)
+19:17:53 step 2 EXIT 0 fresh head 1e0cc19b70 noema wakeup1908 REG14 pass2 clean + REG13-R critique flagged
+19:18:10 step 3 RUN read OPS-LANE-WAKEUP.md v15 + 1902 wake + 1902-resp + plans AGENTS.md files
+19:18:10 step 3 EXIT 0 1902 critique flagged REG13-R, resp exit: none (two-exit violation), resp-debt 3
+19:18:30 step 4 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+19:18:38 step 4 EXIT 0 open 189 (188 repeated + A-1033), lens growth
+19:19:19 step 5 RUN lane_wake.py --lane Production --worker Production-1917 --side ravi --run-kind production --claim
+19:21:09 step 5 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110; no critique/review/pass2 offered
+19:21:20 step 6 RUN production census over plans/job_instances + git ls-tree FETCH_HEAD Production dir
+19:21:25 step 6 EXIT 0 production DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 open0 submitted0; 1902 wake/resp not yet at fresh head 1e0cc19b70 (queued)
+19:21:45 step 7 RUN grep asks-open counts
+19:21:45 step 7 EXIT 0 188 repeated + A-1033 = 189 open
+DECIDE production caught up open0 submitted0, no MINT ask; capacity owed to graduation / direct PDF competition under A-1007; all findings already open asks, no reworded duplicates
