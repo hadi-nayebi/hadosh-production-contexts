@@ -1,0 +1,26 @@
+session_id: ctx-worker-20261219-1011-9de6fc60
+10:10:23 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py; date
+10:10:23 step 1 EXIT 0 type+picker present, start 10:10:23 EST
+10:10:30 step 2 RUN read OPS-LANE-WAKEUP.md v15; git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+10:10:35 step 2 EXIT 0 fresh FETCH_HEAD 3d0a04e319 n-3149 REG36 pair pass2 clean CLAIMABLE
+10:10:45 step 3 RUN ls -t plans/hq/lane_wakeup/Context/ | head -20
+10:10:45 step 3 EXIT 0 previous wake 1008 + resp present, picked none exit3
+10:11:00 step 4 RUN head 20261219-1008.md and session log; python uuid
+10:11:00 step 4 EXIT 0 1008 idle behind REG36 noema pass2; now pass2 clean per fresh head
+10:11:05 step 5 DECIDE stamp 1011 (1008 already used), worker Context-1011, claim via lane_wake only
+10:11:29 step 6 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open --job sz-ctx-lane-tldr; lens --job sz-ctx-lane-tldr --next
+10:11:30 step 6 EXIT 0 asks seen/open/lens captured to scratch ctx1011-asks.txt
+10:11:35 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1011 --side ravi --claim
+10:11:43 step 7 EXIT 4 lane_wake claim output in scratch ctx1011-lane_wake.txt
+10:11:52 step 8 RUN grep lifecycle/claimed_by REG36 instances; census CLAIMABLE/SUBMITTED/IN_REVIEW/RUNNING/PENDING in plans/job_instances
+10:11:52 step 8 EXIT 0 census+REG36 lifecycle captured
+10:12:04 step 9 RUN grep A-1365 asks-open; count REPEATED; git fetch fresh head (repo)
+10:12:06 step 9 EXIT 0 asks repeated count + A-1365 + fresh head captured
+10:12:28 step 10 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C149 --what mint-ahead beyond REG36 (picked none)
+10:12:28 step 10 EXIT 0 asks add result above
+10:13:05 step 11 RUN write plans/hq/lane_wakeup/Context/20261219-1011.md TLDR picked-none
+10:13:05 step 11 EXIT 0 TLDR written picked-none checks 1/1
+10:13:14 step 12 RUN python3 plans/context/jobcommit.py TLDR-1011 Context wakeup 1011 picked none exit4 --files TLDR session-log asks.jsonl --author ravi
+10:13:17 step 12 EXIT 0 jobcommit TLDR-1011 queued (see output)
+10:13:27 step 13 RUN grep -c RUN/DECIDE session log; head -1 log; ls TLDR+log
+10:13:27 step 13 EXIT 0 counts match TLDR session line, queued TLDR-1011 not yet landed

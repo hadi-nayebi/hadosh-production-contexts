@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-1011",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1011.md",
+   "hq/lane_wakeup/Context/20261219-1011.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 1011 picked none exit4 REG36 claimed TestB",
+  "enqueued_at": 1797693197.621317
+ },
+ {
+  "job_id": "TLDR-P1011",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1011.md",
+   "hq/lane_wakeup/Production/20261219-1011.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1011 wakeup picked none caught up",
+  "enqueued_at": 1797693202.319273
+ },
+ {
+  "job_id": "SWEEP-1014",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-1010__context__1010.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
