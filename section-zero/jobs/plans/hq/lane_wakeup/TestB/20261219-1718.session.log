@@ -1,0 +1,17 @@
+session_id: sz-testb-20261219-1718-worker
+17:18:37 step 1 RUN git fetch muse/sz-jobs + read prev 1715 pair
+17:18:43 step 1 EXIT 0 fresh head 1de6c1412fa batch 17:18:08: 6 jobs (+8550 -0 lines, 14 files)
+17:18:43 step 2 RUN asks seen/open/lens sz-testb-lane-tldr
+17:18:44 step 2 EXIT 0 asks captured
+17:18:53 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1718 --side ravi --claim
+17:19:10 step 3 EXIT 1 lane_wake output in scratch
+17:19:10 step 4 RUN grep SUBMITTED/IN_REVIEW/CLAIMABLE instances for reviews owed
+17:19:10 step 4 EXIT 0 reviews census done
+17:19:20 step 5 RUN sed lane_wake 2790-2820 + retry claim once to confirm crash deterministic
+17:19:40 step 5 EXIT 1 retry lane_wake
+17:19:40 DECIDE picked none: picker crash exit1 both tries, 0 CLAIMABLE 0 SUBMITTED/IN_REVIEW locally, no reviews owed; route picker fix + mint ask, do not hand-patch picker
+17:19:50 step 6 RUN asks add picker crash LANE
+17:19:50 step 6 EXIT 0 ask added (see output)
+17:20:10 step 7 RUN write TLDR + jobcommit TLDR-B1718
+17:20:10 step 7 EXIT 0 TLDR written
+17:20:10 BLOCKED step 3 picker crash NameError c lane_wake.py:2809

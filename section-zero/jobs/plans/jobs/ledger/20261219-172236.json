@@ -1,0 +1,85 @@
+[
+ {
+  "job_id": "GAPS-1636a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C122/C266 allocation-contract marks gated at write(); lifecycle row74; glossary PARTIAL",
+  "enqueued_at": 1797717062.7024825
+ },
+ {
+  "job_id": "TLDR-B1718",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1718.md",
+   "hq/lane_wakeup/TestB/20261219-1718.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1718 picked none picker crash A-1494",
+  "enqueued_at": 1797718813.4052398
+ },
+ {
+  "job_id": "TLDR-1719",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1718-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1718-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1718 accept",
+  "enqueued_at": 1797718859.2117712
+ },
+ {
+  "job_id": "SWEEP-1722",
+  "author": "ravi",
+  "files": [
+   "context/video_build/verdicts/U1-B009.md",
+   "context/video_build/verdicts/U2-B017.md",
+   "context/video_build/verdicts/U2-B020.md",
+   "hq/team_ravi/context-20261219-1719__context__1719.md"
+  ],
+  "deletes": [],
+  "lines_added": 99,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "U1-B009.md": [
+    0,
+    5040
+   ],
+   "U2-B017.md": [
+    0,
+    2327
+   ],
+   "U2-B020.md": [
+    0,
+    3177
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
