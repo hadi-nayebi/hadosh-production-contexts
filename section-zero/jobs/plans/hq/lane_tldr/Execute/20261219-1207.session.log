@@ -1,0 +1,12 @@
+session_id: execute-1207-b36de0633179
+RUN subtree_sync.py exit 0 head ba0617a8a77c quota 4596 fetched 5 (n-3169, REG40/REG41 pairs)
+DECIDE follow fresh OPS-LANE-TLDR v12 / OPS-LANE-WAKEUP v15 / OPS-LANE-RESPOND v16 over body v10/v9; wake file shape per body
+RUN lane_wake --lane Execute --worker Execute-1207 --side noema --claim exit 0 CLAIMED PDF-SEG-CONTEXT-U6S4-noema-REG40 kill 17:29:56Z, resp-debt 255 oldest 20261216-2037, REG39-R skipped own-side SUBMITTED
+RUN source pin hash check exit 0 segments 3a7e1415 transcript 63f7522f standards 02ed877b all match instance pins
+RUN contents API cited paths at muse/sz-jobs exit 0 blob shas match pins quota 4564
+RUN cite_mirror.py exit 0 reconstructed real head commit ba0617a8a77c + ancestor trees, cat-file cites 0/0/0 quota 4533
+DECIDE pack claims from locked B062-B065 only, carry_in unit-06/S3, whole-group standards claims, no S3 repeat, no U7 invent
+RUN pdf_checks context deliverable check verbatim (SZ_GIT_ROOT=cite_mirror) exit 0 PASS, Purpose count 1
+RUN container_checks note submit exit 0 PASS
+RUN jobs.py seal REG40 --by Execute-1207 exit 0 SUBMITTED own 5.4 min, ENG-seal-17152010 queued
+SKIP direct gh_batch landing: queued for main-batcher per batcher rule, claim/seal queue entries named in wake

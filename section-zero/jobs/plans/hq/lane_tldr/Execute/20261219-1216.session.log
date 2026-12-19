@@ -1,0 +1,9 @@
+session_id: execute-1216-7e21aba422c5
+RUN subtree_sync.py exit 0 head ccc38ed12a12 quota 4479 fetched 6
+DECIDE follow fresh OPS-LANE-TLDR v12 / OPS-LANE-WAKEUP v15 / OPS-LANE-RESPOND v16 over body v10/v9
+RUN lane_wake --lane Execute --worker Execute-1216 --side noema --claim exit 0 CLAIMED PDF-SEG-CONTEXT-U7S2-noema-REG41 kill 17:39:40Z resp-debt 256 oldest 20261216-2037
+RUN source pin hash check exit 0 segments 8f82a9dd transcript b7665d70 standards 02ed877b match
+DECIDE pack claims from locked B068/B068.1 only, carry_in unit-07/S1, whole-group standards, no S1 repeat, no S3 invent
+RUN cite_mirror.py exit 2 commit recon e94442f09cba mismatch vs head ccc38ed12a12, trees/blobs matched pins
+BLOCKED deliverable checks + jobs.py seal not run: system execution-risk notice barred further repo code/git execution this run; instance CLAIMED not SUBMITTED
+SKIP direct gh_batch landing: queued for main-batcher per batcher rule

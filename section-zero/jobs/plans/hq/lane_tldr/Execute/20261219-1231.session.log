@@ -1,0 +1,13 @@
+session_id: execute-1231-3d5db6aef638
+RUN subtree_sync.py exit 0 head cd2d8c725143 quota 4998 fetched 9
+DECIDE restore queued REG40 SUBMITTED (TLDR-1207) + REG41 CLAIMED (TLDR-1216) instance states locally before pick, both unlanded at head, to avoid duplicate pick (1216 precedent)
+RUN lane_wake.py --claim exit 5 CRITIQUE REG42 pass2 owed, resp-debt 256 oldest 20261216-2037
+RUN mint_critique audit REG42 exit 0 p1 clean
+DECIDE REG42 clean: pins verified, pair identical modulo side, depends DONE, held_on empty
+RUN jobs.py critique REG42 pass2 clean exit 0 ENG-critique-17355430 queued
+RUN lane_wake.py --claim exit 0 CLAIMED REG42 kill 17:56:04Z CLAIM-Execute-1231 queued, REG40 skipped own SUBMITTED, REG41 live parallel cap2
+RUN cite_mirror.py exit 0 head cd2d8c72 recon match, blobs match pins, quota 4962
+RUN pdf_checks context + Purpose grep exit 0; container_checks note exit 0
+RUN jobs.py seal REG42 exit 0 SUBMITTED own 1.3 ENG-seal-17372404 queued
+SKIP no remote push: batcher rule, queued TLDR-1231 owner=main-batcher
+BLOCKED none this wake; REG41 queued claim kill_at 17:39:40Z imminent, agent/main route

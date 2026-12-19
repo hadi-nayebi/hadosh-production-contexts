@@ -1,0 +1,11 @@
+session_id: fwd1236-20261219-pickednone
+RUN quota+head+compare+tree sync via gh_push call/R exit 0 quota 4970 head 07b8c2d920cb
+RUN fetch OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml exit 0 byte-identical to 1233
+RUN fetch REG39-R DONE REG40/REG41/REG42/REG43 both sides + n-3173 exit 0
+RUN code search CLAIMABLE side:noema total 0 exit 0
+RUN compare vs 3c7501038feb 4 commits 25 files n-3173 + REG42-ravi CLAIMED exit 0
+RUN cmp four noema instances vs 1233 byte-identical exit 0
+DECIDE picked none: REG40/REG41/REG42/REG43-noema all PENDING unchanged; n-3173 confirms readiness flips missing
+SKIP lane_wake.py execution on synced code (execution-risk); front-matter+search proof instead
+BLOCKED none; landing owner=main-batcher per batcher rule, queued TLDR-1236
+EXIT 0

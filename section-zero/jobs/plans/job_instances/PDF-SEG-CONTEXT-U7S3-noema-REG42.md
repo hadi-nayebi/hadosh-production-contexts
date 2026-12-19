@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U7S3-noema-REG42
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG42 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S3 (panels P5,P6; beats B071, B076) from DONE PDF-SEGMENT-U7-pool-PROD; earlier unit-07 SEG-CONTEXT pairs covered S1 (REG1) and S2 (REG41), S3 has only a ravi PROD copy, and S3 is the next unpaired segment
@@ -106,8 +106,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Execute-1231
+claimed_at: '2026-12-19T17:36:04+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -153,6 +153,9 @@ critique:
 minted_by: ravi
 history:
 - 2026-12-19T17:18:24+00:00 PLANNED->PENDING minted
+- 2026-12-19T17:36:03+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-19T17:36:04+00:00 CLAIMABLE->CLAIMED by Execute-1231
+kill_at: '2026-12-19T17:56:04+00:00'
 maker_run: ''
 ---
 # PDF-SEG-CONTEXT — Segment context pack
