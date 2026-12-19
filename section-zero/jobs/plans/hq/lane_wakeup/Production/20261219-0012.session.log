@@ -1,0 +1,26 @@
+session_id: prod-0012-51a2e449cd82
+00:12:19 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%h %ci %s" FETCH_HEAD
+00:12:20 step 1 EXIT 0
+00:12:20 step 2 RUN head -40 plans/hq/lane_wakeup/Production/20261219-0010.md
+00:12:20 step 2 EXIT 0
+00:12:20 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+00:12:20 step 3 EXIT 0
+00:12:20 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+00:12:20 step 4 EXIT 0
+00:12:20 step 5 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+00:12:21 step 5 EXIT 0
+00:12:29 DECIDE lens=production, check claim + owed reviews + U6/U7/U8 STATUS delta since 0010
+00:12:29 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0012 --side ravi --run-kind production --claim
+00:12:32 step 6 EXIT 3
+00:12:49 step 7 RUN bash -c grep -rl "^lifecycle: SUBMITTED" plans/job_instances/*.md 2>/dev/null | wc -l; grep -rl "^run_kind: production" plans/job_instances/*.md | while read f; do grep -H "^lifecycle:" "$f"; done | sort | uniq -c
+00:12:49 step 7 EXIT 0
+00:12:49 step 8 RUN bash -c ls plans/hq/lane_wakeup/Production/20261218-0110* plans/hq/lane_wakeup/Production/20261218-0223* plans/hq/lane_wakeup/Production/20261218-0446* 2>&1; grep -H "^exit:" plans/hq/lane_wakeup/Production/20261219-00*-resp.md
+00:12:49 step 8 EXIT 0
+00:12:49 step 9 RUN bash -c for u in 06 07 08; do echo unit-$u; cat ~/workspace/your_files/section-zero-pdfs-ravi/unit-$u/STATUS.json 2>/dev/null | head -c 600; echo; ls -t ~/workspace/your_files/section-zero-pdfs-ravi/unit-$u/*.pdf 2>/dev/null | head -3; done
+00:12:49 step 9 EXIT 0
+00:12:59 step 10 RUN ls -lt U6/U8 pdf+STATUS+score files
+00:12:59 step 10 EXIT 0 U6v11 exists STATUS v10; U8v6 score60
+00:13:36 step 11 RUN write TLDR 20261219-0012.md critique x2 (picked-none shape, streams, asks, lens)
+00:13:36 step 11 EXIT 0
+00:13:36 step 12 RUN python3 plans/context/jobcommit.py TLDR-P0012 "Production wakeup 0012 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-0012.md plans/hq/lane_wakeup/Production/20261219-0012.session.log --author ravi
+00:13:38 step 12 EXIT 0 queued TLDR-P0012 (see stdout)

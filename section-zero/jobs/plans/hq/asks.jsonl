@@ -7074,3 +7074,25 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-19T05:11:37Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T05:11:42Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T05:11:42Z"}
+{"ev": "add", "id": "A-1125", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable again at 0011 after 0008/0004/0002, no mint-on-empty line, resp-debt 5", "evidence": "TestB 0011 lane_wake exit3, census 0 CLAIMABLE/SUBMITTED/IN_REVIEW in 1155, fresh head e4a58f6b0d; repeats A-1124/A-37", "concept": "C149", "ts": "2026-12-19T05:12:12Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T05:12:14Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T05:12:15Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T05:12:20Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T05:12:21Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T05:13:51Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "truth", "ts": "2026-12-19T05:13:52Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T05:14:41Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T05:14:42Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T05:14:54Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T05:14:56Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T05:15:30Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-19T05:15:31Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-19T05:15:31Z"}
+{"ev": "add", "id": "A-1126", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "communication", "what": "Close TestB resp-debt 5 oldest 20261218-1603: five wakeup reports still lack paired OPS-LANE-RESPOND responses", "evidence": "TestB 0011 lane_wake ESCALATION resp-debt debt=5 oldest 20261218-1603, pick not blocked", "concept": "C407", "ts": "2026-12-19T05:15:39Z"}
+{"ev": "add", "id": "A-1127", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main cite post-delivery r-note for U7v7 00:06 DASHBOARD00:07 SPRINT00:10 MANIFESTO00:12 decisions", "evidence": "r-2376..r-2386 sent, n-3057..n-3060 answered by name r-2377/r-2383/r-2384/r-2386; chat assistant replies 00:06/00:07/00:10/00:12 no noema citation; demand226 ready0/0 running0/0 stars55 queue6 content-pace deferred", "concept": "C266", "ts": "2026-12-19T05:15:53Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T05:17:53Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T05:17:55Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T05:17:59Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T05:18:00Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T05:18:21Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T05:18:22Z"}

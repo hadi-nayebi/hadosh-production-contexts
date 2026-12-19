@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261219-0011-9c68216f
+00:11:58 step 1 RUN cd ~/workspace/section-zero/polish && date; ls OPS-LANE-WAKEUP.md lane_wake.py asks.py; sed OPS-LANE-WAKEUP.md
+00:11:58 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read
+00:12:07 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:12:09 step 2 EXIT 0 fresh git fetched
+00:12:14 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+00:12:15 step 3 EXIT 0 asks seen/open/lens done
+00:12:23 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr | wc -l; tail
+00:12:23 step 4 EXIT 0 open asks counted
+00:12:34 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0011 --side ravi --claim
+00:12:39 step 5 EXIT 3 lane_wake claim result in scratch
+00:12:50 step 6 RUN grep -h ^lifecycle: plans/job_instances/*.md | sort | uniq -c; ls 0010 resp
+00:12:50 step 6 EXIT 0 census counted
+00:12:50 DECIDE picked none exit3, repeat asks A-1069/A-1105/A-852 not duplicated, lens truth checked against census
+00:13:29 step 7 RUN python3 plans/context/jobcommit.py TLDR-0011 "Context wakeup 0011 picked none" --files plans/hq/lane_wakeup/Context/20261219-0011.md plans/hq/lane_wakeup/Context/20261219-0011.session.log plans/hq/asks.jsonl --author ravi
+00:13:31 step 7 EXIT 0 jobcommit queued TLDR-0011

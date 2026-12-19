@@ -1,0 +1,32 @@
+session_id: testb-worker-20261219-0011-af1dba80
+00:11:24 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit=$?; git log -1 --oneline FETCH_HEAD
+00:11:26 step 1 EXIT 0 fetch_exit=0
+00:11:31 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+00:11:31 step 2 EXIT 0 ---
+00:11:36 step 3 RUN cat plans/hq/lane_wakeup/TestB/20261219-0008.md; echo ---RESP---; cat plans/hq/lane_wakeup/TestB/20261219-0008-resp.md
+00:11:36 step 3 EXIT 0 [WAKEUP · TestB · MINIMAL] 0008
+00:11:42 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; echo ---OPEN---; python3 plans/hq/asks.py open --job sz-testb-lane-tldr | head -40; echo ---LENS---; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+00:11:42 step 4 EXIT 0 seen
+00:11:47 step 5 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb-0011-asks.txt; wc -l ~/workspace/scratch/testb-0011-asks.txt; tail -5 ~/workspace/scratch/testb-0011-asks.txt
+00:11:47 step 5 EXIT 0 167 /home/hatch/workspace/scratch/testb-0011-asks.txt
+00:11:51 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0011 --side ravi --claim; echo lane_wake_exit=$?
+00:11:56 step 6 EXIT 0 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+00:12:02 step 7 RUN python3 - <<'PY'
+import pathlib, re, collections
+files=list(pathlib.Path('plans/job_instances').glob('*.md'))
+c=collections.Counter()
+for f in files:
+    t=f.read_text(errors='ignore')
+    m=re.search(r'^lifecycle: (\S+)',t,re.M)
+    if m: c[m.group(1)]+=1
+print(len(files), dict(c))
+print('claimable_submitted_inreview', c.get('CLAIMABLE',0), c.get('SUBMITTED',0), c.get('IN_REVIEW',0))
+PY
+00:12:02 step 7 EXIT 0 1155 {'DONE': 791, 'INVALIDATED': 242, 'REJECTED': 34, 'KILLED': 21, 'HELD': 40, 'CANCELLED': 27}
+00:12:12 DECIDE picked none exit3; census 0 claimable/submitted/in_review; add MINT ask per contract
+00:12:12 step 8 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what 'Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable again at 0011 after 0008/0004/0002, no mint-on-empty line, resp-debt 5' --evidence 'TestB 0011 lane_wake exit3, census 0 CLAIMABLE/SUBMITTED/IN_REVIEW in 1155, fresh head e4a58f6b0d; repeats A-1124/A-37'
+00:12:12 step 8 EXIT 0 A-1125
+00:12:44 step 9 RUN cp ~/workspace/scratch/testb-0011-tldr.md plans/hq/lane_wakeup/TestB/20261219-0011.md && grep -c '^picked: none' plans/hq/lane_wakeup/TestB/20261219-0011.md && grep '^stamps:' plans/hq/lane_wakeup/TestB/20261219-0011.md
+00:12:44 step 9 EXIT 0 1
+00:13:00 step 10 RUN python3 plans/context/jobcommit.py TLDR-B0011 'TestB 0011 picked none exit3' --files plans/hq/lane_wakeup/TestB/20261219-0011.md plans/hq/lane_wakeup/TestB/20261219-0011.session.log plans/hq/asks.jsonl --author ravi; echo jobcommit_exit=$?
+00:13:03 step 10 EXIT 0 2026-12-19 00:13:03 QUEUED TLDR-B0011 catalog/done (rowless): TestB 0011 picked none exit3 (3 files, depth 2)

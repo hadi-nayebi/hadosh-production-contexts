@@ -1,0 +1,13 @@
+session_id: ctx-worker-20261219-0014-85ae8159
+00:14:36 step 1 RUN ls -t plans/hq/lane_wakeup/Context | head -30; read OPS-LANE-WAKEUP.md
+00:14:43 step 1 EXIT 0 read OPS-LANE-WAKEUP v15
+00:14:43 step 2 RUN cat previous 0011 TLDR; git fetch; asks seen/open/lens
+00:15:05 step 2 EXIT 0 fetch head 5b728d23f1; asks seen ok, lens production
+00:15:05 step 3 RUN asks open to file + count; lane_wake Context claim
+00:15:20 step 3 EXIT 3 lane_wake NONE claimable resp-debt debt=6
+00:15:20 step 4 RUN lifecycle census grep job_instances
+00:15:26 step 4 EXIT 0 census DONE791 HELD40 zero CLAIMABLE/SUBMITTED/IN_REVIEW
+00:15:26 DECIDE picked none is mint fault not lane fault; reuse A-1069/A-852 no duplicate asks
+00:15:43 step 5 RUN write TLDR 20261219-0014.md
+00:15:43 step 5 EXIT 0 TLDR written
+00:15:43 step 6 RUN jobcommit TLDR-0014 TLDR+session log

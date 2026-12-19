@@ -1,0 +1,12 @@
+session_id: prod-worker-20261219-0014-a1
+00:14:22 step 1 RUN date/ls/mkdir lane dirs
+00:14:22 step 1 EXIT 0 files present
+00:14:37 step 2 RUN git fetch + asks seen/open/lens + prev wake list
+00:14:42 step 2 EXIT 0 fetch/asks/prev listed
+00:14:55 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0014 --side ravi --run-kind production --claim
+00:15:11 step 3 EXIT 3 lane_wake claim
+00:15:21 step 4 RUN submitted/resp-debt/U6-U8 status/open-ask count checks
+00:15:21 step 4 EXIT 0 checks done
+00:15:41 DECIDE picked none exit3 caught up, no MINT ask, route resp-debt/exit-none/U6v11 score/U8 bridge
+00:15:41 step 5 RUN jobcommit TLDR-P0014 TLDR+session log
+00:15:42 step 5 EXIT 0 jobcommit queued/landed as printed
