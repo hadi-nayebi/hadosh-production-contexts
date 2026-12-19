@@ -1,0 +1,22 @@
+[
+ {
+  "job_id": "TLDR-B0025r",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/TestB/20261219-0025-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0025-resp.session.log",
+   "hq/team_ravi/testb-20261219-0028__testb__0028.md",
+   "jobs/ctx/TLDR-B0025r.md"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0025 resp accept pass picked none",
+  "enqueued_at": 1797658251.1250691
+ }
+]
