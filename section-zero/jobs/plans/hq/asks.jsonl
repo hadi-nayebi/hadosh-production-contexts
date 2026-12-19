@@ -6701,3 +6701,11 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T02:45:05Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T02:45:07Z"}
 {"ev": "add", "id": "A-1062", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main answer n-3036..n-3038 by name + cross-review REG13-noema-R IN_REVIEW + cite post-delivery r-note SPRINT21:41 DASHBOARD21:43; confirm U1-U5 review scope vs D96 cold-critic", "evidence": "r-2342..2352 sent, Hadi21:21-21:37 shared clean; n-3036 21:23 seam0.062 side YES, n-3037 21:28 D95, n-3038 21:33 D96 accept stop builds, no r-note names them; REG13-noema-R IN_REVIEW, demand228 ready0/0 stars55 queue3", "concept": "C266", "ts": "2026-12-19T02:46:04Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T02:46:20Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T02:46:21Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T02:46:58Z"}
+{"ev": "add", "id": "A-1063", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side writer stamps critique outside jobs.py critique record; hand-edited critique now refuses at write()", "evidence": "LIFECYCLE_GAPS row 55; census 526/1070 clean by convention; GAPS-2136 selftest 853/853", "concept": "C430", "ts": "2026-12-19T02:47:07Z"}
+{"ev": "add", "id": "A-1064", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-2136 critique gate + GAPS-1936 path gate (copy scratch/gaps/jobs.py.gaps2136, selftest 853/853) when jobs-engine work-claim frees; lock in same manifest", "evidence": "both gates absent fresh git ffa2dfc716; LIFECYCLE_GAPS rows 54-55", "concept": "C430", "ts": "2026-12-19T02:47:07Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T02:47:32Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T02:47:34Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-19T02:47:36Z"}

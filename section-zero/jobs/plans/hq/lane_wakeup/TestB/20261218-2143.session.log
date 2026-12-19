@@ -1,0 +1,8 @@
+session_id: testb-worker-20261218-2143-46214
+21:43:55 step 1 RUN git fetch repo muse/sz-jobs; asks seen/open/lens; lane_wake claim
+21:44:28 step 1 EXIT 0 claim attempted
+21:44:59 step 2 RUN asks open count; asks add mint starved
+21:45:01 step 2 EXIT 0 ask added
+21:45:21 DECIDE picked none exit4 is mint starvation, not lane fault; ask A-1061
+21:45:21 step 3 RUN write TLDR + jobcommit TLDR-B2143
+21:45:21 step 3 EXIT 0 TLDR written
