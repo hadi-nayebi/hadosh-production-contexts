@@ -8616,3 +8616,11 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T14:38:37Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T14:40:54Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T14:40:54Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T14:41:28Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T14:41:28Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T14:41:36Z"}
+{"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-19T14:41:41Z"}
+{"ev": "lens", "job": "sz-deviation-top10", "resp": "allocation", "ts": "2026-12-19T14:41:42Z"}
+{"ev": "add", "id": "A-1353", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side writer stamps chain_makers/paired_makers/not_by outside jobs.py or in shapes GAPS-0936 write() gate refuses", "evidence": "LIFECYCLE_GAPS row67; census 1224 chain290 paired51 not_by38; planted 15/15 landed pre-fix; jobs selftest 1070/1070", "concept": "C208", "ts": "2026-12-19T14:41:56Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T14:41:59Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T14:41:59Z"}

@@ -1,0 +1,16 @@
+session_id: ctx-20261219-0941-worker
+09:41:20 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/job_types/ops/OPS-LANE-RESPOND.md; date
+09:41:20 step 1 EXIT 0 both type files present, stamp 20261219-0941 EST
+09:41:30 step 2 RUN read OPS-LANE-WAKEUP.md v15 and OPS-LANE-RESPOND.md v16; git fetch --depth 1500 origin muse/sz-jobs; asks.py seen/open/lens --job sz-ctx-lane-tldr
+09:41:35 step 2 EXIT 0 fresh head 14ae61b691, 184 open asks all REPEATED, lens communication, prev 0938 pair present
+09:41:50 step 3 RUN cat plans/AGENTS.md plans/job_types/AGENTS.md and 20261219-0938 pair
+09:41:50 step 3 EXIT 0 house rules and prev pair shape read, 0938 resp present no resp-debt
+09:42:00 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0941 --side ravi --claim
+09:42:00 step 4 EXIT 3 NONE claimable, killed none, running own none, blocked own none
+09:42:05 step 5 RUN census plans/job_instances lifecycle; git fetch fresh head; asks.py open count
+09:42:05 step 5 EXIT 0 CLAIMABLE 0 SUBMITTED 0 IN_REVIEW 0 PENDING 2 REG35 pair, head 14ae61b691, asks 184
+09:42:10 step 6 RUN grep critique/lifecycle PDF-SEG-CONTEXT-U10S4-*-REG35.md
+09:42:10 step 6 EXIT 0 both PENDING, pass1 clean, pass2 owed noema
+DECIDE picked none is mint fault not worker choice: only REG35 pair PENDING on noema pass2, no reviews owed either side
+09:42:20 step 7 RUN write 20261219-0941.md TLDR and this session log; jobcommit TLDR-0941
+09:42:20 step 7 EXIT 0 queued TLDR-0941 (see commit line)

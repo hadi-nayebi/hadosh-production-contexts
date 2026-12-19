@@ -2919,11 +2919,11 @@
    "definition": "Each lane declares roles; the picker only offers matching work.",
    "source": "2026-12-15",
    "where": "lanes.example.yaml",
-   "status": "IMPLEMENTED",
-   "evidence": "ys IMPLEMENTED; rechecked 2026-12-18 17:36 fresh git 4c491fb485, glossary_link no failures since 21:41Z, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-18 19:36 fresh git 07bef79fb0, glossary_link no failures since 23:36Z, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-19 02:36 fresh git de4a9a98f8, glossary_link no failures since 2026-12-19T06:36Z, 48 commits since fc8f467052 sampled (lane_wakeup/lane_tldr/inbox/PDF versions/core gates) no landed gate closing or regressing it, stays IMPLEMENTED; rechecked 2026-12-19 05:36 fresh git 0cc4beb8b0 (PIPELINE 09:50Z claimable1 noema/0 ravi, awaiting-review1, stars58/505 graduated11/101, glossary_link since 09:36Z one BLOCKED already-PARTIAL C313/C075), status holds",
+   "status": "PARTIAL",
+   "evidence": "plans/core/jobs/jobs.py GAPS-0936: chain_makers/paired_makers/not_by garbage landed 15/15 pre-fix, maker could review own work; write() gate added, census 1224 chain290 paired51 not_by38",
    "aliases": "",
    "id": "C208",
-   "last_checked": "2026-12-19T05:39"
+   "last_checked": "2026-12-19T09:41"
   },
   {
    "term": "Lane pace matches job length",

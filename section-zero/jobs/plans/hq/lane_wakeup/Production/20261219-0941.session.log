@@ -1,0 +1,9 @@
+session_id: prod-worker-20261219-0941-a1
+09:41:41 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%H %ci" FETCH_HEAD
+09:41:43 step 1 EXIT 0 14ae61b691b1056b4aa0ab948600e60457c61abc 2026-12-19 14:41:20 +0000 
+09:41:43 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0941 --side ravi --run-kind production --claim
+09:41:50 step 2 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=5 oldest 20261218-0110: builder pick NOT blocked 
+09:41:59 step 3 RUN asks seen/open/lens + census + pipeline
+09:42:10 step 3 EXIT 0 asks seen/open exit 0 (198 open, 198 REPEATED); lens production; census production DONE 267 HELD 37, open only 2 PENDING test REG35 pair, 0 CLAIMABLE/SUBMITTED/IN_REVIEW/CLAIMED
+09:42:20 DECIDE picked none caught up, graduation bottleneck; no MINT ask per Hadi 19:00; reviews owed 0, xrev 0, pass2 0 offered; resp-debt 5 carried
+09:42:46 step 4 RUN write TLDR 20261219-0941.md + jobcommit TLDR-P0941

@@ -1,0 +1,13 @@
+session_id: testb-worker-20261219-0940-57183
+09:40:52 step 1 RUN git fetch repo muse/sz-jobs + asks seen/open/lens
+09:40:54 step 1 EXIT 0 fetch+asks done
+09:41:01 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0940 --side ravi --claim
+09:41:07 step 2 EXIT 0 lane_wake output saved scratch
+09:41:15 step 3 RUN scan instances lifecycle/side + fresh head REG35/36
+09:41:16 step 3 EXIT 0 scan done
+09:42:11 step 4 DECIDE picked none exit3; no owed reviews; REG35 pass2 owed noema not ravi; lens growth
+09:42:27 step 4 DECIDE correction lane_wake exit was 3 (echo consumed code in step2 EXIT line)
+09:42:27 step 5 RUN write TLDR 20261219-0940.md
+09:42:27 step 5 EXIT 0 TLDR written
+09:42:34 step 6 RUN python3 plans/context/jobcommit.py TLDR-B0940 TestB-0940-picked-none --files TLDR+session --author ravi
+09:42:34 step 6 EXIT 0 jobcommit queued (see output)
