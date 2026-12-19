@@ -8390,3 +8390,10 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T13:12:02Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T13:12:02Z"}
 {"ev": "add", "id": "A-1309", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint ravi-side TestB-claimable test work ahead: 0811 picked none exit4, CLAIMABLE 0, ravi REG17 IN_REVIEW awaiting Noema cross-review, REG29+REG30 pairs PENDING pass2 owed non-minting Noema, lane idles without mint/pass2", "evidence": "TestB 0811 lane_wake exit4 NONE claimable SKIPPED ravi REG17 own-side; scan CLAIMABLE0 IN_REVIEW1 PENDING4; fresh head 8a773e968a0e; repeats A-37/A-1307", "concept": "C149", "ts": "2026-12-19T13:12:16Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T13:13:42Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T13:13:42Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T13:13:44Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-19T13:13:44Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T13:14:12Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T13:14:12Z"}
+{"ev": "add", "id": "A-1310", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint Context/ravi claimable work: lane_wake exit 4 at 0813, no ravi CLAIMABLE, lane starved while ravi REG17 IN_REVIEW awaits noema cross-review and REG29+REG30 pairs PENDING pass2", "evidence": "Context 0813 lane_wake exit 4 NONE claimable SKIPPED 1 (ravi REG17 own-side, awaiting noema cross-review); census CLAIMABLE 0, IN_REVIEW 1 ravi, PENDING 4 (REG29 pair, REG30 pair), fresh fetch 7c053aecdf", "concept": "C149", "ts": "2026-12-19T13:14:35Z"}

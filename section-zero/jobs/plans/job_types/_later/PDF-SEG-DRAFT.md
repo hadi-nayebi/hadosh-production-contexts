@@ -33,3 +33,4 @@ Context 1952 balloons_effects_briefs exit 2 shell quoting in type v18 semantics 
 - check apostrophe shell syntax | L×I=4
 - balloons_effects_briefs check shell syntax error A-148 | L×I=6 (Context 0614)
 balloons check quoting exit2 shell syntax A-153 L×I=6
+same-input V1 thirteen-arrows divergence in briefs passes review_method A-1308 L×I=6

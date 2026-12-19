@@ -1,0 +1,16 @@
+session_id: prod-0811-c642493fa42c
+08:11:22 step 1 RUN date; ls OPS-LANE-WAKEUP.md lane_wake.py asks.py; ls -lt plans/hq/lane_wakeup/Production | head -30
+08:11:22 step 1 EXIT 0 stamp 20261219-0811 EST, paths exist, previous wake 0808
+08:11:30 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md (v15); cat 20261219-0808.md + 20261219-0808-resp.md + session.log
+08:11:30 step 2 EXIT 0 type v15 read; previous picked none caught up, resp exists, resp-debt 5, xrev REG17 routed
+08:11:53 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:11:56 step 3 EXIT 0 FETCH_HEAD 4086fe1060
+08:12:02 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; asks.py open --job sz-prod-lane-tldr; asks.py lens --job sz-prod-lane-tldr --next
+08:12:02 step 4 EXIT 0 seen ok; 196 open asks A-123..A-1287 REPEATED; lens truth
+08:12:16 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0811 --side ravi --run-kind production --claim
+08:12:20 step 5 EXIT 3 NONE claimable; ESCALATION resp-debt debt=5 oldest 20261218-0110; no review offered this wake
+08:12:34 step 6 RUN grep lifecycle/claimed_by/side/run_kind on REG17 pair; production census via grep run_kind+lifecycle
+08:12:44 step 6 EXIT 0 noema-REG17 DONE (by ravi-Production-agent), ravi-REG17 IN_REVIEW; production DONE 267 HELD 37 CANCELLED 5 INVALIDATED 11 REJECTED 5, 0 open
+08:12:44 step 7 DECIDE picked none caught up, no MINT ask (A-1007 reallocate + A-949 resp-debt already open, not reworded); no review/xrev/pass2 owed by ravi this wake, capacity to graduation support
+08:13:00 step 8 RUN write plans/hq/lane_wakeup/Production/20261219-0811.md
+08:13:00 step 8 EXIT 0 TLDR written, checks 1/1 (lane_wake census coherence)
