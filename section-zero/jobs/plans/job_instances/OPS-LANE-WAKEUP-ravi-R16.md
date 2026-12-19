@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R16
 type_version: 15
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R16 OPS-LANE-WAKEUP v15 skill-injected (accept_output false): the next real wake of the named lane runs as this test instance with the owner-accepted convention skill injected; report
   judged against git. Aspect this round: second-wake continuity - the wake reads the previous wakeup report and its paired response, names any resp-debt as escalation without letting it block the pick,
@@ -167,6 +167,7 @@ history:
 - 2026-12-19T08:37:10+00:00 CLAIMED->RUNNING
 - 2026-12-19T08:37:10+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R16.md
 - 2026-12-19T08:38:30+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-19T08:51:36+00:00 IN_REVIEW->DONE cross-review yes by noema-antistall0338: checks 2/2 exit 0 rerun in mirror; picked self Context-0334, stamps match claimed_at/done_at, TLDR-0334 landed blob cfc464ca, F1/F2 routed action 2, session counts match log
 kill_at: '2026-12-19T08:55:19+00:00'
 seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R16.md
 side_review:
@@ -174,6 +175,13 @@ side_review:
   verdict: 'yes'
   evidence: Context 0334 WAKEUP R16 SUBMITTED; resp accept
   at: '2026-12-19T08:38:30+00:00'
+review:
+  by: noema-antistall0338
+  verdict: 'yes'
+  evidence: 'checks 2/2 exit 0 rerun in mirror; picked self Context-0334, stamps match claimed_at/done_at, TLDR-0334 landed blob cfc464ca, F1/F2 routed action 2, session counts match log'
+  at: '2026-12-19T08:51:36+00:00'
+reviewed_at: '2026-12-19T08:51:36+00:00'
+review_wait_minutes: 14.4
 side_reviews:
 - by: Context-agent
   verdict: 'yes'

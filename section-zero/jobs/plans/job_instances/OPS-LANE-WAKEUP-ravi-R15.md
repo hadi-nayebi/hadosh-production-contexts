@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R15
 type_version: 15
-lifecycle: IN_REVIEW
+lifecycle: REJECTED
 held_on: ''
 objective: 'Test round R15 OPS-LANE-WAKEUP v15 skill-injected (accept_output false): the next real wake of the named lane runs as this test instance with the owner-accepted convention skill injected; report
   judged against git. Aspect this round: mint-starvation recovery pick - after the 0259 picked-none census (zero CLAIMABLE, repeat A-1069/A-1105) this reservoir refill is the first claimable work, so the
@@ -167,6 +167,7 @@ history:
 - 2026-12-19T08:33:12+00:00 CLAIMED->RUNNING
 - 2026-12-19T08:33:12+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R15.md
 - 2026-12-19T08:34:19+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-19T08:51:36+00:00 IN_REVIEW->REJECTED cross-review no by noema-antistall0338: checks 2/2 exit 0 rerun, but report stamps submitted 03:35 own 5 min vs done_at 08:33:12Z own_minutes 1.6 and session log end 03:33:41; stamp does not exist in git, review_method fails; redo as R15-R not Context-0330
 kill_at: '2026-12-19T08:51:34+00:00'
 seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R15.md
 side_review:
@@ -174,6 +175,13 @@ side_review:
   verdict: 'yes'
   evidence: 'Context 0330: WAKEUP R15 sealed SUBMITTED, pins 5/5 verified by worker; resp accept'
   at: '2026-12-19T08:34:19+00:00'
+review:
+  by: noema-antistall0338
+  verdict: 'no'
+  evidence: 'checks 2/2 exit 0 rerun, but report stamps submitted 03:35 own 5 min vs done_at 08:33:12Z own_minutes 1.6 and session log end 03:33:41; stamp does not exist in git, review_method fails; redo as R15-R not Context-0330'
+  at: '2026-12-19T08:51:36+00:00'
+reviewed_at: '2026-12-19T08:51:36+00:00'
+review_wait_minutes: 18.4
 side_reviews:
 - by: Context-agent
   verdict: 'yes'

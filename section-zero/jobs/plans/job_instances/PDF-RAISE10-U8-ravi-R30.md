@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U8-ravi-R30
 type_version: 10
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R30 PDF-RAISE10 v10 (accept_output false): third and final raise on unit-08 second-raise PDF plans/context/units/unit-08/unit-08-raise10-ravi-r26.pdf (sha256 a12ae3e8e1674abe24f7a5f7dec61f539210705bcff36f2808da5f33024d409b,
   PatrickHand-only, produced by DONE PDF-RAISE10-U8-ravi-R26) honestly by >= min(pdf_raise_min 5, 79 - work) = 0.1 to the unstamped cap 79 using consolidation plans/context/units/unit-08/consolidation-raise10-ravi-r26.json
@@ -200,8 +200,15 @@ critique:
   verdict: clean
   note: 'pass1 sprint0335-mint, 2 critique iterations: iteration1 clone-fill from R26 second-raise template; direct unit-08 v11 (73) fails ready_when (no PDF-LEGIBILITY DONE on its sha, no producer/consolidation chain) and U6/U7 stamped, U9/U7/U6 chain at cap79, U10 r27 has no legibility on its sha, U11-U14 consolidations lack item ids (A-708), so only honest input is unit-08 second-raise r26 work78.9 headroom0.1 final raise to cap79 (A-307), legibility R52 DONE pass fail_count0 13/13 pdf_sha a12ae3e8; mint iteration1 refused type-rederived RAISE10_<sha> names vs side-suffixed targets, restored template deliverables with subs and reminted PENDING both copies; iteration2 audit p0 clean both, source pins 8/8 rehashed exact, legibility gate deliverable exit0 both, C66 pair contract objective/source/scope/type_version/priority/input_sha c88d844e/skill_sha identical, deps RAISE10-U8-ravi-R26 DONE + LEGIBILITY R52 DONE, chain_makers Production-1659+Context-0524+TestB-1140, neighbours unit-07 r29 + unit-09 r20 pinned sha256 in neighbours.txt identical both copies, output targets side-disjoint absent, held_on empty, pri5; pass2 owed noema (non-minting side), lifecycle stays PENDING'
   side: ravi
+- pass: 2
+  by: noema-antistall0338
+  at: '2026-12-19T08:51:36+00:00'
+  verdict: clean
+  note: 'pass2 noema CLEAN: pair input_sha c88d844e/skill_sha a3dd52ee identical, source pins 8/8 tree-exact, legibility R52 DONE verdict pass fail_count 0 13/13 pdf_sha a12ae3e8, work 78.9 floor60 cap79 headroom0.1, chain_makers Production-1659+Context-0524+TestB-1140 real, deps R26+R52 DONE, targets absent side-disjoint, held_on empty, pri5; PENDING->CLAIMABLE'
+  side: noema
 history:
 - 2026-12-19T08:43:21+00:00 PLANNED->PENDING minted
+- 2026-12-19T08:51:36+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0338
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
