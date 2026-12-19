@@ -37,6 +37,7 @@ import argparse
 import json
 import math
 import os
+import re
 import sys
 import tempfile
 
@@ -69,9 +70,19 @@ def _reject_float(text):
     return value
 
 
+def _reject_int(text):
+    # 10^400 is a Python int but Infinity in JS / OverflowError in float
+    # math (round-11 planted hole): bound to JS safe-integer range.
+    value = int(text)
+    if abs(value) > 2**53 - 1:
+        raise ValueError("JSON integer outside JS safe range: %s" % text[:40])
+    return value
+
+
 def _strict_load(fh):
     return json.load(fh, object_pairs_hook=_no_dup_keys,
-                     parse_constant=_reject_constant, parse_float=_reject_float)
+                     parse_constant=_reject_constant, parse_float=_reject_float,
+                     parse_int=_reject_int)
 
 
 
@@ -83,7 +94,7 @@ def pulses(obj):
     """Yield every TARGET pulse dict under obj."""
     if isinstance(obj, dict):
         kind = obj.get("kind")
-        if isinstance(kind, str) and kind.strip().replace("\u200b", "").upper().startswith("TARGET"):
+        if isinstance(kind, str) and re.sub(r"[\u200b\u200c\u200d\u2060\ufeff]", "", kind.strip()).upper().startswith("TARGET"):
             yield obj
         for v in obj.values():
             yield from pulses(v)
@@ -166,7 +177,7 @@ def check(plans, lo, hi, tol):
                                          "value": round(p["at"] - lead, 3),
                                          "expected": "at >= lead_s"})
                     if not (isinstance(p.get("word"), str)
-                            and p["word"].startswith(beat["id"] + ".w")):
+                            and re.fullmatch(re.escape(beat["id"]) + r"\.w\d+", p["word"])):
                         findings.append({**base, "check": "T11 word-beat-prefix-mismatch",
                                          "value": p.get("word"),
                                          "expected": "word id prefixed by beat id %s" % beat["id"]})

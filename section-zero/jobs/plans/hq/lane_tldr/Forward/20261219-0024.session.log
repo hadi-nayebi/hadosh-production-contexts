@@ -1,0 +1,6 @@
+session_id: fwd0024-20261219-picked-none-drained
+RUN sync.py exit 0 head 144d3fabea4c83b0c416d877c80b30d8dbe4d77c quota 4573/5000 compare same head tree 54623 counts identical job_instances 5126
+RUN read r-2387.md full: U8 v6 version claim + blind ask, no builder mint/release/reactivate; type/lanes diff vs 0021 exit 0 identical
+DECIDE picked none: CLAIMABLE 0 stands same-head + r-2386/r-2387/r-2388/n-3061, lane_wake.py not executed synced-repo execution-risk
+DECIDE queued TLDR-0024 local only per batcher rule, owner main-batcher, no remote push; TLDR-0018+0021 still unlanded
+SKIP claim/seal: nothing claimable

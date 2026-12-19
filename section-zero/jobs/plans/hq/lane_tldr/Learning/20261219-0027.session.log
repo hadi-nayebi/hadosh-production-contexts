@@ -1,0 +1,7 @@
+session_id: learning-0027-worker-3b5baeaa
+RUN sync.py exit 0 head 3b5baeaa3678 quota 4564 compare ahead6 changed147 contracts TLDRv12 RESPONDv16 lanes v1
+RUN audit.py exit 0 unclosed45 resp_window13 noema_wakes26 resps0 condenser[] instances1591 paths54657 closure_gate3/3
+DECIDE picked none: no CLAIMABLE side:noema condenser, PIPELINE claimable0 stale21:01Z; bounded audit unit instead, never mint
+DECIDE prior queued 2357/0007/0017 now landed; debt 45 in git +0027 queued=46 effective
+DECIDE commit queued TLDR-0027 for main batcher per BATCHER RULE; no remote write by lane
+SKIP lane_wake claim: no condenser instance exists to claim; census proof above

@@ -64,9 +64,19 @@ def _reject_float(text):
     return value
 
 
+def _reject_int(text):
+    # 10^400 is a Python int but Infinity in JS / OverflowError in float
+    # math (round-11 planted hole): bound to JS safe-integer range.
+    value = int(text)
+    if abs(value) > 2**53 - 1:
+        raise ValueError("JSON integer outside JS safe range: %s" % text[:40])
+    return value
+
+
 def _strict_load(fh):
     return json.load(fh, object_pairs_hook=_no_dup_keys,
-                     parse_constant=_reject_constant, parse_float=_reject_float)
+                     parse_constant=_reject_constant, parse_float=_reject_float,
+                     parse_int=_reject_int)
 
 
 
@@ -100,6 +110,7 @@ def _affirms_locked(text):
     # (first 20 lines) for markers, require the affirming line to be a
     # header/status line (starts with # or status:), and require a
     # non-empty body after it.
+    text = re.sub(r'[\u200b\u200c\u200d\u2060\ufeff]', '', text)  # round-11: ZW-split keywords evaded markers; BOM broke legit headers
     lines = text.splitlines()
     head = "\n".join(lines[:20])
     first3 = "\n".join([x for x in lines if x.strip()][:3])
@@ -363,6 +374,25 @@ def selftest():
         d = os.path.join(r, "context", "units", "unit-01")
         open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "w").write("# LOCKED\n\n\n")
     run("planted C3 LOCKED header only no body", locked_no_body, ["C3"])
+    def zw_split_not_locked(r):
+        _plant(r, 1)
+        d = os.path.join(r, "context", "units", "unit-01")
+        open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "w").write(
+            "# LOCKED\n# NOT LOCK\u200bED\nwords\n")
+    run("planted C3 ZW-split NOT LOCKED line2 (round-11)", zw_split_not_locked, ["C3"])
+    def bom_legit_locked(r):
+        _plant(r, 1)
+        d = os.path.join(r, "context", "units", "unit-01")
+        open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "w").write(
+            "\ufeff# LOCKED\nwords\n")
+    run("good BOM before LOCKED header passes (round-11)", bom_legit_locked, [])
+    def huge_int(r):
+        _plant(r, 1)
+        path = os.path.join(r, "context", "compartments", "unit-01.json")
+        data = open(path).read().replace('"schema": "compartments/3"',
+                                         '"schema": "compartments/3", "junk": 1' + "0" * 400)
+        open(path, "w").write(data)
+    run("planted C2 huge int 10^400 (round-11)", huge_int, ["C2"])
     run("planted C1+C3 both missing",
         lambda r: _plant(r, 1, compartment=False, transcript=None), ["C1", "C3"])
 

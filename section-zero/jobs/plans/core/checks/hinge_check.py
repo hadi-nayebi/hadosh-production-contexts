@@ -67,9 +67,19 @@ def _reject_float(text):
     return value
 
 
+def _reject_int(text):
+    # 10^400 is a Python int but Infinity in JS / OverflowError in float
+    # math (round-11 planted hole): bound to JS safe-integer range.
+    value = int(text)
+    if abs(value) > 2**53 - 1:
+        raise ValueError("JSON integer outside JS safe range: %s" % text[:40])
+    return value
+
+
 def _strict_load(fh):
     return json.load(fh, object_pairs_hook=_no_dup_keys,
-                     parse_constant=_reject_constant, parse_float=_reject_float)
+                     parse_constant=_reject_constant, parse_float=_reject_float,
+                     parse_int=_reject_int)
 
 
 
