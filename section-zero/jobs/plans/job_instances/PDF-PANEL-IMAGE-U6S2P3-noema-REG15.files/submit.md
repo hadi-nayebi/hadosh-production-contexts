@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U6S2P3-noema-REG15
+result: SUBMITTED plate generated from P3 prompt verbatim plus COMPUTER SPACE style line; houseboat and patrol cutter side by side at centre in dark void, three large warm glowing dials (price, cargo, time) with many small dim plain dials/tiles ringed around, no text or lettering in plate; counted_overlays empty so P3.png is byte-identical to P3-plate.png; deliverable checks run verbatim in local provisioning (no repo clone on this VM)

@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S2P3-noema-REG15
 type_version: 13
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION/quality round REG15 (graduated PDF-PANEL-IMAGE re-tested at current type v13; run_kind test, no star, accept_output false). Input: unit-06 S2 P3 brief + prompt from DONE PDF-SEG-DRAFT-U6S2-ravi-PROD,
   identical both sides, different real input from REG14 U6S1P2 and REG13 U6S1P1; no PANEL-IMAGE regression has run on unit-06 S2 P3. Aspect: one generated plate, no lettering (V45 max 0 glyph rows), no
@@ -173,8 +173,9 @@ kill_at: '2026-12-19T12:13:47+00:00'
 maker_run: Execute-0652
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T11:55:12+00:00'
+own_minutes: 1.4
+seal_output: plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15/P3.png
 attempts: 0
 side: noema
 run_kind: test
@@ -254,6 +255,7 @@ history:
 - 2026-12-19T11:41:17+00:00 PLANNED->PENDING minted
 - 2026-12-19T11:45:42+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0643
 - 2026-12-19T11:53:47+00:00 CLAIMABLE->CLAIMED by Execute-0652
+- 2026-12-19T11:55:12+00:00 CLAIMED->SUBMITTED by Execute-0652
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
