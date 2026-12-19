@@ -1,0 +1,28 @@
+session_id: prod2123-abb811f6b329
+21:23:37 step 1 RUN cd ~/workspace/section-zero/polish && date && ls OPS-LANE-WAKEUP.md ASK_CONTRACT.md MULTITASKING.md
+21:23:37 step 1 EXIT 0 paths exist, stamp 20261218-2123
+21:23:45 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v15 and MULTITASKING.md
+21:23:45 step 2 EXIT 0 wakeup type + seven streams read
+21:24:00 step 3 RUN read plans/AGENTS.md and plans/job_types/AGENTS.md
+21:24:00 step 3 EXIT 0 house rules read
+21:24:12 step 4 RUN ls -t plans/hq/lane_wakeup/Production | head -20
+21:24:12 step 4 EXIT 0 previous wake 20261218-2117 with resp
+21:24:20 step 5 RUN read 20261218-2117.md and 20261218-2117-resp.md
+21:24:20 step 5 EXIT 0 prev picked none caught up; resp exit: none no lesson/diagnosis
+DECIDE run fresh fetch, asks seen/open/lens, then lane_wake claim; census production + owed reviews before declaring caught up
+21:24:58 step 6 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+21:25:08 step 6 EXIT 0 fetch_exit:0 9fdccf8c1f 
+21:25:23 step 7 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+21:25:26 step 7 EXIT 0 asks seen/open/lens captured to scratch
+21:25:35 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2123 --side ravi --run-kind production --claim
+21:26:26 step 8 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+21:26:44 step 9 RUN python census plans/job_instances run_kind=production lifecycle counts + submitted/in_review/claimable list + held_on sample
+21:26:45 step 9 EXIT 0 production {'DONE': 266, 'REJECTED': 5, 'INVALIDATED': 10, 'HELD': 37, 'CANCELLED': 5} live [] live_n 0 held_top [('C173 production hold on PDF-PANEL-IMAGE (calibration vs approved U1-U5; release:', 18), ('C173 production hold on PDF-SEG-IMAGE (calibration vs approved U1-U5; release: c', 8), ('C173 
+21:26:57 step 10 RUN git ls-tree FETCH_HEAD 2117 wake+resp; check 2117 resp exit/lesson lines; asks open count/repeated
+21:26:57 step 10 EXIT 0 --- exit: none grep_exit:0 191 191 🔴 REPEATED A-380 WORKER · picker must not assign same critique pass to two lanes concurrently, or must recheck criti 🔴 REPEATED A-499 MINT · invalidate superseded PDF-PANEL-IMAGE-U4S1P4-noema-CAL: PENDING v9<current v11, ravi pair DO 🔴 REPEATED A-949 WORKER · run OPS-LANE-RESPOND R15 pair (noema-R15 CL
+DECIDE picked none is caught-up not mint fault: live production 0, HELD37 all C173 calibration; no MINT ask, reallocate to graduation/direct PDF under A-1007
+21:27:38 step 11 RUN write plans/hq/lane_wakeup/Production/20261218-2123.md
+21:27:38 step 11 EXIT 0 TLDR written
+21:27:50 step 12 RUN bound-line check on TLDR + git status asks/wakeup
+21:27:50 step 12 EXIT 0 bound lines once, check_ok
+21:28:22 step 13 RUN python3 plans/context/jobcommit.py TLDR-P2123 Production wakeup 2123 picked none caught up --files plans/hq/lane_wakeup/Production/20261218-2123.md plans/hq/lane_wakeup/Production/20261218-2123.session.log plans/hq/asks.jsonl --author ravi

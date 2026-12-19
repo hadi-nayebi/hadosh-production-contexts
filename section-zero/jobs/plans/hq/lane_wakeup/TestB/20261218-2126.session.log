@@ -1,0 +1,16 @@
+session_id: testb-20261218-2126-85f7f118d0c5
+21:26:59 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit=$?
+21:27:04 step 1 EXIT 0 fetch_exit=0
+21:27:04 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+21:27:04 step 2 EXIT 0 seen
+21:27:04 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr | head -n 30
+21:27:04 step 3 EXIT 0 🔴 REPEATED A-262 LANE · Sync binary deliverables into polish tree before cross-review: PDF-ASSEMBLE-U6-noema-REG3 unit-06.pdf present in FETCH_HEAD but missing locally, verbatim checks 3/8 fail on abs
+21:27:04 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+21:27:05 step 4 EXIT 0 communication
+21:27:12 step 5 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr | wc -l
+21:27:13 step 5 EXIT 0 124
+21:27:13 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2126 --side ravi --claim; echo lane_exit=$?
+21:27:58 step 6 EXIT 0 lane_exit=3
+21:28:36 DECIDE picked none exit3, no hand-pick; route mint fault and resp-debt to agent/main
+21:28:43 step 7 RUN python3 plans/context/jobcommit.py TLDR-B2126 'TestB 2126 picked none mint fault' --files plans/hq/lane_wakeup/TestB/20261218-2126.md plans/hq/lane_wakeup/TestB/20261218-2126.session.log --author ravi
+21:28:43 step 7 EXIT 0 2026-12-18 21:28:43 QUEUED TLDR-B2126 catalog/done (rowless): TestB 2126 picked none mint fault (2 files, depth 2)
