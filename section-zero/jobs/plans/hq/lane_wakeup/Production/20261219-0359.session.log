@@ -1,0 +1,18 @@
+session_id: 41d34300-661d-4e08-8d38-e2304eae14e7
+03:59:15 step 1 RUN date + ls OPS-LANE-WAKEUP.md asks.py lane_wake.py
+03:59:15 step 1 EXIT 0 files present, stamp 20261219-0359
+03:59:20 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+03:59:20 step 2 EXIT 0 OPS-LANE-WAKEUP v15 read
+03:59:25 step 3 RUN cat previous 20261219-0356.md and -resp.md
+03:59:30 step 3 EXIT 0 previous 0356 picked none caught up resp-debt4 exit:none resp
+03:59:35 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+03:59:40 step 4 EXIT 0 seen ok open 193 lens production
+03:59:45 step 5 RUN cd repo git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short=10 FETCH_HEAD
+04:00:00 step 5 EXIT 0 fresh head 462f392f35
+04:00:05 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0359 --side ravi --run-kind production --claim
+04:00:20 step 6 EXIT 4 NONE claimable 2 noema skips resp-debt4 oldest 20261218-0110
+04:00:25 step 7 RUN census production lifecycle + U6/U7/U8 STATUS + ls newest unit PDFs
+04:00:35 step 7 EXIT 0 production DONE267 HELD37 0 open; U6 v16 98 U7 v17 96 U8 v12 PDF 03:58 unscored scorer running
+DECIDE picked none caught up, no MINT ask, capacity to graduation/direct U8 per A-1007
+04:01:00 step 8 RUN write TLDR 20261219-0359.md; python3 plans/context/jobcommit.py TLDR-P0359 "Production wakeup 0359 picked none caught up U8 v12 landed" --files plans/hq/lane_wakeup/Production/20261219-0359.md plans/hq/lane_wakeup/Production/20261219-0359.session.log --author ravi
+04:01:05 step 8 EXIT 0 QUEUED TLDR-P0359 depth 6

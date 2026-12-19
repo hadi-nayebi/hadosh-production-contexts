@@ -77,7 +77,7 @@ EXT = {'.md', '.json', '.csv', '.py', '.txt', '.yaml', '.yml'}
 # hq/gap_stamps.jsonl (Noema watchdog stamps) never reached this tree and
 # hourly_rates printed side quests UNINSTRUMENTED. Named list, not the extension:
 # local-only *.jsonl logs must not sweep. branchsync line-unions these on conflict.
-SHARED_JSONL = {'hq/gap_stamps.jsonl'}
+SHARED_JSONL = {'hq/gap_stamps.jsonl', 'hq/blind_scores.jsonl', 'hq/asks.jsonl'}  # A-1172 manifesto04: blind ledger was in git, missing locally
 NY = ZoneInfo('America/New_York')
 SWEEP_NAME = ('Muse (Ravi)', 'ravi@muse.section-zero')
 
@@ -946,6 +946,10 @@ def selftest_shared_jsonl():
     import branchsync
     why = []
     if not in_scope('hq/gap_stamps.jsonl'): why.append('gap_stamps out of scope')
+    if not in_scope('hq/blind_scores.jsonl'): why.append('blind_scores out of scope')
+    if not in_scope('hq/asks.jsonl'): why.append('asks out of scope')
+    import branchsync as _bs
+    if _bs.SHARED_JSONL != SHARED_JSONL: why.append('branchsync SHARED_JSONL != pusher')
     if in_scope('hq/other_local.jsonl'): why.append('arbitrary jsonl swept')
     if not in_scope('job_instances/PDF-LEGIBILITY-U12-noema-R18/render-1.png'): why.append('seal render png out of scope')
     if not in_scope('job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf'): why.append('seal pdf out of scope')
@@ -956,7 +960,7 @@ def selftest_shared_jsonl():
     if out is None or b'"L"' not in out or b'"R"' not in out or out.count(b'"a"') != 1: why.append(f'union wrong {out!r}')
     if branchsync.jsonl_union(rem, b'{broken\n') is not None: why.append('broken local line accepted')
     ok = not why
-    print('pusher shared-jsonl selftest', 'PASS 8/8' if ok else 'FAIL ' + '; '.join(why)); return 0 if ok else 1
+    print('pusher shared-jsonl selftest', 'PASS 11/11' if ok else 'FAIL ' + '; '.join(why)); return 0 if ok else 1
 
 def selftest_moved_merge():
     """Planted A-27 replay: local SUBMITTED vs remote KILLED (moved head) on an instance."""

@@ -7666,3 +7666,5 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T08:59:28Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T08:59:29Z"}
 {"ev": "add", "id": "A-1195", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Fix PDF-RAISE10 maker check produced-version parsing for raise-chain PDFs named -rNN (not -vN): third raise R30 chain earlier entries parse versions [0,0] and check2 refuses an honest chain", "evidence": "TestB 0355 PDF-RAISE10-U8-ravi-R30 checks 4/5, check2 maker exit1 chain_makers earlier entries not in produced-version order versions [0,0]; R26 maker on r19 PASS; chain Production-1659+Context-0524+TestB-1140 minted pass2 clean", "concept": "C412", "ts": "2026-12-19T08:59:36Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T09:00:07Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T09:00:07Z"}

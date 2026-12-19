@@ -1,0 +1,33 @@
+session_id: testb-worker-20261219-0355-69727-12944
+03:55:53 step 1 RUN cat plans/hq/lane_wakeup/TestB/20261219-0352.md; cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+03:55:53 step 1 EXIT 0 read prior TLDR and OPS-LANE-WAKEUP
+03:55:57 step 2 RUN git fetch repo muse/sz-jobs; asks seen/open/lens; lane_wake claim
+03:56:02 step 2 EXIT 0 fetch+asks done, see output
+03:56:05 step 3 RUN asks open count; lane_wake --lane TestB --worker TestB-0355 --side ravi --claim
+03:56:27 step 3 EXIT see lane_exit above
+03:56:36 step 4 RUN read instance R30 + history files + source consolidation
+03:56:36 step 4 EXIT 0 instance+consol read
+03:56:42 step 5 RUN inspect build_unit_pdf, R26 build log/submit, neighbours, history files heads
+03:56:42 step 5 EXIT 0 inspected
+03:56:47 step 6 RUN grep captions in build_unit_pdf + REG6 fills + R26 raise file + pdftotext source
+03:56:47 step 6 EXIT 0
+03:57:04 step 7 RUN render source p3, sha256 sources, pdfinfo
+03:57:07 step 7 EXIT 0 rendered
+03:57:07 DECIDE single clock change page3 +0.01 done = +0.1 to cap79; critique1 caption length/overflow risk, critique2 beat codes P-codes remain builder-drawn repeat A-985 not worsened
+03:57:29 step 8 RUN python build captions+consolidation+raise file; build_unit_pdf REG6 captions testb0355
+03:57:36 step 8 EXIT 0 built new pdf, submit note written
+03:57:45 step 9 RUN render new p3 + 5 deliverable checks verbatim
+03:58:18 step 9 EXIT checks above
+03:58:23 step 10 RUN diagnose maker check2 chain order, compare R26/noema R30
+03:58:49 step 10 EXIT diagnosis above
+03:59:03 DECIDE viewed p3: P5 caption overflows onto P7 label, shorten P5 anchor and rebuild (critique pass)
+03:59:03 step 11 RUN shorten P5 caption, rebuild, rerender p3, rerun score check
+03:59:11 step 11 EXIT rebuild done
+03:59:21 step 12 RUN jobs.py seal PDF-RAISE10-U8-ravi-R30 --output unit-08-raise10-ravi-r30.pdf --by TestB-0355
+03:59:22 step 12 EXIT seal above
+03:59:36 step 13 RUN asks.py add maker chain order fault
+03:59:36 step 13 EXIT ask above
+03:59:52 step 14 RUN write TLDR 20261219-0355.md and jobcommit TLDR-B0355
+03:59:52 step 14 EXIT TLDR written
+03:59:59 step 15 RUN jobcommit refused binary at context path exit29; copy exact bytes under instance folder, update TLDR F5, recommit
+03:59:59 step 15 EXIT copied, TLDR updated

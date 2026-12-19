@@ -583,7 +583,7 @@ def reconcile(rem, queued, get_blob, in_scope=lambda rel: True, deletes=frozense
     return res
 
 
-SHARED_JSONL = {'hq/gap_stamps.jsonl'}   # keep equal to pusher.SHARED_JSONL
+SHARED_JSONL = {'hq/gap_stamps.jsonl', 'hq/blind_scores.jsonl', 'hq/asks.jsonl'}   # keep equal to pusher.SHARED_JSONL (A-1172)
 
 def jsonl_union(remote, local):
     """MAIN-1858x: remote lines in order, then local-only lines; every line must parse as JSON, else None."""
