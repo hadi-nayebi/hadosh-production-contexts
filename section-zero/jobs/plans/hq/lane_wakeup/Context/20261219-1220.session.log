@@ -1,0 +1,15 @@
+session_id: ctx-worker-20261219-1220-fb7e0790
+12:21:25 step 1 RUN read OPS-LANE-WAKEUP v15 + prev 1217 TLDR/resp
+12:21:25 step 1 EXIT 0 prev resp present, picked none exit4
+12:21:33 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + rev-parse FETCH_HEAD
+12:21:35 step 2 EXIT 0 fresh head fetched
+12:21:42 step 3 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+12:21:42 step 3 EXIT 0 asks seen/open/lens read
+12:21:53 step 4 RUN asks.py open count + lane_wake --lane Context --worker Context-1220 --side ravi --claim
+12:22:14 step 4 EXIT 4 NONE claimable SKIPPED REG40/41 both sides
+12:22:14 step 5 RUN census lifecycles + REG40/41/42 states + pusher ps
+12:22:39 step 5 EXIT 0 census DONE859 HELD40 CLAIMABLE2(noema) IN_REVIEW2(ravi) PENDING2(REG42 pass2 owed noema) pusher 14110 alive
+12:22:39 DECIDE picked none exit4 is noema pickup/cross/pass2 gating, not picker fault; no new ask, A-1405 already covers starvation
+12:23:22 step 6 RUN write TLDR 20261219-1220.md picked-none shape
+12:23:22 step 6 EXIT 0 TLDR written checks 1/1
+12:23:22 step 7 RUN jobcommit TLDR-1220 --files TLDR session-log asks.jsonl --author ravi

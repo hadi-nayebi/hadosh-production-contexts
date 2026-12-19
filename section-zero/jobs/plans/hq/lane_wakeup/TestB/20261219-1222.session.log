@@ -1,0 +1,11 @@
+session_id: testb-worker-20261219-1222-a7f3
+12:22:09 step 1 RUN date + head OPS-LANE-WAKEUP.md
+12:22:09 step 1 EXIT 0 type v15 read
+12:22:20 step 2 RUN git fetch muse/sz-jobs; asks seen/open/lens; lane_wake TestB claim
+12:22:30 step 2 EXIT 0 fetch 0; asks seen/open 312 open; lens communication
+12:22:40 step 3 RUN lane_wake.py --lane TestB --worker TestB-1222 --side ravi --claim
+12:22:46 step 3 EXIT 4 NONE claimable; 2 noema CLAIMABLE skipped side, 2 ravi IN_REVIEW skipped own-side
+12:23:00 step 4 RUN grep lifecycle REG40/REG41 instances; asks open count
+12:23:10 step 4 EXIT 0 ravi REG40+REG41 IN_REVIEW, noema copies CLAIMABLE, asks 312
+DECIDE picked none is mint/approval starvation not lane-map: picker correctly skipped other-side and own IN_REVIEW; no new ask, reprint repeated A-37 per ask contract
+12:23:30 step 5 RUN write TLDR 20261219-1222.md and jobcommit TLDR-B1222

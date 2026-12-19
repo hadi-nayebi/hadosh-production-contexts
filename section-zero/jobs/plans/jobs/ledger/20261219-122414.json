@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-1220",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1220.md",
+   "hq/lane_wakeup/Context/20261219-1220.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1220 wakeup picked none exit4 REG40/41/42 noema-gated",
+  "enqueued_at": 1797701005.4424348
+ },
+ {
+  "job_id": "TLDR-B1222",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1222.md",
+   "hq/lane_wakeup/TestB/20261219-1222.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB wakeup 1222 picked none exit4",
+  "enqueued_at": 1797701019.6608176
+ },
+ {
+  "job_id": "SWEEP-1224",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1219-resp.md",
+   "hq/team_ravi/production-20261219-1221__production__1221.md",
+   "hq/team_ravi/testb-20261219-1222__testb__1222.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
