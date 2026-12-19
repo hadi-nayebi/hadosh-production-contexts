@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U11S1-noema-REG13
 type_version: 20
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG13 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Remint of
   REG11 pair invalidated: v19 embedded balloons_effects_briefs check bash -n exit 2 both copies (panel apostrophe quoting), fixed in v20 with mint_critique C70 bash-n gate; REG11 noema BLOCKED and ravi
@@ -165,9 +165,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: Execute-0549
+claimed_at: '2026-12-19T10:50:21+00:00'
+maker_run: Execute-0549
+kill_at: '2026-12-19T11:10:21+00:00'
 held_since: ''
 held_minutes: 0
 done_at: ''
@@ -224,6 +225,7 @@ minted_by: ravi
 history:
 - 2026-12-19T10:45:01+00:00 PLANNED->PENDING minted
 - 2026-12-19T10:47:58+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0543
+- 2026-12-19T10:50:21+00:00 CLAIMABLE->CLAIMED by Execute-0549
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
