@@ -729,9 +729,21 @@ def other_side_cands(insts, lane, side, now=None, deadline_min=CLAIM_DEADLINE_MI
         if s not in ("ravi", "noema") or s == side: continue
         names = (set(fm.get("side_chats") or []) | {fm.get("default_lane")}) - {None}
         if names & {"lead", "main"}: continue
-        deps = fm.get("depends_on_instances") or fm.get("depends_on") or []
-        deps = [deps] if isinstance(deps, str) else deps
-        if any(claimed.get(d) == lane for d in deps if isinstance(d, str)): continue
+        # PICKUP-0529 (2026-12-19): the deps guard excluded every lane that made ANY
+        # input, so PDF-LEGIBILITY-U8-noema-R53 (deps claimed by Context/TestB/
+        # Production -- every live Ravi lane) was D64-eligible only for Ravi Reviews,
+        # a live:false lane with no cron: claim deadline deadlocked. Independence for
+        # a minted maker_run is run-level (claim/checklist refuse exact maker_run/
+        # chain_makers run ids; own-side TestB ran the ravi twin with TestB in
+        # chain_makers), so exclude the maker lane only. No maker_run minted: keep
+        # the deps guard, fail closed.
+        _maker_lane = str(fm.get("maker_run") or "").split("-")[0]
+        if _maker_lane:
+            if _maker_lane == lane: continue
+        else:
+            deps = fm.get("depends_on_instances") or fm.get("depends_on") or []
+            deps = [deps] if isinstance(deps, str) else deps
+            if any(claimed.get(d) == lane for d in deps if isinstance(d, str)): continue
         t = claimable_since(fm)
         if t is None: continue
         if t.tzinfo is None: t = t.replace(tzinfo=_dt.timezone.utc)
@@ -2175,10 +2187,11 @@ def selftest():
     # CLAIM DEADLINE + pickable-only plants (Hadi 2026-12-17 00:13/00:40)
     import datetime as _dtc
     _now = _dtc.datetime(2026, 12, 17, 5, 40, tzinfo=_dtc.timezone.utc)
-    def _ci(iid, side, mins, lane="builder", lc="CLAIMABLE", rk="test", held="", deps=None, claimed=""):
+    def _ci(iid, side, mins, lane="builder", lc="CLAIMABLE", rk="test", held="", deps=None, claimed="", maker=""):
         t = (_now - _dtc.timedelta(minutes=mins)).isoformat()
         return ("p/" + iid, {"instance_id": iid, "lifecycle": lc, "default_lane": lane, "side": side, "run_kind": rk,
                              "priority": 20, "held_on": held, "depends_on_instances": deps or [], "claimed_by": claimed,
+                             "maker_run": maker,
                              "history": [f"{t} PLANNED->PENDING minted", f"{t} PENDING->CLAIMABLE inputs ready"]}, "")
     _ci_set = [_ci("S-noema-R1", "noema", 45), _ci("Y-noema-R1", "noema", 10), _ci("L-noema-R1", "noema", 60, lane="lead"),
                _ci("H-noema-R1", "noema", 60, held="A-138"), _ci("P-noema-PROD", "noema", 60, rk="production"),
@@ -2190,6 +2203,11 @@ def selftest():
     assert "Y-noema-R1" not in _oi; ok += 1                                        # +2 <30m refused
     assert not ({"L-noema-R1", "H-noema-R1", "P-noema-PROD", "K-noema-R1"} & set(_oi)); ok += 1  # +3 never lead, held, production, BLOCKED
     assert "O-ravi-R1" not in _oi and "D-noema-R1" not in _oi; ok += 1            # +4 never own side (normal path), never judges own output
+    _mk = [_ci("M-noema-R1", "noema", 60, deps=["Q-ravi-R1"], maker="TestB-0001"),
+           _ci("N-noema-R1", "noema", 60, maker="Context-0002"),
+           _ci("Q-ravi-R1", "ravi", 60, lc="DONE", claimed="Context-0001")]
+    _mi = [c[2] for c in other_side_cands(_mk, "Context", "ravi", now=_now)[0]]
+    assert _mi == ["M-noema-R1"]; ok += 1  # PICKUP-0529: chain-input lane offered when maker is another lane (R53 deadlock); maker lane refused
     _o4, _ = pick_all(_oc, None, gate=lambda fm: "type@v13 is not the graduated version v12", grads={}, holds={}, lane="Context")
     assert not _o4; ok += 1                                                        # +5 version/standards-refused never taken
     _rv = ("", 10, "S-noema-R1", "p", {"instance_id": "S-noema-R1", "lifecycle": "SUBMITTED", "side": "noema", "run_kind": "test",
