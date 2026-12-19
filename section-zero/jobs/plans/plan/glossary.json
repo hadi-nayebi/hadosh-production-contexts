@@ -6531,6 +6531,54 @@
     "R-124"
    ],
    "last_checked": "2026-12-18T21:36"
+  },
+  {
+   "term": "Noema notes land direct same turn, not behind pusher queue",
+   "level": "SYSTEM",
+   "group": "team",
+   "definition": "Hadi shares and assignment notes to Noema are committed directly (gh.py put-file) the same turn and verified in remote by size; the pusher-queue copy is backup only. Informing Noema is never delayed behind machinery batches.",
+   "source": "Hadi 2026-12-18 21:46 (r-2356): \"Are you informing Noima right now or are you delaying it?\"",
+   "where": "hq/inbox_ravi notes; gh.py put-file direct commit; AGENTS.md rule",
+   "status": "PARTIAL",
+   "evidence": "2026-12-18 22:36 fresh git f1b936d8bd: r-2351/r-2352 sat ~8m in pusher queue, pushed direct 21:48 verified by size, rule in AGENTS prose; no gate sampled refusing queue-only Noema share or checking remote size",
+   "aliases": "",
+   "id": "C462",
+   "spec_rules": [
+    "R-125"
+   ],
+   "last_checked": "2026-12-18T22:36"
+  },
+  {
+   "term": "Dashboard up to date with current focus",
+   "level": "SYSTEM",
+   "group": "supervision",
+   "definition": "Every dashboard render reflects the current focus, versions and scores (now U6-U8 bridge + Noema U1-U5 review panel), never a superseded competition/U9-U14 state; stale board is a bug fixed at source.",
+   "source": "Hadi 2026-12-18 22:07 (r-2359): \"This is not up to date\" (22:03 dashboard still showed U6-U14 competition, U9-U14 building).",
+   "where": "sz-dashboard cron; dashboard draw; hq/competition/noema.json + hq/review_u1_u5/",
+   "status": "PARTIAL",
+   "evidence": "2026-12-18 22:36 fresh git f1b936d8bd: dashboard rewritten to U6-U8 bridge + review panel after 22:07 (r-2359); no freshness gate sampled comparing board state to STATUS/scores before render",
+   "aliases": "",
+   "id": "C463",
+   "spec_rules": [
+    "R-126"
+   ],
+   "last_checked": "2026-12-18T22:36"
+  },
+  {
+   "term": "Every PDF version reaches Hadi as it lands",
+   "level": "SYSTEM",
+   "group": "pdf-chain",
+   "definition": "Each new unit PDF version is attached to Hadi the turn it lands, labelled version + honest score (or unscored, critic running), work in progress; never held back until it nears 80.",
+   "source": "Hadi 2026-12-18 22:34: \"When I can see the PDFs for all the versions that you are working\"",
+   "where": "main-chat delivery per version; section-zero-pdfs-ravi/unit-NN STATUS.json",
+   "status": "PARTIAL",
+   "evidence": "2026-12-18 22:36 fresh git f1b936d8bd: 22:35 main attached U6 v6 (80), U7 v4 (unscored then 75), U8 v4 (Hadi 30) and promised each version as ready; no gate sampled listing landed-but-unshown versions",
+   "aliases": "",
+   "id": "C464",
+   "spec_rules": [
+    "R-127"
+   ],
+   "last_checked": "2026-12-18T22:36"
   }
  ],
  "flows": [

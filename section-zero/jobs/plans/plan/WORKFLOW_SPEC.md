@@ -584,3 +584,17 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "is there any other activity that you can give to Noema?... more helpful on what it has been able to demonstrate quality" 21:34 (r-2350); "put Noema on review on the first five units... every flag should be self-reviewed by Noema up to five times to become an actual flag... when it brings you back a dozen problems, then we can evaluate it" 21:37 (r-2351)
   - where: procedure note r-2352 to Noema; her flag list in git inbox_noema; Ravi grading vs U1/U2 audits withheld from her
   - prove: `procedure sent, Noema flag list landed with 5-pass self-review per flag, Ravi/Hadi real-vs-fake evaluation recorded`
+
+## NOEMA DIRECT + DASHBOARD CURRENT + EVERY VERSION SHOWN (2026-12-18 21:46-22:34)
+- **R-125** Noema notes land direct same turn via gh.py put-file, verified in remote by size; pusher queue copy backup only, never delay informing Noema behind machinery batches
+  - Hadi: "Are you informing Noima right now or are you delaying it?" 21:46 (r-2356)
+  - where: hq/inbox_ravi; direct commit path; AGENTS.md
+  - prove: `each Hadi share/assignment note in remote same turn with size check; queue-only share refused/flagged`
+- **R-126** Dashboard up to date: every render reflects current focus/versions/scores, superseded states never shown
+  - Hadi: "This is not up to date" 22:07 (r-2359, 22:03 board)
+  - where: sz-dashboard cron; competition/review state files
+  - prove: `board state matches STATUS.json + scores at render time, freshness check in dashboard run`
+- **R-127** Every PDF version reaches Hadi as it lands, labelled version + honest score or unscored/critic running, never held until near 80
+  - Hadi: "When I can see the PDFs for all the versions that you are working" 22:34
+  - where: main-chat delivery; unit-NN STATUS.json
+  - prove: `landed-but-unshown version list is empty each wake; each version attached with score label`
