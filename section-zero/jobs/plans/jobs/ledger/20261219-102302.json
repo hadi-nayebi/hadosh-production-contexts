@@ -1,0 +1,119 @@
+[
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U10S6-noema-REG37",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U10S6-noema-REG37.md"
+  ],
+  "deletes": [],
+  "lines_added": 167,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U10S6-noema-REG37",
+  "enqueued_at": 1797693720.7368362
+ },
+ {
+  "job_id": "TLDR-1018",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1018-resp.md",
+   "hq/lane_wakeup/Context/20261219-1018-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1018",
+  "enqueued_at": 1797693729.6563497
+ },
+ {
+  "job_id": "ENG-critique-15223217",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U10S6-ravi-REG37.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-CONTEXT-U10S6-ravi-REG37",
+  "enqueued_at": 1797693753.1115236
+ },
+ {
+  "job_id": "ENG-critique-15223319",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U10S6-noema-REG37.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-CONTEXT-U10S6-noema-REG37",
+  "enqueued_at": 1797693753.8342597
+ },
+ {
+  "job_id": "TLDR-P1020",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1020.md",
+   "hq/lane_wakeup/Production/20261219-1020.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1020 picked none caught up xrev REG36 owed",
+  "enqueued_at": 1797693755.5463133
+ },
+ {
+  "job_id": "TLDR-1018m",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U10S6-noema-REG37.md",
+   "job_instances/PDF-SEG-CONTEXT-U10S6-ravi-REG37.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint REG37 PDF-SEG-CONTEXT U10S6 pair pass1 clean pending pass2 noema",
+  "enqueued_at": 1797693767.0368886
+ },
+ {
+  "job_id": "SWEEP-1023",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1017-resp.md",
+   "hq/team_ravi/production-20261219-1020__production__1020.md",
+   "hq/team_ravi/testb-20261219-1020__testb__1020.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

@@ -1,0 +1,12 @@
+session_id: prod-worker-20261219-1020-102127
+10:21:27 step 1 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+10:21:27 step 1 EXIT 0 open asks incl A-1372 age1, lens truth
+10:21:27 step 2 RUN head OPS-LANE-WAKEUP.md + cat 1017 wakeup/resp
+10:21:27 step 2 EXIT 0 previous picked none caught up
+10:21:27 step 3 RUN git fetch muse/sz-jobs + lane_wake --lane Production --worker Production-1020 --side ravi --run-kind production --claim
+10:22:35 step 3 EXIT 3 lane_wake NONE claimable, review instead PDF-SEG-CONTEXT-U10S5-noema-REG36, resp-debt 5 oldest 20261218-0110, fresh git eec8638026
+10:22:35 step 4 RUN census production + verify REG36 IN_REVIEW + PIPELINE RED lines
+10:22:35 step 4 EXIT 0 production DONE267 HELD37 REJECTED5 INVALIDATED11 CANCELLED5 0 open; REG36 test IN_REVIEW claimed Forward-1012
+10:22:35 DECIDE picked none caught up, cross-review owed listed for agent stamp, no new ask (A-1372/A-699/A-1350 open)
+10:22:35 step 5 RUN write TLDR + jobcommit TLDR-P1020
+10:22:35 step 5 EXIT 0 TLDR written, committing
