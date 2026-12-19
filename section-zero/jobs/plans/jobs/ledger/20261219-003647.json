@@ -1,0 +1,84 @@
+[
+ {
+  "job_id": "TLDR-B0033",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-0033.md",
+   "hq/lane_wakeup/TestB/20261219-0033.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0033 picked none exit3",
+  "enqueued_at": 1797658542.3192952
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-2343-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/75754.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-19 01:06 EST",
+  "enqueued_at": 1797658576.1343832
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-2243-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/75660.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-19 01:06 EST (62028)",
+  "enqueued_at": 1797658577.1192942
+ },
+ {
+  "job_id": "TLDR-0034",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0034.md",
+   "hq/lane_wakeup/Context/20261219-0034.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 0034 picked none mint-starved",
+  "enqueued_at": 1797658587.6809766
+ },
+ {
+  "job_id": "SWEEP-0036",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-0033__context__0033.md",
+   "hq/team_ravi/testb-20261219-0033__testb__0033.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

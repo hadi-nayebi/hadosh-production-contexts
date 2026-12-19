@@ -1,0 +1,15 @@
+session_id: 5fa7c9c8-e04d-4f26-9039-fa210a828678
+00:33:39 step 1 RUN cd ~/workspace/section-zero/polish && pwd && date && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py
+00:33:39 step 1 EXIT 0 polish dir, OPS-LANE-WAKEUP and lane_wake present
+00:33:50 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) ; read OPS-LANE-WAKEUP.md v15, plans/AGENTS.md, job_types/AGENTS.md, previous 0030 TLDR+resp
+00:34:16 step 2 EXIT 0 fetch ok; previous 0030 picked none with paired resp
+00:34:53 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+00:35:05 step 3 EXIT 0 asks seen ok, open 145 all REPEATED oldest A-53, lens growth
+00:35:05 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0034 --side ravi --claim
+00:35:37 step 4 EXIT 3 NONE claimable, killed none, running own none, blocked own none, resp-debt debt=6 oldest 20261216-0944
+00:35:37 step 5 RUN census lifecycle counts from plans/job_instances front matter + fresh git head
+00:35:54 step 5 EXIT 0 census DONE 791 INVALIDATED 242 HELD 40 REJECTED 34 CANCELLED 27 KILLED 21, zero CLAIMABLE/SUBMITTED/IN_REVIEW, fresh head 2fe5c6f33ae6; growth lens: DONE unchanged since 0030
+00:35:54 DECIDE picked none is mint fault not lane fault; no new duplicate asks, cite A-1069/A-852
+00:36:20 step 6 RUN write TLDR plans/hq/lane_wakeup/Context/20261219-0034.md; git status --short plans/hq/lane_wakeup/Context/20261219-0034.md plans/hq/lane_wakeup/Context/20261219-0034.session.log plans/hq/asks.jsonl
+00:36:27 step 6 EXIT 0 TLDR written; git status n/a in polish (not a repo), jobcommit queue is the landing path
+00:36:27 step 7 RUN python3 plans/context/jobcommit.py TLDR-0034 'Context wakeup 0034 picked none mint-starved' --files plans/hq/lane_wakeup/Context/20261219-0034.md plans/hq/lane_wakeup/Context/20261219-0034.session.log --author ravi

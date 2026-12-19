@@ -1,0 +1,15 @@
+session_id: testb-worker-202612190033-a4e723
+00:34:22 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+00:34:28 step 1 EXIT 0 head f9fbd510b6
+00:34:28 step 1 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+00:34:28 step 1 EXIT 0 seen
+00:34:28 step 1 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr | head; asks.py lens --next
+00:34:29 step 1 EXIT 0/0 open lines 169 lens communication
+00:34:29 DECIDE previous 0028 TLDR picked none exit3 and resp exists; OPS-LANE-WAKEUP v15 read
+00:34:29 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0033 --side ravi --claim
+00:34:50 step 2 EXIT 3 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none|ESCALATION resp-debt TestB debt=5 oldest 20261218-1603: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps|NONE claimable.|
+00:35:03 step 3 RUN grep lifecycle census plans/job_instances/*.md
+00:35:03 step 3 EXIT 0 census above
+00:35:03 DECIDE picked none true exit3; check owed reviews from census; route mint+resp-debt, never hand-pick, repeated asks re-printed not re-minted
+00:35:41 step 4 RUN python3 plans/context/jobcommit.py TLDR-B0033 "TestB 0033 picked none exit3" --files plans/hq/lane_wakeup/TestB/20261219-0033.md plans/hq/lane_wakeup/TestB/20261219-0033.session.log --author ravi
+00:35:42 step 4 EXIT 0 queued TLDR-B0033 (see stdout)
