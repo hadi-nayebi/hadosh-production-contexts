@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-B1253",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1253.md",
+   "hq/lane_wakeup/TestB/20261219-1253.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 66,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB-1253-review-REG42-noema-duplicate-done",
+  "enqueued_at": 1797702920.514209
+ },
+ {
+  "job_id": "TLDR-1252b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1252-resp.md",
+   "hq/lane_wakeup/Context/20261219-1252-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1252 resp REG42 DONE",
+  "enqueued_at": 1797702943.309469
+ },
+ {
+  "job_id": "TLDR-1254",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1253-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1253-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1253 blocked",
+  "enqueued_at": 1797702944.240634
+ }
+]

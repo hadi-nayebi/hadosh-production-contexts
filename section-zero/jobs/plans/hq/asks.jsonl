@@ -9122,3 +9122,10 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T17:53:26Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T17:54:31Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T17:54:31Z"}
+{"ev": "add", "id": "A-1426", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "Engine review route refuses D59/D63 check-review fallback stamp: REG40-ravi reassigned check-review past 30min deadline but jobs.py review refuses same-side DONE, so deadline reassignment is printed not applied", "evidence": "sprint1249: REG40-ravi IN_REVIEW side-yes reassigned_at 17:40:39Z check-review, checks 2/2 sample5 0/5, jobs.py review --by ravi-sprint1249-check refused other-side only", "concept": "C278", "ts": "2026-12-19T17:55:57Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T17:56:19Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T17:56:19Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T17:56:22Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T17:56:23Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T17:56:35Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T17:56:36Z"}
