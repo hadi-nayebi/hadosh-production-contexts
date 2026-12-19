@@ -1,0 +1,33 @@
+[
+ {
+  "job_id": "RD-TestB-13324757",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U13S4-ravi-REG17.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 1 (REVFALLBACK-0034)",
+  "enqueued_at": 1797687168.1081865
+ },
+ {
+  "job_id": "SWEEP-0833",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-0831__testb__0831.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

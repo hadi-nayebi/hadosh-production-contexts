@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U13S4-ravi-REG17
 type_version: 20
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG17 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-13
   S4 panels P9,P10 (beats B103.8,B103.9, no consolidations) from DONE PDF-SEG-CONTEXT-U13S4-ravi-PROD and DONE PDF-SEGMENT-U13-ravi-PROD; no SEG-DRAFT test or regression round has ever run on unit-13 S4
@@ -227,9 +227,25 @@ history:
 - 2026-12-19T12:59:48+00:00 CLAIMABLE->CLAIMED by TestB-0758
 - 2026-12-19T13:01:46+00:00 CLAIMED->RUNNING
 - 2026-12-19T13:01:46+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U13S4-ravi-REG17/draft.json
+- 2026-12-19T13:03:31+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- '2026-12-19T13:32:47+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-19T13:01:46+00:00, age 31m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-19T13:19:48+00:00'
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U13S4-ravi-REG17/draft.json
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: TestB 0758 checks 5/5
+  at: '2026-12-19T13:03:31+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-19T13:03:31+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-19T13:01:46+00:00, age 31m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-19T13:32:47+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
