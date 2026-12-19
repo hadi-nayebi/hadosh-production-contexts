@@ -1,0 +1,10 @@
+session_id: testb-worker-20261219-0731-e0c16a1c
+07:31:53 step 1 RUN git fetch + asks seen/open/lens + prev report read
+07:32:10 step 1 EXIT 0 fetch128 shallow-changed; asks seen0 open259 lens-communication; prev0728 picked-none resp present
+07:32:10 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0731 --side ravi --claim
+07:32:40 step 2 EXIT 4 NONE claimable; 1 noema side-skip, 2 ravi own-side SUBMITTED skip; resp-debt7
+07:32:40 step 3 RUN scan instances CLAIMABLE/IN_REVIEW/SUBMITTED/PENDING + asks open count
+07:33:00 step 3 EXIT 0 CLAIMABLE1 noema, IN_REVIEW2 ravi, SUBMITTED1 noema REG28, PENDING1 noema; asks259
+07:33:00 step 4 DECIDE picked none exit4; reuse repeated A-37, no new ask; lens truth = picker SUBMITTED label for IN_REVIEW (A-70)
+07:33:00 step 5 RUN write TLDR + jobcommit TLDR-B0731
+07:33:00 step 5 EXIT 0 TLDR written

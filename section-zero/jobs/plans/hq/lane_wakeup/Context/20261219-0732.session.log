@@ -1,0 +1,18 @@
+session_id: context-worker-20261219-0732
+07:32:32 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py; mkdir -p plans/hq/lane_wakeup/Context
+07:32:32 step 1 EXIT 0 type v15 and picker present
+07:32:36 step 2 RUN head OPS-LANE-WAKEUP.md; cat 20261219-0729.md and resp
+07:32:36 step 2 EXIT 0 v15, previous 0729 paired picked-none
+07:32:39 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:32:43 step 3 EXIT 0 fresh fetch muse/sz-jobs
+07:32:49 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open --job sz-ctx-lane-tldr; lens --job sz-ctx-lane-tldr --next
+07:32:55 step 4 EXIT 0 asks open 162 lens growth
+07:32:59 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0732 --side ravi --claim
+07:33:10 step 5 EXIT 4 NONE claimable SKIPPED 4 (2 noema side, 2 ravi IN_REVIEW wording SUBMITTED)
+07:33:10 step 6 RUN census active instances front matter
+07:33:10 step 6 EXIT 0 census done
+07:33:17 step 7 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R,PDF-SEG-IMAGE-U13S7-noema-REG13,PDF-SEG-IMAGE-U13S7-ravi-REG13,PDF-SEG-DRAFT-U13S7-noema-REG16
+07:33:34 step 7 EXIT 0 audit REG15-R flagged unchanged, REG13 pair p0 clean, noema REG16 p2 clean
+07:33:34 DECIDE picked none exit4; no ravi CLAIMABLE, ravi copies IN_REVIEW owed noema xrev, noema REG28 SUBMITTED owed noema side_review, noema REG16 CLAIMABLE her side, REG13 pair PENDING p0 clean critique owed, REG15-R flagged fix first; reprint existing asks A-1279 A-1288, no duplicate ask
+07:33:50 step 8 RUN write TLDR 20261219-0732.md and jobcommit TLDR-0732 --files TLDR session.log asks.jsonl
+07:33:56 step 8 EXIT 0 TLDR written, jobcommit TLDR-0732 queued
