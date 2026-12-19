@@ -1,0 +1,17 @@
+session_id: prod-worker-20261219-0528-c41a9e07
+05:28:24 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py && mkdir -p plans/hq/lane_wakeup/Production ~/workspace/scratch
+05:28:24 step 1 EXIT 0 stamp 20261219-0528, type and picker present
+05:28:47 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md + plans/AGENTS.md + plans/job_types/AGENTS.md; ls -t plans/hq/lane_wakeup/Production/ | head -20; cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 FETCH_HEAD
+05:28:47 step 2 EXIT 0 fetch exit 0 FETCH_HEAD a3a7381305c8 batch 05:27:57; previous wake 0524 has resp
+05:29:00 step 3 RUN cat plans/hq/lane_wakeup/Production/20261219-0524.md and 20261219-0524-resp.md
+05:29:00 step 3 EXIT 0 previous picked none exit 4 caught up DONE267/HELD37 resp-debt 4, resp exit: none
+DECIDE run asks seen/open/lens then lane_wake --claim production ravi; picked-none only if no reviews owed either
+05:29:10 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; asks.py open --job sz-prod-lane-tldr; asks.py lens --job sz-prod-lane-tldr --next
+05:29:10 step 4 EXIT 0 seen ok; open 195 lines all REPEATED A-123..A-1228; lens production
+05:29:20 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0528 --side ravi --run-kind production --claim
+05:29:25 step 5 EXIT 4 NONE claimable; SKIPPED PDF-LEGIBILITY-U8-noema-R53 side noema != ravi; ESCALATION resp-debt debt=4 oldest 20261218-0110; Review instead (non-maker): PDF-FRESH-CHECK-U8-noema-R40
+05:29:35 step 6 RUN census plans/job_instances front matter + inspect PDF-FRESH-CHECK-U8-noema-R40 + unit-08 STATUS.json
+05:29:35 step 6 EXIT 0 production DONE267 HELD37 CLAIMABLE0 SUBMITTED0; R40 IN_REVIEW test side noema claimed Context-0520; U8 v18 complete unscored scorer running updated 2026-12-19T10:28:11Z
+05:29:44 step 7 RUN grep REG19/REG20 instance lifecycles
+05:29:44 step 7 EXIT 0 REG19 noema PENDING (ravi pass2 owed), REG20 pair PENDING (noema pass2, C54/A-1228)
+DECIDE picked none caught up, not mint fault; cross-review R40 + REG19 pass2 go in actions for PART B agent; no new ask, existing A-949/A-707/A-1007/A-1228 carry

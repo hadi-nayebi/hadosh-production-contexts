@@ -1,0 +1,16 @@
+session_id: TestB-worker-20261219-0528-c04ff247
+05:29:20 step 1 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+05:29:20 step 1 EXIT 0 seen 
+05:29:20 step 2 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+05:29:21 step 2 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+05:29:21 step 3 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+05:29:21 step 3 EXIT 0 production 
+05:29:21 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0528 --side ravi --claim
+05:29:31 step 4 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt TestB debt=6 oldest 20261218-1603: builder pick NOT blocked (OPS-LANE-
+05:29:39 step 5 RUN grep lifecycle SUBMITTED/IN_REVIEW/PENDING scan plans/job_instances
+05:29:39 step 5 EXIT 0 scan done
+05:29:56 step 6 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what ... --evidence ...
+05:29:57 step 6 EXIT 0 ask added
+05:30:16 DECIDE picked none exit4, TLDR MINIMAL, ask A-1234
+05:30:16 step 7 RUN jobcommit TLDR-B0528
+05:30:16 step 7 EXIT 0 jobcommit queued
