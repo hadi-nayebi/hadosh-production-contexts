@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-B1104",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1104.md",
+   "hq/lane_wakeup/TestB/20261219-1104.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1104 picked none exit3 starved, A-1388",
+  "enqueued_at": 1797696389.7621148
+ },
+ {
+  "job_id": "MANIFESTO-1106",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/manifesto-20261219-1105__manifesto__1105.md",
+   "jobs/ctx/MANIFESTO-1106.md",
+   "manifesto/20261219-11.md"
+  ],
+  "deletes": [],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 11:00 streams xrev cleared pre-deadline ask A-1386",
+  "enqueued_at": 1797696421.7937164
+ },
+ {
+  "job_id": "TLDR-1105",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1104-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1104-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1104 accept",
+  "enqueued_at": 1797696422.1948607
+ }
+]

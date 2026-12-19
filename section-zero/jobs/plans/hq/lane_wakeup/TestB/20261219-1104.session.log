@@ -1,0 +1,17 @@
+session_id: worker-TestB-20261219-1104-a2bd044e
+11:05:04 step 0 DECIDE stamp 20261219-1104 scheduled; read OPS-LANE-WAKEUP v15 + prev TLDR 1101 picked-none resp-debt 8, 1058 review
+11:05:10 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+11:05:12 step 1 EXIT 0 fresh head 940b61ad51
+11:05:12 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1104 --side ravi --claim
+11:05:20 step 2 EXIT 3 NONE claimable resp-debt 9 oldest 20261218-1603
+11:05:20 step 3 RUN grep -l ^lifecycle:.IN_REVIEW plans/job_instances/*.md; grep -l ^lifecycle:.SUBMITTED plans/job_instances/*.md; grep -l ^lifecycle:.CLAIMABLE plans/job_instances/*.md | head
+11:05:35 step 3 EXIT 0 lifecycles DONE857 HELD40 no CLAIMABLE/SUBMITTED/IN_REVIEW; REG37/REG38 ravi+noema DONE
+11:05:35 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+11:05:40 step 5 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+11:05:45 step 5 EXIT 0 304 open oldest A-37 age 897 runs/3836m
+11:05:45 step 6 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+11:05:50 step 6 EXIT 0 lens allocation
+11:05:50 step 7 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what "Mint claimable ravi-side test work for TestB: lane_wake exit3 NONE claimable 1104, queue 0 CLAIMABLE/SUBMITTED/IN_REVIEW, REG37/REG38 DONE both sides" --evidence "TestB 1104 lane_wake exit3, resp-debt 9 oldest 20261218-1603, fresh head 940b61ad51"
+11:06:15 step 7 EXIT 0 A-1388
+11:06:15 step 8 DECIDE picked none exit3 mint fault not lane-map: queue empty; TLDR critiqued twice (bound lines once, none/none stamps, 1/1, queued id; streams/reviews 0)
+11:06:15 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1104 "TestB wakeup 1104 picked none exit3 starved, A-1388" --files plans/hq/lane_wakeup/TestB/20261219-1104.md plans/hq/lane_wakeup/TestB/20261219-1104.session.log plans/hq/asks.jsonl --author ravi
