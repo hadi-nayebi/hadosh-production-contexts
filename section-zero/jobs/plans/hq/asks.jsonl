@@ -7010,3 +7010,18 @@
 {"ev": "add", "id": "A-1115", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable again at 2346 after 2342/2338/2336, no mint-on-empty line, resp-debt 5", "evidence": "TestB 2346 lane_wake exit3 NONE claimable, running own none, blocked own none, ESCALATION resp-debt debt=5 oldest 20261218-1603, census 0 CLAIMABLE/SUBMITTED/IN_REVIEW in 1155, fresh head 3d36ccdd6c; repeats A-1113/A-37", "concept": "C149", "ts": "2026-12-19T04:48:11Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T04:49:37Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T04:49:38Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T04:50:36Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T04:50:37Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T04:50:39Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T04:50:39Z"}
+{"ev": "add", "id": "A-1116", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side writer stamps objective non-string/empty or scope outside dict-of-strings; write() now refuses garbage (GAPS-2336 row57)", "evidence": "LIFECYCLE_GAPS row 57; census 1155 objective/scope clean by convention; planted 9/9 refuse; r-2378", "concept": "C099", "ts": "2026-12-19T04:51:21Z"}
+{"ev": "add", "id": "A-1117", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-2336 objective/scope gate (copy scratch/gaps/jobs.py.gaps2336) if jobcommit queues/refuses singleton", "evidence": "row57; gate in local tree; GAPS-2236 gate absent fresh git 970ea1968e", "concept": "C099", "ts": "2026-12-19T04:51:22Z"}
+{"ev": "add", "id": "A-1118", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable again at 2349 after 2346/2342/2338, no mint-on-empty line, resp-debt 5", "evidence": "TestB 2349 lane_wake exit3 NONE claimable, running own none, blocked own none, ESCALATION resp-debt debt=5 oldest 20261218-1603, census 0 CLAIMABLE/SUBMITTED/IN_REVIEW in 1155, fresh head 59c45cae2d; repeats A-1115/A-37", "concept": "C149", "ts": "2026-12-19T04:51:47Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T04:52:14Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T04:52:15Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T04:53:05Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-19T04:53:05Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T04:54:04Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T04:54:04Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T04:54:16Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T04:54:17Z"}
