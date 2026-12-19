@@ -91,6 +91,12 @@ def stamp(iid, by, verdict, evidence):
         raise SystemExit(f"side-review {iid} refused: {by} is the OTHER side — that stamp is the cross-review (jobs.py review), not a side_review")
     if not isinstance(evidence, str) or len(evidence.strip()) < 10:
         raise SystemExit("side-review needs --evidence naming what was checked")
+    if verdict == "yes" and re.search(r"(PANEL|SEG)-IMAGE", str(fm.get("type_id") or "")) and "forbidden" not in evidence.lower():
+        # n-3120/r-2469: provenance sampling cannot catch a composition trait
+        # (readable-icon tiles passed side review, rejected cross). Image yes
+        # evidence must carry the brief's forbidden traits as a checklist line:
+        # trait named, looked for, absent/present.
+        raise SystemExit(f"side-review {iid} refused: image-type yes evidence must name the brief forbidden traits checked (forbidden: <trait> absent/present)")
     if not isinstance(fm.get("side_reviews", []), list):
         raise SystemExit(f"side-review {iid} refused: side_reviews is not a list — repair the instance, do not overwrite its trail")
     if verdict == "no":
@@ -192,7 +198,7 @@ def selftest():
     old = jobs.INST; jobs.INST = d
     try:
         def mk(iid, **kw):
-            fm = {"instance_id": iid, "type_id": "T-FIXTURE", "lifecycle": "SUBMITTED", "run_kind": "test", "side": "noema" if "-noema-" in iid else "pool" if "-pool-" in iid else "ravi", "claimed_by": "Context-1800",  # GAPS-1036 fixture ownership mark
+            fm = {"instance_id": iid, "type_id": "T-FIXTURE", "lifecycle": "SUBMITTED", "run_kind": "test", "side": "noema" if "-noema-" in iid else "pool" if "-pool-" in iid else "ravi", "claimed_by": "Context-1800", "maker_run": "Context-1800",  # GAPS-1036 fixture ownership mark
                   "done_at": "2026-12-16T23:00:00+00:00", "seal_output": "x", "history": []}  # GAPS-0536: SUBMITTED seal mark
             fm.update(kw)
             if os.path.exists(jobs.inst_path(iid)): os.remove(jobs.inst_path(iid))  # fixture reset, not a lifecycle move (GAPS-0136)
@@ -210,6 +216,11 @@ def selftest():
             mk("T-B-ravi-R1")
             try: stamp("T-B-ravi-R1", kw.get("by", "Context-agent"), "yes", kw.get("evidence", "reran checks ok")); raise AssertionError(bad)
             except SystemExit: ok += 1  # maker / empty evidence refused
+        mk("T-IMG-noema-R1", type_id="PDF-PANEL-IMAGE")
+        try: stamp("T-IMG-noema-R1", "Context-agent", "yes", "reran checks, composition kept"); raise AssertionError("forbidden-gate")
+        except SystemExit: ok += 1  # image yes without forbidden-trait line refused (n-3120)
+        stamp("T-IMG-noema-R1", "Context-agent", "yes", "reran checks; forbidden: readable-icon tiles absent, plain dials kept")
+        fm, _ = jobs.read(jobs.inst_path("T-IMG-noema-R1")); assert fm["lifecycle"] == "IN_REVIEW"; ok += 1  # with trait line passes
         mk("T-P-pool-PROD", run_kind="production")
         try: stamp("T-P-pool-PROD", "Production-agent", "yes", "reran checks ok"); raise AssertionError("prod")
         except SystemExit: ok += 1  # production refused (seal path is jobs.review)

@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U13S7-noema-REG16
 type_version: 20
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG16 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-13
   S7 panels P15,P16 (beats B104.4,B104.5, no consolidations) from DONE PDF-SEG-CONTEXT-U13S7-ravi-PROD and PDF-SEGMENT-U13-ravi-PROD; no SEG-DRAFT test or regression round has ever run on unit-13 S7 (earlier
@@ -221,6 +221,16 @@ history:
 - 2026-12-19T12:34:56+00:00 CLAIMABLE->CLAIMED by Forward-0733
 - 2026-12-19T12:36:12+00:00 CLAIMED->RUNNING
 - 2026-12-19T12:36:12+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U13S7-noema-REG16/draft.json
+- 2026-12-19T12:42:13+00:00 SUBMITTED->IN_REVIEW side-review yes noema-antistall0738
+side_review:
+  by: noema-antistall0738
+  verdict: 'yes'
+  evidence: '0738 side-review head 9d1cb631: draft.json P15/B104.4 P16/B104.5 exact vs segments.json S7 (5f9da1b0) no consolidations; purpose verbatim in context pack cf7b5a4c and carried at brief start both panels; all 4 balloons verbatim in locked transcript 488d3f02, max 2/panel; axis_labels twelve thousand dimensions both, five-thousand-years line intact never swapped; panel_brief free of balloon/lettering/chat-window wording; brief+prompt files present, prompt carries exact no-text line; submit instance+result present; 0/5 sampled wrong; reviewer != maker Forward-0733'
+  at: '2026-12-19T12:42:13+00:00'
+side_reviews:
+- by: noema-antistall0738
+  verdict: 'yes'
+  at: '2026-12-19T12:42:13+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
