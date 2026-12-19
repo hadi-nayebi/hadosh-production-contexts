@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U7S2-noema-REG21
 type_version: 20
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG21 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S2 panels P3,P4 beats B068,B068.1 from DONE PDF-SEG-CONTEXT-U7S2-ravi-REG41 context pack (same pack both sides) and DONE PDF-SEGMENT-U7-pool-PROD segments.json. Why this fill: REG20 covered unit-06 S4
@@ -207,9 +207,16 @@ critique:
   verdict: clean
   note: 'TestB 1607 pass1: mint_critique audit p0 clean (C1-C11 inputs exist+pass, same input both sides, distinct objective, exact held_on empty, priority 10, PDF focus, type v20 current); read objective/sources/depends_on PDF-SEG-CONTEXT-U7S2-ravi-REG41 DONE, panels P3/P4 beats B068/B068.1, partner ravi REG21 PENDING same input; can run once approved, teaches v20 regression on new segment'
   side: ravi
+- pass: 2
+  by: Noema-main-wake1613
+  at: '2026-12-19T21:19:48+00:00'
+  verdict: clean
+  note: 'pass2 noema clean: sources pin-match tree (REG41 pack 054972ce DONE, segments 8f82a9dd, transcript b7665d70, standards 02ed877b), pair input_sha 06568a95 + skill_sha ebec009f identical, panels P3/P4 beats B068/B068.1, held_on empty, targets side-disjoint; flip CLAIMABLE'
+  side: noema
 minted_by: ravi
 history:
 - 2026-12-19T21:08:58+00:00 PLANNED->PENDING minted
+- 2026-12-19T21:19:48+00:00 PENDING->CLAIMABLE inputs ready pass2 clean (Noema wake1613, n-3209)
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
