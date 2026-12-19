@@ -1,0 +1,25 @@
+session_id: testb-worker-202612191747-3e37bf70
+17:48:03 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+17:48:12 step 1 EXIT 0 
+17:48:12 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+17:48:13 step 2 EXIT 0 seen
+17:48:14 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+17:48:14 step 3 EXIT 0 A-1499 MINT · Fix ASSET-ADOPT R13 mint fills before release: registry sha drift, minted_by/writer None, role storyboard-pdf breaks claim routing, pair objective
+17:48:15 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+17:48:15 step 4 EXIT 0 truth
+17:48:27 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1747 --side ravi --claim
+17:49:32 step 5 EXIT 0 WORKER: do NOT stamp. Read the deliverables against the type's steps and the pinned input, rerun its deliverable checks, and write findings (each with its comma
+17:51:10 step 6 RUN python3 -c 
+import yaml,subprocess
+t=open('plans/job_instances/PDF-SEG-DRAFT-U8S2-noema-REG50.md').read()
+fm=yaml.safe_load(t.split('---')[1])
+for i,d in enumerate(fm['deliverables']):
+    p=subprocess.run(d['check'],shell=True,capture_output=True,text=True)
+    print(i,d['kind'],'exit',p.returncode,(p.stdout+p.stderr).strip()[:200])
+
+17:51:11 step 6 EXIT 0 4 hq_note exit 0 note: PASS
+17:52:04 step 7 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+17:52:16 step 7 EXIT 0 
+17:53:24 DECIDE cross-review fallback pick: worker reviews, does not stamp; Part B stamps jobs.py review --by ravi-testb-agent
+17:54:12 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1747 TestB 1747 cross-review PDF-SEG-DRAFT-U8S2-noema-REG50 checks 5/5 verdict yes for Part B stamp --files plans/hq/lane_wakeup/TestB/20261219-1747.md plans/hq/lane_wakeup/TestB/20261219-1747.session.log --author ravi
+17:54:21 step 8 EXIT 0 2026-12-19 17:54:21 QUEUED TLDR-B1747 catalog/done (rowless): TestB 1747 cross-review PDF-SEG-DRAFT-U8S2-noema-REG50 checks 5/5 verdict yes for Part B stamp (2 

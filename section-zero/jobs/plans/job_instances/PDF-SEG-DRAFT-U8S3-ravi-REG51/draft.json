@@ -1,0 +1,88 @@
+{
+ "panels": [
+  {
+   "panel_id": "P7",
+   "beat_ids": [
+    "B080"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P7",
+     "text": "Some neighborhoods up here, we can already read."
+    }
+   ],
+   "effect": "The view descends toward the dotted curved surface and a few nearby neighborhoods resolve into small tilted local maps with clustered points and short straight arrows",
+   "purpose": "descend toward the surface; familiar local maps resolve",
+   "panel_brief": "Single full-frame generated image, one continuous scene, no sub-panels, no collage: in a dark computer-space void the camera descends low over a huge curved hypersphere surface dotted with bright points; the nearest neighborhoods resolve into a few small tilted local maps, each a cluster of points joined by short straight arrows, while farther neighborhoods stay as plain dots. Purpose: descend toward the surface; familiar local maps resolve. Flat ink comic illustration, deep black-blue void, cream and warm amber light, no glossy 3D render, no photograph.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG51/briefs/P7.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG51/briefs/P7.prompt.txt"
+  },
+  {
+   "panel_id": "P8",
+   "beat_ids": [
+    "B080.1"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P8",
+     "text": "In one, a small step takes man to woman."
+    },
+    {
+     "panel_id": "P8",
+     "text": "Far across the sphere, brother to sister. Somewhere else, king to queen."
+    }
+   ],
+   "effect": "Three far-apart neighborhoods on the curved surface each light one identical short step arrow between a pair of small figures, the nearest pair a man and a woman, a distant pair a brother and sister, a third pair a crowned king and queen",
+   "purpose": "fly-over, each map appears as named, its step lights",
+   "panel_brief": "Single full-frame generated image, one continuous scene, no sub-panels, no collage: a low fly-over across the huge curved hypersphere surface in a dark computer-space void; three far-apart neighborhoods stand out as small tilted local maps, each holding a pair of tiny figures joined by one short glowing step arrow of the same length and tilt, the nearest pair a man and a woman, a distant pair a brother and sister, a third pair a crowned king and queen. Purpose: fly-over, each map appears as named, its step lights. Flat ink comic illustration, deep black-blue void, cream and warm amber light, no glossy 3D render, no photograph.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG51/briefs/P8.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG51/briefs/P8.prompt.txt"
+  },
+  {
+   "panel_id": "P9",
+   "beat_ids": [
+    "B082.1"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P9",
+     "text": "Different places, the same step."
+    },
+    {
+     "panel_id": "P9",
+     "text": "Each one points toward the idea of gender."
+    }
+   ],
+   "effect": "The three identical short step arrows lift off their separate local maps and line up side by side in mid-air, all parallel and pointing the same way above the curved surface",
+   "purpose": "the three steps lift off their maps and line up parallel",
+   "panel_brief": "Single full-frame generated image, one continuous scene, no sub-panels, no collage: above the curved hypersphere surface in a dark computer-space void, three identical short glowing step arrows have lifted off three separate small local maps below and hang in a row in mid-air, side by side, exactly parallel, all pointing the same way. Purpose: the three steps lift off their maps and line up parallel. Flat ink comic illustration, deep black-blue void, cream and warm amber light, no glossy 3D render, no photograph.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG51/briefs/P9.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG51/briefs/P9.prompt.txt"
+  },
+  {
+   "panel_id": "P10",
+   "beat_ids": [
+    "B082.2"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P10",
+     "text": "Other steps repeat too."
+    },
+    {
+     "panel_id": "P10",
+     "text": "Boat to boats, house to houses: one direction, toward plurality."
+    }
+   ],
+   "effect": "The view glides across the surface to a local map where one small boat steps toward several boats, then to a neighboring map where one small house steps toward several houses, the step arrow in both pointing the same way",
+   "purpose": "glide to the boat map, then the house map; same arrow in both",
+   "panel_brief": "Single full-frame generated image, one continuous scene, no sub-panels, no collage: a low glide across the curved hypersphere surface in a dark computer-space void past two neighboring small local maps; on the first, one small boat sits at the tail of a short glowing step arrow pointing toward several boats, and on the second, one small house sits at the tail of an identical step arrow pointing the same way toward several houses. Purpose: glide to the boat map, then the house map; same arrow in both. Flat ink comic illustration, deep black-blue void, cream and warm amber light, no glossy 3D render, no photograph.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG51/briefs/P10.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG51/briefs/P10.prompt.txt"
+  }
+ ]
+}

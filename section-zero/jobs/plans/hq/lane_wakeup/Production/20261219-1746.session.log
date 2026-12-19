@@ -1,0 +1,14 @@
+session_id: prod-a64c1b0b5d79
+17:46:28 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md
+17:46:28 step 1 EXIT 0 type file present, read v15
+17:47:00 step 2 RUN read previous wake 20261219-1742.md and resp
+17:47:00 step 2 EXIT 0 previous picked none, resp present, resp-debt 6 noted
+17:47:30 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+17:47:42 step 3 EXIT 0 FETCH_HEAD 11476c1c9754, later head 9a67bcea0780
+17:47:45 step 4 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+17:47:50 step 4 EXIT 0 24 open all REPEATED oldest A-135 age 944 newest A-1495; lens production
+17:48:20 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1746 --side ravi --run-kind production --claim
+17:49:16 step 5 EXIT 3 NONE claimable; Review instead (non-maker): PDF-SEG-DRAFT-U8S2-noema-REG50; ESCALATION resp-debt debt=6 oldest 20261218-0110
+17:49:20 step 6 RUN raw census plans/job_instances + grep REG50/REG51 + git show FETCH_HEAD REG50
+17:51:03 step 6 EXIT 0 production DONE267 HELD37 CLAIMABLE0 SUBMITTED0; REG50 local IN_REVIEW claimed Context-1741, git SUBMITTED; REG51 pair PENDING critique []
+DECIDE picked none is caught-up, not mint fault; review owed is REG50 cross-review for PART B, worker does not stamp
