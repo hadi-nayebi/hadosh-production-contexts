@@ -572,6 +572,31 @@ def _live_lanes(side):
         return None
     return {name for name, live in flags if live == "true"}
 
+# C70 deliverable-check shell-parse (sprint0519; Noema n-3094/n-3095):
+# PDF-SEG-DRAFT v19 check 2 (balloons_effects_briefs) carried an apostrophe
+# in panel'?s? inside a single-quoted python3 -c, so bash -n exited 2 on
+# BOTH REG11 copies -- noema BLOCKED honestly, ravi sealed SUBMITTED past
+# it. No critique check ever shell-parsed a minted deliverable check, so
+# pass 1 + pass 2 approved a check no worker could run verbatim. Every
+# minted (filled) deliverable check on a live round (open, claimed,
+# submitted or in review -- the ravi REG11 copy sealed IN_REVIEW past it,
+# so review must see the flag), test or production, must parse under
+# bash -n; an unfilled <placeholder> fails parse too and is the same
+# class of mint defect. Done/dead rounds exempt (history).
+_BASH_N_CACHE = {}
+def shell_parse_error(check):
+    """'' when `check` shell-parses under bash -n, else the first error line."""
+    if check not in _BASH_N_CACHE:
+        try:
+            r = subprocess.run(["bash", "-n"], input=check, text=True,
+                               capture_output=True, timeout=10)
+            err = "" if r.returncode == 0 else \
+                f"bash -n exit {r.returncode}: {(r.stderr.strip().splitlines() or [''])[0][:160]}"
+        except Exception as e:   # fail closed: unparseable-by-us is not clean
+            err = f"bash -n could not run: {type(e).__name__}: {e}"
+        _BASH_N_CACHE[check] = err
+    return _BASH_N_CACHE[check]
+
 def audit(iid, fm, cache, tv):
     """Deterministic critique checks.  Each finding = (code, text, fix_hint)."""
     f = []
@@ -2208,6 +2233,21 @@ def audit(iid, fm, cache, tv):
                 if not any(_pin.startswith(_tok) for _pin in _pins69):
                     f.append(("C69", f"{_k69} names sha {_tok[:12]} matching no pin in this instance (pdf binding {_bind69[:12]}; stale clone-fill descriptive sha)",
                               "delete both copies; remint with descriptive sha fields on the pdf_sha256/record binding, never hand-repair"))
+    # C70 deliverable-check shell-parse (sprint0519, n-3094/n-3095 REG11):
+    # see shell_parse_error above. Live rounds (open through in-review),
+    # test and production alike (the two pool-PROD copies carry the same
+    # broken check 2; ravi REG11 is IN_REVIEW sealed past it).
+    if lc in OPEN | {"CLAIMED", "RUNNING", "SUBMITTED", "SEALED", "IN_REVIEW"}:
+        for _d70 in fm.get("deliverables") or []:
+            if not isinstance(_d70, dict):
+                continue
+            _chk70 = str(_d70.get("check") or "")
+            if not _chk70.strip():
+                continue   # C24 owns missing/empty deliverable checks
+            _err70 = shell_parse_error(_chk70)
+            if _err70:
+                f.append(("C70", f"deliverable {_d70.get('kind')} check does not shell-parse ({_err70})",
+                          "delete both copies; fix the type check quoting, bump version, remint -- never hand-repair the instance check"))
     out = []
     for x in f:
         if x not in out:
@@ -4226,6 +4266,22 @@ def selftest():
     chk("C69 descriptive input_sha prefix clean", not _c69({"input_space": "input 76acc9d6a310 pdf 4f73984b8596"}))
     chk("C69 no binding left to pin checks", not _c69({"pdf_sha256": "", "input_space": "pdf a12ae3e80000"}))
     chk("C69 closed round exempt", not _c69({"lifecycle": "DONE", "input_space": "pdf a12ae3e80000"}))
+    # C70 plants (sprint0519, n-3094/n-3095): the exact v19 REG11 ravi
+    # check-2 string must refuse; the v20 \x27-escaped string must parse;
+    # production open rounds are gated too, closed rounds exempt.
+    _old70 = 'jq -e --argjson max 2 --argjson maxp 3 --arg bd plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG11/briefs \'(.panels|length)>0 and (.panels|length)<=$maxp and (([.panels[].panel_id]|length)==([.panels[].panel_id]|unique|length)) and ([.panels[]|select((.panel_id|type)!="string" or (.panel_id|length)==0 or (.balloons|type)!="array" or (.balloons|length)>$max or (.effect|type)!="string" or (.effect|length)==0 or (.panel_brief|type)!="string" or (.panel_brief|length)==0 or (.panel_brief|ascii_downcase|contains("balloon")) or (.panel_brief|ascii_downcase|contains("lettering")) or (.panel_brief|ascii_downcase|test("chat window|speech bubble|dialogue bubble")) or (.axis_labels|type)!="array" or ([.axis_labels[]|select((type!="string") or (length==0))]|length>0) or ((.axis_labels|length)!=([.axis_labels[]]|unique|length)) or (((.panel_brief+" "+.effect)|ascii_downcase|test("(^|[^a-z])(ax(i|e)s|scale|scales|spread|dimension|dimensions)([^a-z]|$)")) and (.axis_labels|length)==0) or (.purpose|type)!="string" or (.purpose|length)==0 or .brief_file!=($bd+"/"+.panel_id+".txt") or .prompt_file!=($bd+"/"+.panel_id+".prompt.txt"))]|length==0) and ([.panels[]|.panel_id as $pid|.balloons[]|select((type!="object") or (.panel_id!=$pid) or ((.text|type)!="string") or ((.text|length)==0))]|length==0) and ([.panels[]|select(. as $p|(($p.panel_brief|contains($p.purpose))|not))]|length==0)\' plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG11/draft.json && python3 -c \'import json,sys,re; pack=open("plans/job_instances/PDF-SEG-CONTEXT-U11S1-ravi-PROD/context_pack.md").read(); d=json.load(open("plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG11/draft.json")); trig=lambda p: bool(re.search(r"(^|[^a-z])same +([a-z]+ +){0,2}(map|axes|axis|chart|graph|plot)([^a-z]|$)|(^|[^a-z])same point on the (map|chart|graph|plot)([^a-z]|$)|(^|[^a-z])(continuation|continuing|established)([^a-z]|$)[^.]{0,30}[^a-z](map|axes|axis|chart|graph|plot)([^a-z]|$)|(^|[^a-z])(map|axes|axis|chart|graph|plot)([^a-z]|$)[^.]{0,30}[^a-z](continuation|continuing|returns|again)([^a-z]|$)|(^|[^a-z])previous panel\'?s? +([a-z]+ +){0,2}(map|axes|axis|chart|graph|plot)([^a-z]|$)",(p["panel_brief"]+" "+p["effect"]).lower())); sys.exit(0 if d["panels"] and all(p["purpose"] in pack for p in d["panels"]) and all(l in pack or l in open("plans/context/units/unit-11/TRANSCRIPT_LOCKED.md").read() for p in d["panels"] for l in p["axis_labels"]) and all(not trig(p) or (len(p["axis_labels"])>0 and (i==0 or p["axis_labels"]==d["panels"][i-1]["axis_labels"])) for i,p in enumerate(d["panels"])) else 1)\''
+    _new70 = _old70.replace("previous panel'?s? +", r"previous panel(\x27s|s)? +")
+    def _c70(chk, **over):
+        _fm = {"type_id": "PDF-SEG-DRAFT", "lifecycle": "CLAIMABLE", "run_kind": "test",
+               "deliverables": [{"kind": "balloons_effects_briefs", "check": chk}]}
+        _fm.update(over)
+        return any(c == "C70" for c, *_ in audit("PDF-SEG-DRAFT-U11S1-ravi-REG11", _fm, {}, {}))
+    chk("C70 exact v19 REG11 check-2 string flagged (bash -n exit 2)", _c70(_old70))
+    chk("C70 v20 x27-escaped check-2 string clean", not _c70(_new70))
+    chk("C70 production open round gated too", _c70(_old70, run_kind="production"))
+    chk("C70 closed round exempt", not _c70(_old70, lifecycle="DONE"))
+    chk("C70 in-review sealed-past-it copy flagged", _c70(_old70, lifecycle="IN_REVIEW"))
+    chk("C70 unfilled placeholder check flagged", _c70("test $(git hash-object <transcript>) = <transcript_sha>"))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 

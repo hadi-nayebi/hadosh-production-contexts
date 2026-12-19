@@ -35,7 +35,7 @@ def render(s):
     for d in s['deliv']:
         assert d.get('check'), f"{s['id']}: deliverable without a proof command"
     fm=[f"type_id: {s['id']}",f"title: {q(s['title'])}",f"group: {s['group']}",f"subgroup: {s['sub']}",
-        f"version: {s.get('version',1)}","status: draft-for-review",f"kind: {s.get('kind','atomic')}",f"children: {q(s.get('children',[]))}",
+        f"version: {s.get('version',1)}"]+([f"style_examples: {str(s['style_examples']).lower()}  # C164/D32: inj_style approved+contrast+bad examples at pickup, style_sha pinned at claim"] if 'style_examples' in s else [])+["status: draft-for-review"]+([f"graduated_version: {s['graduated_version']}",f"graduated_at: {q(s['graduated_at'])}"] if s.get('graduated_version') else [])+[f"kind: {s.get('kind','atomic')}",f"children: {q(s.get('children',[]))}",
         f"owner: {s.get('owner','lane')}"]+([f"role: {s['role']}"] if s.get('role') else [])+\
        [f"default_lane: {s.get('lane','builder')}",f"side_chats: {q(s.get('chats',[s.get('lane','builder')]))}",
         f"filter_tags: {q(s['tags'])}",f"ready_when: {q(s['ready'])}",
@@ -48,12 +48,12 @@ def render(s):
         f"info_flow: {q(s['flow'])}",f"compartment: {s['comp']}"+(f"\nab_role: {s['ab_role']}" if s.get('ab_role') else "")+(f"\nab_existing: {s['ab_existing']}" if s.get('ab_existing') else ""),  # ab_role: Hadi 2026-12-15 21:07, every type declares its A/B role
         f"deliverables: {q(s['deliv'])}",
         f"hadi_verdict: {str(s.get('hadi',False)).lower()}",f"git_schema: {q(s.get('git',{}))}  # overrides only; TEMPLATE + groups/<group>.md default",
-        "written_by: Ravi","reviewed_by: \"\"","# ----- instance fields (empty in the type) -----",INST]+[f"{k}: \"\"" for k in s.get('extra_inst',[])]
+        f"written_by: {s.get('written_by','Ravi')}","reviewed_by: \"\"","# ----- instance fields (empty in the type) -----",INST]+[f"{k}: \"\"" for k in s.get('extra_inst',[])]
     body=[f"# {s['id']} — {s['title']}","","## 1. Start",s['start'],"",
       "If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.","",
       "## 2. Context gathering (before any change)"]+[f"{i}. {c}" for i,c in enumerate(s['context'],1)]+["",
       "## 3. Steps (stamp each step's start time in the job file)",
-      "1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work."]+\
+      f"1. {s.get('claim_step','Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.')}"]+\
       [f"{i}. {t}" for i,t in enumerate(s['steps'],2)]+\
       [f"{len(s['steps'])+2}. Seal (1 min): {s.get('seal','final commit with the stamp → readback at remote head → one-line note to the lead inbox')}.","",
       "## 4. Done-check (deterministic, against this instance's front matter)",

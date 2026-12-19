@@ -1,0 +1,128 @@
+[
+ {
+  "job_id": "TLDR-B0522",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0522.md",
+   "hq/lane_wakeup/TestB/20261219-0522.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0522 picked none critique fallback flagged",
+  "enqueued_at": 1797675895.0504084
+ },
+ {
+  "job_id": "TLDR-0523",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0522-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0522-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0522 accept",
+  "enqueued_at": 1797675934.0273967
+ },
+ {
+  "job_id": "TLDR-0519c",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "hq/_workclaims/jobs-engine.lock"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "minted_by = physical minter per copy (n-3095 action 4): SZ_AUTHOR wins over stale fill stamp in jobs.py mint, clone_mint strips template minted_by; paired-copy plant (different minted_by, pass2 other side clean, pass2 minter refuses); mint_critique selftest 515/515, jobs selftest 956/956, clone_mint 8 plants PASS",
+  "enqueued_at": 1797675934.257982
+ },
+ {
+  "job_id": "TLDR-0519b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/mint_critique.py",
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/PDF-SEG-DRAFT.fix.v19.lock",
+   "job_types/_writer/specs_ravi_seg-draft_sprint0519_v20.json",
+   "job_types/_writer/write_types.py",
+   "job_types/pdf/PDF-SEG-DRAFT.md"
+  ],
+  "deletes": [],
+  "lines_added": 176,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-SEG-DRAFT v20 check2 apostrophe shell-quoting fix (panel x27 escape) + mint_critique C70 bash-n shell-parse gate over minted deliverable checks, planted exact v19 REG11 string; REG11/pool instances untouched, delete+remint owed",
+  "enqueued_at": 1797675945.6257057
+ },
+ {
+  "job_id": "ENG-seal-05261447",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U8-noema-R40.files/submit.md",
+   "job_instances/PDF-FRESH-CHECK-U8-noema-R40.md",
+   "job_instances/PDF-FRESH-CHECK-U8-noema-R40/fresh_check_4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9.md",
+   "job_instances/PDF-FRESH-CHECK-U8-noema-R40/fresh_status_4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9.json"
+  ],
+  "deletes": [],
+  "lines_added": 121,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-FRESH-CHECK-U8-noema-R40, fresh_check_4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9, fresh_status_4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9.j, submit",
+  "enqueued_at": 1797675975.941916
+ },
+ {
+  "job_id": "RD-TestB-10264182",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S2-ravi-REG19.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 1 (REVFALLBACK-0034)",
+  "enqueued_at": 1797676002.0603259
+ },
+ {
+  "job_id": "SWEEP-0527",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0521-resp.md",
+   "hq/team_ravi/production-20261219-0523__production__0523.md",
+   "hq/team_ravi/testb-20261219-0525__testb__0525.md"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

@@ -1705,8 +1705,20 @@ def mint(tid, fill):
     # mint_critique.critique_ok (>=2 passes, pass 2+ by a non-minting-side critic).
     if str(fm.get("run_kind") or "").strip() == "test":
         fm.setdefault("critique", [])
-        fm.setdefault("minted_by", fill.get("minted_by") or os.environ.get("SZ_AUTHOR")
-                      or str(fill.get("writer") or fm.get("side") or "").strip().lower())
+        # n-3095 action 4 (Noema, agreed): minted_by = the PHYSICAL minter of
+        # this copy, so pass2 ownership matches who actually minted (proof:
+        # PDF-SEG-CONTEXT-U11S2-noema-REG19 minted_by ravi -> pass2 Noema's,
+        # A-1223; side != minter). SZ_AUTHOR is who is running this mint and
+        # wins over a fill's minted_by (a clone fill can carry the template
+        # minter); an explicit fill minted_by is the declaration when no
+        # SZ_AUTHOR is set (batch fills stamp the physical minter on both
+        # copies); writer/side are legacy last resorts only.
+        _phys = next((c for c in (str(os.environ.get("SZ_AUTHOR") or "").strip().lower(),
+                                  str(fill.get("minted_by") or "").strip().lower(),
+                                  str(fill.get("writer") or "").strip().lower(),
+                                  str(fm.get("side") or "").strip().lower())
+                      if c in ("ravi", "noema")), "")
+        fm["minted_by"] = _phys
     fm.setdefault("attempts", 0)
     est = tfm.get("estimated_minutes", 10); b = bucket(est)
     fm["size_bucket"], fm["kill_at_minutes"] = b, 2 * b
@@ -4402,6 +4414,29 @@ def selftest():
     _cp = mint("T-FILL", {"instance_id": "CRIT-PROD", "objective": "c", "source": [{"path": _src}], "target_files": ["c2.json"],
                           "target_paths": ["/c2"], "scope": {"unit": "u92"}, "run_kind": "production", "side": "ravi"})
     assert "critique" not in read(inst_path(_cp))[0]; ok += 1                                  # production mints carry no critique gate
+    # n-3095 plant: paired copies minted by different physical minters carry
+    # different minted_by even when each fill carries the OTHER side's stale
+    # template stamp; pass2 by the other side records clean, pass2 by the
+    # physical minter refuses (both copies).
+    _env0 = os.environ.get("SZ_AUTHOR")
+    try:
+        os.environ["SZ_AUTHOR"] = "ravi"
+        _pr = mint("T-FILL", {"instance_id": "PAIR-ravi-R1", "objective": "c", "source": [{"path": _src}], "target_files": ["pr.json"],
+                              "target_paths": ["/pr"], "scope": {"unit": "u93"}, "run_kind": "test", "side": "ravi", "minted_by": "noema"})
+        os.environ["SZ_AUTHOR"] = "noema"
+        _pn = mint("T-FILL", {"instance_id": "PAIR-noema-R1", "objective": "c", "source": [{"path": _src}], "target_files": ["pn.json"],
+                              "target_paths": ["/pn"], "scope": {"unit": "u93"}, "run_kind": "test", "side": "noema", "minted_by": "ravi"})
+        os.environ.pop("SZ_AUTHOR", None)  # pass2 recording-lead label check is not this plant
+        assert read(inst_path(_pr))[0].get("minted_by") == "ravi" and read(inst_path(_pn))[0].get("minted_by") == "noema"; ok += 1  # physical minter per copy, copies differ
+        for _iid, _minter, _other in ((_pr, "ravi", "noema"), (_pn, "noema", "ravi")):
+            critique(_iid, 1, f"pair-{_minter}-p1", "pass1 clean", side=_minter)
+            _bf, _bb = read(inst_path(_iid)); _bf["critique"][0]["at"] = iso(now() - dt.timedelta(seconds=180)); write(inst_path(_iid), _bf, _bb)
+            ok += expect_fail(critique, _iid, 2, f"pair-{_minter}-p2", "physical minter pass2", "clean", None, _minter)
+            critique(_iid, 2, f"pair-{_other}-p2", "pass2 clean by non-minter", side=_other)
+            assert [x["pass"] for x in read(inst_path(_iid))[0]["critique"]] == [1, 2]; ok += 1
+    finally:
+        if _env0 is None: os.environ.pop("SZ_AUTHOR", None)
+        else: os.environ["SZ_AUTHOR"] = _env0
     _un = readiness("/")
     assert "CRIT-ravi-R1" not in _un and read(inst_path(_ct))[0]["lifecycle"] in ("PENDING", "HELD"); ok += 1  # 0 passes: inputs ready, refused CLAIMABLE
     assert critique_gate_ok(read(inst_path(_cp))[0]) and not critique_gate_ok(read(inst_path(_ct))[0]); ok += 1  # gate binds test rounds only (production held by graduation, not critique)

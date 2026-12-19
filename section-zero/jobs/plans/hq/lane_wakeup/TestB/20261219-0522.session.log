@@ -1,0 +1,17 @@
+session_id: TestB-worker-20261219-0522-3de03d97
+05:22:44 step 1 RUN read OPS-LANE-WAKEUP.md v15
+05:22:44 step 1 EXIT 0 type read
+05:23:04 step 2 RUN git fetch muse/sz-jobs
+05:23:04 step 2 EXIT 0 FETCH_HEAD 9bd0f8c11c
+05:23:04 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0522 --side ravi --claim
+05:23:16 step 3 EXIT 5 critique fallback PDF-SEG-CONTEXT-U11S2-noema-REG19 resp-debt=6
+05:23:16 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-CONTEXT-U11S2-noema-REG19
+05:23:35 step 4 EXIT 0 audit p1 C54 standards pin; deps DONE inputs present
+05:23:35 DECIDE record pass2 flagged: audit flaw blocks clean, never hand-edit mint
+05:23:35 step 5 RUN mint_critique record pass2 flagged fallback
+05:23:41 step 5 EXIT 0 pass2 flagged recorded
+05:23:41 step 6 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+05:24:07 step 6 EXIT 0 asks 232 open, lens allocation
+05:24:07 step 7 RUN asks.py add MINT starved + flagged pin
+05:24:14 step 7 EXIT 0 ask A-1231 added
+05:24:14 step 8 RUN write TLDR + jobcommit TLDR-B0522
