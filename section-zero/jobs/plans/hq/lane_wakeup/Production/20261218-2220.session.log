@@ -1,0 +1,11 @@
+session_id: prod-worker-2220-20261218-a7f3
+22:20:26 step 1 RUN git fetch + asks seen/open/lens + lane_wake claim
+22:20:44 step 1 EXIT 0 fetch ok; asks seen/open (191 open repeated); lens pending
+22:20:44 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2220 --side ravi --run-kind production --claim
+22:21:11 step 2 EXIT 0 see scratch/prod2220-lane.txt
+22:22:30 step 2 EXIT 3 lane_wake NONE claimable; resp-debt 3 oldest 20261218-0110
+22:22:30 step 3 RUN census production + U6/U7/U8 STATUS + 2214 resp + fresh git head
+22:22:30 step 3 EXIT 0 DONE266 HELD37 C173 REJECTED5 INVALIDATED10 CANCELLED5 claimable0; U6 v6 pending, U7 v3 71, U8 v4 STATUS 81 no hadi vs Hadi 30; 2214 resp exit: none; fresh head e84b57d5f2
+DECIDE picked none caught up, no MINT ask; growth lens = idle lane vs unscored U6 v6
+22:22:30 step 4 RUN write TLDR + jobcommit TLDR-P2220
+22:22:30 step 4 EXIT 0 TLDR written

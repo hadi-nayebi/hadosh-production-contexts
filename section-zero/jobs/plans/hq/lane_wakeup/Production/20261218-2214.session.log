@@ -1,0 +1,8 @@
+session_id: prod-worker-20261218-2214-a1
+22:17:36 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+22:17:37 step 1 EXIT 0 asks seen/open/lens read
+22:17:54 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2214 --side ravi --run-kind production --claim
+22:18:25 step 2 EXIT 3 lane_wake claim result above
+22:18:37 step 3 RUN census production instances + U6/U7/U8 STATUS + fresh-git head check
+22:18:41 step 3 EXIT 0 census+STATUS+fresh-git read
+22:19:29 DECIDE picked none caught up, no MINT ask (HELD37 C173 calibration), existing asks A-949/A-707/A-1007 cover findings, no duplicate ask

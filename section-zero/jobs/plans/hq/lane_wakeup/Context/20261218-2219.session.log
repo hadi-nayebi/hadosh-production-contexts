@@ -1,0 +1,21 @@
+session_id: ctx2219-1797650399-worker
+22:20:11 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+22:20:16 step 1 EXIT 0 
+22:20:16 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+22:20:17 step 2 EXIT 0 seen
+22:20:17 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+22:20:18 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 checks 0,2 exit 0, check1 diff_scope unrerunnable · flaw: truth · concept: C278 Cross-lead review [PARTIAL] · 
+22:20:18 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+22:20:18 step 4 EXIT 0 production
+22:20:18 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2219 --side ravi --claim
+22:21:03 step 5 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+22:21:03 step 6 RUN grep -h '^lifecycle:' plans/job_instances/*.md | sort | uniq -c
+22:21:03 step 6 EXIT 0 27 lifecycle: CANCELLED
+22:21:30 DECIDE picked none exit3; census 0 CLAIMABLE/SUBMITTED/IN_REVIEW/PENDING so no review/xrev/pass2 owed; mint fault repeats A-1069, resp-debt A-852; no duplicate asks
+22:21:43 step 7 RUN python3 yaml-parse OPS-LANE-WAKEUP deliverable1 check on 20261218-2219.md
+22:21:44 step 7 EXIT 1 deliverable1 exit1
+22:22:18 DECIDE step7 yaml split on --- inside check text failed parse; front matter is between first two exact --- lines, rerun as step 8
+22:22:18 step 8 RUN python3 yaml-parse exact----front-matter OPS-LANE-WAKEUP deliverable1 check on 20261218-2219.md
+22:22:18 step 8 EXIT 0 deliverable1 exit0
+22:22:18 step 9 RUN python3 plans/context/jobcommit.py TLDR-2219 'Context 2219 wakeup picked none' --files plans/hq/lane_wakeup/Context/20261218-2219.md plans/hq/lane_wakeup/Context/20261218-2219.session.log --author ravi
+22:22:20 step 9 EXIT 0 2026-12-18 22:22:20 QUEUED TLDR-2219 catalog/done (rowless): Context 2219 wakeup picked none (2 files, depth 2)
