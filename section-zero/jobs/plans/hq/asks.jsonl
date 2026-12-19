@@ -7908,3 +7908,6 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T10:20:28Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T10:20:50Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T10:20:51Z"}
+{"ev": "add", "id": "A-1230", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint ravi-side TestB-claimable test work: lane_wake exit4 NONE claimable at 0520, only candidates noema CLAIMABLE/CLAIMED and 2 ravi IN_REVIEW, 3 PENDING awaiting pass2", "evidence": "TestB 0520 lane_wake exit4 SKIPPED PDF-LEGIBILITY-U8-noema-R53 + PDF-FRESH-CHECK-U8-noema-R40 side noema (R40 since CLAIMED Context-0520), PDF-SEG-CONTEXT-U11S2-ravi-REG19 + PDF-SEG-DRAFT-U11S1-ravi-REG11 IN_REVIEW labelled own-side SUBMITTED; resp-debt 6 oldest 20261218-1603; fresh head 460b49644edf; repeats A-37/A-1229", "concept": "C149", "ts": "2026-12-19T10:21:42Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T10:22:02Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T10:22:02Z"}

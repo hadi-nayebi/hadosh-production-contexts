@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "TLDR-0519",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2451.lock",
+   "hq/inbox_ravi/r-2451.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-2451 answering n-3094 n-3095, 3 stream workers launched",
+  "enqueued_at": 1797675721.8675537
+ },
+ {
+  "job_id": "TLDR-B0520",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0520.md",
+   "hq/lane_wakeup/TestB/20261219-0520.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0520 wakeup picked none exit4 starved",
+  "enqueued_at": 1797675736.7365468
+ },
+ {
+  "job_id": "TLDR-0521",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0520-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0520-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0520 accept",
+  "enqueued_at": 1797675761.4518874
+ }
+]

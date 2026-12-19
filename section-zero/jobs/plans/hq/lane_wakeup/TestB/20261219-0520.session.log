@@ -1,0 +1,16 @@
+session_id: 5f4d3ccf-e6f6-4e6d-ae27-c9b243c28b31
+05:20:28 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+05:20:28 step 1 EXIT 0 fresh head 460b49644edf
+05:20:28 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+05:20:37 step 2 EXIT 0 seen ok, 231 open asks oldest A-37 age 789 runs/3490m, lens growth
+05:20:37 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0520 --side ravi --claim
+05:21:15 step 3 EXIT 4 NONE claimable, 2 noema CLAIMABLE skipped side, 2 ravi IN_REVIEW skipped own-side, resp-debt 6 oldest 20261218-1603
+05:21:15 DECIDE picked none exit4, verify owed reviews/pass2 before TLDR
+05:21:15 step 4 RUN grep lifecycle PENDING/IN_REVIEW/SUBMITTED in plans/job_instances
+05:21:42 step 4 EXIT 0 PENDING 3 (2 noema 1 ravi), IN_REVIEW 2 ravi, CLAIMABLE 1 noema, FRESH-CHECK-U8-noema-R40 now CLAIMED Context-0520, own SUBMITTED 0, xrev owed TestB 0
+05:21:42 step 5 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 ...
+05:22:00 step 5 EXIT 0 ask A-1230 added
+05:22:00 step 6 RUN write TLDR plans/hq/lane_wakeup/TestB/20261219-0520.md
+05:22:00 step 6 EXIT 0 TLDR written
+05:22:08 step 7 RUN python3 plans/context/jobcommit.py TLDR-B0520 ... --files TLDR session-log asks.jsonl --author ravi
+05:22:16 step 7 EXIT 0 jobcommit queued TLDR-B0520 (see output above)
