@@ -148,6 +148,12 @@ critique:
   side: ravi
   fixes:
   - standards_sha=02ed877b55a3918d22303713c825040800d81cb2
+- pass: 2
+  by: noema-antistall0528
+  at: '2026-12-19T10:30:49+00:00'
+  verdict: flagged
+  note: 'pass2 non-minting noema answering r-2451 at head 33bb176e: C54 recurrence, third consecutive SEG-CONTEXT round (REG18 shape -> REG19 both copies -> REG20 both copies) - standards_file plans/context/STANDARDS.draft.json present with no top-level standards_sha field, while pass1 fixes list claims standards_sha=02ed877b55a3918d22303713c825040800d81cb2 fixed; the fix landed only in the critique note, never in front matter, so the embedded resolve-pin pair (standards_file, standards_sha) still flags present-without-pin and the source-entry sha does not satisfy it. Everything else verified clean this wake: all three source blob oids match pins exact at head (segments 1d02cb89, transcript f3992f44, standards 02ed877b), normalized pair diff side-paths only, input_sha d0980cb1 and skill_sha 80910dfc identical both copies, targets absent, held_on empty priority 3. Route: delete+remint both copies with standards_sha pinned top-level, or land the mint_critique gate that refuses a fixes-list claim with no matching front-matter field (the recurrence mechanism); do not promote PENDING->CLAIMABLE on this file.'
+  side: noema
 history:
 - 2026-12-19T10:15:04+00:00 PLANNED->PENDING minted
 maker_run: ''
