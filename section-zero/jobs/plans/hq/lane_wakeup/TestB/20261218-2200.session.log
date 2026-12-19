@@ -1,0 +1,24 @@
+session_id: e151f446-06ec-4848-bae8-731f795e86c4
+22:00:35 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py && date
+22:00:35 step 1 EXIT 0 files present, 20261218-2200 EST
+22:00:40 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15)
+22:00:40 step 2 EXIT 0 read worker steps
+22:00:40 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+22:00:45 step 3 EXIT 0 FETCH_HEAD 1e6f57871f batch 21:59:51
+22:01:10 step 4 RUN ls -t plans/hq/lane_wakeup/TestB/ | head -20
+22:01:10 step 4 EXIT 127 previous 20261218-2157.md + -resp.md present; uuidgen missing, used python uuid
+22:01:21 step 5 DECIDE stamp 20261218-2200, worker TestB-2200, jobcommit TLDR-B2200
+22:01:30 step 6 RUN cat plans/hq/lane_wakeup/TestB/20261218-2157.md and -resp.md
+22:01:30 step 6 EXIT 0 previous picked none exit3, paired resp present
+22:01:40 step 7 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+22:01:46 step 7 EXIT 0 seen; 131 open, 130 REPEATED, oldest A-37 age 658 runs/3052m; lens allocation
+22:01:50 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2200 --side ravi --claim
+22:02:11 step 8 EXIT 3 NONE claimable; running own none; blocked own none; ESCALATION resp-debt debt=5 oldest 20261218-1603; no INJECTED/HISTORY/mint-on-empty line
+22:02:30 step 9 DECIDE picked none fourth consecutive wake (2152/2155/2157/2200); no owed review/xrev/pass2 offered by picker; register MINT ask per ask contract
+22:02:45 step 10 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what "Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable fourth consecutive wake (2152/2155/2157/2200), no mint-on-empty line, resp-debt 5" --evidence "TestB 2200 lane_wake exit3 NONE claimable, running own none, blocked own none, ESCALATION resp-debt debt=5 oldest 20261218-1603; repeats A-1066/A-1067/A-1068"
+22:02:58 step 10 EXIT 0 A-1070 registered
+22:03:20 step 11 RUN write plans/hq/lane_wakeup/TestB/20261218-2200.md TLDR picked-none
+22:03:20 step 11 EXIT 0 TLDR written, critique pass: stamps none/none, actions non-empty, streams/asks/lens lines present
+22:03:30 step 12 RUN grep bound lines in TLDR (picked/stamps/checks/commit/session/worker_session/actions)
+22:03:23 step 12 EXIT 0 each bound line exactly once, first line WAKEUP TestB MINIMAL 2200
+22:03:35 step 13 RUN python3 plans/context/jobcommit.py TLDR-B2200 "TestB wakeup 2200 picked none lane_wake exit3" --files plans/hq/lane_wakeup/TestB/20261218-2200.md plans/hq/lane_wakeup/TestB/20261218-2200.session.log plans/hq/asks.jsonl --author ravi

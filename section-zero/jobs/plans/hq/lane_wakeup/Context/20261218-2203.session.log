@@ -1,0 +1,12 @@
+session_id: ctx2203-1797649415-worker
+22:03:48 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+22:03:56 step 1 EXIT 0 fresh git fetch
+22:03:56 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+22:04:00 step 2 EXIT 0 asks seen/open/lens captured
+22:04:17 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2203 --side ravi --claim
+22:05:00 step 3 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-L
+22:05:10 step 4 RUN census lifecycle grep plans/job_instances
+22:05:11 step 4 EXIT 0 census above
+22:05:20 DECIDE picked none minimal; census 0 claimable/submitted/in-review/pending so no owed review/xrev/pass2; reuse open A-1069/A-852, no duplicate ask
+22:05:44 step 5 RUN python3 plans/context/jobcommit.py TLDR-2203 Context-2203-wakeup-picked-none --files plans/hq/lane_wakeup/Context/20261218-2203.md plans/hq/lane_wakeup/Context/20261218-2203.session.log plans/hq/asks.jsonl --author ravi
+22:05:46 step 5 EXIT 0 jobcommit TLDR-2203

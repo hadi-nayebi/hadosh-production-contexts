@@ -1,0 +1,22 @@
+session_id: 43858999-1fdf-4601-b1a9-e85f855dd4da
+22:02:30 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; ls plans/hq/lane_wakeup/Production/ | tail
+22:02:30 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read; previous 2158 wake, 2155 wake+resp present
+22:02:55 step 2 RUN python3 -c uuid4 > scratch/prod2202.sessionid; cat 2158.md and 2155-resp.md
+22:02:55 step 2 EXIT 0 session id minted; 2155 resp exit: none, no lesson/diagnosis
+22:03:00 step 3 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse FETCH_HEAD
+22:03:07 step 3 EXIT 0 fresh head 9e16c78a10
+22:03:10 step 4 RUN git ls-tree -r --name-only FETCH_HEAD | grep lane_wakeup/Production/20261218-21
+22:03:12 step 4 EXIT 128 grep listed through 2155 wake+resp; git log FETCH_HEAD ambiguous after ls-tree; 2158 wake not at head
+22:03:31 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2202 --side ravi --run-kind production --claim
+22:04:03 step 5 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110; running own none, blocked own none
+22:04:05 step 6 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+22:04:06 step 6 EXIT 0 seen; lens production
+22:04:08 step 7 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+22:04:09 step 7 EXIT 0 191 open, all REPEATED, A-123..A-1043
+22:04:20 step 8 RUN production census over plans/job_instances/*.md; cat U6/U7/U8 STATUS.json
+22:04:33 step 8 EXIT 0 DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5, HELD37 all C173; U6 v4 pending, U7 v3 pending, U8 v4 score81 non-maker no hadi field
+22:04:37 step 9 RUN cat plans/hq/lane_wakeup/Production/20261218-2158-resp.md
+22:04:37 step 9 EXIT 0 2158 resp exists locally, again exit: none, no lesson/diagnosis
+22:04:40 step 9 DECIDE picked none is caught up, not mint fault: claimable0 submitted0 live0, HELD all C173 calibration; no new MINT ask, reuse A-707/A-949/A-1007
+22:05:00 step 10 RUN write 20261218-2202.md + session log; jobcommit TLDR-P2202
+22:05:00 step 10 EXIT 0 files written, commit queued via jobcommit (result in TLDR commit line)
