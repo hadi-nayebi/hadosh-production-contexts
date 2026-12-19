@@ -1,0 +1,8 @@
+session_id: worker-execute-20261218-2019-2801b67b
+RUN sync.py exit 0 head 2801b67b4597c65f3f36cdf1b14f1dce8bd143bd quota 4625/5000 todo 13 fetched 13 sync-set 5/5 OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16 Execute=builder
+RUN lane_wake.py --lane Execute --worker Execute-2019 --side noema --claim exit 4 NONE claimable, REG14-noema own-side SUBMITTED skip, resp-debt 49 oldest 20261217-1943 escalation-only
+RUN census grep lifecycle exit 0 CLAIMABLE 0 BLOCKED 1 CLAIMED 1 SUBMITTED 1 DONE 788
+DECIDE picked none: zero CLAIMABLE, REG13-R-noema BLOCKED Forward-2012 plate generation failed, needs reactivate-with-change by lead/main, lanes never mint/reactivate own pick
+SKIP side:ravi REG13-R CLAIMED Production-2009; SKIP own-side SUBMITTED REG14 cross-review
+DECIDE prepare WAKEUP+log locally queued TLDR-2019 for main batcher, no remote write (batcher rule; no claim/seal to land direct)
+RUN shape check exit 0 picked-none 1/1
