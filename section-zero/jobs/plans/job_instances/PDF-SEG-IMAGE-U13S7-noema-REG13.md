@@ -105,7 +105,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U13S7-noema-REG13
 type_version: 13
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG13 (graduated PDF-SEG-IMAGE re-tested at current type version v13; run_kind test, no star, accept_output false, test output not accepted into production; a FAIL reopens the
   type as a proposal to Noema). Input: unit-13 S7, panels P15+P16 (beats B104.4/B104.5) from DONE PDF-SEG-DRAFT-U13S7-ravi-PROD and DONE production plates PDF-PANEL-IMAGE-U13S7P15-noema-PROD + PDF-PANEL-IMAGE-U13S7P16-noema-PROD.
@@ -146,9 +146,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: Forward-0739
+claimed_at: '2026-12-19T12:41:18+00:00'
+maker_run: Forward-0739
+kill_at: '2026-12-19T13:01:18+00:00'
 held_since: ''
 held_minutes: 0
 done_at: ''
@@ -199,6 +200,7 @@ critique:
 history:
 - 2026-12-19T12:33:09+00:00 PLANNED->PENDING minted
 - 2026-12-19T12:37:25+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0733
+- 2026-12-19T12:41:18+00:00 CLAIMABLE->CLAIMED Forward-0739
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons
