@@ -1,0 +1,25 @@
+session_id: ctx-worker-20261219-0853-9f31c7
+08:53:42 DECIDE pre-read OPS-LANE-WAKEUP v15 type and previous 0849 TLDR + 0844 resp before claim; 0849 resp missing = resp-debt escalation not pick block
+08:53:43 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+08:53:47 step 1 EXIT 0 c73c6de75b
+08:53:52 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr | head -20; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+08:53:52 step 2 EXIT 0 BrokenPipeError: [Errno 32] Broken pipe
+08:54:13 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx0853/open.txt; wc -l ~/workspace/scratch/ctx0853/open.txt; grep -c REPEATED ~/workspace/scratch/ctx0853/open.txt; head -1 ~/workspace/scratch/ctx0853/open.txt | cut -c1-80; tail -2 ~/workspace/scratch/ctx0853/open.txt | cut -c1-160
+08:54:13 step 3 EXIT 0 A-1332 MINT · Critique-pass PDF-SEG-CONTEXT-U9S2-ravi-REG32 so Context/ravi has claimable build work: Context 0849 picker gave only cross-review of noema REG31
+08:54:18 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0853 --side ravi --claim; echo LANE_EXIT:$?
+08:54:22 step 4 EXIT 0 LANE_EXIT:4
+08:54:32 step 5 RUN grep -l "PDF-SEG-CONTEXT" plans/job_instances/PDF-SEG-CONTEXT-U9S*-REG3*.md 2>/dev/null | while read f; do echo "== $f"; grep -E "^(instance_id|lifecycle|claimed_by|type_version):" $f; done; ls plans/hq/lane_wakeup/Context/20261219-0849*
+08:54:32 step 5 EXIT 0 plans/hq/lane_wakeup/Context/20261219-0849.session.log
+08:54:49 step 6 RUN grep -nE "side_review|reviewed|verdict|history|IN_REVIEW|SUBMITTED" plans/job_instances/PDF-SEG-CONTEXT-U9S2-noema-REG32.md | head -30; cat plans/hq/lane_wakeup/Context/20261219-0849-resp.md
+08:54:49 step 6 EXIT 0 🎯 A-1332 MINT · Critique-pass PDF-SEG-CONTEXT-U9S2-ravi-REG32 so Context/ravi has claimable build work: Context 0849 picker gave only cross-review of noema REG31, ravi REG32 CLAIMA
+08:54:59 step 7 RUN grep -n "^lifecycle:" plans/job_instances/PDF-SEG-CONTEXT-U9S2-noema-REG32.md; sed -n "160,190p" plans/job_instances/PDF-SEG-CONTEXT-U9S2-noema-REG32.md
+08:54:59 step 7 EXIT 0 ## 1. Start
+08:55:09 step 8 RUN python3 plans/hq/asks.py add --help 2>&1 | head -20
+08:55:09 step 8 EXIT 0 REFUSED kind  not in ['MINT', 'WORKER', 'NOEMA', 'LANE', 'HADI']
+08:55:14 step 9 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C149 --what "Mint next Context/ravi claimable work beyond REG32: Context 0853 picker exit 4 NONE claimable, ravi REG32 CLAIMED TestB-0850, noema REG32 DONE 08:54 cross-review ravi-sprint0850, ravi REG31 IN_REVIEW awaits noema cross-review, no own-side or cross-review owed by ravi Context" --evidence "Context 0853 lane_wake exit4 SKIPPED ravi REG31 own-side + noema REG32 awaiting own-side (stale: side yes 13:53:29Z, DONE 13:54:49Z), census REG32 ravi CLAIMED noema DONE REG31 ravi IN_REVIEW noema DONE, fresh fetch c73c6de75b"
+08:55:14 step 9 EXIT 0 A-1334
+08:55:45 DECIDE wrote picked-none TLDR 0853 checks 1/1 queued TLDR-0853; validating bound lines then jobcommit with session log and asks ledger
+08:56:00 step 10 RUN f=plans/hq/lane_wakeup/Context/20261219-0853.md; for p in picked stamps checks commit findings session history_read actions worker_session; do echo "$p $(grep -c "^$p:" $f)"; done; head -1 $f
+08:56:00 step 10 EXIT 0 [WAKEUP · Context · MINIMAL] 0853
+08:56:08 step 11 RUN python3 plans/context/jobcommit.py TLDR-0853 "Context 0853 picked none exit4 mint starved A-1334" --files plans/hq/lane_wakeup/Context/20261219-0853.md plans/hq/lane_wakeup/Context/20261219-0853.session.log plans/hq/asks.jsonl --author ravi
+08:56:09 step 11 EXIT 0 2026-12-19 08:56:09 QUEUED TLDR-0853 catalog/done (rowless): Context 0853 picked none exit4 mint starved A-1334 (3 files, depth 2)

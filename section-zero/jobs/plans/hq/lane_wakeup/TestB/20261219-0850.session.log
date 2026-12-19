@@ -1,0 +1,48 @@
+session_id: testb-20261219-0850-9b28b70d
+08:51:00 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:51:03 step 1 EXIT 0 fresh git fetched
+08:51:22 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+08:51:22 step 2 EXIT 0 type file read
+08:51:32 step 3 RUN ls -t plans/hq/lane_wakeup/TestB/*.md | head -6
+08:51:32 step 3 EXIT 0 previous reports listed
+08:51:39 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0850 --side ravi --claim
+08:51:45 step 4 EXIT 0 lane_wake claim
+08:52:00 step 5 RUN cat /home/hatch/workspace/scratch/claims/TestB-0850-PDF-SEG-CONTEXT-U9S2-ravi-REG32.md
+08:52:00 step 5 EXIT 0 instructions read via read tool next
+08:52:17 step 6 RUN cat instance + history files + segments.json + transcript unit-09
+08:52:17 step 6 EXIT 0 instance/sources read
+08:52:33 step 7 RUN head history files
+08:52:33 step 7 EXIT 0 history read
+08:52:44 step 8 RUN git head + U9S4 pack pattern + owed reviews scan
+08:52:44 step 8 EXIT 0 pattern+owed scan
+08:52:59 step 9 RUN owed review sides
+08:52:59 step 9 EXIT 0 owed sides
+08:53:15 step 10 RUN verify source blobs at be77862f
+08:53:15 step 10 EXIT 0 blobs checked
+08:53:36 step 11 RUN write context_pack.md + submit.md
+08:53:36 step 11 EXIT 0 pack+submit written
+08:53:54 step 12 RUN pdf_checks context + purpose grep
+08:53:57 step 12 EXIT 0 pdf_checks context
+08:53:57 step 13 RUN container_checks note
+08:53:57 step 13 EXIT 0 container note
+08:54:13 step 14 RUN python3 plans/core/jobs/jobs.py --help
+08:54:13 step 14 EXIT 0 jobs help
+08:54:18 step 15 RUN python3 plans/core/jobs/jobs.py seal --help
+08:54:18 step 15 EXIT 0 seal help
+08:54:29 step 16 RUN grep seal 0835 session log
+08:54:29 step 16 EXIT 0 seal pattern
+08:54:37 step 17 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U9S2-ravi-REG32 --by TestB-0850 --output plans/job_instances/PDF-SEG-CONTEXT-U9S2-ravi-REG32/context_pack.md
+08:54:38 step 17 EXIT 0 sealed
+08:54:58 step 18 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+08:54:59 step 18 EXIT 0 asks seen/open/lens
+08:55:05 step 19 RUN tail 0835 TLDR
+08:55:05 step 19 EXIT 0 tail read
+08:55:11 step 20 RUN asks.py open count + CLAIMABLE scan
+08:55:11 step 20 EXIT 0 counts
+08:55:18 step 21 RUN asks.py add MINT reservoir empty
+08:55:18 step 21 EXIT 0 ask added
+08:55:45 DECIDE lens truth: verified balloons verbatim, source blobs match pins, S3 excluded; reservoir empty is mint ask A-1335
+08:55:45 step 22 RUN write TLDR 20261219-0850.md
+08:55:45 step 22 EXIT 0 TLDR written
+08:55:57 step 23 RUN python3 plans/context/jobcommit.py TLDR-B0850 --files instance pack submit TLDR session asks
+08:55:58 step 23 EXIT 0 jobcommit queued
