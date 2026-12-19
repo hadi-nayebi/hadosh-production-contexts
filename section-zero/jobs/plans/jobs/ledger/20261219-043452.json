@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-P0432",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0432.md",
+   "hq/lane_wakeup/Production/20261219-0432.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0432 wakeup picked none caught up",
+  "enqueued_at": 1797672829.6348543
+ },
+ {
+  "job_id": "TLDR-0432",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0432-resp.md",
+   "hq/lane_wakeup/Context/20261219-0432-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0432",
+  "enqueued_at": 1797672833.7147653
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0343-1219",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/75895.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-19 05:03 EST",
+  "enqueued_at": 1797672843.5497558
+ }
+]

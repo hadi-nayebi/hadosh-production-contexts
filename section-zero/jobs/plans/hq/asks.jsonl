@@ -7759,3 +7759,6 @@
 {"ev": "add", "id": "A-1204", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint ravi-side TestB-claimable test work: lane_wake exit3 NONE claimable at 0431, 0 CLAIMABLE/SUBMITTED/IN_REVIEW, sole PENDING PDF-LEGIBILITY-U8-ravi-R53 not claimable", "evidence": "TestB 0431 lane_wake exit3 NONE claimable; queue 0 CLAIMABLE 0 SUBMITTED/IN_REVIEW 1 PENDING PDF-LEGIBILITY-U8-ravi-R53; resp-debt 6 oldest 20261218-1603; fresh head 82f6dde336; repeats A-37/A-1203", "concept": "C149", "ts": "2026-12-19T09:32:33Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T09:32:34Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T09:32:35Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T09:34:42Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-19T09:34:43Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T09:34:50Z"}
