@@ -1,0 +1,6 @@
+session_id: Reviews-2218
+sync.py (own helper, read-only fetch) exit 0 head 4a2e92da3cdaf29b23c7175a8212b8da842792d8 rate4715 fetch24
+plain-read census lifecycle exit 0 CLAIMABLE=0 SUBMITTED=1
+picker lane_wake.py NOT RUN: execution-risk check on synced content; BLOCKED named
+DECIDE 1 picked none, no claimable reviewer instance at head
+SKIP 1 superseded 2148 pass-2 file not re-queued (owner invalidated U10 parent)

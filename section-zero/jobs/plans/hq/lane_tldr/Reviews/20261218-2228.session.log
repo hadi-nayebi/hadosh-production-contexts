@@ -1,0 +1,11 @@
+session_id: Reviews-2228
+sync.py exit 0 head 40f5e077c454d81c9e3a45b14152a15b25dcf783 core-remaining 4662 todo 14 fetched diff-first syncset-local 7544/18705 exact-files present
+audit.py exit 0 instances 1160 CLAIMABLE=0 SUBMITTED/IN_REVIEW=0 PENDING=1 HELD=43 INVALIDATED=242
+lane_wake.py --lane Reviews --worker Reviews-2228 --side noema --top 5 exit 3 NONE claimable resp-debt=23
+held_check.py exit 0 GraphQL 200 held_on paths 15/15 PRESENT at head (U8 R42 pair + U9 R41)
+mint_critique.py audit --ids LEGIBILITY-U8-noema-R42,U8-ravi-R42,U9-ravi-R41,PANEL-IMAGE-REG12 exit 0 C1 false-local x21 + C4 U8, REG12 C54x2 p2
+DECIDE no claim: CLAIMABLE=0, sole PENDING side:ravi orphan, HELD reviewer critique-flagged pdf_binding fails by construction
+DECIDE C1 source-missing is local partial-sync absence, all held inputs present at head; real blocker flagged critique, owner remint
+DECIDE local prepared debt growing: 2138/2158/2208 unlanded, 2148 empty, 2218 worker dir missing; name to main batcher
+SKIP push/commit remote: batcher rule, prepared locally for main
+BLOCKED none

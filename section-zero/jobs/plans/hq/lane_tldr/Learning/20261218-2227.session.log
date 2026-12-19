@@ -1,0 +1,7 @@
+session_id: learning-2227-worker-40f5e077
+RUN sync.py exit 0 head 40f5e077c454d81c9e3a45b14152a15b25dcf783 quota remaining 4674 compare ahead 9 changed 84
+RUN audit.py exit 0 unclosed 31 resp_window Context3/Production3/TestB4/Learning0 condenser [] instances 1591 closure_gate 3/3
+DECIDE picked none: no CLAIMABLE side:noema condenser instance; bounded audit unit instead; never mint
+DECIDE commit queued TLDR-2227 for main batcher per BATCHER RULE; no remote write, no approval card
+DECIDE escalation: resp-debt 31, fourth window Noema 0 landed/0 resps vs Ravi 10 resps; genesis condenser mint-or-park owed
+SKIP lane_wake.py --claim not run: no condenser instance exists to claim (census condenser []), claim would pick none
