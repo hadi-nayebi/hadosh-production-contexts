@@ -188,8 +188,12 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    unrelated edit on an already-DONE legacy test instance is exempt
    (223 landed unstamped; entering DONE is the gated move). Ravi mirrors
    in jobcommit; Noema mirrors in gh_batch.
+35. Ledger-quote (n-3141): a note/dashboard quoting star-ledger numbers
+   must name the ledger head it read on the quote line (ledger@<hex>);
+   that head must be the queue-receipt head (--head), else the quote
+   must be labelled stale-as-of <hex>. Ravi mirrors in jobcommit.
 Usage:
-  batch_gate.py --manifest manifest.json [--tree-file tree.json]
+  batch_gate.py --manifest manifest.json [--tree-file tree.json] [--head <sha>]
   batch_gate.py --selftest
 Exit 0 = ok, 3 = refused (reasons on stderr), 2 = usage.
 tree.json shape: {"entries": [{"path": ...}]} (queue sync shape), or
@@ -1470,7 +1474,90 @@ def side_review_errs(paths, existing, contents, existing_contents=None):
                         f"({'; '.join(bad)}; stamp via side_review.py stamp, rule 34): {p}")
     return errs
 
-def validate(paths, existing=None, contents=None, existing_contents=None, now=None, existing_shas=None):
+# n-3141 rule 35: ledger-quote gate. A note/dashboard quoting star-ledger
+# numbers (stars / graduated counts) must name the ledger head it read on
+# the same line (ledger@<hex>), and that head must be the head at queue
+# receipt -- otherwise the quote must be explicitly labelled
+# stale-as-of <hex>. Planted (n-3141): "58 stars, 11/101 graduated
+# (ledger@fca153c6)" at a later head without the stale label refuses;
+# the same quote labelled stale-as-of fca153c6 passes. Printing the head
+# alone did not stop r-2485 quoting a superseded ledger state.
+LEDGER_QUOTE_RX = re.compile(
+    r"plans/(hq/(inbox_ravi|inbox_noema|team_ravi|team_noema)/[^/]+\.md"
+    r"|hq/lane_(tldr|wakeup)/[^/]+/[^/]+\.md"
+    r"|(plan|hq)/[^/]*DASHBOARD[^/]*\.md)$")
+_LEDGER_NUM_RX = re.compile(
+    r"(\b\d+\s*(?:stars?\b|★)|\bstars?\s*[:=]?\s*\d+\b"
+    r"|\bgraduated\s+\d+\s*/\s*\d+\b|\b\d+\s*/\s*\d+\s+graduated\b"
+    r"|\b\d+\s*/\s*505\b)", re.I)
+_LEDGER_CITE_RX = re.compile(
+    r"(?:ledger|STAR_LEDGER)[^\n]{0,40}?@\s*`?([0-9a-f]{7,40})", re.I)
+_LEDGER_STALE_RX = re.compile(r"stale-as-of\s+`?([0-9a-f]{7,40})", re.I)
+
+def ledger_quote_errs(paths, existing, contents, existing_contents=None,
+                      head=None, require_content=True):
+    """head = branch head at queue receipt (full or abbreviated sha).
+    A quote line passes iff it cites that head, or is labelled
+    stale-as-of the head it cites. No citation, a citation of another
+    head without the stale label, or an unprovable receipt head refuse."""
+    errs = []
+    for p in paths:
+        if not isinstance(p, str) or not LEDGER_QUOTE_RX.search(p):
+            continue
+        text = (contents or {}).get(p)
+        if text is None:
+            # Missing content refuses unproven only for a NEW scoped file
+            # when the caller supplied a content map (main()/gh_batch);
+            # contents=None is the jobcommit test shape, where an absent
+            # local file is another gate's refusal, not this one's.
+            if require_content and contents is not None and (existing is None or p not in existing):
+                errs.append(f"ledger-quote check unproven (no content given, rule 35): {p}")
+            continue
+        if existing_contents is not None and existing_contents.get(p) == text:
+            continue  # unchanged re-commit of landed bytes
+        lines = text.splitlines()
+        if existing_contents is not None and p in existing_contents:
+            # Append-history files (dashboards) carry historical quotes;
+            # only lines gained vs landed bytes bind.
+            from collections import Counter
+            old = Counter(existing_contents[p].splitlines())
+            gained = []
+            for line in lines:
+                if old[line]:
+                    old[line] -= 1
+                else:
+                    gained.append(line)
+            lines = gained
+        for line in lines:
+            if not (_LEDGER_NUM_RX.search(line)
+                    or ("ledger" in line.lower()
+                        and re.search(r"\b\d+\s*/\s*\d+\b", line))):
+                continue
+            stale = _LEDGER_STALE_RX.search(line)
+            cite = _LEDGER_CITE_RX.search(line)
+            cited = (stale or cite).group(1).lower() if (stale or cite) else None
+            if cited is None:
+                errs.append(
+                    f"ledger quote without the ledger head it read (name "
+                    f"ledger@<head> on the quote line, or label it "
+                    f"stale-as-of <head>, rule 35): {p}: {line.strip()[:100]}")
+            elif stale:
+                continue  # explicitly stale-as-of its cited head: pass
+            elif not head:
+                errs.append(
+                    f"ledger quote head unproven (no queue-receipt head "
+                    f"given; pass head or label stale-as-of {cited}, "
+                    f"rule 35): {p}: {line.strip()[:100]}")
+            elif not (head.lower().startswith(cited)
+                      or cited.startswith(head.lower())):
+                errs.append(
+                    f"ledger quote cites {cited} but queue-receipt head "
+                    f"is {head[:12]} (regenerate the ledger and quote "
+                    f"its head, or label the quote stale-as-of {cited}, "
+                    f"rule 35): {p}: {line.strip()[:100]}")
+    return errs
+
+def validate(paths, existing=None, contents=None, existing_contents=None, now=None, existing_shas=None, head=None):
     errs = []
     for p in paths:
         if not isinstance(p, str) or not p:
@@ -1614,6 +1701,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
     errs += kind_errs(paths, existing, contents, existing_contents)
     errs += list_mark_errs(paths, existing, contents, existing_contents)
     errs += side_review_errs(paths, existing, contents, existing_contents)
+    errs += ledger_quote_errs(paths, existing, contents, existing_contents, head)
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -2200,15 +2288,48 @@ def selftest():
     assert any("rule 34" in e for e in _sval(_sinst(
         "IN_REVIEW", _stamp.replace("  evidence: checks 2/2 sampled exact\n", "")))); ok += 1
 
+    # Rule 35 ledger-quote plants (n-3141): quote 58/11 citing fca153c6
+    # at a later head without the stale label refuses; labelled passes.
+    _lq = "section-zero/jobs/plans/hq/inbox_ravi/r-9999-x.md"
+    _later = "5867ef11" + "0" * 32
+    def _lqe(text, head=_later, existing=set(), ec=None):
+        return ledger_quote_errs([_lq], existing, {_lq: text}, ec, head)
+    assert any("rule 35" in e for e in _lqe(
+        "58 stars, 11/101 graduated (ledger@fca153c6)\n")); ok += 1  # planted refuse
+    assert _lqe("58 stars, 11/101 graduated, stale-as-of fca153c6\n") == []; ok += 1  # planted pass
+    assert _lqe("58 stars, 11/101 graduated (ledger@5867ef11)\n") == []; ok += 1  # cites receipt head
+    assert any("without the ledger head" in e for e in _lqe(
+        "58 stars, 11/101 graduated\n")); ok += 1  # no citation refuses
+    assert any("unproven" in e for e in _lqe(
+        "58 stars (ledger@fca153c6)\n", head=None)); ok += 1  # no receipt head refuses
+    assert _lqe("58 stars, stale-as-of fca153c6\n", head=None) == []; ok += 1  # stale label needs no head
+    assert _lqe("no ledger numbers here\n") == []; ok += 1
+    assert _lqe("58 stars (ledger@fca153c6)\n", existing={_lq},
+                ec={_lq: "58 stars (ledger@fca153c6)\n"}) == []; ok += 1  # unchanged landed bytes exempt
+    _dash35 = "section-zero/jobs/plans/plan/OBJECT_DASHBOARD.md"
+    assert any("rule 35" in e for e in ledger_quote_errs(
+        [_dash35], {_dash35}, {_dash35: "Stars 58 · graduated 11/101\n"},
+        {_dash35: "old\n"}, _later)); ok += 1  # dashboard in scope, changed bytes bind
+    assert any("rule 35" in e for e in validate(
+        [_lq], set(), {_lq: "58 stars (ledger@fca153c6)\n"}, head=_later)); ok += 1  # validate wires it
+    _hist = "Stars 35, graduated 7/101.\n"
+    assert ledger_quote_errs([_dash35], {_dash35},
+        {_dash35: _hist + "new drop, no quote\n"}, {_dash35: _hist},
+        _later) == []; ok += 1  # historical dashboard quote, gained lines clean
+    assert any("rule 35" in e for e in ledger_quote_errs([_dash35],
+        {_dash35}, {_dash35: _hist + "Stars 58, graduated 11/101.\n"},
+        {_dash35: _hist}, _later)); ok += 1  # gained quote line binds
+
     print(f"batch_gate selftest {ok}/{ok} PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
-    man = tree_file = None
+    man = tree_file = head = None
     it = iter(argv)
     for a in it:
         if a == "--manifest": man = next(it, None)
         elif a == "--tree-file": tree_file = next(it, None)
+        elif a == "--head": head = next(it, None)  # queue-receipt head, rule 35
         else: print(f"usage: unknown arg {a}", file=sys.stderr); return 2
     if not man: print("usage: --manifest required", file=sys.stderr); return 2
     try: files = json.load(open(man))["files"]
@@ -2219,7 +2340,7 @@ def main(argv):
         except Exception as e: print(f"usage: bad tree file: {e}", file=sys.stderr); return 2
     contents = {}
     for path, local in files.items():
-        if LANE_RESP_RX.search(path) or LANE_TLDR_RX.search(path) or INSTANCE_RX.search(path) or CLAIM_RX.search(path) or SUBMIT_RX.search(path) or path.endswith("plans/hq/HQ.json") or path.endswith("plans/plan/PIPELINE.md") or WORKCLAIM_RX.search(path) or NOTE_RX.search(path) or REGISTRY_RX.search(path) or CHECKER_RX.search(path) or path.endswith(".py") or ("/job_types/" in path and path.endswith(".md")) or any(path.endswith(s) for s in SINGLETONS):
+        if LANE_RESP_RX.search(path) or LANE_TLDR_RX.search(path) or INSTANCE_RX.search(path) or CLAIM_RX.search(path) or SUBMIT_RX.search(path) or path.endswith("plans/hq/HQ.json") or path.endswith("plans/plan/PIPELINE.md") or WORKCLAIM_RX.search(path) or NOTE_RX.search(path) or REGISTRY_RX.search(path) or CHECKER_RX.search(path) or path.endswith(".py") or ("/job_types/" in path and path.endswith(".md")) or any(path.endswith(s) for s in SINGLETONS) or LEDGER_QUOTE_RX.search(path):
             try: contents[path] = open(local, encoding="utf-8", errors="replace").read()
             except Exception: pass  # missing content -> refused unproven in validate
             # paired TLDR: in manifest, else beside the resp local file
@@ -2246,7 +2367,7 @@ def main(argv):
                     if alocal:
                         try: contents[asks_key] = open(alocal, encoding="utf-8", errors="replace").read()
                         except Exception: pass  # absent -> rule 22 tree/fail-closed path
-    errs = validate(list(files), existing, contents)
+    errs = validate(list(files), existing, contents, head=head)
     for e in errs: print(f"REFUSED {e}", file=sys.stderr)
     return 3 if errs else 0
 

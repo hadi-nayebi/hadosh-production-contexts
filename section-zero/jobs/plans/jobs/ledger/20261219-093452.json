@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "TLDR-B0932",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-0932.md",
+   "hq/lane_wakeup/TestB/20261219-0932.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0932 picked none exit4",
+  "enqueued_at": 1797690815.5245645
+ },
+ {
+  "job_id": "TLDR-0927b",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "core/jobs/batch_gate.py",
+   "core/jobs/mirror_check.py",
+   "hq/_workclaims/batch-gate.lock",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 593,
+  "lines_removed": 363,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ledger-quote gate rule 35 (n-3141) + star ledger regen REG33 DONE REG34 rows",
+  "enqueued_at": 1797690824.8452325
+ },
+ {
+  "job_id": "TLDR-P0932",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0932.md",
+   "hq/lane_wakeup/Production/20261219-0932.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0932 picked none caught up",
+  "enqueued_at": 1797690829.3498113
+ },
+ {
+  "job_id": "SWEEP-0934",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0929-resp.md",
+   "hq/team_ravi/context-20261219-0931__context__0931.md",
+   "hq/team_ravi/production-20261219-0932__production__0932.md",
+   "hq/team_ravi/testb-20261219-0932__testb__0932.md"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

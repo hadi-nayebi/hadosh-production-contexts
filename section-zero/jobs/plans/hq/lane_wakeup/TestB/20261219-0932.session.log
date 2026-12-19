@@ -1,0 +1,20 @@
+session_id: dbb3e275-86bf-4843-9623-7a4ef0cbd255
+09:32:11 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md + prev 0930 TLDR/resp
+09:32:20 step 1 EXIT 0 type v15 read; prev picked none, resp present
+09:32:20 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -3 FETCH_HEAD
+09:32:22 step 2 EXIT 0 fresh head ef6b000a5e batch 09:31:24
+09:32:35 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+09:32:35 step 3 EXIT 0 seen 
+09:32:35 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+09:32:35 step 4 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+09:32:35 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+09:32:35 step 5 EXIT 0 communication 
+09:32:41 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0932 --side ravi --claim
+09:32:50 step 6 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt TestB debt=7 oldest 20261218-1603: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps SKIPPED PDF-SEG-CONTEXT-U10S3-
+09:32:58 step 7 RUN scan local job_instances lifecycles + fresh git REG34/REG35
+09:33:11 step 7 EXIT 0 scan CLAIMABLE0 SUBMITTED1 PENDING2 local; fresh REG34 ravi DONE per 302daeed9d, noema SUBMITTED own-side owed, REG35 PENDING pass2 owed noema
+09:33:26 DECIDE picked none exit4 verified fresh: no owed TestB review/xrev/pass2 (REG34 ravi DONE, noema SUBMITTED own-side owed noema, REG35 pass2 owed noema); reuse repeated A-1346/A-37 not new ask
+09:33:26 step 8 RUN write TLDR 20261219-0932.md
+09:33:26 step 8 EXIT 0 TLDR written picked none checks 1/1
+09:33:35 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0932 "TestB 0932 picked none exit4" --files plans/hq/lane_wakeup/TestB/20261219-0932.md plans/hq/lane_wakeup/TestB/20261219-0932.session.log --author ravi
+09:33:35 step 9 EXIT 0 jobcommit TLDR-B0932 queued/landed as printed

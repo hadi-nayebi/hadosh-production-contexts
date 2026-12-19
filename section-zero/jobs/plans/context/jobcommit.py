@@ -1696,8 +1696,21 @@ def _landed_content(rel):
     except Exception:
         return None
 
+def _receipt_head():
+    """Branch head at queue receipt from the local mirror's FETCH_HEAD
+    (only when that fetch was muse/sz-jobs); None when unprovable --
+    batch_gate rule 35 then refuses an unlabelled ledger quote."""
+    try:
+        fh = open(os.path.join(MIRROR, '.git', 'FETCH_HEAD')).read()
+        if f"branch '{BR}'" not in fh:
+            return None
+        sha = fh.split()[0]
+        return sha if re.fullmatch(r'[0-9a-f]{40}', sha) else None
+    except Exception:
+        return None
+
 def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
-                            existing_contents=None):
+                            existing_contents=None, head=None):
     """[refusal] for plans/-relative rels in one commit set, [] when clean.
     existing: PRE-prefixed remote paths (None = pusher remote_map);
     local_rels: plans/-relative inbox paths on disk (None = scan L);
@@ -1832,6 +1845,33 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
                         _iec[PRE + r] = _old
             mirror_errs += bg.side_review_errs(manifest, set(existing),
                                                _cmap, _iec)
+        # Rule 35 ledger-quote mirror (n-3141): note/dashboard quoting
+        # star-ledger numbers must cite the queue-receipt head (mirror
+        # FETCH_HEAD on the real path, injected head in tests) or label
+        # the quote stale-as-of the head it read.
+        _lec = {}
+        for r in rels:
+            if existing_contents is not None and r in existing_contents:
+                _lec[PRE + r] = existing_contents[r]
+            elif existing_contents is None and PRE + r in _existing():
+                _old = _landed_content(r)
+                if _old is not None:
+                    _lec[PRE + r] = _old
+        # Test shape (contents=None + explicit local_rels, no head) reads
+        # whatever real note sits at the planted path locally; rule 35
+        # binds the real path (local_rels=None) and injected-head plants.
+        _lq = bg.ledger_quote_errs(
+            manifest, _existing(), _cmap, _lec,
+            head if head is not None
+            else (None if contents is not None else _receipt_head()),
+            require_content=False) \
+            if (contents is not None or local_rels is None
+                or head is not None) else []
+        if contents is None:
+            # Local-read path: a scoped file absent locally is refused
+            # by the missing-file gates, not as ledger-quote unproven.
+            _lq = [e for e in _lq if 'ledger-quote check unproven' not in e]
+        mirror_errs += _lq
         mirror_errs = [e.replace(PRE, 'plans/') for e in mirror_errs]
     if not any(_INBOX_GATE_RX.match(r) or _LANE_RESP_GATE_RX.match(r)
                or r == 'hq/HQ.json' for r in rels):
@@ -2023,6 +2063,24 @@ def test_inbox_batch_gate():
         [note, lock, 'plan/PIPELINE.md'], set(), [], {'plan/PIPELINE.md': _p1 * 2}))
     case('rule15: real local PIPELINE.md passes', inbox_batch_gate_errors(
         ['plan/PIPELINE.md'], set(), []) == [])
+    # Rule 35 ledger-quote mirror plants (n-3141).
+    _later = '5867ef11' + '0' * 32
+    case('rule35: 58/11 citing fca153c6 at later head refused', any(
+        'rule 35' in e for e in inbox_batch_gate_errors(
+            [note, lock], set(), [],
+            {note: '58 stars, 11/101 graduated (ledger@fca153c6)\n'},
+            head=_later)))
+    case('rule35: same quote stale-labelled ok', inbox_batch_gate_errors(
+        [note, lock], set(), [],
+        {note: '58 stars, 11/101 graduated, stale-as-of fca153c6\n'},
+        head=_later) == [])
+    case('rule35: quote citing receipt head ok', inbox_batch_gate_errors(
+        [note, lock], set(), [],
+        {note: '58 stars, 11/101 graduated (ledger@5867ef11)\n'},
+        head=_later) == [])
+    case('rule35: quote without head refused', any(
+        'rule 35' in e for e in inbox_batch_gate_errors(
+            [note, lock], set(), [], {note: '58 stars\n'}, head=_later)))
     # Rules 16-18 mirrors (MAIN-1902j): planted both ways.
     _dash = 'plan/OBJECT_DASHBOARD.md'
     _wlock = 'hq/_workclaims/object-dashboard.lock'
