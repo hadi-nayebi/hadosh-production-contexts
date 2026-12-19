@@ -1,0 +1,2 @@
+instance: PDF-SEG-CONTEXT-U13S3-noema-REG22
+result: context pack for unit-13 S3 (P6/B103.5, P7/B103.6, P8/B103.7) built from locked transcript and DONE segments at pinned sources; carry_in from unit-13/S2 bright guess point, one Purpose claim, every claim cited at claim commit 2224715321381061dc2480bb51b55ff1ff898faf, standards T1-T4 V1-V45 whole; deliverable checks exit 0 in local mirror (see session log)
