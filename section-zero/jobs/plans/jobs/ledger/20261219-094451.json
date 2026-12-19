@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "TLDR-0941r",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/Context/20261219-0941-resp.md",
+   "hq/lane_wakeup/Context/20261219-0941-resp.session.log",
+   "hq/team_ravi/context-20261219-0942__context__0942.md",
+   "jobs/ctx/TLDR-0941r.md"
+  ],
+  "deletes": [],
+  "lines_added": 69,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0941 lane response accept/pass picked none",
+  "enqueued_at": 1797691433.1629164
+ },
+ {
+  "job_id": "SWEEP-0944",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2487.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
