@@ -1,0 +1,15 @@
+session_id: prod-20261219-0125-68ad639c
+01:24:44 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+01:24:46 step 1 EXIT 0 FETCH_HEAD 51f9046c1b batch 01:23:58
+01:25:03 step 2 RUN read OPS-LANE-WAKEUP.md v15 + plans/AGENTS.md + job_types/AGENTS.md + previous 0120 wake/resp
+01:25:03 step 2 EXIT 0 previous picked none caught up, resp exit: none, resp-debt 3
+01:25:34 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0125 --side ravi --run-kind production --claim
+01:25:53 step 3 EXIT 3 NONE claimable, ESCALATION resp-debt debt=3 oldest 20261218-0110
+01:25:53 step 4 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+01:26:02 step 4 EXIT 0 seen ok, open 191 lines, lens allocation
+01:26:02 step 5 RUN recompute production counts from instance front matter + check STATUS U6/U7/U8 + resp-debt files
+01:26:15 step 5 EXIT 0 DONE266 HELD37 all C173 BLOCKED1 legibility mint flaw, 0 claimable/submitted/in-review/claimed, resp-debt 3 no -resp files, U6v14 95 U7v12 93 U8v7 66 v8 rendering
+01:26:15 DECIDE caught up, no MINT ask (coverage held for calibration + sole live BLOCKED mint flaw A-1133), capacity to graduation/direct PDF per A-1007
+01:26:43 step 6 RUN write plans/hq/lane_wakeup/Production/20261219-0125.md
+01:26:43 step 6 EXIT 0 TLDR MINIMAL picked none
+01:26:43 step 7 RUN python3 plans/context/jobcommit.py TLDR-P0125 "Production wakeup 0125 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-0125.md plans/hq/lane_wakeup/Production/20261219-0125.session.log --author ravi
