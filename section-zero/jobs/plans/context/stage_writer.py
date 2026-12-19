@@ -163,7 +163,7 @@ def queued_heads():
 class Refused(SystemExit): pass
 
 
-def enqueue(job_id, root, msg, rels, author='ravi', bases=None, base_from=None):
+def enqueue(job_id, root, msg, rels, author='ravi', bases=None, base_from=None, known_errors=None):
     # ORDER GATE (ORDER-GATE-1732, Hadi 17:31): no scene-JSON write until JSON-COMPARTMENTS is done (plans/context/order_gate.py).
     import order_gate; order_gate.check(job_id, rels)
     # BEAT COMPARTMENTS (2026-12-13): a scene edit that stores film time must never land.
@@ -174,6 +174,12 @@ def enqueue(job_id, root, msg, rels, author='ravi', bases=None, base_from=None):
         _spec = _ilu.spec_from_file_location('validate_compartments', _vc)
         _mod = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_mod)
         _errs, _, _ = _mod.check(_root_json)
+        # KNOWN-ERRORS (2026-12-19 15:35, video build): with --known-errors <file> (validator ERROR lines of the base the
+        # job started from) only errors NOT already in the base refuse; pre-existing debt (562 stale U06 map errors) no
+        # longer blocks unrelated landings. Without the flag the old all-errors rule stands.
+        if known_errors:
+            _kn = {l.split('ERROR', 1)[-1].strip() for l in open(known_errors, encoding='utf-8') if l.lstrip().startswith('ERROR')}
+            _errs = [e for e in _errs if str(e).split('ERROR', 1)[-1].strip() not in _kn]
         if _errs:
             raise SystemExit('REFUSED beat compartments: ' + '; '.join(_errs[:5]) +
                              ' (plans/context/JSON_COMPARTMENTS.md)')
@@ -418,7 +424,7 @@ def main(a):
     if a[0] == 'enqueue':
         job = a[1]; root = a[a.index('--root') + 1]; msg = a[a.index('--msg') + 1] if '--msg' in a else 'execute/ready: staging change'
         skip = {a.index('--root'), a.index('--root') + 1} | ({a.index('--msg'), a.index('--msg') + 1} if '--msg' in a else set())
-        bases, base_from, author = {}, None, 'ravi'
+        bases, base_from, author, known = {}, None, 'ravi', None
         for i, x in enumerate(a):
             if x == '--base':
                 kv = a[i + 1]
@@ -426,8 +432,9 @@ def main(a):
                 k, v = kv.rsplit('=', 1); bases[k] = v.strip(); skip |= {i, i + 1}
             elif x == '--base-from': base_from = a[i + 1]; skip |= {i, i + 1}
             elif x == '--author': author = a[i + 1]; skip |= {i, i + 1}   # STAGE-INBOX: teammate credit in ledger
+            elif x == '--known-errors': known = a[i + 1]; skip |= {i, i + 1}
         rels = [x for i, x in enumerate(a[2:], 2) if i not in skip]
-        try: enqueue(job, root, msg, rels, author=author, bases=bases, base_from=base_from)
+        try: enqueue(job, root, msg, rels, author=author, bases=bases, base_from=base_from, known_errors=known)
         except Refused as r: return r.code
         return 0
     if a[0] == '--head-check':

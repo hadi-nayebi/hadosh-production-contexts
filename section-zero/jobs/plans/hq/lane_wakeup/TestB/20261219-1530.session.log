@@ -1,0 +1,14 @@
+session_id: worker-TestB-1530-7c41a9e2
+15:30:44 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+15:30:52 step 1 EXIT 0 fetch done
+15:31:07 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1530 --side ravi --claim
+15:31:35 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+15:31:38 step 3 EXIT 0 asks saved
+15:31:52 step 2 EXIT 4 lane_wake output saved
+15:32:38 step 4 RUN grep lifecycle SUBMITTED/IN_REVIEW plans/job_instances
+15:32:40 step 4 EXIT 0 owed scan done
+15:33:33 DECIDE picked none: exit4, only 2 CLAIMABLE both noema, ravi REG47+REG20 PENDING, 0 SUBMITTED/IN_REVIEW owed, no critique offered
+15:33:33 step 5 RUN write TLDR plans/hq/lane_wakeup/TestB/20261219-1530.md
+15:33:33 step 5 EXIT 0 TLDR written
+15:33:46 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1530 TestB wakeup picked none --files plans/hq/lane_wakeup/TestB/20261219-1530.md plans/hq/lane_wakeup/TestB/20261219-1530.session.log --author ravi
+15:33:50 step 6 EXIT 0 jobcommit done

@@ -9360,3 +9360,11 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-19T20:33:47Z"}
 {"ev": "add", "id": "A-1464", "job": "sz-prod-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "record critique pass2 (non-minting side) on PDF-SEG-DRAFT-U6S4-ravi-REG20 so pair can go CLAIMABLE; ravi pass2 on noema twin done, noema twin CLAIMABLE local", "evidence": "Production 1528 lane_wake exit4 NONE claimable, skipped REG20-noema side!=ravi; local REG20-noema CLAIMABLE REG20-ravi PENDING pass1 ravi-mint1452 20:22Z audit p0, pair absent at fresh git head 99b5d5ce396, production CLAIMABLE0", "concept": "C313", "ts": "2026-12-19T20:34:24Z"}
 {"ev": "add", "id": "A-1465", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint/pass2 Context/ravi claimable work ahead; ravi REG47+REG20 PENDING, only noema copies CLAIMABLE, nothing ravi-claimable", "evidence": "Context 1532 lane_wake exit 4 SKIPPED both noema-side, census DONE 877 CLAIMABLE 2 noema PENDING 2 ravi SUBMITTED/IN_REVIEW 0 HELD 40, unchanged from 1527", "concept": "C149", "ts": "2026-12-19T20:34:34Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T20:35:43Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T20:35:45Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T20:36:47Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T20:36:48Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T20:37:22Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T20:37:24Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-19T20:37:49Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "allocation", "ts": "2026-12-19T20:37:51Z"}
