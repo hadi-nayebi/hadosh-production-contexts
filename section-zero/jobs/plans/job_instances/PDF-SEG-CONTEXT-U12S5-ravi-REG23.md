@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U12S5-ravi-REG23
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG23 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-12 S5 (panels P11,P12; beats B101.1,B101.2, no consolidations) from DONE PDF-SEGMENT-U12-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-12 S5 (earlier unit-12: S4 REG3, S2
@@ -163,9 +163,19 @@ history:
 - 2026-12-19T11:05:05+00:00 CLAIMABLE->CLAIMED by TestB-0604
 - 2026-12-19T11:06:14+00:00 CLAIMED->RUNNING
 - 2026-12-19T11:06:14+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U12S5-ravi-REG23/context_pack.md
+- 2026-12-19T11:07:00+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 maker_run: TestB-0604
 kill_at: '2026-12-19T11:25:05+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U12S5-ravi-REG23/context_pack.md
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: 'TestB 0604: checks 2/2'
+  at: '2026-12-19T11:07:00+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-19T11:07:00+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
