@@ -1,0 +1,101 @@
+[
+ {
+  "job_id": "TLDR-0107",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0107-resp.md",
+   "hq/lane_wakeup/Context/20261219-0107-resp.session.log",
+   "hq/lane_wakeup/TestB/20261219-0106-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0106-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 0106 accept"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0107",
+  "enqueued_at": 1797660577.2623389
+ },
+ {
+  "job_id": "MANIFESTO-0100-1219",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-0100-1219.md",
+   "hq/asks.jsonl",
+   "hq/team_ravi/manifesto-20261219-0106__manifesto__0106.md",
+   "jobs/ctx/MANIFESTO-0100-1219.md",
+   "manifesto/20261219-01.md"
+  ],
+  "deletes": [],
+  "lines_added": 64,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "MANIFESTO-0100-1219.md": [
+    0,
+    183
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 01:00: pusher restarted, bridge audits, A-1131",
+  "enqueued_at": 1797660596.1530447
+ },
+ {
+  "job_id": "TLDR-P0108",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0108.md",
+   "hq/lane_wakeup/Production/20261219-0108.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 57,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0108 picked none caught up",
+  "enqueued_at": 1797660612.349403
+ },
+ {
+  "job_id": "TLDR-B0109",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-0109.md",
+   "hq/lane_wakeup/TestB/20261219-0109.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0109 picked none exit3",
+  "enqueued_at": 1797660661.43301
+ },
+ {
+  "job_id": "SWEEP-0113",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0105-resp.md",
+   "hq/team_ravi/context-20261219-0109__context__0109.md",
+   "hq/team_ravi/production-20261219-0108__production__0108.md",
+   "hq/team_ravi/testb-20261219-0109__testb__0109.md"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

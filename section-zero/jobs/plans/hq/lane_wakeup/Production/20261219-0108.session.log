@@ -1,0 +1,35 @@
+session_id: prod-worker-20261219-0108-a1
+01:09:08 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+01:09:11 step 1 EXIT 0 85a117b319 r-2402: U7 v11 claim, blind score ask 
+01:09:11 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+01:09:11 step 2 EXIT 0 seen 
+01:09:11 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+01:09:12 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+01:09:12 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+01:09:12 step 4 EXIT 0 allocation 
+01:09:12 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0108 --side ravi --run-kind production --claim
+01:09:27 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked 
+01:09:44 step 6 RUN bash -c wc -l < ~/workspace/scratch/prod0108-3.out; head -1 ~/workspace/scratch/prod0108-3.out | cut -c1-80; tail -1 ~/workspace/scratch/prod0108-3.out | cut -c1-80
+01:09:44 step 6 EXIT 0 191 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET 🔴 REPEATED A-1043 NOEMA · record critique pass2 (non-minting side) on PDF-PA 
+01:09:44 step 7 RUN python3 -c 
+import glob,re,collections
+c=collections.Counter(); held=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read()
+ m=re.search(r'^run_kind: (\S+)',t,re.M); l=re.search(r'^lifecycle: (\S+)',t,re.M)
+ if m and m.group(1)=='production' and l:
+  c[l.group(1)]+=1
+  if l.group(1)=='HELD':
+   h=re.search(r'^held_on: (.*)$',t,re.M); held.append(h.group(1)[:60] if h else '?')
+print(dict(c)); print('held_sample',collections.Counter(held).most_common(3))
+
+01:09:44 step 7 EXIT 0 {'DONE': 266, 'REJECTED': 5, 'INVALIDATED': 10, 'HELD': 37, 'CANCELLED': 5} held_sample [("'C173 production hold on PDF-PANEL-IMAGE (calibration vs app", 18), ("'C173 production hold on PDF-ASSEMBLE (
+01:09:44 step 8 RUN bash -c for u in 06 07 08; do echo unit-$u; ls -t ~/workspace/your_files/section-zero-pdfs-ravi/unit-$u/*.pdf 2>/dev/null | head -3; cat ~/workspace/your_files/section-zero-pdfs-ravi/unit-$u/STATUS.json 2>/dev/null; echo; done
+01:09:45 step 8 EXIT 0 unit-06 /home/hatch/workspace/your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v14t.pdf /home/hatch/workspace/your_files/section-zero-pdfs-ravi/unit-06/unit-06-ravi-v14.pdf /home/hatch/workspace
+01:09:45 step 9 RUN bash -c for s in 20261218-0110 20261218-0223 20261218-0446; do ls plans/hq/lane_wakeup/Production/$s-resp.md 2>&1; done; grep -H "^exit:" plans/hq/lane_wakeup/Production/20261219-0105-resp.md
+01:09:45 step 9 EXIT 0 ls: cannot access 'plans/hq/lane_wakeup/Production/20261218-0110-resp.md': No such file or directory ls: cannot access 'plans/hq/lane_wakeup/Production/20261218-0223-resp.md': No such file or director
+01:10:00 DECIDE picked none exit 3 is caught-up (HELD 37 all C173 calibration), no MINT ask, capacity to graduation/direct PDF per A-1007
+01:10:00 DECIDE no new ask: resp-debt/exit-none already A-949/A-707, reallocation A-1007; lens allocation clean beyond those
+01:10:05 step 10 RUN write plans/hq/lane_wakeup/Production/20261219-0108.md
+01:10:05 step 10 EXIT 0 TLDR written
+01:10:10 step 11 RUN python3 plans/context/jobcommit.py TLDR-P0108 "Production wakeup 0108 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-0108.md plans/hq/lane_wakeup/Production/20261219-0108.session.log --author ravi
