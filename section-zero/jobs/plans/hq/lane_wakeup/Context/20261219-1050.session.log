@@ -1,0 +1,15 @@
+session_id: worker-20261219-1050-context
+10:50:15 step 1 RUN cd ~/workspace/section-zero/polish && date; ls OPS-LANE-WAKEUP/asks/lane_wake
+10:50:15 step 1 EXIT 0 type/asks/picker present, stamp 1050
+10:50:20 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v15 + plans/AGENTS.md + plans/job_types/AGENTS.md; git fetch --depth 1500 origin muse/sz-jobs
+10:50:23 step 2 EXIT 0 fresh head 6e29a2b9c2 claim PDF-SEG-CONTEXT-U6S2-noema-REG38 Forward-1048
+10:51:00 step 3 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr; ls Context lane_wakeup; cat 1047 pair
+10:51:00 step 3 EXIT 0 seen/open/lens exit 0, lens communication, prev 1047 resp present, many REPEATED asks
+10:51:30 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1050 --side ravi --claim
+10:51:30 step 4 EXIT 4 NONE claimable; SKIPPED ravi-REG37 own-side, noema-REG37 awaiting own side_review, ravi-REG38 own-side SUBMITTED
+10:51:45 step 5 RUN census lifecycles + REG37/REG38 rows; asks.py open count; git fetch fresh head
+10:52:00 step 5 EXIT 0 DONE 853 CLAIMABLE 0 PENDING 0 SUBMITTED 2 IN_REVIEW 1 CLAIMED 1 HELD 40; asks 188 open; fresh cf482d596f
+10:52:00 DECIDE picked none exit4 correct: ravi-REG38 SUBMITTED Production-1047 owed noema cross-review, noema-REG38 CLAIMED Forward-1048, ravi-REG37 IN_REVIEW owed noema, noema-REG37 SUBMITTED awaiting own side stamp; no eligible Context claim/review/cross-review/pass2; reuse A-1374, no duplicate ask
+10:52:10 step 6 RUN write plans/hq/lane_wakeup/Context/20261219-1050.md (critique pass1: bound lines once, none/none stamps, queued TLDR-1050; pass2: census/lens/asks/streams match evidence)
+10:52:10 step 6 EXIT 0 TLDR written
+10:52:20 step 7 RUN python3 plans/context/jobcommit.py TLDR-1050 "Context wakeup 1050 picked none exit4" --files plans/hq/lane_wakeup/Context/20261219-1050.md plans/hq/lane_wakeup/Context/20261219-1050.session.log --author ravi
