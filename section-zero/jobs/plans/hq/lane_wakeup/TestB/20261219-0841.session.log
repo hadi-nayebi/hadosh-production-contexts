@@ -1,0 +1,18 @@
+session_id: TestB-0841-worker-20261219
+08:42:04 step 1 RUN git fetch fresh muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 0835 pair
+08:42:06 step 1 EXIT 0 fetched, prev 0835 REG31 ravi SUBMITTED + resp accept
+08:42:26 step RUN asks.py seen
+08:42:26 step RUN asks.py open
+08:42:26 step RUN asks.py lens
+08:42:38 step 2 EXIT 0 asks seen/open 277 open oldest A-37 852 runs, lens growth
+08:42:38 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0841 --side ravi --claim
+08:43:12 step 3 EXIT 4 NONE claimable 4 SKIPPED resp-debt7
+08:43:12 step 4 RUN lifecycle scan plans/job_instances/*.md + candidate lifecycles
+08:43:12 step 4 EXIT 0 scan done CLAIMABLE 0 in top-level instances
+08:43:54 step 5 RUN asks.py add MINT picked-none CLAIMABLE 0
+08:43:54 step 5 EXIT 0 ask added (see output)
+08:44:16 DECIDE picked none is mint fault not lane-map: picker offered 4 real candidates, all correctly ineligible (3 ravi IN_REVIEW await Noema cross-review, noema REG31 SUBMITTED awaits own-side stamp); no review/xrev/pass2 eligible for TestB this wake
+08:44:16 step 6 RUN write TLDR 20261219-0841.md
+08:44:16 step 6 EXIT 0 TLDR written
+08:44:16 step 7 RUN python3 plans/context/jobcommit.py TLDR-B0841 TestB-0841-picked-none --files TLDR session-log asks.jsonl --author ravi
+08:44:26 step 7 EXIT 0 jobcommit queued TLDR-B0841 (see output)
