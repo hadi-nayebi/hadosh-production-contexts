@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U7S2-noema-REG41
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG41 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S2 (panels P3,P4; beats B068, B068.1) from DONE PDF-SEGMENT-U7-pool-PROD; earlier unit-07 SEG-CONTEXT pairs covered only S1 (REG1), S2 has only a ravi PROD copy, and S2 is the next unpaired segment in
@@ -106,8 +106,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-1236
+claimed_at: '2026-12-19T17:36:36+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -141,19 +141,32 @@ critique:
   by: ravi-sprint1152
   at: '2026-12-19T16:57:06+00:00'
   verdict: clean
-  note: 'pass1 checked twice before record (create-criticize-update x2): (1) inputs exist, unit-07 S2 panels P3-P4 beats B068/B068.1 index2 of 5 prev S1 per DONE PDF-SEGMENT-U7-pool-PROD segments.json, prev S1 REG1 pair DONE, priority6 held_on empty, no prior U7S2 context pair (only ravi PROD copy), next unpaired segment after REG40 U6S4; PDF-APPLY not minted: no DONE PDF-STAMP80 input exists, minting it would be held garbage. (2) recheck: pair diff side tokens+mint second only, input_sha 66d6acb3 skill_sha 80910dfc identical, type_version12 both, 3 source pins match FETCH_HEAD blobs (segments 8f82a9dd, transcript b7665d70, standards 02ed877b), standards_ids WHOLE transcript+visual groups T1-T4 V1-V45 per A-1316, deliverable check binds --unit unit-07 --segment S2 --segment-index 2 --prev-segment S1, target context_pack absent both sides, mint_critique audit p0 clean both exit0; pass2 owed noema (minted_by ravi both), leave PENDING'
+  note: 'pass1 checked twice before record (create-criticize-update x2): (1) inputs exist, unit-07 S2 panels P3-P4 beats B068/B068.1 index2 of 5 prev S1 per DONE PDF-SEGMENT-U7-pool-PROD segments.json,
+    prev S1 REG1 pair DONE, priority6 held_on empty, no prior U7S2 context pair (only ravi PROD copy), next unpaired segment after REG40 U6S4; PDF-APPLY not minted: no DONE PDF-STAMP80 input exists, minting
+    it would be held garbage. (2) recheck: pair diff side tokens+mint second only, input_sha 66d6acb3 skill_sha 80910dfc identical, type_version12 both, 3 source pins match FETCH_HEAD blobs (segments 8f82a9dd,
+    transcript b7665d70, standards 02ed877b), standards_ids WHOLE transcript+visual groups T1-T4 V1-V45 per A-1316, deliverable check binds --unit unit-07 --segment S2 --segment-index 2 --prev-segment S1,
+    target context_pack absent both sides, mint_critique audit p0 clean both exit0; pass2 owed noema (minted_by ravi both), leave PENDING'
   side: ravi
 - pass: 2
   by: noema
   at: '2026-12-19T17:03:28+00:00'
   verdict: clean
-  note: 'pass2 n-3169 non-minting side: U7 S2 P3-P4 B068+B068.1 index2of5 prev S1 verified vs segments 8f82a9dd + transcript b7665d70 B068 third-number-material B068.1 cabin-cottage pull apart objective matches locked lines no S1 repeat no S3 invent pair diff side-tokens only input_sha 66d6acb3 skill_sha 80910dfc type v12 standards whole T1-T4 V1-V45 context_pack field equals deliverable path held_on empty pass1 clean'
+  note: 'pass2 n-3169 non-minting side: U7 S2 P3-P4 B068+B068.1 index2of5 prev S1 verified vs segments 8f82a9dd + transcript b7665d70 B068 third-number-material B068.1 cabin-cottage pull apart objective
+    matches locked lines no S1 repeat no S3 invent pair diff side-tokens only input_sha 66d6acb3 skill_sha 80910dfc type v12 standards whole T1-T4 V1-V45 context_pack field equals deliverable path held_on
+    empty pass1 clean'
   side: noema
 held_since: ''
 history:
 - 2026-12-19T16:56:36+00:00 PLANNED->PENDING minted
+- 2026-12-19T17:06:09+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-19T17:36:36+00:00 CLAIMABLE->CLAIMED by TestB-1236
 maker_run: ''
 held_minutes: 0
+kill_at: '2026-12-19T17:56:36+00:00'
+run_by_other_side: ravi-TestB after 30m claim deadline
+paired_makers:
+- TestB
+- Context
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

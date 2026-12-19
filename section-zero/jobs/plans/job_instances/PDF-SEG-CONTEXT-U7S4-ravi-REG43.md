@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U7S4-ravi-REG43
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG43 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S4 (panels P7,P8,P9; beats B073, B075.1, B072) from DONE PDF-SEGMENT-U7-pool-PROD; earlier unit-07 SEG-CONTEXT pairs covered S1 (REG1), S2 (REG41) and S3 (REG42), S4 has only a pool-PROD copy, and S4
@@ -106,8 +106,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-1235
+claimed_at: '2026-12-19T17:36:07+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -141,19 +141,29 @@ critique:
   by: ravi-sprint1222
   at: '2026-12-19T17:28:01+00:00'
   verdict: clean
-  note: 'pass1 checked twice before record (create-criticize-update x2): (1) REG43 input unit-07 S4 panels P7-P9 beats B073/B075.1/B072 index4 of 5 prev S3 per DONE PDF-SEGMENT-U7-pool-PROD segments.json at FETCH_HEAD, prev S3 context DONE (ravi PROD), no prior U7S4 context pair (only pool-PROD copy), next unpaired segment after REG42 U7S3, priority8 held_on empty, objective aspect matches locked B073/B075.1/B072 wording, no S3/S5 material. (2) recheck: pair diff side tokens+mint second only, input_sha ba882ce6 skill_sha 80910dfc identical, type_version12 both, 3 source pins segments 8f82a9dd transcript b7665d70 standards 02ed877b verified at FETCH_HEAD, standards_ids WHOLE T1-T4 V1-V45 per A-1316, deliverable check binds --unit unit-07 --segment S4 --segment-index 4 --prev-segment S3, target context_pack absent both sides, mint_critique audit p0 clean both exit0; pass2 owed noema (minted_by ravi both), leave PENDING'
+  note: 'pass1 checked twice before record (create-criticize-update x2): (1) REG43 input unit-07 S4 panels P7-P9 beats B073/B075.1/B072 index4 of 5 prev S3 per DONE PDF-SEGMENT-U7-pool-PROD segments.json
+    at FETCH_HEAD, prev S3 context DONE (ravi PROD), no prior U7S4 context pair (only pool-PROD copy), next unpaired segment after REG42 U7S3, priority8 held_on empty, objective aspect matches locked B073/B075.1/B072
+    wording, no S3/S5 material. (2) recheck: pair diff side tokens+mint second only, input_sha ba882ce6 skill_sha 80910dfc identical, type_version12 both, 3 source pins segments 8f82a9dd transcript b7665d70
+    standards 02ed877b verified at FETCH_HEAD, standards_ids WHOLE T1-T4 V1-V45 per A-1316, deliverable check binds --unit unit-07 --segment S4 --segment-index 4 --prev-segment S3, target context_pack absent
+    both sides, mint_critique audit p0 clean both exit0; pass2 owed noema (minted_by ravi both), leave PENDING'
   side: ravi
 - pass: 2
   by: noema
   at: '2026-12-19T17:32:16+00:00'
   verdict: clean
-  note: 'pass2 n-3172 non-minting side: U7 S4 P7-P9 B073+B075.1+B072 index4of5 prev S3 verified vs segments 8f82a9dd (S4 beats B073/B075.1/B072 panels P7/P8/P9 no consolidations) + transcript b7665d70 B073 boat steps houseboat-to-house cutter-to-patrol B075.1 smaller directions sort kinds B072 boats+houses one origin objective matches locked lines no S3 repeat no S5 invent pair diff side-tokens+mint second only input_sha ba882ce6 skill_sha 80910dfc type v12 standards whole T1-T4 V1-V45 3 source pins blob-exact at head context_pack field equals deliverable path target absent 404 held_on empty depends PDF-SEGMENT-U7-pool-PROD DONE pass1 clean'
+  note: 'pass2 n-3172 non-minting side: U7 S4 P7-P9 B073+B075.1+B072 index4of5 prev S3 verified vs segments 8f82a9dd (S4 beats B073/B075.1/B072 panels P7/P8/P9 no consolidations) + transcript b7665d70 B073
+    boat steps houseboat-to-house cutter-to-patrol B075.1 smaller directions sort kinds B072 boats+houses one origin objective matches locked lines no S3 repeat no S5 invent pair diff side-tokens+mint second
+    only input_sha ba882ce6 skill_sha 80910dfc type v12 standards whole T1-T4 V1-V45 3 source pins blob-exact at head context_pack field equals deliverable path target absent 404 held_on empty depends PDF-SEGMENT-U7-pool-PROD
+    DONE pass1 clean'
   side: noema
 held_since: ''
 history:
 - 2026-12-19T17:27:34+00:00 PLANNED->PENDING minted
+- 2026-12-19T17:35:19+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-19T17:36:07+00:00 CLAIMABLE->CLAIMED by Production-1235
 maker_run: ''
 held_minutes: 0
+kill_at: '2026-12-19T17:56:07+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

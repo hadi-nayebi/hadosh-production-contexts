@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "TLDR-1234",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1233-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1233-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1233 accept",
+  "enqueued_at": 1797701765.8565986
+ },
+ {
+  "job_id": "CLAIM-Production-1235",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U7S4-ravi-REG43.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U7S4-ravi-REG43 by Production-1235 before work",
+  "enqueued_at": 1797701768.5580304
+ },
+ {
+  "job_id": "CLAIM-TestB-1236",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U7S2-noema-REG41.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U7S2-noema-REG41 by TestB-1236 before work",
+  "enqueued_at": 1797701796.719447
+ },
+ {
+  "job_id": "SWEEP-1237",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-1234__testb__1234.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
