@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "TLDR-B0501",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0501.md",
+   "hq/lane_wakeup/TestB/20261219-0501.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0501 picked none exit4 starved ravi queue",
+  "enqueued_at": 1797674601.3450367
+ },
+ {
+  "job_id": "CLAIM-Context-0502",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG11.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-DRAFT-U11S1-ravi-REG11 by Context-0502 before work",
+  "enqueued_at": 1797674631.0341513
+ },
+ {
+  "job_id": "TLDR-0502",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0501-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0501-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "review-failed",
+  "what": "TestB response 0501 accept",
+  "enqueued_at": 1797674632.5282216
+ },
+ {
+  "job_id": "SWEEP-0504",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-0501__testb__0501.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
