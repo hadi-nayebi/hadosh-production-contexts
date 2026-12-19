@@ -1,0 +1,16 @@
+session_id: 51e82113-9289-454c-afa2-2e7f81978c70
+13:36:45 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP.md; asks seen/open/lens
+13:36:57 step 1 EXIT 0 fetch ok, OPS-LANE-WAKEUP v15 read
+13:36:57 step 2 RUN asks seen/open/lens; ls previous TestB reports
+13:37:04 step 2 EXIT 0 asks open huge list lens=production prev 1330 paired
+13:37:04 step 3 RUN cat prev 1330 TLDR+resp head; lane_wake claim TestB
+13:37:29 step 3 EXIT 4 NONE claimable resp-debt10 REG18 noema, ravi REG44/45 IN_REVIEW, ravi REG18 SUBMITTED own-side
+13:37:29 step 4 RUN instance states REG18/19/44/45; asks open count; queue lifecycle counts
+13:37:38 step 4 EXIT 0 REG18 ravi SUBMITTED Production-1333, REG19 pair PENDING, REG44/45 IN_REVIEW, asks315, queue CLAIMABLE1 SUBMITTED1 IN_REVIEW2 PENDING2
+13:37:38 step 5 RUN grep critique records REG19; check TLDR-B1330 landed in fresh git
+13:38:01 step 5 EXIT 0 REG19 pass1 clean both, pass2 owed noema; 1330 landed in fresh git
+13:38:01 DECIDE picked none exit4 is mint/side stall not lane fault; no stamp eligible this lane (REG18/44/45 await noema cross-review, REG19 pass2 noema)
+13:38:01 step 6 RUN write TLDR 20261219-1336.md
+13:38:28 step 6 EXIT 0 TLDR written
+13:38:28 step 7 RUN validate TLDR bound lines; jobcommit TLDR-B1336
+13:38:36 step 7 EXIT 0 bound lines each once, session RUN corrected to 7
