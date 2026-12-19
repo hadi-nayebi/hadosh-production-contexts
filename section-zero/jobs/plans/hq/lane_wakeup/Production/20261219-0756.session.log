@@ -1,0 +1,10 @@
+session_id: prod-worker-20261219-0756-a1
+07:56:29 step 0 RUN date/ls/mkdir
+07:56:29 step 0 EXIT 0 stamp 20261219-0756
+07:56:40 step 1 RUN asks.py seen/open/lens + git fetch
+07:57:00 step 1 EXIT 0 asks 196 open lens truth fetch fb1398b2 exit0
+07:57:00 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0756 --side ravi --run-kind production --claim
+07:57:10 step 2 EXIT 4 NONE claimable; resp-debt 5 oldest 20261218-0110; skipped PDF-SEG-DRAFT-U13S4-noema-REG17 side noema
+07:57:20 step 3 RUN production census python frontmatter scan
+07:57:25 step 3 EXIT 0 production DONE267 HELD37 REJECTED5 INVALIDATED11 CANCELLED5, 0 open; open test CLAIMABLE REG17 noema, SUBMITTED REG15-R noema Forward-0748
+07:57:30 step 4 DECIDE picked none caught up, no MINT ask, capacity to graduation; resp-debt finding routed

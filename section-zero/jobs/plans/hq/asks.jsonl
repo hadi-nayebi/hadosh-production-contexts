@@ -8338,3 +8338,13 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T12:53:44Z"}
 {"ev": "add", "id": "A-1297", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint ravi-side TestB-claimable test work ahead: 0752 wake filled only by critique pass2, 0 CLAIMABLE builds either side, only PENDING REG17 pair", "evidence": "TestB 0752 lane_wake exit5 CRITIQUE PDF-SEG-DRAFT-U13S4-noema-REG17 pass2, scan CLAIMABLE0 SUBMITTED0 IN_REVIEW0 PENDING2, fresh head b54bad9f26, repeats A-37", "concept": "C149", "ts": "2026-12-19T12:53:49Z"}
 {"ev": "add", "id": "A-1298", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Fix REG17 pass2 ownership wording: objective says pass2 owed by non-minting Noema, minted_by=noema on noema copy, picker offered ravi TestB pass2 and engine accepted", "evidence": "TestB 0752 critique PDF-SEG-DRAFT-U13S4-noema-REG17 pass2 clean ENG-critique-07533838; objective pass2-owed-by-noema vs minted_by noema vs lane_wake CRITIQUE JOB --side ravi", "concept": "C149", "ts": "2026-12-19T12:53:49Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T12:56:12Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T12:56:12Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T12:56:42Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T12:56:42Z"}
+{"ev": "add", "id": "A-1299", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint ravi-side TestB-claimable test work ahead: 0755 wake picked none exit4, only CLAIMABLE is noema REG17, ravi REG17 PENDING pass2 owed Noema", "evidence": "TestB 0755 lane_wake exit4 NONE claimable SKIPPED PDF-SEG-DRAFT-U13S4-noema-REG17 side noema + PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R awaiting own-side stamp; scan CLAIMABLE1 PENDING1 SUBMITTED1 IN_REVIEW0; fresh head fb1398b2fa; repeats A-37", "concept": "C149", "ts": "2026-12-19T12:56:56Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T12:57:06Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T12:57:14Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T12:57:35Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-19T12:57:35Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-19T12:58:05Z"}
