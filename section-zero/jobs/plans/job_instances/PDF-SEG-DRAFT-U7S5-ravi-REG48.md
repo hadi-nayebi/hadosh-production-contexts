@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U7S5-ravi-REG48
 type_version: 20
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG48 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S5 panels P10,P11,P12,P13 beats B078,B081,B082,B079 from DONE PDF-SEG-CONTEXT-U7S5-ravi-REG44 context pack (same pack both sides) and DONE PDF-SEGMENT-U7-pool-PROD segments.json. Why this fill: REG21
@@ -238,19 +238,38 @@ history:
 - 2026-12-19T21:59:18+00:00 CLAIMED->RUNNING
 - 2026-12-19T21:59:18+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U7S5-ravi-REG48/draft.json
 - 2026-12-19T22:01:35+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-19T22:12:47+00:00 IN_REVIEW->DONE
+- 2026-12-19T22:37:05+00:00 DONE->DONE side-review re-stamp yes by ravi-sprint1725 over gate-invalid evidence
 kill_at: '2026-12-19T22:15:46+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U7S5-ravi-REG48/draft.json
 side_review:
-  by: TestB-agent
+  by: ravi-sprint1725
   verdict: 'yes'
-  evidence: 'sampled claims: (1) P10 balloon B078 verbatim Size age speed, (2) P11 balloon B081 verbatim regroup, (3) axis_labels [] on panels, (4) purpose pack-verbatim concept space, (5) briefs match
-    beats B078 B081; wrong-count 0/5; cites/blob/sha draft.json checked, checks 5/5'
-  at: '2026-12-19T22:01:35+00:00'
+  evidence: 'sampled 5 claims vs transcript blob b7665d70ee2b and context pack 8961e0614520, 0/5 wrong: (1) P10 B078 balloon verbatim Size age speed; (2) P11 B081 balloons verbatim regroup; (3) P12 B082
+    balloons verbatim; (4) P13 B079 balloons verbatim; (5) panel/beat map P10-P13 = B078 B081 B082 B079, briefs present'
+  at: '2026-12-19T22:37:05+00:00'
 side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-19T22:01:35+00:00'
+- by: TestB-agent
+  verdict: 'yes'
+  evidence: 'sampled claims: (1) P10 balloon B078 verbatim Size age speed, (2) P11 balloon B081 verbatim regroup, (3) axis_labels [] on panels, (4) purpose pack-verbatim concept space, (5) briefs match
+    beats B078 B081; wrong-count 0/5; cites/blob/sha draft.json checked, checks 5/5'
+  at: '2026-12-19T22:01:35+00:00'
+  superseded_at: '2026-12-19T22:37:05+00:00'
+  superseded_reason: evidence failed sample-5 gate, unlandable (n-3181)
+- by: ravi-sprint1725
+  verdict: 'yes'
+  at: '2026-12-19T22:37:05+00:00'
+reviewed_at: '2026-12-19T22:12:47+00:00'
+review_wait_minutes: 13.5
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: sampled (1) P10 B078 (2) P11 B081 (3) P12 B082 (4) P13 B079 (5) verbatim balloons briefs; wrong 0/5; cites @b7665d70ee2b blobs resolved
+  at: '2026-12-19T22:12:47+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

@@ -1,0 +1,21 @@
+session_id: prod-b1a0d7ec18a9
+17:34:15 step 1 RUN date; ls plans/hq/lane_wakeup/Production (prev 1731 picked none picker crash, resp exit none)
+17:34:15 step 1 EXIT 0 stamp 20261219-1734
+17:35:02 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+17:35:02 step 2 EXIT 0 FETCH_HEAD 629d13af9345
+17:35:14 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+17:35:14 step 3 EXIT 0 24 open all REPEATED, lens allocation
+17:37:10 step 4 RUN lane_wake.py --lane Production --worker Production-1734 --side ravi --run-kind production --claim
+17:37:10 step 4 EXIT 0 CLAIMED PDF-SEG-DRAFT-U8S2-ravi-REG50 (test) kill 17:56 EST, resp-debt 6, WARN not on FETCH_HEAD
+17:35:51 step 5 RUN census raw front matter
+17:35:51 step 5 EXIT 0 production DONE267 HELD37 CLAIMABLE0 SUBMITTED0; test REG49 claimed x2, REG50 claimable x2
+17:38:19 step 6 RUN read instructions file + instance + REG45 pack + segments + history files; verify 4 source shas
+17:38:19 step 6 EXIT 0 all shas match pins, claimed_by Production-1734
+17:38:19 step 6 DECIDE purpose per panel verbatim visual claim from pack (segment purpose carries dimensions trigger forcing axis labels where no axes/readout named)
+17:38:48 step 7 RUN write draft.json + briefs/P4-P6.txt/.prompt.txt + submit.md
+17:38:48 step 7 EXIT 0 written
+17:39:19 step 8 RUN jobs.py run-checks PDF-SEG-DRAFT-U8S2-ravi-REG50
+17:39:19 step 8 EXIT 0 5/5 CHECKS GREEN
+17:39:19 step 8 DECIDE critique pass2: no S3/S4 reveal, no multi-origin, surface only, balloons verbatim, no readout named in pack dropped
+17:40:08 step 9 RUN jobs.py seal PDF-SEG-DRAFT-U8S2-ravi-REG50 --by Production-1734 --output draft.json
+17:40:08 step 9 EXIT 0 SUBMITTED own 3.5, ENG-seal-17394581 queued

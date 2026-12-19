@@ -21,11 +21,11 @@
    "definition": "All 14 unit transcripts frozen by Hadi; wording only changes through an approved amendment or an A/B alternate.",
    "source": "Hadi 2026-12-13 06:58",
    "where": "context/units/*/TRANSCRIPT_LOCKED.md",
-   "status": "IMPLEMENTED",
-   "evidence": "ys IMPLEMENTED; rechecked 2026-12-18 18:36 fresh git c7aaf174df, glossary_link no failures since 22:04Z, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-18 23:36 fresh git 3a1eb544a5, glossary_link no failures since 03:40Z, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 14:36 fresh git 2ddb45ff302 (glossary_link since 18:36Z no failures, census 38 workers, two boards 14:37), status holds",
+   "status": "PARTIAL",
+   "evidence": "GAPS-1736 2026-12-19: transcript mark on instance was convention-only, planted write() transcript=123/[] landed pre-fix; gate in core/jobs/jobs.py write() (landing queued, verify fresh git)",
    "aliases": "",
    "id": "C002",
-   "last_checked": "2026-12-19T14:53"
+   "last_checked": "2026-12-19T17:45"
   },
   {
    "term": "Unit",

@@ -1,0 +1,69 @@
+{
+ "instance": "PDF-SEG-DRAFT-U8S2-noema-REG50",
+ "unit": "unit-08",
+ "segment": "S2",
+ "panels": [
+  {
+   "panel_id": "P4",
+   "beat_ids": [
+    "B079.4"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P4",
+     "text": "From out here, each arrow shows up as a single point, where it reaches the surface."
+    }
+   ],
+   "purpose": "stems shrink to points on the surface",
+   "panel_brief": "Single full-frame generated image, one continuous scene, no sub-panels, no collage: dark computer-space void, camera outside a large glowing hypersphere, many thin arrow stems reaching its curved surface and shrinking to single bright points where each one meets the surface, every surface blank with no readable marks; stems shrink to points on the surface.",
+   "effect": "Arrow stems shrink to single bright points on the hypersphere surface as the outside camera holds.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U8S2-noema-REG50/briefs/P4.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U8S2-noema-REG50/briefs/P4.prompt.txt"
+  },
+  {
+   "panel_id": "P5",
+   "beat_ids": [
+    "B079.5"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P5",
+     "text": "But every arrow is a whole path through those twelve thousand dimensions."
+    },
+    {
+     "panel_id": "P5",
+     "text": "Where it begins, and the local maps it passes through on the way, stay hidden."
+    }
+   ],
+   "purpose": "one stem glows faintly into the dark interior, a few faint local maps along it, then fades, tease only with no multi-origin",
+   "panel_brief": "Single full-frame generated image, one continuous scene, no sub-panels, no collage: dark computer-space void at the hypersphere surface, one arrow stem glowing faintly inward into the dark interior past a few faint local maps, each local map a small object with thirteen arrows, the glow fading before any origin is shown, every surface blank with no readable marks; one stem glows faintly into the dark interior, a few faint local maps along it, then fades, tease only with no multi-origin.",
+   "effect": "One stem glows faintly into the dark interior past faint thirteen-arrow local maps, then fades with its beginning still hidden.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U8S2-noema-REG50/briefs/P5.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U8S2-noema-REG50/briefs/P5.prompt.txt"
+  },
+  {
+   "panel_id": "P6",
+   "beat_ids": [
+    "B079.6"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P6",
+     "text": "Seeing inside takes a new way of looking, and we'll build it later."
+    },
+    {
+     "panel_id": "P6",
+     "text": "For now, let's stay on the surface."
+    }
+   ],
+   "purpose": "hold, then camera turns toward the surface",
+   "panel_brief": "Single full-frame generated image, one continuous scene, no sub-panels, no collage: dark computer-space void, the hypersphere surface filling the lower frame with bright points where arrow stems meet it, camera turning away from the dark interior to travel along the curved surface, every surface blank with no readable marks; hold, then camera turns toward the surface.",
+   "effect": "Camera holds on the surface points, then turns to travel along the hypersphere surface.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U8S2-noema-REG50/briefs/P6.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U8S2-noema-REG50/briefs/P6.prompt.txt"
+  }
+ ]
+}

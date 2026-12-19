@@ -10673,3 +10673,4 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T22:42:19Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T22:42:26Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T22:42:28Z"}
+{"ev": "add", "id": "A-1499", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Fix ASSET-ADOPT R13 mint fills before release: registry sha drift, minted_by/writer None, role storyboard-pdf breaks claim routing, pair objective/inputs diverge", "evidence": "TestB 1740 critique pass2 flagged ASSET-ADOPT-U12T-noema-R13 audit C1s/C3/C45/C49/C66, ENG-critique-17435847, pair ravi-R13 DONE, noema HELD PDF-focus", "concept": "C375", "ts": "2026-12-19T22:44:25Z"}

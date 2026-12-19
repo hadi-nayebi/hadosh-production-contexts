@@ -662,3 +662,13 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "it's going to be only on you running everything. Including the reviews. With your side chats or with your workers" 16:42 (AGENTS.md; handover r-2551)
   - where: every review line (beat/scene/unit, PDF, blind score); seals/verdict files; lock records cite Ravi verdict ids; Noema-sharing dormant
   - prove: `every review verdict is by a non-maker, non-input-producer Ravi worker/side chat, no queue waits on Noema, blind scores independent`
+
+## BUILD BEAT→SCENE→UNIT + INTO LIVE PAGE (2026-12-19 17:19-17:29)
+- **R-141** U8 passed at 80 (v31); build beat → scene → unit in JSON with shared pinned assets reused across scenes/units, camera fixed in Blender build, checkpoints (asset sheet, first beat, first scene, unit), tell Hadi when early video watchable
+  - Hadi: "Pass Unit 8 at 80, start Unit 9" 17:19; build rule 17:22 (beat→scene→unit, shared assets, checkpoints, early-watch notice)
+  - where: video_build STATUS, staging JSON, shared asset registry, checkpoint verdicts
+  - prove: `beats/scenes/units pass non-maker review in order, asset ids pinned+reused not duplicated, checkpoints shown, early-watch notice sent when U1/U2 playable`
+- **R-142** Build into the existing live page; reviewed checker-clean builds publish there as they pass, live always playable, verified by capture from live URL; no separate review link
+  - Hadi: "We already have a live page" 17:29; "Build into it" 17:29
+  - where: sz-next → muse/section-zero-polish publish path; live URL capture check
+  - prove: `a passed beat/scene/unit appears on live URL, capture verifies playback, no separate review link used`
