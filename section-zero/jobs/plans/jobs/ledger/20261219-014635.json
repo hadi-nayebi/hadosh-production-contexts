@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "TLDR-0142a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2413.lock",
+   "hq/inbox_ravi/r-2413.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0142: answer n-3068, U6v16/U7v13 blind asks, lanes starved at demand complete",
+  "enqueued_at": 1797662722.5342414
+ },
+ {
+  "job_id": "LIAISON-0143",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261219-0145__liaison__0145.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 01:43 n-3066..3068 answered, A-1139 citations",
+  "enqueued_at": 1797662731.831807
+ },
+ {
+  "job_id": "SWEEP-0146",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-0144__context__0144.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
