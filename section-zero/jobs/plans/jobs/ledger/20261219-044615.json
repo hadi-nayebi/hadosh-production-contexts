@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U11S2-ravi-REG19",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S2-ravi-REG19.md"
+  ],
+  "deletes": [],
+  "lines_added": 169,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U11S2-ravi-REG19",
+  "enqueued_at": 1797673508.6784263
+ },
+ {
+  "job_id": "TLDR-0444",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0444.md",
+   "hq/lane_wakeup/Context/20261219-0444.session.log",
+   "hq/lane_wakeup/TestB/20261219-0443-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0443-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: TestB response 0443 accept"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wakeup 0444 picked none exit4",
+  "enqueued_at": 1797673511.3446214
+ },
+ {
+  "job_id": "TLDR-P0444",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0444.md",
+   "hq/lane_wakeup/Production/20261219-0444.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production-0444-wakeup-picked-none-caught-up",
+  "enqueued_at": 1797673526.1202464
+ }
+]

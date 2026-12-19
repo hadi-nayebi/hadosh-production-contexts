@@ -1,0 +1,13 @@
+session_id: ctx-worker-20261219-0444-bedf7ef6
+04:44:23 step 1 RUN git fetch repo muse/sz-jobs + read OPS-LANE-WAKEUP.md
+04:44:27 step 1 EXIT 0 fetch done
+04:44:34 step 2 RUN ls lane_wakeup/Context tail + asks seen/open/lens
+04:44:42 step 2 EXIT 0 prev 0441 paired, asks open 147 repeated, lens allocation
+04:44:42 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0444 --side ravi --claim
+04:45:03 step 3 EXIT 4 NONE claimable, both R53 SKIPPED side/own-side
+04:45:03 step 4 RUN grep lifecycle/claimed_by R53 instances + git status asks
+04:45:04 step 4 EXIT 0 R53 states verified
+DECIDE picked none exit4, repeat A-1069 no duplicate ask, lens allocation: picker correctly withholds own-side cross-review from ravi
+04:45:09 step 5 RUN asks open count + write TLDR 20261219-0444.md
+04:45:19 step 5 EXIT 0 asks 147 repeated, TLDR written
+04:45:19 step 6 RUN python3 plans/context/jobcommit.py TLDR-0444 Context wakeup picked none exit4 --files TLDR session.log asks.jsonl --author ravi

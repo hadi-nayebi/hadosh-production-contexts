@@ -1,0 +1,15 @@
+session_id: prod-20261219-0444-1797673468
+04:44:32 step 1 RUN git fetch muse/sz-jobs in repo
+04:44:36 step 1 EXIT 0 fresh head checked
+04:44:39 step 2 RUN asks seen/open/lens sz-prod-lane-tldr
+04:44:41 step 2 EXIT 0 asks+lens read
+04:44:45 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0444 --side ravi --run-kind production --claim
+04:44:59 step 3 EXIT 0 lane_wake done
+04:45:04 step 4 RUN census production instances + IN_REVIEW/SUBMITTED owed
+04:45:05 step 4 EXIT 0 census done
+04:45:05 step 5 RUN check U8 STATUS + latest pdf + R53 instances
+04:45:05 step 5 EXIT 0 U8/R53 checked
+04:45:11 step 6 RUN census v2 full front matter
+04:45:11 step 6 EXIT 0 census v2
+04:45:21 DECIDE picked none exit4 (step3 shell exit logged 0, lane_wake itself exit 4 per wake file), production caught up DONE267/HELD37/0 claimable, no MINT ask, capacity to graduation/direct-PDF; U8 v14 scored 79 v15 rendering
+04:45:24 step 7 RUN python3 plans/context/jobcommit.py TLDR-P0444 Production-0444-wakeup-picked-none-caught-up --files plans/hq/lane_wakeup/Production/20261219-0444.md plans/hq/lane_wakeup/Production/20261219-0444.session.log plans/hq/asks.jsonl --author ravi
