@@ -1,0 +1,22 @@
+[
+ {
+  "job_id": "TLDR-B0033b",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/TestB/20261219-0033-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0033-resp.session.log",
+   "hq/team_ravi/testb-20261219-0036__testb__0036.md",
+   "jobs/ctx/TLDR-B0033b.md"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0033 resp accept picked none",
+  "enqueued_at": 1797658632.441892
+ }
+]
