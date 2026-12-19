@@ -1,0 +1,46 @@
+session_id: ctx-worker-20261219-1246-9e0989a3
+12:46:23 DECIDE worker PART A only; stamp 20261219-1246; read OPS-LANE-WAKEUP v15 and previous 1241 pair (resp present)
+12:46:23 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+12:46:28 step 1 EXIT 0 aa66e91a5a37
+12:46:34 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+12:46:34 step 2 EXIT 0 seen
+12:46:34 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx1246-asks.txt; wc -l ~/workspace/scratch/ctx1246-asks.txt; head -3 ~/workspace/scratch/ctx1246-asks.txt; tail -3 ~/workspace/scratch/ctx1246-asks.txt
+12:46:34 step 3 EXIT 0 196 /home/hatch/workspace/scratch/ctx1246-asks.txt
+12:46:34 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+12:46:34 step 4 EXIT 0 allocation
+12:46:37 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1246 --side ravi --claim > ~/workspace/scratch/ctx1246-claim.txt 2>&1; echo LANE_EXIT:$?; cat ~/workspace/scratch/ctx1246-claim.txt
+12:46:47 step 5 EXIT 0 LANE_EXIT:0
+12:47:00 step 6 RUN cat plans/job_instances/PDF-SEG-CONTEXT-U7S5-ravi-REG44.md
+12:47:00 step 6 EXIT 0 ---
+12:47:10 step 7 RUN ls plans/job_instances/PDF-SEG-CONTEXT-U7S2-noema-REG41/context_pack.md plans/job_instances/PDF-SEG-CONTEXT-U6S4-noema-REG40/context_pack.md 2>&1; cat plans/job_types/_later/PDF-SEG-CONTEXT.md 2>/dev/null | head -n 80; echo ---SEGMENTS---; cat plans/job_instances/PDF-SEGMENT-U7-pool-PROD/segments.json
+12:47:10 step 7 EXIT 0 plans/job_instances/PDF-SEG-CONTEXT-U6S4-noema-REG40/context_pack.md
+12:47:14 step 8 RUN cat plans/context/units/unit-07/TRANSCRIPT_LOCKED.md
+12:47:14 step 8 EXIT 0 # Unit 7 — TRANSCRIPT LOCKED (Hadi 2026-12-13 01:00 EST: "lock this as our one version")
+12:47:23 step 9 RUN cat plans/job_instances/PDF-SEG-CONTEXT-U7S2-noema-REG41/context_pack.md; echo ---SUBMIT---; cat plans/job_instances/PDF-SEG-CONTEXT-U7S2-noema-REG41.files/submit.md 2>/dev/null; echo ---HISTFILES---; head -n 20 plans/hq/lane_wakeup/TestB/20261219-1236.md; grep -E "^(lifecycle|claimed_by):" plans/job_instances/PDF-SEG-CONTEXT-U6S4-noema-REG40.md plans/job_instances/PDF-SEG-CONTEXT-U7S2-noema-REG41.md
+12:47:23 step 9 EXIT 0 unit: unit-07
+12:47:34 step 10 RUN cd ~/workspace/section-zero/repo && git rev-parse FETCH_HEAD && for p in section-zero/jobs/plans/job_instances/PDF-SEGMENT-U7-pool-PROD/segments.json section-zero/jobs/plans/context/units/unit-07/TRANSCRIPT_LOCKED.md section-zero/jobs/plans/context/STANDARDS.draft.json; do echo $p $(git rev-parse FETCH_HEAD:$p 2>&1); done; head -n 5 ~/workspace/section-zero/polish/plans/hq/lane_wakeup/TestB/20261219-1236.session.log; head -n 5 ~/workspace/section-zero/polish/plans/hq/lane_wakeup/TestB/20261219-1239.session.log 2>/dev/null; grep -h "^lifecycle:" ~/workspace/section-zero/polish/plans/job_instances/*.md | sort | uniq -c
+12:47:34 step 10 EXIT 0 72882f85cddf648d8582b57e21c6c2a4cc6549b0
+12:47:41 step 11 RUN for id in PDF-SEG-CONTEXT-U6S4-ravi-REG40 PDF-SEG-CONTEXT-U7S3-ravi-REG42 PDF-SEG-CONTEXT-U7S4-ravi-REG43 PDF-SEG-CONTEXT-U7S3-noema-REG42 PDF-SEG-CONTEXT-U7S4-noema-REG43 PDF-SEG-CONTEXT-U7S5-noema-REG44 PDF-SEG-CONTEXT-U7S5-ravi-REG44; do echo ==$id; grep -E "^(lifecycle|claimed_by|side):" plans/job_instances/$id.md; done; echo CLAIMABLE; grep -l "^lifecycle: CLAIMABLE" plans/job_instances/*.md; echo SUBMITTED; grep -l "^lifecycle: SUBMITTED" plans/job_instances/*.md; echo IN_REVIEW; grep -l "^lifecycle: IN_REVIEW" plans/job_instances/*.md; echo PENDING; grep -l "^lifecycle: PENDING" plans/job_instances/*.md || true
+12:47:42 step 11 EXIT 0 ==PDF-SEG-CONTEXT-U6S4-ravi-REG40
+12:47:55 DECIDE build pack from pinned sources only; cites at 72882f85cddf where segments/transcript/standards blobs match pins; exact balloons, no S4 repeat, no Unit8 sphere material
+12:48:25 step 12 RUN python3 plans/core/jobs/pdf_checks.py context plans/job_instances/PDF-SEG-CONTEXT-U7S5-ravi-REG44/context_pack.md --unit unit-07 --segment S5 --segment-index 5 --prev-segment S4 --standards-ids "T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44 V45" --root . && test "$(grep -c "^- Purpose: " plans/job_instances/PDF-SEG-CONTEXT-U7S5-ravi-REG44/context_pack.md)" = 1 && echo CHECK1_OK
+12:48:28 step 12 EXIT 0 PASS
+12:48:32 step 13 RUN python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-SEG-CONTEXT-U7S5-ravi-REG44.files/submit.md --instance PDF-SEG-CONTEXT-U7S5-ravi-REG44 --keys result && echo CHECK2_OK; python3 plans/core/jobs/jobs.py --help 2>&1 | head -n 40
+12:48:32 step 13 EXIT 0 note: PASS
+12:48:37 step 14 RUN python3 plans/core/jobs/jobs.py seal --help
+12:48:37 step 14 EXIT 0 usage: jobs.py seal [-h] --output OUTPUT [--by BY] [--no-commit] instance
+12:48:40 step 15 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U7S5-ravi-REG44 --output plans/job_instances/PDF-SEG-CONTEXT-U7S5-ravi-REG44/context_pack.md --by Context-1246
+12:48:41 step 15 EXIT 0 PDF-SEG-CONTEXT-U7S5-ravi-REG44 REGRESSION round REG44 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false
+12:48:50 step 16 RUN grep -E "^(lifecycle|claimed_by|claimed_at|done_at|own_minutes):" plans/job_instances/PDF-SEG-CONTEXT-U7S5-ravi-REG44.md; date "+%H:%M:%S"; grep -c "^- " plans/job_instances/PDF-SEG-CONTEXT-U7S5-ravi-REG44/context_pack.md
+12:48:50 step 16 EXIT 0 lifecycle: SUBMITTED
+12:49:18 step 17 RUN python3 -c "
+import re
+t=open(\"plans/hq/lane_wakeup/Context/20261219-1246.md\").read(); L=t.splitlines()
+for p in (\"picked\",\"stamps\",\"checks\",\"commit\",\"findings\",\"session\",\"history_read\",\"actions\",\"worker_session\"):
+    print(p, sum(1 for x in L if re.match(r\"^\"+p+r\":\",x)))
+assert L[0]==\"[WAKEUP · Context · STANDARD] 1246\"
+print(\"shape ok\")
+"
+12:49:18 step 17 EXIT 0 picked 1
+12:49:18 step 18 RUN python3 plans/context/jobcommit.py TLDR-1246 "Context 1246 REG44-ravi S5 context pack submitted" --files plans/hq/lane_wakeup/Context/20261219-1246.md plans/hq/lane_wakeup/Context/20261219-1246.session.log plans/hq/asks.jsonl --author ravi
+12:49:19 step 18 EXIT 0 2026-12-19 12:49:19 QUEUED TLDR-1246 report/done: Context 1246 REG44-ravi S5 context pack submitted (4 files, depth 1)

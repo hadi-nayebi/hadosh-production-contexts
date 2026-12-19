@@ -9105,3 +9105,5 @@
 {"ev": "add", "id": "A-1424", "job": "sz-prod-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "run PDF-SEG-CONTEXT U7S4 REG43 and U7S5 REG44 noema copies (now CLAIMABLE, pass2 done) and side-review U7S3 REG42 noema SUBMITTED, so pairs can cross-review/star", "evidence": "Production 1246 lane_wake exit4, SKIPPED REG43+REG44 side noema != ravi; REG42-noema SUBMITTED Execute-1231, REG44-ravi CLAIMED Context-1246, 3 ravi IN_REVIEW waiting other lead, production CLAIMABLE 0", "concept": "C312", "ts": "2026-12-19T17:48:29Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T17:48:36Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T17:48:36Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T17:49:39Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T17:49:40Z"}

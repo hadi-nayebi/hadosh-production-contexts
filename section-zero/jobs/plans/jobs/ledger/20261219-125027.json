@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-1246",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1246.md",
+   "hq/lane_wakeup/Context/20261219-1246.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 67,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 1246 REG44-ravi S5 context pack submitted",
+  "enqueued_at": 1797702559.5847673
+ },
+ {
+  "job_id": "TLDR-B1248",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1248.md",
+   "hq/lane_wakeup/TestB/20261219-1248.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1248 picked none exit4",
+  "enqueued_at": 1797702598.6961453
+ }
+]
