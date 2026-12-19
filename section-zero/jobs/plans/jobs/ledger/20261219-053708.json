@@ -1,0 +1,67 @@
+[
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U13S3-ravi-REG22",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U13S3-ravi-REG22.md"
+  ],
+  "deletes": [],
+  "lines_added": 168,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U13S3-ravi-REG22",
+  "enqueued_at": 1797676558.4203575
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U13S3-noema-REG22",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U13S3-noema-REG22.md"
+  ],
+  "deletes": [],
+  "lines_added": 168,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U13S3-noema-REG22",
+  "enqueued_at": 1797676569.9566615
+ },
+ {
+  "job_id": "RD-TestB-10361473",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG11.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 1 (REVFALLBACK-0034)",
+  "enqueued_at": 1797676575.1392314
+ },
+ {
+  "job_id": "TLDR-0531",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0531-resp.md",
+   "hq/lane_wakeup/Context/20261219-0531-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0531",
+  "enqueued_at": 1797676606.934026
+ }
+]

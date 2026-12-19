@@ -227,6 +227,8 @@ history:
 - 2026-12-19T10:05:27+00:00 CLAIMED->RUNNING
 - 2026-12-19T10:05:27+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG11/draft.json
 - 2026-12-19T10:06:40+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- '2026-12-19T10:36:14+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-19T10:05:27+00:00, age 31m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-19T10:23:48+00:00'
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG11/draft.json
@@ -239,6 +241,10 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-19T10:06:40+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-19T10:05:27+00:00, age 31m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-19T10:36:14+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
