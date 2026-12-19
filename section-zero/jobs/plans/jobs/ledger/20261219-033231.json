@@ -1,0 +1,34 @@
+[
+ {
+  "job_id": "CLAIM-Context-0330",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-ravi-R15.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim OPS-LANE-WAKEUP-ravi-R15 by Context-0330 before work",
+  "enqueued_at": 1797669094.456222
+ },
+ {
+  "job_id": "SWEEP-0332",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-0330__context__0330.md",
+   "hq/team_ravi/testb-20261219-0329__testb__0329.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
