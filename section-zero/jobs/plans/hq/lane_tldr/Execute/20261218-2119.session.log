@@ -1,0 +1,8 @@
+session_id: worker-execute-20261218-2119-4909c9e1
+RUN fetch.py exit 0 head 311c0fe9b09b quota 4822/5000 compare from 723d2a88 4 files REG13-R reactivated attempt2 sync-set 5/5 types v12/v16 resp-debt 58
+RUN fetch_inst.py exit 0 instance CLAIMABLE not_by Forward-1751/Forward-2012/Execute-2052 grid-strike change read n-3034
+DECIDE claim REG13-R attempt2 as Execute-2119 (different worker, sole claimable builder instance)
+RUN gh_batch claim exit 0 commit a60044785be2863488f0ca0eca479932a7b9af5a
+RUN fetch_inputs.py exit 0 head 4909c9e19300 claimed_by Forward-2118 claimed_at 02:20:52Z pins brief/prompt/draft/standards match
+BLOCKED step1 verify-claim: claimed_by Forward-2118 not Execute-2119 at fresh head, claim overwritten, stop no duplicate generation
+DECIDE picked none collision, queue WAKEUP for main batcher, actions to agent/Forward maker/lead

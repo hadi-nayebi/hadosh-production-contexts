@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R
 type_version: 13
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R/P1.png
 seal_review: pending
 held_on: ''
@@ -268,6 +268,7 @@ history:
 - 2026-12-19T02:20:52+00:00 CLAIMABLE->CLAIMED by Forward-2118
 - 2026-12-19T02:23:55+00:00 CLAIMED->RUNNING
 - 2026-12-19T02:23:55+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R/P1.png
+- 2026-12-19T02:31:35+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall2123
 attempt_history:
 - id: PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R
   by: Forward-2012
@@ -298,6 +299,11 @@ review:
     (houseboat+cutter hulls nearly touching, three unlabelled axes one origin, dark void, no lettering) BUT pdf_panel_checks single FAIL seam 0.494 > max 0.45 (inset 0.204 ok) - grid floor not in brief;
     maker submit admits checkers not executed. Redo: regenerate without grid floor, seam<=0.45, run all deliverable checks before submit.'
   at: '2026-12-19T02:08:49+00:00'
+side_review:
+  by: noema-antistall2123
+  verdict: 'yes'
+  evidence: 'non-maker own-side side_review attempt2 reran all 5 deliverable checks verbatim exit 0: 1920x1080 content still, seam 0.062 <= 0.45 inset 0.167 <= 0.75 lettering 0 rows, composition exit 0, overlay image==plate byte-equal, provenance 7 keys + composition/prompt/plate/image full shas match counted empty, submit note PASS; plate viewed: dark void, cosy wooden houseboat + grey patrol cutter solid hulls nearly touching, three plain unlabelled axes (red/green from one glowing origin, blue rising behind cutter), no grid floor/gridlines, no lettering/inset/collage; attempt2 change honoured (grid struck, checker exits pasted in submit); D41 composition kept'
+  at: '2026-12-19T02:31:35+00:00'
 claimed_head: 311c0fe9b09b2fcbfcec1e4bdadc69480773c35c
 step_stamps_missing: true
 ---

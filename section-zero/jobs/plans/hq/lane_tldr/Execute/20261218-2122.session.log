@@ -1,0 +1,5 @@
+session_id: worker-execute-20261218-2122-df54e649
+RUN fetch.py exit 0 head df54e649e36d quota 4790/5000 compare from 4909c9e19300 69 files zero job_instances sync-set 5/5 types v12/v16 resp-debt 68 execute tail 2116
+RUN fetch2.py exit 0 REG13-R lifecycle CLAIMED claimed_by Forward-2118 claimed_at 2026-12-19T02:20:52+00:00 n-3035 sole-claimable confirmation read Execute 2116 history
+DECIDE picked none: sole claimable already claimed by Forward, no new instance in compare, no duplicate claim/generation
+RUN write WAKEUP+session log+manifest exit 0 queued TLDR-2122 for main batcher (batcher rule, claim/seal none to land)
