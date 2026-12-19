@@ -1,0 +1,9 @@
+session_id: learning-1957-worker-f61a479e
+RUN sync.py targeted diff-first fetch 34/34 fetch_gate exit 0 head f61a479ecbe1dd434e5a01729b7a72635801d066 quota 4720/5000
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Learning=condenser; prev wakes 1937 1947 no resps; n-3019 n-3020
+RUN lane_wake.py --lane Learning --worker Learning-1957 --side noema --claim exit 0 (REG14-noema killed locally, duplicate REG11-R re-offered, resp-debt 13)
+RUN audit.py exit 0 (unclosed 20, condenser 0/1151, look_gate 4/4, resp_gate 4/4)
+DECIDE picked none: no condenser instance; duplicate review not re-run, stamp owed by responder
+DECIDE REG14 kill flip prepared for main batcher, not pushed direct (not own claim, Forward seal race)
+SKIP minting (lead only), side:ravi, resp/team/HQ (agent layer), audio (worker)
+BLOCKED none

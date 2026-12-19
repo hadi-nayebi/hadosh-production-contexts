@@ -1,0 +1,10 @@
+session_id: fwd1954-20261218-lane-occupied-expired
+RUN quota+head sync exit 0 head f61a479ecbe1dd434e5a01729b7a72635801d066 quota 4731
+RUN targeted fetch OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml REG14-noema PIPELINE exit 0; Forward-1951/1951-resp/1948/1948-resp 404
+RUN compare 87700f12...f61a479e exit 0 1 commit 14 files, 1 new instance REG13-R PENDING
+RUN fetch REG13-R exit 0 lifecycle PENDING side noema redo_of REG13 not_by Forward-1751
+DECIDE picked none: Forward max_claimed 1 occupied by REG14-noema CLAIMED Forward-1912 kill_at 2026-12-19T00:42:58Z passed unsealed; REG13-R PENDING not CLAIMABLE, claimable 0 noema-builder ahead 0
+DECIDE no double-claim, no mint, no side:ravi, no PENDING pick; kill-or-seal + REG13-R promotion routed to main-batcher
+RUN coherence check.py exit 0
+SKIP full sync set / lane_wake --claim: targeted sync shows only PENDING new instance and lane occupied expired; claim would double-claim
+BLOCKED none (resp-debt 57 escalation-only)

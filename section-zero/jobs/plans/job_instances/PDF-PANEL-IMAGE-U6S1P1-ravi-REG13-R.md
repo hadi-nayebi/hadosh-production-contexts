@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R
 type_version: 13
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION/quality round REG13 (graduated PDF-PANEL-IMAGE re-tested at current type v13, first v13 round; run_kind test, no star, accept_output false). Input: unit-06 S1 P1 brief + prompt from
   DONE PDF-SEG-DRAFT-U6S1-ravi-PROD (beat B057), identical both sides. Why now: PDF-FRESH-CHECK-U6 R49 pair DONE on raised PDF sha 10ad5e30f6e6 (done 0.462 ravi / 0.452 noema-R) fails P1 on both sides with
@@ -238,11 +238,23 @@ critique:
   by: Production
   at: '2026-12-19T00:37:26+00:00'
   verdict: flagged
-  note: '1934 audit: C3 no paired copy PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R; PENDING p0 test redo of REJECTED ravi-REG13 while noema-REG13 IN_REVIEW; per A-1033 delete+remint whole with own -R targets/skill pin/holder-clock, never hand-repair; cannot run as two-sided round'
+  note: '1934 audit: C3 no paired copy PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R; PENDING p0 test redo of REJECTED ravi-REG13 while noema-REG13 IN_REVIEW; per A-1033 delete+remint whole with own -R targets/skill
+    pin/holder-clock, never hand-repair; cannot run as two-sided round'
   side: ravi
+- pass: 2
+  by: noema-antistall1958
+  at: '2026-12-19T01:04:18+00:00'
+  verdict: fixed
+  note: 'pass2 noema non-minting side at head 388e5f0e: pass1 flag (C3 no paired copy) fixed by paired noema-R landing; mint_critique audit exit 0 ravi-R p1 clean noema-R p0 clean; source pins recomputed
+    at head draft b647dcbb brief 263ee387 prompt 0883a4c0, standards_sha f7d81770 matches STANDARDS.draft.json bytes, dep PDF-SEG-DRAFT-U6S1-ravi-PROD DONE, counted_overlays [], identical objective/input_sha
+    both copies. Ready for readiness promotion; noema-R still owes pass1 (minting side ravi) then pass2 noema.'
+  side: noema
+  fixes:
+  - paired copy PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R landed at head f61a479e (A-1037 remint closed, n-3021); pair diff side/targets/redo_of/not_by only, identical input_sha 866482d5d30d
 history:
 - 2026-12-19T00:33:28+00:00 PLANNED->PENDING minted
-held_since: ''
+- 2026-12-19T01:04:34+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
