@@ -1,0 +1,25 @@
+session_id: prod-worker-20261219-0023-c7e1
+00:23:55 step 1 RUN cd ~/workspace/section-zero/polish && mkdir -p plans/hq/lane_wakeup/Production ~/workspace/scratch && date && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py
+00:23:55 step 1 EXIT 0 stamp 20261219-0023, paths present
+00:24:00 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 FETCH_HEAD
+00:24:06 step 2 EXIT 0 FETCH_HEAD 144d3fabea batch 00:20:02
+00:24:10 step 3 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15) + plans/AGENTS.md + plans/job_types/AGENTS.md
+00:24:10 step 3 EXIT 0 worker layer only, resp-debt escalation-only
+00:24:20 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next; ls -t plans/hq/lane_wakeup/Production/
+00:24:23 step 4 EXIT 0 seen ok, open asks listed, lens truth, previous 0020 paired
+00:24:30 step 5 RUN sed -n 1,80p plans/hq/lane_wakeup/Production/20261219-0020.md
+00:24:30 step 5 EXIT 0 0020 caught up, resp-debt 3, U6 v11/92 U7 v7/86 U8 v6/60
+00:25:09 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0023 --side ravi --run-kind production --claim
+00:25:23 step 6 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110; no REVIEW/pass2 offered
+DECIDE picked none is caught up, not a mint fault; no MINT ask (Hadi 19:00)
+00:25:30 step 7 RUN asks open count to scratch; ls resp-debt stamps; grep -l lifecycle SUBMITTED plans/job_instances/*.md; cat U6/U7/U8 STATUS; sed 0020-resp
+00:25:30 step 7 EXIT 0 191 open A-123..A-1043 all REPEATED; no -resp for 0110/0223/0446; 0 SUBMITTED; 0020-resp exit: none
+00:25:42 step 8 RUN python3 read U6/U7/U8 STATUS.json version/score/updated
+00:25:42 step 8 EXIT 0 U6 v11/92, U7 v8 score None, U8 v6/60
+00:25:48 step 9 RUN ls -lt unit-07/; python3 U7 STATUS fields
+00:25:48 step 9 EXIT 0 unit-07-ravi-v8.pdf landed 00:21, scorer running, updated 05:45:00Z ahead of clock
+DECIDE lens truth finding F4; U7 v8 unscored is action 3, not worker review
+00:25:53 step 10 RUN git status --porcelain -- plans/hq/asks.jsonl plans/hq/lane_wakeup/Production/
+00:25:53 step 10 EXIT 0 no asks.jsonl change to commit
+00:26:00 step 11 RUN write 20261219-0023.md + 20261219-0023.session.log; jobcommit TLDR-P0023
+00:26:00 step 11 EXIT 0 files written, commit queued next command

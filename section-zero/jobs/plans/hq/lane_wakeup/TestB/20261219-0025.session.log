@@ -1,0 +1,10 @@
+session_id: testb-worker-202612190025-4897983
+00:26:48 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + previous 0023 pair + asks seen/open/lens
+00:26:48 step 1 EXIT 0 fresh head fc02eeda32; 169 open asks all REPEATED oldest A-37; lens production; previous 0023 resp exists
+00:26:48 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0025 --side ravi --claim
+00:26:56 step 2 EXIT 3 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt TestB debt=5 oldest 20261218-1603: builder pick NOT blocked (OPS-LANE-
+00:27:05 step 3 RUN census job_instances lifecycle counts (CLAIMABLE/SUBMITTED/IN_REVIEW/CLAIMED/RUNNING)
+00:27:05 step 3 EXIT 0 census recorded above
+00:27:05 DECIDE picked none is true: exit3 + census; no owed review/xrev/pass2 to list; route mint + resp-debt as actions/asks, never hand-pick
+00:27:42 step 4 RUN python3 plans/context/jobcommit.py TLDR-B0025 "TestB 0025 picked none exit3" --files plans/hq/lane_wakeup/TestB/20261219-0025.md plans/hq/lane_wakeup/TestB/20261219-0025.session.log --author ravi
+00:27:43 step 4 EXIT 0 queued TLDR-B0025 (see stdout)

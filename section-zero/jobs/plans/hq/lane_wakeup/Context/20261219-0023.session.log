@@ -1,0 +1,24 @@
+session_id: ctx-worker-20261219-0023-2172f515
+00:24:12 step 1 RUN date; ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/job_types/ops/OPS-LANE-RESPOND.md; ls -t plans/hq/lane_wakeup/Context
+00:24:12 step 1 EXIT 0 stamp 20261219-0023, previous wake 0020 with resp
+00:24:12 step 2 RUN read OPS-LANE-WAKEUP.md v15, OPS-LANE-RESPOND.md v16, plans/AGENTS.md, plans/job_types/AGENTS.md, previous 0020 TLDR/resp/log
+00:24:12 step 2 EXIT 0 read; previous picked none exit 3, resp-debt 6
+00:24:24 step 3 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+00:24:28 step 3 EXIT 0 144d3fabea batch 00:20:02: 11 jobs (+520 -3 lines, 38 files) 
+00:24:28 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+00:24:28 step 4 EXIT 0 seen 
+00:24:28 step 5 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+00:24:29 step 5 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 checks 0,2 exit 0, check1 diff_scope unrerunnable · flaw: truth · concept: C278 Cross-lead review [PART
+00:24:29 step 6 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+00:24:29 step 6 EXIT 0 allocation 
+00:24:42 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0023 --side ravi --claim
+00:25:03 step 7 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+00:25:11 step 8 RUN census lifecycle counts plans/job_instances/*.md
+00:25:12 step 8 EXIT 0 {'INVALIDATED': 8, 'DONE': 103, 'KILLED': 2, 'CANCELLED': 4}
+00:25:12 DECIDE picked none is mint fault not lane fault; reuse A-1069/A-1105/A-852, no duplicate asks; zero SUBMITTED/IN_REVIEW so no owed reviews/cross-reviews/pass2
+00:25:42 step 9 RUN grep -h '^lifecycle:' plans/job_instances/*.md | sort | uniq -c
+00:25:42 step 9 EXIT 0 DONE791 HELD40 INVALIDATED242 REJECTED34 KILLED21 CANCELLED27 zero CLAIMABLE/SUBMITTED/IN_REVIEW; step8 truncated-read census superseded
+00:26:07 step 10 RUN write plans/hq/lane_wakeup/Context/20261219-0023.md
+00:26:07 step 10 EXIT 0 TLDR written, critique twice: stamps none/none, checks 1/1, actions 2, asks reused
+00:26:07 step 11 RUN python3 plans/context/jobcommit.py TLDR-0023 Context-0023-picked-none --files plans/hq/lane_wakeup/Context/20261219-0023.md plans/hq/lane_wakeup/Context/20261219-0023.session.log --author ravi
+00:26:09 step 11 EXIT 0 queued TLDR-0023

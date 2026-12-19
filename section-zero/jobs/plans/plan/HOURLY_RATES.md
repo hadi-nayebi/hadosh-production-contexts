@@ -1,7 +1,7 @@
 THROUGHPUT (last 60 min): production 0/h ✅ caught up → graduation is the bottleneck · graduation 0/h · gap/side-quest 0/h
-# HOURLY RATES — generated 2026-12-19T05:15:15Z by core/jobs/hourly_rates.py; do not hand-edit
+# HOURLY RATES — generated 2026-12-19T05:27:12Z by core/jobs/hourly_rates.py; do not hand-edit
 
-Window: last 60 min (04:15–05:15 UTC). Source: job_instances history stamps.
+Window: last 60 min (04:27–05:27 UTC). Source: job_instances history stamps.
 Buckets: production = run_kind production · graduation = run_kind test (star attempts) · adopted separate.
 Production state: production caught up: coverage gaps 0, 0 held-for-calibration (coverage.py live); idle production capacity → graduation
 
@@ -24,7 +24,7 @@ claimed_by is the last claimer, Reviews/Learning claimers are ambiguous):
 Cross-side claims in window (instance side -> worker side): none
 
 GAP / SIDE-QUEST (hq/gap_stamps.jsonl): 0 units, 0 worker-min in window · by side: noema 0, ravi 0, unknown 0
-Proxy (lane TLDR files in window, NOT gap units): Context resp 18, Context wake 18, Execute wake 11, Forward wake 10, Learning wake 4, Production resp 18, Production wake 18, Reviews wake 3, TestB resp 16, TestB wake 16
+Proxy (lane TLDR files in window, NOT gap units): Context resp 19, Context wake 19, Execute wake 17, Forward wake 16, Learning wake 5, Production resp 18, Production wake 19, Reviews wake 5, TestB resp 17, TestB wake 17
 
 Reading: claimed = started in window; done = cross-reviewed in window (work may predate it).
 Production claimable 0 with coverage complete/held is not starvation; graduation claimable
