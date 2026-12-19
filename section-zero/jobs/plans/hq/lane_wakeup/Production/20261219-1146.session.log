@@ -1,0 +1,22 @@
+session_id: prod-worker-20261219-1146-9f31a2c7
+11:45:24 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md; date
+11:45:24 step 1 EXIT 0 type present, stamp 1146 chosen
+11:45:58 step 2 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs
+11:45:58 step 2 EXIT 128 shallow file changed race
+11:46:11 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (retry)
+11:46:11 step 3 EXIT 0 FETCH_HEAD 00d39c4e62
+11:46:15 step 4 RUN cat 20261219-1143.md + 20261219-1143-resp.md
+11:46:15 step 4 EXIT 0 picked none, resp exit: none flagged
+11:46:20 step 5 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; lens --next
+11:46:20 step 5 EXIT 0 seen; lens truth
+11:46:25 step 6 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+11:46:25 step 6 EXIT 0 203 open A-123..A-1401
+11:46:30 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1146 --side ravi --run-kind production --claim
+11:46:42 step 7 EXIT 4 NONE claimable, REG39-R skipped side noema != ravi, resp-debt 5 oldest 20261218-0110
+11:46:59 step 8 RUN production census over plans/job_instances/*.md
+11:46:59 step 8 EXIT 0 production DONE267 HELD37 REJECTED5 INVALIDATED11 CANCELLED5, sole CLAIMABLE test REG39-R
+11:47:05 step 9 RUN grep REG39 lifecycles + PIPELINE.md funnel lines
+11:47:05 step 9 EXIT 0 REG39-R CLAIMABLE, ravi REG39 DONE, PIPELINE generated 2026-12-19T11:54:47Z stale vs raw
+11:47:20 step 10 RUN write TLDR + session log, jobcommit TLDR-P1146
+11:47:20 step 10 EXIT 0 files written, commit queued (see TLDR)
+DECIDE picked none is caught-up not mint fault except A-1372 graduated-no-production; no new ask, all findings already open
