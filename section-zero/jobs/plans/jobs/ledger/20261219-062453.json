@@ -1,0 +1,24 @@
+[
+ {
+  "job_id": "TLDR-0614",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0614-resp.session.log",
+   "hq/lane_wakeup/TestB/20261219-0613-resp.session.log",
+   "jobs/ctx/TLDR-0614.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 0613 accept"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0614 resp accept REG23 DONE",
+  "enqueued_at": 1797678959.460702
+ }
+]

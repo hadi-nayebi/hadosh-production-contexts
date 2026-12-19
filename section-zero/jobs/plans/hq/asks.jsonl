@@ -8078,3 +8078,12 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T11:20:29Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T11:20:47Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-19T11:20:47Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T11:22:57Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T11:22:57Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T11:23:27Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T11:23:27Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T11:23:28Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T11:23:28Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T11:23:45Z"}
+{"ev": "add", "id": "A-1262", "job": "sz-testb-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "Record critique pass 2 (non-minting) on PDF-SEG-CONTEXT-U13S5-ravi-REG26 and PDF-SEG-CONTEXT-U11S2-noema-REG19, stamp noema REG24 own-side, cross-review ravi REG24 IN_REVIEW so TestB reservoir refills after REG25 claim", "evidence": "TestB 0622 claimed REG25 ravi checks 2/2 seal ENG-seal-06234695, scan CLAIMABLE 0 PENDING 2 (REG26 ravi + REG19 noema, pass2 owed) IN_REVIEW 1 ravi REG24 SUBMITTED 2, resp-debt 6 oldest 20261218-1603, fresh head 3dfbe0e93e, repeats A-37/A-1259/A-1261", "concept": "C434", "ts": "2026-12-19T11:23:53Z"}
+{"ev": "add", "id": "A-1263", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "side_review check must exempt CRITIQUE-FALLBACK picks: resp accept of critique pass is not a run, stamping would falsely IN_REVIEW a PENDING unrun instance", "evidence": "Context 0623 side_review check exit1 SIDE-REVIEW MISSING REG19; same exit1 on 0556 pair; instance PENDING pass3 flagged, no maker run", "concept": "C278", "ts": "2026-12-19T11:24:48Z"}
