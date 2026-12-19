@@ -1,0 +1,42 @@
+[
+ {
+  "job_id": "DEV-0512a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2450.lock",
+   "hq/inbox_ravi/r-2450.md",
+   "plan/DESIGN_LOG.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/GLOSSARY.md",
+   "plan/deviation_queue.json",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 45,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "deviation round32: round31 DONE 0/10, deviation 314/466 up1, 10 agreed keep-order",
+  "enqueued_at": 1797675117.9183571
+ },
+ {
+  "job_id": "TLDR-0511",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0511.md",
+   "hq/lane_wakeup/Context/20261219-0511.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0511 wakeup picked none exit4",
+  "enqueued_at": 1797675161.1284623
+ }
+]

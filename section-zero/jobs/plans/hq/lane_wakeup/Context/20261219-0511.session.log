@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261219-0511-1797675091
+05:11:40 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:11:44 step 1 EXIT 0 fresh git fetch
+05:11:44 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+05:11:44 step 2 EXIT 0 seen 
+05:11:44 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+05:11:45 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+05:11:45 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+05:11:45 step 4 EXIT 0 communication 
+05:11:53 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0511 --side ravi --claim
+05:12:16 step 5 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED PDF-LEGIBILITY-U8-noema-R53: side noema != ravi SKIPPED PDF-SEG-CONTEXT-U11S2-ravi-REG19: own-side SUBMITTED: its single review must be the other side's cross-review (a lane stamp w
+05:12:38 DECIDE picked none minimal, no review/xrev/pass2 offered to ravi Context; A-1217 already open repeated, not re-added
+05:12:38 step 6 RUN write TLDR 20261219-0511.md and jobcommit TLDR-0511
+05:12:41 step 6 EXIT 0 TLDR written, jobcommit queued TLDR-0511
