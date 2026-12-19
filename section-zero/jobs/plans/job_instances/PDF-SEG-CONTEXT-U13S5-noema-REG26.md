@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S5-noema-REG26
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG26 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-13 S5 (panels P11,P12; beats B104,B104.1, no consolidations) from DONE PDF-SEGMENT-U13-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-13 S5 (earlier unit-13: S1 REG10, S8
@@ -106,10 +106,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Forward-0651
+claimed_at: '2026-12-19T11:52:58+00:00'
+done_at: '2026-12-19T11:52:58+00:00'
+own_minutes: 4
 attempts: 1
 writer: Noema
 reviewer_writer: Ravi
@@ -156,8 +156,12 @@ history:
 - 2026-12-19T11:23:02+00:00 PLANNED->PENDING minted
 - 2026-12-19T11:50:51+00:00 CLAIMED->KILLED past kill_at 2026-12-19T11:42:05+00:00, claimed 11:22:05 before mint stamp and before pass2, no output landed; partial never merged (r-2465 action 2, owner kill)
 - 2026-12-19T11:50:51+00:00 KILLED->CLAIMABLE reactivated attempts 1, pass2 clean by noema-antistall0648, claim marks cleared
-maker_run: ''
-kill_at: ''
+- 2026-12-19T11:52:58+00:00 CLAIMABLE->CLAIMED Forward-0651 (local claim, queued TLDR-0651 main-batcher)
+- 2026-12-19T11:52:58+00:00 CLAIMED->RUNNING Forward-0651 pack built P11-P12
+- 2026-12-19T11:52:58+00:00 RUNNING->SUBMITTED Forward-0651 sealed local queued TLDR-0651
+maker_run: fwd0651-20261219-reg26-context
+kill_at: '2026-12-19T12:12:58+00:00'
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U13S5-noema-REG26/context_pack.md
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

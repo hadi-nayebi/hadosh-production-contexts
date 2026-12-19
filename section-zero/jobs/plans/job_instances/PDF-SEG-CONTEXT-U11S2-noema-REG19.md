@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S2-noema-REG19
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG19 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-11 S2 (panels P4,P5,P6; beats B095.3,B095.4,B095.5, no consolidations) from DONE PDF-SEGMENT-U11-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-11 S2 (earlier unit-11: S3
@@ -160,9 +160,19 @@ history:
 - 2026-12-19T11:50:50+00:00 CLAIMABLE->CLAIMED by Execute-0649
 - 2026-12-19T11:51:46+00:00 CLAIMED->RUNNING
 - 2026-12-19T11:51:46+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U11S2-noema-REG19/context_pack.md
+- 2026-12-19T11:55:10+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0653
 kill_at: '2026-12-19T12:10:50+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U11S2-noema-REG19/context_pack.md
 maker_run: Execute-0649
+side_review:
+  by: noema-antistall0653
+  verdict: 'yes'
+  evidence: 'side-review wake0653: pack sampled fresh vs locked transcript pin c3276094 - B095.3/B095.4/B095.5 narration verbatim, visual notes definitions-stack and equations-flicker match transcript rows, exactly one Purpose, carry_in unit-11/S1 boat hand-off, standards T1-T4 V1-V45 whole, panels P4/B095.3 P5/B095.4 P6/B095.5 no consolidations, submit note instance+result present, 0/5 sampled wrong; by != claimed_by Execute-0649'
+  at: '2026-12-19T11:55:10+00:00'
+side_reviews:
+- by: noema-antistall0653
+  verdict: 'yes'
+  at: '2026-12-19T11:55:10+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

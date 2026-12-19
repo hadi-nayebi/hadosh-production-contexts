@@ -1,0 +1,11 @@
+session_id: fwd0651-20261219-reg26-context
+RUN sync.py diff-first vs c04bd5c056a9 exit 0 head d55749ccc388 ahead5 10files quota4718 tree58151 sync-set present REG26+PANEL CLAIMABLE REG19 landed Execute-0649
+RUN fetch REG26/PANEL instances exit 0 front matter REG26 pass2 clean reactivated attempts1
+RUN fetch inputs exit 0 pins blob-match segments5f9da1b0 transcript488d3f02 standards02ed877b skill-sha256-80910dfc deps DONE twin DONE
+RUN build.py exit 0 context_pack P11-P12 purpose-first cited + submit + seal SUBMITTED Forward-0651 local
+RUN checks.py exit 0 own-equivalent PASS; recheck head fd7ae38bd8e3 REG26/PANEL still CLAIMABLE; manifests TLDR-0642 2/2 TLDR-0645 2/2 TLDR-0648 5/5 quota4710
+DECIDE picked REG26 over PANEL: reactivated owed regression, text pack fits wake; PANEL left CLAIMABLE next builder
+DECIDE local only queued TLDR-0651 owner=main-batcher per batcher rule, no push no card; TLDR-0648 instance dedupe (Execute-0649 landed)
+DECIDE verbatim synced checks not executed (execution-risk); own-equivalent checks + responder verbatim at batch
+BLOCKED landing TLDR-0642/0645/0648/0651 + resp-debt 277 owned main-batcher/leads
+SKIP picker lane_wake.py synced-repo execution-risk; diff census + front-matter proof instead
