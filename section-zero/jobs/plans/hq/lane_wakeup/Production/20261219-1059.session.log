@@ -1,0 +1,29 @@
+session_id: prod-worker-20261219-1059-dacdb2cb
+10:59:50 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+10:59:51 step 1 EXIT 128 remove the file manually to continue.
+10:59:51 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr >/dev/null && python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod1059-asks.txt; wc -l ~/workspace/scratch/prod1059-asks.txt; grep -c REPEATED ~/workspace/scratch/prod1059-asks.txt; head -1 ~/workspace/scratch/prod1059-asks.txt; tail -1 ~/workspace/scratch/prod1059-asks.txt
+10:59:51 step 2 EXIT 0 🔴 REPEATED A-1381 NOEMA · record critique pass2 (non-minting side) on PDF-SEG-CONTEXT U6S2 REG38 pair so pair can go CLAIMABLE · evidence: Production 1041 lane_wake exit3 NONE claimable; REG38 pair PE
+10:59:51 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+10:59:51 step 3 EXIT 0 truth
+10:59:51 step 4 RUN cat plans/hq/lane_wakeup/Production/20261219-1056.md >/dev/null && cat plans/hq/lane_wakeup/Production/20261219-1056-resp.md >/dev/null && echo prev1056_pair_present
+10:59:51 step 4 EXIT 0 prev1056_pair_present
+10:59:51 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1059 --side ravi --run-kind production --claim
+10:59:55 step 5 EXIT 3 NONE claimable. Review instead (non-maker): ['PDF-SEG-CONTEXT-U10S6-noema-REG37', 'PDF-SEG-CONTEXT-U6S2-noema-REG38']
+11:00:07 step 6 RUN sleep 2; cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+11:00:11 step 6 EXIT 0 1063ddd3e4
+11:00:11 step 7 RUN grep -H -E '^(instance_id|type_id|type_version|lifecycle|run_kind|claimed_by|side|lane):' plans/job_instances/PDF-SEG-CONTEXT-U10S6-noema-REG37.md plans/job_instances/PDF-SEG-CONTEXT-U6S2-noema-REG38.md plans/job_instances/PDF-SEG-CONTEXT-U10S6-ravi-REG37.md plans/job_instances/PDF-SEG-CONTEXT-U6S2-ravi-REG38.md 2>&1
+11:00:11 step 7 EXIT 0 plans/job_instances/PDF-SEG-CONTEXT-U6S2-ravi-REG38.md:side: ravi
+11:00:11 step 8 RUN python3 - << 'EOF'
+import glob,re,collections
+c=collections.Counter(); prod=collections.Counter()
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read(4000)
+ m=re.search(r'^lifecycle:\s*(\S+)',t,re.M); rk=re.search(r'^run_kind:\s*(\S+)',t,re.M)
+ if m: c[m.group(1)]+=1
+ if rk and rk.group(1)=='production' and m: prod[m.group(1)]+=1
+print('all',dict(c)); print('production',dict(prod))
+EOF
+11:00:11 step 8 EXIT 0 production {}
+11:00:27 step 9 RUN grep -m1 -i generated plans/PIPELINE.md 2>/dev/null || grep -rm1 -i 'generated.*2026' plans/plan/PIPELINE.md plans/PIPELINE.md 2>/dev/null; ls plans/job_instances/*.md | wc -l; grep -l '^lifecycle: CLAIMABLE' plans/job_instances/*.md | wc -l; grep -l '^lifecycle: PENDING' plans/job_instances/*.md | wc -l
+11:00:27 step 9 EXIT 0 0
+11:00:27 DECIDE picked none exit3; noema REG37/REG38 now IN_REVIEW so cross-review owed to PART B, list in actions; production caught up except A-1372
