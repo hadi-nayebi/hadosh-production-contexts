@@ -640,3 +640,13 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "one is compartmentalized by workers and what they are doing on working on and one is compartmentalized by the deliverables... how Much of the deliverables are complete given their nested structure" 14:03 (r-2529)
   - where: sz-dashboard-30min cron + renders; census capture step
   - prove: `both boards render every 30 min from a fresh census, deliverable % matches STATUS/scores, worker counts match running census both sides`
+
+## REUSE EXISTING ASSETS + DASHBOARDS AS TIME SERIES (2026-12-19 15:22)
+- **R-137** Reuse existing unit assets, especially for early units; do not remake assets that already exist
+  - Hadi: "If you already have units assets make sure that you use them especially for early units. Don't remake assets if you don't have to." 15:22 (r-2537)
+  - where: asset line builders/reviewers; assets_line STATUS reused vs new per unit; asset registry
+  - prove: `every asset need checks existing registry first, STATUS shows reused vs new-built per unit, a remake of an existing asset is refused/flagged`
+- **R-138** Dashboards in time-series style: key numbers as lines across dashboard runs, not one snapshot
+  - Hadi: "I want the dashboards to be in a time series style so that I can see across different dashboards not just one snapshot." 15:22 (r-2538)
+  - where: sz-dashboard-30min cron; census/history.jsonl; bridge-*-ts renders
+  - prove: `both boards render every key number as a line across runs from census history, current value at line end, missing points are gaps never invented, recurrence proven across runs`

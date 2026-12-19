@@ -1,0 +1,15 @@
+[
+ {
+  "job_id": "FIX-O8",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "vbuild/FIX-O8: unit-04 compartment reconciled to the landed checker-clean copy (sz-jobs 3321fae9); one truth for unit-04",
+  "files": [
+   "system/scenes/section-zero/unit-04.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "c91fb42b87cff61273b96998516c9430b31450ad"
+ }
+]

@@ -1,0 +1,160 @@
+[
+ {
+  "job_id": "GAPS-1236a",
+  "author": "ravi",
+  "files": [
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 334,
+  "lines_removed": 332,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C059/C110 pause/count mark gate row70",
+  "enqueued_at": 1797702199.22685
+ },
+ {
+  "job_id": "GAPS-1336b",
+  "author": "ravi",
+  "files": [
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C112/C191/C110 write() refuses garbage redo/attempt trail marks; row71; selftest 1154/1154",
+  "enqueued_at": 1797706194.6925793
+ },
+ {
+  "job_id": "TLDR-P1536",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1536.md",
+   "hq/lane_wakeup/Production/20261219-1536.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1536 wakeup picked none caught up",
+  "enqueued_at": 1797712779.597507
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261219-154108.json"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch c91fb42 ledger (1 jobs)",
+  "enqueued_at": 1797712868.989994
+ },
+ {
+  "job_id": "TLDR-B1539",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1539.md",
+   "hq/lane_wakeup/TestB/20261219-1539.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1539 picked none exit4",
+  "enqueued_at": 1797712887.6246686
+ },
+ {
+  "job_id": "CLAIM-Production-1540",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-DRAFT-U6S4-ravi-REG20 by Production-1540 before work",
+  "enqueued_at": 1797712921.8157575
+ },
+ {
+  "job_id": "TLDR-1540",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1539-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1539-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1539 accept",
+  "enqueued_at": 1797712943.4971628
+ },
+ {
+  "job_id": "TLDR-1532c",
+  "author": "ravi",
+  "files": [
+   "hq/census/ravi.json",
+   "job_instances/PDF-SEG-CONTEXT-U8S3-noema-REG46.md",
+   "job_instances/PDF-SEG-DRAFT-U6S2-noema-REG18.md",
+   "job_instances/PDF-SEG-DRAFT-U6S3-noema-REG19.md",
+   "jobs/ctx/TLDR-1532c.md"
+  ],
+  "deletes": [],
+  "lines_added": 81,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "land fallback cross stamps REG46-noema REG18-noema REG19-noema DONE + census/ravi.json 1533 (checks rerun exit 0)",
+  "enqueued_at": 1797712975.1019173
+ },
+ {
+  "job_id": "SWEEP-1546",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-1536-resp.md",
+   "hq/lane_wakeup/Production/20261219-1536-resp.md",
+   "hq/team_ravi/context-20261219-1539__context__1539.md",
+   "hq/team_ravi/production-20261219-1541__production__1541.md",
+   "hq/team_ravi/testb-20261219-1542__testb__1542.md",
+   "plan/WORKFLOW_SPEC.md"
+  ],
+  "deletes": [],
+  "lines_added": 82,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

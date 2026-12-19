@@ -1,0 +1,9 @@
+session_id: worker-TestB-1539-d6e49066
+15:39:11 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev TLDR/resp
+15:39:33 step 1 EXIT 0 fresh head f9d00d389e58, prev 1535 paired
+15:39:33 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1539 --side ravi --claim
+15:40:35 step 2 EXIT 4 NONE claimable, 2 noema skipped, resp-debt 11 oldest 20261218-1603
+15:40:35 step 3 RUN census SUBMITTED/IN_REVIEW + ravi REG47/REG20 lifecycle + asks seen/open/lens
+15:41:00 step 3 EXIT 0 census PENDING2 CLAIMABLE2(both noema) SUBMITTED/IN_REVIEW 0; asks open 315 oldest A-37 age 957; lens production
+15:41:00 DECIDE picked none is approval/mint starvation: ravi REG47+REG20 PENDING, no reviews owed; repeat A-37 not reworded
+15:41:00 step 4 RUN write TLDR 20261219-1539.md + jobcommit TLDR-B1539

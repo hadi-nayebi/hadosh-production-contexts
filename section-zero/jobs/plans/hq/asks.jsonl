@@ -9374,3 +9374,10 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T20:40:59Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T20:42:19Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T20:42:20Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T20:43:20Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T20:43:42Z"}
+{"ev": "add", "id": "A-1466", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "production", "what": "gate asset builds on existing-registry check, STATUS reused vs new per unit landed in git, remake of existing asset refused", "evidence": "Hadi 15:22 r-2537; assets_line STATUS 15:38 local U5 reused 57/new 71, census assets_reused 104, no reuse gate in fresh git 6bbe5e821c7", "concept": "C473", "ts": "2026-12-19T20:44:53Z"}
+{"ev": "add", "id": "A-1467", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "communication", "what": "time-series boards recur every dashboard run from census history and land in git, missing points as gaps", "evidence": "Hadi 15:22 r-2538; first -ts boards 15:33 local, cron body updated, none in fresh git 6bbe5e821c7, recurrence unproven", "concept": "C474", "ts": "2026-12-19T20:44:54Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T20:44:56Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-19T20:44:57Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "truth", "ts": "2026-12-19T20:45:10Z"}

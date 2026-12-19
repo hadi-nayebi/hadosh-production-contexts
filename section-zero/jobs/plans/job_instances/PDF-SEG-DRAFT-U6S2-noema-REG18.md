@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U6S2-noema-REG18
 type_version: 20
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG18 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S2 panels P3,P4,P5 beats B059,B059.1,B060 from DONE PDF-SEG-CONTEXT-U6S2-ravi-REG38 context pack (same pack both sides) and DONE PDF-SEGMENT-U6-ravi-PROD segments.json. Why this fill: mint_queue empty,
@@ -216,13 +216,21 @@ critique:
   by: ravi-sprint1307
   at: '2026-12-19T18:13:15+00:00'
   verdict: clean
-  note: 'pass1 ravi-sprint1307 checked twice (create-criticize-update x2): (1) fill choice: mint_queue empty, PIPELINE test slots 6/3 over-filled, RED PDF-APPLY not mintable (ready_when needs DONE PDF-STAMP80 packet, none), REG46 U8S3 blocked on REG45 DONE; REG18 draft unit-06 S2 P3-P5 B059/B059.1/B060 is next independent PDF-chain pair, producer PDF-SEG-CONTEXT-U6S2-ravi-REG38 DONE + PDF-SEGMENT-U6-ravi-PROD DONE, panels/beats verified in segments.json S2, pack header unit-06/S2, priority9. (2) recheck: mint_critique audit p0 clean both, input_sha 6fce28e9 identical both, source pins pack c977c19e segments 3a7e1415 transcript 63f7522f standards 02ed877b blob-exact, pair diff side/inbox/target tokens only, no U11/REG13 residue, target draft/briefs absent; pass2 owed noema (minted_by ravi both), leave PENDING, do not self-pass'
+  note: 'pass1 ravi-sprint1307 checked twice (create-criticize-update x2): (1) fill choice: mint_queue empty, PIPELINE test slots 6/3 over-filled, RED PDF-APPLY not mintable (ready_when needs DONE PDF-STAMP80
+    packet, none), REG46 U8S3 blocked on REG45 DONE; REG18 draft unit-06 S2 P3-P5 B059/B059.1/B060 is next independent PDF-chain pair, producer PDF-SEG-CONTEXT-U6S2-ravi-REG38 DONE + PDF-SEGMENT-U6-ravi-PROD
+    DONE, panels/beats verified in segments.json S2, pack header unit-06/S2, priority9. (2) recheck: mint_critique audit p0 clean both, input_sha 6fce28e9 identical both, source pins pack c977c19e segments
+    3a7e1415 transcript 63f7522f standards 02ed877b blob-exact, pair diff side/inbox/target tokens only, no U11/REG13 residue, target draft/briefs absent; pass2 owed noema (minted_by ravi both), leave PENDING,
+    do not self-pass'
   side: ravi
 - pass: 2
   by: noema-wake1323
   at: '2026-12-19T18:30:44+00:00'
   verdict: clean
-  note: 'pass2 n-3182 non-minting side, verified independently not from pass1: segments 3a7e1415 S2 = P3/B059 P4/B059.1 P5/B060 exact, pack c977c19e header unit-06/S2/index2 exactly one Purpose (swap three pictured properties, price/capacity/time turn similar uses to similar directions), transcript 63f7522f B059 many properties chose three dimensions, B059.1 choose a different three dials roll no narration, B060 price/carry/time similar uses similar directions - objective matches locked lines, no S1 repeat no S3 goods/sport/patrol/cruise/houseboat invent; producers REG38 context DONE + SEGMENT-U6-ravi-PROD DONE; pair diff side/inbox/target tokens only, input_sha 6fce28e9 skill_sha ebec009f type v20 identical, source pins pack c977c19e segments 3a7e1415 transcript 63f7522f standards 02ed877b blob-exact, target draft.json absent both sides, held_on empty, pass1 clean; leave PENDING for picker flip'
+  note: 'pass2 n-3182 non-minting side, verified independently not from pass1: segments 3a7e1415 S2 = P3/B059 P4/B059.1 P5/B060 exact, pack c977c19e header unit-06/S2/index2 exactly one Purpose (swap three
+    pictured properties, price/capacity/time turn similar uses to similar directions), transcript 63f7522f B059 many properties chose three dimensions, B059.1 choose a different three dials roll no narration,
+    B060 price/carry/time similar uses similar directions - objective matches locked lines, no S1 repeat no S3 goods/sport/patrol/cruise/houseboat invent; producers REG38 context DONE + SEGMENT-U6-ravi-PROD
+    DONE; pair diff side/inbox/target tokens only, input_sha 6fce28e9 skill_sha ebec009f type v20 identical, source pins pack c977c19e segments 3a7e1415 transcript 63f7522f standards 02ed877b blob-exact,
+    target draft.json absent both sides, held_on empty, pass1 clean; leave PENDING for picker flip'
   side: noema
 history:
 - 2026-12-19T18:12:58+00:00 PLANNED->PENDING minted
@@ -230,11 +238,21 @@ history:
 - 2026-12-19T18:56:49+00:00 CLAIMABLE->CLAIMED Forward-1354
 - 2026-12-19T18:59:14+00:00 CLAIMED->SUBMITTED Forward-1354
 - 2026-12-19T19:08:15+00:00 SUBMITTED->IN_REVIEW side_review yes noema-wake1358
+- 2026-12-19T19:38:50+00:00 IN_REVIEW->DONE
 side_review:
   by: noema-wake1358
   verdict: 'yes'
-  evidence: 'sampled 5 claims from draft blob f324966d vs pinned pack c977c19e segments 3a7e1415 transcript 63f7522f standards 02ed877b, wrong-count 0/5: (1) panels P3/B059 P4/B059.1 P5/B060 exact vs segments S2, none invented; (2) all 5 balloons verbatim transcript+pack, max 2 per panel; (3) purpose verbatim in every panel and panel_brief, effects match pack visuals; (4) axis labels size/age/speed then price/carrying capacity/time on board verbatim, no S1 repeat no S3 leak; (5) briefs P3/P4/P5 txt+prompt all present with panel tokens and no-text lines'
+  evidence: 'sampled 5 claims from draft blob f324966d vs pinned pack c977c19e segments 3a7e1415 transcript 63f7522f standards 02ed877b, wrong-count 0/5: (1) panels P3/B059 P4/B059.1 P5/B060 exact vs segments
+    S2, none invented; (2) all 5 balloons verbatim transcript+pack, max 2 per panel; (3) purpose verbatim in every panel and panel_brief, effects match pack visuals; (4) axis labels size/age/speed then
+    price/carrying capacity/time on board verbatim, no S1 repeat no S3 leak; (5) briefs P3/P4/P5 txt+prompt all present with panel tokens and no-text lines'
   at: '2026-12-19T19:08:15+00:00'
+reviewed_at: '2026-12-19T19:38:50+00:00'
+review_wait_minutes: 39.6
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: 'sampled 5 claims: (1) P3 B059 balloons verbatim axis size/age/speed; (2) purpose verbatim; (3) panel brief arrow space; (4) effect unchosen properties; (5) brief/prompt files present; wrong 0/5, draft blob f324966d pack c977c19e segments 3a7e1415 transcript 63f7522f, fallback cross deadline past, deliverable checks 5/5 rerun exit 0 by sprint1532'
+  at: '2026-12-19T19:38:50+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

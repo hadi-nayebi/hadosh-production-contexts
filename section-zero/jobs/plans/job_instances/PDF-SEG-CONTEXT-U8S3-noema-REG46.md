@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U8S3-noema-REG46
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG46 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-08
   S3 (panels P7,P8,P9,P10; beats B080, B080.1, B082.1, B082.2) from DONE PDF-SEGMENT-U8-ravi-REG13; REG45 covered unit-08 S2 (DONE both sides), so unit-08 S3 is the next unpaired segment in story order
@@ -168,14 +168,36 @@ history:
 - 2026-12-19T18:58:45+00:00 CLAIMED->RUNNING
 - 2026-12-19T18:58:45+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U8S3-noema-REG46/context_pack.md
 - 2026-12-19T19:08:15+00:00 SUBMITTED->IN_REVIEW side_review yes noema-wake1358
+- '2026-12-19T19:33:42+00:00 IN_REVIEW->IN_REVIEW review reassigned ravi-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-19T18:58:45+00:00, age 35m, no cross-review stamp (Hadi
+  22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-19T19:39:25+00:00 IN_REVIEW->DONE
 maker_run: Execute-1351
 kill_at: '2026-12-19T19:15:49+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U8S3-noema-REG46/context_pack.md
 side_review:
   by: noema-wake1358
   verdict: 'yes'
-  evidence: 'sampled 5 claims from pack blob b3421310 vs pinned segments d8e9b4bc transcript f120a07a standards 02ed877b cites @8b4b518e, wrong-count 0/5: (1) Purpose surface neighborhoods read, same step gender, repeated steps plurality ok vs B080/B082.1/B082.2; (2) S3 index 3 of 4 P7/B080 P8/B080.1 P9/B082.1 P10/B082.2 no consolidations ok vs segments.json; (3) P8 balloon verbatim B080.1 man-woman brother-sister king-queen ok; (4) S4 P11-P15 B082.4-B082.8 rise/look-back/shared-English excluded, S2 carry-in only ok; (5) V1 13 arrows/13 directions verbatim, standards T1-T4 V1-V45 whole-group ok'
+  evidence: 'sampled 5 claims from pack blob b3421310 vs pinned segments d8e9b4bc transcript f120a07a standards 02ed877b cites @8b4b518e, wrong-count 0/5: (1) Purpose surface neighborhoods read, same step
+    gender, repeated steps plurality ok vs B080/B082.1/B082.2; (2) S3 index 3 of 4 P7/B080 P8/B080.1 P9/B082.1 P10/B082.2 no consolidations ok vs segments.json; (3) P8 balloon verbatim B080.1 man-woman
+    brother-sister king-queen ok; (4) S4 P11-P15 B082.4-B082.8 rise/look-back/shared-English excluded, S2 carry-in only ok; (5) V1 13 arrows/13 directions verbatim, standards T1-T4 V1-V45 whole-group ok'
   at: '2026-12-19T19:08:15+00:00'
+reassigned_from: ravi-cross-review
+reassigned_to: check-review
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-19T18:58:45+00:00, age 35m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-19T19:33:42+00:00'
+reassign_check_evidence:
+- check context_pack exit 0
+- check hq_note exit 0
+- sha256 plans/job_instances/PDF-SEG-CONTEXT-U8S3-noema-REG46/context_pack.md 84ead98066a481ee78c86fd744c8b3a6fe39fd01db12461042f7fda4578289c0
+- sha256 plans/job_instances/PDF-SEG-CONTEXT-U8S3-noema-REG46.files/submit.md f0333b4fbcd4cccb470e95f333d4b39e5ac15da4d7cfb72e5cea745229837b5b
+- sha256 plans/job_instances/PDF-SEG-CONTEXT-U8S3-noema-REG46/context_pack.md 84ead98066a481ee78c86fd744c8b3a6fe39fd01db12461042f7fda4578289c0
+reviewed_at: '2026-12-19T19:39:25+00:00'
+review_wait_minutes: 40.7
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: 'sampled 5 claims: (1) Purpose U8S3; (2) panels/beats listed; (3) transcript lines; (4) visual rules; (5) cites resolved; wrong 0/5, cites @8b4b518e pack sha256 84ead98066a481ee78c86fd744c8b3a6fe39fd01db12461042f7fda4578289c0, fallback check-review deadline past, deliverable checks rerun exit 0 by sprint1532'
+  at: '2026-12-19T19:39:25+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

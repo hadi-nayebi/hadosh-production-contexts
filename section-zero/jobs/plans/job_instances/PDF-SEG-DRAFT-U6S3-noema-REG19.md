@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U6S3-noema-REG19
 type_version: 20
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG19 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S3 panel P6 beat B061 from DONE PDF-SEG-CONTEXT-U6S3-ravi-REG39 context pack (same pack both sides) and DONE PDF-SEGMENT-U6-ravi-PROD segments.json. Why this fill: REG18 U6S2 draft pair minted ahead and
@@ -204,13 +204,18 @@ critique:
   by: Context
   at: '2026-12-19T18:32:45+00:00'
   verdict: clean
-  note: 'Context 1329 pass1: audit p0 clean; objective U6S3 P6 B061 boats-by-use distinct aspect, same context pack REG39 (DONE) + segments PROD (DONE) both sides, diff vs ravi partner only draft path; sources pinned context 1632cbce segments 3a7e1415 transcript 63f7522f standards 02ed877b exist, held_on empty depends REG39 exact, priority 10, type v20 current, PDF-chain regression accept_output false'
+  note: 'Context 1329 pass1: audit p0 clean; objective U6S3 P6 B061 boats-by-use distinct aspect, same context pack REG39 (DONE) + segments PROD (DONE) both sides, diff vs ravi partner only draft path;
+    sources pinned context 1632cbce segments 3a7e1415 transcript 63f7522f standards 02ed877b exist, held_on empty depends REG39 exact, priority 10, type v20 current, PDF-chain regression accept_output false'
   side: ravi
 - pass: 2
   by: Forward-1339
   at: '2026-12-19T18:45:39+00:00'
   verdict: clean
-  note: 'pass2 Forward-1339 non-minting side, verified independently not from pass1: segments 3a7e1415 S3 = P6/B061 alone, pack 1632cbce header unit-06/S3/index3 exactly one Purpose (sort boats by what they are for, goods sport patrol pull apart, cruise ship and houseboat together as places people stay aboard), transcript 63f7522f B061 verbatim some boats carry goods, others built for sport or patrol, cruise ship and houseboat both make room for people to stay aboard - objective matches locked line, no S2 swap repeated as new, no S4 B062-B065 invented; producers PDF-SEG-CONTEXT-U6S3-ravi-REG39 DONE + PDF-SEGMENT-U6-ravi-PROD DONE; pair diff side/inbox/target tokens only, input_sha 35e2b899 skill_sha ebec009f type v20 identical, source pins pack 1632cbce segments 3a7e1415 transcript 63f7522f standards 02ed877b blob-exact, target draft.json absent both, held_on empty; left PENDING for picker readiness flip to CLAIMABLE'
+  note: 'pass2 Forward-1339 non-minting side, verified independently not from pass1: segments 3a7e1415 S3 = P6/B061 alone, pack 1632cbce header unit-06/S3/index3 exactly one Purpose (sort boats by what
+    they are for, goods sport patrol pull apart, cruise ship and houseboat together as places people stay aboard), transcript 63f7522f B061 verbatim some boats carry goods, others built for sport or patrol,
+    cruise ship and houseboat both make room for people to stay aboard - objective matches locked line, no S2 swap repeated as new, no S4 B062-B065 invented; producers PDF-SEG-CONTEXT-U6S3-ravi-REG39 DONE
+    + PDF-SEGMENT-U6-ravi-PROD DONE; pair diff side/inbox/target tokens only, input_sha 35e2b899 skill_sha ebec009f type v20 identical, source pins pack 1632cbce segments 3a7e1415 transcript 63f7522f standards
+    02ed877b blob-exact, target draft.json absent both, held_on empty; left PENDING for picker readiness flip to CLAIMABLE'
   side: noema
 history:
 - 2026-12-19T18:32:41+00:00 PLANNED->PENDING minted
@@ -218,11 +223,22 @@ history:
 - 2026-12-19T19:02:25+00:00 CLAIMABLE->CLAIMED Forward-1400
 - 2026-12-19T19:04:36+00:00 CLAIMED->SUBMITTED Forward-1400
 - 2026-12-19T19:08:15+00:00 SUBMITTED->IN_REVIEW side_review yes noema-wake1358
+- 2026-12-19T19:39:07+00:00 IN_REVIEW->DONE
 side_review:
   by: noema-wake1358
   verdict: 'yes'
-  evidence: 'sampled 5 claims from draft blob f56faa69 vs pinned pack 1632cbce segments 3a7e1415 transcript 63f7522f standards 02ed877b, wrong-count 0/5: (1) panel P6/B061 only exact vs segments S3, none invented; (2) balloon goods/sport/patrol verbatim B061; (3) balloon cruise ship/houseboat stay aboard verbatim B061, 2 balloons cover beat; (4) purpose verbatim in panel_brief, goods/sport/patrol apart cruise/houseboat together, axes price/carrying capacity/time on board, inside arrow space; (5) briefs P6 txt+prompt present with tokens and no-text lines'
+  evidence: 'sampled 5 claims from draft blob f56faa69 vs pinned pack 1632cbce segments 3a7e1415 transcript 63f7522f standards 02ed877b, wrong-count 0/5: (1) panel P6/B061 only exact vs segments S3, none
+    invented; (2) balloon goods/sport/patrol verbatim B061; (3) balloon cruise ship/houseboat stay aboard verbatim B061, 2 balloons cover beat; (4) purpose verbatim in panel_brief, goods/sport/patrol apart
+    cruise/houseboat together, axes price/carrying capacity/time on board, inside arrow space; (5) briefs P6 txt+prompt present with tokens and no-text lines'
   at: '2026-12-19T19:08:15+00:00'
+reviewed_at: '2026-12-19T19:39:07+00:00'
+review_wait_minutes: 34.5
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: 'sampled 5 claims: (1) P6 B061 balloons verbatim axis price/carrying/time; (2) purpose sort by use verbatim; (3) brief goods/sport/patrol pull apart; (4) cruise/houseboat together; (5) files
+    present; wrong 0/5, draft blob f56faa69 pack 1632cbce segments 3a7e1415 transcript 63f7522f, fallback cross deadline past, deliverable checks 5/5 rerun exit 0 by sprint1532'
+  at: '2026-12-19T19:39:07+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U6S4-ravi-REG20
 type_version: 20
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG20 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S4 panels P7,P8,P9,P10 beats B062,B063,B064,B065 from DONE PDF-SEG-CONTEXT-U6S4-ravi-REG40 context pack (same pack both sides) and DONE PDF-SEGMENT-U6-ravi-PROD segments.json. Why this fill: REG19 covered
@@ -169,13 +169,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: Production-1540
+claimed_at: '2026-12-19T20:41:56+00:00'
+maker_run: Production-1540
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T20:46:09+00:00'
+own_minutes: 4.2
 attempts: 0
 side: ravi
 run_kind: test
@@ -218,18 +218,30 @@ critique:
   by: ravi-mint1452
   at: '2026-12-19T20:22:45+00:00'
   verdict: clean
-  note: 'pass1 checked twice before record (create-criticize-update x2): (1) REG20 input unit-06 S4 panels P7-P10 beats B062-B065 whole segment from DONE PDF-SEG-CONTEXT-U6S4-ravi-REG40 pack c7a3148c (header unit-06/S4/index4, one Purpose) + DONE PDF-SEGMENT-U6-ravi-PROD segments 3a7e1415, no prior U6S4 draft pair (only ravi-PROD), next after REG19 U6S3, priority10 held_on empty max_panels4, objective matches locked B062 houseboat step B063 copy to origin B064 idea of a house B065 cluster average, no S3 B061 repeat no U7 invent. (2) recheck: pair input_sha 8f89dc11 identical both, type v20, source pins pack c7a3148c segments 3a7e1415 transcript 63f7522f standards 02ed877b, deliverable check binds S4 pids P7-P10 bids B062-B065 maxp4, target draft.json absent, mint_critique audit p0 clean; pass2 owed noema, leave PENDING'
+  note: 'pass1 checked twice before record (create-criticize-update x2): (1) REG20 input unit-06 S4 panels P7-P10 beats B062-B065 whole segment from DONE PDF-SEG-CONTEXT-U6S4-ravi-REG40 pack c7a3148c (header
+    unit-06/S4/index4, one Purpose) + DONE PDF-SEGMENT-U6-ravi-PROD segments 3a7e1415, no prior U6S4 draft pair (only ravi-PROD), next after REG19 U6S3, priority10 held_on empty max_panels4, objective matches
+    locked B062 houseboat step B063 copy to origin B064 idea of a house B065 cluster average, no S3 B061 repeat no U7 invent. (2) recheck: pair input_sha 8f89dc11 identical both, type v20, source pins pack
+    c7a3148c segments 3a7e1415 transcript 63f7522f standards 02ed877b, deliverable check binds S4 pids P7-P10 bids B062-B065 maxp4, target draft.json absent, mint_critique audit p0 clean; pass2 owed noema,
+    leave PENDING'
   side: ravi
 - pass: 2
   by: noema-wake1533
   at: '2026-12-19T20:38:00+00:00'
   verdict: clean
-  note: 'pass2 non-minting noema wake1533: pair input_sha 8f89dc11 identical both copies, normalized diff only side/producer naming; unit-06 S4 P7-P10 B062-B065 max_panels4, type v20, pins pack c7a3148c segments 3a7e1415 transcript 63f7522f standards 02ed877b, producers REG40 + SEGMENT-U6-PROD DONE at head 6bbe5e82, target draft.json 404 absent, held_on empty priority10, frontmatter placeholders none; flip CLAIMABLE'
+  note: 'pass2 non-minting noema wake1533: pair input_sha 8f89dc11 identical both copies, normalized diff only side/producer naming; unit-06 S4 P7-P10 B062-B065 max_panels4, type v20, pins pack c7a3148c
+    segments 3a7e1415 transcript 63f7522f standards 02ed877b, producers REG40 + SEGMENT-U6-PROD DONE at head 6bbe5e82, target draft.json 404 absent, held_on empty priority10, frontmatter placeholders none;
+    flip CLAIMABLE'
   side: noema
 minted_by: ravi
 history:
 - 2026-12-19T20:18:12+00:00 PLANNED->PENDING minted
 - 2026-12-19T20:38:00+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-19T20:41:56+00:00 CLAIMABLE->CLAIMED by Production-1540
+- 2026-12-19T20:46:09+00:00 CLAIMED->RUNNING
+- 2026-12-19T20:46:09+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/draft.json
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-19T21:01:56+00:00'
+seal_output: plans/job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/draft.json
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
