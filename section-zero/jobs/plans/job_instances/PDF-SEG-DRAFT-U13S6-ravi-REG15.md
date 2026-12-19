@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U13S6-ravi-REG15
 type_version: 20
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG15 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-13
   S6 panels P13,P14 (beats B104.2,B104.3, no consolidations) from DONE PDF-SEG-CONTEXT-U13S6-ravi-PROD and PDF-SEGMENT-U13-ravi-PROD; no SEG-DRAFT test or regression round has ever run on unit-13 S6 (earlier
@@ -228,9 +228,19 @@ history:
 - 2026-12-19T11:38:07+00:00 CLAIMABLE->CLAIMED by TestB-0637
 - 2026-12-19T11:38:48+00:00 CLAIMED->RUNNING
 - 2026-12-19T11:38:48+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U13S6-ravi-REG15/draft.json
+- 2026-12-19T11:39:38+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-19T11:58:07+00:00'
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U13S6-ravi-REG15/draft.json
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: 'TestB 0637: checks 5/5, balloons verbatim'
+  at: '2026-12-19T11:39:38+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-19T11:39:38+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

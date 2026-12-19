@@ -1,0 +1,10 @@
+session_id: ctx-worker-20261219-0638-83e01c
+06:38:34 step 1 RUN git fetch repo muse/sz-jobs + asks seen/open/lens
+06:38:40 step 1 EXIT 0 fetch ok, asks open 154 lines, lens communication
+06:38:40 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0638 --side ravi --claim
+06:38:58 step 2 EXIT 4 NONE claimable SKIPPED REG26 REG15-ravi own-side, REG15-noema side
+06:39:06 step 3 RUN asks.py add MINT picked-none + verify lifecycles REG26/REG15
+06:39:17 step 3 EXIT 0 A-1271 minted ask, lifecycles verified
+06:39:17 DECIDE picked none exit4 mint fault; REG26 IN_REVIEW awaits noema xrev, REG15-ravi SUBMITTED awaits TestB stamp, no eligible review here
+06:39:17 step 4 RUN write TLDR 0638 + jobcommit TLDR-0638
+06:39:29 step 4 EXIT 0 TLDR written, queued TLDR-0638 depth 4

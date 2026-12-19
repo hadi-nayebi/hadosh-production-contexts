@@ -1,0 +1,29 @@
+session_id: testb-worker-20261219-0637-e912ce07
+06:37:55 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+06:37:57 step 1 EXIT 0 2f1cf96178 
+06:37:57 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+06:37:58 step 2 EXIT 0 seen 
+06:37:58 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+06:37:58 step 3 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+06:37:58 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+06:37:58 step 4 EXIT 0 growth 
+06:38:00 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0637 --side ravi --claim
+06:38:13 step 6 RUN grep lifecycle counts plans/job_instances
+06:38:13 step 6 EXIT 0 lifecycle scan done
+06:38:13 step 5 EXIT 0 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt TestB debt=6 oldest 20261218-1603: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps SKIPPED PDF-SEG-DRAFT-U13S6-no
+06:38:20 step 7 RUN read history+instance+inputs
+06:38:20 step 7 EXIT 0 history and inputs read
+06:38:25 step 8 RUN git hash-object sources + cat REG13 draft
+06:38:26 step 8 EXIT 0 sources verified
+06:38:34 step 9 RUN write draft.json briefs prompts submit
+06:38:34 step 9 EXIT 0 draft written
+06:38:41 step 10 RUN python3 plans/core/jobs/jobs.py run-checks --live PDF-SEG-DRAFT-U13S6-ravi-REG15
+06:38:43 step 10 EXIT 0 run-checks live
+06:38:47 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U13S6-ravi-REG15 --by TestB-0637 --output draft
+06:38:51 step 11 EXIT 0 seal
+06:38:54 step 12 RUN scan owed reviews
+06:38:54 step 12 EXIT 0 owed scan
+06:39:11 step 13 RUN python3 plans/context/jobcommit.py TLDR-B0637 wakeup --files TLDR log asks --author ravi
+06:39:11 step 13 EXIT 35 jobcommit
+06:39:16 step 14 RUN jobcommit TLDR-B0637 with instance+deliverables
+06:39:19 step 14 EXIT 0 jobcommit

@@ -1,0 +1,96 @@
+[
+ {
+  "job_id": "ENG-seal-06384898",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U13S6-ravi-REG15.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-DRAFT-U13S6-ravi-REG15, draft.j, P13.prompt., P13., P14.prompt., P14. +1 more",
+  "enqueued_at": 1797680331.1448781
+ },
+ {
+  "job_id": "TLDR-B0637",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0637.md",
+   "hq/lane_wakeup/TestB/20261219-0637.session.log",
+   "job_instances/PDF-SEG-DRAFT-U13S6-ravi-REG15.md"
+  ],
+  "deletes": [],
+  "lines_added": 53,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0637 wakeup REG15 submitted",
+  "enqueued_at": 1797680359.232878
+ },
+ {
+  "job_id": "TLDR-P0638",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0638.md",
+   "hq/lane_wakeup/Production/20261219-0638.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0638 picked none caught up",
+  "enqueued_at": 1797680362.2385395
+ },
+ {
+  "job_id": "TLDR-0638",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0638.md",
+   "hq/lane_wakeup/Context/20261219-0638.session.log",
+   "hq/lane_wakeup/TestB/20261219-0637-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0637-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 0638 picked none exit4 mint fault",
+   "catalog/done: Context 0638 picked none exit4 mint fault"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0637 accept",
+  "enqueued_at": 1797680366.1321793
+ },
+ {
+  "job_id": "TLDR-0637a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2462.lock",
+   "hq/inbox_ravi/r-2462.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint0637 note r-2462 answering n-3111 + asks",
+  "enqueued_at": 1797680371.8506517
+ }
+]
