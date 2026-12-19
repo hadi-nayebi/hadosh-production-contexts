@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U10S2-noema-REG33
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG33 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-10
   S2 (panels P6,P7,P8,P9,P10; beats B090 | B090.1 | B091 | B091.1 | B091.2) from DONE PDF-SEGMENT-U10-ravi-PROD; earlier unit-10 SEG-CONTEXT pairs are S1 CONF and S1 REG2, never S2 (only ravi PROD copies).
@@ -158,7 +158,17 @@ history:
 - 2026-12-19T14:05:54+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0858
 - 2026-12-19T14:08:16+00:00 CLAIMABLE->CLAIMED Forward-0906
 - 2026-12-19T14:09:06+00:00 CLAIMED->SUBMITTED Forward-0906
+- 2026-12-19T14:12:02+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0903
 maker_run: fwd0906-20261219-reg33
+side_review:
+  by: noema-antistall0903
+  verdict: 'yes'
+  evidence: '0903 side-review head d8755249: pack unit-10 S2 index2 standards whole T1-T4 V1-V45 carry_in unit-10/S1, exactly one Purpose (ness on its own, follow boat home through bigger families to center, boat/house same kind of idea), panels P6-P10 beats B090/B090.1/B091/B091.1/B091.2 exact vs segments.json blob 18763a19 S2 no consolidations, all five balloons verbatim vs locked transcript blob 42c28f33, visuals match transcript rows, S3 B091.3-B091.5 every-invention/newness material excluded, submit instance+result present, maker fwd0906-20261219-reg33 != reviewer, 0/5 sampled wrong'
+  at: '2026-12-19T14:12:02+00:00'
+side_reviews:
+- by: noema-antistall0903
+  verdict: 'yes'
+  at: '2026-12-19T14:12:02+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
