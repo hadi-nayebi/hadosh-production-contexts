@@ -1,0 +1,24 @@
+session_id: prod-worker-20261219-0905-090542-2272
+09:05:42 step 1 RUN read OPS-LANE-WAKEUP v15 + previous 0902 wakeup/resp + plans AGENTS
+09:05:42 step 1 EXIT 0 previous picked none caught up resp-debt 5
+09:05:50 step 2 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs && git -C ~/workspace/section-zero/repo rev-parse --short=10 FETCH_HEAD
+09:05:52 step 2 EXIT 0 fresh head 938983fb6b
+09:05:52 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+09:05:52 step 3 EXIT 0 seen 
+09:05:52 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+09:05:52 step 4 EXIT 0 communication 
+09:06:00 step 5 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+09:06:00 step 5 EXIT 0 197 lines
+09:06:09 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0905 --side ravi --run-kind production --claim
+09:06:21 step 6 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=5 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-23
+09:06:41 step 7 RUN python3 census production+test IN_REVIEW/SUBMITTED from plans/job_instances front matter
+09:06:42 step 7 EXIT 0 production {'CANCELLED': 5, 'HELD': 37, 'INVALIDATED': 11, 'DONE': 267, 'REJECTED': 5} held_by_type {'PDF-ASSEMBLE': 9, 'PDF-PANEL-IMAGE': 18, 'PDF-SEG-DRAFT': 2, 'PDF-SEG-IMAGE': 8} open_production [] test_submitted_inreview [('PDF-SEG-CON
+09:06:42 step 8 RUN ls unpaired Production wakes + PIPELINE head
+09:06:42 step 8 EXIT 0 unpaired listed
+09:06:51 step 9 RUN grep RED/stars PIPELINE + check 0902 resp exit line (communication lens)
+09:06:51 step 9 EXIT 0 pipeline+resp exit checked
+09:06:51 DECIDE picked none caught up: 0 open production, 37 HELD calibration, no review/pass2 offered; no new MINT ask (A-163/A-699 already open)
+09:07:22 step 10 RUN write+critique x2 TLDR 20261219-0905.md (bound lines once, picked-none stamps none/none, queued TLDR-P0905)
+09:07:22 step 10 EXIT 0 bound lines each once
+09:07:22 step 11 RUN python3 plans/context/jobcommit.py TLDR-P0905 Production-0905-wakeup-picked-none-caught-up --files plans/hq/lane_wakeup/Production/20261219-0905.md plans/hq/lane_wakeup/Production/20261219-0905.session.log plans/hq/asks.jsonl --author ravi
+09:07:25 step 11 EXIT 0 2026-12-19 09:07:25 QUEUED TLDR-P0905 catalog/done (rowless): Production 0905 wakeup picked none caught up (3 files, depth 1) 

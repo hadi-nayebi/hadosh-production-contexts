@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261219-0905-3a2eec87
+09:06:21 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+09:06:24 step 1 EXIT 0 c4dea290b9 
+09:06:24 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+09:06:24 step 2 EXIT 0 seen 
+09:06:24 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+09:06:25 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+09:06:25 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+09:06:25 step 4 EXIT 0 growth 
+09:06:37 step 5 RUN wc/grep asks open counts + lane_wake claim
+09:06:51 step 5 EXIT 4 lane_wake NONE claimable SKIPPED ravi REG31 own-side; asks 177 open 176 repeated
+09:06:51 step 6 RUN census REG31/REG32 + read 0856 resp
+09:06:51 step 6 EXIT 0 census done
+09:07:01 step 7 RUN asks.py add MINT picked-none 0905
+09:07:01 step 7 EXIT 0 ask added A-1339
+09:07:30 DECIDE picked-none mint fault not lane-map: sole candidate own-side IN_REVIEW, REG32 DONE, no owed reviews
+09:07:30 step 8 RUN python3 plans/context/jobcommit.py TLDR-0905 Context-0905-picked-none --files plans/hq/lane_wakeup/Context/20261219-0905.md plans/hq/lane_wakeup/Context/20261219-0905.session.log plans/hq/asks.jsonl --author ravi
+09:07:31 step 8 EXIT 0 2026-12-19 09:07:31 QUEUED TLDR-0905 report/done: Context 0905 picked none mint starved (4 files, depth 2) 
