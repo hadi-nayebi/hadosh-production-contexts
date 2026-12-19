@@ -583,6 +583,37 @@ def write(path, fm, body):
             _bv = fm.get(_bk)
             if _bv is not None and not isinstance(_bv, bool):
                 raise SystemExit(f"{fm.get('instance_id')}: {_bk} {_bv!r} is not a boolean — readers test it by truthiness, so the string 'false' fakes the mark; stamp true or false so the verdict mark is readable")
+    # GAPS-0636 C116/C114/C110: the identity-string marks
+    # (claimed_by, held_on, seal_output, maker_run, claimed_head,
+    # skill_path, skill_sha, style_sha) must be strings at write(),
+    # and reviewed_at an ISO datetime. Census 2026-12-19 06:36:
+    # 1194 instances, claimed_by str 904, held_on str 218,
+    # seal_output str 844, maker_run str 232, reviewed_at str 800
+    # -- clean by convention only. Planted write() CLAIMED
+    # claimed_by=123/{by:x}, HELD held_on=123/[x], SUBMITTED
+    # seal_output=123, IN_REVIEW maker_run=123, claimed_head/
+    # skill_sha=123, style_sha=[], DONE reviewed_at=soon all
+    # landed 10/10: state gates read str(value or "") so a dict
+    # poses as a claim owner (streams 3/4/5 non-maker proof reads
+    # maker_run/claimed_by raw) and a garbage reviewed_at breaks
+    # review-wait ordering. Absent/None/empty stays allowed.
+    # Repair = stamp the string mark from claim/seal/review, or clear.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        for _sk in ("claimed_by", "held_on", "seal_output", "maker_run",
+                    "claimed_head", "skill_path", "skill_sha", "style_sha"):
+            _sv = fm.get(_sk)
+            if _sv is not None and not isinstance(_sv, str):
+                raise SystemExit(f"{fm.get('instance_id')}: {_sk} {_sv!r} is not a string mark — claim/seal/review gates read it by truthiness, so a dict or number poses as the owner/output; stamp the string from claim/seal so the identity mark is readable")
+        _ra = fm.get("reviewed_at")
+        if _ra is not None and _ra != "":
+            _ok_ra = isinstance(_ra, dt.datetime)
+            if isinstance(_ra, str):
+                try:
+                    dt.datetime.fromisoformat(_ra.strip().replace("Z", "+00:00")); _ok_ra = True
+                except ValueError:
+                    _ok_ra = False
+            if not _ok_ra:
+                raise SystemExit(f"{fm.get('instance_id')}: reviewed_at {_ra!r} is not an ISO datetime — review-wait ordering parses it raw; stamp the ISO instant from review or clear it so the time mark is readable")
     # GAPS-0036 C110: unknown lifecycle never lands through the engine.
     # Census 2026-12-18 00:36: 1021 instances, 1 PUSH80-BUILT
     # (PDF-ASSEMBLE-U11-ravi-PUSH80, hand-written) -- no OK_NEXT exit, so
@@ -3882,6 +3913,19 @@ def selftest():
     assert not os.path.exists(_wp27); ok += 1  # refusals wrote nothing
     write(_wp27, dict(_own, side="ravi", run_kind="test", standards_groups=["visual"], instance_fill=["objective"], deliverables=[{"kind": "file", "path": "x.md", "check": "true"}, {"kind": "gate", "input": True, "path": "y.md", "check": "true"}]), "body"); ok += 1  # contract marks land
     write(_wp27, dict(_own, side="ravi", run_kind="test", standards_groups=None, instance_fill=[], deliverables=[]), "body"); ok += 1  # absent/None/empty lands (adopted)
+    # GAPS-0636 C116/C114/C110: identity-string marks readable at write()
+    _wp28 = os.path.join(_tf.mkdtemp(), "IDMARK.md")
+    for _bad in ({"seal_output": 123}, {"maker_run": 123},
+                 {"claimed_head": 123}, {"skill_path": 123},
+                 {"skill_sha": 123}, {"style_sha": []},
+                 {"reviewed_at": "soon"}, {"reviewed_at": 123},
+                 {"lifecycle": "CLAIMED", "claimed_by": 123},
+                 {"lifecycle": "CLAIMED", "claimed_by": {"by": "x"}},
+                 {"lifecycle": "HELD", "held_on": ["x"]}):
+        ok += expect_fail(write, _wp28, dict(_own, side="ravi", run_kind="test", **_bad), "body")  # garbage identity mark refused
+    assert not os.path.exists(_wp28); ok += 1  # refusals wrote nothing
+    write(_wp28, dict(_own, side="ravi", run_kind="test", seal_output="x.md", maker_run="ravi-a", reviewed_at="2026-12-19T06:00:00+00:00"), "body"); ok += 1  # identity marks land
+    write(_wp28, dict(_own, side="ravi", run_kind="test", seal_output=None, maker_run="", reviewed_at=None), "body"); ok += 1  # absent/None/empty lands
     # BACKLOG-W2: ESCALATED exits — rehold to HELD (exact held_on note, strikes reset)
     # and kill to INVALIDATED with reason; reasonless both refused, nothing mutated.
     _er = {"type_id": "T-FIXTURE", "instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}

@@ -1,0 +1,15 @@
+session_id: testb-worker-20261219-0640-149edc3e
+06:40:54 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+06:40:55 step 1 EXIT 0 b913756d4e 
+06:40:55 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+06:40:55 step 2 EXIT 0 seen 
+06:40:55 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+06:40:55 step 3 EXIT 120 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+06:40:55 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+06:40:55 step 4 EXIT 0 communication 
+06:40:59 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0640 --side ravi --claim
+06:41:05 step 5 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt TestB debt=6 oldest 20261218-1603: builder pick NOT blocked (OPS-LANE-
+06:41:13 step 6 RUN bash -c grep -H '^lifecycle:' plans/job_instances/*.md | grep -vE 'DONE|REJECTED' | sed 's|plans/job_instances/||' | sort -t: -k3
+06:41:14 step 6 EXIT 0 ASSET-ADOPT-U1-noema-R1.md:lifecycle: CANCELLED ASSET-ADOPT-U2-ravi-R1.md:lifecycle: CANCELLED ASSET-ADOPT-U3-noema-R1.md:lifecycle: CANCELLED ASSET-ADOPT-U4-ravi-R1.md:lifecycle: CANCELLED ASSET-ADOP
+06:41:23 step 7 RUN python3 plans/context/jobcommit.py TLDR-B0640 TestB 0640 wakeup picked none exit4 --files plans/hq/lane_wakeup/TestB/20261219-0640.md plans/hq/lane_wakeup/TestB/20261219-0640.session.log plans/hq/asks.jsonl --author ravi
+06:41:24 step 7 EXIT 0 2026-12-19 06:41:23 QUEUED TLDR-B0640 catalog/done (rowless): TestB 0640 wakeup picked none exit4 (3 files, depth 4) 
