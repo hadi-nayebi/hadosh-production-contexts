@@ -1,0 +1,14 @@
+session_id: prod-2332-20261218-worker-9d1a
+23:32:58 step 1 RUN ls plans/hq/lane_wakeup/Production/ | tail -20; cat 20261218-2329.md + 20261218-2329-resp.md
+23:32:58 step 1 EXIT 0 previous wake caught up exit3, resp-debt 3, 2329-resp exit: none
+23:33:10 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+23:33:14 step 2 EXIT 0 fresh head 40644931bcd6 batch 23:31:49
+23:33:20 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; asks.py open --job sz-prod-lane-tldr; asks.py lens --job sz-prod-lane-tldr --next
+23:33:22 step 3 EXIT 0 seen; 191 open all REPEATED; lens communication
+23:33:30 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2332 --side ravi --run-kind production --claim
+23:33:53 step 4 EXIT 3 NONE claimable; ESCALATION resp-debt Production debt=3 oldest 20261218-0110; running own none, blocked own none
+23:33:55 step 5 RUN ls -lt unit-06/07/08 + cat STATUS.json x3
+23:33:55 step 5 EXIT 0 U6 v9 PDF 23:29 unscored STATUS v8/86; U7 v5 82/0 STATUS+HANDOVER 23:30 opens_on U6 v9 but PDF 23:21 predates v9; U8 STATUS WIP/null stale, score-v5.md 55, b5 render6 logs 23:31-23:32
+23:34:10 step 6 RUN grep A-707/A-949/A-1007 in asks open; ls resp-debt stamps; head U8 score-v5.md
+23:34:10 step 6 EXIT 0 all three asks still open REPEATED; 0110/0223/0446 md+log only, no resp; U8 v5 non-maker 55
+DECIDE picked none is caught up, not a mint fault; no new ask, A-707/A-949/A-1007 already cover resp class, debt, reallocation

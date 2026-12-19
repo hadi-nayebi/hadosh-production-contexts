@@ -1,0 +1,14 @@
+session_id: 80a471b3-a879-4081-b013-6e7eda9d2261
+23:33:47 step 1 RUN git fetch + ls previous TestB + asks seen/open/lens
+23:33:56 step 1 EXIT 0 fetch/asks/lens read
+23:34:14 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2333 --side ravi --claim
+23:34:33 step 2 EXIT 3 lane_wake output captured
+23:34:44 step 3 RUN census lifecycle counts in plans/job_instances
+23:34:45 step 3 EXIT 0 census read
+23:34:58 step 4 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 ...
+23:35:00 step 4 EXIT 0 ask registered
+23:35:25 DECIDE picked none is picker truth exit3; no hand-pick, no owed reviews (census 0 SUBMITTED/IN_REVIEW/CLAIMABLE), route mint + resp-debt to agent
+23:35:25 step 5 RUN write TLDR plans/hq/lane_wakeup/TestB/20261218-2333.md + shape check
+23:35:25 step 5 EXIT 0 TLDR written shape check
+23:35:32 step 6 RUN python3 plans/context/jobcommit.py TLDR-B2333 ... --files TLDR session.log plans/hq/asks.jsonl --author ravi
+23:35:35 step 6 EXIT 0 jobcommit queued/landed as printed
