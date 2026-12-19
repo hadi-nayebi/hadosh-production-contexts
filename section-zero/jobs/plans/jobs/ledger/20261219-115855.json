@@ -1,0 +1,40 @@
+[
+ {
+  "job_id": "TLDR-1153",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1153-resp.md",
+   "hq/lane_wakeup/Context/20261219-1153-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-1153.md",
+   "hq/lane_wakeup/Context/20261219-1153.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 90,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context wakeup 1153 picked none REG40 pass2 owed noema"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1153",
+  "enqueued_at": 1797699411.8890936
+ },
+ {
+  "job_id": "SWEEP-1158",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1153-resp.md",
+   "hq/team_ravi/production-20261219-1156__production__1156.md"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

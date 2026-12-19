@@ -1,0 +1,43 @@
+session_id: ctx-worker-20261219-1153-a
+11:53:55 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+11:53:55 step 1 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+11:54:01 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+11:54:01 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+11:54:01 step 3 EXIT 0 seen
+11:54:03 step 2 EXIT 0 713ec3f716
+11:54:09 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr | head -60
+11:54:09 step 4 EXIT 0 BrokenPipeError: [Errno 32] Broken pipe
+11:54:14 step 5 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx1153-asks.txt; echo count=$(wc -l < ~/workspace/scratch/ctx1153-asks.txt); tail -5 ~/workspace/scratch/ctx1153-asks.txt
+11:54:14 step 5 EXIT 0 🔴 REPEATED A-1405 MINT · Mint Context/ravi claimable work ahead; REG39 pair closed (ravi DONE local 11:44, noema REJECTED) and only claimable is noema-side REG39-R, Context/ravi la
+11:54:19 step 6 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+11:54:19 step 6 EXIT 0 growth
+11:54:25 step 7 RUN cat plans/hq/lane_wakeup/Context/20261219-1150-resp.md; echo ---; ls -t plans/hq/lane_wakeup/Context/20261219-11*.md | head -4
+11:54:25 step 7 EXIT 0 plans/hq/lane_wakeup/Context/20261219-1147.md
+11:54:30 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1153 --side ravi --claim
+11:54:36 step 8 EXIT 3 NONE claimable.
+11:54:51 step 9 RUN grep -h '^lifecycle:' plans/job_instances/*.md | sort | uniq -c | sort -rn; echo ---active---; grep -lE '^lifecycle: (CLAIMABLE|PENDING|SUBMITTED|IN_REVIEW|CLAIMED|RUNNING)' plans/job_instances/*.md | while read f; do echo "$f $(grep -m1 '^lifecycle:' $f) $(grep -m1 '^claimed_by:' $f) $(grep -m1 '^side:' $f)"; done
+11:54:51 step 9 EXIT 0 plans/job_instances/PDF-SEG-CONTEXT-U6S4-ravi-REG40.md lifecycle: PENDING claimed_by: '' side: ravi
+11:55:09 step 10 RUN grep -iE 'critique|pass' plans/job_instances/PDF-SEG-CONTEXT-U6S4-ravi-REG40.md plans/job_instances/PDF-SEG-CONTEXT-U6S4-noema-REG40.md | head -20; echo ---fresh---; cd ~/workspace/section-zero/repo && git ls-tree FETCH_HEAD plans/job_instances/ | grep -E 'REG40|REG39-R' ; git rev-parse --short=10 FETCH_HEAD
+11:55:09 step 10 EXIT 0 d52db1a171
+11:55:16 step 11 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD && git ls-tree -r --name-only FETCH_HEAD -- plans/job_instances/ | grep -E 'REG40|REG39' ; echo grep_exit=$?
+11:55:19 step 11 EXIT 0 grep_exit=1
+11:55:25 step 12 RUN cd ~/workspace/section-zero/repo && git ls-tree --name-only FETCH_HEAD | head -20; git ls-tree -r --name-only FETCH_HEAD | grep -E 'PDF-SEG-CONTEXT-U6S4|PDF-SEG-CONTEXT-U6S3-noema-REG39' | head -20
+11:55:26 step 12 EXIT 0 section-zero/jobs/plans/job_instances/PDF-SEG-CONTEXT-U6S4-ravi-REG40.md
+11:55:36 step 13 RUN cd ~/workspace/section-zero/repo && for f in PDF-SEG-CONTEXT-U6S4-ravi-REG40 PDF-SEG-CONTEXT-U6S4-noema-REG40 PDF-SEG-CONTEXT-U6S3-noema-REG39-R; do echo $f; git show FETCH_HEAD:section-zero/jobs/plans/job_instances/$f.md | grep -m1 -E '^lifecycle:'; git show FETCH_HEAD:section-zero/jobs/plans/job_instances/$f.md | grep -A2 '^critique:' | head -3; done; git rev-parse --short=10 FETCH_HEAD
+11:55:37 step 13 EXIT 0 9413ae1245
+11:55:46 step 14 RUN ps aux | grep -E 'pusher|branchsync' | grep -v grep; ls -t plans/context/*.log plans/hq/gitq/* 2>/dev/null | head; find ~/workspace/goals/section-zero-polish-through-language-space/hidden_files/gitq -maxdepth 1 -type f 2>/dev/null | head
+11:55:46 step 14 EXIT 0 /home/hatch/workspace/goals/section-zero-polish-through-language-space/hidden_files/gitq/snapshot_head
+11:56:10 DECIDE picked-none is mint/approval starvation not picker fault: exit3, REG40 PENDING pass1 only pass2 owed noema, REG39-R noema-side; reprint A-1405, no duplicate ask
+11:56:36 step 15 RUN python3 -c "
+import re
+t=open('plans/hq/lane_wakeup/Context/20261219-1153.md').read(); L=t.splitlines()
+assert re.fullmatch(r'\[WAKEUP · Context · MINIMAL\] 1153', L[0]), L[0]
+for p in ('picked','stamps','checks','commit','findings','session','history_read','actions','worker_session'):
+    assert sum(1 for x in L if re.match(p+':',x))==1, p
+assert 'claimed none · submitted none' in t
+assert 'commit: queued TLDR-1153' in t
+print('TLDR shape ok')
+"
+11:56:36 step 15 EXIT 0 TLDR shape ok
+11:56:47 step 16 RUN git status --porcelain -- plans/hq/asks.jsonl plans/hq/lane_wakeup/Context/20261219-1153.md plans/hq/lane_wakeup/Context/20261219-1153.session.log; python3 plans/context/jobcommit.py TLDR-1153 'Context wakeup 1153 picked none REG40 pass2 owed noema' --files plans/hq/lane_wakeup/Context/20261219-1153.md plans/hq/lane_wakeup/Context/20261219-1153.session.log plans/hq/asks.jsonl --author ravi
+11:56:51 step 16 EXIT 0 Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
