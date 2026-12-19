@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-B0929",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-0925-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0925-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0925 lane response accept pass picked none",
+  "enqueued_at": 1797690592.1546125
+ },
+ {
+  "job_id": "TLDR-0927a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U10S4-noema-REG35.md",
+   "job_instances/PDF-SEG-CONTEXT-U10S4-ravi-REG35.md",
+   "job_types/_claims/locks/PDF-SEG-CONTEXT.fix.v12.lock.released-20261219T142913",
+   "job_types/_claims/locks/PDF-SEG-CONTEXT.fix.v12.lock.released-20261219T142958"
+  ],
+  "deletes": [],
+  "lines_added": 334,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint REG35 pair PDF-SEG-CONTEXT-U10S4-{ravi,noema}-REG35 PENDING pass1 clean, pass2 owed noema (A-1349 mint-ahead)",
+  "enqueued_at": 1797690603.7868207
+ },
+ {
+  "job_id": "TLDR-0926",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0925-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0925-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0925 accept",
+  "enqueued_at": 1797690620.524657
+ }
+]

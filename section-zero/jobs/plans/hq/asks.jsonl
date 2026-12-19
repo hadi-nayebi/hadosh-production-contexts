@@ -8585,3 +8585,11 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T14:26:24Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T14:26:24Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T14:27:06Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T14:30:03Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T14:30:03Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T14:30:14Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T14:30:14Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T14:30:44Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T14:30:45Z"}
+{"ev": "add", "id": "A-1350", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "growth", "what": "write plans/plan/gap_reviews/GAP-10.md catalog gap review with Noema (0+ new types queued, never worked straight away) now graduated=11 past the every-10th threshold", "evidence": "Production 0929 lens growth: PIPELINE 2026-12-19T11:54:47Z CATALOG GAP REVIEW DUE graduated=11 stars 58/505; gap_reviews/ holds only README.md; lane_wake exit3 NONE claimable production caught up", "concept": "C158", "ts": "2026-12-19T14:30:59Z"}
+{"ev": "add", "id": "A-1351", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint/approve Context/ravi claimable work ahead beyond REG35 and chase noema critique pass2 on REG35 pair plus noema side-stamp/cross-review on REG34 pair", "evidence": "Context 0929 lane_wake exit4 NONE claimable SKIPPED ravi-REG34 own-side IN_REVIEW and noema-REG34 awaiting own side_review; census CLAIMABLE 0 SUBMITTED 1 IN_REVIEW 1 PENDING 2 REG35 pass1 clean pass2 owed noema; fresh fetch 08f2413b92; prev 0925 resp present", "concept": "C149", "ts": "2026-12-19T14:31:08Z"}
