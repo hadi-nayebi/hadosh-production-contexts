@@ -1,0 +1,7 @@
+session_id: fwd0327-20261219-picked-none-parked
+RUN check.py fresh head d12bf2a6413f quota 4646/5000 tree 56482 not truncated exit 0
+RUN compare 23cba44caf6c...d12bf2a6413f ahead 3 files 20 job_instances changes [] exit 0
+RUN fetch OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml r-2433 Forward-0312 exit 0
+DECIDE picked none: instances unchanged 5188, demand 0/0/0 r-2433, builders parked, pass-2 lead work not lane-claimable
+DECIDE queued TLDR-0327 local only per batcher rule, owner=main-batcher
+SKIP lane_wake.py execution (synced-repo execution-risk; unchanged-instance census same decision)
