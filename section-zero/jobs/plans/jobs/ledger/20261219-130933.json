@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "TLDR-1305",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-1305.md",
+   "hq/lane_wakeup/Context/20261219-1305.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1305 cross-review evidence noema REG43 checks 2/2 sampled 0/5 wrong, DONE stamped during wake by ravi-TestB-agent",
+  "enqueued_at": 1797703718.6106312
+ }
+]

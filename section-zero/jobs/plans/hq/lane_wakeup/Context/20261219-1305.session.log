@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261219-1305-b91c
+13:05:55 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + read OPS-LANE-WAKEUP v15 + prev 1302 TLDR/resp
+13:06:07 step 1 EXIT 0 fresh head b9f16006e4; OPS-LANE-WAKEUP v15 read; prev 1302 paired
+13:06:07 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+13:06:19 step 2 EXIT 0 asks seen ok, open 198 lines oldest A-53 REPEATED, lens production
+13:06:19 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1305 --side ravi --claim
+13:06:41 step 3 EXIT 0 REVIEW PDF-SEG-CONTEXT-U7S4-noema-REG43 cross-review fallback offered, 3 SKIPPED ravi REG40/42/44 own-side
+13:06:41 step 4 RUN read instance+type+deliverables+partner REG43
+13:07:05 step 4 EXIT 0 pack 12 cited claims header unit-07/S4/index4 carry_in S3; partner ravi REG43 DONE
+13:07:05 step 5 RUN deliverable checks verbatim (2) + partner pack diff
+13:07:54 step 5 EXIT 0 checks 2/2 exit 0; partner diff cite-sha+wording only; sampled 5 claims cites @2eddc110 resolve wrong 0/5
+13:07:54 step 6 RUN recheck REG43 lifecycle in fresh git before TLDR (double-stamp guard)
+13:08:15 step 6 EXIT 0 fresh head 845247d769 REG43 SUBMITTED at remote but local DONE 18:07:54Z by ravi-TestB-agent during this wake, duplicate review A-244
+DECIDE evidence supports yes but agent must not stamp again; route F1 A-244 F2 A-89
+13:08:38 step 7 RUN write TLDR 20261219-1305.md + jobcommit TLDR-1305
+13:08:43 step 7 EXIT 0 QUEUED TLDR-1305 depth 8
