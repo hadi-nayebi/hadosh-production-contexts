@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "TLDR-0320",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0319-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0319-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0319 accept",
+  "enqueued_at": 1797668574.223389
+ }
+]
