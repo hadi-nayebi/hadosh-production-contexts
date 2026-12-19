@@ -1,0 +1,12 @@
+session_id: prod-worker-20261219-0950-68573
+09:50:45 step 1 RUN git fetch repo + asks seen/open/lens + prev tldr read
+09:50:53 step 1 EXIT 0 fetch ok asks huge prev 0947 picked none resp exists
+09:51:00 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0950 --side ravi --run-kind production --claim
+09:51:05 step 2 EXIT 3 lane_wake production claim
+09:51:15 step 3 RUN census production lifecycle + pipeline head
+09:51:15 step 3 EXIT 0 census done
+09:51:43 step 4 DECIDE picked none caught up, no owed production review/xrev/pass2 offered; lens truth
+09:51:43 step 5 RUN write TLDR 20261219-0950.md
+09:51:43 step 5 EXIT 0 TLDR written
+09:51:49 step 6 RUN python3 plans/context/jobcommit.py TLDR-P0950 wakeup --files TLDR log --author ravi
+09:51:51 step 6 EXIT 0 jobcommit TLDR-P0950

@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261219-0950-db178945
+09:51:10 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15/RESPOND v16 + prev 0947 pair
+09:51:11 step 1 EXIT 0 fresh 4e26e70b68 prev 0947 resp present
+09:51:19 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+09:51:19 step 2 EXIT 0 asks+lens captured scratch/ctx0950-asks.txt
+09:51:23 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0950 --side ravi --claim
+09:51:29 step 3 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED PDF-SEG-CONTEXT-U10S4-noema-REG35: awaiting own-side side_review yes (A-732): cro
+09:51:37 step 4 RUN census job_instances lifecycle + REG35 pair front matter local and fresh
+09:52:02 step 4 EXIT 0 census CLAIMABLE 0 SUBMITTED 1 (noema REG35) ravi REG35 DONE fresh 4e26e70b68, 0947 pair landed
+09:52:02 DECIDE picked none legitimate: only candidate noema-REG35 awaits own-side side_review, no ravi review/xrev/pass2 owed; existing A-1352 covers mint-ahead, no duplicate ask
+09:52:02 step 5 RUN write TLDR 20261219-0950.md picked-none shape
+09:52:22 step 5 EXIT 0 TLDR written
+09:52:22 step 6 RUN python3 plans/context/jobcommit.py TLDR-0950 "Context wakeup 0950 picked none REG35 noema side_review owed" --files plans/hq/lane_wakeup/Context/20261219-0950.md plans/hq/lane_wakeup/Context/20261219-0950.session.log --author ravi
+09:52:23 step 6 EXIT 0 queued TLDR-0950
