@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-0756n",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2476.lock",
+   "hq/inbox_ravi/r-2476.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake0756 note r-2476 + asks A-1301",
+  "enqueued_at": 1797685453.3525248
+ },
+ {
+  "job_id": "TLDR-0759b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0759-resp.md",
+   "hq/lane_wakeup/Context/20261219-0759-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0759 resp",
+  "enqueued_at": 1797685464.5326664
+ },
+ {
+  "job_id": "TLDR-B0803",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0803.md",
+   "hq/lane_wakeup/TestB/20261219-0803.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0803 picked none exit4 reservoir empty",
+  "enqueued_at": 1797685491.153444
+ }
+]
