@@ -1,0 +1,102 @@
+[
+ {
+  "job_id": "TLDR-1552",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1552-resp.md",
+   "hq/lane_wakeup/Context/20261219-1552-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-1552.md",
+   "hq/lane_wakeup/Context/20261219-1552.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 61,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1552 picked none starved"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1552",
+  "enqueued_at": 1797713729.6272888
+ },
+ {
+  "job_id": "TLDR-P1554",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1554.md",
+   "hq/lane_wakeup/Production/20261219-1554.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1554 wakeup: picked none caught up, REG47-noema xrev owed",
+  "enqueued_at": 1797713854.629621
+ },
+ {
+  "job_id": "TLDR-B1554",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1554.md",
+   "hq/lane_wakeup/TestB/20261219-1554.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1554 wakeup picked none exit4",
+  "enqueued_at": 1797713858.1905317
+ },
+ {
+  "job_id": "TLDR-1555",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1554-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1554-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1554 accept",
+  "enqueued_at": 1797713897.8906083
+ },
+ {
+  "job_id": "SWEEP-1601",
+  "author": "ravi",
+  "files": [
+   "context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "context/assets/registry.json",
+   "hq/team_ravi/context-20261219-1556__context__1556.md",
+   "hq/team_ravi/testb-20261219-1558__testb__1558.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 1767,
+  "lines_removed": 15,
+  "beat_bytes": {
+   "ADOPT_SWEEP_EVIDENCE.md": [
+    0,
+    16824
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

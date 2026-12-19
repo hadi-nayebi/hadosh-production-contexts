@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261219-1552-ravi
+15:52:40 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens
+15:52:49 step 1 EXIT 0 fetch+asks done
+15:53:15 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1552 --side ravi --claim
+15:54:07 step 2 EXIT 4 lane_wake claim
+15:54:18 step 3 RUN census lifecycle counts + fresh head
+15:54:21 step 3 EXIT 0 census done
+15:55:15 DECIDE picked none exit4; no review/xrev/pass2 owed (ravi IN_REVIEW x2, noema CLAIMED x2, PENDING/CLAIMABLE 0); reuse A-1472 not duplicate
+15:55:16 step 4 RUN write TLDR 20261219-1552.md
+15:55:16 step 4 EXIT 0 TLDR written
+15:55:22 step 5 RUN python3 plans/context/jobcommit.py TLDR-1552 Context picked-none starved --files TLDR session-log --author ravi
+15:55:29 step 5 EXIT 0 jobcommit TLDR-1552

@@ -1,1 +1,1600 @@
-{"entries": []}
+{
+ "entries": [
+  {
+   "id": "ADOPT-U2-APPROVED-PDF",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "pdf",
+   "role": "approved-unit-pdf",
+   "unit": "unit-02",
+   "pdf_sha": "b07e4a918420ea08b0b6bae0efc36868c1f1562a592e41d0c106d6c34620e1fe",
+   "asset_path": "plans/context/units/unit-02-APPROVED-v5.pdf",
+   "asset_sha256": "b07e4a918420ea08b0b6bae0efc36868c1f1562a592e41d0c106d6c34620e1fe",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "Unit 2 approved PDF, reference for build and verification"
+   },
+   "measured": {
+    "pages": 16,
+    "bytes": 12016835
+   }
+  },
+  {
+   "id": "ADOPT-U3-APPROVED-PDF",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "pdf",
+   "role": "approved-unit-pdf",
+   "unit": "unit-03",
+   "pdf_sha": "550d38bdc50109416dad65339834aeb5cb2f8643b87f800014c85169a8eef721",
+   "asset_path": "plans/context/units/unit-03-APPROVED-v5.pdf",
+   "asset_sha256": "550d38bdc50109416dad65339834aeb5cb2f8643b87f800014c85169a8eef721",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "Unit 3 approved PDF, reference for build and verification"
+   },
+   "measured": {
+    "pages": 19,
+    "bytes": 14105484
+   }
+  },
+  {
+   "id": "ADOPT-U4-APPROVED-PDF",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "pdf",
+   "role": "approved-unit-pdf",
+   "unit": "unit-04",
+   "pdf_sha": "f9f8d28dd1d788b00c9641c1e940ccb118d544d31b97c6a2aadde23155c18044",
+   "asset_path": "plans/context/units/unit-04-APPROVED-v7.pdf",
+   "asset_sha256": "f9f8d28dd1d788b00c9641c1e940ccb118d544d31b97c6a2aadde23155c18044",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "Unit 4 approved PDF, reference for build and verification"
+   },
+   "measured": {
+    "pages": 29,
+    "bytes": 20775243
+   }
+  },
+  {
+   "id": "ADOPT-U5-APPROVED-PDF",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "pdf",
+   "role": "approved-unit-pdf",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05-APPROVED-v7.pdf",
+   "asset_sha256": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "Unit 5 approved PDF, reference for build and verification"
+   },
+   "measured": {
+    "pages": 37,
+    "bytes": 20849056
+   }
+  },
+  {
+   "id": "u05-p01-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/panels_v5/p01.jpg",
+   "asset_sha256": "69b9f337e0762d90fdee563dcd51a01d34115522cdfb92552739e681c3ef78d6",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "id": "u05-p02-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v4work/render/p02.png",
+   "asset_sha256": "2a50dee7e1d755cd2f3500ab580c7e508f96126216b7bd5561421040149d7c52",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "id": "u05-p03-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v4work/render/p03.png",
+   "asset_sha256": "a093d70c2c3da948ddd53e1a3e2c54a68e510aaa2141b410ff2f18d190800527",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "id": "u05-p04-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v4work/render/p04.png",
+   "asset_sha256": "f8a6f22cb61dff3e0072f520d98fa9f9747224bc798aab330f8401de9d888319",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "id": "u05-p05-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v4work/render/p05.png",
+   "asset_sha256": "8728d6d4b3ff7892f2e9123005ca801e712693818f5433c997ea80db5ca7e4b8",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "id": "u05-p06-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v4work/render/p06.png",
+   "asset_sha256": "a8fcae4806dd298d82de996c9170546116216d69caa3a2ff929f9151bfb16d62",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "id": "u05-p07-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v4work/render/p07.png",
+   "asset_sha256": "166335601e27f019e11cc060bb4afabe1dc511f587489f853c7018f4ec55693e",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "id": "u05-p08-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v5work/render/p08.png",
+   "asset_sha256": "744da432d1b75bcc9179c4498810162c2f90235d4c5319aae4774750f2aca53a",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "id": "u05-p09-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v5work/render/p09.png",
+   "asset_sha256": "a03c3816d50aed590a9e23241322ac1cc6431e37aecda4bd4899709403b77ae7",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "id": "u05-p10-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/panels_v5/p10.jpg",
+   "asset_sha256": "fcf971b93129cf1a059131d825a0726ab529c43dc707b7936ae55736f04412b6",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "id": "u05-p101-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/render/p101.png",
+   "asset_sha256": "dacca46ae9a3b43cce6f0db1b957349545890e1be57ed3fc9d366530b08620ce",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-p102-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/render/p102.png",
+   "asset_sha256": "bde4d5626619ea8ba2fb1436a992e8e9a4f36c0fe2271b1939dee8a50fca2198",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-p103-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/render/p103.png",
+   "asset_sha256": "0e41fb52c53be3866041f2665349c46a88434d11713221beb9160e98b115cd7d",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-p104-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/render/p1040.png",
+   "asset_sha256": "7d2037fecab69c7850526f23da65bffe122e062c451eb81afd563c68f630f044",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-p105-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v6work/render/p105.png",
+   "asset_sha256": "580e6d6aebe9cd9de5df2e7174151b08b2f229ad01d7cd750561323ab1bad936",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-p106-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v6work/render/p106.png",
+   "asset_sha256": "282219f471d000b2876a787db443b6c97791f375e2afb5fdd91750634ddc8999",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-p107-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/render/p107.png",
+   "asset_sha256": "f5fa165b5d4f22381020f2743fb6a80b164024b49c504e16e3b1335980a66017",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-p108-f1-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/render/p1081.png",
+   "asset_sha256": "98726ec23d39dd99b51919b3c45e19372390e6f25e0074a9b8e8306d97769182",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-p108-f2-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/render/p1082.png",
+   "asset_sha256": "5916d8dfdfb942b4dd5ec59e40de2a313e30575d8ac97964a3b0142032eed072",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-p108-f3-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/render/p1083.png",
+   "asset_sha256": "adf46e6a64c2ff896b9ac03ff35d19dc5e2afd1d7f2e094bf9180a44d9076ba5",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-p11-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/panels_v5/p11.jpg",
+   "asset_sha256": "3fb5c5b1e9eab573896a5e3fcf459a6e7acc217a38a6a6ef6d3706b7e496b057",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "id": "u05-p110-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v6work/render/p110.png",
+   "asset_sha256": "49c0c455bb28a97cddd294f57064291c05371e2fe1790a3cda72feb7142c3850",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-p111-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v6work/render/p111.png",
+   "asset_sha256": "1053e0b60e4737309ea2ea626f3fd15d429d61f38a43f5e9ba96dccb955e1f40",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-p112-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v6work/render/p112.png",
+   "asset_sha256": "584e8b6cf9f51c54f6118722ff3a8a12b122a8977bebf73da8cb0c896fc86ae8",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-p113-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v6work/render/p113.png",
+   "asset_sha256": "e3606c0f96d145fdecf49de44759721144483be24ee4fe544350a4c84e163ad7",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-p114-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v6bwork/render/p114.png",
+   "asset_sha256": "d7a99e9e1d4b52904247f735bbe86de6eb9df54290c599192b0d5f197444ad60",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-p12-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v5work/render/p12.png",
+   "asset_sha256": "793e6d385cf7d8e27a952579b232af878c16d7363d55414be3ab73f2693db3db",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "id": "u05-p120-f1-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v6bwork/render/p120.png",
+   "asset_sha256": "f3968d03fa5aff061660cdb7a03eedbe97a7a9b1817e54515a1224edaf8d93cf",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "composite of existing print + existing p120 render: JSON layers the two existing files instead (+ u05-print-speed source)"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 713
+   }
+  },
+  {
+   "id": "u05-p121-f1-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v6cwork/render/p1210.png",
+   "asset_sha256": "d63a74cdbd282fefa641bcc1cf63be0805bf0ba327dfca380c7fc77e9f47de34",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-p121-f2-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v6cwork/render/p1211.png",
+   "asset_sha256": "707d24d77fbef21cf6b4d6fa56af8bca2aa17da2251d68cfdc6cd3d7084aebf1",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-p121-f3-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v6cwork/render/p1212.png",
+   "asset_sha256": "fd6e27c7784da9ee3c63905df56e5f0884a04d3b5044aeee75ba5314674cbf7e",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-p122-f1-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/render/p1221.png",
+   "asset_sha256": "fdc83d62cfb30ca0cffb57c8ec484524ef84ca55c6578b44f91bb8be8e4ec2d2",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-p122-f2-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/render/p1222.png",
+   "asset_sha256": "4db3e54b21ba3822eac15974370ecfbc0856e44e1f29da337e2d596de7352fa0",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-p122-f3-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/render/p1223.png",
+   "asset_sha256": "9c185dc9708f225ecd4d27a9115ac773acdf87c84fd913c4a202918c954aef87",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-p123-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v6cwork/render/p123.png",
+   "asset_sha256": "9eb61001784d6582a95ff20410078e1b76f9a07a555eff9b6b5e01f42216b365",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-p13-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v5work/render/p13.png",
+   "asset_sha256": "e7a010395c4c7343e500d2f8e3f957eb2b7bee8f53c22e2e77825e53979bcdf6",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "id": "u05-p14-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v5work/render/p14.png",
+   "asset_sha256": "c54c220600750375eb2cb059e17f1279230e67244645931112687119b5a60cd0",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "id": "u05-p141-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v6bwork/panels/p141.jpg",
+   "asset_sha256": "6325bbf759c673e3a0786e2c60338b8dae2de0007bc225e996d63ab05a2ffd25",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "re-run reproduces the accepted lettering-free panel byte-for-byte"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "id": "u05-p15-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v5work/render/p15.png",
+   "asset_sha256": "55ae0addcc6337b28aaa60323c7be82f4c2c98f844d97f0a67c311eb24ed7818",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "id": "u05-p16-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v5work/render/p16.png",
+   "asset_sha256": "76af103a26d18181ff57aa35b182e002faa833e72a608c039ab9ad583d4c59f5",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "id": "u05-p17-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v5work/render/p17.png",
+   "asset_sha256": "e0035ff21ff8921db035745e78362385377f78f82b5f8a94f96d7dff457615e8",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "id": "u05-p18-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v5work/render/p18.png",
+   "asset_sha256": "ab5ea22bc5f2d1bf45627d8e6df850b8b361f614c57a70a4f18d37828f100ade",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "id": "u05-p19-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v5work/render/p19.png",
+   "asset_sha256": "14eaaaa07ca89ca3cef447426763162209dbd6089e2475b05e6c464fbe60cd84",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "id": "u05-p20-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v5work/render/p20.png",
+   "asset_sha256": "1517f9e1f13cb2d22e1260d73488475ea444083afe1886834fb7fe11ec2dd18c",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "id": "u05-p21-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v5work/render/p21.png",
+   "asset_sha256": "8606ae487166929991169861256ad64f1b6bc8defb62bd09d583f27e9be66e1e",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "id": "u05-p22-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v5work/render/p22.png",
+   "asset_sha256": "1b7b7316098ccab2217d6672c9220f330abb5c9ec3a9f8bc58e4f62d6ab9ccc2",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "id": "u05-p23-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v5work/render/p23.png",
+   "asset_sha256": "f74dc166c3b2eefdf88e7a0686a5a8b54ecafd27e59663c262e9f124a23c45d8",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "id": "u05-p24-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v5work/render/p24.png",
+   "asset_sha256": "2e6661ffc5255633ad07033c132a05b21a85a3360dcda3de7558f3457c6038bd",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "id": "u05-p25-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v5work/render/p25.png",
+   "asset_sha256": "32905d962085748e24b3df107d373c38e8830726802e76fa02bc04d0c4fe73fb",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "id": "u05-p26-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v5work/render/p26.png",
+   "asset_sha256": "9fbead8d4002dcd8d42a4daba0a4158f0bab020d7cb7876c32500894cfade5d5",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "id": "u05-p27-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v5work/render/p27.png",
+   "asset_sha256": "4c9dd771c881bddf4aec21e5a248a230cdc3a20b2fad7d9b0e12d15da3877ae9",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "existing approved U5 source render, only upscaled/copied"
+   },
+   "measured": {
+    "width": 1280,
+    "height": 720
+   }
+  },
+  {
+   "id": "u05-p124-f1-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/render/p1241.png",
+   "asset_sha256": "1fdfd0843837f3604edfbdc7d8473a9582be31b3c983e97f8876bf129205afa9",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "builder-pinned existing file"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-p124-f2-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/render/p1242.png",
+   "asset_sha256": "f46600dcee5509125b5fd2841f16979a2623ca561360ef4c55014e662eed69d7",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "builder-pinned existing file"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-p126-f1-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/render/p1261.png",
+   "asset_sha256": "fa9538ada99dcaa0490bd6ac5e2bf7cf38f4947d5ae848546420a4dfaeefe05a",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "builder-pinned existing file"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-p109-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v6work/render/p109.png",
+   "asset_sha256": "7f3120e6ab107cb66a595a7280acd021e22f1bead7a4afb1243b819cd988df27",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "builder-pinned existing file"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-p134-f1-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/render/p1341.png",
+   "asset_sha256": "5f3ed4a64987b994d096126259948f88f4108422fce8a5c2d6e083af8e29c196",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "builder-pinned existing file"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-p134-f2-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/render/p1342.png",
+   "asset_sha256": "af2b7ba36f594f02ed022799d1a97f04c987327202d4c31878674e06b891d890",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "builder-pinned existing file"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-p135-plate",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "plate",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/render/p1350.png",
+   "asset_sha256": "fd3106759f7b239dd696540fa95e52a301ad5809a3f995e898f37b4f94cbe729",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "builder-pinned existing file"
+   },
+   "measured": {
+    "width": 960,
+    "height": 540
+   }
+  },
+  {
+   "id": "u05-print-first",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "sprite",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v4work/photo_print.png",
+   "asset_sha256": "836428e09b4e299beadb2f385b3793f67fdc851763c8fddaee898dc457cd8ecc",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "builder-pinned existing file"
+   },
+   "measured": {
+    "width": 1206,
+    "height": 604
+   }
+  },
+  {
+   "id": "u05-wire-canoe",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "sprite",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/fleet/canoe.png",
+   "asset_sha256": "7654d3cc2f39fcfdd12f6e6b2539761d0ac8e7d36f48c852d0af5d83fe61ca75",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "builder-pinned existing file"
+   },
+   "measured": {
+    "width": 210,
+    "height": 105
+   }
+  },
+  {
+   "id": "u05-wire-carrack",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "sprite",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/fleet/carrack.png",
+   "asset_sha256": "e48ac8befa5dbcdf5c09d367122a5130547990ba451d2d71be71a2fd9b9bcd1c",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "builder-pinned existing file"
+   },
+   "measured": {
+    "width": 210,
+    "height": 105
+   }
+  },
+  {
+   "id": "u05-wire-coracle",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "sprite",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/fleet/coracle.png",
+   "asset_sha256": "394c5b90d3607f40235529f1cd88e12080892a6180c05658028434e38ffe989b",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "builder-pinned existing file"
+   },
+   "measured": {
+    "width": 210,
+    "height": 105
+   }
+  },
+  {
+   "id": "u05-wire-cutter",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "sprite",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/fleet/cutter.png",
+   "asset_sha256": "0cccba743c9aedda5c442271d60b731858d68fa87d2f8b4e64f4e06043caa0b6",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "builder-pinned existing file"
+   },
+   "measured": {
+    "width": 210,
+    "height": 105
+   }
+  },
+  {
+   "id": "u05-wire-galleon",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "sprite",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/fleet/galleon.png",
+   "asset_sha256": "3bb9aaa19c49c9af02c10d200129ab23f5b346afbe8f4e985d119e1844227528",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "builder-pinned existing file"
+   },
+   "measured": {
+    "width": 210,
+    "height": 105
+   }
+  },
+  {
+   "id": "u05-wire-houseboat",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "sprite",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/fleet/houseboat.png",
+   "asset_sha256": "e8d6b39d1afcd79bba89775d0609689de5a9dba613e99808f3972342fad47882",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "builder-pinned existing file"
+   },
+   "measured": {
+    "width": 210,
+    "height": 105
+   }
+  },
+  {
+   "id": "u05-wire-hovercraft",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "sprite",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/fleet/hovercraft.png",
+   "asset_sha256": "69fcd4e43f8e313ed15c7cde6498cd31740565869d74f8be0471d26d1a5e4815",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "builder-pinned existing file"
+   },
+   "measured": {
+    "width": 210,
+    "height": 105
+   }
+  },
+  {
+   "id": "u05-wire-kayak",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "sprite",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/fleet/kayak.png",
+   "asset_sha256": "0a9c7faf2926732859170c0267f6cb8b78fcb3e507f5620ccf26c7e066e5175d",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "builder-pinned existing file"
+   },
+   "measured": {
+    "width": 210,
+    "height": 105
+   }
+  },
+  {
+   "id": "u05-wire-longship",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "sprite",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/fleet/longship.png",
+   "asset_sha256": "bd4123987112906d610355c76298f645545cd622d2ab53fd87a619c52bb8276f",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "builder-pinned existing file"
+   },
+   "measured": {
+    "width": 210,
+    "height": 105
+   }
+  },
+  {
+   "id": "u05-wire-runabout",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "sprite",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/fleet/runabout.png",
+   "asset_sha256": "ac3fc9ed2327572ae7916bc09a33d4c021d5591cb1c8869543e5154345acc25f",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "builder-pinned existing file"
+   },
+   "measured": {
+    "width": 210,
+    "height": 105
+   }
+  },
+  {
+   "id": "u05-wire-speedboat",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "sprite",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/fleet/speedboat.png",
+   "asset_sha256": "33e9b7a063810eea47cdd84cda602883bc70a001a4628e4b07babc07296f866d",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "builder-pinned existing file"
+   },
+   "measured": {
+    "width": 210,
+    "height": 105
+   }
+  },
+  {
+   "id": "u05-wire-trireme",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "sprite",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/fleet/trireme.png",
+   "asset_sha256": "2fd53c310966083d197243643289066df33d1457f375d856d7cab4d0de965ea4",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "builder-pinned existing file"
+   },
+   "measured": {
+    "width": 210,
+    "height": 105
+   }
+  },
+  {
+   "id": "u05-wire-yacht",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "image",
+   "role": "sprite",
+   "unit": "unit-05",
+   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+   "asset_path": "plans/context/units/unit-05/v7work/fleet/yacht.png",
+   "asset_sha256": "b7a6376a6c630cd58782c18f1245625fd30f11c5283771939fe3e6701926e64d",
+   "evidence_path": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+   "evidence_sha": "a8947e579dc4c3003da95c94f28190f8b88a3ed7933571e218194143a7d6e8f3",
+   "provenance": {
+    "adopted_from": "plans/context/assets/ADOPT_SWEEP_EVIDENCE.md",
+    "prior_use": "builder-pinned existing file"
+   },
+   "measured": {
+    "width": 210,
+    "height": 105
+   }
+  }
+ ]
+}

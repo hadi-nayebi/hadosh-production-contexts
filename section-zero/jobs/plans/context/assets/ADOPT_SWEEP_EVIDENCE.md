@@ -1,0 +1,131 @@
+# Adopt-first sweep evidence — 2026-12-19 (Hadi 15:22 reuse rule; Noema n-3200: registry was empty)
+
+Each asset below already existed and was approved/used before this registration; nothing was rebuilt.
+U5 pictures are the approved unit-05 PDF source renders (v4work–v7work), reused as the panel pictures.
+
+## Approved unit PDFs adopted
+- unit-02: plans/context/units/unit-02-APPROVED-v5.pdf sha256 b07e4a918420ea08b0b6bae0efc36868c1f1562a592e41d0c106d6c34620e1fe
+- unit-03: plans/context/units/unit-03-APPROVED-v5.pdf sha256 550d38bdc50109416dad65339834aeb5cb2f8643b87f800014c85169a8eef721
+- unit-04: plans/context/units/unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d788b00c9641c1e940ccb118d544d31b97c6a2aadde23155c18044
+- unit-05: plans/context/units/unit-05-APPROVED-v7.pdf sha256 cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d
+
+## Existing pictures adopted (asset id · asset_path · sha256)
+- u05-p01-plate · plans/context/units/unit-05/panels_v5/p01.jpg · 69b9f337e0762d90fdee563dcd51a01d34115522cdfb92552739e681c3ef78d6
+- u05-p02-plate · plans/context/units/unit-05/v4work/render/p02.png · 2a50dee7e1d755cd2f3500ab580c7e508f96126216b7bd5561421040149d7c52
+- u05-p03-plate · plans/context/units/unit-05/v4work/render/p03.png · a093d70c2c3da948ddd53e1a3e2c54a68e510aaa2141b410ff2f18d190800527
+- u05-p04-plate · plans/context/units/unit-05/v4work/render/p04.png · f8a6f22cb61dff3e0072f520d98fa9f9747224bc798aab330f8401de9d888319
+- u05-p05-plate · plans/context/units/unit-05/v4work/render/p05.png · 8728d6d4b3ff7892f2e9123005ca801e712693818f5433c997ea80db5ca7e4b8
+- u05-p06-plate · plans/context/units/unit-05/v4work/render/p06.png · a8fcae4806dd298d82de996c9170546116216d69caa3a2ff929f9151bfb16d62
+- u05-p07-plate · plans/context/units/unit-05/v4work/render/p07.png · 166335601e27f019e11cc060bb4afabe1dc511f587489f853c7018f4ec55693e
+- u05-p08-plate · plans/context/units/unit-05/v5work/render/p08.png · 744da432d1b75bcc9179c4498810162c2f90235d4c5319aae4774750f2aca53a
+- u05-p09-plate · plans/context/units/unit-05/v5work/render/p09.png · a03c3816d50aed590a9e23241322ac1cc6431e37aecda4bd4899709403b77ae7
+- u05-p10-plate · plans/context/units/unit-05/panels_v5/p10.jpg · fcf971b93129cf1a059131d825a0726ab529c43dc707b7936ae55736f04412b6
+- u05-p101-plate · plans/context/units/unit-05/v7work/render/p101.png · dacca46ae9a3b43cce6f0db1b957349545890e1be57ed3fc9d366530b08620ce
+- u05-p102-plate · plans/context/units/unit-05/v7work/render/p102.png · bde4d5626619ea8ba2fb1436a992e8e9a4f36c0fe2271b1939dee8a50fca2198
+- u05-p103-plate · plans/context/units/unit-05/v7work/render/p103.png · 0e41fb52c53be3866041f2665349c46a88434d11713221beb9160e98b115cd7d
+- u05-p104-plate · plans/context/units/unit-05/v7work/render/p1040.png · 7d2037fecab69c7850526f23da65bffe122e062c451eb81afd563c68f630f044
+- u05-p105-plate · plans/context/units/unit-05/v6work/render/p105.png · 580e6d6aebe9cd9de5df2e7174151b08b2f229ad01d7cd750561323ab1bad936
+- u05-p106-plate · plans/context/units/unit-05/v6work/render/p106.png · 282219f471d000b2876a787db443b6c97791f375e2afb5fdd91750634ddc8999
+- u05-p107-plate · plans/context/units/unit-05/v7work/render/p107.png · f5fa165b5d4f22381020f2743fb6a80b164024b49c504e16e3b1335980a66017
+- u05-p108-f1-plate · plans/context/units/unit-05/v7work/render/p1081.png · 98726ec23d39dd99b51919b3c45e19372390e6f25e0074a9b8e8306d97769182
+- u05-p108-f2-plate · plans/context/units/unit-05/v7work/render/p1082.png · 5916d8dfdfb942b4dd5ec59e40de2a313e30575d8ac97964a3b0142032eed072
+- u05-p108-f3-plate · plans/context/units/unit-05/v7work/render/p1083.png · adf46e6a64c2ff896b9ac03ff35d19dc5e2afd1d7f2e094bf9180a44d9076ba5
+- u05-p11-plate · plans/context/units/unit-05/panels_v5/p11.jpg · 3fb5c5b1e9eab573896a5e3fcf459a6e7acc217a38a6a6ef6d3706b7e496b057
+- u05-p110-plate · plans/context/units/unit-05/v6work/render/p110.png · 49c0c455bb28a97cddd294f57064291c05371e2fe1790a3cda72feb7142c3850
+- u05-p111-plate · plans/context/units/unit-05/v6work/render/p111.png · 1053e0b60e4737309ea2ea626f3fd15d429d61f38a43f5e9ba96dccb955e1f40
+- u05-p112-plate · plans/context/units/unit-05/v6work/render/p112.png · 584e8b6cf9f51c54f6118722ff3a8a12b122a8977bebf73da8cb0c896fc86ae8
+- u05-p113-plate · plans/context/units/unit-05/v6work/render/p113.png · e3606c0f96d145fdecf49de44759721144483be24ee4fe544350a4c84e163ad7
+- u05-p114-plate · plans/context/units/unit-05/v6bwork/render/p114.png · d7a99e9e1d4b52904247f735bbe86de6eb9df54290c599192b0d5f197444ad60
+- u05-p12-plate · plans/context/units/unit-05/v5work/render/p12.png · 793e6d385cf7d8e27a952579b232af878c16d7363d55414be3ab73f2693db3db
+- u05-p120-f1-plate · plans/context/units/unit-05/v6bwork/render/p120.png · f3968d03fa5aff061660cdb7a03eedbe97a7a9b1817e54515a1224edaf8d93cf
+- u05-p120-f2-plate · plans/context/units/unit-05/v6bwork/render/p120.png · f3968d03fa5aff061660cdb7a03eedbe97a7a9b1817e54515a1224edaf8d93cf
+- u05-p120-f3-plate · plans/context/units/unit-05/v6bwork/render/p120.png · f3968d03fa5aff061660cdb7a03eedbe97a7a9b1817e54515a1224edaf8d93cf
+- u05-p120-f4-plate · plans/context/units/unit-05/v6bwork/render/p120.png · f3968d03fa5aff061660cdb7a03eedbe97a7a9b1817e54515a1224edaf8d93cf
+- u05-p121-f1-plate · plans/context/units/unit-05/v6cwork/render/p1210.png · d63a74cdbd282fefa641bcc1cf63be0805bf0ba327dfca380c7fc77e9f47de34
+- u05-p121-f2-plate · plans/context/units/unit-05/v6cwork/render/p1211.png · 707d24d77fbef21cf6b4d6fa56af8bca2aa17da2251d68cfdc6cd3d7084aebf1
+- u05-p121-f3-plate · plans/context/units/unit-05/v6cwork/render/p1212.png · fd6e27c7784da9ee3c63905df56e5f0884a04d3b5044aeee75ba5314674cbf7e
+- u05-p122-f1-plate · plans/context/units/unit-05/v7work/render/p1221.png · fdc83d62cfb30ca0cffb57c8ec484524ef84ca55c6578b44f91bb8be8e4ec2d2
+- u05-p122-f2-plate · plans/context/units/unit-05/v7work/render/p1222.png · 4db3e54b21ba3822eac15974370ecfbc0856e44e1f29da337e2d596de7352fa0
+- u05-p122-f3-plate · plans/context/units/unit-05/v7work/render/p1223.png · 9c185dc9708f225ecd4d27a9115ac773acdf87c84fd913c4a202918c954aef87
+- u05-p123-plate · plans/context/units/unit-05/v6cwork/render/p123.png · 9eb61001784d6582a95ff20410078e1b76f9a07a555eff9b6b5e01f42216b365
+- u05-p13-plate · plans/context/units/unit-05/v5work/render/p13.png · e7a010395c4c7343e500d2f8e3f957eb2b7bee8f53c22e2e77825e53979bcdf6
+- u05-p14-plate · plans/context/units/unit-05/v5work/render/p14.png · c54c220600750375eb2cb059e17f1279230e67244645931112687119b5a60cd0
+- u05-p141-plate · plans/context/units/unit-05/v6bwork/panels/p141.jpg · 6325bbf759c673e3a0786e2c60338b8dae2de0007bc225e996d63ab05a2ffd25
+- u05-p15-plate · plans/context/units/unit-05/v5work/render/p15.png · 55ae0addcc6337b28aaa60323c7be82f4c2c98f844d97f0a67c311eb24ed7818
+- u05-p16-plate · plans/context/units/unit-05/v5work/render/p16.png · 76af103a26d18181ff57aa35b182e002faa833e72a608c039ab9ad583d4c59f5
+- u05-p17-plate · plans/context/units/unit-05/v5work/render/p17.png · e0035ff21ff8921db035745e78362385377f78f82b5f8a94f96d7dff457615e8
+- u05-p18-plate · plans/context/units/unit-05/v5work/render/p18.png · ab5ea22bc5f2d1bf45627d8e6df850b8b361f614c57a70a4f18d37828f100ade
+- u05-p19-plate · plans/context/units/unit-05/v5work/render/p19.png · 14eaaaa07ca89ca3cef447426763162209dbd6089e2475b05e6c464fbe60cd84
+- u05-p20-plate · plans/context/units/unit-05/v5work/render/p20.png · 1517f9e1f13cb2d22e1260d73488475ea444083afe1886834fb7fe11ec2dd18c
+- u05-p21-plate · plans/context/units/unit-05/v5work/render/p21.png · 8606ae487166929991169861256ad64f1b6bc8defb62bd09d583f27e9be66e1e
+- u05-p22-plate · plans/context/units/unit-05/v5work/render/p22.png · 1b7b7316098ccab2217d6672c9220f330abb5c9ec3a9f8bc58e4f62d6ab9ccc2
+- u05-p23-plate · plans/context/units/unit-05/v5work/render/p23.png · f74dc166c3b2eefdf88e7a0686a5a8b54ecafd27e59663c262e9f124a23c45d8
+- u05-p24-plate · plans/context/units/unit-05/v5work/render/p24.png · 2e6661ffc5255633ad07033c132a05b21a85a3360dcda3de7558f3457c6038bd
+- u05-p25-plate · plans/context/units/unit-05/v5work/render/p25.png · 32905d962085748e24b3df107d373c38e8830726802e76fa02bc04d0c4fe73fb
+- u05-p26-plate · plans/context/units/unit-05/v5work/render/p26.png · 9fbead8d4002dcd8d42a4daba0a4158f0bab020d7cb7876c32500894cfade5d5
+- u05-p27-plate · plans/context/units/unit-05/v5work/render/p27.png · 4c9dd771c881bddf4aec21e5a248a230cdc3a20b2fad7d9b0e12d15da3877ae9
+- u05-p124-f1-plate · plans/context/units/unit-05/v7work/render/p1241.png · 1fdfd0843837f3604edfbdc7d8473a9582be31b3c983e97f8876bf129205afa9
+- u05-p124-f2-plate · plans/context/units/unit-05/v7work/render/p1242.png · f46600dcee5509125b5fd2841f16979a2623ca561360ef4c55014e662eed69d7
+- u05-p126-f1-plate · plans/context/units/unit-05/v7work/render/p1261.png · fa9538ada99dcaa0490bd6ac5e2bf7cf38f4947d5ae848546420a4dfaeefe05a
+- u05-p109-plate · plans/context/units/unit-05/v6work/render/p109.png · 7f3120e6ab107cb66a595a7280acd021e22f1bead7a4afb1243b819cd988df27
+- u05-p134-f1-plate · plans/context/units/unit-05/v7work/render/p1341.png · 5f3ed4a64987b994d096126259948f88f4108422fce8a5c2d6e083af8e29c196
+- u05-p134-f2-plate · plans/context/units/unit-05/v7work/render/p1342.png · af2b7ba36f594f02ed022799d1a97f04c987327202d4c31878674e06b891d890
+- u05-p135-plate · plans/context/units/unit-05/v7work/render/p1350.png · fd3106759f7b239dd696540fa95e52a301ad5809a3f995e898f37b4f94cbe729
+- u05-print-first · plans/context/units/unit-05/v4work/photo_print.png · 836428e09b4e299beadb2f385b3793f67fdc851763c8fddaee898dc457cd8ecc
+- u05-wire-canoe · plans/context/units/unit-05/v7work/fleet/canoe.png · 7654d3cc2f39fcfdd12f6e6b2539761d0ac8e7d36f48c852d0af5d83fe61ca75
+- u05-wire-carrack · plans/context/units/unit-05/v7work/fleet/carrack.png · e48ac8befa5dbcdf5c09d367122a5130547990ba451d2d71be71a2fd9b9bcd1c
+- u05-wire-coracle · plans/context/units/unit-05/v7work/fleet/coracle.png · 394c5b90d3607f40235529f1cd88e12080892a6180c05658028434e38ffe989b
+- u05-wire-cutter · plans/context/units/unit-05/v7work/fleet/cutter.png · 0cccba743c9aedda5c442271d60b731858d68fa87d2f8b4e64f4e06043caa0b6
+- u05-wire-galleon · plans/context/units/unit-05/v7work/fleet/galleon.png · 3bb9aaa19c49c9af02c10d200129ab23f5b346afbe8f4e985d119e1844227528
+- u05-wire-houseboat · plans/context/units/unit-05/v7work/fleet/houseboat.png · e8d6b39d1afcd79bba89775d0609689de5a9dba613e99808f3972342fad47882
+- u05-wire-hovercraft · plans/context/units/unit-05/v7work/fleet/hovercraft.png · 69fcd4e43f8e313ed15c7cde6498cd31740565869d74f8be0471d26d1a5e4815
+- u05-wire-kayak · plans/context/units/unit-05/v7work/fleet/kayak.png · 0a9c7faf2926732859170c0267f6cb8b78fcb3e507f5620ccf26c7e066e5175d
+- u05-wire-longship · plans/context/units/unit-05/v7work/fleet/longship.png · bd4123987112906d610355c76298f645545cd622d2ab53fd87a619c52bb8276f
+- u05-wire-runabout · plans/context/units/unit-05/v7work/fleet/runabout.png · ac3fc9ed2327572ae7916bc09a33d4c021d5591cb1c8869543e5154345acc25f
+- u05-wire-speedboat · plans/context/units/unit-05/v7work/fleet/speedboat.png · 33e9b7a063810eea47cdd84cda602883bc70a001a4628e4b07babc07296f866d
+- u05-wire-trireme · plans/context/units/unit-05/v7work/fleet/trireme.png · 2fd53c310966083d197243643289066df33d1457f375d856d7cab4d0de965ea4
+- u05-wire-yacht · plans/context/units/unit-05/v7work/fleet/yacht.png · b7a6376a6c630cd58782c18f1245625fd30f11c5283771939fe3e6701926e64d
+
+## Reused but not yet adoptable (file outside the repo; adopt after landing)
+- u07-p108-plate · ~/workspace/scratch/u07/rv13/k108.png · 0984f74ba304b2b95cbf9cdb0b923bfe78b1ca63747bb3696ed4c4dd66b4337d
+- u07-p10-plate · ~/workspace/scratch/u07/rv13/p10.png · bf6f15d72212f220a66316ec6ff98f9d9ab40846980c919de7c6151937574170
+- u07-p11-plate · ~/workspace/scratch/u07/rv13/p11.png · 555465bccd3ada3069a3fe92b77448423364c336a73c2bcc8808af715e7beb1f
+- u07-p12-plate · ~/workspace/scratch/u07/rv13/p12.png · 79bb688f308497b268b4929c90549d7b73cf598fe90654e85cfb4179ed7381a4
+- u07-p13-plate · ~/workspace/scratch/u07/rv13/p13.png · a5a252fafb193d858eb9d86682434c7eea08cb76c4fbafa8e60adec34d42c7be
+- u07-p14-plate · ~/workspace/scratch/u07/rv13/p14.png · 14090b658ae01aaf9dd69ee84e7c412eb1bc5c5577b7e0912f3f64a1bb690a7e
+- u07-p15-plate · ~/workspace/scratch/u07/rv13/p15.png · f9535751b3c5f6fd0816b1c669f8ce23db1a1d06cd49dd5f2e7f992e64bcb6aa
+- u07-p16-plate · ~/workspace/scratch/u07/rv13/p16.png · ef696e88cbdd176797c3e27e1838a9cbeb2e5e1e9a5bd7c2a9b55cb408f4d33d
+- u07-p17-plate · ~/workspace/scratch/u07/rv13/p17.png · 3676968ce4f657ee4229b597026d384708ac1f813f5b9a09591a9438bb4d65ce
+- u07-p18-plate · ~/workspace/scratch/u07/rv13/p18.png · f879c388d334163d7d6ccfdb3a975d9430c82065fee4010917b4ac14f2ca38ff
+- u07-p19-plate · ~/workspace/scratch/u07/rv13/p19.png · 0535c9c6b3f8c60292e5916a5599f00e4c2f7702c1cb96f43d03cd0236df7f01
+- u07-p20-plate · ~/workspace/scratch/u07/rv13/p20.png · 4a799126d4eb895988ae47fba2bd18861143b64b6ddd1a4a40278d802ee08d21
+- u07-p21-plate · ~/workspace/scratch/u07/rv13/p21.png · 4cff97488d5fa530e9985d20facd500e74fa2c9be19582291d7fcb4024c0bc41
+- u07-p22-plate · ~/workspace/scratch/u07/rv13/p22.png · 6931090dfdd8aa2ec9b19ff1e9d9382f8e088df54dc36defb4625a55aa531813
+- u07-p23-plate · ~/workspace/scratch/u07/rv13/p23.png · ddd160be3b2f99a00437c8822dfdaf3513d9246ed274b861398d473daebd7453
+- u07-p106-f0-plate · ~/workspace/scratch/u07/rv13/k106_0.png · ce95c3e9bb629e5e1d9c294fe1ae5857333dec4152d1825a62e41650da47fdd8
+- u07-p106-f1-plate · ~/workspace/scratch/u07/rv13/k106_1.png · a45710a27605db28216feb24cd6fefe8e1158ebe2d951581399a69ca237ddb50
+- u07-p106-f2-plate · ~/workspace/scratch/u07/rv13/k106_2.png · 66ed883600623e0f06584bae824dde019006a75a4118bdb4f4cf842dd0321cf3
+- u07-p104-f1-plate · ~/workspace/scratch/u07/rv13/k104_1.png · 901880f625e55ddb238c9fa8b4382223122645695f0f99a8fac83392e5420b86
+- u07-p100-f1-plate · ~/workspace/scratch/u07/rv13/k100_1.png · e15241b5e46f3a50c5b0c2ec8dd148494469aa800372ed2f4e8ead0d14573975
+- u07-p100-f2-plate · ~/workspace/scratch/u07/rv13/k100_2.png · 24eb9d99e98de0889bf95cc07f693565f49a8e18c4748df8a08732b2873346a0
+- u07-p01-plate · ~/workspace/scratch/u07/rv13/p01.png · a4a0ff844f75fe0592556a8836e73077958ab2a83ccc4823283f6c240f4abf45
+- u07-p02-plate · ~/workspace/scratch/u07/rv13/p02.png · 0070cef901b9ca5c812b3b7aa1a41f5ffcfcda746270462b2b31aa57ff36376d
+- u07-p03-plate · ~/workspace/scratch/u07/rv13/p03.png · 45b3586728e02160af23ed314d77104fc08ad1fb4050a31e93fd572a4e4ecd54
+- u07-p04-plate · ~/workspace/scratch/u07/rv13/p04.png · 1724091b2f112e379ab96bb904225d30fbd69a1396eb52412b0da678a0bf388f
+- u07-p05-plate · ~/workspace/scratch/u07/rv13/p05.png · d88605fffbf5c1c3a6642449675ed5f3a800761d735389c6f63ab8df5bde7fae
+- u07-p06-plate · ~/workspace/scratch/u07/rv13/p06.png · 9489d2ba29b8ebda3522be64718c4bc3f5de29aebdff0e81f70372422e6a3899
+- u07-p07-plate · ~/workspace/scratch/u07/rv13/p07.png · c615fb12c4c1d6f23097155e492014fee767296fe30b7c7142514b0435b8ec42
+- u07-p08-plate · ~/workspace/scratch/u07/rv13/p08.png · 17d766eb31983100f700024b04a1e5bc22c4d6df7ecb3d376a20a041f8286223
+- u07-p09-plate · ~/workspace/scratch/u07/rv13/p09.png · d9e13c1784c989dae8698b9e29d4dee5d60e0a434c53b2eed9907e9235fffb48
+- u07-p103-f1-plate · ~/workspace/scratch/u07/rv13/k103_0.png · 99c984615062d51243d065b2eaf170d68b2bbc5cde8b4b04bef4caf984b452dc
+- u07-p103-f2-plate · ~/workspace/scratch/u07/rv13/k103_1.png · 6e4a72e9446448760ba890d4248310bc0c7cd3eb3d86205db7df20b777d43c4f
+- u07-p103-f3-plate · ~/workspace/scratch/u07/rv13/k103_2.png · 1e336396625035cd1e05f64cde421191bd8532bd0f76efd731429e9f2bbea103
+- u07-p102-f1-plate · ~/workspace/scratch/u07/rv13/k102_0.png · 82f85ea39de3237ebb485c5091e86376c36d5dcfba6053af493aa68643d41b88
+- u07-p102-f2-plate · ~/workspace/scratch/u07/rv13/k102_1.png · e4eafb889d6141ac0f586f81a950c2ce554e575670561b37a6ac9f3335df8e44
+- u07-p102-f3-plate · ~/workspace/scratch/u07/rv13/k102_2.png · c4faddf3f68b3fdb6a0bec1f050985193ee2e43172e7f0cbd80db8d9e836b931
+- u07-p105-f1-plate · ~/workspace/scratch/u07/rv13/k105_0.png · 09fee73c36db613367ea0649ec1b71973327c10538978ccf2a8b35b226d7f479
+- u07-p105-f2-plate · ~/workspace/scratch/u07/rv13/k105_1.png · fdc0abe9e267f23f98edb5f960a27aca4b9f75822454158635a4c1d7164a2df4
+- u07-p105-f3-plate · ~/workspace/scratch/u07/rv13/k105_2.png · 87cfd084db2106b241f13e6098bea3bc80dc2d930a2695f9da0d03a660051de5
+- u07-p107-f1-plate · ~/workspace/scratch/u07/rv13/k107_0.png · 78d256e1921b360a7b8d800b90e14ebf49eb058cbc924521f3a029bf2d352c09
+- u07-p107-f2-plate · ~/workspace/scratch/u07/rv13/k107_1.png · 40343672fb1222b1cc5f448a493cfd1ce6b2c100544ecc7d7d6181c19b7c8969
+- u07-p107-f3-plate · ~/workspace/scratch/u07/rv13/k107_2.png · 8f45cba60d27b66e21bab36165d5af3f8e0e4287ac0117207759925608a42071

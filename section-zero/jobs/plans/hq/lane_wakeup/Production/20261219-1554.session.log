@@ -1,0 +1,13 @@
+session_id: prod1554-1f36f4af2f64
+15:54:22 step 1 RUN read OPS-LANE-WAKEUP.md v15 + prev 1549 pair
+15:54:22 step 1 EXIT 0 type read; 1549 resp exists
+15:54:22 step 2 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+15:54:26 step 2 EXIT 0 asks seen/open/lens captured
+15:54:35 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+15:54:42 step 3 EXIT 0 fresh head recorded
+15:54:42 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1554 --side ravi --run-kind production --claim
+15:55:07 step 4 EXIT 3 lane_wake output captured
+15:55:24 step 5 RUN production census + IN_REVIEW/SUBMITTED scan
+15:55:26 step 5 EXIT 0 census done
+15:57:26 DECIDE picked none is caught-up not mint fault; REG47-noema xrev owed listed as action 1
+15:57:26 step 6 RUN write TLDR 20261219-1554.md + jobcommit TLDR-P1554

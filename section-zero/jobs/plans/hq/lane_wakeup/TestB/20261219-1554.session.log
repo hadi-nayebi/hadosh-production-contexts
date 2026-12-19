@@ -1,0 +1,12 @@
+session_id: testb-worker-20261219-1554-1554a
+15:54:57 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v15
+15:54:57 step 1 EXIT 0 fresh head b2c2d58b331
+15:55:09 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+15:55:30 step 2 EXIT 0 asks seen/open exit0, lens truth, open asks huge list
+15:55:30 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1554 --side ravi --claim
+15:56:30 step 3 EXIT 4 lane_wake output in scratch
+15:56:43 step 4 RUN census lifecycles + asks count
+15:56:45 step 4 EXIT 0 census done
+15:57:24 DECIDE picked-none is mint-ahead starvation, repeats A-37, no new ask
+15:57:24 step 5 RUN validate TLDR shape + jobcommit TLDR-B1554
+15:57:35 step 5 EXIT 0 TLDR shape OK, queueing commit
