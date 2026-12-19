@@ -412,6 +412,21 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
         if _ps:
             skipped.append((c[2], f"{_ps}: not offered (pickable_state, same rule as claim)"
                             + ("; owed pass is a CRITIQUE job" if _ps.startswith("critique gate") else ""))); continue
+        # C208 picker guard, maker half (n-3152 permanent, n-3153/n-3154):
+        # pickable_state refuses the empty/absent mark; a populated mark
+        # must also refuse its maker lane on EVERY pick path, not only
+        # idle_fallback_cands (ENGFIX-1507a) — normal pick and the D64
+        # other-side path both funnel through pick_all, and neither
+        # excluded a chain_makers lane. Scoped to the lane-level contract
+        # (do_not_pick_when naming chain_makers: PDF-FRESH-CHECK,
+        # JSON-REVIEW, PDF-RAISE10); declared-fill-only types
+        # (PDF-LEGIBILITY) exclude at run level, and a lane-wide bar
+        # there deadlocked R53 (PICKUP-0529). No-chain types untouched.
+        if lane and "chain_makers" in str(fm.get("do_not_pick_when") or ""):
+            _cm = fm.get("chain_makers") or []
+            if isinstance(_cm, list) and lane.lower() in {
+                    str(x).split("-")[0].strip().lower() for x in _cm}:
+                skipped.append((c[2], f"chain_makers names {lane}: maker lane never offered its own chain to judge (C208)")); continue
         why = (run_kind_gate(fm, run_kind, grads)
                or production_holds.why_held(fm.get("type_id"), fm.get("run_kind"), fm.get("instance_id"), holds) or gate(fm))
         if why:
@@ -2202,6 +2217,20 @@ def selftest():
     _anch[1].update(instance_fill=["objective", "maker_run", "chain_makers"],
                     maker_run="approved-anchor", chain_makers=[])
     assert pickable_state(_anch[1]) is None; ok += 1                               # C208 anchor calibration stays pickable
+    # C208 maker half in pick_all (normal + D64 paths funnel here):
+    # populated mark offered to a non-maker lane, refused to the maker
+    # lane; declared-fill-only shape (LEGIBILITY) stays lane-offerable.
+    _pop = lambda: C("FC-ravi-R23", run_kind="test", lifecycle="CLAIMABLE", default_lane="reviewer",
+                     do_not_pick_when="the worker is in chain_makers", chain_makers=["Context-0158"])
+    _o_nm, _ = pick_all([_pop()], "ravi", gate=lambda fm: None, grads={}, holds={}, lane="Reviews")
+    assert [c[2] for c in _o_nm] == ["FC-ravi-R23"]; ok += 1                       # C208 populated: offered to non-maker in pick_all
+    _o_mk, _s_mk = pick_all([_pop()], "ravi", gate=lambda fm: None, grads={}, holds={}, lane="Context")
+    assert not _o_mk and "chain_makers" in _s_mk[0][1]; ok += 1                    # C208 populated: maker lane refused in pick_all
+    _o_leg2, _ = pick_all([C("LEG-ravi-R24", run_kind="test", lifecycle="CLAIMABLE", default_lane="reviewer",
+                             instance_fill=["objective", "maker_run", "chain_makers"],
+                             maker_run="TestB-0001", chain_makers=["Context-0158"])],
+                          "ravi", gate=lambda fm: None, grads={}, holds={}, lane="Context")
+    assert [c[2] for c in _o_leg2] == ["LEG-ravi-R24"]; ok += 1                    # C208 scope: declared-fill-only stays run-level (R53), no lane bar
     _tl = top_listing([C("SP-ravi-R1", run_kind="test", lifecycle="CLAIMABLE", writer="Ravi", critique=[]),
                        C("CL-ravi-R1", run_kind="test", lifecycle="CLAIMABLE", claimed_by="Context-1500"),
                        C("OK-ravi-R1", run_kind="test", lifecycle="CLAIMABLE")], [], 3)

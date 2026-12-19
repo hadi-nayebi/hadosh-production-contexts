@@ -1,0 +1,103 @@
+[
+ {
+  "job_id": "TLDR-1059",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-1059.md",
+   "hq/lane_wakeup/Context/20261219-1059.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "Context 1059 cross-review REG37 evidence",
+  "enqueued_at": 1797696080.4500084
+ },
+ {
+  "job_id": "TLDR-1034C",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_wake.py",
+   "hq/_workclaims/lane-wake.lock"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C208 picker guard empty chain_makers",
+  "enqueued_at": 1797696086.6730256
+ },
+ {
+  "job_id": "TLDR-B1058",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1058.md",
+   "hq/lane_wakeup/TestB/20261219-1058.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1058 cross-review PDF-SEG-CONTEXT-U6S2-noema-REG38",
+  "enqueued_at": 1797696090.334111
+ },
+ {
+  "job_id": "ENG-review-11013342",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U10S6-noema-REG37.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-CONTEXT-U10S6-noema-REG37",
+  "enqueued_at": 1797696094.3581848
+ },
+ {
+  "job_id": "TLDR-1034G",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "core/jobs/side_review.py",
+   "hq/_workclaims/jobs-engine.lock"
+  ],
+  "deletes": [],
+  "lines_added": 123,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sample5 evidence gate",
+  "enqueued_at": 1797696103.0723596
+ },
+ {
+  "job_id": "ENG-review-16014298",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U6S2-noema-REG38.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-CONTEXT-U6S2-noema-REG38",
+  "enqueued_at": 1797696103.6073124
+ }
+]

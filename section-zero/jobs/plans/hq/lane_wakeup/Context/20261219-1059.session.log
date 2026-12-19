@@ -1,0 +1,10 @@
+session_id: ctx1059-328298bb1f04
+10:59:49 step 1 RUN git fetch + asks seen/open/lens
+10:59:51 step 1 EXIT 0 fresh fetched; asks seen/open/lens run
+11:00:02 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1059 --side ravi --claim
+11:00:06 step 2 EXIT 0 lane_wake output captured
+11:00:21 step 3 RUN read instance/type/deliverables/partner for cross-review
+11:01:19 step 3 EXIT 0 checks 2/2 exit 0; sampled claims exact vs transcript/segments; partner diff wording only
+11:01:19 DECIDE cross-review evidence supports yes; worker does not stamp, agent stamps
+11:01:19 step 4 RUN write TLDR 1059 + jobcommit TLDR-1059
+11:01:20 step 4 EXIT 0 TLDR written and jobcommit queued

@@ -1,0 +1,28 @@
+session_id: worker-TestB-20261219-1058-1f33702a
+10:59:10 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%h %ci %s" FETCH_HEAD
+10:59:12 step 1 EXIT 0
+10:59:12 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+10:59:12 step 2 EXIT 0
+10:59:12 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+10:59:12 step 3 EXIT 0
+10:59:12 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+10:59:12 step 4 EXIT 0
+10:59:20 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1058 --side ravi --claim
+10:59:27 step 5 EXIT 0 picker output 12 lines
+10:59:46 step 6 RUN sed instance fm + ls deliverables
+10:59:46 step 6 EXIT 0
+10:59:58 step 7 RUN cat context_pack + submit + partner pack
+10:59:58 step 7 EXIT 0
+11:00:07 step 8 RUN pdf_checks context deliverable check verbatim
+11:00:10 step 8 EXIT 0
+11:00:10 step 9 RUN container_checks note submit
+11:00:10 step 9 EXIT 0
+11:00:25 step 10 RUN git show transcript+segments at 6e29a2b9 grep B059 B059.1 B060 slot
+11:00:25 step 10 EXIT 0
+11:00:45 step 11 RUN git show section-zero/jobs/... transcript+segments at 6e29a2b9
+11:00:45 step 11 EXIT 0
+11:01:29 DECIDE cross-review evidence supports yes: checks 2/2 exit 0, 5/5 sampled claims resolve at cited sha, partner pack same facts leaner wording; worker does not stamp
+11:01:29 step 12 RUN write TLDR 20261219-1058.md
+11:01:29 step 12 EXIT 0
+11:01:29 step 13 RUN python3 plans/context/jobcommit.py TLDR-B1058 cross-review REG38 --files TLDR session-log --author ravi
+11:01:30 step 13 EXIT 0

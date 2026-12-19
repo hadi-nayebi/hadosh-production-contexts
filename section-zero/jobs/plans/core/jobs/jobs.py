@@ -723,6 +723,33 @@ def write(path, fm, body):
             if _mv is not None and (not isinstance(_mv, list) or any(
                     not isinstance(_e, str) or not _e.strip() for _e in _mv)):
                 raise SystemExit(f"{fm.get('instance_id')}: {_mk} {_mv!r} is not a list of maker names — non-maker gates test membership raw, so a string or garbage entry lets the maker review its own work; stamp the maker names as a list so the exclusion mark is readable")
+    # GAPS-1036 C424/C110: the deadline-bypass marks
+    # (reassigned_from/to, reassign_reason, reassigned_at,
+    # reviewed_by_fallback, run_by_other_side) must be readable
+    # strings / a tz-aware ISO instant at write(). Census
+    # 2026-12-19 10:36: 1228 instances, reassigned_* 125 each
+    # (from noema/ravi-cross-review, to fallback-lane/check-review),
+    # reviewed_by_fallback 64, run_by_other_side 51 -- clean by
+    # convention only. Planted write() each =123/{}/[] and
+    # reassigned_at=soon/123/date-only all landed 12/12: a truthy
+    # garbage reassigned_from opens the fallback review path
+    # (_review_gate), garbage reassigned_to never matches
+    # FALLBACK_TARGETS/check-review so the bypass silently voids,
+    # garbage reviewed_by_fallback poses as a deadline review and
+    # garbage run_by_other_side breaks the other-side star
+    # exclusion (streams 4/5, star proof 6). Absent/None/empty
+    # stays allowed. Repair = stamp via review_deadline/claim
+    # deadline, or clear the mark.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        for _rk2 in ("reassigned_from", "reassigned_to",
+                     "reassign_reason", "reviewed_by_fallback",
+                     "run_by_other_side"):
+            _rv = fm.get(_rk2)
+            if _rv is not None and _rv != "" and not isinstance(_rv, str):
+                raise SystemExit(f"{fm.get('instance_id')}: {_rk2} {_rv!r} is not a string mark \u2014 deadline gates read it by truthiness/membership, so garbage opens or voids the bypass; stamp it via review-deadline/claim-deadline so the reassignment mark is readable")
+        _rat = fm.get("reassigned_at")
+        if _rat is not None and _rat != "" and not _iso_ok(_rat):
+            raise SystemExit(f"{fm.get('instance_id')}: reassigned_at {_rat!r} is not a timezone-aware ISO instant \u2014 deadline ordering parses it raw and a naive/date-only stamp carries no instant; stamp the tz-aware ISO instant from review-deadline or clear it so the time mark is readable")
     # GAPS-0036 C110: unknown lifecycle never lands through the engine.
     # Census 2026-12-18 00:36: 1021 instances, 1 PUSH80-BUILT
     # (PDF-ASSEMBLE-U11-ravi-PUSH80, hand-written) -- no OK_NEXT exit, so
@@ -2911,6 +2938,49 @@ def paired_maker_refusal(fm, by):
                 f"from a lane that ran neither copy (D64)")
     return None
 
+def sample5_evidence_refusal(fm, evidence):
+    """n-3153: a sample-5 type's review stamp must be checkable against its
+    review_method (sample 5 claims, pass only if <=1/5 wrong, resolve cites).
+    REG36-noema cross DONE evidence was the single sentence "Sampled context
+    pack correct" -- no sampled claims, no wrong-count, no cite/blob -- and
+    the gate only checked evidence non-empty, unlike the n-3151 detailed
+    stamp (sampled claims, cites at pinned blobs, 0/5 wrong). Refuse a yes
+    stamp whose evidence carries NEITHER a wrong-count (0/5 or 1/5, incl.
+    the "1 of 5" wording some types use) NOR a cite/blob reference (the
+    words cite/blob/sha, or a 7-40 char hex sha/blob token with a digit and
+    a letter, so dates and plain numbers never count). Method is read from
+    the instance front matter (mint copies it from the type); a legacy
+    instance without it falls back to the type file's review_method line.
+    evidence=None (legacy gate-only callers/plants) does not trigger:
+    review() and side_review.stamp() always pass it. Returns the refusal
+    reason or None; callers scope it (test yes stamps, A-1301 precedent)."""
+    if evidence is None: return None
+    method = fm.get("review_method")
+    if not isinstance(method, str) or not method.strip():
+        method = ""
+        tid = str(fm.get("type_id") or "").strip()
+        if tid:
+            try:
+                with open(type_path(tid)) as _f:
+                    _marks = 0
+                    for _line in _f:
+                        if _line.strip() == "---":
+                            _marks += 1
+                            if _marks >= 2: break
+                            continue
+                        if _marks == 1 and _line.startswith("review_method:"):
+                            method = _line.split(":", 1)[1]; break
+            except (Exception, SystemExit):  # type_path raises SystemExit on 0/2+ hits
+                method = ""
+    if not re.search(r"\bsampl\w*[\s-]+5\b", method, re.I): return None
+    ev = str(evidence)
+    if re.search(r"\b[01]\s*(?:/\s*5|of\s+5)\b", ev): return None
+    if re.search(r"\b(cite[sd]?|blob|sha)\b", ev, re.I): return None
+    if re.search(r"\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b", ev, re.I): return None
+    return (f"sample-5 type {fm.get('type_id')} ({fm.get('instance_id')}) review evidence "
+            f"carries no wrong-count (0/5 or 1/5) and no cite/blob reference — name the "
+            f"sampled claims, the wrong-count and the cites/blobs resolved (n-3153)")
+
 def _review_gate(fm, by, verdict, evidence=None):
     """MAIN-1950r (Hadi 2026-12-16 19:47: review is the side chat's responsibility).
     `review` is the instance's single closing stamp. Two rules:
@@ -2964,6 +3034,17 @@ def _review_gate(fm, by, verdict, evidence=None):
         raise SystemExit(f"review refused: cross-review yes on image type {fm.get('type_id')} "
                          f"({fm.get('instance_id')}) evidence must name the brief forbidden traits checked "
                          f"(forbidden: <trait> absent/present) (A-1301)")
+    # n-3153: cross-review yes on a sample-5 type must carry checkable
+    # sample evidence (wrong-count and/or cite/blob reference); the
+    # REG36-noema thin stamp "Sampled context pack correct" had neither.
+    # Same scope as A-1301: test instances, verdict yes, before every
+    # fallback return (deadline fallback/check-review and premature-
+    # rejection adjudication all pass through review()); verdict no stays
+    # open, production seal unchanged. Side stamp gated in side_review.py.
+    if (verdict == "yes" and evidence is not None
+            and str(fm.get("run_kind") or "test").strip().lower() not in ("production", "adopted")):
+        _s5 = sample5_evidence_refusal(fm, evidence)
+        if _s5: raise SystemExit(f"review refused: {_s5}")
     # A-747: DONE flip requires every binding target_file present locally;
     # evidence ASSEMBLE-U11-PUSH80 DONE with .files/submit.md absent, seal
     # unlandable. A-474/A-977 conditional targets bind only when their
@@ -4264,6 +4345,18 @@ def selftest():
     assert not os.path.exists(_wp31); ok += 1  # refusals wrote nothing
     write(_wp31, dict(_own, side="ravi", run_kind="test", chain_makers=["Context-1132"], paired_makers=["Production"], not_by=["Context-0330"]), "body"); ok += 1  # maker marks land
     write(_wp31, dict(_own, side="ravi", run_kind="test", chain_makers=None, paired_makers=[], not_by=[]), "body"); ok += 1  # absent/None/empty lands
+    # GAPS-1036 C424/C110: deadline-bypass marks readable at write()
+    _wp32 = os.path.join(_tf.mkdtemp(), "REASSIGNMARK.md")
+    for _bad in ({"reassigned_from": 123}, {"reassigned_from": {}},
+                 {"reassigned_to": 123}, {"reassigned_to": ["fallback-lane"]},
+                 {"reassign_reason": 123}, {"reassigned_at": "soon"},
+                 {"reassigned_at": 123}, {"reassigned_at": "2026-12-19"},
+                 {"reviewed_by_fallback": 123}, {"reviewed_by_fallback": {}},
+                 {"run_by_other_side": 123}, {"run_by_other_side": []}):
+        ok += expect_fail(write, _wp32, dict(_own, side="ravi", run_kind="test", **_bad), "body")  # garbage bypass mark refused
+    assert not os.path.exists(_wp32); ok += 1  # refusals wrote nothing
+    write(_wp32, dict(_own, side="ravi", run_kind="test", reassigned_from="noema-cross-review", reassigned_to="fallback-lane", reassign_reason="review deadline 30m exceeded", reassigned_at="2026-12-19T10:36:00+00:00", reviewed_by_fallback="testb after 31m deadline", run_by_other_side="ravi-Production after 31m claim deadline"), "body"); ok += 1  # bypass marks land
+    write(_wp32, dict(_own, side="ravi", run_kind="test", reassigned_from="", reassigned_to=None, reassigned_at=""), "body"); ok += 1  # absent/None/empty lands
     # C208 mint bind plants: reviewer-role round naming chain_makers in
     # do_not_pick_when refuses empty/absent at mint, passes with makers;
     # reviewer type declaring it in instance_fill (LEGIBILITY shape)
@@ -4912,6 +5005,19 @@ def selftest():
     assert _rge(_img, "ravi-Context-agent", "no", "readable icons present on plate"); ok += 1  # rejection stays open
     assert not _rge(dict(_img, reassigned_from="ravi-cross-review", reassigned_to="any-non-maker"), "ravi-Reviews-agent", "yes", "checks rerun ok"); ok += 1  # fallback cross-yes gated too
     assert _rge(dict(_img, run_kind="production"), "Production-agent", "yes", "output sampled vs input"); ok += 1  # production seal out of A-1301 scope
+    # n-3153 plants: sample-5 cross-yes needs wrong-count and/or cite/blob
+    _s5fm = dict(_tn, type_id="PDF-SEG-CONTEXT",
+                 review_method="sample 5 claims from the pack, resolve each cite at its sha; pass only if <=1/5 wrong, with evidence")
+    assert not _rge(_s5fm, "ravi-Production-agent", "yes", "Sampled context pack correct"); ok += 1  # REG36-noema thin stamp refused
+    assert _rge(_s5fm, "ravi-Production-agent", "yes",
+                "sampled 5 claims vs TRANSCRIPT_LOCKED blob 42c28f33 at cited sha 63373b98: P19-P22 balloons verbatim, S6 excluded, standards blob 02ed877b; 0/5 wrong"); ok += 1  # n-3151 detailed stamp passes
+    assert _rge(_s5fm, "ravi-Production-agent", "yes", "sampled 5 claims, 1/5 wrong"); ok += 1  # wrong-count alone passes (conjunction gate)
+    assert _rge(_s5fm, "ravi-Production-agent", "yes", "sampled claims vs segments.json blob 18763a19"); ok += 1  # cite/blob alone passes
+    assert not _rge(_s5fm, "ravi-Production-agent", "yes", "checked 20261219, pack correct"); ok += 1  # bare date/number is no cite
+    assert _rge(_s5fm, "ravi-Production-agent", "no", "pack wrong"); ok += 1  # rejection stays open
+    assert _rge(dict(_s5fm, run_kind="production"), "Production-agent", "yes", "Sampled context pack correct"); ok += 1  # production seal out of scope (A-1301 precedent)
+    assert _rge(dict(_tn, type_id="T-FIXTURE", review_method="rerun every deliverable check"), "ravi-Context-agent", "yes", "checks rerun ok"); ok += 1  # non-sample-5 type unaffected
+    assert sample5_evidence_refusal(_s5fm, None) is None; ok += 1  # legacy gate-only caller, no evidence arg
     # A-474/A-977 conditional overlay targets: bind only when condition applies
     _spec, _rec, _mask = ("plans/job_instances/NOPE-A977/overlay-spec.json",
                           "plans/job_instances/NOPE-A977/overlay-record.json",

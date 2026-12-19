@@ -97,6 +97,13 @@ def stamp(iid, by, verdict, evidence):
         # evidence must carry the brief's forbidden traits as a checklist line:
         # trait named, looked for, absent/present.
         raise SystemExit(f"side-review {iid} refused: image-type yes evidence must name the brief forbidden traits checked (forbidden: <trait> absent/present)")
+    if verdict == "yes":
+        # n-3153: same sample-5 evidence gate as the cross stamp
+        # (jobs.sample5_evidence_refusal) — a side yes on a sample-5 type
+        # with neither a wrong-count (0/5 or 1/5) nor a cite/blob
+        # reference is not checkable against the type's review_method.
+        _s5 = jobs.sample5_evidence_refusal(fm, evidence)
+        if _s5: raise SystemExit(f"side-review {iid} refused: {_s5}")
     if not isinstance(fm.get("side_reviews", []), list):
         raise SystemExit(f"side-review {iid} refused: side_reviews is not a list — repair the instance, do not overwrite its trail")
     if verdict == "no":
@@ -219,8 +226,16 @@ def selftest():
         mk("T-IMG-noema-R1", type_id="PDF-PANEL-IMAGE")
         try: stamp("T-IMG-noema-R1", "Context-agent", "yes", "reran checks, composition kept"); raise AssertionError("forbidden-gate")
         except SystemExit: ok += 1  # image yes without forbidden-trait line refused (n-3120)
-        stamp("T-IMG-noema-R1", "Context-agent", "yes", "reran checks; forbidden: readable-icon tiles absent, plain dials kept")
+        stamp("T-IMG-noema-R1", "Context-agent", "yes", "reran checks; forbidden: readable-icon tiles absent, plain dials kept; sampled 5 provenance claims 0/5 wrong")
         fm, _ = jobs.read(jobs.inst_path("T-IMG-noema-R1")); assert fm["lifecycle"] == "IN_REVIEW"; ok += 1  # with trait line passes
+        # n-3153 plants: sample-5 side yes needs wrong-count and/or cite/blob
+        mk("T-S5-ravi-R1", type_id="PDF-SEG-CONTEXT",
+           review_method="sample 5 claims from the pack, resolve each cite at its sha; pass only if <=1/5 wrong, with evidence")
+        try: stamp("T-S5-ravi-R1", "Context-agent", "yes", "Sampled context pack correct"); raise AssertionError("sample5-thin")
+        except SystemExit: ok += 1  # REG36 thin evidence refused at side stamp too
+        stamp("T-S5-ravi-R1", "Context-agent", "yes",
+              "sampled 5 claims vs TRANSCRIPT_LOCKED blob 42c28f33 at cited sha 4934b74f, P19-P22 verbatim; 0/5 wrong")
+        fm, _ = jobs.read(jobs.inst_path("T-S5-ravi-R1")); assert fm["lifecycle"] == "IN_REVIEW"; ok += 1  # n-3151 detailed stamp passes
         mk("T-P-pool-PROD", run_kind="production")
         try: stamp("T-P-pool-PROD", "Production-agent", "yes", "reran checks ok"); raise AssertionError("prod")
         except SystemExit: ok += 1  # production refused (seal path is jobs.review)
