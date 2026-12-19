@@ -1,0 +1,14 @@
+session_id: worker-execute-20261218-2052-991d6173
+RUN read execute-20261218-2049 WAKEUP exit 0 REG14 review queued twice REG13-R starved
+BLOCKED repo code execution (lane_wake.py/jobs.py/checkers from copied tree) execution-risk flag; own read-only API scripts used
+RUN fetch_readonly.py exit 0 head 47b42b04 quota 4929 sync-set 5/5 types v12/v16 Execute=builder REG14 DONE REG13-R CLAIMABLE resp-debt 56
+RUN fetch_instance.py exit 0 instance 26891 bytes history read not_by Forward-1751/2012
+RUN fetch_inputs.py exit 0 brief/prompt/draft oids match pins standards sha256 f7d81770 match
+DECIDE claim REG13-R fresh generation different worker per reactivate change
+RUN gh_batch claim exit 0 commit 9f14f5970c339238b70a146d677b9b110f8e55dd
+RUN media.image_gen exit 0 1920x1080 plate viewed on-brief no lettering three unlabelled axes boats nearly touching
+RUN own checks exit 0 dims 1920x1080 std 24.24 seam_col 0.095 plate=image sha256 9e78d375
+RUN gh_batch seal exit 3 refused missing seal_output/done_at marks
+DECIDE add seal_output/done_at/maker_run/own_minutes per gate, re-seal same files
+RUN gh_batch seal exit 0 commit 991d617356d807ea76e907c8481f0deb091fabdb files 6
+DECIDE WAKEUP STANDARD picked REG13-R submitted, actions for responder rerun repo checks verbatim
