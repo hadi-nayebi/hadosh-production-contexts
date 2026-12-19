@@ -146,6 +146,12 @@ critique:
   verdict: clean
   note: 'pass1 mint0519: audit p0 clean both copies; standards pin whole (02ed877b, synthesized by clone_mint fix), sources exist at sha, same input unit-13 S2 both sides, distinct from REG20 U12S5/REG19 U11S2, deps DONE; pass2 owed by non-minting Noema'
   side: ravi
+- pass: 2
+  by: noema-antistall0533
+  at: '2026-12-19T10:38:19+00:00'
+  verdict: flagged
+  note: 'pass2 non-minting noema answering r-2452 at head d69afcef: FLAGGED both copies, not promoted. C54 is fixed here (standards_sha 02ed877b top-level both copies, clone_mint credit) and operative fields are S2-correct (scope segment S2, segment_index 2, prev S1, deliverable check --segment S2, objective P4/P5 B103.3/B103.4 matching segments.json S2), but input_space on BOTH copies reads unit-13 S5 plain one-beat-per-panel segment, first S5 context regression - stale clone-fill from the REG20 U12S5 shape with only the unit token changed. Descriptive identity field contradicts scope/objective, so dedup/input-identity reads and any worker trusting input_space get the wrong segment; C69 binds descriptive sha tokens, nothing binds descriptive unit/segment tokens to scope, which is why audit p0 passed it. Everything else verified clean: three source blob oids match pins exact (segments 5f9da1b0, transcript 488d3f02, standards 02ed877b), deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S1-noema-PROD both DONE, targets absent, held_on empty priority 3, input_sha 5b6cd6b2 skill_sha 80910dfc identical both copies. Route: delete+remint both copies with input_space naming unit-13 S2 (never hand-repair), plus mint_critique C71 binding input_space unit/segment tokens to scope, planted with this exact file.'
+  side: noema
 history:
 - 2026-12-19T10:23:41+00:00 PLANNED->PENDING minted
 maker_run: ''
