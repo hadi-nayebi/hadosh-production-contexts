@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-1243",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1242-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1242-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1242 accept",
+  "enqueued_at": 1797702276.2888496
+ },
+ {
+  "job_id": "ENG-review-12445990",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U7S2-noema-REG41.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-CONTEXT-U7S2-noema-REG41",
+  "enqueued_at": 1797702299.959373
+ },
+ {
+  "job_id": "SWEEP-1245",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-1242__testb__1242.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U7S2-noema-REG41
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG41 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S2 (panels P3,P4; beats B068, B068.1) from DONE PDF-SEGMENT-U7-pool-PROD; earlier unit-07 SEG-CONTEXT pairs covered only S1 (REG1), S2 has only a ravi PROD copy, and S2 is the next unpaired segment in
@@ -163,6 +163,7 @@ history:
 - 2026-12-19T17:38:22+00:00 CLAIMED->RUNNING
 - 2026-12-19T17:38:22+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U7S2-noema-REG41/context_pack.md
 - 2026-12-19T17:39:52+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-19T17:44:58+00:00 IN_REVIEW->DONE
 maker_run: TestB-1236
 held_minutes: 0
 kill_at: '2026-12-19T17:56:36+00:00'
@@ -182,6 +183,14 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-19T17:39:52+00:00'
+reviewed_at: '2026-12-19T17:44:58+00:00'
+review_wait_minutes: 6.6
+review:
+  by: ravi-sprint1242
+  verdict: 'yes'
+  evidence: 'cross-review sprint1242: checks rerun 2/2 exit0; sampled 5 claims wrong-count 0/5 cites resolved @b12cac96e7cdb9836189f3cc2571263aca534949 blob transcript/segments/standards: (1) Purpose third
+    number material (2) S2 index2of5 P3 B068 P4 B068.1 (3) P3 balloon verbatim B068 (4) P4 balloon verbatim B068.1 (5) whole-group standards; side_review yes present'
+  at: '2026-12-19T17:44:58+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

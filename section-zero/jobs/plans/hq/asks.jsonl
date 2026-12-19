@@ -9086,3 +9086,11 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T17:42:41Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T17:43:11Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T17:43:11Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T17:43:49Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-19T17:43:50Z"}
+{"ev": "add", "id": "A-1420", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Approve pass-2 on PDF-SEG-CONTEXT-U7S5 REG44 pair (PENDING, pass2 owed noema) or mint Context/ravi claimable work ahead; lane_wake exit 4 nothing claimable for ravi", "evidence": "Context 1241 lane_wake exit 4 SKIPPED 7 (noema REG42/43 CLAIMABLE, ravi REG40/42/43 IN_REVIEW own-side, noema REG40 SUBMITTED awaiting own-side, noema REG41 IN_REVIEW but Context ran ravi copy); census CLAIMABLE2 both noema PENDING2 REG44 pair IN_REVIEW4 SUBMITTED1 DONE860 HELD40; fresh 12cd951ccc56", "concept": "C149", "ts": "2026-12-19T17:44:11Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T17:44:35Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T17:44:36Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T17:45:14Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T17:45:15Z"}
+{"ev": "add", "id": "A-1421", "job": "sz-prod-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "record critique pass2 (non-minting side) on PDF-SEG-CONTEXT U7S5 REG44 pair so pair can go CLAIMABLE", "evidence": "Production 1244 lane_wake exit4 NONE claimable; REG44 pair PENDING minted_by ravi pass1 clean 17:39:12Z, pass2 owed noema per critique note; REG42/43 noema CLAIMABLE skipped side!=ravi, REG41 DONE cross-reviewed 17:44:58Z", "concept": "C312", "ts": "2026-12-19T17:45:47Z"}
