@@ -10741,3 +10741,32 @@
 {"ev": "close", "id": "A-666", "evidence": "commit fbde43cb606d77389b6c971eb4b5543285e15bed muse/sz-jobs: context/units/**/*.pdf in pusher in_scope pull-down only (sweepable refuses, drift skips), 32MB materialization size guard in branchsync reconcile (largest real unit PDF 20.8MB), planted pusher --selftest-unit-pdf-pull PASS 9/9; remote blobs verified byte-identical; running pusher picks up on restart", "ts": "2026-12-19T23:46:20Z"}
 {"ev": "close", "id": "A-1131", "evidence": "commit fbde43cb606d77389b6c971eb4b5543285e15bed muse/sz-jobs: joint-death root cause recorded (both detached setsid/nohup, no external supervisor, systemd barred by credential rule) in pusher_liveness.py + pusher_supervise.sh; watchdog stamps watch.heartbeat each poll, new context/pusher_liveness.py proves pusher pid+heartbeat AND watchdog pid+stamp alive from independent path, writes HID/liveness.json stamp, wired into supervise wake path; planted liveness selftest PASS 5/5, watchdog selftest PASS 7/7; remote verified; picks up on restart", "ts": "2026-12-19T23:46:23Z"}
 {"ev": "close", "id": "A-1427", "evidence": "commit fbde43cb606d77389b6c971eb4b5543285e15bed muse/sz-jobs: cycle admission moved after split_conflicted via admit_after_split, conflict-held group never takes first-progress slot, oversize group admitted alone; planted --selftest-admit-after-conflict PASS 5/5 (old order starves oversize, new admits it alone); dry-run live queue oversize job admitted alone 31 later; remote verified; picks up on restart", "ts": "2026-12-19T23:46:27Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T23:34:38Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T23:34:40Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T23:38:20Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T23:38:22Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T23:39:23Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T23:39:25Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T23:39:30Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T23:39:32Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-19T23:39:44Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "growth", "ts": "2026-12-19T23:39:46Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-19T23:41:36Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T23:44:39Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T23:44:43Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T23:47:03Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T23:47:17Z"}
+{"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-19T23:47:18Z"}
+{"ev": "lens", "job": "sz-deviation-top10", "resp": "communication", "ts": "2026-12-19T23:47:22Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T23:47:52Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T23:47:57Z"}
+{"ev": "close", "id": "A-483", "evidence": "f62becd5361", "ts": "2026-12-19T23:48:17Z"}
+{"ev": "close", "id": "A-1497", "evidence": "fefccebf67f", "ts": "2026-12-19T23:48:23Z"}
+{"ev": "close", "id": "A-1498", "evidence": "fefccebf67f", "ts": "2026-12-19T23:48:33Z"}
+{"ev": "add", "id": "A-1511", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "production", "what": "publish reviewed U1/U2 beats into live page and prove with live_verify --expect + --early; live still Dec-14 cut", "evidence": "Hadi 18:32 live link question; main 18:58 live still Dec 14, U1/U2 passed on staging unpublished; live_verify gate landed fefccebf67f", "concept": "C478", "ts": "2026-12-19T23:48:53Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T23:51:26Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T23:51:29Z"}
+{"ev": "add", "id": "A-1512", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "verify GAPS-1836c jobs.py sha-pin gate landed in fresh git and fires on a real instance; close LIFECYCLE_GAPS row76 only then", "evidence": "LIFECYCLE_GAPS row76; planted 13/13 landed pre-fix, 13 refuse + 2 land post-fix, census would-refuse 0/3504; GAPS-1736 verified landed fresh git 8fd8767d232; jobs selftest blocked pre-existing readiness A right_first_time owner/critique", "concept": "C163", "ts": "2026-12-19T23:52:04Z"}
+{"ev": "add", "id": "A-1513", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Remint ASSET-ADOPT-U14T R14 pair same-input/objective with routing role before release; pass1 flagged, HELD asset-layer", "evidence": "Context 1846 audit p0 C3 paired ravi-R14 different inputs, C49 role storyboard-pdf not routing, C66 objective diverges; critique pass1 flagged ENG-critique-18505185", "concept": "C375", "ts": "2026-12-19T23:52:11Z"}
+{"ev": "add", "id": "A-1514", "job": "sz-deviation-top10", "kind": "WORKER", "resp": "growth", "what": "Audit additions outrun closures: deviation +6 round38 despite C050 closure; attach fixer to each audit add", "evidence": "333/479 vs 327/474 round37, fresh git 34f25d8ec09a, 1 closure", "concept": "C418", "ts": "2026-12-19T23:52:14Z"}
+{"ev": "add", "id": "A-1515", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "truth", "what": "fix ASSET-ADOPT R14 pair before release: evidence must cite pinned asset sha256 (or remint with matching evidence), asset role must not overwrite routing role, audit must exempt per-side registry or pair reminted same-input", "evidence": "Production 1847 critique pass2 flagged ASSET-ADOPT-U14T-noema-R14 ENG-critique-18520921: audit p0 C3/C49/C66, evidence UPDF-MATCH-U12V1 cites U14 storyboard sha256 cf2dc5f6 vs pinned/current 931adf72, check only greps path", "concept": "C375", "ts": "2026-12-19T23:53:15Z"}

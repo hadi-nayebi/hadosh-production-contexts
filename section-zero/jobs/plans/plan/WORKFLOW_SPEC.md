@@ -672,3 +672,21 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "We already have a live page" 17:29; "Build into it" 17:29
   - where: sz-next → muse/section-zero-polish publish path; live URL capture check
   - prove: `a passed beat/scene/unit appears on live URL, capture verifies playback, no separate review link used`
+
+## SCORER vs HADI DESCRIPTION; CONSOLIDATE BEFORE NEXT; LIVE PULLS REVIEWED (2026-12-19 18:23-18:32)
+- **R-143** Unit PDF scorers judge against Hadi's own description of the unit (per-unit HADI_DESCRIPTION.md) plus the approved collection, never only our own structure; a scorer pass Hadi calls completely different is a scorer fault
+  - Hadi: "The unit 10 PDF is completely garbage it doesn't even get 10... completely different than what I've described" 18:27
+  - where: plans/context/units/unit-NN/HADI_DESCRIPTION.md; scorer briefs/verdict files; PDF-FRESH-CHECK gate
+  - prove: `every scorer verdict cites the unit HADI_DESCRIPTION checks it ran; no verdict passes a draft that fails a described element`
+- **R-144** Consolidate/stabilize the current unit before expanding the next (U9 before U10); next-unit PDF iteration waits
+  - Hadi: "finish and stabilize unit nine before we do too much on unit 10" 18:27; "Unit nine needs to be consolidated before we do the unit 10" 18:29
+  - where: PDF line allocation; mint gate for next-unit PDF types
+  - prove: `no U10+ PDF iteration minted while U9 below Hadi 80; U9 versions keep landing`
+- **R-145** The live link Hadi watches pulls the reviewed units; shown/reviewed work is what live serves
+  - Hadi: "Where is the live link so that I can watch the first two units Is the live link is pulling from what you are showing it to me?" 18:32
+  - where: muse/section-zero-polish publish + live_verify --expect/--early
+  - prove: `live_verify PASS for U1/U2 beat ids on the live URL; early-watch notice recorded`
+- **R-146** Completion of Units 1-8 understandable in all aspects (PDF/assets/JSON/beats per unit, one honest score)
+  - Hadi: "I want to understand the score overall on unit one in all aspects to unit eight" 18:29
+  - where: dashboard DELIVERABLES board + census
+  - prove: `board shows per-unit PDF/assets/JSON % recomputed from raw counts, current run`
