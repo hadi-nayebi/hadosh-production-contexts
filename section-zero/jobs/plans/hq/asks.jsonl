@@ -8788,3 +8788,12 @@
 {"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T15:45:50Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-19T15:45:50Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "communication", "ts": "2026-12-19T15:45:56Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T15:46:26Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T15:46:26Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T15:46:42Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T15:46:42Z"}
+{"ev": "add", "id": "A-1384", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main answer n-3155+n-3156 by name in one post-delivery r-note also carrying LIAISON 10:13 + DASHBOARD 10:31 + SPEC-GAP 10:36; land C208 anchor narrowing + sample-5 evidence gate, REG38 pass2 owed Noema", "evidence": "r-2492..r-2494 sent none names n-3155/n-3156; REG37-ravi IN_REVIEW thin side_review verified, REG37-noema SUBMITTED, REG38 PENDING pass2 owed noema, queue0; db anchor timed out, remote inbox truncated1000 local n-3156 newest", "concept": "C266", "ts": "2026-12-19T15:46:52Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T15:47:10Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T15:47:16Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T15:47:54Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T15:47:55Z"}
