@@ -6868,3 +6868,5 @@
 {"ev": "add", "id": "A-1092", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-2236 source-pin gate if jobcommit queues/refuses singleton", "evidence": "row56; gate in local tree; GAPS-2136 verified fresh git 17986c7fc1", "concept": "C120", "ts": "2026-12-19T03:47:03Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T03:47:55Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T03:47:56Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T03:49:06Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T03:49:06Z"}

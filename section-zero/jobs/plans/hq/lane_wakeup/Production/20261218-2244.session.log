@@ -1,0 +1,18 @@
+session_id: prod-worker-20261218-2244-b3e9
+22:44:59 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/hq/lane_wakeup/Production/
+22:44:59 step 1 EXIT 0 stamp 20261218-2244, lane files present
+22:45:10 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+22:45:19 step 2 EXIT 0 fetch ok, FETCH_HEAD 70a57b2a15 batch 22:44:43
+22:45:20 step 3 RUN read OPS-LANE-WAKEUP.md v15 + previous Production 20261218-2241.md and 20261218-2241-resp.md
+22:45:20 step 3 EXIT 0 prev picked none caught up, resp exit: none no lesson/diagnosis
+22:45:41 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; asks.py open --job sz-prod-lane-tldr; asks.py lens --job sz-prod-lane-tldr --next
+22:45:43 step 4 EXIT 0 seen ok, lens truth; open head piped broken-pipe, re-ran to file step 5
+22:45:56 step 5 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod2244-asks.txt; wc -l; grep -c REPEATED
+22:45:56 step 5 EXIT 0 191 open, 191 REPEATED, A-123..A-1043
+22:46:04 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2244 --side ravi --run-kind production --claim
+22:46:46 step 6 EXIT 3 NONE claimable; ESCALATION resp-debt Production debt=3 oldest 20261218-0110; running own none, blocked own none
+22:46:50 step 7 RUN production census full-file front matter + ls U6/U7/U8 dirs + cat STATUS.json x3
+22:46:51 step 7 EXIT 0 DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted0; U8 v5 WIP unscored updated 03:45Z v4_hadi 30; U6 v6 Hadi80, U7 v4 Hadi80
+22:47:13 step 8 RUN ls -lt U6/U7/U8 PDFs; grep A-707/A-949/A-1007 asks; ls resp-debt resp files; grep exit 2241-resp
+22:47:13 step 8 EXIT 0 U8 v5 pdf 22:44 newest, no U6 v7/U7 v5 pdf; 3 resp files missing; 2241 resp exit: none
+22:47:20 step 9 DECIDE picked none caught up, no production MINT ask; truth lens = U8 STATUS corrected since 2241; findings/actions to agent, worker does not review own wake

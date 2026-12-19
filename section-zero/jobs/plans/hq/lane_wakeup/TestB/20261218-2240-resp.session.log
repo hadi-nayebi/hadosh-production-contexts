@@ -2,3 +2,12 @@ session_id: reviews-agent-20261218-2240-b2
 step 1 RUN respond 2240
 step 1 EXIT 0
 DECIDE accept
+22:44:00 step 2 RUN gates lane_pair/lesson/side_review/resp_bind on 2240 pair
+22:44:05 step 2 EXIT 1 resp_bind REFUSE bare done queued, no team_post/hq_pointer/voice_note
+22:45:00 step 3 RUN team_post --from TestB --kind end-of-run --re 20261218-2240
+22:45:30 step 3 EXIT 0 hq/team_ravi/testb-20261218-2245__testb__2245.md
+22:45:40 step 4 RUN hq_append append testb-lane-20261218-2240-resp
+22:45:50 step 4 EXIT 0 id present once in HQ.json
+22:46:00 step 5 RUN tts voice ravi-20261218-2246-testb2240.mp3 + voice_once
+22:46:20 step 5 EXIT 0 new voice note
+DECIDE accept picked-none, exit pass lesson none, F1 routed A-1089 [L:mint], F2 resp-debt routed Ravi-main [L:respond]; bound lines added, a1 done queued TLDR-B2240r

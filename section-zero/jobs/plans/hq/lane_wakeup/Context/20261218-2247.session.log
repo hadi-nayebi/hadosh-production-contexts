@@ -1,0 +1,19 @@
+session_id: d051de62-a09f-44a2-8e2b-cb679f5b3baa
+22:47:39 DECIDE stamp 2247 worker Context-2247, scheduled 2244, previous 2243 picked none resp pending
+22:47:50 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+22:47:55 step 1 EXIT 0 
+22:47:55 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+22:47:55 step 2 EXIT 0 seen 
+22:47:55 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+22:47:55 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 checks 0,2 exit 0, check1
+22:47:55 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+22:47:56 step 4 EXIT 0 allocation 
+22:48:05 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2247 --side ravi --claim
+22:48:18 step 5 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+22:48:27 step 6 RUN grep -r -h ^lifecycle: plans/job_instances --include=*.md | sort | uniq -c
+22:48:27 step 6 EXIT 0 census      27 lifecycle: CANCELLED     791 lifecycle: DONE      40 lifecycle: HELD     242 lifecycle: INVALIDATED      21 lifecycle: KILLED      34 lifecycle: REJECTED 
+22:48:27 DECIDE picked none exit3 mint fault repeat A-1069, no duplicate ask, resp-debt A-852, lens allocation
+22:49:08 step 7 RUN write plans/hq/lane_wakeup/Context/20261218-2247.md
+22:49:08 step 7 EXIT 0 TLDR written critique pass1 bound-lines/stamps/session-count checked, pass2 picked-none coherence checked
+22:49:18 step 8 RUN python3 plans/context/jobcommit.py TLDR-2247 Context wakeup picked none --files plans/hq/lane_wakeup/Context/20261218-2247.md plans/hq/lane_wakeup/Context/20261218-2247.session.log plans/hq/asks.jsonl --author ravi
+22:49:18 step 8 EXIT 0 2026-12-18 22:49:18 QUEUED TLDR-2247 catalog/done (rowless): Context wakeup picked none (3 files, depth 3) 
