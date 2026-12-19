@@ -1,0 +1,2 @@
+instance: PDF-SEG-CONTEXT-U10S6-ravi-REG37
+result: context pack for unit-10 S6 (segment_index 6, prev S5, panels P23-P25, beats B088.6/B088.7/B094.1) written at plans/job_instances/PDF-SEG-CONTEXT-U10S6-ravi-REG37/context_pack.md; exactly one Purpose claim; standards whole transcript+visual groups T1-T4 V1-V45; carry_in unit-10/S5; exact balloon words from locked transcript; S5 phantom-origins material carry-in only, no Unit 11 material beyond B094.1 handoff
