@@ -1,0 +1,8 @@
+session_id: prod-worker-20261219-0911-a1
+09:11:59 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP.md + asks seen/open/lens
+09:12:00 step 1 EXIT 0 fetch ok; lens truth; 197 open asks
+09:12:20 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0911 --side ravi --run-kind production --claim
+09:12:25 step 2 EXIT 3 NONE claimable; ESCALATION resp-debt debt=5 oldest 20261218-0110
+09:12:40 step 3 RUN read PIPELINE.md + 0908/0905 wakes + REG33 lifecycle grep
+09:12:59 step 3 EXIT 0 ravi REG33 IN_REVIEW, noema REG33 SUBMITTED xrev owed; production caught up
+DECIDE picked none caught up, graduation bottleneck; no new ask, A-699 already open

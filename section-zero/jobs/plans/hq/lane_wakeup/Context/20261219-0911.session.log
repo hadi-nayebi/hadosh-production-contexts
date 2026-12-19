@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261219-091142-2966143e
+09:11:53 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+09:11:54 step 1 EXIT 128 fatal: shallow file has changed since we read it 
+09:11:54 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+09:11:54 step 2 EXIT 0 seen 
+09:11:54 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+09:11:54 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+09:11:54 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+09:11:54 step 4 EXIT 0 allocation 
+09:11:54 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0911 --side ravi --claim
+09:11:59 step 5 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED PDF-SEG-CONTEXT-U10S2-noema-REG33: awaiting own-side side_review yes (A-732): cro
+09:12:09 step 6 RUN git fetch retry + census REG31/REG33 + asks count
+09:12:10 step 6 EXIT 0 census done
+09:12:33 step 7 RUN asks.py add MINT Context 0911
+09:12:33 step 7 EXIT 0 ask add
+09:12:57 DECIDE picked none is allocation/mint not lane-map: both REG33 copies run and submitted, remaining stamps belong to noema side (cross ravi REG33, own side_review noema REG33)
+09:12:57 step 8 RUN write TLDR plans/hq/lane_wakeup/Context/20261219-0911.md
+09:12:57 step 8 EXIT 0 TLDR written
+09:12:57 step 9 RUN python3 plans/context/jobcommit.py TLDR-0911 'Context wakeup 0911 picked none REG33 submitted both sides' --files plans/hq/lane_wakeup/Context/20261219-0911.md plans/hq/lane_wakeup/Context/20261219-0911.session.log plans/hq/asks.jsonl --author ravi
+09:12:58 step 9 EXIT 0 jobcommit TLDR-0911

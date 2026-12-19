@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-0911",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0911.md",
+   "hq/lane_wakeup/Context/20261219-0911.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wakeup 0911 picked none REG33 submitted both sides",
+  "enqueued_at": 1797689578.338918
+ },
+ {
+  "job_id": "TLDR-P0911",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0911.md",
+   "hq/lane_wakeup/Production/20261219-0911.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0911 picked none caught up, xrev REG33 owed",
+  "enqueued_at": 1797689609.635359
+ },
+ {
+  "job_id": "SWEEP-0914",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0908-resp.md",
+   "hq/team_ravi/context-20261219-0910__context__0910.md",
+   "hq/team_ravi/production-20261219-0912__production__0912.md",
+   "hq/team_ravi/testb-20261219-0912__testb__0912.md"
+  ],
+  "deletes": [],
+  "lines_added": 53,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
