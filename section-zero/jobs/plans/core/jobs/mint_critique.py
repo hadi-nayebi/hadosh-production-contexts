@@ -574,6 +574,68 @@ def shell_parse_error(check):
         _BASH_N_CACHE[check] = err
     return _BASH_N_CACHE[check]
 
+# C72 standards_ids = whole pinned groups (A-1316, Context 0819 REG30):
+# the pair minted standards_ids T1-T4 V1-V37 (cloned from an older round)
+# while its pinned STANDARDS.draft.json blob 02ed877b -- and lane_wake's
+# whole-group injection -- carry visual to V45. The pack check binds the
+# minted set, so V38-V45 could never reach the drafter and pass1+pass2
+# approved it: C26 checks standards_groups names whole groups, nothing
+# checked the minted ids equal those groups in the pinned file.
+_STD_DOC_CACHE = {}
+def standards_doc(fm):
+    """{group: [ids]} from the instance's pinned standards file, or None
+    when the pinned bytes cannot be read here (C1/C54 own missing pins;
+    an unreadable pin is never judged against a drifted disk copy)."""
+    sha = str(fm.get("standards_sha") or "").strip().lower()
+    paths = [str(fm.get(k) or "").strip() for k in ("standards_file", "video_json")]
+    for s in fm.get("source") or []:
+        sp = str(s.get("path", "")) if isinstance(s, dict) else str(s).strip().split()[0] if str(s).strip() else ""
+        if "/context/STANDARDS" in sp:
+            paths.append(sp)
+            if not sha and isinstance(s, dict):
+                sha = str(s.get("sha") or "").strip().lower()
+    key = (tuple(p for p in paths if p), sha)
+    if key in _STD_DOC_CACHE:
+        return _STD_DOC_CACHE[key]
+    raw = None
+    if re.fullmatch(r"[0-9a-f]{40}", sha):   # pinned git blob, exact bytes
+        for root in (os.environ.get("SZ_GIT_ROOT", ""), ROOT, PLANS,
+                     os.path.expanduser("~/workspace/section-zero/repo")):
+            if root and os.path.isdir(os.path.join(root, ".git")):
+                try:
+                    r = subprocess.run(["git", "-C", root, "cat-file", "blob", sha],
+                                       capture_output=True, timeout=20)
+                except Exception:
+                    continue
+                if r.returncode == 0:
+                    raw = r.stdout
+                    break
+    if raw is None:
+        for p in paths:
+            if not p:
+                continue
+            fp = p if os.path.isabs(p) else os.path.join(ROOT, p)
+            if not os.path.exists(fp):
+                fp = os.path.join(PLANS, p)
+            if not os.path.exists(fp):
+                continue
+            data = open(fp, "rb").read()
+            if sha and sha not in (git_blob(fp), hashlib.sha256(data).hexdigest()):
+                continue   # disk drifted from the pin: not the pinned groups
+            raw = data
+            break
+    doc = None
+    if raw is not None:
+        try:
+            d = json.loads(raw.decode("utf-8"))
+            d = d.get("standards", d) if isinstance(d, dict) else {}
+            doc = {g: [str(x["id"]) for x in rows if isinstance(x, dict) and x.get("id")]
+                   for g, rows in d.items() if isinstance(rows, list)}
+        except Exception:
+            doc = None
+    _STD_DOC_CACHE[key] = doc
+    return doc
+
 def audit(iid, fm, cache, tv):
     """Deterministic critique checks.  Each finding = (code, text, fix_hint)."""
     f = []
@@ -2253,6 +2315,35 @@ def audit(iid, fm, cache, tv):
         if _bad71:
             f.append(("C71", f"input_space identity contradicts scope ({'; '.join(_bad71)}): {_is71[:110]!r} (stale clone-fill descriptive identity)",
                       "delete both copies; remint with input_space naming the scope unit/segment, never hand-repair"))
+    # C72 standards_ids = whole pinned groups (A-1316 REG30, see
+    # standards_doc): a minted standards_ids that is a proper subset of
+    # the pinned file's standards_groups (or carries invented/duplicate
+    # ids) binds every downstream check to a stale bar the injection
+    # does not match. Open rounds, test and production alike (the
+    # production minter derives ids from the file; a subset there is
+    # the same defect). 'none' is clean only when no groups inject.
+    if lc in OPEN:
+        _sid72 = fm.get("standards_ids")
+        if _sid72 is None and isinstance(fm.get("resolve"), dict):
+            _sid72 = fm["resolve"].get("standards_ids")
+        _grp72 = [str(g).strip().lower() for g in
+                  (fm.get("standards_groups") or fm.get("requires_standards") or [])
+                  if str(g).strip().lower() in ("transcript", "audio", "visual", "structure")]
+        if _sid72 is not None and _grp72:
+            _ids72 = [x for x in re.split(r"[,\s]+", str(_sid72)) if x]
+            if _ids72 == ["none"]:
+                _ids72 = []
+            _doc72 = standards_doc(fm)
+            if _doc72 is not None:
+                _want72 = [i for g in _grp72 for i in _doc72.get(g, [])]
+                _miss72 = [i for i in _want72 if i not in _ids72]
+                _extra72 = sorted({i for i in _ids72 if i not in _want72})
+                _dup72 = sorted({i for i in _ids72 if _ids72.count(i) > 1})
+                if _miss72 or _extra72 or _dup72:
+                    f.append(("C72", f"standards_ids is not the whole pinned {'+'.join(_grp72)} groups "
+                                     f"(missing {_miss72 or '[]'} extra {_extra72 or '[]'} dup {_dup72 or '[]'}; "
+                                     f"minted {len(_ids72)} of {len(_want72)} ids)",
+                              "delete both copies; remint standards_ids from the pinned standards file's whole groups, never hand-repair"))
     out = []
     for x in f:
         if x not in out:
@@ -4336,6 +4427,26 @@ def selftest():
     chk("C71 no identity tokens clean", not _c71("plain one-beat-per-panel segment"))
     chk("C71 closed round exempt",
         not _c71("unit-13 S5 segment", lifecycle="DONE"))
+    # C72 plants (A-1316 REG30): minted subset of the pinned whole groups
+    # refuses, the whole set passes (space and comma forms).
+    _std72 = os.path.join(tempfile.mkdtemp(), "STANDARDS.draft.json")
+    json.dump({"transcript": [{"id": "T1"}, {"id": "T2"}],
+               "visual": [{"id": "V1"}, {"id": "V2"}, {"id": "V3"}]},
+              open(_std72, "w"))
+    def _c72(sids, **over):
+        _fm = {"type_id": "PDF-SEG-CONTEXT", "lifecycle": "PENDING", "run_kind": "test",
+               "standards_groups": ["transcript", "visual"],
+               "standards_file": _std72, "standards_ids": sids}
+        _fm.update(over)
+        return any(c == "C72" for c, *_ in audit("PDF-SEG-CONTEXT-U11S1-ravi-REG30", _fm, {}, {}))
+    chk("C72 REG30-shape subset T1 T2 V1 V2 (missing V3) flagged", _c72("T1 T2 V1 V2"))
+    chk("C72 whole pinned groups clean", not _c72("T1 T2 V1 V2 V3"))
+    chk("C72 whole groups comma form clean", not _c72("T1,T2,V1,V2,V3"))
+    chk("C72 invented extra id flagged", _c72("T1 T2 V1 V2 V3 V99"))
+    chk("C72 duplicate id flagged", _c72("T1 T2 V1 V2 V3 V3"))
+    chk("C72 none with groups injected flagged", _c72("none"))
+    chk("C72 production open subset gated too", _c72("T1 T2 V1", run_kind="production"))
+    chk("C72 closed round exempt", not _c72("T1 T2 V1", lifecycle="DONE"))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
