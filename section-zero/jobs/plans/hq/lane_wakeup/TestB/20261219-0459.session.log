@@ -1,0 +1,16 @@
+session_id: testb-worker-20261219-0459-045955
+05:00:01 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+05:00:06 step 1 EXIT 0 fresh head 68c460d99a
+05:00:13 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+05:00:14 step 2 EXIT 0 asks checked, see scratch
+05:00:31 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0459 --side ravi --claim
+05:00:47 step 3 EXIT 4 lane_wake done see pick file
+05:00:53 step 4 RUN grep lifecycles CLAIMABLE/SUBMITTED/IN_REVIEW/PENDING plans/job_instances
+05:00:53 step 4 EXIT 0 2 noema CLAIMABLE, 2 ravi IN_REVIEW, 3 PENDING, 0 SUBMITTED
+05:01:01 step 5 RUN asks add MINT picked-none 0459
+05:01:01 step 5 EXIT 0 ask added
+05:01:26 step 6 RUN write TLDR 20261219-0459.md
+05:01:26 DECIDE picked-none MINIMAL, no second claim: no ravi CLAIMABLE and no owed own/xrev stamp for this lane
+05:01:26 step 6 EXIT 0 TLDR written
+05:01:26 step 7 RUN jobcommit TLDR-B0459
+05:01:27 step 7 EXIT 0 jobcommit queued/landed as printed

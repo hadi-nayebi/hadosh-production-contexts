@@ -1,0 +1,22 @@
+session_id: ctx-worker-20261219-0500-5be615f9
+04:59:41 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py && date
+04:59:41 step 1 EXIT 0 paths exist, stamp 20261219-0459 start
+05:00:05 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) ; ls -t plans/hq/lane_wakeup/Context/ | head -20
+05:00:05 step 2 EXIT 0 fresh head 68c460d99a batch 04:58:29; previous wake 0457 + resp present
+05:00:20 step 3 RUN head -40 plans/hq/lane_wakeup/Context/20261219-0457.md and -resp.md
+05:00:20 step 3 EXIT 0 previous picked none exit4, resp accept/pass lesson none, A-1217 mint ask open
+DECIDE stamp this wake 20261219-0500, worker Context-0500, read fresh OPS-LANE-WAKEUP v15 before claim
+05:00:21 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0500 --side ravi --claim
+05:00:39 step 4 EXIT 4 lane_wake claim result above
+05:00:47 step 5 RUN python3 plans/core/jobs/lane_wake.py --help | head -60
+05:00:47 step 5 EXIT 0 help read
+05:00:53 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0500 --side ravi --top 10
+05:01:04 step 6 EXIT 4 top list above
+05:01:14 step 7 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+05:01:15 step 7 EXIT 0 asks seen/open/lens above
+05:01:22 step 8 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr | count total/repeated/first-ids
+05:01:22 step 8 EXIT 0 ask counts above, lens allocation
+05:01:43 step 9 RUN write TLDR 20261219-0500.md; git status --porcelain -- plans/hq/lane_wakeup/Context/20261219-0500.md $LOG plans/hq/asks.jsonl
+05:01:43 step 9 EXIT 0 TLDR written, status above
+05:02:00 step 10 RUN python3 plans/context/jobcommit.py TLDR-0500 Context-0500-picked-none --files plans/hq/lane_wakeup/Context/20261219-0500.md plans/hq/lane_wakeup/Context/20261219-0500.session.log plans/hq/asks.jsonl --author ravi
+05:02:01 step 10 EXIT 0 jobcommit result above
