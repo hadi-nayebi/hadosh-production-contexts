@@ -1,0 +1,16 @@
+session_id: prod-worker-202612190738-f796454b
+07:38:16 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+07:38:16 step 1 EXIT 0 seen
+07:38:16 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+07:38:17 step 2 EXIT 0 lines=196 A-123..A-1287
+07:38:17 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+07:38:17 step 3 EXIT 0 allocation
+07:38:20 step 4 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+07:38:23 step 4 EXIT 128 shallow file has changed since we read it
+07:38:40 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0738 --side ravi --run-kind production --claim
+07:38:45 step 5 EXIT 3 NONE claimable; ESCALATION resp-debt debt=5 oldest 20261218-0110
+07:38:55 step 6 RUN instance census grep lifecycle CLAIMABLE/SUBMITTED/IN_REVIEW
+07:38:56 step 6 EXIT 0 CLAIMABLE 0 SUBMITTED 2 noema test IN_REVIEW 0 production 0
+07:39:01 DECIDE picked none exit 3, production caught up, no MINT ask, capacity to graduation; resp-debt 5 carried
+07:39:10 step 7 RUN python3 plans/context/jobcommit.py TLDR-P0738 "Production 0738 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-0738.md plans/hq/lane_wakeup/Production/20261219-0738.session.log --author ravi
+07:39:18 step 7 EXIT 0 QUEUED TLDR-P0738 depth 4

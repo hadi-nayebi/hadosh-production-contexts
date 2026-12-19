@@ -1,0 +1,14 @@
+session_id: testb-worker-20261219123756-42264-12207
+07:38:02 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; read previous wakeup/resp 0734
+07:38:05 step 1 EXIT 0 fresh fetch done, previous pair 0734 present
+07:38:05 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open --job sz-testb-lane-tldr; lens --job sz-testb-lane-tldr --next
+07:38:05 step 2 EXIT 0 asks seen/open/lens captured to scratch/testb-0737-asks.txt
+07:38:13 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0737 --side ravi --claim
+07:38:22 step 3 EXIT 4 lane_wake output in scratch/testb-0737-lane.txt
+07:38:28 step 4 RUN scan job_instances lifecycle/side for streams 4/5/2
+07:38:29 step 4 EXIT 0 scan printed
+07:38:40 DECIDE picked none exit4, no hand-pick; owed reviews: 0 own-side, 0 eligible xrev (2 noema SUBMITTED awaiting own-side stamp), pass2 owed non-minting noema not TestB-eligible
+07:38:40 step 5 RUN write TLDR 20261219-0737.md
+07:38:40 step 5 EXIT 0 TLDR written
+07:38:48 step 6 RUN python3 plans/context/jobcommit.py TLDR-B0737 "TestB wakeup 0737 picked none" --files plans/hq/lane_wakeup/TestB/20261219-0737.md plans/hq/lane_wakeup/TestB/20261219-0737.session.log plans/hq/asks.jsonl --author ravi
+07:38:51 step 6 EXIT 0 jobcommit queued TLDR-B0737

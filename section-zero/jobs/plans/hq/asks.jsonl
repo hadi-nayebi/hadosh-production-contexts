@@ -8292,3 +8292,6 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T12:38:05Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T12:38:16Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T12:38:17Z"}
+{"ev": "add", "id": "A-1289", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "production", "what": "gate claim on pass2: refuse claim before mint stamp + non-minting pass2 clean, so REG26-class claim-before-pass2 cannot reach KILLED", "evidence": "glossary_link since 2026-12-19T11:37Z fresh git 04a9b2aef9: PDF-SEG-CONTEXT-U13S5-noema-REG26 KILLED 11:50:51Z claimed 11:22:05 before mint stamp and pass2, then pass2 clean/seal/DONE job_instances/PDF-SEG-CONTEXT-U13S5-noema-REG26.md:77,161-166; C126 stays IMPLEMENTED (later pass supersedes), C312 already PARTIAL", "concept": "C126", "ts": "2026-12-19T12:38:35Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T12:38:48Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T12:38:48Z"}
