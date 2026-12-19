@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "TLDR-0641",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0641-resp.md",
+   "hq/lane_wakeup/Context/20261219-0641-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0641.md",
+   "hq/lane_wakeup/Context/20261219-0641.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 0641 picked none"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0641",
+  "enqueued_at": 1797680527.7042742
+ },
+ {
+  "job_id": "TLDR-P0641",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0641.md",
+   "hq/lane_wakeup/Production/20261219-0641.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0641 wakeup picked none caught up",
+  "enqueued_at": 1797680530.6667411
+ },
+ {
+  "job_id": "TLDR-0637f",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pdf_checks.py",
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 81,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D100 same-sha gate completion: prev-claim derivation, version-bump + WIP-label refusal, planted tests 128/128",
+  "enqueued_at": 1797680556.2732708
+ },
+ {
+  "job_id": "TLDR-0637r2",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S2-noema-REG19.md"
+  ],
+  "deletes": [],
+  "lines_added": 170,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "REG19 remint clean noema copy standards_sha pinned pass1 fixed pass2 owed Noema A-1223",
+  "enqueued_at": 1797680577.6905444
+ }
+]

@@ -584,12 +584,52 @@ def _claim_fields(path):
     return fields, errs
 
 
-def version_claim(claim, git_repo, git_path, ref="HEAD", prev_sha=""):
-    """C464/A-1087: refuse a version/score claim not bound to bytes in git."""
+def _ver_num(v):
+    m = re.fullmatch(r"v?([1-9][0-9]*)", (v or "").strip().lower())
+    return int(m.group(1)) if m else None
+
+
+def version_claim(claim, git_repo, git_path, ref="HEAD", prev_sha="", prev_claim=""):
+    """C464/A-1087 + D100: refuse a version/score claim not bound to bytes
+    in git; a version bump whose sha equals the previous claim's sha is a
+    zero-change resend and refuses; an unscored claim is WIP and must say
+    so in the claim and in the pdf filename. --prev-claim derives the
+    previous sha/version from the previous claim file itself, so no caller
+    hand-copies a sha (the copy is where a same-sha resend slips through)."""
     try:
         f, errs = _claim_fields(claim)
     except OSError as e:
         return [f"claim unreadable: {e}"]
+    prev_ver = None
+    if prev_claim:
+        try:
+            pf, perrs = _claim_fields(prev_claim)
+        except OSError as e:
+            return errs + [f"prev claim unreadable: {e}"]
+        errs += [f"prev claim: {e}" for e in perrs]
+        psha = next((pf[k] for k in ("sha256", "pdf_sha256", "final_pdf_sha256", "sha")
+                     if pf.get(k)), "")
+        if not re.fullmatch(r"[0-9a-f]{64}", psha or ""):
+            errs.append("prev claim carries no full sha256 (cannot prove this version changed)")
+        elif prev_sha and prev_sha != psha:
+            errs.append("--prev-sha disagrees with --prev-claim sha256 (ambiguous previous version refuses)")
+        else:
+            prev_sha = psha
+        prev_ver = _ver_num(pf.get("version", ""))
+    ver = _ver_num(f.get("version", ""))
+    if f.get("version") and ver is None:
+        errs.append(f"claim version {f['version']!r} is not v<N> (version bump cannot be checked)")
+    if prev_ver is not None and ver is not None and ver <= prev_ver \
+            and f.get("unchanged", "").lower() not in ("true", "yes"):
+        errs.append(f"version v{ver} does not bump previous v{prev_ver} "
+                    "(relabelled old version refused; `unchanged: true` if honest)")
+    wip = f.get("wip", "").lower() in ("true", "yes")
+    if not f.get("score") and not wip:
+        errs.append("unscored claim without `wip: true` (D100: WIP unscored, labelled, "
+                    "never presented as the candidate)")
+    if wip and "wip" not in os.path.basename(
+            next((f[k] for k in ("pdf", "pdf_path", "path") if f.get(k)), "")).lower():
+        errs.append("wip claim pdf filename carries no WIP label (D100: labelled in filename)")
     claimed = next((f[k] for k in ("sha256", "pdf_sha256", "final_pdf_sha256", "sha") if f.get(k)), "")
     pdf_field = next((f[k] for k in ("pdf", "pdf_path", "path") if f.get(k)), "")
     pages_field = next((f[k] for k in ("pages", "page_count") if f.get(k)), "")
@@ -912,6 +952,42 @@ def selftest():
     md_claim = claimf("claim.md", f"version: v6\nscore: 60\npdf: unit-08-ravi-v6.pdf\n"
                                   f"sha256: {gsha}\npages: 2\n")
     assert version_claim(md_claim, gr, "unit-08-ravi-v6.pdf") == []; ok += 1
+    # D100 completion plants (TLDR-0637f): prev-claim derivation, version
+    # bump, WIP labelling -- the parts of the D100 gate shape the first
+    # landing left to caller memory.
+    prevf = claimf("claim_prev.json", good_claim)
+    assert any("zero-change resend" in e for e in version_claim(
+        claimf("claim_resend2.json", dict(good_claim, version=7)), gr,
+        "unit-08-ravi-v6.pdf", prev_claim=prevf)); ok += 1
+    assert any("disagrees" in e for e in version_claim(
+        claimf("claim_disagree.json", dict(good_claim, version=7)), gr,
+        "unit-08-ravi-v6.pdf", prev_sha="b" * 64, prev_claim=prevf)); ok += 1
+    v7pdf = mkpdf("unit-08-ravi-v7.pdf", ["panel one changed", "panel two"])
+    v7bytes = open(v7pdf, "rb").read(); v7sha = hashlib.sha256(v7bytes).hexdigest()
+    wippdf = mkpdf("unit-08-ravi-v8-WIP.pdf", ["panel wip", "panel two"])
+    wipbytes = open(wippdf, "rb").read(); wipsha = hashlib.sha256(wipbytes).hexdigest()
+    open(os.path.join(gr, "unit-08-ravi-v7.pdf"), "wb").write(v7bytes)
+    open(os.path.join(gr, "unit-08-ravi-v8-WIP.pdf"), "wb").write(wipbytes)
+    grun("add", "."); grun("commit", "-qm", "v7+wip")
+    assert any("does not bump" in e for e in version_claim(
+        claimf("claim_nobump.json", dict(good_claim, pdf="unit-08-ravi-v7.pdf",
+               sha256=v7sha)), gr, "unit-08-ravi-v7.pdf", prev_claim=prevf)); ok += 1
+    assert version_claim(
+        claimf("claim_v7.json", dict(good_claim, version=7, pdf="unit-08-ravi-v7.pdf",
+               sha256=v7sha)), gr, "unit-08-ravi-v7.pdf", prev_claim=prevf) == []; ok += 1
+    unscored = {k: v for k, v in good_claim.items() if k != "score"}
+    assert any("wip: true" in e for e in version_claim(
+        claimf("claim_unscored.json", dict(unscored, version=7,
+               pdf="unit-08-ravi-v7.pdf", sha256=v7sha)), gr,
+        "unit-08-ravi-v7.pdf", prev_claim=prevf)); ok += 1
+    assert any("no WIP label" in e for e in version_claim(
+        claimf("claim_wipnolabel.json", dict(unscored, version=7, wip=True,
+               pdf="unit-08-ravi-v7.pdf", sha256=v7sha)), gr,
+        "unit-08-ravi-v7.pdf", prev_claim=prevf)); ok += 1
+    assert version_claim(
+        claimf("claim_wip.json", dict(unscored, version=8, wip=True,
+               pdf="unit-08-ravi-v8-WIP.pdf", sha256=wipsha)), gr,
+        "unit-08-ravi-v8-WIP.pdf", prev_claim=prevf) == []; ok += 1
     print(f"pdf_checks selftest PASS {ok}/{ok}")
 
 if __name__ == "__main__":
@@ -935,6 +1011,7 @@ if __name__ == "__main__":
     x = s.add_parser("version-claim"); x.add_argument("file")
     x.add_argument("--git-repo", required=True); x.add_argument("--git-path", required=True)
     x.add_argument("--ref", default="HEAD"); x.add_argument("--prev-sha", default="")
+    x.add_argument("--prev-claim", default="")
     x = s.add_parser("panel-diff"); x.add_argument("file")
     x.add_argument("--old-map", required=True); x.add_argument("--new-map", required=True)
     x.add_argument("--old-sha", required=True); x.add_argument("--new-sha", required=True)
@@ -948,6 +1025,6 @@ if __name__ == "__main__":
          context(a.file, a.unit, a.segment, a.segment_index, a.prev_segment, a.root, a.standards_ids) if a.cmd == "context" else
          panel_diff(a.file, a.old_map, a.new_map, a.old_sha, a.new_sha, a.child_types) if a.cmd == "panel-diff" else
          panel_map(a.file, a.segments, a.pages, a.pdf, a.emit, a.map_name, a.record) if a.cmd == "panel-map" else
-         version_claim(a.file, a.git_repo, a.git_path, a.ref, a.prev_sha) if a.cmd == "version-claim" else
+         version_claim(a.file, a.git_repo, a.git_path, a.ref, a.prev_sha, a.prev_claim) if a.cmd == "version-claim" else
          verbatim(a.file, a.transcript))
     print("\n".join(e) or "PASS"); sys.exit(1 if e else 0)

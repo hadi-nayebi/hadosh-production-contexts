@@ -1,0 +1,18 @@
+session_id: prod-worker-20261219-0641-a7f3
+06:41:23 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+06:41:25 step 1 EXIT 0 
+06:41:25 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+06:41:25 step 2 EXIT 0 seen 
+06:41:25 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+06:41:25 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+06:41:25 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+06:41:25 step 4 EXIT 0 truth 
+06:41:33 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0641 --side ravi --run-kind production --claim
+06:41:40 step 5 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=5 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps SKIPPED PDF-SEG-DRAF
+06:41:47 step 6 RUN python census production+test IN_REVIEW/SUBMITTED/CLAIMABLE, resp-debt, exit-none count, unit STATUS truth
+06:41:47 step 6 EXIT 0 census+truth printed
+06:41:58 step 7 RUN grep census run_kind/lifecycle + REG26/REG15 state + FETCH_HEAD
+06:41:58 step 7 EXIT 0 census printed
+06:42:02 DECIDE picked none exit4 caught up; no MINT ask, route under A-949/A-707/A-1007/A-1179 already open
+06:42:10 step 8 RUN python3 plans/context/jobcommit.py TLDR-P0641 Production-0641-wakeup-picked-none --files plans/hq/lane_wakeup/Production/20261219-0641.md plans/hq/lane_wakeup/Production/20261219-0641.session.log --author ravi
+06:42:10 step 8 EXIT 0 jobcommit queued TLDR-P0641 (see stdout)
