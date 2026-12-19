@@ -1,0 +1,16 @@
+session_id: prod-20261219-0859-586ca015
+08:59:45 step 1 RUN cd ~/workspace/section-zero/polish && date; ls OPS-LANE-WAKEUP/lane_wake/asks; cd repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:59:50 step 1 EXIT 0 fresh head d8120bf935
+09:00:00 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md + plans/AGENTS.md + plans/job_types/AGENTS.md
+09:00:05 step 2 EXIT 0 v15 read
+09:00:10 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+09:00:11 step 3 EXIT 0 197 open asks A-123..A-1333 all REPEATED; lens production
+09:00:15 step 4 RUN read 20261219-0856.md previous wakeup
+09:00:16 step 4 EXIT 0 picked none caught up, resp-debt 5
+09:00:25 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0859 --side ravi --run-kind production --claim
+09:00:30 step 5 EXIT 3 NONE claimable; ESCALATION resp-debt debt=5 oldest 20261218-0110
+09:00:35 step 6 RUN production census + asks count + fresh git ls-tree 0852/0856
+09:00:40 step 6 EXIT 0 DONE 267 HELD 37 open production 0; test IN_REVIEW REG31 only; head 9148b3fc85, 0856-resp not at head
+09:00:59 step 7 RUN write 20261219-0859.md + session log
+09:01:00 step 7 EXIT 0 files written
+DECIDE picked none is caught up (calibration-held pool), no MINT ask; capacity to graduation per Hadi 19:00
