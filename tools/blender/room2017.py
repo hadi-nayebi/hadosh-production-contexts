@@ -114,7 +114,7 @@ def build(S, b3, N, L, math_, haze, simple, link_mesh):
     bmesh.ops.create_cone(bm, cap_ends=False, segments=32, radius1=1.9, radius2=0.5, depth=1.6, matrix=Matrix.Translation(shade_c) @ aim.to_track_quat('-Z', 'Y').to_matrix().to_4x4())
     put('r_lamp', bm, BRASS)
     bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=10, radius=0.45, matrix=Matrix.Translation(shade_c + aim * 0.3)); put('r_bulb', bm, BULB)
-    sl = bpy.data.lights.new('r_lamp_light', 'SPOT'); sl.energy = 2400; sl.color = (1.0, 0.78, 0.52); sl.spot_size = math.radians(140); sl.spot_blend = 0.9; sl.shadow_soft_size = 0.9
+    sl = bpy.data.lights.new('r_lamp_light', 'SPOT'); sl.energy = 1500; sl.color = (1.0, 0.78, 0.52); sl.spot_size = math.radians(140); sl.spot_blend = 0.9; sl.shadow_soft_size = 0.9
     so = bpy.data.objects.new('r_lamp_light', sl); S.collection.objects.link(so); so.location = shade_c + aim * 0.9
     so.rotation_euler = aim.to_track_quat('-Z', 'Y').to_euler()
     fill = bpy.data.lights.new('r_fill', 'AREA'); fill.energy = 1400; fill.color = (0.70, 0.62, 0.80); fill.size = 10.0   # the dusk through the back window: a soft lavender fill

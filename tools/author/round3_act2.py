@@ -271,10 +271,19 @@ if __import__("os").environ.get("CR_A", "@stream.stream:end+0.3") == "@stream.wo
 # the climb is less front-loaded (height exponent 2.4, travel 2.0). Measured on the ground-grid flow proxy: peak 9.9 per frame (was 13.9),
 # nearest building 66 m (round 11: 20 m); stills every 0.4 s show no building near the lens and the stream in or at the edge of the frame
 # throughout. The CR_* environment knobs exist only to measure variants; the defaults are the decision.
+# round 15 (r14 review B1: peak image motion was still 10.8 per frame at 65.4 s and above 6 for 3.3 s; the hands caption drifted 206 px while
+# read). The move now has the whole of 'one stream, many kinds of work' and 'If machines ... reach of our minds': it starts on 'language'
+# (2 s after the fly-in lands, at walking pace) and lands on 'minds'; its speed is a plain parabola (beta 1 / 1) instead of the steeper
+# bell, because most of the image motion is the 40-degree turn, which follows the same curve. Ground-grid flow proxy (/tmp/flow.py):
+# peak 6.0 per frame (round 14: 10.3), one hump, nearest building 39 m. Holding the look-at point on the ground (CR_TY=1) and a nearer
+# wide frame (CR_WK) measured worse or no better, so both stay off. Both S17 captions are now fixed to the screen (below), so nothing
+# read moves while the city turns under it.
 import os as _os
-_A = _os.environ.get("CR_A", "@stream.stream:end+0.3"); _B = _os.environ.get("CR_B", "@minds.reach-0.1")
-_al, _be = float(_os.environ.get("CR_AL", "2")), float(_os.environ.get("CR_BE", "2"))
-_eh, _ex = float(_os.environ.get("CR_QH", "2.4")), float(_os.environ.get("CR_QX", "2.0")); _TG = _os.environ.get("CR_TG", "old")
+_A = _os.environ.get("CR_A", "@stream.language"); _B = _os.environ.get("CR_B", "@minds.minds")
+_al, _be = float(_os.environ.get("CR_AL", "1")), float(_os.environ.get("CR_BE", "1"))
+_eh, _ex = float(_os.environ.get("CR_QH", "2.4")), float(_os.environ.get("CR_QX", "2.0")); _TG = _os.environ.get("CR_TG", "old"); _TY = _os.environ.get("CR_TY", "0") == "1"
+_WK = float(_os.environ.get("CR_WK", "1"))
+if _WK != 1: WIDEp = [CUp[i] + (WIDEp[i] - CUp[i])*_WK for i in range(3)]
 _ta, _tb = camsim.resolve(_A), camsim.resolve(_B); _m = int(round((_tb - _ta)*15))
 if _A != "@stream.work:end+0.2": key(pos, _A, CUp, "sine"); key(tgt, _A, CUt, "sine")
 _N = 2000; _v = [((i + 0.5)/_N)**_al*(1 - (i + 0.5)/_N)**_be for i in range(_N)]; _cum = [0.0]
@@ -291,6 +300,7 @@ for _k in range(1, _m + 1):
     else:
         _dir = [(math.sin((1-_u)*_w)*_d0[i] + math.sin(_u*_w)*_d1[i])/math.sin(_w) for i in range(3)]
         _g = add(_p, mul(_dir, 500 + (dist(WIDEp, WIDEt) - 500)*_qx))
+        if _TY: _g[1] = CUt[1] + (WIDEt[1] - CUt[1])*_u   # round 15 (r14 review B1 fix 1): the look-at point stays on the ground while the camera climbs
     key(pos, _lbl, _p if _k < _m else WIDEp, "linear")
     key(tgt, _lbl, _g if _k < _m else WIDEt, "linear")
 key(pos, "@minds.minds:end+0.3", WIDEp, "linear"); key(tgt, "@minds.minds:end+0.3", WIDEt, "linear")
@@ -358,5 +368,19 @@ kids += [
 ]
 a2 = {"type": "group", "id": "a2", "chapter": "Work", "time": ["@where.So", "@begin:start"], "children": kids,
   "why": "Act 2 words: on the glass, what a person gave (cream) and what the tokens gave back (amber), each written as it is spoken; then only the scales and names the narration says."}
+# round 15 (r14 review B1 fix 3): the two S17 captions stand where their districts land in the wide frame, fixed to the screen, so they
+# hold still while read during the last of the crane (the 3D pin drifted 206 px over 'the strength of our hands')
+def _screenfix(n):
+    if isinstance(n, dict):
+        for k in ('children', 'entities'):
+            for i, c in enumerate(n.get(k, [])):
+                if isinstance(c, dict) and c.get('id') in ('s17-phys', 's17-cog') and c.get('type') == 'pin':
+                    x, y, _z = project(WIDEp, WIDEt, c['at3d']); t = c['pinned'][0]
+                    n[k][i] = {"type": "text", "id": c['id'], "tier": t['tier'], "at": [round(x), round(y)], "text": t['text'], "style": t.get('style', {"align": "center"}),
+                               "backing": ({"fill": t["backing"]} if isinstance(t.get("backing"), str) else t.get("backing")), "in": c["in"], "out": c['out'],
+                               "at_why": "round 15: fixed to the screen at the point where %s stands in the landed wide frame (was a 3D pin that drifted while read, r14 review B1)" % (c['at3d'],),
+                               "why": c['why']}
+                else: _screenfix(c)
+_screenfix(a2)
 json.dump(a2, open(ROOT + 'units/a2.json', 'w'), indent=1, ensure_ascii=False)
 print('speed', SPEED, 'L1', round(L1), 'start', T_START)

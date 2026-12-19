@@ -558,8 +558,8 @@
     "preset": "rise"
    },
    "out": {
-    "at": "@along:end-0.05",
-    "dur": 0.35,
+    "at": "@along:end+0.35",
+    "dur": 0.4,
     "ease": "sine"
    },
    "pinned": [
@@ -581,7 +581,7 @@
     }
    ],
    "why": "S27: what the series gives the viewer, as it is said, over the river near 2017, where the design began",
-   "out_why": "round 14 (r13 review B5: the round 13 fade started 0.3 s before the line ended, so 'how to live alongside it' faded while 'alongside it' was said and was full for only 0.8 s): the fade starts as the last word ends and finishes at the cut (@along:end+0.3), 0.35 s on a sine ease; round 13: the default accelerating exit ease made the round 12 fade read as a cut"
+   "out_why": "round 15 (r14 review B5: the last phrase was at full strength 0.85 s): the phrases hold 0.35 s past the last word and fade over 0.4 s into the cut, now at @along:end+0.75; round 14 (r13 review B5: the round 13 fade started 0.3 s before the line ended, so 'how to live alongside it' faded while 'alongside it' was said and was full for only 0.8 s): the fade starts as the last word ends and finishes at the cut (@along:end+0.3), 0.35 s on a sine ease; round 13: the default accelerating exit ease made the round 12 fade read as a cut"
   },
   {
    "type": "pin",
@@ -597,8 +597,8 @@
     "preset": "rise"
    },
    "out": {
-    "at": "@along:end-0.05",
-    "dur": 0.35,
+    "at": "@along:end+0.35",
+    "dur": 0.4,
     "ease": "sine"
    },
    "pinned": [
@@ -620,7 +620,7 @@
     }
    ],
    "why": "S27: the second part, under the river in its middle years (writing, conversation)",
-   "out_why": "round 14 (r13 review B5: the round 13 fade started 0.3 s before the line ended, so 'how to live alongside it' faded while 'alongside it' was said and was full for only 0.8 s): the fade starts as the last word ends and finishes at the cut (@along:end+0.3), 0.35 s on a sine ease; round 13: the default accelerating exit ease made the round 12 fade read as a cut"
+   "out_why": "round 15 (r14 review B5: the last phrase was at full strength 0.85 s): the phrases hold 0.35 s past the last word and fade over 0.4 s into the cut, now at @along:end+0.75; round 14 (r13 review B5: the round 13 fade started 0.3 s before the line ended, so 'how to live alongside it' faded while 'alongside it' was said and was full for only 0.8 s): the fade starts as the last word ends and finishes at the cut (@along:end+0.3), 0.35 s on a sine ease; round 13: the default accelerating exit ease made the round 12 fade read as a cut"
   },
   {
    "type": "pin",
@@ -631,13 +631,13 @@
     0.0
    ],
    "in": {
-    "at": "@along.how#3",
+    "at": "@along.and",
     "dur": "std",
     "preset": "rise"
    },
    "out": {
-    "at": "@along:end-0.05",
-    "dur": 0.35,
+    "at": "@along:end+0.35",
+    "dur": 0.4,
     "ease": "sine"
    },
    "pinned": [
@@ -659,7 +659,7 @@
     }
    ],
    "why": "S27: the third part, over the river near today, as the city's rooms brighten",
-   "out_why": "round 14 (r13 review B5: the round 13 fade started 0.3 s before the line ended, so 'how to live alongside it' faded while 'alongside it' was said and was full for only 0.8 s): the fade starts as the last word ends and finishes at the cut (@along:end+0.3), 0.35 s on a sine ease; round 13: the default accelerating exit ease made the round 12 fade read as a cut"
+   "out_why": "round 15 (r14 review B5: the last phrase was at full strength 0.85 s): the phrases hold 0.35 s past the last word and fade over 0.4 s into the cut, now at @along:end+0.75; round 14 (r13 review B5: the round 13 fade started 0.3 s before the line ended, so 'how to live alongside it' faded while 'alongside it' was said and was full for only 0.8 s): the fade starts as the last word ends and finishes at the cut (@along:end+0.3), 0.35 s on a sine ease; round 13: the default accelerating exit ease made the round 12 fade read as a cut"
   },
   {
    "type": "text",

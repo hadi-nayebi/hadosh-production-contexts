@@ -148,8 +148,8 @@ rpaths0, rpaths1 = river_paths(False), river_paths(True)
 RSPEED = 60.0
 T0 = round(plen(rpaths0[0]['points'])/RSPEED, 2)
 river = {"id": "river", "count": RIVER_N, "color": "#f2a64a", "hot": "#ffcf7a", "size": 0.5, "streak": 0.12, "maxStreak": 4, "t0": round(LT['begin']['start'] - 30.0, 2),
-  "gain": [[0, 0], [CUT3, 0], ["@minds:end+0.851", 0.4, "hold"]],
-  "gain_why": "round 13 (r12 review B2: the river faded up from 0 after the cut, so the first street frame had no stream and the cut from the city's amber stream was unmatched): the river is at full strength on the first frame after the cut, so the stream is the element the two shots share",
+  "gain": [[0, 0], [CUT3, 0], ["@minds:end+0.851", 0.85, "hold"], ["@begin.begin:end", 0.4, "sine"]],
+  "gain_why": "round 15 (r14 review B2: the aerial stream is a dense bright ribbon and the street river came in at 0.4 as a thin dotted arc, so the stream changed form across the cut): the river opens at 0.85, as dense as the stream it continues, and settles to 0.4 over 'How did it begin?'; round 13 (r12 review B2: the river faded up from 0 after the cut, so the first street frame had no stream and the cut from the city's amber stream was unmatched): the river is at full strength on the first frame after the cut, so the stream is the element the two shots share",
   "near": [[0, [3, 8]]], "near_why": "the camera flies low over the river: motes within 3-8 m fade so none smears across the lens",
   "start": {"kind": "ball", "center": [X17, RIVER_Y, 0], "radius": 1, "alpha": 0},
   "phases": [
@@ -440,6 +440,15 @@ _t3 = camsim.resolve(CUT3)
 # it enters the minds district in act 2's last frame (1421, 617, measured on the round 8 still at 71.58 s; it lies on the line to the
 # sunflower centre, which projects to 1506, 616). The eye stays put through the cut, and the descent then slides the paper to the centre.
 _sx, _sy = 1421.0, 617.0
+# round 15 (r14 review B2: after the round 14 crane the aerial's stream comes down into the city at about (980, 890), and the street's river
+# rises from the bottom at about (1176, 1005), so across the cut the stream jumped 10% of the width): the first street frame is aimed 196 px
+# left and 115 px up of the round 8 point, so the river's near arc takes the aerial stream's foot; measured on the r15 stills at 71.55 and 71.70 s
+_sx, _sy = _sx - 196.0, _sy - 115.0
+# round 15 (r13 review B4: "the room is never established"; the page filled the frame for 36 s): the descent now lands just inside the
+# window, 8.8 m from the paper (the page then spans 39% of the frame width), so the study is seen whole as the paper's title is read:
+# the desk, the lamp, the books, the shelves and the window onto the old town (tools/blender/room2017.py); it drifts 0.3 m nearer
+# while 'People had long hoped' begins, and glides in to the reading distance only as the hope is written on the page
+IN_T = [PX, PAPER[1] + 0.25, PL_Z + 8.8]
 key(pos, CUT3, R3, "hold"); key(tgt, CUT3, _aim(R3, PAPER, _sx, _sy), "hold")
 key(pos, "@begin.Need:end", IN_T, "glide", "dolly", r3(PAPER))
 _a, _b = camsim.resolve(CUT3), camsim.resolve("@begin.Need:end")
@@ -449,7 +458,7 @@ for _i in range(1, _N3):
     _t = _a + (_b - _a)*_i/_N3; _e = camsim.EASE['glide'](_i/_N3)
     key(tgt, round(_t, 3), _aim(_Pd(_t, lambda _x: PAPER), PAPER, _sx + (960 - _sx)*_e, _sy + (540 - _sy)*_e), "linear")
 key(tgt, "@begin.Need:end", PAPER, "linear")
-key(pos, "@hope.People", add(IN_T, [0, 0, -0.25]), "sine"); key(tgt, "@hope.People", PAPER, "sine")
+key(pos, "@hope.hoped", add(IN_T, [0, 0, -0.3]), "sine"); key(tgt, "@hope.hoped", PAPER, "sine")
 # reading the pages: one slow eased move per idea. Each page is read from 6.0 m with the writing line a little below the frame's centre,
 # and the camera eases 0.3-0.4 m closer while the idea is said, so the frame is never frozen and the move ends as the idea does.
 # round 8 (r7 review B1: 98-104 s read as a freeze; 0.4 m of push over 6 s is not seen): the camera reads each idea the way an eye reads

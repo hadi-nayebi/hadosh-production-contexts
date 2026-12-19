@@ -1270,7 +1270,7 @@
     "linear"
    ],
    [
-    "@stream.stream:end+0.3",
+    "@stream.language",
     [
      1020.0,
      100.0,
@@ -1279,430 +1279,574 @@
     "sine"
    ],
    [
-    "@stream.stream:end+0.366",
+    "@stream.language+0.067",
     [
      1020.0,
-     100.0,
+     100.05,
      6.0
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+0.433",
+    "@stream.language+0.133",
     [
      1020.0,
-     100.02,
+     100.19,
      6.0
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+0.499",
+    "@stream.language+0.200",
     [
      1020.0,
-     100.07,
+     100.43,
      6.0
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+0.566",
+    "@stream.language+0.267",
     [
      1020.0,
-     100.18,
+     100.75,
      6.0
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+0.632",
-    [
-     1020.0,
-     100.34,
-     6.0
-    ],
-    "linear"
-   ],
-   [
-    "@stream.stream:end+0.698",
-    [
-     1020.0,
-     100.59,
-     6.0
-    ],
-    "linear"
-   ],
-   [
-    "@stream.stream:end+0.765",
-    [
-     1020.0,
-     100.92,
-     6.0
-    ],
-    "linear"
-   ],
-   [
-    "@stream.stream:end+0.831",
+    "@stream.language+0.334",
     [
      1020.01,
-     101.35,
+     101.18,
      6.01
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+0.897",
+    "@stream.language+0.400",
     [
      1020.01,
-     101.9,
+     101.7,
      6.02
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+0.964",
+    "@stream.language+0.467",
     [
-     1020.03,
-     102.54,
-     6.04
+     1020.02,
+     102.28,
+     6.03
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.030",
+    "@stream.language+0.534",
     [
      1020.04,
-     103.33,
-     6.06
+     102.98,
+     6.05
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.097",
+    "@stream.language+0.600",
     [
-     1020.07,
-     104.27,
-     6.1
+     1020.06,
+     103.78,
+     6.08
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.163",
+    "@stream.language+0.667",
     [
-     1020.11,
-     105.36,
-     6.16
+     1020.08,
+     104.61,
+     6.12
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.229",
+    "@stream.language+0.734",
+    [
+     1020.12,
+     105.58,
+     6.17
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+0.800",
     [
      1020.17,
-     106.61,
+     106.65,
      6.24
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.296",
+    "@stream.language+0.867",
     [
-     1020.25,
-     107.95,
-     6.35
+     1020.23,
+     107.73,
+     6.33
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.362",
+    "@stream.language+0.934",
     [
-     1020.35,
-     109.53,
-     6.49
+     1020.31,
+     108.97,
+     6.44
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.429",
+    "@stream.language+1.001",
     [
-     1020.49,
-     111.29,
-     6.69
+     1020.4,
+     110.21,
+     6.56
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.495",
+    "@stream.language+1.067",
     [
-     1020.67,
-     113.23,
-     6.94
+     1020.52,
+     111.62,
+     6.73
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.561",
+    "@stream.language+1.134",
     [
-     1020.89,
-     115.36,
-     7.25
+     1020.65,
+     113.11,
+     6.92
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.628",
+    "@stream.language+1.201",
     [
-     1021.17,
-     117.68,
-     7.65
+     1020.81,
+     114.6,
+     7.14
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.694",
+    "@stream.language+1.267",
     [
-     1021.51,
-     120.21,
-     8.13
+     1020.99,
+     116.26,
+     7.4
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.760",
+    "@stream.language+1.334",
     [
-     1021.91,
-     122.8,
-     8.69
+     1021.2,
+     117.9,
+     7.69
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.827",
+    "@stream.language+1.401",
     [
-     1022.41,
-     125.72,
-     9.39
+     1021.45,
+     119.73,
+     8.03
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.893",
+    "@stream.language+1.467",
     [
-     1023.0,
-     128.84,
-     10.22
+     1021.73,
+     121.64,
+     8.43
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.960",
+    "@stream.language+1.534",
     [
-     1023.7,
-     132.18,
-     11.2
+     1022.03,
+     123.51,
+     8.85
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.026",
+    "@stream.language+1.601",
     [
-     1024.51,
-     135.71,
-     12.34
+     1022.38,
+     125.58,
+     9.36
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.092",
+    "@stream.language+1.668",
     [
-     1025.4,
-     139.27,
-     13.6
+     1022.78,
+     127.74,
+     9.92
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.159",
+    "@stream.language+1.734",
     [
-     1026.47,
-     143.2,
-     15.11
+     1023.2,
+     129.83,
+     10.5
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.225",
+    "@stream.language+1.801",
     [
-     1027.69,
-     147.32,
-     16.82
+     1023.69,
+     132.14,
+     11.19
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.292",
+    "@stream.language+1.868",
     [
-     1029.07,
-     151.63,
-     18.77
+     1024.23,
+     134.53,
+     11.95
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.358",
+    "@stream.language+1.934",
     [
-     1030.63,
-     156.12,
-     20.95
+     1024.78,
+     136.83,
+     12.73
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.424",
+    "@stream.language+2.001",
     [
-     1032.36,
-     160.78,
-     23.4
+     1025.42,
+     139.36,
+     13.63
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.491",
+    "@stream.language+2.068",
     [
-     1034.29,
-     165.6,
-     26.11
+     1026.08,
+     141.8,
+     14.55
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.557",
+    "@stream.language+2.134",
     [
-     1036.32,
-     170.33,
-     28.96
+     1026.84,
+     144.47,
+     15.62
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.623",
+    "@stream.language+2.201",
     [
-     1038.65,
-     175.42,
-     32.25
+     1027.65,
+     147.2,
+     16.77
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.690",
+    "@stream.language+2.268",
     [
-     1041.21,
-     180.62,
-     35.84
+     1028.48,
+     149.83,
+     17.93
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.756",
+    "@stream.language+2.335",
     [
-     1043.99,
-     185.91,
-     39.76
+     1029.43,
+     152.69,
+     19.27
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.823",
+    "@stream.language+2.401",
     [
-     1047.0,
-     191.28,
-     44.0
+     1030.38,
+     155.42,
+     20.6
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.889",
+    "@stream.language+2.468",
     [
-     1050.1,
-     196.45,
-     48.35
+     1031.46,
+     158.4,
+     22.12
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.955",
+    "@stream.language+2.535",
     [
-     1053.58,
-     201.9,
-     53.26
+     1032.61,
+     161.43,
+     23.75
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+3.022",
+    "@stream.language+2.601",
     [
-     1057.31,
-     207.36,
-     58.51
+     1033.76,
+     164.31,
+     25.36
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+3.088",
+    "@stream.language+2.668",
     [
-     1061.29,
-     212.81,
-     64.11
+     1035.06,
+     167.44,
+     27.19
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+3.155",
+    "@stream.language+2.735",
     [
-     1065.52,
-     218.22,
-     70.05
+     1036.44,
+     170.6,
+     29.13
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+3.221",
+    "@stream.language+2.802",
     [
-     1069.99,
-     223.56,
-     76.35
+     1037.81,
+     173.61,
+     31.06
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+3.287",
+    "@stream.language+2.868",
     [
-     1074.71,
-     228.82,
-     82.98
+     1039.34,
+     176.85,
+     33.22
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+3.354",
+    "@stream.language+2.935",
     [
-     1079.42,
-     233.73,
-     89.61
+     1040.96,
+     180.13,
+     35.49
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+3.420",
+    "@stream.language+3.002",
     [
-     1084.6,
-     238.75,
-     96.9
+     1042.55,
+     183.22,
+     37.73
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+3.486",
+    "@stream.language+3.068",
+    [
+     1044.33,
+     186.54,
+     40.24
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+3.135",
+    [
+     1046.08,
+     189.68,
+     42.7
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+3.202",
+    [
+     1048.03,
+     193.03,
+     45.44
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+3.268",
+    [
+     1050.07,
+     196.4,
+     48.31
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+3.335",
+    [
+     1052.06,
+     199.56,
+     51.11
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+3.402",
+    [
+     1054.27,
+     202.93,
+     54.22
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+3.469",
+    [
+     1056.42,
+     206.09,
+     57.25
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+3.535",
+    [
+     1058.8,
+     209.44,
+     60.6
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+3.602",
+    [
+     1061.28,
+     212.79,
+     64.08
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+3.669",
+    [
+     1063.68,
+     215.9,
+     67.46
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+3.735",
+    [
+     1066.32,
+     219.2,
+     71.18
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+3.802",
+    [
+     1069.06,
+     222.47,
+     75.03
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+3.869",
+    [
+     1071.7,
+     225.51,
+     78.75
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+3.935",
+    [
+     1074.61,
+     228.71,
+     82.84
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+4.002",
+    [
+     1077.6,
+     231.87,
+     87.05
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+4.069",
+    [
+     1080.48,
+     234.79,
+     91.11
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+4.136",
+    [
+     1083.64,
+     237.85,
+     95.56
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+4.202",
+    [
+     1086.68,
+     240.67,
+     99.83
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+4.269",
     [
      1090.0,
      243.63,
@@ -1711,430 +1855,574 @@
     "linear"
    ],
    [
-    "@stream.stream:end+3.553",
+    "@stream.language+4.336",
     [
-     1095.62,
-     248.33,
-     112.41
+     1093.4,
+     246.51,
+     109.28
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+3.619",
+    "@stream.language+4.402",
     [
-     1101.45,
-     252.85,
-     120.6
+     1096.66,
+     249.16,
+     113.87
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+3.686",
+    "@stream.language+4.469",
     [
-     1107.17,
-     256.96,
-     128.67
+     1100.21,
+     251.92,
+     118.87
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+3.752",
+    "@stream.language+4.536",
     [
-     1113.37,
-     261.07,
-     137.38
+     1103.61,
+     254.44,
+     123.65
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+3.818",
+    "@stream.language+4.603",
     [
-     1119.73,
-     264.96,
-     146.33
+     1107.3,
+     257.05,
+     128.85
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+3.885",
+    "@stream.language+4.669",
     [
-     1126.24,
-     268.62,
-     155.49
+     1111.07,
+     259.59,
+     134.14
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+3.951",
+    "@stream.language+4.736",
     [
-     1132.88,
-     272.04,
-     164.84
+     1114.66,
+     261.89,
+     139.19
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.018",
+    "@stream.language+4.803",
     [
-     1139.64,
-     275.22,
-     174.35
+     1118.55,
+     264.27,
+     144.67
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.084",
+    "@stream.language+4.869",
     [
-     1146.5,
-     278.16,
-     184.0
+     1122.5,
+     266.56,
+     150.24
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.150",
+    "@stream.language+4.936",
     [
-     1153.1,
-     280.74,
-     193.28
+     1126.27,
+     268.63,
+     155.53
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.217",
+    "@stream.language+5.003",
     [
-     1160.08,
-     283.21,
-     203.11
+     1130.33,
+     270.76,
+     161.25
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.283",
+    "@stream.language+5.069",
     [
-     1167.09,
-     285.47,
-     212.98
+     1134.45,
+     272.8,
+     167.05
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.350",
+    "@stream.language+5.136",
     [
-     1174.12,
-     287.5,
-     222.86
+     1138.36,
+     274.64,
+     172.55
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.416",
+    "@stream.language+5.203",
     [
-     1181.13,
-     289.32,
-     232.73
+     1142.57,
+     276.51,
+     178.47
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.482",
+    "@stream.language+5.270",
     [
-     1187.77,
-     290.86,
-     242.08
+     1146.56,
+     278.18,
+     184.08
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.549",
+    "@stream.language+5.336",
     [
-     1194.69,
-     292.3,
-     251.82
+     1150.84,
+     279.88,
+     190.12
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.615",
+    "@stream.language+5.403",
     [
-     1201.53,
-     293.57,
-     261.44
+     1155.17,
+     281.5,
+     196.2
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.681",
+    "@stream.language+5.470",
     [
-     1208.27,
-     294.67,
-     270.92
+     1159.25,
+     282.93,
+     201.94
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.748",
+    "@stream.language+5.536",
     [
-     1214.88,
-     295.62,
-     280.22
+     1163.62,
+     284.38,
+     208.1
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.814",
+    "@stream.language+5.603",
     [
-     1221.34,
-     296.44,
-     289.31
+     1167.75,
+     285.66,
+     213.9
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.881",
+    "@stream.language+5.670",
     [
-     1227.63,
-     297.13,
-     298.17
+     1172.16,
+     286.95,
+     220.11
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.947",
+    "@stream.language+5.736",
     [
-     1233.45,
-     297.69,
-     306.35
+     1176.59,
+     288.16,
+     226.34
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.013",
+    "@stream.language+5.803",
     [
-     1239.35,
-     298.17,
-     314.66
+     1180.74,
+     289.22,
+     232.19
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.080",
+    "@stream.language+5.870",
     [
-     1245.03,
-     298.58,
-     322.65
+     1185.18,
+     290.28,
+     238.43
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.146",
+    "@stream.language+5.937",
     [
-     1250.47,
-     298.91,
-     330.3
+     1189.61,
+     291.26,
+     244.67
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.213",
+    "@stream.language+6.003",
     [
-     1255.65,
-     299.17,
-     337.59
+     1193.76,
+     292.12,
+     250.51
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.279",
+    "@stream.language+6.070",
     [
-     1260.33,
-     299.37,
-     344.17
+     1198.18,
+     292.97,
+     256.72
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.345",
+    "@stream.language+6.137",
     [
-     1264.96,
-     299.54,
-     350.7
+     1202.57,
+     293.75,
+     262.91
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.412",
+    "@stream.language+6.203",
     [
-     1269.31,
-     299.67,
-     356.81
+     1206.67,
+     294.42,
+     268.68
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.478",
+    "@stream.language+6.270",
     [
-     1273.36,
+     1211.02,
+     295.08,
+     274.79
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+6.337",
+    [
+     1215.06,
+     295.65,
+     280.48
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+6.403",
+    [
+     1219.34,
+     296.19,
+     286.49
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+6.470",
+    [
+     1223.56,
+     296.69,
+     292.44
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+6.537",
+    [
+     1227.48,
+     297.11,
+     297.96
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+6.604",
+    [
+     1231.61,
+     297.52,
+     303.76
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+6.670",
+    [
+     1235.42,
+     297.86,
+     309.12
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+6.737",
+    [
+     1239.41,
+     298.18,
+     314.75
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+6.804",
+    [
+     1243.34,
+     298.46,
+     320.27
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+6.870",
+    [
+     1246.94,
+     298.7,
+     325.34
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+6.937",
+    [
+     1250.7,
+     298.92,
+     330.63
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+7.004",
+    [
+     1254.37,
+     299.11,
+     335.8
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+7.071",
+    [
+     1257.73,
+     299.27,
+     340.52
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+7.137",
+    [
+     1261.2,
+     299.41,
+     345.4
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+7.204",
+    [
+     1264.57,
+     299.53,
+     350.14
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+7.271",
+    [
+     1267.61,
+     299.62,
+     354.43
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+7.337",
+    [
+     1270.75,
+     299.71,
+     358.84
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+7.404",
+    [
+     1273.57,
      299.77,
-     362.51
+     362.81
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.544",
+    "@stream.language+7.471",
     [
-     1277.1,
-     299.84,
-     367.77
+     1276.45,
+     299.83,
+     366.87
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.611",
+    "@stream.language+7.537",
     [
-     1280.53,
-     299.89,
-     372.6
+     1279.2,
+     299.87,
+     370.73
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.677",
+    "@stream.language+7.604",
     [
-     1283.65,
+     1281.64,
+     299.91,
+     374.16
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+7.671",
+    [
+     1284.1,
      299.93,
-     376.99
+     377.62
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.744",
+    "@stream.language+7.738",
     [
-     1286.34,
+     1286.26,
      299.95,
-     380.77
+     380.66
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.810",
+    "@stream.language+7.804",
     [
-     1288.86,
+     1288.41,
      299.97,
-     384.32
+     383.69
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.876",
+    "@stream.language+7.871",
     [
-     1291.08,
+     1290.39,
      299.98,
-     387.45
+     386.48
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.943",
+    "@stream.language+7.938",
     [
-     1293.02,
+     1292.1,
      299.99,
-     390.17
+     388.88
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+6.009",
+    "@stream.language+8.004",
     [
-     1294.67,
-     300.0,
-     392.5
+     1293.75,
+     299.99,
+     391.2
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+6.076",
+    "@stream.language+8.071",
     [
-     1295.99,
+     1295.21,
      300.0,
-     394.36
+     393.26
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+6.142",
+    "@stream.language+8.138",
     [
-     1297.14,
+     1296.42,
      300.0,
-     395.98
+     394.96
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+6.208",
+    "@stream.language+8.204",
     [
-     1298.06,
+     1297.52,
      300.0,
-     397.27
+     396.51
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+6.275",
+    "@stream.language+8.271",
     [
-     1298.76,
+     1298.42,
      300.0,
-     398.25
+     397.78
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+6.341",
+    "@stream.language+8.338",
     [
-     1299.27,
+     1299.09,
      300.0,
-     398.98
+     398.72
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+6.407",
+    "@stream.language+8.405",
     [
-     1299.62,
+     1299.6,
      300.0,
-     399.47
+     399.44
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+6.474",
+    "@stream.language+8.471",
     [
-     1299.84,
+     1299.89,
      300.0,
-     399.78
+     399.85
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+6.540",
-    [
-     1299.95,
-     300.0,
-     399.93
-    ],
-    "linear"
-   ],
-   [
-    "@stream.stream:end+6.607",
-    [
-     1299.99,
-     300.0,
-     399.99
-    ],
-    "linear"
-   ],
-   [
-    "@stream.stream:end+6.673",
+    "@stream.language+8.538",
     [
      1300.0,
      300.0,
@@ -2164,8 +2452,8 @@
     "@begin.Need:end",
     [
      -299.66,
-     5.87,
-     -22.5
+     5.97,
+     -20.7
     ],
     "glide",
     "dolly",
@@ -2176,11 +2464,11 @@
     ]
    ],
    [
-    "@hope.People",
+    "@hope.hoped",
     [
      -299.66,
-     5.87,
-     -22.75
+     5.97,
+     -21.0
     ],
     "sine"
    ],
@@ -2409,7 +2697,7 @@
     "dolly"
    ],
    [
-    "@along:end+0.25",
+    "@along:end+0.7",
     [
      406.0,
      913.34,
@@ -2418,7 +2706,7 @@
     "sine"
    ],
    [
-    "@along:end+0.3",
+    "@along:end+0.75",
     [
      879.73,
      351.26,
@@ -3694,7 +3982,7 @@
     "linear"
    ],
    [
-    "@stream.stream:end+0.3",
+    "@stream.language",
     [
      536.98,
      -12.48,
@@ -3703,430 +3991,574 @@
     "sine"
    ],
    [
-    "@stream.stream:end+0.366",
-    [
-     536.98,
-     -12.48,
-     69.59
-    ],
-    "linear"
-   ],
-   [
-    "@stream.stream:end+0.433",
-    [
-     536.98,
-     -12.46,
-     69.56
-    ],
-    "linear"
-   ],
-   [
-    "@stream.stream:end+0.499",
+    "@stream.language+0.067",
     [
      536.97,
-     -12.41,
-     69.48
+     -12.43,
+     69.52
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+0.566",
+    "@stream.language+0.133",
     [
      536.95,
-     -12.31,
-     69.33
+     -12.3,
+     69.32
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+0.632",
+    "@stream.language+0.200",
     [
-     536.92,
-     -12.15,
-     69.09
+     536.9,
+     -12.07,
+     68.97
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+0.698",
+    "@stream.language+0.267",
     [
-     536.87,
-     -11.92,
-     68.74
+     536.84,
+     -11.76,
+     68.51
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+0.765",
+    "@stream.language+0.334",
     [
-     536.81,
-     -11.6,
-     68.27
+     536.76,
+     -11.35,
+     67.9
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+0.831",
+    "@stream.language+0.400",
     [
-     536.72,
-     -11.18,
-     67.65
+     536.65,
+     -10.86,
+     67.16
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+0.897",
+    "@stream.language+0.467",
     [
-     536.6,
-     -10.66,
-     66.87
+     536.52,
+     -10.31,
+     66.35
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+0.964",
+    "@stream.language+0.534",
     [
-     536.46,
-     -10.06,
-     65.98
+     536.36,
+     -9.64,
+     65.36
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.030",
+    "@stream.language+0.600",
     [
-     536.27,
-     -9.31,
-     64.87
+     536.16,
+     -8.89,
+     64.26
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.097",
+    "@stream.language+0.667",
     [
-     536.03,
-     -8.43,
-     63.59
+     535.94,
+     -8.12,
+     63.13
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.163",
+    "@stream.language+0.734",
     [
-     535.74,
-     -7.41,
-     62.11
+     535.67,
+     -7.21,
+     61.82
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.229",
+    "@stream.language+0.800",
     [
-     535.37,
-     -6.26,
-     60.45
+     535.36,
+     -6.23,
+     60.4
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.296",
+    "@stream.language+0.867",
     [
-     534.94,
-     -5.03,
-     58.7
+     535.02,
+     -5.24,
+     58.99
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.362",
+    "@stream.language+0.934",
     [
-     534.4,
-     -3.6,
-     56.68
+     534.6,
+     -4.11,
+     57.39
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.429",
+    "@stream.language+1.001",
     [
-     533.75,
-     -2.02,
-     54.47
+     534.15,
+     -2.99,
+     55.82
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.495",
+    "@stream.language+1.067",
     [
-     532.96,
-     -0.3,
-     52.09
+     533.62,
+     -1.73,
+     54.06
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.561",
+    "@stream.language+1.134",
     [
-     532.02,
-     1.57,
-     49.54
+     533.01,
+     -0.4,
+     52.23
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.628",
+    "@stream.language+1.201",
     [
-     530.92,
-     3.58,
-     46.83
+     532.37,
+     0.9,
+     50.45
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.694",
+    "@stream.language+1.267",
     [
-     529.62,
-     5.73,
-     43.97
+     531.61,
+     2.35,
+     48.48
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.760",
+    "@stream.language+1.334",
     [
-     528.17,
-     7.9,
-     41.1
+     530.81,
+     3.76,
+     46.59
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.827",
+    "@stream.language+1.401",
     [
-     526.42,
-     10.3,
-     37.96
+     529.87,
+     5.32,
+     44.51
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.893",
+    "@stream.language+1.467",
     [
-     524.39,
-     12.83,
-     34.68
+     528.83,
+     6.93,
+     42.37
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+1.960",
+    "@stream.language+1.534",
     [
-     522.07,
-     15.47,
-     31.28
+     527.76,
+     8.49,
+     40.33
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.026",
+    "@stream.language+1.601",
     [
-     519.43,
-     18.21,
-     27.76
+     526.5,
+     10.19,
+     38.1
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.092",
+    "@stream.language+1.668",
     [
-     516.58,
-     20.91,
-     24.31
+     525.13,
+     11.94,
+     35.83
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.159",
+    "@stream.language+1.734",
     [
-     513.22,
-     23.82,
-     20.56
+     523.72,
+     13.62,
+     33.66
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.225",
+    "@stream.language+1.801",
     [
-     509.46,
-     26.8,
-     16.71
+     522.1,
+     15.44,
+     31.32
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.292",
+    "@stream.language+1.868",
     [
-     505.26,
-     29.83,
-     12.74
+     520.34,
+     17.3,
+     28.93
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.358",
+    "@stream.language+1.934",
     [
-     500.6,
-     32.89,
-     8.64
+     518.55,
+     19.07,
+     26.67
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.424",
+    "@stream.language+2.001",
     [
-     495.47,
-     35.97,
-     4.41
+     516.51,
+     20.98,
+     24.22
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.491",
+    "@stream.language+2.068",
     [
-     489.83,
-     39.04,
-     0.04
+     514.44,
+     22.8,
+     21.89
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.557",
+    "@stream.language+2.134",
     [
-     483.98,
-     41.95,
-     -4.27
+     512.09,
+     24.75,
+     19.37
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.623",
+    "@stream.language+2.201",
     [
-     477.32,
-     44.97,
-     -8.97
+     509.57,
+     26.72,
+     16.82
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.690",
+    "@stream.language+2.268",
     [
-     470.11,
-     47.92,
-     -13.87
+     507.05,
+     28.57,
+     14.39
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.756",
+    "@stream.language+2.335",
     [
-     462.35,
-     50.78,
-     -18.99
+     504.19,
+     30.56,
+     11.77
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.823",
+    "@stream.language+2.401",
     [
-     454.04,
-     53.54,
-     -24.36
+     501.35,
+     32.42,
+     9.28
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.889",
+    "@stream.language+2.468",
     [
-     445.6,
-     56.04,
-     -29.73
+     498.13,
+     34.4,
+     6.58
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+2.955",
+    "@stream.language+2.535",
     [
-     436.21,
-     58.53,
-     -35.67
+     494.74,
+     36.38,
+     3.83
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+3.022",
+    "@stream.language+2.601",
     [
-     426.28,
-     60.84,
-     -41.94
+     491.37,
+     38.23,
+     1.21
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+3.088",
+    "@stream.language+2.668",
     [
-     415.82,
-     62.96,
-     -48.59
+     487.6,
+     40.19,
+     -1.63
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+3.155",
+    "@stream.language+2.735",
     [
-     404.86,
-     64.86,
-     -55.63
+     483.63,
+     42.12,
+     -4.52
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+3.221",
+    "@stream.language+2.802",
     [
-     393.42,
-     66.54,
-     -63.1
+     479.73,
+     43.91,
+     -7.29
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+3.287",
+    "@stream.language+2.868",
     [
-     381.52,
-     67.97,
-     -71.04
+     475.37,
+     45.8,
+     -10.31
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+3.354",
+    "@stream.language+2.935",
     [
-     369.81,
-     69.09,
-     -79.05
+     470.81,
+     47.65,
+     -13.4
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+3.420",
+    "@stream.language+3.002",
     [
-     357.14,
-     70.0,
-     -87.96
+     466.35,
+     49.34,
+     -16.37
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+3.486",
+    "@stream.language+3.068",
+    [
+     461.4,
+     51.11,
+     -19.61
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+3.135",
+    [
+     456.57,
+     52.73,
+     -22.74
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+3.202",
+    [
+     451.23,
+     54.41,
+     -26.16
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+3.268",
+    [
+     445.68,
+     56.02,
+     -29.68
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+3.335",
+    [
+     440.3,
+     57.48,
+     -33.09
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+3.402",
+    [
+     434.38,
+     58.98,
+     -36.83
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+3.469",
+    [
+     428.64,
+     60.32,
+     -40.45
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+3.535",
+    [
+     422.35,
+     61.67,
+     -44.43
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+3.602",
+    [
+     415.86,
+     62.95,
+     -48.56
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+3.669",
+    [
+     409.62,
+     64.07,
+     -52.56
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+3.735",
+    [
+     402.79,
+     65.19,
+     -56.97
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+3.802",
+    [
+     395.79,
+     66.22,
+     -61.54
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+3.869",
+    [
+     389.08,
+     67.1,
+     -65.97
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+3.935",
+    [
+     381.77,
+     67.94,
+     -70.87
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+4.002",
+    [
+     374.31,
+     68.69,
+     -75.95
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+4.069",
+    [
+     367.19,
+     69.31,
+     -80.87
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+4.136",
+    [
+     359.46,
+     69.86,
+     -86.31
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+4.202",
+    [
+     352.1,
+     70.29,
+     -91.59
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+4.269",
     [
      344.14,
      70.64,
@@ -4135,430 +4567,574 @@
     "linear"
    ],
    [
-    "@stream.stream:end+3.553",
+    "@stream.language+4.336",
     [
-     330.85,
+     336.07,
+     70.88,
+     -103.44
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+4.402",
+    [
+     328.41,
+     71.02,
+     -109.28
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+4.469",
+    [
+     320.16,
+     71.06,
+     -115.72
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+4.536",
+    [
+     312.35,
      70.99,
-     -107.41
+     -121.95
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+3.619",
+    "@stream.language+4.603",
     [
-     317.31,
-     71.04,
-     -117.98
+     303.96,
+     70.82,
+     -128.81
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+3.686",
+    "@stream.language+4.669",
     [
-     304.24,
-     70.83,
-     -128.58
+     295.5,
+     70.55,
+     -135.89
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+3.752",
+    "@stream.language+4.736",
     [
-     290.39,
-     70.33,
-     -140.27
+     287.54,
+     70.19,
+     -142.73
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+3.818",
+    "@stream.language+4.803",
     [
-     276.45,
-     69.54,
-     -152.53
+     279.01,
+     69.71,
+     -150.24
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+3.885",
+    "@stream.language+4.869",
     [
-     262.48,
-     68.49,
-     -165.37
+     270.45,
+     69.12,
+     -157.97
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+3.951",
+    "@stream.language+4.936",
     [
-     248.54,
-     67.17,
-     -178.75
+     262.42,
+     68.48,
+     -165.42
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.018",
+    "@stream.language+5.003",
     [
-     234.68,
-     65.61,
-     -192.67
+     253.85,
+     67.71,
+     -173.58
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.084",
+    "@stream.language+5.069",
     [
-     220.97,
-     63.83,
-     -207.08
+     245.29,
+     66.83,
+     -181.96
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.150",
+    "@stream.language+5.136",
     [
-     208.08,
-     61.93,
-     -221.24
+     237.29,
+     65.93,
+     -190.0
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.217",
+    "@stream.language+5.203",
     [
-     194.78,
-     59.75,
-     -236.53
+     228.78,
+     64.88,
+     -198.79
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.283",
+    "@stream.language+5.270",
     [
-     181.76,
-     57.4,
-     -252.2
+     220.85,
+     63.81,
+     -207.21
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.350",
+    "@stream.language+5.336",
     [
-     169.08,
-     54.91,
-     -268.19
+     212.44,
+     62.59,
+     -216.38
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.416",
+    "@stream.language+5.403",
     [
-     156.76,
-     52.29,
-     -284.46
+     204.09,
+     61.3,
+     -225.75
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.482",
+    "@stream.language+5.470",
     [
-     145.41,
-     49.71,
-     -300.14
+     196.34,
+     60.01,
+     -234.7
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.549",
+    "@stream.language+5.536",
     [
-     133.91,
-     46.93,
-     -316.75
+     188.15,
+     58.58,
+     -244.42
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.615",
+    "@stream.language+5.603",
     [
-     122.88,
-     44.1,
-     -333.44
+     180.56,
+     57.17,
+     -253.68
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.681",
+    "@stream.language+5.670",
     [
-     112.34,
-     41.25,
-     -350.12
+     172.57,
+     55.61,
+     -263.71
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.748",
+    "@stream.language+5.736",
     [
-     102.31,
-     38.39,
-     -366.74
+     164.7,
+     54.0,
+     -273.89
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.814",
+    "@stream.language+5.803",
     [
-     92.79,
-     35.55,
-     -383.21
+     157.43,
+     52.44,
+     -283.56
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.881",
+    "@stream.language+5.870",
     [
-     83.8,
-     32.74,
-     -399.46
+     149.8,
+     50.73,
+     -293.99
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+4.947",
+    "@stream.language+5.937",
     [
-     75.73,
-     30.12,
-     -414.66
+     142.32,
+     48.98,
+     -304.53
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.013",
+    "@stream.language+6.003",
     [
-     67.78,
-     27.45,
-     -430.27
+     135.44,
+     47.31,
+     -314.5
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.080",
+    "@stream.language+6.070",
     [
-     60.37,
-     24.86,
-     -445.44
+     128.26,
+     45.5,
+     -325.22
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.146",
+    "@stream.language+6.137",
     [
-     53.47,
-     22.37,
-     -460.12
+     121.24,
+     43.67,
+     -336.0
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.213",
+    "@stream.language+6.203",
     [
-     47.1,
-     20.0,
-     -474.23
+     114.81,
+     41.93,
+     -346.15
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.279",
+    "@stream.language+6.270",
     [
-     41.5,
-     17.86,
-     -487.08
+     108.13,
+     40.06,
+     -357.01
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.345",
+    "@stream.language+6.337",
     [
-     36.09,
-     15.73,
-     -499.93
+     102.03,
+     38.31,
+     -367.2
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.412",
+    "@stream.language+6.403",
     [
-     31.16,
-     13.75,
-     -512.05
+     95.71,
+     36.43,
+     -378.08
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.478",
+    "@stream.language+6.470",
     [
-     26.68,
-     11.9,
-     -523.41
+     89.58,
+     34.56,
+     -388.93
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.544",
+    "@stream.language+6.537",
     [
-     22.64,
-     10.2,
-     -533.98
+     84.01,
+     32.81,
+     -399.07
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.611",
+    "@stream.language+6.604",
     [
-     19.02,
-     8.65,
-     -543.74
+     78.26,
+     30.96,
+     -409.83
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.677",
+    "@stream.language+6.670",
     [
-     15.8,
-     7.24,
-     -552.65
+     73.06,
+     29.23,
+     -419.85
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.744",
+    "@stream.language+6.737",
     [
-     13.08,
-     6.04,
-     -560.35
+     67.7,
+     27.42,
+     -430.43
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.810",
+    "@stream.language+6.804",
     [
-     10.57,
-     4.91,
-     -567.62
+     62.56,
+     25.63,
+     -440.9
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.876",
+    "@stream.language+6.870",
     [
-     8.39,
-     3.92,
-     -574.04
+     57.92,
+     23.99,
+     -450.59
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+5.943",
+    "@stream.language+6.937",
     [
-     6.53,
-     3.06,
-     -579.64
+     53.18,
+     22.27,
+     -460.76
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+6.009",
+    "@stream.language+7.004",
     [
-     4.95,
-     2.33,
-     -584.44
+     48.65,
+     20.58,
+     -470.75
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+6.076",
+    "@stream.language+7.071",
     [
-     3.7,
-     1.75,
-     -588.3
+     44.59,
+     19.05,
+     -479.93
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+6.142",
+    "@stream.language+7.137",
     [
-     2.63,
-     1.25,
-     -591.64
+     40.46,
+     17.46,
+     -489.5
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+6.208",
+    "@stream.language+7.204",
     [
-     1.78,
-     0.85,
-     -594.31
+     36.55,
+     15.91,
+     -498.82
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+6.275",
+    "@stream.language+7.271",
     [
-     1.14,
-     0.54,
-     -596.37
+     33.07,
+     14.52,
+     -507.31
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+6.341",
+    "@stream.language+7.337",
     [
-     0.66,
-     0.32,
-     -597.87
+     29.55,
+     13.09,
+     -516.09
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+6.407",
+    "@stream.language+7.404",
     [
-     0.34,
-     0.16,
-     -598.9
+     26.45,
+     11.8,
+     -524.03
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+6.474",
+    "@stream.language+7.471",
     [
-     0.15,
-     0.07,
-     -599.53
+     23.33,
+     10.49,
+     -532.17
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+6.540",
+    "@stream.language+7.537",
     [
+     20.42,
+     9.25,
+     -539.95
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+7.604",
+    [
+     17.87,
+     8.15,
+     -546.9
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+7.671",
+    [
+     15.35,
+     7.04,
+     -553.93
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+7.738",
+    [
+     13.16,
+     6.07,
+     -560.13
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+7.804",
+    [
+     11.01,
+     5.11,
+     -566.32
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+7.871",
+    [
+     9.06,
+     4.23,
+     -572.05
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+7.938",
+    [
+     7.41,
+     3.47,
+     -576.98
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+8.004",
+    [
+     5.83,
+     2.74,
+     -581.76
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+8.071",
+    [
+     4.44,
+     2.09,
+     -586.02
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+8.138",
+    [
+     3.31,
+     1.56,
+     -589.53
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+8.204",
+    [
+     2.28,
+     1.08,
+     -592.74
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+8.271",
+    [
+     1.45,
+     0.69,
+     -595.38
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+8.338",
+    [
+     0.83,
+     0.4,
+     -597.33
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+8.405",
+    [
+     0.36,
+     0.17,
+     -598.83
+    ],
+    "linear"
+   ],
+   [
+    "@stream.language+8.471",
+    [
+     0.1,
      0.05,
-     0.02,
-     -599.85
+     -599.69
     ],
     "linear"
    ],
    [
-    "@stream.stream:end+6.607",
-    [
-     0.01,
-     0.0,
-     -599.98
-    ],
-    "linear"
-   ],
-   [
-    "@stream.stream:end+6.673",
+    "@stream.language+8.538",
     [
      0.0,
      0.0,
@@ -4578,332 +5154,332 @@
    [
     "@minds:end+0.85",
     [
-     -303.65,
-     12.94,
-     35.39
+     -300.81,
+     -0.57,
+     8.33
     ],
     "hold"
    ],
    [
     71.776,
     [
-     -303.67,
-     12.94,
-     35.33
+     -300.82,
+     -0.57,
+     8.29
     ],
     "linear"
    ],
    [
     71.926,
     [
-     -303.81,
-     12.89,
-     34.89
+     -300.9,
+     -0.53,
+     8.05
     ],
     "linear"
    ],
    [
     72.076,
     [
-     -304.15,
-     12.78,
-     33.75
+     -301.11,
+     -0.42,
+     7.42
     ],
     "linear"
    ],
    [
     72.227,
     [
-     -304.75,
-     12.58,
-     31.66
+     -301.49,
+     -0.22,
+     6.27
     ],
     "linear"
    ],
    [
     72.377,
     [
-     -305.6,
-     12.28,
-     28.53
+     -302.03,
+     0.08,
+     4.54
     ],
     "linear"
    ],
    [
     72.527,
     [
-     -306.62,
-     11.88,
-     24.4
+     -302.69,
+     0.46,
+     2.25
     ],
     "linear"
    ],
    [
     72.677,
     [
-     -307.66,
-     11.41,
-     19.49
+     -303.39,
+     0.92,
+     -0.49
     ],
     "linear"
    ],
    [
     72.827,
     [
-     -308.58,
-     10.89,
-     14.11
+     -304.03,
+     1.42,
+     -3.51
     ],
     "linear"
    ],
    [
     72.977,
     [
-     -309.27,
-     10.36,
-     8.62
+     -304.56,
+     1.92,
+     -6.61
     ],
     "linear"
    ],
    [
     73.128,
     [
-     -309.66,
-     9.84,
-     3.35
+     -304.92,
+     2.4,
+     -9.62
     ],
     "linear"
    ],
    [
     73.278,
     [
-     -309.76,
-     9.36,
-     -1.44
+     -305.1,
+     2.84,
+     -12.37
     ],
     "linear"
    ],
    [
     73.428,
     [
-     -309.61,
-     8.93,
-     -5.65
+     -305.13,
+     3.22,
+     -14.81
     ],
     "linear"
    ],
    [
     73.578,
     [
-     -309.29,
-     8.55,
-     -9.32
+     -305.05,
+     3.56,
+     -16.96
     ],
     "linear"
    ],
    [
     73.728,
     [
-     -308.83,
-     8.21,
-     -12.5
+     -304.87,
+     3.85,
+     -18.84
     ],
     "linear"
    ],
    [
     73.878,
     [
-     -308.27,
-     7.91,
-     -15.25
+     -304.63,
+     4.11,
+     -20.48
     ],
     "linear"
    ],
    [
     74.029,
     [
-     -307.66,
-     7.63,
-     -17.61
+     -304.34,
+     4.33,
+     -21.91
     ],
     "linear"
    ],
    [
     74.179,
     [
-     -307.02,
-     7.39,
-     -19.64
+     -304.02,
+     4.53,
+     -23.14
     ],
     "linear"
    ],
    [
     74.329,
     [
-     -306.36,
-     7.18,
-     -21.37
+     -303.68,
+     4.7,
+     -24.21
     ],
     "linear"
    ],
    [
     74.479,
     [
-     -305.71,
-     6.98,
-     -22.84
+     -303.33,
+     4.85,
+     -25.12
     ],
     "linear"
    ],
    [
     74.629,
     [
-     -305.07,
-     6.81,
-     -24.08
+     -302.98,
+     4.98,
+     -25.9
     ],
     "linear"
    ],
    [
     74.779,
     [
-     -304.46,
-     6.66,
-     -25.12
+     -302.64,
+     5.09,
+     -26.57
     ],
     "linear"
    ],
    [
     74.93,
     [
-     -303.89,
-     6.53,
-     -25.99
+     -302.31,
+     5.18,
+     -27.13
     ],
     "linear"
    ],
    [
     75.08,
     [
-     -303.35,
-     6.41,
-     -26.71
+     -302.0,
+     5.27,
+     -27.6
     ],
     "linear"
    ],
    [
     75.23,
     [
-     -302.86,
-     6.31,
-     -27.31
+     -301.71,
+     5.34,
+     -27.99
     ],
     "linear"
    ],
    [
     75.38,
     [
-     -302.41,
-     6.21,
-     -27.8
+     -301.43,
+     5.4,
+     -28.32
     ],
     "linear"
    ],
    [
     75.53,
     [
-     -301.99,
-     6.13,
-     -28.2
+     -301.18,
+     5.45,
+     -28.58
     ],
     "linear"
    ],
    [
     75.68,
     [
-     -301.62,
-     6.06,
-     -28.52
+     -300.95,
+     5.5,
+     -28.8
     ],
     "linear"
    ],
    [
     75.831,
     [
-     -301.29,
-     6.0,
-     -28.77
+     -300.74,
+     5.54,
+     -28.98
     ],
     "linear"
    ],
    [
     75.981,
     [
-     -301.0,
-     5.95,
-     -28.97
+     -300.55,
+     5.57,
+     -29.12
     ],
     "linear"
    ],
    [
     76.131,
     [
-     -300.74,
-     5.9,
-     -29.13
+     -300.39,
+     5.6,
+     -29.23
     ],
     "linear"
    ],
    [
     76.281,
     [
-     -300.51,
-     5.86,
-     -29.25
+     -300.24,
+     5.63,
+     -29.31
     ],
     "linear"
    ],
    [
     76.431,
     [
-     -300.31,
-     5.83,
-     -29.34
+     -300.11,
+     5.65,
+     -29.38
     ],
     "linear"
    ],
    [
     76.581,
     [
-     -300.14,
-     5.8,
-     -29.4
+     -299.99,
+     5.67,
+     -29.42
     ],
     "linear"
    ],
    [
     76.732,
     [
-     -300.0,
-     5.78,
-     -29.44
+     -299.9,
+     5.68,
+     -29.46
     ],
     "linear"
    ],
    [
     76.882,
     [
-     -299.89,
-     5.76,
-     -29.47
+     -299.82,
+     5.69,
+     -29.48
     ],
     "linear"
    ],
    [
     77.032,
     [
-     -299.81,
-     5.75,
+     -299.76,
+     5.7,
      -29.49
     ],
     "linear"
@@ -4911,17 +5487,17 @@
    [
     77.182,
     [
-     -299.75,
-     5.73,
-     -29.49
+     -299.72,
+     5.71,
+     -29.5
     ],
     "linear"
    ],
    [
     77.332,
     [
-     -299.7,
-     5.73,
+     -299.69,
+     5.71,
      -29.5
     ],
     "linear"
@@ -4930,7 +5506,7 @@
     77.482,
     [
      -299.67,
-     5.72,
+     5.71,
      -29.5
     ],
     "linear"
@@ -4938,7 +5514,7 @@
    [
     77.633,
     [
-     -299.66,
+     -299.65,
      5.72,
      -29.5
     ],
@@ -4972,7 +5548,7 @@
     "linear"
    ],
    [
-    "@hope.People",
+    "@hope.hoped",
     [
      -299.64,
      5.72,
@@ -5404,7 +5980,7 @@
     "sine"
    ],
    [
-    "@along:end+0.25",
+    "@along:end+0.7",
     [
      406.0,
      9.0,
@@ -5413,7 +5989,7 @@
     "sine"
    ],
    [
-    "@along:end+0.3",
+    "@along:end+0.75",
     [
      913.88,
      348.23,
@@ -5797,7 +6373,9 @@
    ],
    "coldLit_why": "the old industrial district fills with cold electric light on 'run a factory' and fills further on 'the strength of our hands' (more windows, not only brighter ones), so it reads at 3.5 km",
    "color_why": "honey, not orange: warm rooms with people in them",
-   "cold_why": "the industrial past keeps its electric blue, muted so it reads as memory, not a warning"
+   "cold_why": "the industrial past keeps its electric blue, muted so it reads as memory, not a warning",
+   "backdropLit": 0.45,
+   "backdropLit_why": "round 15 (r14 review B3: the rendered city read as a black-and-gold checker, every other window lit at random): in the rendered city rooms are lit in blocks of 3 bays by 2 floors, and the JSON's lit fraction is scaled by 0.45, so about 14% of rooms are lit at rest and 27% where the electric wave has passed; every change the story makes to the lit fraction still plays, in proportion"
   },
   "wall": "#272b42",
   "roof": "#20233a",
@@ -38846,8 +39424,13 @@
     ],
     [
      "@minds:end+0.851",
-     0.4,
+     0.85,
      "hold"
+    ],
+    [
+     "@begin.begin:end",
+     0.4,
+     "sine"
     ],
     [
      "@series.In",
@@ -38868,7 +39451,7 @@
      "inout"
     ]
    ],
-   "gain_why": "round 13 (r12 review B2: the river faded up from 0 after the cut, so the first street frame had no stream and the cut from the city's amber stream was unmatched): the river is at full strength on the first frame after the cut, so the stream is the element the two shots share; act 4: seen from 1.2 km it is drawn twice as bright while it stands for the series' time line, then quietens for the last question",
+   "gain_why": "round 15 (r14 review B2: the aerial stream is a dense bright ribbon and the street river came in at 0.4 as a thin dotted arc, so the stream changed form across the cut): the river opens at 0.85, as dense as the stream it continues, and settles to 0.4 over 'How did it begin?'; round 13 (r12 review B2: the river faded up from 0 after the cut, so the first street frame had no stream and the cut from the city's amber stream was unmatched): the river is at full strength on the first frame after the cut, so the stream is the element the two shots share; act 4: seen from 1.2 km it is drawn twice as bright while it stands for the series' time line, then quietens for the last question",
    "near": [
     [
      0,
@@ -51831,7 +52414,7 @@
     },
     {
      "id": "p",
-     "at": "@along:end+0.3",
+     "at": "@along:end+0.75",
      "mode": "form",
      "agents": [
       0,
@@ -52301,7 +52884,19 @@
    ],
    "gain": 0.88,
    "why": "the room's back wall: the desk under the lamp with the paper standing on it (the Blender render), its front sheet blank; the last idea is written on it",
-   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street"
+   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street",
+   "opacity": [
+    [
+     0,
+     1
+    ],
+    [
+     55.0,
+     0,
+     "hold"
+    ]
+   ],
+   "opacity_why": "round 15: from 55 s the 2017 study is part of the rendered backdrop (tools/blender/room2017.py), so the engine's own room plates step aside; the page plates stay, drawn over it"
   },
   {
    "id": "room17_wl",
@@ -52318,7 +52913,19 @@
    "yaw": 90,
    "gain": 1.0,
    "why": "the room's left wall (faces in), in the render's own darks, lighter toward the lamp at the back",
-   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street"
+   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street",
+   "opacity": [
+    [
+     0,
+     1
+    ],
+    [
+     55.0,
+     0,
+     "hold"
+    ]
+   ],
+   "opacity_why": "round 15: from 55 s the 2017 study is part of the rendered backdrop (tools/blender/room2017.py), so the engine's own room plates step aside; the page plates stay, drawn over it"
   },
   {
    "id": "room17_wr",
@@ -52335,7 +52942,19 @@
    "yaw": -90,
    "gain": 1.0,
    "why": "the room's right wall (faces in)",
-   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street"
+   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street",
+   "opacity": [
+    [
+     0,
+     1
+    ],
+    [
+     55.0,
+     0,
+     "hold"
+    ]
+   ],
+   "opacity_why": "round 15: from 55 s the 2017 study is part of the rendered backdrop (tools/blender/room2017.py), so the engine's own room plates step aside; the page plates stay, drawn over it"
   },
   {
    "id": "room17_c",
@@ -52352,7 +52971,19 @@
    "pitch": 90,
    "gain": 1.0,
    "why": "the room's ceiling (faces down), on the render's top edge",
-   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street"
+   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street",
+   "opacity": [
+    [
+     0,
+     1
+    ],
+    [
+     55.0,
+     0,
+     "hold"
+    ]
+   ],
+   "opacity_why": "round 15: from 55 s the 2017 study is part of the rendered backdrop (tools/blender/room2017.py), so the engine's own room plates step aside; the page plates stay, drawn over it"
   },
   {
    "id": "roof17",
@@ -52374,16 +53005,12 @@
      1
     ],
     [
-     "@tee:end+4.45",
-     1
-    ],
-    [
-     "@tee:end+4.46",
+     55.0,
      0,
      "hold"
     ]
    ],
-   "opacity_why": "round 12 (r11 review B5: from 800 m in act 4 the roof plate, which takes no haze, read as an unexplained dark dash at the river's west end): it is not drawn after the cut into act 4",
+   "opacity_why": "round 15: from 55 s the 2017 building is in the rendered backdrop, its walls and roof in the street's plaster (built around the study), so the engine's navy roof and side plates step aside (r15 still at 74.5 s: a navy box above the facade)",
    "why": "the roof between the street face and the building behind it (faces up), so the room cannot be seen from above as the camera comes down"
   },
   {
@@ -52400,7 +53027,19 @@
    ],
    "yaw": -90,
    "gain": 1.0,
-   "why": "closes the gap above the west neighbour (12 m) between the street face and the building"
+   "why": "closes the gap above the west neighbour (12 m) between the street face and the building",
+   "opacity": [
+    [
+     0,
+     1
+    ],
+    [
+     55.0,
+     0,
+     "hold"
+    ]
+   ],
+   "opacity_why": "round 15: from 55 s the 2017 building is in the rendered backdrop, its walls and roof in the street's plaster (built around the study), so the engine's navy roof and side plates step aside (r15 still at 74.5 s: a navy box above the facade)"
   },
   {
    "id": "side17_e",
@@ -52416,7 +53055,19 @@
    ],
    "yaw": 90,
    "gain": 1.0,
-   "why": "closes the gap above the east neighbour (15 m)"
+   "why": "closes the gap above the east neighbour (15 m)",
+   "opacity": [
+    [
+     0,
+     1
+    ],
+    [
+     55.0,
+     0,
+     "hold"
+    ]
+   ],
+   "opacity_why": "round 15: from 55 s the 2017 building is in the rendered backdrop, its walls and roof in the street's plaster (built around the study), so the engine's navy roof and side plates step aside (r15 still at 74.5 s: a navy box above the facade)"
   },
   {
    "id": "facade17",
@@ -52452,6 +53103,38 @@
    "alphaTest": 0.5,
    "why": "the same one-pane frame as act 2: the window the camera passes through, and at the end the glass the name is written on",
    "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (stone rule): the stone loses its navy cast and lifts to the street's wall tone"
+  },
+  {
+   "id": "facade_w",
+   "asset": "hero_facade_warm",
+   "at": [
+    775.0,
+    13.0,
+    -20.48
+   ],
+   "size": [
+    46.0,
+    26.0
+   ],
+   "gain": 1.0,
+   "alphaTest": 0.5,
+   "why": "round 15 (r14 review B3 fix 4: the blue-grey shop facade stood beside the rendered plaster city at 56.5-58.5 s): the same facade in the rendered street's plaster tone, 2 cm in front, fading in over 'Electricity became a general kind of energy' as the street's light changes, so from 55 s the shop building is one more block of the same street",
+   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (stone rule): the stone loses its navy cast and lifts to the street's wall tone",
+   "opacity": [
+    [
+     0,
+     0
+    ],
+    [
+     "@power.Electricity",
+     0
+    ],
+    [
+     "@power.energy:end",
+     1,
+     "inout"
+    ]
+   ]
   }
  ],
  "ground": {
@@ -52487,7 +53170,7 @@
     "sine"
    ],
    [
-    "@along:end+0.3",
+    "@along:end+0.75",
     0.28,
     "hold"
    ],
@@ -52517,7 +53200,7 @@
     "hold"
    ],
    [
-    "@along:end+0.3",
+    "@along:end+0.75",
     0.84,
     "hold"
    ],
@@ -52533,23 +53216,14 @@
  },
  "backdrops": [
   {
-   "asset": "city_a",
+   "asset": "city_d",
    "time": [
     55.0,
-    77.0
+    "@along:end+0.75"
    ],
    "start": 0,
-   "why": "the lift-out over the avenue, the climb over the lit city ('hands', 'minds') and the count back down the old-town street to the 2017 room"
-  },
-  {
-   "asset": "city_b",
-   "time": [
-    126.0,
-    141.7
-   ],
-   "start": 0,
-   "why": "out of the 2017 room's window and up over the river of tokens, as the series' stages are named"
+   "why": "from the lift-out over the avenue to the closing cut: the city, the old-town street, the 2017 study and the river of years"
   }
  ],
- "backdrops_why": "round 14 (r13 review B3: the box city read as dated CG): in these two shots the city is the Blender render, at the film's dusk, with the same lots, fog and lit rooms as the engine's own; each starts while the frame is covered (the shop facade at 55 s, the room at 126 s) and ends on a cut or inside the room, so no frame shows one city change into the other"
+ "backdrops_why": "round 14 (r13 review B3: the box city read as dated CG): in these two shots the city is the Blender render, at the film's dusk, with the same lots, fog and lit rooms as the engine's own; each starts while the frame is covered (the shop facade at 55 s, the room at 126 s) and ends on a cut or inside the room, so no frame shows one city change into the other; round 15: one render, 55 s to the closing cut, the study included"
 }

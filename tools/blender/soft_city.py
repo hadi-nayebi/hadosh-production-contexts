@@ -84,7 +84,14 @@ def add_box(k, i, cx, cy, w, d, z0, z1, kind):
 # a building per lot: the same footprint and height as the engine's box, with the shape of its era
 X0, X1 = -2400, 2600
 for i, (x, z, w, d, h) in enumerate(B):
-    if SKIP(x, z): continue
+    if SKIP(x, z):   # round 15: the 2017 building is built around its study (the room fills x -312..-288, z -20.5..-36, y 0..12)
+        k = era(x); cy = -z; yb = cy + d/2
+        yf = 20.5; cf, df = (yf + yb)/2, yb - yf   # the engine's street face (facade17) stands at z -20.5, 9.5 m in front of the lot's box
+        add_box(k, i, -313.5, cf, 3.0, df, 0, h, 0); add_box(k, i, -286.5, cf, 3.0, df, 0, h, 0)          # the side walls, out to the street face
+        add_box(k, i, -300.0, cf, 24.0, df, 12.0, h, 1)                                                    # above the study's ceiling
+        add_box(k, i, -300.0, (36.0 + yb)/2, 24.0, yb - 36.0, 0, 12.0, 1)                                  # behind its back wall
+        add_box(k, i, x, cy, w + 1.0, d + 1.0, h - 0.8, h + 0.25, 1)                                       # the cornice, as every block
+        continue
     k = era(x); cx, cy = x, -z
     if h > 60:   # towers: the engine draws their lit windows on the full box, so the walls stay where its box is; a cornice and a crown above the roof
         add_box(k, i, cx, cy, w, d, 0, h, 0)
@@ -204,7 +211,10 @@ def wall_mats(k):
         br.inputs['Color1'].default_value = (1, 1, 1, 1); br.inputs['Color2'].default_value = (0.84, 0.82, 0.80, 1); br.inputs['Mortar'].default_value = (1.3, 1.25, 1.15, 1)
         L(nt, uv.outputs[0], br.inputs['Vector'])
         wb = N(nt, 'ShaderNodeMixRGB', blend_type='MULTIPLY'); wb.inputs[0].default_value = 1; L(nt, col, wb.inputs[1]); L(nt, br.outputs['Color'], wb.inputs[2]); col = wb.outputs[0]
-    gl = N(nt, 'ShaderNodeMixRGB'); gl.inputs[2].default_value = (0.07, 0.07, 0.10, 1); L(nt, glass, gl.inputs[0]); L(nt, col, gl.inputs[1])
+    # round 15 (r14 review B3): an unlit window is the wall's own colour in shade with a little evening sky in the pane, not near-black
+    sh = N(nt, 'ShaderNodeMixRGB', blend_type='MULTIPLY'); sh.inputs[0].default_value = 1; L(nt, col, sh.inputs[1]); sh.inputs[2].default_value = (0.42, 0.40, 0.44, 1)
+    dk2 = N(nt, 'ShaderNodeMixRGB', blend_type='MIX'); dk2.inputs[0].default_value = 0.22; L(nt, sh.outputs[0], dk2.inputs[1]); dk2.inputs[2].default_value = (0.30, 0.26, 0.36, 1)
+    gl = N(nt, 'ShaderNodeMixRGB'); L(nt, dk2.outputs[0], gl.inputs[2]); L(nt, glass, gl.inputs[0]); L(nt, col, gl.inputs[1])
     L(nt, gl.outputs[0], bs.inputs['Base Color'])
     rough = N(nt, 'ShaderNodeMapRange'); rough.inputs[3].default_value = 0.88; rough.inputs[4].default_value = 0.12; L(nt, glass, rough.inputs[0]); L(nt, rough.outputs[0], bs.inputs['Roughness'])
     # lit rooms: the engine's own rules (CITY_F), driven each frame by the same JSON tracks: a lit fraction, the electric wave that
@@ -224,7 +234,14 @@ def wall_mats(k):
     cellv = N(nt, 'ShaderNodeCombineXYZ'); L(nt, math_(nt, 'ADD', math_(nt, 'FLOOR', gu), math_(nt, 'MULTIPLY', xface, 100.0)), cellv.inputs[0]); L(nt, fl, cellv.inputs[1]); L(nt, math_(nt, 'MULTIPLY', bidn, 997.0), cellv.inputs[2])
     n1 = N(nt, 'ShaderNodeTexWhiteNoise', noise_dimensions='3D'); L(nt, cellv.outputs[0], n1.inputs['Vector'])
     n2 = N(nt, 'ShaderNodeTexWhiteNoise', noise_dimensions='4D'); L(nt, cellv.outputs[0], n2.inputs['Vector']); n2.inputs['W'].default_value = 7.0
-    lit = math_(nt, 'LESS_THAN', n1.outputs['Value'], lt); warm = n2.outputs['Value']
+    # round 15 (r14 review B3: a random per-window checker of black and gold read as dated CG): rooms are lit in clusters, as people
+    # live and work (a block of 3 bays by 2 floors is either in use or not), and fewer of them (world.city.windows.backdropLit scales the
+    # JSON's lit fraction, so every story change of the lit fraction still plays, in proportion). Within a lit block 70% of rooms are on.
+    LK = float(world['city']['windows'].get('backdropLit', 1.0))
+    cellc = N(nt, 'ShaderNodeCombineXYZ'); L(nt, math_(nt, 'ADD', math_(nt, 'FLOOR', math_(nt, 'DIVIDE', gu, 3.0)), math_(nt, 'MULTIPLY', xface, 100.0)), cellc.inputs[0]); L(nt, math_(nt, 'FLOOR', math_(nt, 'DIVIDE', fl, 2.0)), cellc.inputs[1]); L(nt, math_(nt, 'MULTIPLY', bidn, 991.0), cellc.inputs[2])
+    nc = N(nt, 'ShaderNodeTexWhiteNoise', noise_dimensions='3D'); L(nt, cellc.outputs[0], nc.inputs['Vector'])
+    ltc = math_(nt, 'MINIMUM', math_(nt, 'MULTIPLY', lt, LK/0.7), 1.0)
+    lit = math_(nt, 'MULTIPLY', math_(nt, 'LESS_THAN', nc.outputs['Value'], ltc), math_(nt, 'LESS_THAN', n1.outputs['Value'], 0.7)); warm = n2.outputs['Value']
     WC, WB, TC = lin(world['city']['windows']['color']), lin(world['city']['windows']['cold']), lin(world['city']['tint']['color'])
     wc = N(nt, 'ShaderNodeMixRGB'); wc.inputs[1].default_value = (*WC, 1); wc.inputs[2].default_value = (WC[0], WC[1] * 0.86, WC[2] * 0.7, 1); L(nt, warm, wc.inputs[0])
     c1 = N(nt, 'ShaderNodeMixRGB'); c1.inputs[2].default_value = (*WB, 1); L(nt, math_(nt, 'MAXIMUM', cold, math_(nt, 'MULTIPLY', par('waveCold'), math_(nt, 'MULTIPLY', inWave, warmd))), c1.inputs[0]); L(nt, wc.outputs[0], c1.inputs[1])
