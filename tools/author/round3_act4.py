@@ -225,9 +225,8 @@ kids.append({"type": "text", "id": "q", "tier": "titleL", "at": [960, 175], "tex
              "in": {"at": "@question.how", "dur": "std", "preset": "rise"}, "out": {"at": END - 0.4, "dur": "slow"},
              "why": "S29: the next film's question, each word as it is spoken, top centre above the token: it is the one thing left in the frame"})
 kids.append({"type": "pin", "id": "lastword", "at3d": {"pop": "last", "phase": "p", "k": 0}, "in": {"at": "@question.word", "dur": "std", "preset": "fade"}, "out": {"at": END - 0.4, "dur": "slow"},
-  "pinned": [{"type": "rect", "box": [-105, -46, 210, 92], "radius": 14, "fill": "#f2a64a"}, {"type": "text", "tier": "tile", "at": [0, 23], "text": "word"},
-             {"type": "text", "tier": "amber", "at": [0, 170], "text": "[ 0.21, −1.30, 0.84, … ]", "in": {"at": "@question.numbers", "dur": "slow", "preset": "rise"}}],
-  "why": "S29: the token becomes a word on 'a word', and under it a row of numbers appears on 'into numbers': the question the next film answers, shown, not answered (the numbers are illustrative)"})
+  "pinned": [{"type": "rect", "box": [-105, -46, 210, 92], "radius": 14, "fill": "#f2a64a"}, {"type": "text", "tier": "tile", "at": [0, 23], "text": "word"}],
+  "why": "S29: the token becomes a word on 'a word' and stays a word: the question is asked, not answered. Round 15 (Hadi, Dec 19: 'don't reveal the answer by showing multiple numbers'): the row of numbers that appeared under it on 'into numbers' is gone, so the next film keeps its answer"})
 kids.append({"type": "text", "id": "next", "tier": "source", "at": [960, 975], "text": "Next · Chapter 0: How would you turn a word into numbers?",
              "in": {"at": "@question.meaning:end+1.2", "dur": "slow", "preset": "rise"}, "out": {"at": END - 0.4, "dur": "slow"},
              "why": "the invitation: the title of the series' next film (Section Zero, Chapter 0), which starts from this question"})

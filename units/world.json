@@ -6388,11 +6388,11 @@
    "gain": [
     [
      0,
-     0.25
+     0.12
     ],
     [
      "@power.Electricity",
-     0.25
+     0.12
     ],
     [
      "@power.energy:end",
@@ -6405,7 +6405,7 @@
     ],
     [
      "@stream.stream:end",
-     0.3,
+     0.12,
      "sine"
     ]
    ],
@@ -6417,7 +6417,7 @@
    "avenueStep": 1.0,
    "avenueStep_why": "round 9 (r8 B3): the avenue's two middle rows had a lamp every 7 m, so from the air they merged into two bright rails; one every 14 m, as on the side streets, reads as a row of lamps",
    "size_why": "round 9 (r8 review B3: the avenue's rows of lights read as white rails): each light is a larger, softer mote at about half the brightness, so a row reads as a feathered current of light along the street; the rise on 'Electricity' is still a doubling",
-   "gain_why": "the street lights are the electric grid: they brighten over 'Electricity became a general kind of energy' (the line names them), hold while it lights rooms and runs factories, then settle as the tokens take over",
+   "gain_why": "round 15 (figure and ground): the street lights are a character only while electricity is the subject, so they rise to 0.45 over 'Electricity became a general kind of energy' and hold while it lights rooms and runs factories; the rest of the film they are part of the place at 0.12 (was 0.25 and 0.3), a quiet row of lamps instead of blue dots across every street",
    "color_why": "the electric grid stays the one cool light in the street, softened toward lavender-grey; round 8 (r7 review B3: rows of lamps read as laser-bright white-blue lanes) the hot centre is a muted blue, not near-white"
   },
   "hero": [
@@ -52476,7 +52476,9 @@
    ],
    "gain": 0.9,
    "why": "the room behind shop 1, out of focus behind the glass (depth of field), lamp-lit: a person is at work there; the middle 6.2 m of the room render, so the four shops stand side by side and, while the camera walks, the next shop's room shows at the edge of the glass",
-   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street"
+   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street",
+   "figure": true,
+   "figure_why": "round 15: a character of its shot (the page being written; the shop room whose job is shown), so it is never graded with the place"
   },
   {
    "id": "frame1",
@@ -52509,7 +52511,9 @@
    ],
    "gain": 0.9,
    "why": "the room behind shop 2, out of focus behind the glass (depth of field), lamp-lit: a person is at work there; the middle 6.2 m of the room render, so the four shops stand side by side and, while the camera walks, the next shop's room shows at the edge of the glass",
-   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street"
+   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street",
+   "figure": true,
+   "figure_why": "round 15: a character of its shot (the page being written; the shop room whose job is shown), so it is never graded with the place"
   },
   {
    "id": "frame2",
@@ -52542,7 +52546,9 @@
    ],
    "gain": 0.9,
    "why": "the room behind shop 3, out of focus behind the glass (depth of field), lamp-lit: a person is at work there; the middle 6.2 m of the room render, so the four shops stand side by side and, while the camera walks, the next shop's room shows at the edge of the glass",
-   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street"
+   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street",
+   "figure": true,
+   "figure_why": "round 15: a character of its shot (the page being written; the shop room whose job is shown), so it is never graded with the place"
   },
   {
    "id": "frame3",
@@ -52575,7 +52581,9 @@
    ],
    "gain": 0.9,
    "why": "the room behind shop 4, out of focus behind the glass (depth of field), lamp-lit: a person is at work there; the middle 6.2 m of the room render, so the four shops stand side by side and, while the camera walks, the next shop's room shows at the edge of the glass",
-   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street"
+   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street",
+   "figure": true,
+   "figure_why": "round 15: a character of its shot (the page being written; the shop room whose job is shown), so it is never graded with the place"
   },
   {
    "id": "frame4",
@@ -52748,7 +52756,9 @@
     ]
    },
    "why": "the paper's first page (its title, authors, abstract): read as it is named; it lifts during 'People had long hoped', ending as the page under it is written on (round 8, r7 review B1: a lift at the line's start showed a blank page for 1.5 s), comes back down for 'A team at Google built...' (the team and its idea are on it) and lifts again for 'look back' (a page of the paper, cut from the same render, so it is lit like the sheet under it)",
-   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street"
+   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street",
+   "figure": true,
+   "figure_why": "round 15: a character of its shot (the page being written; the shop room whose job is shown), so it is never graded with the place"
   },
   {
    "id": "page17_p1",
@@ -52808,7 +52818,9 @@
     ]
    },
    "why": "page 1: the hope (understand and translate) at the top, then, under it, the way in (predict the next word) and, after the title page has come and gone for the team, the same sentence looking back (round 9, r8 review B1: one sentence per page turned the page on every line; now lines gather on one page and it turns only when the idea changes, at 'Try it') (a page of the paper, cut from the same render, so it is lit like the sheet under it)",
-   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street"
+   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street",
+   "figure": true,
+   "figure_why": "round 15: a character of its shot (the page being written; the shop room whose job is shown), so it is never graded with the place"
   },
   {
    "id": "page17_p3",
@@ -52868,7 +52880,9 @@
     ]
    },
    "why": "page 3: the viewer's own guess (boat, horse); it lifts as 'Tested on translation' begins (a page of the paper, cut from the same render, so it is lit like the sheet under it)",
-   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street"
+   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (room rule): the lamp-lit room keeps its colour and its blacks lift to a warm plum, a warm place seen from the street",
+   "figure": true,
+   "figure_why": "round 15: a character of its shot (the page being written; the shop room whose job is shown), so it is never graded with the place"
   },
   {
    "id": "room17",
@@ -53218,6 +53232,40 @@
   "exposure_why": "round 15 (r14 review B2: brightness still dropped 20% across the cut, 83 to 67 on the r15 stills at 71.55 and 71.70 s): the street opens at 1.35 and settles to 1 over 'How did it begin?', so the step is under 10%; round 12 (r11 review B2: the wide frame over the honey city ends 26% brighter than the 2026 street it cuts to, 91.6 against 68): it dims to 0.6 linear gain (about 20% on screen) over the last 0.55 s, after both captions have left, so the cut lands within about 7%, and the street opens at full exposure; round 11 (r10 review B4; r11 stills: the sky shot opened 15% brighter than the river shot it cuts from, 74 against 64.5, and a deeper vignette moved it by 1%): the sky shot opens at 0.84 linear gain (about 7% darker on screen) and comes up to the film's own exposure as the camera comes in to the token",
   "vignette_why": "round 11 (r10 review B4: the cut into the last sky rose 15% in brightness): 0.28 at that cut, easing back as the camera comes in; 0.16 everywhere but the start of act 3 (round 7, review B4: no act change may jump in brightness by more than 10%): act 3 opens facing the sunset end of the avenue, so a quarter of its first frame is the brightest sky of the film (mean 78 against act 2's last frame, 69); a deeper vignette at the cut holds that sky down, and it eases back to the film's own by 'the trail', as the camera comes down out of the sky",
   "why": "the soft grade over every frame: highlights roll off before white (knee 0.55), the darkest value is lifted to a warm grey-violet (about 9%), a slight warmth, and a gentle vignette that keeps the eye in the middle of the frame"
+ },
+ "stage": {
+  "saturation": 0.38,
+  "contrast": 0.45,
+  "mid": "#4a4258",
+  "knee": 0.3,
+  "kneeSlope": 0.15,
+  "soften": [
+   [
+    0,
+    2.6
+   ],
+   [
+    "@hope.People",
+    2.6
+   ],
+   [
+    "@hope.hoped",
+    3.6,
+    "sine"
+   ],
+   [
+    "@named.They",
+    3.6
+   ],
+   [
+    "@named.learn",
+    2.8,
+    "sine"
+   ]
+  ],
+  "soften_why": "a mip bias on the rendered backdrop (2.6: about a sixth of its detail, so window grids read as light on walls, not as specks); 3.6 while the page is read in the study, so the room falls out of focus behind the page the way a lens would, and 2.8 when the room itself is shown whole",
+  "why": "figure and ground: everything that is the place (sky, ground, city, the rendered city and study, every plate not marked figure) keeps 38% of its saturation, its values pulled to 45% of their distance from one dusk mid tone, and highlights above 0.30 linear rise at 15% (no lit window or lamp in the place reaches a character's brightness), with the rendered backdrop softened (soften); the characters (motes and streams, captions, the pages being written, the four shop rooms the camera visits) are never graded, so they alone carry the accent colour, the brightest values, the sharpest edges and nearly all motion",
+  "rule": "ground: saturation (HSV S) under 0.30 and values between about 15% and 60%; figure: the only things above 0.45 saturation or 70% value"
  },
  "backdrops": [
   {

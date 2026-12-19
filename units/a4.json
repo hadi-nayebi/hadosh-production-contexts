@@ -781,23 +781,9 @@
       23
      ],
      "text": "word"
-    },
-    {
-     "type": "text",
-     "tier": "amber",
-     "at": [
-      0,
-      170
-     ],
-     "text": "[ 0.21, −1.30, 0.84, … ]",
-     "in": {
-      "at": "@question.numbers",
-      "dur": "slow",
-      "preset": "rise"
-     }
     }
    ],
-   "why": "S29: the token becomes a word on 'a word', and under it a row of numbers appears on 'into numbers': the question the next film answers, shown, not answered (the numbers are illustrative)"
+   "why": "S29: the token becomes a word on 'a word' and stays a word: the question is asked, not answered. Round 15 (Hadi, Dec 19: 'don't reveal the answer by showing multiple numbers'): the row of numbers that appeared under it on 'into numbers' is gone, so the next film keeps its answer"
   },
   {
    "type": "text",

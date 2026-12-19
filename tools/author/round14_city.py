@@ -39,6 +39,24 @@ for pl in W['plates']:
     if pl['id'] in ('room17', 'room17_wl', 'room17_wr', 'room17_c'):
         pl['opacity'] = [[0, 1], [55.0, 0, "hold"]]
         pl['opacity_why'] = "round 15: from 55 s the 2017 study is part of the rendered backdrop (tools/blender/room2017.py), so the engine's own room plates step aside; the page plates stay, drawn over it"
+# round 15 (Hadi, Dec 19: "your background, where the scene is being developed, and the visual assets that are the characters of the scene
+# ... should not be competing"): the figure-ground rule, one grade for the whole place (engine/world.js STAGE), none for the characters
+W['stage'] = {"saturation": 0.38, "contrast": 0.45, "mid": "#4a4258", "knee": 0.30, "kneeSlope": 0.15, "soften": [[0, 2.6], ["@hope.People", 2.6], ["@hope.hoped", 3.6, "sine"], ["@named.They", 3.6], ["@named.learn", 2.8, "sine"]],
+  "soften_why": "a mip bias on the rendered backdrop (2.6: about a sixth of its detail, so window grids read as light on walls, not as specks); 3.6 while the page is read in the study, so the room falls out of focus behind the page the way a lens would, and 2.8 when the room itself is shown whole",
+  "why": ("figure and ground: everything that is the place (sky, ground, city, the rendered city and study, every plate not marked figure) "
+          "keeps 38% of its saturation, its values pulled to 45% of their distance from one dusk mid tone, and highlights above 0.30 linear rise at 15% "
+          "(no lit window or lamp in the place reaches a character's brightness), with the rendered backdrop softened (soften); the characters (motes and streams, captions, the pages being written, the four shop rooms "
+          "the camera visits) are never graded, so they alone carry the accent colour, the brightest values, the sharpest edges and nearly all motion"),
+  "rule": "ground: saturation (HSV S) under 0.30 and values between about 15% and 60%; figure: the only things above 0.45 saturation or 70% value"}
+for pl in W['plates']:
+    if pl['id'] in ('page17_title', 'page17_p1', 'page17_p3', 'room1', 'room2', 'room3', 'room4'):
+        pl['figure'] = True
+        pl['figure_why'] = "round 15: a character of its shot (the page being written; the shop room whose job is shown), so it is never graded with the place"
+LG = W['city']['lights']
+LG['gain'] = [[0, 0.12], ["@power.Electricity", 0.12], ["@power.energy:end", 0.45, "inout"], ["@power.factory:end", 0.45], ["@stream.stream:end", 0.12, "sine"]]
+LG['gain_why'] = ("round 15 (figure and ground): the street lights are a character only while electricity is the subject, so they rise to 0.45 over "
+                  "'Electricity became a general kind of energy' and hold while it lights rooms and runs factories; the rest of the film they are part of "
+                  "the place at 0.12 (was 0.25 and 0.3), a quiet row of lamps instead of blue dots across every street")
 W['city']['windows']['litScale'] = 0.45
 W['city']['windows']['litScale_why'] = ("round 15 (r14 review B3: the rendered city read as a black-and-gold checker, every other window lit at random): in the "
     "rendered city and in the engine's own city (act 1) rooms are lit in blocks of 3 bays by 2 floors, and the JSON's lit fraction is scaled by 0.45, so about 14% of rooms are lit at rest "

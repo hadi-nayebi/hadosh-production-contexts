@@ -422,6 +422,22 @@
       gl_FragColor = vec4(mix(c, uFogC, fk),1.0); }`;
   const GROUND_V = `varying float vDepth; varying vec2 vW; void main(){ vec4 wp = modelMatrix*vec4(position,1.0); vW = wp.xz; vec4 mv = viewMatrix*wp; vDepth = -mv.z; gl_Position = projectionMatrix*mv; }`;
 
+  // ---------------- figure and ground (round 15, Hadi Dec 19: "your background ... is competing with the visual elements") ----------------
+  // JSON world.stage: one grade for everything that is the place (sky, ground, city, the rendered backdrop, and every plate not marked
+  // "figure"), applied in each of their shaders: saturation scaled down, values pulled toward one mid tone (a narrow value range), and
+  // highlights rolled off early, so no window or lamp in the place is as bright or as saturated as a character. Characters (motes, captions,
+  // figure plates) are never graded, so they keep the accent colour, the highest contrast and the sharpest edges.
+  const STAGE = {uSSat: {value: 1}, uSCon: {value: 1}, uSMid: {value: null}, uSKnee: {value: 1}, uSSlope: {value: 0.25}, uSSoft: {value: 0}};
+  const STAGE_GLSL = `uniform float uSSat; uniform float uSCon; uniform vec3 uSMid; uniform float uSKnee; uniform float uSSlope;
+    vec3 stageGrade(vec3 c){ float l = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = mix(vec3(l), c, uSSat); c = uSMid + (c - uSMid)*uSCon;
+      vec3 k = vec3(uSKnee); return mix(c, k + (c - k)*uSSlope, step(k, c)); }`;
+  const staged = fs => STAGE_GLSL + '\n' + fs.replace('void main(){', 'void main0(){').replace('void main() {', 'void main0(){') + '\nvoid main(){ main0(); gl_FragColor.rgb = stageGrade(gl_FragColor.rgb); }';
+  const BD_V = 'varying vec2 vU; void main(){ vU = uv; gl_Position = vec4(position.xy, 0.9999, 1.0); }';
+  // the backdrop drawn as a full-frame quad instead of scene.background, so it takes the stage grade and a little softness (uSSoft px):
+  // the render's fine detail (window grids, brick) is softened so it reads as a place, not as more things to look at
+  const BD_F = `uniform sampler2D tMap; uniform float uSSoft; varying vec2 vU;
+    void main(){ vec3 c = texture2D(tMap, vU, uSSoft).rgb; gl_FragColor = vec4(pow(c, vec3(2.2)), 1.0); }`;   // uSSoft: a mip bias (1 = half resolution, 2 = a quarter), a true soft blur
+
   // a full-screen pass in the composer's own protocol (render(renderer, writeBuffer, readBuffer)), so no extra three.js addon is needed
   class GradePass {
     constructor(T, g) { this.enabled = true; this.needsSwap = true; this.clear = false; this.renderToScreen = false; this.g = g;
@@ -461,10 +477,10 @@
       this.pops = (n.populations || []).map(p => this.buildPop(p)); this.plates = (n.plates || []).map(p => this.buildPlate(p));
     }
     buildSky() { const s = this.n.sky || {}; this.skyU = {uFogC: {value: this.fogC}, uTop: {value: col(s.top || '#02040a')}, uHorizon: {value: col(s.horizon || '#1a2440')}, uGlow: {value: col(s.glow || '#000000')}, uGlowDir: {value: new T.Vector3(...(s.glowDir || [1, 0, 0]))}};
-      const m = new T.Mesh(new T.SphereGeometry(10000, 32, 16), new T.ShaderMaterial({vertexShader: SKY_V, fragmentShader: SKY_F, uniforms: this.skyU, side: T.BackSide, depthWrite: false}));
+      const m = new T.Mesh(new T.SphereGeometry(10000, 32, 16), new T.ShaderMaterial({vertexShader: SKY_V, fragmentShader: staged(SKY_F), uniforms: Object.assign(this.skyU, STAGE), side: T.BackSide, depthWrite: false}));
       m.renderOrder = -10; m.frustumCulled = false; this.scene.add(m); this.sky = m; }
     buildGround() { const g = this.n.ground || {}; this.groundU = {uCol: {value: col(g.color || '#05080f')}, uFogC: {value: this.fogC}, uFog: {value: 0}, uGrid: {value: new T.Vector4(0, 1e6, 0, 1e6)}, uPoolC: {value: col(g.poolColor || '#000000')}, uPool: {value: 0}, uLamp: {value: new T.Vector4(14, 1, 1e6, 1e6)}, uLampO: {value: new T.Vector2(0, 0)}, uAv: {value: new T.Vector2(0, -1)}, uOnly: {value: 0}};
-      const m = new T.Mesh(new T.PlaneGeometry(20000, 20000), new T.ShaderMaterial({vertexShader: GROUND_V, fragmentShader: GROUND_F, uniforms: this.groundU}));
+      const m = new T.Mesh(new T.PlaneGeometry(20000, 20000), new T.ShaderMaterial({vertexShader: GROUND_V, fragmentShader: staged(GROUND_F), uniforms: Object.assign(this.groundU, STAGE)}));
       m.rotation.x = -Math.PI/2; m.position.y = g.y || 0; m.renderOrder = -6; this.scene.add(m); this.groundM = m.material; }
     // the city: a block grid; lots and heights follow the JSON rules; a seeded hash only varies lot splits and height around the rule
     buildCity(c) {
@@ -495,7 +511,7 @@
       const w = c.windows || {};
       this.cityU = {uWall: {value: col(c.wall || '#0b1224')}, uRoof: {value: col(c.roof || '#070b16')}, uWin: {value: col(w.color || '#ffd9a0')}, uWinB: {value: col(w.cold || '#8fb3ff')}, uFogC: {value: this.fogC}, uFog: {value: 0},
         uLit: {value: 0.3}, uWave: {value: new T.Vector4(0, 0, -1, 0)}, uWinGain: {value: 1}, uDistGain: {value: new T.Vector4(1, 1, 0, 0)}, uSeed: {value: seed}, uTint: {value: col('#000000')}, uTintZone: {value: new T.Vector4(0, 0, 0, 0)}, uTintGain: {value: 0}, uWaveCold: {value: 0}, uOnly: {value: 0}, uLitK: {value: 1}};
-      const m = new T.Mesh(g, new T.ShaderMaterial({vertexShader: CITY_V, fragmentShader: CITY_F, uniforms: this.cityU})); m.frustumCulled = false; m.renderOrder = -5; this.scene.add(m); this.cityM = m.material;   // first after the sky, so over a backdrop its depth is in place before motes and plates
+      const m = new T.Mesh(g, new T.ShaderMaterial({vertexShader: CITY_V, fragmentShader: staged(CITY_F), uniforms: Object.assign(this.cityU, STAGE)})); m.frustumCulled = false; m.renderOrder = -5; this.scene.add(m); this.cityM = m.material;   // first after the sky, so over a backdrop its depth is in place before motes and plates
       this.cityCount = info.length/4; this.buildings = []; for (let k = 0; k < info.length/4; k++) this.buildings.push({x: boxes[k*4], z: boxes[k*4+1], w: boxes[k*4+2], d: boxes[k*4+3], h: info[k*4]});
       // the street lights: one light every 'spacing' metres along every street, as static motes (the electric grid)
       if (c.lights) { const L = c.lights, pts = []; const sp = L.spacing || 14, y = L.y || 6;
@@ -531,6 +547,7 @@
       const img = this.film.images.get(p.asset); const tex = new T.Texture(img); tex.colorSpace = T.SRGBColorSpace; tex.needsUpdate = true; tex.anisotropy = 4;
       const m = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({map: tex, transparent: true, depthWrite: p.depthWrite ?? true, toneMapped: false, alphaTest: p.alphaTest ?? 0.02, color: (p.tint ? new T.Color(p.tint) : new T.Color(1, 1, 1)).multiplyScalar(p.gain ?? 1), fog: p.fog ?? true, blending: p.blend === 'add' ? T.AdditiveBlending : T.NormalBlending}));
       // blend 'add': light that adds to what is behind it (a glow over a lit district), never a surface
+      if (!p.figure) m.material.onBeforeCompile = sh => { Object.assign(sh.uniforms, STAGE); sh.fragmentShader = STAGE_GLSL + '\n' + sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n  gl_FragColor.rgb = stageGrade(gl_FragColor.rgb);'); };
       m.scale.set(p.size[0], p.size[1], 1); m.position.set(...p.at);
       // yaw turns the plate about the vertical; pitch tilts it about its own horizontal axis (90: faces down, a ceiling; -90: faces up, a roof)
       m.rotation.order = 'YXZ'; if (p.yaw) m.rotation.y = p.yaw*Math.PI/180; if (p.pitch) m.rotation.x = p.pitch*Math.PI/180; this.scene.add(m); return {spec: p, mesh: m};
@@ -546,6 +563,8 @@
         if (w.wave) { const W = w.wave; const c0 = Array.isArray(W.center[0]) ? sample(W.center, t, [0, 0]) : W.center; this.cityU.uWave.value.set(c0[0], c0[1], sample(W.radius, t, -1), sample(W.lit, t, 0.6)); } this.cityU.uWaveCold.value = sample(w.waveCold, t, 0);
         this.cityU.uDistGain.value.set(1, sample(w.coldGain, t, 1), sample(w.coldLit, t, 0), 0);
         const tint = n.city.tint; if (tint) { this.cityU.uTint.value = col(tint.color); this.cityU.uTintZone.value.set(...sample(tint.zone, t, [0, 0, 0, 0])); this.cityU.uTintGain.value = sample(tint.gain, t, 0); } }
+      const st = n.stage || {}; STAGE.uSSat.value = sample(st.saturation, t, 1); STAGE.uSCon.value = sample(st.contrast, t, 1); STAGE.uSKnee.value = sample(st.knee, t, 1); STAGE.uSSlope.value = st.kneeSlope ?? 0.25; STAGE.uSSoft.value = sample(st.soften, t, 0);
+      if (!STAGE.uSMid.value) STAGE.uSMid.value = col(st.mid || '#808080');
       if (this.grade) this.grade.set(t, n.grade);
       if (n.bloom) { this.bloom.strength = sample(n.bloom.strength, t, 0.55); this.bloom.radius = n.bloom.radius ?? 0.35; this.bloom.threshold = n.bloom.threshold ?? 0.2; }
       const all = this.lights ? this.pops.concat([this.lights]) : this.pops;
@@ -559,9 +578,13 @@
       // shown behind everything; while it shows, the sky is hidden and the city and the street keep their depth (so motes and plates pass
       // behind buildings) but add only their own light (lit windows, lamp pools), which the JSON still animates
       const bd = (n.backdrops || []).find(b => t >= b.time[0] && t < b.time[1] && b._img);
-      if (bd) { if (!this.bdTex) { this.bdTex = new T.Texture(); this.bdTex.colorSpace = T.SRGBColorSpace; }
-        if (this.bdTex.image !== bd._img) { this.bdTex.image = bd._img; this.bdTex.needsUpdate = true; } this.scene.background = this.bdTex; }
-      else this.scene.background = null;
+      if (bd && !this.bdQuad) { this.bdTex = new T.Texture(); this.bdTex.colorSpace = T.NoColorSpace; this.bdTex.minFilter = T.LinearMipmapLinearFilter; this.bdTex.generateMipmaps = true;
+        this.bdU = Object.assign({tMap: {value: this.bdTex}}, STAGE);
+        this.bdQuad = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({vertexShader: BD_V, fragmentShader: staged(BD_F), uniforms: this.bdU, depthTest: false, depthWrite: false}));
+        this.bdQuad.frustumCulled = false; this.bdQuad.renderOrder = -20; this.scene.add(this.bdQuad); }
+      if (bd) { if (this.bdTex.image !== bd._img) { this.bdTex.image = bd._img; this.bdTex.needsUpdate = true; } this.bdQuad.visible = true; }
+      else if (this.bdQuad) this.bdQuad.visible = false;
+      this.scene.background = null;
       const only = bd ? 1 : 0; this.sky.visible = !bd;
       if (this.cityU && this.cityU.uOnly.value !== only) { this.cityU.uOnly.value = only; this.cityM.colorWrite = !bd; this.cityM.needsUpdate = true; }   // the render carries the lit rooms (the same JSON tracks drive them in Blender); the city here keeps only its depth
       if (this.groundU.uOnly.value !== only) { this.groundU.uOnly.value = only; this.groundM.blending = bd ? T.AdditiveBlending : T.NormalBlending; this.groundM.transparent = !!bd; this.groundM.needsUpdate = true; }
