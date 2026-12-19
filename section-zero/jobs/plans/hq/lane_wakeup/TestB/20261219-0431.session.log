@@ -1,0 +1,24 @@
+session_id: 83e03b6d-4c13-4b99-b469-b654f84a294c
+04:31:44 step 0 RUN cd ~/workspace/section-zero/polish && pwd; date; ls OPS-LANE-WAKEUP lane_wake; env session check
+04:31:44 step 0 EXIT 0 polish present, stamp 20261219-0431
+04:31:52 step 1 RUN git fetch repo muse/sz-jobs + read OPS-LANE-WAKEUP.md
+04:31:55 step 1 EXIT 0 fetch+type read
+04:32:00 step 2 RUN asks seen/open/lens + ls previous TestB wakeups
+04:32:00 step 2 EXIT 0 asks+prev listed
+04:32:04 step 3 RUN cat prev 0428 TLDR+resp head
+04:32:04 step 3 EXIT 0 prev pair read
+04:32:08 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0431 --side ravi --claim
+04:32:22 step 5 RUN count open asks compact
+04:32:22 step 4 EXIT 3 lane_wake claim
+04:32:23 step 5 EXIT 0 open count
+04:32:28 step 6 RUN grep lifecycle counts job_instances
+04:32:28 step 6 EXIT 0 queue counts
+04:32:33 step 7 RUN asks.py add MINT picked-none 0431
+04:32:33 step 7 EXIT 0 ask added
+04:32:41 DECIDE picked none exit3, no eligible review/xrev/pass2 (0 SUBMITTED/IN_REVIEW), mint ask A-1204
+04:32:41 step 8 RUN write TLDR 20261219-0431.md + deliverable1 check
+04:32:58 step 8 EXIT 0 TLDR written shape ok
+04:32:58 step 9 RUN jobcommit TLDR-B0431
+04:32:59 step 9 EXIT 0 queued TLDR-B0431
+04:33:03 step 10 RUN verify TLDR file + queued id
+04:33:03 step 10 EXIT 0 queued TLDR-B0431 verified local

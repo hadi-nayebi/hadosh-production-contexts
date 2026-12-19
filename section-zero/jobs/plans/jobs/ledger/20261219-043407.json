@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "TLDR-B0431",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-0431.md",
+   "hq/lane_wakeup/TestB/20261219-0431.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0431 picked none exit3 starved A-1204",
+  "enqueued_at": 1797672779.6125202
+ },
+ {
+  "job_id": "TLDR-0432",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0432.md",
+   "hq/lane_wakeup/Context/20261219-0432.session.log",
+   "hq/lane_wakeup/TestB/20261219-0431-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0431-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 67,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context wakeup 0432 picked none exit3"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0431 accept",
+  "enqueued_at": 1797672802.334088
+ },
+ {
+  "job_id": "SYNC-MERGE-0434",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/75801.md",
+   "jobs/ctx/75848.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0434",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0429-resp.md",
+   "hq/team_ravi/context-20261219-0431__context__0431.md",
+   "hq/team_ravi/production-20261219-0430__production__0430.md",
+   "hq/team_ravi/testb-20261219-0430__testb__0430.md"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
