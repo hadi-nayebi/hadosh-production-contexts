@@ -1,0 +1,7 @@
+session_id: fwd0121-20261219-picked-none-drained
+RUN sync.py quota/head/compare/tree exit 0 head 321092878a43 quota 4651/5000 diff 9 files, zero job_instances, zero ops-type/lanes
+RUN read r-2404 + n-3067 exit 0 blind U6v14 ask main work, sprint mint not claimable
+RUN cmp type/lanes vs 0118 exit 0 byte-identical; job_instances 5131 unchanged
+DECIDE no CLAIMABLE side:noema builder, builders parked => picked none, no claim
+SKIP lane_wake.py execution (synced-repo execution-risk; diff census proof same decision)
+DECIDE prepare WAKEUP+log locally queued TLDR-0121 for main-batcher; no remote write per batcher rule

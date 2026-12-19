@@ -1,0 +1,6 @@
+session_id: worker-execute-20261219-0116-64ec5f73
+RUN ls prior execute dirs + cat 0113 WAKEUP/log/manifest exit 0
+RUN sync.py vs prev 1c6aead18759 exit 0 head 64ec5f7324d4 quota 4702/5000 sync5 5/5 TLDR@v12 RESPOND@v16 resp-debt 131 job_instances 3946 zero changes, n-3066 landed, no ravi past r-2403
+DECIDE no claimable instance landed (r-2403 mint launched only), demand complete, builders stopped -> picked none, no lane_wake claim
+DECIDE prepare WAKEUP+log+manifest locally queued TLDR-0116 per batcher rule, no remote push
+RUN shape check exit 0

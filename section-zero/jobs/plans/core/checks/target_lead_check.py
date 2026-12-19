@@ -102,7 +102,21 @@ _SKELETON = str.maketrans({
     "\u0395": "E", "\u0397": "H", "\u0399": "I", "\u039a": "K",
     "\u039c": "M", "\u039d": "N", "\u039f": "O", "\u03a1": "P",
     "\u03a4": "T", "\u03a7": "X", "\u03bf": "o", "\u03c1": "p",
-    "\u03c5": "u", "\u03c7": "x"})
+    "\u03c5": "u", "\u03c7": "x",
+    # Round-16: small-caps lookalikes (\u1d1b\u1d00\u0280\u0262\u1d07\u1d1b) evaded kind norm.
+    "\u1d00": "A", "\u0299": "B", "\u1d04": "C", "\u1d05": "D",
+    "\u1d07": "E", "\u0262": "G", "\u029c": "H", "\u026a": "I",
+    "\u1d0a": "J", "\u1d0b": "K", "\u029f": "L", "\u1d0d": "M",
+    "\u0274": "N", "\u1d0f": "O", "\u1d18": "P", "\u0280": "R",
+    "\u0455": "S", "\u1d1b": "T", "\u1d1c": "U", "\u1d20": "V",
+    "\u1d21": "W", "\u028f": "Y", "\u1d22": "Z"})
+
+
+def _beat_fold(bid):
+    # Round-16: B001/b001, B001/B01 and B001/B001. are the same beat under
+    # case/padding/trailing-punct drift; exact-string dup checks passed them.
+    bid = re.sub(r"[._-]+$", "", bid.casefold())
+    return re.sub(r"\d+$", lambda m: str(int(m.group())), bid)
 
 def _kind_norm(kind):
     # Round-12: NFKC + format/combining strip + confusable fold, so
@@ -115,21 +129,38 @@ def _kind_norm(kind):
     return re.sub(r"[^A-Z0-9]", "", k.translate(_SKELETON).upper())
 
 
+def _is_target_kind(kind):
+    # Round-16: suffix forms (ARROW_TARGET, VISUAL-TARGET) and list kind
+    # (["TARGET"]) evaded the prefix test; negated forms stay excluded.
+    kinds = kind if isinstance(kind, list) else [kind]
+    for k in kinds:
+        if not isinstance(k, str):
+            continue
+        norm = _kind_norm(k)
+        if norm.startswith(("NONTARGET", "NOTTARGET", "ANTITARGET")):
+            continue
+        if norm.startswith("TARGET") or norm.endswith("TARGET"):
+            return True
+    return False
+
+
 def pulses(obj):
-    """Yield every TARGET pulse dict under obj."""
-    if isinstance(obj, dict):
-        kind = obj.get("kind")
-        if isinstance(kind, str) and _kind_norm(kind).startswith("TARGET"):
-            yield obj
-        for v in obj.values():
-            yield from pulses(v)
-    elif isinstance(obj, list):
-        for v in obj:
-            yield from pulses(v)
+    """Yield every TARGET pulse dict under obj (iterative: round-16 deep
+    nesting outside a beat raised RecursionError out of check())."""
+    stack = [obj]
+    while stack:
+        cur = stack.pop()
+        if isinstance(cur, dict):
+            if _is_target_kind(cur.get("kind")):
+                yield cur
+            stack.extend(cur.values())
+        elif isinstance(cur, list):
+            stack.extend(cur)
 
 
 def check(plans, lo, hi, tol):
     findings, counts = [], {}
+    seen_beats = {}  # round-16: same beat in two units passed target
     for n in range(lo, hi + 1):
         uid = "unit-%02d" % n
         path = os.path.join(plans, "context", "compartments", uid + ".json")
@@ -156,8 +187,10 @@ def check(plans, lo, hi, tol):
         counts[uid] = 0
         # Round-12: a TARGET pulse outside any beat is invisible to the
         # beat-scoped scan; any such pulse is itself a finding (T13).
+        # Round-16: doc-level pulse (beside "unit") was outside that scan.
         if isinstance(unit, dict):
-            outside = {k: v for k, v in unit.items() if k != "beats"}
+            outside = [{k: v for k, v in unit.items() if k != "beats"},
+                       {k: v for k, v in doc.items() if k != "unit"}]
             for p in pulses(outside):
                 counts[uid] += 1
                 findings.append({"unit": uid, "beat": None, "word": p.get("word"),
@@ -170,11 +203,13 @@ def check(plans, lo, hi, tol):
                 or not isinstance(beats, list) or not beats
                 or any(not isinstance(b, dict) or not isinstance(b.get("id"), str)
                        or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", b["id"]) for b in beats)  # round-12: trailing-space/homoglyph beat id
-                or len({b["id"] for b in beats}) != len(beats)):
+                or len({_beat_fold(b["id"]) for b in beats}) != len(beats)
+                or any(_beat_fold(b["id"]) in seen_beats for b in beats)):
             findings.append({"unit": uid, "check": "T9 unit-shape-bad",
                              "value": "unit.id/beats malformed",
                              "expected": "unit.id == %s, beats non-empty dicts with id" % uid})
             continue
+        seen_beats.update({_beat_fold(b["id"]): uid for b in beats})
         for beat in beats:
             try:
                 found = list(pulses(beat))
@@ -410,6 +445,53 @@ def selftest():
         p = os.path.join(r, "context", "compartments", "unit-01.json")
         doc = json.load(open(p)); doc["schema"] = "other/9"; json.dump(doc, open(p, "w"))
     run("planted T9 schema wrong (round-15, r-2401)", schema_wrong, ["T9"])
+
+
+    # Round-16 plants (all exit 0 / exit 2 before the fix).
+    run("planted T1+T2 suffix kind ARROW_TARGET (round-16)",
+        lambda r: _write_unit(r, 1, [_beat(0.57, {"kind": "ARROW_TARGET",
+                                                  "at": 0.15, "word": "B001.w01"})]),
+        ["T1", "T2"])
+    run("planted T1+T2 kind list [TARGET] (round-16)",
+        lambda r: _write_unit(r, 1, [_beat(0.57, {"kind": ["TARGET"],
+                                                  "at": 0.15, "word": "B001.w01"})]),
+        ["T1", "T2"])
+    run("planted T1+T2 small-caps kind (round-16)",
+        lambda r: _write_unit(r, 1, [_beat(0.57, {"kind": "\u1d1b\u1d00\u0280\u0262\u1d07\u1d1b",
+                                                  "at": 0.15, "word": "B001.w01"})]),
+        ["T1", "T2"])
+    run("negated kind NON-TARGET not counted (round-16 guard)",
+        lambda r: _write_unit(r, 1, [_beat(0.57, {"kind": "NON-TARGET",
+                                                  "at": 0.15, "word": "B001.w01"})]),
+        [])
+    def doc_level_pulse(r):
+        _write_unit(r, 1, [_beat(0.57, {"kind": "TARGET", "at": 0.72,
+                                        "word": "B001.w01"})])
+        p = os.path.join(r, "context", "compartments", "unit-01.json")
+        doc = json.load(open(p))
+        doc["pulse"] = {"kind": "TARGET", "at": 0.15, "word": "B001.w01"}
+        json.dump(doc, open(p, "w"))
+    run("planted T13 doc-level pulse outside unit (round-16)", doc_level_pulse, ["T13"])
+    def deep_outside(r):
+        _write_unit(r, 1, [_beat(0.57, {"kind": "TARGET", "at": 0.72,
+                                        "word": "B001.w01"})])
+        p = os.path.join(r, "context", "compartments", "unit-01.json")
+        doc = json.load(open(p))
+        deep = '{"x":' * 3000 + '{"pulse":{"kind":"TARGET","at":0.15,"word":"B001.w01"}}' + '}' * 3000
+        raw = json.dumps(doc).replace('"visual": {}', '"visual": ' + deep)
+        open(p, "w").write(raw)
+    run("planted T13 deep-nested pulse outside beat (round-16)", deep_outside, ["T13"])
+    def dup_beat_across_units(r):
+        _write_unit(r, 1, [_beat(0.57, {"kind": "TARGET", "at": 0.72,
+                                        "word": "B001.w01"})])
+        _write_unit(r, 2, [_beat(0.57, {"kind": "TARGET", "at": 0.72,
+                                        "word": "B001.w01"})])
+        findings, _ = check(r, 1, 2, 0.20)
+        got = sorted(f["check"].split()[0] for f in findings)
+        cases.append(("planted T9 dup beat unit1+unit2 (round-16)",
+                      got == ["T9"], got, ["T9"]))
+    with tempfile.TemporaryDirectory() as _r:
+        dup_beat_across_units(_r)
 
     failed = 0
     for name, ok, got, want in cases:

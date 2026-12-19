@@ -1,0 +1,6 @@
+session_id: fwd0115-20261219-picked-none-drained
+RUN sync.py quota/head/compare/tree exit 0 head b107bcc55fc7 quota 4710/5000 diff 33 files, zero job_instances/ops-type/lanes
+RUN cmp type/lanes vs 0112 exit 0 byte-identical; job_instances 5126 unchanged
+DECIDE no instance/type/lane change + r-2403 zero CLAIMABLE, n-3066 no reopen, mint not landed => picked none, no claim
+SKIP lane_wake.py execution (synced-repo execution-risk; diff census proof same decision)
+DECIDE prepare WAKEUP+log locally queued TLDR-0115 for main-batcher; no remote write per batcher rule

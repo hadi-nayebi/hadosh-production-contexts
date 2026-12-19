@@ -1,0 +1,6 @@
+session_id: worker-execute-20261219-0122-ad48e973
+RUN read skill multi_agent_video_studio + previous Execute 0119 wake/manifest exit 0
+RUN sync.py prev bfb09979a3c5 -> head ad48e973144a exit 0 quota 4639/5000 sync5 5/5 TLDR@v12 RESPOND@v16
+DECIDE zero job_instances changes in 6 commits/17 files, demand 226/100 0/0, no side:noema claimable -> picked none, claim nothing, mint nothing
+DECIDE new r-2404 U6v14 / r-2405 U7v12 blind asks are lead work, routed in actions, not lane pick
+RUN write WAKEUP+session log+manifest locally, commit queued TLDR-0122 for main batcher per batcher rule exit 0

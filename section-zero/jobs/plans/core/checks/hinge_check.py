@@ -123,6 +123,13 @@ _SKELETON = str.maketrans({
     "\u03a4": "T", "\u03a7": "X", "\u03bf": "o", "\u03c1": "p",
     "\u03c5": "u", "\u03c7": "x"})
 
+
+def _beat_fold(bid):
+    # Round-16: B001/b001, B001/B01 and B001/B001. are the same beat under
+    # case/padding/trailing-punct drift; exact-string dup checks passed them.
+    bid = re.sub(r"[._-]+$", "", bid.casefold())
+    return re.sub(r"\d+$", lambda m: str(int(m.group())), bid)
+
 def _fold(s):
     return s.translate(_SKELETON).casefold()
 
@@ -189,12 +196,14 @@ def check(plans, lo, hi):
         beats = a.get("beats") if isinstance(a, dict) else None
         def beats_bad(u):
             bs = u.get("beats") if isinstance(u, dict) else None
+            # Round-16: ZW/homoglyph beat ids passed hinge (only strip was
+            # checked); same ASCII shape as compartments/target, folded dup.
             return (not isinstance(bs, list) or not bs
                     or any(not isinstance(x, dict)
                            or not isinstance(x.get("id"), str)
-                           or x["id"] != x["id"].strip() or not x["id"]
+                           or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", x["id"])
                            for x in bs)
-                    or len({x["id"] for x in bs}) != len(bs)
+                    or len({_beat_fold(x["id"]) for x in bs}) != len(bs)
                     or [x["id"] for x in bs] != sorted(x["id"] for x in bs))
         if (not isinstance(a, dict) or not isinstance(b, dict)
                 or a.get("id") != "unit-%02d" % n or b.get("id") != "unit-%02d" % (n + 1)
@@ -205,7 +214,8 @@ def check(plans, lo, hi):
             continue
         seams += 1
         beat = beats[-1]["id"]
-        dup = sorted({x["id"] for x in a["beats"]} & {x["id"] for x in b["beats"]})
+        dup = sorted({_beat_fold(x["id"]) for x in a["beats"]}
+                     & {_beat_fold(x["id"]) for x in b["beats"]})
         if dup:
             findings.append({"seam": seam, "beat": beat,
                              "check": "H7 beat-in-both-units", "value": dup,
@@ -241,13 +251,22 @@ def check(plans, lo, hi):
                 if isinstance(ca, list) else []
             # Round-12: carry entry shape — non-empty string node and a
             # present non-stub state; extra keys must not rescue a stub.
+            _PLACEHOLDER = {"tbd", "todo", "null", "none", "unknown",
+                            "placeholder", "n/a", "?"}
             def _entry_bad(x):
+                # Round-16: punctuation/combining-only node ("!!!") folds to
+                # "" yet passed both sides; TBD/null placeholder node/state
+                # agreed on both sides passed as a real carry.
                 return (not isinstance(x, dict) or _stub(x)
                         or not isinstance(x.get("node"), str) or _stub(x["node"])
                         or x["node"] != x["node"].strip()
+                        or not _fold_node(x["node"])
+                        or x["node"].strip().casefold() in _PLACEHOLDER
                         or any(__import__("unicodedata").category(c) == "Cf"
                                for c in x["node"])
-                        or "state" not in x or _stub(x["state"]))
+                        or "state" not in x or _stub(x["state"])
+                        or (isinstance(x.get("state"), str)
+                            and x["state"].strip().casefold() in _PLACEHOLDER))
             def _keyed(c):
                 return {_fold_node(x["node"]): x for x in c
                         if isinstance(x, dict) and isinstance(x.get("node"), str)} \
@@ -261,6 +280,7 @@ def check(plans, lo, hi):
                 or _ka.keys() != _kb.keys()
                 or any(not _strict_eq(_ka[k], _kb[k]) for k in _ka)
                 or any(_entry_bad(x) for x in ca)
+                or any(_entry_bad(x) for x in cb)
                 or len({json.dumps(x, sort_keys=True, default=str) for x in ca}) != len(ca)
                 or len({json.dumps(x, sort_keys=True, default=str) for x in nodes}) != len(nodes))
         except RecursionError:
@@ -515,6 +535,31 @@ def selftest():
         p = os.path.join(root, "context", "compartments", "unit-01.json")
         doc = json.load(open(p)); del doc["schema"]; json.dump(doc, open(p, "w"))
     run("planted H5 schema missing (round-15, r-2401)", schema_missing, ["H5"])
+
+
+    # Round-16 plants (all exit 0 before the fix).
+    def _r16(c, beats1=("B009",), beats2=("B010",), beat="B009"):
+        def setup(root):
+            so = [{"beat": beat, "owner": "unit-01"}]
+            _write_unit(root, 1, list(beats1), {"carry_out": c, "seam_owner": so})
+            _write_unit(root, 2, list(beats2), {"carry_in": c, "seam_owner": so})
+        return setup
+    run("planted H4 punctuation-only node (round-16)",
+        _r16([{"node": "!!!", "state": "lit"}]), ["H4"])
+    run("planted H4 combining-only node (round-16)",
+        _r16([{"node": "\u0301", "state": "lit"}]), ["H4"])
+    run("planted H4 placeholder TBD node/state (round-16)",
+        _r16([{"node": "TBD", "state": "TBD"}]), ["H4"])
+    run("planted H4 placeholder null-string state (round-16)",
+        _r16([{"node": "tray", "state": "null"}]), ["H4"])
+    run("planted H5 ZW beat id seam (round-16)",
+        _r16(carry, beats1=("B001", "B00\u200b2"), beat="B00\u200b2"), ["H5"])
+    run("planted H5 homoglyph beat id seam (round-16)",
+        _r16(carry, beats1=("B001", "\u0412002"), beat="\u0412002"), ["H5"])
+    run("planted H7 beat case-dup across seam (round-16)",
+        _r16(carry, beats1=("B001", "B002"), beats2=("b002",), beat="B002"), ["H7"])
+    run("planted H7 beat padding-dup across seam (round-16)",
+        _r16(carry, beats1=("B001", "B002"), beats2=("B02",), beat="B002"), ["H7"])
 
     failed = 0
     for name, ok, got, want in cases:

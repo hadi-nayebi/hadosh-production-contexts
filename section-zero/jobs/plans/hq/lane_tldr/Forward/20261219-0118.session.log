@@ -1,0 +1,6 @@
+session_id: fwd0118-20261219-picked-none-drained
+RUN sync.py quota/head/compare/tree exit 0 head bfb09979a3c5 quota 4683/5000 diff 33 files, sole instance side:ravi reviewer CLAIMED, zero ops-type/lanes
+RUN cmp type/lanes vs 0115 exit 0 byte-identical; job_instances 5131 (+3 ravi legibility files)
+DECIDE no CLAIMABLE side:noema builder, r-2403 mint not landed, builders parked => picked none, no claim
+SKIP lane_wake.py execution (synced-repo execution-risk; diff census proof same decision)
+DECIDE prepare WAKEUP+log locally queued TLDR-0118 for main-batcher; no remote write per batcher rule

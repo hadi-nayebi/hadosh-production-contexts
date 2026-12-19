@@ -1,0 +1,9 @@
+session_id: worker-execute-20261219-0107-85a117b3
+RUN read skill multi_agent_video_studio exit 0
+RUN ls prior execute dirs exit 0 (0104 latest)
+RUN cat 0104 sync.out+manifest+WAKEUP+log exit 0
+RUN sync.py vs prev b70edc68499f exit 0 head 85a117b31924 quota 4753/5000 sync5 5/5 TLDR@v12 RESPOND@v16 Execute=builder max_claimed 1 resp-debt 131 job_instances 3946 zero job_instances changes
+RUN read r-2402 whole exit 0 (U7 v11 blind ask supersedes v10, U6 v13 stands)
+DECIDE no claimable instance minted, demand complete, builders stopped -> picked none, no lane_wake claim
+DECIDE prepare WAKEUP+log+manifest locally queued TLDR-0107 per batcher rule, no remote push
+RUN shape check grep counts exit 0

@@ -119,6 +119,13 @@ _QUALIFIER = re.compile(
     r"|\bONCE\s+LOCKED\b|\bLOCKED\s+NO\s+MORE\b", re.I)
 
 
+
+def _beat_fold(bid):
+    # Round-16: B001/b001, B001/B01 and B001/B001. are the same beat under
+    # case/padding/trailing-punct drift; exact-string dup checks passed them.
+    bid = re.sub(r"[._-]+$", "", bid.casefold())
+    return re.sub(r"\d+$", lambda m: str(int(m.group())), bid)
+
 def _affirms_locked(text, n=None):
     # Round-10 major: first-line-only was evadable by a line-2 reopen/
     # supersede note under a retained LOCKED header, qualifier forms
@@ -140,8 +147,11 @@ def _affirms_locked(text, n=None):
     # Round-13: a plain meta line after the head block ("Note: this
     # transcript is NOT LOCKED anymore", line 25) evaded every scan.
     # Meta-prefixed / marker-initial lines anywhere are status, not dialogue.
+    # Round-16: "**Note:** NOT LOCKED" and "Editor's note: ..." past the
+    # head block evaded the meta scan (markdown emphasis / possessive).
     meta = "\n".join(x for x in lines if re.match(
-        r"\s*(?:#|>|[-*]\s*)?(?:note|status|update|warning|attention|important"
+        r"\s*(?:#|>|[-*+]\s*)?[*_]{0,2}(?:editor'?s\s+)?"
+        r"(?:note|status|update|warning|attention|important"
         r"|reopened|superseded|unlocked|not\s+locked)\b", x, re.I))
     scan = head + "\n" + headers + "\n" + meta
     if _NEG_LOCKED.search(scan) or _DRAFT_MARKER.search(scan) \
@@ -153,15 +163,31 @@ def _affirms_locked(text, n=None):
                 return False
             if not re.search(r"(?<![-\w])LOCKED(?![-\w])", line, re.I):
                 return False
+            # Round-16: strikethrough / "LOCKED — no, not yet" / "temporarily
+            # LOCKED for now" affirmed cleanly. Weak qualifiers checked on
+            # the affirming line only, so dialogue "for now" cannot trip it.
+            if re.search(r"~~[^~]*\bLOCKED\b|\bTEMPORARILY\b|\bFOR NOW\b"
+                         r"|\bNOT YET\b|\bLOCKED\s*[\u2014\u2013,:-]\s*NO\b"
+                         r"|\bLOCKED UNTIL\b", line, re.I):
+                return False
             # Round-13: another unit's LOCKED transcript copied into this
             # unit's dir affirmed cleanly; a unit number named in the
             # affirming line must be this unit.
-            m = re.search(r"\bunit[-\s]?(\d+)\b", line, re.I)
-            if n is not None and m and int(m.group(1)) != n:
-                return False
+            # Round-16: "Units 3-4" (plural/range) and "U3" headers in
+            # unit-01 evaded the singular unit-<n> test.
+            if n is not None:
+                named = [(int(a), int(b) if b else int(a)) for a, b in
+                         re.findall(r"\bunits?[-\s]?(\d+)(?:\s*[-\u2013]\s*(\d+))?\b",
+                                    line, re.I)]
+                named += [(int(a), int(a)) for a in
+                          re.findall(r"\bU(\d{1,2})\b", line)]
+                if named and not any(lo <= n <= hi for lo, hi in named):
+                    return False
             # r-2403 ruling: body under 10 words is a stub, not locked.
-            body = " ".join(x for x in lines[i + 1:]
-                            if not re.match(r"\s*(#|status\s*:)", x, re.I))
+            # Round-16: an HTML comment alone supplied the 10 body words.
+            body = re.sub(r"<!--.*?-->", " ", "\n".join(
+                x for x in lines[i + 1:]
+                if not re.match(r"\s*(#|status\s*:)", x, re.I)), flags=re.S)
             return len(re.findall(r"[A-Za-z]{2,}", body)) >= 10
     return False
 
@@ -174,6 +200,9 @@ def locked_transcript(plans, n):
     of reporting a present file as C3 "transcript-missing"."""
     d = os.path.join(plans, "context", "units", "unit-%02d" % n)
     canonical = os.path.join(d, "TRANSCRIPT_LOCKED.md")
+    if os.path.lexists(canonical) and not os.path.isfile(canonical):
+        # Round-16: canonical as a directory fell through to a stale alt.
+        return None, False, "TRANSCRIPT_LOCKED.md present but not a file"
     if os.path.isfile(canonical):
         try:
             with open(canonical, encoding="utf-8-sig") as fh:
@@ -189,6 +218,11 @@ def locked_transcript(plans, n):
     error = None
     for path in sorted(glob.glob(os.path.join(d, "TRANSCRIPT*.md"))):
         if not os.path.isfile(path):
+            continue
+        # Round-16: TRANSCRIPT_NOT_LOCKED.md / TRANSCRIPT_DRAFT.md with a
+        # LOCKED head affirmed; the filename is a status claim too.
+        if re.search(r"NOT[_-]?LOCKED|UNLOCKED|DRAFT|SUPERSEDED|REVOKED|STALE|_OLD\b",
+                     os.path.basename(path), re.I):
             continue
         try:
             with open(path, encoding="utf-8-sig") as fh:
@@ -227,16 +261,19 @@ def check(plans, lo, hi):
                         or any(not isinstance(b, dict)
                                or not isinstance(b.get("id"), str)
                                or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", b["id"]) for b in beats)  # round-12: homoglyph/ZW beat ids
-                        or len({b["id"] for b in beats
-                                if isinstance(b, dict)}) != len(beats)):
+                        or len({_beat_fold(b["id"]) for b in beats
+                                if isinstance(b, dict)
+                                and isinstance(b.get("id"), str)}) != len(beats)):
                     raise ValueError("unit.id=%r beats-shape=%s"
                                      % (unit.get("id") if isinstance(unit, dict) else None,
                                         type(beats).__name__))
-                dup_global = [b["id"] for b in beats if b["id"] in seen_beats]
+                dup_global = [b["id"] for b in beats
+                              if _beat_fold(b["id"]) in seen_beats]
                 if dup_global:
                     raise ValueError("beat id(s) %s already in %s"
-                                     % (dup_global, seen_beats[dup_global[0]]))
-                seen_beats.update({b["id"]: uid for b in beats})
+                                     % (dup_global,
+                                        seen_beats[_beat_fold(dup_global[0])]))
+                seen_beats.update({_beat_fold(b["id"]): uid for b in beats})
             except (ValueError, KeyError, TypeError, AttributeError, OSError, RecursionError, json.JSONDecodeError) as exc:
                 findings.append({"unit": uid, "check": "C2 compartment-bad",
                                  "value": str(exc),
@@ -538,6 +575,53 @@ def selftest():
         open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "wb").write(
             b"\xef\xbb\xbf# locked\none two three four five six seven eight nine ten eleven\n")
     run("transcript utf-8 BOM passes (round-15, r-2401)", transcript_bom, [])
+
+
+    # Round-16 plants (all exit 0 before the fix).
+    def _r16_transcript(text, name="TRANSCRIPT_LOCKED.md", beats=None):
+        def setup(root):
+            _plant(root, 1, transcript=None)
+            if beats is not None:
+                p = os.path.join(root, "context", "compartments", "unit-01.json")
+                doc = json.load(open(p))
+                doc["unit"]["beats"] = [{"id": b} for b in beats]
+                json.dump(doc, open(p, "w"))
+            d = os.path.join(root, "context", "units", "unit-01")
+            os.makedirs(d, exist_ok=True)
+            open(os.path.join(d, name), "w").write(text)
+        return setup
+    _r16_body = "one two three four five six seven eight nine ten eleven\n"
+    _r16_good = "# Unit 1 transcript \u2014 LOCKED by Hadi\n" + _r16_body
+    _r16_filler = "".join("filler line %d with several plain words here\n" % i
+                          for i in range(24))
+    run("planted C3 bold-meta NOT LOCKED line25+ (round-16)",
+        _r16_transcript(_r16_good + _r16_filler
+                        + "**Note:** this transcript is NOT LOCKED anymore\n"), ["C3"])
+    run("planted C3 editor-note NOT LOCKED line25+ (round-16)",
+        _r16_transcript(_r16_good + _r16_filler
+                        + "Editor's note: this is NOT LOCKED anymore\n"), ["C3"])
+    run("planted C3 strikethrough LOCKED header (round-16)",
+        _r16_transcript("# Unit 1 transcript \u2014 ~~LOCKED~~ by Hadi\n" + _r16_body), ["C3"])
+    run("planted C3 LOCKED no-not-yet header (round-16)",
+        _r16_transcript("# Unit 1 transcript \u2014 LOCKED \u2014 no, not yet\n" + _r16_body), ["C3"])
+    run("planted C3 temporarily LOCKED header (round-16)",
+        _r16_transcript("# Unit 1 transcript \u2014 temporarily LOCKED for now\n" + _r16_body), ["C3"])
+    run("planted C3 wrong-unit Units 3-4 header (round-16)",
+        _r16_transcript("# Units 3-4 transcript \u2014 LOCKED by Hadi\n" + _r16_body), ["C3"])
+    run("planted C3 wrong-unit U3 header (round-16)",
+        _r16_transcript("# U3 transcript \u2014 LOCKED by Hadi\n" + _r16_body), ["C3"])
+    run("planted C3 alt TRANSCRIPT_NOT_LOCKED affirming (round-16)",
+        _r16_transcript(_r16_good, name="TRANSCRIPT_NOT_LOCKED.md"), ["C3"])
+    def canon_dir_alt(root):
+        _r16_transcript(_r16_good, name="TRANSCRIPT_v1.md")(root)
+        os.makedirs(os.path.join(root, "context", "units", "unit-01",
+                                 "TRANSCRIPT_LOCKED.md"))
+    run("planted C3 canonical dir + stale alt (round-16)", canon_dir_alt, ["C3"])
+    run("planted C2 beat case-dup B001+b001 (round-16)",
+        _r16_transcript(_r16_good, beats=["B001", "b001"]), ["C2"])
+    run("planted C3 body only HTML comment (round-16)",
+        _r16_transcript("# Unit 1 transcript \u2014 LOCKED\n<!-- "
+                        + _r16_body.strip() + " -->\n"), ["C3"])
 
     failed = 0
     for name, ok, got, want in cases:

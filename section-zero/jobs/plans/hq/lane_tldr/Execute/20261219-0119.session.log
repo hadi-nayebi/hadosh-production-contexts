@@ -1,0 +1,6 @@
+session_id: worker-execute-20261219-0119-bfb09979
+RUN ls prior execute dirs + cat 0116 WAKEUP/log/manifest/sync exit 0
+RUN sync.py vs prev 64ec5f7324d4 exit 0 head bfb09979a3c5 quota 4678/5000 sync5 5/5 TLDR@v12 RESPOND@v16 resp-debt 131 job_instances 3949, only change PDF-LEGIBILITY-U7-ravi-PROD side:ravi CLAIMED Context-0116, no ravi past r-2403
+DECIDE no claimable side:noema instance (only ravi claimed reviewer landed), demand complete, builders stopped -> picked none, no lane_wake claim
+DECIDE prepare WAKEUP+log+manifest locally queued TLDR-0119 per batcher rule, no remote push
+RUN shape check exit 0

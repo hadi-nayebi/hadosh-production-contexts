@@ -1,0 +1,8 @@
+session_id: worker-execute-20261219-0101-b70edc68
+RUN read skill multi_agent_video_studio exit 0
+RUN ls prior execute dirs + gh bin exit 0 (0058 latest)
+RUN cat 0058 manifest+sync.py+WAKEUP exit 0
+RUN sync.py vs prev 511c2c5f968a exit 0 head b70edc68499f quota 4773/5000 sync5 5/5 TLDR@v12 RESPOND@v16 resp-debt 131 job_instances 3946
+DECIDE compare 1 commit n-3065 zero job_instances changes, demand 226/100 ready/running 0/0 -> picked none, no lane_wake claim (nothing claimable minted)
+RUN fetch n-3065 head exit 0 (U7v9=80, r-2395..2399 answered, lanedrain16 landed Execute 0040/0043/0046, builders stopped until U8 v8)
+DECIDE prepare WAKEUP+log+manifest locally queued TLDR-0101 per batcher rule, no remote push

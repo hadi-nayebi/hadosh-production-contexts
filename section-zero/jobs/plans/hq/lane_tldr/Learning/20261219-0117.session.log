@@ -1,0 +1,8 @@
+session_id: learning-0117-worker-f759db3d
+RUN sync exit 0 (head f759db3d127a5791f6a4db3e5e3543fb0e137c91, quota 4696/5000, OPS-LANE-TLDR v12, OPS-LANE-RESPOND v16, lanes.noema.yaml v1 Learning=condenser, tree 55027 paths truncated=False, learning wakes 126 resps 78 unclosed 48 latest landed 0047, condenser_named [], sync-set files all present)
+RUN audit exit 0 (r-2401 200 gap closed in-flight, r-2403 U7 v11 non-maker 91 v12 building blind owed, U6 v13 non-maker 94 vs blind 81, PIPELINE claimable 0 generated 21:01Z stale 556 min, 0057+0107 queued not in git)
+RUN shape-check exit 0 (bound lines exactly once each, picked none + queued TLDR-0117 + checks 1/1 coherence)
+DECIDE picked none: no CLAIMABLE side:noema condenser instance; never mint, never side:ravi
+DECIDE bounded audit unit: resp-debt effective 51 + r-2401 gap closure + blind moving-target recurrence condensed
+DECIDE commit queued TLDR-0117 for main batcher per BATCHER RULE; no remote write attempted
+SKIP lane_wake.py --claim: full-tree census condenser [] proves picker would return none; claim nothing
