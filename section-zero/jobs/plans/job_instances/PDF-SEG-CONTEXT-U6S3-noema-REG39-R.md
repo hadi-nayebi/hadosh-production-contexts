@@ -131,7 +131,7 @@ transcript_sha: 63f7522fd7cef2b69067ade0ec4d5b542379b90c
 standards_sha: 02ed877b55a3918d22303713c825040800d81cb2
 side: noema
 lead_inbox: inbox_noema
-context_pack: plans/job_instances/PDF-SEG-CONTEXT-U6S3-noema-REG39/context_pack.md
+context_pack: plans/job_instances/PDF-SEG-CONTEXT-U6S3-noema-REG39-R/context_pack.md
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 minted_by: ravi
 held_minutes: 0
@@ -157,6 +157,7 @@ attempt_history:
 history:
 - 2026-12-19T16:38:18+00:00 PLANNED->PENDING redo of PDF-SEG-CONTEXT-U6S3-noema-REG39
 - 2026-12-19T16:45:49+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-19T16:49:03+00:00 context_pack field corrected to REG39-R pack (n-3167)
 critique:
 - pass: 1
   by: Production
