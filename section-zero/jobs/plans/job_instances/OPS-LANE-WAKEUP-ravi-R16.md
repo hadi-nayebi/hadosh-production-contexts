@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R16
 type_version: 15
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R16 OPS-LANE-WAKEUP v15 skill-injected (accept_output false): the next real wake of the named lane runs as this test instance with the owner-accepted convention skill injected; report
   judged against git. Aspect this round: second-wake continuity - the wake reads the previous wakeup report and its paired response, names any resp-debt as escalation without letting it block the pick,
@@ -123,11 +123,11 @@ redo_of: ''
 deadline: ''
 claimed_by: Context-0334
 claimed_at: '2026-12-19T08:35:19+00:00'
-maker_run: ''
+maker_run: Context-0334
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T08:37:10+00:00'
+own_minutes: 1.9
 attempts: 0
 report_file: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R16.md
 lane: Context
@@ -164,7 +164,10 @@ history:
 - 2026-12-19T08:08:21+00:00 PLANNED->PENDING minted
 - 2026-12-19T08:26:24+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0318
 - 2026-12-19T08:35:19+00:00 CLAIMABLE->CLAIMED by Context-0334
+- 2026-12-19T08:37:10+00:00 CLAIMED->RUNNING
+- 2026-12-19T08:37:10+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R16.md
 kill_at: '2026-12-19T08:55:19+00:00'
+seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R16.md
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions

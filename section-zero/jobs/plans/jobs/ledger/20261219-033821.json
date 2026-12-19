@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "ENG-seal-03371093",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-ravi-R16.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: OPS-LANE-WAKEUP-ravi-R16",
+  "enqueued_at": 1797669432.1254218
+ },
+ {
+  "job_id": "TLDR-0334",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0334.md",
+   "hq/lane_wakeup/Context/20261219-0334.session.log",
+   "hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R16.md",
+   "hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R16.session.log",
+   "job_instances/OPS-LANE-WAKEUP-ravi-R16.md"
+  ],
+  "deletes": [],
+  "lines_added": 114,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Context wakeup R16 second-wake continuity",
+  "enqueued_at": 1797669453.2167616
+ },
+ {
+  "job_id": "TLDR-B0336",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0336.md",
+   "hq/lane_wakeup/TestB/20261219-0336.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0336 picked none exit4",
+  "enqueued_at": 1797669454.3303473
+ },
+ {
+  "job_id": "SWEEP-0338",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0329-resp.md",
+   "hq/team_ravi/production-20261219-0335__production__0335.md",
+   "hq/team_ravi/testb-20261219-0336__testb__0336.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
