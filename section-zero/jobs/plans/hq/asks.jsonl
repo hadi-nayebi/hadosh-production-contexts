@@ -7745,3 +7745,10 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T09:26:28Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T09:26:58Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T09:26:58Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T09:29:01Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T09:29:01Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T09:29:32Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T09:29:33Z"}
+{"ev": "add", "id": "A-1203", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint ravi-side TestB-claimable test work: lane_wake exit3 NONE claimable at 0428, 0 CLAIMABLE/SUBMITTED/IN_REVIEW, sole PENDING PDF-LEGIBILITY-U8-ravi-R53 not claimable", "evidence": "TestB 0428 lane_wake exit3 NONE claimable; queue grep 0 CLAIMABLE 0 SUBMITTED/IN_REVIEW 1 PENDING PDF-LEGIBILITY-U8-ravi-R53; resp-debt 6 oldest 20261218-1603; fresh head 312b0c2f3d; repeats A-37", "concept": "C149", "ts": "2026-12-19T09:29:44Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T09:30:05Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T09:30:06Z"}

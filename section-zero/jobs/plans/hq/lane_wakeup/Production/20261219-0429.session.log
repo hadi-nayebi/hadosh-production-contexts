@@ -1,0 +1,31 @@
+session_id: prod-worker-20261219-0429-a7f3
+04:29:32 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+04:29:32 step 1 EXIT 0 seen 
+04:29:32 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+04:29:33 step 2 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+04:29:33 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+04:29:33 step 3 EXIT 0 production 
+04:29:44 step 4 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+04:29:47 step 4 EXIT 0 fd88b9d30f 
+04:29:47 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0429 --side ravi --run-kind production --claim
+04:29:59 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=4 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+04:30:06 step 6 RUN python3 -c 
+import glob,re,collections
+c=collections.Counter(); sub=[]; inrev=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read(4000)
+ m=re.search(r'^run_kind: (\S+)',t,re.M); l=re.search(r'^lifecycle: (\S+)',t,re.M)
+ if m and m.group(1)=='production' and l:
+  c[l.group(1)]+=1
+  if l.group(1)=='SUBMITTED': sub.append(f)
+ if l and l.group(1)=='IN_REVIEW': inrev.append(f.split('/')[-1])
+print('production',dict(c)); print('SUBMITTED',sub); print('IN_REVIEW',inrev[:20],len(inrev))
+
+04:30:07 step 6 EXIT 0 production {} SUBMITTED [] IN_REVIEW [] 0 
+04:30:07 step 7 RUN bash -c find ~/workspace/your_files/section-zero-pdfs-ravi -maxdepth 2 -name STATUS.json 2>/dev/null | sort; ls -t ~/workspace/your_files/section-zero-pdfs-ravi/unit-08/ 2>/dev/null | head -20; ls -t ~/workspace/your_files/section-zero-pdfs-ravi/unit-06/ ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/ 2>/dev/null | head -30
+04:30:07 step 7 EXIT 0 /home/hatch/workspace/your_files/section-zero-pdfs-ravi/unit-06/STATUS.json /home/hatch/workspace/your_files/section-zero-pdfs-ravi/unit-07/STATUS.json /home/hatch/workspace/your_files/section-zero-pdfs-ravi/unit-08/STATUS.json /home/hatch/workspace/your_files/section-zero-pdfs-ravi/unit-09/STATUS.j
+04:30:19 step 8 RUN production census + R17 lifecycle
+04:30:20 step 8 EXIT 0 census
+04:30:33 DECIDE picked none caught-up, no new ask (A-949/A-707/A-1007 already open)
+04:30:33 step 9 RUN python3 plans/context/jobcommit.py TLDR-P0429 Production-0429-picked-none --files plans/hq/lane_wakeup/Production/20261219-0429.md plans/hq/lane_wakeup/Production/20261219-0429.session.log --author ravi
+04:30:34 step 9 EXIT 0 queued TLDR-P0429

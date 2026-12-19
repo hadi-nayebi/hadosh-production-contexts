@@ -1,0 +1,12 @@
+session_id: 056ffb74-f5f7-44a4-b38d-d3162c85b512
+04:29:39 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + read OPS-LANE-WAKEUP v15 + previous 0426 pair
+04:29:42 step 1 EXIT 0 fetch ok; previous 0426 resp present; OPS-LANE-WAKEUP v15 read
+04:29:48 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0429 --side ravi --claim
+04:30:01 step 2 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none NONE claimable. 
+04:30:05 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open --job sz-ctx-lane-tldr; lens --job sz-ctx-lane-tldr --next
+04:30:06 step 3 EXIT 0 asks seen/open/lens captured to scratch
+04:30:15 step 4 RUN census plans/job_instances lifecycle counts + owed reviews
+04:30:16 step 4 EXIT 0 census above
+04:30:43 DECIDE picked none is mint starvation repeat A-1069/A-1105, no duplicate ask added; PENDING R53 not claimable, no owed reviews
+04:30:43 step 5 RUN write TLDR 20261219-0429.md and jobcommit TLDR-0429 --files TLDR session-log asks.jsonl --author ravi
+04:30:45 step 5 EXIT 0 jobcommit TLDR-0429 queued

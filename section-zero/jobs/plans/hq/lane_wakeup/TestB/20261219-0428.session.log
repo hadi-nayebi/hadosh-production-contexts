@@ -1,0 +1,20 @@
+session_id: 4a21fa5b-6100-47c1-9f02-af11aa97566e
+04:28:51 step 0 RUN date/ls/mkdir/uuid (stamp setup)
+04:28:51 step 0 EXIT 0 stamp 20261219-0428 sid 4a21fa5b-6100-47c1-9f02-af11aa97566e
+04:28:55 step 1 RUN git fetch repo muse/sz-jobs + ls previous TestB
+04:28:57 step 1 EXIT 0 fresh fetched, previous listed
+04:29:01 step 2 RUN cat prev 0425-resp + asks seen/open/lens
+04:29:01 step 2 EXIT 0 prev+asks read
+04:29:07 step 3 RUN lane_wake --lane TestB --worker TestB-0428 --side ravi --claim
+04:29:14 step 3 EXIT 3 lane_wake NONE claimable
+04:29:29 step 4 RUN inspect queue lifecycles + asks add help
+04:29:29 step 4 EXIT 0 queue inspected
+04:29:44 step 5 RUN asks.py add MINT picked-none 0428
+04:29:44 step 5 EXIT 0 ask added
+04:29:51 DECIDE picked-none exit3 verified 0 CLAIMABLE/SUBMITTED/IN_REVIEW; MINT ask A-1203 added, repeats A-37
+04:29:51 step 7 RUN write TLDR 20261219-0428.md
+04:30:08 step 7 EXIT 0 TLDR written
+04:30:08 step 8 RUN jobcommit TLDR-B0428
+04:30:14 step 8 EXIT 0 jobcommit TLDR-B0428 queued
+04:30:14 step 9 RUN verify TLDR bound lines + session counts
+04:30:14 step 9 EXIT 0 verified queued TLDR-B0428
