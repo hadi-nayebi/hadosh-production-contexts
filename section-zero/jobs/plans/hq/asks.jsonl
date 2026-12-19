@@ -10626,3 +10626,8 @@
 {"ev": "reject", "id": "A-1458", "why": "Superseded/done, close evidence not machine-verifiable: Done: two-board dashboards time-series every 30min running 2026-12-19.", "ts": "2026-12-19T22:13:49Z"}
 {"ev": "reject", "id": "A-1467", "why": "Superseded/done, close evidence not machine-verifiable: Done: time-series two-board dashboards every 30min running 2026-12-19.", "ts": "2026-12-19T22:13:49Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T22:15:32Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T22:16:29Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T22:16:39Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T22:16:40Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T22:17:30Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T22:17:32Z"}

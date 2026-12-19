@@ -1,0 +1,18 @@
+session_id: ctx1710-5a972f5b79a4
+17:10:37 DECIDE stamp 1710 (scheduled 1708); worker Part A only, agent Part B responds; prev 1705 TLDR read, no 1705 resp yet (resp-debt to note, not a pick block)
+17:10:48 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD; cat plans/hq/lane_wakeup/Context/20261219-1705-resp.md
+17:10:56 step 1 EXIT 0 fresh head above; 1705 resp present and read
+17:11:20 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+17:11:22 step 2 EXIT 0 asks captured scratch/ctx1710-asks.txt
+17:11:53 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1710 --side ravi --claim
+17:12:28 step 3 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED PDF-SEG-DRAFT-U7S5-ravi-REG48: own-side IN_REVIEW: its single review must be the other side's cross-r
+17:12:39 step 4 RUN census lifecycle counts + REG48 front matter + owed reviews
+17:12:39 step 4 EXIT 0 census above
+17:13:00 DECIDE picked none exit4 both REG48 copies skipped (ravi IN_REVIEW own-side, noema SUBMITTED awaiting own-side stamp); picker/mint fault under A-1487/A-1488, no duplicate asks
+17:13:10 step 5 RUN python3 plans/context/jobcommit.py TLDR-1710 "Context 1710 wakeup picked none exit4" --files plans/hq/lane_wakeup/Context/20261219-1710.md plans/hq/lane_wakeup/Context/20261219-1710.session.log plans/hq/asks.jsonl --author ravi
+17:13:22 step 5 EXIT 20 jobcommit TLDR-1710
+17:14:56 step 6 RUN jobcommit dry-run without asks.jsonl (step5 exit20 CORE R17 with asks.jsonl); then real commit same files
+17:15:01 step 6 EXIT 20 jobcommit TLDR-1710 without asks.jsonl (dry-run exit 0 files=3)
+17:15:19 DECIDE TLDR-1710 id collides with 2026-12-12 row 8018 status done no target_file (CORE R17 exit20 x2); use TLDR-1710a suffix allowed by check, update TLDR commit lines
+17:15:31 step 7 RUN python3 plans/context/jobcommit.py TLDR-1710a "Context 1710 wakeup picked none exit4" --files plans/hq/lane_wakeup/Context/20261219-1710.md plans/hq/lane_wakeup/Context/20261219-1710.session.log plans/hq/asks.jsonl --author ravi
+17:15:37 step 7 EXIT 0 jobcommit TLDR-1710a queued

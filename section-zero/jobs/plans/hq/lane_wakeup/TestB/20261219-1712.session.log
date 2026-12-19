@@ -1,0 +1,12 @@
+session_id: sz-testb-20261219-1712-worker
+17:12:54 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + previous TestB 1708 pair
+17:12:54 step 1 EXIT 0 fresh head a684505bfe4, previous resp present
+17:12:54 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1712 --side ravi --claim
+17:13:37 step 2 EXIT 3 NONE claimable, resp-debt 12 oldest 20261218-1603
+17:13:37 step 3 RUN asks seen/open/lens + REG48 lifecycle + fresh head
+17:14:36 step 3 EXIT 0 asks 29 open all REPEATED, lens growth, REG48 both DONE, head a684505bfe4
+17:14:36 DECIDE picked none exit3: queue empty after REG48 pair DONE both sides, no reviews owed; route mint ask A-1491 repeated, do not hand-pick
+17:14:36 step 4 RUN write TLDR 20261219-1712.md
+17:14:36 step 4 EXIT 0 TLDR written
+17:14:36 step 5 RUN jobcommit TLDR-B1712
+17:14:51 step 5 EXIT 0 jobcommit queued TLDR-B1712 depth 2
