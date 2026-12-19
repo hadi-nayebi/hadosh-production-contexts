@@ -105,7 +105,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U7-ravi-PROD
 type_version: 17
-lifecycle: BLOCKED
+lifecycle: INVALIDATED
 held_on: mint panel_ids.txt 37 ids vs 22-page PDF/front-matter; checklist 22 judged, run-checks 5/6 checklist exit1; remint A-1133
 objective: 'Production PDF-LEGIBILITY v17 (graduated, cleanup-to-99 gate, n-3065 agreed mint shape): judge unit-07 Ravi v11 PDF plans/context/units/unit-07/unit-07-ravi-v11.pdf (sha256 ee323a087a6052d1bc04c6564192debf860d1b53e4446c09a9726598dc7a695e,
   22 pages, landed 898d37e, claim r-2402, non-maker 91, Hadi stamp 80 on v4 structure) at phone size, every page anchor-p1..p22 pass/fail with rule and fix type; known v12 candidates P7 caption shaft crossing
@@ -241,7 +241,8 @@ history:
 - 2026-12-19T06:16:37+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-19T06:17:08+00:00 CLAIMABLE->CLAIMED by Context-0116
 - 2026-12-19T06:21:42+00:00 CLAIMED->BLOCKED mint panel_ids.txt 37 ids vs 22-page PDF/front-matter; checklist 22 judged, run-checks 5/6 checklist exit1; remint A-1133
-kill_at: '2026-12-19T06:37:08+00:00'
+- '2026-12-19T06:29:36+00:00 BLOCKED->INVALIDATED A-1133 flawed mint superseded: panel_ids.txt 37 ids vs 22-page PDF; reminted clean as PDF-LEGIBILITY-U7-ravi-PROD-R with 22 ids CLAIMABLE'
+kill_at: '2026-12-19T06:45:02+00:00'
 critique:
 - pass: 1
   by: ravi-mint0116
@@ -251,6 +252,7 @@ critique:
     builder+reviewer so Context builder fits, not lead; production v17 graduated version'
   side: ravi
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+paused_minutes: 7.9
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
