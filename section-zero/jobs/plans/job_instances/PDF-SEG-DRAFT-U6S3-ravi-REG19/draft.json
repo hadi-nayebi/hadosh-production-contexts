@@ -1,0 +1,33 @@
+{
+ "instance_id": "PDF-SEG-DRAFT-U6S3-ravi-REG19",
+ "unit": "unit-06",
+ "segment": "S3",
+ "panels": [
+  {
+   "panel_id": "P6",
+   "beat_ids": [
+    "B061"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P6",
+     "text": "Some boats carry goods. Others are built for sport or patrol."
+    },
+    {
+     "panel_id": "P6",
+     "text": "A cruise ship and a houseboat both make room for people to stay aboard."
+    }
+   ],
+   "effect": "The goods carrier, the sport boat and the patrol boat drift apart along their separate arrows, while the cruise ship and the houseboat settle side by side with their arrows nearly parallel, all five boats held in the thirteen-arrow space.",
+   "purpose": "sort the boats by what they are for, so goods, sport and patrol pull apart while a cruise ship and a houseboat come together as places people stay aboard",
+   "panel_brief": "sort the boats by what they are for, so goods, sport and patrol pull apart while a cruise ship and a houseboat come together as places people stay aboard. One full-frame scene in a dark computer-space void over a faint fading grey grid: thirteen straight arrows fan out in real depth from one glowing origin low at centre, and five small boats rest at five different arrow tips, each boat turned along its own arrow; a heavy goods carrier sits far left, a sleek sport boat sits high and apart, a patrol boat sits right and apart, while a large cruise ship and a small houseboat rest close together near centre-right, their arrows pointing in nearly the same direction; three long unlabelled axes cross at the origin and carry the price, carrying capacity and time on board sorting, so the separated boats read as different uses and the neighbouring pair reads as one shared use; one continuous scene, no sub-panels, no collage.",
+   "axis_labels": [
+    "price",
+    "carrying capacity",
+    "time on board"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S3-ravi-REG19/briefs/P6.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S3-ravi-REG19/briefs/P6.prompt.txt"
+  }
+ ]
+}

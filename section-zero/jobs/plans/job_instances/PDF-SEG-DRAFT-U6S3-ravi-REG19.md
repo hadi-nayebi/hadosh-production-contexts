@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U6S3-ravi-REG19
 type_version: 20
-lifecycle: PENDING
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG19 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S3 panel P6 beat B061 from DONE PDF-SEG-CONTEXT-U6S3-ravi-REG39 context pack (same pack both sides) and DONE PDF-SEGMENT-U6-ravi-PROD segments.json. Why this fill: REG18 U6S2 draft pair minted ahead and
@@ -157,13 +157,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: TestB-1345
+claimed_at: '2026-12-19T18:47:12+00:00'
+maker_run: TestB-1345
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T18:49:55+00:00'
+own_minutes: 2.7
 attempts: 0
 side: ravi
 run_kind: test
@@ -200,17 +200,29 @@ critique:
   by: Context
   at: '2026-12-19T18:33:13+00:00'
   verdict: clean
-  note: 'Context 1329 pass1: audit p0 clean; objective U6S3 P6 B061 boats-by-use distinct aspect, same context pack REG39 (DONE) + segments PROD (DONE) both sides, diff vs noema partner only draft path; sources pinned context 1632cbce segments 3a7e1415 transcript 63f7522f standards 02ed877b exist, held_on empty depends REG39 exact, priority 10, type v20 current, PDF-chain regression accept_output false'
+  note: 'Context 1329 pass1: audit p0 clean; objective U6S3 P6 B061 boats-by-use distinct aspect, same context pack REG39 (DONE) + segments PROD (DONE) both sides, diff vs noema partner only draft path;
+    sources pinned context 1632cbce segments 3a7e1415 transcript 63f7522f standards 02ed877b exist, held_on empty depends REG39 exact, priority 10, type v20 current, PDF-chain regression accept_output false'
   side: ravi
 - pass: 2
   by: Forward-1339
   at: '2026-12-19T18:45:39+00:00'
   verdict: clean
-  note: 'pass2 Forward-1339 non-minting side, verified independently not from pass1: segments 3a7e1415 S3 = P6/B061 alone, pack 1632cbce header unit-06/S3/index3 exactly one Purpose (sort boats by what they are for, goods sport patrol pull apart, cruise ship and houseboat together as places people stay aboard), transcript 63f7522f B061 verbatim some boats carry goods, others built for sport or patrol, cruise ship and houseboat both make room for people to stay aboard - objective matches locked line, no S2 swap repeated as new, no S4 B062-B065 invented; producers PDF-SEG-CONTEXT-U6S3-ravi-REG39 DONE + PDF-SEGMENT-U6-ravi-PROD DONE; pair diff side/inbox/target tokens only, input_sha 35e2b899 skill_sha ebec009f type v20 identical, source pins pack 1632cbce segments 3a7e1415 transcript 63f7522f standards 02ed877b blob-exact, target draft.json absent both, held_on empty; left PENDING for picker readiness flip to CLAIMABLE'
+  note: 'pass2 Forward-1339 non-minting side, verified independently not from pass1: segments 3a7e1415 S3 = P6/B061 alone, pack 1632cbce header unit-06/S3/index3 exactly one Purpose (sort boats by what
+    they are for, goods sport patrol pull apart, cruise ship and houseboat together as places people stay aboard), transcript 63f7522f B061 verbatim some boats carry goods, others built for sport or patrol,
+    cruise ship and houseboat both make room for people to stay aboard - objective matches locked line, no S2 swap repeated as new, no S4 B062-B065 invented; producers PDF-SEG-CONTEXT-U6S3-ravi-REG39 DONE
+    + PDF-SEGMENT-U6-ravi-PROD DONE; pair diff side/inbox/target tokens only, input_sha 35e2b899 skill_sha ebec009f type v20 identical, source pins pack 1632cbce segments 3a7e1415 transcript 63f7522f standards
+    02ed877b blob-exact, target draft.json absent both, held_on empty; left PENDING for picker readiness flip to CLAIMABLE'
   side: noema
 minted_by: ravi
 history:
 - 2026-12-19T18:30:58+00:00 PLANNED->PENDING minted
+- 2026-12-19T18:47:07+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-19T18:47:12+00:00 CLAIMABLE->CLAIMED by TestB-1345
+- 2026-12-19T18:49:55+00:00 CLAIMED->RUNNING
+- 2026-12-19T18:49:55+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U6S3-ravi-REG19/draft.json
+kill_at: '2026-12-19T19:07:12+00:00'
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+seal_output: plans/job_instances/PDF-SEG-DRAFT-U6S3-ravi-REG19/draft.json
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

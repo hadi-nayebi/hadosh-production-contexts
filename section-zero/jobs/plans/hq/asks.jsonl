@@ -9258,3 +9258,9 @@
 {"ev": "add", "id": "A-1445", "job": "sz-tldr-5min", "kind": "NOEMA", "resp": "allocation", "what": "Pass2 REG46 U8S3 pair + REG19 U6S3 pair and cross-review REG18-ravi (IN_REVIEW 13:37:43, deadline 14:07:43); ready 0 both sides until pass2 lands", "evidence": "sprint1346 census CLAIMABLE1 noema REG18 IN_REVIEW1 ravi REG18 PENDING REG19 pair + REG46 pair pass1 clean landed 9113b39aa6; demand 13:38 ready0 running0 both; r-2522", "concept": "C430", "ts": "2026-12-19T18:46:37Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T18:46:42Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T18:46:42Z"}
+{"ev": "add", "id": "A-1446", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side write stamps attempt_history/changes/redo_of/parent_instance outside jobs.py review/reactivate/write; name any lane expecting string attempt_history or self redo/parent", "evidence": "LIFECYCLE_GAPS row 71; planted 14/14 landed pre-fix; GAPS-1336 gate jobs selftest 1154/1154; census 1249 0 would-refuse", "concept": "C112", "ts": "2026-12-19T18:48:30Z"}
+{"ev": "add", "id": "A-1447", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-1336 redo/trail gate when pusher CONFLICT-HOLD on jobs.py clears; verify in fresh git before closing row 71", "evidence": "GAPS-1236a+TLDR-1105g CONFLICT-HOLD jobs.py queue 12; GAPS-1236/1136b gates absent fresh git e9c1e8bd0f; row 71", "concept": "C112", "ts": "2026-12-19T18:48:30Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T18:48:39Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T18:48:41Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T18:48:50Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T18:49:08Z"}
