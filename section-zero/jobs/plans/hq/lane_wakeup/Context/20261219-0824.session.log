@@ -1,0 +1,26 @@
+session_id: ctx-worker-20261219-0824-a7f3
+08:24:59 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+08:25:03 step 1 EXIT 0 c181693425 
+08:25:03 step 2 RUN cat plans/hq/lane_wakeup/Context/20261219-0819.md
+08:25:03 step 2 EXIT 0 [WAKEUP · Context · STANDARD] 0819 picked: PDF-SEG-CONTEXT-U11S1-ravi-REG30 (PDF-SEG-CONTEXT@v12) stamps: handoff-free; claimed 08:20 · submitted 08:22 · own 2 min · wall 5 min injected: INJECTED
+08:25:03 step 3 RUN cat plans/hq/lane_wakeup/Context/20261219-0819-resp.md
+08:25:03 step 3 EXIT 0 [LANE RESPONSE] Context 0819 re: 20261219-0819 picked: PDF-SEG-CONTEXT-U11S1-ravi-REG30 (PDF-SEG-CONTEXT@v12) tldr_commit: queued TLDR-0819 agent_session: ctx-20261219-0819-agent session_log: plans/hq
+08:25:03 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+08:25:03 step 4 EXIT 0 seen 
+08:25:03 step 5 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+08:25:03 step 5 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+08:25:03 step 6 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+08:25:03 step 6 EXIT 0 communication 
+08:25:16 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0824 --side ravi --claim
+08:25:27 step 7 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED PDF-SEG-DRAFT-U13S4-ravi-REG17: own-side SUBMITTED: its single review must be the other side's cross-review (a lane stamp would close it to DONE with no star) SKIPPED PDF-SEG-CONTEX
+08:25:34 DECIDE exit 4 picked none; census owed streams before TLDR
+08:25:44 step 8 RUN python3 census job_instances lifecycle counts + open list
+08:25:44 step 8 EXIT 0 {'CANCELLED': 27, 'DONE': 836, 'HELD': 40, 'INVALIDATED': 249, 'REJECTED': 36, 'KILLED': 21, 'PENDING': 1, 'SUBMITTED': 1, 'IN_REVIEW': 3}
+08:25:55 step 9 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C149 --what Mint Context/ravi claimable work exit4 0824 --evidence lane_wake exit4 SKIPPED4 census CLAIMABLE0
+08:25:55 step 9 EXIT 0 A-1317 
+08:26:32 step 10 RUN write plans/hq/lane_wakeup/Context/20261219-0824.md TLDR MINIMAL picked none
+08:26:32 step 10 EXIT 0 TLDR written
+08:26:32 step 11 RUN python3 plans/context/jobcommit.py TLDR-0824 Context-0824-picked-none --files plans/hq/lane_wakeup/Context/20261219-0824.md plans/hq/lane_wakeup/Context/20261219-0824.session.log plans/hq/asks.jsonl --author ravi
+08:26:32 step 11 EXIT 0 2026-12-19 08:26:32 QUEUED TLDR-0824 catalog/done (rowless): Context 0824 picked none (3 files, depth 1) 
+08:26:38 step 12 RUN verify TLDR bound lines + grep RUN count session log
+08:26:38 step 12 EXIT 0 bound lines present, queued TLDR-0824
