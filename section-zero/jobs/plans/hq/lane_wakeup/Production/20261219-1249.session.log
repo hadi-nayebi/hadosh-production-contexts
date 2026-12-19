@@ -1,0 +1,13 @@
+session_id: prod-worker-20261219-1249-a1
+12:49:25 step 1 RUN git fetch repo muse/sz-jobs
+12:49:29 step 1 EXIT 0 FETCH_HEAD 47ef3eb6d2
+12:49:40 step 2 RUN asks seen/open/lens
+12:49:41 step 2 EXIT 0 open asks many REPEATED, lens production
+12:49:50 step 3 RUN lane_wake --lane Production --worker Production-1249 --side ravi --run-kind production --claim
+12:49:54 step 3 EXIT 4 NONE claimable, SKIPPED REG43/44-noema side!=ravi, resp-debt 5
+12:50:10 step 4 RUN grep lifecycle/run_kind over plans/job_instances
+12:50:20 step 4 EXIT 0 production 325 DONE267 HELD37 CLAIMABLE0; IN_REVIEW 4 ravi, SUBMITTED 1 noema REG42, CLAIMABLE 2 noema
+DECIDE picked none caught up, no own review/xrev/pass2 owed; A-1424 already covers noema REG43/44 + REG42 review, no duplicate ask
+12:51:00 step 5 RUN write TLDR 20261219-1249.md
+12:51:05 step 5 EXIT 0 TLDR written
+12:51:10 step 6 RUN jobcommit TLDR-P1249
