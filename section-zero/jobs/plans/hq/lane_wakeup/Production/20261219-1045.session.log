@@ -1,0 +1,12 @@
+session_id: prod-20261219-1045-2b2c8717
+10:46:19 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15
+10:46:19 step 1 EXIT 0 fresh head 2babc88a2a
+10:46:26 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+10:46:42 step 2 EXIT 0 asks seen/open exit0 lens=communication
+10:46:42 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1045 --side ravi --run-kind production --claim
+10:46:56 step 3 EXIT 3 NONE claimable resp-debt=5 oldest 20261218-0110
+10:46:56 step 4 RUN census production + asks count + REG38 + PIPELINE age
+10:47:12 step 4 EXIT 0 production DONE267 HELD37 0 open; REG38 PENDING2 test; asks 201 all REPEATED; PIPELINE gen 2026-12-19T11:54:47Z
+10:47:12 DECIDE picked none exit3; no new ask, A-699/A-1372/A-1378/A-1381 already open, not reworded
+10:47:12 step 5 RUN write TLDR 20261219-1045.md + jobcommit TLDR-P1045
+10:47:27 step 5 EXIT 0 TLDR written; jobcommit next

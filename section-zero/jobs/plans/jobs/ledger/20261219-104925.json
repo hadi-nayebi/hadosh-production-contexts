@@ -1,0 +1,94 @@
+[
+ {
+  "job_id": "TLDR-P1045",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1045.md",
+   "hq/lane_wakeup/Production/20261219-1045.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1045 picked none exit3",
+  "enqueued_at": 1797695248.0360386
+ },
+ {
+  "job_id": "TLDR-1044",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1044-resp.md",
+   "hq/lane_wakeup/Context/20261219-1044-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-1044.md",
+   "hq/lane_wakeup/Context/20261219-1044.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 63,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 1044 picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1044",
+  "enqueued_at": 1797695253.0150042
+ },
+ {
+  "job_id": "TLDR-B1046",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1046.md",
+   "hq/lane_wakeup/TestB/20261219-1046.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB wakeup 1046 picked none exit4 REG37 pair noema stamps"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1046 picked none exit4 REG37 pair noema stamps",
+  "enqueued_at": 1797695297.0701218
+ },
+ {
+  "job_id": "CLAIM-Production-1047",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U6S2-ravi-REG38.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U6S2-ravi-REG38 by Production-1047 before work",
+  "enqueued_at": 1797695311.4579191
+ },
+ {
+  "job_id": "TLDR-1047",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1046-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1046-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 1046 accept",
+  "enqueued_at": 1797695327.8685262
+ }
+]

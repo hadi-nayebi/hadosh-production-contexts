@@ -1,0 +1,14 @@
+session_id: TestB-worker-20261219-1046-a1
+10:47:10 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + plans AGENTS
+10:47:10 step 1 EXIT 0 fresh head 9db5b2e257
+10:47:10 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+10:47:16 step 2 EXIT 0 open asks saved, lens read
+10:47:24 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1046 --side ravi --claim
+10:47:29 step 3 EXIT 4 lane_wake output saved scratch/testb-1046-lane_wake.txt
+10:47:34 step 4 RUN grep lifecycle/claimed_by REG37 pair; fresh head
+10:47:34 step 4 EXIT 0 REG37 lifecycles verified
+10:47:59 DECIDE picked none exit4; REG37 pair both stamps owed noema, 0 eligible TestB; repeat MINT ask A-37/A-1380 not re-added
+10:48:16 step 5 RUN write TLDR 20261219-1046.md and jobcommit TLDR-B1046
+10:48:16 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1046 wakeup --files TLDR+session.log --author ravi
+10:48:24 step 5 EXIT 0 TLDR written
+10:48:24 step 6 EXIT 0 QUEUED TLDR-B1046 depth 1

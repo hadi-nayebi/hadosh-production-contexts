@@ -1,0 +1,20 @@
+session_id: worker-20261219-1044-context
+10:46:34 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+10:46:36 step 1 EXIT 0 fetched
+10:46:36 step 2 RUN git rev-parse FETCH_HEAD
+10:46:36 step 2 EXIT 0 head above
+10:46:42 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+10:46:42 step 3 EXIT 0 seen
+10:46:42 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+10:46:42 step 4 EXIT 0 open captured
+10:46:42 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+10:46:42 step 5 EXIT 0 lens above
+10:46:47 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1044 --side ravi --claim
+10:47:02 step 6 EXIT 4 NONE claimable, REG37 pair SKIPPED own-side/awaiting side_review
+10:47:02 step 7 RUN census REG37 REG38 + lifecycles
+10:47:18 step 7 EXIT 0 REG37 ravi IN_REVIEW side yes, noema SUBMITTED awaiting own side_review; REG38 pair PENDING pass1 recorded pass2 owed noema; CLAIMABLE 0
+10:47:18 DECIDE picked none exit4: no eligible claim, no eligible cross-review (noema REG37 needs own side stamp first), pass2 REG38 owed noema
+10:47:18 step 8 RUN write plans/hq/lane_wakeup/Context/20261219-1044.md
+10:47:32 step 8 EXIT 0 TLDR written
+10:47:32 step 9 RUN python3 plans/context/jobcommit.py TLDR-1044 "Context wakeup 1044 picked none exit4" --files plans/hq/lane_wakeup/Context/20261219-1044.md plans/hq/lane_wakeup/Context/20261219-1044.session.log --author ravi
+10:47:33 step 9 EXIT 0 jobcommit TLDR-1044 queued
