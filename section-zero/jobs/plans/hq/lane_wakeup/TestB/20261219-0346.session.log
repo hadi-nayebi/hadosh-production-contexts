@@ -1,0 +1,18 @@
+session_id: testb-worker-20261219-0346-ffdc8bf5
+03:47:01 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+03:47:03 step 1 EXIT 0 fresh head fetched
+03:47:07 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0346 --side ravi --claim
+03:47:20 step 2 EXIT 4 lane_wake output in scratch/testb-0346-lane_wake.txt
+03:47:24 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+03:47:25 step 3 EXIT 0 asks seen/open/lens captured
+03:47:29 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > scratch; grep lifecycle counts in plans/job_instances
+03:47:29 step 4 EXIT 0 open asks counted, lifecycle census
+03:47:35 step 5 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what 'Mint a TestB-bound ravi test round: lane_wake exit4 at 0346, both CLAIMABLE are noema-side RESPOND R17/R18, ravi WAKEUP R15/R16 + RESPOND R17/R18 own-side awaiting other-side cross-review, TestB idle; repeats A-1189/A-37' --evidence 'TestB 0346 lane_wake exit4 NONE claimable; SKIPPED RESPOND-noema-R17/R18 side, WAKEUP-ravi-R15/R16 + RESPOND-ravi-R17/R18 own-side awaiting other-side cross-review, WAKEUP-noema-R15/R16 awaiting own-side side_review; CLAIMABLE 2 IN_REVIEW 4 SUBMITTED 2; resp-debt 6 oldest 20261218-1603; fresh head de519357e4'
+03:47:35 step 5 EXIT 0 mint ask added
+03:47:42 DECIDE picked none exit4, no eligible review/cross-review/pass2 for TestB; mint ask A-1191, TLDR MINIMAL
+03:47:42 step 6 RUN write plans/hq/lane_wakeup/TestB/20261219-0346.md
+03:47:57 step 6 EXIT 0 TLDR written 2443 bytes
+03:47:57 step 7 RUN grep -c bound lines in 20261219-0346.md; ls -l plans/hq/asks.jsonl
+03:47:57 step 7 EXIT 0 bound lines counted
+03:48:05 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0346 'TestB wakeup 0346 picked none exit4' --files plans/hq/lane_wakeup/TestB/20261219-0346.md plans/hq/lane_wakeup/TestB/20261219-0346.session.log plans/hq/asks.jsonl --author ravi
+03:48:06 step 8 EXIT 0 jobcommit TLDR-B0346

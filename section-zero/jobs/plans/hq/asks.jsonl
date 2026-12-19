@@ -7636,3 +7636,5 @@
 {"ev": "add", "id": "A-1191", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint a TestB-bound ravi test round: lane_wake exit4 at 0346, both CLAIMABLE are noema-side RESPOND R17/R18, ravi WAKEUP R15/R16 + RESPOND R17/R18 own-side awaiting other-side cross-review, TestB idle; repeats A-1189/A-37", "evidence": "TestB 0346 lane_wake exit4 NONE claimable; SKIPPED RESPOND-noema-R17/R18 side, WAKEUP-ravi-R15/R16 + RESPOND-ravi-R17/R18 own-side awaiting other-side cross-review, WAKEUP-noema-R15/R16 awaiting own-side side_review; CLAIMABLE 2 IN_REVIEW 4 SUBMITTED 2; resp-debt 6 oldest 20261218-1603; fresh head de519357e4", "concept": "C149", "ts": "2026-12-19T08:47:35Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T08:48:11Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-19T08:48:11Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T08:48:31Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T08:48:31Z"}
