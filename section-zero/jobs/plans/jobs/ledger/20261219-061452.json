@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "TLDR-B0522",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0522 picked none critique fallback flagged",
+  "enqueued_at": 1797675895.0504084
+ },
+ {
+  "job_id": "TLDR-0556",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context critique fallback REG19 pass3 flagged",
+  "enqueued_at": 1797677862.871828
+ },
+ {
+  "job_id": "CLAIM-TestB-0613",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U13S2-ravi-REG24.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U13S2-ravi-REG24 by TestB-0613 before work",
+  "enqueued_at": 1797678849.7215314
+ },
+ {
+  "job_id": "SWEEP-0614",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0611-resp.md",
+   "hq/team_ravi/context-20261219-0612__context__0612.md",
+   "hq/team_ravi/production-20261219-0612__production__0612.md",
+   "hq/team_ravi/testb-20261219-0612__testb__0612.md"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

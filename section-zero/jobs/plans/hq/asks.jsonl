@@ -8051,3 +8051,12 @@
 {"ev": "add", "id": "A-1256", "job": "sz-tldr-5min", "kind": "LANE", "resp": "allocation", "what": "Side stamps owed 4 SUBMITTED copies REG23 pair + REG13-ravi + REG22-ravi in fresh git, no side_review field; stamp via side_review.py or fallback at 30min deadline", "evidence": "sprint0611 xrev worker fresh 8cbd68a all 4 SUBMITTED no side_review; Context0608 exit4 picked none", "concept": "C278", "ts": "2026-12-19T11:13:05Z"}
 {"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T11:13:42Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "communication", "ts": "2026-12-19T11:13:42Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T11:13:59Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T11:13:59Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T11:14:32Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T11:14:33Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T11:14:33Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T11:14:34Z"}
+{"ev": "add", "id": "A-1257", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main cite post-delivery r-note for DASHBOARD 06:03 (no block) + U8v21 05:57 + blind78 06:11 uncited; answer n-3106 by name (REG13/REG22-ravi side_review stamps owed)", "evidence": "main chat dashboard06:03 report+image+voice no response block; U8v21 seq151641 blind78 seq151976 no noema citation, carried r-2454/r-2456; n-3106 landed 06:13 unanswered, r-2457 answers n-3105 only", "concept": "C266", "ts": "2026-12-19T11:14:43Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T11:14:48Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-19T11:14:48Z"}
