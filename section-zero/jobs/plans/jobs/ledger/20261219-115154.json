@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-1147",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1147-resp.md",
+   "hq/lane_wakeup/Context/20261219-1147-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1147",
+  "enqueued_at": 1797699048.936946
+ },
+ {
+  "job_id": "TLDR-B1149",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1149.md",
+   "hq/lane_wakeup/TestB/20261219-1149.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1149 picked none, no ravi claimable",
+  "enqueued_at": 1797699053.2561817
+ },
+ {
+  "job_id": "TLDR-1150",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1149-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1149-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1149 accept",
+  "enqueued_at": 1797699085.2705367
+ }
+]

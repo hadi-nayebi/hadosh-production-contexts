@@ -1,0 +1,16 @@
+session_id: testb-worker-20261219-1149-7de4
+11:49:01 step 1 RUN date; ls TestB; read OPS-LANE-WAKEUP.md v15 + plans AGENTS
+11:49:01 step 1 EXIT 0 prev 1145 picked none resp present, type v15
+11:49:08 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs in repo; git rev-parse --short FETCH_HEAD
+11:49:11 step 2 EXIT 0 fresh head above
+11:49:17 step 3 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+11:49:17 step 3 EXIT 0 asks seen/open/lens above
+11:49:28 step 4 RUN asks.py open > scratch count; lane_wake --lane TestB --worker TestB-1149 --side ravi --claim
+11:49:41 step 4 EXIT 4 NONE claimable, only noema REG39-R SKIPPED side, resp-debt 10 oldest 20261218-1603
+11:49:41 step 5 RUN grep lifecycle REG39 instances + queue counts
+11:49:41 step 5 EXIT 0 counts above
+11:50:34 DECIDE reprint repeated A-37, no duplicate ask; REG40 pair PENDING is approval stream, picker offered no pass2 to TestB
+11:50:34 step 6 RUN write TLDR 20261219-1149.md + shape check
+11:50:34 step 6 EXIT 0 TLDR shape ok, checks 1/1
+11:50:43 step 7 RUN jobcommit TLDR-B1149 TLDR+session log (+asks.jsonl if changed)
+11:50:53 step 7 EXIT 0 jobcommit above
