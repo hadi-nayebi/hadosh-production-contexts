@@ -1,0 +1,7 @@
+session_id: fwd2309-20261218-picked-none-drained
+RUN read multi_agent_video_studio SKILL.md + previous Forward 2306 sync/manifest/verify exit 0
+RUN sync.py (quota/head/compare/tree/sync-set/types fetch) exit 0 head 73769a53cef6b4f1624336ad822784e6c6c2cb39 quota 4680/5000
+RUN diff audit 001b590aea->73769a53ce: 34 files, zero job_instances, n-3048 lane drain read exit 0
+DECIDE picked none: census 0 CLAIMABLE + n-3048 ready 0/0 + zero-instance diff
+DECIDE queued TLDR-2309 for main-batcher per batcher rule; no remote write by lane worker
+SKIP lane_wake.py picker execution (synced-repo execution-risk; census+diff proof, same decision)
