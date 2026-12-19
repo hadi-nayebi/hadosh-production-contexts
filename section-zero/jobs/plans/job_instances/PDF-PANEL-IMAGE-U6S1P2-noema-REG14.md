@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P2-noema-REG14
 type_version: 13
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION/quality round REG14 (graduated PDF-PANEL-IMAGE re-tested at current type v13; run_kind test, no star, accept_output false). Input: unit-06 S1 P2 brief + prompt from DONE PDF-SEG-DRAFT-U6S1-ravi-PROD,
   identical both sides, different real input from REG13 P1. Aspect: one generated plate, no lettering (V45 max 0 glyph rows), no seam/inset collage (V40/V42), dark-void COMPUTER SPACE style: same workshop
@@ -166,10 +166,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-maker_run: ''
+maker_run: Forward-2006
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T01:11:29+00:00'
+own_minutes: 1.6
 attempts: 1
 side: noema
 run_kind: test
@@ -247,6 +247,9 @@ history:
 - 2026-12-19T00:49:39+00:00 CLAIMED->KILLED passed kill_at 2026-12-19T00:42:58+00:00 (20 min)
 - '2026-12-19T00:57:32+00:00 KILLED->CLAIMABLE attempt 1: different worker than Forward-1912 (no seal by kill_at); prompt carries REG14-ravi negative line verbatim: no floor grid, no dotted projections,
   exactly three plain unlabelled axes from one origin, no lettering; seal or BLOCKED naming artifact before kill_at, never silent expiry'
+- 2026-12-19T01:09:55+00:00 CLAIMABLE->CLAIMED by Forward-2006
+- 2026-12-19T01:11:29+00:00 CLAIMED->RUNNING
+- 2026-12-19T01:11:29+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U6S1P2-noema-REG14/P2.png
 killed_count: 1
 attempt_history:
 - id: PDF-PANEL-IMAGE-U6S1P2-noema-REG14
@@ -258,10 +261,16 @@ attempt_history:
 changes:
 - 'different worker than Forward-1912 (no seal by kill_at); prompt carries REG14-ravi negative line verbatim: no floor grid, no dotted projections, exactly three plain unlabelled axes from one origin, no
   lettering; seal or BLOCKED naming artifact before kill_at, never silent expiry'
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+claimed_by: Forward-2006
+claimed_at: '2026-12-19T01:09:55+00:00'
+kill_at: '2026-12-19T01:29:55+00:00'
 chain_strikes: 0
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+claimed_head: d89232af213d048e3e986e7cc6d03222d84768fa
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-PANEL-IMAGE-U6S1P2-noema-REG14/P2.png
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

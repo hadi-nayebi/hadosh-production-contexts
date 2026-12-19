@@ -1,0 +1,15 @@
+prompt: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P2.prompt.txt verbatim plus negative line: no floor grid, no dotted projections, exactly three plain unlabelled axes from one origin, no lettering
+model: media.image_gen
+seed_or_id: d5c0f092-6d98-42ad-b4d6-8e0546109342
+plan_row: PDF-PANEL-IMAGE-U6S1P2-noema-REG14
+cite: PDF-SEG-DRAFT-U6S1-ravi-PROD briefs/P2.txt + P2.prompt.txt
+ref_kind: draft_brief
+composition_ref: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P2.txt
+composition_ref_sha: c7b4dcc0103985303cbd4515ec5bf6b3983a5e1d708ef431e500e71dcb5d2581
+prompt_sha: 1d8082cb82d4d6d0eca1853b057fcdd3693c0e6e9dd51382c793f2c0f90fc3bc
+plate_sha: fd7d9ef3234ff92b8abbd8b88bfa1a7429832863483254350f07bf07ed562be2
+image_sha: fd7d9ef3234ff92b8abbd8b88bfa1a7429832863483254350f07bf07ed562be2
+counted_overlays: []
+count_key: rig_arrow_count
+prompt_strike: []
+standards_sha: f7d817700202098d0ee408c0d717dc0a9a46651acc3a1a2204db740f7111db29
