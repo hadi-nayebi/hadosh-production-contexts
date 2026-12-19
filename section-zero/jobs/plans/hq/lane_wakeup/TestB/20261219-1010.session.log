@@ -1,0 +1,20 @@
+session_id: testb-20261219-1010-703aa1ce
+10:11:01 step 1 RUN git fetch + read OPS-LANE-WAKEUP
+10:11:03 step 1 EXIT 0 fetched and read type head
+10:11:18 step 2 RUN asks.py seen/open/lens sz-testb-lane-tldr
+10:11:18 step 2 EXIT 0 asks checked
+10:11:28 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1010 --side ravi --claim
+10:11:40 step 3 EXIT 0 lane_wake done see scratch
+10:11:47 step 4 RUN read instructions file + instance fm
+10:12:01 step 4 EXIT 0 instructions read
+10:12:01 step 5 RUN read instance/history/sources
+10:13:04 step 5 EXIT 0 sources/history read; S5 P19-P22 B088.2-B088.5
+10:13:04 step 6 RUN write context_pack + submit, jobs.py help
+10:14:25 step 6 EXIT 0 pack+submit written
+10:14:25 step 7 RUN deliverable checks 1+2
+10:14:28 step 7 EXIT 0 checks done
+10:14:36 step 8 RUN jobs.py seal PDF-SEG-CONTEXT-U10S5-ravi-REG36 --by TestB-1010
+10:14:37 step 8 EXIT 0 seal attempted
+10:15:17 DECIDE worker PART A only; PART B review separate session; no new ask for resp-debt (already tracked)
+10:15:17 step 9 RUN write TLDR + jobcommit TLDR-B1010
+10:15:53 step 9 EXIT 0 TLDR written, committing

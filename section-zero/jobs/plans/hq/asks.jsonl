@@ -8703,3 +8703,7 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T15:12:07Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T15:12:07Z"}
 {"ev": "add", "id": "A-1368", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint/approve Context/ravi claimable work ahead beyond REG36", "evidence": "Context 1011 lane_wake exit4 NONE claimable SKIPPED noema-REG36 side!=ravi; ravi-REG36 CLAIMED TestB-1010 15:11:34Z; census CLAIMABLE 1 (noema) CLAIMED 1 SUBMITTED/IN_REVIEW 0 DONE 851 HELD 40; fresh 63373b983d; REG36 pass2 clean per n-3149", "concept": "C149", "ts": "2026-12-19T15:12:28Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T15:15:36Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T15:15:36Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T15:15:58Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "truth", "ts": "2026-12-19T15:15:58Z"}

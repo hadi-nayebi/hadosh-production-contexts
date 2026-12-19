@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-B1010",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1010.md",
+   "hq/lane_wakeup/TestB/20261219-1010.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U10S5-ravi-REG36.md"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1010 PDF-SEG-CONTEXT-U10S5-ravi-REG36 context pack SUBMITTED",
+  "enqueued_at": 1797693357.055287
+ },
+ {
+  "job_id": "TLDR-1011",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1010-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1010-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1010 accept",
+  "enqueued_at": 1797693383.8032932
+ },
+ {
+  "job_id": "SWEEP-1016",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1011-resp.md",
+   "hq/team_ravi/context-20261219-1014__context__1014.md",
+   "hq/team_ravi/production-20261219-1014__production__1014.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
