@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "TLDR-0813",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0813-resp.md",
+   "hq/lane_wakeup/Context/20261219-0813-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0813.md",
+   "hq/lane_wakeup/Context/20261219-0813.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 70,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 0813 picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0813",
+  "enqueued_at": 1797686118.8470192
+ },
+ {
+  "job_id": "TLDR-B0813",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0813.md",
+   "hq/lane_wakeup/TestB/20261219-0813.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0813 picked none exit4, REG29 ravi claimed Production, A-1311 mint ask",
+  "enqueued_at": 1797686155.9362478
+ },
+ {
+  "job_id": "SWEEP-0816",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0811-resp.md",
+   "hq/team_ravi/production-20261219-0813__production__0813.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

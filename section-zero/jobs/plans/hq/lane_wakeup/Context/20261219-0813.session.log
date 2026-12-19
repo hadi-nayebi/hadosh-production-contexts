@@ -1,0 +1,22 @@
+session_id: ctx-worker-202612190813-da38fe11
+08:13:24 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:13:24 step 1 EXIT 0 fresh head 7c053aecdf batch 08:12:30
+08:13:24 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15) + plans/AGENTS.md + plans/job_types/AGENTS.md + previous 0808 wake/resp
+08:13:24 step 2 EXIT 0 worker layer only, PART A
+08:13:42 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+08:13:50 step 3 EXIT 0 seen ok, open 165 lines, lens truth
+08:13:50 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0813 --side ravi --claim
+08:13:54 step 4 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+08:14:07 step 5 RUN census plans/job_instances lifecycle/side for open queue + REG17/REG29
+08:14:35 step 5 EXIT 0 census CLAIMABLE 0 IN_REVIEW 1 ravi REG17 PENDING 4 REG29+REG30 pairs
+08:14:35 DECIDE picked none exit4 is mint fault not picker fault; register MINT ask C149
+08:14:35 step 6 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C149 --what ... --evidence ...
+08:15:02 step 6 EXIT 0 A-1310
+08:15:02 step 7 RUN write plans/hq/lane_wakeup/Context/20261219-0813.md
+08:15:02 step 7 EXIT 0 TLDR written picked none
+08:15:02 step 8 RUN python3 coherence check picked-none stamps/checks/commit/actions on TLDR
+08:15:02 step 8 EXIT 1 coherence FAIL: checker counted picked: inside actions text, TLDR bound line itself single
+08:15:02
+08:15:11 step 9 RUN python3 coherence check v2 bound lines anchored ^picked: etc
+08:15:18 step 9 EXIT 0 coherence ok
+08:15:18 step 10 RUN python3 plans/context/jobcommit.py TLDR-0813 "Context 0813 picked none exit4" --files plans/hq/lane_wakeup/Context/20261219-0813.md plans/hq/lane_wakeup/Context/20261219-0813.session.log plans/hq/asks.jsonl --author ravi

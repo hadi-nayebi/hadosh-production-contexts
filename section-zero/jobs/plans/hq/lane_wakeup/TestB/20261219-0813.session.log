@@ -1,0 +1,21 @@
+session_id: testb-worker-20261219-0813-1797686040
+08:14:08 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+08:14:11 step 1 EXIT 0 6537663bc5ed 
+08:14:11 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+08:14:12 step 2 EXIT 0 seen 
+08:14:12 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+08:14:12 step 3 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+08:14:12 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+08:14:12 step 4 EXIT 0 allocation 
+08:14:18 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0813 --side ravi --claim
+08:14:23 step 5 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt TestB debt=7 oldest 20261218-1603: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps SKIPPED PDF-SEG-DRAFT-U13S4-ra
+08:14:32 step 6 RUN scan job_instances lifecycle counts + REG17/REG29/REG30 fm
+08:14:32 step 6 EXIT 0 {'DONE': 814, 'INVALIDATED': 249, 'REJECTED': 33, 'KILLED': 20, 'HELD': 40, '': 29, 'CANCELLED': 23, 'CLAIMABLE': 2, 'IN_REVIEW': 1, 'PENDING': 2} ('PDF-SEG-CONTEXT-U11S1-noema-REG30.md', 'PENDING', 'ravi', '', 'PDF-SEG-CONTEXT') ('PDF-SEG-CONTEXT-U11S1-ravi-REG30.md', 'PENDING', 'ravi', '', 'PDF-SE
+08:14:42 step 7 RUN head REG29 ravi/noema fm
+08:14:43 step 7 EXIT 0 REG29 fm read
+08:15:07 DECIDE REG29 pair CLAIMABLE locally after pass2 0812 but picker exit4 listed only REG17; retry claim once before picked-none
+08:15:07 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0813 --side ravi --claim
+08:15:14 step 8 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt TestB debt=7 oldest 20261218-1603: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps SKIPPED PDF-SEG-CONTEXT-U14S3-noema-REG29: side noema != ravi SKIPPED PDF-SEG-DRAFT-U13S4-ravi-REG17: own-side SUBMITTED: its sing
+08:15:28 step 9 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what <picked-none mint> --evidence <0813 picker>
+08:15:29 step 9 EXIT 0 A-1311 
+08:15:55 step 10 RUN python3 plans/context/jobcommit.py TLDR-B0813 picked-none --files plans/hq/lane_wakeup/TestB/20261219-0813.md plans/hq/lane_wakeup/TestB/20261219-0813.session.log plans/hq/asks.jsonl --author ravi
