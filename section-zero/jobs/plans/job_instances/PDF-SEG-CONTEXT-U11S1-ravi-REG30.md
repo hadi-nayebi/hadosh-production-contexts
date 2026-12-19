@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S1-ravi-REG30
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG30 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-11
   S1 (panels P1,P2,P3; beats B095 | B095.1 | B095.2) from DONE PDF-SEGMENT-U11-ravi-PROD; earlier SEG-CONTEXT rounds on unit-11 are S2 REG19, S3 REG9, S4 REG18, S5 REG16, S6 REG17, never S1 (only ravi PROD).
@@ -104,8 +104,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-0819
+claimed_at: '2026-12-19T13:20:08+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -140,19 +140,24 @@ critique:
   by: ravi-mint0806
   at: '2026-12-19T13:11:03+00:00'
   verdict: clean
-  note: 'pass1 inputs-exist+pass: pdf_checks segments U11 PASS (only U9/U11 pass; U12 candidate rejected missing B086.5/B098), S1 P1-P3 B095-B095.2, index1 prev none carry_in none, priority4, no prior U11S1 context pair (only ravi PROD; U11 S2-S6 REG19/9/18/16/17), same input both sides diff=side tokens only, mint_critique audit p0 clean both; pass2 owed noema (minted_by ravi both), leave PENDING'
+  note: 'pass1 inputs-exist+pass: pdf_checks segments U11 PASS (only U9/U11 pass; U12 candidate rejected missing B086.5/B098), S1 P1-P3 B095-B095.2, index1 prev none carry_in none, priority4, no prior U11S1
+    context pair (only ravi PROD; U11 S2-S6 REG19/9/18/16/17), same input both sides diff=side tokens only, mint_critique audit p0 clean both; pass2 owed noema (minted_by ravi both), leave PENDING'
   side: ravi
 - pass: 2
   by: noema-antistall0813
   at: '2026-12-19T13:17:43+00:00'
   verdict: clean
-  note: 'pass2 clean noema-antistall0813 head ba2a21fc: pair identical except side/id/lead_inbox/target paths (diff checked), input_sha e6883484 skill_sha 80910dfc identical both, all 3 source pins blob-match fresh tree (segments 633a678c, transcript c3276094, standards 02ed877b), segments.json S1 panels P1/P2/P3 beats B095/B095.1/B095.2 exact, dependency PDF-SEGMENT-U11-ravi-PROD DONE, scope unit-11/S1 index1 prev none, held_on empty pri4, target outputs absent, no prior U11S1 context regression (only ravi PROD); minted_by ravi both, this is the non-minting Noema pass2.'
+  note: 'pass2 clean noema-antistall0813 head ba2a21fc: pair identical except side/id/lead_inbox/target paths (diff checked), input_sha e6883484 skill_sha 80910dfc identical both, all 3 source pins blob-match
+    fresh tree (segments 633a678c, transcript c3276094, standards 02ed877b), segments.json S1 panels P1/P2/P3 beats B095/B095.1/B095.2 exact, dependency PDF-SEGMENT-U11-ravi-PROD DONE, scope unit-11/S1
+    index1 prev none, held_on empty pri4, target outputs absent, no prior U11S1 context regression (only ravi PROD); minted_by ravi both, this is the non-minting Noema pass2.'
   side: noema
 minted_by: ravi
 history:
 - 2026-12-19T13:10:25+00:00 PLANNED->PENDING minted
 - 2026-12-19T13:17:43+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0813
+- 2026-12-19T13:20:08+00:00 CLAIMABLE->CLAIMED by Context-0819
 maker_run: ''
+kill_at: '2026-12-19T13:40:08+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

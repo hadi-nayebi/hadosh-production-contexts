@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-0817",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0816-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0816-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0816 accept",
+  "enqueued_at": 1797686355.8240364
+ },
+ {
+  "job_id": "CLAIM-Context-0819",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S1-ravi-REG30.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U11S1-ravi-REG30 by Context-0819 before work",
+  "enqueued_at": 1797686408.6550033
+ }
+]

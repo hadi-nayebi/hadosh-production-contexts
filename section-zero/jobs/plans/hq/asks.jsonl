@@ -8412,3 +8412,7 @@
 {"ev": "add", "id": "A-1314", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint ravi-side TestB-claimable test work ahead: 0816 picked none exit4, CLAIMABLE 0, ravi REG29 SUBMITTED awaiting own-side stamp, ravi REG17 IN_REVIEW awaiting Noema cross-review, REG30 pair PENDING pass2 owed non-minting Noema", "evidence": "TestB 0816 lane_wake exit4 NONE claimable SKIPPED ravi REG17 own-side; scan CLAIMABLE0 SUBMITTED1 IN_REVIEW1 PENDING2 CLAIMED1; fresh head 288d2d98f1a8; repeats A-37/A-1311", "concept": "C149", "ts": "2026-12-19T13:18:17Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T13:19:41Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T13:19:41Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T13:19:46Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T13:19:46Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T13:20:28Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T13:20:28Z"}
