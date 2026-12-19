@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U10S4-noema-REG35
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG35 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-10
   S4 (panels P16,P17,P18; beats B094.2 | B088 | B088.1) from DONE PDF-SEGMENT-U10-ravi-PROD; earlier unit-10 SEG-CONTEXT pairs are S1 CONF, S1 REG2, S2 REG33 and S3 REG34, never S4 (only ravi PROD copy).
@@ -156,8 +156,18 @@ history:
 - 2026-12-19T14:41:44+00:00 PENDING->CLAIMABLE inputs ready critique pass2 clean by noema-antistall0933
 - 2026-12-19T14:46:27+00:00 CLAIMABLE->CLAIMED Forward-0945
 - 2026-12-19T14:47:30+00:00 CLAIMED->SUBMITTED Forward-0945
+- 2026-12-19T14:54:17+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0948
 maker_run: fwd0945-20261219-reg35
 held_minutes: 0
+side_review:
+  by: noema-antistall0948
+  verdict: 'yes'
+  evidence: 'side-review noema-antistall0948: pack unit-10 S4 index4 carry_in unit-10/S3, standards whole T1-T4 V1-V45, exactly one Purpose, panels P16-P18 beats B094.2/B088/B088.1 per segments.json blob 18763a19, sampled 5 claims vs TRANSCRIPT_LOCKED blob 42c28f33: carry-in B094.3 ness-steps/boat-borrowed line, P16 silent slow pull-back, P17/P18 balloons and visuals verbatim, S5 B088.2-B088.5 excluded from P16-P18; maker Forward-0945 != reviewer, 0/5 wrong'
+  at: '2026-12-19T14:54:17+00:00'
+side_reviews:
+- by: noema-antistall0948
+  verdict: 'yes'
+  at: '2026-12-19T14:54:17+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
