@@ -1,0 +1,16 @@
+session_id: prod-worker-20261219-0944-a1
+09:44:44 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v15; asks seen/open/lens; read 0941 pair
+09:44:44 step 1 EXIT 0 fetch_ok asks 198 open lens growth prev resp exists
+09:44:44 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0944 --side ravi --run-kind production --claim
+09:44:50 step 2 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+09:45:01 step 3 RUN census job_instances lifecycle/run_kind + PIPELINE head
+09:45:02 step 3 EXIT 0 census done
+09:45:10 step 4 RUN ls gap_reviews; grep A-699/A-1007/A-1350 asks
+09:45:10 step 4 EXIT 0 gap_reviews checked asks verified
+09:45:10 DECIDE picked none caught up, no new ask (A-699/A-1007/A-1350 already open), lens growth = GAP-10 still owed
+09:45:20 step 5 RUN write TLDR 20261219-0944.md
+09:45:20 step 5 EXIT 0 TLDR written
+09:45:20 step 6 RUN python3 plans/context/jobcommit.py TLDR-P0944 ... --files TLDR session.log --author ravi
+09:45:27 step 6 EXIT 34 jobcommit refused lens ledger quote rule35; reworded lens
+09:45:27 step 7 RUN jobcommit retry TLDR-P0944
+09:45:28 step 7 EXIT 0 jobcommit retry done
