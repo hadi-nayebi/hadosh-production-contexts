@@ -1,0 +1,10 @@
+session_id: testb-0115-300a758c
+01:15:44 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens
+01:15:44 step 1 EXIT 0 asks open many repeated; lens production
+01:15:44 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0115 --side ravi --claim
+01:16:31 step 2 EXIT 3 NONE claimable, resp-debt 6 oldest 20261218-1603
+01:16:31 step 3 RUN census lifecycle grep plans/job_instances
+01:16:31 step 3 EXIT 0 0 CLAIMABLE/SUBMITTED/IN_REVIEW in 1155; fresh head b107bcc55f
+01:16:31 DECIDE picked none MINIMAL, re-print A-1125/A-1126 not re-mint duplicates
+01:16:31 step 4 RUN write TLDR + jobcommit TLDR-B0115
+01:16:31 step 4 EXIT 0 TLDR written

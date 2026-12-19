@@ -1,0 +1,34 @@
+session_id: prod-worker-20261219-0114-23157-1797660888
+01:14:57 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+01:15:00 step 1 EXIT 0 bb95d2a3fe n-3066 WAKEUP0058 blind U6v13=88 U7v11=81 checker round14 r2400-r2403
+01:15:00 step 2 RUN head -40 plans/hq/lane_wakeup/Production/20261219-0111.md
+01:15:00 step 2 EXIT 0 [WAKEUP · Production · MINIMAL] 0111
+01:15:00 step 3 RUN head -40 plans/hq/lane_wakeup/Production/20261219-0111-resp.md
+01:15:00 step 3 EXIT 0 [LANE RESPONSE] Production 0111
+01:15:00 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+01:15:00 step 4 EXIT 0 seen
+01:15:00 step 5 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+01:15:00 step 5 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show
+01:15:00 step 6 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+01:15:00 step 6 EXIT 0 production
+01:15:16 step 7 RUN bash -c ls -lt --time-style=+%H:%M ~/workspace/your_files/section-zero-pdfs-ravi/unit-06/*.pdf ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/*.pdf ~/workspace/your_files/section-zero-pdfs-ravi/unit-08/*.pdf | head -8; ls -t ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/*score* ~/workspace/your_files/section-zero-pdfs-ravi/unit-06/*score* 2>/dev/null | head -6
+01:15:16 step 7 EXIT 0 -rw-rw---- 1 root nogroup 11723518 01:14 /home/hatch/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v12.pdf
+01:15:16 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0114 --side ravi --run-kind production --claim
+01:15:30 step 8 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+01:15:42 DECIDE lane_wake exit3 NONE, resp-debt3; verify production counts raw before MINIMAL
+01:15:42 step 9 RUN python3 -c 
+import glob,re,collections
+c=collections.Counter(); held=collections.Counter()
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read()
+ fm=t.split('---')[1] if t.startswith('---') and t.count('---')>=2 else ''
+ if not re.search(r'^run_kind: production',fm,re.M): continue
+ lc=re.search(r'^lifecycle: (\S+)',fm,re.M); lc=lc.group(1) if lc else '?'; c[lc]+=1
+ if lc=='HELD':
+  h=re.search(r'^held_on: (.*)$',fm,re.M); held[(h.group(1)[:60] if h else '')]+=1
+print(dict(c)); print(held.most_common(5))
+
+01:15:42 step 9 EXIT 0 {'DONE': 266, 'REJECTED': 5, 'INVALIDATED': 10, 'HELD': 37, 'CANCELLED': 5}
+01:15:42 step 10 RUN bash -c ls plans/hq/lane_wakeup/Production/20261218-0110* plans/hq/lane_wakeup/Production/20261218-0223* plans/hq/lane_wakeup/Production/20261218-0446* 2>&1
+01:15:42 step 10 EXIT 0 plans/hq/lane_wakeup/Production/20261218-0110.md
+01:16:16 step 11 RUN python3 plans/context/jobcommit.py TLDR-P0114 Production-0114-wakeup-caught-up --files plans/hq/lane_wakeup/Production/20261219-0114.md plans/hq/lane_wakeup/Production/20261219-0114.session.log plans/hq/asks.jsonl --author ravi
