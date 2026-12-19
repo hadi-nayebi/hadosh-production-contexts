@@ -8740,3 +8740,7 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T15:26:34Z"}
 {"ev": "add", "id": "A-1373", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Approve/mint claimable ravi-side test work for TestB: lane_wake exit3 NONE claimable 1024, only REG37 pair PENDING pass2 owed noema, 0 SUBMITTED/IN_REVIEW", "evidence": "TestB 1024 lane_wake exit3 NONE claimable, resp-debt 7 oldest 20261218-1603, fresh head 660a55c2c551", "concept": "C149", "ts": "2026-12-19T15:26:35Z"}
 {"ev": "add", "id": "A-1374", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Approve pass-2 on PDF-SEG-CONTEXT-U10S6 REG37 pair (PENDING, pass2 owed noema) or mint Context/ravi claimable work; lane_wake exit 3 nothing claimable", "evidence": "Context 1025 lane_wake --claim exit 3 NONE claimable; REG37 ravi+noema lifecycle PENDING critique pass1 recorded pass2 owed noema; no reviews owed this lane", "concept": "C149", "ts": "2026-12-19T15:27:24Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T15:28:03Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T15:28:03Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T15:28:52Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T15:28:52Z"}

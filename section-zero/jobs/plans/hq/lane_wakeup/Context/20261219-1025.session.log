@@ -1,0 +1,8 @@
+session_id: worker-20261219-1025-context
+10:25:58 step 1 RUN git fetch + ls ops types
+10:25:58 step 1 EXIT 0 fetch_ok f1ae32c02b
+10:26:33 step 2 RUN asks seen/open/lens + lane_wake claim Context-1025
+10:27:19 step 2 EXIT 3 lane_wake NONE claimable; asks 187 open oldest A-53; lens production
+10:27:19 DECIDE picked none; REG37 pair PENDING pass2 owed noema, no reviews owed this lane
+10:28:03 step 3 RUN write TLDR 1025 + ask A-1374
+10:28:03 step 3 EXIT 0 TLDR written

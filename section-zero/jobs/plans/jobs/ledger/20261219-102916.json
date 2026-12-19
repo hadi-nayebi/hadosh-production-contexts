@@ -1,0 +1,24 @@
+[
+ {
+  "job_id": "TLDR-1025",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1025.md",
+   "hq/lane_wakeup/Context/20261219-1025.session.log",
+   "hq/lane_wakeup/TestB/20261219-1024-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1024-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 1024 accept"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 1025 picked none REG37 pass2 owed",
+  "enqueued_at": 1797694059.1060812
+ }
+]
