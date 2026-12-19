@@ -1,0 +1,14 @@
+session_id: prod-worker-20261219-0827-a1
+08:28:00 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:28:04 step 1 EXIT 0 fetch done
+08:28:12 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+08:28:13 step 2 EXIT 0/0/0 asks seen/open/lens captured
+08:28:27 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0827 --side ravi --run-kind production --claim
+08:28:35 step 3 EXIT 3 lane_wake output captured
+08:28:47 step 4 RUN census production lifecycle + IN_REVIEW/SUBMITTED list
+08:28:47 step 4 EXIT 0 census done
+08:28:54 step 5 RUN check IN_REVIEW/SUBMITTED test instances owed
+08:28:54 step 5 EXIT 0 review census done
+08:29:22 DECIDE picked none caught up: census 0 claimable production, 37 HELD C173, no xrev offered
+08:30:03 step 6 RUN python3 plans/context/jobcommit.py TLDR-P0827 wakeup --files TLDR+log --author ravi
+08:30:04 step 6 EXIT 0 jobcommit queued TLDR-P0827

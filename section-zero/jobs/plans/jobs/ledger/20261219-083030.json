@@ -1,0 +1,121 @@
+[
+ {
+  "job_id": "TLDR-0827",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0827-resp.md",
+   "hq/lane_wakeup/Context/20261219-0827-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0827.md",
+   "hq/lane_wakeup/Context/20261219-0827.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 0827 picked none"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0827",
+  "enqueued_at": 1797686957.6999915
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U9S4-ravi-REG31",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U9S4-ravi-REG31.md"
+  ],
+  "deletes": [],
+  "lines_added": 167,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U9S4-ravi-REG31",
+  "enqueued_at": 1797686958.651401
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U9S4-noema-REG31",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U9S4-noema-REG31.md"
+  ],
+  "deletes": [],
+  "lines_added": 167,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U9S4-noema-REG31",
+  "enqueued_at": 1797686963.0022554
+ },
+ {
+  "job_id": "TLDR-0824b",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 594,
+  "lines_removed": 371,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger rerun 0824: stars 58 graduated 11/101 unchanged, REG29 both IN_REVIEW no cross-review yet, newly DONE REG28/REG16/REG13 are graduated-type regressions",
+  "enqueued_at": 1797686983.0021112
+ },
+ {
+  "job_id": "TLDR-0824a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U9S4-noema-REG31.md",
+   "job_instances/PDF-SEG-CONTEXT-U9S4-ravi-REG31.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint REG31 PDF-SEG-CONTEXT U9S4 pair PENDING pass1 clean whole standards V45 A-1316 pass2 owed noema",
+  "enqueued_at": 1797686996.587687
+ },
+ {
+  "job_id": "TLDR-P0827",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0827.md",
+   "hq/lane_wakeup/Production/20261219-0827.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0827 picked none caught up",
+  "enqueued_at": 1797687004.0137203
+ },
+ {
+  "job_id": "SWEEP-0830",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-0828__testb__0828.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

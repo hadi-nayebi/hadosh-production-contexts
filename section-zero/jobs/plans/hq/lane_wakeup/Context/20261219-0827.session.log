@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261219-0827-5501
+08:27:55 step 1 RUN git fetch muse/sz-jobs in repo + asks.py seen + asks.py lens --next
+08:27:55 step 1 EXIT 0 ceb8f84108, seen, lens allocation
+08:28:00 step 2 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+08:28:00 step 2 EXIT 0 169 open, 168 REPEATED, oldest A-53
+08:28:13 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0827 --side ravi --claim
+08:28:13 step 3 EXIT 4 NONE claimable SKIPPED 4 ravi REG17+REG29+REG30 own-side, noema REG30 awaiting own side stamp
+08:28:24 step 4 RUN python3 census job_instances lifecycle counts + open list
+08:28:24 step 4 EXIT 0 CLAIMABLE 0 IN_REVIEW 3 SUBMITTED 1 PENDING 1 DONE 836
+08:28:34 DECIDE exit 4 picked none; mint fault, census owed streams before TLDR
+08:28:34 step 5 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C149
+08:28:34 step 5 EXIT 0 A-1319
+08:28:50 step 6 RUN write plans/hq/lane_wakeup/Context/20261219-0827.md TLDR MINIMAL picked none + session log
+08:28:50 step 6 EXIT 0 TLDR written
+08:29:00 step 7 RUN python3 plans/context/jobcommit.py TLDR-0827 Context-0827-picked-none --files plans/hq/lane_wakeup/Context/20261219-0827.md plans/hq/lane_wakeup/Context/20261219-0827.session.log plans/hq/asks.jsonl --author ravi
+08:29:00 step 7 EXIT 0 queued TLDR-0827 (verified in step 8)
+08:29:10 step 8 RUN verify TLDR bound lines + grep RUN count session log
+08:29:10 step 8 EXIT 0 bound lines present, queued TLDR-0827
