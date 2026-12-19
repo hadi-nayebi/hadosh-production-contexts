@@ -1,0 +1,29 @@
+session_id: prod0723-7c41a9e2
+07:23:17 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+07:23:20 step 1 EXIT 0 FETCH_HEAD 343c95e15cac batch 07:22
+07:23:25 step 2 RUN read OPS-LANE-WAKEUP.md v15 + prev 0720 TLDR/resp
+07:23:25 step 2 EXIT 0 resp-debt 5 known, production caught up at 0720
+07:23:30 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+07:23:30 step 3 EXIT 0 196 open repeated, lens allocation
+07:23:37 step 4 RUN lane_wake.py --lane Production --worker Production-0723 --side ravi --run-kind production --claim
+07:23:41 step 4 EXIT 0 CLAIMED PDF-SEG-DRAFT-U13S7-ravi-REG16 kill 12:43:41Z, resp-debt 5 escalation
+07:23:50 step 5 RUN read instructions file Production-0723-PDF-SEG-DRAFT-U13S7-ravi-REG16.md in full
+07:23:50 step 5 EXIT 0 history REG15 both passed, purpose/balloons verbatim aspect
+07:24:00 step 6 RUN read instance front matter + S7 context pack + segments S7 + transcript B104.4/B104.5
+07:24:00 step 6 EXIT 0 P15/B104.4 P16/B104.5 max_balloons 2
+07:24:05 step 7 RUN git hash-object 4 source files vs pins
+07:24:05 step 7 EXIT 0 all 4 shas match pins
+07:24:10 step 8 RUN grep dimension-purpose precedent drafts + history files list
+07:24:10 step 8 EXIT 0 precedent axis_labels twelve thousand dimensions (U8S3)
+07:24:10 DECIDE full verbatim purpose carries dimensions trigger, so axis_labels twelve thousand dimensions both panels per precedent, quantity named in transcript
+07:24:15 step 9 RUN write draft.json + briefs P15/P16 + prompts + submit.md
+07:24:15 step 9 EXIT 0 P15 sea-of-chips pull-back, P16 whole sphere dense points, panels distinct
+07:24:20 step 10 RUN jobs.py run-checks --live PDF-SEG-DRAFT-U13S7-ravi-REG16
+07:24:20 step 10 EXIT 0 checks 5/5 green
+07:24:30 DECIDE critique pass 2: balloons verbatim, no balloon/lettering wording in briefs, no same-map trigger, briefs distinct; no change needed
+07:24:48 step 11 RUN jobs.py seal PDF-SEG-DRAFT-U13S7-ravi-REG16 --by Production-0723
+07:24:49 step 11 EXIT 0 SUBMITTED, ENG-seal-07244814 queued
+07:25:00 step 12 RUN census SUBMITTED/IN_REVIEW/CLAIMABLE + skill line20 check
+07:25:00 step 12 EXIT 0 SUBMITTED REG16 + IMAGE REG12 (TestB-0722), IN_REVIEW 0, CLAIMABLE noema REG16+REG28
+07:25:10 step 13 RUN write TLDR 0723 + session log, jobcommit TLDR-P0723
+07:25:10 step 13 EXIT 0 queued TLDR-P0723 (see TLDR commit line)

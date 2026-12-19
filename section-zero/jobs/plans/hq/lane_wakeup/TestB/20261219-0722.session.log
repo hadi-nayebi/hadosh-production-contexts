@@ -1,0 +1,22 @@
+session_id: testb-20261219-0722-2893ba43
+07:23:01 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+07:23:04 step 1 EXIT 0 
+07:23:04 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+07:23:04 step 2 EXIT 0 seen 
+07:23:04 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+07:23:04 step 3 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+07:23:04 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+07:23:04 step 4 EXIT 0 production 
+07:23:14 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0722 --side ravi --claim
+07:23:26 step 5 EXIT 0 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt TestB debt=7 oldest 20261218-1603: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps SKIPPED PDF-SEG-CONTEXT-U13S7-
+07:23:30 DECIDE claimed REG12, read instructions+history before running
+07:24:04 step 6 RUN write pages.json+submit.md for REG12 (sources sha-verified, plate viewed)
+07:24:04 step 6 EXIT 0 pages.json+submit.md written
+07:24:14 step 7 RUN python3 plans/core/jobs/jobs.py run-checks --live PDF-SEG-IMAGE-U13S8-ravi-REG12
+07:24:17 step 7 EXIT 0 mode live: checks read the working tree, not the pins check panels_placed exit 0 check page_count exit 0 check lettering exit 0 check hq_note exit 0 CHECKS GREEN 
+07:24:22 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U13S8-ravi-REG12 --output plans/job_instances/PDF-SEG-IMAGE-U13S8-ravi-REG12/pages.json --by TestB-0722
+07:24:22 step 8 EXIT 0  input both sides.  Job-Type: PDF-SEG-IMAGE@v13 Lifecycle: SUBMITTED Film-Delta: <none|what> System-Delta: <none|what> Seal-Output: plans/job_instances/PDF-SEG-IMAGE-U13S8-ravi-REG12/pages.json Seal-Review: pending Own-Minutes: 1.0 Schema-Version: 1 
+07:24:47 step 9 RUN write TLDR 20261219-0722.md
+07:24:47 step 9 EXIT 0 TLDR written
+07:24:47 step 10 RUN python3 plans/context/jobcommit.py TLDR-B0722 "TestB 0722 REG12 sealed" --files plans/job_instances/PDF-SEG-IMAGE-U13S8-ravi-REG12.md plans/job_instances/PDF-SEG-IMAGE-U13S8-ravi-REG12/pages.json plans/job_instances/PDF-SEG-IMAGE-U13S8-ravi-REG12.files/submit.md plans/hq/lane_wakeup/TestB/20261219-0722.md plans/hq/lane_wakeup/TestB/20261219-0722.session.log --author ravi
+07:24:51 step 10 EXIT 0 jobcommit TLDR-B0722

@@ -8250,3 +8250,16 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T12:20:39Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T12:20:39Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-19T12:20:56Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T12:23:04Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T12:23:04Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T12:23:35Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T12:23:35Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T12:23:37Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T12:23:37Z"}
+{"ev": "add", "id": "A-1288", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Redo mint REG15-R critique flagged: targets rejected original files, skill pin dropped, None claim fields, no paired ravi copy; engine redo-mint must retarget own files + restore pin + normalize fields before CLAIMABLE", "evidence": "Context 0723 mint_critique audit PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R C3/C17/C43/C51/C65, critique pass1 flagged recorded ENG-critique-07241059 queued", "concept": "C110", "ts": "2026-12-19T12:24:28Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T12:25:33Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-19T12:25:33Z"}
+{"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-19T12:26:00Z"}
+{"ev": "lens", "job": "sz-deviation-top10", "resp": "communication", "ts": "2026-12-19T12:26:00Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T12:26:02Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T12:26:03Z"}

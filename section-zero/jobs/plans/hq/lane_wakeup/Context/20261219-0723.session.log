@@ -1,0 +1,28 @@
+session_id: context-worker-20261219-0723
+07:23:31 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:23:33 step 1 EXIT 0 fresh git fetch
+07:23:37 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+07:23:37 step 2 EXIT 0 see stdout
+07:23:37 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+07:23:37 step 3 EXIT 0 see stdout
+07:23:37 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+07:23:37 step 4 EXIT 0 see stdout
+07:23:44 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0723 --side ravi --claim
+07:23:49 step 5 EXIT 5 lane_wake claim see scratch
+07:23:56 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R
+07:23:56 step 6 EXIT 0 critique audit
+07:23:56 step 7 RUN sed -n 1,120p plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R.md
+07:23:56 step 7 EXIT 0 read instance
+07:24:01 DECIDE critique verdict flagged: audit C3/C17/C43/C51/C65 defects, redo targets rejected original files, no paired copy, skill pin dropped; no hand fix, engine/owner fix routed
+07:24:09 step 8 RUN python3 plans/core/jobs/jobs.py critique PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R --pass 1 --by Context --side ravi --verdict flagged --note <note>
+07:24:10 step 8 EXIT 0 critique flagged recorded
+07:24:16 step 9 RUN grep lifecycle census plans/job_instances
+07:24:17 step 9 EXIT 0 census
+07:24:23 step 10 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind LANE --resp engine --concept C110 --what <critique flagged redo mint defects> --evidence <audit>
+07:24:23 step 10 EXIT 1 ask add
+07:24:28 step 11 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind LANE --resp truth --concept C110 --what <critique flagged> --evidence <audit>
+07:24:28 step 11 EXIT 0 ask add
+07:24:39 step 12 RUN write TLDR 20261219-0723.md
+07:24:39 step 12 EXIT 0 TLDR written
+07:24:44 step 13 RUN python3 plans/context/jobcommit.py TLDR-0723 Context critique wake --files plans/hq/lane_wakeup/Context/20261219-0723.md plans/hq/lane_wakeup/Context/20261219-0723.session.log plans/hq/asks.jsonl --author ravi
+07:24:44 step 13 EXIT 0 jobcommit queued
