@@ -1,0 +1,93 @@
+[
+ {
+  "job_id": "TLDR-0933a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "hq/_workclaims/jobs-engine.lock",
+   "job_types/_claims/locks/PDF-SEG-CONTEXT.fix.v12.lock"
+  ],
+  "deletes": [],
+  "lines_added": 100,
+  "lines_removed": 35,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "n-3142 unit3: bind tz-aware _iso_ok on claimed_at/kill_at/done_at/held_since/reviewed_at (census 1224: 0 legacy except 5 adopted done_at naive-space, bound for new/changed writes only, unchanged legacy carries); planted naive/date-only/space refuse + tz-aware pass per field, jobs selftest 1052/1052",
+  "enqueued_at": 1797691838.911877
+ },
+ {
+  "job_id": "TLDR-B0949",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0949.md",
+   "hq/lane_wakeup/TestB/20261219-0949.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: TestB 0949 picked none exit4 REG35 pair only"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0949 picked none exit4 REG35 pair only",
+  "enqueued_at": 1797691863.5655515
+ },
+ {
+  "job_id": "GAPS-0936a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2487.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C208/C278/C110 row67 maker-exclusion gap + C208 PARTIAL; jobs.py gate local, engine claim held",
+  "enqueued_at": 1797691882.777006
+ },
+ {
+  "job_id": "TLDR-0950",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0949-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0949-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0949 accept",
+  "enqueued_at": 1797691892.858583
+ },
+ {
+  "job_id": "SWEEP-0952",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0947-resp.md",
+   "hq/team_ravi/context-20261219-0949__context__0949.md",
+   "hq/team_ravi/production-20261219-0948__production__0948.md",
+   "hq/team_ravi/testb-20261219-0948__testb__0948.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

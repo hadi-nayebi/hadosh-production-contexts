@@ -8643,3 +8643,10 @@
 {"ev": "add", "id": "A-1356", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi-side test work for TestB: lane_wake exit4 NONE claimable 0947, only REG35 pair (ravi IN_REVIEW awaiting noema xrev, noema CLAIMED Forward-0945)", "evidence": "TestB 0947 lane_wake exit4 SKIPPED both REG35 copies, resp-debt 7 oldest 20261218-1603", "concept": "C149", "ts": "2026-12-19T14:48:07Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T14:50:11Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T14:50:11Z"}
+{"ev": "add", "id": "A-1357", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi-side test work for TestB: lane_wake exit4 NONE claimable 0949, only REG35-noema SUBMITTED awaiting own-side review, REG35-ravi DONE", "evidence": "TestB 0949 lane_wake exit4 SKIPPED PDF-SEG-CONTEXT-U10S4-noema-REG35 awaiting own-side side_review; resp-debt 7 oldest 20261218-1603", "concept": "C149", "ts": "2026-12-19T14:50:40Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T14:50:46Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T14:50:46Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T14:50:53Z"}
+{"ev": "add", "id": "A-1358", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-0936 maker-exclusion gate (selftest 1070/1070) when jobs-engine work-claim frees; lock in same manifest", "evidence": "jobcommit GAPS-0936a refused singleton jobs-engine held sprint0916-ownerfix then tzedges0933; gate in local tree; LIFECYCLE_GAPS row67", "concept": "C208", "ts": "2026-12-19T14:51:14Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T14:51:19Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T14:51:19Z"}

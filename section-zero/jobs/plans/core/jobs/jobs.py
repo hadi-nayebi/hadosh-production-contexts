@@ -94,6 +94,19 @@ OK_NEXT = {
 def now(): return dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
 def iso(t): return t.isoformat()
 def parse_t(s): return dt.datetime.fromisoformat(s)
+def _iso_ok(_v):
+    # n-3139/n-3142: tz-aware datetime only -- date-only
+    # "2026-12-19" and naive "2026-12-19T13:00:00" parse via
+    # fromisoformat but carry no instant, so ordering/wait math
+    # on them is undefined. One helper for every instant field.
+    if isinstance(_v, dt.datetime):
+        return _v.tzinfo is not None and _v.utcoffset() is not None
+    if not isinstance(_v, str): return False
+    try:
+        _d = dt.datetime.fromisoformat(_v.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    return _d.tzinfo is not None and _d.utcoffset() is not None
 
 _READ_CACHE = {}  # wake0353 (r-974 picker cost): one lane_wake dry-run scans all_inst() ~7x
 # (kill_scan, readiness x2, own-state, busy_scopes, next_for, submitted-scan), each scan
@@ -263,19 +276,37 @@ def write(path, fm, body):
     # done_at (streams 4/5), held pause on held_since. Absent/
     # empty stays allowed (unclaimed/unheld shapes). Repair =
     # stamp the ISO instant from the engine or clear it.
+    # n-3142 unit 3 (TLDR-0933): the same tz-aware _iso_ok the
+    # review family binds now binds these four too. Census
+    # 2026-12-19 09:33, 1224 instances: claimed_at tz-aware 934,
+    # kill_at 855, held_since 328, reviewed_at 832 -- 0 naive/
+    # date-only/space-form each, so binding breaks nothing landed.
+    # done_at tz-aware 891 + 5 legacy naive-space (adopted U1-U5
+    # PDF-FINAL100-*-ADOPT, e.g. '2026-12-12 18:26'): a naive/
+    # date-only done_at lands only when identical to the value
+    # already on disk at this path (landed legacy carried
+    # through a rewrite; unchanged garbage still refuses); any
+    # new or changed value must be
+    # tz-aware, so new writes are bound without breaking the 5.
+    # Noema planted naive claimed_at + date-only done_at LANDED
+    # under the old any-ISO check.
     if isinstance(fm, dict) and "lifecycle" in fm:
         for _tk in ("claimed_at", "kill_at", "done_at", "held_since"):
             _tv2 = fm.get(_tk)
             if _tv2 is None or _tv2 == "":
                 continue
-            _ok_ts = isinstance(_tv2, dt.datetime)
-            if isinstance(_tv2, str):
-                try:
-                    dt.datetime.fromisoformat(_tv2.strip().replace("Z", "+00:00")); _ok_ts = True
-                except ValueError:
-                    _ok_ts = False
-            if not _ok_ts:
-                raise SystemExit(f"{fm.get('instance_id')}: {_tk} {_tv2!r} is not an ISO datetime — kill-scan, seal and review parse it with parse_t and one garbage stamp crashes those streams; stamp the ISO instant or clear it so the time mark is readable")
+            if _iso_ok(_tv2):
+                continue
+            if _tk == "done_at" and os.path.exists(path):
+                try: _legacy_done = read(path)[0].get("done_at")
+                except BaseException: _legacy_done = None
+                _legacy_parses = isinstance(_legacy_done, (str, dt.datetime, dt.date))
+                if _legacy_parses and isinstance(_legacy_done, str):
+                    try: dt.datetime.fromisoformat(_legacy_done.strip().replace("Z", "+00:00"))
+                    except ValueError: _legacy_parses = False
+                if _legacy_parses and _legacy_done == _tv2:
+                    continue  # landed legacy value, unchanged
+            raise SystemExit(f"{fm.get('instance_id')}: {_tk} {_tv2!r} is not a timezone-aware ISO instant — kill-scan, seal and review parse it with parse_t and a naive/date-only stamp carries no instant for that math; stamp the tz-aware ISO instant or clear it so the time mark is readable")
     # GAPS-1636 C179/C193/C110: the counter marks, when present,
     # must be non-negative integers at write(). Census 2026-12-18
     # 16:36: 1121 readable instances, held_count 288,
@@ -605,15 +636,11 @@ def write(path, fm, body):
             if _sv is not None and not isinstance(_sv, str):
                 raise SystemExit(f"{fm.get('instance_id')}: {_sk} {_sv!r} is not a string mark — claim/seal/review gates read it by truthiness, so a dict or number poses as the owner/output; stamp the string from claim/seal so the identity mark is readable")
         _ra = fm.get("reviewed_at")
-        if _ra is not None and _ra != "":
-            _ok_ra = isinstance(_ra, dt.datetime)
-            if isinstance(_ra, str):
-                try:
-                    dt.datetime.fromisoformat(_ra.strip().replace("Z", "+00:00")); _ok_ra = True
-                except ValueError:
-                    _ok_ra = False
-            if not _ok_ra:
-                raise SystemExit(f"{fm.get('instance_id')}: reviewed_at {_ra!r} is not an ISO datetime — review-wait ordering parses it raw; stamp the ISO instant from review or clear it so the time mark is readable")
+        if _ra is not None and _ra != "" and not _iso_ok(_ra):
+            # n-3142 unit 3: tz-aware like review.at (census above:
+            # 832 tz-aware, 0 legacy); naive reviewed_at LANDED
+            # under the old any-ISO check.
+            raise SystemExit(f"{fm.get('instance_id')}: reviewed_at {_ra!r} is not a timezone-aware ISO instant — review-wait ordering parses it raw and a naive/date-only stamp carries no instant; stamp the tz-aware ISO instant from review or clear it so the time mark is readable")
     # GAPS-0736b C110/C116: the review-record marks (review_claim,
     # side_reviews, step_stamps) must be readable records at write().
     # Census 2026-12-19 07:36: 1207 instances, review_claim 1 dict
@@ -630,21 +657,9 @@ def write(path, fm, body):
     # side_review stamp, step()); absent/None/empty stays allowed.
     # Repair = stamp the record via the engine, or clear the mark.
     if isinstance(fm, dict) and "lifecycle" in fm:
-        def _iso_ok(_v):
-            # n-3139: tz-aware datetime only -- date-only "2026-12-19"
-            # and naive "2026-12-19T13:00:00" parse via fromisoformat
-            # but carry no instant, so review ordering/wait math on
-            # them is undefined. Census 2026-12-19: 876 review + 297
-            # side_review at, 297 side_reviews entries, 1 review_claim
-            # -- 0 non-tz-aware, so no landed instance breaks.
-            if isinstance(_v, dt.datetime):
-                return _v.tzinfo is not None and _v.utcoffset() is not None
-            if not isinstance(_v, str): return False
-            try:
-                _d = dt.datetime.fromisoformat(_v.strip().replace("Z", "+00:00"))
-            except ValueError:
-                return False
-            return _d.tzinfo is not None and _d.utcoffset() is not None
+        # _iso_ok is module-level (n-3139/n-3142): census 2026-12-19
+        # 876 review + 297 side_review at, 297 side_reviews entries,
+        # 1 review_claim -- 0 non-tz-aware, no landed instance breaks.
         _rcv = fm.get("review_claim")
         if _rcv is not None and (not isinstance(_rcv, dict)
                 or not isinstance(_rcv.get("by"), str) or not _rcv.get("by").strip()
@@ -690,6 +705,24 @@ def write(path, fm, body):
                     or (_vv.get("second_at") is not None and not _iso_ok(_vv.get("second_at")))
                     or (_vv.get("second_evidence") is not None and (not isinstance(_vv.get("second_evidence"), str) or not _vv.get("second_evidence").strip()))):
                 raise SystemExit(f"{fm.get('instance_id')}: {_vk} {_vv!r} is not a {{by,verdict,evidence,at}} record — a garbage reviewer/evidence poses as the verdict and a garbage at breaks review ordering; stamp via {'side_review stamp' if _vk == 'side_review' else 'review'} so the verdict mark is readable")
+    # GAPS-0936 C208/C278/C110: the maker-exclusion marks
+    # (chain_makers, paired_makers, not_by) must be lists of
+    # non-empty maker names at write(). Census 2026-12-19 09:36:
+    # 1224 instances, chain_makers 290 lists/1481 string entries,
+    # paired_makers 51/80, not_by 38/40 -- clean by convention
+    # only. Planted write() each ="ravi-lane"/123/[123]/[""]/[{}]
+    # all landed 15/15: consumers test membership raw (lane_wake
+    # chain/paired fit, jobs redo not_by, paired_maker_refusal),
+    # so a string iterates characters / substring-matches and a
+    # garbage entry never equals the maker -- the maker reviews
+    # its own work (streams 4/5, star proof 6). Absent/None/[]
+    # stays allowed. Repair = stamp the maker list, or clear it.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        for _mk in ("chain_makers", "paired_makers", "not_by"):
+            _mv = fm.get(_mk)
+            if _mv is not None and (not isinstance(_mv, list) or any(
+                    not isinstance(_e, str) or not _e.strip() for _e in _mv)):
+                raise SystemExit(f"{fm.get('instance_id')}: {_mk} {_mv!r} is not a list of maker names — non-maker gates test membership raw, so a string or garbage entry lets the maker review its own work; stamp the maker names as a list so the exclusion mark is readable")
     # GAPS-0036 C110: unknown lifecycle never lands through the engine.
     # Census 2026-12-18 00:36: 1021 instances, 1 PUSH80-BUILT
     # (PDF-ASSEMBLE-U11-ravi-PUSH80, hand-written) -- no OK_NEXT exit, so
@@ -3985,7 +4018,26 @@ def selftest():
         for _bad in ("soon", 123, True, "2026-13-99T99:99"):
             ok += expect_fail(write, _wp15, dict(_own, side="ravi", run_kind="test", **{_tk: _bad}), "body")  # garbage timestamp refused
     assert not os.path.exists(_wp15); ok += 1  # refusals wrote nothing
-    write(_wp15, dict(_own, side="ravi", run_kind="test", lifecycle="CLAIMED", claimed_by="Forward-0001", claimed_at="2026-12-18T15:36:00+00:00", kill_at="2026-12-18T15:56:00+00:00", done_at="2026-12-12 18:26", held_since=""), "body"); ok += 1  # ISO + legacy space form + empty land (CLAIMED: TLDR-0652y refuses claim marks on PENDING)
+    write(_wp15, dict(_own, side="ravi", run_kind="test", lifecycle="CLAIMED", claimed_by="Forward-0001", claimed_at="2026-12-18T15:36:00+00:00", kill_at="2026-12-18T15:56:00+00:00", done_at="2026-12-18T15:50:00+00:00", held_since=""), "body"); ok += 1  # tz-aware ISO + empty land (CLAIMED: TLDR-0652y refuses claim marks on PENDING)
+    # n-3142 unit 3 (TLDR-0933): tz-aware binding on the five
+    # instant fields -- naive and date-only refused per field,
+    # tz-aware lands per field; done_at legacy naive-space lands
+    # only unchanged from disk (adopted U1-U5), never as a new write.
+    for _tk in ("claimed_at", "kill_at", "done_at", "held_since", "reviewed_at"):
+        _base15 = dict(_own, side="ravi", run_kind="test")
+        if _tk in ("claimed_at", "kill_at"):
+            _base15.update(lifecycle="CLAIMED", claimed_by="Forward-0001")
+        _wp15f = os.path.join(_tf.mkdtemp(), "TZMARK.md")
+        for _bad in ("2026-12-19T13:00:00", "2026-12-19", "2026-12-12 18:26"):
+            ok += expect_fail(write, _wp15f, dict(_base15, **{_tk: _bad}), "body")  # naive/date-only/space refused
+        assert not os.path.exists(_wp15f); ok += 1  # refusals wrote nothing
+        write(_wp15f, dict(_base15, **{_tk: "2026-12-19T13:00:00+00:00"}), "body"); ok += 1  # tz-aware lands
+    _wp15b = os.path.join(_tf.mkdtemp(), "LEGACYDONE.md")
+    with open(_wp15b, "w") as _lf:
+        _lf.write("---\ntype_id: T-FIXTURE\ninstance_id: OWNMARK\nlifecycle: PENDING\nside: ravi\nrun_kind: test\ndone_at: '2026-12-12 18:26'\nhistory: ['t PLANNED->PENDING minted']\n---\nbody")
+    write(_wp15b, dict(_own, side="ravi", run_kind="test", done_at="2026-12-12 18:26"), "body"); ok += 1  # landed legacy done_at unchanged carries through rewrite
+    ok += expect_fail(write, _wp15b, dict(_own, side="ravi", run_kind="test", done_at="2026-12-13 10:00"), "body")  # changed naive done_at refused
+    ok += expect_fail(write, _wp15b, dict(_own, side="ravi", run_kind="test", done_at="2026-12-13"), "body")  # changed date-only done_at refused
     # GAPS-1636 C179/C193/C110: counter marks readable at write()
     _wp16 = os.path.join(_tf.mkdtemp(), "CNTMARK.md")
     for _ck in ("held_count", "chain_strikes", "killed_count"):
@@ -4165,6 +4217,19 @@ def selftest():
     assert not os.path.exists(_wp30); ok += 1  # refusals wrote nothing
     write(_wp30, dict(_own, side="ravi", run_kind="test", review=_good_stamp, side_review=dict(_good_stamp, by="Context-agent")), "body"); ok += 1  # verdict stamps land
     write(_wp30, dict(_own, side="ravi", run_kind="test", review=None, side_review=None), "body"); ok += 1  # absent/None lands
+    # GAPS-0936 C208/C278/C110: maker-exclusion marks readable at write()
+    _wp31 = os.path.join(_tf.mkdtemp(), "MAKERMARK.md")
+    for _bad in ({"chain_makers": "Context-1132"}, {"chain_makers": 123},
+                 {"chain_makers": [123]}, {"chain_makers": [""]},
+                 {"chain_makers": [{}]}, {"paired_makers": "Production"},
+                 {"paired_makers": 123}, {"paired_makers": [123]},
+                 {"paired_makers": [""]}, {"paired_makers": [{}]},
+                 {"not_by": "Context-0330"}, {"not_by": 123},
+                 {"not_by": [123]}, {"not_by": [""]}, {"not_by": [{}]}):
+        ok += expect_fail(write, _wp31, dict(_own, side="ravi", run_kind="test", **_bad), "body")  # garbage maker mark refused
+    assert not os.path.exists(_wp31); ok += 1  # refusals wrote nothing
+    write(_wp31, dict(_own, side="ravi", run_kind="test", chain_makers=["Context-1132"], paired_makers=["Production"], not_by=["Context-0330"]), "body"); ok += 1  # maker marks land
+    write(_wp31, dict(_own, side="ravi", run_kind="test", chain_makers=None, paired_makers=[], not_by=[]), "body"); ok += 1  # absent/None/empty lands
     # BACKLOG-W2: ESCALATED exits — rehold to HELD (exact held_on note, strikes reset)
     # and kill to INVALIDATED with reason; reasonless both refused, nothing mutated.
     _er = {"type_id": "T-FIXTURE", "instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}
