@@ -1,0 +1,12 @@
+session_id: ctx1105-c598a290cf2b
+11:06:25 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 1103 TLDR
+11:06:25 step 1 EXIT 0 fresh head 3057d07f6d; prev 1103 picked none, no resp yet at start
+11:06:25 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+11:06:37 step 2 EXIT 0 seen/open/lens allocation; open lines counted
+11:06:37 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1105 --side ravi --claim
+11:06:44 step 3 EXIT 3 lane_wake output in scratch ctx1105-lane.txt
+11:06:52 step 4 RUN census lifecycles + resp-debt check + fresh head
+11:06:54 step 4 EXIT 0 census/active/resp checked
+11:07:19 DECIDE picked none exit3 verified census DONE857 HELD40 active0; no duplicate ask, A-1387 stands
+11:07:19 step 5 RUN write TLDR 20261219-1105.md + jobcommit TLDR-1105
+11:07:20 step 5 EXIT 0 TLDR written, jobcommit queued TLDR-1105 (see stdout)

@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "TLDR-1105",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1105-resp.md",
+   "hq/lane_wakeup/Context/20261219-1105-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-1105.md",
+   "hq/lane_wakeup/Context/20261219-1105.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 55,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 1105 picked none queue empty"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1105",
+  "enqueued_at": 1797696440.8422277
+ },
+ {
+  "job_id": "TLDR-P1105",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1105.md",
+   "hq/lane_wakeup/Production/20261219-1105.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1105 picked none caught up",
+  "enqueued_at": 1797696440.971955
+ },
+ {
+  "job_id": "SWEEP-1108",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-1105__context__1105.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

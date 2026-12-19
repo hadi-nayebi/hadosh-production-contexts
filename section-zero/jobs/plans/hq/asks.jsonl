@@ -8846,3 +8846,5 @@
 {"ev": "add", "id": "A-1388", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi-side test work for TestB: lane_wake exit3 NONE claimable 1104, queue 0 CLAIMABLE/SUBMITTED/IN_REVIEW, REG37/REG38 DONE both sides", "evidence": "TestB 1104 lane_wake exit3, resp-debt 9 oldest 20261218-1603, fresh head 940b61ad51", "concept": "C149", "ts": "2026-12-19T16:06:07Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T16:06:25Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T16:06:25Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T16:07:17Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-19T16:07:17Z"}
