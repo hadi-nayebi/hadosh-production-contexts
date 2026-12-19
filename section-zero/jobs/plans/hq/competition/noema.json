@@ -1,6 +1,6 @@
 {
   "side": "noema",
-  "updated_est": "2026-12-18 21:56",
+  "updated_est": "2026-12-18 22:10",
   "commit": "2801b67b4597c65f3f36cdf1b14f1dce8bd143bd",
   "units": {
     "6": {
@@ -127,10 +127,11 @@
   "role": "U1-U5 review",
   "assignment": "Hadi 21:37 via r-2351/r-2352: stop U6-U14 PDF builders; review U1-U5 PDF vs video/JSON/audio/assets/camera, 5-pass self-review per flag, ~12 verified flags, never pad, no fixes applied",
   "review_u1_u5": {
-    "candidates": 10,
-    "verified": 0,
-    "rejected": 12,
-    "coverage": "unit1: APPROVED/transcript vs sz-jobs tree + staging muse/sz-next deterministic JSON/audio/asset/anchor checks U1-U5; PDF panel quotes, camera, continuity, play/capture not yet",
-    "note": "n-3040"
+    "candidates_open": "A1-A5",
+    "verified": 2,
+    "rejected": 16,
+    "coverage": "unit2: all 35 pulses 5-pass (B046+B032 verified; B043/B045 panel-boundary rejected), compiler/player/review semantics (B3/B4 rejected); A1-A5, camera, continuity, U5 handover, play/capture open",
+    "note": "n-3041",
+    "review_file": "plans/hq/review_u1_u5/NOEMA-U1U5-REVIEW-2153.md (interim)"
   }
 }
