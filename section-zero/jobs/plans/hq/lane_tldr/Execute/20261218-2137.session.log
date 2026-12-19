@@ -1,0 +1,7 @@
+session_id: worker-execute-20261218-2137-ffa2dfc7
+RUN sync.py quota 4936/5000 head ffa2dfc71674 compare 5c9106da83e1 ahead2 files16 exit 0
+RUN tree census sync-set 5/5 execute_tail ends 2122 resp_debt 70 exit 0
+RUN types OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes Execute=builder exit 0
+RUN compare job_instances changed 0; n-3037 REG13-R IN_REVIEW verified exit 0
+DECIDE picked none: no new CLAIMABLE side:noema builder instance, sole pick IN_REVIEW
+DECIDE queue TLDR-2137 locally for main batcher per batcher rule, no remote write

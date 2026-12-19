@@ -1,0 +1,8 @@
+session_id: worker-execute-20261218-2134-5c9106da
+RUN sync.py quota 4959/5000 head 5c9106da83e1 compare 4909c9e19300 ahead12 files160 exit 0
+RUN tree census sync-set 5/5 execute_tail ends 2122 resp_debt 70 exit 0
+RUN types OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes Execute=builder exit 0
+RUN compare job_instances changed 5 all REG13-R seal/review exit 0
+RUN instance grep lifecycle IN_REVIEW claimed_by Forward-2118 side_review seam0.062 exit 0
+DECIDE picked none: no new CLAIMABLE side:noema builder instance since sole pick left CLAIMABLE
+DECIDE queue TLDR-2134 locally for main batcher per batcher rule, no remote write

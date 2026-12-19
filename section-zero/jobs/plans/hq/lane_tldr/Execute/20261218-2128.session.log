@@ -1,0 +1,5 @@
+session_id: worker-execute-20261218-2128-d64fead5
+RUN read execute-20261218-2125 WAKEUP+manifest exit 0
+RUN python3 fetch.py (rate/head/compare/tree/types/REG13/r-2345/r-2346) exit 0 head d64fead5924c quota 4997/5000 compare 28 files zero job_instances
+DECIDE picked none: REG13-R SUBMITTED Forward-2118, no CLAIMABLE side:noema builder instance in compare; lane never mints
+RUN grep lifecycle REG13-R exit 0 lifecycle SUBMITTED claimed_by Forward-2118

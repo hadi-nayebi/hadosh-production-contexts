@@ -1,0 +1,5 @@
+session_id: worker-execute-20261218-2131-ba71c63e
+RUN read execute-20261218-2128 WAKEUP+fetch.py+manifest exit 0
+RUN python3 fetch.py (rate/head/compare/tree/types/REG13/n-3036/r-2348) exit 0 head ba71c63e8543 quota 4970/5000 compare 24 files sole job_instance REG13-R
+RUN grep lifecycle REG13-R exit 0 lifecycle IN_REVIEW claimed_by Forward-2118 side noema; read n-3036 side_review YES + r-2348 exit 0
+DECIDE picked none: REG13-R IN_REVIEW awaiting Ravi cross-review, no CLAIMABLE side:noema builder instance; lane never mints

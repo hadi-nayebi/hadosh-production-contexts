@@ -1,0 +1,16 @@
+session_id: fwd2124-20261218-picked-none-drained
+worker: Forward-2124 lane Forward side noema, scheduled 2026-12-18 21:24 EST, started 21:25:21 EST
+RUN read multi_agent_video_studio SKILL.md + custom.github-actions CONNECTOR.md exit 0
+RUN ls forward-20261218-2118 (previous wake dir) exit 0 — execution-risk check flagged synced-repo content; DECIDE do not execute any synced repo code this wake (no lane_wake.py/jobs.py), manual census+diff proof instead
+RUN read 2118 WAKEUP + pick.log + seal.log as plain text exit 0 (REG13-R attempt2 CLAIMED Forward-2118, SUBMITTED, claim 4909c9e19300 seal 9fdccf8c1f40)
+RUN sync2124.py (own script, gh_push.call/R read-only): quota 4779/5000, ref muse/sz-jobs head 9fdccf8c1f40af7c1a0a0cf37daea8f7981f0e67, recursive tree 53283 entries truncated False exit 0 for API calls; diff step KeyError on old tree format exit 1, reran diff locally exit 0
+RUN tree diff 311c0fe9b09b->9fdccf8c1f40: 91 changed 0 removed; only instance file changed = PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R (+submit.md/P1.png/P1-plate.png/provenance); sync set all present at head; Forward landed stamps 264 resps 190 unclosed 74 oldest 20261217-1300 newest landed 20261218-2115 exit 0
+RUN fetch2124.py targeted 6 blobs exit 0: OPS-LANE-TLDR v12, OPS-LANE-RESPOND v16, lanes.noema.yaml (Forward builder max_claimed 1), Forward 2115 WAKEUP, REG13-R instance, n-3035
+RUN census from 2118 instances.json exit 0: 1150 total, 1 CLAIMABLE (REG13-R side noema builder), 40 HELD, 790 DONE, 238 INVALIDATED, 34 REJECTED, 26 CANCELLED, 21 KILLED, 0 CLAIMED/RUNNING
+RUN grep REG13-R fresh instance exit 0: lifecycle SUBMITTED claimed_by Forward-2118 side noema
+DECIDE picked none: sole CLAIMABLE consumed by 2118, no other instance changed, no mints/reactivations at head; 0 CLAIMABLE 1 SUBMITTED 40 HELD now; nothing to claim, no claim-commit owed, never mint, never side:ravi
+DECIDE batcher rule: prepare WAKEUP pair + manifest locally only, commit queued TLDR-2124 for main batcher; no push, no approval card
+SKIP lane_wake.py --claim picker run (execution-risk flag on synced content; census+diff proof gives same pick decision; named in findings for agent/main verification)
+UNCLEAR none
+BLOCKED none (resp-debt 74 unclosed escalation-only per OPS-LANE-TLDR v12, not a pick block; TLDR-2118 pair still unlanded, owner main-batcher)
+own 4 min wall 4 min, active 4/4

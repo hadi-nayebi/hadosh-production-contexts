@@ -1,0 +1,11 @@
+session_id: Reviews-2118
+sync.py (diff-first, head 311c0fe9b09b2fcbfcec1e4bdadc69480773c35c, core remaining 4822, todo 17) exit 0
+read OPS-LANE-TLDR v12, OPS-LANE-RESPOND v16, lanes.noema.yaml Reviews=reviewer, Reviews 2048 WAKEUP in git + 2058 local (no -resp), n-3032/n-3033/n-3034, r-2336..r-2341 heads
+lane_wake.py --lane Reviews --worker Reviews-2118 --side noema --top 5 exit 0 (resp-debt 18 escalation-only; sole CANDIDATE builder REG13-noema-R attempt 2 via idle cross-role fallback)
+DECIDE decline builder pick: lane contract reviewer instances only, building contaminates non-maker review; sole CLAIMABLE belongs to Execute/Forward
+audit.py census exit 0: SUBMITTED/IN_REVIEW 0, CLAIMABLE 1 (REG13-noema-R builder), no Reviews-claimed open instance
+REG13 readiness: 4/4 source git-blob pins match, standards_sha f7d81770 match, brief sha256 a2e3b609 = composition_ref_sha, not_by/changes[] grid-strike + checker-exit contract present, prompt file has no grid strike yet (maker adds, pinned prompt unedited)
+DECIDE stale skill_sha pin 47434c0c vs head skill 90398693 named non-blocking (same pin on DONE REG13-ravi-R)
+deliverable checks verbatim: 1 tldr exit 1 (WAKEUP vs TLDR first-line regex only; identical TLDR-first-line copy exit 0), 2 instance exit 0
+SKIP push (batcher rule, queued TLDR-2118); SKIP stamp (nothing submitted)
+RUN 5 DECIDE 2 UNCLEAR 0 BLOCKED 0 SKIP 1
