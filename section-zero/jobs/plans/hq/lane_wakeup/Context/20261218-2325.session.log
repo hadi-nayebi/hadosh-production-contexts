@@ -1,0 +1,36 @@
+session_id: ctx-worker-2325-1797654315
+23:25:22 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs && git -C ~/workspace/section-zero/repo log -1 --format="%h %ci %s" FETCH_HEAD
+23:25:27 step 1 EXIT 0 1e41dbda59 2026-12-19 04:24:04 +0000 batch 23:23:55: 2 jobs (+94 -0 lines, 7 files)
+23:25:34 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+23:25:34 step 2 EXIT 0 seen
+23:25:35 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx2325-asks-open.txt; echo lines=$(wc -l < ~/workspace/scratch/ctx2325-asks-open.txt) repeated=$(grep -c REPEATED ~/workspace/scratch/ctx2325-asks-open.txt); head -3 ~/workspace/scratch/ctx2325-asks-open.txt
+23:25:35 step 3 EXIT 0 lines=145 repeated=145
+23:25:36 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+23:25:37 step 4 EXIT 0 truth
+23:25:48 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2325 --side ravi --claim > ~/workspace/scratch/ctx2325-lane_wake.txt 2>&1; ec=$?; cat ~/workspace/scratch/ctx2325-lane_wake.txt; exit $ec
+23:26:26 step 5 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+23:26:35 step 6 RUN python3 - <<PY
+import glob,re,collections
+c=collections.Counter()
+for f in glob.glob("plans/job_instances/*.md"):
+ t=open(f,errors="ignore").read()
+ m=re.search(r"^lifecycle:\s*(\S+)",t,re.M)
+ if m: c[m.group(1).strip(chr(34)+chr(39))]+=1
+print(dict(c.most_common()))
+PY
+grep -E "^🔴 REPEATED A-(852|1069|1105) " ~/workspace/scratch/ctx2325-asks-open.txt | cut -c1-160; grep -oE "A-[0-9]+" ~/workspace/scratch/ctx2325-asks-open.txt | head -9 | tr "\n" " "; echo
+23:26:38 step 6 EXIT 0 {'DONE': 791, 'INVALIDATED': 242, 'HELD': 40, 'REJECTED': 34, 'CANCELLED': 27, 'KILLED': 21}
+23:27:23 step 7 RUN python3 - <<PY
+import re,subprocess,json
+t=open("plans/job_types/ops/OPS-LANE-WAKEUP.md").read()
+m=re.search(r"^deliverables: (\[.*\])$",t,re.M)
+d=json.loads(m.group(1))
+cmd=d[0]["check"].replace("<report_file>","plans/hq/lane_wakeup/Context/20261218-2325.md").replace("<lane>","Context")
+print("check1:",cmd[:80],"...")
+p=subprocess.run(cmd,shell=True)
+print("check1 exit",p.returncode)
+raise SystemExit(p.returncode)
+PY
+23:27:24 step 7 EXIT 0 check1: python3 -c 'import re,sys; t=open("plans/hq/lane_wakeup/Context/20261218-2325.md ...
+23:27:35 step 8 RUN python3 plans/context/jobcommit.py TLDR-2325 Context-2325-wakeup --files plans/hq/lane_wakeup/Context/20261218-2325.md plans/hq/lane_wakeup/Context/20261218-2325.session.log plans/hq/asks.jsonl --author ravi
+23:27:38 step 8 EXIT 0 2026-12-18 23:27:38 QUEUED TLDR-2325 catalog/done (rowless): Context-2325-wakeup (3 files, depth 6)

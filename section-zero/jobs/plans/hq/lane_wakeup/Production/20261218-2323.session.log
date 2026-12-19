@@ -1,0 +1,18 @@
+session_id: prod-worker-20261218-2323-a1
+23:22:36 step 1 RUN date; cat OPS-LANE-WAKEUP.md
+23:22:36 step 1 EXIT 0 type v15 read
+23:22:40 step 2 RUN asks.py seen --job sz-prod-lane-tldr; asks.py open --job sz-prod-lane-tldr
+23:22:45 step 2 EXIT 0 seen ok; 191 open asks
+23:22:50 step 3 RUN cat 20261218-2318.md and 2318-resp.md
+23:22:50 step 3 EXIT 0 prev caught up, resp-debt 3, U7 v5=81 STATUS v4, resp exit none
+23:22:55 step 4 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+23:23:00 step 4 EXIT 0 FETCH_HEAD 984a5c0185
+23:23:05 step 5 RUN asks.py lens --job sz-prod-lane-tldr --next
+23:23:05 step 5 EXIT 0 lens truth
+23:23:10 step 6 RUN lane_wake.py --lane Production --worker Production-2323 --side ravi --run-kind production --claim
+23:23:38 step 6 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110
+23:23:45 step 7 RUN demand_stat.py; ls unit-06/07/08 STATUS.json
+23:24:00 step 7 EXIT 0 ready0 running0 waiting0 both sides stars55 graduated9/101 minted226/100; U6 v8=86 panels9.py 23:23 no v9; U7 STATUS now v5/81; U8 v5 WIP score null no v6
+23:24:26 step 8 RUN ls v9/v6 globs; ls unit-07
+23:24:26 step 8 EXIT 0 no U6 v9 PDF, no U8 v6 PDF
+DECIDE picked none caught up, no production MINT ask; capacity to graduation/U6-U8 bridge
