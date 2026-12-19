@@ -1,0 +1,11 @@
+session_id: Forward-1545-worker
+RUN gh_push.call GET ref+rate_limit+compare 63cd55c56118...9e76e5073141 exit 0 head moved, REG47/REG20 job_instances added, quota 4904
+RUN gh_push.call GET REG47/REG20 instances + n-3201/n-3202 + OPS-LANE-TLDR v12/RESPOND v16/lanes.noema.yaml exit 0 both noema CLAIMABLE priority 10, picker est REG47 7 before REG20 9
+RUN gh_push.call GET fresh head 9b9577ec5259 exit 0 REG47 CLAIMED Execute-1543 20:47:24Z, REG20-noema still CLAIMABLE
+DECIDE race loser picks next: claim REG20-noema, never side:ravi, no mint
+RUN gh_batch.py claim-only PDF-SEG-DRAFT-U6S4-noema-REG20 CLAIMED Forward-1545 exit 0 commit 14314139459c, readback byte-identical
+RUN fetch REG40 pack c7a3148c + segments 3a7e1415 + transcript 63f7522f + PDF-SEG-DRAFT skill + REG19 format example exit 0 pins match source shas
+RUN write draft.json P7-P10 + briefs/prompts + submit.md exit 0 verbatim B062-B065 balloons, pack-verbatim purpose, axis_labels []
+RUN deliverable checks verbatim x5 exit 0 panel_beat_map/balloons_effects_briefs/balloons_verbatim/brief_files/hq_note
+DECIDE seal SUBMITTED locally 20:50:47Z own 2 min, deliverables+seal queued TLDR-1545 for main-batcher (batcher rule), claim only landed direct (pickup fix)
+SKIP lane_wake.py full sync execution (targeted fetch + picker-order proof + claim race check instead); SKIP remote seal/deliverable push (main-batcher owns)

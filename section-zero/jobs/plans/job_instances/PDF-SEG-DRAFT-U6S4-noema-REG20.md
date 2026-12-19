@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U6S4-noema-REG20
 type_version: 20
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG20 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S4 panels P7,P8,P9,P10 beats B062,B063,B064,B065 from DONE PDF-SEG-CONTEXT-U6S4-ravi-REG40 context pack (same pack both sides) and DONE PDF-SEGMENT-U6-ravi-PROD segments.json. Why this fill: REG19 covered
@@ -171,11 +171,12 @@ redo_of: ''
 deadline: ''
 claimed_by: Forward-1545
 claimed_at: '2026-12-19T20:48:39+00:00'
-maker_run: ''
+maker_run: Forward-1545
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T20:50:47+00:00'
+own_minutes: 2
+seal_output: plans/job_instances/PDF-SEG-DRAFT-U6S4-noema-REG20/draft.json
 attempts: 0
 side: noema
 run_kind: test
@@ -234,6 +235,7 @@ history:
 - 2026-12-19T20:19:32+00:00 PLANNED->PENDING minted
 - 2026-12-19T20:29:22+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-19T20:48:39+00:00 CLAIMABLE->CLAIMED by Forward-1545
+- 2026-12-19T20:50:47+00:00 CLAIMED->SUBMITTED Forward-1545
 kill_at: '2026-12-19T21:08:39+00:00'
 ---
 

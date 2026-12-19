@@ -1,0 +1,95 @@
+{
+  "instance_id": "PDF-SEG-DRAFT-U6S4-noema-REG20",
+  "unit": "unit-06",
+  "segment": "S4",
+  "panels": [
+    {
+      "panel_id": "P7",
+      "beat_ids": [
+        "B062"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P7",
+          "text": "Look at the houseboat."
+        },
+        {
+          "panel_id": "P7",
+          "text": "That little step from the tip of boatness sets it apart. Where does that direction come from?"
+        }
+      ],
+      "purpose": "follow the little step that sets the houseboat apart back to the common origin and resolve it as the house direction, the average of a cluster",
+      "panel_brief": "One full-frame scene inside the arrow space: the houseboat sits apart at the tip of the boatness arrow, and one small step arrow lifts off that tip, setting the houseboat apart from the other boats behind it. Purpose: follow the little step that sets the houseboat apart back to the common origin and resolve it as the house direction, the average of a cluster.",
+      "effect": "The houseboat is set apart by the little step from the tip of boatness, and that step is the one element marked.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S4-noema-REG20/briefs/P7.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S4-noema-REG20/briefs/P7.prompt.txt"
+    },
+    {
+      "panel_id": "P8",
+      "beat_ids": [
+        "B063"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P8",
+          "text": "Let's take a copy of that little step back to the common origin."
+        },
+        {
+          "panel_id": "P8",
+          "text": "As the copy grows, it still points the same way."
+        }
+      ],
+      "purpose": "follow the little step that sets the houseboat apart back to the common origin and resolve it as the house direction, the average of a cluster",
+      "panel_brief": "One full-frame scene inside the arrow space: a copy of the little step arrow travels back to the common origin and grows longer there while still pointing the same way, the houseboat small in the distance it came from. Purpose: follow the little step that sets the houseboat apart back to the common origin and resolve it as the house direction, the average of a cluster.",
+      "effect": "The copied step grows at the common origin without turning, still pointing the same way it pointed at the houseboat.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S4-noema-REG20/briefs/P8.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S4-noema-REG20/briefs/P8.prompt.txt"
+    },
+    {
+      "panel_id": "P9",
+      "beat_ids": [
+        "B064"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P9",
+          "text": "That step points toward the idea of a house."
+        },
+        {
+          "panel_id": "P9",
+          "text": "It is part of what makes the houseboat a boat you can live on."
+        }
+      ],
+      "purpose": "follow the little step that sets the houseboat apart back to the common origin and resolve it as the house direction, the average of a cluster",
+      "panel_brief": "One full-frame scene inside the arrow space: the grown step arrow points from the common origin toward a house shape taking form at its tip, with the houseboat resting along that same direction. Purpose: follow the little step that sets the houseboat apart back to the common origin and resolve it as the house direction, the average of a cluster.",
+      "effect": "The step points toward the idea of a house, the part of the houseboat that makes it a boat you can live on.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S4-noema-REG20/briefs/P9.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S4-noema-REG20/briefs/P9.prompt.txt"
+    },
+    {
+      "panel_id": "P10",
+      "beat_ids": [
+        "B065"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P10",
+          "text": "As we draw closer, the house arrow resolves into a cluster."
+        },
+        {
+          "panel_id": "P10",
+          "text": "The direction we followed was its average."
+        }
+      ],
+      "purpose": "follow the little step that sets the houseboat apart back to the common origin and resolve it as the house direction, the average of a cluster",
+      "panel_brief": "One full-frame scene inside the arrow space, closer in: the single house arrow resolves into a cluster of many small arrows fanning around one shared direction, the followed direction running through their middle. Purpose: follow the little step that sets the houseboat apart back to the common origin and resolve it as the house direction, the average of a cluster.",
+      "effect": "Drawing closer, the house arrow resolves into a cluster and the direction followed is the average of the cluster.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S4-noema-REG20/briefs/P10.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S4-noema-REG20/briefs/P10.prompt.txt"
+    }
+  ]
+}
