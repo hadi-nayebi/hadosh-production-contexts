@@ -7033,3 +7033,26 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T04:56:35Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T04:56:54Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T04:56:55Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T05:00:24Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T05:00:24Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T05:00:24Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T05:00:24Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T05:00:26Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T05:00:26Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-19T05:00:37Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "communication", "ts": "2026-12-19T05:00:38Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T05:00:49Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-19T05:00:50Z"}
+{"ev": "add", "id": "A-1120", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable again at 2359 after 2354/2349/2346, no mint-on-empty line, resp-debt 5", "evidence": "TestB 2359 lane_wake exit3 NONE claimable, running own none, blocked own none, ESCALATION resp-debt debt=5 oldest 20261218-1603, census 0 CLAIMABLE/SUBMITTED/IN_REVIEW in 1155, fresh head d45e78aa62; repeats A-1119/A-37", "concept": "C149", "ts": "2026-12-19T05:01:25Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T05:02:19Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T05:02:19Z"}
+{"ev": "add", "id": "A-1121", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "allocation", "what": "U7 v7 rebuild: re-seat seam-in on U6 v10 (v6 PDF opens on v9, seam_source.json already v10 23:57), ending depth cueing (far shafts thinner/dimmer, occlusion, tips frozen), fix false STATUS opens_on=v10 + self-contradictory HANDOVER.md", "evidence": "manifesto00 worker audit: U6 v10 91 non-maker, U7 v6 84, P100 crops U6v9, ending reads even 2D star, STATUS/HANDOVER stale claims", "concept": "C456", "ts": "2026-12-19T05:03:06Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T05:03:13Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T05:03:13Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T05:03:27Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T05:03:27Z"}
+{"ev": "add", "id": "A-1122", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable again at 0002 after 2359/2354/2349, no mint-on-empty line, resp-debt 5", "evidence": "TestB 0002 lane_wake exit3, census 0 CLAIMABLE/SUBMITTED/IN_REVIEW in 1155, fresh head 90ada5acf5", "concept": "C149", "ts": "2026-12-19T05:03:52Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T05:04:13Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-19T05:04:13Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T05:04:16Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T05:04:21Z"}
