@@ -1,0 +1,30 @@
+session_id: testb-worker-f449a0c8-1d94-44a1-b657-1a6b5a0650d8
+06:16:43 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -3 FETCH_HEAD
+06:16:45 step 1 EXIT 0 head 33eb0ae78e
+06:16:45 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v15 + previous TestB 20261219-0613.md + plans/AGENTS.md + plans/job_types/AGENTS.md
+06:16:50 step 2 EXIT 0 read
+06:16:53 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+06:16:53 step 3 EXIT 0 seen
+06:17:01 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+06:17:01 step 4 EXIT 0 open asks listed
+06:17:01 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+06:17:01 step 5 EXIT 0 lens printed
+06:17:03 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0616 --side ravi --claim
+06:17:10 step 6 EXIT 5 lane_wake output saved scratch/testb-0616-lane_wake.txt
+06:17:13 step 7 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-CONTEXT-U13S4-noema-REG25
+06:17:13 step 7 EXIT 0 audit done
+06:17:16 step 8 RUN read instance PDF-SEG-CONTEXT-U13S4-noema-REG25 + ravi pair + scan lifecycle counts
+06:17:17 step 8 EXIT 0 instance+pair+scan read
+06:17:21 step 9 RUN grep fills objective/source/scope/depends/held/priority/critique both REG25 copies
+06:17:21 step 9 EXIT 0 fills read
+06:17:26 step 10 RUN sed critique blocks both REG25 copies
+06:17:26 step 10 EXIT 0 critique blocks read pass1 already recorded mint0614 both
+06:17:26 DECIDE picker pass1 already recorded; attempt engine record to prove, expect refusal, then route pass2 owner in actions/ask
+06:17:31 step 11 RUN check deps lifecycle + source files exist + fresh head
+06:17:33 step 11 EXIT 0 deps/sources/head checked
+06:17:43 step 12 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind NOEMA --resp production --concept C434 (REG25 pass2)
+06:17:43 step 12 EXIT 0 ask added
+06:17:54 step 13 RUN write TLDR plans/hq/lane_wakeup/TestB/20261219-0616.md
+06:17:54 step 13 EXIT 0 TLDR written
+06:17:58 step 14 RUN python3 plans/context/jobcommit.py TLDR-B0616 "TestB 0616 critique REG25 pass1 already-recorded, pass2 owed noema" --files plans/hq/lane_wakeup/TestB/20261219-0616.md plans/hq/lane_wakeup/TestB/20261219-0616.session.log plans/hq/asks.jsonl --author ravi
+06:17:59 step 14 EXIT 0 jobcommit queued TLDR-B0616

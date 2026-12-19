@@ -1,0 +1,113 @@
+[
+ {
+  "job_id": "TLDR-B0522",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0522 picked none critique fallback flagged",
+  "enqueued_at": 1797675895.0504084
+ },
+ {
+  "job_id": "TLDR-0556",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context critique fallback REG19 pass3 flagged",
+  "enqueued_at": 1797677862.871828
+ },
+ {
+  "job_id": "TLDR-B0616",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0616.md",
+   "hq/lane_wakeup/TestB/20261219-0616.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0616 critique REG25 pass1 already-recorded, pass2 owed noema",
+  "enqueued_at": 1797679079.5534332
+ },
+ {
+  "job_id": "TLDR-0617",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0617-resp.md",
+   "hq/lane_wakeup/Context/20261219-0617-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0617.md",
+   "hq/lane_wakeup/Context/20261219-0617.session.log",
+   "hq/lane_wakeup/TestB/20261219-0616-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0616-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 74,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context 0617 picked none",
+   "report/done: TestB response 0616 blocked"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0617",
+  "enqueued_at": 1797679082.7242956
+ },
+ {
+  "job_id": "TLDR-0614n",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2459.lock",
+   "hq/inbox_ravi/r-2459.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-2459 answering n-3106/n-3107 stamps landed REG25 pass2 owed; asks+hourly",
+  "enqueued_at": 1797679110.0501027
+ },
+ {
+  "job_id": "SWEEP-0618",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0614-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0613-resp.md",
+   "hq/team_ravi/testb-20261219-0615__testb__0615.md"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
