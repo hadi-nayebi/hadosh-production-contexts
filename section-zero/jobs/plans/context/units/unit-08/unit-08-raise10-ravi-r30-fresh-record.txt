@@ -1,0 +1,6 @@
+pdf_sha: 4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9
+panel_count: 15
+expected_pages: 5
+producer: PDF-RAISE10-U8-ravi-R30 DONE
+panel_map: plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/panel_map.json
+mode: mint-written assemble_record for PDF-FRESH-CHECK on raised sha; panel_count from panel_map (15), expected_pages from pdfinfo (5); sprint0434-mint

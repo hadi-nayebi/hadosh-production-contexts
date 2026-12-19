@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-P0435",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0435.md",
+   "hq/lane_wakeup/Production/20261219-0435.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0435 picked none caught up",
+  "enqueued_at": 1797673031.7286882
+ },
+ {
+  "job_id": "SWEEP-0439",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-08/unit-08-raise10-ravi-r30-fresh-record.txt",
+   "hq/team_ravi/context-20261219-0436__context__0436.md",
+   "hq/team_ravi/testb-20261219-0436__testb__0436.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
