@@ -1,0 +1,47 @@
+{
+  "instance_id": "PDF-SEG-DRAFT-U7S3-ravi-REG22",
+  "panels": [
+    {
+      "axis_labels": [],
+      "balloons": [
+        {
+          "panel_id": "P5",
+          "text": "Pulling back from the house local space, the arrows draw together into the shared direction for house."
+        }
+      ],
+      "beat_ids": [
+        "B071"
+      ],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-REG22/briefs/P5.txt",
+      "effect": "The many thin house arrows converge and merge into the one bright shared arrow, so pulling back turns the separate arrows of the house local space into the single shared direction for house.",
+      "panel_brief": "One full-frame scene in a dark computer-space void, seen from farther back: a cluster of small house shapes sits at the tips of many thin arrows rising from one glowing origin, and the thin arrows draw together as they rise, merging into one thick bright arrow that points in a single shared direction. Purpose: pull back from the house local space so the arrows draw together into the shared direction for house, while the material differences seen up close remain as a small step of their own for wood, for brick and for stone.",
+      "panel_id": "P5",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-REG22/briefs/P5.prompt.txt",
+      "purpose": "pull back from the house local space so the arrows draw together into the shared direction for house, while the material differences seen up close remain as a small step of their own for wood, for brick and for stone"
+    },
+    {
+      "axis_labels": [],
+      "balloons": [
+        {
+          "panel_id": "P6",
+          "text": "But the differences we saw up close don't vanish."
+        },
+        {
+          "panel_id": "P6",
+          "text": "Each material leaves a small step of its own: a direction for wood, for brick, for stone."
+        }
+      ],
+      "beat_ids": [
+        "B076"
+      ],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-REG22/briefs/P6.txt",
+      "effect": "Three short step-arrows branch off the shared house arrow toward the wooden cabin, the brick house and the stone cottage, so the material differences remain as a small step of their own instead of vanishing into the shared direction.",
+      "panel_brief": "One full-frame scene in a dark computer-space void: near the tip of the one thick shared house arrow, three short step-arrows branch off at small angles, one ending at a wooden cabin, one at a brick house and one at a stone cottage, with faint copies of the three short arrows standing at the glowing origin below, each copy pointing the way its step points. Purpose: pull back from the house local space so the arrows draw together into the shared direction for house, while the material differences seen up close remain as a small step of their own for wood, for brick and for stone.",
+      "panel_id": "P6",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-REG22/briefs/P6.prompt.txt",
+      "purpose": "pull back from the house local space so the arrows draw together into the shared direction for house, while the material differences seen up close remain as a small step of their own for wood, for brick and for stone"
+    }
+  ],
+  "segment": "S3",
+  "unit": "unit-07"
+}

@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U7S2-ravi-REG21
 type_version: 20
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG21 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S2 panels P3,P4 beats B068,B068.1 from DONE PDF-SEG-CONTEXT-U7S2-ravi-REG41 context pack (same pack both sides) and DONE PDF-SEGMENT-U7-pool-PROD segments.json. Why this fill: REG20 covered unit-06 S4
@@ -223,9 +223,19 @@ history:
 - 2026-12-19T21:23:08+00:00 CLAIMABLE->CLAIMED by Production-1621
 - 2026-12-19T21:25:46+00:00 CLAIMED->RUNNING
 - 2026-12-19T21:25:46+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-REG21/draft.json
+- 2026-12-19T21:27:44+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-19T21:43:08+00:00'
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-REG21/draft.json
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: 'sampled 5: (1) P3 B068 verbatim; (2) P4 B068.1 verbatim; (3) purpose verbatim; (4) axis floor area/age/material; (5) checks 5/5; wrong 0/5, cites resolved'
+  at: '2026-12-19T21:27:44+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-19T21:27:44+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
