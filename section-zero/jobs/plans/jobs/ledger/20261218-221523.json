@@ -1,0 +1,106 @@
+[
+ {
+  "job_id": "MANIFESTO-2212",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "jobs/ctx/MANIFESTO-2212.md",
+   "manifesto/20261218-22.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 22:00 U6v4 77+80 U7v3 74+71 audits streams DONE791 stars55",
+  "enqueued_at": 1797649929.3234928
+ },
+ {
+  "job_id": "TLDR-P2209",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-2209.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 2209 picked none caught up",
+  "enqueued_at": 1797649929.3668709
+ },
+ {
+  "job_id": "TLDR-2210",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-2210-resp.md",
+   "hq/lane_wakeup/Context/20261218-2210-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2210",
+  "enqueued_at": 1797649930.6325827
+ },
+ {
+  "job_id": "TLDR-2208",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2207 accept",
+  "enqueued_at": 1797649952.065279
+ },
+ {
+  "job_id": "TLDR-B2212",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-2212.md",
+   "hq/lane_wakeup/TestB/20261218-2212.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2212 picked none lane_wake exit3 seventh wake",
+  "enqueued_at": 1797650055.8308122
+ },
+ {
+  "job_id": "SWEEP-2215",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-2209-resp.md",
+   "hq/team_ravi/context-20261218-2212__context__2212.md",
+   "hq/team_ravi/production-20261218-2213__production__2213.md",
+   "hq/team_ravi/testb-20261218-2212__testb__2212.md"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

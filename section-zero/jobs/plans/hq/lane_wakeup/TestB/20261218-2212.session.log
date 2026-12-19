@@ -1,0 +1,14 @@
+session_id: bfc306e3-03cc-42d3-ac5a-592826e14512
+22:12:51 step 1 RUN git fetch muse/sz-jobs; asks seen/open/lens; previous wakeup
+22:12:58 step 1 EXIT 0 fetch+asks+prev listed
+22:13:08 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2212 --side ravi --claim
+22:13:27 step 2 EXIT 3 lane_wake claim output in scratch/testb-2212-lane_wake.txt
+22:13:38 step 3 RUN census SUBMITTED/IN_REVIEW + read prev 2207 TLDR + asks open count
+22:13:39 step 3 EXIT 0 census+prev read
+22:13:52 step 4 RUN asks.py add MINT seventh picked-none
+22:13:52 step 4 EXIT 0 ask added
+22:14:13 DECIDE picked none is picker result exit3; no hand-pick, no owed reviews in census, route mint ask A-1075
+22:14:13 step 5 RUN write TLDR 20261218-2212.md
+22:14:13 step 5 EXIT 0 TLDR written
+22:14:13 step 6 RUN jobcommit TLDR-B2212 TLDR+session log+asks.jsonl
+22:14:16 step 6 EXIT 0 jobcommit queued TLDR-B2212 (see stdout)

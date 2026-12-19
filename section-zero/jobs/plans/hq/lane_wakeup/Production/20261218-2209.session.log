@@ -1,0 +1,16 @@
+session_id: prod2209-abab1bb6921e
+22:09:33 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; ls Production lane_wakeup
+22:09:33 step 1 EXIT 0 type v15 read, previous 2205 wake+resp present
+22:10:00 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+22:10:00 step 2 EXIT 0 seen; open 191 all REPEATED A-123..A-1043; lens communication
+22:10:00 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+22:10:00 step 3 EXIT 0 FETCH_HEAD e712037f42 n-3041
+22:10:30 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2209 --side ravi --run-kind production --claim
+22:11:00 step 4 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110
+22:11:00 step 5 RUN production census front-matter; cat U6/U7/U8 STATUS.json
+22:11:00 step 5 EXIT 0 DONE266 HELD37 C173 REJECTED5 INVALIDATED10 CANCELLED5 claimable0; U6 v5 pending, U7 v3 71, U8 v4 81 no hadi field
+22:11:10 step 6 RUN git ls-tree FETCH_HEAD lane_wakeup/Production 2202/2205
+22:11:10 step 6 EXIT 0 2202 landed, 2205 not in fresh git
+22:11:26 step 7 RUN write 20261218-2209.md + session.log; jobcommit TLDR-P2209
+22:11:26 step 7 EXIT 0 TLDR written, commit queued next
+DECIDE picked none is caught up not mint fault: HELD37 all C173 calibration, claimable0 submitted0 live0, no MINT ask; capacity to graduation/direct U6-U8 under A-1007
