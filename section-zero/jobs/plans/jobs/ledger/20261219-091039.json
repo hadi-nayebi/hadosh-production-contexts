@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "CLAIM-Production-0908",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U10S2-ravi-REG33.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U10S2-ravi-REG33 by Production-0908 before work",
+  "enqueued_at": 1797689350.645248
+ },
+ {
+  "job_id": "RD-TestB-14092440",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U9S4-ravi-REG31.md"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 1 (REVFALLBACK-0034)",
+  "enqueued_at": 1797689365.5394282
+ },
+ {
+  "job_id": "SWEEP-0910",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0905-resp.md",
+   "hq/team_ravi/context-20261219-0908__context__0908.md",
+   "hq/team_ravi/production-20261219-0908__production__0908.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
