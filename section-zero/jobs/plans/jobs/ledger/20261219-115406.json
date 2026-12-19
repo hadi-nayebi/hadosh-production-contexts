@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-1150",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1150-resp.md",
+   "hq/lane_wakeup/Context/20261219-1150-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1150",
+  "enqueued_at": 1797699177.299499
+ },
+ {
+  "job_id": "TLDR-1152",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1151-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1151-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 1151 accept",
+  "enqueued_at": 1797699183.4921927
+ },
+ {
+  "job_id": "SWEEP-1154",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-1151__testb__1151.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
