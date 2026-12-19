@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261219-0353-1797670410
+03:53:33 DECIDE read OPS-LANE-WAKEUP v15 and previous 0350 TLDR+resp before claim; stamp 0353
+03:53:33 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+03:53:36 step 1 EXIT 0 FETCH_HEAD c3333999c5
+03:53:40 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+03:53:40 step 2 EXIT 0 1 lines
+03:53:40 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+03:53:40 step 3 EXIT 0 146 lines
+03:53:40 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+03:53:41 step 4 EXIT 0 1 lines
+03:53:43 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0353 --side ravi --claim
+03:53:55 step 5 EXIT 4 lane_wake claim result in scratch ctx0353-lane_wake.txt
+03:53:59 step 6 RUN grep lifecycle/claimed_by for 8 skipped instances + ls 0350 resp
+03:53:59 step 6 EXIT 0 skipped states verified, 0350 paired
+03:54:17 step 7 RUN write TLDR 20261219-0353.md picked-none minimal
+03:54:17 step 7 EXIT 0 TLDR written
+03:54:17 step 8 RUN python3 plans/context/jobcommit.py TLDR-0353 "Context wakeup 0353 picked none exit4" --files plans/hq/lane_wakeup/Context/20261219-0353.md plans/hq/lane_wakeup/Context/20261219-0353.session.log plans/hq/asks.jsonl --author ravi
+03:54:18 step 8 EXIT 0 queued TLDR-0353

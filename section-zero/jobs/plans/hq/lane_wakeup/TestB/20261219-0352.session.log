@@ -1,0 +1,10 @@
+session_id: sz-testb-20261219-0352-w1
+03:52:52 step 1 RUN git fetch + asks seen/open/lens
+03:52:54 step 1 EXIT 0 fetch+asks done
+03:52:59 step 2 RUN lane_wake claim TestB
+03:53:12 step 2 EXIT 4 NONE claimable all skipped side/own-side
+03:53:12 step 3 RUN census + asks add mint
+03:53:22 step 3 EXIT 0 CLAIMABLE2 IN_REVIEW4 SUBMITTED2 ask A-1193 added
+03:53:22 DECIDE picked none exit4, no owed TestB review/xrev/pass2, TLDR MINIMAL + mint ask
+03:53:22 step 4 RUN write TLDR + jobcommit TLDR-B0352
+03:53:25 step 4 EXIT 0 TLDR written, committing
