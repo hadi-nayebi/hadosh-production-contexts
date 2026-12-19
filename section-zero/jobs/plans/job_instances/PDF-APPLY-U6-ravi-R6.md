@@ -90,7 +90,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-APPLY-U6-ravi-R6
 type_version: 7
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: 'reservoir round R6 (spare beyond 5 stars) waits Hadi U6 stamp in story order: PDF-STAMP80-U6-ravi-R10 DONE carrying the Hadi U6 feedback item this round applies; deps PDF-STAMP80-U6-ravi-R1 CANCELLED
   and PDF-APPLY-U6-ravi-R5 INVALIDATED, so release needs re-pin to the R10 stamp, never run on dead deps'
 objective: 'Test round R6 PDF-APPLY v7 (accept_output false): apply Hadi U6 feedback 2026-12-14 19:20 item 1 (slot camera attempt 1): "ARROWS: colours weird, directions odd; fix with the Unit 6 grammar
@@ -200,6 +200,7 @@ history:
 - '2026-12-17T07:56:34+00:00 HELD->ESCALATED producer held twice: PDF-APPLY-U6-ravi-R5'
 - '2026-12-17T21:09:53+00:00 ESCALATED->HELD reservoir round R6 (spare beyond 5 stars) waits Hadi U6 stamp in story order: PDF-STAMP80-U6-ravi-R10 DONE carrying the Hadi U6 feedback item this round applies;
   deps PDF-STAMP80-U6-ravi-R1 CANCELLED and PDF-APPLY-U6-ravi-R5 INVALIDATED, so release needs re-pin to the R10 stamp, never run on dead deps'
+- '2026-12-19T02:16:49+00:00 HELD->INVALIDATED held_on input PDF-STAMP80-U6-ravi-R10 is INVALIDATED and depends_on PDF-STAMP80-U6-ravi-R1 CANCELLED + PDF-APPLY-U6-ravi-R5 INVALIDATED can never arrive; reservoir spare beyond five stars, so invalidate rather than re-pin to a dead chain; remint only against a live Hadi U6 stamp chain (n-3032/n-3033 owed closure)'
 chain_strikes: 0
 ---
 # PDF-APPLY — Apply one feedback item
