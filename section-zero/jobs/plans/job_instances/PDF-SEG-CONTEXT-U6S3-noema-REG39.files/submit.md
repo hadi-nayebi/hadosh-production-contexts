@@ -1,0 +1,2 @@
+instance: PDF-SEG-CONTEXT-U6S3-noema-REG39
+result: context pack built for unit-06 S3 (P6, B061) from locked transcript and DONE segments; one Purpose claim, carry_in unit-06/S2, standards T1-T4 V1-V45 whole groups, all claims cited at aaf062a78fc1; some boats carry goods, others are built for sport or patrol, a cruise ship and a houseboat both make room for people to stay aboard, no S2 different-three material repeated as new and no S4 houseboat-step or house-arrow material invented

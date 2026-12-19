@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S3-noema-REG39
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG39 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S3 (panel P6; beat B061) from DONE PDF-SEGMENT-U6-ravi-PROD; earlier unit-06 SEG-CONTEXT pairs never covered S3 (only ravi PROD copy), and S3 is the earliest story-order segment with no context pair after
@@ -108,8 +108,9 @@ deadline: ''
 claimed_by: Execute-1116
 claimed_at: '2026-12-19T16:17:16+00:00'
 kill_at: '2026-12-19T16:37:16+00:00'
-done_at: ''
-own_minutes: ''
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U6S3-noema-REG39/context_pack.md
+done_at: '2026-12-19T16:18:20+00:00'
+own_minutes: 3
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -155,6 +156,7 @@ history:
 - 2026-12-19T16:10:39+00:00 PLANNED->PENDING minted
 - 2026-12-19T16:14:11+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-19T16:17:16+00:00 CLAIMABLE->CLAIMED Execute-1116
+- 2026-12-19T16:18:20+00:00 CLAIMED->SUBMITTED Execute-1116
 maker_run: exec1116-20261219-reg39
 ---
 # PDF-SEG-CONTEXT — Segment context pack
