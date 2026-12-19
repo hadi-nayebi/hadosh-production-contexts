@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "TLDR-1222c",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 400,
+  "lines_removed": 341,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger rerun wake 1222 stars 58 graduated 11",
+  "enqueued_at": 1797701254.1266193
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U7S4-ravi-REG43",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U7S4-ravi-REG43.md"
+  ],
+  "deletes": [],
+  "lines_added": 167,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U7S4-ravi-REG43",
+  "enqueued_at": 1797701256.3163078
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U7S4-noema-REG43",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U7S4-noema-REG43.md"
+  ],
+  "deletes": [],
+  "lines_added": 167,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U7S4-noema-REG43",
+  "enqueued_at": 1797701261.9983535
+ }
+]
