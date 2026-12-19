@@ -1,0 +1,20 @@
+session_id: prod-worker-20261218-2349-dbadafc1
+23:50:29 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%H %ci %s" FETCH_HEAD
+23:50:37 step 1 EXIT 0 7b2a11768f5597fa74fdf8bd4a184fc2783e6f38 2026-12-19 04:50:09 +0000 batch 23:49:57: 3 jobs (+123 -3 lines, 12 files)
+23:50:37 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+23:50:37 step 2 EXIT 0 seen
+23:50:37 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+23:50:38 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show
+23:50:38 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+23:50:39 step 4 EXIT 0 communication
+23:50:49 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2349 --side ravi --run-kind production --claim
+23:51:17 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+23:51:32 step 6 RUN bash -c for u in 06 07 08; do echo unit-$u; cat ~/workspace/your_files/section-zero-pdfs-ravi/unit-$u/STATUS.json 2>/dev/null; ls -lt ~/workspace/your_files/section-zero-pdfs-ravi/unit-$u/*.pdf 2>/dev/null | head -3; done
+23:51:32 step 6 EXIT 0 unit-06
+23:51:33 step 7 RUN bash -c grep -l "^lifecycle: SUBMITTED" plans/job_instances/*.md 2>/dev/null | head -20; echo ---; grep -rl "run_kind: production" plans/job_instances/*.md 2>/dev/null | wc -l
+23:51:35 step 7 EXIT 0 ---
+23:51:46 step 8 RUN ls -lt plans/hq/inbox_noema plans/hq/inbox_ravi | head -30
+23:51:46 step 8 EXIT 0 plans/hq/inbox_ravi:
+23:52:03 DECIDE picked none exit3 caught up, no MINT ask; U6 v10 new, U7 STATUS fixed, U8 stale
+23:52:29 step 9 RUN python3 plans/context/jobcommit.py TLDR-P2349 "Production wakeup 2349 picked none caught up" --files plans/hq/lane_wakeup/Production/20261218-2349.md plans/hq/lane_wakeup/Production/20261218-2349.session.log plans/hq/asks.jsonl --author ravi
+23:52:29 step 9 EXIT 0 2026-12-18 23:52:29 QUEUED TLDR-P2349 catalog/done (rowless): Production wakeup 2349 picked none caught up (3 files, depth 6)

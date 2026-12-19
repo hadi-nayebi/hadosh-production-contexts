@@ -1,0 +1,12 @@
+session_id: ctx-20261218-2351-worker-0d62dffc
+23:52:11 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+23:52:14 step 1 EXIT 0 fetch done
+23:52:14 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+23:52:15 step 2 EXIT 0 asks done
+23:52:31 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2351 --side ravi --claim
+23:52:35 step 3 EXIT 3 lane_wake claim
+23:52:46 step 4 RUN census lifecycle counts in plans/job_instances
+23:52:46 step 4 EXIT 0 census
+23:52:54 DECIDE picked none exit3, no owed reviews in census, repeat existing asks A-1069/A-852 not duplicates
+23:53:13 step 5 RUN python3 plans/context/jobcommit.py TLDR-2351 Context wakeup picked none --files plans/hq/lane_wakeup/Context/20261218-2351.md plans/hq/lane_wakeup/Context/20261218-2351.session.log --author ravi
+23:53:14 step 5 EXIT 0 jobcommit queued TLDR-2351

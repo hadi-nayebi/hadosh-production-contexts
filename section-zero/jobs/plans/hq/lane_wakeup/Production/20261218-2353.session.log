@@ -1,0 +1,15 @@
+session_id: prod-worker-20261218-2353-dc706bf5
+23:53:12 step 0 RUN date; read OPS-LANE-WAKEUP.md v15; git fetch muse/sz-jobs
+23:53:20 step 0 EXIT 0 FETCH_HEAD 8ebcd4bab5 version claims U6v9 U7v5 U7v6 bytes landed
+23:53:53 DECIDE previous wake 2349 picked none caught up, resp exit none; re-run lane_wake claim fresh, check U6/U7/U8 status for change since 2349
+23:54:00 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+23:54:00 step 1 EXIT 0 seen; lens allocation
+23:54:05 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+23:54:05 step 2 EXIT 0 191 open, 191 REPEATED, A-707/A-949/A-1007 still open
+23:54:15 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2353 --side ravi --run-kind production --claim
+23:54:23 step 3 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110; no review/cross-review/pass2 offered
+23:54:31 step 4 RUN ls unit-06/07/08 + cat STATUS.json x3
+23:54:31 step 4 EXIT 0 U6 v10 pdf 23:53 STATUS v9/89; U7 v6/84 HANDOVER/STATUS 23:54 opens_on U6 v10 re-crop owed; U8 v5 score null
+23:54:39 step 5 RUN grep exit/lesson/diagnosis 20261218-2349-resp.md
+23:54:39 step 5 EXIT 0 exit: none, no lesson:/diagnosis: line
+23:55:00 DECIDE picked none caught up, no production MINT ask; existing asks A-949/A-707/A-1007 cover resp-debt, exit gate, reallocation; no new ask

@@ -1,0 +1,18 @@
+session_id: prod-2346-1797655592
+23:46:43 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+23:46:48 step 1 EXIT 0 
+23:46:48 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+23:46:50 step 2 EXIT 0 seen 
+23:46:50 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+23:46:51 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+23:46:51 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+23:46:52 step 4 EXIT 0 growth 
+23:46:59 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2346 --side ravi --run-kind production --claim
+23:47:44 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+23:48:03 step 6 RUN git -C repo log -1 + U6/U7/U8 STATUS + 2342-resp exit
+23:48:04 step 6 EXIT 0 checked remote/resp/U6-U8
+23:48:04 DECIDE picked none exit3 caught up, no MINT ask; growth lens check
+23:48:30 step 7 RUN growth lens PIPELINE graduated/production counts
+23:48:30 step 7 EXIT 0 growth lens read
+23:48:47 step 8 RUN python3 plans/context/jobcommit.py TLDR-P2346 wake --files TLDR+log --author ravi
+23:49:05 step 8 EXIT 0 QUEUED TLDR-P2346 depth 2

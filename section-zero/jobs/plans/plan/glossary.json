@@ -1291,11 +1291,11 @@
    "definition": "A copy of a type filled with one real objective and input, ready to be picked.",
    "source": "2026-12-15",
    "where": "job_instances/",
-   "status": "IMPLEMENTED",
-   "evidence": " only, status holds; rechecked 2026-12-18 05:36 local synced tree (git fetch skipped: repo execution-risk notice; last counted head 76576ab8a1 04:43, lane_wakeup dirs 05:35-05:38, PIPELINE generated 07:47Z claimable0 stars48/505, glossary_link failures 09:58Z C318/C449 + 10:08Z C312/C446 already PARTIAL/DESCRIBED, multitask 11/38 cron bodies, no new Hadi msg since 04:36), status holds; rechecked 2026-12-18 08:36 fresh git 1dde116829, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-18 13:36 fresh git bbe289ab4a, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-18 16:36 fresh git 84f6226260, glossary_link REG18/R28-R kills (already PARTIAL/DESCRIBED), no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-18 19:36 fresh git 07bef79fb0, glossary_link no failures since 23:36Z, no landed gate closing it sampled, stays IMPLEMENTED",
+   "status": "PARTIAL",
+   "evidence": "GAPS-2336 2026-12-18 23:36: census 1155 objective str 1155 scope dict 1155 clean by convention; planted write() objective=''/123 and scope='unit-06'/{unit:123} landed pre-fix (core/jobs/jobs.py write gate added); absent/None objective/scope still allowed so instance can lack its one real objective",
    "aliases": "pending job",
    "id": "C099",
-   "last_checked": "2026-12-18T19:46"
+   "last_checked": "2026-12-18T23:50"
   },
   {
    "term": "Jigsaw piece",

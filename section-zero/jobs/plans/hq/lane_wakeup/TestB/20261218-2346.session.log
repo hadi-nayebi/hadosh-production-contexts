@@ -1,0 +1,21 @@
+session_id: 70c471fe-8a36-4bbe-a7f8-683563c449bf
+23:46:25 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+23:46:43 step 1 EXIT 0 3d36ccdd6c
+23:46:43 step 2 RUN cat plans/hq/lane_wakeup/TestB/20261218-2342.md plans/hq/lane_wakeup/TestB/20261218-2342-resp.md
+23:46:43 step 2 EXIT 0 previous 2342 TLDR+resp present, picked none, accept/pass
+23:46:43 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2346 --side ravi --claim
+23:47:43 step 3 EXIT 3 NONE claimable, running own none, blocked own none, ESCALATION resp-debt debt=5 oldest 20261218-1603
+23:47:43 step 4 RUN census plans/job_instances lifecycle counts
+23:47:49 step 4 EXIT 0 1155 instances, 0 CLAIMABLE/SUBMITTED/IN_REVIEW
+23:47:49 step 5 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+23:47:50 step 6 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+23:47:57 step 5 EXIT 0 seen
+23:47:57 step 6 EXIT 0 truth
+23:47:57 step 7 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb-asks-open.txt; wc -l; head -3; tail -3
+23:48:10 step 7 EXIT 0 160 open asks, oldest A-37 age 689 runs/3158m REPEATED
+23:48:10 step 8 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what <mint claimable ravi test work 2346> --evidence <lane_wake exit3 census head>
+23:48:23 step 8 EXIT 0 A-1115
+23:48:23 DECIDE picked none is honest: lane_wake exit3, census 0 CLAIMABLE/SUBMITTED/IN_REVIEW, no owed review/cross-review/pass-2; route mint fault via A-1115, never hand-pick
+23:48:57 step 9 RUN write plans/hq/lane_wakeup/TestB/20261218-2346.md
+23:48:57 step 9 EXIT 0 TLDR written, critique x2: stamps none/none, checks 1/1, actions 3, asks after actions
+23:48:57 step 10 RUN python3 plans/context/jobcommit.py TLDR-B2346 'TestB 2346 picked none lane_wake exit3' --files plans/hq/lane_wakeup/TestB/20261218-2346.md plans/hq/lane_wakeup/TestB/20261218-2346.session.log plans/hq/asks.jsonl --author ravi

@@ -1,0 +1,17 @@
+session_id: ctx-worker-20261218-2349-c48a373c
+23:49:17 step 1 RUN ls plans/hq/lane_wakeup/Context/ ; head OPS-LANE-WAKEUP.md
+23:49:17 step 1 EXIT 0 type v15 read, recent wakes to 2346
+23:49:17 step 2 RUN date; ls recent Context wakes
+23:49:17 step 2 EXIT 0 stamp 20261218-2349, previous 2346 paired resp
+23:49:40 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+23:49:50 step 3 EXIT 0 fetch done
+23:49:50 step 4 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+23:50:10 step 4 EXIT 0 seen ok, lens growth, open list truncated by head broken-pipe
+23:50:10 step 5 RUN asks.py open > scratch count; lane_wake --lane Context --worker Context-2349 --side ravi --claim
+23:51:00 step 5 EXIT 3 lane_wake NONE claimable, resp-debt debt=7 oldest 20261216-0944, asks 145 open all REPEATED
+23:51:00 DECIDE picked none minimal; census to verify no reviews owed and growth lens vs 2346 DONE791 HELD40
+23:51:00 step 6 RUN grep lifecycle census plans/job_instances/*.md
+23:50:38 step 6 EXIT 0 census DONE791 INVALIDATED242 HELD40 REJECTED34 CANCELLED27 KILLED21 zero CLAIMABLE/SUBMITTED/IN_REVIEW; 2342 resp missing
+23:51:10 step 7 RUN write TLDR 20261218-2349.md picked-none minimal
+23:51:20 step 7 EXIT 0 TLDR written
+23:51:20 step 8 RUN jobcommit.py TLDR-2349 --files TLDR session.log --author ravi
