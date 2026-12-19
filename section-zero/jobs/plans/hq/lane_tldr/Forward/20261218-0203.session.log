@@ -1,0 +1,10 @@
+session_id: fwd0203-e4e5336538f641f19192f4a0
+RUN read previous Forward 20261218-0154 WAKEUP + log exit 0 (picked none, Learning-0147 ledger refusal, head a9c8d08b)
+RUN targeted sync fetch.py exit 1: /rate_limit 200 remaining 4817/5000, ref GET 403 API rate limit exceeded; 3 bounded ref retries all 403 rate-limit
+BLOCKED GitHub rate limit hard stop: no further GitHub calls this run, fresh head unproven, claim-commit cannot land
+RUN read OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v15 + lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN SZ_HEAD_SHA=a9c8d08b lane_wake.py --lane Forward --worker Forward-0203 --side noema --top 10 (no --claim) exit 0 sole candidate OPS-LANE-RESPOND-noema-R14-R2; running own none; blocked own PDF-SEG-DRAFT-U4S1-noema-CAL2; resp-debt debt=6 oldest 20261217-1300 escalation-only
+DECIDE do not claim locally without landed claim-commit; never mint, never side:ravi
+RUN sync-set audit exit 0: all present locally except plans/context/TRANSCRIPT_LOCKED.md absent at last synced head; Forward 0015/0100/0142/0154 absent at head tail 20261217-1333
+SKIP remote push: rate-limit hard stop + batcher rule, manifest local for main batcher; pickup-fix direct-land unused, no claim taken
+DECIDE WAKEUP shape per OPS-LANE-TLDR v12 picked-none coherence checks 1/1 queued TLDR-0203

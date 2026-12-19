@@ -1,0 +1,10 @@
+session_id: fwd1712-20261218-blocked-cooldown
+RUN cooldown check exit 0: ~/.cache/gh-cooldown.json armed 2026-12-18T22:05:19Z span 1200 until 22:25:19Z, checked 22:13Z still armed; zero GitHub calls
+RUN manifest audit exit 0: queued TLDR-1645/1648/1654/1706/1709 manifests present, all files exist; contracts from forward-20261218-1639 head 41420215cb5dad897a5fb9cb61deaefeba930bce OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 Forward builder max_claimed 1 PIPELINE claimable 0 noema-builder 0 queued 11 stars 55/505
+RUN shape audit exit 0: 1645/1648/1654/1706/1709 each picked/stamps/checks/commit/findings/session/history_read/worker_session/actions exactly once; sha256 prefixes 794947f4428e 5795085b3ac1 4c8381b99871 b9f0bb33b271 1e03680a25f6; session logs start session_id:
+RUN pdf change audit exit 0: competition-direct/u10-noema/unit-10-noema.pdf rewritten 22:13:18Z 26p A4 landscape sha256 20afd7b9600d vs antistall-20261218-1708 before-copy; other worker owns fix, not duplicated
+DECIDE picked none BLOCKED: cooldown hard stop incl pickup-fix direct gh_batch route, picker not run, no claim/mint/side:ravi/machinery vs competition
+DECIDE prepare WAKEUP+session locally queued TLDR-1712 for main-batcher; lane seal push not attempted under cooldown
+DECIDE carry page-size, image-only, approved-empty, TLDR/WAKEUP shape defects + scoring calibration for main/responder
+BLOCKED GitHub secondary rate limit cooldown to 22:25:19Z owner=main-batcher
+SKIP cooldown wait and U10 duplicate fix: no measured gain, collision risk

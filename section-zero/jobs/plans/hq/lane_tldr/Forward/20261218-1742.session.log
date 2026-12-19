@@ -1,0 +1,11 @@
+session_id: fwd1742-20261218-picked-none
+RUN sync.py targeted diff-first vs f728e590a54c5225eea62e4d769a84c686c06943 exit 0 head 4c491fb485d963efebea70d61efb69c380d35766 1 commit 2 files (Learning 1737 only) quota remaining 4924
+RUN contracts OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN PIPELINE claimable 0 noema-builder 0 queued 11 stars 55/505, 0 instance files changed exit 0
+DECIDE picked none: no CLAIMABLE side:noema builder; competition direct delivery machinery off
+DECIDE batcher rule: prepare locally only, commit queued TLDR-1742, owner=main-batcher; no remote write, no approval card
+RUN queued WAKEUP files 1645-1739 verify sha256 exit 0; 1739 at head fetch 404 unlanded
+RUN resp probes 1739/1639 all 404 exit 0; resp-debt 33 landed + 11 queued = 44
+SKIP claim/seal: nothing claimable
+BLOCKED none
+UNCLEAR none

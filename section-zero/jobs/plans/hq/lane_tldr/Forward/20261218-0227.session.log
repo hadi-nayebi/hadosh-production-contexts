@@ -1,0 +1,11 @@
+session_id: forward0227-1a35f0f6000f
+RUN cp -al forward-20261218-0215/repo -> forward-20261218-0227/repo (ownership warnings only, files present) exit 0
+RUN python3 sync.py rate_limit 200 remaining 4943/5000; GET git/ref/heads/muse/sz-jobs 403 rate limit 2026-12-18T07:31:11Z exit 9
+BLOCKED GitHub 403 rate-limit hard stop; no retry, no further GitHub calls, no claim, no remote write, no approval card
+RUN grep OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v15 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN lane_wake.py --lane Forward --worker Forward-0227 --side noema (dry-run, SZ_HEAD_SHA=a9c8d08b) exit 0 NEXT OPS-LANE-RESPOND-noema-R14-R2 resp-debt debt=8 oldest 20261217-1300
+RUN sync-set presence check exit 0 (all named files present locally, 12 TRANSCRIPT_LOCKED.md)
+DECIDE picked none on stale local tree; claiming without fresh head + claim-commit risks collision, pickup-fix direct-land unused due hard stop
+DECIDE queue WAKEUP+log locally with manifest for main batcher / direct gh_batch route after limit clears
+SKIP lane_wake --claim and generation work (fresh head unavailable)
+RUN OPS-LANE-TLDR@v12 deliverable checks verbatim (tldr + instance, report_file substituted) exit 0/0; WAKEUP reports checks 1/1 per picked-none coherence n<=1

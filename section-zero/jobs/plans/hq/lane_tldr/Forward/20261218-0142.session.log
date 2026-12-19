@@ -1,0 +1,10 @@
+session_id: fwd0142-2dab3b85228f47b2
+RUN fetch.py targeted diff-first sync exit 0 head 927d6aae17b9d60b29646b7539732b459975f637 fetched 43 (<50)
+RUN read OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v15 + lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN SZ_HEAD_SHA=927d6aae lane_wake.py --lane Forward --worker Forward-0142 --side noema --claim exit 5 critique assigned PDF-FINAL100-U6-ravi-R10 pass 5; running own none; resp-debt debt=4 oldest 20261217-1300 escalation-only
+DECIDE no claimable builder; do assigned critique, never mint, never side:ravi pick (critique of ravi copy is picker-assigned)
+RUN mint_critique.py audit --ids PDF-FINAL100-U6-ravi-R10 exit 0 HELD p4 C1x2 local-sync artifact, C4 unreadable segment, C51 no skill pin
+DECIDE C1 blobs verified at head tree; real flags C51+C4+dep HELD+STAMPS/segments/score absent
+RUN jobs.py critique PDF-FINAL100-U6-ravi-R10 --pass 5 --by Forward --side noema --verdict flagged exit 0
+SKIP remote push: batcher rule, manifest local for main batcher; no claim taken so pickup-fix direct-land unused
+DECIDE WAKEUP shape per OPS-LANE-TLDR v12; checks 2/2 audit+critique

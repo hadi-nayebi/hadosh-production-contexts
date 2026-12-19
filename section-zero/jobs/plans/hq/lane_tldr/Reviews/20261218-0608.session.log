@@ -1,0 +1,10 @@
+session_id: reviews-0608-fde6ac37
+sync.py exit 0 head fde6ac37a7c5406a4ad72f0a9ed1047e11d14cd6 rate remaining 4755 fetched 36
+read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Reviews=reviewer
+lane_wake --lane Reviews --worker Reviews-0608 --side noema --claim exit 5 CRITIQUE pass3 OPS-LANE-WAKEUP-ravi-R3-R resp-debt debt=10
+mint_critique audit --ids OPS-LANE-WAKEUP-ravi-R3-R exit 0 C1s C13 C17 C60
+read OPS-LANE-WAKEUP-ravi-R3-R + paired noema-R3-R DONE
+DECIDE flagged repeat pass2 defects + C60/C1s
+jobs.py critique OPS-LANE-WAKEUP-ravi-R3-R --pass 3 --by Reviews --side noema --verdict flagged exit 0
+SKIP remote push batcher rule local only
+RUN 4 DECIDE 2 UNCLEAR 0 BLOCKED 0 SKIP 1

@@ -1,0 +1,9 @@
+session_id: learning-0247-worker-a9c8d08b
+RUN quota pre-check GET /rate_limit exit 0 remaining 4897/5000 (later proven untrustworthy)
+RUN sync.py targeted diff-first exit 10 HTTP 403 rate limit 2026-12-18 07:50:21 UTC
+BLOCKED fresh-head sync/claim fifth consecutive Learning wake; hard stop no retry no gh_batch no approval card
+SKIP lane_wake claim (no fresh head; 0 claimable condenser at last head a9c8d08b049c3758e9b2017d8d10f6c983ac3804)
+RUN audit.py first exit 1 (non-dict manifest) fixed guard rerun exit 0: 9 probes today/39min, 28 sync403 logs 12-17/18, pace 63/hr 0/10min, 15 queued all-lane manifests, condenser 0/1168 claimable-condenser 0/51, resp unpaired 1257+1411+0027+0137
+DECIDE bounded condenser audit unit instead of idle ceremony; findings gate-or-parked to main-batcher/lead
+DECIDE prepare WAKEUP+session locally queued TLDR-0247 owner=main-batcher per BATCHER RULE/PICKUP FIX
+SKIP mint/audio/inbox/team/HQ/resp (worker layer only)

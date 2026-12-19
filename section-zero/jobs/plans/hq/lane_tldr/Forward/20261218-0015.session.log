@@ -1,0 +1,9 @@
+session_id: fwd0015-397d40992e3f43b5
+RUN sync.py targeted diff-first fetch (<50) exit 0 head e7f9f2d381ed281c33ac64c44575b337483e637e quota 5000/5000 fetched 49 deferred 400
+RUN lane_wake.py --lane Forward --worker Forward-0015 --side noema --claim exit 5 critique assigned PDF-STAMP80-U6-noema-R10 pass 4; killed 5 own stale; resp-debt debt=2 oldest 20261217-1300 escalation-only
+DECIDE no claimable builder; do assigned critique, never mint, never side:ravi
+RUN mint_critique.py audit --ids PDF-STAMP80-U6-noema-R10 exit 0 HELD p3 C1 source missing locally, C4 segment unreadable, C51 no skill pin
+DECIDE C1 is local targeted-sync artifact: source blob c1b69160 present at head tree; real flags held_on remint admission + C51 + C4 + pass1 C13
+RUN jobs.py critique PDF-STAMP80-U6-noema-R10 --pass 4 --by Forward --side noema --verdict flagged exit 0
+SKIP remote push: batcher rule, prepare manifest locally for main batcher; no claim taken so pickup-fix direct-land route unused
+DECIDE WAKEUP shape per OPS-LANE-TLDR v12 deliverable 1; checks 2/2 (audit + critique)

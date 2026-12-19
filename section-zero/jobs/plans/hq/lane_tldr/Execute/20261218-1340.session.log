@@ -1,0 +1,7 @@
+session_id: worker-execute-20261218-1340-f1227def
+RUN sync.py 1 exit 0 head 7f76beb460a0 quota remaining 4890 fetched 31 syncset all True TLDR v12 RESPOND v16 Execute builder unclosed incl 1331
+RUN lane_wake.py --lane Execute --worker Execute-1340 --side noema --claim exit 5 critique PDF-FINAL100-U6-noema-R10 pass 6, resp-debt 11 escalation-only, UNIT-PDF lead-lane left
+RUN mint_critique.py audit --ids PDF-FINAL100-U6-noema-R10 exit 0 HELD p5 C4 C51 C66
+DECIDE verdict flagged: dep STAMP80 HELD, defb3b2b pin superseded, no skill pin, paired objective diverges; leave flag for leads, do not unhold/fix by hand
+RUN jobs.py critique PDF-FINAL100-U6-noema-R10 --pass 6 --by Execute --side noema --verdict flagged exit 0 ENG-critique-18485292 queued
+SKIP minting/picking side:ravi or lead-lane UNIT-PDF entries; no direct push (critique/TLDR queued for main batcher)

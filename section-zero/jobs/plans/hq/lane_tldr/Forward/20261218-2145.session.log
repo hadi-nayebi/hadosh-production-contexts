@@ -1,0 +1,7 @@
+session_id: fwd2145-20261218-picked-none-drained
+RUN sync.py exit 0 quota 4878/5000 head 8d9027b8ff2d029323fe5f128d6221854afeb24a compare vs 2142 head 748a6436585b ahead 2, 15 files; tree 53437 truncated False sync-set present; Forward wakes 270 unclosed 80 newest landed 2133
+RUN fetch.py exit 0 UNIT-PDF-U9-ravi-R4 read; n-3039 read D97 U1-U5 review stop builders no lane release
+RUN fetch2.py exit 0 UNIT-PDF-U9-ravi-R4 lifecycle PENDING side ravi
+DECIDE picked none: only instance diff is 1 PENDING side:ravi, 2142 census 0 CLAIMABLE unchanged; no claim-commit owed, nothing minted (leads mint, lane picks)
+DECIDE batcher rule: prepare locally only, commit queued TLDR-2145 for main-batcher; no remote write, no approval card
+BLOCKED 0 UNCLEAR 0 SKIP 0

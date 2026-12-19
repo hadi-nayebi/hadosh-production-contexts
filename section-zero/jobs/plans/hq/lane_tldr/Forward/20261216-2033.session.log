@@ -1,0 +1,9 @@
+session_id: fwd2033-dd975b48f66a46deb463d7b735d48a9a
+RUN sync.py head e9a9a50ef3af05c4c9c04897c0c51046d1ae53f3 fetch 183 fetch_gate exit 0 (--allow-large catch-up from execute-1849 base) exit 0; full sync set present
+RUN read OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v13 / lanes.noema.yaml Forward=builder max_claimed 1 exit 0
+RUN read previous 20261216-2030.md + 20261216-2030-resp.md accept exit 0
+DECIDE picking allowed (2030 pair closed, no resp debt)
+RUN lane_wake.py --lane Forward --worker Forward-2033 --side noema --claim SZ_HEAD_SHA=e9a9a50ef3af05c4c9c04897c0c51046d1ae53f3 exit 4 NONE claimable CLAIM REFUSED ASSET-ADOPT-U7T-noema-R8 Forward-2003 31m local claim ledger
+RUN census + instance history + ledger row exit 0: sole CLAIMABLE, BLOCKED->CLAIMABLE 01:30Z claimed_by cleared, ledger not released, window 3600s
+DECIDE exit 4 is candidate-refused not standards-missing; claim nothing, do not hand-delete ledger or hand-claim
+SKIP minting and side:ravi pick (builder lane, leads mint, stars before backlog)

@@ -1,0 +1,12 @@
+session_id: learning-0807-worker-0d5c1162
+RUN sync.py targeted diff-first fetch 13 exit 0 head 0d5c11629a2162618250da5a1f790d0e46150395 quota remaining 4770
+RUN grep OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema Learning=condenser exit 0
+RUN lane_wake.py --lane Learning --worker Learning-0807 --side noema --claim exit 5 critique fallback R58 pass3, resp-debt 3 oldest 20261217-1257
+DECIDE missing resp does not block pick per PICKUP FIX; no CLAIMABLE condenser, take critique fallback
+RUN mint_critique.py audit --ids PDF-FRESH-CHECK-U12-noema-R58 exit 0 flagged items listed
+RUN tree check PDF source exists in fresh tree; STANDARDS.draft.json sha256 183d4a336ca8 vs embedded cd3798bd exit 0
+DECIDE verdict flagged: stale standards pin, pass2 self-pass, gate not in target_files, no skill pin; source-missing is sync absence only
+RUN mint_critique.py record R58 --pass 3 --by Learning --side noema --fallback --verdict flagged exit 0
+DECIDE prepare locally only for main-batcher, no push/approval card
+SKIP minting (lanes never mint), SKIP audio/inbox/team/HQ (worker layer)
+RUN WAKEUP deliverable-1 shape check (see check.log)

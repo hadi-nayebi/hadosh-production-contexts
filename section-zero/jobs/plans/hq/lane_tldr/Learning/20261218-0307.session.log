@@ -1,0 +1,11 @@
+session_id: learning-0307-worker-15832c8c
+RUN sync.py targeted diff-first exit 0 head 15832c8c0f781af29eb6a46983a4d3e7528731a9 fetched 46 sync-set sha-ok (quota holding)
+RUN lane_wake.py --lane Learning --worker Learning-0307 --side noema --claim exit 5 critique job OPS-LANE-WAKEUP-ravi-R5 pass 2, resp-debt debt=3 oldest 20261217-1257
+RUN mint_critique.py audit --ids OPS-LANE-WAKEUP-ravi-R5 exit 0 C1s source sha drift lanes.ravi.yaml; pair noema-R5 same stale pin, lifecycle PENDING vs CLAIMABLE asymmetry
+RUN jobs.py critique OPS-LANE-WAKEUP-ravi-R5 --pass 2 --by Learning --side noema --verdict flagged exit 0 ENG-COMMIT QUEUED ENG-critique-08135437
+RUN audit.py exit 0 condenser 0/1187 claimable-condenser 0/50, 17 queued all-lane manifests, resp mp3 through 0257
+RUN run_checks.py OPS-LANE-TLDR v12 deliverable checks verbatim (see check1.txt)
+DECIDE critique+audit condenser unit instead of idle ceremony; findings gate-or-parked to lead/main-batcher
+DECIDE prepare WAKEUP+session locally queued TLDR-0307 owner=main-batcher per BATCHER RULE/PICKUP FIX (no claim/seal to land direct)
+SKIP gh_batch push/approval card (nothing claimed; WAKEUP files are main-batcher only)
+SKIP mint/audio/inbox/team/HQ/resp (worker layer only)

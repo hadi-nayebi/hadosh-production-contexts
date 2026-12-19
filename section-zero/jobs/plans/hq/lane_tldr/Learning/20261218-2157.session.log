@@ -1,0 +1,8 @@
+session_id: learning-2157-worker-31abf341
+RUN sync.py exit 0 (head 31abf341950e5c7b6432c2eb61340792f5d8c3c1, quota 4813/5000, compare since fa5c9c8d ahead 12 changed 68, OPS-LANE-TLDR v12, OPS-LANE-RESPOND v16, lanes.noema.yaml v1 Learning=condenser, learning wakes 109 resps 78 unclosed 31 latest landed 2137, condenser_named [])
+RUN audit.py exit 0 (resp_landings_window Context4 Production3 TestB3 Learning0 total 10, Noema wakes landed 0 resps 0, inbox n-3040+r-2353..2356 distinct 5/5, REG13-R DONE, UNIT-PDF-U6-ravi-R1 CANCELLED, UNIT-PDF-U11-ravi-R6 PENDING side:ravi, tree 53501 paths truncated=False instances 1591 condenser [], closure_gate 3/3)
+RUN OPS-LANE-TLDR v12 deliverable check exit 0 on 20261218-2157.md
+DECIDE picked none: no CLAIMABLE side:noema condenser instance; changed instances are REG13-R DONE and side:ravi UNIT-PDF, not Learning; never mint, never side:ravi
+DECIDE bounded audit unit: WAKEUP action-rate third window — Ravi 10 resps vs Noema 0 wakes landed/0 resps; debt flat at 31 only because 2147 queued not landed, rises to 33 on drain without resps
+DECIDE commit queued TLDR-2157 for main batcher per BATCHER RULE; no remote write attempted, PICKUP FIX direct route not used (nothing claimed/sealed)
+SKIP lane_wake.py --claim: full-tree census condenser [] proves picker would return none; claim nothing

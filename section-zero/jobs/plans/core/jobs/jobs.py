@@ -483,6 +483,26 @@ def write(path, fm, body):
             raise SystemExit(f"{fm.get('instance_id')}: children {_kids!r} is not a list of child instance ids \u2014 composite close proof reads it raw, so a string iterates characters; stamp children as a list of instance ids so the frame mark is readable")
         if _kind == "atomic" and _kids:
             raise SystemExit(f"{fm.get('instance_id')}: kind atomic with children {_kids!r} \u2014 an atomic job has no frame to close; stamp kind composite or clear children so the mark is readable")
+    # r-2427 row60 / n-3075 / wake0253: the list marks filter_tags and
+    # skills_to_load, when present, must be lists of non-empty names at
+    # write(). Census (r-2427): both lists on 1127 instances, clean by
+    # convention only; planted write() string/[123]/[""]/123/blank for
+    # either field all landed 10/10 at 6a74721b -- a string filter_tags
+    # iterates characters in picker tag-fit (next_for), a garbage
+    # skills_to_load loads nothing the worker was told to load, and
+    # mint() fm.update(fill) stamps either onto a type that does not
+    # carry the key (A-282 restore only covers keys the type carries).
+    # batch_gate rule 33 already refuses these shapes at the landing
+    # door (n-3075); this closes the engine door so mint/write refuse
+    # before a manifest exists. Absent/None/empty stays allowed
+    # (adopted/legacy, skills_to_load: [] is the common type stamp).
+    # Repair = stamp both lists from the type file.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        for _lk in ("filter_tags", "skills_to_load"):
+            _lv = fm.get(_lk)
+            if _lv is not None and (not isinstance(_lv, list) or any(
+                    not isinstance(_e, str) or not _e.strip() for _e in _lv)):
+                raise SystemExit(f"{fm.get('instance_id')}: {_lk} {_lv!r} is not a list of non-empty names \u2014 picker tag-fit and skill loading read it raw, so a string iterates characters and a garbage entry matches/loads nothing; stamp {_lk} as a list of names from the type file so the mark is readable (r-2427 row60)")
     # GAPS-0036 C110: unknown lifecycle never lands through the engine.
     # Census 2026-12-18 00:36: 1021 instances, 1 PUSH80-BUILT
     # (PDF-ASSEMBLE-U11-ravi-PUSH80, hand-written) -- no OK_NEXT exit, so
@@ -3731,6 +3751,18 @@ def selftest():
     write(_wp24, dict(_own, side="ravi", run_kind="test", kind="composite", children=[]), "body"); ok += 1  # frame opens before children mint
     write(_wp24, dict(_own, side="ravi", run_kind="test", kind="atomic", children=[]), "body"); ok += 1  # atomic lands
     write(_wp24, dict(_own, side="ravi", run_kind="test", kind=None, children=None), "body"); ok += 1  # absent/None lands (adopted)
+    # r-2427 row60 / wake0253: list marks readable at write()
+    _wp25 = os.path.join(_tf.mkdtemp(), "LISTMARK.md")
+    for _bad in ({"filter_tags": "pdf"}, {"filter_tags": [123]},
+                 {"filter_tags": [""]}, {"filter_tags": 123},
+                 {"filter_tags": ["  "]},
+                 {"skills_to_load": "pdf"}, {"skills_to_load": [123]},
+                 {"skills_to_load": [""]}, {"skills_to_load": 123},
+                 {"skills_to_load": ["  "]}):
+        ok += expect_fail(write, _wp25, dict(_own, side="ravi", run_kind="test", **_bad), "body")  # garbage list mark refused
+    assert not os.path.exists(_wp25); ok += 1  # refusals wrote nothing
+    write(_wp25, dict(_own, side="ravi", run_kind="test", filter_tags=["pdf", "forward"], skills_to_load=[]), "body"); ok += 1  # list marks land
+    write(_wp25, dict(_own, side="ravi", run_kind="test", filter_tags=None, skills_to_load=None), "body"); ok += 1  # absent/None lands
     # BACKLOG-W2: ESCALATED exits — rehold to HELD (exact held_on note, strikes reset)
     # and kill to INVALIDATED with reason; reasonless both refused, nothing mutated.
     _er = {"type_id": "T-FIXTURE", "instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}

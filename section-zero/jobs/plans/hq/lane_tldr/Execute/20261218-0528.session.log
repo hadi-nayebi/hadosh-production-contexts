@@ -1,0 +1,6 @@
+session_id: exec0528-9ab2fbfa96fb
+RUN sync targeted subtree job_instances+lane_tldr/Execute+ops+lanes+core/jobs head 8fad474b0f9916f330e3b64d0ef65b6b020fed4a exit 0 (recursive tree timed out 240s, targeted 78 changed blobs fetched bad [])
+RUN lane_wake.py --lane Execute --worker Execute-0528 --side noema --claim exit 4 NONE claimable (sole CLAIMABLE OPS-LANE-RESPOND-noema-R7-R reviewer-role claimed Reviews-0508; resp-debt debt=5 escalation-only; engine killed PDF-PANEL-IMAGE-U7S2P3-noema-REG1)
+DECIDE picked none, no builder CLAIMABLE side:noema; types OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v15 not v10/v9
+DECIDE prepare WAKEUP+log+killed instance manifest; direct gh_batch claim/seal/review/resp route, else queued for main
+SKIP minting (lanes never mint); SKIP resp (agent layer)

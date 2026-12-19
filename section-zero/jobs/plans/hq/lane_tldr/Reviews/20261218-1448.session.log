@@ -1,0 +1,9 @@
+session_id: reviews-1448-bf475f61
+RUN sync.py head bf475f61 rate core 4903 graphql 4955 todo 21 fetched 21 exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Reviews=reviewer
+RUN read previous landed WAKEUP tail 20261217-2353 resp missing; local 1428 picker.out seal.out checks.out
+RUN lane_wake.py --lane Reviews --worker Reviews-1448 --side noema --claim exit 4 NONE claimable sole candidate refused claimed by Reviews-1428
+RUN lane_wake.py --top 10 exit 0 sole candidate PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R
+RUN grep QUEUE.jsonl CLAIM-Reviews-1428 + ENG-seal-19474695 queued depth 55 unlanded; instance at head CLAIMABLE
+BLOCKED owner=main-batcher unlanded 1428 claim/seal starves Reviews lane; sync overwrote local sealed instance bytes
+DECIDE prepare WAKEUP+log+manifest locally only per batcher rule, no push, no approval card

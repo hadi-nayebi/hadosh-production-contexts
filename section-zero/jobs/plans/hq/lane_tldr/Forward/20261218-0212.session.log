@@ -1,0 +1,8 @@
+session_id: forward0212-7c41a9e02b5d
+RUN cp -a execute-20261218-0158/repo -> forward-20261218-0212/repo exit 0 (ownership warnings only)
+RUN python3 sync.py (rate_limit exit 200 remaining 4786; GET git/ref/heads/muse/sz-jobs 403 API rate limit exceeded 07:14:03Z) exit 1
+BLOCKED GitHub 403 rate-limit hard stop; no retry, no claim, no remote write
+DECIDE picked none on stale local tree; local census CLAIMABLE=2 (1 side:ravi, 1 side:noema reviewer OPS-LANE-RESPOND-noema-R14-R2), zero side:noema builder
+RUN sync-set presence check exit 0 (jobcommit.py/gitq.py missing locally, rest present)
+DECIDE queue WAKEUP+log locally for main batcher / direct gh_batch resp route after reset 07:20:51Z
+SKIP lane_wake picker (fresh head unavailable; claiming on stale tree would risk collision)

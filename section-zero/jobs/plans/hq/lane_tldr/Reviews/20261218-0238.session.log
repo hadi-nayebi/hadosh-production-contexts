@@ -1,0 +1,6 @@
+session_id: reviews-0238-6dbef8ea
+RUN read previous WAKEUP 20261218-0228 + types OPS-LANE-TLDR v12 / OPS-LANE-RESPOND v15 / lanes.noema.yaml at last synced head 6dbef8ead1043ac7f87ee330bd8f42eb0c9b7887 exit 0
+RUN python3 ~/workspace/reviews-20261218-0238/sync.py exit 1 (rate_limit core remaining 4912, then 403 rate limit on ref fetch 07:40:32 UTC request 1886:10973D:41B740:BDF28C:6B24E370)
+DECIDE hard stop sixth recurrence, no retry, no stale-head claim
+BLOCKED GitHub secondary rate limit, owner=main-batcher for queued TLDR-0238 batch
+SKIP claim/seal/review (no fresh head), minting (lane never mints), remote push (batcher rule)

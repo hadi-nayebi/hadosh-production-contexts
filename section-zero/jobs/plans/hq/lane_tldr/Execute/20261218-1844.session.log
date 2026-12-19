@@ -1,0 +1,11 @@
+session_id: worker-execute-20261218-1844-6eaeaf96
+RUN read skill multi_agent_video_studio exit 0
+RUN ls previous execute runs + gh bin exit 0
+RUN rate_limit+ref+tree muse/sz-jobs exit 0 head 87fbac972a3a quota 4913 diff vs 1840 head 11 changed 0 deleted
+DECIDE sole changed instance PDF-APPLY-U6-noema-R6 fetch front matter: lifecycle HELD side noema held_on dead deps — not claimable
+RUN fetch OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Execute=builder exit 0 sync-set 5/5 in tree
+RUN fetch n-3009 + Forward 1836 exit 0 census CLAIMABLE 0 confirmed
+DECIDE picked none; no claim, no mint, no side:ravi
+BLOCKED lane starved CLAIMABLE 0; unblock owner lead/main mint-or-free-test-slot
+SKIP lane_wake.py execution — tree-diff chain + census used, picker exit unproven, named in findings
+RUN shape check WAKEUP exit 0

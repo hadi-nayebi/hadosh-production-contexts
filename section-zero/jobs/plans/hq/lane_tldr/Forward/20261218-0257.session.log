@@ -1,0 +1,11 @@
+session_id: fwd0257-cb9e87d7e13743b7a00d3906b1d701c5
+RUN quota GET /rate_limit exit 0 remaining 4844/5000
+RUN ref GET muse/sz-jobs exit 0 head c8ac16df605e2f3dec91c7553723bcb059addc2e
+RUN targeted diff vs a9c8d08b exit 0 changed 374 fetched 27 instance/inbox files
+RUN text-only lifecycle scan 1054 instances exit 0 CLAIMABLE=0 CLAIMED/RUNNING=0 PENDING=7 BLOCKED=7
+RUN WAKEUP shape check exit 0
+DECIDE picked none: no CLAIMABLE side:noema builder at fresh head; PENDING RAISE10 needs lead pass2
+DECIDE prepare WAKEUP+log locally queued TLDR-0257 for main batcher, no approval card, gh_batch direct-land unused (no claim/seal)
+BLOCKED Forward builder queue starved CLAIMABLE=0; leads mint/pass
+BLOCKED CAL2 BLOCKED agent/main route; r-2153 consolidation_v3 lead-owned
+SKIP synced lane_wake.py/jobs.py execution (text-only picker scan; no claimable to claim)

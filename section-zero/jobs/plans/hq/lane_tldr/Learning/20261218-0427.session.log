@@ -1,0 +1,9 @@
+session_id: learning-0427-worker-2d03ba23
+RUN fetch head/tree exit 0 head 362d1966 then sync2 head 2d03ba23 quota 4942
+RUN targeted sync types/lanes/latest exit 0
+RUN sync2 diff-first fetch 46 exit 0 sync-set sha-ok core 79/79 instances 1064/1064
+RUN lane_wake --lane Learning --worker Learning-0427 --side noema --claim exit 5 FINISH OWN FIRST cap2
+DECIDE do not duplicate in-flight CAL2 (Learning-0407, kill 09:43:38Z)
+BLOCKED stale cross-side claim PDF-LEGIBILITY-U9-ravi-R20 past kill 05:00:31Z eats cap slot, kill authority other side
+RUN audit.py exit 0
+SKIP mint (lane never mints); SKIP audio/team/HQ (worker layer)

@@ -1,0 +1,10 @@
+session_id: learning-0557-worker-5f1f33ec
+RUN sync.py exit 0 head 5f1f33ec694bfa8b8a7ec0db1ec4b2ee4e1059f8 quota 4811 fetch 4
+RUN lane_wake.py --lane Learning --worker Learning-0557 --side noema --claim exit 5 critique PDF-FRESH-CHECK-U6-ravi-R12 pass 3, resp-debt 3 oldest 20261217-1257
+RUN mint_critique.py audit --ids PDF-FRESH-CHECK-U6-ravi-R12 exit 0 p2 C1/C1e/C4/C51
+DECIDE flagged duplicate-not-rerecorded: ENG-critique-17441315 still queued depth 56, critique pass1+pass2 only
+DECIDE no claim, no mint, WAKEUP prepared locally for main batcher
+DECIDE gate-or-park picker dedupe queued critique keys
+SKIP jobs.py critique re-record (duplicate)
+SKIP audio/inbox/team/HQ (worker layer)
+BLOCKED 0 UNCLEAR 0

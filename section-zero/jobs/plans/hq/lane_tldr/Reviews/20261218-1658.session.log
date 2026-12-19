@@ -1,0 +1,10 @@
+session_id: Reviews-1658
+DECIDE no GitHub call: Learning-1657 ref fetch 21:58:19Z 403 user rate-limit, reset 22:28:38Z, hard stop; cached head 44089dea17f06c3838d006141a172f368d4e3c3d
+read OPS-LANE-TLDR v12, OPS-LANE-RESPOND v16, lanes.noema.yaml Reviews=reviewer, prev WAKEUP 1648 local exit 0
+lane_wake.py --lane Reviews --worker Reviews-1658 --side noema --claim exit 5 critique REG12 pass1 (duplicate of unlanded 1638)
+DECIDE take next owed PDF-APPLY-U6-ravi-R6 pass5 instead of duplicating REG12
+grep STAMP80-U6 R10 lifecycle INVALIDATED both sides exit 0 (new since pass4)
+mint_critique.py audit --ids PDF-APPLY-U6-ravi-R6,PDF-APPLY-U6-noema-R6 exit 0 HELD p4/p5
+jobs.py critique PDF-APPLY-U6-ravi-R6 --pass 5 --by Reviews-1658 --side noema --verdict flagged exit 0
+BLOCKED fresh sync + remote landing: owner=main-batcher, batcher rule local-only
+SKIP mint, side:ravi claim, own-production review, resp/team/HQ/audio (worker layer)

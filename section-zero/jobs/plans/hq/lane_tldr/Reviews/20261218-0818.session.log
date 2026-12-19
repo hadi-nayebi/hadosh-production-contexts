@@ -1,0 +1,10 @@
+session_id: reviews-0818-1d0c0070
+RUN sync.py exit 0 head 1d0c0070e5d619f78c04e784d8015e77b02d4466 rate core remaining 4997 fetch 14 files exact sync files present full set 7032/17439 named
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Reviews=reviewer previous WAKEUP 20261217-2353 resp missing local 0748/0758 prepared empty
+RUN SZ_HEAD_SHA=1d0c0070 lane_wake.py --lane Reviews --worker Reviews-0818 --side noema --claim exit 5 resp-debt debt=5 oldest 20261216-2248 escalation-only CRITIQUE pass 4 PDF-PANEL-IMAGE-U7S2P3-noema-REG1 assigned 27 rounds owe
+RUN mint_critique.py audit --ids PDF-PANEL-IMAGE-U7S2P3-noema-REG1 exit 0 C1x3 C3 C9 C43 C51
+RUN head-tree source verification exit 0 draft.json f33f6280=pin briefs/P3.txt 0858be39 P3.prompt.txt e25e7394 present C1 local-sync artifact
+DECIDE verdict flagged: C3 same-input standards pin broken, C9 v9<v13 intent unconfirmed, C43 held_since, C51 no skill pin; passes 1-3 same flags unfixed; CLAIMABLE after killed-twice blocked-clearing
+RUN jobs.py critique PDF-PANEL-IMAGE-U7S2P3-noema-REG1 --pass 4 --by Reviews --side noema --verdict flagged exit 34 ENG-COMMIT FAILED jobcommit refusal, critique entry written locally 2026-12-18T13:30:06Z
+DECIDE batcher rule: prepare WAKEUP+log+instance+manifest locally only, commit queued TLDR-0818, owner=main-batcher remote write, no push no approval card
+SKIP remote push/readback (batcher rule supersedes; pickup-fix direct gh_batch not used, main batches)

@@ -1,0 +1,13 @@
+session_id: reviews-1420-8f4faa95
+RUN mkdir reviews-20261218-1420 exit1 BLOCKED disk quota exceeded
+DECIDE freed regenerable tree.json scratch reviews 1308/1335/1346/1400 (~60MiB, manifests/prepared kept); sync.py tree dump removed
+RUN sync.py exit0 head 8f4faa95e49472d6dcbfddbac51ae00afe3d41f4 rate remaining 4697 todo16 fetched16 exact-sync present syncset 7252/17968
+RUN read OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v16 lanes.noema.yaml Reviews=reviewer exit0
+RUN read previous WAKEUP 1410 local + Ravi r-2262/r-2263 exit0
+RUN SZ_HEAD_SHA=8f4faa95 lane_wake.py --lane Reviews --worker Reviews-1420 --side noema --claim --top 5 exit0 REVIEW ravi-REG11 cross-review fallback, no claim/stamp by worker
+SKIP own-side noema-REG11 review (other side must cross-review, picker SKIPPED)
+RUN fetch.py targeted 10 deliverable/input files at head exit0 plate=image oid 6f52251b
+RUN 5 deliverable checks verbatim exit0 5/5 seam0.084 inset0.115 lettering0 provenance ok submit PASS
+DECIDE plate viewed PASS D41 composition, provenance sample 0/5 wrong, verdict yes recommended for responder stamp
+SKIP remote push (batcher rule, owner=main-batcher, commit queued TLDR-1420)
+DECIDE pair difference noted noema plate grid/dashed/second-origin vs ravi plain axes

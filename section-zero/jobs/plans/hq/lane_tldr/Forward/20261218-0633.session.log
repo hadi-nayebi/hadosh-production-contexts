@@ -1,0 +1,10 @@
+session_id: fwd0633-48333a38d2884244
+RUN read skill multi_agent_video_studio + previous Forward 0618 WAKEUP/sync.py exit 0
+RUN targeted sync sync.py (own script, gh_push call/R read-only) exit 0 head 4fe21d6d44297cb8573c65a68bbae5c9c2d719f9 quota remaining 4909 fetched 13 syncset 14/14
+RUN manual front-matter census 1077 instances exit 0 CLAIMABLE 0 CLAIMED 1 (ravi) SUBMITTED 1 IN_REVIEW 1 HELD 65
+RUN pair coherence read RAISE10-U6 R21 + ASSEMBLE-U7 REG7 (source/skill_sha/type_version/lifecycle) exit 0
+DECIDE picked none: no CLAIMABLE side:noema builder instance; resp-debt escalation-only per pickup fix
+DECIDE first line TLDR token: fresh OPS-LANE-TLDR v12 deliverable check requires [LANE TLDR prefix for exit 0
+DECIDE queue for main-batcher: batcher rule, no remote push, no approval card
+SKIP executing synced lane_wake.py/jobs.py: execution-risk check on synced content; manual scan instead
+RUN own shape validator mirroring v12 deliverable-1 bound lines exit 0

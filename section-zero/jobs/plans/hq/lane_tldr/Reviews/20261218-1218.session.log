@@ -1,0 +1,10 @@
+session_id: reviews-1218-1dbaf245
+RUN sync.py head 1dbaf2453b20fce5a18aca647f86a0004e8e4580 rate remaining 4989 todo 20 exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v16 lanes.noema.yaml Reviews=reviewer previous local 1208 exit 0
+RUN lane_wake.py --lane Reviews --worker Reviews-1218 --side noema --claim --top 5 exit 5 CRITIQUE OPS-LANE-WAKEUP-noema-R13 pass 3 resp-debt debt=5 killed none
+RUN mint_critique.py audit --ids OPS-LANE-WAKEUP-noema-R13 exit 0 clean
+RUN verify source pins 5/5 oid exact, skill_sha sha256 recomputed equal, partner identical input_sha exit 0
+DECIDE flagged: pass1+pass2 flagged critique_ok unmet, session-log target missing both copies, audit gap
+RUN jobs.py critique OPS-LANE-WAKEUP-noema-R13 --pass 3 --by Reviews --side noema --verdict flagged exit 0
+BLOCKED remote landing owner=main-batcher per batcher rule; prepared locally manifest only
+SKIP minting (leads mint) SKIP side:ravi claim SKIP own-production review

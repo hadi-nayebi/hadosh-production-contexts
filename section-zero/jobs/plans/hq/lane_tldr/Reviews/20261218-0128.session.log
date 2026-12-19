@@ -1,0 +1,11 @@
+session_id: reviews-0128-ab7e9215
+RUN sync.py exit 0 head ab7e92157adf3db9379ea7f4145dedadad70d03f rate remaining 4924 todo 26 fetched 26 exact sync files present syncset 6772/16902 HQ.json truncated 512000
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 OPS-LANE-WAKEUP v15 lanes.noema.yaml Reviews=reviewer max_claimed 1
+RUN read previous WAKEUP 20261218-0118 local prepared; resp missing; RESPOND-ravi-R14 now REJECTED at head, noema-R14-R REJECTED, ravi-R14-R PENDING
+RUN SZ_HEAD_SHA=ab7e92157adf3db9379ea7f4145dedadad70d03f lane_wake.py --lane Reviews --worker Reviews-0128 --side noema --top 5 exit 0 NEXT OPS-LANE-WAKEUP-noema-R10; kill-scan killed PDF-SEG-DRAFT-U4S1-noema-CAL2 locally; resp-debt debt=10 oldest 20261216-2248; SKIPPED 52 critique / 57 ravi / 2 named-lane; 161 WARN unreadable; running own none blocked own U11-R8 U8-R9
+RUN fetch.py exit 0 ravi-R9 + noema-R3 test reports + lanes.ravi.yaml; R10 pins 4/4 exact at head; report file absent at head
+RUN lane_wake.py --lane Reviews --worker Teamwork-0128 --side noema --claim exit 4 CLAIM REFUSED OPS-LANE-WAKEUP-noema-R10 claimed by Forward-0127 8m ago local claim ledger; NONE claimable; REVIEW-DEADLINE apply failed ravi-R14-R no front matter
+DECIDE picked none honest: only offered candidate ledger-held by Forward-0127, duplicate claim would collide; LIVE_CAP not binding (0 live Reviews, cap 2), mint-on-empty not triggered
+DECIDE previous 0118 action 1 closed by pipeline (R14 REJECTED at head), no re-review
+BLOCKED full sync set not local 6772/16902; HQ.json truncation named not judged on
+SKIP mint; SKIP stamp/review (nothing picked); SKIP remote push (batcher rule, prepared locally for main)

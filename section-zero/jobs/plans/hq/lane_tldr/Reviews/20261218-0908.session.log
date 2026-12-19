@@ -1,0 +1,12 @@
+session_id: reviews-0908-8846af16
+RUN sync.py head 8846af16 rate core 4721 graphql 4990 todo 17 fetched 17 exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Reviews=reviewer
+RUN read previous landed WAKEUP 20261217-2353 resp missing; local 0858 prepared
+RUN lane_wake.py --lane Reviews --worker Reviews-0908 --side noema --claim exit 5 CRITIQUE PDF-FRESH-CHECK-U6-noema-R47 pass2
+RUN mint_critique audit R47 exit 0 C1/C4/C62; fetch_sources 9 files sha256 pins match; audit R47 C62 only
+DECIDE C62 real, ravi partner invalidated+reminted R48, noema copy missed, pass1 dismissal wrong
+RUN fetch PDF-SEGMENT-U6-noema/segments.json; audit R48 p2 clean exit 0; pair fields identical
+RUN jobs.py critique R47 pass2 flagged exit 0; invalidate R47 exit 0 (engine, --no-commit, prepared locally)
+RUN jobs.py critique R48 pass2 clean exit 1 refused already recorded; verified existing flag record pdf_sha a7974b9a != judged 10ad5e30 pdf_fresh_check.py:658
+DECIDE R48 owner remint owed, do not duplicate pass; prepared R47+WAKEUP+log for main batcher, cache restored
+SKIP own-side production review (picker critique injection only)

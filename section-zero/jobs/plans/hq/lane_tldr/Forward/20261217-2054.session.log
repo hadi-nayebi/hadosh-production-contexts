@@ -1,0 +1,8 @@
+session_id: fwd2054-206cef5282ce72d1
+RUN quota+head+tree via gh_push call/R: rate 4734/5000, head 4f7ba60d84f8c4dc7d559a10e4e489efc359a9a2, tree 45027 not truncated, exit 0
+RUN targeted fetch 5 blobs blob-sha verified exit 0 (OPS-LANE-TLDR v12, OPS-LANE-RESPOND v15, lanes.noema.yaml, PDF-SEG-IMAGE-U7S1-noema-REG4, 20261217-1333)
+DECIDE picked none: instance CLAIMED by Forward-2039 at head, Forward max_claimed 1, kill 2026-12-18T02:11:31+00:00
+BLOCKED lane_wake.py/jobs.py execution: execution-risk check on synced content forbids running it this run; no hand-edited claim/seal
+SKIP duplicate claim / second pick while own claim live
+RUN own WAKEUP shape validator exit 0
+DECIDE WAKEUP+log local only queued TLDR-2054 for main batcher, no approval card

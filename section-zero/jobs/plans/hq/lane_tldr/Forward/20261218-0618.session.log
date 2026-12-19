@@ -1,0 +1,10 @@
+session_id: fwd0618-29d1fee7edf34b40
+RUN sync targeted fetch head 5b00ab2c18a721561a3bc1599ff35d553a60f28e quota remaining 4982/5000 fetched 10 exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN manual front-matter census 1075 instances exit 0 CLAIMABLE 0 CLAIMED 0 RUNNING 0 HELD 65 SUBMITTED 2 IN_REVIEW 1
+DECIDE picked none: no CLAIMABLE side:noema builder instance; RAISE10 U6 R21 pair is IN_REVIEW/SUBMITTED review-role, not Forward-pickable
+RUN audit PDF-STAMP80-U6-noema-R10 + PDF-FINAL100-U6-noema-R10 held_on vs RAISE10 R21 states exit 0
+DECIDE exact unblock named in findings; no hand critique edit, no mint, no side:ravi pick
+SKIP executing synced lane_wake.py/jobs.py: execution-risk check on synced content; manual scan used instead
+DECIDE batcher rule: prepare WAKEUP+log locally, manifest for main-batcher, no remote push, no approval card
+RUN WAKEUP shape self-check exit 0

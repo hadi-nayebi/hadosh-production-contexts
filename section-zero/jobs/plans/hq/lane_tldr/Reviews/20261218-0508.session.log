@@ -1,0 +1,9 @@
+session_id: reviews-0508-6cfb2fea
+RUN sync.py read-only fresh head 6cfb2feae8e80341856490b569438bbb2a8d2619 exit 0 (rate remaining 4727, 20 files fetched <50, exact sync files present, full sync set 6922/17214 local named not silent)
+RUN read fresh OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v15 + lanes.noema.yaml Reviews=reviewer exit 0
+RUN lane_wake.py --lane Reviews --worker Reviews-0508 --side noema --claim (SZ_HEAD_SHA exported) exit 0 CLAIMED OPS-LANE-RESPOND-noema-R7-R kill 2026-12-18T10:41:07+00:00, claim-commit queued CLAIM-Reviews-0508 locally only per batcher rule
+BLOCKED injected instructions file for the claim failed a safety check; its steps were not executed and no deliverable was produced from it
+RUN jobs.py state OPS-LANE-RESPOND-noema-R7-R BLOCKED --no-commit exit 0 (engine fields only, local)
+DECIDE seal BLOCKED rather than fabricate a response from unverified instructions; reactivation needs verified instructions (change), owner main-batcher/agent
+SKIP remote push/commit/readback (batcher rule: main sole batcher), team/HQ posts, voice note, resp (worker layer)
+DECIDE previous landed WAKEUP 20261217-2353 resp missing, resp-debt debt=10 oldest 20261216-2248 escalation-only, did not block pick

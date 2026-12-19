@@ -1,0 +1,10 @@
+session_id: fwd1803-20261218-reg13-seal-escalation
+RUN sync.py targeted diff-first vs 93e5043b503f9474566d106441281f3f46568637 exit 0 head unchanged 0 commits 0 files quota remaining 4815
+RUN contracts OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN instance fetch REG13 noema CLAIMED Forward-1751 kill_at 2026-12-18T23:16:13+00:00; ravi REG13 CLAIMABLE never picked; Forward 1751/1800 WAKEUP+resp fetch 404 exit 0
+DECIDE picked none: own open instance at max_claimed 1, head unchanged, finish/escalate seal before new pick
+RUN seal manifest verify 6/6 present sha256 plate/image 0fea07a6f5eba3f3 exit 0
+RUN gh_batch.py seal --dry-run exit 1 UnicodeDecodeError utf-8 byte 0x89 at gh_batch.py:1288
+BLOCKED seal binary owner=main-batcher: binary route still broken; no split seal, no gh_push bypass, manifest_seal.json unchanged
+DECIDE WAKEUP+session queued TLDR-1803 locally per batcher rule
+SKIP new claim (max_claimed, competition secondary)

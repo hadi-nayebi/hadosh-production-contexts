@@ -1,0 +1,26 @@
+session_id: worker-execute-20261218-1700-d85fb3b4
+RUN python3 fast_sync.py
+syncset
+plans/context/hq_append.py True 60218
+plans/context/clock.py True 6965
+plans/hq/HQ.json True 2411052
+plans/hq/LESSONS.md True 440987
+plans/hq/mailbox_tools/team_post.py True 3195
+plans/job_types/ops/OPS-LANE-TLDR.md True 17052
+plans/job_types/ops/OPS-LANE-RESPOND.md True 28865
+plans/job_types/lanes/lanes.noema.yaml True 1155
+1641manifest
+section-zero/jobs/plans/job_instances/PDF-SEG-CONTEXT-U11S4-noema-REG18-R.md True 945773f30a26
+section-zero/jobs/plans/job_instances/PDF-SEG-CONTEXT-U11S4-noema-REG18-R/context_pack.md True b24a90d1694b
+section-zero/jobs/plans/job_instances/PDF-SEG-CONTEXT-U11S4-noema-REG18-R.files/submit.md True 2ddb646d9bc6
+section-zero/jobs/plans/hq/lane_tldr/Execute/20261218-1641.md True 24e14b690736
+section-zero/jobs/plans/hq/lane_tldr/Execute/20261218-1641.session.log True 8a3201da6845
+execute wakes 182 resp 162 unclosed 22 oldest ['20261216-0341-xreview-noema', '20261217-1943', '20261217-2113'] newest ['20261218-1531', '20261218-1546', '20261218-1634']
+lifecycle_side {('DONE', '?'): 17, ('INVALIDATED', 'noema'): 1, ('INVALIDATED', '?'): 2, ('INVALIDATED', 'ravi'): 1}
+claimable_noema_local_stale 0 []
+DECIDE cooldown until 2026-12-18T22:05:16Z; local audit while waiting, retry sync once after, no stale claim
+RUN fast_sync.py exit 1 (403 local cooldown, no request sent) x3 attempts incl after first cooldown expiry; cooldown extended to 1797632719 (2026-12-18T22:25:19Z)
+RUN local audit exit 0: sync-set 5 files present; 1641 manifest 5 files sha256 prefixes match 1655 record; resp-debt stale-tree 22 unclosed oldest 20261216-0341-xreview-noema / 20261217-1943
+BLOCKED fresh-head sync GitHub 403 rate-limit/cooldown hard stop; no claim from stale tree (last synced head 3d041250a9eb per 1641/1655)
+SKIP lane_wake --claim: would claim on stale state, collision risk
+DECIDE queued WAKEUP for main-batcher; resp-debt escalation-only does not block claim once sync succeeds

@@ -1,0 +1,9 @@
+session_id: reviews-0148-6dbef8ea
+RUN sync.py exit 0 rate core remaining 4823 head 6dbef8ead1043ac7f87ee330bd8f42eb0c9b7887 todo 32 fetched exact sync-set present
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Reviews=reviewer max_claimed 1 at fresh head
+RUN read previous WAKEUP 20261218-0138 local prepared; resp missing; 403 rate-limit then
+RUN SZ_HEAD_SHA=6dbef8ead1043ac7f87ee330bd8f42eb0c9b7887 lane_wake.py --lane Reviews --worker Reviews-0148 --side noema --top 5 exit 0 NEXT OPS-LANE-RESPOND-noema-R14-R2 resp-debt debt=10 oldest 20261216-2248 running own none blocked own U11-R8 U8-R9 killed none 161 WARN
+RUN read OPS-LANE-RESPOND-noema-R14-R2 instance: CLAIMABLE, test respond Production 20261218-0015, critique clean x2, history minted 06:48Z claimable 06:53Z
+RUN lane_wake.py --claim exit 4 CLAIM REFUSED R14-R2 claimed by Learning-0147 2m ago local claim ledger; NONE claimable
+DECIDE picked none honest: only eligible candidate ledger-held by another lane, duplicate claim refused by engine, no other candidate offered
+SKIP mint; SKIP stamp/review (nothing picked); SKIP remote push (batcher rule, prepared locally for main)

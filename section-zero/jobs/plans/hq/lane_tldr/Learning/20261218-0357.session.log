@@ -1,0 +1,8 @@
+session_id: learning-0357-worker-959392d1
+RUN sync.py exit 0 head 959392d16bd126117dc3885fe4782ee626138869 fetched 46 sync-set sha-ok
+RUN lane_wake.py --lane Learning --worker Learning-0357 --side noema --claim exit 4 NONE claimable, fallback PDF-FRESH-CHECK-U8-noema-R39 refused claimed Reviews-0338, kill-scan killed PDF-PANEL-IMAGE-U7S2P3-noema-REG1 locally
+RUN audit.py exit 0 condenser 0/1201 instances 0/52 claimable, queued 22, resp mp3 18
+DECIDE picked none, no claim push (nothing claimed), bounded audit instead of idle
+DECIDE checks 1/1 per v12 coherence for picked none (0337 2/2 failed check exit 1)
+SKIP minting (lead only, stars before backlog)
+SKIP audio/inbox/team/HQ (worker layer)

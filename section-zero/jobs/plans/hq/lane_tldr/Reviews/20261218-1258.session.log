@@ -1,0 +1,12 @@
+session_id: reviews-1258-9d0f0bff
+RUN sync.py exit 0 head 9d0f0bffe7bdc77cc1469763c04327e76676917b rate 4735 todo 14 (first attempt interrupted by service restart, rerun diff-first exit 0)
+RUN read fresh OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v16 lanes.noema.yaml Reviews=reviewer; previous WAKEUP local 1248
+DECIDE resp-debt debt=5 escalation-only, missing resp no longer blocks (pickup fix)
+RUN SZ_HEAD_SHA=9d0f0bffe7bdc77cc1469763c04327e76676917b lane_wake --lane Reviews --worker Reviews-1258 --side noema --claim --top 5 exit 0 REVIEW PDF-LEGIBILITY-U10-ravi-R51
+SKIP own-side OPS-LANE-RESPOND-noema-R15 (picker skip, cross-review must be other side)
+RUN fetch.py exit 0 14 deliverable/partner/pdf files targeted
+RUN 6 deliverable checks verbatim exit 0/0/0/0/0/0
+RUN sample5: checklist counts, Tf operator sizes 12/13/22, pdffonts sole PatrickHand-Regular, pdfinfo 8 pages, record pdf_sha binding, render-3 visual legible
+DECIDE verdict yes recommended, worker does not stamp, responder stamps
+BLOCKED remote landing owner=main-batcher per batcher rule, prepared locally manifest
+SKIP minting (leads mint), side:ravi claim (cross-review only)

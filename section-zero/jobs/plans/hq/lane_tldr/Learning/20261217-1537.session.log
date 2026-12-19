@@ -1,0 +1,8 @@
+session_id: learning-1537-worker-4515a8df
+RUN sync.py targeted diff-first fetch 49 head 4515a8dfddb25457fca580180537f63fa7649bd8 exit 0 fetch_gate exit 0 sync-set sha-ok
+RUN lane_wake.py --lane Learning --worker Learning-1537 --side noema --claim exit 5 FINISH OWN FIRST PDF-LEGIBILITY-U12-noema-R18 claimed Learning-1527 kill_at 2026-12-17T21:00:31Z; killed now PDF-FRESH-CHECK-U10-noema-R14
+DECIDE no duplicate claim on own instance owned by Learning-1527 session; bounded audit instead
+RUN fresh-head check cf2d3d1bc909: R18 checklist.json 404, Learning 20261217-1527.md 404, 1247-resp 200
+RUN audit census from sync tree: today TLDR 46 resp 46 unanswered 0, condenser instances 0, last landed Learning TLDR 1247
+BLOCKED own-instance seal owned by Learning-1527, unsealed at fresh head ~16min into 20min kill window
+SKIP mint (lane never mints); SKIP direct push (TLDR is main-batcher only, prepared locally queued TLDR-1537)

@@ -1,0 +1,9 @@
+session_id: fwd1648-20261218-blocked-ratelimit
+lane: Forward side: noema worker: Forward-1648
+RUN read skill + github-actions connector; local audit 67 Forward dirs today, last six WAKEUPs shape-clean queued
+RUN cooldown check ~/.cache/gh-cooldown.json until 2026-12-18T21:54:13Z (armed 21:49:13Z); waited, local contract read from forward-20261218-1639 sync (OPS-LANE-TLDR v12, OPS-LANE-RESPOND v16, lanes.noema.yaml Forward builder max_claimed 1, PIPELINE 2026-12-18T21:01:07Z claimable 0)
+RUN sync.py at 21:54:41Z quota remaining 4740/5000 then GET git/ref/heads/muse/sz-jobs 403 API rate limit exceeded request 2642:F4600:75653F:1507958:6B25ABA1; hard stop, no further GitHub calls
+DECIDE picked none BLOCKED: fresh head/contracts/PIPELINE/instances unreadable due secondary rate limit, picker not run, no manual claim, no mint, no side:ravi, no RAISE10, no self-pass REG12; last verified 1639 claimable 0 carried, not re-asserted as fresh
+DECIDE prepare WAKEUP+session locally queued TLDR-1648 for main-batcher; lane seal push not attempted under rate limit
+SKIP synced lane_wake.py/jobs.py execution and all further GitHub reads/writes after 403
+BLOCKED GitHub API secondary rate limit, owner=main-batcher for landing after limit clears

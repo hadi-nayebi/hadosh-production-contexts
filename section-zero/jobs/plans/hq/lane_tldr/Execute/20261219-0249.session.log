@@ -1,0 +1,6 @@
+session_id: worker-execute-20261219-0249-7d4e2a6a
+RUN sync.py fresh head 7d4e2a6a6784 exit 0 quota 4880/5000 compare +3 commits 32 files job_instances []
+RUN shape-check WAKEUP lines exit 0
+DECIDE picked none: zero job_instances changes + r-2428 ready/running/waiting 0, demand 226/100, no CLAIMABLE side:noema
+DECIDE queued TLDR-0249 for main batcher per batcher rule; no remote write, no approval card
+SKIP lane_wake.py picker: no repo clone on this VM, execution-risk block r-2415; picked-none basis named in findings

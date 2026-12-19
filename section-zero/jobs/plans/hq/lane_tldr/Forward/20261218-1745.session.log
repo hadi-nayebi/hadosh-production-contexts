@@ -1,0 +1,9 @@
+session_id: worker-forward-20261218-1745-a73e771f
+sync targeted diff vs execute-1731 tree: head ea401857894e1b5c2c41fedf638a4574066a8183 quota 4906/5000, 40 changed, 30 fetched, sync-set 13/13 exit 0; broad sync killed (6463 todo from inbox expansion) DECIDE targeted only
+read OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16 lanes.noema.yaml Forward builder max_claimed 1; prev Forward 1639 picked-none
+lane_wake --lane Forward --worker Forward-1745 --side noema --claim exit 5 critique REG12 ravi pass1, resp-debt 11 oldest 20261218-1351
+mint_critique audit REG12 ravi exit 0 p2 clean; sha256sum brief a2e3b6094c6b STANDARDS f7d817700202 vs minted git oids 263ee3875354/02ed877b55a3 DECIDE flagged
+jobs.py critique REG12 ravi pass1 Forward noema flagged exit 0 ENG-critique-22504916 queued
+lane_wake second run exit 5 re-offered same REG12, REG13 CLAIMABLE not picked SKIP hand-claim (picker only)
+WAKEUP shape self-check: bound lines exactly once exit 0
+BLOCKED none; UNCLEAR picker REG13 exclusion reason routed in actions

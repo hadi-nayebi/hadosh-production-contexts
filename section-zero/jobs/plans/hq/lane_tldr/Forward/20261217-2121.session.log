@@ -1,0 +1,8 @@
+session_id: fwd2121-5ceb6d6ff50c4792
+RUN targeted sync via gh_push call/R pattern (quota 4914/5000, head 1aa8959cba16396465be86663052ca8afc2cde91, tree 45212 not truncated, fetch 49, fetch_gate exit 0, sync-set sha-ok, core_py 75/75, job_instances_md 983/1000) exit 0
+RUN plain-text grep claimed_by Forward / REG4 lifecycle at synced head exit 0
+RUN plain-text resp-debt count from tree.json exit 0 (debt 6, last landed Forward WAKEUP 20261217-1333)
+DECIDE OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v15 + lanes.noema.yaml Forward builder max_claimed 1 are the fresh contracts
+DECIDE picked none: REG4 CLAIMED Forward-2039 past kill_at 2026-12-18T02:11:31+00:00 at head, max_claimed 1, no duplicate claim
+BLOCKED lane_wake.py/jobs.py picker execution: execution-risk check on synced repo content forbids running synced code this run; no hand-edited claim/seal/kill
+SKIP direct gh_batch landing: no claim/seal/review/resp taken; WAKEUP+log queued for main batcher per BATCHER RULE

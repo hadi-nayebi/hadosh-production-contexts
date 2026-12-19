@@ -1,0 +1,9 @@
+session_id: fwd1706-20261218-blocked-cooldown
+RUN cooldown check exit 0: ~/.cache/gh-cooldown.json armed 2026-12-18T22:05:19Z span 1200 until 22:25:19Z, checked 22:07Z still armed; zero GitHub calls
+RUN local audit exit 0: queued manifests 1645/1648/1654 present, all manifest files exist, each WAKEUP bound line exactly once, shape-clean; contracts from forward-20261218-1639 sync OPS-LANE-TLDR v12, OPS-LANE-RESPOND v16, lanes.noema.yaml Forward builder max_claimed 1, PIPELINE 2026-12-18T21:01:07Z claimable 0 noema-builder 0
+RUN competition local verify exit 0: nine U6-U14 PDFs under workspace/competition-direct/ all %PDF, 2.6-5.1 MB; CONTEXT_PACK_AUDIT.md FAIL as briefed, candidates not pack-verified, cold-score/fix owed after approved U1-U5 pack fetch
+DECIDE picked none BLOCKED: fresh head/contracts/PIPELINE/instances unreadable under armed secondary rate-limit cooldown, picker not run, no manual claim, no mint, no side:ravi, no machinery pick against D89/competition direct delivery, no duplicate direct unit
+DECIDE prepare WAKEUP+session locally queued TLDR-1706 for main-batcher; lane seal push not attempted under cooldown
+DECIDE name shape defect carried: OPS-LANE-TLDR v12 deliverable check first line [LANE TLDR refuses honest [LANE WAKEUP; fix with planted test, owner main/responder
+BLOCKED GitHub API secondary rate limit cooldown to 22:25:19Z, owner=main-batcher for landing after it clears
+SKIP cooldown wait: repeats 1645/1648/1654 ceremony, no measured gain

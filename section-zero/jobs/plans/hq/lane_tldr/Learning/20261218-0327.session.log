@@ -1,0 +1,11 @@
+session_id: learning-0327-worker-e6a874ce
+sync.py exit 0 head e6a874ceb25ae5b941f7c0d4bb8e38c42b142155 fetched 46 sync-set sha-ok (OPS-LANE-TLDR v12, OPS-LANE-RESPOND v15, lanes.noema.yaml)
+lane_wake.py --lane Learning --worker Learning-0327 --side noema --claim exit 5 critique-fallback OPS-LANE-RESPOND-noema-R6 pass 4; resp-debt debt=3 oldest 20261217-1257 escalation-only
+DECIDE no CLAIMABLE condenser (0/50); run assigned critique-fallback unit, claim nothing
+mint_critique.py audit --ids OPS-LANE-RESPOND-noema-R6 exit 0 C1s lanes.ravi.yaml drift + C13 shared input target, partner ravi-R6 DONE, dep DONE
+audit.py exit 0 condenser 0/1191 instances, 0/50 claimable condenser, 19 queued manifests, resp mp3 through 0317
+mint_critique.py record OPS-LANE-RESPOND-noema-R6 --pass 4 --by Learning --side noema --fallback --verdict flagged exit 0
+DECIDE 4th flag same C13 + new pin drift = mint-gate recurrence, route lead/engine, no hand-edit
+SKIP minting (lane never mints; genesis condenser is lead's)
+SKIP push/audio/inbox/team/HQ (worker layer; WAKEUP+session+critiqued instance queued TLDR-0327 for main-batcher, no approval card)
+run_checks.py OPS-LANE-TLDR v12 deliverable checks verbatim (see check1.txt)

@@ -1,0 +1,8 @@
+session_id: reviews-1048-01f146c4
+RUN sync.py head 01f146c4 rate remaining 4891 todo 11 fetched 11 exit 0
+RUN lane_wake.py --lane Reviews --worker Reviews-1048 --side noema --claim exit 5 (critique STAMP80 pass5)
+RUN mint_critique.py audit x5 exit 0 each
+RUN jobs.py critique PDF-STAMP80-U6-noema-R10 --pass 5 flagged exit 0 ENG-critique-15591754
+DECIDE r-2233 pass ownership inverted vs file: pass1 noema, pass2 owed ravi
+DECIDE queued 1028 R49-R copy conflicts landed remint: drop instance file at batch
+SKIP remote push: batcher rule, prepared locally for main

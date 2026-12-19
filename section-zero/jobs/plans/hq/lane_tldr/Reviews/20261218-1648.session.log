@@ -1,0 +1,8 @@
+session_id: Reviews-1648
+sync.py exit 1: rate_limit 200 core remaining 4766, ref fetch 403 API rate limit exceeded for user ID — HARD STOP, no further GitHub calls; cached head 44089dea17f06c3838d006141a172f368d4e3c3d (1638)
+lane_wake.py --lane Reviews --worker Reviews-1648 --side noema --top 10 exit 5 CRITIQUE REG12 pass1 re-offered (1638 critique unlanded); resp-debt 5 oldest 20261216-2248
+critique_cands scan exit 0: 5 owed (REG12 noema/ravi pass1, LEGIBILITY R41 ravi pass3, APPLY U6 R6 ravi pass5/noema pass6)
+mint_critique.py audit --ids PDF-LEGIBILITY-U9-ravi-R41,PDF-PANEL-IMAGE-U6S1P1-ravi-REG12 exit 0 (R41 HELD p2 sources missing locally partial sync; ravi-REG12 p1 clean)
+DECIDE: R41 dead superseded by R43 DONE both; noema R41 INVALIDATED; pdf_binding defect verbatim in ravi copy
+jobs.py critique PDF-LEGIBILITY-U9-ravi-R41 --pass 3 --by Reviews --side noema --verdict flagged exit 0
+BLOCKED: fresh-head sync (403 rate limit); remote write owner=main-batcher per batcher rule, prepared locally only

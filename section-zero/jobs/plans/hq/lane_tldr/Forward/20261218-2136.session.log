@@ -1,0 +1,7 @@
+session_id: fwd2136-20261218-picked-none-drained
+RUN sync.py exit 0 quota 4951/5000 head 332e23ce7b02c1f995989b1e59f6f75d2d40297d compare vs 2030 head f6adae71 31 commits 300 files, tree fetched changed plans files bad 0
+RUN census exit 0 1152 instances 0 CLAIMABLE 40 HELD 1 PENDING ravi REG12 1 IN_REVIEW REG13-R; sync-set counts/presence verified; Forward wakes 267 unclosed 77 newest landed 2115
+RUN lane_wake.py --lane Forward --worker Forward-2136 --side noema --claim exit 4 NONE claimable; SKIPPED REG13-R own-side; UNIT-PDF U6-U11 mint-on-empty gate refused FETCH_HEAD unreadable, entries left; ESCALATION resp-debt debt=56 oldest 20261218-1351
+DECIDE picked none: picker NONE + census 0 CLAIMABLE agree; no claim-commit owed, nothing minted (leads mint, lane picks)
+DECIDE batcher rule: prepare locally only, commit queued TLDR-2136 for main-batcher; no remote write, no approval card
+BLOCKED 0 UNCLEAR 0 SKIP 0

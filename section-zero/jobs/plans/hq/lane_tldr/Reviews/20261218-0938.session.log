@@ -1,0 +1,14 @@
+session_id: reviews-0938-2b74fce7
+RUN sync.py exit 0 head 2b74fce7be3586ced8d7b48b3d550e807002ff98 rate core 4877 graphql 4916 todo 10 fetched 10 exact sync files present syncset 7101/17594 named
+RUN lane_wake.py --lane Reviews --worker Reviews-0938 --side noema --claim exit 5 CRITIQUE R47 pass3 resp-debt debt=5 oldest 20261216-2248
+RUN mint_critique.py audit R47 exit 0 C62+C63
+DECIDE R47 un-runnable, partner invalidated, R48 successor exists: invalidate via engine
+RUN jobs.py invalidate R47 exit 0 ENG-invalidate-14474051 QUEUED local
+RUN jobs.py critique R47 pass3 fixed exit 0 ENG-critique-14475904 QUEUED local
+RUN lane_wake.py claim again exit 5 CRITIQUE R48 pass4
+RUN mint_critique.py audit R48 pair exit 0 C63 both copies
+DECIDE R48 flagged pass2+pass3 unfixed, fails by construction: invalidate noema copy, lead remints pair
+RUN jobs.py invalidate R48 exit 0 ENG-invalidate-14493751 QUEUED local
+RUN jobs.py critique R48 pass4 fixed exit 0 ENG-critique-14493873 QUEUED local
+BLOCKED remote write owner=main-batcher (batcher rule, no lane push)
+SKIP mint, side:ravi, own-production, stamp

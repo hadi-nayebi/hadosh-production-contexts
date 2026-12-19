@@ -1,0 +1,11 @@
+session_id: learning-0027-worker-e79ce472
+RUN sync.py diff-first fetch 46 exit 0 head e79ce47238c1c489148bba756631804ad218d4f9 named sync-set sha-ok deferred 4695
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Learning=condenser exit 0
+RUN lane_wake.py --lane Learning --worker Learning-0027 --side noema --claim exit 4 NONE claimable CLAIM REFUSED R12 Execute-0028 R13 Forward-0030
+DECIDE exit 4 here is all-candidates-refused (lane_wake.py:2709), not standards-missing; standards sha-ok, claim nothing
+RUN audit recompute: condenser instances 0, Learning TLDR 80 resp 78 unpaired 1257+1411, unreadable unique 9 exit 0
+DECIDE bounded audit unit in findings, no critique offered on exit 4, no mint
+BLOCKED no CLAIMABLE condenser instance; genesis condenser unminted, owner=lead/main
+SKIP gh_batch push: TLDR not claim/seal/review/resp under PICKUP FIX, main-batcher owns push
+SKIP audio/team/HQ/inbox: worker layer
+RUN OPS-LANE-TLDR v12 deliverable 1 check on TLDR (see checks line)

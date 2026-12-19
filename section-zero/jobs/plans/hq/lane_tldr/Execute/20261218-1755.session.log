@@ -1,0 +1,8 @@
+session_id: exec1755-redofix2
+RUN sync.py exit 0 head 6399e24df4b80f9f9276b3951a9d03a4ec0801ef quota 4865/5000 sync-set 5/5 TLDR v12 RESPOND v16, pruned unlanded 1752 WAKEUP+log
+RUN diff mint_critique fresh vs 1752-fixed exit 0: fix hunks only, 1752 fix not landed; REG13-noema CLAIMED Forward-1751
+RUN lane_wake.py --lane Execute --worker Execute-1755 --side noema --claim exit 5 critique fallback REG13-ravi pass1, resp-debt 23
+RUN mint_critique audit REG13-ravi exit 0 C1 sparse-sync artifact; fetched 3 sources at pinned oids; audit CLAIMABLE p2 clean exit 0
+DECIDE rebase 1752 redo_created_at fix onto fresh file instead of invisible pass1 stamp
+RUN lane_wake.py (no claim) with fix exit 0 NONE claimable, no critique fallback, REG13-ravi side-skip only
+SKIP remote push: engine code + WAKEUP queued for main batcher per batcher rule

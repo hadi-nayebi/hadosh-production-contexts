@@ -1,0 +1,8 @@
+session_id: worker-execute-20261218-1706-b243c67a
+RUN read skill + previous 1700 WAKEUP/audit exit 0
+DECIDE cooldown to 2026-12-18T22:25:19Z recorded by 1700; make zero GitHub calls this wake, attempts extend cooldown
+RUN local audit types v12/v16 sync-set five present resp-debt 22 exit 0
+RUN reverify 1641 five-file manifest sha256 prefixes match 1700 record exit 0
+BLOCKED fresh-head sync/pick until cooldown expiry; no claim from stale tree
+SKIP lane_wake claim (would use stale tree)
+DECIDE first line [LANE TLDR per fresh v12 deliverable checker, superseding body v10 WAKEUP shape

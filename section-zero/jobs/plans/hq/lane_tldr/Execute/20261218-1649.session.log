@@ -1,0 +1,7 @@
+session_id: exec1649-ratelimit403
+RUN copy 1634 tree to execute-20261218-1649 exit 0 (ownership warnings only)
+RUN sync.py rate_limit 200 remaining 4754 then GET ref muse/sz-jobs 403 API rate limit exceeded exit hard-stop
+BLOCKED fresh-head sync 403 secondary rate limit; no retry per 429/403 hard-stop rule
+DECIDE picked none, claim nothing on stale head e49b532331ab
+SKIP lane_wake claim and any GitHub write this wake
+RUN local type/sync-set verify OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16 Execute=builder five files present exit 0

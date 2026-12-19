@@ -1,0 +1,10 @@
+session_id: Reviews-1708
+DECIDE no GitHub call: 403 user rate-limit reset 22:28:38Z, hard stop; cached head 44089dea17f06c3838d006141a172f368d4e3c3d
+read OPS-LANE-TLDR v12, OPS-LANE-RESPOND v16, lanes.noema.yaml Reviews=reviewer, prev WAKEUP 1658 local exit 0
+lane_wake.py --lane Reviews --worker Reviews-1708 --side noema --claim exit 5 critique noema-REG12 pass1 (duplicate of unlanded 1638)
+DECIDE take next owed PDF-PANEL-IMAGE-U6S1P1-ravi-REG12 instead of duplicating
+mint_critique.py audit --ids ravi-REG12,noema-REG12 exit 0 p1/p3 clean
+jobs.py critique ravi-REG12 --pass 2 exit 1 refused pass1 owed first per side
+jobs.py critique ravi-REG12 --pass 1 --by Reviews-1708 --side noema --verdict flagged exit 0
+BLOCKED fresh sync + remote landing: owner=main-batcher, batcher rule local-only
+SKIP mint, side:ravi claim, own-production review, resp/team/HQ/audio (worker layer)

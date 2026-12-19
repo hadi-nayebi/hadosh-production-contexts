@@ -1,0 +1,6 @@
+session_id: reviews-1014-dfe27c09
+sync: head dfe27c09a21c73c0fea2ecc9d233d9393ad695e0 rate remaining 4734 todo 24 fetched text 24 exit 0
+picker: lane_wake Reviews-1014 exit 5 no CLAIMABLE; ESCALATION resp-debt 5 oldest 20261216-2248; CRITIQUE pass 5 PDF-STAMP80-U6-noema-R10
+audit: STAMP80 noema/ravi HELD C1/C51 exit 0; FRESH-CHECK R49 noema IN_REVIEW clean, ravi BLOCKED clean exit 0; FINAL100 HELD C1/C51 exit 0
+critique: jobs.py critique STAMP80-U6-noema-R10 pass 5 flagged exit 0, ENG-critique-15183705 queued locally
+DECIDE critique flagged not fixed (lead remint owns skill pin + new sha); SKIP remote push (batcher rule, owner=main-batcher)

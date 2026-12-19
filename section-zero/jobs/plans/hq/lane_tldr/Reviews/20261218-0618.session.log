@@ -1,0 +1,8 @@
+session_id: reviews-0618-5b00ab2c
+RUN sync.py exit 0 head 5b00ab2c18a721561a3bc1599ff35d553a60f28e rate remaining 4982 fetched 16 exact sync files present full sync set 6955/17299 named
+RUN lane_wake.py --lane Reviews --worker Reviews-0618 --side noema --claim exit 5 critique-fallback pass4 OPS-LANE-RESPOND-noema-R6, 171 critique-owed, resp-debt debt=10 oldest 20261216-2248, 200 WARN unreadable
+RUN mint_critique.py audit --ids OPS-LANE-RESPOND-noema-R6 exit 0 C1s lanes.ravi drift C13 paired shares input target
+DECIDE flagged repeat passes1-3, input in target_files both copies, lane TestB ravi vs side noema
+RUN mint_critique.py record OPS-LANE-RESPOND-noema-R6 --pass 4 --by Reviews --side noema --fallback --verdict flagged exit 0
+DECIDE batcher rule local-only prepare, queued TLDR-0618 for main, no push no card
+SKIP remote commit/readback owner=main-batcher

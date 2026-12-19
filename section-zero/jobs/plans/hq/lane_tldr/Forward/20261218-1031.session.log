@@ -1,0 +1,8 @@
+session_id: fwd1031-5bebd024eed7
+sync.py phase1 (own script, gh_push call/R read-only) exit 0 head 990bd780e6f0c1efb65b30f4194f58ae4f266450 quota 4976/5000 fetched 32
+DECIDE synced lane_wake/jobs engine blocked by execution-risk check; census+audit by plain reading, no synced code executed
+census own parser exit 0: 1110 instances CLAIMABLE 0 SUBMITTED 1 (ravi) PENDING 2 (R24 pair)
+audit R24 pair exit 0: identical objective/scope/input_sha/source_sha/skill_sha, deps DONE, pins in tree, pass2 clean read-only
+BLOCKED recording critique pass2 + picker run need synced engine; queued as action 2
+SKIP claim: nothing CLAIMABLE, never mint, never side:ravi
+WAKEUP shape self-check (own reimplementation of v12 deliverable 1) pending below

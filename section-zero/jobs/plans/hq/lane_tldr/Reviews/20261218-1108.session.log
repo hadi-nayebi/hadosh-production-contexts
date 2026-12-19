@@ -1,0 +1,12 @@
+session_id: reviews-1108-b6c67802
+RUN sync.py head b6c67802 rate remaining 4793 todo 24 fetched 24 exit 0 exact sync files present full sync set 7138/17690 named
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Reviews=reviewer exit 0
+RUN read r-2236 r-2237 r-2238 + 1048 WAKEUP/manifest exit 0
+RUN lane_wake.py --lane Reviews --worker Reviews-1108 --side noema --claim SZ_HEAD_SHA=b6c67802 exit 5 critique STAMP80 pass5 resp-debt debt=5 oldest 20261216-2248
+RUN mint_critique.py audit x5 exit 0 each (STAMP80 HELD C51, R49-R IN_REVIEW C1e/C3, ravi-R49 DONE C1e, RAISE10-U7-ravi-R25 HELD C3, RAISE10-U10-noema-R24 IN_REVIEW)
+RUN tree.json source-existence check exit 0 all C1 sources present remotely = sync artifact; RAISE10-U7 held_on stale
+RUN grep CLAIMABLE instances exit 0 count 0
+DECIDE pass5 flagged via engine only; duplicate of queued 1048 pass5, main lands one copy
+DECIDE batcher rule governs: prepare locally only, queued TLDR-1108, no push/card
+RUN jobs.py critique PDF-STAMP80-U6-noema-R10 --pass 5 --by Reviews --side noema --verdict flagged exit 0 ENG-critique-16281348 queued locally
+SKIP claim/seal: no CLAIMABLE reviewer instance, critique is no-claim per picker

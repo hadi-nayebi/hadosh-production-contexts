@@ -1,0 +1,6 @@
+session_id: reviews-1024-d8d7f631
+sync: head d8d7f63164d6b5e2316bbc3689d9c359e593db2b rate remaining 4994 todo 11 fetched text 11 exit 0
+picker: lane_wake Reviews-1024 exit 5 no CLAIMABLE; ESCALATION resp-debt 5 oldest 20261216-2248; CRITIQUE pass 4 PDF-FRESH-CHECK-U6-noema-R49-R
+audit: R49-R HELD C3/C17/C43/C50/C51 exit 0; noema-R49 REJECTED clean; ravi-R49 CLAIMED clean; STAMP80/FINAL100 HELD C1/C51 exit 0
+critique: jobs.py critique R49-R pass 4 flagged exit 0, ENG-critique-15313229 queued locally
+DECIDE critique flagged not fixed (lead delete+remint owns targets/skill pin); SKIP remote push (batcher rule, owner=main-batcher)

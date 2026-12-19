@@ -1,0 +1,9 @@
+session_id: reviews-1729-ba15bd8e
+RUN sync.py exit 0 head ba15bd8e7ff7 rate remaining 4969 diff-first fetch 4
+RUN lane_wake --lane Reviews --worker Reviews-1729 --side noema --claim exit 5 CRITIQUE REG12 pass 1 (duplicate of unlanded 1718)
+DECIDE take next owed REG13 pass 1 of 6 critique cands enumerated via critique_cands
+RUN mint_critique audit REG13 exit 0 C1 x3 local-missing; tree check all 3 present remote; 1718 absent remote
+DECIDE verdict flagged: stale HELD on existing inputs, pair identical, v13 current, sha-form fixed vs REG12
+RUN jobs.py critique REG13 --pass 1 --by Reviews --side noema --verdict flagged --no-commit exit 0
+BLOCKED remote landing owner=main-batcher per batcher rule; prepared locally with manifest
+SKIP mint-on-empty UNIT-PDF lead-only entries; SKIP side:ravi instances

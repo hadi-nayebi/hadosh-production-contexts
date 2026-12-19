@@ -1,0 +1,11 @@
+session_id: Reviews-2158
+sync.py exit 0 head 0f51da78a9773acc36f33add5e50b6b1b252a1b0 core-remaining 4801 todo 30 fetched diff-first syncset-local 7538/18695 exact-files present
+audit.py exit 0 instances 1160 CLAIMABLE=0 SUBMITTED/IN_REVIEW=0 PENDING=5 all side:ravi
+lane_wake.py --lane Reviews --worker Reviews-2158 --side noema --top 5 exit 5 CRITIQUE JOB UNIT-PDF-U10-ravi-R5 pass 2 resp-debt=23
+mint_critique.py audit --ids UNIT-PDF-U10-ravi-R5 exit 0 C1/C3/C62
+contents API unit-09.pdf 200 sha e84955f1=pin; UNIT-PDF-U10-noema-R5 404; approved unit-10.pdf 404
+jobs.py critique UNIT-PDF-U10-ravi-R5 --pass 2 --by Reviews --side noema --verdict flagged exit 0 ENG-critique-03020606 queued local diff=critique-block-only
+DECIDE critique flagged C3+C62 real, C1 local-sync artifact cleared by contents API
+DECIDE no claim: CLAIMABLE=0, PENDING all side:ravi, critique is picker-offered reviewer work
+SKIP push/commit remote: batcher rule, prepared locally for main
+BLOCKED none

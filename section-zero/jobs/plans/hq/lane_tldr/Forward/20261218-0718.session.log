@@ -1,0 +1,9 @@
+session_id: fwd0718-922b3e958139
+RUN sync fast head c38065ffc8eb quota 4997 exit 0; read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 OPS-LANE-WAKEUP v15 lanes.noema Forward builder max1; prev Forward 0703 read
+RUN lane_wake --lane Forward --worker Forward-0718 --side noema --claim exit 0: cross-review fallback PDF-LEGIBILITY-U7-ravi-R40, resp-debt debt=4 oldest 20261217-1300 escalation-only, UNIT-PDF lead-lane left
+DECIDE no claim/stamp by worker per picker; review evidence only, responder stamps
+RUN targeted fetch 15 deliverable files exit 0; deliverable checks verbatim 6/6 exit 0 (checklist pdf_binding render_width render_set font_binding hq_note)
+RUN sample: sha256sum pdf 7ca23f37 match record; pdfinfo 4p 595.44pt; pdffonts PatrickHand-Regular; caption calc 8.06 norm 21.76 vs min9; partner noema-R40 identical panels; render-2 visual legible
+RUN sync full head be100cebd4f3 fetch13 exit 0; ravi side-review yes, IN_REVIEW; sync set present
+SKIP claim/seal/mint: none claimable builder, review fallback only
+DECIDE verdict yes recommended to responder

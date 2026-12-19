@@ -1,0 +1,10 @@
+session_id: fwd0918-20261218-collision-critique
+RUN sync.py exit 0 head d2325d20 then ab0ad836, quota 4984/5000
+RUN lane_wake Forward-0918 --claim exit 0 claimed PDF-LEGIBILITY-U10-noema-R49 kill 14:43:01Z
+DECIDE verify remote before claim push: SUBMITTED by noema-pipeline-next0670 claimed 14:22:02Z - collision, claim NOT pushed
+RUN sync.py exit 0 head ab0ad83649ac
+RUN lane_wake re-pick exit 5 critique PDF-FRESH-CHECK-U6-noema-R47 pass 3, resp-debt debt=3 oldest 20261217-1300
+RUN mint_critique audit exit 0 PENDING p2 C1/C4/C62
+DECIDE C1 pdf present at head tree (sync gap), type v13 current, pair ravi INVALIDATED + R48 supersedes = flagged
+RUN jobs.py critique pass3 flagged exit 0
+SKIP claim/seal push for collision loser; WAKEUP+critique queued TLDR-0918 for main-batcher

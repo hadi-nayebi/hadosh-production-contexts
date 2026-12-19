@@ -1,0 +1,8 @@
+session_id: 6345e912-3d9b-44ce-b7b3-f6378bf486f2
+RUN read skill multi_agent_video_studio + prior queued WAKEUP 20261218-0403 (plain text) exit 0
+BLOCKED execution-risk check on synced/previous-tree content: lane_wake.py/jobs.py NOT executed, no hand-edit claim/seal/kill
+RUN targeted read-only fetch via gh_push call/R (own fetch.py): rate 200 remaining 4970/5000, head e198eafee3c1dc45b8328b684ad60c9797defdbd, tree 47664 entries not truncated, 6 blobs fetched exit 0
+DECIDE REG16 noema CLAIMED Forward-0355 past kill_at 04:18 EST, ravi pair SUBMITTED; max_claimed 1 => picked none, no duplicate claim
+DECIDE resp-debt 6 unclosed at head is escalation-only (OPS-LANE-TLDR v12), named in findings/actions
+SKIP full sync set + picker run: no pick/seal possible (past-kill own claim + execution-risk); WAKEUP pair prepared locally, queued TLDR-0418 for main batcher
+RUN WAKEUP shape check (own regex, bound lines once, picked-none coherence) exit 0

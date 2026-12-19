@@ -1,0 +1,9 @@
+session_id: learning-0337-worker-130c6458
+sync.py exit 0 head 130c645894ae4adbbbe71dabd2620e316ada1630 fetched 46 sync-set sha-ok (OPS-LANE-TLDR v12, OPS-LANE-RESPOND v15, lanes.noema.yaml)
+lane_wake.py --lane Learning --worker Learning-0337 --side noema --claim exit 4 none claimable (cross-role PDF-FRESH-CHECK-U8-noema-R39 refused, claimed Reviews-0338); resp-debt debt=3 oldest 20261217-1257 escalation-only; killed stale PDF-PANEL-IMAGE-U7S2P3-noema-REG1 locally
+DECIDE no CLAIMABLE condenser (0/52); exit 4 = none-refused per fresh lane_wake.py:2709 not standards-missing; run bounded audit unit, claim nothing
+audit.py exit 0 condenser 0/1199 instances, 0/52 claimable condenser, 21 queued manifests, resp mp3 through 0327
+DECIDE condenser starvation is allocation gap not lesson gap, route lead gate-or-park, no hand-edit
+SKIP minting (lane never mints; genesis condenser is lead's)
+SKIP push/audio/inbox/team/HQ (worker layer; WAKEUP+session+killed instance queued TLDR-0337 for main-batcher, no approval card)
+run_checks.py OPS-LANE-TLDR v12 deliverable checks verbatim (see check1.txt)

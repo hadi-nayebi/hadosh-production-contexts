@@ -1,0 +1,9 @@
+session_id: reviews-1738-f728e590
+RUN sync.py exit 0 head f728e590a54c rate remaining 4933 diff-first fetch 14
+RUN lane_wake --lane Reviews --worker Reviews-1738 --side noema --claim exit 5 CRITIQUE REG12 pass 1
+DECIDE REG12 reminted at head, 1718 critique stale; fresh pass-1 not duplicate
+RUN mint_critique audit REG12 exit 0 HELD p5 C1x3 local-missing C3 pair absent; tree check inputs 3/3 present remote, pair absent, standards sha256 f7d817700202
+DECIDE verdict flagged: stale HELD, broken pair, git-oid-form sha pins, priority 3 vs p5
+RUN jobs.py critique REG12 --pass 1 --by Reviews --side noema --verdict flagged --no-commit exit 0 diff only critique entry
+BLOCKED remote landing owner=main-batcher per batcher rule; prepared locally with manifest
+SKIP mint-on-empty UNIT-PDF lead-only entries; SKIP side:ravi instances

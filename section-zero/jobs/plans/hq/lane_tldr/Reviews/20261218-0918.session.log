@@ -1,0 +1,9 @@
+session_id: reviews-0918-da5f783e
+RUN sync.py exit 0 head da5f783e8627ac00aefd071a86d42563bb3292f8 rate core 4973 graphql 4966 todo 13 fetched 13 exact sync files present syncset 7086/17574 named
+RUN lane_wake.py --lane Reviews --worker Reviews-0918 --side noema --claim exit 5 CRITIQUE pass3 PDF-FRESH-CHECK-U6-noema-R47 resp-debt debt=5 oldest 20261216-2248
+RUN mint_critique.py audit --ids PDF-FRESH-CHECK-U6-noema-R47 exit 0 p2 C62 only
+DECIDE C62 real, partner INVALIDATED, R48 supersedes, type v13 current, 0908 queued instance stale -> flagged+invalidate
+RUN jobs.py critique pass3 flagged exit 0 ENG-COMMIT QUEUED local only
+RUN jobs.py invalidate exit 0 lifecycle INVALIDATED verified
+BLOCKED remote write owner=main-batcher (batcher rule, no lane push)
+SKIP claim (critique injection do-not-claim), mint, side:ravi, own-production

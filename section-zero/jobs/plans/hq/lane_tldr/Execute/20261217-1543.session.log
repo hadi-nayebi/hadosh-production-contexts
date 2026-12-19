@@ -1,0 +1,6 @@
+session_id: 67ff19d6-7f40-4d63-acae-5d499b91ef84
+RUN sync.py exit 0 head 95bd05cf3993ce9b6da0cb24d7460de2448d373c fetch49 deferred123 quota4809
+DECIDE fresh types OPS-LANE-TLDR v12 / OPS-LANE-RESPOND v15 supersede body v10/v9
+BLOCKED execution-risk check on synced tree: lane_wake.py picker not run, no claim
+RUN plain-read versions/lanes/tree exit 0 resp-debt remote none last8
+SKIP claim/seal/commit remote: prepared locally queued TLDR-1543 for main batcher

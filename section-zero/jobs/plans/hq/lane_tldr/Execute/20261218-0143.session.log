@@ -1,0 +1,9 @@
+session_id: execute-0143-b3dd83225a25e77a
+RUN sync targeted compare exit 1: head seen 06c7a8600725e517586f85aa23d635fd7f260401 then GitHub 403 API rate limit exceeded (shared pool) at 2026-12-18T06:53:49Z, reset 07:20:51Z; recursive tree fetch killed after >5min no progress
+DECIDE 429/403 rate-limit = hard stop: no claim-commit, no gh_batch, no retry; work local tree (0113 sync head 23eb0401 plus 0128 WAKEUP present) only
+RUN types/sync-set audit exit 0: OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v15 (not v10/v9, follow fresh), Execute=builder, sync-set five files present
+RUN CLAIMABLE census exit 0: 3 CLAIMABLE all side:ravi (OPS-LANE-RESPOND-ravi-R14-R2, OPS-LANE-WAKEUP-ravi-R10, UNIT-PDF-U6-ravi-R2), zero side:noema
+RUN resp-debt audit exit 0: 1943/2113/2201/0128 no resp (debt=4 oldest 20261217-1943), escalation-only v12 pick not blocked; 0113 session log landed with no WAKEUP md
+SKIP side:ravi CLAIMABLE x3, never pick ravi/side-less, never mint
+DECIDE picked none: no noema CLAIMABLE locally and fresh-head claim-commit impossible under rate-limit hard stop; queue WAKEUP+log for main batcher
+RUN wakeup shape check exit 0

@@ -1,0 +1,7 @@
+session_id: fwd1727-20261218-picked-none
+RUN cooldown/quota check exit 0: cooldown until 2026-12-18T22:25:19Z expired, quota remaining 5000
+RUN targeted sync exit 0: head 8b6e9cc709b7ec165616b4263b15e950ab6b413d ahead 28/143 files vs 41420215cb5dad897a5fb9cb61deaefeba930bce; OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 Forward builder max_claimed 1; PIPELINE claimable 0 noema-builder 0 queued 11 stars 55/505
+RUN instance/manifest audit exit 0: REG12/REG13 noema PENDING not CLAIMABLE, REG13 ravi side excluded, REG18-R DONE; queued 1645/1648/1654/1706/1709/1712 manifests present files exist shape exactly-once, 1712 fetch 404 unlanded, resp 1712/1709/1639 404
+DECIDE picked none: no CLAIMABLE side:noema builder, PENDING is not claimable, picker claim would be false; no mint
+DECIDE prepare WAKEUP+session locally queued TLDR-1727 for main-batcher per batcher rule; no remote push
+SKIP full sync set + lane_wake claim run: targeted diff proves claimable 0 and only PENDING/DONE instance changes; full fetch would burn shared budget with no pick

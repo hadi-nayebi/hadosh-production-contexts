@@ -1,0 +1,10 @@
+session_id: fwd1709-20261218-blocked-cooldown
+RUN cooldown check exit 0: ~/.cache/gh-cooldown.json armed 2026-12-18T22:05:19Z span 1200 until 22:25:19Z, checked 22:10Z still armed; zero GitHub calls
+RUN manifest audit exit 0: queued TLDR-1645/1648/1654/1706 manifests present, all files exist; contracts from forward-20261218-1639 head 41420215cb5dad897a5fb9cb61deaefeba930bce OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 Forward builder max_claimed 1 PIPELINE claimable 0 noema-builder 0 queued 11 stars 55/505
+RUN pdfinfo audit exit 0: U6 12p U7 16p U8 18p U9 14p U10 26p U11 13p U12 20p U13 21p U14 12p; page-size defect U8 793.92x561.12 U12 768x480 U14 892.8x631.44 vs A4 landscape 841.92x595.2 others
+RUN pdftotext audit exit 0: page 1 empty all nine (image-only); approved/ empty; CONTEXT_PACK_AUDIT FAIL stands
+DECIDE picked none BLOCKED: cooldown hard stop, picker not run, no claim/mint/side:ravi/machinery vs D89, no duplicate direct unit
+DECIDE prepare WAKEUP+session locally queued TLDR-1709 for main-batcher; lane seal push not attempted under cooldown
+DECIDE name new page-size inconsistency + carried TLDR/WAKEUP shape defect for main/responder fix
+BLOCKED GitHub secondary rate limit cooldown to 22:25:19Z owner=main-batcher
+SKIP cooldown wait: repeats prior ceremony, no measured gain

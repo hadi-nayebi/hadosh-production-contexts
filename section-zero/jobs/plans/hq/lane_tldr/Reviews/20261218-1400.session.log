@@ -1,0 +1,10 @@
+session_id: reviews-1400-63c5538b
+RUN sync.py exit 0 head 63c5538ba9c9bdb50800e95e4c02297d90fe9dab rate 4816 todo 16 diff-first
+RUN read fresh OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v16 lanes.noema.yaml Reviews=reviewer; previous WAKEUP local 1346
+DECIDE resp-debt debt=5 escalation-only, missing resp no longer blocks (pickup fix); FINAL100 pass6 unlanded, not duplicated
+RUN SZ_HEAD_SHA=63c5538ba9c9bdb50800e95e4c02297d90fe9dab lane_wake --lane Reviews --worker Reviews-1400 --side noema --claim --top 5 exit 5 CRITIQUE PDF-LEGIBILITY-U8-noema-R42 pass 3
+RUN mint_critique audit exit 0 HELD p2 C1/C4; sample: 8/9 source pins oid-exact at head, pair identical input_sha, skill pinned, STANDARDS pin stale, record.txt pdf_sha 477f9acc vs raised 2c3994cc verified at head
+DECIDE flagged (pdf_binding fails by construction, stale pin, C4)
+RUN jobs.py critique pass 3 flagged exit 0 ENG-critique-19055116 queued locally
+BLOCKED remote landing owner=main-batcher per batcher rule, prepared locally manifest
+SKIP minting (leads mint), side:ravi claim (critique only)

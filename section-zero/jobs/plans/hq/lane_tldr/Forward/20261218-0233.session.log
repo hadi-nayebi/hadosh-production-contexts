@@ -1,0 +1,12 @@
+session_id: fwd0233-b10ea43032db42bbbff228ca229952ae
+RUN read multi_agent_video_studio SKILL.md + previous Forward 20261218-0203 WAKEUP exit 0 (picked none, GitHub 403, queued TLDR-0203, head a9c8d08b)
+RUN targeted sync fetch.py: /rate_limit 200 remaining 4912/5000, then ref GET muse/sz-jobs 403 API rate limit exceeded 2026-12-18 07:38:38 UTC exit 9
+BLOCKED GitHub secondary rate limit hard stop: no further GitHub calls, no retry-loop, fresh head unproven, claim-commit cannot land; pickup-fix direct-land via gh_batch.py unused
+BLOCKED execution-risk check forbids running synced lane_wake.py/jobs.py code this run; text-only fallback, no synced code executed
+RUN plain-text read OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v15 + lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN text-only front-matter scan job_instances CLAIMABLE exit 0: OPS-LANE-RESPOND-noema-R14-R2 (noema reviewer Production), UNIT-PDF-U6-ravi-R2 (ravi); no Forward builder claimable; own running none, blocked own PDF-SEG-DRAFT-U4S1-noema-CAL2
+RUN sync-set audit exit 0: all present locally except plans/context/TRANSCRIPT_LOCKED.md absent at last synced head a9c8d08b
+RUN resp-debt scan exit 0: unclosed 20261217-1300/1321/1333 + queued 20261218-0015/0100/0142/0154/0203, escalation-only per pickup fix
+DECIDE claim nothing: rate limit prevents landed claim-commit and no eligible builder instance at last synced head; never mint, never side:ravi
+DECIDE WAKEUP shape per OPS-LANE-TLDR v12 picked-none coherence, checks 1/1, queued TLDR-0233 for main batcher
+SKIP remote push: rate-limit hard stop + batcher rule; manifest.json local, no approval card triggered

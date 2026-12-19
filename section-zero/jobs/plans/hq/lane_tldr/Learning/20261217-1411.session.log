@@ -1,0 +1,14 @@
+session_id: learning-1411-worker-c4d043d3
+RUN sync.py read-only fresh head c4d043d318cc5ecdf344f63518b9d3cb8725ac2a fetch 46/2196 diff exit 0
+RUN read OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v15 + lanes.noema.yaml Learning=condenser exit 0
+RUN head census: Learning today 46 TLDR/46 resp unpaired none, last landed 1247; 1257+1357 queued local not at head exit 0
+RUN lane_wake.py --lane Learning --worker Learning-1411 --side noema --claim exit 5 critique OPS-LANE-RESPOND-noema-R7 pass 2, 58 rounds owe, unreadable WARNs
+RUN mint_critique.py audit --ids OPS-LANE-RESPOND-noema-R7 exit 0 p1 clean
+RUN source blob-sha verify 4/4 pinned match, dep OPS-LANE-WAKEUP-ravi-R4 DONE, TEST report exists exit 0
+RUN jobs.py critique OPS-LANE-RESPOND-noema-R7 --pass 2 --by Learning --side noema --verdict clean exit 0 ENG-critique-19231950 queued depth 26
+DECIDE critique clean, new target breaks duplicate recurrence
+DECIDE batcher rule: local prep only, commit queued TLDR-1411, owner=main-batcher
+DECIDE correction: resp-debt was batcher-landing debt 1257+1357
+BLOCKED remote landing by batcher rule (owner=main-batcher)
+SKIP mint/claim condenser (none claimable, stars before backlog)
+SKIP audio/team/HQ/inbox (worker layer; agent layer local prep)

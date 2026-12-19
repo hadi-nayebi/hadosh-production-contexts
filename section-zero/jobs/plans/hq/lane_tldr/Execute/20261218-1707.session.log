@@ -1,0 +1,7 @@
+session_id: exec1707-cooldown403c
+RUN read local OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16 lanes.noema Execute=builder exit 0
+RUN read previous Execute 1652/1649 BLOCKED 403 and 1634 fallback review exit 0
+RUN check ~/.cache/gh-cooldown.json until 1797632719.74 = 2026-12-18T22:25:19Z exit 0
+BLOCKED fresh-head sync: secondary rate-limit cooldown active, gh_push.call local refusal, no GitHub request sent, no claim on stale head e49b532331ab
+DECIDE picked none queued TLDR-1707, actions route post-cooldown re-sync + owed REG11-R verdict-yes stamp + resp-debt closure
+SKIP lane_wake --claim (would claim on stale state)

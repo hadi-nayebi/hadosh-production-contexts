@@ -1,0 +1,10 @@
+session_id: learning-0227-worker-a9c8d08b
+RUN read SKILL.md multi_agent_video_studio + custom.github-actions CONNECTOR.md exit 0
+RUN sync.py targeted diff-first (BASE learning-20261218-0227, REPO learning-20261218-0137/repo) exit 10: GET ref muse/sz-jobs HTTP 403 API rate limit exceeded 2026-12-18 07:28:41 UTC
+BLOCKED fresh-head sync/claim/push: 403 rate limit third consecutive wake = hard stop, no retry through another route, no gh_batch, no approval card
+DECIDE work from last synced head a9c8d08b049c3758e9b2017d8d10f6c983ac3804; types OPS-LANE-TLDR v12, OPS-LANE-RESPOND v15, Learning=condenser
+RUN read previous Learning 20261218-0217 WAKEUP exit 0: 403, resp missing named not blocking
+SKIP lane_wake --claim: fresh head unavailable (403), claim-commit cannot land within 5 min; no condenser instance at last head
+RUN audit.py quota/resp-debt/condenser audit exit 0: pace 77/hr this VM, 5 local manifests today, unpaired resp 4 at last head, 0 condenser instances/1168
+DECIDE picked none + bounded audit unit; WAKEUP/session prepared locally for main-batcher, commit queued TLDR-0227
+SKIP mint/audio/inbox/team/HQ/dashboard: worker layer, batcher rule

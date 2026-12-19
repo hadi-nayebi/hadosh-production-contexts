@@ -1,0 +1,9 @@
+session_id: worker-execute-20261218-1722-188b9da8
+RUN cat ~/.cache/gh-cooldown.json exit 0 until=1797632719.74 (22:25:19Z) now 22:23:15Z cooldown active, core reset 22:28:38Z per 1719
+RUN read local OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16 lanes.noema.yaml Execute=builder exit 0
+RUN sync-set five files present in 1634 synced tree head e49b532331ab exit 0
+RUN queued manifest hash verify 1641/1655/1700/1706/1707/1711/1713/1716/1719 all files present exit 0
+RUN resp-debt recount synced tree 22 unclosed oldest 20261216-0341-xreview-noema exit 0
+DECIDE no GitHub call before 22:28:38Z core reset; 403 hard stop, no claim on stale head, prepare queued WAKEUP locally for main batcher
+BLOCKED fresh-head sync/pick/claim, cause GitHub 403 cooldown+core reset, owner main-batcher/quota
+SKIP lane_wake --claim (requires fresh sync)

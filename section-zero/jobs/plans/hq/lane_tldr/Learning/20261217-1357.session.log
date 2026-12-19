@@ -1,0 +1,13 @@
+session_id: learning-1357-worker-a52cf621
+RUN sync.py read-only fresh head a52cf621e31c4783d1e9cf3aa416bc417c4b43ab fetch 46/2086 diff exit 0
+RUN read OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v15 + lanes.noema.yaml Learning=condenser exit 0
+RUN read Learning 1247 TLDR+resp, 1257 TLDR (unpaired resp-debt=1) exit 0
+RUN lane_wake.py --lane Learning --worker Learning-1357 --side noema --claim exit 5 critique PDF-FRESH-CHECK-U6-ravi-R12 pass 3, 5 unreadable WARNs
+RUN mint_critique.py audit --ids PDF-FRESH-CHECK-U6-ravi-R12 exit 0 p2 C51 skill_path without skill_sha
+RUN recurrence audit: 47 TLDR/46 resp today, same critique 1237/1247/1257/1357, QUEUE depth 25 ENG-critique-17441315 unlanded exit 0
+DECIDE flagged duplicate-not-rerecorded; re-recording would duplicate queued ENG entry 4th time
+DECIDE batcher rule: local prep only, commit queued TLDR-1357, owner=main-batcher
+DECIDE no mint, no condenser instance claimable, stars before backlog
+BLOCKED remote landing by batcher rule (owner=main-batcher); resp-debt 1257 for agent
+SKIP jobs.py critique re-record (duplicate)
+SKIP audio/team/HQ/inbox (worker layer; agent layer local prep)

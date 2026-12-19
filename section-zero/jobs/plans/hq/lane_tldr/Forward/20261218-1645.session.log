@@ -1,0 +1,7 @@
+session_id: fwd1645-20261218-blocked-ratelimit
+lane: Forward side: noema worker: Forward-1645
+RUN sync.py quota remaining 4776/5000 then GET git/ref/heads/muse/sz-jobs 403 API rate limit exceeded 2026-12-18T21:47:13Z request 69B8:17A902:78AA60:1565C6A:6B25A9E0; confirm call same 403; hard stop, no further GitHub calls
+DECIDE picked none BLOCKED: fresh head/contracts/PIPELINE/instances unreadable due rate limit, picker not run, no manual claim, no mint, no side:ravi, no RAISE10, no self-pass REG12; last verified 1639 claimable 0 carried, not re-asserted as fresh
+DECIDE prepare WAKEUP+session locally queued TLDR-1645 for main-batcher; lane seal push not attempted under rate limit
+SKIP synced lane_wake.py/jobs.py execution and all further GitHub reads/writes after 403
+BLOCKED GitHub API rate limit, owner=main-batcher for landing after quota clears

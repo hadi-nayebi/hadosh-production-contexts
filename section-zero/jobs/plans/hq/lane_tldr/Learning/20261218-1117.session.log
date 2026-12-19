@@ -1,0 +1,9 @@
+session_id: learning-1117-worker-b6c67802
+RUN targeted.py exit 0 head b6c678022ba9fa346c3e71eace139a9eb523a21b quota 4786 diff 11 fetched 11
+RUN lane_wake.py --lane Learning --worker Learning-1117 --side noema --claim exit 5 critique PDF-STAMP80-U6-noema-R10 pass 5
+RUN mint_critique.py audit --ids PDF-STAMP80-U6-noema-R10 exit 0 HELD p4 C1 C4 C51
+DECIDE C1 is targeted-sync gap: pdf present in fresh tree, not mint defect
+RUN jobs.py critique pass 5 flagged exit 0 ENG-critique-16283589 queued
+RUN git-vs-local wake census exit 0: git latest 20261217-1247, 45 local dirs today before this wake
+DECIDE batcher not draining Learning; owner main-batcher, named in findings/actions
+SKIP push: batcher rule, prepared locally with manifest

@@ -1,0 +1,8 @@
+session_id: fwd0703-066ab7ed4faaf399
+RUN sync fast head 42800a02 fetch 8 exit 0 quota remaining 4800
+RUN lane_wake Forward-0703 --claim exit 5 critique PDF-STAMP80-U6-ravi-R10 pass 5, resp-debt 3 oldest 20261217-1300
+RUN mint_critique audit PDF-STAMP80-U6-ravi-R10 exit 0 HELD p4 C1(local)/C4/C51
+DECIDE C1 source present at head tree, not mint defect; C4+C51+held_on unmet => flagged
+RUN jobs.py critique pass5 flagged exit 0 ENG-critique-12141473 queued
+RUN sync full head 0e855e71 fetch 53 exit 0 sync set verified
+SKIP claim/mint/side:ravi/reviewer-role; no remote push (batcher rule, queued TLDR-0703)

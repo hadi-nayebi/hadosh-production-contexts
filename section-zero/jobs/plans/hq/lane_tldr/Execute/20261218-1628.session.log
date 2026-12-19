@@ -1,0 +1,5 @@
+session_id: exec1628-blocked1622
+RUN read previous Execute 1622 WAKEUP as plain text exit 0
+BLOCKED execution-risk check failed on synced repo content; no repo code run, no claim/seal/push
+DECIDE prepare BLOCKED WAKEUP locally queued TLDR-1628 for main batcher / Hadi decision
+SKIP lane_wake pick, seal, checks, gh_batch landing

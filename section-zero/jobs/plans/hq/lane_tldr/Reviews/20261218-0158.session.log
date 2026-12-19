@@ -1,0 +1,8 @@
+session_id: reviews-0158-6dbef8ea
+RUN read multi_agent_video_studio SKILL.md + custom.github-actions CONNECTOR.md
+RUN read previous WAKEUP 20261218-0148 prepared + manifest (picked none, R14-R2 Learning-0147 ledger, debt=10, head 6dbef8ead1043ac7f87ee330bd8f42eb0c9b7887)
+RUN sync.py exit 1 rate_limit core remaining 4801 then ref GET 403 API rate limit exceeded 07:10:43 UTC; HARD STOP no retry
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Reviews=reviewer max_claimed 1 at last synced head; resp missing count in synced tree checked
+DECIDE picked none: fresh sync blocked by rate limit, stale-head claim refused
+BLOCKED GitHub 403 rate limit on ref fetch, owner=main-batcher/shared pool pacing
+SKIP claim/seal/review (no fresh head); SKIP mint; SKIP remote push (batcher rule, prepared locally)

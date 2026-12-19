@@ -1,0 +1,12 @@
+session_id: reviews-1208-cba503bf
+RUN sync.py head cba503bf65aed0a98d5804078188e218c1537919 rate remaining 4705 todo 9 exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v16 lanes.noema.yaml Reviews=reviewer previous 20261217-2353 exit 0
+RUN lane_wake.py --lane Reviews --worker Reviews-1208 --side noema --claim --top 5 exit 0 fallback review PDF-RAISE10-U7-ravi-R25 resp-debt debt=5 killed none
+DECIDE fallback review not claim/stamp per picker; missing resp escalation-only
+RUN fetch.py 7 deliverable/input files exit 0
+RUN 5 deliverable checks legibility/maker/score/changes/note all exit 0 score_rise 5.10
+RUN readers pdf_checks/stamp/composite exit 0 pdf_fresh_check exit 1 known H-PDF-READER-PIN
+RUN pdftotext sample captions plate/comic/clock verified exit 0
+DECIDE PASS recommended responder stamps yes
+BLOCKED remote landing owner=main-batcher per batcher rule; prepared locally manifest only
+SKIP minting (leads mint) SKIP side:ravi claim SKIP own-production review

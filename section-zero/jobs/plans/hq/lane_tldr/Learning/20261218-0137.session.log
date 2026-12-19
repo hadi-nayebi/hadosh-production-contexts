@@ -1,0 +1,15 @@
+session_id: learning-0137-worker-6b14f9f1
+RUN quota check GET /rate_limit exit 0 remaining 4881/5000
+RUN cp -al prior repo (first copy truncated by head pipe, redone clean) exit 1 ownership-only, 20111 files
+RUN sync.py targeted diff-first fetch 46 exit 0 head 6b14f9f1ce64fab3df5de138493d651a6eb9688a sync-set 25/25 sha-ok job_instances_top 1027/1027 learning_tldr 312/312 core_jobs 78/78
+RUN read OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v15 + lanes.noema.yaml Learning=condenser
+RUN lane_wake.py --lane Learning --worker Learning-0137 --side noema --claim exit 5 critique OPS-LANE-WAKEUP-noema-R5 pass 2, killed PDF-SEG-DRAFT-U4S1-noema-CAL2, resp-debt debt=2 oldest 20261217-1257
+RUN mint_critique.py audit --ids OPS-LANE-WAKEUP-noema-R5 exit 0 clean
+RUN blob-sha verify 4 pinned sources exit 0 all match minted pins and ravi pair
+RUN audit recompute exit 0: 0/1166 role:condenser, Learning TLDR 81 resp 78 unpaired 1257+1411+0027
+RUN jobs.py critique OPS-LANE-WAKEUP-noema-R5 --pass 2 --by Learning --side noema --verdict clean --no-commit exit 0
+DECIDE verdict clean: audit clean, pins current, pair identical, aspect distinct, runnable
+DECIDE prepare locally for main-batcher, no gh_batch push, no approval card
+DECIDE kill-flip in manifest for main dedupe vs fresh head (0117 flip unlanded)
+SKIP minting (lanes never mint, 0 condenser instances ever)
+SKIP audio/inbox/team/HQ post (worker layer)

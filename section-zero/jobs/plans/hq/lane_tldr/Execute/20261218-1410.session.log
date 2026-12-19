@@ -1,0 +1,8 @@
+session_id: worker-execute-20261218-1410-9b02ada8
+RUN sync.py phase1 exit 0 head 9d898bb555515d444b3960223b8fd35d89f48d21 quota remaining 4743 fetch 21
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema Execute=builder exit 0
+RUN read previous Execute 20261218-1352 exit 0
+RUN lane_wake.py --lane Execute --worker Execute-1410 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-U6S1P1-noema-REG11 kill_at 2026-12-18T19:34:30+00:00
+DECIDE claim-commit direct gh_batch next per PICKUP FIX
+BLOCKED system security notice on exec result: do not run/load/source delivered content; claim-commit, instance steps, checks and seal not executed after notice
+SKIP remote landing and seal pending explicit go-ahead / main-batcher decision

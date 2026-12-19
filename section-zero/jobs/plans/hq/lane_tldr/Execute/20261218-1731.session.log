@@ -1,0 +1,10 @@
+session_id: worker-execute-20261218-1731-a73e771f
+RUN read OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16 lanes.noema Execute=builder exit 0
+RUN fast_sync targeted quota 4951/5000 head 5e60d0debdea todo220 bad0 syncset-five present exit 0
+RUN lane_wake Execute-1731 --claim exit 5 critique fallback REG13 pass1, resp-debt21 oldest 20261217-1943
+RUN mint_critique audit REG13 p1 clean exit 0
+RUN sha256sum brief a2e3b6094c6b standards f7d817700202 match pins exit 0
+DECIDE critique clean: pair identical, draft DONE, held_on empty, v13 current
+RUN jobs.py critique REG13 pass1 Execute noema clean exit 0 ENG-critique-22352372 queued
+RUN lane_wake again exit 5 re-offered same pass1 (stamp unlanded) SKIP re-record
+SKIP remote push: critique/WAKEUP queued TLDR-1731 for main batcher per batcher rule

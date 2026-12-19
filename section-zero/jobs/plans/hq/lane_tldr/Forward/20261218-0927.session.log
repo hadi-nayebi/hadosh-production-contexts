@@ -1,0 +1,11 @@
+session_id: fwd0927-ced674d1c25a44b0
+RUN sync.py phase1 targeted (head 7020bc5c75420bb88d500a748a78a3c72f42016, quota 4951/5000, fetched 50, changed_total 662) exit 0
+RUN read OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v16 + lanes.noema.yaml (Forward builder max_claimed 1) exit 0
+RUN read previous Forward WAKEUP 20261218-0633 exit 0
+RUN lane_wake.py --lane Forward --worker Forward-0927 --side noema --claim exit 4 (killed PDF-PANEL-IMAGE-U7S2P3-noema-REG1; ESCALATION resp-debt debt=8 oldest 20261217-1300; CLAIM REFUSED PDF-LEGIBILITY-U6-noema-R46 Reviews-0928; NONE claimable)
+RUN census 1104 instances exit 0 (DONE 757 HELD 46 INVALIDATED 226 REJECTED 27 CANCELLED 26 KILLED 18 PENDING 3 CLAIMABLE 1)
+RUN modified-vs-head check on 50 fetched files exit 0 (only PDF-PANEL-IMAGE-U7S2P3-noema-REG1 modified: KILLED seal)
+DECIDE picked none: sole CLAIMABLE is reviewer-role and ledger-claimed; no builder work, no minting in lane
+DECIDE land KILLED seal direct via gh_batch (pickup fix: claim/seal/review/resp only); WAKEUP pair queued TLDR-0927 for main-batcher
+DECIDE resp-debt escalation-only, not pick-blocking
+SKIP full sync of 662 changed files: targeted picker set fetched, claim decision made inside fast-pick window

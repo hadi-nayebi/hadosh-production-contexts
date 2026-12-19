@@ -1,0 +1,8 @@
+session_id: Reviews-1628
+sync diff-first targeted (14 files fetched <50) head ab15d19f0db9bda3854cfe846d89849d547b2c5b rate remaining 4995 exit 0; exact sync files present; full sync set partial 7335/18116 named not silent
+read OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v16 + lanes.noema.yaml Reviews=reviewer exit 0
+SZ_HEAD_SHA=ab15d19f0db9bda3854cfe846d89849d547b2c5b lane_wake.py --lane Reviews --worker Reviews-1628 --side noema --claim exit 0 INJECTED review(PDF-PANEL-IMAGE-U6S1P1-noema-REG11-R) killed none resp-debt 5 oldest 20261216-2248
+DECIDE re-verify injected fallback fresh (third wake, stamp pending); worker does not stamp
+deliverable checks[0..4] verbatim exit 0/0/0/0/0 seam 0.050 inset 0.130 lettering 0 provenance sha full-match; plate sha256 6efa1ae07f86 identical 1618, viewed cold verdict YES
+SKIP minting; SKIP side:ravi; SKIP own-production; SKIP remote push (batcher rule, queued TLDR-1628)
+BLOCKED none; UNCLEAR none

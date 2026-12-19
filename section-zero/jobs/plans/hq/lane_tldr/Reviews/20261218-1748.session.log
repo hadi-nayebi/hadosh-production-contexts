@@ -1,0 +1,15 @@
+session_id: Reviews-1748
+2026-12-18T22:48Z wake scheduled; cooldown expired (until 1797632719 < now), batcher rule: local prepare only, no push
+sync.py exit 0 head d0caf090daae495de44967a0767711f5a55aefd3 rate core remaining 4897 todo 50 fetched text 50 exact sync-set present syncset local 7376/18224 partial named
+read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Reviews=reviewer; previous WAKEUP 20261218-1708 local prepared; git Reviews tail 20261217-2353 no resp for 1708 in git (resp-debt 5 escalation-only)
+lane_wake.py --lane Reviews --worker Reviews-1748 --side noema --claim exit 5 CRITIQUE pass1 PDF-PANEL-IMAGE-U6S1P1-ravi-REG12, 6 owed
+DECIDE do not record duplicate pass1: REG12 ravi already pass1 clean a1004-worker + pass1 flagged Reviews-1708
+cands enumeration exit 0: 6 owed = REG12 ravi/noema, REG13 ravi/noema (all own_passes=[] redo_of mint-stamped), APPLY-U6 ravi-R6 pass5, noema-R6 pass6 dead HELD
+diagnosis mint_critique.redo_created_at: history "minted" not "redo of" => t0 None => own_passes [] forever
+mint_critique audit REG13 pair exit 0 both CLAIMABLE p2 clean
+mint_critique selftest exit 1 before (partial-sync _later/PDF-SEG-CONTEXT.md no front matter)
+patch prepared: redo_created_at fallback earliest history stamp + 2 plants; plant on real instances exit 0 REG13 needed0 okTrue both, REG12 ravi needed2 noema needed3
+selftest after exit 1 identical pre-existing failure
+picker-after-fix exit 0 CLAIMED PDF-PANEL-IMAGE-U6S1P1-noema-REG13 locally; DECIDE builder work not Reviews reviewer lane, restored CLAIMABLE claimed_by/at cleared history claim line removed, claim not landed
+local tree mint_critique.py reverted to remote bytes; patched copy in prepared/plans/core/jobs/mint_critique.py for main batcher
+BLOCKED remote landing owner=main-batcher (batcher rule); WAKEUP+log+patch prepared locally manifest.json

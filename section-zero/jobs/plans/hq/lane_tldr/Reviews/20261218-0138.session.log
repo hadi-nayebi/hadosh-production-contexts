@@ -1,0 +1,8 @@
+session_id: reviews-0138-ab7e9215
+RUN sync.py exit 1 rate_limit core remaining 4847 then GET ref muse/sz-jobs 403 API rate limit exceeded user 22618520 2026-12-18T06:50:50Z hard stop no retry
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Reviews=reviewer max_claimed 1 at last synced head ab7e92157adf3db9379ea7f4145dedadad70d03f
+RUN read previous WAKEUP 20261218-0128 local prepared; resp missing; R10 ledger-held Forward-0127
+RUN SZ_HEAD_SHA=ab7e92157adf3db9379ea7f4145dedadad70d03f lane_wake.py --lane Reviews --worker Reviews-0138 --side noema --top 5 exit 0 NEXT OPS-LANE-WAKEUP-noema-R10 SKIPPED 52 critique / 57 ravi / 2 named-lane 161 WARN resp-debt debt=10 oldest 20261216-2248 running own none blocked own U11-R8 U8-R9 killed none
+DECIDE picked none honest: fresh head unverifiable under rate-limit hard stop and only candidate R10 ledger-held at 0128; stale claim risks duplicate
+BLOCKED GitHub 403 rate-limit; fresh sync and claim-commit impossible this wake
+SKIP mint; SKIP stamp/review (nothing picked); SKIP remote push (batcher rule, prepared locally for main)

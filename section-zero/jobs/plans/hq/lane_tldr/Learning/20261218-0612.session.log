@@ -1,0 +1,10 @@
+session_id: learning-0612-worker-aaa53b4d
+RUN sync.py head ed51cf86 quota remaining 4748 diff 7 fetch 7 exit 0
+RUN lane_wake.py --lane Learning --worker Learning-0612 --side noema --claim exit 0 CLAIMED PDF-RAISE10-U6-noema-R21 fallback builder
+RUN gh_batch.py claim push REFUSED lifecycle SUBMITTED->CLAIMED (pipeline race, noema-pipeline-next0475)
+DECIDE loser stops, re-sync head aaa53b4d, re-pick
+RUN lane_wake.py exit 5 CRITIQUE pass 3 PDF-FRESH-CHECK-U6-ravi-R12, 112 rounds owe
+RUN mint_critique.py audit --ids PDF-FRESH-CHECK-U6-ravi-R12 exit 0 p2 C1/C1e/C4/C51 flagged unchanged
+DECIDE pass 3 not re-recorded: ENG-critique-17441315 still queued depth 57, instance pass1+pass2 only
+SKIP minting (stars before backlog, lane never mints)
+SKIP audio/inbox/team/HQ (worker layer only, BATCHER RULE local prepare)

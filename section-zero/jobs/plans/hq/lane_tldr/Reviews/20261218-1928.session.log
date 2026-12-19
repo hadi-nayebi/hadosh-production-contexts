@@ -1,0 +1,8 @@
+session_id: reviews-1928-a2fb7f28
+RUN sync.py (diff-first from reviews-1738 base) exit 0 head a2fb7f2893b1df998acf4a4951c3066b30f5d820 rate remaining 5000 fetch 49 deferred 35 plans/plan absent named
+RUN lane_wake.py --lane Reviews --worker Reviews-1928 --side noema --claim (SZ_HEAD_SHA exported) exit 5 CRITIQUE PDF-APPLY-U6-ravi-R6 pass 6; REVIEW-DEADLINE stamps RD-Reviews-00303721 local; resp-debt=10 oldest 20261217-1218 escalation-only
+RUN mint_critique.py audit --ids PDF-APPLY-U6-ravi-R6 exit 0 HELD p5 C1x2/C2/C4/C32/C38/C43
+DECIDE C1x2 local-only (both in remote tree, pins match); real blockers C2 dead deps + R10 INVALIDATED re-pin target + standards pin stale 51d0bd7672ca vs tree 02ed877b55a3, verified vs tree.json
+RUN jobs.py critique PDF-APPLY-U6-ravi-R6 --pass 6 --by Reviews --side noema --verdict flagged --no-commit exit 0; diff = critique entry only
+BLOCKED commit/push owner=main-batcher per batcher rule; prepared locally with manifest, commit: queued TLDR-1928
+SKIP minting (lead-only UNIT-PDF queue entries left), side:ravi pick, own-production review

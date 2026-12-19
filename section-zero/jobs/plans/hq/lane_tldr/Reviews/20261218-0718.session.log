@@ -1,0 +1,9 @@
+session_id: reviews-0718-89af060a
+sync head 89af060a529966ccb61d5604cfaac8e3a9368355 rate remaining 4994 exit 0; diff-first targeted fetch batches 49/11/16/1
+read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Reviews=reviewer exit 0
+read previous WAKEUP 20261217-2353, resp missing, resp-debt noted DECIDE escalation-only pick proceeds
+SZ_HEAD_SHA=89af060a529966ccb61d5604cfaac8e3a9368355 lane_wake.py --lane Reviews --worker Reviews-0718 --side noema --claim exit 0 INJECTED review PDF-LEGIBILITY-U7-ravi-R40
+deliverable checks verbatim 6/6 exit 0 (checklist pdf_binding render_width render_set font_binding hq_note)
+sampled renders P1 P3 P6 P9 P12 at width 400, 0/5 wrong, partner noema-R40 agrees 12/12
+DECIDE PASS recommended, worker does not stamp
+SKIP push/card (main batcher only); SKIP mint/stamp/star

@@ -1,0 +1,6 @@
+session_id: fwd2148-20261218-picked-none-drained
+RUN sync.py exit 0 quota 4856/5000 head 19375a306f32d69dc8a0b9474377f4a32a61c309 compare vs 2145 head 8d9027b8ff2d ahead 4, 21 files; tree 53455 truncated False sync-set present; Forward wakes 270 unclosed 80 newest landed 2133
+RUN fetch.py exit 0 PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R lifecycle DONE side noema maker Forward-2118; UNIT-PDF-U10-ravi-R5 lifecycle PENDING side ravi
+DECIDE picked none: only instance diffs are 1 DONE noema + 1 PENDING side:ravi, 2142 census 0 CLAIMABLE unchanged; no claim-commit owed, nothing minted (leads mint, lane picks)
+DECIDE batcher rule: prepare locally only, commit queued TLDR-2148 for main-batcher; no remote write, no approval card
+BLOCKED 0 UNCLEAR 0 SKIP 0

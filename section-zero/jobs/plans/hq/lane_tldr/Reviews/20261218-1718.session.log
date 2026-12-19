@@ -1,0 +1,9 @@
+session_id: reviews-1718-85c15c57
+RUN cooldown check: gh-cooldown until 1797632719 (17:25 EST), no GitHub requests during cooldown
+RUN sync.py exit 0 head 85c15c5714e4 rate remaining 4704 fetch-gate 49/122 deferred 73
+RUN lane_wake --lane Reviews --worker Reviews-1718 --side noema --claim exit 5 CRITIQUE PDF-PANEL-IMAGE-U6S1P1-noema-REG12 pass 1
+RUN mint_critique audit REG12 exit 0 C1 x3 local-missing; tree check all 3 present remote
+DECIDE verdict flagged: stale HELD on existing inputs, pair identical, v13 current
+RUN jobs.py critique REG12 --pass 1 --by Reviews --side noema --verdict flagged --no-commit exit 0
+BLOCKED remote landing owner=main-batcher per batcher rule; prepared locally with manifest
+SKIP mint-on-empty UNIT-PDF lead-only entries; SKIP side:ravi instances

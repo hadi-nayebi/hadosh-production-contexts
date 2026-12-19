@@ -1,0 +1,10 @@
+session_id: fwd0413-218158aeb99d4f5f9ca20e2a4b16a3ff
+lane: Forward side: noema worker: Forward-0413 scheduled: 2026-12-17 04:09 EST
+sync.py (own API fetch, text only) exit 0: head 7375750ba6006a2f1fde0619ff6144651f2cbad6, 25 files fetched, sync-set missing none, fetch_gate 25<50
+targeted fetch OPS-LANE-WAKEUP.md exit 0: v15; OPS-LANE-RESPOND v15; OPS-LANE-TLDR v12 legacy; lanes.noema.yaml Forward builder max_claimed 1
+tree recompute exit 0: Forward pairs 179, unclosed 3 xreview (20261216-0418/0421/0424-xreview-noema); previous 20261217-0333 pair closed accept
+BLOCKED: execution-risk check flagged synced repo content; lane_wake.py/jobs.py not executed, no blind claim; code search CLAIMABLE/CLAIMED 0 = unverified, not empty
+DECIDE: picked none MINIMAL WAKEUP via gh_batch/API fallback with readback; resp-debt escalation-only
+SKIP: minting (lane never mints), side:ravi, resp writing (agent layer), voice note (agent layer)
+shape check (own validator, WAKEUP v15 deliverable shape): see commit step
+gh_batch commit exit 3 pace guard refused x3 (199/200 rolling hour); WAKEUP+log unlanded, queued TLDR-0413

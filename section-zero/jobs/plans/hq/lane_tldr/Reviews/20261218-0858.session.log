@@ -1,0 +1,11 @@
+session_id: reviews-0858-5dff5571
+RUN sync.py head 5dff5571 rate core 4777 graphql 4905 todo 25 fetched 25 exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Reviews=reviewer
+RUN read previous landed WAKEUP 20261217-2353 resp missing; local 0848 prepared
+RUN lane_wake.py --lane Reviews --worker Reviews-0858 --side noema --claim exit 0 INJECTED review PDF-LEGIBILITY-U7-ravi-R45
+DECIDE cross-review fallback do-not-claim; resp-debt escalation-only not blocking
+RUN fetch_sources.py 6 files blob-sha verified exit 0
+RUN jobs.py run-checks PDF-LEGIBILITY-U7-ravi-R45 --live exit 0 CHECKS GREEN 6/6
+RUN sample5 sha256/panels/caption/font/renders 0 wrong; Tf sizes 12/13/22; render-2 cold read legible
+DECIDE verdict PASS recommended; worker does not stamp
+SKIP own-side SUBMITTED instances (cross-review is other side) and critique-gated REG1

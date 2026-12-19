@@ -1,0 +1,12 @@
+session_id: fwd2203-251ae520a4514490bcf0ed9e380b55b3
+RUN sync fresh head eb1b18bebc12 via gh_push call/R tree fetch exit 0; sync set verified in tree, zero unclosed Forward pairs, 2200 TLDR+resp landed
+RUN diff-first sync from Execute-2137 base: fetch 45 then 21 (<50) to head 4d6bcbf78266 exit 0 after one transient IncompleteRead rerun; sync set verified locally
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v13 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN lane_wake.py --lane Forward --worker Forward-2203 --side noema --claim SZ_HEAD_SHA=4d6bcbf782667dde1e48939324180dbe71761d1b exit 0, only ravi cross-review fallback PDF-PANEL-IMAGE-u5p7-P4-ravi-R2 do-not-claim
+DECIDE picked none per contract; ravi cross-review fallback not taken, routed to leads
+RUN independent job_instances census: CLAIMABLE total 0, side:noema builder 0 exit 0
+RUN recheck fresh head a290b6ff4e57 exit 0; no new CLAIMABLE builder, OPS-LANE-TLDR v12 landed mid-wake, RESPOND v13
+DECIDE seal MINIMAL picked-none TLDR + session log in one gh_batch commit, read back byte-identical
+BLOCKED gh_batch pace guard refused 198 writes/hr +3 >200 cap wait ~536s exit 3; queued locally, agent lands byte-identical first, no retry-loop
+SKIP minting (lane never mints); SKIP side:ravi and reviewer-lane instances
+RUN OPS-LANE-TLDR v12 deliverable check on 20261216-2203.md exit 0 (recorded after run)

@@ -1,0 +1,11 @@
+session_id: reviews-0458-9ac8fb99
+RUN sync.py exit 0 head 9ac8fb99e213dc3b62f7984af9e5e22eaf9fa8e8 rate remaining 4787 todo 22 fetched 22
+DECIDE previous WAKEUP 20261217-2353 resp missing, resp-debt escalation-only, missing resp no longer blocks claim (pickup fix)
+RUN lane_wake.py --lane Reviews --worker Reviews-0458 --side noema --claim exit 5 CRITIQUE JOB PDF-FRESH-CHECK-U11-ravi-R8 pass 5; kill-scan killed 3 own-side past kill_at
+RUN mint_critique.py audit --ids PDF-FRESH-CHECK-U11-ravi-R8 exit 0 findings C1/C1e/C9/C51
+RUN tree check: unit-11.pdf + convention skill present at head; STANDARDS.draft.json sha256 183d4a33 != pin cd3798bd
+RUN pdf_fresh_check.py blind verbatim exit 1 video_json hash mismatch
+DECIDE verdict flagged: stale standards pin + v12<v13 + no skill pin + chain_makers flag unaddressed; clean would flip PENDING into known blind refusal
+RUN jobs.py critique PDF-FRESH-CHECK-U11-ravi-R8 --pass 5 --by Reviews --side noema --verdict flagged exit 0
+BLOCKED full sync set not local 6914/17197 named in findings; resp-debt debt=10 owner Reviews agent/main
+SKIP minting (leads mint), side:ravi picks, own-production review, review stamping (responder)

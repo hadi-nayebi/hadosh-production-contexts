@@ -1,0 +1,7 @@
+session_id: Reviews-1638
+sync.py exit 0 head 44089dea17f06c3838d006141a172f368d4e3c3d rate remaining 4853 fetched 15
+lane_wake.py --lane Reviews --worker Reviews-1638 --side noema --claim exit 5 CRITIQUE REG12 pass1, resp-debt 5 escalation
+mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S1P1-noema-REG12 exit 0 p2 clean
+DECIDE diff REG11-R vs REG12 objective identical but round name/paths/pins; REG11 DONE yes both sides
+jobs.py critique --pass 2 exit refused pass1 owed; --pass 1 --verdict flagged --no-commit exit 0 recorded
+DECIDE prepare locally only, main batcher pushes (batcher rule)

@@ -1,0 +1,11 @@
+session_id: exec1752-redofix
+RUN sync.py exit 0 head 046e65223273057cdcd1ecca0e52e52dacd1c69b quota 4891/5000 sync-set 5/5 TLDR v12 RESPOND v16
+RUN read previous Execute 1745 WAKEUP exit 0 (APPLY R6 pass5 flagged, action1 = redo_created_at fix)
+RUN lane_wake.py --lane Execute --worker Execute-1752 --side noema --claim exit 5 critique fallback REG13 pass1, resp-debt 23
+RUN critique_cands enumeration exit 0: 3 owed, all REG12/REG13 redo-loop, own_passes [] redo_created_at None
+DECIDE do not re-record invisible pass1 (1737/1745 already flagged loop); prepare engine fix locally for main batcher per pickup/batcher rule
+RUN edit mint_critique.py redo_created_at fallback + 2 REG13 plants, py_compile exit 0
+RUN plants 4/4 PASS; live REG13 pair critique_ok True needed 0; REG12 needed 3
+RUN mint_critique selftest exit 1 pre-existing on unedited copy (sparse-sync _later file), named in findings
+RUN critique_cands after fix = [] exit 0
+SKIP remote push: engine code is main-batcher only; WAKEUP+log+fix in manifest.json queued TLDR-1752

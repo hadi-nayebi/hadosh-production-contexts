@@ -1,0 +1,11 @@
+session_id: reviews-1158-0e844cc7
+RUN sync.py head 0e844cc7b4565d3fc49ef9751baa2f340ee588fc rate remaining 4746 todo 21 exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v16 lanes.noema.yaml Reviews=reviewer previous 20261217-2353 exit 0
+RUN lane_wake.py --lane Reviews --worker Reviews-1158 --side noema --top 5 exit 5 CRITIQUE OPS-LANE-WAKEUP-ravi-R13 pass1 resp-debt debt=5 killed PDF-RAISE10-U8-noema-R26
+DECIDE critique not claim; missing resp escalation-only per pickup fix
+RUN mint_critique.py audit OPS-LANE-WAKEUP-ravi-R13 exit 0 C1s/C51 skill drift
+RUN mint_critique.py audit OPS-LANE-WAKEUP-noema-R13 exit 0 same drift pair identical inputs
+DECIDE verdict flagged cannot run as pinned lead re-pin both copies
+RUN jobs.py critique OPS-LANE-WAKEUP-ravi-R13 --pass 1 --by Reviews --side noema --verdict flagged --no-commit exit 0
+BLOCKED remote landing owner=main-batcher per batcher rule; prepared locally manifest only
+SKIP minting (leads mint) SKIP side:ravi claim SKIP own-production review

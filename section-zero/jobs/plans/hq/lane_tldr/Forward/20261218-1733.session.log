@@ -1,0 +1,12 @@
+session_id: fwd1733-20261218-picked-none
+RUN sync.py targeted diff-first vs 8b6e9cc709b7ec165616b4263b15e950ab6b413d exit 0 head 5e60d0debdea4b0b02297f720b38d7183a6e8a54 quota remaining 4952 ahead 4/60
+RUN contracts OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN PIPELINE claimable 0 noema-builder 0 queued 11 stars 55/505; r-2302 stars 56 verified claimable 0/0 exit 0
+RUN instance diffs REG12 noema HELD held_on PDF-SEG-DRAFT-U6S1-ravi-PROD/draft.json, ravi REG12 fetch 404 deleted exit 0
+DECIDE picked none: no CLAIMABLE side:noema builder; HELD/PENDING not pickable, side:ravi never, competition direct delivery machinery off
+DECIDE batcher rule: prepare locally only, commit queued TLDR-1733, owner=main-batcher; no remote write, no approval card
+RUN queued manifests 1645/1648/1654/1706/1709/1712/1727 verify files+shape+sha256 exit 0; 1727 at head fetch 404 unlanded
+RUN resp probes 1727/1712/1639 all 404 exit 0; resp-debt 33 landed + 8 queued = 41
+SKIP claim/seal: nothing claimable, picker claim would be incoherent; lane_wake.py not run against partial targeted sync (PIPELINE+diff picker-equivalent evidence claimable 0)
+BLOCKED none
+UNCLEAR none

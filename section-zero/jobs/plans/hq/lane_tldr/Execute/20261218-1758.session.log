@@ -1,0 +1,10 @@
+session_id: exec1758-redofix3
+RUN sync.py exit 0 head 93e5043b503f9474566d106441281f3f46568637 quota 4851/5000 sync-set 5/5 TLDR v12 RESPOND v16
+RUN lane_wake --lane Execute --worker Execute-1758 --side noema --claim exit 5 critique fallback REG13-ravi pass1 resp-debt 23
+DECIDE both critique cands are redo-loops (enumerated critique_cands=2); re-recording pass1 invisible, fix is the work
+RUN diff fresh mint_critique.py vs 1755 fix exit 0 diff=fix hunks only, upstream unchanged, fix not landed
+RUN apply fix locally; critique_needed(REG13-ravi)=0 critique_ok=True own [(1,clean),(2,clean)] exit 0
+RUN lane_wake no-claim with fix exit 4 NONE claimable, no critique fallback, REG13-ravi skipped side-only
+RUN mint_critique selftest exit 1 sparse-sync _later/PDF-SEG-CONTEXT.md no front matter (pre-existing, in remote tree)
+SKIP REG13-noema CLAIMED Forward-1751, never duplicate-claim
+DECIDE queue manifest for main batcher (engine code not lane-landable under pickup fix); supersedes 1755

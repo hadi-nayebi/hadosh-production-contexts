@@ -1,0 +1,8 @@
+session_id: reviews-0528-67e40c1e
+RUN sync.py exit 0 head 67e40c1e20f022f4558f7e4a274d31feebf85279 rate remaining 4937 todo 15 fetched 15 syncset 6930/17232 exact files present
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Reviews=reviewer previous landed 20261217-2353 + local 0508 wake
+RUN SZ_HEAD_SHA=67e40c1e lane_wake.py --lane Reviews --worker Reviews-0528 --side noema --claim exit 4 NONE claimable CLAIM REFUSED OPS-LANE-RESPOND-noema-R7-R ledger Reviews-0508 14m ago, SKIPPED 52 critique 55 ravi 2 named-lane 1 own-submitted, WARN 161
+RUN kill-scan killed PDF-PANEL-IMAGE-U7S2P3-noema-REG1 locally past kill_at, copied to prepared/ for main batcher
+DECIDE picked none honest: duplicate claim refused, no other eligible reviewer; 0508 BLOCKED unlanded is the blocker, owner=main-batcher
+BLOCKED R7-R seal from 0508 not landed at head; resp-debt debt=10 oldest 20261216-2248
+SKIP no mint, no stamp, no push, no approval card per batcher rule

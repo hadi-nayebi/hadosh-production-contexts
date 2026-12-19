@@ -1,0 +1,8 @@
+session_id: Reviews-2148
+RUN sync.py exit 0 head 19375a306f32d69dc8a0b9474377f4a32a61c309 rate4855 fetch49 deferred15
+RUN lane_wake.py --lane Reviews --worker Reviews-2148 --side noema --claim exit 5 critique owed pass2 UNIT-PDF-U10-ravi-R5
+RUN mint_critique.py audit --ids UNIT-PDF-U10-ravi-R5 exit 0 C3+C62
+RUN pins/deps/census python exit 0 pins exact deps DONE SUBMITTED=1 CLAIMABLE=0 REG13 DONE
+RUN jobs.py critique UNIT-PDF-U10-ravi-R5 --pass 2 --by Reviews --side noema --verdict flagged exit 0
+DECIDE flagged not pair-mint: Hadi stop-builds n-3038/n-3039; owner invalidate/park or v13 C62 fix
+SKIP mint/claim/push per batcher rule, prepared locally for main

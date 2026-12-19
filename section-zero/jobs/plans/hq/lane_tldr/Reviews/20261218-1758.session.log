@@ -1,0 +1,11 @@
+session_id: Reviews-1758
+2026-12-18T22:58Z wake scheduled; batcher rule: local prepare only, no push
+sync.py exit 0 head 6399e24df4b80f9f9276b3951a9d03a4ec0801ef rate core remaining 4859 todo 9 fetched text 9 exact sync-set present syncset local 7378/18232 partial named
+read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Reviews=reviewer; previous WAKEUP 20261218-1748 local prepared; n-3002 (queued REG13 stamps do-not-land, U6 v4 cold 64) + r-2309 read; git Reviews tail 20261217-2353 resp-debt 5 escalation-only
+REG13 noema CLAIMED Forward-1751 22:56Z at fresh head — builder consumed pair
+lane_wake.py --lane Reviews --worker Reviews-1758 --side noema --claim exit 5 CRITIQUE pass1 PDF-PANEL-IMAGE-U6S1P1-ravi-REG12, 5 owed
+DECIDE do not record duplicate pass1: REG12 ravi already pass1 clean a1004-worker + pass1 flagged Reviews-1708
+mint_critique audit REG12 ravi exit 0 PENDING p2 clean
+plant exit 0 patched-vs-current 6 instances: REG13 pair fix_needed 0 ok True, REG12 ravi 2 noema 3, APPLY-U6 R6 pair 6/6; current code needed 1 on all REG12/REG13 (loop)
+patch diff vs fresh head 32 lines = only 1748 hunks, applies clean, still unlanded; copied identical patched mint_critique.py into prepared for main batcher dedupe-land-once
+BLOCKED remote landing owner=main-batcher (batcher rule); WAKEUP+log+patch prepared locally manifest.json

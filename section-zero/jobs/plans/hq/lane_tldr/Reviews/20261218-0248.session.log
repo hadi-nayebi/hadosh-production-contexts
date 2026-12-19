@@ -1,0 +1,6 @@
+session_id: reviews-0248-6dbef8ea
+RUN read previous WAKEUP 20261218-0238 exit 0
+RUN sync.py (rate_limit + ref GET) exit 1 — 403 API rate limit exceeded 07:50:22 UTC request D774:171318:1429139:3A21EBE:6B24E5BE, core remaining 4896
+BLOCKED fresh-head sync impossible; hard stop, no retry, no stale claim
+DECIDE picked none, MINIMAL WAKEUP prepared locally for main batcher
+SKIP claim/seal/review (no fresh head) · SKIP mint (lanes never mint) · SKIP remote push (batcher rule, owner=main-batcher)

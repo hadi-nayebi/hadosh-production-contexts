@@ -1,0 +1,10 @@
+session_id: learning-0207-worker-a9c8d08b
+RUN read SKILL.md multi_agent_video_studio + custom.github-actions CONNECTOR.md exit 0
+RUN sync.py targeted diff-first (BASE learning-20261218-0207, REPO learning-20261218-0137/repo) exit 10: GET ref muse/sz-jobs HTTP 403 API rate limit exceeded 2026-12-18 07:11:42 UTC
+BLOCKED fresh-head sync/claim/push: 403 rate limit = hard stop, no retry through another route, no gh_batch, no approval card
+DECIDE work from last synced head a9c8d08b049c3758e9b2017d8d10f6c983ac3804 (0147 sync.log named sync-set 25/25 sha-ok); types OPS-LANE-TLDR v12, OPS-LANE-RESPOND v15, lanes.noema.yaml Learning=condenser
+RUN read previous Learning 20261218-0137 WAKEUP + 0147 lane_wake.log/claim-manifest exit 0: resp missing named not blocking; 0147 local claim OPS-LANE-RESPOND-noema-R14-R2 kill_at 2026-12-18T07:20:30Z unlanded at a9c8d08b
+SKIP lane_wake --claim: fresh head unavailable (403) and claim-commit cannot land; claiming locally would duplicate 0147 pattern
+RUN audit.py condenser/resp-debt audit at a9c8d08b exit 0: 0 condenser/1168, 51 CLAIMABLE none condenser, TLDR 82 resp 78 unpaired 1257+1411+0027+0137
+DECIDE picked none + bounded audit unit; WAKEUP/session prepared locally for main-batcher, commit queued TLDR-0207
+SKIP mint/audio/inbox/team/HQ/dashboard: worker layer, batcher rule

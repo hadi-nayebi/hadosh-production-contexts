@@ -1,0 +1,6 @@
+session_id: reviews-0218-6dbef8ea
+RUN read previous WAKEUP 20261218-0208 + 0158/0148 exit 0
+RUN python3 ~/workspace/reviews-20261218-0218/sync.py exit 1 (403 rate limit on ref fetch 07:20:55 UTC, core remaining 5000)
+DECIDE hard stop, no retry, no stale-head claim
+BLOCKED GitHub secondary rate limit fourth recurrence, owner=main-batcher for queued TLDR-0218 batch
+SKIP claim/seal/review (no fresh head), minting (lane never mints), remote push (batcher rule)

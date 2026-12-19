@@ -1,0 +1,13 @@
+session_id: reviews-1028-99a57301
+RUN sync.py diff-first targeted fetch exit 0 head 99a57301d081bc412390b092be6aab5581c66eac rate remaining 4934 todo 10 fetched 10 exact sync files present full sync set 7123/17652 named
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous WAKEUP 20261217-2353 + local 1024 manifest/WAKEUP exit 0
+RUN read r-2231 + n-2902 exit 0
+DECIDE batcher rule governs: prepare locally only, queued TLDR-1028, no push/card; missing resp escalation-only
+RUN lane_wake.py --lane Reviews --worker Reviews-1028 --side noema --claim SZ_HEAD_SHA=99a57301 exit 5 critique pass5 assigned R49-R resp-debt debt=5 oldest 20261216-2248
+RUN mint_critique.py audit x5 exit 0 each (R49-R HELD p4 C65 x4, ravi-R49 SUBMITTED clean, RAISE10-U10 R24 pair HELD C1, STAMP80 HELD)
+RUN tree.json source-existence check exit 0 RAISE10/STAMP80 C1 sources present remotely = sync artifact
+RUN grep CLAIMABLE instances exit 0 count 0
+DECIDE pass5 flagged via engine only, note carries C65 verification + 1024-conflict + r-2231 ownership
+RUN jobs.py critique PDF-FRESH-CHECK-U6-noema-R49-R --pass 5 --by Reviews --side noema --verdict flagged exit 0 ENG-critique-15464970 queued locally
+SKIP claim/seal/review stamp: no CLAIMABLE reviewer instance, critique is no-claim per picker

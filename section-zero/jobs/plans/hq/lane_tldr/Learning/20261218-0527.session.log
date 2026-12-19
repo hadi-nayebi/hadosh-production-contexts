@@ -1,0 +1,11 @@
+session_id: learning-0527-worker-67e40c1e
+RUN sync.py targeted diff-first exit 0 head 67e40c1e20f022f4558f7e4a274d31feebf85279 quota remaining 4937 fetch 5 deferred 0
+RUN lane_wake.py --lane Learning --worker Learning-0527 --side noema --claim exit 4 NONE claimable, OPS-LANE-RESPOND-noema-R7-R claimed by Reviews-0508 14m ago, resp-debt 3 oldest 20261217-1257, killed now PDF-PANEL-IMAGE-U7S2P3-noema-REG1
+DECIDE exit 4 in fresh code = candidates refused/skipped, not standards-missing; picked none, run bounded audit unit
+RUN recurrence audit exit 0: head Learning TLDRs end 20261217-1247, zero 20261218 Learning files in head tree, 0427/0457/0507 prepared-local unlanded, resp-debt unchanged 4 wakes, PDF-LEGIBILITY-U9-ravi-R20 absent from head tree, kill history 10:35:09Z vs 0507 10:22:38Z same kill_at, status draft-for-review
+DECIDE gate-or-park: main-batcher lands queued Learning wakes same cycle or picker reads queued keys; kill-scan idempotent per kill_at
+BLOCKED no condenser instance claimable; phantom cap holder + Reviews holding sole candidate starve Learning fourth wake
+SKIP claim/seal direct push: nothing claimed; kill flip prepared for main-batcher per batcher rule
+SKIP audio/inbox/team/HQ post: worker layer only
+DECIDE WAKEUP shape [LANE TLDR] per fresh OPS-LANE-TLDR v12 deliverable-1 check over cron WAKEUP wording
+RUN deliverable-1 check verbatim on prepared WAKEUP (see checks line)

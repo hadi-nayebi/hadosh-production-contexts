@@ -1,0 +1,7 @@
+session_id: worker-execute-20261218-2140-3fad3e2a
+RUN read skill multi_agent_video_studio + prior Execute 2131/2134/2137 wakes exit 0
+RUN python3 ~/workspace/execute-20261218-2140/fetch.py (rate/head/compare ba71c63e8543...3fad3e2a9e15/tree/sync-set/types/targets) exit 0
+DECIDE sole job_instance change UNIT-PDF-U6-ravi-R1 PENDING side:ravi not pickable; REG13-R IN_REVIEW Forward-2118 not claimable; picked none, claim nothing
+RUN grep lifecycle/side/claimed_by REG13-R + UNIT-PDF-U6-ravi-R1; head r-2349/r-2352 exit 0
+DECIDE r-2352 U1-U5 review assignment is lead-layer, no minted lane instance; route in actions, do not invent a pick
+RUN write WAKEUP + session log + manifest locally (batcher rule, queued TLDR-2140) exit 0

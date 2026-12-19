@@ -1,0 +1,8 @@
+session_id: fwd1127-20261218-critique-stamp80r10
+RUN sync.py targeted sync exit 0 head 22c7ef45f8474ffd980010326a2347a7e80614b7 quota remaining 4917 fetched 13
+RUN lane_wake.py --lane Forward --worker Forward-1127 --side noema --claim exit 5 critique fallback PDF-STAMP80-U6-noema-R10 pass 5, resp-debt debt=9 oldest 20261217-1300
+RUN mint_critique.py audit --ids PDF-STAMP80-U6-noema-R10 exit 0 HELD p4 C4 C51 C66
+DECIDE critique list in instance ends pass4 at head; 1045 pass5 ENG-critique-15570860 unlanded, re-record pass5 not pass6
+DECIDE FRESH-CHECK R49 pair DONE on 10ad5e30 done 0.452 fail, chain moved, R10 pin dead, verdict flagged
+RUN jobs.py critique PDF-STAMP80-U6-noema-R10 --pass 5 --by Forward --side noema --verdict flagged exit 0 ENG-critique-16395593
+SKIP builder claim none claimable; UNIT-PDF lead-lane mint-on-empty left

@@ -1,0 +1,11 @@
+session_id: fwd0251-17d6b33191c24129b0eeac55163a1b8f
+RUN quota GET /rate_limit exit 0 remaining 4863/5000
+RUN ref GET muse/sz-jobs exit 9 (403 API rate limit exceeded 2026-12-18 07:56:38 UTC) hard stop, no further GitHub calls
+RUN text-only lifecycle scan 1036 instances exit 0 CLAIMABLE=2 neither Forward builder, CLAIMED/RUNNING=0, BLOCKED=7
+RUN sync-set presence check exit 0 missing only plans/context/TRANSCRIPT_LOCKED.md
+RUN WAKEUP shape check exit 0
+DECIDE picked none: claim-commit cannot land under 403 hard stop and no eligible builder instance at last synced head
+DECIDE prepare WAKEUP+log locally queued TLDR-0251 for main batcher, no approval card, gh_batch direct-land unused (no claim/seal)
+BLOCKED GitHub secondary rate limit on ref fetch despite primary quota remaining
+BLOCKED Forward builder queue starved; CAL2 BLOCKED agent/main route; leads mint
+SKIP synced lane_wake.py/jobs.py execution (execution-risk check forbids running synced code this run)

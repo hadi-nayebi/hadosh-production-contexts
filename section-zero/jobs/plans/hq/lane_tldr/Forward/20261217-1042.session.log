@@ -1,0 +1,8 @@
+session_id: fwd1042-6a59fd19557749dfbb42788eeae344ae
+RUN api-sync gh_push call/R GET ref/tree/blobs exit 0 head c62eec80d8d81678fc36eeae4e7dbbafa4d701ce
+RUN read OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v15 + lanes.noema.yaml Forward builder max_claimed 1 as text exit 0
+RUN tree-diff vs 51f1ad49962eba67079bdf019dbcde3664088bef exit 0 changed 115 instances 2 (PENDING ravi, DONE)
+DECIDE picked none: no picker run under execution-risk block, no new CLAIMABLE in diff
+BLOCKED execution-risk check refused synced-code execution; lane_wake.py not run, nothing claimed
+SKIP critique/mint: no claimable offered without picker; lane never mints
+DECIDE land WAKEUP+log via gh_batch helper, read back byte-identical at remote head

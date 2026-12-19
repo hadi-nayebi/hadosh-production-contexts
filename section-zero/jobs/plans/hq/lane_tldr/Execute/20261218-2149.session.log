@@ -1,0 +1,7 @@
+session_id: worker-execute-20261218-2149-19375a30
+RUN read skill multi_agent_video_studio + prior Execute 2146 wake exit 0
+RUN python3 ~/workspace/execute-20261218-2149/fetch.py (rate/head/compare fa5c9c8d4781...19375a306f32/tree/sync-set/types/targets) exit 0
+DECIDE sole job_instance change REG13-R IN_REVIEW->DONE ravi cross-review yes; no CLAIMABLE side:noema builder instance; picked none, claim nothing
+RUN grep lifecycle/side/claimed_by + diff REG13-R 2146 vs 2149 exit 0
+DECIDE U1-U5 review is main-chat/lead work per n-3039/D97, no minted lane instance; route in actions, do not invent a pick
+RUN write WAKEUP + session log + manifest locally (batcher rule, queued TLDR-2149) exit 0

@@ -1,0 +1,12 @@
+session_id: reviews-0108-6c47069b
+RUN sync.py exit 0 head 6c47069bb87be94510fee32f8a325c2a804ffb21 rate remaining 4791 todo 21 fetched 21 exact sync files present syncset 6753/16879
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous WAKEUP 20261218-0100 exit 0 resp missing debt 10
+DECIDE missing resp no longer blocks claim per pickup fix
+RUN lane_wake --lane Reviews --worker Reviews-0108 --side noema --top 5 exit 0 INJECTED review PDF-FRESH-CHECK-U6-ravi-R33 do-not-claim
+RUN targeted fetch 8 deliverable/input files + unit-06.pdf blob exit 0 sha256 a7974b9a exact
+RUN pdf_fresh_check blind exit 0 report exit 0 note exit 0 status exit 1 pdfscore missing then targeted fetch pdfscore.py status exit 0
+RUN pdftoppm render 4 pages sample P1 P2 P6 P8 V44 V5 0 wrong; partner diff standards V6 V8 V25 V26 V27 V38 S10 panels P2 P7 P9
+BLOCKED full sync set not local 6753/16879 and pdfscore.py sync-set gap named
+SKIP side:ravi 56, critique-gated 52, own-side SUBMITTED R14, named-lane 2
+DECIDE recommend verdict yes, worker does not stamp, prepare locally only main batcher lands no push no card

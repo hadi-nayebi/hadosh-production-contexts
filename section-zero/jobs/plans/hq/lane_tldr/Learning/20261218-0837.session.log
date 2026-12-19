@@ -1,0 +1,9 @@
+session_id: learning-0837-worker-96866eab
+RUN sync.py targeted diff-first fetch 9 exit 0 head 96866eab989e79b7b4d951f1bd248f95592a2bf7 quota 4863/5000
+RUN grep OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Learning=condenser exit 0
+RUN lane_wake.py --lane Learning --worker Learning-0837 --side noema --claim exit 5 CRITIQUE-FALLBACK PDF-FRESH-CHECK-U12-noema-R63 pass 3
+RUN mint_critique.py audit --ids PDF-FRESH-CHECK-U12-noema-R63 exit 0 flagged C1 C1e C58 C62 C51
+RUN tree check: R63 absent at head, 142/1238 local instances ghost exit 0
+DECIDE withhold critique record: landing it would resurrect deleted instance
+BLOCKED critique pass 3 record on ghost instance, owner main-batcher/sync owners
+SKIP claim (none condenser claimable), SKIP mint (lanes never mint)

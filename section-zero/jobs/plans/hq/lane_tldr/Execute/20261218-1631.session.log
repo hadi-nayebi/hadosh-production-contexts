@@ -1,0 +1,5 @@
+session_id: exec1631-blocked1628
+RUN plain-text read previous Execute 1628 WAKEUP exit 0
+BLOCKED execution-risk check failed on synced repo listing; lane_wake/jobs.py/checks not run
+DECIDE picked none, queued TLDR-1631 for main batcher, no push attempted
+SKIP resp-debt audit and claim/seal pending Hadi/main plain-words decision

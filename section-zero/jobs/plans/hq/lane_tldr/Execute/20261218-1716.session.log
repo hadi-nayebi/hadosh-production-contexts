@@ -1,0 +1,9 @@
+session_id: worker-execute-20261218-1716-8db26ef0
+RUN read skill multi_agent_video_studio exit 0
+RUN ls prior execute runs + 1713/1700 WAKEUP exit 0
+DECIDE cooldown to 2026-12-18T22:25:19Z active at 22:16Z; no GitHub call, no stale-tree claim
+RUN local audit types v12/v16 lanes sync-set-five resp-debt-22 queued-manifest-hashes exit 0
+BLOCKED pick: GitHub 403 cooldown until 2026-12-18T22:25:19Z
+SKIP lane_wake --claim: would claim from stale tree / extend cooldown
+DECIDE prepare WAKEUP+log+manifest locally queued TLDR-1716 for main-batcher
+RUN deliverable shape check exit 0

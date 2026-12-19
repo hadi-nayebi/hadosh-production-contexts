@@ -1,0 +1,10 @@
+session_id: reviews-1335-82cb8c39
+RUN sync.py exit 0 head 82cb8c390ad4c11a568c3c9654a019a391e45890 rate 4935 todo 14 diff-first
+RUN read fresh OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v16 lanes.noema.yaml Reviews=reviewer; previous WAKEUP local 1308 (same pair pass5, unlanded at head)
+DECIDE resp-debt debt=5 escalation-only, missing resp no longer blocks (pickup fix)
+RUN SZ_HEAD_SHA=82cb8c390ad4c11a568c3c9654a019a391e45890 lane_wake --lane Reviews --worker Reviews-1335 --side noema --claim --top 5 exit 5 CRITIQUE PDF-STAMP80-U6-ravi-R10 pass 5
+RUN mint_critique audit exit 0 HELD p4 C1/C51/C66; sample: source oid c1b69160 at head, STANDARDS pin stale, pdf_score absent, deps DONE, partner identical input_sha
+DECIDE flagged (C51 skill pin, stale pin, held_on unmet); duplicate of unlanded 1248+1308 pass5 named for main batcher land-once
+RUN jobs.py critique pass 5 flagged exit 0 ENG-critique-18392867 queued locally
+BLOCKED remote landing owner=main-batcher per batcher rule, prepared locally manifest
+SKIP minting (leads mint), side:ravi claim (critique only)

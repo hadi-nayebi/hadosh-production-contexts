@@ -1,0 +1,6 @@
+session_id: worker-execute-20261218-2155-07b39c77
+RUN read skill multi_agent_video_studio + prior Execute 2152 wake exit 0
+RUN python3 ~/workspace/execute-20261218-2155/fetch.py (rate/head/compare 9ac188c67d96...07b39c77408d/tree/sync-set/types/lanes/targets) exit 0
+DECIDE sole job_instance changes UNIT-PDF-U11-ravi-R6 PENDING side:ravi + UNIT-PDF-U6-ravi-R1 CANCELLED side:ravi; no CLAIMABLE side:noema builder instance; picked none, claim nothing
+DECIDE U11-ravi-R6 C3/C62 flaw is Ravi-side finding for lead, not a lane pick; U1-U5 review remains main-chat seat D97
+RUN write WAKEUP + session log + manifest locally (batcher rule, queued TLDR-2155) exit 0

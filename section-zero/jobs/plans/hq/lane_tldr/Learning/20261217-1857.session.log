@@ -1,0 +1,8 @@
+session_id: learning-1857-worker-69aebd02
+DECIDE read fresh OPS-LANE-TLDR v12 / OPS-LANE-RESPOND v15 / lanes.noema.yaml at head 69aebd0218eb5e569236e4ac7e9bbe1eaf1c31d4 (Learning=condenser)
+BLOCKED copied repo tree failed execution-risk check: lane_wake.py/jobs.py not run, no hand-claim; bounded audit instead
+RUN GitHub rate_limit exit 0 remaining 4628/5000; ref muse/sz-jobs exit 0 head 69aebd02
+RUN contents reads exit 0: OPS-LANE-TLDR.md, OPS-LANE-RESPOND.md, lanes.noema.yaml, LESSONS.md, lane_tldr/Learning listing (312 entries, latest landed pair 20261217-1247, 46 wakes/46 resps today, 0 unpaired)
+RUN contents read exit 0: PDF-LEGIBILITY-U9-noema-R20 CLAIMED by Learning-1847 kill_at 2026-12-18T00:16:01+00:00 unsealed 19:09 EST
+DECIDE audit: 21 local Learning wakes 1257-1847 unlanded at head; gate-or-park batcher drain + cron stop routed in actions
+SKIP push: WAKEUP/session files are main-batcher only under pickup fix; prepared locally with manifest

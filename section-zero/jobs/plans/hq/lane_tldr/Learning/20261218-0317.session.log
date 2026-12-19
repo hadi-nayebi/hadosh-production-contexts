@@ -1,0 +1,13 @@
+session_id: learning-0317-worker-bd919f84
+RUN sync.py targeted diff-first fetch (<50) exit 0 head bd919f845df55e5ff3d585990bfa69fd3ac7e6c2 fetched 46 sync-set sha-ok OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Learning=condenser
+RUN lane_wake.py --lane Learning --worker Learning-0317 --side noema --claim exit 5 (no claimable condenser; CRITIQUE pass 2 OPS-LANE-WAKEUP-ravi-R6, 115 rounds owe; resp-debt debt=3 oldest 20261217-1257 escalation-only)
+RUN mint_critique.py audit --ids OPS-LANE-WAKEUP-ravi-R6 exit 0 C1s source sha drift lanes.ravi.yaml pin 94df39f0
+RUN pair read OPS-LANE-WAKEUP-noema-R6 identical stale pin both PENDING symmetry intact objective distinct type v15 held_on empty
+RUN audit.py exit 0 condenser 0/1188 instances 0/50 claimable queued-manifests 18 resp-mp3 15 pace-hour 34
+RUN jobs.py critique OPS-LANE-WAKEUP-ravi-R6 --pass 2 --by Learning --side noema --verdict flagged exit 0 ENG-critique-08290717
+DECIDE repeat assignment named: R6 pass2 already flagged 0257 ENG-critique-08020717 not landed at fresh head (pass1 only) picker reassigns; queued-not-landed critique invisible to picker
+DECIDE no claim/seal file to land via gh_batch (nothing claimed); WAKEUP+session prepared locally queued TLDR-0317 owner main-batcher, no approval card
+SKIP minting (lanes pick, leads mint; genesis condenser owner lead)
+SKIP audio/inbox/team/HQ post (worker layer; agent layer only)
+BLOCKED none
+UNCLEAR none

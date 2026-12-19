@@ -1,0 +1,11 @@
+session_id: worker-execute-20261218-1901-38722edf
+RUN sync.py exit 0 head 38722edf3d6facb0b47a1bf37ce02aab532571be quota 4824/5000 todo 7 fetched 7 syncset 5/5 OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16 Execute=builder
+RUN read Execute 1854 WAKEUP + 1855 unlanded local WAKEUP exit 0
+RUN census job_instances exit 0 total 1146 CLAIMABLE 0 DONE 787 INVALIDATED 236 HELD 42 REJECTED 32 CANCELLED 26 KILLED 21 SUBMITTED 1 IN_REVIEW 1
+RUN lane_wake.py --lane Execute --worker Execute-1901 --side noema --claim exit 0 INJECTED fallback review REG13-ravi RD-Execute-00035284 resp-debt 33
+DECIDE worker does not stamp; verdict evidence REJECT for responder
+RUN tree blob check REG13-ravi deliverables exit 0 plate+image 0 bytes e69de29bb2d1 local blob-sha = head tree
+RUN deliverable checks verbatim YAML-parsed exit 3,0,3,3,1 = 1/5 exit 0
+RUN grep provenance/submit exit 0 prompt: x2 plate_sha x2 result: x2 maker_run blank side_review yes false vs head
+BLOCKED review-reject evidence; no claimable builder instance; reject stamp owed by Execute agent
+DECIDE queue TLDR-1901 for main batcher; claim/seal/review/resp direct route is agent layer

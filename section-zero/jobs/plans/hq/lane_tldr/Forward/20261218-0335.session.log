@@ -1,0 +1,9 @@
+session_id: 79da46af-5056-48df-84d2-70e1d3e82795
+worker Forward-0335 lane Forward side noema scheduled 2026-12-18 03:33 EST
+RUN sync.py targeted diff-first fetch head e6a874ceb25ae5b941f7c0d4bb8e38c42b142155 quota remaining 4902 todo 23 fetched 23 exit 0; sync set verified present; OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Forward builder max_claimed 1
+RUN lane_wake.py --lane Forward --worker Forward-0335 --side noema --claim exit 0: running own PDF-PANEL-IMAGE-U7S2P3-noema-REG1 by Forward-0318 parallel cap 2; REVIEW fallback PDF-LEGIBILITY-U14-ravi-R35 do NOT claim/stamp; ESCALATION resp-debt debt=2 oldest 20261217-1300
+DECIDE cross-review per picker instruction; fetched checklist/submit/renders both sides + unit-14.pdf + record.txt via blob API (14 files)
+RUN 6 deliverable checks verbatim from instance front matter: checklist/pdf_binding/render_width/render_set/font_binding/hq_note all exit 0 (checks.log)
+RUN sampled 5 claims python: pdf_sha match, 10/10 pass, normalised 21.76 vs 9, PatrickHand-Regular sole font in PDF bytes, renders 4x400; partner verdicts equal, renders byte-identical sha256 both sides
+DECIDE verdict YES for responder to stamp; worker never stamps own review
+SKIP claim/seal/push: batcher rule, WAKEUP+log local only queued TLDR-0335 for main; review stamp is responder via direct gh_batch.py per PICKUP FIX

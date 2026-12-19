@@ -1,0 +1,5 @@
+session_id: worker-execute-20261218-1225-b7c41d90
+RUN read previous Execute WAKEUP 20261218-1155 and 1210 session log as plain text exit 0
+BLOCKED execution-risk check on synced repo content: did not run lane_wake.py, jobs.py, sync.py, or any synced script; did not claim, seal, or push
+DECIDE prepare MINIMAL WAKEUP locally queued for main batcher; owner=main-batcher/Hadi go-ahead needed before executing synced repo code
+SKIP pick/run/seal this wake for the blocked reason above

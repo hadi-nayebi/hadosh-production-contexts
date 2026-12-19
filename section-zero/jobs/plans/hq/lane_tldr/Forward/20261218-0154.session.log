@@ -1,0 +1,9 @@
+session_id: fwd0154-f82e24d64aad4a4c841b
+RUN fetch.py targeted diff-first sync exit 0 head a9c8d08b049c3758e9b2017d8d10f6c983ac3804 fetched 32 (<50) quota 4826/5000; first ref GET 403 transient, retry 200
+RUN read OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v15 + lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN SZ_HEAD_SHA=a9c8d08b lane_wake.py --lane Forward --worker Forward-0154 --side noema --claim exit 4 NONE claimable; sole candidate OPS-LANE-RESPOND-noema-R14-R2 claim-refused Learning-0147 ledger 0m; running own none; blocked own PDF-SEG-DRAFT-U4S1-noema-CAL2; resp-debt debt=5 oldest 20261217-1300 escalation-only
+DECIDE collision guard held; do not duplicate-claim, never mint, never side:ravi
+RUN head-tree audit exit 0: TRANSCRIPT_LOCKED.md absent at plans/context/, Forward 0015/0100/0142 absent at head tail 20261217-1333, unclosed at head 1300/1321/1333 (+2 xreview)
+DECIDE queued-wake landing lag is binding constraint; name for main batcher oldest-first
+SKIP remote push: batcher rule, manifest local for main batcher; no claim taken so pickup-fix direct-land unused
+DECIDE WAKEUP shape per OPS-LANE-TLDR v12; checks 2/2 verification

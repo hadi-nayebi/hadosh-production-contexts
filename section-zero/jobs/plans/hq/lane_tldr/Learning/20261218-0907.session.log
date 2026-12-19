@@ -1,0 +1,10 @@
+session_id: learning-0907-worker-3762a3fa
+RUN sync.py targeted diff-first fetch 14 exit 0 head 3762a3faf0b540c43d5a6d315f0dbd180869fd2e quota 4741/5000
+RUN ghost deletion local picker pool 0/1104 exit 0
+RUN lane_wake.py --lane Learning --worker Learning-0907 --side noema --claim exit 5 CRITIQUE PDF-FRESH-CHECK-U6-noema-R47 pass 2
+RUN mint_critique.py audit --ids PDF-FRESH-CHECK-U6-noema-R47 exit 0 PENDING p1 C4 C62 C20
+RUN jobs.py critique pass2 flagged exit 0 ENG-critique-14170767
+RUN gh_batch critique exit 0 commit 7d002ac110fe56770b15158d0e305a895007c9e0 readback identical 22112 quota 4694
+RUN OPS-LANE-TLDR v12 shape check exit 0
+DECIDE flagged not clean: v13 pin vs type v12, pair invalidated; DECIDE queued TLDR-0907 local prep
+SKIP mint (lanes never mint), SKIP audio/inbox/team/HQ (worker layer)

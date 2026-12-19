@@ -1,0 +1,7 @@
+session_id: worker-execute-20261218-1655-61d1ba0d
+RUN fast_sync.py (rate_limit 200 remaining 4727; ref heads/muse/sz-jobs 403 API rate limit exceeded) exit 1
+BLOCKED GitHub 403 rate limit on fresh-head sync: hard stop, no further GitHub calls, no claim from stale tree
+RUN local verify: OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16 lanes.noema Execute=builder sync-set five files present exit 0
+RUN local verify 1641 queued manifest: 5/5 files present with sha256 prefixes recorded exit 0
+DECIDE picked none: claim requires fresh head + claim-commit landing, both blocked by rate limit; stale-head pick would risk collision with unlanded 1641 seal
+SKIP lane_wake --claim, seal, gh_batch landing (rate-limit hard stop)

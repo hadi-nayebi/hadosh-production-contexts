@@ -1,0 +1,9 @@
+session_id: exec1719-cooldown403e
+RUN cat ~/.cache/gh-cooldown.json exit 0 until=1797632719.74 now=1797632374 cooldown active, core reset 1797632918 from 1652 rate_limit
+RUN read OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16 lanes.noema.yaml Execute=builder exit 0
+RUN sync-set five files present exit 0
+RUN resp-debt local recount 24 synced oldest regular 20261217-1943 + queued 1707/1711/1719 = 27 exit 0
+RUN REG11-R local lifecycle IN_REVIEW claimed_by TestB-1501 exit 0
+DECIDE no GitHub call before 22:28:38 UTC core reset; 403 hard stop, no claim on stale head e49b532331ab, no sleep-wait idle
+BLOCKED fresh-head sync/pick/claim step, cause cooldown+core reset, owner main-batcher/quota post-reset
+SKIP lane_wake --claim (would require fresh sync)

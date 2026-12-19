@@ -1,0 +1,10 @@
+session_id: Reviews-2138
+RUN sync.py exit 0 head ffa2dfc71674b22bb3dda3e35292f9b6a6714b6b core-remaining 4935 todo 14 fetched diff-first, exact sync-set present, syncset 7519/18645 partial named
+RUN lane_wake.py --lane Reviews --worker Reviews-2138 --side noema --top 5 exit 4 NONE claimable SKIPPED REG13-noema-R own-side (mislabelled SUBMITTED, lifecycle IN_REVIEW)
+RUN audit.py exit 0 instances 1155 IN_REVIEW=1 CLAIMABLE=0 no Reviews open
+RUN plant_stale_review.py exit 0 pick(side=ravi)=None 'already review-stamped' on exact head shape; control without stale review=no picked; pick(side=noema)=None own-side
+RUN json.tool star_ledger.json exit 1 local truncated 512000 vs repo blob 524909 aa5ebbe3 (contents API read-only) — local sync GraphQL cap, graduated_types fail-closed {}
+DECIDE picked none: CLAIMABLE=0, sole IN_REVIEW is own-side awaiting Ravi cross-review; Reviews stamp would consume star slot
+DECIDE stale attempt-1 review=no blocking Ravi picker is the wake's finding, planted both ways; fix is lead code gate, not lane edit
+SKIP 1 cross-review verdict itself (Ravi side) and r-2349/r-2350 lead answers
+BLOCKED 0 UNCLEAR 0; no mint, no push (batcher rule), WAKEUP+log+manifest prepared locally for main

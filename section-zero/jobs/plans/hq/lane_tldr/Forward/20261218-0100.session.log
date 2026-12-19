@@ -1,0 +1,11 @@
+session_id: fwd0100-2ff1bcf2d81f4b17
+RUN fetch.py (rate_limit + ref + tree + targeted blobs) exit 0 head ea7dc1712733b1989bd98ad13bdd3aa2f1dc828d quota 4819/5000
+RUN sync2.py diff-first vs forward-20261218-0030 tree exit 0 changed 290 fetched 48 (<50 fetch gate)
+RUN read OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v15 + lanes.noema.yaml (Forward builder max_claimed 1) exit 0
+RUN read previous WAKEUP 20261217-1333 at head + locally-queued 20261218-0015 exit 0
+DECIDE resp-debt escalation-only (v12); missing resp does not block pick
+RUN SZ_HEAD_SHA=ea7dc1712733b1989bd98ad13bdd3aa2f1dc828d lane_wake.py --lane Forward --worker Forward-0100 --side noema --claim exit 4 NONE claimable (RESPOND-noema-R14 ledger-held Execute-0102; ravi skipped; RAISE10 own-side submitted skipped; running own CAL2 Forward-0045)
+DECIDE picked none, no duplicate claim on CAL2, no claim-commit (nothing claimed)
+SKIP seal (nothing picked)
+DECIDE WAKEUP + session log local only, manifest for main batcher
+RUN OPS-LANE-TLDR v12 deliverable check 1 verbatim on 20261218-0100.md (see checks line)

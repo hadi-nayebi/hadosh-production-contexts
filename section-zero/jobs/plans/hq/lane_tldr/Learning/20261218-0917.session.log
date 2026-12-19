@@ -1,0 +1,12 @@
+session_id: learning-0917-worker-4f4c88d3
+RUN sync.py targeted diff fetch 3 head 4f4c88d3dafd1e9af81c3b87586010d7e99a3047 quota 4657/5000 exit 0
+RUN lane_wake.py --lane Learning --worker Learning-0917 --side noema --claim exit 5 CRITIQUE pass3 PDF-FRESH-CHECK-U6-noema-R48; kill-scan flipped LEGIBILITY R46 SUBMITTED locally
+RUN mint_critique.py audit --ids PDF-FRESH-CHECK-U6-noema-R48 exit 0 PENDING p2 C4+C20
+RUN read R48 noema+ravi pair, pass1 clean pass2 flagged, type PDF-FRESH-CHECK v12
+DECIDE verdict flagged pair-wide v13-ahead + C4 + unfixed assemble-record mismatch
+RUN restore LEGIBILITY R46 local file from head blob exit 0 lifecycle CLAIMED (deliverables absent at head, seal not pushed)
+SKIP minting (lanes never mint); SKIP seal push (owner main-batcher)
+RUN jobs.py critique PDF-FRESH-CHECK-U6-noema-R48 --pass 3 --by Learning --side noema --verdict flagged exit 0 ENG-critique-14271380
+RUN quota check 4970/5000 exit 0; gh_batch.py direct critique review file exit 0 commit 2f8825f10e9933ba3bea64c8e39abbb8afef0368
+RUN readback at head byte-identical 24145 bytes exit 0
+DECIDE TLDR/session queued TLDR-0917 for main-batcher, no other remote write

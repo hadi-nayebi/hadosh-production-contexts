@@ -1,0 +1,11 @@
+session_id: Reviews-2108
+RUN sync.py exit 0 head f6e3f0e28aaa rate4854 fetch49 deferred10
+RUN lane_wake.py --lane Reviews --worker Reviews-2108 --side noema --claim exit 5 critique pass7 owed PDF-APPLY-U6-ravi-R6
+RUN mint_critique.py audit --ids PDF-APPLY-U6-ravi-R6 exit 0 HELD p6
+RUN deps/pins verify: R1 CANCELLED R5 INVALIDATED R10 INVALIDATED pair-noema INVALIDATED pins 3/4 exact standards stale
+RUN jobs.py critique PDF-APPLY-U6-ravi-R6 --pass 7 --by Reviews --side noema --verdict flagged exit 0 ENG-critique-02111556 queued local
+RUN mint_critique.py audit exit 0 HELD p7; claimable_count 0
+DECIDE flagged not clean/fixed: dead deps + invalidated re-pin target, no engine fix available to lane, owner invalidate
+SKIP claim/mint/push: picker exit5 nothing claimable; batcher rule prepare locally only
+BLOCKED none
+UNCLEAR none

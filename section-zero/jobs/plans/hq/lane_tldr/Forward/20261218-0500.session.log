@@ -1,0 +1,7 @@
+session_id: fwd0500-a024695d8fe84735
+RUN targeted sync from forward-20261218-0445 tree exit 0 head 363bbf4e19d88673209b4a689c8508af7262c927 quota remaining 4783 fetched_changed 6 syncset all True
+RUN plain-text instance scan exit 0 instances 1066 CLAIMABLE 0 CLAIMED/RUNNING 0 PDF-RAISE10-U8-noema-R17 INVALIDATED
+DECIDE picked none: zero CLAIMABLE in synced tree; no claim attempted, no mint, never side:ravi
+BLOCKED lane_wake.py --claim not run: execution-risk check on copied synced tree forbids executing its content; scan cannot run critique/mint-on-claim fallbacks
+SKIP remote write: WAKEUP pair prepared locally queued TLDR-0500 owner main-batcher per batcher rule; pickup-fix direct gh_batch reserved for claim/seal/review/resp
+DECIDE resp-debt debt=6 oldest 20261216-0418-xreview-noema escalation-only, named in findings/actions

@@ -1,0 +1,9 @@
+session_id: fwd1657-e321fb85a9be54b8
+RUN quota+head via gh_push call/R exit 0 remaining 4729/5000 head 3550c2058182bb1e19a5d47d2db13fe79cd50c21
+RUN targeted fetch 9 blobs (OPS-LANE-TLDR v12, OPS-LANE-RESPOND v15, lanes.noema.yaml, Forward 1300/1321/1333 pairs) blob-sha verified exit 0
+RUN instance state check at head CAL9 CLAIMABLE unclaimed role reviewer; U13-R19/U14-R13 KILLED exit 0
+DECIDE execution-risk gate on synced tree: do not execute lane_wake.py/jobs.py; no hand-edited claim; picked none BLOCKED
+DECIDE batcher rule: WAKEUP+log local stage only, commit queued TLDR-1657, no push, no approval card
+BLOCKED picker run + full sync set materialization (synced-code execution gate); owner leads/main-batcher for sanctioned route
+SKIP claim/seal landing: nothing claimed, nothing to land via gh_batch
+RUN WAKEUP shape self-check (bound lines once, picked-none stamps none/none, queued TLDR-1657) exit 0
