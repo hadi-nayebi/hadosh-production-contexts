@@ -105,7 +105,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U7-ravi-PROD-R
 type_version: 17
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Production PDF-LEGIBILITY v17 (graduated, cleanup-to-99 gate, n-3065 agreed mint shape): judge unit-07 Ravi v11 PDF plans/context/units/unit-07/unit-07-ravi-v11.pdf (sha256 ee323a087a6052d1bc04c6564192debf860d1b53e4446c09a9726598dc7a695e,
   22 pages, landed 898d37e, claim r-2402, non-maker 91, Hadi stamp 80 on v4 structure) at phone size, every page anchor-p1..p22 pass/fail with rule and fix type; known v12 candidates P7 caption shaft crossing
@@ -242,6 +242,8 @@ history:
 - 2026-12-19T06:28:42+00:00 CLAIMABLE->CLAIMED by TestB-0127
 - 2026-12-19T06:32:07+00:00 CLAIMED->RUNNING
 - 2026-12-19T06:32:07+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U7-ravi-PROD-R/checklist.json
+- 2026-12-19T06:34:22+00:00 SUBMITTED->IN_REVIEW by TestB-agent
+- 2026-12-19T06:34:22+00:00 IN_REVIEW->DONE
 critique:
 - pass: 1
   by: ravi-0120m
@@ -256,6 +258,13 @@ critique:
 kill_at: '2026-12-19T06:48:42+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 seal_output: plans/job_instances/PDF-LEGIBILITY-U7-ravi-PROD-R/checklist.json
+reviewed_at: '2026-12-19T06:34:22+00:00'
+review_wait_minutes: 2.2
+review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: checklist 22 panels 21 pass 1 fail anchor-p10 V23 fix PDF-PANEL-IMAGE; render viewed
+  at: '2026-12-19T06:34:22+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

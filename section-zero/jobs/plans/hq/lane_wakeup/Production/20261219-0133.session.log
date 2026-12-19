@@ -1,0 +1,24 @@
+session_id: prod-20261219-0133-b71aba40
+01:31:41 step 1 RUN cd ~/workspace/section-zero/polish && date; ls OPS-LANE-WAKEUP.md lane_wake.py asks.py; mkdir -p lane_wakeup/Production scratch
+01:31:41 step 1 EXIT 0 stamp 20261219-0131, files present
+01:31:50 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15)
+01:31:50 step 2 EXIT 0 worker layer: pick, execute, seal, commit, report; resp-debt escalation-only
+01:31:50 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 FETCH_HEAD
+01:32:06 step 3 EXIT 0 fetch_exit:0 head fc475462f9 r-2408 Ravi U6 v15 claim
+01:32:20 step 4 RUN read plans/AGENTS.md and plans/job_types/AGENTS.md
+01:32:20 step 4 EXIT 0 house rules read
+01:32:33 step 5 RUN ls -t plans/hq/lane_wakeup/Production/; asks.py seen/open/lens --job sz-prod-lane-tldr
+01:32:34 step 5 EXIT 0 previous 0128 paired; seen ok; open 191 REPEATED A-123..A-1043; lens production
+01:32:40 step 6 RUN cat 20261219-0128.md and 20261219-0128-resp.md
+01:32:40 step 6 EXIT 0 0128 picked none exit3 caught up; resp exit: none again, no lesson/diagnosis
+01:32:50 step 7 RUN asks.py open > scratch/prod-open-0133.txt; wc -l; ls resp-debt 0110/0223/0446 -resp files
+01:32:50 step 7 EXIT 2 open 191 lines all REPEATED; resp-debt files absent (ls exit 2, expected)
+01:33:09 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0133 --side ravi --run-kind production --claim
+01:33:23 step 8 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110; killed none, running own none, blocked own none
+01:33:30 step 9 RUN python3 raw front-matter recount of run_kind production + unit-06/07/08 STATUS.json
+01:33:32 step 9 EXIT 0 DONE 266 HELD 37 all C173 SUBMITTED 1 (PDF-LEGIBILITY-U7-ravi-PROD-R TestB-0127) INVALIDATED 11 REJECTED 5 CANCELLED 5 claimable 0; U6 v15 97 structural_diffs 3, U7 v13 94, U8 v7 66 v8 rendering
+01:33:45 step 10 RUN grep A-707/A-949/A-1007 in open-asks scratch
+01:33:45 step 10 EXIT 0 all three still open REPEATED, not reworded
+DECIDE picked none is caught up, not a mint fault: HELD 37 all C173 calibration holds, only live production is the TestB remint already SUBMITTED; no new MINT ask, capacity to graduation/direct PDF under A-1007
+DECIDE critique pass 1: TLDR shape vs OPS-LANE-WAKEUP v15 deliverable 1 (picked none stamps none/none, checks 1/1, commit queued TLDR-P0133, bound lines once); pass 2: counts recomputed raw, no invented commit, asks not reworded
+01:34:00 step 11 RUN python3 plans/context/jobcommit.py TLDR-P0133 "Production wakeup 0133 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-0133.md plans/hq/lane_wakeup/Production/20261219-0133.session.log --author ravi
