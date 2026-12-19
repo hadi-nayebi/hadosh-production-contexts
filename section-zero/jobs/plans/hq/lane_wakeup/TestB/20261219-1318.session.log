@@ -1,0 +1,18 @@
+session_id: testb-worker-20261219-1318-1797704301
+13:18:30 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + rev-parse FETCH_HEAD
+13:18:34 step 1 EXIT 0 head 8f07a805800f
+13:18:41 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+13:18:41 step 2 EXIT 0 asks seen
+13:18:41 step 2 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+13:18:41 step 2 EXIT 0 asks open
+13:18:41 step 2 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+13:18:41 step 2 EXIT 0 asks lens
+13:18:47 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1318 --side ravi --claim
+13:18:55 step 3 EXIT 4 picker
+13:19:08 step 4 RUN queue census REG44/45 lifecycles + CLAIMABLE count
+13:19:10 step 4 EXIT 0 census
+13:19:44 step 5 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind LANE --resp truth --concept C188 --what REVIEW-DEADLINE fallback refused for ravi REG44 sample-5 evidence format
+13:19:44 step 5 EXIT 0 asks add
+13:20:09 DECIDE picked none exit4; no eligible TestB review/xrev/pass2 (ravi REG44/45 IN_REVIEW await other side; noema REG44 DONE, REG45 SUBMITTED awaiting own-side stamp)
+13:20:16 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1318 --files TLDR session-log asks.jsonl --author ravi
+13:20:23 step 6 EXIT 0 jobcommit
