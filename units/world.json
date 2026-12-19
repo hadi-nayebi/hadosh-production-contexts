@@ -52420,7 +52420,7 @@
   },
   {
    "id": "facade17",
-   "asset": "facade_2017_soft",
+   "asset": "facade_2017_warm",
    "at": [
     -300.0,
     9.0,
@@ -52433,7 +52433,8 @@
    "gain": 1.0,
    "alphaTest": 0.5,
    "why": "the 2017 building's street face: the same stone and window grid as act 2's building (one city), its upper windows dark, one large window lit",
-   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (stone rule): the stone loses its navy cast and lifts to the street's wall tone"
+   "soft_why": "graded into the dusk palette by tools/author/soft_plates.py (stone rule): the stone loses its navy cast and lifts to the street's wall tone",
+   "asset_why": "round 14: it is only seen inside the soft city's two shots (74-77 s, 126-129 s), so it takes that city's plaster instead of the night-blue stone (r14 stills: a cold box among warm ones)"
   },
   {
    "id": "frame17",
@@ -52529,5 +52530,26 @@
   "exposure_why": "round 12 (r11 review B2: the wide frame over the honey city ends 26% brighter than the 2026 street it cuts to, 91.6 against 68): it dims to 0.6 linear gain (about 20% on screen) over the last 0.55 s, after both captions have left, so the cut lands within about 7%, and the street opens at full exposure; round 11 (r10 review B4; r11 stills: the sky shot opened 15% brighter than the river shot it cuts from, 74 against 64.5, and a deeper vignette moved it by 1%): the sky shot opens at 0.84 linear gain (about 7% darker on screen) and comes up to the film's own exposure as the camera comes in to the token",
   "vignette_why": "round 11 (r10 review B4: the cut into the last sky rose 15% in brightness): 0.28 at that cut, easing back as the camera comes in; 0.16 everywhere but the start of act 3 (round 7, review B4: no act change may jump in brightness by more than 10%): act 3 opens facing the sunset end of the avenue, so a quarter of its first frame is the brightest sky of the film (mean 78 against act 2's last frame, 69); a deeper vignette at the cut holds that sky down, and it eases back to the film's own by 'the trail', as the camera comes down out of the sky",
   "why": "the soft grade over every frame: highlights roll off before white (knee 0.55), the darkest value is lifted to a warm grey-violet (about 9%), a slight warmth, and a gentle vignette that keeps the eye in the middle of the frame"
- }
+ },
+ "backdrops": [
+  {
+   "asset": "city_a",
+   "time": [
+    55.0,
+    77.0
+   ],
+   "start": 0,
+   "why": "the lift-out over the avenue, the climb over the lit city ('hands', 'minds') and the count back down the old-town street to the 2017 room"
+  },
+  {
+   "asset": "city_b",
+   "time": [
+    126.0,
+    141.7
+   ],
+   "start": 0,
+   "why": "out of the 2017 room's window and up over the river of tokens, as the series' stages are named"
+  }
+ ],
+ "backdrops_why": "round 14 (r13 review B3: the box city read as dated CG): in these two shots the city is the Blender render, at the film's dusk, with the same lots, fog and lit rooms as the engine's own; each starts while the frame is covered (the shop facade at 55 s, the room at 126 s) and ends on a cut or inside the room, so no frame shows one city change into the other"
 }

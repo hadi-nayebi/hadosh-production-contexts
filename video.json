@@ -526,6 +526,28 @@
   },
   "ceil_2017_soft": {
    "src": "assets/world/ceil_2017_soft.png"
+  },
+  "city_a": {
+   "kind": "sequence",
+   "src": "assets/world/city/A/f{n}.webp",
+   "first": 0,
+   "pad": 5,
+   "count": 5000,
+   "fps": 30,
+   "why": "the soft city rendered in Blender (tools/blender/soft_city.py) from the film camera, 1280x720, one frame per film frame, named by round(t x 30): the lift-out over the avenue, the climb over the lit city ('hands', 'minds') and the count back down the old-town street to the 2017 room"
+  },
+  "city_b": {
+   "kind": "sequence",
+   "src": "assets/world/city/B/f{n}.webp",
+   "first": 0,
+   "pad": 5,
+   "count": 5000,
+   "fps": 30,
+   "why": "the soft city rendered in Blender (tools/blender/soft_city.py) from the film camera, 1280x720, one frame per film frame, named by round(t x 30): out of the 2017 room's window and up over the river of tokens, as the series' stages are named"
+  },
+  "facade_2017_warm": {
+   "src": "assets/world/facade_2017_warm.png",
+   "why": "the 2017 building's street face regraded to the soft city's plaster (tools/author/round14_facade.py)"
   }
  },
  "units": [

@@ -16,8 +16,12 @@ for vf in ['scratch.video.json', 'video.json']:
     for aid, src, t0, t1, why in SHOTS:
         v['assets'][aid] = {"kind": "sequence", "src": src, "first": 0, "pad": 5, "count": 5000, "fps": 30,
                             "why": "the soft city rendered in Blender (tools/blender/soft_city.py) from the film camera, 1280x720, one frame per film frame, named by round(t x 30): " + why}
+    v['assets']['facade_2017_warm'] = {"src": "assets/world/facade_2017_warm.png", "why": "the 2017 building's street face regraded to the soft city's plaster (tools/author/round14_facade.py)"}
     json.dump(v, open(ROOT + vf, 'w'), indent=1, ensure_ascii=False)
 W = json.load(open(ROOT + 'units/world.json'))
+for pl in W['plates']:
+    if pl['id'] == 'facade17':
+        pl['asset'] = 'facade_2017_warm'; pl['asset_why'] = "round 14: it is only seen inside the soft city's two shots (74-77 s, 126-129 s), so it takes that city's plaster instead of the night-blue stone (r14 stills: a cold box among warm ones)"
 W['backdrops'] = [{"asset": aid, "time": [t0, t1], "start": 0, "why": why} for aid, src, t0, t1, why in SHOTS]
 W['backdrops_why'] = ("round 14 (r13 review B3: the box city read as dated CG): in these two shots the city is the Blender render, at the film's dusk, "
                       "with the same lots, fog and lit rooms as the engine's own; each starts while the frame is covered (the shop facade at 55 s, the room "
