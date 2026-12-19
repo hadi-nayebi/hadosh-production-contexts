@@ -1,0 +1,13 @@
+session_id: 9b810a87-14c7-4ef6-8349-0854c1eefffd
+00:08:44 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + asks seen/open/lens
+00:08:44 step 1 EXIT 0 fresh head 2e95b1756d; 166 open asks oldest A-37; lens production
+00:08:51 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0008 --side ravi --claim
+00:09:29 step 2 EXIT 3 NONE claimable; running own none; blocked own none; resp-debt 5 oldest 20261218-1603; no mint-on-empty line
+00:09:29 step 3 RUN census lifecycle in plans/job_instances + check previous 0004 resp
+00:09:43 step 3 EXIT 0 census 0 CLAIMABLE/SUBMITTED/IN_REVIEW in 1155; 0004 resp exists
+00:09:43 step 4 RUN asks.py add MINT starved lane repeat
+00:10:13 step 4 EXIT 0 ask A-1124 added
+00:10:13 DECIDE picked none is honest: exit3 + census 0, no owed reviews; route mint + resp-debt to agent/main, never hand-pick
+00:10:13 step 5 RUN write TLDR 20261219-0008.md
+00:10:13 step 5 EXIT 0 TLDR written
+00:10:13 step 6 RUN jobcommit TLDR-B0008 with TLDR + session log + hq/asks.jsonl

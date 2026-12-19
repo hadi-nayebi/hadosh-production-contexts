@@ -1,0 +1,18 @@
+session_id: prod-worker-20261219-0004-a1
+00:03:56 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py; date
+00:03:56 step 1 EXIT 0 type/lane_wake/asks present, 20261219-0003 EST
+00:04:00 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15); git fetch -q --depth 1500 origin muse/sz-jobs in repo
+00:04:02 step 2 EXIT 0 FETCH_HEAD 90ada5acf5 n-3059 wakeup2353
+00:04:10 step 3 RUN read plans/AGENTS.md and plans/job_types/AGENTS.md
+00:04:10 step 3 EXIT 0 house rules read
+00:04:15 step 4 RUN ls -t plans/hq/lane_wakeup/Production/; python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+00:04:16 step 4 EXIT 0 seen ok; open list large, REPEATED A-123..A-1043 (full list via asks.py open)
+00:04:20 step 5 RUN head 20261219-0001.md and 20261219-0001-resp.md; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+00:04:20 step 5 EXIT 0 prev picked none caught up resp-debt 3, resp exit: none; lens communication
+00:04:28 step 6 RUN date; ls 20261219-000[234]*; mkdir -p lane dir scratch
+00:04:28 step 6 EXIT 0 stamp 0004 free
+00:04:35 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0004 --side ravi --run-kind production --claim
+00:04:40 step 7 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110; no review/xrev/pass2 offered
+00:04:45 step 8 RUN asks.py open | wc -l; ls unit-06/07/08; cat STATUS.json x3
+00:04:46 step 8 EXIT 0 191 open asks; U6 v10/91, U7 v7/86 STATUS updated (was v6/84 at 0001), U8 v5 score null
+00:05:00 DECIDE picked none caught up, no MINT ask; communication lens = resp exit:none repeat under A-707/A-949, no new ask

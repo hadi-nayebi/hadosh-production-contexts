@@ -1,0 +1,20 @@
+session_id: prod-worker-20261219-0007-a1
+00:07:50 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+00:07:54 step 1 EXIT 0 FETCH_HEAD fatal: Unable to create '/home/hatch/workspace/section-zero/repo/.git/shallow.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+00:07:54 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0007 --side ravi --run-kind production --claim
+00:08:17 step 2 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked 
+00:07:34 step 3 RUN python3 plans/hq/asks.py seen/open --job sz-prod-lane-tldr
+00:07:34 step 3 EXIT 0 seen; open 191 lines, A-123..A-1043
+00:08:00 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next; cat unit-06/07/08 STATUS.json
+00:08:00 step 4 EXIT 0 lens allocation; U6 v10/91 U7 v7/86 U8 v6 unscored (new since 0004 v5)
+00:08:41 step 5 RUN git fetch -q --depth 1500 origin muse/sz-jobs (retry after shallow.lock exit 128)
+00:08:41 step 5 EXIT 0 FETCH_HEAD 2e95b1756d
+DECIDE picked none exit 3, no review/xrev/pass2 offered, production caught up, no MINT ask; existing asks A-949/A-707/A-1007 not reworded
+00:09:00 step 6 RUN write TLDR 20261219-0007.md + jobcommit TLDR-P0007
+00:09:06 step 6 EXIT 0 TLDR written
