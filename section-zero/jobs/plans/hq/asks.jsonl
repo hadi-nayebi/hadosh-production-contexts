@@ -10529,3 +10529,99 @@
 {"ev": "reject", "id": "A-1375", "why": "Stale lane-starvation/pass2 snapshot; superseded by A-1486 mint-ahead REG48 + A-1484 pass2, Noema stopped 16:42.", "ts": "2026-12-19T22:11:29Z"}
 {"ev": "reject", "id": "A-1376", "why": "Stale lane-starvation/pass2 snapshot; superseded by A-1486 mint-ahead REG48 + A-1484 pass2, Noema stopped 16:42.", "ts": "2026-12-19T22:11:29Z"}
 {"ev": "reject", "id": "A-1377", "why": "Stale lane-starvation/pass2 snapshot; superseded by A-1486 mint-ahead REG48 + A-1484 pass2, Noema stopped 16:42.", "ts": "2026-12-19T22:11:30Z"}
+{"ev": "reject", "id": "A-1379", "why": "Stale lane-starvation/pass2 snapshot; superseded by A-1486 mint-ahead REG48 + A-1484 pass2, Noema stopped 16:42.", "ts": "2026-12-19T22:11:30Z"}
+{"ev": "reject", "id": "A-1380", "why": "Stale lane-starvation/pass2 snapshot; superseded by A-1486 mint-ahead REG48 + A-1484 pass2, Noema stopped 16:42.", "ts": "2026-12-19T22:11:31Z"}
+{"ev": "reject", "id": "A-1381", "why": "NOEMA-kind ask: Noema stopped 2026-12-19 16:42; reviews/pass2 covered by A-1481/A-1484.", "ts": "2026-12-19T22:11:32Z"}
+{"ev": "reject", "id": "A-1382", "why": "NOEMA-kind ask: Noema stopped 2026-12-19 16:42; reviews/pass2 covered by A-1481/A-1484.", "ts": "2026-12-19T22:11:33Z"}
+{"ev": "reject", "id": "A-1383", "why": "Gate-landing blocked on jobs.py conflict; absorbed by kept A-1460 + A-1485.", "ts": "2026-12-19T22:11:35Z"}
+{"ev": "reject", "id": "A-1385", "why": "Stale lane-starvation/pass2 snapshot; superseded by A-1486 mint-ahead REG48 + A-1484 pass2, Noema stopped 16:42.", "ts": "2026-12-19T22:11:39Z"}
+{"ev": "reject", "id": "A-1386", "why": "Duplicate sample-5 evidence gate; kept A-1390 star_ledger evidence gate.", "ts": "2026-12-19T22:11:39Z"}
+{"ev": "reject", "id": "A-1387", "why": "Stale lane-starvation/pass2 snapshot; superseded by A-1486 mint-ahead REG48 + A-1484 pass2, Noema stopped 16:42.", "ts": "2026-12-19T22:11:40Z"}
+{"ev": "reject", "id": "A-1388", "why": "Stale lane-starvation/pass2 snapshot; superseded by A-1486 mint-ahead REG48 + A-1484 pass2, Noema stopped 16:42.", "ts": "2026-12-19T22:11:40Z"}
+{"ev": "reject", "id": "A-1389", "why": "Stale lane-starvation/pass2 snapshot; superseded by A-1486 mint-ahead REG48 + A-1484 pass2, Noema stopped 16:42.", "ts": "2026-12-19T22:11:41Z"}
+{"ev": "reject", "id": "A-1391", "why": "Stale lane-starvation/pass2 snapshot; superseded by A-1486 mint-ahead REG48 + A-1484 pass2, Noema stopped 16:42.", "ts": "2026-12-19T22:11:43Z"}
+{"ev": "reject", "id": "A-1392", "why": "Stale lane-starvation/pass2 snapshot; superseded by A-1486 mint-ahead REG48 + A-1484 pass2, Noema stopped 16:42.", "ts": "2026-12-19T22:11:43Z"}
+{"ev": "reject", "id": "A-1393", "why": "NOEMA-kind ask: Noema stopped 2026-12-19 16:42; reviews/pass2 covered by A-1481/A-1484.", "ts": "2026-12-19T22:11:43Z"}
+{"ev": "reject", "id": "A-1394", "why": "Stale lane-starvation/pass2 snapshot; superseded by A-1486 mint-ahead REG48 + A-1484 pass2, Noema stopped 16:42.", "ts": "2026-12-19T22:11:44Z"}
+{"ev": "reject", "id": "A-1396", "why": "Stale lane-starvation/pass2 snapshot; superseded by A-1486 mint-ahead REG48 + A-1484 pass2, Noema stopped 16:42.", "ts": "2026-12-19T22:11:45Z"}
+{"ev": "reject", "id": "A-1397", "why": "Stale lane-starvation/pass2 snapshot; superseded by A-1486 mint-ahead REG48 + A-1484 pass2, Noema stopped 16:42.", "ts": "2026-12-19T22:11:48Z"}
+{"ev": "reject", "id": "A-1398", "why": "Duplicate pusher-dead/conflict fault; kept A-1427 pusher starvation + A-1460 conflict.", "ts": "2026-12-19T22:11:49Z"}
+{"ev": "reject", "id": "A-1400", "why": "Stale lane-starvation/pass2 snapshot; superseded by A-1486 mint-ahead REG48 + A-1484 pass2, Noema stopped 16:42.", "ts": "2026-12-19T22:11:51Z"}
+{"ev": "reject", "id": "A-1401", "why": "NOEMA-kind ask: Noema stopped 2026-12-19 16:42; reviews/pass2 covered by A-1481/A-1484.", "ts": "2026-12-19T22:11:51Z"}
+{"ev": "reject", "id": "A-1402", "why": "Stale lane-starvation/pass2 snapshot; superseded by A-1486 mint-ahead REG48 + A-1484 pass2, Noema stopped 16:42.", "ts": "2026-12-19T22:11:52Z"}
+{"ev": "reject", "id": "A-1403", "why": "NOEMA-kind ask: Noema stopped 2026-12-19 16:42; reviews/pass2 covered by A-1481/A-1484.", "ts": "2026-12-19T22:11:53Z"}
+{"ev": "reject", "id": "A-1404", "why": "Gate-landing blocked on jobs.py conflict-hold; absorbed by kept A-1460 + A-1485.", "ts": "2026-12-19T22:11:54Z"}
+{"ev": "reject", "id": "A-1405", "why": "Stale lane-starvation/pass2 snapshot; superseded by A-1486 mint-ahead REG48 + A-1484 pass2, Noema stopped 16:42.", "ts": "2026-12-19T22:11:55Z"}
+{"ev": "reject", "id": "A-1407", "why": "NOEMA-kind ask: Noema stopped 2026-12-19 16:42; reviews/pass2 covered by A-1481/A-1484.", "ts": "2026-12-19T22:11:56Z"}
+{"ev": "reject", "id": "A-1408", "why": "Duplicate conflict-hold merge; kept newest A-1460.", "ts": "2026-12-19T22:11:57Z"}
+{"ev": "reject", "id": "A-1409", "why": "NOEMA-kind ask: Noema stopped 2026-12-19 16:42; reviews/pass2 covered by A-1481/A-1484.", "ts": "2026-12-19T22:11:58Z"}
+{"ev": "reject", "id": "A-1410", "why": "NOEMA-kind ask: Noema stopped 2026-12-19 16:42; reviews/pass2 covered by A-1481/A-1484.", "ts": "2026-12-19T22:11:59Z"}
+{"ev": "reject", "id": "A-1412", "why": "Duplicate cross-review allocation; kept newest A-1436 review claim lock.", "ts": "2026-12-19T22:12:01Z"}
+{"ev": "reject", "id": "A-1413", "why": "Stale lane-starvation/pass2 snapshot; superseded by A-1486 mint-ahead REG48 + A-1484 pass2, Noema stopped 16:42.", "ts": "2026-12-19T22:12:02Z"}
+{"ev": "reject", "id": "A-1414", "why": "NOEMA-kind ask: Noema stopped 2026-12-19 16:42; reviews/pass2 covered by A-1481/A-1484.", "ts": "2026-12-19T22:12:03Z"}
+{"ev": "reject", "id": "A-1417", "why": "Stale REVIEW-DEADLINE fallback snapshot; superseded by A-1482 picker fallback + A-1484 stamps.", "ts": "2026-12-19T22:12:04Z"}
+{"ev": "reject", "id": "A-1418", "why": "NOEMA-kind ask: Noema stopped 2026-12-19 16:42; reviews/pass2 covered by A-1481/A-1484.", "ts": "2026-12-19T22:12:06Z"}
+{"ev": "reject", "id": "A-1419", "why": "Gate verify blocked on conflict-hold; absorbed by kept A-1460 + A-1485.", "ts": "2026-12-19T22:12:07Z"}
+{"ev": "reject", "id": "A-1420", "why": "Stale lane-starvation/pass2 snapshot; superseded by A-1486 mint-ahead REG48 + A-1484 pass2, Noema stopped 16:42.", "ts": "2026-12-19T22:12:08Z"}
+{"ev": "reject", "id": "A-1421", "why": "NOEMA-kind ask: Noema stopped 2026-12-19 16:42; reviews/pass2 covered by A-1481/A-1484.", "ts": "2026-12-19T22:12:09Z"}
+{"ev": "reject", "id": "A-1424", "why": "NOEMA-kind ask: Noema stopped 2026-12-19 16:42; reviews/pass2 covered by A-1481/A-1484.", "ts": "2026-12-19T22:12:12Z"}
+{"ev": "reject", "id": "A-1425", "why": "Stale lane-starvation/pass2 snapshot; superseded by A-1486 mint-ahead REG48 + A-1484 pass2, Noema stopped 16:42.", "ts": "2026-12-19T22:12:14Z"}
+{"ev": "reject", "id": "A-1426", "why": "Superseded by A-1482 picker fallback stamps after Noema stopped 2026-12-19 16:42.", "ts": "2026-12-19T22:12:14Z"}
+{"ev": "reject", "id": "A-1429", "why": "Duplicate picker side_review-yes skip; kept A-1430 transition fault.", "ts": "2026-12-19T22:12:16Z"}
+{"ev": "reject", "id": "A-1432", "why": "NOEMA-kind ask: Noema stopped 2026-12-19 16:42; reviews/pass2 covered by A-1481/A-1484.", "ts": "2026-12-19T22:12:17Z"}
+{"ev": "reject", "id": "A-1434", "why": "Stale REVIEW-DEADLINE fallback snapshot (same class A-1417); superseded by A-1482/A-1484.", "ts": "2026-12-19T22:12:18Z"}
+{"ev": "reject", "id": "A-1435", "why": "Stale REG45 stamp snapshot; reviews reassigned by A-1481, Noema stopped 2026-12-19 16:42.", "ts": "2026-12-19T22:12:19Z"}
+{"ev": "reject", "id": "A-1437", "why": "Stale lane-starvation/pass2 snapshot; superseded by A-1486 mint-ahead REG48 + A-1484 pass2, Noema stopped 16:42.", "ts": "2026-12-19T22:12:19Z"}
+{"ev": "close", "id": "A-1438", "evidence": "Done/superseded: U8 v29 landed commit 0a240fc8, non-maker 80, v30 building; U6 v16/U7 v17 accepted final 2026-12-19 13:31.", "ts": "2026-12-19T22:12:22Z"}
+{"ev": "reject", "id": "A-1440", "why": "NOEMA-kind ask: Noema stopped 2026-12-19 16:42; reviews/pass2 covered by A-1481/A-1484.", "ts": "2026-12-19T22:12:24Z"}
+{"ev": "reject", "id": "A-1441", "why": "Duplicate two-line dashboard; closed via A-1458/A-1467 time-series two-board dashboards running.", "ts": "2026-12-19T22:12:25Z"}
+{"ev": "reject", "id": "A-1445", "why": "NOEMA-kind ask: Noema stopped 2026-12-19 16:42; reviews/pass2 covered by A-1481/A-1484.", "ts": "2026-12-19T22:12:28Z"}
+{"ev": "reject", "id": "A-1446", "why": "NOEMA-kind ask: Noema stopped 2026-12-19 16:42; reviews/pass2 covered by A-1481/A-1484.", "ts": "2026-12-19T22:12:28Z"}
+{"ev": "reject", "id": "A-1447", "why": "Gate-landing blocked on jobs.py conflict-hold; absorbed by kept A-1460 + A-1485.", "ts": "2026-12-19T22:12:29Z"}
+{"ev": "reject", "id": "A-1448", "why": "Stale lane-starvation/pass2 snapshot; superseded by A-1486 mint-ahead REG48 + A-1484 pass2, Noema stopped 16:42.", "ts": "2026-12-19T22:12:30Z"}
+{"ev": "reject", "id": "A-1449", "why": "Duplicate 3-way conflict resolution; kept newest A-1460.", "ts": "2026-12-19T22:12:30Z"}
+{"ev": "reject", "id": "A-1454", "why": "NOEMA-kind ask: Noema stopped 2026-12-19 16:42; reviews/pass2 covered by A-1481/A-1484.", "ts": "2026-12-19T22:12:32Z"}
+{"ev": "close", "id": "A-1455", "evidence": "Done: GAPS-1436 verified landed 6bbe5e821c7 per A-1469 evidence.", "ts": "2026-12-19T22:12:34Z"}
+{"ev": "reject", "id": "A-1457", "why": "NOEMA-kind ask: Noema stopped 2026-12-19 16:42; reviews/pass2 covered by A-1481/A-1484.", "ts": "2026-12-19T22:12:35Z"}
+{"ev": "close", "id": "A-1459", "evidence": "Done: GAPS-1436 gate landed 6bbe5e821c7 per A-1469 evidence.", "ts": "2026-12-19T22:12:37Z"}
+{"ev": "reject", "id": "A-1463", "why": "NOEMA-kind ask: Noema stopped 2026-12-19 16:42; reviews/pass2 covered by A-1481/A-1484.", "ts": "2026-12-19T22:12:40Z"}
+{"ev": "reject", "id": "A-1464", "why": "NOEMA-kind ask: Noema stopped 2026-12-19 16:42; reviews/pass2 covered by A-1481/A-1484.", "ts": "2026-12-19T22:12:40Z"}
+{"ev": "reject", "id": "A-1465", "why": "Stale lane-starvation/pass2 snapshot; superseded by A-1486 mint-ahead REG48 + A-1484 pass2, Noema stopped 16:42.", "ts": "2026-12-19T22:12:41Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T22:12:43Z"}
+{"ev": "reject", "id": "A-1468", "why": "NOEMA-kind ask: Noema stopped 2026-12-19 16:42; reviews/pass2 covered by A-1481/A-1484.", "ts": "2026-12-19T22:12:44Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T22:12:45Z"}
+{"ev": "reject", "id": "A-1471", "why": "Superseded by A-1483 rule39 minors + mirror_check takeover.", "ts": "2026-12-19T22:12:46Z"}
+{"ev": "reject", "id": "A-1472", "why": "Stale lane-starvation/pass2 snapshot; superseded by A-1486 mint-ahead REG48 + A-1484 pass2, Noema stopped 16:42.", "ts": "2026-12-19T22:12:47Z"}
+{"ev": "reject", "id": "A-1474", "why": "Stale lane-starvation/pass2 snapshot; superseded by A-1486 mint-ahead REG48 + A-1484 pass2, Noema stopped 16:42.", "ts": "2026-12-19T22:12:47Z"}
+{"ev": "reject", "id": "A-1475", "why": "NOEMA-kind ask: Noema stopped 2026-12-19 16:42; reviews/pass2 covered by A-1481/A-1484.", "ts": "2026-12-19T22:12:47Z"}
+{"ev": "reject", "id": "A-1476", "why": "Stale lane-starvation/pass2 snapshot; superseded by A-1486 mint-ahead REG48 + A-1484 pass2, Noema stopped 16:42.", "ts": "2026-12-19T22:12:48Z"}
+{"ev": "reject", "id": "A-1478", "why": "Stale REVIEW-DEADLINE fallback snapshot (A-1417/A-1434 class); superseded by A-1482/A-1484.", "ts": "2026-12-19T22:12:50Z"}
+{"ev": "reject", "id": "A-1479", "why": "NOEMA-kind ask: Noema stopped 2026-12-19 16:42; reviews/pass2 covered by A-1481/A-1484.", "ts": "2026-12-19T22:12:51Z"}
+{"ev": "reject", "id": "A-677", "why": "Superseded/done, close evidence not machine-verifiable: Done: A-684 evidence R14-R deleted as flawed no-front-matter, so unreadable instance gone", "ts": "2026-12-19T22:13:26Z"}
+{"ev": "reject", "id": "A-678", "why": "Superseded/done, close evidence not machine-verifiable: Done: A-684 evidence R14-R deleted as flawed no-front-matter and reminted R14-R2 PENDING pass1 clean", "ts": "2026-12-19T22:13:27Z"}
+{"ev": "reject", "id": "A-714", "why": "Superseded/done, close evidence not machine-verifiable: Done: A-761 evidence GAPS-0336 verified landed e59d3cf7a0", "ts": "2026-12-19T22:13:28Z"}
+{"ev": "reject", "id": "A-730", "why": "Superseded/done, close evidence not machine-verifiable: Done: A-734 evidence U14 R35 pair pass2 clean, ravi copy CLAIMED Context-0330, noema copy CLAIMABLE", "ts": "2026-12-19T22:13:29Z"}
+{"ev": "reject", "id": "A-749", "why": "Superseded/done, close evidence not machine-verifiable: Done: A-774 evidence LEGIBILITY-U9-noema-R38 DONE since 0505, cross-review stamped", "ts": "2026-12-19T22:13:29Z"}
+{"ev": "reject", "id": "A-859", "why": "Superseded/done, close evidence not machine-verifiable: Done: A-867 evidence LEGIBILITY-U10 R49 pair both DONE, pass2 cleared", "ts": "2026-12-19T22:13:30Z"}
+{"ev": "reject", "id": "A-888", "why": "Superseded/done, close evidence not machine-verifiable: Done: A-908 evidence states raise10 exemption is in code; remaining slowness kept as A-908", "ts": "2026-12-19T22:13:32Z"}
+{"ev": "reject", "id": "A-1007", "why": "Superseded/done, close evidence not machine-verifiable: Done: direct PDF production running 2026-12-19, U8 v30 and U9 v5 building after U6/U7 accepted", "ts": "2026-12-19T22:13:33Z"}
+{"ev": "reject", "id": "A-1021", "why": "Superseded/done, close evidence not machine-verifiable: Done: GAPS-1736 verified in fresh git 87fbac972 per A-1031 evidence", "ts": "2026-12-19T22:13:35Z"}
+{"ev": "reject", "id": "A-1031", "why": "Superseded/done, close evidence not machine-verifiable: Done: GAPS-1836 verified in fresh git 07bef79fb0 per A-1042 evidence", "ts": "2026-12-19T22:13:36Z"}
+{"ev": "reject", "id": "A-1040", "why": "Superseded/done, close evidence not machine-verifiable: Done/superseded: U6 v16 accepted final 2026-12-19 13:31, competition ended 2026-12-18 21:37", "ts": "2026-12-19T22:13:36Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T22:13:37Z"}
+{"ev": "reject", "id": "A-1064", "why": "Superseded/done, close evidence not machine-verifiable: Done: GAPS-2136 verified in fresh git 17986c7fc1 per A-1092 evidence", "ts": "2026-12-19T22:13:38Z"}
+{"ev": "reject", "id": "A-1080", "why": "Superseded/done, close evidence not machine-verifiable: Done: asset registry now 878 entries and U1 assets PASS 597/597 on 2026-12-19, not empty", "ts": "2026-12-19T22:13:38Z"}
+{"ev": "reject", "id": "A-1117", "why": "Superseded/done, close evidence not machine-verifiable: Done: GAPS gate chain progressed past GAPS-2336 to GAPS-1636 verify in A-1485 (2026-12-19)", "ts": "2026-12-19T22:13:39Z"}
+{"ev": "reject", "id": "A-1129", "why": "Superseded/done, close evidence not machine-verifiable: Done: GAPS gate chain progressed past GAPS-0036d to GAPS-1636 verify in A-1485 (2026-12-19)", "ts": "2026-12-19T22:13:40Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T22:13:40Z"}
+{"ev": "reject", "id": "A-1138", "why": "Superseded/done, close evidence not machine-verifiable: Done: A-1159 evidence GAPS-0136 gate landed in jobs.py:461, planted 6/6", "ts": "2026-12-19T22:13:41Z"}
+{"ev": "reject", "id": "A-1154", "why": "Superseded/done, close evidence not machine-verifiable: Done: A-1179 evidence U8 STATUS v10 score 72 matches score-v10.md, A-1154 premise superseded; U8 v29 landed 0a240fc8", "ts": "2026-12-19T22:13:42Z"}
+{"ev": "reject", "id": "A-1161", "why": "Superseded/done, close evidence not machine-verifiable: Done: GAPS gate chain progressed past GAPS-0236 to GAPS-1636 verify in A-1485 (2026-12-19)", "ts": "2026-12-19T22:13:44Z"}
+{"ev": "reject", "id": "A-1241", "why": "Superseded/done, close evidence not machine-verifiable: Done: A-1273 evidence GAPS-0536 verified landed fresh git", "ts": "2026-12-19T22:13:44Z"}
+{"ev": "reject", "id": "A-1250", "why": "Superseded/done, close evidence not machine-verifiable: Done: A-1265 evidence REG19 conflict drained, clearing the CONFLICT-HOLD queue block", "ts": "2026-12-19T22:13:45Z"}
+{"ev": "reject", "id": "A-1273", "why": "Superseded/done, close evidence not machine-verifiable: Done: A-1291 evidence GAPS-0636 verified landed fresh git 04a9b2aef9", "ts": "2026-12-19T22:13:46Z"}
+{"ev": "reject", "id": "A-1325", "why": "Superseded/done, close evidence not machine-verifiable: Done: jobs.py syntax error fixed in tree minutes later, retry succeeded (evidence in ask).", "ts": "2026-12-19T22:13:47Z"}
+{"ev": "reject", "id": "A-1439", "why": "Superseded/done, close evidence not machine-verifiable: Done: video-build U1-U7 launched, 78/83 beats built (STATUS 15:59, A-1473).", "ts": "2026-12-19T22:13:48Z"}
+{"ev": "reject", "id": "A-1456", "why": "Superseded/done, close evidence not machine-verifiable: Done: U9-U14 structures done, scores 89/95/97/91/93/88, U9 v5 building.", "ts": "2026-12-19T22:13:48Z"}
+{"ev": "reject", "id": "A-1458", "why": "Superseded/done, close evidence not machine-verifiable: Done: two-board dashboards time-series every 30min running 2026-12-19.", "ts": "2026-12-19T22:13:49Z"}
+{"ev": "reject", "id": "A-1467", "why": "Superseded/done, close evidence not machine-verifiable: Done: time-series two-board dashboards every 30min running 2026-12-19.", "ts": "2026-12-19T22:13:49Z"}

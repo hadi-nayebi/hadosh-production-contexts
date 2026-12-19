@@ -1,0 +1,14 @@
+session_id: sz-testb-20261219-1708-worker
+17:08:46 step 1 RUN git fetch + read OPS-LANE-WAKEUP
+17:08:53 step 1 EXIT 0 fetch done
+17:09:19 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1708 --side ravi --claim
+17:09:51 step 2 EXIT 4 lane_wake
+17:10:06 step 3 RUN asks seen/open/lens + ls previous TestB reports
+17:10:09 step 3 EXIT 0 asks+ls done
+17:10:21 step 4 RUN fresh head + ask count + REG48 lifecycle grep
+17:10:24 step 4 EXIT 0 head/count/lifecycle read
+17:10:55 DECIDE picked none exit4: both REG48 copies review-blocked, no claimable ravi-side work; route mint+picker asks, do not hand-pick
+17:10:55 step 5 RUN write TLDR 20261219-1708.md
+17:10:55 step 5 EXIT 0 TLDR written
+17:11:02 step 6 RUN jobcommit TLDR-B1708
+17:11:13 step 6 EXIT 0 jobcommit queued

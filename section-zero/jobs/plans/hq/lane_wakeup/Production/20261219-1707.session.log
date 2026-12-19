@@ -1,0 +1,34 @@
+session_id: prod-worker-20261219-1707-b41c
+17:07:29 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py; date
+17:07:29 step 1 EXIT 0 files present, stamp 20261219-1707 EST
+17:07:40 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+17:07:40 step 2 EXIT 0 OPS-LANE-WAKEUP v15 read
+17:07:40 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+17:07:45 step 3 EXIT 128 shallow.lock held by another git process; retry later
+17:07:40 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+17:07:42 step 4 EXIT 0 seen; open asks listed oldest A-135; lens growth
+17:08:00 step 5 RUN ls -t plans/hq/lane_wakeup/Production/*.md | head -20; cat plans/hq/lane_wakeup/Production/20261219-1702.md
+17:08:00 step 5 EXIT 0 previous wake 1702 picked none, resp present
+17:08:13 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1707 --side ravi --run-kind production --claim
+17:08:57 step 6 EXIT 3 NONE claimable; ESCALATION resp-debt debt=6 oldest 20261218-0110, pick not blocked
+17:08:57 DECIDE picked none is production-caught-up, not a mint fault; owed REG48 reviews go in actions for PART B, worker does not stamp
+17:09:00 step 7 RUN cat plans/hq/lane_wakeup/Production/20261219-1702-resp.md
+17:09:00 step 7 EXIT 0 resp present, exit none (A-1443 class already asked)
+17:09:00 step 8 RUN python3 census of plans/job_instances front matter by run_kind/lifecycle
+17:09:05 step 8 EXIT 0 production 325 DONE267 HELD37 CLAIMABLE0 SUBMITTED0; test SUBMITTED REG48-noema, IN_REVIEW REG48-ravi, PENDING 0
+17:09:00 step 9 RUN ls plans/plan/gap_reviews/; grep CATALOG GAP REVIEW plans/plan/PIPELINE.md
+17:09:00 step 9 EXIT 0 growth lens: GAP-10 due graduated=11, only README.md present (A-1350 already open)
+17:09:10 step 10 RUN sed/grep REG48 pair instance front matter
+17:09:10 step 10 EXIT 0 noema SUBMITTED Execute-1701; ravi IN_REVIEW side_review TestB-agent yes
+17:09:16 step 11 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > scratch; wc/grep counts
+17:09:16 step 11 EXIT 0 48 open, 47 REPEATED, oldest A-135, newest A-1492
+17:09:30 step 12 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 FETCH_HEAD
+17:09:37 step 12 EXIT 0 fetch ok, head ca4250e9d099db39900b077acf1a3d5002bb409f 22:07:16Z
+17:09:45 step 13 RUN git ls-tree -r --name-only FETCH_HEAD | grep REG48
+17:09:49 step 13 EXIT 0 REG48 files under section-zero/jobs/plans/job_instances/
+17:09:53 step 14 RUN git show FETCH_HEAD:section-zero/jobs/plans/job_instances/PDF-SEG-DRAFT-U7S5-{noema,ravi}-REG48.md | grep lifecycle/claimed_by
+17:09:53 step 14 EXIT 0 fresh git matches local: noema SUBMITTED Execute-1701, ravi IN_REVIEW TestB-1655
+17:10:28 step 15 RUN write plans/hq/lane_wakeup/Production/20261219-1707.md and 20261219-1707.session.log
+17:10:28 step 15 EXIT 0 TLDR + session log written
+17:10:40 step 16 RUN python3 plans/context/jobcommit.py TLDR-P1707 "Production wakeup 1707 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-1707.md plans/hq/lane_wakeup/Production/20261219-1707.session.log plans/hq/asks.jsonl --author ravi
+17:10:40 step 16 EXIT pending see TLDR commit line queued TLDR-P1707
