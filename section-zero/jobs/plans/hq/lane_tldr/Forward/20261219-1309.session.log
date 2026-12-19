@@ -1,0 +1,15 @@
+session_id: fwd1309-20261219-reg45
+RUN quota+head+compare+tree sync via gh_push call/R exit 0 quota 4519 head 78af60b85bfc
+RUN fetch OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml exit 0
+RUN fetch REG39-R/40/41/42-noema DONE REG43-noema DONE REG44-noema SUBMITTED exit 0
+RUN head recheck 0959b0781842 compare exit 0 REG45 pair + REG44 + n-3179 changed
+RUN fetch REG45-noema CLAIMABLE priority10 pass2 clean, REG45-ravi PENDING, REG44-noema IN_REVIEW, REG40/42-ravi DONE exit 0
+RUN code search CLAIMABLE side:noema total 0, CLAIMABLE total 0, REG45 total 0 exit 0 (index lag)
+DECIDE pick REG45-noema, story-order next, side:noema builder
+RUN claim gh_batch exit 0 commit 9085754e72fe, readback byte-identical
+RUN fetch transcript f120a07a segments d8e9b4bc standards 02ed877b skill pdf_checks container_checks exit 0 blob-exact vs pins, skill_sha 80910dfc match
+RUN pdf_checks context verbatim on local git mirror (cite sha substituted, no clone) PASS exit 0, Purpose count 1
+RUN container_checks note PASS exit 0
+SKIP lane_wake.py execution on synced code (execution-risk); front-matter proof instead
+BLOCKED none
+EXIT 0
