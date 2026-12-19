@@ -43,8 +43,13 @@ def locked_transcript(plans, n):
     """Return (path, canonical) for the unit's locked transcript, or (None, False)."""
     d = os.path.join(plans, "context", "units", "unit-%02d" % n)
     canonical = os.path.join(d, "TRANSCRIPT_LOCKED.md")
-    if os.path.isfile(canonical) and os.path.getsize(canonical) > 0:
-        return canonical, True
+    if os.path.isfile(canonical):
+        try:
+            with open(canonical, errors="replace") as fh:
+                if fh.read().strip():
+                    return canonical, True
+        except OSError:
+            pass
     for path in sorted(glob.glob(os.path.join(d, "TRANSCRIPT*.md"))):
         try:
             with open(path, errors="replace") as fh:
@@ -142,6 +147,12 @@ def selftest():
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "w").close()
     run("planted C3 empty canonical", empty_canonical, ["C3"])
+    def ws_canonical(r):
+        _plant(r, 1, transcript=None)
+        d = os.path.join(r, "context", "units", "unit-01")
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "w").write("   \n")
+    run("planted C3 whitespace-only canonical", ws_canonical, ["C3"])
     def dir_canonical(r):
         _plant(r, 1, transcript=None)
         os.makedirs(os.path.join(r, "context", "units", "unit-01", "TRANSCRIPT_LOCKED.md"))
