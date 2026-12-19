@@ -1,0 +1,32 @@
+session_id: ctx-worker-20261218-232806-est
+23:28:30 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?; git log -1 --oneline FETCH_HEAD
+23:28:34 step 1 EXIT 0 bffc09346b batch 23:27:21: 8 jobs (+307 -0 lines, 24 files)
+23:28:37 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+23:28:38 step 2 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+23:28:45 step 3 RUN ls -t plans/hq/lane_wakeup/Context/ | head -12; echo ---; ls plans/hq/lane_wakeup/Context/*-resp.md 2>/dev/null | tail -3
+23:28:45 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; echo seen_exit:$?; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; echo open_exit:$?; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next; echo lens_exit:$?
+23:28:46 step 3 EXIT 0 plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R7-resp.md
+23:28:48 step 4 EXIT 0 lens_exit:0
+23:28:54 step 5 RUN cat plans/hq/lane_wakeup/Context/20261218-2325.md; echo ===RESP===; cat plans/hq/lane_wakeup/Context/20261218-2325-resp.md
+23:28:54 step 5 EXIT 0 🎯 A-852 LANE · Close Context resp-debt debt=6 oldest 20261216-0944 · evidence Context 2325 lane_wake ESCALATION resp-debt debt=6 · flaw: communication
+23:29:02 step 6 RUN date +%H:%M:%S; python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2328 --side ravi --claim; echo lane_wake_exit:$?
+23:29:36 step 6 EXIT 0 lane_wake_exit:3
+23:29:44 step 7 RUN python3 - <<PY
+import glob,re,collections
+c=collections.Counter()
+for f in glob.glob("plans/job_instances/*.md"):
+ t=open(f,errors="ignore").read()
+ m=re.search(r"^lifecycle:\s*(\S+)",t,re.M)
+ if m: c[m.group(1).strip(chr(34))]+=1
+print(dict(c))
+PY
+23:29:45 step 7 EXIT 0 {'DONE': 791, 'INVALIDATED': 242, 'REJECTED': 34, 'KILLED': 21, 'HELD': 40, 'CANCELLED': 27}
+23:29:49 step 8 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx2328-asks.txt; wc -l ~/workspace/scratch/ctx2328-asks.txt; grep -c REPEATED ~/workspace/scratch/ctx2328-asks.txt; head -1 ~/workspace/scratch/ctx2328-asks.txt | cut -c1-160; grep -o "A-[0-9]*" ~/workspace/scratch/ctx2328-asks.txt | head -9 | tr "\n" " "; echo
+23:29:50 step 8 EXIT 0 A-53 A-89 A-100 A-136 A-148 A-156 A-171 A-99 A-99
+23:29:58 step 9 RUN sed -E "s/.*(A-[0-9]+).*/\1/" ~/workspace/scratch/ctx2328-asks.txt | head -9 | tr "\n" " "; echo; tail -1 ~/workspace/scratch/ctx2328-asks.txt | cut -c1-200; cat plans/hq/lane_wakeup/Context/20261218-2328.session.log
+23:29:58 step 9 EXIT 0 23:29:58 step 9 RUN sed -E "s/.*(A-[0-9]+).*/\1/" ~/workspace/scratch/ctx2328-asks.txt | head -9 | tr "\n" " "; echo; tail -1 ~/workspace/scratch/ctx2328-asks.txt | cut -c1-200; cat plans/hq/lane_wake
+23:30:23 step 10 RUN python3 ~/workspace/scratch/ctx2328_write_tldr.py && cat plans/hq/lane_wakeup/Context/20261218-2328.md
+23:30:24 step 10 EXIT 0 🎯 A-852 LANE · Close Context resp-debt debt=6 oldest 20261216-0944 · evidence Context 2328 lane_wake ESCALATION resp-debt debt=6 · flaw: communication
+23:30:31 DECIDE picked-none is mint fault, no duplicate ask; repeat A-1069/A-1105 and A-852
+23:30:37 step 11 RUN python3 plans/context/jobcommit.py TLDR-2328 "Context wakeup 2328 picked none mint fault" --files plans/hq/lane_wakeup/Context/20261218-2328.md plans/hq/lane_wakeup/Context/20261218-2328.session.log plans/hq/asks.jsonl --author ravi; echo jobcommit_exit:$?
+23:30:38 step 11 EXIT 0 jobcommit_exit:0

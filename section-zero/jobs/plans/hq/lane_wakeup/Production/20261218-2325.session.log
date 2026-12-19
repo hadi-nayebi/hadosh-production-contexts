@@ -1,0 +1,16 @@
+session_id: prod-2325-20261218-worker-9f3a
+23:26:21 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+23:26:31 step 1 EXIT 0 
+23:26:31 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+23:26:31 step 2 EXIT 0 seen 
+23:26:31 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+23:26:32 step 3 EXIT 0 production 
+23:26:41 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+23:26:41 step 4 EXIT 0 lines=191
+23:26:42 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2325 --side ravi --run-kind production --claim
+23:27:13 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+23:27:21 step 6 RUN ls -lt ~/workspace/your_files/section-zero-pdfs-ravi/unit-0[678]/ + STATUS
+23:27:21 step 6 EXIT 0 statuses read
+23:27:29 DECIDE picked none exit3, production caught up not mint fault; U7 v5 pass2=82/0 structural is new
+23:27:53 step 7 RUN python3 plans/context/jobcommit.py TLDR-P2325 Production-2325-wakeup --files plans/hq/lane_wakeup/Production/20261218-2325.md plans/hq/lane_wakeup/Production/20261218-2325.session.log --author ravi
+23:27:57 step 7 EXIT 0 queued TLDR-P2325
