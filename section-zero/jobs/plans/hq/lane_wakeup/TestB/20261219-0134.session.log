@@ -1,0 +1,19 @@
+session_id: e99b0fab-aa5b-4bf1-9acc-66f91bf9d09e
+01:34:23 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+01:34:25 step 1 EXIT 0 fresh FETCH_HEAD fetched
+01:34:35 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+01:34:35 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+01:34:35 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+01:34:43 step 2 EXIT 0 seen
+01:34:43 step 3 EXIT 0 169 open, oldest A-37 age 720 runs/3264m
+01:34:43 step 4 EXIT 0 lens growth
+01:34:43 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0134 --side ravi --claim
+01:35:01 step 5 EXIT 3 NONE claimable, resp-debt 6 oldest 20261218-1603
+01:35:01 step 6 RUN lifecycle census + owed-review scan (grep lifecycle/claimed_by in plans/job_instances)
+01:35:52 step 6 EXIT 0 census DONE 792 HELD 40 REJECTED 34, 0 CLAIMABLE/SUBMITTED/IN_REVIEW/CLAIMED; 0127 resp now exists
+01:35:52 step 7 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what 'Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable at 0134, 0 CLAIMABLE/SUBMITTED/IN_REVIEW, 40 HELD' --evidence 'TestB 0134 lane_wake exit3 NONE claimable, fresh head cd26738393, resp-debt 6 oldest 20261218-1603; repeats A-1125/A-37'
+01:36:00 step 7 EXIT 0 ask A-1134
+01:36:00 step 8 RUN write TLDR plans/hq/lane_wakeup/TestB/20261219-0134.md
+01:36:33 step 8 EXIT 0 TLDR written
+01:36:33 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0134 'TestB 0134 picked none exit3' --files plans/hq/lane_wakeup/TestB/20261219-0134.md plans/hq/lane_wakeup/TestB/20261219-0134.session.log plans/hq/asks.jsonl --author ravi
+01:36:40 step 9 EXIT 0 QUEUED TLDR-B0134 depth 1
