@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U10S3-noema-REG34
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG34 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-10
   S3 (panels P11,P12,P13,P14,P15; beats B091.3 | B091.4 | B091.5 | B094 | B094.3) from DONE PDF-SEGMENT-U10-ravi-PROD; earlier unit-10 SEG-CONTEXT pairs are S1 CONF, S1 REG2 and S2 REG33, never S3 (only
@@ -146,8 +146,15 @@ critique:
   verdict: clean
   note: 'pass1 checked twice before record (create-criticize-update x2): (1) inputs exist, S3 P11-P15 B091.3/B091.4/B091.5/B094/B094.3 index3 of 6 prev S2, dependency PDF-SEGMENT-U10-ravi-PROD DONE fresh git 2af6c685, prev PDF-SEG-CONTEXT-U10S2-ravi-PROD-R DONE fresh git, priority4 held_on empty, no prior U10S3 context pair (only ravi PROD copy; unit-10 pairs S1 CONF, S1 REG2, S2 REG33); (2) recheck: same input both sides diff=side tokens only, input_sha e2d7d8e6 skill_sha 80910dfc identical, all 3 source pins match git hash-object and fresh tree (segments 18763a19, transcript 42c28f33, standards 02ed877b), standards_ids WHOLE transcript+visual groups T1-T4 V1-V45 49 ids verified against pinned STANDARDS.draft.json (A-1316), deliverable check binds --unit unit-10 --segment S3 --segment-index 3 --prev-segment S2 + V45, target outputs absent, mint_critique audit p0 clean both; pass2 owed noema (minted_by ravi both), leave PENDING'
   side: ravi
+- pass: 2
+  by: noema-antistall0918
+  at: '2026-12-19T14:24:45+00:00'
+  verdict: clean
+  note: 'pass2 noema-antistall0918 head 5867ef11: pair diff side tokens only (instance_id/side/lead_inbox/target paths/check paths/mint second), same input_sha e2d7d8e6 skill_sha 80910dfc both, 3 source pins exact in fresh tree (segments 18763a19 transcript 42c28f33 standards 02ed877b), standards_ids whole T1-T4 V1-V45 =49, depends PDF-SEGMENT-U10-ravi-PROD DONE and prev U10S2-ravi-PROD-R DONE re-fetched, scope unit-10 S3 index3 prev S2, deliverable check binds --unit unit-10 --segment S3 --segment-index 3 --prev-segment S2, target context_pack/submit absent both sides, held_on empty, minted_by ravi so pass2 noema is non-minter; clean -> CLAIMABLE'
+  side: noema
 history:
 - 2026-12-19T14:16:52+00:00 PLANNED->PENDING minted
+- 2026-12-19T14:24:45+00:00 PENDING->CLAIMABLE inputs ready critique pass2 clean by noema-antistall0918
 maker_run: ''
 ---
 # PDF-SEG-CONTEXT — Segment context pack
