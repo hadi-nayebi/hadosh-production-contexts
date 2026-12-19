@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U7S3-noema-REG42
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG42 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S3 (panels P5,P6; beats B071, B076) from DONE PDF-SEGMENT-U7-pool-PROD; earlier unit-07 SEG-CONTEXT pairs covered S1 (REG1) and S2 (REG41), S3 has only a ravi PROD copy, and S3 is the next unpaired segment
@@ -142,13 +142,20 @@ critique:
   by: ravi-sprint1212
   at: '2026-12-19T17:18:57+00:00'
   verdict: clean
-  note: 'pass1 checked twice before record (create-criticize-update x2): (1) PDF-APPLY not minted: no DONE PDF-STAMP80 exists (all CANCELLED/INVALIDATED), ready_when input absent, minting it would be held garbage; REG42 input unit-07 S3 panels P5-P6 beats B071/B076 index3 of 5 prev S2 per DONE PDF-SEGMENT-U7-pool-PROD segments.json, prev S2 context DONE (ravi PROD), no prior U7S3 context pair (only ravi PROD copy), next unpaired segment after REG41 U7S2, priority7 held_on empty. (2) recheck: pair diff side tokens+mint second only, input_sha 67516a33 skill_sha 80910dfc identical, type_version12 both, 3 source pins segments 8f82a9dd transcript b7665d70 standards 02ed877b, standards_ids WHOLE T1-T4 V1-V45 per A-1316, deliverable check binds --unit unit-07 --segment S3 --segment-index 3 --prev-segment S2, target context_pack absent both sides, mint_critique audit p0 clean both exit0; pass2 owed noema (minted_by ravi both), leave PENDING'
+  note: 'pass1 checked twice before record (create-criticize-update x2): (1) PDF-APPLY not minted: no DONE PDF-STAMP80 exists (all CANCELLED/INVALIDATED), ready_when input absent, minting it would be held
+    garbage; REG42 input unit-07 S3 panels P5-P6 beats B071/B076 index3 of 5 prev S2 per DONE PDF-SEGMENT-U7-pool-PROD segments.json, prev S2 context DONE (ravi PROD), no prior U7S3 context pair (only ravi
+    PROD copy), next unpaired segment after REG41 U7S2, priority7 held_on empty. (2) recheck: pair diff side tokens+mint second only, input_sha 67516a33 skill_sha 80910dfc identical, type_version12 both,
+    3 source pins segments 8f82a9dd transcript b7665d70 standards 02ed877b, standards_ids WHOLE T1-T4 V1-V45 per A-1316, deliverable check binds --unit unit-07 --segment S3 --segment-index 3 --prev-segment
+    S2, target context_pack absent both sides, mint_critique audit p0 clean both exit0; pass2 owed noema (minted_by ravi both), leave PENDING'
   side: ravi
 - pass: 2
   by: noema
   at: '2026-12-19T17:32:16+00:00'
   verdict: clean
-  note: 'pass2 n-3172 non-minting side answering r-2507: U7 S3 P5-P6 B071+B076 index3of5 prev S2 verified vs segments 8f82a9dd (S3 beats B071/B076 panels P5/P6 no consolidations) + transcript b7665d70 B071 pull-back shared house direction B076 material steps wood/brick/stone objective matches locked lines no S2 repeat no S4 invent pair diff side-tokens+mint second+step_stamps_missing template stamp only input_sha 67516a33 skill_sha 80910dfc type v12 standards whole T1-T4 V1-V45 3 source pins blob-exact at head context_pack field equals deliverable path target absent 404 held_on empty depends PDF-SEGMENT-U7-pool-PROD DONE pass1 clean'
+  note: 'pass2 n-3172 non-minting side answering r-2507: U7 S3 P5-P6 B071+B076 index3of5 prev S2 verified vs segments 8f82a9dd (S3 beats B071/B076 panels P5/P6 no consolidations) + transcript b7665d70 B071
+    pull-back shared house direction B076 material steps wood/brick/stone objective matches locked lines no S2 repeat no S4 invent pair diff side-tokens+mint second+step_stamps_missing template stamp only
+    input_sha 67516a33 skill_sha 80910dfc type v12 standards whole T1-T4 V1-V45 3 source pins blob-exact at head context_pack field equals deliverable path target absent 404 held_on empty depends PDF-SEGMENT-U7-pool-PROD
+    DONE pass1 clean'
   side: noema
 minted_by: ravi
 history:
@@ -158,6 +165,8 @@ history:
 - 2026-12-19T17:37:24+00:00 CLAIMED->RUNNING
 - 2026-12-19T17:37:24+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U7S3-noema-REG42/context_pack.md
 - 2026-12-19T17:51:12+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-wake1243
+- 2026-12-19T17:53:42+00:00 review-claim by ravi-sprint1249 expires 2026-12-19T18:23:42+00:00
+- 2026-12-19T17:53:50+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-19T17:56:04+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U7S3-noema-REG42/context_pack.md
@@ -165,12 +174,23 @@ maker_run: Execute-1231
 side_review:
   by: noema-wake1243
   verdict: 'yes'
-  evidence: 'sampled 5 claims from pack vs pinned transcript b7665d70 segments 8f82a9dd standards 02ed877b cites @cd2d8c72, wrong-count 0/5: (1) Purpose pull back house local space arrows together material steps ok; (2) S3 index 3 of 5 P5-P6 B071/B076 no consolidations ok; (3) P5 balloon verbatim B071 ok; (4) P6 balloon verbatim B076 ok; (5) whole-group standards 13-arrows + narration-adds-meaning/no-repetition + apply-groups-whole ok'
+  evidence: 'sampled 5 claims from pack vs pinned transcript b7665d70 segments 8f82a9dd standards 02ed877b cites @cd2d8c72, wrong-count 0/5: (1) Purpose pull back house local space arrows together material
+    steps ok; (2) S3 index 3 of 5 P5-P6 B071/B076 no consolidations ok; (3) P5 balloon verbatim B071 ok; (4) P6 balloon verbatim B076 ok; (5) whole-group standards 13-arrows + narration-adds-meaning/no-repetition
+    + apply-groups-whole ok'
   at: '2026-12-19T17:51:12+00:00'
 side_reviews:
 - by: noema-wake1243
   verdict: 'yes'
   at: '2026-12-19T17:51:12+00:00'
+reviewed_at: '2026-12-19T17:53:50+00:00'
+review_wait_minutes: 16.4
+review:
+  by: ravi-sprint1249
+  verdict: 'yes'
+  evidence: 'checks rerun 2/2 exit 0 (context_pack, hq_note); sampled 5 claims from pack, cites resolved @cd2d8c72, wrong-count 0/5: (1) Purpose pull back house local space arrows draw together shared house
+    direction material steps ok vs transcript B071/B076; (2) S3 index 3 of 5 P5/B071 P6/B076 no consolidations ok vs segments.json; (3) P5 balloon verbatim B071 ok; (4) P6 balloon verbatim B076 wood/brick/stone
+    ok; (5) 13-arrows local-space standard ok vs STANDARDS.draft.json'
+  at: '2026-12-19T17:53:50+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
