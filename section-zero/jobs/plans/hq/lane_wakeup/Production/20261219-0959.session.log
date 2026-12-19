@@ -1,0 +1,14 @@
+session_id: prod-worker-20261219-0959-b1
+09:59:27 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/job_types/ops/OPS-LANE-WAKEUP.md && sed -n '1,220p' plans/job_types/ops/OPS-LANE-WAKEUP.md
+09:59:27 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read
+09:59:40 step 2 RUN ls -t plans/hq/lane_wakeup/Production | head -20; python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+09:59:41 step 2 EXIT 0 seen; 198 open asks all REPEATED; lens communication
+09:59:50 step 3 RUN cat plans/hq/lane_wakeup/Production/20261219-0956.md and -resp.md
+09:59:50 step 3 EXIT 0 previous wake picked none caught up, resp paired
+10:00:00 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short=10 FETCH_HEAD; python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0959 --side ravi --run-kind production --claim
+10:00:06 step 4 EXIT 3 fetch ok head f20649356c; NONE claimable; ESCALATION resp-debt debt=5 oldest 20261218-0110
+10:00:30 step 5 RUN production/all lifecycle census over plans/job_instances/*.md; asks.py open to scratch, count lines/REPEATED
+10:00:30 step 5 EXIT 0 production DONE 267 HELD 37 REJECTED 5 INVALIDATED 11 CANCELLED 5; 0 open overall; 198 asks
+10:00:38 step 6 RUN grep A-699/A-1007/A-1350 in open asks; ls 20261218-0110*
+10:00:38 step 6 EXIT 0 asks already open; 0110 TLDR+log present, no -resp (lens communication finding)
+10:00:45 DECIDE picked none is caught-up not mint fault; no new ask, reference A-699/A-1007/A-1350
