@@ -1,0 +1,17 @@
+session_id: 04651b40-5323-4a92-b04c-3efbb13fdd31
+01:40:05 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+01:40:08 step 1 EXIT 0 fresh head 53c2f85f96
+01:40:10 step 2 RUN read OPS-LANE-WAKEUP.md v15 + OPS-LANE-RESPOND.md v16 + plans/AGENTS.md + job_types/AGENTS.md + previous 20261219-0137 pair
+01:40:30 step 2 EXIT 0 previous picked none, resp paired
+01:40:35 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+01:40:36 step 3 EXIT 0 seen ok; open list large, oldest A-37 repeated, newest A-1135
+01:40:40 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+01:40:40 step 4 EXIT 0 allocation
+01:40:58 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0140 --side ravi --claim
+01:41:45 step 6 RUN census+asks-count
+01:41:45 step 5 EXIT 3 NONE claimable, resp-debt 6 oldest 20261218-1603
+01:41:45 step 6 EXIT 0 DONE 792 HELD 40 REJECTED 34, 0 CLAIMABLE/SUBMITTED/IN_REVIEW/CLAIMED in 1157
+01:42:01 step 7 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what ... --evidence ...
+01:42:17 step 7 EXIT 0 A-1136
+01:42:17 step 8 RUN write TLDR 20261219-0140.md + jobcommit TLDR-B0140
+01:42:33 step 8 EXIT 0 jobcommit TLDR-B0140 queued (see TLDR commit line)

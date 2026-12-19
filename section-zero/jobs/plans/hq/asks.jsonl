@@ -7285,3 +7285,12 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T06:40:33Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T06:41:46Z"}
 {"ev": "add", "id": "A-1136", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable at 0140, 0 CLAIMABLE/SUBMITTED/IN_REVIEW, 40 HELD", "evidence": "TestB 0140 lane_wake exit3 NONE claimable, fresh head 7888205861, resp-debt 6 oldest 20261218-1603; repeats A-1135/A-37", "concept": "C149", "ts": "2026-12-19T06:42:01Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T06:42:08Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T06:42:14Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T06:42:15Z"}
+{"ev": "add", "id": "A-1137", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side writer stamps kind outside atomic|composite or atomic-with-children; write() now refuses (GAPS-0136 row59)", "evidence": "LIFECYCLE_GAPS row59; census 1157 atomic1145 composite7; planted 6/6 refuse; selftest 898/898", "concept": "C102", "ts": "2026-12-19T06:43:34Z"}
+{"ev": "add", "id": "A-1138", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-0136 kind/children gate (copy scratch/gaps/jobs.py.gaps0136, selftest 898/898) if jobcommit queues/refuses singleton", "evidence": "row59; gate in local tree; GAPS-0036d absent fresh git e84b57d5f2", "concept": "C102", "ts": "2026-12-19T06:43:35Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T06:44:02Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-19T06:44:02Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T06:44:32Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-19T06:44:33Z"}
