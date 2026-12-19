@@ -7419,3 +7419,10 @@
 {"ev": "add", "id": "A-1154", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "truth", "what": "sync U8 STATUS.json with score-v9.md (71/100) so dashboard/board readers do not read score null / scorer running for a scored v9; scorer write must update STATUS in same step", "evidence": "Production 0229 lens truth: unit-08/STATUS.json version 9 score null scorer null state scorer running, while unit-08/score-v9.md Overall 71/100; production census DONE267 HELD37 0 open recomputed matches 0226", "concept": "C463", "ts": "2026-12-19T07:31:04Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T07:32:12Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T07:32:13Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T07:32:47Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T07:32:47Z"}
+{"ev": "add", "id": "A-1155", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable at 0231, 0 CLAIMABLE/SUBMITTED/IN_REVIEW, 40 HELD", "evidence": "TestB 0231 lane_wake exit3 NONE claimable, fresh head 672d6e20b3, resp-debt 6 oldest 20261218-1603; repeats A-1153/A-37", "concept": "C149", "ts": "2026-12-19T07:32:50Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T07:32:55Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T07:32:56Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T07:33:44Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-19T07:33:44Z"}

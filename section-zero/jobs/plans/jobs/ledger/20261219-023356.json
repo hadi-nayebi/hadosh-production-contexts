@@ -1,0 +1,84 @@
+[
+ {
+  "job_id": "TLDR-B0231",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0231.md",
+   "hq/lane_wakeup/TestB/20261219-0231.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0231 picked none lane_wake exit3",
+  "enqueued_at": 1797665586.3257313
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-2243-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/75660.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-19 03:03 EST (62028)",
+  "enqueued_at": 1797665586.9605153
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-2343-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/75754.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-19 03:03 EST (62028)",
+  "enqueued_at": 1797665588.9483013
+ },
+ {
+  "job_id": "ESC-ALARM-TESTB-LANE-20261219-0043-RESP",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/75801.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-19 03:03 EST (62028)",
+  "enqueued_at": 1797665591.253221
+ },
+ {
+  "job_id": "SWEEP-0233",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-0231__context__0231.md",
+   "hq/team_ravi/testb-20261219-0230__testb__0230.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

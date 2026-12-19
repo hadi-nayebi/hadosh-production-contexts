@@ -1,0 +1,31 @@
+session_id: TestB-0231-d874c0cb
+02:32:10 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+02:32:12 step 1 EXIT 0 e69afd5883 batch 02:31:14: 3 jobs (+182 -8 lines, 13 files)
+02:32:12 step 2 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py && ls -t plans/hq/lane_wakeup/TestB/*.md | head -6
+02:32:12 step 2 EXIT 0 plans/core/jobs/lane_wake.py
+02:32:12 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+02:32:12 step 3 EXIT 0 seen
+02:32:13 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr | head -5; python3 plans/hq/asks.py open --job sz-testb-lane-tldr | wc -l
+02:32:13 step 4 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) ·
+02:32:13 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+02:32:13 step 5 EXIT 0 production
+02:32:23 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0231 --side ravi --claim; echo LANE_EXIT=$?
+02:32:37 step 6 EXIT 0 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+02:32:41 step 7 RUN grep -h '^lifecycle:' plans/job_instances/*.md | sort | uniq -c | sort -rn; ls plans/job_instances/*.md | wc -l
+02:32:41 step 7 EXIT 0 792 lifecycle: DONE
+02:32:41 step 8 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+02:32:44 step 8 EXIT 0 672d6e20b3 batch 02:32:16: 3 jobs (+85 -8 lines, 9 files)
+02:32:50 DECIDE picked-none shape follows 0228; open asks summarized count/oldest, full list in ledger; lens production checked via census
+02:32:50 step 9 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what 'Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable at 0231, 0 CLAIMABLE/SUBMITTED/IN_REVIEW, 40 HELD' --evidence 'TestB 0231 lane_wake exit3 NONE claimable, fresh head 672d6e20b3, resp-debt 6 oldest 20261218-1603; repeats A-1153/A-37'
+02:32:50 step 9 EXIT 0 A-1155
+02:33:04 step 10 RUN python3 -c "
+import re
+t=open('plans/hq/lane_wakeup/TestB/20261219-0231.md').read(); L=t.splitlines()
+assert re.fullmatch(r'\[WAKEUP · TestB · MINIMAL\] 0231',L[0])
+for p in ('picked','stamps','checks','commit','findings','session','history_read','actions','worker_session'):
+    assert sum(1 for x in L if re.match(r'^'+p+r':',x))==1,p
+assert 'claimed none · submitted none' in t and 'commit: queued TLDR-B0231' in t
+print('TLDR shape OK')"
+02:33:04 step 10 EXIT 0 TLDR shape OK
+02:33:04 step 11 RUN python3 plans/context/jobcommit.py TLDR-B0231 'TestB 0231 picked none lane_wake exit3' --files plans/hq/lane_wakeup/TestB/20261219-0231.md plans/hq/lane_wakeup/TestB/20261219-0231.session.log plans/hq/asks.jsonl --author ravi
+02:33:06 step 11 EXIT 0 2026-12-19 02:33:06 QUEUED TLDR-B0231 catalog/done (rowless): TestB 0231 picked none lane_wake exit3 (3 files, depth 1)
