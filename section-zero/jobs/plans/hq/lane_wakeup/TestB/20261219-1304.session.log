@@ -1,0 +1,28 @@
+session_id: testb-worker-20261219-1304-1275fe55
+13:05:17 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+13:05:21 step 1 EXIT 0 
+13:05:21 step 2 RUN git -C /home/hatch/workspace/section-zero/repo rev-parse FETCH_HEAD
+13:05:21 step 2 EXIT 0 e12a388cecadb58b0b3bb7267ea15ab8374e3d5d 
+13:05:21 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+13:05:21 step 3 EXIT 0 seen 
+13:05:21 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+13:05:22 step 4 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+13:05:22 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+13:05:22 step 5 EXIT 0 allocation 
+13:05:33 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1304 --side ravi --claim
+13:05:39 step 6 EXIT 0 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt TestB debt=10 oldest 20261218-1603: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps SKIPPED PDF-SEG-CONTEXT-U6S4-
+13:06:05 step 7 RUN sed instance REG43 noema + partner + skipped lifecycles
+exit0
+13:06:14 step 8 RUN cat context_pack + submit + deliverables fm
+13:06:14 step 8 EXIT 0 pack+submit read
+13:06:22 step 9 RUN pdf_checks context REG43 noema S4 + purpose count
+13:06:28 step 9 EXIT 0 pdf_checks context
+13:06:28 step 10 RUN container_checks note submit REG43
+13:06:29 step 10 EXIT 0 container note
+13:06:41 step 11 RUN sample5 cites @2eddc110 transcript/segments/standards + partner diff
+13:06:42 step 11 EXIT 0 cites resolve, partner diff wording only
+13:07:18 DECIDE cross-review evidence supports yes (checks 2/2, sampled 0/5 wrong, partner same facts); worker does not stamp, agent stamps; resp-debt/A-70 routed
+13:07:18 step 12 RUN write plans/hq/lane_wakeup/TestB/20261219-1304.md
+13:07:18 step 12 EXIT 0 TLDR written
+13:07:18 step 13 RUN python3 plans/context/jobcommit.py TLDR-B1304 TestB-1304-review-REG43-noema --files plans/hq/lane_wakeup/TestB/20261219-1304.md plans/hq/lane_wakeup/TestB/20261219-1304.session.log plans/hq/asks.jsonl --author ravi
+13:07:23 step 13 EXIT 0 jobcommit TLDR-B1304
