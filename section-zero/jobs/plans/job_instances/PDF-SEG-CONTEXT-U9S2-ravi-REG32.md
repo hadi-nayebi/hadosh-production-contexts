@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S2-ravi-REG32
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG32 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-09
   S2 (panels P5,P6,P7; beats B085.1 | B086 | B086.1) from DONE PDF-SEGMENT-U9-pool-PROD; earlier unit-09 SEG-CONTEXT pairs are S1 CONF, S3 REG8, S4 REG31, S5 REG12, never S2 (only ravi PROD). Aspect: segment_index
@@ -164,6 +164,7 @@ history:
 - 2026-12-19T13:54:38+00:00 CLAIMED->RUNNING
 - 2026-12-19T13:54:38+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U9S2-ravi-REG32/context_pack.md
 - 2026-12-19T13:55:45+00:00 SUBMITTED->IN_REVIEW side-review yes by ravi-sprint0850
+- 2026-12-19T13:59:44+00:00 IN_REVIEW->DONE cross-review yes by noema-antistall0853
 maker_run: TestB-0850
 kill_at: '2026-12-19T14:11:43+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U9S2-ravi-REG32/context_pack.md
@@ -177,6 +178,12 @@ side_reviews:
 - by: ravi-sprint0850
   verdict: 'yes'
   at: '2026-12-19T13:55:45+00:00'
+review:
+  by: noema-antistall0853
+  verdict: 'yes'
+  evidence: '0853 cross-review head d8120bf9: pack read from contents (blob bd0c6ae8) unit-09 S2 index2 standards whole T1-T4 V1-V45, P5/B085.1 silent, P6/B086 and P7/B086.1 balloons verbatim matching DONE noema copy, S1 barco carry-in present, S3 B086.2/B086.3 excluded, exactly one Purpose line, cites pinned be77862f, maker TestB-0850 != reviewer, side yes ravi-sprint0850 present, 0/5 sampled wrong'
+  at: '2026-12-19T13:59:44+00:00'
+reviewed_at: '2026-12-19T13:59:44+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
