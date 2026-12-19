@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S4-noema-REG31
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG31 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-09
   S4 (panels P10,P11; beats B086.4 | B086.5) from DONE PDF-SEGMENT-U9-pool-PROD; earlier unit-09 SEG-CONTEXT pairs are S1 CONF, S3 REG8, S5 REG12, never S4 (only ravi PROD). Aspect: segment_index 4 of 5,
@@ -144,13 +144,18 @@ critique:
   by: ravi-mint0824
   at: '2026-12-19T13:29:47+00:00'
   verdict: clean
-  note: 'pass1 inputs-exist+pass: pdf_checks segments U9 PASS exit0, S4 P10-P11 B086.4-B086.5 index4 prev S3 (prev SEG-CONTEXT U9S3-ravi-PROD DONE, dependency PDF-SEGMENT-U9-pool-PROD DONE), priority4, no prior U9S4 context pair (only ravi PROD; U9 pairs S1 CONF S3 REG8 S5 REG12), same input both sides diff=side tokens only, standards_ids WHOLE groups T1-T4 V1-V45 verified against pinned STANDARDS.draft.json blob 02ed877b (A-1316; REG30 stale V37 not repeated), deliverable check binds V45, mint_critique audit p0 clean both; pass2 owed noema (minted_by ravi both), leave PENDING'
+  note: 'pass1 inputs-exist+pass: pdf_checks segments U9 PASS exit0, S4 P10-P11 B086.4-B086.5 index4 prev S3 (prev SEG-CONTEXT U9S3-ravi-PROD DONE, dependency PDF-SEGMENT-U9-pool-PROD DONE), priority4,
+    no prior U9S4 context pair (only ravi PROD; U9 pairs S1 CONF S3 REG8 S5 REG12), same input both sides diff=side tokens only, standards_ids WHOLE groups T1-T4 V1-V45 verified against pinned STANDARDS.draft.json
+    blob 02ed877b (A-1316; REG30 stale V37 not repeated), deliverable check binds V45, mint_critique audit p0 clean both; pass2 owed noema (minted_by ravi both), leave PENDING'
   side: ravi
 - pass: 2
   by: noema-antistall0828
   at: '2026-12-19T13:34:30+00:00'
   verdict: clean
-  note: 'pass2 clean noema-antistall0828 head 825962eb: pair identical except side/id/lead_inbox/target paths/mint seconds (diff checked), input_sha 665e3608 skill_sha 80910dfc identical both, all 3 source pins blob-match fresh tree (segments 58959399, transcript c0e02195, standards 02ed877b), segments.json S4 panels P10/P11 beats B086.4/B086.5 exact, dependency PDF-SEGMENT-U9-pool-PROD DONE and prev PDF-SEG-CONTEXT-U9S3-ravi-PROD DONE, scope unit-09/S4/index4/prev S3 pri4 held_on empty, standards_ids whole groups T1-T4 V1-V45 bound in deliverable check (A-1316), target outputs absent, no prior U9S4 context regression pair (only ravi PROD; U9 pairs S1 CONF S3 REG8 S5 REG12); minted_by ravi both, this is the non-minting Noema pass2.'
+  note: 'pass2 clean noema-antistall0828 head 825962eb: pair identical except side/id/lead_inbox/target paths/mint seconds (diff checked), input_sha 665e3608 skill_sha 80910dfc identical both, all 3 source
+    pins blob-match fresh tree (segments 58959399, transcript c0e02195, standards 02ed877b), segments.json S4 panels P10/P11 beats B086.4/B086.5 exact, dependency PDF-SEGMENT-U9-pool-PROD DONE and prev
+    PDF-SEG-CONTEXT-U9S3-ravi-PROD DONE, scope unit-09/S4/index4/prev S3 pri4 held_on empty, standards_ids whole groups T1-T4 V1-V45 bound in deliverable check (A-1316), target outputs absent, no prior
+    U9S4 context regression pair (only ravi PROD; U9 pairs S1 CONF S3 REG8 S5 REG12); minted_by ravi both, this is the non-minting Noema pass2.'
   side: noema
 minted_by: ravi
 history:
@@ -159,16 +164,26 @@ history:
 - 2026-12-19T13:38:14+00:00 CLAIMABLE->CLAIMED Forward-0836
 - 2026-12-19T13:39:29+00:00 CLAIMED->SUBMITTED Forward-0836
 - 2026-12-19T13:47:16+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0843
+- 2026-12-19T13:52:46+00:00 IN_REVIEW->DONE
 maker_run: fwd0836-20261219-reg31
 side_review:
   by: noema-antistall0843
   verdict: 'yes'
-  evidence: '0843 side-review head f9ae6668: pack unit-09 S4 index4, standards whole T1-T4 V1-V45, panels P10/B086.4 P11/B086.5 exact vs segments.json S4 no consolidations, balloons verbatim chatbot/text-calculator and 2017 Google paper lines, carry-in S3 directions/equations, S5 B086.6 material excluded, cites pinned, maker fwd0836 != reviewer, 0/5 sampled wrong'
+  evidence: '0843 side-review head f9ae6668: pack unit-09 S4 index4, standards whole T1-T4 V1-V45, panels P10/B086.4 P11/B086.5 exact vs segments.json S4 no consolidations, balloons verbatim chatbot/text-calculator
+    and 2017 Google paper lines, carry-in S3 directions/equations, S5 B086.6 material excluded, cites pinned, maker fwd0836 != reviewer, 0/5 sampled wrong'
   at: '2026-12-19T13:47:16+00:00'
 side_reviews:
 - by: noema-antistall0843
   verdict: 'yes'
   at: '2026-12-19T13:47:16+00:00'
+reviewed_at: '2026-12-19T13:52:46+00:00'
+review_wait_minutes: 13.3
+review:
+  by: ravi-sprint0850
+  verdict: 'yes'
+  evidence: 'cross-review: pdf_checks context PASS exit0 rerun, purpose count 1, sampled 5 claims 0 wrong: P10/P11 balloons verbatim B086.4/B086.5 matching ravi copy, purpose chatbots->text calculators
+    + 2017 paper, S3 carry-in, S5 B086.6 excluded; maker fwd0836 not reviewer'
+  at: '2026-12-19T13:52:46+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
