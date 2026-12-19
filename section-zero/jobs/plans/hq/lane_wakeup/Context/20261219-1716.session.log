@@ -1,0 +1,13 @@
+session_id: ctx1716-dfe0414f8d8c
+17:16:53 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%H %ci %s" FETCH_HEAD
+17:16:57 step 1 EXIT 0 ff6587bd2d37991e9477940c18d2a8d39fc8fffc 2026-12-19 22:16:14 +0000 batch 17:16:03: 5 jobs (+144 -1 lines, 11 files)
+17:17:05 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1716 --side ravi --claim
+17:17:38 step 2 EXIT 3 NONE claimable.
+17:17:46 step 3 RUN grep -l "^lifecycle: \(SUBMITTED\|IN_REVIEW\|CLAIMABLE\|CLAIMED\|PENDING\)" plans/job_instances/*.md | while read f; do echo "$f $(grep -m1 "^lifecycle:" $f) $(grep -m1 "^claimed_by:" $f)"; done; grep -h "^lifecycle:" plans/job_instances/*.md | sort | uniq -c
+17:17:47 step 3 EXIT 0      37 lifecycle: REJECTED
+17:17:56 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr | wc -l; ls plans/job_instances/*REG48* 2>/dev/null; grep -H "^lifecycle:" plans/job_instances/*REG48*.md 2>/dev/null; date +%H:%M:%S
+17:17:56 step 4 EXIT 0 17:17:56
+17:17:00 DECIDE asks seen/open/lens run parallel to picker: 33 open, oldest A-100 REPEATED, lens truth
+17:17:56 DECIDE picked none exit 3 is mint fault not lane fault: census DONE 887 HELD 40, CLAIMABLE/CLAIMED/PENDING/SUBMITTED/IN_REVIEW all 0, both REG48 DONE; no review/xrev/pass2 owed, streams 4/5 cleared since 1710
+17:18:38 step 5 RUN python3 plans/context/jobcommit.py TLDR-1716 "Context 1716 wakeup picked none exit3 queue drained" --files plans/hq/lane_wakeup/Context/20261219-1716.md plans/hq/lane_wakeup/Context/20261219-1716.session.log plans/hq/asks.jsonl --author ravi
+17:18:39 step 5 EXIT 0 2026-12-19 17:18:39 QUEUED TLDR-1716 catalog/done (rowless): Context 1716 wakeup picked none exit3 queue drained (3 files, depth 2)

@@ -1,0 +1,160 @@
+[
+ {
+  "job_id": "GAPS-1636a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C122/C266 allocation-contract marks gated at write(); lifecycle row74; glossary PARTIAL",
+  "enqueued_at": 1797717062.7024825
+ },
+ {
+  "job_id": "TLDR-P1715b",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1715-resp.md",
+   "hq/lane_wakeup/Production/20261219-1715-resp.session.log",
+   "job_types/_later/OPS-LANE-RESPOND.md"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production resp 1715 accept caught up, lesson owner-request",
+  "enqueued_at": 1797718715.5982502
+ },
+ {
+  "job_id": "TLDR-1716",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1716-resp.md",
+   "hq/lane_wakeup/Context/20261219-1716-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-1716.md",
+   "hq/lane_wakeup/Context/20261219-1716.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1716 wakeup picked none exit3 queue drained"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1716",
+  "enqueued_at": 1797718719.8066628
+ },
+ {
+  "job_id": "SWEEP-1721",
+  "author": "ravi",
+  "files": [
+   "context/video_build/verdicts/U2-B010.md",
+   "context/video_build/verdicts/U2-B011.md",
+   "context/video_build/verdicts/U2-B012.md",
+   "context/video_build/verdicts/U2-B013.md",
+   "context/video_build/verdicts/U2-B014.md",
+   "context/video_build/verdicts/U2-B015.md",
+   "context/video_build/verdicts/U2-B016.md",
+   "context/video_build/verdicts/U3-B022.md",
+   "context/video_build/verdicts/U3-B023.md",
+   "context/video_build/verdicts/U3-B024.md",
+   "context/video_build/verdicts/U3-B025.md",
+   "context/video_build/verdicts/U3-B026.md",
+   "context/video_build/verdicts/U3-B031.md",
+   "context/video_build/verdicts/U3-B033.md",
+   "context/video_build/verdicts/U3-B034.md",
+   "context/video_build/verdicts/U3-B035.1.md",
+   "context/video_build/verdicts/U3-B035.md",
+   "hq/team_ravi/production-20261219-1718__production__1718.md",
+   "hq/team_ravi/testb-20261219-1718__testb__1718.md"
+  ],
+  "deletes": [],
+  "lines_added": 469,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "U2-B010.md": [
+    0,
+    2255
+   ],
+   "U2-B011.md": [
+    0,
+    1851
+   ],
+   "U2-B012.md": [
+    0,
+    1865
+   ],
+   "U2-B013.md": [
+    0,
+    2439
+   ],
+   "U2-B014.md": [
+    0,
+    2173
+   ],
+   "U2-B015.md": [
+    0,
+    2961
+   ],
+   "U2-B016.md": [
+    0,
+    2104
+   ],
+   "U3-B022.md": [
+    0,
+    1884
+   ],
+   "U3-B023.md": [
+    0,
+    2051
+   ],
+   "U3-B024.md": [
+    0,
+    1804
+   ],
+   "U3-B025.md": [
+    0,
+    2159
+   ],
+   "U3-B026.md": [
+    0,
+    2076
+   ],
+   "U3-B031.md": [
+    0,
+    2384
+   ],
+   "U3-B033.md": [
+    0,
+    1799
+   ],
+   "U3-B034.md": [
+    0,
+    1751
+   ],
+   "U3-B035.1.md": [
+    0,
+    1929
+   ],
+   "U3-B035.md": [
+    0,
+    2529
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 19 drifted text files"
+ }
+]
