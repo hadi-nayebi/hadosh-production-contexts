@@ -1,0 +1,77 @@
+[
+ {
+  "job_id": "TLDR-0253",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0252-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0252-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0252 accept",
+  "enqueued_at": 1797666939.4287064
+ },
+ {
+  "job_id": "DEV-0253a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2430.lock",
+   "hq/inbox_ravi/r-2430.md",
+   "plan/DESIGN_LOG.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/deviation_queue.json",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 36,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "deviation round31: round30 DONE 0/10, deviation 313/466 up2, 10 agreed keep-order, D102, r-2430",
+  "enqueued_at": 1797666954.0631273
+ },
+ {
+  "job_id": "DEV-0253b",
+  "author": "ravi",
+  "files": [
+   "plan/GLOSSARY.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "deviation round31 glossary md regen 313/466",
+  "enqueued_at": 1797666963.8487837
+ },
+ {
+  "job_id": "SWEEP-0257",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0253-resp.md",
+   "hq/team_ravi/context-20261219-0254__context__0254.md",
+   "hq/team_ravi/production-20261219-0255__production__0255.md",
+   "hq/team_ravi/testb-20261219-0255__testb__0255.md"
+  ],
+  "deletes": [],
+  "lines_added": 55,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
