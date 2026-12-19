@@ -1,0 +1,15 @@
+session_id: testb-2001-eca7d2dc
+20:01:25 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens
+20:01:58 step 1 EXIT 0 fetch ok, asks seen/open ok 123 open, lens growth
+20:01:58 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2001 --side ravi --claim
+20:07:14 step 2 EXIT 124 lane_wake timeout 180s no output, no claim recorded
+20:07:14 step 3 RUN python3 -u plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2001 --side ravi --claim (retry)
+20:10:48 step 3 EXIT 5 critique fallback PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R pass2 owed
+20:10:48 step 4 RUN mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R
+20:11:44 step 4 EXIT 0 audit PENDING p1 clean; inputs exist, source DONE, held_on empty
+20:11:44 step 5 RUN mint_critique.py record PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R --pass 2 --by TestB --side ravi --fallback --verdict clean
+20:14:03 step 5 EXIT 1 record refused already recorded by Sprint-1957 20:11 EST, audit now p2 clean
+20:14:03 DECIDE report critique-fallback pass2 clean already recorded, duplicate refused is race finding, repeat A-921
+20:14:49 step 6 RUN write TLDR 20261218-2001.md + asks add A-1044
+20:14:49 step 6 EXIT 0 TLDR written, A-1044 registered
+20:14:49 step 7 RUN jobcommit TLDR-B2001

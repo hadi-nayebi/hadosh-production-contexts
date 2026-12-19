@@ -1,0 +1,12 @@
+session_id: e217f870-7b04-4d0d-ab87-0d504a57da15
+20:12:15 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + previous pair 20261218-1959
+20:12:15 step 1 EXIT 0 fresh head 21fe399d19; previous resp exists
+20:12:28 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2011 --side ravi --claim
+20:14:58 step 2 EXIT 0 lane_wake output in scratch/ctx2011-lane_wake.txt
+20:15:20 DECIDE step2 EXIT line recorded cat exit; true lane_wake exit 4 NONE claimable all SKIPPED
+20:15:20 step 3 RUN asks.py seen/lens/open --job sz-ctx-lane-tldr
+20:15:20 step 3 EXIT 0 seen ok lens growth open 140 asks
+20:15:20 step 4 RUN python3 plans/core/jobs/mint_critique.py audit
+20:17:37 step 4 EXIT 124 mint_critique audit timed out 100s empty; picker offered no critique/review/pass2
+20:17:37 DECIDE picked none is real: lane_wake exit 4, lead-only UNIT-PDF queues, one noema-side skip, no owed review offered
+20:17:37 step 5 RUN write TLDR 20261218-2011.md and jobcommit TLDR-2011

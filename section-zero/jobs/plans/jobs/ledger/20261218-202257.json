@@ -1,0 +1,109 @@
+[
+ {
+  "job_id": "TLDR-1959",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1959-resp.md",
+   "hq/lane_wakeup/Context/20261218-1959-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1959",
+  "enqueued_at": 1797642682.0280073
+ },
+ {
+  "job_id": "TLDR-B2001",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-2001.md",
+   "hq/lane_wakeup/TestB/20261218-2001.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2001 critique-fallback pass2 clean already recorded, no build claimable",
+  "enqueued_at": 1797642907.1274679
+ },
+ {
+  "job_id": "TLDR-2002",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-2001-resp.md",
+   "hq/lane_wakeup/TestB/20261218-2001-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2001 blocked",
+  "enqueued_at": 1797642995.1054616
+ },
+ {
+  "job_id": "LIAISON-2013",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261218-2016__liaison__2016.md",
+   "hq/team_ravi/liaison-20261218-2017__liaison__2017.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison n-3022 brief A-1045 audit",
+  "enqueued_at": 1797643067.2131188
+ },
+ {
+  "job_id": "TLDR-2011",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-2011.md",
+   "hq/lane_wakeup/Context/20261218-2011.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 2011 picked none exit4",
+  "enqueued_at": 1797643069.7413082
+ },
+ {
+  "job_id": "SWEEP-2022",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/team_ravi/context-20261218-2018__context__2018.md",
+   "hq/team_ravi/testb-20261218-2016__testb__2016.md"
+  ],
+  "deletes": [],
+  "lines_added": 62,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
