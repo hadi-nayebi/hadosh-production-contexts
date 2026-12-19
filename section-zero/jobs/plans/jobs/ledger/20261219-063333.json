@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-0629",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/Context/20261219-0629-resp.md",
+   "hq/lane_wakeup/Context/20261219-0629-resp.session.log",
+   "hq/team_ravi/context-20261219-0631__context__0631.md",
+   "jobs/ctx/TLDR-0629.md"
+  ],
+  "deletes": [],
+  "lines_added": 72,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0629 resp accept REG24 REG25 cross-review concur",
+  "enqueued_at": 1797679900.9375625
+ },
+ {
+  "job_id": "SWEEP-0633",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0629-resp.md",
+   "hq/team_ravi/production-20261219-0630__production__0630.md"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
