@@ -20,3 +20,4 @@ resp_bind HQ resp field must be stem-derived path not TEST resp path (1347) | L�
 HQ resp-field TEST-resp refusal corrected r17b A-453 | L×I=6
 HQ TEST-path resp_bind refusal corrected r18b A-453 | L×I=6
 - OWNER-REQUEST resp verified/review lines must bind git evidence (head sha or cited commit/path), shape-only one-liners refuse: Context 20261219-0414-resp verified 'worker evidence in wakeup report, checks as reported' + review 'evidence supports accept' sealed accept/pass (r-2441 finding, confirmed fresh at 295ad8ee) | LxI=12 | run_evidence: OPS-LANE-WAKEUP-noema-R15
+- CLOSED n-3087: verified/review evidence gate landed in plans/core/jobs/resp_bind_check.py (stems >=20261219-0430, exactly one each, sha/plans-path/instance-id evidence token; thin one-liner plants refuse, bound passes, selftest 32/32) | run_evidence: OPS-LANE-WAKEUP-noema-R15

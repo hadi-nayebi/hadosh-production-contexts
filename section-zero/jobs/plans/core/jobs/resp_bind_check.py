@@ -60,7 +60,14 @@ the last one must equal the resp decision/exit; appending a corrected
 DECIDE line is the fix path. A named log that does not resolve refuses
 (fail-closed, n-2359 shape; census 2026-12-17: 1108 resps name a log,
 0 missing, 642 DECIDE lines all matching, 1 phrase contradicting = the
-A-253 case itself). Note exit: none beside decision blocked is the
+A-253 case itself).
+n-3087 (2026-12-19, owner-request LxI=12 from r-2441): verified/review
+lines must bind git evidence. Context 0414-resp sealed accept/pass with
+verified "worker evidence in wakeup report, checks as reported" and
+review "evidence supports accept" -- shape passed, substance bound
+nothing. For resp stems >= 20261219-0430 exactly one verified: and one
+review: line are required and each must cite evidence: a hex sha
+(7-40), a plans/ path, or an instance id. Older stems grandfathered. Note exit: none beside decision blocked is the
 type's own shape (lesson_exit_check), never a fault by itself.
 """
 import glob, json, os, re, sys, tempfile
@@ -183,6 +190,20 @@ def check(tldr_path, resp_path, landed=False, ledger_dir=None, hq_path=None):
                 if re.search(r"picked[ -]none", v):
                     errs.append(f"resp {key}: claims picked none but TLDR picked "
                                 f"{_pick_id(t_picked[0])} (contradiction refuses): {v!r}")
+
+
+    # --- verified/review evidence binding (n-3087, r-2441 LxI=12) ---
+    if stem >= "20261219-0430":
+        EVID = re.compile(r"\b[0-9a-f]{7,40}\b|plans/[^\s]+|"
+                          r"\b[A-Z][A-Z0-9]+(?:-[A-Z0-9]+)+-(?:noema|ravi)-R[0-9]+\b")
+        for key in ("verified", "review"):
+            vals = _one(L, key)
+            if len(vals) != 1:
+                errs.append(f"resp needs exactly one {key}: line binding git evidence, got {vals}")
+            elif not EVID.search(vals[0]):
+                errs.append(f"resp {key}: binds no git evidence (cite head/commit sha, "
+                            f"plans/ path or instance id; shape-only one-liner refuses, "
+                            f"n-3087): {vals[0]!r}")
 
     dec = _one(L, "decision")
     dec_head = dec[0].split()[0].strip("—-") if dec and dec[0].split() else ""
@@ -521,6 +542,28 @@ def selftest():
             bad += 1
             print(f"FAIL asks.jsonl restored, good resp passes again: {check(tldr, resp)}")
         total = len(cases) + len(fc_cases) + 1
+
+        # n-3087 verified/review evidence plants on a new-stem pair
+        t2 = os.path.join(lane_dir, "20261219-0430.md")
+        r2 = os.path.join(lane_dir, "20261219-0430-resp.md")
+        open(t2, "w").write(open(tldr).read())
+        thin = good + "verified: worker evidence in wakeup report, checks as reported\nreview: evidence supports accept\n"
+        bound = good + "verified: head 6eeef2ca read back, plans/job_instances/X.md DONE\nreview: checks exit 0 at 6eeef2ca, targets in tree\n"
+        for name, text, want in (
+                ("PLANT thin verified+review one-liners (n-3087/r-2441 case)", thin, 1),
+                ("PLANT verified bound, review thin (n-3087)",
+                 bound.replace("review: checks exit 0 at 6eeef2ca, targets in tree",
+                               "review: evidence supports accept"), 1),
+                ("PLANT new-stem resp missing verified/review (n-3087)", good, 1),
+                ("evidence-bound verified+review passes (n-3087)", bound, 0)):
+            open(r2, "w").write(text)
+            # team_post/hq binds target the old stem by construction; this
+            # plant judges only the verified/review gate's own errors.
+            errs = [e for e in check(t2, r2) if "verified" in e or "review:" in e]
+            if (1 if errs else 0) != want:
+                bad += 1
+                print(f"FAIL {name}: {errs}")
+        total += 4
         print(f"resp_bind_check selftest {total - bad}/{total}")
         return 1 if bad else 0
 

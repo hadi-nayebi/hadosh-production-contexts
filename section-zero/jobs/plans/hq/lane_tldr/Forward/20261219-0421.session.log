@@ -1,0 +1,7 @@
+session_id: fwd0421-20261219-picked-none-r16-done-r30-inreview
+RUN sync.py fresh head b78fb4591008e297884c1b9374bd0e3b98531bc7 exit 0 quota 4396/5000 compare 0ac49ae3c282...b78fb4591008 ahead 3, 23 files, 2 job_instances changed fetched at head
+RUN read OPS-LANE-TLDR v12/RESPOND v16/lanes.noema.yaml + r-2441 + n-3085 fresh at head exit 0
+RUN deliverable checks verbatim exit 0 (see verify.out)
+DECIDE picked none: changed instances OPS-LANE-WAKEUP-noema-R16 DONE Execute-0337, PDF-RAISE10-U8-noema-R30 IN_REVIEW Execute-0352; zero CLAIMABLE side:noema builder stands
+DECIDE queued TLDR-0421 for main batcher per batcher rule; no remote write, no approval card
+SKIP lane_wake.py picker: synced-repo execution-risk; diff census + fetched-instance proof instead, basis named in findings
