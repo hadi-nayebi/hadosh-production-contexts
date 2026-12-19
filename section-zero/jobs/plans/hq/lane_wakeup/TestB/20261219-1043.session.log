@@ -1,0 +1,18 @@
+session_id: TestB-1043-fa6f7f21
+10:44:09 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+10:44:11 step 1 EXIT 0 fresh head above
+10:44:11 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+10:44:11 step 2 EXIT 0 asks seen
+10:44:11 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr | head -20; count
+10:44:11 step 3 EXIT 0 open asks counted
+10:44:11 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+10:44:11 step 4 EXIT 0 lens
+10:44:17 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1043 --side ravi --claim
+10:44:22 step 5 EXIT 4 lane_wake claim output in scratch
+10:44:30 step 6 RUN grep lifecycle/claimed_by REG37 pair
+10:44:30 step 6 EXIT 0 REG37 lifecycles read
+10:44:30 DECIDE picked none exit4, no eligible review for TestB, mint ask
+10:45:02 step 7 RUN write TLDR plans/hq/lane_wakeup/TestB/20261219-1043.md
+10:45:02 step 7 EXIT 0 TLDR written
+10:45:09 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1043 'TestB 1043 picked none exit4' --files plans/hq/lane_wakeup/TestB/20261219-1043.md plans/hq/lane_wakeup/TestB/20261219-1043.session.log --author ravi
+10:45:10 step 8 EXIT 0 jobcommit

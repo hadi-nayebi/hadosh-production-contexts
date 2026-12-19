@@ -8779,3 +8779,12 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T15:41:14Z"}
 {"ev": "add", "id": "A-1380", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi-side test work for TestB: lane_wake exit4 NONE claimable 1040, REG37 pair both bound to noema stamps, 0 eligible for TestB", "evidence": "TestB 1040 lane_wake exit4 NONE claimable, resp-debt 8 oldest 20261218-1603, fresh head c447b9d56a35", "concept": "C149", "ts": "2026-12-19T15:41:55Z"}
 {"ev": "add", "id": "A-1381", "job": "sz-prod-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "record critique pass2 (non-minting side) on PDF-SEG-CONTEXT U6S2 REG38 pair so pair can go CLAIMABLE", "evidence": "Production 1041 lane_wake exit3 NONE claimable; REG38 pair PENDING minted_by ravi pass1 clean ravi-mint1034 15:40:28Z, pass2 owed noema, production DONE267 HELD37 0 open", "concept": "C312", "ts": "2026-12-19T15:41:58Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T15:44:09Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T15:44:09Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T15:44:11Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T15:44:11Z"}
+{"ev": "add", "id": "A-1382", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side write path stamps reassigned_*/reviewed_by_fallback/run_by_other_side non-string or reassigned_at non-ISO; write() now refuses (GAPS-1036)", "evidence": "LIFECYCLE_GAPS row68; census 1228 reassigned 125 each clean; planted 12/12 landed pre-fix; jobs selftest 1101/1101; r-2495", "concept": "C424", "ts": "2026-12-19T15:44:50Z"}
+{"ev": "add", "id": "A-1383", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py+review_deadline.py GAPS-1036 deadline-bypass gate (jobs selftest 1101/1101) when jobs-engine work-claim frees; lock in same manifest", "evidence": "jobcommit GAPS-1036a refused singleton jobs-engine held TLDR-1018c; gate in local tree; LIFECYCLE_GAPS row68", "concept": "C424", "ts": "2026-12-19T15:45:13Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T15:45:50Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-19T15:45:50Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "communication", "ts": "2026-12-19T15:45:56Z"}
