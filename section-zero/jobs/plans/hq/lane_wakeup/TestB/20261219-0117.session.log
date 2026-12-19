@@ -1,0 +1,14 @@
+session_id: testb-0117-46431c0b
+01:17:18 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+01:17:20 step 1 EXIT 0 64ec5f7324
+01:17:20 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr | head -20; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+01:17:20 step 2 EXIT 0 seen
+01:17:20 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0117 --side ravi --claim
+01:17:28 step 3 EXIT 3 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+01:17:43 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next; python3 plans/hq/asks.py open --job sz-testb-lane-tldr | wc -l; ls plans/hq/lane_wakeup/TestB/20261219-0115-resp.md plans/hq/lane_wakeup/TestB/20261218-0053* 2>&1 | head
+01:17:43 step 4 EXIT 0 communication
+01:17:43 step 5 RUN census lifecycle grep plans/job_instances
+01:17:43 step 5 EXIT 0 total 1156 CLAIMABLE 0 SUBMITTED 0 IN_REVIEW 0
+01:17:43 DECIDE picked none MINIMAL, re-print A-1125/A-1126 family not re-mint duplicates (A-37 oldest repeated)
+01:18:32 step 6 RUN write TLDR + jobcommit TLDR-B0117 --files plans/hq/lane_wakeup/TestB/20261219-0117.md plans/hq/lane_wakeup/TestB/20261219-0117.session.log plans/hq/asks.jsonl --author ravi
+01:18:42 step 6 EXIT 0 jobcommit queued TLDR-B0117

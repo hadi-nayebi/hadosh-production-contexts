@@ -7236,3 +7236,14 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T06:17:20Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T06:17:20Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T06:17:43Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T06:18:09Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T06:18:10Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T06:18:38Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T06:18:38Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T06:20:24Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T06:20:25Z"}
+{"ev": "add", "id": "A-1133", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Fix PDF-LEGIBILITY-U7-ravi-PROD mint: panel_ids.txt anchor-p1..p37 vs 22-page PDF/front-matter, checklist check cannot pass honestly; remint with 22 ids", "evidence": "Context 0116 run-checks 5/6 checklist exit1, checklist 22 panels vs panel_ids.txt 37, expected_pages 22", "concept": "C317", "ts": "2026-12-19T06:21:35Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T06:21:52Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T06:22:08Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T06:22:08Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-19T06:22:09Z"}
