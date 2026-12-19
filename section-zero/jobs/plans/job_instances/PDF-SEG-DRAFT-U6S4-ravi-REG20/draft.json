@@ -1,0 +1,95 @@
+{
+  "instance_id": "PDF-SEG-DRAFT-U6S4-ravi-REG20",
+  "panels": [
+    {
+      "axis_labels": [],
+      "balloons": [
+        {
+          "panel_id": "P7",
+          "text": "Look at the houseboat."
+        },
+        {
+          "panel_id": "P7",
+          "text": "That little step from the tip of boatness sets it apart. Where does that direction come from?"
+        }
+      ],
+      "beat_ids": [
+        "B062"
+      ],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/briefs/P7.txt",
+      "effect": "Only the short step-arrow at the tip is bright; the long boatness arrow and the houseboat stay dimmer, so the little step that sets the houseboat apart is the one element the eye follows.",
+      "panel_brief": "One full-frame scene in a dark computer-space void: a single houseboat sits at the far tip of one long boatness arrow, and one short bright step-arrow juts out from that tip at an angle, carrying the houseboat away from the main arrow line. Purpose: follow the little step that sets the houseboat apart back to the common origin and resolve it as the house direction, the average of a cluster.",
+      "panel_id": "P7",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/briefs/P7.prompt.txt",
+      "purpose": "follow the little step that sets the houseboat apart back to the common origin and resolve it as the house direction, the average of a cluster"
+    },
+    {
+      "axis_labels": [],
+      "balloons": [
+        {
+          "panel_id": "P8",
+          "text": "Let's take a copy of that little step back to the common origin."
+        },
+        {
+          "panel_id": "P8",
+          "text": "As the copy grows, it still points the same way."
+        }
+      ],
+      "beat_ids": [
+        "B063"
+      ],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/briefs/P8.txt",
+      "effect": "The copied step-arrow at the common origin lengthens while its direction stays fixed, so growth changes its length and never its pointing.",
+      "panel_brief": "One full-frame scene in a dark computer-space void: a copy of the short step-arrow stands at the glowing common origin and grows longer, its arrowhead pointing in exactly the direction the little step pointed at the houseboat tip, with a faint trail running back toward the distant houseboat. Purpose: follow the little step that sets the houseboat apart back to the common origin and resolve it as the house direction, the average of a cluster.",
+      "panel_id": "P8",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/briefs/P8.prompt.txt",
+      "purpose": "follow the little step that sets the houseboat apart back to the common origin and resolve it as the house direction, the average of a cluster"
+    },
+    {
+      "axis_labels": [],
+      "balloons": [
+        {
+          "panel_id": "P9",
+          "text": "That step points toward the idea of a house."
+        },
+        {
+          "panel_id": "P9",
+          "text": "It is part of what makes the houseboat a boat you can live on."
+        }
+      ],
+      "beat_ids": [
+        "B064"
+      ],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/briefs/P9.txt",
+      "effect": "The step-arrow line ends at the house shape, naming where the houseboat step was pointing all along: toward a house, the living part of the houseboat.",
+      "panel_brief": "One full-frame scene in a dark computer-space void: the grown step-arrow rises from the common origin and points straight at a simple house shape standing far ahead at the end of its line, while the small houseboat rests behind the origin on the boatness arrow. Purpose: follow the little step that sets the houseboat apart back to the common origin and resolve it as the house direction, the average of a cluster.",
+      "panel_id": "P9",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/briefs/P9.prompt.txt",
+      "purpose": "follow the little step that sets the houseboat apart back to the common origin and resolve it as the house direction, the average of a cluster"
+    },
+    {
+      "axis_labels": [],
+      "balloons": [
+        {
+          "panel_id": "P10",
+          "text": "As we draw closer, the house arrow resolves into a cluster."
+        },
+        {
+          "panel_id": "P10",
+          "text": "The direction we followed was its average."
+        }
+      ],
+      "beat_ids": [
+        "B065"
+      ],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/briefs/P10.txt",
+      "effect": "Close in, the house arrow is a cluster of small arrows around one central average arrow, so the direction followed was the average of the cluster.",
+      "panel_brief": "One full-frame scene in a dark computer-space void, close to the tip of the house arrow: the single arrow resolves into a cluster of many small arrows fanning slightly apart, and one central arrow runs through the middle of the cluster pointing the way the house arrow pointed. Purpose: follow the little step that sets the houseboat apart back to the common origin and resolve it as the house direction, the average of a cluster.",
+      "panel_id": "P10",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/briefs/P10.prompt.txt",
+      "purpose": "follow the little step that sets the houseboat apart back to the common origin and resolve it as the house direction, the average of a cluster"
+    }
+  ],
+  "segment": "S4",
+  "unit": "unit-06"
+}

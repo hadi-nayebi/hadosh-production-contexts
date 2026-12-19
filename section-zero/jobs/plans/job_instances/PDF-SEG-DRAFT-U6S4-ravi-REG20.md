@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U6S4-ravi-REG20
 type_version: 20
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG20 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S4 panels P7,P8,P9,P10 beats B062,B063,B064,B065 from DONE PDF-SEG-CONTEXT-U6S4-ravi-REG40 context pack (same pack both sides) and DONE PDF-SEGMENT-U6-ravi-PROD segments.json. Why this fill: REG19 covered
@@ -239,9 +239,19 @@ history:
 - 2026-12-19T20:41:56+00:00 CLAIMABLE->CLAIMED by Production-1540
 - 2026-12-19T20:46:09+00:00 CLAIMED->RUNNING
 - 2026-12-19T20:46:09+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/draft.json
+- 2026-12-19T20:49:28+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-19T21:01:56+00:00'
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/draft.json
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: 'sampled 5 claims: (1) P7 B062 balloon verbatim; (2) P8 B063 verbatim; (3) P9 B064 verbatim; (4) P10 B065 verbatim axis none; (5) purpose verbatim checks 5/5; wrong 0/5, cites/blobs resolved'
+  at: '2026-12-19T20:49:28+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-19T20:49:28+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

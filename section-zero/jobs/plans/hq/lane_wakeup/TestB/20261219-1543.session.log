@@ -1,0 +1,24 @@
+session_id: 9683ba09-7e15-4b57-a880-00136d62977d
+15:42:09 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py && date
+15:42:09 step 1 EXIT 0 both paths exist, stamp 20261219-1542
+15:42:20 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+15:42:27 step 2 EXIT 0 fresh head f9d00d389e5 batch 15:38:39
+15:42:35 step 3 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md, plans/AGENTS.md, plans/job_types/AGENTS.md, previous 20261219-1539.md
+15:42:45 step 3 EXIT 0 OPS-LANE-WAKEUP v15 read; previous wake picked none with paired resp
+DECIDE stamp 1543 for this wake, worker TestB-1543, session id from runtime
+15:43:20 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+15:43:31 step 4 EXIT 0 seen
+15:43:31 step 5 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+15:43:41 step 5 EXIT 0 315 open asks, oldest A-37 age 958 runs
+15:43:41 step 6 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+15:43:53 step 6 EXIT 0 lens growth
+15:43:53 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1543 --side ravi --claim
+15:45:10 step 7 EXIT 4 NONE claimable, 2 SKIPPED noema side, resp-debt 11 oldest 20261218-1603
+15:45:10 step 8 RUN grep lifecycle census plans/job_instances/*.md and REG47/REG20 ravi counterparts
+15:45:22 step 8 EXIT 0 census CLAIMABLE 2 both noema, CLAIMED 2 ravi REG47+REG20, 0 SUBMITTED/IN_REVIEW
+15:45:22 step 9 RUN grep graduated_version job_types and claimed_by REG47/REG20
+15:45:37 step 9 EXIT 0 ravi REG47 claimed Context-1542, REG20 claimed Production-1540, 11 graduated types
+15:45:37 step 10 RUN git status --porcelain plans/hq/asks.jsonl plans/hq/lane_wakeup/TestB/20261219-1543.session.log
+15:46:06 step 10 EXIT 128 polish tree is not a git repo (pusher syncs it); asks.jsonl included in jobcommit as seen may have updated it
+DECIDE picked none: ravi REG47+REG20 now CLAIMED by Context-1542/Production-1540, only noema pair CLAIMABLE, no reviews/xrev/pass2 owed to TestB; repeat A-37 not reworded
+15:46:06 step 11 RUN write TLDR 20261219-1543.md + jobcommit TLDR-B1543

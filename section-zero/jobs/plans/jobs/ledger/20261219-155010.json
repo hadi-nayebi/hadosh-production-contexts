@@ -1,0 +1,128 @@
+[
+ {
+  "job_id": "GAPS-1236a",
+  "author": "ravi",
+  "files": [
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C059/C110 pause/count mark gate row70",
+  "enqueued_at": 1797702199.22685
+ },
+ {
+  "job_id": "GAPS-1336b",
+  "author": "ravi",
+  "files": [
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C112/C191/C110 write() refuses garbage redo/attempt trail marks; row71; selftest 1154/1154",
+  "enqueued_at": 1797706194.6925793
+ },
+ {
+  "job_id": "CLAIM-Context-1542",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U8S4-ravi-REG47.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U8S4-ravi-REG47 by Context-1542 before work",
+  "enqueued_at": 1797713019.5313666
+ },
+ {
+  "job_id": "SPEC-1545a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 326",
+  "enqueued_at": 1797713121.4083405
+ },
+ {
+  "job_id": "ENG-seal-15460316",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U8S4-ravi-REG47.files/submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U8S4-ravi-REG47.md",
+   "job_instances/PDF-SEG-CONTEXT-U8S4-ravi-REG47/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-CONTEXT-U8S4-ravi-REG47, context_pack, submit",
+  "enqueued_at": 1797713171.6998646
+ },
+ {
+  "job_id": "ENG-seal-15460985",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20.files/submit.md",
+   "job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20.md",
+   "job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/briefs/P10.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/briefs/P10.txt",
+   "job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/briefs/P7.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/briefs/P7.txt",
+   "job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/briefs/P8.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/briefs/P8.txt",
+   "job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/briefs/P9.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/briefs/P9.txt",
+   "job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 140,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-DRAFT-U6S4-ravi-REG20, draft.j, P10.prompt., P10., P7.prompt., P7. +5 more",
+  "enqueued_at": 1797713172.9967442
+ },
+ {
+  "job_id": "TLDR-B1543",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1543.md",
+   "hq/lane_wakeup/TestB/20261219-1543.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1543 picked none exit4",
+  "enqueued_at": 1797713196.1088839
+ }
+]

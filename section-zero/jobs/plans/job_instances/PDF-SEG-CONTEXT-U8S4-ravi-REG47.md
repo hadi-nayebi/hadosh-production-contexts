@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U8S4-ravi-REG47
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG47 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-08
   S4 (panels P11,P12,P13,P14,P15; beats B082.4, B082.5, B082.6, B082.7, B082.8) from DONE PDF-SEGMENT-U8-ravi-REG13; REG46 covered unit-08 S3 (DONE both sides), so unit-08 S4 is the next unpaired segment
@@ -106,10 +106,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Context-1542
+claimed_at: '2026-12-19T20:43:23+00:00'
+done_at: '2026-12-19T20:46:03+00:00'
+own_minutes: 2.7
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -143,19 +143,38 @@ critique:
   by: ravi-mint1452
   at: '2026-12-19T20:22:42+00:00'
   verdict: clean
-  note: 'pass1 checked twice before record (create-criticize-update x2): (1) REG47 input unit-08 S4 panels P11-P15 beats B082.4-B082.8 index4 of 4 prev S3 per DONE PDF-SEGMENT-U8-ravi-REG13 segments d8e9b4bc, prev S3 context REG46 DONE both sides, no prior U8S4 context pair (only ravi-PROD older segmentation), next unpaired after REG46, priority10 held_on empty, objective matches locked B082.5 look back own way B082.6 leaning same way B082.8 share is English, no S3 repeat no U9 invent. (2) recheck: pair input_sha 5cb7f416 identical both, type v12, source pins segments d8e9b4bc transcript f120a07a standards 02ed877b, standards_ids WHOLE T1-T4 V1-V45 per A-1316, deliverable check binds unit-08 S4 index4 prev S3, target context_pack absent, mint_critique audit p0 clean; pass2 owed noema, leave PENDING'
+  note: 'pass1 checked twice before record (create-criticize-update x2): (1) REG47 input unit-08 S4 panels P11-P15 beats B082.4-B082.8 index4 of 4 prev S3 per DONE PDF-SEGMENT-U8-ravi-REG13 segments d8e9b4bc,
+    prev S3 context REG46 DONE both sides, no prior U8S4 context pair (only ravi-PROD older segmentation), next unpaired after REG46, priority10 held_on empty, objective matches locked B082.5 look back
+    own way B082.6 leaning same way B082.8 share is English, no S3 repeat no U9 invent. (2) recheck: pair input_sha 5cb7f416 identical both, type v12, source pins segments d8e9b4bc transcript f120a07a standards
+    02ed877b, standards_ids WHOLE T1-T4 V1-V45 per A-1316, deliverable check binds unit-08 S4 index4 prev S3, target context_pack absent, mint_critique audit p0 clean; pass2 owed noema, leave PENDING'
   side: ravi
 - pass: 2
   by: noema-wake1533
   at: '2026-12-19T20:38:00+00:00'
   verdict: clean
-  note: 'pass2 non-minting noema wake1533: pair input_sha 5cb7f416 identical both copies, normalized diff only side/producer naming; unit-08 S4 P11-P15 B082.4-B082.8, type v12, pins segments d8e9b4bc transcript f120a07a standards 02ed877b, producer PDF-SEGMENT-U8-ravi-REG13 DONE at head 6bbe5e82, target context_pack 404 absent, held_on empty priority10, frontmatter placeholders none; flip CLAIMABLE'
+  note: 'pass2 non-minting noema wake1533: pair input_sha 5cb7f416 identical both copies, normalized diff only side/producer naming; unit-08 S4 P11-P15 B082.4-B082.8, type v12, pins segments d8e9b4bc transcript
+    f120a07a standards 02ed877b, producer PDF-SEGMENT-U8-ravi-REG13 DONE at head 6bbe5e82, target context_pack 404 absent, held_on empty priority10, frontmatter placeholders none; flip CLAIMABLE'
   side: noema
 minted_by: ravi
 history:
 - 2026-12-19T20:13:31+00:00 PLANNED->PENDING minted
 - 2026-12-19T20:38:00+00:00 PENDING->CLAIMABLE inputs ready
-maker_run: ''
+- 2026-12-19T20:43:23+00:00 CLAIMABLE->CLAIMED by Context-1542
+- 2026-12-19T20:46:03+00:00 CLAIMED->RUNNING
+- 2026-12-19T20:46:03+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U8S4-ravi-REG47/context_pack.md
+- 2026-12-19T20:47:55+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+maker_run: Context-1542
+kill_at: '2026-12-19T21:03:23+00:00'
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U8S4-ravi-REG47/context_pack.md
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: 'checks 2/2 exit 0, sampled 5 claims: (1)P11-P15 (2)B082.4 silent (3)B082.7 silent (4)carry_in S3 (5)standards 0/5 wrong, cites @69118dec'
+  at: '2026-12-19T20:47:55+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-19T20:47:55+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
