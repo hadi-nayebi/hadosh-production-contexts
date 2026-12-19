@@ -1,0 +1,9 @@
+session_id: learning-1917-worker-1e0cc19b
+RUN sync.py exit 0 quota remaining 4741/5000 head 1e0cc19b70c3a819a281dd7bf55823c1675b4e41 compare ahead 2 changed 28
+RUN contracts OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml v1 Learning=condenser
+RUN history prev 1857+1907 wakes, n-3014, r-2315, r-2316 read
+DECIDE picked none: 3 instances changed are REG14 pair builder PENDING + REG13-R flagged, no condenser instance; bounded audit instead, never mint
+RUN audit.py exit 0 resp_gap 16 lane_wakes_landed 4 resps ravi-only 1 trigger_gaps 2 resp_gate 3/3 pipeline_age 196m
+SKIP lane_wake.py claim: no claimable condenser candidate in diff or instance dir; claim nothing
+DECIDE commit queued TLDR-1917 for main batcher; WAKEUP pair not direct-push eligible under PICKUP FIX
+RUN OPS-LANE-TLDR v12 deliverable check exit 0 (see manifest verification)

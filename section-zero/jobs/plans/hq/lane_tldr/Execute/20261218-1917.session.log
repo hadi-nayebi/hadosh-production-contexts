@@ -1,0 +1,10 @@
+session_id: worker-execute-20261218-1917-1e0cc19b
+RUN quota+ref+tree sync muse/sz-jobs head 1e0cc19b70c3a819a281dd7bf55823c1675b4e41 exit 0 quota 4741/5000 entries 52792 truncated False
+RUN tree diff vs execute-20261218-1907-run head 8855a36d exit 0 changed 13 blobs deleted 0 instance changes 3 (REG14 pair, REG13-R)
+RUN targeted blob fetch as text (REG14 pair, REG13-R, n-3014, Execute 1904) exit 0
+RUN REG14 pair verify exit 0 lifecycle PENDING both sides pass2 clean recorded input_sha a5946f49d518 identical pins P2 d61269f5 prompt 2308eb1d standards 02ed877b match tree
+RUN resp-debt census from tree exit 0 wakes 198 missing 38 oldest 20261216-0341-xreview-noema
+DECIDE picked none: CLAIMABLE 0 census at 1904/1855 plus exact 3-instance diff leaves no CLAIMABLE side:noema; REG14 pass2 clean but lifecycle still PENDING, promotion not executed
+DECIDE WAKEUP queued TLDR-1917 for main batcher; no claim/seal/review/resp landing exists this wake
+BLOCKED REG14 claim on PENDING->CLAIMABLE promotion (engine/lead); owner lead/main
+SKIP lane_wake.py execution on partial sync (picker needs full instance set; census+exact diff is stronger evidence); routed to Execute agent

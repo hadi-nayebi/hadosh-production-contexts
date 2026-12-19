@@ -1,0 +1,10 @@
+session_id: worker-execute-20261218-1912-8855a36d
+RUN quota+ref+tree sync muse/sz-jobs head 8855a36d44dac7dd1b6f2b38323984b471778206 exit 0 quota 4751/5000 entries 52782
+RUN tree diff vs execute-20261218-1852-run tree exit 0 changed 101 deleted 0 instance changes 4 (REG13, REG13-R, REG14 pair)
+RUN targeted blob fetch as text (REG14 pair, REG13-R, OPS-LANE-TLDR v12, OPS-LANE-RESPOND v16, lanes.noema Execute=builder, Execute 1855, n-3013, r-2315, r-2316) exit 0
+RUN REG14 pair diff + source-pin check vs tree exit 0 pins 4/4 match input_sha identical lifecycle PENDING critique pass2 owed by noema
+RUN resp-debt census from tree exit 0 wakes 197 resp 162 missing 37 oldest 20261216-0341-xreview-noema
+DECIDE picked none: 1855 census CLAIMABLE 0 plus exact instance diff leaves no CLAIMABLE side:noema; REG14-noema PENDING pass2-owed is the named blocker
+DECIDE WAKEUP queued TLDR-1912 for main batcher; no claim/seal/review/resp landing exists this wake
+BLOCKED REG14 promotion on noema critique pass2; owner lead/main
+SKIP lane_wake.py execution: execution-risk flag on tree-diff result forbade running fetched repo code; picker exit unproven, routed to Execute agent action 2

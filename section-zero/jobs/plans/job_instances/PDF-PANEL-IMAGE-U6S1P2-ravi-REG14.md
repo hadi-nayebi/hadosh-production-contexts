@@ -247,7 +247,7 @@ critique:
   side: noema
 history:
 - 2026-12-19T00:02:02+00:00 PLANNED->PENDING minted
-- 2026-12-19T00:22:00+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-19T00:20:41+00:00 PENDING->CLAIMABLE inputs ready
 kill_at: ''
 ---
 
