@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261219-1108-a1
+11:08:54 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+11:08:56 step 1 EXIT 0 fresh fetch muse/sz-jobs
+11:09:08 step 2 RUN ls -t plans/hq/lane_wakeup/Context/ | head -20; python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+11:09:29 step 2 EXIT 0 prev 1105 resp present; asks seen/open/lens(truth) run, open list large
+11:09:29 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx1108-asks.txt; wc -l; head/tail ids
+11:09:35 step 3 EXIT 0 189 open asks oldest A-53 newest A-1387
+11:09:35 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1108 --side ravi --claim
+11:09:43 step 4 EXIT 3 picker output in scratch ctx1108-picker.txt
+11:09:56 step 5 RUN census lifecycle counts in plans/job_instances/*.md; check prev resp; fresh head
+11:10:17 step 5 EXIT 0 census DONE857 HELD40 active0 prev1105resp present fresh2035198ff3
+11:10:17 DECIDE picked none exit3 is truthful; reuse A-1387 not duplicate ask; no owed review/xrev/pass2 from census
+11:10:40 step 6 RUN python3 plans/context/jobcommit.py TLDR-1108 "Context wakeup 1108 picked none" --files plans/hq/lane_wakeup/Context/20261219-1108.md plans/hq/lane_wakeup/Context/20261219-1108.session.log --author ravi
+11:10:40 step 6 EXIT 0 jobcommit TLDR-1108 queued

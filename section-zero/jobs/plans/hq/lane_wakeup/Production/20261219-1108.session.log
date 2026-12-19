@@ -1,0 +1,22 @@
+session_id: prod-1108-f01b03d725a3
+11:08:48 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD && git log -1 --format="%ci %s" FETCH_HEAD
+11:08:49 step 1 EXIT 0 2035198ff3 2026-12-19 16:08:19 +0000 batch 11:08:17: 3 jobs (+111 -0 lines, 9 files) 
+11:08:54 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+11:08:54 step 2 EXIT 0 seen 
+11:08:54 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+11:08:54 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wake exit 4 NONE claimable (3 Noema-side test skips); PIPELINE.md generated 2026-12-17T03:59:26Z preda
+11:08:54 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+11:08:54 step 4 EXIT 0 communication 
+11:09:11 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1108 --side ravi --run-kind production --claim
+11:09:14 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=5 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+11:09:31 step 6 RUN bash -c grep -h "^lifecycle:" plans/job_instances/*.md | sort | uniq -c; echo ---prod---; grep -l "^run_kind: production" plans/job_instances/*.md | wc -l; for f in $(grep -l "^run_kind: production" plans/job_instances/*.md); do grep -h "^lifecycle:" "$f"; done | sort | uniq -c; echo ---open---; grep -lE "^lifecycle: (CLAIMABLE|PENDING|SUBMITTED|IN_REVIEW|CLAIMED|RUNNING)" plans/job_instances/*.md || echo none-open
+11:09:32 step 6 EXIT 0      27 lifecycle: CANCELLED     857 lifecycle: DONE      40 lifecycle: HELD     249 lifecycle: INVALIDATED      21 lifecycle: KILLED      36 lifecycle: REJECTED ---prod--- 325       5 lifecycle: CANCELLED     267 lifecycle: DONE      37 lifecycle: HELD      11 lifecycle: INVALIDATED       5 lifecycle: REJECTED ---open--- none-open 
+11:09:32 step 7 RUN bash -c ls plans/hq/lane_wakeup/Production/20261219-110*.md; echo ---; grep -m1 generated plans/plan/PIPELINE.md 2>/dev/null || grep -rm1 "generated" plans/PIPELINE.md plans/plan/PIPELINE.md 2>/dev/null | head; ls plans/plan/gap_reviews/
+11:09:32 step 7 EXIT 0 plans/hq/lane_wakeup/Production/20261219-1102-resp.md plans/hq/lane_wakeup/Production/20261219-1102.md plans/hq/lane_wakeup/Production/20261219-1105-resp.md plans/hq/lane_wakeup/Production/20261219-1105.md --- # PIPELINE — testing / graduated / next (generated 2026-12-19T11:54:47Z by core/jobs/pipeline.py; do not hand-edit) README.md 
+11:10:09 step 8 RUN bash -c grep -l REG38 plans/job_instances/*.md | while read f; do echo "$f $(grep -m1 "^lifecycle:" $f)"; done; grep -A3 "GRADUATED NO PRODUCTION" plans/plan/PIPELINE.md | head -20
+11:10:09 step 8 EXIT 0 plans/job_instances/PDF-SEG-CONTEXT-U6S2-noema-REG38.md lifecycle: DONE plans/job_instances/PDF-SEG-CONTEXT-U6S2-ravi-REG38.md lifecycle: DONE RED GRADUATED NO PRODUCTION OPS-LANE-WAKEUP: graduated (stars 5/5) with 0 production instances and no active production hold — mint its production pool this run or record a hold in job_types/_plan_jobs/production_holds.json RED GRADUATED NO PRODUCTION PDF
+11:10:09 DECIDE picked none exit3, pool 0 open, reviews/xrev/pass2 owed 0, caught up except A-1372 mint owed; no new ask, lens communication covered by A-707
+11:10:55 step 9 RUN write plans/hq/lane_wakeup/Production/20261219-1108.md; read plans/AGENTS.md
+11:10:55 step 9 EXIT 0 TLDR written, house rules read
+11:11:15 step 10 RUN python3 plans/context/jobcommit.py TLDR-P1108 "Production 1108 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-1108.md plans/hq/lane_wakeup/Production/20261219-1108.session.log plans/hq/asks.jsonl --author ravi
+11:11:16 step 10 EXIT 0 2026-12-19 11:11:16 QUEUED TLDR-P1108 catalog/done (rowless): Production 1108 picked none caught up (3 files, depth 4) 
