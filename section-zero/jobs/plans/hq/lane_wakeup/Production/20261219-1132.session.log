@@ -1,0 +1,41 @@
+session_id: prod1132-c68429ccd66a
+11:32:54 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%H %ci %s' FETCH_HEAD
+11:32:55 step 1 EXIT 0 aafa60ce0da66384c55fa5bf71ffb27c9ed23e63 2026-12-19 11:32:24 -0500 n-3164 wakeup1123 REG39 side yes sample5 conjunction + batch mirror
+11:32:55 step 2 RUN sed -n '1,200p' plans/job_types/ops/OPS-LANE-WAKEUP.md
+11:32:55 step 2 EXIT 0 ---
+11:32:55 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+11:32:55 step 3 EXIT 0 seen
+11:32:55 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod1132_asks_open.txt; wc -l ~/workspace/scratch/prod1132_asks_open.txt; head -5 ~/workspace/scratch/prod1132_asks_open.txt; tail -5 ~/workspace/scratch/prod1132_asks_open.txt
+11:32:55 step 4 EXIT 0 202 /home/hatch/workspace/scratch/prod1132_asks_open.txt
+11:32:55 step 5 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+11:32:55 step 5 EXIT 0 production
+11:32:55 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1132 --side ravi --run-kind production --claim
+11:32:59 step 6 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+11:32:59 DECIDE lane_wake exit 3; follow its result, no hand-pick
+11:33:20 step 7 RUN git ls-tree -r --name-only FETCH_HEAD plans/job_instances/ | grep -i REG39
+11:33:20 step 7 EXIT 1 fatal: Not a valid object name FETCH_HEAD
+11:33:20 step 8 RUN for f in $(git ls-tree -r --name-only FETCH_HEAD plans/job_instances/ | grep -i REG39 | grep '\.md$'); do echo "== $f"; git show FETCH_HEAD:$f | grep -E '^(instance_id|type_id|run_kind|lifecycle|claimed_by|side|minted_by|critique|side_review|reviewed_by|verdict):' ; done
+11:33:20 step 8 EXIT 0 fatal: Not a valid object name FETCH_HEAD
+11:33:20 step 9 RUN git show FETCH_HEAD:plans/hq/lane_wakeup/Production/20261219-1129-resp.md 2>/dev/null | head -20; echo ---; git log -3 --format='%h %ci %s' FETCH_HEAD
+11:33:20 step 9 EXIT 128 ---
+11:33:20 step 10 RUN grep -l '^run_kind: production' plans/job_instances/*.md 2>/dev/null | wc -l; grep -h '^lifecycle:' plans/job_instances/*.md | sort | uniq -c; grep -rl '^run_kind: production' plans/job_instances/*.md | xargs grep -h '^lifecycle:' | sort | uniq -c
+11:33:20 step 10 EXIT 0 325
+11:33:20 step 11 RUN ls plans/hq/lane_wakeup/Production/20261219-1129* plans/hq/lane_wakeup/Production/20261219-1126* 2>/dev/null; grep -H '^exit:' plans/hq/lane_wakeup/Production/20261219-1129-resp.md plans/hq/lane_wakeup/Production/20261219-1126-resp.md 2>/dev/null
+11:33:20 step 11 EXIT 0 plans/hq/lane_wakeup/Production/20261219-1126-resp.md
+11:33:33 step 12 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%H %ci %s' FETCH_HEAD && git ls-tree -r --name-only FETCH_HEAD plans/job_instances/ | grep -i REG39
+11:33:34 step 12 EXIT 1 aafa60ce0da66384c55fa5bf71ffb27c9ed23e63 2026-12-19 11:32:24 -0500 n-3164 wakeup1123 REG39 side yes sample5 conjunction + batch mirror
+11:33:34 step 13 RUN for f in $(git ls-tree -r --name-only FETCH_HEAD plans/job_instances/ | grep -i REG39 | grep '\.md$'); do echo "== $f"; git show FETCH_HEAD:$f | grep -E '^(instance_id|type_id|run_kind|lifecycle|claimed_by|side|minted_by):' ; git show FETCH_HEAD:$f | grep -A3 -i 'side_review\|critique' | head -8; done
+11:33:34 step 13 EXIT 0 no output
+11:33:34 step 14 RUN git ls-tree -r --name-only FETCH_HEAD plans/job_instances/ | grep -E 'PENDING|CLAIMABLE' ; git grep -l '^lifecycle: \(PENDING\|CLAIMABLE\|SUBMITTED\|IN_REVIEW\)' FETCH_HEAD -- plans/job_instances/ | head -20
+11:33:34 step 14 EXIT 0 no output
+11:33:58 step 15 RUN for f in section-zero/jobs/plans/job_instances/PDF-SEG-CONTEXT-U6S3-ravi-REG39.md section-zero/jobs/plans/job_instances/PDF-SEG-CONTEXT-U6S3-noema-REG39.md; do echo "== $f"; git show FETCH_HEAD:$f | grep -E '^(instance_id|type_id|run_kind|lifecycle|claimed_by|side|minted_by):'; git show FETCH_HEAD:$f | grep -i -A4 'side_review\|critique:' | head -12; done
+11:33:58 step 15 EXIT 0 == section-zero/jobs/plans/job_instances/PDF-SEG-CONTEXT-U6S3-ravi-REG39.md
+11:33:58 step 16 RUN git grep -h '^lifecycle:' FETCH_HEAD -- section-zero/jobs/plans/job_instances/ | sort | uniq -c; git grep -l '^lifecycle: \(PENDING\|CLAIMABLE\|SUBMITTED\|IN_REVIEW\)' FETCH_HEAD -- section-zero/jobs/plans/job_instances/
+11:34:06 step 16 EXIT 0 27 lifecycle: CANCELLED
+11:34:06 step 17 RUN grep -E '^lifecycle:|^instance_id:' plans/job_instances/*REG39* 2>/dev/null; ls plans/job_instances/*REG39* 2>/dev/null
+11:34:06 step 17 EXIT 0 plans/job_instances/PDF-SEG-CONTEXT-U6S3-noema-REG39.md:instance_id: PDF-SEG-CONTEXT-U6S3-noema-REG39
+11:34:06 DECIDE picked none exit3; streams from fresh git + local census; no new ask if class already open
+11:34:51 step 18 RUN write plans/hq/lane_wakeup/Production/20261219-1132.md
+11:34:51 step 18 EXIT 0 TLDR written
+11:34:51 step 19 RUN python3 plans/context/jobcommit.py TLDR-P1132 "Production 1132 picked none exit3 REG39 xrev owed" --files plans/hq/lane_wakeup/Production/20261219-1132.md plans/hq/lane_wakeup/Production/20261219-1132.session.log plans/hq/asks.jsonl --author ravi
+11:34:52 step 19 EXIT 0 2026-12-19 11:34:52 QUEUED TLDR-P1132 catalog/done (rowless): Production 1132 picked none exit3 REG39 xrev owed (3 files, depth 4)

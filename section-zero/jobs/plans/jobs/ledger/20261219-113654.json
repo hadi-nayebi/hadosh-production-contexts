@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1043-1219",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/76412.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-19 12:04 EST",
+  "enqueued_at": 1797698065.4464436
+ },
+ {
+  "job_id": "TLDR-P1132",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1132.md",
+   "hq/lane_wakeup/Production/20261219-1132.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 65,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1132 picked none exit3 REG39 xrev owed",
+  "enqueued_at": 1797698092.358439
+ },
+ {
+  "job_id": "CLAIM-TestB-1134",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U6S3-ravi-REG39.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U6S3-ravi-REG39 by TestB-1134 before work",
+  "enqueued_at": 1797698158.1600263
+ }
+]
