@@ -1,0 +1,18 @@
+session_id: prod-20261219-0426-worker
+04:26:18 step 1 RUN date; ls OPS-LANE-WAKEUP.md lane_wake.py asks.py; mkdir lane dir
+04:26:18 step 1 EXIT 0 files present
+04:26:30 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md + plans/AGENTS.md + job_types/AGENTS.md
+04:26:30 step 2 EXIT 0 v15 read
+04:26:40 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr; ls lane_wakeup/Production
+04:26:41 step 3 EXIT 0 seen; 193 open A-123..A-1179; lens truth
+04:26:50 step 4 RUN read 20261219-0423.md (previous wake)
+04:26:50 step 4 EXIT 0 picked none caught up, resp-debt 4, R17 SUBMITTED owed
+04:27:00 step 5 RUN git fetch -q --depth 1500 origin muse/sz-jobs; lane_wake.py --lane Production --worker Production-0426 --side ravi --run-kind production --claim
+04:27:11 step 5 EXIT 3 fresh head 081549c227; NONE claimable; ESCALATION resp-debt debt=4 oldest 20261218-0110
+04:27:20 step 6 RUN production census from job_instances front matter; asks open count
+04:27:40 step 6 EXIT 0 DONE267 HELD37 claimable0; SUBMITTED none; IN_REVIEW OPS-LANE-RESPOND-noema-R17 Production-0402
+04:27:50 step 7 RUN read 20261219-0423-resp.md
+04:27:50 step 7 EXIT 0 exit: none, all actions routed
+04:28:28 step 8 RUN cat unit-06/07/08 STATUS.json
+04:28:28 step 8 EXIT 0 U6 v16 98; U7 v17 96 score_file still v16; U8 v13 scored 78 v14 rendering
+DECIDE picked none caught up, not mint fault; no new ask (A-949/A-707/A-1007/A-1179 already open)
