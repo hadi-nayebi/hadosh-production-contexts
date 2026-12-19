@@ -127,8 +127,8 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R
 type_version: 13
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'step2 plate generation failed: media.image_gen generation_failed, retry forbidden this run, no plate; reactivate with change for fresh generation by different worker'
 objective: 'REGRESSION/quality round REG13 (graduated PDF-PANEL-IMAGE re-tested at current type v13, first v13 round; run_kind test, no star, accept_output false). Input: unit-06 S1 P1 brief + prompt from
   DONE PDF-SEG-DRAFT-U6S1-ravi-PROD (beat B057), identical both sides. Why now: PDF-FRESH-CHECK-U6 R49 pair DONE on raised PDF sha 10ad5e30f6e6 (done 0.462 ravi / 0.452 noema-R) fails P1 on both sides with
   std V1/V2/V5/V40/V41/V42/V45: current P1 plate is a collage infographic with inset purpose boxes and baked lettering, bright daylight style breaking unit-06 COMPUTER SPACE, no solid 3D boats on three
@@ -250,8 +250,10 @@ history:
 - 2026-12-19T00:51:09+00:00 PLANNED->PENDING minted
 - 2026-12-19T01:11:06+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-19T01:16:22+00:00 CLAIMABLE->CLAIMED by Forward-2012
+- '2026-12-19T01:18:39+00:00 CLAIMED->BLOCKED step2 plate generation failed: media.image_gen generation_failed, retry forbidden this run, no plate; reactivate with change for fresh generation by different
+  worker'
 kill_at: '2026-12-19T01:36:22+00:00'
-held_since: ''
+held_since: '2026-12-19T01:18:39+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: bd8c25dd5f9caba30d410e3e1f2316df8c08e605
 ---
