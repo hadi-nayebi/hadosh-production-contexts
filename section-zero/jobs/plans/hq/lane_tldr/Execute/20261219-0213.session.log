@@ -1,0 +1,6 @@
+session_id: worker-execute-20261219-0213-4416c89a
+RUN sync.py prev=4416c89a0474 head=4416c89a0474 exit 0 quota 4721/5000 compare ahead 0 files 0 job_instances 0 sync5 5/5 TLDR@v12 RESPOND@v16 resp-debt 152 execute_tail 0149
+SKIP lane_wake.py picker not run: no repo clone on this VM, picker execution-risk block named in r-2415; picked-none from unchanged head + zero-ready base
+DECIDE picked none: head unchanged since 0210, zero job_instances changes, no CLAIMABLE side:noema
+DECIDE r-2420 U8v8 blind + r-2418 U7v17 blind = lead work, routed in actions; resp-debt 152 escalation-only, not blocking pick
+RUN shape-check wake lines exit 0

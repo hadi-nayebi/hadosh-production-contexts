@@ -1236,6 +1236,69 @@ def stamp_errs(paths, existing, contents, existing_contents=None):
     return errs
 
 
+# wake0213 rule 32: hand-written instance kind/children/parent gate
+# (n-3071 parked follow-up; r-2412). jobs.py mint() refuses fill
+# kind/children and gates parent kind, write() refuses garbage kind/
+# children -- but a hand-written instance in a direct manifest bypasses
+# both doors: planted kind banana, atomic+children, children string/
+# ints, parent self/traversal/atomic-parent all validated [] here.
+# Mirror both doors at landing: kind when present is atomic|composite,
+# children when present is a list of non-empty id strings, atomic has
+# no children, parent_instance is an instance id, never self, and when
+# the parent content is available (same manifest or existing_contents)
+# its kind must be composite. Parent not available stays mintable
+# (mint-ahead, same bound as mint()); absent kind/children stays
+# allowed (adopted); composite with empty children stays allowed
+# (frames open first).
+def kind_errs(paths, existing, contents, existing_contents=None):
+    errs = []
+    for p in paths:
+        if not isinstance(p, str) or not INSTANCE_RX.search(p):
+            continue
+        text = (contents or {}).get(p)
+        if text is None:
+            continue  # duplicate-key check already refuses unproven
+        fm_text = _fm(text)
+        if not re.search(r"(?m)^(kind|children|parent_instance):", fm_text):
+            continue
+        try:
+            import yaml as _yaml
+            fm = _yaml.safe_load(fm_text) or {}
+            if not isinstance(fm, dict):
+                raise ValueError("front matter not a mapping")
+        except Exception:
+            errs.append(f"kind/children unproven (front matter unparseable, rule 32): {p}")
+            continue
+        kind = fm.get("kind")
+        if kind is not None and kind != "" and kind not in ("atomic", "composite"):
+            errs.append(f"kind {kind!r} is not atomic|composite (rule 32): {p} -- stamp the kind from the type file")
+        kids = fm.get("children")
+        if kids is not None and (not isinstance(kids, list) or any(
+                not isinstance(e, str) or not e.strip() for e in kids)):
+            errs.append(f"children {kids!r} is not a list of child instance ids (rule 32): {p}")
+        elif kind == "atomic" and kids:
+            errs.append(f"kind atomic with children {kids!r} (rule 32): {p} -- stamp kind composite or clear children")
+        parent = fm.get("parent_instance")
+        if parent is not None and parent != "":
+            iid = p.rsplit("/", 1)[-1].removesuffix(".md")
+            if not isinstance(parent, str) or not parent.strip() or "/" in parent or "\\" in parent:
+                errs.append(f"parent_instance {parent!r} is not an instance id (rule 32): {p}")
+            elif parent == iid:
+                errs.append(f"parent_instance {parent} is the instance itself (rule 32): {p}")
+            else:
+                ppath = p.rsplit("/", 1)[0] + "/" + parent + ".md"
+                ptext = (contents or {}).get(ppath) or (existing_contents or {}).get(ppath)
+                if ptext is not None:
+                    try:
+                        import yaml as _yaml
+                        pfm = _yaml.safe_load(_fm(ptext)) or {}
+                        pkind = pfm.get("kind") if isinstance(pfm, dict) else None
+                    except Exception:
+                        pkind = None
+                    if pkind != "composite":
+                        errs.append(f"parent_instance {parent} has kind {pkind!r}, not 'composite' (rule 32): {p} -- children hang only under a composite frame")
+    return errs
+
 def validate(paths, existing=None, contents=None, existing_contents=None, now=None, existing_shas=None):
     errs = []
     for p in paths:
@@ -1377,6 +1440,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
     errs += new_mint_errs(paths, existing, contents)
     errs += estimated_errs(paths, existing, contents)
     errs += deadline_errs(paths, existing, contents)
+    errs += kind_errs(paths, existing, contents, existing_contents)
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -1868,6 +1932,28 @@ def selftest():
     assert validate([_xp], set(), {_xp: _xinst("2026-12-20T00:00:00+00:00")}) == []; ok += 1  # ISO datetime passes
     assert validate([_xp], set(), {_xp: _xinst(None)}) == []; ok += 1  # absent adopted passes
     assert validate([_xp], set(), {_xp: _xinst("''")}) == []; ok += 1  # empty passes (picker default)
+    # wake0213 rule 32 kind/children/parent plants (n-3071 follow-up)
+    _kp = "section-zero/jobs/plans/job_instances/X-KIND32.md"
+    def _kinst(extra):
+        return "---\nlifecycle: PENDING\nrun_kind: production\nattempts: 0\n" + extra + "---\n"
+    for _bad in ("kind: banana\nchildren: []\n", "kind: 123\n",
+                 "kind: atomic\nchildren: [A-1, B-2]\n",
+                 "kind: composite\nchildren: KID1\n",
+                 "kind: composite\nchildren: [123]\n",
+                 "kind: composite\nchildren: ['']\n",
+                 "kind: atomic\nchildren: []\nparent_instance: X-KIND32\n",
+                 "kind: atomic\nchildren: []\nparent_instance: ../etc\n"):
+        assert any("rule 32" in e for e in validate([_kp], set(), {_kp: _kinst(_bad)})); ok += 1  # garbage kind mark refused
+    _pp32 = "section-zero/jobs/plans/job_instances/PARENT-32.md"
+    _child32 = _kinst("kind: atomic\nchildren: []\nparent_instance: PARENT-32\n")
+    assert any("rule 32" in e for e in validate([_kp], {_pp32}, {_kp: _child32},
+               {_pp32: _kinst("kind: atomic\nchildren: []\n")})); ok += 1  # atomic parent refused
+    assert validate([_kp], {_pp32}, {_kp: _child32},
+               {_pp32: _kinst("kind: composite\nchildren: [X-KIND32]\n")}) == []; ok += 1  # composite parent passes
+    assert validate([_kp], set(), {_kp: _child32}) == []; ok += 1  # parent unavailable mint-ahead passes
+    for _good in ("kind: atomic\nchildren: []\n", "kind: composite\nchildren: [A-1]\n",
+                  "kind: composite\nchildren: []\n", "", "kind: atomic\nchildren:\n- []\n".replace("- []\n", "")):
+        assert validate([_kp], set(), {_kp: _kinst(_good)}) == []; ok += 1  # clean/absent kind passes
     print(f"batch_gate selftest {ok}/{ok} PASS"); return 0
 
 def main(argv):
