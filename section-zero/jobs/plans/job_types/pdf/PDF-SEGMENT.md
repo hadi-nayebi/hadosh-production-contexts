@@ -4,9 +4,9 @@ title: "Split a unit's locked transcript into scene-sized segments"
 group: pdf
 subgroup: transcript-ready
 version: 16
-status: draft-for-review
 graduated_version: 16
-graduated_at: "2026-12-16T07:08:08+00:00"
+graduated_at: "2026-12-18T01:16:34+00:00"
+status: draft-for-review
 kind: atomic
 children: []
 owner: lane

@@ -4,10 +4,10 @@ title: "Segment draft layout+balloons+effects"
 group: pdf
 subgroup: production
 version: 21
+graduated_version: 21
+graduated_at: "2026-12-19T23:15:18+00:00"
 style_examples: true  # C164/D32: inj_style approved+contrast+bad examples at pickup, style_sha pinned at claim
 status: draft-for-review
-graduated_version: 20
-graduated_at: "2026-12-19T20:28:01+00:00"
 kind: atomic
 children: []
 owner: lane

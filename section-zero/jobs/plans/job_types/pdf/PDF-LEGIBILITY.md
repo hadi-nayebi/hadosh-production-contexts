@@ -5,7 +5,7 @@ group: pdf
 subgroup: review
 version: 17
 graduated_version: 17
-graduated_at: "2026-12-18T14:39:08+00:00"
+graduated_at: "2026-12-18T18:28:26+00:00"
 style_examples: true  # C164/D32: inj_style approved+contrast+bad examples at pickup, style_sha pinned at claim
 status: draft-for-review
 kind: atomic

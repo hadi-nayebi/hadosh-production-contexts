@@ -1624,6 +1624,60 @@ def check_vary_input(tid, rec, existing):
                 f"--same-input-reason for a deliberate rerun")
     return mine
 
+def _round_stem(iid):
+    """Instance id minus side and round suffix: the slot a remint replaces.
+    'PDF-SEG-X-U6S3-noema-R48' -> 'PDF-SEG-X-U6S3'; no -R<n> suffix -> None."""
+    m = re.match(r"^(.*?)(?:-(?:ravi|noema))?-R\d+$", str(iid or ""), re.I)
+    return m.group(1) if m else None
+
+def _critique_flagged(fm):
+    """Latest critique pass (by pass number) verdict is flagged."""
+    cq = [e for e in (fm.get("critique") or []) if isinstance(e, dict)]
+    if not cq: return False
+    latest = max(cq, key=lambda e: e.get("pass") if isinstance(e.get("pass"), int) else 0)
+    return str(latest.get("verdict") or "").strip().lower() == "flagged"
+
+def superseded_flagged_pending(tid, iid, existing):
+    """A-882: PENDING copies of the same slot at a lower round whose latest
+    critique is flagged — a remint of the slot supersedes them, so mint()
+    auto-invalidates them instead of leaving dead jobs collecting pass-3/4
+    re-flags (R49 note claimed R48 pair + orphan deleted; all 3 still
+    PENDING). Same type + same slot stem + lower round + PENDING + flagged
+    only: a CLAIMABLE/HELD/clean copy, another slot, or a same/higher round
+    is never touched."""
+    rnd, stem = round_of(iid), _round_stem(iid)
+    if rnd is None or stem is None: return []
+    return sorted(fm["instance_id"] for fm in existing
+                  if fm.get("type_id") == tid
+                  and fm.get("instance_id") != iid
+                  and _round_stem(fm.get("instance_id")) == stem
+                  and round_of(fm.get("instance_id")) is not None
+                  and round_of(fm.get("instance_id")) < rnd
+                  and str(fm.get("lifecycle") or "").strip().upper() == "PENDING"
+                  and _critique_flagged(fm))
+
+def deletion_claim_refusals(fill, existing, superseding):
+    """A-882 second half: a mint note claiming an instance deleted /
+    invalidated must be true at landing — the named instance is absent,
+    already INVALIDATED/CANCELLED, or in the superseded set this mint
+    auto-invalidates. Anything else refuses the mint, so the note cannot
+    claim a deletion that never happened."""
+    text = " ".join(str(fill.get(k) or "") for k in
+                    ("objective", "note", "mint_note", "notes"))
+    if not re.search(r"\b(deleted|invalidated|removed)\b", text, re.I): return []
+    by_id = {fm.get("instance_id"): fm for fm in existing}
+    errs = []
+    for named in sorted(set(re.findall(r"\b[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+){2,}\b", text))):
+        fm = by_id.get(named)
+        if fm is None or named in superseding: continue
+        if str(fm.get("lifecycle") or "").strip().upper() in ("INVALIDATED", "CANCELLED"):
+            continue
+        errs.append(f"mint note claims {named} deleted/invalidated but it is "
+                    f"{fm.get('lifecycle')} — invalidate it first (or let the "
+                    f"remint supersede a flagged PENDING copy, A-882), never "
+                    f"claim a deletion that did not happen")
+    return errs
+
 def check_objective_round_label(tid, fill):
     """A-275 (PDF-SEGMENT-U12-*-REG7 objective said 'REGRESSION round REG5',
     critique passes clean; 14 such mismatches in the pool incl REG8 pair):
@@ -2264,7 +2318,25 @@ def mint(tid, fill):
     if _aerr:
         shutil.rmtree(os.path.join(INST, f"{iid}.files"), ignore_errors=True)
         raise SystemExit(f"mint {tid}: audit gate refused (UNBLOCK-2210) — " + " | ".join(_aerr))
-    write(p, fm, body); return iid
+    # A-882: a remint supersedes flagged PENDING copies of the same slot at
+    # lower rounds — auto-invalidate them in this mint (and its commit, via
+    # mint_files) so dead jobs stop collecting pass-3/4 re-flags; a mint
+    # note claiming a deletion must name a copy that is absent, already
+    # invalidated, or in that superseded set.
+    _existing = [f for _p, f, _b in all_inst()] if os.path.isdir(INST) else []
+    _superseded = superseded_flagged_pending(tid, iid, _existing)
+    _derr = deletion_claim_refusals(fill, _existing, set(_superseded))
+    if _derr:
+        shutil.rmtree(os.path.join(INST, f"{iid}.files"), ignore_errors=True)
+        raise SystemExit(f"mint {tid}: " + " | ".join(_derr))
+    if _superseded: fm["superseded_invalidated"] = _superseded
+    write(p, fm, body)
+    for _old in _superseded:
+        _ofm, _obody = read(inst_path(_old))
+        move(_ofm, "INVALIDATED", f"superseded by remint {iid} (A-882 flagged PENDING)",
+             via_invalidate=True)
+        write(inst_path(_old), _ofm, _obody)
+    return iid
 
 
 # UNBLOCK-2210 (Hadi 2026-12-17 22:08 "solve the blockers"): ~40 open test
@@ -2309,6 +2381,13 @@ def mint_audit_refusals(iid, fm):
 # nonzero so the minter sees it. Gate: core/jobs/unlanded_mints.py.
 def mint_files(iid, fill_path=None):
     files = [inst_path(iid)]
+    # A-882: superseded flagged PENDING copies this mint auto-invalidated
+    # ride the same commit, or the invalidation never lands.
+    try:
+        for _old in read(inst_path(iid))[0].get("superseded_invalidated") or []:
+            if os.path.exists(inst_path(_old)): files.append(inst_path(_old))
+    except Exception:
+        pass
     sd = os.path.join(INST, f"{iid}.files")
     if os.path.isdir(sd):
         for r, _, fs in os.walk(sd):
@@ -3882,6 +3961,34 @@ def selftest():
     ok += expect_fail(mint, "T-FILL", {"instance_id": "LBL-ravi-REG7", "objective": "REGRESSION round REG5 re-test", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"]})  # A-275 stale REG5 label on REG7 id refused
     assert mint("T-FILL", {"instance_id": "LBL-ravi-REG7", "objective": "REGRESSION round REG7 re-test", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"]}) == "LBL-ravi-REG7"; ok += 1  # A-275 matching label mints
     assert mint("T-FILL", {"instance_id": "LBL-ravi-R8", "objective": "test round R8 remint of round R6", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"]}) == "LBL-ravi-R8"; ok += 1  # A-275 prior-round mention after correct self-label mints
+    # A-882 plants: remint auto-invalidates superseded flagged PENDING copies
+    def _sup_fixture(iid, lifecycle="PENDING", verdict="flagged"):
+        _fm = {"instance_id": iid, "type_id": "T-FILL", "lifecycle": lifecycle,
+               "run_kind": "test", "side": "noema" if "-noema-" in iid else "ravi",
+               "critique": [{"pass": 1, "by": "ravi-mint", "verdict": "clean", "note": "x"},
+                            {"pass": 2, "by": "noema-pass2", "verdict": verdict, "note": "flaw"}],
+               "history": ["x PLANNED->PENDING minted"]}
+        try: write(inst_path(iid), _fm, "# body\n")
+        except SystemExit: open(inst_path(iid), "w").write("---\n" + yaml.safe_dump(_fm, sort_keys=False) + "---\n# body\n")
+    _sup_fixture("SUPX-ravi-R1"); _sup_fixture("SUPX-noema-R1")
+    _sup_fixture("SUPX-ravi-R2", lifecycle="CLAIMABLE")     # not PENDING: untouched
+    _sup_fixture("SUPX-noema-R0", verdict="fixed")          # latest critique fixed: untouched
+    _sup_fixture("SUPY-ravi-R1")                            # other slot: untouched
+    assert mint("T-FILL", {"instance_id": "SUPX-ravi-R3",
+                           "objective": "test round R3 remint; SUPX-ravi-R1 and SUPX-noema-R1 deleted",
+                           "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"]}) == "SUPX-ravi-R3"; ok += 1
+    assert read(inst_path("SUPX-ravi-R1"))[0]["lifecycle"] == "INVALIDATED" \
+        and read(inst_path("SUPX-noema-R1"))[0]["lifecycle"] == "INVALIDATED"; ok += 1  # flagged PENDING pair auto-invalidated
+    assert read(inst_path("SUPX-ravi-R3"))[0]["superseded_invalidated"] == ["SUPX-noema-R1", "SUPX-ravi-R1"]; ok += 1  # mark on the remint
+    assert read(inst_path("SUPX-ravi-R2"))[0]["lifecycle"] == "CLAIMABLE" \
+        and read(inst_path("SUPX-noema-R0"))[0]["lifecycle"] == "PENDING" \
+        and read(inst_path("SUPY-ravi-R1"))[0]["lifecycle"] == "PENDING"; ok += 1  # CLAIMABLE / fixed / other slot untouched
+    assert inst_path("SUPX-ravi-R1") in mint_files("SUPX-ravi-R3"); ok += 1  # invalidation rides the mint commit
+    ok += expect_fail(mint, "T-FILL", {"instance_id": "SUPZ-ravi-R3",
+                                       "objective": "test round R3 remint; SUPY-ravi-R1 deleted",
+                                       "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"]})  # false deletion claim refused
+    assert read(inst_path("SUPY-ravi-R1"))[0]["lifecycle"] == "PENDING" \
+        and not os.path.exists(inst_path("SUPZ-ravi-R3")); ok += 1  # refusal mutates nothing
     mint("T-FILL", {"instance_id": "SKEW1", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "version": 99, "estimated_minutes": 99, "default_lane": "other"})
     _sk = read(inst_path("SKEW1"))[0]
     assert _sk["version"] == 1 and _sk["type_version"] == 1 and _sk["estimated_minutes"] == 8 and _sk["default_lane"] == "context"; ok += 1  # A-282 stale embedded snapshot in fill never overwrites current type file

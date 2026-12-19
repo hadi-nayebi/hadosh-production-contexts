@@ -64,13 +64,32 @@ def inst_side(fm):
     m = re.search(r"-(ravi|noema)(-|$)", iid) if isinstance(iid, str) else None
     return m.group(1) if m else ""
 
+LANE_SIDE = {"context": "ravi", "testb": "ravi", "teamwork": "ravi",
+             "production": "ravi", "execute": "noema", "forward": "noema"}
+# reviews/learning/main exist on both sides (lanes.{ravi,noema}.yaml): a bare
+# Reviews-agent is unattributable, never guessed (hourly_rates WORKER_SIDE).
+
 def by_side(by):
-    t = _norm(by).split("-")[0] if _norm(by) else ""
-    return t if t in SIDES else ""
+    """A-1428: side a reviewer id provably belongs to, or '' if unattributable.
+    'ravi-...'/ 'noema-...' prefix wins; a lane unique to one side
+    (Context/TestB/Teamwork/Production = ravi, Execute/Forward = noema)
+    attributes to that side; Reviews/Learning/bare names attribute to
+    neither. Before this, by_side recognised only the ravi/noema prefix, so
+    a bare lane agent stamped either side (REG39-R: Ravi's Reviews-agent
+    side-reviewed a noema instance; census 25 such stamps)."""
+    toks = [t for t in re.split(r"[^a-z0-9]+", _norm(by)) if t]
+    if not toks: return ""
+    if toks[0] in SIDES:
+        # contradictory id (ravi-Execute-agent) attributes to neither: refuse, don't pick
+        lane_side = LANE_SIDE.get(toks[1], "") if len(toks) > 1 else ""
+        return toks[0] if lane_side in ("", toks[0]) else ""
+    return LANE_SIDE.get(toks[0], "")
+
+attributed_side = by_side
 
 def is_cross(fm, by):
     """star_ledger.review_ok rule: a review counts as cross-review only when the
-    reviewer's first token is the OTHER side's name."""
+    reviewer provably belongs to the OTHER side (A-1428 lane attribution)."""
     s = inst_side(fm)
     return s in SIDES and by_side(by) in SIDES and by_side(by) != s
 
@@ -120,8 +139,25 @@ def stamp(iid, by, verdict, evidence):
             raise SystemExit(f"side-review {iid} refused: lifecycle {fm.get('lifecycle')} (only SUBMITTED/SEALED runs are side-reviewed; IN_REVIEW/DONE re-stamp only over gate-invalid evidence, DONE only preserving a yes cross-review by another reviewer)")
     if _norm(by) == _norm(fm.get("claimed_by")) and _norm(by):
         raise SystemExit("reviewer is the maker")
-    if is_cross(fm, by):
-        raise SystemExit(f"side-review {iid} refused: {by} is the OTHER side — that stamp is the cross-review (jobs.py review), not a side_review")
+    _s = inst_side(fm)
+    # REG53 (Ravi-only second copy): the noema-named copy a Ravi lane ran
+    # (run_by_other_side recorded, maker lane Ravi-unique) is side-reviewed
+    # by that Ravi lane's agent -- the label is the round's, the maker is
+    # Ravi's. Without the recorded second-copy mark, wrong-side still refuses.
+    _ravi_second = (attributed_side(by) == "ravi"
+                    and LANE_SIDE.get(jobs._lane_tok(fm.get("claimed_by"))) == "ravi"
+                    and bool(str(fm.get("run_by_other_side") or "").strip()))
+    if _s in SIDES and attributed_side(by) != _s and not _ravi_second:
+        # A-1428 fail closed: wrong-side AND unattributable (bare
+        # Reviews/Learning, contradictory id) both refuse, verdict yes
+        # and no alike — a wrong-side no is a cross-review rejection,
+        # not a side_review.
+        _other = "noema" if _s == "ravi" else "ravi"
+        raise SystemExit(
+            f"side-review {iid} refused: --by {by!r} does not prove the {_s} side "
+            f"(wrong side, or ambiguous lane Reviews/Learning which exists on both) — "
+            f"the {_s} side chat stamps as {_s}-<Lane>-agent or its own lane agent; "
+            f"an {_other} stamp is the cross-review (jobs.py review), not a side_review")
     if not isinstance(evidence, str) or len(evidence.strip()) < 10:
         raise SystemExit("side-review needs --evidence naming what was checked")
     if verdict == "yes" and re.search(r"(PANEL|SEG)-IMAGE", str(fm.get("type_id") or "")) and "forbidden" not in evidence.lower():
@@ -169,8 +205,10 @@ def revert(iid, reason):
     for k in ("side_reviews", "reverted_reviews", "history"):
         if not isinstance(fm.get(k, []), list):
             raise SystemExit(f"revert {iid} refused: {k} is not a list — repair the instance, do not overwrite its trail")
-    if is_cross(fm, rv.get("by")):
-        raise SystemExit(f"revert {iid} refused: its review by {rv.get('by')} IS the cross-review")
+    if inst_side(fm) in SIDES and attributed_side(rv.get("by")) != inst_side(fm):
+        # A-1428: an unattributable review (bare Reviews-agent) must not
+        # revert into a side_review any more than a wrong-side one.
+        raise SystemExit(f"revert {iid} refused: its review by {rv.get('by')} does not prove the {inst_side(fm)} side — it is not an own-side review to keep as side_review")
     t = jobs.iso(jobs.now())
     fm["side_review"] = dict(rv)
     fm.setdefault("side_reviews", []).append({"by": rv.get("by"), "verdict": rv.get("verdict"), "at": rv.get("at")})
@@ -230,8 +268,10 @@ def check(tldr_file, resp_file):
                         f"(python3 plans/core/jobs/jobs.py review {iid} --by {other}-{lane.lower()}-agent --verdict yes --evidence ...); "
                         f"routed stamp = decision blocked, flow escalated, never accept")
             continue
-        errs.append(f"{iid}: resp accepted the run but no side_review by {lane}-agent on the instance "
-                    f"(python3 plans/core/jobs/side_review.py stamp {iid} --by {lane}-agent --verdict yes --evidence ...)")
+        _side = inst_side(fm)
+        _by = f"{_side}-{lane}-agent" if _side in SIDES else f"{lane}-agent"
+        errs.append(f"{iid}: resp accepted the run but no side_review by {_by} on the instance "
+                    f"(python3 plans/core/jobs/side_review.py stamp {iid} --by {_by} --verdict yes --evidence ...)")
     return errs
 
 def waiting():
@@ -266,9 +306,9 @@ def selftest():
             try: stamp("T-B-ravi-R1", kw.get("by", "Context-agent"), "yes", kw.get("evidence", "reran checks ok")); raise AssertionError(bad)
             except SystemExit: ok += 1  # maker / empty evidence refused
         mk("T-IMG-noema-R1", type_id="PDF-PANEL-IMAGE")
-        try: stamp("T-IMG-noema-R1", "Context-agent", "yes", "reran checks, composition kept"); raise AssertionError("forbidden-gate")
+        try: stamp("T-IMG-noema-R1", "Execute-agent", "yes", "reran checks, composition kept"); raise AssertionError("forbidden-gate")
         except SystemExit: ok += 1  # image yes without forbidden-trait line refused (n-3120)
-        stamp("T-IMG-noema-R1", "Context-agent", "yes", "reran checks; forbidden: readable-icon tiles absent, plain dials kept; sampled 5 claims vs brief blob 18763a19, 0/5 wrong: (1) plate; (2) dials; (3) axes; (4) balloons; (5) provenance")  # n-3161 conjunction
+        stamp("T-IMG-noema-R1", "Execute-agent", "yes", "reran checks; forbidden: readable-icon tiles absent, plain dials kept; sampled 5 claims vs brief blob 18763a19, 0/5 wrong: (1) plate; (2) dials; (3) axes; (4) balloons; (5) provenance")  # n-3161 conjunction
         fm, _ = jobs.read(jobs.inst_path("T-IMG-noema-R1")); assert fm["lifecycle"] == "IN_REVIEW"; ok += 1  # with trait line passes
         # n-3153/n-3161 plants: sample-5 side yes needs wrong-count AND cite/blob hex AND enumerated claims
         mk("T-S5-ravi-R1", type_id="PDF-SEG-CONTEXT",
@@ -423,6 +463,46 @@ def selftest():
         mk("T-R2-ravi-R1", lifecycle="DONE", review="yes")
         try: revert("T-R2-ravi-R1", "x"); raise AssertionError("revert-string")
         except SystemExit: ok += 1  # string review refuses named, no crash
+        # A-1428 plants: stamp fails closed on wrong-side / unattributable by-agent
+        for _iid, _by, _verdict in (
+                ("T-W1-noema-R1", "Reviews-agent", "yes"),      # REG39-R replay: ambiguous lane
+                ("T-W2-noema-R1", "Context-agent", "yes"),      # ravi-only lane on noema
+                ("T-W3-noema-R1", "TestB-agent", "yes"),
+                ("T-W3b-noema-R1", "Production-agent", "yes"),
+                ("T-W4-ravi-R1", "Execute-agent", "yes"),       # noema-only lane on ravi
+                ("T-W4b-ravi-R1", "Forward-agent", "yes"),
+                ("T-W5-ravi-R1", "Learning-agent", "yes"),      # ambiguous, both sides
+                ("T-W6-noema-R1", "Reviews-agent", "no"),       # verdict no refuses too
+                ("T-W7-noema-R1", "ravi-Execute-agent", "yes")):  # contradictory id
+            mk(_iid)
+            try: stamp(_iid, _by, _verdict, "reran checks, ok"); raise AssertionError(_iid)
+            except SystemExit: ok += 1
+            assert jobs.read(jobs.inst_path(_iid))[0]["lifecycle"] == "SUBMITTED"; ok += 1  # refusal mutates nothing
+        mk("T-W8-noema-R1", lifecycle="DONE", review={"by": "Reviews-agent", "verdict": "yes", "evidence": "e", "at": "2026-12-16T23:05:00+00:00"})
+        try: revert("T-W8-noema-R1", "x"); raise AssertionError("revert-ambiguous")
+        except SystemExit: ok += 1  # unattributable review never reverts into side_review
+        mk("T-W9-noema-R1"); stamp("T-W9-noema-R1", "Execute-agent", "yes", "reran checks, ok")
+        assert jobs.read(jobs.inst_path("T-W9-noema-R1"))[0]["lifecycle"] == "IN_REVIEW"; ok += 1  # own unique lane passes
+        mk("T-W10-noema-R1"); stamp("T-W10-noema-R1", "noema-Reviews-agent", "yes", "reran checks, ok")
+        assert jobs.read(jobs.inst_path("T-W10-noema-R1"))[0]["lifecycle"] == "IN_REVIEW"; ok += 1  # side-prefixed ambiguous lane passes
+        mk("T-W11-ravi-R1"); stamp("T-W11-ravi-R1", "Production-agent", "yes", "reran checks, ok")
+        assert jobs.read(jobs.inst_path("T-W11-ravi-R1"))[0]["lifecycle"] == "IN_REVIEW"; ok += 1  # ravi lane prefix recognised
+        mk("T-W12-ravi-R1"); stamp("T-W12-ravi-R1", "ravi-Reviews-agent", "yes", "reran checks, ok")
+        assert jobs.read(jobs.inst_path("T-W12-ravi-R1"))[0]["lifecycle"] == "IN_REVIEW"; ok += 1
+        # REG53 plant: noema-named Ravi-run second copy side-stamps by its Ravi lane
+        mk("T-W13-noema-REG53", claimed_by="Context-1828",
+           run_by_other_side="ravi-Context Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 1m",
+           paired_makers=["Context", "Production"])
+        stamp("T-W13-noema-REG53", "Context-agent", "yes", "reran checks, ok")
+        assert jobs.read(jobs.inst_path("T-W13-noema-REG53"))[0]["lifecycle"] == "IN_REVIEW"; ok += 1  # Ravi second copy: side stamp allowed
+        mk("T-W14-noema-R1", claimed_by="Context-1828")  # no second-copy mark: still wrong-side
+        try: stamp("T-W14-noema-R1", "Context-agent", "yes", "reran checks, ok"); raise AssertionError("unmarked")
+        except SystemExit: ok += 1
+        assert by_side("Context-agent") == "ravi" and by_side("testb-1655") == "ravi" \
+            and by_side("Production-agent") == "ravi" and by_side("Execute-agent") == "noema" \
+            and by_side("Reviews-agent") == "" and by_side("ravi-Context-agent") == "ravi" \
+            and by_side("noema-Execute-agent") == "noema" and by_side("ravi-Execute-agent") == "" \
+            and by_side("") == "" and by_side(None) == ""; ok += 1  # attribution table
     finally:
         jobs.INST = old; shutil.rmtree(d, ignore_errors=True)
     print(f"side_review selftest {ok}/{ok} PASS"); return 0

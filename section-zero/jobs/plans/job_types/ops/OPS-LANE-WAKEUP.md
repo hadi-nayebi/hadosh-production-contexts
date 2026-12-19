@@ -5,7 +5,7 @@ group: ops
 subgroup: wake
 version: 15
 graduated_version: 15
-graduated_at: "2026-12-19T09:16:55+00:00"
+graduated_at: "2026-12-19T09:19:38+00:00"
 status: draft-for-review
 kind: atomic
 children: []

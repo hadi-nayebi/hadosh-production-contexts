@@ -1278,9 +1278,96 @@ def ledger_age_minutes(text, now):
     if gen.tzinfo is None: gen = gen.replace(tzinfo=timezone.utc)
     return (now - gen).total_seconds() / 60.0
 
+def graduated_stamps(L):
+    """A-1221: {type: (graduated_version, graduated_at)} for graduated types.
+    graduated_version = highest version a counted both-pass (star) round
+    proved, confirmation/regression rounds included — the same derivation
+    jobs.graduated_versions / check_types.ledger_graduated gate on, so the
+    type-file stamp can never drift from the ledger. graduated_at = end of
+    the latest star round that proved that version. A ledger entry carrying
+    graduated_version (A-1505) wins for the version."""
+    out = {}
+    for j in L.get('jobs') or []:
+        if j.get('graduated') is not True:
+            continue
+        runs = {r.get('instance'): str(r.get('version')) for r in j.get('runs') or []}
+        proving = []  # (version int, round end) per counted star round
+        for r in j.get('rounds') or []:
+            if r.get('result') != 'star' or r.get('held'):
+                continue
+            vers = {runs[i] for i in (r.get('ravi'), r.get('noema')) if i in runs}
+            if len(vers) == 1 and vers.copy().pop().isdigit():
+                proving.append((int(vers.pop()), r.get('end') or ''))
+        if not proving:
+            continue
+        gv = j.get('graduated_version')
+        gv = int(gv) if str(gv).isdigit() else max(v for v, _ in proving)
+        at = max([e for v, e in proving if v == gv] or [e for _, e in proving])
+        out[j['type']] = (gv, at)
+    return out
+
+
+def stamp_type_text(text, version, at):
+    """Set graduated_version/at in type front matter, in place, exactly once
+    each (duplicate keys collapsed, never appended). No version bump: the
+    stamp records the proven version, it is not a type change."""
+    m = re.match(r'---\n(.*?)\n---\n', text, re.S)
+    if not m:
+        raise ValueError('type file has no front matter to stamp')
+    _gv = re.findall(r'^graduated_version:\s*(\S+)', m.group(1), re.M)
+    _ga = re.findall(r'^graduated_at:\s*"?([^"\n]+)"?\s*$', m.group(1), re.M)
+    if _gv == [str(version)] and _ga == [at]:
+        return text  # already stamped correctly, wherever it sits: no churn
+    lines = [l for l in m.group(1).split('\n')
+             if not re.match(r'graduated_(version|at):', l)]
+    stamp = [f'graduated_version: {version}', f'graduated_at: "{at}"']
+    for i, l in enumerate(lines):
+        if re.match(r'version:', l):
+            lines[i + 1:i + 1] = stamp
+            break
+    else:
+        lines += stamp
+    return '---\n' + '\n'.join(lines) + '\n---\n' + text[m.end():]
+
+
+def stamp_graduated_types(L, types_root=None):
+    """A-1221: stamp every graduated type's file in the same run that writes
+    the ledger, so check_types graduated-mark defects cannot recur (WAKEUP
+    v15 + RAISE10 v10 graduated unstamped). Returns changed paths; a
+    graduated type with no unique type file fails loud, never silent."""
+    root = types_root or os.path.normpath(os.path.join(HERE, '..'))
+    changed = []
+    for typ, (version, at) in sorted(graduated_stamps(L).items()):
+        cands = []
+        for dirpath, dirnames, filenames in os.walk(root):
+            dirnames[:] = [d for d in dirnames if not d.startswith('_')]
+            if f'{typ}.md' in filenames:
+                cands.append(os.path.join(dirpath, f'{typ}.md'))
+        if len(cands) != 1:
+            raise SystemExit(f'star_ledger stamp: {typ} graduated at v{version} '
+                             f'but {len(cands)} type files found under {root} — '
+                             f'stamp refused, fix the type file location')
+        text = open(cands[0]).read()
+        new = stamp_type_text(text, version, at)
+        if new != text:
+            open(cands[0], 'w').write(new)
+            changed.append(cands[0])
+    return changed
+
+
 def main(argv):
     if '--selftest' in argv:
         return selftest()
+    if '--stamp-types' in argv:
+        # A-1221 backfill/repair: stamp graduated type files from the
+        # existing ledger JSON, without regenerating the ledger from git.
+        _lp = argv[argv.index('--ledger') + 1] if '--ledger' in argv \
+            else os.path.join(HERE, 'star_ledger.json')
+        _root = argv[argv.index('--types-root') + 1] if '--types-root' in argv else None
+        _changed = stamp_graduated_types(json.load(open(_lp)), _root)
+        print(f"graduated stamps: {len(_changed)} type files updated"
+              + (': ' + ', '.join(os.path.basename(c) for c in _changed) if _changed else ''))
+        return 0
     if '--check-fresh' in argv:
         limit = float(argv[argv.index('--check-fresh') + 1])
         path = argv[argv.index('--ledger') + 1] if '--ledger' in argv else os.path.join(HERE, 'STAR_LEDGER.md')
@@ -1314,8 +1401,11 @@ def main(argv):
         print(md); return 0
     open(os.path.join(HERE, 'STAR_LEDGER.md'), 'w').write(md)
     json.dump(L, open(os.path.join(HERE, 'star_ledger.json'), 'w'), indent=1, default=str)
+    # A-1221: graduation stamps land with the ledger, same run/commit.
+    _stamped = stamp_graduated_types(L)
     print(f"stars {L['totals']['stars']} graduated {L['totals']['graduated']} "
-          f"held {L['totals'].get('held_rounds', 0)} -> STAR_LEDGER.md, star_ledger.json")
+          f"held {L['totals'].get('held_rounds', 0)} -> STAR_LEDGER.md, star_ledger.json"
+          f"; graduated stamps updated {len(_stamped)} type files")
     return 0
 
 
@@ -1846,6 +1936,48 @@ def selftest():
     check('STARPAIR round_key strips side, redo, variant', [round_key(i) for i in
           ('X-U6-ravi-R1-R', 'X-U6-noema-R1', 'X-ravi-R4C', 'X-noema-round4', 'Y-ravi-REG3-R', 'Y-noema-REG3')],
           ['X-U6|R1', 'X-U6|R1', 'X|R4', 'X|R4', 'Y|REG3', 'Y|REG3'])
+    # A-1221 plants: graduated stamp derivation + type-file stamping
+    _Lg = {'jobs': [
+        {'type': 'T-GRAD', 'graduated': True,
+         'runs': [{'instance': 'T-GRAD-ravi-R5', 'version': '9'},
+                  {'instance': 'T-GRAD-noema-R5', 'version': '9'},
+                  {'instance': 'T-GRAD-ravi-REG1', 'version': '12'},
+                  {'instance': 'T-GRAD-noema-REG1', 'version': '12'},
+                  {'instance': 'T-GRAD-ravi-REG2', 'version': '99'},
+                  {'instance': 'T-GRAD-noema-REG2', 'version': '99'}],
+         'rounds': [{'ravi': 'T-GRAD-ravi-R5', 'noema': 'T-GRAD-noema-R5',
+                     'result': 'star', 'held': False, 'end': '2026-12-16T08:00:00+00:00'},
+                    {'ravi': 'T-GRAD-ravi-REG1', 'noema': 'T-GRAD-noema-REG1',
+                     'result': 'star', 'held': False, 'end': '2026-12-19T09:00:00+00:00'},
+                    {'ravi': 'T-GRAD-ravi-REG2', 'noema': 'T-GRAD-noema-REG2',
+                     'result': 'star', 'held': True, 'end': '2026-12-19T10:00:00+00:00'}]},
+        {'type': 'T-OPEN', 'graduated': False, 'runs': [], 'rounds': []}]}
+    check('A-1221 stamp = highest proven version + its round end, held excluded',
+          graduated_stamps(_Lg), {'T-GRAD': (12, '2026-12-19T09:00:00+00:00')})
+    _txt = '---\ntype_id: T-GRAD\nversion: 12\nstatus: x\n---\nbody\n'
+    _st = stamp_type_text(_txt, 12, '2026-12-19T09:00:00+00:00')
+    check('A-1221 stamp inserted once after version',
+          (_st.count('graduated_version: 12'), _st.count('graduated_at:')), (1, 1))
+    check('A-1221 stamp idempotent', stamp_type_text(_st, 12, '2026-12-19T09:00:00+00:00'), _st)
+    _dup = _txt.replace('status: x', 'graduated_version: 9\ngraduated_version: 10\nstatus: x')
+    check('A-1221 stale duplicate stamps collapsed to one',
+          stamp_type_text(_dup, 12, '2026-12-19T09:00:00+00:00').count('graduated_version:'), 1)
+    import tempfile as _tf
+    _td = _tf.mkdtemp(dir=os.path.expanduser('~/workspace/scratch'))
+    os.makedirs(os.path.join(_td, 'pdf'))
+    open(os.path.join(_td, 'pdf', 'T-GRAD.md'), 'w').write(_txt)
+    check('A-1221 backfill stamps unstamped graduated type',
+          [os.path.basename(c) for c in stamp_graduated_types(_Lg, _td)], ['T-GRAD.md'])
+    check('A-1221 backfill second run changes nothing',
+          stamp_graduated_types(_Lg, _td), [])
+    check('A-1221 stamped file carries the pair',
+          'graduated_version: 12' in open(os.path.join(_td, 'pdf', 'T-GRAD.md')).read()
+          and 'graduated_at: "2026-12-19T09:00:00+00:00"' in open(os.path.join(_td, 'pdf', 'T-GRAD.md')).read(), True)
+    try:
+        stamp_graduated_types({'jobs': [dict(_Lg['jobs'][0], type='T-MISSING')]}, _td)
+        check('A-1221 missing type file fails loud', 'stamped', 'refused')
+    except SystemExit:
+        check('A-1221 missing type file fails loud', 'refused', 'refused')
     print('\n'.join(cases))
     print(f"selftest {len(cases) - fails}/{len(cases)}")
     return 1 if fails else 0
