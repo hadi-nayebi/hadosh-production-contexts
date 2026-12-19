@@ -1,0 +1,11 @@
+unit: unit-13
+segment: S6
+segment_index: 6
+standards: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44 V45
+carry_in: unit-13/S5 the sentence grew word by word as each chosen word joined and every word looked back and borrowed again, the loop that is how a model writes
+- Purpose: show that training is where the guesses get set, because the real next word is known and every miss nudges every knob and direction toward it, repeated across more text than anyone could read until the guesses land closer and closer cite: section-zero/jobs/plans/context/units/unit-13/TRANSCRIPT_LOCKED.md @0353960d9397255eab0ffce82db5846b1805a862
+- Panel P13 carries beat B104.2 alone, balloon verbatim "During training, the real next word is known. When a guess lands off, every knob gets nudged toward the right answer, and so do the directions.", visual guess point vs real word point on the surface, small flick, threads re-thicken cite: section-zero/jobs/plans/context/units/unit-13/TRANSCRIPT_LOCKED.md @0353960d9397255eab0ffce82db5846b1805a862
+- Panel P14 carries beat B104.3 alone, balloon verbatim "Do that across more text than anyone could read in many lifetimes, and the guesses land closer and closer.", visual text streams, guess points tighten onto the real words cite: section-zero/jobs/plans/context/units/unit-13/TRANSCRIPT_LOCKED.md @0353960d9397255eab0ffce82db5846b1805a862
+- Segment S6 is panels P13, P14 with beats B104.2, B104.3, one beat per panel and no consolidations cite: section-zero/jobs/plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json @0353960d9397255eab0ffce82db5846b1805a862
+- Keep the guess point and the real word point distinct on the same surface in P13 so the flick reads as a miss being corrected, then let the guess points tighten onto the real words across the text streams in P14, never a new scene cite: section-zero/jobs/plans/context/units/unit-13/TRANSCRIPT_LOCKED.md @0353960d9397255eab0ffce82db5846b1805a862
+- Apply the transcript and visual standards groups whole, never cherry-picked single standards cite: section-zero/jobs/plans/context/STANDARDS.draft.json @0353960d9397255eab0ffce82db5846b1805a862
