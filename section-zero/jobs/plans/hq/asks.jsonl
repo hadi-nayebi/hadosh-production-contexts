@@ -6572,3 +6572,14 @@
 {"ev": "lens", "job": "sz-deviation-top10", "resp": "communication", "ts": "2026-12-19T01:07:56Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T01:09:57Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T01:10:03Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T01:13:28Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T01:13:32Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T01:13:43Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-19T01:13:51Z"}
+{"ev": "add", "id": "A-1044", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "lane_wake offered critique pass2 already recorded during the wake (Sprint-1957), record refused duplicate; recheck critique state at offer/record time", "evidence": "TestB 2001 lane_wake exit5 CRITIQUE-FALLBACK PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R pass2; mint_critique record exit1 already recorded pass3 owed; audit p2 clean", "concept": "NEW:critique-race", "ts": "2026-12-19T01:14:18Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T01:15:15Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-19T01:15:19Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-19T01:15:35Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T01:16:50Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T01:16:52Z"}
+{"ev": "add", "id": "A-1045", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main share Hadi 20:04/20:08/20:08/20:09 + answer n-3022 + cite post-delivery r-note LIAISON19:51 DASHBOARD19:46", "evidence": "share_hadi UNSHARED 72497019,0f7642c9,a2999320,97367382; r-2321..2325 sent, r-2325 answers n-3015..3021, n-3022 20:12 unanswered; REG14-noema CLAIMABLE, noema-R pass2 owed", "concept": "C266", "ts": "2026-12-19T01:17:03Z"}

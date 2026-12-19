@@ -1,0 +1,15 @@
+session_id: ctx1959-01ef2cf3
+19:59:31 step 1 RUN git fetch muse/sz-jobs in repo
+19:59:44 step 1 EXIT 0 fresh head fetched
+19:59:45 step 2 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+19:59:55 step 2 EXIT 0 asks read
+20:00:12 step 3 RUN lane_wake.py --lane Context --worker Context-1959 --side ravi --claim
+20:04:35 step 3 EXIT 3 NONE claimable, resp-debt 6, lead-only UNIT-PDF queues
+20:04:35 step 4 RUN grep critique owed / asks open ids
+20:05:32 step 5 RUN mint_critique.py audit
+20:08:50 step 4 EXIT 0 open asks listed, A-747 newly open since 1949
+20:08:50 step 5 EXIT 0 mint_critique audit empty, no critique pass offered to ravi/Context
+20:08:50 DECIDE picked none is real: lane_wake exit 3, no review/critique/pass2 offered, UNIT-PDF queues lead-only
+20:08:50 step 6 RUN write TLDR 20261218-1959.md and jobcommit TLDR-1959
+20:08:50 step 6 EXIT 0 TLDR written
+20:09:17 step 7 EXIT 0 jobcommit QUEUED TLDR-1959 depth 4

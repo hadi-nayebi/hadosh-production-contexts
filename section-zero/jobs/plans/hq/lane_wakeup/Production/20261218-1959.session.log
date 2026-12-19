@@ -1,0 +1,8 @@
+session_id: prod-worker-20261218-1959-34463
+20:00:41 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr | tail -30; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+20:01:10 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1959 --side ravi --run-kind production --claim
+20:05:22 step 2 EXIT 3 NONE claimable resp-debt3
+20:03:00 step 3 RUN census job_instances + critique/kill check REG13-R/REG14 + fresh ls-tree 1948
+20:06:47 step 3 EXIT 0 prod DONE266 HELD37 claimable0 submitted0; open test PENDING2 REG13-R + CLAIMED1 noema-REG14 past kill; 1948 not at fresh ad77f31a8234
+DECIDE picked none caught up, no MINT ask; pass2 REG13-R and REG14 kill are already-open A-1043/A-1038, not reworded
+20:07:00 step 4 RUN write TLDR 20261218-1959.md + jobcommit TLDR-P1959
