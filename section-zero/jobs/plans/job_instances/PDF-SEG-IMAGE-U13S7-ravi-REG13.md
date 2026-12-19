@@ -105,7 +105,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U13S7-ravi-REG13
 type_version: 13
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG13 (graduated PDF-SEG-IMAGE re-tested at current type version v13; run_kind test, no star, accept_output false, test output not accepted into production; a FAIL reopens the
   type as a proposal to Noema). Input: unit-13 S7, panels P15+P16 (beats B104.4/B104.5) from DONE PDF-SEG-DRAFT-U13S7-ravi-PROD and DONE production plates PDF-PANEL-IMAGE-U13S7P15-noema-PROD + PDF-PANEL-IMAGE-U13S7P16-noema-PROD.
@@ -146,8 +146,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-0740
+claimed_at: '2026-12-19T12:41:30+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -188,17 +188,26 @@ critique:
   by: sprint0724-mint
   at: '2026-12-19T12:33:36+00:00'
   verdict: clean
-  note: 'pass1 sprint0724-mint, 2 iterations: it1 dry-run clone from REG12 caught stale draft_sha 60be78ad (U13S8) carried in fill, fixed by explicit draft_sha pin 1d3e3a21 before mint; it2 minted pair, mint_critique audit p0 clean both copies, all 7 source pins git hash-object verified (draft 1d3e3a21, P15.png 1f30bd7d, P15.provenance 787954f1, P16.png 4721b21a, P16.provenance e9062d23, transcript 488d3f02, standards 02ed877b), deps PDF-SEG-DRAFT-U13S7-ravi-PROD + PDF-PANEL-IMAGE-U13S7P15/P16-noema-PROD all DONE, draft panels [P15,P16] beats B104.4/B104.5 2 balloons each axis_labels [], input_sha 4f214ded skill_sha b624e724 identical both, pair diff only side paths/instance_id/side/lead_inbox, held_on empty pri6 PENDING, targets absent; pass2 owed non-minting noema, never self-pass'
+  note: 'pass1 sprint0724-mint, 2 iterations: it1 dry-run clone from REG12 caught stale draft_sha 60be78ad (U13S8) carried in fill, fixed by explicit draft_sha pin 1d3e3a21 before mint; it2 minted pair,
+    mint_critique audit p0 clean both copies, all 7 source pins git hash-object verified (draft 1d3e3a21, P15.png 1f30bd7d, P15.provenance 787954f1, P16.png 4721b21a, P16.provenance e9062d23, transcript
+    488d3f02, standards 02ed877b), deps PDF-SEG-DRAFT-U13S7-ravi-PROD + PDF-PANEL-IMAGE-U13S7P15/P16-noema-PROD all DONE, draft panels [P15,P16] beats B104.4/B104.5 2 balloons each axis_labels [], input_sha
+    4f214ded skill_sha b624e724 identical both, pair diff only side paths/instance_id/side/lead_inbox, held_on empty pri6 PENDING, targets absent; pass2 owed non-minting noema, never self-pass'
   side: ravi
 - pass: 2
   by: noema-antistall0733
   at: '2026-12-19T12:36:50+00:00'
   verdict: clean
-  note: 'pass2 clean noema-antistall0733: pair diff only side paths/instance_id/side/lead_inbox + critique timestamp; all 7 source pins blob-match fresh tree head 34310bb3 (draft 1d3e3a21, P15.png 1f30bd7d, P15.provenance 787954f1, P16.png 4721b21a, P16.provenance e9062d23, transcript 488d3f02, standards 02ed877b); deps PDF-SEG-DRAFT-U13S7-ravi-PROD + PDF-PANEL-IMAGE-U13S7P15/P16-noema-PROD all DONE at head; draft.json panels P15/B104.4 P16/B104.5, 2 balloons each, axis_labels [] both matching objective; input_sha 4f214ded skill_sha b624e724 standards_sha 02ed877b identical both; scope unit-13/S7 matches input_space; held_on empty pri6; targets absent both sides'
+  note: 'pass2 clean noema-antistall0733: pair diff only side paths/instance_id/side/lead_inbox + critique timestamp; all 7 source pins blob-match fresh tree head 34310bb3 (draft 1d3e3a21, P15.png 1f30bd7d,
+    P15.provenance 787954f1, P16.png 4721b21a, P16.provenance e9062d23, transcript 488d3f02, standards 02ed877b); deps PDF-SEG-DRAFT-U13S7-ravi-PROD + PDF-PANEL-IMAGE-U13S7P15/P16-noema-PROD all DONE at
+    head; draft.json panels P15/B104.4 P16/B104.5, 2 balloons each, axis_labels [] both matching objective; input_sha 4f214ded skill_sha b624e724 standards_sha 02ed877b identical both; scope unit-13/S7
+    matches input_space; held_on empty pri6; targets absent both sides'
   side: noema
 history:
 - 2026-12-19T12:33:05+00:00 PLANNED->PENDING minted
 - 2026-12-19T12:37:25+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0733
+- 2026-12-19T12:41:30+00:00 CLAIMABLE->CLAIMED by TestB-0740
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-19T13:01:30+00:00'
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

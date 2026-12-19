@@ -1,0 +1,13 @@
+session_id: prod0741-20261219a8f3
+07:41:18 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15
+07:41:20 step 1 EXIT 0 fetch ok, type read
+07:41:42 step 2 RUN asks seen/open/lens + read prev 0738
+07:41:42 step 2 EXIT 0 open 196 lens truth
+07:41:42 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0741 --side ravi --run-kind production --claim
+07:41:58 step 3 EXIT 4 NONE claimable, skipped noema REG13, review instead REG28, resp-debt 5
+07:41:58 step 4 RUN census grep job_instances lifecycle/run_kind + check REG28/REG16/REG13
+07:42:19 step 4 EXIT 0 census CLAIMABLE1/SUBMITTED1/IN_REVIEW1 all noema test, 0 production
+07:42:19 DECIDE picked none exit4 caught up; cross-review REG28 owed to PART B, not idle
+07:42:19 step 5 RUN write TLDR 20261219-0741.md + validate shape
+07:42:19 step 5 EXIT 0 tldr_shape_ok
+07:42:19 step 6 RUN jobcommit TLDR-P0741

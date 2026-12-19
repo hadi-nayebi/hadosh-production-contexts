@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "CLAIM-TestB-0740",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U13S7-ravi-REG13.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-IMAGE-U13S7-ravi-REG13 by TestB-0740 before work",
+  "enqueued_at": 1797684090.9383802
+ },
+ {
+  "job_id": "TLDR-0724n",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2472.lock",
+   "hq/inbox_ravi/r-2472.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0724 note r-2472 answer n-3120 n-3121",
+  "enqueued_at": 1797684127.4296582
+ },
+ {
+  "job_id": "TLDR-P0741",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0741.md",
+   "hq/lane_wakeup/Production/20261219-0741.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production wake 0741 picked none caught up, xrev REG28 owed",
+  "enqueued_at": 1797684145.4998543
+ },
+ {
+  "job_id": "SWEEP-0742",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-0740__context__0740.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
