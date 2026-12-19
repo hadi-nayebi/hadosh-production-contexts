@@ -1,0 +1,54 @@
+session_id: prod-worker-20261219-0702-f03e1dd4
+07:02:31 DECIDE stamp 20261219-0702 worker Production-0702; OPS-LANE-WAKEUP v15 read
+07:02:31 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%H %ci %s" FETCH_HEAD
+07:02:32 step 1 EXIT 0 0eceaaa993f1bf00894c09e9c7c56ac0ed9d809e 2026-12-19 12:01:54 +0000 batch 07:01:53: 2 jobs (+59 -0 lines, 5 files)
+07:02:36 step 2 RUN cat plans/hq/lane_wakeup/Production/20261219-0659.md; echo ---RESP---; cat plans/hq/lane_wakeup/Production/20261219-0659-resp.md
+07:02:36 step 2 EXIT 0 🎯 A-707 already open (not reworded): lesson_exit_check/lane_pair_check must refuse exit: none · flaw: communication
+07:02:39 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0702 --side ravi --run-kind production --claim
+07:02:43 step 3 EXIT 3 NONE claimable.
+07:02:48 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; echo seen_exit:$?; python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod-0702-asks-open.txt; echo open_exit:$?; wc -l ~/workspace/scratch/prod-0702-asks-open.txt; head -5 ~/workspace/scratch/prod-0702-asks-open.txt; tail -5 ~/workspace/scratch/prod-0702-asks-open.txt; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next; echo lens_exit:$?
+07:02:49 step 4 EXIT 0 lens_exit:0
+07:02:56 step 5 RUN grep -h "lens: growth" plans/hq/lane_wakeup/Production/20261219-*.md | tail -3; python3 - <<PY
+import glob,re,collections
+c=collections.Counter(); sub=[]; inrev=[]
+for f in glob.glob("plans/job_instances/*.md"):
+ t=open(f,errors="ignore").read()
+ m=re.search(r"^run_kind:\s*(\S+)",t,re.M)
+ if not m or m.group(1).strip("\"'")!="production": continue
+ lc=re.search(r"^lifecycle:\s*(\S+)",t,re.M); lc=lc.group(1) if lc else "?"
+ c[lc]+=1
+ if lc=="SUBMITTED": sub.append(f)
+ if lc=="IN_REVIEW": inrev.append(f)
+print("production",dict(c),"total",sum(c.values()))
+print("submitted",sub); print("in_review",inrev)
+# all submitted/in_review for xrev owed
+for kind in ["SUBMITTED","IN_REVIEW"]:
+ lst=[]
+ for f in glob.glob("plans/job_instances/*.md"):
+  t=open(f,errors="ignore").read()
+  if re.search(rf"^lifecycle:\s*{kind}\b",t,re.M):
+   rk=re.search(r"^run_kind:\s*(\S+)",t,re.M); side=re.search(r"^side:\s*(\S+)",t,re.M)
+   lst.append((f.split("/")[-1], rk.group(1) if rk else "?", side.group(1) if side else "?"))
+ print(kind,len(lst),lst[:20])
+PY
+07:02:56 step 5 EXIT 0 IN_REVIEW 1 [('PDF-PANEL-IMAGE-U6S2P3-ravi-REG15.md', 'test', 'ravi')]
+07:03:03 step 6 RUN python3 - <<PY
+import glob,re,collections
+resps=sorted(glob.glob("plans/hq/lane_wakeup/Production/20261219-*-resp.md"))
+exits=collections.Counter()
+for f in resps:
+ m=re.search(r"^exit:\s*(\S+)",open(f).read(),re.M); exits[m.group(1) if m else "missing"]+=1
+print("resps_today",len(resps),dict(exits))
+held=collections.Counter()
+for f in glob.glob("plans/job_instances/*.md"):
+ t=open(f,errors="ignore").read()
+ if re.search(r"^run_kind:\s*production\b",t,re.M) and re.search(r"^lifecycle:\s*HELD\b",t,re.M):
+  ty=re.search(r"^type_id:\s*(\S+)",t,re.M); held[ty.group(1) if ty else "?"]+=1
+print("held_types",dict(held))
+PY
+grep -E "A-(1007|949|707) " ~/workspace/scratch/prod-0702-asks-open.txt | cut -c1-200
+07:03:03 step 6 EXIT 0 🔴 REPEATED A-1007 WORKER · reallocate idle Production lane capacity to direct unit-PDF production per Hadi 2026-12-18 16:06-16:20 (PDFs direct when machinery fa
+07:03:19 step 7 RUN cat plans/hq/lane_wakeup/Production/20261219-0702.md
+07:03:19 step 7 EXIT 0 🎯 A-707 already open (not reworded): lesson_exit_check/lane_pair_check must refuse exit: none · flaw: communication
+07:03:24 step 8 RUN python3 plans/context/jobcommit.py TLDR-P0702 "Production wakeup 0702 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-0702.md plans/hq/lane_wakeup/Production/20261219-0702.session.log plans/hq/asks.jsonl --author ravi
+07:03:25 step 8 EXIT 0 2026-12-19 07:03:25 QUEUED TLDR-P0702 catalog/done (rowless): Production wakeup 0702 picked none caught up (3 files, depth 3)

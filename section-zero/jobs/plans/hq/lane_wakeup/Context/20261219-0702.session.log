@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261219-0702-6de2e304
+07:02:36 step 1 RUN git fetch + asks seen/open/lens
+07:02:37 step 1 EXIT 0 fetch+asks done
+07:02:48 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0702 --side ravi --claim
+07:02:53 step 2 EXIT 0 lane_wake claim output in scratch
+07:02:59 step 3 RUN census instance lifecycles + asks count
+07:03:00 step 3 EXIT 0 census done
+07:03:00 DECIDE picked none exit4; add MINT ask per contract, lens production
+07:03:14 step 4 RUN asks.py add MINT starved 0702
+07:03:14 step 4 EXIT 0 ask added
+07:03:24 step 5 RUN write TLDR + jobcommit TLDR-0702
+07:03:30 step 5 EXIT 0 TLDR written, committing
