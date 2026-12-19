@@ -1,0 +1,11 @@
+session_id: prod-worker-20261219-1213-72597
+12:14:16 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 1210/1205 TLDR
+12:14:16 step 1 EXIT 0 fresh head a320da1b1a; 1210 picked none, no resp yet
+12:14:16 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+12:14:16 step 2 EXIT 0 seen; 205 open REPEATED; lens allocation
+12:14:16 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1213 --side ravi --run-kind production --claim
+12:14:45 step 3 EXIT 4 NONE claimable; skipped REG40/REG41 noema-side; resp-debt 5 oldest 20261218-0110
+12:14:45 step 4 RUN grep lifecycle REG39-R/REG40/REG41 pairs + production census
+12:14:45 step 4 EXIT 0 REG39-R DONE (xrev closed since 1210); ravi REG40+REG41 IN_REVIEW awaiting Noema xrev; noema REG40+REG41 CLAIMABLE their side; production DONE267 HELD37 0 open
+12:14:45 DECIDE picked none caught up; no review/xrev/pass2 owed this lane; route resp-debt + A-1372, capacity to graduation
+12:14:56 step 5 RUN python3 plans/context/jobcommit.py TLDR-P1213 "Production wakeup 1213 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-1213.md plans/hq/lane_wakeup/Production/20261219-1213.session.log --author ravi
