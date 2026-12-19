@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "SWEEP-1149",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-1147__context__1147.md",
+   "hq/team_ravi/liaison-20261219-1147__liaison__1147.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
