@@ -1,0 +1,12 @@
+session_id: prod-worker-20261219-0032-103781-1797658359
+00:32:47 step 1 RUN cat previous TLDR 0029 + resp check; git fetch; asks seen/open/lens
+00:33:01 step 1 EXIT 0 prev0029 caught-up resp exit:none; FETCH_HEAD a3a584ce4a; asks open huge, lens communication
+00:33:08 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0032 --side ravi --run-kind production --claim
+00:33:27 step 3 RUN resp-debt + SUBMITTED + PDF status checks while lane_wake runs
+00:33:33 step 2 EXIT 3 lane_wake claim (see scratch)
+00:33:41 step 3 EXIT 0 resp-debt 0110/0223/0446 no -resp on disk; SUBMITTED 0; U6 v11/92 U7 v8/87 U8 v7 unscored no delta
+00:33:41 DECIDE picked none caught-up, no MINT ask, capacity to graduation/direct PDF under A-1007
+00:34:07 step 4 RUN write TLDR 20261219-0032.md then jobcommit TLDR-P0032
+00:34:07 step 4 EXIT 0 TLDR written
+00:34:17 step 5 RUN python3 plans/context/jobcommit.py TLDR-P0032 Production-0032-picked-none --files plans/hq/lane_wakeup/Production/20261219-0032.md plans/hq/lane_wakeup/Production/20261219-0032.session.log --author ravi
+00:34:20 step 5 EXIT 0 jobcommit TLDR-P0032 queued
