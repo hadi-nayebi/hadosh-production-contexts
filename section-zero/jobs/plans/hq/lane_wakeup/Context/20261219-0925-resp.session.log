@@ -1,0 +1,4 @@
+session_id: ctx-20261219-0925-agent
+09:28:03 step 1 RUN verify TLDR vs instance, rerun checks, side_review stamp
+09:28:18 step 1 EXIT 0 checks rerun PASS, side_review yes IN_REVIEW
+09:28:18 step 2 RUN write resp, lane_pair+lesson+side_review checks, jobcommit, team_post, HQ, voice
