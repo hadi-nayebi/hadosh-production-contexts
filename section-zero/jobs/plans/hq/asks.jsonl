@@ -8736,3 +8736,6 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T15:24:55Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T15:25:02Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T15:25:02Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T15:26:33Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T15:26:34Z"}
+{"ev": "add", "id": "A-1373", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Approve/mint claimable ravi-side test work for TestB: lane_wake exit3 NONE claimable 1024, only REG37 pair PENDING pass2 owed noema, 0 SUBMITTED/IN_REVIEW", "evidence": "TestB 1024 lane_wake exit3 NONE claimable, resp-debt 7 oldest 20261218-1603, fresh head 660a55c2c551", "concept": "C149", "ts": "2026-12-19T15:26:35Z"}
