@@ -1,0 +1,10 @@
+session_id: prod-worker-2335-46790-1797654974
+23:36:38 step 1 RUN asks seen/open/lens + read 2332 wake
+23:36:38 step 1 EXIT 0 191 open asks, lens allocation
+23:36:38 step 2 RUN git fetch + lane_wake claim Production
+23:37:41 step 2 EXIT 3 lane_wake NONE claimable resp-debt 3 oldest 20261218-0110 fresh head bbc60a7565
+23:37:41 step 3 RUN read 2332 wake+resp, U6/U7/U8 STATUS + mtimes
+23:37:41 step 3 EXIT 0 U6 v9 scored 89 STATUS verdict stale v8; U7 v5 pdf 23:21 predates v9; U8 v6 rendering no pdf
+23:37:41 DECIDE picked none caught up, no MINT ask, route via existing A-949/A-707/A-1007
+23:37:41 step 4 RUN write TLDR + jobcommit TLDR-P2335
+23:37:41 step 4 EXIT 0 TLDR written

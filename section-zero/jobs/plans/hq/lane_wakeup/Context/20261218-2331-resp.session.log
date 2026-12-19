@@ -1,0 +1,19 @@
+session_id: ctx-agent-20261218-2331-b7e2
+23:34:00 step 1 RUN git fetch muse/sz-jobs + census verify + read TLDR 2331
+23:34:45 step 1 EXIT 0 fetch ok head 44232c62a1 TLDR-2331 queued not yet at remote, census zero CLAIMABLE/SUBMITTED/IN_REVIEW
+23:34:45 step 2 RUN team_post end-of-run re 20261218-2331
+23:35:09 step 2 EXIT 0 team_post plans/hq/team_ravi/context-20261218-2334__context__2334.md
+23:35:09 step 3 RUN hq_append append ctx2331-hq.json
+23:35:19 step 3 EXIT 0 HQ pointer ctx-lane-20261218-2331-resp
+23:35:19 step 4 RUN tts voice note context 2331
+23:35:31 step 4 EXIT 0 voice note ravi-20261218-2334-context2331.mp3
+23:35:47 step 5 RUN python3 plans/core/jobs/lane_pair_check.py plans/hq/lane_wakeup/Context/20261218-2331.md plans/hq/lane_wakeup/Context/20261218-2331-resp.md
+23:35:47 step 5 EXIT 0 gate
+23:35:47 step 5 RUN python3 plans/core/jobs/lesson_exit_check.py plans/hq/lane_wakeup/Context/20261218-2331-resp.md
+23:35:47 step 5 EXIT 0 gate
+23:35:47 step 5 RUN python3 plans/core/jobs/side_review.py check plans/hq/lane_wakeup/Context/20261218-2331.md plans/hq/lane_wakeup/Context/20261218-2331-resp.md
+23:35:48 step 5 EXIT 0 gate
+23:35:48 step 5 RUN python3 plans/core/jobs/resp_bind_check.py plans/hq/lane_wakeup/Context/20261218-2331.md plans/hq/lane_wakeup/Context/20261218-2331-resp.md
+23:35:48 step 5 EXIT 0 gate
+23:35:56 step 6 RUN jobcommit TLDR-2331 resp+log+team_post+HQ.json
+23:36:03 step 6 EXIT 0 resp queued TLDR-2331

@@ -1,0 +1,14 @@
+session_id: cffa48bf-dd14-4d52-a94a-893529aa398b
+23:36:37 step 1 RUN git fetch fresh muse/sz-jobs + asks seen/open/lens + previous TLDR/resp read
+23:36:50 step 1 EXIT 0 fetch bbc60a7565, asks seen, lens growth, open asks read (head pipe broken after 20 lines)
+23:36:55 step 2 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > scratch count + lane_wake claim
+23:37:17 step 2 EXIT 3 lane_wake NONE claimable, resp-debt 5 oldest 20261218-1603, asks open 157 oldest A-37
+23:37:20 step 3 RUN census lifecycle counts in plans/job_instances
+23:37:26 step 3 EXIT 0 census 1155 DONE791 INVALIDATED242 REJECTED34 KILLED21 HELD40 CANCELLED27, 0 CLAIMABLE/SUBMITTED/IN_REVIEW
+23:37:30 step 4 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what mint claimable ravi test work TestB 2336 --evidence lane_wake exit3 census
+23:37:43 step 4 EXIT 0 ask A-1109 registered
+23:37:50 DECIDE picked none is picker truth exit3; no hand-pick, no owed reviews (census 0 SUBMITTED/IN_REVIEW/CLAIMABLE), route mint + resp-debt to agent
+23:37:50 step 5 RUN write TLDR plans/hq/lane_wakeup/TestB/20261218-2336.md + shape check
+23:38:00 step 5 EXIT 0 TLDR written
+23:38:05 step 6 RUN python3 plans/context/jobcommit.py TLDR-B2336 wakeup TestB 2336 picked none --files TLDR session.log plans/hq/asks.jsonl --author ravi
+23:38:20 step 6 EXIT 0 jobcommit queued TLDR-B2336 as printed

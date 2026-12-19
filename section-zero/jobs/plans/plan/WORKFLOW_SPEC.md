@@ -598,3 +598,13 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "When I can see the PDFs for all the versions that you are working" 22:34
   - where: main-chat delivery; unit-NN STATUS.json
   - prove: `landed-but-unshown version list is empty each wake; each version attached with score label`
+
+## STAMP80 FREEZE + NEVER RESHOW UNCHANGED (2026-12-18 22:38-22:41)
+- **R-128** Stamp 80 freezes structure: after Hadi passes a unit at 80, only minor/final adjustments toward 99, then his 99-to-100 final approval; no structural change in cleanup
+  - Hadi: U6 "I think unit six passes AD so now I can start to do final adjustments up to 100 before it becomes final with 100%. So 99 to 100% will be the final approval" 22:38 (r-2363); U7 "consistent and coherent to me so I would pass it at 80 so that minor adjustments and final issues can be adjusted for to get it to 100. 99% to 100" 22:40 (r-2364)
+  - where: unit-NN STATUS.json hadi stamp; cleanup versions; _hadi_feedback stamp notes; scorer structural-diff check
+  - prove: `stamp recorded per unit, every post-stamp version shows zero structural diffs vs stamped version, cleanup score rises to 99, Hadi final 100 recorded before unit locks`
+- **R-129** Never reshow an unchanged older version as new: a version shown to Hadi must differ from the last version he reviewed (hash/version), or be labelled unchanged; zero-change reshow is a delivery fault
+  - Hadi: U8 v4 "This has this hasn't changed at all since my last review this is an older version. There has been zero change in this compared to the last time you showed this to me" 22:41 (r-2368)
+  - where: main-chat PDF delivery; unit-NN STATUS.json shown-version/hash ledger
+  - prove: `shown-version ledger per unit with hash; delivery gate refuses hash equal to last Hadi-reviewed version unless labelled unchanged; each shown version labelled version+score`
