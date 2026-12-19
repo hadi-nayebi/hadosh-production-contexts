@@ -10657,3 +10657,7 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-19T22:31:01Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T22:31:24Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T22:31:26Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T22:32:19Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T22:32:21Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T22:35:10Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T22:35:14Z"}

@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261219-1727-d67c2d46
+17:27:49 step 1 RUN git fetch repo muse/sz-jobs; asks seen/open/lens; read prev 1723 TLDR+resp
+17:28:00 step 1 EXIT 0 fetch+asks+prev read
+17:28:11 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1727 --side ravi --claim
+17:28:45 step 2 EXIT 1 lane_wake claim (scratch/ctx-1727-lane_wake.out)
+17:28:54 step 3 RUN census lifecycles; REG49 fields; lane_wake mtime/line2809
+17:28:55 step 3 EXIT 0 census done
+17:29:04 step 4 RUN grep PENDING REG49/50 lifecycle/critique
+17:29:04 step 4 EXIT 0 PENDING fields read
+17:29:04 DECIDE picked none: lane_wake exit1 NameError c third consecutive wake (1719,1723,1727) A-1496; census CLAIMABLE/CLAIMED/SUBMITTED/IN_REVIEW 0, PENDING 4 REG49+REG50 pairs awaiting critique
+17:29:04 DECIDE worker does not patch picker (layer rule); route via actions/A-1496, no duplicate ask
+17:29:25 step 5 RUN write TLDR plans/hq/lane_wakeup/Context/20261219-1727.md
+17:29:25 step 5 EXIT 0 TLDR written
+17:29:36 step 6 RUN python3 plans/context/jobcommit.py TLDR-1727 "Context 1727 wakeup picked none picker crash" --files plans/hq/lane_wakeup/Context/20261219-1727.md plans/hq/lane_wakeup/Context/20261219-1727.session.log plans/hq/asks.jsonl --author ravi
+17:30:08 step 6 EXIT 20 jobcommit TLDR-1727
+17:30:20 DECIDE jobcommit TLDR-1727 refused exit20 done/no target_file (A-810 id collision); retry suffixed TLDR-1727a and update TLDR commit lines
+17:30:20 step 7 RUN python3 plans/context/jobcommit.py TLDR-1727a "Context 1727 wakeup picked none picker crash" --files plans/hq/lane_wakeup/Context/20261219-1727.md plans/hq/lane_wakeup/Context/20261219-1727.session.log plans/hq/asks.jsonl --author ravi
+17:30:33 step 7 EXIT 0 jobcommit TLDR-1727a

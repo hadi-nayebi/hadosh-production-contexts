@@ -544,11 +544,52 @@ def other_side_ok(a):
                 and r['verdict'].lower().strip() in REVIEW_VERDICTS)
     return any(valid(r) and r['verdict'].lower().strip() in ('yes', 'pass')
                for r in a['reviews'])
+def _stream_tok(x):
+    # jobs._lane_tok mirror: Context-1655 / ravi-context-agent -> 'context'
+    t = [q for q in str(x or '').lower().split('-') if q]
+    if len(t) > 1 and t[0] in ('ravi', 'noema'):
+        t = t[1:]
+    return t[0] if t else ''
+def maker_lane(a):
+    """Lane/stream that MADE this copy: claimed_by token, else the lane
+    named in run_by_other_side ('ravi-Context ...'). '' = unproven."""
+    tok = _stream_tok(a.get('claimed_by'))
+    if tok and tok not in ('ravi', 'noema'):
+        return tok
+    m = re.match(r'\s*(?:ravi|noema)-([a-z]+)', str(a.get('run_by_other_side') or '').lower())
+    return m.group(1) if m else ''
+def lane_cross_ok(a):
+    """RAVI-ONLY cross-review (Hadi 2026-12-19 16:42 Noema stopped;
+    Context=A, Reviews/TestB=B): a ravi-side copy closes by an
+    independent Ravi stream -- by=ravi-<stream>... whose stream is
+    neither the maker lane nor the side-review lane (mirror of
+    jobs._review_gate single-lead stamp). Bare 'ravi' and bare
+    '<Lane>-agent' prove no distinct stream and never count; maker
+    unproven never counts."""
+    if a.get('side') != 'ravi':
+        return False
+    maker = maker_lane(a)
+    if not maker:
+        return False
+    sr = a.get('side_review') or {}
+    sr_tok = _stream_tok(sr.get('by')) if isinstance(sr, dict) else ''
+    for r in a['reviews']:
+        by = r['by'].lower().strip()
+        if not re.match(r'^ravi-[a-z0-9]+(-[a-z0-9]+)*$', by):
+            continue
+        tok = _stream_tok(by)
+        if tok in (maker, sr_tok) or not tok:
+            continue
+        if r['verdict'].lower().strip() in ('yes', 'pass'):
+            return True
+    return False
 def review_ok(a):
     # A-76 by-vocabulary (r-1332): stamp `by` must name a lead or lead
     # stream ('ravi', 'ravi-tldr2156') of the other side and verdict must
     # be in yes/no/pass/fail; anything else is not a countable stamp.
-    return other_side_ok(a) or check_review_ok(a)
+    # RAVI-ONLY: an independent Ravi stream's stamp on a ravi copy counts
+    # the same way (lane_cross_ok) -- Noema's stamp is no longer required.
+    return other_side_ok(a) or lane_cross_ok(a) or check_review_ok(a)
 
 
 def review_at(a):
@@ -642,13 +683,20 @@ def _rbo(x):
 
 
 def one_sided(a, pair=None):
-    """D64 union (ENGFIX merge 2026-12-17: local counting split + branch
-    queueR379): one side made both copies -> one-sided, never a star.
-    Single-copy evidence: run_by_other_side present at all (free string
-    'ravi-Production after 53m claim deadline'; presence is evidence,
-    never parse it), or claimed_by explicit leading side token !=
-    instance side. Pair evidence adds: paired_makers naming one maker
-    side for both copies. Bare lane names never guessed."""
+    """One maker made both copies -> one-sided, never a star.
+    RAVI-ONLY (Hadi 2026-12-19 16:42): two-sided now means two different
+    LANES made the copies (Context=A, Reviews/TestB=B; a noema-labelled
+    copy run by a Ravi lane as second copy, run_by_other_side recorded,
+    pairs with the ravi copy the other lane made). Pair rule: both maker
+    lanes proven -> one-sided iff the SAME lane made both. Maker lane
+    unproven on either copy -> legacy D64 evidence decides, fail closed:
+    run_by_other_side present, claimed_by leading side token != instance
+    side, or paired_makers naming one maker side for both.
+    Single-copy (pair=None, pairing preference only): legacy evidence."""
+    if pair is not None:
+        la, lb = maker_lane(a), maker_lane(pair)
+        if la and lb:
+            return la == lb
     for x in ((a,) if pair is None else (a, pair)):
         if _rbo(x):
             return True
@@ -726,18 +774,18 @@ def rounds_for(attempts):
         # never content spread inside a pass. Both verdicts present and different
         # on the same input+version -> divergent, no star, attempts not consumed.
         sv = (a.get('seal_verdict'), pair.get('seal_verdict'))
-        # D64 (r-1476): two-sided means two sides MADE the copies. One
-        # side running both (claim-deadline fallback) drains lifecycle
-        # but never stars; attempts stay unconsumed so a later true
-        # other-side copy can still complete the round.
+        # Two-sided means two different makers MADE the copies (two leads
+        # pre-16:42; two Ravi lanes since). One maker running both drains
+        # lifecycle but never stars; attempts stay unconsumed so a later
+        # copy by another lane can still complete the round.
         if same and one_sided(a, pair):
             r['result'] = 'one-sided'
         elif same and sv[0] and sv[1] and sv[0] != sv[1]:
             r['result'] = 'divergent'
-        elif same and (one_sided(a) or one_sided(pair)):
-            # D64: one side ran both copies (claim deadline). Counted as runs,
-            # never a two-sided star; attempts not consumed, so a copy the
-            # other side runs itself can still pair into a real star.
+        elif same and one_sided(a, pair):
+            # Same lane made both copies (or maker unproven with D64
+            # evidence). Counted as runs, never a two-sided star; attempts
+            # not consumed, so a copy another lane runs can still pair.
             r['result'] = 'one-sided'
         elif same and ok:
             r['result'] = 'star'
@@ -1070,7 +1118,7 @@ def render(L):
     o += ['', '## How the estimate is computed', '',
           '- A star = one round: both sides DONE on the same input and version, and both cross-reviews say yes. Copies of the same named round (id minus side token) on different inputs or versions are a failed round and earn nothing, whatever its date (same-input rule since 19:49; Ravi 21:50); copies of different named rounds never pair, a copy whose other side has not run is pending the other side (STARPAIR, Hadi 01:37).',
           '- A HELD round (`star_holds.json`, both leads agreed) is listed with its reason and excluded from star, confirmation and graduation totals until its release condition is met and the entry is deleted, with both leads\' agreement recorded in the commit.',
-          '- Graduation = 5 stars AND a confirmation round (both sides lane-pair claimed, same non-empty skill_sha pinned; D19). 5/5 stars with no confirmation is NOT graduated \u2014 the Open jobs table says so in the Graduated column (A-629: PDF-FRESH-CHECK 5/5 was read as a 9th graduation). Hand/main runs earn stars, never graduation. Judgment fallback and check-review stamps never star a judgment type; one side running both copies (run_by_other_side) never counts two-sided.',
+          '- Graduation = 5 stars AND a confirmation round (both sides lane-pair claimed, same non-empty skill_sha pinned; D19). 5/5 stars with no confirmation is NOT graduated \u2014 the Open jobs table says so in the Graduated column (A-629: PDF-FRESH-CHECK 5/5 was read as a 9th graduation). Hand/main runs earn stars, never graduation. Judgment fallback and check-review stamps never star a judgment type; one lane running both copies never counts two-sided (Ravi-only since 2026-12-19 16:42: two different Ravi lanes, Context=A / Reviews-TestB=B, are the two sides; a noema-labelled second copy run by the other lane counts).',
           '- Cost (worker-minutes) sums every run of that job since its previous star, invalidated and failed runs included. Reviews and fixes add nothing until they carry start stamps.',
           '- Duration (wall-minutes) comes from git/instance timestamps: round start (first mint of the pair) or previous star → the later of both DONE and both reviews.',
           '- Throughput is stars per wall-hour of the whole phase (three windows: first mint of any open job → now, → last star, and first star → last star; the lowest and highest give the range, first mint → last star is the middle). Overlapping rounds of different jobs count once in time, so parallel work raises the rate instead of adding minutes. Phase end = stars to go ÷ rate.',
@@ -1738,6 +1786,30 @@ def selftest():
                              'paired_makers': ['ravi-Context-0056'],
                              'run_by_other_side': True})),
           (['ravi-Context-0056'], True))
+    # RAVI-ONLY plants (Hadi 2026-12-19 16:42, A-1482/A-1487): Context=A runs
+    # the noema-labelled second copy, TestB=B ran the ravi copy; each copy
+    # cross-reviewed by a non-maker Ravi stream -> star, no Noema stamp.
+    _rx = A('T-U7S5-ravi-REG48', '20', 'x', '2026-12-19T22:05:00Z', 'ravi-context-agent')
+    _rx['claimed_by'] = 'TestB-1655'
+    _rx['side_review'] = {'by': 'TestB-agent', 'verdict': 'yes', 'at': None}
+    _ry = A('T-U7S5-noema-REG48', '20', 'x', '2026-12-19T22:06:00Z', 'ravi-reviews-agent')
+    _ry['claimed_by'] = 'Context-1703'
+    _ry['run_by_other_side'] = 'ravi-Context Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 4m'
+    _ry['paired_makers'] = ['Context', 'TestB']
+    check('RAVI-ONLY two Ravi lanes -> star', [x['result'] for x in rounds_for([_rx, _ry])], ['star'])
+    _ry_same = dict(_ry, claimed_by='TestB-1704',
+                    run_by_other_side='ravi-TestB Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 4m')
+    check('RAVI-ONLY one lane both copies -> one-sided',
+          [x['result'] for x in rounds_for([_rx, _ry_same])], ['one-sided'])
+    _rx_self = A('T-U7S5-ravi-REG48', '20', 'x', '2026-12-19T22:05:00Z', 'ravi-testb-agent')
+    _rx_self['claimed_by'] = 'TestB-1655'
+    _rx_self['side_review'] = {'by': 'TestB-agent', 'verdict': 'yes', 'at': None}
+    check('RAVI-ONLY maker-lane review never stars',
+          [x['result'] for x in rounds_for([_rx_self, _ry])], ['pending-review'])
+    _rx_bare = A('T-U7S5-ravi-REG48', '20', 'x', '2026-12-19T22:05:00Z', 'Context-agent')
+    _rx_bare['claimed_by'] = 'TestB-1655'
+    check('RAVI-ONLY bare lane-agent stamp never counts (jobs gate refuses it)',
+          [x['result'] for x in rounds_for([_rx_bare, _ry])], ['pending-review'])
     # WAKEUP rename plants (D61): legacy id canonicalises, is never 'untracked', and its reviews keep the type counted
     check('WAKEUP canon legacy id', canon_type('OPS-LANE-TLDR'), 'OPS-LANE-WAKEUP')
     check('WAKEUP canon other id unchanged', canon_type('PDF-SEGMENT'), 'PDF-SEGMENT')

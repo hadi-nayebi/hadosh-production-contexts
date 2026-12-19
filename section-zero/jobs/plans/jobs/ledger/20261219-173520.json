@@ -1,0 +1,187 @@
+[
+ {
+  "job_id": "GAPS-1636a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C122/C266 allocation-contract marks gated at write(); lifecycle row74; glossary PARTIAL",
+  "enqueued_at": 1797717062.7024825
+ },
+ {
+  "job_id": "TLDR-1703a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_wake.py",
+   "hq/_workclaims/lane-wake.lock",
+   "job_types/_plan_jobs/star_ledger.py"
+  ],
+  "deletes": [],
+  "lines_added": 212,
+  "lines_removed": 58,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "picker Ravi-only lanes: Context/TestB second copy + cross-review, star_ledger lane-pair stars (A-1482/A-1487)",
+  "enqueued_at": 1797718851.318052
+ },
+ {
+  "job_id": "ENG-critique-22284323",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U7S4-ravi-REG49.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-DRAFT-U7S4-ravi-REG49",
+  "enqueued_at": 1797719328.29278
+ },
+ {
+  "job_id": "ENG-critique-22284985",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U7S4-noema-REG49.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-DRAFT-U7S4-noema-REG49",
+  "enqueued_at": 1797719331.5975797
+ },
+ {
+  "job_id": "TLDR-P1726",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1726.md",
+   "hq/lane_wakeup/Production/20261219-1726.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1726 picked none picker crash A-1495 production caught up",
+  "enqueued_at": 1797719404.4683957
+ },
+ {
+  "job_id": "TLDR-B1728",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1728.md",
+   "hq/lane_wakeup/TestB/20261219-1728.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 1728 picked none picker crash REG49 claimable"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1728 picked none picker crash REG49 claimable",
+  "enqueued_at": 1797719425.768735
+ },
+ {
+  "job_id": "TLDR-1727a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1727.md",
+   "hq/lane_wakeup/Context/20261219-1727.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 1727 wakeup picked none picker crash",
+  "enqueued_at": 1797719433.265728
+ },
+ {
+  "job_id": "TLDR-1703c",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U7S4-noema-REG49.md",
+   "job_instances/PDF-SEG-DRAFT-U7S4-ravi-REG49.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint-ahead REG49 U7S4 + REG50 U8S2 PDF-SEG-DRAFT pairs CLAIMABLE, critique pass1 ravi-mint1703 pass2 ravi-pass2-1703",
+  "enqueued_at": 1797719478.8578143
+ },
+ {
+  "job_id": "TLDR-1729",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1728-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1728-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1728 accept",
+  "enqueued_at": 1797719510.961235
+ },
+ {
+  "job_id": "SWEEP-1735",
+  "author": "ravi",
+  "files": [
+   "context/video_build/verdicts/U2-B021.md",
+   "context/video_build/verdicts/U4-B045.md",
+   "hq/lane_wakeup/Context/20261219-1727-resp.md",
+   "hq/lane_wakeup/Production/20261219-1726-resp.md",
+   "hq/team_ravi/context-20261219-1731__context__1731.md",
+   "hq/team_ravi/production-20261219-1731__production__1731.md",
+   "hq/team_ravi/testb-20261219-1731__testb__1731.md"
+  ],
+  "deletes": [],
+  "lines_added": 126,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "U2-B021.md": [
+    0,
+    2998
+   ],
+   "U4-B045.md": [
+    0,
+    3361
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

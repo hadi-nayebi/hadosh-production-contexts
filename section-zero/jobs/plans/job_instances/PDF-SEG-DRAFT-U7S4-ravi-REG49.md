@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U7S4-ravi-REG49
 type_version: 20
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG49 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type). Input: unit-07 S4 panels P7,P8,P9
   beats B073,B075.1,B072 from DONE PDF-SEG-CONTEXT-U7S4-ravi-REG43 context pack (same pack both copies) and its DONE segments producer. Why this fill: REG48 covered unit-07 S5 draft; unit-07 S4 is the remaining
@@ -164,8 +164,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-1732
+claimed_at: '2026-12-19T22:33:16+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -223,7 +223,9 @@ minted_by: ravi
 history:
 - 2026-12-19T22:24:10+00:00 PLANNED->PENDING minted
 - 2026-12-19T22:29:08+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-19T22:33:16+00:00 CLAIMABLE->CLAIMED by TestB-1732
+kill_at: '2026-12-19T22:53:16+00:00'
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

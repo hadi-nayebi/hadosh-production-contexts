@@ -1,0 +1,23 @@
+session_id: prod-worker-20261219-1726-7f3a
+17:26:54 step 1 RUN mkdir -p plans/hq/lane_wakeup/Production; read OPS-LANE-WAKEUP.md v15
+17:26:54 step 1 EXIT 0 type v15 read
+17:27:00 step 2 RUN ls lane_wakeup/Production; read 20261219-1723 TLDR+resp
+17:27:00 step 2 EXIT 0 1723 pair exists, picker crash A-1495 known, production caught up then
+17:27:05 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo mirror)
+17:27:33 step 3 EXIT 0 FETCH_HEAD b18345c26c13 batch 17:22:36
+17:27:05 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; asks.py open --job sz-prod-lane-tldr
+17:27:07 step 4 EXIT 0 seen; 24 open asks listed
+17:27:40 step 5 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+17:27:41 step 5 EXIT 0 lens growth
+17:27:50 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1726 --side ravi --run-kind production --claim
+17:28:22 step 6 EXIT 1 TypeError overdue_first(None) line 763 caller 2810, third consecutive wake, A-1495
+DECIDE picker crash is a finding, not picked-none exit 3; census before sealing; no duplicate ask for A-1495
+17:28:38 step 7 RUN census plans/job_instances front matter by run_kind/lifecycle
+17:28:38 step 7 EXIT 0 production DONE267 HELD37 CLAIMABLE0 SUBMITTED0; open test REG49+REG50 pairs PENDING
+17:28:45 step 8 RUN grep critique/lifecycle REG49+REG50 instances
+17:28:45 step 8 EXIT 128 grep output ok, ls 1726 absent, git rev-parse FETCH_HEAD in polish failed; critique pass1 shown
+17:28:51 step 9 RUN count critique passes REG49+REG50
+17:28:51 step 9 EXIT 0 REG49 2/2 clean both, REG50 pass1 only both
+17:29:10 step 10 RUN asks.py open recount to scratch
+17:29:12 step 10 EXIT 0 24 open, 24 REPEATED, oldest A-135 newest A-1495
+17:29:40 step 11 RUN write TLDR 20261219-1726.md + session log; shape check; jobcommit TLDR-P1726

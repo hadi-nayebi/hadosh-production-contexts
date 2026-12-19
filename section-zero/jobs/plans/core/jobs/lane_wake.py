@@ -306,7 +306,7 @@ def _overdue_in_review(fm, lane, now=None):
     deadline = int(os.environ.get("SZ_REVIEW_DEADLINE_MIN", STAMP_DEADLINE_MIN))
     return age is not None and age > deadline
 
-def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, holds=None, lane=None, now=None):
+def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, holds=None, lane=None, now=None, second_copy_ids=None):
     """cands = next_for(top=N) tuples (deadline, est, id, path, fm, body), already priority-sorted.
     Returns (chosen or None, skipped [(id, reason)]). Pure: the selftest plants every rule.
     Test lane: best pickable test instance first; graduated production only as fallback when
@@ -326,7 +326,14 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
     already stamped -- without it jobs.py review refuses the DONE stamp and the
     same review re-offers every wake. Except A-239: an IN_REVIEW run past the 30m review deadline that this lane may
     stamp (non-maker, non-input-producer) is offered BEFORE new builds, oldest first,
-    or the deadline never drains while build work exists (manifesto 03:00)."""
+    or the deadline never drains while build work exists (manifesto 03:00).
+    RAVI-ONLY (Hadi 2026-12-19 16:42 Noema stopped; sprint 16:51 Context=A,
+    Reviews/TestB=B): a noema-side CLAIMABLE test copy in second_copy_ids
+    (other_side_cands: partner copy not made by this lane) passes the side
+    filter as this lane's second copy, no 30m claim-deadline wait; and a
+    ravi-side SUBMITTED/IN_REVIEW test run with side_review yes is offered
+    to a DIFFERENT Ravi lane as cross-review (never the maker lane, never
+    an input-producer lane; jobs._review_gate single-lead stamp mirrors)."""
     tests, prods, skipped, spare, reviews = [], [], [], [], []
     if grads is None: grads = graduated_types()
     if holds is None: holds = production_holds.load()   # C173: held types offer no production (test/CAL still offered)
@@ -342,6 +349,22 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
             if not side or side_of(fm) not in ("ravi", "noema"):
                 skipped.append((c[2], f"side {side_of(fm)}: cross-review fallback needs a known other side")); continue
             if side_of(fm) == side:
+                # RAVI-ONLY (Hadi 2026-12-19 16:42): the other Ravi lane is
+                # the cross-reviewer now. Offer a ravi test run to a named
+                # non-maker, non-input-producer lane once side_review yes
+                # stands (A-732); no reassignment/deadline wait. Maker lane
+                # and unnamed lane stay refused (independence unprovable).
+                if side == "ravi" and lane and not fm.get("review") \
+                        and (fm.get("run_kind") or "test") == "test" \
+                        and jobs._lane_tok(fm.get("claimed_by")) \
+                        and jobs._lane_tok(fm.get("claimed_by")) != lane.lower():
+                    if not _side_review_yes(fm):
+                        skipped.append((c[2], "awaiting side_review yes (A-732): Ravi-only cross-review stamp would refuse DONE without it; maker lane stamps first")); continue
+                    _fr = jobs.fallback_refusal(fm, f"ravi-{lane.lower()}-agent")
+                    if _fr: skipped.append((c[2], f"Ravi-only cross-review refused: {_fr}")); continue
+                    why = gate(fm)
+                    if why: skipped.append((c[2], why)); continue
+                    reviews.append(c); continue
                 # Hadi 22:08: review-deadline reassignment to fallback-lane makes an
                 # own-side judgment run claimable by an independent reviewer lane
                 # (never the maker lane); without reassignment the cross slot binds.
@@ -357,7 +380,7 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
                     why = gate(fm)
                     if why: skipped.append((c[2], why)); continue
                     reviews.append(c); continue
-                skipped.append((c[2], f"own-side {_lc}: its single review must be the other side's cross-review (a lane stamp would close it to DONE with no star)")); continue
+                skipped.append((c[2], f"own-side {_lc}: cross-review needs a named non-maker lane (Ravi-only: the other Ravi lane; maker/unnamed lane stamp would close it to DONE with no star)")); continue
             if (fm.get("run_kind") or "test") != "test":
                 skipped.append((c[2], f"{_lc} production: not a cross-review round")); continue
             if fm.get("review"):
@@ -376,7 +399,8 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
         # graduated production is minted once and any lane either side claims
         # it, so the side filter binds test rounds only. side=pool also passes.
         if fm.get("lifecycle", "CLAIMABLE") != "CLAIMABLE": skipped.append((c[2], f"lifecycle {fm.get('lifecycle')}: only CLAIMABLE is offered")); continue
-        if side and side_of(fm) not in (side, "pool") and not in_pool(fm):
+        if side and side_of(fm) not in (side, "pool") and not in_pool(fm) \
+                and c[2] not in (second_copy_ids or ()):
             skipped.append((c[2], f"side {side_of(fm)} != {side}")); continue
         # watchdog0500 (Forward 0454 F1): a named-lane instance (lane: Execute with its
         # report_file under that lane's folder, e.g. OPS-LANE-WAKEUP-noema-R3) was handed
@@ -480,8 +504,8 @@ def review_choice(ordered, lane):
     while n < len(ordered) and ordered[n][4].get("lifecycle") in ("SUBMITTED", "IN_REVIEW"): n += 1
     return ordered[REVIEW_LANE_OFFSET.get(lane, 0) % n]
 
-def pick(cands, side=None, gate=standards_gate, run_kind=None, grads=None, holds=None, lane=None, now=None):
-    ordered, skipped = pick_all(cands, side, gate, run_kind, grads, holds, lane=lane, now=now)
+def pick(cands, side=None, gate=standards_gate, run_kind=None, grads=None, holds=None, lane=None, now=None, second_copy_ids=None):
+    ordered, skipped = pick_all(cands, side, gate, run_kind, grads, holds, lane=lane, now=now, second_copy_ids=second_copy_ids)
     return (ordered[0] if ordered else None), skipped
 
 # IDLE FALLBACK (Hadi 2026-12-17 00:13: "if you have 100 minted jobs you just do work on them…
@@ -535,7 +559,13 @@ def idle_fallback_cands(insts, lane, own_names, side=None):
         if names & set(own_names): continue                      # own role: normal path already judged it
         fit = [r for r in FALLBACK_ROLES if r in names]
         if not fit or names & {"lead", "main"}: continue          # lead work stays with main/Hadi
-        if side and side_of(fm) not in (side, "pool") and not in_pool(fm): continue
+        # RAVI-ONLY: a noema test copy is this lane's second copy when the
+        # partner copy was not made by this lane (never both copies).
+        _second = (side == "ravi" and side_of(fm) == "noema"
+                   and (fm.get("run_kind") or "test") == "test"
+                   and partner_id(fm["instance_id"], "ravi") in claimed
+                   and claimed.get(partner_id(fm["instance_id"], "ravi")) != lane)
+        if side and side_of(fm) not in (side, "pool") and not in_pool(fm) and not _second: continue
         deps = fm.get("depends_on") or []
         deps = [deps] if isinstance(deps, str) else deps
         if any(claimed.get(d) == lane for d in deps if isinstance(d, str)): continue  # never judge own output
@@ -606,11 +636,12 @@ def critique_cands(insts, lane, side):
         if not n: continue
         prev = [str(x.get("by", "")).split("-")[0].lower() for x in _mc.own_passes(fm)]  # A-987 inherited redo stamps exclude nobody
         if lane.lower() in prev: continue                                    # a second look, never the same lane
-        if n >= 2 and _mc.minting_side(fm) in (side, ""):                   # minting side never records pass 2+ ...
-            # ... unless the UNBLOCK-2210 approval deadline passed (>=30m owed): any non-minter,
-            # non-input-producer lane records it with --fallback (pass2_by_fallback).
-            if not (_mc.minting_side(fm) == side and _mc.pass2_fallback_due(fm)
-                    and lane.lower() not in {x.split("-")[0] for x in _mc.input_makers(fm)}): continue
+        # SINGLE-LEAD (Hadi 2026-12-19 16:42): eligibility is mint_critique's
+        # own may_record rule -- distinct stream from minter/earlier critics/
+        # input producers, side label alone never refuses, no deadline wait.
+        # The old minting-side exclusion here idled Ravi lanes beside pass-2
+        # debt mint_critique would accept (REG48 shape); one rule, both places.
+        if not _mc.may_record(fm, n, lane, side)[0]: continue
         rank = {"PENDING": 0, "CLAIMABLE": 1, "HELD": 2}[fm["lifecycle"]]   # inputs-ready mints first
         out.append((rank, int(fm.get("priority", 50)), n, fm.get("instance_id"), fm))
     out.sort(key=lambda c: c[:4])
@@ -674,10 +705,11 @@ def idle_audit(insts, lane_cfgs, gate=standards_gate, grads=None, holds=None):
             normal = [(x[1].get("deadline") or "9999", x[1].get("estimated_minutes", 10), x[1]["instance_id"], x[0], x[1], x[2])
                       for x in insts if x[1].get("lifecycle") in ("CLAIMABLE", "SUBMITTED", "IN_REVIEW")
                       and (set(x[1].get("side_chats") or []) | {x[1].get("default_lane")}) & names]
-            o, sk = pick_all(normal, side, gate=gate, run_kind=rk, grads=grads, holds=holds, lane=lane)
+            _sc = {c[2] for c in other_side_cands(insts, lane, side)[0]} if side == "ravi" else None
+            o, sk = pick_all(normal, side, gate=gate, run_kind=rk, grads=grads, holds=holds, lane=lane, second_copy_ids=_sc)
             if o: continue
             fb, _r = idle_fallback_cands(insts, lane, names, side)
-            o2, sk2 = pick_all(fb, side, gate=gate, run_kind=rk, grads=grads, holds=holds, lane=lane)
+            o2, sk2 = pick_all(fb, side, gate=gate, run_kind=rk, grads=grads, holds=holds, lane=lane, second_copy_ids=_sc)
             if o2: idle.append(f"{lane}→FALLBACK {o2[0][2]}"); continue
             os_c, os_age = other_side_cands(insts, lane, side)
             o3, sk3 = pick_all(os_c, None, gate=gate, run_kind=rk, grads=grads, holds=holds, lane=lane)
@@ -741,6 +773,10 @@ def overdue_first(cands, now=None, deadline_min=None):
 
 def other_side_cands(insts, lane, side, now=None, deadline_min=CLAIM_DEADLINE_MIN):
     """Idle lane of `side` may take the OTHER side's test instance CLAIMABLE >= deadline_min.
+    RAVI-ONLY (Hadi 2026-12-19 16:42): side=ravi taking a noema copy waits
+    0m -- Noema will never claim it, the Ravi lane IS the second copy
+    (Context=A / Reviews-TestB=B); age is still recorded. Never a copy
+    whose partner this lane already made (one lane, both copies).
     Returns pick_all-shaped tuples priority-sorted, plus {iid: age_min}. Pure: selftest plants every rule."""
     import datetime as _dt
     insts = list(insts)
@@ -752,6 +788,8 @@ def other_side_cands(insts, lane, side, now=None, deadline_min=CLAIM_DEADLINE_MI
         if (fm.get("run_kind") or "test") != "test": continue
         s = side_of(fm)
         if s not in ("ravi", "noema") or s == side: continue
+        if claimed.get(partner_id(fm["instance_id"], side)) == lane: continue   # maker lane never runs both copies
+        if lane in set(fm.get("paired_makers") or []): continue
         names = (set(fm.get("side_chats") or []) | {fm.get("default_lane")}) - {None}
         if names & {"lead", "main"}: continue
         # PICKUP-0529 (2026-12-19): the deps guard excluded every lane that made ANY
@@ -770,10 +808,11 @@ def other_side_cands(insts, lane, side, now=None, deadline_min=CLAIM_DEADLINE_MI
             deps = [deps] if isinstance(deps, str) else deps
             if any(claimed.get(d) == lane for d in deps if isinstance(d, str)): continue
         t = claimable_since(fm)
-        if t is None: continue
-        if t.tzinfo is None: t = t.replace(tzinfo=_dt.timezone.utc)
-        age = (now - t).total_seconds() / 60
-        if age < deadline_min: continue
+        _ravi_only = (side == "ravi" and s == "noema")
+        if t is None and not _ravi_only: continue
+        if t is not None and t.tzinfo is None: t = t.replace(tzinfo=_dt.timezone.utc)
+        age = max(0.0, (now - t).total_seconds() / 60) if t is not None else 0.0
+        if age < deadline_min and not _ravi_only: continue
         out.append((int(fm.get("priority", 50)), fm.get("deadline") or "9999", fm.get("estimated_minutes", 10),
                     fm["instance_id"], p, fm, body)); ages[fm["instance_id"]] = int(age)
     out.sort(key=lambda c: c[:4])
@@ -903,7 +942,8 @@ def review_instead(fms, lane, side):
     out = []
     for fm in fms:
         if fm.get("lifecycle") not in ("SUBMITTED", "IN_REVIEW"): continue
-        if not side or side_of(fm) not in ("ravi", "noema") or side_of(fm) == side: continue
+        if not side or side_of(fm) not in ("ravi", "noema"): continue
+        if side_of(fm) == side and side != "ravi": continue   # RAVI-ONLY: other Ravi lane cross-reviews
         if (fm.get("run_kind") or "test") != "test" or fm.get("review"): continue
         if not _side_review_yes(fm): continue   # A-732: not cross-reviewable until own side stamps
         if (fm.get("claimed_by") or "").split("-")[0] == lane: continue
@@ -924,9 +964,12 @@ def review_banner(fm, iid, side, lane):
                 f"RESPONDER stamps the fallback review: python3 plans/core/jobs/jobs.py review {iid} "
                 f"--by {lane}-agent --verdict yes|no --evidence \"<what was checked>\" "
                 f"(judgment fallback drains lifecycle; star stays other-side, D59)"]
+    _own = side_of(fm) == side == "ravi"
     return [f"REVIEW {iid} ({fm.get('type_id')}@v{fm.get('type_version')}, maker {fm.get('claimed_by')}) — "
-            f"CROSS-review fallback for the {side_of(fm)} side's run "
-            f"(MAIN-1945u; A-239: overdue IN_REVIEW outranks builds), do NOT claim or rebuild it.",
+            + (f"RAVI-ONLY CROSS-review by the other Ravi lane (Hadi 2026-12-19 16:42), do NOT claim or rebuild it."
+               if _own else
+               f"CROSS-review fallback for the {side_of(fm)} side's run "
+               f"(MAIN-1945u; A-239: overdue IN_REVIEW outranks builds), do NOT claim or rebuild it."),
             f"RESPONDER (side-chat agent) stamps the cross-review: python3 plans/core/jobs/jobs.py review {iid} "
             f"--by {side}-{str(lane).lower()}-agent --verdict yes|no --evidence \"<what was checked>\""]
 
@@ -2001,7 +2044,24 @@ def selftest():
                   side="ravi", gate=lambda fm: None, grads=G, holds={})
     assert ch[2] == "P-noema-R2" and len(sk) == 1; ok += 1                # 94 only other-side build work -> other side's SUBMITTED cross-review picked
     ch, sk = pick([_sub("P-ravi-R1"), _sub("P-R9")], side="ravi", gate=lambda fm: None, grads=G, holds={})
-    assert ch is None and len(sk) == 2 and "own-side SUBMITTED" in sk[0][1]; ok += 1  # 95 own-side SUBMITTED never stamped by own lane (cross-review slot), unknown side never passes; A-89 label = actual lifecycle
+    assert ch is None and len(sk) == 2 and "own-side SUBMITTED" in sk[0][1]; ok += 1  # 95 unnamed lane: independence unprovable, own-side SUBMITTED refused; unknown side never passes; A-89 label = actual lifecycle
+    # RAVI-ONLY plants (Hadi 2026-12-19 16:42, A-1482/A-1487): Context=A cross-reviews TestB=B's ravi copy; maker lane refused
+    _reg = C("PDF-SEG-DRAFT-U7S5-ravi-REG48", lifecycle="IN_REVIEW", claimed_by="TestB-1655",
+             side_review={"by": "TestB-agent", "verdict": "yes", "evidence": "checks 5/5"})
+    ch, sk = pick([_reg], side="ravi", gate=lambda fm: None, grads=G, holds={}, lane="Context")
+    assert ch and ch[2].endswith("ravi-REG48"); ok += 1                   # other Ravi lane offered the cross-review, no deadline wait
+    ch, sk = pick([_reg], side="ravi", gate=lambda fm: None, grads=G, holds={}, lane="TestB")
+    assert ch is None and "own-side IN_REVIEW" in sk[0][1]; ok += 1       # maker lane never reviews its own copy
+    assert review_instead([_reg[4]], "Context", "ravi") == ["PDF-SEG-DRAFT-U7S5-ravi-REG48"]; ok += 1  # review-instead lists it for Context
+    assert review_instead([_reg[4]], "TestB", "ravi") == []; ok += 1      # never for the maker lane
+    assert "RAVI-ONLY CROSS-review" in review_banner(_reg[4], _reg[2], "ravi", "Context")[0] \
+        and "--by ravi-context-agent" in review_banner(_reg[4], _reg[2], "ravi", "Context")[1]; ok += 1  # banner stamps the single-lead identity jobs gate accepts
+    _nocopy = C("PDF-SEG-DRAFT-U7S5-noema-REG48", run_kind="test", type_id="T", type_version=10)
+    ch, sk = pick([_nocopy], side="ravi", gate=lambda fm: None, grads=G, holds={}, lane="Context",
+                  second_copy_ids={"PDF-SEG-DRAFT-U7S5-noema-REG48"})
+    assert ch and ch[2].endswith("noema-REG48"); ok += 1                  # second copy passes the side filter when other_side_cands cleared it
+    ch, sk = pick([_nocopy], side="ravi", gate=lambda fm: None, grads=G, holds={}, lane="Context")
+    assert ch is None and "side noema != ravi" in sk[0][1]; ok += 1       # uncleared noema copy still side-filtered (partner-maker guard lives in other_side_cands)
     ch, sk = pick([C("P-ravi-R1", lifecycle="CLAIMED", claimed_by="Context-1"),
                    _sub("P-noema-R2", review={"by": "Context-agent", "verdict": "yes"})],
                   side="ravi", gate=lambda fm: None, grads=G, holds={})
@@ -2027,7 +2087,7 @@ def selftest():
     ch, sk = pick([_sub("S-noema-R1"), _ir("S-noema-R2")], side="ravi", gate=lambda fm: None, grads=G, holds={})
     assert ch[2] == "S-noema-R2"; ok += 1                                 # 108 MAIN-1950r: side-reviewed (IN_REVIEW) other-side run offered first
     ch, sk = pick([_ir("S-ravi-R2")], side="ravi", gate=lambda fm: None, grads=G, holds={})
-    assert ch is None and "own-side IN_REVIEW" in sk[0][1] and "SUBMITTED" not in sk[0][1]; ok += 1  # 109 own-side IN_REVIEW never offered to own lanes; A-89/F1 label must not say SUBMITTED (Context 1319 REG44/45)
+    assert ch is None and "own-side IN_REVIEW" in sk[0][1] and "SUBMITTED" not in sk[0][1]; ok += 1  # 109 unnamed lane refused own-side IN_REVIEW; A-89/F1 label must not say SUBMITTED (Context 1319 REG44/45)
     # A-89/F1 plants: every other SKIPPED label in the review branch prints the actual lifecycle too
     ch, sk = pick([_ir("S-noema-R8")], side="ravi", gate=lambda fm: None, run_kind="production", grads=G, holds={})
     assert ch is None and sk[0][1].startswith("IN_REVIEW review work"); ok += 1  # A-89 IN_REVIEW on a production lane labels IN_REVIEW, not SUBMITTED
@@ -2146,25 +2206,25 @@ def selftest():
     def _cr(iid, lc="PENDING", rk="test", writer="Ravi", crit=None, prio=50):
         return ("p/" + iid, {"instance_id": iid, "lifecycle": lc, "run_kind": rk, "writer": writer,
                              "critique": crit or [], "priority": prio}, "")
-    _p1 = [{"pass": 1, "by": "Execute-0150", "verdict": "clean"}]
-    _p12 = _p1 + [{"pass": 2, "by": "Forward-0151", "verdict": "clean"}]
+    _p1 = [{"pass": 1, "by": "Execute-0150", "verdict": "clean", "note": "checked"}]
+    _p12 = _p1 + [{"pass": 2, "by": "Forward-0151", "verdict": "clean", "note": "checked"}]
     _cins = [_cr("K0-ravi-R1", prio=30), _cr("K1-ravi-R1", crit=_p1, prio=10), _cr("K2-noema-R1", writer="Noema", crit=_p1, prio=5),
              _cr("KD-ravi-R1", crit=_p12), _cr("KP-ravi-PROD", rk="production"), _cr("KX-ravi-R1", lc="DONE"),
-             _cr("KH-ravi-R1", lc="HELD", prio=1), _cr("KF-ravi-R1", crit=_p12[:1] + [{"pass": 2, "by": "Forward-0151", "verdict": "flagged"}])]
+             _cr("KH-ravi-R1", lc="HELD", prio=1), _cr("KF-ravi-R1", crit=_p12[:1] + [{"pass": 2, "by": "Forward-0151", "verdict": "flagged", "note": "flag"}])]
     _cq = [c[1] for c in critique_cands(_cins, "Context", "ravi")]
-    assert "K1-ravi-R1" not in _cq and "KF-ravi-R1" not in _cq, _cq; ok += 1          # minting side never offered pass 2+
+    assert "K1-ravi-R1" in _cq and "KF-ravi-R1" in _cq, _cq; ok += 1                  # SINGLE-LEAD: distinct-stream Ravi lane offered pass 2+/3, side label never refuses
     assert "K2-noema-R1" in _cq and "K0-ravi-R1" in _cq and "KH-ravi-R1" in _cq; ok += 1  # pass 1 any side; pass 2 on other side's mint
     assert "KD-ravi-R1" not in _cq and "KP-ravi-PROD" not in _cq and "KX-ravi-R1" not in _cq; ok += 1  # done critique / production / closed never offered
     assert _cq.index("K0-ravi-R1") < _cq.index("KH-ravi-R1"); ok += 1                  # inputs-ready PENDING before HELD
     _cqn = [c[1] for c in critique_cands(_cins, "Forward", "noema")]
-    assert "K1-ravi-R1" in _cqn and "KF-ravi-R1" not in _cqn and "K2-noema-R1" not in _cqn; ok += 1  # non-minting side gets pass 2; earlier critic lane refused
+    assert "K1-ravi-R1" in _cqn and "KF-ravi-R1" not in _cqn and "K2-noema-R1" in _cqn; ok += 1  # distinct stream gets pass 2 either side label; earlier critic lane refused
     assert dict((c[1], c[0]) for c in critique_cands(_cins, "TestB", "noema"))["KF-ravi-R1"] == 3; ok += 1  # flagged pass 2 -> pass 3 owed
     assert "jobs.py critique K1-ravi-R1 --pass 2 --by Forward --side noema" in critique_job_text(2, "K1-ravi-R1", "Forward", "noema"); ok += 1
     _src_lw = open(os.path.abspath(__file__)).read()
     assert _src_lw.index("empty_pick_choice(" + "jobs.all_inst()") < _src_lw.index("# IDLE FALLBACK (Hadi 00:13): " + "own role"); ok += 1  # A-509: D64/critique choice ranked ahead of idle FALLBACK in main
     # r-1571 critique-preempts plants: other side at 0 claimable -> pass 2 preempts; fed -> never
     _starved = _cins + [_cr("M-noema-R1", lc="CLAIMABLE", writer="Noema", crit=_p12)]
-    assert critique_preempts(_starved, "Reviews", "noema")[1] == "K1-ravi-R1"; ok += 1  # ravi 0 claimable, pass 2 owed preempts
+    assert critique_preempts(_starved, "Reviews", "noema")[1] == "K2-noema-R1"; ok += 1  # ravi 0 claimable, highest-priority pass 2 owed preempts (single-lead: either mint side)
     _fed = _starved + [_cr("N-ravi-R1", lc="CLAIMABLE", crit=_p12)]
     assert critique_preempts(_fed, "Reviews", "noema") is None; ok += 1              # other side fed: build order stands
     assert critique_preempts([_cr("K0-ravi-R1")], "Reviews", "noema") is None; ok += 1  # pass 1 never preempts
@@ -2270,7 +2330,10 @@ def selftest():
     _oc, _oa = other_side_cands(_ci_set, "Context", "ravi", now=_now)
     _oi = [c[2] for c in _oc]
     assert "S-noema-R1" in _oi and _oa["S-noema-R1"] == 45; ok += 1               # +1 >=30m unclaimed other-side test round offered
-    assert "Y-noema-R1" not in _oi; ok += 1                                        # +2 <30m refused
+    assert "Y-noema-R1" in _oi and _oa["Y-noema-R1"] == 10; ok += 1                # +2 RAVI-ONLY: fresh noema copy offered at once, age recorded (was <30m refused pre-16:42)
+    _partner = [_ci("Z-noema-REG48", "noema", 5), _ci("Z-ravi-REG48", "ravi", 5, lc="IN_REVIEW", claimed="Context-1655")]
+    assert other_side_cands(_partner, "Context", "ravi", now=_now)[0] == []; ok += 1  # maker lane never offered the second copy
+    assert [c[2] for c in other_side_cands(_partner, "TestB", "ravi", now=_now)[0]] == ["Z-noema-REG48"]; ok += 1  # other Ravi lane is
     assert not ({"L-noema-R1", "H-noema-R1", "P-noema-PROD", "K-noema-R1"} & set(_oi)); ok += 1  # +3 never lead, held, production, BLOCKED
     assert "O-ravi-R1" not in _oi and "D-noema-R1" not in _oi; ok += 1            # +4 never own side (normal path), never judges own output
     _mk = [_ci("M-noema-R1", "noema", 60, deps=["Q-ravi-R1"], maker="TestB-0001"),
@@ -2306,7 +2369,7 @@ def selftest():
     _kind, _eo, _ea, _ecq, _esk = empty_pick_choice(
         [_owed, _ci("Y-noema-R1", "noema", 10)], "Context", "ravi", now=_now,
         gate=lambda fm: None, grads={}, holds={})
-    assert _kind == "critique" and _ecq[0][1] == "K2-noema-R1" and not _eo; ok += 1  # A-509 young other-side (<30m): critique still offered
+    assert _kind == "other-side" and _eo[0][2] == "Y-noema-R1"; ok += 1  # RAVI-ONLY: young noema copy is second-copy work, beats critique debt
     _kind, _eo, _ea, _ecq, _esk = empty_pick_choice(
         [_owed, _ci("S-noema-R1", "noema", 45)], "Context", "ravi", now=_now,
         gate=lambda fm: "standards missing", grads={}, holds={})
@@ -2323,7 +2386,7 @@ def selftest():
         _o, _sk = pick_all([_ca], "ravi", gate=lambda fm: None, grads={}, holds={}, lane="Execute")
         assert not _o and "produced this run's inputs" in _sk[0][1], _sk; ok += 1                                       # 157 input-producer lane refused
         _pre = {k: v for k, v in _an.items() if not k.startswith("reassigned")}
-        assert pick([(0, 5, "J-ravi-R1", "x", _pre, "")], side="ravi", gate=lambda fm: None, grads={}, holds={}, lane="Context")[0] is None; ok += 1  # 158 before deadline (no reassignment) refused
+        assert pick([(0, 5, "J-ravi-R1", "x", _pre, "")], side="ravi", gate=lambda fm: None, grads={}, holds={}, lane="Context")[0] is not None; ok += 1  # 158 RAVI-ONLY: no deadline/reassignment wait for the other Ravi lane (was refused pre-16:42)
         _bld = (0, 5, "K-ravi-R1", "x", {"instance_id": "K-ravi-R1", "type_id": "PDF-SEGMENT", "lifecycle": "CLAIMABLE", "side": "ravi", "run_kind": "test"}, "")
         _o4, _ = pick_all([_ca, _bld], "ravi", gate=lambda fm: None, grads={}, holds={}, lane="Context")
         assert not _o4 or _o4[0][2] == "K-ravi-R1" or _o4[0][2] == "J-ravi-R1"; ok += 1                                # 159 pick_all keeps its build-before-review order (no regression)
@@ -2419,7 +2482,7 @@ def selftest():
     assert reassigned_review_cands(_rr, set(), "forward") == []; ok += 1   # 210 W10 replay: --tags forward excludes the reassigned review, builder claims a build
     assert [c[2] for c in reassigned_review_cands(_rr, set())] == ["PDF-FRESH-CHECK-U11-ravi-R18"]; ok += 1   # 211 no tags: reassigned review still offered to any lane
     assert reassigned_review_cands(_rr, {"PDF-FRESH-CHECK-U11-ravi-R18"}) == []; ok += 1   # 212 already-fed instance never duplicated
-    # UNBLOCK-2210 approval deadline: Ravi lane offered pass 2 on a Ravi-minted round owed >=30m
+    # SINGLE-LEAD (16:42, supersedes UNBLOCK-2210 deadline): distinct-stream Ravi lane offered pass 2 at once
     import datetime as _dtu
     _t45 = (_dtu.datetime.now(_dtu.timezone.utc) - _dtu.timedelta(minutes=45)).isoformat(timespec="seconds")
     _t5 = (_dtu.datetime.now(_dtu.timezone.utc) - _dtu.timedelta(minutes=5)).isoformat(timespec="seconds")
@@ -2427,7 +2490,7 @@ def selftest():
             "critique": [{"pass": 1, "by": "ravi-mint", "side": "ravi", "at": _t45, "verdict": "clean", "note": "p1"}]}
     assert [c[1] for c in critique_cands([("p", _afm, "")], "Reviews", "ravi")] == ["APD-ravi-R1"]; ok += 1
     _bfm = dict(_afm, critique=[dict(_afm["critique"][0], at=_t5)])
-    assert critique_cands([("p", _bfm, "")], "Reviews", "ravi") == []; ok += 1
+    assert [c[1] for c in critique_cands([("p", _bfm, "")], "Reviews", "ravi")] == ["APD-ravi-R1"]; ok += 1  # fresh pass 1: no 30m wait under single-lead
     assert "--fallback" in critique_job_text(2, "APD-ravi-R1", "Reviews", "ravi", fm=_afm); ok += 1
     _stale = critique_job_text(1, "APD-ravi-R1", "Context", "ravi", fm=_afm)  # A-740 plant: pass1 already on file
     assert "already recorded" in _stale and "--pass 1" not in _stale and "pass 2 owed" in _stale, _stale; ok += 1
@@ -2732,12 +2795,24 @@ def main():
             _subs.sort(key=lambda c: (int(c[4].get("priority", 50)), str(c[4].get("done_at") or "9999"), c[2]))  # oldest wait first
             c = c + _subs
         return c
+    # RAVI-ONLY (Hadi 2026-12-19 16:42): noema CLAIMABLE test copies are
+    # this lane's second-copy work from the first pick (no 30m wait, never
+    # a partner this lane made); os_ages doubles as the claim-record set.
+    _second_ids, _second_ages = set(), {}
+    if a.side == "ravi" and a.run_kind != "production":
+        try:
+            _sc_cands, _second_ages = other_side_cands(jobs.all_inst(), a.lane, a.side)
+            _second_ids = {c[2] for c in _sc_cands}
+            if _second_ids:
+                print(f"RAVI-ONLY second copies claimable by lane {a.lane}: {sorted(_second_ids)}")
+        except Exception as e:
+            print(f"RAVI-ONLY second-copy scan failed ({e}); own-side pick stands")
     cands = overdue_first(_cands())   # OVERDUE-FIRST: unclaimed >= CLAIM_DEADLINE_MIN first, oldest first
     _esc = resp_debt_escalation(a.lane, [f for _ld in ("lane_tldr", "lane_wakeup")  # WAKEUP rename: both dirs (Hadi 22:19-22:22)
                                          for _p in [os.path.join(HERE, "..", "..", "hq", _ld, a.lane)] if os.path.isdir(_p)
                                          for f in os.listdir(_p)])
     if _esc: print(_esc)   # TLDR-2210a/n-2348: escalation stamp, pick proceeds regardless of debt
-    ordered, skipped = pick_all(cands, a.side, run_kind=a.run_kind, lane=a.lane)
+    ordered, skipped = pick_all(cands, a.side, run_kind=a.run_kind, lane=a.lane, second_copy_ids=_second_ids)
     if ordered and a.side in ("ravi", "noema") and a.run_kind != "production":
         # r-1571: critique pass-2 debt starving the other side (0 claimable) outranks own build work
         try: _pre = critique_preempts(jobs.all_inst(), a.lane, a.side)
@@ -2760,7 +2835,7 @@ def main():
                 print(f"mint-on-empty commit {'queued' if _mok else 'FAILED'} MINTONCLAIM-{a.worker}: {_mdetail}"
                       + ("" if _mok else " — minted files local only, sprint commits them"))
                 cands = overdue_first(_cands())   # OVERDUE-FIRST: unclaimed >= CLAIM_DEADLINE_MIN first, oldest first
-                ordered, skipped = pick_all(cands, a.side, run_kind=a.run_kind, lane=a.lane)
+                ordered, skipped = pick_all(cands, a.side, run_kind=a.run_kind, lane=a.lane, second_copy_ids=_second_ids)
         except BaseException as e:
             print(f"MINT-ON-EMPTY failed ({e}); review fallback / picked-none stands")
     fb_roles = {}
@@ -2771,7 +2846,7 @@ def main():
         try:
             _fb, fb_roles = idle_fallback_cands(jobs.all_inst(), a.lane, jobs.lane_names(a.lane), a.side)
             if _fb:
-                _fo, _fsk = pick_all(_fb, a.side, run_kind=a.run_kind, lane=a.lane)
+                _fo, _fsk = pick_all(_fb, a.side, run_kind=a.run_kind, lane=a.lane, second_copy_ids=_second_ids)
                 ordered, _taken = role_fallback_tests(ordered, _fo, lane=a.lane)
                 if _taken:
                     skipped = skipped + _fsk
@@ -2780,7 +2855,7 @@ def main():
                           f"top {_taken[0][2]} ({fb_roles.get(_taken[0][2])})")
         except Exception as e:
             print(f"FALLBACK scan failed ({e}); own-role pick stands")
-    os_ages = {}
+    os_ages = dict(_second_ages)   # RAVI-ONLY: claim recording keys off this even on the normal pick path
     if not ordered and a.side in ("ravi", "noema"):
         # A-509: D64 other-side overdue eligible work before CRITIQUE JOB exit(5)
         # (critique debt must not starve the claim deadline when own side is empty);
@@ -2805,7 +2880,7 @@ def main():
         # from another lane role before waking idle (all pick_all rules still bind).
         _fb, fb_roles = idle_fallback_cands(jobs.all_inst(), a.lane, jobs.lane_names(a.lane), a.side)
         if _fb:
-            ordered, _fsk = pick_all(_fb, a.side, run_kind=a.run_kind, lane=a.lane)
+            ordered, _fsk = pick_all(_fb, a.side, run_kind=a.run_kind, lane=a.lane, second_copy_ids=_second_ids)
             skipped = skipped + _fsk
             if ordered: print(f"FALLBACK: own role(s) {sorted(jobs.lane_names(a.lane))} had nothing pickable; "
                               f"offering {len(ordered)} claimable from other roles, top {ordered[0][2]} ({fb_roles.get(ordered[0][2])})")
@@ -2867,6 +2942,13 @@ def main():
         # as listing/pick (critique gate, lifecycle, held_on, claimed_by), never a crash.
         try: _lf, _ = jobs.read(jobs.inst_path(c[2]))
         except (Exception, SystemExit) as e: return f"unreadable at claim: {e}"
+        if a.side and side_of(_lf) not in (a.side, "pool", None):
+            try:
+                _pf, _ = jobs.read(jobs.inst_path(partner_id(c[2], a.side)))
+                if str(_pf.get("claimed_by") or "").split("-")[0] == a.lane:
+                    return f"maker lane {a.lane} already ran the partner copy {partner_id(c[2], a.side)}: one lane never runs both copies (Ravi-only A/B)"
+            except BaseException:
+                pass
         return pickable_state(_lf)
     stale = jobcommit_stale()
     if stale:
@@ -2891,7 +2973,7 @@ def main():
             _pl = str(_pf.get("claimed_by") or "").split("-")[0]
             if _pl and _pl not in _pm: _pm.append(_pl)
         except BaseException: pass
-        _f2["run_by_other_side"] = f"{a.side}-{a.lane} after {os_ages[iid]}m claim deadline"
+        _f2["run_by_other_side"] = f"{a.side}-{a.lane} Ravi-only second copy (Hadi 2026-12-19 16:42), claimable {os_ages[iid]}m"
         _f2["paired_makers"] = _pm
         jobs.write(_pp, _f2, _b2); fm = _f2
     ok, detail = claim_commit(iid, a.worker, a.side or side_of(fm))   # claimer's side authors the claim (pool: may be the other side's mint)

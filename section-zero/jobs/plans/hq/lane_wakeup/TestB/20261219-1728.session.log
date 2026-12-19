@@ -1,0 +1,10 @@
+session_id: testb-worker-20261219172810-bfc08b60
+17:28:19 step 1 RUN git fetch origin muse/sz-jobs + head + asks seen/open/lens
+17:28:51 step 1 EXIT 0 fresh head b18345c26c13, asks open listed, lens growth
+17:28:51 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1728 --side ravi --claim
+17:29:21 step 2 EXIT 1 NameError c lane_wake.py:2809, unlocked REG49 pair, ravi-only second copy noema-REG49 claimable
+17:29:21 step 3 RUN count instance lifecycles + REG49/REG50 states + asks count
+17:29:52 step 3 EXIT 0 2 CLAIMABLE REG49 pair, 2 PENDING REG50 pair, 0 SUBMITTED/IN_REVIEW, 30 asks all REPEATED
+17:29:52 DECIDE picked none: picker crash before pick_all, never hand-claim REG49; route A-1494 picker fix, A-1491 updated
+17:30:18 step 4 RUN TLDR shape check + jobcommit TLDR-B1728
+17:30:37 step 4 EXIT 0 TLDR check exit0, queued TLDR-B1728
