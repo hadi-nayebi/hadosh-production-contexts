@@ -1,0 +1,9 @@
+session_id: prod-worker-20261219-0802-c3
+08:02:49 step 1 RUN git fetch muse/sz-jobs
+08:02:49 step 1 EXIT 0 FETCH_HEAD a5a80e67f5
+08:02:49 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0802 --side ravi --run-kind production --claim
+08:03:01 step 2 EXIT 3 NONE claimable resp-debt=5 oldest 20261218-0110
+08:03:01 step 3 RUN census production + open instances + asks seen/open/lens
+08:03:17 step 3 EXIT 0 production DONE267/HELD37/0 open; open test REG17 pair SUBMITTED; asks 196 open; lens growth
+08:03:17 DECIDE picked none caught up, no MINT ask; capacity to graduation; REG17 side reviews belong to Forward/TestB lanes, not Production xrev yet
+08:03:17 step 4 RUN jobcommit TLDR-P0802

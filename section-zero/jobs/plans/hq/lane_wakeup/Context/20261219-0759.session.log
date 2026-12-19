@@ -1,0 +1,39 @@
+session_id: f2b71ee7-f7e0-4475-973d-8bf5c921c7a4
+08:00:00 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+08:00:03 step 1 EXIT 128 fatal: shallow file has changed since we read it
+08:00:03 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+08:00:03 step 2 EXIT 0 seen
+08:00:09 step 3 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+08:00:12 step 3 EXIT 0 no output
+08:00:12 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+08:00:25 step 5 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr (summary)
+08:00:25 step 5 EXIT 0 162 open lines, 162 REPEATED, oldest A-53
+08:00:25 step 6 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+08:00:25 step 6 EXIT 0 production
+08:00:33 step 4 EXIT 0 output truncated by head pipe in wrapper; rerun step 5 for counts
+08:00:33 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0759 --side ravi --claim
+08:00:37 step 7 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+08:01:02 DECIDE picker returned REVIEW cross-review fallback REG15-R; worker investigates, does not stamp
+08:01:02 step 8 RUN cat plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R.files/submit.md
+08:01:02 step 8 EXIT 0 instance: PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R
+08:01:02 step 9 RUN cat plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R/P3.provenance.txt
+08:01:02 step 9 EXIT 0 prompt: P3 Purpose: choose a different three properties, price, how much a boat can carry, and the time people spend on board, so together they turn boats with similar uses toward 
+08:01:02 step 10 RUN cat plans/job_instances/PDF-SEG-DRAFT-U6S2-ravi-PROD/briefs/P3.txt
+08:01:02 step 10 EXIT 0 P3 plans/job_instances/PDF-SEG-DRAFT-U6S2-ravi-PROD/briefs/P3.prompt.txt
+08:01:18 step 11 RUN python3 plans/core/jobs/asset_checks.py dims plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R/P3-plate.png --min-w 1920 --min-h 1080 && python3 plans/core/jobs/asset_checks.py content plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R/P3-plate.png --min-std 12 && python3 plans/core/jobs/asset_checks.py still-ext plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R/P3-plate.png && python3 plans/core/jobs/pdf_panel_checks.py single plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R/P3-plate.png --max-seam 0.45 --max-inset 0.75 && python3 plans/core/jobs/pdf_panel_checks.py lettering plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R/P3-plate.png --max-rows 0
+08:01:21 step 11 EXIT 0 image OK 1920x1080 ok
+08:01:21 step 12 RUN test draft_brief != approved_panel || python3 plans/core/jobs/pdf_panel_checks.py comp plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R/P3-plate.png plans/job_instances/PDF-SEG-DRAFT-U6S2-ravi-PROD/briefs/P3.txt --min 0.5
+08:01:21 step 12 EXIT 0 composition no output
+08:01:21 step 13 RUN python3 plans/core/jobs/asset_checks.py dims plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R/P3.png --min-w 1920 --min-h 1080 && ( test draft_brief = approved_panel && python3 plans/core/jobs/pdf_panel_checks.py halo plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R/P3.png plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R/P3-plate.png plans/job_instances/PDF-SEG-DRAFT-U6S2-ravi-PROD/briefs/P3.txt --masks plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R/P3-mask.png --max 0.15 || ( test draft_brief = draft_brief -a "[]" = "[]" -a "$(sha256sum < plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R/P3.png)" = "$(sha256sum < plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R/P3-plate.png)" ) || ( test draft_brief = draft_brief -a "[]" != "[]" && python3 plans/core/pdf/arrow_overlay.py check --record plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R/overlay-record.json --image plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R/P3.png --plate plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R/P3-plate.png --standards plans/context/STANDARDS.draft.json --count-key rig_arrow_count ) )
+08:01:22 step 13 EXIT 0 overlay OK 1920x1080 ok
+08:01:22 step 14 RUN python3 plans/core/jobs/asset_checks.py provenance plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R/P3.provenance.txt --require prompt,model,seed_or_id,plan_row,cite,ref_kind,composition_ref && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R/P3.provenance.txt composition_ref_sha plans/job_instances/PDF-SEG-DRAFT-U6S2-ravi-PROD/briefs/P3.txt && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R/P3.provenance.txt plate_sha plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R/P3-plate.png && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R/P3.provenance.txt image_sha plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R/P3.png && ( test draft_brief = approved_panel || python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R/P3.provenance.txt prompt_sha plans/job_instances/PDF-SEG-DRAFT-U6S2-ravi-PROD/briefs/P3.prompt.txt ) && ( test "[]" = "[]" || python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R/P3.provenance.txt overlay_record_sha plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R/overlay-record.json ) && python3 plans/core/jobs/asset_checks.py counted-bind plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R.md plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R/P3.provenance.txt --standards "plans/context/STANDARDS.draft.json" --overlay-record "plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R/overlay-record.json"
+08:01:22 step 14 EXIT 0 provenance OK 7 keys ok
+08:01:22 step 15 RUN python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R.files/submit.md --instance PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R --keys result
+08:01:23 step 15 EXIT 0 hq_note note: PASS
+08:01:52 step 16 RUN census job_instances lifecycle/side + partner REG15 status
+08:01:52 step 16 EXIT 0 {('SUBMITTED', 'noema'): 1, ('PENDING', 'ravi'): 1, ('SUBMITTED', 'ravi'): 1}
+08:03:14 DECIDE plate viewed: houseboat+cutter centre dark void, exactly 3 large warm blank dials, many small dim plain dials ringed, no text/icons/seam; provenance sample 5+ claims 0 wrong; REG15-R DONE 08:01 by ravi-Production-agent during review, agent must not restamp
+08:03:14 step 17 RUN write TLDR plans/hq/lane_wakeup/Context/20261219-0759.md
+08:03:14 step 17 EXIT 0 TLDR written
+08:03:22 step 18 RUN python3 plans/context/jobcommit.py TLDR-0759 Context wakeup 0759 review REG15-R --files plans/hq/lane_wakeup/Context/20261219-0759.md plans/hq/lane_wakeup/Context/20261219-0759.session.log --author ravi
+08:03:22 step 18 EXIT 0 2026-12-19 08:03:22 QUEUED TLDR-0759 catalog/done (rowless): Context wakeup 0759 review REG15-R (2 files, depth 2)

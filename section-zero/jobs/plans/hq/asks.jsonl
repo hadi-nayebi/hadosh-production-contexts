@@ -8358,3 +8358,10 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T13:00:25Z"}
 {"ev": "add", "id": "A-1300", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint ravi-side TestB-claimable test work ahead: 0758 ran REG17 ravi, now CLAIMABLE 0, both REG17 copies SUBMITTED awaiting own-side stamps, next wake idles without mint/stamps", "evidence": "TestB 0758 claimed PDF-SEG-DRAFT-U13S4-ravi-REG17 checks 5/5 SUBMITTED; scan CLAIMABLE0 IN_REVIEW0 SUBMITTED2 (noema REG17, noema REG15-R) before seal; fresh head 47c701cc9d; repeats A-37/A-1299", "concept": "C149", "ts": "2026-12-19T13:01:58Z"}
 {"ev": "add", "id": "A-1301", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "Cross-review yes on image types must carry forbidden-trait evidence line (n-3125 agreed); side stamp claimed readable-icon tiles absent on U13S7P15 plate where readable icons are present", "evidence": "sprint0756 cross verify REG13-noema DONE 4/4 checks 0/5 wrong; plates viewed full size: P15 readable music/brain/city/mountain icons vs brief plain glowing tiles; cross evidence thin, no trait line", "concept": "NEW:forbidden-trait-evidence", "ts": "2026-12-19T13:02:16Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T13:03:02Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T13:03:02Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T13:03:46Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T13:03:47Z"}
+{"ev": "add", "id": "A-1302", "job": "sz-manifesto-hourly", "kind": "NOEMA", "resp": "growth", "what": "stamp PDF-SEG-IMAGE graduated_version 13 (file 12 vs star-ledger 13; check_types defects 2->3 this hour, fix lock held ravi/sprint 07:20)", "evidence": "manifesto08 worker B check_types 08:01 EST: 3 defects PANEL-IMAGE 11!=13, SEG-DRAFT 18!=20, SEG-IMAGE 12!=13; census 885 93 valid 8 stale", "concept": "C315", "ts": "2026-12-19T13:04:03Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T13:04:27Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T13:04:27Z"}
