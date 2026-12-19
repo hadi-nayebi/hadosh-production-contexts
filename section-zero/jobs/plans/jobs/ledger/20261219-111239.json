@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-1105s",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 422,
+  "lines_removed": 338,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger regen REG37/38",
+  "enqueued_at": 1797696687.5111775
+ },
+ {
+  "job_id": "TLDR-1105m",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U6S3-ravi-REG39.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint REG39 pair",
+  "enqueued_at": 1797696688.4223394
+ }
+]
