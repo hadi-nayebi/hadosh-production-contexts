@@ -1,0 +1,7 @@
+session_id: prod-worker-20261219-0620-96186
+06:20:25 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0620 --side ravi --run-kind production --claim
+06:20:44 step 1 EXIT 3 NONE claimable resp-debt 4
+06:20:44 DECIDE picked none caught up, no mint ask
+06:20:44 step 2 RUN census+REG+resp exit check
+06:20:44 step 2 EXIT 0 DONE267 HELD37 CLAIMABLE0 SUBMITTED0 total325
+06:20:44 step 3 RUN jobcommit TLDR-P0620
