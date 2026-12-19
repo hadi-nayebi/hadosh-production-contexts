@@ -96,7 +96,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: UNIT-PDF-U10-ravi-R5
 type_version: 12
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'UNIT-PDF v12 composite graduation round 5, ravi side, same input both sides: grow unit-10 storyboard PDF from locked transcript to Hadi 100; transcript lock predates catalog (TRANSCRIPT_LOCKED.md
   pinned at blob sha 42c28f33), video_json plans/context/STANDARDS.draft.json pinned at sha 02ed877b, neighbours: unit-09 assembled R2. Side-named target per v11/v12: this side writes plans/job_instances/UNIT-PDF-U10-ravi-R5/UNIT_PDF_STATUS.md
@@ -169,6 +169,8 @@ critique:
 minted_by: ravi
 history:
 - 2026-12-19T02:42:38+00:00 PLANNED->PENDING minted
+- '2026-12-19T02:59:10+00:00 PENDING->INVALIDATED A-1060 flawed batch deleted whole, never hand-repaired: pass1 flagged C3 no paired noema copy + C62 final_pdf not in target_files; conflicts Hadi 21:32
+  stabilize U6-U8 before other units; no replacement minted (demand drained)'
 ---
 
 # UNIT-PDF — Grow one unit's storyboard PDF from locked transcript to Hadi's 100

@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "ENG-invalidate-02591183",
+  "author": "ravi",
+  "files": [
+   "job_instances/UNIT-PDF-U10-ravi-R5.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: UNIT-PDF-U10-ravi-R5",
+  "enqueued_at": 1797649154.323015
+ },
+ {
+  "job_id": "ENG-invalidate-02592983",
+  "author": "ravi",
+  "files": [
+   "job_instances/UNIT-PDF-U11-ravi-R6.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: UNIT-PDF-U11-ravi-R6",
+  "enqueued_at": 1797649174.4329615
+ },
+ {
+  "job_id": "TLDR-B2157",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-2157.md",
+   "hq/lane_wakeup/TestB/20261218-2157.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2157 picked none exit3 A-1068",
+  "enqueued_at": 1797649207.5387497
+ },
+ {
+  "job_id": "SWEEP-2200",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-2155-resp.md",
+   "hq/team_ravi/production-20261218-2158__production__2158.md",
+   "hq/team_ravi/testb-20261218-2157__testb__2157.md"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

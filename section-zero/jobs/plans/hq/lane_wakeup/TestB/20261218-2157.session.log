@@ -1,0 +1,13 @@
+session_id: sz-testb-20261218-2157-worker
+21:57:53 step 1 RUN git fetch + read OPS-LANE-WAKEUP + asks seen/open/lens
+21:58:11 step 1 EXIT 0 fetch ok, asks open captured truncated, lens communication
+21:58:11 step 2 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb-2157-asks.txt; wc -l; tail -20
+21:58:26 step 2 EXIT 0 asks 130 lines, 129 REPEATED
+21:58:26 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2157 --side ravi --claim
+21:59:25 step 3 EXIT 3 NONE claimable, resp-debt 5 oldest 20261218-1603, no mint-on-empty line
+21:59:25 DECIDE picked none minimal, add MINT ask per contract, no hand-pick
+21:59:25 step 4 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what ... --evidence ...
+22:00:05 step 4 EXIT 0 A-1068 added
+22:00:05 step 5 RUN grep checks TLDR shape picked-none stamps
+22:00:05 step 5 EXIT 0 shape ok
+22:00:05 step 6 RUN python3 plans/context/jobcommit.py TLDR-B2157 "TestB 2157 picked none exit3" --files plans/hq/lane_wakeup/TestB/20261218-2157.md plans/hq/lane_wakeup/TestB/20261218-2157.session.log plans/hq/asks.jsonl --author ravi

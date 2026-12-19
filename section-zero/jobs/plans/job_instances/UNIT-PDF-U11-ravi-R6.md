@@ -96,7 +96,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: UNIT-PDF-U11-ravi-R6
 type_version: 12
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'UNIT-PDF v12 composite graduation round 6, ravi side, same input both sides: grow unit-11 storyboard PDF from locked transcript to Hadi 100; transcript lock predates catalog (TRANSCRIPT_LOCKED.md
   pinned at blob sha c3276094), video_json plans/context/STANDARDS.draft.json pinned at sha 02ed877b, neighbours: unit-10 assembled R4, unit-12 assembled R1. Side-named target per v11/v12: this side writes
@@ -163,11 +163,15 @@ critique:
   by: TestB
   at: '2026-12-19T02:50:15+00:00'
   verdict: flagged
-  note: 'TestB 2146 pass1: audit C3 no paired UNIT-PDF-U11-noema-R6 though objective says same input both sides; C62 deliverable plans/shared/approved_units/unit-11.pdf not in target_files so seal would never land it; sources pinned transcript c3276094 video_json 02ed877b neighbours pinned, held_on empty, type v12 current; also U11 mint conflicts Hadi 21:32 U6-U8 stabilize before other units. Fix via mint engine: pair copy + target_files, or invalidate batch; no hand edit.'
+  note: 'TestB 2146 pass1: audit C3 no paired UNIT-PDF-U11-noema-R6 though objective says same input both sides; C62 deliverable plans/shared/approved_units/unit-11.pdf not in target_files so seal would
+    never land it; sources pinned transcript c3276094 video_json 02ed877b neighbours pinned, held_on empty, type v12 current; also U11 mint conflicts Hadi 21:32 U6-U8 stabilize before other units. Fix via
+    mint engine: pair copy + target_files, or invalidate batch; no hand edit.'
   side: ravi
 minted_by: ravi
 history:
 - 2026-12-19T02:48:36+00:00 PLANNED->PENDING minted
+- '2026-12-19T02:59:28+00:00 PENDING->INVALIDATED A-1060 flawed batch deleted whole, never hand-repaired: pass1 flagged C3 no paired noema copy + C62 final_pdf not in target_files; conflicts Hadi 21:32
+  stabilize U6-U8 before other units; no replacement minted (demand drained)'
 ---
 
 # UNIT-PDF — Grow one unit's storyboard PDF from locked transcript to Hadi's 100
