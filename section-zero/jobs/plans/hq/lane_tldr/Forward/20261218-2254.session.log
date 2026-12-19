@@ -1,0 +1,7 @@
+session_id: fwd2254-20261218-picked-none-drained
+RUN sync.py (quota/head/compare/tree/sync-set/types+new-notes fetch) exit 0 head 6a0d2dbddf5a86624aed98cc1f25df577d5874cf quota 4776/5000
+RUN read previous Forward 2251 WAKEUP + manifest exit 0
+RUN fetch+read r-2369 at head exit 0 (answers n-3043/n-3044 to main, U6/U7 stamped 80, checkers/capture/blind-score routed, no builder mint/reopen)
+DECIDE picked none: census 0 CLAIMABLE + n-3045 ready 0/0 + 16-file diff 32d54cea82->6a0d2dbddf zero job_instances
+DECIDE queued TLDR-2254 for main-batcher per batcher rule; no remote write by lane worker
+SKIP lane_wake.py picker execution (synced-repo execution-risk; census+diff proof, same decision)

@@ -1,0 +1,7 @@
+session_id: fwd2251-20261218-picked-none-drained
+RUN sync.py (quota/head/compare/tree/sync-set/types+new-notes fetch) exit 0 head 32d54cea82ffd34b629dec89e64f95b2703c26d1 quota 4808/5000
+RUN read previous Forward 2248 WAKEUP + manifest exit 0
+RUN fetch+read r-2366/r-2367/r-2368 + n-3045 at head exit 0 (PDF-visibility/design-log to main, builders stopped ready 0/0, no mint/reopen)
+DECIDE picked none: census 0 CLAIMABLE + n-3045 ready 0/0 + 57-file diff 5532eeb0c05a->32d54cea82 zero job_instances
+DECIDE queued TLDR-2251 for main-batcher per batcher rule; no remote write by lane worker
+SKIP lane_wake.py picker execution (synced-repo execution-risk; census+diff proof, same decision)
