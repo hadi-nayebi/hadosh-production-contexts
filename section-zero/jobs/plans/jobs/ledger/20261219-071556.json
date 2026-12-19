@@ -1,0 +1,101 @@
+[
+ {
+  "job_id": "CLAIM-Production-0714",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U13S7-ravi-REG28.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U13S7-ravi-REG28 by Production-0714 before work",
+  "enqueued_at": 1797682490.6229424
+ },
+ {
+  "job_id": "MINT-PDF-SEG-DRAFT-U13S7-ravi-REG16",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U13S7-ravi-REG16.md"
+  ],
+  "deletes": [],
+  "lines_added": 244,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-DRAFT-U13S7-ravi-REG16",
+  "enqueued_at": 1797682511.985361
+ },
+ {
+  "job_id": "MINT-PDF-SEG-DRAFT-U13S7-noema-REG16",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U13S7-noema-REG16.md"
+  ],
+  "deletes": [],
+  "lines_added": 244,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-DRAFT-U13S7-noema-REG16",
+  "enqueued_at": 1797682515.8719058
+ },
+ {
+  "job_id": "TLDR-B0713",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0713.md",
+   "hq/lane_wakeup/TestB/20261219-0713.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0713 picked none floor-lint REG12",
+  "enqueued_at": 1797682517.321112
+ },
+ {
+  "job_id": "ENG-review-12152237",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R.md",
+   "job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15.md"
+  ],
+  "deletes": [],
+  "lines_added": 303,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R, PDF-PANEL-IMAGE-U6S2P3-noema-REG15",
+  "enqueued_at": 1797682523.7824538
+ },
+ {
+  "job_id": "SWEEP-0715",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0711-resp.md",
+   "hq/team_ravi/production-20261219-0712__production__0712.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

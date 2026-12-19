@@ -1,0 +1,16 @@
+session_id: TestB-0713-1797682446-8585
+07:14:13 step 1 RUN git fetch origin muse/sz-jobs; read OPS-LANE-WAKEUP/RESPOND type files
+07:14:13 step 1 EXIT 0 fetch ok, types read
+07:14:13 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0713 --side ravi --claim
+07:14:18 step 2 EXIT 4 lane_wake output in scratch/testb-0713-lane_wake.txt
+07:14:24 step 3 RUN asks.py seen/open/lens --job sz-testb-lane-tldr; scan job_instances lifecycles
+07:14:25 step 3 EXIT 0 asks captured
+07:14:58 step 4 RUN asks.py add LANE floor-lint REG12 + MINT pass2 REG28/stamps
+07:14:58 step 4 EXIT 0 asks added see stdout
+07:15:02 step 5 RUN asks.py add LANE floor-lint retry resp truth (lane refused)
+07:15:02 step 5 EXIT 0 ask added see stdout
+07:15:02 DECIDE picked none exit4; REG12 claimable but floor-lint refused is finding not hand-fix; route via actions+asks
+07:15:16 step 6 RUN write plans/hq/lane_wakeup/TestB/20261219-0713.md TLDR
+07:15:16 step 6 EXIT 0 TLDR written
+07:15:16 step 7 RUN python3 plans/context/jobcommit.py TLDR-B0713 TestB-0713-picked-none --files TLDR session.log asks.jsonl --author ravi
+07:15:17 step 7 EXIT 0 jobcommit queued see stdout

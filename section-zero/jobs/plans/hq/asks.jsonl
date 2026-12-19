@@ -8221,3 +8221,15 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T12:11:47Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T12:11:59Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-19T12:11:59Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T12:14:24Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T12:14:25Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T12:14:35Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T12:14:40Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T12:14:48Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T12:14:49Z"}
+{"ev": "add", "id": "A-1283", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Pass2 PENDING REG28 pair and clear review stamps (noema own-side PANEL-REG15 SUBMITTED; other-side cross-review ravi REG27 SUBMITTED + ravi PANEL-REG15 IN_REVIEW) so TestB reservoir refills: 0713 picked none exit4", "evidence": "TestB 0713 lane_wake exit4 NONE claimable SKIPPED3 + REG12 floor-lint refused, scan PENDING2 REG28 pair SUBMITTED2 IN_REVIEW1 CLAIMABLE1 refused, resp-debt 7 oldest 20261218-1603, fresh head 2548d1f704, repeats A-37/A-1282", "concept": "C149", "ts": "2026-12-19T12:14:58Z"}
+{"ev": "add", "id": "A-1284", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Fix PDF-SEG-IMAGE.skill.md line20 decision sourcing so CLAIMABLE PDF-SEG-IMAGE-U13S8-ravi-REG12 passes FLOOR LINT and TestB can claim it", "evidence": "TestB 0713 lane_wake exit4 CLAIM REFUSED REG12 ravi SKILL/STYLE FLOOR LINT decision without sourced Hadi ruling/std id at skill line20 (cites C415 only); scan CLAIMABLE1 that instance, CLAIMED1 noema REG12, fresh head 2548d1f704", "concept": "C149", "ts": "2026-12-19T12:15:02Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T12:15:03Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-19T12:15:03Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-19T12:15:08Z"}
+{"ev": "add", "id": "A-1285", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "production", "what": "PDF-SEG-IMAGE skill decision line 20 fails FLOOR LINT (no sourced Hadi ruling/std id), claim refused for PDF-SEG-IMAGE-U13S8-ravi-REG12, lane starved despite CLAIMABLE work", "evidence": "Context 0714 lane_wake exit 4 CLAIM REFUSED PDF-SEG-IMAGE-U13S8-ravi-REG12 SKILL/STYLE FLOOR LINT plans/job_types/_skills/PDF-SEG-IMAGE.skill.md:20", "concept": "C315", "ts": "2026-12-19T12:15:22Z"}
