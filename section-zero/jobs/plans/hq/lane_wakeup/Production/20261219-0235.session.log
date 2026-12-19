@@ -1,0 +1,16 @@
+session_id: prod-worker-20261219-0235-a1
+02:35:20 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py; date
+02:35:20 step 1 EXIT 0 type and tools present, stamp 20261219-0235
+02:35:25 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v15 and plans/AGENTS.md and plans/job_types/AGENTS.md
+02:35:25 step 2 EXIT 0 wakeup rules read
+02:35:40 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+02:35:41 step 3 EXIT 0 seen ok, open asks listed (192 counted later), lens growth
+02:35:50 step 4 RUN read plans/hq/lane_wakeup/Production/20261219-0232.md
+02:35:50 step 4 EXIT 0 previous wake caught up, resp-debt 4, U8 v9 71
+02:36:00 step 5 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short=10 FETCH_HEAD
+02:36:02 step 5 EXIT 0 fresh head de4a9a98f8 batch 02:34:46
+02:36:05 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0235 --side ravi --run-kind production --claim
+02:36:09 step 6 EXIT 3 NONE claimable, ESCALATION resp-debt debt=4 oldest 20261218-0110
+02:36:15 step 7 RUN python3 census of production front matter + resp-debt existence + latest resp exit lines + asks count + U8 STATUS/score-v9 check
+02:36:52 step 7 EXIT 0 DONE 267 HELD 37 all C173 0 open, resp-debt 4 absent, 0232 resp exit: none, asks 192, U8 STATUS score null vs score-v9 71
+DECIDE picked none is caught up, not a mint fault; no new ask, existing A-1154/A-949/A-707/A-1007 carried unreworded

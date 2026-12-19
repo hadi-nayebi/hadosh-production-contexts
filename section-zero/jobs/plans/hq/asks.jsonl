@@ -7433,3 +7433,10 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T07:35:50Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T07:35:51Z"}
 {"ev": "add", "id": "A-1156", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable at 0234, 0 ready both sides, 40 HELD", "evidence": "TestB 0234 lane_wake exit3 NONE claimable, fresh head de4a9a98f8, resp-debt 6 oldest 20261218-1603; repeats A-1155/A-37", "concept": "C149", "ts": "2026-12-19T07:36:14Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-19T07:37:53Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "production", "ts": "2026-12-19T07:37:53Z"}
+{"ev": "add", "id": "A-1157", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "Resp session logs are templated stubs (Context 0229/0232 byte-identical except session_id, 18:23 timestamps, step3 no EXIT): resp writer must emit real per-command log with exits or pair earns no TLDR star", "evidence": "sprint0232 session review: wake logs clean RUN9/RUN7 UNCLEAR0 BLOCKED0 SKIP0 picked none; both -resp.session.log stub 18:23:00-16 no completion exit, resp verification unproven", "concept": "C410", "ts": "2026-12-19T07:38:10Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T07:38:37Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T07:38:38Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T07:38:42Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T07:38:43Z"}
