@@ -20,6 +20,16 @@ differs from segments_file's, (c) the pages_files' producer chain
 (d) segments_file's producer instance is marked
 superseded_for_production in its front matter.
 
+Placeholder currency (A-1052, Context 2122 lane_wake exit 4): a fill
+authored against an older type version can sit queued while the type
+renames/adds deliverable placeholders (UNIT-PDF v10->v11/v12:
+segments -> segments_file, +unit_num); every pin still passes, then
+mint-on-empty fails at the lane on unresolved placeholders, wake after
+wake. So when the type file exists at head, every <token> in its
+deliverables/review_method must be supplied by fill/resolve/scope --
+the same set jobs.resolve_placeholders substitutes at mint -- or the
+fill is refused here, at enqueue/check/consume, with the tokens named.
+
 NOT implemented here: registry re-pin at mint-on-claim (n-2359) -- that is
 a separate decision; this gate only refuses, it never rewrites a pin.
 
@@ -224,6 +234,30 @@ class Tree:
                            capture_output=True, timeout=60)
         return r.stdout if r.returncode == 0 else None
 
+    def type_text(self, tid):
+        """Type file text at head (plans/job_types/**/<tid>.md, review/later
+        folders excluded), or None when no such type file is landed."""
+        if not hasattr(self, "_type_texts"):
+            self._type_texts = {}
+        if tid in self._type_texts:
+            return self._type_texts[tid]
+        text = None
+        root = f"{self.prefix}/plans/job_types" if self.prefix else "plans/job_types"
+        try:
+            r = self._git("ls-tree", "-r", "--name-only", self.commit, "--", root)
+            cands = [p for p in r.stdout.splitlines()
+                     if p.endswith(f"/{tid}.md")
+                     and "/_" not in p[len(root):]]
+            if cands:
+                p = sorted(cands, key=len)[0]
+                rel = p[len(self.prefix) + 1:] if self.prefix else p
+                raw = self.read(rel)
+                text = raw.decode("utf-8", "replace") if raw is not None else None
+        except Exception:
+            text = None
+        self._type_texts[tid] = text
+        return text
+
     def sha256_of(self, blob_sha):
         if blob_sha not in self._sha256:
             r = subprocess.run(["git", "-C", self.repo, "cat-file", "blob", blob_sha],
@@ -406,6 +440,42 @@ def _assemble_plan_errors(tid, iid, fill, tree):
     return errs
 
 
+TOKEN_RE = re.compile(r"<([A-Za-z][A-Za-z0-9_ .-]*)>(@file)?")  # jobs.TOKEN_RE
+
+
+def _placeholder_errors(tid, iid, fill, tree):
+    """A-1052: refuse a queued fill that cannot resolve the CURRENT type's
+    deliverable/review placeholders (stale fill vs renamed/added tokens),
+    instead of letting lane mint-on-empty discover it every wake. No type
+    file at head = nothing to check against (synthetic/unlanded type)."""
+    text = tree.type_text(tid)
+    if not text:
+        return []
+    fm = text.split("\n---", 1)[0]
+    blocks, cur = {}, None
+    for ln in fm.splitlines():
+        m = re.match(r"^([A-Za-z_][A-Za-z0-9_]*):", ln)
+        if m:
+            cur = m.group(1)
+            blocks[cur] = [ln]
+        elif cur:
+            blocks[cur].append(ln)
+    required = set()
+    for key in ("deliverables", "review_method"):
+        for ln in blocks.get(key, []):
+            required.update(m.group(1) for m in TOKEN_RE.finditer(ln))
+    resolve = fill.get("resolve") if isinstance(fill.get("resolve"), dict) else {}
+    scope = fill.get("scope") if isinstance(fill.get("scope"), dict) else {}
+    available = (set(fill) | set(resolve) | {"instance_id"}
+                 | {f"scope.{k}" for k, v in scope.items() if v not in ("", None)})
+    missing = sorted(required - available)
+    if not missing:
+        return []
+    return [f"{iid}: {tid} fill cannot resolve current-type placeholders "
+            f"{missing} -- add them to fill.resolve (stale fill vs type "
+            f"version at head; mint would refuse unresolved, A-1052)"]
+
+
 def validate_entry(entry, tree):
     """[error, ...] for one {type, fill} entry against the landed tree.
     Empty = the fill may be enqueued / consumed."""
@@ -454,6 +524,7 @@ def validate_entry(entry, tree):
                             f"(head blob {blob}) -- repin from landed head")
     errs += _stage_input_errors(tid, iid, fill)
     errs += _assemble_plan_errors(tid, iid, fill, tree)
+    errs += _placeholder_errors(tid, iid, fill, tree)
     for k in INPUT_PATH_KEYS:
         p = fill.get(k)
         if isinstance(p, str) and "/" in p and not _bad_path(p):
@@ -616,6 +687,12 @@ def selftest():
             "context/assets/registry-test-noema.json": b'{"entries": []}\n',
             "job_instances/T-U9-noema-R9.md": b"already minted\n",
             "job_types/_plan_jobs/mint_queue.json": b'{"_about": "t", "queue": [], "dropped": []}\n',
+            # A-1052 plant: current type names <segments_file>/<unit_num>
+            "job_types/pdf/T-PH.md": (
+                b"---\ntype_id: T-PH\nversion: 2\n"
+                b"review_method: \"check <segments_file> for unit <unit_num>\"\n"
+                b"deliverables: [{\"kind\": \"file\", \"path\": \"plans/job_instances/<instance_id>/S.md\","
+                b" \"check\": \"scene-lines --expect-from <segments_file> --unit <unit>\"}]\n---\n"),
         }
         # A-138 plants: U6 two DONE plans differing at P7 (S3/S4 boundary).
         def _plan(s3, s4):
@@ -745,6 +822,20 @@ def selftest():
         minted = dict(fresh, instance_id="T-U9-noema-R9")
         errs = validate_entry({"type": "T", "fill": minted}, tree)
         run("already-minted refused", any("already minted at head" in e for e in errs), errs)
+
+        # A-1052: v1-shaped fill (segments, no unit_num) vs current type
+        stale_ph = dict(fresh, instance_id="T-PH-U10-ravi-R1", unit="unit-10",
+                        segments="plans/job_instances/T-U9-noema-R9/segments.json",
+                        resolve={"unit": "unit-10", "segments": "x/segments.json"})
+        errs = validate_entry({"type": "T-PH", "fill": stale_ph}, tree)
+        run("A-1052 stale fill refused naming segments_file+unit_num",
+            any("segments_file" in e and "unit_num" in e for e in errs), errs)
+        fresh_ph = dict(stale_ph, segments_file="x/segments.json", unit_num=10,
+                        resolve={"unit": "unit-10", "segments_file": "x/segments.json",
+                                 "unit_num": 10})
+        errs = validate_entry({"type": "T-PH", "fill": fresh_ph}, tree)
+        run("A-1052 complete fill passes placeholder gate",
+            not any("placeholders" in e for e in errs), errs)
 
         badq = os.path.join(td, "bad.json")
         open(badq, "w").write("{not json")

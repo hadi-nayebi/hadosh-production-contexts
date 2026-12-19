@@ -1,0 +1,19 @@
+session_id: prod-20261218-2135-ravi-worker
+21:35:08 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-WAKEUP.md
+21:35:08 step 1 EXIT 0 type present stamp 20261218-2135
+21:35:20 step 2 RUN read OPS-LANE-WAKEUP.md v15 and plans AGENTS files
+21:35:20 step 2 EXIT 0 read
+21:35:20 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+21:35:22 step 3 EXIT 0 FETCH_HEAD 44e1b9d4f4 batch 21:34:44
+21:36:00 step 4 RUN cat previous 20261218-2132 wake+resp
+21:36:00 step 4 EXIT 0 picked none caught up resp exit none
+21:36:10 step 5 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr | head -c 2000; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+21:36:10 step 5 EXIT 0 seen/open 191 open all repeated lens allocation
+21:36:30 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2135 --side ravi --run-kind production --claim
+21:36:51 step 6 EXIT 3 NONE claimable resp-debt 3 oldest 20261218-0110
+21:37:00 step 7 RUN production census python glob job_instances run_kind production
+21:37:00 step 7 EXIT 0 DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 live0 HELD C173 calibration
+21:37:30 step 8 RUN grep asks A-949/A-1007/A-380 and fresh git fetch ls-tree 2132
+21:37:40 step 8 EXIT 0 191 open A-123..A-1043 all REPEATED head 5c9106da83 2132 wake+log landed resp not yet
+21:37:40 DECIDE caught up not mint fault no new MINT ask reallocation under A-1007 to U6-U8 direct bridge
+21:38:00 step 9 RUN python3 plans/context/jobcommit.py TLDR-P2135 "Production wakeup 2135 picked none caught up" --files plans/hq/lane_wakeup/Production/20261218-2135.md plans/hq/lane_wakeup/Production/20261218-2135.session.log plans/hq/asks.jsonl --author ravi
