@@ -90,35 +90,35 @@ ab_role: none
 ab_existing: refuse
 deliverables:
 - kind: image
-  path: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1-plate.png
-  check: python3 plans/core/jobs/asset_checks.py dims plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1-plate.png --min-w 1920 --min-h 1080 && python3 plans/core/jobs/asset_checks.py content plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1-plate.png
-    --min-std 12 && python3 plans/core/jobs/asset_checks.py still-ext plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1-plate.png && python3 plans/core/jobs/pdf_panel_checks.py single plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1-plate.png
-    --max-seam 0.45 --max-inset 0.75 && python3 plans/core/jobs/pdf_panel_checks.py lettering plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1-plate.png --max-rows 0
+  path: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1-plate.png
+  check: python3 plans/core/jobs/asset_checks.py dims plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1-plate.png --min-w 1920 --min-h 1080 && python3 plans/core/jobs/asset_checks.py content plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1-plate.png
+    --min-std 12 && python3 plans/core/jobs/asset_checks.py still-ext plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1-plate.png && python3 plans/core/jobs/pdf_panel_checks.py single plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1-plate.png
+    --max-seam 0.45 --max-inset 0.75 && python3 plans/core/jobs/pdf_panel_checks.py lettering plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1-plate.png --max-rows 0
 - kind: composition
-  path: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1-plate.png
-  check: test draft_brief != approved_panel || python3 plans/core/jobs/pdf_panel_checks.py comp plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1-plate.png plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.txt
+  path: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1-plate.png
+  check: test draft_brief != approved_panel || python3 plans/core/jobs/pdf_panel_checks.py comp plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1-plate.png plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.txt
     --min 0.5
 - kind: overlay
-  path: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1.png
-  check: python3 plans/core/jobs/asset_checks.py dims plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1.png --min-w 1920 --min-h 1080 && ( test draft_brief = approved_panel && python3 plans/core/jobs/pdf_panel_checks.py
-    halo plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1.png plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1-plate.png plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.txt --masks
-    plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1-mask.png --max 0.15 || ( test draft_brief = draft_brief -a "[]" = "[]" -a "$(sha256sum < plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1.png)"
-    = "$(sha256sum < plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1-plate.png)" ) || ( test draft_brief = draft_brief -a "[]" != "[]" && python3 plans/core/pdf/arrow_overlay.py check --record
-    plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/overlay-record.json --image plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1.png --plate plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1-plate.png
+  path: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1.png
+  check: python3 plans/core/jobs/asset_checks.py dims plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1.png --min-w 1920 --min-h 1080 && ( test draft_brief = approved_panel && python3 plans/core/jobs/pdf_panel_checks.py
+    halo plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1.png plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1-plate.png plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.txt
+    --masks plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1-mask.png --max 0.15 || ( test draft_brief = draft_brief -a "[]" = "[]" -a "$(sha256sum < plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1.png)"
+    = "$(sha256sum < plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1-plate.png)" ) || ( test draft_brief = draft_brief -a "[]" != "[]" && python3 plans/core/pdf/arrow_overlay.py check --record
+    plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/overlay-record.json --image plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1.png --plate plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1-plate.png
     --standards plans/context/STANDARDS.draft.json --count-key rig_arrow_count ) )
 - kind: provenance
-  path: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1.provenance.txt
-  check: python3 plans/core/jobs/asset_checks.py provenance plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1.provenance.txt --require prompt,model,seed_or_id,plan_row,cite,ref_kind,composition_ref
-    && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1.provenance.txt composition_ref_sha plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.txt
-    && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1.provenance.txt plate_sha plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1-plate.png
-    && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1.provenance.txt image_sha plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1.png
-    && ( test draft_brief = approved_panel || python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1.provenance.txt prompt_sha plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.prompt.txt
-    ) && ( test "[]" = "[]" || python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1.provenance.txt overlay_record_sha plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/overlay-record.json
-    ) && python3 plans/core/jobs/asset_checks.py counted-bind plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13.md plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1.provenance.txt --standards
-    "plans/context/STANDARDS.draft.json" --overlay-record "plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/overlay-record.json"
+  path: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1.provenance.txt
+  check: python3 plans/core/jobs/asset_checks.py provenance plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1.provenance.txt --require prompt,model,seed_or_id,plan_row,cite,ref_kind,composition_ref
+    && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1.provenance.txt composition_ref_sha plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.txt
+    && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1.provenance.txt plate_sha plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1-plate.png
+    && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1.provenance.txt image_sha plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1.png
+    && ( test draft_brief = approved_panel || python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1.provenance.txt prompt_sha plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.prompt.txt
+    ) && ( test "[]" = "[]" || python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1.provenance.txt overlay_record_sha plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/overlay-record.json
+    ) && python3 plans/core/jobs/asset_checks.py counted-bind plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R.md plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1.provenance.txt --standards
+    "plans/context/STANDARDS.draft.json" --overlay-record "plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/overlay-record.json"
 - kind: hq_note
-  path: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13.files/submit.md
-  check: python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13.files/submit.md --instance PDF-PANEL-IMAGE-U6S1P1-ravi-REG13 --keys result
+  path: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R.files/submit.md
+  check: python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R.files/submit.md --instance PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R --keys result
 hadi_verdict: false
 git_schema: {}
 written_by: Noema
@@ -152,24 +152,29 @@ scope:
   scene: ''
   beat: ''
 target_files:
-- plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13.md
-- plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1-plate.png
-- plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1.png
-- plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1-mask.png
-- plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1.provenance.txt
-- plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13.files/submit.md
-- plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/overlay-spec.json
-- plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/overlay-record.json
+- plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R.md
+- plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1-plate.png
+- plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1.png
+- plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1-mask.png
+- plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1.provenance.txt
+- plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R.files/submit.md
+- plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/overlay-spec.json
+- plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/overlay-record.json
 target_paths: []
 may_create_paths:
-- plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/overlay-spec.json
-- plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/overlay-record.json
+- plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/overlay-spec.json
+- plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/overlay-record.json
 depends_on_instances:
 - PDF-SEG-DRAFT-U6S1-ravi-PROD
 parent_instance: ''
 redo_of: PDF-PANEL-IMAGE-U6S1P1-ravi-REG13
 deadline: ''
+claimed_by: ''
+claimed_at: ''
+maker_run: ''
 held_minutes: 0
+done_at: ''
+own_minutes: ''
 attempts: 0
 side: ravi
 run_kind: test
@@ -183,10 +188,10 @@ hadi_exception: 'Hadi 2026-12-17 12:48/13:19 EST: 100 shared PDF-chain test jobs
 ref_kind: draft_brief
 composition_ref: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.txt
 composition_ref_sha: a2e3b6094c6b991d4c7b931e76afc7fbe0112b92447255879327b9b4f5ff4908
-overlay_mask_file: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1-mask.png
-plate_file: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1-plate.png
-image_file: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1.png
-provenance_file: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/P1.provenance.txt
+overlay_mask_file: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1-mask.png
+plate_file: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1-plate.png
+image_file: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1.png
+provenance_file: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1.provenance.txt
 draft_file: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/draft.json
 prompt_file: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.prompt.txt
 brief_file: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.txt
@@ -215,42 +220,29 @@ style_category:
   unit-13: COMPUTER SPACE
   unit-14: WORKSHOP
 input_space: 'unit-06 S1 P1 draft brief (PDF-SEG-DRAFT-U6S1-ravi-PROD); aspect: FRESH-CHECK R49 off-list fix V1/V2/V5/V40/V41/V42/V45 panel P1 collage/inset/baked-lettering, first v13 plate'
-same_input_reason: same P1 brief/prompt/draft/standards both sides, identical objective/source/scope; new aspect (R49 off-list, v13 lettering gate) distinct from R1 v8 and held pool PROD
 counted_overlays: []
 count_key: rig_arrow_count
 prompt_strike: []
-overlay_spec_file: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/overlay-spec.json
-overlay_record_file: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13/overlay-record.json
+overlay_spec_file: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/overlay-spec.json
+overlay_record_file: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/overlay-record.json
 standards_file: plans/context/STANDARDS.draft.json
 standards_sha: f7d817700202098d0ee408c0d717dc0a9a46651acc3a1a2204db740f7111db29
-input_sha: 866482d5d30d81d131cb07b0e307b1a62c323adb
-reassigned_from: noema-cross-review
-reassigned_to: fallback-lane
-reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-18T23:27:21+00:00, age 30m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
-reassigned_at: '2026-12-18T23:57:47+00:00'
-reviewed_by_fallback: sprint1837 after ?m deadline
 not_by:
 - Context-1809
-reviewer_cause: 'cross-review sprint1837: P1-plate.png and P1.png are 0 bytes locally (empty blob e69de29 in git per n-3010); reran asset_checks dims exit 3 REFUSED unreadable size, provenance plate_sha
-  e2d85f3b cannot match empty file; maker_run empty, claimed_by Context-1809 vs submit maker Execute-1816, side_review yes evidence claims plate 1920x1080 checks 5/5 which is false on current bytes. Reject;
-  redo must re-land real plate+image with maker_run stamped at seal.'
-attempt_history:
-- id: PDF-PANEL-IMAGE-U6S1P1-ravi-REG13
-  by: Context-1809
-  at: '2026-12-19T00:02:58+00:00'
-  verdict: 'no'
-  cause: 'cross-review sprint1837: P1-plate.png and P1.png are 0 bytes locally (empty blob e69de29 in git per n-3010); reran asset_checks dims exit 3 REFUSED unreadable size, provenance plate_sha e2d85f3b
-    cannot match empty file; maker_run empty, claimed_by Context-1809 vs submit maker Execute-1816, side_review yes evidence claims plate 1920x1080 checks 5/5 which is false on current bytes. Reject; redo
-    must re-land real plate+image with maker_run stamped at seal.'
-history:
-- 2026-12-19T00:02:58+00:00 PLANNED->PENDING redo of PDF-PANEL-IMAGE-U6S1P1-ravi-REG13
+same_input_reason: redo of rejected REG13, same P1 input
+input_sha: 866482d5d30d81d131cb07b0e307b1a62c323adb
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 critique:
 - pass: 1
-  by: Reviews
-  at: '2026-12-19T00:10:11+00:00'
+  by: Production
+  at: '2026-12-19T00:37:26+00:00'
   verdict: flagged
-  note: 'Reviews 1908 pass1 at head 8855a36d: mint_critique audit exit 0 flags C3 no paired noema-REG13-R, C17/C65 target_files+may_create+deliverable checks point at rejected original REG13 not own -R files, C63 provenance plate/image sha 8a503458 != empty-file e3b0c442 fails by construction, C43 claimed_by/maker_run/claimed_at/held_since/done_at/own_minutes null, C51/C65 skill pin dropped vs original 47434c0c59c6. Cannot run as minted; lead must re-mint redo with own -R paths, paired copy, skill pin, empty-string identity fields. Worker does not hand-edit.'
-  side: noema
+  note: '1934 audit: C3 no paired copy PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R; PENDING p0 test redo of REJECTED ravi-REG13 while noema-REG13 IN_REVIEW; per A-1033 delete+remint whole with own -R targets/skill pin/holder-clock, never hand-repair; cannot run as two-sided round'
+  side: ravi
+history:
+- 2026-12-19T00:33:28+00:00 PLANNED->PENDING minted
+held_since: ''
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

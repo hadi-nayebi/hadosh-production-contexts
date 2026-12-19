@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P1-noema-REG13
 type_version: 13
-lifecycle: IN_REVIEW
+lifecycle: REJECTED
 held_on: ''
 objective: 'REGRESSION/quality round REG13 (graduated PDF-PANEL-IMAGE re-tested at current type v13, first v13 round; run_kind test, no star, accept_output false). Input: unit-06 S1 P1 brief + prompt from
   DONE PDF-SEG-DRAFT-U6S1-ravi-PROD (beat B057), identical both sides. Why now: PDF-FRESH-CHECK-U6 R49 pair DONE on raised PDF sha 10ad5e30f6e6 (done 0.462 ravi / 0.452 noema-R) fails P1 on both sides with
@@ -258,6 +258,7 @@ history:
 - 2026-12-19T00:28:12+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall1923
 - '2026-12-19T00:32:10+00:00 IN_REVIEW->IN_REVIEW review reassigned ravi-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-18T22:59:17+00:00, age 93m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- '2026-12-19T00:38:30+00:00 IN_REVIEW->REJECTED run-checks 5/5 exit0; plate viewed by worker: floor grid + dotted projections + extra verticals beyond three plain axes from one origin, repeat A-978'
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG13/P1.png
 held_since: ''
 side_review:
@@ -274,6 +275,14 @@ reassigned_from: ravi-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-18T22:59:17+00:00, age 93m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-19T00:32:10+00:00'
+reviewed_at: '2026-12-19T00:38:30+00:00'
+reviewed_by_fallback: testb after ?m deadline
+review_wait_minutes: 99.2
+review:
+  by: TestB-agent
+  verdict: 'no'
+  evidence: 'run-checks 5/5 exit0; plate viewed by worker: floor grid + dotted projections + extra verticals beyond three plain axes from one origin, repeat A-978'
+  at: '2026-12-19T00:38:30+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

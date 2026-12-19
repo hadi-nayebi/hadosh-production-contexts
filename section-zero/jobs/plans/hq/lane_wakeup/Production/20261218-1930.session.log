@@ -1,0 +1,18 @@
+session_id: prod-worker-20261218-1930-4b7e2a91
+19:30:14 step 1 RUN date; ls lane_wakeup/Production; cat MULTITASKING.md
+19:30:14 step 1 EXIT 0 stamp 20261218-1930; previous wake 1923, resp 1917/1923 present locally
+19:30:20 step 2 RUN cat OPS-LANE-WAKEUP.md (v15); cat 20261218-1923.md; cat 20261218-1917-resp.md
+19:30:20 step 2 EXIT 0 previous picked none caught up, resp exit: none, resp-debt 3
+19:30:30 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr; git fetch --depth 1500 origin muse/sz-jobs
+19:30:37 step 3 EXIT 0 seen; open 189 lines all REPEATED; lens allocation; fresh head 5944f1d59e19
+19:30:40 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1930 --side ravi --run-kind production --claim
+19:31:45 step 4 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110; Review instead (non-maker): PDF-PANEL-IMAGE-U6S1P1-noema-REG13
+19:31:50 step 5 RUN ls 1923 files; ls section-zero-pdfs-ravi STATUS.json x9; tail asks
+19:31:50 step 5 EXIT 0 1923-resp exists locally exit: none; U6-U14 Ravi PDFs v1-v3 all score null pending non-maker
+19:31:55 step 6 RUN cat 20261218-1923-resp.md
+19:31:55 step 6 EXIT 0 exit: none again, no lesson/diagnosis (A-707)
+19:32:00 step 7 RUN grep lifecycle/claimed_by/run_kind noema-REG13 + REG14 files
+19:32:00 step 7 EXIT 0 noema-REG13 IN_REVIEW claimed Forward-1751 test; ravi-REG13 REJECTED, ravi-REG13-R PENDING (A-1033)
+19:32:52 step 8 RUN production census over plans/job_instances front matter
+19:32:52 step 8 EXIT 0 DONE266 REJECTED5 INVALIDATED10 HELD37 CANCELLED5 open0 submitted0
+19:33:00 step 9 DECIDE picked none is caught-up not mint fault; cross-review owed 1 goes to PART B action 2 (worker never stamps); no new ask, A-1007/A-1033/A-707/A-949 already open

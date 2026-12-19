@@ -6528,3 +6528,17 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T00:30:47Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T00:31:11Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T00:31:15Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T00:33:40Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T00:33:42Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T00:35:15Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T00:36:40Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-19T00:40:24Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "allocation", "ts": "2026-12-19T00:40:29Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T00:42:12Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T00:42:18Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "truth", "ts": "2026-12-19T00:42:36Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T00:42:38Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T00:42:41Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T00:43:35Z"}
+{"ev": "add", "id": "A-1037", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Delete+remint flawed redo PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R with own target_files/plate/image/provenance, skill pin and non-null claim/clock fields; critique pass1 flagged, do not hand-repair", "evidence": "TestB 1936 mint_critique audit C17/C65 targets foreign REG13, C43 null holder/clock, C51/C65 skill pin dropped; critique flagged ENG-critique-19421219", "concept": "C112", "ts": "2026-12-19T00:43:35Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T00:43:41Z"}
