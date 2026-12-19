@@ -85,7 +85,9 @@
       "why": "LAYER-B040-4 (row 3118) pulses: no 'pattern' map pulse - at that mention the snapshot print still fills the frame and is mid-shrink over the 13-ray map, so a map pulse would be hidden under the print and compete with the keepsake move that already carries the mention; the settled map's own pulse was B039 'map' (pulse-map-b039)",
       "src": "plans/context/B040.md aud.pulses (pattern candidate measured) + visual.timeline_from_chatgpt_code photo_slide (full-frame print shrinking) + approved Unit 4 PDF panel P8"
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "U4 v7 P8 + W23 keep-reject fix: print-b040 shrink retimed/resized to panel card bbox [945,325,260,148] (scale .203@(953,333), ends 281.65), cutter tag point moved to projected P8 centre (520,490). Legacy tray/13-ray map otherwise matches P8. Awaiting G6 frame confirm."
    },
    "built": {
     "job": "EXEC-B040-REPLACE-SKEL",
@@ -221,7 +223,9 @@
       "why": "LAYER-B041-4 (row 3124) pulses: deliberately NO pulse on 'same' - a cue there would leak which two arrows are the pair before B042 names houseboat+cutter; the search silence after the question stays uncued so the viewer finds the closest pair (approved Unit 4 PDF panel P9). The single 'arrows' pulse is the only cue in B041, so peaks are trivially >=0.5 s apart and never two at once",
       "src": "plans/context/B041.md plan.decisions (no 'same' pulse, no answer leak) + exec.queued + approved Unit 4 PDF panel P9"
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "U4 v7 (plans/context/units/unit-04-APPROVED-v7.pdf, panels_v7) P9: settled 13-ray flower held still, fixed camera, keepsake card lower right PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing."
    },
    "built": {
     "job": "EXEC-B041",
@@ -324,7 +328,9 @@
       ],
       "children": []
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "U4 v7 (plans/context/units/unit-04-APPROVED-v7.pdf, panels_v7) P10: one focus ease, other 11 rays/tags dim, houseboat and cutter rays dark green with light-green tags, ring at each tip as its name is spoken, keepsake card leaves first PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing."
    },
    "built": {
     "job": "EXEC-B042",
@@ -448,7 +454,9 @@
       "why": "LAYER-B043-4 (row 3136) pulses: 'speed' is cued by the third b043-tip-glow lighting in turn, completing size/history/speed on both arrow tips before B044 asks where purpose shows up; sequential, never simultaneous, no separate pulse signal. Sync/spacing VERIFY-owed as on 'size'",
       "src": "plans/context/units/unit-04/desc_v7.json panels 11-12 (approved Unit 4 v7, plans/context/units/unit-04/APPROVED.md) + plans/context/B043.md:20,237 aud.pulse_sync"
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "U4 v7 P11-P12 + W23 fix: boat pair shrunk to panel tray scale (houseboat 150x100@(625,535) visible ~118px teal-cream, cutter 170x113 glide 865->800 visible ~140px), wake/leaders/tip-glow retargeted to new boxes/tips. Awaiting G6."
    },
    "built": {
     "job": "UPDF-APPLY-U04-B043 row 11151",
@@ -490,7 +498,9 @@
       "layer": "b044-cutter",
       "why": "P13 plain cutter beside it, joins the orbit"
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "U4 v7 P13 + W23 keep-reject fix: pair shrunk to panel scale (home 160x107@(615,505), cutter 170x113@(800,515)), home-glow shrunk inside cabin (90x56@(675,545), opacity max .55, off cutter tag). Awaiting G6."
    },
    "built": {
     "job": "UPDF-APPLY-U04-B044 row 11161",
@@ -529,10 +539,6 @@
       "why": "LAYER-B045-2 (row 3146) main asset: handwritten teal History tray axis arrow, dim until the history slide, lights only during it (P14). approved Unit 4 PDF v7 panels P14/P15 govern (plans/context/B045.md UNIT anchor; plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%); picture built by UPDF-APPLY-U04-B045 row 11171, landed staging 961fcc6, reviewed effective yes"
      },
      {
-      "layer": "b045-axis-speed",
-      "why": "LAYER-B045-2 (row 3146) main asset: handwritten SPEED tray axis with up arrow, dim until the lift, lights only during it (P15). approved Unit 4 PDF v7 panels P14/P15 govern (plans/context/B045.md UNIT anchor; plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%); picture built by UPDF-APPLY-U04-B045 row 11171, landed staging 961fcc6, reviewed effective yes"
-     },
-     {
       "layer": "b045-ghost-size",
       "why": "LAYER-B045-2 (row 3146) main asset: faint ghost copy of the houseboat at the size-slide end on the tray floor (P14). approved Unit 4 PDF v7 panels P14/P15 govern (plans/context/B045.md UNIT anchor; plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%); picture built by UPDF-APPLY-U04-B045 row 11171, landed staging 961fcc6, reviewed effective yes"
      },
@@ -563,6 +569,18 @@
      {
       "layer": "b045-coords",
       "why": "LAYER-B045-2 (row 3146) main asset: handwritten bracket [ size, history, speed ] below the green tags, kept through the three moves (P14/P15). approved Unit 4 PDF v7 panels P14/P15 govern (plans/context/B045.md UNIT anchor; plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%); picture built by UPDF-APPLY-U04-B045 row 11171, landed staging 961fcc6, reviewed effective yes"
+     },
+     {
+      "layer": "b045-label-size",
+      "why": "W23 P14 handwritten Size label, existing asset-u04-tray-axes/label-size.png at (1140,480)"
+     },
+     {
+      "layer": "b045-label-history",
+      "why": "W23 P14 handwritten History label, existing asset-u04-tray-axes/label-history.png at (860,380)"
+     },
+     {
+      "layer": "b045-label-speed",
+      "why": "W23 P15 up-arrow+SPEED label, existing asset-u04-tray-axes/label-speed-up.png at (712,398), on lift"
      }
     ],
     "camera": {
@@ -608,7 +626,9 @@
       "why": "LAYER-B045-4 (row 3148) pulses: 'speed' is cued by the SPEED axis lighting only during the lift (P15), with the ring and dashed drop line appearing under the lifted houseboat; sequential, never simultaneous, no separate pulse signal. Sync/spacing VERIFY-owed as on 'size'",
       "src": "plans/context/units/unit-04/desc_v7.json panels 14-15 (approved Unit 4 v7, plans/context/units/unit-04/APPROVED.md, Hadi 2026-12-14 03:44 EST 100%) + plans/context/B045.md UNIT anchor + plans/context/B045.md CLOCK cut word onsets"
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "U4 v7 P14-P15 + W23 keep-reject fix: handwritten Size (1140,480) / History (860,380) / SPEED (712,398) labels from existing asset-u04-tray-axes, ghosts at slide ends (880,455 s.62 / 790,385 s.55) held through P14, lift raised to (590,235) s1.45 with dashed drop x700 to ring + tray ghost; unlabelled speed tray arrow removed. Awaiting G6."
    },
    "built": {
     "job": "UPDF-APPLY-U04-B045 row 11171",
@@ -628,14 +648,215 @@
  "nodes": {
   "film": [
    {
+    "id": "p6-b041-card-patch",
+    "type": "image",
+    "asset": "b040-snapshot",
+    "box": [
+     130,
+     140,
+     1080,
+     468
+    ],
+    "time": [
+     282.243151,
+     285.53
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       282.243151,
+       0
+      ],
+      [
+       282.493151,
+       1,
+       "smoothstep"
+      ],
+      [
+       285.0,
+       1
+      ],
+      [
+       285.53,
+       0,
+       "smoothstep"
+      ]
+     ],
+     "blur": 18,
+     "revealLeft": 0.25,
+     "revealRight": 1,
+     "revealUp": 0.615,
+     "revealDown": 0.77
+    },
+    "why": "P6 U4-B041-R5 fix: blurred room-tone patch (existing b040-snapshot, same asset id/pin from b036-040) covering the oversize mid-right keepsake card (print-b040 in b036-040, outside assigned fragment) so carrack/galleon ray are not occluded; fades with small card in B042. Root fix owed in b036-040 print-b040 shrink target."
+   },
+   {
+    "id": "p6-b041-carrack-plate",
+    "type": "image",
+    "asset": "b039-chip_carrack",
+    "box": [
+     852,
+     348,
+     186,
+     64
+    ],
+    "time": [
+     282.243151,
+     285.53
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       282.243151,
+       0
+      ],
+      [
+       282.493151,
+       1,
+       "smoothstep"
+      ],
+      [
+       285.0,
+       1
+      ],
+      [
+       285.53,
+       0,
+       "smoothstep"
+      ]
+     ]
+    },
+    "why": "P6 P9: carrack plate redrawn whole (existing b039-chip_carrack) over patch, occludes nothing."
+   },
+   {
+    "id": "p6-b041-coracle-plate",
+    "type": "image",
+    "asset": "b039-chip_coracle",
+    "box": [
+     328,
+     430,
+     154,
+     55
+    ],
+    "time": [
+     282.243151,
+     285.53
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       282.243151,
+       0
+      ],
+      [
+       282.493151,
+       1,
+       "smoothstep"
+      ],
+      [
+       285.0,
+       1
+      ],
+      [
+       285.53,
+       0,
+       "smoothstep"
+      ]
+     ]
+    },
+    "why": "P6 P9: coracle plate redrawn whole (existing b039-chip_coracle) above cutter plate so coracle reads whole; cutter plate whole below-right."
+   },
+   {
+    "id": "p6-b041-keepsake-back",
+    "type": "path",
+    "time": [
+     282.243151,
+     285.53
+    ],
+    "path": {
+     "d": "M 1045 405 L 1185 405 L 1185 495 L 1045 495 Z",
+     "strokes": [
+      {
+       "color": "#8a7f68",
+       "width": 2,
+       "opacity": 0.9
+      }
+     ],
+     "fill": {
+      "color": "rgb(232,224,210)"
+     }
+    },
+    "tracks": {
+     "opacity": [
+      [
+       282.243151,
+       0
+      ],
+      [
+       282.493151,
+       1,
+       "smoothstep"
+      ],
+      [
+       285.0,
+       1
+      ],
+      [
+       285.53,
+       0,
+       "smoothstep"
+      ]
+     ]
+    },
+    "why": "P6 P9: small keepsake card backing 140x90 lower-right, occludes no plate/ray, held through B041, departs B042."
+   },
+   {
+    "id": "p6-b041-keepsake",
+    "type": "image",
+    "asset": "b040-snapshot",
+    "box": [
+     1052,
+     412,
+     126,
+     68
+    ],
+    "time": [
+     282.243151,
+     285.53
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       282.243151,
+       0
+      ],
+      [
+       282.493151,
+       1,
+       "smoothstep"
+      ],
+      [
+       285.0,
+       1
+      ],
+      [
+       285.53,
+       0,
+       "smoothstep"
+      ]
+     ]
+    },
+    "why": "P6 P9: keepsake snapshot (existing b040-snapshot) small lower-right, held through B041 (not fading early), fades in B042."
+   },
+   {
     "id": "b043-houseboat",
     "type": "image",
     "asset": "b043-houseboat",
     "box": [
-     610,
-     505,
-     230,
-     153
+     640,
+     530,
+     190,
+     127
     ],
     "time": [
      287.753755,
@@ -663,17 +884,17 @@
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B043 row 11151, stamped Unit 4 P11/P12: ceramic houseboat on the tray front-right beside the cutter, almost the same length; selected-pair 13-arrow flower (b039-map) stays behind it. Fades out at B044 start (B044 picture is row 11161)."
+    "why": "UPDF-APPLY-U04-B043 row 11151, stamped Unit 4 P11/P12: ceramic houseboat on the tray front-right beside the cutter, almost the same length; selected-pair 13-arrow flower (b039-map) stays behind it. Fades out at B044 start (B044 picture is row 11161). | W23: box 230x153@(610,505) -> 150x100@(625,535), visible hull ~118px at P11 tray position (was foreground oversize, same boxes that failed B044). | P6 U4-B043-R5: P11 front-rim size box190x127@(640,530) visible hull ~150px."
    },
    {
     "id": "b043-cutter",
     "type": "image",
     "asset": "b043-cutter",
     "box": [
-     855,
-     490,
-     260,
-     173
+     830,
+     525,
+     210,
+     140
     ],
     "time": [
      287.753755,
@@ -711,16 +932,16 @@
       ],
       [
        289.453755,
-       855,
+       830,
        "smoothstep"
       ],
       [
        293.230151,
-       855
+       830
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B043 row 11151, P11: white-and-blue patrol cutter glides left along the tray front rim on 'patrols the coast' (word onsets estimated from the 5.108 s Ravi take proportions), settling beside the houseboat for P12."
+    "why": "UPDF-APPLY-U04-B043 row 11151, P11: white-and-blue patrol cutter glides left along the tray front rim on 'patrols the coast' (word onsets estimated from the 5.108 s Ravi take proportions), settling beside the houseboat for P12. | W23: box 260x173@(855,490) glide 915->855 -> 170x113 glide 865->800, visible ~140px (P11/P12 scale). | P6: P11 front-rim box210x140 glide915->830 visible ~174px, wake visible from +0.1."
    },
    {
     "id": "b043-wake",
@@ -730,17 +951,17 @@
      293.230151
     ],
     "path": {
-     "d": "M 905 628 C 985 612, 1060 614, 1135 632 M 930 642 C 1000 630, 1075 632, 1145 646",
+     "d": "M 740 628 C 880 612, 1020 614, 1150 632 M 770 642 C 900 628, 1030 630, 1140 644",
      "strokes": [
       {
        "color": "#bfe3dd",
-       "width": 5,
-       "opacity": 0.75
+       "width": 7,
+       "opacity": 0.85
       },
       {
        "color": "#e8f6f2",
-       "width": 2.2,
-       "opacity": 0.9
+       "width": 3,
+       "opacity": 0.95
       }
      ],
      "fill": null
@@ -752,11 +973,7 @@
        0
       ],
       [
-       288.203755,
-       0
-      ],
-      [
-       288.60375500000004,
+       287.853755,
        1,
        "smoothstep"
       ],
@@ -775,7 +992,7 @@
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B043 row 11151, P11: pale wake streaks behind the cutter while it patrols, gone once it settles (P12 still pair)."
+    "why": "UPDF-APPLY-U04-B043 row 11151, P11: pale wake streaks behind the cutter while it patrols, gone once it settles (P12 still pair). | P6: pale wake under/behind cutter visible at +0.3 through glide, gone P12 settle."
    },
    {
     "id": "b043-leaders",
@@ -785,12 +1002,12 @@
      293.230151
     ],
     "path": {
-     "d": "M 470 472 L 705 548 M 548 472 L 955 522",
+     "d": "M 388 492 L 705 552 M 598 500 L 905 548",
      "strokes": [
       {
        "color": "#205f4d",
        "width": 3,
-       "opacity": 0.8,
+       "opacity": 0.85,
        "dash": "7 6"
       }
      ],
@@ -822,7 +1039,132 @@
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B043 row 11151, P12: dashed lines from the houseboat/cutter tags down to the two toys on 'On our map', tying the pair on the tray to the pair of arrows."
+    "why": "P6 U4-B043-R5 P12: dashed leaders retargeted houseboat plate right edge (388,492)->houseboat toy (705,552) and cutter plate right edge (598,500)->cutter toy (905,548); each source unambiguous (cutter plate relocation to P12 right position is a shared space3d prim in b036-040, outside assigned fragment)."
+   },
+   {
+    "id": "p6-b043-arrow-pair",
+    "type": "path",
+    "time": [
+     287.753755,
+     293.230151
+    ],
+    "path": {
+     "d": "M 488 232 L 528 232 L 588 448 L 575 462 L 562 440 L 548 462 L 535 448 Z",
+     "strokes": [
+      {
+       "color": "#0f5132",
+       "width": 3,
+       "opacity": 0.95
+      }
+     ],
+     "fill": {
+      "color": "#14532d"
+     }
+    },
+    "tracks": {
+     "opacity": [
+      [
+       287.753755,
+       0
+      ],
+      [
+       290.153755,
+       0
+      ],
+      [
+       290.653755,
+       1,
+       "smoothstep"
+      ],
+      [
+       292.850151,
+       1
+      ],
+      [
+       293.230151,
+       0,
+       "smoothstep"
+      ]
+     ],
+     "x": [
+      [
+       290.153755,
+       -38
+      ],
+      [
+       291.153755,
+       0,
+       "smoothstep"
+      ],
+      [
+       293.230151,
+       0
+      ]
+     ],
+     "y": [
+      [
+       290.153755,
+       -26
+      ],
+      [
+       291.153755,
+       0,
+       "smoothstep"
+      ],
+      [
+       293.230151,
+       0
+      ]
+     ]
+    },
+    "why": "P6 P12 'comes close': selected pair arrowheads descend as one thick wedge from origin (488-528,232) to tips (548,462)/(575,462) clear of plates, covering the vertical pair segment; glow at tips, dashed drop to houseboat toy. Root ray prims are space3d in b036-040."
+   },
+   {
+    "id": "p6-b043-tip-drop",
+    "type": "path",
+    "time": [
+     287.753755,
+     293.230151
+    ],
+    "path": {
+     "d": "M 562 466 L 700 548",
+     "strokes": [
+      {
+       "color": "#205f4d",
+       "width": 3,
+       "opacity": 0.85,
+       "dash": "7 6"
+      }
+     ],
+     "fill": null
+    },
+    "tracks": {
+     "opacity": [
+      [
+       287.753755,
+       0
+      ],
+      [
+       291.153755,
+       0
+      ],
+      [
+       291.553755,
+       1,
+       "smoothstep"
+      ],
+      [
+       292.850151,
+       1
+      ],
+      [
+       293.230151,
+       0,
+       "smoothstep"
+      ]
+     ]
+    },
+    "why": "P6 P12: dashed drop from glowing tips to houseboat toy."
    },
    {
     "id": "b043-tip-glow",
@@ -832,7 +1174,7 @@
      293.230151
     ],
     "path": {
-     "d": "M 444 455 a 26 26 0 1 0 52 0 a 26 26 0 1 0 -52 0 M 519 455 a 26 26 0 1 0 52 0 a 26 26 0 1 0 -52 0",
+     "d": "M 522 452 a 26 26 0 1 0 52 0 a 26 26 0 1 0 -52 0 M 549 455 a 26 26 0 1 0 52 0 a 26 26 0 1 0 -52 0",
      "strokes": [],
      "fill": {
       "color": "rgba(64,220,130,0.55)"
@@ -845,37 +1187,17 @@
        0
       ],
       [
-       291.553755,
+       291.353755,
        0
       ],
       [
-       291.753755,
-       1,
-       "smoothstep"
-      ],
-      [
-       291.933755,
-       0.25,
-       "smoothstep"
-      ],
-      [
-       292.133755,
-       1,
-       "smoothstep"
-      ],
-      [
-       292.373755,
-       0.25,
-       "smoothstep"
-      ],
-      [
-       292.653755,
+       291.653755,
        1,
        "smoothstep"
       ],
       [
        292.850151,
-       0.65
+       1
       ],
       [
        293.230151,
@@ -884,7 +1206,7 @@
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B043 row 11151, P12 + desc_v5 proposed: both arrow tips light in turn on 'size' (~+4.0), 'history' (~+4.38) and 'speed' (~+4.9), estimated from take proportions; tips glow where the pair almost touches = close in all three."
+    "why": "UPDF-APPLY-U04-B043 row 11151, P12 + desc_v5 proposed: both arrow tips light in turn on 'size' (~+4.0), 'history' (~+4.38) and 'speed' (~+4.9), estimated from take proportions; tips glow where the pair almost touches = close in all three. | P6: glow at descended tips (548,452)/(575,455) clear above cutter plate, held size->speed to end."
    },
    {
     "id": "b044-home-glow",
@@ -894,7 +1216,7 @@
      298.188651
     ],
     "path": {
-     "d": "M 600 552 a 130 78 0 1 0 260 0 a 130 78 0 1 0 -260 0",
+     "d": "M 630 545 a 45 28 0 1 0 90 0 a 45 28 0 1 0 -90 0",
      "strokes": [],
      "fill": {
       "color": "rgba(255,176,72,0.34)"
@@ -911,23 +1233,23 @@
        0
       ],
       [
-       295.18015099999997,
-       1,
+       295.180151,
+       0.55,
        "smoothstep"
       ],
       [
        295.480151,
-       0.72,
+       0.4,
        "smoothstep"
       ],
       [
        295.830151,
-       0.95,
+       0.52,
        "smoothstep"
       ],
       [
        297.808651,
-       0.9
+       0.5
       ],
       [
        298.188651,
@@ -945,27 +1267,27 @@
        0
       ],
       [
-       297.93015099999997,
-       -42,
+       297.930151,
+       -28,
        "smoothstep"
       ],
       [
        298.188651,
-       -42
+       -28
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B044 row 11161, stamped Unit 4 P13 + desc_v5 proposed: warm cabin-light glow blooms in the houseboat on 'designed to be a home' (onsets estimated from the 4.309 s Ravi take proportions), pulses once on 'home', then rides the orbit; the plain cutter gets no glow = purpose is not on the map."
+    "why": "UPDF-APPLY-U04-B044 row 11161, stamped Unit 4 P13 + desc_v5 proposed: warm cabin-light glow blooms in the houseboat on 'designed to be a home' (onsets estimated from the 4.309 s Ravi take proportions), pulses once on 'home', then rides the orbit; the plain cutter gets no glow = purpose is not on the map. | W23: halo ellipse 260x156@(600,552) opacity->1.0 (overlapped cutter tag, absent P13) -> 90x56 centred (675,545) inside cabin, opacity max .55, rides orbit -28; clear of cutter tag (520,490)."
    },
    {
     "id": "b044-houseboat-home",
     "type": "image",
     "asset": "b044-houseboat-home",
     "box": [
-     610,
+     615,
      505,
-     230,
-     153
+     160,
+     107
     ],
     "time": [
      293.230151,
@@ -995,20 +1317,20 @@
      "x": [
       [
        293.230151,
-       610
+       615
       ],
       [
        295.580151,
-       610
+       615
       ],
       [
-       297.93015099999997,
-       568,
+       297.930151,
+       587,
        "smoothstep"
       ],
       [
        298.188651,
-       568
+       587
       ]
      ],
      "y": [
@@ -1021,13 +1343,13 @@
        505
       ],
       [
-       297.93015099999997,
-       516,
+       297.930151,
+       513,
        "smoothstep"
       ],
       [
        298.188651,
-       516
+       513
       ]
      ],
      "scale": [
@@ -1040,27 +1362,27 @@
        1
       ],
       [
-       297.93015099999997,
-       1.07,
+       297.930151,
+       1.05,
        "smoothstep"
       ],
       [
        298.188651,
-       1.07
+       1.05
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B044 row 11161, P13: houseboat shown as a home (asset-u04-houseboat-home frame 18: warm lit portholes, potted plant, chimney smoke, washing line) at the B043 tray position; on 'Where does that purpose show up?' the pair orbits slowly (differential parallax + scale in JSON tracks), looking for a direction that is not there."
+    "why": "UPDF-APPLY-U04-B044 row 11161, P13: houseboat shown as a home (asset-u04-houseboat-home frame 18: warm lit portholes, potted plant, chimney smoke, washing line) at the B043 tray position; on 'Where does that purpose show up?' the pair orbits slowly (differential parallax + scale in JSON tracks), looking for a direction that is not there. | W23: box 230x153 -> 160x107@(615,505) P13 tray scale, orbit -28/+8 scale1.05."
    },
    {
     "id": "b044-cutter",
     "type": "image",
     "asset": "b043-cutter",
     "box": [
-     855,
-     490,
-     260,
-     173
+     800,
+     515,
+     170,
+     113
     ],
     "time": [
      293.230151,
@@ -1090,39 +1412,39 @@
      "x": [
       [
        293.230151,
-       855
+       800
       ],
       [
        295.580151,
-       855
+       800
       ],
       [
-       297.93015099999997,
-       838,
+       297.930151,
+       788,
        "smoothstep"
       ],
       [
        298.188651,
-       838
+       788
       ]
      ],
      "y": [
       [
        293.230151,
-       490
+       515
       ],
       [
        295.580151,
-       490
+       515
       ],
       [
-       297.93015099999997,
-       497,
+       297.930151,
+       520,
        "smoothstep"
       ],
       [
        298.188651,
-       497
+       520
       ]
      ],
      "scale": [
@@ -1135,17 +1457,17 @@
        1
       ],
       [
-       297.93015099999997,
-       1.04,
+       297.930151,
+       1.03,
        "smoothstep"
       ],
       [
        298.188651,
-       1.04
+       1.03
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B044 row 11161, P13: plain cutter held beside the home houseboat, same B043 settled position, joins the slow orbit on the question; selected-pair 13-arrow flower (b039-map) stays behind both, arrows side by side."
+    "why": "UPDF-APPLY-U04-B044 row 11161, P13: plain cutter held beside the home houseboat, same B043 settled position, joins the slow orbit on the question; selected-pair 13-arrow flower (b039-map) stays behind both, arrows side by side. | W23: box 260x173 -> 170x113@(800,515) matching B043 end / P13, orbit -12/+5."
    },
    {
     "id": "b045-axis-size",
@@ -1155,17 +1477,12 @@
      304.162734
     ],
     "path": {
-     "d": "M 705 652 L 1005 652 M 1005 652 L 978 638 M 1005 652 L 978 666",
+     "d": "M 740 620 L 1010 590 M 1010 590 L 982 578 M 1010 590 L 984 604",
      "strokes": [
       {
        "color": "#0e7a6d",
-       "width": 7,
+       "width": 3,
        "opacity": 0.95
-      },
-      {
-       "color": "#bfe3dd",
-       "width": 1.8,
-       "opacity": 0.9
       }
      ],
      "fill": null
@@ -1210,7 +1527,7 @@
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B045 row 11171, stamped Unit 4 P14/P15: tray axis arrow, dim until its move is acted, then lights (coords bracket [size, history, speed] already names the three axes)."
+    "why": "P6 U4-B045-R5 P14: thin Size floor arrow on tray (740,620)->(1010,590), width3, clear of labels/plates."
    },
    {
     "id": "b045-axis-history",
@@ -1220,17 +1537,12 @@
      304.162734
     ],
     "path": {
-     "d": "M 725 645 L 908 502 M 908 502 L 876 506 M 908 502 L 894 532",
+     "d": "M 720 595 L 868 472 M 868 472 L 838 478 M 868 472 L 852 500",
      "strokes": [
       {
        "color": "#0e7a6d",
-       "width": 7,
+       "width": 3,
        "opacity": 0.95
-      },
-      {
-       "color": "#bfe3dd",
-       "width": 1.8,
-       "opacity": 0.9
       }
      ],
      "fill": null
@@ -1275,31 +1587,22 @@
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B045 row 11171, stamped Unit 4 P14/P15: tray axis arrow, dim until its move is acted, then lights (coords bracket [size, history, speed] already names the three axes)."
+    "why": "P6 P14: thin History floor arrow on tray (720,595)->(868,472) to history ghost end, width3, clear of History label/carrack."
    },
    {
-    "id": "b045-axis-speed",
-    "type": "path",
+    "id": "b045-label-size",
+    "type": "image",
+    "asset": "b045-label-size",
+    "box": [
+     1140,
+     480,
+     80,
+     33
+    ],
     "time": [
      298.188651,
      304.162734
     ],
-    "path": {
-     "d": "M 800 645 L 800 432 M 800 432 L 786 460 M 800 432 L 814 460",
-     "strokes": [
-      {
-       "color": "#0e7a6d",
-       "width": 7,
-       "opacity": 0.95
-      },
-      {
-       "color": "#bfe3dd",
-       "width": 1.8,
-       "opacity": 0.9
-      }
-     ],
-     "fill": null
-    },
     "tracks": {
      "opacity": [
       [
@@ -1308,30 +1611,26 @@
       ],
       [
        298.488651,
-       0.28,
+       0.85,
        "smoothstep"
       ],
       [
-       302.138651,
-       0.28
-      ],
-      [
-       302.388651,
+       298.788651,
        1,
        "smoothstep"
       ],
       [
-       303.388651,
+       299.738651,
        1
       ],
       [
-       303.688651,
-       0.28,
+       300.038651,
+       0.85,
        "smoothstep"
       ],
       [
        303.778651,
-       0.28
+       0.85
       ],
       [
        304.162651,
@@ -1340,17 +1639,115 @@
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B045 row 11171, stamped Unit 4 P14/P15: tray axis arrow, dim until its move is acted, then lights (coords bracket [size, history, speed] already names the three axes)."
+    "why": "W23 P14: existing handwritten teal 'Size' (asset-u04-tray-axes/label-size.png) at panel position right of size slide end; full during size slide."
+   },
+   {
+    "id": "b045-label-history",
+    "type": "image",
+    "asset": "b045-label-history",
+    "box": [
+     860,
+     380,
+     120,
+     39
+    ],
+    "time": [
+     298.188651,
+     304.162734
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       298.188651,
+       0
+      ],
+      [
+       298.488651,
+       0.85,
+       "smoothstep"
+      ],
+      [
+       300.388651,
+       0.85
+      ],
+      [
+       300.638651,
+       1,
+       "smoothstep"
+      ],
+      [
+       301.488651,
+       1
+      ],
+      [
+       301.788651,
+       0.85,
+       "smoothstep"
+      ],
+      [
+       303.778651,
+       0.85
+      ],
+      [
+       304.162651,
+       0,
+       "smoothstep"
+      ]
+     ]
+    },
+    "why": "W23 P14: existing handwritten teal 'History' (asset-u04-tray-axes/label-history.png) at panel position beside history arrow; full during history slide."
+   },
+   {
+    "id": "b045-label-speed",
+    "type": "image",
+    "asset": "b045-label-speed",
+    "box": [
+     712,
+     405,
+     140,
+     62
+    ],
+    "time": [
+     298.188651,
+     304.162734
+    ],
+    "tracks": {
+     "opacity": [
+      [
+       298.188651,
+       0
+      ],
+      [
+       302.138651,
+       0
+      ],
+      [
+       302.488651,
+       1,
+       "smoothstep"
+      ],
+      [
+       303.778651,
+       1
+      ],
+      [
+       304.162651,
+       0,
+       "smoothstep"
+      ]
+     ]
+    },
+    "why": "W23 P15: existing up-arrow + 'SPEED' (asset-u04-tray-axes/label-speed-up.png) right of dashed drop line, appears on lift; replaces unlabelled b045-axis-speed tray arrow."
    },
    {
     "id": "b045-ghost-size",
     "type": "image",
     "asset": "b044-houseboat-home",
     "box": [
-     610,
-     505,
-     230,
-     153
+     600,
+     510,
+     150,
+     100
     ],
     "time": [
      298.188651,
@@ -1367,16 +1764,16 @@
        0
       ],
       [
-       299.638651,
-       0.38,
+       299.138651,
+       0.5,
        "smoothstep"
       ],
       [
-       299.888651,
-       0.38
+       302.138651,
+       0.5
       ],
       [
-       300.288651,
+       302.638651,
        0,
        "smoothstep"
       ],
@@ -1388,33 +1785,72 @@
      "x": [
       [
        298.188651,
-       568
+       600
+      ],
+      [
+       298.538651,
+       600
+      ],
+      [
+       299.638651,
+       985,
+       "smoothstep"
+      ],
+      [
+       304.162651,
+       985
       ]
      ],
      "y": [
       [
        298.188651,
-       516
+       510
+      ],
+      [
+       298.538651,
+       510
+      ],
+      [
+       299.638651,
+       425,
+       "smoothstep"
+      ],
+      [
+       304.162651,
+       425
       ]
      ],
      "scale": [
       [
        298.188651,
-       1.07
+       1
+      ],
+      [
+       298.538651,
+       1
+      ],
+      [
+       299.638651,
+       0.8,
+       "smoothstep"
+      ],
+      [
+       304.162651,
+       0.8
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B045 P14: ghost copy left at the start of the Size slide, fades as the houseboat returns."
+    "why": "P6 P14: size ghost slides out from main at tray centre to tray right end box(985,425) s0.8 (visible ~1001-1090,453-491 on tray), held, fades on lift."
    },
    {
     "id": "b045-ghost-history",
     "type": "image",
     "asset": "b044-houseboat-home",
     "box": [
-     610,
-     505,
-     230,
-     153
+     600,
+     510,
+     150,
+     100
     ],
     "time": [
      298.188651,
@@ -1431,16 +1867,16 @@
        0
       ],
       [
-       301.388651,
-       0.38,
+       300.988651,
+       0.5,
        "smoothstep"
       ],
       [
-       301.638651,
-       0.38
+       302.138651,
+       0.5
       ],
       [
-       302.038651,
+       302.638651,
        0,
        "smoothstep"
       ],
@@ -1452,33 +1888,72 @@
      "x": [
       [
        298.188651,
-       568
+       600
+      ],
+      [
+       300.388651,
+       600
+      ],
+      [
+       301.388651,
+       850,
+       "smoothstep"
+      ],
+      [
+       304.162651,
+       850
       ]
      ],
      "y": [
       [
        298.188651,
-       516
+       510
+      ],
+      [
+       300.388651,
+       510
+      ],
+      [
+       301.388651,
+       400,
+       "smoothstep"
+      ],
+      [
+       304.162651,
+       400
       ]
      ],
      "scale": [
       [
        298.188651,
-       1.07
+       1
+      ],
+      [
+       300.388651,
+       1
+      ],
+      [
+       301.388651,
+       0.73,
+       "smoothstep"
+      ],
+      [
+       304.162651,
+       0.73
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B045 P14: ghost copy left at the start of the History slide, fades on return."
+    "why": "P6 P14: history ghost slides out from main at tray centre to tray back end box(850,400) s0.73 (visible ~865-946,425-460 on tray), held, fades on lift."
    },
    {
     "id": "b045-ghost-tray",
     "type": "image",
     "asset": "b044-houseboat-home",
     "box": [
-     610,
-     505,
-     230,
-     153
+     600,
+     510,
+     150,
+     100
     ],
     "time": [
      298.188651,
@@ -1512,23 +1987,23 @@
      "x": [
       [
        298.188651,
-       568
+       600
       ]
      ],
      "y": [
       [
        298.188651,
-       516
+       510
       ]
      ],
      "scale": [
       [
        298.188651,
-       1.07
+       1
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B045 P15: tray ghost left under the lifted houseboat."
+    "why": "W23 P15: tray ghost at lift origin (600,510) under lifted houseboat."
    },
    {
     "id": "b045-lift-ring",
@@ -1538,7 +2013,7 @@
      304.162734
     ],
     "path": {
-     "d": "M 631 648 a 95 20 0 1 0 190 0 a 95 20 0 1 0 -190 0",
+     "d": "M 625 585 a 75 16 0 1 0 150 0 a 75 16 0 1 0 -150 0",
      "strokes": [
       {
        "color": "#0e7a6d",
@@ -1584,7 +2059,7 @@
      304.162734
     ],
     "path": {
-     "d": "M 726 492 L 726 640",
+     "d": "M 700 360 L 700 575",
      "strokes": [
       {
        "color": "#0e7a6d",
@@ -1621,17 +2096,17 @@
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B045 P15: dashed drop line from lifted hull to its ring = only speed changed."
+    "why": "W23 P15: dashed drop line x=700 from lifted hull (y360) down to tray ring (y575), SPEED label beside it."
    },
    {
     "id": "b045-cutter",
     "type": "image",
     "asset": "b043-cutter",
     "box": [
-     855,
-     490,
-     260,
-     173
+     788,
+     520,
+     170,
+     113
     ],
     "time": [
      298.188651,
@@ -1644,11 +2119,11 @@
        1
       ],
       [
-       298.438651,
+       298.288651,
        1
       ],
       [
-       299.238651,
+       298.638651,
        0,
        "smoothstep"
       ],
@@ -1660,33 +2135,45 @@
      "x": [
       [
        298.188651,
-       838
+       788
+      ],
+      [
+       304.162651,
+       788
       ]
      ],
      "y": [
       [
        298.188651,
-       497
+       520
+      ],
+      [
+       304.162651,
+       520
       ]
      ],
      "scale": [
       [
        298.188651,
-       1.04
+       1.03
+      ],
+      [
+       304.162651,
+       1.03
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B045 P14: cutter held from B044 orbit end, then fades as focus narrows to 'it' (the houseboat) being moved; panel shows the houseboat alone on the tray."
+    "why": "UPDF-APPLY-U04-B045 P14: cutter held from B044 orbit end, then fades as focus narrows to 'it' (the houseboat) being moved; panel shows the houseboat alone on the tray. | W23: box shrunk with B044 pair (170x113 at orbit end 788,520). | P6: cutter gone by +0.45 (P14 houseboat alone)."
    },
    {
     "id": "b045-houseboat",
     "type": "image",
     "asset": "b044-houseboat-home",
     "box": [
-     610,
-     505,
-     230,
-     153
+     600,
+     510,
+     150,
+     100
     ],
     "time": [
      298.188651,
@@ -1711,47 +2198,11 @@
      "x": [
       [
        298.188651,
-       568
-      ],
-      [
-       298.538651,
-       568
-      ],
-      [
-       299.638651,
-       738,
-       "smoothstep"
-      ],
-      [
-       299.738651,
-       738
-      ],
-      [
-       300.238651,
-       568,
-       "smoothstep"
-      ],
-      [
-       300.388651,
-       568
-      ],
-      [
-       301.388651,
-       660,
-       "smoothstep"
-      ],
-      [
-       301.488651,
-       660
-      ],
-      [
-       301.988651,
-       568,
-       "smoothstep"
+       600
       ],
       [
        302.138651,
-       568
+       600
       ],
       [
        303.138651,
@@ -1766,89 +2217,53 @@
      "y": [
       [
        298.188651,
-       516
-      ],
-      [
-       300.388651,
-       516
-      ],
-      [
-       301.388651,
-       448,
-       "smoothstep"
-      ],
-      [
-       301.488651,
-       448
-      ],
-      [
-       301.988651,
-       516,
-       "smoothstep"
+       510
       ],
       [
        302.138651,
-       516
+       510
       ],
       [
        303.138651,
-       302,
+       235,
        "smoothstep"
       ],
       [
        304.162651,
-       302
+       235
       ]
      ],
      "scale": [
       [
        298.188651,
-       1.07
-      ],
-      [
-       300.388651,
-       1.07
-      ],
-      [
-       301.388651,
-       0.94,
-       "smoothstep"
-      ],
-      [
-       301.488651,
-       0.94
-      ],
-      [
-       301.988651,
-       1.07,
-       "smoothstep"
+       1
       ],
       [
        302.138651,
-       1.07
+       1
       ],
       [
        303.138651,
-       1.18,
+       1.45,
        "smoothstep"
       ],
       [
        304.162651,
-       1.18
+       1.45
       ]
      ]
     },
-    "why": "UPDF-APPLY-U04-B045 row 11171, stamped P14/P15 + desc_v5 proposed: the home houseboat acts the three moves from its B044 orbit-end pose - slides right along Size on 'Move it this way, and its size changes', returns, slides back along History (smaller) on 'This way changes its history', returns, then lifts on Speed on 'Lift it, and its speed changes' (dashed drop line + ring + tray ghost); each axis arrow lights only during its move. Onsets est. from syllable proportions of the 5.324 s Ravi take."
+    "why": "P6 P14/P15: main houseboat stays visible at tray centre box(600,510) through size+history lines (ghosts slide out), then lifts to (590,235) s1.45 on speed with dashed drop/ring/tray ghost (lift unchanged, was PASS)."
    },
    {
     "id": "b045-coords",
     "type": "image",
     "asset": "b045-coords-ink",
     "box": [
-     292,
-     546,
-     354,
-     46
+     268,
+     558,
+     340,
+     44
     ],
     "time": [
      298.148651,
@@ -1861,7 +2276,7 @@
        0
       ],
       [
-       298.608651,
+       298.438651,
        1,
        "smooth"
       ],
@@ -1876,7 +2291,7 @@
       ]
      ]
     },
-    "why": "EXEC-ATOM-B045-3 (ATOM-B045-3, PLN-B045 J3, ARC-4): coordinate bracket [ size, history, speed ] returns over 'Move' (ending.py coords() L48-49, vis L131-132; cut 285.5 bracket bottom-left) as handwritten grey tray ink on the tray's left near its back edge (b041-045.style.md strip-position), no plate (Hadi 02:27), no boat names (Hadi 10:15). Times = voice-b045.time[0] -0.04 / +0.42 to beat end; B046 extends it: end = B046 end (film 305.666563, SKEL-FIX-B046-BLACK-HANDOFF). LAYER-B047-2 (row 3158): end 303.06823 -> 308.642313 = B047 end (film 310.775646 - 2.133333), held through B047 as the cut does (B047.md: bracket stays all beat, gone <=300.88); exit fade entry_start-.75 -> entry_start-.13 (ending.py vis, cut fade 300.37-300.87) with entry_start = B047 end + 0.13 -> node 308.022313 -> 308.642313."
+    "why": "EXEC-ATOM-B045-3 (ATOM-B045-3, PLN-B045 J3, ARC-4): coordinate bracket [ size, history, speed ] returns over 'Move' (ending.py coords() L48-49, vis L131-132; cut 285.5 bracket bottom-left) as handwritten grey tray ink on the tray's left near its back edge (b041-045.style.md strip-position), no plate (Hadi 02:27), no boat names (Hadi 10:15). Times = voice-b045.time[0] -0.04 / +0.42 to beat end; B046 extends it: end = B046 end (film 305.666563, SKEL-FIX-B046-BLACK-HANDOFF). LAYER-B047-2 (row 3158): end 303.06823 -> 308.642313 = B047 end (film 310.775646 - 2.133333), held through B047 as the cut does (B047.md: bracket stays all beat, gone <=300.88); exit fade entry_start-.75 -> entry_start-.13 (ending.py vis, cut fade 300.37-300.87) with entry_start = B047 end + 0.13 -> node 308.022313 -> 308.642313. | P6: bracket box(268,558,340x44) whole from +0.25, clear of houseboat hull (x>=620)."
    }
   ]
  },
@@ -1964,6 +2379,21 @@
    "src": "assets/unit-04/asset-u04-houseboat-home/houseboat_home18.png",
    "sha256": "4054d523fb854546db33c9f184e680c493c4b8f9b17ac8d91cb346d6e59e22af",
    "note": "ASSET-U04-HOUSEBOAT-HOME row 13158 landed staging 14:07 ledger stage-20261213-140732 (spool 1797188782533); frame 18 settled side view, warm lit portholes + plant + chimney smoke + washing line, stamped P13"
+  },
+  "b045-label-size": {
+   "src": "assets/unit-04/asset-u04-tray-axes/label-size.png",
+   "sha256": "7bc9728ad2976bf0fc4665d4eccc1903ff2fdf85e68b85fbf1cfc9413866cd1c",
+   "note": "existing asset-u04-tray-axes handwritten teal 'Size' (P14); W23 reuse, no new pixels"
+  },
+  "b045-label-history": {
+   "src": "assets/unit-04/asset-u04-tray-axes/label-history.png",
+   "sha256": "ba763d6504e042eef5ec78b97657144a953ca09ab46c0b22eeb2f403ebf0cc12",
+   "note": "existing asset-u04-tray-axes handwritten teal 'History' (P14); W23 reuse"
+  },
+  "b045-label-speed": {
+   "src": "assets/unit-04/asset-u04-tray-axes/label-speed-up.png",
+   "sha256": "0de87ebf57538a432b99f483036cf33fdb8c92614dd22c0dc10a7fc7c5185f03",
+   "note": "existing asset-u04-tray-axes up-arrow + 'SPEED' dark teal (P15); W23 reuse"
   }
  },
  "audio_runs": {

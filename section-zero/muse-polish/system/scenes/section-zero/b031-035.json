@@ -65,7 +65,10 @@
        "word-chips"
       ]
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "Legacy picture compared with U3 v5 P20 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): boat models clear, arrows become thin lines to paper word tags fanning from the centre dot (coracle, kayak, canoe, longship, galleon, runabout, yacht). Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B031/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
+    "keep_panels": "U3 v5 P20"
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/voice/lines/B031_add-more-vessel-words.wav",
@@ -292,7 +295,10 @@
        "capsules-opposite"
       ]
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_panels": "U3 v5 P21-P22",
+    "keep_reason": "D97 V2 (FIX-V2). Legacy picture compared with U3 v5 P21 (twelve tags fan, kayak+canoe lines glow green) and P22 (wedge clears, green bar canoe->centre->hovercraft lit through 'Yet both are boats'). The copy that RENDERS is this fragment: in-film-7 capsules-alike / capsules-opposite + signal pulse-canoe-b032 (word anchor B032.w02 +0.102 = beat-local 0.722). Computed through contentTime + film clock (-2.133333) + held-after-two-numbers clock (-10.49): capsule-canoe draws from beat-local 0.55, capsule-kayak 1.22, capsule-canoe-again 6.35, capsule-hovercraft 6.95 vs words canoe 0.62 / kayak 0.94 / canoe 6.155 / hovercraft 7.015 - all inside the voice (lead 0.57 already included because the fragment word table is beat-local). The lead-less copy (pulse at 0.15/1.353 = take-local t0) was the descriptive compartment unit-03.json B032 layers word-tags-twelve / canoe-hovercraft-bar; fixed there (+lead_s 0.57 -> 0.72 / 1.923, lead_s unchanged). G6 frames checked by eye against P21/P22 by W7."
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/voice/lines/B032-01_voice.wav, assets/voice/lines/B032-02_voice.wav, assets/voice/lines/B032-03_voice.wav, assets/voice/lines/B032-04_voice.wav, assets/voice/lines/B032-05_voice.wav",
@@ -352,7 +358,10 @@
        "print"
       ]
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "Legacy picture compared with U3 v5 P24-P25 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): shutter snaps, small photo thumbnail of the fan pins top-left over the book; full twelve-tag fan stays on the tray and holds still through the question. Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B033/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
+    "keep_panels": "U3 v5 P24-P25"
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/audio/voice/placeholder-ravi/B033-01_voice.wav (Ravi placeholder until Hadi clone m-muse-013), assets/voice/lines/B033-02_voice.wav, assets/voice/lines/B033b_back-to-the-tray.wav (B032-05 tail overlaps the beat start)",
@@ -412,7 +421,10 @@
        "ray-speedboat-amber"
       ]
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "Legacy picture compared with U3 v5 P26-P27 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): thumbnail gone; speedboat tag tints orange, houseboat tag mint, their two short arrows draw red-orange and teal almost side by side; held through \"Which one would you expect to move faster?\". Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B034/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
+    "keep_panels": "U3 v5 P26-P27"
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/voice/lines/B034_houseboat-and-speedboat.wav",
@@ -606,7 +618,10 @@
        "ray-speedboat-amber"
       ]
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "Legacy picture compared with U3 v5 P27-P29 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): speedboat chip pulses once on \"SPEED-boat\", dashed guides from the size axis, then the orange tag slides up toward the centre dot and its arrow swings away from the houseboat's (P29 = stamped staging image; the B035/B035.1 freeze split is a film defect recorded in the approved PDF, not a gap in it). Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B035/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
+    "keep_panels": "U3 v5 P27-P29"
    },
    "audio": {
     "voice": "Ravi TTS take of the locked wording (assets/audio/voice/placeholder-ravi/B035_ravi.wav); Hadi's clone take line-b035 (assets/voice/lines/B035_slide-the-speedboat.wav) says the OLD wording and is kept as 'previous' until a clone of the locked line exists",
@@ -641,7 +656,10 @@
    },
    "visual": {
     "notes": "HOLD: the picture holds B035's last frame for the whole beat (time_insert exact hold, 250.17-255.77), no new motion yet. Proposed motion (NOT built, Unit 3 PDF appendix 1): speedboat tag pulse on 'So speed', faint shimmer lifting off the tray on 'its own direction', Size/History labels glint on 'perpendicular to both', still ~1 s on 'Can you find it?'; B036's camera drop answers.",
-    "layers": []
+    "layers": [],
+    "keep_legacy_picture": true,
+    "keep_reason": "Legacy picture compared with U3 v5 P30 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): held fan, speedboat tag mid-slide, then it returns home left of the houseboat tag; no shimmer/glint (appendix-1 proposal only, not required by the approved panel). Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B035.1/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
+    "keep_panels": "U3 v5 P30"
    },
    "audio": {
     "voice": "Ravi TTS take assets/audio/voice/placeholder-ravi/B035.1_ravi.wav (no clone yet; clone only after final approval)",
