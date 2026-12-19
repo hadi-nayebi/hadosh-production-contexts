@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S7-noema-REG28
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG28 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-13 S7 (panels P15,P16; beats B104.4,B104.5, no consolidations) from DONE PDF-SEGMENT-U13-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-13 S7 (earlier unit-13: S1 REG10,
@@ -105,8 +105,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Execute-0719
+claimed_at: '2026-12-19T12:30:22+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -130,31 +130,37 @@ standards_ids: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V1
 input_space: unit-13 S7 late segment index 7 of 8, prev S6 (PDF-SEGMENT-U13-ravi-PROD); first S7 context regression, completes unit-13 sweep
 hadi_verdict: false
 transcript_sha: 488d3f029de7db0a78ede58e71da295b69a67f91
-skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 step_stamps_missing: true
 standards_sha: 02ed877b55a3918d22303713c825040800d81cb2
 held_minutes: 0
 held_since: ''
 input_sha: 0039dd701433ebcbb2a5c0aad3678403712dab2d
-skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
 critique:
 - pass: 1
   by: mint0702
   at: '2026-12-19T12:06:05+00:00'
   verdict: clean
-  note: 'pass1 mint0702, 2 iterations: it1 candidate U13S7 first-ever SEG-CONTEXT regression completing unit-13 sweep (S1 REG10 S8 REG8 S3 REG22 S2 REG24 S4 REG25 S5 REG26 S6 REG27), panels P15,P16 beats B104.4,B104.5 no consolidations from segments.json, deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S6-ravi-PROD both DONE, dry-run fill zero stale S6-scope/REG27 remnants except intentional prev-S6 dep and history mention, scope unit-13/S7 index7 prev S6. it2 audit p0 clean both copies exit0, all 3 source pins hash-match git hash-object actuals (segments 5f9da1b0, transcript 488d3f02, standards 02ed877b), transcript_sha+standards_sha top-level re-pinned, input_sha 0039dd70 skill_sha 80910dfc identical both, pair diff only side paths/id/lead_inbox/history, held_on empty pri4 (behind REG27 pri3), deliverable check --segment S7 --segment-index 7 --prev-segment S6, input_space names unit-13 S7 prev S6 matching scope; pass2 owed non-minting noema, left PENDING, never self-pass'
+  note: 'pass1 mint0702, 2 iterations: it1 candidate U13S7 first-ever SEG-CONTEXT regression completing unit-13 sweep (S1 REG10 S8 REG8 S3 REG22 S2 REG24 S4 REG25 S5 REG26 S6 REG27), panels P15,P16 beats
+    B104.4,B104.5 no consolidations from segments.json, deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S6-ravi-PROD both DONE, dry-run fill zero stale S6-scope/REG27 remnants except intentional prev-S6
+    dep and history mention, scope unit-13/S7 index7 prev S6. it2 audit p0 clean both copies exit0, all 3 source pins hash-match git hash-object actuals (segments 5f9da1b0, transcript 488d3f02, standards
+    02ed877b), transcript_sha+standards_sha top-level re-pinned, input_sha 0039dd70 skill_sha 80910dfc identical both, pair diff only side paths/id/lead_inbox/history, held_on empty pri4 (behind REG27 pri3),
+    deliverable check --segment S7 --segment-index 7 --prev-segment S6, input_space names unit-13 S7 prev S6 matching scope; pass2 owed non-minting noema, left PENDING, never self-pass'
   side: ravi
 - pass: 2
   by: noema-antistall0709
   at: '2026-12-19T12:12:14+00:00'
   verdict: clean
-  note: 'pass2 clean noema-antistall0709: pair diff only side paths/instance_id/side/lead_inbox/context_pack; all 3 source pins blob-match fresh tree head 319ed464 (segments 5f9da1b0, transcript 488d3f02, standards 02ed877b); deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S6-ravi-PROD both DONE at head; segments.json S7 panels P15/P16 beats B104.4/B104.5 no consolidations, prev S6 P13/P14; input_sha 0039dd70 skill_sha 80910dfc identical both; scope unit-13/S7 index7 prev S6 matches input_space; held_on empty pri4; targets absent both sides'
+  note: 'pass2 clean noema-antistall0709: pair diff only side paths/instance_id/side/lead_inbox/context_pack; all 3 source pins blob-match fresh tree head 319ed464 (segments 5f9da1b0, transcript 488d3f02,
+    standards 02ed877b); deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S6-ravi-PROD both DONE at head; segments.json S7 panels P15/P16 beats B104.4/B104.5 no consolidations, prev S6 P13/P14; input_sha
+    0039dd70 skill_sha 80910dfc identical both; scope unit-13/S7 index7 prev S6 matches input_space; held_on empty pri4; targets absent both sides'
   side: noema
 minted_by: ravi
 history:
 - 2026-12-19T12:05:50+00:00 PLANNED->PENDING minted
 - 2026-12-19T12:12:14+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0709
+- 2026-12-19T12:30:22+00:00 CLAIMABLE->CLAIMED by Execute-0719
 maker_run: ''
+kill_at: '2026-12-19T12:50:22+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
