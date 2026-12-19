@@ -159,7 +159,10 @@ def _affirms_locked(text, n=None):
             m = re.search(r"\bunit[-\s]?(\d+)\b", line, re.I)
             if n is not None and m and int(m.group(1)) != n:
                 return False
-            return any(re.search(r"[A-Za-z]{2,}", x) for x in lines[i + 1:])  # round-12: body of only '---' passed
+            # r-2403 ruling: body under 10 words is a stub, not locked.
+            body = " ".join(x for x in lines[i + 1:]
+                            if not re.match(r"\s*(#|status\s*:)", x, re.I))
+            return len(re.findall(r"[A-Za-z]{2,}", body)) >= 10
     return False
 
 
@@ -250,8 +253,8 @@ def _plant(root, n, compartment=True, transcript="canonical", bad=False):
     if transcript:
         d = os.path.join(root, "context", "units", "unit-%02d" % n)
         os.makedirs(d, exist_ok=True)
-        name, head = (("TRANSCRIPT_LOCKED.md", "# locked\nwords\n") if transcript == "canonical"
-                      else ("TRANSCRIPT_v1.md", "# transcript v1 \u2014 LOCKED by Hadi\nwords\n"))
+        name, head = (("TRANSCRIPT_LOCKED.md", "# locked\none two three four five six seven eight nine ten eleven\n") if transcript == "canonical"
+                      else ("TRANSCRIPT_v1.md", "# transcript v1 \u2014 LOCKED by Hadi\none two three four five six seven eight nine ten eleven\n"))
         with open(os.path.join(d, name), "w") as fh:
             fh.write(head)
 
@@ -429,7 +432,7 @@ def selftest():
         _plant(r, 1)
         d = os.path.join(r, "context", "units", "unit-01")
         open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "w").write(
-            "\ufeff# LOCKED\nwords\n")
+            "\ufeff# LOCKED\none two three four five six seven eight nine ten eleven\n")
     run("good BOM before LOCKED header passes (round-11)", bom_legit_locked, [])
     def huge_int(r):
         _plant(r, 1)
@@ -491,6 +494,14 @@ def selftest():
         dup_beat_global(_r)
     run("planted C1+C3 both missing",
         lambda r: _plant(r, 1, compartment=False, transcript=None), ["C1", "C3"])
+
+    def stub_transcript(root):
+        _plant(root, 1, transcript=None)
+        d = os.path.join(root, "context", "units", "unit-01")
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "w").write(
+            "# locked\nonly two words here\n")
+    run("planted C3 stub transcript <10 words (r-2403)", stub_transcript, ["C3"])
 
     failed = 0
     for name, ok, got, want in cases:

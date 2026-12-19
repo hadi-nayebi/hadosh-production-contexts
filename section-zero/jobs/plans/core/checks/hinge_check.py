@@ -36,6 +36,7 @@ Summary JSON on stderr.
 import argparse
 import json
 import os
+import re
 import sys
 import tempfile
 
@@ -125,9 +126,13 @@ def _fold_node(s):
     # Round-13: duplicate-node check used raw fold, so " tray ", ZW-split
     # and fullwidth node names evaded it while naming the same node.
     import unicodedata
-    s = unicodedata.normalize("NFKC", s)
-    s = "".join(c for c in s if unicodedata.category(c) != "Cf")
-    return " ".join(_fold(s).split())
+    s = unicodedata.normalize("NFKD", s)
+    # Round-14: combining marks / variation selectors (Mn, Me) and
+    # separator/punctuation variants evaded dup detection while naming
+    # the same node (tra\u0301y, tray\ufe0f, gold-arrow, tray.).
+    s = "".join(c for c in s
+                if unicodedata.category(c) not in ("Cf", "Mn", "Me"))
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", _fold(s)).split())
 
 
 def _stub(v):
@@ -238,8 +243,18 @@ def check(plans, lo, hi):
                         or any(__import__("unicodedata").category(c) == "Cf"
                                for c in x["node"])
                         or "state" not in x or _stub(x["state"]))
+            def _keyed(c):
+                return {_fold_node(x["node"]): x for x in c
+                        if isinstance(x, dict) and isinstance(x.get("node"), str)} \
+                    if isinstance(c, list) else {}
+            # r-2401 ruling: carry order-insensitive, keyed by node
+            # (core C23 dict semantics); per-entry strict equality and
+            # duplicate-node gate stay. Supersedes r-2396 strict order.
+            _ka, _kb = _keyed(ca), _keyed(cb)
             carry_bad = (not isinstance(ca, list) or not isinstance(cb, list)
-                or not _strict_eq(ca, cb)
+                or len(_ka) != len(ca) or len(_kb) != len(cb)
+                or _ka.keys() != _kb.keys()
+                or any(not _strict_eq(_ka[k], _kb[k]) for k in _ka)
                 or any(_entry_bad(x) for x in ca)
                 or len({json.dumps(x, sort_keys=True, default=str) for x in ca}) != len(ca)
                 or len({json.dumps(x, sort_keys=True, default=str) for x in nodes}) != len(nodes))
@@ -452,7 +467,7 @@ def selftest():
         c = [{"node": "tray", "state": "gold"}, {"node": "house", "state": "dim"}]
         _write_unit(root, 1, ["B009"], {"carry_out": c, "seam_owner": so})
         _write_unit(root, 2, ["B010"], {"carry_in": list(reversed(c)), "seam_owner": so})
-    run("planted H4 reversed carry strict (r-2396)", carry_reversed, ["H4"])
+    run("reversed carry passes keyed (r-2401 supersedes r-2396)", carry_reversed, [])
     def carry_dup_node_variants(root):
         so = [{"beat": "B009", "owner": "unit-01"}]
         c = [{"node": "tray", "state": "gold"}, {"node": " tr\u200bay ", "state": "dim"}]
@@ -465,6 +480,27 @@ def selftest():
         _write_unit(root, 1, ["B009"], {"carry_out": c, "seam_owner": so})
         _write_unit(root, 2, ["B010"], {"carry_in": c, "seam_owner": so})
     run("planted H4 carry dup node fullwidth (round-13)", carry_dup_node_fullwidth, ["H4"])
+
+    def carry_dup_node_marks(root):
+        so = [{"beat": "B009", "owner": "unit-01"}]
+        c = [{"node": "tray", "state": "gold"}, {"node": "tra\u0301y", "state": "dim"}]
+        _write_unit(root, 1, ["B009"], {"carry_out": c, "seam_owner": so})
+        _write_unit(root, 2, ["B010"], {"carry_in": c, "seam_owner": so})
+    run("planted H4 carry dup node combining/VS (round-14)", carry_dup_node_marks, ["H4"])
+    def carry_dup_node_separator(root):
+        so = [{"beat": "B009", "owner": "unit-01"}]
+        c = [{"node": "gold arrow", "state": "gold"}, {"node": "gold-arrow.", "state": "dim"}]
+        _write_unit(root, 1, ["B009"], {"carry_out": c, "seam_owner": so})
+        _write_unit(root, 2, ["B010"], {"carry_in": c, "seam_owner": so})
+    run("planted H4 carry dup node separator/punct (round-14)", carry_dup_node_separator, ["H4"])
+
+    def carry_reversed_state_mismatch(root):
+        so = [{"beat": "B009", "owner": "unit-01"}]
+        c = [{"node": "tray", "state": "gold"}, {"node": "house", "state": "dim"}]
+        d = [{"node": "house", "state": "bright"}, {"node": "tray", "state": "gold"}]
+        _write_unit(root, 1, ["B009"], {"carry_out": c, "seam_owner": so})
+        _write_unit(root, 2, ["B010"], {"carry_in": d, "seam_owner": so})
+    run("planted H4 reversed carry state mismatch (r-2401)", carry_reversed_state_mismatch, ["H4"])
 
     failed = 0
     for name, ok, got, want in cases:
