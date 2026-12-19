@@ -1330,11 +1330,11 @@
    "definition": "One element or decision per job, ≤10 minutes, with its own check.",
    "source": "Hadi 2026-12-14 18:19",
    "where": "types",
-   "status": "IMPLEMENTED",
-   "evidence": " gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-18 16:36 fresh git 84f6226260, glossary_link REG18/R28-R kills (already PARTIAL/DESCRIBED), no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-18 19:36 fresh git 07bef79fb0, glossary_link no failures since 23:36Z, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-19 00:40 fresh git 272c45d2fd, glossary_link no failures since 2026-12-19T04:42Z, commits since 3a1eb544a5 sampled (PDF versions/inbox/lane_tldr/checks) no landed gate closing or regressing it, stays IMPLEMENTED",
+   "status": "PARTIAL",
+   "evidence": "jobs.py write() allowed kind=banana/123, children string/[123], atomic-with-children pre-GAPS-0136 (plant0136 6/6 ALLOWED); census 1157 atomic1145 composite7; gate local, landing pending",
    "aliases": "",
    "id": "C102",
-   "last_checked": "2026-12-19T00:39"
+   "last_checked": "2026-12-19T01:43"
   },
   {
    "term": "Composite job",

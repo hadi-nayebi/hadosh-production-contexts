@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261219-0141-2e1b9ef6
+01:42:03 step 1 RUN git fetch muse/sz-jobs
+01:42:05 step 1 EXIT 128 fetch done
+01:42:13 step 2 RUN asks seen/open/lens and lane_wake claim
+01:42:32 step 2 EXIT 0 asks seen/open lens=growth
+01:42:32 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0141 --side ravi --claim
+01:42:43 step 3 EXIT 3 lane_wake done
+01:42:56 step 4 RUN census lifecycle + fetch retry
+01:42:58 step 4 EXIT 0 census+fetch done
+01:42:58 DECIDE picked none mint fault: lane_wake exit3, no reviews owed
+01:43:30 step 5 RUN write TLDR 20261219-0141.md
+01:43:30 step 5 EXIT 0 TLDR written
+01:43:30 step 6 RUN python3 plans/context/jobcommit.py TLDR-0141 Context wakeup picked none --files plans/hq/lane_wakeup/Context/20261219-0141.md plans/hq/lane_wakeup/Context/20261219-0141.session.log --author ravi
+01:43:44 step 6 EXIT 0 jobcommit done

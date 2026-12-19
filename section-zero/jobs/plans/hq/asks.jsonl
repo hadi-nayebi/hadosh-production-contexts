@@ -7294,3 +7294,10 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-19T06:44:02Z"}
 {"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T06:44:32Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-19T06:44:33Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T06:44:40Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "truth", "ts": "2026-12-19T06:44:41Z"}
+{"ev": "add", "id": "A-1139", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main cite post-delivery r-note for U6v15 01:30 U7v14 01:37 U6v16 01:41 sprint/dashboard decisions", "evidence": "chat assistant replies 01:30/01:37/01:41 no noema citation; r-2404..r-2412 sent unnamed in chat; n-3066..n-3068 answered r-2406/r-2410; demand226 ready0/0 stars55 queue4", "concept": "C266", "ts": "2026-12-19T06:45:14Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T06:45:49Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T06:45:50Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T06:45:54Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T06:45:54Z"}
