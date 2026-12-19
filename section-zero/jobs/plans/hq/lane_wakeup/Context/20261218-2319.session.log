@@ -1,0 +1,9 @@
+session_id: ctx-worker-2319-1797653987
+23:19:53 step 1 RUN git fetch fresh muse/sz-jobs + asks seen/open/lens
+23:19:59 step 1 EXIT 0 fetch+asks done
+23:20:11 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2319 --side ravi --claim
+23:20:53 step 2 EXIT 0 picker done
+23:21:09 step 3 RUN grep lifecycle counts + asks add MINT
+23:21:10 step 3 EXIT 0 counts+ask
+23:21:24 step 4 RUN jobcommit TLDR-2319
+23:21:25 step 4 EXIT 0 jobcommit queued

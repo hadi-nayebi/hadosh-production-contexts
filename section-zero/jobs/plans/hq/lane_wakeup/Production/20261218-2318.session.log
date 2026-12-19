@@ -1,0 +1,33 @@
+session_id: prod-worker-20261218-2318-a1
+23:18:35 23:18:21 step 0 DECIDE stamp 20261218-2318, read OPS-LANE-WAKEUP v15 fresh type
+23:18:42 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%H %ci %s' FETCH_HEAD
+23:18:42 step 1 RUN cat plans/hq/lane_wakeup/Production/20261218-2315.md; echo ---RESP---; cat plans/hq/lane_wakeup/Production/20261218-2315-resp.md
+23:18:42 step 1 EXIT 0 [WAKEUP · Production · MINIMAL] 2315
+23:19:00 step 2 EXIT 0 4beaf82c78a9fba221205e971a2862d6d02f3c86 2026-12-19 04:17:42 +0000 batch 23:17:24: 5 jobs (+224 -0 lines, 13 files)
+23:19:10 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; echo EXIT_SEEN:$?; python3 plans/hq/asks.py open --job sz-prod-lane-tldr | head -c 4000; echo; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+23:19:12 step 3 EXIT 0 seen
+23:19:22 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod2318-asks.txt; wc -l ~/workspace/scratch/prod2318-asks.txt; grep -c REPEATED ~/workspace/scratch/prod2318-asks.txt; head -1 ~/workspace/scratch/prod2318-asks.txt | cut -c1-120; tail -1 ~/workspace/scratch/prod2318-asks.txt | cut -c1-200; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+23:19:24 step 4 EXIT 0 191 /home/hatch/workspace/scratch/prod2318-asks.txt
+23:19:28 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2318 --side ravi --run-kind production --claim; echo LANE_EXIT:$?
+23:19:58 step 5 EXIT 0 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+23:20:04 step 6 RUN ls plans/core/jobs/ | grep -i demand; grep -rl CLAIMABLE plans/job_instances/*.md 2>/dev/null | head; python3 - <<'PY'
+import glob,re,collections
+c=collections.Counter()
+for f in glob.glob('plans/job_instances/*.md'):
+    t=open(f,errors='ignore').read(2000)
+    m=re.search(r'^lifecycle: (\S+)',t,re.M)
+    if m: c[m.group(1)]+=1
+print(dict(c))
+PY
+23:20:05 step 6 EXIT 0 demand_stat.py
+23:20:22 step 7 RUN python3 plans/core/jobs/demand_stat.py 2>&1 | head -40; ls plans/job_instances | head; ls plans/job_instances | wc -l
+23:20:47 step 7 EXIT 0 🎯 100 PDF jobs: 226/100 minted (101 pairs + 24 one-sided)
+23:20:51 step 8 RUN for u in 06 07 08; do echo ==U$u; ls -lt ~/workspace/your_files/section-zero-pdfs-ravi/unit-$u/ 2>/dev/null | head -6; cat ~/workspace/your_files/section-zero-pdfs-ravi/unit-$u/STATUS.json 2>/dev/null | head -c 600; echo; done; date '+%H:%M:%S'
+23:20:51 step 8 EXIT 0 ==U06
+23:20:57 step 9 RUN head -40 ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v5-score-pass1.md; ls -lt ~/workspace/your_files/section-zero-pdfs-ravi/unit-08/*.pdf 2>/dev/null | head -3
+23:20:57 step 9 EXIT 0 SCORE: 81
+23:21:17 DECIDE production caught up (ready0 running0 waiting0 both sides, lane_wake exit3): no MINT ask, capacity to graduation/direct PDF per A-1007
+23:21:37 step 10 RUN head -60 plans/AGENTS.md; wc -c plans/hq/lane_wakeup/Production/20261218-2318.md
+23:21:37 step 10 EXIT 0 Load first: plans/CONTEXT_HUB.md (the one shared map: where every branch, lane, beat file and source lives — https://github.com/hadi-nayebi/hadosh-production-co
+23:21:47 step 11 RUN git status --porcelain -- plans/hq/asks.jsonl; python3 plans/context/jobcommit.py TLDR-P2318 'Production wakeup 2318 picked none caught up U7 v5 scored 81' --files plans/hq/lane_wakeup/Production/20261218-2318.md plans/hq/lane_wakeup/Production/20261218-2318.session.log --author ravi
+23:21:50 step 11 EXIT 0 2026-12-18 23:21:50 QUEUED TLDR-P2318 catalog/done (rowless): Production wakeup 2318 picked none caught up U7 v5 scored 81 (2 files, depth 3)

@@ -1,0 +1,15 @@
+session_id: ctx-worker-2320-1797654121
+23:22:09 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+23:22:12 step 1 EXIT 0 
+23:22:12 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+23:22:13 step 2 EXIT 0 seen 
+23:22:13 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+23:22:14 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+23:22:14 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+23:22:15 step 4 EXIT 0 allocation 
+23:22:27 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2320 --side ravi --claim
+23:23:01 step 5 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+23:23:08 step 6 RUN lifecycle census python
+23:23:09 step 6 EXIT 0 census done
+23:23:45 step 7 RUN python3 plans/context/jobcommit.py TLDR-2320 Context-2320-wakeup --files plans/hq/lane_wakeup/Context/20261218-2320.md plans/hq/lane_wakeup/Context/20261218-2320.session.log --author ravi
+23:24:01 step 7 EXIT 0 jobcommit TLDR-2320 queued
