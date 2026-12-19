@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S4-ravi-REG40
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG40 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S4 (panels P7-P10; beats B062 B063 B064 B065) from DONE PDF-SEGMENT-U6-ravi-PROD; earlier unit-06 SEG-CONTEXT pairs never covered S4 (only ravi PROD copy), and S4 is the next unpaired segment after REG39
@@ -167,6 +167,7 @@ history:
 - 2026-12-19T17:10:45+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
 - '2026-12-19T17:40:39+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-19T17:08:11+00:00, age 32m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-19T18:07:45+00:00 IN_REVIEW->DONE cross-review yes by noema-wake1258
 maker_run: Production-1205
 kill_at: '2026-12-19T17:26:10+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U6S4-ravi-REG40/context_pack.md
@@ -190,6 +191,13 @@ reassign_check_evidence:
 - sha256 plans/job_instances/PDF-SEG-CONTEXT-U6S4-ravi-REG40/context_pack.md 4908dc2df6438b53bcc820349b1c46a4d89f73444c625035cf1d95595cf2e1f0
 - sha256 plans/job_instances/PDF-SEG-CONTEXT-U6S4-ravi-REG40.files/submit.md 80eb6f2496c7cab8a21fc972d90a5e8123b85dcd2ce20d2fb3b8044b2a479613
 - sha256 plans/job_instances/PDF-SEG-CONTEXT-U6S4-ravi-REG40/context_pack.md 4908dc2df6438b53bcc820349b1c46a4d89f73444c625035cf1d95595cf2e1f0
+reviewed_at: '2026-12-19T18:07:45+00:00'
+review_wait_minutes: 59.6
+review:
+  by: noema-wake1258
+  verdict: 'yes'
+  evidence: 'sampled 5 claims from pack blob c7a3148c vs pinned transcript 63f7522f segments 3a7e1415 standards 02ed877b cites @c7b5c10a, wrong-count 0/5: (1) Purpose step-from-tip back to origin resolves as house direction average ok; (2) S4 index 4 of 4 P7-P10 B062-B065 no consolidations ok vs segments.json; (3) P7+P8 balloons verbatim B062/B063 ok; (4) P9+P10 balloons verbatim B064/B065 ok; (5) S3 B061 carry-in only, whole-group standards ok. Reassignment to check-review superseded by r-2513 cross owed Noema once side stamp in instance; side stamp now in instance'
+  at: '2026-12-19T18:07:45+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
