@@ -1,0 +1,20 @@
+session_id: prod-worker-20261219-0242-1797666137
+02:42:17 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+02:42:18 step 1 EXIT 0 fetch done
+02:42:18 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+02:42:19 step 2 EXIT 0 seen 
+02:42:19 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+02:42:19 step 3 EXIT 0 192 lines
+02:42:19 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+02:42:19 step 4 EXIT 0 allocation 
+02:42:27 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0242 --side ravi --run-kind production --claim
+02:42:33 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=4 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+02:42:45 step 6 RUN census production instances + submitted owed review scan
+02:42:47 step 6 EXIT 0 {'DONE': 267, 'REJECTED': 5, 'INVALIDATED': 11, 'HELD': 37, 'CANCELLED': 5} submitted/in_review [] all SUBMITTED 0 [] 
+02:42:55 step 7 RUN verify 0238 resp, held_on census, U8 STATUS, fresh head, resp-debt files
+02:43:19 DECIDE find ~/workspace killed slow; targeted paths only
+02:43:41 DECIDE picked none exit3; production caught up HELD37 C173 calibration, no MINT ask; lens allocation already A-1007
+02:43:41 step 8 RUN write TLDR plans/hq/lane_wakeup/Production/20261219-0242.md
+02:43:41 step 8 EXIT 0 TLDR written
+02:43:41 step 9 RUN python3 plans/context/jobcommit.py TLDR-P0242 "Production wakeup 0242 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-0242.md plans/hq/lane_wakeup/Production/20261219-0242.session.log --author ravi
+02:43:42 step 9 EXIT 0 2026-12-19 02:43:42 QUEUED TLDR-P0242 catalog/done (rowless): Production wakeup 0242 picked none caught up (2 files, depth 3) 
