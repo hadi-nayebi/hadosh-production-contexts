@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "CLAIM-Context-0830",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U13S7P15-ravi-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-PANEL-IMAGE-U13S7P15-ravi-R by Context-0830 before work",
+  "enqueued_at": 1797687065.2069826
+ },
+ {
+  "job_id": "TLDR-B0828",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0828.md",
+   "hq/lane_wakeup/TestB/20261219-0828.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0828 picked none critique race REG31",
+  "enqueued_at": 1797687069.1917057
+ },
+ {
+  "job_id": "TLDR-0829",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0828-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0828-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0828 blocked",
+  "enqueued_at": 1797687097.21194
+ },
+ {
+  "job_id": "SWEEP-0832",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-0829__context__0829.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

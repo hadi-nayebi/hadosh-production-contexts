@@ -8439,3 +8439,8 @@
 {"ev": "add", "id": "A-1319", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint Context/ravi claimable work: lane_wake exit 4 at 0827, no ravi CLAIMABLE, lane starved while ravi REG17+REG29+REG30 IN_REVIEW await noema cross-review and noema REG30 SUBMITTED awaits noema side stamp", "evidence": "Context 0827 lane_wake exit 4 NONE claimable SKIPPED 4; census CLAIMABLE 0, IN_REVIEW 3 ravi, SUBMITTED 1 noema, PENDING 1 pass2, fresh fetch ceb8f84108", "concept": "C149", "ts": "2026-12-19T13:28:34Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T13:29:02Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T13:29:02Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T13:30:49Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T13:30:49Z"}
+{"ev": "add", "id": "A-1320", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint/approve ravi-side TestB-claimable work: 0828 exit5 critique-only, CLAIMABLE 0, REG31 pair PENDING pass2 owed Noema, REG30 pair IN_REVIEW awaiting cross-review", "evidence": "TestB 0828 lane_wake exit5 CRITIQUE REG31 pass1 already recorded ravi-mint0824 13:29:47Z, scan IN_REVIEW2 PENDING2 CLAIMABLE0, fresh head b331946889c5; repeats A-37/A-1318", "concept": "C149", "ts": "2026-12-19T13:30:53Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T13:31:29Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T13:31:29Z"}

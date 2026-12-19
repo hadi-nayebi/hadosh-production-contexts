@@ -1,0 +1,21 @@
+session_id: testb-worker-20261219-0828-36385edd
+08:28:58 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:29:02 step 1 EXIT 0 fresh fetch done
+08:29:02 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+08:29:02 step 2 EXIT 0 asks seen/open/lens printed
+08:29:37 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0828 --side ravi --claim
+08:29:43 step 3 EXIT 5 critique job offered, no claimable
+08:29:51 DECIDE exit5 critique job offered, do pass1 instead of idle picked-none
+08:29:51 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-CONTEXT-U9S4-noema-REG31
+08:29:51 step 4 EXIT 0 audit printed
+08:30:04 step 5 RUN grep lifecycle/source partner ravi REG31 + depends DONE + fresh head
+08:30:04 step 5 EXIT 0 partner/depends/sources checked
+08:30:15 step 6 RUN python3 plans/core/jobs/jobs.py critique PDF-SEG-CONTEXT-U9S4-noema-REG31 --pass 1 --by TestB --side ravi --verdict clean --note ...
+08:30:15 step 6 EXIT 1 pass1 refused already recorded by ravi-mint0824
+08:30:40 step 7 RUN scan lifecycles CLAIMABLE/SUBMITTED/IN_REVIEW/PENDING test ravi/noema
+08:30:40 step 7 EXIT 0 scan printed
+08:30:40 DECIDE critique pass1 already recorded by ravi-mint0824 13:29:47Z, pass2 owed noema; report picked none exit5 critique race
+08:30:53 step 8 RUN asks.py add MINT C149
+08:30:53 step 8 EXIT 0 ask added
+08:31:08 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0828 ... --files TLDR session asks.jsonl --author ravi
+08:31:09 step 9 EXIT 0 jobcommit queued/landed as printed
