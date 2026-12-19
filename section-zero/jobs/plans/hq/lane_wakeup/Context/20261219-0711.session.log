@@ -1,0 +1,16 @@
+session_id: ctx-worker-dc3c8e8623cc
+07:11:45 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:11:46 step 1 EXIT 0 fresh fetch muse/sz-jobs
+07:11:46 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+07:11:46 step 2 EXIT 0 seen 
+07:11:46 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+07:11:47 step 3 EXIT 0 160 lines
+07:11:47 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+07:11:47 step 4 EXIT 0 truth 
+07:11:52 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0711 --side ravi --claim
+07:11:59 step 5 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED PDF-PANEL-IMAGE-U6S2P3-ravi-REG15: own-side SUBMITTED: its single review must be the other side's cross-review (a lane stamp would close it to DONE with no star) SKIPPED PDF-PANEL-I
+07:12:04 step 6 RUN grep lifecycle/claimed_by for 4 SKIPPED instances
+07:12:04 step 6 EXIT 0 lifecycles read
+07:12:04 DECIDE picked none exit4, reuse A-1279 mint ask, no duplicate ask, lens truth
+07:12:22 step 7 RUN python3 plans/context/jobcommit.py TLDR-0711 "Context 0711 picked none exit4" --files plans/hq/lane_wakeup/Context/20261219-0711.md plans/hq/lane_wakeup/Context/20261219-0711.session.log --author ravi
+07:12:23 step 7 EXIT 0 queued TLDR-0711

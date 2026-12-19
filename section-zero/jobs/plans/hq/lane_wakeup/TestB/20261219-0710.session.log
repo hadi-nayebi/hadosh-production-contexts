@@ -1,0 +1,27 @@
+session_id: TestB-0710-1797682247-4046
+07:10:52 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:10:55 step 1 EXIT 0 fetch done see stdout
+07:10:59 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+07:10:59 step 2 EXIT 0 read type file
+07:11:04 step 3 RUN ls -t plans/hq/lane_wakeup/TestB/ | head -20
+07:11:05 step 3 EXIT 0 listed previous wakes
+07:11:09 step 4 RUN cat plans/hq/lane_wakeup/TestB/20261219-0707.md; ls plans/hq/lane_wakeup/TestB/20261219-0704*
+07:11:09 step 4 EXIT 0 prev wake read; 0704 resp missing if not listed
+07:11:13 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0710 --side ravi --claim
+07:11:17 step 5 EXIT 4 lane_wake output in scratch/testb-0710-lane_wake.txt
+07:11:23 step 6 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+07:11:24 step 6 EXIT 0 asks seen/open/lens captured
+07:11:28 step 7 RUN scan plans/job_instances lifecycle counts + PENDING/SUBMITTED/IN_REVIEW ids
+07:11:28 step 7 EXIT 0 queue scan done
+07:11:34 step 8 RUN git status --short plans/hq/lane_wakeup/TestB plans/hq/asks.jsonl; ls plans/hq/lane_wakeup/TestB/*-resp.md | tail
+07:11:34 step 8 EXIT 0 status checked
+07:11:40 step 9 RUN python3 plans/hq/asks.py add --help
+07:11:40 step 9 EXIT 0 add help read
+07:11:44 step 10 RUN asks.py add MINT pass2/review stamps TestB 0710
+07:11:45 step 10 EXIT 0 ask added see stdout
+07:11:59 DECIDE picked none exit4; route pass2/review stamps via actions + A-1282, no hand claim
+07:11:59 step 11 RUN write plans/hq/lane_wakeup/TestB/20261219-0710.md TLDR
+07:11:59 step 11 EXIT 0 TLDR written
+07:12:04 step 12 RUN fix stamps own1 wall2; grep bound lines TLDR
+07:12:04 step 12 EXIT 0 bound lines present, stamps corrected
+07:12:13 step 13 RUN python3 plans/context/jobcommit.py TLDR-B0710 TestB-0710-picked-none --files plans/hq/lane_wakeup/TestB/20261219-0710.md plans/hq/lane_wakeup/TestB/20261219-0710.session.log plans/hq/asks.jsonl --author ravi
