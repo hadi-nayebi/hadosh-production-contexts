@@ -103,8 +103,29 @@ def _strict_eq(x, y):
     return x == y
 
 
+
+# Round-12: confusable skeleton — Cyrillic/Greek lookalikes fold to Latin
+# before marker/kind/node comparisons (homoglyph NOT/DRАFT/TАRGET evaded).
+_SKELETON = str.maketrans({
+    "\u0410": "A", "\u0412": "B", "\u0415": "E", "\u041a": "K",
+    "\u041c": "M", "\u041d": "H", "\u041e": "O", "\u0420": "P",
+    "\u0421": "C", "\u0422": "T", "\u0425": "X", "\u0430": "a",
+    "\u0435": "e", "\u043e": "o", "\u0440": "p", "\u0441": "c",
+    "\u0445": "x", "\u0443": "y", "\u0391": "A", "\u0392": "B",
+    "\u0395": "E", "\u0397": "H", "\u0399": "I", "\u039a": "K",
+    "\u039c": "M", "\u039d": "N", "\u039f": "O", "\u03a1": "P",
+    "\u03a4": "T", "\u03a7": "X", "\u03bf": "o", "\u03c1": "p",
+    "\u03c5": "u", "\u03c7": "x"})
+
+def _fold(s):
+    return s.translate(_SKELETON).casefold()
+
+
 def _stub(v):
     # Deep stub: {"node": {"x": None}} carries nothing, same as [{}].
+    # Round-12: ZW-only strings are stubs too (format chars strip first).
+    if isinstance(v, str):
+        v = "".join(c for c in v if __import__("unicodedata").category(c) != "Cf")
     if v is None or (isinstance(v, str) and not v.strip()):
         return True
     if isinstance(v, dict):
@@ -196,11 +217,18 @@ def check(plans, lo, hi):
         ca = va.get("carry_out", [])
         cb = vb.get("carry_in", [])
         try:
-            nodes = [x.get("node") for x in ca if isinstance(x, dict) and "node" in x] \
+            nodes = [_fold(x["node"]) for x in ca
+                     if isinstance(x, dict) and isinstance(x.get("node"), str)] \
                 if isinstance(ca, list) else []
+            # Round-12: carry entry shape — non-empty string node and a
+            # present non-stub state; extra keys must not rescue a stub.
+            def _entry_bad(x):
+                return (not isinstance(x, dict) or _stub(x)
+                        or not isinstance(x.get("node"), str) or _stub(x["node"])
+                        or "state" not in x or _stub(x["state"]))
             carry_bad = (not isinstance(ca, list) or not isinstance(cb, list)
                 or not _strict_eq(ca, cb)
-                or any(not isinstance(x, dict) or _stub(x) for x in ca)
+                or any(_entry_bad(x) for x in ca)
                 or len({json.dumps(x, sort_keys=True, default=str) for x in ca}) != len(ca)
                 or len({json.dumps(x, sort_keys=True, default=str) for x in nodes}) != len(nodes))
         except RecursionError:
@@ -387,6 +415,24 @@ def selftest():
         _write_unit(root, 1, ["B009"], {"carry_out": c, "seam_owner": so})
         _write_unit(root, 2, ["B010"], {"carry_in": c, "seam_owner": so})
     run("planted H4 deep carry no traceback", carry_deep, ["H4"])
+    def carry_no_node(root):
+        so = [{"beat": "B009", "owner": "unit-01"}]
+        c = [{"state": "gold"}]
+        _write_unit(root, 1, ["B009"], {"carry_out": c, "seam_owner": so})
+        _write_unit(root, 2, ["B010"], {"carry_in": c, "seam_owner": so})
+    run("planted H4 carry entry no node (round-12)", carry_no_node, ["H4"])
+    def carry_null_state_extra(root):
+        so = [{"beat": "B009", "owner": "unit-01"}]
+        c = [{"node": "tray", "state": None, "extra": "x"}]
+        _write_unit(root, 1, ["B009"], {"carry_out": c, "seam_owner": so})
+        _write_unit(root, 2, ["B010"], {"carry_in": c, "seam_owner": so})
+    run("planted H4 carry null state + extra (round-12)", carry_null_state_extra, ["H4"])
+    def carry_homoglyph_dup(root):
+        so = [{"beat": "B009", "owner": "unit-01"}]
+        c = [{"node": "tray", "state": "gold"}, {"node": "tr\u0430y", "state": "dim"}]
+        _write_unit(root, 1, ["B009"], {"carry_out": c, "seam_owner": so})
+        _write_unit(root, 2, ["B010"], {"carry_in": c, "seam_owner": so})
+    run("planted H4 carry homoglyph dup node (round-12)", carry_homoglyph_dup, ["H4"])
 
     failed = 0
     for name, ok, got, want in cases:

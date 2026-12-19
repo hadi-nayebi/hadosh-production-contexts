@@ -94,12 +94,27 @@ _NEG_LOCKED = re.compile(
 _DRAFT_MARKER = re.compile(
     r"\bDRAFT\b|\bSUPERSEDED\b|\bPREVIOUSLY\b|\bWAS\s+LOCKED\b"
     r"|\bLOCK\s+REMOVED\b|\bLOCKED\s*:\s*NO\b|\bNOW\s+(?:A\s+)?(?:DRAFT|OPEN)\b"
-    r"|\bNOT\W{0,3}LOCKED\b", re.I)
+    r"|\bNOT\W{0,4}(?:YET\W{0,4})?LOCKED\b", re.I)
 
+
+
+# Round-12: confusable skeleton — Cyrillic/Greek lookalikes fold to Latin
+# before marker/kind/node comparisons (homoglyph NOT/DRАFT/TАRGET evaded).
+_SKELETON = str.maketrans({
+    "\u0410": "A", "\u0412": "B", "\u0415": "E", "\u041a": "K",
+    "\u041c": "M", "\u041d": "H", "\u041e": "O", "\u0420": "P",
+    "\u0421": "C", "\u0422": "T", "\u0425": "X", "\u0430": "a",
+    "\u0435": "e", "\u043e": "o", "\u0440": "p", "\u0441": "c",
+    "\u0445": "x", "\u0443": "y", "\u0391": "A", "\u0392": "B",
+    "\u0395": "E", "\u0397": "H", "\u0399": "I", "\u039a": "K",
+    "\u039c": "M", "\u039d": "N", "\u039f": "O", "\u03a1": "P",
+    "\u03a4": "T", "\u03a7": "X", "\u03bf": "o", "\u03c1": "p",
+    "\u03c5": "u", "\u03c7": "x"})
 
 _QUALIFIER = re.compile(
     r"\bPENDING\b|\bALMOST\b|\bNEARLY\b|\bREOPENED\b|\bDO NOT USE\b"
-    r"|LOCKED\s*\?|\bIS IT LOCKED\b", re.I)
+    r"|LOCKED\s*\?|\bIS IT LOCKED\b|\bNOT FINAL\b|\bAWAITING\b"
+    r"|\bUNAPPROVED\b|\bPROVISIONAL\b|\bTENTATIVE\b|\bFOR REVIEW\b", re.I)
 
 
 def _affirms_locked(text):
@@ -110,12 +125,19 @@ def _affirms_locked(text):
     # (first 20 lines) for markers, require the affirming line to be a
     # header/status line (starts with # or status:), and require a
     # non-empty body after it.
-    text = re.sub(r'[\u200b\u200c\u200d\u2060\ufeff]', '', text)  # round-11: ZW-split keywords evaded markers; BOM broke legit headers
+    # round-11/12: strip format chars, fold confusables, normalise curly
+    # apostrophe — ZW/homoglyph/typographic keyword forms evaded markers.
+    text = "".join(c for c in text if __import__("unicodedata").category(c) != "Cf")
+    text = text.translate(_SKELETON).replace("\u2019", "'")
     lines = text.splitlines()
     head = "\n".join(lines[:20])
-    first3 = "\n".join([x for x in lines if x.strip()][:3])
-    if _NEG_LOCKED.search(head) or _DRAFT_MARKER.search(head) \
-            or _QUALIFIER.search(first3):
+    # Round-12: qualifier scans the same head block as other markers (was
+    # first-3), and header/status lines anywhere are scanned (a reopen note
+    # after 20 filler lines evaded the head bound).
+    headers = "\n".join(x for x in lines if re.match(r"\s*(#|status\s*:)", x, re.I))
+    scan = head + "\n" + headers
+    if _NEG_LOCKED.search(scan) or _DRAFT_MARKER.search(scan) \
+            or _QUALIFIER.search(scan):
         return False
     for i, line in enumerate(lines):
         if line.strip():
@@ -123,7 +145,7 @@ def _affirms_locked(text):
                 return False
             if not re.search(r"(?<![-\w])LOCKED(?![-\w])", line, re.I):
                 return False
-            return any(x.strip() for x in lines[i + 1:])
+            return any(re.search(r"[A-Za-z]{2,}", x) for x in lines[i + 1:])  # round-12: body of only '---' passed
     return False
 
 
@@ -138,8 +160,11 @@ def locked_transcript(plans, n):
             # Canonical name is not proof: first line must affirm LOCKED.
             if _affirms_locked(text):
                 return canonical, True
+            # Round-12 major: canonical present but failing must not fall
+            # through to a stale LOCKED-headed alternate in the same dir.
+            return None, False
         except OSError:
-            pass
+            return None, False
     for path in sorted(glob.glob(os.path.join(d, "TRANSCRIPT*.md"))):
         if not os.path.isfile(path):
             continue
@@ -171,7 +196,7 @@ def check(plans, lo, hi):
                         or not isinstance(beats, list) or not beats
                         or any(not isinstance(b, dict)
                                or not isinstance(b.get("id"), str)
-                               or b["id"] != b["id"].strip() or not b["id"] for b in beats)
+                               or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", b["id"]) for b in beats)  # round-12: homoglyph/ZW beat ids
                         or len({b["id"] for b in beats
                                 if isinstance(b, dict)}) != len(beats)):
                     raise ValueError("unit.id=%r beats-shape=%s"
@@ -393,6 +418,22 @@ def selftest():
                                          '"schema": "compartments/3", "junk": 1' + "0" * 400)
         open(path, "w").write(data)
     run("planted C2 huge int 10^400 (round-11)", huge_int, ["C2"])
+    def canonical_negated_stale_alt(r):
+        _plant(r, 1)
+        d = os.path.join(r, "context", "units", "unit-01")
+        open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "w").write("# NOT LOCKED draft\nwords\n")
+        open(os.path.join(d, "TRANSCRIPT_v1.md"), "w").write("# LOCKED\nwords\n")
+    run("planted C3 canonical negated, stale alt (round-12)", canonical_negated_stale_alt, ["C3"])
+    def homoglyph_not_locked(r):
+        _plant(r, 1)
+        d = os.path.join(r, "context", "units", "unit-01")
+        open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "w").write("# LOCKED\n# N\u041eT LOCKED\nwords\n")
+    run("planted C3 homoglyph NOT LOCKED (round-12)", homoglyph_not_locked, ["C3"])
+    def qualifier_line5(r):
+        _plant(r, 1)
+        d = os.path.join(r, "context", "units", "unit-01")
+        open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "w").write("# LOCKED\na\nb\nc\n# pending approval\nwords\n")
+    run("planted C3 qualifier line 5 (round-12)", qualifier_line5, ["C3"])
     run("planted C1+C3 both missing",
         lambda r: _plant(r, 1, compartment=False, transcript=None), ["C1", "C3"])
 

@@ -1,0 +1,7 @@
+session_id: worker-execute-20261219-0031-514cac4d
+RUN gh head muse/sz-jobs exit 0 head 514cac4d0f19a38619612c8163fee8adc45e3454 quota 4995/5000
+RUN compare vs 0028 head exit 0 same head zero commits zero job_instances changes
+RUN tree+blobs OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16 lanes.noema Execute=builder sync-set 5/5 exit 0
+RUN resp-debt Execute debt 123 oldest 20261216-0341-xreview-noema exec tail 0022 exit 0
+DECIDE picked none: head frozen, demand complete n-3061/r-2388, no minted lane instance; claim nothing, mint nothing
+DECIDE prepare locally only queued TLDR-0031 for main batcher per batcher rule; no remote write, no approval card

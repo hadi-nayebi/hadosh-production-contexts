@@ -90,11 +90,34 @@ def _finite(v):
     return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
 
 
+
+# Round-12: confusable skeleton — Cyrillic/Greek lookalikes fold to Latin
+# before marker/kind/node comparisons (homoglyph NOT/DRАFT/TАRGET evaded).
+_SKELETON = str.maketrans({
+    "\u0410": "A", "\u0412": "B", "\u0415": "E", "\u041a": "K",
+    "\u041c": "M", "\u041d": "H", "\u041e": "O", "\u0420": "P",
+    "\u0421": "C", "\u0422": "T", "\u0425": "X", "\u0430": "a",
+    "\u0435": "e", "\u043e": "o", "\u0440": "p", "\u0441": "c",
+    "\u0445": "x", "\u0443": "y", "\u0391": "A", "\u0392": "B",
+    "\u0395": "E", "\u0397": "H", "\u0399": "I", "\u039a": "K",
+    "\u039c": "M", "\u039d": "N", "\u039f": "O", "\u03a1": "P",
+    "\u03a4": "T", "\u03a7": "X", "\u03bf": "o", "\u03c1": "p",
+    "\u03c5": "u", "\u03c7": "x"})
+
+def _kind_norm(kind):
+    # Round-12: NFKC + format/combining strip + confusable fold, so
+    # fullwidth/homoglyph/soft-hyphen/combining TARGET forms still count.
+    import unicodedata
+    k = unicodedata.normalize("NFKD", kind.strip())
+    k = "".join(c for c in k if unicodedata.category(c) not in ("Cf", "Mn", "Me"))
+    return k.translate(_SKELETON).upper()
+
+
 def pulses(obj):
     """Yield every TARGET pulse dict under obj."""
     if isinstance(obj, dict):
         kind = obj.get("kind")
-        if isinstance(kind, str) and re.sub(r"[\u200b\u200c\u200d\u2060\ufeff]", "", kind.strip()).upper().startswith("TARGET"):
+        if isinstance(kind, str) and _kind_norm(kind).startswith("TARGET"):
             yield obj
         for v in obj.values():
             yield from pulses(v)
@@ -124,11 +147,22 @@ def check(plans, lo, hi, tol):
                              "expected": "strict JSON, no duplicate keys"})
             continue
         counts[uid] = 0
+        # Round-12: a TARGET pulse outside any beat is invisible to the
+        # beat-scoped scan; any such pulse is itself a finding (T13).
+        if isinstance(unit, dict):
+            outside = {k: v for k, v in unit.items() if k != "beats"}
+            for p in pulses(outside):
+                counts[uid] += 1
+                findings.append({"unit": uid, "beat": None, "word": p.get("word"),
+                                 "at": p.get("at"),
+                                 "check": "T13 pulse-outside-beat",
+                                 "value": "TARGET pulse not under any beat",
+                                 "expected": "pulses live under their beat"})
         beats = unit.get("beats") if isinstance(unit, dict) else None
         if (not isinstance(unit, dict) or unit.get("id") != uid
                 or not isinstance(beats, list) or not beats
                 or any(not isinstance(b, dict) or not isinstance(b.get("id"), str)
-                       or not b["id"].strip() for b in beats)
+                       or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", b["id"]) for b in beats)  # round-12: trailing-space/homoglyph beat id
                 or len({b["id"] for b in beats}) != len(beats)):
             findings.append({"unit": uid, "check": "T9 unit-shape-bad",
                              "value": "unit.id/beats malformed",
@@ -163,12 +197,12 @@ def check(plans, lo, hi, tol):
                                          "value": "words.items ids not unique",
                                          "expected": "unique word ids per beat"})
                         continue
-                    if not _finite(p.get("at")) or p["at"] < 0:
+                    if not _finite(p.get("at")) or p["at"] < 0 or p["at"] > 3600:  # round-12: absurd-time cap
                         findings.append({**base, "check": "T4 at-not-numeric",
                                          "value": p.get("at"),
                                          "expected": "numeric beat-local at"})
                         continue
-                    if not _finite(lead) or lead < 0:
+                    if not _finite(lead) or lead < 0 or lead > 3600:
                         findings.append({**base, "check": "T5 lead-missing",
                                          "value": lead, "expected": "audio.lead_s present"})
                         continue
@@ -188,7 +222,7 @@ def check(plans, lo, hi, tol):
                                          "value": p.get("word"),
                                          "expected": "word id in beat audio.words.items"})
                         continue
-                    if not _finite(w.get("t0")) or w["t0"] < 0:
+                    if not _finite(w.get("t0")) or w["t0"] < 0 or w["t0"] > 3600:
                         findings.append({**base, "check": "T7 word-t0-invalid",
                                          "value": w.get("t0"),
                                          "expected": "finite numeric word t0"})
@@ -337,6 +371,24 @@ def selftest():
                  {"kind": "TARGET", "at": 0.72, "word": "B001.5.w01"}}]}}
         _write_unit(r, 1, [b])
     run("good beat id with dot passes T11", beat_id_dot, [])
+    def homoglyph_kind(r):
+        _write_unit(r, 1, [_beat(0.57, {"kind": "T\u0410RGET", "at": 0.15,
+                                        "word": "B001.w01"})])
+    run("planted T1+T2 homoglyph kind (round-12)", homoglyph_kind, ["T1", "T2"])
+    def pulse_outside_beat(r):
+        _write_unit(r, 1, [_beat(0.57, {"kind": "TARGET", "at": 0.72,
+                                        "word": "B001.w01"})])
+        p = os.path.join(r, "context", "compartments", "unit-01.json")
+        doc = json.load(open(p))
+        doc["unit"]["visual"] = {"layers": [{"pulse":
+            {"kind": "TARGET", "at": 0.15, "word": "B001.w01"}}]}
+        json.dump(doc, open(p, "w"))
+    run("planted T13 pulse outside beat (round-12)", pulse_outside_beat, ["T13"])
+    def absurd_time(r):
+        b = _beat(1e308, {"kind": "TARGET", "at": 1e308, "word": "B001.w01"})
+        b["audio"]["words"]["items"][0]["t0"] = 0
+        _write_unit(r, 1, [b])
+    run("planted T4 absurd at/lead (round-12)", absurd_time, ["T4"])
     failed = 0
     for name, ok, got, want in cases:
         print("%s %s (got %s, want %s)" % ("PASS" if ok else "FAIL", name, got, want))

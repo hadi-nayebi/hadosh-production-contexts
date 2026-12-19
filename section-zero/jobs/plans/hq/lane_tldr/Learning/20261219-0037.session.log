@@ -1,0 +1,7 @@
+session_id: learning-0037-worker-272c45d2
+RUN sync exit 0 (head 272c45d2fdac6bc852b0291c40be4034d205ba2a, quota 4941/5000, compare since 34da62e1 ahead 163 changed-list capped 300, OPS-LANE-TLDR v12, OPS-LANE-RESPOND v16, lanes.noema.yaml v1 Learning=condenser, tree 54749 paths truncated=False, learning wakes 124 resps 78 unclosed 46 latest landed 0027, condenser_named [])
+RUN audit exit 0 (r-2391/r-2392 unanswered after n-3063 answered r-2390, r-2385..2392 distinct 8/8, closure_gate 3/3 unclosed 29->46 wakes +17 resps +0, PIPELINE claimable 0 generated 21:01Z stale 516 min)
+DECIDE picked none: no CLAIMABLE side:noema condenser instance; never mint, never side:ravi
+DECIDE bounded audit unit: resp-debt mechanism at scale + duplicate-note recurrence check + blind-vs-non-maker calibration lesson condensed
+DECIDE commit queued TLDR-0037 for main batcher per BATCHER RULE; no remote write attempted
+SKIP lane_wake.py --claim: full-tree census condenser [] proves picker would return none; claim nothing
