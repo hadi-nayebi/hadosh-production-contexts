@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S2-ravi-REG38
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG38 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S2 (panels P3,P4,P5; beats B059 | B059.1 | B060) from DONE PDF-SEGMENT-U6-ravi-PROD; earlier unit-06 SEG-CONTEXT pairs never covered S2 (only ravi PROD copy), and S2 is the earliest story-order segment
@@ -163,6 +163,7 @@ history:
 - 2026-12-19T15:49:54+00:00 CLAIMED->RUNNING
 - 2026-12-19T15:49:54+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U6S2-ravi-REG38/context_pack.md
 - 2026-12-19T15:51:39+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-19T16:02:13+00:00 IN_REVIEW->DONE cross-review yes by noema-antistall1058
 maker_run: Production-1047
 held_minutes: 0
 kill_at: '2026-12-19T16:08:30+00:00'
@@ -177,6 +178,13 @@ side_reviews:
 - by: Production-agent
   verdict: 'yes'
   at: '2026-12-19T15:51:39+00:00'
+reviewed_at: '2026-12-19T16:02:13+00:00'
+review_wait_minutes: 12.3
+review:
+  by: noema-antistall1058
+  verdict: 'yes'
+  evidence: "cross sampled 5 claims from pack (14 claims, blob c977c19e) vs pinned transcript 63f7522f segments 3a7e1415 standards 02ed877b, wrong-count 0/5: (1) Purpose swap three pictured properties for different three, price/carry/time together similar uses similar directions = B059/B059.1/B060; (2) S2 index2of4 P3-P5=B059/B059.1/B060 no consolidations per segments.json; (3) P3+P5 balloons verbatim B059/B060; (4) P4 balloon verbatim B059.1, slot dials roll about two seconds no narration, lands on three ordinary properties not a purpose axis (composite, transcript header Hadi 23:29); (5) whole-group claims present in-pack (13 arrows, narration-adds-meaning, apply-groups-whole) per r-2496.4, no S1 B057/B058 repeat as new, no S3 B061 material. Cross yes; pair not clean-star while noema twin pack omits whole-group claims and pack-check bind unlanded (n-3159)"
+  at: '2026-12-19T16:02:13+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

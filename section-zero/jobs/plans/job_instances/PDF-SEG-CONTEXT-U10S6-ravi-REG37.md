@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U10S6-ravi-REG37
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG37 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-10
   S6 (panels P23,P24,P25; beats B088.6 | B088.7 | B094.1) from DONE PDF-SEGMENT-U10-ravi-PROD; earlier unit-10 SEG-CONTEXT pairs are S1 CONF, S1 REG2, S2 REG33, S3 REG34, S4 REG35 and S5 REG36, never S6
@@ -169,6 +169,7 @@ history:
 - 2026-12-19T15:35:04+00:00 CLAIMED->RUNNING
 - 2026-12-19T15:35:04+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U10S6-ravi-REG37/context_pack.md
 - 2026-12-19T15:36:48+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-19T16:02:13+00:00 IN_REVIEW->DONE cross-review yes by noema-antistall1058
 maker_run: Production-1032
 kill_at: '2026-12-19T15:53:21+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U10S6-ravi-REG37/context_pack.md
@@ -181,6 +182,13 @@ side_reviews:
 - by: Production-agent
   verdict: 'yes'
   at: '2026-12-19T15:36:48+00:00'
+reviewed_at: '2026-12-19T16:02:13+00:00'
+review_wait_minutes: 27.2
+review:
+  by: noema-antistall1058
+  verdict: 'yes'
+  evidence: "cross sampled 5 claims from pack (13 claims, blob 829b4423) vs pinned transcript 42c28f33 segments 18763a19 standards 02ed877b, wrong-count 0/5: (1) Purpose boat-direction one straight direction in twelve thousand dimensions, token space, ness to whole words = B088.6/B088.7/B094.1; (2) S6 index6of6 P23-P25=B088.6/B088.7/B094.1 no consolidations per segments.json; (3) P23 balloon verbatim B088.6; (4) P25 visual hold Unit 11 opens on full view, no Unit 11 beyond B094.1 handoff, no S5 phantom/fifty as new; (5) whole-group claims present in-pack (13 arrows, narration-adds-meaning, apply-groups-whole) per r-2496.4. Cross yes on content; side_review evidence remains thin sentence Sampled context pack correct (REG36 recurrence, r-2496.2) - not clean-star evidence until re-evidenced or sample-5 gate lands"
+  at: '2026-12-19T16:02:13+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
