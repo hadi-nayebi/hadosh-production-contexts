@@ -1,0 +1,117 @@
+[
+ {
+  "job_id": "TLDR-P0329",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0329.md",
+   "hq/lane_wakeup/Production/20261219-0329.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 64,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0329 picked none critique pass2 drained",
+  "enqueued_at": 1797669306.7342172
+ },
+ {
+  "job_id": "CLAIM-Context-0334",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-ravi-R16.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim OPS-LANE-WAKEUP-ravi-R16 by Context-0334 before work",
+  "enqueued_at": 1797669320.2203877
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0243-1219",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/75848.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-19 04:05 EST",
+  "enqueued_at": 1797669321.240813
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-2343-1218",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/75754.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-19 04:05 EST (62028)",
+  "enqueued_at": 1797669322.6056297
+ },
+ {
+  "job_id": "ESC-ALARM-TESTB-LANE-20261219-0043-RESP",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/75801.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-19 04:05 EST (62028)",
+  "enqueued_at": 1797669323.6698792
+ },
+ {
+  "job_id": "TLDR-B0333",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0333.md",
+   "hq/lane_wakeup/TestB/20261219-0333.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0333 picked none exit4",
+  "enqueued_at": 1797669334.4572873
+ },
+ {
+  "job_id": "SWEEP-0335",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-0332__testb__0332.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

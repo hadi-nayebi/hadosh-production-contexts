@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R16
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R16 OPS-LANE-WAKEUP v15 skill-injected (accept_output false): the next real wake of the named lane runs as this test instance with the owner-accepted convention skill injected; report
   judged against git. Aspect this round: second-wake continuity - the wake reads the previous wakeup report and its paired response, names any resp-debt as escalation without letting it block the pick,
@@ -121,8 +121,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-0334
+claimed_at: '2026-12-19T08:35:19+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -150,17 +150,21 @@ critique:
   by: sprint0300-mint
   at: '2026-12-19T08:09:20+00:00'
   verdict: clean
-  note: 'pass1 critique twice sprint0300: (1) mint_critique audit PENDING p0 clean exit0; (2) manual: type version current, source pins hash-object exact, held_on empty, depends_on none, targets absent side-disjoint, distinct aspect/input vs prior round, priority set WAKEUP(2 stars) before RESPOND(0); pass2 owed non-minting noema, never self-pass'
+  note: 'pass1 critique twice sprint0300: (1) mint_critique audit PENDING p0 clean exit0; (2) manual: type version current, source pins hash-object exact, held_on empty, depends_on none, targets absent
+    side-disjoint, distinct aspect/input vs prior round, priority set WAKEUP(2 stars) before RESPOND(0); pass2 owed non-minting noema, never self-pass'
   side: ravi
 - pass: 2
   by: noema-antistall0318
   at: '2026-12-19T08:26:24+00:00'
   verdict: clean
-  note: 'pass2 noema CLEAN: v15 pri6 second-wake continuity aspect; source pins 5/5 oid exact at fresh head, targets absent side-disjoint, held_on empty, pass1 clean, input_sha 8d9a53cc/skill_sha 8e9c752a identical to paired noema-R16 minted same wake; PENDING->CLAIMABLE'
+  note: 'pass2 noema CLEAN: v15 pri6 second-wake continuity aspect; source pins 5/5 oid exact at fresh head, targets absent side-disjoint, held_on empty, pass1 clean, input_sha 8d9a53cc/skill_sha 8e9c752a
+    identical to paired noema-R16 minted same wake; PENDING->CLAIMABLE'
   side: noema
 history:
 - 2026-12-19T08:08:21+00:00 PLANNED->PENDING minted
 - 2026-12-19T08:26:24+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0318
+- 2026-12-19T08:35:19+00:00 CLAIMABLE->CLAIMED by Context-0334
+kill_at: '2026-12-19T08:55:19+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions

@@ -1,0 +1,18 @@
+session_id: testb-worker-20261219-0333-41442
+03:33:29 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -3 FETCH_HEAD
+03:33:32 step 1 EXIT 0 8ee0d10d77 batch 03:32:31: 2 jobs (+31 -5 lines, 4 files) 216fe6ce6b n-3079 wakeup0328: R15-R18 state verified, resp deb
+03:33:32 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+03:33:32 step 2 EXIT 0 seen 
+03:33:32 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+03:33:33 step 3 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, 
+03:33:33 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+03:33:33 step 4 EXIT 0 truth 
+03:33:47 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0333 --side ravi --claim
+03:33:52 step 5 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt TestB debt=6 oldest 20261218-1
+03:34:02 step 6 RUN grep lifecycle SUBMITTED/IN_REVIEW/CLAIMABLE plans/job_instances + mint_critique audit
+03:34:17 step 6 EXIT 0/0 streams counted
+03:34:41 step 7 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 (TestB starved, all claimable bound Context/noema)
+03:34:41 step 7 EXIT 0 A-1183 
+03:35:09 DECIDE picked none is true empty for TestB (all CLAIMABLE bound Context/noema, no reviews/pass2 owed per audit); mint ask A-1183, no hand-pick
+03:35:34 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0333 "TestB wakeup 0333 picked none exit4" --files plans/hq/lane_wakeup/TestB/20261219-0333.md plans/hq/lane_wakeup/TestB/20261219-0333.session.log plans/hq/asks.jsonl --author ravi
+03:35:34 step 8 EXIT 0 2026-12-19 03:35:34 QUEUED TLDR-B0333 catalog/done (rowless): TestB wakeup 0333 picked none exit4 (3 files, depth 6) 

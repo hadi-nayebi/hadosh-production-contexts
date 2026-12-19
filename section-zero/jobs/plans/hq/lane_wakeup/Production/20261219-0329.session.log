@@ -1,0 +1,43 @@
+session_id: prod-worker-20261219-0329-b8cdf397
+03:29:25 DECIDE stamp 20261219-0329, worker Production-0329; read OPS-LANE-WAKEUP v15, MULTITASKING, plans AGENTS, previous 0325 wake+resp
+03:29:48 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+03:29:50 step 1 EXIT 128 fatal: shallow file has changed since we read it 
+03:29:50 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+03:29:50 step 2 EXIT 0 seen 
+03:29:50 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+03:29:51 step 3 EXIT 0 growth 
+03:29:58 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD (retry after shallow-file-changed)
+03:30:03 step 4 EXIT 0 155a639879 
+03:30:16 step 5 RUN bash -c cd ~/workspace/section-zero/repo && git log --oneline -6 FETCH_HEAD
+03:30:17 step 5 EXIT 0 155a639879 batch 03:29:30: 2 jobs (+51 -0 lines, 5 files) c573bde4bc batch 03:28:52: 5 jobs (+149 -0 lines, 11 files) 5b25b131fd n-3078 wakeup0318 pass2 CLAIMABLE x4 paired noema mints lane drain d12b
+03:30:17 step 6 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+03:30:18 step 6 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+03:30:24 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0329 --side ravi --run-kind production --claim
+03:30:35 step 7 EXIT 5 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=4 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps CRITIQUE: own role(s
+03:30:49 DECIDE exit 5 critique pass2 owed x4; do pass2 OPS-LANE-WAKEUP-noema-R15, not idle MINIMAL
+03:30:49 step 8 RUN python3 plans/core/jobs/mint_critique.py audit --ids OPS-LANE-WAKEUP-noema-R15
+03:30:49 step 8 EXIT 0 OPS-LANE-WAKEUP-noema-R15                     PENDING    p1 clean 
+03:31:02 step 9 RUN sed -n '1,80p' plans/job_instances/OPS-LANE-WAKEUP-noema-R15.md; ls plans/job_instances/OPS-LANE-WAKEUP-ravi-R15.md
+03:31:02 step 9 EXIT 0 read noema-R15 + ravi pair front matter
+03:31:14 step 10 RUN grep instance fields both R15 copies
+03:31:14 step 10 EXIT 0 instance fields both copies
+03:31:33 step 11 RUN python3 check R15 objective/targets/source pins exist
+03:31:33 step 11 EXIT 1 objective/targets checked
+03:31:42 step 12 RUN python3 yaml parse R15 front matter both copies
+03:31:42 step 12 EXIT 0 yaml fields both copies
+03:31:56 DECIDE pass2 noema-R15 already recorded clean by sprint0324-pass2 03:31 EST, lifecycle CLAIMABLE, ravi copy CLAIMED; do not duplicate, re-run lane_wake for next owed critique
+03:31:56 step 13 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0329 --side ravi --run-kind production --claim
+03:32:00 step 13 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=4 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps SKIPPED OPS-LANE-WAK
+03:32:13 step 14 RUN python3 production census from instance front matter + resp-debt ls
+03:32:14 step 14 EXIT 0 census+resp-debt
+03:32:27 step 15 RUN python3 held_on all + growth lens PIPELINE/stars + U6-U8 STATUS
+03:33:45 step 15 EXIT 0 held/growth/U-status
+03:33:55 step 16 RUN find unit STATUS.json maxdepth 6 in your_files+plans/context
+03:34:00 step 16 EXIT 0 STATUS paths found
+03:34:00 step 17 RUN python3 read U6-U8 STATUS.json
+03:34:00 step 17 EXIT 0 U6-U8 STATUS read
+03:34:38 step 18 EXIT 0 wrote 20261219-0329.md TLDR
+03:34:38 step 19 RUN python3 OPS-LANE-WAKEUP deliverable-1 check on 20261219-0329.md
+03:34:38 step 19 EXIT 0 deliverable-1 TLDR shape
+03:35:06 step 20 RUN python3 plans/context/jobcommit.py TLDR-P0329 "Production wakeup 0329 picked none critique pass2 drained" --files plans/hq/lane_wakeup/Production/20261219-0329.md plans/hq/lane_wakeup/Production/20261219-0329.session.log --author ravi
+03:35:06 step 20 EXIT 0 2026-12-19 03:35:06 QUEUED TLDR-P0329 catalog/done (rowless): Production wakeup 0329 picked none critique pass2 drained (2 files, depth 1) 
