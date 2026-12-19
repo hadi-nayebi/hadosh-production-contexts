@@ -1,0 +1,13 @@
+session_id: ctx-worker-20261219-0644-3d37
+06:44:37 step 1 RUN git fetch muse/sz-jobs (done 06:44:18, head 7c5d017f87)
+06:44:37 step 1 EXIT 0 fetch_ok
+06:44:37 step 2 RUN asks.py seen/open/lens sz-ctx-lane-tldr
+06:44:37 step 2 EXIT 0 seen; open lists REPEATED asks oldest A-53; lens truth
+06:44:37 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0644 --side ravi --claim
+06:44:46 step 3 EXIT 3 NONE claimable; kill-scan undecided PDF-SEG-CONTEXT-U13S5-noema-REG26 past kill_at owner side kills
+06:44:46 step 4 RUN census lifecycles in plans/job_instances
+06:45:00 step 4 EXIT 0 census DONE819 PENDING3 CLAIMED2(noema REG26, noema REG15 draft) CLAIMABLE0 SUBMITTED0 IN_REVIEW0
+06:45:00 step 5 RUN asks.py open count
+06:45:00 step 5 EXIT 0 155 open all REPEATED oldest A-53 latest A-1271
+06:45:00 DECIDE picked none exit3 truthful per census; cite existing A-1271 mint ask, no duplicate; no reviews/xrev owed here
+06:45:00 step 6 RUN python3 plans/context/jobcommit.py TLDR-0644 wakeup-0644 --files plans/hq/lane_wakeup/Context/20261219-0644.md plans/hq/lane_wakeup/Context/20261219-0644.session.log --author ravi

@@ -8137,3 +8137,13 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T11:41:30Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T11:41:30Z"}
 {"ev": "add", "id": "A-1273", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-0636 identity-string gate (selftest 970/970) if jobcommit queue stalls", "evidence": "row64; GAPS-0636a queued depth5; GAPS-0536 verified landed fresh git", "concept": "C116", "ts": "2026-12-19T11:41:34Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T11:43:56Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T11:43:57Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T11:44:12Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-19T11:44:12Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "truth", "ts": "2026-12-19T11:44:15Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T11:44:23Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T11:44:23Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T11:44:49Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T11:44:49Z"}
+{"ev": "add", "id": "A-1274", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main cite post-delivery r-note for DASHBOARD 06:32 (no block); answer n-3112 by name (REG15/REG26 DONE credit, A-1269/D100/REG19/HQ.json owners)", "evidence": "dashboard06:32 assistant delivery no response block; r-2458..r-2463 sent, n-3107..n-3111 answered, n-3112 landed 06:42 unanswered; demand256 ready0/0 running0/1 review0/1 stars58 queue0; db anchor timed out", "concept": "C266", "ts": "2026-12-19T11:44:57Z"}
