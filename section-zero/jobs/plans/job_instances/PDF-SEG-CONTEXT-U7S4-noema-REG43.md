@@ -160,6 +160,15 @@ maker_run: fwd1254-20261219-reg43
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U7S4-noema-REG43/context_pack.md
 seal_review: pending
 held_minutes: 0
+side_review:
+  by: noema-wake1253
+  verdict: 'yes'
+  evidence: 'sampled 5 claims from pack blob 1606f1b8 vs pinned transcript b7665d70 segments 8f82a9dd standards 02ed877b cites @2eddc110, wrong-count 0/5: (1) Purpose boat steps houseboat-to-house cutter-to-patrol smaller directions sort kinds one origin ok; (2) S4 index 4 of 5 P7/B073 P8/B075.1 P9/B072 no consolidations ok vs segments.json; (3) P7+P8 balloons verbatim B073/B075.1 ok; (4) P9 balloon verbatim B072 + both clusters one origin visual ok; (5) S3 B071/B076 carry-in only, S5 B078/B081/B082/B079 excluded, whole-group standards ok'
+  at: '2026-12-19T18:01:53+00:00'
+side_reviews:
+- by: noema-wake1253
+  verdict: 'yes'
+  at: '2026-12-19T18:01:53+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
