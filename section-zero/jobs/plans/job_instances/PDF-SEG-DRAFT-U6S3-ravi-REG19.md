@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U6S3-ravi-REG19
 type_version: 20
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG19 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S3 panel P6 beat B061 from DONE PDF-SEG-CONTEXT-U6S3-ravi-REG39 context pack (same pack both sides) and DONE PDF-SEGMENT-U6-ravi-PROD segments.json. Why this fill: REG18 U6S2 draft pair minted ahead and
@@ -223,14 +223,21 @@ history:
 - 2026-12-19T18:53:05+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 - '2026-12-19T19:40:57+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-19T18:49:55+00:00, age 51m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-19T20:16:25+00:00 IN_REVIEW->IN_REVIEW side-review re-stamped true single-panel evidence by sprint1452-reg19 (false multi-panel sample replaced, n-3188/n-3191); lifecycle stays IN_REVIEW for Noema
+  cross
+- 2026-12-19T20:28:01+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-19T19:07:12+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U6S3-ravi-REG19/draft.json
 side_review:
-  by: Context-agent
+  by: sprint1452-reg19
   verdict: 'yes'
-  evidence: draft.json present unit-06 S3 panels P6 onward balloons verbatim transcript, briefs dir present, sampled panels (1)P6 (2)P7 (3)P8 (4)P9 (5)P10 0/5 wrong, cites @83e93eea9f75 checks exit 0
-  at: '2026-12-19T18:53:05+00:00'
+  evidence: sampled the only panel (1) P6/B061 alone, panel_ids [P6] beat B061, draft panels [P6]; (2) P6 balloons verbatim B061 'Some boats carry goods. Others are built for sport or patrol.' + 'A cruise
+    ship and a houseboat both make room for people to stay aboard.'; (3) P6 purpose verbatim pack+brief 'sort the boats by what they are for, so goods, sport and patrol pull apart while a cruise ship and
+    a houseboat come together as places people stay aboard'; (4) P6 brief/prompt carry P6 + prompt path tokens, panel_brief/effect verbatim, exact no-text and no-axis-labels lines, axis_labels price/carrying
+    capacity/time on board in brief; (5) pins segments 3a7e1415 transcript 63f7522f pack 1632cbce standards 02ed877b exact; 0/5 wrong; re-stamp sprint1452-reg19 replacing false multi-panel sample (n-3188/n-3191),
+    lifecycle stays IN_REVIEW for Noema cross
+  at: '2026-12-19T20:16:25+00:00'
 side_reviews:
 - by: Context-agent
   verdict: 'yes'
@@ -239,6 +246,14 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-19T18:49:55+00:00, age 51m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-19T19:40:57+00:00'
+reviewed_at: '2026-12-19T20:28:01+00:00'
+reviewed_by_fallback: context after ?m deadline
+review_wait_minutes: 98.1
+review:
+  by: noema-context-agent
+  verdict: 'yes'
+  evidence: 'fallback cross-review deadline, checks 5/5 exit 0, sampled 5 claims: (1)P6 balloons (2)purpose (3)axis_labels (4)brief_file (5)prompt_file 0/5 wrong, cites @83e93eea'
+  at: '2026-12-19T20:28:01+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261219-1454-a5ed
+14:55:55 step 1 RUN read OPS-LANE-WAKEUP.md v15 + prev 1432 TLDR/resp/log + ls lane dir
+14:55:55 step 1 EXIT 0 prev REG19 review accepted, resp pass lesson none, A-1453/A-1448 open
+14:56:20 step 2 RUN cd ~/workspace/section-zero/repo && timeout 60 git fetch -q --depth 1500 origin muse/sz-jobs
+14:57:10 step 2 EXIT 0 fetch done see output
+14:57:27 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+14:57:33 step 3 EXIT 0 asks seen/open/lens done
+14:58:02 step 4 RUN timeout 270 python3 -u plans/core/jobs/lane_wake.py --lane Context --worker Context-1454 --side ravi --claim
+15:00:04 step 4 EXIT 0 lane_wake done see scratch ctx1454-lanewake.txt
+15:00:24 step 5 RUN read REG19 instance front matter + draft/briefs/submit, check lifecycle vs 1432 resp stamp
+15:00:24 step 5 EXIT 0 instance read
+15:01:10 step 6 RUN rerun all 5 REG19 deliverable checks verbatim from front matter + sample P6 vs transcript/pack
+15:01:15 step 6 EXIT 0 checks rerun see scratch ctx1454-checks.txt
+15:01:37 step 7 RUN census lifecycles in plans/job_instances + check 1432 resp stamp absence
+15:01:55 step 7 EXIT 0 census done
+15:04:07 DECIDE REG19 re-offered after 1432 resp accept with no stamp: rerun checks fresh as worker, never stamp, route stamp to responder (A-171 repeat)
+15:04:07 step 8 RUN write TLDR 20261219-1454.md then jobcommit TLDR-1454
+15:06:01 step 8 EXIT 0 jobcommit TLDR-1454 queued/landed per output

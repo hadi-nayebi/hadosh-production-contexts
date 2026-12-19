@@ -1709,6 +1709,58 @@ def _receipt_head():
     except Exception:
         return None
 
+def _evidence_panel_fm(text):
+    try:
+        import yaml
+        fm = yaml.safe_load(re.split(r'(?m)^---\s*$', text or '', maxsplit=2)[1]) or {}
+        return fm if isinstance(fm, dict) else {}
+    except Exception:
+        return {}
+
+def evidence_panel_errs(rels, cmap, existing_contents):
+    """Rule 38 mirror (Noema n-3191 batch_gate, n-3192 gh_batch; sprint1452):
+    a CHANGED side_review/review evidence string on an instance carrying
+    panel_ids refuses when it names P<n> tokens or P<a>-P<b> ranges outside
+    that fill -- REG19-ravi claimed sampled (1)P6..(5)P10 over panel_ids
+    [P6]. Legacy unchanged evidence exempt; no panel_ids untouched.
+    cmap/existing_contents are plans/-relative {rel: text}; an instance
+    with no provable landed text counts its evidence as changed."""
+    errs = []
+    for r in rels:
+        text = (cmap or {}).get(r)
+        if text is None:
+            continue
+        fm = _evidence_panel_fm(text)
+        pids = fm.get('panel_ids')
+        if not isinstance(pids, list) or not pids:
+            continue
+        allowed = {str(x).strip() for x in pids}
+        old_text = (existing_contents or {}).get(r)
+        ofm = _evidence_panel_fm(old_text) if old_text is not None else {}
+        for field in ('side_review', 'review'):
+            blk = fm.get(field)
+            ev = str(blk.get('evidence') or '') if isinstance(blk, dict) else ''
+            if not ev:
+                continue
+            oblk = ofm.get(field)
+            oev = str(oblk.get('evidence') or '') if isinstance(oblk, dict) else ''
+            if old_text is not None and ev == oev:
+                continue  # legacy unchanged evidence exempt
+            named = set()
+            for a, b in re.findall(r'\bP(\d+)\s*-\s*P?(\d+)\b', ev):
+                lo, hi = int(a), int(b)
+                if lo <= hi <= lo + 50:
+                    named |= {f'P{i}' for i in range(lo, hi + 1)}
+            named |= {f'P{i}' for i in re.findall(r'\bP(\d+)\b', ev)}
+            outside = sorted(named - allowed,
+                             key=lambda x: int(x[1:]))
+            if outside:
+                errs.append(
+                    f"evidence-panel gate: {field} evidence names "
+                    f"{outside} outside panel_ids {sorted(allowed)} "
+                    f"(sampled panels must exist in the fill, rule 38): {r}")
+    return errs
+
 def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
                             existing_contents=None, head=None):
     """[refusal] for plans/-relative rels in one commit set, [] when clean.
@@ -1845,6 +1897,14 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
                         _iec[PRE + r] = _old
             mirror_errs += bg.side_review_errs(manifest, set(existing),
                                                _cmap, _iec)
+            # Rule 38 evidence-panel mirror (sprint1452, n-3191/n-3192):
+            # changed side_review/review evidence naming panels outside
+            # panel_ids refuses at enqueue on Ravi's route too; shared
+            # batch_gate carries it at landing, gh_batch on Noema's.
+            mirror_errs += evidence_panel_errs(
+                _instances,
+                {r: _cmap[PRE + r] for r in _instances if PRE + r in _cmap},
+                {r: _iec[PRE + r] for r in _instances if PRE + r in _iec})
         # Rule 35 ledger-quote mirror (n-3141): note/dashboard quoting
         # star-ledger numbers must cite the queue-receipt head (mirror
         # FETCH_HEAD on the real path, injected head in tests) or label
@@ -2361,6 +2421,52 @@ def test_inbox_batch_gate():
         {_sr34: _sr34_old.replace('SUBMITTED', 'IN_REVIEW').replace(
             'history:\n', _sr34_stamp + 'history:\n')},
         existing_contents={_sr34: _sr34_old}) == [])
+    # Rule 38 evidence-panel mirror (sprint1452, n-3191/n-3192): REG19
+    # shape refuses naming the invented panels; true single-panel and
+    # legacy unchanged evidence pass; range form refuses; no panel_ids
+    # untouched.
+    _r38 = 'job_instances/X-R38-ravi-R1.md'
+    _r38_old = ('---\nlifecycle: IN_REVIEW\nrun_kind: test\nattempts: 1\n'
+                'claimed_by: TestB-1\npanel_ids:\n- P6\n'
+                "side_review:\n  by: Context-agent\n  verdict: 'yes'\n"
+                "  evidence: 'legacy sampled (1)P6 (2)P7 (3)P8 (4)P9 (5)P10 0/5 cites abc1234'\n"
+                "  at: '2026-12-19T18:53:05+00:00'\nhistory:\n"
+                '- 2026-12-19T18:53:05+00:00 SUBMITTED->IN_REVIEW side-review yes\n---\n')
+    def _r38_ev(ev):
+        return _r38_old.replace(
+            "evidence: 'legacy sampled (1)P6 (2)P7 (3)P8 (4)P9 (5)P10 0/5 cites abc1234'",
+            f"evidence: '{ev}'")
+    case('rule38: REG19 shape changed evidence refused naming P7-P10', any(
+        'rule 38' in e and 'P7' in e and 'P10' in e
+        for e in inbox_batch_gate_errors(
+            [_r38], {PRE + _r38}, [],
+            {_r38: _r38_ev('sampled (1)P6 (2)P7 (3)P8 (4)P9 (5)P10 0/5 cites abc1234')},
+            existing_contents={_r38: _r38_old})))
+    case('rule38: true P6-only evidence ok', inbox_batch_gate_errors(
+        [_r38], {PRE + _r38}, [],
+        {_r38: _r38_ev('sampled only panel (1)P6/B061 (2)balloons verbatim (3)purpose verbatim (4)brief tokens (5)pins 3a7e1415 0/5 wrong')},
+        existing_contents={_r38: _r38_old}) == [])
+    case('rule38: legacy unchanged evidence ok', inbox_batch_gate_errors(
+        [_r38], {PRE + _r38}, [], {_r38: _r38_old},
+        existing_contents={_r38: _r38_old}) == [])
+    case('rule38: range form refused', any(
+        'rule 38' in e for e in inbox_batch_gate_errors(
+            [_r38], {PRE + _r38}, [],
+            {_r38: _r38_ev('sampled panels P6-P10 0/5 cites abc1234 (1)a (2)b (3)c')},
+            existing_contents={_r38: _r38_old})))
+    case('rule38: no panel_ids untouched', inbox_batch_gate_errors(
+        [_r38], {PRE + _r38}, [],
+        {_r38: _r38_ev('sampled (1)P6 (2)P7 (3)P8 (4)P9 (5)P10 0/5 cites abc1234').replace('panel_ids:\n- P6\n', '')},
+        existing_contents={_r38: _r38_old}) == [])
+    case('rule38: changed review evidence refused', any(
+        'rule 38' in e and 'review evidence' in e
+        for e in inbox_batch_gate_errors(
+            [_r38], {PRE + _r38}, [],
+            {_r38: _r38_old.replace('history:\n',
+                "review:\n  by: noema-agent\n  verdict: 'yes'\n"
+                "  evidence: 'cross sampled P6-P10 0/5 cites abc1234'\n"
+                "  at: '2026-12-19T19:00:00+00:00'\nhistory:\n")},
+            existing_contents={_r38: _r38_old})))
     # Rule 23 role-claim mirror: reviewer lane claiming a builder instance
     # refuses; seal of a landed claim with the same lane prefix exempts.
     _rc_inst = 'job_instances/ZZPLANT-R1.md'

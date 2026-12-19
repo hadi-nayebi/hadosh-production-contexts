@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261219-1520-bfd3
+15:20:56 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+15:21:09 step 1 EXIT 0 fresh git fetched
+15:22:14 step 2 EXIT 0 seen/open/lens: 201 open asks oldest A-53, lens allocation
+15:22:14 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1520 --side ravi --claim
+15:23:50 step 3 EXIT 0 REVIEW REG19 deadline fallback fourth offer, INJECTED review+type only
+15:23:50 step 4 RUN sed instance front matter + type deliverables; census lifecycles
+15:24:22 step 4 EXIT 0 census DONE 876 IN_REVIEW 1 REG19 PENDING 4 CLAIMABLE/SUBMITTED 0 HELD 40
+15:24:22 step 5 RUN rerun 5 deliverable checks verbatim from instance front matter
+15:24:34 step 5 EXIT 0 checks 5/5 exit 0
+15:24:34 step 6 RUN sample P6 draft vs locked transcript B061 and REG39 context pack
+15:25:01 step 6 EXIT 0 P6 sampled 1/1 balloons equal B061, purpose+labels verbatim in pack, prompt tokens present
+15:25:01 step 7 DECIDE fourth identical REG19 offer after three accept resps with no stamp is the finding; worker does not stamp, actions direct responder stamp
+15:25:29 step 8 RUN write TLDR plans/hq/lane_wakeup/Context/20261219-1520.md
+15:25:29 step 8 EXIT 0 TLDR written
+15:25:29 step 9 RUN python3 plans/context/jobcommit.py TLDR-1520 "Context 1520 REG19 fallback review fourth repeat" --files plans/hq/lane_wakeup/Context/20261219-1520.md plans/hq/lane_wakeup/Context/20261219-1520.session.log --author ravi

@@ -1,0 +1,22 @@
+session_id: prod-worker-20261219-1518-a7f3
+15:18:54 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15
+15:18:54 step 1 EXIT 0 fetch ok, type read
+15:19:31 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+15:19:33 step 2 EXIT 0 asks seen
+15:19:50 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+15:19:52 step 3 EXIT 0 lens printed
+15:19:52 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1518 --side ravi --run-kind production --claim
+15:21:23 step 4 EXIT 5 lane_wake claim
+15:22:12 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-CONTEXT-U8S4-ravi-REG47
+15:22:34 step 5 EXIT 0 audit REG47
+15:23:37 step 6 RUN python3 plans/core/jobs/jobs.py critique PDF-SEG-CONTEXT-U8S4-ravi-REG47 --pass 1 --by Production --side ravi --verdict clean
+15:23:54 step 6 EXIT 1 critique pass1 clean
+15:24:09 step 7 RUN grep lifecycle IN_REVIEW/SUBMITTED/CLAIMABLE/PENDING instances
+15:24:32 step 7 EXIT 0 census grep
+15:24:58 step 8 RUN mint_critique audit REG47-noema + jobs critique pass2
+15:26:03 step 8 EXIT 0 pass2 attempt logged
+15:26:21 step 9 RUN asks.py add NOEMA pass2 REG47-ravi
+15:26:23 step 9 EXIT 0 ask added
+15:26:44 DECIDE picked none exit5 critique; pass2 noema twin instead of idle
+15:26:44 step 10 RUN jobcommit TLDR-P1518
+15:26:57 step 10 EXIT 0 TLDR written, committing

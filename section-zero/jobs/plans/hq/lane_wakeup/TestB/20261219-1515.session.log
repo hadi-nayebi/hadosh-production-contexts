@@ -1,0 +1,11 @@
+session_id: worker-TestB-1515-b22780d9
+15:16:59 step 1 RUN git fetch origin muse/sz-jobs (repo) + read OPS-LANE-WAKEUP v15
+15:16:59 step 1 EXIT 0 fresh head 77b9ce98
+15:16:59 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1515 --side ravi --claim
+15:19:02 step 2 EXIT 5 critique job PDF-SEG-CONTEXT-U8S4-noema-REG47 pass1; resp-debt 11 oldest 20261218-1603
+15:19:02 step 3 RUN mint_critique audit + read instance
+15:19:59 step 3 EXIT 0 audit clean; pair input_sha identical 5cb7f416; producer DONE; asks seen/open run, lens growth
+15:19:59 step 4 RUN jobs.py critique pass1 clean
+15:23:10 step 4 EXIT 0 critique clean queued ENG-critique-15201446
+15:23:10 DECIDE picked none shape with critique output; no new ask, A-1413 repeat covers it
+15:23:10 step 5 RUN jobcommit TLDR-B1515

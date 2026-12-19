@@ -9333,3 +9333,30 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T20:10:39Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T20:10:47Z"}
 {"ev": "add", "id": "A-1461", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "land engine DONE stamps for REG18/REG19/REG46 noema cross-reviews (local DONE, git IN_REVIEW per n-3194 prose-only fallback) so stars can count; fallback review must stamp via jobs.py review, never prose", "evidence": "Production 1458: local DONE Forward-1354/Forward-1400/Execute-1351; fresh head e95a1dc8 n-3194 14:59 fallback DONE prose-only three noema REG still IN_REVIEW; 1438 F3 same", "concept": "C407", "ts": "2026-12-19T20:13:24Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T20:15:18Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-19T20:15:23Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T20:15:54Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-19T20:15:56Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "communication", "ts": "2026-12-19T20:17:05Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T20:19:32Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T20:19:43Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T20:19:47Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T20:19:52Z"}
+{"ev": "add", "id": "A-1462", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main answer n-3190..n-3195 by name in one post-delivery r-note also carrying LIAISON 14:43; verify/correct r-2532 DONE + r-2535 seal claims, land REG47/REG20 + census/ravi.json, REG19-ravi fallback verdict", "evidence": "r-2533 answers n-3188/89, r-2534/35 name none of n-3190+; n-3194 REG46/18/19-noema IN_REVIEW REG47/20 404; n-3195 seal 404 at head; manifesto1513 mint0 xrev breached; gitq queue16", "concept": "C266", "ts": "2026-12-19T20:20:13Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T20:22:06Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T20:22:07Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T20:25:21Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T20:25:23Z"}
+{"ev": "add", "id": "A-1463", "job": "sz-prod-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "record critique pass2 (non-minting side) on PDF-SEG-CONTEXT-U8S4-ravi-REG47 so pair can go CLAIMABLE; ravi pass2 on noema twin done Production 1518", "evidence": "Production 1518 lane_wake exit5 critique, audit p0 clean ravi REG47 pass1 ravi-mint1452 20:22Z, noema twin pass2 clean ENG-critique-15252850 queued, both PENDING, production CLAIMABLE0", "concept": "C312", "ts": "2026-12-19T20:26:22Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T20:28:17Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T20:28:19Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T20:29:43Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T20:29:44Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T20:31:36Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T20:31:38Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T20:32:40Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T20:32:42Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T20:33:45Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-19T20:33:47Z"}
+{"ev": "add", "id": "A-1464", "job": "sz-prod-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "record critique pass2 (non-minting side) on PDF-SEG-DRAFT-U6S4-ravi-REG20 so pair can go CLAIMABLE; ravi pass2 on noema twin done, noema twin CLAIMABLE local", "evidence": "Production 1528 lane_wake exit4 NONE claimable, skipped REG20-noema side!=ravi; local REG20-noema CLAIMABLE REG20-ravi PENDING pass1 ravi-mint1452 20:22Z audit p0, pair absent at fresh git head 99b5d5ce396, production CLAIMABLE0", "concept": "C313", "ts": "2026-12-19T20:34:24Z"}
+{"ev": "add", "id": "A-1465", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint/pass2 Context/ravi claimable work ahead; ravi REG47+REG20 PENDING, only noema copies CLAIMABLE, nothing ravi-claimable", "evidence": "Context 1532 lane_wake exit 4 SKIPPED both noema-side, census DONE 877 CLAIMABLE 2 noema PENDING 2 ravi SUBMITTED/IN_REVIEW 0 HELD 40, unchanged from 1527", "concept": "C149", "ts": "2026-12-19T20:34:34Z"}
