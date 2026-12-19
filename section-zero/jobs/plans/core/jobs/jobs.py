@@ -614,6 +614,49 @@ def write(path, fm, body):
                     _ok_ra = False
             if not _ok_ra:
                 raise SystemExit(f"{fm.get('instance_id')}: reviewed_at {_ra!r} is not an ISO datetime — review-wait ordering parses it raw; stamp the ISO instant from review or clear it so the time mark is readable")
+    # GAPS-0736b C110/C116: the review-record marks (review_claim,
+    # side_reviews, step_stamps) must be readable records at write().
+    # Census 2026-12-19 07:36: 1207 instances, review_claim 1 dict
+    # {at,by,expires}, side_reviews 278 lists / 279 entries
+    # {at,by,verdict=yes}, step_stamps 0 -- clean by convention only.
+    # Planted write() review_claim="x"/{by:123}/{expires:garbage}/
+    # {at only}, side_reviews="yes"/[123]/{by:123}/{verdict:maybe},
+    # step_stamps="x"/[123]/{step:123}/{at:soon} all landed 12/12:
+    # _live_review_claim reads a garbage claim as NO claim, so the
+    # review lock silently voids and two reviewers collide (streams
+    # 4/5); a garbage side_reviews verdict fakes the side-chat trail
+    # graduation relies on; garbage step_stamps breaks the timeline
+    # proof. Engine writers stamp records (review_claim(),
+    # side_review stamp, step()); absent/None/empty stays allowed.
+    # Repair = stamp the record via the engine, or clear the mark.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        def _iso_ok(_v):
+            if isinstance(_v, dt.datetime): return True
+            if not isinstance(_v, str): return False
+            try:
+                dt.datetime.fromisoformat(_v.strip().replace("Z", "+00:00")); return True
+            except ValueError:
+                return False
+        _rcv = fm.get("review_claim")
+        if _rcv is not None and (not isinstance(_rcv, dict)
+                or not isinstance(_rcv.get("by"), str) or not _rcv.get("by").strip()
+                or not _iso_ok(_rcv.get("at")) or not _iso_ok(_rcv.get("expires"))):
+            raise SystemExit(f"{fm.get('instance_id')}: review_claim {_rcv!r} is not a {{by,at,expires}} record — a garbage claim reads as no claim, so the review lock silently voids; take it via review-claim so the lock mark is readable")
+        _srv = fm.get("side_reviews")
+        if _srv is not None and (not isinstance(_srv, list) or any(
+                not isinstance(_e, dict)
+                or not isinstance(_e.get("by"), str) or not _e.get("by").strip()
+                or str(_e.get("verdict")).strip().lower() not in ("yes", "no", "true", "false")
+                or (_e.get("at") is not None and not _iso_ok(_e.get("at")))
+                for _e in _srv)):
+            raise SystemExit(f"{fm.get('instance_id')}: side_reviews {_srv!r} is not a list of {{by,verdict,at}} records — the side-chat trail proves graduation review is real, so a garbage entry fakes it; stamp via side_review so the trail mark is readable")
+        _ssv = fm.get("step_stamps")
+        if _ssv is not None and (not isinstance(_ssv, list) or any(
+                not isinstance(_e, dict)
+                or not isinstance(_e.get("step"), str) or not _e.get("step").strip()
+                or not _iso_ok(_e.get("at"))
+                for _e in _ssv)):
+            raise SystemExit(f"{fm.get('instance_id')}: step_stamps {_ssv!r} is not a list of {{step,at}} records — the step timeline proves the run happened in order; stamp via step so the timeline mark is readable")
     # GAPS-0036 C110: unknown lifecycle never lands through the engine.
     # Census 2026-12-18 00:36: 1021 instances, 1 PUSH80-BUILT
     # (PDF-ASSEMBLE-U11-ravi-PUSH80, hand-written) -- no OK_NEXT exit, so
@@ -4027,6 +4070,22 @@ def selftest():
     assert not os.path.exists(_wp28); ok += 1  # refusals wrote nothing
     write(_wp28, dict(_own, side="ravi", run_kind="test", seal_output="x.md", maker_run="ravi-a", reviewed_at="2026-12-19T06:00:00+00:00"), "body"); ok += 1  # identity marks land
     write(_wp28, dict(_own, side="ravi", run_kind="test", seal_output=None, maker_run="", reviewed_at=None), "body"); ok += 1  # absent/None/empty lands
+    # GAPS-0736b C110/C116: review-record marks readable at write()
+    _wp29 = os.path.join(_tf.mkdtemp(), "RECMARK.md")
+    for _bad in ({"review_claim": "x"},
+                 {"review_claim": {"by": 123, "at": "2026-12-19T07:00:00+00:00", "expires": "2026-12-19T07:30:00+00:00"}},
+                 {"review_claim": {"by": "a", "at": "2026-12-19T07:00:00+00:00", "expires": "garbage"}},
+                 {"review_claim": {"at": "2026-12-19T07:00:00+00:00"}},
+                 {"side_reviews": "yes"}, {"side_reviews": [123]},
+                 {"side_reviews": [{"by": 123, "verdict": "yes", "at": "2026-12-19T07:00:00+00:00"}]},
+                 {"side_reviews": [{"by": "a", "verdict": "maybe", "at": "2026-12-19T07:00:00+00:00"}]},
+                 {"step_stamps": "x"}, {"step_stamps": [123]},
+                 {"step_stamps": [{"step": 123, "at": "2026-12-19T07:00:00+00:00"}]},
+                 {"step_stamps": [{"step": "read", "at": "soon"}]}):
+        ok += expect_fail(write, _wp29, dict(_own, side="ravi", run_kind="test", **_bad), "body")  # garbage review record refused
+    assert not os.path.exists(_wp29); ok += 1  # refusals wrote nothing
+    write(_wp29, dict(_own, side="ravi", run_kind="test", review_claim={"by": "a", "at": "2026-12-19T07:00:00+00:00", "expires": "2026-12-19T07:30:00+00:00"}, side_reviews=[{"by": "a", "verdict": "yes", "at": "2026-12-19T07:00:00+00:00"}], step_stamps=[{"step": "read", "at": "2026-12-19T07:00:00+00:00"}]), "body"); ok += 1  # review records land
+    write(_wp29, dict(_own, side="ravi", run_kind="test", review_claim=None, side_reviews=[], step_stamps=[]), "body"); ok += 1  # absent/None/empty lands
     # BACKLOG-W2: ESCALATED exits — rehold to HELD (exact held_on note, strikes reset)
     # and kill to INVALIDATED with reason; reasonless both refused, nothing mutated.
     _er = {"type_id": "T-FIXTURE", "instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}
