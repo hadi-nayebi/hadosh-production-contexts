@@ -1,0 +1,46 @@
+session_id: 867ec373-5f2e-43fd-b17d-a55086deba8a
+05:20:34 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:20:35 step 1 EXIT 0 fresh git fetch muse/sz-jobs
+05:20:35 step 2 RUN ls -t plans/hq/lane_wakeup/Context/ | head -20
+05:20:36 step 2 EXIT 0 previous wake files listed
+05:20:40 step 3 RUN cat plans/hq/lane_wakeup/Context/20261219-0517.md plans/hq/lane_wakeup/Context/20261219-0517-resp.md
+05:20:40 step 3 EXIT 0 previous pair read
+05:20:50 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+05:20:50 step 4 EXIT 0 asks seen
+05:20:50 step 5 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+05:20:51 step 5 EXIT 0 asks open saved scratch
+05:20:51 step 6 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+05:20:51 step 6 EXIT 0 lens next
+05:21:00 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0520 --side ravi --claim
+05:21:20 step 7 EXIT 0 lane_wake claim
+05:21:48 step 8 RUN sed -n 1,120p plans/job_instances/PDF-FRESH-CHECK-U8-noema-R40.md
+05:21:48 step 8 EXIT 0 instance front matter read
+05:21:48 DECIDE blind: do not read ravi-R40 paired copy or maker reports; history files only for process lessons, no scores
+05:21:54 step 9 RUN sed -n 140,220p plans/job_instances/PDF-FRESH-CHECK-U8-noema-R40.md; sha256sum sources; pdfinfo
+05:21:54 step 9 EXIT 0 source shas and pdfinfo
+05:22:03 step 10 RUN head history files (ravi-R40 lifecycle only, blind); cat _later/PDF-FRESH-CHECK.md
+05:22:03 step 10 EXIT 0 history files read blind-safe
+05:22:12 step 11 RUN pdftoppm -r 100 -png PDF scratch/ctx0520-u8; cat transcript; python panel_map/segments/record
+05:22:16 step 11 EXIT 0 rendered+transcript+panel identity read
+05:23:10 step 12 RUN python3 standards ids + render stddev; pdfimages -list
+05:23:11 step 12 EXIT 0 ids/content measured
+05:23:42 step 13 RUN python3 write fresh_check report + fresh_status json (verdicts judged step11-12)
+05:23:42 step 13 EXIT 0 report+status written
+05:23:49 step 14 RUN grep submit note shape in pdf_fresh_check.py; write submit.md
+05:23:49 step 14 EXIT 0 submit note written
+05:24:05 step 15 RUN python3 plans/core/jobs/pdf_fresh_check.py blind plans/job_instances/PDF-FRESH-CHECK-U8-noema-R40.md --instances-dir plans/job_instances --pdf plans/context/units/unit-08/unit-08-raise10-ravi-r30.pdf --sha 4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9 --transcript plans/context/units/unit-08/TRANSCRIPT_LOCKED.md --transcript-sha e82e52929242358b36795ad95f5824b4b3412738056e60ae73ed99a6f5a16df0 --video-json plans/context/STANDARDS.draft.json --video-json-sha f7d817700202098d0ee408c0d717dc0a9a46651acc3a1a2204db740f7111db29
+05:25:32 step 15 EXIT 0 check
+05:25:32 step 16 RUN python3 plans/core/jobs/pdf_fresh_check.py report plans/job_instances/PDF-FRESH-CHECK-U8-noema-R40/fresh_check_4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9.md --pdf plans/context/units/unit-08/unit-08-raise10-ravi-r30.pdf --standards plans/context/STANDARDS.draft.json --panels plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json --panels-sha 1608aec9a313887c7b480a682f20eb35cbfcb9a87a10aeba247179d2c30da324 --panel-map plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/panel_map.json --panel-map-sha 546ddbbcd4ca9feb93820ff7ecd93332f94de839892d8f1f45ed15f1dbced24d --assemble-record plans/context/units/unit-08/unit-08-raise10-ravi-r30-fresh-record.txt --assemble-record-sha 8546ae3b953e3aeb3e61da15d12d4d10403e5b1e8645042b1345958f66d7b3e2
+05:25:32 step 16 EXIT 0 check
+05:25:32 step 17 RUN python3 plans/core/jobs/pdf_fresh_check.py status plans/job_instances/PDF-FRESH-CHECK-U8-noema-R40/fresh_status_4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9.json --pdf plans/context/units/unit-08/unit-08-raise10-ravi-r30.pdf --report plans/job_instances/PDF-FRESH-CHECK-U8-noema-R40/fresh_check_4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9.md --standards plans/context/STANDARDS.draft.json --panels plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json --panels-sha 1608aec9a313887c7b480a682f20eb35cbfcb9a87a10aeba247179d2c30da324 --panel-map plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/panel_map.json --panel-map-sha 546ddbbcd4ca9feb93820ff7ecd93332f94de839892d8f1f45ed15f1dbced24d --assemble-record plans/context/units/unit-08/unit-08-raise10-ravi-r30-fresh-record.txt --assemble-record-sha 8546ae3b953e3aeb3e61da15d12d4d10403e5b1e8645042b1345958f66d7b3e2
+05:25:32 step 17 EXIT 0 check
+05:25:32 step 18 RUN python3 plans/core/jobs/pdf_fresh_check.py note plans/job_instances/PDF-FRESH-CHECK-U8-noema-R40.files/submit.md --instance PDF-FRESH-CHECK-U8-noema-R40 --status plans/job_instances/PDF-FRESH-CHECK-U8-noema-R40/fresh_status_4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9.json
+05:25:33 step 18 EXIT 0 check
+05:26:14 step 19 RUN python3 plans/core/jobs/jobs.py seal PDF-FRESH-CHECK-U8-noema-R40 --by Context-0520 --output plans/job_instances/PDF-FRESH-CHECK-U8-noema-R40/fresh_check_4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9.md
+05:26:16 step 19 EXIT 0 seal
+05:26:43 step 20 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C319 --what "Fix Unit 8 raised PDF 4f73984b panels P1 P3 P5 P7 P8 P12 P15 and V5 typed captions/no balloons, truncated P3/P8 narration (fresh done 0.485)" --evidence "Context 0520 PDF-FRESH-CHECK-U8-noema-R40 done 0.485 std 8P/10F panels 8P/7F checks 4/4"
+05:26:43 step 20 EXIT 0 ask added
+05:27:20 step 21 RUN write plans/hq/lane_wakeup/Context/20261219-0520.md TLDR
+05:27:20 step 21 EXIT 0 TLDR written
+05:27:32 step 22 RUN python3 plans/context/jobcommit.py TLDR-0520 "Context 0520 fresh-check U8 noema R40 done 0.485" --files instance fresh_check fresh_status submit TLDR session asks --author ravi
+05:27:33 step 22 EXIT 0 jobcommit TLDR-0520

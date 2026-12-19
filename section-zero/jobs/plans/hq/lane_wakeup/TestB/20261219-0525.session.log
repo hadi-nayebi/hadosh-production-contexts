@@ -1,0 +1,16 @@
+session_id: TestB-worker-20261219-0525-66d0ac65
+05:26:07 step 1 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+05:26:08 step 1 EXIT 0 seen
+05:26:08 step 2 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+05:26:09 step 2 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refuse
+05:26:09 step 3 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+05:26:09 step 3 EXIT 0 truth
+05:26:20 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0525 --side ravi --claim
+05:26:44 step 4 EXIT 4 REVIEW-DEADLINE PDF-SEG-CONTEXT-U11S2-ravi-REG19: check-reviewed -> check-review
+05:27:01 step 5 RUN grep lifecycle SUBMITTED/IN_REVIEW/PENDING-pass2 scan
+05:27:06 step 5 EXIT 0 scan done
+05:27:19 step 6 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what ... --evidence ...
+05:27:19 step 6 EXIT 0 ask added
+05:27:36 DECIDE picked none exit4, TLDR MINIMAL, ask A-1233
+05:27:36 step 7 RUN jobcommit TLDR-B0525
+05:27:37 step 7 EXIT 0 jobcommit queued

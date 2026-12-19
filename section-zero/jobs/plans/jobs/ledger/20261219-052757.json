@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-0520",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0520.md",
+   "hq/lane_wakeup/Context/20261219-0520.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 64,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0520 fresh-check U8 noema R40 done 0.485",
+  "enqueued_at": 1797676053.743089
+ },
+ {
+  "job_id": "TLDR-B0525",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-0525.md",
+   "hq/lane_wakeup/TestB/20261219-0525.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0525 picked none exit4",
+  "enqueued_at": 1797676057.6456957
+ }
+]
