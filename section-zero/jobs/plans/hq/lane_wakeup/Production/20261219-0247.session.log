@@ -1,0 +1,11 @@
+session_id: prod-20261219-0247-2c9bc414
+02:47:36 step 1 RUN git fetch + read prev 0244 + asks seen/open/lens
+02:47:48 step 1 EXIT 0 fresh head b9c7d84e6b; prev 0244 paired but exit:none; asks open huge; lens production
+02:47:48 step 2 RUN lane_wake Production claim production
+02:48:02 step 2 EXIT 3 NONE claimable resp-debt 4 oldest 20261218-0110
+02:48:02 step 3 RUN census production + resp-debt ls + asks count + U8 status
+02:49:25 step 3 EXIT 0 census DONE267 HELD37 C173 0 open; resp-debt 4 absent resps; U8 v9 71 v10 rendering no v10 pdf; asks open rerun killed slow, count from 0244 192
+02:49:25 DECIDE picked none caught up, no MINT ask, reuse open asks
+02:49:25 DECIDE lens production clean census
+02:49:25 step 4 RUN write TLDR + jobcommit TLDR-P0247
+02:49:31 step 4 EXIT 0 TLDR written, critique pass shapes ok
