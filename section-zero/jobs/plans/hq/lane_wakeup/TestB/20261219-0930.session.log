@@ -1,0 +1,13 @@
+session_id: f9b5a3e1-36ed-4e0a-bbb0-8806b35eee9f
+09:30:37 step 0 RUN read OPS-LANE-WAKEUP v15 prev 0925 pair plans AGENTS
+09:30:37 step 0 EXIT 0 stamp 20261219-0930
+09:30:43 step 1 RUN git fetch depth1500 + asks seen/open/lens
+09:30:50 step 1 EXIT 0 fetch b1f07f01c35c asks open 287 oldest A-37 lens growth
+09:30:50 step 2 RUN instance lifecycle scan
+09:30:58 step 2 EXIT 0 CLAIMABLE0 CLAIMED0 IN_REVIEW1 ravi REG34 SUBMITTED1 noema REG34 PENDING2 REG35
+09:30:58 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0930 --side ravi --claim
+09:31:32 step 3 EXIT 4 NONE claimable SKIPPED ravi REG34 own-side, noema REG34 awaiting own-side stamp, resp-debt7 oldest 20261218-1603
+09:31:32 DECIDE picked none exit4; REG34 ravi IN_REVIEW awaiting noema cross, noema SUBMITTED awaiting own stamp, REG35 PENDING pass2 owed noema; no TestB-eligible review/cross/pass2; reprint A-1346/A-37 no duplicate ask
+09:31:32 step 4 RUN write TLDR plans/hq/lane_wakeup/TestB/20261219-0930.md
+09:31:32 step 4 EXIT 0 TLDR written
+09:31:37 step 5 RUN python3 plans/context/jobcommit.py TLDR-B0930 --files TLDR session.log asks.jsonl --author ravi

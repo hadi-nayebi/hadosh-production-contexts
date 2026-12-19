@@ -1,0 +1,24 @@
+session_id: prod-20261219-0929-a7c9ec25
+09:29:56 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+09:29:57 step 1 EXIT 0 fresh head fetched
+09:30:03 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+09:30:03 step 2 EXIT 0 seen recorded
+09:30:03 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+09:30:03 step 3 EXIT 0 open asks captured
+09:30:03 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+09:30:03 step 4 EXIT 0 lens printed
+09:30:09 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0929 --side ravi --run-kind production --claim
+09:30:13 step 5 EXIT 3 lane_wake claim attempt
+09:30:26 step 6 RUN census SUBMITTED/IN_REVIEW/CLAIMABLE production + PIPELINE head
+09:30:27 step 6 EXIT 0 census done
+09:30:32 step 7 RUN grep PIPELINE production/graduated/red
+09:30:32 step 7 EXIT 0 pipeline read
+09:30:40 step 8 RUN grep open asks resp-debt/graduated-no-production/GAP-10
+09:30:40 step 8 EXIT 0 ask search done
+09:30:59 step 9 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp growth --concept C158 --what write GAP-10 catalog gap review (both leads) now graduated=11
+09:30:59 step 9 EXIT 0 ask added
+09:31:15 DECIDE picked none is caught up not mint fault: 0 CLAIMABLE, 0 production SUBMITTED/IN_REVIEW, held calibration; graduation bottleneck
+09:31:22 step 10 RUN python3 plans/context/jobcommit.py TLDR-P0929 Production 0929 picked none caught up --files TLDR sessionlog asks.jsonl --author ravi
+09:31:22 step 10 EXIT 34 jobcommit queued/landed as printed
+09:31:36 step 11 RUN python3 plans/context/jobcommit.py TLDR-P0929 retry after rule35 stale-as-of fix
+09:31:37 step 11 EXIT 0 jobcommit retry
