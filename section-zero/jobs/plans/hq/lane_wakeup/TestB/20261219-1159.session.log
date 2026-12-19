@@ -1,0 +1,32 @@
+session_id: sz-testb-20261219-1159-worker
+12:00:24 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%H %cI %s" FETCH_HEAD
+12:00:27 step 1 EXIT 0 fresh git fetched
+12:00:37 step 2 RUN wc -l plans/job_types/ops/OPS-LANE-WAKEUP.md && cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+12:00:37 step 2 EXIT 0 type file read
+12:00:47 step 3 RUN ls -t plans/hq/lane_wakeup/TestB/ | head -20
+12:00:47 step 3 EXIT 0 previous lane files listed
+12:00:53 step 4 RUN cat plans/hq/lane_wakeup/TestB/20261219-1155.md plans/hq/lane_wakeup/TestB/20261219-1155-resp.md
+12:00:53 step 4 EXIT 0 previous pair read
+12:01:02 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1159 --side ravi --claim
+12:01:07 step 5 EXIT 4 lane_wake claim result above
+12:01:21 step 6 RUN python3 queue scan of plans/job_instances front matter (lifecycle counts + CLAIMABLE/SUBMITTED/IN_REVIEW/PENDING list)
+12:01:21 step 6 EXIT 0 queue scanned
+12:01:32 step 7 RUN grep critique/pass/lifecycle/priority on REG39-R and REG40/REG41 instance files
+12:01:32 step 7 EXIT 0 instance fields read
+12:01:45 step 8 RUN grep -A6 ^critique: on REG40/REG41 PENDING instances
+12:01:45 step 8 EXIT 0 critique records read
+12:01:59 step 9 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb-1159-asks-open.txt; wc -l ~/workspace/scratch/testb-1159-asks-open.txt; head -5 ~/workspace/scratch/testb-1159-asks-open.txt; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+12:01:59 step 9 EXIT 0 asks seen/open/lens run, open list in scratch
+12:02:09 step 10 RUN git status --porcelain | head -40
+12:02:10 step 10 EXIT 0 git status checked
+12:02:26 step 11 RUN ls -l --time-style=full-iso plans/hq/asks.jsonl; date "+%F %T %Z"; python3 plans/context/jobcommit.py --help | head -30
+12:02:26 step 11 EXIT 0 asks ledger mtime and jobcommit help checked
+12:03:06 DECIDE picked none: lane_wake exit4, only candidate REG39-R skipped awaiting noema own-side side_review, queue scan confirms 0 CLAIMABLE; report MINIMAL and route pass2/own-side stamp via actions, no new ask (A-37 repeated)
+12:03:06 step 12 RUN write plans/hq/lane_wakeup/TestB/20261219-1159.md TLDR
+12:03:48 step 12 EXIT 0 TLDR written
+12:03:48 step 13 RUN read plans/AGENTS.md house rules
+12:03:48 step 13 EXIT 0 house rules read, no change to plan
+12:04:02 step 14 RUN OPS-LANE-WAKEUP deliverable1 check extracted from type file against 20261219-1159.md
+12:04:02 step 14 EXIT 0 deliverable1 check result
+12:04:23 step 15 RUN python3 plans/context/jobcommit.py TLDR-B1159 "TestB wakeup 1159 picked none exit4" --files plans/hq/lane_wakeup/TestB/20261219-1159.md plans/hq/lane_wakeup/TestB/20261219-1159.session.log plans/hq/asks.jsonl --author ravi (dry-run first)
+12:04:40 step 15 EXIT 0 jobcommit queued TLDR-B1159

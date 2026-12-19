@@ -1,0 +1,13 @@
+session_id: prod-worker-20261219-1203-b7e2
+12:03:32 step 1 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+12:03:32 step 1 EXIT 0 seen; open 205 lines; lens production
+12:03:40 step 2 RUN read OPS-LANE-WAKEUP v15
+12:03:40 step 2 EXIT 0 read
+12:04:00 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1203 --side ravi --run-kind production --claim
+12:04:04 step 3 EXIT 3 NONE claimable; ESCALATION resp-debt debt=5 oldest 20261218-0110
+12:04:20 step 4 RUN census production lifecycle + open instances from front matter; read 1200 pair
+12:04:20 step 4 EXIT 0 production DONE267 HELD37 REJECTED5 INVALIDATED11 CANCELLED5; open 5 test; 1200 resp exit: none
+12:04:40 step 5 RUN git fetch muse/sz-jobs in repo
+12:04:44 step 5 EXIT 0 fresh head d6e6e5567919
+12:05:00 DECIDE picked none exit3 caught-up not mint fault except A-1372; no new ask, repeats already open
+12:05:10 step 6 RUN python3 plans/context/jobcommit.py TLDR-P1203 Production-1203-picked-none --files plans/hq/lane_wakeup/Production/20261219-1203.md plans/hq/lane_wakeup/Production/20261219-1203.session.log --author ravi
