@@ -140,8 +140,13 @@ def check(plans, lo, hi, tol):
                              "expected": "compartment file present"})
             continue
         try:
-            with open(path) as fh:
-                unit = _strict_load(fh)["unit"]
+            with open(path, encoding="utf-8") as fh:
+                doc = _strict_load(fh)
+            # r-2401 ruling 3: schema identity verified before interpretation.
+            if not isinstance(doc, dict) or doc.get("schema") != "compartments/3":
+                raise ValueError("schema=%r, want 'compartments/3'"
+                                 % (doc.get("schema") if isinstance(doc, dict) else type(doc).__name__,))
+            unit = doc["unit"]
         except (ValueError, KeyError, TypeError, OSError, RecursionError) as exc:
             counts[uid] = None
             findings.append({"unit": uid, "check": "T9 unit-shape-bad",
@@ -399,6 +404,13 @@ def selftest():
         lambda r: _write_unit(r, 1, [_beat(0.57, {"kind": "T\u00a0ARGET", "at": 0.15,
                                                   "word": "B001.w01"})]),
         ["T1", "T2"])
+
+    def schema_wrong(r):
+        _write_unit(r, 1, [_beat(0.57, {"kind": "TARGET", "at": 0.72, "word": "B001.w01"})])
+        p = os.path.join(r, "context", "compartments", "unit-01.json")
+        doc = json.load(open(p)); doc["schema"] = "other/9"; json.dump(doc, open(p, "w"))
+    run("planted T9 schema wrong (round-15, r-2401)", schema_wrong, ["T9"])
+
     failed = 0
     for name, ok, got, want in cases:
         print("%s %s (got %s, want %s)" % ("PASS" if ok else "FAIL", name, got, want))

@@ -88,8 +88,13 @@ def load_unit(plans, n):
     path = os.path.join(plans, "context", "compartments", "unit-%02d.json" % n)
     if not os.path.isfile(path):
         return None, path
-    with open(path) as fh:
-        return _strict_load(fh)["unit"], path
+    with open(path, encoding="utf-8") as fh:
+        doc = _strict_load(fh)
+    # r-2401 ruling 3: schema identity verified before interpretation.
+    if not isinstance(doc, dict) or doc.get("schema") != "compartments/3":
+        raise ValueError("schema=%r, want 'compartments/3'"
+                         % (doc.get("schema") if isinstance(doc, dict) else type(doc).__name__,))
+    return doc["unit"], path
 
 
 def _strict_eq(x, y):
@@ -501,6 +506,15 @@ def selftest():
         _write_unit(root, 1, ["B009"], {"carry_out": c, "seam_owner": so})
         _write_unit(root, 2, ["B010"], {"carry_in": d, "seam_owner": so})
     run("planted H4 reversed carry state mismatch (r-2401)", carry_reversed_state_mismatch, ["H4"])
+
+
+    def schema_missing(root):
+        so = [{"beat": "B009", "owner": "unit-01"}]
+        _write_unit(root, 1, ["B009"], {"carry_out": carry, "seam_owner": so})
+        _write_unit(root, 2, ["B010"], {"carry_in": carry, "seam_owner": so})
+        p = os.path.join(root, "context", "compartments", "unit-01.json")
+        doc = json.load(open(p)); del doc["schema"]; json.dump(doc, open(p, "w"))
+    run("planted H5 schema missing (round-15, r-2401)", schema_missing, ["H5"])
 
     failed = 0
     for name, ok, got, want in cases:

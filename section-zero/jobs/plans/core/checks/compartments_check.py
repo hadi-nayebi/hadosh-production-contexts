@@ -167,32 +167,38 @@ def _affirms_locked(text, n=None):
 
 
 def locked_transcript(plans, n):
-    """Return (path, canonical) for the unit's locked transcript, or (None, False)."""
+    """Return (path, canonical, error) for the unit's locked transcript.
+
+    r-2401 ruling 4: transcript UTF-8 BOM passes (utf-8-sig), UTF-16 is
+    rejected everywhere and the decode error names the encoding instead
+    of reporting a present file as C3 "transcript-missing"."""
     d = os.path.join(plans, "context", "units", "unit-%02d" % n)
     canonical = os.path.join(d, "TRANSCRIPT_LOCKED.md")
     if os.path.isfile(canonical):
         try:
-            with open(canonical, errors="replace") as fh:
+            with open(canonical, encoding="utf-8-sig") as fh:
                 text = fh.read()
-            # Canonical name is not proof: first line must affirm LOCKED.
-            if _affirms_locked(text, n):
-                return canonical, True
-            # Round-12 major: canonical present but failing must not fall
-            # through to a stale LOCKED-headed alternate in the same dir.
-            return None, False
-        except OSError:
-            return None, False
+        except (OSError, UnicodeDecodeError) as exc:
+            return None, False, "TRANSCRIPT_LOCKED.md present but unreadable as utf-8: %s" % exc
+        # Canonical name is not proof: first line must affirm LOCKED.
+        if _affirms_locked(text, n):
+            return canonical, True, None
+        # Round-12 major: canonical present but failing must not fall
+        # through to a stale LOCKED-headed alternate in the same dir.
+        return None, False, None
+    error = None
     for path in sorted(glob.glob(os.path.join(d, "TRANSCRIPT*.md"))):
         if not os.path.isfile(path):
             continue
         try:
-            with open(path, errors="replace") as fh:
+            with open(path, encoding="utf-8-sig") as fh:
                 text = fh.read()
-        except OSError:
+        except (OSError, UnicodeDecodeError) as exc:
+            error = "%s present but unreadable as utf-8: %s" % (os.path.basename(path), exc)
             continue
         if _affirms_locked(text, n):
-            return path, False
-    return None, False
+            return path, False, None
+    return None, False, error
 
 
 def check(plans, lo, hi):
@@ -207,8 +213,14 @@ def check(plans, lo, hi):
                              "expected": "compartment file present"})
         else:
             try:
-                with open(path) as fh:
-                    unit = _strict_load(fh)["unit"]
+                with open(path, encoding="utf-8") as fh:
+                    doc = _strict_load(fh)
+                # r-2401 ruling 3: never interpret a file whose format
+                # identity was not verified (schema missing/wrong passed).
+                if not isinstance(doc, dict) or doc.get("schema") != "compartments/3":
+                    raise ValueError("schema=%r, want 'compartments/3'"
+                                     % (doc.get("schema") if isinstance(doc, dict) else type(doc).__name__,))
+                unit = doc["unit"]
                 beats = unit.get("beats") if isinstance(unit, dict) else None
                 if (not isinstance(unit, dict) or unit.get("id") != uid
                         or not isinstance(beats, list) or not beats
@@ -229,11 +241,11 @@ def check(plans, lo, hi):
                 findings.append({"unit": uid, "check": "C2 compartment-bad",
                                  "value": str(exc),
                                  "expected": "parses, unit.id == %s, beats non-empty" % uid})
-        tpath, canonical = locked_transcript(plans, n)
+        tpath, canonical, terr = locked_transcript(plans, n)
         if tpath is None:
             findings.append({"unit": uid, "check": "C3 transcript-missing",
-                             "value": "no TRANSCRIPT_LOCKED.md and no LOCKED-headed "
-                                      "TRANSCRIPT*.md in context/units/%s/" % uid,
+                             "value": terr or ("no TRANSCRIPT_LOCKED.md and no LOCKED-headed "
+                                      "TRANSCRIPT*.md in context/units/%s/" % uid),
                              "expected": "locked transcript present"})
         elif not canonical:
             info.append({"unit": uid, "info": "locked transcript under non-canonical name",
@@ -502,6 +514,30 @@ def selftest():
         open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "w").write(
             "# locked\nonly two words here\n")
     run("planted C3 stub transcript <10 words (r-2403)", stub_transcript, ["C3"])
+
+
+    def schema_missing(root):
+        _plant(root, 1)
+        p = os.path.join(root, "context", "compartments", "unit-01.json")
+        doc = json.load(open(p)); del doc["schema"]; json.dump(doc, open(p, "w"))
+    run("planted C2 schema missing (round-15, r-2401)", schema_missing, ["C2"])
+    def schema_wrong(root):
+        _plant(root, 1)
+        p = os.path.join(root, "context", "compartments", "unit-01.json")
+        doc = json.load(open(p)); doc["schema"] = "compartments/2"; json.dump(doc, open(p, "w"))
+    run("planted C2 schema wrong version (round-15, r-2401)", schema_wrong, ["C2"])
+    def transcript_utf16(root):
+        _plant(root, 1, transcript=None)
+        d = os.path.join(root, "context", "units", "unit-01"); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "wb").write(
+            "# locked\none two three four five six seven eight nine ten eleven\n".encode("utf-16"))
+    run("planted C3 transcript utf-16 named (round-15, r-2401)", transcript_utf16, ["C3"])
+    def transcript_bom(root):
+        _plant(root, 1, transcript=None)
+        d = os.path.join(root, "context", "units", "unit-01"); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "wb").write(
+            b"\xef\xbb\xbf# locked\none two three four five six seven eight nine ten eleven\n")
+    run("transcript utf-8 BOM passes (round-15, r-2401)", transcript_bom, [])
 
     failed = 0
     for name, ok, got, want in cases:
