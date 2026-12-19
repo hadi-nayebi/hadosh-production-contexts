@@ -92,6 +92,11 @@ def check(plans, lo, hi):
             continue
         seams += 1
         beat = beats[-1]["id"]
+        dup = sorted({x["id"] for x in a["beats"]} & {x["id"] for x in b["beats"]})
+        if dup:
+            findings.append({"seam": seam, "beat": beat,
+                             "check": "H7 beat-in-both-units", "value": dup,
+                             "expected": "beat ids unique across neighbouring units"})
         oa, ob = seam_owners(a, beat), seam_owners(b, beat)
         base = {"seam": seam, "beat": beat}
         if not oa and not ob:
@@ -118,7 +123,9 @@ def check(plans, lo, hi):
         ca = va.get("carry_out", [])
         cb = vb.get("carry_in", [])
         if (not isinstance(ca, list) or not isinstance(cb, list) or ca != cb
-                or any(not isinstance(x, dict) for x in ca)):
+                or any(not isinstance(x, dict) or not x
+                       or all(v is None or v == "" for v in x.values()) for x in ca)
+                or len({json.dumps(x, sort_keys=True, default=str) for x in ca}) != len(ca)):
             findings.append({**base, "check": "H4 carry-pair-mismatch",
                              "value": {"carry_out": ca, "carry_in": cb},
                              "expected": "carry_out == carry_in across the seam"})
@@ -228,6 +235,22 @@ def selftest():
         _write_unit(root, 2, ["B010"], {"carry_in": carry, "seam_owner":
                     [{"beat": "B009", "owner": "unit-01"}] * 2})
     run("planted H3 duplicate seam_owner entries", dup_owner_entries, ["H3"])
+    def dup_beat_both(root):
+        so = [{"beat": "B009", "owner": "unit-01"}]
+        _write_unit(root, 1, ["B001", "B009"], {"carry_out": carry, "seam_owner": so})
+        _write_unit(root, 2, ["B009", "B010"], {"carry_in": carry, "seam_owner": so})
+    run("planted H7 seam beat in both units", dup_beat_both, ["H7"])
+    def stub_carry(root):
+        so = [{"beat": "B009", "owner": "unit-01"}]
+        _write_unit(root, 1, ["B009"], {"carry_out": [{}], "seam_owner": so})
+        _write_unit(root, 2, ["B010"], {"carry_in": [{}], "seam_owner": so})
+    run("planted H4 stub carry [{}] both sides", stub_carry, ["H4"])
+    def null_carry(root):
+        so = [{"beat": "B009", "owner": "unit-01"}]
+        c = [{"node": None, "state": None}]
+        _write_unit(root, 1, ["B009"], {"carry_out": c, "seam_owner": so})
+        _write_unit(root, 2, ["B010"], {"carry_in": c, "seam_owner": so})
+    run("planted H4 null-valued carry both sides", null_carry, ["H4"])
     def missing(root):
         _write_unit(root, 1, ["B009"], {"carry_out": carry})
     run("planted H5 missing neighbour", missing, ["H5"])
@@ -253,7 +276,7 @@ def main(argv=None):
         if lo < 1 or hi <= lo:
             raise ValueError("units range %s checks no seams" % args.units)
         findings, seams = check(args.plans, lo, hi)
-    except (ValueError, KeyError, TypeError, IndexError, AttributeError, json.JSONDecodeError) as exc:
+    except (ValueError, KeyError, TypeError, IndexError, AttributeError, OSError, RecursionError, json.JSONDecodeError) as exc:
         print("hinge_check: unreadable data: %s" % exc, file=sys.stderr)
         return 2
     for f in findings:

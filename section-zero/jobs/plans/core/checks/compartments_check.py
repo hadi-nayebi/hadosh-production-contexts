@@ -51,18 +51,20 @@ def locked_transcript(plans, n):
             # Canonical name is not proof: an explicit NOT LOCKED/UNLOCKED
             # head inside TRANSCRIPT_LOCKED.md is a draft wearing the name.
             if text.strip() and not re.search(
-                    r"\bNOT[-\s]+LOCKED\b|\bUNLOCKED\b|\bNEVER\s+LOCKED\b|\bTO\s+BE\s+LOCKED\b", head, re.I):
+                    r"\bNOT[-_\s]+(?:YET[-_\s]+)?LOCKED\b|\bUN[-_\s]?LOCKED\b|\bNEVER[-_\s]+LOCKED\b|\bTO[-_\s]+BE[-_\s]+LOCKED\b", head, re.I):
                 return canonical, True
         except OSError:
             pass
     for path in sorted(glob.glob(os.path.join(d, "TRANSCRIPT*.md"))):
+        if not os.path.isfile(path):
+            continue
         try:
             with open(path, errors="replace") as fh:
                 head = "".join(fh.readline() for _ in range(5))
         except OSError:
             continue
-        if (re.search(r"\bLOCKED\b", head)
-                and not re.search(r"\bNOT[-\s]+LOCKED\b|\bUNLOCKED\b|\bNEVER\s+LOCKED\b|\bTO\s+BE\s+LOCKED\b", head, re.I)):
+        if (re.search(r"(?<![-\w])LOCKED(?![-\w])", head)
+                and not re.search(r"\bNOT[-_\s]+(?:YET[-_\s]+)?LOCKED\b|\bUN[-_\s]?LOCKED\b|\bNEVER[-_\s]+LOCKED\b|\bTO[-_\s]+BE[-_\s]+LOCKED\b", head, re.I)):
             return path, False
     return None, False
 
@@ -72,7 +74,7 @@ def check(plans, lo, hi):
     for n in range(lo, hi + 1):
         uid = "unit-%02d" % n
         path = os.path.join(plans, "context", "compartments", uid + ".json")
-        if not os.path.exists(path):
+        if not os.path.exists(path) or not os.path.isfile(path):
             findings.append({"unit": uid, "check": "C1 compartment-missing",
                              "value": "missing " + os.path.relpath(path, plans),
                              "expected": "compartment file present"})
@@ -210,6 +212,24 @@ def selftest():
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "TRANSCRIPT_v9.md"), "w").write("# status: NOT-LOCKED draft\n")
     run("planted C3 NOT-LOCKED hyphen head", not_locked_hyphen, ["C3"])
+    def neg_variants(r):
+        _plant(r, 1, transcript=None)
+        d = os.path.join(r, "context", "units", "unit-01")
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "w").write("# UN-LOCKED draft\nwords\n")
+    run("planted C3 canonical UN-LOCKED head", neg_variants, ["C3"])
+    def not_yet(r):
+        _plant(r, 1, transcript=None)
+        d = os.path.join(r, "context", "units", "unit-01")
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "w").write("# not yet locked\nwords\n")
+    run("planted C3 canonical not-yet-locked head", not_yet, ["C3"])
+    def locked_out(r):
+        _plant(r, 1, transcript=None)
+        d = os.path.join(r, "context", "units", "unit-01")
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "TRANSCRIPT_v9.md"), "w").write("# LOCKED-OUT of edit bay\n")
+    run("planted C3 LOCKED-OUT head", locked_out, ["C3"])
     run("planted C1+C3 both missing",
         lambda r: _plant(r, 1, compartment=False, transcript=None), ["C1", "C3"])
 

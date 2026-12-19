@@ -52,7 +52,7 @@ def pulses(obj):
     """Yield every TARGET pulse dict under obj."""
     if isinstance(obj, dict):
         kind = obj.get("kind")
-        if isinstance(kind, str) and kind.strip().upper() == "TARGET":
+        if isinstance(kind, str) and kind.strip().replace("\u200b", "").upper().startswith("TARGET"):
             yield obj
         for v in obj.values():
             yield from pulses(v)
@@ -85,52 +85,63 @@ def check(plans, lo, hi, tol):
                              "expected": "unit.id == %s, beats non-empty dicts with id" % uid})
             continue
         for beat in beats:
-            found = list(pulses(beat))
-            counts[uid] += len(found)
-            if not found:
-                continue
-            audio = beat.get("audio") or {}
-            lead = audio.get("lead_s")
-            items = (audio.get("words") or {}).get("items", [])
-            words = {w["id"]: w for w in items}
-            dup_words = len(words) != len(items)
-            for p in found:
-                base = {"unit": uid, "beat": beat["id"], "word": p.get("word"),
-                        "at": p.get("at"), "lead_s": lead}
-                if dup_words:
-                    findings.append({**base, "check": "T8 duplicate-word-id",
-                                     "value": "words.items ids not unique",
-                                     "expected": "unique word ids per beat"})
+            try:
+                found = list(pulses(beat))
+                counts[uid] += len(found)
+                if not found:
                     continue
-                if not _finite(p.get("at")) or p["at"] < 0:
-                    findings.append({**base, "check": "T4 at-not-numeric",
-                                     "value": p.get("at"),
-                                     "expected": "numeric beat-local at"})
-                    continue
-                if not _finite(lead) or lead < 0:
-                    findings.append({**base, "check": "T5 lead-missing",
-                                     "value": lead, "expected": "audio.lead_s present"})
-                    continue
-                if p["at"] < lead - EPS:
-                    findings.append({**base, "check": "T1 at-before-lead",
-                                     "value": round(p["at"] - lead, 3),
-                                     "expected": "at >= lead_s"})
-                w = words.get(p.get("word"))
-                if w is None:
-                    findings.append({**base, "check": "T3 word-unresolved",
-                                     "value": p.get("word"),
-                                     "expected": "word id in beat audio.words.items"})
-                    continue
-                if not _finite(w.get("t0")) or w["t0"] < 0:
-                    findings.append({**base, "check": "T7 word-t0-invalid",
-                                     "value": w.get("t0"),
-                                     "expected": "finite numeric word t0"})
-                    continue
-                diff = (p["at"] - lead) - w["t0"]
-                if abs(diff) > tol:
-                    findings.append({**base, "check": "T2 at-word-mismatch",
-                                     "value": round(diff, 3), "word_t0": w["t0"],
-                                     "expected": "|(at-lead_s)-t0| <= %s" % tol})
+                audio = beat.get("audio") or {}
+                lead = audio.get("lead_s")
+                items = (audio.get("words") or {}).get("items", [])
+                words = {w["id"]: w for w in items}
+                dup_words = len(words) != len(items)
+                for p in found:
+                    base = {"unit": uid, "beat": beat["id"], "word": p.get("word"),
+                            "at": p.get("at"), "lead_s": lead}
+                    if dup_words:
+                        findings.append({**base, "check": "T8 duplicate-word-id",
+                                         "value": "words.items ids not unique",
+                                         "expected": "unique word ids per beat"})
+                        continue
+                    if not _finite(p.get("at")) or p["at"] < 0:
+                        findings.append({**base, "check": "T4 at-not-numeric",
+                                         "value": p.get("at"),
+                                         "expected": "numeric beat-local at"})
+                        continue
+                    if not _finite(lead) or lead < 0:
+                        findings.append({**base, "check": "T5 lead-missing",
+                                         "value": lead, "expected": "audio.lead_s present"})
+                        continue
+                    if p["at"] < lead - EPS:
+                        findings.append({**base, "check": "T1 at-before-lead",
+                                         "value": round(p["at"] - lead, 3),
+                                         "expected": "at >= lead_s"})
+                    if (isinstance(p.get("word"), str) and "." in p["word"]
+                            and p["word"].split(".", 1)[0] != beat["id"]):
+                        findings.append({**base, "check": "T11 word-beat-prefix-mismatch",
+                                         "value": p.get("word"),
+                                         "expected": "word id prefixed by beat id %s" % beat["id"]})
+                        continue
+                    w = words.get(p.get("word"))
+                    if w is None:
+                        findings.append({**base, "check": "T3 word-unresolved",
+                                         "value": p.get("word"),
+                                         "expected": "word id in beat audio.words.items"})
+                        continue
+                    if not _finite(w.get("t0")) or w["t0"] < 0:
+                        findings.append({**base, "check": "T7 word-t0-invalid",
+                                         "value": w.get("t0"),
+                                         "expected": "finite numeric word t0"})
+                        continue
+                    diff = (p["at"] - lead) - w["t0"]
+                    if abs(diff) > tol:
+                        findings.append({**base, "check": "T2 at-word-mismatch",
+                                         "value": round(diff, 3), "word_t0": w["t0"],
+                                         "expected": "|(at-lead_s)-t0| <= %s" % tol})
+            except (KeyError, TypeError, AttributeError, IndexError, RecursionError) as exc:
+                findings.append({"unit": uid, "beat": beat.get("id"),
+                                 "check": "T10 beat-unreadable", "value": str(exc),
+                                 "expected": "audio/words shape readable per beat"})
     return findings, counts
 
 
@@ -210,6 +221,15 @@ def selftest():
         lambda r: _write_unit(r, 1, [_beat(0.57, {"kind": "target", "at": 0.15,
                                                   "word": "B001.w01"})]),
         ["T1", "T2"])
+    run("planted T1+T2 kind TARGET_PULSE drift still counted",
+        lambda r: _write_unit(r, 1, [_beat(0.57, {"kind": "TARGET_PULSE", "at": 0.15,
+                                                  "word": "B001.w01"})]),
+        ["T1", "T2"])
+    def audio_string(r):
+        b = _beat(0.57, {"kind": "TARGET", "at": 0.72, "word": "B001.w01"})
+        b["audio"] = "oops"
+        _write_unit(r, 1, [b])
+    run("planted T10 audio string per-beat finding", audio_string, ["T10"])
     run("planted T9 beats empty",
         lambda r: _write_unit(r, 1, []), ["T9"])
     def outside_visual(r):
@@ -243,7 +263,7 @@ def main(argv=None):
         if not _finite(args.tol) or args.tol < 0:
             raise ValueError("tol %r is not a finite non-negative number" % args.tol)
         findings, counts = check(args.plans, lo, hi, args.tol)
-    except (ValueError, KeyError, TypeError, IndexError, AttributeError, json.JSONDecodeError) as exc:
+    except (ValueError, KeyError, TypeError, IndexError, AttributeError, OSError, RecursionError, json.JSONDecodeError) as exc:
         print("target_lead_check: unreadable data: %s" % exc, file=sys.stderr)
         return 2
     for f in findings:
