@@ -1,0 +1,9 @@
+session_id: learning-1927-worker-183f0562
+RUN sync.py targeted fetch head 183f056237d3063130ce8546de6623ebbe4f1e60 quota 4713/5000 compare ahead 5 changed 47 exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml v1 Learning=condenser exit 0
+RUN audit.py resp_gap 17 trigger_gaps_open 1 closed 1 resp_gate 3/3 pipeline_age 206m exit 0
+RUN deliverable check OPS-LANE-TLDR v12 exit 0
+DECIDE picked none: no condenser instance, REG14 builder CLAIMABLE not Learning role; never mint
+DECIDE bounded audit: trigger-gap delta REG14 closed vs resp open
+DECIDE commit queued TLDR-1927 for main batcher per BATCHER RULE; no direct push (not claim/seal/review/resp)
+SKIP lane_wake.py full-tree claim: targeted sync shows condenser queue empty, claim would pick none
