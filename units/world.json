@@ -7129,7 +7129,7 @@
          -20.2
         ]
        ],
-       "share": 7,
+       "share": 4,
        "why": "hero window 1: the stream ends on the glass just above its sill, under the line where its answer is written, so it never crosses words"
       },
       {
@@ -7170,7 +7170,7 @@
          -20.2
         ]
        ],
-       "share": 7,
+       "share": 4,
        "why": "hero window 2: the stream ends on the glass just above its sill, under the line where its answer is written, so it never crosses words"
       },
       {
@@ -7211,7 +7211,7 @@
          -20.2
         ]
        ],
-       "share": 7,
+       "share": 4,
        "why": "hero window 3: the stream ends on the glass just above its sill, under the line where its answer is written, so it never crosses words"
       },
       {
@@ -7252,7 +7252,7 @@
          -20.2
         ]
        ],
-       "share": 7,
+       "share": 4,
        "why": "hero window 4: the stream ends on the glass just above its sill, under the line where its answer is written, so it never crosses words"
       },
       {
@@ -7776,9 +7776,9 @@
        "why": "a window elsewhere in the east district (sunflower spread: even, not random)"
       }
      ],
-     "lanes": 19,
-     "radius": 1.2,
-     "radius_why": "1.2 m: a stream falling on a 0.8 m pier, seen from 8.5 m, stays off the glass beside it",
+     "lanes": 9,
+     "radius": 0.5,
+     "radius_why": "round 15 (Hadi, Dec 19: swarm density not proper in places; stills at 42-51 s: each 2.4 m-wide, 19-lane stream spread over the piers and sills like drizzle around the words on the glass): 0.5 m and 9 lanes, so a stream falling on a 0.8 m pier stays on the pier and reads as one thread delivering the work, a secondary layer beside the words, which are the characters here; earlier: 1.2 m, 19 lanes",
      "widthAlong": [
       [
        0,
@@ -7809,7 +7809,7 @@
      "alpha": 1,
      "tint": 0,
      "tintFade": 0.6,
-     "share_why": "the four streams the camera follows into the windows carry 7 parts each and the twenty others 1 part, so a stream seen from 8 m is dense enough to read as a flow; seen from the sky all 24 read as threads",
+     "share_why": "round 15: 4 parts (was 7), with the narrower lane: the same line density as before in a thread a third as wide, so the shop shots lose the scattered drops, not the flow. The four streams the camera follows into the windows carry 7 parts each and the twenty others 1 part, so a stream seen from 8 m is dense enough to read as a flow; seen from the sky all 24 read as threads",
      "speed_why": "one speed profile for every stream (171 m/s in the sky): the first tokens reach the first window as 'a search' is spoken (path 1 is 525 m, from 'and' at 36.37 s to 41.14 s)",
      "widthAlong_why": "each stream narrows to 45% as it enters a window: the same density through a smaller opening",
      "loop_why": "the month's tokens keep working: once through, a mote starts again at the sky end, so the city never runs dry",
