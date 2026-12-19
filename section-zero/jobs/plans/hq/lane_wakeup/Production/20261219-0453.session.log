@@ -1,0 +1,29 @@
+session_id: prod-worker-20261219-0453-a1
+04:53:45 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; echo ---OPEN---; python3 plans/hq/asks.py open --job sz-prod-lane-tldr | head -60; echo ---LENS---; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+04:53:46 step 1 EXIT 0 seen
+04:53:50 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod0453-asks.txt; wc -l ~/workspace/scratch/prod0453-asks.txt; tail -5 ~/workspace/scratch/prod0453-asks.txt
+04:53:50 step 2 EXIT 0 193 /home/hatch/workspace/scratch/prod0453-asks.txt
+04:53:52 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0453 --side ravi --run-kind production --claim
+04:53:59 step 3 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+04:54:03 step 4 RUN python3 - <<PY
+import glob,re,collections,os,json
+c=collections.Counter(); prod=collections.Counter(); inrev=[]; subm=[]
+for f in glob.glob("plans/job_instances/*.md"):
+ t=open(f,errors="ignore").read()
+ m=re.search(r"^lifecycle:\s*(\S+)",t,re.M); rk=re.search(r"^run_kind:\s*(\S+)",t,re.M)
+ lc=m.group(1) if m else "?"; c[lc]+=1
+ if rk and rk.group(1)=="production": prod[lc]+=1
+ if lc=="IN_REVIEW": inrev.append(os.path.basename(f)[:-3])
+ if lc=="SUBMITTED": subm.append(os.path.basename(f)[:-3])
+print("all",dict(c)); print("production",dict(prod)); print("IN_REVIEW",inrev[:20],len(inrev)); print("SUBMITTED",subm[:20],len(subm))
+PY
+04:54:04 step 4 EXIT 0 all {'DONE': 803, 'INVALIDATED': 243, 'REJECTED': 35, 'KILLED': 21, 'HELD': 40, 'CANCELLED': 27, 'CLAIMABLE': 3, 'PENDING': 2, 'CLAIMED': 1}
+04:54:07 step 5 RUN grep -l "^lifecycle: \(CLAIMABLE\|PENDING\|CLAIMED\|IN_REVIEW\|SUBMITTED\)" plans/job_instances/*.md; echo ---; for f in $(grep -l "^lifecycle: \(CLAIMABLE\|PENDING\|CLAIMED\)" plans/job_instances/*.md); do echo $f; grep -E "^(instance_id|type_id|run_kind|lifecycle|claimed_by|minted_by|critique)" $f | head -8; done; ls -t ~/workspace/your_files/section-zero-pdfs-ravi/unit-08/ 2>/dev/null | head; find ~/workspace -maxdepth 4 -path "*unit-08*STATUS.json" 2>/dev/null | head
+04:54:11 step 5 EXIT 0 plans/job_instances/PDF-FRESH-CHECK-U8-noema-R40.md
+04:54:13 step 6 RUN cat ~/workspace/your_files/section-zero-pdfs-ravi/unit-08/STATUS.json; echo; ls -l --time-style=+%H:%M ~/workspace/your_files/section-zero-pdfs-ravi/unit-08/unit-08-ravi-v15.pdf ~/workspace/your_files/section-zero-pdfs-ravi/unit-08/*v15* 2>/dev/null; grep -A6 "^critique:" plans/job_instances/PDF-SEG-CONTEXT-U11S2-ravi-REG19.md; grep -A6 "^critique:" plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG11.md
+04:54:13 step 6 EXIT 0 {
+04:54:26 step 7 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp production --concept C188 --what "fix repo shallow fetch: git fetch --depth 1500 origin muse/sz-jobs exits 128 shallow file has changed since we read it while FETCH_HEAD still moves, so fresh-git verification cannot trust fetch exit" --evidence "Production 0453 fetch exit128 twice 04:53, FETCH_HEAD b0922e4ba0 09:54:08Z; lane_wake exit4 NONE claimable"
+04:54:26 step 7 EXIT 0 A-1216
+04:54:41 DECIDE picked none caught up, no duplicate critique, A-1216 for shallow fetch
+04:54:41 step 8 RUN python3 plans/context/jobcommit.py TLDR-P0453 "Production 0453 wakeup picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-0453.md plans/hq/lane_wakeup/Production/20261219-0453.session.log plans/hq/asks.jsonl --author ravi
+04:54:43 step 8 EXIT 0 2026-12-19 04:54:43 QUEUED TLDR-P0453 catalog/done (rowless): Production 0453 wakeup picked none caught up (3 files, depth 2)

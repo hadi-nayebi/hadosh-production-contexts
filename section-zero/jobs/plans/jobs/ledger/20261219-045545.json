@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "CLAIM-Context-0453",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S2-ravi-REG19.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U11S2-ravi-REG19 by Context-0453 before work",
+  "enqueued_at": 1797674082.1341662
+ },
+ {
+  "job_id": "TLDR-P0453",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-0453.md",
+   "hq/lane_wakeup/Production/20261219-0453.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 62,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0453 wakeup picked none caught up",
+  "enqueued_at": 1797674083.5361266
+ },
+ {
+  "job_id": "TLDR-0453a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2448.lock",
+   "hq/inbox_ravi/r-2448.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake0453 answer n-3090 credit R53 xreview R40 REG19 claimable pickup blocker",
+  "enqueued_at": 1797674101.9398713
+ }
+]

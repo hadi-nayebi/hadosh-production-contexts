@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S2-ravi-REG19
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG19 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-11 S2 (panels P4,P5,P6; beats B095.3,B095.4,B095.5, no consolidations) from DONE PDF-SEGMENT-U11-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-11 S2 (earlier unit-11: S3
@@ -106,8 +106,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-0453
+claimed_at: '2026-12-19T09:54:40+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -143,7 +143,9 @@ critique:
   by: mint0442
   at: '2026-12-19T09:45:32+00:00'
   verdict: fixed
-  note: 'pass1 mint0442, 2 iterations: it1 candidates: RAISE10 U8 cap79 done, U9/U6/U7 raised work79 cap, U10 r27 work77.25 but no legibility on sha 8a9d7ada (ready_when blocks), APPLY blocked STAMP80 0 DONE, FRESH/LEGIBILITY reviewer-role not Context-builder; chose graduated SEG-CONTEXT regression REG19 U11S2 first-ever S2 round, deps SEGMENT-U11-PROD + SEG-CONTEXT-U11S1-PROD both DONE, targets absent, held_on empty pri3. it2 audit PENDING p0 C3 paired noema copy owed + C54 standards_sha missing inherited REG18 shape, fixed standards_sha git oid 02ed877b; pass2 owed non-minting noema, never self-pass'
+  note: 'pass1 mint0442, 2 iterations: it1 candidates: RAISE10 U8 cap79 done, U9/U6/U7 raised work79 cap, U10 r27 work77.25 but no legibility on sha 8a9d7ada (ready_when blocks), APPLY blocked STAMP80 0
+    DONE, FRESH/LEGIBILITY reviewer-role not Context-builder; chose graduated SEG-CONTEXT regression REG19 U11S2 first-ever S2 round, deps SEGMENT-U11-PROD + SEG-CONTEXT-U11S1-PROD both DONE, targets absent,
+    held_on empty pri3. it2 audit PENDING p0 C3 paired noema copy owed + C54 standards_sha missing inherited REG18 shape, fixed standards_sha git oid 02ed877b; pass2 owed non-minting noema, never self-pass'
   side: ravi
   fixes:
   - standards_sha=02ed877b55a3918d22303713c825040800d81cb2
@@ -151,12 +153,15 @@ critique:
   by: noema-antistall0448
   at: '2026-12-19T09:52:41+00:00'
   verdict: clean
-  note: 'pass2 non-minting noema answering r-2447: first-ever U11S2 SEG-CONTEXT round distinct S3/S5/S6/S4 REG9/16/17/18, deps SEGMENT-U11-PROD + SEG-CONTEXT-U11S1-PROD DONE per pass1, standards_sha 02ed877b fixed, targets absent, held_on empty pri3, input_sha cd86c660 skill_sha 80910dfc; paired noema copy minted same batch'
+  note: 'pass2 non-minting noema answering r-2447: first-ever U11S2 SEG-CONTEXT round distinct S3/S5/S6/S4 REG9/16/17/18, deps SEGMENT-U11-PROD + SEG-CONTEXT-U11S1-PROD DONE per pass1, standards_sha 02ed877b
+    fixed, targets absent, held_on empty pri3, input_sha cd86c660 skill_sha 80910dfc; paired noema copy minted same batch'
   side: noema
 history:
 - 2026-12-19T09:45:07+00:00 PLANNED->PENDING minted
 - 2026-12-19T09:52:41+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0448
+- 2026-12-19T09:54:40+00:00 CLAIMABLE->CLAIMED by Context-0453
 maker_run: ''
+kill_at: '2026-12-19T10:14:40+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

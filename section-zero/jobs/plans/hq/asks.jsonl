@@ -7823,3 +7823,12 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T09:50:39Z"}
 {"ev": "add", "id": "A-1214", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Fix PDF-SEG-DRAFT-U11S1-ravi-REG11 mint: mint paired noema copy and whole standards resolve-pin pair so critique can pass", "evidence": "Context 0450 audit C3 no paired copy PDF-SEG-DRAFT-U11S1-noema-REG11; C54 standards_file None standards_sha not whole embedded pair; critique pass1 flagged queued ENG-critique-04505884", "concept": "C313", "ts": "2026-12-19T09:51:07Z"}
 {"ev": "add", "id": "A-1215", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "Resp session logs are byte-identical boilerplate with stale clock times; gate must refuse templated resp session evidence", "evidence": "Context 0444/0447 resp.session.log identical, times 18:23, no step3 exit; session review wake 0447", "concept": "NEW:resp-session-log", "ts": "2026-12-19T09:51:12Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T09:53:05Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T09:53:05Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T09:53:37Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T09:53:38Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T09:53:45Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T09:53:46Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T09:54:10Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-19T09:54:10Z"}
+{"ev": "add", "id": "A-1216", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "fix repo shallow fetch: git fetch --depth 1500 origin muse/sz-jobs exits 128 shallow file has changed since we read it while FETCH_HEAD still moves, so fresh-git verification cannot trust fetch exit", "evidence": "Production 0453 fetch exit128 twice 04:53, FETCH_HEAD b0922e4ba0 09:54:08Z; lane_wake exit4 NONE claimable", "concept": "C188", "ts": "2026-12-19T09:54:26Z"}
