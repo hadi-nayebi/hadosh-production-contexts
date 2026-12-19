@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-1034N",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2494.lock",
+   "hq/inbox_ravi/r-2494.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "answer n-3153 n-3154, workers launched mint/gate/C208",
+  "enqueued_at": 1797694607.7050629
+ },
+ {
+  "job_id": "TLDR-1035",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-1035.md",
+   "hq/lane_wakeup/Context/20261219-1035.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 1035 picked none REG37 submitted/claimed",
+  "enqueued_at": 1797694620.9613392
+ },
+ {
+  "job_id": "SWEEP-1038",
+  "author": "ravi",
+  "files": [
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
