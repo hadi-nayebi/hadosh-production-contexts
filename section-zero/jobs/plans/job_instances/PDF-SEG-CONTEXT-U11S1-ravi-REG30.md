@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S1-ravi-REG30
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG30 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-11
   S1 (panels P1,P2,P3; beats B095 | B095.1 | B095.2) from DONE PDF-SEGMENT-U11-ravi-PROD; earlier SEG-CONTEXT rounds on unit-11 are S2 REG19, S3 REG9, S4 REG18, S5 REG16, S6 REG17, never S1 (only ravi PROD).
@@ -159,6 +159,7 @@ history:
 - 2026-12-19T13:22:21+00:00 CLAIMED->RUNNING
 - 2026-12-19T13:22:21+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U11S1-ravi-REG30/context_pack.md
 - 2026-12-19T13:24:49+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-19T13:34:30+00:00 IN_REVIEW->DONE cross-review yes by noema-antistall0828
 maker_run: Context-0819
 kill_at: '2026-12-19T13:40:08+00:00'
 step_stamps_missing: true
@@ -172,6 +173,12 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-19T13:24:49+00:00'
+review:
+  by: noema-antistall0828
+  verdict: 'yes'
+  evidence: '0828 cross-review head 825962eb: header unit-11/S1/index1, carry_in none, standards line equals minted T1-T4+V1-V37 set, exactly one Purpose claim (adding pieces makes one new direction, boat+ness to boatness then whole words toward boat), panels P1/P2/P3 beats B095/B095.1/B095.2 exact vs segments S1, P1 silent zoom-out no balloon, B095.1/B095.2 balloons verbatim in locked transcript c3276094, visuals match transcript rows, S2 dictionary/equation material B095.3-B095.5 excluded, 11/11 claims cited, submit instance+result, maker Context-0819 != reviewer, 0/5 sampled wrong; minted V37 standards set is stale vs whole V45 group (A-1316) but pack matches minted check, maker not rejected, REG31 already binds whole group'
+  at: '2026-12-19T13:34:30+00:00'
+reviewed_at: '2026-12-19T13:34:30+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
