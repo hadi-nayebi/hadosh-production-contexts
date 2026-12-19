@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "LIAISON-1013",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261219-1018__liaison__1018.md",
+   "hq/team_ravi/liaison-20261219-1019__liaison__1019.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 10:13 n-3147..3150 brief ask A-1371",
+  "enqueued_at": 1797693549.9749746
+ },
+ {
+  "job_id": "SWEEP-1020",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1014-resp.md",
+   "hq/team_ravi/production-20261219-1017__production__1017.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
