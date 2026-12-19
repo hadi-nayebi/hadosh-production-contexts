@@ -1,0 +1,14 @@
+session_id: prod-33bc29fe5c90
+12:30:20 step 1 RUN read OPS-LANE-WAKEUP.md + previous 20261219-1228.md/-resp.md
+12:30:20 step 1 EXIT 0 previous picked none, REG41 DONE, REG40 IN_REVIEW
+12:30:40 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+12:30:44 step 2 EXIT 0 FETCH_HEAD 7b267a5c0257 batch 12:30:19
+12:31:00 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+12:31:01 step 3 EXIT 0 seen ok, 205 open, lens truth
+12:31:29 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1230 --side ravi --run-kind production --claim
+12:31:33 step 4 EXIT 4 NONE claimable, skipped noema REG40+REG41 side!=ravi, resp-debt 5 oldest 20261218-0110
+12:31:50 step 5 RUN production census + REG40/41/42/43 lifecycle grep
+12:31:51 step 5 EXIT 0 production DONE267 HELD37 0 open; test CLAIMABLE2 IN_REVIEW1 PENDING4; ravi REG40 IN_REVIEW, ravi REG41 DONE, REG42/43 PENDING pass2 owed noema
+12:32:16 step 6 RUN asks.py add NOEMA REG42+REG43 pass2
+12:32:16 step 6 EXIT 0 A-1414
+DECIDE picked none is caught up ravi-side, not a mint fault beyond A-1372; capacity to graduation support
