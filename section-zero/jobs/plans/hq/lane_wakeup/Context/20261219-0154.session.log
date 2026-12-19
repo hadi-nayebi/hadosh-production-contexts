@@ -1,0 +1,12 @@
+session_id: worker-20261219-0154-ctx
+01:54:45 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+01:54:49 step 1 EXIT 0 fetch done
+01:54:49 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+01:54:51 step 2 EXIT 0 asks captured
+01:55:01 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0154 --side ravi --claim
+01:55:10 step 3 EXIT 3 lane_wake result above
+01:55:20 step 4 RUN grep lifecycle census plans/job_instances
+01:55:20 step 4 EXIT 0 census recorded
+01:55:20 DECIDE picked none mint fault repeat A-1069/A-1105 no duplicate ask
+01:55:35 step 5 RUN python3 plans/context/jobcommit.py TLDR-0154 Context wakeup picked none --files plans/hq/lane_wakeup/Context/20261219-0154.md plans/hq/lane_wakeup/Context/20261219-0154.session.log --author ravi
+01:55:36 step 5 EXIT 0 queued TLDR-0154

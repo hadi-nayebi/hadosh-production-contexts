@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "TLDR-0154",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0154-resp.md",
+   "hq/lane_wakeup/Context/20261219-0154-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0154.md",
+   "hq/lane_wakeup/Context/20261219-0154.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 55,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 0154 picked none mint starved"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0154",
+  "enqueued_at": 1797663336.4925697
+ },
+ {
+  "job_id": "TLDR-0154a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2415.lock",
+   "hq/inbox_ravi/r-2415.md",
+   "jobs/ctx/TLDR-0154a.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "sprint 0154 answer n-3069 U6v16 U7v15 U8v8",
+  "enqueued_at": 1797663378.558609
+ },
+ {
+  "job_id": "SWEEP-0156",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-0154__context__0154.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
