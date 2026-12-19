@@ -1,0 +1,16 @@
+session_id: execute-1351-0cee062f7ad9
+RUN read OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v16 + lanes.noema.yaml exit 0
+RUN sync broad recursive fetch filter 4219 files exit killed (quota guard)
+DECIDE targeted compare sync 3203f1fe..8b4b518e, fetch 44 relevant files exit 0 quota 4756
+RUN read r-2525 + previous Execute 1312 queued critique REG18 exit 0
+RUN lane_wake --lane Execute --worker Execute-1351 --side noema --claim exit 0 claimed REG46 kill 19:15:49Z
+SKIP REG18-noema claim refused missing STYLE_PAIRS.md locally, REG19-ravi awaiting own-side review
+RUN read claim instructions 538 lines + REG45 pack + transcript + segments exit 0
+RUN fetch pinned blobs segments d8e9b4bc transcript f120a07a standards 02ed877b exit 0
+DECIDE pack shape mirrors REG45 DONE, exact balloons, carry_in S2, no S4 leak
+RUN pdf_checks context exit 1 cite root unprovisioned, note check exit 0
+RUN cite_mirror recon mismatch then -0500 tz variant match 8b4b518e exit 0
+RUN pdf_checks context with SZ_GIT_ROOT exit 0 PASS, purpose-count 1, note PASS
+RUN jobs.py seal REG46 --by Execute-1351 --no-commit exit 0 SUBMITTED own 2.9
+RUN remote check REG46 CLAIMABLE unclaimed head 69118dec quota 4714 exit 0
+DECIDE land seal+WAKEUP+log via gh_batch direct route (pickup fix), readback after

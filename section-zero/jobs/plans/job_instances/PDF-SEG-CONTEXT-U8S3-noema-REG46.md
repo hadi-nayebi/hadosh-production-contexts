@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U8S3-noema-REG46
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG46 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-08
   S3 (panels P7,P8,P9,P10; beats B080, B080.1, B082.1, B082.2) from DONE PDF-SEGMENT-U8-ravi-REG13; REG45 covered unit-08 S2 (DONE both sides), so unit-08 S3 is the next unpaired segment in story order
@@ -106,10 +106,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Execute-1351
+claimed_at: '2026-12-19T18:55:49+00:00'
+done_at: '2026-12-19T18:58:45+00:00'
+own_minutes: 2.9
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -143,19 +143,33 @@ critique:
   by: ravi-mint1340
   at: '2026-12-19T18:44:28+00:00'
   verdict: clean
-  note: 'pass1 checked twice before record (create-criticize-update x2): (1) REG46 input unit-08 S3 panels P7-P10 beats B080/B080.1/B082.1/B082.2 index3 of 4 prev S2 per DONE PDF-SEGMENT-U8-ravi-REG13 segments.json d8e9b4bc, prev S2 context REG45 DONE both sides in git, no prior U8S3 context pair (only ravi-PROD on older segmentation), next unpaired segment after REG45 U8S2, priority10 held_on empty, objective aspect matches locked B080 readable neighborhoods B080.1 man-woman/brother-sister/king-queen B082.1 same step gender B082.2 boat-boats/house-houses plurality, no S2 repeat no S4 invent. (2) recheck: pair diff side tokens+mint second only, input_sha 9e46db60 identical both, type v12, 3 source pins segments d8e9b4bc transcript f120a07a standards 02ed877b blob-exact in fresh git, standards_ids WHOLE T1-T4 V1-V45 per A-1316, deliverable check binds --unit unit-08 --segment S3 --segment-index 3 --prev-segment S2, target context_pack absent both sides, mint_critique audit p0 clean both; pass2 owed noema (minted_by ravi both), leave PENDING'
+  note: 'pass1 checked twice before record (create-criticize-update x2): (1) REG46 input unit-08 S3 panels P7-P10 beats B080/B080.1/B082.1/B082.2 index3 of 4 prev S2 per DONE PDF-SEGMENT-U8-ravi-REG13 segments.json
+    d8e9b4bc, prev S2 context REG45 DONE both sides in git, no prior U8S3 context pair (only ravi-PROD on older segmentation), next unpaired segment after REG45 U8S2, priority10 held_on empty, objective
+    aspect matches locked B080 readable neighborhoods B080.1 man-woman/brother-sister/king-queen B082.1 same step gender B082.2 boat-boats/house-houses plurality, no S2 repeat no S4 invent. (2) recheck:
+    pair diff side tokens+mint second only, input_sha 9e46db60 identical both, type v12, 3 source pins segments d8e9b4bc transcript f120a07a standards 02ed877b blob-exact in fresh git, standards_ids WHOLE
+    T1-T4 V1-V45 per A-1316, deliverable check binds --unit unit-08 --segment S3 --segment-index 3 --prev-segment S2, target context_pack absent both sides, mint_critique audit p0 clean both; pass2 owed
+    noema (minted_by ravi both), leave PENDING'
   side: ravi
 - pass: 2
   by: Execute-1343
   at: '2026-12-19T18:48:14+00:00'
   verdict: clean
-  note: 'pass2 Execute-1343 non-minting side, verified independently not from pass1: segments d8e9b4bc S3 = P7/B080 P8/B080.1 P9/B082.1 P10/B082.2 index3 of 4 prev S2, transcript f120a07a rows verbatim B080 some neighborhoods up here we can already read, B080.1 man to woman brother to sister king to queen, B082.1 different places the same step each points toward the idea of gender, B082.2 boat to boats house to houses one direction toward plurality - objective matches locked lines, no S2 B079.4-B079.6 repeated as new, no S4 B082.4-B082.8 rise/look-back/shared-English invented; producer PDF-SEGMENT-U8-ravi-REG13 DONE, prev S2 context REG45 DONE both sides; pair input_sha 9e46db60 skill_sha 80910dfc type v12 identical, source pins segments d8e9b4bc transcript f120a07a standards 02ed877b blob-exact at head, standards_ids whole T1-T4 V1-V45 no V46, target context_pack absent both, held_on empty; left PENDING for picker readiness flip to CLAIMABLE'
+  note: 'pass2 Execute-1343 non-minting side, verified independently not from pass1: segments d8e9b4bc S3 = P7/B080 P8/B080.1 P9/B082.1 P10/B082.2 index3 of 4 prev S2, transcript f120a07a rows verbatim
+    B080 some neighborhoods up here we can already read, B080.1 man to woman brother to sister king to queen, B082.1 different places the same step each points toward the idea of gender, B082.2 boat to
+    boats house to houses one direction toward plurality - objective matches locked lines, no S2 B079.4-B079.6 repeated as new, no S4 B082.4-B082.8 rise/look-back/shared-English invented; producer PDF-SEGMENT-U8-ravi-REG13
+    DONE, prev S2 context REG45 DONE both sides; pair input_sha 9e46db60 skill_sha 80910dfc type v12 identical, source pins segments d8e9b4bc transcript f120a07a standards 02ed877b blob-exact at head, standards_ids
+    whole T1-T4 V1-V45 no V46, target context_pack absent both, held_on empty; left PENDING for picker readiness flip to CLAIMABLE'
   side: noema
 minted_by: ravi
 history:
 - 2026-12-19T18:43:49+00:00 PLANNED->PENDING minted
 - 2026-12-19T18:53:42+00:00 PENDING->CLAIMABLE inputs ready picker flip noema-wake1348 pass2 clean held_on empty
-maker_run: ''
+- 2026-12-19T18:55:49+00:00 CLAIMABLE->CLAIMED by Execute-1351
+- 2026-12-19T18:58:45+00:00 CLAIMED->RUNNING
+- 2026-12-19T18:58:45+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U8S3-noema-REG46/context_pack.md
+maker_run: Execute-1351
+kill_at: '2026-12-19T19:15:49+00:00'
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U8S3-noema-REG46/context_pack.md
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
