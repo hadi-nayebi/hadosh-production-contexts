@@ -15,8 +15,11 @@ This module is the shared critique layer for TEST rounds:
 
 The gate (jobs.py readiness / lane_wake) calls critique_ok; only run_kind test
 instances are gated (production mints are reviewed by the side chat only,
-Hadi 2026-12-16 20:19).  Pass 2 must not be recorded by the stream that minted
-the round (the minting side never criticises its own mint twice alone).
+Hadi 2026-12-16 20:19).  SINGLE-LEAD pass 2 (Hadi 2026-12-19 16:42: Noema
+stopped, Ravi runs everything, nothing waits on Noema): the pass-2 critic must
+be a distinct stream from the minter, the pass-1 critic and the input
+producers; the side label alone never refuses, and no approval-deadline wait
+applies to a distinct-stream critic.
 
 CLI:
   mint_critique.py audit [--types T,..] [--json]       one pass over open rounds
@@ -192,50 +195,86 @@ def own_passes(fm):
         return []
     return [p for p in ps if _at(p.get("at")) and _at(p.get("at")) >= t0]
 
-# APPROVAL DEADLINE (UNBLOCK-2210; Hadi 2026-12-17 22:08-22:11 "solve the blockers" / "we will
-# bypass it"; mirror of D63 review deadline and D64 claim deadline, REVFALLBACK-0034/CLAIMDL-0041):
-# a test round whose pass 2+ has been owed >= APPROVAL_DEADLINE_MIN after its latest pass may take
-# that pass from ANY critic that did not mint it, did not record an earlier pass and did not
-# produce its inputs, either side; recorded pass2_by_fallback: true. Source of 30: D63/D64.
+# SINGLE-LEAD PASS-2 INDEPENDENCE (Hadi 2026-12-19 16:42: Noema stopped, Ravi
+# runs everything including reviews, nothing waits on Noema; REG48 pair minted
+# pass1 clean 21:45Z, independent Ravi critic verified clean, but the old
+# non-minting-side rule + 30m approval deadline idled lanes 30m per fresh
+# pair). Supersedes UNBLOCK-2210's side/deadline gate: a pass 2+ critic is
+# independent iff its stream is distinct from the minter stream, every earlier
+# pass critic, and every input producer. Side label alone never refuses.
+# A bare lead name (minted_by "ravi") names a side, not a stream: a suffixed
+# critic stream (ravi-critic1646) is distinct from it, while the bare lead
+# itself, the exact minter stream, and its -p<N>/suffixed variants are not.
+# APPROVAL_DEADLINE_MIN stays only as a legacy constant for lane_wake text.
 APPROVAL_DEADLINE_MIN = 30
+def _stream_conflict(critic, other):
+    """True when critic cannot be shown distinct from `other`'s stream."""
+    sc, so = _stream(critic), _stream(other)
+    if not sc or not so:
+        return False
+    if sc == so:
+        return True
+    if so in ("ravi", "noema") and sc.startswith(so + "-"):
+        return False   # bare other = side label; suffixed critic is a distinct stream
+    if sc in ("ravi", "noema") and so.startswith(sc + "-"):
+        return True    # bare-lead critic vs that lead's stream: distinctness unprovable
+    return sc.startswith(so + "-") or so.startswith(sc + "-")
+def _minter_stream(fm):
+    return fm.get("minted_by") or fm.get("writer") or ""
 def _latest_at(fm):
     ts = [t for t in (_at(p.get("at")) for p in own_passes(fm)) if t]  # A-987 inherited stamps start no clock
     return max(ts) if ts else None
 def pass2_fallback_due(fm, now=None):
+    """Legacy name (lane_wake): a distinct-stream pass 2+ is due immediately
+    once owed -- no 30m approval-deadline wait under single-lead (16:42)."""
     if str(fm.get("run_kind", "")).strip() != "test": return False
-    n = critique_needed(fm)
-    if n < 2: return False
-    t = _latest_at(fm)
-    now = now or dt.datetime.now(dt.timezone.utc)
-    return bool(t) and (now - t).total_seconds() >= APPROVAL_DEADLINE_MIN * 60
+    return critique_needed(fm) >= 2
+_INPUT_MAKER_CACHE = {}
 def input_makers(fm, read=None):
-    """Streams that claimed/produced this round's depends_on instances (never fallback critics)."""
+    """Streams that claimed/produced this round's depends_on instances (never pass-2 critics)."""
     out = set()
     for d in fm.get("depends_on_instances") or []:
-        try:
-            dfm = read(d) if read else load(inst_path(str(d)))[0]
-        except Exception:
-            continue
+        dfm = None
+        if read:
+            try: dfm = read(d)
+            except Exception: continue
+        else:
+            path = inst_path(str(d))
+            try: key = (path, os.path.getmtime(path), os.path.getsize(path))
+            except OSError: continue
+            if key not in _INPUT_MAKER_CACHE:
+                try: _INPUT_MAKER_CACHE[key] = load(path)[0]
+                except Exception: _INPUT_MAKER_CACHE[key] = {}
+            dfm = _INPUT_MAKER_CACHE[key]
         for k in ("claimed_by", "run_by", "submitted_by"):
             if dfm.get(k): out.add(_stream(dfm.get(k)))
         for h in dfm.get("history") or []:
             if isinstance(h, dict) and h.get("by"): out.add(_stream(h.get("by")))
     out.discard("")
     return out
+def _pass2_independence_reason(fm, by):
+    """'' when `by` is a distinct stream from minter + input producers."""
+    if _stream_conflict(by, _minter_stream(fm)):
+        return f"critic {by!r} is the minter stream ({_minter_stream(fm)!r})"
+    for maker in sorted(input_makers(fm)):
+        if _stream_conflict(by, maker):
+            return f"critic {by!r} produced this round's inputs ({maker!r})"
+    return ""
 def _fallback_pass_ok(fm, ps, i):
+    """Legacy pass2_by_fallback stamps: valid iff distinct-stream independent
+    (no deadline: a flagged pass recorded <30m after pass 1 now counts)."""
     p = ps[i]
     if not p.get("pass2_by_fallback"): return False
-    t = _at(p.get("at")); prev = [x for x in (_at(e.get("at")) for e in ps[:i]) if x]
-    if not t or not prev or (t - max(prev)).total_seconds() < APPROVAL_DEADLINE_MIN * 60: return False
-    st = _stream(p.get("by"))
-    return bool(st) and st != _stream(fm.get("minted_by")) and st not in {_stream(e.get("by")) for e in ps[:i]}
+    if not str(p.get("by") or "").strip(): return False
+    if _pass2_independence_reason(fm, p.get("by")): return False
+    return not any(_stream_conflict(p.get("by"), e.get("by")) for e in ps[:i])
 
 def critique_ok(fm):
     """True when the instance needs no more critique before it is claimable.
 
     GAPS-0436 C430: the gate validates the marks themselves, not only their
     count. may_record() enforces independence at record time, but a hand-edited
-    critique: block (same critic twice, minting-side pass 2, passes 2+3 with no
+    critique: block (same critic twice, minter/input-maker pass 2, passes 2+3 with no
     pass 1, fixed with no fixes) previously read as ok and opened CLAIMABLE --
     the hand-off mark existed with no gate behind it (Hadi 19:51)."""
     if str(fm.get("run_kind", "")).strip() != "test":
@@ -245,8 +284,12 @@ def critique_ok(fm):
         nums = sorted(int(p.get("pass")) for p in ps)
     except (TypeError, ValueError):
         return False
-    # GATE4-1415: self-passes never count (dropped, not fatal), so a genuine later pass still opens it.
-    ps = [p for i, p in enumerate(ps) if int(p.get("pass")) < 2 or not self_pass_reason(ps[:i], p)]
+    # GATE4-1415 + single-lead 16:42: self-passes and non-independent passes
+    # (minter stream / input producer) never count (dropped, not fatal), so a
+    # genuine later distinct-stream pass still opens it; side label alone
+    # never drops a pass.
+    ps = [p for i, p in enumerate(ps) if int(p.get("pass")) < 2
+          or not (self_pass_reason(ps[:i], p) or _pass2_independence_reason(fm, p.get("by")))]
     nums = sorted(int(p.get("pass")) for p in ps)
     # Duplicate pass numbers are real (parallel critics both record pass 1:
     # PDF-ASSEMBLE-U13-noema-REG5), so numbering need not be unique; what must
@@ -256,17 +299,11 @@ def critique_ok(fm):
     bys = [str(p.get("by", "")).strip().lower() for p in ps]
     if not all(bys) or len(set(bys)) < MIN_PASSES:
         return False
-    ms = minting_side(fm)
     for _i, p in enumerate(ps):
         if not str(p.get("note") or "").strip():
             return False
         if str(p.get("verdict", "")).lower() == "fixed" and not p.get("fixes"):
             return False
-        if int(p.get("pass")) >= 2:
-            side = _side_of(p.get("side")) or _side_of(p.get("by"))
-            if not side or (ms and side == ms):
-                if not (side and _fallback_pass_ok(fm, ps, _i)):   # UNBLOCK-2210 approval deadline
-                    return False
     # List order is append order: the newest mark decides. max(pass) took the
     # first of duplicate pass-2 entries, so a flagged pass 2 recorded after a
     # clean pass 2 still read ok (PDF-LEGIBILITY-U3-noema-CAL7, CLAIMABLE).
@@ -304,8 +341,10 @@ def minting_side(fm):
     return _side_of(fm.get("minted_by")) or _side_of(fm.get("writer"))
 
 def may_record(fm, n, by, by_side="", fallback=False):
-    """Hadi 01:30/01:31: pass 2+ is never recorded by the minting side, and never by the
-    critic who recorded an earlier pass (an iteration needs a second look)."""
+    """Hadi 01:30/01:31 + single-lead 2026-12-19 16:42: pass 2+ is recorded by a
+    stream distinct from the minter, earlier critics and input producers;
+    side label alone never refuses and no deadline wait applies. `fallback`
+    is accepted for legacy callers and changes nothing."""
     if n < 1:
         return False, "pass numbers start at 1"
     owed = critique_needed(fm) or (max([int(p["pass"]) for p in own_passes(fm)] or [0]) + 1)
@@ -323,16 +362,9 @@ def may_record(fm, n, by, by_side="", fallback=False):
             return False, f"pass 1 refused: late pass 1 is the minting side's ({ms}), critic side {side or 'unknown'}"
     if n >= 2:
         side = _side_of(by_side) or _side_of(by)
-        ms = minting_side(fm)
-        if ms and not side:
-            return False, f"pass {n} refused: critic side unknown (pass --side ravi|noema); pass 2+ must be shown non-minting"
-        if ms and side == ms:
-            if not fallback:
-                return False, f"pass {n} refused: {by} is on the minting side ({ms}); pass 2+ needs a non-minting critic (or --fallback after the {APPROVAL_DEADLINE_MIN}m approval deadline)"
-            if not pass2_fallback_due(fm):
-                return False, f"pass {n} refused: approval deadline not reached ({APPROVAL_DEADLINE_MIN}m after latest pass)"
-            if _stream(by) == _stream(fm.get("minted_by")) or _stream(by) in input_makers(fm):
-                return False, f"pass {n} refused: {by} minted this round or produced its inputs (approval-deadline fallback excludes them)"
+        _indep = _pass2_independence_reason(fm, by)
+        if _indep:
+            return False, f"pass {n} refused: {_indep}; pass 2+ needs a distinct-stream critic (single-lead 16:42)"
         if by and any(str(p.get("by", "")).strip().lower() == by.strip().lower() for p in own_passes(fm)):
             return False, f"pass {n} refused: {by} already recorded a pass on this round; pass 2 needs another critic"
         # GATE4-1415: same stream, side mislabel, or <60 s after pass 1 is a self-pass.
@@ -357,7 +389,7 @@ def record(iid, n, by, note, verdict="clean", fixes=None, path=None, by_side="",
     ok, why = may_record(fm, n, by, by_side, fallback=fallback)
     if not ok:
         raise SystemExit(why)
-    fallback = bool(fallback) and n >= 2 and minting_side(fm) == (_side_of(by_side) or _side_of(by))
+    fallback = bool(fallback) and n >= 2   # legacy provenance stamp; independence is the gate
     if not str(note or "").strip():
         raise SystemExit(f"pass {n} refused: note is empty (the mark must say what was checked)")
     if str(verdict).lower() == "fixed" and not fixes:
@@ -832,9 +864,9 @@ def audit(iid, fm, cache, tv):
             except (TypeError, ValueError):
                 continue
             if _n >= 2 and not critique_ok(fm):
-                _why = self_pass_reason(_ps[:_i], _p)
+                _why = self_pass_reason(_ps[:_i], _p) or _pass2_independence_reason(fm, _p.get("by"))
                 if _why:
-                    f.append(("C58", f"pass {_n} is a self-pass: {_why}", "record a real non-minting pass; it does not count toward CLAIMABLE"))
+                    f.append(("C58", f"pass {_n} is a self-pass: {_why}", "record a real distinct-stream pass; it does not count toward CLAIMABLE"))
     # C61 RAISE10 source consolidation shape/headroom (A-708): U11-R11/U12-R12
     # pinned consolidation_v2.json with label-only items (no id, no unit);
     # mint_input_gate (d) now refuses that at mint, but critique audit never
@@ -2405,9 +2437,9 @@ def selftest():
         record("X", 2, "Ravi", "self pass2", path=p); chk("minter pass2 refused", False)
     except SystemExit:
         chk("minter pass2 refused", True)
-    for _by, _sd, _nm in (("Execute-0130", "ravi", "minting-side lane pass2 refused"),
-                          ("Context-0130", "", "unknown-side pass2 refused (fail closed)"),
-                          ("Ravi", "noema", "same critic as pass1 refused")):
+    chk("single-lead minting-side distinct lane pass2 allowed", may_record(fm, 2, "Execute-0130", "ravi")[0])
+    chk("single-lead unknown-side distinct pass2 allowed", may_record(fm, 2, "Context-0130", "")[0])
+    for _by, _sd, _nm in (("Ravi", "noema", "same critic as pass1 refused"),):
         try:
             record("X", 2, _by, "x", path=p, by_side=_sd); chk(_nm, False)
         except SystemExit:
@@ -2884,7 +2916,7 @@ def selftest():
     _f = _cp2.deepcopy(_g); _f["critique"].append({"pass": 2, "by": "TestB", "side": "noema", "verdict": "flagged", "note": "later flag"})
     chk("C430 flagged after clean same pass refused by gate", not critique_ok(_f))
     _f = _cp2.deepcopy(_g); _f["critique"][1]["side"] = "ravi"
-    chk("C430 minting-side pass2 refused by gate", not critique_ok(_f))
+    chk("C430 minting-side distinct-stream pass2 ok by gate (single-lead)", critique_ok(_f))
     _f = _cp2.deepcopy(_g); _f["critique"][0]["pass"] = 3
     chk("C430 passes 2+3 no pass1 refused by gate", not critique_ok(_f))
     _f = _cp2.deepcopy(_g); _f["critique"][1].update(verdict="fixed", fixes=[])
@@ -2892,7 +2924,7 @@ def selftest():
     _f = _cp2.deepcopy(_g); _f["critique"][1]["note"] = "  "
     chk("C430 empty-note pass refused by gate", not critique_ok(_f))
     _f = _cp2.deepcopy(_g); del _f["critique"][1]["side"]
-    chk("C430 pass2 unknown side refused by gate", not critique_ok(_f))
+    chk("C430 pass2 unknown side distinct-stream ok by gate (single-lead)", critique_ok(_f))
     for _args, _nm in (((1, "Other", "again"), "C430 re-recorded pass1 refused"),
                        ((4, "Reviews-2", "  "), "C430 empty note refused at record")):
         try:
@@ -4367,19 +4399,43 @@ def selftest():
            "critique": [{"pass": 1, "by": "ravi-mint", "side": "ravi", "at": _old, "verdict": "clean", "note": "p1"}]}
     _sa = os.environ.pop("SZ_AUTHOR", None)
     chk("APPRDL due after 30m", pass2_fallback_due(_fa, _now))
-    chk("APPRDL same side refused without --fallback", not may_record(_fa, 2, "Reviews-2210", "ravi")[0])
-    chk("APPRDL same side allowed with --fallback after 30m", may_record(_fa, 2, "Reviews-2210", "ravi", fallback=True)[0])
+    chk("single-lead same side allowed without --fallback", may_record(_fa, 2, "Reviews-2210", "ravi")[0])
+    chk("single-lead same side allowed with --fallback after 30m", may_record(_fa, 2, "Reviews-2210", "ravi", fallback=True)[0])
     _fb = dict(_fa, critique=[dict(_fa["critique"][0], at=_new)])
-    chk("APPRDL refused before 30m", not may_record(_fb, 2, "Reviews-2210", "ravi", fallback=True)[0])
+    chk("single-lead due immediately, no 30m wait", pass2_fallback_due(_fb, _now))
+    chk("single-lead allowed before 30m", may_record(_fb, 2, "Reviews-2210", "ravi", fallback=True)[0])
     chk("APPRDL minter refused", not may_record(_fa, 2, "ravi", "ravi", fallback=True)[0])
+    chk("single-lead pass1 stream refused", not may_record(_fa, 2, "ravi-mint", "ravi")[0])
+    chk("single-lead pass1 stream -p2 refused", not may_record(_fa, 2, "ravi-mint-p2", "ravi")[0])
     _fc = dict(_fa, critique=_fa["critique"] + [{"pass": 2, "by": "Reviews-2210", "side": "ravi", "at": _now.isoformat(timespec="seconds"),
                                                   "verdict": "clean", "note": "p2", "pass2_by_fallback": True}])
     chk("APPRDL fallback pass opens critique_ok", critique_ok(_fc))
     _fd = dict(_fc, critique=[dict(x) for x in _fc["critique"]]); _fd["critique"][1].pop("pass2_by_fallback")
-    chk("APPRDL same-side pass without flag never opens", not critique_ok(_fd))
+    chk("single-lead same-side distinct pass without flag opens", critique_ok(_fd))
     _fe = dict(_fc, critique=[dict(x) for x in _fc["critique"]]); _fe["critique"][1]["at"] = _fe["critique"][0]["at"]
-    chk("APPRDL flagged pass recorded before deadline never opens", not critique_ok(_fe))
+    chk("single-lead flagged same-second pass never opens (self-pass)", not critique_ok(_fe))
     chk("APPRDL input maker excluded", "context-2045" in input_makers({"depends_on_instances": ["D1"]}, read=lambda d: {"claimed_by": "Context-2045"}))
+    # SINGLE-LEAD REG48 shape (Hadi 16:42): minted_by ravi (bare side), pass1
+    # ravi-mint1644, input maker context-1246, critic ravi-critic1646 side ravi.
+    _im0 = globals()["input_makers"]; globals()["input_makers"] = lambda fm, read=None: {"context-1246"}
+    try:
+        _reg48 = {"run_kind": "test", "minted_by": "ravi", "depends_on_instances": ["PDF-SEG-CONTEXT-U7S5-ravi-REG44"],
+                  "critique": [{"pass": 1, "by": "ravi-mint1644", "side": "ravi", "at": _new, "verdict": "clean", "note": "p1"}]}
+        chk("REG48 distinct-stream same-side pass2 accepted immediately", may_record(_reg48, 2, "ravi-critic1646", "ravi")[0])
+        chk("REG48 same stream as pass1 refused", not may_record(_reg48, 2, "ravi-mint1644", "ravi")[0])
+        chk("REG48 input maker refused", not may_record(_reg48, 2, "Context-1246", "ravi")[0])
+        _reg48b = dict(_reg48, critique=_reg48["critique"] + [{"pass": 2, "by": "ravi-critic1646", "side": "ravi",
+                        "at": _now.isoformat(timespec="seconds"), "verdict": "clean", "note": "p2"}])
+        chk("REG48 picker critique_ok true", critique_ok(_reg48b))
+        _reg48c = dict(_reg48, critique=_reg48["critique"] + [{"pass": 2, "by": "Context-1246", "side": "ravi",
+                        "at": _now.isoformat(timespec="seconds"), "verdict": "clean", "note": "p2"}])
+        chk("REG48 input-maker pass2 critique_ok false", not critique_ok(_reg48c))
+        _reg48d = dict(_reg48, minted_by="ravi-mint1644",
+                       critique=[dict(_reg48["critique"][0], by="someone-else")])
+        chk("single-lead minter stream refused", not may_record(_reg48d, 2, "ravi-mint1644", "ravi")[0])
+        chk("single-lead distinct from named minter stream allowed", may_record(_reg48d, 2, "ravi-critic1646", "ravi")[0])
+    finally:
+        globals()["input_makers"] = _im0
     if _sa is not None: os.environ["SZ_AUTHOR"] = _sa
     # C69 plants (n-3091 acceptance): stale descriptive sha must refuse
     _pdf69 = "4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9"
@@ -4474,8 +4530,8 @@ def main():
     r = s.add_parser("record"); r.add_argument("instance"); r.add_argument("--pass", dest="n", type=int, required=True)
     r.add_argument("--by", required=True); r.add_argument("--note", required=True)
     r.add_argument("--verdict", default="clean", choices=["clean", "fixed", "flagged"]); r.add_argument("--fix", action="append")
-    r.add_argument("--side", default="", choices=["", "ravi", "noema"], help="critic's side; pass 2+ must be non-minting")
-    r.add_argument("--fallback", action="store_true", help="UNBLOCK-2210 approval deadline: pass 2+ owed >=30m, non-minter non-input-maker critic, either side")
+    r.add_argument("--side", default="", choices=["", "ravi", "noema"], help="critic's side label (provenance; distinct stream is the pass-2 gate)")
+    r.add_argument("--fallback", action="store_true", help="legacy provenance stamp; single-lead distinct-stream pass 2 needs no deadline")
     o = s.add_parser("ok"); o.add_argument("instance")
     s.add_parser("selftest")
     x = ap.parse_args()

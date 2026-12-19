@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U7S5-ravi-REG48
 type_version: 20
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG48 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S5 panels P10,P11,P12,P13 beats B078,B081,B082,B079 from DONE PDF-SEG-CONTEXT-U7S5-ravi-REG44 context pack (same pack both sides) and DONE PDF-SEGMENT-U7-pool-PROD segments.json. Why this fill: REG21
@@ -169,8 +169,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-1655
+claimed_at: '2026-12-19T21:55:46+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -218,11 +218,25 @@ critique:
   by: ravi-mint1644
   at: '2026-12-19T21:45:20+00:00'
   verdict: clean
-  note: 'pass1 checked twice (create-criticize-update x2): (1) unit-07 S5 panels P10-P13 beats B078/B081/B082/B079 exact in DONE pool-PROD segments 8f82a9dd, DONE REG44 context pack 8961e061 both sides, transcript b7665d70 standards 02ed877b pins blob-exact fresh FETCH_HEAD 92061598, first U7S5 draft pair at v20 distinct from REG21 U7S2/REG22 U7S3, objective matches locked regroup/concept-space, priority10 held_on empty. (2) recheck: pair input_sha 831d1f2f skill_sha ebec009f identical, mint_critique audit p0 clean both exit0, targets side-disjoint briefs P10-P13, accept_output false; pass2 owed non-minting side, leave PENDING (Noema stopped 16:42: pass2 = independent non-maker Ravi worker via fallback/machinery update, never wait Noema)'
+  note: 'pass1 checked twice (create-criticize-update x2): (1) unit-07 S5 panels P10-P13 beats B078/B081/B082/B079 exact in DONE pool-PROD segments 8f82a9dd, DONE REG44 context pack 8961e061 both sides,
+    transcript b7665d70 standards 02ed877b pins blob-exact fresh FETCH_HEAD 92061598, first U7S5 draft pair at v20 distinct from REG21 U7S2/REG22 U7S3, objective matches locked regroup/concept-space, priority10
+    held_on empty. (2) recheck: pair input_sha 831d1f2f skill_sha ebec009f identical, mint_critique audit p0 clean both exit0, targets side-disjoint briefs P10-P13, accept_output false; pass2 owed non-minting
+    side, leave PENDING (Noema stopped 16:42: pass2 = independent non-maker Ravi worker via fallback/machinery update, never wait Noema)'
+  side: ravi
+- pass: 2
+  by: ravi-critic1646
+  at: '2026-12-19T21:55:13+00:00'
+  verdict: clean
+  note: 'pass2 distinct-stream single-lead (Hadi 2026-12-19 16:42 Noema stopped): mint_critique audit clean exit0 both copies, pair inputs/pins/objective as pass1 verified (U7S5 P10-P13, REG44 context,
+    transcript/standards pins), critic distinct from minter ravi, pass1 ravi-mint1644 and input maker context-1246; side label alone no longer refuses'
   side: ravi
 minted_by: ravi
 history:
 - 2026-12-19T21:44:17+00:00 PLANNED->PENDING minted
+- 2026-12-19T21:55:42+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-19T21:55:46+00:00 CLAIMABLE->CLAIMED by TestB-1655
+kill_at: '2026-12-19T22:15:46+00:00'
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
