@@ -1,0 +1,15 @@
+session_id: execute-1543-9b9577ec5259
+RUN read multi_agent_video_studio SKILL.md + execute-20261219-1519 WAKEUP/manifest/session exit 0
+DECIDE delta sync from 1519 base, targeted fresh fetch, claim/seal via direct gh_batch per pickup fix, other pushes main batcher
+RUN sync_delta.py head 9e76e5073141 quota 4883 after, changed 7 fetched 6 skipped HQ.json large, ops v12/v16 lanes Execute builder, census CLAIMABLE noema 2 (REG47 U8S4, REG20 U6S4) ravi 2, IN_REVIEW 0 exit 0
+RUN lane_wake.py --lane Execute --worker Execute-1543 --side noema --claim exit 0 claimed PDF-SEG-CONTEXT-U8S4-noema-REG47 kill 21:07:24Z, resp-debt ESCALATION 255 oldest 20261216-2037, ravi twins skipped side mismatch
+RUN gh_batch claim landing exit 0 commit 9b9577ec5259c22c8d9a492eb3489c41eedfb597
+RUN read injected instructions file full (history, standards T1-T4 V1-V45, type v12) exit 0
+RUN fetch_sources.py segments/transcript/REG46 packs+instances/Execute 1231+1351 exit 0, source blobs match pins d8e9b4bc f120a07a
+DECIDE pack shape from REG46 S3 pack: purpose first, exact balloons, silent beats named, carry_in S3 state only, no S3 repeat, no unit-09 material, whole-group standards claims
+RUN write context_pack.md 17 cited claims exactly one Purpose + submit.md exit 0
+RUN cite_mirror_build.py reconstruct claim commit 9b9577ec5259 match True (-0500 tz), trees along cited paths match, blobs = pinned shas, cat-file 3/3 exit 0
+RUN deliverable check1 pdf_checks context PASS + purpose-count 1 exit 0; check2 container note PASS exit 0
+RUN jobs.py seal --by Execute-1543 --no-commit exit 0 SUBMITTED own 3.5 done 20:50:51Z
+SKIP side:ravi REG47/REG20 twins and REG20-noema (next pick, max_claimed 1)
+SKIP team/HQ/inbox/voice/review-own-output worker layer, routed to responding agent in actions

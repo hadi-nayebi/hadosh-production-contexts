@@ -1,0 +1,2 @@
+instance: PDF-SEG-CONTEXT-U8S4-noema-REG47
+result: context pack unit-08 S4 segment_index 4 of 4 panels P11-P15 beats B082.4-B082.8, 17 cited claims exactly one Purpose, exact locked balloons B082.5/B082.6/B082.8 with P11/P14 silent, carry_in unit-08/S3, no S3 repeat and no unit-09 material, standards T1-T4 V1-V45 whole; cites @9b9577ec5259c22c8d9a492eb3489c41eedfb597 resolving to pinned segments d8e9b4bc95246b1ab7dfd4037fb8535edf23dec6 transcript f120a07aba8fe00715412cc6377198afaec66cff standards 02ed877b55a3918d22303713c825040800d81cb2
