@@ -1,0 +1,42 @@
+[
+ {
+  "job_id": "TLDR-1008",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1008-resp.md",
+   "hq/lane_wakeup/Context/20261219-1008-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-1008.md",
+   "hq/lane_wakeup/Context/20261219-1008.session.log",
+   "hq/lane_wakeup/TestB/20261219-1007-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1007-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 89,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1008 picked none, REG36 pass2 owed noema",
+   "catalog/done: TestB response 1007 accept"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1008",
+  "enqueued_at": 1797692993.6363132
+ },
+ {
+  "job_id": "SWEEP-1011",
+  "author": "ravi",
+  "files": [
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

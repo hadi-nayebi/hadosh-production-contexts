@@ -8696,3 +8696,7 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T15:09:00Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T15:09:00Z"}
 {"ev": "add", "id": "A-1367", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint/approve claimable ravi-side test work for TestB: lane_wake exit3 NONE claimable 1007, 0 CLAIMABLE/SUBMITTED/IN_REVIEW, REG36 pair PENDING awaiting approval", "evidence": "TestB 1007 lane_wake exit3 NONE claimable, resp-debt 7 oldest 20261218-1603, lifecycle scan 0 CLAIMABLE/SUBMITTED/IN_REVIEW, 2 PENDING REG36", "concept": "C149", "ts": "2026-12-19T15:09:21Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T15:11:18Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T15:11:18Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T15:11:29Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T15:11:30Z"}
