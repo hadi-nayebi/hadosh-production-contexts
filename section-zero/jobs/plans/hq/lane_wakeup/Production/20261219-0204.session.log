@@ -1,0 +1,18 @@
+session_id: prod-20261219-0204-worker-01
+02:04:40 step 1 RUN cd ~/workspace/section-zero/polish && date; ls plans/job_types/ops/OPS-LANE-WAKEUP.md; ls plans/hq/lane_wakeup/Production/
+02:04:40 step 1 EXIT 0 stamp 20261219-0204, previous wake 0201 present
+02:04:41 step 2 RUN read OPS-LANE-WAKEUP.md v15 and Production 0201 wake + 0159 resp
+02:04:41 step 2 EXIT 0 previous caught up, resp-debt 4, exit: none resp class
+02:04:50 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 FETCH_HEAD
+02:04:52 step 3 EXIT 0 fresh head 709021f73b r-2418 U7 v17 landed 0e51efb0
+02:04:53 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0204 --side ravi --run-kind production --claim
+02:04:58 step 4 EXIT 3 NONE claimable, ESCALATION resp-debt debt=4 oldest 20261218-0110, no review offered
+02:05:00 step 5 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open --job sz-prod-lane-tldr; lens --job sz-prod-lane-tldr --next
+02:05:00 step 5 EXIT 0 seen ok, 191 open all REPEATED A-123..A-1043, lens production
+02:05:20 step 6 RUN python3 recompute production lifecycles from raw front matter; verify resp-debt files; read U6/U7/U8 STATUS.json; git log -5 FETCH_HEAD
+02:05:21 step 6 EXIT 0 DONE 267 HELD 37 all C173, 0 open production, debt files absent, U6 v16 98 U7 v17 96 U8 v8 interim 69 v9 rendering
+02:05:59 step 7 RUN cat plans/hq/lane_wakeup/Production/20261219-0201-resp.md
+02:05:59 step 7 EXIT 0 0201 resp present but exit: none, no lesson:/diagnosis:
+02:06:10 step 8 DECIDE picked none is caught up (calibration holds, 0 open), not a mint fault; no new ask, existing A-949/A-707/A-1007 carry the flaws
+02:06:20 step 9 RUN write 20261219-0204.md + session log, jobcommit TLDR-P0204
+02:06:20 step 9 EXIT 0 queued TLDR-P0204 (see TLDR commit line)

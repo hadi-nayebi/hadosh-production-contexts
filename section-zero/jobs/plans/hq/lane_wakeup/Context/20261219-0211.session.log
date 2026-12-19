@@ -1,0 +1,15 @@
+session_id: worker-20261219-0211-ctx-a1
+02:12:07 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+02:12:22 step 1 EXIT 0 fetched muse/sz-jobs
+02:12:30 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next; cat prev 0208 pair
+02:12:31 step 2 EXIT 0 asks+prev read
+02:12:44 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0211 --side ravi --claim
+02:12:52 step 3 EXIT 0 lane_wake done see scratch
+02:13:08 step 4 RUN census lifecycle counts + asks open count/lens
+02:13:08 step 4 EXIT 0 census done
+02:13:42 step 5 RUN write TLDR 20261219-0211.md
+02:13:42 step 5 EXIT 0 TLDR written
+02:13:42 step 6 RUN git status --porcelain plans/hq/asks.jsonl plans/hq/lane_wakeup/Context/20261219-0211*
+02:13:42 step 6 EXIT 0 status checked
+02:13:49 step 7 RUN python3 plans/context/jobcommit.py TLDR-0211 "Context wakeup 0211 picked none" --files plans/hq/lane_wakeup/Context/20261219-0211.md plans/hq/lane_wakeup/Context/20261219-0211.session.log plans/hq/asks.jsonl --author ravi
+02:13:49 step 7 EXIT 0 jobcommit queued TLDR-0211

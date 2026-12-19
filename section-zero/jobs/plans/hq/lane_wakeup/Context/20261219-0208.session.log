@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261219-0208-d3e7
+02:09:04 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+02:09:11 step 1 EXIT 0 4416c89a04 r-2420 U8 v8 landed
+02:09:11 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+02:09:21 step 2 EXIT 0 seen
+02:09:21 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+02:09:26 step 3 EXIT 0 146 open asks all REPEATED oldest A-53
+02:09:26 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+02:09:33 step 4 EXIT 0 truth
+02:09:33 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0208 --side ravi --claim
+02:09:56 step 5 EXIT 3 NONE claimable killed none running own none blocked own none
+02:09:56 step 6 RUN census lifecycle counts from plans/job_instances front matter
+02:10:11 step 6 EXIT 0 census DONE 792 INVALIDATED 243 HELD 40 REJECTED 34 CANCELLED 27 KILLED 21 zero CLAIMABLE/SUBMITTED/IN_REVIEW/BLOCKED/CLAIMED
+02:10:11 DECIDE picked none is mint starvation repeat A-1069/A-1105, no duplicate ask; lens truth: picker exit 3 matches census zero claimable and zero owed reviews, report is truthful
+02:10:24 step 7 RUN write TLDR 20261219-0208.md
+02:10:24 step 7 EXIT 0 TLDR written
+02:10:43 step 8 RUN OPS-LANE-WAKEUP deliverable1 shape check on TLDR
+02:11:02 step 8 EXIT 0 deliverable1 shape PASS
+02:11:02 step 9 RUN python3 plans/context/jobcommit.py TLDR-0208 Context-0208-picked-none --files plans/hq/lane_wakeup/Context/20261219-0208.md plans/hq/lane_wakeup/Context/20261219-0208.session.log plans/hq/asks.jsonl --author ravi
+02:11:08 step 9 EXIT 0 QUEUED TLDR-0208 catalog/done (rowless): Context-0208-picked-none (3 files, depth 27)

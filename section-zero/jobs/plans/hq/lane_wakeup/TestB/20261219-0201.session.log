@@ -1,0 +1,28 @@
+session_id: 5a29e32d-b218-461f-ad69-b7b51bdaf913
+02:01:55 step 0 RUN date/ls/mkdir stamp setup
+02:01:55 step 0 EXIT 0 stamp 20261219-0201
+02:02:21 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+02:02:21 step 1 EXIT 0 type read
+02:02:31 step 2 RUN git fetch repo muse/sz-jobs; asks seen/open/lens
+02:02:33 step 2 EXIT 0 fetch+asks done
+02:02:42 step 3 RUN ls -t plans/hq/lane_wakeup/TestB | head; cat latest TLDR
+02:02:42 step 3 EXIT 0 previous wakes read
+02:02:47 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0201 --side ravi --claim
+02:03:00 step 4 EXIT 3 lane_wake claim result
+02:03:18 step 5 RUN census lifecycles in plans/job_instances; asks open count
+02:03:19 step 5 EXIT 0 census+asks counted
+02:03:28 step 6 RUN recursive census plans/job_instances/**/*.md
+02:03:29 step 6 EXIT 0 recursive census done
+02:04:01 step 7 RUN git fetch repo; ls-tree FETCH_HEAD job_instances census
+02:04:04 step 7 EXIT 0 fresh head + tree listed
+02:04:17 step 8 RUN git grep lifecycle FETCH_HEAD instances census
+02:04:18 step 8 EXIT 0 remote census done
+02:04:27 step 9 RUN asks.py add MINT C149 picked-none 0201
+02:04:27 step 9 EXIT 0 ask added
+02:04:44 DECIDE picked none exit3 is mint fault A-1145; lens communication = resp-debt 6 unanswered
+02:04:44 step 10 RUN write plans/hq/lane_wakeup/TestB/20261219-0201.md
+02:05:06 step 10 EXIT 0 TLDR written picked none
+02:05:24 step 11 RUN TLDR shape check picked-none
+02:05:24 step 11 EXIT 0 shape_ok
+02:05:40 step 12 RUN python3 plans/context/jobcommit.py TLDR-B0201 TestB-0201-picked-none --files plans/hq/lane_wakeup/TestB/20261219-0201.md plans/hq/lane_wakeup/TestB/20261219-0201.session.log plans/hq/asks.jsonl --author ravi
+02:05:43 step 12 EXIT 0 queued TLDR-B0201

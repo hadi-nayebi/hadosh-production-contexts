@@ -1,0 +1,16 @@
+session_id: prod-20261219-0208-worker-01
+02:08:06 step 1 RUN cd ~/workspace/section-zero/polish && date; ls plans/hq/lane_wakeup/Production/; cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+02:08:06 step 1 EXIT 0 stamp 20261219-0208, previous wake 0204 present, type v15 read
+02:08:20 step 2 RUN cat plans/hq/lane_wakeup/Production/20261219-0204.md and .session.log
+02:08:20 step 2 EXIT 0 previous caught up, resp-debt 4, exit: none resp class
+02:08:30 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -3 FETCH_HEAD
+02:08:33 step 3 EXIT 0 fresh head 4416c89a04 r-2420 U8 v8 landed 8b2d5838
+02:08:40 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0208 --side ravi --run-kind production --claim
+02:08:47 step 4 EXIT 3 NONE claimable, ESCALATION resp-debt debt=4 oldest 20261218-0110, no review offered
+02:08:55 step 5 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open --job sz-prod-lane-tldr; lens --job sz-prod-lane-tldr --next
+02:08:55 step 5 EXIT 0 seen ok, 191 open all REPEATED A-123..A-1043, lens growth
+02:09:05 step 6 RUN verify resp-debt files absent; grep exit/lesson/diagnosis 20261219-0204-resp.md; recompute production lifecycles from raw front matter; read U6/U7/U8 STATUS.json
+02:09:12 step 6 EXIT 0 DONE 267 HELD 37 all C173 0 open, debt files absent, 0204 resp exit: none, U6 v16 98 U7 v17 96 U8 v8 interim 69 v9 rendering
+02:09:20 step 7 DECIDE picked none is caught up (calibration holds, 0 open), not a mint fault; no new ask, existing A-949/A-707/A-1007 carry the flaws
+02:09:30 step 8 RUN write 20261219-0208.md + session log, jobcommit TLDR-P0208
+02:09:30 step 8 EXIT 0 queued TLDR-P0208 (see TLDR commit line)

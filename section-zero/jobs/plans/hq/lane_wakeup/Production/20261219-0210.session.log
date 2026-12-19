@@ -1,0 +1,32 @@
+session_id: prod-20261219-0210-ravi-worker
+02:11:40 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+02:11:40 step 1 EXIT 0 seen
+02:11:40 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr | head -n 20; python3 plans/hq/asks.py open --job sz-prod-lane-tldr | wc -l
+02:11:40 step 2 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it 
+02:11:40 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+02:11:40 step 3 EXIT 0 communication
+02:11:40 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0210 --side ravi --run-kind production --claim
+02:11:46 step 4 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+02:11:59 step 5 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod0210-asks.txt; wc -l ~/workspace/scratch/prod0210-asks.txt; tail -n 3 ~/workspace/scratch/prod0210-asks.txt | cut -c1-200
+02:12:00 step 5 EXIT 0 191 /home/hatch/workspace/scratch/prod0210-asks.txt
+02:12:00 step 6 RUN python3 - << 'EOF'
+import glob,re,collections
+c=collections.Counter(); held=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read()
+ if not re.search(r'^run_kind: production',t,re.M): continue
+ m=re.search(r'^lifecycle: (\S+)',t,re.M); lc=m.group(1) if m else '?'; c[lc]+=1
+ if lc=='HELD':
+  h=re.search(r'^held_on: (.*)$',t,re.M); held.append(h.group(1)[:80] if h else '')
+print(dict(c)); print('held_sample',collections.Counter(held).most_common(3))
+EOF
+02:12:07 step 6 EXIT 0 {'DONE': 267, 'REJECTED': 5, 'INVALIDATED': 11, 'HELD': 37, 'CANCELLED': 5}
+02:12:07 step 7 RUN ls plans/hq/lane_wakeup/Production/20261218-0110-resp.md plans/hq/lane_wakeup/Production/20261218-0223-resp.md plans/hq/lane_wakeup/Production/20261218-0446-resp.md plans/hq/lane_wakeup/Production/20261219-0150-resp.md 2>&1; ls -t ~/workspace/your_files/section-zero-pdfs-ravi/unit-0[678]/ 2>/dev/null | head -30; cat ~/workspace/your_files/section-zero-pdfs-ravi/unit-08/STATUS.json 2>/dev/null | head -c 1200; echo; cat ~/workspace/your_files/section-zero-pdfs-ravi/unit-06/STATUS.json 2>/dev/null | head -c 600; echo; cat ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/STATUS.json 2>/dev/null | head -c 600
+02:12:08 step 7 EXIT 0 ls: cannot access 'plans/hq/lane_wakeup/Production/20261218-0110-resp.md': No such file or directory
+02:12:08 step 8 RUN cd ~/workspace/section-zero/repo && git log --oneline -1 FETCH_HEAD
+02:12:20 step 8 EXIT 0 4416c89a04 r-2420: U8 v8 landed, blind ask on v8 bytes (v9 will supersede)
+02:12:42 DECIDE picked none exit 3, production caught up, no MINT ask (HELD 37 C173 calibration), capacity to graduation/U8 under A-1007
+02:12:42 step 9 RUN write TLDR plans/hq/lane_wakeup/Production/20261219-0210.md
+02:12:42 step 9 EXIT 0 TLDR written
+02:13:10 step 10 RUN python3 plans/context/jobcommit.py TLDR-P0210 "Production wakeup 0210 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-0210.md plans/hq/lane_wakeup/Production/20261219-0210.session.log --author ravi
+02:13:10 step 10 EXIT 0 queued TLDR-P0210 (see TLDR commit line)

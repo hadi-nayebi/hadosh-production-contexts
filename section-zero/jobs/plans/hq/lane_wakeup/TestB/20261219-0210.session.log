@@ -1,0 +1,24 @@
+session_id: 04237e9f-c191-4779-8a54-49eba8110e39
+02:09:59 step 0 RUN date; ls lane_wakeup/TestB; check OPS-LANE-WAKEUP.md exists
+02:09:59 step 0 EXIT 0 stamp 20261219-0209, session id from env
+02:10:10 step 1 RUN ls -t plans/hq/lane_wakeup/TestB; cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+02:10:10 step 1 EXIT 0 latest 0207 resp present, type v15 read
+02:10:25 step 2 RUN cat 20261219-0207.md, its session log and resp
+02:10:25 step 2 EXIT 0 previous picked-none exit3, resp paired
+02:10:40 step 3 RUN date; ls 20261219-021*
+02:10:40 step 3 EXIT 0 stamp 20261219-0210 free
+02:10:57 step 4 RUN git fetch repo muse/sz-jobs; asks seen/open/lens
+02:11:14 step 4 EXIT 0 fresh head 4416c89a04, asks open 177 lines oldest A-37 728 runs, lens truth
+02:11:14 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0210 --side ravi --claim
+02:11:36 step 5 EXIT 3 lane_wake NONE claimable, resp-debt 6 oldest 20261218-1603
+02:11:36 step 6 RUN census lifecycles plans/job_instances; grep SUBMITTED/IN_REVIEW/CLAIMABLE/CLAIMED
+02:11:47 step 6 EXIT 0 census DONE 792 HELD 40 REJECTED 34, 0 CLAIMABLE/SUBMITTED/IN_REVIEW/CLAIMED of 1157
+02:11:47 step 7 RUN asks.py add MINT C149 picked-none 0210
+02:12:23 step 7 EXIT 0 ask A-1147 added
+02:12:23 DECIDE picked none exit3 is mint fault A-1147; lens truth = counts verified vs census and fresh head, no work claimed that did not run
+02:12:23 step 8 RUN write plans/hq/lane_wakeup/TestB/20261219-0210.md
+02:12:23 step 8 EXIT 0 TLDR written picked none
+02:12:32 step 9 RUN TLDR shape check picked-none
+02:12:32 step 9 EXIT 0 shape_ok
+02:12:44 step 10 RUN python3 plans/context/jobcommit.py TLDR-B0210 TestB-0210-picked-none --files plans/hq/lane_wakeup/TestB/20261219-0210.md plans/hq/lane_wakeup/TestB/20261219-0210.session.log plans/hq/asks.jsonl --author ravi
+02:12:45 step 10 EXIT 0 queued TLDR-B0210

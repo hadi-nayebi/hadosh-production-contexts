@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261219-0205-b1c9
+02:06:22 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+02:06:24 step 1 EXIT 0 8b2d58385f Land U8 v8 PDF for blind score
+02:06:24 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+02:06:24 step 2 EXIT 0 seen
+02:06:24 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+02:06:24 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context
+02:06:24 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+02:06:24 step 4 EXIT 0 allocation
+02:06:24 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0205 --side ravi --claim
+02:06:37 step 5 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+02:07:05 step 6 RUN census lifecycle counts + asks count
+02:07:05 step 6 EXIT 0 census {'DONE': 792, 'INVALIDATED': 243, 'REJECTED': 34, 'KILLED': 21, 'HELD': 40, 'CANCELLED': 27} open_asks 146
+02:07:18 DECIDE picked none is mint starvation repeat A-1069/A-1105, no duplicate ask; lens allocation: no reviews/cross-reviews/pass2 owed and zero claimable, capacity idle for mint reason
+02:07:18 step 7 RUN write TLDR 20261219-0205.md
+02:07:18 step 7 EXIT 0 TLDR written
+02:07:25 step 8 RUN OPS-LANE-WAKEUP deliverable1 shape check on TLDR
+02:07:25 step 8 EXIT 0 deliverable1 shape PASS
+02:07:42 step 9 RUN python3 plans/context/jobcommit.py TLDR-0205 Context-0205-picked-none --files plans/hq/lane_wakeup/Context/20261219-0205.md plans/hq/lane_wakeup/Context/20261219-0205.session.log plans/hq/asks.jsonl --author ravi
+02:07:43 step 9 EXIT 0 2026-12-19 02:07:43 QUEUED TLDR-0205 catalog/done (rowless): Context-0205-picked-none (3 files, depth 22)

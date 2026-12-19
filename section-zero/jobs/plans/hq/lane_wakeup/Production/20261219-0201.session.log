@@ -1,0 +1,20 @@
+session_id: prod-20261219-0201-worker-01
+02:01:51 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+02:01:53 step 1 EXIT 0 fresh head above
+02:02:03 step 2 RUN git -C ~/workspace/section-zero/repo log --oneline -5 FETCH_HEAD
+02:02:03 step 2 EXIT 0 head log above
+02:02:19 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0201 --side ravi --run-kind production --claim
+02:02:26 step 3 EXIT 3 lane_wake output above
+02:02:36 step 4 RUN python3 count production lifecycles + held reasons from plans/job_instances front matter
+02:02:37 step 4 EXIT 0 counts above
+02:02:46 step 5 RUN check resp-debt files absent + HELD C173 count + U6/U7/U8 STATUS
+02:02:46 step 5 EXIT 0 resp-debt absent, held/status above
+02:02:53 step 6 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+02:02:54 step 6 EXIT 0 asks seen/open/lens above
+02:03:09 step 7 RUN asks open count + first/last ids; DECIDE lens truth check
+02:03:10 DECIDE lens=truth: verify counts/head subjects directly, no new ask if already covered
+02:03:10 step 7 EXIT 0 asks count above
+02:03:43 step 8 RUN write plans/hq/lane_wakeup/Production/20261219-0201.md
+02:03:43 step 8 EXIT 0 wake file written
+02:03:56 step 9 RUN python3 plans/context/jobcommit.py TLDR-P0201 Production wake 0201 picked none caught up --files plans/hq/lane_wakeup/Production/20261219-0201.md plans/hq/lane_wakeup/Production/20261219-0201.session.log plans/hq/asks.jsonl --author ravi
+02:03:57 step 9 EXIT 0 jobcommit output above

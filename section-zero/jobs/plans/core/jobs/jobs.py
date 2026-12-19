@@ -340,6 +340,149 @@ def write(path, fm, body):
         if _depv is not None and (not isinstance(_depv, list)
                                   or any(not isinstance(_e, str) or not _e.strip() for _e in _depv)):
             raise SystemExit(f"{fm.get('instance_id')}: depends_on_instances {_depv!r} is not a list of instance ids — readiness iterates it raw, so a string waits on its own characters forever; stamp the list of dep instance ids (or []) so dependencies decide holds")
+    # GAPS-1936 C064/C110: the path marks (inputs, target_files,
+    # target_paths, may_create_paths), when present, must be lists of
+    # non-empty strings at write(). Census 2026-12-18 19:36: 1150
+    # instances, inputs on 1145, target_files/target_paths/
+    # may_create_paths on 1150 -- clean by convention only. Planted
+    # write() inputs=one-input/[123], target_files=plans/x.md/{}/[""],
+    # may_create_paths=/entries/*/[123], target_paths=plans/ all
+    # landed: consumers iterate the raw value -- a string target_files
+    # iterates characters (commit_check live_targets, jobs scope set),
+    # `note not in target_files` becomes a substring test, and a dict
+    # fakes the allowed-write set, so the scope hand-off mark (which
+    # files this job may touch, stream 3) is unreadable or forged.
+    # Absent/None stays allowed (legacy/adopted shapes). Repair =
+    # stamp the list of input descriptions / paths (or []).
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        for _pk in ("inputs", "target_files", "target_paths", "may_create_paths"):
+            _pv = fm.get(_pk)
+            if _pv is not None and (not isinstance(_pv, list)
+                                    or any(not isinstance(_e, str) or not _e.strip() for _e in _pv)):
+                raise SystemExit(f"{fm.get('instance_id')}: {_pk} {_pv!r} is not a list of paths — scope/commit checks iterate it raw, so a string iterates characters and a dict fakes the allowed set; stamp the list of {_pk} (or []) so the scope mark is readable")
+    # GAPS-2136 C430/C110: the critique mark (create->criticize->
+    # update twice, stream 2 approve), when present, must be a list
+    # of pass stamps {pass: positive int, by, verdict:
+    # clean|flagged|fixed, note} at write(). Census 2026-12-18
+    # 21:36: 1151 instances, critique on 526 (1070 stamps, verdict
+    # clean768/flagged266/fixed36, pass int 1-6, side ravi/noema
+    # + 4 legacy no-side) -- clean by convention only. Planted
+    # write() critique=yes/123/{pass:1}/[123]/[clean] and stamps
+    # with pass two/True/0, blank by/note, verdict banana, side
+    # mars all landed: passes() drops non-dict entries silently
+    # (approval trail erased, round unapprovable with no why) and
+    # int(True)==1 lets a bool pose as pass 1 in critique_ok.
+    # Absent/None/[] stays allowed (not yet critiqued). Repair =
+    # record passes via jobs.py critique so stamps land readable.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        _cq = fm.get("critique")
+        if _cq is not None and (not isinstance(_cq, list) or any(
+                not isinstance(_e, dict)
+                or not isinstance(_e.get("pass"), int) or isinstance(_e.get("pass"), bool)
+                or _e.get("pass") < 1
+                or not str(_e.get("by") or "").strip()
+                or _e.get("verdict") not in ("clean", "flagged", "fixed")
+                or not str(_e.get("note") or "").strip()
+                or (_e.get("side") is not None and _e.get("side") not in ("ravi", "noema"))
+                for _e in _cq)):
+            raise SystemExit(f"{fm.get('instance_id')}: critique {_cq!r} is not a list of pass stamps — approval reads it raw, non-dict entries vanish and a bool pass poses as pass 1; record passes via jobs.py critique so the approve mark is readable")
+    # GAPS-2236 C120/C110: the source-pin mark (input sha pinned at
+    # round start, streams 1/3/6), when present, must be a list of
+    # non-empty strings (legacy adopted) or {path[, sha]} dicts at
+    # write(). Census 2026-12-18 22:36: 1130 instances, 5659 source
+    # entries (5156 path+sha, 194 path-only, 309 legacy strings) --
+    # clean by convention only. Planted write() source=plans/x.md/
+    # 123/{path:x}/[123]/[""]/[{sha:abc}]/[{path:""}]/[{path:123}]/
+    # [{path:x,sha:""}]/[{path:x,sha:123}] all landed: consumers
+    # filter isinstance(dict) (jobs readiness/review, lane_wake
+    # STANDARDS pin, mint_critique same-input), so garbage entries
+    # vanish silently and the pinned-input trail is erased while
+    # star/readiness read the lifecycle. Absent/None/[] allowed.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        _src = fm.get("source")
+        if _src is not None and (not isinstance(_src, list) or any(
+                not ((isinstance(_e, str) and _e.strip())
+                     or (isinstance(_e, dict)
+                         and isinstance(_e.get("path"), str) and _e.get("path").strip()
+                         and ("sha" not in _e or (isinstance(_e.get("sha"), str) and _e.get("sha").strip()))))
+                for _e in _src)):
+            raise SystemExit(f"{fm.get('instance_id')}: source {_src!r} is not a list of pinned inputs — consumers drop non-dict entries silently, erasing the same-input pin; stamp source as [{{path, sha}}] so the pin mark is readable")
+    # GAPS-2336 C099/C102/C110: the objective/scope mark (what this
+    # instance is for and where it sits, streams 1/3/6), when
+    # present, must be a non-empty objective string and a scope
+    # dict of string values at write(). Census 2026-12-18 23:36:
+    # 1155 instances DONE791 HELD40 INVALIDATED242, objective str
+    # 1155/1155, scope dict 1155/1155 (video/unit/segment/scene/
+    # beat, all string values) -- clean by convention only.
+    # Planted write() objective=''/123/{}/[] and scope='unit-06'/
+    # 123/[]/{unit:123}/{123:x} all landed: consumers call
+    # (fm.get("scope") or {}).get("unit") raw (jobs readiness,
+    # lane_wake pick, mint_critique same-input), so a string scope
+    # AttributeErrors pickup lane-wide, an int unit silently never
+    # matches its pair, and an empty/garbage objective erases why
+    # the job exists (C099: one real objective) while duplicate/
+    # same-input checks read it. Absent/None stays allowed
+    # (fixtures/legacy). Repair = stamp the objective sentence and
+    # scope {video,unit,segment,scene,beat} from mint.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        _obj = fm.get("objective")
+        if _obj is not None and not (isinstance(_obj, str) and _obj.strip()):
+            raise SystemExit(f"{fm.get('instance_id')}: objective {_obj!r} is not a non-empty string — an instance must name the one real objective it was minted for; stamp the objective sentence so duplicate/same-input checks can read it")
+        _scp = fm.get("scope")
+        if _scp is not None and (not isinstance(_scp, dict) or any(
+                not isinstance(_k, str) or not isinstance(_v, str)
+                for _k, _v in _scp.items())):
+            raise SystemExit(f"{fm.get('instance_id')}: scope {_scp!r} is not a dict of string values — consumers call scope.get(unit/segment) raw, so a garbage scope crashes pickup or never matches its pair; stamp scope as {{video,unit,segment,scene,beat}} strings so the mark is readable")
+    # GAPS-0036d C207/C110: the lane-routing mark (default_lane +
+    # side_chats, stream 3 pickup), when present, must be readable
+    # lane names at write(). Census 2026-12-19 00:36: 1150 instances
+    # default_lane builder834/reviewer262/lead54, side_chats
+    # builder1007/reviewer945/lead54; type files add main/condenser
+    # and fixtures use named lanes (context/execute/Reviews), so the
+    # vocabulary is open -- but every value is one token. Planted
+    # write() default_lane=123/"two words" and side_chats=builder/
+    # [123]/[""]/123 all landed: picker fit is (side_chats |
+    # {default_lane}) & lane names (lane_wake pick, jobs next_for),
+    # so a non-string role matches no lane and a string side_chats
+    # iterates characters -- silently unpickable. C207 was
+    # IMPLEMENTED, contradicted -> PARTIAL. Absent/None/empty
+    # default_lane stays allowed (legacy/adopted). Repair = stamp
+    # the lane role/name from the type file.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        _dl2 = fm.get("default_lane")
+        if _dl2 is not None and _dl2 != "" and not (isinstance(_dl2, str)
+                and _dl2.strip() and not any(_c.isspace() for _c in _dl2.strip())):
+            raise SystemExit(f"{fm.get('instance_id')}: default_lane {_dl2!r} is not a lane name \u2014 picker lane-fit matches it against lane names, so a garbage value is pickable by no lane; stamp the lane role from the type file so the routing mark is readable")
+        _sc = fm.get("side_chats")
+        if _sc is not None and (not isinstance(_sc, list) or any(
+                not isinstance(_e, str) or not _e.strip()
+                or any(_c.isspace() for _c in _e.strip()) for _e in _sc)):
+            raise SystemExit(f"{fm.get('instance_id')}: side_chats {_sc!r} is not a list of lane names \u2014 picker lane-fit unions it with default_lane, so a string iterates characters and a garbage entry matches no lane; stamp side_chats as a list of lane roles so the routing mark is readable")
+    # GAPS-0136 C102/C103/C110: the kind/children mark (atomic vs
+    # composite frame, streams 1/3/6), when present, must be
+    # readable at write(). Census 2026-12-19 01:36: 1157 instances,
+    # kind atomic1145/composite7/absent5(adopted), children list
+    # of 12 strings on every composite, empty on atomic -- clean
+    # by convention only. Planted write() kind=banana/123,
+    # children="KID1"/[123]/[""], atomic with children all landed:
+    # a garbage kind is neither atomic work nor a composite frame
+    # (close proof keys on children/parent_instance), a string
+    # children iterates characters, and atomic-with-children
+    # claims a frame that never closes. Composite with empty
+    # children stays allowed (frames open first, children mint
+    # after); absent kind/children stays allowed (adopted).
+    # C102 was IMPLEMENTED, contradicted -> PARTIAL. Repair =
+    # stamp kind atomic|composite and children as instance ids.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        _kind = fm.get("kind")
+        if _kind is not None and _kind != "" and _kind not in ("atomic", "composite"):
+            raise SystemExit(f"{fm.get('instance_id')}: kind {_kind!r} is not atomic|composite \u2014 a job is either atomic work or a composite frame; stamp the kind from the type file so the mark is readable")
+        _kids = fm.get("children")
+        if _kids is not None and (not isinstance(_kids, list) or any(
+                not isinstance(_e, str) or not _e.strip() for _e in _kids)):
+            raise SystemExit(f"{fm.get('instance_id')}: children {_kids!r} is not a list of child instance ids \u2014 composite close proof reads it raw, so a string iterates characters; stamp children as a list of instance ids so the frame mark is readable")
+        if _kind == "atomic" and _kids:
+            raise SystemExit(f"{fm.get('instance_id')}: kind atomic with children {_kids!r} \u2014 an atomic job has no frame to close; stamp kind composite or clear children so the mark is readable")
     # GAPS-0036 C110: unknown lifecycle never lands through the engine.
     # Census 2026-12-18 00:36: 1021 instances, 1 PUSH80-BUILT
     # (PDF-ASSEMBLE-U11-ravi-PUSH80, hand-written) -- no OK_NEXT exit, so
@@ -739,7 +882,7 @@ def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudicat
     # held_on= explicitly (mint PENDING passes "").
     if new in ("CLAIMABLE", "PENDING"):
         fm["held_on"] = held_on if held_on is not None else ""
-        if not fm["held_on"]: fm.pop("held_since", None)
+        if not fm["held_on"]: fm["held_since"] = ""  # n-3023: C43 requires empty-or-ISO, absent fails audit
     fm["lifecycle"] = new
     fm.setdefault("history", []).append(f"{iso(t)} {old}->{new}" + (f" {note}" if note else ""))
 
@@ -3349,7 +3492,7 @@ def selftest():
         _rm = {"type_id": "T-FIXTURE", "instance_id": "RELEASEMARK", "lifecycle": _old, "history": [],
                "held_on": "stale old input", "held_since": "2026-12-17T00:00:00+00:00"}
         move(_rm, _new, "inputs ready", **_kw)
-        assert _rm["lifecycle"] == _new and _rm["held_on"] == "" and "held_since" not in _rm; ok += 1
+        assert _rm["lifecycle"] == _new and _rm["held_on"] == "" and _rm.get("held_since") == ""; ok += 1  # n-3023: empty-or-ISO, absent fails audit
     _rm = {"type_id": "T-FIXTURE", "instance_id": "RELEASEMARK", "lifecycle": "PLANNED", "history": [], "held_on": "stale"}
     move(_rm, "PENDING", "minted", via_pending=True, held_on="")
     assert _rm["held_on"] == ""; ok += 1  # mint explicit clear still exact
@@ -3526,6 +3669,68 @@ def selftest():
     assert not os.path.exists(_wp18); ok += 1  # refusals wrote nothing
     write(_wp18, dict(_own, side="ravi", run_kind="test", depends_on_instances=["PDF-X-ravi-R1"]), "body"); ok += 1  # list marks land
     write(_wp18, dict(_own, side="ravi", run_kind="test", depends_on_instances=None), "body"); ok += 1  # None deps land (history=None on PENDING still refused by mint-mark gate above)
+    # GAPS-1936 C064/C110: path marks readable at write()
+    _wp19 = os.path.join(_tf.mkdtemp(), "PATHMARK.md")
+    for _pk in ("inputs", "target_files", "target_paths", "may_create_paths"):
+        for _bad in ("plans/x.md", {"a": 1}, [123], [""]):
+            ok += expect_fail(write, _wp19, dict(_own, side="ravi", run_kind="test", **{_pk: _bad}), "body")  # garbage path mark refused
+    assert not os.path.exists(_wp19); ok += 1  # refusals wrote nothing
+    write(_wp19, dict(_own, side="ravi", run_kind="test", inputs=["unit file"], target_files=["plans/x.md"], target_paths=[], may_create_paths=["/entries/*"]), "body"); ok += 1  # path marks land
+    write(_wp19, dict(_own, side="ravi", run_kind="test", inputs=None, target_files=None), "body"); ok += 1  # absent/None path marks land
+    # GAPS-2136 C430/C110: critique mark readable at write()
+    _wp20 = os.path.join(_tf.mkdtemp(), "CRITMARK.md")
+    for _bad in ("yes", 123, {"pass": 1}, [123], ["clean"],
+                 [{"pass": "two", "by": "X", "verdict": "clean", "note": "n"}],
+                 [{"pass": True, "by": "X", "verdict": "clean", "note": "n"}],
+                 [{"pass": 0, "by": "X", "verdict": "clean", "note": "n"}],
+                 [{"pass": 1, "by": "", "verdict": "clean", "note": "n"}],
+                 [{"pass": 1, "by": "X", "verdict": "banana", "note": "n"}],
+                 [{"pass": 1, "by": "X", "verdict": "clean", "note": ""}],
+                 [{"pass": 1, "by": "X", "verdict": "clean", "note": "n", "side": "mars"}]):
+        ok += expect_fail(write, _wp20, dict(_own, side="ravi", run_kind="test", critique=_bad), "body")  # garbage critique refused
+    assert not os.path.exists(_wp20); ok += 1  # refusals wrote nothing
+    write(_wp20, dict(_own, side="ravi", run_kind="test", critique=[{"pass": 1, "by": "X", "verdict": "flagged", "note": "n", "side": "ravi"}, {"pass": 2, "by": "Y", "verdict": "clean", "note": "n2"}]), "body"); ok += 1  # critique stamps land (legacy no-side ok)
+    write(_wp20, dict(_own, side="ravi", run_kind="test", critique=None), "body"); ok += 1  # absent/None critique lands
+    # GAPS-2236 C120/C110: source-pin mark readable at write()
+    _wp21 = os.path.join(_tf.mkdtemp(), "SRCMARK.md")
+    for _bad in ("plans/x.md", 123, {"path": "x"}, [123], [""],
+                 [{"sha": "abc"}], [{"path": ""}], [{"path": 123}],
+                 [{"path": "x", "sha": ""}], [{"path": "x", "sha": 123}]):
+        ok += expect_fail(write, _wp21, dict(_own, side="ravi", run_kind="test", source=_bad), "body")  # garbage source refused
+    assert not os.path.exists(_wp21); ok += 1  # refusals wrote nothing
+    write(_wp21, dict(_own, side="ravi", run_kind="test", source=[{"path": "x", "sha": "abc"}, {"path": "y"}, "plans/z.md @abc"]), "body"); ok += 1  # pinned + legacy source lands
+    write(_wp21, dict(_own, side="ravi", run_kind="test", source=None), "body"); ok += 1  # absent/None source lands
+    # GAPS-2336 C099/C102/C110: objective/scope mark readable at write()
+    _wp22 = os.path.join(_tf.mkdtemp(), "OBJMARK.md")
+    for _bad in ({"objective": ""}, {"objective": 123}, {"objective": {}}, {"objective": []},
+                 {"scope": "unit-06"}, {"scope": 123}, {"scope": []},
+                 {"scope": {"unit": 123}}, {"scope": {123: "x"}}):
+        ok += expect_fail(write, _wp22, dict(_own, side="ravi", run_kind="test", **_bad), "body")  # garbage objective/scope refused
+    assert not os.path.exists(_wp22); ok += 1  # refusals wrote nothing
+    write(_wp22, dict(_own, side="ravi", run_kind="test", objective="round R1: check unit-06 panels", scope={"video": "section-zero", "unit": "unit-06", "segment": "", "scene": "", "beat": ""}), "body"); ok += 1  # objective+scope lands
+    write(_wp22, dict(_own, side="ravi", run_kind="test", objective=None, scope=None), "body"); ok += 1  # absent/None lands
+    # GAPS-0036d C207/C110: lane-routing mark readable at write()
+    _wp23 = os.path.join(_tf.mkdtemp(), "LANEMARK.md")
+    for _bad in ({"default_lane": 123}, {"default_lane": "two words"},
+                 {"side_chats": "builder"}, {"side_chats": [123]},
+                 {"side_chats": [""]}, {"side_chats": 123}):
+        ok += expect_fail(write, _wp23, dict(_own, side="ravi", run_kind="test", **_bad), "body")  # garbage lane role refused
+    assert not os.path.exists(_wp23); ok += 1  # refusals wrote nothing
+    write(_wp23, dict(_own, side="ravi", run_kind="test", default_lane="builder", side_chats=["builder", "reviewer"]), "body"); ok += 1  # lane roles land
+    write(_wp23, dict(_own, side="ravi", run_kind="test", default_lane=None, side_chats=None), "body"); ok += 1  # absent/None lands
+    # GAPS-0136 C102/C103/C110: kind/children mark readable at write()
+    _wp24 = os.path.join(_tf.mkdtemp(), "KINDMARK.md")
+    for _bad in ({"kind": "banana"}, {"kind": 123},
+                 {"kind": "atomic", "children": "KID1"},
+                 {"kind": "composite", "children": [123]},
+                 {"kind": "composite", "children": [""]},
+                 {"kind": "atomic", "children": ["KID1"]}):
+        ok += expect_fail(write, _wp24, dict(_own, side="ravi", run_kind="test", **_bad), "body")  # garbage kind/children refused
+    assert not os.path.exists(_wp24); ok += 1  # refusals wrote nothing
+    write(_wp24, dict(_own, side="ravi", run_kind="test", kind="composite", children=["KID1", "KID2"]), "body"); ok += 1  # composite frame lands
+    write(_wp24, dict(_own, side="ravi", run_kind="test", kind="composite", children=[]), "body"); ok += 1  # frame opens before children mint
+    write(_wp24, dict(_own, side="ravi", run_kind="test", kind="atomic", children=[]), "body"); ok += 1  # atomic lands
+    write(_wp24, dict(_own, side="ravi", run_kind="test", kind=None, children=None), "body"); ok += 1  # absent/None lands (adopted)
     # BACKLOG-W2: ESCALATED exits — rehold to HELD (exact held_on note, strikes reset)
     # and kill to INVALIDATED with reason; reasonless both refused, nothing mutated.
     _er = {"type_id": "T-FIXTURE", "instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}

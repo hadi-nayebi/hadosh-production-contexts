@@ -1,0 +1,24 @@
+session_id: 0d0c8cfb-1324-416b-a719-63cc1ee16b68
+02:06:22 step 0 RUN date; ls plans/hq/lane_wakeup/TestB | tail
+02:06:22 step 0 EXIT 0 stamp candidates seen, latest 0201 resp present
+02:06:40 step 1 RUN cat plans/hq/lane_wakeup/TestB/20261219-0201.md and session log; read plans/job_types/ops/OPS-LANE-WAKEUP.md
+02:06:40 step 1 EXIT 0 previous picked-none, type v15 read
+02:07:00 step 2 RUN read plans/AGENTS.md and plans/job_types/AGENTS.md
+02:07:00 step 2 EXIT 0 house rules read
+02:07:07 step 3 RUN date; ls 20261219-0206*; uuidgen
+02:07:07 step 3 EXIT 0 stamp 20261219-0207 free, session id minted
+02:07:34 step 4 RUN git fetch repo muse/sz-jobs; asks seen/open/lens
+02:07:53 step 4 EXIT 0 fresh head 4416c89a04, asks seen/open 176 lines oldest A-37 727 runs, lens allocation
+02:07:53 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0207 --side ravi --claim
+02:08:01 step 5 EXIT 3 lane_wake claim result
+02:08:26 step 6 RUN census lifecycles plans/job_instances/**/*.md; grep SUBMITTED/IN_REVIEW/CLAIMABLE
+02:08:27 step 6 EXIT 0 census done
+02:08:32 step 7 RUN asks.py add MINT C149 picked-none 0207
+02:08:33 step 7 EXIT 0 ask added
+02:08:53 DECIDE picked none exit3 is mint fault A-1146; lens allocation = lane idle, no reviews owed, allocation blocked at mint
+02:08:53 step 9 RUN write plans/hq/lane_wakeup/TestB/20261219-0207.md
+02:08:53 step 9 EXIT 0 TLDR written picked none
+02:09:04 step 10 RUN TLDR shape check picked-none
+02:09:04 step 10 EXIT 0 shape_ok
+02:09:10 step 11 RUN python3 plans/context/jobcommit.py TLDR-B0207 TestB-0207-picked-none --files plans/hq/lane_wakeup/TestB/20261219-0207.md plans/hq/lane_wakeup/TestB/20261219-0207.session.log plans/hq/asks.jsonl --author ravi
+02:09:10 step 11 EXIT 0 queued TLDR-B0207

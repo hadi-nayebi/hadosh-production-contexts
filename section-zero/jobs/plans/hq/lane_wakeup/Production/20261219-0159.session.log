@@ -1,0 +1,8 @@
+session_id: prod-worker-20261219-0159-73382
+01:59:25 step 1 RUN asks seen/open/lens + prev wake read
+01:59:25 step 1 EXIT 0 open=191 lens=allocation
+01:59:12 step 2 RUN git fetch muse/sz-jobs + lane_wake --lane Production --worker Production-0159 --side ravi --run-kind production --claim
+01:59:20 step 2 EXIT 3 NONE claimable; resp-debt 4 oldest 20261218-0110; fresh head 79408b1370 r-2416
+01:59:30 step 3 RUN recompute production counts + resp files + U6/U7/U8 STATUS
+01:59:35 step 3 EXIT 0 DONE267 HELD37 all C173 0 open; U7 v17 96 new best; U8 v8 complete score pending; 0155-resp exit none again
+01:59:40 DECIDE picked none caught up, no MINT ask; critique pass1 bound-line shapes, pass2 delta vs 0155 (U7 v17, U8 complete, head r-2416)
