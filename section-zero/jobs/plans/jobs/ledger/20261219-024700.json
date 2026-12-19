@@ -1,0 +1,114 @@
+[
+ {
+  "job_id": "TLDR-0244",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0244-resp.md",
+   "hq/lane_wakeup/Context/20261219-0244-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0244.md",
+   "hq/lane_wakeup/Context/20261219-0244.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 67,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 0244 picked none mint starvation"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0244",
+  "enqueued_at": 1797666336.5319111
+ },
+ {
+  "job_id": "TLDR-0244a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2428.lock",
+   "hq/inbox_ravi/r-2428.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0244: answer n-3074, U8 v10 freeze owed, resp stubs systemic",
+  "enqueued_at": 1797666338.1500885
+ },
+ {
+  "job_id": "LIAISON-0243",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261219-0245-2__liaison__0245.md",
+   "hq/team_ravi/liaison-20261219-0245__liaison__0245.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 02:43 n-3074 brief A-1163",
+  "enqueued_at": 1797666346.1315904
+ },
+ {
+  "job_id": "TLDR-P0244",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-0244.md",
+   "hq/lane_wakeup/Production/20261219-0244.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0244 wakeup caught up",
+  "enqueued_at": 1797666366.354078
+ },
+ {
+  "job_id": "TLDR-B0243",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0243.md",
+   "hq/lane_wakeup/TestB/20261219-0243.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0243 picked none lane_wake exit3",
+  "enqueued_at": 1797666366.885801
+ },
+ {
+  "job_id": "SWEEP-0247",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0242-resp.md",
+   "hq/team_ravi/context-20261219-0243__context__0243.md",
+   "hq/team_ravi/production-20261219-0244__production__0244.md",
+   "hq/team_ravi/testb-20261219-0243__testb__0243.md"
+  ],
+  "deletes": [],
+  "lines_added": 55,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

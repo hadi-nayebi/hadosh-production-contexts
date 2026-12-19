@@ -7457,3 +7457,13 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T07:42:19Z"}
 {"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T07:43:53Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "communication", "ts": "2026-12-19T07:43:54Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T07:44:41Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T07:44:41Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-19T07:44:45Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T07:44:51Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T07:44:52Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T07:44:56Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T07:44:56Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "truth", "ts": "2026-12-19T07:45:14Z"}
+{"ev": "add", "id": "A-1163", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main cite post-delivery r-note naming dashboard/U8v9 02:36 and sprint decisions; answer n-3074 by name", "evidence": "r-2423..r-2427 sent unnamed in chat, none names U8v9-shown/dashboard02:36; n-3074 02:43 unanswered, ledger 18/18 verified; demand226 ready0/0 stars55 queue0 02:44", "concept": "C266", "ts": "2026-12-19T07:45:32Z"}
+{"ev": "add", "id": "A-1164", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable at 0243, 0 ready both sides", "evidence": "TestB 0243 lane_wake exit3 NONE claimable, fresh head 05befecb59, demand_stat 226/100 minted 0 ready/0 waiting review both sides, resp-debt 6 oldest 20261218-1603; repeats A-1162/A-37", "concept": "C149", "ts": "2026-12-19T07:45:37Z"}

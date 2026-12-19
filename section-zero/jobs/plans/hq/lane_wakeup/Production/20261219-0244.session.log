@@ -1,0 +1,16 @@
+session_id: prod-worker-20261219-0244-1797666289
+02:44:49 DECIDE worker PART A only; stamp 20261219-0244; previous 0242 wake+resp read (caught up, resp-debt 4, resp exit: none)
+02:44:56 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+02:44:56 step 1 EXIT 0 seen 
+02:44:56 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+02:44:56 step 2 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+02:44:56 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+02:44:56 step 3 EXIT 0 truth 
+02:44:56 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0244 --side ravi --run-kind production --claim
+02:45:02 step 4 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=4 oldest 20261218-0110: builder pick NOT blocked 
+02:45:12 step 5 RUN asks count + production census + resp-debt + U8 STATUS + fresh head
+02:45:19 step 5 EXIT 0 census+debt+U8+head checked
+02:45:56 step 6 RUN grep bound-line counts plans/hq/lane_wakeup/Production/20261219-0244.md
+02:45:56 step 6 EXIT 0 bound lines each once, WAKEUP first line ok
+02:45:56 DECIDE critique pass1+2: picked-none stamps none/none, checks 1/1, commit queued TLDR-P0244, findings non-none with actions, no new MINT ask (caught up)
+02:46:05 step 7 RUN python3 plans/context/jobcommit.py TLDR-P0244 Production-0244-wakeup-caught-up --files plans/hq/lane_wakeup/Production/20261219-0244.md plans/hq/lane_wakeup/Production/20261219-0244.session.log plans/hq/asks.jsonl --author ravi

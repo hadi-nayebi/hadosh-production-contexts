@@ -1,0 +1,22 @@
+session_id: testb-worker-20261219-0243-b23e3495
+02:44:20 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + prev TLDR/resp check
+02:44:22 step 1 EXIT 128 head fatal: Unable to create '/home/hatch/workspace/section-zero/repo/.git/shallow.lock exists (concurrent fetch) prev0240 resp present
+02:44:27 step 2 RUN sleep 5; git fetch retry + rev-parse FETCH_HEAD
+02:44:34 step 2 EXIT 128 head fatal: Unable to create '/home/hatch/workspace/section-zero/repo/.git/shallow.lock': File exists.
+02:44:42 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs + rev-parse
+02:44:45 step 3 EXIT 0 head 05befecb59
+02:44:51 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open --job sz-testb-lane-tldr; lens --job sz-testb-lane-tldr --next
+02:44:52 step 4 EXIT 0 asks captured to scratch
+02:45:04 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0243 --side ravi --claim
+02:45:14 step 5 EXIT 3 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt TestB debt=6 oldest 20261218-1603: builder pick NOT blocked (OPS-LANE-
+02:45:19 step 6 RUN python3 plans/core/jobs/demand_stat.py
+02:45:27 step 6 EXIT 0 🎯 100 PDF jobs: 226/100 minted (101 pairs + 24 one-sided)    Ravi  115 minted · 114 approved · 0 ready to pick · 0 running · 0 waiting review · 111 done · 1 held · 0 not ready yet · 0 bad-font input · 13 duplicates not counted    Noema 111 minted · 104 approved · 0 ready to pick · 0 r
+02:45:36 step 7 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what picked-none-0243 --evidence lane_wake-exit3
+02:45:37 step 7 EXIT 0 A-1164 
+02:45:54 DECIDE picked none is mint fault, no owed reviews (0 waiting review both sides), route via actions+ask A-1164
+02:45:54 step 8 RUN write TLDR 20261219-0243.md
+02:45:54 step 8 EXIT 0 TLDR written
+02:46:00 step 9 RUN bound-line check picked-none TLDR shape
+02:46:00 step 9 EXIT 0 bound_check
+02:46:06 step 10 RUN python3 plans/context/jobcommit.py TLDR-B0243 picked-none --files TLDR session-log asks.jsonl --author ravi
+02:46:06 step 10 EXIT 0 2026-12-19 02:46:06 QUEUED TLDR-B0243 catalog/done (rowless): TestB 0243 picked none lane_wake exit3 (3 files, depth 5) 
