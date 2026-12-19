@@ -1,0 +1,16 @@
+session_id: prod-worker-20261218-1941-a1
+19:41:34 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+19:41:40 step 1 EXIT 0 fresh git fetched
+19:41:40 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+19:41:55 step 2 EXIT 0 OPS-LANE-WAKEUP v15 read
+19:41:55 step 3 RUN asks seen/open/lens + ls previous wakeup
+19:42:10 step 3 EXIT 0 asks seen/open (189 open repeated) lens=production prev=1934 resp present
+19:42:10 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1941 --side ravi --run-kind production --claim
+19:44:00 step 4 EXIT 3 NONE claimable resp-debt=3 oldest 20261218-0110 kill-scan undecided noema-REG14 past kill_at
+19:44:00 step 5 RUN asks open count + production census + REG14 state
+19:45:00 step 5 EXIT 0 asks 189/189 repeated; production DONE161 REJECTED2 INVALIDATED3 claimable0; noema-REG13 REJECTED; noema-REG14 CLAIMED Forward-1912 past kill_at 2026-12-19T00:42:58Z
+DECIDE production caught up, no MINT ask; REG14 kill is owner-side (noema) per r-1294, register ask
+19:45:00 step 6 RUN asks.py add REG14 kill-scan undecided
+19:45:30 step 6 EXIT 0 ask A-1038 added
+19:45:30 step 7 RUN write TLDR 20261218-1941.md + jobcommit TLDR-P1941
+19:46:00 step 7 EXIT 0 TLDR written

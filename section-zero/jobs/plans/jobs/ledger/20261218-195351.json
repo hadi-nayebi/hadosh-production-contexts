@@ -1,0 +1,91 @@
+[
+ {
+  "job_id": "TLDR-1937",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1936-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1936-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1936 blocked",
+  "enqueued_at": 1797641148.1047728
+ },
+ {
+  "job_id": "TLDR-P1941",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1941.md",
+   "hq/lane_wakeup/Production/20261218-1941.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1941 picked none caught up",
+  "enqueued_at": 1797641215.6040277
+ },
+ {
+  "job_id": "ENG-invalidate-00465473",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 276,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R",
+  "enqueued_at": 1797641223.8270674
+ },
+ {
+  "job_id": "TLDR-1942",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1942.md",
+   "hq/lane_wakeup/Context/20261218-1942.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 1942 picked none exit4",
+  "enqueued_at": 1797641264.9028108
+ },
+ {
+  "job_id": "SWEEP-1953",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1941-resp.md",
+   "hq/team_ravi/context-20261218-1949__context__1949.md",
+   "hq/team_ravi/production-20261218-1948__production__1948.md",
+   "hq/team_ravi/testb-20261218-1945__testb__1945.md",
+   "plan/WORKFLOW_SPEC.md"
+  ],
+  "deletes": [],
+  "lines_added": 62,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

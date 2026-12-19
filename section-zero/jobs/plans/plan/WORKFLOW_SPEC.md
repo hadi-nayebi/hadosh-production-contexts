@@ -560,3 +560,9 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: U6 v3 verdict "rejected 2026-12-18 17:46 EST still garbage, flat schematic cap <50" (plans/hq/competition/noema.json, fresh git c7aaf174df)
   - where: competition PDFs both sides; cold scorer calibration; dashboard scoreboard calibrated scores only
   - prove: `scorer refuses/caps flat-schematic panels <50 with planted test; both sides U6-U14 illustrated, non-maker rescored, no pre-calibration score shown`
+
+## BOTH VERSIONS SIDE BY SIDE (2026-12-18 19:37)
+- **R-120** On Hadi's ask, both sides' version of a unit are shown to him together right away (same unit, both PDFs, scores/verdict state), so his pick is a direct comparison, never one side alone
+  - Hadi: "I want to see both yours and Noima's versions for number six right now" 19:37
+  - where: competition PDFs both sides (section-zero-pdfs-ravi/unit-NN + plans/shared/direct_noema/); main-chat delivery; verdicts.jsonl
+  - prove: `both U6 PDFs attached/shown in one message with calibrated scores, Hadi verdict recorded per side; repeatable for U7-U14 on ask`
