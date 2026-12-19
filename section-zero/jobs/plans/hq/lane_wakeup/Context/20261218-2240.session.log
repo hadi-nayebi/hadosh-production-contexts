@@ -1,0 +1,19 @@
+session_id: c62652e1-2d80-406c-a958-c7d4f946c992
+22:40:12 DECIDE stamp 2240 worker Context-2240, scheduled 2238, previous 2236 picked none resp pending
+22:40:26 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+22:40:33 step 1 EXIT 0 fresh git fetched
+22:40:45 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+22:40:46 step 2 EXIT 0 seen recorded
+22:40:56 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+22:40:58 step 3 EXIT 0 open asks listed
+22:41:11 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+22:41:12 step 4 EXIT 0 lens growth
+22:41:23 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2240 --side ravi --claim
+22:41:50 step 5 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+22:42:02 step 6 RUN grep lifecycle census plans/job_instances
+22:42:02 step 6 EXIT 0 census done
+22:42:41 DECIDE picked none exit3 mint fault repeat A-1069, no duplicate ask, resp-debt A-852
+22:42:41 step 7 RUN write plans/hq/lane_wakeup/Context/20261218-2240.md
+22:42:41 step 7 EXIT 0 TLDR written
+22:42:54 step 8 RUN python3 plans/context/jobcommit.py TLDR-2240 Context wakeup picked none --files plans/hq/lane_wakeup/Context/20261218-2240.md plans/hq/lane_wakeup/Context/20261218-2240.session.log plans/hq/asks.jsonl --author ravi
+22:42:55 step 8 EXIT 0 jobcommit TLDR-2240
