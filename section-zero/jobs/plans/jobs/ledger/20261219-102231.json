@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-1019",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1018-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1018-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1018 accept",
+  "enqueued_at": 1797693655.4812655
+ },
+ {
+  "job_id": "TLDR-1018",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1018.md",
+   "hq/lane_wakeup/Context/20261219-1018.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wakeup 1018 picked none exit4",
+  "enqueued_at": 1797693684.5775447
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U10S6-ravi-REG37",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U10S6-ravi-REG37.md"
+  ],
+  "deletes": [],
+  "lines_added": 162,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U10S6-ravi-REG37",
+  "enqueued_at": 1797693712.13706
+ }
+]

@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261219-1018-c5c12584
+10:19:05 step 1 RUN git fetch fresh muse/sz-jobs; read OPS-LANE-WAKEUP v15; previous 1016 pair
+10:19:08 step 1 EXIT 0 fresh 5b7f6de704; previous 1016 TLDR+resp present
+10:19:13 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open --job sz-ctx-lane-tldr; lens --job sz-ctx-lane-tldr --next
+10:19:14 step 2 EXIT 0 asks seen/open/lens captured scratch ctx1018-asks.txt
+10:20:06 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1018 --side ravi --claim
+10:20:13 step 3 EXIT 4 lane_wake output scratch ctx1018-lane_wake.txt
+10:20:20 step 4 RUN grep lifecycle/claimed_by REG36 pair; census lifecycle plans/job_instances; resp_bind_check 1016 pair
+10:20:20 step 4 EXIT 0 census captured scratch ctx1018-census.txt
+10:20:30 step 5 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C149 --what mint-ahead beyond REG36 (picked none 1018)
+10:20:30 step 5 EXIT 0 ask added (see scratch ctx1018-ask-add.txt)
+10:20:51 step 6 DECIDE picked none exit4 is mint-ahead fault not lane-map; worker layer only, never write resp
+10:20:51 step 7 RUN write plans/hq/lane_wakeup/Context/20261219-1018.md TLDR picked-none
+10:20:51 step 7 EXIT 0 TLDR written picked-none checks 1/1
+10:21:20 step 8 RUN python3 plans/context/jobcommit.py TLDR-1018 Context wakeup 1018 picked none exit4 --files TLDR session-log asks.jsonl --author ravi
+10:21:24 step 8 EXIT 0 jobcommit TLDR-1018 queued (see scratch ctx1018-jobcommit.txt)
