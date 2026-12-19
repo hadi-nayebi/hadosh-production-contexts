@@ -6838,3 +6838,12 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T03:37:03Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T03:37:04Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T03:37:34Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T03:37:36Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-19T03:38:01Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "growth", "ts": "2026-12-19T03:38:02Z"}
+{"ev": "add", "id": "A-1085", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "communication", "what": "gate Noema shares: direct put-file same turn + remote size check, queue-only share flagged", "evidence": "Hadi 21:46 r-2356; r-2351/r-2352 sat ~8m in pusher queue, direct 21:48; fresh git f1b936d8bd prose only", "concept": "C462", "ts": "2026-12-19T03:38:38Z"}
+{"ev": "add", "id": "A-1086", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "truth", "what": "dashboard freshness gate: board state vs STATUS/scores at render, refuse stale focus", "evidence": "Hadi 22:07 r-2359 board not up to date; rewritten U6-U8 bridge, no freshness gate sampled f1b936d8bd", "concept": "C463", "ts": "2026-12-19T03:38:38Z"}
+{"ev": "add", "id": "A-1087", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "communication", "what": "landed-but-unshown PDF version list empty each wake; attach each version with score label", "evidence": "Hadi 22:34 all versions; 22:35 U6v6/U7v4/U8v4 attached, no unshown-version gate f1b936d8bd", "concept": "C464", "ts": "2026-12-19T03:38:39Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T03:38:40Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T03:38:41Z"}
+{"ev": "add", "id": "A-1088", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable fifteenth consecutive wake (2152/2155/2157/2200/2204/2207/2212/2215/2218/2221/2224/2227/2230/2234/2237), no mint-on-empty line, resp-debt 5", "evidence": "TestB 2237 lane_wake exit3 NONE claimable, running own none, blocked own none, ESCALATION resp-debt debt=5 oldest 20261218-1603, census 0 SUBMITTED/IN_REVIEW/CLAIMABLE; repeats A-1066/A-1067/A-1068/A-1070/A-1071/A-1074/A-1075/A-1076/A-1078/A-1079/A-1081/A-1082/A-1083/A-1084", "concept": "C149", "ts": "2026-12-19T03:39:04Z"}
