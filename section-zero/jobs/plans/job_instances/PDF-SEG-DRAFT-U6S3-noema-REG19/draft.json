@@ -1,0 +1,33 @@
+{
+  "instance_id": "PDF-SEG-DRAFT-U6S3-noema-REG19",
+  "unit": "unit-06",
+  "segment": "S3",
+  "panels": [
+    {
+      "panel_id": "P6",
+      "beat_ids": [
+        "B061"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P6",
+          "text": "Some boats carry goods. Others are built for sport or patrol."
+        },
+        {
+          "panel_id": "P6",
+          "text": "A cruise ship and a houseboat both make room for people to stay aboard."
+        }
+      ],
+      "purpose": "sort the boats by what they are for, so goods, sport and patrol pull apart while a cruise ship and a houseboat come together as places people stay aboard",
+      "panel_brief": "One full-frame scene inside the arrow space: goods carriers, sport boats and patrol boats pull apart along the three axes chosen in S2, while a cruise ship and a houseboat land near each other as places people stay aboard. Purpose: sort the boats by what they are for, so goods, sport and patrol pull apart while a cruise ship and a houseboat come together as places people stay aboard.",
+      "effect": "Goods, sport and patrol boats separate by use on the price, carrying capacity and time on board axes, and the cruise ship and houseboat come together because both make room for people to stay aboard.",
+      "axis_labels": [
+        "price",
+        "carrying capacity",
+        "time on board"
+      ],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S3-noema-REG19/briefs/P6.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S3-noema-REG19/briefs/P6.prompt.txt"
+    }
+  ]
+}
