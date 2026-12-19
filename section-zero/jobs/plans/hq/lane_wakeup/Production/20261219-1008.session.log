@@ -1,0 +1,8 @@
+session_id: prod-worker-20261219-1008-a1
+10:08:20 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+10:08:22 step 1 EXIT 0 FETCH_HEAD acbf7f972853
+10:08:30 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1008 --side ravi --run-kind production --claim
+10:08:34 step 2 EXIT 3 NONE claimable; ESCALATION resp-debt Production debt=5 oldest 20261218-0110
+10:09:00 step 3 RUN census production instances + asks.py seen/open/lens --job sz-prod-lane-tldr
+10:09:01 step 3 EXIT 0 DONE 267 HELD 37 REJECTED 5 INVALIDATED 11 CANCELLED 5, 0 CLAIMABLE/SUBMITTED; 198 open asks all REPEATED; lens production
+10:09:10 DECIDE picked none caught up, graduation bottleneck, no MINT ask; actions route resp-debt and capacity reallocation

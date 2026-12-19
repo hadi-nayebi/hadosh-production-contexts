@@ -1,0 +1,18 @@
+session_id: sz-testb-20261219-1007-worker
+10:08:14 step 1 RUN cat OPS-LANE-WAKEUP.md + plans AGENTS
+10:08:14 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read
+10:08:22 step 2 RUN git fetch repo muse/sz-jobs; asks seen/open/lens
+10:08:24 step 2 EXIT 0 fetched; asks seen/open/lens read
+10:08:31 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1007 --side ravi --claim
+10:08:38 step 3 EXIT 3 lane_wake claim
+10:08:51 step 4 RUN grep lifecycle counts plans/job_instances; grep PENDING
+10:08:51 step 4 EXIT 0 lifecycle scan
+10:08:59 step 5 RUN head REG36 pair front matter
+10:08:59 step 5 EXIT 0 REG36 inspected
+10:08:59 DECIDE picked none exit3; REG36 pair PENDING not CLAIMABLE so approval upstream, no hand-claim
+10:09:21 step 6 RUN asks.py add MINT TestB 1007
+10:09:21 step 6 EXIT 0 ask added
+10:09:34 step 7 RUN write TLDR 20261219-1007.md
+10:09:34 step 7 EXIT 0 TLDR written
+10:09:45 step 8 RUN jobcommit TLDR-B1007
+10:09:49 step 8 EXIT 0 jobcommit queued TLDR-B1007
