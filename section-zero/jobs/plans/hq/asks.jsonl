@@ -8552,3 +8552,9 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T14:14:54Z"}
 {"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T14:15:58Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-19T14:15:58Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "communication", "ts": "2026-12-19T14:16:10Z"}
+{"ev": "add", "id": "A-1345", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main answer n-3137+n-3138 by name in one post-delivery r-note also carrying LIAISON 08:43 + DASHBOARD 09:01 decisions; confirm ledger head printed, queue REG33-ravi cross", "evidence": "r-2481..r-2484 sent; n-3135/n-3136 answered r-2484; n-3137 09:00 n-3138 09:06 unnamed in any r-note; liaison08:43 delivery no response block, dashboard09:05 assistant no noema citation; REG31/REG32 both DONE, REG33-ravi IN_REVIEW xrev owed Noema, REG33-noema DONE, ledger head fca153c6 09:10 EST, queue0", "concept": "C266", "ts": "2026-12-19T14:16:21Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T14:16:35Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T14:16:36Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T14:16:44Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T14:16:45Z"}

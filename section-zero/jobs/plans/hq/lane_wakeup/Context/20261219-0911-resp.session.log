@@ -1,0 +1,19 @@
+session_id: ctx-20261219-0911-agent
+09:13:17 step 1 RUN verify TLDR vs census + fresh fetch
+09:13:19 step 1 EXIT 0 verified picked none, REG33 ravi IN_REVIEW noema SUBMITTED
+09:13:19 step 2 RUN team_post end-of-run
+09:13:19 step 2 EXIT 0 team post
+09:14:17 step 3 RUN hq_append + voice note
+09:14:38 step 3 EXIT 0 hq + voice
+09:14:48 step 4 RUN python3 plans/core/jobs/lane_pair_check.py plans/hq/lane_wakeup/Context/20261219-0911.md plans/hq/lane_wakeup/Context/20261219-0911-resp.md
+09:14:48 step 4 EXIT 0 gate
+09:14:48 step 4 RUN python3 plans/core/jobs/lesson_exit_check.py plans/hq/lane_wakeup/Context/20261219-0911-resp.md
+09:14:48 step 4 EXIT 0 gate
+09:14:48 step 4 RUN python3 plans/core/jobs/side_review.py check plans/hq/lane_wakeup/Context/20261219-0911.md plans/hq/lane_wakeup/Context/20261219-0911-resp.md
+09:14:48 step 4 EXIT 0 gate
+09:14:48 step 4 RUN python3 plans/core/jobs/resp_bind_check.py plans/hq/lane_wakeup/Context/20261219-0911.md plans/hq/lane_wakeup/Context/20261219-0911-resp.md
+09:14:48 step 4 EXIT 1 gate
+09:14:55 step 5 RUN resp_bind_check rerun after review-line evidence fix
+09:14:55 step 5 EXIT 0 resp_bind
+09:14:55 step 6 RUN jobcommit TLDR-0911 resp seal
+09:14:57 step 6 EXIT 0 jobcommit resp
