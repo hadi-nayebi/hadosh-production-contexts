@@ -1,0 +1,22 @@
+session_id: prod-2329-20261218-worker-7c4e
+23:28:41 step 1 RUN date; ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/hq/lane_wakeup/Production/
+23:28:41 step 1 EXIT 0 type present; latest prior wakes listed
+23:28:50 step 2 RUN ls -t Production/; cat prior 20261218 wakes (head)
+23:28:50 step 2 EXIT 0 latest pair 2325/2325-resp
+23:29:00 step 3 RUN cat 20261218-2325.md 20261218-2325-resp.md; head OPS-LANE-WAKEUP.md
+23:29:00 step 3 EXIT 0 2325 caught up exit3 resp-debt3; resp exit: none; type v15 read
+23:29:05 step 4 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 FETCH_HEAD
+23:29:12 step 4 EXIT 0 fetch ok head bffc09346b batch 23:27:21
+23:29:15 step 5 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+23:29:17 step 5 EXIT 0 seen ok; 191 open all REPEATED; lens growth
+23:29:28 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2329 --side ravi --run-kind production --claim
+23:30:01 step 6 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110; killed none, running own none
+23:30:12 step 7 RUN cat unit-06/07/08 STATUS.json; ls resp-debt files
+23:30:12 step 7 EXIT 0 U6 STATUS v8/86 but v9 pdf present; U7 v5 82/0; U8 WIP null; resps 0110/0223/0446 missing
+23:30:19 step 8 RUN ls -lt unit-06/; ls unit-06/*v9* SCORE-v9*
+23:30:19 step 8 EXIT 0 v9 pdf 23:29 13.4MB pages-v9 handover-v9; no SCORE-v9
+23:30:25 step 9 RUN git status (polish); ls plans/hq/asks.jsonl
+23:30:25 step 9 EXIT 0 polish not a git repo (jobcommit path); asks.jsonl present
+23:30:30 step 10 RUN grep A-707/A-949/A-1007 in asks open output
+23:30:30 step 10 EXIT 0 all three already open, not reworded
+DECIDE picked none exit3 = production caught up, no MINT ask; capacity to graduation/direct PDF under A-1007
