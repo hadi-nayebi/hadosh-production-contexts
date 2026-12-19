@@ -2158,6 +2158,56 @@ def audit(iid, fm, cache, tv):
             if _div68:
                 f.append(("C68", f"paired copy {_pid68} diverges on {_div68} (D19 equal skill pin / one run_kind)",
                           "delete both copies; remint pair on one skill_path+skill_sha+run_kind, never hand-repair"))
+    # C69 sha-bearing field bind (r-2445 yes, n-3090 scope = any
+    # sha-bearing field, n-3091 plant): a clone-fill mint can leave a
+    # stale descriptive sha in input_space/hadi_exception while every
+    # real pin was repinned (R53 shape: input_space named the pre-raise
+    # sha, pdf_sha256 the raised one) and audit passed it -- only a
+    # human pass2 caught it. Any field bearing a sha that purports to
+    # name this round's PDF/input must agree with the pdf_sha256 /
+    # record binding: (a) any pdf_sha/pdf_sha256-named field anywhere
+    # in front matter must prefix-match the binding; (b) any hex sha
+    # token (>=8, digit+letter) in a descriptive field (input_space,
+    # hadi_exception, objective, title, scope) must prefix-match the
+    # binding or another real pin carried by this instance (input_sha,
+    # skill_sha, source pins, any *_sha value) -- a token matching no
+    # pin in the instance is a stale clone-fill leftover. Open rounds
+    # only; no binding = other checks own the missing pin.
+    _bind69 = str(fm.get("pdf_sha256") or fm.get("pdf_sha") or "").strip().lower()
+    if lc in OPEN and re.fullmatch(r"[0-9a-f]{40,64}", _bind69):
+        _pins69 = {_bind69}
+        def _walk69(_x, _key=""):
+            if isinstance(_x, dict):
+                for _k, _v in _x.items():
+                    yield from _walk69(_v, str(_k))
+            elif isinstance(_x, list):
+                for _v in _x:
+                    yield from _walk69(_v, _key)
+            elif isinstance(_x, str):
+                yield _key, _x
+        for _k69, _v69 in _walk69(fm):
+            _vv = _v69.strip().lower()
+            if re.fullmatch(r"[0-9a-f]{40,64}", _vv) and ("sha" in _k69 or _k69 in ("source", "sha")):
+                _pins69.add(_vv)
+            if _k69 in ("pdf_sha", "pdf_sha256") and re.fullmatch(r"[0-9a-f]{8,64}", _vv) \
+                    and not _bind69.startswith(_vv) and not _vv.startswith(_bind69[:len(_vv)]):
+                f.append(("C69", f"{_k69} {_vv[:12]} disagrees with pdf binding {_bind69[:12]}",
+                          "delete both copies; remint with every pdf sha field on the one binding, never hand-repair"))
+        for _k69 in ("input_space", "hadi_exception", "objective", "title", "scope"):
+            _txt69 = json.dumps(fm.get(_k69) or "", default=str).lower()
+            for _m69 in re.finditer(r"\b[0-9a-f]{8,64}\b", _txt69):
+                _tok = _m69.group(0)
+                # a sha named only as the prior round this one is distinct
+                # from (R53 objective: "distinct from R52 ... sha a12ae3e8")
+                # is a contrast, not a claim about this round's binding
+                if re.search(r"distinct from|previous|prior|pre-raise|earlier|superseded|not the",
+                             _txt69[max(0, _m69.start() - 80):_m69.start()]):
+                    continue
+                if not (any(c.isdigit() for c in _tok) and any(c in "abcdef" for c in _tok)):
+                    continue
+                if not any(_pin.startswith(_tok) for _pin in _pins69):
+                    f.append(("C69", f"{_k69} names sha {_tok[:12]} matching no pin in this instance (pdf binding {_bind69[:12]}; stale clone-fill descriptive sha)",
+                              "delete both copies; remint with descriptive sha fields on the pdf_sha256/record binding, never hand-repair"))
     out = []
     for x in f:
         if x not in out:
@@ -4155,6 +4205,27 @@ def selftest():
     chk("APPRDL flagged pass recorded before deadline never opens", not critique_ok(_fe))
     chk("APPRDL input maker excluded", "context-2045" in input_makers({"depends_on_instances": ["D1"]}, read=lambda d: {"claimed_by": "Context-2045"}))
     if _sa is not None: os.environ["SZ_AUTHOR"] = _sa
+    # C69 plants (n-3091 acceptance): stale descriptive sha must refuse
+    _pdf69 = "4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9"
+    def _c69(mut):
+        _fm = {"type_id": "PDF-LEGIBILITY", "run_kind": "test", "lifecycle": "CLAIMABLE",
+               "pdf_sha256": _pdf69, "input_sha": "76acc9d6a3108c69bdd9829a951045d370c353eb",
+               "input_space": "unit-08 third-raise PDF 4f73984b8596 legibility",
+               "hadi_exception": "raised U8 sha 4f73984b8596 never judged",
+               "objective": "judge pdf 4f73984b8596 at phone size " + "x" * 40}
+        _fm.update(mut)
+        return any(c == "C69" for c, *_ in audit("PDF-LEGIBILITY-U8-ravi-R53", _fm, {}, {}))
+    chk("C69 clean descriptive shas on binding", not _c69({}))
+    chk("C69 n-3091 plant input_space stale a12ae3e80000 flagged",
+        _c69({"input_space": "unit-08 third-and-final-raise PDF a12ae3e80000 (PDF-RAISE10-U8-ravi-R30) legibility"}))
+    chk("C69 hadi_exception stale sha flagged", _c69({"hadi_exception": "raised U8 sha a12ae3e80000 never judged"}))
+    chk("C69 objective stale sha flagged", _c69({"objective": "judge pdf a12ae3e80000 " + "x" * 40}))
+    chk("C69 nested pdf_sha disagreeing flagged", _c69({"record": {"pdf_sha": "a12ae3e80000" + "0" * 52}}))
+    chk("C69 distinct-from prior sha clean",
+        not _c69({"objective": "distinct from R52 second-raise sha a12ae3e8; judge 4f73984b8596 " + "x" * 40}))
+    chk("C69 descriptive input_sha prefix clean", not _c69({"input_space": "input 76acc9d6a310 pdf 4f73984b8596"}))
+    chk("C69 no binding left to pin checks", not _c69({"pdf_sha256": "", "input_space": "pdf a12ae3e80000"}))
+    chk("C69 closed round exempt", not _c69({"lifecycle": "DONE", "input_space": "pdf a12ae3e80000"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 

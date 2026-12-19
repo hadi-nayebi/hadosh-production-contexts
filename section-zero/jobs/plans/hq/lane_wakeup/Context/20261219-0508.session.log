@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261219-0508-1797674951
+05:09:11 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:09:14 step 1 EXIT 0 fresh git fetch
+05:09:14 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+05:09:14 step 2 EXIT 0 asks seen/open/lens
+05:09:23 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr | tail
+05:09:23 step 3 EXIT 0 open count tail
+05:09:23 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0508 --side ravi --claim
+05:09:49 step 4 EXIT 4 NONE claimable, SKIPPED noema R53 + own IN_REVIEW REG19+REG11
+05:09:49 DECIDE picked none minimal, no review/xrev/pass2 offered to ravi Context; A-1217 already open repeated, not re-added
+05:09:49 step 5 RUN write TLDR 20261219-0508.md and jobcommit TLDR-0508
+05:09:49 step 5 EXIT 0 TLDR written, jobcommit queued TLDR-0508

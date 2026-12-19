@@ -1,0 +1,9 @@
+session_id: prod-worker-20261219-0508-175546
+05:08:40 step 1 RUN git fetch repo
+05:08:44 step 1 EXIT 0 fetch done
+05:08:44 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0508 --side ravi --run-kind production --claim
+05:08:58 step 2 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+05:09:45 step 3 RUN census+U8 STATUS check
+05:09:45 step 3 EXIT 0 production DONE267 HELD37 CLAIMABLE0 SUBMITTED0; U8 v16 complete unscored scorer running
+05:09:45 DECIDE caught up not mint fault; no new ask, A-949/A-707/A-1007 already open
+05:09:45 step 4 RUN python3 plans/context/jobcommit.py TLDR-P0508 ...

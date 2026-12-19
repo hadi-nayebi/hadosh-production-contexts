@@ -1,0 +1,127 @@
+[
+ {
+  "job_id": "TLDR-B0507",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0507.md",
+   "hq/lane_wakeup/TestB/20261219-0507.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0507 picked none exit4",
+  "enqueued_at": 1797674964.2023294
+ },
+ {
+  "job_id": "TLDR-0507",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0507-resp.md",
+   "hq/lane_wakeup/Context/20261219-0507-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0507",
+  "enqueued_at": 1797674969.6481626
+ },
+ {
+  "job_id": "TLDR-0502b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/mint_critique.py",
+   "job_types/_claims/locks/PDF-LEGIBILITY.fix.v17.lock"
+  ],
+  "deletes": [],
+  "lines_added": 72,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C69 input_space any-sha-field bind gate in mint_critique (r-2445/n-3090 scope, n-3091 plant acceptance): pdf_sha fields + descriptive sha tokens must match pdf_sha256/record binding or a real pin; distinct-from prior sha exempt; 9 planted selftests 515/515",
+  "enqueued_at": 1797674983.7024145
+ },
+ {
+  "job_id": "TLDR-P0508",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0508.md",
+   "hq/lane_wakeup/Production/20261219-0508.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0508 picked none caught up U8 v16 unscored",
+  "enqueued_at": 1797674986.6377368
+ },
+ {
+  "job_id": "TLDR-0502d",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 428,
+  "lines_removed": 342,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger rerun 05:09 EST: stars 58 graduated 11/101 unchanged, runs 1121->1128 (R40/REG19/REG11/R53 pairs now in ledger)",
+  "enqueued_at": 1797674987.5120525
+ },
+ {
+  "job_id": "TLDR-0508",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0508.md",
+   "hq/lane_wakeup/Context/20261219-0508.session.log",
+   "hq/lane_wakeup/TestB/20261219-0507-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0507-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 0508 wakeup picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0507 accept",
+  "enqueued_at": 1797674989.8166287
+ },
+ {
+  "job_id": "SWEEP-0511",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0505-resp.md",
+   "hq/team_ravi/production-20261219-0507__production__0507.md"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
