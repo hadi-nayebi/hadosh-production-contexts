@@ -608,3 +608,21 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: U8 v4 "This has this hasn't changed at all since my last review this is an older version. There has been zero change in this compared to the last time you showed this to me" 22:41 (r-2368)
   - where: main-chat PDF delivery; unit-NN STATUS.json shown-version/hash ledger
   - prove: `shown-version ledger per unit with hash; delivery gate refuses hash equal to last Hadi-reviewed version unless labelled unchanged; each shown version labelled version+score`
+
+## U6/U7 ACCEPTED + U8 ISS FLIGHT/REVEAL + TWO LINES (2026-12-19 13:31)
+- **R-130** U6 and U7 accepted final; U8 below 80: middle is an ISS-altitude flight over the sphere surface (points rise and bend into local directions seen from that altitude, whole sphere only at start and at end reducing to 13), then the Unit 5 reveal at the 13 (align, move origin back, reveal shared dimension = English) inside U8; U8 above 80 before U9
+  - Hadi: "I would accept six and seven eight still has problems. Eight needs to fly like ISS flies over earth... show it at the beginning as a sphere and then all at the end when you're reducing the number to get to the 13 and then when you get to the 13, you have to do the reveal move... make unit eight above 80 before you can move on to unit nine" 13:31 (r-2521)
+  - where: unit-08 CHOREOGRAPHY.md + v22 rebuild; unit-06/07 accepted-final record; U9 builders held
+  - prove: `U6/U7 accepted-final recorded, U8 choreography shows ISS-altitude middle + reveal at 13, non-maker/Hadi score >80 before any U9 work`
+- **R-131** Two lines of work orchestrated in parallel: PDF line (U8) and VIDEO BUILD line U1-U7 from accepted PDFs into staging JSON beat by beat (one worker per beat, then scene container, then unit container; beat/scene/unit compartments in JSON), implementing Noema D97 gaps found in U1-U5
+  - Hadi: "Start launching workers to build the video up to unit seven... build it beat by beat... beat container, scene container, unit container... compartmentalized in the JSON layer... your job is to orchestrate now two lines of works. One working on PDF files one working on producing the video from the PDF files" 13:31 (r-2521)
+  - where: staging JSON units 1-7; video_build STATUS; D97 flag list
+  - prove: `beat workers launched per unit in story order, beats land in staging JSON compartments, D97 verified gaps closed beat by beat, PDF line continues in parallel`
+- **R-132** Noema is reviewer of all video builds (as she reviews U1-U5 implementation), not a builder: each built beat/scene/unit reviewed against accepted PDF + locked transcript
+  - Hadi: "submit workers to build and have Noema to be the reviewer of all those builds" 13:31 (r-2521)
+  - where: inbox_ravi assignment r-2521; per-build review records in git
+  - prove: `every landed build beat/scene/unit carries a Noema review verdict (or 30-min non-maker fallback recorded), no build unreviewed`
+- **R-133** Dashboard updated for the two lines: PDF line and video-build line both shown with current state
+  - Hadi: "I want the dashboard to be updated accordingly" 13:31 (r-2521)
+  - where: sz-dashboard cron + render
+  - prove: `dashboard render shows PDF line (U6/U7 accepted, U8 v22) and video-build line (U1-U7 beats) matching STATUS at render time`

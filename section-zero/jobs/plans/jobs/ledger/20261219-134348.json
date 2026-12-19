@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "TLDR-1338",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1338-resp.md",
+   "hq/lane_wakeup/Context/20261219-1338-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1338",
+  "enqueued_at": 1797705685.3194818
+ },
+ {
+  "job_id": "TLDR-1341",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1339-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1339-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 1339 accept",
+  "enqueued_at": 1797705698.8034463
+ },
+ {
+  "job_id": "SPEC-1341a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/WORKFLOW_SPEC.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 320",
+  "enqueued_at": 1797705707.3366218
+ },
+ {
+  "job_id": "SWEEP-1343",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1338-resp.md",
+   "hq/team_ravi/context-20261219-1341__context__1341.md",
+   "hq/team_ravi/production-20261219-1339__production__1339.md"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

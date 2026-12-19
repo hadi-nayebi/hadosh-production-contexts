@@ -9234,3 +9234,15 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T18:39:29Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T18:39:48Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-19T18:39:48Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T18:40:54Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T18:40:55Z"}
+{"ev": "add", "id": "A-1438", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "production", "what": "land U8 v22 with ISS-altitude middle + Unit5 reveal at 13, score >80 before U9; record U6/U7 accepted-final", "evidence": "Hadi 13:31 r-2521; fresh git 8e31040770 no v22 in tree, U8 v21 below 80", "concept": "C467", "ts": "2026-12-19T18:41:03Z"}
+{"ev": "add", "id": "A-1439", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "production", "what": "launch video-build line U1-U7 beat by beat into staging JSON compartments, implement D97 verified gaps, land STATUS in git", "evidence": "Hadi 13:31 r-2521; fresh git 8e31040770 no video_build path, PIPELINE stale 16:59Z claimable0", "concept": "C468", "ts": "2026-12-19T18:41:03Z"}
+{"ev": "add", "id": "A-1440", "job": "sz-spec-gap-audit", "kind": "NOEMA", "resp": "production", "what": "Noema reviews every landed build beat/scene/unit vs accepted PDF+transcript, verdict in git, 30-min fallback", "evidence": "Hadi 13:31 r-2521 assignment landed 99a57641; no build-review record in fresh git 8e31040770", "concept": "C469", "ts": "2026-12-19T18:41:03Z"}
+{"ev": "add", "id": "A-1441", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "communication", "what": "dashboard render shows both lines: PDF (U6/U7 accepted, U8 v22) and video build U1-U7 beats, matching STATUS", "evidence": "Hadi 13:31 r-2521 R-133; no two-line dashboard render in fresh git 8e31040770", "concept": "C463", "ts": "2026-12-19T18:41:03Z"}
+{"ev": "add", "id": "A-1442", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "growth", "what": "write plan/gap_reviews/GAP-10.md both leads: graduated=11, catalog gap review due, 0+ new types queued never worked straight away", "evidence": "PIPELINE 16:59Z CATALOG GAP REVIEW DUE graduated=11; plan/gap_reviews/ only README.md fresh git 8e31040770", "concept": "C158", "ts": "2026-12-19T18:41:03Z"}
+{"ev": "add", "id": "A-1443", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "lesson_exit_check must refuse exit: none / missing lesson on a Production resp (only exit pass+lesson or fail+diagnosis seals)", "evidence": "Production 1339: 20261219-1338-resp.md exit: none, no lesson/diagnosis line, lesson_exit_check.py exit 0 lesson-exit OK; OPS-LANE-RESPOND v10 step4 two exits only", "concept": "C407", "ts": "2026-12-19T18:41:42Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T18:42:22Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T18:42:23Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T18:42:29Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T18:42:30Z"}
