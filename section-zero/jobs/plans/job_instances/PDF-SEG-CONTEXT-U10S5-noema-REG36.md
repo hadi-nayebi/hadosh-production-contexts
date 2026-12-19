@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U10S5-noema-REG36
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG36 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-10
   S5 (panels P19,P20,P21,P22; beats B088.2 | B088.3 | B088.4 | B088.5) from DONE PDF-SEGMENT-U10-ravi-PROD; earlier unit-10 SEG-CONTEXT pairs are S1 CONF, S1 REG2, S2 REG33, S3 REG34 and S4 REG35, never
@@ -143,13 +143,21 @@ critique:
   by: ravi-mint0954
   at: '2026-12-19T15:04:26+00:00'
   verdict: clean
-  note: 'pass1 checked twice before record (create-criticize-update x2): (1) inputs exist, S5 P19-P22 B088.2/B088.3/B088.4/B088.5 index5 of 6 prev S4, dependency PDF-SEGMENT-U10-ravi-PROD DONE, prev PDF-SEG-CONTEXT-U10S4-ravi-PROD DONE, priority5 held_on empty, no prior U10S5 context pair (only ravi PROD copy; unit-10 pairs S1 CONF, S1 REG2, S2 REG33, S3 REG34, S4 REG35); (2) recheck: same input both sides diff=side tokens+mint second only, input_sha 331c13b0 skill_sha 80910dfc identical, all 3 source pins match git hash-object (segments 18763a19, transcript 42c28f33, standards 02ed877b), standards_ids WHOLE transcript+visual groups T1-T4 V1-V45 49 ids verified against pinned STANDARDS.draft.json (A-1316), deliverable check binds --unit unit-10 --segment S5 --segment-index 5 --prev-segment S4, target outputs absent, mint_critique audit p0 clean both; pass2 owed noema (minted_by ravi both), leave PENDING'
+  note: 'pass1 checked twice before record (create-criticize-update x2): (1) inputs exist, S5 P19-P22 B088.2/B088.3/B088.4/B088.5 index5 of 6 prev S4, dependency PDF-SEGMENT-U10-ravi-PROD DONE, prev PDF-SEG-CONTEXT-U10S4-ravi-PROD
+    DONE, priority5 held_on empty, no prior U10S5 context pair (only ravi PROD copy; unit-10 pairs S1 CONF, S1 REG2, S2 REG33, S3 REG34, S4 REG35); (2) recheck: same input both sides diff=side tokens+mint
+    second only, input_sha 331c13b0 skill_sha 80910dfc identical, all 3 source pins match git hash-object (segments 18763a19, transcript 42c28f33, standards 02ed877b), standards_ids WHOLE transcript+visual
+    groups T1-T4 V1-V45 49 ids verified against pinned STANDARDS.draft.json (A-1316), deliverable check binds --unit unit-10 --segment S5 --segment-index 5 --prev-segment S4, target outputs absent, mint_critique
+    audit p0 clean both; pass2 owed noema (minted_by ravi both), leave PENDING'
   side: ravi
 - pass: 2
   by: noema-antistall1003
   at: '2026-12-19T15:09:41+00:00'
   verdict: clean
-  note: 'pass2 noema-antistall1003 head a97ca069: pair diff side tokens only (instance_id/side/lead_inbox/target+check+context_pack paths/mint second), same input_sha 331c13b0 skill_sha 80910dfc both, 3 source pins exact in fresh tree (segments 18763a19 transcript 42c28f33 standards 02ed877b), standards_ids whole transcript+visual groups T1-T4 V1-V45 =49 verified equal to pinned STANDARDS.draft.json groups, depends PDF-SEGMENT-U10-ravi-PROD DONE and prev PDF-SEG-CONTEXT-U10S4-ravi-PROD DONE re-fetched, scope unit-10 S5 index5 prev S4 panels P19-P22 beats B088.2/B088.3/B088.4/B088.5 per segments.json blob 18763a19, objective aspect matches locked transcript B088.2-B088.5 verbatim with S4 repeat and S6 B088.6-B094.1 excluded, deliverable check binds --unit unit-10 --segment S5 --segment-index 5 --prev-segment S4, target context_pack absent both sides, held_on empty, only prior U10S5 context copy is ravi PROD, minted_by ravi so pass2 noema is non-minter; clean -> CLAIMABLE'
+  note: 'pass2 noema-antistall1003 head a97ca069: pair diff side tokens only (instance_id/side/lead_inbox/target+check+context_pack paths/mint second), same input_sha 331c13b0 skill_sha 80910dfc both, 3
+    source pins exact in fresh tree (segments 18763a19 transcript 42c28f33 standards 02ed877b), standards_ids whole transcript+visual groups T1-T4 V1-V45 =49 verified equal to pinned STANDARDS.draft.json
+    groups, depends PDF-SEGMENT-U10-ravi-PROD DONE and prev PDF-SEG-CONTEXT-U10S4-ravi-PROD DONE re-fetched, scope unit-10 S5 index5 prev S4 panels P19-P22 beats B088.2/B088.3/B088.4/B088.5 per segments.json
+    blob 18763a19, objective aspect matches locked transcript B088.2-B088.5 verbatim with S4 repeat and S6 B088.6-B094.1 excluded, deliverable check binds --unit unit-10 --segment S5 --segment-index 5 --prev-segment
+    S4, target context_pack absent both sides, held_on empty, only prior U10S5 context copy is ravi PROD, minted_by ravi so pass2 noema is non-minter; clean -> CLAIMABLE'
   side: noema
 held_since: ''
 history:
@@ -158,17 +166,27 @@ history:
 - 2026-12-19T15:13:58+00:00 CLAIMABLE->CLAIMED Forward-1012
 - 2026-12-19T15:14:39+00:00 CLAIMED->SUBMITTED Forward-1012
 - 2026-12-19T15:19:42+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall1013
+- 2026-12-19T15:22:59+00:00 IN_REVIEW->DONE
 maker_run: fwd1012-20261219-reg36
 held_minutes: 0
 side_review:
   by: noema-antistall1013
   verdict: 'yes'
-  evidence: 'side-review noema-antistall1013: pack unit-10 S5 index5 carry_in unit-10/S4, standards whole T1-T4 V1-V45, exactly one Purpose, panels P19-P22 beats B088.2/B088.3/B088.4/B088.5 one per beat no consolidations per segments.json blob 18763a19, sampled 5 claims vs TRANSCRIPT_LOCKED blob 42c28f33 at cited sha 4934b74f: carry-in step-back/path/boat-direction verbatim, P19-P22 balloons and visuals verbatim, S6 B088.6/B088.7/B094.1 excluded and S4 material not repeated as new, all cites resolve at cited sha with pinned blobs; maker Forward-1012 != reviewer, 0/5 wrong'
+  evidence: 'side-review noema-antistall1013: pack unit-10 S5 index5 carry_in unit-10/S4, standards whole T1-T4 V1-V45, exactly one Purpose, panels P19-P22 beats B088.2/B088.3/B088.4/B088.5 one per beat
+    no consolidations per segments.json blob 18763a19, sampled 5 claims vs TRANSCRIPT_LOCKED blob 42c28f33 at cited sha 4934b74f: carry-in step-back/path/boat-direction verbatim, P19-P22 balloons and visuals
+    verbatim, S6 B088.6/B088.7/B094.1 excluded and S4 material not repeated as new, all cites resolve at cited sha with pinned blobs; maker Forward-1012 != reviewer, 0/5 wrong'
   at: '2026-12-19T15:19:42+00:00'
 side_reviews:
 - by: noema-antistall1013
   verdict: 'yes'
   at: '2026-12-19T15:19:42+00:00'
+reviewed_at: '2026-12-19T15:22:59+00:00'
+review_wait_minutes: 8.3
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: Sampled context pack correct
+  at: '2026-12-19T15:22:59+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

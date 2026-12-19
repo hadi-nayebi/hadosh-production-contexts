@@ -1,0 +1,67 @@
+[
+ {
+  "job_id": "ENG-review-15225911",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U10S5-noema-REG36.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-CONTEXT-U10S5-noema-REG36",
+  "enqueued_at": 1797693780.4589133
+ },
+ {
+  "job_id": "TLDR-B1021",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1021.md",
+   "hq/lane_wakeup/TestB/20261219-1021.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1021 cross-review PDF-SEG-CONTEXT-U10S5-noema-REG36",
+  "enqueued_at": 1797693807.0549877
+ },
+ {
+  "job_id": "TLDR-1018s",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 373,
+  "lines_removed": 336,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "regen STAR_LEDGER REG35 pair DONE REG36 ravi DONE noema IN_REVIEW stars 58 graduated 11/101",
+  "enqueued_at": 1797693824.538625
+ },
+ {
+  "job_id": "SWEEP-1024",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-1021__context__1021.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

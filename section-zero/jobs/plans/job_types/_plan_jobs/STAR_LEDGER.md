@@ -1,6 +1,6 @@
 # Star ledger — 5 stars to graduate
 
-Generated 2026-12-19T14:57:40.033419+00:00 from git (`muse/sz-jobs` @ `4d5bef49456ad444aa9c1e3de28a191b1556784b`), by `_plan_jobs/star_ledger.py`. Stars 58 · graduated 11/101 · 447 stars to go · 5 held (not counted). Catalog: 101 counted + 2 unlisted drafts (OPS-LANE-TLDR, TLDR-NOEMA); star denominator 505.
+Generated 2026-12-19T15:22:24.238950+00:00 from git (`muse/sz-jobs` @ `f2cd072c94362510b55bf02d9e7c5283ecb26128`), by `_plan_jobs/star_ledger.py`. Stars 58 · graduated 11/101 · 447 stars to go · 5 held (not counted). Catalog: 101 counted + 2 unlisted drafts (OPS-LANE-TLDR, TLDR-NOEMA); star denominator 505.
 
 ## Stars
 
@@ -81,7 +81,7 @@ Generated 2026-12-19T14:57:40.033419+00:00 from git (`muse/sz-jobs` @ `4d5bef494
 | Job | Type | Stars | Graduated | Confirmation (lane-pair + skill pin) | Runs (all) | Rounds failed | Current version | Versions since last ★ | Review/resp files since first mint |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | PDF-SEGMENT | 5/5 | yes | yes | 48 | 0 | v16 | none | 22 |
-| 2 | PDF-SEG-CONTEXT | 5/5 | yes | yes | 138 | 2 | v12 | none | 14 |
+| 2 | PDF-SEG-CONTEXT | 5/5 | yes | yes | 140 | 2 | v12 | none | 14 |
 | 3 | PDF-SEG-DRAFT | 5/5 | yes | yes | 104 | 4 | v20 | none | 29 |
 | 4 | PDF-PANEL-IMAGE | 5/5 | yes | yes | 227 | 0 | v13 | none | 17 |
 | 5 | OPS-LANE-WAKEUP | 5/5 | yes | yes | 29 | 1 | v15 | none | 24 |
@@ -288,7 +288,9 @@ Generated 2026-12-19T14:57:40.033419+00:00 from git (`muse/sz-jobs` @ `4d5bef494
 | PDF-SEG-CONTEXT-U10S3-ravi-REG34 | v12 | DONE | 1.4 | 02ed877b,42c28f33,18763a19 | 09:27 | noema-antistall0923:yes |
 | PDF-SEG-CONTEXT-U10S3-noema-REG34 | v12 | DONE | 2.0 | 02ed877b,42c28f33,18763a19 | 09:29 | ravi-TestB-agent:yes |
 | PDF-SEG-CONTEXT-U10S4-ravi-REG35 | v12 | DONE | 1.3 | 02ed877b,42c28f33,18763a19 | 09:45 | noema-antistall0943:yes |
-| PDF-SEG-CONTEXT-U10S4-noema-REG35 | v12 | IN_REVIEW | 4.0 | 02ed877b,42c28f33,18763a19 | 09:47 | - |
+| PDF-SEG-CONTEXT-U10S4-noema-REG35 | v12 | DONE | 4.0 | 02ed877b,42c28f33,18763a19 | 09:47 | ravi-sprint0954:yes |
+| PDF-SEG-CONTEXT-U10S5-ravi-REG36 | v12 | DONE | 3.0 | 02ed877b,42c28f33,18763a19 | 10:14 | noema-antistall1013:yes |
+| PDF-SEG-CONTEXT-U10S5-noema-REG36 | v12 | IN_REVIEW | 3.0 | 02ed877b,42c28f33,18763a19 | 10:14 | - |
 | PDF-SEG-DRAFT-U6S1-ravi | v5 | DONE | 0.8 | 63f7522f,22cffb4b,988ce062 | 20:56 | noema:yes |
 | PDF-SEG-DRAFT-U6S1-noema | v5 | DONE | 0.6 | 903f9070,63f7522f,bbac75a0 | 21:07 | ravi:yes |
 | PDF-SEG-DRAFT-U6S1-ravi-R | v5 | DONE | 1.1 | 903f9070,63f7522f,bbac75a0 | 21:14 | noema:yes |
@@ -1282,23 +1284,23 @@ Generated 2026-12-19T14:57:40.033419+00:00 from git (`muse/sz-jobs` @ `4d5bef494
 
 ## Totals
 
-- Runs: 1176 (334 untimed) · failed rounds 18 · copies pending other side 288
-- Cost: worker-minutes per star 44.35 (runs only; cross-reviews and owner fixes carry no start stamp yet, so they are not in this number)
-- Runs per star 20.28 · fix versions per star 0.05
+- Runs: 1178 (334 untimed) · failed rounds 18 · copies pending other side 288
+- Cost: worker-minutes per star 44.45 (runs only; cross-reviews and owner fixes carry no start stamp yet, so they are not in this number)
+- Runs per star 20.31 · fix versions per star 0.05
 - Duration: mean wall-minutes per star 213.0 (round start or previous star → star, waits included)
 - Peak concurrent runs measured 7
 
 ## Projection (estimate)
 
 - Throughput across open jobs together: 0.35–0.71 stars per wall-hour (middle 0.36).
-- 447 stars to go → about 627.3–1268.0 wall-hours (middle 1225.0), if the rate holds. An estimate, not a commitment.
+- 447 stars to go → about 627.3–1271.2 wall-hours (middle 1225.0), if the rate holds. An estimate, not a commitment.
 - Ceiling if all three open jobs keep one round in flight at the measured per-star pace: 0.8 stars/h → about 557.7 wall-hours. Not reached yet: rounds have mostly waited on reviews and fixes, not run side by side.
 - Based on 58 stars, 334 untimed run(s); first rounds of easy PDF jobs, so later jobs may be slower.
 
 ## Capacity check
 
 - Model: 3 open jobs × (2 runs + 2 cross-reviews) = up to 12 concurrent workers; measured peak concurrent runs 7.
-- Machine now: load 2.87 on 4 CPUs = 72% (ceiling 80%) → room.
+- Machine now: load 3.66 on 4 CPUs = 92% (ceiling 80%) → over ceiling.
 
 ## How the estimate is computed
 

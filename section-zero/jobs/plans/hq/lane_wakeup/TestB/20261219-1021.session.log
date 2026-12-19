@@ -1,0 +1,30 @@
+session_id: testb-20261219-1021-d20a34c3
+10:21:31 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%H %s' FETCH_HEAD
+10:21:33 step 1 EXIT 0 eec8638026548fc00853efb3b94a5fcb8ae399f1 batch 10:21:14: 3 jobs (+126 -13 lines, 9 files)
+10:21:33 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+10:21:33 step 2 EXIT 0 seen
+10:21:33 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+10:21:34 step 3 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) ·
+10:21:34 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+10:21:34 step 4 EXIT 0 truth
+10:21:34 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1021 --side ravi --claim
+10:21:45 step 5 EXIT 0 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+10:22:23 DECIDE cross-review pick, worker does not stamp; verify 5 claims, rerun both checks, compare partner
+10:22:23 step 6 RUN cat plans/job_instances/PDF-SEG-CONTEXT-U10S5-noema-REG36/context_pack.md plans/job_instances/PDF-SEG-CONTEXT-U10S5-noema-REG36.files/submit.md plans/job_instances/PDF-SEG-CONTEXT-U10S5-ravi-REG36/context_pack.md
+10:22:23 step 6 EXIT 0 unit: unit-10
+10:22:23 step 7 RUN python3 plans/core/jobs/pdf_checks.py context plans/job_instances/PDF-SEG-CONTEXT-U10S5-noema-REG36/context_pack.md --unit unit-10 --segment S5 --segment-index 5 --prev-segment S4 --standards-ids "T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44 V45" --root . && test "$(grep -c '^- Purpose: ' plans/job_instances/PDF-SEG-CONTEXT-U10S5-noema-REG36/context_pack.md)" = 1
+10:22:27 step 7 EXIT 0 PASS
+10:22:27 step 8 RUN python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-SEG-CONTEXT-U10S5-noema-REG36.files/submit.md --instance PDF-SEG-CONTEXT-U10S5-noema-REG36 --keys result
+10:22:27 step 8 EXIT 0 note: PASS
+10:22:27 step 9 RUN grep -n -E 'B088\.[2-5]|three dimensions|phantom origins|fifty dimensions' plans/context/units/unit-10/TRANSCRIPT_LOCKED.md | head -30
+10:22:27 step 9 EXIT 0 27:| B088.2 | We can only picture three dimensions at a time. To show more, we move the origin. | global origin glows, then copies drift outward |
+10:22:27 step 10 RUN python3 -c "import json; d=json.load(open('plans/job_instances/PDF-SEGMENT-U10-ravi-PROD/segments.json')); print(json.dumps([s for s in (d if isinstance(d,list) else d.get('segments',[])) if s.get('segment')=='S5' or s.get('id')=='S5'],indent=1)[:3000])"
+10:22:27 step 10 EXIT 0 [
+10:22:27 step 11 RUN cd ~/workspace/section-zero/repo && git cat-file -e 4934b74f859d1816e0bc3010d998dee9b7fd4e2d^{commit} && echo cite_sha_ok && git ls-tree 4934b74f859d1816e0bc3010d998dee9b7fd4e2d -- plans/context/units/unit-10/TRANSCRIPT_LOCKED.md plans/job_instances/PDF-SEGMENT-U10-ravi-PROD/segments.json
+10:22:27 step 11 EXIT 0 cite_sha_ok
+10:23:17 step 12 RUN cd ~/workspace/section-zero/repo && git ls-tree 4934b74f859d1816e0bc3010d998dee9b7fd4e2d -- section-zero/jobs/plans/context/units/unit-10/TRANSCRIPT_LOCKED.md section-zero/jobs/plans/job_instances/PDF-SEGMENT-U10-ravi-PROD/segments.json
+10:23:17 step 12 EXIT 0 transcript blob 42c28f33 and segments blob 18763a19 match source pins
+10:23:17 step 13 RUN write plans/hq/lane_wakeup/TestB/20261219-1021.md TLDR
+10:23:17 step 13 EXIT 0 TLDR written, checks 2/2, findings F1-F2
+10:23:17 step 14 RUN python3 plans/context/jobcommit.py TLDR-B1021 "TestB 1021 cross-review PDF-SEG-CONTEXT-U10S5-noema-REG36" --files plans/hq/lane_wakeup/TestB/20261219-1021.md plans/hq/lane_wakeup/TestB/20261219-1021.session.log --author ravi
+10:23:33 step 14 EXIT 0 QUEUED TLDR-B1021 depth 2
