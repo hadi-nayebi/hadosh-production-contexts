@@ -1,0 +1,58 @@
+session_id: ctx-worker-20261219-0420-1d4c6a92
+04:20:49 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs && git -C ~/workspace/section-zero/repo log -1 --format='%H %ci %s' FETCH_HEAD
+04:20:51 step 1 EXIT 0 b78fb4591008e297884c1b9374bd0e3b98531bc7 2026-12-19 09:20:30 +0000 batch 04:20:27: 5 jobs (+510 -369 lines, 14 files)
+04:20:53 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr | head -c 4000; echo; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+04:20:54 step 2 EXIT 0 seen
+04:21:00 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/asks0420.txt; wc -l ~/workspace/scratch/asks0420.txt; grep -c REPEATED ~/workspace/scratch/asks0420.txt; head -1 ~/workspace/scratch/asks0420.txt | cut -c1-120
+04:21:00 step 3 EXIT 0 147 /home/hatch/workspace/scratch/asks0420.txt
+04:21:03 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0420 --side ravi --claim
+04:21:20 step 4 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+04:21:24 DECIDE picker gave cross-review PDF-RAISE10-U8-noema-R30; worker gathers evidence, does not stamp
+04:21:29 step 5 RUN sed -n '1,120p' plans/job_instances/PDF-RAISE10-U8-noema-R30.md
+04:21:29 step 5 EXIT 0 ---
+04:21:31 step 6 RUN sed -n '120,260p' plans/job_instances/PDF-RAISE10-U8-noema-R30.md; echo ===SUBMIT===; cat plans/job_instances/PDF-RAISE10-U8-noema-R30.files/submit.md; echo ===RAISE===; cat plans/context/units/unit-08/RAISE10_a12ae3e8e1674abe24f7a5f7dec61f539210705bcff36f2808da5f33024d409b-noema-r30.md
+04:21:31 step 6 EXIT 0 - path: plans/context/units/unit-09/unit-09-raise10-ravi-r20.pdf
+04:21:37 step 7 RUN cat plans/job_instances/PDF-RAISE10-U8-noema-R30.files/submit.md; echo ===; cat plans/context/units/unit-08/RAISE10_a12ae3e8e1674abe24f7a5f7dec61f539210705bcff36f2808da5f33024d409b-noema-r30.md; echo ===; grep -E '^(lifecycle|claimed_by|claimed_at|done_at|own_minutes|input_sha|skill_sha|side):' plans/job_instances/PDF-RAISE10-U8-ravi-R30.md
+04:21:37 step 7 EXIT 0 instance: PDF-RAISE10-U8-noema-R30
+04:21:40 step 8 RUN python3 - <<'PY'
+import subprocess, re
+try:
+ import yaml
+except Exception as e:
+ print('no yaml',e); raise SystemExit(2)
+t=open('plans/job_instances/PDF-RAISE10-U8-noema-R30.md').read()
+fm=t.split('---',2)[1]
+d=yaml.safe_load(fm)
+for i,dl in enumerate(d['deliverables'],1):
+ p=subprocess.run(dl['check'],shell=True,text=True,capture_output=True)
+ print(i,dl['kind'],p.returncode,(p.stdout+p.stderr).strip()[:300])
+PY
+04:22:01 step 8 EXIT 0 1 gate 0 
+04:22:05 step 9 RUN python3 plans/core/jobs/pdf_raise10_check.py readers --help 2>&1 | head -20; sha256sum plans/context/units/unit-08/unit-08-raise10-noema-r30.pdf plans/context/units/unit-08/unit-08-raise10-ravi-r26.pdf; ls -l plans/context/units/unit-08/unit-08-raise10-noema-r30.pdf; cat plans/context/units/unit-08/RAISE10_a12ae3e8e1674abe24f7a5f7dec61f539210705bcff36f2808da5f33024d409b-noema-r30.build.log
+04:22:05 step 9 EXIT 0 usage: pdf_raise10_check.py readers [-h] files [files ...]
+04:22:09 step 10 RUN find plans -name pdf_fresh_check.py -o -name pdf_checks.py -o -name stamp_check.py -o -name composite_check.py | head -20
+04:22:10 step 10 EXIT 0 plans/core/jobs/pdf_checks.py
+04:22:14 step 11 RUN python3 plans/core/jobs/pdf_raise10_check.py readers plans/core/jobs/pdf_fresh_check.py plans/core/jobs/pdf_checks.py plans/core/jobs/stamp_check.py plans/core/jobs/composite_check.py; echo readers_exit:$?
+04:22:14 step 11 EXIT 0 plans/core/jobs/pdf_fresh_check.py:878: reader picks a PDF/consolidation version by listing files ('pdfs = sorted(glob.glob(os.path.join(ud, "*storyboard-v*.pdf
+04:22:19 step 12 RUN grep -l '^lifecycle: CLAIMABLE' plans/job_instances/*.md 2>/dev/null | wc -l; grep -l '^lifecycle: IN_REVIEW' plans/job_instances/*.md | head -20; grep -l '^lifecycle: SUBMITTED' plans/job_instances/*.md | head -20
+04:22:19 step 12 EXIT 0 0
+04:22:25 step 13 RUN ls plans/context/units/unit-08/RAISE10_*r30.md; for f in plans/context/units/unit-08/RAISE10_*r30.md; do echo $f; cat $f; done; python3 - <<'PY'
+import json
+a=json.load(open('plans/context/units/unit-08/consolidation-raise10-ravi-r26.json'))
+b=json.load(open('plans/context/units/unit-08/consolidation-raise10-noema-r30.json'))
+def items(x):
+ return {i.get('id'):i for i in x.get('items',[])} if isinstance(x,dict) else {}
+A,B=items(a),items(b)
+for k in sorted(set(A)|set(B)):
+ if A.get(k)!=B.get(k): print(k, A.get(k), '->', B.get(k))
+print('top keys diff', {k:(a.get(k),b.get(k)) for k in set(a)|set(b) if k!='items' and a.get(k)!=b.get(k)})
+PY
+04:22:25 step 13 EXIT 0 plans/context/units/unit-08/RAISE10_a12ae3e8e1674abe24f7a5f7dec61f539210705bcff36f2808da5f33024d409b-noema-r30.md
+04:22:29 step 14 RUN git -C ~/workspace/section-zero/repo ls-tree -r --name-only FETCH_HEAD | grep -E 'PDF-RAISE10-U8-noema-R30|unit-08-raise10-noema-r30' | head -20; git -C ~/workspace/section-zero/repo log -1 --format=%H FETCH_HEAD
+04:22:29 step 14 EXIT 0 section-zero/jobs/plans/context/units/unit-08/unit-08-raise10-noema-r30.pdf
+04:22:48 step 15 RUN grep -i -E 'build.log|held_minutes|reader-pin|globbing' ~/workspace/scratch/asks0420.txt | cut -c1-200
+04:22:48 step 15 EXIT 0 🔴 REPEATED A-360 LANE · PDF-RAISE10 build log captions override lives in worker scratch, not target_files, so reviewer cannot rerun the exact build from git; mi
+04:23:02 step 16 RUN python3 plans/context/jobcommit.py TLDR-0420 'Context wakeup 0420 cross-review PDF-RAISE10-U8-noema-R30 evidence' --files plans/hq/lane_wakeup/Context/20261219-0420.md plans/hq/lane_wakeup/Context/20261219-0420.session.log --author ravi
+04:23:03 step 16 EXIT 0 2026-12-19 04:23:03 QUEUED TLDR-0420 report/done: Context wakeup 0420 cross-review PDF-RAISE10-U8-noema-R30 evidence (3 files, depth 1)
+04:23:07 step 17 RUN grep -c ' RUN ' plans/hq/lane_wakeup/Context/20261219-0420.session.log; head -1 plans/hq/lane_wakeup/Context/20261219-0420.session.log; ls -l plans/hq/lane_wakeup/Context/20261219-0420.md
+04:23:07 step 17 EXIT 0 17
