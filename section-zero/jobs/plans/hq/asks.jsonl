@@ -8575,3 +8575,6 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T14:23:46Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T14:24:02Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T14:24:02Z"}
+{"ev": "add", "id": "A-1349", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint/approve Context/ravi claimable work ahead beyond REG34 and chase noema critique pass2 on REG34 pair", "evidence": "Context 0922 lane_wake exit3 NONE claimable, census PENDING 2 REG34 only CLAIMABLE/SUBMITTED/IN_REVIEW 0, fresh fetch 354cc2126e, prev 0920 resp present", "concept": "C149", "ts": "2026-12-19T14:24:31Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T14:25:47Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T14:25:47Z"}

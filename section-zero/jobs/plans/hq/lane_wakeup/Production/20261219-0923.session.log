@@ -1,0 +1,16 @@
+session_id: prod-20261219-0923-99b1a20a
+09:23:59 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+09:24:02 step 1 EXIT 0 
+09:24:02 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+09:24:02 step 2 EXIT 0 seen 
+09:24:02 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+09:24:02 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+09:24:02 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+09:24:02 step 4 EXIT 0 allocation 
+09:24:09 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0923 --side ravi --run-kind production --claim
+09:24:14 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=5 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+09:24:27 step 6 RUN census production SUBMITTED/IN_REVIEW + PIPELINE head
+09:24:27 step 6 EXIT 0 production lifecycle {} owed [] 0 
+09:25:04 DECIDE picked none exit3 caught up, no MINT ask, capacity to graduation
+09:25:04 step 7 RUN python3 plans/context/jobcommit.py TLDR-P0923 Production wakeup 0923 picked none caught up --files plans/hq/lane_wakeup/Production/20261219-0923.md plans/hq/lane_wakeup/Production/20261219-0923.session.log --author ravi
+09:25:04 step 7 EXIT 0 2026-12-19 09:25:04 QUEUED TLDR-P0923 catalog/done (rowless): Production wakeup 0923 picked none caught up (2 files, depth 6) 
