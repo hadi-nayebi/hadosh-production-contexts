@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-1206",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1205-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1205-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1205 accept",
+  "enqueued_at": 1797700065.4501712
+ },
+ {
+  "job_id": "ENG-seal-12081189",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U6S4-ravi-REG40.files/submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S4-ravi-REG40.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S4-ravi-REG40/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-CONTEXT-U6S4-ravi-REG40, context_pack, submit",
+  "enqueued_at": 1797700091.616574
+ },
+ {
+  "job_id": "SWEEP-1208",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
