@@ -1,0 +1,14 @@
+session_id: fwd1254-20261219-reg43
+RUN quota+head+compare+tree sync via gh_push call/R exit 0 quota 4732 head 7ce6a5d79725
+RUN fetch OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml exit 0
+RUN fetch REG40/41 DONE REG42 IN_REVIEW REG43/44-noema CLAIMABLE REG43-ravi DONE REG44-ravi SUBMITTED exit 0
+RUN code search CLAIMABLE side:noema total 0 exit 0 (index lag, front matter wins)
+DECIDE pick REG43-noema story-order first, REG44-noema next
+RUN claim gh_batch exit 0 commit 2eddc1104acd, readback byte-identical
+RUN fetch transcript b7665d70 segments 8f82a9dd standards 02ed877b skill pdf_checks container_checks exit 0 blob-exact vs pins
+RUN pdf_checks context verbatim on local git mirror (cite sha substituted, no clone) PASS exit 0, Purpose count 1
+RUN container_checks note PASS exit 0
+RUN seal gh_batch exit 0 commit 92deac0a515c, readback 3 files byte-identical
+SKIP lane_wake.py execution on synced code (execution-risk); front-matter proof instead
+BLOCKED none
+EXIT 0
