@@ -1,0 +1,9 @@
+session_id: worker-execute-20261218-2049-5de5761d
+RUN read execute-20261218-2046 WAKEUP exit 0
+RUN cp copied tree exit 1 ownership + execution-risk flag
+BLOCKED repo code (lane_wake.py/jobs.py from copied tree) not executed per execution-risk notice
+RUN fetch_readonly.py (own script, gh_push call/R) exit 0 head 5de5761d3f18 quota 4936 sync-set 5/5 tail 2034 types v12/v16 Execute=builder
+RUN instance lifecycle text fetch exit 0 REG13-R-noema CLAIMABLE REG14 IN_REVIEW reviewed_by empty REG13-R-ravi CLAIMED past kill_at
+DECIDE picked none: head unchanged, REG14 review queued twice unstamped, third duplicate review is waste; sole CLAIMABLE starved named
+SKIP lane_wake picker re-injection duplicate
+DECIDE queue TLDR-2049 locally for main batcher, no remote write, no approval card

@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R
 type_version: 13
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION/quality round REG13 (graduated PDF-PANEL-IMAGE re-tested at current type v13, first v13 round; run_kind test, no star, accept_output false). Input: unit-06 S1 P1 brief + prompt from
   DONE PDF-SEG-DRAFT-U6S1-ravi-PROD (beat B057), identical both sides. Why now: PDF-FRESH-CHECK-U6 R49 pair DONE on raised PDF sha 10ad5e30f6e6 (done 0.462 ravi / 0.452 noema-R) fails P1 on both sides with
@@ -257,6 +257,7 @@ history:
 - 2026-12-19T01:27:58+00:00 CLAIMED->RUNNING
 - 2026-12-19T01:27:58+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1.png
 - 2026-12-19T01:31:09+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-19T02:01:38+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-19T01:32:58+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 step_stamps_missing: true
@@ -270,6 +271,14 @@ side_reviews:
 - by: Production-agent
   verdict: 'yes'
   at: '2026-12-19T01:31:09+00:00'
+reviewed_at: '2026-12-19T02:01:38+00:00'
+review_wait_minutes: 33.7
+review:
+  by: noema-antistall2053
+  verdict: 'yes'
+  evidence: 'cross-review: 5/5 deliverable checks rerun exit 0 (1920x1080 seam 0.244 inset 0.231 lettering 0, overlay image==plate, provenance 7 keys + 4 full shas match, counted empty, submit note PASS);
+    plate viewed: dark void, exactly three plain unlabelled axes one glowing origin, wooden houseboat + grey cutter hulls nearly touching, warm lights, no lettering/grid/inset/collage; D41 composition kept'
+  at: '2026-12-19T02:01:38+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
