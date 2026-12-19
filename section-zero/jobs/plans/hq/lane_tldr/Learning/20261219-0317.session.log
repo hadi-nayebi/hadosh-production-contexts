@@ -1,0 +1,8 @@
+session_id: learning-0317-worker-2eea6b57
+RUN sync.py exit 0 head 2eea6b576bd664721e9f1d7905dee6c01278a221 quota 4719/5000 tree 56306 truncated=False condenser_named [] instances 1599 sync-set all present
+RUN fetch.py exit 0 OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml v1 Learning=condenser r-2432 0227 wake n-3076 newest all 200; canonical-prefix check: no duplicate tree, counts are real backfill
+RUN audit.py exit 0 contents-API cross-check Learning 488 entries wakes 166 bydate 20261216:32 20261217:50 20261218:69 20261219:15 (Execute/Forward contents capped 1000, tree counts authoritative)
+DECIDE picked none: no condenser instance exists to claim, r-2432 zero CLAIMABLE tree-wide; bounded audit unit instead (debt restatement, r-2432 pass-2 owed, park unexecuted)
+DECIDE commit queued TLDR-0317 per BATCHER RULE; no remote write, no approval card
+DECIDE resp debt escalation-only per TLDR v12, carried in findings/actions, not a pick block
+SKIP minting (leads mint, stars before backlog); SKIP side:ravi; SKIP resp/team/HQ (agent layer)

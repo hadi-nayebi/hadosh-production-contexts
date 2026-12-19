@@ -1,0 +1,7 @@
+session_id: fwd0321-20261219-picked-none-parked
+RUN rate_limit+ref+tree+compare via gh_push.call exit 0 head cb02cf95398b quota 4677/5000 tree 56457 not truncated, compare 3831cd04602f...cb02cf95398b ahead 5 files 149 zero job_instances
+RUN fetch OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Forward-0312 r-2433 n-3077 lane_wake.py exit 0
+RUN resp-debt census exit 0 wakes 436 resp 190 unclosed 246
+DECIDE picked none: zero CLAIMABLE, instances unchanged, demand 0/0/0 per r-2433, pass-2 is lead work, park stands
+DECIDE prepare locally only per batcher rule, queued TLDR-0321 for main-batcher
+SKIP lane_wake.py execution (synced-repo execution-risk; census proof, same decision)

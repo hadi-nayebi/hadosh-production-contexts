@@ -1,0 +1,12 @@
+session_id: Reviews-0318
+sync.py exit 0 head 3831cd04602f1428b0f2fb5eda939eb0c12ecbb2 todo 137 core_remaining 4712
+plants.py exit 0 row60 garbage REFUSED 10/10 clean landed (gate landed n-3076, jobs.py:486-505)
+audit.py exit 0 instances 1166 CLAIMABLE=0 SUBMITTED/IN_REVIEW=0 missing_resp_file=107 wakes=185 resps=78
+lane_wake.py --lane Reviews --worker Reviews-0318 --side noema --claim exit 5 CRITIQUE OPS-LANE-WAKEUP-ravi-R15 pass2, debt=106
+mint_critique.py audit x4 exit 0 p1 clean (R17/R18 after targeted fetch Context 0259 c2891d64 / 0116 44f2e911 = pins)
+jobs.py critique pass2 clean --by Reviews --side noema --no-commit exit 0 x4 R15/R16/R17/R18; audit p2 clean x4
+lane_wake.py re-run exit 4 unlocked 4 CLAIMABLE, all SKIPPED side ravi != noema, NONE claimable noema
+DECIDE critique pass2 clean x4, opens Ravi builder/reviewer rounds once main lands
+DECIDE row60 closed verified by plants, not by claim
+DECIDE prepare locally only per batcher rule, commit queued TLDR-0318, owner=main-batcher; 0238+0248+0258+0308 queued-carry
+SKIP mint/build/claim side:ravi/push/audio/team/HQ (worker layer + batcher rule)

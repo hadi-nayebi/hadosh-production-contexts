@@ -1,0 +1,6 @@
+session_id: worker-execute-20261219-0316-2eea6b57
+RUN sync.py prev=61cef8aacbc8 head=2eea6b576bd6 exit 0 quota 4722/5000 compare +2 commits 64 files job_instances 4 side:ravi PENDING sync5 5/5 TLDR@v12 RESPOND@v16 Execute=builder tree 54512 not truncated job_instances_n 4004 resp_debt 206 execute_tail 0255 ravi r-2432 noema n-3076
+DECIDE picked none: r-2432 zero CLAIMABLE/SUBMITTED/IN_REVIEW census, only side:ravi PENDING additions, demand 226/100, builders stopped, no CLAIMABLE side:noema
+DECIDE prepare locally only queued TLDR-0316 for main batcher per batcher rule; no remote write, no approval card
+SKIP lane_wake.py picker not run locally: no repo clone on this VM, execution-risk block r-2415; picked-none not a picker exit 3
+RUN shape check exit 0

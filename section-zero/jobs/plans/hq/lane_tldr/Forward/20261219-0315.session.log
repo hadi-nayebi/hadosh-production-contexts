@@ -1,0 +1,7 @@
+session_id: fwd0315-20261219-picked-none-parked
+RUN sync.py fresh head fefcc02b47e5 exit 0 quota 4730/5000 diff 56 files job_instances 5188 (+4 side:ravi PENDING)
+RUN read previous Forward 0312 + r-2432 + OPS-LANE-TLDR v12/RESPOND v16/lanes exit 0
+RUN deliverable checks verbatim exit 0 (see verify.out)
+DECIDE picked none: zero CLAIMABLE per diff/census/r-2432, new instances side:ravi PENDING gated on main pass-2, builders parked
+DECIDE queued TLDR-0315 for main batcher per batcher rule; no remote write, no approval card
+SKIP lane_wake.py picker: synced-repo execution-risk; diff+census+r-2432 proof instead, basis named in findings
