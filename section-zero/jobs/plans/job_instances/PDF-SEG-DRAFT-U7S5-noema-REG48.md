@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U7S5-noema-REG48
 type_version: 20
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG48 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S5 panels P10,P11,P12,P13 beats B078,B081,B082,B079 from DONE PDF-SEG-CONTEXT-U7S5-ravi-REG44 context pack (same pack both sides) and DONE PDF-SEGMENT-U7-pool-PROD segments.json. Why this fill: REG21
@@ -237,7 +237,25 @@ history:
 - 2026-12-19T21:55:42+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-19T22:02:23+00:00 CLAIMABLE->CLAIMED by Execute-1701
 - 2026-12-19T22:04:59+00:00 CLAIMED->SUBMITTED by Execute-1701
+- 2026-12-19T22:12:46+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-19T22:13:15+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-19T22:22:23+00:00'
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: sampled (1) P10 B078 (2) P11 B081 (3) P12 B082 (4) P13 B079 (5) verbatim balloons briefs; wrong 0/5; cites @b7665d70ee2b blobs resolved
+  at: '2026-12-19T22:12:46+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-19T22:12:46+00:00'
+reviewed_at: '2026-12-19T22:13:15+00:00'
+review_wait_minutes: 8.3
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: sampled (1) P10 B078 (2) P11 B081 (3) P12 B082 (4) P13 B079 (5) verbatim balloons briefs; wrong 0/5; cites @b7665d70ee2b blobs resolved
+  at: '2026-12-19T22:13:15+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

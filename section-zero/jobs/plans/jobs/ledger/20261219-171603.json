@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "GAPS-1636a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C122/C266 allocation-contract marks gated at write(); lifecycle row74; glossary PARTIAL",
+  "enqueued_at": 1797717062.7024825
+ },
+ {
+  "job_id": "MANIFESTO-1711",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "jobs/ctx/MANIFESTO-1711.md",
+   "manifesto/20261219-17.md"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 17:00 Noema stopped Ravi-only streams stars flat stuck14 consolidation+REG20 re-land queued",
+  "enqueued_at": 1797718318.3062456
+ },
+ {
+  "job_id": "TLDR-1709",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1708-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1708-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1708 accept",
+  "enqueued_at": 1797718325.9117534
+ },
+ {
+  "job_id": "ENG-review-22131544",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U7S5-noema-REG48.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-DRAFT-U7S5-noema-REG48",
+  "enqueued_at": 1797718402.294321
+ },
+ {
+  "job_id": "SWEEP-1716",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1707-resp.md",
+   "hq/team_ravi/manifesto-20261219-1711__manifesto__1711.md",
+   "hq/team_ravi/production-20261219-1713__production__1713.md",
+   "hq/team_ravi/testb-20261219-1711__testb__1711.md"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
