@@ -1,0 +1,17 @@
+session_id: prod-worker-20261219-0020-b41c
+00:20:53 step 1 RUN read OPS-LANE-WAKEUP.md + plans/AGENTS.md + job_types/AGENTS.md + prev 0017 wake/resp
+00:20:53 step 1 EXIT 0 prev picked none exit3, resp exit:none, resp-debt 3
+DECIDE stamp 20261219-0020 HHMM 0020 worker Production-0020
+00:21:14 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:21:19 step 2 EXIT 0 fetch muse/sz-jobs
+00:21:32 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0020 --side ravi --run-kind production --claim
+00:22:07 step 3 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked 
+00:22:16 step 4 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+00:22:17 step 4 EXIT 0 asks seen/open/lens captured
+00:22:28 step 5 RUN grep A-949/A-707/A-1007 asks-open; ls resp-debt; grep lifecycle SUBMITTED production; cat U6/U7/U8 STATUS.json
+00:22:28 step 5 EXIT 0 status/debt/submitted checked
+00:22:48 step 6 RUN write plans/hq/lane_wakeup/Production/20261219-0020.md TLDR MINIMAL picked none
+DECIDE no new ask: caught up (no MINT), resp-debt/exit-none/idle-lane already A-949/A-707/A-1007
+00:23:11 step 6 EXIT 0 TLDR written
+00:23:11 step 7 RUN python3 plans/context/jobcommit.py TLDR-P0020 "Production wakeup 0020 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-0020.md plans/hq/lane_wakeup/Production/20261219-0020.session.log --author ravi
+00:23:21 step 7 EXIT 0 QUEUED TLDR-P0020 (2 files, depth 10); asks.jsonl mtime 00:22:17 changed by seen, queueing it too

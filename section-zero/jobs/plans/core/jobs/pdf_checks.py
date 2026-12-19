@@ -47,6 +47,14 @@
       sha256(pdf). --emit writes the recomputed map instead of checking it.
   verbatim <draft.json> --transcript <TRANSCRIPT_LOCKED.md>
       every panel balloon's word sequence occurs contiguously in the transcript.
+  version-claim <claim.json|claim.md> --git-repo DIR --git-path REPO/REL/PATH.pdf
+                [--ref HEAD] [--prev-sha SHA256]
+      C464/A-1087 same-sha-refusal gate (D99/D100 enforcement): a PDF version/score
+      claim must carry pdf path + full 64-hex sha256 + page count, and the sha256
+      must equal sha256 of the bytes in git at <ref>:<git-path> (local/unlanded
+      bytes prove nothing; absent/short/mismatched sha refuses). With --prev-sha
+      (the last version Hadi reviewed), a claim whose sha equals it refuses as a
+      zero-change resend unless the claim is labelled `unchanged: true`.
 Exit 0 = pass, 1 = findings (printed). --selftest plants failures."""
 import sys, re, json, argparse, os, tempfile, hashlib, subprocess, unicodedata
 BEAT = re.compile(r"\bB\d{3}(?:\.\d+)?(?:s\d)?\b")
@@ -549,6 +557,81 @@ def verbatim(path, transcript):
     return errs
 
 
+
+def _claim_fields(path):
+    """Claim fields from STATUS.json-style JSON or `key: value` markdown lines.
+    Duplicate keys refuse (a second sha line must not hide the first)."""
+    text = open(path, encoding="utf-8").read()
+    fields, errs = {}, []
+    if text.lstrip().startswith("{"):
+        try:
+            d = json.loads(text, object_pairs_hook=lambda pairs: (_ for _ in ()).throw(
+                ValueError("duplicate key")) if len({k for k, _ in pairs}) != len(pairs)
+                else dict(pairs))
+        except Exception as e:
+            return {}, [f"claim is not strict JSON: {e}"]
+        if not isinstance(d, dict): return {}, ["claim JSON is not an object"]
+        for k, v in d.items():
+            if isinstance(v, (str, int, float, bool)):
+                fields[str(k).strip().lower()] = str(v).strip()
+        return fields, errs
+    for line in text.splitlines():
+        m = re.match(r"^\s*[*_~`>\- ]*([A-Za-z_][A-Za-z0-9_]*)[*_~`]*\s*[:=]\s*(\S.*?)\s*$", line)
+        if not m: continue
+        k = m.group(1).lower()
+        if k in fields: errs.append(f"duplicate claim field {k!r} (ambiguous claim refuses)")
+        fields[k] = m.group(2).strip(" \"'`")
+    return fields, errs
+
+
+def version_claim(claim, git_repo, git_path, ref="HEAD", prev_sha=""):
+    """C464/A-1087: refuse a version/score claim not bound to bytes in git."""
+    try:
+        f, errs = _claim_fields(claim)
+    except OSError as e:
+        return [f"claim unreadable: {e}"]
+    claimed = next((f[k] for k in ("sha256", "pdf_sha256", "final_pdf_sha256", "sha") if f.get(k)), "")
+    pdf_field = next((f[k] for k in ("pdf", "pdf_path", "path") if f.get(k)), "")
+    pages_field = next((f[k] for k in ("pages", "page_count") if f.get(k)), "")
+    if not any(f.get(k) for k in ("version", "score")):
+        errs.append("claim carries neither version nor score (nothing to bind)")
+    if not pdf_field:
+        errs.append("claim carries no pdf path (D100: path + sha + page count required)")
+    if not claimed:
+        errs.append("claim carries no sha256 (absent sha refuses: unbound version/score)")
+    elif not re.fullmatch(r"[0-9a-f]{64}", claimed):
+        errs.append(f"claimed sha {claimed[:16]!r} is not a full lower-case 64-hex sha256 (short sha refuses)")
+    if not re.fullmatch(r"[1-9][0-9]*", pages_field or ""):
+        errs.append(f"claim page count {pages_field!r} is not a positive integer (D100: page count required)")
+    if prev_sha:
+        if not re.fullmatch(r"[0-9a-f]{64}", prev_sha):
+            errs.append("--prev-sha is not a full lower-case 64-hex sha256")
+        elif claimed == prev_sha and f.get("unchanged", "").lower() not in ("true", "yes"):
+            errs.append("same sha as previous reviewed version: zero-change resend refused "
+                        "(label `unchanged: true` if that is the honest claim)")
+    if not git_path or git_path.startswith("/") or ".." in git_path.split("/"):
+        errs.append(f"--git-path {git_path!r} must be a repo-relative path")
+        return errs
+    if pdf_field and os.path.basename(pdf_field) != os.path.basename(git_path):
+        errs.append(f"claim pdf {pdf_field!r} basename != --git-path {git_path!r} basename")
+    r = subprocess.run(["git", "-C", git_repo, "cat-file", "-p", f"{ref}:{git_path}"],
+                       capture_output=True)
+    if r.returncode != 0:
+        errs.append(f"pdf bytes absent in git at {ref}:{git_path} (unlanded version refuses)")
+        return errs
+    data = r.stdout
+    if not data.startswith(b"%PDF-"):
+        errs.append(f"git bytes at {ref}:{git_path} are not a PDF (no %PDF header)")
+    real = hashlib.sha256(data).hexdigest()
+    if re.fullmatch(r"[0-9a-f]{64}", claimed or "") and real != claimed:
+        errs.append(f"claimed sha256 {claimed[:12]} != sha256(git bytes {ref}:{git_path}) {real[:12]}")
+    if re.fullmatch(r"[1-9][0-9]*", pages_field or ""):
+        n = len(re.findall(rb"/Type\s*/Page[^s]", data))
+        if n and n != int(pages_field):
+            errs.append(f"claimed page count {pages_field} != git PDF page count {n}")
+    return errs
+
+
 def selftest():
     d = tempfile.mkdtemp(); ok = 0
     j = lambda n, o: json.dump(o, open(os.path.join(d, n), "w")) or os.path.join(d, n)
@@ -794,6 +877,41 @@ def selftest():
     pg_bad = j("pages_bad.json", {"segment": "S1", "panel_ids": ["P1", "P2"],
         "panel_images": [{"panel_id": "P1", "image_sha": "banana"}, {"panel_id": "P2", "image_sha": hb}], "pages": []})
     assert panel_map(mapf, segf, pg_bad, pdff) != []; ok += 1
+    # C464/A-1087 same-sha-refusal plants: claim bound to bytes IN GIT, not local files
+    gr = os.path.join(d, "claimrepo"); os.makedirs(gr)
+    grun = lambda *a: subprocess.run(["git", "-C", gr, *a], capture_output=True, text=True)
+    grun("init", "-q"); grun("config", "user.email", "t@t"); grun("config", "user.name", "t")
+    gpdf = mkpdf("unit-08-ravi-v6.pdf", ["panel one", "panel two"])
+    gbytes = open(gpdf, "rb").read(); gsha = hashlib.sha256(gbytes).hexdigest()
+    open(os.path.join(gr, "unit-08-ravi-v6.pdf"), "wb").write(gbytes)
+    grun("add", "."); grun("commit", "-qm", "v6")
+    def claimf(name, obj):
+        q = os.path.join(d, name)
+        open(q, "w").write(obj if isinstance(obj, str) else json.dumps(obj)); return q
+    good_claim = {"version": 6, "score": 60, "pdf": "unit-08-ravi-v6.pdf",
+                  "sha256": gsha, "pages": 2}
+    assert version_claim(claimf("claim_good.json", good_claim), gr, "unit-08-ravi-v6.pdf") == []; ok += 1
+    assert any("!=" in e for e in version_claim(
+        claimf("claim_bad.json", dict(good_claim, sha256="a" * 64)), gr, "unit-08-ravi-v6.pdf")); ok += 1
+    no_sha = {k: v for k, v in good_claim.items() if k != "sha256"}
+    assert any("absent sha" in e for e in version_claim(
+        claimf("claim_nosha.json", no_sha), gr, "unit-08-ravi-v6.pdf")); ok += 1
+    assert any("short sha" in e for e in version_claim(
+        claimf("claim_short.json", dict(good_claim, sha256=gsha[:8])), gr, "unit-08-ravi-v6.pdf")); ok += 1
+    assert any("absent in git" in e for e in version_claim(
+        claimf("claim_unlanded.json", dict(good_claim, pdf="unit-08-ravi-v7.pdf")),
+        gr, "unit-08-ravi-v7.pdf")); ok += 1
+    assert any("zero-change resend" in e for e in version_claim(
+        claimf("claim_resend.json", dict(good_claim, version=7)), gr,
+        "unit-08-ravi-v6.pdf", prev_sha=gsha)); ok += 1
+    assert version_claim(claimf("claim_unchanged.json",
+        dict(good_claim, version=7, unchanged=True)), gr,
+        "unit-08-ravi-v6.pdf", prev_sha=gsha) == []; ok += 1
+    assert any("page count" in e for e in version_claim(
+        claimf("claim_pages.json", dict(good_claim, pages=3)), gr, "unit-08-ravi-v6.pdf")); ok += 1
+    md_claim = claimf("claim.md", f"version: v6\nscore: 60\npdf: unit-08-ravi-v6.pdf\n"
+                                  f"sha256: {gsha}\npages: 2\n")
+    assert version_claim(md_claim, gr, "unit-08-ravi-v6.pdf") == []; ok += 1
     print(f"pdf_checks selftest PASS {ok}/{ok}")
 
 if __name__ == "__main__":
@@ -814,6 +932,9 @@ if __name__ == "__main__":
     x.add_argument("--segments", required=True); x.add_argument("--pages", required=True)
     x.add_argument("--pdf", required=True); x.add_argument("--emit", action="store_true"); x.add_argument("--map-name", default=""); x.add_argument("--record", default="")
     x = s.add_parser("verbatim"); x.add_argument("file"); x.add_argument("--transcript", required=True)
+    x = s.add_parser("version-claim"); x.add_argument("file")
+    x.add_argument("--git-repo", required=True); x.add_argument("--git-path", required=True)
+    x.add_argument("--ref", default="HEAD"); x.add_argument("--prev-sha", default="")
     x = s.add_parser("panel-diff"); x.add_argument("file")
     x.add_argument("--old-map", required=True); x.add_argument("--new-map", required=True)
     x.add_argument("--old-sha", required=True); x.add_argument("--new-sha", required=True)
@@ -827,5 +948,6 @@ if __name__ == "__main__":
          context(a.file, a.unit, a.segment, a.segment_index, a.prev_segment, a.root, a.standards_ids) if a.cmd == "context" else
          panel_diff(a.file, a.old_map, a.new_map, a.old_sha, a.new_sha, a.child_types) if a.cmd == "panel-diff" else
          panel_map(a.file, a.segments, a.pages, a.pdf, a.emit, a.map_name, a.record) if a.cmd == "panel-map" else
+         version_claim(a.file, a.git_repo, a.git_path, a.ref, a.prev_sha) if a.cmd == "version-claim" else
          verbatim(a.file, a.transcript))
     print("\n".join(e) or "PASS"); sys.exit(1 if e else 0)

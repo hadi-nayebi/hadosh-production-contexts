@@ -1,0 +1,16 @@
+session_id: testb-worker-20261219-0017-47d2fa7c
+00:17:38 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; cat plans/hq/lane_wakeup/TestB/20261219-0011.md; cat plans/hq/lane_wakeup/TestB/20261219-0011-resp.md
+00:17:38 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read; previous 0011 picked none, resp exists
+00:17:38 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --format=%H FETCH_HEAD
+00:17:53 step 2 EXIT 0 fetch_exit=0 head 0aec54691d45
+00:17:53 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+00:18:11 step 3 EXIT 0 seen/open/lens exit 0; 169 open asks, oldest A-37 age 697 runs/3188m, lens communication
+00:18:11 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0017 --side ravi --claim
+00:19:10 step 4 EXIT 3 lane_wake NONE claimable; running own none; blocked own none; ESCALATION resp-debt debt=5 oldest 20261218-1603; no mint-on-empty line
+00:19:10 step 5 RUN python3 census of plans/job_instances front matter lifecycle counts
+00:19:10 step 5 EXIT 0 1155 instances DONE791 INVALIDATED242 REJECTED34 KILLED21 HELD40 CANCELLED27; CLAIMABLE/SUBMITTED/IN_REVIEW/CLAIMED/RUNNING all 0
+00:19:10 DECIDE picked none exit3; 0 owed review/xrev/pass2 by census; re-print existing A-1125 MINT ask instead of minting a duplicate (ask contract: never reword a repeated ask into a new one); resp-debt routed via existing A-1126
+00:19:33 step 6 RUN write plans/hq/lane_wakeup/TestB/20261219-0017.md TLDR picked-none shape
+00:19:33 step 6 EXIT 0 TLDR written, picked none stamps none/none
+00:19:41 step 7 RUN python3 plans/context/jobcommit.py TLDR-B0017 "TestB 0017 picked none exit3" --files plans/hq/lane_wakeup/TestB/20261219-0017.md plans/hq/lane_wakeup/TestB/20261219-0017.session.log plans/hq/asks.jsonl --author ravi
+00:19:42 step 7 EXIT 0 jobcommit TLDR-B0017 queued (see TLDR commit line)

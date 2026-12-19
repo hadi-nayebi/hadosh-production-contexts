@@ -1,0 +1,214 @@
+[
+ {
+  "job_id": "TLDR-P0017",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0017.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0017 picked none caught up U6v11/92",
+  "enqueued_at": 1797657576.811673
+ },
+ {
+  "job_id": "TLDR-B0017",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0017.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0017 picked none exit3",
+  "enqueued_at": 1797657582.317422
+ },
+ {
+  "job_id": "TLDR-0017",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0017-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0017.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 0017 picked none"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0017",
+  "enqueued_at": 1797657600.4129498
+ },
+ {
+  "job_id": "TLDR-0018",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0017-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0017 accept",
+  "enqueued_at": 1797657612.3310761
+ },
+ {
+  "job_id": "C464-SAMESHA-0019",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pdf_checks.py"
+  ],
+  "deletes": [],
+  "lines_added": 122,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "same-sha-refusal gate: pdf_checks version-claim binds version/score claim to sha256 of bytes in git (C464/A-1087, D99/D100)",
+  "enqueued_at": 1797657668.8314297
+ },
+ {
+  "job_id": "TLDR-0020",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0020-resp.md",
+   "hq/lane_wakeup/Context/20261219-0020-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0020.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context wakeup 0020 picked none"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0020",
+  "enqueued_at": 1797657773.3659031
+ },
+ {
+  "job_id": "TLDR-B0020",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0020.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0020 picked none exit3",
+  "enqueued_at": 1797657791.7040734
+ },
+ {
+  "job_id": "TLDR-P0020",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-0020.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Production wakeup 0020 picked none caught up"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0020 asks ledger seen",
+  "enqueued_at": 1797657793.013511
+ },
+ {
+  "job_id": "TLDR-0021",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0020-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0020-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TestB response 0020 accept",
+  "enqueued_at": 1797657824.6251073
+ },
+ {
+  "job_id": "SEAM-OWNER-0023",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/SEAM-OWNER-0023.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "seam_owner earlier-unit rule r-2386/n-3060: 22 entries both neighbours on 11 checkable seams; hinge H1 cleared, H5x2 missing unit-04 remains",
+  "enqueued_at": 1797657832.6308236
+ },
+ {
+  "job_id": "TLDR-B0023",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-0023.md",
+   "hq/lane_wakeup/TestB/20261219-0023.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0023 picked none",
+  "enqueued_at": 1797657935.285211
+ },
+ {
+  "job_id": "SWEEP-0026",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0020-resp.md",
+   "hq/team_ravi/context-20261219-0023__context__0023.md",
+   "hq/team_ravi/production-20261219-0023__production__0023.md",
+   "hq/team_ravi/testb-20261219-0023__testb__0023.md"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

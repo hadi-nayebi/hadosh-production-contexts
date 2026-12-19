@@ -1,0 +1,10 @@
+session_id: testb-worker-20261219002345-94544
+00:23:55 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15
+00:23:58 step 1 EXIT 0 fetched; type v15 read
+00:24:07 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0023 --side ravi --claim
+00:24:28 step 2 EXIT 3 see claim output
+00:24:56 step 3 RUN census instances + asks seen/open/lens + git head
+00:24:58 step 3 EXIT 0 census+asks done
+00:25:23 DECIDE picked none exit3; re-print A-1125/A-1126 not re-mint duplicates; lens truth
+00:25:23 step 4 RUN jobcommit TLDR-B0023
+00:25:35 step 4 EXIT 0 jobcommit queued TLDR-B0023

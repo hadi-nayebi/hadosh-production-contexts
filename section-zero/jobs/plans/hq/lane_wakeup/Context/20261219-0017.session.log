@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261219-0017-054bfa0a
+00:18:16 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse FETCH_HEAD
+00:18:20 step 1 EXIT 0 0aec54691d453bdb1a088d04da7d7bab7d47dd5a 
+00:18:20 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+00:18:21 step 2 EXIT 0 seen 
+00:18:21 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+00:18:22 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+00:18:22 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+00:18:23 step 4 EXIT 0 growth 
+00:18:30 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0017 --side ravi --claim
+00:18:55 step 5 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+00:19:05 step 6 RUN census lifecycle counts plans/job_instances/*.md
+00:19:05 step 6 EXIT 0 {'NONE': 1038, 'DONE': 103, 'INVALIDATED': 8, 'CANCELLED': 4, 'KILLED': 2}
+00:19:25 step 7 RUN census full-file lifecycle (front matter may exceed 4k)
+00:19:25 step 7 EXIT 0 {'DONE': 791, 'INVALIDATED': 242, 'HELD': 40, 'REJECTED': 34, 'CANCELLED': 27, 'KILLED': 21}
+00:19:51 DECIDE picked none is mint fault not lane fault; reuse A-1069/A-1105/A-852, no duplicate asks
+00:19:51 step 8 RUN write TLDR 20261219-0017.md
+00:19:51 step 8 EXIT 0 TLDR written
+00:19:58 step 9 RUN python3 plans/context/jobcommit.py TLDR-0017 "Context wakeup 0017 picked none" --files plans/hq/lane_wakeup/Context/20261219-0017.md plans/hq/lane_wakeup/Context/20261219-0017.session.log plans/hq/asks.jsonl --author ravi
+00:20:00 step 9 EXIT 0 2026-12-19 00:20:00 QUEUED TLDR-0017 catalog/done (rowless): Context wakeup 0017 picked none (3 files, depth 3) 
