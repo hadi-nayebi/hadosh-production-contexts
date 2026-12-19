@@ -1,0 +1,104 @@
+[
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0543-1219",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/75989.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-19 06:59 EST",
+  "enqueued_at": 1797679761.2827477
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0243-1219",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/75848.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-19 06:59 EST (62028)",
+  "enqueued_at": 1797679762.0779047
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0343-1219",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/75895.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-19 06:59 EST (62028)",
+  "enqueued_at": 1797679762.8855839
+ },
+ {
+  "job_id": "TLDR-B0628",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0628.md",
+   "hq/lane_wakeup/TestB/20261219-0628.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 53,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0628 cross-review REG25 noema",
+  "enqueued_at": 1797679806.4865096
+ },
+ {
+  "job_id": "TLDR-P0629",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-0629.md",
+   "hq/lane_wakeup/Production/20261219-0629.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0629 wakeup picked none caught up xrev REG24 REG25 owed",
+  "enqueued_at": 1797679811.5333595
+ },
+ {
+  "job_id": "SWEEP-0630",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0626-resp.md",
+   "hq/team_ravi/context-20261219-0627__context__0627.md",
+   "hq/team_ravi/production-20261219-0627__production__0627.md",
+   "hq/team_ravi/testb-20261219-0626__testb__0626.md"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

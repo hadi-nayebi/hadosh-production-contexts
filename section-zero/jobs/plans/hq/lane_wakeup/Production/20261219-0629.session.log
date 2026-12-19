@@ -1,0 +1,21 @@
+session_id: prod-worker-20261219-0629-a41c
+06:29:15 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in repo)
+06:29:17 step 1 EXIT 0 FETCH_HEAD 152bb0fe6d batch 06:28:07
+06:29:20 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v15 + plans/AGENTS.md + plans/job_types/AGENTS.md
+06:29:20 step 2 EXIT 0 read
+06:29:24 step 3 RUN cat plans/hq/lane_wakeup/Production/20261219-0626.md + 20261219-0626-resp.md; ls 20261219-0620*
+06:29:24 step 3 EXIT 0 previous picked none exit3 DONE267/HELD37 resp-debt5; 0620 resp missing
+06:29:33 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0629 --side ravi --run-kind production --claim
+06:29:43 step 4 EXIT 3 NONE claimable; ESCALATION resp-debt debt=5 oldest 20261218-0110; Review instead REG24 REG25 noema
+06:29:48 step 5 RUN grep REG24/REG25 instances + production census python
+06:29:48 step 5 EXIT 0 production DONE267/HELD37/REJECTED5/INVALIDATED11/CANCELLED5 total325 0 CLAIMABLE/SUBMITTED; REG24+REG25 both sides IN_REVIEW
+06:29:48 step 6 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+06:29:55 step 6 EXIT 0 asks seen ok open 195 lines lens production; A-707/A-949/A-1007 still open
+06:29:55 step 7 RUN grep -l exit-none Production resps today; ls resp count
+06:29:55 step 7 EXIT 0 lens production checked via census+resp exit count
+DECIDE picked none exit3 is caught-up not mint fault; REG24/REG25 noema now IN_REVIEW so cross-review owed 2 by PART B, worker does not stamp
+06:30:10 step 8 RUN write plans/hq/lane_wakeup/Production/20261219-0629.md
+06:30:10 step 8 EXIT 0 TLDR written picked none checks 1/1
+06:30:10 step 9 RUN python3 plans/context/jobcommit.py TLDR-P0629 "Production 0629 wakeup picked none caught up xrev REG24 REG25 owed" --files plans/hq/lane_wakeup/Production/20261219-0629.md plans/hq/lane_wakeup/Production/20261219-0629.session.log plans/hq/asks.jsonl --author ravi
+06:30:20 step 9 EXIT 0 QUEUED TLDR-P0629 depth 5; DECIDE session RUN count in TLDR understated 7 vs 9 steps, correcting to RUN 9 and requeue as TLDR-P0629b
+06:30:26 step 10 RUN python3 plans/context/jobcommit.py TLDR-P0629b corrected session counts --files TLDR+log+asks --author ravi

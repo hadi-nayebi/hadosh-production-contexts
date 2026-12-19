@@ -1,0 +1,26 @@
+session_id: testb-worker-20261219-0628-109266
+06:28:48 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+06:28:48 step 1 EXIT 0 read OPS-LANE-WAKEUP
+06:28:51 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:28:52 step 2 EXIT 0 git fetch muse/sz-jobs
+06:28:56 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+06:28:56 step 3 EXIT 0 asks seen/open/lens
+06:29:01 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0628 --side ravi --claim
+06:29:05 step 4 EXIT 0 lane_wake claim
+06:29:18 step 5 RUN cat instance REG25 noema + partner ravi fm, context_pack, submit
+06:29:18 step 5 EXIT 0 read instances
+06:29:21 step 6 RUN cat context_pack + submit + partner pack diff
+06:29:21 step 6 EXIT 0 read pack/submit/diff
+06:29:25 step 7 RUN deliverable checks verbatim REG25 noema (pdf_checks context + purpose grep; container_checks note)
+06:29:27 step 7 EXIT 0 deliverable checks rerun
+06:29:30 step 8 RUN sample 5 claims: grep transcript B103.8/B103.9/B104, segments S4, standards T1/V5; git cat-file cite sha fd5e1ff1
+06:29:31 step 8 EXIT 0 claim sample resolved
+06:29:35 step 9 RUN inspect segments.json S4 + queue scan lifecycle/side
+06:29:35 step 9 EXIT 0 segments+scan
+06:29:47 step 10 RUN asks.py add MINT pass2/xrev drain 0628
+06:29:47 step 10 EXIT 0 ask added
+06:29:50 DECIDE cross-review evidence supports yes: checks 2/2, sample 5/5 verbatim, partner diff is subset/carry-in wording not a wrong claim; worker does not stamp, agent stamps
+06:29:50 step 11 RUN write TLDR 20261219-0628.md
+06:30:05 step 11 EXIT 0 TLDR written
+06:30:05 step 12 RUN python3 plans/context/jobcommit.py TLDR-B0628 "TestB 0628 cross-review REG25 noema" --files plans/hq/lane_wakeup/TestB/20261219-0628.md plans/hq/lane_wakeup/TestB/20261219-0628.session.log plans/hq/asks.jsonl --author ravi
+06:30:06 step 12 EXIT 0 jobcommit TLDR-B0628

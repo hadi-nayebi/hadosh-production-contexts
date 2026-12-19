@@ -8095,3 +8095,12 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T11:26:29Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T11:26:29Z"}
 {"ev": "add", "id": "A-1265", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "hq/HQ.json 2435KB exceeds 2.4MB tree cap alone; split/rotate so HQ-bearing jobs never defer behind asks-bearing jobs", "evidence": "sprint0619 landing worker: TLDR-P0534 deferred 38m, root cause admit_groups payload cap, cleared only when REG19 conflict drained", "concept": "C110", "ts": "2026-12-19T11:27:44Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T11:28:56Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T11:28:56Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T11:29:32Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T11:29:32Z"}
+{"ev": "add", "id": "A-1266", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint/pass2 ravi-side TestB-claimable test work: 0628 picker gave only cross-review fallback REG25 noema, 0 CLAIMABLE, 2 PENDING pass2 owed (REG26 ravi + REG19 noema), 4 IN_REVIEW (REG24+REG25 pairs), 1 CLAIMED noema REG26", "evidence": "TestB 0628 lane_wake exit0 REVIEW PDF-SEG-CONTEXT-U13S4-noema-REG25, SKIPPED REG24/REG25 ravi labelled own-side SUBMITTED (IN_REVIEW), scan CLAIMABLE 0 PENDING 2 IN_REVIEW 4 CLAIMED 1 SUBMITTED 0, resp-debt 6 oldest 20261218-1603, fresh head 152bb0fe6d, repeats A-37/A-1264", "concept": "C149", "ts": "2026-12-19T11:29:47Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T11:29:48Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T11:29:49Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T11:30:19Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-19T11:30:20Z"}
