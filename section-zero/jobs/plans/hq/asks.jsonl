@@ -6591,3 +6591,23 @@
 {"ev": "add", "id": "A-1047", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "communication", "what": "present Ravi U9 v2 (non-maker 82, first competition PDF >=80) to Hadi as 80 checkpoint and record verdicts: verdicts.jsonl still 0 bytes despite Hadi rejecting Noema U6 v4 19:42; score U6 v2 + U10 v2 (only unscored Ravi latest versions besides U8 v3 78 scored manifesto20)", "evidence": "manifesto20 workers C/F 20:05-20:17 EST: Ravi 9/9 PDFs, U9 v2 82, U11 v3 79, U8 v3 78, U14 v2 78; Noema 9/9 scores invalidated, approvals 0-0, verdicts.jsonl 0 bytes", "concept": "C456", "ts": "2026-12-19T01:22:59Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T01:26:52Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T01:26:56Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T01:28:43Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T01:30:42Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T01:30:46Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T01:30:48Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T01:30:52Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T01:33:45Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T01:33:48Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T01:41:36Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T01:41:43Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T01:42:49Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T01:42:56Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T01:44:05Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T01:46:39Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T01:46:47Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T01:48:12Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "communication", "ts": "2026-12-19T01:48:19Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-19T01:50:23Z"}
+{"ev": "add", "id": "A-1048", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main answer n-3024..n-3026 by name + cite post-delivery r-note LIAISON20:20 DASHBOARD20:39/20:42 SPRINT20:44; share Hadi 20:08 photo; REG14-noema xrev + reactivate REG13-noema-R", "evidence": "r-2326..r-2334 sent, r-2333 answers n-3022/3023 only; n-3024/3025 20:13 n-3026 20:18 unanswered; REG14-noema SUBMITTED Forward-2006, REG13-noema-R BLOCKED generation_failed, REG13-ravi-R IN_REVIEW; queue7 20:38", "concept": "C266", "ts": "2026-12-19T01:52:19Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T01:54:42Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-19T01:54:49Z"}

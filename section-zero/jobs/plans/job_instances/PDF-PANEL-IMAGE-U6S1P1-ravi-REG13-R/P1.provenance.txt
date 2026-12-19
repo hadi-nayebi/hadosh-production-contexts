@@ -1,0 +1,15 @@
+prompt: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.prompt.txt (prompt file verbatim lines 2+, P1 panel-id header omitted, plus style line dark-void COMPUTER SPACE comic, exactly three plain unlabelled axes from one glowing origin, no floor grid/dotted projections/inset/collage/text, 1920x1080; attempt 1 rejected by worker view: only two axes visible; attempt 2 sealed)
+model: Muse media.image_gen (image model, no model name exposed to worker)
+seed_or_id: 73825001-7bae-4819-baf8-e8c417825943
+plan_row: PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R
+cite: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.txt
+ref_kind: draft_brief
+composition_ref: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.txt
+composition_ref_sha: a2e3b6094c6b991d4c7b931e76afc7fbe0112b92447255879327b9b4f5ff4908
+prompt_sha: e0f7283736eb97e88db545e8b4e850e78d7965bf4efa3fa294cde2fc09669a07
+plate_sha: 0d49f901c245cc54351b1974f2002a5316e85606985d93aa54f82620980384bd
+image_sha: 0d49f901c245cc54351b1974f2002a5316e85606985d93aa54f82620980384bd
+counted_overlays: []
+count_key: rig_arrow_count
+prompt_strike: []
+standards_sha: f7d817700202098d0ee408c0d717dc0a9a46651acc3a1a2204db740f7111db29

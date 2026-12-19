@@ -1,0 +1,12 @@
+session_id: prod-worker-20261218-2029-7f3a
+20:30:24 step 1 RUN git fetch + read prev 1959 + asks seen/open/lens
+20:30:48 step 1 EXIT 0 fetch+prev+asks read
+20:31:08 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2029 --side ravi --run-kind production --claim
+20:34:34 step 2 EXIT 3 lane_wake claim
+20:35:04 step 3 RUN census production + REG13-R/REG14 + asks count
+20:35:27 step 3 EXIT 0 census done
+20:35:45 step 4 RUN verify 1959/2009 in fresh git + REG13-R/REG14 review state
+20:36:08 step 4 EXIT 0 verified
+DECIDE picked none caught-up, no new MINT ask; route REG14 cross-review + REG13-R noema BLOCKED
+20:36:45 step 5 RUN jobcommit TLDR-P2029 wakeup+log
+20:38:56 step 5 EXIT 0 jobcommit queued/landed as printed

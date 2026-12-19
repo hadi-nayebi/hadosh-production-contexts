@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R
 type_version: 13
-lifecycle: CLAIMED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION/quality round REG13 (graduated PDF-PANEL-IMAGE re-tested at current type v13, first v13 round; run_kind test, no star, accept_output false). Input: unit-06 S1 P1 brief + prompt from
   DONE PDF-SEG-DRAFT-U6S1-ravi-PROD (beat B057), identical both sides. Why now: PDF-FRESH-CHECK-U6 R49 pair DONE on raised PDF sha 10ad5e30f6e6 (done 0.462 ravi / 0.452 noema-R) fails P1 on both sides with
@@ -171,10 +171,10 @@ redo_of: PDF-PANEL-IMAGE-U6S1P1-ravi-REG13
 deadline: ''
 claimed_by: Production-2009
 claimed_at: '2026-12-19T01:12:58+00:00'
-maker_run: ''
+maker_run: Production-2009
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T01:27:58+00:00'
+own_minutes: 15.0
 attempts: 0
 side: ravi
 run_kind: test
@@ -254,8 +254,22 @@ history:
 - 2026-12-19T00:33:28+00:00 PLANNED->PENDING minted
 - 2026-12-19T01:12:42+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-19T01:12:58+00:00 CLAIMABLE->CLAIMED by Production-2009
+- 2026-12-19T01:27:58+00:00 CLAIMED->RUNNING
+- 2026-12-19T01:27:58+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1.png
+- 2026-12-19T01:31:09+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
 kill_at: '2026-12-19T01:32:58+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R/P1.png
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: D41 composition kept dark void three axes one origin houseboat cutter nearly touching no lettering viewed plate
+  at: '2026-12-19T01:31:09+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-19T01:31:09+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

@@ -1,0 +1,23 @@
+session_id: ctx-worker-20261218202447-51909
+20:25:12 step 1 RUN read OPS-LANE-WAKEUP.md + plans/AGENTS.md + job_types/AGENTS.md + prev 2018 pair
+20:25:12 step 1 EXIT 0 type v15 and previous picked-none pair read
+20:25:24 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+20:26:33 step 2 EXIT 0 fresh head fetched
+20:26:50 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+20:26:52 step 3 EXIT 0 asks seen
+20:26:52 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+20:26:55 step 4 EXIT 0 asks open
+20:26:55 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+20:26:56 step 5 EXIT 0 asks lens
+20:27:14 DECIDE claim via lane_wake Context-2024 ravi, take picker output verbatim
+20:27:14 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2024 --side ravi --claim
+20:28:41 step 6 EXIT 4 lane_wake claim
+20:28:59 step 7 RUN python census CLAIMABLE/SUBMITTED/IN_REVIEW + git status asks
+20:29:03 step 7 EXIT 0 census done
+20:29:31 DECIDE picked none exit4 is mint/lane fault, no duplicate asks, reuse A-962/A-852
+20:29:31 step 8 RUN write TLDR plans/hq/lane_wakeup/Context/20261218-2024.md
+20:29:32 step 8 EXIT 0 TLDR written
+20:29:46 step 9 RUN python shape-check TLDR bound lines
+20:29:46 step 9 EXIT 0 shape check
+20:30:05 step 10 RUN python3 plans/context/jobcommit.py TLDR-2024 Context-2024-picked-none --files plans/hq/lane_wakeup/Context/20261218-2024.md plans/hq/lane_wakeup/Context/20261218-2024.session.log plans/hq/asks.jsonl --author ravi
+20:30:25 step 10 EXIT 0 jobcommit
