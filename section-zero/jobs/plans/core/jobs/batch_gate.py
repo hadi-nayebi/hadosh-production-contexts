@@ -1299,6 +1299,44 @@ def kind_errs(paths, existing, contents, existing_contents=None):
                         errs.append(f"parent_instance {parent} has kind {pkind!r}, not 'composite' (rule 32): {p} -- children hang only under a composite frame")
     return errs
 
+# wake0243 rule 33: hand-written instance filter_tags/skills_to_load
+# gate (r-2427 row60 follow-up). jobs.py write() gate is queued on
+# Ravi's VM, absent fresh git 05befecb: planted write() garbage
+# filter_tags/skills_to_load landed 10/10, and a hand-written
+# instance in a direct manifest bypasses write() even after it
+# lands -- planted validate() garbage shapes all returned [] here.
+# Mirror mint_critique C35 shape at landing: when present, each is a
+# list of non-empty strings; absent/None/empty stays allowed
+# (adopted/legacy, empty list is honest). Picker lane-fit reads
+# filter_tags raw (a string matches on characters, silently
+# unpickable by real tag); garbage skills_to_load seeds nothing at
+# claim. Repair = stamp both lists from the type file.
+def list_mark_errs(paths, existing, contents, existing_contents=None):
+    errs = []
+    for p in paths:
+        if not isinstance(p, str) or not INSTANCE_RX.search(p):
+            continue
+        text = (contents or {}).get(p)
+        if text is None:
+            continue  # duplicate-key check already refuses unproven
+        fm_text = _fm(text)
+        if not re.search(r"(?m)^(filter_tags|skills_to_load):", fm_text):
+            continue
+        try:
+            import yaml as _yaml
+            fm = _yaml.safe_load(fm_text) or {}
+            if not isinstance(fm, dict):
+                raise ValueError("front matter not a mapping")
+        except Exception:
+            errs.append(f"filter_tags/skills_to_load unproven (front matter unparseable, rule 33): {p}")
+            continue
+        for key in ("filter_tags", "skills_to_load"):
+            v = fm.get(key)
+            if v is not None and (not isinstance(v, list) or any(
+                    not isinstance(e, str) or not e.strip() for e in v)):
+                errs.append(f"{key} {v!r} is not a list of non-empty names (rule 33): {p} -- stamp {key} from the type file")
+    return errs
+
 def validate(paths, existing=None, contents=None, existing_contents=None, now=None, existing_shas=None):
     errs = []
     for p in paths:
@@ -1441,6 +1479,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
     errs += estimated_errs(paths, existing, contents)
     errs += deadline_errs(paths, existing, contents)
     errs += kind_errs(paths, existing, contents, existing_contents)
+    errs += list_mark_errs(paths, existing, contents, existing_contents)
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -1954,6 +1993,19 @@ def selftest():
     for _good in ("kind: atomic\nchildren: []\n", "kind: composite\nchildren: [A-1]\n",
                   "kind: composite\nchildren: []\n", "", "kind: atomic\nchildren:\n- []\n".replace("- []\n", "")):
         assert validate([_kp], set(), {_kp: _kinst(_good)}) == []; ok += 1  # clean/absent kind passes
+
+    # wake0243 rule 33 filter_tags/skills_to_load plants (r-2427)
+    _tp = "section-zero/jobs/plans/job_instances/X-TAGS33.md"
+    def _tinst(extra):
+        return "---\nlifecycle: PENDING\nrun_kind: production\nattempts: 0\nkind: atomic\nchildren: []\n" + extra + "---\n"
+    for _bad in ("filter_tags: pdf\n", "filter_tags: [123]\n",
+                 "filter_tags: ['']\n", "filter_tags: 123\n",
+                 "skills_to_load: pdf\n", "skills_to_load: [123]\n",
+                 "skills_to_load: ['']\n", "skills_to_load: 123\n"):
+        assert any("rule 33" in e for e in validate([_tp], set(), {_tp: _tinst(_bad)})); ok += 1  # garbage list mark refused
+    for _good in ("filter_tags: [pdf, review]\nskills_to_load: []\n",
+                  "filter_tags: []\nskills_to_load: [shopping]\n", ""):
+        assert validate([_tp], set(), {_tp: _tinst(_good)}) == []; ok += 1  # clean/absent list mark passes
     print(f"batch_gate selftest {ok}/{ok} PASS"); return 0
 
 def main(argv):
