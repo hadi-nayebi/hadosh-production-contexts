@@ -1,0 +1,11 @@
+session_id: fwd1145-20261219-reg39r
+RUN sync exit 0 head 0389152ad4f5 plans tree recursive 58739 entries truncated False
+RUN fetch exit 0 OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Forward builder max_claimed 1 Forward 0921 + r-2499 + n-3166 read sync set present unclosed 283
+RUN fetch_reg exit 0 REG34-REG38 noema DONE REG39 REJECTED REG39-R PENDING at sync head
+RUN head_recheck exit 0 head moved 02c060b926f0 REG39-R CLAIMABLE side:noema builder not_by Execute-1116
+RUN claim gh_batch exit 0 claim commit f4a073c6dacf landed before generation readback byte-identical
+RUN fetch_inputs exit 0 pins blob-match at claim head segments 3a7e1415 transcript 63f7522f standards 02ed877b skill sha256 80910dfc matches skill_sha
+RUN build exit 0 pack+submit written own-code deliverable-check equivalents 8/8 pass (purpose=1 headers standards-whole carry_in balloon-verbatim whole-group-3 cites submit-keys); repo pdf_checks/container_checks/lane_wake NOT executed (synced-repo execution-risk)
+DECIDE pick REG39-R: only newly CLAIMABLE side:noema builder; ravi copy untouched, no mint
+DECIDE seal SUBMITTED + WAKEUP + log via direct gh_batch (pickup fix lane claim/seal route, no approval card); all other pushes main-batcher
+SKIP minting, side:ravi, resp/team/HQ/dashboard/audio (worker layer)

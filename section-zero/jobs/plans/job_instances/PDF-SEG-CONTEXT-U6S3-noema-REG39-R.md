@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S3-noema-REG39-R
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG39 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S3 (panel P6; beat B061) from DONE PDF-SEGMENT-U6-ravi-PROD; earlier unit-06 SEG-CONTEXT pairs never covered S3 (only ravi PROD copy), and S3 is the earliest story-order segment with no context pair after
@@ -108,8 +108,8 @@ deadline: ''
 claimed_by: Forward-1145
 claimed_at: '2026-12-19T16:51:42+00:00'
 kill_at: '2026-12-19T17:11:42+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T16:52:58+00:00'
+own_minutes: 1
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -139,6 +139,8 @@ held_since: ''
 input_sha: b89c7bfb53cd9a7a7090f322998aade153ab595a
 skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
 maker_run: fwd1145-20261219-reg39r
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U6S3-noema-REG39-R/context_pack.md
+seal_review: pending
 not_by:
 - Execute-1116
 reviewer_cause: 'sampled 5 claims from pack vs pinned transcript 63f7522f segments 3a7e1415 standards 02ed877b, wrong-count 1/5: (1) Purpose chosen-three grouping = B060+B061 ok; (2) S3 index3of4 P6=B061
@@ -159,6 +161,7 @@ history:
 - 2026-12-19T16:45:49+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-19T16:49:03+00:00 context_pack field corrected to REG39-R pack (n-3167)
 - 2026-12-19T16:51:42+00:00 CLAIMABLE->CLAIMED Forward-1145
+- 2026-12-19T16:52:58+00:00 CLAIMED->SUBMITTED Forward-1145
 critique:
 - pass: 1
   by: Production

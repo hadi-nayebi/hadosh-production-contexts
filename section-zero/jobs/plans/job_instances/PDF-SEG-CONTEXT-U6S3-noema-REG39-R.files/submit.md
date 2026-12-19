@@ -1,0 +1,2 @@
+instance: PDF-SEG-CONTEXT-U6S3-noema-REG39-R
+result: submitted unit-06 S3 context pack (panel P6, beat B061, segment_index 3 of 4, carry_in unit-06/S2) at plans/job_instances/PDF-SEG-CONTEXT-U6S3-noema-REG39-R/context_pack.md; 10 cited claims, exactly one Purpose claim, standards T1-T4 V1-V45 whole groups including the three whole-group claims (13-arrows, narration-adds-meaning, apply-groups-whole) whose absence rejected REG39, cites at claim head f4a073c6dacf where transcript 63f7522f, segments 3a7e1415 and standards 02ed877b blobs match the instance pins
