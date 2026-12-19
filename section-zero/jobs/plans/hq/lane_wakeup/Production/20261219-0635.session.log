@@ -1,0 +1,23 @@
+session_id: prod-worker-20261219-0635-c41d
+06:35:16 step 1 RUN cd ~/workspace/section-zero/polish && mkdir -p plans/hq/lane_wakeup/Production ~/workspace/scratch && date && ls plans/job_types/ops/OPS-LANE-WAKEUP.md
+06:35:16 step 1 EXIT 0 2026-12-19 06:35:16 EST, OPS-LANE-WAKEUP.md present
+06:35:20 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md; cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:35:22 step 2 EXIT 128 fetch shallow file has changed since we read it; FETCH_HEAD ba65dc68b3 (repeat A-1216)
+06:35:25 step 3 RUN read plans/AGENTS.md and plans/job_types/AGENTS.md
+06:35:25 step 3 EXIT 0 house rules read
+06:35:28 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+06:35:28 step 4 EXIT 0 seen; open asks listed; lens communication
+06:35:31 step 5 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20; asks.py open | wc -l
+06:35:31 step 5 EXIT 0 latest 0632 wake+resp; 195 open asks
+06:35:31 step 6 RUN read plans/hq/lane_wakeup/Production/20261219-0632.md
+06:35:31 step 6 EXIT 0 picked none exit3 DONE267/HELD37 resp-debt 5
+06:35:31 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0635 --side ravi --run-kind production --claim
+06:35:35 step 7 EXIT 3 NONE claimable; ESCALATION resp-debt debt=5 oldest 20261218-0110; killed none, running own none
+06:35:40 step 8 RUN python3 census of plans/job_instances production lifecycles + today resp exit counts; git log -1 FETCH_HEAD
+06:35:40 step 8 EXIT 0 production DONE267 HELD37 REJECTED5 INVALIDATED11 CANCELLED5 total325 submitted0; resps today 122 exit none 120 pass 2; FETCH_HEAD ba65dc68b3
+06:35:44 step 9 RUN grep lifecycle/run_kind/claimed_by PDF-SEG-CONTEXT-U13S4-*-REG25.md; cat 20261219-0632-resp.md
+06:35:44 step 9 EXIT 0 noema REG25 DONE, ravi REG25 IN_REVIEW test waits Noema; 0632 resp exit: none
+06:35:46 DECIDE picked none exit 3, 0 submitted, 0 ravi xrev owed: caught up, no MINT ask, capacity to graduation/direct PDF under A-1007
+06:35:46 DECIDE resp-debt 5, exit:none 120/122, fetch 128 all repeats of open asks A-949/A-707/A-1216, not reworded
+06:35:50 step 10 RUN write plans/hq/lane_wakeup/Production/20261219-0635.md and .session.log
+06:35:50 step 10 EXIT 0 TLDR written picked none checks 1/1

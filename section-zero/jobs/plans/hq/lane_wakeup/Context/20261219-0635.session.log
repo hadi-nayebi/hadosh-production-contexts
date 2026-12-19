@@ -1,0 +1,10 @@
+session_id: ctx-worker-20261219-0635-120273
+06:35:20 step 1 RUN git fetch + asks seen/open/lens + lane_wake claim
+06:35:25 step 1 EXIT 0 fetch ok asks open huge lens growth
+06:35:25 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0635 --side ravi --claim
+06:35:41 step 2 EXIT 4 NONE claimable, SKIPPED REG25+REG26 own-side
+06:35:41 step 3 RUN asks.py add MINT picked-none
+06:35:47 step 3 EXIT 0 A-1270
+06:35:47 DECIDE picked none exit4 is mint fault, both skipped IN_REVIEW awaiting noema xrev, no eligible review here
+06:35:47 step 4 RUN write TLDR + jobcommit TLDR-0635
+06:35:47 step 4 EXIT 0 TLDR written
