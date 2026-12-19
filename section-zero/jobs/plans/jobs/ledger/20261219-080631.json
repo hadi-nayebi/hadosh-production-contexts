@@ -1,0 +1,41 @@
+[
+ {
+  "job_id": "MANIFESTO-0804",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER_HISTORY.jsonl",
+   "hq/asks.jsonl",
+   "hq/team_ravi/manifesto-20261219-0804__manifesto__0804.md",
+   "jobs/ctx/MANIFESTO-0804.md",
+   "manifesto/20261219-08.md"
+  ],
+  "deletes": [],
+  "lines_added": 88,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 08:00 streams mint-drained",
+  "enqueued_at": 1797685481.8799996
+ },
+ {
+  "job_id": "SWEEP-0806",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0802-resp.md",
+   "hq/team_ravi/context-20261219-0804__context__0804.md",
+   "hq/team_ravi/production-20261219-0803__production__0803.md",
+   "hq/team_ravi/testb-20261219-0803__testb__0803.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 61,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
