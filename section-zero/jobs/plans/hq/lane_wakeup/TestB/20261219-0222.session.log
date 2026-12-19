@@ -1,0 +1,11 @@
+session_id: TestB-worker-20261219-0222-a1
+02:23:01 step 1 RUN git fetch + asks seen/open/lens
+02:23:07 step 1 EXIT 0 fetch ok head 5985121061; asks 180 open oldest A-37 age 731 runs/3313m; lens communication
+02:23:07 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0222 --side ravi --claim
+02:23:28 step 2 EXIT 3 NONE claimable, resp-debt 6 oldest 20261218-1603
+02:23:28 step 3 RUN census + asks add MINT
+02:23:42 DECIDE picked none exit3; mint fault ask A-1151, no hand-pick
+02:23:42 step 3 EXIT 0 census DONE792 HELD40 REJECTED34, 0 claimable; ask A-1151 added
+02:23:42 step 4 RUN write TLDR 20261219-0222.md
+02:23:42 step 4 EXIT 0 TLDR written
+02:23:42 step 5 RUN jobcommit TLDR-B0222

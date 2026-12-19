@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "TLDR-B0222",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0222.md",
+   "hq/lane_wakeup/TestB/20261219-0222.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0222 picked none exit3",
+  "enqueued_at": 1797665027.2304258
+ },
+ {
+  "job_id": "TLDR-0223",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0223.md",
+   "hq/lane_wakeup/Context/20261219-0223.session.log",
+   "hq/lane_wakeup/TestB/20261219-0222-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0222-resp.session.log",
+   "jobs/ctx/11011.md"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "?/done: TestB response 0222 accept"
+  ],
+  "stage": "?",
+  "status": "done",
+  "what": "Context wakeup 0223 picked none exit3 mint starvation",
+  "enqueued_at": 1797665055.384522
+ },
+ {
+  "job_id": "SWEEP-0224",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-0222__context__0222.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
