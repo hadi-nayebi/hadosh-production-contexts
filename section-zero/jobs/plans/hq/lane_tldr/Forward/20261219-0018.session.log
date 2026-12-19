@@ -1,0 +1,6 @@
+session_id: fwd0018-20261219-picked-none-drained
+RUN sync.py exit 0 head 0aec54691d453bdb1a088d04da7d7bab7d47dd5a quota 4608/5000 compare ahead1 files1 r-2387.md only zero job_instances count5126 unchanged
+RUN read r-2387.md full: U8 v6 blind ask only, no builder mint/release/reactivate
+DECIDE picked none: CLAIMABLE 0 stands r-2384/n-3060/r-2387, lane_wake.py not executed synced-repo execution-risk
+DECIDE queued TLDR-0018 local only per batcher rule, owner main-batcher, no remote push
+SKIP claim/seal: nothing claimable

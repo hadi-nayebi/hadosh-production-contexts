@@ -87,12 +87,32 @@ _DRAFT_MARKER = re.compile(
     r"|\bNOT\W{0,3}LOCKED\b", re.I)
 
 
+_QUALIFIER = re.compile(
+    r"\bPENDING\b|\bALMOST\b|\bNEARLY\b|\bREOPENED\b|\bDO NOT USE\b"
+    r"|LOCKED\s*\?|\bIS IT LOCKED\b", re.I)
+
+
 def _affirms_locked(text):
-    for line in text.splitlines():
+    # Round-10 major: first-line-only was evadable by a line-2 reopen/
+    # supersede note under a retained LOCKED header, qualifier forms
+    # ("LOCKED pending approval", "almost LOCKED", "Is it LOCKED? No"),
+    # dialogue LOCKED, and header-only files. Scan the head block
+    # (first 20 lines) for markers, require the affirming line to be a
+    # header/status line (starts with # or status:), and require a
+    # non-empty body after it.
+    lines = text.splitlines()
+    head = "\n".join(lines[:20])
+    first3 = "\n".join([x for x in lines if x.strip()][:3])
+    if _NEG_LOCKED.search(head) or _DRAFT_MARKER.search(head) \
+            or _QUALIFIER.search(first3):
+        return False
+    for i, line in enumerate(lines):
         if line.strip():
-            return (bool(re.search(r"(?<![-\w])LOCKED(?![-\w])", line, re.I))
-                    and not _NEG_LOCKED.search(line)
-                    and not _DRAFT_MARKER.search(line))
+            if not re.match(r"\s*(#|status\s*:)", line, re.I):
+                return False
+            if not re.search(r"(?<![-\w])LOCKED(?![-\w])", line, re.I):
+                return False
+            return any(x.strip() for x in lines[i + 1:])
     return False
 
 
@@ -174,8 +194,8 @@ def _plant(root, n, compartment=True, transcript="canonical", bad=False):
     if transcript:
         d = os.path.join(root, "context", "units", "unit-%02d" % n)
         os.makedirs(d, exist_ok=True)
-        name, head = (("TRANSCRIPT_LOCKED.md", "# locked\n") if transcript == "canonical"
-                      else ("TRANSCRIPT_v1.md", "# transcript v1 — LOCKED by Hadi\n"))
+        name, head = (("TRANSCRIPT_LOCKED.md", "# locked\nwords\n") if transcript == "canonical"
+                      else ("TRANSCRIPT_v1.md", "# transcript v1 \u2014 LOCKED by Hadi\nwords\n"))
         with open(os.path.join(d, name), "w") as fh:
             fh.write(head)
 
@@ -326,6 +346,23 @@ def selftest():
         path = os.path.join(r, "context", "compartments", "unit-01.json")
         open(path, "w").write('{"unit": ' + "[" * 5000 + "]" * 5000 + "}")
     run("planted C2 deep nesting no traceback", deep_nest, ["C2"])
+    def locked_then_reopened(r):
+        _plant(r, 1)
+        d = os.path.join(r, "context", "units", "unit-01")
+        open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "w").write(
+            "# LOCKED\n# NOT LOCKED - reopened, DRAFT, do not use\nwords\n")
+    run("planted C3 LOCKED then reopened line2", locked_then_reopened, ["C3"])
+    def locked_pending(r):
+        _plant(r, 1)
+        d = os.path.join(r, "context", "units", "unit-01")
+        open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "w").write(
+            "# LOCKED pending Hadi approval - not final\nwords\n")
+    run("planted C3 LOCKED pending approval", locked_pending, ["C3"])
+    def locked_no_body(r):
+        _plant(r, 1)
+        d = os.path.join(r, "context", "units", "unit-01")
+        open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "w").write("# LOCKED\n\n\n")
+    run("planted C3 LOCKED header only no body", locked_no_body, ["C3"])
     run("planted C1+C3 both missing",
         lambda r: _plant(r, 1, compartment=False, transcript=None), ["C1", "C3"])
 

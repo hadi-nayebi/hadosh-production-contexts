@@ -144,7 +144,8 @@ def check(plans, lo, hi):
                            or not isinstance(x.get("id"), str)
                            or x["id"] != x["id"].strip() or not x["id"]
                            for x in bs)
-                    or len({x["id"] for x in bs}) != len(bs))
+                    or len({x["id"] for x in bs}) != len(bs)
+                    or [x["id"] for x in bs] != sorted(x["id"] for x in bs))
         if (not isinstance(a, dict) or not isinstance(b, dict)
                 or a.get("id") != "unit-%02d" % n or b.get("id") != "unit-%02d" % (n + 1)
                 or beats_bad(a) or beats_bad(b)):
@@ -184,10 +185,17 @@ def check(plans, lo, hi):
         vb = b.get("visual") if isinstance(b.get("visual"), dict) else {}
         ca = va.get("carry_out", [])
         cb = vb.get("carry_in", [])
-        if (not isinstance(ca, list) or not isinstance(cb, list)
+        try:
+            nodes = [x.get("node") for x in ca if isinstance(x, dict) and "node" in x] \
+                if isinstance(ca, list) else []
+            carry_bad = (not isinstance(ca, list) or not isinstance(cb, list)
                 or not _strict_eq(ca, cb)
                 or any(not isinstance(x, dict) or _stub(x) for x in ca)
-                or len({json.dumps(x, sort_keys=True, default=str) for x in ca}) != len(ca)):
+                or len({json.dumps(x, sort_keys=True, default=str) for x in ca}) != len(ca)
+                or len({json.dumps(x, sort_keys=True, default=str) for x in nodes}) != len(nodes))
+        except RecursionError:
+            carry_bad = True
+        if carry_bad:
             findings.append({**base, "check": "H4 carry-pair-mismatch",
                              "value": {"carry_out": ca, "carry_in": cb},
                              "expected": "carry_out == carry_in across the seam"})
@@ -349,6 +357,26 @@ def selftest():
         _write_unit(root, 2, ["B010"], {"carry_in": carry, "seam_owner": so})
     run("planted H6 unhashable owner, not exit 2", unhashable_owner, ["H6"])
     run("planted H5 unit is a list, not exit 2", unit_list, ["H5"])
+    def beats_reversed(root):
+        so = [{"beat": "B008", "owner": "unit-01"}]
+        _write_unit(root, 1, ["B009", "B008"], {"carry_out": carry, "seam_owner": so})
+        _write_unit(root, 2, ["B010"], {"carry_in": carry, "seam_owner": so})
+    run("planted H5 beats reversed, seam not last", beats_reversed, ["H5"])
+    def carry_dup_node(root):
+        so = [{"beat": "B009", "owner": "unit-01"}]
+        c = [{"node": "house", "state": "gold"}, {"node": "house", "state": "dim"}]
+        _write_unit(root, 1, ["B009"], {"carry_out": c, "seam_owner": so})
+        _write_unit(root, 2, ["B010"], {"carry_in": c, "seam_owner": so})
+    run("planted H4 carry duplicate node contradictory", carry_dup_node, ["H4"])
+    def carry_deep(root):
+        so = [{"beat": "B009", "owner": "unit-01"}]
+        deep = cur = {}
+        for _ in range(800):
+            cur["x"] = {}; cur = cur["x"]
+        c = [{"node": "house", "state": deep}]
+        _write_unit(root, 1, ["B009"], {"carry_out": c, "seam_owner": so})
+        _write_unit(root, 2, ["B010"], {"carry_in": c, "seam_owner": so})
+    run("planted H4 deep carry no traceback", carry_deep, ["H4"])
 
     failed = 0
     for name, ok, got, want in cases:

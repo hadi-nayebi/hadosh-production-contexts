@@ -1,0 +1,6 @@
+session_id: worker-execute-20261219-0019-85b8fb62
+RUN read prior execute-20261219-0016 WAKEUP + fetch.log exit 0
+RUN python3 ~/workspace/execute-20261219-0019/fetch.py exit 0 (quota 4595/5000, head 85b8fb62aeed, compare 1 commit 1 file zero job_instances, sync-set 5/5, types v12/v16, resp-debt 111)
+RUN grep REG13-R front matter exit 0 (lifecycle DONE, claimed_by Forward-2118, side noema)
+DECIDE picked none: no job_instances change since 0016, sole candidate DONE, demand complete per r-2384; U6v11 blind score is main-chat, no minted lane instance, never mint
+DECIDE batcher rule: prepare WAKEUP+log+manifest locally only, commit queued TLDR-0019 for main batcher, no remote write, no approval card

@@ -134,7 +134,17 @@ def check(plans, lo, hi, tol):
                 items = (audio.get("words") or {}).get("items", [])
                 words = {w["id"]: w for w in items}
                 dup_words = len(words) != len(items)
+                seen_pulses = set()
                 for p in found:
+                    key = p.get("word")  # (beat, word): same word twice at any at is a double-fire
+                    if key in seen_pulses:
+                        findings.append({"unit": uid, "beat": beat["id"],
+                                         "word": p.get("word"), "at": p.get("at"),
+                                         "check": "T12 duplicate-pulse",
+                                         "value": "same word TARGET pulse twice in beat",
+                                         "expected": "one pulse per word per beat"})
+                        continue
+                    seen_pulses.add(key)
                     base = {"unit": uid, "beat": beat["id"], "word": p.get("word"),
                             "at": p.get("at"), "lead_s": lead}
                     if dup_words:
@@ -155,8 +165,8 @@ def check(plans, lo, hi, tol):
                         findings.append({**base, "check": "T1 at-before-lead",
                                          "value": round(p["at"] - lead, 3),
                                          "expected": "at >= lead_s"})
-                    if (isinstance(p.get("word"), str) and "." in p["word"]
-                            and p["word"].split(".", 1)[0] != beat["id"]):
+                    if not (isinstance(p.get("word"), str)
+                            and p["word"].startswith(beat["id"] + ".w")):
                         findings.append({**base, "check": "T11 word-beat-prefix-mismatch",
                                          "value": p.get("word"),
                                          "expected": "word id prefixed by beat id %s" % beat["id"]})
@@ -299,6 +309,23 @@ def selftest():
         p = os.path.join(r, "context", "compartments", "unit-01.json")
         open(p, "w").write('{"unit": ' + "[" * 5000 + "]" * 5000 + "}")
     run("planted T9 deep nesting no traceback", deep_nest, ["T9"])
+    def dup_pulse(r):
+        b = _beat(0.57, {"kind": "TARGET", "at": 0.72, "word": "B001.w01"})
+        b["visual"]["layers"].append({"id": "y", "pulse":
+            {"kind": "TARGET", "at": 0.72, "word": "B001.w01"}})
+        _write_unit(r, 1, [b])
+    run("planted T12 duplicate pulse same beat", dup_pulse, ["T12"])
+    run("planted T11 word without dot prefix",
+        lambda r: _write_unit(r, 1, [_beat(0.57, {"kind": "TARGET", "at": 0.72,
+                                                  "word": "w01"})]), ["T11"])
+    def beat_id_dot(r):
+        b = {"id": "B001.5",
+             "audio": {"lead_s": 0.57, "words": {"items":
+                 [{"id": "B001.5.w01", "w": "The", "t0": 0.133}]}},
+             "visual": {"layers": [{"id": "x", "pulse":
+                 {"kind": "TARGET", "at": 0.72, "word": "B001.5.w01"}}]}}
+        _write_unit(r, 1, [b])
+    run("good beat id with dot passes T11", beat_id_dot, [])
     failed = 0
     for name, ok, got, want in cases:
         print("%s %s (got %s, want %s)" % ("PASS" if ok else "FAIL", name, got, want))
