@@ -1,0 +1,12 @@
+session_id: prod-20261219-0138-7b3e91a4
+01:37:56 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md; read previous 0135 wake+resp
+01:37:56 step 1 EXIT 0 previous caught up, resp exit: none
+01:38:18 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+01:38:18 step 2 EXIT 0 seen; open 191 lines A-123..A-1043; lens communication
+01:38:30 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in repo)
+01:38:34 step 3 EXIT 0 fresh head 20429a3360 batch 01:37:44
+01:38:45 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0138 --side ravi --run-kind production --claim
+01:38:45 step 4 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110
+01:39:00 step 5 RUN recompute production counts from raw front matter; verify resp-debt files; read unit STATUS/SCORE-v16
+01:39:22 step 5 EXIT 0 DONE 267 HELD 37 all C173 0 open; resp absent 0110/0223/0446; U6 v16 98, U7 v14 94, U8 v7 66
+DECIDE picked none is caught up not mint fault: HELD all C173 calibration, no MINT ask; capacity to graduation/direct PDF A-1007

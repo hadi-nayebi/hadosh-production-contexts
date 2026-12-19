@@ -1,0 +1,105 @@
+[
+ {
+  "job_id": "SPEC-0138a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/GLOSSARY.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 312",
+  "enqueued_at": 1797662368.6284275
+ },
+ {
+  "job_id": "TLDR-B0137",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0137.md",
+   "hq/lane_wakeup/TestB/20261219-0137.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0137 picked none exit3, ask A-1135",
+  "enqueued_at": 1797662368.6453846
+ },
+ {
+  "job_id": "TLDR-0135a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2410.lock",
+   "hq/inbox_ravi/r-2410.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0135: answer n-3068, blind v15/v13 owed, Context mint starvation",
+  "enqueued_at": 1797662368.647747
+ },
+ {
+  "job_id": "TLDR-P0138",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0138.md",
+   "hq/lane_wakeup/Production/20261219-0138.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wake 0138 picked none caught up",
+  "enqueued_at": 1797662398.7283313
+ },
+ {
+  "job_id": "TLDR-0138",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0137-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0137-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0137 accept",
+  "enqueued_at": 1797662400.0705557
+ },
+ {
+  "job_id": "SWEEP-0141",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-0138__context__0138.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
