@@ -1,0 +1,148 @@
+[
+ {
+  "job_id": "GAPS-1236a",
+  "author": "ravi",
+  "files": [
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 395,
+  "lines_removed": 359,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C059/C110 pause/count mark gate row70",
+  "enqueued_at": 1797702199.22685
+ },
+ {
+  "job_id": "GAPS-1336b",
+  "author": "ravi",
+  "files": [
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C112/C191/C110 write() refuses garbage redo/attempt trail marks; row71; selftest 1154/1154",
+  "enqueued_at": 1797706194.6925793
+ },
+ {
+  "job_id": "TLDR-1532",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1532-resp.md",
+   "hq/lane_wakeup/Context/20261219-1532-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-1532.md",
+   "hq/lane_wakeup/Context/20261219-1532.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 64,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1532 picked none exit4 noema-only claimable"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1532",
+  "enqueued_at": 1797712537.005274
+ },
+ {
+  "job_id": "TLDR-P1528",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1528.md",
+   "hq/lane_wakeup/Production/20261219-1528.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1528 wakeup picked none caught up",
+  "enqueued_at": 1797712537.1010108
+ },
+ {
+  "job_id": "STAGE-LEDGER",
+  "author": "ravi",
+  "files": [
+   "jobs/ledger/stage-20261219-153610.json"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "staging batch 5557776 ledger (1 jobs)",
+  "enqueued_at": 1797712570.6080165
+ },
+ {
+  "job_id": "TLDR-B1535",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1535.md",
+   "hq/lane_wakeup/TestB/20261219-1535.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1535 picked none exit4",
+  "enqueued_at": 1797712666.8231883
+ },
+ {
+  "job_id": "TLDR-1536",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1536.md",
+   "hq/lane_wakeup/Context/20261219-1536.session.log",
+   "hq/lane_wakeup/TestB/20261219-1535-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1535-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 1535 accept"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 1536 picked none",
+  "enqueued_at": 1797712721.289211
+ },
+ {
+  "job_id": "SWEEP-1542",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1528-resp.md",
+   "hq/team_ravi/context-20261219-1536__context__1536.md",
+   "hq/team_ravi/production-20261219-1537__production__1537.md",
+   "hq/team_ravi/testb-20261219-1538__testb__1538.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

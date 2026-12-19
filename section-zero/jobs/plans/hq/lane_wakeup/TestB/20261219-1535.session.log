@@ -1,0 +1,14 @@
+session_id: worker-TestB-1535-4057a318
+15:35:14 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+15:35:28 step 1 EXIT 0
+15:35:43 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+15:35:45 step 2 EXIT 0 asks captured
+15:35:54 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1535 --side ravi --claim
+15:36:41 step 3 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+15:36:52 step 4 RUN grep lifecycle SUBMITTED/IN_REVIEW + ravi REG47/REG20 state in plans/job_instances
+15:36:58 step 4 EXIT 0 owed-review census done
+15:37:29 DECIDE picked none: lane_wake exit 4, both CLAIMABLE noema-side, ravi pair PENDING, 0 SUBMITTED/IN_REVIEW so no review/xrev/pass2 owed; TLDR MINIMAL
+15:37:29 step 5 RUN write plans/hq/lane_wakeup/TestB/20261219-1535.md
+15:37:30 step 5 EXIT 0 TLDR written
+15:37:42 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1535 "TestB wakeup 1535 picked none exit4" --files plans/hq/lane_wakeup/TestB/20261219-1535.md plans/hq/lane_wakeup/TestB/20261219-1535.session.log plans/hq/asks.jsonl --author ravi
+15:37:47 step 6 EXIT 0 jobcommit queued TLDR-B1535

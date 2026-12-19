@@ -1,0 +1,12 @@
+session_id: worker-ctx-20261219-1536-a1
+15:36:43 step 1 RUN git fetch + asks seen/open/lens + ls previous
+15:36:49 step 1 EXIT 0 fetch/asks/ls done
+15:37:12 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1536 --side ravi --claim
+15:37:50 step 2 EXIT 0 lane_wake output saved scratch
+15:38:04 step 3 RUN census grep instances + asks count
+15:38:09 step 3 EXIT 0 census done
+15:38:40 step 4 RUN write TLDR 20261219-1536.md
+15:38:40 DECIDE picked none exit4, reuse A-1465 not duplicate ask, census unchanged
+15:38:40 step 4 EXIT 0 TLDR written
+15:38:40 step 5 RUN jobcommit TLDR-1536
+15:38:50 step 5 EXIT 0 jobcommit done

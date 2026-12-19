@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "FIX-AUDIOMETA",
+  "stage": "execute",
+  "status": "landed-staging",
+  "what": "vbuild/FIX-AUDIOMETA: refresh stale voice measurements (ravi-b026 b042 b043 b047 b059.1 b060 b065: dur_s/speech_s/sha256 from the wavs staging already holds); measurement-only",
+  "files": [
+   "system/scenes/section-zero/b026-030.json",
+   "system/scenes/section-zero/b040-045.json",
+   "system/scenes/section-zero/b046-050.json",
+   "system/scenes/section-zero/b056-060.json",
+   "system/scenes/section-zero/b061-065.json"
+  ],
+  "lines_added": null,
+  "author": "ravi",
+  "branch": "muse/sz-next",
+  "commit": "555777625bb01055650af34d9d5e6fea32bcec97"
+ }
+]
