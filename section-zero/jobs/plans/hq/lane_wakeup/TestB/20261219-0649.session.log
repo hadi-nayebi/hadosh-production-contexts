@@ -1,0 +1,27 @@
+session_id: testb-worker-20261219-0649-a91f3c7e
+06:50:01 step 1 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+06:50:01 step 1 EXIT 0 seen
+06:50:01 step 2 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+06:50:01 step 2 EXIT 0 🔴 REPEATED A-1267 MINT · Mint/pass2 ravi-side TestB-claimable test work and remint REG15: 0631 picker exit5 critique-only on INVALIDATED REG14, 0 CLAIMABLE, 2 PENDING pass2 owed by
+06:50:01 step 3 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+06:50:01 step 3 EXIT 0 production
+06:50:05 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0649 --side ravi --claim
+06:50:10 step 4 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED).
+06:50:13 step 5 RUN python3 -c 
+import glob,re,collections
+c=collections.Counter(); rows=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read()
+ m=re.search(r'^lifecycle: (\S+)',t,re.M); s=re.search(r'^side: (\S+)',t,re.M)
+ if m: c[m.group(1)]+=1
+ if m and m.group(1) in ('CLAIMABLE','PENDING','SUBMITTED','IN_REVIEW','CLAIMED'):
+  rows.append((m.group(1), f.split('/')[-1][:-3], s.group(1) if s else ''))
+print(dict(c))
+for r in sorted(rows): print(r)
+
+06:50:13 step 5 EXIT 0 ('SUBMITTED', 'PDF-SEG-DRAFT-U13S6-noema-REG15', 'noema')
+06:50:20 step 6 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+06:50:20 step 6 EXIT 0 head 0b901d001b
+06:50:30 DECIDE picked none exit4; A-37 already open repeated, reprint not re-add; lens production starved ravi side
+06:50:38 step 7 RUN python3 plans/context/jobcommit.py TLDR-B0649 TestB 0649 picked none exit4 --files plans/hq/lane_wakeup/TestB/20261219-0649.md plans/hq/lane_wakeup/TestB/20261219-0649.session.log plans/hq/asks.jsonl --author ravi
+06:50:39 step 7 EXIT 0 2026-12-19 06:50:39 QUEUED TLDR-B0649 report/done: TestB 0649 picked none exit4 (4 files, depth 1)

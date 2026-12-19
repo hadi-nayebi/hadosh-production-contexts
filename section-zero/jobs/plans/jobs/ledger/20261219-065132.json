@@ -1,0 +1,40 @@
+[
+ {
+  "job_id": "TLDR-B0649",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0649.md",
+   "hq/lane_wakeup/TestB/20261219-0649.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: TestB 0649 picked none exit4"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0649 picked none exit4 session count fix",
+  "enqueued_at": 1797681039.6631432
+ },
+ {
+  "job_id": "TLDR-0650",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0649-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0649-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0649 accept",
+  "enqueued_at": 1797681062.0738146
+ }
+]
