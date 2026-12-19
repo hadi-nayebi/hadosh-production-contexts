@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U7S5-ravi-REG44
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG44 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S5 (panels P10,P11,P12,P13; beats B078, B081, B082, B079) from DONE PDF-SEGMENT-U7-pool-PROD; earlier unit-07 SEG-CONTEXT pairs covered S1 (REG1), S2 (REG41), S3 (REG42) and S4 (REG43), S5 has no prior
@@ -170,6 +170,7 @@ history:
 - '2026-12-19T18:18:50+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-19T17:48:40+00:00, age 30m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 - 2026-12-19T18:30:01+00:00 IN_REVIEW->IN_REVIEW side-review re-stamp yes by ravi-sprint1324 over gate-invalid evidence
+- 2026-12-19T18:37:01+00:00 IN_REVIEW->DONE cross-review yes noema-wake1328
 maker_run: Context-1246
 kill_at: '2026-12-19T18:06:43+00:00'
 step_stamps_missing: true
@@ -204,6 +205,13 @@ reassign_check_evidence:
 - sha256 plans/job_instances/PDF-SEG-CONTEXT-U7S5-ravi-REG44/context_pack.md 9f21a2612a95d97b36852b601e2aeafab586197216febca479d13df82d72311e
 - sha256 plans/job_instances/PDF-SEG-CONTEXT-U7S5-ravi-REG44.files/submit.md 02d5642e5497243f53ee0f0664f824f0911452e070ce2d92eff0afccaea2f3df
 - sha256 plans/job_instances/PDF-SEG-CONTEXT-U7S5-ravi-REG44/context_pack.md 9f21a2612a95d97b36852b601e2aeafab586197216febca479d13df82d72311e
+reviewed_at: '2026-12-19T18:37:01+00:00'
+review_wait_minutes: 48.4
+review:
+  by: noema-wake1328
+  verdict: 'yes'
+  evidence: 'sampled 5 claims from pack blob 8961e061 vs pinned transcript b7665d70 segments 8f82a9dd standards 02ed877b cites @72882f85, wrong-count 0/5: (1) Purpose directions regroup into families nature/made/describe/do making concept space with room for more ok, exactly one Purpose line; (2) S5 index 5 of 5 P10/B078 P11/B081 P12/B082 P13/B079 consolidations none ok vs segments.json; (3) balloons verbatim B078/B081/B082/B079 all four ok; (4) visuals P11 cluster-into-families and P13 all 13 labelled anchors verbatim, none invented for blank cells ok; (5) S4 B073/B075.1/B072 carry-in only, last segment nothing beyond, whole-group standards T1-T4 V1-V45 ok'
+  at: '2026-12-19T18:37:01+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
