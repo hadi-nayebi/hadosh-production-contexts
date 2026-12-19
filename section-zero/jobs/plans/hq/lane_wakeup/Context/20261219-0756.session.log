@@ -1,0 +1,32 @@
+session_id: 4072e993-7319-4d77-8839-4a79003ac69e
+07:57:04 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+07:57:06 step 1 EXIT 0 no output
+07:57:06 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+07:57:06 step 2 EXIT 0 seen
+07:57:06 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+07:57:06 step 3 EXIT 0 🔴 REPEATED A-1288 LANE · Redo mint REG15-R critique flagged: targets rejected original files, skill pin dropped, None claim fields, no paired ravi copy; engine 
+07:57:14 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+07:57:14 step 4 EXIT 0 truth
+07:57:20 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0756 --side ravi --claim
+07:57:26 step 5 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED).
+07:57:33 step 6 RUN python3 -c 
+import glob,re,collections
+c=collections.Counter(); rows=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read()
+ fm=t.split('---')[1] if t.startswith('---') and t.count('---')>=2 else ''
+ lc=re.search(r'^lifecycle: (\S+)',fm,re.M); 
+ if not lc: continue
+ lc=lc.group(1)
+ if lc in ('CLAIMABLE','PENDING','SUBMITTED','IN_REVIEW','CLAIMED','RUNNING','BLOCKED'):
+  side='ravi' if '-ravi-' in f else 'noema' if '-noema-' in f else 'pool'
+  c[(lc,side)]+=1; rows.append((lc,side,f.split('/')[-1][:-3]))
+print(dict(c))
+for r in sorted(rows): print(r)
+
+07:57:33 step 6 EXIT 0 ('SUBMITTED', 'noema', 'PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R')
+07:58:01 DECIDE picked none exit4; reuse repeated asks A-1279/A-1288, no duplicate ask minted
+07:58:01 step 7 RUN write TLDR plans/hq/lane_wakeup/Context/20261219-0756.md
+07:58:01 step 7 EXIT 0 TLDR written
+07:58:09 step 8 RUN python3 plans/context/jobcommit.py TLDR-0756 Context wakeup 0756 picked none exit4 --files plans/hq/lane_wakeup/Context/20261219-0756.md plans/hq/lane_wakeup/Context/20261219-0756.session.log --author ravi
+07:58:12 step 8 EXIT 0 2026-12-19 07:58:12 QUEUED TLDR-0756 catalog/done (rowless): Context wakeup 0756 picked none exit4 (2 files, depth 1)

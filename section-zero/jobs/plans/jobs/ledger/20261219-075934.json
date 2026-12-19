@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "TLDR-0756",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0756-resp.md",
+   "hq/lane_wakeup/Context/20261219-0756-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0756.md",
+   "hq/lane_wakeup/Context/20261219-0756.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 79,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 0756 picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0756",
+  "enqueued_at": 1797685092.1853602
+ },
+ {
+  "job_id": "SWEEP-0759",
+  "author": "ravi",
+  "files": [
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
