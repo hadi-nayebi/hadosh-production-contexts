@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U13S7P15-ravi-R
 type_version: 13
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PANEL-IMAGE plate REDO for Unit 13 S7 panel P15 from DONE PDF-SEG-DRAFT-U13S7-ravi-PROD draft (briefs/P15.txt + briefs/P15.prompt.txt), redo_of PDF-PANEL-IMAGE-U13S7P15-noema-PROD per Noema
   n-3128/n-3129: plate redo, not override. run_kind test, accept_output false: PDF-PANEL-IMAGE production mint refused by active C173 calibration hold (both leads agreed, n-2210), so redo runs as test like
@@ -169,11 +169,11 @@ redo_of: PDF-PANEL-IMAGE-U13S7P15-noema-PROD
 deadline: ''
 claimed_by: Context-0830
 claimed_at: '2026-12-19T13:31:04+00:00'
-maker_run: ''
+maker_run: Context-0830
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T13:34:31+00:00'
+own_minutes: 3.5
 attempts: 0
 side: ravi
 run_kind: test
@@ -228,7 +228,7 @@ standards_file: plans/context/STANDARDS.draft.json
 standards_sha: f7d817700202098d0ee408c0d717dc0a9a46651acc3a1a2204db740f7111db29
 killed_count: 0
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
-step_stamps_missing: false
+step_stamps_missing: true
 draft_sha: 1d3e3a219260ed9307d09ff845fd2a8b03a999bb
 prompt_sha: d612c8f4bbf4ed30f7622267c916b4b2920a4908
 brief_sha: 7fad4453485aa9aa1f7aac1582798b7a39d4f641
@@ -264,8 +264,11 @@ history:
 - 2026-12-19T13:20:39+00:00 PLANNED->PENDING minted
 - 2026-12-19T13:27:55+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0823 C3/C65 adjudicated
 - 2026-12-19T13:31:04+00:00 CLAIMABLE->CLAIMED by Context-0830
+- 2026-12-19T13:34:31+00:00 CLAIMED->RUNNING
+- 2026-12-19T13:34:31+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U13S7P15-ravi-R/P15-plate.png
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-19T13:51:04+00:00'
+seal_output: plans/job_instances/PDF-PANEL-IMAGE-U13S7P15-ravi-R/P15-plate.png
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

@@ -1,0 +1,42 @@
+session_id: prod-worker-20261219-0830-b7
+08:30:37 step 0 RUN read OPS-LANE-WAKEUP type + prev 0827 wakeup/resp/log
+08:30:45 step 0 EXIT 0 type v15 read; prev picked none caught up resp-debt 5
+08:31:12 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=8 FETCH_HEAD
+08:31:16 step 1 EXIT 0 825962eb
+08:31:29 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; echo ---OPEN---; python3 plans/hq/asks.py open --job sz-prod-lane-tldr | head -80; echo ---LENS---; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+08:31:29 step 2 EXIT 0 BrokenPipeError: [Errno 32] Broken pipe
+08:31:36 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod0830-asks.txt; wc -l ~/workspace/scratch/prod0830-asks.txt; head -1 ~/workspace/scratch/prod0830-asks.txt | cut -c1-80; tail -1 ~/workspace/scratch/prod0830-asks.txt | cut -c1-80
+08:31:36 step 3 EXIT 0 🔴 REPEATED A-1287 WORKER · fix PDF-SEG-IMAGE.skill.md line20 decision cite s
+08:31:44 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0830 --side ravi --run-kind production --claim
+08:31:49 step 4 EXIT 3 NONE claimable. Review instead (non-maker): ['PDF-SEG-CONTEXT-U11S1-noema-REG30']
+08:32:02 step 5 RUN sed -n "1,80p" plans/job_instances/PDF-SEG-CONTEXT-U11S1-noema-REG30.md
+08:32:02 step 5 EXIT 0   S1 (panels P1,P2,P3; beats B095 | B095.1 | B095.2) from DONE PDF-SEGMENT-U11-ravi-PROD; earlier SEG-CONTEXT rounds on unit-11 are S2 REG19, S3 REG9, S4 REG18,
+08:32:22 step 6 RUN grep -E "^(instance_id|type_version|lifecycle|claimed_by|claimed_at|side|run_kind|accept_output|reviewed|side_review|done_at|own_minutes|attempts):" plans/job_instances/PDF-SEG-CONTEXT-U11S1-noema-REG30.md; grep -n -i "review" plans/job_instances/PDF-SEG-CONTEXT-U11S1-noema-REG30.md | head -20
+08:32:22 step 6 EXIT 0 186:Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input.
+08:32:31 step 7 RUN python3 - <<PY
+import glob,re,collections
+prod=collections.Counter(); held=collections.Counter(); review=[]
+for f in glob.glob("plans/job_instances/*.md"):
+    t=open(f,errors="ignore").read()
+    m=re.match(r"---\n(.*?)\n---\n",t,re.S)
+    if not m: continue
+    fm=m.group(1)
+    g=lambda k:(re.search(rf"^{k}: (.+)$",fm,re.M).group(1).strip(" \x27\"") if re.search(rf"^{k}: (.+)$",fm,re.M) else "")
+    lc,side,rk,iid=g("lifecycle"),g("side"),g("run_kind"),g("instance_id")
+    if rk=="production":
+        prod[lc]+=1
+        if lc=="HELD": held[g("held_on")[:60]]+=1
+    if lc in ("SUBMITTED","IN_REVIEW"):
+        review.append((lc,side,rk,iid,g("claimed_by")))
+print("production",dict(prod))
+print("held_on",held.most_common(5))
+for r in sorted(review): print("review",*r)
+PY
+08:32:31 step 7 EXIT 0 review IN_REVIEW ravi test PDF-SEG-DRAFT-U13S4-ravi-REG17 TestB-0758
+08:32:41 step 8 RUN python3 plans/core/jobs/pdf_checks.py context plans/job_instances/PDF-SEG-CONTEXT-U11S1-noema-REG30/context_pack.md --unit unit-11 --segment S1 --segment-index 1 --prev-segment none --standards-ids "T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37" --root . && test "$(grep -c "^- Purpose: " plans/job_instances/PDF-SEG-CONTEXT-U11S1-noema-REG30/context_pack.md)" = 1 && python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-SEG-CONTEXT-U11S1-noema-REG30.files/submit.md --instance PDF-SEG-CONTEXT-U11S1-noema-REG30 --keys result && echo REG30_CHECKS_OK
+08:32:45 step 8 EXIT 0 REG30_CHECKS_OK
+08:32:51 step 9 RUN grep -E "A-(949|163) " ~/workspace/scratch/prod0830-asks.txt | cut -c1-200; date +%H:%M:%S
+08:32:51 step 9 EXIT 0 08:32:51
+08:33:14 DECIDE picked none caught up; xrev owed 1 (noema REG30 IN_REVIEW, checks rerun PASS) for agent stamp; resp-debt 5 escalated
+08:33:53 step 10 RUN python3 plans/context/jobcommit.py TLDR-P0830 "Production wakeup 0830 picked none caught up xrev REG30 owed" --files plans/hq/lane_wakeup/Production/20261219-0830.md plans/hq/lane_wakeup/Production/20261219-0830.session.log --author ravi
+08:33:54 step 10 EXIT 0 2026-12-19 08:33:54 QUEUED TLDR-P0830 catalog/done (rowless): Production wakeup 0830 picked none caught up xrev REG30 owed (2 files, depth 1)
