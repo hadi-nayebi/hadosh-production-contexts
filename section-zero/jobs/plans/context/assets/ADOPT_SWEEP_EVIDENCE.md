@@ -85,8 +85,10 @@ U5 pictures are the approved unit-05 PDF source renders (v4work–v7work), reuse
 - u05-wire-speedboat · plans/context/units/unit-05/v7work/fleet/speedboat.png · 33e9b7a063810eea47cdd84cda602883bc70a001a4628e4b07babc07296f866d
 - u05-wire-trireme · plans/context/units/unit-05/v7work/fleet/trireme.png · 2fd53c310966083d197243643289066df33d1457f375d856d7cab4d0de965ea4
 - u05-wire-yacht · plans/context/units/unit-05/v7work/fleet/yacht.png · b7a6376a6c630cd58782c18f1245625fd30f11c5283771939fe3e6701926e64d
+- u06-p01-f1-plate · plans/context/units/unit-05/v6bwork/panels/p141.jpg · 6325bbf759c673e3a0786e2c60338b8dae2de0007bc225e996d63ab05a2ffd25
 
 ## Reused but not yet adoptable (file outside the repo; adopt after landing)
+- u06-p01-f2-plate · ~/workspace/section-zero/assets_line/out/unit-05/u05-p141-fan.png · 52bc47d656d0f674647948a679f01bfea9102d7c78e08c6059e67c6415424098
 - u07-p108-plate · ~/workspace/scratch/u07/rv13/k108.png · 0984f74ba304b2b95cbf9cdb0b923bfe78b1ca63747bb3696ed4c4dd66b4337d
 - u07-p10-plate · ~/workspace/scratch/u07/rv13/p10.png · bf6f15d72212f220a66316ec6ff98f9d9ab40846980c919de7c6151937574170
 - u07-p11-plate · ~/workspace/scratch/u07/rv13/p11.png · 555465bccd3ada3069a3fe92b77448423364c336a73c2bcc8808af715e7beb1f
@@ -104,7 +106,7 @@ U5 pictures are the approved unit-05 PDF source renders (v4work–v7work), reuse
 - u07-p23-plate · ~/workspace/scratch/u07/rv13/p23.png · ddd160be3b2f99a00437c8822dfdaf3513d9246ed274b861398d473daebd7453
 - u07-p106-f0-plate · ~/workspace/scratch/u07/rv13/k106_0.png · ce95c3e9bb629e5e1d9c294fe1ae5857333dec4152d1825a62e41650da47fdd8
 - u07-p106-f1-plate · ~/workspace/scratch/u07/rv13/k106_1.png · a45710a27605db28216feb24cd6fefe8e1158ebe2d951581399a69ca237ddb50
-- u07-p106-f2-plate · ~/workspace/scratch/u07/rv13/k106_2.png · 66ed883600623e0f06584bae824dde019006a75a4118bdb4f4cf842dd0321cf3
+- u07-p106-f2-plate · ~/workspace/scratch/u07/rv13/k108.png · 0984f74ba304b2b95cbf9cdb0b923bfe78b1ca63747bb3696ed4c4dd66b4337d
 - u07-p104-f1-plate · ~/workspace/scratch/u07/rv13/k104_1.png · 901880f625e55ddb238c9fa8b4382223122645695f0f99a8fac83392e5420b86
 - u07-p100-f1-plate · ~/workspace/scratch/u07/rv13/k100_1.png · e15241b5e46f3a50c5b0c2ec8dd148494469aa800372ed2f4e8ead0d14573975
 - u07-p100-f2-plate · ~/workspace/scratch/u07/rv13/k100_2.png · 24eb9d99e98de0889bf95cc07f693565f49a8e18c4748df8a08732b2873346a0

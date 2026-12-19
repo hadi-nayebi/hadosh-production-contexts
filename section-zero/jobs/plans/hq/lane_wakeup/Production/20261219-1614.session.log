@@ -1,0 +1,14 @@
+session_id: prod-worker-20261219-1614-a
+16:14:10 step 1 RUN read OPS-LANE-WAKEUP.md + date
+16:14:10 step 1 EXIT 0 type v15 read
+16:14:20 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) ; asks.py seen/open/lens --job sz-prod-lane-tldr
+16:14:28 step 2 EXIT 0 fresh head 51103c504c62; asks open 216 (215 REPEATED); lens communication
+16:14:35 step 3 RUN cat previous Production 1609 wake + resp
+16:14:35 step 3 EXIT 0 previous picked none caught up, xrev REG47/REG20 owed
+16:15:02 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1614 --side ravi --run-kind production --claim
+16:15:22 step 4 EXIT 3 NONE claimable; ESCALATION resp-debt debt=6 oldest 20261218-0110
+16:15:30 step 5 RUN production census + SUBMITTED/IN_REVIEW scan; asks.py open > scratch
+16:15:32 step 5 EXIT 0 production 325 DONE267 HELD37 REJECTED5 INVALIDATED11 CANCELLED5, 0 CLAIMABLE/CLAIMED/SUBMITTED; xrev owed REG47-noema + REG20-noema SUBMITTED
+16:15:45 step 6 RUN grep lifecycle REG47-noema REG20-noema REG21-ravi
+16:15:45 step 6 EXIT 0 REG47/REG20 SUBMITTED awaiting Noema side stamps; REG21 PENDING pass2 owed
+DECIDE production caught up, not a mint fault; no MINT ask; capacity to graduation support; reviews routed to Part B agent

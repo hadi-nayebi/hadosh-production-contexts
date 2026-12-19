@@ -1,0 +1,14 @@
+session_id: TestB-20261219-1612-cbf113b5
+16:12:52 step 1 RUN git fetch + read OPS-LANE-WAKEUP + asks seen/open/lens
+16:13:05 step 1 EXIT 0 fetch ok, OPS-LANE-WAKEUP v15 read head, asks seen/open/lens=allocation (open list long, saved next step)
+16:13:05 step 2 RUN asks seen/open to scratch + counts
+16:13:14 step 2 EXIT 0 seen 1 line, open 315 lines
+16:13:20 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1612 --side ravi --claim
+16:14:29 step 3 EXIT 4 NONE claimable, 4 SKIPPED (ravi REG47+REG20 IN_REVIEW, noema REG47+REG20 awaiting own side), resp-debt 11 oldest 20261218-1603
+16:14:29 step 4 RUN queue census + fresh head
+16:15:24 step 4 EXIT 0 CLAIMABLE 0 PENDING 4 (REG21 pair+REG22 pair) IN_REVIEW 2 ravi SUBMITTED 2 noema
+16:15:44 step 5 RUN write TLDR plans/hq/lane_wakeup/TestB/20261219-1612.md
+16:15:44 DECIDE picked-none minimal, repeats A-37 not reworded, no new ask
+16:15:45 step 5 EXIT 0 TLDR written
+16:15:54 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1612 "TestB 1612 picked none exit4" --files plans/hq/lane_wakeup/TestB/20261219-1612.md plans/hq/lane_wakeup/TestB/20261219-1612.session.log --author ravi
+16:15:54 step 7 RUN verify jobcommit output queued
