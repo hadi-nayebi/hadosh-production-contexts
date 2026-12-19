@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U8S3-noema-REG46
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG46 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-08
   S3 (panels P7,P8,P9,P10; beats B080, B080.1, B082.1, B082.2) from DONE PDF-SEGMENT-U8-ravi-REG13; REG45 covered unit-08 S2 (DONE both sides), so unit-08 S3 is the next unpaired segment in story order
@@ -154,6 +154,7 @@ critique:
 minted_by: ravi
 history:
 - 2026-12-19T18:43:49+00:00 PLANNED->PENDING minted
+- 2026-12-19T18:53:42+00:00 PENDING->CLAIMABLE inputs ready picker flip noema-wake1348 pass2 clean held_on empty
 maker_run: ''
 ---
 # PDF-SEG-CONTEXT — Segment context pack

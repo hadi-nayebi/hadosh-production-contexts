@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U6S3-noema-REG19
 type_version: 20
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG19 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S3 panel P6 beat B061 from DONE PDF-SEG-CONTEXT-U6S3-ravi-REG39 context pack (same pack both sides) and DONE PDF-SEGMENT-U6-ravi-PROD segments.json. Why this fill: REG18 U6S2 draft pair minted ahead and
@@ -211,6 +211,7 @@ critique:
   side: noema
 history:
 - 2026-12-19T18:32:41+00:00 PLANNED->PENDING minted
+- 2026-12-19T18:53:42+00:00 PENDING->CLAIMABLE inputs ready picker flip noema-wake1348 pass2 clean held_on empty
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
