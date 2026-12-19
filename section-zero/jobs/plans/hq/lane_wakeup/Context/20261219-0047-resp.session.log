@@ -1,0 +1,8 @@
+session_id: ctx-20261219-0047-agent
+00:49:35 step 1 RUN verify TLDR 0047 against census + fresh git head 21ff3ebeac + worker session log
+00:49:35 step 1 EXIT 0 census DONE791 INVALIDATED242 HELD40 REJECTED34 CANCELLED27 KILLED21 zero CLAIMABLE/SUBMITTED/IN_REVIEW matches TLDR, worker log session_id matches
+00:49:54 step 2 RUN team_post end-of-run + hq_append pointer + voice note
+00:50:38 step 2 EXIT 0 team_post context-20261219-0049 hq ctx-lane-20261219-0047-resp voice ravi-20261219-0047-context-wakeup.mp3
+00:50:38 step 3 RUN write resp + gates lane_pair lesson_exit side_review
+00:50:44 step 3 EXIT 0 lane_pair PASS lesson_exit OK side_review 0 resp_bind OK
+00:50:44 step 4 RUN jobcommit TLDR-0047r resp+logs+team+HQ
