@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U11S1-ravi-REG11
 type_version: 19
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG11 (graduated PDF-SEG-DRAFT re-tested at current type version v19; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-11
   S1 panels P1,P2,P3 (beats B095,B095.1,B095.2, no consolidations) from DONE PDF-SEG-CONTEXT-U11S1-ravi-PROD and PDF-SEGMENT-U11-ravi-PROD; no SEG-DRAFT test or regression round has ever run on unit-11
@@ -166,11 +166,11 @@ redo_of: ''
 deadline: ''
 claimed_by: Context-0502
 claimed_at: '2026-12-19T10:03:48+00:00'
-maker_run: ''
+maker_run: Context-0502
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T10:05:27+00:00'
+own_minutes: 1.6
 attempts: 0
 side: ravi
 run_kind: test
@@ -224,8 +224,11 @@ history:
 - 2026-12-19T09:50:38+00:00 PLANNED->PENDING minted
 - 2026-12-19T10:02:00+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0458
 - 2026-12-19T10:03:48+00:00 CLAIMABLE->CLAIMED by Context-0502
+- 2026-12-19T10:05:27+00:00 CLAIMED->RUNNING
+- 2026-12-19T10:05:27+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG11/draft.json
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-19T10:23:48+00:00'
+seal_output: plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG11/draft.json
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
