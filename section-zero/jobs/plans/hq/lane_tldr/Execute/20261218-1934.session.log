@@ -1,0 +1,9 @@
+session_id: worker-execute-20261218-1934-42deba92
+RUN sync.py head 42deba924102 quota 4915 exit 0 sync-set 5/5 OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 Execute=builder
+RUN read prev Execute 1930 TLDR exit 0
+RUN lane_wake.py --lane Execute --worker Execute-1934 --side noema --claim exit 0 REVIEW REG13 fallback resp-debt 41 CLAIMABLE 0
+DECIDE worker does not stamp fallback review; responder stamps
+RUN 5 deliverable checks verbatim from instance front matter exit 0/0/0/0/0
+RUN census lifecycle grep exit 0 CLAIMABLE 0
+RUN visual plate read exit 0 composition kept no forbidden trait
+DECIDE recommend verdict yes; repeat of 1930 evidence, stamp bottleneck named
