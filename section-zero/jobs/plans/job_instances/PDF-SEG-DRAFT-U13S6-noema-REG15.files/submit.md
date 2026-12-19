@@ -1,0 +1,2 @@
+instance: PDF-SEG-DRAFT-U13S6-noema-REG15
+result: segment draft written for unit-13 S6 (P13 B104.2, P14 B104.3, no consolidations); purpose copied verbatim from the S6 context pack into both panels, balloons verbatim from the locked transcript within max 2 per panel, P13 guess-vs-real-word flick with threads re-thickening and P14 text streams tightening kept distinct, brief and prompt files written per panel, axis_labels empty (no axes named); deliverable checks run by worker, review pending

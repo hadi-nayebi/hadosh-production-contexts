@@ -1,0 +1,51 @@
+{
+ "instance_id": "PDF-SEG-DRAFT-U13S6-noema-REG15",
+ "unit": "unit-13",
+ "segment": "S6",
+ "panels": [
+  {
+   "panel_id": "P13",
+   "beat_ids": [
+    "B104.2"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P13",
+     "text": "During training, the real next word is known."
+    },
+    {
+     "panel_id": "P13",
+     "text": "When a guess lands off, every knob gets nudged toward the right answer, and so do the directions."
+    }
+   ],
+   "purpose": "show that training nudges every knob and the directions toward the known real next word, and doing that across more text than anyone could read makes the guesses land closer and closer",
+   "panel_brief": "Single full-frame scene inside computer space, one continuous scene: a curved surface carrying two bright points, the guessed next-word point sitting visibly off from the known real next-word point, with a short flick of motion carrying the guess point toward the real point; around them the established thirteen direction arrows and their threads re-thicken as every knob turns a small amount toward the real point, all arrows keeping their established directions. Purpose: show that training nudges every knob and the directions toward the known real next word, and doing that across more text than anyone could read makes the guesses land closer and closer.",
+   "effect": "The guess point flicks toward the known real next-word point on the surface; the thirteen direction arrows, their threads and the knobs all nudge toward that real point and the threads re-thicken.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U13S6-noema-REG15/briefs/P13.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U13S6-noema-REG15/briefs/P13.prompt.txt"
+  },
+  {
+   "panel_id": "P14",
+   "beat_ids": [
+    "B104.3"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P14",
+     "text": "Do that across more text than anyone could read in many lifetimes,"
+    },
+    {
+     "panel_id": "P14",
+     "text": "and the guesses land closer and closer."
+    }
+   ],
+   "purpose": "show that training nudges every knob and the directions toward the known real next word, and doing that across more text than anyone could read makes the guesses land closer and closer",
+   "panel_brief": "Single full-frame scene inside computer space, one continuous scene: long streams of text flowing past like rivers of pages, and along the streams many guess points drawing in tighter and tighter onto the real word points until guess and real point nearly coincide, the established thirteen direction arrows holding their directions through the flow. Purpose: show that training nudges every knob and the directions toward the known real next word, and doing that across more text than anyone could read makes the guesses land closer and closer.",
+   "effect": "Text streams flow past in great volume while the guess points tighten onto the real word points, landing closer and closer with every pass.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U13S6-noema-REG15/briefs/P14.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U13S6-noema-REG15/briefs/P14.prompt.txt"
+  }
+ ]
+}
