@@ -1,0 +1,28 @@
+session_id: prod-worker-20261218-2241-a7f3
+22:42:01 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+22:42:06 step 1 EXIT 0 fetch done
+22:42:06 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+22:42:07 step 2 EXIT 0 asks captured
+22:42:16 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2241 --side ravi --run-kind production --claim
+22:42:28 step 3 EXIT 3 lane_wake claim
+22:42:59 step 4 RUN cat plans/hq/lane_wakeup/Production/20261218-2238-resp.md
+22:42:59 step 4 EXIT 0 done
+22:42:59 step 5 RUN python3 - <<'PY'
+import glob,re,collections
+c=collections.Counter(); sub=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read()
+ if 'run_kind: production' not in t.split('---')[1] if t.startswith('---') and len(t.split('---'))>1 else False: continue
+ m=re.search(r'^lifecycle: (\S+)',t,re.M)
+ if m: c[m.group(1)]+=1
+ if m and m.group(1) in ('SUBMITTED','CLAIMABLE','CLAIMED','IN_REVIEW'): sub.append((f,m.group(1)))
+print(dict(c)); print(sub[:20])
+PY
+22:43:00 step 5 EXIT 0 done
+22:43:00 step 6 RUN ls ~/workspace/your_files/section-zero-pdfs-ravi/unit-0[678]/STATUS.json 2>/dev/null; for u in 06 07 08; do echo U$u; cat ~/workspace/your_files/section-zero-pdfs-ravi/unit-$u/STATUS.json 2>/dev/null | head -c 1500; echo; done
+22:43:00 step 6 EXIT 0 done
+22:44:00 DECIDE picked none caught up, no MINT ask; U7 Hadi 80 new since 2238
+22:44:00 step 7 RUN write TLDR 20261218-2241.md
+22:44:00 step 7 EXIT 0 written
+22:44:00 step 8 RUN python3 plans/context/jobcommit.py TLDR-P2241 "Production 2241 picked none caught up U7 Hadi 80" --files plans/hq/lane_wakeup/Production/20261218-2241.md plans/hq/lane_wakeup/Production/20261218-2241.session.log --author ravi
+22:44:04 step 8 EXIT 0 jobcommit
