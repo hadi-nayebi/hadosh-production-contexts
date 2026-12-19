@@ -1,0 +1,22 @@
+session_id: e9f6a1cb-8a10-4fef-8796-ef5229fa1a34
+05:50:02 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + asks.py seen/open/lens --job sz-testb-lane-tldr
+05:50:04 step 1 EXIT 0 fetch+asks done head 78ff5a455026
+05:50:08 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0549 --side ravi --claim
+05:50:18 step 2 EXIT 0 claimed PDF-SEG-DRAFT-U11S1-ravi-REG13 kill 11:10:12Z
+05:50:24 step 3 RUN read instance fm + history files + sources, verify source shas
+05:50:40 step 3 EXIT 0 sources sha match, context+history read
+05:51:00 step 4 RUN write draft.json + briefs/prompts P1-P3 + submit.md (P1 silent no balloons)
+05:51:00 step 4 EXIT 0 draft+briefs+submit written
+05:51:06 step 5 RUN deliverable checks verbatim from instance fm (5 checks, bash)
+05:51:15 step 5 EXIT 0 checks 5/5 bash-n 0 all
+05:51:15 step 6 RUN local scan lifecycle counts + owed reviews/pass2 lists
+05:51:16 step 6 EXIT 0 scan done
+05:51:42 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U11S1-ravi-REG13 --output plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG13/draft.json --by TestB-0549
+05:51:51 step 7 EXIT 0 sealed SUBMITTED own 1.5m ENG-seal queued
+05:51:51 step 8 RUN asks.py add MINT next reservoir (CLAIMABLE 0 after claim, PENDING 5 pass2)
+05:51:52 step 8 EXIT 0 ask added
+05:52:00 DECIDE seal auto-queued instance files (ENG-seal); TLDR commit carries TLDR+log+asks only to avoid double-queue
+05:52:13 step 9 RUN write TLDR + jobcommit TLDR-B0549 (TLDR, session log, asks.jsonl)
+05:52:18 step 9 EXIT 0 TLDR written, jobcommit next
+05:52:25 step 10 RUN jobcommit retry with instance+deliverables+submit (gate refused TLDR-only)
+05:52:28 step 10 EXIT 0 jobcommit queued TLDR-B0549 with instance files

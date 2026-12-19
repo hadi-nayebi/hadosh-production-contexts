@@ -1,0 +1,10 @@
+session_id: ctx-worker-20261219-0551-5f7953e2
+05:51:39 step 1 RUN git fetch repo muse/sz-jobs; lane_wake Context claim
+05:51:59 step 1 EXIT 4 lane_wake NONE claimable exit4
+05:51:59 step 2 RUN asks seen/open/lens; check SUBMITTED/IN_REVIEW owed; prev resp
+05:52:15 step 2 EXIT 0 asks 150 open all REPEATED lens truth; owed SUBMITTED/IN_REVIEW 3 none eligible Context ravi; 0549 resp present
+05:52:15 DECIDE picked none exit4: REG13 ravi + REG22 ravi own-side await other-side xrev, REG22 noema awaits own-side stamp; no review/xrev/pass2 eligible here
+05:52:15 step 3 RUN write TLDR picked-none
+05:52:15 step 3 EXIT 0 TLDR written
+05:52:20 step 4 RUN python3 plans/context/jobcommit.py TLDR-0551 Context wakeup picked none --files plans/hq/lane_wakeup/Context/20261219-0551.md plans/hq/lane_wakeup/Context/20261219-0551.session.log --author ravi
+05:52:21 step 4 EXIT 0 jobcommit queued TLDR-0551

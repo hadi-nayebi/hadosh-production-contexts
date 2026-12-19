@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-0551",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0551.md",
+   "hq/lane_wakeup/Context/20261219-0551.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup picked none",
+  "enqueued_at": 1797677541.6203308
+ },
+ {
+  "job_id": "TLDR-B0549",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-0549.md",
+   "hq/lane_wakeup/TestB/20261219-0549.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 0549 wakeup PDF-SEG-DRAFT-U11S1-ravi-REG13 SUBMITTED checks 5/5"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0549 wakeup PDF-SEG-DRAFT-U11S1-ravi-REG13 SUBMITTED checks 5/5 session count fix",
+  "enqueued_at": 1797677547.9334443
+ },
+ {
+  "job_id": "SWEEP-0552",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0543-resp.md",
+   "hq/team_ravi/context-20261219-0550-2__context__0550.md",
+   "hq/team_ravi/context-20261219-0550__context__0550.md"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
