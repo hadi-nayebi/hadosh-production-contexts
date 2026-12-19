@@ -1,0 +1,15 @@
+session_id: prod-worker-20261219-1023-6c1c6ef4fde7
+10:24:15 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP.md + prev 1020 pair
+10:24:15 step 1 EXIT 0 fresh head c3a26d1ef2, prev resp present
+10:24:28 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+10:24:28 step 2 EXIT 0 seen 
+10:24:35 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+10:24:35 step 3 EXIT 0 lines=199
+10:24:55 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+10:24:55 step 4 EXIT 0 lens above
+10:25:02 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1023 --side ravi --run-kind production --claim
+10:25:08 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=5 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+10:25:23 step 6 RUN census production + IN_REVIEW/SUBMITTED + REG36 state + PIPELINE head
+10:26:19 step 6 EXIT 0 production DONE267 HELD37 REJECTED5 INVALIDATED11 CANCELLED5 0 open; IN_REVIEW0 SUBMITTED0; REG36 DONE; REG37 PENDING pass2 owed noema
+DECIDE picked none is caught-up not mint fault; no new ask, REG37 pass2 minted 15:21Z normal wait
+10:26:33 step 7 RUN write TLDR 20261219-1023.md + jobcommit TLDR-P1023

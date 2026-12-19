@@ -1,0 +1,18 @@
+session_id: testb-20261219-1024-483ccd8b
+10:24:53 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%H %s' FETCH_HEAD
+10:24:54 step 1 EXIT 0 fresh head above
+10:25:02 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb-1024-asks.txt; head -c 2000 ~/workspace/scratch/testb-1024-asks.txt; wc -l ~/workspace/scratch/testb-1024-asks.txt; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+10:25:02 step 2 EXIT 0 asks seen/open/lens above
+10:25:14 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1024 --side ravi --claim
+10:25:24 step 3 EXIT 3 pick output in scratch/testb-1024-pick.txt
+10:25:40 step 4 RUN grep -l '^lifecycle: IN_REVIEW' plans/job_instances/*.md | head -50; grep -l '^lifecycle: SUBMITTED' plans/job_instances/*.md | head -50
+10:25:40 step 4 EXIT 0 owed-review scan above
+10:25:54 step 5 RUN grep -l '^lifecycle: PENDING' plans/job_instances/*.md; grep -H -E '^(instance_id|type_id|lifecycle|claimed_by|side|lane):' $(grep -l '^lifecycle: PENDING' plans/job_instances/*.md)
+10:25:54 step 5 EXIT 0 pending scan above
+10:26:35 step 6 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what 'Approve/mint claimable ravi-side test work for TestB: lane_wake exit3 NONE claimable 1024, only REG37 pair PENDING pass2 owed noema, 0 SUBMITTED/IN_REVIEW' --evidence 'TestB 1024 lane_wake exit3 NONE claimable, resp-debt 7 oldest 20261218-1603, fresh head 660a55c2c551'
+10:26:35 step 6 EXIT 0 ask added above
+10:26:46 DECIDE picked none: lane_wake exit3, 0 SUBMITTED/IN_REVIEW owed, REG37 pair PENDING pass2 owed noema not TestB-eligible
+10:26:46 step 7 RUN write plans/hq/lane_wakeup/TestB/20261219-1024.md
+10:27:11 step 7 EXIT 0 TLDR written 2294 bytes
+10:27:11 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1024 'TestB 1024 picked none lane_wake exit3' --files plans/hq/lane_wakeup/TestB/20261219-1024.md plans/hq/lane_wakeup/TestB/20261219-1024.session.log plans/hq/asks.jsonl --author ravi
+10:27:11 step 8 EXIT 0 jobcommit above
