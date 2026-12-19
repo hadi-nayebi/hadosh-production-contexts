@@ -1,0 +1,19 @@
+session_id: 65e5dda8-ca7b-4778-a4e7-c4c0de77457a
+21:58:27 step 1 RUN date; ls lane files; mkdir -p plans/hq/lane_wakeup/Production ~/workspace/scratch
+21:58:27 step 1 EXIT 0 stamp 20261218-2158, type/lane_wake/asks present
+21:58:40 step 2 RUN python3 -c uuid; cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+21:58:40 step 2 EXIT 0 OPS-LANE-WAKEUP v15 read
+21:58:47 step 3 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20
+21:58:47 step 3 EXIT 0 previous 20261218-2155 paired with resp
+21:59:18 step 4 RUN cat 20261218-2155.md + head resp; git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+21:59:18 step 4 EXIT 0 previous picked none caught up, resp exit: none; fresh head 31abf34195
+21:59:18 step 5 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open --job sz-prod-lane-tldr; lens --job sz-prod-lane-tldr --next
+21:59:25 step 5 EXIT 0 seen ok; open 191 all REPEATED A-123..A-1043; lens truth
+21:59:25 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2158 --side ravi --run-kind production --claim
+22:00:02 step 6 EXIT 3 NONE claimable; resp-debt 3 oldest 20261218-0110; running/blocked own none
+22:00:02 step 7 RUN python census plans/job_instances run_kind=production lifecycle + HELD held_on; git ls-tree FETCH_HEAD Production 2155 files (repo)
+22:01:47 step 7 EXIT 0 census DONE266 HELD37 all C173 REJECTED5 INVALIDATED10 CANCELLED5 live0; FETCH_HEAD ls-tree path wrong
+22:01:47 step 8 RUN git fetch muse/sz-jobs + ls-tree head; cat U6/U7/U8 STATUS.json; grep -i hadi unit-08 STATUS
+22:01:47 step 8 EXIT 0 head 1e6f57871f: 2146+2150 wake+resp and 2155 wake at head, 2155 resp absent; U6 v4 score pending, U7 v2 68, U8 v4 score 81 non-maker, no hadi field (Hadi scored 30 at 21:21)
+DECIDE picked none is caught up not mint fault: HELD37 all C173 calibration, live0, no reviews/xrev/pass2 offered
+22:01:48 step 9 RUN write 20261218-2158.md TLDR; jobcommit TLDR-P2158 --files TLDR session-log asks.jsonl --author ravi

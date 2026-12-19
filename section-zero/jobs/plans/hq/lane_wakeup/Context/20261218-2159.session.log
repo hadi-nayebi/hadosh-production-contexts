@@ -1,0 +1,9 @@
+session_id: ctx2159-1797649234-worker
+22:00:50 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2159 --side ravi --claim
+22:01:24 step 1 EXIT 3 NONE claimable resp-debt debt=6 oldest 20261216-0944
+22:01:24 DECIDE picked none minimal, no SUBMITTED/IN_REVIEW locally so no owed reviews
+22:01:56 step 2 RUN census lifecycle grep plans/job_instances
+22:01:56 step 2 EXIT 0 DONE791 INVALIDATED242 HELD40 REJECTED34 CANCELLED27 KILLED21 CLAIMABLE0 SUBMITTED0 IN_REVIEW0 PENDING0
+22:01:56 step 3 RUN asks seen/open/lens truth; add MINT ask
+22:01:56 step 3 EXIT 0 A-1069 added, duplicates existing A-1060 mint fault
+DECIDE picked-none minimal TLDR, actions route A-1060/A-852/A-1069-duplicate
