@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "SWEEP-0622",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-0620__testb__0620.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
