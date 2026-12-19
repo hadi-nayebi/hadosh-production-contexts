@@ -21,6 +21,8 @@ Usage:
 
 Exit: 0 ok · 1 refusal/finding · 2 usage/unreadable.
 """
+import datetime
+import fcntl
 import hashlib
 import json
 import os
@@ -30,9 +32,30 @@ import tempfile
 
 FIELDS = {"unit", "version", "pdf_path", "pdf_sha256", "head", "score",
           "scorer", "date", "review_file"}
-SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
-HEAD_RE = re.compile(r"^[0-9a-f]{7,40}$")
-DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+# fullmatch everywhere: re "$" also matches before a trailing newline,
+# so "a"*64+"\n" passed as a sha (planted 2026-12-19). ASCII digits
+# only: \d also matches e.g. Arabic-Indic digits in a date.
+SHA256_RE = re.compile(r"[0-9a-f]{64}")
+HEAD_RE = re.compile(r"[0-9a-f]{7,40}")
+DATE_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+
+
+def _no_dup_keys(pairs):
+    obj = {}
+    for k, v in pairs:
+        if k in obj:
+            raise ValueError("duplicate JSON key: %r" % k)
+        obj[k] = v
+    return obj
+
+
+def _strict_loads(text):
+    # Duplicate keys: last-wins hid a duplicate pdf_sha256 behind a
+    # second key (planted). NaN/Infinity are not strict JSON either.
+    def reject(name):
+        raise ValueError("non-strict JSON constant: %s" % name)
+    return json.loads(text, object_pairs_hook=_no_dup_keys,
+                      parse_constant=reject)
 
 
 def row_errors(row):
@@ -47,20 +70,32 @@ def row_errors(row):
     if extra:
         errs.append("unknown fields: %s" % ",".join(sorted(extra)))
     sha = row.get("pdf_sha256")
-    if not isinstance(sha, str) or not SHA256_RE.match(sha):
+    if not isinstance(sha, str) or not SHA256_RE.fullmatch(sha):
         errs.append("pdf_sha256 is not full 64-hex (prefix-only refused): %r" % (sha,))
     head = row.get("head")
-    if not isinstance(head, str) or not HEAD_RE.match(head):
+    if not isinstance(head, str) or not HEAD_RE.fullmatch(head):
         errs.append("head is not a git sha: %r" % (head,))
     score = row.get("score")
     if not isinstance(score, int) or isinstance(score, bool) or not 0 <= score <= 100:
         errs.append("score is not an int in 0..100: %r" % (score,))
     date = row.get("date")
-    if not isinstance(date, str) or not DATE_RE.match(date):
+    if not isinstance(date, str) or not DATE_RE.fullmatch(date):
         errs.append("date is not YYYY-MM-DD: %r" % (date,))
+    else:
+        try:
+            datetime.date.fromisoformat(date)
+        except ValueError:
+            errs.append("date is not a real calendar date: %r" % (date,))
     for f in ("unit", "version", "pdf_path", "scorer", "review_file"):
         if not isinstance(row.get(f), str) or not row[f].strip():
             errs.append("%s is not a non-empty string: %r" % (f, row.get(f)))
+    pdf_path = row.get("pdf_path")
+    if isinstance(pdf_path, str) and pdf_path.strip():
+        # Repo-relative per the r-2406 row shape: an absolute path or a
+        # ".." component escapes --root (os.path.join drops root for
+        # absolute paths; planted both, exit 0 before).
+        if os.path.isabs(pdf_path) or ".." in pdf_path.replace("\\", "/").split("/"):
+            errs.append("pdf_path is not repo-relative: %r" % (pdf_path,))
     if "grandfathered" in row and row["grandfathered"] is not True:
         errs.append("grandfathered, when present, must be true")
     return errs
@@ -76,13 +111,20 @@ def load_ledger(path):
                 errs.append("line %d: blank line" % lineno)
                 continue
             try:
-                obj = json.loads(line)
+                obj = _strict_loads(line)
             except ValueError as e:
                 errs.append("line %d: invalid JSON (%s)" % (lineno, e))
                 continue
             if isinstance(obj, dict) and obj.get("header") is True:
                 if lineno != 1:
                     errs.append("line %d: header row only allowed at line 1" % lineno)
+                # A header carrying scored-row fields hides that row from
+                # the same-sha gate (planted: header+pdf_sha256, then the
+                # same sha appended clean). Notes stay allowed.
+                hidden = FIELDS & set(obj)
+                if hidden:
+                    errs.append("line %d: header row carries scored-row "
+                                "fields: %s" % (lineno, ",".join(sorted(hidden))))
                 continue
             rows.append((lineno, obj))
     return rows, errs
@@ -95,7 +137,7 @@ def check_ledger(path, root=None):
         for e in row_errors(row):
             errs.append("line %d: %s" % (lineno, e))
         sha = row.get("pdf_sha256") if isinstance(row, dict) else None
-        if isinstance(sha, str) and SHA256_RE.match(sha):
+        if isinstance(sha, str) and SHA256_RE.fullmatch(sha):
             if sha in seen:
                 errs.append("line %d: duplicate pdf_sha256 %s (first at line %d) "
                             "— same-sha refusal" % (lineno, sha, seen[sha]))
@@ -103,7 +145,13 @@ def check_ledger(path, root=None):
                 seen[sha] = lineno
             if root:
                 pdf = os.path.join(root, row.get("pdf_path", ""))
-                if not os.path.isfile(pdf):
+                # Symlink inside root pointing out hashes outside bytes
+                # as if repo bytes (planted, exit 0 before).
+                if os.path.commonpath([os.path.realpath(root),
+                                        os.path.realpath(pdf)]) != os.path.realpath(root):
+                    errs.append("line %d: pdf_path escapes root: %s"
+                                % (lineno, row.get("pdf_path")))
+                elif not os.path.isfile(pdf):
                     errs.append("line %d: pdf_path not found under root: %s"
                                 % (lineno, row.get("pdf_path")))
                 else:
@@ -122,21 +170,61 @@ def append_row(path, row):
     errs = ["new row: %s" % e for e in row_errors(row)]
     if errs:
         return errs
-    if os.path.exists(path):
-        rows, load_errs = load_ledger(path)
+    # Hold an exclusive lock across read-check-append: the unlocked
+    # shape is a TOCTOU race where two same-sha appends both pass the
+    # check before either writes (planted with a delayed writer).
+    with open(path, "a+", encoding="utf-8") as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        fh.seek(0)
+        rows, load_errs = [], []
+        for lineno, line in enumerate(fh, 1):
+            line = line.strip()
+            if not line:
+                load_errs.append("line %d: blank line" % lineno)
+                continue
+            try:
+                obj = _strict_loads(line)
+            except ValueError as e:
+                load_errs.append("line %d: invalid JSON (%s)" % (lineno, e))
+                continue
+            if isinstance(obj, dict) and obj.get("header") is True:
+                if lineno != 1 or FIELDS & set(obj):
+                    load_errs.append("line %d: bad header row" % lineno)
+                continue
+            rows.append((lineno, obj))
         if load_errs:
             return ["ledger unreadable: %s" % e for e in load_errs]
+        # Existing rows must themselves be valid: appending onto a
+        # ledger whose rows are schema-invalid (uppercase/whitespace/
+        # prefix sha, score 999, internal duplicates) previously
+        # passed exit 0 and laundered the bad ledger (planted).
+        seen = {}
         for lineno, existing in rows:
-            if isinstance(existing, dict) and \
-                    existing.get("pdf_sha256") == row["pdf_sha256"]:
-                return ["same-sha refusal: pdf_sha256 %s already in ledger "
-                        "at line %d (%s %s scored %s by %s); identical bytes "
-                        "are not blind-scored twice"
-                        % (row["pdf_sha256"], lineno, existing.get("unit"),
-                           existing.get("version"), existing.get("score"),
-                           existing.get("scorer"))]
-    with open(path, "a", encoding="utf-8") as fh:
+            for e in row_errors(existing):
+                load_errs.append("line %d: %s" % (lineno, e))
+            esha = existing.get("pdf_sha256") if isinstance(existing, dict) else None
+            if isinstance(esha, str):
+                # Normalized comparison: case/whitespace variants of the
+                # same sha are the same bytes, not a new score.
+                norm = esha.strip().lower()
+                if norm in seen:
+                    load_errs.append("line %d: duplicate pdf_sha256 "
+                                     "(first at line %d)" % (lineno, seen[norm]))
+                seen.setdefault(norm, lineno)
+                if norm == row["pdf_sha256"]:
+                    return ["same-sha refusal: pdf_sha256 %s already in ledger "
+                            "at line %d (%s %s scored %s by %s); identical bytes "
+                            "are not blind-scored twice"
+                            % (row["pdf_sha256"], lineno, existing.get("unit"),
+                               existing.get("version"), existing.get("score"),
+                               existing.get("scorer"))]
+        if load_errs:
+            return ["ledger invalid, refusing to append: %s" % e
+                    for e in load_errs]
+        fh.seek(0, os.SEEK_END)
         fh.write(json.dumps(row, sort_keys=True) + "\n")
+        fh.flush()
+        os.fsync(fh.fileno())
     return []
 
 
@@ -211,6 +299,64 @@ def _selftest():
             return not errs, "errs=%s" % errs
         run("matching bytes under --root passes", byte_match)
 
+        # Plants 2026-12-19 (all exit 0 before the fix).
+        def newline_sha():
+            errs = append_row(ledger, dict(base, pdf_sha256="b" * 64 + "\n"))
+            return bool(errs), "errs=%s" % errs
+        run("planted sha trailing newline refuses", newline_sha)
+
+        def bad_date():
+            errs = append_row(ledger, dict(base, pdf_sha256="b" * 64,
+                                           date="2026-02-30"))
+            return bool(errs), "errs=%s" % errs
+        run("planted impossible calendar date refuses", bad_date)
+
+        def header_hides_row():
+            bad = os.path.join(td, "hdr.jsonl")
+            with open(bad, "w", encoding="utf-8") as fh:
+                fh.write(json.dumps(dict(base, header=True)) + "\n")
+            errs = check_ledger(bad)
+            dup = append_row(bad, dict(base, version="v100"))
+            return bool(errs) and bool(dup), "errs=%s dup=%s" % (errs, dup)
+        run("planted header hiding scored row refuses", header_hides_row)
+
+        def append_onto_invalid():
+            bad = os.path.join(td, "inv.jsonl")
+            with open(bad, "w", encoding="utf-8") as fh:
+                fh.write(json.dumps(dict(base, pdf_sha256="A" * 64)) + "\n")
+            errs = append_row(bad, dict(base, unit="unit-07"))
+            return bool(errs), "errs=%s" % errs
+        run("planted append onto uppercase-sha ledger refuses",
+            append_onto_invalid)
+
+        def dup_keys_hide():
+            bad = os.path.join(td, "dk.jsonl")
+            with open(bad, "w", encoding="utf-8") as fh:
+                fh.write(json.dumps(base) + "\n")
+                fh.write('{"unit":"unit-07","version":"v1","pdf_path":"x.pdf",'
+                         '"pdf_sha256":"' + "a" * 64 + '","pdf_sha256":"'
+                         + "b" * 64 + '","head":"abc1234","score":1,'
+                         '"scorer":"x","date":"2026-12-19",'
+                         '"review_file":"r.md"}\n')
+            return bool(check_ledger(bad)), "errs=%s" % check_ledger(bad)
+        run("planted duplicate JSON keys hiding dup sha refuses",
+            dup_keys_hide)
+
+        def root_escape():
+            root = os.path.join(td, "root3")
+            os.makedirs(root)
+            outside = os.path.join(td, "outside.pdf")
+            with open(outside, "wb") as fh:
+                fh.write(b"outside")
+            row = dict(base, pdf_path="../outside.pdf",
+                       pdf_sha256=hashlib.sha256(b"outside").hexdigest())
+            led = os.path.join(td, "esc.jsonl")
+            with open(led, "w", encoding="utf-8") as fh:
+                fh.write(json.dumps(row) + "\n")
+            errs = check_ledger(led, root=root)
+            return bool(errs), "errs=%s" % errs
+        run("planted --root dotdot escape refuses", root_escape)
+
     failed = 0
     for name, ok, detail in cases:
         print("%s %s (%s)" % ("PASS" if ok else "FAIL", name, detail))
@@ -242,11 +388,15 @@ def main(argv):
         return 1 if errs else 0
     if len(argv) == 3 and argv[0] == "append":
         try:
-            row = json.loads(argv[2])
+            row = _strict_loads(argv[2])
         except ValueError as e:
             print("row is not JSON: %s" % e, file=sys.stderr)
             return 2
-        errs = append_row(argv[1], row)
+        try:
+            errs = append_row(argv[1], row)
+        except OSError as e:
+            print("unwritable: %s" % e, file=sys.stderr)
+            return 2
         for e in errs:
             print("REFUSE %s" % e)
         if not errs:

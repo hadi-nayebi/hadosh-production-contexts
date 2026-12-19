@@ -221,6 +221,26 @@ def check(plans, lo, hi):
                              "check": "H7 beat-in-both-units", "value": dup,
                              "expected": "beat ids unique across neighbouring units"})
         oa, ob = seam_owners(a, beat), seam_owners(b, beat)
+        # seam_owner entry shape (planted 2026-12-19, exit 0 before):
+        # extra keys, junk entries mixed with a good one, and entries
+        # missing beat/owner all passed silently. Shape is checked for
+        # every entry; owner validity stays seam-scoped (other seams'
+        # entries legitimately live in the same file).
+        def _so_bad(u):
+            visual = u.get("visual") if isinstance(u, dict) else None
+            if not isinstance(visual, dict) or "seam_owner" not in visual:
+                return False
+            so = visual["seam_owner"]
+            return (not isinstance(so, list) or any(
+                not isinstance(e, dict)
+                or set(e) - {"beat", "owner"}
+                or not isinstance(e.get("beat"), str) or not e["beat"].strip()
+                or "owner" not in e for e in so))
+        if _so_bad(a) or _so_bad(b):
+            findings.append({"seam": seam, "beat": beat,
+                             "check": "H6 seam-owner-invalid",
+                             "value": "seam_owner entry shape malformed",
+                             "expected": "list of {beat, owner} entries only"})
         base = {"seam": seam, "beat": beat}
         if not oa and not ob:
             findings.append({**base, "check": "H1 seam-no-owner",
@@ -271,6 +291,15 @@ def check(plans, lo, hi):
                         or set(x) - {"node", "state", "direction",
                                      "colour", "tag"}
                         or "state" not in x or _stub(x["state"])
+                        # Allowed keys present-but-stub/placeholder
+                        # (direction: null, tag: "TBD") agreed on both
+                        # sides passed as a real carry (planted
+                        # 2026-12-19); type stays free (no ruling),
+                        # emptiness does not.
+                        or any(k in x and (_stub(x[k]) or (
+                            isinstance(x[k], str)
+                            and x[k].strip().casefold() in _PLACEHOLDER))
+                            for k in ("direction", "colour", "tag"))
                         or (isinstance(x.get("state"), str)
                             and x["state"].strip().casefold() in _PLACEHOLDER))
             def _keyed(c):
@@ -583,6 +612,20 @@ def selftest():
             [{"node": "tray", "state": "lit", "direction": "down"}]})
     run("planted H4 carry direction contradiction (r-2406)",
         carry_direction_contradiction, ["H4"])
+
+    # Extra-key gate plants 2026-12-19 (exit 0 before the fix).
+    run("planted H6 seam_owner entry extra key",
+        lambda r: (_write_unit(r, 1, ["B009"], {"carry_out": carry, "seam_owner": [{"beat": "B009", "owner": "unit-01", "weight": 3}]}),
+                   _write_unit(r, 2, ["B010"], {"carry_in": carry, "seam_owner": [{"beat": "B009", "owner": "unit-01", "weight": 3}]})),
+        ["H6"])
+    run("planted H6 seam_owner junk mixed with good",
+        lambda r: (_write_unit(r, 1, ["B009"], {"carry_out": carry, "seam_owner": ["junk", {"beat": "B009", "owner": "unit-01"}]}),
+                   _write_unit(r, 2, ["B010"], {"carry_in": carry, "seam_owner": [{"beat": "B009", "owner": "unit-01"}]})),
+        ["H6"])
+    run("planted H4 carry direction stub null",
+        _r16([{"node": "tray", "state": "lit", "direction": None}]), ["H4"])
+    run("planted H4 carry tag placeholder TBD",
+        _r16([{"node": "tray", "state": "lit", "tag": "TBD"}]), ["H4"])
 
     failed = 0
     for name, ok, got, want in cases:
