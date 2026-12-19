@@ -1,0 +1,6 @@
+session_id: worker-execute-20261218-2216-a509526
+RUN read execute-20261218-2213 WAKEUP+manifest+fetch.py+session.log exit 0
+RUN python3 fetch.py (rate/head/compare/tree/sync-set/types/REG13/r-2359) exit 0 head a5095263c1c7 quota 4728/5000 changed 20 files 0 job_instances
+RUN grep REG13 lifecycle/side/claimed_by + cat r-2359 exit 0 DONE noema Forward-2118; r-2359 dashboard stale, board U6-U8+review, coverage format question
+DECIDE picked none: no CLAIMABLE side:noema builder instance; changed files are r-2359 + Ravi lane_wakeup/team/manifesto only
+DECIDE batcher rule: prepare locally only, commit queued TLDR-2216 for main batcher, no remote write, no approval card

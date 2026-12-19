@@ -1,0 +1,12 @@
+session_id: Reviews-2208
+sync.py exit 0 head e712037f42949bfbbf60d8e57a584c5903b001ff core-remaining 4759 todo 8 fetched diff-first syncset-local 7539/18697 exact-files present
+audit.py exit 0 instances 1160 CLAIMABLE=0 SUBMITTED/IN_REVIEW=0 PENDING=1 INVALIDATED=242
+lane_wake.py --lane Reviews --worker Reviews-2208 --side noema --top 5 exit 3 NONE claimable resp-debt=23
+mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S1P1-ravi-REG12 exit 0 C54x2 standards/composition pins 40-hex git oid vs sha256 compare
+sha256sum STANDARDS.draft.json f7d81770 P1.txt a2e3b609 — pins verified wrong form/value, C54 real
+diff lifecycle prepared-2158 UNIT-PDF-U10-ravi-R5 PENDING vs head INVALIDATED — stale, must not land
+DECIDE no claim: CLAIMABLE=0, sole PENDING side:ravi orphan, picker offered no critique
+DECIDE 2158 prepared instance stale after invalidation; flag drop to main batcher
+DECIDE REG12 C54 real, lead/minter invalidate-or-fix, lane does not farm or hand-edit
+SKIP push/commit remote: batcher rule, prepared locally for main
+BLOCKED none

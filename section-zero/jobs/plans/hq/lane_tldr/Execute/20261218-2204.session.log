@@ -1,0 +1,6 @@
+session_id: worker-execute-20261218-2204-9e16c78a
+RUN fetch.py compare 9e16c78a1094...head exit 0 (head unchanged, 0 changed, quota 4779/5000, entries 53527)
+RUN grep lifecycle/side/claimed_by REG13-R exit 0 (DONE, side noema, claimed_by Forward-2118)
+RUN verify tree/lanes exit 0 (job_instance_md 1155, sync-set 5/5, types v12/v16, Execute builder max_claimed 1, resp-debt 75 tail 2137)
+DECIDE picked none: head identical to 2201 check, no new mint, prior candidate DONE; U1-U5 review has no minted lane instance
+DECIDE prepare locally only, commit queued TLDR-2204 for main batcher; no remote write, no approval card

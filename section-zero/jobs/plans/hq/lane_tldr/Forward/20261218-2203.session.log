@@ -1,0 +1,5 @@
+session_id: fwd2203-20261218-picked-none-drained
+RUN sync.py exit 0 quota 4780/5000 head 9e16c78a1094f5235453ca50166e2ac5d581451f compare vs 2200 head 3fa31ff40f78 ahead 1, 4 files, 0 job_instances; tree 53527 truncated False sync-set present; types fresh OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes Forward builder max_claimed 1; Forward wakes 270 unclosed 80 newest landed 2133; queued 2136-2200 not landed; inbox newest r-2357 / n-3040 unchanged
+DECIDE picked none: no noema CLAIMABLE (diff 0 job_instances over 2200 zero census), builders stopped per Hadi 21:37; no claim-commit owed, nothing minted (leads mint, lane picks)
+DECIDE batcher rule: prepare locally only, commit queued TLDR-2203 for main-batcher; no remote write, no approval card
+BLOCKED 0 UNCLEAR 0 SKIP 0

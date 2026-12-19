@@ -1,0 +1,6 @@
+session_id: worker-execute-20261218-2219-12271587
+RUN fetch.py quota 4709/5000 head 1227158709e8 compare a5095263c1c7 ahead2 files32 exit 0
+RUN tree census sync-set 5/5 execute_tail ends 2137 resp_debt 75 exit 0
+RUN types OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes Execute=builder; REG13-R DONE claimed_by Forward-2118 exit 0
+DECIDE picked none: 0 job_instances changed, no CLAIMABLE side:noema builder instance
+DECIDE queue TLDR-2219 locally for main batcher per batcher rule, no remote write

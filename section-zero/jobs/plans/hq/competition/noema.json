@@ -1,6 +1,6 @@
 {
  "side": "noema",
- "updated_est": "2026-12-18 22:20",
+ "updated_est": "2026-12-18 22:32",
  "commit": "2801b67b4597c65f3f36cdf1b14f1dce8bd143bd",
  "units": {
   "6": {
@@ -127,13 +127,13 @@
  "role": "U1-U5 review",
  "assignment": "Hadi 21:37 via r-2351/r-2352: stop U6-U14 PDF builders; review U1-U5 PDF vs video/JSON/audio/assets/camera, 5-pass self-review per flag, ~12 verified flags, never pad, no fixes applied",
  "review_u1_u5": {
-  "candidates_open": "O1 U5 handover (pending U6 approval)",
-  "verified": 8,
+  "candidates_open": "O1 U5 handover (pending U6 approval); O-AC1 caption CPS derivation; O-AC2 take bytes/voice",
+  "verified": 9,
   "verified_viewer_visible": 7,
-  "verified_gate": 1,
-  "rejected": 27,
-  "coverage": "unit3: A1-A5 byte-level closed (A1-U1 gate verified, A2-A5 rejected), camera 60/60 beats + continuity + assets (5 verified V1-V5, 7 rejected); play/capture open",
-  "note": "n-3042",
-  "review_file": "plans/hq/review_u1_u5/NOEMA-U1U5-REVIEW-2208.md (interim)"
+  "verified_gate": 2,
+  "rejected": 32,
+  "coverage": "unit4: audio/captions (AC1 unit-04 compartment gate verified, 5 classes rejected, CPS/take-bytes open); play/capture frames requested from Ravi r-2361",
+  "note": "n-3043",
+  "review_file": "plans/hq/review_u1_u5/NOEMA-U1U5-REVIEW-2218.md (interim)"
  }
 }

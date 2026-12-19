@@ -1,0 +1,7 @@
+session_id: fwd2221-20261218-picked-none-drained
+RUN sync.py (diff-first targeted fetch, prev head 4a2e92da3cda) exit 0 — quota 4700/5000, head eeb1361186a247a32eff66ddf90b0a3ac912ae4a, 3 commits / 24 files diff, zero job_instances files, sync set all present
+RUN read OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v16 + lanes.noema.yaml (Forward builder max_claimed 1) + previous landed Forward 2133 + queued 2218 + n-3042 exit 0
+DECIDE picked none: lane drained, builders stopped per r-2351/n-3039, r-2358 both sides drained ready 0/0 no new minting; zero instance diff since 2206 census 0 CLAIMABLE; newest inbox r-2359/n-3042, no reopen
+SKIP lane_wake.py picker execution (synced-repo execution-risk; census+diff proof, same decision, no claim owed); SKIP remote push per batcher rule — pair prepared locally, commit queued TLDR-2221 for main-batcher
+DECIDE resp-debt 80 unclosed oldest 20261216-0418-xreview-noema is escalation-only (OPS-LANE-TLDR v12), carried in findings/actions, does not block pick
+RUN OPS-LANE-TLDR v12 deliverable checks 1+2 verbatim on 20261218-2221.md exit 0
