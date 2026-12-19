@@ -1,0 +1,30 @@
+session_id: prod-worker-20261219-1032-7c41a9e2b308
+10:32:44 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py
+10:32:44 step 1 EXIT 0 stamp 20261219-1032, type/lane_wake/asks present
+10:32:50 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+10:32:52 step 2 EXIT 0 fresh head 8494d8bc0b at first fetch
+10:33:01 step 3 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20; cat 20261219-1030.md and 20261219-1030-resp.md
+10:33:01 step 3 EXIT 0 previous wake picked none caught up, resp present, resp-debt 5 carried
+10:33:05 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+10:33:05 step 4 EXIT 0 seen ok, 199 open all REPEATED, lens allocation
+10:33:16 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1032 --side ravi --run-kind production --claim
+10:33:26 step 5 EXIT 0 CLAIMED PDF-SEG-CONTEXT-U10S6-ravi-REG37 kill 15:53:21Z, resp-debt 5 escalation, noema twin skipped side
+10:33:30 step 6 RUN read scratch claims instructions file Production-1032-PDF-SEG-CONTEXT-U10S6-ravi-REG37.md in full
+10:33:30 step 6 EXIT 0 INJECTED history 4 lines 6 files, standards transcript+visual, skill PDF-SEG-CONTEXT@80910dfcd282, type v12
+10:33:40 step 7 RUN sed instance front matter; cat segments.json; cat unit-10 TRANSCRIPT_LOCKED.md
+10:33:40 step 7 EXIT 0 S6 index6 prev S5 P23-P25 B088.6/B088.7/B094.1, claimed_by Production-1032, run_kind test REG37
+10:33:50 step 8 RUN grep history files REG36 pair, TestB 1010/1021+resp, _later/PDF-SEG-CONTEXT.md; cat REG36 context_pack.md
+10:33:50 step 8 EXIT 0 REG36 both DONE, pack shape one Purpose whole standards; _later claim-embellishment/subset lessons noted
+10:34:00 step 9 RUN git fetch muse/sz-jobs; git log -1 --format=%H FETCH_HEAD; git ls-tree FETCH_HEAD -- three source paths; git hash-object three sources
+10:34:00 step 9 EXIT 0 head 3b85edac4a0bee0dee5f49d41e4f135c45efc163, blobs match pins segments 18763a19 transcript 42c28f33 standards 02ed877b, dependency and prev PROD DONE
+10:34:15 step 10 RUN write context_pack.md and submit.md for REG37
+10:34:15 step 10 EXIT 0 pack 3302 bytes, submit record written
+10:34:20 step 11 RUN python3 plans/core/jobs/pdf_checks.py context <pack> --unit unit-10 --segment S6 --segment-index 6 --prev-segment S5 --standards-ids "T1..V45" --root . && Purpose count = 1
+10:34:24 step 11 EXIT 0 PASS
+10:34:24 step 12 RUN python3 plans/core/jobs/container_checks.py note <submit.md> --instance PDF-SEG-CONTEXT-U10S6-ravi-REG37 --keys result
+10:34:24 step 12 EXIT 0 note PASS
+10:35:04 step 13 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U10S6-ravi-REG37 --output <context_pack.md> --by Production-1032
+10:35:04 step 13 EXIT 0 SUBMITTED done_at 2026-12-19T15:35:04Z own 1.7, ENG-COMMIT QUEUED ENG-seal-10350403
+10:35:14 DECIDE picker gave run_kind test REG37 on production lane; take what it gives per body step 1, flag as finding A-135 already open, do not review own output
+10:35:14 step 14 RUN write TLDR 20261219-1032.md and this session log; jobcommit TLDR-P1032
+10:35:14 step 14 EXIT 0 pending jobcommit result recorded in TLDR commit line as queued TLDR-P1032
