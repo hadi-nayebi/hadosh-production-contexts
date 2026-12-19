@@ -8530,3 +8530,4 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T14:06:25Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T14:06:44Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-19T14:06:44Z"}
+{"ev": "add", "id": "A-1339", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint next Context/ravi claimable work beyond REG31: Context 0905 picker exit 4 NONE claimable, ravi REG31 IN_REVIEW awaiting noema cross-review, ravi REG32 now DONE, noema REG31+REG32 DONE, no own-side/cross-review/pass2 owed by ravi Context", "evidence": "Context 0905 lane_wake exit4 SKIPPED ravi REG31 own-side only, census ravi REG31 IN_REVIEW REG32 DONE noema DONE x2, fresh fetch c4dea290b9, prev 0856 resp present", "concept": "C149", "ts": "2026-12-19T14:07:01Z"}

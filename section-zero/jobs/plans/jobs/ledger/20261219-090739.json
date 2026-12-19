@@ -1,0 +1,138 @@
+[
+ {
+  "job_id": "TLDR-B0901",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-0901.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0901 picked none exit4",
+  "enqueued_at": 1797689026.5846417
+ },
+ {
+  "job_id": "TLDR-P0902",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0902.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0902 wakeup picked none caught up",
+  "enqueued_at": 1797689061.7424524
+ },
+ {
+  "job_id": "TLDR-0902",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0901-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0901 accept",
+  "enqueued_at": 1797689079.5301282
+ },
+ {
+  "job_id": "MANIFESTO-0900",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "manifesto/20261219-09.md"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "manifesto 09:00 streams mint9 drained xrev breach A-1337",
+  "enqueued_at": 1797689139.26344
+ },
+ {
+  "job_id": "TLDR-0856",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0856-resp.md",
+   "hq/lane_wakeup/Context/20261219-0856-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0856",
+  "enqueued_at": 1797689167.1730337
+ },
+ {
+  "job_id": "TLDR-B0904",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0904.md",
+   "hq/lane_wakeup/TestB/20261219-0904.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0904 picked none exit4",
+  "enqueued_at": 1797689185.6629658
+ },
+ {
+  "job_id": "TLDR-0905",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0904-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0904-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0904 accept",
+  "enqueued_at": 1797689215.5449338
+ },
+ {
+  "job_id": "SWEEP-0907",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0902-resp.md",
+   "hq/team_ravi/production-20261219-0904__production__0904.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
