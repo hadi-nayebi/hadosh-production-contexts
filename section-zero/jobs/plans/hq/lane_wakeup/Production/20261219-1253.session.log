@@ -1,0 +1,14 @@
+session_id: prod-20261219-1253-worker-a1
+12:53:40 step 1 RUN git fetch + read prev 1249 pair + asks seen/open/lens
+12:53:57 step 1 EXIT 0 fetch ok prev 1249 pair read, 1251 concurrent wake done
+12:53:57 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1253 --side ravi --run-kind production --claim
+12:54:12 step 2 EXIT 4 NONE claimable, REG43/44-noema side-skipped, resp-debt 5
+12:54:12 step 3 RUN census production lifecycles + SUBMITTED/IN_REVIEW lists
+12:54:12 step 3 EXIT 0 census done
+12:54:31 step 4 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+12:54:47 step 4 EXIT 0 asks seen/open 208 lens communication
+12:54:47 DECIDE picked none exit4 caught up, no new ask A-1424 covers REG43/44-noema, lens communication resp-debt
+12:54:54 step 5 RUN write TLDR 20261219-1253.md + bound-line check
+12:54:54 step 5 EXIT 0 bound lines once each
+12:54:54 step 6 RUN python3 plans/context/jobcommit.py TLDR-P1253 "Production wakeup 1253 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-1253.md plans/hq/lane_wakeup/Production/20261219-1253.session.log plans/hq/asks.jsonl --author ravi
+12:54:54 step 6 EXIT 0 jobcommit queued TLDR-P1253

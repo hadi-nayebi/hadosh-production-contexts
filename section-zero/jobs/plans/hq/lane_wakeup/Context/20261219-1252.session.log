@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261219-1252-a17e8468
+12:52:55 step 1 RUN git fetch fresh muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 1250 pair
+12:52:59 step 1 EXIT 0 fresh head fetched, prev pair read
+12:52:59 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+12:53:00 step 2 EXIT 0 asks checked
+12:53:11 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1252 --side ravi --claim
+12:53:16 step 3 EXIT 0 lane_wake output in scratch ctx1252-lane.txt
+12:53:42 DECIDE lane_wake exit 0 REVIEW pick noema REG42 cross-review fallback; worker reruns checks + samples 5 claims, never stamps (agent stamps)
+12:53:42 step 4 RUN deliverable checks verbatim for PDF-SEG-CONTEXT-U7S3-noema-REG42 + transcript/segments grep + census
+12:54:55 step 4 EXIT 0 checks 2/2 exit 0, sampled 5 claims wrong-count 0/5, REG42 found DONE 12:53:50 stamped during wake
+12:54:55 step 5 RUN write TLDR 20261219-1252.md and jobcommit TLDR-1252
+12:54:55 step 5 EXIT 0 TLDR written, jobcommit next
