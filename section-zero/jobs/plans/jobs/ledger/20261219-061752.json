@@ -1,0 +1,135 @@
+[
+ {
+  "job_id": "TLDR-B0522",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0522 picked none critique fallback flagged",
+  "enqueued_at": 1797675895.0504084
+ },
+ {
+  "job_id": "TLDR-0556",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context critique fallback REG19 pass3 flagged",
+  "enqueued_at": 1797677862.871828
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U13S4-ravi-REG25",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U13S4-ravi-REG25.md"
+  ],
+  "deletes": [],
+  "lines_added": 168,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U13S4-ravi-REG25",
+  "enqueued_at": 1797679017.247651
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U13S4-noema-REG25",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U13S4-noema-REG25.md"
+  ],
+  "deletes": [],
+  "lines_added": 170,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U13S4-noema-REG25",
+  "enqueued_at": 1797679021.5785334
+ },
+ {
+  "job_id": "RD-TestB-11170823",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U13S3-ravi-REG22.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 1 (REVFALLBACK-0034)",
+  "enqueued_at": 1797679029.3395996
+ },
+ {
+  "job_id": "TLDR-0614m",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U13S4-noema-REG25.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S4-ravi-REG25.md",
+   "job_types/_claims/locks/PDF-SEG-CONTEXT.fix.v12.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint REG25 U13S4 SEG-CONTEXT pair p1 clean PENDING pass2 owed noema",
+  "enqueued_at": 1797679048.9504125
+ },
+ {
+  "job_id": "TLDR-P0617",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0617.md",
+   "hq/lane_wakeup/Production/20261219-0617.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production 0617 wakeup picked none caught up",
+  "enqueued_at": 1797679065.2545798
+ },
+ {
+  "job_id": "SWEEP-0617",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0614-resp.md",
+   "hq/team_ravi/context-20261219-0615__context__0615.md",
+   "hq/team_ravi/production-20261219-0615__production__0615.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 56,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

@@ -1,0 +1,10 @@
+session_id: prod-worker-20261219-0617-c3
+06:17:14 step 1 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+06:17:14 step 1 EXIT 0 open 195 repeated, lens growth
+06:17:20 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs; rev-parse FETCH_HEAD
+06:17:26 step 2 EXIT 0 FETCH_HEAD d70f9a687360
+06:17:26 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0617 --side ravi --run-kind production --claim
+06:17:27 step 3 EXIT 3 NONE claimable, resp-debt 4 oldest 20261218-0110
+06:18:00 step 4 RUN census job_instances production + REG2* SUBMITTED/IN_REVIEW scan
+06:18:00 step 4 EXIT 0 production DONE267 HELD37 CLAIMABLE0 SUBMITTED0 total325; noema REG23 DONE, REG24 noema SUBMITTED ravi IN_REVIEW
+06:18:10 DECIDE picked none caught up, not mint fault; no ravi xrev owed until noema REG24 own-side stamp
