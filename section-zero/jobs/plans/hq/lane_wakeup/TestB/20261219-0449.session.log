@@ -1,0 +1,20 @@
+session_id: testb-worker-20261219-0449-146310
+04:49:52 step 1 RUN git fetch repo muse/sz-jobs
+04:49:55 step 1 EXIT 128 fetch done
+04:49:55 step 2 RUN read OPS-LANE-WAKEUP.md
+04:49:55 step 2 EXIT 0 type file present
+04:49:58 step 3 RUN git fetch retry repo
+04:50:01 step 3 EXIT 0 fetch retry
+04:50:09 step 4 RUN python3 plans/hq/asks.py seen/open/lens sz-testb-lane-tldr
+04:50:09 step 4 EXIT 0 open asks listed, lens production
+04:50:09 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0449 --side ravi --claim
+04:50:22 step 5 EXIT 4 lane_wake result in scratch
+04:50:26 step 6 RUN queue census + fresh head
+04:50:27 step 6 EXIT 0 census done
+04:50:34 step 7 RUN asks.py add MINT picked-none 0449
+04:50:34 step 7 EXIT 0 ask added
+04:50:44 DECIDE picked none exit4, mint fault, no eligible review/xrev/pass2 for TestB
+04:50:44 step 8 RUN write TLDR 20261219-0449.md
+04:50:44 step 8 EXIT 0 TLDR written
+04:50:44 step 9 RUN jobcommit TLDR-B0449
+04:50:50 step 9 EXIT 0 jobcommit TLDR-B0449 queued

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T09:24:01Z",
+ "generated": "2026-12-19T09:50:52Z",
  "summary": {
   "PDF-SEGMENT": {
    "owed": 9,
@@ -92,6 +92,16 @@
    "dups": 0,
    "prod_by_side": {}
   },
+  "OPS-LANE-WAKEUP": {
+   "owed": 0,
+   "owed_rule": false,
+   "minted": 0,
+   "done": 0,
+   "gaps": 0,
+   "held_gaps": 0,
+   "dups": 0,
+   "prod_by_side": {}
+  },
   "PDF-FRESH-CHECK": {
    "owed": 9,
    "owed_rule": true,
@@ -103,6 +113,16 @@
    "prod_by_side": {}
   },
   "PDF-LEGIBILITY": {
+   "owed": 0,
+   "owed_rule": false,
+   "minted": 0,
+   "done": 0,
+   "gaps": 0,
+   "held_gaps": 0,
+   "dups": 0,
+   "prod_by_side": {}
+  },
+  "PDF-RAISE10": {
    "owed": 0,
    "owed_rule": false,
    "minted": 0,
@@ -2786,6 +2806,18 @@
      "side": "noema",
      "run_kind": "test",
      "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U8-ravi-R40",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "PENDING"
+    },
+    {
+     "id": "PDF-FRESH-CHECK-U8-noema-R40",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "PENDING"
     }
    ],
    "minted": true,
@@ -4930,6 +4962,12 @@
      "side": "ravi",
      "run_kind": "production",
      "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U11S2-ravi-REG19",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "PENDING"
     }
    ],
    "minted": true,
@@ -8248,7 +8286,7 @@
   }
  ],
  "notes": [
-  "graduated types (star ledger job_types/_plan_jobs/star_ledger.json, 9 graduated): PDF-SEGMENT, PDF-SEG-CONTEXT, PDF-SEG-DRAFT, PDF-PANEL-IMAGE, PDF-SEG-IMAGE, PDF-ASSEMBLE, ASSET-PLAN, PDF-FRESH-CHECK, PDF-LEGIBILITY",
+  "graduated types (star ledger job_types/_plan_jobs/star_ledger.json, 11 graduated): PDF-SEGMENT, PDF-SEG-CONTEXT, PDF-SEG-DRAFT, PDF-PANEL-IMAGE, PDF-SEG-IMAGE, PDF-ASSEMBLE, ASSET-PLAN, OPS-LANE-WAKEUP, PDF-FRESH-CHECK, PDF-LEGIBILITY, PDF-RAISE10",
   "unit-06: canonical segmentation plans/job_instances/PDF-SEGMENT-U6-noema/segments.json",
   "unit-07: canonical segmentation plans/job_instances/PDF-SEGMENT-U7-ravi-R4/segments.json",
   "unit-08: canonical segmentation plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json",
@@ -8258,7 +8296,9 @@
   "unit-12: canonical segmentation plans/job_instances/PDF-SEGMENT-U12-ravi-PROD/segments.json",
   "unit-13: canonical segmentation plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json",
   "unit-14: canonical segmentation plans/job_instances/PDF-SEGMENT-U14-ravi-PROD/segments.json",
-  "NO OWED RULE PDF-LEGIBILITY: graduated (star ledger) but coverage.py cannot derive its owed work yet; owed unknown, not zero \u2014 add a rule to CHAIN/compute"
+  "NO OWED RULE OPS-LANE-WAKEUP: graduated (star ledger) but coverage.py cannot derive its owed work yet; owed unknown, not zero \u2014 add a rule to CHAIN/compute",
+  "NO OWED RULE PDF-LEGIBILITY: graduated (star ledger) but coverage.py cannot derive its owed work yet; owed unknown, not zero \u2014 add a rule to CHAIN/compute",
+  "NO OWED RULE PDF-RAISE10: graduated (star ledger) but coverage.py cannot derive its owed work yet; owed unknown, not zero \u2014 add a rule to CHAIN/compute"
  ],
  "graduated": [
   "PDF-SEGMENT",
@@ -8268,10 +8308,12 @@
   "PDF-SEG-IMAGE",
   "PDF-ASSEMBLE",
   "ASSET-PLAN",
+  "OPS-LANE-WAKEUP",
   "PDF-FRESH-CHECK",
-  "PDF-LEGIBILITY"
+  "PDF-LEGIBILITY",
+  "PDF-RAISE10"
  ],
- "graduated_source": "star ledger job_types/_plan_jobs/star_ledger.json, 9 graduated",
+ "graduated_source": "star ledger job_types/_plan_jobs/star_ledger.json, 11 graduated",
  "holds": [
   "PDF-ASSEMBLE",
   "PDF-PANEL-IMAGE",

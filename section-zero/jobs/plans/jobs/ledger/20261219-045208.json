@@ -1,0 +1,111 @@
+[
+ {
+  "job_id": "MINT-PDF-SEG-DRAFT-U11S1-ravi-REG11",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG11.md"
+  ],
+  "deletes": [],
+  "lines_added": 248,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-DRAFT-U11S1-ravi-REG11",
+  "enqueued_at": 1797673840.7224813
+ },
+ {
+  "job_id": "TLDR-B0449",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0449.md",
+   "hq/lane_wakeup/TestB/20261219-0449.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0449 picked none exit4",
+  "enqueued_at": 1797673850.229426
+ },
+ {
+  "job_id": "TLDR-0447p",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/TLDR-0447p.md",
+   "plan/GRADUATED_COVERAGE.md",
+   "plan/HOURLY_RATES.md",
+   "plan/PIPELINE.md",
+   "plan/coverage.json"
+  ],
+  "deletes": [],
+  "lines_added": 103,
+  "lines_removed": 37,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "pipeline+hourly regenerated wake 0447",
+  "enqueued_at": 1797673858.8297389
+ },
+ {
+  "job_id": "ENG-critique-04505884",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG11.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-DRAFT-U11S1-ravi-REG11",
+  "enqueued_at": 1797673859.5363472
+ },
+ {
+  "job_id": "TLDR-0450",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0450.md",
+   "hq/lane_wakeup/Context/20261219-0450.session.log",
+   "hq/lane_wakeup/TestB/20261219-0449-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0449-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 65,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 0449 accept"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0450 picked none critique REG11 flagged",
+  "enqueued_at": 1797673868.626745
+ },
+ {
+  "job_id": "TLDR-0447a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG11.md",
+   "job_types/_claims/locks/PDF-SEG-DRAFT.fix.v19.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint PDF-SEG-DRAFT-U11S1-ravi-REG11 PENDING pass1 flagged pre-fix, standards_file C54 fix, pass2 owed noema",
+  "enqueued_at": 1797673874.0306978
+ }
+]
