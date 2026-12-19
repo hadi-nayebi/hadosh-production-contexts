@@ -776,7 +776,7 @@ def review_files(repo, ref, typ, since):
 
 
 # ---------------------------------------------------------------- ledger
-def build(attempts_by_job, versions_by_job, reviews_by_job, now, load=None, total=TOTAL_JOBS, holds=None):
+def build(attempts_by_job, versions_by_job, reviews_by_job, now, load=None, total=TOTAL_JOBS, holds=None, pinned_head=None):
     holds = [dict(h, matched=False) for h in (holds or [])]
     jobs, all_stars, all_runs = [], [], []
     for num, typ, _ in JOBS:
@@ -874,7 +874,11 @@ def build(attempts_by_job, versions_by_job, reviews_by_job, now, load=None, tota
                      'current_version': cur_v, 'versions_since_last_star': pending_v,
                      'review_files': [(n, t.isoformat()) for n, t in reviews_by_job.get(typ, [])]})
         all_stars += stars; all_runs += atts
-    return {'generated': now.isoformat(), 'jobs': jobs, 'holds': holds,
+    # pinned_head (n-3137/n-3138, REG29 class): the pin_ref sha this run
+    # read, beside generated in JSON and in the md header, so a stale
+    # ledger is distinguishable from a fresh one by head, not just time.
+    return {'generated': now.isoformat(), 'pinned_head': pinned_head,
+            'jobs': jobs, 'holds': holds,
             'totals': totals(jobs, all_stars, all_runs, now, load, total)}
 
 
@@ -982,7 +986,9 @@ def fmt(x, unit=''):
 def render(L):
     T = L['totals']; P = T['projection']
     o = [f"# Star ledger — {STARS_TO_GRADUATE} stars to graduate", '',
-         f"Generated {L['generated']} from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. "
+         f"Generated {L['generated']} from git (`muse/sz-jobs`"
+         + (f" @ `{L['pinned_head']}`" if L.get('pinned_head') else '')
+         + "), by `_plan_jobs/star_ledger.py`. "
          f"Stars {T['stars']} · graduated {T['graduated']}/{T.get('total_jobs', TOTAL_JOBS)} · {T['remaining_stars']} stars to go"
          + (f" · {T['held_rounds']} held (not counted)" if T.get('held_rounds') else '')
          + (f" · {T['divergent_rounds']} divergent (not counted, C145)" if T.get('divergent_rounds') else '') + '.'
@@ -1230,7 +1236,7 @@ def main(argv):
     by, vers, revs = load_git(repo, ref)
     _total, _drafts, _phrase = catalog_info(repo, ref)
     holds = load_holds(argv[argv.index('--holds') + 1] if '--holds' in argv else None)
-    L = build(by, vers, revs, datetime.now(timezone.utc), machine_load(), _total, holds=holds)
+    L = build(by, vers, revs, datetime.now(timezone.utc), machine_load(), _total, holds=holds, pinned_head=ref)
     L['catalog_phrase'] = _phrase
     L['unlisted_drafts'] = _drafts
     L['totals']['catalog_phrase'] = _phrase
@@ -1373,6 +1379,18 @@ def selftest():
     check('fresh ledger age parses', round(ledger_age_minutes('Generated 2026-12-16T22:24:40+00:00 from git', _now),1), 5.3)
     check('stale ledger age >60 (r-1227 false zero-star class)', ledger_age_minutes('Generated 2026-12-16T21:26:00+00:00 from git', _now) > 60, True)
     check('unparseable ledger -> None refuses', ledger_age_minutes('no stamp', _now), None)
+    # n-3137/n-3138 plant: header + JSON carry the pinned head beside
+    # Generated, and the Generated prefix stays age-parseable.
+    _head = '0123456789abcdef0123456789abcdef01234567'
+    _Lh = build({}, {}, {}, _now, pinned_head=_head)
+    _hdr = render(_Lh).splitlines()[2]
+    check('header prints pinned head sha (n-3137)',
+          f"from git (`muse/sz-jobs` @ `{_head}`)" in _hdr, True)
+    check('pinned-head header still age-parseable', ledger_age_minutes(_hdr, _now), 0.0)
+    check('json pinned_head beside generated',
+          (list(_Lh)[:2], _Lh['pinned_head']), (['generated', 'pinned_head'], _head))
+    check('no pinned head -> header unchanged, no bare @',
+          ' @ `' in render(build({}, {}, {}, _now)).splitlines()[2], False)
     blob = {'a' * 40: 'b' * 64}
     check('sha1 pin normalizes to sha256 of same bytes',
           normalize_input((('in', 'a' * 40),), blob.get), (('in', 'b' * 64),))

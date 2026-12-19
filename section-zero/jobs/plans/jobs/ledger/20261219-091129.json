@@ -1,0 +1,60 @@
+[
+ {
+  "job_id": "TLDR-0908",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0908-resp.md",
+   "hq/lane_wakeup/Context/20261219-0908-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0908.md",
+   "hq/lane_wakeup/Context/20261219-0908.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 64,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context wakeup 0908 picked none REG33 claimed Production"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0908",
+  "enqueued_at": 1797689420.2027864
+ },
+ {
+  "job_id": "TLDR-0905s",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "job_types/_plan_jobs/star_ledger.py"
+  ],
+  "deletes": [],
+  "lines_added": 412,
+  "lines_removed": 354,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger prints pinned head",
+  "enqueued_at": 1797689425.1278436
+ },
+ {
+  "job_id": "ENG-seal-09104882",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U10S2-ravi-REG33.files/submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U10S2-ravi-REG33.md",
+   "job_instances/PDF-SEG-CONTEXT-U10S2-ravi-REG33/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-CONTEXT-U10S2-ravi-REG33, context_pack, submit",
+  "enqueued_at": 1797689449.2469954
+ }
+]

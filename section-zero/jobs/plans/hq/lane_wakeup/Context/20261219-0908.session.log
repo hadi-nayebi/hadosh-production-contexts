@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261219-090830-e3aea935
+09:08:42 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+09:08:43 step 1 EXIT 0 fetch muse/sz-jobs
+09:08:43 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+09:08:44 step 2 EXIT 0 asks seen
+09:08:44 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+09:08:44 step 3 EXIT 0 asks open
+09:08:44 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+09:08:44 step 4 EXIT 0 asks lens
+09:09:03 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0908 --side ravi --claim
+09:09:10 step 5 EXIT 4 picker output in scratch ctx0908-picker.txt
+09:09:21 step 6 RUN census REG31 REG33 front matter + fresh head
+09:09:22 step 6 EXIT 0 census done
+09:09:48 step 7 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C149 --what 'Mint next Context/ravi claimable work beyond REG33: Context 0908 picker exit 4 NONE claimable, ravi REG33 CLAIMED Production-0908, noema REG33 CLAIMABLE, ravi REG31 IN_REVIEW reassigned check-review after 30m, no own-side/cross-review/pass2 owed by ravi Context' --evidence 'Context 0908 lane_wake exit4 SKIPPED noema REG33 side + ravi REG31 own-side, CLAIM REFUSED ravi REG33 CLAIMED, census REG33 ravi CLAIMED Production-0908 noema CLAIMABLE REG31 ravi IN_REVIEW check-review, fresh fetch fca153c6c8, prev 0905 resp present'
+09:09:48 step 7 EXIT 0 ask add
+09:10:10 DECIDE picked none is allocation/mint, not lane-map: REG33 ravi claimed by Production-0908 same minute, noema copy side-skipped, REG31 check-review reassigned
+09:10:10 step 8 RUN write TLDR plans/hq/lane_wakeup/Context/20261219-0908.md
+09:10:10 step 8 EXIT 0 TLDR written
+09:10:19 step 9 RUN python3 plans/context/jobcommit.py TLDR-0908 'Context wakeup 0908 picked none REG33 claimed Production' --files plans/hq/lane_wakeup/Context/20261219-0908.md plans/hq/lane_wakeup/Context/20261219-0908.session.log plans/hq/asks.jsonl --author ravi
+09:10:20 step 9 EXIT 0 jobcommit TLDR-0908
