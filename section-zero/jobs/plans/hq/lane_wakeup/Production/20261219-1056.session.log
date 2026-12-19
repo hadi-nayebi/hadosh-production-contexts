@@ -1,0 +1,14 @@
+session_id: prod-worker-20261219-1056-105650
+10:56:21 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-WAKEUP.md; ls -lt plans/hq/lane_wakeup/Production
+10:56:21 step 1 EXIT 0 type present, previous 1053 pair present
+10:56:35 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; cat 20261219-1053.md + resp
+10:56:35 step 2 EXIT 0 v15 read, previous picked none resp present
+10:56:40 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+10:56:40 step 3 EXIT 0 FETCH_HEAD a15f8c4d66
+10:56:40 step 4 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+10:56:40 step 4 EXIT 0 seen ok, 201 open all REPEATED, lens communication
+10:56:50 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1056 --side ravi --run-kind production --claim
+10:56:50 step 5 EXIT 3 NONE claimable, ESCALATION resp-debt debt=5 oldest 20261218-0110
+10:57:02 step 6 RUN grep lifecycle census plans/job_instances/*.md; REG37/REG38 status
+10:57:02 step 6 EXIT 0 0 CLAIMABLE/PENDING, production DONE267 HELD37 0 open, ravi REG37/REG38 IN_REVIEW, noema SUBMITTED
+10:57:10 step 7 DECIDE picked none caught up except A-1372 graduated-no-production mint owed; no review/xrev/pass2 offered, so MINIMAL with actions to agent/main, no new ask (all already open, not reworded)

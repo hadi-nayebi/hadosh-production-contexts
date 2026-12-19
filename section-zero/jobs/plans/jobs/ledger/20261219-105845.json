@@ -1,0 +1,43 @@
+[
+ {
+  "job_id": "TLDR-P1056",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1056.md",
+   "hq/lane_wakeup/Production/20261219-1056.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1056 picked none caught up",
+  "enqueued_at": 1797695851.263513
+ },
+ {
+  "job_id": "TLDR-1056",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-1056-resp.md",
+   "hq/lane_wakeup/Context/20261219-1056-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-1056.md",
+   "hq/lane_wakeup/Context/20261219-1056.session.log",
+   "hq/lane_wakeup/TestB/20261219-1055-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1055-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 72,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 1055 accept",
+   "catalog/done: Context wakeup 1056 picked none exit4 REG37/REG38 stamps owed noema"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1056",
+  "enqueued_at": 1797695859.9697661
+ }
+]

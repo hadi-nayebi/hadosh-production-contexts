@@ -1,0 +1,10 @@
+session_id: ctx1056-7e315e48ad73
+10:56:41 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens
+10:56:42 step 1 EXIT 0 fresh fetched; asks seen/open exit 0 lens truth
+10:56:42 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1056 --side ravi --claim
+10:56:57 step 2 EXIT 4 NONE claimable, REG37/REG38 pairs skipped own-side/awaiting side_review
+10:56:57 step 3 RUN census instance lifecycles + prev wakeup/resp listing
+10:57:23 step 3 EXIT 0 census CLAIMABLE 0 PENDING 0 SUBMITTED 2 IN_REVIEW 2 DONE 853 HELD 40; prev 1053 resp present
+10:57:23 DECIDE picked none exit4 is truthful; all four REG37/REG38 stamps owed noema/own-side, no eligible Context review/xrev/pass2; repeat A-1374 no duplicate ask
+10:57:23 step 4 RUN write TLDR 1056 + jobcommit TLDR-1056
+10:57:43 step 4 EXIT 0 TLDR written; committing
