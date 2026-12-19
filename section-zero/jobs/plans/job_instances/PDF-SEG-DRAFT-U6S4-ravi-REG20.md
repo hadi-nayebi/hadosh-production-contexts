@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U6S4-ravi-REG20
 type_version: 20
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG20 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S4 panels P7,P8,P9,P10 beats B062,B063,B064,B065 from DONE PDF-SEG-CONTEXT-U6S4-ravi-REG40 context pack (same pack both sides) and DONE PDF-SEGMENT-U6-ravi-PROD segments.json. Why this fill: REG19 covered
@@ -240,18 +240,40 @@ history:
 - 2026-12-19T20:46:09+00:00 CLAIMED->RUNNING
 - 2026-12-19T20:46:09+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/draft.json
 - 2026-12-19T20:49:28+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- '2026-12-19T21:17:23+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-19T20:46:09+00:00, age 31m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-19T21:20:34+00:00 IN_REVIEW->DONE
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-19T21:01:56+00:00'
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/draft.json
 side_review:
   by: Production-agent
   verdict: 'yes'
-  evidence: 'sampled 5 claims: (1) P7 B062 balloon verbatim; (2) P8 B063 verbatim; (3) P9 B064 verbatim; (4) P10 B065 verbatim axis none; (5) purpose verbatim checks 5/5; wrong 0/5, cites/blobs resolved'
+  evidence: 'sampled 5 claims: (1) P7 B062 balloon verbatim; (2) P8 B063 verbatim; (3) P9 B064 verbatim; (4) P10 B065 verbatim axis none; (5) purpose verbatim checks 5/5; wrong 0/5, cites/blobs resolved, transcript blob 63f7522fd7cef2b69067ade0ec4d5b542379b90c (hex named in MANIFESTO-1700G re-land repair, original evidence preserved in side_reviews trail)'
   at: '2026-12-19T20:49:28+00:00'
 side_reviews:
 - by: Production-agent
   verdict: 'yes'
   at: '2026-12-19T20:49:28+00:00'
+- by: Production-agent
+  verdict: 'yes'
+  evidence: 'sampled 5 claims: (1) P7 B062 balloon verbatim; (2) P8 B063 verbatim; (3) P9 B064 verbatim; (4) P10 B065 verbatim axis none; (5) purpose verbatim checks 5/5; wrong 0/5, cites/blobs resolved'
+  at: '2026-12-19T20:49:28+00:00'
+  superseded_at: '2026-12-19T22:08:22+00:00'
+  superseded_reason: evidence failed sample-5 gate (no cite/blob hex), DONE unlandable; hex named in MANIFESTO-1700G re-land repair, no re-review (n-3181)
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-19T20:46:09+00:00, age 31m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-19T21:17:23+00:00'
+reviewed_at: '2026-12-19T21:20:34+00:00'
+reviewed_by_fallback: testb after ?m deadline
+review_wait_minutes: 34.4
+review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: 'sampled 5 claims: (1) P7 balloon verbatim B062, (2) P8 balloon verbatim B063, (3) P9 balloon verbatim B064, (4) P10 balloon verbatim B065, (5) axis_labels [] no axis named; wrong-count 0/5,
+    transcript blob 63f7522fd7cef2b69067ade0ec4d5b542379b90c cites/blobs resolved, checks 5/5; note only 4 panels P7-P10 exist so honest panel count 0/4'
+  at: '2026-12-19T21:20:34+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

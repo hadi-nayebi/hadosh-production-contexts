@@ -1,0 +1,13 @@
+session_id: ctx1705-fcddb9c666d3
+17:05:48 DECIDE stamp 1705 (scheduled 1702, prev wake 1701 paired resp read); worker Part A only, agent Part B responds
+17:06:20 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+17:06:27 step 1 EXIT 0 fresh FETCH_HEAD above
+17:06:36 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+17:06:38 step 2 EXIT 0 asks captured scratch/ctx1705-asks.txt
+17:07:34 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1705 --side ravi --claim
+17:08:19 step 3 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED PDF-SEG-DRAFT-U7S5-ravi-REG48: own-side IN_REVIEW: its single review must be the 
+17:08:39 step 4 RUN census lifecycle counts + REG48 front matter + owed reviews (SUBMITTED/IN_REVIEW/PENDING)
+17:08:40 step 4 EXIT 0 census above
+17:08:55 DECIDE picked none exit4: cross-review owed on ravi REG48 but picker own-side skip blocks Context lane A (A-1487); no mint-ahead pair (A-1488); no duplicate asks
+17:09:38 step 5 RUN python3 plans/context/jobcommit.py TLDR-1705 'Context 1705 wakeup picked none exit4' --files plans/hq/lane_wakeup/Context/20261219-1705.md plans/hq/lane_wakeup/Context/20261219-1705.session.log plans/hq/asks.jsonl --author ravi
+17:09:42 step 5 EXIT 0 jobcommit TLDR-1705

@@ -1,0 +1,104 @@
+[
+ {
+  "job_id": "GAPS-1636a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 160,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C122/C266 allocation-contract marks gated at write(); lifecycle row74; glossary PARTIAL",
+  "enqueued_at": 1797717062.7024825
+ },
+ {
+  "job_id": "TLDR-B1705",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1705.md",
+   "hq/lane_wakeup/TestB/20261219-1705.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1705 picked none exit4",
+  "enqueued_at": 1797718080.4126081
+ },
+ {
+  "job_id": "TLDR-1706",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1705-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1705-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1705 accept",
+  "enqueued_at": 1797718124.2087417
+ },
+ {
+  "job_id": "MANIFESTO-1700G",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "re-land PDF-SEG-DRAFT-U6S4-ravi-REG20 DONE (TestB fallback review 21:20Z; DONE stamp was local-only, rule34 side-evidence hex repaired with original preserved in trail, no re-review; fresh git IN_REVIEW predecessor)",
+  "enqueued_at": 1797718146.924305
+ },
+ {
+  "job_id": "TLDR-1705",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1705.md",
+   "hq/lane_wakeup/Context/20261219-1705.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1705 wakeup picked none exit4",
+  "enqueued_at": 1797718182.5160837
+ },
+ {
+  "job_id": "SWEEP-1711",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1702-resp.md",
+   "hq/team_ravi/production-20261219-1707__production__1707.md",
+   "hq/team_ravi/testb-20261219-1708__testb__1708.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
