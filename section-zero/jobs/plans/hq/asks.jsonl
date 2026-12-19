@@ -8024,3 +8024,10 @@
 {"ev": "add", "id": "A-1252", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "growth", "what": "canonical review refresh for PDF-SEG-DRAFT v20 (bumped 05:27 EST, ravi r20 reviews v19, census stale 7->8)", "evidence": "manifesto06 worker B review_census 885 files 93 valid 8 stale, batch cd53352089", "concept": "C313", "ts": "2026-12-19T11:04:26Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T11:04:37Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-19T11:04:37Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T11:04:57Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T11:04:57Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T11:05:31Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T11:05:31Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T11:05:33Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T11:05:33Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T11:05:38Z"}

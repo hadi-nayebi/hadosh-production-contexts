@@ -1,0 +1,90 @@
+[
+ {
+  "job_id": "TLDR-B0522",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0522 picked none critique fallback flagged",
+  "enqueued_at": 1797675895.0504084
+ },
+ {
+  "job_id": "TLDR-0556",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context critique fallback REG19 pass3 flagged",
+  "enqueued_at": 1797677862.871828
+ },
+ {
+  "job_id": "MANIFESTO-0604",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/manifesto-20261219-0604__manifesto__0604.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "jobs/ctx/MANIFESTO-0604.md",
+   "manifesto/20261219-06.md"
+  ],
+  "deletes": [],
+  "lines_added": 532,
+  "lines_removed": 380,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 06:00 U8v21=80 explainers built ledger recounted",
+  "enqueued_at": 1797678289.0014188
+ },
+ {
+  "job_id": "CLAIM-TestB-0604",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S5-ravi-REG23.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U12S5-ravi-REG23 by TestB-0604 before work",
+  "enqueued_at": 1797678306.0687943
+ },
+ {
+  "job_id": "SWEEP-0606",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0602-resp.md",
+   "hq/lane_wakeup/Production/20261219-0602-resp.md",
+   "hq/team_ravi/context-20261219-0603__context__0603.md",
+   "hq/team_ravi/production-20261219-0603__production__0603.md",
+   "hq/team_ravi/testb-20261219-0603__testb__0603.md"
+  ],
+  "deletes": [],
+  "lines_added": 72,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
