@@ -1,0 +1,18 @@
+session_id: 66a2b91a-54ca-4af1-8f5a-4556aadaad17
+21:32:15 step 1 RUN cd ~/workspace/section-zero/polish && date; ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py
+21:32:15 step 1 EXIT 0 stamp 20261218-2132, type picker asks present
+21:32:30 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v15 + plans/AGENTS.md + plans/job_types/AGENTS.md + prev 20261218-2128 TLDR/session log
+21:32:30 step 2 EXIT 0 worker layer only, prev picked none exit4 mint placeholders, resp paired
+21:32:59 step 3 DECIDE stamp 2132 free, worker_session 66a2b91a-54ca-4af1-8f5a-4556aadaad17
+21:33:27 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+21:33:27 step 4 EXIT 0 asks captured scratch/ctx-2132-asks.txt
+21:33:35 step 5 RUN git fetch muse/sz-jobs + extract open ask ids
+21:34:02 step 5 EXIT 0 fresh head 38bbe5068f lens growth
+21:34:02 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2132 --side ravi --claim
+21:34:21 step 6 EXIT 4 see scratch ctx-2132-lane_wake.txt
+21:34:38 step 7 RUN write plans/hq/lane_wakeup/Context/20261218-2132.md picked-none TLDR
+21:35:08 step 7 EXIT 0 TLDR written
+21:35:08 step 8 RUN python3 bound-line shape check on 20261218-2132.md
+21:35:08 step 8 EXIT 0 bound lines once, picked-none stamps none/none
+21:35:29 step 9 RUN python3 plans/context/jobcommit.py TLDR-2132 Context wakeup 2132 picked none --files plans/hq/lane_wakeup/Context/20261218-2132.md plans/hq/lane_wakeup/Context/20261218-2132.session.log plans/hq/asks.jsonl --author ravi
+21:35:30 step 9 EXIT 0 queued TLDR-2132

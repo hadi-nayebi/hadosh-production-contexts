@@ -1,0 +1,16 @@
+session_id: testb-20261218-2134-7c2571bae7fe
+21:35:08 step 1 RUN git fetch muse/sz-jobs
+21:35:10 step 1 EXIT 0 44e1b9d4f4 batch 21:34:44: 2 jobs (+89 -0 lines, 7 files)
+21:35:10 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+21:35:10 step 2 EXIT 0 seen
+21:35:10 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+21:35:10 step 3 EXIT 0 124 open lines
+21:35:10 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+21:35:10 step 4 EXIT 0 production
+21:35:19 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2134 --side ravi --claim
+21:35:34 step 5 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+21:35:39 step 6 RUN grep -rl lifecycle SUBMITTED/IN_REVIEW plans/job_instances
+21:35:41 step 6 EXIT 0 submitted/inreview listed above
+21:35:41 DECIDE picked none exit4; owed reviews 0 (only candidate already review-stamped); route mint fault via existing A-37, no duplicate ask
+21:35:58 step 7 RUN python3 plans/context/jobcommit.py TLDR-B2134 --files TLDR session.log --author ravi
+21:36:01 step 7 EXIT 0 queued TLDR-B2134

@@ -1,0 +1,60 @@
+[
+ {
+  "job_id": "TLDR-2132",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-2132-resp.md",
+   "hq/lane_wakeup/Context/20261218-2132-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-2132.md",
+   "hq/lane_wakeup/Context/20261218-2132.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 73,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 2132 picked none"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2132",
+  "enqueued_at": 1797647730.7483637
+ },
+ {
+  "job_id": "TLDR-B2134",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-2134.md",
+   "hq/lane_wakeup/TestB/20261218-2134.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2134 wakeup picked none exit4 mint fault",
+  "enqueued_at": 1797647761.0225577
+ },
+ {
+  "job_id": "SWEEP-2138",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2349.md",
+   "hq/inbox_ravi/r-2350.md",
+   "hq/lane_wakeup/Production/20261218-2132-resp.md",
+   "hq/team_ravi/production-20261218-2135__production__2135.md",
+   "hq/team_ravi/testb-20261218-2134__testb__2134.md"
+  ],
+  "deletes": [],
+  "lines_added": 61,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
