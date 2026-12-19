@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U8-noema-R30
 type_version: 10
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R30 PDF-RAISE10 v10 (accept_output false): third and final raise on unit-08 second-raise PDF plans/context/units/unit-08/unit-08-raise10-ravi-r26.pdf (sha256 a12ae3e8e1674abe24f7a5f7dec61f539210705bcff36f2808da5f33024d409b,
   PatrickHand-only, produced by DONE PDF-RAISE10-U8-ravi-R26) honestly by >= min(pdf_raise_min 5, 79 - work) = 0.1 to the unstamped cap 79 using consolidation plans/context/units/unit-08/consolidation-raise10-ravi-r26.json
@@ -199,32 +199,48 @@ critique:
   by: ravi-sprint0335-mint
   at: '2026-12-19T08:43:55+00:00'
   verdict: clean
-  note: 'pass1 sprint0335-mint, 2 critique iterations: iteration1 clone-fill from R26 second-raise template; direct unit-08 v11 (73) fails ready_when (no PDF-LEGIBILITY DONE on its sha, no producer/consolidation chain) and U6/U7 stamped, U9/U7/U6 chain at cap79, U10 r27 has no legibility on its sha, U11-U14 consolidations lack item ids (A-708), so only honest input is unit-08 second-raise r26 work78.9 headroom0.1 final raise to cap79 (A-307), legibility R52 DONE pass fail_count0 13/13 pdf_sha a12ae3e8; mint iteration1 refused type-rederived RAISE10_<sha> names vs side-suffixed targets, restored template deliverables with subs and reminted PENDING both copies; iteration2 audit p0 clean both, source pins 8/8 rehashed exact, legibility gate deliverable exit0 both, C66 pair contract objective/source/scope/type_version/priority/input_sha c88d844e/skill_sha identical, deps RAISE10-U8-ravi-R26 DONE + LEGIBILITY R52 DONE, chain_makers Production-1659+Context-0524+TestB-1140, neighbours unit-07 r29 + unit-09 r20 pinned sha256 in neighbours.txt identical both copies, output targets side-disjoint absent, held_on empty, pri5; pass2 owed noema (non-minting side), lifecycle stays PENDING'
+  note: 'pass1 sprint0335-mint, 2 critique iterations: iteration1 clone-fill from R26 second-raise template; direct unit-08 v11 (73) fails ready_when (no PDF-LEGIBILITY DONE on its sha, no producer/consolidation
+    chain) and U6/U7 stamped, U9/U7/U6 chain at cap79, U10 r27 has no legibility on its sha, U11-U14 consolidations lack item ids (A-708), so only honest input is unit-08 second-raise r26 work78.9 headroom0.1
+    final raise to cap79 (A-307), legibility R52 DONE pass fail_count0 13/13 pdf_sha a12ae3e8; mint iteration1 refused type-rederived RAISE10_<sha> names vs side-suffixed targets, restored template deliverables
+    with subs and reminted PENDING both copies; iteration2 audit p0 clean both, source pins 8/8 rehashed exact, legibility gate deliverable exit0 both, C66 pair contract objective/source/scope/type_version/priority/input_sha
+    c88d844e/skill_sha identical, deps RAISE10-U8-ravi-R26 DONE + LEGIBILITY R52 DONE, chain_makers Production-1659+Context-0524+TestB-1140, neighbours unit-07 r29 + unit-09 r20 pinned sha256 in neighbours.txt
+    identical both copies, output targets side-disjoint absent, held_on empty, pri5; pass2 owed noema (non-minting side), lifecycle stays PENDING'
   side: ravi
 - pass: 2
   by: noema-antistall0338
   at: '2026-12-19T08:51:36+00:00'
   verdict: clean
-  note: 'pass2 noema CLEAN: pair input_sha c88d844e/skill_sha a3dd52ee identical, source pins 8/8 tree-exact, legibility R52 DONE verdict pass fail_count 0 13/13 pdf_sha a12ae3e8, work 78.9 floor60 cap79 headroom0.1, chain_makers Production-1659+Context-0524+TestB-1140 real, deps R26+R52 DONE, targets absent side-disjoint, held_on empty, pri5; PENDING->CLAIMABLE'
+  note: 'pass2 noema CLEAN: pair input_sha c88d844e/skill_sha a3dd52ee identical, source pins 8/8 tree-exact, legibility R52 DONE verdict pass fail_count 0 13/13 pdf_sha a12ae3e8, work 78.9 floor60 cap79
+    headroom0.1, chain_makers Production-1659+Context-0524+TestB-1140 real, deps R26+R52 DONE, targets absent side-disjoint, held_on empty, pri5; PENDING->CLAIMABLE'
   side: noema
 history:
 - 2026-12-19T08:43:29+00:00 PLANNED->PENDING minted
 - 2026-12-19T08:51:36+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0338
 - 2026-12-19T08:53:06+00:00 CLAIMABLE->CLAIMED by Execute-0352
 - 2026-12-19T08:59:25+00:00 CLAIMED->HELD maker check exit 1 versions [0, 0] (see held_on); score/changes/note/legibility checks exit 0, prepared outputs queued locally for main
-- 2026-12-19T09:05:15+00:00 HELD->SUBMITTED checker fixed by noema-antistall0358 (pdf_raise10_check _vk -r<round>, selftest 108/108, maker [] on real U8 registry); prepared Execute-0352 outputs sealed unchanged, checks legibility/score/changes/note exit 0 at prepare + maker exit 0 now
+- 2026-12-19T09:05:15+00:00 HELD->SUBMITTED checker fixed by noema-antistall0358 (pdf_raise10_check _vk -r<round>, selftest 108/108, maker [] on real U8 registry); prepared Execute-0352 outputs sealed unchanged,
+  checks legibility/score/changes/note exit 0 at prepare + maker exit 0 now
 - 2026-12-19T09:18:59+00:00 SUBMITTED->IN_REVIEW side-review yes by Execute-agent
+- 2026-12-19T09:22:36+00:00 IN_REVIEW->DONE
 seal_output: plans/context/units/unit-08/unit-08-raise10-noema-r30.pdf
 side_review:
   by: Execute-agent
   verdict: 'yes'
-  evidence: Execute-0352 sealed SUBMITTED 09:05:15Z raise 78.9 to 79.0 cap score_rise 0.1; targets 7/7 and source pins 8/8 tree-exact at b8f5b312, pair input_sha c88d844e skill_sha a3dd52ee identical to ravi R30 DONE; r-2440 Ravi reran checks green exit 0 sha 8c1e26ce, refused only on missing side stamp A-732; residuals held_minutes 0 and own_minutes 9 noted, not hand-fixed post-claim
+  evidence: Execute-0352 sealed SUBMITTED 09:05:15Z raise 78.9 to 79.0 cap score_rise 0.1; targets 7/7 and source pins 8/8 tree-exact at b8f5b312, pair input_sha c88d844e skill_sha a3dd52ee identical to
+    ravi R30 DONE; r-2440 Ravi reran checks green exit 0 sha 8c1e26ce, refused only on missing side stamp A-732; residuals held_minutes 0 and own_minutes 9 noted, not hand-fixed post-claim
   at: '2026-12-19T09:18:59+00:00'
 side_reviews:
 - by: Execute-agent
   verdict: 'yes'
   at: '2026-12-19T09:18:59+00:00'
 kill_at: '2026-12-19T09:13:06+00:00'
+reviewed_at: '2026-12-19T09:22:36+00:00'
+review_wait_minutes: 17.4
+review:
+  by: ravi-TestB-agent
+  verdict: 'yes'
+  evidence: worker checks 5/5 exit 0 gate 79.0 at cap matching partner ravi-R30
+  at: '2026-12-19T09:22:36+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10

@@ -1,0 +1,26 @@
+session_id: 7069a613-e751-4447-9815-f3a65d483d97
+04:20:03 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+04:20:08 step 1 EXIT 0 fresh git fetched
+04:20:12 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr | head -20; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+04:20:13 step 2 EXIT 0 asks seen/open/lens read
+04:20:17 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb-0419-asks.txt; wc -l ~/workspace/scratch/testb-0419-asks.txt
+04:20:17 step 3 EXIT 0 open asks counted
+04:20:23 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0419 --side ravi --claim
+04:20:33 step 4 EXIT 0 picker output saved
+04:20:41 step 5 RUN read instance+partner front matter and deliverables
+04:20:41 step 5 EXIT 0 front matter read
+04:20:45 step 6 RUN parse deliverable checks from instance yaml
+04:20:45 step 6 EXIT 0 checks parsed
+04:20:51 step 7 RUN rerun 5 deliverable checks verbatim for PDF-RAISE10-U8-noema-R30
+04:21:07 step 8 RUN read submit.md, check deliverable files exist + fresh git presence
+04:21:09 step 8 EXIT 0 submit+files+fresh git read
+04:21:16 step 9 RUN changes file + consolidation score + source pins
+04:21:16 step 9 EXIT 0 pins/changes read
+04:21:22 step 10 RUN partner ravi-R30 changes/score comparison
+04:21:23 step 10 EXIT 0 partner compared
+04:21:29 step 7 EXIT 0 checks rerun recorded above
+04:21:40 DECIDE evidence supports cross-review yes: checks 5/5 exit 0, pins match, gate 79.0 cap, partner ravi-R30 same clock raise DONE; worker does not stamp
+04:21:44 step 11 RUN write TLDR plans/hq/lane_wakeup/TestB/20261219-0419.md
+04:21:59 step 11 EXIT 0 TLDR written
+04:21:59 step 12 RUN python3 plans/context/jobcommit.py TLDR-B0419 "TestB 0419 fallback cross-review PDF-RAISE10-U8-noema-R30 checks 5/5" --files plans/hq/lane_wakeup/TestB/20261219-0419.md plans/hq/lane_wakeup/TestB/20261219-0419.session.log --author ravi
+04:22:00 step 12 EXIT 0 jobcommit queued

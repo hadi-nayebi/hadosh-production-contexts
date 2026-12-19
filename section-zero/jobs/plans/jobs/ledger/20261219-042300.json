@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-B0419",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-0419.md",
+   "hq/lane_wakeup/TestB/20261219-0419.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0419 fallback cross-review PDF-RAISE10-U8-noema-R30 checks 5/5",
+  "enqueued_at": 1797672120.819586
+ },
+ {
+  "job_id": "ENG-review-09223686",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-RAISE10-U8-noema-R30.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-RAISE10-U8-noema-R30",
+  "enqueued_at": 1797672156.949638
+ },
+ {
+  "job_id": "TLDR-0420",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0419-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0419-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0419 blocked",
+  "enqueued_at": 1797672158.0081823
+ }
+]
