@@ -1,0 +1,67 @@
+[
+ {
+  "job_id": "MINTONCLAIM-Context-2141",
+  "author": "ravi",
+  "files": [
+   "job_instances/UNIT-PDF-U10-ravi-R5.md"
+  ],
+  "deletes": [],
+  "lines_added": 214,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint-on-claim top-up UNIT-PDF-U10-ravi-R5",
+  "enqueued_at": 1797648159.5464156
+ },
+ {
+  "job_id": "TLDR-B2140",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-2140.md",
+   "hq/lane_wakeup/TestB/20261218-2140.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2140 critique UNIT-PDF-U9-ravi-R4 pass1 flagged",
+  "enqueued_at": 1797648189.2263668
+ },
+ {
+  "job_id": "ENG-critique-21431046",
+  "author": "ravi",
+  "files": [
+   "job_instances/UNIT-PDF-U10-ravi-R5.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: UNIT-PDF-U10-ravi-R5",
+  "enqueued_at": 1797648191.1266866
+ },
+ {
+  "job_id": "SWEEP-2145",
+  "author": "ravi",
+  "files": [
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
