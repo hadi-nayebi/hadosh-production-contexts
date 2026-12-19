@@ -8531,3 +8531,8 @@
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T14:06:44Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-19T14:06:44Z"}
 {"ev": "add", "id": "A-1339", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint next Context/ravi claimable work beyond REG31: Context 0905 picker exit 4 NONE claimable, ravi REG31 IN_REVIEW awaiting noema cross-review, ravi REG32 now DONE, noema REG31+REG32 DONE, no own-side/cross-review/pass2 owed by ravi Context", "evidence": "Context 0905 lane_wake exit4 SKIPPED ravi REG31 own-side only, census ravi REG31 IN_REVIEW REG32 DONE noema DONE x2, fresh fetch c4dea290b9, prev 0856 resp present", "concept": "C149", "ts": "2026-12-19T14:07:01Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T14:08:43Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T14:08:44Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T14:08:52Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T14:08:52Z"}
+{"ev": "add", "id": "A-1340", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint next Context/ravi claimable work beyond REG33: Context 0908 picker exit 4 NONE claimable, ravi REG33 CLAIMED Production-0908, noema REG33 CLAIMABLE, ravi REG31 IN_REVIEW reassigned check-review after 30m, no own-side/cross-review/pass2 owed by ravi Context", "evidence": "Context 0908 lane_wake exit4 SKIPPED noema REG33 side + ravi REG31 own-side, CLAIM REFUSED ravi REG33 CLAIMED, census REG33 ravi CLAIMED Production-0908 noema CLAIMABLE REG31 ravi IN_REVIEW check-review, fresh fetch fca153c6c8, prev 0905 resp present", "concept": "C149", "ts": "2026-12-19T14:09:48Z"}
