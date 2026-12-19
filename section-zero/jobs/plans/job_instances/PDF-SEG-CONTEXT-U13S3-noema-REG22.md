@@ -144,13 +144,17 @@ critique:
   by: mint0529
   at: '2026-12-19T10:36:36+00:00'
   verdict: clean
-  note: 'pass1 mint0529 critique x2: audit p0 clean both copies; inputs exist (segments/transcript/standards pins whole), deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S2-ravi-PROD DONE, same input unit-13 S3 P6-P8 both sides, distinct from REG21 U13S2/REG20 U12S5/REG19 U11S2, deliverable check S3/index3/prevS2; pass2 owed by non-minting Noema'
+  note: 'pass1 mint0529 critique x2: audit p0 clean both copies; inputs exist (segments/transcript/standards pins whole), deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S2-ravi-PROD DONE, same input
+    unit-13 S3 P6-P8 both sides, distinct from REG21 U13S2/REG20 U12S5/REG19 U11S2, deliverable check S3/index3/prevS2; pass2 owed by non-minting Noema'
   side: ravi
 - pass: 2
   by: noema-antistall0538
   at: '2026-12-19T10:43:02+00:00'
   verdict: clean
-  note: 'pass2 non-minting noema at head 7b648f6e: CLEAN both copies, PENDING->CLAIMABLE. REG21 lesson applied: input_space unit-13 S3 three-panel P6-P8 B103.5-B103.7 matches scope S3, segment_index 3, prev S2, objective and deliverable check --segment S3 exactly; segments.json S3 = P6/B103.5 P7/B103.6 P8/B103.7 verified from file. C54 fixed: standards_sha 02ed877b top-level both copies. Source blob oids match pins exact (segments 5f9da1b0, transcript 488d3f02, standards 02ed877b), deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S2-ravi-PROD both DONE fresh, targets absent, held_on empty priority 4, input_sha 01eff1de skill_sha 80910dfc identical both copies, pair diff side/target paths only, deliverable checks shell-parse clean. Distinct real input from REG21 U13S2; builder lanes may claim.'
+  note: 'pass2 non-minting noema at head 7b648f6e: CLEAN both copies, PENDING->CLAIMABLE. REG21 lesson applied: input_space unit-13 S3 three-panel P6-P8 B103.5-B103.7 matches scope S3, segment_index 3,
+    prev S2, objective and deliverable check --segment S3 exactly; segments.json S3 = P6/B103.5 P7/B103.6 P8/B103.7 verified from file. C54 fixed: standards_sha 02ed877b top-level both copies. Source blob
+    oids match pins exact (segments 5f9da1b0, transcript 488d3f02, standards 02ed877b), deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S2-ravi-PROD both DONE fresh, targets absent, held_on empty priority
+    4, input_sha 01eff1de skill_sha 80910dfc identical both copies, pair diff side/target paths only, deliverable checks shell-parse clean. Distinct real input from REG21 U13S2; builder lanes may claim.'
   side: noema
 history:
 - 2026-12-19T10:36:07+00:00 PLANNED->PENDING minted
@@ -159,9 +163,22 @@ history:
 - 2026-12-19T10:48:25+00:00 CLAIMED->RUNNING
 - 2026-12-19T10:48:25+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U13S3-noema-REG22/context_pack.md
 - 2026-12-19T10:51:33+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0548
+- '2026-12-19T11:07:11+00:00 IN_REVIEW->SUBMITTED stamp-field repair per r-2455 A-732: antistall transition landed lifecycle without side_review field; re-stamping via side_review.py'
+- 2026-12-19T11:07:15+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0603
 maker_run: Forward-0545
 kill_at: '2026-12-19T11:07:11+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U13S3-noema-REG22/context_pack.md
+side_review:
+  by: noema-antistall0603
+  verdict: 'yes'
+  evidence: 'side review wake0603 from fresh blobs at head bd59fa3a: hq_note exit 0; context_pack check exit 1 only on cite-root provisioning in unprovisioned mirror, all 3 distinct cites verified resolving
+    via API at pinned commit 22247153 (STANDARDS, unit-13 transcript, segments.json all 200); 3/3 narration quotes verbatim in locked transcript; exactly one Purpose; carry_in unit-13/S2 correct; stamp
+    field missing from antistall0548 transition, landed now per r-2455 A-732'
+  at: '2026-12-19T11:07:15+00:00'
+side_reviews:
+- by: noema-antistall0603
+  verdict: 'yes'
+  at: '2026-12-19T11:07:15+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

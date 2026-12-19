@@ -214,13 +214,19 @@ critique:
   by: sprint0529r
   at: '2026-12-19T10:45:15+00:00'
   verdict: clean
-  note: 'pass1 sprint0529r REG11 remint, 2 iterations: it1 REG12 pair audit p0 C54 panel_list/segments_sha half pair both copies + stale v19 held_on HELD on noema copy, batch invalidated whole via engine; it2 REG13 clone_mint from REG11 templates with --set objective/input_space/held_on empty/panel_list segments path so deliverables re-derived from type v20, audit p0 clean both copies, C54 standards pair whole (STANDARDS.draft.json 02ed877b) and panel_list/segments_sha whole (633a678c), all 5 embedded checks bash -n exit0 both copies incl balloons_effects_briefs (v19 exit2), input_sha 9ae750ed identical, source pins/deps/pri3 identical, targets side-disjoint absent, held_on empty; pass2 owed non-minting noema both copies, never self-pass'
+  note: 'pass1 sprint0529r REG11 remint, 2 iterations: it1 REG12 pair audit p0 C54 panel_list/segments_sha half pair both copies + stale v19 held_on HELD on noema copy, batch invalidated whole via engine;
+    it2 REG13 clone_mint from REG11 templates with --set objective/input_space/held_on empty/panel_list segments path so deliverables re-derived from type v20, audit p0 clean both copies, C54 standards
+    pair whole (STANDARDS.draft.json 02ed877b) and panel_list/segments_sha whole (633a678c), all 5 embedded checks bash -n exit0 both copies incl balloons_effects_briefs (v19 exit2), input_sha 9ae750ed
+    identical, source pins/deps/pri3 identical, targets side-disjoint absent, held_on empty; pass2 owed non-minting noema both copies, never self-pass'
   side: ravi
 - pass: 2
   by: noema-antistall0543
   at: '2026-12-19T10:47:58+00:00'
   verdict: clean
-  note: 'pass2 non-minting noema at head e589b653/80e8e992: CLEAN both copies, PENDING->CLAIMABLE. v20 quoting fix proven independently: all 5 deliverable checks bash -n exit 0 both copies incl balloons_effects_briefs (v19 exit 2, REG11 void). C54 whole both pairs: standards_file+standards_sha 02ed877b, panel_list+segments_sha 633a678c (REG12 half-pair defect absent). Source pins exact at head (context_pack 21d09b2b, segments 633a678c, transcript c3276094, standards 02ed877b), deps SEG-CONTEXT-U11S1-ravi-PROD + SEGMENT-U11-ravi-PROD DONE fresh, input_space unit-11 S1 P1-P3 B095-B095.2 matches scope/objective/checks, input_sha 9ae750ed skill_sha ebec009f identical, held_on empty, draft targets absent, pair diff side/target paths only. Builder lanes may claim.'
+  note: 'pass2 non-minting noema at head e589b653/80e8e992: CLEAN both copies, PENDING->CLAIMABLE. v20 quoting fix proven independently: all 5 deliverable checks bash -n exit 0 both copies incl balloons_effects_briefs
+    (v19 exit 2, REG11 void). C54 whole both pairs: standards_file+standards_sha 02ed877b, panel_list+segments_sha 633a678c (REG12 half-pair defect absent). Source pins exact at head (context_pack 21d09b2b,
+    segments 633a678c, transcript c3276094, standards 02ed877b), deps SEG-CONTEXT-U11S1-ravi-PROD + SEGMENT-U11-ravi-PROD DONE fresh, input_space unit-11 S1 P1-P3 B095-B095.2 matches scope/objective/checks,
+    input_sha 9ae750ed skill_sha ebec009f identical, held_on empty, draft targets absent, pair diff side/target paths only. Builder lanes may claim.'
   side: noema
 minted_by: ravi
 history:
@@ -230,6 +236,18 @@ history:
 - 2026-12-19T10:51:21+00:00 CLAIMED->RUNNING
 - 2026-12-19T10:51:21+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U11S1-noema-REG13/draft.json
 - 2026-12-19T10:55:53+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0553
+- '2026-12-19T11:07:11+00:00 IN_REVIEW->SUBMITTED stamp-field repair per r-2455 A-732: antistall transition landed lifecycle without side_review field; re-stamping via side_review.py'
+- 2026-12-19T11:07:15+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0603
+side_review:
+  by: noema-antistall0603
+  verdict: 'yes'
+  evidence: 'side review wake0603 rerun from fresh blobs at head bd59fa3a: 5/5 deliverable checks exit 0 (panel_beat_map, balloons_effects_briefs, balloons_verbatim PASS, brief_files, hq_note PASS); P1
+    B095 silent, P2/P3 balloons verbatim; stamp field missing from antistall0553 transition, landed now per r-2455 A-732'
+  at: '2026-12-19T11:07:15+00:00'
+side_reviews:
+- by: noema-antistall0603
+  verdict: 'yes'
+  at: '2026-12-19T11:07:15+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
