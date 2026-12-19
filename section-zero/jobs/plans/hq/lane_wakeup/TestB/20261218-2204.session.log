@@ -1,0 +1,18 @@
+session_id: e27d0ce3-6638-4f51-8abb-44c2fd1bbdb9
+22:04:52 step 1 RUN read OPS-LANE-WAKEUP v15 + previous 2200 pair
+22:04:52 step 1 EXIT 0 previous resp exists, picked none exit3
+22:05:02 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+22:05:06 step 2 EXIT 0 fresh git fetch
+22:05:06 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+22:05:14 step 3 EXIT 0 seen ok, open 132 lines, lens truth
+22:05:14 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2204 --side ravi --claim
+22:05:34 step 4 EXIT 3 lane_wake output in scratch/testb-2204-lane.txt
+22:05:46 step 5 RUN grep lifecycle SUBMITTED/IN_REVIEW in plans/job_instances (owed review census)
+22:05:46 step 5 EXIT 0 census listed
+22:05:57 step 6 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what ...
+22:05:57 step 6 EXIT 0 ask added
+22:06:07 DECIDE picked none minimal: exit3, 0 owed reviews census, no hand-pick
+22:06:07 step 7 RUN write TLDR plans/hq/lane_wakeup/TestB/20261218-2204.md
+22:06:35 step 7 EXIT 0 TLDR written
+22:06:35 step 8 RUN python3 plans/context/jobcommit.py TLDR-B2204 "TestB wakeup 2204 picked none" --files plans/hq/lane_wakeup/TestB/20261218-2204.md plans/hq/lane_wakeup/TestB/20261218-2204.session.log plans/hq/asks.jsonl --author ravi
+22:06:44 step 8 EXIT 0 jobcommit queued TLDR-B2204
