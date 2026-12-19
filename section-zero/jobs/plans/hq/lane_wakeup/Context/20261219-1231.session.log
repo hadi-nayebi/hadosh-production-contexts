@@ -1,0 +1,22 @@
+session_id: ctx-worker-20261219-1231-8384ae85
+12:31:54 DECIDE stamp 20261219-1231 worker session ctx-worker-20261219-1231-8384ae85; prev 1229 TLDR+resp read
+12:31:54 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD && git log -1 --oneline FETCH_HEAD
+12:31:58 step 1 EXIT 0
+12:32:06 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+12:32:06 step 2 EXIT 0
+12:32:06 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+12:32:06 step 3 EXIT 0
+12:32:06 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+12:32:06 step 4 EXIT 0
+12:32:17 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1231 --side ravi --claim
+12:32:23 step 5 EXIT 4
+12:32:34 step 6 RUN bash -c grep -h "^lifecycle:" plans/job_instances/*.md | sort | uniq -c; echo ---REG40-43---; for f in plans/job_instances/*REG4[0-3]*.md; do echo "$f $(grep -m1 "^lifecycle:" "$f") $(grep -m1 "^claimed_by:" "$f")"; done
+12:32:34 step 6 EXIT 0
+12:32:34 step 7 RUN bash -c cd ~/workspace/section-zero/repo && git ls-tree -r --name-only FETCH_HEAD | grep -E "REG4[0-3].*\.md$" | head -20
+12:32:35 step 7 EXIT 0
+12:32:39 step 8 RUN bash -c cd ~/workspace/section-zero/repo && for id in PDF-SEG-CONTEXT-U6S4-noema-REG40 PDF-SEG-CONTEXT-U6S4-ravi-REG40 PDF-SEG-CONTEXT-U7S2-noema-REG41 PDF-SEG-CONTEXT-U7S2-ravi-REG41 PDF-SEG-CONTEXT-U7S3-ravi-REG42 PDF-SEG-CONTEXT-U7S4-ravi-REG43; do echo -n "$id "; git show FETCH_HEAD:section-zero/jobs/plans/job_instances/$id.md | grep -m1 "^lifecycle:"; done
+12:32:40 step 8 EXIT 0
+12:32:46 step 9 RUN bash -c ls plans/hq/lane_wakeup/Context/20261219-1229* ; ls ~/workspace/goals/section-zero-polish-through-language-space/hidden_files/gitq/ 2>/dev/null | head; find . -maxdepth 3 -name "*gitq*" -o -maxdepth 3 -name "queue*" | head -20
+12:32:48 step 9 EXIT 0
+12:33:21 step 10 RUN python3 plans/context/jobcommit.py TLDR-1231 Context 1231 picked none lane_wake exit4 --files plans/hq/lane_wakeup/Context/20261219-1231.md plans/hq/lane_wakeup/Context/20261219-1231.session.log --author ravi
+12:33:22 step 10 EXIT 0
