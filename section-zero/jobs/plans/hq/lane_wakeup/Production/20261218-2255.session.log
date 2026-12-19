@@ -1,0 +1,15 @@
+session_id: prod-worker-20261218-2255-120556
+22:56:19 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+22:56:26 step 1 EXIT 0 fd2fa89aad batch 22:54:56: 2 jobs (+64 -0 lines, 5 files) 
+22:56:26 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+22:56:26 step 2 EXIT 0 seen 
+22:56:26 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+22:56:27 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+22:56:27 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+22:56:28 step 4 EXIT 0 communication 
+22:56:48 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2255 --side ravi --run-kind production --claim
+22:57:09 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+22:57:28 step 6 RUN production census + U6-U8 STATUS/score files
+22:57:29 step 6 EXIT 0 census+U6-U8 checked
+22:58:06 DECIDE picked none exit3, production caught up, no MINT ask; actions route resp-debt/exit-none and U6v7/U7v5/U8v6 bridge work
+22:58:06 step 7 RUN python3 plans/context/jobcommit.py TLDR-P2255 wakeup --files TLDR+log --author ravi
