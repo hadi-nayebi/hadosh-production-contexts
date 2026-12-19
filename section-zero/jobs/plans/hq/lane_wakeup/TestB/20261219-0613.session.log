@@ -1,0 +1,72 @@
+session_id: testb-worker-3f0ae3df-dd36-44f4-9535-dcd8d134af6c
+06:13:57 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+06:13:59 step 1 EXIT 0 b309b89ef294
+06:13:59 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+06:13:59 step 2 EXIT 0 seen
+06:13:59 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb-0613-asks-open.txt; wc -l ~/workspace/scratch/testb-0613-asks-open.txt; head -5 ~/workspace/scratch/testb-0613-asks-open.txt; tail -5 ~/workspace/scratch/testb-0613-asks-open.txt
+06:13:59 step 3 EXIT 0 247 /home/hatch/workspace/scratch/testb-0613-asks-open.txt
+06:13:59 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+06:13:59 step 4 EXIT 0 truth
+06:14:04 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0613 --side ravi --claim
+06:14:11 step 5 EXIT 0 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+06:14:18 step 6 RUN cat plans/job_instances/PDF-SEG-CONTEXT-U13S2-ravi-REG24.md
+06:14:18 step 6 EXIT 0 ---
+06:14:18 step 7 RUN for f in plans/job_instances/PDF-SEG-CONTEXT-U13S3-noema-REG22.md plans/job_instances/PDF-SEG-CONTEXT-U11S2-ravi-REG19.md plans/hq/lane_wakeup/TestB/20261219-0604-resp.md plans/hq/lane_wakeup/TestB/20261219-0604.md plans/hq/lane_wakeup/TestB/20261219-0604.session.log plans/job_types/_later/PDF-SEG-CONTEXT.md; do echo "--- $f"; head -c 2500 "$f"; echo; done
+06:14:18 step 7 EXIT 0 --- plans/job_instances/PDF-SEG-CONTEXT-U13S3-noema-REG22.md
+06:14:22 step 8 RUN cat plans/job_instances/PDF-SEG-CONTEXT-U12S5-ravi-REG23/context_pack.md; echo ---SUBMIT---; cat plans/job_instances/PDF-SEG-CONTEXT-U12S5-ravi-REG23.files/submit.md
+06:14:22 step 8 EXIT 0 unit: unit-12
+06:14:22 step 9 RUN python3 -c "import json; d=json.load(open('plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json')); print(json.dumps(d,indent=1)[:9000])"
+06:14:23 step 9 EXIT 0 {
+06:14:23 step 10 RUN grep -n -A3 -B3 'B103' plans/context/units/unit-13/TRANSCRIPT_LOCKED.md | head -120
+06:14:23 step 10 EXIT 0 2-Hadi 06:27: "Okay, this is a very good version for unit 13 and one decision make and you can lock it — is it good to say 12,000 years of human history and 12,000 dimensions have 
+06:14:29 step 11 RUN cd ~/workspace/section-zero/repo && git rev-parse FETCH_HEAD && for p in section-zero/jobs/plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json section-zero/jobs/plans/context/units/unit-13/TRANSCRIPT_LOCKED.md section-zero/jobs/plans/context/STANDARDS.draft.json; do echo "$p $(git rev-parse FETCH_HEAD:$p)"; done
+06:14:29 step 11 EXIT 128 FETCH_HEAD
+06:14:29 step 12 RUN cat plans/job_types/_later/PDF-SEG-CONTEXT.md
+06:14:29 step 12 EXIT 0 # PDF-SEG-CONTEXT — DO LATER findings
+06:14:29 step 13 RUN python3 - <<'PY2'
+import glob,re,collections
+c=collections.Counter(); rows=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read(); fm=t.split('---')[1] if t.startswith('---') else ''
+ lc=re.search(r'^lifecycle: (\S+)',fm,re.M); side=re.search(r'^side: (\S+)',fm,re.M); rk=re.search(r'^run_kind: (\S+)',fm,re.M)
+ if lc and lc.group(1) in ('CLAIMABLE','PENDING','SUBMITTED','IN_REVIEW','CLAIMED'):
+  c[lc.group(1)]+=1; rows.append((lc.group(1),side.group(1) if side else '?',rk.group(1) if rk else '?',f.split('/')[-1]))
+print(dict(c))
+for r in sorted(rows): print(r)
+PY2
+06:14:29 step 13 EXIT 0 {'PENDING': 1, 'IN_REVIEW': 4, 'CLAIMABLE': 1, 'CLAIMED': 1}
+06:14:33 step 14 RUN git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse origin/muse/sz-jobs; for p in section-zero/jobs/plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json section-zero/jobs/plans/context/units/unit-13/TRANSCRIPT_LOCKED.md section-zero/jobs/plans/context/STANDARDS.draft.json; do echo "$p $(git rev-parse origin/muse/sz-jobs:$p)"; done
+06:14:36 step 14 EXIT 0 e84b57d5f25c6416aae23a7c488778da9e4bae1a
+06:14:42 step 15 RUN inspect STANDARDS.draft.json T1/V41/unit-13 entries
+06:14:42 step 15 EXIT 0 standards structure inspected
+06:14:42 DECIDE cite fresh head e84b57d5f25c6416aae23a7c488778da9e4bae1a for all claims; segments/transcript blobs match pins, standards blob moved 02ed877b->903f9070 so verify cited standard lines verbatim at fresh head
+06:14:51 step 16 RUN write context_pack.md + submit.md for PDF-SEG-CONTEXT-U13S2-ravi-REG24 (Purpose first, exact narration, S1 carry-in)
+06:14:51 step 16 EXIT 0 context_pack.md and submit.md written
+06:14:56 step 17 RUN python3 plans/core/jobs/pdf_checks.py context plans/job_instances/PDF-SEG-CONTEXT-U13S2-ravi-REG24/context_pack.md --unit unit-13 --segment S2 --segment-index 2 --prev-segment S1 --standards-ids "T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44 V45" --root . && test "$(grep -c '^- Purpose: ' plans/job_instances/PDF-SEG-CONTEXT-U13S2-ravi-REG24/context_pack.md)" = 1
+06:15:00 step 17 EXIT 0 PASS
+06:15:00 step 18 RUN python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-SEG-CONTEXT-U13S2-ravi-REG24.files/submit.md --instance PDF-SEG-CONTEXT-U13S2-ravi-REG24 --keys result
+06:15:00 step 18 EXIT 0 note: PASS
+06:15:00 step 19 RUN python3 plans/core/jobs/jobs.py --help | head -40
+06:15:00 step 19 EXIT 0 usage: jobs.py [-h]
+06:15:07 step 20 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U13S2-ravi-REG24 --output plans/job_instances/PDF-SEG-CONTEXT-U13S2-ravi-REG24/context_pack.md --by TestB-0613
+06:15:07 step 20 EXIT 0 PDF-SEG-CONTEXT-U13S2-ravi-REG24 REGRESSION round REG24 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a prop
+06:15:07 step 21 RUN grep -E '^(lifecycle|claimed_by):' plans/job_instances/PDF-SEG-CONTEXT-U13S2-ravi-REG24.md; python3 plans/hq/asks.py add --help
+06:15:07 step 21 EXIT 1 lifecycle: SUBMITTED
+06:15:13 step 22 RUN python3 - <<'PY2'
+import glob,re,collections
+c=collections.Counter(); rows=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read(); fm=t.split('---')[1] if t.startswith('---') else ''
+ lc=re.search(r'^lifecycle: (\S+)',fm,re.M); side=re.search(r'^side: (\S+)',fm,re.M)
+ if lc and lc.group(1) in ('CLAIMABLE','PENDING','SUBMITTED','IN_REVIEW','CLAIMED'):
+  c[lc.group(1)]+=1; rows.append((lc.group(1),side.group(1) if side else '?',f.split('/')[-1]))
+print(dict(c))
+for r in sorted(rows): print(r)
+PY2
+06:15:13 step 22 EXIT 0 ('SUBMITTED', 'ravi', 'PDF-SEG-CONTEXT-U13S2-ravi-REG24.md')
+06:15:13 step 23 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what "Refill ravi-side TestB reservoir after REG24 claim: CLAIMABLE left is noema REG24 only, PENDING REG19 noema, ravi REG13/REG22/REG23 IN_REVIEW awaiting other-side cross-review" --evidence "TestB 0613 claimed REG24 ravi checks 2/2 seal ENG-seal-06150739, scan post-seal CLAIMABLE 1 noema PENDING 1 noema IN_REVIEW 4 SUBMITTED 1, resp-debt 6 oldest 20261218-1603, fresh head e84b57d5f25c, repeats A-37/A-1255"
+06:15:13 step 23 EXIT 0 A-1258
+06:15:26 step 24 RUN write TLDR plans/hq/lane_wakeup/TestB/20261219-0613.md
+06:15:26 step 24 EXIT 0 TLDR written
+06:15:31 step 25 RUN python3 plans/context/jobcommit.py TLDR-B0613 "TestB 0613 wakeup REG24 submitted" --files plans/job_instances/PDF-SEG-CONTEXT-U13S2-ravi-REG24.md plans/job_instances/PDF-SEG-CONTEXT-U13S2-ravi-REG24/context_pack.md plans/job_instances/PDF-SEG-CONTEXT-U13S2-ravi-REG24.files/submit.md plans/hq/lane_wakeup/TestB/20261219-0613.md plans/hq/lane_wakeup/TestB/20261219-0613.session.log plans/hq/asks.jsonl --author ravi
+06:15:32 step 25 EXIT 0 2026-12-19 06:15:32 QUEUED TLDR-B0613 catalog/done (rowless): TestB 0613 wakeup REG24 submitted (6 files, depth 9)

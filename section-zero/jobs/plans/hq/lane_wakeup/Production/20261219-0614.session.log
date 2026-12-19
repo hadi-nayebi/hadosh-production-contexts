@@ -1,0 +1,13 @@
+session_id: prod-worker-20261219-0614-c3
+06:14:16 step 0 DECIDE read OPS-LANE-WAKEUP v15 + previous 0611 wake/resp; resp-debt escalation not pick block
+06:14:20 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+06:14:23 step 1 EXIT 0 FETCH_HEAD dba5713c26be batch 06:13:54
+06:14:30 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+06:14:31 step 2 EXIT 0 seen; open 195 lines; lens production
+06:14:35 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0614 --side ravi --run-kind production --claim
+06:14:42 step 3 EXIT 4 NONE claimable; SKIPPED PDF-SEG-CONTEXT-U13S2-noema-REG24 side noema; Review instead PDF-SEG-CONTEXT-U12S5-noema-REG23; resp-debt debt=4 oldest 20261218-0110
+06:14:45 step 4 RUN python3 census production instances + REG23/REG24 lifecycle
+06:14:45 step 4 EXIT 0 production DONE267 HELD37 REJECTED5 INVALIDATED11 CANCELLED5 total325 CLAIMABLE0 SUBMITTED0; noema-REG23 IN_REVIEW, ravi-REG23 IN_REVIEW, ravi-REG24 CLAIMED TestB-0613, noema-REG24 CLAIMABLE
+06:14:52 step 5 RUN grep asks A-707/A-949/A-1007 + exit:none count in today resps
+06:14:52 step 5 EXIT 0 all three asks still open REPEATED; exit: none in 115 of 116 Production resps today
+06:15:00 step 6 DECIDE picked none exit4 caught up, no MINT ask; cross-review owed is agent action this wake, worker never stamps

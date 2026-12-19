@@ -1,0 +1,17 @@
+session_id: ctx-worker-20261219-0614-1df75e56
+06:14:32 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+06:14:33 step 1 EXIT 0 fetch muse/sz-jobs
+06:14:33 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+06:14:33 step 2 EXIT 0 seen
+06:14:33 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+06:14:34 step 3 EXIT 0 open asks 151 lines
+06:14:34 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+06:14:34 step 4 EXIT 0 allocation
+06:14:38 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0614 --side ravi --claim
+06:14:45 step 5 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED PDF-SEG-CONTEXT-U13S2-noema-REG24: side noema != ravi SKIPPED PDF-SEG-DRAFT-U11S1-ravi-REG13: own-side SUBMITTED: its single review must be the other side's cross-review (a lane stamp would close it to DONE with no star) SKIPPED PDF-SEG-CONTEXT-U12S5-ravi-REG23: own-side SUBMITTED
+06:14:55 step 6 RUN deliverable check1 pdf_checks context + purpose grep
+06:14:58 step 6 EXIT 0 pdf_checks context purpose=1
+06:14:58 step 7 RUN deliverable check2 container_checks note
+06:14:58 step 7 EXIT 0 container_checks note
+06:15:13 DECIDE cross-review evidence supports verdict yes: checks 2/2 exit 0, 5 sampled claims 0 wrong vs locked transcript/segments, partner diff wording-only; worker does not stamp, agent stamps
+06:15:13 step 8 RUN python3 plans/context/jobcommit.py TLDR-0614 "Context 0614 review REG23" --files plans/hq/lane_wakeup/Context/20261219-0614.md plans/hq/lane_wakeup/Context/20261219-0614.session.log plans/hq/asks.jsonl --author ravi

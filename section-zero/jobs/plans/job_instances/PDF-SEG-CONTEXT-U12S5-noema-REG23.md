@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U12S5-noema-REG23
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG23 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-12 S5 (panels P11,P12; beats B101.1,B101.2, no consolidations) from DONE PDF-SEGMENT-U12-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-12 S5 (earlier unit-12: S4 REG3, S2
@@ -163,19 +163,28 @@ history:
 - 2026-12-19T11:04:59+00:00 CLAIMABLE->CLAIMED by Execute-0555
 - 2026-12-19T11:07:10+00:00 CLAIMED->RUNNING
 - 2026-12-19T11:07:10+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U12S5-noema-REG23/context_pack.md
-- '2026-12-19T11:12:28+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0609'
+- 2026-12-19T11:12:28+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0609
+- 2026-12-19T11:15:23+00:00 IN_REVIEW->DONE
 maker_run: Execute-0555
 kill_at: '2026-12-19T11:24:59+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U12S5-noema-REG23/context_pack.md
 side_review:
   by: noema-antistall0609
   verdict: 'yes'
-  evidence: 'side review wake0609 from fresh blobs answering r-2456: context_pack exactly one Purpose; B101.1/B101.2 narration verbatim vs locked unit-12 transcript at pin 02331227; segments.json S5 = B101.1+B101.2 panels P11/P12 no consolidations; carry_in unit-12/S4 correct; all 4 distinct cites resolve 200 at pinned commit; 0/5 sampled claims wrong'
+  evidence: 'side review wake0609 from fresh blobs answering r-2456: context_pack exactly one Purpose; B101.1/B101.2 narration verbatim vs locked unit-12 transcript at pin 02331227; segments.json S5 = B101.1+B101.2
+    panels P11/P12 no consolidations; carry_in unit-12/S4 correct; all 4 distinct cites resolve 200 at pinned commit; 0/5 sampled claims wrong'
   at: '2026-12-19T11:12:28+00:00'
 side_reviews:
 - by: noema-antistall0609
   verdict: 'yes'
   at: '2026-12-19T11:12:28+00:00'
+reviewed_at: '2026-12-19T11:15:23+00:00'
+review_wait_minutes: 8.2
+review:
+  by: ravi-context-agent
+  verdict: 'yes'
+  evidence: checks 2/2 exit 0 rerun Context 0614; 5 sampled claims 0/5 wrong vs locked unit-12 transcript and DONE segments.json S5 P11 B101.1 P12 B101.2; partner diff wording only
+  at: '2026-12-19T11:15:23+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
