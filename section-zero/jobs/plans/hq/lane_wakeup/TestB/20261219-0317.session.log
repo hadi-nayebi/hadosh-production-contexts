@@ -1,0 +1,11 @@
+session_id: testb-0317-a9aaca6d
+03:17:23 step 1 RUN git fetch + asks seen/open/lens
+03:17:36 step 1 EXIT 0 fetch 2eea6b576b asks open 197 lens truth
+03:17:36 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0317 --side ravi --claim
+03:18:10 step 2 EXIT 3 NONE claimable resp-debt 6 oldest 20261218-1603
+03:18:10 step 3 RUN demand_stat / queue counts fresh git
+03:18:41 step 3 EXIT 0 demand 230/100 ravi 0 ready noema 0 ready stars 55 graduated 9/101 fresh 3831cd0460
+03:18:41 DECIDE picked none is mint fault repeats A-1175/A-37, truth lens: demand_stat and lane_wake agree 0 ready, minted 226 to 230 yet none claimable
+03:18:41 step 4 RUN asks.py add MINT picked-none
+03:19:12 step 4 EXIT 0 ask A-1177
+03:19:12 step 5 RUN write TLDR + jobcommit TLDR-B0317
