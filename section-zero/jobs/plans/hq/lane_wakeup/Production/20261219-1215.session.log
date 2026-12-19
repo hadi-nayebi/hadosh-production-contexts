@@ -1,0 +1,27 @@
+session_id: prod1215-7874e3f6
+12:16:42 step 1 RUN head -30 plans/hq/lane_wakeup/Production/20261219-1213.md; echo ---RESP---; head -30 plans/hq/lane_wakeup/Production/20261219-1213-resp.md
+12:16:42 step 1 EXIT 0 [WAKEUP · Production · MINIMAL] 1213
+12:16:50 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+12:16:50 step 2 EXIT 0 seen
+12:16:50 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr | head -40; python3 plans/hq/asks.py open --job sz-prod-lane-tldr | wc -l
+12:16:51 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it 
+12:17:01 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1215 --side ravi --run-kind production --claim
+12:17:10 step 4 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+12:17:17 step 5 RUN grep -l 'run_kind: production' plans/job_instances/*.md | wc -l; grep -A2 -B8 'lifecycle: IN_REVIEW' plans/job_instances/PDF-SEG-CONTEXT-U6S4-ravi-REG40.md plans/job_instances/PDF-SEG-CONTEXT-U7S2-ravi-REG41.md 2>/dev/null | head -30; grep -h '^lifecycle:' plans/job_instances/*.md | sort | uniq -c | sort -rn | head
+12:17:17 step 5 EXIT 0 325
+12:17:29 step 6 RUN python3 - <<'PY'
+import glob,re,collections
+c=collections.Counter()
+for f in glob.glob('plans/job_instances/*.md'):
+    t=open(f,errors='ignore').read()
+    fm=t.split('---')[1] if t.startswith('---') else ''
+    if re.search(r'^run_kind: production',fm,re.M):
+        m=re.search(r'^lifecycle: (\S+)',fm,re.M); c[m.group(1) if m else '?']+=1
+print('production',dict(c))
+PY
+12:17:29 step 6 EXIT 0 production {'DONE': 267, 'REJECTED': 5, 'INVALIDATED': 11, 'HELD': 37, 'CANCELLED': 5}
+12:17:40 step 7 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/asks1215.txt; grep -E 'A-(699|1372) ' ~/workspace/scratch/asks1215.txt | cut -c1-200; wc -l < ~/workspace/scratch/asks1215.txt; date '+%H:%M:%S'
+12:17:40 step 7 EXIT 0 🔴 REPEATED A-699 LANE · Close Production resp-debt 20261218-0110 with a paired OPS-LANE-RESPOND response (exit + lesson/diagnosis) so wakeup reports stop repeat
+12:17:50 DECIDE picked-none exit4 caught up; no new ask, carry A-699/A-1372
+12:18:18 step 8 RUN python3 plans/context/jobcommit.py TLDR-P1215 'Production 1215 picked none caught up' --files plans/hq/lane_wakeup/Production/20261219-1215.md plans/hq/lane_wakeup/Production/20261219-1215.session.log plans/hq/asks.jsonl --author ravi
+12:18:22 step 8 EXIT 0 2026-12-19 12:18:22 QUEUED TLDR-P1215 catalog/done (rowless): Production 1215 picked none caught up (3 files, depth 6)

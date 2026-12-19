@@ -9023,3 +9023,10 @@
 {"ev": "add", "id": "A-1412", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Stop duplicate cross-review allocation: lane_wake gave TestB cross-review of REG39-R while ravi-Production-agent stamped it DONE yes in parallel; one review claim must exclude other lanes", "evidence": "TestB 1212 lane_wake REVIEW PDF-SEG-CONTEXT-U6S3-noema-REG39-R; instance history IN_REVIEW->DONE 2026-12-19T17:14:09Z review by ravi-Production-agent yes before TestB agent stamp; checks 2/2, sampled 0/5 wrong", "concept": "C188", "ts": "2026-12-19T17:15:43Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T17:16:50Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T17:16:50Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T17:18:12Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T17:18:12Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T17:18:30Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T17:18:30Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T17:18:38Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T17:19:05Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T17:19:05Z"}

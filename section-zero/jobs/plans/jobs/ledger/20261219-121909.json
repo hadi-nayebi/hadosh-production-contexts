@@ -1,0 +1,67 @@
+[
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U7S3-ravi-REG42",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U7S3-ravi-REG42.md"
+  ],
+  "deletes": [],
+  "lines_added": 168,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U7S3-ravi-REG42",
+  "enqueued_at": 1797700699.7513878
+ },
+ {
+  "job_id": "TLDR-P1215",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1215.md",
+   "hq/lane_wakeup/Production/20261219-1215.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 53,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1215 picked none caught up",
+  "enqueued_at": 1797700702.4080212
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U7S3-noema-REG42",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U7S3-noema-REG42.md"
+  ],
+  "deletes": [],
+  "lines_added": 167,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U7S3-noema-REG42",
+  "enqueued_at": 1797700705.4841805
+ },
+ {
+  "job_id": "SWEEP-1219",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-1216__context__1216.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
