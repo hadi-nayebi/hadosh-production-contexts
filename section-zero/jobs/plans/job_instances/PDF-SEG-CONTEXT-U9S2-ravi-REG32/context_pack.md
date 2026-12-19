@@ -1,0 +1,17 @@
+unit: unit-09
+segment: S2
+segment_index: 2
+standards: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44 V45
+carry_in: unit-09/S1 one idea, boat, carried out of English into Spanish as barco, same idea and same direction, that trip named a translation, both local spaces glowing
+- Purpose: pull back from the single English-to-Spanish trip to reveal that every language has a direction of its own with the same idea waiting in each, naming that whole arrangement language space cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @be77862f6e0f31c492894077dd5b10fed136bf43
+- S2 is segment index 2 of 5 in unit-09, panels P5, P6 and P7 carrying beats B085.1, B086 and B086.1 one panel per beat, with no consolidations cite: section-zero/jobs/plans/job_instances/PDF-SEGMENT-U9-pool-PROD/segments.json @be77862f6e0f31c492894077dd5b10fed136bf43
+- P5 carries beat B085.1 alone and is silent, about 3 seconds, with no balloon words: pull back, local clusters fade into averages, more languages appear, words pop out and family clusters form cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @be77862f6e0f31c492894077dd5b10fed136bf43
+- P6 balloon exact words B086: "Every language has a direction of its own, and the same idea waits in each of them: bateau, Boot, fune, ghayegh." cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @be77862f6e0f31c492894077dd5b10fed136bf43
+- P6 visual: the boat idea lights at several language tips as each word is named cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @be77862f6e0f31c492894077dd5b10fed136bf43
+- P7 balloon exact words B086.1: "This is language space." cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @be77862f6e0f31c492894077dd5b10fed136bf43
+- P7 visual: the wide reveal of the whole arrangement cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @be77862f6e0f31c492894077dd5b10fed136bf43
+- The S1 material before this segment, boat carried to barco and the trip named a translation in beats B083 to B085, belongs to panels P1 to P4 and is carry-in state only, not new P5 to P7 content cite: section-zero/jobs/plans/job_instances/PDF-SEGMENT-U9-pool-PROD/segments.json @be77862f6e0f31c492894077dd5b10fed136bf43
+- The S3 material after this segment, a model learning the directions from translations and each pair as a small equation in beats B086.2 and B086.3, belongs to panels P8 and P9 and must not be drawn or lettered in P5 to P7 cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @be77862f6e0f31c492894077dd5b10fed136bf43
+- Every local space is an object with 13 arrows, so each language space shown in the pull-back keeps that approved form rather than a redrawn grammar cite: section-zero/jobs/plans/context/STANDARDS.draft.json @be77862f6e0f31c492894077dd5b10fed136bf43
+- Narration adds meaning and the picture carries motion, so P5 stays silent while the pull-back happens and the P6 and P7 balloons carry the exact locked words cite: section-zero/jobs/plans/context/STANDARDS.draft.json @be77862f6e0f31c492894077dd5b10fed136bf43
+- Apply the transcript and visual standards groups whole, never cherry-picked single standards cite: section-zero/jobs/plans/context/STANDARDS.draft.json @be77862f6e0f31c492894077dd5b10fed136bf43
