@@ -1,0 +1,16 @@
+session_id: testb-worker-20261219-1315-1797704134
+13:15:42 step 1 RUN git fetch + read OPS-LANE-WAKEUP
+13:15:44 step 1 EXIT 0 fetched
+13:15:50 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+13:15:50 step 2 EXIT 0 asks
+13:15:50 step 2 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+13:15:50 step 2 EXIT 0 asks
+13:15:50 step 2 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+13:15:50 step 2 EXIT 0 asks
+13:16:01 step 3 RUN lane_wake --lane TestB --worker TestB-1315 --side ravi --claim
+13:16:08 step 3 EXIT 4 picker
+13:16:28 step 4 RUN queue census REG44/45 + claimable
+13:16:28 step 4 EXIT 0 census
+13:16:47 DECIDE picked none exit4; no eligible review/xrev/pass2 for TestB (ravi REG44/45 IN_REVIEW await other side; noema REG44 DONE, REG45 CLAIMED Forward-1309)
+13:17:09 step 5 RUN jobcommit TLDR-B1315
+13:17:10 step 5 EXIT 0 jobcommit queued TLDR-B1315

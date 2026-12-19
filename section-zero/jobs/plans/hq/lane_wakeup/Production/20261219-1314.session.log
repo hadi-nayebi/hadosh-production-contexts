@@ -1,0 +1,14 @@
+session_id: prod-worker-20261219-1314-m7k2
+13:14:18 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+13:14:20 step 1 EXIT 0 fresh head later f445b5b33f
+13:15:01 step 2 RUN ls -t plans/hq/lane_wakeup/Production; cat 20261219-1311.md + resp
+13:15:01 step 2 EXIT 0 previous picked none, REG44-noema cross-reviewed DONE in resp
+13:15:10 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+13:15:10 step 3 EXIT 0 seen; open 210 all REPEATED A-123..A-1432; lens truth
+13:15:30 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1314 --side ravi --run-kind production --claim
+13:15:35 step 4 EXIT 3 NONE claimable; ESCALATION resp-debt debt=6 oldest 20261218-0110
+13:15:45 step 5 RUN production lifecycle count from instance front matter + git head
+13:15:45 step 5 EXIT 0 production 325 DONE267 HELD37 open0; SUBMITTED none; IN_REVIEW REG44-ravi REG45-ravi
+13:16:00 step 6 RUN grep lifecycle REG44/REG45 both sides local + git
+13:16:00 step 6 EXIT 0 REG44-noema DONE local; REG45-noema CLAIMED local SUBMITTED git; ravi copies IN_REVIEW local SUBMITTED git
+DECIDE caught up, no MINT ask (Hadi 19:00), capacity to graduation support via actions

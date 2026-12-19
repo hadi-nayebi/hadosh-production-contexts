@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261219-1312-a7f3
+13:12:35 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + read OPS-LANE-WAKEUP v15 + prev 1309 TLDR/resp
+13:13:00 step 1 EXIT 0 fresh head 25eea28b00 at fetch; OPS-LANE-WAKEUP v15 + prev 1309 TLDR/resp read, paired
+13:13:04 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open --job sz-ctx-lane-tldr; lens --job sz-ctx-lane-tldr --next
+13:13:11 step 2 EXIT 0 asks seen ok, open 198 oldest A-53 REPEATED, lens communication
+13:13:11 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1312 --side ravi --claim
+13:13:49 step 3 EXIT 0 REVIEW PDF-SEG-CONTEXT-U7S5-noema-REG44 cross-review offered, 2 SKIPPED
+13:13:49 step 4 RUN read instance+type+deliverables+partner REG44
+13:14:15 step 4 EXIT 0 pack 13 cited claims header unit-07/S5/index5 carry_in S4; partner ravi REG44 IN_REVIEW pack present
+13:14:15 step 5 RUN deliverable checks verbatim (2) + sample 5 claims vs pinned sources + partner diff
+13:14:58 step 5 EXIT 0 checks 2/2 exit 0; sampled 5 claims wrong 0/5; partner diff cite-sha+wording+order only
+13:14:58 step 6 RUN recheck REG44 lifecycle + REG40/42/44/45 states in fresh git and local (double-stamp guard)
+13:16:09 step 6 EXIT 0 fresh head 329548c967 REG44-noema DONE (ravi-Production-agent 13:13:54 during wake), ravi REG44+REG45 IN_REVIEW local, noema REG45 CLAIMED, REG40+REG42-ravi DONE local
+DECIDE evidence supports yes but agent must not stamp again; route F1 A-244 F2 A-89
+13:16:09 step 7 RUN write TLDR 20261219-1312.md + jobcommit TLDR-1312
+13:16:34 step 7 EXIT 0 QUEUED TLDR-1312 depth 12

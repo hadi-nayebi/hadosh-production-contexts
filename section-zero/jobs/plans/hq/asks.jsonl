@@ -9175,3 +9175,17 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T18:11:56Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T18:13:04Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T18:13:04Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T18:15:14Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T18:15:14Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T18:15:27Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "truth", "ts": "2026-12-19T18:15:28Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T18:15:50Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T18:15:50Z"}
+{"ev": "add", "id": "A-1433", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main answer n-3178+n-3179 by name in one post-delivery r-note also carrying DASHBOARD 13:03; cross REG44-noema, flip REG45-ravi, land REG44-ravi re-stamp gate fix", "evidence": "r-2511..r-2514 sent, r-2513 answers n-3174/n-3175 r-2514 answers n-3176/n-3177, none names n-3178/n-3179; dashboard13:03 block cites r-2512 created12:47; REG40/42-ravi cross DONE REG45 pass2 clean REG44-noema IN_REVIEW REG45-noema CLAIMABLE; remote inbox list truncated1000 local n-3179 newest", "concept": "C266", "ts": "2026-12-19T18:15:54Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T18:17:50Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T18:17:51Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T18:17:55Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T18:17:55Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T18:18:15Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T18:18:41Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T18:18:41Z"}

@@ -1,0 +1,32 @@
+session_id: testb-worker-20261219-1310-e21d53ef
+13:11:23 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+13:11:24 step 1 EXIT 0 
+13:11:24 step 2 RUN git -C /home/hatch/workspace/section-zero/repo rev-parse FETCH_HEAD
+13:11:24 step 2 EXIT 0 25eea28b001c8a3da0daebd45dd64bcfa926b4dc
+13:11:24 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+13:11:24 step 3 EXIT 0 seen
+13:11:24 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+13:11:25 step 4 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exit4 NONE claimable · flaw:
+13:11:25 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+13:11:25 step 5 EXIT 0 production
+13:11:36 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1310 --side ravi --claim
+13:11:44 step 6 EXIT 0 [lane TestB] killed now: none · unlocked: 1 ['PDF-SEG-CONTEXT-U8S2-ravi-REG45'] · running own: none · blocked own (agent's to route): none
+13:13:00 step 7 RUN ls plans/job_instances/PDF-SEG-CONTEXT-U7S4-noema-REG43/context_pack.md plans/job_instances/PDF-SEG-CONTEXT-U6S4-noema-REG40/context_pack.md plans/hq/lane_wakeup/TestB/20261219-1304-resp.md plans/hq/lane_wakeup/TestB/20261219-1304.md plans/hq/lane_wakeup/TestB/20261219-1307.session.log plans/job_types/_later/PDF-SEG-CONTEXT.md
+13:13:00 step 7 EXIT 0 plans/hq/lane_wakeup/TestB/20261219-1304-resp.md
+13:13:00 step 8 RUN git -C /home/hatch/workspace/section-zero/repo ls-tree 25eea28b001c8a3da0daebd45dd64bcfa926b4dc -- section-zero/jobs/plans/job_instances/PDF-SEGMENT-U8-ravi-REG13/segments.json section-zero/jobs/plans/context/units/unit-08/TRANSCRIPT_LOCKED.md section-zero/jobs/plans/context/STANDARDS.draft.json
+13:13:00 step 8 EXIT 0 100644 blob 02ed877b55a3918d22303713c825040800d81cb2	section-zero/jobs/plans/context/STANDARDS.draft.json
+13:13:19 step 9 RUN write context_pack.md + submit.md
+13:13:19 step 9 EXIT 0 pack written
+13:13:26 step 10 RUN python3 plans/core/jobs/pdf_checks.py context plans/job_instances/PDF-SEG-CONTEXT-U8S2-ravi-REG45/context_pack.md --unit unit-08 --segment S2 --segment-index 2 --prev-segment S1 --standards-ids T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44 V45 --root .
+13:13:30 step 10 EXIT 0 PASS
+13:13:30 step 11 RUN grep -c ^- Purpose:  plans/job_instances/PDF-SEG-CONTEXT-U8S2-ravi-REG45/context_pack.md
+13:13:30 step 11 EXIT 0 1
+13:13:42 DECIDE pack critiqued twice vs objective: purpose story not structural, exact balloons B079.4-6, carry_in unit-08/S1, no S1 repeat as new, no S3 invention, whole standards groups + 13-arrow/narration claims (REG39 lesson), cites blob-exact at 25eea28
+13:13:42 step 12 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U8S2-ravi-REG45 --output context_pack.md --by TestB-1310
+13:13:43 step 12 EXIT 0 PDF-SEG-CONTEXT-U8S2-ravi-REG45 REGRESSION round REG45 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: un
+13:14:19 step 13 RUN write plans/hq/lane_wakeup/TestB/20261219-1310.md
+13:14:19 step 13 EXIT 0 TLDR written
+13:14:44 step 14 RUN grep -c ^picked: PDF-SEG-CONTEXT-U8S2-ravi-REG45 plans/hq/lane_wakeup/TestB/20261219-1310.md
+13:14:44 step 14 EXIT 0 1
+13:14:44 step 15 RUN python3 plans/context/jobcommit.py TLDR-B1310 TestB-1310-REG45 --files plans/hq/lane_wakeup/TestB/20261219-1310.md plans/hq/lane_wakeup/TestB/20261219-1310.session.log plans/hq/asks.jsonl --author ravi
+13:14:56 step 15 EXIT 0 2026-12-19 13:14:56 QUEUED TLDR-B1310 catalog/done (rowless): TestB-1310-REG45 (3 files, depth 8)
