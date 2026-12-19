@@ -10009,3 +10009,236 @@
 {"ev": "reject", "id": "A-721", "why": "Stale lane-starvation snapshot, repeat of A-719; superseded by A-1486", "ts": "2026-12-19T22:04:28Z"}
 {"ev": "reject", "id": "A-722", "why": "NOEMA stamp/second-opinion ask; Noema stopped 2026-12-19 16:42", "ts": "2026-12-19T22:04:29Z"}
 {"ev": "reject", "id": "A-723", "why": "Stale ready-0/0 snapshot; superseded by A-1486 mint ahead + kept A-712 consolidation gate", "ts": "2026-12-19T22:04:30Z"}
+{"ev": "reject", "id": "A-724", "why": "Superseded: U13/U14 structures done 93/88 on 2026-12-19; FRESH-CHECK pool remint obsolete", "ts": "2026-12-19T22:04:30Z"}
+{"ev": "reject", "id": "A-725", "why": "PDF-chain RAISE10 test ask for U10, structure done 97 on 2026-12-19; competition ended 2026-12-18 21:37", "ts": "2026-12-19T22:04:31Z"}
+{"ev": "reject", "id": "A-727", "why": "Superseded: U7 v17 accepted final 2026-12-19 13:31; PANEL-IMAGE U7 regression remint obsolete", "ts": "2026-12-19T22:04:32Z"}
+{"ev": "reject", "id": "A-728", "why": "Stale lane-starvation/pass2 snapshot; superseded by A-1486 mint ahead + A-1482 picker fallback", "ts": "2026-12-19T22:04:32Z"}
+{"ev": "reject", "id": "A-729", "why": "Stale lane-starvation snapshot, repeat of A-728; superseded by A-1486", "ts": "2026-12-19T22:04:33Z"}
+{"ev": "reject", "id": "A-731", "why": "Picker sync/recheck snapshot absorbed by A-1482 picker fallback (2026-12-19)", "ts": "2026-12-19T22:04:34Z"}
+{"ev": "reject", "id": "A-733", "why": "NOEMA critique/claim ask; Noema stopped 2026-12-19 16:42, flagged-CLAIMABLE gate kept as A-856", "ts": "2026-12-19T22:04:35Z"}
+{"ev": "reject", "id": "A-734", "why": "Ledger-sweep ask superseded by this 2026-12-19 ask-ledger classification itself; no distinct work left", "ts": "2026-12-19T22:04:35Z"}
+{"ev": "reject", "id": "A-735", "why": "Stale star-headline snapshot 2026-12-18 (48 both sources); superseded by A-1484 fallback stamps", "ts": "2026-12-19T22:04:36Z"}
+{"ev": "reject", "id": "A-736", "why": "Superseded: U7 v17 accepted final 2026-12-19 13:31; SEG-DRAFT U7 regression remint obsolete", "ts": "2026-12-19T22:04:37Z"}
+{"ev": "reject", "id": "A-737", "why": "Cross-review claim-lock absorbed by A-1481 (Ravi runs all reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:04:37Z"}
+{"ev": "reject", "id": "A-739", "why": "Stale lane-starvation/pass2 snapshot; superseded by A-1486 mint ahead + A-1482 picker fallback", "ts": "2026-12-19T22:04:37Z"}
+{"ev": "reject", "id": "A-740", "why": "Duplicate of newer kept A-1044 (critique pass re-offer)", "ts": "2026-12-19T22:04:38Z"}
+{"ev": "reject", "id": "A-741", "why": "NOEMA confirm ask; Noema stopped 2026-12-19 16:42", "ts": "2026-12-19T22:04:39Z"}
+{"ev": "reject", "id": "A-742", "why": "Duplicate of newer kept A-806 (lifecycle gate landing, jobs-engine claim)", "ts": "2026-12-19T22:04:40Z"}
+{"ev": "reject", "id": "A-743", "why": "NOEMA kill/reactivate ask; Noema stopped 2026-12-19 16:42, U7 accepted final 13:31", "ts": "2026-12-19T22:04:40Z"}
+{"ev": "reject", "id": "A-744", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:04:41Z"}
+{"ev": "reject", "id": "A-745", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:04:41Z"}
+{"ev": "reject", "id": "A-746", "why": "Stale LEGIBILITY U9 aspect-label snapshot 2026-12-18; U9 structure done 89, v5 building 2026-12-19", "ts": "2026-12-19T22:04:42Z"}
+{"ev": "reject", "id": "A-750", "why": "Resp-done/review-stamp gate absorbed by A-1481 reviews + kept A-707 exit gate", "ts": "2026-12-19T22:04:44Z"}
+{"ev": "reject", "id": "A-752", "why": "Picker IN_REVIEW-only offer absorbed by A-1482 picker fallback; R38 later DONE per A-774", "ts": "2026-12-19T22:04:45Z"}
+{"ev": "reject", "id": "A-753", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:04:45Z"}
+{"ev": "reject", "id": "A-754", "why": "NOEMA kill/reactivate ask; Noema stopped 2026-12-19 16:42", "ts": "2026-12-19T22:04:46Z"}
+{"ev": "reject", "id": "A-755", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:04:47Z"}
+{"ev": "reject", "id": "A-756", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:04:47Z"}
+{"ev": "reject", "id": "A-757", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:04:48Z"}
+{"ev": "reject", "id": "A-758", "why": "Stale RAISE10 U8 R16 snapshot; U8 v29 landed 0a240fc8, v30 building, pass2 absorbed by A-1482/A-1484", "ts": "2026-12-19T22:04:48Z"}
+{"ev": "reject", "id": "A-759", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:04:49Z"}
+{"ev": "reject", "id": "A-760", "why": "NOEMA confirm ask; Noema stopped 2026-12-19 16:42", "ts": "2026-12-19T22:04:50Z"}
+{"ev": "reject", "id": "A-761", "why": "Duplicate of newer kept A-806 (lifecycle gate landing)", "ts": "2026-12-19T22:04:51Z"}
+{"ev": "reject", "id": "A-764", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:04:51Z"}
+{"ev": "reject", "id": "A-766", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:04:52Z"}
+{"ev": "reject", "id": "A-767", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:04:53Z"}
+{"ev": "reject", "id": "A-768", "why": "NOEMA side-review ask; Noema stopped 2026-12-19 16:42, reviews reassigned under A-1481", "ts": "2026-12-19T22:04:53Z"}
+{"ev": "reject", "id": "A-769", "why": "PDF-chain RAISE10 U8 test ask superseded: U8 v29 landed 0a240fc8, v30 building direct 2026-12-19", "ts": "2026-12-19T22:04:54Z"}
+{"ev": "reject", "id": "A-770", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:04:54Z"}
+{"ev": "reject", "id": "A-771", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:04:55Z"}
+{"ev": "reject", "id": "A-772", "why": "Stale claimable-0/0 + cold-score snapshot; superseded by A-1486 mint ahead and U6/U7 accepted, U8 v29 landed", "ts": "2026-12-19T22:04:56Z"}
+{"ev": "reject", "id": "A-773", "why": "NOEMA side-review/pass2/kill-scan ask; Noema stopped 2026-12-19 16:42, reviews under A-1481", "ts": "2026-12-19T22:04:56Z"}
+{"ev": "reject", "id": "A-774", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:04:57Z"}
+{"ev": "reject", "id": "A-775", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:04:58Z"}
+{"ev": "reject", "id": "A-776", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:04:59Z"}
+{"ev": "reject", "id": "A-777", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:04:59Z"}
+{"ev": "reject", "id": "A-778", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:00Z"}
+{"ev": "reject", "id": "A-779", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:01Z"}
+{"ev": "reject", "id": "A-780", "why": "Stale wait/star cross-review snapshot; superseded by A-1481 reviews + A-1482 picker fallback", "ts": "2026-12-19T22:05:02Z"}
+{"ev": "reject", "id": "A-781", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:03Z"}
+{"ev": "reject", "id": "A-783", "why": "NOEMA confirm ask; Noema stopped 2026-12-19 16:42", "ts": "2026-12-19T22:05:04Z"}
+{"ev": "reject", "id": "A-784", "why": "Duplicate of newer kept A-806 (lifecycle gate landing; A-806 names GAPS-0536 absent)", "ts": "2026-12-19T22:05:04Z"}
+{"ev": "reject", "id": "A-786", "why": "NOEMA side-review ask; Noema stopped 2026-12-19 16:42, reviews under A-1481", "ts": "2026-12-19T22:05:05Z"}
+{"ev": "reject", "id": "A-787", "why": "Stale S1/S2/S6 snapshot; superseded by A-1481/A-1482/A-1486", "ts": "2026-12-19T22:05:05Z"}
+{"ev": "reject", "id": "A-788", "why": "Duplicate of A-752 picker IN_REVIEW offer, absorbed by A-1482 picker fallback", "ts": "2026-12-19T22:05:06Z"}
+{"ev": "reject", "id": "A-789", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:06Z"}
+{"ev": "reject", "id": "A-790", "why": "Duplicate of newer kept A-795 (redo partner-name suffix swap)", "ts": "2026-12-19T22:05:07Z"}
+{"ev": "reject", "id": "A-791", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:08Z"}
+{"ev": "reject", "id": "A-792", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:09Z"}
+{"ev": "reject", "id": "A-793", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:09Z"}
+{"ev": "reject", "id": "A-794", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:10Z"}
+{"ev": "reject", "id": "A-796", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:11Z"}
+{"ev": "close", "id": "A-797", "evidence": "Done: A-811 evidence both ASSEMBLE-U7 REG7 copies DONE at fresh a3305a4d3803, pass2 gate cleared", "ts": "2026-12-19T22:05:14Z"}
+{"ev": "reject", "id": "A-798", "why": "Superseded: U11 structure done 93 on 2026-12-19; RAISE10 U11 remint obsolete, mint-ahead under A-1486", "ts": "2026-12-19T22:05:15Z"}
+{"ev": "reject", "id": "A-800", "why": "Superseded: U7 v17 accepted final 2026-12-19 13:31 and Noema reactivation path moot, Noema stopped 16:42", "ts": "2026-12-19T22:05:16Z"}
+{"ev": "reject", "id": "A-801", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:17Z"}
+{"ev": "reject", "id": "A-802", "why": "Stale S1/S2/S6 + ledger-behind snapshot; superseded by A-1481/A-1484/A-1486", "ts": "2026-12-19T22:05:18Z"}
+{"ev": "reject", "id": "A-803", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:19Z"}
+{"ev": "reject", "id": "A-804", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:19Z"}
+{"ev": "reject", "id": "A-805", "why": "NOEMA repair/confirm ask; Noema stopped 2026-12-19 16:42", "ts": "2026-12-19T22:05:20Z"}
+{"ev": "reject", "id": "A-807", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:20Z"}
+{"ev": "reject", "id": "A-809", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:20Z"}
+{"ev": "reject", "id": "A-811", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:21Z"}
+{"ev": "reject", "id": "A-812", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:21Z"}
+{"ev": "reject", "id": "A-813", "why": "NOEMA pass2 ask; Noema stopped 2026-12-19 16:42, U7 accepted final 13:31", "ts": "2026-12-19T22:05:22Z"}
+{"ev": "reject", "id": "A-814", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:23Z"}
+{"ev": "reject", "id": "A-815", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:24Z"}
+{"ev": "reject", "id": "A-816", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:24Z"}
+{"ev": "reject", "id": "A-817", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:25Z"}
+{"ev": "add", "id": "A-1492", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "sync local instance state from fresh git before lane_wake pick (or picker checks remote claim) so a remotely CLAIMED round is not shown CLAIMABLE/unclaimed locally", "evidence": "Production 1702 lane_wake exit4 SKIPPED PDF-SEG-DRAFT-U7S5-noema-REG48 local CLAIMABLE claimed_by empty; fresh git 5c914a1009f same instance CLAIMED Execute-1701 22:02:23Z; census production DONE267 HELD37 CLAIMABLE0 SUBMITTED0", "concept": "C188", "ts": "2026-12-19T22:05:25Z"}
+{"ev": "reject", "id": "A-820", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:26Z"}
+{"ev": "reject", "id": "A-821", "why": "Stale S1/S2/S5/S6 snapshot; superseded by A-1481/A-1482/A-1486", "ts": "2026-12-19T22:05:26Z"}
+{"ev": "reject", "id": "A-823", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:27Z"}
+{"ev": "reject", "id": "A-825", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:28Z"}
+{"ev": "reject", "id": "A-826", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:28Z"}
+{"ev": "reject", "id": "A-827", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:29Z"}
+{"ev": "reject", "id": "A-828", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:29Z"}
+{"ev": "reject", "id": "A-829", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:30Z"}
+{"ev": "reject", "id": "A-830", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:31Z"}
+{"ev": "reject", "id": "A-831", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:32Z"}
+{"ev": "reject", "id": "A-832", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:32Z"}
+{"ev": "reject", "id": "A-833", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:33Z"}
+{"ev": "reject", "id": "A-834", "why": "Duplicate of newer kept A-1215 (templated resp session logs)", "ts": "2026-12-19T22:05:34Z"}
+{"ev": "reject", "id": "A-835", "why": "Stale S1/S2/S6 mint-ahead snapshot; superseded by A-1486 mint ahead REG48", "ts": "2026-12-19T22:05:35Z"}
+{"ev": "reject", "id": "A-836", "why": "Stale single-instance safety-check snapshot 2026-12-18, U7 accepted final 2026-12-19 13:31; no distinct gate named", "ts": "2026-12-19T22:05:36Z"}
+{"ev": "reject", "id": "A-837", "why": "NOEMA confirm ask; Noema stopped 2026-12-19 16:42", "ts": "2026-12-19T22:05:37Z"}
+{"ev": "reject", "id": "A-838", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:38Z"}
+{"ev": "reject", "id": "A-840", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:39Z"}
+{"ev": "reject", "id": "A-841", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:39Z"}
+{"ev": "reject", "id": "A-842", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:40Z"}
+{"ev": "reject", "id": "A-843", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:40Z"}
+{"ev": "reject", "id": "A-844", "why": "Duplicate of newer A-850 then superseded: U9 structure done 89, v5 building 2026-12-19; LEGIBILITY R41 remint obsolete", "ts": "2026-12-19T22:05:41Z"}
+{"ev": "reject", "id": "A-845", "why": "Stale S1/S2/S6 snapshot; superseded by A-1481/A-1482/A-1486", "ts": "2026-12-19T22:05:42Z"}
+{"ev": "reject", "id": "A-846", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:42Z"}
+{"ev": "reject", "id": "A-847", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:43Z"}
+{"ev": "reject", "id": "A-849", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:43Z"}
+{"ev": "reject", "id": "A-850", "why": "Superseded: U9 structure done 89, v5 building 2026-12-19; LEGIBILITY R41 remint obsolete", "ts": "2026-12-19T22:05:43Z"}
+{"ev": "reject", "id": "A-851", "why": "Stale lane-starvation snapshot; superseded by A-1486 mint ahead REG48", "ts": "2026-12-19T22:05:44Z"}
+{"ev": "reject", "id": "A-852", "why": "Resp-debt snapshot; root-cause gate kept as A-707", "ts": "2026-12-19T22:05:45Z"}
+{"ev": "reject", "id": "A-853", "why": "Stale S1/S2/S6 snapshot; superseded by A-1481/A-1482/A-1486", "ts": "2026-12-19T22:05:45Z"}
+{"ev": "reject", "id": "A-854", "why": "NOEMA confirm ask; Noema stopped 2026-12-19 16:42", "ts": "2026-12-19T22:05:46Z"}
+{"ev": "reject", "id": "A-857", "why": "NOEMA pass2 ask; Noema stopped 2026-12-19 16:42, U6 accepted final 13:31", "ts": "2026-12-19T22:05:47Z"}
+{"ev": "reject", "id": "A-858", "why": "Stale S1/S2/S6 snapshot; superseded by A-1481/A-1482/A-1486", "ts": "2026-12-19T22:05:47Z"}
+{"ev": "reject", "id": "A-860", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:49Z"}
+{"ev": "reject", "id": "A-862", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:50Z"}
+{"ev": "reject", "id": "A-863", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:51Z"}
+{"ev": "reject", "id": "A-864", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:52Z"}
+{"ev": "reject", "id": "A-865", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:52Z"}
+{"ev": "reject", "id": "A-866", "why": "NOEMA kill-scan ask; Noema stopped 2026-12-19 16:42", "ts": "2026-12-19T22:05:53Z"}
+{"ev": "reject", "id": "A-867", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:54Z"}
+{"ev": "reject", "id": "A-868", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:54Z"}
+{"ev": "reject", "id": "A-869", "why": "Superseded: U6 v16 accepted final 2026-12-19 13:31; FRESH-CHECK U6 R48 remint obsolete (duplicate of A-877)", "ts": "2026-12-19T22:05:55Z"}
+{"ev": "reject", "id": "A-870", "why": "Stale S1/S2/S6 snapshot; superseded by A-1481/A-1482/A-1486", "ts": "2026-12-19T22:05:56Z"}
+{"ev": "reject", "id": "A-871", "why": "NOEMA kill-scan ask; Noema stopped 2026-12-19 16:42, U7 accepted final 13:31", "ts": "2026-12-19T22:05:56Z"}
+{"ev": "reject", "id": "A-872", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:57Z"}
+{"ev": "reject", "id": "A-873", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:05:58Z"}
+{"ev": "reject", "id": "A-874", "why": "NOEMA confirm ask; Noema stopped 2026-12-19 16:42", "ts": "2026-12-19T22:05:59Z"}
+{"ev": "reject", "id": "A-875", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:06:00Z"}
+{"ev": "reject", "id": "A-876", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:06:01Z"}
+{"ev": "reject", "id": "A-877", "why": "Superseded: U6 v16 accepted final 2026-12-19 13:31; FRESH-CHECK U6 batch remint obsolete, C63 gate already named in ask", "ts": "2026-12-19T22:06:02Z"}
+{"ev": "reject", "id": "A-878", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:06:04Z"}
+{"ev": "reject", "id": "A-879", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:06:06Z"}
+{"ev": "reject", "id": "A-880", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:06:07Z"}
+{"ev": "reject", "id": "A-881", "why": "Production exit:none resp-repair snapshot 2026-12-18; root-cause gate kept as A-707, cross-review stamps absorbed by A-1481 (Ravi runs reviews 2026-12-19 16:42)", "ts": "2026-12-19T22:06:07Z"}
+{"ev": "reject", "id": "A-883", "why": "Duplicate stale resp exit:none/resp-debt snapshot; resp shape gate kept as A-950, reviews absorbed by A-1481 (2026-12-19)", "ts": "2026-12-19T22:06:08Z"}
+{"ev": "reject", "id": "A-884", "why": "Stale S1/S2/S6 lane-starvation/mint-ahead/cross-review snapshot superseded by A-1482..A-1486 and 2026-12-19 state", "ts": "2026-12-19T22:06:09Z"}
+{"ev": "reject", "id": "A-886", "why": "Duplicate of A-888 raise10 blind-regex fault, exemption now in code per A-908", "ts": "2026-12-19T22:06:09Z"}
+{"ev": "reject", "id": "A-887", "why": "Duplicate stale resp exit:none/resp-debt snapshot; resp shape gate kept as A-950, reviews absorbed by A-1481 (2026-12-19)", "ts": "2026-12-19T22:06:10Z"}
+{"ev": "reject", "id": "A-890", "why": "Duplicate stale resp exit:none/resp-debt snapshot; resp shape gate kept as A-950, reviews absorbed by A-1481 (2026-12-19)", "ts": "2026-12-19T22:06:11Z"}
+{"ev": "reject", "id": "A-891", "why": "Duplicate stale resp exit:none/resp-debt snapshot; resp shape gate kept as A-950, reviews absorbed by A-1481 (2026-12-19)", "ts": "2026-12-19T22:06:11Z"}
+{"ev": "reject", "id": "A-892", "why": "Duplicate stale resp exit:none/resp-debt snapshot; resp shape gate kept as A-950, reviews absorbed by A-1481 (2026-12-19)", "ts": "2026-12-19T22:06:12Z"}
+{"ev": "reject", "id": "A-893", "why": "Duplicate stale resp exit:none/resp-debt snapshot; resp shape gate kept as A-950, reviews absorbed by A-1481 (2026-12-19)", "ts": "2026-12-19T22:06:12Z"}
+{"ev": "reject", "id": "A-894", "why": "Duplicate stale resp exit:none/resp-debt snapshot; resp shape gate kept as A-950, reviews absorbed by A-1481 (2026-12-19)", "ts": "2026-12-19T22:06:13Z"}
+{"ev": "reject", "id": "A-895", "why": "Duplicate redo-mint flaw family; engine redo fix kept as A-1035", "ts": "2026-12-19T22:06:13Z"}
+{"ev": "reject", "id": "A-896", "why": "Duplicate stale resp exit:none/resp-debt snapshot; resp shape gate kept as A-950, reviews absorbed by A-1481 (2026-12-19)", "ts": "2026-12-19T22:06:14Z"}
+{"ev": "reject", "id": "A-897", "why": "Stale S1/S2/S6 lane-starvation/mint-ahead/cross-review snapshot superseded by A-1482..A-1486 and 2026-12-19 state", "ts": "2026-12-19T22:06:14Z"}
+{"ev": "reject", "id": "A-898", "why": "Duplicate stale resp exit:none/resp-debt snapshot; resp shape gate kept as A-950, reviews absorbed by A-1481 (2026-12-19)", "ts": "2026-12-19T22:06:16Z"}
+{"ev": "reject", "id": "A-900", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, review/pass2 work absorbed by A-1481", "ts": "2026-12-19T22:06:16Z"}
+{"ev": "reject", "id": "A-901", "why": "Duplicate stale resp exit:none/resp-debt snapshot; resp shape gate kept as A-950, reviews absorbed by A-1481 (2026-12-19)", "ts": "2026-12-19T22:06:17Z"}
+{"ev": "reject", "id": "A-902", "why": "Duplicate stale resp exit:none/resp-debt snapshot; resp shape gate kept as A-950, reviews absorbed by A-1481 (2026-12-19)", "ts": "2026-12-19T22:06:17Z"}
+{"ev": "reject", "id": "A-903", "why": "Stale picker fault snapshot absorbed by A-1482 picker fallback (2026-12-19)", "ts": "2026-12-19T22:06:18Z"}
+{"ev": "reject", "id": "A-904", "why": "Duplicate stale resp exit:none/resp-debt snapshot; resp shape gate kept as A-950, reviews absorbed by A-1481 (2026-12-19)", "ts": "2026-12-19T22:06:18Z"}
+{"ev": "reject", "id": "A-905", "why": "Review allocation/cross-review snapshot absorbed by A-1481 Noema-review reassignment, Noema stopped 2026-12-19 16:42", "ts": "2026-12-19T22:06:19Z"}
+{"ev": "reject", "id": "A-907", "why": "PDF-chain test ask for U6/U7, both accepted final 2026-12-19 13:31", "ts": "2026-12-19T22:06:19Z"}
+{"ev": "reject", "id": "A-909", "why": "Duplicate perf-scan timeout family; newest kept as A-1046", "ts": "2026-12-19T22:06:20Z"}
+{"ev": "reject", "id": "A-910", "why": "Duplicate stale resp exit:none/resp-debt snapshot; resp shape gate kept as A-950, reviews absorbed by A-1481 (2026-12-19)", "ts": "2026-12-19T22:06:21Z"}
+{"ev": "reject", "id": "A-911", "why": "PDF-chain test ask for U6/U7, both accepted final 2026-12-19 13:31", "ts": "2026-12-19T22:06:22Z"}
+{"ev": "reject", "id": "A-912", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, review/pass2 work absorbed by A-1481", "ts": "2026-12-19T22:06:23Z"}
+{"ev": "reject", "id": "A-913", "why": "Duplicate stale resp exit:none/resp-debt snapshot; resp shape gate kept as A-950, reviews absorbed by A-1481 (2026-12-19)", "ts": "2026-12-19T22:06:24Z"}
+{"ev": "reject", "id": "A-915", "why": "Duplicate stale resp exit:none/resp-debt snapshot; resp shape gate kept as A-950, reviews absorbed by A-1481 (2026-12-19)", "ts": "2026-12-19T22:06:24Z"}
+{"ev": "reject", "id": "A-916", "why": "Duplicate stale resp exit:none/resp-debt snapshot; resp shape gate kept as A-950, reviews absorbed by A-1481 (2026-12-19)", "ts": "2026-12-19T22:06:25Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T22:06:25Z"}
+{"ev": "reject", "id": "A-917", "why": "Duplicate chain_makers mint-gate fault; newer A-925 kept", "ts": "2026-12-19T22:06:26Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T22:06:27Z"}
+{"ev": "reject", "id": "A-918", "why": "Duplicate redo-mint flaw family; engine redo fix kept as A-1035", "ts": "2026-12-19T22:06:27Z"}
+{"ev": "reject", "id": "A-919", "why": "Duplicate stale resp exit:none/resp-debt snapshot; resp shape gate kept as A-950, reviews absorbed by A-1481 (2026-12-19)", "ts": "2026-12-19T22:06:27Z"}
+{"ev": "reject", "id": "A-921", "why": "Stale lane-starvation/mint-on-empty snapshot superseded by A-1486 mint-ahead REG48 and A-1482 picker fallback", "ts": "2026-12-19T22:06:27Z"}
+{"ev": "reject", "id": "A-922", "why": "Duplicate kill-expiry seal-or-handoff fault superseded by newer same-fault ask A-1009", "ts": "2026-12-19T22:06:28Z"}
+{"ev": "reject", "id": "A-923", "why": "Stale S1/S2/S6 lane-starvation/mint-ahead/cross-review snapshot superseded by A-1482..A-1486 and 2026-12-19 state", "ts": "2026-12-19T22:06:29Z"}
+{"ev": "reject", "id": "A-924", "why": "NOEMA-kind ask to confirm/answer/share with Noema; Noema stopped 2026-12-19 16:42, liaison paused 16:46", "ts": "2026-12-19T22:06:29Z"}
+{"ev": "reject", "id": "A-925", "why": "Duplicate of kept A-560 (chain_makers maker check)", "ts": "2026-12-19T22:06:30Z"}
+{"ev": "reject", "id": "A-927", "why": "Duplicate stale resp exit:none/resp-debt snapshot; resp shape gate kept as A-950, reviews absorbed by A-1481 (2026-12-19)", "ts": "2026-12-19T22:06:30Z"}
+{"ev": "reject", "id": "A-928", "why": "Duplicate stale resp exit:none/resp-debt snapshot; resp shape gate kept as A-950, reviews absorbed by A-1481 (2026-12-19)", "ts": "2026-12-19T22:06:31Z"}
+{"ev": "reject", "id": "A-929", "why": "Duplicate stale resp exit:none/resp-debt snapshot; resp shape gate kept as A-950, reviews absorbed by A-1481 (2026-12-19)", "ts": "2026-12-19T22:06:31Z"}
+{"ev": "reject", "id": "A-930", "why": "Duplicate stale resp exit:none/resp-debt snapshot; resp shape gate kept as A-950, reviews absorbed by A-1481 (2026-12-19)", "ts": "2026-12-19T22:06:31Z"}
+{"ev": "reject", "id": "A-932", "why": "Duplicate WAKEUP R13 session-log/skill-pin family; gate kept as A-942, resp part A-950", "ts": "2026-12-19T22:06:32Z"}
+{"ev": "reject", "id": "A-933", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, review/pass2 work absorbed by A-1481", "ts": "2026-12-19T22:06:32Z"}
+{"ev": "reject", "id": "A-934", "why": "Duplicate WAKEUP R13 session-log/skill-pin family; gate kept as A-942, resp part A-950", "ts": "2026-12-19T22:06:33Z"}
+{"ev": "reject", "id": "A-935", "why": "Stale S1/S2/S6 lane-starvation/mint-ahead/cross-review snapshot superseded by A-1482..A-1486 and 2026-12-19 state", "ts": "2026-12-19T22:06:33Z"}
+{"ev": "reject", "id": "A-936", "why": "Duplicate stale resp exit:none/resp-debt snapshot; resp shape gate kept as A-950, reviews absorbed by A-1481 (2026-12-19)", "ts": "2026-12-19T22:06:34Z"}
+{"ev": "reject", "id": "A-937", "why": "Fallback/side-review stamp fault absorbed by A-1484 fallback stamps REG47/20/21/22", "ts": "2026-12-19T22:06:35Z"}
+{"ev": "reject", "id": "A-939", "why": "Duplicate stale resp exit:none/resp-debt snapshot; resp shape gate kept as A-950, reviews absorbed by A-1481 (2026-12-19)", "ts": "2026-12-19T22:06:35Z"}
+{"ev": "reject", "id": "A-940", "why": "Duplicate stale resp exit:none/resp-debt snapshot; resp shape gate kept as A-950, reviews absorbed by A-1481 (2026-12-19)", "ts": "2026-12-19T22:06:36Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T22:06:36Z"}
+{"ev": "reject", "id": "A-941", "why": "Duplicate stale resp exit:none/resp-debt snapshot; resp shape gate kept as A-950, reviews absorbed by A-1481 (2026-12-19)", "ts": "2026-12-19T22:06:36Z"}
+{"ev": "reject", "id": "A-943", "why": "Duplicate stale resp exit:none/resp-debt snapshot; resp shape gate kept as A-950, reviews absorbed by A-1481 (2026-12-19)", "ts": "2026-12-19T22:06:37Z"}
+{"ev": "reject", "id": "A-944", "why": "Stale S1/S2/S6 lane-starvation/mint-ahead/cross-review snapshot superseded by A-1482..A-1486 and 2026-12-19 state", "ts": "2026-12-19T22:06:37Z"}
+{"ev": "add", "id": "A-1493", "job": "sz-manifesto-hourly", "kind": "MINT", "resp": "growth", "what": "mint star-earning pairs on ungraduated PDF-chain types (Ravi two-lane Context/TestB): last hour mint 6 all PDF-SEG-DRAFT v20 regression, stars 58/505 flat 6th hour, graduated 11/101", "evidence": "manifesto17 worker A fresh git 1e1851e 17:00 EST: REG21/22/48 pairs regression only, DONE 884 +7, CLAIMABLE 1; demand_stat 17:02 ready 0/0", "concept": "C137", "ts": "2026-12-19T22:06:38Z"}
+{"ev": "reject", "id": "A-945", "why": "Duplicate stale resp exit:none/resp-debt snapshot; resp shape gate kept as A-950, reviews absorbed by A-1481 (2026-12-19)", "ts": "2026-12-19T22:06:38Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T22:06:38Z"}
+{"ev": "reject", "id": "A-946", "why": "Pass2-side derivation for Noema critique era; Noema stopped 2026-12-19 16:42, pass2 absorbed by A-1481", "ts": "2026-12-19T22:06:38Z"}
+{"ev": "reject", "id": "A-947", "why": "Stale picker fault snapshot absorbed by A-1482 picker fallback (2026-12-19)", "ts": "2026-12-19T22:06:39Z"}
+{"ev": "reject", "id": "A-948", "why": "NOEMA-kind ask to confirm/answer/share with Noema; Noema stopped 2026-12-19 16:42, liaison paused 16:46", "ts": "2026-12-19T22:06:39Z"}
+{"ev": "reject", "id": "A-949", "why": "Duplicate stale resp exit:none/resp-debt snapshot; resp shape gate kept as A-950, reviews absorbed by A-1481 (2026-12-19)", "ts": "2026-12-19T22:06:40Z"}
+{"ev": "reject", "id": "A-951", "why": "Stale lane-starvation/mint-on-empty snapshot superseded by A-1486 mint-ahead REG48 and A-1482 picker fallback", "ts": "2026-12-19T22:06:40Z"}
+{"ev": "reject", "id": "A-953", "why": "Duplicate of newer kept A-1215 (templated resp session logs)", "ts": "2026-12-19T22:06:41Z"}
+{"ev": "reject", "id": "A-954", "why": "Duplicate pusher-death family; newer specific watchdog fault kept as A-986", "ts": "2026-12-19T22:06:42Z"}
+{"ev": "reject", "id": "A-955", "why": "Stale S1/S2/S6 lane-starvation/mint-ahead/cross-review snapshot superseded by A-1482..A-1486 and 2026-12-19 state", "ts": "2026-12-19T22:06:42Z"}
+{"ev": "reject", "id": "A-956", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, review/pass2 work absorbed by A-1481", "ts": "2026-12-19T22:06:43Z"}
+{"ev": "reject", "id": "A-958", "why": "Stale lane-starvation/mint-on-empty snapshot superseded by A-1486 mint-ahead REG48 and A-1482 picker fallback", "ts": "2026-12-19T22:06:43Z"}
+{"ev": "reject", "id": "A-959", "why": "Stale lane-starvation/mint-on-empty snapshot superseded by A-1486 mint-ahead REG48 and A-1482 picker fallback", "ts": "2026-12-19T22:06:44Z"}
+{"ev": "reject", "id": "A-962", "why": "Stale lane-starvation/mint-on-empty snapshot superseded by A-1486 mint-ahead REG48 and A-1482 picker fallback", "ts": "2026-12-19T22:06:45Z"}
+{"ev": "reject", "id": "A-963", "why": "Stale RESPOND R15 redo pair from Noema cross-review era; Noema stopped 2026-12-19 16:42, reviews A-1481", "ts": "2026-12-19T22:06:45Z"}
+{"ev": "reject", "id": "A-964", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, review/pass2 work absorbed by A-1481", "ts": "2026-12-19T22:06:46Z"}
+{"ev": "reject", "id": "A-966", "why": "Stale S1/S2/S6 lane-starvation/mint-ahead/cross-review snapshot superseded by A-1482..A-1486 and 2026-12-19 state", "ts": "2026-12-19T22:06:47Z"}
+{"ev": "reject", "id": "A-967", "why": "Stale picker fault snapshot absorbed by A-1482 picker fallback (2026-12-19)", "ts": "2026-12-19T22:06:47Z"}
+{"ev": "reject", "id": "A-969", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, review/pass2 work absorbed by A-1481", "ts": "2026-12-19T22:06:49Z"}
+{"ev": "reject", "id": "A-972", "why": "PDF-chain test ask for U6/U7, both accepted final 2026-12-19 13:31", "ts": "2026-12-19T22:06:51Z"}
+{"ev": "reject", "id": "A-974", "why": "Stale S1/S2/S6 lane-starvation/mint-ahead/cross-review snapshot superseded by A-1482..A-1486 and 2026-12-19 state", "ts": "2026-12-19T22:06:52Z"}
+{"ev": "reject", "id": "A-976", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, review/pass2 work absorbed by A-1481", "ts": "2026-12-19T22:06:52Z"}
+{"ev": "reject", "id": "A-977", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, review/pass2 work absorbed by A-1481", "ts": "2026-12-19T22:06:53Z"}
+{"ev": "reject", "id": "A-978", "why": "PDF-chain test ask for U6/U7, both accepted final 2026-12-19 13:31", "ts": "2026-12-19T22:06:54Z"}
+{"ev": "reject", "id": "A-979", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, review/pass2 work absorbed by A-1481", "ts": "2026-12-19T22:06:55Z"}
+{"ev": "reject", "id": "A-980", "why": "Stale S1/S2/S6 lane-starvation/mint-ahead/cross-review snapshot superseded by A-1482..A-1486 and 2026-12-19 state", "ts": "2026-12-19T22:06:55Z"}
+{"ev": "reject", "id": "A-981", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, review/pass2 work absorbed by A-1481", "ts": "2026-12-19T22:06:56Z"}
+{"ev": "reject", "id": "A-983", "why": "NOEMA-kind ask to confirm/answer/share with Noema; Noema stopped 2026-12-19 16:42, liaison paused 16:46", "ts": "2026-12-19T22:06:57Z"}
+{"ev": "reject", "id": "A-985", "why": "PDF-chain test ask for U6/U7, both accepted final 2026-12-19 13:31", "ts": "2026-12-19T22:06:57Z"}
+{"ev": "reject", "id": "A-988", "why": "Stale S1/S2/S6 lane-starvation/mint-ahead/cross-review snapshot superseded by A-1482..A-1486 and 2026-12-19 state", "ts": "2026-12-19T22:06:58Z"}
+{"ev": "reject", "id": "A-990", "why": "REG11 mask/target_files family; picker re-offer fault kept as A-1003, review absorbed by A-1481", "ts": "2026-12-19T22:06:59Z"}
+{"ev": "reject", "id": "A-991", "why": "Duplicate composition pin fault; pin gate kept as A-1017", "ts": "2026-12-19T22:06:59Z"}
+{"ev": "reject", "id": "A-992", "why": "PDF-chain test ask for U6/U7, both accepted final 2026-12-19 13:31", "ts": "2026-12-19T22:07:00Z"}
+{"ev": "reject", "id": "A-995", "why": "Duplicate redo-mint flaw family; engine redo fix kept as A-1035", "ts": "2026-12-19T22:07:01Z"}
+{"ev": "reject", "id": "A-996", "why": "Stale S1/S2/S6 lane-starvation/mint-ahead/cross-review snapshot superseded by A-1482..A-1486 and 2026-12-19 state", "ts": "2026-12-19T22:07:01Z"}
+{"ev": "reject", "id": "A-997", "why": "Duplicate kill-expiry seal-or-handoff fault superseded by newer same-fault ask A-1009", "ts": "2026-12-19T22:07:02Z"}
+{"ev": "reject", "id": "A-999", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, review/pass2 work absorbed by A-1481", "ts": "2026-12-19T22:07:02Z"}
+{"ev": "reject", "id": "A-1001", "why": "Fallback/side-review stamp fault absorbed by A-1484 fallback stamps REG47/20/21/22", "ts": "2026-12-19T22:07:04Z"}
+{"ev": "reject", "id": "A-1002", "why": "Duplicate redo-mint flaw family; engine redo fix kept as A-1035", "ts": "2026-12-19T22:07:04Z"}
+{"ev": "reject", "id": "A-1004", "why": "Review allocation/cross-review snapshot absorbed by A-1481 Noema-review reassignment, Noema stopped 2026-12-19 16:42", "ts": "2026-12-19T22:07:04Z"}
+{"ev": "reject", "id": "A-1005", "why": "Stale S1/S2/S6 lane-starvation/mint-ahead/cross-review snapshot superseded by A-1482..A-1486 and 2026-12-19 state", "ts": "2026-12-19T22:07:05Z"}
+{"ev": "reject", "id": "A-1009", "why": "Kill-expiry snapshot for SEG-CONTEXT REG18; U11 structure done 93 on 2026-12-19 and picker fallback A-1482 absorbs", "ts": "2026-12-19T22:07:06Z"}
+{"ev": "reject", "id": "A-1010", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, review/pass2 work absorbed by A-1481", "ts": "2026-12-19T22:07:06Z"}
+{"ev": "reject", "id": "A-1011", "why": "Stale S1/S2/S6 lane-starvation/mint-ahead/cross-review snapshot superseded by A-1482..A-1486 and 2026-12-19 state", "ts": "2026-12-19T22:07:07Z"}
+{"ev": "reject", "id": "A-1012", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, review/pass2 work absorbed by A-1481", "ts": "2026-12-19T22:07:08Z"}
+{"ev": "close", "id": "A-1014", "evidence": "Done: REG12 invalidated+deleted MANIFESTO-1710 per A-1017 evidence; pin gate kept as A-1017", "ts": "2026-12-19T22:07:09Z"}
+{"ev": "reject", "id": "A-1016", "why": "Stale S1/S2/S6 lane-starvation/mint-ahead/cross-review snapshot superseded by A-1482..A-1486 and 2026-12-19 state", "ts": "2026-12-19T22:07:12Z"}
+{"ev": "reject", "id": "A-1018", "why": "NOEMA-kind ask; Noema stopped 2026-12-19 16:42, review/pass2 work absorbed by A-1481", "ts": "2026-12-19T22:07:13Z"}

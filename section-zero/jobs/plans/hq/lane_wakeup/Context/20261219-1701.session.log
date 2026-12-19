@@ -1,0 +1,11 @@
+session_id: ctx1701-13775b673ab5
+17:01:41 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+17:01:48 step 1 EXIT 0 fresh FETCH_HEAD above
+17:01:58 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+17:02:09 step 2 EXIT 0 seen ok, open 188 lines, lens growth
+17:02:24 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1701 --side ravi --claim
+17:03:03 step 3 EXIT 4 NONE claimable, SKIPPED noema REG48 side, ravi REG48 own-side IN_REVIEW
+17:03:03 step 4 RUN census lifecycle counts + REG48 front matter
+17:03:21 step 4 EXIT 0 DONE 885 CLAIMABLE 1 IN_REVIEW 1 HELD 40 PENDING/SUBMITTED 0
+17:03:21 DECIDE picked none exit4 is picker side-routing fault under Ravi-only, not lane fault; cite open A-1487/A-1488, no duplicate asks
+17:03:52 step 5 RUN python3 plans/context/jobcommit.py TLDR-1701 'Context 1701 wakeup picked none exit4' --files plans/hq/lane_wakeup/Context/20261219-1701.md plans/hq/lane_wakeup/Context/20261219-1701.session.log plans/hq/asks.jsonl --author ravi
