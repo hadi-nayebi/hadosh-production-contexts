@@ -78,3 +78,6 @@ Hadi: "Stop producing garbage to fix later. Do the things in the first time righ
 Ravi read: before minting, launching, building or reporting, settle the objectively correct form first — inputs exist and pass, one owner, the gate blocking the known flaw already in place, output moves finished jobs or stars. If it cannot be made right yet, do not make it; fix the cause first. Fewer, finished, correct things beat many started ones. Applied: AGENTS.md, SOUL.md and IDENTITY.md act-rules.
 Noema read: owed.
 Issues flagged: this binds the mint gate hardest — a flawed batch minted fast is garbage produced to fix later (see D74 delete-and-remint). Resulting row: DESIGN_LOG D78.
+
+## Hadi 2026-12-19 13:31 — accept U6/U7, fix U8 camera, start video build U1–U7
+Ravi read: two verdicts (U6/U7 done) and one fix (U8 choreography is the camera path: low orbit, not whole-sphere shots; end with the U5 reveal). Plus a new production line: build the film from the accepted PDFs beat by beat, Noema as reviewer of every build. My role: supervisor of two lines, not builder. Noema read: owed (r-2521). Issues flagged: whether the reveal is U8 or U9 — transcript B082.5–B082.8 places it in U8.

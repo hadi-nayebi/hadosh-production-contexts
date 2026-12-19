@@ -1,0 +1,37 @@
+session_id: Context-1335-worker-1797705348
+13:36:00 DECIDE prev 1329 TLDR+resp read, resp present, no debt assumed until picker
+13:36:00 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+13:36:04 step 1 EXIT 0 a4cdc6bc03 
+13:36:04 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+13:36:04 step 2 EXIT 0 seen 
+13:36:04 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+13:36:04 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+13:36:04 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+13:36:04 step 4 EXIT 0 communication 
+13:36:11 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1335 --side ravi --claim
+13:36:18 step 5 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED PDF-SEG-DRAFT-U6S2-noema-REG18: side noema != ravi SKIPPED PDF-SEG-CONTEXT-U7S5-ravi-REG44: own-side IN_REVIEW: its single review must be the other side's cross-review (a lane stamp
+13:36:32 step 6 RUN python3 -c 
+import glob,re,collections
+c=collections.Counter(); rows=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read()
+ fm=t.split('---')[1] if t.startswith('---') else ''
+ lc=re.search(r'^lifecycle: (\S+)',fm,re.M); 
+ if lc: c[lc.group(1)]+=1
+ if lc and lc.group(1) in ('CLAIMABLE','PENDING','IN_REVIEW','SUBMITTED','RUNNING','CLAIMED'):
+  rows.append((lc.group(1),f.split('/')[-1][:-3]))
+print(dict(c))
+for r in sorted(rows): print(r)
+
+13:36:32 step 6 EXIT 0 {'DONE': 848, 'INVALIDATED': 249, 'REJECTED': 34, 'KILLED': 20, 'HELD': 40, 'CANCELLED': 23, 'IN_REVIEW': 2, 'PENDING': 2, 'CLAIMABLE': 1, 'SUBMITTED': 1} ('CLAIMABLE', 'PDF-SEG-DRAFT-U6S2-noema-REG18') ('IN_REVIEW', 'PDF-SEG-CONTEXT-U7S5-ravi-REG44'
+13:36:32 step 7 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD && git log --oneline -3 FETCH_HEAD
+13:36:35 step 7 EXIT 0 8795624369 8795624369 batch 13:35:28: 2 jobs (+83 -0 lines, 5 files) 4adbe5afb6 batch 13:34:42: 4 jobs (+53 -28 lines, 7 files) 35c9c9f940 batch 13:33:42: 1 jobs (+33 -0 lines, 3 files) 
+13:36:48 step 8 RUN inspect REG18 ravi/noema REG19 pair frontmatter+submit
+13:36:48 step 8 EXIT 0 REG18 ravi SUBMITTED, noema CLAIMABLE, REG19 PENDING pair
+13:37:42 DECIDE picked none exit4; REG18 ravi SUBMITTED listed as owed side-review for agent, no duplicate ask (A-1437 covers REG19 pass2+mint)
+13:37:42 step 9 RUN write TLDR plans/hq/lane_wakeup/Context/20261219-1335.md
+13:37:42 step 9 EXIT 0 TLDR written
+13:37:42 step 10 RUN TLDR shape check (OPS-LANE-WAKEUP deliverable1 pattern, picked-none coherence)
+13:37:42 step 10 EXIT 0 tldr shape ok
+13:37:49 step 11 RUN python3 plans/context/jobcommit.py TLDR-1335 Context-1335-wakeup --files plans/hq/lane_wakeup/Context/20261219-1335.md plans/hq/lane_wakeup/Context/20261219-1335.session.log --author ravi
+13:37:50 step 11 EXIT 0 queued TLDR-1335
