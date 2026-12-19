@@ -1,0 +1,44 @@
+[
+ {
+  "job_id": "LIAISON-2143",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261218-2146-2__liaison__2146.md",
+   "hq/team_ravi/liaison-20261218-2146__liaison__2146.md"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 21:43 n-3036..3038 brief A-1062",
+  "enqueued_at": 1797648415.142005
+ },
+ {
+  "job_id": "SWEEP-2151",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2353.md",
+   "hq/inbox_ravi/r-2354.md",
+   "hq/lane_wakeup/Context/20261218-2144-resp.md",
+   "hq/lane_wakeup/Context/20261218-2144.md",
+   "hq/lane_wakeup/Production/20261218-2142-resp.md",
+   "hq/lane_wakeup/Production/20261218-2146.md",
+   "hq/team_ravi/context-20261218-2148__context__2148.md",
+   "hq/team_ravi/production-20261218-2146__production__2146.md",
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 121,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]
