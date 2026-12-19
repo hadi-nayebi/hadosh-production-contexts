@@ -1,0 +1,35 @@
+session_id: prod2150-524e2e04
+21:50:52 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+21:51:06 step 1 EXIT 0 
+21:51:06 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+21:51:06 step 2 EXIT 0 seen 
+21:51:06 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+21:51:07 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+21:51:07 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+21:51:07 step 4 EXIT 0 communication 
+21:51:35 step 5 RUN git -C /home/hatch/workspace/section-zero/repo ls-tree origin/muse/sz-jobs -- section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-2146.md section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-2146-resp.md section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-2142.md section-zero/jobs/plans/hq/lane_wakeup/Production/20261218-2140.md
+21:51:36 step 5 EXIT 0 
+21:51:37 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2150 --side ravi --run-kind production --claim
+21:52:02 step 6 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+21:52:15 step 7 RUN python3 -c 
+import glob,re,collections
+c=collections.Counter(); held=collections.Counter(); sub=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read(4000)
+ if not re.search(r'^run_kind: production',t,re.M): continue
+ m=re.search(r'^lifecycle: (\S+)',t,re.M); lc=m.group(1) if m else '?'; c[lc]+=1
+ if lc=='HELD':
+  h=re.search(r'^held_on: (.*)',t,re.M); held[(h.group(1)[:60] if h else '')]+=1
+ if lc in ('SUBMITTED','IN_REVIEW','CLAIMED'): sub.append((f,lc))
+print(dict(c)); print('held',dict(held)); print('live/submitted',sub[:20])
+
+21:52:16 step 7 EXIT 0 {} held {} live/submitted [] 
+21:52:16 step 8 RUN bash -c for u in 06 07 08; do echo U$u; cat ~/workspace/your_files/section-zero-pdfs-ravi/unit-$u/STATUS.json 2>/dev/null | head -c 600; echo; done
+21:52:16 step 8 EXIT 0 U06 {  "unit": 6,  "version": 3,  "pdf": "unit-06-ravi-v3.pdf",  "score": null,  "scorer": "pending (fresh non-maker scorer)",  "structural_diffs": null,  "prev": {   "version": "v1",   "score": 77,   "structural_diffs": 0  },  "updated": "2026-12-19T02:29:06.027120+00:00",  "hadi": {   "v1": 75  },
+21:52:31 step 9 RUN census production full-file
+21:52:32 step 9 EXIT 0 census
+21:53:17 step 10 RUN git ls-tree FETCH_HEAD 2142/2146 wake+resp
+21:53:17 step 10 EXIT 0 3 of 4 at head 9ac188c67d
+21:54:15 DECIDE step5 stale origin ref discarded, FETCH_HEAD 9ac188c67d is fresh head; step7 truncated census corrected step9
+21:54:15 step 11 RUN python3 plans/context/jobcommit.py TLDR-P2150 Production-2150-wakeup --files plans/hq/lane_wakeup/Production/20261218-2150.md plans/hq/lane_wakeup/Production/20261218-2150.session.log plans/hq/asks.jsonl --author ravi
+21:54:18 step 11 EXIT 0 jobcommit TLDR-P2150

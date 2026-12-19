@@ -1,0 +1,22 @@
+session_id: ctx-worker-20261218-2152-7e5dea4f
+21:52:40 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+21:52:47 step 1 EXIT 0 fetch done see scratch
+21:52:47 step 2 RUN cat previous 2148 TLDR+resp
+21:52:47 step 2 EXIT 0 previous pair read
+21:53:02 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+21:53:03 step 3 EXIT 0 asks seen/open/lens recorded scratch
+21:53:10 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2152 --side ravi --claim
+21:53:29 step 4 EXIT 3 lane_wake claim output in scratch
+21:53:42 step 5 RUN census lifecycle in plans/job_instances + UNIT-PDF recent + asks ids
+21:53:43 step 5 EXIT 0 census done
+21:53:54 step 6 RUN head UNIT-PDF instances + find lifecycle counts recursive
+21:53:55 step 6 EXIT 0 unit-pdf state read
+21:54:05 step 7 RUN grep lifecycle/instance_id UNIT-PDF-U* + mint critique flags
+21:54:05 step 7 EXIT 0 lifecycle grep done
+21:54:05 DECIDE picked-none mint fault repeat A-1060, no duplicate ask; lens communication = resp-debt A-852 repeat
+21:54:15 step 8 RUN grep -h ^lifecycle plans/job_instances/*.md | sort | uniq -c
+21:54:15 step 8 EXIT 0 lifecycle census complete
+21:54:37 step 9 RUN write TLDR 20261218-2152.md
+21:54:37 step 9 EXIT 0 TLDR written
+21:54:48 step 10 RUN python3 plans/context/jobcommit.py TLDR-2152 Context wakeup picked none --files TLDR session.log --author ravi
+21:54:50 step 10 EXIT 0 jobcommit queued TLDR-2152 (see output)

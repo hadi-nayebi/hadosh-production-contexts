@@ -1,0 +1,18 @@
+session_id: testb-worker-20261218-2152-686025560
+21:52:07 step 1 RUN ls plans/hq/lane_wakeup/TestB + head OPS-LANE-WAKEUP.md
+21:52:07 step 1 EXIT 0 type v15 read, previous 2146 present
+21:52:20 step 2 RUN cat 20261218-2146.md + resp + 2143.md
+21:52:20 step 2 EXIT 0 previous wake critique flagged U11-R6, resp present
+21:52:43 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) ; asks seen/open/lens ; lane_wake --lane TestB --worker TestB-2152 --side ravi --claim
+21:53:08 step 3 EXIT 0 fetch ok, asks seen, lens production, open list saved
+21:53:08 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2152 --side ravi --claim
+21:53:24 step 4 EXIT 3 lane_wake output saved scratch/testb-2152-lane.txt
+21:53:41 step 5 RUN grep lifecycle SUBMITTED/IN_REVIEW/CLAIMABLE in plans/job_instances
+21:53:42 step 5 EXIT 0 lifecycle census done
+21:53:59 step 6 RUN asks.py add MINT C149 starved lane exit3
+21:54:00 step 6 EXIT 0 ask added
+21:54:18 step 7 RUN write TLDR 20261218-2152.md
+DECIDE picked none exit3 is mint fault, A-1066 registered, no hand pick
+21:54:18 step 7 EXIT 0 TLDR written
+21:54:29 step 8 RUN python3 plans/context/jobcommit.py TLDR-B2152 wakeup --files TLDR session asks --author ravi
+21:54:45 step 8 EXIT 0 QUEUED TLDR-B2152 depth 2
