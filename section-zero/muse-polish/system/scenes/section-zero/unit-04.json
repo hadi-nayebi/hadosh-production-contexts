@@ -23,53 +23,58 @@
    },
    "assets": {
     "b036-world": {
+     "kind": "background",
      "path": "plans/context/units/unit-04-APPROVED-v7.pdf",
      "sha256": "f9f8d28dd1d788b00c9641c1e940ccb118d544d31b97c6a2aadde23155c18044"
     },
     "camera-shutter": {
-     "path": "assets/audio/sfx/camera-shutter.wav",
+     "kind": "sfx",
+     "path": "system/scenes/assets/audio/sfx/camera-shutter.wav",
      "sha256": "fda7927e4c50b47c0ef3a500c7bcb40034687333980f4c6a7a6e37d7ccfa5aff"
     },
     "screen-dot": {
+     "kind": "image",
      "path": "system/scenes/assets/unit-04/screen-dot.png",
      "sha256": "4dd870ac9743a326865c68fc4e50b2e237eb37175abd37443b2aaae4789e58e7"
     },
     "bracket-three-names": {
+     "kind": "image",
      "path": "system/scenes/assets/unit-04/bracket-three-names.png",
      "sha256": "51518a035fed05d01ecd4db9ed145f96c9e66162fb29987cc4e1e09439ee49dc"
     },
     "trial-3": {
+     "kind": "image",
      "path": "system/scenes/assets/unit-04/trial-3.png",
      "sha256": "07fbb0b4f721377af1039efa9487f6464c9af89df6a67b06d82587988b010bd7"
     }
    },
    "carry_in": [
     {
-     "node": "tray-world",
+     "node": "tray-plane",
      "state": {
       "visible": true,
-      "pose": "low table-height view after B036 camera drop; written grid lifted off tray floor as floating teal-blue wireframe, short vertical speed axis at tray centre, window/shelf racked out of focus (approved P2)"
-     }
-    },
-    {
-     "node": "speedboat-3d",
-     "state": {
-      "visible": true,
-      "pose": "at [6, 2] on tray under floating grid, orange-brown arrow from origin (approved P1-P2)"
+      "pose": "low tray Size/History axes TARGET P31"
      }
     },
     {
      "node": "houseboat-3d",
      "state": {
       "visible": true,
-      "pose": "teal houseboat right of speedboat under floating grid (approved P1-P2)"
+      "pose": "lower-left TARGET"
      }
     },
     {
-     "node": "readout-chip-620",
+     "node": "speedboat-3d",
      "state": {
       "visible": true,
-      "pose": "cream readout settled [6, 2, 0] as camera stops (approved P2; was [6, 2] TARGET)"
+      "pose": "lower-right teal TARGET"
+     }
+    },
+    {
+     "node": "readout-chip-62",
+     "state": {
+      "visible": true,
+      "pose": "under houseboat [6, 2] TARGET"
      }
     }
    ],
@@ -86,7 +91,7 @@
      "node": "retro-computer-screen",
      "state": {
       "visible": true,
-      "pose": "screen fills frame, one pale dot #F7F0D8 centred on dark screen #101418 (16.2:1), push continuous into B049/Unit 5"
+      "pose": "screen fills frame, one tiny pale dot, hinge into Unit 5"
      }
     },
     {
@@ -378,7 +383,7 @@
      },
      "choreography": {
       "idea": "a reference speed",
-      "move": "camera holds low view; floating grid becomes reference level, speedboat above it readout [6, 2, 3], slower houseboat just below, thin guide lines to vertical axis, SPEED label handwritten beside axis; above/below read off boats, no word pulse; speedboat holds its above-grid pose to beat end, climb does not start in B037",
+      "move": "camera holds low view; floating grid becomes reference level, speedboat above it readout [6, 2, 3], slower houseboat just below, thin guide lines to vertical axis, SPEED label handwritten beside axis; above/below read off boats, no word pulse",
       "why": "grid is reference; above/below read off boats",
       "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3-P4 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md reference speed"
      },
@@ -493,6 +498,26 @@
        },
        "why": "handwritten SPEED up-arrow beside vertical axis",
        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "speedboat-climb-start",
+       "role": "motion",
+       "time": [
+        4.7,
+        {
+         "take": "B037",
+         "edge": "end",
+         "off": -0.19275
+        }
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "speedboat starts climbing toward top edge ~1s before named",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P4",
        "exit": {
         "kind": "fade"
        }
@@ -694,20 +719,16 @@
        "id": "speedboat-rise",
        "role": "motion",
        "time": [
-        {
-         "word": "B038.w01",
-         "edge": "onset",
-         "off": "std:cut-on-word"
-        },
+        0.25,
         1.59
        ],
        "entry": {
         "kind": "draw"
        },
-       "why": "speedboat climb starts on 'Watch' (B038.w01 onset, beat-local 0.250175), not in B037, and reaches top of frame by P5 end 1.59 on 'Watch the speedboat rise'",
+       "why": "speedboat finishes climb to top of frame on Watch the speedboat rise",
        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P5",
        "pulse": {
-        "at": 0.250175,
+        "at": 0.25,
         "word": "B038.w01",
         "kind": "TARGET"
        },
@@ -2145,7 +2166,7 @@
        "id": "fourth-slot",
        "role": "element",
        "time": [
-        2.2,
+        3.4,
         3.71
        ],
        "entry": {
@@ -2154,13 +2175,14 @@
        "why": "bracket [ size, history, speed, ? ] orange question mark on fourth number",
        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P16",
        "pulse": {
-        "at": 2.2,
-        "word": "B046.w11",
+        "at": 3.4,
+        "word": "B046.w12",
         "kind": "TARGET"
        },
        "exit": {
         "kind": "fade"
-       }
+       },
+       "fix": "FIX-V1 (Noema D97 V1, VIDEO BUILD W1 2026-12-19): pulse at + time[0] 2.2 -> 3.4, anchor w11 -> w12 (cue \"fourth\"); was 0.94 s early vs w11 onset 3.14 in this table. NOTE: this word table was measured on take sha ceda13f7..., the film plays B046_ravi.wav sha 3870ffa7... (3.354 s), where \"fourth\" starts at 2.60 s (ASR + energy, W1); the rendered B046 beat container lands the ? at 2.60."
       },
       {
        "id": "three-axes-corner",
