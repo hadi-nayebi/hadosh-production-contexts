@@ -7150,3 +7150,26 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T05:40:41Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T05:41:47Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T05:41:48Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T05:42:19Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-19T05:42:20Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T05:42:57Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T05:42:58Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T05:43:12Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T05:43:13Z"}
+{"ev": "add", "id": "A-1128", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side write path stamps non-token default_lane or non-list side_chats; name any spaced lane name", "evidence": "LIFECYCLE_GAPS row58; census 1150; GAPS-0036d selftest 887/887", "concept": "C207", "ts": "2026-12-19T05:44:26Z"}
+{"ev": "add", "id": "A-1129", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-0036d lane-routing gate (copy scratch/gaps/jobs.py.gaps0036d, selftest 887/887) if jobcommit queues/refuses singleton", "evidence": "row58; gate in local tree; GAPS-2336 absent fresh git 750e64e3a2", "concept": "C207", "ts": "2026-12-19T05:44:27Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T05:44:56Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T05:44:57Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-19T05:44:58Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T05:44:59Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T05:45:20Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T05:45:21Z"}
+{"ev": "add", "id": "A-1130", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main cite post-delivery r-note for U8v6 00:15 U6v11 00:20 U7v8 00:27 U8v7/U6v12 00:36 DASHBOARD00:37 U6v12-93 00:39 decisions", "evidence": "r-2387..r-2396 sent unnamed in chat; n-3061..n-3063 answered by name r-2391/r-2392/r-2396; chat assistant replies 00:15/00:20/00:27/00:36/00:37/00:39 no noema citation; demand226 ready0/0 stars55 queue7 content-pace deferred", "concept": "C266", "ts": "2026-12-19T05:45:47Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T05:47:52Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T05:47:54Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T05:48:08Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-19T05:48:09Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T05:48:15Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T05:48:17Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T05:48:24Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T05:48:26Z"}

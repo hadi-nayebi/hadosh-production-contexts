@@ -1,0 +1,13 @@
+session_id: testb-worker-20261219-0043-52bc180c
+00:43:11 step 1 RUN git fetch repo muse/sz-jobs
+00:43:12 step 1 EXIT 0 fetch
+00:43:12 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+00:43:12 step 2 EXIT 0 asks seen
+00:43:12 step 3 RUN asks open + lens
+00:43:13 step 3 EXIT 0 asks open/lens
+00:43:17 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0043 --side ravi --claim
+00:43:29 step 4 EXIT 3 lane_wake
+00:43:37 step 5 RUN census instances
+00:43:38 step 5 EXIT 0 census
+00:44:30 DECIDE picked-none TLDR, route mint starvation + resp-debt as asks A-1125/A-1126 re-printed
+00:44:30 step 6 RUN jobcommit TLDR-B0043

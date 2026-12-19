@@ -2906,11 +2906,11 @@
    "definition": "A side-chat cron that wakes on a cadence, picks one job and runs it.",
    "source": "Hadi 2026-12-13 16:11",
    "where": "crons sz-*-lane-tldr",
-   "status": "IMPLEMENTED",
-   "evidence": " sampled (Production 0933 picked none exit 4, ravi claimable-ahead 0/0 in PIPELINE 09:53Z), status holds; rechecked 2026-12-18 06:36 local fresh git bd58231946, PIPELINE 11:01Z claimable0 stars50/505 SUBMITTED2 review-overdue87m, glossary_link kill 10:52Z C314/C023 already PARTIAL, multitask 11/38 cron bodies, no new Hadi msg in HADI_SHARED since 23:54, status holds; rechecked 2026-12-18 09:36 fresh git 13b7058320, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-18 14:36 fresh git 5f8e89e0fe, glossary_link no failures since 18:36Z, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-18 17:36 fresh git 4c491fb485, glossary_link no failures since 21:41Z, no landed gate closing it sampled, stays IMPLEMENTED; rechecked 2026-12-18 19:36 fresh git 07bef79fb0, glossary_link no failures since 23:36Z, no landed gate closing it sampled, stays IMPLEMENTED",
+   "status": "PARTIAL",
+   "evidence": "GAPS-0036d 2026-12-19: planted write() default_lane=123/two-words and side_chats=builder/[123]/['']/123 all ALLOWED pre-fix (core/jobs/jobs.py write); picker lane-fit silently matches no lane; gate added, jobs selftest 887/887",
    "aliases": "",
    "id": "C207",
-   "last_checked": "2026-12-18T19:51"
+   "last_checked": "2026-12-19T00:44"
   },
   {
    "term": "Lane roles (builder/reviewer)",

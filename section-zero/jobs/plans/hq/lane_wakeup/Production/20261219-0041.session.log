@@ -1,0 +1,15 @@
+session_id: prod-worker-20261219-0041-b7e2
+00:41:22 step 1 RUN date; ls OPS-LANE-WAKEUP.md lane_wake.py
+00:41:22 step 1 EXIT 0 stamp 20261219-0041
+00:41:30 step 2 RUN read OPS-LANE-WAKEUP.md; git fetch --depth 1500 origin muse/sz-jobs
+00:41:33 step 2 EXIT 128 fetch shallow file changed (concurrent fetch); FETCH_HEAD 6f4ad04ef0 batch 00:40:53
+00:41:40 step 3 RUN ls lane_wakeup/Production head; head 0038 wake+resp; asks.py seen/open/lens --job sz-prod-lane-tldr
+00:41:41 step 3 EXIT 0 previous 0038 paired exit:none; asks seen ok, open huge repeated, lens production
+00:42:00 step 4 RUN git fetch retry; lane_wake.py --lane Production --worker Production-0041 --side ravi --run-kind production --claim
+00:42:20 step 4 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110; fetch head 6f4ad04ef0
+00:42:36 step 5 RUN production lifecycle count; resp-debt disk check; U6/U7/U8 STATUS.json; asks open count
+00:42:36 step 5 EXIT 0 production DONE266 HELD37 claimable0 submitted0; 0110/0223/0446 wake yes resp no; U6 v12/93 diffs3 U7 v8/87 U8 v7 unscored; asks open 191
+00:43:02 step 6 RUN HELD held_on grouping; asks open grep A-707/A-949/A-1007
+00:43:10 step 6 EXIT 0 all 37 HELD = C173 calibration holds (PDF-PANEL-IMAGE 18, PDF-ASSEMBLE 9, PDF-SEG-IMAGE 8, PDF-SEG-DRAFT 2); A-707/A-949/A-1007 still open repeated
+DECIDE picked none is caught-up not mint fault: 0 claimable, HELD all calibration, no review/xrev/pass2 offered
+00:43:20 step 7 RUN write TLDR 20261219-0041.md; jobcommit TLDR-P0041

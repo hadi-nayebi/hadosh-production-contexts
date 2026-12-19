@@ -1,0 +1,12 @@
+session_id: prod-worker-20261219-0044-c3d9
+00:44:23 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+00:44:23 step 1 EXIT 128 shallow.lock held by concurrent lane; FETCH_HEAD 10be0ef9eb U7 v9 landing visible on retry read
+00:44:40 step 2 RUN cat OPS-LANE-WAKEUP.md + plans/AGENTS.md + job_types/AGENTS.md + 0041 wake/resp
+00:44:40 step 2 EXIT 0 previous caught up, resp-debt 3, 0041 resp exit: none again
+00:45:00 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+00:45:00 step 3 EXIT 0 seen ok, 191 open lines, lens growth
+00:45:05 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0044 --side ravi --run-kind production --claim
+00:45:19 step 4 EXIT 3 NONE claimable; ESCALATION resp-debt debt=3 oldest 20261218-0110; no review/xrev/pass2 offered
+00:45:40 step 5 RUN production counts from plans/job_instances front matter + U6/U7/U8 STATUS.json + resp-debt files on disk
+00:45:58 step 5 EXIT 0 DONE266 HELD37 all C173 calibration, 0 CLAIMABLE/SUBMITTED/IN_REVIEW; U7 v9/89 diffs0 delta, U6 v12/93 diffs3, U8 v7 unscored
+DECIDE caught up, no MINT ask (calibration holds); actions carry resp-debt, exit:none gate, U7 v9 to Hadi, U8 score, reallocation A-1007

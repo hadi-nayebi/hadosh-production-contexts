@@ -1,0 +1,189 @@
+[
+ {
+  "job_id": "DEV-0041",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2395.lock",
+   "hq/inbox_ravi/r-2395.md",
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "deviation round 30: round29 DONE 0/10, deviation 311/466 up 6, 10 agreed 0 contested, U6/U7 stamped 80, D101, Noema r-2395",
+  "enqueued_at": 1797658925.8119857
+ },
+ {
+  "job_id": "TLDR-0042a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2396.lock",
+   "hq/inbox_ravi/r-2396.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint wake 0042: answer n-3063, carry-order + TARGETED rulings, U8 legibility on v8 bytes",
+  "enqueued_at": 1797659011.0090077
+ },
+ {
+  "job_id": "TLDR-P0041",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-0041.md",
+   "hq/lane_wakeup/Production/20261219-0041.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0041 picked none caught up",
+  "enqueued_at": 1797659026.8360267
+ },
+ {
+  "job_id": "TLDR-0042",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0042-resp.md",
+   "hq/lane_wakeup/Context/20261219-0042-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0042.md",
+   "hq/lane_wakeup/Context/20261219-0042.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 55,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context wakeup 0042 picked none"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0042",
+  "enqueued_at": 1797659030.1333966
+ },
+ {
+  "job_id": "TLDR-B0043",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-0043.md",
+   "hq/lane_wakeup/TestB/20261219-0043.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0043 picked none lane starved",
+  "enqueued_at": 1797659071.2221963
+ },
+ {
+  "job_id": "GAPS-0036db",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2397.lock",
+   "hq/inbox_ravi/r-2397.md",
+   "plan/GLOSSARY.md",
+   "plan/LIFECYCLE_GAPS.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C207/C110 lane-routing gap row58; C207 PARTIAL; note r-2397; jobs.py gate local A-1129",
+  "enqueued_at": 1797659089.8105252
+ },
+ {
+  "job_id": "LIAISON-0043",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261219-0046__liaison__0046.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 00:43 audit A-1130",
+  "enqueued_at": 1797659180.1117902
+ },
+ {
+  "job_id": "TLDR-0044",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0044.md",
+   "hq/lane_wakeup/Context/20261219-0044.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 0044 picked none",
+  "enqueued_at": 1797659183.711157
+ },
+ {
+  "job_id": "TLDR-P0044",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0044.md",
+   "hq/lane_wakeup/Production/20261219-0044.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wake 0044 picked none caught up U7 v9/89",
+  "enqueued_at": 1797659192.015567
+ },
+ {
+  "job_id": "SWEEP-0048",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0041-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0037-resp.md",
+   "hq/team_ravi/context-20261219-0044__context__0044.md",
+   "hq/team_ravi/production-20261219-0044__production__0044.md",
+   "hq/team_ravi/testb-20261219-0045__testb__0045.md"
+  ],
+  "deletes": [],
+  "lines_added": 65,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

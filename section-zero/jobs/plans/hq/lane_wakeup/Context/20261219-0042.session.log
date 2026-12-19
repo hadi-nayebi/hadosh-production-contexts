@@ -1,0 +1,12 @@
+session_id: sz-ctx-20261219-0042-worker
+00:43:00 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v15; previous 0040 pair
+00:43:00 step 1 EXIT 0 fetch ok, 0040 resp present
+00:43:10 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+00:43:10 step 2 EXIT 0 seen ok, open 145 all REPEATED oldest A-53, lens truth
+00:43:20 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0042 --side ravi --claim
+00:43:35 step 3 EXIT 3 NONE claimable, resp-debt debt=6 oldest 20261216-0944
+00:43:40 step 4 RUN census lifecycle counts in plans/job_instances
+00:43:45 step 4 EXIT 0 census DONE 791 INVALIDATED 242 HELD 40 REJECTED 34 CANCELLED 27 KILLED 21, zero CLAIMABLE/SUBMITTED/IN_REVIEW
+DECIDE reuse open A-1069/A-852, no duplicate asks; picked-none is mint fault
+00:44:00 step 5 RUN write TLDR 20261219-0042.md and jobcommit TLDR-0042
+00:44:10 step 5 EXIT 0 TLDR written, committing
