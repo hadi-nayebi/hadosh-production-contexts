@@ -1,0 +1,13 @@
+session_id: prod-worker-20261219-0318-22992
+03:18:14 step 1 RUN git fetch muse/sz-jobs (repo)
+03:18:19 step 1 EXIT 0 head 3831cd04602f
+03:18:19 step 2 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+03:18:20 step 2 EXIT 0 open asks many REPEATED, lens allocation
+DECIDE previous wake 0312 has resp, no resp-debt
+03:18:41 step 3 RUN lane_wake --lane Production --worker Production-0318 --side ravi --run-kind production --claim
+03:18:49 step 3 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+03:19:07 step 4 RUN census production front matter + resp-debt + U6/U7/U8 STATUS + asks count
+03:21:17 step 4 EXIT 0 census DONE267 HELD37 all C173 open0 resp-debt4 verified U6v16/98 U7v17/96 U8v10/72 v11 rendering
+DECIDE picked none caught up, no MINT ask, allocation lens covered by A-1007
+03:21:17 step 5 RUN write TLDR 0318 + jobcommit TLDR-P0318
+03:21:17 step 5 EXIT 0 TLDR written
