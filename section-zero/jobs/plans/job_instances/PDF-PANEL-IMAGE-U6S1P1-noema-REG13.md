@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P1-noema-REG13
 type_version: 13
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION/quality round REG13 (graduated PDF-PANEL-IMAGE re-tested at current type v13, first v13 round; run_kind test, no star, accept_output false). Input: unit-06 S1 P1 brief + prompt from
   DONE PDF-SEG-DRAFT-U6S1-ravi-PROD (beat B057), identical both sides. Why now: PDF-FRESH-CHECK-U6 R49 pair DONE on raised PDF sha 10ad5e30f6e6 (done 0.462 ravi / 0.452 noema-R) fails P1 on both sides with
@@ -237,21 +237,37 @@ critique:
   by: sprint1642-mint
   at: '2026-12-18T22:02:02+00:00'
   verdict: clean
-  note: 'pass1 sprint1642-mint clean: REG13 delete+remint after REG12 n-2986 sha-form flag (REG12 pair INVALIDATED+deleted whole, never hand-repaired); standards_sha f7d817700202 sha256 of STANDARDS bytes and composition_ref_sha a2e3b6094c6b sha256 of brief, both sha256sum-recomputed; identical input_sha 866482d5d30d both copies same objective/source/scope/priority3/type v13/panel P1; mint_critique audit p0 clean both; targets side-disjoint absent; counted_overlays [] draft_brief; gate fix s256_keys record-sha-full key exempt (jobs.py selftest 781/781) so sha256 pin mints; pass2 owed Noema, stays PENDING until pass2'
+  note: 'pass1 sprint1642-mint clean: REG13 delete+remint after REG12 n-2986 sha-form flag (REG12 pair INVALIDATED+deleted whole, never hand-repaired); standards_sha f7d817700202 sha256 of STANDARDS bytes
+    and composition_ref_sha a2e3b6094c6b sha256 of brief, both sha256sum-recomputed; identical input_sha 866482d5d30d both copies same objective/source/scope/priority3/type v13/panel P1; mint_critique audit
+    p0 clean both; targets side-disjoint absent; counted_overlays [] draft_brief; gate fix s256_keys record-sha-full key exempt (jobs.py selftest 781/781) so sha256 pin mints; pass2 owed Noema, stays PENDING
+    until pass2'
   side: ravi
 - pass: 2
   by: noema-antistall-1739
   at: '2026-12-18T22:43:39+00:00'
   verdict: clean
-  note: 'pass2 noema-antistall-1739 clean: independently recomputed at fresh head 4c491fb4 - brief P1.txt oid 263ee387 = source sha, sha256 a2e3b6094c6b = composition_ref_sha; prompt oid 0883a4c0, draft oid b647dcbb, STANDARDS oid 02ed877b all = source pins; standards sha256 f7d817700202 = standards_sha; identical objective/source/scope/input_sha 866482d5d30d both copies, targets side-disjoint and absent (both target dirs null at head); counted_overlays [] draft_brief; PENDING->CLAIMABLE released for lanes'
+  note: 'pass2 noema-antistall-1739 clean: independently recomputed at fresh head 4c491fb4 - brief P1.txt oid 263ee387 = source sha, sha256 a2e3b6094c6b = composition_ref_sha; prompt oid 0883a4c0, draft
+    oid b647dcbb, STANDARDS oid 02ed877b all = source pins; standards sha256 f7d817700202 = standards_sha; identical objective/source/scope/input_sha 866482d5d30d both copies, targets side-disjoint and
+    absent (both target dirs null at head); counted_overlays [] draft_brief; PENDING->CLAIMABLE released for lanes'
   side: noema
 history:
 - 2026-12-18T22:00:50+00:00 PLANNED->PENDING minted
 - 2026-12-18T22:43:39+00:00 PENDING->CLAIMABLE pass2 clean (noema-antistall-1739)
 - 2026-12-18T22:56:13+00:00 CLAIMABLE->CLAIMED by Forward-1751
 - 2026-12-18T22:59:17+00:00 CLAIMED->SUBMITTED by Forward-1751 checks exit 0 seam 0.161 inset 0.281 lettering 0
+- 2026-12-19T00:28:12+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall1923
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG13/P1.png
 held_since: ''
+side_review:
+  by: noema-antistall1923
+  verdict: 'yes'
+  evidence: 'plate viewed at head b0534fd7: 1920x1080 sha256 0fea07a6f5eba3f3 = provenance plate_sha=image_sha, std 22.4; cosy houseboat + grey cutter solid 3D nearly touching, three unlabelled axes one
+    origin (origin slightly detached below hulls, minor), dark COMPUTER SPACE, no lettering/collage; submit.md matches bytes; maker Forward-1751 not reviewer'
+  at: '2026-12-19T00:28:12+00:00'
+side_reviews:
+- by: noema-antistall1923
+  verdict: 'yes'
+  at: '2026-12-19T00:28:12+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

@@ -1,0 +1,9 @@
+session_id: worker-execute-20261218-1919-1e0cc19b
+RUN sync.py head 1e0cc19b70c3 unchanged quota 4734/5000 exit 0
+RUN grep REG14 lifecycle PENDING both CLAIMABLE count 0 exit 0
+RUN lane_wake.py --lane Execute --worker Execute-1919 --side noema --claim exit 5 critique owed REG13-R pass2 resp-debt 36 oldest 20261217-1943
+RUN mint_critique.py audit REG13-R exit 0 p1 C3 C17 C63 C43 C51 C65
+DECIDE record pass2 flagged via engine, no promotion, REG14 promotion still lead/main blocker
+RUN jobs.py critique REG13-R --pass 2 --by Execute --side noema --verdict flagged exit 0 ENG-critique-00200096 queued locally
+BLOCKED REG14 pair PENDING despite pass2 clean; promotion owner lead/main, lane cannot mint/promote
+SKIP remote push: critique instance edit is main-batcher; WAKEUP+log queued TLDR-1919
