@@ -1,0 +1,23 @@
+session_id: ctx-worker-20261218-1949-bd392f63
+19:49:38 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+19:49:50 step 1 EXIT 0 no output
+19:49:51 step 2 RUN sed -n 1,220p plans/job_types/ops/OPS-LANE-WAKEUP.md
+19:49:51 step 2 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+19:50:01 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+19:50:02 step 3 EXIT 0 seen
+19:50:03 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+19:50:07 step 4 EXIT 0 🔴 REPEATED A-1003 LANE · Picker must not re-offer a deadline-fallback review whose stamp the agent already attempted and the target_files gate refused (A-977 mask/overlay absent, c
+19:50:07 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+19:50:09 step 5 EXIT 0 truth
+19:50:41 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1949 --side ravi --claim
+19:52:53 step 6 EXIT 5   report: picked: CRITIQUE PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R pass 1 — <verdict>
+19:53:20 step 7 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R
+19:53:26 step 7 EXIT 0 PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R          PENDING    p0 clean
+19:53:49 step 8 RUN sed -n 1,120p plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R.md
+19:53:49 step 8 EXIT 0   path: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R.files/submit.md
+19:54:22 step 9 RUN python3 plans/core/jobs/jobs.py critique PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R --pass 1 --by Context --side ravi --verdict clean --note audit C1-C11 clean p0; read objective/sources/depends_on/held_on: U6 S1 P1 brief+prompt from DONE PDF-SEG-DRAFT-U6S1-ravi-PROD exist, identical both sides, distinct REG13 v13 regression objective (P1 collage/daylight flaw), held_on empty, priority 3, PDF focus, type v13 current, deliverable paths name REG13-R folder
+19:54:35 step 9 EXIT 0 ENG-COMMIT QUEUED ENG-critique-19543041 1 file(s) 2026-12-18 19:54:35 QUEUED ENG-critique-19543041 catalog/done (rowless): engine critique: PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R (1 
+19:55:36 DECIDE critique verdict clean: audit p0 clean, inputs exist, objective distinct, held_on empty, priority 3, v13 current
+19:55:36 DECIDE no duplicate asks: F1/F2/F3 repeat A-852/A-962/A-933 already open
+19:57:04 step 10 RUN python3 plans/context/jobcommit.py TLDR-1949 Context 1949 wakeup critique REG13-R pass1 clean --files plans/hq/lane_wakeup/Context/20261218-1949.md plans/hq/lane_wakeup/Context/20261218-1949.session.log --author ravi
+19:57:25 step 10 EXIT 0 2026-12-18 19:57:25 QUEUED TLDR-1949 catalog/done (rowless): Context 1949 wakeup critique REG13-R pass1 clean (2 files, depth 3)

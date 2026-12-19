@@ -1,0 +1,94 @@
+[
+ {
+  "job_id": "TLDR-P1948",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1948.md",
+   "hq/lane_wakeup/Production/20261218-1948.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 57,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Production wakeup 1948 critique REG13-R clean duplicate refused"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1948 critique REG13-R clean duplicate refused",
+  "enqueued_at": 1797641807.795482
+ },
+ {
+  "job_id": "TLDR-1949",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1949.md",
+   "hq/lane_wakeup/Context/20261218-1949.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1949 wakeup critique REG13-R pass1 clean",
+  "enqueued_at": 1797641844.9934876
+ },
+ {
+  "job_id": "TLDR-B1953",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1953.md",
+   "hq/lane_wakeup/TestB/20261218-1953.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1953 picked none exit4",
+  "enqueued_at": 1797641959.119996
+ },
+ {
+  "job_id": "TLDR-1954",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1953-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1953-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1953 accept",
+  "enqueued_at": 1797642065.7041807
+ },
+ {
+  "job_id": "SWEEP-2010",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-1949-resp.md",
+   "hq/lane_wakeup/Production/20261218-1948-resp.md",
+   "hq/team_ravi/context-20261218-1958__context__1958.md",
+   "hq/team_ravi/production-20261218-1959__production__1959.md",
+   "hq/team_ravi/testb-20261218-2000__testb__2000.md"
+  ],
+  "deletes": [],
+  "lines_added": 75,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

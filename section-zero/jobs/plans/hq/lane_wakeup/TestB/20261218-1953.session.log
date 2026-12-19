@@ -1,0 +1,11 @@
+session_id: testb-1953-cb1855d1
+19:53:39 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens
+19:54:31 step 1 EXIT 0 fetch ok, asks seen/open ok (123+ open), lens production
+19:54:31 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1953 --side ravi --claim
+19:57:50 step 2 EXIT 4 NONE claimable, sole candidate own-side SUBMITTED, 5 lead-only mint entries, resp-debt 3
+19:57:50 DECIDE picked none is mint/lane-map fault, repeat A-921 not reworded; no owed review offered to TestB
+19:57:50 step 3 RUN asks.py open parse ids only
+19:58:44 step 3 EXIT 0 123 open asks parsed
+19:58:44 step 4 RUN write TLDR 20261218-1953.md
+19:58:56 step 4 EXIT 0 TLDR written
+19:58:57 step 5 RUN jobcommit TLDR-B1953

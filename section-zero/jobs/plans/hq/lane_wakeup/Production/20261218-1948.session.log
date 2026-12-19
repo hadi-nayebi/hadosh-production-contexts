@@ -1,0 +1,27 @@
+session_id: prod-worker-20261218-1948-a1
+19:48:11 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/job_types/ops/OPS-LANE-WAKEUP.md && sed -n '1,200p' plans/job_types/ops/OPS-LANE-WAKEUP.md
+19:48:11 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read
+19:48:20 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+19:48:28 step 2 EXIT 0 seen; open list long REPEATED; lens growth
+19:48:35 step 3 RUN cat plans/hq/lane_wakeup/Production/20261218-1941.md; cat plans/hq/lane_wakeup/Production/20261218-1941-resp.md
+19:48:35 step 3 EXIT 0 prev picked none caught up resp-debt 3 A-1038 kill-scan
+19:48:50 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+19:49:07 step 4 EXIT 0 FETCH_HEAD 8b1e8ea2adac batch 19:48:24
+19:49:28 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1948 --side ravi --run-kind production --claim
+19:51:29 step 5 EXIT 5 CRITIQUE pass1 PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R; resp-debt 3; kill-scan undecided noema-REG14
+DECIDE critique offered is owed work under multitasking (b); run audit+record, not idle MINIMAL
+19:52:12 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R
+19:52:21 step 6 EXIT 0 PENDING p0 clean
+19:52:30 step 7 RUN read noema-REG13-R instance + pair ravi-REG13-R fields/pins/targets
+19:53:40 step 7 EXIT 0 pair present PENDING both, same input_sha 866482d5d30d, standards f7d817700202, composition a2e3b6094c6b, priority3 held_on empty, own-id targets, skill pin pair present
+19:53:50 step 8 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > scratch; production census
+19:54:14 step 8 EXIT 0 asks 190 open 189 REPEATED A-123..A-1038; production DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0
+19:54:26 step 9 RUN python3 plans/core/jobs/jobs.py critique PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R --pass 1 --by Production --side ravi --verdict clean --note <audit evidence>
+19:54:39 step 9 EXIT 1 pass 1 refused already recorded; Context lane recorded clean pass1 at 2026-12-19T00:54:26Z same second, duplicate critique offer no lock [L:picker]
+DECIDE do not re-record; pass2 non-minting side owed; A-1033 superseded by paired remint
+19:55:38 step 10 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind NOEMA --resp production --concept C314 --what <pass2 REG13-R, close A-1033 superseded>
+19:55:41 step 10 EXIT 0 A-1043
+19:56:10 step 11 RUN write plans/hq/lane_wakeup/Production/20261218-1948.md
+19:56:10 step 11 EXIT 0 TLDR written checks 1/1
+19:56:29 step 12 RUN python3 plans/context/jobcommit.py TLDR-P1948 --files 20261218-1948.md 20261218-1948.session.log plans/hq/asks.jsonl --author ravi
+19:56:47 step 12 EXIT 0 QUEUED TLDR-P1948 depth 1
