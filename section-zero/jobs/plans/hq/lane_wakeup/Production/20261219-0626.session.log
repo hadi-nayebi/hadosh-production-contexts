@@ -1,0 +1,14 @@
+session_id: prod-worker-20261219-0626-9e2b
+06:26:29 step 1 RUN git fetch muse/sz-jobs (repo) + read OPS-LANE-WAKEUP v15 + prev 0623 wake/resp
+06:26:29 step 1 EXIT 0 FETCH_HEAD 150abfb603 n-3109 REG24/REG25 stamps; prev picked none caught up
+06:26:29 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+06:26:29 step 2 EXIT 0 asks seen/open/lens captured to scratch
+06:26:33 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0626 --side ravi --run-kind production --claim
+06:26:39 step 3 EXIT 3 lane_wake output in scratch/prod0626-lanewake.txt
+06:26:44 step 4 RUN census production instances + REG24/REG25 state + resp-debt list
+06:26:45 step 4 EXIT 0 census done
+06:26:49 step 5 RUN lens truth check: exit:none count today + U6/U7/U8 STATUS vs score files
+06:26:49 step 5 EXIT 0 lens truth checked
+06:26:49 DECIDE picked none caught up, no MINT ask, reallocate to graduation/direct PDF per A-1007; resp-debt 5 escalated A-949
+06:27:01 step 6 RUN write TLDR 20261219-0626.md + jobcommit TLDR-P0626
+06:27:02 step 6 EXIT 0 TLDR written, jobcommit queued TLDR-P0626 (see stdout)

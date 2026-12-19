@@ -8094,3 +8094,4 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T11:26:28Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T11:26:29Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T11:26:29Z"}
+{"ev": "add", "id": "A-1265", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "hq/HQ.json 2435KB exceeds 2.4MB tree cap alone; split/rotate so HQ-bearing jobs never defer behind asks-bearing jobs", "evidence": "sprint0619 landing worker: TLDR-P0534 deferred 38m, root cause admit_groups payload cap, cleared only when REG19 conflict drained", "concept": "C110", "ts": "2026-12-19T11:27:44Z"}

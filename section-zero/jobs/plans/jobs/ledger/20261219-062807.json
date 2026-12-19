@@ -1,0 +1,107 @@
+[
+ {
+  "job_id": "TLDR-P0626",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0626.md",
+   "hq/lane_wakeup/Production/20261219-0626.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0626 picked none caught up resp-debt5",
+  "enqueued_at": 1797679622.370227
+ },
+ {
+  "job_id": "TLDR-0626",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0626-resp.md",
+   "hq/lane_wakeup/Context/20261219-0626-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0626",
+  "enqueued_at": 1797679639.0322444
+ },
+ {
+  "job_id": "TLDR-0619s",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U13S2-ravi-REG24.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "land REG24-ravi side stamp",
+  "enqueued_at": 1797679649.3385615
+ },
+ {
+  "job_id": "TLDR-0626b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0626-resp.md",
+   "hq/lane_wakeup/Context/20261219-0626-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0626 corrected findings",
+  "enqueued_at": 1797679649.7740424
+ },
+ {
+  "job_id": "TLDR-0619",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2460.lock",
+   "hq/inbox_ravi/r-2460.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 483,
+  "lines_removed": 410,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0619 note asks ledger",
+  "enqueued_at": 1797679668.1643693
+ },
+ {
+  "job_id": "SWEEP-0628",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-0625__testb__0625.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
