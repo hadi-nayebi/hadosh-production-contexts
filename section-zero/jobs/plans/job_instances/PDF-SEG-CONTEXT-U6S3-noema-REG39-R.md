@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S3-noema-REG39-R
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG39 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S3 (panel P6; beat B061) from DONE PDF-SEGMENT-U6-ravi-PROD; earlier unit-06 SEG-CONTEXT pairs never covered S3 (only ravi PROD copy), and S3 is the earliest story-order segment with no context pair after
@@ -162,6 +162,9 @@ history:
 - 2026-12-19T16:49:03+00:00 context_pack field corrected to REG39-R pack (n-3167)
 - 2026-12-19T16:51:42+00:00 CLAIMABLE->CLAIMED Forward-1145
 - 2026-12-19T16:52:58+00:00 CLAIMED->SUBMITTED Forward-1145
+- 2026-12-19T17:09:23+00:00 review-claim by Reviews-agent expires 2026-12-19T17:39:23+00:00
+- 2026-12-19T17:10:41+00:00 SUBMITTED->IN_REVIEW side-review yes by Reviews-agent
+- 2026-12-19T17:10:52+00:00 review-claim by Reviews-agent expires 2026-12-19T17:10:52+00:00
 critique:
 - pass: 1
   by: Production
@@ -178,6 +181,21 @@ critique:
     ravi copy standards whole T1-T4 V1-V45 deliverable binds unit-06 S3 index3 prev S2 R context_pack absent held_on empty pass1 clean; divergence context_pack field points rejected path target_files binds
     R path named not blocking'
   side: noema
+review_claim:
+  by: Reviews-agent
+  at: '2026-12-19T17:10:52+00:00'
+  expires: '2026-12-19T17:10:52+00:00'
+side_review:
+  by: Reviews-agent
+  verdict: 'yes'
+  evidence: 'sampled 5 claims from pack vs pinned transcript 63f7522f segments 3a7e1415 standards 02ed877b cites @f4a073c6dacf resolving to pinned blobs, wrong-count 0/5: (1) Purpose three chosen properties
+    sort goods/sport/patrol apart cruise+houseboat stay-aboard = B060+B061 ok; (2) S3 index3of4 P6=B061 alone no consolidations ok; (3) P6 balloon verbatim B061 ok; (4) S4 B062-B065 P7-P10 houseboat-step/house-arrow
+    not in P6 ok; (5) whole-group standards 13-arrows + narration-adds-meaning/no-repetition + apply-groups-whole cited to standards ok; run-checks exit0'
+  at: '2026-12-19T17:10:41+00:00'
+side_reviews:
+- by: Reviews-agent
+  verdict: 'yes'
+  at: '2026-12-19T17:10:41+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
