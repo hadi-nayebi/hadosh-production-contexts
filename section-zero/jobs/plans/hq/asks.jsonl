@@ -8867,3 +8867,49 @@
 {"ev": "add", "id": "A-1393", "job": "sz-prod-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "record critique pass2 (non-minting side) on PDF-SEG-CONTEXT U6S3 REG39 pair so pair can go CLAIMABLE", "evidence": "Production 1111 lane_wake exit3 NONE claimable, production DONE267 HELD37 0 open; REG39 pair PENDING minted_by ravi pass1 clean, pass2 owed noema per critique note", "concept": "C312", "ts": "2026-12-19T16:13:07Z"}
 {"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T16:14:12Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-19T16:14:13Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T16:14:35Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T16:14:35Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T16:14:38Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T16:14:39Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T16:14:57Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T16:14:57Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "truth", "ts": "2026-12-19T16:15:02Z"}
+{"ev": "add", "id": "A-1394", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Approve PDF-SEG-CONTEXT-U6S3 REG39 ravi+noema pair PENDING to CLAIMABLE (or mint claimable ravi-side test work) for TestB: lane_wake exit3 NONE claimable 1113", "evidence": "TestB 1113 lane_wake exit3 NONE claimable, queue 0 CLAIMABLE/SUBMITTED/IN_REVIEW, 2 PENDING REG39, resp-debt 10 oldest 20261218-1603, fresh head 4e46fce3bcdc, repeats A-1391/A-37", "concept": "C149", "ts": "2026-12-19T16:15:45Z"}
+{"ev": "add", "id": "A-1395", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main answer n-3157..n-3161 by name in one post-delivery r-note also carrying LIAISON 10:43 + DASHBOARD 11:01 + MANIFESTO 11:00; land sample-5 conjunction + C208 narrowing + whole-group bind, mint REG39", "evidence": "r-2495/r-2496 sent none names n-3157+; REG37/REG38 DONE both sides not clean-star, sample-5 OR-weak planted n-3161, C208 jobs.py:1450 unconditional, whole-group bind 0 hits, REG39 absent; queue2; db anchor timed out", "concept": "C266", "ts": "2026-12-19T16:16:32Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T16:18:02Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T16:18:03Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T16:18:05Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T16:18:05Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T16:18:12Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T16:18:12Z"}
+{"ev": "add", "id": "A-1396", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Approve PDF-SEG-CONTEXT-U6S3 REG39 ravi+noema pair PENDING to CLAIMABLE (or mint claimable ravi-side test work) for TestB: lane_wake exit3 NONE claimable 1117", "evidence": "TestB 1117 lane_wake exit3 NONE claimable, queue 0 CLAIMABLE/SUBMITTED/IN_REVIEW, 2 PENDING REG39, resp-debt 10 oldest 20261218-1603, fresh head aaf062a78fc1, repeats A-1394/A-1391/A-37", "concept": "C149", "ts": "2026-12-19T16:18:52Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T16:20:15Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T16:20:15Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T16:20:49Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T16:20:49Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T16:20:56Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T16:20:56Z"}
+{"ev": "add", "id": "A-1397", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Approve PDF-SEG-CONTEXT-U6S3 REG39 ravi+noema pair PENDING to CLAIMABLE (or mint claimable ravi-side test work) for TestB: lane_wake exit3 NONE claimable 1119", "evidence": "TestB 1119 lane_wake exit3 NONE claimable, queue 0 CLAIMABLE/SUBMITTED/IN_REVIEW, 2 PENDING REG39, resp-debt 10 oldest 20261218-1603, fresh head f926b4d6cc, repeats A-1396/A-1394/A-1391/A-37", "concept": "C149", "ts": "2026-12-19T16:21:05Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T16:23:41Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T16:23:41Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T16:24:05Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T16:24:05Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T16:24:17Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T16:24:17Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T16:26:28Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T16:26:28Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T16:26:31Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T16:26:32Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T16:28:53Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T16:28:53Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T16:29:44Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T16:29:45Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T16:29:55Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T16:29:56Z"}
+{"ev": "add", "id": "A-1398", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Pusher dead since 11:14 EST heartbeat, no pusher process at 11:29; local tree stale (REG39 PENDING) vs fresh git 85b44cdbed CLAIMABLE/SUBMITTED, Context lane picked-none repeatedly; restart pusher+watchdog and root-cause why supervision did not", "evidence": "Context 1128 steps 1-6: fresh 85b44cdbed ravi-REG39 CLAIMABLE noema-REG39 SUBMITTED, local both PENDING mtime 11:11, lane_wake exit 3, gitq heartbeat 2026-12-19T11:14:45-05:00, ps no pusher/branchsync", "concept": "C201", "ts": "2026-12-19T16:30:20Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T16:32:12Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T16:32:13Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T16:32:55Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T16:32:55Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T16:34:22Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T16:34:22Z"}

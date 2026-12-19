@@ -1,0 +1,24 @@
+session_id: prod-20261219-1114-worker
+11:14:33 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+11:14:35 step 1 EXIT 0 
+11:14:35 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+11:14:35 step 2 EXIT 0 seen 
+11:14:35 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+11:14:35 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+11:14:35 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+11:14:35 step 4 EXIT 0 truth 
+11:14:53 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1114 --side ravi --run-kind production --claim
+11:14:58 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=5 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent
+11:14:58 step 6 RUN git -C /home/hatch/workspace/section-zero/repo rev-parse --short=10 FETCH_HEAD
+11:14:58 step 6 EXIT 0 4e46fce3bc 
+11:14:58 step 7 RUN census production lifecycle + pending + resp-debt
+production {}
+open_all [('PDF-SEG-CONTEXT-U6S3-ravi-REG39.md', 'PENDING', '?'), ('PDF-SEG-CONTEXT-U6S3-noema-REG39.md', 'PENDING', '?')]
+resp_missing ['plans/hq/lane_wakeup/Production/20261218-0110.md', 'plans/hq/lane_wakeup/Production/20261218-0223.md', 'plans/hq/lane_wakeup/Production/20261218-0446.md', 'plans/hq/lane_wakeup/Production/20261219-0150.md', 'plans/hq/lane_wakeup/Production/20261219-0620.md']
+11:14:58 step 7 EXIT 0 census done
+11:15:11 step 8 RUN grep run_kind/lifecycle census + REG39 critique + PIPELINE age
+11:15:12 step 8 EXIT 0 census2 done
+11:15:39 step 9 RUN REG39 fields + PIPELINE claimable lines + 1111 resp exit
+11:15:39 step 9 EXIT 0 truth lens checked
+11:15:39 DECIDE picked none caught up except A-1372 graduated-no-production; no new ask, A-1393 already open from 1111, lens truth = PIPELINE stale A-1378 already open
+11:16:26 step 10 RUN python3 plans/context/jobcommit.py TLDR-P1114 Production-1114-picked-none --files plans/hq/lane_wakeup/Production/20261219-1114.md plans/hq/lane_wakeup/Production/20261219-1114.session.log --author ravi

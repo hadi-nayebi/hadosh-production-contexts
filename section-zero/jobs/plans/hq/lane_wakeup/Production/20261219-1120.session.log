@@ -1,0 +1,24 @@
+session_id: prod-20261219-1120-worker
+11:20:19 step 1 RUN date; ls OPS-LANE-WAKEUP.md lane_wake.py asks.py; ls lane_wakeup/Production | head
+11:20:19 step 1 EXIT 0 2026-12-19 11:20:19 EST, type+picker present, prev 1117 pair present
+11:20:30 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v15 + 20261219-1117.md + 1117.session.log
+11:20:30 step 2 EXIT 0 graduated v15, resp-debt escalation not pick block; prev picked none
+11:20:40 step 3 RUN read plans/AGENTS.md plans/job_types/AGENTS.md 20261219-1117-resp.md
+11:20:40 step 3 EXIT 0 house rules read; 1117 resp exit: none (invalid exit, A-707 class)
+11:20:49 step 4 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+11:20:49 step 4 EXIT 0 seen ok; open 202 all REPEATED A-123..A-1393; lens growth
+11:20:58 step 5 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo, read-only); git rev-parse FETCH_HEAD
+11:20:58 step 5 EXIT 0 FETCH_HEAD f926b4d6cc 11:18:45 EST r-2497 liaison close
+11:21:05 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1120 --side ravi --run-kind production --claim
+11:21:05 step 6 EXIT 3 NONE claimable; ESCALATION resp-debt debt=5 oldest 20261218-0110, pick not blocked
+11:21:19 step 7 RUN local instance lifecycle/production census; ls plans/plan/gap_reviews/; PIPELINE generated line
+11:21:19 step 7 EXIT 0 production DONE267 HELD37 0 open; only open local REG39 test PENDING x2; gap_reviews README only; PIPELINE generated 2026-12-19T11:54:47Z
+11:21:33 step 8 RUN git show FETCH_HEAD REG39 pair + PIPELINE (first path probe)
+11:21:33 step 8 EXIT 0 paths under section-zero/jobs/plans/; gap_reviews README only in fresh git
+11:21:40 step 9 RUN git ls-tree -r FETCH_HEAD | grep REG39/PIPELINE
+11:21:40 step 9 EXIT 0 REG39 pair + submit.md present; PIPELINE at section-zero/jobs/plans/plan/PIPELINE.md
+11:21:45 step 10 RUN git show FETCH_HEAD REG39 pair front matter + plan/PIPELINE.md head/grep
+11:21:45 step 10 EXIT 0 fresh ravi REG39 CLAIMABLE test, noema REG39 SUBMITTED Execute-1116 test, pass2 recorded both; PIPELINE 11:54:47Z graduated=11 gap review due, RED graduated-no-production OPS-LANE-WAKEUP+PDF-RAISE10
+11:21:55 step 11 RUN grep asks open count/range A-699/A-707/A-1350/A-1372/A-1378/A-1393
+11:21:55 step 11 EXIT 0 202 open, 202 REPEATED, A-123..A-1393, all named asks already open
+11:22:00 step 12 DECIDE picked none correct: production pool empty, only open work is REG39 test pair (not this lane); caught up except A-1372 graduated-no-production mint owed; growth lens = A-1350 already open, no new ask

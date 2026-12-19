@@ -530,6 +530,19 @@ def context(path, unit, segment, index, prev_segment=None, root=".", standards_i
             errs.append(f"carry_in first token {ci.split()[0]!r} != exact {unit}/{prev_segment}")
     claims = [l for l in lines if l.lstrip().startswith("- ")]
     if not claims: errs.append("no claim lines")
+    # Whole-group bind (n-3159/n-3160/n-3161): noema packs omitted the
+    # three whole-group standards claims the ravi twin carries (REG37
+    # 10 vs 13 claims, REG38 9 vs 14) and passed every gate -- the
+    # standards header named whole groups while no claim carried them.
+    # A standards-bound pack (the type check always passes
+    # --standards-ids) must carry all three as cited claims.
+    if standards_ids:
+        _wg = [("13-arrows local-space claim", r"\b13\s+arrows\b"),
+               ("narration-adds-meaning claim", r"narration adds meaning"),
+               ("apply-groups-whole claim", r"groups whole|never cherry-picked")]
+        for _name, _rx in _wg:
+            if not any(re.search(_rx, l, re.I) for l in claims):
+                errs.append(f"whole-group standards claim missing: {_name} — pack must carry the 13-arrows, narration-adds-meaning and apply-groups-whole claims, each cited to the standards file (n-3161)")
     for l in claims:
         m = CITE.search(l)
         if not m: errs.append(f"uncited claim: {l.strip()[:80]}"); continue
@@ -861,7 +874,16 @@ def selftest():
     # r11-2: worktree root (.git is a file) resolves
     wt = os.path.join(d, "wt"); run("worktree", "add", "-q", wt)
     assert os.path.isfile(os.path.join(wt, ".git")) and _git_root(wt, good_pack) == wt; ok += 1
-    assert context(pack("stdok.md", f"unit: unit-01\nsegment: seg-2\nsegment_index: 2\nstandards: T1 T2 V5 V7\ncarry_in: unit-01/seg-1 state\n- c cite: src.md @{gsha}\n"), "unit-01", "seg-2", 2, "seg-1", g, "T1,T2,V5,V7") == []; ok += 1
+    _wgclaims = (f"- Every local space is an object with 13 arrows cite: src.md @{gsha}\n"
+                 f"- Narration adds meaning; the picture carries motion; no repetition cite: src.md @{gsha}\n"
+                 f"- Apply the transcript and visual standards groups whole, never cherry-picked single standards cite: src.md @{gsha}\n")
+    assert context(pack("stdok.md", f"unit: unit-01\nsegment: seg-2\nsegment_index: 2\nstandards: T1 T2 V5 V7\ncarry_in: unit-01/seg-1 state\n- c cite: src.md @{gsha}\n" + _wgclaims), "unit-01", "seg-2", 2, "seg-1", g, "T1,T2,V5,V7") == []; ok += 1
+    # n-3161 whole-group omission plant: standards-bound pack without the
+    # three whole-group claims refuses, naming each missing claim
+    _omit = context(pack("wgomit.md", f"unit: unit-01\nsegment: seg-2\nsegment_index: 2\nstandards: T1 T2 V5 V7\ncarry_in: unit-01/seg-1 state\n- c cite: src.md @{gsha}\n"), "unit-01", "seg-2", 2, "seg-1", g, "T1,T2,V5,V7")
+    assert sum("whole-group" in e for e in _omit) == 3, _omit; ok += 1
+    _part = context(pack("wgpart.md", f"unit: unit-01\nsegment: seg-2\nsegment_index: 2\nstandards: T1 T2 V5 V7\ncarry_in: unit-01/seg-1 state\n- Every local space is an object with 13 arrows cite: src.md @{gsha}\n"), "unit-01", "seg-2", 2, "seg-1", g, "T1,T2,V5,V7")
+    assert sum("whole-group" in e for e in _part) == 2, _part; ok += 1  # partial omission still refuses
     for bad in ("U6", "unit-6", "unit-006"):
         assert any("canonical" in e for e in context(pack(f"bad{bad}.md", f"unit: {bad}\nsegment: seg-1\nsegment_index: 1\ncarry_in: none\n- c cite: src.md @{gsha}\n"), bad, "seg-1", 1, None, g)); ok += 1
     assert any("duplicate header" in e for e in context(pack("dup.md", f"unit: unit-01\nunit: unit-09\nsegment: seg-2\nsegment_index: 2\ncarry_in: unit-01/seg-1 state\n- c cite: src.md @{gsha}\n"), "unit-01", "seg-2", 2, "seg-1", g)); ok += 1

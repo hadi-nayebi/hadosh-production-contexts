@@ -1,0 +1,24 @@
+session_id: prod-1111-cdf31febb3d4
+11:11:52 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; ls OPS-LANE-WAKEUP.md
+11:11:52 step 1 EXIT 0 fetch ok
+11:12:00 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15)
+11:12:00 step 2 EXIT 0 read
+11:12:05 step 3 RUN cat plans/AGENTS.md plans/job_types/AGENTS.md; ls lane_wakeup/Production
+11:12:05 step 3 EXIT 0 prev 1108 pair present
+11:12:10 step 4 RUN cat 20261219-1108.md; asks.py seen/open/lens --job sz-prod-lane-tldr
+11:12:10 step 4 EXIT 0 201 open all REPEATED, lens allocation
+11:12:15 step 5 RUN lane_wake.py --lane Production --worker Production-1111 --side ravi --run-kind production --claim
+11:12:15 step 5 EXIT 3 NONE claimable, resp-debt 5 oldest 20261218-0110
+11:12:30 step 6 RUN census job_instances lifecycles; git rev-parse FETCH_HEAD; PIPELINE.md head
+11:12:30 step 6 EXIT 0 production DONE267 HELD37 0 open, head e910099088, PIPELINE gen 11:54:47Z
+11:12:37 step 7 RUN grep PENDING instances; grep exit 1108-resp.md
+11:12:37 step 7 EXIT 0 REG39 test pair PENDING, 1108 resp exit: none
+11:12:50 step 8 RUN grep critique REG39 pair
+11:12:50 step 8 EXIT 0 minted_by ravi, pass2 owed noema
+11:13:00 step 9 RUN grep REG39/A-699/A-707 in open asks
+11:13:00 step 9 EXIT 0 no REG39 ask, A-699/A-707 open
+11:13:07 step 10 RUN asks.py add NOEMA C312 REG39 pass2
+11:13:07 step 10 EXIT 0 A-1393
+11:13:20 step 11 RUN write 20261219-1111.md + session log; jobcommit TLDR-P1111
+11:13:20 step 11 EXIT 0 queued (see commit line)
+11:13:15 DECIDE picked none is caught-up not mint fault except A-1372 graduated-no-production; REG39 pass2 is new ask A-1393, rest already open not reworded

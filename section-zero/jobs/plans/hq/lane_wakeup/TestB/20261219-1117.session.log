@@ -1,0 +1,18 @@
+session_id: worker-TestB-20261219-1117-0a81482e
+11:18:02 step 1 RUN cat OPS-LANE-WAKEUP v15 + prev 1113 TLDR/log
+11:18:02 step 1 EXIT 0 v15 read; prev picked none REG39 PENDING resp-debt 10
+11:18:02 step 2 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+11:18:04 step 2 EXIT 0 fresh head aaf062a78fc1
+11:18:12 step 3 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+11:18:12 step 3 EXIT 0 asks in scratch/testb-1117-asks.txt
+11:18:23 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1117 --side ravi --claim
+11:18:32 step 4 EXIT 3 lane_wake scratch/testb-1117-lane.txt
+11:18:41 step 5 RUN python3 lifecycle scan plans/job_instances/*.md
+11:18:41 step 5 EXIT 0 queue scratch/testb-1117-queue.txt
+11:18:52 step 6 RUN asks.py add MINT REG39 approve 1117
+11:18:52 step 6 EXIT 0 A-1396
+11:19:08 DECIDE picked none is approval/mint fault not lane-map: REG39 pair PENDING, 0 CLAIMABLE/SUBMITTED/IN_REVIEW
+11:19:08 step 7 RUN write plans/hq/lane_wakeup/TestB/20261219-1117.md
+11:19:08 step 7 EXIT 0 TLDR written MINIMAL picked none
+11:19:19 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1117 --files TLDR session.log asks.jsonl --author ravi
+11:19:21 step 8 EXIT 0 jobcommit TLDR-B1117 2026-12-19 11:19:21 QUEUED TLDR-B1117 catalog/done (rowless): TestB wakeup 1117 picked none REG39 pending (3 files, depth 8)

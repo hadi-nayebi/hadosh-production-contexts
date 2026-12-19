@@ -1,0 +1,20 @@
+session_id: prod1129-92378e811f58
+11:29:35 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+11:29:38 step 1 EXIT 0 FETCH_HEAD 85b44cdbed n-3163
+11:29:46 step 2 RUN ls plans/hq/lane_wakeup/Production/ | tail -20
+11:29:46 step 2 EXIT 0 previous wake 1126 + resp present
+11:29:50 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+11:29:50 step 3 EXIT 0 seen
+11:29:51 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+11:29:51 step 4 EXIT 0 202 open, all REPEATED, A-123..A-1393
+11:29:51 step 5 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+11:29:51 step 5 EXIT 0 truth
+11:30:14 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1129 --side ravi --run-kind production --claim
+11:30:20 step 6 EXIT 3 NONE claimable; ESCALATION resp-debt debt=5 oldest 20261218-0110
+11:30:30 step 7 RUN production census over plans/job_instances/*.md + grep exit 20261219-1126-resp.md
+11:30:31 step 7 EXIT 128 census ok production DONE267 HELD37 0 open; 1126 resp exit: none; FETCH_HEAD log in repo failed before refetch
+11:30:40 step 8 RUN git fetch + git show FETCH_HEAD REG39 ravi/noema
+11:30:43 step 8 EXIT 0 fresh 85b44cdbed unchanged; REG39 ravi CLAIMABLE test, noema SUBMITTED Execute-1116 test, no side_review stamp
+11:30:50 step 9 RUN asks.py open recount
+11:30:50 step 9 EXIT 0 202 lines, 202 REPEATED
+11:31:00 step 10 DECIDE picked none caught up except graduated-no-production mint owed A-1372; no new ask, truth lens finding already A-707/A-1393/A-1378

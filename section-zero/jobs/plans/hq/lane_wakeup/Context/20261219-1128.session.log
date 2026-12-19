@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261219-1128-a
+11:28:23 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format=%H FETCH_HEAD
+11:28:25 step 1 EXIT 0 fresh head fetched
+11:28:35 step 2 RUN git show FETCH_HEAD REG39 instances + local census + prev resp check
+11:28:44 step 2 EXIT 0 REG39 fresh vs local compared
+11:28:53 step 3 RUN asks seen/open/lens + pusher/sync state check
+11:28:53 step 3 EXIT 0 asks+sync checked
+11:29:02 step 4 RUN pusher process/queue/interval tail + open ask count
+11:29:03 step 4 EXIT 0 pusher/asks counted
+11:29:16 step 5 RUN lane_wake claim Context-1128
+11:29:25 step 5 EXIT 3 lane_wake claim result in scratch ctx1128-wake.txt
+11:29:42 step 6 RUN pusher heartbeat/state + local owed-review census
+11:29:44 step 6 EXIT 0 heartbeat/census read
+11:29:44 DECIDE picked none locally is sync-lag fault not empty queue; pusher heartbeat stale since 11:14, no pusher process; route restart+sync to agent/main, worker does not restart machinery
+11:30:20 step 7 RUN asks.py add pusher-dead ask C201
+11:30:20 step 7 EXIT 0 ask added
+11:31:06 step 8 RUN python3 plans/context/jobcommit.py TLDR-1128 Context wakeup 1128 picked-none pusher-dead --files TLDR session-log asks.jsonl --author ravi
+11:31:08 step 8 EXIT 0 jobcommit TLDR-1128 queued

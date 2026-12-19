@@ -1,0 +1,17 @@
+session_id: TestB-20261219-1125-2ea859dd
+11:26:02 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+11:26:05 step 1 EXIT 0 fresh git fetched
+11:26:13 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+11:26:13 step 2 EXIT 0 type file read
+11:26:26 step 3 RUN ls -t plans/hq/lane_wakeup/TestB/ | head -20; asks seen/open/lens
+11:26:28 step 3 EXIT 0 prev wakeup listed, asks seen/open/lens printed
+11:26:33 step 4 RUN cat plans/hq/lane_wakeup/TestB/20261219-1123.md; wc -l asks open
+11:26:33 step 4 EXIT 0 previous TLDR read
+11:26:45 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1125 --side ravi --claim
+11:26:52 step 5 EXIT 3 lane_wake claim result in scratch/testb-1125-lane_wake.txt
+11:27:02 step 6 RUN census instance lifecycles + PENDING list
+11:27:02 step 6 EXIT 0 census done
+11:27:02 DECIDE picked none is approval/mint fault not lane-map: 0 CLAIMABLE, REG39 pair PENDING; no new ask, reprint repeated A-1397/A-37 per ask contract never-reword rule
+11:27:18 step 7 RUN write TLDR plans/hq/lane_wakeup/TestB/20261219-1125.md; git status asks
+11:27:18 step 7 EXIT 0 TLDR written
+11:27:26 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1125 "TestB 1125 picked none REG39 PENDING" --files plans/hq/lane_wakeup/TestB/20261219-1125.md plans/hq/lane_wakeup/TestB/20261219-1125.session.log plans/hq/asks.jsonl --author ravi

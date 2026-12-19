@@ -1,0 +1,20 @@
+session_id: worker-TestB-20261219-1113-7a41c9e2
+11:14:28 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md + read prev 1110 wakeup/resp
+11:14:28 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read; prev picked none REG39 PENDING
+11:14:28 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+11:14:31 step 2 EXIT 0 fresh head in scratch/testb-1113-fetch.txt
+11:14:38 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+11:14:39 step 3 EXIT 0 asks output scratch/testb-1113-asks.txt
+11:14:46 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1113 --side ravi --claim
+11:14:54 step 4 EXIT 3 lane_wake output scratch/testb-1113-lane.txt
+11:15:06 step 5 RUN python3 lifecycle scan plans/job_instances/*.md front matter counts + non-DONE/HELD list
+11:15:07 step 5 EXIT 0 queue scan scratch/testb-1113-queue.txt
+11:15:36 step 6 RUN python3 plans/hq/asks.py add --help
+11:15:36 step 6 EXIT 0 add syntax read
+11:15:44 step 7 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what "Approve PDF-SEG-CONTEXT-U6S3 REG39 ravi+noema pair PENDING to CLAIMABLE (or mint claimable ravi-side test work) for TestB: lane_wake exit3 NONE claimable 1113" --evidence "TestB 1113 lane_wake exit3 NONE claimable, queue 0 CLAIMABLE/SUBMITTED/IN_REVIEW, 2 PENDING REG39, resp-debt 10 oldest 20261218-1603, fresh head 4e46fce3bcdc, repeats A-1391/A-37"
+11:15:45 step 7 EXIT 0 ask add output scratch/testb-1113-ask-add.txt
+11:16:50 DECIDE picked none is approval/mint fault not lane-map: REG39 pair PENDING, 0 CLAIMABLE/SUBMITTED/IN_REVIEW
+11:16:50 step 8 RUN write plans/hq/lane_wakeup/TestB/20261219-1113.md
+11:16:50 step 8 EXIT 0 TLDR written MINIMAL picked none
+11:16:50 step 9 RUN python3 plans/context/jobcommit.py TLDR-B1113 "TestB wakeup 1113 picked none REG39 pending" --files plans/hq/lane_wakeup/TestB/20261219-1113.md plans/hq/lane_wakeup/TestB/20261219-1113.session.log plans/hq/asks.jsonl --author ravi
+11:16:53 step 9 EXIT 0 jobcommit TLDR-B1113 queued

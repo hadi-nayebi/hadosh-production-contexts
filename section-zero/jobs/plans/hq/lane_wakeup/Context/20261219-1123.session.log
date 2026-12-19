@@ -1,0 +1,21 @@
+session_id: ctx-worker-20261219-1123-a
+11:24:05 step 1 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+11:24:05 step 1 EXIT 0 seen
+11:24:05 step 2 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+11:24:05 step 2 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+11:24:05 step 3 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+11:24:05 step 3 EXIT 0 truth
+11:24:15 step 4 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+11:24:16 step 4 EXIT 0 fetch done
+11:24:16 step 5 RUN git -C ~/workspace/section-zero/repo log -1 --oneline FETCH_HEAD
+11:24:17 step 5 EXIT 0 85b44cdbed n-3163 wakeup1113 answer r-2497 REG39 submitted C208+sample5 fix prepared lock-held
+11:24:25 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1123 --side ravi --claim
+11:24:34 step 6 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+11:24:47 step 7 RUN census lifecycles + open instances
+11:24:49 step 7 EXIT 0 census {'CANCELLED': 27, 'DONE': 857, 'HELD': 40, 'INVALIDATED': 249, 'REJECTED': 36, 'KILLED': 21, 'PENDING': 2}
+open [('PDF-SEG-CONTEXT-U6S3-noema-REG39.md', 'PENDING'), ('PDF-SEG-CONTEXT-U6S3-ravi-
+11:26:24 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1123 --side ravi --claim (recheck after sync wait, A-731)
+11:26:33 step 8 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+11:26:53 DECIDE picked-none TLDR; fresh git 85b44cdbed has ravi REG39 CLAIMABLE + noema REG39 SUBMITTED but local tree PENDING both, lane_wake exit 3 twice; finding is sync lag [L:picker] A-731, A-1392 premise superseded, no duplicate ask
+11:27:25 step 9 RUN python3 plans/context/jobcommit.py TLDR-1123 Context-1123-picked-none --files plans/hq/lane_wakeup/Context/20261219-1123.md plans/hq/lane_wakeup/Context/20261219-1123.session.log --author ravi
+11:27:25 step 9 EXIT 0 jobcommit TLDR-1123

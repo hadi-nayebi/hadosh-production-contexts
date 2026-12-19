@@ -1,0 +1,16 @@
+session_id: TestB-20261219-1128-a1968765
+11:29:41 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+11:29:44 step 1 EXIT 0 85b44cdbed 
+11:29:44 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+11:29:44 step 2 EXIT 0 seen 
+11:29:44 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+11:29:45 step 3 EXIT 0 lines=310
+11:29:45 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+11:29:45 step 4 EXIT 0 growth 
+11:29:45 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1128 --side ravi --claim
+11:29:49 step 5 EXIT 3 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt TestB debt=10 oldest 20261218-1603: builder pick NOT blocked (OPS-LANE
+11:30:00 step 6 RUN census instance front matter lifecycle counts + non-DONE/HELD list
+11:30:02 step 6 EXIT 0 census above
+11:30:23 DECIDE picked none exit3; reprint repeated A-1397, no new ask minted (never reword a repeated ask); lens growth checked against census
+11:30:50 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1128 TestB wakeup 1128 picked none --files plans/hq/lane_wakeup/TestB/20261219-1128.md plans/hq/lane_wakeup/TestB/20261219-1128.session.log plans/hq/asks.jsonl --author ravi
+11:30:56 step 7 EXIT 0 jobcommit TLDR-B1128

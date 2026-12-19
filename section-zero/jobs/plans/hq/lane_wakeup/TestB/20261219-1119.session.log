@@ -1,0 +1,22 @@
+session_id: testb-1119-1797697201-worker
+11:20:11 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+11:20:14 step 1 EXIT 0 f926b4d6cc r-2497 liaison 11:13 close: n-3157..n-3161 answered, reports carried 
+11:20:15 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+11:20:15 step 2 EXIT 0 seen 
+11:20:15 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+11:20:15 step 3 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+11:20:15 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+11:20:15 step 4 EXIT 0 allocation 
+11:20:15 step 5 RUN bash -c cat plans/hq/lane_wakeup/TestB/20261219-1117.md; echo ---RESP---; cat plans/hq/lane_wakeup/TestB/20261219-1117-resp.md
+11:20:15 step 5 EXIT 0 [WAKEUP · TestB · MINIMAL] 1117 picked: none — lane_wake exit 3, NONE claimable; queue holds 0 CLAIMABLE, 0 SUBMITTED, 0 IN_REVIEW, 2 PENDING (PDF-SEG-CONTEXT-U6S3-ravi-REG39 + noema-REG39 awaitin
+11:20:29 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1119 --side ravi --claim
+11:20:37 step 6 EXIT 3 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt TestB debt=10 oldest 20261218-1603: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+11:20:46 step 7 RUN grep lifecycle counts plans/job_instances
+11:20:46 step 7 EXIT 0 {'DONE': 857, 'INVALIDATED': 249, 'REJECTED': 36, 'KILLED': 21, 'HELD': 40, 'CANCELLED': 27, 'PENDING': 2} ('PENDING', 'plans/job_instances/PDF-SEG-CONTEXT-U6S3-noema-REG39.md') ('PENDING', 'plans/job_instances/PDF-SEG-CONTEXT-U6S3-ravi-REG39.md') 
+11:21:05 DECIDE picked none exit3; queue 0 CLAIMABLE/SUBMITTED/IN_REVIEW, 2 PENDING REG39; mint/approval fault not lane-map [L:mint]
+11:21:05 step 8 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what approve REG39 pair...
+11:21:05 step 8 EXIT 0 A-1397 
+11:21:22 step 9 RUN write TLDR plans/hq/lane_wakeup/TestB/20261219-1119.md
+11:21:22 step 9 EXIT 0 TLDR written
+11:21:35 step 10 RUN python3 plans/context/jobcommit.py TLDR-B1119 wakeup --files plans/hq/lane_wakeup/TestB/20261219-1119.md plans/hq/lane_wakeup/TestB/20261219-1119.session.log plans/hq/asks.jsonl --author ravi
+11:21:44 step 10 EXIT 0 2026-12-19 11:21:44 QUEUED TLDR-B1119 catalog/done (rowless): TestB wakeup 1119 picked none REG39 pending (3 files, depth 12) 

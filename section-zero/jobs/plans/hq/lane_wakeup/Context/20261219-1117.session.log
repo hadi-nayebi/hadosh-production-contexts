@@ -1,0 +1,13 @@
+session_id: ctx-worker-20261219-1117-a
+11:18:02 step 1 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+11:18:02 step 1 EXIT 0 seen 
+11:18:02 step 2 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+11:18:02 step 2 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+11:18:02 step 3 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+11:18:03 step 3 EXIT 0 communication 
+11:18:22 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1117 --side ravi --claim
+11:18:32 step 4 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none NONE claimable. 
+11:18:47 step 5 RUN census lifecycles + REG39
+11:18:50 step 5 EXIT 0 census done
+11:19:12 DECIDE picked-none TLDR; A-1392 already open, no duplicate ask
+11:19:12 step 6 RUN python3 plans/context/jobcommit.py TLDR-1117 Context-1117-picked-none --files plans/hq/lane_wakeup/Context/20261219-1117.md plans/hq/lane_wakeup/Context/20261219-1117.session.log --author ravi

@@ -1,0 +1,20 @@
+session_id: prod-20261219-1117-worker
+11:17:21 step 1 RUN date; ls OPS-LANE-WAKEUP.md lane_wake.py; mkdir -p lane_wakeup/Production scratch
+11:17:21 step 1 EXIT 0 2026-12-19 11:17:21 EST, type+picker present
+11:17:30 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v15
+11:17:30 step 2 EXIT 0 graduated v15, resp-debt escalation not pick block
+11:17:40 step 3 RUN read plans/AGENTS.md plans/job_types/AGENTS.md
+11:17:40 step 3 EXIT 0 house rules read
+11:18:00 step 4 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+11:18:00 step 4 EXIT 0 seen ok; open huge repeated list incl A-1393/A-1372/A-1378; lens production
+11:18:10 step 5 RUN cat 20261219-1114.md + 1114-resp.md
+11:18:10 step 5 EXIT 0 prev picked none, resp exit: none (invalid exit, A-707 class)
+11:18:20 step 6 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo, read-only)
+11:18:20 step 6 EXIT 0 FETCH_HEAD aaf062a78f claim PDF-SEG-CONTEXT-U6S3-noema-REG39 Execute-1116
+11:18:30 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1117 --side ravi --run-kind production --claim
+11:18:30 step 7 EXIT 3 NONE claimable; ESCALATION resp-debt debt=5 oldest 20261218-0110, pick not blocked
+11:18:40 step 8 RUN grep lifecycle census local instances; REG39 local; asks open count
+11:18:40 step 8 EXIT 0 local 0 CLAIMABLE/SUBMITTED/IN_REVIEW, 2 PENDING REG39 test; asks 202 open all REPEATED
+11:18:50 step 9 RUN git show FETCH_HEAD REG39 pair + PIPELINE.md head
+11:18:50 step 9 EXIT 0 fresh noema REG39 SUBMITTED Execute-1116, ravi REG39 CLAIMABLE test; PIPELINE generated 2026-12-19T11:54:47Z stale
+11:19:00 step 10 DECIDE picked none is correct: only open work is test REG39, production pool empty; caught up except A-1372 graduated-no-production mint owed; no new ask, route existing
