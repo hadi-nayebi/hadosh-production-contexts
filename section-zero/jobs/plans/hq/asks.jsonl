@@ -7940,3 +7940,5 @@
 {"ev": "add", "id": "A-1236", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "Pusher CONFLICT-HOLD on PDF-SEG-CONTEXT-U11S2-noema-REG19.md blocks delete+remint of C54 half-pair copy; clear branch conflict so flagged copy can be deleted and reminted with standards_sha pinned", "evidence": "gitq LOG 05:30:59 CONFLICT-HOLD TLDR-B0522 REG19 noema file queue1; n-3097 pass2-flag landed, delete owed", "concept": "C110", "ts": "2026-12-19T10:33:57Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T10:34:39Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T10:34:39Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T10:35:54Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T10:35:54Z"}
