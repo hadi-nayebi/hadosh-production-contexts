@@ -1,0 +1,7 @@
+session_id: fwd0357-20261219-picked-none-no-instance-change
+RUN sync.py fresh head 18884b7ac904c7ac7f1e321f07efe35451f16d60 exit 0 quota 4675/5000 compare +2 commits 18 files instances 0
+RUN read OPS-LANE-TLDR v12/RESPOND v16/lanes fresh at head exit 0
+RUN deliverable check verbatim exit 0 (see verify.out)
+DECIDE picked none: zero instance changes since 0354, U8-noema-R30 CLAIMED Execute-0352, zero Forward CLAIMABLE
+DECIDE queued TLDR-0357 for main batcher per batcher rule; no remote write, no approval card
+SKIP lane_wake.py picker: synced-repo execution-risk; diff census proof instead, basis named in findings

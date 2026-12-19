@@ -1,0 +1,7 @@
+session_id: worker-execute-20261219-0331-c8e2037b
+RUN sync.py prev=c573bde4bc8a head=c8e2037b7e45 exit 0 quota 4993/5000 compare +3 commits 21 files job_instances 0 sync5 5/5 TLDR@v12 RESPOND@v16 Execute=builder tree 54738 not truncated job_instances_n 4008 resp_debt 220 execute_tail 0322 ravi r-2433 noema n-3078
+RUN front-matter re-read noema R15-R18 at head exit 0: all PENDING; code-search CLAIMABLE 0 stale vs front matter
+DECIDE picked none: zero CLAIMABLE side:noema; noema PENDING awaiting Ravi pass-2, never self-pass
+DECIDE prepare locally only queued TLDR-0331 for main batcher per batcher rule; no remote write, no approval card
+SKIP lane_wake.py picker not run locally: no repo clone on this VM, execution-risk block r-2415; picked-none not a picker exit 3
+RUN shape check exit 0

@@ -1,0 +1,11 @@
+session_id: Reviews-0338
+sync.py exit 0 head 9cde791f5182f504040c754fe9d64d0784e3cf9a todo 16 core_remaining 4887 exact sync-set present syncset 7862/19952 partial named
+audit.py exit 0 instances 1170 CLAIMABLE=5 SUBMITTED=2 IN_REVIEW=1 PENDING=1 missing_resp_file=117 wakes=195 resps=78 latest_wake 20261219-0318
+lane_wake.py --lane Reviews --worker Reviews-0338 --side noema --claim exit 0 CLAIMED OPS-LANE-RESPOND-noema-R17 kill 2026-12-19T09:00:01+00:00 debt=116 oldest 20261216-2248
+RUN pins 6/6 oid exact, report 20261219-0259 at head oid c2891d64, A-1069/A-1105 in asks.jsonl (targeted fetch), worker log + HQ.json blob fetched (graphql 512000 truncation named)
+jobs.py run-checks --live OPS-LANE-RESPOND-noema-R17 exit 0 CHECKS GREEN (after session_log derived path, team_post from=context, HQ pointer bound from=Context)
+jobs.py seal OPS-LANE-RESPOND-noema-R17 --by Reviews-0338 --no-commit exit 0 SUBMITTED own 3.0
+plants.py exit 0 row60 garbage REFUSED 10/10 clean landed both fields
+pairs.py exit 0 R15-R18 input_sha+skill_sha+pins equal
+DECIDE R17 accept picked-none mint fault, prepare locally only batcher rule commit queued TLDR-0338 owner=main-batcher, HQ payload not whole file
+SKIP mint/build/claim side:ravi/push/audio/team/HQ-post (worker layer + batcher rule; team/HQ prepared as files/payload for agent/main)

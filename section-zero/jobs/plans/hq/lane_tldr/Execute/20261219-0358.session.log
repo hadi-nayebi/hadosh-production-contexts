@@ -1,0 +1,7 @@
+session_id: worker-execute-20261219-0358-fc4e7616
+RUN sync.py prev=1fd6835542a4 head=fc4e7616afe3 exit 0 quota 4630/5000 compare +3 batches only ravi-R30 job_instance changed sync5 5/5 TLDR@v12 RESPOND@v16 resp_debt 222 ravi r-2438 noema n-3082
+RUN tree scan exit 0 ji 1168 noema 459 latest-per-type listed
+RUN fetch 13 latest-type front matters exit 0 APPLY/STAMP80/FINAL100 INVALIDATED LEGIBILITY/FRESH DONE RAISE10 U6/U7 KILLED U9 DONE WAKEUP-R16 SUBMITTED
+DECIDE picked none: no CLAIMABLE side:noema builder; own R30 HELD awaiting checker fix, never rerun unchanged
+SKIP claim/seal landing: nothing claimable; wake file queued TLDR-0358 for main batcher
+DECIDE resp-debt 222 escalation-only, not a pick block (pickup fix)

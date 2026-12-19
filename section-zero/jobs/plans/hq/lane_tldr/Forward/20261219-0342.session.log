@@ -1,0 +1,7 @@
+session_id: fwd0342-20261219-picked-none-parked
+RUN sync.py fresh head bc630bcd9d708b3e3bc79a2b30ac4851c502a45b exit 0 quota 4822/5000 compare +5 commits 58 files instances 3 (Execute/Context)
+RUN read n-3080 + OPS-LANE-TLDR v12/RESPOND v16/lanes exit 0
+RUN deliverable check verbatim exit 0 (see verify.out)
+DECIDE picked none: instance changes Execute/Context only, zero Forward CLAIMABLE, builders parked, demand complete
+DECIDE queued TLDR-0342 for main batcher per batcher rule; no remote write, no approval card
+SKIP lane_wake.py picker: synced-repo execution-risk; diff+front-matter census proof instead, basis named in findings

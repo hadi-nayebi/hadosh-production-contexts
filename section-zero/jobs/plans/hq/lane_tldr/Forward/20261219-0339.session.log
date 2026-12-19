@@ -1,0 +1,7 @@
+session_id: fwd0339-20261219-picked-none-parked
+RUN check.py fresh head eb3cffd2ad1f6384981f8b78baaa4f639eec6ce3 quota 4873/5000 tree 56586 not truncated exit 0
+RUN compare 8eb75f45c91a...eb3cffd2ad1f ahead 4 files 29 instance changes 2 exit 0
+RUN fetch OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml noema R15-R18 ravi R15/R16 Forward 0327 exit 0
+DECIDE noema R15 SUBMITTED Execute-0334, R16 CLAIMABLE Execute, R17/R18 CLAIMABLE Context reviewer, ravi R15 IN_REVIEW R16 SUBMITTED Context — zero Forward CLAIMABLE, picked none
+DECIDE wake pair queued TLDR-0339 for main-batcher per batcher rule; no claim/seal owed, nothing pushed
+SKIP lane_wake.py execution (synced-repo execution-risk); diff+front-matter census proof instead

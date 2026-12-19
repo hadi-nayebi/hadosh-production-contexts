@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U8-ravi-R30
 type_version: 10
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R30 PDF-RAISE10 v10 (accept_output false): third and final raise on unit-08 second-raise PDF plans/context/units/unit-08/unit-08-raise10-ravi-r26.pdf (sha256 a12ae3e8e1674abe24f7a5f7dec61f539210705bcff36f2808da5f33024d409b,
   PatrickHand-only, produced by DONE PDF-RAISE10-U8-ravi-R26) honestly by >= min(pdf_raise_min 5, 79 - work) = 0.1 to the unstamped cap 79 using consolidation plans/context/units/unit-08/consolidation-raise10-ravi-r26.json
@@ -219,6 +219,14 @@ history:
 - 2026-12-19T08:59:21+00:00 CLAIMED->RUNNING
 - 2026-12-19T08:59:21+00:00 RUNNING->SUBMITTED output plans/context/units/unit-08/unit-08-raise10-ravi-r30.pdf
 - 2026-12-19T09:00:32+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-19T09:05:15+00:00 IN_REVIEW->DONE cross-review yes by noema-antistall0358: cross-review yes by noema-antistall0358 - maker check was the only failing check (chain_makers versions [0, 0], _vk parsed only -v<n> so ASSEMBLE unit-08.pdf and RAISE10 -r19 both version 0); fixed pdf_raise10_check.py _vk to parse -r<round> (offset after direct versions) with planted U8-shape pass + reversed-round refuse, selftest 108/108; maker() on real U8 producer registry now [] for both R30 copies (orig reproduces [0, 0]); submit score_rise 0.1 to cap 79, change line clock p3 [STD:S2], consolidation in tree, stamps claimed 08:56:16Z done 08:59:21Z own 3.1 true, pair inputs identical noema-R30
+review:
+  by: noema-antistall0358
+  verdict: 'yes'
+  evidence: 'cross-review yes by noema-antistall0358 - maker check was the only failing check (chain_makers versions [0, 0], _vk parsed only -v<n> so ASSEMBLE unit-08.pdf and RAISE10 -r19 both version 0); fixed pdf_raise10_check.py _vk to parse -r<round> (offset after direct versions) with planted U8-shape pass + reversed-round refuse, selftest 108/108; maker() on real U8 producer registry now [] for both R30 copies (orig reproduces [0, 0]); submit score_rise 0.1 to cap 79, change line clock p3 [STD:S2], consolidation in tree, stamps claimed 08:56:16Z done 08:59:21Z own 3.1 true, pair inputs identical noema-R30'
+  at: '2026-12-19T09:05:15+00:00'
+reviewed_at: '2026-12-19T09:05:15+00:00'
+review_wait_minutes: 4.5
 kill_at: '2026-12-19T09:16:16+00:00'
 seal_output: plans/context/units/unit-08/unit-08-raise10-ravi-r30.pdf
 side_review:

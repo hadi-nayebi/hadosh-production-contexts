@@ -1,0 +1,6 @@
+session_id: worker-execute-20261219-0349-232bd9ec
+RUN sync.py prev=de519357e471 head=232bd9ece9b2 exit 0 quota 4751/5000 compare +2 batch commits only changed job_instance RESPOND-ravi-R18 IN_REVIEW sync5 5/5 TLDR@v12 RESPOND@v16 resp_debt 222 execute_tldr_tail 0322 ravi r-2436 noema n-3080 candidates WAKEUP-noema-R15/R16 SUBMITTED RESPOND-noema-R17/R18 CLAIMABLE reviewer Context RAISE10-noema-R30 PENDING LEGIBILITY-noema-R24 DONE RAISE10-noema-R26 DONE
+DECIDE no Execute builder CLAIMABLE: R30 PENDING not pickable, R15/R16 SUBMITTED, RESPOND copies reviewer/Context, ravi copies excluded
+RUN grep R30 front matter exit 0 lifecycle PENDING depends PDF-RAISE10-U8-ravi-R26 + PDF-LEGIBILITY-U8-ravi-R52 side noema
+SKIP lane_wake.py picker not run locally: no repo clone on this VM; picked-none is front-matter+compare verified, not picker exit
+DECIDE picked none MINIMAL, wake file queued TLDR-0349 for main batcher, no remote write by worker

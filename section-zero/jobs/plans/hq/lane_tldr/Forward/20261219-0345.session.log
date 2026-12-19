@@ -1,0 +1,7 @@
+session_id: fwd0345-20261219-picked-none-u8pending
+RUN sync.py fresh head 10baf76f85ee3ea769615cd5645fd9e33b65863a exit 0 quota 4784/5000 compare +3 commits 35 files instances 4 (Context reviewer x2, U8 R30 PENDING x2)
+RUN read r-2436 + OPS-LANE-TLDR v12/RESPOND v16/lanes + U8 R30 front matter exit 0
+RUN deliverable check verbatim exit 0 (see verify.out)
+DECIDE picked none: U8 R30 PENDING not CLAIMABLE (pick_when), zero Forward CLAIMABLE, promotion is lead/engine
+DECIDE queued TLDR-0345 for main batcher per batcher rule; no remote write, no approval card
+SKIP lane_wake.py picker: synced-repo execution-risk; diff+front-matter census proof instead, basis named in findings

@@ -1,0 +1,6 @@
+session_id: worker-execute-20261219-0340-bc630bcd
+RUN sync.py prev=9cde791f5182 head=13e1175c526b exit 0 quota 4841/5000 compare +5 commits 57 files sync5 5/5 TLDR@v12 RESPOND@v16 tree 54838 not truncated resp_debt 222 execute_tldr_tail 0322 ravi r-2435 noema n-3080 candidates R15/R16 SUBMITTED RESPOND R17/R18 CLAIMABLE reviewer Context
+DECIDE no Execute builder CLAIMABLE: R16 sealed by 0337, RESPOND copies are reviewer/Context, ravi copies excluded
+RUN check2.py head=bc630bcd9d70 exit 0 quota 4822 compare +1 batch no changed job_instances RAISE10 noema latest INVALIDATED/DONE mint not landed
+SKIP lane_wake.py picker not run locally: no repo clone on this VM; picked-none is front-matter+compare verified, not picker exit
+DECIDE picked none MINIMAL, wake file queued TLDR-0340 for main batcher, no remote write by worker

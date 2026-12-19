@@ -1,0 +1,7 @@
+session_id: fwd0354-20261219-picked-none-u8claimed-execute
+RUN sync.py fresh head c3333999c5f6ac9d80e64b3fe76fc3369859a378 exit 0 quota 4703/5000 compare +3 commits 17 files instances 6
+RUN read OPS-LANE-TLDR v12/RESPOND v16/lanes + n-3081 + U8-noema-R30 instance exit 0
+RUN deliverable check verbatim exit 0 (see verify.out)
+DECIDE picked none: U8-noema-R30 CLAIMED Execute-0352, U8-ravi-R30 side:ravi, zero Forward CLAIMABLE
+DECIDE queued TLDR-0354 for main batcher per batcher rule; no remote write, no approval card
+SKIP lane_wake.py picker: synced-repo execution-risk; diff census proof instead, basis named in findings

@@ -1,0 +1,11 @@
+session_id: Reviews-0348
+sync.py exit 0 head d9ecef8b5de252ca0eaccd34d61a21da1843826c todo 36 core_remaining 4757 exact sync-set present syncset 7887/19996 partial named
+audit.py exit 0 instances 1172 CLAIMABLE=2 SUBMITTED=2 IN_REVIEW=4 PENDING=3 missing_resp_file=127 wakes=205 resps=78 latest_wake 20261219-0318
+DECIDE restore queued R17 SUBMITTED (0338, not at head) into mirror, picker advances to R18 no duplicate
+lane_wake.py --lane Reviews --worker Reviews-0348 --side noema --claim exit 0 CLAIMED OPS-LANE-RESPOND-noema-R18 kill 2026-12-19T09:09:50+00:00 debt=126 oldest 20261216-2248
+RUN pins 6/6 oid exact, report 0116 oid 44f2e911 at head, PROD INVALIDATED A-1133 PROD-R DONE, P7 pass P11 fail V23, A-1133 in asks.jsonl
+BLOCKED side_review stamp deadlock: jobs.py review INVALIDATED exit1 refused, decision blocked flow escalated A-1133
+jobs.py run-checks --live OPS-LANE-RESPOND-noema-R18 exit 0 CHECKS GREEN
+jobs.py seal OPS-LANE-RESPOND-noema-R18 --no-commit exit 0 SUBMITTED own 1.8
+DECIDE prepare locally only batcher rule commit queued TLDR-0348 owner=main-batcher, HQ payload decision blocked not whole file
+SKIP mint/build/claim side:ravi/push/audio (worker layer + batcher rule)

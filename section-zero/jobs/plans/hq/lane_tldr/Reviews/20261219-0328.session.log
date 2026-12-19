@@ -1,0 +1,11 @@
+session_id: Reviews-0328
+sync.py exit 0 head 5b25b131fd7460bcedf58976ed44c44491b6124a todo 35 core_remaining 4638 exact sync-set present syncset 7860/19944 partial named
+audit.py exit 0 instances 1170 CLAIMABLE=4 all side:ravi SUBMITTED/IN_REVIEW=0 PENDING=5 missing_resp_file=117 wakes=195 resps=78 latest_wake 20261219-0318
+lane_wake.py --lane Reviews --worker Reviews-0328 --side noema --claim exit 4 NONE claimable, 4 SKIPPED side ravi != noema, debt=116 oldest 20261216-2248
+plants.py exit 0 row60 garbage REFUSED 10/10 clean landed both fields
+mint_critique.py audit x8 exit 0 ravi R15-R18 CLAIMABLE p2 clean, noema R15-R18 PENDING p1 clean
+pairs.py exit 0 input_sha+skill_sha+pins equal x4 priorities 5/6/7/8
+DECIDE picked none correct, not picker fault; noema pairs await Ravi pass2, never self-pass
+DECIDE main landed 0238-0318 carry + critique pass2 + paired mints (n-3078), verified in files not claim
+DECIDE prepare locally only per batcher rule, commit queued TLDR-0328, owner=main-batcher
+SKIP mint/build/claim side:ravi/push/audio/team/HQ (worker layer + batcher rule)

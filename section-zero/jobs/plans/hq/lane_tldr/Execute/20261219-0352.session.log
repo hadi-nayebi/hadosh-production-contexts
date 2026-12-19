@@ -1,0 +1,13 @@
+session_id: worker-execute-20261219-0352-193a1197
+RUN sync.py prev=232bd9ece9b2 head=193a11974385 exit 0 quota 4721/5000 compare +5 R30 PENDING->CLAIMABLE pass2 clean sync5 5/5 TLDR@v12 RESPOND@v16 resp_debt 222 ravi r-2437 noema n-3081
+DECIDE pick PDF-RAISE10-U8-noema-R30 CLAIMABLE side:noema builder, chain last TestB-1140 not worker
+RUN gh_batch claim exit 0 commit c3333999c5f6 claimed 2026-12-19T08:53:06+00:00 kill 09:13:06
+RUN fetch inputs exit 0 source pdf sha256 a12ae3e8e167 match consolidation a9db42ac3deb match neighbours match legibility R52 pass
+RUN build_unit_pdf.py captions all-15 + P8 audit exit 0 sha 426b1898
+RUN score check exit 1 changed-frac 0.0026 < 0.005
+DECIDE widen final clock audit footers P6-P8 page 3, clock 0.95->0.96 work 78.9->79.0 cap
+RUN build exit 0 sha 8c1e26ced5d9; score exit 0 PASS; changes exit 0 PASS; note exit 0 PASS; legibility gate exit 0
+RUN maker check exit 1 chain_makers earlier entries not in produced-version order (versions [0, 0])
+BLOCKED maker check fails by construction on r-suffix chain (_vk only -v<n>); never hand-edit minted instance
+SKIP landing prepared outputs while HELD; queued in prepared-manifest.json for main/leads
+RUN gh_batch HELD seal exit 0 commit 1fd6835542a4 readback byte-identical quota 4649/5000

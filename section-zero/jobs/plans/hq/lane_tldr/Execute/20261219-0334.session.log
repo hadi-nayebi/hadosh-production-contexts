@@ -1,0 +1,10 @@
+session_id: worker-execute-20261219-0334-8b101f2b
+RUN sync.py prev=c8e2037b7e45 head=8b101f2baab8 exit 0 quota 4959/5000 compare +3 commits 28 files job_instances 5 (noema R15-R18 CLAIMABLE, ravi R15 SUBMITTED) sync5 5/5 TLDR@v12 RESPOND@v16 Execute=builder max_claimed 1 tree 54757 not truncated resp_debt 220 execute_tail 0322 ravi r-2434 noema n-3079
+RUN fetch R15/R16 instances + r-2434 + n-3079 exit 0: R15 lane Execute builder side noema CLAIMABLE pass2 ravi clean 08:31:02Z
+RUN source pins verify exit 0: 5/5 git blob sha match (WAKEUP b57ba357, lanes.ravi 88d53d2d, lanes.noema 167ebc3f, STANDARDS 02ed877b, skill 7984f163) skill_sha 8e9c752a333c
+DECIDE pick oldest eligible OPS-LANE-WAKEUP-noema-R15, never ravi/PENDING copies, resp-debt escalation-only
+RUN claim gh_batch.py exit 0 commit 8eb75f45c91a (stale-head 422 retry on fresh head, force=False)
+RUN claim readback at head exit 0 byte-identical CLAIMED Execute-0334, R16 still CLAIMABLE
+SKIP lane_wake.py picker not run locally: no repo clone on this VM r-2415; pick is front-matter verified, not picker exit
+DECIDE seal SUBMITTED locally, land seal batch direct (claim/seal lane route), lane wake file queued TLDR-0334 for main batcher
+RUN deliverable checks verbatim exit 0 (2/2, see seal run)

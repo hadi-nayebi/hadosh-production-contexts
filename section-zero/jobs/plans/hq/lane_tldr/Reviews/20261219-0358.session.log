@@ -1,0 +1,13 @@
+session_id: Reviews-0358
+sync.py exit 0 head aad5465a4e40677512e53774b9da23e61549fcf6 todo 13 core_remaining 4661 exact sync-set present syncset 7890/20001 partial named
+DECIDE R17/R18 mint landed CLAIMABLE, queued 0338/0348 SUBMITTED seals not at head: restore seals+wakes 0328/0338/0348 into mirror, picker advances no duplicate
+lane_wake.py --lane Reviews --worker Reviews-0358 --side noema --top 10 exit 0 REVIEW candidate OPS-LANE-RESPOND-ravi-R18 debt=129 oldest 20261216-2248
+lane_wake.py --lane Reviews --worker Reviews-0358 --side noema --claim exit 0 REVIEW OPS-LANE-RESPOND-ravi-R18 cross-review, do not claim/stamp
+fetch.py exit 0 ravi R18 resp f531e34d + resp log + 0116 report 44f2e911 + 0116 log targeted at head
+jobs.py run-checks OPS-LANE-RESPOND-ravi-R18 --live exit 1 mirror fault team_post unsynced HQ.json graphql-truncated 512000
+fetch2.py exit 0 team_post c4fce39c + HQ.json blob 2473654 + asks.jsonl blob + PROD/PROD-R targeted
+jobs.py run-checks OPS-LANE-RESPOND-ravi-R18 --live exit 0 CHECKS GREEN
+RUN sample5 pins 6/6 oid exact pair input b3c36f84 skill ea621cde identical stamps 08:43:39Z->08:45:36Z own1.9 team/HQ bound blocked mint fault P7 pass P11 fail
+DECIDE one stale routing remint PROD-R DONE 06:32:07Z before resp; pair diff noema F3 stamp deadlock vs ravi remint, both blocked exit none; evidence supports responder yes
+DECIDE prepare locally only batcher rule commit queued TLDR-0358 owner=main-batcher
+SKIP mint/build/claim side:ravi/stamp/push/audio (worker layer + batcher rule)

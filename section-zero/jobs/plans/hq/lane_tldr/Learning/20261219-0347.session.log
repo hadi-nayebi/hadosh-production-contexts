@@ -1,0 +1,8 @@
+session_id: learning-0347-worker-de519357
+RUN sync.py exit 0 head de519357e47161c549e4d57be2eb529003da45ef quota 4762/5000 tree 56680 truncated=False condenser_named [] instances 1605 sync-set all present
+RUN fetch.py exit 0 OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml v1 Learning=condenser r-2435 r-2436 all 200; Learning dir latest landed wake 20261219-0327, 0337 not in git
+RUN audit.py exit 0 lanes unclosed git 709 = 219+252+127+111, delta vs 0337 +17, Learning effective 113, Context 321/321/0
+DECIDE picked none: no condenser instance exists to claim; bounded audit unit instead (pickup proven both sides, gates closing in code vs resp debt ungated +17/10min, park-or-genesis)
+DECIDE commit queued TLDR-0347 per BATCHER RULE; no remote write, no approval card
+DECIDE resp debt escalation-only per TLDR v12, carried in findings/actions, not a pick block
+SKIP minting (leads mint, stars before backlog); SKIP side:ravi; SKIP resp/team/HQ (agent layer)

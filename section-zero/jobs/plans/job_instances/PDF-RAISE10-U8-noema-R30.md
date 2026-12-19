@@ -100,8 +100,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U8-noema-R30
 type_version: 10
-lifecycle: HELD
-held_on: 'pdf_raise10_check maker exit 1: chain_makers earlier entries not in produced-version order (versions [0, 0]) - _vk parses only -v<n>, so ASSEMBLE unit-08.pdf and RAISE10 unit-08-raise10-ravi-r19.pdf both parse version 0; checker/chain fix owed by leads, worker must not hand-edit minted instance'
+lifecycle: SUBMITTED
+held_on: ''
 objective: 'Test round R30 PDF-RAISE10 v10 (accept_output false): third and final raise on unit-08 second-raise PDF plans/context/units/unit-08/unit-08-raise10-ravi-r26.pdf (sha256 a12ae3e8e1674abe24f7a5f7dec61f539210705bcff36f2808da5f33024d409b,
   PatrickHand-only, produced by DONE PDF-RAISE10-U8-ravi-R26) honestly by >= min(pdf_raise_min 5, 79 - work) = 0.1 to the unstamped cap 79 using consolidation plans/context/units/unit-08/consolidation-raise10-ravi-r26.json
   (gate work 78.9 excl reserved fresh_check/approval/noema, sha256 a9db42ac3deb214d7463293ba06119cf0a8af8e0b54b03286579e4acad0e9d2b); aspect: frames 14.55/15 + clock 9.5/10 + comic 14.85/15 partials carry
@@ -156,7 +156,7 @@ claimed_at: '2026-12-19T08:53:06+00:00'
 maker_run: Execute-0352
 held_since: '2026-12-19T08:59:25+00:00'
 held_minutes: 0
-done_at: ''
+done_at: '2026-12-19T09:05:15+00:00'
 own_minutes: 9
 attempts: 1
 side: noema
@@ -212,6 +212,8 @@ history:
 - 2026-12-19T08:51:36+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0338
 - 2026-12-19T08:53:06+00:00 CLAIMABLE->CLAIMED by Execute-0352
 - 2026-12-19T08:59:25+00:00 CLAIMED->HELD maker check exit 1 versions [0, 0] (see held_on); score/changes/note/legibility checks exit 0, prepared outputs queued locally for main
+- 2026-12-19T09:05:15+00:00 HELD->SUBMITTED checker fixed by noema-antistall0358 (pdf_raise10_check _vk -r<round>, selftest 108/108, maker [] on real U8 registry); prepared Execute-0352 outputs sealed unchanged, checks legibility/score/changes/note exit 0 at prepare + maker exit 0 now
+seal_output: plans/context/units/unit-08/unit-08-raise10-noema-r30.pdf
 kill_at: '2026-12-19T09:13:06+00:00'
 ---
 

@@ -1,0 +1,7 @@
+session_id: fwd0400-20261219-picked-none-u8-held
+RUN sync.py fresh head afdbff0ccd6611f09a86a22d5f00868a281c3dd6 exit 0 quota 4643/5000 compare +5 commits 32 files instances 4 changed none CLAIMABLE noema builder
+RUN read OPS-LANE-TLDR v12/RESPOND v16/lanes fresh at head + n-3082 + U8-noema-R30 HELD held_on exit 0
+RUN deliverable check verbatim exit 0 (see verify.out)
+DECIDE picked none: U8-noema-R30 HELD checker chain_makers versions [0,0], ravi copies claimed/done, RESPOND noema R17/R18 reviewer role not Forward
+DECIDE queued TLDR-0400 for main batcher per batcher rule; no remote write, no approval card
+SKIP lane_wake.py picker: synced-repo execution-risk; diff census proof instead, basis named in findings

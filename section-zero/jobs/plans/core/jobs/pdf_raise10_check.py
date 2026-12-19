@@ -114,7 +114,20 @@ def pages(p):
 
 
 def _vk(p):
-    m = re.search(r"[_-]v(\d+)([a-z]?)(?![a-z])", os.path.basename(p)); return (int(m.group(1)), m.group(2)) if m else (-1, "")
+    # Version key for produced-version order. Direct/assemble PDFs carry
+    # -v<n>; RAISE10 chain PDFs carry -r<round> (unit-08-raise10-ravi-r19.pdf)
+    # and a redo suffix -r<round>-r. Parsing only -v<n> made an ASSEMBLE
+    # unit-08.pdf and a RAISE10 -r19.pdf both version 0, so every honest
+    # chain through a raise round refused as out of order (U8 R30 pair,
+    # 2026-12-19, versions [0, 0]). Raise rounds sort after direct versions
+    # (offset 1000): a raise output is produced from an assembled/direct
+    # PDF, never before it, and rounds increase along the chain.
+    base = os.path.basename(p)
+    m = re.search(r"[_-]v(\d+)([a-z]?)(?![a-z])", base)
+    if m: return (int(m.group(1)), m.group(2))
+    m = re.search(r"[_-]r(\d+)(?:-r)?(?:\.[^.]+)?$", base)
+    if m: return (1000 + int(m.group(1)), "")
+    return (-1, "")
 
 
 def maker(inst, instances_dir=None, source_pdf=None):
@@ -864,6 +877,16 @@ def selftest():
                                  "P-1.md": prod("P-1", "run-1", src),
                                  "P-2.md": prod("P-2", "run-2", v2)})
     bad(maker(w(os.path.join(t, "i17.md"), "---\nclaimed_by: w3\nmaker_run: run-3\nchain_makers: [run-1, run-0, run-2]\n---\n"), d_order, v2), "produced-version order")
+    # U8 R30 shape: ASSEMBLE unit-a.pdf (v0) -> RAISE10 -r19 -> source -r26
+    # must pass; reversed raise rounds must still refuse.
+    udir = os.path.dirname(src)
+    r19 = os.path.join(udir, "unit-a-raise10-ravi-r19.pdf")
+    r26 = os.path.join(udir, "unit-a-raise10-ravi-r26.pdf")
+    d_rchain = reg("inst-rchain", {"P-0.md": prod("P-0", "run-0", os.path.join(udir, "unit-a.pdf"), typ="PDF-ASSEMBLE"),
+                                   "P-1.md": prod("P-1", "run-1", r19),
+                                   "P-2.md": prod("P-2", "run-2", r26)})
+    assert maker(w(os.path.join(t, "i18.md"), "---\nclaimed_by: w3\nmaker_run: run-3\nchain_makers: [run-0, run-1, run-2]\n---\n"), d_rchain, r26) == []; n += 1
+    bad(maker(w(os.path.join(t, "i19.md"), "---\nclaimed_by: w3\nmaker_run: run-3\nchain_makers: [run-1, run-0, run-2]\n---\n"), d_rchain, r26), "produced-version order")
     # r5 score plants: unnamed page replaced / string done+weight / page 1.9 /
     # indented duplicate build-log command
     newver(shade=[0.2, 0.2, 0.5]); bad(sc(), "no change line names")

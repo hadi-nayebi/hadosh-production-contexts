@@ -1,0 +1,7 @@
+session_id: worker-execute-20261219-0325-6b39cfab
+RUN sync.py prev=5a5e3dd8198f head=6b39cfabfe88 exit 0 quota 4658/5000 compare +2 commits 11 files job_instances 0 sync5 5/5 TLDR@v12 RESPOND@v16 Execute=builder tree 54677 not truncated job_instances_n 4004 resp_debt 217 execute_tail 0313 ravi r-2433 noema n-3077
+RUN code search CLAIMABLE in job_instances total 0, lifecycle CLAIMABLE total 0 exit 0
+DECIDE picked none: zero job_instances changes since r-2432/r-2433 zero-claimable census, code-search CLAIMABLE 0, builders stopped, no CLAIMABLE side:noema
+DECIDE prepare locally only queued TLDR-0325 for main batcher per batcher rule; no remote write, no approval card
+SKIP lane_wake.py picker not run locally: no repo clone on this VM, execution-risk block r-2415; picked-none not a picker exit 3
+RUN shape check exit 0
