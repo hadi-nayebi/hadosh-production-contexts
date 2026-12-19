@@ -1,0 +1,14 @@
+session_id: prod-worker-20261219-1148-a7f3
+11:48:39 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 1146 pair
+11:48:39 step 1 EXIT 0 FETCH_HEAD 537217a6 prev resp exists
+11:49:07 step 2 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+11:49:07 step 2 EXIT 0 asks seen/open/lens done
+11:49:13 step 3 RUN lane_wake.py --lane Production --worker Production-1148 --side ravi --run-kind production --claim
+11:49:16 step 3 EXIT 4 lane_wake claim
+11:49:28 step 4 RUN census production + claimable/submitted/in_review
+11:49:28 step 4 EXIT 0 census
+11:50:10 DECIDE picked none exit4, production census empty open, caught up except graduated-no-production mint A-1372; no new ask, existing asks reprinted
+11:50:10 step 5 RUN write TLDR 20261219-1148.md
+11:50:10 step 5 EXIT 0 TLDR written
+11:49:49 step 6 RUN jobcommit TLDR-P1148
+11:49:50 step 6 EXIT 0 jobcommit queued TLDR-P1148

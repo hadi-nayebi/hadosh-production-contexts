@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261219-1147-a
+11:48:32 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+11:48:35 step 1 EXIT 0
+11:48:43 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+11:48:43 step 2 EXIT 0
+11:48:43 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+11:48:43 step 3 EXIT 0
+11:48:43 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+11:48:43 step 4 EXIT 0
+11:48:50 step 5 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr | wc -l; census; pusher check
+11:48:51 step 5 EXIT 0 open-count+census
+11:48:56 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1147 --side ravi --claim
+11:49:01 step 6 EXIT 4 lane_wake claim
+11:49:08 step 7 RUN grep lifecycle SUBMITTED/IN_REVIEW/PENDING/CLAIMABLE in plans/job_instances
+11:49:08 step 7 EXIT 0 owed-review scan
+11:49:08 DECIDE picked-none mint starvation repeats; no owed review listed by picker, verify scan before TLDR
+11:49:27 step 8 RUN git ls-tree FETCH_HEAD REG40/REG39-R in repo; date
+11:49:27 step 8 EXIT 0 fresh-tree check
+11:49:57 step 9 RUN write TLDR 20261219-1147.md and jobcommit TLDR-1147
+11:50:05 step 9 EXIT 0 jobcommit TLDR-1147 queued
