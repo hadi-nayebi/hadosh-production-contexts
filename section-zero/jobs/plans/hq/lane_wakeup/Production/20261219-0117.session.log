@@ -1,0 +1,37 @@
+session_id: prod-20261219-0117-dee2005c
+01:17:48 DECIDE stamp 20261219-0117 worker Production-0117; read OPS-LANE-WAKEUP v15 + MULTITASKING + plans AGENTS
+01:18:07 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%h %ci %s" FETCH_HEAD
+01:18:09 step 1 EXIT 0 bfb09979a3 2026-12-19 06:17:55 +0000 batch 01:17:53: 8 jobs (+416 -0 lines, 14 files) 
+01:18:09 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+01:18:09 step 2 EXIT 0 seen 
+01:18:09 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+01:18:10 step 3 EXIT 0 growth 
+01:18:20 step 4 RUN bash -c python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod-0117-asks.txt; wc -l ~/workspace/scratch/prod-0117-asks.txt; head -5 ~/workspace/scratch/prod-0117-asks.txt; tail -5 ~/workspace/scratch/prod-0117-asks.txt
+01:18:20 step 4 EXIT 0 191 /home/hatch/workspace/scratch/prod-0117-asks.txt 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE 
+01:18:20 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0117 --side ravi --run-kind production --claim
+01:18:33 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked 
+01:18:53 step 6 RUN python3 -c 
+import glob,re,collections
+c=collections.Counter(); held=collections.Counter()
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read()
+ fm=t.split('---')[1] if t.startswith('---') and t.count('---')>=2 else ''
+ if not re.search(r'^run_kind: production',fm,re.M): continue
+ m=re.search(r'^lifecycle: (\S+)',fm,re.M); lc=m.group(1) if m else '?'; c[lc]+=1
+ if lc=='HELD':
+  h=re.search(r'^held_on: (.*)',fm,re.M); held[(h.group(1)[:60] if h else '')]+=1
+print('production',dict(c)); print('held_on',dict(held))
+
+01:18:56 step 6 EXIT 0 production {'DONE': 266, 'REJECTED': 5, 'INVALIDATED': 10, 'HELD': 37, 'CANCELLED': 5, 'CLAIMED': 1} held_on {"'C173 calibration hold (production_holds.json, re-held 00:07": 2, "'C173 production hold on PDF-ASSEMBLE (cal
+01:18:56 step 7 RUN bash -c for s in 20261218-0110 20261218-0223 20261218-0446; do ls plans/hq/lane_wakeup/Production/$s.md plans/hq/lane_wakeup/Production/$s-resp.md 2>&1; done; ls -t ~/workspace/your_files/section-zero-pdfs-ravi/unit-06/*.pdf ~/workspace/your_files/section-zero-pdfs-ravi/unit-07/*.pdf ~/workspace/your_files/section-zero-pdfs-ravi/unit-08/*.pdf 2>/dev/null | head -8; for u in 06 07 08; do echo unit-$u; cat ~/workspace/your_files/section-zero-pdfs-ravi/unit-$u/STATUS.json 2>/dev/null | head -c 400; echo; done
+01:18:56 step 7 EXIT 0 ls: cannot access 'plans/hq/lane_wakeup/Production/20261218-0110-resp.md': No such file or directory plans/hq/lane_wakeup/Production/20261218-0110.md ls: cannot access 'plans/hq/lane_wakeup/Production/20261218-0223-resp.
+01:18:56 step 8 RUN bash -c grep -h "^exit:" plans/hq/lane_wakeup/Production/20261219-0114-resp.md; ls -lt --time-style=+%H:%M ~/workspace/your_files/section-zero-pdfs-ravi/unit-0[678]/*.pdf 2>/dev/null | head -6
+01:18:56 step 8 EXIT 0 exit: none -rw-rw---- 1 root nogroup 11732555 01:18 /home/hatch/workspace/your_files/section-zero-pdfs-ravi/unit-07/unit-07-ravi-v12.pdf -rw-rw---- 1 root nogroup 14122513 01:14 /home/hatch/workspace/your_files/section-z
+01:19:05 step 9 RUN grep CLAIMED production instances
+01:19:06 step 9 EXIT 0 claimed-production listed
+01:19:16 step 10 RUN grep A-949/A-707/A-1007 in open asks
+01:19:16 step 10 EXIT 0 asks verified
+01:19:50 step 11 RUN write TLDR 20261219-0117.md (critique x2: bound lines once, picked-none stamps none/none, queued TLDR-P0117)
+01:19:50 step 11 EXIT 0 TLDR written
+01:19:50 step 12 RUN python3 plans/context/jobcommit.py TLDR-P0117 wakeup --files TLDR log asks.jsonl --author ravi
+01:20:08 step 12 EXIT 0 jobcommit TLDR-P0117

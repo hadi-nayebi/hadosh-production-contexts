@@ -1,0 +1,20 @@
+session_id: testb-20261219-0119-19e433ac
+01:20:01 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+01:20:10 step 1 EXIT 0 fetch done
+01:20:18 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+01:20:18 step 2 EXIT 0 wakeup type read
+01:20:24 step 3 RUN ls -t plans/hq/lane_wakeup/TestB/*.md | head -5; python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+01:20:25 step 3 EXIT 0 asks seen/open/lens done
+01:20:31 step 4 RUN cat plans/hq/lane_wakeup/TestB/20261219-0117.md
+01:20:31 step 4 EXIT 0 previous tldr read
+01:20:31 DECIDE follow previous TLDR shape for ask lines
+01:20:36 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0119 --side ravi --claim
+01:20:56 step 6 RUN asks count + instance census
+01:20:57 step 6 EXIT 0 census done
+01:21:01 step 5 EXIT 3 lane_wake claim done
+01:21:20 step 7 RUN date; git status --porcelain | head -20; git -C ~/workspace/section-zero/repo rev-parse --short=10 FETCH_HEAD
+01:21:20 step 7 EXIT 0 status checked
+01:21:39 step 8 RUN write plans/hq/lane_wakeup/TestB/20261219-0119.md
+01:21:39 step 8 EXIT 0 tldr written
+01:21:51 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0119 wakeup --files plans/hq/lane_wakeup/TestB/20261219-0119.md plans/hq/lane_wakeup/TestB/20261219-0119.session.log plans/hq/asks.jsonl --author ravi
+01:21:52 step 9 EXIT 0 jobcommit queued TLDR-B0119

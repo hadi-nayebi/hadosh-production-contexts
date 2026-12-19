@@ -105,8 +105,8 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U7-ravi-PROD
 type_version: 17
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: mint panel_ids.txt 37 ids vs 22-page PDF/front-matter; checklist 22 judged, run-checks 5/6 checklist exit1; remint A-1133
 objective: 'Production PDF-LEGIBILITY v17 (graduated, cleanup-to-99 gate, n-3065 agreed mint shape): judge unit-07 Ravi v11 PDF plans/context/units/unit-07/unit-07-ravi-v11.pdf (sha256 ee323a087a6052d1bc04c6564192debf860d1b53e4446c09a9726598dc7a695e,
   22 pages, landed 898d37e, claim r-2402, non-maker 91, Hadi stamp 80 on v4 structure) at phone size, every page anchor-p1..p22 pass/fail with rule and fix type; known v12 candidates P7 caption shaft crossing
   words and P11 faint stone step must be judged explicitly. Reader must not be maker ravi-u7v11-builder; verdict/fail_count bound to checklist gates the U7 cleanup-to-99 pass. aspect: legibility-u7v11-cleanup99'
@@ -233,13 +233,14 @@ accept_output: true
 hadi_verdict: false
 step_stamps_missing: true
 held_minutes: 0
-held_since: ''
+held_since: '2026-12-19T06:21:42+00:00'
 input_sha: f48133b9a803e3a96784c1a7b9b6d24dea49923b
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 history:
 - 2026-12-19T06:16:24+00:00 PLANNED->PENDING minted
 - 2026-12-19T06:16:37+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-19T06:17:08+00:00 CLAIMABLE->CLAIMED by Context-0116
+- 2026-12-19T06:21:42+00:00 CLAIMED->BLOCKED mint panel_ids.txt 37 ids vs 22-page PDF/front-matter; checklist 22 judged, run-checks 5/6 checklist exit1; remint A-1133
 kill_at: '2026-12-19T06:37:08+00:00'
 critique:
 - pass: 1
