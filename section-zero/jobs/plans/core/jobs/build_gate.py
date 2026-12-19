@@ -4,6 +4,7 @@ checkpoints + shared assets. Deterministic, video-agnostic.
 
   build_gate.py <unit_json> --registry <registry_json>
                 [--checkpoints <status_json>] [--root <dir>]
+  build_gate.py --video <video_json> --repo <git_mirror>
   build_gate.py --selftest
 
 Fails (exit 1, every fault named) when:
@@ -28,6 +29,14 @@ JSON's), keys CP1*/CP2*/CP3*/CP4*; claimed = status done/pass/ready/
 claimed (dict {status, evidence} or string "done: <path>"); "pending"
 is not a claim. Evidence paths resolve against --root, then the
 checkpoints file's folder, then cwd. Exit 0 pass, 1 refuse, 2 usage.
+
+--video mode (C050): context/video.json is the video-level root index;
+the muse-scene/2 root it points at IS the video level (Ravi ruling
+2026-12-19). Every listed pointer {branch, path} — live scene/player,
+staging scene, standards, and each unit's staging compartment,
+staging fragments and live pointers — must exist on its branch in the
+--repo mirror (origin/<branch>). Units must be U1..U14 in order, each
+with beats[] and a staging compartment pointer.
 """
 import json, os, sys, tempfile
 
@@ -214,6 +223,79 @@ def check(unit_doc, registry_doc, checkpoints=None, evidence_roots=()):
     return errs
 
 
+def _pointers(node, where="$"):
+    """Yield (where, branch, path) for every {branch, path} pointer."""
+    if isinstance(node, dict):
+        if isinstance(node.get("branch"), str) and isinstance(node.get("path"), str):
+            yield where, node["branch"], node["path"]
+        for k, v in node.items():
+            yield from _pointers(v, f"{where}.{k}")
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            yield from _pointers(v, f"{where}[{i}]")
+
+
+def check_video(doc, exists):
+    """C050: video.json root index. exists(branch, path) -> bool."""
+    errs = []
+    if not isinstance(doc, dict):
+        return ["video.json is not an object"]
+    if not doc.get("schema"):
+        errs.append("video.json has no schema name")
+    live = doc.get("live") or {}
+    for k in ("url", "repo", "branch", "root", "scene"):
+        if not live.get(k):
+            errs.append(f"video.json live.{k} missing (live_verify resolves "
+                        "the live root from here)")
+    units = doc.get("units")
+    if not isinstance(units, list) or not units:
+        errs.append("video.json has no units[]")
+        units = units if isinstance(units, list) else []
+    want = [f"U{n}" for n in range(1, 15)]
+    got = [u.get("id") if isinstance(u, dict) else None for u in units]
+    if got != want:
+        errs.append(f"video.json units must be U1..U14 in order, got {got}")
+    for u in units:
+        if not isinstance(u, dict):
+            continue
+        uid = u.get("id")
+        if not u.get("beats"):
+            errs.append(f"unit {uid} lists no beats[]")
+        comp = (u.get("staging") or {}).get("compartment") or {}
+        if not (comp.get("branch") and comp.get("path")):
+            errs.append(f"unit {uid} has no staging compartment pointer")
+        if not (u.get("live") or {}).get("pointers"):
+            errs.append(f"unit {uid} lists no live pointers")
+    n = 0
+    for where, branch, path in _pointers(doc):
+        n += 1
+        if not exists(branch, path):
+            errs.append(f"pointer {where} -> {branch}:{path} does not exist")
+    if n == 0:
+        errs.append("video.json lists no {branch, path} pointers at all")
+    return errs
+
+
+def _git_exists(repo):
+    """One ls-tree per branch, cached; per-pointer cat-file on this
+    mirror took >100 s for ~70 pointers (measured 2026-12-19)."""
+    import subprocess
+    cache = {}
+    def paths(branch):
+        if branch not in cache:
+            found = set()
+            for ref in (f"origin/{branch}", branch):
+                r = subprocess.run(
+                    ["git", "-C", repo, "ls-tree", "-r", "--name-only", ref],
+                    capture_output=True, text=True)
+                if r.returncode == 0:
+                    found = set(r.stdout.splitlines())
+                    break
+            cache[branch] = found
+        return cache[branch]
+    return lambda branch, path: path in paths(branch)
+
+
 def _selftest():
     sha_a, sha_b = "a" * 64, "b" * 64
     reg = {"entries": [
@@ -270,7 +352,42 @@ def _selftest():
             print(f"{'ok  ' if ok else 'FAIL'} {name}"
                   + ("" if ok else f"  errs={errs}"))
             failed += 0 if ok else 1
-    print(f"build_gate selftest: {len(cases) - failed}/{len(cases)}")
+    # C050 --video cases (planted): good index passes, missing pointer,
+    # wrong unit order and a unit without live pointers all fail.
+    def vdoc():
+        return {"schema": "video-root/1",
+                "live": {"url": "https://x/", "repo": "o/r", "branch": "live",
+                         "root": "sys", "scene": "root.json",
+                         "scene_pointer": {"branch": "live",
+                                           "path": "sys/scenes/root.json"}},
+                "units": [{"id": f"U{n}", "beats": [f"B{n:03d}"],
+                           "staging": {"compartment":
+                                       {"branch": "stage",
+                                        "path": f"unit-{n:02d}.json"}},
+                           "live": {"pointers":
+                                    [{"branch": "live",
+                                      "path": f"unit-{n:02d}.json"}]}}
+                          for n in range(1, 15)]}
+    all_exist = lambda b, p: True
+    vcases = [("video index good passes", vdoc(), all_exist, True)]
+    d = vdoc(); d["units"][3]["staging"]["compartment"]["path"] = "ghost.json"
+    vcases.append(("video pointer missing on branch fails", d,
+                   lambda b, p: p != "ghost.json", False))
+    d = vdoc(); d["units"][0], d["units"][1] = d["units"][1], d["units"][0]
+    vcases.append(("video units out of order fails", d, all_exist, False))
+    d = vdoc(); d["units"][7]["live"]["pointers"] = []
+    vcases.append(("video unit without live pointers fails", d,
+                   all_exist, False))
+    d = vdoc(); del d["live"]["scene"]
+    vcases.append(("video live root incomplete fails", d, all_exist, False))
+    for name, doc, exists, want_pass in vcases:
+        errs = check_video(doc, exists)
+        ok = (not errs) == want_pass
+        print(f"{'ok  ' if ok else 'FAIL'} {name}"
+              + ("" if ok else f"  errs={errs}"))
+        failed += 0 if ok else 1
+    total = len(cases) + len(vcases)
+    print(f"build_gate selftest: {total - failed}/{total}")
     return 1 if failed else 0
 
 
@@ -284,6 +401,25 @@ def main(argv):
             opts[a[2:]] = next(it, None)
         else:
             args.append(a)
+    if opts.get("video"):
+        if not opts.get("repo"):
+            print(__doc__)
+            return 2
+        try:
+            doc = _load(opts["video"])
+        except (OSError, ValueError) as e:
+            print(f"build_gate REFUSED: cannot load video.json: {e}")
+            return 1
+        errs = check_video(doc, _git_exists(opts["repo"]))
+        if errs:
+            print(f"build_gate REFUSED ({len(errs)} fault(s)):")
+            for e in errs:
+                print(f"  - {e}")
+            return 1
+        n = sum(1 for _ in _pointers(doc))
+        print(f"build_gate PASS: video.json U1..U14 ordered, {n} pointers "
+              "all exist on their branches")
+        return 0
     if len(args) != 1 or not opts.get("registry"):
         print(__doc__)
         return 2

@@ -6,10 +6,16 @@ part; fail loudly if not. Video-agnostic; never pushes anything.
 
   live_verify.py --expect B001,B002,U1 [--commit <publish_sha>]
                  [--url https://hadi-nayebi.github.io/section-zero/]
+                 [--video <context/video.json> | --no-video]
                  [--early --status <STATUS.json>] [--retries N] [--wait S]
   live_verify.py --selftest
 
-Fetches the live page. The page is a launcher: its CONFIG names
+The expected live root is resolved from context/video.json (C050:
+the muse-scene/2 root it points at IS the video level), default
+../../context/video.json beside this script; --video overrides,
+--no-video skips the cross-check. The served launcher CONFIG must
+match video.json live {repo, branch, root, scene} exactly, and the
+default --url is video.json live.url. Fetches the live page. The page is a launcher: its CONFIG names
 repo/branch/root/scene and the scene JSON loads live from
 raw.githubusercontent.com at the branch head — the gate parses CONFIG
 from the served page (never hardcodes it), fetches that scene JSON,
@@ -120,8 +126,36 @@ def commit_contained(cfg, commit, fetch=_fetch):
             f"{cfg['branch']} head (compare status {state})")
 
 
-def verify(url, expect, fetch=_fetch, commit=None):
+def load_video_root(path):
+    """context/video.json -> expected live {url, repo, branch, root,
+    scene}, or raise ValueError naming the fault."""
+    with open(path, encoding="utf-8") as f:
+        doc = json.load(f)
+    live = doc.get("live") if isinstance(doc, dict) else None
+    if not isinstance(live, dict):
+        raise ValueError(f"{path}: no live {{}} root (C050 video.json)")
+    missing = [k for k in ("url", "repo", "branch", "root", "scene")
+               if not live.get(k)]
+    if missing:
+        raise ValueError(f"{path}: live root missing {missing}")
+    return {k: live[k] for k in ("url", "repo", "branch", "root", "scene")}
+
+
+def verify(url, expect, fetch=_fetch, commit=None, video=None):
     texts, errors, cfg = collect(url, fetch)
+    if video is not None:
+        if cfg is None:
+            errors.append("live page has no launcher CONFIG to match "
+                          "against context/video.json live root "
+                          f"({video['branch']}:{video['root']}/scenes/"
+                          f"{video['scene']})")
+        else:
+            for k in ("repo", "branch", "root", "scene"):
+                if cfg.get(k) != video[k]:
+                    errors.append(
+                        f"live launcher CONFIG {k}={cfg.get(k)!r} != "
+                        f"context/video.json live.{k}={video[k]!r} "
+                        "(served root is not the C050 root)")
     if commit and cfg:
         verdict = commit_contained(cfg, commit, fetch)
         if verdict and not verdict.startswith("warn:"):
@@ -221,6 +255,26 @@ def _selftest():
                   verify(base, ["B001", "U1"], fake_fetch, commit="abc") == []))
     cases.append(("publish commit not in live branch fails",
                   verify(base, ["B001"], fake_fetch, commit="xyz") != []))
+    # C050: expected live root resolved from context/video.json.
+    video = {"url": base, "repo": "o/r", "branch": "live",
+             "root": "sys", "scene": "root.json"}
+    cases.append(("launcher CONFIG matching video.json root passes",
+                  verify(base, ["B001"], fake_fetch, video=video) == []))
+    bad = dict(video, scene="other.json")
+    cases.append(("launcher CONFIG != video.json root fails",
+                  any("video.json" in e
+                      for e in verify(base, ["B001"], fake_fetch, video=bad))))
+    with tempfile.TemporaryDirectory() as td:
+        vp = os.path.join(td, "video.json")
+        json.dump({"schema": "video-root/1", "live": video}, open(vp, "w"))
+        cases.append(("load_video_root reads live root",
+                      load_video_root(vp) == video))
+        json.dump({"live": {"url": base}}, open(vp, "w"))
+        try:
+            load_video_root(vp)
+            cases.append(("load_video_root refuses incomplete root", False))
+        except ValueError:
+            cases.append(("load_video_root refuses incomplete root", True))
     srv.shutdown()
     failed = 0
     for name, ok in cases:
@@ -236,24 +290,35 @@ def main(argv):
     opts, flags = {}, set()
     it = iter(argv[1:])
     for a in it:
-        if a in ("--early",):
+        if a in ("--early", "--no-video"):
             flags.add(a[2:])
         elif a.startswith("--"):
             opts[a[2:]] = next(it, None)
     if not opts.get("expect"):
         print(__doc__)
         return 2
-    url = opts.get("url") or DEFAULT_URL
+    video = None
+    if "no-video" not in flags:
+        vpath = opts.get("video") or os.path.join(
+            os.path.dirname(os.path.abspath(__file__)),
+            "..", "..", "context", "video.json")
+        try:
+            video = load_video_root(vpath)
+        except (OSError, ValueError) as e:
+            print(f"live_verify REFUSED: cannot resolve live root from "
+                  f"context/video.json: {e} (pass --no-video to skip)")
+            return 1
+    url = opts.get("url") or (video or {}).get("url") or DEFAULT_URL
     expect = [e.strip() for e in opts["expect"].split(",") if e.strip()]
     retries, wait = int(opts.get("retries", 0)), float(opts.get("wait", 20))
-    errs = verify(url, expect, commit=opts.get("commit"))
+    errs = verify(url, expect, commit=opts.get("commit"), video=video)
     for attempt in range(retries):
         if not errs:
             break
         print(f"live_verify: not live yet ({len(errs)} fault(s)), "
               f"retry {attempt + 1}/{retries} in {wait}s (Pages delay?)")
         time.sleep(wait)
-        errs = verify(url, expect, commit=opts.get("commit"))
+        errs = verify(url, expect, commit=opts.get("commit"), video=video)
     if errs:
         print(f"live_verify REFUSED — live page does not serve the publish"
               + (f" (commit {opts['commit']})" if opts.get("commit") else "")
