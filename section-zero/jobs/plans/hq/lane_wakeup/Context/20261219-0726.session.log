@@ -1,0 +1,21 @@
+session_id: context-worker-20261219-0726
+07:26:16 step 1 RUN cd ~/workspace/section-zero/polish && pwd && ls plans/job_types/ops/OPS-LANE-WAKEUP.md
+07:26:16 step 1 EXIT 0 type file present
+07:26:30 step 2 RUN read OPS-LANE-WAKEUP.md + plans/AGENTS.md + job_types/AGENTS.md
+07:26:30 step 2 EXIT 0 v15 read
+07:27:00 step 3 RUN ls -t plans/hq/lane_wakeup/Context/ | head -20; cat 20261219-0723.md and resp
+07:27:00 step 3 EXIT 0 previous wake paired, critique flagged REG15-R
+07:26:46 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:26:49 step 4 EXIT 0 fresh fetch
+07:26:53 step 5 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+07:27:00 step 5 EXIT 0 asks seen/open 162 lines lens truth
+07:27:02 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0726 --side ravi --claim
+07:27:08 step 6 EXIT 4 lane_wake claim
+07:27:14 step 7 RUN census instances + ls mint_critique tools
+07:27:33 step 7 EXIT 0 census 5 active: 2 noema CLAIMABLE, 2 ravi IN_REVIEW, 1 noema PENDING REG15-R critique flagged
+07:27:36 step 8 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R,PDF-SEG-CONTEXT-U13S7-noema-REG28,PDF-SEG-DRAFT-U13S7-noema-REG16
+07:27:37 step 8 EXIT 0 audit
+07:27:59 step 9 RUN git status --porcelain plans/hq/asks.jsonl plans/hq/lane_wakeup/Context/20261219-0726.session.log; date
+07:28:14 DECIDE picked none exit4; no ravi CLAIMABLE, ravi copies IN_REVIEW owed noema xrev, noema copies CLAIMABLE her side, REG15-R pass2 not eligible same Context stream + still flawed; reprint existing mint ask A-1279 and A-1288, no duplicate ask
+07:28:14 step 10 RUN write TLDR 20261219-0726.md and jobcommit TLDR-0726
+07:28:27 step 10 EXIT 0 TLDR written, jobcommit TLDR-0726 queued
