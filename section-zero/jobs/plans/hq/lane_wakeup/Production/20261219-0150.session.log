@@ -1,0 +1,37 @@
+session_id: prod-20261219-0150-6e94f91c
+01:50:48 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD && git log -1 --oneline FETCH_HEAD
+01:50:52 step 1 EXIT 0 c42ce43665
+01:50:52 step 2 RUN ls -t plans/hq/lane_wakeup/Production/ | head -8
+01:50:52 step 2 EXIT 0 20261219-0150.session.log
+01:50:52 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0150 --side ravi --run-kind production --claim
+01:51:03 step 3 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+01:51:03 step 4 RUN python3 - <<'PYEOF'
+import glob,re,collections
+c=collections.Counter(); held=[]
+for f in glob.glob('plans/job_instances/*.md'):
+    t=open(f,errors='ignore').read()
+    if 'run_kind: production' not in t: continue
+    m=re.search(r'^lifecycle: (\S+)',t,re.M)
+    lc=m.group(1) if m else '?'
+    c[lc]+=1
+    if lc=='HELD':
+        h=re.search(r'^held_on: (.*)$',t,re.M)
+        held.append(h.group(1)[:80] if h else '')
+print(dict(c))
+print('held sample',collections.Counter(held).most_common(5))
+PYEOF
+01:51:03 step 4 EXIT 0 {'DONE': 267, 'REJECTED': 5, 'INVALIDATED': 11, 'HELD': 37, 'CANCELLED': 5}
+01:51:03 step 5 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+01:51:04 step 5 EXIT 0 seen
+01:51:04 step 6 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr | head -20; echo ...; python3 plans/hq/asks.py open --job sz-prod-lane-tldr | wc -l
+01:51:04 step 6 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it 
+01:51:04 step 7 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+01:51:04 step 7 EXIT 0 production
+01:51:04 step 8 RUN for s in 20261218-0110 20261218-0223 20261218-0446; do ls plans/hq/lane_wakeup/Production/$s-resp.md 2>&1; done; ls plans/hq/lane_wakeup/Production/20261219-0144-resp.md && grep -E '^exit:' plans/hq/lane_wakeup/Production/20261219-0144-resp.md
+01:51:04 step 8 EXIT 0 ls: cannot access 'plans/hq/lane_wakeup/Production/20261218-0110-resp.md': No such file or directory
+01:51:04 step 9 RUN ls -t ~/workspace/your_files/section-zero-pdfs-ravi/unit-0*/STATUS.json 2>/dev/null | head; for u in 06 07 08; do echo U$u; cat ~/workspace/your_files/section-zero-pdfs-ravi/unit-$u/STATUS.json 2>/dev/null | head -c 600; echo; done
+01:51:04 step 9 EXIT 0 /home/hatch/workspace/your_files/section-zero-pdfs-ravi/unit-08/STATUS.json
+01:51:04 DECIDE picked-none if lane_wake exit 3 and counts show 0 open; caught up, no MINT ask
+01:52:22 step 10 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr (count/range)
+01:52:22 step 10 EXIT 0 191 open A-123..A-1043
+01:52:22 step 11 RUN python3 plans/context/jobcommit.py TLDR-P0150 "Production wakeup 0150 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-0150.md plans/hq/lane_wakeup/Production/20261219-0150.session.log --author ravi
