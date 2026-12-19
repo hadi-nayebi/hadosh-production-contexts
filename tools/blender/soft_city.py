@@ -89,7 +89,7 @@ for i, (x, z, w, d, h) in enumerate(B):
         yf = 20.5; cf, df = (yf + yb)/2, yb - yf   # the engine's street face (facade17) stands at z -20.5, 9.5 m in front of the lot's box
         add_box(k, i, -313.5, cf, 3.0, df, 0, h, 0); add_box(k, i, -286.5, cf, 3.0, df, 0, h, 0)          # the side walls, out to the street face
         add_box(k, i, -300.0, cf, 24.0, df, 12.0, h, 1)                                                    # above the study's ceiling
-        add_box(k, i, -300.0, (36.0 + yb)/2, 24.0, yb - 36.0, 0, 12.0, 1)                                  # behind its back wall
+        add_box(k, i, -300.0, (43.5 + yb)/2, 24.0, yb - 43.5, 0, 12.0, 1)                                  # behind the old-town view outside its back window (room2017 'r_outside' at z -42)
         add_box(k, i, x, cy, w + 1.0, d + 1.0, h - 0.8, h + 0.25, 1)                                       # the cornice, as every block
         continue
     k = era(x); cx, cy = x, -z

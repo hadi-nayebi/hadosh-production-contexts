@@ -117,6 +117,11 @@ def build(S, b3, N, L, math_, haze, simple, link_mesh):
     sl = bpy.data.lights.new('r_lamp_light', 'SPOT'); sl.energy = 1500; sl.color = (1.0, 0.78, 0.52); sl.spot_size = math.radians(140); sl.spot_blend = 0.9; sl.shadow_soft_size = 0.9
     so = bpy.data.objects.new('r_lamp_light', sl); S.collection.objects.link(so); so.location = shade_c + aim * 0.9
     so.rotation_euler = aim.to_track_quat('-Z', 'Y').to_euler()
-    fill = bpy.data.lights.new('r_fill', 'AREA'); fill.energy = 1400; fill.color = (0.70, 0.62, 0.80); fill.size = 10.0   # the dusk through the back window: a soft lavender fill
+    fill = bpy.data.lights.new('r_fill', 'AREA'); fill.energy = 1800; fill.color = (0.70, 0.62, 0.80); fill.size = 10.0   # the dusk through the back window: a soft lavender fill
     fo = bpy.data.objects.new('r_fill', fill); S.collection.objects.link(fo); fo.location = b3([-300, 7.6, ZB + 0.6]); fo.rotation_euler = (b3([-300, 4.0, -24.0]) - fo.location).to_track_quat('-Z', 'Y').to_euler()
+    # round 15 (r15 stills at 99.6 and 100.9 s: around the page the study fell to near-black, a cold room at night, not the warm lived-in
+    # study of plan/STYLE.md; the paper itself shadowed the back wall from any light in front of it): a broad warm glow from the ceiling just in
+    # front of the back wall, the lamp's light bounced, washes the back wall, the shelves and the desk's far edge
+    bounce = bpy.data.lights.new('r_bounce', 'AREA'); bounce.energy = 1400; bounce.color = (1.0, 0.84, 0.66); bounce.size = 10.0
+    bo = bpy.data.objects.new('r_bounce', bounce); S.collection.objects.link(bo); bo.location = b3([-300, YC - 0.4, ZB + 2.5]); bo.rotation_euler = (0, 0, 0); bo.visible_camera = False
     return objs
