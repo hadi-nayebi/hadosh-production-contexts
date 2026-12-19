@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-1258e",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2514.lock",
+   "hq/inbox_ravi/r-2514.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-2514 note n-3176/3177 REG40/42 landed REG44 trapped REG45 pass2",
+  "enqueued_at": 1797703538.9448068
+ },
+ {
+  "job_id": "SWEEP-1306",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-1304__testb__1304.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -9156,3 +9156,7 @@
 {"ev": "add", "id": "A-1431", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "side_review stamp trapped: invalid-evidence IN_REVIEW stamp cannot re-stamp (stamp refuses IN_REVIEW, revert refuses not-DONE, state back not allowed); allow re-stamp when existing evidence fails gate, planted test", "evidence": "sprint1258 REG44-ravi jobcommit exit34 evidence no cite hex; stamp/revert/state all exit1", "concept": "C278", "ts": "2026-12-19T18:05:13Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T18:05:21Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T18:05:22Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T18:06:07Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T18:06:07Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T18:06:09Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T18:06:10Z"}
