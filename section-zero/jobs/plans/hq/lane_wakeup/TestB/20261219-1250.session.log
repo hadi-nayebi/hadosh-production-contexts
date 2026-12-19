@@ -1,0 +1,24 @@
+session_id: testb-worker-20261219-1250-5210e010
+12:50:52 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+12:50:56 step 1 EXIT 0 
+12:50:56 step 2 RUN git -C /home/hatch/workspace/section-zero/repo rev-parse FETCH_HEAD
+12:50:56 step 2 EXIT 0 45e0d1977b9889cc8e1625c7a7e8a46d811786c9 
+12:50:56 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+12:50:56 step 3 EXIT 0 seen 
+12:50:56 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+12:50:56 step 4 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exit4 NONE claimable ·
+12:50:56 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+12:50:56 step 5 EXIT 0 allocation 
+12:51:04 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1250 --side ravi --claim
+12:51:10 step 6 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt TestB debt=10 oldest 20261218-1603: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps SKIPPED PDF-SEG-CONTEXT-U7S4-noema-REG43: side noema != ravi SKIPPED PDF-SEG-CONTEXT-U7S5-noema-REG44: side noema != ravi SKIPPED
+12:51:18 step 7 RUN grep lifecycle/claimed_by/side_review for 7 SKIPPED instances + git log -3 FETCH_HEAD
+12:51:18 step 7 EXIT 128 8 sections; lifecycles read
+12:51:28 step 8 RUN git log FETCH_HEAD in repo + grep deadline/history REG43/REG44 noema CLAIMABLE age
+12:51:29 step 8 EXIT 0 45e0d1977b batch 12:50:27: 2 jobs (+108 -0 lines, 6 files) 00a8007c10 batch 12:49:38: 4 jobs (+129 -4 lines, 11 files) 47ef3eb6d2 batch 12:48:33: 2 jobs (+49 -0 lines, 4 files) == == PDF-SEG-CONTEXT-U
+12:51:40 step 9 RUN grep -l lifecycle PENDING plans/job_instances/PDF-SEG-CONTEXT-*.md + minted_by
+12:51:40 step 9 EXIT 0 pending-count 0 
+12:51:55 DECIDE picked none exit4; all 7 SKIPPED side/review-bound, noema CLAIMABLE inside 30m claim deadline, no eligible TestB test/review/pass2; mint ask A-37 repeats
+12:52:15 step 10 RUN write plans/hq/lane_wakeup/TestB/20261219-1250.md
+12:52:15 step 10 EXIT 0 TLDR written 2769 bytes
+12:52:15 step 11 RUN python3 plans/context/jobcommit.py TLDR-B1250 TestB-1250-picked-none --files plans/hq/lane_wakeup/TestB/20261219-1250.md plans/hq/lane_wakeup/TestB/20261219-1250.session.log plans/hq/asks.jsonl --author ravi
+12:52:16 step 11 EXIT 0 2026-12-19 12:52:16 QUEUED TLDR-B1250 catalog/done (rowless): TestB 1250 picked none exit4 (3 files, depth 2) 

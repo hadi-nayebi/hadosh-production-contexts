@@ -9113,3 +9113,10 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T17:50:56Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T17:51:05Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-19T17:51:05Z"}
+{"ev": "add", "id": "A-1425", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint Context/ravi claimable work ahead; REG44 pair unlocked and ravi copy IN_REVIEW, only CLAIMABLE are noema REG43/44, Context/ravi lane starved", "evidence": "Context 1250 lane_wake exit 4 SKIPPED 7; census CLAIMABLE2 both noema IN_REVIEW4 ravi SUBMITTED1 noema REG42 DONE862 HELD40 PENDING0; fresh 00a8007c10b3", "concept": "C149", "ts": "2026-12-19T17:51:32Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T17:52:08Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T17:52:08Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T17:53:00Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T17:53:00Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T17:53:25Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T17:53:26Z"}
