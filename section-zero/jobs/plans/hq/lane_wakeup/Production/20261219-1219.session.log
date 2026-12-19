@@ -1,0 +1,14 @@
+session_id: prod1219-a693961a
+12:19:30 step 1 RUN read OPS-LANE-WAKEUP v15 + prev 1215 TLDR/resp
+12:19:30 step 1 EXIT 0 prev picked none, production caught up
+12:19:30 step 2 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+12:19:30 step 2 EXIT 0 seen ok, 205 open REPEATED, lens production
+12:19:30 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+12:19:30 step 3 EXIT 0 FETCH_HEAD 8709cd07df
+12:19:30 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1219 --side ravi --run-kind production --claim
+12:19:46 step 4 EXIT 4 NONE claimable, skipped noema REG40+REG41, resp-debt 5 oldest 20261218-0110
+12:19:46 step 5 RUN recompute production lifecycles + REG40/41 status from instance front matter
+12:20:26 step 5 EXIT 0 production DONE267 HELD37 REJECTED5 INVALIDATED11 CANCELLED5 open0; ravi REG40+REG41 IN_REVIEW, noema REG40+REG41 CLAIMABLE test (first script hit directory, rerun .md-only exit 0)
+12:20:26 DECIDE picked none exit4; caught up, no MINT ask (A-1372 already open); capacity to graduation
+12:20:26 step 6 RUN write TLDR plans/hq/lane_wakeup/Production/20261219-1219.md + jobcommit TLDR-P1219
+12:20:33 step 6 EXIT 0 jobcommit TLDR-P1219 queued/landed as printed
