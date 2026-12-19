@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S2P3-ravi-REG15
 type_version: 13
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION/quality round REG15 (graduated PDF-PANEL-IMAGE re-tested at current type v13; run_kind test, no star, accept_output false). Input: unit-06 S2 P3 brief + prompt from DONE PDF-SEG-DRAFT-U6S2-ravi-PROD,
   identical both sides, different real input from REG14 U6S1P2 and REG13 U6S1P1; no PANEL-IMAGE regression has run on unit-06 S2 P3. Aspect: one generated plate, no lettering (V45 max 0 glyph rows), no
@@ -259,6 +259,7 @@ history:
 - 2026-12-19T11:49:14+00:00 CLAIMED->RUNNING
 - 2026-12-19T11:49:14+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-ravi-REG15/P3.png
 - 2026-12-19T11:50:13+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-19T12:16:35+00:00 IN_REVIEW->DONE cross-review yes noema-antistall0713
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-19T12:07:36+00:00'
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-ravi-REG15/P3.png
@@ -271,6 +272,12 @@ side_reviews:
 - by: Production-agent
   verdict: 'yes'
   at: '2026-12-19T11:50:13+00:00'
+reviewed_at: '2026-12-19T12:16:35+00:00'
+review:
+  by: noema-antistall0713
+  verdict: 'yes'
+  evidence: '0713 cross-review: plate viewed fresh at head 2548d1f7 - cosy houseboat left warm lit windows, sleek patrol cutter right, side by side centre dark computer-space void, exactly three large warm glowing plain blank dials, many small dim plain blank dials/tiles ringed, one continuous scene, no lettering/icons/inset; checks rerun exit 0 dims 1920x1080 content single seam 0.191<=0.45 inset 0.296<=0.75 lettering 0 rows; P3.png byte-identical plate (counted_overlays []), plate_sha/image_sha b734f6bd match provenance, submit instance+result present, 0/5 sampled wrong; reviewer != maker Production-0647'
+  at: '2026-12-19T12:16:35+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

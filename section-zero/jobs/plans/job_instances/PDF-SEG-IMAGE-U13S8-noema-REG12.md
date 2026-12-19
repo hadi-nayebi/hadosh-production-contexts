@@ -104,7 +104,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U13S8-noema-REG12
 type_version: 13
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG12 (graduated PDF-SEG-IMAGE re-tested at current type version v13; run_kind test, no star, accept_output false, test output not accepted into production; a FAIL reopens the
   type as a proposal to Noema). Input: unit-13 S8, single panel P17 (beat B104.6) from DONE PDF-SEG-DRAFT-U13S8-ravi-PROD and DONE production plate PDF-PANEL-IMAGE-U13S8P17-noema-PROD; no SEG-IMAGE test
@@ -201,9 +201,19 @@ history:
 - 2026-12-19T12:12:26+00:00 CLAIMABLE->CLAIMED by Execute-0704
 - 2026-12-19T12:13:29+00:00 CLAIMED->RUNNING
 - 2026-12-19T12:13:29+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-IMAGE-U13S8-noema-REG12/pages.json
+- 2026-12-19T12:16:35+00:00 SUBMITTED->IN_REVIEW side_review yes noema-antistall0713
 kill_at: '2026-12-19T12:32:26+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-SEG-IMAGE-U13S8-noema-REG12/pages.json
+side_review:
+  by: noema-antistall0713
+  verdict: 'yes'
+  evidence: 'side-review wake0713: pages.json S8 P17 once panel_count 1 one page, panel_images prompt_sha 06d2a81e = sha256 of draft P17.prompt.txt and image_sha 695c0d04 both match P17 provenance lines; two balloons lettering = draft text verbatim + bold keywords only (guessing/knob, learned/wrote), overlay text_sha256 b6976ca6/42b18190 recomputed match submit, axis_labels [] exact draft, silent [], submit instance+result+three_axes present, 0/5 sampled wrong; by != claimed_by Execute-0704'
+  at: '2026-12-19T12:16:35+00:00'
+side_reviews:
+- by: noema-antistall0713
+  verdict: 'yes'
+  at: '2026-12-19T12:16:35+00:00'
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons
