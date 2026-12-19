@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261219-0226-5cfcfc8b
+02:26:41 step 1 RUN git fetch muse/sz-jobs + previous report + asks seen/open
+02:26:51 step 1 EXIT 0 fetch ok 557476a6b7, prev 0223 paired, asks open 146 lines
+02:26:51 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0226 --side ravi --claim
+02:27:06 step 2 EXIT 3 lane_wake NONE claimable, killed none, running own none, blocked own none
+02:27:06 step 3 RUN census + asks count + lens next
+02:27:25 step 3 EXIT 0 census DONE792 INVALIDATED243 HELD40 REJECTED34 CANCELLED27 KILLED21 zero CLAIMABLE/SUBMITTED/IN_REVIEW/BLOCKED, lens growth, asks 146 repeated
+02:27:25 DECIDE no new ask: picked-none mint fault already A-1069/A-1105, duplicate forbidden; reprint A-1069
+02:27:25 step 4 RUN write TLDR 20261219-0226.md
+02:27:25 step 4 EXIT 0 TLDR written
+02:27:25 step 5 RUN jobcommit TLDR-0226 + verify
+02:27:30 step 5 EXIT 0 QUEUED TLDR-0226 depth 1
