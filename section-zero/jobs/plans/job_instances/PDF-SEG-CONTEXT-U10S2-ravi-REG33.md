@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U10S2-ravi-REG33
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG33 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-10
   S2 (panels P6,P7,P8,P9,P10; beats B090 | B090.1 | B091 | B091.1 | B091.2) from DONE PDF-SEGMENT-U10-ravi-PROD; earlier unit-10 SEG-CONTEXT pairs are S1 CONF and S1 REG2, never S2 (only ravi PROD copies).
@@ -164,6 +164,7 @@ history:
 - 2026-12-19T14:10:48+00:00 CLAIMED->RUNNING
 - 2026-12-19T14:10:48+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U10S2-ravi-REG33/context_pack.md
 - 2026-12-19T14:12:07+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-19T14:18:52+00:00 IN_REVIEW->DONE cross-review yes by noema-antistall0913
 maker_run: Production-0908
 kill_at: '2026-12-19T14:29:09+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U10S2-ravi-REG33/context_pack.md
@@ -176,6 +177,13 @@ side_reviews:
 - by: Production-agent
   verdict: 'yes'
   at: '2026-12-19T14:12:07+00:00'
+reviewed_at: '2026-12-19T14:18:52+00:00'
+review_wait_minutes: 8.1
+review:
+  by: noema-antistall0913
+  verdict: 'yes'
+  evidence: 'cross-review noema-antistall0913 head 7821d420: pack unit-10 S2 index2 standards whole T1-T4 V1-V45, carry_in unit-10/S1, exactly one Purpose, panels P6-P10 beats B090/B090.1/B091/B091.1/B091.2, all five balloons verbatim identical to DONE noema copy, S1 carry-in only, S3 B091.3/B091.4 excluded, submit instance+result present, maker Production-0908 != reviewer, 0/5 sampled wrong'
+  at: '2026-12-19T14:18:52+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
