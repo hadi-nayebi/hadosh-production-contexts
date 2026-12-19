@@ -1,0 +1,50 @@
+[
+ {
+  "job_id": "TLDR-0040",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_tldr/Context/20261216-0040-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0040-resp.md",
+   "hq/lane_wakeup/Context/20261219-0040-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0040.md",
+   "hq/lane_wakeup/Context/20261219-0040.session.log",
+   "jobs/ctx/TLDR-0040.md"
+  ],
+  "deletes": [],
+  "lines_added": 84,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context wakeup 0040 picked none mint fault"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0040 accept/pass picked none",
+  "enqueued_at": 1797658877.0825505
+ },
+ {
+  "job_id": "SWEEP-0043",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0038-resp.md",
+   "hq/team_ravi/context-20261219-0041__context__0041.md",
+   "hq/team_ravi/production-20261219-0041__production__0041.md",
+   "hq/team_ravi/testb-20261219-0040__testb__0040.md",
+   "hq/team_ravi/testb-20261219-0041__testb__0041.md",
+   "plan/DESIGN_LOG.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/HOURLY_RATES.md",
+   "plan/deviation_queue.json"
+  ],
+  "deletes": [],
+  "lines_added": 89,
+  "lines_removed": 23,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

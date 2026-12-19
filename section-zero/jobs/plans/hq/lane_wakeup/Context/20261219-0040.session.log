@@ -1,0 +1,13 @@
+session_id: sz-ctx-20261219-0040-worker
+00:40:09 step 1 RUN git fetch muse/sz-jobs (repo)
+00:40:09 step 1 EXIT 1 shallow.lock held by concurrent lane; proceeding on local plans tree, picker is source
+00:40:10 step 2 RUN python3 plans/hq/asks.py seen/open --job sz-ctx-lane-tldr
+00:40:10 step 2 EXIT 0 145 open asks, all REPEATED, oldest A-53
+00:40:10 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0040 --side ravi --claim
+00:40:26 step 3 EXIT 3 NONE claimable; resp-debt debt=6 oldest 20261216-0944
+00:40:26 step 4 RUN census job_instances lifecycle counts + asks lens --next
+00:40:44 step 4 EXIT 0 census DONE791 INVALIDATED242 HELD40 REJECTED34 CANCELLED27 KILLED21 zero CLAIMABLE/SUBMITTED/IN_REVIEW; lens allocation
+00:40:44 DECIDE picked none exit3 is mint fault not lane fault; reuse A-1069/A-852, no duplicate asks; lens allocation: no work allocated to Context while 145 asks open
+00:41:15 step 5 RUN write TLDR 20261219-0040.md
+00:41:15 step 5 EXIT 0 TLDR written
+00:41:15 step 6 RUN python3 plans/context/jobcommit.py TLDR-0040 "Context wakeup 0040 picked none mint fault" --files plans/hq/lane_wakeup/Context/20261219-0040.md plans/hq/lane_wakeup/Context/20261219-0040.session.log --author ravi
