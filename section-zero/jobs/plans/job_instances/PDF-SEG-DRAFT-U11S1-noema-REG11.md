@@ -118,8 +118,8 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U11S1-noema-REG11
 type_version: 19
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'deliverable check balloons_effects_briefs shell syntax exit 2 at panel apostrophe in minted PDF-SEG-DRAFT v19 check; type check quoting fix owed by owner, draft content halves pass'
 objective: 'REGRESSION round REG11 (graduated PDF-SEG-DRAFT re-tested at current type version v19; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-11
   S1 panels P1,P2,P3 (beats B095,B095.1,B095.2, no consolidations) from DONE PDF-SEG-CONTEXT-U11S1-ravi-PROD and PDF-SEGMENT-U11-ravi-PROD; no SEG-DRAFT test or regression round has ever run on unit-11
   S1 (earlier unit-11: S4 REG6). Owed work: production draft PDF-SEG-DRAFT-U11S1-ravi-PROD was made at v14, so this is before/after evidence at v19. Aspect: opening segment with a silent first panel P1
@@ -166,11 +166,11 @@ redo_of: ''
 deadline: ''
 claimed_by: Forward-0503
 claimed_at: '2026-12-19T10:04:06+00:00'
-maker_run: ''
+maker_run: Forward-0503
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T10:06:16+00:00'
+own_minutes: 2.5
 attempts: 0
 side: noema
 run_kind: test
@@ -222,6 +222,7 @@ history:
 - 2026-12-19T09:57:52+00:00 PLANNED->PENDING minted
 - 2026-12-19T10:02:00+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0458
 - 2026-12-19T10:04:06+00:00 CLAIMABLE->CLAIMED by Forward-0503
+- 2026-12-19T10:06:16+00:00 CLAIMED->BLOCKED deliverable check balloons_effects_briefs exit 2 shell syntax in minted v19 check (panel apostrophe), draft checks 1/3/4/5 exit 0 and check2 jq+purpose halves exit 0
 kill_at: '2026-12-19T10:24:06+00:00'
 ---
 
