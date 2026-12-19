@@ -1,0 +1,16 @@
+session_id: prod-worker-20261219-0956-a1
+09:56:50 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+09:56:50 step 1 EXIT 0 seen
+09:56:50 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+09:56:50 step 2 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in te
+09:56:50 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+09:56:50 step 3 EXIT 0 growth
+09:56:58 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0956 --side ravi --run-kind production --claim
+09:57:05 step 4 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+09:57:29 step 5 RUN census production instances + asks count
+09:57:30 step 5 EXIT 0 census done
+09:57:41 DECIDE picked none caught up, no reviews/xrev/pass2 offered, lens growth GAP-10 still owed
+09:58:12 step 6 RUN python3 plans/context/jobcommit.py TLDR-P0956 wakeup --files plans/hq/lane_wakeup/Production/20261219-0956.md plans/hq/lane_wakeup/Production/20261219-0956.session.log --author ravi
+09:58:27 step 6 EXIT 34 jobcommit refused lens ledger quote, line fixed
+09:58:27 step 7 RUN jobcommit TLDR-P0956 retry
+09:58:39 step 7 EXIT 0 QUEUED TLDR-P0956 depth 4
