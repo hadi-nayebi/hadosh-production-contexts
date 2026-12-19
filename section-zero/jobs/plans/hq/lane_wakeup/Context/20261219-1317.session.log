@@ -1,0 +1,12 @@
+session_id: Context-1317-1797704241
+13:17:21 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15
+13:17:24 step 1 EXIT 0 fetch ok, type v15 read
+13:17:50 step 2 RUN asks seen/open/lens
+13:17:51 step 2 EXIT 0 asks captured
+13:17:58 step 3 RUN lane_wake Context claim
+13:18:08 step 3 EXIT 0 picker output captured
+13:18:25 DECIDE picked none exit4; REG44/45 ravi IN_REVIEW await noema xrev, noema REG45 CLAIMED Forward-1309; no owed review this lane
+13:19:02 step 4 RUN TLDR shape check
+13:19:02 step 4 EXIT 0 TLDR shape ok
+13:19:02 step 5 RUN jobcommit TLDR-1317
+13:19:03 step 5 EXIT 0 queued TLDR-1317

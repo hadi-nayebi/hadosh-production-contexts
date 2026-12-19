@@ -1,0 +1,21 @@
+session_id: prod-worker-20261219-1317-x9q4
+13:18:14 step 1 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod1317-asks.txt; wc -l ~/workspace/scratch/prod1317-asks.txt; grep -c REPEATED ~/workspace/scratch/prod1317-asks.txt; head -1 ~/workspace/scratch/prod1317-asks.txt | cut -c1-80; tail -1 ~/workspace/scratch/prod1317-asks.txt | cut -c1-80
+13:18:15 step 1 EXIT 0 🔴 REPEATED A-1432 NOEMA · side-review PDF-SEG-CONTEXT-U7S5-noema-REG44 (SUBM
+13:18:15 step 2 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+13:18:15 step 2 EXIT 0 growth
+13:18:15 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1317 --side ravi --run-kind production --claim
+13:18:23 step 3 EXIT 3 NONE claimable.
+13:18:23 step 4 RUN python3 - <<'PYEOF'
+import glob,re,collections
+c=collections.Counter(); tot=0
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read()
+ if re.search(r'^run_kind: production',t,re.M):
+  tot+=1; m=re.search(r'^lifecycle: (\S+)',t,re.M); c[m.group(1) if m else '?']+=1
+print(tot,dict(c))
+PYEOF
+13:18:24 step 4 EXIT 0 325 {'DONE': 267, 'REJECTED': 5, 'INVALIDATED': 11, 'HELD': 37, 'CANCELLED': 5}
+DECIDE follow lane_wake result exactly; no hand pick
+13:18:37 step 5 RUN grep lifecycle REG44/REG45 instances
+13:18:37 step 5 EXIT 0 REG44-noema DONE, REG44-ravi IN_REVIEW, REG45-noema SUBMITTED, REG45-ravi IN_REVIEW
+DECIDE picked none caught up; no MINT ask, capacity to graduation support per body
