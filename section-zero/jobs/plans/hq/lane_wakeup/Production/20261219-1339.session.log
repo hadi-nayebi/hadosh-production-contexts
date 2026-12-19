@@ -1,0 +1,19 @@
+session_id: prod-7b1bbab4cef8
+13:39:54 step 1 RUN date; ls plans/job_types/ops/OPS-LANE-WAKEUP.md; cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+13:39:54 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read
+13:40:00 step 2 RUN cat plans/hq/lane_wakeup/Production/20261219-1338.md + resp
+13:40:00 step 2 EXIT 0 previous picked none exit4 caught up, resp present
+13:40:05 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+13:40:10 step 3 EXIT 0 fresh head 41369c9d32
+13:40:30 step 4 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+13:40:30 step 4 EXIT 0 seen ok; open 211 lines A-123..A-1435 repeated; lens truth
+13:40:58 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1339 --side ravi --run-kind production --claim
+13:41:02 step 5 EXIT 4 NONE claimable; SKIPPED PDF-SEG-DRAFT-U6S2-noema-REG18 side noema != ravi; resp-debt 6 oldest 20261218-0110
+DECIDE picked none caught up, no MINT ask (production CLAIMABLE 0, DONE 267 HELD 37), capacity to graduation
+13:41:10 step 6 RUN census plans/job_instances lifecycle/run_kind
+13:41:10 step 6 EXIT 0 production 325 DONE267 HELD37 CLAIMABLE0 SUBMITTED0; all SUBMITTED none IN_REVIEW REG18-ravi only CLAIMABLE REG18-noema test
+13:41:25 step 7 RUN python3 plans/core/jobs/lesson_exit_check.py plans/hq/lane_wakeup/Production/20261219-1338-resp.md
+13:41:25 step 7 EXIT 0 lesson-exit OK despite exit: none no lesson (truth lens finding)
+13:41:35 step 8 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp production --concept C407 (lesson_exit_check refuse exit none)
+13:41:35 step 8 EXIT 0 A-1443
+13:42:10 step 9 RUN python3 plans/context/jobcommit.py TLDR-P1339 "Production 1339 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-1339.md plans/hq/lane_wakeup/Production/20261219-1339.session.log plans/hq/asks.jsonl --author ravi
