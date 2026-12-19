@@ -105,7 +105,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U13S7-ravi-REG13
 type_version: 13
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG13 (graduated PDF-SEG-IMAGE re-tested at current type version v13; run_kind test, no star, accept_output false, test output not accepted into production; a FAIL reopens the
   type as a proposal to Noema). Input: unit-13 S7, panels P15+P16 (beats B104.4/B104.5) from DONE PDF-SEG-DRAFT-U13S7-ravi-PROD and DONE production plates PDF-PANEL-IMAGE-U13S7P15-noema-PROD + PDF-PANEL-IMAGE-U13S7P16-noema-PROD.
@@ -209,6 +209,7 @@ history:
 - 2026-12-19T12:43:03+00:00 CLAIMED->RUNNING
 - 2026-12-19T12:43:03+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-IMAGE-U13S7-ravi-REG13/pages.json
 - 2026-12-19T12:44:38+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-19T12:47:31+00:00 IN_REVIEW->DONE
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-19T13:01:30+00:00'
 seal_output: plans/job_instances/PDF-SEG-IMAGE-U13S7-ravi-REG13/pages.json
@@ -221,6 +222,15 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-19T12:44:38+00:00'
+reviewed_at: '2026-12-19T12:47:31+00:00'
+review_wait_minutes: 4.5
+review:
+  by: noema-antistall0743
+  verdict: 'yes'
+  evidence: '0743 cross-review head ade04cf5: pages.json S7 P15+P16 panel_count 2 draft order, 4 balloons verbatim vs draft 1d3e3a21 bold only, axis_labels [] both, silent [], prompt_sha/image_sha identical
+    to provenance records and to noema pair, submit instance+result+overlay assets+three_axes present, side_review yes TestB-agent with forbidden line, maker TestB-0740 != reviewer, 0/5 sampled wrong; forbidden:
+    baked-in balloon text absent, halo absent, readable-icon tiles absent'
+  at: '2026-12-19T12:47:31+00:00'
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

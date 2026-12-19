@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R
 type_version: 13
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION/quality round REG15 (graduated PDF-PANEL-IMAGE re-tested at current type v13; run_kind test, no star, accept_output false). Input: unit-06 S2 P3 brief + prompt from DONE PDF-SEG-DRAFT-U6S2-ravi-PROD,
   identical both sides, different real input from REG14 U6S1P2 and REG13 U6S1P1; no PANEL-IMAGE regression has run on unit-06 S2 P3. Aspect: one generated plate, no lettering (V45 max 0 glyph rows), no
@@ -252,10 +252,21 @@ critique:
   by: Ravi
   at: '2026-12-19T12:40:40+00:00'
   verdict: clean
-  note: 'pass1 clean: flawed REG15-R deleted whole (TLDR-0724d) and reminted clean via clone_mint->jobs.py mint under fixed redo gate; mint_critique audit p0 clean 0 findings (C17/C43/C51/C65 gone, C3 redo-exempt); own -R target/plate/image/provenance paths, skill pin 47434c0c restored, claimed/maker/done fields empty-string, redo_of REG15 + not_by Execute-0652 + reviewer cause carried; PENDING, pass2 owed by non-minting Noema before CLAIMABLE'
+  note: 'pass1 clean: flawed REG15-R deleted whole (TLDR-0724d) and reminted clean via clone_mint->jobs.py mint under fixed redo gate; mint_critique audit p0 clean 0 findings (C17/C43/C51/C65 gone, C3 redo-exempt);
+    own -R target/plate/image/provenance paths, skill pin 47434c0c restored, claimed/maker/done fields empty-string, redo_of REG15 + not_by Execute-0652 + reviewer cause carried; PENDING, pass2 owed by
+    non-minting Noema before CLAIMABLE'
   side: ravi
+- pass: 2
+  by: noema-antistall0743
+  at: '2026-12-19T12:46:54+00:00'
+  verdict: clean
+  note: 'pass2 clean noema-antistall0743 head ade04cf5: reminted REG15-R verified vs fresh tree - all 4 source pins blob-match (draft 48c8b7f8, P3.txt 68446801, P3.prompt 22a4c6d7, standards 02ed877b),
+    own -R target/plate/image/provenance paths retargeted, no original-REG15 target overwrite, skill pin 47434c0c present, claimed_by/maker_run empty, held_on empty pri3, target outputs absent in tree,
+    C3 redo exemption accepted (ravi REG15 DONE exists, no pair owed), objective aspect counted_overlays [] dark-void dials unchanged'
+  side: noema
 history:
 - 2026-12-19T12:40:19+00:00 PLANNED->PENDING minted
+- 2026-12-19T12:47:12+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0743
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
