@@ -1,7 +1,7 @@
 THROUGHPUT (last 60 min): production 0/h ✅ caught up → graduation is the bottleneck · graduation 9/h · gap/side-quest 0/h
-# HOURLY RATES — generated 2026-12-19T11:27:53Z by core/jobs/hourly_rates.py; do not hand-edit
+# HOURLY RATES — generated 2026-12-19T11:29:49Z by core/jobs/hourly_rates.py; do not hand-edit
 
-Window: last 60 min (10:27–11:27 UTC). Source: job_instances history stamps.
+Window: last 60 min (10:29–11:29 UTC). Source: job_instances history stamps.
 Buckets: production = run_kind production · graduation = run_kind test (star attempts) · adopted separate.
 Production state: production caught up: coverage gaps 0, 0 held-for-calibration (coverage.py live); idle production capacity → graduation
 
@@ -14,7 +14,7 @@ Production state: production caught up: coverage gaps 0, 0 held-for-calibration 
 
 PARALLEL: claimed now 1 held by 1 named claimer(s) · distinct named claimers claiming in window 11 · peak concurrent active instances in window 2 (10 stale open interval(s) excluded: non-active lifecycle, no end stamp) (active = claim stamp to submit/block/done stamp; claimed_by is last claimer, so claimer counts are a floor)
 RED malformed history stamps (unparseable or naive, not counted): 582
-SUPERVISING (current vs prior 60 min): production done 0 vs 0 = · graduation done 9 vs 4 ↑ · gap units 0 vs 0 = · starts 11 vs 6 ↑ · peak parallel 2 vs 2 = — improved in 2/5 angles
+SUPERVISING (current vs prior 60 min): production done 0 vs 0 = · graduation done 9 vs 3 ↑ · gap units 0 vs 0 = · starts 11 vs 6 ↑ · peak parallel 2 vs 2 = — improved in 2/5 angles
 Buckets done/h by side: production ravi 0 noema 0 · graduation ravi 4 noema 5 · gap ravi 0 noema 0 unknown 0
 
 DONE by type in window: PDF-SEG-CONTEXT (graduation) 4, PDF-SEG-DRAFT (graduation) 3, PDF-LEGIBILITY (graduation) 1, PDF-FRESH-CHECK (graduation) 1
@@ -28,7 +28,7 @@ claimed_by is the last claimer, Reviews/Learning claimers are ambiguous):
 Cross-side claims in window (instance side -> worker side): graduation noema->ravi 1
 
 GAP / SIDE-QUEST (hq/gap_stamps.jsonl): 0 units, 0 worker-min in window · by side: noema 0, ravi 0, unknown 0
-Proxy (lane TLDR files in window, NOT gap units): Context resp 20, Context wake 20, Production resp 17, Production wake 18, TestB resp 19, TestB wake 19
+Proxy (lane TLDR files in window, NOT gap units): Context resp 19, Context wake 19, Production resp 16, Production wake 17, TestB resp 18, TestB wake 18
 
 Reading: claimed = started in window; done = cross-reviewed in window (work may predate it).
 Production claimable 0 with coverage complete/held is not starvation; graduation claimable

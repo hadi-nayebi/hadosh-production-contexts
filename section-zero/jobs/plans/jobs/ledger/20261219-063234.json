@@ -1,0 +1,114 @@
+[
+ {
+  "job_id": "MINT-PDF-SEG-DRAFT-U13S6-ravi-REG14",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U13S6-ravi-REG14.md"
+  ],
+  "deletes": [],
+  "lines_added": 241,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-DRAFT-U13S6-ravi-REG14",
+  "enqueued_at": 1797679900.3486764
+ },
+ {
+  "job_id": "MINT-PDF-SEG-DRAFT-U13S6-noema-REG14",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U13S6-noema-REG14.md"
+  ],
+  "deletes": [],
+  "lines_added": 247,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-DRAFT-U13S6-noema-REG14",
+  "enqueued_at": 1797679904.0908453
+ },
+ {
+  "job_id": "ENG-invalidate-11320340",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U13S6-ravi-REG14.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-SEG-DRAFT-U13S6-ravi-REG14",
+  "enqueued_at": 1797679923.8385363
+ },
+ {
+  "job_id": "ENG-invalidate-11320937",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U13S6-noema-REG14.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-SEG-DRAFT-U13S6-noema-REG14",
+  "enqueued_at": 1797679930.3573427
+ },
+ {
+  "job_id": "MINT-PDF-SEG-DRAFT-U13S6-ravi-REG15",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U13S6-ravi-REG15.md"
+  ],
+  "deletes": [],
+  "lines_added": 239,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-DRAFT-U13S6-ravi-REG15",
+  "enqueued_at": 1797679938.4393992
+ },
+ {
+  "job_id": "MINT-PDF-SEG-DRAFT-U13S6-noema-REG15",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U13S6-noema-REG15.md"
+  ],
+  "deletes": [],
+  "lines_added": 239,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-DRAFT-U13S6-noema-REG15",
+  "enqueued_at": 1797679943.5037115
+ },
+ {
+  "job_id": "SWEEP-0632",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-0630__testb__0630.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
