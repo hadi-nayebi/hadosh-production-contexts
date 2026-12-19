@@ -1,0 +1,22 @@
+session_id: prod-20261219-0223-ravi-worker
+02:23:25 step 1 RUN cd ~/workspace/section-zero/polish && pwd && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py; date
+02:23:25 step 1 EXIT 0 paths present, 20261219-0223 EST
+02:23:31 step 2 RUN ls -lt plans/hq/lane_wakeup/Production/ | head -20 (read OPS-LANE-WAKEUP.md, plans/AGENTS.md, job_types/AGENTS.md, 0220 wake + 0220 resp)
+02:23:31 step 2 EXIT 0 previous wake 0220 picked none caught up; 0220 resp exit: none
+02:23:37 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse FETCH_HEAD
+02:23:37 step 3 EXIT 0 fresh head 5c1ab8f06e batch 02:23:35
+02:23:45 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0223 --side ravi --run-kind production --claim
+02:23:45 step 4 EXIT 3 NONE claimable; ESCALATION resp-debt debt=4 oldest 20261218-0110
+02:23:52 step 5 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open --job sz-prod-lane-tldr; lens --job sz-prod-lane-tldr --next
+02:23:52 step 5 EXIT 0 seen; lens communication (open head pipe BrokenPipe in display only, rerun step 6)
+02:24:02 step 6 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod0223-asks.txt; wc -l; grep REPEATED/A-707/A-949/A-1007
+02:24:02 step 6 EXIT 0 191 open, all REPEATED; A-707/A-949/A-1007 still open
+02:24:10 step 7 RUN python3 production front-matter recount; ls resp-debt files; ls/cat unit-06/07/08 STATUS.json
+02:24:10 step 7 EXIT 0 DONE 267 HELD 37 all C173, 0 open; resp-debt 4 absent; U6 v16 98, U7 v17 96, U8 v9 unscored in STATUS
+02:24:17 step 8 RUN head -40 unit-08/score-v9.md; ls -lt unit-08/
+02:24:17 step 8 EXIT 0 U8 v9 non-maker 71/100, P16/P22 v8 stand-ins, flight dot scale P12-P16 fails; no v10 yet
+02:24:20 DECIDE picked none is caught up (HELD all C173 calibration), not a mint fault; no new ask, A-707/A-949/A-1007 already open
+02:24:40 step 9 RUN write 20261219-0223.md + 20261219-0223.session.log
+02:24:40 step 9 EXIT 0 files written
+02:24:50 step 10 RUN python3 plans/context/jobcommit.py TLDR-P0223 "Production wake 0223 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-0223.md plans/hq/lane_wakeup/Production/20261219-0223.session.log --author ravi
+02:24:50 step 10 EXIT 0 queued TLDR-P0223 (see TLDR commit line; queued is not landed)
