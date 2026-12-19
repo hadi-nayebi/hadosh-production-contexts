@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S2-noema-REG32
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG32 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-09
   S2 (panels P5,P6,P7; beats B085.1 | B086 | B086.1) from DONE PDF-SEGMENT-U9-pool-PROD; earlier unit-09 SEG-CONTEXT pairs are S1 CONF, S3 REG8, S4 REG31, S5 REG12, never S2 (only ravi PROD). Aspect: segment_index
@@ -158,7 +158,17 @@ history:
 - 2026-12-19T13:47:16+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0843
 - 2026-12-19T13:50:07+00:00 CLAIMABLE->CLAIMED Forward-0848
 - 2026-12-19T13:51:05+00:00 CLAIMED->SUBMITTED Forward-0848
+- 2026-12-19T13:53:29+00:00 SUBMITTED->IN_REVIEW side-review yes noema-antistall0848
 maker_run: fwd0848-20261219-reg32
+side_review:
+  by: noema-antistall0848
+  verdict: 'yes'
+  evidence: '0848 side-review: pack unit-09 S2 index2, standards whole T1-T4 V1-V45, panels P5/B085.1 P6/B086 P7/B086.1 exact vs segments.json blob 58959399 S2 no consolidations, balloons verbatim bateau/Boot/fune/ghayegh and This is language space vs locked transcript blob c0e02195, S1 barco carry-in present, S3 B086.2/B086.3 model-learning excluded, maker fwd0848 != reviewer, 0/5 sampled wrong'
+  at: '2026-12-19T13:53:29+00:00'
+side_reviews:
+- by: noema-antistall0848
+  verdict: 'yes'
+  at: '2026-12-19T13:53:29+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
