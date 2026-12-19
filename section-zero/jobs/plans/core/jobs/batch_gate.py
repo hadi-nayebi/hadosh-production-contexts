@@ -455,6 +455,25 @@ def lifecycle_errs(paths, existing, contents, existing_contents=None, now=None):
                     _crit_ok = False
                 if not _crit_ok:
                     errs.append(f"lifecycle {olc}->CLAIMABLE test round without critique gate (front-matter pass 1 + non-minting pass >=2 clean/fixed, A-551): {p}"); continue
+        # antistall0748 A-1289 claim-gate mirror: jobs.py claim() refuses
+        # non-CLAIMABLE, but reachability here let PENDING->CLAIMED and
+        # PENDING->SUBMITTED (no seal marks, no pass2) validate [] planted.
+        # Claim/seal/review states are entered only from CLAIMABLE or later;
+        # pass2 promotion to CLAIMABLE must land first, visibly.
+        if nlc in ("CLAIMED", "RUNNING", "SUBMITTED", "SEALED", "IN_REVIEW") and olc in ("PLANNED", "PENDING", "HELD"):
+            # honest one-batch pass2+claim stays legal: critique pass>=2
+            # non-minting clean/fixed in the same file proves pass2 happened
+            try:
+                import yaml as _y1289; _f1289 = _y1289.safe_load(_fm(_new)) or {}
+            except Exception:
+                _f1289 = {}
+            _ms1289 = str(_f1289.get("minted_by") or "").strip().lower()
+            _ps1289 = [x for x in (_f1289.get("critique") or []) if isinstance(x, dict) and str(x.get("pass") or "").isdigit()]
+            _pass2 = any(int(x["pass"]) >= 2 and str(x.get("verdict") or "").lower() in ("clean", "fixed")
+                         and (x.get("pass2_by_fallback") or str(x.get("side") or "").strip().lower() not in ("", _ms1289))
+                         for x in _ps1289)
+            if not _pass2:
+                errs.append(f"lifecycle {olc}->{nlc} claim before CLAIMABLE/pass2 (A-1289 mirror): {p}"); continue
         if nlc in ("CLAIMED", "RUNNING") and olc in ("PLANNED", "PENDING", "HELD", "CLAIMABLE"):
             _miss = [k for k in ("claimed_by", "claimed_at", "kill_at") if not _fld(k)]
             if _miss:
