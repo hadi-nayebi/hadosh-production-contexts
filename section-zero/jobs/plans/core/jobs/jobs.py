@@ -669,14 +669,16 @@ def write(path, fm, body):
         # as the reviewer (non-maker proof, streams 4/5, star
         # ledger stream 6 reads by raw) and a garbage at breaks
         # review-wait ordering. Engine writers stamp strings + ISO
-        # at (review(), side_review stamp()); absent/None allowed,
-        # at/second_at optional but ISO when present.
+        # at (review(), side_review stamp()); absent/None stamp
+        # allowed, at required ISO (n-3136: all 869 review + 290
+        # side_review stamps already carry it), second_at optional
+        # but ISO when present.
         for _vk in ("review", "side_review"):
             _vv = fm.get(_vk)
             if _vv is not None and (not isinstance(_vv, dict)
                     or not isinstance(_vv.get("by"), str) or not _vv.get("by").strip()
                     or not isinstance(_vv.get("evidence"), str) or not _vv.get("evidence").strip()
-                    or (_vv.get("at") is not None and not _iso_ok(_vv.get("at")))
+                    or not _iso_ok(_vv.get("at"))
                     or (_vv.get("second_at") is not None and not _iso_ok(_vv.get("second_at")))
                     or (_vv.get("second_evidence") is not None and (not isinstance(_vv.get("second_evidence"), str) or not _vv.get("second_evidence").strip()))):
                 raise SystemExit(f"{fm.get('instance_id')}: {_vk} {_vv!r} is not a {{by,verdict,evidence,at}} record — a garbage reviewer/evidence poses as the verdict and a garbage at breaks review ordering; stamp via {'side_review stamp' if _vk == 'side_review' else 'review'} so the verdict mark is readable")
@@ -721,6 +723,9 @@ def write(path, fm, body):
     # 712 + true 1 + adopted-no-stamp 5 + test side-yes-only 2),
     # REJECTED 26/26 review no, IN_REVIEW 1/1 side_review yes; all
     # 903 review/side_review stamps complete {by,verdict,evidence}.
+    # at joined the required set per n-3136 (census 2026-12-19:
+    # all 869 review + 290 side_review stamps carry at; review-wait
+    # ordering reads it, so a stamp without it is incomplete).
     # Planted write() of DONE/REJECTED/IN_REVIEW with no stamp, and
     # DONE with review{verdict:yes} but no by/evidence, all landed:
     # a closed/waiting job with no hand-off mark (Hadi 2026-12-16
@@ -734,8 +739,9 @@ def write(path, fm, body):
             if _key in fm and fm.get(_key) is not None:
                 _s = fm.get(_key)
                 if not isinstance(_s, dict) or not str(_s.get("by") or "").strip() \
-                        or not str(_s.get("evidence") or "").strip() or "verdict" not in _s:
-                    raise SystemExit(f"{fm.get('instance_id')}: {_key} stamp is incomplete — a stamp is {{by,verdict,evidence}}; use review/side_review stamp so who judged and on what evidence lands on the instance")
+                        or not str(_s.get("evidence") or "").strip() or "verdict" not in _s \
+                        or _s.get("at") is None or not str(_s.get("at")).strip():
+                    raise SystemExit(f"{fm.get('instance_id')}: {_key} stamp is incomplete — a stamp is {{by,verdict,evidence,at}}; use review/side_review stamp so who judged, on what evidence and when lands on the instance")
         _lc = fm.get("lifecycle")
         _need = {"DONE": ("review", ("yes", "true")), "REJECTED": ("review", ("no", "false")),
                  "IN_REVIEW": ("side_review", ("yes", "true"))}.get(_lc)
@@ -3854,11 +3860,13 @@ def selftest():
     ok += expect_fail(write, _wp3, {"type_id": "T-FIXTURE", "instance_id": "STAMPMARK", "lifecycle": "REJECTED", "history": ["t IN_REVIEW->REJECTED"]}, "body")  # REJECTED no stamp refused
     ok += expect_fail(write, _wp3, {"type_id": "T-FIXTURE", "instance_id": "STAMPMARK", "lifecycle": "IN_REVIEW", "history": ["t SUBMITTED->IN_REVIEW"]}, "body")  # IN_REVIEW no side stamp refused
     ok += expect_fail(write, _wp3, dict(_vm, review={"verdict": "yes"}), "body")  # stamp without by/evidence refused
+    ok += expect_fail(write, _wp3, dict(_vm, review={k: v for k, v in _vm["review"].items() if k != "at"}), "body")  # n-3136: review stamp missing at refused
+    ok += expect_fail(write, _wp3, dict(_vm2, side_review={k: v for k, v in _vm2["side_review"].items() if k != "at"}), "body")  # n-3136: side_review stamp missing at refused
     ok += expect_fail(write, _wp3, dict(_vm, review="yes"), "body")  # string stamp refused
     assert not os.path.exists(_wp3); ok += 1  # refusals wrote nothing
     write(_wp3, {"type_id": "T-FIXTURE", "instance_id": "STAMPMARK", "lifecycle": "DONE", "run_kind": "adopted", "history": ["t ADOPT"]}, "body")
     assert read(_wp3)[0]["lifecycle"] == "DONE"; ok += 1  # adopted DONE exempt
-    write(_wp3, dict(_vm, history=_vm["history"] + ["t DONE->DONE"]), "body"); ok += 1  # repair: complete stamp lands
+    write(_wp3, dict(_vm, history=_vm["history"] + ["t DONE->DONE"]), "body"); ok += 1  # repair: complete stamp {by,verdict,evidence,at} lands (n-3136)
     # GAPS-0436 C179/C116/C110: waiting/claimed/ready state carries its mark
     _wp4 = os.path.join(_tf.mkdtemp(), "STATEMARK.md")
     for _fm in ({"instance_id": "STATEMARK", "lifecycle": "HELD", "history": []},

@@ -1,0 +1,47 @@
+[
+ {
+  "job_id": "TLDR-0850a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "core/jobs/mint_critique.py",
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2484.lock",
+   "hq/inbox_ravi/r-2484.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 528,
+  "lines_removed": 390,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint0850 cross REG31/REG32-noema DONE side REG32-ravi, C72 plants, at-required gate, REG33 mint note r-2484",
+  "enqueued_at": 1797689000.2447028
+ },
+ {
+  "job_id": "SWEEP-0906",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0859-resp.md",
+   "hq/lane_wakeup/Production/20261219-0902.md",
+   "hq/lane_wakeup/TestB/20261219-0901-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0901.md",
+   "hq/team_ravi/manifesto-20261219-0904__manifesto__0904.md",
+   "hq/team_ravi/production-20261219-0902__production__0902.md",
+   "hq/team_ravi/testb-20261219-0902__testb__0902.md",
+   "hq/team_ravi/testb-20261219-0904__testb__0904.md"
+  ],
+  "deletes": [],
+  "lines_added": 118,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

@@ -8516,3 +8516,17 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T14:00:12Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T14:00:24Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T14:00:24Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T14:02:33Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T14:02:33Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T14:02:41Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T14:02:42Z"}
+{"ev": "add", "id": "A-1337", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "allocation", "what": "cross-review 30-min deadline must bind DONE not fallback reassignment: REG17-ravi reassigned 29.3m inside deadline but DONE 36.2m, 6.2m past; picker/escalation fires on projected completion", "evidence": "manifesto09 worker A fresh git: PDF-SEG-DRAFT-U13S4-ravi-REG17 IN_REVIEW 08:03:31 EST, fallback 08:32:47, DONE 08:39:41", "concept": "C424", "ts": "2026-12-19T14:03:49Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T14:05:16Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T14:05:16Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T14:05:52Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T14:05:52Z"}
+{"ev": "add", "id": "A-1338", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint/approve ravi-side TestB-claimable test work ahead, CLAIMABLE 0 at 0904, REG33 pair PENDING critique pass1 only", "evidence": "TestB 0904 lane_wake exit4 NONE claimable, fresh head 938983fb6b, resp-debt 7", "concept": "C149", "ts": "2026-12-19T14:05:59Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T14:06:24Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T14:06:25Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T14:06:44Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-19T14:06:44Z"}

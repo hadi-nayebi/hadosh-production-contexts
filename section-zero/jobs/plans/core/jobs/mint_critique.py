@@ -2322,6 +2322,13 @@ def audit(iid, fm, cache, tv):
     # does not match. Open rounds, test and production alike (the
     # production minter derives ids from the file; a subset there is
     # the same defect). 'none' is clean only when no groups inject.
+    # Lifecycle guard (Noema n-3134): the delete+remint hint fires only
+    # pre-pickup -- OPEN = PLANNED/PENDING/CLAIMABLE/HELD/ESCALATED/
+    # BLOCKED (HELD included: critique passes are recorded while HELD,
+    # so exempting it would let a subset mint collect clean passes and
+    # unhold past the gate). CLAIMED/RUNNING/SUBMITTED/SEALED/IN_REVIEW/
+    # DONE and later never get the hint: a submitted pair stands as
+    # regression evidence, reminting it would destroy that evidence.
     if lc in OPEN:
         _sid72 = fm.get("standards_ids")
         if _sid72 is None and isinstance(fm.get("resolve"), dict):
@@ -4446,6 +4453,15 @@ def selftest():
     chk("C72 duplicate id flagged", _c72("T1 T2 V1 V2 V3 V3"))
     chk("C72 none with groups injected flagged", _c72("none"))
     chk("C72 production open subset gated too", _c72("T1 T2 V1", run_kind="production"))
+    # n-3134 lifecycle plants: delete+remint hint only pre-pickup.
+    chk("C72 PENDING subset flagged (delete+remint hint fires)",
+        _c72("T1 T2 V1", lifecycle="PENDING"))
+    chk("C72 CLAIMABLE subset flagged (delete+remint hint fires)",
+        _c72("T1 T2 V1", lifecycle="CLAIMABLE"))
+    chk("C72 SUBMITTED subset no hint (submitted pair stands)",
+        not _c72("T1 T2 V1", lifecycle="SUBMITTED"))
+    chk("C72 IN_REVIEW subset no hint (submitted pair stands)",
+        not _c72("T1 T2 V1", lifecycle="IN_REVIEW"))
     chk("C72 closed round exempt", not _c72("T1 T2 V1", lifecycle="DONE"))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
