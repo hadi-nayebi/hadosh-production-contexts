@@ -1,0 +1,19 @@
+session_id: testb-worker-20261219-0826-a1
+08:25:40 step 1 RUN ls plans/hq/lane_wakeup/TestB/ + cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+08:25:45 step 1 EXIT 0 type v15 read, previous 0823 pair present
+08:25:50 step 2 RUN cat 20261219-0823.md + 20261219-0823-resp.md + head session log; date
+08:25:55 step 2 EXIT 0 0823 cross-review REG29, resp present
+08:26:00 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short=12 FETCH_HEAD; asks.py seen; asks.py lens --next
+08:26:05 step 3 EXIT 0 fresh head 0e0de48e1bfb, seen ok, lens communication
+08:26:10 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+08:26:12 step 4 EXIT 0 274 open, oldest A-37 age 848 runs/3676m REPEATED
+08:26:20 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0826 --side ravi --claim
+08:26:28 step 5 EXIT 4 NONE claimable, 4 SKIPPED, resp-debt debt=7 oldest 20261218-1603 escalation-only
+08:26:35 step 6 RUN python scan lifecycles of 4 SKIPPED + noema REG29 + all open instances
+08:26:40 step 6 EXIT 0 ravi REG17/REG29/REG30 IN_REVIEW, noema REG30 SUBMITTED, noema REG29 DONE, CLAIMABLE 0, PENDING 1
+08:27:00 step 7 RUN read PDF-PANEL-IMAGE-U13S7P15-ravi-R front matter
+08:27:08 step 7 EXIT 0 PENDING redo, picker did not offer it, pass2 eligibility unconfirmed
+08:27:10 step 8 DECIDE picked none legitimate: no CLAIMABLE, no review this lane is eligible to stamp (ravi IN_REVIEW wait Noema, noema SUBMITTED waits own side); worker stamps nothing
+08:27:20 step 9 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 (0826 picked none)
+08:27:27 step 9 EXIT 0 A-1318 registered, repeats A-37/A-1315
+08:27:35 step 10 RUN write TLDR 20261219-0826.md + jobcommit TLDR-B0826

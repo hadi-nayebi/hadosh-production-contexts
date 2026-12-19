@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-0824",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0824-resp.md",
+   "hq/lane_wakeup/Context/20261219-0824-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0824",
+  "enqueued_at": 1797686843.1335437
+ },
+ {
+  "job_id": "TLDR-B0826",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0826.md",
+   "hq/lane_wakeup/TestB/20261219-0826.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0826 picked none exit4 reservoir empty",
+  "enqueued_at": 1797686870.9090693
+ }
+]
