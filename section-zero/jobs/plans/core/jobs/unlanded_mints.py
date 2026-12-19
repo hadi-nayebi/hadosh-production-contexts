@@ -22,7 +22,7 @@ REPO = os.path.expanduser("~/workspace/section-zero/repo")
 TREE = "section-zero/jobs/plans/job_instances/"
 
 
-def remote_names(repo, tree=TREE, run=subprocess.run, sleep=time.sleep, attempts=5):
+def remote_names(repo, tree=TREE, run=subprocess.run, sleep=time.sleep, attempts=12):
     # TLDR-1140d (2026-12-18 11:40): FETCH_HEAD in the shared mirror is
     # rewritten by concurrent fetches (pusher 60s cycle + sprint fetch +
     # inbox_fresh sync inside repeat_warn itself); a mid-rewrite ls-tree
@@ -31,13 +31,20 @@ def remote_names(repo, tree=TREE, run=subprocess.run, sleep=time.sleep, attempts
     # demand_stat.pin_ref (BACKLOG-W13) and lane_wake ASKSW2 already
     # retry. Retry with short backoff; still None (fail closed) if every
     # attempt fails.
-    for i in range(attempts):
-        r = run(["git", "-C", repo, "ls-tree", "--name-only", "FETCH_HEAD", tree],
-                capture_output=True, text=True)
-        if not r.returncode:
-            return {os.path.basename(l) for l in r.stdout.splitlines() if l.strip()}
-        if i + 1 < attempts:
-            sleep(0.1 * 2 ** i)
+    for rnd in range(2):
+        tries = attempts if rnd == 0 else 3
+        for i in range(tries):
+            r = run(["git", "-C", repo, "ls-tree", "--name-only", "FETCH_HEAD", tree],
+                    capture_output=True, text=True)
+            if not r.returncode:
+                return {os.path.basename(l) for l in r.stdout.splitlines() if l.strip()}
+            if i + 1 < tries:
+                sleep(min(0.1 * 2 ** i, 1.0))  # TLDR-1249g: ~8.5s window, 1.5s lost to a depth-1500 fetch
+        if rnd == 0:
+            # TLDR-1249g: FETCH_HEAD can be left empty (0 bytes) by a dead
+            # concurrent fetch; retry alone never heals it. Refetch once.
+            run(["git", "-C", repo, "fetch", "-q", "--depth", "1500",
+                 "origin", "muse/sz-jobs"], capture_output=True, text=True)
     return None
 
 
@@ -99,7 +106,7 @@ def selftest():
             and calls["n"] == 3; ok += 1
         calls["n"] = 0
         assert remote_names(repo, run=lambda c, **k: (calls.__setitem__("n", calls["n"] + 1), _R(128))[1],
-                            sleep=lambda s: None) is None and calls["n"] == 5; ok += 1
+                            sleep=lambda s: None) is None and calls["n"] == 16; ok += 1  # TLDR-1249g 12+fetch+3
         for bad in (float("nan"), float("inf"), -5, 0, True, "10"):
             try:
                 unlanded(inst, names, bad); raise AssertionError(bad)

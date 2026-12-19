@@ -1,0 +1,22 @@
+[
+ {
+  "job_id": "TLDR-1249g",
+  "author": "ravi",
+  "files": [
+   "core/jobs/demand_stat.py",
+   "core/jobs/unlanded_mints.py",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "job_types/_plan_jobs/star_ledger.py"
+  ],
+  "deletes": [],
+  "lines_added": 524,
+  "lines_removed": 385,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "FETCH_HEAD empty/long-fetch heal: demand_stat pin_ref refetch fallback, star_ledger git 10-try + pin_ref refetch, unlanded_mints 12-try + refetch; plants demand pin_ref retry+refetch PASS, unlanded 8/8, ledger 153/153; demand_stat x3 exit0 301/100 stars58, ledger rerun stars58 graduated11 (REG40 pair not both DONE, REG41 regression no star)",
+  "enqueued_at": 1797702970.0381796
+ }
+]

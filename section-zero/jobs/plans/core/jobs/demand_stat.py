@@ -58,18 +58,37 @@ def pin_ref(ref, run=subprocess.run, sleep=time.sleep, attempts=5):
     (pusher + lanes); a mid-rewrite read fails rev-parse and, with
     check=True and no retry, killed the pulse (17:15 check; green again
     17:17). Retry up to `attempts` with short backoff, then raise."""
+    # TLDR-1249g: 5 tries span only ~1.5s of backoff; a concurrent
+    # depth-1500 fetch holds FETCH_HEAD unreadable longer than that
+    # (12:49 wake: rev-parse exit 128 through all retries, repeat_warn
+    # UNLANDED gate same window). After the first round, refetch once
+    # ourselves (rewrites FETCH_HEAD to a readable sha; if a concurrent
+    # fetch holds the lock ours fails and the second round still rides
+    # out its finish), then retry. Never fall back to
+    # refs/remotes/origin/muse/sz-jobs: explicit-refspec fetches do not
+    # update it, so it is silently stale and would undercount demand.
     last = None
-    for i in range(attempts):
-        try:
-            sha = run(["git", "-C", REPO, "rev-parse", ref],
-                      capture_output=True, text=True, check=True).stdout.strip()
-            if sha:
-                return sha
-            last = subprocess.CalledProcessError(1, "git rev-parse %s" % ref)
-        except subprocess.CalledProcessError as e:
-            last = e
-        if i + 1 < attempts:
-            sleep(0.1 * 2 ** i)
+    for rnd in range(2):
+        for i in range(attempts):
+            try:
+                sha = run(["git", "-C", REPO, "rev-parse", ref],
+                          capture_output=True, text=True, check=True).stdout.strip()
+                if sha:
+                    return sha
+                last = subprocess.CalledProcessError(1, "git rev-parse %s" % ref)
+            except subprocess.CalledProcessError as e:
+                last = e
+            if i + 1 < attempts:
+                sleep(min(0.1 * 2 ** i, 1.0))
+        if rnd == 0 and ref == "FETCH_HEAD":
+            try:
+                run(["git", "-C", REPO, "fetch", "-q", "--depth", "1500",
+                     "origin", "muse/sz-jobs"],
+                    capture_output=True, text=True, check=True)
+            except subprocess.CalledProcessError:
+                pass  # lock held by the concurrent fetch; round 2 retries
+        else:
+            break
     raise last
 
 
@@ -481,8 +500,23 @@ def selftest():
     try:
         pin_ref("FETCH_HEAD", run=dead, sleep=sleeps.append); ok7 = False
     except subprocess.CalledProcessError:
-        ok7 = ok7 and len(calls) == 5 and len(sleeps) == 4
-    print("selftest pin_ref retry", "PASS" if ok7 else "FAIL", len(calls), sleeps)
+        # TLDR-1249g: 5 parse + 1 refetch + 5 parse, then raise
+        ok7 = ok7 and len(calls) == 11 and len(sleeps) == 8 \
+            and "fetch" in calls[5]
+    # TLDR-1249g plant: FETCH_HEAD unreadable through round 1 (concurrent
+    # fetch outlasts 1.5s backoff), own refetch lands, round 2 reads sha
+    calls.clear(); sleeps.clear(); state = {"fetched": False}
+    def needs_fetch(cmd, **kw):
+        calls.append(cmd)
+        if "fetch" in cmd:
+            state["fetched"] = True; return _R("")
+        if not state["fetched"]:
+            raise subprocess.CalledProcessError(128, cmd)
+        return _R("def456\n")
+    ok7 = ok7 and pin_ref("FETCH_HEAD", run=needs_fetch,
+                          sleep=sleeps.append) == "def456" \
+        and len(calls) == 7
+    print("selftest pin_ref retry+refetch", "PASS" if ok7 else "FAIL", len(calls), sleeps)
     # held-clear 00:05 plants: REJECTED is terminal (successor carries work),
     # never held; HELD/BLOCKED/ESCALATED still held.
     rj = [parse(mk2("PDF-FRESH-CHECK-U10-noema-R14", "noema", "REJECTED", [])),

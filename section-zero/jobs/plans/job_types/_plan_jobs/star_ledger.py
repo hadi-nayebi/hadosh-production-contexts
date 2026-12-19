@@ -223,14 +223,19 @@ def _run_git(repo, args):
                           text=True, errors='replace')
 
 
-def git(repo, *args):
+def git(repo, *args, _sleep=None):
+    # TLDR-1249g: 4 tries / ~3s of backoff lost to a concurrent depth-1500
+    # fetch holding FETCH_HEAD (12:49 wake demand_stat crash; this ledger
+    # crashed the same way minutes later in pin_ref). 10 tries, capped
+    # 1.5s sleeps = ~12s window; genuine misses still raise at once.
     import time
-    for attempt in range(4):
+    _sleep = _sleep or time.sleep
+    for attempt in range(10):
         r = _run_git(repo, args)
         if r.returncode == 0:
             return r.stdout
-        if attempt < 3 and any(t in (r.stderr or '') for t in TRANSIENT):
-            time.sleep(0.5 * (attempt + 1))
+        if attempt < 9 and any(t in (r.stderr or '') for t in TRANSIENT):
+            _sleep(min(0.5 * (attempt + 1), 1.5))
             continue
         raise subprocess.CalledProcessError(r.returncode, ['git', *args], r.stdout, r.stderr)
 
@@ -316,8 +321,18 @@ def prefetch_blobs(repo, shas, runner=None):
 
 
 def pin_ref(repo, ref):
-    """Resolve ref (usually FETCH_HEAD) to a commit sha once, with retry."""
-    return git(repo, 'rev-parse', '--verify', f'{ref}^{{commit}}').strip()
+    # Resolve ref (usually FETCH_HEAD) to a commit sha once, with retry.
+    # TLDR-1249g: a concurrent fetch can leave FETCH_HEAD empty (0 bytes,
+    # measured 12:53) -- rev-parse then fails 'Needed a single revision'
+    # (no TRANSIENT token, no retry) and stays broken until the next
+    # fetch. Refetch once ourselves and retry, as demand_stat.pin_ref.
+    try:
+        return git(repo, 'rev-parse', '--verify', f'{ref}^{{commit}}').strip()
+    except subprocess.CalledProcessError:
+        if ref != 'FETCH_HEAD':
+            raise
+        _run_git(repo, ('fetch', '-q', '--depth', '1500', 'origin', 'muse/sz-jobs'))
+        return git(repo, 'rev-parse', '--verify', f'{ref}^{{commit}}').strip()
 
 
 def front_matter(text):
@@ -1543,6 +1558,24 @@ def selftest():
     except subprocess.CalledProcessError as e:
         got = e.returncode
     check('genuine miss raises at once, no retry', (got, len(calls)), (128, 1))
+    calls.clear()  # TLDR-1249g plant: FETCH_HEAD transient past old 4-try cap
+    _run_git = lambda repo, args: (calls.append(args),
+        R(128, err="fatal: ambiguous argument 'FETCH_HEAD^{commit}'") if len(calls) < 7
+        else R(0, out='sha\n'))[1]
+    check('FETCH_HEAD transient rides out long fetch',
+          (git('.', 'rev-parse', 'FETCH_HEAD', _sleep=lambda s: None), len(calls)),
+          ('sha\n', 7))
+    calls.clear()  # TLDR-1249g plant: empty FETCH_HEAD heals via own refetch
+    state = {'fetched': False}
+    def empty_fh(repo, args):
+        calls.append(args)
+        if args[0] == 'fetch':
+            state['fetched'] = True; return R(0)
+        return R(0, out='abc123\n') if state['fetched'] else R(128, err='fatal: Needed a single revision')
+    _run_git = empty_fh
+    check('empty FETCH_HEAD refetch heals pin_ref',
+          (pin_ref('.', 'FETCH_HEAD'), [c[0] for c in calls]),
+          ('abc123', ['rev-parse', 'fetch', 'rev-parse']))
     _run_git = real_run
     # binary blob in a commit must decode with replacement, never crash
     import tempfile
