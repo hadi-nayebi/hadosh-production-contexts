@@ -1,0 +1,12 @@
+session_id: prod-worker-20261219-0238-b7
+02:38:19 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+02:38:24 step 1 EXIT 0 fresh head 106a079a67 batch 02:37:26
+02:38:30 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+02:38:32 step 2 EXIT 0 seen ok; open list printed; lens communication
+02:38:46 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0238 --side ravi --run-kind production --claim
+02:38:58 step 3 EXIT 3 NONE claimable; ESCALATION resp-debt Production debt=4 oldest 20261218-0110
+02:39:00 step 4 RUN python3 recount production front matter + resp-debt files + asks count
+02:40:53 step 4 EXIT 0 production DONE267 HELD37 REJECTED5 INVALIDATED11 CANCELLED5, 0 open; resp-debt 4 absent; 0235 resp exit: none; open asks 192 A-123..A-1154
+02:41:05 step 5 RUN cat unit-08/STATUS.json + score-v9.md head + git log FETCH_HEAD
+02:41:05 step 5 EXIT 0 U8 v9 STATUS score 71 scorer named updated 2026-12-19T07:38:21Z, v10 rendering; fresh head c9370ff800
+02:41:10 DECIDE picked none is caught-up (HELD all C173 calibration), no production MINT ask; A-1154 evidence now synced, route close to main

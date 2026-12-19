@@ -7446,3 +7446,10 @@
 {"ev": "add", "id": "A-1159", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "truth", "what": "close C102: refuse absent kind/children on non-adopted writes or record adopted exemption list, and get Noema writer confirm (A-1137) so atomic-job gate is complete", "evidence": "fresh git de4a9a98f8 core/jobs/jobs.py:461 GAPS-0136 gate landed planted 6/6; absent kind still allowed; C102 IMPLEMENTED->PARTIAL 01:43, deviation 312->313", "concept": "C102", "ts": "2026-12-19T07:41:08Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T07:41:21Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T07:41:22Z"}
+{"ev": "add", "id": "A-1160", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side writer stamps string/garbage filter_tags or skills_to_load", "evidence": "LIFECYCLE_GAPS row 60; GAPS-0236 write() gate selftest 918/918; note r-2427", "concept": "C207", "ts": "2026-12-19T07:41:45Z"}
+{"ev": "add", "id": "A-1161", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-0236 routing/seed list gate when jobs-engine work-claim frees; lock in same manifest", "evidence": "LIFECYCLE_GAPS row 60; gate local, absent fresh git de4a9a98f8", "concept": "C207", "ts": "2026-12-19T07:41:46Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T07:41:52Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-19T07:41:53Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T07:42:06Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T07:42:06Z"}
+{"ev": "add", "id": "A-1162", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable at 0240, 0 ready both sides", "evidence": "TestB 0240 lane_wake exit3 NONE claimable, fresh head ff6fc11eea, demand_stat 226/100 minted 0 ready/0 waiting review both sides, resp-debt 6 oldest 20261218-1603; repeats A-1158/A-37", "concept": "C149", "ts": "2026-12-19T07:42:09Z"}
