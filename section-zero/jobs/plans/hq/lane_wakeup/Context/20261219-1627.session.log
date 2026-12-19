@@ -1,0 +1,62 @@
+session_id: ctx-worker-20261219-1627-20b0c5c3
+16:27:45 step 1 RUN sed -n '1,260p' plans/job_types/ops/OPS-LANE-WAKEUP.md
+16:27:45 step 1 EXIT 0 ---
+16:27:45 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+16:27:45 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+16:27:48 step 3 EXIT 0 seen
+16:27:53 step 2 EXIT 0 1acd05f7aba PDF-SEG-DRAFT-U7S3-noema-REG22 segment draft (layout, balloons, readouts carried)
+16:28:04 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1627 --side ravi --claim
+16:28:29 step 4 EXIT 4 REVIEW-DEADLINE PDF-SEG-DRAFT-U6S4-noema-REG20: side-review-owed -> -
+16:28:41 step 5 RUN ls -t plans/hq/lane_wakeup/Context/20261219-*.md | head -8; echo ---; sed -n '1,120p' $(ls -t plans/hq/lane_wakeup/Context/20261219-*.md | grep -v resp | head -1)
+16:28:41 step 5 EXIT 0 plans/hq/lane_wakeup/Context/20261219-1623-resp.md
+16:28:56 step 6 RUN python3 - <<'PY'
+import glob,re,collections
+c=collections.Counter(); rows=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read(); fm=t.split('---')[1] if t.startswith('---') and t.count('---')>=2 else ''
+ g=lambda k:(re.search(rf'^{k}:\s*(.*)$',fm,re.M) or [None,''])[1].strip().strip('\"\'')
+ lc=g('lifecycle'); c[lc]+=1
+ if lc in ('CLAIMABLE','PENDING','SUBMITTED','IN_REVIEW','CLAIMED','RUNNING'):
+  rows.append((lc,f.split('/')[-1][:-3],g('claimed_by'),g('side_review'),g('reviewed_by')))
+print(dict(c))
+for r in sorted(rows): print(r)
+PY
+16:28:59 step 6 EXIT 0 {'DONE': 857, 'INVALIDATED': 249, 'REJECTED': 34, 'KILLED': 20, 'HELD': 40, '': 29, 'CANCELLED': 23, 'SUBMITTED': 4, 'CLAIMED': 1, 'IN_REVIEW': 2}
+16:29:06 step 7 RUN git rev-parse --short HEAD 2>/dev/null; git status --porcelain | head -20; sed -n '1,80p' plans/hq/lane_wakeup/Context/20261219-1623-resp.md
+16:29:06 step 7 EXIT 0 [LANE RESPONSE] Context 1623
+16:29:23 step 8 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr | tail -5; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr | grep -c 'REPEATED\|A-'; ls plans/core/jobs/ | grep -i 'tldr\|lane.*check\|wakeup'
+16:29:24 step 8 EXIT 0 🔴 REPEATED A-1453 LANE · lane_wake claim times out before picking: first attempt 270s killed with only review-deadline RD jobcommit 120s timeout inside, retry succeeded in 132s; Co
+16:29:49 DECIDE picked none exit4; list ravi REG22 side-review as owed stream-4 action for agent, mint-ahead stays A-1476
+16:29:49 step 9 RUN cat > plans/hq/lane_wakeup/Context/20261219-1627.md <<EOF
+[WAKEUP · Context · MINIMAL] 1627
+picked: none — lane_wake exit 4, every candidate SKIPPED, nothing Context/ravi claimable
+stamps: handoff-free; claimed none · submitted none · own 4 min · wall 4 min
+injected: none
+checks: 1/1 exit 0
+commit: queued TLDR-1627
+output: no job run this lane; SUBMITTED 4 (ravi REG22 U7S3 + noema REG47/REG20/REG21) IN_REVIEW 2 ravi (REG47 U8S4, REG21 U7S2) CLAIMED 1 noema REG22 HELD 40, fresh 1acd05f7aba
+🔀 streams: 3 picked/running 0 this lane ⛔ nothing claimable · 4 reviews owed 1 (ravi PDF-SEG-DRAFT-U7S3-ravi-REG22 SUBMITTED, side stamp) · 5 xrev owed 0 this lane (ravi REG47+REG21 IN_REVIEW await noema, noema copies await own-side stamps) · 2 pass2 owed 0 · 7 commit queued TLDR-1627
+findings: F1 step4 nothing Context/ravi claimable, lane_wake exit 4 SKIPPED 6, mint-ahead gap remains [L:mint]; F2 ravi REG22 SUBMITTED with no side_review stamp, owed stream-4 review listed for agent [L:respond]
+session: RUN 11 · DECIDE 1 · UNCLEAR 0 · BLOCKED 0 · SKIP 0
+worker_session: ctx-worker-20261219-1627-20b0c5c3
+history_read: none injected; prev 1623 TLDR+resp read (picked none exit4, REG21+REG22 pairs CLAIMED), acted differently: rechecked state and found REG21 ravi IN_REVIEW and REG22 ravi SUBMITTED, so the owed action is now the REG22 side stamp, not pass-2
+actions:
+1. Review the output against its input and type (OPS-LANE-RESPOND step 2), decide, and take the step-4 exit: PASS → capture the lesson (lesson: line, skill line in the same commit when ≥9 craft); FAIL → REJECTED with diagnosis:. Also stamp the owed own-side review of PDF-SEG-DRAFT-U7S3-ravi-REG22 (SUBMITTED, no side_review) after checking its output against input/type; do not stamp ravi REG47/REG21 (noema cross-review) or noema REG47/REG20/REG21 (own-side stamp first). Confirm nothing claimable is a mint-ahead fault, not a lane fault.
+2. Route F1 under A-1476 (mint Context/ravi claimable work ahead); verify queued TLDR-1627 landed in fresh git; post end-of-run to team channel and HQ pointer with voice note (agent only).
+⚠️ main left A-53 and 204 other open asks open (205 open at wake, oldest A-53, 🔴 REPEATED)
+🔍 lens: growth — since 1623 the REG21/REG22 pairs advanced (ravi REG21 CLAIMED→IN_REVIEW, ravi REG22 CLAIMED→SUBMITTED, noema REG21 SUBMITTED) but Context/ravi still has zero claimable, so growth is in review queues, not in this lane's feed [L:mint]
+🎯 A-1476 MINT · Mint Context/ravi claimable work ahead (pass-2 half done: REG21+REG22 pairs ran, ravi REG21 IN_REVIEW, ravi REG22 SUBMITTED awaiting side stamp); lane_wake exit 4 nothing claimable · evidence Context 1627 lane_wake exit4 SKIPPED 6, SUBMITTED 4 IN_REVIEW 2 ravi CLAIMED 1 noema HELD 40, fresh 1acd05f7aba · flaw: production
+EOF
+grep -c '^picked: none' plans/hq/lane_wakeup/Context/20261219-1627.md
+16:29:49 step 9 EXIT 0 1
+16:29:59 step 10 RUN python3 plans/core/jobs/tldr_flaw_check.py plans/hq/lane_wakeup/Context/20261219-1627.md
+16:29:59 step 10 EXIT 1 REFUSED needs exactly one flaw: line (found 0)
+16:30:09 step 11 RUN sed -i 's/session: RUN 11/session: RUN 12/' plans/hq/lane_wakeup/Context/20261219-1627.md && python3 -c "
+import re,sys
+t=open('plans/hq/lane_wakeup/Context/20261219-1627.md').read(); L=t.splitlines()
+ok=L[0]=='[WAKEUP · Context · MINIMAL] 1627' and sum(x.startswith('picked: none') for x in L)==1 and any('claimed none · submitted none' in x for x in L) and any(x=='checks: 1/1 exit 0' for x in L) and any(x=='commit: queued TLDR-1627' for x in L) and any(x.startswith('worker_session: ctx-worker-') for x in L) and any(x=='actions:' for x in L)
+print('shape ok' if ok else 'shape REFUSED'); sys.exit(0 if ok else 1)
+"
+16:30:09 step 11 EXIT 0 shape ok
+16:30:18 step 12 RUN python3 plans/context/jobcommit.py TLDR-1627 'Context 1627 wakeup picked none exit4, REG22 side stamp owed' --files plans/hq/lane_wakeup/Context/20261219-1627.md plans/hq/lane_wakeup/Context/20261219-1627.session.log plans/hq/asks.jsonl --author ravi
+16:30:20 step 12 EXIT 0 2026-12-19 16:30:20 QUEUED TLDR-1627 catalog/done (rowless): Context 1627 wakeup picked none exit4, REG22 side stamp owed (3 files, depth 3)

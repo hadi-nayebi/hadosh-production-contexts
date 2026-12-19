@@ -1200,10 +1200,10 @@
    "source": "catalog",
    "where": "context/assets/registry.json",
    "status": "PARTIAL",
-   "evidence": "2026-12-19 07:25 round33 fresh git 3797e2d606: STUCK: registry.json entries [] fresh git; A-1080 owner reassign owed; stays PARTIAL; rechecked 2026-12-19 11:36 fresh git ba506564f6 (glossary_link since 15:36Z no failures, PIPELINE.md stale 11:54Z claimable2 noema/0 ravi awaiting3 stars58/505, no new Hadi message in HADI_SHARED), status holds; rechecked 2026-12-19 14:36 fresh git 2ddb45ff302 (glossary_link since 18:36Z no failures, census 38 workers, two boards 14:37), status holds; rechecked 2026-12-19 15:36 fresh git 6bbe5e821c7 (glossary_link since 19:36Z no failures, demand_stat ready 2+2 running 0/0 stars 58, census 15:33 Ravi 22 whole-video 28.7%), status holds",
+   "evidence": "round37 fresh git 254a7b9fda: registry.json 76 entries unit-02..05 (batch 303207ce806), U1 not yet adopted, done-when U1-U5 unmet",
    "aliases": "",
    "id": "C092",
-   "last_checked": "2026-12-19T15:40",
+   "last_checked": "2026-12-19T16:32",
    "last_checked_by": "ravi r-1481",
    "spec_rules": [
     "R-137"
