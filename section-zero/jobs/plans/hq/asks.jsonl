@@ -7946,3 +7946,4 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T10:37:36Z"}
 {"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-19T10:38:17Z"}
 {"ev": "lens", "job": "sz-spec-gap-audit", "resp": "allocation", "ts": "2026-12-19T10:38:17Z"}
+{"ev": "add", "id": "A-1237", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "truth", "what": "gate minted deliverable checks on shell-parse (bash -n / quote-safe) before CLAIMABLE so an apostrophe in panel text cannot BLOCK a finished draft; remint REG11 check clean", "evidence": "glossary_link since 2026-12-19T09:36Z fresh git 0cc4beb8b0: PDF-SEG-DRAFT-U11S1-noema-REG11 BLOCKED 10:06:16Z balloons_effects_briefs exit2 shell syntax, other checks exit0; C313/C075 already PARTIAL", "concept": "C313", "ts": "2026-12-19T10:39:55Z"}

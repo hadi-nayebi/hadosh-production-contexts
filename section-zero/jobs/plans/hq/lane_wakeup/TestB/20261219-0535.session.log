@@ -1,0 +1,22 @@
+session_id: TestB-worker-20261219-0535-e2e19939
+05:35:48 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+05:35:54 step 1 EXIT 0 d69afcef2bc0 
+05:35:54 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+05:35:54 step 2 EXIT 0 seen 
+05:35:54 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+05:35:54 step 3 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+05:35:54 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+05:35:55 step 4 EXIT 0 communication 
+05:36:03 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0535 --side ravi --claim
+05:36:18 step 5 EXIT 0 REVIEW-DEADLINE PDF-SEG-DRAFT-U11S1-ravi-REG11: reassigned -> fallback-lane REVIEW-DEADLINE commit: RD-TestB-10361473 exit 0 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt TestB debt=6 oldest 20261218-1603: builder pi
+05:37:25 step 6 RUN python3 rerun deliverable checks from instance fm (5 checks)
+05:37:26 step 6 EXIT 0 1 panel_beat_map exit 0 ;2 balloons_effects_briefs exit 2 /bin/sh: 1: Syntax error: "(" unexpected;3 balloons_verbatim exit 0 PASS;4 brief_files exit 0 ;5 hq_note exit 0 note: PASS;
+05:37:26 step 7 RUN grep transcript B095 lines + briefs check
+05:37:26 step 7 EXIT 0 transcript+briefs read
+05:37:37 step 8 RUN rerun check2 under bash + streams census (PENDING/IN_REVIEW/SUBMITTED counts)
+05:37:38 step 8 EXIT 0 check2 /bin/bash exit 2 /bin/bash: -c: line 1: syntax error near unexpected token `(';/bin/bash: -c: line 1: `jq -e --argjson max 2 --argjson maxp 3 --arg bd plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG11/briefs '(.panel;check2 /bin/sh exit 2 /bin/sh: 1: Syntax error: "(" unexpected;PENDING ['PDF-SEG-CONTEXT-U11S2-noema-REG19', 'PDF-SEG-CONTEXT-U12S5-ravi-REG20', 'PDF-SEG-CONTEXT-U12S5-noema-R
+05:37:53 step 9 RUN manual split proof of check2 logic (jq program + python purpose/labels) + readout scan
+05:37:53 step 9 EXIT 0 P1 ['B095'] balloons 0 [] purpose_in_pack True purpose_in_brief True axis [] brief_ban False;P2 ['B095.1'] balloons 2 [True, True] purpose_in_pack True purpose_in_brief True axis [] brief_ban False;P3 ['B095.2'] balloons 2 [True, True] purpose_in_pack True purpose_in_brief True axis [] brief_ban False;readout/label words in pack: ['label'];panels 3 max_balloons ok True;
+05:39:22 DECIDE review verdict evidence supports yes: 3/3 panels correct, P1 silent 0 balloons, P2/P3 balloons verbatim, purpose verbatim, no readout dropped; check2 verbatim exit2 is repeat A-153 check quoting, logic proof pass; worker does not stamp, responder stamps fallback
+05:39:33 step 10 RUN python3 plans/context/jobcommit.py TLDR-B0535 TestB-0535-fallback-review-REG11 --files plans/hq/lane_wakeup/TestB/20261219-0535.md plans/hq/lane_wakeup/TestB/20261219-0535.session.log --author ravi
+05:39:36 step 10 EXIT 0 2026-12-19 05:39:36 QUEUED TLDR-B0535 report/done: TestB 0535 fallback review PDF-SEG-DRAFT-U11S1-ravi-REG11 (3 files, depth 4) 

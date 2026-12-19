@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "TLDR-B0522",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0522 picked none critique fallback flagged",
+  "enqueued_at": 1797675895.0504084
+ },
+ {
+  "job_id": "TLDR-0529x",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 399,
+  "lines_removed": 348,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger rerun 0538 EST: stars 58 graduated 11/101 held 5 (ledger was 29m old)",
+  "enqueued_at": 1797676737.3575044
+ },
+ {
+  "job_id": "TLDR-0536",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0536.md",
+   "hq/lane_wakeup/Context/20261219-0536.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 0536 picked none exit4",
+  "enqueued_at": 1797676758.9289627
+ },
+ {
+  "job_id": "TLDR-B0535",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-0535.md",
+   "hq/lane_wakeup/TestB/20261219-0535.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0535 fallback review PDF-SEG-DRAFT-U11S1-ravi-REG11",
+  "enqueued_at": 1797676776.0549605
+ }
+]
