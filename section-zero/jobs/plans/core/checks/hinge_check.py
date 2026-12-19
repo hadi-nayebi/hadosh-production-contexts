@@ -41,13 +41,26 @@ import tempfile
 
 PLANS = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
+def _no_dup_keys(pairs):
+    obj = {}
+    for k, v in pairs:
+        if k in obj:
+            raise ValueError("duplicate JSON key: %r" % k)
+        obj[k] = v
+    return obj
+
+
+def _strict_load(fh):
+    return json.load(fh, object_pairs_hook=_no_dup_keys)
+
+
 
 def load_unit(plans, n):
     path = os.path.join(plans, "context", "compartments", "unit-%02d.json" % n)
     if not os.path.exists(path):
         return None, path
     with open(path) as fh:
-        return json.load(fh)["unit"], path
+        return _strict_load(fh)["unit"], path
 
 
 def seam_owners(unit, beat):
@@ -66,8 +79,15 @@ def check(plans, lo, hi):
     findings = []
     seams = 0
     for n in range(lo, hi):
-        a, pa = load_unit(plans, n)
-        b, pb = load_unit(plans, n + 1)
+        seam0 = "unit-%02d->unit-%02d" % (n, n + 1)
+        try:
+            a, pa = load_unit(plans, n)
+            b, pb = load_unit(plans, n + 1)
+        except (ValueError, KeyError, TypeError, OSError) as exc:
+            findings.append({"seam": seam0, "check": "H5 seam-uncheckable",
+                             "value": "unreadable compartment: %s" % exc,
+                             "expected": "strict JSON, no duplicate keys"})
+            continue
         seam = "unit-%02d->unit-%02d" % (n, n + 1)
         if a is None or b is None:
             missing = pa if a is None else pb
@@ -251,6 +271,13 @@ def selftest():
         _write_unit(root, 1, ["B009"], {"carry_out": c, "seam_owner": so})
         _write_unit(root, 2, ["B010"], {"carry_in": c, "seam_owner": so})
     run("planted H4 null-valued carry both sides", null_carry, ["H4"])
+    def dup_key(root):
+        good(root)
+        p = os.path.join(root, "context", "compartments", "unit-01.json")
+        open(p, "w").write('{"unit": {"id": "unit-99", "beats": [{"id": "B009"}]}'
+                           ', "unit": {"id": "unit-01", "beats": [{"id": "B009"}],'
+                           ' "visual": {}}}')
+    run("planted H5 duplicate JSON key", dup_key, ["H5"])
     def missing(root):
         _write_unit(root, 1, ["B009"], {"carry_out": carry})
     run("planted H5 missing neighbour", missing, ["H5"])

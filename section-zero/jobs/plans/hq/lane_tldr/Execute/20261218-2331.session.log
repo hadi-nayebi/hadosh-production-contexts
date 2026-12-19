@@ -1,0 +1,7 @@
+session_id: worker-execute-20261218-2331-8b5a4f52
+RUN read prior Execute 2325 WAKEUP + fetch.log exit 0
+RUN fetch.py fresh head exit 0 head 8b5a4f52c406 quota 4984/5000 compare 1e41dbda59ed...8b5a4f52c406 5 commits 51 files zero job_instances changes
+RUN grep REG13-R lifecycle DONE claimed_by Forward-2118 exit 0; read n-3054 (CLAIMABLE=0 mint_queue []) r-2373 exit 0
+RUN sync-set 5/5 present, types OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16 Execute=builder, resp-debt 101
+DECIDE picked none: no claimable side:noema instance; U6v8/U8v5 bytes landed is main blind work, no minted lane instance; builders stopped
+DECIDE prepare WAKEUP+log locally queued TLDR-2331 for main batcher; no remote write, no approval card

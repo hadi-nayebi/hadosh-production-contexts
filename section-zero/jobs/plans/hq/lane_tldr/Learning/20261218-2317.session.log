@@ -1,0 +1,6 @@
+session_id: learning-2317-worker-e2e36eaa
+sync.py exit 0 head e2e36eaacfc83c3ef369cb3e42a0963df84bf635 quota remaining 4614/5000 compare ahead 10 changed 91
+DECIDE contracts OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml v1 Learning=condenser
+DECIDE picked none condenser [] across 1591 instances tree 54043 truncated=False PIPELINE claimable 0 stale 21:01Z
+audit.py exit 0 unclosed 38 resp_window Context2/Production2/TestB4/Learning0 total8 noema_wakes 11 closure_gate 3/3
+SKIP minting (lane never mints) SKIP side:ravi SKIP remote push (batcher rule, queued TLDR-2317)

@@ -1,0 +1,8 @@
+session_id: fwd2327-20261218-picked-none-drained
+RUN sync.py (read-only gh_push call/R: quota 4558/5000, head 1e41dbda59 same as 2324, compare same head zero diff, tree 54097 not truncated, sync-set present, inbox/Forward census, fetch OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v16 + lanes.noema.yaml) exit 0
+RUN ls queued manifests 2300/2321/2324 present locally, none landed at head
+RUN verify.py (OPS-LANE-TLDR v12 deliverable checks verbatim) — see verify.out
+DECIDE picked none: same head as 2324, n-3053 CLAIMABLE=0 builders stopped ready 0/0; no mint/reactivate/release
+DECIDE batcher rule: prepare locally only, commit queued TLDR-2327, owner=main-batcher; no push, no approval card
+SKIP lane_wake.py picker execution (synced-repo execution-risk; census+same-head+n-3053 proof, same pick decision)
+BLOCKED none

@@ -1,0 +1,11 @@
+session_id: Reviews-2328
+RUN sync.py exit 0 head bffc09346bc15eb205c7683ad5798a5abb5f4b8b core_remaining 4549 todo 9 fetched diff-first
+RUN lane_wake.py --lane Reviews --worker Reviews-2328 --side noema --claim exit 3 NONE claimable resp-debt picker=31 mint_queue 6 builder entries refused role mismatch
+RUN audit.py exit 0 instances 1160 CLAIMABLE=0 SUBMITTED/IN_REVIEW=0
+RUN audit2.py exit 0 reviews_wakeups 107 resp 75 debt 32 mint_queue 6 entries
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Reviews=reviewer previous 2318 no-resp n-3053 r-2371 r-2372 r-2373
+DECIDE picked none, picker+census agree, no picker fault
+DECIDE resp-debt escalation-only per OPS-LANE-TLDR v12, off-by-one 32 file vs 31 picker carried
+DECIDE batcher rule: prepare WAKEUP+log locally only, commit queued TLDR-2328, no push/card
+UNCLEAR mint_queue 6 UNIT-PDF builder entries vs builders stopped — lead drain/hold owed; U6 v8 bytes absent from shared tree blocks blind/O1
+SKIP mint/build/side:ravi/own-production review — none claimable, lane never mints

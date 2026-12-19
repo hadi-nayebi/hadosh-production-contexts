@@ -1,0 +1,7 @@
+session_id: worker-execute-20261218-2322-984a5c01
+RUN read prior Execute 2319 WAKEUP (picked none, REG13-R DONE) exit 0
+RUN fetch.py fresh head compare 4beaf82c78a9...984a5c01856d exit 0
+DECIDE zero job_instances changes in 3 commits/25 files, REG13-R DONE Forward-2118, no CLAIMABLE side:noema builder instance; picked none, mint nothing (leads mint, lanes pick)
+RUN grep REG13 lifecycle/claimed_by + read r-2371/r-2372 heads exit 0
+DECIDE sync-set 5/5 present, types v12/v16, resp-debt 100 escalation-only not blocking per pickup fix; prepare WAKEUP locally queued TLDR-2322 for main batcher, no remote write
+RUN write WAKEUP + session log + manifest, shape-validate exit 0

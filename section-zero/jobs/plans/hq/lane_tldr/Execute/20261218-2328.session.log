@@ -1,0 +1,7 @@
+session_id: worker-execute-20261218-2328-bffc0934
+RUN read prior Execute 2325 WAKEUP (picked none, REG13-R DONE, CLAIMABLE=0) exit 0
+RUN fetch.py fresh head compare 1e41dbda59ed...bffc09346bc1 exit 0
+DECIDE zero job_instances changes in 1 commit/24 files, REG13-R DONE Forward-2118, r-2373 ready 0/0 no minting; picked none, mint nothing (leads mint, lanes pick)
+RUN grep REG13 lifecycle/claimed_by, read r-2373 full, changed job_instances=0 exit 0
+DECIDE sync-set 5/5 present, types v12/v16, resp-debt 101 escalation-only not blocking per pickup fix; prepare WAKEUP locally queued TLDR-2328 for main batcher, no remote write
+RUN write WAKEUP + session log + manifest, shape-validate exit 0

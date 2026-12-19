@@ -38,6 +38,19 @@ import tempfile
 
 PLANS = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
+def _no_dup_keys(pairs):
+    obj = {}
+    for k, v in pairs:
+        if k in obj:
+            raise ValueError("duplicate JSON key: %r" % k)
+        obj[k] = v
+    return obj
+
+
+def _strict_load(fh):
+    return json.load(fh, object_pairs_hook=_no_dup_keys)
+
+
 
 def locked_transcript(plans, n):
     """Return (path, canonical) for the unit's locked transcript, or (None, False)."""
@@ -81,7 +94,7 @@ def check(plans, lo, hi):
         else:
             try:
                 with open(path) as fh:
-                    unit = json.load(fh)["unit"]
+                    unit = _strict_load(fh)["unit"]
                 beats = unit.get("beats") if isinstance(unit, dict) else None
                 if (not isinstance(unit, dict) or unit.get("id") != uid
                         or not isinstance(beats, list) or not beats
@@ -230,6 +243,12 @@ def selftest():
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "TRANSCRIPT_v9.md"), "w").write("# LOCKED-OUT of edit bay\n")
     run("planted C3 LOCKED-OUT head", locked_out, ["C3"])
+    def dup_key(r):
+        _plant(r, 1)
+        path = os.path.join(r, "context", "compartments", "unit-01.json")
+        open(path, "w").write('{"unit": {"id": "unit-99", "beats": [{"id": "B001"}]},'
+                              ' "unit": {"id": "unit-01", "beats": [{"id": "B001"}]}}')
+    run("planted C2 duplicate JSON key", dup_key, ["C2"])
     run("planted C1+C3 both missing",
         lambda r: _plant(r, 1, compartment=False, transcript=None), ["C1", "C3"])
 

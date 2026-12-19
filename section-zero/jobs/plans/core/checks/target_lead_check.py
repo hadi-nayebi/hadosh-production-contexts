@@ -43,6 +43,19 @@ import tempfile
 PLANS = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 EPS = 1e-9
 
+def _no_dup_keys(pairs):
+    obj = {}
+    for k, v in pairs:
+        if k in obj:
+            raise ValueError("duplicate JSON key: %r" % k)
+        obj[k] = v
+    return obj
+
+
+def _strict_load(fh):
+    return json.load(fh, object_pairs_hook=_no_dup_keys)
+
+
 
 def _finite(v):
     return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
@@ -72,8 +85,15 @@ def check(plans, lo, hi, tol):
                              "value": "missing " + os.path.relpath(path, plans),
                              "expected": "compartment file present"})
             continue
-        with open(path) as fh:
-            unit = json.load(fh)["unit"]
+        try:
+            with open(path) as fh:
+                unit = _strict_load(fh)["unit"]
+        except (ValueError, KeyError, TypeError, OSError) as exc:
+            counts[uid] = None
+            findings.append({"unit": uid, "check": "T9 unit-shape-bad",
+                             "value": "unreadable compartment: %s" % exc,
+                             "expected": "strict JSON, no duplicate keys"})
+            continue
         counts[uid] = 0
         beats = unit.get("beats") if isinstance(unit, dict) else None
         if (not isinstance(unit, dict) or unit.get("id") != uid
@@ -239,6 +259,13 @@ def selftest():
         _write_unit(r, 1, [b])
     run("planted T1+T2 pulse outside visual", outside_visual, ["T1", "T2"])
 
+    def dup_key(r):
+        _write_unit(r, 1, [_beat(0.57, {"kind": "TARGET", "at": 0.72,
+                                        "word": "B001.w01"})])
+        p = os.path.join(r, "context", "compartments", "unit-01.json")
+        txt = open(p).read()
+        open(p, "w").write('{"unit": {"id": "unit-99", "beats": []},' + txt[1:])
+    run("planted T9 duplicate JSON key", dup_key, ["T9"])
     failed = 0
     for name, ok, got, want in cases:
         print("%s %s (got %s, want %s)" % ("PASS" if ok else "FAIL", name, got, want))
