@@ -1,0 +1,8 @@
+session_id: fwd1206-20261219-pickednone
+RUN sync exit 0 head 68c0115d9b8854b5f50d302bf3e8514d6e919ec5 quota remaining 4629 plans tree recursive 58872 entries truncated True targeted blobs verified
+RUN fetch exit 0 OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Forward builder max_claimed 1 Forward 1145 + r-2505 + n-3169 read sync set present resp-debt 284
+RUN fetch_reg exit 0 REG39-R SUBMITTED seal_review pending REG40-noema PENDING pass2 n-3169 REG41-noema PENDING pass2 n-3169
+RUN head_recheck exit 0 head moved 828ea409118d REG40 blob da7c0f244394 unchanged PENDING REG41 blob b16442bbeede PENDING demand_stat Noema 0 ready/0 running r-2505
+DECIDE picked none: no CLAIMABLE side:noema builder; pass2 clean is not a readiness flip; claim nothing, mint nothing
+DECIDE seal picked-none WAKEUP + log via direct gh_batch (pickup fix lane claim/seal route, no approval card); all other pushes main-batcher
+SKIP minting, side:ravi, resp/team/HQ/dashboard/audio (worker layer), lane_wake.py execution (synced-repo execution-risk)
