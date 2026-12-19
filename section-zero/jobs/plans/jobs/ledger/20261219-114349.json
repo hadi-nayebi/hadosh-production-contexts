@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "TLDR-B1140",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1140.md",
+   "hq/lane_wakeup/TestB/20261219-1140.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB wakeup 1140 picked none REG39-R pending",
+  "enqueued_at": 1797698548.5024705
+ },
+ {
+  "job_id": "TLDR-1140",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1140.md",
+   "hq/lane_wakeup/Context/20261219-1140.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 1140 picked none exit4 mint starvation",
+  "enqueued_at": 1797698579.8477619
+ },
+ {
+  "job_id": "TLDR-1141",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1140-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1140-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1140 accept",
+  "enqueued_at": 1797698581.3292885
+ },
+ {
+  "job_id": "SWEEP-1143",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-1132-resp.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

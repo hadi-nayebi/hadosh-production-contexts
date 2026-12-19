@@ -8930,3 +8930,8 @@
 {"ev": "add", "id": "A-1401", "job": "sz-prod-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "record critique pass2 (non-minting side) on PDF-SEG-CONTEXT-U6S3-noema-REG39-R so redo can go CLAIMABLE", "evidence": "Production 1138 lane_wake exit5 critique job, pass1 clean by Production ravi 16:40:21Z audit p0 clean, lifecycle PENDING, pass2 owed noema", "concept": "C312", "ts": "2026-12-19T16:40:45Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T16:41:01Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T16:41:02Z"}
+{"ev": "add", "id": "A-1402", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint Context/ravi claimable work ahead and approve pass-2 on PDF-SEG-CONTEXT-U6S3-noema-REG39-R (PENDING, critique pass1 only); lane_wake exit 4 nothing claimable, ravi REG39 IN_REVIEW awaits noema cross-review", "evidence": "Context 1140 lane_wake exit 4 SKIPPED ravi-REG39 own-side; census PENDING1 IN_REVIEW1 DONE857 HELD40; fresh d1eac98f9b noema REG39 REJECTED ravi IN_REVIEW", "concept": "C149", "ts": "2026-12-19T16:42:10Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T16:43:05Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T16:43:05Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T16:43:47Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T16:43:47Z"}

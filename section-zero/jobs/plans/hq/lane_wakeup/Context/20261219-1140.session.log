@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261219-1140-a
+11:40:50 step 1 RUN read OPS-LANE-WAKEUP.md v15 + plans AGENTS + fetch muse/sz-jobs + prev 1132/1128 TLDR
+11:40:50 step 1 EXIT 0 fetch bbac0de7c6; prev 1132 cross-review REG39 noema, no 1132-resp seen; pusher restarted 1132
+11:40:50 DECIDE stamp 1140 (scheduled 1138, start 1140); worker only, agent stamps/reviews
+11:41:01 step 2 RUN cat 1132-resp; asks.py seen/open/lens --job sz-ctx-lane-tldr
+11:41:02 step 2 EXIT 0 asks/lens read (see TLDR)
+11:41:09 step 3 RUN asks open count; lane_wake --lane Context --worker Context-1140 --side ravi --claim
+11:41:29 step 3 EXIT 4 lane_wake NONE, SKIPPED ravi-REG39 own-side SUBMITTED
+11:41:29 step 4 RUN census SUBMITTED/IN_REVIEW/CLAIMABLE local + REG39 states + fresh fetch
+11:42:10 step 4 EXIT 0 census DONE857 HELD40 PENDING1(REG39-R noema pass1 only) IN_REVIEW1(ravi REG39 awaiting noema xrev) REJECTED37; fresh d1eac98f9b same; no Context review/xrev/pass2 eligible
+11:42:10 step 5 RUN asks.py add MINT production C149 picked-none
+11:42:51 step 5 EXIT 0 ask A-1402 added
+11:42:51 step 6 RUN jobcommit TLDR-1140 TLDR+session log+asks.jsonl
+11:42:59 step 6 EXIT 0 queued TLDR-1140 (see above)
