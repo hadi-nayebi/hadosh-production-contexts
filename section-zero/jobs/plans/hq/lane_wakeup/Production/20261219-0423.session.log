@@ -1,0 +1,16 @@
+session_id: prod-20261219-0423-worker
+04:23:17 step 1 RUN date; ls OPS-LANE-WAKEUP.md ASK_CONTRACT.md lane_wakeup/Production
+04:23:17 step 1 EXIT 0 2026-12-19 04:23:17 EST, files present
+04:23:20 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+04:23:24 step 2 EXIT 0 fresh head dcadddefcb
+04:23:30 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+04:23:31 step 3 EXIT 0 seen ok, 193 open asks, lens allocation
+04:23:35 step 4 RUN read 20261219-0420.md previous wake
+04:23:35 step 4 EXIT 0 picked none caught up, resp-debt 4, R17+R30 owed
+04:23:40 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0423 --side ravi --run-kind production --claim
+04:23:48 step 5 EXIT 3 NONE claimable, ESCALATION resp-debt debt=4 oldest 20261218-0110
+04:23:50 step 6 RUN census job_instances + U6/U7/U8 STATUS.json + asks open count + read 0420-resp
+04:23:51 step 6 EXIT 0 production DONE267 HELD37 0 claimable, SUBMITTED only OPS-LANE-RESPOND-noema-R17, IN_REVIEW 0, U6 v16 98 U7 v17 96 U8 v13 unscored scorer running (v12 76), 0420 resp exit: none routed
+04:23:59 step 7 RUN grep lifecycle/claimed_by R17 and PDF-RAISE10-U8-noema-R30
+04:23:59 step 7 EXIT 0 R17 SUBMITTED Production-0402 unstamped, R30 DONE (xrev cleared since 0420)
+DECIDE production caught up, not a mint fault; reviews owed listed for agent, no idle claim invented

@@ -16,3 +16,6 @@ experience: minor | type: PDF-RAISE10 | build-log captions override not in targe
 - captions override in worker scratch not target_files build not rerunnable A-360 | L×I=6 (Context 0524)
 readers check globbing exit1 bound to H-PDF-READER-PIN not instance defect Context 0747 | L×I=6
 checks pass while class checklist unmet visually, panel codes and typed captions survive | L×I=6
+
+- experience: minor | type: PDF-RAISE10 | builder draws P-codes caption layer cannot strip, captions override in scratch | L×I=6 | parked: plans/job_types/_later/PDF-RAISE10.md (Production 1544)
+readers-check globbing + captions-scratch residual A-360 | L×I=6

@@ -1,0 +1,12 @@
+session_id: c378a388-ceec-44fc-96a2-eac3e7dfaa29
+04:23:44 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v15
+04:23:44 step 1 EXIT 0 fresh head dcadddefcb; type read
+04:23:47 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+04:23:53 step 2 EXIT 0 asks seen/open/lens=growth; open count in scratch
+04:23:53 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0423 --side ravi --claim
+04:24:08 step 3 EXIT 4 NONE claimable SKIPPED OPS-LANE-RESPOND-noema-R17 claim-deadline lane ran copy
+04:24:08 step 4 RUN queue census CLAIMABLE/IN_REVIEW/SUBMITTED + 0420 resp check + fresh git
+04:24:33 step 4 EXIT 0 CLAIMABLE 0 IN_REVIEW 0 SUBMITTED 1 (OPS-LANE-RESPOND-noema-R17, lane ran copy); 0420 resp present, R30 DONE; fresh head dcadddefcb
+04:24:33 DECIDE picked none exit4 is mint starvation repeat A-1069/A-1105, no duplicate ask; lens growth = no claimable growth for Context
+04:24:33 step 5 RUN write TLDR 20261219-0423.md + jobcommit TLDR-0423
+04:24:36 step 5 EXIT 0 TLDR written

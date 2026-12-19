@@ -7732,3 +7732,10 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T09:20:54Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T09:22:06Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-19T09:22:06Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T09:23:07Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T09:23:07Z"}
+{"ev": "add", "id": "A-1202", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint ravi-side TestB-claimable test work: lane_wake exit4 NONE claimable at 0422, sole candidate RESPOND-noema-R17 awaiting own-side stamp", "evidence": "TestB 0422 lane_wake exit4 NONE claimable; SKIPPED OPS-LANE-RESPOND-noema-R17 awaiting own-side side_review; resp-debt 6 oldest 20261218-1603; fresh head 295ad8eeff; repeats A-37/A-1200", "concept": "C149", "ts": "2026-12-19T09:23:31Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T09:23:33Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T09:23:33Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T09:23:47Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T09:23:47Z"}
