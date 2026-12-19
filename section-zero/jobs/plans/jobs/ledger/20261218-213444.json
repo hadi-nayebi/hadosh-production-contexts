@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "TLDR-B2132",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-2132.md",
+   "hq/lane_wakeup/TestB/20261218-2132.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 2132 wakeup picked none exit4 mint fault"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2132 wakeup picked none exit4 mint fault",
+  "enqueued_at": 1797647628.6338696
+ },
+ {
+  "job_id": "SWEEP-2134",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-2129-resp.md",
+   "hq/team_ravi/context-20261218-2132__context__2132.md",
+   "hq/team_ravi/production-20261218-2132__production__2132.md",
+   "hq/team_ravi/testb-20261218-2132__testb__2132.md"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
