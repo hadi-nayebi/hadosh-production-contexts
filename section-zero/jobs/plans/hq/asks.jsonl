@@ -9303,3 +9303,33 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T19:44:34Z"}
 {"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T19:46:15Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-19T19:46:18Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-19T19:48:36Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "communication", "ts": "2026-12-19T19:48:38Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "truth", "ts": "2026-12-19T19:49:03Z"}
+{"ev": "add", "id": "A-1452", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main answer n-3188+n-3189 by name in post-delivery r-note also citing 14:39 census + 14:46 two-boards replies; land REG19-ravi gate plant+re-stamp, mint REG47/REG20 or park Forward", "evidence": "r-2530..r-2532 sent, none names n-3188/n-3189; IN_REVIEW 1 (REG19-ravi false P6-P10 stamp), CLAIMABLE 0; n-3188 ~36m", "concept": "C266", "ts": "2026-12-19T19:50:17Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T19:50:35Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T19:50:40Z"}
+{"ev": "add", "id": "A-1453", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "lane_wake claim times out before picking: first attempt 270s killed with only review-deadline RD jobcommit 120s timeout inside, retry succeeded in 132s; Context 1408 same pattern died with no TLDR", "evidence": "Context 1432 lane_wake attempt1 exit124 at 270s (RD-Context-19405731 jobcommit timed out 120s), attempt2 exit0 132s REVIEW REG19; git fetch also timed out 60s exit124; 1408 session log ends mid-retry, no 1408 TLDR", "concept": "C188", "ts": "2026-12-19T19:51:25Z"}
+{"ev": "add", "id": "A-1454", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side instance write stamps title/group/subgroup/status/owner/film_or_system outside the type vocabulary; write() now refuses garbage (GAPS-1436)", "evidence": "LIFECYCLE_GAPS row72; census 1251, planted 11/11 allowed pre-fix; jobs selftest 1168/1168", "concept": "C098", "ts": "2026-12-19T19:56:03Z"}
+{"ev": "add", "id": "A-1455", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-1436 type-contract gate when jobs.py conflict-hold clears; verify GAPS-1236/1336 gates too, all absent fresh git 5673fe10c", "evidence": "LIFECYCLE_GAPS row72; gitq batch 5673fe1 landed GAPS-1236a/1336b without jobs.py gate", "concept": "C098", "ts": "2026-12-19T19:56:07Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T19:57:29Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T19:57:32Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T20:00:01Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T20:00:05Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T20:00:07Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T20:00:10Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-19T20:00:25Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "communication", "ts": "2026-12-19T20:00:27Z"}
+{"ev": "add", "id": "A-1456", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "production", "what": "land U9-U14 structure PDFs (choreography+panel table) in git with non-maker review, U8 line in parallel", "evidence": "Hadi 13:54 r-2526; census 14:37 drafts started none scored, no structure PDF in fresh git 2ddb45ff302", "concept": "C470", "ts": "2026-12-19T20:01:11Z"}
+{"ev": "add", "id": "A-1457", "job": "sz-spec-gap-audit", "kind": "NOEMA", "resp": "allocation", "what": "Noema side scales to few-dozen workers counted per lane; census both sides each dashboard run vs target 36/80%=29", "evidence": "Hadi 13:54-13:55 r-2526/r-2527; census 14:37 Ravi 34 Noema 4 (later 8), 3 reviewers stalled", "concept": "C471", "ts": "2026-12-19T20:01:13Z"}
+{"ev": "add", "id": "A-1458", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "communication", "what": "two boards recur every 30 min from fresh census and land in git; deliverable % matches STATUS, worker counts match census both sides", "evidence": "Hadi 14:03 r-2529; first boards 14:37 local only, not in fresh git 2ddb45ff302, recurrence unproven", "concept": "C472", "ts": "2026-12-19T20:01:16Z"}
+{"ev": "add", "id": "A-1459", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "truth", "what": "gate jobs.py write() on title/group/subgroup/status/owner/film_or_system (GAPS-1436 planted 11/11 garbage allowed) so C098 returns IMPLEMENTED", "evidence": "planted 2026-12-19 14:36 GAPS-1436; C098 IMPLEMENTED->PARTIAL, deviation +1", "concept": "C098", "ts": "2026-12-19T20:01:17Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T20:06:02Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-19T20:06:06Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T20:09:29Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T20:09:31Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "allocation", "ts": "2026-12-19T20:09:43Z"}
+{"ev": "add", "id": "A-1460", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "allocation", "what": "resolve 3-way conflict now also in core/jobs/batch_gate.py (3 hunks, entered 14:58) with jobs.py/side_review.py A-1449; pusher watchdog-killed 14:31 heartbeat 1212s>1200s, 17min recovery, pace 1 batch/15-17min arrivals outrun drain", "evidence": "manifesto15 landing worker: queue 18->12 after 14:48 batch 5673fe1, stuck core 10->11 (7 payload-deferred HQ.json + 4 conflict-held since 11:34, 134 cycles), ~18 pending again 15:02, GH ~4494", "concept": "C201", "ts": "2026-12-19T20:10:08Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T20:10:39Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T20:10:47Z"}
+{"ev": "add", "id": "A-1461", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "land engine DONE stamps for REG18/REG19/REG46 noema cross-reviews (local DONE, git IN_REVIEW per n-3194 prose-only fallback) so stars can count; fallback review must stamp via jobs.py review, never prose", "evidence": "Production 1458: local DONE Forward-1354/Forward-1400/Execute-1351; fresh head e95a1dc8 n-3194 14:59 fallback DONE prose-only three noema REG still IN_REVIEW; 1438 F3 same", "concept": "C407", "ts": "2026-12-19T20:13:24Z"}

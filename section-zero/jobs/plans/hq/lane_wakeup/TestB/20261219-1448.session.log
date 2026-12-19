@@ -1,0 +1,16 @@
+session_id: 23721661-f1dd-44c7-b0ad-e8695ebc2a95
+14:48:29 step 1 RUN date; ls OPS-LANE-WAKEUP.md lane_wake.py; mkdir lane/scratch
+14:48:29 step 1 EXIT 0 stamp 20261219-1448, files present
+14:48:40 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md (v15)
+14:48:40 step 2 EXIT 0 read type; uuidgen missing, used python uuid
+14:48:50 step 3 RUN ls -t plans/hq/lane_wakeup/TestB | head; python uuid
+14:48:50 step 3 EXIT 0 previous 1430 pair present; session id minted
+14:50:14 step 4 RUN git fetch repo muse/sz-jobs; asks seen/open/lens; lane_wake --lane TestB --worker TestB-1448 --side ravi --claim
+14:54:37 step 4 EXIT 4 fetch ok head 5673fe10; asks seen/open 315/lens allocation; lane_wake exit4 NONE claimable, SKIPPED PDF-SEG-DRAFT-U6S3-ravi-REG19 own-side IN_REVIEW; resp-debt 10
+14:54:37 step 5 RUN instance lifecycle scan; asks open wc
+14:54:37 step 5 EXIT 0 open asks 315; picker authoritative none
+14:54:37 step 6 RUN git status (polish not a repo)
+14:54:37 step 6 EXIT 128 not a git repository, expected; landing via jobcommit
+14:54:37 DECIDE picked none exit4; A-37 repeated mint ask, no new rewording
+14:54:37 step 7 RUN write TLDR 20261219-1448.md; jobcommit TLDR-B1448
+14:55:23 step 7 EXIT 0 jobcommit TLDR-B1448 queued (see stdout)

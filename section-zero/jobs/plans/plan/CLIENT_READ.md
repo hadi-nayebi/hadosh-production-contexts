@@ -84,3 +84,6 @@ Ravi read: two verdicts (U6/U7 done) and one fix (U8 choreography is the camera 
 
 ## Hadi 2026-12-19 13:54–13:55 — start U9, structure for U9–U14, dozens of workers at ~80%
 Ravi read: U8 improving does not gate later units' structure; every remaining unit gets choreography + panel table + structure PDF now, images after. Capacity is counted per lane (PDF build/review, assets, JSON/video build, review both sides) and must reach a few dozen workers at ~80%, Ravi supervising both sides. My role: supervisor allocating lanes, not builder. Noema read: owed (r-2526/r-2527). Issues flagged: structure built before U8 final pixels risks seam rework at U9 opening; counts must be workers actually running, not launched.
+
+## Hadi 2026-12-19 14:03 — dashboard = two boards every 30 min
+Ravi read: monitoring must show deliverables and capacity together, not one blended board: DELIVERABLES (U1–U14 rows, nested PDF/assets/JSON % + workers per layer, Ravi vs Noema, whole-video %) and WORKERS (by type, what each is on, capacity vs target 36 / 80% = 29), fresh worker census each run. My role: supervisor reading both boards and reallocating, not builder. Noema read: owed (r-2529). Issues flagged: counts must be fresh census, never launched-worker claims; a stale board is a bug fixed at source, not a status. Added manifesto 15:00 (gap found by consolidation worker).

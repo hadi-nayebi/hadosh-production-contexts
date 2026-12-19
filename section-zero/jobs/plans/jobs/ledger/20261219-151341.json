@@ -1,0 +1,130 @@
+[
+ {
+  "job_id": "TLDR-1431",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1430-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1430-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1430 blocked",
+  "enqueued_at": 1797709752.5125096
+ },
+ {
+  "job_id": "TLDR-B1448",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1448.md",
+   "hq/lane_wakeup/TestB/20261219-1448.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1448 wakeup picked none exit4",
+  "enqueued_at": 1797710123.1986623
+ },
+ {
+  "job_id": "TLDR-1449",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1448-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1448-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1448 accept",
+  "enqueued_at": 1797710241.0887847
+ },
+ {
+  "job_id": "TLDR-1432c",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1432-resp.md",
+   "hq/lane_wakeup/Context/20261219-1432-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-1432.md",
+   "hq/lane_wakeup/Context/20261219-1432.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 64,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 1432 resp REG19 IN_REVIEW",
+  "enqueued_at": 1797710257.3973212
+ },
+ {
+  "job_id": "GAPS-1436b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2534.lock",
+   "hq/inbox_ravi/r-2534.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C098 type-contract mark gate row72 (jobs.py held, conflict-hold) selftest 1168/1168",
+  "enqueued_at": 1797710368.8092055
+ },
+ {
+  "job_id": "SPEC-1501a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 324",
+  "enqueued_at": 1797710570.3095365
+ },
+ {
+  "job_id": "SWEEP-1513",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/lane_wakeup/Production/20261219-1438-resp.md",
+   "hq/lane_wakeup/Production/20261219-1438.md",
+   "hq/team_ravi/context-20261219-1508__context__1508.md",
+   "hq/team_ravi/production-20261219-1458__production__1458.md",
+   "hq/team_ravi/testb-20261219-1457__testb__1457.md",
+   "plan/CLIENT_READ.md",
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 107,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]
