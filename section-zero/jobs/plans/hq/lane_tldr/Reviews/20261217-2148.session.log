@@ -1,0 +1,9 @@
+session_id: reviews-2148-7c077101
+sync.py exit 0 head 7c077101ddb8156e40d04719b42a910af31458b6 todo 60 fetched 60 quota core 4667 graphql 4917
+DECIDE batcher rule: local only, no remote write; cross-review fallback means no claim/seal route used
+lane_wake.py --lane Reviews --worker Reviews-2148 --side noema --claim exit 0 REVIEW PDF-SEG-DRAFT-U4S1-ravi-CAL2
+fetch.py exit 0 draft/briefs/submit 10 files; context_pack+segments fetched exit 0
+run_checks.py verbatim: panel_beat_map 0, balloons_effects_briefs 2 (apostrophe quoting defect), balloons_verbatim 0, brief_files 0, hq_note 0; jq segment alone exit 0
+sample P1-P4+readouts 0/5 wrong vs context_pack/transcript
+BLOCKED full sync set not local 6589/16531 named; resp-debt 6 oldest 20261216-2248
+SKIP picker kill-3 local files excluded from manifest; no mint, no stamp (responder stamps)

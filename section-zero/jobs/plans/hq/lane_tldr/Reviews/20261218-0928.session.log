@@ -1,0 +1,11 @@
+session_id: reviews-0928-7020bc5c
+RUN sync.py exit 0 head 7020bc5c75420bb88d500a748a78a3c72f42016f rate core 4951 graphql 4950 todo 10 fetched 10 exact sync files present syncset 7088/17578 named
+RUN lane_wake.py --lane Reviews --worker Reviews-0928 --side noema --claim exit 0 CLAIMED PDF-LEGIBILITY-U6-noema-R46 kill_at 14:54:08Z resp-debt debt=5 oldest 20261216-2248 kill-scan KILLED PDF-PANEL-IMAGE-U7S2P3-noema-REG1
+RUN targeted fetch record+4 pages.json exit 0 (5 files, quota ok)
+RUN sha256sum/pdffonts/pdfinfo exit 0 pdf 10ad5e30 sole PatrickHand-Regular 4 pages 595.44pt wide
+RUN pdftoppm -scale-to-x 400 exit 0 renders 1-4 read cold captions legible
+DECIDE caption_px 8.06 text-operators 12pt method as U10 R49, 10/10 pass V43
+RUN jobs.py run-checks exit 0 6/6 green
+RUN jobs.py seal exit 0 SUBMITTED own 4.5 ENG-COMMIT QUEUED local only
+BLOCKED remote write owner=main-batcher (batcher rule, no lane push)
+SKIP mint, side:ravi, own-production, stamp

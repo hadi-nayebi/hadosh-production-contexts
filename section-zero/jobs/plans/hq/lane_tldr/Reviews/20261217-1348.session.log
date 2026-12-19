@@ -1,0 +1,10 @@
+session_id: reviews-1348-455c52de
+RUN sync fresh head 455c52de49656467940d31649783cbb8cd9c5110 diff-first 679 fetched exit 0
+RUN lane_wake --lane Reviews --worker Reviews-1348 --side noema --claim exit 0 CLAIMED PDF-LEGIBILITY-U14-noema-R13
+DECIDE resp-debt debt=4 escalation-only v12, pick not blocked
+SKIP side:ravi candidates; own-side SUBMITTED U10-noema-R15 cross-review other side
+BLOCKED remote claim-commit/seal-commit forbidden by batcher rule owner=main-batcher, prepared locally queued TLDR-1348
+RUN pdftoppm 400px renders 1-4 exit 0; text-operators min 12pt caption_px 8.06
+RUN deliverable checks verbatim 6/6 exit 0
+RUN jobs.py seal --no-commit exit 0 SUBMITTED own 8.2
+DECIDE verdict pass 10/10 fail_count 0

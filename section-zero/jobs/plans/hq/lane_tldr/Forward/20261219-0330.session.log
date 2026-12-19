@@ -1,0 +1,7 @@
+session_id: fwd0330-20261219-picked-none-parked
+RUN check.py fresh head 1d55d0dd1984 quota 4621/5000 tree 56527 not truncated exit 0
+RUN compare d12bf2a6413f...1d55d0dd1984 ahead 4 files 53 instance changes 8 (WAKEUP/RESPOND R15-R18 both sides) exit 0
+RUN fetch OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml 4 noema R15-R18 instances n-3078 Forward-0324 exit 0
+DECIDE picked none: noema R15-R18 PENDING lane Execute/Context awaiting Ravi pass-2, ravi copies CLAIMABLE side:ravi never pick, zero Forward CLAIMABLE
+DECIDE queued TLDR-0330 local only per batcher rule, owner=main-batcher
+SKIP lane_wake.py execution (synced-repo execution-risk; diff+front-matter census same decision)

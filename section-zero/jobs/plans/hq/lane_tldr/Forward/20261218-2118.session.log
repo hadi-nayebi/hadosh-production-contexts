@@ -1,0 +1,11 @@
+session_id: fwd2118-20261218-reg13r-attempt2
+sync.py exit 0 head 311c0fe9b09b quota 4823 census 1150 1 CLAIMABLE REG13-R attempt2
+fetch2.py exit 0 changed 4 vs 2115 (n-3034 reactivate attempt2)
+lane_wake Forward-2118 --claim exit 4 CLAIM REFUSED local style pdf missing; fetch3.py exit 0 fetched unit-12.pdf+brief+prompt+draft shas match
+lane_wake --claim exit 0 CLAIMED kill 2026-12-19T02:40:52Z injected skill/style/standards
+gh_batch claim exit 0 commit 4909c9e19300 (pickup-fix claim route)
+media.image_gen exit 0 plate 1920x1080 grid-floor strike prompt; viewed on-brief
+deliverable checks 5/5 exit 0 seam 0.062 inset 0.167 lettering 0 provenance shas match
+jobs.py seal --by Forward-2118 exit 0 SUBMITTED
+DECIDE seal SUBMITTED; WAKEUP pair queued TLDR-2118 for main batcher
+SKIP resp-debt closure (agent/main layer)

@@ -1,0 +1,10 @@
+session_id: worker-execute-20261218-1641-751b0d03
+RUN read skill multi_agent_video_studio + prior Execute 1619/1628 BLOCKED drafts exit 0
+RUN fast_sync targeted set head 3d041250a9ebc1e8d42d0bde09b3ab14b7e4b08a todo_changed 2694 exit 0; sync-set five files present; OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16 Execute=builder
+RUN lane_wake --lane Execute --worker Execute-1641 --side noema --claim exit 0 CLAIMED PDF-SEG-CONTEXT-U11S4-noema-REG18-R kill 2026-12-18T22:06:07Z resp-debt 20 escalation-only
+BLOCKED gh_batch.py claim landing exit 1 GitHub 403 API rate limit exceeded; hard stop, no further GitHub calls this wake
+RUN verified transcript B096.1-B097.3 + segments S4 P9/P10(consolidation)/P11 + standards T1/V5/V41 + cited paths/blob pins in tree.json exit 0
+RUN wrote context_pack.md + submit.md; pdf_checks context exit 1 cite-root unprovisioned only (no other errors); purpose grep exit 0; container note PASS exit 0
+RUN jobs.py seal --by Execute-1641 exit 0 lifecycle SUBMITTED own 3.8 min, ENG-COMMIT QUEUED locally
+DECIDE seal locally, queue landing for main/responder after quota returns with remote lifecycle recheck (claim never landed remotely, collision check required)
+SKIP any further GitHub call (403 hard stop), resp-debt closure (after seal, responder)

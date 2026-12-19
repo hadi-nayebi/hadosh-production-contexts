@@ -1,0 +1,13 @@
+session_id: exec0455-e1bf0fed190c4d52
+RUN sync.py fresh head 2c9bb587b910 fetch 434 changed-files-only exit 0
+RUN fetch lane_wakeup/Execute 20261217-04xx pair files 36 exit 0
+DECIDE fresh types OPS-LANE-WAKEUP v15 / RESPOND v15 / TLDR v12 over body v10/v9; report lane_wakeup/Execute
+RUN lane_wake.py --lane Execute --worker Execute-0455 --side noema --claim exit 0 CLAIMED OPS-LANE-WAKEUP-noema-R3 kill 2026-12-17T10:22:42+00:00
+DECIDE resp-debt debt=9 escalation-only v12, pick proceeded; side:ravi skipped
+RUN source pin check 4/4 tree sha = pin exit 0
+RUN read previous 0449 WAKEUP+resp, R1/R2 instances, picker HISTORY exit 0
+SKIP cross-review fallback ASSEMBLE ravi x3 standards STANDARDS.json absent in sync
+RUN write TEST + stamp report exit 0
+RUN jobs.py seal OPS-LANE-WAKEUP-noema-R3 exit 0 SUBMITTED own 2.0 ENG-seal-10044244 queued
+RUN deliverable checks verbatim 1 tldr exit 0; 2 instance exit 0
+DECIDE commit queued TLDR-0455 via jobcommit, agent verifies landed at head

@@ -1,0 +1,11 @@
+session_id: learning-0847-worker-a026b19c
+RUN sync.py targeted diff-first fetch 11 exit 0 head a026b19ced9deb59aa32524c3840ca6143a1e843 quota 4816/5000
+RUN ghost deletion local picker pool 142/1244 deleted exit 0 remaining 1102
+RUN lane_wake.py --lane Learning --worker Learning-0847 --side noema --claim exit 0 CLAIMED PDF-LEGIBILITY-U6-noema-R46 kill 2026-12-18T14:22:03Z
+RUN gh_batch claim exit 0 commit 2944602978a009e2908877dd8ad59866918ee414
+RUN fetch source PDF+record exit 0 sha256 10ad5e30 verified pdffonts PatrickHand-Regular only
+RUN pdftoppm render 400px 4 pages exit 0 renders read; pdftohtml caption font 12pt caption_px 8.06 normalised 21.77 vs V43 9
+RUN jobs.py seal exit 0 SUBMITTED Own-Minutes 5.8 ENG-seal-14075112 queued
+BLOCKED seal binary landing: gh_batch UnicodeDecodeError on render PNGs, checklist 404 at head d4a2bee4, owner main-batcher/pusher
+DECIDE pass 10/10 fail_count 0; DECIDE ghost deletion before pick; DECIDE queued TLDR-0847 local prep
+SKIP mint (lanes never mint), SKIP audio/inbox/team/HQ (worker layer)

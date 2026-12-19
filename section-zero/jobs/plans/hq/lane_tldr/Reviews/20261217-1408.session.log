@@ -1,0 +1,12 @@
+session_id: reviews-1408-6c4e45df
+RUN sync fresh head 6c4e45df17b3769456c4262bae3fcf52cf8d2bd8 diff-first 317 fetched exit 0
+RUN lane_wake --lane Reviews --worker Reviews-1408 --side noema --claim exit 0 CLAIMED PDF-LEGIBILITY-U14-noema-R13
+DECIDE resp-debt debt=5 escalation-only v12, pick not blocked
+DECIDE duplicate claim vs unlanded 1348 seal; re-verify independently, seal with lifecycle flip
+SKIP side:ravi candidates; own-production review; minting
+BLOCKED remote claim-commit/seal-commit forbidden by batcher rule owner=main-batcher, prepared locally queued TLDR-1408
+RUN sha256/pdffonts/pdfinfo/Tf-sizes sample-5 exit 0 min 12pt caption_px 8.06
+RUN pdftoppm 400px renders 1-4 exit 0
+RUN deliverable checks verbatim 6/6 exit 0
+RUN jobs.py seal --no-commit exit 0 SUBMITTED own 7.5 lifecycle SUBMITTED claimed_by Reviews-1408
+DECIDE verdict pass 10/10 fail_count 0

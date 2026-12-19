@@ -1,0 +1,13 @@
+session_id: reviews-2108-1d759f40
+RUN sync.py exit 0 head 1d759f401839a722ba63a46fbf723eb766703b4e fetched 70 rate core remaining 4674
+RUN lane_wake.py --lane Reviews --worker Reviews-2108 --side noema --claim exit 0 REVIEW PDF-SEG-CONTEXT-U12S7-ravi-REG15 resp-debt debt=6
+DECIDE cross-review only, do not claim/stamp per picker WORKER line
+RUN fetch2.py exit 0 pack+submit+partner pack+submit
+RUN grep B102 transcript exit 0 lines 26-29 verbatim match
+RUN fetch3.py exit 0 cite commit 200 segments.json oid 1d02cb89
+RUN pdf_checks context verbatim exit 1 cite root unprovisioned only
+RUN container_checks note exit 0 PASS; Purpose grep =1 exit 0
+RUN cites.py exit 0 all 3 cite blobs resolve, oids = source pins
+DECIDE sample 0/5 wrong, recommend verdict yes to responder
+BLOCKED pdf_checks local git root unprovisioned, API substitution named
+SKIP remote push/card per batcher rule; SKIP stamping (responder)

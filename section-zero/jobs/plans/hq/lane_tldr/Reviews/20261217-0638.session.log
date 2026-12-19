@@ -1,0 +1,19 @@
+session_id: reviews-0638-5987a5b6
+RUN sync.py seed reviews-20261217-0608 fetch 49/192 head 5987a5b6 exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 OPS-LANE-WAKEUP v15 lanes.noema.yaml Reviews=reviewer
+RUN read previous landed 20261217-0548 WAKEUP+resp; 0608 queued not landed named
+RUN SZ_HEAD_SHA=5987a5b6 lane_wake --lane Reviews --worker Reviews-0638 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-U7S4P11-noema-REG3
+DECIDE resp-debt debt=1 oldest 20261216-2248 escalation-only, pick proceeds v12
+SKIP OPS-LANE-RESPOND-noema-R5 own-side SUBMITTED cross-review owed
+SKIP OPS-LANE-WAKEUP-noema-R4 own-side SUBMITTED cross-review owed
+SKIP PDF-PANEL-IMAGE-U7S4P10-noema-REG3 own-side SUBMITTED cross-review owed
+RUN read instructions file + HISTORY 6 files
+RUN verify source blob shas draft/brief/prompt/STANDARDS exit 0
+RUN media.image_gen prompt verbatim 1920x1080 attempt 1 exit 0
+RUN convert webp to P11-plate.png, copy P11.png byte-for-byte, blank P11-mask.png exit 0
+DECIDE viewed plate: patrol+searchlight, sport sailboat, cargo transport, arrows converge, earlier clusters behind, no text, one scene
+RUN write provenance + submit.md exit 0
+RUN jobs.py run-checks --live exit 1 hq_note result line missing
+DECIDE add result: line, rerun checks exit 0 CHECKS GREEN 5/5 seam 0.383 inset 0.339
+RUN jobs.py seal exit 0 ENG-seal-12064561 queued 5 files SUBMITTED own 7.5
+RUN write WAKEUP 20261217-0638 + session log, queue TLDR-0638 with instance+mask

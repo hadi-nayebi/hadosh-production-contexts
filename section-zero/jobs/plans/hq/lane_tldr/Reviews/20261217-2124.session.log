@@ -1,0 +1,8 @@
+session_id: reviews-2124-96dbb3a5
+sync.py exit 0 head 96dbb3a5c54bddcb8ee4db2984d2c31372710db1 fetched 61 quota-remaining 4929
+DECIDE batcher rule: local prepare only, no remote write/card
+lane_wake.py --lane Reviews --worker Reviews-2124 --side noema --claim exit 0 REVIEW OPS-LANE-WAKEUP-ravi-R7
+BLOCKED full sync set 6562/16452 local, exact files present, named in findings
+SKIP picker kill-4 local mutations excluded from manifest, hash-verified local!=head
+deliverable checks verbatim 2/2 exit 0; pins 4/4 head-oid equal; bound lines once each; F1-F5 in actions
+DECIDE recommend yes, submitted stamp one-minute rounding non-blocking

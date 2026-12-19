@@ -1,0 +1,10 @@
+session_id: Reviews-1958
+sync.py exit 0 head 388e5f0e88fb86e5ed403a4f2c31bb927b6cea2b rate 4712 fetch 28
+lane_wake Reviews claim exit 4 (STYLE_PAIRS missing local) -> targeted fetch -> exit 4 (unit-05-APPROVED-v7.pdf) -> fetch -> exit 4 (unit-06-storyboard-v4.pdf) -> fetch -> exit 0 CLAIMED PDF-PANEL-IMAGE-U6S1P2-noema-REG14 kill 2026-12-19T01:21:18Z
+DECIDE fetch declared examples from fresh tree rather than BLOCKED: files exist remotely, gap was local sync set
+brief/prompt/draft targeted fetch, pins 4/4 exact
+media.image_gen attempt 1 f0ba10ec, viewed plate, crop 1920x1088->1920x1080, plate=image sha 5781ca96
+checks 5/5 exit 0 seam 0.167 inset 0.250 lettering 0
+jobs.py seal --no-commit exit 0 SUBMITTED own 2.3
+SKIP push: batcher rule, prepared locally for main
+BLOCKED none

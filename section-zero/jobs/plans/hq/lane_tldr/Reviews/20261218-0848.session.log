@@ -1,0 +1,12 @@
+session_id: reviews-0848-9e371cda
+RUN sync.py exit 0 head 9e371cda8a2dd81ff2ae1907e5f9ed196f217f3b rate core remaining 4837 fetch 30 files exact sync files present full set 7046/17488 named
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Reviews=reviewer previous WAKEUP 20261217-2353 resp missing
+RUN SZ_HEAD_SHA exported lane_wake.py --lane Reviews --worker Reviews-0848 --side noema --claim exit 0 CLAIMED PDF-LEGIBILITY-U7-noema-R45 kill 2026-12-18T14:16:21Z resp-debt debt=5 oldest 20261216-2248 escalation-only claim-commit queued CLAIM-Reviews-0848
+RUN fetch 6 source files at head-tree shas exit 0 all pins match instance source shas; sha256 PDF 7753d78e matches record; pdfinfo 4 pages A4; pdffonts PatrickHand-Regular only
+RUN pdftoppm -png -scale-to-x 400 exit 0 render-1..4.png; read renders pages 2-4 cold 12 panels legible dark-on-white
+RUN pdftotext -bbox measure exit 0 content word height 16.248pt uniform = 12pt, caption_px 8.06 at 400 normalised 21.77 vs min 9
+DECIDE verdict pass fail_count 0 all 12 panels V43; raised-PDF wording differs from pages.json lettering, legibility unaffected, flagged for responder
+RUN jobs.py run-checks --live PDF-LEGIBILITY-U7-noema-R45 exit 0 6/6 CHECKS GREEN
+RUN jobs.py seal --by Reviews-0848 exit 0 SUBMITTED own 6.5 ENG-COMMIT QUEUED ENG-seal-14025439
+DECIDE batcher rule prepare locally only commit queued TLDR-0848 owner=main-batcher remote write no push no card
+SKIP remote push/readback (batcher rule supersedes)

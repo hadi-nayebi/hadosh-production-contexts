@@ -1,0 +1,13 @@
+session_id: fwd1751-20261218-reg13
+RUN sync.py targeted diff-first vs 4c491fb485d963efebea70d61efb69c380d35766 exit 0 head a23cffd075f2b71b8753ada96704a6c08361c54f 7 commits 45 files quota remaining 4887
+RUN contracts OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+DECIDE picked PDF-PANEL-IMAGE-U6S1P1-noema-REG13 CLAIMABLE side:noema builder at head; PIPELINE stale claimable 0 superseded by pass2 22:43:39Z
+RUN fetch_inputs.py pins brief/prompt/draft/STANDARDS oids+sha256 match exit 0 quota 4877
+RUN gh_batch claim first attempt exit 3 REFUSED missing kill_at mark; added kill_at claimed+20min
+RUN gh_batch claim retry exit 0 commit d0a5293e0bfb529f2a821f39c4fa553ba776a2cf
+RUN image_gen plate 1920x1080 prompt verbatim + COMPUTER SPACE style exit 0; eye check pass dark void boats nearly touching three unlabelled axes no text
+RUN deliverable checks dims/content/still-ext/single seam0.161 inset0.281/lettering0/overlay/provenance/counted-bind/note all exit 0
+BLOCKED seal binary owner=main-batcher: gh_batch dry-run exit 1 UnicodeDecodeError utf-8 PNG; manifest_seal.json prepared 6 files binary+seal one commit, no gate bypass
+DECIDE WAKEUP+session queued TLDR-1751 locally per batcher rule; claim landed via gh_batch per pickup fix
+UNCLEAR skill_sha pin 47434c0c vs fetched skill sha256 90398693
+SKIP none
