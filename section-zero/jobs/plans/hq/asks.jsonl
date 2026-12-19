@@ -8031,3 +8031,4 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T11:05:33Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T11:05:33Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T11:05:38Z"}
+{"ev": "add", "id": "A-1253", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Delete+remint flawed REG21 pair (input_space S5 on S2, flagged in REG23 pass2) and refill TestB reservoir: after REG23 claim CLAIMABLE 0, PENDING 3 (REG21 ravi/noema, REG19 noema), REG13/REG22 IN_REVIEW blocked on other-side stamps/side_review", "evidence": "TestB 0604 claimed REG23 ravi, scan CLAIMABLE 0 PENDING 3 IN_REVIEW 4 SUBMITTED 0 pre-seal, resp-debt 6 oldest 20261218-1603, fresh head 023312279f8a, repeats A-37/A-1249", "concept": "C149", "ts": "2026-12-19T11:06:23Z"}

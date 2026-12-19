@@ -1,0 +1,22 @@
+session_id: prod-worker-20261219-0605-a1
+06:05:32 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_done
+06:05:33 step 1 EXIT 0
+06:05:33 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+06:05:33 step 2 EXIT 0
+06:05:33 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+06:05:33 step 3 EXIT 0
+06:05:33 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+06:05:33 step 4 EXIT 0
+06:05:33 step 5 RUN bash -c cat plans/hq/lane_wakeup/Production/20261219-0602.md; echo ===RESP===; cat plans/hq/lane_wakeup/Production/20261219-0602-resp.md
+06:05:33 step 5 EXIT 0
+06:05:42 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0605 --side ravi --run-kind production --claim
+06:05:47 step 6 EXIT 3 lane_wake
+06:05:53 step 7 RUN python3 census production+in_review+resp_debt
+06:05:53 step 7 EXIT 0 census
+06:05:57 step 8 RUN ls U8 v21 status
+06:05:57 step 8 EXIT 0 u8_ls
+06:06:05 step 9 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr | wc -l
+06:06:05 step 9 EXIT 0 asks_count
+06:06:05 DECIDE picked none exit3, production caught up DONE267/HELD37/0 claimable, xrev+resp-debt owed to PART B, no MINT ask
+06:06:20 step 10 RUN python3 plans/context/jobcommit.py TLDR-P0605 wakeup --files plans/hq/lane_wakeup/Production/20261219-0605.md plans/hq/lane_wakeup/Production/20261219-0605.session.log plans/hq/asks.jsonl --author ravi
+06:06:21 step 10 EXIT 0 jobcommit
