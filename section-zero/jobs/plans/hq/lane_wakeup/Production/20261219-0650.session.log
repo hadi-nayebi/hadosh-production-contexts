@@ -1,0 +1,11 @@
+session_id: prod-worker-20261219-0650-2047
+06:50:37 step 1 RUN git fetch muse/sz-jobs (repo) + read OPS-LANE-WAKEUP v15 + asks seen/open/lens
+06:50:37 step 1 EXIT 128 fetch shallow.lock exists, FETCH_HEAD 0b901d001b readable; asks open huge (see scratch) lens=communication
+06:50:39 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0650 --side ravi --run-kind production --claim
+06:50:46 step 2 EXIT 4 kill-scan undecided PDF-SEG-CONTEXT-U13S5-noema-REG26: side=noema scanner side=ravi past kill_at 2026-12-19T11:42:05+00:00 — owner side kills its own (r-1294) [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Prod
+06:50:53 step 3 RUN census production/test SUBMITTED IN_REVIEW CLAIMABLE + resp-debt list + lens communication check
+06:51:02 step 3 EXIT 0 production DONE267 HELD37 REJECTED5 INVALIDATED11 CANCELLED5 total325 0 CLAIMABLE/SUBMITTED production; SUBMITTED test noema 1, IN_REVIEW ravi REG15 1 awaiting Noema xrev; exit:none 124/127 resps today
+06:51:02 DECIDE picked none exit4 is caught-up not mint fault: production 0 claimable, only noema-side test skips; no MINT ask, capacity to graduation
+06:51:11 step 4 RUN write TLDR 20261219-0650.md MINIMAL picked none
+06:51:11 step 4 EXIT 0 TLDR written, bound lines once
+06:51:16 step 5 RUN python3 plans/context/jobcommit.py TLDR-P0650 "Production wakeup 0650 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-0650.md plans/hq/lane_wakeup/Production/20261219-0650.session.log --author ravi

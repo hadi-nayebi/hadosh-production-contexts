@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261219-0650-0685
+06:50:32 step 1 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+06:50:33 step 1 EXIT 0 seen 
+06:50:33 step 2 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+06:50:33 step 2 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+06:50:33 step 3 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+06:50:33 step 3 EXIT 0 growth 
+06:50:37 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0650 --side ravi --claim
+06:50:44 step 4 EXIT 4 kill-scan undecided PDF-SEG-CONTEXT-U13S5-noema-REG26: side=noema scanner side=ravi past kill_at 2026-12-19T11:42:05+00:00 — owner side kills its own (r-1294) [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED PDF-SEG-CONTEXT-U11S
+06:50:47 step 5 RUN grep -h ^lifecycle: plans/job_instances/*.md | sort | uniq -c; grep -l '^lifecycle: \(CLAIMABLE\|SUBMITTED\|IN_REVIEW\|CLAIMED\)' plans/job_instances/*.md
+06:50:47 step 5 EXIT 0 census recorded
+06:50:54 step 6 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C149 --what Mint Context/ravi claimable work lane starved 0650 --evidence lane_wake exit4
+06:50:54 step 6 EXIT 0 A-1275 
+06:50:54 DECIDE picked none exit4, no ravi claimable/review owed; mint fault, agent to confirm
+06:51:11 step 7 RUN grep -cE '^(picked|stamps|checks|commit|findings|session|history_read|actions|worker_session):' plans/hq/lane_wakeup/Context/20261219-0650.md
+06:51:11 step 7 EXIT 0 bound lines present once each expected 9
+06:51:15 step 8 RUN python3 plans/context/jobcommit.py TLDR-0650 Context-0650 picked-none exit4 mint-starved --files plans/hq/lane_wakeup/Context/20261219-0650.md plans/hq/lane_wakeup/Context/20261219-0650.session.log plans/hq/asks.jsonl --author ravi
+06:51:19 step 8 EXIT 0 queued TLDR-0650
