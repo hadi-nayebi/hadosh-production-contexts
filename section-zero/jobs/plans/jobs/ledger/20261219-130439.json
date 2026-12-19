@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-B1301",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1301.md",
+   "hq/lane_wakeup/TestB/20261219-1301.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1301 wakeup picked none exit4",
+  "enqueued_at": 1797703431.7599444
+ },
+ {
+  "job_id": "MANIFESTO-1303",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/asks.jsonl",
+   "hq/team_ravi/manifesto-20261219-1303__manifesto__1303.md",
+   "jobs/ctx/MANIFESTO-1303.md",
+   "manifesto/20261219-13.md"
+  ],
+  "deletes": [],
+  "lines_added": 99,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Manifesto 13:00 streams + time ledger + asks A-1427/A-1428",
+  "enqueued_at": 1797703449.1849778
+ },
+ {
+  "job_id": "SWEEP-1304",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1259-resp.md",
+   "hq/team_ravi/production-20261219-1301__production__1301.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

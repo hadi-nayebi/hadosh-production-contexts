@@ -1,0 +1,24 @@
+session_id: testb-worker-20261219-1301-877bd6d8
+13:02:20 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+13:02:24 step 1 EXIT 128
+13:02:24 step 2 RUN git -C /home/hatch/workspace/section-zero/repo rev-parse FETCH_HEAD
+13:02:24 step 2 EXIT 0
+13:02:24 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+13:02:24 step 3 EXIT 0
+13:02:24 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb1301-open.txt
+13:02:24 step 4 EXIT 0 lines=314
+13:02:25 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+13:02:25 step 5 EXIT 0
+13:02:32 step 6 RUN ls -l ~/workspace/section-zero/repo/.git/shallow.lock; ps aux | grep -E 'git.*fetch|branchsync|pusher' | grep -v grep | head
+13:02:32 step 6 EXIT 0 lock check
+13:02:44 step 7 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs (retry after shallow.lock)
+13:02:48 step 7 EXIT 0
+13:02:48 step 8 RUN git -C ~/workspace/section-zero/repo rev-parse FETCH_HEAD
+13:02:48 step 8 EXIT 0
+13:02:52 step 9 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1301 --side ravi --claim
+13:02:58 step 9 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+13:03:07 step 10 RUN for id in PDF-SEG-CONTEXT-U7S5-noema-REG44 PDF-SEG-CONTEXT-U6S4-ravi-REG40 PDF-SEG-CONTEXT-U7S3-ravi-REG42 PDF-SEG-CONTEXT-U7S4-noema-REG43 PDF-SEG-CONTEXT-U7S5-ravi-REG44; do echo ==$id; grep -E '^(lifecycle|claimed_by|claimed_at|done_at|type_id|type_version):' plans/job_instances/$id.md | head -6; done; grep -n 'PENDING->CLAIMABLE' plans/job_instances/PDF-SEG-CONTEXT-U7S5-noema-REG44.md | tail -2; date -u '+now %Y-%m-%dT%H:%M:%SZ'
+13:03:07 step 10 EXIT 0 lifecycles verified
+13:03:37 DECIDE picked none: exit4, 0 eligible TestB test/review/pass2; noema REG44 CLAIMABLE 17:46:41Z 17m old inside 30m claim deadline fallback 18:16:41Z; ravi REG40/REG42/REG44 IN_REVIEW noema cross-review; noema REG43 SUBMITTED awaiting own-side stamp; repeated asks A-37/A-70 reprinted, not re-added
+13:03:46 step 11 RUN python3 plans/context/jobcommit.py TLDR-B1301 'TestB 1301 wakeup picked none exit4' --files plans/hq/lane_wakeup/TestB/20261219-1301.md plans/hq/lane_wakeup/TestB/20261219-1301.session.log plans/hq/asks.jsonl --author ravi
+13:03:51 step 11 EXIT 0 queued TLDR-B1301
