@@ -1,0 +1,23 @@
+session_id: sz-testb-20261219-1430-worker-a1
+14:32:15 step 1 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+14:32:17 step 1 EXIT 0 seen 
+14:32:17 step 2 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+14:32:21 step 2 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+14:32:22 step 3 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+14:32:24 step 3 EXIT 0 communication 
+14:32:24 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1430 --side ravi --claim
+14:37:09 step 4 EXIT 0 REVIEW-DEADLINE apply failed (review refused: sample-5 type PDF-SEG-CONTEXT (PDF-SEG-CONTEXT-U8S3-noema-REG46) review evidence missing wrong-count (0/5 or 1/5) + cite/blob/sha reference — a sample-5
+14:39:31 DECIDE cross-review fallback REG46 noema; worker does not stamp, responder stamps with sample-5 evidence
+14:39:31 step 5 RUN python3 plans/core/jobs/pdf_checks.py context plans/job_instances/PDF-SEG-CONTEXT-U8S3-noema-REG46/context_pack.md --unit unit-08 --segment S3 --segment-index 3 --prev-segment S2 --standards-ids T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44 V45 --root .
+14:43:54 step 5 EXIT 0 PASS 
+14:43:55 step 6 RUN bash -c test "$(grep -c "^- Purpose: " plans/job_instances/PDF-SEG-CONTEXT-U8S3-noema-REG46/context_pack.md)" = 1 && echo purpose_count_1
+14:43:55 step 6 EXIT 0 purpose_count_1 
+14:43:55 step 7 RUN python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-SEG-CONTEXT-U8S3-noema-REG46.files/submit.md --instance PDF-SEG-CONTEXT-U8S3-noema-REG46 --keys result
+14:43:56 step 7 EXIT 0 note: PASS 
+14:43:56 step 8 RUN bash -c grep -n "B080\|B082.1\|B082.2\|man to woman\|boat to boats\|Boat to boats" plans/context/units/unit-08/TRANSCRIPT_LOCKED.md | head -30; echo ---SEG---; python3 -c "import json; d=json.load(open(\"plans/job_instances/PDF-SEGMENT-U8-ravi-REG13/segments.json\")); print(json.dumps(d,indent=1)[:4000])"
+14:43:57 step 8 EXIT 0 4:Hadi 02:10: v9 'not bad'; only the 'surface has local maps' line is not useful — replace/adjust it, then this is the final version. v10 changes only B080: 'Some neighborhoods up here, we can already read.' (gives 'In one…' its anteced
+14:43:57 step 9 RUN bash -c diff -u plans/job_instances/PDF-SEG-CONTEXT-U8S3-ravi-REG46/context_pack.md plans/job_instances/PDF-SEG-CONTEXT-U8S3-noema-REG46/context_pack.md || true
+14:43:58 step 9 EXIT 0 --- plans/job_instances/PDF-SEG-CONTEXT-U8S3-ravi-REG46/context_pack.md	2026-12-19 14:00:08.502620980 -0500 +++ plans/job_instances/PDF-SEG-CONTEXT-U8S3-noema-REG46/context_pack.md	2026-12-19 14:26:28.689525907 -0500 @@ -2,19 +2,19 @@  segm
+14:45:53 step 10 RUN write TLDR plans/hq/lane_wakeup/TestB/20261219-1430.md
+14:45:53 step 10 EXIT 0 TLDR written
+14:45:53 step 11 RUN python3 plans/context/jobcommit.py TLDR-B1430 TestB-1430-cross-review-REG46 --files plans/hq/lane_wakeup/TestB/20261219-1430.md plans/hq/lane_wakeup/TestB/20261219-1430.session.log --author ravi

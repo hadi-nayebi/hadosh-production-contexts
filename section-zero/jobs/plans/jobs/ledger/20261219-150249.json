@@ -1,0 +1,82 @@
+[
+ {
+  "job_id": "GAPS-1236a",
+  "author": "ravi",
+  "files": [
+   "plan/GLOSSARY.md",
+   "plan/LIFECYCLE_GAPS.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 641,
+  "lines_removed": 588,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C059/C110 pause/count mark gate row70",
+  "enqueued_at": 1797702199.22685
+ },
+ {
+  "job_id": "GAPS-1336b",
+  "author": "ravi",
+  "files": [
+   "plan/GLOSSARY.md",
+   "plan/LIFECYCLE_GAPS.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C112/C191/C110 write() refuses garbage redo/attempt trail marks; row71; selftest 1154/1154",
+  "enqueued_at": 1797706194.6925793
+ },
+ {
+  "job_id": "TLDR-B1430",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1430.md",
+   "hq/lane_wakeup/TestB/20261219-1430.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1430 cross-review REG46",
+  "enqueued_at": 1797709576.5188756
+ },
+ {
+  "job_id": "SWEEP-1502",
+  "author": "ravi",
+  "files": [
+   "context/compartments/unit-04.json",
+   "context/video_build/seals/U4-fix-O8.md",
+   "hq/inbox_ravi/r-2533.md",
+   "hq/team_ravi/context-20261219-1454__context__1454.md",
+   "hq/team_ravi/liaison-20261219-1450-2__liaison__1450.md",
+   "hq/team_ravi/liaison-20261219-1450__liaison__1450.md",
+   "hq/team_ravi/testb-20261219-1448__testb__1448.md",
+   "plan/WORKFLOW_SPEC.md"
+  ],
+  "deletes": [],
+  "lines_added": 625,
+  "lines_removed": 44,
+  "beat_bytes": {
+   "U4-fix-O8.md": [
+    0,
+    8057
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

@@ -626,3 +626,17 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "I want the dashboard to be updated accordingly" 13:31 (r-2521)
   - where: sz-dashboard cron + render
   - prove: `dashboard render shows PDF line (U6/U7 accepted, U8 v22) and video-build line (U1-U7 beats) matching STATUS at render time`
+
+## U9-U14 STRUCTURE NOW + FEW DOZEN WORKERS + TWO BOARDS (2026-12-19 13:54-14:03)
+- **R-134** Start U9 now and every unit U9-U14 gets at least its structure built (choreography + panel table + structure PDF, images later), even before U8 finishes
+  - Hadi: "Start number nine at least it's structure all of the units they must have the at least the structure, even not the images. They must have their structure built up already" 13:54 (r-2526)
+  - where: unit-09..unit-14 structure builders + reviewers; structure PDFs in git
+  - prove: `each U9-U14 has landed choreography + panel table + structure PDF with non-maker review; U8 line continues in parallel`
+- **R-135** A few dozen workers at ~80% capacity, counted per lane (PDF build, PDF review, assets, JSON/video build, review on Ravi and Noema sides), Ravi supervising both sides
+  - Hadi: "tell me how many workers are working on how many different lanes of jobs. I want this to be at 80% capacity" 13:54 (r-2526); "at least a few dozen workers to be working at the same time. And you supervising them both" 13:55 (r-2527)
+  - where: worker census each dashboard run; both leads report counts by type
+  - prove: `fresh census per lane both sides at/above 80% of target 36 (29), stalled/zero lanes flagged and refilled same wake`
+- **R-136** Dashboard = two boards every 30 min: DELIVERABLES (U1-U14, nested PDF/assets/JSON % + workers per layer, Ravi vs Noema, whole-video %) and WORKERS (by type, what each is on, capacity vs target 36 / 80% = 29), fresh worker census each run
+  - Hadi: "one is compartmentalized by workers and what they are doing on working on and one is compartmentalized by the deliverables... how Much of the deliverables are complete given their nested structure" 14:03 (r-2529)
+  - where: sz-dashboard-30min cron + renders; census capture step
+  - prove: `both boards render every 30 min from a fresh census, deliverable % matches STATUS/scores, worker counts match running census both sides`

@@ -26,6 +26,26 @@
      "kind": "background",
      "path": "plans/context/units/unit-04-APPROVED-v7.pdf",
      "sha256": "f9f8d28dd1d788b00c9641c1e940ccb118d544d31b97c6a2aadde23155c18044"
+    },
+    "camera-shutter": {
+     "kind": "sfx",
+     "path": "system/scenes/assets/audio/sfx/camera-shutter.wav",
+     "sha256": "fda7927e4c50b47c0ef3a500c7bcb40034687333980f4c6a7a6e37d7ccfa5aff"
+    },
+    "screen-dot": {
+     "kind": "image",
+     "path": "system/scenes/assets/unit-04/screen-dot.png",
+     "sha256": "4dd870ac9743a326865c68fc4e50b2e237eb37175abd37443b2aaae4789e58e7"
+    },
+    "bracket-three-names": {
+     "kind": "image",
+     "path": "system/scenes/assets/unit-04/bracket-three-names.png",
+     "sha256": "51518a035fed05d01ecd4db9ed145f96c9e66162fb29987cc4e1e09439ee49dc"
+    },
+    "trial-3": {
+     "kind": "image",
+     "path": "system/scenes/assets/unit-04/trial-3.png",
+     "sha256": "07fbb0b4f721377af1039efa9487f6464c9af89df6a67b06d82587988b010bd7"
     }
    },
    "carry_in": [
@@ -171,6 +191,50 @@
      },
      "why": "long hold, no pulse on mark/stays put; ring fades late",
      "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P6",
+     "exit": {
+      "kind": "fade"
+     }
+    },
+    {
+     "id": "arrow-flower-13ray",
+     "role": "element",
+     "time": [
+      [
+       "@B040",
+       0.0
+      ],
+      [
+       "@B042",
+       2.664834
+      ]
+     ],
+     "entry": {
+      "kind": "carry"
+     },
+     "why": "13-ray flower held B040-B042: photographed, searched, then pair focus; fixed camera",
+     "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P8-P10",
+     "exit": {
+      "kind": "carry"
+     }
+    },
+    {
+     "id": "keepsake-card",
+     "role": "element",
+     "time": [
+      [
+       "@B040",
+       0.95
+      ],
+      [
+       "@B042",
+       0.8
+      ]
+     ],
+     "entry": {
+      "kind": "pop"
+     },
+     "why": "keepsake snapshot card: fills frame at flash, settles lower right, held through search, leaves first in B042 focus ease",
+     "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P8-P10",
      "exit": {
       "kind": "fade"
      }
@@ -325,13 +389,31 @@
      },
      "layers": [
       {
+       "id": "floating-speed-grid",
+       "role": "environment",
+       "time": [
+        0.25,
+        {
+         "voice_end": true,
+         "off": -0.20275
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "floating teal-blue wireframe grid hangs high over tray as reference speed level; vertical speed axis at tray centre",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
        "id": "speedboat-above",
        "role": "element",
        "time": [
         0.25,
         {
-         "take": "B037",
-         "edge": "end",
+         "voice_end": true,
          "off": -0.20275
         }
        ],
@@ -350,8 +432,7 @@
        "time": [
         0.25,
         {
-         "take": "B037",
-         "edge": "end",
+         "voice_end": true,
          "off": -0.20275
         }
        ],
@@ -365,13 +446,50 @@
        }
       },
       {
+       "id": "guide-lines-to-axis",
+       "role": "element",
+       "time": [
+        0.25,
+        {
+         "voice_end": true,
+         "off": -0.20275
+        }
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "thin guide lines tie speedboat above and houseboat below to the vertical speed axis",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3-P4",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "readout-623",
+       "role": "element",
+       "time": [
+        0.25,
+        {
+         "voice_end": true,
+         "off": -0.20275
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "cream readout [6, 2, 3] with speedboat above grid (houseboat below, no readout change)",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P3",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
        "id": "speed-label",
        "role": "element",
        "time": [
         0.25,
         {
-         "take": "B037",
-         "edge": "end",
+         "voice_end": true,
          "off": -0.20275
         }
        ],
@@ -560,6 +678,44 @@
      },
      "layers": [
       {
+       "id": "b038-houseboat-wait",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.199867
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "houseboat waits mid-air at axis while speedboat rises and holds (unit node houseboat-wait carries through pause to 8.64)",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P5-P6",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "b038-drop-line-foot-ring",
+       "role": "element",
+       "time": [
+        0.25,
+        {
+         "voice_end": true,
+         "off": 0.199867
+        }
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "dashed orange drop line from risen speedboat to small orange foot ring on tray floor, its mark; ring stays exactly put, fades late (unit node drop-line-foot-ring carries through pause to 8.64)",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P5-P6",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
        "id": "speedboat-rise",
        "role": "motion",
        "time": [
@@ -576,6 +732,25 @@
         "word": "B038.w01",
         "kind": "TARGET"
        },
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "b038-still-hold",
+       "role": "motion",
+       "time": [
+        1.89,
+        {
+         "voice_end": true,
+         "off": 0.199867
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "long hold: speedboat high, foot ring unmoved, no pulse on mark/stays put; stillness is proof size/history unchanged (unit node still-hold carries through pause to 8.65)",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P6",
        "exit": {
         "kind": "fade"
        }
@@ -716,6 +891,22 @@
      },
      "layers": [
       {
+       "id": "boats-grid-clear",
+       "role": "motion",
+       "time": [
+        0.0,
+        0.25
+       ],
+       "entry": {
+        "kind": "fade"
+       },
+       "why": "boats and floating grid clear away before flower grows; camera fixed",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P7",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
        "id": "arrow-flower-twelve",
        "role": "motion",
        "time": [
@@ -808,9 +999,10 @@
      {
       "id": "sfx-shutter-b040",
       "asset": "camera-shutter",
-      "at": 0.5243,
+      "at": 0.94,
       "gain": 0.47,
-      "why": "B040 second photograph: the one sound effect Hadi kept (2026-12-10 21:35); from old unit-04 audio_runs"
+      "why": "camera shutter first click 10 ms before flash peak on 'picture'-0.12 (B040.w04); sole SFX, Hadi kept 2026-12-10 21:35",
+      "src": "plans/context/B040.md + plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P8"
      }
     ],
     "visual": {
@@ -834,22 +1026,76 @@
      },
      "layers": [
       {
-       "id": "snapshot-flash",
-       "role": "motion",
+       "id": "b040-arrow-flower-13ray",
+       "role": "element",
        "time": [
-        0.25,
-        2.97
+        0.0,
+        {
+         "voice_end": true,
+         "off": 1.222083
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "13-ray flower held, fixed camera; thirteenth cutter plate arrives on its pole beside houseboat plate, all cream plates whole (tag placement itself row 30025, not duplicated)",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P8",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "b040-keepsake-card",
+       "role": "element",
+       "time": [
+        0.95,
+        {
+         "voice_end": true,
+         "off": 1.222083
+        }
        ],
        "entry": {
         "kind": "pop"
        },
-       "why": "flash on picture, cream-bordered snapshot fills frame then shrinks lower-right keepsake card",
+       "why": "cream-bordered snapshot of the 13-ray map fills frame at flash, shrinks toward lower right (mid-shrink at panel moment) and settles as small keepsake card beside tray; second photo computer rebuilds in Unit 5",
        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P8",
-       "pulse": {
-        "at": 0.25,
-        "word": "B040.w03",
-        "kind": "TARGET"
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "snapshot-flash",
+       "role": "motion",
+       "time": [
+        0.95,
+        1.33
+       ],
+       "entry": {
+        "kind": "pop"
        },
+       "why": "camera flash on 'picture' minus 0.12 s with shutter; flash itself is the picture cue, no separate picture pulse",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P8",
+       "exit": {
+        "kind": "fade"
+       },
+       "pulse": {
+        "at": 0.95,
+        "word": "B040.w04",
+        "kind": "flash-shutter"
+       }
+      },
+      {
+       "id": "snapshot-shrink",
+       "role": "motion",
+       "time": [
+        1.07,
+        2.3
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "snapshot shrinks/slides to lower-right keepsake card (slide age 0.12-1.35 s after flash), then holds settled",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P8",
        "exit": {
         "kind": "fade"
        }
@@ -954,16 +1200,57 @@
      },
      "layers": [
       {
-       "id": "search-hold",
-       "role": "motion",
+       "id": "b041-arrow-flower-13ray",
+       "role": "element",
        "time": [
         0.0,
-        2.44
+        {
+         "voice_end": true,
+         "off": 0.32102
+        }
        ],
        "entry": {
         "kind": "carry"
        },
-       "why": "everything holds, deliberate silent pause after question",
+       "why": "13-ray flower held still, fixed camera, all plates cream and equal; nothing points the answer out yet",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P9",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "b041-keepsake-card",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.32102
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "keepsake card held at lower right through the search",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P9",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "search-hold",
+       "role": "motion",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.32102
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "everything holds while question is asked, then deliberate silent pause to beat end leaves room for viewer to search the arrows themselves",
        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P9",
        "exit": {
         "kind": "fade"
@@ -1057,16 +1344,54 @@
      },
      "layers": [
       {
-       "id": "keepsake-leave",
-       "role": "motion",
+       "id": "b042-arrow-flower-13ray",
+       "role": "element",
+       "time": [
+        0.0,
+        {
+         "voice_end": true,
+         "off": 0.478209
+        }
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "flower held under focus ease; houseboat and cutter rays turn dark green with light-green active plates, pair state holds to beat end into B043 (tag placement row 30025)",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "b042-keepsake-card-leave",
+       "role": "element",
        "time": [
         0.0,
         0.8
        ],
        "entry": {
-        "kind": "fade"
+        "kind": "carry"
        },
-       "why": "keepsake card leaves first in focus ease",
+       "why": "keepsake card leaves first in the focus ease, before the pair is named",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10",
+       "exit": {
+        "kind": "fade"
+       }
+      },
+      {
+       "id": "dim-eleven",
+       "role": "motion",
+       "time": [
+        0.3,
+        {
+         "voice_end": true,
+         "off": 0.478209
+        }
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "other eleven rays and plates dim in one focus ease after the question",
        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10",
        "exit": {
         "kind": "fade"
@@ -1077,36 +1402,63 @@
        "role": "motion",
        "time": [
         0.3,
-        2.05
+        {
+         "voice_end": true,
+         "off": 0.478209
+        }
        ],
        "entry": {
         "kind": "draw"
        },
-       "why": "houseboat and cutter rays dark green, light-green active plates TARGET row 30025",
+       "why": "houseboat and cutter rays dark green, light-green active plates; selected pair stays lit to beat end",
        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10",
        "exit": {
         "kind": "fade"
        }
       },
       {
-       "id": "tip-rings",
+       "id": "tip-ring-houseboat",
        "role": "motion",
        "time": [
-        0.8,
-        2.06
+        0.76,
+        1.1
        ],
        "entry": {
         "kind": "pop"
        },
-       "why": "ring pulses at each tip as name spoken, houseboat then cutter",
+       "why": "ring pulses at houseboat arrow tip as its name is spoken",
        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10",
-       "pulse": {
-        "at": 0.8,
-        "word": "B042.w03",
-        "kind": "TARGET"
-       },
        "exit": {
         "kind": "fade"
+       },
+       "pulse": {
+        "at": 0.76,
+        "word": "B042.w04",
+        "kind": "tip-ring"
+       }
+      },
+      {
+       "id": "tip-ring-cutter",
+       "role": "motion",
+       "time": [
+        2.02,
+        {
+         "voice_end": true,
+         "off": 0.478209
+        }
+       ],
+       "entry": {
+        "kind": "pop"
+       },
+       "why": "ring pulses at cutter arrow tip as its name is spoken, ear and eye land together",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P10",
+       "exit": {
+        "kind": "fade"
+       },
+       "pulse": {
+        "at": 2.02,
+        "word": "B042.w07",
+        "kind": "tip-ring"
        }
       }
      ]
@@ -1814,7 +2166,7 @@
        "id": "fourth-slot",
        "role": "element",
        "time": [
-        2.2,
+        3.4,
         3.71
        ],
        "entry": {
@@ -1823,13 +2175,14 @@
        "why": "bracket [ size, history, speed, ? ] orange question mark on fourth number",
        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P16",
        "pulse": {
-        "at": 2.2,
-        "word": "B046.w11",
+        "at": 3.4,
+        "word": "B046.w12",
         "kind": "TARGET"
        },
        "exit": {
         "kind": "fade"
-       }
+       },
+       "fix": "FIX-V1 (Noema D97 V1, VIDEO BUILD W1 2026-12-19): pulse at + time[0] 2.2 -> 3.4, anchor w11 -> w12 (cue \"fourth\"); was 0.94 s early vs w11 onset 3.14 in this table. NOTE: this word table was measured on take sha ceda13f7..., the film plays B046_ravi.wav sha 3870ffa7... (3.354 s), where \"fourth\" starts at 2.60 s (ASR + energy, W1); the rendered B046 beat container lands the ? at 2.60."
       },
       {
        "id": "three-axes-corner",
@@ -1990,7 +2343,7 @@
      },
      "choreography": {
       "idea": "no direction left",
-      "move": "same camera/layout, bracket back to three names, one right-angle mark at corner, three faint dashed trial lines from corner lying on tray floor, every candidate falling back into room, none perpendicular to all three",
+      "move": "same camera/layout, bracket back to three names shifted left so closing ']' clears the houseboat, one right-angle mark at corner, three faint dashed trial lines from corner lying on tray floor with trial-3 tip above the subtitle band, every candidate falling back into room, none perpendicular to all three",
       "why": "trial directions all fall back into room",
       "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P17 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md no direction left"
      },
@@ -2012,6 +2365,45 @@
        }
       },
       {
+       "id": "bracket-three-names",
+       "role": "element",
+       "time": [
+        0.0,
+        6.11
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "bracket back to '[ size, history, speed ]' held all beat, box [196,546,354,46] on 1280x720 (shifted left 96 from legacy [292,546,354,46]); right edge 550 clears the held houseboat left edge 568 by 18 px, closing ']' fully visible, not occluded (REVIEW-11191 caveat fixed, approved P17)",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P17",
+       "exit": {
+        "kind": "fade"
+       },
+       "asset": "bracket-three-names",
+       "box": [
+        196,
+        546,
+        354,
+        46
+       ],
+       "text": "[ size, history, speed ]",
+       "geometry": {
+        "master": [
+         1280,
+         720
+        ],
+        "box": [
+         196,
+         546,
+         354,
+         46
+        ],
+        "right_edge": 550,
+        "houseboat_left_edge": 568,
+        "clearance_px": 18
+       }
+      },
+      {
        "id": "trial-lines",
        "role": "motion",
        "time": [
@@ -2021,10 +2413,39 @@
        "entry": {
         "kind": "draw"
        },
-       "why": "three faint dashed orange trial lines on tray floor back-right/front-left/front-right, none new; fade on perpendicular PROPOSED not panel",
+       "why": "three faint dashed orange trial lines on tray floor back-right/front-left/front-right, none new; trial-3 from corner (800,645) shortened to tip (688,612), 16 px above the subtitle band top y=628 on 1280x720 (legacy tip (648,708) was under the subtitle, REVIEW-11191 caveat fixed, approved P17); fade on perpendicular PROPOSED not panel",
        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P17",
        "exit": {
         "kind": "fade"
+       },
+       "asset": "trial-3",
+       "box": [
+        688,
+        612,
+        112,
+        33
+       ],
+       "geometry": {
+        "master": [
+         1280,
+         720
+        ],
+        "trial_3_from": [
+         800,
+         645
+        ],
+        "trial_3_tip": [
+         688,
+         612
+        ],
+        "subtitle_band_top": 628,
+        "tip_above_band_px": 16,
+        "box": [
+         688,
+         612,
+         112,
+         33
+        ]
        }
       }
      ]
@@ -2135,12 +2556,16 @@
        {
         "at": 0.0,
         "pose": "leave tray, track right along table, push into screen"
+       },
+       {
+        "at": 3.91,
+        "pose": "screen fills frame, pale dot centred and legible, push continues into B049 without cut or reset"
        }
       ]
      },
      "choreography": {
       "idea": "step inside the computer",
-      "move": "camera leaves tray and arrow flower, travels along table to small retro computer with one tiny pale dot on dark screen, pushes in until screen fills frame",
+      "move": "camera leaves tray and arrow flower, travels along table to small retro computer with one pale dot on dark screen (dot #F7F0D8 on #101418, 16.2:1, >=28 px master / 9.0 px at 412 px phone width, growing with the push), pushes in until screen fills frame, continuous into B049",
       "why": "room has no direction left; hinge to Unit 5",
       "src": "plans/context/units/unit-04/VISUAL_NARRATION_v7.md P18 + plans/context/units/unit-04/CHOREOGRAPHY_INTENT.md hinge out"
      },
@@ -2155,10 +2580,52 @@
        "entry": {
         "kind": "carry"
        },
-       "why": "small cream retro computer, dark screen one tiny pale dot",
+       "why": "small cream retro computer, dark screen #101418 with one pale dot #F7F0D8 (screen-dot layer, 16.2:1)",
        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P18",
        "exit": {
         "kind": "fade"
+       }
+      },
+      {
+       "id": "screen-dot",
+       "role": "element",
+       "time": [
+        0.25,
+        3.91
+       ],
+       "entry": {
+        "kind": "carry"
+       },
+       "why": "one pale dot centred on the dark screen at screen-fill: rendered by node b048-dot in system/scenes/section-zero/b046-050.json (path box [916,376,12,12], spline scale end 5.2 after row 58398 dot-64496; this unit layer is the design record, the stretch node is what the player draws). Measured player frame 09800 (2026-12-14): dot 54x56 px master, 17x18 px at 412 px width, centre (662,362) master, rgb(216,216,194) on black = 14.5:1 contrast; single dot (b048-screen-void opacity 1.0 overshoots frame, plate artwork dot covered, no rectangle edge at screen-fill). Prior claim box [615,335,50,50]=50px/16.1px was wrong: rendered dot was 23px master / 7px at 412.",
+       "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P18 + plans/shared/FEEL_AND_PACING.md legibility floor",
+       "exit": {
+        "kind": "carry"
+       },
+       "asset": "screen-dot",
+       "box": [
+        636,
+        335,
+        54,
+        56
+       ],
+       "geometry": {
+        "shape": "disc",
+        "centre_master_px": [
+         662,
+         362
+        ],
+        "diameter_master_px": 54,
+        "diameter_phone_412px": 17,
+        "fill": "#F7F0D8",
+        "screen_fill": "#101418",
+        "contrast_ratio": 14.5,
+        "contrast_floor": 4.5,
+        "master": [
+         1280,
+         720
+        ],
+        "rendered_node": "b046-050.json nodes.film b048-dot scale end 5.2",
+        "measured_frame": "09800 player frame, work/58398/dot64496-out/fixed/09800.png + 09800-412.png"
        }
       },
       {
@@ -2171,7 +2638,7 @@
        "entry": {
         "kind": "draw"
        },
-       "why": "push in until screen fills frame, Unit 5 opens on same move",
+       "why": "push in until screen fills frame, dot growing with the screen and staying centred/legible (>=50 px master at 334.01 s), move continuous into B049 with no cut, reset or dimming; Unit 5 opens on same move",
        "src": "plans/context/units/unit-04/APPROVED.md + plans/context/units/unit-04/VISUAL_NARRATION_v7.md P18",
        "pulse": {
         "at": 0.25,
@@ -2179,7 +2646,7 @@
         "kind": "TARGET"
        },
        "exit": {
-        "kind": "fade"
+        "kind": "carry"
        }
       }
      ]
