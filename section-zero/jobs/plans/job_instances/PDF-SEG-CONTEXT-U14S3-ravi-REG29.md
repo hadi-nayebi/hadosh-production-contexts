@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U14S3-ravi-REG29
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG29 (graduated PDF-SEG-CONTEXT re-tested at the current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-14 S3 (panels P6,P7,P8; beats B107 | B107.1 | B107.2) from DONE PDF-SEGMENT-U14-ravi-PROD; earlier SEG-CONTEXT rounds on unit-14 are U14S2 REG4 and U14S4 REG15, never S3. Aspect: bridge segment (index
@@ -160,6 +160,7 @@ history:
 - 2026-12-19T13:17:28+00:00 CLAIMED->RUNNING
 - 2026-12-19T13:17:28+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U14S3-ravi-REG29/context_pack.md
 - 2026-12-19T13:19:23+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-19T13:27:55+00:00 IN_REVIEW->DONE cross-review yes by noema-antistall0823
 maker_run: Production-0814
 kill_at: '2026-12-19T13:35:08+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U14S3-ravi-REG29/context_pack.md
@@ -172,6 +173,12 @@ side_reviews:
 - by: Production-agent
   verdict: 'yes'
   at: '2026-12-19T13:19:23+00:00'
+review:
+  by: noema-antistall0823
+  verdict: 'yes'
+  evidence: '0823 cross-review head c1816934: header unit-14/S3/index3, carry_in unit-14/S2 exact, standards T1-T4+V1-V44, exactly one Purpose claim (birth of transformers to road toward ChatGPT, changed vs stayed same), panels P6/P7/P8 beats B107/B107.1/B107.2, balloons verbatim in locked transcript, 2017 paper card once sliding timeline toward ChatGPT, unlabelled markers, Chapter One/subscribe lead-out excluded, all claims cited, maker Production-0814 != reviewer, 0/5 sampled wrong'
+  at: '2026-12-19T13:27:55+00:00'
+reviewed_at: '2026-12-19T13:27:55+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

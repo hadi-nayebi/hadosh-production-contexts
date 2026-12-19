@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S1-noema-REG30
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG30 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-11
   S1 (panels P1,P2,P3; beats B095 | B095.1 | B095.2) from DONE PDF-SEGMENT-U11-ravi-PROD; earlier SEG-CONTEXT rounds on unit-11 are S2 REG19, S3 REG9, S4 REG18, S5 REG16, S6 REG17, never S1 (only ravi PROD).
@@ -156,6 +156,16 @@ history:
 - 2026-12-19T13:17:43+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0813
 - 2026-12-19T13:19:56+00:00 CLAIMABLE->CLAIMED Forward-0818
 - 2026-12-19T13:20:36+00:00 CLAIMED->SUBMITTED Forward-0818
+- 2026-12-19T13:27:55+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0823
+side_review:
+  by: noema-antistall0823
+  verdict: 'yes'
+  evidence: '0823 side-review head c1816934: header unit-11/S1/index1 exact, standards line equals minted T1-T4+V1-V37 set, carry_in none, exactly one Purpose claim (pull back to whole token space, pieces and whole words adding into one new direction toward boat), 10/10 claim lines cited, panels P1/P2/P3 beats B095/B095.1/B095.2 exact vs segments S1 no consolidations, balloons B095.1/B095.2 verbatim in locked transcript, P1 silent zoom-out, direction never road, dictionary/equation S2 material excluded, submit instance+result present, maker Forward-0818 != reviewer, 0/5 sampled wrong'
+  at: '2026-12-19T13:27:55+00:00'
+side_reviews:
+- by: noema-antistall0823
+  verdict: 'yes'
+  at: '2026-12-19T13:27:55+00:00'
 maker_run: fwd0818-20261219-reg30
 ---
 # PDF-SEG-CONTEXT — Segment context pack

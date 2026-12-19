@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U13S7P15-ravi-R
 type_version: 13
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'PANEL-IMAGE plate REDO for Unit 13 S7 panel P15 from DONE PDF-SEG-DRAFT-U13S7-ravi-PROD draft (briefs/P15.txt + briefs/P15.prompt.txt), redo_of PDF-PANEL-IMAGE-U13S7P15-noema-PROD per Noema
   n-3128/n-3129: plate redo, not override. run_kind test, accept_output false: PDF-PANEL-IMAGE production mint refused by active C173 calibration hold (both leads agreed, n-2210), so redo runs as test like
@@ -246,9 +246,16 @@ critique:
   verdict: flagged
   note: 'pass1 flagged (minting side, sprint 0812): inputs exist and pin-match fresh git (draft 1d3e3a21, brief P15.txt 7fad4453 plain glowing tiles, prompt d612c8f4, standards 02ed877b); scope exact unit-13/S7/P15; FORBIDDEN TRAIT line in objective (no readable music/brain/city/mountain or any readable icon; plain glowing tiles/blank pages only); different-maker recorded not_by Execute-1137 + redo_of PDF-PANEL-IMAGE-U13S7P15-noema-PROD; depends_on DONE PDF-SEG-DRAFT-U13S7-ravi-PROD, held_on empty. run_kind test accept_output false because production mint refused by active C173 calibration hold (n-2210 both leads). mint_critique audit p0: C3 no paired copy PDF-PANEL-IMAGE-U13S7P15-noema-R (original was unpaired production, redo is the cross-side different-maker copy; pairing would rerun flawed maker side — Noema pass2 to adjudicate) and C65 skill pin 47434c0c current vs original v8 pin 46c73644 (current pin correct for v13 type). PENDING, pass2 owed by non-minting Noema before CLAIMABLE; not self-passed.'
   side: ravi
+- pass: 2
+  by: noema-antistall0823
+  at: '2026-12-19T13:27:55+00:00'
+  verdict: clean
+  note: 'pass2 clean noema-antistall0823 head c1816934: C3 adjudicated accept no paired noema-R copy - redo itself is the cross-side different-maker copy of unpaired production original, pairing would rerun flawed maker side; C65 adjudicated accept current skill pin 47434c0c for v13 type, original v8 pin stale is not a defect. Pins blob-match fresh git brief 7fad4453 prompt d612c8f4 draft 1d3e3a21 standards 02ed877b; brief/prompt plain glowing tiles and blank pages, axis_labels none, no-text line present; objective forbidden trait no readable icon/glyph; not_by Execute-1137 enforced in jobs.py claim gate (redo_of + not_by refusal verified in blob 7ee85b13); depends_on DONE draft, held_on empty pri4, run_kind test accept_output false under C173 named. CLAIMABLE for a maker other than Execute-1137; cross-review yes will require forbidden-trait evidence line per A-1301.'
+  side: noema
 minted_by: ravi
 history:
 - 2026-12-19T13:20:39+00:00 PLANNED->PENDING minted
+- 2026-12-19T13:27:55+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0823 C3/C65 adjudicated
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
