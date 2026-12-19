@@ -1,0 +1,12 @@
+session_id: prod-worker-20261219-0414-c7e1
+04:14:17 step 1 RUN asks seen/open/lens --job sz-prod-lane-tldr
+04:14:17 step 1 EXIT 0 seen; open 193 lines; lens production
+04:14:30 step 2 RUN read OPS-LANE-WAKEUP v15 + previous 0411 wake/resp
+04:14:30 step 2 EXIT 0 previous picked none caught up resp-debt4 exit:none
+04:14:40 step 3 RUN git fetch muse/sz-jobs; lane_wake --lane Production --worker Production-0414 --side ravi --run-kind production --claim
+04:14:52 step 3 EXIT 3 fresh head d9095a000f; NONE claimable; ESCALATION resp-debt debt=4 oldest 20261218-0110
+04:14:51 step 4 RUN production census + SUBMITTED scan + U6/U7/U8 STATUS
+04:14:51 step 4 EXIT 0 DONE267 HELD37 0 claimable; SUBMITTED R17+U8-R30; U6 v16 98 U7 v17 96 U8 v12 76 v13 rendering
+DECIDE picked none caught up, not mint fault; reviews owed listed for PART B; no new ask (A-949/A-707/A-1007 cover)
+04:15:00 step 5 RUN write TLDR 0414 + jobcommit TLDR-P0414
+04:15:10 step 5 EXIT 0 jobcommit queued/landed as printed above
