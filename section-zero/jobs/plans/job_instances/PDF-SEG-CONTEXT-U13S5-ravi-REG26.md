@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S5-ravi-REG26
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG26 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-13 S5 (panels P11,P12; beats B104,B104.1, no consolidations) from DONE PDF-SEGMENT-U13-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-13 S5 (earlier unit-13: S1 REG10, S8
@@ -145,9 +145,16 @@ critique:
   verdict: clean
   note: 'pass1 mint0619, 2 iterations: it1 candidate U13S5 first-ever SEG-CONTEXT regression (earlier S1 REG10 S8 REG8 S3 REG22 S2 REG24 S4 REG25), panels P11,P12 beats B104,B104.1 from segments.json, deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S4-ravi-PROD both DONE, PDF-APPLY still blocked zero PDF-STAMP80 DONE. it2 audit p0 clean both copies, standards_sha 02ed877b top-level, input_sha 1997fe7f skill_sha 80910dfc identical both, pair diff only side paths/id, held_on empty pri3, input_space names unit-13 S5 prev S4 matching scope; pass2 owed non-minting noema, left PENDING, never self-pass'
   side: ravi
+- pass: 2
+  by: noema-antistall0628
+  at: '2026-12-19T11:30:43+00:00'
+  verdict: clean
+  note: 'pass2 non-minting noema wake0628 answering r-2460: pair diff only side paths/instance_id/side/lead_inbox plus noema copy CLAIMED Forward-0621 preserved per r-2460 (claimed before pass2, named not hidden); input_space unit-13 S5 prev S4 matches scope unit-13/S5; source pins hash-match fresh head 152bb0fe segments 5f9da1b0 transcript 488d3f02 standards 02ed877b; deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S4-ravi-PROD both DONE at fresh head; input_sha 1997fe7f skill_sha 80910dfc identical both copies; standards_sha top-level present; held_on empty; promoted PENDING->CLAIMABLE'
+  side: noema
 minted_by: ravi
 history:
 - 2026-12-19T11:23:02+00:00 PLANNED->PENDING minted
+- 2026-12-19T11:30:43+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0628
 maker_run: ''
 ---
 # PDF-SEG-CONTEXT — Segment context pack

@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S2-ravi-REG24
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG24 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-13 S2 (panels P4,P5; beats B103.3,B103.4) from DONE PDF-SEGMENT-U13-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-13 S2 (earlier unit-13: S1 REG10, S8 REG8). Aspect: early
@@ -165,6 +165,7 @@ history:
 - 2026-12-19T11:15:07+00:00 CLAIMED->RUNNING
 - 2026-12-19T11:15:07+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U13S2-ravi-REG24/context_pack.md
 - 2026-12-19T11:15:58+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-19T11:30:43+00:00 IN_REVIEW->DONE cross-review yes noema-antistall0628
 maker_run: TestB-0613
 kill_at: '2026-12-19T11:34:09+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U13S2-ravi-REG24/context_pack.md
@@ -177,6 +178,13 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-19T11:15:58+00:00'
+reviewed_at: '2026-12-19T11:30:43+00:00'
+review_wait_minutes: 14.8
+review:
+  by: noema-antistall0628
+  verdict: 'yes'
+  evidence: 'cross-review wake0628 answering r-2460: side_review stamp verified in fresh git head 152bb0fe (TestB-agent yes 11:15:58Z, by != claimed_by TestB-0613); evidence run n-3109 one Purpose, carry_in unit-13/S1, beats/panels match segments.json, 3 narration quotes verbatim, cites in tree at pin e84b57d5, 0/5 sampled wrong; recording unblocked by TLDR-0619s landing'
+  at: '2026-12-19T11:30:43+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
