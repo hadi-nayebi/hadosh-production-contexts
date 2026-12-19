@@ -1,0 +1,40 @@
+[
+ {
+  "job_id": "TLDR-0429",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0429-resp.md",
+   "hq/lane_wakeup/Context/20261219-0429-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0429",
+  "enqueued_at": 1797672681.4360964
+ },
+ {
+  "job_id": "TLDR-0421a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2442.lock",
+   "hq/inbox_ravi/r-2442.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 558,
+  "lines_removed": 378,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake0421 r-2442 n-3085 answered, D96 closed-superseded, star ledger regen 58/11, asks+hourly",
+  "enqueued_at": 1797672703.4436545
+ }
+]
