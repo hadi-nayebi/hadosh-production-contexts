@@ -1,0 +1,17 @@
+session_id: prod-worker-20261219-0000-8b3f2d71
+23:58:56 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md + lane dir tail
+23:58:56 step 1 EXIT 0 type present; previous wake 20261218-2356
+23:59:00 step 2 RUN read OPS-LANE-WAKEUP.md v15 + 2356.md + plans/AGENTS.md + plans/job_types/AGENTS.md + 2356-resp.md
+23:59:22 step 2 EXIT 0 read; 2356 resp exit: none again
+23:59:51 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+23:59:51 step 3 EXIT 0 fetch ok FETCH_HEAD a39c12ed16
+23:59:58 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0000 --side ravi --run-kind production --claim
+00:00:10 step 4 EXIT 3 NONE claimable; ESCALATION resp-debt Production debt=3 oldest 20261218-0110; running own none, blocked own none
+00:00:20 step 5 DECIDE picked none is caught-up (no production/review/xrev/pass2 offered), not a mint fault; no MINT ask
+00:00:26 step 6 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+00:00:27 step 6 EXIT 0 seen; open 191 all REPEATED A-123..A-1043; lens production
+00:00:35 step 7 RUN ls/cat U6/U7/U8 STATUS.json + SCORE-v10.md head
+00:00:36 step 7 EXIT 0 U6 v10 scored 91 STATUS updated 23:58; U7 v7 PDF 00:00 STATUS still v6/84; U8 v5 score null
+00:00:42 step 8 RUN ls -lt unit-07/
+00:00:42 step 8 EXIT 0 v7 PDF + handover strips 00:00, no SCORE-v7, STATUS 23:54 v6
+00:00:50 step 9 DECIDE no new ask: resp-debt/exit-none/reallocation already A-949/A-707/A-1007, never reword

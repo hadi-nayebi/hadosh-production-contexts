@@ -1,0 +1,15 @@
+session_id: prod-worker-20261218-2356-7c41a9e2
+23:56:09 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + mkdir lane dir
+23:56:12 step 1 EXIT 0 fetch ok; OPS-LANE-WAKEUP.md present
+23:56:20 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v15 + plans/AGENTS.md + plans/job_types/AGENTS.md
+23:56:20 step 2 EXIT 0 read
+23:56:30 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2356 --side ravi --run-kind production --claim
+23:56:44 step 3 EXIT 3 NONE claimable; ESCALATION resp-debt Production debt=3 oldest 20261218-0110; running own none, blocked own none
+23:56:50 step 4 DECIDE picked none is caught-up (no production/review/xrev/pass2 offered), not a mint fault; no MINT ask
+23:56:55 step 5 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+23:56:57 step 5 EXIT 0 seen; open 191 lines all REPEATED A-123..A-1043; lens truth
+23:57:05 step 6 RUN read previous Production 20261218-2353.md + 2353-resp.md; ls U6/U7/U8; cat STATUS.json x3; git rev-parse FETCH_HEAD
+23:57:06 step 6 EXIT 0 2353 resp exit: none again; U6 v10 PDF 23:53 + compare-v10.png 23:56, STATUS still v9/89, no SCORE-v10; U7 v6/84 re-crop owed; U8 v5 score null; FETCH_HEAD 47f90bb94d
+23:57:31 step 7 RUN asks open count + SCORE-v10 existence check
+23:57:31 step 7 EXIT 0 191 open/191 REPEATED; SCORE-v10.md absent
+23:57:40 step 8 DECIDE no new ask: resp-debt/exit-none/reallocation already A-949/A-707/A-1007, never reword

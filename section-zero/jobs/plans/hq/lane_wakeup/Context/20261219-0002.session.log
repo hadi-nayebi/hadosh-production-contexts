@@ -1,0 +1,13 @@
+session_id: e22d3c48-fe5e-422c-b760-269da0dee2bb
+00:03:13 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 2359 pair
+00:03:13 step 1 EXIT 0 fresh head 90ada5acf5, prev picked none resp present
+00:03:13 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0002 --side ravi --claim
+00:03:27 step 2 EXIT 3 NONE claimable resp-debt debt=6 oldest 20261216-0944
+00:03:27 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+00:03:43 step 3 EXIT 0 seen ok open 145 all REPEATED lens growth
+00:03:43 step 4 RUN census instance lifecycles + owed reviews
+00:04:00 step 4 EXIT 0 census DONE791 HELD40 INVALIDATED242 REJECTED34 KILLED21 CANCELLED27 active0
+00:04:00 DECIDE picked none truthful, mint fault not lane fault, repeat A-1069/A-852 no duplicate asks
+00:04:00 step 5 RUN write TLDR 20261219-0002.md
+00:04:00 step 5 EXIT 0 TLDR written
+00:04:00 step 6 RUN python3 plans/context/jobcommit.py TLDR-0002 wakeup --files TLDR sessionlog --author ravi

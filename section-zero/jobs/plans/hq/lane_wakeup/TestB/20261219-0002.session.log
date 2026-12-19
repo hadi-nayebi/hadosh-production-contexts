@@ -1,0 +1,17 @@
+session_id: e7184bff-3366-4475-9879-d5aeef6e3aa8
+00:02:46 step 1 RUN cd ~/workspace/section-zero/polish && date; ls plans/hq/lane_wakeup/TestB/ | tail -20; read OPS-LANE-WAKEUP.md and previous 2359 TLDR
+00:02:46 step 1 EXIT 0 stamp 20261219-0002, OPS-LANE-WAKEUP v15, previous 2359 picked none exit3 no resp file yet
+00:03:03 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse FETCH_HEAD
+00:03:04 step 2 EXIT fetch_exit=0 head 90ada5acf5
+00:03:13 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+00:03:13 step 3 EXIT 0 seen/open/lens output in scratch/testb-0002-asks.txt
+00:03:21 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0002 --side ravi --claim
+00:03:26 step 4 EXIT 3 lane_wake output in scratch/testb-0002-lane.txt
+00:03:33 step 5 RUN census plans/job_instances lifecycle counts (CLAIMABLE/SUBMITTED/IN_REVIEW, ravi side)
+00:03:33 step 5 EXIT 0 census in scratch/testb-0002-census.txt
+00:03:52 step 6 RUN python3 lifecycle counter all values in plans/job_instances
+00:03:52 step 6 EXIT 0 CLAIMABLE/SUBMITTED/IN_REVIEW all 0, no owed review/cross-review/pass-2 for TestB
+00:03:52 DECIDE picked none exit3: TLDR MINIMAL, stamps none/none, checks 1/1, queue commit TLDR-B0002, add MINT ask per ask contract
+00:03:52 step 7 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what 'Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable again at 0002 after 2359/2354/2349, no mint-on-empty line, resp-debt 5' --evidence 'TestB 0002 lane_wake exit3, census 0 CLAIMABLE/SUBMITTED/IN_REVIEW in 1155, fresh head 90ada5acf5'
+00:03:52 step 7 EXIT 0 ask added, see scratch/testb-0002-ask-add.txt
+00:04:11 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0002 "TestB 0002 picked none exit3" --files plans/hq/lane_wakeup/TestB/20261219-0002.md plans/hq/lane_wakeup/TestB/20261219-0002.session.log plans/hq/asks.jsonl --author ravi
