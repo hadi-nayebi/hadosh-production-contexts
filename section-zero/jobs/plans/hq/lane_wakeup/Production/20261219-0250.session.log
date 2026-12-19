@@ -1,0 +1,29 @@
+session_id: prod-20261219-0250-b5c3660e
+02:50:43 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%h %ci %s' FETCH_HEAD
+02:50:44 step 1 EXIT 0 989ce9d4e6 2026-12-19 07:50:36 +0000 batch 02:50:34: 2 jobs (+61 -0 lines, 6 files)
+02:50:44 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0250 --side ravi --run-kind production --claim
+02:50:52 step 2 EXIT 3 NONE claimable.
+02:50:52 step 3 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py seen --job sz-prod-lane-tldr
+02:50:52 step 3 EXIT 0 seen
+02:50:52 step 4 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py open --job sz-prod-lane-tldr
+02:50:52 step 4 EXIT 0 🔴 REPEATED A-1154 WORKER · sync U8 STATUS.json with score-v9.md (71/100) so dashboard/board readers do not read score null / scorer running for a scored v9; scorer write must update STATUS in same ste
+02:50:52 step 5 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+02:50:52 step 5 EXIT 0 growth
+02:50:52 step 6 RUN python3 - << 'PYEOF'
+import glob,re,collections
+c=collections.Counter(); held=[]
+for f in glob.glob('plans/job_instances/*.md'):
+    t=open(f,errors='ignore').read()
+    fm=t.split('---')[1] if t.startswith('---') and t.count('---')>=2 else ''
+    if not re.search(r'run_kind:\s*production',fm): continue
+    m=re.search(r'lifecycle:\s*(\S+)',fm); lc=m.group(1) if m else '?'; c[lc]+=1
+    if lc=='HELD':
+        h=re.search(r'held_on:\s*(.*)',fm); held.append(h.group(1)[:80] if h else '')
+print(dict(c)); print('HELD sample',collections.Counter(held).most_common(5))
+PYEOF
+02:50:53 step 6 EXIT 0 HELD sample [("'C173 production hold on PDF-PANEL-IMAGE (calibration vs approved U1-U5; release", 18), ("'C173 production hold on PDF-ASSEMBLE (calibration vs approved U1-U5; release: c", 7), ('"C173 
+02:50:53 step 7 RUN ls plans/hq/lane_wakeup/Production/20261218-0110-resp.md plans/hq/lane_wakeup/Production/20261218-0223-resp.md plans/hq/lane_wakeup/Production/20261218-0446-resp.md plans/hq/lane_wakeup/Production/20261219-0150-resp.md 2>&1; ls -t ~/workspace/your_files/section-zero-pdfs-ravi/U8* 2>/dev/null | head; find ~/workspace/your_files -maxdepth 3 -iname '*U8*STATUS*' -o -maxdepth 3 -iname 'STATUS.json' 2>/dev/null | head -20
+02:50:53 step 7 EXIT 0 /home/hatch/workspace/your_files/section-zero-pdfs-ravi/unit-14/STATUS.json
+02:51:13 DECIDE picked none caught up, no MINT ask (HELD all C173 calibration)
+02:51:13 step 8 RUN write TLDR 20261219-0250.md
+02:51:13 step 8 EXIT 0 TLDR written

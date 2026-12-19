@@ -7480,3 +7480,10 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-19T07:50:26Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T07:50:27Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T07:50:28Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-19T07:50:38Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T07:50:52Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T07:50:52Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T07:50:59Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T07:50:59Z"}
+{"ev": "add", "id": "A-1166", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable at 0249, 0 ready both sides", "evidence": "TestB 0249 lane_wake exit3 NONE claimable, fetch head 7d4e2a6a67, demand_stat 226/100 minted 0 ready/0 running/0 waiting review both sides, resp-debt 6 oldest 20261218-1603; repeats A-1165/A-37", "concept": "C149", "ts": "2026-12-19T07:51:03Z"}
+{"ev": "add", "id": "A-1167", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "production", "what": "Unit 8 v10 render stalled: only p07/p12/p13/p14/p15 of 14 panels in out10, render10.log last write 02:46 EST, no render process, owning main-chat worker inactive ~13m at 02:53; resume or replace it and freeze v10 with PDF+record/panel_map/segments/chain_makers so the pair can mint", "evidence": "unit-08 STATUS v9 complete interim71 v10 rendering; out10 5 pngs newest p15 02:46:36; ps no gen_u08/render process; subagent fa4b0901 running_for 20683s last_activity 782s", "concept": "C449", "ts": "2026-12-19T07:51:52Z"}
