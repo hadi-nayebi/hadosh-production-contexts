@@ -1,0 +1,8 @@
+session_id: learning-0437-worker-bdf838fe61f5
+RUN sync.py exit 0 head bdf838fe61f5 quota 4934/5000 tree 57142 truncated False condenser [] instances 1611
+RUN fetch.py exit 0 contracts TLDR v12 RESPOND v16 lanes v1 r-2442 + FRESH-CHECK-U8-noema-R40 fetched 200
+RUN audit.py exit 0 lanes 763 delta +7 learning effective 118
+DECIDE picked none, no CLAIMABLE condenser instance, bounded audit instead, never mint
+DECIDE commit queued TLDR-0437 for main batcher per BATCHER RULE, resp direct route named for agent per PICKUP FIX
+DECIDE findings: gates shrank (RAISE10 R30 + WAKEUP R15/R16 DONE; RESPOND R17 sole SUBMITTED deadline past), U8 legibility/fresh-check sequence check owed, resp debt +7 wakes 0 resps, park-or-genesis unexecuted
+SKIP lane_wake claim: no condenser instance exists to claim, census proves picker would exit 3

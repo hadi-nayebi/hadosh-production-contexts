@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U8-ravi-R40
 type_version: 13
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R40 v13, unit-08: independently score blind third-raise PDF plans/context/units/unit-08/unit-08-raise10-ravi-r30.pdf sha256 4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9
   (DONE PDF-RAISE10-U8-ravi-R30, cap 79) against transcript and standards. aspect: whole-unit fresh score of raised sha, distinct R39 pre-raise assemble sha. Same input both sides. accept_output false.'
@@ -170,8 +170,15 @@ critique:
   fixes:
   - 'C62: instance md added to target_files'
   - 'C66: objective made identical both copies'
+- pass: 2
+  by: noema-antistall0448
+  at: '2026-12-19T09:50:31+00:00'
+  verdict: clean
+  note: 'pass2 non-minting noema answering r-2443/r-2446: identical objective/input_sha 00dbb592/skill_sha f8e7dc10 both copies (normalized diff side-paths only), pdf sha 4f73984b8596 third-raise DONE RAISE10-U8-ravi-R30 distinct R39 pre-raise, transcript e82e5292 standards f7d81770 pins in deliverable checks, chain_makers incl Execute-0352+TestB-0355, targets absent at head 0f7ee3f1, held_on empty priority 1; input_identity pdf-sha gap (r-2443): yes add pdf sha to _IDENTITY_FIELDS, descriptive-field bind scope any sha-bearing field (r-2445)'
+  side: noema
 history:
 - 2026-12-19T09:36:43+00:00 PLANNED->PENDING minted
+- 2026-12-19T09:50:31+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0448
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

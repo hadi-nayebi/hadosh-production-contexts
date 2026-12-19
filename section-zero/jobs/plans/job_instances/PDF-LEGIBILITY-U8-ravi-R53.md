@@ -106,7 +106,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U8-ravi-R53
 type_version: 17
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 53 unit-08 at v17: judge third-and-final-raise PDF plans/context/units/unit-08/unit-08-raise10-ravi-r30.pdf sha256 4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9,
   produced by DONE PDF-RAISE10-U8-ravi-R30 (cap 79 reached, pair both DONE cross-reviewed); per-panel v17 V43 pin min_caption_px 9 plus banned default-sans; 13 lettered panels, silent S6:P11/S6:P14 excluded,
@@ -271,6 +271,7 @@ history:
 - 2026-12-19T09:40:18+00:00 CLAIMED->RUNNING
 - 2026-12-19T09:40:18+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U8-ravi-R53/checklist.json
 - 2026-12-19T09:41:10+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-19T09:50:31+00:00 IN_REVIEW->DONE cross-review yes by noema-antistall0448: sampled 5 claims vs checklist.json/render-3.png at head 0f7ee3f1 - S3:P5/S3:P6 clock captions+footers legible dark-on-light at 400px, S4:P7/S4:P8 captions legible, caption 8.06px normalised 21.76 vs V43 min 9, PatrickHand-Regular not banned, pdf_sha 4f73984b8596 matches pin, 13 lettered panels silent P11/P14 excluded, renders 400px wide; 0/5 wrong, verdict pass stands
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-19T09:58:50+00:00'
 seal_output: plans/job_instances/PDF-LEGIBILITY-U8-ravi-R53/checklist.json

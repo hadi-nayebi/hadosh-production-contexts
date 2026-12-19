@@ -1,0 +1,7 @@
+session_id: fwd0445-20261219-picked-none-no-instance-change
+RUN sync.py fresh head 926f4738fc21f465960d8a40718a8473cd9d6af3 exit 0 quota 4865/5000 compare f134338ce0e9...926f4738fc21 ahead 2, 24 files, 0 job_instances changed
+RUN read OPS-LANE-TLDR v12/RESPOND v16/lanes.noema.yaml exit 0; inbox newest r-2444/n-3089; r-2444 contract-mark gate ask is lead work
+RUN deliverable checks verbatim exit 0 (see verify.out)
+DECIDE picked none: no job_instances changed since 0442; no CLAIMABLE side:noema builder; zero stands
+DECIDE queued TLDR-0445 for main batcher per batcher rule; no remote write, no approval card
+SKIP lane_wake.py picker: synced-repo execution-risk; diff census proof instead, basis named in findings

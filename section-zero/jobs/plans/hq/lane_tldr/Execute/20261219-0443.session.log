@@ -1,0 +1,8 @@
+session_id: worker-execute-20261219-0443-2a79921c
+RUN sync.py fresh head 2a79921c7f16 quota 4881/5000 exit 0
+RUN compare 674ab544ad4d...2a79921c7f16 +3, job_instances changed: LEGIBILITY R53 pair only (count 1613), exit 0
+RUN candidate front matter LEGIBILITY noema R53 CLAIMABLE role reviewer, FRESH-CHECK noema R40 PENDING, WAKEUP R15/R16 DONE, RAISE10 R30 DONE, types TLDR@v12 RESPOND@v16, sync-set 5/5 exit 0
+DECIDE picked none: only CLAIMABLE noema copy is reviewer-role, Execute is builder; r-2443 pass2/answer is lead work routed in actions
+SKIP lane_wake.py picker: no repo clone on this VM, picked-none from fresh-head compare + front matter
+DECIDE prepare wake+log locally only, commit queued TLDR-0443 for main batcher; no remote write, no approval card
+RUN shape check wake file exit 0

@@ -1,0 +1,8 @@
+session_id: worker-execute-20261219-0440-674ab544
+RUN sync.py fresh head 674ab544ad4d quota 4910/5000 exit 0
+RUN compare feb8da987c70...674ab544ad4d +13, job_instances changed: RESPOND R17, FRESH-CHECK R40 pair, LEGIBILITY R53 pair (count 1612), exit 0
+RUN candidate front matter WAKEUP R15/R16 DONE, RAISE10 R30 DONE, RESPOND R17 DONE, LEGIBILITY noema R53 PENDING reviewer, FRESH-CHECK noema R40 PENDING reviewer, types TLDR@v12 RESPOND@v16, sync-set 5/5 exit 0
+DECIDE picked none: no CLAIMABLE noema builder instance in compare; r-2442 already answered n-3089, lead asks routed not lane work
+SKIP lane_wake.py picker: no repo clone on this VM, picked-none from fresh-head compare + front matter
+DECIDE prepare wake+log locally only, commit queued TLDR-0440 for main batcher; no remote write, no approval card
+RUN shape check wake file exit 0

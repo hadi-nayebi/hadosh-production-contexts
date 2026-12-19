@@ -1,0 +1,7 @@
+session_id: fwd0436-20261219-picked-none-zero-instances-changed
+RUN sync.py fresh head 4d272b2188f0fe72e3812b5e7afcb33a98346013 exit 0 quota 4948/5000 compare 84460df7528f...4d272b2188f0 ahead 3, 25 files, 0 job_instances changed
+RUN read OPS-LANE-TLDR v12/RESPOND v16/lanes.noema.yaml (byte-identical to 0433) exit 0; inbox newest unchanged r-2442/n-3088
+RUN deliverable checks verbatim exit 0 (see verify.out)
+DECIDE picked none: zero job_instances changed since 0433 census; LEGIBILITY-U8-ravi-R53 PENDING side:ravi, paired noema mint is lead work; zero CLAIMABLE side:noema builder stands
+DECIDE queued TLDR-0436 for main batcher per batcher rule; no remote write, no approval card
+SKIP lane_wake.py picker: synced-repo execution-risk; diff census proof instead, basis named in findings

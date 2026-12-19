@@ -1,0 +1,7 @@
+session_id: worker-execute-20261219-0446-f8b719a0
+RUN read skill multi_agent_video_studio + previous Execute 0443 wake/manifest exit 0
+RUN sync.py fresh head f8b719a079b0 compare +2 from 2a79921c7f16 quota 4856/5000 sync-set 5/5 exit 0
+DECIDE picked none: zero job_instances changed, LEGIBILITY-U8-noema-R53 CLAIMABLE reviewer only, FRESH-CHECK-U8-noema-R40 PENDING
+DECIDE queued TLDR-0446 local only per batcher rule, no push, no approval card
+SKIP lane_wake.py picker: no repo clone on this VM, picked-none from compare+candidates
+RUN shape check wake file exit 0

@@ -1,0 +1,7 @@
+session_id: fwd0439-20261219-picked-none-pending-noema-copies
+RUN sync.py fresh head b3dcfff33d91dbad0a2905110abdd3c96942d837 exit 0 quota 4918/5000 compare 4d272b2188f0...b3dcfff33d91 ahead 3, 32 files, 4 job_instances changed
+RUN read OPS-LANE-TLDR v12/RESPOND v16/lanes.noema.yaml exit 0; inbox newest r-2442/n-3089; changed instances LEGIBILITY-noema-R53 PENDING reviewer, FRESH-CHECK-noema-R40 PENDING, LEGIBILITY-ravi-R53 CLAIMABLE reviewer side:ravi
+RUN deliverable checks verbatim exit 0 (see verify.out)
+DECIDE picked none: no CLAIMABLE side:noema builder among changed instances; zero stands from 0436 census; LEGIBILITY noema copy is reviewer-lane work after Ravi pass2
+DECIDE queued TLDR-0439 for main batcher per batcher rule; no remote write, no approval card
+SKIP lane_wake.py picker: synced-repo execution-risk; diff census proof instead, basis named in findings
