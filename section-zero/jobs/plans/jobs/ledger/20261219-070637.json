@@ -1,0 +1,85 @@
+[
+ {
+  "job_id": "CLAIM-TestB-0704",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U13S6-ravi-REG27.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U13S6-ravi-REG27 by TestB-0704 before work",
+  "enqueued_at": 1797681928.7400181
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U13S7-ravi-REG28",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U13S7-ravi-REG28.md"
+  ],
+  "deletes": [],
+  "lines_added": 167,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U13S7-ravi-REG28",
+  "enqueued_at": 1797681946.161099
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U13S7-noema-REG28",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U13S7-noema-REG28.md"
+  ],
+  "deletes": [],
+  "lines_added": 167,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U13S7-noema-REG28",
+  "enqueued_at": 1797681951.1737611
+ },
+ {
+  "job_id": "TLDR-0702m",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U13S7-noema-REG28.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S7-ravi-REG28.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint REG28 pair PDF-SEG-CONTEXT U13S7 pass1 clean PENDING pass2 owed noema",
+  "enqueued_at": 1797681971.25756
+ },
+ {
+  "job_id": "SWEEP-0706",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0702-resp.md",
+   "hq/team_ravi/context-20261219-0703__context__0703.md",
+   "hq/team_ravi/production-20261219-0703__production__0703.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
