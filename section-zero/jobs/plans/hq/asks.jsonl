@@ -7581,3 +7581,7 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T08:27:29Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T08:27:30Z"}
 {"ev": "add", "id": "A-1181", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable at 0325, 0 ready both sides", "evidence": "TestB 0325 lane_wake exit3 NONE claimable, fresh head 6b39cfabfe, demand_stat fresh dce40b66a6 230/100 minted 0 ready/0 running/0 waiting review both sides stars 55 graduated 9/101, resp-debt 6 oldest 20261218-1603; repeats A-1180/A-37", "concept": "C149", "ts": "2026-12-19T08:28:09Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T08:29:50Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T08:29:51Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T08:29:59Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T08:30:00Z"}

@@ -1,9 +1,9 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-19T08:04:17Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-19T08:27:44Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 1157: CANCELLED 27, DONE 792, HELD 40, INVALIDATED 243, KILLED 21, REJECTED 34. Claimable now 0 (noema/test 0, ravi/test 0); awaiting review 0 (side-chat reviewed, cross-review only: 0).
+Instances 1161: CANCELLED 27, DONE 792, HELD 40, INVALIDATED 243, KILLED 21, PENDING 4, REJECTED 34. Claimable now 0 (noema/test 0, ravi/test 0); awaiting review 0 (side-chat reviewed, cross-review only: 0).
 Catalog: 101 counted + 2 unlisted drafts (OPS-LANE-TLDR, TLDR-NOEMA); star denominator 505.
 
-PICKUP FUNNEL: queued 0 (test 0 + production 0) -> pending 0 -> claimable 0 -> picked 0 -> awaiting-review 0 -> done 792 | held 40 | blocked 0 | stars 55/505
+PICKUP FUNNEL: queued 0 (test 0 + production 0) -> pending 4 -> claimable 0 -> picked 0 -> awaiting-review 0 -> done 792 | held 40 | blocked 0 | stars 55/505
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 7/3: ASSET-ADOPT, OPS-LANE, PDF-APPLY, PDF-FINAL100, PDF-RAISE10, PDF-STAMP80, UNIT-PDF, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
 MINT-AHEAD THIN (<2 open+queued test depth): OPS-LANE 0 open + 0 queued, PDF-APPLY 0 open + 0 queued, PDF-FINAL100 0 open + 0 queued, PDF-RAISE10 0 open + 0 queued, PDF-STAMP80 0 open + 0 queued, per-lane owed: ravi-builder PDF-APPLY 0/2 (open 0 + queued 0), ravi-builder PDF-RAISE10 0/2 (open 0 + queued 0), ravi-reviewer PDF-APPLY 0/2 (open 0 + queued 0), noema-builder PDF-APPLY 0/2 (open 0 + queued 0), noema-builder PDF-RAISE10 0/2 (open 0 + queued 0), noema-reviewer PDF-APPLY 0/2 (open 0 + queued 0) — mint-on-claim consumes queue fills at claim and queued fills count toward depth; still thin = lead/sprint enqueues fills for the owed side
@@ -25,12 +25,16 @@ RED LANE EMPTY noema-reviewer: 0 claimable while rounds owed: PDF-APPLY (stars 0
   - ASSET-ADOPT-U4-ravi-R1 CANCELLED since 2026-12-18T08:34:22+00:00 held_on ASSET-ADOPT not graduated: absent from star ledger (0 stars; graduated 6/101 are the PDF types), so lane_wake run_kind_gate refuses run_kind production; minted early sprint 1638. Release: ASSET-ADOPT
   - ASSET-ADOPT-U5-noema-R1 CANCELLED since 2026-12-18T08:35:02+00:00 held_on ASSET-ADOPT not graduated (star ledger) — production instance held until graduation, then reactivate (r-1208/r-1211, queueR302)
 - OPS-LANE v? stars 0/5 | no instances
-- OPS-LANE-RESPOND v16 stars 0/5 post-star versions [15, 16] | DONE 18, INVALIDATED 10, REJECTED 8
-- OPS-LANE-WAKEUP v15 stars 3/5 | CANCELLED 4, DONE 17, KILLED 1, REJECTED 2
+- OPS-LANE-RESPOND v16 stars 0/5 post-star versions [15, 16] | DONE 18, INVALIDATED 10, PENDING 2, REJECTED 8
+  - OPS-LANE-RESPOND-ravi-R17 PENDING since 2026-12-19T08:08:31+00:00
+  - OPS-LANE-RESPOND-ravi-R18 PENDING since 2026-12-19T08:08:46+00:00
+- OPS-LANE-WAKEUP v15 stars 3/5 | CANCELLED 4, DONE 17, KILLED 1, PENDING 2, REJECTED 2
   - OPS-LANE-WAKEUP-noema-R9 CANCELLED since 2026-12-18T07:33:38+00:00 held_on owner repin plans/job_types/lanes/lanes.ravi.yaml pin 94df39f02405f11b785314a6da9b8c6cca35fbd5 -> 88d53d2ddde951bbec53bf2f27ad3e03eaf8489e with pass3, or delete+remint pair clean; source sha differs
   - OPS-LANE-WAKEUP-ravi-R10 CANCELLED since 2026-12-18T06:53:02+00:00
   - OPS-LANE-WAKEUP-ravi-R10-R CANCELLED since 2026-12-18T06:57:28+00:00
   - OPS-LANE-WAKEUP-ravi-R11 CANCELLED since 2026-12-18T07:15:03+00:00
+  - OPS-LANE-WAKEUP-ravi-R15 PENDING since 2026-12-19T08:07:52+00:00
+  - OPS-LANE-WAKEUP-ravi-R16 PENDING since 2026-12-19T08:08:21+00:00
 - PDF-APPLY v7 stars 0/5 post-star versions [7] | CANCELLED 4, INVALIDATED 23
   - PDF-APPLY-U6-noema-R1 CANCELLED since 2026-12-17T07:02:01+00:00 held_on waits PDF-STAMP80-U6-noema-R1 DONE carrying the Hadi U6 feedback item this round applies, on the rebuilt U6 PDF (itself waiting on chain (A-138 fixed 00:40): PDF-ASSEMBLE-U6-ravi-REG3 (FONT-0110:
   - PDF-APPLY-U6-noema-R2 CANCELLED since 2026-12-17T07:02:06+00:00 held_on waits PDF-STAMP80-U6-noema-R1 DONE carrying the Hadi U6 feedback item this round applies, on the rebuilt U6 PDF (itself waiting on chain (A-138 fixed 00:40): PDF-ASSEMBLE-U6-ravi-REG3 (FONT-0110:

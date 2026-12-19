@@ -1,4 +1,4 @@
-# GRADUATED COVERAGE — generated 2026-12-19T08:04:53Z by core/jobs/coverage.py (do not hand-edit)
+# GRADUATED COVERAGE — generated 2026-12-19T08:28:24Z by core/jobs/coverage.py (do not hand-edit)
 
 Hadi 2026-12-16 12:29 (D28): every graduated type's production minted once across both sides, never duplicated; either side claims.
 Owed grows from DONE inputs only. dup = >1 live production instance on one unit of work.

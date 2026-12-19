@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261219-0327-a1
+03:27:26 step 1 RUN git fetch repo muse/sz-jobs
+03:27:29 step 1 EXIT 128 fetch done
+03:27:29 step 2 RUN asks seen/open/lens
+03:27:30 step 2 EXIT 0 asks done
+03:27:48 step 3 RUN git fetch retry + lane_wake claim Context-0327
+03:28:11 step 3 EXIT 0 lane_wake done see output
+03:28:25 step 4 RUN census lifecycles + pending list + resp-debt + asks count
+03:28:25 step 4 EXIT 0 census done
+03:29:05 step 5 RUN grep census lifecycles
+03:29:05 step 5 EXIT 0 census grep done
+03:29:41 DECIDE picked none exit3; no owed reviews; route mint starvation repeat A-1069, no duplicate ask
+03:29:41 step 6 RUN jobcommit TLDR-0327
+03:29:43 step 6 EXIT 0 jobcommit done
