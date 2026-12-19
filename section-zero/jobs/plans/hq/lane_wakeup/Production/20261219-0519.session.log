@@ -1,0 +1,13 @@
+session_id: prod-worker-20261219-0519-c41d9a07
+05:19:13 step 1 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+05:19:14 step 1 EXIT 0 seen; 195 open 194 repeated; lens communication
+05:19:20 step 2 RUN head OPS-LANE-WAKEUP.md; ls Production lane_wakeup
+05:19:21 step 2 EXIT 0 type v15; 0514 wake no resp
+05:19:25 step 3 RUN cat 0514 wake + 0511 resp
+05:19:25 step 3 EXIT 0 caught up, resp exit none
+05:19:30 step 4 RUN git fetch muse/sz-jobs; lane_wake --lane Production --worker Production-0519 --side ravi --run-kind production --claim
+05:19:54 step 4 EXIT 4 fetch 0 FETCH_HEAD 460b49644edf; NONE claimable, R53 side skip, resp-debt 4
+05:20:05 step 5 RUN production census + REG19/20 + U8 STATUS
+05:20:12 step 5 EXIT 0 DONE267 HELD37 CLAIMABLE0 SUBMITTED0; U8 v16 79 v17 rendering
+05:20:19 step 6 RUN asks count; write TLDR+log; jobcommit TLDR-P0519
+DECIDE picked none caught up, no MINT ask per Hadi 19:00; pass2/review owed listed in actions

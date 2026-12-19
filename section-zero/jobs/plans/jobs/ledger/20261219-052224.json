@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-P0519",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0519.md",
+   "hq/lane_wakeup/Production/20261219-0519.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0519 picked none caught up",
+  "enqueued_at": 1797675665.156505
+ },
+ {
+  "job_id": "CLAIM-Context-0520",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U8-noema-R40.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-FRESH-CHECK-U8-noema-R40 by Context-0520 before work",
+  "enqueued_at": 1797675672.4184394
+ },
+ {
+  "job_id": "SWEEP-0522",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0514-resp.md",
+   "hq/team_ravi/context-20261219-0519__context__0519.md",
+   "hq/team_ravi/production-20261219-0519__production__0519.md"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
