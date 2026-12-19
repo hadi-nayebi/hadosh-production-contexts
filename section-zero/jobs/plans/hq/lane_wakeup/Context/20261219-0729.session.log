@@ -1,0 +1,18 @@
+session_id: context-worker-20261219-0729
+07:29:19 step 1 RUN ls OPS-LANE-WAKEUP.md lane_wake.py; mkdir lane dir
+07:29:19 step 1 EXIT 0 type+picker present
+07:29:35 step 2 RUN cat OPS-LANE-WAKEUP.md; cat 20261219-0726.md resp session.log
+07:29:35 step 2 EXIT 0 v15 read, previous wake paired picked-none exit4
+07:29:38 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:29:41 step 3 EXIT 0 fresh fetch
+07:29:45 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open --job sz-ctx-lane-tldr; lens --job sz-ctx-lane-tldr --next
+07:29:52 step 4 EXIT 0 asks seen/open 162 lines lens production
+07:29:52 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0729 --side ravi --claim
+07:30:04 step 5 EXIT 4 NONE claimable SKIPPED 4 (2 noema side, 2 ravi IN_REVIEW wording SUBMITTED)
+07:30:04 step 6 RUN census active instances front matter
+07:30:10 step 6 EXIT 0 census CLAIMABLE 2 noema, IN_REVIEW 2 ravi, PENDING 1 noema REG15-R
+07:30:10 step 7 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R,PDF-SEG-CONTEXT-U13S7-noema-REG28,PDF-SEG-DRAFT-U13S7-noema-REG16
+07:30:44 step 7 EXIT 0 audit REG15-R flagged unchanged, noema CLAIMABLE p2 clean
+07:30:44 DECIDE picked none exit4; no ravi CLAIMABLE, ravi copies IN_REVIEW owed noema xrev, noema copies CLAIMABLE her side, REG15-R pass2 not eligible same Context stream + still flawed; reprint existing mint ask A-1279 and A-1288, no duplicate ask
+07:30:44 step 8 RUN write TLDR 20261219-0729.md and jobcommit TLDR-0729 --files TLDR session.log asks.jsonl
+07:30:52 step 8 EXIT 0 TLDR written, jobcommit TLDR-0729 queued
