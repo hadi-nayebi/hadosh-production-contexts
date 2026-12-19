@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "TLDR-1047",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1047-resp.md",
+   "hq/lane_wakeup/Context/20261219-1047-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-1047.md",
+   "hq/lane_wakeup/Context/20261219-1047.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 65,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context wakeup 1047 picked none exit4"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1047",
+  "enqueued_at": 1797695381.35509
+ },
+ {
+  "job_id": "ENG-seal-10495521",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U6S2-ravi-REG38.files/submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S2-ravi-REG38.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S2-ravi-REG38/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-CONTEXT-U6S2-ravi-REG38, context_pack, submit",
+  "enqueued_at": 1797695395.6062925
+ },
+ {
+  "job_id": "SWEEP-1050",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1045-resp.md",
+   "hq/team_ravi/context-20261219-1047__context__1047.md",
+   "hq/team_ravi/production-20261219-1047__production__1047.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S2-ravi-REG38
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG38 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S2 (panels P3,P4,P5; beats B059 | B059.1 | B060) from DONE PDF-SEGMENT-U6-ravi-PROD; earlier unit-06 SEG-CONTEXT pairs never covered S2 (only ravi PROD copy), and S2 is the earliest story-order segment
@@ -108,8 +108,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Production-1047
 claimed_at: '2026-12-19T15:48:30+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T15:49:54+00:00'
+own_minutes: 1.4
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -160,9 +160,13 @@ history:
 - 2026-12-19T15:40:04+00:00 PLANNED->PENDING minted
 - 2026-12-19T15:46:59+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-19T15:48:30+00:00 CLAIMABLE->CLAIMED by Production-1047
-maker_run: ''
+- 2026-12-19T15:49:54+00:00 CLAIMED->RUNNING
+- 2026-12-19T15:49:54+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U6S2-ravi-REG38/context_pack.md
+maker_run: Production-1047
 held_minutes: 0
 kill_at: '2026-12-19T16:08:30+00:00'
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U6S2-ravi-REG38/context_pack.md
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

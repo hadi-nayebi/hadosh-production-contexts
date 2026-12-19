@@ -1,0 +1,19 @@
+unit: unit-06
+segment: S2
+segment_index: 2
+standards: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44 V45
+carry_in: unit-06/S1 the workshop map at its limit, houseboat and cutter close on size, age and speed with the home-versus-patrol difference unplaced on the three axes
+- Purpose: swap the three pictured boat properties for a different three, so price, carrying capacity and time on board together turn boats with similar uses toward similar directions cite: section-zero/jobs/plans/context/units/unit-06/TRANSCRIPT_LOCKED.md @e2e39c9d1a487ae3671d1dc3c48f1c5cee7582a8
+- S2 is segment index 2 of 4 in unit-06, panels P3, P4 and P5 carrying beats B059, B059.1 and B060 one panel per beat, with no consolidations cite: section-zero/jobs/plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json @e2e39c9d1a487ae3671d1dc3c48f1c5cee7582a8
+- P3 balloon exact words B059: "We could describe these boats with many more properties. We chose three because we can picture three dimensions at once." cite: section-zero/jobs/plans/context/units/unit-06/TRANSCRIPT_LOCKED.md @e2e39c9d1a487ae3671d1dc3c48f1c5cee7582a8
+- P3 visual: the boats sit in the pictured three dimensions while many more properties wait beyond the three chosen axes cite: section-zero/jobs/plans/context/units/unit-06/TRANSCRIPT_LOCKED.md @e2e39c9d1a487ae3671d1dc3c48f1c5cee7582a8
+- P4 balloon exact words B059.1: "So let's choose a different three." cite: section-zero/jobs/plans/context/units/unit-06/TRANSCRIPT_LOCKED.md @e2e39c9d1a487ae3671d1dc3c48f1c5cee7582a8
+- P4 visual: slot-machine dials roll for about two seconds through other properties, with no narration while they roll cite: section-zero/jobs/plans/context/units/unit-06/TRANSCRIPT_LOCKED.md @e2e39c9d1a487ae3671d1dc3c48f1c5cee7582a8
+- The slot machine does not land on a purpose axis; it lands on three ordinary properties that together sort boats by purpose, purpose being a composite and never one axis cite: section-zero/jobs/plans/context/units/unit-06/TRANSCRIPT_LOCKED.md @e2e39c9d1a487ae3671d1dc3c48f1c5cee7582a8
+- P5 balloon exact words B060: "Try price, how much a boat can carry, and the time people spend on board. Together, they turn boats with similar uses toward similar directions." cite: section-zero/jobs/plans/context/units/unit-06/TRANSCRIPT_LOCKED.md @e2e39c9d1a487ae3671d1dc3c48f1c5cee7582a8
+- P5 visual: the three new axes, price, carrying capacity and time on board, turn boats with similar uses toward similar directions cite: section-zero/jobs/plans/context/units/unit-06/TRANSCRIPT_LOCKED.md @e2e39c9d1a487ae3671d1dc3c48f1c5cee7582a8
+- The S1 material before this segment, beats B057 and B058 on panels P1 and P2, is carry-in state only and is not repeated as new P3 to P5 content cite: section-zero/jobs/plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json @e2e39c9d1a487ae3671d1dc3c48f1c5cee7582a8
+- The S3 material after this segment, beat B061 on panel P6, must not be drawn or lettered in P3 to P5 cite: section-zero/jobs/plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json @e2e39c9d1a487ae3671d1dc3c48f1c5cee7582a8
+- Every local space is an object with 13 arrows; every switch from a local view to the fourth dimension uses 13 directions cite: section-zero/jobs/plans/context/STANDARDS.draft.json @e2e39c9d1a487ae3671d1dc3c48f1c5cee7582a8
+- Narration adds meaning; the picture carries motion; no repetition cite: section-zero/jobs/plans/context/STANDARDS.draft.json @e2e39c9d1a487ae3671d1dc3c48f1c5cee7582a8
+- Apply the transcript and visual standards groups whole, never cherry-picked single standards cite: section-zero/jobs/plans/context/STANDARDS.draft.json @e2e39c9d1a487ae3671d1dc3c48f1c5cee7582a8
