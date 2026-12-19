@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""target_lead_check — TARGET pulses must sit in the beat frame, not the take frame.
+
+Noema B032 recurrence gate (n-3043, 2026-12-18): B032 lead_s=0.57 is the
+measured take placement; its two TARGET pulses carried take-local `at`
+(0.15, 1.353) instead of beat-local (0.72, 1.923), so they fire 0.55 s
+before their words. Fix shape: add lead to `at`, never edit lead_s.
+This checker makes that convention break impossible to reintroduce silently.
+
+Data: plans/context/compartments/unit-NN.json, units 1-8. A TARGET pulse is
+any dict {"kind": "TARGET", "at": <beat-local seconds>, "word": "B032.w01"}
+under a beat's visual. Word t0 is take-local (audio.words.items); the voice
+starts at audio.lead_s in the beat frame, so a correct pulse satisfies:
+  at >= lead_s            (never before the voice starts)
+  |(at - lead_s) - t0| <= tol
+Default tol 0.20 s: largest legit |diff| on current data is 0.146 s (B024);
+the B032 break is 0.55 s. Override with --tol.
+
+Checks (one JSON finding per line on stdout):
+  T1 at-before-lead    at < lead_s
+  T2 at-word-mismatch  |(at - lead_s) - t0| > tol
+  T3 word-unresolved   pulse word id not in the beat's word items
+  T4 at-not-numeric    pulse at missing/not a number (cannot be checked)
+  T5 lead-missing      beat has TARGET pulses but no audio.lead_s
+  T6 unit-file-missing compartment file absent (coverage gap, e.g. unit-04)
+
+Usage:
+  python3 plans/core/checks/target_lead_check.py [--plans DIR] [--units 1-8] [--tol 0.20]
+  python3 plans/core/checks/target_lead_check.py --selftest   # planted failures
+
+Exit: 0 no findings · 1 findings · 2 usage/unreadable data.
+Summary JSON (incl. TARGET count per unit) on stderr.
+"""
+import argparse
+import json
+import os
+import sys
+import tempfile
+
+PLANS = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+EPS = 1e-9
+
+
+def pulses(obj):
+    """Yield every TARGET pulse dict under obj."""
+    if isinstance(obj, dict):
+        if obj.get("kind") == "TARGET" and ("at" in obj or "word" in obj):
+            yield obj
+        for v in obj.values():
+            yield from pulses(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from pulses(v)
+
+
+def check(plans, lo, hi, tol):
+    findings, counts = [], {}
+    for n in range(lo, hi + 1):
+        uid = "unit-%02d" % n
+        path = os.path.join(plans, "context", "compartments", uid + ".json")
+        if not os.path.exists(path):
+            counts[uid] = None
+            findings.append({"unit": uid, "check": "T6 unit-file-missing",
+                             "value": "missing " + os.path.relpath(path, plans),
+                             "expected": "compartment file present"})
+            continue
+        with open(path) as fh:
+            unit = json.load(fh)["unit"]
+        counts[uid] = 0
+        for beat in unit["beats"]:
+            found = list(pulses(beat.get("visual") or {}))
+            counts[uid] += len(found)
+            if not found:
+                continue
+            audio = beat.get("audio") or {}
+            lead = audio.get("lead_s")
+            words = {w["id"]: w for w in (audio.get("words") or {}).get("items", [])}
+            for p in found:
+                base = {"unit": uid, "beat": beat["id"], "word": p.get("word"),
+                        "at": p.get("at"), "lead_s": lead}
+                if not isinstance(p.get("at"), (int, float)):
+                    findings.append({**base, "check": "T4 at-not-numeric",
+                                     "value": p.get("at"),
+                                     "expected": "numeric beat-local at"})
+                    continue
+                if not isinstance(lead, (int, float)):
+                    findings.append({**base, "check": "T5 lead-missing",
+                                     "value": lead, "expected": "audio.lead_s present"})
+                    continue
+                if p["at"] < lead - EPS:
+                    findings.append({**base, "check": "T1 at-before-lead",
+                                     "value": round(p["at"] - lead, 3),
+                                     "expected": "at >= lead_s"})
+                w = words.get(p.get("word"))
+                if w is None:
+                    findings.append({**base, "check": "T3 word-unresolved",
+                                     "value": p.get("word"),
+                                     "expected": "word id in beat audio.words.items"})
+                    continue
+                diff = (p["at"] - lead) - w["t0"]
+                if abs(diff) > tol:
+                    findings.append({**base, "check": "T2 at-word-mismatch",
+                                     "value": round(diff, 3), "word_t0": w["t0"],
+                                     "expected": "|(at-lead_s)-t0| <= %s" % tol})
+    return findings, counts
+
+
+def _write_unit(root, n, beats):
+    d = os.path.join(root, "context", "compartments")
+    os.makedirs(d, exist_ok=True)
+    doc = {"schema": "compartments/3",
+           "unit": {"id": "unit-%02d" % n, "visual": {}, "beats": beats}}
+    with open(os.path.join(d, "unit-%02d.json" % n), "w") as fh:
+        json.dump(doc, fh)
+
+
+def _beat(lead, pulse):
+    return {"id": "B001",
+            "audio": {"lead_s": lead,
+                      "words": {"items": [{"id": "B001.w01", "w": "The", "t0": 0.133}]}},
+            "visual": {"layers": [{"id": "x", "pulse": pulse}]}}
+
+
+def selftest():
+    cases = []
+
+    def run(name, setup, expect):
+        with tempfile.TemporaryDirectory() as root:
+            setup(root)
+            findings, _ = check(root, 1, 1, 0.20)
+            got = sorted(f["check"].split()[0] for f in findings)
+            cases.append((name, got == sorted(expect), got, sorted(expect)))
+
+    # B032 shape: lead 0.57, take-local at 0.15 for word t0 0.133.
+    run("planted T1+T2 take-local at (B032 shape)",
+        lambda r: _write_unit(r, 1, [_beat(0.57, {"kind": "TARGET", "at": 0.15,
+                                                  "word": "B001.w01"})]),
+        ["T1", "T2"])
+    run("good beat-local at passes",
+        lambda r: _write_unit(r, 1, [_beat(0.57, {"kind": "TARGET", "at": 0.72,
+                                                  "word": "B001.w01"})]),
+        [])
+    run("planted T2 mismatch only",
+        lambda r: _write_unit(r, 1, [_beat(0.10, {"kind": "TARGET", "at": 1.50,
+                                                  "word": "B001.w01"})]),
+        ["T2"])
+    run("planted T3 unresolved word",
+        lambda r: _write_unit(r, 1, [_beat(0.10, {"kind": "TARGET", "at": 0.25,
+                                                  "word": "B001.w99"})]),
+        ["T3"])
+    run("planted T4 non-numeric at",
+        lambda r: _write_unit(r, 1, [_beat(0.10, {"kind": "TARGET", "at": "soon",
+                                                  "word": "B001.w01"})]),
+        ["T4"])
+    run("planted T5 lead missing",
+        lambda r: _write_unit(r, 1, [_beat(None, {"kind": "TARGET", "at": 0.25,
+                                                  "word": "B001.w01"})]),
+        ["T5"])
+    run("planted T6 unit file missing", lambda r: None, ["T6"])
+
+    failed = 0
+    for name, ok, got, want in cases:
+        print("%s %s (got %s, want %s)" % ("PASS" if ok else "FAIL", name, got, want))
+        failed += 0 if ok else 1
+    print("selftest: %d/%d passed" % (len(cases) - failed, len(cases)))
+    return 1 if failed else 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--plans", default=PLANS)
+    ap.add_argument("--units", default="1-8", help="range LO-HI inclusive")
+    ap.add_argument("--tol", type=float, default=0.20)
+    ap.add_argument("--selftest", action="store_true")
+    args = ap.parse_args(argv)
+    if args.selftest:
+        return selftest()
+    try:
+        lo, hi = (int(x) for x in args.units.split("-"))
+        findings, counts = check(args.plans, lo, hi, args.tol)
+    except (ValueError, KeyError, json.JSONDecodeError) as exc:
+        print("target_lead_check: unreadable data: %s" % exc, file=sys.stderr)
+        return 2
+    for f in findings:
+        print(json.dumps(f))
+    print(json.dumps({"summary": {"target_pulses_per_unit": counts,
+                                   "tol_s": args.tol, "findings": len(findings)}}),
+          file=sys.stderr)
+    return 1 if findings else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

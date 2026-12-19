@@ -1,0 +1,12 @@
+session_id: df6a8833-8194-452f-8a15-f376d93878f5
+22:57:58 step 1 RUN date; read OPS-LANE-WAKEUP v15 + prev 2254 TLDR/resp2249 + plans AGENTS
+22:57:58 step 1 EXIT 0 stamp 20261218-2257 prev 2254 picked-none exit3 resp-debt6
+22:57:58 step 2 RUN git fetch repo muse/sz-jobs; asks.py seen/open/lens --job sz-ctx-lane-tldr
+22:58:29 step 2 EXIT 0 fetch 641c80979b asks open 144 lines lens growth
+22:58:29 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2257 --side ravi --claim
+22:59:04 step 3 EXIT 3 lane_wake output scratch ctx-2257-lane
+22:59:20 step 4 RUN lifecycle census plans/job_instances; grep A-852/A-1069 asks-open; grep growth ASK_CONTRACT
+22:59:20 step 4 EXIT 0 census captured
+23:00:03 DECIDE picked none exit3; lens growth: no claimable test/production rounds so no type graduates via Context, mint fault repeat A-1069, resp-debt repeat A-852; no new duplicate asks
+23:00:16 step 5 RUN write TLDR 20261218-2257.md shape-check exit0; jobcommit TLDR-2257 --files TLDR+session.log+asks.jsonl --author ravi
+23:00:20 step 5 EXIT 0 jobcommit TLDR-2257 queued

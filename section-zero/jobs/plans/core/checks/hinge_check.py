@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""hinge_check — seam (hinge) beats must have a named owner in BOTH neighbouring unit files.
+
+Agreed with Noema n-3043 (2026-12-18): deterministic checker over HANDOVER pairs,
+scorer line only as backup. Root cause it gates: split-governance hinge beats
+(B009 sentences 2-3, B021 tilt/readout) fell between unit files because neither
+neighbour named an owner, so the visual half owned by the next unit never landed.
+
+Data: plans/context/compartments/unit-NN.json. The HANDOVER pair at a seam is
+unit N `unit.visual.carry_out` vs unit N+1 `unit.visual.carry_in`. The seam beat
+is the last beat of unit N.
+
+Owner convention asserted (no file carries it yet — that is the finding):
+  unit.visual.seam_owner: [{"beat": "B009", "owner": "unit-01"}, ...]
+Both neighbouring files must carry an entry for the seam beat, naming the
+same owner. Which side owns it is a story decision; this checker only asserts
+both sides name the same one.
+
+Checks (one JSON finding per line on stdout):
+  H1 seam-no-owner        neither neighbour names an owner for the seam beat
+  H2 seam-owner-one-side  only one neighbour names an owner
+  H3 seam-owner-disagree  both name an owner, different owners
+  H4 carry-pair-mismatch  carry_out != carry_in (incl. one side absent)
+  H5 seam-uncheckable     a neighbouring compartment file is missing
+
+Usage:
+  python3 plans/core/checks/hinge_check.py [--plans DIR] [--units 1-14]
+  python3 plans/core/checks/hinge_check.py --selftest   # planted failures
+
+Exit: 0 no findings · 1 findings · 2 usage/unreadable data.
+Summary JSON on stderr.
+"""
+import argparse
+import json
+import os
+import sys
+import tempfile
+
+PLANS = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
+
+def load_unit(plans, n):
+    path = os.path.join(plans, "context", "compartments", "unit-%02d.json" % n)
+    if not os.path.exists(path):
+        return None, path
+    with open(path) as fh:
+        return json.load(fh)["unit"], path
+
+
+def seam_owners(unit, beat):
+    """Owners named for `beat` in this unit file's seam_owner list."""
+    out = []
+    for entry in (unit.get("visual") or {}).get("seam_owner") or []:
+        if isinstance(entry, dict) and entry.get("beat") == beat:
+            out.append(entry.get("owner"))
+    return out
+
+
+def check(plans, lo, hi):
+    findings = []
+    seams = 0
+    for n in range(lo, hi):
+        a, pa = load_unit(plans, n)
+        b, pb = load_unit(plans, n + 1)
+        seam = "unit-%02d->unit-%02d" % (n, n + 1)
+        if a is None or b is None:
+            missing = pa if a is None else pb
+            findings.append({"seam": seam, "check": "H5 seam-uncheckable",
+                             "value": "missing " + os.path.relpath(missing, plans),
+                             "expected": "both neighbouring compartment files present"})
+            continue
+        seams += 1
+        beat = a["beats"][-1]["id"]
+        oa, ob = seam_owners(a, beat), seam_owners(b, beat)
+        base = {"seam": seam, "beat": beat}
+        if not oa and not ob:
+            findings.append({**base, "check": "H1 seam-no-owner",
+                             "value": "seam_owner absent in both files",
+                             "expected": "both files name same owner for %s" % beat})
+        elif not oa or not ob:
+            findings.append({**base, "check": "H2 seam-owner-one-side",
+                             "value": {"unit-%02d" % n: oa, "unit-%02d" % (n + 1): ob},
+                             "expected": "both files name same owner for %s" % beat})
+        elif set(oa) != set(ob) or len(set(oa)) != 1:
+            findings.append({**base, "check": "H3 seam-owner-disagree",
+                             "value": {"unit-%02d" % n: oa, "unit-%02d" % (n + 1): ob},
+                             "expected": "one identical owner in both files"})
+        # Absent key and [] both say "nothing crosses"; only real disagreement fires.
+        ca = (a.get("visual") or {}).get("carry_out") or []
+        cb = (b.get("visual") or {}).get("carry_in") or []
+        if ca != cb:
+            findings.append({**base, "check": "H4 carry-pair-mismatch",
+                             "value": {"carry_out": ca, "carry_in": cb},
+                             "expected": "carry_out == carry_in across the seam"})
+    return findings, seams
+
+
+def _write_unit(root, n, beats, visual):
+    d = os.path.join(root, "context", "compartments")
+    os.makedirs(d, exist_ok=True)
+    doc = {"schema": "compartments/3",
+           "unit": {"id": "unit-%02d" % n, "visual": visual,
+                    "beats": [{"id": b} for b in beats]}}
+    with open(os.path.join(d, "unit-%02d.json" % n), "w") as fh:
+        json.dump(doc, fh)
+
+
+def selftest():
+    carry = [{"node": "tray", "state": {"visible": True}}]
+    cases = []
+
+    def run(name, setup, expect_checks):
+        with tempfile.TemporaryDirectory() as root:
+            setup(root)
+            findings, _ = check(root, 1, 2)
+            got = sorted(f["check"].split()[0] for f in findings)
+            ok = got == sorted(expect_checks)
+            cases.append((name, ok, got, sorted(expect_checks)))
+
+    def good(root):
+        so = [{"beat": "B009", "owner": "unit-01"}]
+        _write_unit(root, 1, ["B001", "B009"], {"carry_out": carry, "seam_owner": so})
+        _write_unit(root, 2, ["B010"], {"carry_in": carry, "seam_owner": so})
+    run("good seam passes", good, [])
+
+    def no_owner(root):
+        _write_unit(root, 1, ["B009"], {"carry_out": carry})
+        _write_unit(root, 2, ["B010"], {"carry_in": carry})
+    run("planted H1 no owner", no_owner, ["H1"])
+
+    def one_side(root):
+        _write_unit(root, 1, ["B009"], {"carry_out": carry,
+                                        "seam_owner": [{"beat": "B009", "owner": "unit-01"}]})
+        _write_unit(root, 2, ["B010"], {"carry_in": carry})
+    run("planted H2 one side", one_side, ["H2"])
+
+    def disagree(root):
+        _write_unit(root, 1, ["B009"], {"carry_out": carry,
+                                        "seam_owner": [{"beat": "B009", "owner": "unit-01"}]})
+        _write_unit(root, 2, ["B010"], {"carry_in": carry,
+                                        "seam_owner": [{"beat": "B009", "owner": "unit-02"}]})
+    run("planted H3 disagree", disagree, ["H3"])
+
+    def carry_bad(root):
+        so = [{"beat": "B009", "owner": "unit-02"}]
+        _write_unit(root, 1, ["B009"], {"carry_out": carry, "seam_owner": so})
+        _write_unit(root, 2, ["B010"], {"carry_in": [], "seam_owner": so})
+    run("planted H4 carry mismatch", carry_bad, ["H4"])
+
+    def missing(root):
+        _write_unit(root, 1, ["B009"], {"carry_out": carry})
+    run("planted H5 missing neighbour", missing, ["H5"])
+
+    failed = 0
+    for name, ok, got, want in cases:
+        print("%s %s (got %s, want %s)" % ("PASS" if ok else "FAIL", name, got, want))
+        failed += 0 if ok else 1
+    print("selftest: %d/%d passed" % (len(cases) - failed, len(cases)))
+    return 1 if failed else 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--plans", default=PLANS)
+    ap.add_argument("--units", default="1-14", help="range LO-HI, seams LO..HI-1")
+    ap.add_argument("--selftest", action="store_true")
+    args = ap.parse_args(argv)
+    if args.selftest:
+        return selftest()
+    try:
+        lo, hi = (int(x) for x in args.units.split("-"))
+        findings, seams = check(args.plans, lo, hi)
+    except (ValueError, KeyError, json.JSONDecodeError) as exc:
+        print("hinge_check: unreadable data: %s" % exc, file=sys.stderr)
+        return 2
+    for f in findings:
+        print(json.dumps(f))
+    print(json.dumps({"summary": {"seams_checked": seams, "findings": len(findings)}}),
+          file=sys.stderr)
+    return 1 if findings else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

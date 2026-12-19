@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "CHECKS-2251",
+  "author": "ravi",
+  "files": [
+   "core/checks/compartments_check.py",
+   "core/checks/hinge_check.py",
+   "core/checks/target_lead_check.py"
+  ],
+  "deletes": [],
+  "lines_added": 536,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "three deterministic checkers: hinge seam-owner (n-3043), TARGET lead gate (B032), compartments/transcript completeness (A1/AC1); planted selftests 6/6,7/7,6/6",
+  "enqueued_at": 1797652765.0312455
+ },
+ {
+  "job_id": "TLDR-2257",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-2257.md",
+   "hq/lane_wakeup/Context/20261218-2257.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 2257 picked none mint fault",
+  "enqueued_at": 1797652820.7217412
+ },
+ {
+  "job_id": "TLDR-B2257",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-2257.md",
+   "hq/lane_wakeup/TestB/20261218-2257.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB-2257-picked-none",
+  "enqueued_at": 1797652844.0305288
+ },
+ {
+  "job_id": "SWEEP-2303",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-2255-resp.md",
+   "hq/team_ravi/production-20261218-2259__production__2259.md"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
