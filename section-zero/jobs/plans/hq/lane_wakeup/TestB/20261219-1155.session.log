@@ -1,0 +1,20 @@
+session_id: testb-worker-20261219-1155-071c
+11:56:28 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+11:56:30 step 1 EXIT 0 bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+11:56:36 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+11:56:37 step 2 EXIT 0 asks seen/open/lens
+11:56:45 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1155 --side ravi --claim
+11:56:50 step 3 EXIT 5 lane_wake claim
+11:56:56 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-CONTEXT-U7S2-noema-REG41
+11:56:57 step 4 EXIT 0 mint_critique audit REG41
+11:57:03 step 5 RUN read REG41 pair front matter objective/sources/held_on
+11:57:03 step 5 EXIT 0 read REG41 pair
+11:57:25 step 6 RUN verify REG41 inputs sha, dependency lifecycle, type version, queue counts
+11:57:25 step 6 EXIT 0 verify REG41
+11:58:01 DECIDE critique REG41 clean: audit clean, same pinned inputs both sides, distinct S2 objective, held empty, priority 6, PDF focus, type v12 current
+11:58:01 step 7 RUN python3 plans/core/jobs/jobs.py critique PDF-SEG-CONTEXT-U7S2-noema-REG41 --pass 1 --by TestB --side ravi --verdict clean --note ...
+11:58:02 step 7 EXIT 1 jobs.py critique REG41 pass1 clean
+11:58:14 step 8 RUN check critique state REG40/REG41 pairs
+11:58:14 step 8 EXIT 0 critique state checked; pass1 REG41 already recorded by ravi-sprint1152 at 16:57Z
+11:59:20 step 9 RUN python3 plans/context/jobcommit.py TLDR-B1155 TestB-1155-wakeup --files plans/hq/lane_wakeup/TestB/20261219-1155.md plans/hq/lane_wakeup/TestB/20261219-1155.session.log --author ravi
+11:59:22 step 9 EXIT 0 jobcommit TLDR-B1155

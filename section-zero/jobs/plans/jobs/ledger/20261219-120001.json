@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "TLDR-1157",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-1157.md",
+   "hq/lane_wakeup/Context/20261219-1157.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 1157 picked none REG40 REG41 pass2 owed",
+  "enqueued_at": 1797699543.125866
+ },
+ {
+  "job_id": "TLDR-P1156",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1156.md",
+   "hq/lane_wakeup/Production/20261219-1156.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production wakeup 1156 picked none",
+  "enqueued_at": 1797699545.715336
+ },
+ {
+  "job_id": "TLDR-B1155",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1155.md",
+   "hq/lane_wakeup/TestB/20261219-1155.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1155 wakeup critique REG41",
+  "enqueued_at": 1797699562.5020833
+ },
+ {
+  "job_id": "SWEEP-1200",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-1157__context__1157.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

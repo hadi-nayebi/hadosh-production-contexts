@@ -1,0 +1,16 @@
+session_id: prod-worker-20261219-1156-374d
+11:57:15 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+11:57:18 step 1 EXIT 0 083e78ef2cc5 
+11:57:18 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+11:57:18 step 2 EXIT 0 seen 
+11:57:18 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+11:57:18 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+11:57:18 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+11:57:19 step 4 EXIT 0 allocation 
+11:57:47 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1156 --side ravi --run-kind production --claim
+11:57:52 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=5 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+11:58:05 step 6 RUN census production + open REG39/REG40 + previous resp
+11:58:05 step 6 EXIT 0 production {'CANCELLED': 5, 'HELD': 37, 'INVALIDATED': 11, 'DONE': 267, 'REJECTED': 5} open relevant: PDF-SEG-CONTEXT-U6S3-noema-REG39-R.md SUBMITTED test claimed_by=Forward-1145 PDF-SEG-CONTEXT-U6S4-noema-REG40.md PENDING test claimed_by= PDF-SEG-CONTEXT-U6S4-ravi-REG40.md PENDING test claimed_by= 
+11:59:04 DECIDE picked none exit3, production caught up, no new ask (A-699/A-707/A-1372/A-1407 already open), TLDR MINIMAL
+11:59:04 step 7 RUN python3 plans/context/jobcommit.py TLDR-P1156 "Production wakeup 1156 picked none" --files plans/hq/lane_wakeup/Production/20261219-1156.md plans/hq/lane_wakeup/Production/20261219-1156.session.log --author ravi
+11:59:05 step 7 EXIT 0 2026-12-19 11:59:05 QUEUED TLDR-P1156 report/done: Production wakeup 1156 picked none (3 files, depth 2) 

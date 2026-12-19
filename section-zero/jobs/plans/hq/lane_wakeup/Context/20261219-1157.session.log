@@ -1,0 +1,11 @@
+session_id: ctx-worker-20261219-1157-49115
+11:57:45 step 1 RUN git fetch
+11:57:48 step 1 EXIT 128 fetch
+11:57:48 step 2 RUN asks seen/open/lens
+11:57:48 step 2 EXIT 0 asks done
+11:57:55 step 3 RUN lane_wake claim
+11:58:16 step 3 EXIT 4 NONE claimable SKIPPED noema-REG39-R awaiting own-side side_review
+11:58:16 step 4 RUN census fresh pusher asks-count
+11:58:16 step 4 EXIT 0 census done
+11:59:01 step 5 RUN jobcommit TLDR
+11:59:03 step 5 EXIT 0 queued TLDR-1157 DECIDE picked-none mint starvation
