@@ -1,0 +1,13 @@
+session_id: ctx-worker-20261219-1217-dfd4d64b
+12:17:37 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP + prev 1211 TLDR
+12:17:37 step 1 EXIT 0 fresh db6d4bbaea, prev paired
+12:17:37 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1217 --side ravi --claim
+12:18:12 step 2 EXIT 4 NONE claimable, 4 SKIPPED side/own-side
+12:18:12 step 3 RUN grep lifecycle/claimed_by REG40/41 instances + asks seen/open/lens
+12:18:59 step 3 EXIT 0 REG40/41 ravi IN_REVIEW noema CLAIMABLE; asks open 194 oldest A-53; lens growth
+12:18:59 step 4 RUN census lifecycles + pusher ps + fresh head
+12:19:19 step 4 EXIT 0 census DONE859 HELD40 CLAIMABLE2(noema REG40/41) IN_REVIEW2(ravi REG40/41) PENDING2(REG42 pair pass2 owed noema); pusher 14110 alive; fresh 0627e8d71b
+12:19:19 DECIDE picked none exit4 is correct: ravi copies IN_REVIEW await noema cross, noema copies CLAIMABLE their side, REG42 PENDING pass2 owed noema; reuse A-1405, no new ask
+12:19:19 step 5 RUN write TLDR 20261219-1217.md
+12:19:43 step 5 EXIT 0 TLDR written
+12:19:43 step 6 RUN python3 plans/context/jobcommit.py TLDR-1217 "Context wakeup 1217 picked none" --files plans/hq/lane_wakeup/Context/20261219-1217.md plans/hq/lane_wakeup/Context/20261219-1217.session.log --author ravi
