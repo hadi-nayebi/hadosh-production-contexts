@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-0330b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0330-resp.md",
+   "hq/lane_wakeup/Context/20261219-0330-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0330 resp WAKEUP R15 IN_REVIEW",
+  "enqueued_at": 1797669341.515659
+ },
+ {
+  "job_id": "TLDR-0334",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0333-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0333-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "TestB response 0333 accept",
+  "enqueued_at": 1797669376.735375
+ },
+ {
+  "job_id": "SWEEP-0337",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-0334__context__0334.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
