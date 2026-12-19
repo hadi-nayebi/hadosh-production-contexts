@@ -50,8 +50,16 @@ def _no_dup_keys(pairs):
     return obj
 
 
+def _reject_constant(name):
+    # NaN/Infinity/-Infinity are Python json extensions, not strict JSON:
+    # a compartment file carrying one fails JSON.parse in the player even
+    # when both neighbours agree on the value (round-6 planted hole).
+    raise ValueError("non-strict JSON constant: %s" % name)
+
+
 def _strict_load(fh):
-    return json.load(fh, object_pairs_hook=_no_dup_keys)
+    return json.load(fh, object_pairs_hook=_no_dup_keys,
+                     parse_constant=_reject_constant)
 
 
 
@@ -280,6 +288,11 @@ def selftest():
     run("planted H5 duplicate JSON key", dup_key, ["H5"])
     def missing(root):
         _write_unit(root, 1, ["B009"], {"carry_out": carry})
+    def nonstrict(root):
+        c = [{"node": "tray", "at": float("inf")}]
+        _write_unit(root, 1, ["B009"], {"carry_out": c, "seam_owner": [{"beat": "B009", "owner": "unit-01"}]})
+        _write_unit(root, 2, ["B010"], {"carry_in": c, "seam_owner": [{"beat": "B009", "owner": "unit-01"}]})
+    run("planted H5 non-strict Infinity carry both sides", nonstrict, ["H5"])
     run("planted H5 missing neighbour", missing, ["H5"])
 
     failed = 0

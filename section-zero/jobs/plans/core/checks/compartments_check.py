@@ -47,8 +47,16 @@ def _no_dup_keys(pairs):
     return obj
 
 
+def _reject_constant(name):
+    # NaN/Infinity/-Infinity are Python json extensions, not strict JSON:
+    # a compartment file carrying one fails JSON.parse in the player even
+    # when both neighbours agree on the value (round-6 planted hole).
+    raise ValueError("non-strict JSON constant: %s" % name)
+
+
 def _strict_load(fh):
-    return json.load(fh, object_pairs_hook=_no_dup_keys)
+    return json.load(fh, object_pairs_hook=_no_dup_keys,
+                     parse_constant=_reject_constant)
 
 
 
@@ -249,6 +257,12 @@ def selftest():
         open(path, "w").write('{"unit": {"id": "unit-99", "beats": [{"id": "B001"}]},'
                               ' "unit": {"id": "unit-01", "beats": [{"id": "B001"}]}}')
     run("planted C2 duplicate JSON key", dup_key, ["C2"])
+    def nonstrict(r):
+        _plant(r, 1)
+        path = os.path.join(r, "context", "compartments", "unit-01.json")
+        doc = json.load(open(path)); doc["unit"]["beats"][0]["at"] = float("nan")
+        json.dump(doc, open(path, "w"))
+    run("planted C2 non-strict NaN in beats", nonstrict, ["C2"])
     run("planted C1+C3 both missing",
         lambda r: _plant(r, 1, compartment=False, transcript=None), ["C1", "C3"])
 

@@ -52,8 +52,16 @@ def _no_dup_keys(pairs):
     return obj
 
 
+def _reject_constant(name):
+    # NaN/Infinity/-Infinity are Python json extensions, not strict JSON:
+    # a compartment file carrying one fails JSON.parse in the player even
+    # when both neighbours agree on the value (round-6 planted hole).
+    raise ValueError("non-strict JSON constant: %s" % name)
+
+
 def _strict_load(fh):
-    return json.load(fh, object_pairs_hook=_no_dup_keys)
+    return json.load(fh, object_pairs_hook=_no_dup_keys,
+                     parse_constant=_reject_constant)
 
 
 
@@ -219,15 +227,15 @@ def selftest():
     run("planted T6 unit file missing", lambda r: None, ["T6"])
     run("planted T4 bare TARGET no at/word",
         lambda r: _write_unit(r, 1, [_beat(0.10, {"kind": "TARGET"})]), ["T4"])
-    run("planted T4 NaN at",
+    run("planted T9 NaN at (non-strict JSON)",
         lambda r: _write_unit(r, 1, [_beat(0.57, {"kind": "TARGET", "at": float("nan"),
-                                                  "word": "B001.w01"})]), ["T4"])
+                                                  "word": "B001.w01"})]), ["T9"])
     run("planted T4 bool at",
         lambda r: _write_unit(r, 1, [_beat(0.867, {"kind": "TARGET", "at": True,
                                                    "word": "B001.w01"})]), ["T4"])
-    run("planted T5 NaN lead",
+    run("planted T9 NaN lead (non-strict JSON)",
         lambda r: _write_unit(r, 1, [_beat(float("nan"), {"kind": "TARGET", "at": 0.72,
-                                                          "word": "B001.w01"})]), ["T5"])
+                                                          "word": "B001.w01"})]), ["T9"])
     run("planted T4 negative lead/at consistent",
         lambda r: _write_unit(r, 1, [_beat(-0.57, {"kind": "TARGET", "at": -0.437,
                                                    "word": "B001.w01"})]),
@@ -259,6 +267,11 @@ def selftest():
         _write_unit(r, 1, [b])
     run("planted T1+T2 pulse outside visual", outside_visual, ["T1", "T2"])
 
+    def nonstrict_elsewhere(r):
+        b = _beat(0.57, {"kind": "TARGET", "at": 0.72, "word": "B001.w01"})
+        b["visual"]["carry"] = float("inf")
+        _write_unit(r, 1, [b])
+    run("planted T9 Infinity outside pulse", nonstrict_elsewhere, ["T9"])
     def dup_key(r):
         _write_unit(r, 1, [_beat(0.57, {"kind": "TARGET", "at": 0.72,
                                         "word": "B001.w01"})])
