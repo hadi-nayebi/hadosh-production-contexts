@@ -7661,3 +7661,8 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T08:56:43Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T08:56:44Z"}
 {"ev": "add", "id": "A-1194", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Clear safety-flagged claim instructions for OPS-LANE-WAKEUP-ravi-R15-R claimed Context 0356 and reactivate or redo it; instance was not run", "evidence": "Context 0356 lane_wake exit 0 claimed OPS-LANE-WAKEUP-ravi-R15-R, claim instructions output flagged by safety check, no deliverable produced", "concept": "C425", "ts": "2026-12-19T08:57:33Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-19T08:58:43Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "growth", "ts": "2026-12-19T08:58:44Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T08:59:28Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T08:59:29Z"}
+{"ev": "add", "id": "A-1195", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Fix PDF-RAISE10 maker check produced-version parsing for raise-chain PDFs named -rNN (not -vN): third raise R30 chain earlier entries parse versions [0,0] and check2 refuses an honest chain", "evidence": "TestB 0355 PDF-RAISE10-U8-ravi-R30 checks 4/5, check2 maker exit1 chain_makers earlier entries not in produced-version order versions [0,0]; R26 maker on r19 PASS; chain Production-1659+Context-0524+TestB-1140 minted pass2 clean", "concept": "C412", "ts": "2026-12-19T08:59:36Z"}

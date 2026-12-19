@@ -1,0 +1,44 @@
+[
+ {
+  "job_id": "TLDR-0356r",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0356-resp.md",
+   "hq/lane_wakeup/Context/20261219-0356-resp.session.log",
+   "hq/team_ravi/context-20261219-0358__context__0358.md",
+   "jobs/ctx/TLDR-0356r.md"
+  ],
+  "deletes": [],
+  "lines_added": 91,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0356 blocked escalated A-1194",
+  "enqueued_at": 1797670716.330491
+ },
+ {
+  "job_id": "SWEEP-0359",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-08/RAISE10_a12ae3e8e1674abe24f7a5f7dec61f539210705bcff36f2808da5f33024d409b-ravi-r30.md",
+   "context/units/unit-08/consolidation-raise10-ravi-r30.json"
+  ],
+  "deletes": [],
+  "lines_added": 91,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "RAISE10_a12ae3e8e1674abe24f7a5f7dec61f539210705bcff36f2808da5f33024d409b-ravi-r30.md": [
+    0,
+    257
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
