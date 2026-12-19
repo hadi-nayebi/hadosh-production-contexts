@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "TLDR-2342a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2376.lock",
+   "hq/inbox_ravi/r-2376.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 2342: r-2376 answering n-3055/n-3056, hourly rates",
+  "enqueued_at": 1797655590.6439362
+ },
+ {
+  "job_id": "TLDR-2346",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-2346.md",
+   "hq/lane_wakeup/Context/20261218-2346.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 2346 picked none",
+  "enqueued_at": 1797655694.5126662
+ },
+ {
+  "job_id": "SWEEP-2349",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-2342-resp.md",
+   "hq/team_ravi/liaison-20261218-2345__liaison__2345.md",
+   "hq/team_ravi/liaison-20261218-2346__liaison__2346.md",
+   "hq/team_ravi/production-20261218-2346__production__2346.md",
+   "hq/team_ravi/testb-20261218-2345__testb__2345.md"
+  ],
+  "deletes": [],
+  "lines_added": 66,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

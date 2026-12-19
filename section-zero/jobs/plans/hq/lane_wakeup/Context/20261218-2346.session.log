@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261218-2346-b2773ff7
+23:46:27 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+23:46:30 step 1 EXIT 128 fatal: shallow file has changed since we read it 
+23:46:30 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+23:46:32 step 2 EXIT 0 seen 
+23:46:32 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+23:46:33 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+23:46:33 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+23:46:34 step 4 EXIT 0 production 
+23:46:34 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2346 --side ravi --claim
+23:47:11 step 5 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-L
+23:47:43 step 6 RUN python3 census plans/job_instances lifecycle counts
+23:47:44 step 6 EXIT 0 DONE 791 HELD 40 zero CLAIMABLE/SUBMITTED/IN_REVIEW
+23:47:44 DECIDE picked none is mint fault repeat A-1069/A-1105, resp-debt repeat A-852, no new duplicate asks; fetch exit128 shallow-changed noted F3
+23:48:11 step 7 RUN python3 plans/context/jobcommit.py TLDR-2346 Context wakeup 2346 picked none --files plans/hq/lane_wakeup/Context/20261218-2346.md plans/hq/lane_wakeup/Context/20261218-2346.session.log plans/hq/asks.jsonl --author ravi
+23:48:14 step 7 EXIT 0 jobcommit TLDR-2346
