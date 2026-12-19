@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "TLDR-B1110",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1110.md",
+   "hq/lane_wakeup/TestB/20261219-1110.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1110 picked none exit3 REG39 pending approval, A-1391",
+  "enqueued_at": 1797696782.2511253
+ },
+ {
+  "job_id": "TLDR-1111",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1111.md",
+   "hq/lane_wakeup/Context/20261219-1111.session.log",
+   "hq/lane_wakeup/TestB/20261219-1110-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1110-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 55,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: TestB response 1110 accept"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wakeup 1111 picked none exit3 REG39 pass2 owed noema A-1392",
+  "enqueued_at": 1797696807.451627
+ },
+ {
+  "job_id": "SWEEP-1114",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1108-resp.md",
+   "hq/team_ravi/context-20261219-1111__context__1111.md",
+   "hq/team_ravi/production-20261219-1111__production__1111.md"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

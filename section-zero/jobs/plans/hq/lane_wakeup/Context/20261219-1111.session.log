@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261219-1111-a1
+11:11:21 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+11:11:23 step 1 EXIT 0 fresh head b539510569
+11:11:30 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v15 and prev 1108 wakeup+resp present
+11:11:30 step 2 EXIT 0 prev resp present, no resp-debt named
+11:12:00 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+11:12:00 step 3 EXIT 0 seen; open many REPEATED incl A-1387; lens production
+11:12:05 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1111 --side ravi --claim
+11:12:10 step 4 EXIT 3 lane_wake claim result above
+11:12:18 step 5 RUN census lifecycle counts in plans/job_instances + fresh head
+11:12:50 step 6 RUN python3 plans/hq/asks.py add REG39 pass2
+11:13:07 step 5 EXIT 0 census DONE857 HELD40 PENDING2 REG39 pass2 owed noema, reviews owed 0, fresh e910099088
+11:13:07 DECIDE picked none exit3 correct; REG39 not claimable until noema pass2; register A-1392, A-1387 stands
+11:13:07 step 6 EXIT 0 ask A-1392 added
+11:13:07 step 7 RUN write TLDR 20261219-1111.md and jobcommit TLDR-1111
+11:13:07 step 7 EXIT 0 TLDR written
