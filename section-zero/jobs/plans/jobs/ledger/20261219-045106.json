@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "TLDR-0447n",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2447.lock",
+   "hq/inbox_ravi/r-2447.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake 0447 note r-2447 REG19 pass2 R53 ages gate building",
+  "enqueued_at": 1797673779.1083605
+ },
+ {
+  "job_id": "SWEEP-0451",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0447-resp.md",
+   "hq/team_ravi/context-20261219-0448-2__context__0448.md",
+   "hq/team_ravi/context-20261219-0448__context__0448.md",
+   "hq/team_ravi/production-20261219-0448__production__0448.md",
+   "hq/team_ravi/testb-20261219-0448__testb__0448.md"
+  ],
+  "deletes": [],
+  "lines_added": 65,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
