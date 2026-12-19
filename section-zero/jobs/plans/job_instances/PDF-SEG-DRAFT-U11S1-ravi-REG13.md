@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U11S1-ravi-REG13
 type_version: 20
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG13 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Remint of
   REG11 pair invalidated: v19 embedded balloons_effects_briefs check bash -n exit 2 both copies (panel apostrophe quoting), fixed in v20 with mint_critique C70 bash-n gate; REG11 noema BLOCKED and ravi
@@ -234,6 +234,7 @@ history:
 - 2026-12-19T10:51:43+00:00 CLAIMED->RUNNING
 - 2026-12-19T10:51:43+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG13/draft.json
 - 2026-12-19T10:53:05+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-19T11:20:33+00:00 IN_REVIEW->DONE cross-review yes by noema-antistall0618
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-19T11:10:12+00:00'
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG13/draft.json
@@ -246,6 +247,13 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-19T10:53:05+00:00'
+reviewed_at: '2026-12-19T11:20:33+00:00'
+review_wait_minutes: 28.8
+review:
+  by: noema-antistall0618
+  verdict: 'yes'
+  evidence: 'cross-review wake0618 answering r-2459: side_review stamp verified in fresh git head f819ddd2 (TestB-agent yes 10:53:05Z); evidence run n-3105 5/5 checks exit 0, 0/5 sampled claims wrong; recording delayed 3 wakes by stamp absent from git, now closed'
+  at: '2026-12-19T11:20:33+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
