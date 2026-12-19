@@ -1,0 +1,19 @@
+session_id: ctx-worker-20261219-0256-135592-1797666998
+02:56:43 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+02:56:44 step 1 EXIT 0
+02:56:44 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+02:56:45 step 2 EXIT 0
+02:56:45 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+02:56:45 step 3 EXIT 1
+02:56:45 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+02:56:45 step 4 EXIT 0
+02:57:01 step 5 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx0256-open.txt
+02:57:01 step 5 EXIT 0 146 open, 146 REPEATED, oldest A-53; step3 exit1 was head broken-pipe
+02:57:01 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0256 --side ravi --claim
+02:57:26 step 6 EXIT 3 lane_wake claim
+02:57:31 step 7 RUN census lifecycle counts in plans/job_instances
+02:57:31 step 7 EXIT 0 census
+02:57:31 DECIDE picked none exit3, no owed reviews in census, repeat A-1069/A-1105 not new ask
+02:57:46 step 8 RUN write TLDR 20261219-0256.md
+02:57:46 step 8 EXIT 0 TLDR written
+02:57:50 step 9 RUN python3 plans/context/jobcommit.py TLDR-0256 "Context 0256 picked none" --files plans/hq/lane_wakeup/Context/20261219-0256.md plans/hq/lane_wakeup/Context/20261219-0256.session.log plans/hq/asks.jsonl --author ravi

@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "TLDR-B0255",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0255.md",
+   "hq/lane_wakeup/TestB/20261219-0255.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB wakeup 0255 picked none",
+  "enqueued_at": 1797667060.353138
+ },
+ {
+  "job_id": "TLDR-0256",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0256.md",
+   "hq/lane_wakeup/Context/20261219-0256.session.log",
+   "hq/lane_wakeup/TestB/20261219-0255-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0255-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 0256 picked none"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0255 accept",
+  "enqueued_at": 1797667071.5243723
+ },
+ {
+  "job_id": "TLDR-P0256",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0256.md",
+   "hq/lane_wakeup/Production/20261219-0256.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0256 wakeup picked none caught up, U8 v10 landed unscored",
+  "enqueued_at": 1797667091.8492107
+ }
+]

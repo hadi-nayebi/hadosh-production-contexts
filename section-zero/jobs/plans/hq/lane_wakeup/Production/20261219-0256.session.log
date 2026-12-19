@@ -1,0 +1,14 @@
+session_id: prod-20261219-0256-b7c41d92
+02:56:18 step 1 RUN read OPS-LANE-WAKEUP.md + plans AGENTS + MULTITASKING.md; git fetch origin muse/sz-jobs
+02:56:18 step 1 EXIT 0 type v15 read; fetch ok
+02:56:30 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+02:56:30 step 2 EXIT 0 seen; 192 open asks; lens allocation
+02:56:40 step 3 RUN read previous Production 20261219-0253.md and -resp.md
+02:56:40 step 3 EXIT 0 0253 caught up, resp-debt 4, resp exit: none
+02:56:55 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0256 --side ravi --run-kind production --claim
+02:57:15 step 4 EXIT 3 NONE claimable; ESCALATION resp-debt debt=4 oldest 20261218-0110; running own none
+02:57:20 step 5 RUN production census from instance front matter; U6/U7/U8 STATUS.json; resp-debt files ls; git fetch + head
+02:57:36 step 5 EXIT 0 DONE 267 HELD 37 all C173 REJECTED 5 INVALIDATED 11 CANCELLED 5, 0 open; U6 v16 98 U7 v17 96 U8 STATUS v9 71; resp files absent for 0110/0223/0446/0150; head e84b57d5f2
+02:57:40 step 6 RUN ls unit-08 v10 pdf/score; grep asks.jsonl U8 v10
+02:57:40 step 6 EXIT 0 unit-08-ravi-v10.pdf landed 02:56, no score-v10.md, STATUS still v9 rendering (stale); A-1167 already open on v10 stall
+02:58:00 step 7 DECIDE picked none caught up, no production MINT ask; route resp-debt/exit:none/U8 v10 scoring to agent/main via existing asks
