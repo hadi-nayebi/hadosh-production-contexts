@@ -1,0 +1,18 @@
+session_id: testb-20261218-2129-2c51f9aa07a7
+21:29:22 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py
+21:29:22 step 1 EXIT 0 both present, stamp 20261218-2129
+21:29:40 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v15, plans/AGENTS.md, plans/job_types/AGENTS.md, previous TestB 20261218-2126 pair
+21:29:40 step 2 EXIT 0 previous wake paired, picked none
+21:30:00 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+21:30:03 step 3 EXIT 0 fetch_exit=0
+21:30:03 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+21:30:03 step 4 EXIT 0 seen
+21:30:03 step 5 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+21:30:04 step 5 EXIT 0 124 open, all REPEATED, oldest A-37
+21:30:04 step 6 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+21:30:04 step 6 EXIT 0 allocation
+21:30:10 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2129 --side ravi --claim
+21:30:19 step 7 EXIT 4 NONE claimable; resp-debt 4 oldest 20261218-1603; 5 UNIT-PDF mint-on-empty unresolved segments_file/unit_num; 1 SUBMITTED already review-stamped skipped
+21:30:40 step 8 RUN grep lifecycle counts plans/job_instances/*.md
+21:30:40 step 8 EXIT 0 1 SUBMITTED (already stamped), 0 IN_REVIEW, so reviews/xrev/pass2 owed 0
+DECIDE picked none is a mint fault, not a lane choice; A-37 already open so re-print it, never reword into a new ask

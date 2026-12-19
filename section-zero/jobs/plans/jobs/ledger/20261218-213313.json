@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "TLDR-B2129",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-2129.md",
+   "hq/lane_wakeup/TestB/20261218-2129.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 2129 picked none, UNIT-PDF mint-on-empty unresolved segments_file/unit_num",
+  "enqueued_at": 1797647514.6467438
+ },
+ {
+  "job_id": "TLDR-2128",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-2128-resp.md",
+   "hq/lane_wakeup/Context/20261218-2128-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2128",
+  "enqueued_at": 1797647537.4259658
+ },
+ {
+  "job_id": "TLDR-2130",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-2129-resp.md",
+   "hq/lane_wakeup/TestB/20261218-2129-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2129 accept",
+  "enqueued_at": 1797647541.124562
+ },
+ {
+  "job_id": "TLDR-2127b",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 461,
+  "lines_removed": 370,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "streams 4-6 check: review queue 1 age<30m, pass2 live owed 1 held, stars 55 unchanged; hourly+ledger regen",
+  "enqueued_at": 1797647560.943577
+ },
+ {
+  "job_id": "SWEEP-2133",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2347.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

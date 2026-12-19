@@ -1,6 +1,6 @@
 # Star ledger — 5 stars to graduate
 
-Generated 2026-12-18T21:50:29.731336+00:00 from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. Stars 55 · graduated 9/101 · 450 stars to go · 5 held (not counted). Catalog: 101 counted + 2 unlisted drafts (OPS-LANE-TLDR, TLDR-NOEMA); star denominator 505.
+Generated 2026-12-19T02:32:28.259981+00:00 from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. Stars 55 · graduated 9/101 · 450 stars to go · 5 held (not counted). Catalog: 101 counted + 2 unlisted drafts (OPS-LANE-TLDR, TLDR-NOEMA); star denominator 505.
 
 ## Stars
 
@@ -48,12 +48,12 @@ Generated 2026-12-18T21:50:29.731336+00:00 from git (`muse/sz-jobs`), by `_plan_
 | 10 | ASSET-PLAN | 4 | star | v20/v20 | yes | 1.4 | 4.2 | 23 | 0 | none | 113.0 | 64.4 | 236.4 |
 | 10 | ASSET-PLAN | 5 | star | v20/v20 | yes | 2.3 | 5.6 | 0 | 0 | none | 0 | 204.7 | -0.0 |
 | 14 | PDF-FRESH-CHECK | 1 | star | v11/v11 | yes | 6.1 | 3.9 | 10 | 0 | none | 34.6 | 254.9 | 535.9 |
-| 14 | PDF-FRESH-CHECK | 2 | star | v12/v12 | yes | 4.5 | 10.0 | 18 | 0 | v12 | 163.6 | 67.3 | 1180.6 |
-| 14 | PDF-FRESH-CHECK | 3 | star | v12/v12 | yes | 5.8 | 10.0 | 4 | 0 | none | 37.8 | 84.4 | 25.8 |
+| 14 | PDF-FRESH-CHECK | 2 | star | v12/v12 | yes | 4.5 | 10.0 | 18 | 0 | none | 163.6 | 67.3 | 1180.6 |
+| 14 | PDF-FRESH-CHECK | 3 | star | v12/v12 | yes | 5.8 | 10.0 | 4 | 0 | v12 | 37.8 | 84.4 | 25.8 |
 | 14 | PDF-FRESH-CHECK | 4 | star | v12/v12 | yes | 6.5 | 12.0 | 2 | 0 | none | 16.5 | 103.0 | 20.8 |
 | 14 | PDF-FRESH-CHECK | 5 | star | v13/v13 | yes | 3.5 | 10.0 | 7 | 0 | v13 | 48.9 | 100.6 | 280.1 |
 | 15 | PDF-LEGIBILITY | 1 | star | v16/v16 | yes | 3.6 | 4.2 | 40 | 4 | none | 105.8 | 120.9 | 1503.1 |
-| 15 | PDF-LEGIBILITY | 2 | star | v16/v16 | yes | 4.2 | 6.0 | 12 | 0 | v16 | 57.4 | 283.9 | 251.2 |
+| 15 | PDF-LEGIBILITY | 2 | star | v16/v16 | yes | 4.2 | 6.0 | 12 | 0 | none | 57.4 | 283.9 | 251.2 |
 | 15 | PDF-LEGIBILITY | 3 | star | v16/v16 | yes | 4.1 | 6.0 | 0 | 0 | none | 0 | 291.0 | 9.7 |
 | 15 | PDF-LEGIBILITY | 4 | star | v16/v16 | yes | 4.5 | 5.0 | 4 | 0 | none | 17.4 | 278.3 | 26.3 |
 | 15 | PDF-LEGIBILITY | 5 | star | v16/v16 | yes | 4.4 | 5.0 | 1 | 0 | none | 5.0 | 330.4 | 10.6 |
@@ -80,7 +80,7 @@ Generated 2026-12-18T21:50:29.731336+00:00 from git (`muse/sz-jobs`), by `_plan_
 | 1 | PDF-SEGMENT | 5/5 | yes | yes | 48 | 0 | v16 | none | 22 |
 | 2 | PDF-SEG-CONTEXT | 5/5 | yes | yes | 108 | 2 | v12 | none | 14 |
 | 3 | PDF-SEG-DRAFT | 5/5 | yes | yes | 90 | 4 | v19 | v19 | 29 |
-| 4 | PDF-PANEL-IMAGE | 5/5 | yes | yes | 218 | 0 | v13 | v12, v13 | 17 |
+| 4 | PDF-PANEL-IMAGE | 5/5 | yes | yes | 223 | 0 | v13 | v12, v13 | 17 |
 | 5 | OPS-LANE-WAKEUP | 3/5 | no | yes | 24 | 1 | v15 | none | 24 |
 | 6 | OPS-LANE-RESPOND | 0/5 | no | no | 36 | 4 | v16 | v15, v16 | 19 |
 | 7 | PDF-SEG-IMAGE | 5/5 | yes | yes | 85 | 0 | v13 | v13 | 19 |
@@ -94,7 +94,7 @@ Generated 2026-12-18T21:50:29.731336+00:00 from git (`muse/sz-jobs`), by `_plan_
 | 15 | PDF-LEGIBILITY | 5/5 | yes | yes | 134 | 4 | v17 | none | 17 |
 | 16 | PDF-RAISE10 | 4/5 | no | no | 54 | 0 | v10 | none | 16 |
 | 17 | PDF-STAMP80 | 0/5 | no | no | 27 | 0 | v11 | v11 | 12 |
-| 18 | UNIT-PDF | 0/5 | no | no | 2 | 0 | v11 | v11 | 10 |
+| 18 | UNIT-PDF | 0/5 | no | no | 2 | 0 | v12 | v11, v12 | 10 |
 
 ## Every run
 
@@ -255,7 +255,7 @@ Generated 2026-12-18T21:50:29.731336+00:00 from git (`muse/sz-jobs`), by `_plan_
 | PDF-SEG-CONTEXT-U11S6-noema-REG17 | v12 | DONE | 7.0 | 639904e5,c3276094,633a678c | 04:25 | ravi-TestB-agent:yes |
 | PDF-SEG-CONTEXT-U11S4-ravi-REG18 | v12 | DONE | 2.0 | 02ed877b,c3276094,633a678c | 15:30 | noema-pipeline-next1070:yes |
 | PDF-SEG-CONTEXT-U11S4-noema-REG18 | v12 | KILLED | untimed | 02ed877b,c3276094,633a678c | - | - |
-| PDF-SEG-CONTEXT-U11S4-noema-REG18-R | v12 | IN_REVIEW | 5.0 | 02ed877b,c3276094,633a678c | 16:42 | - |
+| PDF-SEG-CONTEXT-U11S4-noema-REG18-R | v12 | DONE | 5.0 | 02ed877b,c3276094,633a678c | 16:42 | ravi-sprint1642-xrev:yes |
 | PDF-SEG-DRAFT-U6S1-ravi | v5 | DONE | 0.8 | 63f7522f,22cffb4b,988ce062 | 20:56 | noema:yes |
 | PDF-SEG-DRAFT-U6S1-noema | v5 | DONE | 0.6 | 903f9070,63f7522f,bbac75a0 | 21:07 | ravi:yes |
 | PDF-SEG-DRAFT-U6S1-ravi-R | v5 | DONE | 1.1 | 903f9070,63f7522f,bbac75a0 | 21:14 | noema:yes |
@@ -562,8 +562,13 @@ Generated 2026-12-18T21:50:29.731336+00:00 from git (`muse/sz-jobs`), by `_plan_
 | PDF-PANEL-IMAGE-u4p2-P4-noema-CAL3 | v11 | DONE | 6.0 | cd3798bd,cce2e863,8e9517cd,293bf267,c4e2aa94,706cbec7 | 23:16 | ravi-sprint2332-xreview:yes |
 | PDF-PANEL-IMAGE-U6S1P1-ravi-REG11 | v13 | DONE | 2.4 | 02ed877b,0883a4c0,263ee387,b647dcbb | 14:16 | noema-pipeline-next1025:yes |
 | PDF-PANEL-IMAGE-U6S1P1-noema-REG11 | v13 | REJECTED | 8.0 | 02ed877b,0883a4c0,263ee387,b647dcbb | 14:16 | ravi-TestB-agent:no |
-| PDF-PANEL-IMAGE-U6S1P1-ravi-REG12 | v13 | PENDING | untimed | 02ed877b,0883a4c0,263ee387,b647dcbb | - | - |
-| PDF-PANEL-IMAGE-U6S1P1-noema-REG12 | v13 | PENDING | untimed | 02ed877b,0883a4c0,263ee387,b647dcbb | - | - |
+| PDF-PANEL-IMAGE-U6S1P1-noema-REG12 | v13 | INVALIDATED | untimed | 02ed877b,0883a4c0,263ee387,b647dcbb | - | - |
+| PDF-PANEL-IMAGE-U6S1P1-ravi-REG13 | v13 | REJECTED | 13.2 | 02ed877b,0883a4c0,263ee387,b647dcbb | 18:27 | ravi-sprint1837-xrev:no |
+| PDF-PANEL-IMAGE-U6S1P1-noema-REG13 | v13 | REJECTED | 7.0 | 02ed877b,0883a4c0,263ee387,b647dcbb | 17:59 | TestB-agent:no |
+| PDF-PANEL-IMAGE-U6S1P2-ravi-REG14 | v13 | DONE | 6.8 | 02ed877b,2308eb1d,d61269f5,b647dcbb | 19:29 | noema-antistall1943:yes |
+| PDF-PANEL-IMAGE-U6S1P2-noema-REG14 | v13 | DONE | 1.6 | 02ed877b,2308eb1d,d61269f5,b647dcbb | 20:11 | noema-antistall2048:yes |
+| PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R | v13 | DONE | 15.0 | 02ed877b,0883a4c0,263ee387,b647dcbb | 20:27 | noema-antistall2053:yes |
+| PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R | v13 | SUBMITTED | 3.0 | 02ed877b,0883a4c0,263ee387,b647dcbb | 21:23 | noema-antistall2103:no |
 | OPS-LANE-WAKEUP-ravi-R1 | v14 | REJECTED | 2.4 | adc2efa6,167ebc3f,94df39f0,ab5a6c51 | 00:25 | ravi-adjudication:no |
 | OPS-LANE-WAKEUP-noema-R1 | v14 | DONE | 1.2 | adc2efa6,167ebc3f,94df39f0,ab5a6c51 | 01:18 | ravi-Production-agent:yes |
 | OPS-LANE-WAKEUP-ravi-R2 | v14 | DONE | 1.4 | adc2efa6,167ebc3f,94df39f0,ab5a6c51 | 00:24 | Execute-agent:yes |
@@ -844,10 +849,10 @@ Generated 2026-12-18T21:50:29.731336+00:00 from git (`muse/sz-jobs`), by `_plan_
 | PDF-APPLY-U6-ravi-R4 | v7 | INVALIDATED | untimed | 443b3db7,0ca80619,4a14fde7,3a7e1415 | - | - |
 | PDF-APPLY-U6-noema-R3 | v7 | INVALIDATED | untimed | 443b3db7,0ca80619,4a14fde7,3a7e1415 | - | - |
 | PDF-APPLY-U6-noema-R4 | v7 | INVALIDATED | untimed | 443b3db7,0ca80619,4a14fde7,3a7e1415 | - | - |
-| PDF-APPLY-U6-ravi-R6 | v7 | HELD | untimed | 51d0bd76,baf43a9c,4a14fde7,3a7e1415 | - | - |
+| PDF-APPLY-U6-ravi-R6 | v7 | INVALIDATED | untimed | 51d0bd76,baf43a9c,4a14fde7,3a7e1415 | - | - |
 | PDF-APPLY-U6-noema-R5 | v7 | INVALIDATED | untimed | 51d0bd76,93cdae47,4a14fde7,3a7e1415 | - | - |
 | PDF-APPLY-U6-ravi-R5 | v7 | INVALIDATED | untimed | 51d0bd76,93cdae47,4a14fde7,3a7e1415 | - | - |
-| PDF-APPLY-U6-noema-R6 | v7 | HELD | untimed | 51d0bd76,baf43a9c,4a14fde7,3a7e1415 | - | - |
+| PDF-APPLY-U6-noema-R6 | v7 | INVALIDATED | untimed | 51d0bd76,baf43a9c,4a14fde7,3a7e1415 | - | - |
 | PDF-APPLY-U6-ravi-R7 | v7 | INVALIDATED | untimed | 51d0bd76,0ca80619,01003fcb,5bad382d,b8cad0b2,52d2b248,9c9bc657,ae8a8661,3a7e1415 | - | - |
 | PDF-APPLY-U10-ravi-R20 | v7 | INVALIDATED | untimed | 51d0bd76,d0da1c61,fd4a51a1,67367eb6,e3cd8e93,e1a77c7f,ce0d0669,d8fcf85d,ba64f711,18763a19 | - | - |
 | PDF-APPLY-U10-noema-R20 | v7 | INVALIDATED | untimed | 51d0bd76,d0da1c61,fd4a51a1,67367eb6,e3cd8e93,e1a77c7f,ce0d0669,d8fcf85d,ba64f711,18763a19 | - | - |
@@ -1200,23 +1205,23 @@ Generated 2026-12-18T21:50:29.731336+00:00 from git (`muse/sz-jobs`), by `_plan_
 
 ## Totals
 
-- Runs: 1097 (325 untimed) · failed rounds 18 · copies pending other side 288
-- Cost: worker-minutes per star 43.25 (runs only; cross-reviews and owner fixes carry no start stamp yet, so they are not in this number)
-- Runs per star 19.95 · fix versions per star 0.11
+- Runs: 1102 (324 untimed) · failed rounds 18 · copies pending other side 288
+- Cost: worker-minutes per star 44.1 (runs only; cross-reviews and owner fixes carry no start stamp yet, so they are not in this number)
+- Runs per star 20.04 · fix versions per star 0.09
 - Duration: mean wall-minutes per star 186.8 (round start or previous star → star, waits included)
 - Peak concurrent runs measured 7
 
 ## Projection (estimate)
 
-- Throughput across open jobs together: 0.37–0.8 stars per wall-hour (middle 0.38).
-- 450 stars to go → about 562.9–1206.1 wall-hours (middle 1198.6), if the rate holds. An estimate, not a commitment.
+- Throughput across open jobs together: 0.36–0.8 stars per wall-hour (middle 0.38).
+- 450 stars to go → about 562.9–1244.5 wall-hours (middle 1198.6), if the rate holds. An estimate, not a commitment.
 - Ceiling if all three open jobs keep one round in flight at the measured per-star pace: 0.91 stars/h → about 494.0 wall-hours. Not reached yet: rounds have mostly waited on reviews and fixes, not run side by side.
-- Based on 55 stars, 325 untimed run(s); first rounds of easy PDF jobs, so later jobs may be slower.
+- Based on 55 stars, 324 untimed run(s); first rounds of easy PDF jobs, so later jobs may be slower.
 
 ## Capacity check
 
 - Model: 3 open jobs × (2 runs + 2 cross-reviews) = up to 12 concurrent workers; measured peak concurrent runs 7.
-- Machine now: load 2.19 on 4 CPUs = 55% (ceiling 80%) → room.
+- Machine now: load 5.19 on 4 CPUs = 130% (ceiling 80%) → over ceiling.
 
 ## How the estimate is computed
 

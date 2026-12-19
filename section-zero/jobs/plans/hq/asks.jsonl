@@ -6659,3 +6659,5 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T02:30:33Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T02:30:34Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T02:30:35Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T02:32:47Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T02:32:47Z"}
