@@ -8775,3 +8775,7 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T15:40:03Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T15:40:30Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T15:40:30Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T15:41:14Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T15:41:14Z"}
+{"ev": "add", "id": "A-1380", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi-side test work for TestB: lane_wake exit4 NONE claimable 1040, REG37 pair both bound to noema stamps, 0 eligible for TestB", "evidence": "TestB 1040 lane_wake exit4 NONE claimable, resp-debt 8 oldest 20261218-1603, fresh head c447b9d56a35", "concept": "C149", "ts": "2026-12-19T15:41:55Z"}
+{"ev": "add", "id": "A-1381", "job": "sz-prod-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "record critique pass2 (non-minting side) on PDF-SEG-CONTEXT U6S2 REG38 pair so pair can go CLAIMABLE", "evidence": "Production 1041 lane_wake exit3 NONE claimable; REG38 pair PENDING minted_by ravi pass1 clean ravi-mint1034 15:40:28Z, pass2 owed noema, production DONE267 HELD37 0 open", "concept": "C312", "ts": "2026-12-19T15:41:58Z"}

@@ -1,0 +1,14 @@
+session_id: testb-worker-20261219-1040-1797694859
+10:41:11 step 1 RUN git fetch repo muse/sz-jobs + read OPS-LANE-WAKEUP v15 + previous TLDR 1037
+10:41:14 step 1 EXIT 0 fresh head c447b9d56a35
+10:41:14 step 2 RUN asks seen/open/lens --job sz-testb-lane-tldr
+10:41:14 step 2 EXIT 0 asks seen/open/lens done
+10:41:22 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1040 --side ravi --claim
+10:41:40 step 3 EXIT 4 lane_wake claim result in scratch
+10:41:55 step 4 RUN grep lifecycle REG37 pair + fresh head + asks add MINT picked-none
+10:41:55 step 4 EXIT 0 REG37 states verified + ask added
+10:42:15 DECIDE picked none is mint/cross-side bound, not TestB fault; REG37 stamps owed noema
+10:42:15 step 5 RUN write TLDR 20261219-1040.md
+10:42:15 step 5 EXIT 0 TLDR written
+10:42:24 step 6 RUN jobcommit TLDR-B1040
+10:42:43 step 6 EXIT 0 jobcommit queued TLDR-B1040

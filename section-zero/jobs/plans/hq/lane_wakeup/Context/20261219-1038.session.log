@@ -1,0 +1,30 @@
+session_id: worker-20261219-1038-context
+10:40:00 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+10:40:02 step 1 EXIT 0  
+10:40:02 step 2 RUN git -C /home/hatch/workspace/section-zero/repo rev-parse --short=10 FETCH_HEAD
+10:40:02 step 2 EXIT 0 e771eb4703 
+10:40:02 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+10:40:02 step 3 EXIT 0 seen 
+10:40:02 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+10:40:03 step 4 EXIT 0 open asks captured to scratch/ctx1038_asks.txt
+10:40:03 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+10:40:03 step 5 EXIT 0 truth 
+10:40:09 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1038 --side ravi --claim
+10:40:14 step 6 EXIT 5 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none CRITIQUE: own role(s) had nothing pickable; 2 test round(s) owe a critique pass this lane may record CRITIQUE JOB: pass 1 on PDF-SEG-CONTEXT-U6S2-noema-REG38 (no claim; Hadi 01:30 create->criticize->update, 01:31 proactive).   1. python3 plans/core/jobs/mint_critique.py audit --ids PDF-SE
+10:40:22 step 7 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-CONTEXT-U6S2-noema-REG38
+10:40:23 step 7 EXIT 0 PDF-SEG-CONTEXT-U6S2-noema-REG38              PENDING    p0 clean 
+10:40:29 step 8 RUN read REG38 pair + REG37 states (front matter)
+10:40:29 step 8 EXIT 0 REG38 pair and REG37 front matter read
+10:40:35 step 9 RUN grep key fields REG38 pair + diff
+10:40:35 step 9 EXIT 0 key fields and pair diff read
+10:40:44 step 10 RUN verify REG38 inputs exist + depends/prev lifecycle
+10:40:45 step 10 EXIT 0 inputs present, depends/prev checked
+10:40:55 step 11 RUN census lifecycles + active instances
+10:40:55 step 11 EXIT 0 census done
+10:41:33 DECIDE critique clean: audit p0 clean, inputs exist, depends PDF-SEGMENT-U6-ravi-PROD DONE, prev U6S1 PROD DONE, pair diff side tokens only, same input_sha, held_on empty priority5 type v12
+10:41:33 step 12 RUN python3 plans/core/jobs/jobs.py critique PDF-SEG-CONTEXT-U6S2-noema-REG38 --pass 1 --by Context --side ravi --verdict clean --note <checked>
+10:41:34 step 12 EXIT 1 critique record attempted
+10:42:10 step 13 RUN write plans/hq/lane_wakeup/Context/20261219-1038.md
+10:42:10 step 13 EXIT 0 TLDR written
+10:42:18 step 14 RUN python3 plans/context/jobcommit.py TLDR-1038 Context wakeup 1038 critique REG38 duplicate xrev owed --files TLDR+log --author ravi
+10:42:21 step 14 EXIT 0 jobcommit TLDR-1038

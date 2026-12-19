@@ -1,0 +1,22 @@
+session_id: prod-20261219-1041-8c41a7e2
+10:40:03 step 1 RUN read OPS-LANE-WAKEUP.md v15, plans/AGENTS.md, job_types/AGENTS.md, 20261219-1036.md, MULTITASKING.md
+10:40:23 step 1 EXIT 0 previous 1036 resp present; fresh git fetch muse/sz-jobs FETCH_HEAD daab66b824c3 15:39:59Z
+10:40:23 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+10:40:23 step 2 EXIT 0 seen
+10:40:23 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+10:40:23 step 3 EXIT 0 200 open asks, A-123..A-1378, 199 repeated
+10:40:23 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+10:40:23 step 4 EXIT 0 production
+10:40:36 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1041 --side ravi --run-kind production --claim
+10:40:44 step 5 EXIT 3 NONE claimable; ESCALATION resp-debt debt=5 oldest 20261218-0110, pick not blocked; no review/cross-review/pass-2 offered
+10:40:44 step 6 RUN raw instance census by lifecycle/run_kind
+10:40:44 step 6 EXIT 0 production DONE267 HELD37 0 CLAIMABLE/PENDING/SUBMITTED/IN_REVIEW; test PENDING2 SUBMITTED1 IN_REVIEW1
+10:41:14 step 7 RUN identify open test instances + PIPELINE head
+10:41:14 step 7 EXIT 0 REG37 ravi IN_REVIEW / noema SUBMITTED Forward-1033; REG38 U6S2 pair PENDING pass1 clean ravi-mint1034 15:40:28Z pass2 owed noema; PIPELINE generated 11:54:47Z still CLAIMABLE2
+10:41:25 step 8 RUN grep REG38 in open asks
+10:41:25 step 8 EXIT 1 no existing REG38 ask
+10:41:59 step 9 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind NOEMA --resp production --concept C312 REG38 pass2
+10:41:59 step 9 EXIT 0 A-1381
+10:42:06 DECIDE picked none exit3 is caught-up claimable production except graduated-no-production A-1372; no owed review this lane can stamp; route resp-debt, REG38 pass2, stale PIPELINE
+10:42:06 step 10 RUN python3 plans/context/jobcommit.py TLDR-P1041 Production-1041-picked-none --files plans/hq/lane_wakeup/Production/20261219-1041.md plans/hq/lane_wakeup/Production/20261219-1041.session.log plans/hq/asks.jsonl --author ravi
+10:42:52 step 10 EXIT 0 QUEUED TLDR-P1041 (3 files, depth 4)

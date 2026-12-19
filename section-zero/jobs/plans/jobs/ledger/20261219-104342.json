@@ -1,0 +1,108 @@
+[
+ {
+  "job_id": "TLDR-1038",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-1038.md",
+   "hq/lane_wakeup/Context/20261219-1038.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wakeup 1038 critique REG38 duplicate xrev owed",
+  "enqueued_at": 1797694941.1370862
+ },
+ {
+  "job_id": "TLDR-B1040",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1040.md",
+   "hq/lane_wakeup/TestB/20261219-1040.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1040 picked none exit4 REG37 bound noema resp-debt 8",
+  "enqueued_at": 1797694963.551562
+ },
+ {
+  "job_id": "SPEC-1042a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 661,
+  "lines_removed": 661,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 315",
+  "enqueued_at": 1797694970.974154
+ },
+ {
+  "job_id": "TLDR-P1041",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1041.md",
+   "hq/lane_wakeup/Production/20261219-1041.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production-1041-picked-none",
+  "enqueued_at": 1797694972.4718077
+ },
+ {
+  "job_id": "TLDR-1041",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1040-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1040-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1040 accept",
+  "enqueued_at": 1797694983.6860633
+ },
+ {
+  "job_id": "SWEEP-1043",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1036-resp.md",
+   "hq/team_ravi/production-20261219-1040__production__1040.md",
+   "hq/team_ravi/testb-20261219-1039__testb__1039.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
