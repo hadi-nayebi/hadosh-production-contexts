@@ -1458,9 +1458,11 @@ def side_review_errs(paths, existing, contents, existing_contents=None):
         gained = [e for e in nh if e not in oh] if old is not None else list(nh)
         hist_claim = any(re.search(r"side[-_]review", e) for e in gained)
         sr_changed = sr != ofm.get("side_review") if old is not None else sr is not None
+        rv = fm.get("review")
+        rv_changed = rv != ofm.get("review") if old is not None else rv is not None
         trigger = (nlc == "IN_REVIEW"
                    or (nlc == "DONE" and kind == "test" and olc != "DONE")
-                   or hist_claim or sr_changed)
+                   or hist_claim or sr_changed or rv_changed)
         if not trigger:
             continue
         claimed = str(fm.get("claimed_by") or "").strip()
@@ -1495,6 +1497,26 @@ def side_review_errs(paths, existing, contents, existing_contents=None):
                 if _missing:
                     bad.append("sample-5 evidence missing " + " + ".join(_missing)
                                + " (n-3161 conjunction, batch mirror)")
+        # n-3165/n-3168 cross door: direct-batch cross review stamp on a
+        # sample-5 type must carry the same conjunction as side_review;
+        # thin cross evidence ("cites resolved 0/5 sha checked") passed []
+        # here while jobs.py review refused it (REG38 shape). Landed
+        # wake1213 on e1efd256 (context_pack rule 36 already in; this
+        # hunk was the remaining piece, lock-held to 17:27Z).
+        if rv_changed and isinstance(rv, dict) and rv and \
+                re.search(r"sample[- ]?5", str(fm.get("review_method") or ""), re.I):
+            ev = str(rv.get("evidence") or "")
+            _missing = []
+            if not re.search(r"\b[01]\s*(?:/\s*5|of\s+5)\b", ev):
+                _missing.append("wrong-count (0/5 or 1/5)")
+            if not re.search(r"\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b", ev, re.I):
+                _missing.append("cite/blob hex token (bare cite/blob/sha words do not count)")
+            if len(re.findall(r"\(\d+\)", ev)) < 3 and ev.count(",") + ev.count(";") < 3:
+                _missing.append("enumerated sampled claims ((1)..(5) or a claim list)")
+            if _missing:
+                bad.append("cross-review sample-5 evidence missing "
+                           + " + ".join(_missing)
+                           + " (n-3161 conjunction, batch cross mirror)")
         if bad:
             errs.append(f"side-review stamp gate: {olc or 'new'}->{nlc or '?'}"
                         f"{' + side-review history line' if hist_claim else ''} without valid "
@@ -2377,6 +2399,22 @@ def selftest():
         "checks 2/2 sampled exact",
         "sampled 5 - (1) Purpose, (2) panels, (3) balloon, (4) carry_in, "  # no ": " in unquoted YAML evidence (plant bug: field parsed absent)
         "(5) axes; cites 63f7522f 3a7e1415, wrong-count 0/5"))) == []; ok += 1
+    # n-3165/n-3168 cross-door plants: thin cross review refuses, good
+    # cross passes, unchanged legacy cross passes (rv_changed gate)
+    _good_side = _s5m + _stamp.replace(
+        "checks 2/2 sampled exact",
+        "sampled 5 - (1) Purpose, (2) panels, (3) balloon, (4) carry_in, "
+        "(5) axes; cites 63f7522f, wrong-count 0/5")
+    _inrev = _sinst("IN_REVIEW", _good_side)
+    def _cross(ev):
+        return _sinst("DONE", _good_side + "review:\n  by: Cross-1\n"
+                      "  verdict: yes\n  evidence: '" + ev + "'\n")
+    assert any("cross-review sample-5" in e for e in _sval(
+        _cross("cites resolved 0/5 sha checked"), old=_inrev)); ok += 1
+    _good_cross = _cross("sampled (1) a (2) b (3) c (4) d (5) e "
+                         "cites 63f7522f wrong-count 0/5")
+    assert _sval(_good_cross, old=_inrev) == []; ok += 1
+    assert _sval(_good_cross, old=_good_cross) == []; ok += 1
 
     # Rule 35 ledger-quote plants (n-3141): quote 58/11 citing fca153c6
     # at a later head without the stale label refuses; labelled passes.
