@@ -235,9 +235,9 @@ def wall_mats(k):
     n1 = N(nt, 'ShaderNodeTexWhiteNoise', noise_dimensions='3D'); L(nt, cellv.outputs[0], n1.inputs['Vector'])
     n2 = N(nt, 'ShaderNodeTexWhiteNoise', noise_dimensions='4D'); L(nt, cellv.outputs[0], n2.inputs['Vector']); n2.inputs['W'].default_value = 7.0
     # round 15 (r14 review B3: a random per-window checker of black and gold read as dated CG): rooms are lit in clusters, as people
-    # live and work (a block of 3 bays by 2 floors is either in use or not), and fewer of them (world.city.windows.backdropLit scales the
+    # live and work (a block of 3 bays by 2 floors is either in use or not), and fewer of them (world.city.windows.litScale scales the
     # JSON's lit fraction, so every story change of the lit fraction still plays, in proportion). Within a lit block 70% of rooms are on.
-    LK = float(world['city']['windows'].get('backdropLit', 1.0))
+    LK = float(world['city']['windows'].get('litScale', 1.0))
     cellc = N(nt, 'ShaderNodeCombineXYZ'); L(nt, math_(nt, 'ADD', math_(nt, 'FLOOR', math_(nt, 'DIVIDE', gu, 3.0)), math_(nt, 'MULTIPLY', xface, 100.0)), cellc.inputs[0]); L(nt, math_(nt, 'FLOOR', math_(nt, 'DIVIDE', fl, 2.0)), cellc.inputs[1]); L(nt, math_(nt, 'MULTIPLY', bidn, 991.0), cellc.inputs[2])
     nc = N(nt, 'ShaderNodeTexWhiteNoise', noise_dimensions='3D'); L(nt, cellc.outputs[0], nc.inputs['Vector'])
     ltc = math_(nt, 'MINIMUM', math_(nt, 'MULTIPLY', lt, LK/0.7), 1.0)

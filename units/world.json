@@ -6374,8 +6374,8 @@
    "coldLit_why": "the old industrial district fills with cold electric light on 'run a factory' and fills further on 'the strength of our hands' (more windows, not only brighter ones), so it reads at 3.5 km",
    "color_why": "honey, not orange: warm rooms with people in them",
    "cold_why": "the industrial past keeps its electric blue, muted so it reads as memory, not a warning",
-   "backdropLit": 0.45,
-   "backdropLit_why": "round 15 (r14 review B3: the rendered city read as a black-and-gold checker, every other window lit at random): in the rendered city rooms are lit in blocks of 3 bays by 2 floors, and the JSON's lit fraction is scaled by 0.45, so about 14% of rooms are lit at rest and 27% where the electric wave has passed; every change the story makes to the lit fraction still plays, in proportion"
+   "litScale": 0.45,
+   "litScale_why": "round 15 (r14 review B3: the rendered city read as a black-and-gold checker, every other window lit at random): in the rendered city and in the engine's own city (act 1) rooms are lit in blocks of 3 bays by 2 floors, and the JSON's lit fraction is scaled by 0.45, so about 14% of rooms are lit at rest and 27% where the electric wave has passed; every change the story makes to the lit fraction still plays, in proportion"
   },
   "wall": "#272b42",
   "roof": "#20233a",

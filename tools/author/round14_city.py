@@ -39,9 +39,9 @@ for pl in W['plates']:
     if pl['id'] in ('room17', 'room17_wl', 'room17_wr', 'room17_c'):
         pl['opacity'] = [[0, 1], [55.0, 0, "hold"]]
         pl['opacity_why'] = "round 15: from 55 s the 2017 study is part of the rendered backdrop (tools/blender/room2017.py), so the engine's own room plates step aside; the page plates stay, drawn over it"
-W['city']['windows']['backdropLit'] = 0.45
-W['city']['windows']['backdropLit_why'] = ("round 15 (r14 review B3: the rendered city read as a black-and-gold checker, every other window lit at random): in the "
-    "rendered city rooms are lit in blocks of 3 bays by 2 floors, and the JSON's lit fraction is scaled by 0.45, so about 14% of rooms are lit at rest "
+W['city']['windows']['litScale'] = 0.45
+W['city']['windows']['litScale_why'] = ("round 15 (r14 review B3: the rendered city read as a black-and-gold checker, every other window lit at random): in the "
+    "rendered city and in the engine's own city (act 1) rooms are lit in blocks of 3 bays by 2 floors, and the JSON's lit fraction is scaled by 0.45, so about 14% of rooms are lit at rest "
     "and 27% where the electric wave has passed; every change the story makes to the lit fraction still plays, in proportion")
 W['backdrops'] = [{"asset": aid, "time": [t0, t1], "start": 0, "why": why} for aid, src, t0, t1, why in SHOTS]
 W['backdrops_why'] = ("round 14 (r13 review B3: the box city read as dated CG): in these two shots the city is the Blender render, at the film's dusk, "

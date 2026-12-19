@@ -313,7 +313,7 @@
     }`;
   const CITY_F = `
     uniform vec3 uWall; uniform vec3 uRoof; uniform vec3 uWin; uniform vec3 uWinB; uniform vec3 uFogC; uniform float uFog;
-    uniform float uLit; uniform vec4 uWave; uniform float uWinGain; uniform vec4 uDistGain; uniform float uSeed; uniform vec3 uTint; uniform vec4 uTintZone; uniform float uTintGain; uniform float uWaveCold; uniform float uOnly;
+    uniform float uLit; uniform vec4 uWave; uniform float uWinGain; uniform vec4 uDistGain; uniform float uSeed; uniform vec3 uTint; uniform vec4 uTintZone; uniform float uTintGain; uniform float uWaveCold; uniform float uOnly; uniform float uLitK;
     varying vec3 vW; varying vec3 vN; varying vec4 vI; varying vec2 vSz; varying float vDepth;
     float h(vec3 q){ q = fract(q*0.1031 + uSeed*0.017); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y)*q.z); }
     void main(){
@@ -360,7 +360,10 @@
         // in different pixels; the hash amplifies that into per-pixel noise inside every window (the "static" of r7 review B3), so the id is
         // rounded back to its whole value before it is hashed: one window, one lit/unlit decision, one warmth
         float bid = floor(vI.y + 0.5);
-        float lit = step(h(vec3(bid, fl, cl + (abs(vN.x) > 0.5 ? 100.0 : 0.0))), lt);
+        // round 15 (r14 review B3: a random per-window checker read as dated CG): rooms are lit in blocks of 3 bays by 2 floors, as people
+        // live and work, and the JSON lit fraction is scaled by city.windows.litScale (uLitK), the same rule as the rendered city (tools/blender/soft_city.py)
+        float ltc = min(lt*uLitK/0.7, 1.0);
+        float lit = step(h(vec3(bid + 13.0, floor(fl/2.0), floor(cl/3.0) + (abs(vN.x) > 0.5 ? 100.0 : 0.0))), ltc)*step(h(vec3(bid, fl, cl + (abs(vN.x) > 0.5 ? 100.0 : 0.0))), 0.7);
         float warm = h(vec3(bid + 7.0, fl, cl));
         vec3 wc = vI.z > 0.5 ? uWinB : mix(uWin, uWin*vec3(1.0, 0.86, 0.7), warm);
         vec3 wa = vI.z > 0.5 ? uWinB : uWin*vec3(1.0, 0.93, 0.85);
@@ -373,7 +376,7 @@
         c = mix(c, c*0.55 + uFogC*0.05, inWin*(1.0 - lit)*(1.0 - far));
         // a lit room is brightest low in the window (a lamp below the sill line) and dims toward the top, so a near window reads as a room, not a flat panel (r9)
         float room = 0.80 + 0.20*smoothstep(0.78, 0.36, f.y);
-        vec3 lightW = mix(wc*inWin*lit*(0.55 + 0.45*warm)*room, wa*mask*lt*0.28*0.775, far)*g;
+        vec3 lightW = mix(wc*inWin*lit*(0.55 + 0.45*warm)*room, wa*mask*lt*uLitK*0.28*0.775, far)*g;
         c += lightW;
         if (uOnly > 0.5) { float fk0 = 1.0 - exp(-uFog*uFog*vDepth*vDepth); gl_FragColor = vec4(lightW*(1.0 - fk0), 1.0); return; }
         // a facade is lit slightly from below by the street (light falls off with height)
@@ -491,7 +494,7 @@
       g.setAttribute('iBox', new T.InstancedBufferAttribute(new Float32Array(boxes), 4)); g.setAttribute('iInfo', new T.InstancedBufferAttribute(new Float32Array(info), 4)); g.instanceCount = info.length/4;
       const w = c.windows || {};
       this.cityU = {uWall: {value: col(c.wall || '#0b1224')}, uRoof: {value: col(c.roof || '#070b16')}, uWin: {value: col(w.color || '#ffd9a0')}, uWinB: {value: col(w.cold || '#8fb3ff')}, uFogC: {value: this.fogC}, uFog: {value: 0},
-        uLit: {value: 0.3}, uWave: {value: new T.Vector4(0, 0, -1, 0)}, uWinGain: {value: 1}, uDistGain: {value: new T.Vector4(1, 1, 0, 0)}, uSeed: {value: seed}, uTint: {value: col('#000000')}, uTintZone: {value: new T.Vector4(0, 0, 0, 0)}, uTintGain: {value: 0}, uWaveCold: {value: 0}, uOnly: {value: 0}};
+        uLit: {value: 0.3}, uWave: {value: new T.Vector4(0, 0, -1, 0)}, uWinGain: {value: 1}, uDistGain: {value: new T.Vector4(1, 1, 0, 0)}, uSeed: {value: seed}, uTint: {value: col('#000000')}, uTintZone: {value: new T.Vector4(0, 0, 0, 0)}, uTintGain: {value: 0}, uWaveCold: {value: 0}, uOnly: {value: 0}, uLitK: {value: 1}};
       const m = new T.Mesh(g, new T.ShaderMaterial({vertexShader: CITY_V, fragmentShader: CITY_F, uniforms: this.cityU})); m.frustumCulled = false; m.renderOrder = -5; this.scene.add(m); this.cityM = m.material;   // first after the sky, so over a backdrop its depth is in place before motes and plates
       this.cityCount = info.length/4; this.buildings = []; for (let k = 0; k < info.length/4; k++) this.buildings.push({x: boxes[k*4], z: boxes[k*4+1], w: boxes[k*4+2], d: boxes[k*4+3], h: info[k*4]});
       // the street lights: one light every 'spacing' metres along every street, as static motes (the electric grid)
@@ -539,7 +542,7 @@
       this.cam.fov = sample(c.fov, t, 40); this.cam.updateProjectionMatrix(); this.cam.updateMatrixWorld();
       const fog = n.fog || {}; const fd = sample(fog.density, t, 0.0004);
       this.groundU.uFog.value = fd; if (this.lights) this.groundU.uPool.value = sample(this.lights.spec.gain, t, 1)*((this.n.ground || {}).pool ?? 0);
-      if (this.cityU) { const w = (n.city.windows || {}); this.cityU.uFog.value = fd; this.cityU.uWinGain.value = sample(w.gain, t, 1); this.cityU.uLit.value = sample(w.lit, t, 0.3);
+      if (this.cityU) { const w = (n.city.windows || {}); this.cityU.uFog.value = fd; this.cityU.uWinGain.value = sample(w.gain, t, 1); this.cityU.uLit.value = sample(w.lit, t, 0.3); this.cityU.uLitK.value = w.litScale ?? 1;
         if (w.wave) { const W = w.wave; const c0 = Array.isArray(W.center[0]) ? sample(W.center, t, [0, 0]) : W.center; this.cityU.uWave.value.set(c0[0], c0[1], sample(W.radius, t, -1), sample(W.lit, t, 0.6)); } this.cityU.uWaveCold.value = sample(w.waveCold, t, 0);
         this.cityU.uDistGain.value.set(1, sample(w.coldGain, t, 1), sample(w.coldLit, t, 0), 0);
         const tint = n.city.tint; if (tint) { this.cityU.uTint.value = col(tint.color); this.cityU.uTintZone.value.set(...sample(tint.zone, t, [0, 0, 0, 0])); this.cityU.uTintGain.value = sample(tint.gain, t, 0); } }
