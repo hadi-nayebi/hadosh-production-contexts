@@ -1,0 +1,9 @@
+session_id: worker-execute-20261218-1930-5944f1d5
+RUN sync.py targeted exit 0 head 5944f1d59e193d69134ac0762f00636b5853982b quota 4990 sync-set 5/5 OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 Execute=builder
+RUN lane_wake.py --lane Execute --worker Execute-1930 --side noema --claim exit 0 REVIEW deadline-reassigned REG13-noema RD-Execute-00313084 resp-debt 40
+DECIDE worker does not stamp review; responder stamps verdict
+RUN tree check P1.png blob ce26576a977b identical plate; materialized local copy sha256 0fea07a6f5eb sync gap only
+RUN 5 deliverable checks verbatim extracted from instance front matter exit 0 5/5 seam 0.161 inset 0.281 lettering 0 provenance shas match
+RUN census 1149 CLAIMABLE 0 IN_REVIEW 1
+DECIDE visual composition kept recommend yes; no forbidden trait
+RUN TLDR deliverable check 1 (fresh v12 shape) see wake-manifest
