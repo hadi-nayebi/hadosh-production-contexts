@@ -1,0 +1,14 @@
+session_id: testb-worker-202612191212-1694413616
+12:13:25 step 1 RUN git fetch muse/sz-jobs; asks seen/open/lens; read OPS-LANE-WAKEUP v15 + prev 1208 pair
+12:13:25 step 1 EXIT 0 fresh head c2fd988b33, lens truth, prev picked none resp present
+12:13:33 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1212 --side ravi --claim
+12:13:37 step 2 EXIT 0 lane_wake claim (see TLDR)
+12:14:12 step 3 RUN deliverable checks verbatim (pdf_checks context + purpose grep; container_checks note)
+12:14:14 step 3 EXIT 0 checks 2/2 exit 0
+12:14:50 step 4 RUN sample 5 claims vs pinned transcript/segments/standards + partner pack + lifecycle
+12:14:50 step 4 EXIT 0 sampled claims resolve; lifecycle DONE by ravi-Production-agent 17:14:09Z parallel stamp
+12:15:43 step 5 RUN asks.py add duplicate cross-review allocation ask
+12:15:43 step 5 EXIT 0 ask add
+12:16:27 DECIDE worker does not stamp cross-review; parallel ravi-Production-agent stamp DONE yes verified, agent verifies instead of re-stamping
+12:16:27 step 6 RUN write TLDR 20261219-1212.md and jobcommit TLDR-B1212
+12:16:27 step 6 EXIT 0 TLDR written

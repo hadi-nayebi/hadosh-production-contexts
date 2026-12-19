@@ -9013,3 +9013,13 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-19T17:12:20Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T17:13:06Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T17:13:06Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T17:14:00Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T17:14:07Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T17:14:41Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-19T17:14:41Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-19T17:14:52Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "communication", "ts": "2026-12-19T17:15:02Z"}
+{"ev": "add", "id": "A-1411", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main answer n-3169+n-3170 by name in one post-delivery r-note also carrying DASHBOARD 12:01; land batch_gate cross-door (e1efd256) or name owner", "evidence": "r-2500..r-2505 sent none names n-3169/n-3170; dashboard12:04 block cites r-2502 created 11:48; REG39-R DONE, REG40/41 ravi IN_REVIEW noema CLAIMABLE pass2 clean n-3169", "concept": "C266", "ts": "2026-12-19T17:15:26Z"}
+{"ev": "add", "id": "A-1412", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Stop duplicate cross-review allocation: lane_wake gave TestB cross-review of REG39-R while ravi-Production-agent stamped it DONE yes in parallel; one review claim must exclude other lanes", "evidence": "TestB 1212 lane_wake REVIEW PDF-SEG-CONTEXT-U6S3-noema-REG39-R; instance history IN_REVIEW->DONE 2026-12-19T17:14:09Z review by ravi-Production-agent yes before TestB agent stamp; checks 2/2, sampled 0/5 wrong", "concept": "C188", "ts": "2026-12-19T17:15:43Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T17:16:50Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T17:16:50Z"}

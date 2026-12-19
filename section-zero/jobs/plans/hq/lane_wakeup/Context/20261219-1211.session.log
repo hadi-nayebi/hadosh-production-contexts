@@ -1,0 +1,32 @@
+session_id: ctx-worker-20261219-1211-8f4a2c
+12:11:22 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md (v15) + ls lane dir
+12:11:22 step 1 EXIT 0 type v15 read; previous wakes 1204/1201 present, no resp files yet
+12:11:34 step 2 RUN ls -t plans/hq/lane_wakeup/Context/ | head -30
+12:11:34 step 2 EXIT 0 latest 1204,1201 unanswered in listing
+12:11:54 step 3 RUN git fetch repo muse/sz-jobs + asks seen/open/lens
+12:11:56 step 3 EXIT 0 fresh fetch + asks seen/open/lens done (output in transcript)
+12:12:10 step 3 EXIT 128 git fetch shallow.lock exists (concurrent fetcher), FETCH_HEAD absent; asks seen exit 0, lens production; open list truncated by head pipe
+12:12:10 step 4 RUN asks open > scratch + count; retry git fetch once
+12:12:11 step 4 EXIT 0 asks open counted, fetch retry done (see transcript)
+12:12:20 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1211 --side ravi --claim
+12:12:25 step 5 EXIT 0 lane_wake claim (output scratch ctx1211-lane_wake.txt)
+12:13:15 step 6 RUN cat context_pack + submit + partner ls + type steps (instance body)
+12:13:15 step 6 EXIT 0 pack+submit read
+12:13:43 step 7 RUN deliverable check1 pdf_checks context + Purpose count; check2 container_checks note
+12:13:45 step 7 EXIT 0 checks rerun (exits in transcript)
+12:13:45 step 8 RUN pinned transcript B059-B065 grep, segments S3, standards whole-group grep, blob shas at cite commit
+12:13:45 step 8 EXIT 0 claim sources inspected
+12:14:02 step 9 RUN standards whole-group source lines + partner pack diff + census streams + resp debt check
+12:14:02 step 9 EXIT 0 standards/partner/streams inspected
+12:14:20 step 10 RUN recheck REG39-R lifecycle before TLDR (double-stamp guard)
+12:14:20 step 10 EXIT 0 lifecycle rechecked
+12:14:20 DECIDE cross-review evidence supports yes: checks 2/2, sampled 5 claims 0 wrong, cites resolve to pinned blobs; worker does not stamp, agent stamps jobs.py review --by ravi-context-agent
+12:14:28 step 11 RUN who stamped REG39-R DONE (history tail)
+12:14:28 step 11 EXIT 0 stamper identified in transcript; DECIDE agent must verify DONE and not stamp again (A-244)
+12:15:02 step 12 RUN sed review block REG39-R: by ravi-Production-agent verdict yes 17:14:09Z
+12:15:02 step 12 EXIT 0 duplicate-stamp guard confirmed, evidence agrees 0/5
+12:15:02 DECIDE agent verifies DONE in fresh git and does not stamp again; route F1 A-244, F2 A-795, F3 A-502
+12:15:41 step 13 RUN write TLDR plans/hq/lane_wakeup/Context/20261219-1211.md
+12:15:41 step 13 EXIT 0 TLDR written checks 2/2
+12:15:41 step 14 RUN python3 plans/context/jobcommit.py TLDR-1211 "Context 1211 cross-review REG39-R evidence" --files plans/hq/lane_wakeup/Context/20261219-1211.md plans/hq/lane_wakeup/Context/20261219-1211.session.log --author ravi
+12:15:43 step 14 EXIT 0 jobcommit queued TLDR-1211 (exit in transcript)

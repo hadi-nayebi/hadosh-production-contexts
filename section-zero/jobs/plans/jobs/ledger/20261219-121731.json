@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-1211",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-1211.md",
+   "hq/lane_wakeup/Context/20261219-1211.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 1211 cross-review REG39-R evidence",
+  "enqueued_at": 1797700543.3987544
+ },
+ {
+  "job_id": "TLDR-B1212",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1212.md",
+   "hq/lane_wakeup/TestB/20261219-1212.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1212 cross-review REG39-R verified checks 2/2 sampled 0/5 wrong, parallel DONE stamp found",
+  "enqueued_at": 1797700597.5399845
+ },
+ {
+  "job_id": "SWEEP-1217",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1213-resp.md",
+   "hq/team_ravi/liaison-20261219-1215__liaison__1215.md",
+   "hq/team_ravi/manifesto-20261219-1214-2__manifesto__1214.md",
+   "hq/team_ravi/manifesto-20261219-1214__manifesto__1214.md",
+   "hq/team_ravi/production-20261219-1215__production__1215.md"
+  ],
+  "deletes": [],
+  "lines_added": 62,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
