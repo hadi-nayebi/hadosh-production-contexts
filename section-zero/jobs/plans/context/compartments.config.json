@@ -1,5 +1,5 @@
 {
- "_readme": "Section Zero per-video config for the generic compartments core (plans/core/compartments/). Paths relative to base (= the polish dir). Landed unit files live in plans/context/compartments/ and are pointed at directly (learning-1643 row 55364: config previously pointed unit-01/03 at missing work/c3-staging mirror, so check_all checked only unit-05 while landed 01/03 went unchecked — queued/staging target is not landed, L-838). Units not yet migrated stay pointed at work/c3-staging (missing = migration pending, exit 3); C3-MIGRATE rows repoint each unit here when it lands. Hadi 2026-12-14 13:56 + 14:12.",
+ "_readme": "Section Zero per-video config for the generic compartments core (plans/core/compartments/). Paths relative to base (= the polish dir). Landed unit files live in plans/context/compartments/ and are pointed at directly (learning-1643 row 55364: config previously pointed unit-01/03 at missing work/c3-staging mirror, so check_all checked only unit-05 while landed 01/03 went unchecked — queued/staging target is not landed, L-838). Units not yet migrated stay pointed at work/c3-staging (missing = migration pending, exit 3); C3-MIGRATE rows repoint each unit here when it lands. Hadi 2026-12-14 13:56 + 14:12. 2026-12-19 video-build V9: unit-04 landed at plans/context/compartments/unit-04.json (copied from staging sz-next a4cdc6b), config repointed.",
  "video": "section-zero",
  "base": "../..",
  "root": "work/c3-staging/section-zero-b001-035.final.json",
@@ -20,7 +20,7 @@
   },
   {
    "id": "unit-04",
-   "file": "work/c3-staging/system/scenes/section-zero/unit-04.json"
+   "file": "plans/context/compartments/unit-04.json"
   },
   {
    "id": "unit-05",
