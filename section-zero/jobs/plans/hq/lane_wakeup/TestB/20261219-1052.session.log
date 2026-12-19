@@ -1,0 +1,14 @@
+session_id: TestB-worker-20261219-1052-a1
+10:53:02 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short=12 FETCH_HEAD
+10:53:12 step 1 EXIT 0 fresh head 17a442e9fa40
+10:53:12 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open --job sz-testb-lane-tldr; lens --job sz-testb-lane-tldr --next
+10:53:18 step 2 EXIT 0/0/0 asks/lens saved scratch, lens truth, oldest A-37 age 893 runs/3823m
+10:53:18 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1052 --side ravi --claim
+10:53:31 step 3 EXIT 4 lane_wake NONE claimable, resp-debt 8 oldest 20261218-1603
+10:53:31 step 4 RUN grep lifecycle/claimed_by/side_review REG37+REG38 pair; fresh head
+10:54:12 step 4 EXIT 0 lifecycles verified REG37/REG38 ravi IN_REVIEW noema SUBMITTED
+10:54:12 DECIDE picked none exit4; both ravi copies IN_REVIEW awaiting noema cross-review, both noema copies SUBMITTED awaiting noema own-side stamp, 0 eligible TestB; repeat MINT ask A-37/A-1380 not re-added
+10:54:12 step 5 RUN write TLDR 20261219-1052.md
+10:54:12 step 5 EXIT 0 TLDR written
+10:54:12 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1052 wakeup --files plans/hq/lane_wakeup/TestB/20261219-1052.md plans/hq/lane_wakeup/TestB/20261219-1052.session.log --author ravi
+10:54:20 step 6 EXIT 0 jobcommit TLDR-B1052 queued

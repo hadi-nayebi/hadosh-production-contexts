@@ -1,0 +1,10 @@
+session_id: worker-20261219-1053-context
+10:53:46 step 1 RUN git fetch muse/sz-jobs + lane_wake claim + asks seen/open/lens
+10:53:37 step 1 EXIT 0 fresh fetch 17a442e9fa; prev 1050 wakeup has paired resp
+10:54:00 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+10:54:00 step 2 EXIT 0 seen ok; 188 open oldest A-53 REPEATED; lens allocation
+10:54:10 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1053 --side ravi --claim
+10:54:15 step 3 EXIT 4 NONE claimable; SKIPPED REG37 pair + REG38 pair (ravi own-side, noema awaiting own side_review)
+10:54:20 step 4 RUN census lifecycle counts + REG37/REG38 claimed_by
+10:54:20 step 4 EXIT 0 CLAIMABLE 0 PENDING 0 SUBMITTED 2 IN_REVIEW 2 DONE 853 HELD 40; no eligible Context review/xrev/pass2
+DECIDE picked none exit 4; reuse A-1374, no duplicate ask; actions route stamps to noema/own side via agent

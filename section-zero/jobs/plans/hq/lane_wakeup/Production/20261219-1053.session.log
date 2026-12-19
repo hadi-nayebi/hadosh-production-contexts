@@ -1,0 +1,12 @@
+session_id: prod-worker-20261219-1053-145976
+10:53:36 step 1 RUN git fetch + asks seen/open/lens + lane_wake claim
+10:54:21 step 1 EXIT 0 git fetch muse/sz-jobs 17a442e9fa; prev 1051 resp present
+10:54:21 step 2 RUN asks seen/open/lens
+10:54:21 step 2 EXIT 0 seen ok, open 201 lines, lens growth
+10:54:21 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1053 --side ravi --run-kind production --claim
+10:54:21 step 3 EXIT 3 NONE claimable, resp-debt 5 oldest 20261218-0110
+10:54:21 step 4 RUN grep CLAIMABLE/PENDING + REG37/38 lifecycle
+10:54:21 step 4 EXIT 0 0 CLAIMABLE 0 PENDING; ravi REG37/38 IN_REVIEW, noema SUBMITTED
+DECIDE picked none is caught-up except A-1372 graduated-no-production mint owed; no new ask (all repeated, not reworded)
+10:54:21 step 5 RUN write TLDR + jobcommit TLDR-P1053
+10:54:21 step 5 EXIT 0 TLDR written
