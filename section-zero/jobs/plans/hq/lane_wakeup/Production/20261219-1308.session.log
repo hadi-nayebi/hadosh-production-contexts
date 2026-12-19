@@ -1,0 +1,16 @@
+session_id: prod-worker-20261219-1308-m4q9
+13:08:45 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v15; read prev 1305 TLDR+resp
+13:08:45 step 1 EXIT 0 fresh head 845247d769acee21380241348b0f96c910693716; prev picked none exit3 REG43 offered, resp says REG43 already DONE
+13:08:45 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+13:09:05 step 2 EXIT 0 asks seen ok, open 209 all REPEATED A-123..A-1430, lens communication
+13:09:05 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1308 --side ravi --run-kind production --claim
+13:09:09 step 3 EXIT 3 lane_wake output in scratch prod1308
+13:09:24 step 4 RUN census production + REG40-44 states local and fresh git + inbox latest
+13:10:01 step 4 EXIT 0 production 325 DONE267 HELD37 open0; git 376b41c9b2 REG43-noema DONE REG42-ravi IN_REVIEW REG44 pair SUBMITTED git, REG44-ravi IN_REVIEW local only; inbox_noema latest n-3178 13:03
+13:10:01 DECIDE picked none caught up, no MINT ask; REG44-noema side-review owed is new ask, other findings covered A-1424/A-1430
+13:10:01 step 5 RUN asks.py add NOEMA REG44-noema side review
+13:10:38 step 5 EXIT 0 ask A-1432 added
+13:10:38 step 6 RUN write TLDR 20261219-1308.md; jobcommit TLDR-P1308 --files TLDR session-log plans/hq/asks.jsonl --author ravi
+13:10:59 step 6 EXIT 0 QUEUED TLDR-P1308 depth 9, 3 files
+13:10:59 step 7 RUN verify TLDR bound lines once + queue entry
+13:10:59 step 7 EXIT 0 bound lines once each, commit queued TLDR-P1308

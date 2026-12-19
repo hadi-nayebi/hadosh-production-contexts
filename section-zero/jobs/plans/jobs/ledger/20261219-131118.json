@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-B1307",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1307.md",
+   "hq/lane_wakeup/TestB/20261219-1307.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB-1307-picked-none",
+  "enqueued_at": 1797703814.2119813
+ },
+ {
+  "job_id": "TLDR-P1308",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1308.md",
+   "hq/lane_wakeup/Production/20261219-1308.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Production wakeup 1308 picked none caught up REG43 done A-1432"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1308 picked none caught up REG43 done A-1432",
+  "enqueued_at": 1797703839.1277497
+ },
+ {
+  "job_id": "TLDR-1308",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1307-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1307-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1307 accept",
+  "enqueued_at": 1797703844.2616172
+ }
+]
