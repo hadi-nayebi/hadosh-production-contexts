@@ -96,7 +96,7 @@ def check(plans, lo, hi, tol):
         try:
             with open(path) as fh:
                 unit = _strict_load(fh)["unit"]
-        except (ValueError, KeyError, TypeError, OSError) as exc:
+        except (ValueError, KeyError, TypeError, OSError, RecursionError) as exc:
             counts[uid] = None
             findings.append({"unit": uid, "check": "T9 unit-shape-bad",
                              "value": "unreadable compartment: %s" % exc,
@@ -107,7 +107,8 @@ def check(plans, lo, hi, tol):
         if (not isinstance(unit, dict) or unit.get("id") != uid
                 or not isinstance(beats, list) or not beats
                 or any(not isinstance(b, dict) or not isinstance(b.get("id"), str)
-                       or not b["id"].strip() for b in beats)):
+                       or not b["id"].strip() for b in beats)
+                or len({b["id"] for b in beats}) != len(beats)):
             findings.append({"unit": uid, "check": "T9 unit-shape-bad",
                              "value": "unit.id/beats malformed",
                              "expected": "unit.id == %s, beats non-empty dicts with id" % uid})
@@ -279,6 +280,15 @@ def selftest():
         txt = open(p).read()
         open(p, "w").write('{"unit": {"id": "unit-99", "beats": []},' + txt[1:])
     run("planted T9 duplicate JSON key", dup_key, ["T9"])
+    def dup_beat(r):
+        b = _beat(0.57, {"kind": "TARGET", "at": 0.72, "word": "B001.w01"})
+        _write_unit(r, 1, [b, dict(b)])
+    run("planted T9 duplicate beat id", dup_beat, ["T9"])
+    def deep_nest(r):
+        _write_unit(r, 1, [_beat(0.57, {"kind": "TARGET", "at": 0.72, "word": "B001.w01"})])
+        p = os.path.join(r, "context", "compartments", "unit-01.json")
+        open(p, "w").write('{"unit": ' + "[" * 5000 + "]" * 5000 + "}")
+    run("planted T9 deep nesting no traceback", deep_nest, ["T9"])
     failed = 0
     for name, ok, got, want in cases:
         print("%s %s (got %s, want %s)" % ("PASS" if ok else "FAIL", name, got, want))

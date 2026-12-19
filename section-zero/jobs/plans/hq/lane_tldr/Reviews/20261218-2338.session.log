@@ -1,0 +1,11 @@
+session_id: Reviews-2338
+RUN sync.py exit 0 head 08f216a4641f1c8c567122c6e06cf087b7f35cdb core_remaining 4927 todo 10 fetched diff-first
+RUN lane_wake.py --lane Reviews --worker Reviews-2338 --side noema --claim exit 3 NONE claimable resp-debt picker=32 mint_queue empty no refusals
+RUN audit.py exit 0 instances 1160 CLAIMABLE=0 SUBMITTED/IN_REVIEW=0
+RUN audit2.py exit 0 reviews_wakeups 108 resp 75 debt 33 mint_queue 0 entries
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Reviews=reviewer previous 2328 no-resp n-3054 n-3055 r-2374
+DECIDE picked none, picker+census agree, no picker fault
+DECIDE resp-debt escalation-only per OPS-LANE-TLDR v12, off-by-one 33 file vs 32 picker carried
+DECIDE batcher rule: prepare WAKEUP+log locally only, commit queued TLDR-2338, no push/card
+UNCLEAR r-2374 park duplicate-keys vs n-3055 round-5 already fixed — leads reconcile; CHECKS-HARDEN rebase target moved to round-5
+SKIP mint/build/side:ravi/own-production review — none claimable, lane never mints

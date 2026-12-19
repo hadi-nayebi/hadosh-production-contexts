@@ -1,0 +1,7 @@
+session_id: worker-execute-20261218-2337-3a1eb544
+RUN read prior Execute 2331 WAKEUP + fetch.log exit 0
+RUN fetch.py fresh head exit 0 head 3a1eb544a5de quota 4949/5000 compare 8b5a4f52c406...3a1eb544a5de 5 commits 73 files zero job_instances changes
+RUN grep REG13-R lifecycle DONE claimed_by Forward-2118 exit 0; read n-3055 (blind 76/72, checker round-5, mint_queue drained, builders stopped) exit 0
+RUN sync-set 5/5 present, types OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16 Execute=builder, resp-debt 106, Execute tail ends 2331
+DECIDE picked none: no claimable side:noema instance; blind/checker/review is main-chat, no minted lane instance; builders stopped
+DECIDE prepare WAKEUP+log locally queued TLDR-2337 for main batcher; no remote write, no approval card

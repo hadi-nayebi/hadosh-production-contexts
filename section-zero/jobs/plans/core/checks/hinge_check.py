@@ -71,6 +71,29 @@ def load_unit(plans, n):
         return _strict_load(fh)["unit"], path
 
 
+def _strict_eq(x, y):
+    # Type-sensitive equality: 1 == True and 1 == 1.0 in Python, but a carry
+    # pair disagreeing on type is a real disagreement (round-7 planted hole).
+    if type(x) is not type(y):
+        return False
+    if isinstance(x, dict):
+        return x.keys() == y.keys() and all(_strict_eq(x[k], y[k]) for k in x)
+    if isinstance(x, list):
+        return len(x) == len(y) and all(_strict_eq(a, b) for a, b in zip(x, y))
+    return x == y
+
+
+def _stub(v):
+    # Deep stub: {"node": {"x": None}} carries nothing, same as [{}].
+    if v is None or v == "":
+        return True
+    if isinstance(v, dict):
+        return not v or all(_stub(x) for x in v.values())
+    if isinstance(v, list):
+        return not v or all(_stub(x) for x in v)
+    return False
+
+
 def seam_owners(unit, beat):
     """Owners named for `beat` in this unit file's seam_owner list."""
     out = []
@@ -91,7 +114,7 @@ def check(plans, lo, hi):
         try:
             a, pa = load_unit(plans, n)
             b, pb = load_unit(plans, n + 1)
-        except (ValueError, KeyError, TypeError, OSError) as exc:
+        except (ValueError, KeyError, TypeError, OSError, RecursionError) as exc:
             findings.append({"seam": seam0, "check": "H5 seam-uncheckable",
                              "value": "unreadable compartment: %s" % exc,
                              "expected": "strict JSON, no duplicate keys"})
@@ -103,16 +126,17 @@ def check(plans, lo, hi):
                              "value": "missing " + os.path.relpath(missing, plans),
                              "expected": "both neighbouring compartment files present"})
             continue
-        beats = a.get("beats")
+        beats = a.get("beats") if isinstance(a, dict) else None
         def beats_bad(u):
-            bs = u.get("beats")
+            bs = u.get("beats") if isinstance(u, dict) else None
             return (not isinstance(bs, list) or not bs
                     or any(not isinstance(x, dict)
                            or not isinstance(x.get("id"), str)
                            or x["id"] != x["id"].strip() or not x["id"]
                            for x in bs)
                     or len({x["id"] for x in bs}) != len(bs))
-        if (a.get("id") != "unit-%02d" % n or b.get("id") != "unit-%02d" % (n + 1)
+        if (not isinstance(a, dict) or not isinstance(b, dict)
+                or a.get("id") != "unit-%02d" % n or b.get("id") != "unit-%02d" % (n + 1)
                 or beats_bad(a) or beats_bad(b)):
             findings.append({"seam": seam, "check": "H5 seam-uncheckable",
                              "value": "unit-%02d beats empty/malformed" % n,
@@ -150,9 +174,9 @@ def check(plans, lo, hi):
         vb = b.get("visual") if isinstance(b.get("visual"), dict) else {}
         ca = va.get("carry_out", [])
         cb = vb.get("carry_in", [])
-        if (not isinstance(ca, list) or not isinstance(cb, list) or ca != cb
-                or any(not isinstance(x, dict) or not x
-                       or all(v is None or v == "" for v in x.values()) for x in ca)
+        if (not isinstance(ca, list) or not isinstance(cb, list)
+                or not _strict_eq(ca, cb)
+                or any(not isinstance(x, dict) or _stub(x) for x in ca)
                 or len({json.dumps(x, sort_keys=True, default=str) for x in ca}) != len(ca)):
             findings.append({**base, "check": "H4 carry-pair-mismatch",
                              "value": {"carry_out": ca, "carry_in": cb},
@@ -294,6 +318,22 @@ def selftest():
         _write_unit(root, 2, ["B010"], {"carry_in": c, "seam_owner": [{"beat": "B009", "owner": "unit-01"}]})
     run("planted H5 non-strict Infinity carry both sides", nonstrict, ["H5"])
     run("planted H5 missing neighbour", missing, ["H5"])
+    def carry_type_blind(root):
+        so = [{"beat": "B009", "owner": "unit-01"}]
+        _write_unit(root, 1, ["B009"], {"carry_out": [{"node": "tray", "n": 1}], "seam_owner": so})
+        _write_unit(root, 2, ["B010"], {"carry_in": [{"node": "tray", "n": True}], "seam_owner": so})
+    run("planted H4 carry 1 vs true type-blind", carry_type_blind, ["H4"])
+    def carry_nested_stub(root):
+        so = [{"beat": "B009", "owner": "unit-01"}]
+        c = [{"node": {"x": None}, "state": [None, ""]}]
+        _write_unit(root, 1, ["B009"], {"carry_out": c, "seam_owner": so})
+        _write_unit(root, 2, ["B010"], {"carry_in": c, "seam_owner": so})
+    run("planted H4 nested-stub carry both sides", carry_nested_stub, ["H4"])
+    def unit_list(root):
+        good(root)
+        p = os.path.join(root, "context", "compartments", "unit-01.json")
+        json.dump({"unit": []}, open(p, "w"))
+    run("planted H5 unit is a list, not exit 2", unit_list, ["H5"])
 
     failed = 0
     for name, ok, got, want in cases:

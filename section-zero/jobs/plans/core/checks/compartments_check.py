@@ -60,6 +60,13 @@ def _strict_load(fh):
 
 
 
+_NEG_LOCKED = re.compile(
+    r"\bNOT[-_\s]+(?:YET[-_\s]+|BEEN[-_\s]+)?LOCKED\b|\bUN[-_\s]?LOCKED\b"
+    r"|\bNEVER[-_\s]+(?:BEEN[-_\s]+)?LOCKED\b|\bTO[-_\s]+BE[-_\s]+LOCKED\b"
+    r"|\bNO[-_\s]+LONGER[-_\s]+LOCKED\b|\bISN'?T[-_\s]+LOCKED\b"
+    r"|\bNOT[-_\s]+\w+[-_\s]+LOCKED\b", re.I)
+
+
 def locked_transcript(plans, n):
     """Return (path, canonical) for the unit's locked transcript, or (None, False)."""
     d = os.path.join(plans, "context", "units", "unit-%02d" % n)
@@ -68,11 +75,10 @@ def locked_transcript(plans, n):
         try:
             with open(canonical, errors="replace") as fh:
                 text = fh.read()
-            head = "\n".join(text.splitlines()[:5])
+            head = "\n".join(text.splitlines()[:20])
             # Canonical name is not proof: an explicit NOT LOCKED/UNLOCKED
             # head inside TRANSCRIPT_LOCKED.md is a draft wearing the name.
-            if text.strip() and not re.search(
-                    r"\bNOT[-_\s]+(?:YET[-_\s]+)?LOCKED\b|\bUN[-_\s]?LOCKED\b|\bNEVER[-_\s]+LOCKED\b|\bTO[-_\s]+BE[-_\s]+LOCKED\b", head, re.I):
+            if text.strip() and not _NEG_LOCKED.search(head):
                 return canonical, True
         except OSError:
             pass
@@ -81,11 +87,11 @@ def locked_transcript(plans, n):
             continue
         try:
             with open(path, errors="replace") as fh:
-                head = "".join(fh.readline() for _ in range(5))
+                head = "".join(fh.readline() for _ in range(20))
         except OSError:
             continue
         if (re.search(r"(?<![-\w])LOCKED(?![-\w])", head)
-                and not re.search(r"\bNOT[-_\s]+(?:YET[-_\s]+)?LOCKED\b|\bUN[-_\s]?LOCKED\b|\bNEVER[-_\s]+LOCKED\b|\bTO[-_\s]+BE[-_\s]+LOCKED\b", head, re.I)):
+                and not _NEG_LOCKED.search(head)):
             return path, False
     return None, False
 
@@ -114,7 +120,7 @@ def check(plans, lo, hi):
                     raise ValueError("unit.id=%r beats-shape=%s"
                                      % (unit.get("id") if isinstance(unit, dict) else None,
                                         type(beats).__name__))
-            except (ValueError, KeyError, TypeError, AttributeError, OSError, json.JSONDecodeError) as exc:
+            except (ValueError, KeyError, TypeError, AttributeError, OSError, RecursionError, json.JSONDecodeError) as exc:
                 findings.append({"unit": uid, "check": "C2 compartment-bad",
                                  "value": str(exc),
                                  "expected": "parses, unit.id == %s, beats non-empty" % uid})
@@ -263,6 +269,24 @@ def selftest():
         doc = json.load(open(path)); doc["unit"]["beats"][0]["at"] = float("nan")
         json.dump(doc, open(path, "w"))
     run("planted C2 non-strict NaN in beats", nonstrict, ["C2"])
+    def no_longer(r):
+        _plant(r, 1, transcript=None)
+        d = os.path.join(r, "context", "units", "unit-01")
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "w").write("# no longer locked - reopened\nwords\n")
+    run("planted C3 canonical no-longer-locked head", no_longer, ["C3"])
+    def line6_not_locked(r):
+        _plant(r, 1, transcript=None)
+        d = os.path.join(r, "context", "units", "unit-01")
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "w").write(
+            "# transcript\n\nunit one\ndraft\nstatus below\nNOT LOCKED\nwords\n")
+    run("planted C3 canonical NOT LOCKED on line 6", line6_not_locked, ["C3"])
+    def deep_nest(r):
+        _plant(r, 1)
+        path = os.path.join(r, "context", "compartments", "unit-01.json")
+        open(path, "w").write('{"unit": ' + "[" * 5000 + "]" * 5000 + "}")
+    run("planted C2 deep nesting no traceback", deep_nest, ["C2"])
     run("planted C1+C3 both missing",
         lambda r: _plant(r, 1, compartment=False, transcript=None), ["C1", "C3"])
 
