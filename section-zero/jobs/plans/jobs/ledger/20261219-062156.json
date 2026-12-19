@@ -1,0 +1,23 @@
+[
+ {
+  "job_id": "TLDR-0620",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0620.md",
+   "hq/lane_wakeup/Context/20261219-0620.session.log",
+   "hq/lane_wakeup/TestB/20261219-0619-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0619-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: TestB response 0619 accept"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0620 picked none",
+  "enqueued_at": 1797679251.5062096
+ }
+]

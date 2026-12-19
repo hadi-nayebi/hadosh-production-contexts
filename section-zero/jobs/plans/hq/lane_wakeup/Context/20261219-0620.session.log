@@ -1,0 +1,13 @@
+session_id: ctx-worker-20261219-0620-501482d8
+06:20:24 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:20:25 step 1 EXIT 0 fetched muse/sz-jobs
+06:20:29 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+06:20:29 step 2 EXIT 0 asks seen/open/lens read
+06:20:33 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0620 --side ravi --claim
+06:20:39 step 3 EXIT 4 lane_wake claim
+06:20:42 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr | wc -l and head ids
+06:20:42 step 4 EXIT 0 open asks counted
+06:20:42 DECIDE picked none exit4 all skipped; no eligible review/xrev/pass2 in this lane; repeat A-1217 no duplicate ask
+06:20:51 step 5 RUN write TLDR plans/hq/lane_wakeup/Context/20261219-0620.md
+06:20:51 step 5 EXIT 0 TLDR written
+06:20:57 step 6 RUN python3 plans/context/jobcommit.py TLDR-0620 "Context 0620 picked none" --files plans/hq/lane_wakeup/Context/20261219-0620.md plans/hq/lane_wakeup/Context/20261219-0620.session.log plans/hq/asks.jsonl --author ravi
