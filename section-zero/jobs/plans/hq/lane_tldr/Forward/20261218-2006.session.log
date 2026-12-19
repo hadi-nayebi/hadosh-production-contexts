@@ -1,0 +1,11 @@
+session_id: fwd2006-20261218-reg14-sealed
+RUN targeted sync exit 0 head d89232af213d048e3e986e7cc6d03222d84768fa quota 4685; n-3022 REG13-ravi-R CLAIMABLE, REG14 Reviews seal role-gate refused CLAIMABLE builder, Forward 1954/1957 landed; fetched 9 changed files bad 0; sync set present, OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 Forward builder max_claimed 1
+RUN lane_wake Forward-2006 --claim exit 4 NONE: REG13-ravi-R skipped side ravi, REG14 CLAIM REFUSED Reviews-1958 local ledger 7m; resp-debt 40 escalation-only
+DECIDE ledger release citing landed n-3022 (seal refused, builder claim directed) appended released row by Forward-2006-n3022-role-gate-refused; no instance hand-edit
+RUN lane_wake Forward-2006 --claim exit 0 CLAIMED REG14 kill 2026-12-19T01:29:55+00:00 skill PDF-PANEL-IMAGE@47434c0c59c6 standards transcript,visual
+RUN media.image_gen prompt verbatim + negative line 1920x1080 exit ok; plate viewed clean (three axes, warm houseboat, searchlight cutter, hovering marker, no lettering/grid)
+RUN deliverable checks verbatim 5/5 exit 0 (seam 0.144 inset 0.224 lettering 0)
+RUN jobs.py seal --by Forward-2006 exit 0 SUBMITTED own 1.6
+RUN gh_batch direct seal landing exit 0 commit d358df035665781139621b59ef8785664fcca849 quota 4664; readback SUBMITTED + plate sha256 fd7d9ef3 byte-identical
+DECIDE WAKEUP+log queued TLDR-2006 main-batcher (not claim/seal/review/resp)
+BLOCKED none

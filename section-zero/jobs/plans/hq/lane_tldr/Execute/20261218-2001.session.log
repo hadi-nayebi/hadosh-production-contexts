@@ -1,0 +1,7 @@
+session_id: worker-execute-20261218-2001-ad77f31a
+RUN sync muse/sz-jobs head ad77f31a82347e5815169ea780bd174bc3dad0b5 quota 4694/5000 todo 3 fetched 3 sync-set 5/5 exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema Execute=builder exit 0
+RUN lane_wake.py --lane Execute --worker Execute-2001 --side noema --claim exit 4 CLAIM REFUSED REG14-noema claimed by Reviews-1958 2m ago NONE claimable
+DECIDE picked none, do not duplicate-claim, do not mint
+RUN census CLAIMABLE 1 DONE 788; REG14-ravi DONE REG13 REJECTED REG13-R PENDING exit 0
+SKIP resp-debt 44 escalation-only, agent closes

@@ -1,0 +1,8 @@
+session_id: learning-2007-worker-d89232af
+RUN sync.py targeted diff-first fetch 12/12 fetch_gate exit 0, head d89232af213d048e3e986e7cc6d03222d84768fa quota 4685/5000
+RUN lane_wake.py --lane Learning --worker Learning-2007 --side noema --claim exit 0 (cross-role builder REG14 fallback + duplicate REG11-R review offered, killed none)
+RUN audit.py exit 0 (unclosed 21 resps 0 condenser 0/1151 look_gate 4/4 resp_gate 4/4 role_gate 4/4)
+DECIDE claim nothing: condenser queue 0; REG14 role builder != condenser (n-3022 refusal class); REG11-R duplicate evidenced, stamp owed by responder
+DECIDE bounded condense/audit unit: role-gate-at-picker lesson + resp-debt census
+DECIDE manifest pair only; 1957 REG14 KILLED flip superseded by landed reactivate
+SKIP minting (lead only), side:ravi, resp/team/HQ/dashboard (agent layer), audio (worker)

@@ -1,0 +1,7 @@
+session_id: worker-execute-20261218-2013-bd8c25dd
+RUN sync fresh head bd8c25dd5f9c quota 4661/5000 todo 5 fetched 5 sync-set 5/5 exit 0
+DECIDE OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16 Execute=builder; CLAIMABLE 2 (REG13-R-noema, REG13-R-ravi); REG14-noema SUBMITTED Forward-2006
+BLOCKED step pick execution-risk check on synced tree; lane_wake.py not run, claim nothing, owner=Hadi/main
+SKIP resp-debt audit per pickup-fix (missing resp does not block claim)
+RUN census CLAIMABLE 2 DONE 788 INVALIDATED 236 HELD 42 REJECTED 34 CANCELLED 26 KILLED 21 SUBMITTED 1 exit 0
+DECIDE prepare WAKEUP+log locally queued TLDR-2013 for main batcher; no remote push

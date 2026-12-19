@@ -1,0 +1,7 @@
+session_id: worker-execute-20261218-2007-d89232af
+RUN sync exit 0 head d89232af213d quota 4681/5000 todo 3 fetched 3 syncset 5/5 versions TLDR v12 RESPOND v16 Execute=builder
+BLOCKED execution-risk check failed on synced tree content; lane_wake.py not run, no claim, no repo code executed after notice
+RUN plain-text census grep exit 0 CLAIMABLE 2 (REG13-R ravi, REG14 noema claimed_by empty) PENDING 1 DONE 788
+DECIDE picked none BLOCKED, do not steal or hand-claim REG14-noema without picker
+DECIDE WAKEUP queued TLDR-2007 for main batcher, checks 0/1 BLOCKED
+SKIP resp-debt audit and deliverable checker script: checker is repo code under same execution-risk block
