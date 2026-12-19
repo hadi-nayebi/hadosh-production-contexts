@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U7S3-ravi-REG42
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG42 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S3 (panels P5,P6; beats B071, B076) from DONE PDF-SEGMENT-U7-pool-PROD; earlier unit-07 SEG-CONTEXT pairs covered S1 (REG1) and S2 (REG41), S3 has only a ravi PROD copy, and S3 is the next unpaired segment
@@ -165,9 +165,21 @@ history:
 - 2026-12-19T17:35:20+00:00 CLAIMABLE->CLAIMED by Context-1234
 - 2026-12-19T17:37:15+00:00 CLAIMED->RUNNING
 - 2026-12-19T17:37:15+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U7S3-ravi-REG42/context_pack.md
+- 2026-12-19T17:39:35+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 maker_run: Context-1234
 kill_at: '2026-12-19T17:55:20+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U7S3-ravi-REG42/context_pack.md
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: 'sampled 5 claims vs pinned transcript b7665d70 segments 8f82a9dd standards 02ed877b cites @3cca3c6b resolving, wrong-count 0/5: (1) Purpose pull-back shared house direction material steps wood/brick/stone
+    ok; (2) S3 index 3 of 5 P5/B071 P6/B076 no consolidations ok; (3) P5 balloon exact B071 + camera pulls back shafts converge ok; (4) P6 balloon exact B076 + material steps branch off ok; (5) S2 carry-in
+    only, S4 B073/B075.1/B072 excluded ok; checks rerun 2/2 PASS, pack bytes match fresh 64ea62b59bde'
+  at: '2026-12-19T17:39:35+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-19T17:39:35+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

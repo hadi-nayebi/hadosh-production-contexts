@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S4-ravi-REG40
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG40 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S4 (panels P7-P10; beats B062 B063 B064 B065) from DONE PDF-SEGMENT-U6-ravi-PROD; earlier unit-06 SEG-CONTEXT pairs never covered S4 (only ravi PROD copy), and S4 is the next unpaired segment after REG39
@@ -164,9 +164,32 @@ history:
 - 2026-12-19T17:06:10+00:00 CLAIMABLE->CLAIMED by Production-1205
 - 2026-12-19T17:08:11+00:00 CLAIMED->RUNNING
 - 2026-12-19T17:08:11+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U6S4-ravi-REG40/context_pack.md
+- 2026-12-19T17:10:45+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- '2026-12-19T17:40:39+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-19T17:08:11+00:00, age 32m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 maker_run: Production-1205
 kill_at: '2026-12-19T17:26:10+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U6S4-ravi-REG40/context_pack.md
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: 'sampled 5 claims: (1) purpose houseboat step to house direction average; (2) S4 segment 4 of 4 P7-P10 B062-B065; (3) P7 balloon exact B062; (4) P8 balloon exact B063; (5) P10 balloon exact
+    B065; wrong-count 0/5, cites resolved in context_pack.md @c7b5c10a'
+  at: '2026-12-19T17:10:45+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-19T17:10:45+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: check-review
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-19T17:08:11+00:00, age 32m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-19T17:40:39+00:00'
+reassign_check_evidence:
+- check context_pack exit 0
+- check hq_note exit 0
+- sha256 plans/job_instances/PDF-SEG-CONTEXT-U6S4-ravi-REG40/context_pack.md 4908dc2df6438b53bcc820349b1c46a4d89f73444c625035cf1d95595cf2e1f0
+- sha256 plans/job_instances/PDF-SEG-CONTEXT-U6S4-ravi-REG40.files/submit.md 80eb6f2496c7cab8a21fc972d90a5e8123b85dcd2ce20d2fb3b8044b2a479613
+- sha256 plans/job_instances/PDF-SEG-CONTEXT-U6S4-ravi-REG40/context_pack.md 4908dc2df6438b53bcc820349b1c46a4d89f73444c625035cf1d95595cf2e1f0
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
