@@ -1,0 +1,14 @@
+session_id: prod-worker-20261219-1715-b1
+17:15:06 step 1 RUN date + ls Production lane dir + read OPS-LANE-WAKEUP type head
+17:15:06 step 1 EXIT 0 stamp 20261219-1715, previous 1712 TLDR present
+17:15:20 step 2 RUN cat 1712 TLDR + 1707 resp; git fetch --depth 1500 origin muse/sz-jobs
+17:15:29 step 2 EXIT 0 fresh head ecafc8306a2a ask-ledger cleanup; 1707 resp streams stale
+17:15:35 step 3 RUN asks.py seen/open --job sz-prod-lane-tldr
+17:15:37 step 3 EXIT 0 23 open asks, all REPEATED, oldest A-135 newest A-1492
+17:15:46 step 4 RUN lane_wake.py --lane Production --worker Production-1715 --side ravi --run-kind production --claim
+17:16:10 step 4 EXIT 3 NONE claimable; ESCALATION resp-debt debt=6 oldest 20261218-0110
+17:16:20 step 5 RUN census raw front matter + asks.py lens --next + ls 1712 files
+17:16:22 step 5 EXIT 0 production DONE267 HELD37 owed none any run_kind; lens allocation; 1712 resp now present
+17:16:33 step 6 RUN cat 1712-resp.md
+17:16:33 step 6 EXIT 0 1712 resp exit: none, no lesson line (A-1443 repeat)
+17:16:40 DECIDE picked none caught up, no MINT ask, capacity to graduation; write TLDR + log, jobcommit TLDR-P1715

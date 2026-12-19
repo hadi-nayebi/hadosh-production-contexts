@@ -1,0 +1,113 @@
+[
+ {
+  "job_id": "GAPS-1636a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C122/C266 allocation-contract marks gated at write(); lifecycle row74; glossary PARTIAL",
+  "enqueued_at": 1797717062.7024825
+ },
+ {
+  "job_id": "TLDR-P1715",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1715.md",
+   "hq/lane_wakeup/Production/20261219-1715.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1715 picked none caught up",
+  "enqueued_at": 1797718626.500812
+ },
+ {
+  "job_id": "TLDR-B1715",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1715.md",
+   "hq/lane_wakeup/TestB/20261219-1715.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1715 picked none exit3 queue empty",
+  "enqueued_at": 1797718654.3210824
+ },
+ {
+  "job_id": "TLDR-1716",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1715-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1715-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1715 accept",
+  "enqueued_at": 1797718692.9981465
+ },
+ {
+  "job_id": "SWEEP-1719",
+  "author": "ravi",
+  "files": [
+   "context/video_build/verdicts/U1-scene.md",
+   "context/video_build/verdicts/U1-unit.md",
+   "context/video_build/verdicts/U4-B037.md",
+   "context/video_build/verdicts/U4-B042.md",
+   "context/video_build/verdicts/U4-B043.md",
+   "hq/lane_wakeup/Context/20261219-1710-resp.md",
+   "hq/team_ravi/context-20261219-1716__context__1716.md"
+  ],
+  "deletes": [],
+  "lines_added": 190,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "U1-scene.md": [
+    0,
+    5503
+   ],
+   "U1-unit.md": [
+    0,
+    4918
+   ],
+   "U4-B037.md": [
+    0,
+    2610
+   ],
+   "U4-B042.md": [
+    0,
+    2834
+   ],
+   "U4-B043.md": [
+    0,
+    3582
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
