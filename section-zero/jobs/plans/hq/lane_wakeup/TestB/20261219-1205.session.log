@@ -1,0 +1,11 @@
+session_id: testb-worker-20261219120524-61491
+12:05:30 step 1 RUN git fetch + cat previous TLDR/resp + asks seen/open/lens
+12:05:44 step 1 EXIT 0 fresh head 11f77fc0dc7c, prev 1159 picked none, lens communication
+12:05:44 step 2 RUN lane_wake --lane TestB --worker TestB-1205 --side ravi --claim; asks open count redirected
+12:06:05 step 2 EXIT 4 NONE claimable, REG39-R skipped awaiting own-side side_review, resp-debt 10
+12:06:05 step 3 RUN queue lifecycle counts + REG39/40/41 instance states
+12:07:13 step 3 EXIT 0 queue 0 CLAIMABLE 1 SUBMITTED 4 PENDING 0 IN_REVIEW; REG40+REG41 PENDING pass2 clean n-3169 awaiting readiness flip
+12:07:13 DECIDE picked none is mint/approval fault not lane-map: picker correctly skipped REG39-R awaiting own-side side_review; REG40/41 pass2 done, readiness flip owed
+12:07:13 step 4 RUN write TLDR 20261219-1205.md + shape check
+12:07:13 step 4 EXIT 0 TLDR written, shape check pass
+12:07:13 step 5 RUN jobcommit TLDR-B1205

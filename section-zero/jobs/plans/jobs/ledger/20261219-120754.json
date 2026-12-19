@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-B1205",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1205.md",
+   "hq/lane_wakeup/TestB/20261219-1205.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1205 wakeup picked none exit4",
+  "enqueued_at": 1797700036.5773475
+ },
+ {
+  "job_id": "CLAIM-Context-1204",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U7S2-ravi-REG41.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U7S2-ravi-REG41 by Context-1204 before work",
+  "enqueued_at": 1797700058.5694547
+ },
+ {
+  "job_id": "SWEEP-1207",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1203-resp.md",
+   "hq/team_ravi/production-20261219-1205__production__1205.md",
+   "hq/team_ravi/testb-20261219-1205__testb__1205.md"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
