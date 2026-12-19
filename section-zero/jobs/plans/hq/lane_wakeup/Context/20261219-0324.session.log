@@ -1,0 +1,33 @@
+session_id: ctx-worker-20261219-0324-1c39f165
+03:25:04 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+03:25:07 step 1 EXIT 0 6b39cfabfe88 
+03:25:07 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+03:25:07 step 2 EXIT 0 seen 
+03:25:07 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+03:25:07 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+03:25:07 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+03:25:07 step 4 EXIT 0 production 
+03:25:19 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0324 --side ravi --claim
+03:25:29 step 5 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=1 oldest 20261219-0318: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+03:25:41 step 6 RUN python3 -c 
+import glob,re,collections
+c=collections.Counter(); pend=[]
+for f in glob.glob('plans/job_instances/*.md'):
+ t=open(f,errors='ignore').read()
+ m=re.search(r'^lifecycle: (\S+)',t,re.M)
+ if m:
+  c[m.group(1)]+=1
+  if m.group(1) in ('PENDING','CLAIMABLE','SUBMITTED','IN_REVIEW','BLOCKED','CLAIMED','RUNNING'): pend.append((m.group(1),f))
+print(dict(c.most_common()))
+print(pend)
+
+03:25:41 step 6 EXIT 0 {'DONE': 792, 'INVALIDATED': 243, 'HELD': 40, 'REJECTED': 34, 'CANCELLED': 27, 'KILLED': 21, 'PENDING': 4} [('PENDING', 'plans/job_instances/OPS-LANE-WAKEUP-ravi-R15.md'), ('PENDING', 'plans/job_instances/OPS-LANE-WAKEUP-ravi-R16.md'), ('PENDING', 'p
+03:25:41 step 7 RUN bash -c ls plans/hq/lane_wakeup/Context/20261219-0318* plans/hq/lane_wakeup/Context/20261219-0321* 2>&1; cd ~/workspace/section-zero/repo && git ls-tree FETCH_HEAD --name-only | head; git ls-tree -r FETCH_HEAD --name-only | grep -E "lane_wakeup/Context/20261219-03(18|21)" | head -20
+03:25:42 step 7 EXIT 0 plans/hq/lane_wakeup/Context/20261219-0318.md plans/hq/lane_wakeup/Context/20261219-0318.session.log plans/hq/lane_wakeup/Context/20261219-0321.md plans/hq/lane_wakeup/Context/20261219-0321.session.log LICENSE-CODE LICENSE-CONTENT LICENSE.md NOTICE.m
+03:26:31 DECIDE picked none exit3; census zero claimable/submitted/in_review/blocked, resp-debt 0318+0321; repeat existing A-1069/A-1105, no duplicate ask
+03:26:31 step 8 RUN write TLDR 20261219-0324.md
+03:26:31 step 8 EXIT 0 TLDR written
+03:26:31 step 9 RUN python3 validate TLDR picked-none shape
+03:26:31 step 9 EXIT 0 tldr shape check
+03:26:31 step 10 RUN python3 plans/context/jobcommit.py TLDR-0324 "Context 0324 picked none" --files plans/hq/lane_wakeup/Context/20261219-0324.md plans/hq/lane_wakeup/Context/20261219-0324.session.log plans/hq/asks.jsonl --author ravi
+03:26:31 step 10 EXIT 0 jobcommit done
