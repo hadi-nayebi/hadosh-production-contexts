@@ -1,0 +1,17 @@
+session_id: testb-worker-20261219-0652-6eb72fc7
+06:52:53 step 1 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+06:52:53 step 1 EXIT 0 seen 
+06:52:53 step 2 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+06:52:53 step 2 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+06:52:53 step 3 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+06:52:53 step 3 EXIT 0 growth 
+06:52:56 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0652 --side ravi --claim
+06:53:01 step 4 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt TestB debt=6 oldest 20261218-1603: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps SKIPPED PDF-SEG-CONTEXT-U13S5-
+06:53:06 step 5 RUN lifecycle scan plans/job_instances
+06:53:06 step 5 EXIT 0 {'DONE': 798, 'INVALIDATED': 249, 'REJECTED': 32, 'KILLED': 20, 'HELD': 40, 'CANCELLED': 23, 'CLAIMABLE': 2, 'SUBMITTED': 2, 'PENDING': 2, 'IN_REVIEW': 1};('CLAIMABLE', 'PDF-PANEL-IMAGE-U6S2P3-noema-REG15', 'noema');('CLAIMABLE', 'PDF-SEG-CONTEXT-U13S5-noema-REG26', 'noema');('IN_REVIEW', 'PDF-PANEL
+06:53:06 step 6 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+06:53:08 step 6 EXIT 0 head fd7ae38bd8
+06:53:16 DECIDE picked none exit4; A-37 already open repeated, reprint not re-add; lens growth: no ravi CLAIMABLE, pass2 owed
+06:53:20 step 7 RUN python3 plans/context/jobcommit.py TLDR-B0652 TestB 0652 picked none exit4 --files plans/hq/lane_wakeup/TestB/20261219-0652.md plans/hq/lane_wakeup/TestB/20261219-0652.session.log plans/hq/asks.jsonl --author ravi
+06:53:22 step 7 EXIT 0 2026-12-19 06:53:22 QUEUED TLDR-B0652 report/done: TestB 0652 picked none exit4 (4 files, depth 1) 
+06:53:27 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0652 TestB 0652 picked none exit4 session-count-fix --files plans/hq/lane_wakeup/TestB/20261219-0652.md plans/hq/lane_wakeup/TestB/20261219-0652.session.log plans/hq/asks.jsonl --author ravi
