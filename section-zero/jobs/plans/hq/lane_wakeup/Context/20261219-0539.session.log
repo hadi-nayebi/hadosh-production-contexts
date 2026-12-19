@@ -1,0 +1,24 @@
+session_id: ctx-worker-20261219-0539-6e12d7d2
+05:40:01 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+05:40:16 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read
+05:40:16 step 2 RUN git fetch repo muse/sz-jobs; ls previous Context wakeups; asks seen/open/lens
+05:40:27 step 2 EXIT 0 fetch 7b648f6e89, asks open huge, lens truth
+05:40:27 step 3 RUN cat previous 0536 TLDR+resp head
+05:40:41 step 3 EXIT 0 prev 0536 picked none exit4, resp present
+05:40:41 step 4 RUN lane_wake --lane Context --worker Context-0539 --side ravi --claim
+05:41:17 step 4 EXIT 4 NONE claimable SKIPPED PDF-LEGIBILITY-U8-noema-R53 side noema
+05:41:17 step 5 RUN cat 0536-resp; grep lifecycle R53 REG11 R40
+05:41:28 step 5 EXIT 0 R53 CLAIMED TestB-0540, REG11 DONE, R40 DONE
+05:41:28 step 6 RUN grep lifecycle SUBMITTED/IN_REVIEW/CLAIMABLE counts
+05:41:42 step 6 EXIT 0 zero SUBMITTED/IN_REVIEW; CLAIMED 1 PENDING 7 BLOCKED 1
+05:41:42 step 7 RUN list PENDING/BLOCKED/CLAIMED ids
+05:41:49 step 7 EXIT 0 ravi PENDING REG20 REG21 REG22 not claimable
+05:41:49 step 8 RUN grep critique/held REG20-22 ravi
+05:42:10 step 8 EXIT 0 REG20-22 critique empty, not CLAIMABLE; lens truth checked vs counts
+05:42:10 DECIDE picked none exit4; reuse A-1217, no duplicate ask; pass2 critique owed REG20-22 listed for agent
+05:42:10 step 9 RUN write TLDR 20261219-0539.md; git status asks
+05:42:17 step 9 EXIT 0 TLDR written
+05:42:17 step 10 RUN jobcommit TLDR-0539
+05:42:33 step 10 EXIT 0 QUEUED TLDR-0539 depth 2
+05:42:33 step 11 RUN grep -c RUN/DECIDE session log; requeue jobcommit TLDR-0539 final log
+05:42:33 step 11 EXIT 0 counts match TLDR RUN 11 DECIDE 1
