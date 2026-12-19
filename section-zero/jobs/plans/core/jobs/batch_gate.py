@@ -1482,6 +1482,10 @@ def side_review_errs(paths, existing, contents, existing_contents=None):
 # (ledger@fca153c6)" at a later head without the stale label refuses;
 # the same quote labelled stale-as-of fca153c6 passes. Printing the head
 # alone did not stop r-2485 quoting a superseded ledger state.
+# n-3147 mirror: every head named on a quote line (cite or stale-as-of
+# label) must be prefix-compatible with every other, else refuse naming
+# both -- a cite of one head dressed with another head's stale label, or
+# two disagreeing stale labels, passed before this bind.
 LEDGER_QUOTE_RX = re.compile(
     r"plans/(hq/(inbox_ravi|inbox_noema|team_ravi|team_noema)/[^/]+\.md"
     r"|hq/lane_(tldr|wakeup)/[^/]+/[^/]+\.md"
@@ -1499,7 +1503,9 @@ def ledger_quote_errs(paths, existing, contents, existing_contents=None,
     """head = branch head at queue receipt (full or abbreviated sha).
     A quote line passes iff it cites that head, or is labelled
     stale-as-of the head it cites. No citation, a citation of another
-    head without the stale label, or an unprovable receipt head refuse."""
+    head without the stale label, or an unprovable receipt head refuse.
+    Every head named on the line (cite or stale label) must also be
+    prefix-compatible with every other named head (n-3147)."""
     errs = []
     for p in paths:
         if not isinstance(p, str) or not LEDGER_QUOTE_RX.search(p):
@@ -1535,6 +1541,21 @@ def ledger_quote_errs(paths, existing, contents, existing_contents=None,
                 continue
             stale = _LEDGER_STALE_RX.search(line)
             cite = _LEDGER_CITE_RX.search(line)
+            named = [m.group(1).lower() for m in sorted(
+                list(_LEDGER_CITE_RX.finditer(line))
+                + list(_LEDGER_STALE_RX.finditer(line)),
+                key=lambda m: m.start())]
+            mismatch = next(((a, b) for i, a in enumerate(named)
+                             for b in named[i + 1:]
+                             if not (a.startswith(b) or b.startswith(a))),
+                            None)
+            if mismatch:
+                errs.append(
+                    f"ledger quote names disagreeing heads {mismatch[0]} "
+                    f"and {mismatch[1]} (every cite/stale-as-of head on "
+                    f"the quote line must be prefix-compatible, "
+                    f"rule 35): {p}: {line.strip()[:100]}")
+                continue
             cited = (stale or cite).group(1).lower() if (stale or cite) else None
             if cited is None:
                 errs.append(
@@ -2319,6 +2340,15 @@ def selftest():
     assert any("rule 35" in e for e in ledger_quote_errs([_dash35],
         {_dash35}, {_dash35: _hist + "Stars 58, graduated 11/101.\n"},
         {_dash35: _hist}, _later)); ok += 1  # gained quote line binds
+    # n-3147 mismatch plants: cite vs stale label, two stale labels.
+    _mm = _lqe("58 stars, 11/101 graduated (ledger@fca153c6), "
+               "stale-as-of 5867ef11\n")
+    assert any("rule 35" in e and "fca153c6" in e and "5867ef11" in e
+               for e in _mm); ok += 1  # cite/stale mismatch refuses, both named
+    assert any("rule 35" in e for e in _lqe(
+        "58 stars, stale-as-of fca153c6, stale-as-of 5867ef11\n")); ok += 1  # two stale labels refuse
+    assert _lqe("58 stars (ledger@fca153c6), "
+                "stale-as-of fca153c6aabb\n") == []; ok += 1  # prefix-compatible cite+label passes
 
     print(f"batch_gate selftest {ok}/{ok} PASS"); return 0
 

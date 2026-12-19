@@ -1,0 +1,30 @@
+session_id: ctx-worker-20261219-1003-7f3a91c2
+10:03:06 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md; date; ls lane_wakeup/Context tail
+10:03:06 step 1 EXIT 0 type present, stamp 20261219-1003, previous pair 1000 present
+10:03:20 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+10:03:23 step 2 EXIT 0 fresh FETCH_HEAD 7ba09aa693 batch 10:02:56
+10:03:30 step 3 RUN read OPS-LANE-WAKEUP v15, plans/AGENTS.md, job_types/AGENTS.md, 1000 TLDR+resp
+10:03:30 step 3 EXIT 0 previous picked none exit3, resp accept/pass, A-1352 mint-ahead
+10:03:44 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1003 --side ravi --claim
+10:03:53 step 4 EXIT 5 lane_wake claim result above
+10:03:58 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-CONTEXT-U10S5-ravi-REG36
+10:03:59 step 5 EXIT 0 audit result above
+10:04:13 step 6 RUN read REG36 instance; check depends lifecycle, sources exist, type version
+10:04:13 step 6 EXIT 0 depends/sources/type checked above
+10:04:21 step 7 RUN mint_critique audit --ids ravi,noema REG36 pair (comma form)
+10:04:22 step 7 EXIT 0 pair audit above; same input_sha 331c13b0 both sides
+10:04:30 step 8 RUN python3 plans/core/jobs/jobs.py critique PDF-SEG-CONTEXT-U10S5-ravi-REG36 --pass 1 --by Context --side ravi --verdict clean --note ...
+10:04:30 step 8 EXIT 1 critique pass1 recorded
+10:05:12 step 9 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+10:05:12 step 9 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+10:05:12 step 9 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+10:05:12 step 9 EXIT 0 asks seen/open/lens captured to scratch
+10:05:18 step 10 RUN census lifecycles in plans/job_instances/*.md
+10:05:18 step 10 EXIT 0 census above
+10:06:06 step 11 RUN asks.py add MINT beyond REG36 / noema pass2 REG36
+10:06:06 step 11 EXIT 0 ask added above
+10:06:34 DECIDE critique verdict clean independently verified, no duplicate stamp; pass2 owed noema (minted_by ravi), lane idle is mint/pass2 allocation not worker choice
+10:06:53 step 12 RUN write TLDR plans/hq/lane_wakeup/Context/20261219-1003.md
+10:06:53 step 12 EXIT 0 TLDR written, checks 1/1 pair audit clean
+10:06:53 step 13 RUN python3 plans/context/jobcommit.py TLDR-1003 "Context 1003 critique REG36 clean, no claimable" --files plans/hq/lane_wakeup/Context/20261219-1003.md plans/hq/lane_wakeup/Context/20261219-1003.session.log plans/hq/asks.jsonl --author ravi
+10:06:55 step 13 EXIT 0 jobcommit queued TLDR-1003

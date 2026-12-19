@@ -1,0 +1,12 @@
+session_id: prod-worker-20261219-1005-a1
+10:06:07 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short=12 FETCH_HEAD
+10:06:09 step 1 EXIT 0 fresh head read
+10:06:09 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1005 --side ravi --run-kind production --claim
+10:06:37 step 2 EXIT 3 NONE claimable resp-debt 5
+10:06:37 step 3 RUN python census plans/job_instances lifecycle/run_kind + asks open count
+10:06:57 step 3 EXIT 0 production DONE267 HELD37 no CLAIMABLE/CLAIMED/SUBMITTED/IN_REVIEW; asks 198 repeated
+10:06:57 DECIDE picked none caught up, no MINT ask, capacity to graduation
+10:06:57 step 4 RUN write TLDR 20261219-1005.md
+10:06:57 step 4 EXIT 0 TLDR written
+10:06:57 step 5 RUN python3 plans/context/jobcommit.py TLDR-P1005 "Production wakeup 1005 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-1005.md plans/hq/lane_wakeup/Production/20261219-1005.session.log --author ravi
+10:07:12 step 5 EXIT 0 QUEUED TLDR-P1005 depth 3

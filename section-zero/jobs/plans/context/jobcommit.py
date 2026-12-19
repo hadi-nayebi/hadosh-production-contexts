@@ -2081,6 +2081,22 @@ def test_inbox_batch_gate():
     case('rule35: quote without head refused', any(
         'rule 35' in e for e in inbox_batch_gate_errors(
             [note, lock], set(), [], {note: '58 stars\n'}, head=_later)))
+    # n-3147 mismatch mirror plants: every named head prefix-compatible.
+    case('rule35: cite/stale mismatch refused', any(
+        'rule 35' in e and 'fca153c6' in e and '5867ef11' in e
+        for e in inbox_batch_gate_errors(
+            [note, lock], set(), [],
+            {note: '58 stars (ledger@fca153c6), stale-as-of 5867ef11\n'},
+            head=_later)))
+    case('rule35: two disagreeing stale labels refused', any(
+        'rule 35' in e for e in inbox_batch_gate_errors(
+            [note, lock], set(), [],
+            {note: '58 stars, stale-as-of fca153c6, '
+                   'stale-as-of 5867ef11\n'}, head=_later)))
+    case('rule35: prefix-compatible cite+label ok', inbox_batch_gate_errors(
+        [note, lock], set(), [],
+        {note: '58 stars (ledger@fca153c6), stale-as-of fca153c6aabb\n'},
+        head=_later) == [])
     # Rules 16-18 mirrors (MAIN-1902j): planted both ways.
     _dash = 'plan/OBJECT_DASHBOARD.md'
     _wlock = 'hq/_workclaims/object-dashboard.lock'

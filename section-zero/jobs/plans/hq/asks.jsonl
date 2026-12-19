@@ -8681,3 +8681,13 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T15:02:47Z"}
 {"ev": "add", "id": "A-1363", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "allocation", "what": "PIPELINE.md not regenerated since 06:54 EST (3h05 old at 10:00), REDs read from stale snapshot while reservoir drained third hour; regen on hourly cadence or stamp stale in header", "evidence": "manifesto10 worker B: PIPELINE generated 2026-12-19T11:54:47Z, instances 1198 vs fresh 1224, CLAIMABLE 2 vs fresh 0", "concept": "C442", "ts": "2026-12-19T15:02:50Z"}
 {"ev": "add", "id": "A-1364", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi-side test work for TestB: lane_wake exit3 NONE claimable 1001, queue scan 0 CLAIMABLE/SUBMITTED/IN_REVIEW", "evidence": "TestB 1001 lane_wake exit3 NONE claimable, resp-debt 7 oldest 20261218-1603", "concept": "C149", "ts": "2026-12-19T15:02:54Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T15:05:12Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T15:05:12Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T15:05:29Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T15:05:30Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T15:05:45Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T15:05:46Z"}
+{"ev": "add", "id": "A-1365", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint/approve Context/ravi claimable work ahead beyond REG36 and chase noema critique pass2 on REG36 pair", "evidence": "Context 1003 lane_wake exit5 CRITIQUE pass1 REG36 already recorded ravi-mint0954, pair audit p0 clean, census CLAIMABLE/SUBMITTED/IN_REVIEW 0 PENDING 2 REG36 pass2 owed noema, fresh 7ba09aa693", "concept": "C149", "ts": "2026-12-19T15:06:06Z"}
+{"ev": "add", "id": "A-1366", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint/approve claimable ravi-side test work for TestB: lane_wake exit3 NONE claimable 1004, 0 CLAIMABLE/SUBMITTED/IN_REVIEW, REG36 pair PENDING awaiting approval", "evidence": "TestB 1004 lane_wake exit3 NONE claimable, resp-debt 7 oldest 20261218-1603, lifecycle scan 0 CLAIMABLE/SUBMITTED/IN_REVIEW, 2 PENDING REG36", "concept": "C149", "ts": "2026-12-19T15:06:44Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T15:08:24Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T15:08:24Z"}
