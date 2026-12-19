@@ -1,0 +1,6 @@
+session_id: sz-testb-20261218-2248-worker
+22:48:59 step 1 RUN asks seen/open/lens + git fetch + lane_wake --lane TestB --worker TestB-2248 --side ravi --claim
+22:49:51 step 1 EXIT 3 NONE claimable, resp-debt debt=5 oldest 20261218-1603, running/blocked own none, asks 144 open oldest A-37 age 672 runs/3099m, lens communication
+22:49:51 step 2 RUN census SUBMITTED/IN_REVIEW/CLAIMABLE + asks add seventeenth
+22:50:07 step 2 EXIT 0 census 0/1155 SUBMITTED/IN_REVIEW/CLAIMABLE, A-1093 added
+22:50:07 step 3 DECIDE picked none MINIMAL; owed reviews/cross-review/pass-2 none per census; mint ask routed, no hand-pick
