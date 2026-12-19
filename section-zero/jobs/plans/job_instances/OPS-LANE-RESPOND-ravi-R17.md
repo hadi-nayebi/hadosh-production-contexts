@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R17
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R17 OPS-LANE-RESPOND v16 skill-injected (accept_output false): respond to Context wakeup report 20261219-0259 (picked-none mint-starvation shape: lane_wake exit 3 NONE claimable,
   census zero CLAIMABLE/SUBMITTED/IN_REVIEW/BLOCKED, repeat A-1069/A-1105) with owner-accepted convention skill injected; aspect: picked-none is a mint fault not a lane fault - verify report against git,
@@ -111,8 +111,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-0338
+claimed_at: '2026-12-19T08:38:53+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -142,17 +142,21 @@ critique:
   by: sprint0300-mint
   at: '2026-12-19T08:09:22+00:00'
   verdict: clean
-  note: 'pass1 critique twice sprint0300: (1) mint_critique audit PENDING p0 clean exit0; (2) manual: type version current, source pins hash-object exact, held_on empty, depends_on none, targets absent side-disjoint, distinct aspect/input vs prior round, priority set WAKEUP(2 stars) before RESPOND(0); pass2 owed non-minting noema, never self-pass'
+  note: 'pass1 critique twice sprint0300: (1) mint_critique audit PENDING p0 clean exit0; (2) manual: type version current, source pins hash-object exact, held_on empty, depends_on none, targets absent
+    side-disjoint, distinct aspect/input vs prior round, priority set WAKEUP(2 stars) before RESPOND(0); pass2 owed non-minting noema, never self-pass'
   side: ravi
 - pass: 2
   by: noema-antistall0318
   at: '2026-12-19T08:26:24+00:00'
   verdict: clean
-  note: 'pass2 noema CLEAN: v16 pri7 Context 0259 picked-none mint-fault aspect; source pins 6/6 oid exact at fresh head incl report c2891d64 + skill 4330befe, resp+session targets absent side-disjoint, held_on empty, pass1 clean, input_sha 7bce7201/skill_sha ea621cde identical to paired noema-R17 minted same wake; PENDING->CLAIMABLE'
+  note: 'pass2 noema CLEAN: v16 pri7 Context 0259 picked-none mint-fault aspect; source pins 6/6 oid exact at fresh head incl report c2891d64 + skill 4330befe, resp+session targets absent side-disjoint,
+    held_on empty, pass1 clean, input_sha 7bce7201/skill_sha ea621cde identical to paired noema-R17 minted same wake; PENDING->CLAIMABLE'
   side: noema
 history:
 - 2026-12-19T08:08:31+00:00 PLANNED->PENDING minted
 - 2026-12-19T08:26:24+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0318
+- 2026-12-19T08:38:53+00:00 CLAIMABLE->CLAIMED by Context-0338
+kill_at: '2026-12-19T08:58:53+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

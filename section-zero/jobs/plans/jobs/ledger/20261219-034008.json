@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "CLAIM-Context-0338",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-ravi-R17.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim OPS-LANE-RESPOND-ravi-R17 by Context-0338 before work",
+  "enqueued_at": 1797669536.0065954
+ },
+ {
+  "job_id": "TLDR-0334b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0334-resp.md",
+   "hq/lane_wakeup/Context/20261219-0334-resp.session.log",
+   "job_instances/OPS-LANE-WAKEUP-ravi-R16.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0334 resp WAKEUP R16 IN_REVIEW",
+  "enqueued_at": 1797669549.2567542
+ },
+ {
+  "job_id": "TLDR-B0337",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0337.md",
+   "hq/lane_wakeup/TestB/20261219-0337.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0337 picked none exit4",
+  "enqueued_at": 1797669551.1350698
+ },
+ {
+  "job_id": "TLDR-0338",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0337-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0337-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0337 accept",
+  "enqueued_at": 1797669574.4385898
+ },
+ {
+  "job_id": "SWEEP-0340",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-0337__testb__0337.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
