@@ -1,0 +1,10 @@
+session_id: TestB-worker-20261219-0900-a
+09:00:21 step 1 RUN git fetch repo muse/sz-jobs + asks seen/open/lens
+09:00:24 step 1 EXIT 0 fetch+asks done
+09:00:31 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0900 --side ravi --claim
+09:00:36 step 2 EXIT 4 lane_wake output in scratch
+09:00:46 step 3 RUN scan instances lifecycle counts + owed reviews
+09:00:46 step 3 EXIT 0 scan done
+09:01:00 step 4 DECIDE picked none exit4; REG33 pair PENDING critique[] is pass2 owed, REG31 IN_REVIEW other-side xrev, no own-side SUBMITTED
+09:01:00 step 5 RUN write TLDR 20261219-0900.md + jobcommit TLDR-B0900
+09:02:00 step 5 EXIT 0 TLDR written

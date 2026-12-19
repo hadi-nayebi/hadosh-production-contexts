@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U10S2-ravi-REG33",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U10S2-ravi-REG33.md"
+  ],
+  "deletes": [],
+  "lines_added": 161,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U10S2-ravi-REG33",
+  "enqueued_at": 1797688841.42439
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U10S2-noema-REG33",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U10S2-noema-REG33.md"
+  ],
+  "deletes": [],
+  "lines_added": 161,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U10S2-noema-REG33",
+  "enqueued_at": 1797688845.6309261
+ },
+ {
+  "job_id": "TLDR-B0900",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-0900.md",
+   "hq/lane_wakeup/TestB/20261219-0900.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0900 wakeup picked none REG33 pending",
+  "enqueued_at": 1797688874.730784
+ }
+]
