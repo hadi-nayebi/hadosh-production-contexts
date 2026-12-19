@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U8S2-noema-REG50
 type_version: 20
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG50 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type). Input: unit-08 S2 panels P4,P5,P6
   beats B079.4,B079.5,B079.6 from DONE PDF-SEG-CONTEXT-U8S2-ravi-REG45 context pack (same pack both copies) and its DONE segments producer. Why this fill: unit-08 S2 context producer REG45 is DONE both
@@ -226,6 +226,8 @@ history:
 - 2026-12-19T22:42:56+00:00 CLAIMABLE->CLAIMED by Context-1741
 - 2026-12-19T22:46:04+00:00 CLAIMED->RUNNING
 - 2026-12-19T22:46:04+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U8S2-noema-REG50/draft.json
+- 2026-12-19T22:49:00+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-19T22:55:59+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-19T23:02:56+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 run_by_other_side: ravi-Context Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 11m
@@ -233,6 +235,23 @@ paired_makers:
 - Context
 - Production
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U8S2-noema-REG50/draft.json
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: 'checks 5/5 exit 0; sampled 5 claims: (1) panels in order (2) balloons verbatim (3) purpose carried (4) briefs P4/P5/P6 written (5) axis labels bound; 0/5 wrong; cites @f120a07aba8f'
+  at: '2026-12-19T22:49:00+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-19T22:49:00+00:00'
+reviewed_at: '2026-12-19T22:55:59+00:00'
+review_wait_minutes: 9.9
+review:
+  by: ravi-TestB-agent
+  verdict: 'yes'
+  evidence: 'sampled claims: (1) P4 B079.4 balloon single point verbatim (2) P5 B079.5 balloon whole path verbatim (3) P6 B079.6 balloon stay on surface verbatim (4) axis_labels [] (5) briefs match beats,
+    wrong-count 0/5, cite transcript blob sha checked, checks 5/5'
+  at: '2026-12-19T22:55:59+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

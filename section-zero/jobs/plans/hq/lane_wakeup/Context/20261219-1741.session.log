@@ -1,0 +1,28 @@
+session_id: ctx-worker-20261219-1741-1797720115
+17:42:07 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?
+17:42:17 step 1 EXIT 0 fetch_exit:0 
+17:42:17 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+17:42:17 step 2 EXIT 0 seen 
+17:42:17 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+17:42:19 step 3 EXIT 0 🔴 REPEATED A-100 LANE · Picker deliverables list names P2-plate.png twice (image + composition kinds share path), review check count ambiguous · evidence: Context 2229 lane_wake REVIEW PDF-PANEL-
+17:42:19 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+17:42:19 step 4 EXIT 0 truth 
+17:42:30 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1741 --side ravi --claim
+17:43:29 step 5 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none RAVI-ONLY second copies claimable by lane Context: ['PDF-SEG-DRAFT-U8S2-noema-REG50'] SKIPPED PDF-SEG-DRAFT-U7S4-noema-REG49: CLAIM DEADLINE run: this lane ran a copy of this round; its rev
+17:43:54 step 6 RUN read instance+context+segments+history files
+17:44:13 step 7 RUN grep history instance lifecycle + resp/tldr heads + _later + census
+17:44:14 step 7 EXIT 0 history+census read
+17:45:12 step 8 RUN write draft.json briefs prompts submit.md for PDF-SEG-DRAFT-U8S2-noema-REG50
+17:45:12 DECIDE panel-specific purpose claims from pack visuals; axis_labels empty, no axes shown and no trigger words in brief/effect; partner draft not opened
+17:45:12 step 8 EXIT 0 draft+briefs+prompts+submit written
+17:45:26 step 9 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-DRAFT-U8S2-noema-REG50
+17:45:32 step 9 EXIT 0 check panel_beat_map exit 0 check balloons_effects_briefs exit 0 check balloons_verbatim exit 0 check brief_files exit 0 check hq_note exit 0 CHECKS GREEN 
+17:46:03 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U8S2-noema-REG50 --by Context-1741 --output plans/job_instances/PDF-SEG-DRAFT-U8S2-noema-REG50/draft.json
+17:46:19 step 10 EXIT 0 ENG-COMMIT QUEUED ENG-seal-17460583 9 file(s) 2026-12-19 17:46:18 QUEUED ENG-seal-17460583 catalog/done (rowless): engine seal: PDF-SEG-DRAFT-U8S2-noema-REG50, draft.j, P4.prompt., P4., P5.prompt., P5. +3 more (9 files, depth 6) PDF-SEG-DRAFT-U8S2-noema-REG50 REGRESSION round REG50 (graduated PDF-SE
+17:44:14 step 6 EXIT 0 instance/context/segments read
+17:47:24 step 11 RUN python3 plans/context/jobcommit.py TLDR-1741 wakeup --files plans/hq/lane_wakeup/Context/20261219-1741.md plans/hq/lane_wakeup/Context/20261219-1741.session.log --author ravi
+17:47:25 step 11 EXIT 34 jobcommit: REFUSED TLDR-1741 - ledger quote without the ledger head it read (name ledger@<head> on the quote line, or label it stale-as-of <head>, rule 35): plans/hq/lane_wakeup/Context/20261219-1741.
+17:47:36 step 12 RUN python3 plans/context/jobcommit.py TLDR-1741 wakeup retry --files TLDR+sessionlog --author ravi
+17:47:39 step 12 EXIT 35 jobcommit: REFUSED TLDR-1741 - hq/lane_wakeup/Context/20261219-1741.md claims submitted for PDF-SEG-DRAFT-U8S2-noema-REG50 but job_instances/PDF-SEG-DRAFT-U8S2-noema-REG50.md is not in --files; the se
+17:47:56 step 13 RUN jobcommit TLDR-1741 with instance+deliverables+submit+TLDR+log
+17:48:05 step 13 EXIT 0 2026-12-19 17:48:05 QUEUED TLDR-1741 catalog/done (rowless): Context 1741 wakeup PDF-SEG-DRAFT-U8S2-noema-REG50 (11 files, depth 8) 

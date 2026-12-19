@@ -1,0 +1,21 @@
+session_id: prod-1742-c41d9a07e2
+17:42:08 step 1 RUN cd ~/workspace/section-zero/polish && date; ls/cat OPS-LANE-WAKEUP.md
+17:42:08 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read
+17:42:08 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+17:42:12 step 2 EXIT 128 shallow.lock held by concurrent git process; lock gone on recheck, no removal
+17:42:20 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+17:42:24 step 3 EXIT 0 seen; 24 open all REPEATED (A-135..A-1495); lens truth
+17:42:30 step 4 RUN cat 20261219-1734.md + 20261219-1734-resp.md
+17:42:30 step 4 EXIT 0 previous wake paired, REG50 ravi submitted, resp accept
+17:42:35 step 5 RUN git fetch -q --depth 1500 origin muse/sz-jobs; git log FETCH_HEAD
+17:42:44 step 5 EXIT 0 fetch ok, head da94e942eed
+17:42:50 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1742 --side ravi --run-kind production --claim
+17:43:12 step 6 EXIT 3 NONE claimable; ESCALATION resp-debt debt=6 oldest 20261218-0110, pick not blocked
+17:43:20 step 7 RUN census plans/job_instances/*.md lifecycle x run_kind
+17:43:21 step 7 EXIT 0 production DONE267 HELD37 CLAIMABLE0 SUBMITTED0; open only test PDF-SEG-DRAFT-U8S2-noema-REG50 CLAIMED Context-1741; SUBMITTED/IN_REVIEW/PENDING 0
+17:43:54 step 8 RUN grep lifecycle REG50 ravi+noema
+17:43:54 step 8 EXIT 0 ravi REG50 DONE claimed Production-1734; noema REG50 CLAIMED Context-1741
+17:44:00 step 9 RUN git show FETCH_HEAD:plans/job_instances/PDF-SEG-DRAFT-U8S2-ravi-REG50.md
+17:44:00 step 9 EXIT 1 instance not on fresh git head yet (queued landing), local DONE not yet landed
+17:44:05 step 10 DECIDE production caught up, no reviews/xrev/pass2 owed; no MINT ask (coverage complete), capacity to graduation per Hadi 19:00; no duplicate asks
+17:44:10 step 11 RUN write TLDR 20261219-1742.md + this session log, jobcommit TLDR-P1742

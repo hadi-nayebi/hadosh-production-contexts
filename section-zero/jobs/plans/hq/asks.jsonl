@@ -10674,3 +10674,15 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T22:42:26Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T22:42:28Z"}
 {"ev": "add", "id": "A-1499", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Fix ASSET-ADOPT R13 mint fills before release: registry sha drift, minted_by/writer None, role storyboard-pdf breaks claim routing, pair objective/inputs diverge", "evidence": "TestB 1740 critique pass2 flagged ASSET-ADOPT-U12T-noema-R13 audit C1s/C3/C45/C49/C66, ENG-critique-17435847, pair ravi-R13 DONE, noema HELD PDF-focus", "concept": "C375", "ts": "2026-12-19T22:44:25Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T22:48:07Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T22:48:11Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T22:48:13Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T22:48:15Z"}
+{"ev": "add", "id": "A-1500", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "verify GAPS-1736 jobs.py schema/input-pin gate landed in fresh git and fires on a real instance; close LIFECYCLE_GAPS row75 only then", "evidence": "LIFECYCLE_GAPS row75; planted 18/18 landed pre-fix, 18 refuse + 2 land post-fix; jobs selftest 1227/1227; GAPS-1636 gate absent fresh git 8e94c987826 conflict-hold", "concept": "C143", "ts": "2026-12-19T22:49:43Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T22:50:12Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T22:50:13Z"}
+{"ev": "add", "id": "A-1501", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Critique gate must refuse clean passes when mint_critique audit is p0 and picker must not offer critique to input-producer lane: REG51 pair scope.segment S2 vs segment S3, pass1/pass2 clean, Context pass3 refused as input producer", "evidence": "Context 1748 audit p0 C71 REG51 scope S2 vs S3; pass1 ravi-mint1749 clean 22:51:44Z pass2 ravi-pass2-1749 clean no S2 residue 22:53:03Z; Context pass3 exit1 critic produced inputs context-1353", "concept": "C188", "ts": "2026-12-19T22:54:02Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T22:54:11Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T22:54:14Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T22:56:54Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T22:56:56Z"}
