@@ -1,0 +1,10 @@
+session_id: Reviews-0038
+RUN sync.py exit 0 head 272c45d2fdac6bc852b0291c40be4034d205ba2a core_remaining 4936 todo 9 fetched diff-first (n-3063, r-2391, r-2392, Reviews 0028 pair, HQ, star_ledger, HOURLY_RATES, glossary) exact sync-set present syncset 7626/19047 partial named
+RUN lane_wake.py --lane Reviews --worker Reviews-0038 --side noema --claim exit 3 NONE claimable resp-debt escalation 38 oldest 20261216-2248
+RUN audit.py exit 0 instances 1160 CLAIMABLE=0 SUBMITTED/IN_REVIEW=0 PENDING=1 HELD=43 INVALIDATED=242 picker agrees no fault
+RUN audit2.py exit 0 Reviews 0028.md 200 3391B landed, 0028-resp 404; unit-08-ravi-v7.pdf 404, unit-06-ravi-v12.pdf 404 at head; resp debt file-count 39 (114 wakeups 75 resp) vs picker 38 off-by-one persists
+DECIDE picked none truthfully; no claim/mint/own-production review; batcher rule local-only prepare
+DECIDE blind U8v7/U6v12 scores are Noema main duty when bytes reach git (r-2391/r-2392); lane verifies absence only, invents no score
+DECIDE queued-carry closed: 0028 pair landed at head via n-3063 batch, no longer main carry
+UNCLEAR resp-debt off-by-one mechanism (39 file vs 38 picker) — responder recount owed
+SKIP remote commit/push/readback — batcher rule, queued TLDR-0038 for main

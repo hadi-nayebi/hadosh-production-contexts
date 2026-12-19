@@ -110,7 +110,9 @@ def _kind_norm(kind):
     import unicodedata
     k = unicodedata.normalize("NFKD", kind.strip())
     k = "".join(c for c in k if unicodedata.category(c) not in ("Cf", "Mn", "Me"))
-    return k.translate(_SKELETON).upper()
+    # Round-13: separator forms (T.A.R.G.E.T, -TARGET, NBSP-split) evaded
+    # the prefix test; fail-safe counting (r-2396 TARGETED) extends to them.
+    return re.sub(r"[^A-Z0-9]", "", k.translate(_SKELETON).upper())
 
 
 def pulses(obj):
@@ -389,6 +391,14 @@ def selftest():
         b["audio"]["words"]["items"][0]["t0"] = 0
         _write_unit(r, 1, [b])
     run("planted T4 absurd at/lead (round-12)", absurd_time, ["T4"])
+    run("planted T1+T2 kind TARGETED counted (r-2396)",
+        lambda r: _write_unit(r, 1, [_beat(0.57, {"kind": "TARGETED", "at": 0.15,
+                                                  "word": "B001.w01"})]),
+        ["T1", "T2"])
+    run("planted T1+T2 kind separator-split counted (round-13)",
+        lambda r: _write_unit(r, 1, [_beat(0.57, {"kind": "T\u00a0ARGET", "at": 0.15,
+                                                  "word": "B001.w01"})]),
+        ["T1", "T2"])
     failed = 0
     for name, ok, got, want in cases:
         print("%s %s (got %s, want %s)" % ("PASS" if ok else "FAIL", name, got, want))

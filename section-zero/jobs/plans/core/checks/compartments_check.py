@@ -114,10 +114,12 @@ _SKELETON = str.maketrans({
 _QUALIFIER = re.compile(
     r"\bPENDING\b|\bALMOST\b|\bNEARLY\b|\bREOPENED\b|\bDO NOT USE\b"
     r"|LOCKED\s*\?|\bIS IT LOCKED\b|\bNOT FINAL\b|\bAWAITING\b"
-    r"|\bUNAPPROVED\b|\bPROVISIONAL\b|\bTENTATIVE\b|\bFOR REVIEW\b", re.I)
+    r"|\bUNAPPROVED\b|\bPROVISIONAL\b|\bTENTATIVE\b|\bFOR REVIEW\b"
+    r"|\bREVOKED\b|\bWITHDRAWN\b|\bFORMERLY\s+LOCKED\b"
+    r"|\bONCE\s+LOCKED\b|\bLOCKED\s+NO\s+MORE\b", re.I)
 
 
-def _affirms_locked(text):
+def _affirms_locked(text, n=None):
     # Round-10 major: first-line-only was evadable by a line-2 reopen/
     # supersede note under a retained LOCKED header, qualifier forms
     # ("LOCKED pending approval", "almost LOCKED", "Is it LOCKED? No"),
@@ -135,7 +137,13 @@ def _affirms_locked(text):
     # first-3), and header/status lines anywhere are scanned (a reopen note
     # after 20 filler lines evaded the head bound).
     headers = "\n".join(x for x in lines if re.match(r"\s*(#|status\s*:)", x, re.I))
-    scan = head + "\n" + headers
+    # Round-13: a plain meta line after the head block ("Note: this
+    # transcript is NOT LOCKED anymore", line 25) evaded every scan.
+    # Meta-prefixed / marker-initial lines anywhere are status, not dialogue.
+    meta = "\n".join(x for x in lines if re.match(
+        r"\s*(?:#|>|[-*]\s*)?(?:note|status|update|warning|attention|important"
+        r"|reopened|superseded|unlocked|not\s+locked)\b", x, re.I))
+    scan = head + "\n" + headers + "\n" + meta
     if _NEG_LOCKED.search(scan) or _DRAFT_MARKER.search(scan) \
             or _QUALIFIER.search(scan):
         return False
@@ -144,6 +152,12 @@ def _affirms_locked(text):
             if not re.match(r"\s*(#|status\s*:)", line, re.I):
                 return False
             if not re.search(r"(?<![-\w])LOCKED(?![-\w])", line, re.I):
+                return False
+            # Round-13: another unit's LOCKED transcript copied into this
+            # unit's dir affirmed cleanly; a unit number named in the
+            # affirming line must be this unit.
+            m = re.search(r"\bunit[-\s]?(\d+)\b", line, re.I)
+            if n is not None and m and int(m.group(1)) != n:
                 return False
             return any(re.search(r"[A-Za-z]{2,}", x) for x in lines[i + 1:])  # round-12: body of only '---' passed
     return False
@@ -158,7 +172,7 @@ def locked_transcript(plans, n):
             with open(canonical, errors="replace") as fh:
                 text = fh.read()
             # Canonical name is not proof: first line must affirm LOCKED.
-            if _affirms_locked(text):
+            if _affirms_locked(text, n):
                 return canonical, True
             # Round-12 major: canonical present but failing must not fall
             # through to a stale LOCKED-headed alternate in the same dir.
@@ -173,13 +187,14 @@ def locked_transcript(plans, n):
                 text = fh.read()
         except OSError:
             continue
-        if _affirms_locked(text):
+        if _affirms_locked(text, n):
             return path, False
     return None, False
 
 
 def check(plans, lo, hi):
     findings, info = [], []
+    seen_beats = {}  # round-13: same beat id in non-neighbour units passed all
     for n in range(lo, hi + 1):
         uid = "unit-%02d" % n
         path = os.path.join(plans, "context", "compartments", uid + ".json")
@@ -202,6 +217,11 @@ def check(plans, lo, hi):
                     raise ValueError("unit.id=%r beats-shape=%s"
                                      % (unit.get("id") if isinstance(unit, dict) else None,
                                         type(beats).__name__))
+                dup_global = [b["id"] for b in beats if b["id"] in seen_beats]
+                if dup_global:
+                    raise ValueError("beat id(s) %s already in %s"
+                                     % (dup_global, seen_beats[dup_global[0]]))
+                seen_beats.update({b["id"]: uid for b in beats})
             except (ValueError, KeyError, TypeError, AttributeError, OSError, RecursionError, json.JSONDecodeError) as exc:
                 findings.append({"unit": uid, "check": "C2 compartment-bad",
                                  "value": str(exc),
@@ -434,6 +454,41 @@ def selftest():
         d = os.path.join(r, "context", "units", "unit-01")
         open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "w").write("# LOCKED\na\nb\nc\n# pending approval\nwords\n")
     run("planted C3 qualifier line 5 (round-12)", qualifier_line5, ["C3"])
+    def wrong_unit_header(r):
+        _plant(r, 1, transcript=None)
+        d = os.path.join(r, "context", "units", "unit-01")
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "w").write(
+            "# Unit 99 transcript \u2014 LOCKED by Hadi\nwords words words\n")
+    run("planted C3 wrong-unit LOCKED header (round-13)", wrong_unit_header, ["C3"])
+    def meta_neg_late(r):
+        _plant(r, 1, transcript=None)
+        d = os.path.join(r, "context", "units", "unit-01")
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "w").write(
+            "# Unit 1 transcript \u2014 LOCKED\n" + "word " * 40 + "\n"
+            + "filler line of transcript\n" * 25
+            + "Note: this transcript is NOT LOCKED anymore.\n")
+    run("planted C3 meta NOT LOCKED line 25+ (round-13)", meta_neg_late, ["C3"])
+    def revoked_head(r):
+        _plant(r, 1, transcript=None)
+        d = os.path.join(r, "context", "units", "unit-01")
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "w").write(
+            "# transcript \u2014 LOCKED, revoked yesterday\nwords words\n")
+    run("planted C3 LOCKED revoked head (round-13)", revoked_head, ["C3"])
+    def dup_beat_global(r):
+        for n, b in [(1, "B001"), (2, "B002"), (3, "B001")]:
+            _plant(r, n)
+            p = os.path.join(r, "context", "compartments", "unit-%02d.json" % n)
+            doc = json.load(open(p)); doc["unit"]["beats"] = [{"id": b}]
+            json.dump(doc, open(p, "w"))
+        findings, _ = check(r, 1, 3)
+        got = sorted(f["check"].split()[0] for f in findings)
+        cases.append(("planted C2 dup beat unit1+unit3 (round-13)",
+                      got == ["C2"], got, ["C2"]))
+    with tempfile.TemporaryDirectory() as _r:
+        dup_beat_global(_r)
     run("planted C1+C3 both missing",
         lambda r: _plant(r, 1, compartment=False, transcript=None), ["C1", "C3"])
 

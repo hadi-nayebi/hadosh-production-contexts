@@ -121,6 +121,15 @@ def _fold(s):
     return s.translate(_SKELETON).casefold()
 
 
+def _fold_node(s):
+    # Round-13: duplicate-node check used raw fold, so " tray ", ZW-split
+    # and fullwidth node names evaded it while naming the same node.
+    import unicodedata
+    s = unicodedata.normalize("NFKC", s)
+    s = "".join(c for c in s if unicodedata.category(c) != "Cf")
+    return " ".join(_fold(s).split())
+
+
 def _stub(v):
     # Deep stub: {"node": {"x": None}} carries nothing, same as [{}].
     # Round-12: ZW-only strings are stubs too (format chars strip first).
@@ -217,7 +226,7 @@ def check(plans, lo, hi):
         ca = va.get("carry_out", [])
         cb = vb.get("carry_in", [])
         try:
-            nodes = [_fold(x["node"]) for x in ca
+            nodes = [_fold_node(x["node"]) for x in ca
                      if isinstance(x, dict) and isinstance(x.get("node"), str)] \
                 if isinstance(ca, list) else []
             # Round-12: carry entry shape — non-empty string node and a
@@ -225,6 +234,9 @@ def check(plans, lo, hi):
             def _entry_bad(x):
                 return (not isinstance(x, dict) or _stub(x)
                         or not isinstance(x.get("node"), str) or _stub(x["node"])
+                        or x["node"] != x["node"].strip()
+                        or any(__import__("unicodedata").category(c) == "Cf"
+                               for c in x["node"])
                         or "state" not in x or _stub(x["state"]))
             carry_bad = (not isinstance(ca, list) or not isinstance(cb, list)
                 or not _strict_eq(ca, cb)
@@ -433,6 +445,26 @@ def selftest():
         _write_unit(root, 1, ["B009"], {"carry_out": c, "seam_owner": so})
         _write_unit(root, 2, ["B010"], {"carry_in": c, "seam_owner": so})
     run("planted H4 carry homoglyph dup node (round-12)", carry_homoglyph_dup, ["H4"])
+
+    def carry_reversed(root):
+        # r-2396 ruling: carry order is strict; reversed pair must flag.
+        so = [{"beat": "B009", "owner": "unit-01"}]
+        c = [{"node": "tray", "state": "gold"}, {"node": "house", "state": "dim"}]
+        _write_unit(root, 1, ["B009"], {"carry_out": c, "seam_owner": so})
+        _write_unit(root, 2, ["B010"], {"carry_in": list(reversed(c)), "seam_owner": so})
+    run("planted H4 reversed carry strict (r-2396)", carry_reversed, ["H4"])
+    def carry_dup_node_variants(root):
+        so = [{"beat": "B009", "owner": "unit-01"}]
+        c = [{"node": "tray", "state": "gold"}, {"node": " tr\u200bay ", "state": "dim"}]
+        _write_unit(root, 1, ["B009"], {"carry_out": c, "seam_owner": so})
+        _write_unit(root, 2, ["B010"], {"carry_in": c, "seam_owner": so})
+    run("planted H4 carry dup node padded/ZW (round-13)", carry_dup_node_variants, ["H4"])
+    def carry_dup_node_fullwidth(root):
+        so = [{"beat": "B009", "owner": "unit-01"}]
+        c = [{"node": "tray", "state": "gold"}, {"node": "\uff54ray", "state": "dim"}]
+        _write_unit(root, 1, ["B009"], {"carry_out": c, "seam_owner": so})
+        _write_unit(root, 2, ["B010"], {"carry_in": c, "seam_owner": so})
+    run("planted H4 carry dup node fullwidth (round-13)", carry_dup_node_fullwidth, ["H4"])
 
     failed = 0
     for name, ok, got, want in cases:
