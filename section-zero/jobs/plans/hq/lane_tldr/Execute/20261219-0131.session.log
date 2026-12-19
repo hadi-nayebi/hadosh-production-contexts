@@ -1,0 +1,7 @@
+session_id: worker-execute-20261219-0131-fc475462
+RUN read skill multi_agent_video_studio + previous Execute 0128 wake/manifest exit 0
+RUN sync.py prev 648fbe7e1983 -> head fc475462f9aa exit 0 quota 4997/5000 sync5 5/5 TLDR@v12 RESPOND@v16
+RUN inspect changed job_instances exit 0 -R side:ravi CLAIMED TestB-0127 original INVALIDATED; r-2407 U7v13 r-2408 U6v15 blind asks
+DECIDE no CLAIMABLE side:noema -> picked none, claim nothing, mint nothing
+DECIDE blind scores are lead work, routed in actions, not lane pick
+RUN write WAKEUP+session log+manifest locally, commit queued TLDR-0131 for main batcher per batcher rule exit 0

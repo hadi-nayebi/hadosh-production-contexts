@@ -1,0 +1,11 @@
+session_id: execute-20261219-0134-worker
+RUN skill_search multi_agent_video_studio exit 0
+RUN read SKILL.md exit 0
+RUN local directory listing exit 0 then execution-risk notice on that result
+BLOCKED synced repo/helper code must not be run without explicit approval; lane_wake.py/gh_push.py not run
+RUN github connector status exit 0 connected
+RUN github search_code OPS-LANE-WAKEUP exit 0 total_count 0
+RUN github get_file_contents muse/sz-jobs exit 1 ref 404
+RUN github search_repositories/search_code exit 0 total_count 0
+DECIDE picked none BLOCKED, prepare WAKEUP+log locally queued TLDR-0134 for main batcher, claim nothing, mint nothing
+SKIP claim/seal/review/resp remote landing (batcher + execution-risk)

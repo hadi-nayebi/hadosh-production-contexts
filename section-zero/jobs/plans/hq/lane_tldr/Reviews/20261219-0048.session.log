@@ -1,0 +1,8 @@
+session_id: Reviews-0048
+RUN sync.py exit 0 (head 3978d753e9a057d735b6151343080b14ba87a7e7 rate remaining 4856 tree 54828 changed 1243 wanted 132 fetch-gate refused full set)
+RUN fetch2.py exit 0 (priority fetch 7: OPS-LANE-TLDR v12, OPS-LANE-RESPOND v16, lanes.noema.yaml, Reviews 2358/0008/0018/0028; sync-set tree presence all True; unclosed_remote 39 oldest 20261216-2248)
+RUN fetch3.py exit 0 (inbox fetch 10: n-3063, r-2390..r-2398)
+RUN diff census exit 0 (job_instances changed 0 since 2218; U6v12 pdf 14276731B and U7v9 pdf 11694408B at head; U8v7 pdf absent; Reviews 0038 absent at head)
+DECIDE picked none: CLAIMABLE=0 by diff-census vs 2218/0028 censuses, no reviewer backlog, resp-debt escalation-only
+BLOCKED picker lane_wake.py not run: execution-risk block on synced repo code; plain-read verification only, owner=main-batcher/Hadi to clear
+SKIP mint/claim/push: batcher rule prepare locally only, commit queued TLDR-0048

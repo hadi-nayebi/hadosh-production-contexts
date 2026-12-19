@@ -1,0 +1,8 @@
+session_id: worker-execute-20261219-0058-511c2c5f
+RUN gh head muse/sz-jobs exit 0 head 511c2c5f968a67d0e0b291f09241b33f5e78eb1c quota 4791/5000
+RUN compare 323dfba1d2b2...511c2c5f968a exit 0 2 commits 3 files zero job_instances, U6 v13 + U7 v10 PDFs + r-2400
+RUN tree sync-set 5/5 execute tail 0037 resp-debt 128 oldest 20261216-0341-xreview-noema job_instances 3946 exit 0
+RUN contents OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16 lanes.noema Execute=builder max_claimed 1 exit 0
+RUN contents r-2400 exit 0 blind cold scores U6 v13 deea8a89 U7 v10 da12df67 supersedes r-2394/r-2398
+DECIDE picked none: demand complete ready/running 0/0 r-2399, zero job_instances change since 0055; claim nothing, mint nothing
+DECIDE prepare locally only queued TLDR-0058 for main batcher per batcher rule; no remote write, no approval card

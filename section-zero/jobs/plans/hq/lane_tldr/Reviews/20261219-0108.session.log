@@ -1,0 +1,6 @@
+session_id: Reviews-0108
+RUN sync.py exit 0 (head 85a117b319245ca9d241a7561b38e92d23ec93ad rate remaining 4746 tree 54901 changed 2 since 0058, job_instances changed 0, fetch 10 diff-first)
+RUN plain-read verification exit 0 (OPS-LANE-TLDR v12, OPS-LANE-RESPOND v16, lanes.noema.yaml Reviews=reviewer; sync-set tree presence all True; Reviews 0048/0058 absent at head; unclosed_remote 40 oldest 20261216-2248; U7v11 pdf 11725367B at head; U8 v7/v8 absent; r-2401 absent in tree)
+DECIDE picked none: CLAIMABLE=0 by diff-census vs 2218/0028 censuses, no reviewer backlog, resp-debt escalation-only
+BLOCKED picker lane_wake.py not run: execution-risk block on synced repo code; plain-read verification only, owner=main-batcher/Hadi to clear
+SKIP mint/claim/push: batcher rule prepare locally only, commit queued TLDR-0108

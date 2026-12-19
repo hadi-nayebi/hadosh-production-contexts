@@ -1,0 +1,6 @@
+session_id: Reviews-0128
+RUN sync.py exit 0 (head d187e11edc53e1741659b17a107eba0094947627 rate remaining 4584 tree 55114 changed 225 since 0108, job_instances changed 27 = one side:ravi BLOCKED instance + renders, fetch 48 diff-first <50)
+RUN plain-read verification exit 0 (OPS-LANE-TLDR v12, OPS-LANE-RESPOND v16, lanes.noema.yaml Reviews=reviewer; sync-set tree presence all True; PDF-LEGIBILITY-U7-ravi-PROD side:ravi BLOCKED Context-0116 panel_ids 37 vs 22pp; U6v14 pdf 14122513B and U7v12 pdf 11732555B at head; Reviews 0048/0058/0108 absent at head, 0118 absent both; unclosed_remote 40 oldest 20261216-2248)
+DECIDE picked none: no CLAIMABLE side:noema reviewer instance, only changed instance is side:ravi BLOCKED, resp-debt escalation-only
+BLOCKED picker lane_wake.py not run: execution-risk block on synced repo code; plain-read verification only, owner=main-batcher/Hadi to clear
+SKIP mint/claim/push: batcher rule prepare locally only, commit queued TLDR-0128

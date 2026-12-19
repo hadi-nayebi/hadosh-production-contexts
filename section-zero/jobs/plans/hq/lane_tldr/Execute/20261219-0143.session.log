@@ -1,0 +1,6 @@
+session_id: worker-execute-20261219-0143-ffad3526
+RUN read skill multi_agent_video_studio exit 0
+RUN inspect previous Execute 0140 WAKEUP/manifest/sync.py exit 0
+RUN python3 ~/workspace/execute-20261219-0143/sync.py exit 0 head ffad35260058 quota 4866/5000 compare 074bfa7f1717..ffad35260058 4 commits 20 files job_instances_changes 0 sync5 5/5 TLDR@v12 RESPOND@v16 resp_debt 139 execute_tail 0122
+DECIDE picked none: zero job_instances changes since 0140 verified none, r-2410 ready 0/0 running 0/0 demand 226/100; r-2411 U6v16 blind is lead work, not lane claimable
+DECIDE prepare WAKEUP+log locally queued TLDR-0143 for main batcher per batcher rule; no remote write, no approval card

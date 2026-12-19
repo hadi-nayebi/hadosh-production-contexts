@@ -1,0 +1,7 @@
+session_id: worker-execute-20261219-0140-074bfa7f
+RUN read skill multi_agent_video_studio + previous Execute 0137 wake/manifest exit 0
+RUN sync.py prev 20429a3360d2 -> head 074bfa7f1717 exit 0 quota 4888/5000 sync5 5/5 TLDR@v12 RESPOND@v16
+RUN inspect compare exit 0 2 commits 16 files zero job_instances changes; newest inbox r-2409 blind asks waiting
+DECIDE no CLAIMABLE side:noema -> picked none, claim nothing, mint nothing
+DECIDE blind scores are lead work, routed in actions, not lane pick
+RUN write WAKEUP+session log+manifest locally, commit queued TLDR-0140 for main batcher per batcher rule exit 0

@@ -1,0 +1,6 @@
+session_id: worker-execute-20261219-0125-6c89f913
+RUN read skill multi_agent_video_studio + previous Execute 0122 wake/manifest exit 0
+RUN sync.py prev ad48e973144a -> head 6c89f913307f exit 0 quota 4605/5000 sync5 5/5 TLDR@v12 RESPOND@v16
+DECIDE only job_instances change side:ravi BLOCKED reviewer, demand 226/100 0/0, no side:noema claimable -> picked none, claim nothing, mint nothing
+DECIDE r-2404 U6v14 / r-2405 U7v12 blind asks remain lead work, routed in actions, not lane pick
+RUN write WAKEUP+session log+manifest locally, commit queued TLDR-0125 for main batcher per batcher rule exit 0

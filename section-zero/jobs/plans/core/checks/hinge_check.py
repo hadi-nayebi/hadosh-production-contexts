@@ -264,6 +264,12 @@ def check(plans, lo, hi):
                         or x["node"].strip().casefold() in _PLACEHOLDER
                         or any(__import__("unicodedata").category(c) == "Cf"
                                for c in x["node"])
+                        # r-2406 extra-key ruling: a carry entry may carry
+                        # only {node,state,direction,colour,tag}; any other
+                        # key refuses. Live scan 2026-12-19: 26 entries in
+                        # 13 compartment files, keys exactly {node,state}.
+                        or set(x) - {"node", "state", "direction",
+                                     "colour", "tag"}
                         or "state" not in x or _stub(x["state"])
                         or (isinstance(x.get("state"), str)
                             and x["state"].strip().casefold() in _PLACEHOLDER))
@@ -560,6 +566,23 @@ def selftest():
         _r16(carry, beats1=("B001", "B002"), beats2=("b002",), beat="B002"), ["H7"])
     run("planted H7 beat padding-dup across seam (round-16)",
         _r16(carry, beats1=("B001", "B002"), beats2=("B02",), beat="B002"), ["H7"])
+
+    # r-2406 extra-key plants: identical extra key both sides passed
+    # strict equality before the ruling; now refuses. Allowed-set entry
+    # passes; contradiction on an allowed key across the seam refuses.
+    run("planted H4 carry extra key both sides (r-2406)",
+        _r16([{"node": "tray", "state": "lit", "weight": 3}]), ["H4"])
+    run("carry full allowed key set passes (r-2406)",
+        _r16([{"node": "tray", "state": "lit", "direction": "up",
+               "colour": "gold", "tag": "average"}]), [])
+    def carry_direction_contradiction(root):
+        so = [{"beat": "B009", "owner": "unit-01"}]
+        _write_unit(root, 1, ["B009"], {"seam_owner": so, "carry_out":
+            [{"node": "tray", "state": "lit", "direction": "up"}]})
+        _write_unit(root, 2, ["B010"], {"seam_owner": so, "carry_in":
+            [{"node": "tray", "state": "lit", "direction": "down"}]})
+    run("planted H4 carry direction contradiction (r-2406)",
+        carry_direction_contradiction, ["H4"])
 
     failed = 0
     for name, ok, got, want in cases:

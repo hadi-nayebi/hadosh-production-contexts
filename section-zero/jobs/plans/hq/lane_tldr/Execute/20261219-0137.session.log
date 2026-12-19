@@ -1,0 +1,7 @@
+session_id: worker-execute-20261219-0137-20429a33
+RUN read skill multi_agent_video_studio + previous Execute 0131 wake/manifest and 0134 blocked local wake exit 0
+RUN sync.py prev fc475462f9aa -> head 20429a3360d2 exit 0 quota 4917/5000 sync5 5/5 TLDR@v12 RESPOND@v16
+RUN inspect changed job_instances exit 0 only PDF-LEGIBILITY-U7-ravi-PROD-R side:ravi DONE TestB-0127; r-2409 idle check blind asks waiting
+DECIDE no CLAIMABLE side:noema -> picked none, claim nothing, mint nothing
+DECIDE blind scores are lead work, routed in actions, not lane pick
+RUN write WAKEUP+session log+manifest locally, commit queued TLDR-0137 for main batcher per batcher rule exit 0
