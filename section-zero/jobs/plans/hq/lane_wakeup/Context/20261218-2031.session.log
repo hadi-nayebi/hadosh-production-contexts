@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261218203142-56030
+20:33:00 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v15 + prev 2024 pair
+20:33:00 step 1 EXIT 0 fresh head f67f2567fa, prev picked none resp present
+20:33:00 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2031 --side ravi --claim
+20:41:18 step 2 EXIT 4 NONE claimable, resp-debt 6, lead-only UNIT-PDF queues, REG14/REG13-R skipped
+20:41:18 step 3 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+20:41:18 step 3 EXIT 0 140 open asks, lens truth
+20:41:18 DECIDE picked-none MINIMAL, re-point A-962/A-852 no duplicate asks
+20:41:18 step 4 RUN write TLDR 20261218-2031.md
+20:41:18 step 4 EXIT 0 TLDR written
+20:41:18 step 5 RUN python3 plans/context/jobcommit.py TLDR-2031 Context wakeup 2031 picked none --files plans/hq/lane_wakeup/Context/20261218-2031.md plans/hq/lane_wakeup/Context/20261218-2031.session.log plans/hq/asks.jsonl --author ravi
+20:42:15 step 5 EXIT 0 jobcommit TLDR-2031 queued

@@ -1,0 +1,62 @@
+[
+ {
+  "job_id": "TLDR-2031",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-2031-resp.md",
+   "hq/lane_wakeup/Context/20261218-2031-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-2031.md",
+   "hq/lane_wakeup/Context/20261218-2031.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 64,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 2031 picked none"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2031",
+  "enqueued_at": 1797644535.1369662
+ },
+ {
+  "job_id": "LIAISON-2043",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261218-2052-2__liaison__2052.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 20:43 n-3024..3026 brief",
+  "enqueued_at": 1797645284.9137084
+ },
+ {
+  "job_id": "TLDR-2041a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2334.lock",
+   "hq/inbox_ravi/_alloc/r-2335.lock",
+   "hq/inbox_ravi/r-2335.md",
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 2034 scope correction + answer n-3022..3026 + D94",
+  "enqueued_at": 1797645386.8010645
+ }
+]

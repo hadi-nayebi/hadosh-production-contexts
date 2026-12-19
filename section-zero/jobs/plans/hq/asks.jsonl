@@ -6611,3 +6611,12 @@
 {"ev": "add", "id": "A-1048", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main answer n-3024..n-3026 by name + cite post-delivery r-note LIAISON20:20 DASHBOARD20:39/20:42 SPRINT20:44; share Hadi 20:08 photo; REG14-noema xrev + reactivate REG13-noema-R", "evidence": "r-2326..r-2334 sent, r-2333 answers n-3022/3023 only; n-3024/3025 20:13 n-3026 20:18 unanswered; REG14-noema SUBMITTED Forward-2006, REG13-noema-R BLOCKED generation_failed, REG13-ravi-R IN_REVIEW; queue7 20:38", "concept": "C266", "ts": "2026-12-19T01:52:19Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T01:54:42Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-19T01:54:49Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-19T01:59:26Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T02:00:43Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T02:00:46Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "allocation", "ts": "2026-12-19T02:00:47Z"}
+{"ev": "add", "id": "A-1049", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "production", "what": "UNIT-PDF v11 default_lane lead side_chats [lead] has no consumer (main never consumes lane work); bump v12 builder/[builder] via renderer+claim lock, delete+remint HELD U6 R2 copies, refresh mint_queue fills v10->v12 rounds, planted lane_wake Context fit test; STAMP80/FINAL100 stay lead", "evidence": "Context 2031 exit4 picked none; worker 2041 lanes.ravi.yaml lead=[main] Context=[builder], UNIT-PDF hadi_verdict false composite, mint_queue 11 UNIT-PDF fills refused lane-fit", "concept": "C188", "ts": "2026-12-19T02:01:08Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T02:01:21Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T02:01:21Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T02:01:44Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T02:01:48Z"}
