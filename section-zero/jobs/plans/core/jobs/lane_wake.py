@@ -336,8 +336,9 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
                 and lane in set(fm.get("paired_makers") or []):
             skipped.append((c[2], "CLAIM DEADLINE run: this lane ran a copy of this round; its review must come from a lane that ran neither copy")); continue
         if fm.get("lifecycle") in ("SUBMITTED", "IN_REVIEW"):   # MAIN-1950r: IN_REVIEW = own side chat reviewed (C110), cross-review still owed
+            _lc = fm.get("lifecycle")   # A-89/F1 (Context 1319): SKIPPED labels print the actual lifecycle, never a hardcoded SUBMITTED
             if run_kind == "production":
-                skipped.append((c[2], "SUBMITTED review work: production lane takes production/test fallback, not review")); continue
+                skipped.append((c[2], f"{_lc} review work: production lane takes production/test fallback, not review")); continue
             if not side or side_of(fm) not in ("ravi", "noema"):
                 skipped.append((c[2], f"side {side_of(fm)}: cross-review fallback needs a known other side")); continue
             if side_of(fm) == side:
@@ -356,11 +357,11 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
                     why = gate(fm)
                     if why: skipped.append((c[2], why)); continue
                     reviews.append(c); continue
-                skipped.append((c[2], "own-side SUBMITTED: its single review must be the other side's cross-review (a lane stamp would close it to DONE with no star)")); continue
+                skipped.append((c[2], f"own-side {_lc}: its single review must be the other side's cross-review (a lane stamp would close it to DONE with no star)")); continue
             if (fm.get("run_kind") or "test") != "test":
-                skipped.append((c[2], "SUBMITTED production: not a cross-review round")); continue
+                skipped.append((c[2], f"{_lc} production: not a cross-review round")); continue
             if fm.get("review"):
-                skipped.append((c[2], "SUBMITTED but already review-stamped: not offered again")); continue
+                skipped.append((c[2], f"{_lc} but already review-stamped: not offered again")); continue
             if not _side_review_yes(fm):
                 skipped.append((c[2], "awaiting own-side side_review yes (A-732): cross-review stamp would refuse DONE without it; own side stamps first, then picker re-offers")); continue
             if lane and jobs._lane_tok(fm.get("claimed_by")) == lane.lower():
@@ -2000,7 +2001,7 @@ def selftest():
                   side="ravi", gate=lambda fm: None, grads=G, holds={})
     assert ch[2] == "P-noema-R2" and len(sk) == 1; ok += 1                # 94 only other-side build work -> other side's SUBMITTED cross-review picked
     ch, sk = pick([_sub("P-ravi-R1"), _sub("P-R9")], side="ravi", gate=lambda fm: None, grads=G, holds={})
-    assert ch is None and len(sk) == 2 and "own-side" in sk[0][1]; ok += 1  # 95 own-side SUBMITTED never stamped by own lane (cross-review slot), unknown side never passes
+    assert ch is None and len(sk) == 2 and "own-side SUBMITTED" in sk[0][1]; ok += 1  # 95 own-side SUBMITTED never stamped by own lane (cross-review slot), unknown side never passes; A-89 label = actual lifecycle
     ch, sk = pick([C("P-ravi-R1", lifecycle="CLAIMED", claimed_by="Context-1"),
                    _sub("P-noema-R2", review={"by": "Context-agent", "verdict": "yes"})],
                   side="ravi", gate=lambda fm: None, grads=G, holds={})
@@ -2010,9 +2011,9 @@ def selftest():
     assert ch is None and sk; ok += 1                                     # 97 review fallback still obeys the standards gate
     ch, sk = pick([_sub("P-noema-R1")], side="ravi", gate=lambda fm: None,
                    run_kind="production", grads=G, holds={})
-    assert ch is None and sk; ok += 1                                     # 98 production lane does not take review fallback
+    assert ch is None and sk[0][1].startswith("SUBMITTED review work"); ok += 1  # 98 production lane does not take review fallback; A-89 label = actual lifecycle
     ch, sk = pick([_sub("P-noema-PROD", run_kind="production")], side="ravi", gate=lambda fm: None, grads=G, holds={})
-    assert ch is None and "production" in sk[0][1]; ok += 1               # 99 SUBMITTED production is not a cross-review round
+    assert ch is None and sk[0][1].startswith("SUBMITTED production"); ok += 1  # 99 SUBMITTED production is not a cross-review round; A-89 label = actual lifecycle
     ch, sk = pick([_sub("P-noema-R3")], side="noema", gate=lambda fm: None, grads=G, holds={})
     assert ch is None and "own-side" in sk[0][1]; ok += 1                 # 100 mirror: noema lane never stamps its own side
     ch, sk = pick([_sub("P-ravi-R3")], side="noema", gate=lambda fm: None, grads=G, holds={})
@@ -2026,7 +2027,16 @@ def selftest():
     ch, sk = pick([_sub("S-noema-R1"), _ir("S-noema-R2")], side="ravi", gate=lambda fm: None, grads=G, holds={})
     assert ch[2] == "S-noema-R2"; ok += 1                                 # 108 MAIN-1950r: side-reviewed (IN_REVIEW) other-side run offered first
     ch, sk = pick([_ir("S-ravi-R2")], side="ravi", gate=lambda fm: None, grads=G, holds={})
-    assert ch is None and "own-side" in sk[0][1]; ok += 1                 # 109 own-side IN_REVIEW never offered to own lanes (its own side chat already reviewed)
+    assert ch is None and "own-side IN_REVIEW" in sk[0][1] and "SUBMITTED" not in sk[0][1]; ok += 1  # 109 own-side IN_REVIEW never offered to own lanes; A-89/F1 label must not say SUBMITTED (Context 1319 REG44/45)
+    # A-89/F1 plants: every other SKIPPED label in the review branch prints the actual lifecycle too
+    ch, sk = pick([_ir("S-noema-R8")], side="ravi", gate=lambda fm: None, run_kind="production", grads=G, holds={})
+    assert ch is None and sk[0][1].startswith("IN_REVIEW review work"); ok += 1  # A-89 IN_REVIEW on a production lane labels IN_REVIEW, not SUBMITTED
+    ch, sk = pick([_ir("S-noema-PROD", run_kind="production")], side="ravi", gate=lambda fm: None, grads=G, holds={})
+    assert ch is None and sk[0][1].startswith("IN_REVIEW production"); ok += 1   # A-89 IN_REVIEW production labels IN_REVIEW
+    ch, sk = pick([_ir("S-noema-R9", review={"by": "Context-agent", "verdict": "yes"})], side="ravi", gate=lambda fm: None, grads=G, holds={})
+    assert ch is None and sk[0][1].startswith("IN_REVIEW but already review-stamped"); ok += 1  # A-89 stamped IN_REVIEW labels IN_REVIEW
+    ch, sk = pick([_sub("S-noema-R10", review={"by": "Context-agent", "verdict": "yes"})], side="ravi", gate=lambda fm: None, grads=G, holds={})
+    assert ch is None and sk[0][1].startswith("SUBMITTED but already review-stamped"); ok += 1  # A-89 stamped SUBMITTED still labels SUBMITTED
     assert review_choice([_ir("S-noema-R2"), _ir("S-noema-R3")], "TestB")[2] == "S-noema-R3"; ok += 1  # 110 IN_REVIEW reviews rotate like SUBMITTED
     # A-732 plants (tldr0753): no own-side side_review yes -> never offered for cross/fallback review
     ch, sk = pick([C("S-noema-R5", lifecycle="SUBMITTED", claimed_by="Execute-1838")],

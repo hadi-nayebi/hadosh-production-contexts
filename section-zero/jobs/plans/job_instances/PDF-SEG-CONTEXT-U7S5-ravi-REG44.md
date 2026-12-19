@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U7S5-ravi-REG44
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG44 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S5 (panels P10,P11,P12,P13; beats B078, B081, B082, B079) from DONE PDF-SEGMENT-U7-pool-PROD; earlier unit-07 SEG-CONTEXT pairs covered S1 (REG1), S2 (REG41), S3 (REG42) and S4 (REG43), S5 has no prior
@@ -166,10 +166,44 @@ history:
 - 2026-12-19T17:46:43+00:00 CLAIMABLE->CLAIMED by Context-1246
 - 2026-12-19T17:48:40+00:00 CLAIMED->RUNNING
 - 2026-12-19T17:48:40+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U7S5-ravi-REG44/context_pack.md
+- 2026-12-19T17:49:50+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- '2026-12-19T18:18:50+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-19T17:48:40+00:00, age 30m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-19T18:30:01+00:00 IN_REVIEW->IN_REVIEW side-review re-stamp yes by ravi-sprint1324 over gate-invalid evidence
 maker_run: Context-1246
 kill_at: '2026-12-19T18:06:43+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U7S5-ravi-REG44/context_pack.md
+side_review:
+  by: ravi-sprint1324
+  verdict: 'yes'
+  evidence: 'sampled 5 claims from pack blob 8961e061 vs pinned transcript+segments cites @72882f85, wrong-count 0/5: (1) Purpose directions regroup into families nature/made/describe/do making concept
+    space with room for more ok; (2) S5 index 5 of 5 P10/B078 P11/B081 P12/B082 P13/B079 no consolidations ok vs segments.json; (3) P10+P11 balloons verbatim B078/B081 ok; (4) P12+P13 balloons verbatim
+    B082/B079 ok, P13 visual all 13 labelled anchors; (5) S4 B073/B075.1/B072 carry-in only, S5 last segment nothing beyond, whole-group standards T1-T4 V1-V45 ok'
+  at: '2026-12-19T18:30:01+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-19T17:49:50+00:00'
+- by: Context-agent
+  verdict: 'yes'
+  evidence: 'checks 2/2 exit 0; sampled 5 claims: locked balloons exact, whole standards, wrong-count 0/5, cites in pack'
+  at: '2026-12-19T17:49:50+00:00'
+  superseded_at: '2026-12-19T18:30:01+00:00'
+  superseded_reason: evidence failed sample-5 gate, unlandable (n-3181)
+- by: ravi-sprint1324
+  verdict: 'yes'
+  at: '2026-12-19T18:30:01+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: check-review
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-19T17:48:40+00:00, age 30m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-19T18:18:50+00:00'
+reassign_check_evidence:
+- check context_pack exit 0
+- check hq_note exit 0
+- sha256 plans/job_instances/PDF-SEG-CONTEXT-U7S5-ravi-REG44/context_pack.md 9f21a2612a95d97b36852b601e2aeafab586197216febca479d13df82d72311e
+- sha256 plans/job_instances/PDF-SEG-CONTEXT-U7S5-ravi-REG44.files/submit.md 02d5642e5497243f53ee0f0664f824f0911452e070ce2d92eff0afccaea2f3df
+- sha256 plans/job_instances/PDF-SEG-CONTEXT-U7S5-ravi-REG44/context_pack.md 9f21a2612a95d97b36852b601e2aeafab586197216febca479d13df82d72311e
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
