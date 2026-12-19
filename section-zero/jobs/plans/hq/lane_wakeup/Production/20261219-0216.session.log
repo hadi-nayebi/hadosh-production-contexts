@@ -1,0 +1,19 @@
+session_id: prod-20261219-0216-ravi-worker
+02:16:32 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/hq/lane_wakeup/Production/ | tail -20; cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+02:16:32 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read; latest wakes 0210/0215
+02:16:40 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD; cat plans/hq/lane_wakeup/Production/20261219-0215.md
+02:16:44 step 2 EXIT 0 fetch 0, head 816a42cdd0 batch 02:16:31 25 jobs; 0215 caught up resp-debt 4
+02:16:57 step 3 RUN TZ=America/New_York date; cat plans/hq/lane_wakeup/Production/20261219-0215-resp.md
+02:16:57 step 3 EXIT 0 0215 resp exit: none again
+02:17:00 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0216 --side ravi --run-kind production --claim
+02:17:12 step 4 EXIT 3 NONE claimable; ESCALATION resp-debt debt=4 oldest 20261218-0110; no review/xrev/pass2 offered
+02:17:20 step 5 RUN production front-matter counts + U6/U7/U8 STATUS.json + pdf listing
+02:17:21 step 5 EXIT 0 DONE 267 HELD 37 all C173, 0 open; U6 v16 98, U7 v17 96, U8 v8 69, no v9 pdf
+02:17:20 step 6 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open --job sz-prod-lane-tldr; lens --job sz-prod-lane-tldr --next
+02:17:21 step 6 EXIT 0 seen ok; lens truth
+02:17:34 step 7 RUN asks.py open count; ls resp-debt -resp files
+02:17:34 step 7 EXIT 0 191 open A-123..A-1043; 0110/0223/0446/0150 resp absent
+DECIDE picked none is caught up (HELD all C173 calibration), no MINT ask; existing A-949/A-707/A-1007 carry findings
+02:17:50 step 8 RUN write 20261219-0216.md + 20261219-0216.session.log
+02:17:50 step 8 EXIT 0 TLDR + session log written
+02:18:00 step 9 RUN python3 plans/context/jobcommit.py TLDR-P0216 "Production wake 0216 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-0216.md plans/hq/lane_wakeup/Production/20261219-0216.session.log --author ravi
