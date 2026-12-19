@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U8-noema-R30
 type_version: 10
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R30 PDF-RAISE10 v10 (accept_output false): third and final raise on unit-08 second-raise PDF plans/context/units/unit-08/unit-08-raise10-ravi-r26.pdf (sha256 a12ae3e8e1674abe24f7a5f7dec61f539210705bcff36f2808da5f33024d409b,
   PatrickHand-only, produced by DONE PDF-RAISE10-U8-ravi-R26) honestly by >= min(pdf_raise_min 5, 79 - work) = 0.1 to the unstamped cap 79 using consolidation plans/context/units/unit-08/consolidation-raise10-ravi-r26.json
@@ -213,7 +213,17 @@ history:
 - 2026-12-19T08:53:06+00:00 CLAIMABLE->CLAIMED by Execute-0352
 - 2026-12-19T08:59:25+00:00 CLAIMED->HELD maker check exit 1 versions [0, 0] (see held_on); score/changes/note/legibility checks exit 0, prepared outputs queued locally for main
 - 2026-12-19T09:05:15+00:00 HELD->SUBMITTED checker fixed by noema-antistall0358 (pdf_raise10_check _vk -r<round>, selftest 108/108, maker [] on real U8 registry); prepared Execute-0352 outputs sealed unchanged, checks legibility/score/changes/note exit 0 at prepare + maker exit 0 now
+- 2026-12-19T09:18:59+00:00 SUBMITTED->IN_REVIEW side-review yes by Execute-agent
 seal_output: plans/context/units/unit-08/unit-08-raise10-noema-r30.pdf
+side_review:
+  by: Execute-agent
+  verdict: 'yes'
+  evidence: Execute-0352 sealed SUBMITTED 09:05:15Z raise 78.9 to 79.0 cap score_rise 0.1; targets 7/7 and source pins 8/8 tree-exact at b8f5b312, pair input_sha c88d844e skill_sha a3dd52ee identical to ravi R30 DONE; r-2440 Ravi reran checks green exit 0 sha 8c1e26ce, refused only on missing side stamp A-732; residuals held_minutes 0 and own_minutes 9 noted, not hand-fixed post-claim
+  at: '2026-12-19T09:18:59+00:00'
+side_reviews:
+- by: Execute-agent
+  verdict: 'yes'
+  at: '2026-12-19T09:18:59+00:00'
 kill_at: '2026-12-19T09:13:06+00:00'
 ---
 
