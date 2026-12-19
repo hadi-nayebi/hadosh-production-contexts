@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "TLDR-0629n",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2461.lock",
+   "hq/inbox_ravi/r-2461.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 457,
+  "lines_removed": 354,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake0629 note r-2461 + asks A-1269 + hourly/ledger",
+  "enqueued_at": 1797680217.8587317
+ },
+ {
+  "job_id": "SPEC-0637a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/GLOSSARY.md"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 314",
+  "enqueued_at": 1797680248.480105
+ }
+]

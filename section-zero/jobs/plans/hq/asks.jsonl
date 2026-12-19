@@ -8118,3 +8118,7 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T11:35:25Z"}
 {"ev": "add", "id": "A-1269", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "production", "what": "Gate clone_mint rehash: segments_sha (any *_sha whose stem is not a fill key) not re-pinned on clone, mint_critique audit p0 misses stale pin vs panel_list; add pin-vs-source hash check with planted test", "evidence": "sprint0629 mint worker: REG14 pair cloned with segments_sha 633a678c (U11) while panel_list U13 5f9da1b0, audit p0 clean; batch invalidated whole, REG15 reminted pinned", "concept": "C147", "ts": "2026-12-19T11:35:27Z"}
 {"ev": "add", "id": "A-1270", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint Context/ravi claimable work: lane_wake exit 4, only own IN_REVIEW REG25/REG26 skipped, lane starved", "evidence": "Context 0635 lane_wake --claim exit 4 NONE claimable SKIPPED PDF-SEG-CONTEXT-U13S4-ravi-REG25 and U13S5-ravi-REG26 own-side, both lifecycle IN_REVIEW awaiting noema cross-review, 3 PENDING pass2-owed not claimable", "concept": "C149", "ts": "2026-12-19T11:35:41Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-19T11:37:03Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "truth", "ts": "2026-12-19T11:37:04Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T11:37:58Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T11:37:58Z"}
