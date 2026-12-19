@@ -1,0 +1,9 @@
+session_id: prod-20261219-0917-bb4a74e2
+09:17:59 step 1 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+09:17:59 step 1 EXIT 0 open asks listed, lens growth
+09:17:59 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0917 --side ravi --run-kind production --claim
+09:19:03 step 2 EXIT 3 NONE claimable; ESCALATION resp-debt debt=5 oldest 20261218-0110
+09:19:03 step 3 RUN grep lifecycle SUBMITTED/IN_REVIEW plans/job_instances
+09:19:03 step 3 EXIT 0 only PDF-SEG-CONTEXT-U10S2-ravi-REG33 IN_REVIEW (noema copy DONE); no own production review or ravi xrev owed
+09:19:03 DECIDE picked none caught up, graduation bottleneck, no new MINT ask; resp-debt A-699 already open
+09:19:03 step 4 RUN write TLDR 20261219-0917.md + jobcommit TLDR-P0917
