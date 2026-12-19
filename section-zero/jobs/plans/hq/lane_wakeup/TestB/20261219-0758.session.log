@@ -1,0 +1,22 @@
+session_id: testb-20261219-0758-11b5fa0b
+07:59:09 step 1 RUN read OPS-LANE-WAKEUP.md + plans AGENTS files
+07:59:16 step 1 EXIT 0 read type v15 + AGENTS
+07:59:16 step 2 RUN git fetch repo muse/sz-jobs; ls latest TestB pair; asks seen/open/lens
+07:59:42 step 2 EXIT 0 fresh head 47c701cc9d prev 0755 pair present asks seen/open lens=allocation
+07:59:42 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0758 --side ravi --claim
+07:59:56 step 3 EXIT 0 CLAIMED PDF-SEG-DRAFT-U13S4-ravi-REG17 resp-debt7
+07:59:56 step 4 RUN read instructions file 603 lines
+08:01:01 step 4 EXIT 0 instructions+pack+history read; REG16 divergence noted
+08:01:01 step 5 RUN verify source shas + segments S4 + owed reviews scan
+08:01:17 step 5 EXIT 0 all 4 source pins match; S4 P9/B103.8 P10/B103.9; SUBMITTED noema REG17+REG15-R, IN_REVIEW 0 CLAIMABLE 0
+08:01:17 step 6 RUN write draft.json + briefs + prompts via python
+08:01:35 step 6 EXIT 0 draft+briefs+prompts+submit written
+08:01:35 step 7 RUN jobs.py run-checks PDF-SEG-DRAFT-U13S4-ravi-REG17
+08:01:46 step 7 EXIT 0 checks 5/5 green
+08:01:46 step 8 RUN jobs.py seal PDF-SEG-DRAFT-U13S4-ravi-REG17 --output draft.json --by TestB-0758
+08:01:58 step 8 EXIT 0 SUBMITTED seal queued ENG-seal-08014623
+08:01:58 step 9 RUN asks.py add MINT reservoir after REG17 pair submitted
+08:02:27 DECIDE balloons P9 question+carries (max2, third sentence carried by ghost-pages visual), readout labels bank/town/village in brief_file, axis_labels [] no axis shown
+08:02:27 step 9 EXIT 0 ask A-1300 added
+08:02:27 step 10 RUN write TLDR 20261219-0758.md + jobcommit TLDR-B0758
+08:02:28 step 10 EXIT 0 TLDR written

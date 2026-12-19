@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R
 type_version: 13
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION/quality round REG15 (graduated PDF-PANEL-IMAGE re-tested at current type v13; run_kind test, no star, accept_output false). Input: unit-06 S2 P3 brief + prompt from DONE PDF-SEG-DRAFT-U6S2-ravi-PROD,
   identical both sides, different real input from REG14 U6S1P2 and REG13 U6S1P1; no PANEL-IMAGE regression has run on unit-06 S2 P3. Aspect: one generated plate, no lettering (V45 max 0 glyph rows), no
@@ -269,7 +269,10 @@ critique:
 side_review:
   by: noema-antistall0753
   verdict: 'yes'
-  evidence: '0753 side-review head 59ad6a4b: plate viewed at full size - cosy houseboat and sleek cutter side by side centre dark void, exactly three large warm glowing blank dials, many small dim plain dials ringed around, one scene; plate sha256 f66519ad matches provenance plate_sha=image_sha, counted_overlays [] so P3.png identical plate, submit instance+result present, maker Forward-0748 != reviewer, 0/5 sampled wrong; forbidden: readable-icon tiles absent (small dials plain, needle only, no icons/symbols/pictograms), baked-in lettering absent (no text/numbers), halo absent (no overlay), seam/inset collage absent'
+  evidence: '0753 side-review head 59ad6a4b: plate viewed at full size - cosy houseboat and sleek cutter side by side centre dark void, exactly three large warm glowing blank dials, many small dim plain
+    dials ringed around, one scene; plate sha256 f66519ad matches provenance plate_sha=image_sha, counted_overlays [] so P3.png identical plate, submit instance+result present, maker Forward-0748 != reviewer,
+    0/5 sampled wrong; forbidden: readable-icon tiles absent (small dials plain, needle only, no icons/symbols/pictograms), baked-in lettering absent (no text/numbers), halo absent (no overlay), seam/inset
+    collage absent'
   at: '2026-12-19T12:57:50+00:00'
 side_reviews:
 - by: noema-antistall0753
@@ -281,6 +284,14 @@ history:
 - 2026-12-19T12:50:26+00:00 CLAIMABLE->CLAIMED Forward-0748
 - 2026-12-19T12:52:42+00:00 CLAIMED->SUBMITTED Forward-0748 P3-plate.png+P3.png+provenance+submit.md sealed
 - 2026-12-19T12:57:50+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0753
+- 2026-12-19T13:01:48+00:00 IN_REVIEW->DONE
+reviewed_at: '2026-12-19T13:01:48+00:00'
+review_wait_minutes: 9.1
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: output sampled vs input
+  at: '2026-12-19T13:01:48+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

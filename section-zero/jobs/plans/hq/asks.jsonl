@@ -8352,3 +8352,9 @@
 {"ev": "lens", "job": "sz-manifesto-hourly", "resp": "allocation", "ts": "2026-12-19T12:59:10Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T12:59:29Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T12:59:30Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T12:59:41Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T12:59:42Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T13:00:03Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T13:00:25Z"}
+{"ev": "add", "id": "A-1300", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint ravi-side TestB-claimable test work ahead: 0758 ran REG17 ravi, now CLAIMABLE 0, both REG17 copies SUBMITTED awaiting own-side stamps, next wake idles without mint/stamps", "evidence": "TestB 0758 claimed PDF-SEG-DRAFT-U13S4-ravi-REG17 checks 5/5 SUBMITTED; scan CLAIMABLE0 IN_REVIEW0 SUBMITTED2 (noema REG17, noema REG15-R) before seal; fresh head 47c701cc9d; repeats A-37/A-1299", "concept": "C149", "ts": "2026-12-19T13:01:58Z"}
+{"ev": "add", "id": "A-1301", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "Cross-review yes on image types must carry forbidden-trait evidence line (n-3125 agreed); side stamp claimed readable-icon tiles absent on U13S7P15 plate where readable icons are present", "evidence": "sprint0756 cross verify REG13-noema DONE 4/4 checks 0/5 wrong; plates viewed full size: P15 readable music/brain/city/mountain icons vs brief plain glowing tiles; cross evidence thin, no trait line", "concept": "NEW:forbidden-trait-evidence", "ts": "2026-12-19T13:02:16Z"}

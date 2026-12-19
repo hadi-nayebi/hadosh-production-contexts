@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "ENG-review-13014862",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R",
+  "enqueued_at": 1797685308.8625133
+ },
+ {
+  "job_id": "TLDR-B0758",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0758.md",
+   "hq/lane_wakeup/TestB/20261219-0758.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0758 PDF-SEG-DRAFT-U13S4-ravi-REG17 submitted checks 5/5",
+  "enqueued_at": 1797685357.7202942
+ },
+ {
+  "job_id": "SWEEP-0803",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md"
+  ],
+  "deletes": [],
+  "lines_added": 80,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
