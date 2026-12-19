@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S3-noema-REG39-R
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG39 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S3 (panel P6; beat B061) from DONE PDF-SEGMENT-U6-ravi-PROD; earlier unit-06 SEG-CONTEXT pairs never covered S3 (only ravi PROD copy), and S3 is the earliest story-order segment with no context pair after
@@ -165,6 +165,7 @@ history:
 - 2026-12-19T17:09:23+00:00 review-claim by Reviews-agent expires 2026-12-19T17:39:23+00:00
 - 2026-12-19T17:10:41+00:00 SUBMITTED->IN_REVIEW side-review yes by Reviews-agent
 - 2026-12-19T17:10:52+00:00 review-claim by Reviews-agent expires 2026-12-19T17:10:52+00:00
+- 2026-12-19T17:14:09+00:00 IN_REVIEW->DONE
 critique:
 - pass: 1
   by: Production
@@ -181,10 +182,6 @@ critique:
     ravi copy standards whole T1-T4 V1-V45 deliverable binds unit-06 S3 index3 prev S2 R context_pack absent held_on empty pass1 clean; divergence context_pack field points rejected path target_files binds
     R path named not blocking'
   side: noema
-review_claim:
-  by: Reviews-agent
-  at: '2026-12-19T17:10:52+00:00'
-  expires: '2026-12-19T17:10:52+00:00'
 side_review:
   by: Reviews-agent
   verdict: 'yes'
@@ -196,6 +193,14 @@ side_reviews:
 - by: Reviews-agent
   verdict: 'yes'
   at: '2026-12-19T17:10:41+00:00'
+reviewed_at: '2026-12-19T17:14:09+00:00'
+review_wait_minutes: 21.2
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: 'sampled 5 claims: (1) purpose sorting goods sport patrol cruise houseboat stay aboard; (2) S3 segment 3 of 4 P6 B061 alone; (3) P6 balloon exact B061; (4) purpose composite of three S2 axes
+    never single; (5) time on board pulls houseboat cruise together capacity pulls cargo away; wrong-count 0/5, cites resolved @f4a073c6'
+  at: '2026-12-19T17:14:09+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
