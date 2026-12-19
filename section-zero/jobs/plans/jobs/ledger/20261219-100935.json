@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-B1004",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1004.md",
+   "hq/lane_wakeup/TestB/20261219-1004.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1004 picked none REG36 pending",
+  "enqueued_at": 1797692827.7631176
+ },
+ {
+  "job_id": "TLDR-1005",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1004-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1004-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 1004 accept",
+  "enqueued_at": 1797692852.406709
+ }
+]
