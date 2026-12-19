@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "MANIFESTO-0505",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/manifesto-20261219-0505__manifesto__0505.md",
+   "manifesto/20261219-05.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 05:00: 11/101 graduated stars58 U8v15=79 defects3->1",
+  "enqueued_at": 1797674752.915258
+ },
+ {
+  "job_id": "TLDR-0502",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0502.md",
+   "hq/lane_wakeup/Context/20261219-0502.session.log",
+   "job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG11.md"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "review-failed",
+  "what": "Context 0502 wakeup REG11 submitted",
+  "enqueued_at": 1797674772.6419396
+ },
+ {
+  "job_id": "TLDR-B0504",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0504.md",
+   "hq/lane_wakeup/TestB/20261219-0504.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0504 picked none exit4 starved ravi queue",
+  "enqueued_at": 1797674775.4383464
+ },
+ {
+  "job_id": "TLDR-0505",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0504-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0504-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0504 accept",
+  "enqueued_at": 1797674803.3309627
+ }
+]

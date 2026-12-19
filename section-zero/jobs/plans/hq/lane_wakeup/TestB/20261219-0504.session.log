@@ -1,0 +1,18 @@
+session_id: testb-worker-20261219-0504-050501
+05:05:08 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+05:05:11 step 1 EXIT 0 
+05:05:11 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+05:05:11 step 2 EXIT 0 seen 
+05:05:11 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+05:05:11 step 3 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exi
+05:05:11 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+05:05:11 step 4 EXIT 0 growth 
+05:05:17 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0504 --side ravi --claim
+05:05:31 step 5 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt TestB debt=6 oldest 20261218-1603: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps SKIPPED PDF-FRESH-CHECK-U8-noe
+05:05:38 step 6 RUN grep lifecycle/side counts plans/job_instances
+05:05:38 step 6 EXIT 0 counts above
+05:05:50 DECIDE picked none exit4, no ravi CLAIMABLE; 1 ravi SUBMITTED review owed, 1 ravi IN_REVIEW awaits noema xrev, 1 PENDING pass2
+05:05:51 step 7 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 ...
+05:06:14 step 7 EXIT 0 A-1222
+05:06:14 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0504 ... --files plans/hq/lane_wakeup/TestB/20261219-0504.md plans/hq/lane_wakeup/TestB/20261219-0504.session.log plans/hq/asks.jsonl --author ravi
+05:06:15 step 8 EXIT 0 queued TLDR-B0504

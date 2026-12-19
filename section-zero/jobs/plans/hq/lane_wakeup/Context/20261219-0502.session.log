@@ -1,0 +1,17 @@
+session_id: ctx-worker-20261219-0502-1797674591
+05:03:18 step 1 RUN cat plans/hq/lane_wakeup/Context/20261219-0500.md + resp; git fetch; asks seen/open/lens
+05:03:25 step 1 EXIT 0 prev pair read, fetch+asks done (see output)
+05:03:35 step 2 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr | wc -l; python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0502 --side ravi --claim
+05:03:58 step 2 EXIT 0 lane_wake output in scratch ctx0502-lane.txt
+05:04:08 step 3 RUN read instance+context_pack+segments S1+history files
+05:04:52 step 4 RUN write draft.json briefs prompts submit.md via python
+05:04:52 step 4 EXIT 0 draft+briefs+prompts+submit written
+05:04:57 step 5 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-DRAFT-U11S1-ravi-REG11
+05:04:57 step 5 EXIT see run_checks_exit above
+05:05:06 step 6 RUN split balloons_effects_briefs check jq+python parts; bash rerun verbatim check string
+05:05:07 step 6 EXIT split-check results above
+05:05:27 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U11S1-ravi-REG11 --by Context-0502 --output plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG11/draft.json
+05:05:29 step 7 EXIT seal done see above
+05:05:45 DECIDE checks reported 4/5 verbatim, split logic 5/5, A-153 type quoting fault not draft fault; seal SUBMITTED
+05:06:10 step 8 RUN python3 plans/context/jobcommit.py TLDR-0502 ... --author ravi
+05:06:12 step 8 EXIT jobcommit see above

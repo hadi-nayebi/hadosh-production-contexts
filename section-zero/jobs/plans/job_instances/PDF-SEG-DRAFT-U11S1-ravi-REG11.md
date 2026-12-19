@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U11S1-ravi-REG11
 type_version: 19
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG11 (graduated PDF-SEG-DRAFT re-tested at current type version v19; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-11
   S1 panels P1,P2,P3 (beats B095,B095.1,B095.2, no consolidations) from DONE PDF-SEG-CONTEXT-U11S1-ravi-PROD and PDF-SEGMENT-U11-ravi-PROD; no SEG-DRAFT test or regression round has ever run on unit-11
@@ -226,9 +226,19 @@ history:
 - 2026-12-19T10:03:48+00:00 CLAIMABLE->CLAIMED by Context-0502
 - 2026-12-19T10:05:27+00:00 CLAIMED->RUNNING
 - 2026-12-19T10:05:27+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG11/draft.json
+- 2026-12-19T10:06:40+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-19T10:23:48+00:00'
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG11/draft.json
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: draft logic 5/5 split proof, verbatim check exit2 shell quoting A-153, sealed SUBMITTED wake 0502
+  at: '2026-12-19T10:06:40+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-19T10:06:40+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
