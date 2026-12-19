@@ -6559,3 +6559,11 @@
 {"ev": "add", "id": "A-1042", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-1936 path-mark gate (copy scratch/gaps/jobs.py.gaps1936) if jobcommit queues/refuses singleton", "evidence": "row54; gate in local tree; GAPS-1836 verified fresh git 07bef79fb0", "concept": "C064", "ts": "2026-12-19T00:53:25Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T00:53:54Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T00:53:59Z"}
+{"ev": "add", "id": "A-1043", "job": "sz-prod-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "record critique pass2 (non-minting side) on PDF-PANEL-IMAGE-U6S1P1 REG13-R pair so pair can go CLAIMABLE; close A-1033 as superseded (paired noema-REG13-R minted, own-id targets, skill pin present, audit clean)", "evidence": "Production 1948 lane_wake exit5 critique pass1 noema-REG13-R audit clean p0, pair PENDING both same input_sha 866482d5d30d standards f7d817700202 composition a2e3b6094c6b priority3 held_on empty; Context recorded pass1 clean 00:54:26Z, Production duplicate refused exit1; production DONE266 HELD37 claimable0", "concept": "C314", "ts": "2026-12-19T00:55:41Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T00:59:46Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-19T00:59:54Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T01:00:42Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T01:00:49Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T01:01:40Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T01:01:46Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-19T01:02:02Z"}

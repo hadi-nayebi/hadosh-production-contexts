@@ -1,0 +1,14 @@
+session_id: testb-worker-20261218-1945-26878-20618
+19:47:25 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 1936 pair
+19:47:25 step 1 EXIT 0 fetch ok head 1e5bca88bf prev resp present
+19:47:25 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+19:47:34 step 2 EXIT 0 asks seen/open/lens recorded scratch
+19:47:46 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1945 --side ravi --claim
+19:50:07 step 3 EXIT 4 lane_wake output scratch/testb-1945-lane.txt
+19:50:26 DECIDE picked none exit4; no owed review offered; SKIPPED own SUBMITTED awaits other-side xrev, mint-on-empty lead-only
+19:50:26 step 4 RUN grep open asks for resp-debt/lead-only repeats
+19:50:26 step 4 EXIT 0 repeats A-921/A-37 cover mint starvation
+19:51:05 step 5 RUN write TLDR 20261218-1945.md picked-none exit4
+19:51:05 step 5 EXIT 0 TLDR written
+19:51:25 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1945 picked-none --files TLDR sessionlog --author ravi
+19:51:30 step 6 EXIT 0 queued TLDR-B1945

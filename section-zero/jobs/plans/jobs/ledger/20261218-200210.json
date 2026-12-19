@@ -1,0 +1,143 @@
+[
+ {
+  "job_id": "TLDR-1942",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1942-resp.md",
+   "hq/lane_wakeup/Context/20261218-1942-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1942",
+  "enqueued_at": 1797641375.0167117
+ },
+ {
+  "job_id": "LIAISON-1943",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261218-1948__liaison__1948.md",
+   "hq/team_ravi/liaison-20261218-1949__liaison__1949.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "liaison 19:43 n-3016/n-3017 Hadi unshared",
+  "enqueued_at": 1797641384.214298
+ },
+ {
+  "job_id": "TLDR-B1945",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-1945.md",
+   "hq/lane_wakeup/TestB/20261218-1945.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 1945 picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1945 picked none exit4 final log",
+  "enqueued_at": 1797641489.9072366
+ },
+ {
+  "job_id": "MINT-PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R",
+  "enqueued_at": 1797641493.420206
+ },
+ {
+  "job_id": "TLDR-1946",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1945-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1945-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1945 accept",
+  "enqueued_at": 1797641588.6030557
+ },
+ {
+  "job_id": "GAPS-1936b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2322.lock",
+   "hq/inbox_ravi/r-2322.md",
+   "plan/GLOSSARY.md",
+   "plan/LIFECYCLE_GAPS.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 826,
+  "lines_removed": 822,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C064 path marks row54 glossary gaps note (jobs.py local A-1042)",
+  "enqueued_at": 1797641659.2964346
+ },
+ {
+  "job_id": "ENG-critique-19543041",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R",
+  "enqueued_at": 1797641675.6097612
+ },
+ {
+  "job_id": "SWEEP-2002",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2321.md",
+   "hq/team_ravi/testb-20261218-1952__testb__1952.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
