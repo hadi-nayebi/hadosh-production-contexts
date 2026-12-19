@@ -16573,12 +16573,12 @@
   "ravi-b026": {
    "src": "assets/voice/lines/placeholder-ravi/B026_size-and-history.wav",
    "note": "RAVI variant of an unchanged line, length-matched to the Hadi take within 3% (speech span 6.247 s vs 6.216 s); HADI variant = asset 'line-b026' (assets/voice/lines/B026_size-and-history.wav), clip window [160.825, 167.79]. P063 voice modes convert this to variants.",
-   "dur_s": 6.246667,
+   "dur_s": 5.827833,
    "speech_s": [
     0.05,
-    6.21
+    5.71
    ],
-   "sha256": "0bb18a0bd23332c4061b8edf3b98408e85f89f7b0941b7224740bfd30b406b28"
+   "sha256": "d081296d0ee2ed5bf34c8729f6178753effe8f360d4ee72118d9d4af30d1a387"
   },
   "ravi-b027": {
    "src": "assets/voice/lines/placeholder-ravi/B027_draw-an-arrow-v3.wav",

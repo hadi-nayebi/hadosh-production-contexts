@@ -2360,12 +2360,12 @@
   },
   "ravi-b047": {
    "src": "assets/audio/voice/placeholder-ravi/B047_ravi.wav",
-   "sha256": "82e38adcf195d44da20998957c1277d21152067f4a9ee72276b6ed7b9f243b13",
+   "sha256": "aa1a4db0926f9a84d9fe4a75b78b0e3012c028ebe86236bc9f4d7152e7c35754",
    "note": "Ravi TTS placeholder (J0084-voice-ravi-full, words == final_script B047 exactly, not time-stretched; SKEL-FIX-B047 2026-12-11: take kept, manual 24 syl pace 5.15 syl/s net speech (5.33 pauses excluded), lead 0.266/trail 0.277, -20.6 LUFS, sha unchanged). One-for-one swap when the Hadi clone take of this wording exists.",
-   "dur_s": 5.200708,
+   "dur_s": 5.308333,
    "speech_s": [
-    0.26,
-    4.93
+    0.08,
+    5.18
    ]
   },
   "skel-cap-b047": {

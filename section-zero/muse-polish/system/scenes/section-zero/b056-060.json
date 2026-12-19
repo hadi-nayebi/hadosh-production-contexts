@@ -14793,12 +14793,12 @@
   },
   "ravi-b060": {
    "src": "assets/audio/voice/placeholder-ravi/B060_ravi.wav",
-   "sha256": "c487bb2987548a8e1d8de113738955992f1fcf5e7f166c319a14d334979cdb07",
+   "sha256": "6992142e4a8682221bb3546d081dd65cda9cd5b66cd6433a666cf32f46db440b",
    "note": "Ravi TTS placeholder (not Hadi's voice) for B060: \"Try price, how much a boat can carry, and the time people spend on board. Together, they turn boats with similar uses toward similar directions.\" 8.273 s. TX-U06-LOCK (row 10372): locked Unit 6 wording, tts speak speed 109, not time-stretched, 37 syl pace 4.935 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
-   "dur_s": 8.273208,
+   "dur_s": 8.116875,
    "speech_s": [
-    0.04,
-    8.27
+    0.0,
+    8.11
    ]
   },
   "skel-cap-b060": {
@@ -14878,12 +14878,12 @@
   },
   "ravi-b059.1": {
    "src": "assets/audio/voice/placeholder-ravi/B059.1_ravi.wav",
-   "sha256": "2877595e4590e616192f63f48b2c9140ebcb530c574ffb8f7f03d42556c88fbd",
+   "sha256": "5d94c9988b092a5a9e9b45d48a2991731cc7e608efc7d19f6201ea8ef4dd5866",
    "note": "Ravi TTS placeholder (not Hadi's voice) for B059.1: \"So let's choose a different three.\" 1.697 s. TX-U06-LOCK (row 10372): locked Unit 6 wording, tts speak speed 142, not time-stretched, 8 syl pace 5.281 syl/s speech-only (-35 dB d=0.05), ASR word-for-word match (faster-whisper small.en). One-for-one swap when the final clone take exists.",
-   "dur_s": 1.696708,
+   "dur_s": 1.793708,
    "speech_s": [
     0.0,
-    1.69
+    1.78
    ]
   },
   "skel-cap-b059.1": {

@@ -12578,12 +12578,12 @@
   },
   "ravi-b065": {
    "src": "assets/audio/voice/placeholder-ravi/B065_ravi.wav",
-   "sha256": "94acb18573c16a49e48b74ef061698d45cccc3ab2650b2a1cc83ccf1dda2225d",
+   "sha256": "b67e8c033c6fbec95d19c931b540fecb5f8812a2c4393703165dc318c7e80710",
    "note": "Ravi TTS placeholder, re-take SKEL-FIX-B065 2026-12-11 (tts speak --speed 104, words == final_script B065 exactly, ASR-checked; trimmed -50 dB, loudnorm two-pass I=-20.6 TP=-1.5, -20.60 LUFS, peak -1.6 dBFS, 48 kHz s24 mono, 6.493125 s; 28 syl / 5.504246 s speech = 5.09 syl/s at -35 dB, 4.82 at -40 dB; old take 6.12 syl/s out of band; never time-stretched, no fal/clone). One-for-one swap when the Hadi clone take of this wording exists.",
-   "dur_s": 6.493125,
+   "dur_s": 7.197333,
    "speech_s": [
     0.0,
-    6.49
+    7.19
    ]
   },
   "skel-cap-b065": {

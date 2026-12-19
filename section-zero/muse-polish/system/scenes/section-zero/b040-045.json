@@ -1907,22 +1907,22 @@
   },
   "ravi-b042": {
    "src": "assets/audio/voice/placeholder-ravi/B042_ravi.wav",
-   "sha256": "1e5588557ab42efa53970a1e0bf262119e96439e3b0cd81da524866a2676262c",
+   "sha256": "c8ed3155b85a53cd22943930dfbd2c70741933ee90e8c0d7c53435a5dbcf8524",
    "note": "Ravi TTS placeholder (SKEL-FIX-B042-PACE 2026-12-12: new take speed 115, same words, not time-stretched, never clone; pace 5.05 syl/s speech-only -35dBFS d=0.05, 9 hand syl, -20.19 LUFS, peak -2.25 dBFS, 48kHz s24). One-for-one swap when the Hadi clone take of this wording exists.",
-   "dur_s": 2.275708,
+   "dur_s": 2.240917,
    "speech_s": [
-    0.06,
-    2.16
+    0.07,
+    2.08
    ]
   },
   "ravi-b043": {
    "src": "assets/audio/voice/placeholder-ravi/B043_ravi.wav",
-   "sha256": "1f057cd740ed18b9332609a210a175f9099a6e86967e19df26205f4a6c1bf0b2",
+   "sha256": "012047de60df479642c73def381374f8a02ea43844602aabca69553a53707ffe",
    "note": "Ravi TTS placeholder (SKEL-FIX-B043 2026-12-11: new take speed 132, words == final_script B043 exactly, not time-stretched; pace 5.16 syl/s, -20.1 LUFS). One-for-one swap when the Hadi clone take of this wording exists.",
-   "dur_s": 5.1085,
+   "dur_s": 5.347917,
    "speech_s": [
-    0.0,
-    4.86
+    0.01,
+    5.31
    ]
   },
   "ravi-b044": {
