@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "TLDR-B0014",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/asks.jsonl",
+   "jobs/ctx/TLDR-B0014.md"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0011 resp accept picked none",
+  "enqueued_at": 1797657359.8212383
+ },
+ {
+  "job_id": "SWEEP-0025",
+  "author": "ravi",
+  "files": [
+   "context/compartments/unit-01.json",
+   "context/compartments/unit-02.json",
+   "context/compartments/unit-03.json",
+   "context/compartments/unit-05.json",
+   "context/compartments/unit-06.json",
+   "context/compartments/unit-07.json",
+   "context/compartments/unit-08.json",
+   "context/compartments/unit-09.json",
+   "context/compartments/unit-10.json",
+   "context/compartments/unit-11.json",
+   "context/compartments/unit-12.json",
+   "context/compartments/unit-13.json",
+   "context/compartments/unit-14.json",
+   "hq/lane_wakeup/Context/20261219-0017-resp.md",
+   "hq/lane_wakeup/Context/20261219-0017.md",
+   "hq/lane_wakeup/Context/20261219-0020.md",
+   "hq/lane_wakeup/Production/20261219-0017-resp.md",
+   "hq/lane_wakeup/Production/20261219-0017.md",
+   "hq/lane_wakeup/Production/20261219-0020.md",
+   "hq/lane_wakeup/TestB/20261219-0017-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0017.md",
+   "hq/lane_wakeup/TestB/20261219-0020.md",
+   "hq/team_ravi/context-20261219-0020__context__0020.md",
+   "hq/team_ravi/production-20261219-0020__production__0020.md",
+   "hq/team_ravi/testb-20261219-0020__testb__0020.md"
+  ],
+  "deletes": [],
+  "lines_added": 329,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 25 drifted text files"
+ }
+]

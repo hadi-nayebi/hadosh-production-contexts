@@ -6,6 +6,16 @@
   "name": "Unit 13: prediction, the next word, learned from what people wrote",
   "purpose": "locked transcript unit-13, audio layer",
   "visual": {
+   "seam_owner": [
+    {
+     "beat": "B102.3",
+     "owner": "unit-12"
+    },
+    {
+     "beat": "B104.6",
+     "owner": "unit-13"
+    }
+   ],
    "src": "plans/context/units/unit-13/TRANSCRIPT_LOCKED.md + plans/context/LAYER1_BACKGROUND.md:43 unit 13 (B103-B104.6 computer void)",
    "grammar": "plans/context/units/VISUAL_GRAMMAR_STANDARD.md",
    "material": "wire",

@@ -4,6 +4,12 @@
  "unit": {
   "id": "unit-05",
   "visual": {
+   "seam_owner": [
+    {
+     "beat": "B056",
+     "owner": "unit-05"
+    }
+   ],
    "src": "plans/context/units/unit-05/CHOREOGRAPHY_v7.md",
    "grammar": "plans/context/units/VISUAL_GRAMMAR_STANDARD.md",
    "material": "wire",

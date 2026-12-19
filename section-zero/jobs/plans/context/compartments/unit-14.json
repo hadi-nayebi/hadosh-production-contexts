@@ -6,6 +6,12 @@
   "name": "Unit 14: the answer, birth of transformers, Chapter One",
   "purpose": "locked transcript unit-14, audio layer",
   "visual": {
+   "seam_owner": [
+    {
+     "beat": "B104.6",
+     "owner": "unit-13"
+    }
+   ],
    "src": "plans/context/units/unit-14/TRANSCRIPT_LOCKED.md",
    "grammar": "plans/context/units/VISUAL_GRAMMAR_STANDARD.md",
    "background": {

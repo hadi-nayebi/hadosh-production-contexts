@@ -6,6 +6,16 @@
   "name": "Unit 8: the concept sphere, about twelve thousand dimensions",
   "purpose": "locked transcript unit-08, audio layer",
   "visual": {
+   "seam_owner": [
+    {
+     "beat": "B079",
+     "owner": "unit-07"
+    },
+    {
+     "beat": "B082.8",
+     "owner": "unit-08"
+    }
+   ],
    "src": "plans/context/units/unit-08/TRANSCRIPT_LOCKED.md + plans/context/LAYER1_BACKGROUND.md unit 8",
    "grammar": "plans/context/units/VISUAL_GRAMMAR_STANDARD.md",
    "material": "wire",

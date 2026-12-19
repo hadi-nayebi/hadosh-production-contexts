@@ -6,6 +6,16 @@
   "name": "Unit 9: language space, translation, the text calculator",
   "purpose": "locked transcript unit-09, audio layer",
   "visual": {
+   "seam_owner": [
+    {
+     "beat": "B082.8",
+     "owner": "unit-08"
+    },
+    {
+     "beat": "B086.6",
+     "owner": "unit-09"
+    }
+   ],
    "src": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md",
    "grammar": "plans/context/units/VISUAL_GRAMMAR_STANDARD.md",
    "background": {

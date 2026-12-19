@@ -6,6 +6,16 @@
   "name": "Unit 6: three at a time, the purpose view",
   "purpose": "locked transcript unit-06, audio layer",
   "visual": {
+   "seam_owner": [
+    {
+     "beat": "B056",
+     "owner": "unit-05"
+    },
+    {
+     "beat": "B065",
+     "owner": "unit-06"
+    }
+   ],
    "src": "plans/context/units/unit-06/TRANSCRIPT_LOCKED.md",
    "grammar": "plans/context/units/VISUAL_GRAMMAR_STANDARD.md",
    "assets": {

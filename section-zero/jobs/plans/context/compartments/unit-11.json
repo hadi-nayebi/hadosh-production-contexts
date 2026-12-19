@@ -6,6 +6,16 @@
   "name": "Unit 11: sentences, paragraphs, books; a prompt is a direction; context window",
   "purpose": "locked transcript unit-11, audio layer",
   "visual": {
+   "seam_owner": [
+    {
+     "beat": "B094.1",
+     "owner": "unit-10"
+    },
+    {
+     "beat": "B098.3",
+     "owner": "unit-11"
+    }
+   ],
    "src": "plans/context/units/unit-11/TRANSCRIPT_LOCKED.md + plans/context/LAYER1_BACKGROUND.md unit 11 (B095-B098.3 computer void)",
    "grammar": "plans/context/units/VISUAL_GRAMMAR_STANDARD.md",
    "material": "wire",

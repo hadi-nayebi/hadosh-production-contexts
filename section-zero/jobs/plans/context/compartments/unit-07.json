@@ -6,6 +6,16 @@
   "name": "Unit 7: house local map, materials, the concept space grows",
   "purpose": "locked transcript unit-07, audio layer",
   "visual": {
+   "seam_owner": [
+    {
+     "beat": "B065",
+     "owner": "unit-06"
+    },
+    {
+     "beat": "B079",
+     "owner": "unit-07"
+    }
+   ],
    "src": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md + plans/context/LAYER1_BACKGROUND.md unit 7",
    "grammar": "plans/context/units/VISUAL_GRAMMAR_STANDARD.md",
    "material": "wire",

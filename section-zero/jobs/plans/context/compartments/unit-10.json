@@ -6,6 +6,16 @@
   "name": "Unit 10: what ness means, families back to the center, the ness highway",
   "purpose": "locked transcript unit-10, audio layer",
   "visual": {
+   "seam_owner": [
+    {
+     "beat": "B086.6",
+     "owner": "unit-09"
+    },
+    {
+     "beat": "B094.1",
+     "owner": "unit-10"
+    }
+   ],
    "src": "plans/context/units/unit-10/TRANSCRIPT_LOCKED.md + plans/context/LAYER1_BACKGROUND.md unit 10",
    "grammar": "plans/context/units/VISUAL_GRAMMAR_STANDARD.md",
    "material": "wire",

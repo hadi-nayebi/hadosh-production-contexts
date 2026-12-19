@@ -4,6 +4,12 @@
  "unit": {
   "id": "unit-01",
   "visual": {
+   "seam_owner": [
+    {
+     "beat": "B009",
+     "owner": "unit-01"
+    }
+   ],
    "src": "plans/context/units/unit-01/CHOREOGRAPHY_INTENT.md",
    "grammar": "plans/context/units/VISUAL_GRAMMAR_STANDARD.md",
    "material": "solid3d",
