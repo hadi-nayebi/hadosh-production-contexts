@@ -1,0 +1,22 @@
+session_id: ctx-worker-7c9f499cbaed
+07:17:38 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:17:39 step 1 EXIT 0 fetched muse/sz-jobs
+07:17:45 DECIDE read OPS-LANE-WAKEUP v15 + prev 0714 TLDR/resp before claim; resp paired, no debt
+07:17:45 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+07:17:45 step 2 EXIT 0 asks seen+open captured
+07:17:50 step 3 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next; grep -c REPEATED scratch asks
+07:17:50 step 3 EXIT 0 lens captured
+07:17:59 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0717 --side ravi --claim
+07:18:05 step 4 EXIT 4 lane_wake claim result captured
+07:18:11 step 5 RUN grep lifecycle/claimed_by for 4 skipped/refused instances
+07:18:11 step 5 EXIT 0 front matter verified
+07:18:24 step 6 RUN git status --porcelain -- plans/hq/asks.jsonl plans/hq/lane_wakeup/Context/20261219-0717.session.log
+07:18:24 step 6 EXIT 0 status captured
+07:18:29 step 7 RUN ls -l plans/hq/asks.jsonl; tail -2 plans/hq/asks.jsonl
+07:18:29 step 7 EXIT 0 asks ledger inspected (step6 git status exit128 not a repo, recorded)
+07:18:36 step 8 RUN write plans/hq/lane_wakeup/Context/20261219-0717.md (TLDR)
+07:18:53 step 8 EXIT 0 TLDR written
+07:18:53 step 9 RUN OPS-LANE-WAKEUP deliverable1 check with report_file=plans/hq/lane_wakeup/Context/20261219-0717.md lane=Context
+07:18:53 step 9 EXIT 0 deliverable1 check
+07:19:00 step 10 RUN python3 plans/context/jobcommit.py TLDR-0717 "Context 0717 picked none exit4 claim refused skill lint" --files plans/hq/lane_wakeup/Context/20261219-0717.md plans/hq/lane_wakeup/Context/20261219-0717.session.log plans/hq/asks.jsonl --author ravi
+07:19:01 step 10 EXIT 0 jobcommit TLDR-0717

@@ -1,0 +1,15 @@
+session_id: prod-worker-0717-1797682672
+07:17:58 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+07:18:00 step 1 EXIT 0 
+07:18:00 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+07:18:00 step 2 EXIT 0 seen 
+07:18:00 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+07:18:00 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+07:18:00 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+07:18:00 step 4 EXIT 0 growth 
+07:18:09 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0717 --side ravi --run-kind production --claim
+07:18:13 step 5 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=5 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps SKIPPED PDF-SEG-CONT
+07:18:21 step 6 RUN census grep job_instances lifecycle/run_kind
+07:18:21 step 6 EXIT 0 production {'DONE': 267, 'REJECTED': 5, 'INVALIDATED': 11, 'HELD': 37, 'CANCELLED': 5} SUBMITTED [] IN_REVIEW [('PDF-SEG-IMAGE-U13S8-noema-REG12', 'test', 'Execute-0704'), ('PDF-SEG-CONTEXT-U13S6-ravi-REG27', 'test', 'TestB-0704'), ('PDF-SEG-CONTEXT-U13S7-ravi-REG28', 'test', 'Production-0714')] cla
+07:18:41 DECIDE picked none exit4, production caught up, no new ask (A-1287 already open), reviews owed listed for agent
+07:18:41 step 7 RUN python3 plans/context/jobcommit.py TLDR-P0717 wakeup --files TLDR+log --author ravi
