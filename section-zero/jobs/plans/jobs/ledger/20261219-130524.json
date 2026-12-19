@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "TLDR-1302",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1302.md",
+   "hq/lane_wakeup/Context/20261219-1302.session.log",
+   "hq/lane_wakeup/TestB/20261219-1301-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1301-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: TestB response 1301 accept"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 1302 picked none exit4 REG43 picker skip",
+  "enqueued_at": 1797703455.1399572
+ },
+ {
+  "job_id": "TLDR-P1302",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-1302.md",
+   "hq/lane_wakeup/Production/20261219-1302.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1302 picked none caught up, REG43 side_review transition ask A-1430",
+  "enqueued_at": 1797703512.007616
+ },
+ {
+  "job_id": "SWEEP-1305",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-1302__context__1302.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

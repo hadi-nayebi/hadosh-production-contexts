@@ -1,0 +1,20 @@
+session_id: prod-worker-20261219-1302-q4m8
+13:02:19 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py && date
+13:02:19 step 1 EXIT 0 type v15 present, stamp 20261219-1302 EST
+13:02:25 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md; cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+13:02:30 step 2 EXIT 0 fetch ok, FETCH_HEAD 54e6a69b07 n-3178 wake1253 REG43 side_review
+13:02:40 step 3 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20; cat 20261219-1259.md and 20261219-1259-resp.md
+13:02:40 step 3 EXIT 0 previous wake picked none caught up, resp present
+13:02:50 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+13:02:51 step 4 EXIT 0 seen ok, 208 open all REPEATED, lens production
+13:02:55 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1302 --side ravi --run-kind production --claim
+13:03:04 step 5 EXIT 4 NONE claimable, SKIPPED PDF-SEG-CONTEXT-U7S5-noema-REG44 side noema != ravi, resp-debt 6 oldest 20261218-0110
+13:03:23 step 6 RUN python3 recompute production lifecycle counts from plans/job_instances front matter; grep REG44 pair
+13:03:23 step 6 EXIT 0 production 325 DONE267 HELD37 REJECTED5 INVALIDATED11 CANCELLED5 CLAIMABLE0 SUBMITTED0; IN_REVIEW ravi REG40/42/44 local
+13:03:40 step 7 RUN git fetch muse/sz-jobs; git show FETCH_HEAD instances REG40/42/43/44 lifecycles
+13:03:52 step 7 EXIT 0 head 939b406e56; REG43-noema SUBMITTED with side_review yes noema-wake1253 in git, REG44-ravi SUBMITTED in git vs IN_REVIEW local, REG44-noema CLAIMABLE
+13:04:27 step 8 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp production --concept C312 (REG43 side_review transition)
+13:04:27 step 8 EXIT 0 A-1430 registered
+13:04:35 step 9 DECIDE picked none caught up, no own production review/cross-review/pass2 owed this lane; REG43 cross-review blocked on lifecycle transition, routed as A-1430
+13:04:40 step 10 RUN write 20261219-1302.md TLDR and this session log; jobcommit TLDR-P1302
+13:04:40 step 10 EXIT 0 files written, commit queued via jobcommit (see TLDR)

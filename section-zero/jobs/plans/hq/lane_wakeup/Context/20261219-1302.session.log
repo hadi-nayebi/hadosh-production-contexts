@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261219-1302-a7f3
+13:02:33 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15
+13:02:37 step 1 EXIT 0 fresh head 54e6a69b07
+13:02:55 step 2 RUN asks seen/open/lens (lens=truth) + read prev 1300 TLDR+resp
+13:02:55 step 2 EXIT 0 open asks listed, prev paired
+13:02:55 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1302 --side ravi --claim
+13:03:00 step 3 EXIT 4 lane_wake NONE claimable, 5 SKIPPED (noema REG44 side mismatch; ravi REG40/42/44 own-side; noema REG43 awaiting own-side)
+13:03:20 step 4 RUN census local instances + fresh-git lifecycle check REG40-45
+13:03:40 step 4 EXIT 0 census DONE864 HELD40 CLAIMABLE1 IN_REVIEW3 SUBMITTED1 PENDING2; fresh 939b406e56 REG43 side_review yes but lifecycle SUBMITTED
+DECIDE picked none is truthful; no review stamp owed by ravi/Context that picker offers; REG43 cross-review blocked by picker skip, register ask
+13:04:30 step 5 RUN asks.py add LANE C188 REG43 picker skip
+13:04:31 step 5 EXIT 0 A-1429
+13:04:40 step 6 RUN write TLDR 20261219-1302.md + jobcommit TLDR-1302
+13:04:48 step 6 EXIT 0 QUEUED TLDR-1302 depth 2
