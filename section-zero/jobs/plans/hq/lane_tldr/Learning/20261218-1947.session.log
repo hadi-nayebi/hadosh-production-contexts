@@ -1,0 +1,9 @@
+session_id: learning-1947-worker-1e5bca88
+RUN sync.py targeted fetch head 1e5bca88bf189f8b01be085163881c4de93288a0 quota 4785/5000 compare ahead 3 changed 36 exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml v1 Learning=condenser exit 0
+RUN audit.py resp_gap 19 resps_window 2 ravi-only resp_gate 3/3 pipeline_age 226m exit 0
+RUN deliverable check OPS-LANE-TLDR v12 exit 0
+DECIDE picked none: no condenser instance, PIPELINE claimable 0; never mint
+DECIDE bounded audit: resp/pipeline/kind-score gaps = missing named stamper/gate class
+DECIDE commit queued TLDR-1947 for main batcher per BATCHER RULE; no direct push (not claim/seal/review/resp)
+SKIP lane_wake.py full-tree claim: targeted sync shows condenser queue empty, claim would pick none

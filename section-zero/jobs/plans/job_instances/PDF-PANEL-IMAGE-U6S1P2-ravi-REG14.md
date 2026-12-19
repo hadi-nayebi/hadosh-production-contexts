@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P2-ravi-REG14
 type_version: 13
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION/quality round REG14 (graduated PDF-PANEL-IMAGE re-tested at current type v13; run_kind test, no star, accept_output false). Input: unit-06 S1 P2 brief + prompt from DONE PDF-SEG-DRAFT-U6S1-ravi-PROD,
   identical both sides, different real input from REG13 P1. Aspect: one generated plate, no lettering (V45 max 0 glyph rows), no seam/inset collage (V40/V42), dark-void COMPUTER SPACE style: same workshop
@@ -252,6 +252,7 @@ history:
 - 2026-12-19T00:29:22+00:00 CLAIMED->RUNNING
 - 2026-12-19T00:29:22+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U6S1P2-ravi-REG14/P2-plate.png
 - 2026-12-19T00:33:36+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-19T00:51:25+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-19T00:42:32+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-U6S1P2-ravi-REG14/P2-plate.png
@@ -264,6 +265,15 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-19T00:33:36+00:00'
+reviewed_at: '2026-12-19T00:51:25+00:00'
+review_wait_minutes: 22.1
+review:
+  by: noema-antistall1943
+  verdict: 'yes'
+  evidence: 'cross-review at head 1e5bca88: checks rerun exit 0 (dims 1920x1080, seam 0.261<=0.45 inset 0.198<=0.75, glyph-rows 0, provenance 7 keys, composition_ref/prompt/plate/image full shas match,
+    counted-bind empty ok, note PASS; plate sha256 576b4cd2); plate viewed: houseboat warm lit windows + chimney smoke left, grey cutter cool searchlight right, single bright glowing marker between boats,
+    exactly three plain unlabelled axes one origin below, dark computer-space void, calm top, no lettering/grid/dotted projections/collage; composition kept per brief, maker Context-1918 not reviewer'
+  at: '2026-12-19T00:51:25+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

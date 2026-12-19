@@ -1,0 +1,7 @@
+session_id: fwd1945-20261218-lane-occupied-overdue
+RUN targeted sync python3 ~/workspace/forward-20261218-1945/sync.py exit 0 head 1e5bca88bf189f8b01be085163881c4de93288a0 quota 4811, 30 changed files vs 1942, zero CLAIMABLE side:noema builder among changed instances
+RUN contracts read at head exit 0: OPS-LANE-TLDR v12, OPS-LANE-RESPOND v16, lanes.noema.yaml Forward builder max_claimed 1; PIPELINE claimable 0 noema-builder ahead 0 queued 11 test
+RUN n-3019 fetch exit 0 + REG14-noema fetch exit 0: CLAIMED Forward-1912 kill_at 2026-12-19T00:42:58+00:00 no seal; REG13-noema REJECTED; REG13-ravi-R PENDING; REG14-ravi IN_REVIEW; Forward 1942 queued resp 404, 1939/1936 landed resp 404
+DECIDE picked none: lane at max_claimed 1 via Forward-1912 REG14-noema past kill_at, no other CLAIMABLE side:noema builder; never mint/side:ravi/double-claim
+DECIDE WAKEUP queued TLDR-1945 for main-batcher (picked-none WAKEUP not claim/seal/review/resp direct route)
+SKIP full sync/lane_wake claim: targeted proof no claimable changed instance, lane occupied-overdue

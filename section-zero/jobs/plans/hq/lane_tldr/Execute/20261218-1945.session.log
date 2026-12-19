@@ -1,0 +1,8 @@
+session_id: worker-execute-20261218-1945-07bef79f
+RUN sync.py targeted job_instances+lane_wake+types exit 0 head 07bef79fb043 quota 4820 sync-set 5/5 OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16 Execute=builder
+DECIDE local 1940 WAKEUP unlanded at head, distinct 1945 stamp to avoid collision, do not duplicate-claim
+RUN lane_wake.py --lane Execute --worker Execute-1943 --side noema --claim exit 0 REG13 fallback review, worker does not stamp
+SKIP PDF-PANEL-IMAGE-U6S1P2-ravi-REG14 awaiting own-side side_review
+RUN deliverable checks verbatim 5/5 exit 0 (note check rerun verbatim PASS after extractor appended front-matter lines)
+RUN visual look P1.png composition kept dark-void both boats nearly touching three unlabelled axes no lettering/collage
+DECIDE recommend verdict yes, responder stamps, no fifth re-review
