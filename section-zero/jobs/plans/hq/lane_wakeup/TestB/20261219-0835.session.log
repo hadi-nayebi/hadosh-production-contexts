@@ -1,0 +1,24 @@
+session_id: TestB-0835-worker-20261219
+08:35:56 step 1 RUN git fetch fresh muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 0831 pair
+08:35:56 step 1 EXIT 0 head ce603770c6, prev cross-review REG30 noema
+08:36:26 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+08:36:26 step 2 EXIT 0 seen done
+08:36:26 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+08:36:26 step 3 EXIT 0 open captured
+08:36:26 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+08:36:26 step 4 EXIT 0 lens printed
+08:36:35 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0835 --side ravi --claim
+08:36:42 step 5 EXIT 0 lane_wake output captured
+08:37:03 step 6 RUN read instructions file + history 6 files + instance fm + sources
+08:37:03 step 6 EXIT 0 read
+08:38:28 step 7 RUN write context_pack.md + submit.md for REG31 ravi
+08:38:28 step 7 EXIT 0 pack+submit written
+08:38:41 step 8 RUN deliverable checks verbatim (pdf_checks context + purpose count; container note)
+08:38:44 step 8 EXIT 0 checks 2/2
+08:39:13 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U9S4-ravi-REG31 --by TestB-0835 --output plans/job_instances/PDF-SEG-CONTEXT-U9S4-ravi-REG31/context_pack.md
+08:39:19 step 9 EXIT 0 sealed (see output)
+08:39:59 DECIDE pack purpose-first, verbatim balloons, S5 excluded, whole T1-T4+V1-V45 (not REG30 V37 subset), claims close-paraphrase only per _later embellishment finding
+08:39:59 step 10 RUN write TLDR 20261219-0835.md
+08:39:59 step 10 EXIT 0 TLDR written
+08:40:19 step 11 RUN python3 plans/context/jobcommit.py TLDR-B0835 TestB-0835-REG31 --files instance pack submit TLDR session-log asks --author ravi
+08:40:22 step 11 EXIT 0 jobcommit queued TLDR-B0835 (see output)
