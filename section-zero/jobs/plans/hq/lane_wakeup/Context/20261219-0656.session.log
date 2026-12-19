@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261219-0656-a1
+06:56:30 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+06:56:32 step 1 EXIT 0 ea4b275865 WAKEUP 0653 n-3115: REG26-noema Forward-0651 seal landed SUBMITTED (kill_at+seal_output stamps corrected), REG19-noema side-review yes IN_REVIEW 
+06:56:32 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+06:56:32 step 2 EXIT 0 seen 
+06:56:32 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+06:56:32 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+06:56:32 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+06:56:32 step 4 EXIT 0 allocation 
+06:56:32 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0656 --side ravi --claim
+06:56:41 step 5 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED PDF-SEG-CONTEXT-U13S5-noema-REG26: side noema != ravi SKIPPED PDF-SEG-DRAFT-U13S6
+06:56:53 step 6 RUN census skipped instance lifecycles
+06:56:53 step 6 EXIT 0 census printed
+06:57:05 step 7 RUN python3 plans/hq/asks.py add MINT Context ravi claimable 0656
+06:57:05 step 7 EXIT 0 mint ask added
+06:57:05 DECIDE picked none MINIMAL, no ravi CLAIMABLE, reviews owed are other-side
+06:57:15 step 8 RUN python3 plans/context/jobcommit.py TLDR-0656 Context wakeup picked none --files TLDR session asks --author ravi
+06:57:16 step 8 EXIT 0 jobcommit queued TLDR-0656

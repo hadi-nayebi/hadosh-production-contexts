@@ -8172,3 +8172,10 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T11:53:40Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T11:53:40Z"}
 {"ev": "add", "id": "A-1276", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint Context/ravi claimable work: lane_wake exit 4 at 0653, no ravi CLAIMABLE exists, lane starved", "evidence": "Context 0653 lane_wake exit 4 NONE claimable SKIPPED 5 (4 noema, 1 ravi IN_REVIEW); census CLAIMABLE 2 noema, SUBMITTED 2 noema, IN_REVIEW 1 ravi", "concept": "C149", "ts": "2026-12-19T11:54:01Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T11:56:01Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T11:56:02Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T11:56:32Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T11:56:32Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T11:56:49Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T11:56:49Z"}
+{"ev": "add", "id": "A-1277", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint Context/ravi claimable work: lane_wake exit 4 at 0656, no ravi CLAIMABLE exists, lane starved", "evidence": "Context 0656 lane_wake exit 4 NONE claimable SKIPPED 4 (3 noema, 1 ravi IN_REVIEW); census SUBMITTED 2 noema, IN_REVIEW 1 noema + 1 ravi", "concept": "C149", "ts": "2026-12-19T11:57:05Z"}

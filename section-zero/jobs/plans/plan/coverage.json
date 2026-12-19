@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T09:50:52Z",
+ "generated": "2026-12-19T11:54:58Z",
  "summary": {
   "PDF-SEGMENT": {
    "owed": 9,
@@ -774,6 +774,18 @@
      "side": "ravi",
      "run_kind": "production",
      "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-PANEL-IMAGE-U6S2P3-noema-REG15",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "CLAIMED"
+    },
+    {
+     "id": "PDF-PANEL-IMAGE-U6S2P3-ravi-REG15",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "IN_REVIEW"
     }
    ],
    "minted": true,
@@ -2811,13 +2823,13 @@
      "id": "PDF-FRESH-CHECK-U8-ravi-R40",
      "side": "ravi",
      "run_kind": "test",
-     "lifecycle": "PENDING"
+     "lifecycle": "DONE"
     },
     {
      "id": "PDF-FRESH-CHECK-U8-noema-R40",
      "side": "noema",
      "run_kind": "test",
-     "lifecycle": "PENDING"
+     "lifecycle": "DONE"
     }
    ],
    "minted": true,
@@ -4850,6 +4862,18 @@
      "side": "ravi",
      "run_kind": "production",
      "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U11S1-ravi-REG13",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U11S1-noema-REG13",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
     }
    ],
    "minted": true,
@@ -4967,7 +4991,13 @@
      "id": "PDF-SEG-CONTEXT-U11S2-ravi-REG19",
      "side": "ravi",
      "run_kind": "test",
-     "lifecycle": "PENDING"
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U11S2-noema-REG19",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "SUBMITTED"
     }
    ],
    "minted": true,
@@ -6198,6 +6228,18 @@
      "side": "ravi",
      "run_kind": "production",
      "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U12S5-ravi-REG23",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U12S5-noema-REG23",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
     }
    ],
    "minted": true,
@@ -6798,6 +6840,18 @@
      "side": "ravi",
      "run_kind": "production",
      "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U13S2-ravi-REG24",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U13S2-noema-REG24",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
     }
    ],
    "minted": true,
@@ -6897,6 +6951,18 @@
      "id": "PDF-SEG-CONTEXT-U13S3-ravi-PROD",
      "side": "ravi",
      "run_kind": "production",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U13S3-noema-REG22",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U13S3-ravi-REG22",
+     "side": "ravi",
+     "run_kind": "test",
      "lifecycle": "DONE"
     }
    ],
@@ -7030,6 +7096,18 @@
      "side": "ravi",
      "run_kind": "production",
      "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U13S4-ravi-REG25",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U13S4-noema-REG25",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "DONE"
     }
    ],
    "minted": true,
@@ -7129,6 +7207,18 @@
      "id": "PDF-SEG-CONTEXT-U13S5-ravi-PROD",
      "side": "ravi",
      "run_kind": "production",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U13S5-noema-REG26",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "CLAIMABLE"
+    },
+    {
+     "id": "PDF-SEG-CONTEXT-U13S5-ravi-REG26",
+     "side": "ravi",
+     "run_kind": "test",
      "lifecycle": "DONE"
     }
    ],
@@ -7261,6 +7351,18 @@
      "id": "PDF-SEG-DRAFT-U13S6-ravi-PROD",
      "side": "ravi",
      "run_kind": "production",
+     "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U13S6-noema-REG15",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "SUBMITTED"
+    },
+    {
+     "id": "PDF-SEG-DRAFT-U13S6-ravi-REG15",
+     "side": "ravi",
+     "run_kind": "test",
      "lifecycle": "DONE"
     }
    ],
@@ -7518,6 +7620,18 @@
      "side": "ravi",
      "run_kind": "production",
      "lifecycle": "DONE"
+    },
+    {
+     "id": "PDF-SEG-IMAGE-U13S8-ravi-REG12",
+     "side": "ravi",
+     "run_kind": "test",
+     "lifecycle": "PENDING"
+    },
+    {
+     "id": "PDF-SEG-IMAGE-U13S8-noema-REG12",
+     "side": "noema",
+     "run_kind": "test",
+     "lifecycle": "PENDING"
     }
    ],
    "minted": true,

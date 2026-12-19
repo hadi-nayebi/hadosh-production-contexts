@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "TLDR-B0655",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-0655.md",
+   "hq/lane_wakeup/TestB/20261219-0655.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0655 wakeup picked none",
+  "enqueued_at": 1797681396.629302
+ },
+ {
+  "job_id": "TLDR-0656",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0656.md",
+   "hq/lane_wakeup/Context/20261219-0656.session.log",
+   "hq/lane_wakeup/TestB/20261219-0655-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0655-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 64,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: TestB response 0655 accept"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wakeup 0656 picked none",
+  "enqueued_at": 1797681415.6396136
+ },
+ {
+  "job_id": "SWEEP-0657",
+  "author": "ravi",
+  "files": [
+   "plan/GRADUATED_COVERAGE.md",
+   "plan/PIPELINE.md",
+   "plan/coverage.json"
+  ],
+  "deletes": [],
+  "lines_added": 135,
+  "lines_removed": 19,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
