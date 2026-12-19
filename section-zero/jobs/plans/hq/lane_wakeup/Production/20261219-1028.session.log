@@ -1,0 +1,15 @@
+session_id: prod-worker-20261219-1028-4267c046730a
+10:27:28 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP.md + prev 1023 pair
+10:27:35 step 1 EXIT 0 fresh head 2ac1905eeb, prev resp present
+10:28:03 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+10:28:03 step 2 EXIT 0 seen
+10:28:03 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+10:28:03 step 3 EXIT 0 lines=199 all REPEATED A-123..A-1372
+10:28:03 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+10:28:03 step 4 EXIT 0 lens growth
+10:28:41 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1028 --side ravi --run-kind production --claim
+10:28:47 step 5 EXIT 3 NONE claimable; ESCALATION resp-debt Production debt=5 oldest 20261218-0110, pick not blocked
+10:28:58 step 6 RUN census production + SUBMITTED/IN_REVIEW + REG36/REG37 + PIPELINE/gap_reviews (first parse flawed, rerun corrected)
+10:29:12 step 6 EXIT 0 production DONE267 HELD37 REJECTED5 INVALIDATED11 CANCELLED5 0 open; SUBMITTED0 IN_REVIEW0 CLAIMABLE0 PENDING2 (REG37 pair, pass2 owed noema); REG36 DONE; gap_reviews only README.md
+DECIDE picked none is caught-up not mint fault; no new ask (A-1372/A-699/A-1350 already open, not reworded)
+10:29:21 step 7 RUN write TLDR 20261219-1028.md + jobcommit TLDR-P1028
