@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-1147a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2501.lock",
+   "hq/inbox_ravi/r-2501.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint wake: answer n-3165 n-3166 REG39 done redo claimable",
+  "enqueued_at": 1797698841.48264
+ },
+ {
+  "job_id": "TLDR-1143",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-1143.md",
+   "hq/lane_wakeup/Context/20261219-1143.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1143 wakeup picked-none mint starvation",
+  "enqueued_at": 1797698841.876779
+ },
+ {
+  "job_id": "SWEEP-1147",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1143-resp.md",
+   "hq/team_ravi/production-20261219-1145__production__1145.md",
+   "hq/team_ravi/testb-20261219-1145__testb__1145.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

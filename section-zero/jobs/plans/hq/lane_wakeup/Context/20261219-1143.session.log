@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261219-1143-a
+11:44:22 step 1 RUN read OPS-LANE-WAKEUP v15 + AGENTS + prev 1140 TLDR/resp/log; fetch muse/sz-jobs; asks seen/open/lens
+11:44:43 step 1 EXIT 0 fetch f7b0d9d156; asks seen/open read, lens=allocation; prev 1140 resp present
+11:44:43 step 2 RUN lane_wake --lane Context --worker Context-1143 --side ravi --claim
+11:45:12 step 2 EXIT 4 lane_wake NONE, SKIPPED ravi-REG39 own-side SUBMITTED
+11:45:12 step 3 RUN census lifecycle + REG39 states local/fresh + pusher ps
+11:46:25 step 3 EXIT 0 census DONE858 HELD40 PENDING0 CLAIMABLE1(noema REG39-R, pass2 landed 11:45) REJECTED37; ravi REG39 DONE local 11:44 (fresh 0389152ad4 still IN_REVIEW, landing in flight); pusher pid14110 alive
+11:46:25 step 4 RUN lane_wake re-pick after REG39 DONE + REG39-R CLAIMABLE state change
+11:46:42 step 4 EXIT 4 re-pick NONE, SKIPPED noema-REG39-R side noema != ravi
+11:46:42 step 5 RUN asks.py add MINT production C149 picked-none
+11:47:21 step 5 EXIT 0 ask A-1405 added
+11:47:21 DECIDE stamp 1143 (scheduled 1141, start 1143); worker only, agent reviews/stamps; re-picked after REG39 state change instead of reporting stale exit
+11:47:21 step 6 RUN jobcommit TLDR-1143 TLDR+session log+asks.jsonl
+11:47:21 step 6 EXIT 0 queued TLDR-1143
