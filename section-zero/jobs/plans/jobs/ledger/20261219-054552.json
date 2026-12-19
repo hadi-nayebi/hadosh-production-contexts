@@ -1,0 +1,119 @@
+[
+ {
+  "job_id": "TLDR-B0522",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0522 picked none critique fallback flagged",
+  "enqueued_at": 1797675895.0504084
+ },
+ {
+  "job_id": "MINT-PDF-SEG-DRAFT-U11S1-ravi-REG13",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG13.md"
+  ],
+  "deletes": [],
+  "lines_added": 252,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-DRAFT-U11S1-ravi-REG13",
+  "enqueued_at": 1797677097.8451648
+ },
+ {
+  "job_id": "MINT-PDF-SEG-DRAFT-U11S1-noema-REG13",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U11S1-noema-REG13.md"
+  ],
+  "deletes": [],
+  "lines_added": 252,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-DRAFT-U11S1-noema-REG13",
+  "enqueued_at": 1797677101.747738
+ },
+ {
+  "job_id": "TLDR-0541",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0540-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0540-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0540 accept",
+  "enqueued_at": 1797677107.0712173
+ },
+ {
+  "job_id": "LIAISON-0543",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261219-0544__liaison__0544.md",
+   "hq/team_ravi/liaison-20261219-0545__liaison__0545.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 0543 n-3098/n-3099 brief A-1239",
+  "enqueued_at": 1797677115.1925244
+ },
+ {
+  "job_id": "TLDR-0529r",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U11S1-noema-REG13.md",
+   "job_instances/PDF-SEG-DRAFT-U11S1-ravi-REG13.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "REG11 v19 pair invalidated (void balloons_effects_briefs bash-n exit2), REG12 flawed remint invalidated whole (C54 half pair + stale held_on), REG13 pair reminted at PDF-SEG-DRAFT v20 same U11S1 input, pass1 clean both, pass2 owed non-minting noema",
+  "enqueued_at": 1797677124.0374098
+ },
+ {
+  "job_id": "SWEEP-0545",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-0543__context__0543.md",
+   "hq/team_ravi/production-20261219-0543__production__0543.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
