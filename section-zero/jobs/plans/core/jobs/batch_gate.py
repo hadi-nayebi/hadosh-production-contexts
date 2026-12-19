@@ -227,7 +227,10 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    in the manifest-or-tree contents supplied, else refuse; a claim whose
    instance lifecycle is not supplied refuses unproven (carrier supplies
    the instance file). Negated/future/quoted mentions in the same clause
-   (not/once/will/claimed/prose/quoted-claim:/-> ...) are not assertions.
+   (not/once/will/claimed/prose/quoted-claim:/-> ...) are not assertions;
+   still/while/only do NOT exempt (n-3212 hole 2: "Still true: <id> DONE"
+   shielded a false claim), and the lifecycle token is case-insensitive
+   (n-3212 hole 3: lowercase "done" evaded).
    Census 2026-12-19: 56 assertive claims in the last 120 notes; vs
    today's lifecycle 13 refuse, every one CLAIMABLE->DONE moved since
    the note landed, 0 false DONE claims. Bare REG<n> matching several instances
@@ -247,8 +250,10 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    D19 star evidence invalid for the pair, identity fields frozen
    after claim. An instance ENTERING CLAIMABLE (flip or mint) with
    skill_sha missing/empty/"-" refuses when its pair copy
-   (-ravi- <-> -noema-) carries a pin; pair in tree/manifest without
-   content supplied refuses unproven. No pair / pair also unpinned
+   (-ravi- <-> -noema-) carries a pin, and two different non-empty pins
+   refuse as a mismatch (n-3212 hole 1: presence-only check passed
+   aaa111 vs bbb222; D19 needs equal pins); pair in tree/manifest
+   without content supplied refuses unproven. No pair / both unpinned
    passes (production and skill-less types stay legal). Ravi mirrors
    in jobcommit + commit_check.
 Usage:
@@ -1800,19 +1805,22 @@ def context_pack_errs(paths, existing, contents, existing_contents=None):
 
 _CLAIM_TOK = (r"([A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+){2,}"
               r"|REG\d+-(?:ravi|noema)|REG\d+)")
+# n-3212 hole 3: lifecycle token case-insensitive (scoped (?i:...), so
+# instance ids stay case-sensitive); _note_claims upper-cases the claim.
+_CLAIM_LC = r"((?i:DONE|CLAIMABLE|SEALED))"
 _CLAIM_PATS = (
     (re.compile(_CLAIM_TOK + r"\s+is\s+(?:now\s+|already\s+)?"
-                r"(DONE|CLAIMABLE|SEALED)\b"), False),
-    (re.compile(_CLAIM_TOK + r"\s+(DONE|CLAIMABLE|SEALED)\b"), False),
-    (re.compile(r"\b(DONE|CLAIMABLE|SEALED)\s*:\s*" + _CLAIM_TOK), True),
-    (re.compile(r"\blifecycle\s+(DONE|CLAIMABLE|SEALED)\s+for\s+"
+                + _CLAIM_LC + r"\b"), False),
+    (re.compile(_CLAIM_TOK + r"\s+" + _CLAIM_LC + r"\b"), False),
+    (re.compile(r"\b" + _CLAIM_LC + r"\s*:\s*" + _CLAIM_TOK), True),
+    (re.compile(r"\blifecycle\s+" + _CLAIM_LC + r"\s+for\s+"
                 + _CLAIM_TOK), True),
 )
 _CLAIM_EXEMPT = re.compile(
     r"(?i)\b(not|never|once|until|will|would|should|must|owed|claims?"
     r"|claimed|prose|false|withdrawn|retract\w*|quoted-claim|if|when"
     r"|land\w*|close\w*|cross\w*|stamp\w*|awaiting|before|needs?"
-    r"|becomes?|flip\w*|mint\w*|still|while|only|except|but)\b"
+    r"|becomes?|flip\w*|mint\w*|except|but)\b"
     r"|->|\u2192|\"|\u201c")
 
 def _note_claims(text):
@@ -1822,6 +1830,7 @@ def _note_claims(text):
         for m in pat.finditer(text or ""):
             tok, lc = ((m.group(2), m.group(1)) if swapped
                        else (m.group(1), m.group(2)))
+            lc = lc.upper()  # n-3212 hole 3: "done" claims DONE
             window = re.split(r"[.;\n]",
                               text[max(0, m.start() - 60):m.start()])[-1]
             if _CLAIM_EXEMPT.search(window):
@@ -1968,8 +1977,10 @@ def _skill_pin(text):
     return v if v and v != "-" else ""
 
 def skill_pin_errs(paths, existing, contents, existing_contents=None):
-    """Rule 41 (n-3204 REG47): entering CLAIMABLE unpinned while the
-    pair copy carries a skill_sha pin refuses (D19)."""
+    """Rule 41 (n-3204 REG47, n-3212 hole 1): entering CLAIMABLE while
+    the pair copy's skill_sha pin differs from this copy's (either side
+    unpinned, or two different non-empty pins) refuses (D19: the star
+    needs equal non-empty pins, presence alone is not enough)."""
     errs = []
     pathset = {p for p in paths if isinstance(p, str)}
     for p in paths:
@@ -1978,8 +1989,9 @@ def skill_pin_errs(paths, existing, contents, existing_contents=None):
         text = (contents or {}).get(p)
         fm, entering = _entering(p, existing, contents,
                                  existing_contents, ("CLAIMABLE",))
-        if not entering or _skill_pin(text):
+        if not entering:
             continue
+        mine = _skill_pin(text)
         m = re.search(r"-(ravi|noema)-", p)
         if not m:
             continue
@@ -1992,14 +2004,25 @@ def skill_pin_errs(paths, existing, contents, existing_contents=None):
         if pair_text is None:
             if pair in pathset or (existing is not None and pair in existing):
                 errs.append(f"CLAIMABLE skill pin unproven (rule 41): {p} "
-                            f"has no skill_sha and pair {pair} content "
-                            f"not supplied (carrier must supply it)")
+                            f"skill_sha {mine[:12] or 'empty'} and pair "
+                            f"{pair} content not supplied, pin equality "
+                            f"unproven (carrier must supply it)")
             continue
         pin = _skill_pin(pair_text)
-        if pin:
+        if mine and pin and mine != pin:
+            errs.append(f"CLAIMABLE skill pin mismatch (rule 41): {p} "
+                        f"skill_sha {mine[:12]} != pair {pair} {pin[:12]} "
+                        f"(pin both copies to the same skill at mint, "
+                        f"D19; unequal pins can never earn the pair star)")
+        elif pin and not mine:
             errs.append(f"CLAIMABLE skill pin missing (rule 41): {p} "
                         f"skill_sha empty/'-' while pair {pair} carries "
                         f"{pin[:12]} (pin both copies at mint, D19; an "
+                        f"unpinned copy can never earn the pair star)")
+        elif mine and not pin:
+            errs.append(f"CLAIMABLE skill pin mismatch (rule 41): {p} "
+                        f"skill_sha {mine[:12]} while pair {pair} is "
+                        f"unpinned (pin both copies at mint, D19; an "
                         f"unpinned copy can never earn the pair star)")
     return errs
 
@@ -2903,6 +2926,27 @@ def selftest():
         [_nc_note, _nc_lock], {_nc_inst},
         {_nc_note: "PDF-SEG-CONTEXT-U8S3-noema-REG46 is DONE\n"},
         {_nc_inst: "---\nlifecycle: DONE\n---\n"}) == []; ok += 1
+    # n-3212 hole 2: exempt-word shield -- still/while/only opening the
+    # claim sentence no longer exempts a false claim (SUBMITTED plant).
+    assert any("rule 39" in e and "SUBMITTED" in e for e in _nc(
+        "Still true: PDF-SEG-CONTEXT-U8S3-noema-REG46 DONE\n",
+        lc="SUBMITTED")); ok += 1  # still-shield refused
+    assert any("rule 39" in e for e in _nc(
+        "While PDF-SEG-CONTEXT-U8S3-noema-REG46 DONE, stamps owed\n",
+        lc="SUBMITTED")); ok += 1  # while-shield refused
+    assert any("rule 39" in e for e in _nc(
+        "Only PDF-SEG-CONTEXT-U8S3-noema-REG46 DONE so far\n",
+        lc="SUBMITTED")); ok += 1  # only-shield refused
+    assert _nc("Still true: PDF-SEG-CONTEXT-U8S3-noema-REG46 DONE\n",
+               lc="DONE") == []; ok += 1  # shield wording, true claim passes
+    # n-3212 hole 3: lowercase lifecycle token still claims.
+    assert any("rule 39" in e and "SUBMITTED" in e for e in _nc(
+        "PDF-SEG-CONTEXT-U8S3-noema-REG46 is done\n",
+        lc="SUBMITTED")); ok += 1  # lowercase done refused
+    assert _nc("PDF-SEG-CONTEXT-U8S3-noema-REG46 is done\n",
+               lc="DONE") == []; ok += 1  # lowercase true claim passes
+    assert any("rule 39" in e for e in _nc(
+        "done: REG46-noema\n", lc="SUBMITTED")); ok += 1  # lowercase colon form
 
     # Rule 40 phantom-submit plants (n-3203 REG20-ravi shape: instance
     # .md only in manifest, draft/briefs/submit absent from tree).
@@ -2961,6 +3005,20 @@ def selftest():
                           {_sp_r: _sp_inst("")}) == []; ok += 1  # pair unpinned passes
     assert any("unproven" in e and "rule 41" in e for e in skill_pin_errs(
         [_sp_n], {_sp_r}, {_sp_n: _sp_inst("")}, {})); ok += 1  # pair content unsupplied
+    # n-3212 hole 1 (major): two different non-empty pins refuse --
+    # her exact plant aaa111 vs bbb222 passed presence-only.
+    assert any("mismatch" in e and "rule 41" in e for e in skill_pin_errs(
+        [_sp_n], {_sp_r}, {_sp_n: _sp_inst("skill_sha: aaa111\n")},
+        {_sp_r: _sp_inst("skill_sha: bbb222\n")})); ok += 1  # unequal pins refused
+    assert any("mismatch" in e and "rule 41" in e for e in validate(
+        [_sp_n], {_sp_r}, {_sp_n: _sp_inst("skill_sha: aaa111\n")},
+        {_sp_r: _sp_inst("skill_sha: bbb222\n")})); ok += 1  # validate wires mismatch
+    assert any("mismatch" in e and "rule 41" in e for e in skill_pin_errs(
+        [_sp_n], {_sp_r}, {_sp_n: _sp_inst(f"skill_sha: {_sp_pin}\n")},
+        {_sp_r: _sp_inst("")})); ok += 1  # pinned vs unpinned pair refused
+    assert any("unproven" in e and "rule 41" in e for e in skill_pin_errs(
+        [_sp_n], {_sp_r}, {_sp_n: _sp_inst(f"skill_sha: {_sp_pin}\n")},
+        {})); ok += 1  # pinned, pair content unsupplied: equality unproven
 
     print(f"batch_gate selftest {ok}/{ok} PASS"); return 0
 

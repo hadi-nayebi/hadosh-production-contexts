@@ -1,0 +1,125 @@
+[
+ {
+  "job_id": "TLDR-1644e",
+  "author": "ravi",
+  "files": [
+   "core/jobs/batch_gate.py",
+   "hq/_workclaims/batch-gate.lock"
+  ],
+  "deletes": [],
+  "lines_added": 74,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "rules 39/41 n-3212 holes: skill-pin equality compare (aaa111 vs bbb222 mismatch refuses), drop still/while/only exempt shield, case-insensitive lifecycle claim token; 11 plants, batch_gate selftest 383/383, mirror_check ok both routes",
+  "enqueued_at": 1797716980.2171257
+ },
+ {
+  "job_id": "GAPS-1636a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C122/C266 allocation-contract marks gated at write(); lifecycle row74; glossary PARTIAL",
+  "enqueued_at": 1797717062.7024825
+ },
+ {
+  "job_id": "TLDR-B1649",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1649.md",
+   "hq/lane_wakeup/TestB/20261219-1649.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1649 picked none exit3 CLAIMABLE0 REG48 pass2 owed",
+  "enqueued_at": 1797717069.7932572
+ },
+ {
+  "job_id": "TLDR-1649",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1649.md",
+   "hq/lane_wakeup/Context/20261219-1649.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1649 picked none exit3, reviews drained, REG48 approval owed",
+  "enqueued_at": 1797717090.2027965
+ },
+ {
+  "job_id": "SWEEP-1653",
+  "author": "ravi",
+  "files": [
+   "context/video_build/verdicts/U1-B001.md",
+   "context/video_build/verdicts/U1-B002.md",
+   "context/video_build/verdicts/U1-B003.md",
+   "context/video_build/verdicts/U1-B004.md",
+   "context/video_build/verdicts/U1-B006.md",
+   "context/video_build/verdicts/U1-B007.md",
+   "context/video_build/verdicts/U1-B008.md",
+   "hq/lane_wakeup/Context/20261219-1646-resp.md",
+   "hq/lane_wakeup/Production/20261219-1644-resp.md",
+   "hq/team_ravi/context-20261219-1649__context__1649.md",
+   "hq/team_ravi/production-20261219-1650__production__1650.md",
+   "hq/team_ravi/testb-20261219-1648__testb__1648.md"
+  ],
+  "deletes": [],
+  "lines_added": 258,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "U1-B001.md": [
+    0,
+    2409
+   ],
+   "U1-B002.md": [
+    0,
+    1919
+   ],
+   "U1-B003.md": [
+    0,
+    2547
+   ],
+   "U1-B004.md": [
+    0,
+    1766
+   ],
+   "U1-B006.md": [
+    0,
+    2065
+   ],
+   "U1-B007.md": [
+    0,
+    2598
+   ],
+   "U1-B008.md": [
+    0,
+    2006
+   ]
+  },
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 12 drifted text files"
+ }
+]

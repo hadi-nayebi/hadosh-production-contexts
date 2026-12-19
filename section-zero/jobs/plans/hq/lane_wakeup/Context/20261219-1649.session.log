@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261219-1649-a7f3
+16:49:34 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens
+16:49:39 step 1 EXIT 0 fetch+asks done (see stdout)
+16:49:49 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1649 --side ravi --claim
+16:50:15 step 2 EXIT 0 lane_wake done
+16:50:30 step 3 RUN census instances + asks count/lens + prev pair
+16:50:37 step 3 EXIT 0 census done
+16:51:02 step 4 RUN asks.py add MINT picked-none
+16:51:03 step 4 EXIT 0 ask added
+16:51:03 DECIDE picked none exit3; reviews owed 0 after DONE 881->885, only REG48 approval blocks lane
+16:51:26 step 5 RUN write TLDR + jobcommit TLDR-1649
+16:51:26 step 5 EXIT 0 TLDR written

@@ -9511,3 +9511,55 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T21:50:34Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T21:50:35Z"}
 {"ev": "add", "id": "A-1486", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint/approve Context/ravi claimable work ahead (REG48 pair still PENDING unapproved; SUBMITTED/IN_REVIEW now 0); lane_wake exit 3 nothing claimable", "evidence": "Context 1649 lane_wake exit3 NONE claimable, DONE 885 SUBMITTED 0 IN_REVIEW 0 PENDING 2 HELD 40, fresh d5c493d5da", "concept": "C425", "ts": "2026-12-19T21:51:03Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T21:52:30Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T21:52:32Z"}
+{"ev": "reject", "id": "A-434", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:35Z"}
+{"ev": "reject", "id": "A-442", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:36Z"}
+{"ev": "reject", "id": "A-577", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:37Z"}
+{"ev": "reject", "id": "A-596", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:37Z"}
+{"ev": "reject", "id": "A-609", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:39Z"}
+{"ev": "reject", "id": "A-624", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:40Z"}
+{"ev": "reject", "id": "A-625", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:41Z"}
+{"ev": "reject", "id": "A-632", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:41Z"}
+{"ev": "reject", "id": "A-687", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:42Z"}
+{"ev": "reject", "id": "A-701", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:43Z"}
+{"ev": "reject", "id": "A-711", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:44Z"}
+{"ev": "reject", "id": "A-726", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:45Z"}
+{"ev": "reject", "id": "A-738", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:45Z"}
+{"ev": "reject", "id": "A-751", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:46Z"}
+{"ev": "reject", "id": "A-762", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:46Z"}
+{"ev": "reject", "id": "A-763", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:47Z"}
+{"ev": "reject", "id": "A-782", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:48Z"}
+{"ev": "reject", "id": "A-808", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:48Z"}
+{"ev": "reject", "id": "A-824", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:49Z"}
+{"ev": "reject", "id": "A-839", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:49Z"}
+{"ev": "reject", "id": "A-848", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:50Z"}
+{"ev": "reject", "id": "A-855", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:51Z"}
+{"ev": "reject", "id": "A-861", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:52Z"}
+{"ev": "reject", "id": "A-889", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:53Z"}
+{"ev": "reject", "id": "A-899", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:53Z"}
+{"ev": "reject", "id": "A-914", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:54Z"}
+{"ev": "reject", "id": "A-926", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:54Z"}
+{"ev": "reject", "id": "A-938", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:55Z"}
+{"ev": "reject", "id": "A-952", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:56Z"}
+{"ev": "reject", "id": "A-961", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:57Z"}
+{"ev": "reject", "id": "A-971", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:59Z"}
+{"ev": "reject", "id": "A-975", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:52:59Z"}
+{"ev": "reject", "id": "A-982", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:53:00Z"}
+{"ev": "reject", "id": "A-989", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:53:01Z"}
+{"ev": "reject", "id": "A-1000", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:53:01Z"}
+{"ev": "reject", "id": "A-1006", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:53:03Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T21:53:03Z"}
+{"ev": "reject", "id": "A-1013", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:53:04Z"}
+{"ev": "reject", "id": "A-1015", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:53:04Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T21:53:05Z"}
+{"ev": "reject", "id": "A-1019", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:53:05Z"}
+{"ev": "reject", "id": "A-1026", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:53:06Z"}
+{"ev": "reject", "id": "A-1027", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:53:07Z"}
+{"ev": "reject", "id": "A-1034", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:53:07Z"}
+{"ev": "reject", "id": "A-1039", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:53:07Z"}
+{"ev": "reject", "id": "A-1045", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:53:08Z"}
+{"ev": "reject", "id": "A-1048", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:53:08Z"}
+{"ev": "reject", "id": "A-1051", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:53:09Z"}
+{"ev": "reject", "id": "A-1062", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:53:09Z"}
+{"ev": "reject", "id": "A-1077", "why": "Noema stopped 2026-12-19 16:42 (Hadi); sharing rules dormant; reviews moved to Ravi non-maker workers", "ts": "2026-12-19T21:53:10Z"}

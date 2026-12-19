@@ -1,0 +1,13 @@
+session_id: testb-worker-20261219-1649-1797716969
+16:49:29 step 1 RUN ls TestB + read OPS-LANE-WAKEUP.md v15 + prev TLDR 1646
+16:49:29 step 1 EXIT 0 prev picked-none exit4 resp-debt11
+16:49:38 step 2 RUN git fetch repo muse/sz-jobs + asks seen/open/lens
+16:49:52 step 2 EXIT 0 fetch ok asks 317 open lens truth
+16:49:52 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1649 --side ravi --claim
+16:50:36 step 3 EXIT 3 NONE claimable resp-debt11
+16:50:36 step 4 RUN count lifecycles + git status asks
+16:50:57 step 4 EXIT 0 CLAIMABLE0 PENDING2 SUBMITTED0 IN_REVIEW0 DONE885 DECIDE picked-none repeat A-37 only, A-1482 candidates cleared
+16:50:57 step 5 RUN write TLDR 20261219-1649.md
+16:50:57 step 5 EXIT 0 TLDR written
+16:51:05 step 6 RUN jobcommit TLDR-B1649
+16:51:09 step 6 EXIT 0 QUEUED TLDR-B1649
