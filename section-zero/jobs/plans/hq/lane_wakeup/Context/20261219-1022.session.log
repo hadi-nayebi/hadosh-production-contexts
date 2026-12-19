@@ -1,0 +1,30 @@
+session_id: ctx-worker-20261219-1022-a1
+10:22:16 step 1 RUN read OPS-LANE-WAKEUP.md v15; ls lane_wakeup/Context
+10:22:16 step 1 EXIT 0 type v15 read, stamp 20261219-1022
+10:22:16 DECIDE worker PART A only; agent response is PART B layer
+10:22:24 step 2 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+10:22:26 step 2 EXIT 0
+10:22:26 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+10:22:26 step 3 EXIT 0
+10:22:26 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+10:22:26 step 4 EXIT 0
+10:22:26 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+10:22:26 step 5 EXIT 0
+10:22:33 step 6 RUN asks open count + lens
+10:22:33 step 6 EXIT 0 asks saved scratch, lens printed
+10:22:40 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1022 --side ravi --claim
+10:22:46 step 7 EXIT 0 claim output saved scratch
+10:23:11 step 8 RUN grep lifecycle/review fields REG36 pair; read context_pack + submit
+10:23:11 step 8 EXIT 0 pack+submit read; lifecycle DONE noted
+10:23:24 step 9 RUN review block + partner pack diff + deliverable checks rerun
+10:23:27 step 9 EXIT 0 checks rerun recorded above
+10:23:43 step 10 RUN container check + sample 5 claims vs transcript at cited sha
+10:23:43 step 10 EXIT 0 sample evidence above
+10:23:51 step 11 RUN git show cited sha with section-zero/jobs prefix; sample claims
+10:23:52 step 11 EXIT 0 cite resolution recorded
+10:24:08 step 12 RUN segments S5 entry + census streams
+10:24:09 step 12 EXIT 0 S5 verified, census recorded
+10:24:44 step 13 RUN write TLDR 20261219-1022.md
+10:24:44 step 13 EXIT 0 TLDR written
+10:24:44 step 14 RUN python3 plans/context/jobcommit.py TLDR-1022 "Context 1022 cross-review REG36 evidence" --files plans/hq/lane_wakeup/Context/20261219-1022.md plans/hq/lane_wakeup/Context/20261219-1022.session.log --author ravi
+10:24:46 step 14 EXIT 0 jobcommit queued TLDR-1022

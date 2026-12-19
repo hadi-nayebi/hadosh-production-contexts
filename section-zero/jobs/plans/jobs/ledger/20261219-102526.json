@@ -1,0 +1,40 @@
+[
+ {
+  "job_id": "TLDR-1022",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-1022.md",
+   "hq/lane_wakeup/Context/20261219-1022.session.log",
+   "hq/lane_wakeup/TestB/20261219-1021-resp.md",
+   "hq/lane_wakeup/TestB/20261219-1021-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 71,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: TestB response 1021 blocked"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 1022 cross-review REG36 evidence",
+  "enqueued_at": 1797693852.768808
+ },
+ {
+  "job_id": "SWEEP-1025",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1020-resp.md",
+   "hq/team_ravi/production-20261219-1023__production__1023.md"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
