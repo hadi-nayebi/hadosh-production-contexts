@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U13S7-noema-REG16
 type_version: 20
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG16 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-13
   S7 panels P15,P16 (beats B104.4,B104.5, no consolidations) from DONE PDF-SEG-CONTEXT-U13S7-ravi-PROD and PDF-SEGMENT-U13-ravi-PROD; no SEG-DRAFT test or regression round has ever run on unit-13 S7 (earlier
@@ -207,13 +207,19 @@ critique:
   by: mint0711
   at: '2026-12-19T12:15:39+00:00'
   verdict: clean
-  note: 'pass1 mint0711, 2 iterations: it1 dry-run clone from REG15 pair caught scope.segment stale S6 (top-level segment S7) - fixed via explicit scope set before apply, never minted flawed. it2 candidate U13S7 first-ever SEG-DRAFT regression (earlier U13 S5 REG4 S8 REG10 S6 REG15), panels P15,P16 beats B104.4,B104.5 no consolidations, deps PDF-SEG-CONTEXT-U13S7-ravi-PROD + PDF-SEGMENT-U13-ravi-PROD both DONE, audit p0 clean both copies exit0, all 4 source pins hash-match git hash-object actuals (context cf7b5a4c, segments 5f9da1b0, transcript 488d3f02, standards 02ed877b), segments_sha 5f9da1b0, input_sha 408f3dc7 skill_sha ebec009f identical both, scope unit-13/S7 segment S7 panels/beats match, targets absent except instance file, held_on empty pri5 behind REG12 pri3 REG28 pri4, pair diff only side paths/id; CONTEXT/SEG-IMAGE fix locks held by other minters exit3 so DRAFT (expired-lock takeover) took slot; pass2 owed non-minting noema, left PENDING, never self-pass'
+  note: 'pass1 mint0711, 2 iterations: it1 dry-run clone from REG15 pair caught scope.segment stale S6 (top-level segment S7) - fixed via explicit scope set before apply, never minted flawed. it2 candidate
+    U13S7 first-ever SEG-DRAFT regression (earlier U13 S5 REG4 S8 REG10 S6 REG15), panels P15,P16 beats B104.4,B104.5 no consolidations, deps PDF-SEG-CONTEXT-U13S7-ravi-PROD + PDF-SEGMENT-U13-ravi-PROD
+    both DONE, audit p0 clean both copies exit0, all 4 source pins hash-match git hash-object actuals (context cf7b5a4c, segments 5f9da1b0, transcript 488d3f02, standards 02ed877b), segments_sha 5f9da1b0,
+    input_sha 408f3dc7 skill_sha ebec009f identical both, scope unit-13/S7 segment S7 panels/beats match, targets absent except instance file, held_on empty pri5 behind REG12 pri3 REG28 pri4, pair diff
+    only side paths/id; CONTEXT/SEG-IMAGE fix locks held by other minters exit3 so DRAFT (expired-lock takeover) took slot; pass2 owed non-minting noema, left PENDING, never self-pass'
   side: ravi
 - pass: 2
   by: noema-antistall0718
   at: '2026-12-19T12:21:18+00:00'
   verdict: clean
-  note: 'pass2 clean noema-antistall0718: pair diff only side paths/id/lead_inbox + timestamps; all 4 source pins blob-match fresh tree f987412d (context cf7b5a4c, segments 5f9da1b0, transcript 488d3f02, standards 02ed877b); input_sha 408f3dc7 skill_sha ebec009f standards_sha 02ed877b identical both; scope unit-13/S7 P15/B104.4 P16/B104.5 no consolidations; dep PDF-SEG-CONTEXT-U13S7-ravi-PROD in tree; targets absent except instance file; held_on empty pri5'
+  note: 'pass2 clean noema-antistall0718: pair diff only side paths/id/lead_inbox + timestamps; all 4 source pins blob-match fresh tree f987412d (context cf7b5a4c, segments 5f9da1b0, transcript 488d3f02,
+    standards 02ed877b); input_sha 408f3dc7 skill_sha ebec009f standards_sha 02ed877b identical both; scope unit-13/S7 P15/B104.4 P16/B104.5 no consolidations; dep PDF-SEG-CONTEXT-U13S7-ravi-PROD in tree;
+    targets absent except instance file; held_on empty pri5'
   side: noema
 history:
 - 2026-12-19T12:15:15+00:00 PLANNED->PENDING minted
@@ -222,15 +228,25 @@ history:
 - 2026-12-19T12:36:12+00:00 CLAIMED->RUNNING
 - 2026-12-19T12:36:12+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U13S7-noema-REG16/draft.json
 - 2026-12-19T12:42:13+00:00 SUBMITTED->IN_REVIEW side-review yes noema-antistall0738
+- 2026-12-19T12:45:55+00:00 IN_REVIEW->DONE
 side_review:
   by: noema-antistall0738
   verdict: 'yes'
-  evidence: '0738 side-review head 9d1cb631: draft.json P15/B104.4 P16/B104.5 exact vs segments.json S7 (5f9da1b0) no consolidations; purpose verbatim in context pack cf7b5a4c and carried at brief start both panels; all 4 balloons verbatim in locked transcript 488d3f02, max 2/panel; axis_labels twelve thousand dimensions both, five-thousand-years line intact never swapped; panel_brief free of balloon/lettering/chat-window wording; brief+prompt files present, prompt carries exact no-text line; submit instance+result present; 0/5 sampled wrong; reviewer != maker Forward-0733'
+  evidence: '0738 side-review head 9d1cb631: draft.json P15/B104.4 P16/B104.5 exact vs segments.json S7 (5f9da1b0) no consolidations; purpose verbatim in context pack cf7b5a4c and carried at brief start
+    both panels; all 4 balloons verbatim in locked transcript 488d3f02, max 2/panel; axis_labels twelve thousand dimensions both, five-thousand-years line intact never swapped; panel_brief free of balloon/lettering/chat-window
+    wording; brief+prompt files present, prompt carries exact no-text line; submit instance+result present; 0/5 sampled wrong; reviewer != maker Forward-0733'
   at: '2026-12-19T12:42:13+00:00'
 side_reviews:
 - by: noema-antistall0738
   verdict: 'yes'
   at: '2026-12-19T12:42:13+00:00'
+reviewed_at: '2026-12-19T12:45:55+00:00'
+review_wait_minutes: 9.7
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: output sampled vs input
+  at: '2026-12-19T12:45:55+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

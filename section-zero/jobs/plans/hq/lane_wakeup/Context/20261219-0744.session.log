@@ -1,0 +1,15 @@
+session_id: 7c15ef79-f026-4191-bbae-5ab55e8cdc37
+07:44:17 step 0 RUN git fetch origin muse/sz-jobs (repo)
+07:44:22 step 0 EXIT 0 FETCH_HEAD ade04cf5e8 batch 07:43:51
+07:44:37 step 1 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+07:44:38 step 1 EXIT 0 asks seen/open/lens captured
+07:44:52 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0744 --side ravi --claim
+07:44:59 step 2 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED PDF-SEG-IMAGE-U13S7-ravi-REG13: own-side SUBMITTED: its single review must be the other side's cross-review (a lane stamp would close it to DONE with no star) SKIPPED PDF-SEG-IMAGE-
+07:45:06 step 3 RUN read instance+partner+submit+draft+briefs
+07:45:25 step 4 RUN deliverable checks verbatim from instance front matter (5 checks)
+07:45:25 step 4 EXIT 0 checks run (see TLDR)
+07:45:32 step 5 RUN census SUBMITTED/IN_REVIEW/PENDING ravi/noema
+07:45:32 step 5 EXIT 0 census done
+07:45:57 DECIDE accept-evidence: checks 5/5, sampled 0/5 wrong, partner diff brief detail only
+07:45:57 step 6 RUN python3 plans/context/jobcommit.py TLDR-0744 ... --files TLDR sessionlog --author ravi
+07:45:58 step 6 EXIT 0 queued TLDR-0744

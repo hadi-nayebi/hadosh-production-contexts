@@ -1,0 +1,17 @@
+session_id: testb-20261219-0744-worker
+07:44:03 step 1 RUN mkdir+ls OPS-LANE-WAKEUP type
+07:44:03 step 1 EXIT 0 type exists
+07:44:10 step 2 RUN git fetch muse/sz-jobs + asks seen/open/lens
+07:44:14 step 2 EXIT 0 fresh head ade04cf5e8, 259 open asks, lens allocation
+07:44:20 step 3 RUN lane_wake.py --lane TestB --worker TestB-0744 --side ravi --claim
+07:44:30 step 3 EXIT 0 REVIEW PDF-SEG-DRAFT-U13S7-noema-REG16 cross-review fallback, resp-debt 7
+07:44:35 step 4 RUN read instance, draft.json, briefs, submit.md, partner draft
+07:44:35 step 4 EXIT 0 IN_REVIEW maker Forward-0733, P15/B104.4 P16/B104.5
+07:44:45 step 5 RUN rerun 5 deliverable checks from front matter
+07:44:46 step 5 EXIT 0 5/5 exit 0
+07:44:50 step 6 RUN grep context pack + transcript B104.4/B104.5, scan lifecycles
+07:44:50 step 6 EXIT 0 balloons/purpose verbatim, axis label present, CLAIMABLE 0
+DECIDE cross-review evidence supports yes; worker does not stamp, agent stamps
+07:45:00 step 7 RUN asks.py add MINT C149
+07:45:00 step 7 EXIT 0 A-1293
+07:45:10 step 8 RUN write TLDR + jobcommit TLDR-B0744

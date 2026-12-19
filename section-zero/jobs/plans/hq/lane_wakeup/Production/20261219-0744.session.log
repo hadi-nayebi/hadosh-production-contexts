@@ -1,0 +1,16 @@
+session_id: prod-worker-20261219-0744-b0f8c0d0
+07:44:37 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+07:44:42 step 1 EXIT 0 ade04cf5e8 
+07:44:42 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+07:44:42 step 2 EXIT 0 seen 
+07:44:42 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+07:44:42 step 3 EXIT 0 production 
+07:44:46 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+07:44:46 step 4 EXIT 0 196 lines
+07:44:51 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0744 --side ravi --run-kind production --claim
+07:44:57 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=5 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. Revi
+07:45:03 step 6 RUN census job_instances lifecycle/run_kind/side
+07:45:04 step 6 EXIT 0 Counter({('IN_REVIEW', 'test', 'noema'): 1, ('SUBMITTED', 'test', 'noema'): 1, ('IN_REVIEW', 'test', 'ravi'): 1});('PDF-SEG-DRAFT-U13S7-noema-REG16', 'IN_REVIEW', 'test', 'noema', 'Forward-0733');('PDF-SEG-IMAGE-U13S7-noema-REG13', 'SUBMITTED', 'test', 'noema', 'Forward-0739');('PDF-SEG-IMAGE-U13S7-ravi-REG13', 'IN_REVIEW', 'test', 'ravi', 'TestB-0740');
+07:45:12 DECIDE picked none exit3, production 0 open caught up, xrev REG16 owed to agent, no new MINT ask
+07:45:29 step 7 RUN python3 plans/context/jobcommit.py TLDR-P0744 Production-0744-picked-none-caught-up --files plans/hq/lane_wakeup/Production/20261219-0744.md plans/hq/lane_wakeup/Production/20261219-0744.session.log --author ravi
+07:45:30 step 7 EXIT 0 2026-12-19 07:45:30 QUEUED TLDR-P0744 catalog/done (rowless): Production 0744 picked none caught up (2 files, depth 1) 

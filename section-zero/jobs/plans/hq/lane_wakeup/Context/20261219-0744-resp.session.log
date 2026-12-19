@@ -1,0 +1,14 @@
+session_id: b1cbee36-26b4-48fa-aa7c-693595ea9a8b
+07:46:16 step 1 RUN fetch fresh + grep lifecycle REG16
+07:46:16 step 1 EXIT 0 IN_REVIEW maker Forward-0733
+07:46:27 step 2 RUN verify DONE review yes ravi-Production-agent 12:45:55Z; no double stamp
+07:46:27 step 2 EXIT 0 duplicate offer A-244
+07:46:27 step 3 RUN team_post end-of-run
+07:46:41 step 4 RUN hq_append append ctx0744-hq.json
+07:46:47 step 4 EXIT 0 hq context-0744-resp
+07:47:06 step 5 RUN lane_pair_check + lesson_exit_check + side_review check + resp_bind_check
+07:47:06 step 5 EXIT 0 gates run (exits above)
+07:47:10 step 6 RUN resp_bind_check rerun after review cite fix
+07:47:11 step 6 EXIT 0 gates rerun
+07:47:14 step 7 RUN jobcommit TLDR-0744r resp bundle
+07:47:16 step 7 EXIT 0 queued TLDR-0744r
