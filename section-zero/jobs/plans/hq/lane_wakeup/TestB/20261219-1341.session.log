@@ -1,0 +1,26 @@
+session_id: testb-worker-20261219-1341-020c4ec5
+13:42:16 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%H %ci %s" FETCH_HEAD
+13:42:18 step 3 EXIT 0 9f05fd5d7f64e5237e3aa39b8f1ab50e5c3eaceb 2026-12-19 18:41:53 +0000 batch 13:41:52: 4 jobs (+338 -236 lines, 9 files)
+13:42:28 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; echo ===OPEN===; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; echo ===LENS===; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+13:42:28 step 5 RUN ls -t plans/hq/lane_wakeup/TestB/*.md | head -6; echo ---; ls -t plans/hq/lane_wakeup/TestB/*-resp.md 2>/dev/null | head -3
+13:42:28 step 5 EXIT 0 plans/hq/lane_wakeup/TestB/20261219-1330-resp.md
+13:42:30 step 4 EXIT 0 communication
+13:42:36 step 6 RUN head -30 plans/hq/lane_wakeup/TestB/20261219-1339.md; echo ===RESP===; head -30 plans/hq/lane_wakeup/TestB/20261219-1339-resp.md
+13:42:36 step 6 EXIT 0 🎯 A-37 MINT · Mint or unstick ravi-side claimable test work for TestB · evidence TestB 1339 lane_wake exit4 NONE claimable, queue CLAIMABLE1 noema REG18 only, r
+13:42:43 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1341 --side ravi --claim
+13:43:06 step 7 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED).
+13:43:18 step 8 RUN grep -l "lifecycle: CLAIMABLE\|lifecycle: IN_REVIEW\|lifecycle: PENDING" plans/job_instances/*.md | while read f; do echo "== $f"; grep -E "^(instance_id|lifecycle|claimed_by|side):" "$f" | head -5; done
+13:43:18 step 8 EXIT 0 side: ravi
+13:43:27 step 9 RUN grep -iE "critique|pass ?2|approval" plans/job_instances/PDF-SEG-DRAFT-U6S3-ravi-REG19.md plans/job_instances/PDF-SEG-DRAFT-U6S3-noema-REG19.md | head -12; echo ===; cd ~/workspace/section-zero/repo && git ls-tree FETCH_HEAD section-zero/jobs/plans/hq/lane_wakeup/TestB/20261219-1339.md section-zero/jobs/plans/hq/lane_wakeup/TestB/20261219-1339-resp.md 2>/dev/null; git log -1 --format="%h %s" FETCH_HEAD
+13:43:28 step 9 EXIT 0 9f05fd5d7f batch 13:41:52: 4 jobs (+338 -236 lines, 9 files)
+13:43:45 step 10 RUN grep -A6 critique: plans/job_instances/PDF-SEG-DRAFT-U6S3-ravi-REG19.md | head -14; ls -l plans/hq/lane_wakeup/TestB/20261219-1339*
+13:43:45 step 10 EXIT 0 -rw-rw---- 1 root nogroup 1235 Dec 19 13:41 plans/hq/lane_wakeup/TestB/20261219-1339.session.log
+13:43:52 DECIDE picked none exit4 verified against queue (CLAIMABLE1 noema, IN_REVIEW1 ravi, PENDING2 REG19 pass2 owed); no stamp by TestB, cross-review is noema side
+13:44:33 step 11 RUN ls plans/core/jobs/ | grep -iE 'tldr|wakeup|lane_pair|lesson'
+13:44:33 step 11 EXIT 0 tldr_flaw_check.py
+13:44:39 step 12 RUN python3 plans/core/jobs/tldr_flaw_check.py plans/hq/lane_wakeup/TestB/20261219-1341.md; echo flaw_exit=$?
+13:44:39 step 12 EXIT 0 flaw_exit=1
+13:44:50 step 13 RUN python3 ~/workspace/scratch/check_tldr.py plans/hq/lane_wakeup/TestB/20261219-1341.md
+13:44:50 step 13 EXIT 0 TLDR shape OK
+13:45:12 step 14 RUN python3 plans/context/jobcommit.py TLDR-B1341 'TestB wakeup 1341 picked none exit4' --files plans/hq/lane_wakeup/TestB/20261219-1341.md plans/hq/lane_wakeup/TestB/20261219-1341.session.log plans/hq/asks.jsonl --author ravi
+13:45:16 step 14 EXIT 0 2026-12-19 13:45:16 QUEUED TLDR-B1341 catalog/done (rowless): TestB wakeup 1341 picked none exit4 (3 files, depth 2)

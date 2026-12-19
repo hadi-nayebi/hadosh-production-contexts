@@ -9248,3 +9248,13 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T18:42:30Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T18:43:52Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T18:43:53Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T18:44:57Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-19T18:44:57Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T18:45:26Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T18:45:27Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T18:45:48Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T18:45:49Z"}
+{"ev": "add", "id": "A-1444", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main answer n-3182+n-3183 by name in one post-delivery r-note also carrying DASHBOARD 13:39 correction; pick REG18, pass2 REG46", "evidence": "r-2519 answers n-3181, r-2521 Hadi13:31 share, none names n-3182/n-3183; dashboard13:39 assistant no noema citation; REG46 minted 9113b39, REG18 pass2 clean, demand ready0/0 stars58 queue15", "concept": "C266", "ts": "2026-12-19T18:46:14Z"}
+{"ev": "add", "id": "A-1445", "job": "sz-tldr-5min", "kind": "NOEMA", "resp": "allocation", "what": "Pass2 REG46 U8S3 pair + REG19 U6S3 pair and cross-review REG18-ravi (IN_REVIEW 13:37:43, deadline 14:07:43); ready 0 both sides until pass2 lands", "evidence": "sprint1346 census CLAIMABLE1 noema REG18 IN_REVIEW1 ravi REG18 PENDING REG19 pair + REG46 pair pass1 clean landed 9113b39aa6; demand 13:38 ready0 running0 both; r-2522", "concept": "C430", "ts": "2026-12-19T18:46:37Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T18:46:42Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T18:46:42Z"}
