@@ -1,0 +1,7 @@
+instance: PDF-SEG-IMAGE-U13S7-noema-REG13
+result: pass segment S7 panels P15+P16 placed one page draft order (panels_per_page 4), silent none exact, 4 balloons verbatim draft text bold-keyword only and verbatim in locked transcript, axis_labels empty both exact as draft, panel_images prompt_sha/image_sha bound in provenance records, overlays registered in pages.json never baked into plates, no halo, balloons lettered as overlay assets not covering plate subjects; composition pass (draft order sentence-ribbon sea-of-tiles then concept sphere kept), arrangement pass (registered overlays, consistent balloon style, page fill without stretching), cohesion pass (both dark-void plates, matching glow palette, no cross-panel mismatch) scored separately never averaged; skill_sha b624e724e3f6 verified sha256 of landed skill file; atomic seal pages.json+submit.md same commit
+- overlay P15 sha256 e10d3b9c1dd6f495c97eefebc3f9649802d501172ab861a5a1814d95ccf4f095 lettering: Guessing the next word sounds like a **small job**.
+- overlay P15 sha256 d77fe89cc82717af454834b99f765813915cf0c4056bdf2d72cc8f363ab2d8da lettering: But to do it well, a model has to learn how we use **every word**, and what we **write about**.
+- overlay P16 sha256 f63cd9248b97f9f7e8bc3a5882d4066a010e7c7b661e9540033223d5ebf7a9c4 lettering: **Five thousand years** of writing.
+- overlay P16 sha256 20001ccc9d1db114de3bccd10afb77712fbc6d6603d1dc93a737c9bf0fe61944 lettering: **Twelve thousand dimensions** leave room for all of it.
+maker: Forward-0739

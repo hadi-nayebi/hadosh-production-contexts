@@ -1,0 +1,11 @@
+session_id: fwd0739-20261219-reg13-seg-image-sealed
+RUN gh sync head 9d1cb631d904 ahead2/13 quota4908 tree58499 exit 0
+RUN front-matter OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes Forward builder max_claimed1 exit 0
+RUN REG13-noema CLAIMABLE pass2 clean, pins blob-match, skill sha256 match exit 0
+RUN claim gh_batch commit 3a029789fcdb (first attempt refused missing kill_at, added kill_at=claimed+20m, retry landed) exit 0
+RUN pages build P15+P16 one page + submit overlays exit 0
+RUN deliverable checks jq verbatim + own-code equivalents 4/4 exit 0
+DECIDE claim REG13-noema the wake it promoted, before Execute
+DECIDE repo scripts not executed, own-code check equivalents with same assertions
+BLOCKED resp-debt 282 unclosed, owner responding agent/main-batcher
+SKIP lane_wake.py execution (synced-repo execution-risk), front-matter proof instead
