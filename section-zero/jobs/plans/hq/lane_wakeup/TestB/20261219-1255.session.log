@@ -1,0 +1,20 @@
+session_id: testb-worker-20261219-1255-cdaec83e
+12:56:07 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+12:56:12 step 1 EXIT 0
+12:56:12 step 2 RUN git -C /home/hatch/workspace/section-zero/repo rev-parse FETCH_HEAD
+12:56:12 step 2 EXIT 0
+12:56:19 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+12:56:19 step 3 EXIT 0
+12:56:19 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+12:56:19 step 4 EXIT 1
+12:56:19 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+12:56:19 step 5 EXIT 0
+12:56:25 step 6 RUN asks open count
+12:56:25 step 6 EXIT 0
+12:56:28 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1255 --side ravi --claim
+12:56:36 step 7 EXIT 4
+12:57:20 step 8 RUN grep lifecycle/claimed_by on 4 SKIPPED instances
+12:57:20 step 8 EXIT 0 noema REG44 CLAIMABLE 17:46:41Z; ravi REG40/REG42/REG44 IN_REVIEW
+12:57:20 DECIDE picked none: exit4, no eligible TestB test/review/pass2, REG44 11m old inside 30m claim deadline, fallback 18:16:41Z
+12:57:43 step 9 RUN python3 plans/context/jobcommit.py TLDR-B1255 TestB 1255 wakeup picked none exit4 --files plans/hq/lane_wakeup/TestB/20261219-1255.md plans/hq/lane_wakeup/TestB/20261219-1255.session.log plans/hq/asks.jsonl --author ravi
+12:57:49 step 9 EXIT 0
