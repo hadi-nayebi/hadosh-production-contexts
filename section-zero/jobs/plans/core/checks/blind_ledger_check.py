@@ -96,6 +96,30 @@ def row_errors(row):
         # absolute paths; planted both, exit 0 before).
         if os.path.isabs(pdf_path) or ".." in pdf_path.replace("\\", "/").split("/"):
             errs.append("pdf_path is not repo-relative: %r" % (pdf_path,))
+    # Unit/version must agree with the pdf_path they claim to score:
+    # planted unit-06 row pointing at unit-08 v8 bytes (and v99 label
+    # on v8 bytes) appended exit 0, corrupting calibration truth.
+    if isinstance(pdf_path, str) and pdf_path.strip():
+        base_name = pdf_path.replace("\\", "/").rsplit("/", 1)[-1]
+        m = re.fullmatch(r"(unit-\d+)-.*-(v\d+)\.pdf", base_name)
+        if m:
+            if row.get("unit") != m.group(1):
+                errs.append("unit %r does not match pdf_path %r"
+                            % (row.get("unit"), pdf_path))
+            if row.get("version") != m.group(2):
+                errs.append("version %r does not match pdf_path %r"
+                            % (row.get("version"), pdf_path))
+        seg = [x for x in pdf_path.replace("\\", "/").split("/")
+               if re.fullmatch(r"unit-\d+", x)]
+        if seg and row.get("unit") not in seg:
+            errs.append("unit %r not in pdf_path segments %r"
+                        % (row.get("unit"), pdf_path))
+    review_file = row.get("review_file")
+    if isinstance(review_file, str) and review_file.strip():
+        if os.path.isabs(review_file) or ".." in review_file.replace(
+                "\\", "/").split("/"):
+            errs.append("review_file is not repo-relative: %r"
+                        % (review_file,))
     if "grandfathered" in row and row["grandfathered"] is not True:
         errs.append("grandfathered, when present, must be true")
     return errs
@@ -133,9 +157,22 @@ def load_ledger(path):
 def check_ledger(path, root=None):
     rows, errs = load_ledger(path)
     seen = {}
+    seen_uv = {}
     for lineno, row in rows:
         for e in row_errors(row):
             errs.append("line %d: %s" % (lineno, e))
+        # One blind score per unit+version: planted same unit+version
+        # under different bytes appended exit 0 (version redefinition).
+        if isinstance(row, dict):
+            uv = (row.get("unit"), row.get("version"))
+            if all(isinstance(x, str) and x.strip() for x in uv):
+                if uv in seen_uv:
+                    errs.append("line %d: duplicate unit+version %s %s "
+                                "(first at line %d) — version already "
+                                "blind-scored" % (lineno, uv[0], uv[1],
+                                                  seen_uv[uv]))
+                else:
+                    seen_uv[uv] = lineno
         sha = row.get("pdf_sha256") if isinstance(row, dict) else None
         if isinstance(sha, str) and SHA256_RE.fullmatch(sha):
             if sha in seen:
@@ -199,9 +236,27 @@ def append_row(path, row):
         # prefix sha, score 999, internal duplicates) previously
         # passed exit 0 and laundered the bad ledger (planted).
         seen = {}
+        seen_uv = {}
         for lineno, existing in rows:
             for e in row_errors(existing):
                 load_errs.append("line %d: %s" % (lineno, e))
+            if isinstance(existing, dict):
+                uv = (existing.get("unit"), existing.get("version"))
+                if all(isinstance(x, str) and x.strip() for x in uv):
+                    if uv in seen_uv:
+                        load_errs.append("line %d: duplicate unit+version "
+                                         "%s %s (first at line %d)"
+                                         % (lineno, uv[0], uv[1],
+                                            seen_uv[uv]))
+                    seen_uv.setdefault(uv, lineno)
+                    if uv == (row.get("unit"), row.get("version")):
+                        return ["duplicate unit+version refusal: %s %s "
+                                "already blind-scored at line %d "
+                                "(score %s by %s); a version is scored "
+                                "once, new bytes need a new version"
+                                % (uv[0], uv[1], lineno,
+                                   existing.get("score"),
+                                   existing.get("scorer"))]
             esha = existing.get("pdf_sha256") if isinstance(existing, dict) else None
             if isinstance(esha, str):
                 # Normalized comparison: case/whitespace variants of the
@@ -356,6 +411,58 @@ def _selftest():
             errs = check_ledger(led, root=root)
             return bool(errs), "errs=%s" % errs
         run("planted --root dotdot escape refuses", root_escape)
+
+        # Plants 2026-12-19 wake0227 (all exit 0 before the fix).
+        def unit_path_mismatch():
+            errs = append_row(ledger, dict(
+                base, unit="unit-08", version="v8", pdf_sha256="c" * 64,
+                pdf_path="section-zero/jobs/plans/context/units/unit-08/"
+                         "unit-08-ravi-v8.pdf"))
+            # ledger already holds unit-06 v99; use fresh ledger instead
+            led = os.path.join(td, "uv.jsonl")
+            open(led, "w").close()
+            errs = append_row(led, dict(
+                base, unit="unit-06", version="v8", pdf_sha256="c" * 64,
+                pdf_path="section-zero/jobs/plans/context/units/unit-08/"
+                         "unit-08-ravi-v8.pdf"))
+            return bool(errs), "errs=%s" % errs
+        run("planted unit label vs pdf_path mismatch refuses",
+            unit_path_mismatch)
+
+        def version_path_mismatch():
+            led = os.path.join(td, "uv2.jsonl")
+            open(led, "w").close()
+            errs = append_row(led, dict(
+                base, unit="unit-08", version="v99", pdf_sha256="d" * 64,
+                pdf_path="section-zero/jobs/plans/context/units/unit-08/"
+                         "unit-08-ravi-v8.pdf"))
+            return bool(errs), "errs=%s" % errs
+        run("planted version label vs pdf_path mismatch refuses",
+            version_path_mismatch)
+
+        def dup_unit_version():
+            led = os.path.join(td, "uv3.jsonl")
+            with open(led, "w", encoding="utf-8") as fh:
+                fh.write(json.dumps(dict(
+                    base, unit="unit-08", version="v8",
+                    pdf_path="section-zero/jobs/plans/context/units/"
+                             "unit-08/unit-08-ravi-v8.pdf")) + "\n")
+            errs = append_row(led, dict(
+                base, unit="unit-08", version="v8", score=99,
+                pdf_sha256="b" * 64,
+                pdf_path="section-zero/jobs/plans/context/units/unit-08/"
+                         "unit-08-ravi-v8.pdf"))
+            return bool(errs) and "unit+version" in errs[0], "errs=%s" % errs
+        run("planted same unit+version new bytes refuses",
+            dup_unit_version)
+
+        def review_escape():
+            led = os.path.join(td, "uv4.jsonl")
+            open(led, "w").close()
+            errs = append_row(led, dict(base, pdf_sha256="e" * 64,
+                                        review_file="../../etc/passwd"))
+            return bool(errs), "errs=%s" % errs
+        run("planted review_file escape refuses", review_escape)
 
     failed = 0
     for name, ok, detail in cases:

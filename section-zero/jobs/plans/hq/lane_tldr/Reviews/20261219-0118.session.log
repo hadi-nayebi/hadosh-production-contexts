@@ -1,0 +1,10 @@
+session_id: Reviews-0118
+RUN sync.py exit 0 head bfb09979a3c51ab91b17b6786561fa47a74f7149 core_remaining 4679 todo 28 fetched diff-first (n-3064..3066, r-2393..2403, Reviews 0038 pair, PDF-LEGIBILITY-U7-ravi-PROD, HQ/plan/star files) exact sync-set present syncset 7643/19116 partial named
+RUN lane_wake.py --lane Reviews --worker Reviews-0118 --side noema --claim exit 3 NONE claimable resp-debt escalation 39 oldest 20261216-2248
+RUN audit.py exit 0 instances 1161 CLAIMABLE=0 SUBMITTED/IN_REVIEW=0 CLAIMED=1 PENDING=1 HELD=43 INVALIDATED=242 DONE=792 picker agrees no fault; resp debt file-count 40 (115 wakeups 75 resp) vs picker 39 off-by-one persists
+RUN grep lifecycle CLAIMED/PENDING exit 0 sole CLAIMED PDF-LEGIBILITY-U7-ravi-PROD side:ravi Context-0116; PENDING PDF-PANEL-IMAGE-U6S1P1-ravi-REG12
+DECIDE picked none truthfully; no claim/mint/own-production review/side:ravi pick; batcher rule local-only prepare
+DECIDE U7 legibility production instance is Ravi-side claimed work, not Noema reviewer backlog; lane idle is allocation truth, r-2401 capacity question routed to main
+DECIDE queued-carry closed: 0038 pair landed at head, no longer main carry
+UNCLEAR resp-debt off-by-one mechanism (40 file vs 39 picker) — responder recount owed
+SKIP remote commit/push/readback — batcher rule, queued TLDR-0118 for main

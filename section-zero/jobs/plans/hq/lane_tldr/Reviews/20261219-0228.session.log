@@ -1,0 +1,9 @@
+session_id: Reviews-0228
+sync.py exit 0 head 0095ab69f09519e7006c6c1fc075a14210dd0c17 todo 7 core_remaining 4624
+audit.py exit 0 instances 1162 CLAIMABLE=0 SUBMITTED/IN_REVIEW=0 resp_debt_file=46
+lane_wake.py --lane Reviews --worker Reviews-0228 --side noema --claim exit 3 NONE claimable resp_debt_picker=45
+DECIDE picked none, no picker fault, lane idle truthful at demand complete
+DECIDE prepare WAKEUP locally only per batcher rule, commit queued TLDR-0228, owner=main-batcher
+DECIDE queued-carry 0118+0208+0218 still unlanded named, not re-minted; D97/U8-pair-inputs/park routed main; r-2424 stale chase vs n-3071/n-3072
+UNCLEAR resp-debt off-by-one 46 file vs 45 picker, recount owed responder
+SKIP mint/build/side:ravi/push/audio/team/HQ (worker layer + batcher rule)

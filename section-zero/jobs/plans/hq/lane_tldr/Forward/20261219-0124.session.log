@@ -1,0 +1,8 @@
+session_id: fwd0124-20261219-picked-none-drained
+RUN sync.py exit 0 head 6c89f913307fc43cebe66c5e38fee7c682c791d6 quota 4606/5000 tree 55100 not truncated
+RUN fetch.py exit 0 OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Forward builder max_claimed 1, previous 0045 read
+RUN compare.py exit 0 ahead 29 from 10be0ef9ebc4, only new instance PDF-LEGIBILITY-U7-ravi-PROD reviewer side ravi
+RUN fetch2.py exit 0 r-2405 r-2404 n-3067 blind-score/main, sprint mint not claimable, no builder reopen
+DECIDE picked none: CLAIMABLE side:noema builder 0 stands, lane_wake.py not executed synced-repo execution-risk
+DECIDE queued TLDR-0124 local only per batcher rule, owner main-batcher, no remote push
+SKIP claim/seal: nothing claimable

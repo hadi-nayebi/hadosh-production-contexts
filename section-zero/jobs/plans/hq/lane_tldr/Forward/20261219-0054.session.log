@@ -1,0 +1,6 @@
+session_id: fwd0054-20261219-picked-none-drained
+RUN sync.py exit 0 head 323dfba1d2b2b2a9b1472bbf16eab1cfe485a6d172 quota 4819/5000 compare ahead 3 files 23 tree 54877 job_instances 5126
+RUN diff type/lanes vs 0051 exit 0 identical; diff file list zero job_instances; read r-2399
+DECIDE picked none: CLAIMABLE 0 stands zero-instance-diff + r-2399 0 ready/0 running both sides, lane_wake.py not executed synced-repo execution-risk
+DECIDE queued TLDR-0054 local only per batcher rule, owner main-batcher, no remote push; queued 0039+0042+0045+0048+0051 still unlanded
+SKIP claim/seal: nothing claimable

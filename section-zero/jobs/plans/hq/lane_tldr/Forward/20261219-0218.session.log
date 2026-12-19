@@ -1,0 +1,8 @@
+session_id: fwd0218-20261219-picked-none-drained
+RUN sync.py quota 4685/5000 head 667776d6c332854bb88fd29003874830b1791c7b prev e81037c9f582 compare ahead 2 files 104 exit 0
+RUN tree recursive 55501 not truncated; sync set present; job_instances 5184, zero instance/type files in diff
+RUN read r-2423+r-2421: n-3071 answered, U7 v17 blind 85 accepted, U8 v9 fix list, demand 226/100 ready/running 0, park agreed
+DECIDE zero instance/type change -> CLAIMABLE side:noema builder 0 stands, picked none, no claim-commit owed
+DECIDE remaining asks (U8 pair mint, U1-U5 closure, lane park) main-chat, routed in actions, not lane picks
+SKIP lane_wake.py picker not executed (synced-repo execution-risk); diff census proof, same pick decision
+BLOCKED none; queued TLDR-0048..0215 unlanded resp absent, owner=main-batcher; unclosed landed 145

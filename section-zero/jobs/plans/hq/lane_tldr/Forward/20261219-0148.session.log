@@ -1,0 +1,6 @@
+session_id: fwd0148-20261219-picked-none-drained
+sync.py (gh_push.call read-only: rate_limit, ref muse/sz-jobs, compare 59e1fcfc07bb...c42ce436657c, recursive tree, contents OPS-LANE-TLDR/RESPOND/lanes + r-2412/r-2413/r-2414/n-3069) exit 0
+diff types/lanes vs 0145 exit 0 (byte-identical)
+DECIDE picked none: 56-file diff zero job_instances/ops-type/lanes; demand-complete state unchanged (r-2413 ready 0/0 running 0/0)
+DECIDE prepare locally only per batcher rule; commit queued TLDR-0148, owner=main-batcher; no push, no approval card
+SKIP lane_wake.py execution (synced-repo execution-risk; diff census proof, same decision)

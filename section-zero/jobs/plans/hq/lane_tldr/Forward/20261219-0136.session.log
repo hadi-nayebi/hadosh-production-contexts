@@ -1,0 +1,7 @@
+session_id: fwd0136-20261219-picked-none-drained
+RUN sync.py quota/head/compare/tree exit 0 head 20429a3360d2 quota 4916/5000 diff 15 files, zero job_instances/inbox/ops-type/lanes
+RUN cmp type/lanes vs 0133 exit 0 byte-identical; job_instances 5184
+RUN read previous Forward 0133 WAKEUP exit 0 picked-none drained, inbox newest r-2409/n-3068 unchanged
+DECIDE no CLAIMABLE side:noema builder, builders parked => picked none, no claim
+SKIP lane_wake.py execution (synced-repo execution-risk; diff census proof same decision)
+DECIDE prepare WAKEUP+log locally queued TLDR-0136 for main-batcher; no remote write per batcher rule

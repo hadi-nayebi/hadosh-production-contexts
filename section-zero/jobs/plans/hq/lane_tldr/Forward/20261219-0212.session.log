@@ -1,0 +1,7 @@
+session_id: fwd0212-20261219-picked-none-drained
+RUN sync.py quota 4722/5000 head 4416c89a04747758437efa58575041d78337956e prev same compare same-head exit 0
+RUN tree recursive 55379 not truncated; sync set present; job_instances 5184 unchanged
+DECIDE zero diff since 0209 -> CLAIMABLE side:noema builder 0 stands, picked none, no claim-commit owed
+DECIDE r-2420 blind U8 v8 + legibility and r-2418 U7 v17/P7 are main-chat work, routed in actions, not lane picks
+SKIP lane_wake.py picker not executed (synced-repo execution-risk); same-head census proof, same pick decision
+BLOCKED none; queued TLDR-0048..0209 unlanded resp absent, owner=main-batcher

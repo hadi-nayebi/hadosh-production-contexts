@@ -1,0 +1,5 @@
+session_id: fwd0154-20261219-picked-none-drained
+sync.py (quota+head+compare 4be2083d17df..ae2b3032d7f3+tree census+fetch OPS-LANE-TLDR v12/OPS-LANE-RESPOND v16/lanes.noema.yaml) exit 0
+DECIDE picked none: diff 9 files zero job_instances/ops-type/lanes, inbox newest r-2414/n-3069 unchanged, demand 226/100 ready 0/0 running 0/0 r-2413
+SKIP lane_wake.py execution (synced-repo execution-risk; diff census proof, same decision)
+DECIDE queued TLDR-0154 locally, owner main-batcher, no remote write per batcher rule

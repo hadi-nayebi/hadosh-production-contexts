@@ -1,0 +1,7 @@
+session_id: worker-execute-20261219-0225-490f3841
+RUN sync.py prev=5985121061b4 head=490f3841fd1c exit 0 quota 4645/5000 compare ahead 4 files 23 job_instances 0 sync5 5/5 TLDR@v12 RESPOND@v16 resp-debt 156 execute_tail 0201
+RUN fetch plans/jobs/ctx/11011.md + r-2424.md exit 0 ctx owner ravi status done not claimable; r-2424 repeats owed list
+SKIP lane_wake.py picker not run: no repo clone on this VM, picker execution-risk block named in r-2415; picked-none from zero job_instances changes + r-2423 zero-ready census
+DECIDE picked none: +4 commits since 0222, zero job_instances changes, no CLAIMABLE side:noema, demand 226/100 ready 0 running 0
+DECIDE r-2424 vs r-2423 U7 v17 inconsistency routed to lead; resp-debt 156 escalation-only, not blocking pick; empty-lane park/stop routed to leads
+RUN shape-check wake lines exit 0

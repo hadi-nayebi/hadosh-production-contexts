@@ -1,0 +1,7 @@
+session_id: Reviews-0158
+RUN sync census exit 0 (head 8ba3f53e11f54c55bdcc626c954692ad827bde8e rate remaining 4776 tree 55365 changed 261 deleted 0 since 0128, job_instances changed 28 = side:ravi legibility pair + renders)
+RUN priority fetch 21 exit 0 under <50 gate (first list 51 refused by gate before fetch, trimmed renders/locks; OPS-LANE-TLDR v12, OPS-LANE-RESPOND v16, lanes.noema.yaml Reviews=reviewer; sync-set tree presence all True; Reviews 0048/0058/0108/0128 at head no resp, 0138/0148 absent both, unclosed_remote 44 oldest 20261216-2248; legibility PROD INVALIDATED, -R DONE checklist 21 pass 1 fail; U6v16 pdf 14035276B U7v15 pdf 11766047B at head)
+DECIDE picked none MINIMAL: missing resp >1 wake claim nothing, no CLAIMABLE side:noema in changed set, resp-debt escalation
+BLOCKED picker lane_wake.py not run: execution-risk block on synced repo code corroborated r-2415; plain-read verification only, owner=main-batcher/Hadi to clear
+BLOCKED resp layer: 44 unclosed remote, newest 0128 resp missing, 0138/0148 wakes absent
+SKIP mint/claim/push: batcher rule prepare locally only, commit queued TLDR-0158

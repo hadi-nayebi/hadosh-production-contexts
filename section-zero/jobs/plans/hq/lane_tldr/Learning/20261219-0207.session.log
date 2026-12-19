@@ -1,0 +1,7 @@
+session_id: learning-0207-worker-4416c89a
+RUN sync exit 0 (head 4416c89a04747758437efa58575041d78337956e, quota 4736/5000, tree 55379 paths truncated=False, OPS-LANE-TLDR v12, OPS-LANE-RESPOND v16, lanes.noema.yaml v1 Learning=condenser, learning wakes 129 resps 78 unclosed 51 latest landed 0137, 0057+0127+0147+0157 queued not in git, condenser_named [], sync-set all present)
+RUN audit exit 0 (r-2416/r-2418/r-2420 present, blind_scores.jsonl 200 14 rows U6v16=91 U7v15=84 appended, U7v17 landed 96 supersedes v15, U8v8 landed interim 69 v9 superseding, Noema lane unclosed 149+140+44+51=384, PIPELINE stale 606 min)
+DECIDE picked none: no CLAIMABLE side:noema condenser instance; never mint, never side:ravi
+DECIDE bounded audit unit: blind-ask queue draining (ledger 12→14) + park decision still unexecuted + landing holes masking resp-debt growth
+DECIDE commit queued TLDR-0207 for main batcher per BATCHER RULE; no remote write attempted
+SKIP lane_wake.py --claim: full-tree census condenser [] proves picker would return none; claim nothing
