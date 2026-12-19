@@ -1,0 +1,18 @@
+session_id: prod-20261219-0856-448db392
+08:55:48 step 1 RUN date + ls OPS-LANE-WAKEUP.md + lane_wakeup/Production
+08:55:48 step 1 EXIT 0 type present, previous wake 0852
+08:55:55 step 2 RUN read OPS-LANE-WAKEUP.md v15 + 20261219-0852.md + 0852-resp.md + session log
+08:55:55 step 2 EXIT 0 previous picked none caught up, resp-debt 5, A-1333/A-699 open
+08:56:22 step 3 RUN asks.py seen --job sz-prod-lane-tldr; asks.py lens --job sz-prod-lane-tldr --next
+08:56:22 step 3 EXIT 0 seen ok, lens truth
+08:56:30 step 4 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+08:56:33 step 4 EXIT 0 FETCH_HEAD 2bf152900e
+08:56:40 step 5 RUN asks.py open --job sz-prod-lane-tldr
+08:56:40 step 5 EXIT 0 197 open, all REPEATED incl A-1333 and A-699
+08:56:45 step 6 RUN lane_wake.py --lane Production --worker Production-0856 --side ravi --run-kind production --claim
+08:56:51 step 6 EXIT 3 NONE claimable; ESCALATION resp-debt 5 oldest 20261218-0110; no critique/review offered
+08:57:10 step 7 RUN production census from instance front matter + SUBMITTED/IN_REVIEW scan
+08:57:10 step 7 EXIT 0 production DONE 267 HELD 37 REJECTED 5 INVALIDATED 11 CANCELLED 5, 0 CLAIMABLE/CLAIMED/SUBMITTED/IN_REVIEW/PENDING production; held PDF-PANEL-IMAGE 18 PDF-ASSEMBLE 9 PDF-SEG-IMAGE 8 PDF-SEG-DRAFT 2; test IN_REVIEW PDF-SEG-CONTEXT-U9S4-ravi-REG31, PDF-SEG-CONTEXT-U9S2-ravi-REG32 (noema twins DONE)
+08:57:37 step 8 RUN git ls-tree -r FETCH_HEAD lane_wakeup/Production/20261219-0852 (truth lens)
+08:57:37 step 8 EXIT 0 0852.md + session log at fresh head 2bf152900e, 0852-resp not yet at head; recomputed census matches 0852 TLDR
+DECIDE picked none is caught up (calibration-held, not unminted): no MINT ask, capacity to graduation; no new ask, A-1333/A-699 already open and not reworded
