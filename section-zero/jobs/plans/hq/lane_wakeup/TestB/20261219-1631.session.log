@@ -1,0 +1,16 @@
+session_id: 0e2d93a8-f3e6-4600-83e8-5c93ba85a3e3
+16:30:20 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo mirror) + read OPS-LANE-WAKEUP.md v15
+16:30:22 step 1 EXIT 0 fetch ok, type v15 read
+16:30:31 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+16:30:32 step 2 EXIT 0 seen ok; open asks huge list oldest A-37 REPEATED; lens communication
+16:30:45 step 3 RUN read plans/AGENTS.md + plans/job_types/AGENTS.md + MULTITASKING.md + previous 20261219-1623.md
+16:31:04 step 3 EXIT 0 previous REG22 SUBMITTED queued TLDR-B1623, CLAIMABLE 0 after pick, resp-debt 11
+16:31:09 DECIDE stamp 20261219-1631, worker TestB-1631, claim via picker only
+16:31:15 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1631 --side ravi --claim
+16:31:45 step 4 EXIT 4 NONE claimable, 7 SKIPPED all awaiting noema own-side or cross-review, resp-debt 11
+16:32:00 step 5 RUN queue census lifecycle counts + open asks count
+16:32:20 step 5 EXIT 0 CLAIMABLE 0 PENDING 0 SUBMITTED 4 noema IN_REVIEW 3 ravi, open asks 316
+16:32:25 DECIDE picked none exit4 is mint/starved-lane fault repeating A-37, no new ask reworded; reviews owed TestB-eligible 0
+16:32:40 step 6 RUN write TLDR plans/hq/lane_wakeup/TestB/20261219-1631.md
+16:32:50 step 6 EXIT 0 TLDR written picked none checks 1/1
+16:32:55 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1631 "TestB wakeup 1631 picked none exit4" --files plans/hq/lane_wakeup/TestB/20261219-1631.md plans/hq/lane_wakeup/TestB/20261219-1631.session.log plans/hq/asks.jsonl --author ravi

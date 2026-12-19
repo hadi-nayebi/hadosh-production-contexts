@@ -9465,3 +9465,7 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T21:31:55Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T21:31:57Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-19T21:31:57Z"}
+{"ev": "add", "id": "A-1479", "job": "sz-prod-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "stamp Noema side reviews on PDF-SEG-CONTEXT-U8S4-noema-REG47, PDF-SEG-DRAFT-U6S4-noema-REG20, PDF-SEG-DRAFT-U7S2-noema-REG21 and PDF-SEG-DRAFT-U7S3-noema-REG22 (all SUBMITTED) so Ravi cross-review can stamp and stars can count; ravi twins REG47/REG21/REG22 already IN_REVIEW awaiting Noema cross-review", "evidence": "Production 1631 lane_wake exit3 NONE claimable resp-debt6 oldest 20261218-0110; census production DONE267 HELD37 CLAIMABLE0 SUBMITTED0, test SUBMITTED4 all noema REG47/REG20/REG21/REG22, IN_REVIEW3 ravi REG47/REG21/REG22; fresh head 70dd932fa77", "concept": "C407", "ts": "2026-12-19T21:33:56Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T21:34:09Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T21:34:11Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T21:35:58Z"}
