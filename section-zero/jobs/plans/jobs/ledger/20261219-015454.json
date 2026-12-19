@@ -1,0 +1,24 @@
+[
+ {
+  "job_id": "TLDR-0151",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0151-resp.md",
+   "hq/lane_wakeup/Context/20261219-0151-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0151.md",
+   "hq/lane_wakeup/Context/20261219-0151.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 0151 picked none, lane starved"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0151",
+  "enqueued_at": 1797663223.2491157
+ }
+]
