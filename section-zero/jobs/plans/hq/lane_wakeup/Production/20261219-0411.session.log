@@ -1,0 +1,14 @@
+session_id: prod-worker-20261219-0411-b43d
+04:11:40 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+04:11:40 step 1 EXIT 0
+04:11:40 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+04:11:40 step 2 EXIT 0
+04:11:40 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+04:11:40 step 3 EXIT 0
+04:11:44 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr | wc -l; lane_wake claim
+04:11:55 step 4 EXIT 3 lane_wake NONE claimable resp-debt 4
+04:11:55 step 5 RUN census production + SUBMITTED + unit STATUS
+04:13:00 step 5 EXIT 0 census DONE267 HELD37 claimable0 SUBMITTED R17+R30
+04:13:00 DECIDE picked none caught up, no new MINT ask, reuse A-949/A-707/A-1007/A-1179
+04:12:17 step 6 RUN python3 plans/context/jobcommit.py TLDR-P0411 wakeup --files plans/hq/lane_wakeup/Production/20261219-0411.md plans/hq/lane_wakeup/Production/20261219-0411.session.log --author ravi
+04:12:19 step 6 EXIT 0 jobcommit queued TLDR-P0411

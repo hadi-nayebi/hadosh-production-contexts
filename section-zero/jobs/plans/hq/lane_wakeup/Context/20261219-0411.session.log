@@ -1,0 +1,10 @@
+session_id: ctx-worker-20261219-0411-979b8e1a
+04:11:39 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + asks seen/open/lens
+04:11:39 step 1 EXIT 0 fetch ok head ba13276439, asks open 147 repeated, lens growth
+04:11:39 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0411 --side ravi --claim
+04:12:19 step 2 EXIT 4 NONE claimable, 5 SKIPPED other-side/own-stamp, RD-Context-09114330 queued
+04:12:19 DECIDE exit4 all candidates SKIPPED for other-side/own-stamp reasons, no eligible review for this lane, picked none honest
+04:12:19 step 3 RUN asks open/lens count
+04:12:19 step 3 EXIT 0 147 open all REPEATED, lens communication
+04:12:19 step 4 RUN write TLDR 20261219-0411.md + OPS-LANE-WAKEUP deliverable-1 shape check
+04:12:22 step 4 EXIT 0 shape check exit 0
