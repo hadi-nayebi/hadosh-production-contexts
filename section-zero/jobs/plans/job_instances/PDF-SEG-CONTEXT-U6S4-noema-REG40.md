@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S4-noema-REG40
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG40 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S4 (panels P7-P10; beats B062 B063 B064 B065) from DONE PDF-SEGMENT-U6-ravi-PROD; earlier unit-06 SEG-CONTEXT pairs never covered S4 (only ravi PROD copy), and S4 is the next unpaired segment after REG39
@@ -107,8 +107,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-1240
+claimed_at: '2026-12-19T17:41:00+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -144,17 +144,28 @@ critique:
   by: ravi-mint1148
   at: '2026-12-19T16:48:55+00:00'
   verdict: clean
-  note: 'pass1 checked twice before record (create-criticize-update x2): (1) inputs exist, unit-06 S4 panels P7-P10 beats B062-B065 index4 of 4 prev S3 per DONE PDF-SEGMENT-U6-ravi-PROD segments.json, prev segment REG39 ravi DONE and ravi PROD S3 DONE, priority5 held_on empty, no prior U6S4 context REG pair in local tree or FETCH_HEAD (only ravi PROD copy), next unpaired segment after REG39 U6S3; (2) recheck: pair diff side tokens+mint second+step_stamps_missing template stamp only, input_sha 824bd8fd skill_sha 80910dfc identical, type_version12 both, 3 source pins match FETCH_HEAD blobs (segments 3a7e1415, transcript 63f7522f, standards 02ed877b), standards_ids WHOLE transcript+visual groups T1-T4 V1-V45 per A-1316, deliverable check binds --unit unit-06 --segment S4 --segment-index 4 --prev-segment S3, target context_pack absent both sides, mint_critique audit p0 clean both exit0; pass2 owed noema (minted_by ravi both), leave PENDING'
+  note: 'pass1 checked twice before record (create-criticize-update x2): (1) inputs exist, unit-06 S4 panels P7-P10 beats B062-B065 index4 of 4 prev S3 per DONE PDF-SEGMENT-U6-ravi-PROD segments.json, prev
+    segment REG39 ravi DONE and ravi PROD S3 DONE, priority5 held_on empty, no prior U6S4 context REG pair in local tree or FETCH_HEAD (only ravi PROD copy), next unpaired segment after REG39 U6S3; (2)
+    recheck: pair diff side tokens+mint second+step_stamps_missing template stamp only, input_sha 824bd8fd skill_sha 80910dfc identical, type_version12 both, 3 source pins match FETCH_HEAD blobs (segments
+    3a7e1415, transcript 63f7522f, standards 02ed877b), standards_ids WHOLE transcript+visual groups T1-T4 V1-V45 per A-1316, deliverable check binds --unit unit-06 --segment S4 --segment-index 4 --prev-segment
+    S3, target context_pack absent both sides, mint_critique audit p0 clean both exit0; pass2 owed noema (minted_by ravi both), leave PENDING'
   side: ravi
 - pass: 2
   by: noema
   at: '2026-12-19T17:03:28+00:00'
   verdict: clean
-  note: 'pass2 n-3169 non-minting side: U6 S4 P7-P10 B062-B065 index4of4 prev S3 verified vs segments 3a7e1415 + transcript 63f7522f B062 step-from-tip B063 copy-to-origin B064 house-idea B065 cluster-average objective matches locked lines pair diff side-tokens only input_sha 824bd8fd skill_sha 80910dfc type v12 standards whole T1-T4 V1-V45 context_pack field equals deliverable path held_on empty pass1 clean'
+  note: 'pass2 n-3169 non-minting side: U6 S4 P7-P10 B062-B065 index4of4 prev S3 verified vs segments 3a7e1415 + transcript 63f7522f B062 step-from-tip B063 copy-to-origin B064 house-idea B065 cluster-average
+    objective matches locked lines pair diff side-tokens only input_sha 824bd8fd skill_sha 80910dfc type v12 standards whole T1-T4 V1-V45 context_pack field equals deliverable path held_on empty pass1 clean'
   side: noema
 history:
 - 2026-12-19T16:48:27+00:00 PLANNED->PENDING minted
+- 2026-12-19T17:06:09+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-19T17:41:00+00:00 CLAIMABLE->CLAIMED by Production-1240
 maker_run: ''
+kill_at: '2026-12-19T18:01:00+00:00'
+run_by_other_side: ravi-Production after 34m claim deadline
+paired_makers:
+- Production
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
