@@ -1,0 +1,11 @@
+unit: unit-13
+segment: S7
+segment_index: 7
+standards: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44 V45
+carry_in: unit-13/S6 training set the guesses, because the real next word was known and every miss nudged every knob and direction toward it across more text than anyone could read until the guesses landed closer and closer
+- Purpose: show that guessing the next word only sounds small, because doing it well means learning how we use every word and what we write about, and that twelve thousand dimensions leave room for five thousand years of writing cite: section-zero/jobs/plans/context/units/unit-13/TRANSCRIPT_LOCKED.md @4e744f6b4f6edc924d6efad9f50707362f630b0e
+- Panel P15 carries beat B104.4 alone, balloon verbatim "Guessing the next word sounds like a small job. But to do it well, a model has to learn how we use every word, and what we write about.", visual pull back: sentence shrinks into a sea of text cite: section-zero/jobs/plans/context/units/unit-13/TRANSCRIPT_LOCKED.md @4e744f6b4f6edc924d6efad9f50707362f630b0e
+- Panel P16 carries beat B104.5 alone, balloon verbatim "Five thousand years of writing. Twelve thousand dimensions leave room for all of it.", visual the whole sphere, dense with points cite: section-zero/jobs/plans/context/units/unit-13/TRANSCRIPT_LOCKED.md @4e744f6b4f6edc924d6efad9f50707362f630b0e
+- Segment S7 is panels P15, P16 with beats B104.4, B104.5, one beat per panel and no consolidations cite: section-zero/jobs/plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json @4e744f6b4f6edc924d6efad9f50707362f630b0e
+- Keep the pull-back continuous from the S6 guess points tightening onto the real words: the sentence shrinks into a sea of text in P15, then the whole sphere dense with points in P16, never a new scene and never twelve thousand years of writing cite: section-zero/jobs/plans/context/units/unit-13/TRANSCRIPT_LOCKED.md @4e744f6b4f6edc924d6efad9f50707362f630b0e
+- Apply the transcript and visual standards groups whole, never cherry-picked single standards cite: section-zero/jobs/plans/context/STANDARDS.draft.json @4e744f6b4f6edc924d6efad9f50707362f630b0e
