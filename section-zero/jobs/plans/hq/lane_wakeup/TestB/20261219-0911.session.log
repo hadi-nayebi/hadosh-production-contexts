@@ -1,0 +1,30 @@
+session_id: sz-testb-20261219-0911-worker
+09:12:15 step 1 EXIT 0 session log created, type/picker/asks exist
+09:12:15 step 2 RUN git fetch repo muse/sz-jobs; read OPS-LANE-WAKEUP; asks seen/open/lens
+09:12:24 step 2 EXIT 0 fetch 8683001e80, asks open many repeated, lens growth; type v15 read (truncated in tool)
+09:12:24 step 3 RUN extract type body steps + asks summary to scratch
+09:12:30 step 3 EXIT 0 body 43 lines, open asks 283, lens growth
+09:12:30 step 4 RUN ls recent TestB TLDRs and tail previous
+09:12:39 step 4 EXIT 0 prev 0908 picked none, resp exists, asks summarised pattern
+09:12:39 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0911 --side ravi --claim
+09:12:44 step 5 EXIT 4 lane_wake output in scratch/testb-lane_wake-0911.txt
+09:12:55 step 6 RUN scan job_instances lifecycle counts + REG33 fm
+09:12:55 step 6 EXIT 0 scan done
+09:13:06 step 7 RUN asks.py add MINT CLAIMABLE 0 at 0911
+09:13:06 DECIDE picked none exit4; REG33 ravi IN_REVIEW awaiting noema cross, noema SUBMITTED awaiting own-side; TestB owes no stamp
+09:13:06 step 7 EXIT 0 ask added
+09:13:15 step 8 RUN fresh fetch + REG33 lifecycle at FETCH_HEAD
+09:13:17 step 8 EXIT 0 fresh REG33 checked
+09:13:43 step 9 RUN git show REG33 at correct repo prefix
+09:13:44 step 9 EXIT 0 fresh lifecycles read
+09:14:04 step 10 RUN asks add LANE picker stale vs fresh REG33-noema IN_REVIEW
+09:14:04 DECIDE fresh git overrides local: both REG33 IN_REVIEW, TestB owes cross-review of noema copy, picker skipped on stale local SUBMITTED
+09:14:04 step 10 EXIT 1 lane ask added
+09:14:13 step 11 RUN asks add LANE resp allocation (step10 refused resp lane)
+09:14:13 step 11 EXIT 0 lane ask added
+09:14:29 step 12 RUN write TLDR plans/hq/lane_wakeup/TestB/20261219-0911.md
+09:14:29 step 12 EXIT 0 TLDR written
+09:14:40 step 13 RUN sed RUN count 14->13; jobcommit TLDR-B0911 TLDR+log+asks
+09:14:40 step 13 EXIT 0 jobcommit queued TLDR-B0911
+09:14:53 step 14 RUN verify TLDR bound lines + grep session counts; update RUN to 14 and requeue
+09:14:53 step 14 EXIT 0 verified, requeue follows in same step
