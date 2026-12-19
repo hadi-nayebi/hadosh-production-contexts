@@ -3,11 +3,11 @@ type_id: PDF-SEG-DRAFT
 title: "Segment draft layout+balloons+effects"
 group: pdf
 subgroup: production
-version: 20
+version: 21
 style_examples: true  # C164/D32: inj_style approved+contrast+bad examples at pickup, style_sha pinned at claim
 status: draft-for-review
-graduated_version: 18
-graduated_at: "2026-12-16T18:14:57+00:00"
+graduated_version: 20
+graduated_at: "2026-12-19T20:28:01+00:00"
 kind: atomic
 children: []
 owner: lane
@@ -87,7 +87,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> segment draft (layout, balloons, readouts carried)`
-Trailers: `Job-Type: PDF-SEG-DRAFT@v20` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: PDF-SEG-DRAFT@v21` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

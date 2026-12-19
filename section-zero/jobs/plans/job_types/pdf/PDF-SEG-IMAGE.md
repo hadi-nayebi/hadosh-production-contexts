@@ -3,11 +3,11 @@ type_id: PDF-SEG-IMAGE
 title: "Place panels and letter balloons"
 group: pdf
 subgroup: production
-version: 13
+version: 14
 style_examples: true  # C164/D32: inj_style approved+contrast+bad examples at pickup, style_sha pinned at claim
 status: draft-for-review
-graduated_version: 12
-graduated_at: "2026-12-16T12:51:27+00:00"
+graduated_version: 13
+graduated_at: "2026-12-19T12:52:32+00:00"
 kind: atomic
 children: []
 owner: lane
@@ -86,7 +86,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> segment image (panels placed, balloons lettered, overlay arrangement+cohesion judged)`
-Trailers: `Job-Type: PDF-SEG-IMAGE@v12` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: PDF-SEG-IMAGE@v14` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

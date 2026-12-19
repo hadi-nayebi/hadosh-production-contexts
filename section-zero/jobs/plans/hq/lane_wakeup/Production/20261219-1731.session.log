@@ -1,0 +1,16 @@
+session_id: prod-worker-20261219-1731-9c41
+17:31:00 step 1 RUN date; ls OPS-LANE-WAKEUP.md lane_wake.py asks.py; mkdir -p lane_wakeup/Production scratch
+17:31:00 step 1 EXIT 0 stamp 20261219-1731
+17:31:10 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+17:31:10 step 2 EXIT 0 v15 read
+17:31:10 step 3 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs
+17:31:14 step 3 EXIT 128 shallow file has changed since we read it; FETCH_HEAD cac05d6c46e (A-1216 class)
+17:31:20 step 4 RUN asks.py seen/open/lens --job sz-prod-lane-tldr; ls lane_wakeup/Production
+17:31:23 step 4 EXIT 0 24 open asks all REPEATED; lens communication; prev pair 1726 exists
+17:31:30 step 5 RUN cat 20261219-1726.md and 20261219-1726-resp.md
+17:31:30 step 5 EXIT 0 prev picked none picker crash; resp exit none
+17:31:49 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1731 --side ravi --run-kind production --claim
+17:32:26 step 6 EXIT 1 TypeError overdue_first(None) line 763 caller 2810, fourth consecutive wake (A-1495)
+17:32:30 step 7 RUN census raw instance front matter by run_kind/lifecycle
+17:32:40 step 7 EXIT 0 production DONE 267 HELD 37 CLAIMABLE 0 SUBMITTED 0; test CLAIMABLE 4 (REG49/REG50 pairs); no SUBMITTED/IN_REVIEW anywhere
+17:32:45 DECIDE picked none: picker crash prevents claim/exit3; production caught up, no reviews owed, no duplicate ask for A-1495/A-1216/A-1443

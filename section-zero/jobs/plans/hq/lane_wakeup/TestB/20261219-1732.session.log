@@ -1,0 +1,21 @@
+session_id: testb-20261219-1732-3880e9b6
+17:32:19 step 1 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+17:32:21 step 1 EXIT 0 asks seen/open/lens run (see TLDR)
+17:32:44 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1732 --side ravi --claim
+17:34:19 step 2 EXIT 0 CLAIMED PDF-SEG-DRAFT-U7S4-ravi-REG49 kill 22:53Z
+17:34:19 DECIDE run claimed instance exactly per injected instructions; read history files first
+17:34:37 step 3 RUN read instance fm + context_pack + segments + history files (6)
+17:35:24 step 3 EXIT 0 history 6 files read; REG48 purpose-in-brief shape followed
+17:35:24 step 4 RUN write draft.json + briefs/P7-P9 (.txt/.prompt.txt) + submit.md
+17:35:25 step 4 EXIT 0 draft+briefs+submit written
+17:35:48 step 5 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-DRAFT-U7S4-ravi-REG49
+17:36:16 step 5 EXIT 0 checks 5/5 green
+17:36:16 step 6 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U7S4-ravi-REG49 --output plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-REG49/draft.json --by TestB-1732
+17:37:17 step 6 EXIT 0 sealed SUBMITTED ENG-seal-17361701 queued
+17:37:17 step 7 RUN census SUBMITTED/IN_REVIEW/CLAIMABLE + write TLDR 20261219-1732.md
+17:37:44 step 7 EXIT 0 TLDR written
+17:37:44 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1732 "TestB 1732 PDF-SEG-DRAFT-U7S4-ravi-REG49 SUBMITTED checks 5/5" --files plans/hq/lane_wakeup/TestB/20261219-1732.md plans/hq/lane_wakeup/TestB/20261219-1732.session.log --author ravi
+17:38:13 step 8 EXIT 35 jobcommit refused: instance not in --files
+17:38:13 step 9 RUN jobcommit TLDR-B1732 with instance+draft+briefs+submit+TLDR+log
+17:38:26 step 9 EXIT 0 queued TLDR-B1732 (see output)
+17:38:37 step 10 RUN jobcommit TLDR-B1732 session-count fix

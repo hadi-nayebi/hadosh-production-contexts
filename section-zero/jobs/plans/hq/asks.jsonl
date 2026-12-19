@@ -10665,3 +10665,11 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T22:36:58Z"}
 {"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-19T22:37:53Z"}
 {"ev": "lens", "job": "sz-spec-gap-audit", "resp": "production", "ts": "2026-12-19T22:37:56Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T22:41:28Z"}
+{"ev": "add", "id": "A-1497", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "production", "what": "gate beat/scene/unit checkpoints + shared-asset pin/reuse + early-watch notice; beats passed 0/83", "evidence": "Hadi 17:19/17:22; dashboard 17:33 beats 73/83 built 0 passed; fresh git 8e94c987826 no checkpoint gate", "concept": "C477", "ts": "2026-12-19T22:41:29Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T22:41:30Z"}
+{"ev": "add", "id": "A-1498", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "production", "what": "publish passed builds into existing live page with live-URL capture verify; no separate link", "evidence": "Hadi 17:29 We already have a live page/Build into it; nothing passed yet to publish, no capture gate sampled 8e94c987826", "concept": "C478", "ts": "2026-12-19T22:41:30Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T22:42:17Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T22:42:19Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T22:42:26Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T22:42:28Z"}

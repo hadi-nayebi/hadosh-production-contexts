@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U8S2-ravi-REG50
 type_version: 20
-lifecycle: CLAIMABLE
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG50 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type). Input: unit-08 S2 panels P4,P5,P6
   beats B079.4,B079.5,B079.6 from DONE PDF-SEG-CONTEXT-U8S2-ravi-REG45 context pack (same pack both copies) and its DONE segments producer. Why this fill: unit-08 S2 context producer REG45 is DONE both
@@ -164,13 +164,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-maker_run: ''
+claimed_by: Production-1734
+claimed_at: '2026-12-19T22:36:13+00:00'
+maker_run: Production-1734
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T22:39:45+00:00'
+own_minutes: 3.5
 attempts: 0
 side: ravi
 run_kind: test
@@ -223,7 +223,31 @@ minted_by: ravi
 history:
 - 2026-12-19T22:26:02+00:00 PLANNED->PENDING minted
 - 2026-12-19T22:30:56+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-19T22:36:13+00:00 CLAIMABLE->CLAIMED by Production-1734
+- 2026-12-19T22:39:45+00:00 CLAIMED->RUNNING
+- 2026-12-19T22:39:45+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U8S2-ravi-REG50/draft.json
+- 2026-12-19T22:42:15+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-19T22:42:44+00:00 IN_REVIEW->DONE
+kill_at: '2026-12-19T22:56:13+00:00'
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+seal_output: plans/job_instances/PDF-SEG-DRAFT-U8S2-ravi-REG50/draft.json
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: sampled (1) P4 B079.4 (2) P5 B079.5 (3) P6 B079.6 (4) verbatim balloons purpose (5) checks 5/5; wrong 0/5; cites @ebec009fc4c8 blobs resolved
+  at: '2026-12-19T22:42:15+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-19T22:42:15+00:00'
+reviewed_at: '2026-12-19T22:42:44+00:00'
+review_wait_minutes: 3.0
+review:
+  by: ravi-sprint1735s
+  verdict: 'yes'
+  evidence: sampled (1) P4 B079.4 balloon single point surface verbatim (2) P5 B079.5 balloons twelve thousand dimensions local maps verbatim (3) P6 B079.6 balloons new way of looking stay on surface verbatim
+    (4) panel/beat map P4-P6 exact (5) briefs/prompts present; wrong 0/5; transcript blob f120a07aba8f, run-checks 5/5 exit 0
+  at: '2026-12-19T22:42:44+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

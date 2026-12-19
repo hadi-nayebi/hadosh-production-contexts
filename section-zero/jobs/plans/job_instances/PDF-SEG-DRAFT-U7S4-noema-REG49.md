@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U7S4-noema-REG49
 type_version: 20
-lifecycle: CLAIMED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG49 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type). Input: unit-07 S4 panels P7,P8,P9
   beats B073,B075.1,B072 from DONE PDF-SEG-CONTEXT-U7S4-ravi-REG43 context pack (same pack both copies) and its DONE segments producer. Why this fill: REG48 covered unit-07 S5 draft; unit-07 S4 is the remaining
@@ -166,11 +166,11 @@ redo_of: ''
 deadline: ''
 claimed_by: Context-1731
 claimed_at: '2026-12-19T22:33:16+00:00'
-maker_run: ''
+maker_run: Context-1731
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T22:37:56+00:00'
+own_minutes: 4.7
 attempts: 0
 side: noema
 run_kind: test
@@ -224,11 +224,33 @@ history:
 - 2026-12-19T22:24:44+00:00 PLANNED->PENDING minted
 - 2026-12-19T22:29:08+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-19T22:33:16+00:00 CLAIMABLE->CLAIMED by Context-1731
+- 2026-12-19T22:37:56+00:00 CLAIMED->RUNNING
+- 2026-12-19T22:37:56+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U7S4-noema-REG49/draft.json
+- 2026-12-19T22:42:29+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-19T22:42:59+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-19T22:53:16+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 run_by_other_side: ravi-Context Ravi-only second copy (Hadi 2026-12-19 16:42), claimable 3m
 paired_makers:
 - Context
+seal_output: plans/job_instances/PDF-SEG-DRAFT-U7S4-noema-REG49/draft.json
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: 'checks 5/5 exit 0; sampled 5 claims: (1) panels in order (2) balloons verbatim (3) purpose carried (4) briefs written (5) axis labels bound; 0/5 wrong; cites @b7665d70ee2b'
+  at: '2026-12-19T22:42:29+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-19T22:42:29+00:00'
+reviewed_at: '2026-12-19T22:42:59+00:00'
+review_wait_minutes: 5.0
+review:
+  by: ravi-sprint1735s
+  verdict: 'yes'
+  evidence: sampled (1) P7 B073 balloons verbatim boat map steps house patrol sport transport (2) P8 B075.1 balloon smaller directions sort kinds verbatim (3) P9 B072 balloon boats and houses one origin
+    verbatim (4) purpose pack-verbatim in panel_briefs (5) briefs/prompts present P7-P9, panel/beat map exact; wrong 0/5; transcript blob b7665d70ee2b, run-checks 5/5 exit 0
+  at: '2026-12-19T22:42:59+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

@@ -1,0 +1,66 @@
+{
+ "panels": [
+  {
+   "panel_id": "P4",
+   "beat_ids": [
+    "B079.4"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P4",
+     "text": "From out here, each arrow shows up as a single point, where it reaches the surface."
+    }
+   ],
+   "effect": "Arrow stems shrink back into the dark interior until only their bright tips remain as single points scattered across the curved surface",
+   "purpose": "stems shrink to points on the surface",
+   "panel_brief": "Single full-frame generated image, one continuous scene, no sub-panels, no collage: in a dark computer-space void the camera sits outside a huge curved hypersphere surface that fills the frame, its dark skin dotted with many small bright points where straight arrow stems reach it from inside and stop; the stems themselves have shrunk away into the darkness behind the surface, so from out here nothing shows but the points. Purpose: stems shrink to points on the surface. Flat ink comic illustration, deep black-blue void, cream and warm amber points, no glossy 3D render, no photograph.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U8S2-ravi-REG50/briefs/P4.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U8S2-ravi-REG50/briefs/P4.prompt.txt"
+  },
+  {
+   "panel_id": "P5",
+   "beat_ids": [
+    "B079.5"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P5",
+     "text": "But every arrow is a whole path through those twelve thousand dimensions."
+    },
+    {
+     "panel_id": "P5",
+     "text": "Where it begins, and the local maps it passes through on the way, stay hidden."
+    }
+   ],
+   "effect": "One point on the surface glows and a faint stem of light runs from it down into the dark interior past a few dim local maps, then fades out before any beginning can be seen",
+   "purpose": "one stem glows faintly into the dark interior, a few faint local maps along it, then fades, tease only with no multi-origin",
+   "panel_brief": "Single full-frame generated image, one continuous scene, no sub-panels, no collage: the curved hypersphere surface fills the frame in a dark computer-space void, dotted with small bright points; one point glows warmer than the rest and a single faint stem of light runs from it down into the dark interior, passing a few dim tilted local maps that hang along its length, then the stem fades into blackness long before any beginning shows. Purpose: one stem glows faintly into the dark interior, a few faint local maps along it, then fades, tease only with no multi-origin. Flat ink comic illustration, deep black-blue void, cream and warm amber light, no glossy 3D render, no photograph.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U8S2-ravi-REG50/briefs/P5.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U8S2-ravi-REG50/briefs/P5.prompt.txt"
+  },
+  {
+   "panel_id": "P6",
+   "beat_ids": [
+    "B079.6"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P6",
+     "text": "Seeing inside takes a new way of looking, and we'll build it later."
+    },
+    {
+     "panel_id": "P6",
+     "text": "For now, let's stay on the surface."
+    }
+   ],
+   "effect": "The faint interior stem dims away completely and the view settles and turns to travel along the dotted surface instead of into it",
+   "purpose": "hold, then camera turns toward the surface",
+   "panel_brief": "Single full-frame generated image, one continuous scene, no sub-panels, no collage: in a dark computer-space void the curved hypersphere surface stretches away in a long dotted sweep toward the horizon of the frame, its small bright points receding in real 3D perspective; the interior is fully dark again and the view has turned to skim along the surface rather than into it. Purpose: hold, then camera turns toward the surface. Flat ink comic illustration, deep black-blue void, cream and warm amber points, no glossy 3D render, no photograph.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U8S2-ravi-REG50/briefs/P6.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U8S2-ravi-REG50/briefs/P6.prompt.txt"
+  }
+ ]
+}

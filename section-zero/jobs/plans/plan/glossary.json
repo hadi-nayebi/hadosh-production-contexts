@@ -6777,6 +6777,38 @@
     "R-140"
    ],
    "last_checked": "2026-12-19T16:44"
+  },
+  {
+   "term": "Build beat → scene → unit with shared assets; checkpoints; early-watch notice",
+   "level": "system",
+   "group": "video build",
+   "definition": "Each unit built one beat at a time in JSON, beats grouped into scenes, scenes into units; dedicated assets have one id and path+sha pin, reused across scenes/units never duplicated; camera fixed in Blender build; checkpoints asset sheet/first beat/first scene/unit; tell Hadi when early video playable.",
+   "source": "Hadi 2026-12-19 17:19 'Pass Unit 8 at 80, start Unit 9'; 17:22 build rule",
+   "where": "video_build STATUS; staging JSON; shared asset registry",
+   "status": "PARTIAL",
+   "evidence": "2026-12-19 17:36 dashboard census: beats built 73/83 passed 0/83, U8 v31 stamped 80; no checkpoint/early-watch gate in fresh git 8e94c987826",
+   "aliases": [],
+   "id": "C477",
+   "spec_rules": [
+    "R-141"
+   ],
+   "last_checked": "2026-12-19"
+  },
+  {
+   "term": "Build into the live page; live always playable",
+   "level": "system",
+   "group": "video build",
+   "definition": "Reviewed checker-clean builds publish from staging to the existing live page as they pass; live always playable, verified by capture from live URL; no separate review link.",
+   "source": "Hadi 2026-12-19 17:29 'We already have a live page' / 'Build into it'",
+   "where": "sz-next → muse/section-zero-polish publish; live URL capture",
+   "status": "PARTIAL",
+   "evidence": "2026-12-19 17:36: rule in AGENTS/memory, beats passed 0/83 so nothing yet published under it; no live-capture gate sampled in fresh git 8e94c987826",
+   "aliases": [],
+   "id": "C478",
+   "spec_rules": [
+    "R-142"
+   ],
+   "last_checked": "2026-12-19"
   }
  ],
  "flows": [

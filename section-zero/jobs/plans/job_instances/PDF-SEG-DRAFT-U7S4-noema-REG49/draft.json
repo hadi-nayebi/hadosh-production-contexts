@@ -1,0 +1,78 @@
+{
+  "instance_id": "PDF-SEG-DRAFT-U7S4-noema-REG49",
+  "unit": "unit-07",
+  "segment": "S4",
+  "panels": [
+    {
+      "panel_id": "P7",
+      "beat_ids": [
+        "B073"
+      ],
+      "axis_labels": [
+        "house",
+        "patrol",
+        "sport",
+        "transport"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P7",
+          "text": "The boat map left steps too. The houseboat's step pointed toward house."
+        },
+        {
+          "panel_id": "P7",
+          "text": "The cutter's points toward patrol, and the others toward sport and transport."
+        }
+      ],
+      "effect": "Four smaller step arrows branch out from the boat cluster: the houseboat step points toward a small house, the cutter step toward a patrol boat with a sweeping searchlight, and the remaining steps toward a racing sailboat and a loaded cargo ship.",
+      "panel_brief": "One full-frame scene in a dark computer-space void, single full-frame generated image, one continuous scene, no sub-panels, no collage: the pulled-back boat cluster stays in view without re-zooming, a bundle of thin arrows rising from one glowing origin to small boat shapes, and from the boat cluster four smaller step arrows branch outward, a houseboat toward a small house shape, a cutter toward a patrol boat sweeping a searchlight beam, a racing sailboat heeled over, and a cargo ship stacked with containers. Purpose: show the boat map left steps too, the houseboat step toward house and the cutter step toward patrol, so smaller directions inside one category sort things into kinds and boats and houses trace back to one origin.",
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S4-noema-REG49/briefs/P7.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S4-noema-REG49/briefs/P7.prompt.txt",
+      "purpose": "show the boat map left steps too, the houseboat step toward house and the cutter step toward patrol, so smaller directions inside one category sort things into kinds and boats and houses trace back to one origin"
+    },
+    {
+      "panel_id": "P8",
+      "beat_ids": [
+        "B075.1"
+      ],
+      "axis_labels": [
+        "houseboat",
+        "cutter",
+        "sport",
+        "transport"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P8",
+          "text": "So inside one category, smaller directions sort things into kinds."
+        }
+      ],
+      "effect": "The smaller arrows sort the boats into kinds: houseboats, cutters, racing sailboats and cargo ships settle into four separated clusters with clear gaps between them.",
+      "panel_brief": "One full-frame scene in a dark computer-space void, single full-frame generated image, one continuous scene, no sub-panels, no collage: inside the boat category the smaller arrows have sorted the boat shapes into separated kind clusters with clear dark gaps between them, houseboats together, cutters together, racing sailboats together and cargo ships together, each cluster at the tip of its own smaller arrow rising from the shared glowing origin below. Purpose: show the boat map left steps too, the houseboat step toward house and the cutter step toward patrol, so smaller directions inside one category sort things into kinds and boats and houses trace back to one origin.",
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S4-noema-REG49/briefs/P8.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S4-noema-REG49/briefs/P8.prompt.txt",
+      "purpose": "show the boat map left steps too, the houseboat step toward house and the cutter step toward patrol, so smaller directions inside one category sort things into kinds and boats and houses trace back to one origin"
+    },
+    {
+      "panel_id": "P9",
+      "beat_ids": [
+        "B072"
+      ],
+      "axis_labels": [
+        "boats",
+        "houses"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P9",
+          "text": "From here, boats and houses trace back to one origin."
+        }
+      ],
+      "effect": "Every arrow from the boat cluster and the house cluster traces back and converges into one single glowing origin.",
+      "panel_brief": "One full-frame scene in a dark computer-space void, single full-frame generated image, one continuous scene, no sub-panels, no collage: widest view of the void, two clusters of thin arrows with small boat shapes at their tips on one side and small house shapes with wood, brick and stone step shapes on the other, every arrow tracing back down and converging into one single glowing origin at the bottom centre. Purpose: show the boat map left steps too, the houseboat step toward house and the cutter step toward patrol, so smaller directions inside one category sort things into kinds and boats and houses trace back to one origin.",
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S4-noema-REG49/briefs/P9.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S4-noema-REG49/briefs/P9.prompt.txt",
+      "purpose": "show the boat map left steps too, the houseboat step toward house and the cutter step toward patrol, so smaller directions inside one category sort things into kinds and boats and houses trace back to one origin"
+    }
+  ]
+}

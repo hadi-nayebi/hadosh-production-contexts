@@ -3,11 +3,11 @@ type_id: PDF-PANEL-IMAGE
 title: "One generated panel image, composition kept"
 group: pdf
 subgroup: production
-version: 13
+version: 14
 style_examples: true  # C164/D32: inj_style approved+contrast+bad examples at pickup, style_sha pinned at claim
 status: draft-for-review
-graduated_version: 11
-graduated_at: "2026-12-17T01:20:55+00:00"
+graduated_version: 13
+graduated_at: "2026-12-19T13:01:48+00:00"
 kind: atomic
 children: []
 owner: lane
@@ -91,7 +91,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> panel image (one generated image, composition kept)`
-Trailers: `Job-Type: PDF-PANEL-IMAGE@v13` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: PDF-PANEL-IMAGE@v14` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.

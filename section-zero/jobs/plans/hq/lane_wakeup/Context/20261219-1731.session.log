@@ -1,0 +1,41 @@
+session_id: ctx-worker-20261219-1731-4b1741be
+17:31:59 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+17:32:05 step 1 EXIT 0 fresh git fetch muse/sz-jobs
+17:32:05 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+17:32:05 step 2 EXIT 0 read OPS-LANE-WAKEUP type
+17:32:17 step 3 RUN ls -t plans/hq/lane_wakeup/Context/ | head -20
+17:32:17 step 3 EXIT 141 listed previous Context wakeup files
+17:32:31 step 4 RUN cat plans/hq/lane_wakeup/Context/20261219-1727.md plans/hq/lane_wakeup/Context/20261219-1727-resp.md
+17:32:31 step 4 EXIT 0 read previous wakeup report and response
+17:32:45 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1731 --side ravi --claim
+17:34:11 step 5 EXIT 0 lane_wake claim exit 0
+17:34:20 step 6 RUN read /home/hatch/workspace/scratch/claims/Context-1731-PDF-SEG-DRAFT-U7S4-noema-REG49.md in full
+17:34:20 DECIDE picker fixed since 1727; claimed REG49 second copy; read injected instructions and history before running instance
+17:34:46 step 6 EXIT 0 read injected instructions 603 lines in full
+17:34:46 step 7 RUN read history files + instance front matter
+17:35:24 step 7 EXIT 0 read instance fills, _later, TestB 1655 pair, plans AGENTS, context pack
+17:35:24 step 8 RUN git hash-object sources; jq S4 segments; grep transcript beats; read REG48 drafts + TEST file head
+17:35:25 step 8 EXIT 0 sources hashed, S4 beats and REG48 shape read
+17:36:15 step 9 RUN python3 write draft.json + briefs + prompts for P7 P8 P9
+17:36:15 DECIDE purpose verbatim from REG43 pack Purpose line in every panel_brief; axis_labels carry named readouts house/patrol/sport/transport etc; no same-map trigger wording so labels can differ per panel
+17:36:16 step 9 EXIT 0 draft and brief files written
+17:36:41 step 10 RUN cat REG48 submit shape; write submit.md; run 5 deliverable checks verbatim from instance front matter
+17:36:43 step 10 EXIT 0 submit written, deliverable checks run verbatim
+17:36:54 step 11 RUN census lifecycles; asks.py seen/open/lens --job sz-ctx-lane-tldr
+17:36:58 step 11 EXIT 0 census and asks read
+17:37:16 step 12 RUN python3 plans/core/jobs/jobs.py seal --help; full census lifecycle scan
+17:37:22 step 12 EXIT 0 seal help and full census read
+17:37:38 step 13 RUN grep -h jobs.py seal in recent TestB session log
+17:37:38 step 13 EXIT 0 seal usage example read
+17:37:54 step 14 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U7S4-noema-REG49 --output plans/job_instances/PDF-SEG-DRAFT-U7S4-noema-REG49/draft.json --by Context-1731
+17:38:08 step 14 EXIT 0 seal exit 0
+17:38:37 step 15 RUN grep partner REG49 lifecycle/claimed_by; count session log lines
+17:38:37 step 15 EXIT 0 partner state and session counts read
+17:38:53 step 16 RUN write TLDR plans/hq/lane_wakeup/Context/20261219-1731.md
+17:39:30 step 16 EXIT 0 TLDR written
+17:39:30 step 17 RUN git status --porcelain plans/hq/asks.jsonl plans/hq/lane_wakeup/Context/20261219-1731.md
+17:39:30 step 17 EXIT 128 checked asks ledger change
+17:39:46 step 18 RUN ls -l --time-style=full-iso plans/hq/asks.jsonl; date
+17:39:46 step 18 EXIT 0 asks ledger mtime read (polish tree is not a git repo)
+17:40:04 step 19 RUN python3 plans/context/jobcommit.py TLDR-1731 Context wakeup REG49 submitted --files instance target_files TLDR session log asks.jsonl --author ravi
+17:40:25 step 19 EXIT 0 jobcommit TLDR-1731 exit 0

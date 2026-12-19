@@ -1,0 +1,65 @@
+{
+  "instance_id": "PDF-SEG-DRAFT-U7S4-ravi-REG49",
+  "unit": "unit-07",
+  "segment": "S4",
+  "panels": [
+    {
+      "panel_id": "P7",
+      "beat_ids": [
+        "B073"
+      ],
+      "axis_labels": [],
+      "balloons": [
+        {
+          "panel_id": "P7",
+          "text": "The boat map left steps too. The houseboat's step pointed toward house."
+        },
+        {
+          "panel_id": "P7",
+          "text": "The cutter's points toward patrol, and the others toward sport and transport."
+        }
+      ],
+      "effect": "From the boat cluster, four small step arrows branch outward: the houseboat step bends toward a small house, the cutter step toward a patrol boat, and the remaining steps toward a racing sailboat and a cargo boat.",
+      "panel_brief": "One full-frame scene in a dark computer-space void, one continuous scene: a cluster of boat shapes sits at the tips of thin arrows rising from one glowing origin low in the frame, and four smaller step arrows branch from the cluster, one carrying a houseboat toward a small house, one carrying a cutter toward a patrol boat, and the others toward a racing sailboat and a cargo boat. Purpose: show the boat map left steps too, the houseboat step toward house and the cutter step toward patrol, so smaller directions inside one category sort things into kinds and boats and houses trace back to one origin.",
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-REG49/briefs/P7.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-REG49/briefs/P7.prompt.txt",
+      "purpose": "show the boat map left steps too, the houseboat step toward house and the cutter step toward patrol, so smaller directions inside one category sort things into kinds and boats and houses trace back to one origin"
+    },
+    {
+      "panel_id": "P8",
+      "beat_ids": [
+        "B075.1"
+      ],
+      "axis_labels": [],
+      "balloons": [
+        {
+          "panel_id": "P8",
+          "text": "So inside one category, smaller directions sort things into kinds."
+        }
+      ],
+      "effect": "Inside the boat cluster the smaller step arrows fan apart and the boats settle into separated kind groups with clear dark gaps between the groups.",
+      "panel_brief": "One full-frame scene in a dark computer-space void, one continuous scene: the boat cluster from one glowing origin opens up as its smaller step arrows fan apart, and the boats settle into separated kind groups with dark gaps between them, houseboats together, patrol cutters together, racing sailboats together and cargo boats together. Purpose: show the boat map left steps too, the houseboat step toward house and the cutter step toward patrol, so smaller directions inside one category sort things into kinds and boats and houses trace back to one origin.",
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-REG49/briefs/P8.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-REG49/briefs/P8.prompt.txt",
+      "purpose": "show the boat map left steps too, the houseboat step toward house and the cutter step toward patrol, so smaller directions inside one category sort things into kinds and boats and houses trace back to one origin"
+    },
+    {
+      "panel_id": "P9",
+      "beat_ids": [
+        "B072"
+      ],
+      "axis_labels": [],
+      "balloons": [
+        {
+          "panel_id": "P9",
+          "text": "From here, boats and houses trace back to one origin."
+        }
+      ],
+      "effect": "The camera pulls back so the boat cluster and the house cluster both appear, every arrow from both clusters tracing back down to the one glowing origin.",
+      "panel_brief": "One full-frame scene in a dark computer-space void, camera pulled farther back, one continuous scene: the boat cluster and the house cluster sit apart in the upper frame, boat shapes at one set of arrow tips and house shapes at the other, and every thin arrow from both clusters traces back down to one glowing origin low in the frame. Purpose: show the boat map left steps too, the houseboat step toward house and the cutter step toward patrol, so smaller directions inside one category sort things into kinds and boats and houses trace back to one origin.",
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-REG49/briefs/P9.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-REG49/briefs/P9.prompt.txt",
+      "purpose": "show the boat map left steps too, the houseboat step toward house and the cutter step toward patrol, so smaller directions inside one category sort things into kinds and boats and houses trace back to one origin"
+    }
+  ]
+}
