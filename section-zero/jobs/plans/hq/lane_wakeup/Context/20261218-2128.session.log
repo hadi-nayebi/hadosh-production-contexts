@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261218-2128-a1
+21:27:53 step 1 RUN cd ~/workspace/section-zero/polish && date; ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py
+21:27:53 step 1 EXIT 0 stamp 20261218-2127, type and picker present
+21:28:00 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v15 + plans/AGENTS.md + plans/job_types/AGENTS.md
+21:28:00 step 2 EXIT 0 worker layer only, never write resp
+21:28:10 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+21:28:10 step 3 EXIT 0 seen ok, many REPEATED open incl A-1052 age1, lens production
+21:28:20 step 4 RUN cat plans/hq/lane_wakeup/Context/20261218-2122.md and -resp.md
+21:28:20 step 4 EXIT 0 prev picked none exit4 mint placeholders, resp paired
+21:28:47 step 5 DECIDE stamp 2128 free, worker_session ctx-worker-20261218-2128-a1
+21:29:18 step 6 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+21:29:23 step 6 EXIT 0 fresh head fetched
+21:29:34 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2128 --side ravi --claim
+21:30:22 step 7 EXIT 4 see scratch ctx-2128-lane_wake.txt
+21:31:16 step 8 RUN write plans/hq/lane_wakeup/Context/20261218-2128.md picked-none TLDR
+21:31:16 step 8 EXIT 0 TLDR written
+21:31:26 step 9 RUN python3 plans/context/jobcommit.py TLDR-2128 Context wakeup 2128 picked none --files plans/hq/lane_wakeup/Context/20261218-2128.md plans/hq/lane_wakeup/Context/20261218-2128.session.log plans/hq/asks.jsonl --author ravi
+21:31:27 step 9 EXIT 0 queued TLDR-2128
