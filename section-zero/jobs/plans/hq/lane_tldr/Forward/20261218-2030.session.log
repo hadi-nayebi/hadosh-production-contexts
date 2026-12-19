@@ -1,0 +1,13 @@
+session_id: fwd2030-20261218-applyu6r6-critique67
+RUN sync.py quota 4997 head f6adae710ec56e9669b959160cb31126718f1fbb compare 8 commits 81 files fetch 72 bad 0 exit 0
+RUN read Forward 2012 + 2006 WAKEUPs at head exit 0
+RUN lane_wake.py --lane Forward --worker Forward-2030 --side noema --claim exit 5 (critique pass6 PDF-APPLY-U6-ravi-R6, resp-debt 43 oldest 1351, UNIT-PDF lead-lane left)
+RUN mint_critique.py audit --ids PDF-APPLY-U6-ravi-R6 exit 0 HELD p5 C2x2 C32 C38 C43
+DECIDE flagged: deps CANCELLED/INVALIDATED, R10 re-pin INVALIDATED, unchanged since pass5
+RUN jobs.py critique PDF-APPLY-U6-ravi-R6 --pass 6 --by Forward --side noema --verdict flagged exit 0 ENG-critique-01325030 queued
+RUN lane_wake.py second pick exit 5 (critique pass7 PDF-APPLY-U6-noema-R6; ravi REG13-R past kill_at side ravi)
+SKIP ravi REG13-R kill: owner side kills its own r-1294
+RUN mint_critique.py audit --ids PDF-APPLY-U6-noema-R6 exit 0 HELD p6 C2x2 C32 C38 C43
+DECIDE flagged: same dead chain, R10 noema INVALIDATED, unchanged since pass6
+RUN jobs.py critique PDF-APPLY-U6-noema-R6 --pass 7 --by Forward --side noema --verdict flagged exit 0 ENG-critique-01333745 queued
+RUN grep OPS-LANE-TLDR v12 deliverable-1 first-line token still [LANE TLDR exit 0 (finding recorded)

@@ -1,0 +1,8 @@
+session_id: worker-execute-20261218-2031-f67f2567
+RUN sync fresh head f67f2567fae08d2729485581417e6bebaaeab4c7 quota 4989/5000 todo 5 fetched 5 syncset 5/5 exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema Execute=builder exit 0
+DECIDE fresh type v12/v16 supersedes body v10/v9; first line LANE TLDR per v12 check
+RUN plain-text census job_instances lifecycle CLAIMABLE 0 CLAIMED 1 SUBMITTED 1 BLOCKED 1 exit 0
+BLOCKED lane_wake.py picker not executed: execution-risk check on synced content; picked-none from census, agent reruns picker
+SKIP REG13-R-ravi CLAIMED side:ravi; SKIP REG14-noema SUBMITTED own-side cross-review
+DECIDE picked none, queue TLDR-2031 for main batcher, no remote write

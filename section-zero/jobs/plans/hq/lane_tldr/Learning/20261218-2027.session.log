@@ -1,0 +1,7 @@
+session_id: learning-2027-worker-0b598d0c
+RUN sync.py exit 0 head 0b598d0c6a8b quota 4585/5000 compare ahead5 changed40 contracts TLDR v12 RESPOND v16 lanes v1
+RUN audit.py exit 0 unclosed22 today22 resps_window2 ravi-only learning0 condenser0 verdict_gate4/4 debt107
+DECIDE picked none: no condenser instance at head; bounded audit instead; never mint/side:ravi
+DECIDE condense cross-lane: Execute44+Forward41 (n-3026) + Learning22 = 107, missing stamper layer not lane defect
+DECIDE queue TLDR-2027 for main batcher; lane pushes only claim/seal/review/resp direct
+SKIP lane_wake --claim: no local tree/picker inputs synced, condenser census empty at head (same as 2017)

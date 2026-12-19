@@ -186,6 +186,12 @@ critique:
   verdict: flagged
   note: 'Execute 1745 pass5 flagged at head ea401857894e: audit HELD p4 C1/C2/C4/C32/C38/C43; deps PDF-STAMP80-U6-ravi-R1 CANCELLED + PDF-APPLY-U6-ravi-R5 INVALIDATED can never arrive, and held_on re-pin target PDF-STAMP80-U6-ravi-R10 is now INVALIDATED (was HELD at pass4) and still not in depends_on_instances, so no live release path as minted; standards source pin 51d0bd7672ca stale vs tree 02ed877b55a3, other 3/4 source pins exact at head; pair noema-R6 identical input_sha 4bc2d39ccc92 HELD same chain; REG13 pass1 loop skipped (own_passes [] despite clean pass1+2, redo_of no redo history) so took this non-looping owed pass per Execute 1737 action; remint/repin only when a live U6 stamp chain exists on current standards, never hand-edit'
   side: noema
+- pass: 6
+  by: Forward
+  at: '2026-12-19T01:32:50+00:00'
+  verdict: flagged
+  note: 'Forward 2030 pass6 flagged at head f6adae71: audit HELD p5 C2 deps PDF-STAMP80-U6-ravi-R1 CANCELLED + PDF-APPLY-U6-ravi-R5 INVALIDATED can never arrive, C32 hadi_verdict None C38 held_minutes None C43 maker_run None; held_on re-pin target PDF-STAMP80-U6-ravi-R10 is INVALIDATED and not in depends_on, so no live release path as minted (unchanged since pass5 Execute 1745); pair noema-R6 HELD identical objective/input_sha 4bc2d39ccc92 same dead chain; objective distinct arrows item U6-20261214-1920-item1 but round cannot run; remint/repin only when live U6 stamp chain exists on current standards, never hand-edit, never claim'
+  side: noema
 minted_by: ravi
 held_since: '2026-12-17T21:09:53+00:00'
 held_count: 2

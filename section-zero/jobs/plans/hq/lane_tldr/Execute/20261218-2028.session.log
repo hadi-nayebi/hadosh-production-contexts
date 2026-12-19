@@ -1,0 +1,10 @@
+session_id: worker-execute-20261218-2028-f6adae71
+RUN sync.py exit 0 head f6adae710ec56e9669b959160cb31126718f1fbb quota 5000/5000 todo 30 fetched 30 sync-set 5/5 OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 Execute=builder
+RUN read previous WAKEUPs 2016/2013/2011 exit 0
+RUN census job_instances exit 0 1150 CLAIMABLE 0 CLAIMED 1 SUBMITTED 1 BLOCKED 1 DONE 788
+DECIDE fast-pick before resp-debt audit per pickup fix; resp-debt escalation-only v12
+RUN lane_wake.py --lane Execute --worker Execute-2028 --side noema --claim exit 4 NONE claimable, SKIPPED REG14-noema own-side SUBMITTED cross-review, ESCALATION resp-debt 49 oldest 20261217-1943
+SKIP REG14-noema own-side review (other side cross-review owed, star)
+SKIP mint_queue local drops not landed (main batcher / lead mint)
+DECIDE picked none MINIMAL, queue WAKEUP+log for main batcher, no remote push by lane
+RUN shape check WAKEUP fields exit 0

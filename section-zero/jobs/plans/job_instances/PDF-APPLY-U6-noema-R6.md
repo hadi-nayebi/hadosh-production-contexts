@@ -192,6 +192,12 @@ critique:
   verdict: flagged
   note: 'Reviews 1828 pass6: audit exit0 HELD p5 C2 deps PDF-STAMP80-U6-noema-R1 CANCELLED + PDF-APPLY-U6-noema-R5 INVALIDATED can never arrive, C32 hadi_verdict None C38 held_minutes None C43 maker_run None; held_on re-pin target PDF-STAMP80-U6-noema-R10 is INVALIDATED at head d21ff294 so held_on stale; pair ravi-R6 HELD same dead chain; objective arrows item U6-20261214-1920-item1 distinct but round cannot run as minted; leads remint/repin APPLY U6 pair to live stamp chain once raised U6 PDF+fresh>=80+Hadi stamp, never unhold on dead deps'
   side: noema
+- pass: 7
+  by: Forward
+  at: '2026-12-19T01:33:37+00:00'
+  verdict: flagged
+  note: 'Forward 2030 pass7 flagged at head f6adae71: audit HELD p6 C2 deps PDF-STAMP80-U6-noema-R1 CANCELLED + PDF-APPLY-U6-noema-R5 INVALIDATED can never arrive, C32 hadi_verdict None C38 held_minutes None C43 maker_run None; held_on re-pin target PDF-STAMP80-U6-noema-R10 is INVALIDATED, held_on stale, no live release path as minted (unchanged since pass6 Reviews 1828); pair ravi-R6 HELD same dead chain, pass6 flagged this wake; objective arrows item U6-20261214-1920-item1 distinct but round cannot run; leads remint/repin APPLY U6 pair to live stamp chain once raised U6 PDF + fresh>=80 + Hadi stamp, never unhold on dead deps, never hand-edit'
+  side: noema
 minted_by: ravi
 held_since: '2026-12-17T21:09:53+00:00'
 held_count: 2

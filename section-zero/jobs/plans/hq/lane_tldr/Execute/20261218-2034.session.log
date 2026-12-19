@@ -1,0 +1,9 @@
+session_id: worker-execute-20261218-2034-f67f2567
+RUN sync muse/sz-jobs head f67f2567fae08d2729485581417e6bebaaeab4c7 quota 4989/5000 exit 0
+RUN plain-text census job_instances 1150: CLAIMABLE 1 CLAIMED 1 IN_REVIEW 1 DONE 771 HELD 42 INVALIDATED 236 exit 0
+DECIDE fresh types OPS-LANE-TLDR v12 / OPS-LANE-RESPOND v16 supersede body v10/v9; Execute=builder
+RUN verify REG13-R-noema source git-blob pins 4/4, composition_ref_sha sha256 match, standards_sha sha256 match exit 0
+BLOCKED lane_wake.py picker/jobs.py engine: synced-repo code under execution-risk restriction this run; picker is only claimer, no hand-claim
+SKIP claim/run/seal of REG13-R-noema pending approved execution route (owner main-batcher/agent)
+DECIDE resp-debt 50 oldest 20261217-1943 escalation-only per v12, not a pick block
+RUN write WAKEUP 2034 + session log + manifest locally, queued TLDR-2034 for main batcher exit 0

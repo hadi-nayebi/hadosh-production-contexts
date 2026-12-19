@@ -1,0 +1,8 @@
+session_id: Reviews-2028
+RUN sync.py diff-first exit 0 head f6adae710ec56e9669b959160cb31126718f1fbb core_remaining 4578 todo 12 exact sync-set present syncset 7462/18494 partial named
+RUN lane_wake.py --lane Reviews --worker Reviews-2028 --side noema --top 5 exit 5 (critique PDF-APPLY-U6-ravi-R6 pass6, resp-debt 15)
+DECIDE sole SUBMITTED REG14-noema cross-review owed n-3026 + picker critique both; no builder claim, no mint
+RUN REG14-noema 5/5 deliverable checks verbatim exit 0; plate viewed PASS; provenance sample 5/5
+RUN mint_critique audit PDF-APPLY-U6-ravi-R6 p5 exit 0; diff 2018 prepared critique vs fresh instance = pass6 block only, carried forward not duplicated
+SKIP remote push per batcher rule; prepared locally for main
+DECIDE PASS recommended REG14-noema, responder stamps; critique pass6 flagged stands
