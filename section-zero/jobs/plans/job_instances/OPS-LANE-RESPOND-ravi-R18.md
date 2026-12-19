@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R18
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R18 OPS-LANE-RESPOND v16 skill-injected (accept_output false): respond to Context wakeup report 20261219-0116 (picked PDF-LEGIBILITY-U7-ravi-PROD, submitted none BLOCKED shape: checks
   5/6, mint panel_ids.txt 37 ids vs 22-page PDF, checklist fail_count 1) with owner-accepted convention skill injected; aspect: BLOCKED is neither PASS nor FAIL - verify report and blocked instance against
@@ -158,8 +158,18 @@ history:
 - 2026-12-19T08:43:39+00:00 CLAIMABLE->CLAIMED by Context-0343
 - 2026-12-19T08:45:36+00:00 CLAIMED->RUNNING
 - 2026-12-19T08:45:36+00:00 RUNNING->SUBMITTED output TEST resp to 20261219-0116 blocked exit none escalated A-1133, pins 6/6, checks GREEN
+- 2026-12-19T08:46:39+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 kill_at: '2026-12-19T09:03:39+00:00'
 seal_output: TEST resp to 20261219-0116 blocked exit none escalated A-1133, pins 6/6, checks GREEN
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: Context 0343 RESPOND R18 SUBMITTED checks green; resp accept
+  at: '2026-12-19T08:46:39+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-19T08:46:39+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-0343",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/Context/20261219-0343.md",
+   "hq/lane_wakeup/Context/20261219-0343.session.log",
+   "hq/team_ravi/context-20261219-0344__context__0344.md",
+   "job_instances/OPS-LANE-RESPOND-ravi-R18.md",
+   "jobs/ctx/TLDR-0343.md"
+  ],
+  "deletes": [],
+  "lines_added": 117,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0343 RESPOND R18 blocked resp to 0116",
+  "enqueued_at": 1797669964.4066668
+ },
+ {
+  "job_id": "SWEEP-0347",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-0344__testb__0344.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
