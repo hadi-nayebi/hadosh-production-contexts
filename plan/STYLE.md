@@ -35,3 +35,11 @@ its taste and apply it to our own place (one city, west the past, east the prese
    so the stream, the captions and the rooms stay where the JSON puts them.
 2. The crane over the city is re-blocked lower and slower (wide frame 300 m up, peak about 190 m/s, was 460).
 3. Act 3 moves from one page into a room (next).
+
+## Figure and ground (round 15, Hadi's note of Dec 19)
+
+The place (city, study, street) is the stage. Whatever acts in a shot (the swarm, a token, a number, a caption, a page) is the character. The stage never competes with the character:
+
+- Stage: saturation about 0.4 of the source, contrast about 0.45 around one mid value (#4a4258), highlights compressed above 0.30, windows lit in clusters at 45%. It softens further while a page or a caption is being read.
+- Character: never graded; full colour, full contrast, the only bright warm or white values in frame.
+- Check per shot: on a still, the brightest and most saturated pixels belong to the character. If a stage element (a window, a lamp, a facade edge) is as bright or as saturated as the character, the stage is turned down, not the character up.
