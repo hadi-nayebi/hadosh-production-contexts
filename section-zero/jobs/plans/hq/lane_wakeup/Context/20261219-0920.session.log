@@ -1,0 +1,26 @@
+session_id: ctx-worker-20261219-092029-2e318244
+09:20:00 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md (v15) + ls lane_wakeup/Context tail
+09:20:00 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read; latest wake 0916 with resp
+09:20:15 step 2 RUN cat plans/hq/lane_wakeup/Context/20261219-0916.md + -resp.md + .session.log
+09:20:15 step 2 EXIT 0 0916 critique REG34 pass1 verified clean, pass2 owed noema, REG33 ravi IN_REVIEW awaiting noema
+09:20:43 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+09:20:44 step 3 EXIT 0 cf0752b058
+09:20:52 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+09:20:52 step 4 EXIT 0 seen 
+09:20:52 step 5 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+09:20:53 step 5 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 check
+09:20:53 step 6 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+09:20:53 step 6 EXIT 0 production 
+09:20:59 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0920 --side ravi --claim
+09:21:03 step 7 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none NONE claimable. 
+09:21:14 step 8 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-CONTEXT-U10S3-ravi-REG34; same noema; grep lifecycle REG33/REG34 pair
+09:21:15 step 8 EXIT 0 REG34/REG33 census printed
+09:21:25 step 9 RUN census job_instances lifecycle SUBMITTED/IN_REVIEW/CLAIMABLE by side
+09:21:25 step 9 EXIT 0 census printed
+09:21:54 step 10 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C149 --what 'Mint/approve Context/ravi claimable work ahead beyond REG34 and chase noema critique pass2 on REG34 pair: Context 0920 picker exit3 NONE claimable, REG34 PENDING p1 clean pass2 owed noema, REG33 both DONE, CLAIMABLE/SUBMITTED/IN_REVIEW 0' --evidence 'Context 0920 lane_wake exit3 NONE claimable; census PENDING 2 REG34 pair only, DONE 129; fresh fetch cf0752b058; prev 0916 resp present'
+09:21:54 step 10 EXIT 0 A-1348
+09:22:22 DECIDE picker exit3 and census show no claimable/review/cross/pass2 work for ravi Context; REG34 pass2 is noema-owed (minted_by ravi), so picked none, register A-1348 mint-ahead ask, no duplicate critique stamp
+09:22:22 step 11 RUN write TLDR plans/hq/lane_wakeup/Context/20261219-0920.md
+09:22:22 step 11 EXIT 0 TLDR written
+09:22:30 step 12 RUN python3 plans/context/jobcommit.py TLDR-0920 'Context wakeup 0920 picked none REG34 pass2 owed noema' --files plans/hq/lane_wakeup/Context/20261219-0920.md plans/hq/lane_wakeup/Context/20261219-0920.session.log plans/hq/asks.jsonl --author ravi
+09:22:32 step 12 EXIT 0 2026-12-19 09:22:32 QUEUED TLDR-0920 report/done: Context wakeup 0920 picked none REG34 pass2 owed noema (4 files, depth 3) 

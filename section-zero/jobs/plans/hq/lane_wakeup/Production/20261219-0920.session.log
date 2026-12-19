@@ -1,0 +1,12 @@
+session_id: prod-20261219-0920-f2aa0e1b
+09:21:00 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+09:21:00 step 1 EXIT 0 asks seen/open/lens captured
+09:21:08 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0920 --side ravi --run-kind production --claim
+09:21:12 step 2 EXIT 3 lane_wake output captured
+09:21:19 step 3 RUN census SUBMITTED/IN_REVIEW + PIPELINE reds
+09:21:19 step 3 EXIT 0 census captured
+09:21:28 step 4 RUN grep REG33 + lifecycle census
+09:21:28 step 4 EXIT 0 REG33/census checked
+09:21:53 DECIDE picked none exit3 caught up, no SUBMITTED/IN_REVIEW owed, REG33 both DONE, write MINIMAL TLDR
+09:22:07 step 5 RUN python3 plans/context/jobcommit.py TLDR-P0920 wakeup --files plans/hq/lane_wakeup/Production/20261219-0920.md plans/hq/lane_wakeup/Production/20261219-0920.session.log plans/hq/asks.jsonl --author ravi
+09:22:07 step 5 EXIT 0 jobcommit queued TLDR-P0920
