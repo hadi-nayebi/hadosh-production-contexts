@@ -1447,8 +1447,11 @@ def chain_makers_required(fm):
     exclude and stay mintable/pickable without the mark; the approved-
     anchor calibration shape (maker_run approved-anchor, LEGIBILITY
     anchor mode) has no producer by design and chain_makers=[] there."""
-    if str(fm.get("maker_run") or "") == "approved-anchor": return False
+    # n-3168 narrowing (settles r-2502 conflict): the do_not door binds
+    # even the approved-anchor shape; the anchor exemption covers only
+    # the declared-fill door below (LEGIBILITY calibration, no producer).
     if "chain_makers" in str(fm.get("do_not_pick_when") or ""): return True
+    if str(fm.get("maker_run") or "") == "approved-anchor": return False
     return fm.get("default_lane") == "reviewer" and \
         "chain_makers" in declared_fill_keys(fm.get("instance_fill") or [])
 
@@ -4388,6 +4391,7 @@ def selftest():
           "instance_fill": ["objective", "source", "target_files", "maker_run", "chain_makers"]}, "# body\n")
     ok += expect_fail(mint, "T-CHAINLEG", dict(_cr, instance_id="LEGEMPTY", maker_run="TestB-0001", chain_makers=[]))  # C208 declared-fill reviewer empty refuses
     assert mint("T-CHAINLEG", dict(_cr, instance_id="LEGANCHOR", maker_run="approved-anchor", chain_makers=[])) == "LEGANCHOR"; ok += 1  # C208 anchor calibration: no producer by design
+    ok += expect_fail(mint, "T-CHAINREV", dict(_cr, instance_id="REVANCHOR", maker_run="approved-anchor", chain_makers=[]))  # n-3168 anchor does not exempt do_not door
     write(os.path.join(TYPES, "json", "T-REVPLAIN.md"), {"type_id": "T-REVPLAIN", "version": 1, "kind": "atomic",
           "default_lane": "reviewer", "side_chats": ["reviewer"], "estimated_minutes": 8}, "# body\n")
     assert mint("T-REVPLAIN", dict(_cr, instance_id="REVPLAINOK")) == "REVPLAINOK"; ok += 1  # C208 no chain contract: no mark owed
