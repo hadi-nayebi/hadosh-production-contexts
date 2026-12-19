@@ -1,0 +1,13 @@
+session_id: TestB-worker-20261219-0225-a1
+02:26:04 step 1 RUN git fetch + read OPS-LANE-WAKEUP v15 + asks seen/open/lens
+02:26:13 step 1 EXIT 0 fetch ok head 53aa43e379; asks 181 open oldest A-37 age 732 runs/3316m; lens allocation
+02:26:13 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0225 --side ravi --claim
+02:26:32 step 2 EXIT 3 NONE claimable, resp-debt 6 oldest 20261218-1603
+02:26:32 step 3 RUN census lifecycle counts in plans/job_instances
+02:26:37 step 3 EXIT 0 census DONE 792 HELD 40 REJECTED 34, 0 CLAIMABLE/SUBMITTED/IN_REVIEW/CLAIMED of 1157
+02:26:37 step 4 RUN asks.py add MINT picked-none
+02:26:48 step 4 EXIT 0 ask A-1152 added
+02:26:48 DECIDE picked none exit3; TLDR MINIMAL, mint fault routed via A-1152, resp-debt to agent/main
+02:26:48 step 5 RUN write TLDR 20261219-0225.md
+02:26:48 step 5 EXIT 0 TLDR written
+02:26:48 step 6 RUN jobcommit TLDR-B0225
