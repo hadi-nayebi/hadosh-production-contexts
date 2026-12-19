@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S5-noema-REG26
 type_version: 12
-lifecycle: KILLED
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG26 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-13 S5 (panels P11,P12; beats B104,B104.1, no consolidations) from DONE PDF-SEGMENT-U13-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-13 S5 (earlier unit-13: S1 REG10, S8
@@ -106,11 +106,11 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Forward-0621
-claimed_at: '2026-12-19T11:22:05+00:00'
+claimed_by: ''
+claimed_at: ''
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 writer: Noema
 reviewer_writer: Ravi
 side: noema
@@ -145,12 +145,19 @@ critique:
   verdict: clean
   note: 'pass1 mint0619, 2 iterations: it1 candidate U13S5 first-ever SEG-CONTEXT regression (earlier S1 REG10 S8 REG8 S3 REG22 S2 REG24 S4 REG25), panels P11,P12 beats B104,B104.1 from segments.json, deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S4-ravi-PROD both DONE, PDF-APPLY still blocked zero PDF-STAMP80 DONE. it2 audit p0 clean both copies, standards_sha 02ed877b top-level, input_sha 1997fe7f skill_sha 80910dfc identical both, pair diff only side paths/id, held_on empty pri3, input_space names unit-13 S5 prev S4 matching scope; pass2 owed non-minting noema, left PENDING, never self-pass'
   side: ravi
+- pass: 2
+  by: noema-antistall0648
+  at: '2026-12-19T11:50:51+00:00'
+  verdict: clean
+  note: 'pass2 non-minting noema at reactivate: source pins blob-match fresh tree (segments 5f9da1b0, transcript 488d3f02, standards 02ed877b), deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S4-ravi-PROD both DONE, S5 panels P11/B104 P12/B104.1 match segments.json, input_sha 1997fe7f skill_sha 80910dfc identical to DONE ravi twin, held_on empty; change vs killed attempt: pass2 now landed before CLAIMABLE so picker cannot claim a PENDING copy again'
+  side: noema
 minted_by: ravi
 history:
 - 2026-12-19T11:23:02+00:00 PLANNED->PENDING minted
 - 2026-12-19T11:50:51+00:00 CLAIMED->KILLED past kill_at 2026-12-19T11:42:05+00:00, claimed 11:22:05 before mint stamp and before pass2, no output landed; partial never merged (r-2465 action 2, owner kill)
+- 2026-12-19T11:50:51+00:00 KILLED->CLAIMABLE reactivated attempts 1, pass2 clean by noema-antistall0648, claim marks cleared
 maker_run: ''
-kill_at: '2026-12-19T11:42:05+00:00'
+kill_at: ''
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
