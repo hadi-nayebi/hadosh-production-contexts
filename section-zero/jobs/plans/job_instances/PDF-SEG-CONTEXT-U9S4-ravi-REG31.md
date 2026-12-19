@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S4-ravi-REG31
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG31 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-09
   S4 (panels P10,P11; beats B086.4 | B086.5) from DONE PDF-SEGMENT-U9-pool-PROD; earlier unit-09 SEG-CONTEXT pairs are S1 CONF, S3 REG8, S5 REG12, never S4 (only ravi PROD). Aspect: segment_index 4 of 5,
@@ -107,8 +107,8 @@ redo_of: ''
 deadline: ''
 claimed_by: TestB-0835
 claimed_at: '2026-12-19T13:36:39+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T13:39:14+00:00'
+own_minutes: 2.6
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -160,8 +160,11 @@ history:
 - 2026-12-19T13:29:18+00:00 PLANNED->PENDING minted
 - 2026-12-19T13:34:30+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0828
 - 2026-12-19T13:36:39+00:00 CLAIMABLE->CLAIMED by TestB-0835
-maker_run: ''
+- 2026-12-19T13:39:14+00:00 CLAIMED->RUNNING
+- 2026-12-19T13:39:14+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U9S4-ravi-REG31/context_pack.md
+maker_run: TestB-0835
 kill_at: '2026-12-19T13:56:39+00:00'
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U9S4-ravi-REG31/context_pack.md
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "ENG-seal-08391449",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U9S4-ravi-REG31.files/submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U9S4-ravi-REG31.md",
+   "job_instances/PDF-SEG-CONTEXT-U9S4-ravi-REG31/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-CONTEXT-U9S4-ravi-REG31, context_pack, submit",
+  "enqueued_at": 1797687559.1965265
+ },
+ {
+  "job_id": "SPEC-0839a",
+  "author": "ravi",
+  "files": [
+   "plan/GLOSSARY.md"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 314",
+  "enqueued_at": 1797687575.7989802
+ },
+ {
+  "job_id": "SWEEP-0840",
+  "author": "ravi",
+  "files": [
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

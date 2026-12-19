@@ -1,0 +1,17 @@
+unit: unit-09
+segment: S4
+segment_index: 4
+standards: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44 V45
+carry_in: unit-09/S3 directions learned from millions of translated sentence pairs, each pair an equation the directions have to satisfy, training solving and tightening many directions at once
+- Purpose: reframe the language models people first met as chatbots as text calculators that keep the meaning and change the language, grounded in the 2017 Google paper behind today's language models first being tested on translation cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @06b3f88cab19e051df13131189b91a14a260fde4
+- S4 is segment index 4 of 5 in unit-09, panels P10 and P11 carrying beats B086.4 and B086.5 one panel per beat, with no consolidations cite: section-zero/jobs/plans/job_instances/PDF-SEGMENT-U9-pool-PROD/segments.json @06b3f88cab19e051df13131189b91a14a260fde4
+- P10 balloon exact words B086.4: "Most people first met language models as chatbots. We can also see them as text calculators: keep the meaning, change the language." cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @06b3f88cab19e051df13131189b91a14a260fde4
+- P10 visual: a sentence is carried language to language cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @06b3f88cab19e051df13131189b91a14a260fde4
+- P11 balloon exact words B086.5: "In fact, the 2017 Google paper behind today's language models was first tested on translation." cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @06b3f88cab19e051df13131189b91a14a260fde4
+- P11 visual: a brief paper card cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @06b3f88cab19e051df13131189b91a14a260fde4
+- The S3 material before this segment, directions learned from translations and each pair as a small equation, belongs to panels P8 and P9 and is carry-in state only, not new P10 or P11 content cite: section-zero/jobs/plans/job_instances/PDF-SEGMENT-U9-pool-PROD/segments.json @06b3f88cab19e051df13131189b91a14a260fde4
+- The S5 return material of beat B086.6, translation as just one thing a text calculator can do and the push back toward English, belongs to panel P12 and must not be drawn or lettered in P10 or P11 cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @06b3f88cab19e051df13131189b91a14a260fde4
+- Transformers are mentioned once and never equated with all language models, so P11 keeps the locked wording about the 2017 Google paper and today's language models without adding that equation cite: section-zero/jobs/plans/context/STANDARDS.draft.json @06b3f88cab19e051df13131189b91a14a260fde4
+- Every local space is an object with 13 arrows, so any local space shown keeps that approved form rather than a redrawn grammar cite: section-zero/jobs/plans/context/STANDARDS.draft.json @06b3f88cab19e051df13131189b91a14a260fde4
+- Narration adds meaning and the picture carries motion, so the balloons carry the exact locked words and the panels carry the sentence being carried and the brief paper card cite: section-zero/jobs/plans/context/STANDARDS.draft.json @06b3f88cab19e051df13131189b91a14a260fde4
+- Apply the transcript and visual standards groups whole, never cherry-picked single standards cite: section-zero/jobs/plans/context/STANDARDS.draft.json @06b3f88cab19e051df13131189b91a14a260fde4
