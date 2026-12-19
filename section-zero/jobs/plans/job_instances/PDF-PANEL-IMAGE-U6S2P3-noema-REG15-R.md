@@ -241,6 +241,13 @@ attempt_history:
     anchor/boat/wrench/bar-chart icons throughout; same flaw Ravi twin attempt1 rejected for; three large warm dials and boats correct but brief trait violated'
 history:
 - 2026-12-19T12:15:22+00:00 PLANNED->PENDING redo of PDF-PANEL-IMAGE-U6S2P3-noema-REG15
+critique:
+- pass: 1
+  by: Context
+  at: '2026-12-19T12:24:10+00:00'
+  verdict: flagged
+  note: 'audit C3 no paired ravi copy; C17/C65 target_files+may_create_paths+deliverables name rejected original REG15 not REG15-R (would overwrite evidence, A-193 class); C43 claimed_by/maker_run/claimed_at/done_at/own_minutes None not empty-string form; C51/C65 skill pin dropped vs original 47434c0c59c6. Objective/input distinct U6S2P3, held_on empty exact, priority 3, type v13 current. Flagged: engine redo-mint must retarget own files, restore skill pin, normalize None fields, mint paired copy before CLAIMABLE; no hand-edit.'
+  side: ravi
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

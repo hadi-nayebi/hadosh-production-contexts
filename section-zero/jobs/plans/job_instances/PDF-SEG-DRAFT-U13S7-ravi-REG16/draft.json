@@ -1,0 +1,55 @@
+{
+ "instance_id": "PDF-SEG-DRAFT-U13S7-ravi-REG16",
+ "unit": "unit-13",
+ "segment": "S7",
+ "panels": [
+  {
+   "panel_id": "P15",
+   "beat_ids": [
+    "B104.4"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P15",
+     "text": "Guessing the next word sounds like a small job."
+    },
+    {
+     "panel_id": "P15",
+     "text": "But to do it well, a model has to learn how we use every word, and what we write about."
+    }
+   ],
+   "effect": "The view pulls steadily back: one short row of cream chips shrinks toward the centre while countless blank cream chips and page shapes stream in from every depth around it, until the single row is one small thread in a vast sea.",
+   "purpose": "show that guessing the next word sounds like a small job, but to do it well a model has to learn how we use every word and what we write about, and twelve thousand dimensions leave room for five thousand years of writing",
+   "panel_brief": "show that guessing the next word sounds like a small job, but to do it well a model has to learn how we use every word and what we write about, and twelve thousand dimensions leave room for five thousand years of writing. One full-frame scene in a dark computer-space void: a single short row of blank cream chips near the centre, already small, surrounded in depth by a vast sea of blank cream chips and page shapes stretching to every edge, the nearest ones large and soft, the far ones tiny points of cream; thirteen arrows from one glowing origin far below hold the whole sea in one space; one continuous scene, no sub-panels.",
+   "axis_labels": [
+    "twelve thousand dimensions"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U13S7-ravi-REG16/briefs/P15.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U13S7-ravi-REG16/briefs/P15.prompt.txt"
+  },
+  {
+   "panel_id": "P16",
+   "beat_ids": [
+    "B104.5"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P16",
+     "text": "Five thousand years of writing."
+    },
+    {
+     "panel_id": "P16",
+     "text": "Twelve thousand dimensions leave room for all of it."
+    }
+   ],
+   "effect": "The whole sphere fills the frame, its curved surface dense with glowing points; more points keep arriving and settling into open gaps on the surface, and the sphere still shows room between them.",
+   "purpose": "show that guessing the next word sounds like a small job, but to do it well a model has to learn how we use every word and what we write about, and twelve thousand dimensions leave room for five thousand years of writing",
+   "panel_brief": "show that guessing the next word sounds like a small job, but to do it well a model has to learn how we use every word and what we write about, and twelve thousand dimensions leave room for five thousand years of writing. One full-frame scene in a dark computer-space void: one whole large sphere centred in the frame, its curved surface dense with thousands of small glowing cream and pastel points, with clear open gaps still showing between clusters of points; thirteen arrows from one glowing origin at the sphere centre reach outward to points on the surface; one continuous scene, no sub-panels.",
+   "axis_labels": [
+    "twelve thousand dimensions"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U13S7-ravi-REG16/briefs/P16.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U13S7-ravi-REG16/briefs/P16.prompt.txt"
+  }
+ ]
+}
