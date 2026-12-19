@@ -1,0 +1,30 @@
+session_id: prod-worker-20261219-0714-b7
+07:14:28 step 1 RUN git fetch muse/sz-jobs depth1500 + log FETCH_HEAD
+07:14:29 step 1 EXIT 0 fetch done
+07:14:35 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+07:14:35 step 2 EXIT 0 seen
+07:14:35 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+07:14:35 step 3 EXIT 0 open saved scratch
+07:14:40 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+07:14:40 step 4 EXIT 0 lens
+07:14:45 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0714 --side ravi --run-kind production --claim
+07:14:56 step 5 EXIT 0 lane_wake claim
+07:15:01 step 6 RUN read instance front matter + history files listed
+07:15:37 step 6 EXIT 0 instance S7 P15/P16 B104.4/B104.5 deps DONE history read
+07:15:53 step 7 RUN write context_pack.md + submit.md for REG28
+07:15:53 step 7 EXIT 0 pack+submit written
+07:15:59 step 8 RUN deliverable check1 pdf_checks context S7 + purpose count
+07:16:03 step 8 EXIT 0 check1
+07:16:03 step 9 RUN deliverable check2 container_checks note submit
+07:16:03 step 9 EXIT 0 check2
+07:16:09 step 10 RUN census production lifecycle + SUBMITTED/IN_REVIEW list
+07:16:09 step 10 EXIT 0 census
+07:16:34 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U13S7-ravi-REG28 --output plans/job_instances/PDF-SEG-CONTEXT-U13S7-ravi-REG28/context_pack.md --by Production-0714
+07:16:36 step 11 EXIT 0 seal
+07:16:52 step 12 RUN asks.py add WORKER SEG-IMAGE skill lint
+07:16:52 step 12 EXIT 0 ask add
+07:16:59 DECIDE seal REG28 SUBMITTED checks2/2; production caught up, test regression claimed by picker; SEG-IMAGE lint refusal asked A-1287
+07:17:13 step 13 RUN write TLDR 20261219-0714.md
+07:17:13 step 13 EXIT 0 TLDR written
+07:17:13 step 14 RUN python3 plans/context/jobcommit.py TLDR-P0714 Production-0714-REG28-sealed --files instance+pack+submit+TLDR+log+asks --author ravi
+07:17:18 step 14 EXIT 0 jobcommit
