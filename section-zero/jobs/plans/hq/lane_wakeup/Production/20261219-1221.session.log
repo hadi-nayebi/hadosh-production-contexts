@@ -1,0 +1,24 @@
+session_id: prod1221-86d1280f8ec3
+12:21:11 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py && mkdir -p plans/hq/lane_wakeup/Production ~/workspace/scratch
+12:21:11 step 1 EXIT 0 stamp 20261219-1221
+12:21:20 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md; git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+12:21:23 step 2 EXIT 0 fetch 0 head 10992e0f9a batch 12:21:05; OPS-LANE-WAKEUP v15 graduated 15
+12:21:40 step 3 RUN read plans/AGENTS.md and plans/job_types/AGENTS.md
+12:21:40 step 3 EXIT 0 house rules read
+12:22:00 step 4 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20; cat 20261219-1219.md and 20261219-1219-resp.md
+12:22:00 step 4 EXIT 0 prev 1219 picked none, resp present; production DONE267 HELD37 0 open
+12:22:07 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1221 --side ravi --run-kind production --claim
+12:22:15 step 5 EXIT 4 lane_wake claim
+12:22:28 step 6 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open --job sz-prod-lane-tldr; lens --job sz-prod-lane-tldr --next
+12:22:40 step 7 RUN python3 census production instances + REG40/41 states + PIPELINE growth lens
+12:22:30 step 6 EXIT 0 asks seen/open 205 open all REPEATED; lens growth
+12:22:45 step 7 EXIT 0 production DONE267 HELD37 REJECTED5 INVALIDATED11 CANCELLED5 open0; ravi REG40/REG41 IN_REVIEW, noema copies CLAIMABLE
+12:23:00 step 8 RUN head plans/plan/PIPELINE.md; grep PDF-APPLY/GAP-10 in open asks
+12:23:10 step 8 EXIT 0 PIPELINE gen 2026-12-19T16:59:06Z stars58/505 graduated11 gap due; covered A-163/A-1350/A-1372, no new ask
+12:23:23 step 9 DECIDE picked none exit4 is caught-up ravi-side, not idle: reviews/xrev/pass2 owed 0, capacity to graduation support; do not reword A-699/A-1372
+12:23:42 step 9 RUN write TLDR 20261219-1221.md
+12:23:42 step 9 EXIT 0 TLDR written
+12:23:49 step 10 RUN python3 plans/context/jobcommit.py TLDR-P1221 Production wakeup 1221 picked none caught up --files plans/hq/lane_wakeup/Production/20261219-1221.md plans/hq/lane_wakeup/Production/20261219-1221.session.log --author ravi
+12:23:50 step 10 EXIT 34 jobcommit TLDR-P1221
+12:24:16 step 11 RUN fix lens stale-as-of head; jobcommit TLDR-P1221 retry
+12:24:16 step 11 EXIT 0 jobcommit retry
