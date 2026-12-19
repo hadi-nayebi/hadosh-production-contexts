@@ -8422,3 +8422,5 @@
 {"ev": "add", "id": "A-1316", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint standards_ids from the pinned standards file whole groups: REG30 pair minted T1-T4 V1-V37 while pinned STANDARDS.draft.json 02ed877b and lane_wake injection carry visual to V45, so the pack standards line binds a stale subset and V38-V45 never reach the drafter", "evidence": "Context 0819 PDF-SEG-CONTEXT-U11S1-ravi-REG30 standards_ids ends V37; pinned standards blob visual ids run V1-V45; REG28 pack standards to V45, REG29 to V44; check1 binds minted set so worker cannot widen it", "concept": "C068", "ts": "2026-12-19T13:23:08Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T13:23:17Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T13:23:17Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T13:25:03Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T13:25:03Z"}

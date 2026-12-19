@@ -1,0 +1,18 @@
+session_id: prod-worker-20261219-0822
+08:22:38 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md + tail Production lane dir
+08:22:38 step 1 EXIT 0 type + lane_wake + asks present; latest 0819 wakeup
+08:22:59 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+08:22:59 step 2 EXIT 0 seen; open 196 lines REPEATED; lens next communication
+08:23:10 step 3 RUN read OPS-LANE-WAKEUP.md v15 + 0819 wakeup/resp + plans AGENTS files
+08:23:10 step 3 EXIT 0 prior picked none caught up, resp-debt 5, A-949/A-163 open
+08:23:20 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:23:24 step 4 EXIT 0 FETCH_HEAD b2f8f51ef0 batch 08:22:43
+08:23:35 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0822 --side ravi --run-kind production --claim
+08:23:39 step 5 EXIT 3 NONE claimable; ESCALATION resp-debt debt=5 oldest 20261218-0110; Review instead PDF-SEG-CONTEXT-U14S3-noema-REG29
+08:23:50 step 6 RUN grep lifecycle/claimed_by/run_kind PDF-SEG-CONTEXT-U14S3-noema-REG29.md
+08:23:50 step 6 EXIT 0 IN_REVIEW claimed_by Forward-0812 side noema run_kind test
+08:24:05 step 7 RUN python3 census plans/job_instances/*.md front matter
+08:24:05 step 7 EXIT 0 production DONE267 HELD37 REJECTED5 INVALIDATED11 CANCELLED5 claimable0; reviews REG17/REG29x2 IN_REVIEW REG30x2 SUBMITTED
+08:24:22 step 8 RUN grep held_on sample HELD production
+08:24:22 step 8 EXIT 0 C173 calibration hold vs approved U1-U5
+DECIDE picked none caught up, not mint fault; cross-review REG29 noema owed to PART B, wake not idle
