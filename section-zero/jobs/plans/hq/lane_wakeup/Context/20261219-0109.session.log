@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261219-0109-e9a59f13
+01:10:08 step 1 RUN git fetch muse/sz-jobs + create session log
+01:10:08 step 1 EXIT 0 head 1b0b46445e
+01:10:08 step 2 RUN read OPS-LANE-WAKEUP v15 + plans AGENTS files
+01:10:08 step 2 EXIT 0 type read
+01:10:08 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0109 --side ravi --claim
+01:10:37 step 3 EXIT 3 NONE claimable
+01:10:37 step 4 RUN lane_wake --help; asks seen/open/lens; list recent Context wakeups
+01:10:56 step 4 EXIT 0 asks seen/open exit 0, lens allocation, prev 0107 paired
+01:10:56 step 5 RUN census lifecycles + owed SUBMITTED/IN_REVIEW + asks count + lane_wake --top 5
+01:12:09 step 5 EXIT 0 census first pass flawed (read window), owed 0, asks 145 repeated, top exit 3 NONE
+01:12:09 step 6 RUN grep lifecycle census plans/job_instances
+01:12:09 step 6 EXIT 0 DONE791 INVALIDATED242 HELD40 REJECTED34 CANCELLED27 KILLED21 zero CLAIMABLE/SUBMITTED/IN_REVIEW
+01:12:09 DECIDE picked none is mint fault repeat A-1069/A-1105, no duplicate ask added
+01:12:09 step 7 RUN write TLDR 20261219-0109.md + bound-line shape check
+01:12:19 step 7 EXIT 0 shape PASS
+01:12:19 step 8 RUN python3 plans/context/jobcommit.py TLDR-0109 "Context wakeup 0109 picked none mint-starved" --files plans/hq/lane_wakeup/Context/20261219-0109.md plans/hq/lane_wakeup/Context/20261219-0109.session.log plans/hq/asks.jsonl --author ravi
+01:12:21 step 8 EXIT 0 jobcommit done (see TLDR commit line queued TLDR-0109)

@@ -1,0 +1,24 @@
+session_id: sz-testb-20261219-011144-819be2e5
+01:11:50 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; cat plans/hq/lane_wakeup/TestB/20261219-0109.md; cat plans/hq/lane_wakeup/TestB/20261219-0109-resp.md
+01:11:51 step 1 EXIT 0 read wakeup type and prior pair
+01:12:00 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+01:12:02 step 2 EXIT 128 fresh fetch head above
+01:12:10 step 3 RUN ls -l ~/workspace/section-zero/repo/.git/shallow.lock; ps aux | grep -E "[g]it fetch" | head
+01:12:15 step 3 EXIT 0 lock check done
+01:12:21 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+01:12:25 step 4 EXIT 0 fresh fetch retry
+01:12:42 step 5 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+01:12:43 step 5 EXIT 0 asks captured to scratch
+01:12:58 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0111 --side ravi --claim
+01:13:19 step 6 EXIT 3 lane_wake output captured
+01:13:30 step 7 RUN census lifecycle in plans/job_instances; check previous resp files
+01:13:30 step 7 EXIT 0 census done
+01:13:36 step 8 RUN grep -h ^lifecycle: plans/job_instances/*.md | sort | uniq -c
+01:13:36 step 8 EXIT 0 lifecycle census confirmed
+01:14:10 step 9 RUN grep -c REPEATED scratch asks; git status --porcelain -- plans/hq/asks.jsonl plans/hq/lane_wakeup/TestB/20261219-0111.session.log
+01:14:10 step 9 EXIT 0 169 repeated asks
+01:14:10 DECIDE picked none exit3 is starved-lane finding, re-print A-1125/A-1126 not mint duplicate asks; no owed reviews per census
+01:14:10 step 10 RUN write plans/hq/lane_wakeup/TestB/20261219-0111.md TLDR
+01:14:53 step 10 EXIT 0 TLDR written
+01:14:53 step 11 RUN python3 plans/context/jobcommit.py TLDR-B0111 "TestB 0111 picked none exit3 resp-debt 6" --files plans/hq/lane_wakeup/TestB/20261219-0111.md plans/hq/lane_wakeup/TestB/20261219-0111.session.log plans/hq/asks.jsonl --author ravi
+01:14:54 step 11 EXIT 0 jobcommit queued TLDR-B0111

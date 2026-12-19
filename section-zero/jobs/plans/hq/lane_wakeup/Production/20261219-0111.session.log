@@ -1,0 +1,18 @@
+session_id: prod-worker-20261219-0111-a1
+01:11:51 step 1 RUN cd ~/workspace/section-zero/polish && sed OPS-LANE-WAKEUP.md (fresh type read) + ls previous Production wakes + cat 20261219-0108.md/-resp.md
+01:11:51 step 1 EXIT 0 type v15 read; previous 0108 picked none caught up, resp exit: none
+01:11:59 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%H %s" FETCH_HEAD
+01:12:03 step 2 EXIT 0 fresh head read above
+01:12:11 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr | tail -5; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+01:12:11 step 3 EXIT 0 asks seen/open/lens recorded in scratch/prod-0111-asks-open.txt
+01:12:20 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0111 --side ravi --run-kind production --claim
+01:12:35 step 4 EXIT 3 lane_wake output in scratch/prod-0111-lane_wake.txt
+01:12:47 step 5 RUN python3 raw front-matter census of run_kind production instances + ls unit dirs U6/U7/U8 + STATUS.json
+01:12:48 step 5 EXIT 0 census + unit state above
+01:12:58 step 6 RUN ls resp-debt stamps 20261218-0110/0223/0446 + grep exit 0108-resp + grep A-949/A-707/A-1007 asks-open
+01:12:58 step 6 EXIT 0 resp-debt 3 confirmed, 0108 resp exit none no lesson/diagnosis, asks still open
+01:12:58 DECIDE picked none caught up (HELD all C173 calibration, 0 open production, no reviews offered); no new MINT ask; existing A-949/A-707/A-1007 not reworded
+01:13:44 step 7 RUN write plans/hq/lane_wakeup/Production/20261219-0111.md
+01:13:44 step 7 EXIT 0 TLDR written, session RUN corrected to 8
+01:13:44 step 8 RUN python3 plans/context/jobcommit.py TLDR-P0111 "Production wakeup 0111 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-0111.md plans/hq/lane_wakeup/Production/20261219-0111.session.log plans/hq/asks.jsonl --author ravi
+01:13:57 step 8 EXIT 0 jobcommit result above (queued vs landed as printed)
