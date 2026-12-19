@@ -1,0 +1,14 @@
+session_id: prod-worker-20261219-0653-7a91
+06:53:24 step 1 RUN ls plans/hq/lane_wakeup/Production (previous wake) + read OPS-LANE-WAKEUP v15
+06:53:30 step 1 EXIT 0 previous 0650 picked none caught up, resp exit none
+06:53:37 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+06:53:37 step 2 EXIT 0 FETCH_HEAD fd7ae38bd8
+06:53:40 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+06:53:40 step 3 EXIT 0 195 open REPEATED, lens allocation
+06:53:44 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0653 --side ravi --run-kind production --claim
+06:53:52 step 4 EXIT 4 NONE claimable, skipped noema test REG26/REG15, resp-debt 5 oldest 20261218-0110
+06:53:55 step 5 RUN production census + SUBMITTED/IN_REVIEW/CLAIMED scan plans/job_instances
+06:53:55 step 5 EXIT 0 production DONE267 HELD37 REJECTED5 INVALIDATED11 CANCELLED5 total325, CLAIMED 0, SUBMITTED test noema 2, IN_REVIEW ravi REG15 1
+06:54:00 step 6 RUN grep lifecycle skipped/IN_REVIEW instances + exit:none resp count
+06:54:00 step 6 EXIT 0 REG26 CLAIMABLE (no longer CLAIMED past kill), exit:none 125/128 resps today
+DECIDE caught up, no new MINT ask; capacity to graduation/direct PDF under A-1007
