@@ -6542,3 +6542,13 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T00:43:35Z"}
 {"ev": "add", "id": "A-1037", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Delete+remint flawed redo PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R with own target_files/plate/image/provenance, skill pin and non-null claim/clock fields; critique pass1 flagged, do not hand-repair", "evidence": "TestB 1936 mint_critique audit C17/C65 targets foreign REG13, C43 null holder/clock, C51/C65 skill pin dropped; critique flagged ENG-critique-19421219", "concept": "C112", "ts": "2026-12-19T00:43:35Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T00:43:41Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-19T00:44:17Z"}
+{"ev": "add", "id": "A-1038", "job": "sz-prod-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "kill or reactivate PDF-PANEL-IMAGE-U6S1P2-noema-REG14: CLAIMED Forward-1912 past kill_at 2026-12-19T00:42:58Z, owner side kills its own (r-1294), kill-scan undecided on ravi scanner", "evidence": "Production 1941 lane_wake exit3 NONE claimable; kill-scan undecided PDF-PANEL-IMAGE-U6S1P2-noema-REG14 side=noema scanner side=ravi past kill_at 2026-12-19T00:42:58+00:00; instance CLAIMED Forward-1912 claimed 2026-12-19T00:22:58Z", "concept": "C314", "ts": "2026-12-19T00:46:04Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T00:46:59Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-19T00:47:04Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T00:47:27Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T00:47:34Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "truth", "ts": "2026-12-19T00:47:43Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T00:48:26Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T00:48:31Z"}
+{"ev": "add", "id": "A-1039", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main share Hadi 19:37/19:44 Unit6 + answer n-3016/n-3017 + cite post-delivery r-note LIAISON19:21 MANIFESTO19:29; REG13-noema REJECTED vs r-2320 PASS", "evidence": "share_hadi UNSHARED 7d91557e,4ad1f8e8; r-2318..r-2320 sent unnamed in chat; n-3016 side stamp, n-3017 REG14 verified; REG13-noema REJECTED TestB19:38, REG14-noema CLAIMED past kill19:42", "concept": "C266", "ts": "2026-12-19T00:48:32Z"}

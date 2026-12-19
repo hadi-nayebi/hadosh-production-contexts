@@ -1,0 +1,18 @@
+session_id: testb-worker-20261218-1936-21514
+19:37:18 step 1 RUN git fetch + read OPS-LANE-WAKEUP + check 1930 TLDR
+19:37:42 step 1 EXIT 0 fetched, type read
+19:37:54 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1936 --side ravi --claim
+19:41:08 step 2 EXIT 5 picker output in scratch
+19:41:32 step 3 RUN mint_critique audit REG13-R + read instance
+19:41:40 step 3 EXIT 0 audit done
+19:42:01 step 4 RUN grep instance fills + jobs.py critique flagged
+19:42:22 step 4 EXIT 0 critique flagged recorded
+19:42:22 DECIDE flagged not clean: audit C17/C43/C51/C65 are mint faults, no hand-edit
+19:42:37 step 5 RUN asks seen/open/lens + grep prior CRITIQUE TLDR shape
+19:42:44 step 5 EXIT 0 asks+lens read
+19:43:32 step 6 RUN asks.py add flawed redo REG13-R
+19:43:36 step 6 EXIT 0 ask added
+19:43:58 step 7 RUN write TLDR 20261218-1936.md
+19:43:59 step 7 EXIT 0 TLDR written
+19:44:10 step 8 RUN jobcommit TLDR-B1936
+19:44:19 step 8 EXIT 0 queued TLDR-B1936

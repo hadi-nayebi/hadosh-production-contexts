@@ -1,0 +1,111 @@
+[
+ {
+  "job_id": "TLDR-1931",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1930-resp.md",
+   "hq/lane_wakeup/TestB/20261218-1930-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1930 blocked",
+  "enqueued_at": 1797640766.826994
+ },
+ {
+  "job_id": "TLDR-P1934",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261218-1934.md",
+   "hq/lane_wakeup/Production/20261218-1934.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1934 wakeup critique flagged",
+  "enqueued_at": 1797640796.726505
+ },
+ {
+  "job_id": "TLDR-1932",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1932.md",
+   "hq/lane_wakeup/Context/20261218-1932.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1932 fallback review REG13 5/5 recommend yes",
+  "enqueued_at": 1797640863.0004694
+ },
+ {
+  "job_id": "TLDR-1932b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-1932-resp.md",
+   "hq/lane_wakeup/Context/20261218-1932-resp.session.log",
+   "hq/lane_wakeup/Context/20261218-1932.md",
+   "hq/lane_wakeup/Context/20261218-1932.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1932 resp blocked",
+  "enqueued_at": 1797641016.2929797
+ },
+ {
+  "job_id": "TLDR-B1936",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-1936.md",
+   "hq/lane_wakeup/TestB/20261218-1936.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1936 critique REG13-R flagged",
+  "enqueued_at": 1797641059.5987587
+ },
+ {
+  "job_id": "SWEEP-1948",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-1934-resp.md",
+   "hq/team_ravi/context-20261218-1942__context__1942.md",
+   "hq/team_ravi/production-20261218-1941__production__1941.md"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
