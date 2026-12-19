@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-0950",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0950-resp.md",
+   "hq/lane_wakeup/Context/20261219-0950-resp.session.log",
+   "hq/team_ravi/context-20261219-0952__context__0952.md"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0950 accept/pass picked none",
+  "enqueued_at": 1797692034.6356452
+ },
+ {
+  "job_id": "SYNC-MERGE-0954",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/75989.md",
+   "jobs/ctx/76083.md",
+   "jobs/ctx/76130.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0955",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0950-resp.md",
+   "hq/team_ravi/production-20261219-0952__production__0952.md",
+   "hq/team_ravi/testb-20261219-0951__testb__0951.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

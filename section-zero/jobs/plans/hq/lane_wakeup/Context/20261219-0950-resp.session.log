@@ -1,0 +1,15 @@
+session_id: ctx-20261219-0950-agent
+09:52:36 step 1 RUN verify TLDR vs fresh git + census + worker session log
+09:52:38 step 1 EXIT 0 verified picked none ravi REG35 DONE noema SUBMITTED, TLDR queued not yet landed
+09:52:46 step 2 RUN team_post end-of-run --from Context --to main --re 20261219-0950
+09:52:46 step 2 EXIT 0 hq/team_ravi/context-20261219-0952__context__0952.md 
+09:52:55 step 3 RUN hq_append ctx-0950-resp + tts voice note
+09:53:23 step 4 RUN python3 plans/core/jobs/lane_pair_check.py 0950 pair
+09:53:23 step 4 RUN python3 plans/core/jobs/lesson_exit_check.py 0950 pair
+09:53:23 step 4 RUN python3 plans/core/jobs/side_review.py check 0950 pair
+09:53:31 step 3 EXIT 0 hq ctx-0950-resp, tts exit 0 voice_once 0
+09:53:41 step 4 EXIT 0 lane_pair/lesson/side_review PASS
+09:53:41 step 5 RUN python3 plans/core/jobs/resp_bind_check.py plans/hq/lane_wakeup/Context/20261219-0950.md plans/hq/lane_wakeup/Context/20261219-0950-resp.md
+09:53:42 step 5 EXIT 0 resp_bind
+09:53:48 step 6 RUN jobcommit TLDR-0950 resp seal --files resp resp-log team_post HQ.json asks.jsonl
+09:53:54 step 6 EXIT 0 resp queued TLDR-0950
