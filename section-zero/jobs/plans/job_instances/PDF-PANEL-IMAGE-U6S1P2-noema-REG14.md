@@ -127,7 +127,7 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P2-noema-REG14
 type_version: 13
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION/quality round REG14 (graduated PDF-PANEL-IMAGE re-tested at current type v13; run_kind test, no star, accept_output false). Input: unit-06 S1 P2 brief + prompt from DONE PDF-SEG-DRAFT-U6S1-ravi-PROD,
   identical both sides, different real input from REG13 P1. Aspect: one generated plate, no lettering (V45 max 0 glyph rows), no seam/inset collage (V40/V42), dark-void COMPUTER SPACE style: same workshop
@@ -250,6 +250,7 @@ history:
 - 2026-12-19T01:09:55+00:00 CLAIMABLE->CLAIMED by Forward-2006
 - 2026-12-19T01:11:29+00:00 CLAIMED->RUNNING
 - 2026-12-19T01:11:29+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U6S1P2-noema-REG14/P2.png
+- 2026-12-19T01:30:48+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall2023
 killed_count: 1
 attempt_history:
 - id: PDF-PANEL-IMAGE-U6S1P2-noema-REG14
@@ -271,6 +272,16 @@ style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: d89232af213d048e3e986e7cc6d03222d84768fa
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-U6S1P2-noema-REG14/P2.png
+side_review:
+  by: noema-antistall2023
+  verdict: 'yes'
+  evidence: 'own-side non-maker (maker Forward-2006): run-checks --live 5/5 exit 0 CHECKS GREEN at 0b598d0c, plate=image sha256 fd7d9ef3 = provenance, viewed plate three plain unlabelled axes one origin
+    dark-void COMPUTER SPACE houseboat+cutter marker no lettering/grid/dotted/inset; D41 pass no look score'
+  at: '2026-12-19T01:30:48+00:00'
+side_reviews:
+- by: noema-antistall2023
+  verdict: 'yes'
+  at: '2026-12-19T01:30:48+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

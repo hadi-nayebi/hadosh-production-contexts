@@ -1,0 +1,8 @@
+session_id: learning-2017-worker-59bbe81a
+RUN sync.py exit 0 quota 4651/5000 head 59bbe81aff93f46f679f0c2dfd5b19b516fd167d compare ahead 11 changed 111
+RUN contracts OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml v1 Learning=condenser
+RUN audit.py exit 0 unclosed 21 resps_window 11 learning 0 condenser 0 resp_gate 4/4 pipeline_gate 3/3
+DECIDE picked none: no condenser instance in listing; bounded audit instead, never mint
+DECIDE batcher rule: WAKEUP pair queued locally TLDR-2017, no direct push (not claim/seal/review/resp)
+DECIDE findings carry resp-debt escalation + stale-pipeline gate; actions name owners
+SKIP lane_wake --claim full-tree: no repo clone, targeted sync only per PICKUP FIX; picker inputs show condenser 0

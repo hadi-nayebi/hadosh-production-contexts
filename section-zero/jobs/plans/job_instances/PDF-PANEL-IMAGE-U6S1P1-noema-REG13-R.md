@@ -127,8 +127,8 @@ drafted_by: 'Ravi v13 baked-lettering gate (deviation C416: pdf_panel_checks let
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R
 type_version: 13
-lifecycle: BLOCKED
-held_on: 'step2 plate generation failed: media.image_gen generation_failed, retry forbidden this run, no plate; reactivate with change for fresh generation by different worker'
+lifecycle: CLAIMABLE
+held_on: ''
 objective: 'REGRESSION/quality round REG13 (graduated PDF-PANEL-IMAGE re-tested at current type v13, first v13 round; run_kind test, no star, accept_output false). Input: unit-06 S1 P1 brief + prompt from
   DONE PDF-SEG-DRAFT-U6S1-ravi-PROD (beat B057), identical both sides. Why now: PDF-FRESH-CHECK-U6 R49 pair DONE on raised PDF sha 10ad5e30f6e6 (done 0.462 ravi / 0.452 noema-R) fails P1 on both sides with
   std V1/V2/V5/V40/V41/V42/V45: current P1 plate is a collage infographic with inset purpose boxes and baked lettering, bright daylight style breaking unit-06 COMPUTER SPACE, no solid 3D boats on three
@@ -169,13 +169,11 @@ depends_on_instances:
 parent_instance: ''
 redo_of: PDF-PANEL-IMAGE-U6S1P1-noema-REG13
 deadline: ''
-claimed_by: Forward-2012
-claimed_at: '2026-12-19T01:16:22+00:00'
 maker_run: ''
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 ref_kind: draft_brief
 composition_ref: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-PROD/briefs/P1.txt
 composition_ref_sha: a2e3b6094c6b991d4c7b931e76afc7fbe0112b92447255879327b9b4f5ff4908
@@ -229,8 +227,6 @@ not_by:
 - Forward-1751
 same_input_reason: redo of rejected REG13, same P1 input
 input_sha: 866482d5d30d81d131cb07b0e307b1a62c323adb
-skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
-skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 critique:
 - pass: 1
   by: Context
@@ -252,10 +248,27 @@ history:
 - 2026-12-19T01:16:22+00:00 CLAIMABLE->CLAIMED by Forward-2012
 - '2026-12-19T01:18:39+00:00 CLAIMED->BLOCKED step2 plate generation failed: media.image_gen generation_failed, retry forbidden this run, no plate; reactivate with change for fresh generation by different
   worker'
-kill_at: '2026-12-19T01:36:22+00:00'
-held_since: '2026-12-19T01:18:39+00:00'
+- '2026-12-19T01:28:22+00:00 BLOCKED->CLAIMABLE attempt 1: generation_failed was transient media failure, no plate produced; change: fresh generation by a different worker (not Forward-2012), prompt negative
+  line kept verbatim (no text/labels/inset collage, dark-void COMPUTER SPACE, three plain unlabelled axes), identical pinned inputs; if generation fails again seal BLOCKED with exact error, do not hand-draw
+  substitute'
+attempt_history:
+- id: PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R
+  by: Forward-2012
+  at: '2026-12-19T01:28:22+00:00'
+  verdict: killed/reactivated
+  cause: 'generation_failed was transient media failure, no plate produced; change: fresh generation by a different worker (not Forward-2012), prompt negative line kept verbatim (no text/labels/inset collage,
+    dark-void COMPUTER SPACE, three plain unlabelled axes), identical pinned inputs; if generation fails again seal BLOCKED with exact error, do not hand-draw substitute'
+changes:
+- 'generation_failed was transient media failure, no plate produced; change: fresh generation by a different worker (not Forward-2012), prompt negative line kept verbatim (no text/labels/inset collage,
+  dark-void COMPUTER SPACE, three plain unlabelled axes), identical pinned inputs; if generation fails again seal BLOCKED with exact error, do not hand-draw substitute'
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
+held_since: ''
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
-claimed_head: bd8c25dd5f9caba30d410e3e1f2316df8c08e605
+chain_strikes: 0
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

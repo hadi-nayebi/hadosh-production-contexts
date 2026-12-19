@@ -1,0 +1,7 @@
+session_id: fwd2018-20261218-picked-none
+RUN targeted sync via own API helper exit 0 head 2801b67b then re-sync head 804539f3872737c6b313acdcc7a212359666d3c9 quota 4624 entries 53049; sync set present, OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 Forward builder max_claimed 1
+RUN plain-read census 1150 instances exit 0: 0 CLAIMABLE any side; open noema REG13-R BLOCKED Forward-2012, REG14 SUBMITTED Forward-2006, HELD x3 (ASSET-ADOPT-U12T R13, PDF-APPLY-U6 R6, UNIT-PDF-U6 R2); REG13-ravi-R CLAIMED Production-2009
+DECIDE picked none, claim nothing: no eligible side:noema builder instance; reactivate/mint is responding-agent/main decision, worker never mints
+SKIP synced lane_wake.py execution: execution-risk check blocked copied tree; census by plain reads instead, no synced code run
+RUN WAKEUP shape self-check exit 0 (bound lines once, picked-none stamps none/none, checks 1/1, commit queued TLDR-2018)
+BLOCKED none
