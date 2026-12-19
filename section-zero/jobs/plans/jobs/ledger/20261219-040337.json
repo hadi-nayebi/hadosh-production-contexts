@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "TLDR-B0400r",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/TestB/20261219-0400-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0400-resp.session.log",
+   "hq/team_ravi/testb-20261219-0401__testb__0401.md",
+   "jobs/ctx/TLDR-B0400r.md"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0400 resp accept picked none A-1196",
+  "enqueued_at": 1797670951.03684
+ },
+ {
+  "job_id": "SWEEP-0403",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0359-resp.md",
+   "hq/team_ravi/production-20261219-0400__production__0400.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
