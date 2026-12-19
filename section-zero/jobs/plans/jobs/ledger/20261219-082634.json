@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "ENG-review-13252411",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U14S3-noema-REG29.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-SEG-CONTEXT-U14S3-noema-REG29",
+  "enqueued_at": 1797686725.4053025
+ },
+ {
+  "job_id": "TLDR-0824",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0823-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0823-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0823 blocked",
+  "enqueued_at": 1797686731.984356
+ }
+]
