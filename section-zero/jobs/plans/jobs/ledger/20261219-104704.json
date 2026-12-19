@@ -1,0 +1,21 @@
+[
+ {
+  "job_id": "TLDR-1038",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/Context/20261219-1038-resp.md",
+   "hq/lane_wakeup/Context/20261219-1038-resp.session.log",
+   "hq/team_ravi/context-20261219-1044__context__1044.md"
+  ],
+  "deletes": [],
+  "lines_added": 66,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 1038 lane response blocked escalated critique duplicate",
+  "enqueued_at": 1797695114.6303127
+ }
+]
