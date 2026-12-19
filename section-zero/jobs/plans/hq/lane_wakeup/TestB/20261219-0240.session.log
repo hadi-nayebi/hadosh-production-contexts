@@ -1,0 +1,22 @@
+session_id: testb-worker-20261219-024100-574f1907
+02:41:05 step 1 RUN git fetch + read OPS-LANE-WAKEUP + latest TLDR
+02:41:21 step 1 EXIT 0 fetch ok, OPS-LANE-WAKEUP v15 read, prev 0237 picked none resp present
+02:41:21 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+02:41:28 step 2 EXIT 0 seen ok, 186 open asks, oldest A-37 737 runs, lens allocation
+02:41:28 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0240 --side ravi --claim
+02:41:42 step 3 EXIT 3 NONE claimable, resp-debt 6 oldest 20261218-1603, running/blocked own none
+02:41:42 step 4 RUN demand_stat + fresh head + owed review counts
+02:41:48 step 4 EXIT 128 FETCH_HEAD rev-parse race, retry fetch+demand_stat
+02:41:48 step 5 RUN git fetch + demand_stat.py
+02:42:04 step 5 EXIT 0 demand ff6fc11eea 226/100 minted, 0 ready/0 running/0 waiting review both, stars 55 grad 9/101
+02:42:09 step 6 RUN asks.py add MINT picked-none 0240
+02:42:33 step 6 EXIT 0 ask A-1162 added
+02:42:33 DECIDE picked none is mint fault, no owed reviews (0 waiting review both sides), route via actions+ask A-1162
+02:42:33 step 7 RUN write TLDR 20261219-0240.md
+02:42:33 step 7 EXIT 0 TLDR written
+02:42:33 step 8 RUN tldr_flaw_check / bound-line check on TLDR
+02:42:45 step 8 EXIT 1 tldr_flaw_check is for flaw files not wakeup TLDR, not applicable
+02:42:45 step 9 RUN bound-line check picked-none TLDR shape
+02:42:50 step 9 EXIT 0 bound_check PASS
+02:42:50 step 10 RUN python3 plans/context/jobcommit.py TLDR-B0240 picked-none --files TLDR session-log asks.jsonl --author ravi
+02:42:53 step 10 EXIT 0 jobcommit queued TLDR-B0240
