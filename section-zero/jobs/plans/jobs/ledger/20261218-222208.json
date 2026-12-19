@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "LIAISON-2213",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261218-2218__liaison__2218.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 22:13 n-3041 brief A-1077",
+  "enqueued_at": 1797650337.0318599
+ },
+ {
+  "job_id": "SWEEP-2222",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-2215-resp.md",
+   "hq/lane_wakeup/Production/20261218-2214.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
