@@ -1586,10 +1586,10 @@
    "source": "Hadi 21:53",
    "where": "instance front matter",
    "status": "PARTIAL",
-   "evidence": "GAPS-1236 2026-12-18: planted write() type_version=banana/1.5/True/0/-2 all landed pre-gate (jobs.py write); census 1121 pin on 1121 (1116 int + 5 adopted digit-string); gate added, selftest 720/720, landing queued not yet verified in fresh git; rechecked 2026-12-18 16:36 fresh git 84f6226260, glossary_link REG18/R28-R kills (already PARTIAL/DESCRIBED), no landed gate closing it sampled, stays PARTIAL; rechecked 2026-12-18 19:36 fresh git 07bef79fb0, glossary_link no failures since 23:36Z, no landed gate closing it sampled, stays PARTIAL",
+   "evidence": "GAPS-2236 row56: source-pin mark garbage landed at write() pre-fix (census 1130, planted 10); write() gate + selftest 866/866, landing unverified",
    "aliases": "",
    "id": "C120",
-   "last_checked": "2026-12-18T19:46"
+   "last_checked": "2026-12-18T22:46"
   },
   {
    "term": "Graduated-version gate",

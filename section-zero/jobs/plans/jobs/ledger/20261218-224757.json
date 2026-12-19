@@ -1,0 +1,76 @@
+[
+ {
+  "job_id": "TLDR-2243",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-2243.md",
+   "hq/lane_wakeup/Context/20261218-2243.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup picked none",
+  "enqueued_at": 1797651995.5286503
+ },
+ {
+  "job_id": "GAPS-2236b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2365.lock",
+   "hq/inbox_ravi/r-2365.md",
+   "plan/GLOSSARY.md",
+   "plan/LIFECYCLE_GAPS.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C120/C110 source-pin mark row56 note r-2365 gate local selftest866",
+  "enqueued_at": 1797652041.5469277
+ },
+ {
+  "job_id": "TLDR-2240",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-2240-resp.md",
+   "hq/lane_wakeup/Context/20261218-2240-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2240",
+  "enqueued_at": 1797652044.5288625
+ },
+ {
+  "job_id": "SWEEP-2247",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-2241-resp.md",
+   "hq/team_ravi/context-20261218-2244__context__2244.md",
+   "hq/team_ravi/production-20261218-2245__production__2245.md",
+   "hq/team_ravi/testb-20261218-2245__testb__2245.md"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

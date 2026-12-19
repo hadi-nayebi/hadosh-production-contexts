@@ -6863,3 +6863,8 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T03:45:43Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-19T03:45:43Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-19T03:45:53Z"}
+{"ev": "add", "id": "A-1090", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main share Hadi 22:34/22:41 + answer n-3043/n-3044 by name + cite post-delivery r-note for DEVIATION 22:29 (r-2362 pre-delivery)", "evidence": "share_hadi UNSHARED 04e7255e,5cb66739; r-2363/r-2364 share 22:38/22:40 only; no r-236x names n-3043/n-3044; demand226 ready0/0 review0/0 stars55 queue2", "concept": "C266", "ts": "2026-12-19T03:46:26Z"}
+{"ev": "add", "id": "A-1091", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side writer stamps source outside list of {path[,sha]}/legacy strings; write() now refuses garbage (GAPS-2236 row56)", "evidence": "census 1130/5659 clean by convention; planted 10 refuse; jobs 866/866", "concept": "C120", "ts": "2026-12-19T03:47:03Z"}
+{"ev": "add", "id": "A-1092", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-2236 source-pin gate if jobcommit queues/refuses singleton", "evidence": "row56; gate in local tree; GAPS-2136 verified fresh git 17986c7fc1", "concept": "C120", "ts": "2026-12-19T03:47:03Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T03:47:55Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T03:47:56Z"}
