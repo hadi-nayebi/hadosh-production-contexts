@@ -1,0 +1,83 @@
+[
+ {
+  "job_id": "TLDR-0441",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0441-resp.md",
+   "hq/lane_wakeup/Context/20261219-0441-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0441.md",
+   "hq/lane_wakeup/Context/20261219-0441.session.log",
+   "hq/lane_wakeup/TestB/20261219-0440-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0440-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 78,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context 0441 wakeup picked none exit4",
+   "report/done: Context lane response 0441"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0440 accept",
+  "enqueued_at": 1797673333.1618612
+ },
+ {
+  "job_id": "TLDR-B0440",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0440.md",
+   "hq/lane_wakeup/TestB/20261219-0440.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB wakeup 0440 picked none exit4 starved"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0440 picked none exit4 starved",
+  "enqueued_at": 1797673335.5178242
+ },
+ {
+  "job_id": "TLDR-P0441",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261219-0441.md",
+   "hq/lane_wakeup/Production/20261219-0441.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0441 wakeup picked none caught up",
+  "enqueued_at": 1797673347.469137
+ },
+ {
+  "job_id": "SWEEP-0442",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0438-resp.md",
+   "hq/lane_wakeup/Production/20261219-0438-resp.md",
+   "hq/team_ravi/context-20261219-0440__context__0440.md",
+   "hq/team_ravi/production-20261219-0440__production__0440.md"
+  ],
+  "deletes": [],
+  "lines_added": 60,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
