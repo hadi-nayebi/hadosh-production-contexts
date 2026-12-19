@@ -1,0 +1,11 @@
+session_id: prod-20261219-0010-f80bc9d5
+00:10:23 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v15; asks seen/open/lens
+00:10:23 step 1 EXIT 0 fresh head 2e95b1756d; lens truth; open asks huge repeated list saved in tool output
+00:10:30 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0010 --side ravi --run-kind production --claim
+00:10:39 step 2 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Production debt=3 oldest 20261218-0110: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps NONE claimable. 
+00:11:02 step 3 RUN asks open count; PDF STATUS U6-U8; submitted production scan
+00:11:02 step 3 EXIT 0 asks+status scanned
+00:11:28 step 4 RUN write TLDR plans/hq/lane_wakeup/Production/20261219-0010.md
+00:11:28 DECIDE picked none exit3, no submitted/review offered, caught up not mint fault, no new ask (A-949/A-707/A-1007 already open)
+00:11:28 step 4 EXIT 0 TLDR written
+00:11:34 step 5 RUN python3 plans/context/jobcommit.py TLDR-P0010 Production wakeup 0010 picked none caught up --files plans/hq/lane_wakeup/Production/20261219-0010.md plans/hq/lane_wakeup/Production/20261219-0010.session.log --author ravi
