@@ -1,0 +1,17 @@
+session_id: 6a08e5f2-5925-4308-a3e0-1bf13b0e4bbd
+07:53:34 step 1 RUN cat OPS-LANE-WAKEUP.md; cat 20261219-0750.md/-resp.md; asks seen/open
+07:53:34 step 1 EXIT 0 v15 read; 0750 cross-review REG13; asks open many REPEATED
+07:53:43 step 2 RUN git fetch muse/sz-jobs in repo
+07:53:43 step 2 EXIT 0 FETCH_HEAD 5811054b8d 07:53:22 antistall0748
+07:53:43 step 3 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next; asks open count
+07:53:49 step 3 EXIT 0 lens allocation; open 162 all REPEATED oldest A-53
+07:53:49 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0753 --side ravi --claim
+07:54:01 step 4 EXIT 4 NONE claimable SKIPPED 1 noema REG17 side mismatch
+07:54:01 step 5 RUN census lifecycles in plans/job_instances; check REG13/REG17/REG15-R
+07:54:26 step 5 EXIT 0 census CLAIMED noema REG15-R, CLAIMABLE noema REG17, PENDING ravi REG17; no SUBMITTED/IN_REVIEW owed
+07:54:26 step 6 RUN cat 0750-resp; grep lifecycle REG13/REG17/REG15-R
+07:54:26 step 6 EXIT 0 REG13 DONE; REG15-R CLAIMED Forward-0748; A-1279/A-1288 still REPEATED
+07:54:26 DECIDE picked-none exit4; reprint A-1279/A-1288, no new ask (repeated never reworded)
+07:54:26 step 7 RUN write plans/hq/lane_wakeup/Context/20261219-0753.md
+07:54:26 step 7 EXIT 0 TLDR written picked-none
+07:54:29 step 8 RUN python3 plans/context/jobcommit.py TLDR-0753 Context-0753-picked-none --files plans/hq/lane_wakeup/Context/20261219-0753.md plans/hq/lane_wakeup/Context/20261219-0753.session.log --author ravi

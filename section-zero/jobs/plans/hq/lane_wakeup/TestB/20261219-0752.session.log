@@ -1,0 +1,14 @@
+session_id: testb-20261219-0752-worker
+07:52:57 step 1 RUN git fetch + asks seen/open/lens
+07:53:06 step 1 EXIT 0 fresh head b54bad9f26, asks seen, 263 open lines, lens growth
+07:53:06 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0752 --side ravi --claim
+07:53:17 step 2 EXIT 5 CRITIQUE pass2 PDF-SEG-DRAFT-U13S4-noema-REG17, resp-debt 7
+07:53:17 step 3 RUN mint_critique audit + read round + scan lifecycles
+07:53:38 step 3 EXIT 0 audit clean, pins 4/4, deps DONE, P9P10/B103.8-9, scan CLAIMABLE0 SUBMITTED0 IN_REVIEW0 PENDING2
+DECIDE record pass2 clean per picker instruction; objective pass2-owed-by-noema wording vs minted_by noema + picker ravi eligibility is finding for agent
+07:53:38 step 4 RUN jobs.py critique PDF-SEG-DRAFT-U13S4-noema-REG17 pass2 clean
+07:53:48 step 4 EXIT 0 pass2 clean recorded, ENG-critique-07533838 queued, lifecycle PENDING
+07:53:48 step 5 RUN asks add MINT + LANE critique-wording
+07:54:09 step 5 EXIT 0 A-1297 MINT, A-1298 LANE
+07:54:09 step 6 RUN write TLDR + jobcommit TLDR-B0752
+07:54:09 step 6 EXIT 0 TLDR written, jobcommit next

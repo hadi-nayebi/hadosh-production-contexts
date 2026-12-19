@@ -1,0 +1,11 @@
+session_id: prod-worker-20261219-0753-a1
+07:53:25 step 1 RUN git fetch repo muse/sz-jobs
+07:53:28 step 1 EXIT 0 fetch done
+07:53:33 step 2 RUN read OPS-LANE-WAKEUP + asks seen/open/lens + lane_wake claim
+07:53:38 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0753 --side ravi --run-kind production --claim
+07:53:43 step 3 EXIT 4 lane_wake production claim
+07:53:50 step 4 RUN census job_instances lifecycle/run_kind/side + inbox heads + remote head
+07:53:51 step 4 EXIT 0 census done
+07:54:10 step 5 RUN write TLDR 20261219-0753.md + jobcommit TLDR-P0753
+07:54:10 DECIDE picked none exit4, production caught up, no MINT ask, capacity to graduation
+07:54:10 step 5 EXIT 0 TLDR written
