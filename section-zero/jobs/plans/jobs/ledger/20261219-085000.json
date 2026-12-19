@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "TLDR-0844",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0844-resp.md",
+   "hq/lane_wakeup/Context/20261219-0844-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0844",
+  "enqueued_at": 1797688119.513507
+ },
+ {
+  "job_id": "LIAISON-0843c",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/LIAISON-0843c.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 0843 brief n-3132/3133/3134 ask A-1328",
+  "enqueued_at": 1797688134.9489772
+ },
+ {
+  "job_id": "SYNC-MERGE-0849",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U9S2-noema-REG32.md",
+   "jobs/ctx/75989.md",
+   "jobs/ctx/76083.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 3 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0850",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-0847__testb__0847.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
