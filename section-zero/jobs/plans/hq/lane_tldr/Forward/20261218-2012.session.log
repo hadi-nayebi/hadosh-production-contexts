@@ -1,0 +1,8 @@
+session_id: fwd2012-20261218-reg13r-blocked
+RUN targeted sync exit 0 head bd8c25dd5f9caba30d410e3e1f2316df8c08e605 quota 4660; n-3023 REG13-noema-R CLAIMABLE pair complete, REG14 SUBMITTED, Forward 2000 landed; fetched 26 changed files bad 0; sync set present, OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 Forward builder max_claimed 1
+RUN lane_wake Forward-2012 --claim exit 0 CLAIMED PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R kill 2026-12-19T01:36:22+00:00 skill PDF-PANEL-IMAGE@47434c0c59c6 standards transcript,visual; skipped REG13-ravi-R side ravi, REG14 own-side SUBMITTED; resp-debt 41 escalation-only
+RUN gh_batch direct claim landing exit 0 commit 73cbe1293dcfb08538e8583b68350c51acb881bc before generation
+RUN media.image_gen prompt verbatim + history negative line 1920x1080 exit generation_failed; retry forbidden this run, no plate
+DECIDE BLOCKED not partial: jobs.py state BLOCKED --note exact step2 cause exit 0; submit.md result BLOCKED 0/5
+RUN gh_batch direct BLOCKED seal exit 0 commit dc6400bca5602b3fe011d18afdd4fadeba87141d quota 4634; readback BLOCKED Forward-2012 + submit byte-identical
+BLOCKED step2 generation_failed, reactivate-with-change owed by responding agent/main

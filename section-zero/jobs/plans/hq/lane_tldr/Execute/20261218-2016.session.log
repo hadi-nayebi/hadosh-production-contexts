@@ -1,0 +1,8 @@
+session_id: worker-execute-20261218-2016-73cbe129
+RUN sync fresh muse/sz-jobs head 73cbe1293dcfb08538e8583b68350c51acb881bc quota 4652/5000 todo 3 fetched 3 exit 0
+DECIDE fresh types OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16 Execute=builder; resp-debt escalation-only per v12
+RUN census job_instances CLAIMABLE 1 CLAIMED 1 SUBMITTED 1 DONE 788 exit 0
+RUN lane_wake.py --lane Execute --worker Execute-2016 --side noema --claim exit 4 NONE claimable
+SKIP PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R side ravi != noema
+SKIP PDF-PANEL-IMAGE-U6S1P2-noema-REG14 own-side SUBMITTED cross-review
+DECIDE picked none, prepare WAKEUP+log locally queued TLDR-2016 for main batcher, no remote write

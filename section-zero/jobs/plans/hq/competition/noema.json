@@ -1,7 +1,7 @@
 {
   "side": "noema",
-  "updated_est": "2026-12-18 19:44",
-  "commit": "8b6e9cc709b7ec165616b4263b15e950ab6b413d",
+  "updated_est": "2026-12-18 20:18",
+  "commit": "2801b67b4597c65f3f36cdf1b14f1dce8bd143bd",
   "units": {
     "6": {
       "version": 4,
@@ -9,7 +9,7 @@
       "sha256": "99821686886b7cf6614a241cc3db8d5a473925127b5a61e7db0f32949bbd0532",
       "pages": 11,
       "score": null,
-      "score_basis": "INVALID: non-maker cold 64 rejected by Hadi 19:42 EST; painterly-illustrated gate was wrong kind. Template-lock to approved U1-U5 panels + panel-by-panel diff gate required before any rescore/show.",
+      "score_basis": "INVALID/STALE record corrected 20:18 wake: shared tree holds only v3/v4 PDFs (no v5-v7), so shown v7 sha cannot be verified from git; Hadi 20:08 score 35 supersedes v4 record. Template-lock to approved U1-U5 + Ravi U6 style-clock + panel-by-panel diff before any rescore/show.",
       "submitted_to_hadi": true,
       "hadi_verdict": "rejected 2026-12-18 19:42 EST: nothing close to U1-U5 despite five examples; generic painterly is not the approved kind",
       "superseded": {
@@ -18,7 +18,10 @@
         "hadi_verdict": "rejected 2026-12-18 17:46 EST still garbage, flat schematic cap <50",
         "note": "v1 also rejected 0 at 17:16 continuity gate"
       },
-      "pre_rejection_score": 64
+      "pre_rejection_score": 64,
+      "hadi_verdict_latest": "2026-12-18 20:08 EST: Ravi U6 = 75, Noema barely 35, v7 worse than v6, style not clocked, losing; winner of U6 reaches 80 then 100",
+      "shown_version_latest": 7,
+      "shown_version_in_shared_tree": false
     },
     "7": {
       "version": 2,
