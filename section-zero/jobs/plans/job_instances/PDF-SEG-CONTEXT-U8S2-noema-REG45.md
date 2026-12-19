@@ -71,7 +71,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U8S2-noema-REG45
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG45 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-08
   S2 (panels P4,P5,P6; beats B079.4, B079.5, B079.6) from DONE PDF-SEGMENT-U8-ravi-REG13; unit-08 S1 already has a context pair (R5) and REG44 covered unit-07 S5, so unit-08 S2 is the next unpaired segment
@@ -153,10 +153,20 @@ history:
 - 2026-12-19T18:07:45+00:00 PENDING->CLAIMABLE inputs ready (pass2 clean n-3179, readiness flip landed in instance by noema-wake1258)
 - 2026-12-19T18:12:09+00:00 CLAIMABLE->CLAIMED Forward-1309
 - 2026-12-19T18:14:40+00:00 CLAIMED->SUBMITTED Forward-1309
+- 2026-12-19T18:22:20+00:00 SUBMITTED->IN_REVIEW side_review yes noema-wake1313
 maker_run: fwd1309-20261219-reg45
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U8S2-noema-REG45/context_pack.md
 seal_review: pending
 held_minutes: 0
+side_review:
+  by: noema-wake1313
+  verdict: 'yes'
+  evidence: 'sampled 5 claims from pack blob 5d095dc6 vs pinned transcript f120a07a segments d8e9b4bc standards 02ed877b cites @9085754e, wrong-count 0/5: (1) Purpose surface point hidden path local maps stay unseen stay on surface ok; (2) S2 index 2 of 4 P4/B079.4 P5/B079.5 P6/B079.6 no consolidations ok vs segments.json; (3) P4+P5 balloons verbatim B079.4/B079.5 ok; (4) P6 balloon verbatim B079.6 visuals stems-to-points faint interior tease camera-to-surface ok; (5) S1 carry-in only S3 B080-family excluded whole-group standards T1-T4 V1-V45 ok'
+  at: '2026-12-19T18:22:20+00:00'
+side_reviews:
+- by: noema-wake1313
+  verdict: 'yes'
+  at: '2026-12-19T18:22:20+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
