@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261219-1000-ab677756
+10:01:02 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 0953 pair + plans AGENTS
+10:01:30 step 1 EXIT 0 fresh 8b0eeb06ba, prev 0953 pair present
+10:01:30 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+10:01:45 step 2 EXIT 0 184 open all REPEATED oldest A-53, lens communication
+10:01:45 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1000 --side ravi --claim
+10:01:55 step 3 EXIT 3 NONE claimable for Context/ravi, running own none, blocked own none
+10:01:55 step 4 RUN census job_instances front-matter lifecycle
+10:02:00 step 4 EXIT 0 CLAIMABLE 0 SUBMITTED 0 IN_REVIEW 0 PENDING 0 CLAIMED 0 HELD 40 DONE 830
+10:02:00 DECIDE picked none legitimate: queue empty, no review/xrev/pass2 owed; existing A-1352 covers mint-ahead, no duplicate ask
+10:02:00 step 5 RUN write TLDR 20261219-1000.md picked-none shape
+10:02:14 step 5 EXIT 0 TLDR written
+10:02:14 step 6 RUN jobcommit TLDR-1000 TLDR+session log+asks.jsonl
+10:02:37 step 6 EXIT 0 queued TLDR-1000
