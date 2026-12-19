@@ -85,7 +85,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R16
 type_version: 15
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R16 OPS-LANE-WAKEUP v15 skill-injected (accept_output false): the next real wake of the named lane runs as this test instance with the owner-accepted convention skill injected; report
   judged against git. Aspect this round: second-wake continuity - the wake reads the previous wakeup report and its paired response, names any resp-debt as escalation without letting it block the pick,
@@ -167,7 +167,17 @@ history:
 - 2026-12-19T08:39:27+00:00 CLAIMABLE->CLAIMED by Execute-0337
 - 2026-12-19T08:40:04+00:00 CLAIMED->RUNNING
 - 2026-12-19T08:40:04+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R16.md
+- 2026-12-19T09:12:11+00:00 SUBMITTED->IN_REVIEW side-review yes by Execute-agent
 kill_at: '2026-12-19T08:59:27+00:00'
+side_review:
+  by: Execute-agent
+  verdict: 'yes'
+  evidence: Execute 0337 WAKEUP R16 SUBMITTED checks 2/2; r-2439 Ravi reran engine checks exit 0 pass-ready; report vs instance verified at ba132764
+  at: '2026-12-19T09:12:11+00:00'
+side_reviews:
+- by: Execute-agent
+  verdict: 'yes'
+  at: '2026-12-19T09:12:11+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions

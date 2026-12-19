@@ -1,0 +1,6 @@
+session_id: worker-execute-20261219-0410-ba132764
+RUN sync.py fresh head ba1327643965 quota 4500/5000 exit 0
+RUN compare 9a5968b2ca63...ba1327643965 +4 batches, job_instances changed: WAKEUP-ravi-R15-R, RAISE10-noema-R30(+submit), RAISE10-ravi-R30 exit 0
+DECIDE picked none: zero new noema builder claimable in compare; R30 SUBMITTED sealed per n-3083, WAKEUP R15/R16 SUBMITTED, RESPOND R17 SUBMITTED/R18 DONE reviewer Context
+SKIP lane_wake.py picker: no repo clone on this VM, picked-none from fresh-head compare + front matter
+DECIDE prepare wake+log locally only, commit queued TLDR-0410 for main batcher; no remote write, no approval card

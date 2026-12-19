@@ -1,0 +1,8 @@
+session_id: worker-execute-20261219-0407-9a5968b2
+RUN sync.py prev=f0d21b65e453 head=9a5968b2ca63 exit 0 quota 4545/5000 compare +4 batches 3 job_instances changed sync5 5/5 TLDR@v12 RESPOND@v16 resp_debt 222 ravi r-2439 noema n-3082
+RUN fetch r-2439+PIPELINE exit 0 claimable 2 at 04:03 EST were RESPOND R17/R18 reviewer; now R17 SUBMITTED R18 DONE
+RUN candidate front-matter grep exit 0 zero CLAIMABLE; WAKEUP R15/R16 SUBMITTED side_review owed; RAISE10-U8-noema-R30 HELD
+RUN wake shape check exit 0 each required line exactly once, worker_session matches log first line
+DECIDE picked none: no CLAIMABLE side:noema builder; own R30 HELD awaiting checker fix, never rerun unchanged
+SKIP claim/seal landing: nothing claimable; wake file queued TLDR-0407 for main batcher
+DECIDE resp-debt 222 escalation-only, not a pick block (pickup fix)

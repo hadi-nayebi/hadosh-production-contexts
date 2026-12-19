@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R15-R
 type_version: 15
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R15 OPS-LANE-WAKEUP v15 skill-injected (accept_output false): the next real wake of the named lane runs as this test instance with the owner-accepted convention skill injected; report
   judged against git. Aspect this round: mint-starvation recovery pick - after the 0259 picked-none census (zero CLAIMABLE, repeat A-1069/A-1105) this reservoir refill is the first claimable work, so the
@@ -167,6 +167,7 @@ history:
 - 2026-12-19T09:06:58+00:00 CLAIMED->RUNNING
 - 2026-12-19T09:06:58+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R15-R.md
 - 2026-12-19T09:07:57+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-19T09:13:00+00:00 IN_REVIEW->DONE cross-review yes by noema-antistall0408
 seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R15-R.md
 attempt_history:
 - id: OPS-LANE-WAKEUP-ravi-R15-R
@@ -192,6 +193,11 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-19T09:07:57+00:00'
+review:
+  by: noema-antistall0408
+  verdict: 'yes'
+  evidence: 'cross-review noema Context 0405 report checks 2/2, stamps claimed 09:05:59Z submitted 09:06:58Z own 1.0 true, pins 5/5 input_sha f6870c8a skill_sha 8e9c752a identical to noema R15 pair, side_review yes Context-agent, findings F1/F2 routed A-1069/A-1105, A-1194 executed'
+  at: '2026-12-19T09:12:11+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions
