@@ -1,0 +1,43 @@
+[
+ {
+  "job_id": "TLDR-2223",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261218-2223.md",
+   "hq/lane_wakeup/Context/20261218-2223.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2223 picked none exit3 mint fault resp-debt6",
+  "enqueued_at": 1797650707.7479675
+ },
+ {
+  "job_id": "SWEEP-2227",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261218-2220-resp.md",
+   "hq/team_ravi/context-20261218-2223__context__2223.md",
+   "hq/team_ravi/production-20261218-2223__production__2223.md",
+   "hq/team_ravi/testb-20261218-2223__testb__2223.md",
+   "plan/DESIGN_LOG.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/GLOSSARY.md",
+   "plan/deviation_queue.json",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 82,
+  "lines_removed": 27,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

@@ -646,10 +646,10 @@
    "source": "decided 2026-12-15 01:08",
    "where": "context/video.json",
    "status": "DESCRIBED-ONLY",
-   "evidence": "2026-12-18 20:06 round28 fresh git d89232af21 ls-tree 51200 paths: 0 video.json; A-10 REPEATED 24 runs; stays DESCRIBED-ONLY",
+   "evidence": "2026-12-18 22:24 round29 fresh git e9b65f7b93 51857 paths: 0 video.json; A-10 REPEATED 25 runs; stays DESCRIBED-ONLY",
    "aliases": "",
    "id": "C050",
-   "last_checked": "2026-12-18T20:11",
+   "last_checked": "2026-12-18T22:24",
    "last_checked_by": "ravi r-1481"
   },
   {
@@ -1200,10 +1200,10 @@
    "source": "catalog",
    "where": "context/assets/registry.json",
    "status": "PARTIAL",
-   "evidence": "2026-12-18 20:06 round28 fresh git d89232af21: registry.json entries []; Noema ASSET-ADOPT design shape owed; stays PARTIAL",
+   "evidence": "2026-12-18 22:24 round29 fresh git e9b65f7b93: registry.json entries []; ASSET-ADOPT design owner conflicts with Noema U1-U5 review assignment; stays PARTIAL",
    "aliases": "",
    "id": "C092",
-   "last_checked": "2026-12-18T20:11",
+   "last_checked": "2026-12-18T22:24",
    "last_checked_by": "ravi r-1481"
   },
   {
