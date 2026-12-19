@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U7S4-noema-REG43
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG43 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S4 (panels P7,P8,P9; beats B073, B075.1, B072) from DONE PDF-SEGMENT-U7-pool-PROD; earlier unit-07 SEG-CONTEXT pairs covered S1 (REG1), S2 (REG41) and S3 (REG42), S4 has only a pool-PROD copy, and S4
@@ -109,8 +109,8 @@ deadline: ''
 claimed_by: Forward-1254
 claimed_at: '2026-12-19T17:55:36+00:00'
 kill_at: '2026-12-19T18:15:36+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T17:57:38+00:00'
+own_minutes: 2
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -155,7 +155,10 @@ history:
 - 2026-12-19T17:27:41+00:00 PLANNED->PENDING minted
 - 2026-12-19T17:51:12+00:00 PENDING->CLAIMABLE inputs ready (pass2 clean, readiness flip landed in instance by noema-wake1243)
 - 2026-12-19T17:55:36+00:00 CLAIMABLE->CLAIMED Forward-1254
+- 2026-12-19T17:57:38+00:00 CLAIMED->SUBMITTED Forward-1254
 maker_run: fwd1254-20261219-reg43
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U7S4-noema-REG43/context_pack.md
+seal_review: pending
 held_minutes: 0
 ---
 # PDF-SEG-CONTEXT — Segment context pack
