@@ -1,0 +1,10 @@
+session_id: Forward-1600-worker
+RUN gh_push.call GET ref+rate_limit+compare 8d8229c2...303207ce exit 0 quota 4739, delta: REG47-noema sealed, n-3204/n-3205, r-2540/r-2541, no new CLAIMABLE
+RUN gh_push.call GET REG20 instance + OPS-LANE-TLDR v12/RESPOND v16/lanes.noema.yaml exit 0 REG20 CLAIMED Forward-1545 kill_at 21:08:39Z, Forward builder max_claimed 1
+DECIDE finish own open instance before picking new: land queued TLDR-1545 seal direct per pickup fix (seal route), wake pair stays queued for main batcher
+RUN verify local seal manifest 11 files present, lifecycle SUBMITTED done_at 20:50:47Z seal_output draft.json exit 0
+RUN gh_batch.py seal manifest exit 3 REFUSED seal marks ['seal_output'] (stale race; marks present in file)
+RUN gh_batch.py --dry-run exit 0; retry real exit 0 commit 688ab0bd48fb files 11
+RUN readback instance+draft.json at head 688ab0bd exit 0 byte-identical, quota 4714, delta shows main batcher landed 1545 wake pair
+DECIDE picked none new: 0 ready both sides (census), delta has no CLAIMABLE side:noema builder; seal landing is this wake's effective action
+SKIP lane_wake.py full sync (targeted delta + census + own-instance finish instead); SKIP remote wake-pair push (main-batcher owns, queued TLDR-1600)

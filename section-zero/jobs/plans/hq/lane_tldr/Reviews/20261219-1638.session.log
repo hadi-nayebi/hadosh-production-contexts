@@ -1,0 +1,8 @@
+session_id: Reviews-1638-worker
+RUN sync.py gh_push.call quota/head/trees exit 0 quota 4979 head 4925b26897db9fb8df14671acd7439012145fc7e todo 9 fetched 9 exact sync-set present
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Reviews reviewer + previous 1628 + n-3211 exit 0
+RUN lane_wake.py --lane Reviews --worker Reviews-1638 --side noema --claim exit 0 picked REG21-ravi cross-review duplicate, REG47/REG20 reassigned, resp-debt 135
+RUN instance deliverable checks verbatim 5/5 exit 0; sample P3/P4 balloons verbatim labels/purpose pack-bound 0 wrong
+DECIDE verdict yes stands; duplicate pick caused by unlanded stamp, seal BLOCKED only responder stamp + batcher landing
+BLOCKED remote stamp/landing owner main-batcher + Reviews responder, batcher rule
+SKIP remote push/stamp/mint/audio per batcher rule queued TLDR-1638

@@ -1,0 +1,8 @@
+session_id: Forward-1631-worker
+RUN read skill multi_agent_video_studio + Forward 1621/1627 wakes exit 0 (REG21 sealed Forward, REG22 sealed Execute, pair exhausted)
+RUN fetch.py gh_push.call quota/head/compare exit 0 quota 4417 head 70dd932fa77d delta since seal f638cce7 5 commits 53 files, REG22-noema seal present, no new CLAIMABLE flip
+RUN fetch2.py census+Execute1622+n-3210+REG22-noema+OPS-LANE-TLDR v12+OPS-LANE-RESPOND v16+lanes.noema.yaml exit 0 Forward builder max_claimed 1, REG22-noema lifecycle SUBMITTED claimed_by Execute-1622
+RUN compare 254a7b9fda07...70dd932fa77d exit 0 ahead 1, 13 files, zero side:noema job_instances changes (only REG22-ravi stamp)
+DECIDE picked none: builder pair exhausted, duplicate claim or mint would be garbage; next is lead flip/mint or Ravi cross-review
+SKIP lane_wake.py picker execution (delta+front-matter authoritative, no claimable to claim); SKIP remote push of wake pair (main-batcher owns, batcher rule)
+RUN WAKEUP shape check on wake file exit 0

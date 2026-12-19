@@ -1,0 +1,6 @@
+session_id: Learning-1617-worker
+RUN rate/head exit 0 head afa671227732687157be8e8fa31ad93256f44ca1 quota remaining 4602; compare 39df7c6f6c50...afa671227732 exit 0 5 commits 53 files, job_instances 4 PDF-SEG-DRAFT builder .md only, condenser instances 0, lane_tldr/Learning 0, job_types/ops 0
+RUN n-3208 + REG21/REG22 read exit 0 n-3208 no Learning assignment, announce-before-landing x3 rules (batch_gate hasattr False x4, gh_batch mirror 191/191, rule 39 undefined); REG21/REG22 role builder draft-for-review
+RUN resp-closure delta exit 0 Context/Production/TestB resp files landed in delta, Learning 0
+DECIDE picked none truthful empty, condenser 0 ever, circuit breaker long tripped; prepare WAKEUP+log+manifest locally, queued TLDR-1617 for main batcher, no remote push per batcher rule
+SKIP minting (leads mint), side:ravi, resp writing (worker layer), voice note (responding agent), synced lane_wake.py execution (eligibility proven by zero-condenser-instance delta)

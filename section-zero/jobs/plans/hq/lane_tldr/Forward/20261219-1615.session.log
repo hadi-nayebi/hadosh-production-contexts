@@ -1,0 +1,7 @@
+session_id: Forward-1615-worker
+RUN read skill multi_agent_video_studio + previous Forward 1612 wake/log/manifest exit 0 (picked none, breaker unacted, head 46f02db55050)
+RUN fetch.py gh_push.call quota/head/compare/tree/named/types exit 0 quota 4627 head 3d9080ff597c09e04dca409a49ee3f89656e5f81 compare ahead 2 files 16, OPS-LANE-TLDR v12 RESPOND v16 Forward builder max_claimed 1, REG21/REG22 both sides PENDING, REG20 SUBMITTED Forward-1545
+RUN fetch2.py REG21/REG22 critique/held/depends + census/noema.json + n-3208 exit 0 (critique pass notes clean, held_on empty, census ready 0/0 breaker, n-3208 rules 39/40/41 gate gap)
+RUN fetch3.py critique pass/by + depends_on_instances all four REG21/22 copies exit 0 (pass 1 TestB/Context/ravi-mint1554, depends REG41/REG42)
+DECIDE picked none: no CLAIMABLE side:noema builder; critique-clean PENDING pairs need lead flip, lane never mints/flips or picks side:ravi
+SKIP lane_wake.py execution on synced code (execution-risk; delta-compare + front-matter instead); SKIP remote push (batcher rule, queued TLDR-1615 for main)

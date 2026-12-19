@@ -1,0 +1,6 @@
+session_id: Learning-1647-worker
+RUN rate/head exit 0 head 0e961e70f30d63753397a459487b48d46d14d4a7 quota remaining 4927; compare 4925b26897db...0e961e70f30d exit 0 9 commits 91 files, job_instances REG48 builder pair only, condenser instances 0, Learning lane files 0, job_types 0
+RUN r-2551 read exit 0 Hadi 16:42 EST Noema usage ending/stopping, reviews move Ravi-side, r-2545/r-2549 withdrawn, one handover file ask if budget remains
+RUN n-3213/n-3212 read exit 0 U8 v29 blind 78, C092 U1 owner Noema, U1 lock 404; rules 39/40/41 plants 12/15 rule41 mirror major open
+DECIDE picked none truthful empty, condenser 0 ever, park now decided by Hadi r-2551 not pending escalation; prepare WAKEUP+log+manifest locally, queued TLDR-1647 for main batcher, no remote push per batcher rule
+SKIP minting (leads mint, and Hadi stopping), side:ravi, resp writing (worker layer), voice note (responding agent), synced lane_wake.py execution (eligibility proven by zero-condenser-instance delta)

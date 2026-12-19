@@ -1,0 +1,7 @@
+session_id: Execute-1652-worker
+RUN read skill multi_agent_video_studio + Execute 1646 wake/manifest/log + r-2551 exit 0
+RUN fetch.py fresh head ab969c8a9afe quota 4884 compare 0e961e70f30d ahead 3 files 38 exit 0
+RUN fetch OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v16 + lanes.noema.yaml Execute builder exit 0
+RUN fetch REG48/REG21/REG22/REG20/REG47-noema lifecycles: PENDING/DONE/DONE/DONE/DONE exit 0
+DECIDE picked none: no CLAIMABLE side:noema in delta; r-2551 stop/handover executed (n-3214 landed, in-flight DONE)
+SKIP census/resp-debt audit and claim: delta-only cheap exit, breaker tripped, park wakes

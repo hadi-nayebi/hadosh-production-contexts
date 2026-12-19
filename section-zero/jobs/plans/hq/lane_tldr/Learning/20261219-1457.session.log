@@ -1,0 +1,6 @@
+session_id: Learning-1457-worker
+RUN rate/head exit 0 head 303339c62532 quota remaining 4697; compare 5673fe10c2cb...303339c62532 exit 0 two commits four files, zero job_instances, zero lane_tldr/Learning
+RUN r-2533 read exit 0 no Learning assignment, no genesis condenser mint
+RUN previous Learning 1447 + Forward 1451 read locally; resp-debt audit delta exit 0 unchanged 799, no resp landed in delta
+DECIDE picked none truthful empty, condenser 0 ever, circuit breaker long tripped; prepare WAKEUP+log+manifest locally, queued TLDR-1457 for main batcher, no remote push per batcher rule
+SKIP minting (leads mint), side:ravi, resp writing (worker layer), voice note (responding agent), synced lane_wake.py execution (execution-risk; eligibility proven by zero-instance delta)

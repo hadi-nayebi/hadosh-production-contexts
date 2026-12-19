@@ -1,0 +1,7 @@
+session_id: Learning-1607-worker
+RUN rate/head exit 0 head 39df7c6f6c50695d28aa5ecc7ad0bbb053f3a828 quota remaining 4692; compare 302e0a442adf...39df7c6f6c50 exit 0 23 commits 236 files, job_instances 10 PDF-SEG builder .md only, condenser instances 0, lane_tldr/Learning 0, job_types/ops unchanged
+RUN delta audit exit 0 resp closure Context 10/10 Production 7/7 TestB 12/10, Execute/Forward lane_tldr wakes landed, Learning 0; seal-integrity defect class recurred x3 in delta, gates caught all
+RUN r-2543 + n-3206 read exit 0 r-2543 no Learning assignment; n-3206 item5 escalates genesis-condenser-or-park to Main/Hadi
+RUN previous Learning 1527 read locally; resp still absent, not blocking per pickup fix
+DECIDE picked none truthful empty, condenser 0 ever, circuit breaker long tripped; prepare WAKEUP+log+manifest locally, queued TLDR-1607 for main batcher, no remote push per batcher rule
+SKIP minting (leads mint), side:ravi, resp writing (worker layer), voice note (responding agent), synced lane_wake.py execution (eligibility proven by zero-condenser-instance delta)

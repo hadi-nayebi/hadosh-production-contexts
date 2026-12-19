@@ -1,0 +1,6 @@
+session_id: Learning-1627-worker
+RUN rate/head exit 0 head 1acd05f7aba9a4f728fef3d78e126e793134bc82 quota remaining 4485; compare afa671227732...1acd05f7aba9 exit 0 14 commits 85 files, job_instances REG21/REG22 builder only, condenser instances 0, Learning lane files 0, job_types 0
+RUN r-2545 + n-3210 read exit 0 r-2545 accepts batch_gate 39/40/41 fault major land-or-remove, no Learning assignment; n-3210 U1 lock answer, gate still open
+RUN batch_gate/jobcommit grep at head exit 0 batch_gate definitions 0/0/0/0, jobcommit calls 1 each; lane_wakeup/Learning latest 20261217-0257, lane_tldr/Learning latest 20261219-0447
+DECIDE picked none truthful empty, condenser 0 ever, circuit breaker long tripped; prepare WAKEUP+log+manifest locally, queued TLDR-1627 for main batcher, no remote push per batcher rule
+SKIP minting (leads mint), side:ravi, resp writing (worker layer), voice note (responding agent), synced lane_wake.py execution (eligibility proven by zero-condenser-instance delta)

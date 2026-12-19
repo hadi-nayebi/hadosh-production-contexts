@@ -1,0 +1,7 @@
+session_id: Forward-1648-worker
+RUN read Forward 1645 wake+manifest exit 0 (picked none, head c7d4a6c797f7, r-2551 stop/handover, REG21/REG22-noema SUBMITTED)
+RUN fetch.py gh_push.call quota/head/compare exit 0 quota 4916 head 0e961e70f30d ahead 1 delta 10 files incl REG48 pair; fresh OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Forward builder max_claimed 1, type files byte-identical to 1645 fetch (md5 match)
+RUN fetch REG48-noema+ravi instances at head exit 0 (lifecycle PENDING, critique pass1 clean, pass2 owed non-minting/Ravi fallback per Noema stop)
+DECIDE picked none: only new builder instance is PENDING not CLAIMABLE; eighth consecutive picked-none, breaker superseded by r-2551 stop/handover
+SKIP lane_wake.py picker execution (delta + instance lifecycle authoritative, nothing claimable to claim, stop ruling); SKIP remote push of wake pair (main-batcher owns, batcher rule)
+RUN WAKEUP shape check (OPS-LANE-TLDR v12 deliverable 1) on wake file exit 0

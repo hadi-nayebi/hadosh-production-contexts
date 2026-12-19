@@ -1,0 +1,10 @@
+session_id: Reviews-1618-worker
+RUN read skill multi_agent_video_studio + previous Reviews 1608 picker/manifest exit 0
+RUN sync.py gh_push.call quota/head/trees exit 0 quota 4591 head 5b94693c0cf22a37363255d6c239fa80a91623d4 todo 13 fetched 13 exact sync-set present
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Reviews reviewer + n-3207 n-3208 exit 0
+RUN lane_wake.py --lane Reviews --worker Reviews-1618 --side noema --claim exit 0 picked REG47-ravi fallback review, REG20 also reassigned, resp-debt 135
+RUN pdf_checks context exit 1 cite-root-unprovisioned only; container_checks note exit 0 PASS; sample5 vs transcript/segments 0/5 wrong
+RUN API cite resolve 7942a4e2 + 9b9577ec exit 0 blobs identical f120a07a d8e9b4bc 02ed877b = instance sources
+DECIDE verdict yes recommended; seal BLOCKED only local cite-root, responder stamps
+BLOCKED pdf_checks local git root unprovisioned, owner main-batcher provision lane sync
+SKIP remote push/stamp/mint/audio per batcher rule queued TLDR-1618

@@ -1,0 +1,7 @@
+session_id: Execute-1646-worker
+RUN read skill multi_agent_video_studio + Forward 1645 wake/manifest exit 0
+RUN fetch.py fresh head 0e961e70f30d quota 4924 compare c7d4a6c797f7 ahead 1 files 10 exit 0
+RUN fetch r-2551 + OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v16 + lanes.noema.yaml exit 0
+RUN fetch REG48-noema front matter lifecycle PENDING side noema claimed_by empty exit 0
+DECIDE picked none: PENDING is not CLAIMABLE; r-2551 stop/handover bars new Execute work beyond in-flight landing
+SKIP census/resp-debt audit and claim: delta-only cheap exit per empty-lane breaker + stop ruling

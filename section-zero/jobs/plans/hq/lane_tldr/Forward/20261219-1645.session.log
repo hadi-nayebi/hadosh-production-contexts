@@ -1,0 +1,7 @@
+session_id: Forward-1645-worker
+RUN read Forward 1642 wake+manifest exit 0 (picked none, head 920615987076, REG21/REG22-noema SUBMITTED, breaker tripped unacted)
+RUN fetch.py gh_push.call quota/head/compare exit 0 quota 4938 head c7d4a6c797f7 ahead 4 delta 44 files, zero job_instances; fresh OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Forward builder max_claimed 1, type files byte-identical to 1642 fetch (md5 match)
+RUN fetch r-2551 + n-3213 at head exit 0 (Hadi 16:42 Noema stopping, reviews to Ravi-side, handover asked; U8 v29 blind 78 landed)
+DECIDE picked none: no job_instances delta proves no CLAIMABLE flip since 1642; seventh consecutive picked-none, breaker superseded by stop/handover ruling r-2551
+SKIP lane_wake.py picker execution (delta authoritative, nothing claimable to claim, stop ruling); SKIP remote push of wake pair (main-batcher owns, batcher rule)
+RUN WAKEUP shape check (OPS-LANE-TLDR v12 deliverable 1) on wake file exit 0

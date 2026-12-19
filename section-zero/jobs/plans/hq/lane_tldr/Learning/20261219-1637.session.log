@@ -1,0 +1,6 @@
+session_id: Learning-1637-worker
+RUN rate/head exit 0 head 4925b26897db9fb8df14671acd7439012145fc7e quota remaining 4986; compare 1acd05f7aba9...4925b26897db exit 0 5 commits 46 files, job_instances REG21/REG22 ravi builder only, condenser instances 0, Learning lane files 0, job_types 0
+RUN batch_gate definition count at head exit 0 note_claim_errs/_note_claims/target_existence_errs/skill_pin_errs def 1 each (was 0 each at 1627), 3062 lines
+RUN n-3211 read exit 0 REG21/REG22 ravi cross-review PASS, batch_gate land half done closure unproven (selftest/mirror owed), unit-02 lock draft not lockable, no Learning assignment
+DECIDE picked none truthful empty, condenser 0 ever, circuit breaker long tripped; prepare WAKEUP+log+manifest locally, queued TLDR-1637 for main batcher, no remote push per batcher rule
+SKIP minting (leads mint), side:ravi, resp writing (worker layer), voice note (responding agent), synced lane_wake.py execution (eligibility proven by zero-condenser-instance delta)

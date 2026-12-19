@@ -1,0 +1,7 @@
+session_id: Forward-1633-worker
+RUN read skill multi_agent_video_studio + Forward 1621/1631 wakes exit 0 (REG21/REG22-noema SUBMITTED, pair exhausted, breaker watch)
+RUN fetch.py gh_push.call quota/head/compare exit 0 quota 4399 head e14dfe275cc1 delta since 1631 head 70dd932fa77d ahead 2, 15 files, zero job_instances changes
+RUN fetch2.py n-3211+census+OPS-LANE-TLDR v12+OPS-LANE-RESPOND v16+lanes.noema.yaml exit 0 Forward builder max_claimed 1, n-3211 REG21/22-ravi PASS noema copies SUBMITTED await Ravi
+DECIDE picked none: no CLAIMABLE flip in delta; third consecutive picked-none (1627/1631/1633) trips empty-lane circuit breaker, owner change owed
+SKIP lane_wake.py picker execution (delta authoritative, nothing claimable to claim); SKIP remote push of wake pair (main-batcher owns, batcher rule)
+RUN WAKEUP shape check on wake file exit 0

@@ -1,0 +1,7 @@
+session_id: Forward-1612-worker
+RUN read skill multi_agent_video_studio + previous Forward 1609/1606/1600 wakes exit 0 (1609 picked none, breaker tripped, head 39df7c6f)
+RUN fetch.py gh_push.call quota/head/compare/tree/named/types exit 0 quota 4658 head 46f02db55050bd088568efcc0a405d3a0addb5b0 compare ahead 2 files 25 zero job_instances, OPS-LANE-TLDR v12 RESPOND v16 Forward builder max_claimed 1, REG20 SUBMITTED Forward-1545
+RUN read n-3207 + census/noema.json at head exit 0 (REG47-ravi+REG20-ravi pass 5/5, noema copies await Ravi cross-review, ready 0/0)
+DECIDE picked none: delta has no instance flip, no CLAIMABLE side:noema builder, no lane mint; fourth picked-none, breaker unacted since 1609
+SKIP lane_wake.py execution on synced code (execution-risk; delta-compare + front-matter instead); SKIP remote push (batcher rule, queued TLDR-1612 for main)
+RUN deliverable checks 1+2 (OPS-LANE-TLDR v12) on wake file exit 0/0
