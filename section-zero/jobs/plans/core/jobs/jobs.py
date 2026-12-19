@@ -561,6 +561,28 @@ def write(path, fm, body):
                 or ("input" in _e and not isinstance(_e["input"], (bool, str)))
                 for _e in _dv)):
             raise SystemExit(f"{fm.get('instance_id')}: deliverables {_dv!r} is not a list of {{kind,path,check}} records — seal/review run each check raw, so a garbage entry is silently skipped and DONE lands unproven; stamp deliverables as records with a non-empty check command from the type file so the proof mark is readable")
+    # GAPS-0536 C178/C110: the boolean marks (hadi_verdict,
+    # accept_output, step_stamps_missing, style_examples), when
+    # present, must be real booleans at write(). Census 2026-12-19
+    # 05:36: 1152 instances, hadi_verdict bool 678 (52 true),
+    # accept_output bool 590 (47 true), step_stamps_missing bool
+    # 235, style_examples bool 81 -- clean by convention only.
+    # Planted write() hadi_verdict='false'/'no'/1/'yes' and
+    # accept_output='false'/'no'/0/'banana' all landed 8/8:
+    # commit_check reads hadi_verdict by truthiness, so the string
+    # 'false' fakes a Hadi gate and demands a Hadi-Ref trailer
+    # (stream 7), and a garbage accept_output is read three ways
+    # (truthiness, mint_critique C14 string set, clone_mint bool
+    # check) so test output can read accepted. clone_mint already
+    # normalises its fill; write() is the door every instance
+    # passes. Absent/None stays allowed (legacy/adopted).
+    # Repair = stamp true/false, or clear the mark.
+    if isinstance(fm, dict) and "lifecycle" in fm:
+        for _bk in ("hadi_verdict", "accept_output",
+                    "step_stamps_missing", "style_examples"):
+            _bv = fm.get(_bk)
+            if _bv is not None and not isinstance(_bv, bool):
+                raise SystemExit(f"{fm.get('instance_id')}: {_bk} {_bv!r} is not a boolean — readers test it by truthiness, so the string 'false' fakes the mark; stamp true or false so the verdict mark is readable")
     # GAPS-0036 C110: unknown lifecycle never lands through the engine.
     # Census 2026-12-18 00:36: 1021 instances, 1 PUSH80-BUILT
     # (PDF-ASSEMBLE-U11-ravi-PUSH80, hand-written) -- no OK_NEXT exit, so

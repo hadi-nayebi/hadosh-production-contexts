@@ -1,0 +1,12 @@
+session_id: TestB-worker-20261219-0543-0fec2dec
+05:45:25 step 1 RUN git fetch + asks seen/open/lens
+05:45:27 step 1 EXIT 0 fetch+asks done
+05:45:38 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0543 --side ravi --claim
+05:45:52 step 2 EXIT 4 NONE claimable, SKIPPED SEG-CONTEXT-U13S3-noema-REG22 side, LEGIBILITY-U8-noema-R53 claim-deadline-barred, resp-debt 6
+05:45:52 step 3 RUN local scan lifecycle counts + PENDING/SUBMITTED/IN_REVIEW lists
+05:45:52 step 3 EXIT 0 scan done
+05:46:03 step 4 RUN asks.py add MINT picked-none
+05:46:03 step 4 EXIT 0 ask added
+05:46:32 DECIDE picked none is picker verdict exit4; no eligible review for this lane (R53 barred, SUBMITTED 0), pass2 owed listed for agent/main
+05:46:32 step 5 RUN write TLDR + jobcommit TLDR-B0543
+05:46:32 step 5 EXIT 0 TLDR written, jobcommit next

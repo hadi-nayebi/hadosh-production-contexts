@@ -1,0 +1,91 @@
+[
+ {
+  "job_id": "TLDR-B0522",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0522 picked none critique fallback flagged",
+  "enqueued_at": 1797675895.0504084
+ },
+ {
+  "job_id": "GAPS-0536a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "row63 C178/C110 boolean verdict-mark gate in write() (hadi_verdict/accept_output/step_stamps_missing/style_examples must be bool); census 1152 clean by convention, planted 8/8 landed pre-fix, selftest 956/956; note r-2452; asks A-1240/A-1241",
+  "enqueued_at": 1797677161.150226
+ },
+ {
+  "job_id": "ENG-seal-05460942",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U13S3-ravi-REG22.files/submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S3-ravi-REG22.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S3-ravi-REG22/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-CONTEXT-U13S3-ravi-REG22, context_pack, submit",
+  "enqueued_at": 1797677170.0084434
+ },
+ {
+  "job_id": "TLDR-0543a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0543.md",
+   "hq/lane_wakeup/Context/20261219-0543.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 0543 picked none exit5 critique stale"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 0543 picked none exit5 critique stale final",
+  "enqueued_at": 1797677195.431431
+ },
+ {
+  "job_id": "TLDR-B0543",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0543.md",
+   "hq/lane_wakeup/TestB/20261219-0543.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0543 picked none exit4",
+  "enqueued_at": 1797677200.3524945
+ }
+]
