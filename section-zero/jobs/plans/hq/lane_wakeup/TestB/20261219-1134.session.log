@@ -1,0 +1,42 @@
+session_id: TestB-worker-20261219-1134-14983-1797698090
+11:34:57 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+11:34:57 step 1 EXIT 0 read OPS-LANE-WAKEUP type file
+11:35:08 step 2 RUN git fetch muse/sz-jobs + ls previous TestB reports
+11:35:11 step 2 EXIT 0 fresh git fetched, previous reports listed
+11:35:21 step 3 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+11:35:22 step 3 EXIT 0 asks seen/open/lens read
+11:35:34 step 4 RUN cat plans/hq/lane_wakeup/TestB/20261219-1131.md
+11:35:34 step 4 EXIT 0 previous TLDR read for format
+11:35:44 step 5 RUN asks.py open > scratch + count/head/tail
+11:35:44 step 5 EXIT 0 open asks counted
+11:35:51 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1134 --side ravi --claim
+11:36:02 step 6 EXIT 0 lane_wake claim result recorded
+11:36:11 step 7 RUN cat instructions file + instance front matter
+11:36:11 step 7 EXIT 0 instance read
+11:36:16 step 8 RUN sed instance rest + instructions 1-200
+11:36:16 step 8 EXIT 0 instance+instructions part1 read
+11:36:24 step 9 RUN sed instructions 200-530
+11:36:24 step 9 EXIT 0 instructions rest read
+11:36:40 step 10 RUN read 6 history files (heads) + REG38 pack + segments + transcript grep B061
+11:36:40 step 10 EXIT 0 history+inputs read
+11:36:48 step 11 RUN git ls-tree FETCH_HEAD cite paths + jobs.py seal help
+11:36:48 step 11 EXIT 0 cite paths verified at fresh head
+11:36:56 step 12 RUN git rev-parse roots polish+repo, ls .git
+11:37:34 step 13 RUN write context_pack.md + submit.md for REG39
+11:37:34 step 13 EXIT 0 pack+submit written
+11:37:44 step 14 RUN deliverable checks verbatim (pdf_checks context + purpose grep; container note)
+11:37:46 step 14 EXIT 0 deliverable checks run
+11:38:02 step 15 RUN jobs.py seal --help; DECIDE pack critiqued twice vs objective (purpose/exact words/carry_in/no S2 repeat/no S4 invention; cites+standards whole)
+11:38:02 step 15 EXIT 0 seal usage read
+11:38:15 step 16 RUN jobs.py seal PDF-SEG-CONTEXT-U6S3-ravi-REG39 --by TestB-1134 --output context_pack.md
+11:38:16 step 16 EXIT 0 sealed
+11:38:26 step 17 RUN queue counts lifecycle + REG39 pair state
+11:38:26 step 17 EXIT 0 queue counted
+11:38:34 step 18 RUN identify PENDING instance
+11:38:34 step 18 EXIT 0 pending identified
+11:38:53 step 19 RUN asks.py add MINT approve noema REG39-R PENDING
+11:38:53 step 19 EXIT 0 ask registered
+11:39:14 step 20 RUN write TLDR plans/hq/lane_wakeup/TestB/20261219-1134.md
+11:39:14 step 20 EXIT 0 TLDR written
+11:39:14 step 21 RUN jobcommit TLDR-B1134 instance+pack+submit+TLDR+session log+asks.jsonl
+11:39:26 step 21 EXIT 0 jobcommit TLDR-B1134 queued (see jobcommit output)

@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S3-ravi-REG39
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG39 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-06
   S3 (panel P6; beat B061) from DONE PDF-SEGMENT-U6-ravi-PROD; earlier unit-06 SEG-CONTEXT pairs never covered S3 (only ravi PROD copy), and S3 is the earliest story-order segment with no context pair after
@@ -163,9 +163,20 @@ history:
 - 2026-12-19T16:35:57+00:00 CLAIMABLE->CLAIMED by TestB-1134
 - 2026-12-19T16:38:15+00:00 CLAIMED->RUNNING
 - 2026-12-19T16:38:15+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U6S3-ravi-REG39/context_pack.md
+- 2026-12-19T16:40:32+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 maker_run: TestB-1134
 kill_at: '2026-12-19T16:55:57+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U6S3-ravi-REG39/context_pack.md
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: 'checks 2/2; sampled 5 claims: (1) Purpose sort boats by use cite transcript @c7b5c10abcf4 (2) S3 index3 panel P6 beat B061 cite segments.json @c7b5c10abcf4 (3) P6 balloon B061 verbatim cite
+    transcript @c7b5c10abcf4 (4) cruise/houseboat near by time-on-board cite transcript @c7b5c10abcf4 (5) 13 arrows local space cite STANDARDS @c7b5c10abcf4; wrong 0/5; cites/blobs resolved'
+  at: '2026-12-19T16:40:32+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-19T16:40:32+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

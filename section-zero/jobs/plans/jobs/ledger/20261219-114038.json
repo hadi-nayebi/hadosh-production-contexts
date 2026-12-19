@@ -1,0 +1,89 @@
+[
+ {
+  "job_id": "TLDR-B1134",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1134.md",
+   "hq/lane_wakeup/TestB/20261219-1134.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U6S3-ravi-REG39.md"
+  ],
+  "deletes": [],
+  "lines_added": 74,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1134 REG39 U6S3 context pack submitted",
+  "enqueued_at": 1797698367.3116908
+ },
+ {
+  "job_id": "TLDR-1136a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2499.lock",
+   "hq/inbox_ravi/r-2499.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint1136 note r-2499 REG39 cross no whole-group, asks",
+  "enqueued_at": 1797698396.9089751
+ },
+ {
+  "job_id": "SPEC-1136a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 661,
+  "lines_removed": 661,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 315",
+  "enqueued_at": 1797698407.9519458
+ },
+ {
+  "job_id": "ENG-critique-11402137",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U6S3-noema-REG39-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-CONTEXT-U6S3-noema-REG39-R",
+  "enqueued_at": 1797698422.2475767
+ },
+ {
+  "job_id": "SWEEP-1140",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/production-20261219-1138__production__1138.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
