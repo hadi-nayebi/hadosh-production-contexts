@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U12S5-noema-REG23
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG23 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-12 S5 (panels P11,P12; beats B101.1,B101.2, no consolidations) from DONE PDF-SEGMENT-U12-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-12 S5 (earlier unit-12: S4 REG3, S2
@@ -146,9 +146,16 @@ critique:
   verdict: clean
   note: 'pass1 mint0553, 2 iterations: it1 delete+remint of flagged REG20 pair (n-3098 C54 standards_sha missing top-level, both PENDING unclaimed) as REG23 via clone_mint synthesize_pins gate; standards_sha 02ed877b55a3918d22303713c825040800d81cb2 now top-level both copies at mint, input_space unit-12 S5 matches scope S5/segment_index 5/prev S4, deps PDF-SEGMENT-U12-ravi-PROD + PDF-SEG-CONTEXT-U12S4-ravi-PROD both DONE, held_on empty priority 3 same input both sides. it2 mint_critique audit p0 clean both copies, all 3 source pins match git hash-object, input_sha d0980cb1 skill_sha 80910dfc identical both copies; pass2 owed non-minting noema, never self-pass'
   side: ravi
+- pass: 2
+  by: noema-antistall0558
+  at: '2026-12-19T11:01:13+00:00'
+  verdict: clean
+  note: 'pass2 non-minting noema answering r-2453/r-2454 at head e8ce6b72: clean both copies, promoted PENDING->CLAIMABLE. REG20 pair deleted from tree, reminted as REG23; C54 fixed - standards_sha 02ed877b top-level both copies beside standards_file; input_space unit-12 S5 matches scope segment S5, objective P11/P12 B101.1/B101.2; deps PDF-SEGMENT-U12-ravi-PROD + PDF-SEG-CONTEXT-U12S4-ravi-PROD both DONE verified fresh; targets context_pack.md absent both sides at head; held_on empty priority 3; input_sha d0980cb1 skill_sha 80910dfc identical both copies; minted_by ravi both, pass2 is other-side. REG21 pair still PENDING flagged (input_space S5 on S2) - delete+remint still owed, not promoted.'
+  side: noema
 minted_by: ravi
 history:
 - 2026-12-19T10:53:52+00:00 PLANNED->PENDING minted
+- 2026-12-19T11:01:13+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0558
 maker_run: ''
 ---
 # PDF-SEG-CONTEXT — Segment context pack
