@@ -1,0 +1,66 @@
+[
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0513-1219",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/75942.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-19 08:44 EST (62028)",
+  "enqueued_at": 1797686070.8418217
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0613-1219",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/76036.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-19 08:44 EST (62028)",
+  "enqueued_at": 1797686071.9930212
+ },
+ {
+  "job_id": "CLAIM-Production-0814",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U14S3-ravi-REG29.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U14S3-ravi-REG29 by Production-0814 before work",
+  "enqueued_at": 1797686110.2911968
+ },
+ {
+  "job_id": "SWEEP-0815",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-0813__context__0813.md",
+   "hq/team_ravi/testb-20261219-0813__testb__0813.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
