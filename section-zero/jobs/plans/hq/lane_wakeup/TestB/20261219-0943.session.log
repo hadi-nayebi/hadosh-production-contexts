@@ -1,0 +1,18 @@
+session_id: testb-worker-20261219-0943-61720
+09:44:07 step 1 RUN git fetch repo muse/sz-jobs + asks seen/open/lens
+09:44:10 step 1 EXIT 0 fetch+asks done
+09:44:17 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0943 --side ravi --claim
+09:44:27 step 2 EXIT 0 lane_wake output saved scratch
+09:44:39 step 3 RUN read instance+history+segments+transcript+prior pack
+09:44:59 step 3 EXIT 0 history 6 files read heads, segments S4 P16-18, transcript B094.2/B088/B088.1, prior S3 pack shape
+09:45:24 step 4 RUN write context_pack.md + submit.md for REG35 S4
+09:45:24 step 4 EXIT 0 pack+submit written
+09:45:31 step 5 RUN deliverable checks pdf_checks context + container note
+09:45:33 step 5 EXIT 0 checks done see codes above
+09:45:41 step 6 RUN jobs.py seal REG35 --by TestB-0943
+09:45:42 step 6 EXIT 0 seal done
+09:46:33 DECIDE REG35 S4 pack exact locked words, silent P16, no S3/S5 material as new; resp-debt ask A-1355
+09:46:33 step 7 RUN write TLDR 20261219-0943.md
+09:46:33 step 7 EXIT 0 TLDR written
+09:46:33 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0943 --files instance+pack+submit+TLDR+session+asks --author ravi
+09:46:33 step 8 EXIT 0 jobcommit queued (see output)
