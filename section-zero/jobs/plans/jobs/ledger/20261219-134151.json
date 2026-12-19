@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "GAPS-1236a",
+  "author": "ravi",
+  "files": [
+   "plan/GLOSSARY.md"
+  ],
+  "deletes": [],
+  "lines_added": 226,
+  "lines_removed": 223,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C059/C110 pause/count mark gate row70",
+  "enqueued_at": 1797702199.22685
+ },
+ {
+  "job_id": "TLDR-1338",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-1338.md",
+   "hq/lane_wakeup/Context/20261219-1338.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1338 picked none exit4, REG19 pass2 owed noema A-1437",
+  "enqueued_at": 1797705626.892243
+ },
+ {
+  "job_id": "TLDR-B1339",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-1339.md",
+   "hq/lane_wakeup/TestB/20261219-1339.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1339 wakeup picked none exit4",
+  "enqueued_at": 1797705671.4316864
+ },
+ {
+  "job_id": "SWEEP-1341",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-1338__context__1338.md",
+   "hq/team_ravi/testb-20261219-1339__testb__1339.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

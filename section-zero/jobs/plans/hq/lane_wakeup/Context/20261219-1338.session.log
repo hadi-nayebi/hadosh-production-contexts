@@ -1,0 +1,28 @@
+session_id: Context-1338-worker-1797705550
+13:39:10 DECIDE prev 1335 TLDR read, no 1335 resp yet (resp-debt, not pick block); OPS-LANE-WAKEUP v15 read
+13:39:21 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+13:39:25 step 1 EXIT 0 83493c9f75
+13:39:25 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+13:39:25 step 2 EXIT 0 seen
+13:39:25 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr | tee ~/workspace/scratch/ctx1338_asks.txt | wc -l; head -1 ~/workspace/scratch/ctx1338_asks.txt; tail -3 ~/workspace/scratch/ctx1338_asks.txt
+13:39:25 step 3 EXIT 0 199
+13:39:25 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+13:39:25 step 4 EXIT 0 truth
+13:39:25 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1338 --side ravi --claim
+13:39:31 step 5 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+13:39:43 step 6 RUN python3 census of plans/job_instances + REG18/19/44/45 states + resp-debt check
+13:39:44 step 6 EXIT 0 census {'DONE': 871, 'INVALIDATED': 249, 'REJECTED': 37, 'KILLED': 21, 'HELD': 40, 'CANCELLED': 27, 'PENDING': 2, 'CLAIMABLE': 1, 'IN_REVIEW': 1}
+13:40:04 step 7 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C149 --what 'Approve pass-2 on PDF-SEG-DRAFT-U6S3 REG19 pair (pass1 clean both copies Context 1329) and mint Context/ravi claimable work ahead; lane_wake exit 5 critique-only, nothing claimable' --evidence 'Context 1338 lane_wake exit4 SKIPPED 4, census CLAIMABLE1 noema REG18 PENDING2 REG19 pair IN_REVIEW1 ravi REG18 DONE871 HELD40, fresh 83493c9f75'
+13:40:04 step 7 EXIT 0 A-1437 (existing open ask, not re-added)
+13:40:04 DECIDE picked none exit4; ravi REG18 IN_REVIEW awaits noema xrev, REG44/45 now DONE, REG19 pass2 owed noema; no review this lane can stamp
+13:40:25 step 8 RUN python3 -c "
+import re,sys
+t=open('plans/hq/lane_wakeup/Context/20261219-1338.md').read(); L=t.splitlines()
+ok=all(sum(1 for x in L if re.match('^'+p+':',x))==1 for p in ('picked','stamps','checks','commit','findings','session','history_read','actions','worker_session'))
+ok=ok and bool(re.fullmatch(r'\[WAKEUP · Context · STANDARD\] 1338',L[0]))
+ok=ok and 'claimed none · submitted none' in t and 'checks: 1/1 exit 0' in t and 'commit: queued TLDR-1338' in t
+print('shape ok' if ok else 'shape FAIL'); sys.exit(0 if ok else 1)
+" 
+13:40:25 step 8 EXIT 0 shape ok
+13:40:25 step 9 RUN python3 plans/context/jobcommit.py TLDR-1338 'Context 1338 picked none exit4, REG19 pass2 owed noema A-1437' --files plans/hq/lane_wakeup/Context/20261219-1338.md plans/hq/lane_wakeup/Context/20261219-1338.session.log --author ravi
+13:40:26 step 9 EXIT 0 2026-12-19 13:40:26 QUEUED TLDR-1338 catalog/done (rowless): Context 1338 picked none exit4, REG19 pass2 owed noema A-1437 (2 files, depth 1)
