@@ -1,0 +1,12 @@
+session_id: 22ab1469-48e0-421a-9e2c-600a11934ba5
+22:54:23 step 1 RUN date; ls previous wakeup; read OPS-LANE-WAKEUP v15
+22:54:23 step 1 EXIT 0 stamp 20261218-2254 prev 2249 picked-none
+22:54:32 step 2 RUN git fetch repo muse/sz-jobs; asks.py seen/open/lens --job sz-ctx-lane-tldr
+22:54:43 step 2 EXIT 0 fetch+asks+lens captured scratch ctx-2254
+22:54:56 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2254 --side ravi --claim
+22:55:27 step 3 EXIT 3 lane_wake output scratch ctx-2254-lane
+22:55:41 step 4 RUN grep lifecycle census plans/job_instances/*.md; grep A-852/A-1069 asks-open
+22:55:41 step 4 EXIT 0 census DONE791 HELD40 zero CLAIMABLE/SUBMITTED/IN_REVIEW
+22:55:41 DECIDE picked none exit3; lens production: no claimable is mint fault repeat A-1069, resp-debt repeat A-852; no new duplicate asks
+22:56:12 step 5 RUN write TLDR 20261218-2254.md; jobcommit TLDR-2254 --files TLDR+session.log --author ravi
+22:56:15 step 5 EXIT 0 jobcommit TLDR-2254
