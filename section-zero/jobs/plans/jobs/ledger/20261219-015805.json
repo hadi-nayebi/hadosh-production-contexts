@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-0156",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0156.md",
+   "hq/lane_wakeup/Context/20261219-0156.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 0156 picked none, lane starved",
+  "enqueued_at": 1797663478.290214
+ },
+ {
+  "job_id": "SWEEP-0158",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0153-resp.md",
+   "hq/team_ravi/production-20261219-0155__production__0155.md",
+   "hq/team_ravi/testb-20261219-0155__testb__0155.md"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
