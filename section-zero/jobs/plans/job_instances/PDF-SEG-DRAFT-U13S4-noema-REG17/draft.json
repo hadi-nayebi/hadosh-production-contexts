@@ -1,0 +1,47 @@
+{
+  "instance_id": "PDF-SEG-DRAFT-U13S4-noema-REG17",
+  "unit": "unit-13",
+  "segment": "S4",
+  "panels": [
+    {
+      "panel_id": "P9",
+      "beat_ids": [
+        "B103.8"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P9",
+          "text": "Why town, and not village?"
+        },
+        {
+          "panel_id": "P9",
+          "text": "Bank still carries everything the model has read about it."
+        }
+      ],
+      "effect": "Faint translucent ghost pages layer up behind the bank point, their blank town-notice and city-budget shapes stacked thicker on the town side, and one thin taut pull line draws the bank point toward the town point while village stays farther and dimmer.",
+      "purpose": "explain why town and not village, because bank still carries everything the model has read about it and that leaning is a bias baked in from the text it learned from",
+      "panel_brief": "Single full-frame generated image, one continuous scene, no sub-panels, no collage: inside the dark computer space, a small glowing point for bank sits between a nearer warm town point and a farther dim village point, faint translucent ghost pages stacked behind bank leaning toward town, one thin taut pull line connecting bank to town. Purpose carried in the picture: explain why town and not village, because bank still carries everything the model has read about it and that leaning is a bias baked in from the text it learned from.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U13S4-noema-REG17/briefs/P9.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U13S4-noema-REG17/briefs/P9.prompt.txt"
+    },
+    {
+      "panel_id": "P10",
+      "beat_ids": [
+        "B103.9"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P10",
+          "text": "It's a bias, baked in from the text it learned from."
+        }
+      ],
+      "effect": "Hold still on the same thin pull line from bank to town, ghost pages settled and unmoving behind bank, village unchanged in the distance; nothing new enters, the leaning itself is the picture.",
+      "purpose": "explain why town and not village, because bank still carries everything the model has read about it and that leaning is a bias baked in from the text it learned from",
+      "panel_brief": "Single full-frame generated image, one continuous scene, no sub-panels, no collage: the same dark computer space held still, bank point tethered by one thin taut pull line to the nearer warm town point, settled translucent ghost pages behind bank, farther dim village point unchanged. Purpose carried in the picture: explain why town and not village, because bank still carries everything the model has read about it and that leaning is a bias baked in from the text it learned from.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U13S4-noema-REG17/briefs/P10.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U13S4-noema-REG17/briefs/P10.prompt.txt"
+    }
+  ]
+}

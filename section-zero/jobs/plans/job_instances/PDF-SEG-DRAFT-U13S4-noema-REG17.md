@@ -118,7 +118,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U13S4-noema-REG17
 type_version: 20
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG17 (graduated PDF-SEG-DRAFT re-tested at current type version v20; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-13
   S4 panels P9,P10 (beats B103.8,B103.9, no consolidations) from DONE PDF-SEG-CONTEXT-U13S4-ravi-PROD and DONE PDF-SEGMENT-U13-ravi-PROD; no SEG-DRAFT test or regression round has ever run on unit-13 S4
@@ -163,10 +163,11 @@ deadline: ''
 claimed_by: Forward-0754
 claimed_at: '2026-12-19T12:57:32+00:00'
 maker_run: Forward-0754
+seal_output: plans/job_instances/PDF-SEG-DRAFT-U13S4-noema-REG17/draft.json
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-19T12:59:33+00:00'
+own_minutes: 2.0
 attempts: 0
 side: noema
 run_kind: test
@@ -225,6 +226,7 @@ history:
 - 2026-12-19T12:51:41+00:00 PLANNED->PENDING minted
 - 2026-12-19T12:53:42+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-19T12:57:32+00:00 CLAIMABLE->CLAIMED Forward-0754
+- 2026-12-19T12:59:33+00:00 CLAIMED->SUBMITTED Forward-0754 draft.json+briefs+prompts+submit.md sealed
 kill_at: '2026-12-19T13:17:32+00:00'
 ---
 
