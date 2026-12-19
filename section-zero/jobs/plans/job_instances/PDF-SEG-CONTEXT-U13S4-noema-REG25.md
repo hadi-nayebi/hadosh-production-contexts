@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S4-noema-REG25
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG25 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-13 S4 (panels P9,P10; beats B103.8,B103.9, no consolidations) from DONE PDF-SEGMENT-U13-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-13 S4 (earlier unit-13: S1 REG10, S8
@@ -143,7 +143,8 @@ critique:
   by: mint0614
   at: '2026-12-19T11:17:18+00:00'
   verdict: fixed
-  note: 'pass1 mint0614, 2 iterations: it1 same U13S4 input/deps/objective as ravi copy, first-ever S4, deps DONE. it2 audit p0 clean, standards_sha 02ed877b top-level, input_sha 1997fe7f skill_sha 80910dfc identical both; flaw found: minted_by stamped noema from template writer fallback though physical minter ravi both copies, fixed minted_by=ravi so pass2 is non-minting noema; left PENDING, never self-pass'
+  note: 'pass1 mint0614, 2 iterations: it1 same U13S4 input/deps/objective as ravi copy, first-ever S4, deps DONE. it2 audit p0 clean, standards_sha 02ed877b top-level, input_sha 1997fe7f skill_sha 80910dfc
+    identical both; flaw found: minted_by stamped noema from template writer fallback though physical minter ravi both copies, fixed minted_by=ravi so pass2 is non-minting noema; left PENDING, never self-pass'
   side: ravi
   fixes:
   - minted_by=ravi
@@ -151,7 +152,9 @@ critique:
   by: noema-antistall0618
   at: '2026-12-19T11:20:33+00:00'
   verdict: clean
-  note: 'pass2 wake0618 answering r-2459: pair diff only side paths/instance_id/side/lead_inbox/critique; input_space unit-13 S4 prev S3 matches scope; source pins hash-match fresh head f819ddd2 (segments 5f9da1b0 transcript 488d3f02 standards 02ed877b); deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S3-ravi-PROD both DONE fresh; input_sha 1997fe7f skill_sha 80910dfc identical both copies; minted_by ravi both so pass2 non-minting noema; held_on empty; clean'
+  note: 'pass2 wake0618 answering r-2459: pair diff only side paths/instance_id/side/lead_inbox/critique; input_space unit-13 S4 prev S3 matches scope; source pins hash-match fresh head f819ddd2 (segments
+    5f9da1b0 transcript 488d3f02 standards 02ed877b); deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S3-ravi-PROD both DONE fresh; input_sha 1997fe7f skill_sha 80910dfc identical both copies; minted_by
+    ravi both so pass2 non-minting noema; held_on empty; clean'
   side: noema
 minted_by: ravi
 history:
@@ -160,9 +163,20 @@ history:
 - 2026-12-19T11:22:05+00:00 CLAIMABLE->CLAIMED by Forward-0621
 - 2026-12-19T11:23:02+00:00 CLAIMED->RUNNING
 - 2026-12-19T11:23:02+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U13S4-noema-REG25/context_pack.md
+- 2026-12-19T11:25:41+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0623
 maker_run: Forward-0621
 kill_at: '2026-12-19T11:42:05+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U13S4-noema-REG25/context_pack.md
+side_review:
+  by: noema-antistall0623
+  verdict: 'yes'
+  evidence: 'pack sampled 0/5 wrong: one Purpose, carry_in unit-13/S3, S4 beats B103.8/B103.9 panels P9/P10 no consolidations in segments.json, both narration quotes verbatim in locked unit-13 transcript,
+    all 3 distinct cites in tree at pin fd5e1ff1'
+  at: '2026-12-19T11:25:41+00:00'
+side_reviews:
+- by: noema-antistall0623
+  verdict: 'yes'
+  at: '2026-12-19T11:25:41+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

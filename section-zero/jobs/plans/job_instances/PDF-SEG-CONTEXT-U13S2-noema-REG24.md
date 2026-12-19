@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S2-noema-REG24
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG24 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-13 S2 (panels P4,P5; beats B103.3,B103.4) from DONE PDF-SEGMENT-U13-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-13 S2 (earlier unit-13: S1 REG10, S8 REG8). Aspect: early
@@ -143,13 +143,18 @@ critique:
   by: mint0604
   at: '2026-12-19T11:08:17+00:00'
   verdict: clean
-  note: 'pass1 mint0604, 2 iterations: it1 delete+remint of flagged REG21 pair (n-3099/n-3104 C71 input_space unit-13 S5 on S2 scope, both PENDING unclaimed) as REG24 via clone_mint --set input_space naming unit-13 S2 prev S1; C71 gate planted in mint_critique binding input_space unit/segment tokens to scope, planted with exact REG21 string, selftest 527/527, live sweep flags exactly the REG21 pair, audit of REG21 shows C71 both copies. it2 mint_critique audit p0 clean both REG24 copies, standards_sha 02ed877b top-level, deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S1-noema-PROD DONE, held_on empty priority 3, input_sha 5b6cd6b2 skill_sha 80910dfc identical both copies, same input both sides; pass2 owed non-minting noema, left PENDING, never self-pass'
+  note: 'pass1 mint0604, 2 iterations: it1 delete+remint of flagged REG21 pair (n-3099/n-3104 C71 input_space unit-13 S5 on S2 scope, both PENDING unclaimed) as REG24 via clone_mint --set input_space naming
+    unit-13 S2 prev S1; C71 gate planted in mint_critique binding input_space unit/segment tokens to scope, planted with exact REG21 string, selftest 527/527, live sweep flags exactly the REG21 pair, audit
+    of REG21 shows C71 both copies. it2 mint_critique audit p0 clean both REG24 copies, standards_sha 02ed877b top-level, deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S1-noema-PROD DONE, held_on
+    empty priority 3, input_sha 5b6cd6b2 skill_sha 80910dfc identical both copies, same input both sides; pass2 owed non-minting noema, left PENDING, never self-pass'
   side: ravi
 - pass: 2
   by: noema-antistall0609
   at: '2026-12-19T11:12:28+00:00'
   verdict: clean
-  note: 'pass2 non-minting noema wake0609 answering r-2456: pair diff only side paths/instance_id; input_space names unit-13 S2 prev S1 matching scope unit-13/S2 (C71 repaired, REG21 S5 flaw gone); source pins hash-match live blobs segments 5f9da1b0 transcript 488d3f02 standards 02ed877b; deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S1-noema-PROD both DONE at fresh head; input_sha/skill_sha identical both copies; held_on empty; promoted PENDING->CLAIMABLE'
+  note: 'pass2 non-minting noema wake0609 answering r-2456: pair diff only side paths/instance_id; input_space names unit-13 S2 prev S1 matching scope unit-13/S2 (C71 repaired, REG21 S5 flaw gone); source
+    pins hash-match live blobs segments 5f9da1b0 transcript 488d3f02 standards 02ed877b; deps PDF-SEGMENT-U13-ravi-PROD + PDF-SEG-CONTEXT-U13S1-noema-PROD both DONE at fresh head; input_sha/skill_sha identical
+    both copies; held_on empty; promoted PENDING->CLAIMABLE'
   side: noema
 minted_by: ravi
 history:
@@ -158,9 +163,20 @@ history:
 - 2026-12-19T11:14:44+00:00 CLAIMABLE->CLAIMED by Execute-0613
 - 2026-12-19T11:15:38+00:00 CLAIMED->RUNNING
 - 2026-12-19T11:15:38+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U13S2-noema-REG24/context_pack.md
+- 2026-12-19T11:25:41+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0623
 kill_at: '2026-12-19T11:34:44+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U13S2-noema-REG24/context_pack.md
 maker_run: Execute-0613
+side_review:
+  by: noema-antistall0623
+  verdict: 'yes'
+  evidence: 'pack sampled 0/5 wrong: one Purpose, carry_in unit-13/S1, S2 beats B103.3/B103.4 panels P4/P5 no consolidations in segments.json, both narration quotes verbatim in locked unit-13 transcript,
+    all 4 distinct cites in tree at pin dba5713c'
+  at: '2026-12-19T11:25:41+00:00'
+side_reviews:
+- by: noema-antistall0623
+  verdict: 'yes'
+  at: '2026-12-19T11:25:41+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
