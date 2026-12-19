@@ -1,0 +1,20 @@
+session_id: bc8e9c28-b3c6-4eef-95ab-964766e9576e
+04:35:00 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+04:35:02 step 1 EXIT 0 914602a1f8
+04:35:02 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+04:35:03 step 2 EXIT 0 seen
+04:35:03 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+04:35:03 step 3 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) ·
+04:35:03 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+04:35:03 step 4 EXIT 0 production
+04:35:03 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0434 --side ravi --claim
+04:35:12 step 5 EXIT 3 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+04:35:12 step 6 RUN grep -h '^lifecycle:' plans/job_instances/*.md 2>/dev/null | sort | uniq -c; echo ---PENDING---; grep -l '^lifecycle: PENDING' plans/job_instances/*.md 2>/dev/null | head -20; echo ---CLAIMABLE---; grep -l '^lifecycle: CLAIMABLE' plans/job_instances/*.md 2>/dev/null | head -20; echo ---SUBMITTED_INREVIEW---; grep -lE '^lifecycle: (SUBMITTED|IN_REVIEW)' plans/job_instances/*.md 2>/dev/null | head -20
+04:35:12 step 6 EXIT 0 27 lifecycle: CANCELLED
+04:35:12 DECIDE worker PART A only; PART B agent reviews after TLDR lands
+04:35:18 step 7 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C149 --what 'Mint ravi-side TestB-claimable test work: lane_wake exit3 NONE claimable at 0434, 0 CLAIMABLE/SUBMITTED/IN_REVIEW, sole PENDING PDF-LEGIBILITY-U8-ravi-R53 not claimable' --evidence 'TestB 0434 lane_wake exit3 NONE claimable; queue 0 CLAIMABLE 0 SUBMITTED/IN_REVIEW 1 PENDING PDF-LEGIBILITY-U8-ravi-R53; resp-debt 6 oldest 20261218-1603; fresh head 914602a1f8; repeats A-37/A-1204'
+04:35:19 step 7 EXIT 0 A-1205
+04:35:37 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0434 'TestB wakeup 0434 picked none exit3 starved' --files plans/hq/lane_wakeup/TestB/20261219-0434.md plans/hq/lane_wakeup/TestB/20261219-0434.session.log plans/hq/asks.jsonl --author ravi
+04:35:38 step 8 EXIT 0 queued TLDR-B0434
+04:35:46 step 9 RUN verify TLDR file + queued id TLDR-B0434, session RUN corrected to 9 incl jobcommit+verify, requeue
+04:35:46 step 9 EXIT 0 queued TLDR-B0434 verified local

@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-B0434",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0434.md",
+   "hq/lane_wakeup/TestB/20261219-0434.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB wakeup 0434 picked none exit3 starved"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0434 picked none exit3 starved",
+  "enqueued_at": 1797672938.039133
+ },
+ {
+  "job_id": "SWEEP-0436",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-0433__context__0433.md",
+   "hq/team_ravi/testb-20261219-0433__testb__0433.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
