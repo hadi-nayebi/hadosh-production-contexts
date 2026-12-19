@@ -6589,3 +6589,5 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T01:22:31Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T01:22:36Z"}
 {"ev": "add", "id": "A-1047", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "communication", "what": "present Ravi U9 v2 (non-maker 82, first competition PDF >=80) to Hadi as 80 checkpoint and record verdicts: verdicts.jsonl still 0 bytes despite Hadi rejecting Noema U6 v4 19:42; score U6 v2 + U10 v2 (only unscored Ravi latest versions besides U8 v3 78 scored manifesto20)", "evidence": "manifesto20 workers C/F 20:05-20:17 EST: Ravi 9/9 PDFs, U9 v2 82, U11 v3 79, U8 v3 78, U14 v2 78; Noema 9/9 scores invalidated, approvals 0-0, verdicts.jsonl 0 bytes", "concept": "C456", "ts": "2026-12-19T01:22:59Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T01:26:52Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T01:26:56Z"}

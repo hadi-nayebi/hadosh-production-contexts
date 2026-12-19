@@ -1,0 +1,150 @@
+[
+ {
+  "job_id": "TLDR-1957d",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1957 asks",
+  "enqueued_at": 1797643108.4996424
+ },
+ {
+  "job_id": "TLDR-2011",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-2011-resp.md",
+   "hq/lane_wakeup/Context/20261218-2011-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2011",
+  "enqueued_at": 1797643162.9098685
+ },
+ {
+  "job_id": "DEV-2006",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2326.lock",
+   "hq/inbox_ravi/r-2326.md",
+   "plan/DESIGN_LOG.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/deviation_queue.json"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "deviation round28: round27 DONE 0/10, deviation 301/457 up4, 10 agreed keep-order",
+  "enqueued_at": 1797643204.0173051
+ },
+ {
+  "job_id": "TLDR-B2016",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261218-2016.md",
+   "hq/lane_wakeup/TestB/20261218-2016.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 2016 wakeup picked none exit4",
+   "catalog/done: TestB 2016 wakeup picked none exit4 corrected asks count"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2016 wakeup picked none exit4 final",
+  "enqueued_at": 1797643210.012053
+ },
+ {
+  "job_id": "TLDR-2017",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261218-2016-resp.md",
+   "hq/lane_wakeup/TestB/20261218-2016-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2016 accept",
+  "enqueued_at": 1797643336.5178823
+ },
+ {
+  "job_id": "TLDR-2018",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261218-2018.md",
+   "hq/lane_wakeup/Context/20261218-2018.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2018 picked none mint starved",
+  "enqueued_at": 1797643389.131968
+ },
+ {
+  "job_id": "SYNC-MERGE-2026",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/74720.md",
+   "jobs/ctx/74767.md",
+   "jobs/ctx/74814.md",
+   "jobs/ctx/74861.md",
+   "jobs/ctx/74908.md",
+   "jobs/ctx/75096.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 23,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 6 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2028",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261218-2024__context__2024.md",
+   "hq/team_ravi/testb-20261218-2022__testb__2022.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

@@ -1,0 +1,15 @@
+session_id: TestB-20261218-2016-worker-d024976f
+20:16:36 step 1 RUN git fetch muse/sz-jobs; ls wakeup type
+20:16:36 step 1 EXIT 0 FETCH_HEAD bd8c25dd5f
+20:16:49 step 2 RUN asks seen/open/lens; ls lane_wakeup/TestB tail
+20:16:52 step 2 EXIT 0 asks+prev listed
+20:17:13 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2016 --side ravi --claim
+20:18:58 step 3 EXIT 4 lane_wake claim (see scratch output)
+20:19:16 step 4 RUN asks open to scratch; scan instances lifecycle counts; critique audit REG13-R
+20:19:22 step 4 EXIT 0 owed scan done
+20:19:59 DECIDE picked none exit4; repeat A-921 not new ask; REG13-R claimed Production-2009 so no pass owed offered
+20:19:59 step 5 RUN write TLDR 20261218-2016.md
+20:20:00 step 5 EXIT 0 TLDR written
+20:20:00 step 6 RUN python3 plans/context/jobcommit.py TLDR-B2016 wakeup --files TLDR sessionlog --author ravi
+20:20:10 step 6 EXIT 0 jobcommit TLDR-B2016
+20:20:33 DECIDE critique: asks regex counted referenced ids 129 vs 124 line-start; fix TLDR
