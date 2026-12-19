@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "SPEC-1236a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 664,
+  "lines_removed": 661,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 316",
+  "enqueued_at": 1797701938.4758763
+ },
+ {
+  "job_id": "TLDR-B1236",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-1236.md",
+   "hq/lane_wakeup/TestB/20261219-1236.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U7S2-noema-REG41.md"
+  ],
+  "deletes": [],
+  "lines_added": 53,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1236 REG41 noema S2 context pack submitted",
+  "enqueued_at": 1797701956.4356337
+ },
+ {
+  "job_id": "TLDR-P1235",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-1235.md",
+   "hq/lane_wakeup/Production/20261219-1235.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U7S4-ravi-REG43.md"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1235 REG43 submitted",
+  "enqueued_at": 1797701957.7927501
+ },
+ {
+  "job_id": "TLDR-1234a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U7S5-noema-REG44.md",
+   "job_instances/PDF-SEG-CONTEXT-U7S5-ravi-REG44.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "REG44 mint U7S5 pair",
+  "enqueued_at": 1797701959.845255
+ }
+]

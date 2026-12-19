@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U7S2-noema-REG41
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG41 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S2 (panels P3,P4; beats B068, B068.1) from DONE PDF-SEGMENT-U7-pool-PROD; earlier unit-07 SEG-CONTEXT pairs covered only S1 (REG1), S2 has only a ravi PROD copy, and S2 is the next unpaired segment in
@@ -162,6 +162,7 @@ history:
 - 2026-12-19T17:36:36+00:00 CLAIMABLE->CLAIMED by TestB-1236
 - 2026-12-19T17:38:22+00:00 CLAIMED->RUNNING
 - 2026-12-19T17:38:22+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U7S2-noema-REG41/context_pack.md
+- 2026-12-19T17:39:52+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 maker_run: TestB-1236
 held_minutes: 0
 kill_at: '2026-12-19T17:56:36+00:00'
@@ -171,6 +172,16 @@ paired_makers:
 - Context
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U7S2-noema-REG41/context_pack.md
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: 'checks 2/2; sampled 5 claims: (1) Purpose third number material cabin cottage pull apart (2) S2 index2 P3 B068 P4 B068.1 (3) P3 balloon verbatim (4) P4 balloon verbatim (5) 13 arrows local
+    space; wrong 0/5; cites blobs resolved at b12cac96e7cd'
+  at: '2026-12-19T17:39:52+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-19T17:39:52+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

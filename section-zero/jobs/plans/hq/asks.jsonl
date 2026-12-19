@@ -9075,3 +9075,6 @@
 {"ev": "lens", "job": "sz-spec-gap-audit", "resp": "production", "ts": "2026-12-19T17:37:25Z"}
 {"ev": "add", "id": "A-1416", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Picker claims instance not yet on FETCH_HEAD (unlanded mint): fresh-git claim check half 1 has no evidence, so claim provenance rests on local tree only", "evidence": "Context 1234 lane_wake WARN PDF-SEG-CONTEXT-U7S3-ravi-REG42 fresh-git claim check instance not on FETCH_HEAD, claimed and sealed SUBMITTED checks 2/2, cites verified at 3cca3c6b", "concept": "C188", "ts": "2026-12-19T17:37:50Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T17:38:30Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T17:40:13Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T17:40:14Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T17:40:42Z"}

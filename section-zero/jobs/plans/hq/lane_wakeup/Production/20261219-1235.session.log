@@ -1,0 +1,14 @@
+session_id: prod-1235-1bd8f0bb
+12:36:03 step 1 RUN git fetch repo muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 1232/1232-resp + asks seen/open/lens
+12:36:03 step 1 EXIT 0 fetch 3cca3c6b6b; asks 206 open; lens growth
+12:36:03 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1235 --side ravi --run-kind production --claim
+12:36:19 step 2 EXIT 0 CLAIMED PDF-SEG-CONTEXT-U7S4-ravi-REG43 kill 17:56:07Z injected skill+history
+12:36:40 step 3 RUN read history files + segments.json S4 + transcript B073/B075.1/B072 + REG41 pack
+12:37:44 step 3 EXIT 0 history read; S4 P7-P9 B073/B075.1/B072 verified; source blobs match pins at 3cca3c6b; DECIDE cite that commit, exact balloons, no S3/S5 content, no invented P8 visual
+12:37:44 step 4 RUN write context_pack.md + submit.md
+12:38:12 step 4 EXIT 0 pack+submit written
+12:38:12 step 5 RUN deliverable checks 1+2
+12:38:34 step 5 EXIT 0 checks 2/2 PASS
+12:38:34 step 6 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U7S4-ravi-REG43 --by Production-1235 --output plans/job_instances/PDF-SEG-CONTEXT-U7S4-ravi-REG43/context_pack.md
+12:38:47 step 6 EXIT 0 SUBMITTED own 2.5 ENG-seal-12383403 queued
+12:38:47 step 7 RUN write TLDR 20261219-1235.md + jobcommit TLDR-P1235

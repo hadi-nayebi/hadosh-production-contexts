@@ -1,0 +1,23 @@
+session_id: testb-worker-20261219-1236
+12:36:04 step 1 RUN cd ~/workspace/section-zero/polish && date; ls OPS-LANE-WAKEUP; git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 FETCH_HEAD
+12:36:08 step 1 EXIT 0 fresh head cbb11f8f0f n-3173 wake1228
+12:36:20 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md (v15)
+12:36:20 step 2 EXIT 0 type v15 read
+12:36:35 step 3 RUN cat plans/hq/lane_wakeup/TestB/20261219-1233.md; ls 1233-resp; asks.py seen/open/lens --job sz-testb-lane-tldr
+12:36:36 step 3 EXIT 0 prev picked none exit4, resp exists, asks seen, 313+ open incl A-37 REPEATED, lens communication
+12:37:00 step 4 DECIDE claim via picker exactly, never hand-pick; multitask streams listed in actions
+12:37:10 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1236 --side ravi --claim
+12:37:17 step 4 EXIT 0 CLAIMED PDF-SEG-CONTEXT-U7S2-noema-REG41 other-side D64 30m, resp-debt 10 oldest 20261218-1603, SKIPPED noema REG40/42/43 + ravi REG40 IN_REVIEW
+12:37:30 step 5 RUN read claim instructions file TestB-1236-PDF-SEG-CONTEXT-U7S2-noema-REG41.md in full
+12:37:30 step 5 EXIT 0 type PDF-SEG-CONTEXT@v12, history 5 lines 6 files
+12:37:45 step 6 RUN head history files ravi-REG41, REG39-R, TestB 1230, 1233-resp, 1233, _later/PDF-SEG-CONTEXT, claimed instance
+12:37:45 step 6 EXIT 0 all 6 history files read; REG39 whole-group standards absence noted
+12:38:00 step 7 RUN read segments.json S2 + transcript B066-B076 + instance fills; git fetch; rev-parse pinned blobs at FETCH_HEAD
+12:38:05 step 7 EXIT 0 pins match at b12cac96e7cd: segments 8f82a9dd transcript b7665d70 standards 02ed877b
+12:38:10 step 8 DECIDE build pack from locked transcript/segments only, exact balloons, whole standards groups, no S1 repeat, no S3 invention, no ravi pack copied
+12:38:15 step 9 RUN write context_pack.md + submit.md; pdf_checks context + purpose grep; container_checks note
+12:38:17 step 9 EXIT 0 CHECK1 PASS exit0, CHECK2 note PASS exit0
+12:38:22 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U7S2-noema-REG41 --output context_pack.md --by TestB-1236
+12:38:22 step 10 EXIT 0 SUBMITTED own 1.8 min, ENG-seal-12382213 queued
+12:38:40 step 11 RUN grep REG40-43 lifecycles; asks.py lens --next
+12:38:41 step 11 EXIT 0 REG42/43 noema CLAIMABLE, ravi REG42 SUBMITTED, ravi REG43 CLAIMED Production-1235, lens allocation

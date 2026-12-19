@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U7S4-ravi-REG43
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG43 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-07
   S4 (panels P7,P8,P9; beats B073, B075.1, B072) from DONE PDF-SEGMENT-U7-pool-PROD; earlier unit-07 SEG-CONTEXT pairs covered S1 (REG1), S2 (REG41) and S3 (REG42), S4 has only a pool-PROD copy, and S4
@@ -163,11 +163,22 @@ history:
 - 2026-12-19T17:36:07+00:00 CLAIMABLE->CLAIMED by Production-1235
 - 2026-12-19T17:38:34+00:00 CLAIMED->RUNNING
 - 2026-12-19T17:38:34+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U7S4-ravi-REG43/context_pack.md
+- 2026-12-19T17:40:18+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
 maker_run: Production-1235
 held_minutes: 0
 kill_at: '2026-12-19T17:56:07+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U7S4-ravi-REG43/context_pack.md
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: 'sampled 5 claims: (1) purpose boat map left steps houseboat house cutter patrol kinds one origin; (2) S4 segment 4 of 5 P7-P9 B073 B075.1 B072; (3) P7 balloon exact B073; (4) P8 balloon exact
+    B075.1; (5) P9 balloon exact B072; wrong-count 0/5, cites resolved @3cca3c6b'
+  at: '2026-12-19T17:40:18+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-19T17:40:18+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
