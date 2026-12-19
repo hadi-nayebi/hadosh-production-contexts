@@ -1,0 +1,13 @@
+session_id: testb-worker-20261219-0400-78752-96
+04:00:43 step 1 RUN read prior TLDR/resp + OPS-LANE-WAKEUP.md
+04:00:43 step 1 EXIT 0 prior 0355 pair present, WAKEUP v15 read
+04:00:43 step 2 RUN git fetch repo; asks seen/open/lens
+04:00:47 step 2 EXIT 0 fetch ok, asks seen/open 211, lens allocation
+04:00:47 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0400 --side ravi --claim
+04:01:03 step 3 EXIT 4 NONE claimable, 5 SKIPPED side/own-side, resp-debt 6
+04:01:03 DECIDE picked none valid: no eligible review/xrev/pass2 for TestB; R30 IN_REVIEW awaits other side, WAKEUP-noema R15/R16 await own-side stamp
+04:01:03 step 4 RUN asks.py add MINT picked-none
+04:01:13 step 4 EXIT 0 ask A-1196 added
+04:01:13 DECIDE critique1 TLDR shape vs WAKEUP v15 picked-none coherence (stamps none/none, checks 1/1, queued TLDR-B0400); critique2 no eligible review claimed, resp-debt and starved-lane routed not hidden
+04:01:13 step 5 RUN write TLDR 0400 + jobcommit TLDR-B0400
+04:01:17 step 5 EXIT 0 jobcommit queued TLDR-B0400

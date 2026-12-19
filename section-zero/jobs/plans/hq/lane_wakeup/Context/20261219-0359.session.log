@@ -1,0 +1,25 @@
+session_id: ctx-worker-20261219-0359-1797670795
+04:00:06 DECIDE stamp 0359; previous 0356 wake paired with resp; read OPS-LANE-WAKEUP v15 before claim
+04:00:06 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+04:00:07 step 1 EXIT 0 0 lines
+04:00:07 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+04:00:07 step 2 EXIT 0 1 lines
+04:00:07 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+04:00:07 step 3 EXIT 0 147 lines
+04:00:07 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+04:00:07 step 4 EXIT 0 1 lines
+04:00:07 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0359 --side ravi --claim
+04:00:12 step 5 EXIT 4 8 lines
+04:00:29 step 6 RUN grep -H -E '^(lifecycle|claimed_by):' plans/job_instances/OPS-LANE-WAKEUP-ravi-R15-R.md plans/job_instances/OPS-LANE-RESPOND-noema-R17.md plans/job_instances/OPS-LANE-RESPOND-noema-R18.md plans/job_instances/OPS-LANE-WAKEUP-noema-R15.md plans/job_instances/PDF-RAISE10-U8-ravi-R30.md plans/job_instances/OPS-LANE-WAKEUP-noema-R16.md
+04:00:29 step 6 EXIT 0 12 lines live+skipped lifecycles verified
+04:00:47 step 7 RUN write TLDR 20261219-0359.md picked-none exit4
+04:00:47 step 7 EXIT 0 TLDR written
+04:00:47 step 8 RUN python3 plans/core/jobs/tldr_flaw_check.py plans/hq/lane_wakeup/Context/20261219-0359.md
+04:00:47 step 8 EXIT 1 tldr_flaw_check 4 lines
+04:00:58 DECIDE step8 tldr_flaw_check is a different format (flaw/action/owner lines); rerun OPS-LANE-WAKEUP deliverable1 check as step9, TLDR session RUN corrected to 10
+04:00:58 step 9 RUN OPS-LANE-WAKEUP deliverable1 check on plans/hq/lane_wakeup/Context/20261219-0359.md
+04:00:58 step 9 EXIT 0 deliverable1 shape check
+04:01:01 step 10 RUN python3 plans/context/jobcommit.py TLDR-0359 Context wakeup 0359 picked-none exit4 --files plans/hq/lane_wakeup/Context/20261219-0359.md plans/hq/lane_wakeup/Context/20261219-0359.session.log plans/hq/asks.jsonl --author ravi
+04:01:02 step 10 EXIT 0 2026-12-19 04:01:02 QUEUED TLDR-0359 report/done: Context wakeup 0359 picked-none exit4 (4 files, depth 1)
+04:01:09 step 11 RUN python3 plans/context/jobcommit.py TLDR-0359 Context wakeup 0359 picked-none exit4 session-count fix --files plans/hq/lane_wakeup/Context/20261219-0359.md plans/hq/lane_wakeup/Context/20261219-0359.session.log plans/hq/asks.jsonl --author ravi
+04:01:10 step 11 EXIT 0 2026-12-19 04:01:10 QUEUED TLDR-0359 report/done: Context wakeup 0359 picked-none exit4 session-count fix (4 files, depth 2)

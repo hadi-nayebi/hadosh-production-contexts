@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "TLDR-0359",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0359-resp.md",
+   "hq/lane_wakeup/Context/20261219-0359-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0359.md",
+   "hq/lane_wakeup/Context/20261219-0359.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 75,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context wakeup 0359 picked-none exit4",
+   "report/done: Context wakeup 0359 picked-none exit4 session-count fix"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0359",
+  "enqueued_at": 1797670862.8504713
+ },
+ {
+  "job_id": "TLDR-B0400",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0400.md",
+   "hq/lane_wakeup/TestB/20261219-0400.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0400 picked none exit4 starved, A-1196",
+  "enqueued_at": 1797670877.313507
+ },
+ {
+  "job_id": "SWEEP-0402",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/team_ravi/testb-20261219-0400__testb__0400.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
