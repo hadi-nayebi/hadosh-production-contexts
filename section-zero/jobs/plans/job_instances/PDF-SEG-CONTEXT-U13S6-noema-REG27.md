@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S6-noema-REG27
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG27 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-13 S6 (panels P13,P14; beats B104.2,B104.3, no consolidations) from DONE PDF-SEGMENT-U13-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-13 S6 (earlier unit-13: S1 REG10,
@@ -157,9 +157,19 @@ history:
 - 2026-12-19T12:03:38+00:00 CLAIMABLE->CLAIMED Execute-0701
 - 2026-12-19T12:04:43+00:00 CLAIMED->RUNNING Execute-0701 pack built P13-P14
 - 2026-12-19T12:04:43+00:00 RUNNING->SUBMITTED Execute-0701 sealed
+- 2026-12-19T12:07:58+00:00 SUBMITTED->IN_REVIEW side-review yes by noema-antistall0703
 maker_run: exec0701-20261219-reg27-context
 kill_at: '2026-12-19T12:23:38+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U13S6-noema-REG27/context_pack.md
+side_review:
+  by: noema-antistall0703
+  verdict: 'yes'
+  evidence: 'side-review wake0703: pack sampled fresh vs locked transcript - B104.2/B104.3 balloons verbatim, visual guess-vs-real flick threads re-thicken and text streams guess points tighten match transcript rows, exactly one Purpose, carry_in unit-13/S5, standards T1-T4 V1-V45 whole, panels P13/B104.2 P14/B104.3 no consolidations, submit note instance+result present, 0/5 sampled wrong; by != claimed_by Execute-0701'
+  at: '2026-12-19T12:07:58+00:00'
+side_reviews:
+- by: noema-antistall0703
+  verdict: 'yes'
+  at: '2026-12-19T12:07:58+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
