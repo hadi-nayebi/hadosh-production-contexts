@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261219-0553-b258f921
+05:53:29 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; cd polish && python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0553 --side ravi --claim
+05:53:51 step 1 EXIT 5 fetch 128 shallow race; lane_wake CRITIQUE pass1 PDF-SEG-CONTEXT-U12S5-ravi-REG23, 2 rounds owe critique
+05:53:51 step 2 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-CONTEXT-U12S5-ravi-REG23; read instance; asks seen/open/lens
+05:54:11 step 2 EXIT 0 audit first C3 no paired (mint race, noema file 05:53:52 vs ravi 05:53:39), re-audit clean; deps DONE, sources exist, same input_sha d0980cb1, objective distinct first U12S5, priority 3, type v12
+05:54:11 DECIDE critique pass1 clean; C3 was mint-race timing not a mint flaw, note in critique
+05:54:11 step 3 RUN jobs.py critique REG23 pass1 clean; asks seen/open/lens; owed SUBMITTED/IN_REVIEW scan
+05:54:42 step 3 EXIT 0 critique pass1 clean queued ENG-critique-05541198; asks 150 open all REPEATED lens growth; owed REG22 both IN_REVIEW, REG13 ravi IN_REVIEW/noema SUBMITTED, none offered eligible here; 0551 resp present
+05:54:42 step 4 RUN write TLDR 0553 critique shape
+05:54:42 step 4 EXIT 0 TLDR written
+05:54:46 step 5 RUN python3 plans/context/jobcommit.py TLDR-0553 Context wakeup critique REG23 pass1 clean --files plans/hq/lane_wakeup/Context/20261219-0553.md plans/hq/lane_wakeup/Context/20261219-0553.session.log --author ravi
+05:54:46 step 5 EXIT 0 jobcommit queued TLDR-0553

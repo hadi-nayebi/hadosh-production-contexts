@@ -63,20 +63,20 @@ compartment: segment
 info_flow: transcript->PDF
 deliverables:
 - kind: context_pack
-  path: plans/job_instances/PDF-SEG-CONTEXT-U12S5-noema-REG20/context_pack.md
-  check: 'python3 plans/core/jobs/pdf_checks.py context plans/job_instances/PDF-SEG-CONTEXT-U12S5-noema-REG20/context_pack.md --unit unit-12 --segment S5 --segment-index 5 --prev-segment S4 --standards-ids
+  path: plans/job_instances/PDF-SEG-CONTEXT-U12S5-noema-REG23/context_pack.md
+  check: 'python3 plans/core/jobs/pdf_checks.py context plans/job_instances/PDF-SEG-CONTEXT-U12S5-noema-REG23/context_pack.md --unit unit-12 --segment S5 --segment-index 5 --prev-segment S4 --standards-ids
     "T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44 V45" --root . && test
-    "$(grep -c ''^- Purpose: '' plans/job_instances/PDF-SEG-CONTEXT-U12S5-noema-REG20/context_pack.md)" = 1'
+    "$(grep -c ''^- Purpose: '' plans/job_instances/PDF-SEG-CONTEXT-U12S5-noema-REG23/context_pack.md)" = 1'
 - kind: hq_note
-  path: plans/job_instances/PDF-SEG-CONTEXT-U12S5-noema-REG20.files/submit.md
-  check: python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-SEG-CONTEXT-U12S5-noema-REG20.files/submit.md --instance PDF-SEG-CONTEXT-U12S5-noema-REG20 --keys result
+  path: plans/job_instances/PDF-SEG-CONTEXT-U12S5-noema-REG23.files/submit.md
+  check: python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-SEG-CONTEXT-U12S5-noema-REG23.files/submit.md --instance PDF-SEG-CONTEXT-U12S5-noema-REG23 --keys result
 git_schema: {}
 written_by: Noema
-instance_id: PDF-SEG-CONTEXT-U12S5-noema-REG20
+instance_id: PDF-SEG-CONTEXT-U12S5-noema-REG23
 type_version: 12
 lifecycle: PENDING
 held_on: ''
-objective: 'REGRESSION round REG20 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
+objective: 'REGRESSION round REG23 (graduated PDF-SEG-CONTEXT re-tested at current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-12 S5 (panels P11,P12; beats B101.1,B101.2, no consolidations) from DONE PDF-SEGMENT-U12-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-12 S5 (earlier unit-12: S4 REG3, S2
   REG6, S7 REG15). Owed work: production pack PDF-SEG-CONTEXT-U12S5-ravi-PROD exists, so this is before/after evidence at v12. Aspect: mid-late plain segment (index 5 of 7, prev S4 single-panel B101) with
   one beat per panel and no consolidation - the pack must carry the S4->S5 hand-off and keep each panel line exact, from the locked transcript only. Same input both sides; paired copy minted same batch.
@@ -96,9 +96,9 @@ scope:
   scene: ''
   beat: ''
 target_files:
-- plans/job_instances/PDF-SEG-CONTEXT-U12S5-noema-REG20.md
-- plans/job_instances/PDF-SEG-CONTEXT-U12S5-noema-REG20/context_pack.md
-- plans/job_instances/PDF-SEG-CONTEXT-U12S5-noema-REG20.files/submit.md
+- plans/job_instances/PDF-SEG-CONTEXT-U12S5-noema-REG23.md
+- plans/job_instances/PDF-SEG-CONTEXT-U12S5-noema-REG23/context_pack.md
+- plans/job_instances/PDF-SEG-CONTEXT-U12S5-noema-REG23.files/submit.md
 target_paths: []
 may_create_paths: []
 depends_on_instances:
@@ -124,12 +124,11 @@ lead_inbox: inbox_noema
 unit_dir: plans/context/units/unit-12
 transcript: plans/context/units/unit-12/TRANSCRIPT_LOCKED.md
 standards_file: plans/context/STANDARDS.draft.json
-context_pack: plans/job_instances/PDF-SEG-CONTEXT-U12S5-noema-REG20/context_pack.md
+context_pack: plans/job_instances/PDF-SEG-CONTEXT-U12S5-noema-REG23/context_pack.md
 segment_index: 5
 prev_segment: S4
 git_root: .
 standards_ids: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44 V45
-minted_by: ravi
 input_space: unit-12 S5 plain one-beat-per-panel segment (PDF-SEGMENT-U12-ravi-PROD); first S5 context regression
 hadi_verdict: false
 transcript_sha: f3992f4494fbbc916955c9bb46e9fb8381077e23
@@ -137,25 +136,19 @@ skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 step_stamps_missing: true
 held_minutes: 0
 held_since: ''
+standards_sha: 02ed877b55a3918d22303713c825040800d81cb2
 input_sha: d0980cb16e488e34b6052bf6149704ade3b31eb4
 skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
 critique:
 - pass: 1
-  by: sprint0502
-  at: '2026-12-19T10:16:10+00:00'
-  verdict: fixed
-  note: 'pass1 sprint0502, 2 iterations: it1 APPLY blocked proven: PDF-STAMP80 0 DONE (27: 2 CANCELLED 25 INVALIDATED), APPLY 0 open (4 CANCELLED 23 INVALIDATED), STAMP80/FINAL100 also not ready (no unit-06 STAMPS.md, chain fresh raw <80); chose next ready PDF-chain graduated SEG-CONTEXT REG20 U12S5 first-ever S5 round (P11/P12 B101.1/B101.2), deps SEGMENT-U12-ravi-PROD + SEG-CONTEXT-U12S4-ravi-PROD both DONE, prev S4 index5/7, targets absent, held_on empty pri3, same input both sides. it2 audit PENDING p0 C54 standards_sha missing inherited REG19 shape, fixed standards_sha git oid 02ed877b; pass2 owed non-minting noema, never self-pass'
+  by: mint0553
+  at: '2026-12-19T10:54:19+00:00'
+  verdict: clean
+  note: 'pass1 mint0553, 2 iterations: it1 delete+remint of flagged REG20 pair (n-3098 C54 standards_sha missing top-level, both PENDING unclaimed) as REG23 via clone_mint synthesize_pins gate; standards_sha 02ed877b55a3918d22303713c825040800d81cb2 now top-level both copies at mint, input_space unit-12 S5 matches scope S5/segment_index 5/prev S4, deps PDF-SEGMENT-U12-ravi-PROD + PDF-SEG-CONTEXT-U12S4-ravi-PROD both DONE, held_on empty priority 3 same input both sides. it2 mint_critique audit p0 clean both copies, all 3 source pins match git hash-object, input_sha d0980cb1 skill_sha 80910dfc identical both copies; pass2 owed non-minting noema, never self-pass'
   side: ravi
-  fixes:
-  - standards_sha=02ed877b55a3918d22303713c825040800d81cb2
-- pass: 2
-  by: noema-antistall0528
-  at: '2026-12-19T10:30:49+00:00'
-  verdict: flagged
-  note: 'pass2 non-minting noema answering r-2451 at head 33bb176e: C54 recurrence, third consecutive SEG-CONTEXT round (REG18 shape -> REG19 both copies -> REG20 both copies) - standards_file plans/context/STANDARDS.draft.json present with no top-level standards_sha field, while pass1 fixes list claims standards_sha=02ed877b55a3918d22303713c825040800d81cb2 fixed; the fix landed only in the critique note, never in front matter, so the embedded resolve-pin pair (standards_file, standards_sha) still flags present-without-pin and the source-entry sha does not satisfy it. Everything else verified clean this wake: all three source blob oids match pins exact at head (segments 1d02cb89, transcript f3992f44, standards 02ed877b), normalized pair diff side-paths only, input_sha d0980cb1 and skill_sha 80910dfc identical both copies, targets absent, held_on empty priority 3. Route: delete+remint both copies with standards_sha pinned top-level, or land the mint_critique gate that refuses a fixes-list claim with no matching front-matter field (the recurrence mechanism); do not promote PENDING->CLAIMABLE on this file.'
-  side: noema
+minted_by: ravi
 history:
-- 2026-12-19T10:15:24+00:00 PLANNED->PENDING minted
+- 2026-12-19T10:53:52+00:00 PLANNED->PENDING minted
 maker_run: ''
 ---
 # PDF-SEG-CONTEXT — Segment context pack

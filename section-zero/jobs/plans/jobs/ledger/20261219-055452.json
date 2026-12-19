@@ -1,0 +1,125 @@
+[
+ {
+  "job_id": "TLDR-B0522",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0522 picked none critique fallback flagged",
+  "enqueued_at": 1797675895.0504084
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U12S5-noema-REG23",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S5-noema-REG23.md"
+  ],
+  "deletes": [],
+  "lines_added": 169,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U12S5-noema-REG23",
+  "enqueued_at": 1797677633.5228746
+ },
+ {
+  "job_id": "ENG-critique-05541198",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S5-ravi-REG23.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-CONTEXT-U12S5-ravi-REG23",
+  "enqueued_at": 1797677652.0164938
+ },
+ {
+  "job_id": "TLDR-B0553",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0553.md",
+   "hq/lane_wakeup/TestB/20261219-0553.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0553 picked none exit4, A-1245",
+  "enqueued_at": 1797677664.245169
+ },
+ {
+  "job_id": "TLDR-0555a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S5-noema-REG23.md",
+   "job_instances/PDF-SEG-CONTEXT-U12S5-ravi-REG23.md",
+   "job_instances/PDF-SEG-CONTEXT-U12S5-noema-REG20.md",
+   "job_instances/PDF-SEG-CONTEXT-U12S5-ravi-REG20.md"
+  ],
+  "deletes": [
+   "job_instances/PDF-SEG-CONTEXT-U12S5-noema-REG20.md",
+   "job_instances/PDF-SEG-CONTEXT-U12S5-ravi-REG20.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 352,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "delete flagged REG20 pair (C54, n-3098) reminted as REG23 standards_sha top-level, pass1 clean both, pass2 owed noema",
+  "enqueued_at": 1797677671.9787798
+ },
+ {
+  "job_id": "TLDR-0554",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0553-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0553-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0553 accept",
+  "enqueued_at": 1797677681.8291743
+ },
+ {
+  "job_id": "TLDR-0553",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0553.md",
+   "hq/lane_wakeup/Context/20261219-0553.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup critique REG23 pass1 clean",
+  "enqueued_at": 1797677686.5555584
+ }
+]
