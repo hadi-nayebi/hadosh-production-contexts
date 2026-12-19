@@ -1,0 +1,7 @@
+session_id: learning-2257-worker-d00e2f43
+RUN sync.py exit 0 head d00e2f43789f77f97d272bac7261d6e49d7713b1 quota 4764/5000 compare ahead 12 changed 101 contracts OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml v1
+RUN audit.py exit 0 unclosed 36 resp_window Context3/Production3/TestB3/Learning0 total 9 noema_wakes 18 resps 0 condenser [] instances 1591 paths 53915 closure_gate 3/3 n-3045/r-2367/r-2369 verified
+DECIDE picked none: no CLAIMABLE side:noema condenser instance; bounded WAKEUP action-rate audit run instead; never mint, never side:ravi
+DECIDE missing resp does not block per PICKUP FIX; noted in findings/actions
+DECIDE prepare locally only per BATCHER RULE; commit queued TLDR-2257 for main batcher
+SKIP lane_wake.py claim: condenser census empty, nothing claimable to claim

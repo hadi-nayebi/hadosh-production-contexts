@@ -1,0 +1,6 @@
+session_id: worker-execute-20261218-2255-fd2fa89a
+RUN fetch.py compare d4b1e53ac17d...fd2fa89aadfe exit 0 (2 commits, 15 files, quota 4769/5000)
+RUN grep changed job_instances/inbox exit 0 (zero job_instances, zero inbox changes)
+RUN sync-set/types/resp-debt scan exit 0 (5/5 present; OPS-LANE-TLDR@v12 OPS-LANE-RESPOND@v16; debt 92 oldest 20261216-0341-xreview-noema; Execute tail ends 2249)
+DECIDE picked none: no CLAIMABLE side:noema builder instance; r-2367/r-2368/r-2369 lead items have no minted lane instance
+DECIDE prepare locally only, commit queued TLDR-2255 for main batcher; no remote write, no approval card

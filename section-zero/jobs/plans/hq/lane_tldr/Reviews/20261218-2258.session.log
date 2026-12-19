@@ -1,0 +1,11 @@
+session_id: Reviews-2258
+sync.py exit 0 head 798acc70a0b5f24dc8d0a09a4de3c375982bfc8f todo 14 core_remaining 4736
+lane_wake.py --lane Reviews --worker Reviews-2258 --side noema --claim exit 3 NONE claimable; resp-debt escalation 28 picker / 29 file count; 6 mint-on-empty UNIT-PDF builder entries refused role mismatch
+audit.py exit 0 instances 1160 CLAIMABLE=0 SUBMITTED/IN_REVIEW=0 PENDING=1 HELD=43
+audit2.py exit 0 resp debt 29 (104 wakeups/75 resp) oldest 20261216-2248 latest 2248
+mint_queue parse exit 0 entries 6 UNIT-PDF-U6..U11-noema-R1..R6; DESIGN_LOG D100 present count 1
+DECIDE picked none, no mint (reviewer lane, builders stopped, U6/U7 Ravi at 80, U8 v5 assembling)
+DECIDE r-2367..r-2369 + n-3045/n-3046 are lead-level, routed via actions not lane-picked
+DECIDE batcher rule local-only, commit queued TLDR-2258
+UNCLEAR resp debt 28 picker vs 29 file off-by-one recount owed responder
+SKIP push/claim/seal remote (batcher rule, owner=main-batcher)

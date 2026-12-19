@@ -1,0 +1,5 @@
+session_id: worker-execute-20261218-2258-798acc70
+RUN fetch.py exit 0 head 798acc70a0b5 quota 4738/5000 compare fd2fa89aadfe...798acc70a0b5 3 commits 27 files zero job_instances
+RUN grep n-3046 exit 0 builders stopped ready 0/0 resp-debt Execute 92 at its writing
+DECIDE picked none: no CLAIMABLE side:noema builder instance minted; n-3046 confirms ready 0/0
+DECIDE queued TLDR-2258 for main batcher per batcher rule; claim/seal direct route not used as nothing claimed
