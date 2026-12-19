@@ -1,0 +1,22 @@
+session_id: testb-worker-20261219074059-46108-1301
+07:41:04 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short=10 FETCH_HEAD; read previous wakeup/resp 0737
+07:41:07 step 1 EXIT 0 fresh head ad2d0ce013, previous pair 0737 present
+07:41:14 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open --job sz-testb-lane-tldr; lens --job sz-testb-lane-tldr --next
+07:41:14 step 2 EXIT 0 asks seen/open/lens captured to scratch/testb-0740-asks.txt
+07:41:23 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0740 --side ravi --claim
+07:41:37 step 3 EXIT 0 lane_wake output in scratch/testb-0740-lane.txt
+07:41:42 step 4 RUN read instructions file scratch/claims/TestB-0740-PDF-SEG-IMAGE-U13S7-ravi-REG13.md (610 lines) + history files it lists
+07:42:04 step 4 EXIT 0 history 6 files read; orphan-seal avoided by writing pages+submit before seal, skill pinned b624e724
+07:42:24 step 5 RUN verify source git shas + provenance prompt_sha/image_sha for P15/P16; view plates
+07:42:25 step 5 EXIT 0 sources/provenance verified, plates viewed P15 ribbon/sea P16 sphere
+07:42:43 step 6 RUN write pages.json+submit.md REG13; scan streams
+07:42:43 step 6 EXIT 0 pages.json+submit.md written verbatim, scan printed
+07:42:52 step 7 RUN python3 plans/core/jobs/jobs.py run-checks --live PDF-SEG-IMAGE-U13S7-ravi-REG13; python3 plans/core/jobs/layer_role_check.py plans/job_instances/PDF-SEG-IMAGE-U13S7-ravi-REG13.files/submit.md
+07:42:58 step 7 EXIT 0 run-checks, layer_role exit 0
+07:43:03 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U13S7-ravi-REG13 --output plans/job_instances/PDF-SEG-IMAGE-U13S7-ravi-REG13/pages.json --by TestB-0740
+07:43:04 step 8 EXIT 0 seal output in scratch/testb-0740-seal.txt
+07:43:19 DECIDE sealed REG13; owed: own-side stamp this run, xrev IN_REVIEW noema REG28 eligible, pass2 REG15-R owed noema not TestB; reuse A-37
+07:43:19 step 9 RUN write TLDR 20261219-0740.md
+07:43:19 step 9 EXIT 0 TLDR written
+07:43:25 step 10 RUN python3 plans/context/jobcommit.py TLDR-B0740 "TestB wakeup 0740 REG13 sealed" --files plans/job_instances/PDF-SEG-IMAGE-U13S7-ravi-REG13.md plans/job_instances/PDF-SEG-IMAGE-U13S7-ravi-REG13/pages.json plans/job_instances/PDF-SEG-IMAGE-U13S7-ravi-REG13.files/submit.md plans/hq/lane_wakeup/TestB/20261219-0740.md plans/hq/lane_wakeup/TestB/20261219-0740.session.log plans/hq/asks.jsonl --author ravi
+07:43:30 step 10 EXIT 0 jobcommit queued TLDR-B0740

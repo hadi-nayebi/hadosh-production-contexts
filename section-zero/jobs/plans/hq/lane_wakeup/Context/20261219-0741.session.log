@@ -1,0 +1,26 @@
+session_id: ctx-worker-20261219-0741-1797684096
+07:41:17 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-WAKEUP.md && date
+07:41:17 step 1 EXIT 0 type file present, stamp 20261219-0741
+07:41:20 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15) + plans/AGENTS.md + plans/job_types/AGENTS.md
+07:41:20 step 2 EXIT 0 read fresh type and house rules
+07:41:25 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:41:28 step 3 EXIT 0 fresh head ad2d0ce013 batch 07:40:52
+07:41:30 step 4 RUN ls -t plans/hq/lane_wakeup/Context/ | head -30; cat 20261219-0738.md + 20261219-0738-resp.md
+07:41:30 step 4 EXIT 0 previous wake 0738 paired with resp, picked none exit 4
+07:41:46 step 5 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+07:41:58 step 5 EXIT 0 asks seen/open 162 open all REPEATED oldest A-53; lens truth
+07:41:58 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0741 --side ravi --claim
+07:42:19 step 6 EXIT 0 REVIEW PDF-SEG-CONTEXT-U13S7-noema-REG28 cross-review fallback, INJECTED review+type v12, 2 SKIPPED
+07:42:19 step 7 RUN read instance PDF-SEG-CONTEXT-U13S7-noema-REG28.md front matter + deliverables list; ls partner
+07:42:24 step 7 EXIT 0 IN_REVIEW claimed Execute-0719, sources segments/transcript/standards pinned
+07:42:24 step 8 RUN cat context_pack.md + submit.md + partner context_pack.md; diff partner
+07:42:31 step 8 EXIT 0 pack 6 cited claims, partner ravi DONE, diff = noema shorter, same panels/beats/purpose substance
+07:42:31 step 9 RUN grep B104.[2-5] transcript; python segments.json S6/S7; rerun both deliverable checks verbatim
+07:42:46 step 9 EXIT 0 transcript B104.2-5 + segments S6/S7 match pack claims; checks pdf_checks PASS purpose=1, container note PASS (2/2)
+07:42:46 step 10 RUN census lifecycle CLAIMABLE/SUBMITTED/IN_REVIEW/PENDING in job_instances
+07:43:24 step 10 EXIT 0 census CLAIMABLE 0, CLAIMED 2 (REG13 pair), SUBMITTED 1 (REG16 noema), PENDING 1 (REG15-R); REG28 now DONE review yes ravi-Production-agent 12:42:55Z parallel stamp
+07:43:24 DECIDE verdict yes evidence 0/5 sampled wrong checks 2/2; worker does not stamp, agent concurs/verifies DONE and routes duplicate-offer A-244
+07:43:24 step 11 RUN write plans/hq/lane_wakeup/Context/20261219-0741.md TLDR
+07:43:39 step 11 EXIT 0 TLDR written STANDARD review, checks 2/2, F1 picker
+07:43:39 step 12 RUN python3 plans/context/jobcommit.py TLDR-0741 "Context 0741 cross-review REG28 evidence" --files plans/hq/lane_wakeup/Context/20261219-0741.md plans/hq/lane_wakeup/Context/20261219-0741.session.log --author ravi
+07:43:46 step 12 EXIT 0 QUEUED TLDR-0741 depth 2

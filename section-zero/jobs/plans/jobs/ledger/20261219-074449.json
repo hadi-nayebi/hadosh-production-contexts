@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-B0740",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0740.md",
+   "hq/lane_wakeup/TestB/20261219-0740.session.log",
+   "job_instances/PDF-SEG-IMAGE-U13S7-ravi-REG13.md"
+  ],
+  "deletes": [],
+  "lines_added": 61,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB wakeup 0740 REG13 sealed",
+  "enqueued_at": 1797684210.1882832
+ },
+ {
+  "job_id": "TLDR-0741",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0741.md",
+   "hq/lane_wakeup/Context/20261219-0741.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0741 cross-review REG28 evidence",
+  "enqueued_at": 1797684219.9281342
+ }
+]
