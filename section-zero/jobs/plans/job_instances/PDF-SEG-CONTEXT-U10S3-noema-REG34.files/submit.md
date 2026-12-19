@@ -1,0 +1,2 @@
+instance: PDF-SEG-CONTEXT-U10S3-noema-REG34
+result: context pack built for unit-10 S3 (P11-P15, B091.3/B091.4/B091.5/B094/B094.3) from locked transcript and DONE segments; one Purpose claim, carry_in unit-10/S2, standards T1-T4 V1-V45 whole groups, all claims cited at 488c483bb443; every invention starts as an idea, newness usefulness cleverness join and combine, ness itself the quality of being, all ness steps point the direction boat borrowed, no S4 step-back material

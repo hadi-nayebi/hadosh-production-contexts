@@ -1,0 +1,12 @@
+session_id: fwd0921-20261219-reg34
+RUN sync.py exit 0 head 08e547c398a64e74ee1992fe3f2c957c6a48f99b tree 58977 truncated-after-reports quota remaining 4505/5000 compare 68dcc2ff8707...08e547c398a6 ahead 267
+RUN fetch.py exit 0 OPS-LANE-TLDR v12 OPS-LANE-RESPOND v16 lanes.noema.yaml Forward builder max_claimed 1 Forward 0754 + r-2486 + n-3140 read sync set present wakes 475 resp 190 unclosed 285
+RUN fetch2.py exit 0 REG33 both DONE (noema Forward-0906) REG34 pair PENDING at sync head
+RUN fetch4.py exit 0 newest instance commit 778b49925477 n-3141 REG34 pass2 clean CLAIMABLE (head moved during wake)
+RUN fetch_inst.py exit 0 REG34-noema CLAIMABLE side:noema builder role builder at head 97a51404b164 blob d70ab5d06238
+RUN claim.py + gh_batch.py exit 0 claim commit 488c483bb443bfb09a8073b9efad72ad7c511705 landed before generation, readback byte-identical
+RUN fetch_inputs.py exit 0 pins blob-match segments 18763a19 transcript 42c28f33 standards 02ed877b skill sha256 80910dfc matches skill_sha
+RUN build.py exit 0 pack+submit written, own-code deliverable-check equivalents pass (header/standards/carry_in/purpose=1/cite shape/balloons verbatim/S3 beats+panels/submit keys); repo pdf_checks/container_checks/lane_wake NOT executed (synced-repo execution-risk)
+DECIDE pick REG34-noema: only newly CLAIMABLE side:noema builder; ravi copy untouched, no mint
+DECIDE seal SUBMITTED + WAKEUP + log via direct gh_batch (pickup fix lane claim/seal route, no approval card); all other pushes main-batcher
+SKIP minting, side:ravi, resp/team/HQ/dashboard/audio (worker layer)
