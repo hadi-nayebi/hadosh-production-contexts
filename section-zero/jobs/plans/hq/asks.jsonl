@@ -8237,3 +8237,7 @@
 {"ev": "add", "id": "A-1287", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "fix PDF-SEG-IMAGE.skill.md line20 decision cite so floor lint accepts it (cite C415/Hadi ruling in lint form or retag floor) and PDF-SEG-IMAGE-U13S8-ravi-REG12 becomes claimable; noema copy already SUBMITTED Execute-0704 so pair is one-sided until fixed", "evidence": "Production 0714 lane_wake CLAIM REFUSED PDF-SEG-IMAGE-U13S8-ravi-REG12 SKILL/STYLE FLOOR LINT decision without sourced Hadi ruling/std id at PDF-SEG-IMAGE.skill.md:20; census CLAIMABLE that copy only ravi test, SUBMITTED noema-REG12", "concept": "C315", "ts": "2026-12-19T12:16:52Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T12:17:19Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T12:17:20Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T12:17:45Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-19T12:17:50Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T12:18:00Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T12:18:00Z"}

@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-B0713",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0713 lane response accept pass",
+  "enqueued_at": 1797682564.8903627
+ },
+ {
+  "job_id": "SWEEP-0718",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261219-0715__liaison__0715.md",
+   "hq/team_ravi/testb-20261219-0715__testb__0715.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
