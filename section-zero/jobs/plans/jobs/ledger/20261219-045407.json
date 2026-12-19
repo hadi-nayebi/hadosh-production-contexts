@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "CLAIM-TestB-0452",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R40.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-FRESH-CHECK-U8-ravi-R40 by TestB-0452 before work",
+  "enqueued_at": 1797674011.7076514
+ },
+ {
+  "job_id": "SWEEP-0454",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0450-resp.md",
+   "hq/team_ravi/context-20261219-0451__context__0451.md",
+   "hq/team_ravi/production-20261219-0452__production__0452.md",
+   "hq/team_ravi/testb-20261219-0451__testb__0451.md"
+  ],
+  "deletes": [],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

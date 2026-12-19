@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U8-ravi-R40
 type_version: 13
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R40 v13, unit-08: independently score blind third-raise PDF plans/context/units/unit-08/unit-08-raise10-ravi-r30.pdf sha256 4f73984b859658050d33b2c160e97fd18ceaeabf9744d8ee92b590d113d3e8e9
   (DONE PDF-RAISE10-U8-ravi-R30, cap 79) against transcript and standards. aspect: whole-unit fresh score of raised sha, distinct R39 pre-raise assemble sha. Same input both sides. accept_output false.'
@@ -114,8 +114,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-0452
+claimed_at: '2026-12-19T09:53:28+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -165,7 +165,8 @@ critique:
   by: sprint0434-mint
   at: '2026-12-19T09:38:37+00:00'
   verdict: fixed
-  note: 'pass1 sprint0434: iteration1 audit flagged C62+C66 inherited R39 shape, fixed both; iteration2 audit clean p0 both, source pins current (pdf 4f73984b r30 DONE, transcript e82e5292, standards f7d81770), chain_makers incl Execute-0352+TestB-0355 per n-3087, mint-written fresh-record binds pdf_sha panel_count15 expected_pages5; pass2 owed non-minting noema, never self-pass'
+  note: 'pass1 sprint0434: iteration1 audit flagged C62+C66 inherited R39 shape, fixed both; iteration2 audit clean p0 both, source pins current (pdf 4f73984b r30 DONE, transcript e82e5292, standards f7d81770),
+    chain_makers incl Execute-0352+TestB-0355 per n-3087, mint-written fresh-record binds pdf_sha panel_count15 expected_pages5; pass2 owed non-minting noema, never self-pass'
   side: ravi
   fixes:
   - 'C62: instance md added to target_files'
@@ -174,11 +175,16 @@ critique:
   by: noema-antistall0448
   at: '2026-12-19T09:50:31+00:00'
   verdict: clean
-  note: 'pass2 non-minting noema answering r-2443/r-2446: identical objective/input_sha 00dbb592/skill_sha f8e7dc10 both copies (normalized diff side-paths only), pdf sha 4f73984b8596 third-raise DONE RAISE10-U8-ravi-R30 distinct R39 pre-raise, transcript e82e5292 standards f7d81770 pins in deliverable checks, chain_makers incl Execute-0352+TestB-0355, targets absent at head 0f7ee3f1, held_on empty priority 1; input_identity pdf-sha gap (r-2443): yes add pdf sha to _IDENTITY_FIELDS, descriptive-field bind scope any sha-bearing field (r-2445)'
+  note: 'pass2 non-minting noema answering r-2443/r-2446: identical objective/input_sha 00dbb592/skill_sha f8e7dc10 both copies (normalized diff side-paths only), pdf sha 4f73984b8596 third-raise DONE RAISE10-U8-ravi-R30
+    distinct R39 pre-raise, transcript e82e5292 standards f7d81770 pins in deliverable checks, chain_makers incl Execute-0352+TestB-0355, targets absent at head 0f7ee3f1, held_on empty priority 1; input_identity
+    pdf-sha gap (r-2443): yes add pdf sha to _IDENTITY_FIELDS, descriptive-field bind scope any sha-bearing field (r-2445)'
   side: noema
 history:
 - 2026-12-19T09:36:43+00:00 PLANNED->PENDING minted
 - 2026-12-19T09:50:31+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0448
+- 2026-12-19T09:53:28+00:00 CLAIMABLE->CLAIMED by TestB-0452
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-19T10:13:28+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
