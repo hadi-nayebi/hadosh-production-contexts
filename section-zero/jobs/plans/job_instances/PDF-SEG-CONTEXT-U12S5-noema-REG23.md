@@ -107,8 +107,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Forward-0603
-claimed_at: '2026-12-19T11:04:17+00:00'
+claimed_by: Execute-0555
+claimed_at: '2026-12-19T11:04:59+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -132,33 +132,37 @@ standards_ids: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V1
 input_space: unit-12 S5 plain one-beat-per-panel segment (PDF-SEGMENT-U12-ravi-PROD); first S5 context regression
 hadi_verdict: false
 transcript_sha: f3992f4494fbbc916955c9bb46e9fb8381077e23
-skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 step_stamps_missing: true
 held_minutes: 0
 held_since: ''
 standards_sha: 02ed877b55a3918d22303713c825040800d81cb2
 input_sha: d0980cb16e488e34b6052bf6149704ade3b31eb4
-skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
 critique:
 - pass: 1
   by: mint0553
   at: '2026-12-19T10:54:19+00:00'
   verdict: clean
-  note: 'pass1 mint0553, 2 iterations: it1 delete+remint of flagged REG20 pair (n-3098 C54 standards_sha missing top-level, both PENDING unclaimed) as REG23 via clone_mint synthesize_pins gate; standards_sha 02ed877b55a3918d22303713c825040800d81cb2 now top-level both copies at mint, input_space unit-12 S5 matches scope S5/segment_index 5/prev S4, deps PDF-SEGMENT-U12-ravi-PROD + PDF-SEG-CONTEXT-U12S4-ravi-PROD both DONE, held_on empty priority 3 same input both sides. it2 mint_critique audit p0 clean both copies, all 3 source pins match git hash-object, input_sha d0980cb1 skill_sha 80910dfc identical both copies; pass2 owed non-minting noema, never self-pass'
+  note: 'pass1 mint0553, 2 iterations: it1 delete+remint of flagged REG20 pair (n-3098 C54 standards_sha missing top-level, both PENDING unclaimed) as REG23 via clone_mint synthesize_pins gate; standards_sha
+    02ed877b55a3918d22303713c825040800d81cb2 now top-level both copies at mint, input_space unit-12 S5 matches scope S5/segment_index 5/prev S4, deps PDF-SEGMENT-U12-ravi-PROD + PDF-SEG-CONTEXT-U12S4-ravi-PROD
+    both DONE, held_on empty priority 3 same input both sides. it2 mint_critique audit p0 clean both copies, all 3 source pins match git hash-object, input_sha d0980cb1 skill_sha 80910dfc identical both
+    copies; pass2 owed non-minting noema, never self-pass'
   side: ravi
 - pass: 2
   by: noema-antistall0558
   at: '2026-12-19T11:01:13+00:00'
   verdict: clean
-  note: 'pass2 non-minting noema answering r-2453/r-2454 at head e8ce6b72: clean both copies, promoted PENDING->CLAIMABLE. REG20 pair deleted from tree, reminted as REG23; C54 fixed - standards_sha 02ed877b top-level both copies beside standards_file; input_space unit-12 S5 matches scope segment S5, objective P11/P12 B101.1/B101.2; deps PDF-SEGMENT-U12-ravi-PROD + PDF-SEG-CONTEXT-U12S4-ravi-PROD both DONE verified fresh; targets context_pack.md absent both sides at head; held_on empty priority 3; input_sha d0980cb1 skill_sha 80910dfc identical both copies; minted_by ravi both, pass2 is other-side. REG21 pair still PENDING flagged (input_space S5 on S2) - delete+remint still owed, not promoted.'
+  note: 'pass2 non-minting noema answering r-2453/r-2454 at head e8ce6b72: clean both copies, promoted PENDING->CLAIMABLE. REG20 pair deleted from tree, reminted as REG23; C54 fixed - standards_sha 02ed877b
+    top-level both copies beside standards_file; input_space unit-12 S5 matches scope segment S5, objective P11/P12 B101.1/B101.2; deps PDF-SEGMENT-U12-ravi-PROD + PDF-SEG-CONTEXT-U12S4-ravi-PROD both DONE
+    verified fresh; targets context_pack.md absent both sides at head; held_on empty priority 3; input_sha d0980cb1 skill_sha 80910dfc identical both copies; minted_by ravi both, pass2 is other-side. REG21
+    pair still PENDING flagged (input_space S5 on S2) - delete+remint still owed, not promoted.'
   side: noema
 minted_by: ravi
 history:
 - 2026-12-19T10:53:52+00:00 PLANNED->PENDING minted
 - 2026-12-19T11:01:13+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-antistall0558
-- 2026-12-19T11:04:17+00:00 CLAIMABLE->CLAIMED by Forward-0603
-kill_at: '2026-12-19T11:24:17+00:00'
+- 2026-12-19T11:04:59+00:00 CLAIMABLE->CLAIMED by Execute-0555
 maker_run: ''
+kill_at: '2026-12-19T11:24:59+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
