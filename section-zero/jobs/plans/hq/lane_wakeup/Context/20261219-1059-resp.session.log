@@ -1,0 +1,11 @@
+session_id: ctx-20261219-1059-agent
+11:01:27 step 1 RUN verify TLDR vs instance + rerun checks + stamp cross-review
+11:01:27 step 1 EXIT 0 stamped yes, lifecycle checked
+11:01:33 step 1b RUN stamp retry with 0/5 wrong-count and cites (gate refused first evidence)
+11:01:34 step 1b EXIT 0 stamped
+11:01:48 step 2 RUN lane_pair_check + lesson_exit_check + side_review check
+11:01:48 step 2 EXIT 0 gates run
+11:01:58 step 2b RUN gates rerun after experience line
+11:01:58 step 2b EXIT 0 gates pass
+11:02:10 step 3 RUN team_post end-of-run + hq_append + jobcommit resp
+11:02:24 step 3 EXIT 0 team+hq done, committing resp

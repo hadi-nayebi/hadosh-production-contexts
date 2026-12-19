@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-1059",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_wakeup/Context/20261219-1059-resp.md",
+   "hq/lane_wakeup/Context/20261219-1059-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "Context 1059 resp cross-review REG37 DONE",
+  "enqueued_at": 1797696151.6923134
+ },
+ {
+  "job_id": "SWEEP-1103",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
