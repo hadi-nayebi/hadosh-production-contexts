@@ -160,7 +160,7 @@ def check(plans, lo, hi):
                              "value": {"unit-%02d" % n: oa, "unit-%02d" % (n + 1): ob},
                              "expected": "both files name same owner for %s" % beat})
         if oa and ob and len(oa) == 1 and len(ob) == 1 and oa == ob:
-            owner = next(iter(set(oa)))
+            owner = oa[0]  # unhashable owner (list/dict) is H6, not exit 2 (round-8)
             if owner not in ("unit-%02d" % n, "unit-%02d" % (n + 1)):
                 findings.append({**base, "check": "H6 seam-owner-invalid",
                                  "value": {"unit-%02d" % n: oa, "unit-%02d" % (n + 1): ob},
@@ -333,6 +333,11 @@ def selftest():
         good(root)
         p = os.path.join(root, "context", "compartments", "unit-01.json")
         json.dump({"unit": []}, open(p, "w"))
+    def unhashable_owner(root):
+        so = [{"beat": "B009", "owner": ["unit-01"]}]
+        _write_unit(root, 1, ["B009"], {"carry_out": carry, "seam_owner": so})
+        _write_unit(root, 2, ["B010"], {"carry_in": carry, "seam_owner": so})
+    run("planted H6 unhashable owner, not exit 2", unhashable_owner, ["H6"])
     run("planted H5 unit is a list, not exit 2", unit_list, ["H5"])
 
     failed = 0
