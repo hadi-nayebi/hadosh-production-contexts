@@ -1,0 +1,41 @@
+[
+ {
+  "job_id": "TLDR-P0759",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0759.md",
+   "hq/lane_wakeup/Production/20261219-0759.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0759 wakeup picked none caught up xrev REG15-R owed",
+  "enqueued_at": 1797685267.8967748
+ },
+ {
+  "job_id": "ENG-seal-08014623",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U13S4-ravi-REG17.files/submit.md",
+   "job_instances/PDF-SEG-DRAFT-U13S4-ravi-REG17.md",
+   "job_instances/PDF-SEG-DRAFT-U13S4-ravi-REG17/briefs/P10.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U13S4-ravi-REG17/briefs/P10.txt",
+   "job_instances/PDF-SEG-DRAFT-U13S4-ravi-REG17/briefs/P9.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U13S4-ravi-REG17/briefs/P9.txt",
+   "job_instances/PDF-SEG-DRAFT-U13S4-ravi-REG17/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 74,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-DRAFT-U13S4-ravi-REG17, draft.j, P10.prompt., P10., P9.prompt., P9. +1 more",
+  "enqueued_at": 1797685307.0277863
+ }
+]

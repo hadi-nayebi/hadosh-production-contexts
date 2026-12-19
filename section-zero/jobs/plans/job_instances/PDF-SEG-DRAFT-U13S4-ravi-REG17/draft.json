@@ -1,0 +1,47 @@
+{
+ "instance_id": "PDF-SEG-DRAFT-U13S4-ravi-REG17",
+ "unit": "unit-13",
+ "segment": "S4",
+ "panels": [
+  {
+   "panel_id": "P9",
+   "beat_ids": [
+    "B103.8"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P9",
+     "text": "Why town, and not village?"
+    },
+    {
+     "panel_id": "P9",
+     "text": "Bank still carries everything the model has read about it."
+    }
+   ],
+   "effect": "Faint translucent ghost pages fade in behind the bank chip, most of them clustered on the town side, and one thin glowing thread pulls the bank chip steadily toward the town chip while the village chip stays unpulled.",
+   "purpose": "explain why town and not village, because bank still carries everything the model has read about it and that leaning is a bias baked in from the text it learned from",
+   "panel_brief": "explain why town and not village, because bank still carries everything the model has read about it and that leaning is a bias baked in from the text it learned from. One full-frame scene in a dark computer-space void: three blank cream chips float in depth, one large chip at centre-left, one chip upper right with a small cluster of tiny rooftops behind it, one chip lower right with two tiny rooftops behind it; behind the large chip, many faint translucent ghost pages overlap in layers, most gathered toward the upper-right chip and only a few toward the lower-right; one thin glowing thread runs from the large chip to the upper-right chip, drawn taut; thirteen arrows from one glowing origin far below hold the chips and pages in one space; one continuous scene, no sub-panels.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U13S4-ravi-REG17/briefs/P9.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U13S4-ravi-REG17/briefs/P9.prompt.txt"
+  },
+  {
+   "panel_id": "P10",
+   "beat_ids": [
+    "B103.9"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P10",
+     "text": "It's a bias, baked in from the text it learned from."
+    }
+   ],
+   "effect": "The view holds still on the taut thread: the bank chip stays leaned toward the town chip, ghost pages settled into its surface like a baked-in tint, nothing moves.",
+   "purpose": "explain why town and not village, because bank still carries everything the model has read about it and that leaning is a bias baked in from the text it learned from",
+   "panel_brief": "explain why town and not village, because bank still carries everything the model has read about it and that leaning is a bias baked in from the text it learned from. One full-frame scene in a dark computer-space void, closer than the previous panel: one large blank cream chip at centre-left, visibly leaned and held toward a second blank cream chip upper right by one thin taut glowing thread; faint translucent ghost pages are pressed flat into the large chip surface, their edges showing as a pale layered tint; thirteen arrows from one glowing origin far below hold both chips in one space; one continuous scene, no sub-panels.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U13S4-ravi-REG17/briefs/P10.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U13S4-ravi-REG17/briefs/P10.prompt.txt"
+  }
+ ]
+}

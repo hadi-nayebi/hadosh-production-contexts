@@ -1,0 +1,12 @@
+session_id: prod-worker-20261219-0759-b2
+07:59:41 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+07:59:42 step 1 EXIT 0 seen; 196 open asks A-123..A-1287 all REPEATED; lens next = production
+08:00:03 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short=10 FETCH_HEAD
+08:00:03 step 2 EXIT 0 FETCH_HEAD 06adeb6417
+08:00:10 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0759 --side ravi --run-kind production --claim
+08:00:14 step 3 EXIT 3 NONE claimable; ESCALATION resp-debt debt=5 oldest 20261218-0110; Review instead (non-maker): PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R
+08:00:20 step 4 RUN census plans/job_instances production/test open rows; asks.py open count
+08:00:21 step 4 EXIT 0 production DONE 267 HELD 37 CANCELLED 5 INVALIDATED 11 REJECTED 5, 0 open production; test open REG15-R IN_REVIEW, REG17 pair CLAIMED; asks 196
+08:00:34 step 5 RUN head -60 plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-noema-REG15-R.md
+08:00:34 step 5 EXIT 0 PDF-PANEL-IMAGE v13 test instance, cross-review candidate confirmed
+08:00:34 DECIDE picked none caught up (no MINT ask); cross-review REG15-R routed to PART B agent to stamp; resp-debt 5 under existing A-949, not reworded
