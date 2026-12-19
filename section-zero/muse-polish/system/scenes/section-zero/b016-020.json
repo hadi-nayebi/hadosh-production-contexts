@@ -30,7 +30,83 @@
       "layer": "teaching",
       "why": "the brass rule folds away and the 2/4/8 line clears; a wooden size guide slides in and the three cards drop onto its stops in size order; the index arrow travels right, growing, as \"farther right means larger\" - draft: needs Hadi"
      }
-    ]
+    ],
+    "nodes": [
+     {
+      "id": "u2-twice-token-b016",
+      "type": "image",
+      "asset": "u02-twice-token",
+      "box": [
+       731.5,
+       493,
+       181,
+       47
+      ],
+      "origin": [
+       0.5,
+       1
+      ],
+      "time": [
+       0.0,
+       0.6
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0.0,
+         1.0
+        ],
+        [
+         0.2,
+         1.0
+        ],
+        [
+         0.55,
+         0.0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "P14 end/P15: the token leaves with the brass rule as the rule folds away at the start of B016. plans/context/units/unit-02-APPROVED-v5.pdf P8-P14 + unit-02/desc_v5.json",
+      "src": "plans/context/units/unit-02-APPROVED-v5.pdf P8-P14 (APPROVED.md: quoted \"twice\" token on the number line between 4 and 8) | asset line u02-twice-token (PDF ink 20,54,40)"
+     },
+     {
+      "id": "u2-twice-link-b016",
+      "type": "image",
+      "asset": "u02-twice-link-overlay",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0.0,
+       0.6
+      ],
+      "tracks": {
+       "opacity": [
+        [
+         0.0,
+         1.0
+        ],
+        [
+         0.2,
+         1.0
+        ],
+        [
+         0.55,
+         0.0,
+         "smooth"
+        ]
+       ]
+      },
+      "why": "P14 end/P15: the drawn 4->8 link (fully revealed at B015 end) leaves with the token as the rule folds away; asset line u02-twice-link-overlay replaces W9's hand path, same window and fade.",
+      "src": "U2 v5 PDF P8-P14 via asset line (out/unit-02/REGISTRY.json, AB6 built, AR2 review-pass 15:21; W24 swap 2026-12-19)"
+     }
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P15-P16: rule and line clear to an empty tray, size guide slides in with canoe/yacht/galleon, brass index arrow travels right - legacy matches (frames 2742-2953); token + link exit with the rule as beat nodes (U2-TWICE)."
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/opening/assets/size-order/voice-16.wav",
@@ -188,7 +264,9 @@
       "layer": "teaching",
       "why": "a dated tag on a brass clip drops above the galleon and unfurls to read c. 1600; a glint runs along the guide's groove on \"this size line\"; small era wings appear on the index - draft: needs Hadi"
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P17-P18: cream 'c. 1600' tag on a brass clip drops above the galleon; carriage marker with left/right arrows under the galleon on the guide PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing."
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/opening/assets/era-question/voice-17.wav",
@@ -234,7 +312,9 @@
       "layer": "teaching",
       "why": "the galleon label is picked up on a carriage and slid left (an impression is stamped), then right (a second impression), with the index arrows pointing the way; the label rides on the marker as in the cut (faithful; the B018 galleon polish is a separate file pending Hadi) - draft: needs Hadi"
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P19-P21: galleon label slides left on its carriage, back right with the marker and teal arrow, ends at the right end, tag stays PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing."
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/opening/review-source/voice-18-revised.wav",
@@ -279,7 +359,9 @@
       "layer": "teaching",
       "why": "the 4 counter tags yacht again (recognised plaque); the guide is replaced by an order register whose three keys turn green as a reader passes canoe, yacht, galleon - draft: needs Hadi"
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "U2 v5 (plans/context/units/unit-02-APPROVED-v5.pdf, panels_v5) P22-P23: yacht tag turns dark green with the 4 counter tied beside it, then the order register with three teal keys and brass keeper on the galleon's key PROVISIONAL: matched from the panel text only, legacy frames NOT yet compared (capture OOM 2026-12-19 19:1x-19:41); confirm on G6 frames before landing."
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/opening/assets/word-and-order/voice-19.wav",
@@ -442,7 +524,620 @@
       "layer": "teaching",
       "why": "a leaf card and a key card fold open at the left (meaning, key); a keeper latches over the galleon's size key and a ribbon drops from the date tag; the question is left open - draft: needs Hadi"
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "U2 v5 panels P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25): legacy tray/register/c.1600 tag kept, upgraded with beat nodes (W22, W18 REJECT fix): leaf+key cards enter on 'build' 0.60-1.75 fully open before P24 moment 2.388 (legacy atlas clock-frozen until beat-local 2.842, cards only ~3.54); canoe/yacht/galleon vessels+labels held sharp at legacy geometry 0-8.501 through P25 moment 6.888 and beat end over tray-clear/blur underlay. Existing assets only, no new images. Confirm on G6 frames before landing. W26: keeper latches on 'size' 4.943-5.343 and ribbon drops on 'era' 5.623-6.063 at exact legacy geometry (legacy closing-size/closing-era under frozen clock only reach ~8.10/after beat end), both landed before P25 moment 6.888 and held to end; reader cap + era hinge duplicated on top for legacy z-order, keeper shadow fades 8.05-8.45 as legacy registers.",
+    "nodes": [
+     {
+      "id": "b020-vessels-hold",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       8.501
+      ],
+      "why": "W22 REJECT fix: canoe/yacht/galleon vessels+labels held sharp at their legacy tray geometry through B020 end (P25 moment beat-local 6.888 and beyond), over the tray-clear/background-blur underlay (VERIFY.md P25 DIFF). Exact duplicate of the legacy stickers/labels, so no change where the legacy picture already holds them; existing assets only.",
+      "children": [
+       {
+        "id": "b020-hold-canoe",
+        "type": "image",
+        "asset": "sticker-canoe-rank",
+        "box": [
+         356.0,
+         271.56756756756755,
+         148,
+         87.43243243243244
+        ],
+        "time": [
+         0,
+         8.501
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-hold-label-canoe",
+        "type": "image",
+        "asset": "canoe-stone-glazed",
+        "box": [
+         346.5,
+         337.0,
+         166,
+         77
+        ],
+        "time": [
+         0,
+         8.501
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-hold-yacht",
+        "type": "image",
+        "asset": "sticker-yacht-rank",
+        "box": [
+         585.0,
+         162.2569,
+         218,
+         201.5
+        ],
+        "time": [
+         0,
+         8.501
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-hold-label-yacht",
+        "type": "image",
+        "asset": "yacht-stone-glazed",
+        "box": [
+         616.0,
+         337.0,
+         156,
+         77
+        ],
+        "time": [
+         0,
+         8.501
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-hold-galleon",
+        "type": "image",
+        "asset": "sticker-galleon-rank",
+        "box": [
+         834.0,
+         123.47999999999999,
+         248,
+         235.52
+        ],
+        "time": [
+         0,
+         8.501
+        ],
+        "tracks": {
+         "scale": {
+          "base": 1,
+          "add": [
+           {
+            "signal": "pulse-galleon-b020",
+            "out": "scale",
+            "gain": 1
+           }
+          ]
+         }
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-hold-label-galleon",
+        "type": "image",
+        "asset": "galleon-stone-glazed",
+        "box": [
+         867.0,
+         338.0,
+         182,
+         77
+        ],
+        "time": [
+         0,
+         8.501
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       }
+      ],
+      "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+     },
+     {
+      "id": "b020-leaf-key-cards",
+      "type": "group",
+      "box": [
+       19,
+       336,
+       218,
+       213
+      ],
+      "time": [
+       0.55,
+       8.501
+      ],
+      "why": "W22 REJECT fix: leaf card + key card enter on 'build' (B020.w04 onset 0.603) mirroring the legacy closing-atlas rise/fold (y 752->336, x -1->19, angle -9->-3.2, cover turn -179.5->0) compressed to beat-local 0.60-1.75, fully open before the P24 moment (beat-local 2.388, panels_v5/p23.jpg). Legacy atlas cannot do this: its parent clock freezes subtree local time at 120.433 until source 125.735 (beat-local 2.842), so closing-build (121.134) is only reached at beat-local ~3.54. Same final geometry/assets as legacy closing-atlas, so the later legacy copy registers exactly underneath. Existing assets only.",
+      "tracks": {
+       "y": [
+        [
+         0.6,
+         752
+        ],
+        [
+         1.45,
+         336,
+         "smooth"
+        ]
+       ],
+       "x": [
+        [
+         0.6,
+         -1
+        ],
+        [
+         1.45,
+         19,
+         "smooth"
+        ]
+       ],
+       "angle": [
+        [
+         0.6,
+         -9
+        ],
+        [
+         1.45,
+         -3.2,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b020-card-shadow-leaf",
+        "type": "image",
+        "asset": "closing-leaf-page-shadow",
+        "box": [
+         2.4,
+         3,
+         109,
+         213
+        ],
+        "time": [
+         0.55,
+         8.501
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           0.55,
+           0.46
+          ],
+          [
+           3.4,
+           0.46
+          ],
+          [
+           3.9,
+           0,
+           "smooth"
+          ]
+         ],
+         "blur": 2.1
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-card-shadow-key",
+        "type": "image",
+        "asset": "closing-key-page-shadow",
+        "box": [
+         111.1,
+         2.7,
+         109,
+         213
+        ],
+        "time": [
+         0.55,
+         8.501
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           0.55,
+           0.46
+          ],
+          [
+           3.4,
+           0.46
+          ],
+          [
+           3.9,
+           0,
+           "smooth"
+          ]
+         ],
+         "blur": 2.1
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-card-leaf",
+        "type": "image",
+        "asset": "closing-leaf-page",
+        "box": [
+         0,
+         0,
+         109,
+         213
+        ],
+        "time": [
+         0.55,
+         8.501
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-card-cover",
+        "type": "image",
+        "asset": "closing-cloth",
+        "box": [
+         109,
+         0,
+         109,
+         213
+        ],
+        "time": [
+         0.55,
+         1.35
+        ],
+        "tracks": {
+         "turn": [
+          [
+           0.95,
+           -179.5
+          ],
+          [
+           1.35,
+           -90,
+           "smooth"
+          ]
+         ]
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-card-key",
+        "type": "image",
+        "asset": "closing-key-page",
+        "box": [
+         109,
+         0,
+         109,
+         213
+        ],
+        "time": [
+         1.35,
+         8.501
+        ],
+        "tracks": {
+         "turn": [
+          [
+           1.35,
+           -90
+          ],
+          [
+           1.75,
+           0,
+           "smooth"
+          ]
+         ]
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       },
+       {
+        "id": "b020-card-spine",
+        "type": "image",
+        "asset": "closing-spine",
+        "box": [
+         103.4,
+         0.2,
+         11,
+         212.5
+        ],
+        "time": [
+         0.55,
+         8.501
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+       }
+      ],
+      "src": "plans/context/units/unit-02-APPROVED-v5.pdf P24-P25 (panels_v5/p23.jpg P24, p24.jpg P25) + unit-02/VERIFY.md P24/P25 DIFF row 45239; W18 audit REJECT fix W22"
+     },
+     {
+      "id": "b020-keeper-ribbon",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       4.9,
+       8.501
+      ],
+      "why": "W26 keeper/ribbon timing fix: panel P25 (panels_v5/p24.jpg, moment beat-local 6.888) holds the brass keeper latched over the galleon size key and the red ribbon dropped from the c.1600 tag hinge; P24 (p23.jpg) has neither. Legacy closing-keeper (closing-size 125.694) / closing-ribbon (closing-era 126.314) sit under the teaching clock frozen at local 120.433 until source 125.735 (beat-local 2.842), so legacy keeper only pitches in ~beat-local 8.10 and ribbon after beat end (8.501). Beat-local overlay at exact legacy final geometry, mirroring legacy animation: keeper pitches -89->0 on 'size' (B020.w20 onset 4.943) 4.943-5.343, ribbon stretchY 0.04->1 on 'era' (B020.w22 onset 5.623) 5.623-6.063, both fully landed before P25 moment 6.888 and held to beat end. recap-reader cap and era-hinge duplicated on top at legacy geometry to preserve legacy z-order (cap over keeper arms, hinge over ribbon top); no duplicate shadows for those. Keeper shadow fades 8.05-8.45 as the legacy keeper/shadow registers underneath at the same geometry; ribbon legacy copy never enters the beat, so ribbon holds opaque to end. Existing assets only, legacy nodes untouched.",
+      "children": [
+       {
+        "id": "b020-keeper-shadow",
+        "type": "image",
+        "asset": "closing-keeper-shadow",
+        "box": [
+         921.2,
+         474.6,
+         76,
+         47
+        ],
+        "time": [
+         4.943,
+         8.501
+        ],
+        "origin": [
+         0.5,
+         0
+        ],
+        "tracks": {
+         "pitch": [
+          [
+           4.943,
+           -89
+          ],
+          [
+           5.343,
+           0,
+           "smooth"
+          ]
+         ],
+         "y": [
+          [
+           4.943,
+           482.6
+          ],
+          [
+           5.343,
+           474.6,
+           "smooth"
+          ]
+         ],
+         "opacity": [
+          [
+           4.943,
+           0.49
+          ],
+          [
+           8.05,
+           0.49
+          ],
+          [
+           8.45,
+           0,
+           "smooth"
+          ]
+         ],
+         "blur": [
+          [
+           4.943,
+           4
+          ],
+          [
+           5.343,
+           1.05,
+           "smooth"
+          ]
+         ]
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P25 (panels_v5/p24.jpg) vs P24 (p23.jpg); W26 keeper/ribbon timing fix"
+       },
+       {
+        "id": "b020-keeper",
+        "type": "image",
+        "asset": "closing-keeper",
+        "box": [
+         920,
+         472,
+         76,
+         47
+        ],
+        "time": [
+         4.943,
+         8.501
+        ],
+        "origin": [
+         0.5,
+         0
+        ],
+        "tracks": {
+         "pitch": [
+          [
+           4.943,
+           -89
+          ],
+          [
+           5.343,
+           0,
+           "smooth"
+          ]
+         ],
+         "brightness": [
+          [
+           4.943,
+           0.74
+          ],
+          [
+           5.343,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P25 (panels_v5/p24.jpg) vs P24 (p23.jpg); W26 keeper/ribbon timing fix"
+       },
+       {
+        "id": "b020-keeper-reader-cap",
+        "type": "image",
+        "asset": "recap-reader",
+        "box": [
+         933.5,
+         458.5,
+         49,
+         35
+        ],
+        "time": [
+         4.943,
+         8.501
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P25 (panels_v5/p24.jpg) vs P24 (p23.jpg); W26 keeper/ribbon timing fix"
+       },
+       {
+        "id": "b020-ribbon-shadow",
+        "type": "image",
+        "asset": "closing-ribbon-shadow",
+        "box": [
+         865.8,
+         152,
+         23,
+         41
+        ],
+        "time": [
+         5.623,
+         8.501
+        ],
+        "origin": [
+         0.5,
+         0
+        ],
+        "tracks": {
+         "stretchY": [
+          [
+           5.623,
+           0.04
+          ],
+          [
+           6.063,
+           1,
+           "smooth"
+          ]
+         ],
+         "opacity": 0.48,
+         "blur": 1.2
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P25 (panels_v5/p24.jpg) vs P24 (p23.jpg); W26 keeper/ribbon timing fix"
+       },
+       {
+        "id": "b020-ribbon",
+        "type": "image",
+        "asset": "closing-ribbon",
+        "box": [
+         864.3,
+         150.5,
+         23,
+         41
+        ],
+        "time": [
+         5.623,
+         8.501
+        ],
+        "origin": [
+         0.5,
+         0
+        ],
+        "tracks": {
+         "stretchY": [
+          [
+           5.623,
+           0.04
+          ],
+          [
+           6.063,
+           1,
+           "smooth"
+          ]
+         ]
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P25 (panels_v5/p24.jpg) vs P24 (p23.jpg); W26 keeper/ribbon timing fix"
+       },
+       {
+        "id": "b020-ribbon-hinge",
+        "type": "image",
+        "asset": "era-hinge",
+        "box": [
+         862,
+         124,
+         28,
+         39
+        ],
+        "time": [
+         5.623,
+         8.501
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P25 (panels_v5/p24.jpg) vs P24 (p23.jpg); W26 keeper/ribbon timing fix"
+       }
+      ],
+      "src": "plans/context/units/unit-02-APPROVED-v5.pdf P25 (panels_v5/p24.jpg) vs P24 (p23.jpg); W26 keeper/ribbon timing fix"
+     }
+    ],
+    "landings": [
+     {
+      "id": "leaf-key-cards-in",
+      "word": "B020.w04",
+      "at": 0.603,
+      "panel": "U2 v5 P24 (panels_v5/p23.jpg)",
+      "what": "leaf+key cards rise/fold open at left 0.60-1.75, fully in before P24 moment beat-local 2.388"
+     },
+     {
+      "id": "vessels-labels-hold",
+      "word": "B020.w23",
+      "at": 5.863,
+      "panel": "U2 v5 P25 (panels_v5/p24.jpg)",
+      "what": "canoe/yacht/galleon vessels+labels held sharp through P25 moment 6.888 to beat end 8.501"
+     },
+     {
+      "id": "keeper-latch",
+      "word": "B020.w20",
+      "at": 4.943,
+      "panel": "U2 v5 P25 (panels_v5/p24.jpg)",
+      "what": "brass keeper pitches/latches over galleon size key 4.943-5.343 at legacy geometry [920,472,76x47], held through P25 moment 6.888 to beat end; shadow fades 8.05-8.45 as legacy registers"
+     },
+     {
+      "id": "ribbon-drop",
+      "word": "B020.w22",
+      "at": 5.623,
+      "panel": "U2 v5 P25 (panels_v5/p24.jpg)",
+      "what": "red ribbon stretch-drops from c.1600 tag hinge 5.623-6.063 at legacy geometry [864.3,150.5,23x41], held through P25 moment 6.888 to beat end"
+     }
+    ],
+    "landings_note": "at = beat-local word onset from this fragment's words table."
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/opening/assets/closing-question/voice-20.wav",

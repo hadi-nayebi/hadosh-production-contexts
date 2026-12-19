@@ -3076,7 +3076,7 @@
        "id": "word-tags-twelve",
        "role": "element",
        "time": [
-        0.15,
+        0.72,
         {
          "voice_end": true,
          "off": 0.0
@@ -3088,9 +3088,10 @@
        "why": "trireme/carrack top, speedboat/houseboat/hovercraft bottom, twelve tags; kayak/canoe lines glow green",
        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P21",
        "pulse": {
-        "at": 0.15,
+        "at": 0.72,
         "word": "B032.w01",
-        "kind": "TARGET"
+        "kind": "TARGET",
+        "fix": "D97 V2 (Noema, verified; fix shape accepted by Ravi 2253 unit 7): at/time[0] 0.15 was the take-local word t0 without the beat lead; + lead_s 0.57 -> 0.72 beat-local. lead_s unchanged. Descriptive copy only: the rendered B032 picture is the legacy in-film-7 capsules + signal pulse-canoe-b032 in b031-035.json (already word-anchored)."
        },
        "exit": {
         "kind": "carry"
@@ -3100,7 +3101,7 @@
        "id": "canoe-hovercraft-bar",
        "role": "motion",
        "time": [
-        1.353,
+        1.923,
         {
          "voice_end": true,
          "off": 0.0
@@ -3112,9 +3113,10 @@
        "why": "green bar canoe through centre to hovercraft, wedge clears, lit through Yet both are boats",
        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P22",
        "pulse": {
-        "at": 1.353,
+        "at": 1.923,
         "word": "B032.w05",
-        "kind": "TARGET"
+        "kind": "TARGET",
+        "fix": "D97 V2 (Noema, verified; fix shape accepted by Ravi 2253 unit 7): at/time[0] 1.353 was the take-local word t0 without the beat lead; + lead_s 0.57 -> 1.923 beat-local. lead_s unchanged. Descriptive copy only: the rendered B032 picture is the legacy in-film-7 capsules + signal pulse-canoe-b032 in b031-035.json (already word-anchored)."
        },
        "exit": {
         "kind": "fade"
@@ -4201,7 +4203,7 @@
        "entry": {
         "kind": "fade"
        },
-       "why": "TARGET 3D houseboat lower-left, teal speedboat lower-right, readout [6, 2]",
+       "why": "TARGET 3D speedboat lower-left with readout [6, 2] under it (readout owner = speedboat, as B034 tags and U4 v7 P1/P3: speedboat [6,2] -> [6,2,3]), houseboat lower-right; picture of U3 v5 P31 shows exactly this layout",
        "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P31",
        "pulse": {
         "at": 0.1,
@@ -4210,6 +4212,11 @@
        },
        "exit": {
         "kind": "carry"
+       },
+       "continuity": {
+        "fix": "D97 V8 (W7 2026-12-19)",
+        "was": "3D houseboat lower-left, teal speedboat lower-right, readout [6, 2]",
+        "why": "the earlier text copied the U3 VISUAL_NARRATION_v5 P31 wording, which names the two boats the other way round from its own picture, from U3 B034 (speedboat tag left of centre, houseboat right) and from U4 v7 P1-P4 (speedboat owns [6,2] then [6,2,3]); the cast and readout owner now carry unchanged from U3 end into U4 start"
        }
       }
      ]

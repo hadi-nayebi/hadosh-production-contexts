@@ -4398,12 +4398,17 @@
      "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26 #B021",
      "legacy_picture": true,
      "camera": {
-      "move": "hold",
+      "move": "hold->tilt",
       "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
       "keys": [
        {
         "at": 0.0,
         "pose": "locked overhead tray, book cropped top-left"
+       },
+       {
+        "at": 3.924,
+        "pose": "tilt overhead -> low oblique (U3 v5 P3), settles by 'plane' (w28 6.91)",
+        "gap": "D97 V4"
        }
       ]
      },
@@ -4411,7 +4416,8 @@
       "idea": "the hinge out",
       "move": "readout-chip-8 pops under register lower right on 'You guessed it right', then fades; camera still locked overhead, lift saved for Unit 3 second number (excluded)",
       "why": "galleon size number written out; hinge to second number",
-      "src": "plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26 + plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md hinge out"
+      "src": "plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26 + plans/context/units/unit-02/CHOREOGRAPHY_INTENT.md hinge out",
+      "v4_fix": "D97 V4 (W7 2026-12-19): the hinge-out text excluded the lift, so neither unit file carried the approved U3 P2 widening or P3 tilt; both added here as word-anchored layers (at = word t0 + lead_s 0.197). Rendering is the legacy b021-025 picture (tag-galleon suffix, tilt-set/two-guide with tilt-pose, plane-marks)."
      },
      "layers": [
       {
@@ -4656,6 +4662,56 @@
        "src": "plans/context/units/unit-02/APPROVED.md + plans/context/units/unit-02/VISUAL_NARRATION_v5.md P26",
        "exit": {
         "kind": "fade"
+       }
+      },
+      {
+       "id": "readout-widen@B021",
+       "role": "element",
+       "time": [
+        2.041,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "galleon readout widens [8] -> [8, -5]: second slot writes in on 'one more number' (U3 v5 P2)",
+       "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P2-P3 (hinge in) + D97 V4",
+       "pulse": {
+        "at": 2.041,
+        "word": "B021.w09",
+        "kind": "TARGET",
+        "gap": "D97 V4"
+       },
+       "exit": {
+        "kind": "carry"
+       }
+      },
+      {
+       "id": "camera-tilt@B021",
+       "role": "motion",
+       "time": [
+        3.924,
+        {
+         "voice_end": true,
+         "off": 0.2
+        }
+       ],
+       "entry": {
+        "kind": "draw"
+       },
+       "why": "camera tilts from locked overhead toward the low oblique of Unit 3 on 'With two numbers', tray becomes a plane by 'plane' (U3 v5 P3)",
+       "src": "plans/context/units/unit-03/APPROVED.md + plans/context/units/unit-03/VISUAL_NARRATION_v5.md P2-P3 (hinge in) + D97 V4",
+       "pulse": {
+        "at": 3.924,
+        "word": "B021.w14",
+        "kind": "TARGET",
+        "gap": "D97 V4"
+       },
+       "exit": {
+        "kind": "carry"
        }
       }
      ]

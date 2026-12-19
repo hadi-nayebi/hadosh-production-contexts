@@ -189,7 +189,349 @@
        "plane-marks"
       ]
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_panels": "U2 v5 P26 / U3 v5 P1-P3",
+    "keep_reason": "D97 V4 (FIX-V4). Approved: U2 v5 P26 readout [8] on 'You guessed it right'; U3 v5 P2 readout widens to [8,-5] on 'one more number'; U3 v5 P3 camera tilts from overhead to the low oblique on 'With two numbers...plane'. The legacy picture of this fragment holds the pieces (coordinate-tags/tag-galleon second slot, tilt-set two-guide driven by root track tilt-pose, plane-marks); the hinge record was missing from both unit files and is now carried by the landings below and unit-02.json B021. Render timing to be confirmed on G6 frames (see job FIX-V4).",
+    "landings": [
+     {
+      "id": "readout-widen",
+      "word": "B021.w09",
+      "at": 1.907,
+      "panel": "U3 v5 P2",
+      "what": "galleon readout [8] -> [8,-5]"
+     },
+     {
+      "id": "camera-tilt",
+      "word": "B021.w14",
+      "at": 3.827,
+      "panel": "U3 v5 P3",
+      "what": "overhead -> low oblique, tray reads as a plane by 'plane' (w28 6.727)"
+     }
+    ],
+    "landings_note": "at = beat-local word onset from this fragment's words table.",
+    "nodes": [
+     {
+      "id": "b021-carry-leaf-key",
+      "type": "group",
+      "box": [
+       19,
+       336,
+       218,
+       213
+      ],
+      "time": [
+       0,
+       3.8
+      ],
+      "why": "Seam carry (coordinator 16:49, U2 v5 P26): leaf + key cards held from B021 frame 0 at the exact geometry B020 ends on (W22 b020-leaf-key-cards: [19,336,218x213], angle -3.2, cover open, key page turned 0), so they do not drop at the B020/B021 cut. Shadows mirror the legacy shadow (0.46, blur 2.1) for the first frames, then fade 0.7-1.0 once the legacy B021 picture (enters ~0.22) carries its own; cards fade 3.4-3.8, before the tilt on 'With' (B021.w14 3.827), so the flat overlay never sits on the tilted tray. Existing assets only.",
+      "tracks": {
+       "angle": -3.2,
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         3.4,
+         1
+        ],
+        [
+         3.8,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b021-carry-shadow-leaf",
+        "type": "image",
+        "asset": "closing-leaf-page-shadow",
+        "box": [
+         2.4,
+         3,
+         109,
+         213
+        ],
+        "time": [
+         0,
+         3.8
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           0,
+           0.46
+          ],
+          [
+           0.7,
+           0.46
+          ],
+          [
+           1.0,
+           0,
+           "smooth"
+          ]
+         ],
+         "blur": 2.1
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P26 (leaf+key cards, keeper, ribbon present) + B020 W22/W26 end geometry (b016-020.json b020-leaf-key-cards / b020-keeper-ribbon); W7 seam carry"
+       },
+       {
+        "id": "b021-carry-shadow-key",
+        "type": "image",
+        "asset": "closing-key-page-shadow",
+        "box": [
+         111.1,
+         2.7,
+         109,
+         213
+        ],
+        "time": [
+         0,
+         3.8
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           0,
+           0.46
+          ],
+          [
+           0.7,
+           0.46
+          ],
+          [
+           1.0,
+           0,
+           "smooth"
+          ]
+         ],
+         "blur": 2.1
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P26 (leaf+key cards, keeper, ribbon present) + B020 W22/W26 end geometry (b016-020.json b020-leaf-key-cards / b020-keeper-ribbon); W7 seam carry"
+       },
+       {
+        "id": "b021-carry-leaf",
+        "type": "image",
+        "asset": "closing-leaf-page",
+        "box": [
+         0,
+         0,
+         109,
+         213
+        ],
+        "time": [
+         0,
+         3.8
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P26 (leaf+key cards, keeper, ribbon present) + B020 W22/W26 end geometry (b016-020.json b020-leaf-key-cards / b020-keeper-ribbon); W7 seam carry"
+       },
+       {
+        "id": "b021-carry-key",
+        "type": "image",
+        "asset": "closing-key-page",
+        "box": [
+         109,
+         0,
+         109,
+         213
+        ],
+        "time": [
+         0,
+         3.8
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P26 (leaf+key cards, keeper, ribbon present) + B020 W22/W26 end geometry (b016-020.json b020-leaf-key-cards / b020-keeper-ribbon); W7 seam carry"
+       },
+       {
+        "id": "b021-carry-spine",
+        "type": "image",
+        "asset": "closing-spine",
+        "box": [
+         103.4,
+         0.2,
+         11,
+         212.5
+        ],
+        "time": [
+         0,
+         3.8
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P26 (leaf+key cards, keeper, ribbon present) + B020 W22/W26 end geometry (b016-020.json b020-leaf-key-cards / b020-keeper-ribbon); W7 seam carry"
+       }
+      ],
+      "src": "plans/context/units/unit-02-APPROVED-v5.pdf P26 (leaf+key cards, keeper, ribbon present) + B020 W22/W26 end geometry (b016-020.json b020-leaf-key-cards / b020-keeper-ribbon); W7 seam carry"
+     },
+     {
+      "id": "b021-carry-keeper-ribbon",
+      "type": "group",
+      "box": [
+       0,
+       0,
+       1280,
+       720
+      ],
+      "time": [
+       0,
+       3.8
+      ],
+      "why": "Seam carry: brass keeper (landed, pitch 0) and red ribbon (stretchY 1) held from B021 frame 0 at the W26 end geometry (keeper [920,472,76x47], cap recap-reader [933.5,458.5,49x35], ribbon [864.3,150.5,23x41], hinge era-hinge [862,124,28x39]) so the legacy ribbon re-drop ~0.22 s into B021 is covered (no blink/re-drop at the seam). Keeper shadow omitted (W26 faded it to 0 by B020 end); ribbon shadow 0.48 fades 0.7-1.0 after the legacy ribbon has landed. Group fades 3.4-3.8 before the tilt. Existing assets only.",
+      "tracks": {
+       "opacity": [
+        [
+         0,
+         1
+        ],
+        [
+         3.4,
+         1
+        ],
+        [
+         3.8,
+         0,
+         "smooth"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "id": "b021-carry-keeper",
+        "type": "image",
+        "asset": "closing-keeper",
+        "box": [
+         920,
+         472,
+         76,
+         47
+        ],
+        "time": [
+         0,
+         3.8
+        ],
+        "origin": [
+         0.5,
+         0
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P26 (leaf+key cards, keeper, ribbon present) + B020 W22/W26 end geometry (b016-020.json b020-leaf-key-cards / b020-keeper-ribbon); W7 seam carry"
+       },
+       {
+        "id": "b021-carry-keeper-cap",
+        "type": "image",
+        "asset": "recap-reader",
+        "box": [
+         933.5,
+         458.5,
+         49,
+         35
+        ],
+        "time": [
+         0,
+         3.8
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P26 (leaf+key cards, keeper, ribbon present) + B020 W22/W26 end geometry (b016-020.json b020-leaf-key-cards / b020-keeper-ribbon); W7 seam carry"
+       },
+       {
+        "id": "b021-carry-ribbon-shadow",
+        "type": "image",
+        "asset": "closing-ribbon-shadow",
+        "box": [
+         865.8,
+         152,
+         23,
+         41
+        ],
+        "time": [
+         0,
+         3.8
+        ],
+        "origin": [
+         0.5,
+         0
+        ],
+        "tracks": {
+         "opacity": [
+          [
+           0,
+           0.48
+          ],
+          [
+           0.7,
+           0.48
+          ],
+          [
+           1.0,
+           0,
+           "smooth"
+          ]
+         ],
+         "blur": 1.2
+        },
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P26 (leaf+key cards, keeper, ribbon present) + B020 W22/W26 end geometry (b016-020.json b020-leaf-key-cards / b020-keeper-ribbon); W7 seam carry"
+       },
+       {
+        "id": "b021-carry-ribbon",
+        "type": "image",
+        "asset": "closing-ribbon",
+        "box": [
+         864.3,
+         150.5,
+         23,
+         41
+        ],
+        "time": [
+         0,
+         3.8
+        ],
+        "origin": [
+         0.5,
+         0
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P26 (leaf+key cards, keeper, ribbon present) + B020 W22/W26 end geometry (b016-020.json b020-leaf-key-cards / b020-keeper-ribbon); W7 seam carry"
+       },
+       {
+        "id": "b021-carry-ribbon-hinge",
+        "type": "image",
+        "asset": "era-hinge",
+        "box": [
+         862,
+         124,
+         28,
+         39
+        ],
+        "time": [
+         0,
+         3.8
+        ],
+        "tracks": {},
+        "src": "plans/context/units/unit-02-APPROVED-v5.pdf P26 (leaf+key cards, keeper, ribbon present) + B020 W22/W26 end geometry (b016-020.json b020-leaf-key-cards / b020-keeper-ribbon); W7 seam carry"
+       }
+      ],
+      "src": "plans/context/units/unit-02-APPROVED-v5.pdf P26 (leaf+key cards, keeper, ribbon present) + B020 W22/W26 end geometry (b016-020.json b020-leaf-key-cards / b020-keeper-ribbon); W7 seam carry"
+     }
+    ],
+    "seam_carry": {
+     "assets_checked": [
+      "closing-leaf-page",
+      "closing-leaf-page-shadow",
+      "closing-key-page",
+      "closing-key-page-shadow",
+      "closing-spine",
+      "closing-keeper",
+      "recap-reader",
+      "closing-ribbon",
+      "closing-ribbon-shadow",
+      "era-hinge"
+     ],
+     "reuse": "all (same ids as b016-020 W22/W26 overlays)",
+     "new_assets": []
+    }
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/voice/lines/B021_add-one-more-number.wav",
@@ -390,7 +732,10 @@
        "plane-marks/galleon-circle"
       ]
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "Legacy picture compared with U3 v5 P4-P5 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): low oblique camera locked; canoe, yacht and readout fade, galleon alone at the right end of the teal line beside \"Size\", brown loop around its base; dashed teal vertical guide through the galleon on \"show its history\". Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B022/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
+    "keep_panels": "U3 v5 P4-P5"
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/voice/lines/B022_think-about-the-galleon.wav",
@@ -460,7 +805,10 @@
        "tag-galleon-risen"
       ]
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "Legacy picture compared with U3 v5 P6 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): galleon lifts up its guide to top-right, vertical axis draws through the grid, \"Longer history\" / \"More recent designs\" write on. Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B023/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
+    "keep_panels": "U3 v5 P6"
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/voice/lines/B023_above-and-below-the-line.wav",
@@ -611,7 +959,10 @@
        "plane-marks/size-column-down"
       ]
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "Legacy picture compared with U3 v5 P7-P8 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): white yacht arrives directly below the galleon on the dashed vertical guide, then a complete hold through \"Where would it go?\". Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B024/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
+    "keep_panels": "U3 v5 P7-P8"
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/voice/lines/B024_what-about-a-yacht.wav",
@@ -792,7 +1143,10 @@
        "plane-marks/recent-row"
       ]
      }
-    ]
+    ],
+    "keep_legacy_picture": true,
+    "keep_reason": "Legacy picture compared with U3 v5 P9a-P9 (approved PDF panels are frames of our own player, VISUAL_NARRATION appendix): runabout glides from the centre to lower-left, yacht drops about one grid row, dashed horizontal guide joins runabout to yacht; triangle galleon/yacht/runabout. Kept: no TARGET item for this beat in the approved panel text; G6 frames in hidden_files/video_build/evidence/B025/ (G6 start+0.3 / mid / end-0.3) checked by eye against the panel by W7 before landing.",
+    "keep_panels": "U3 v5 P9a-P9"
    },
    "audio": {
     "voice": "clean voice-only file(s), one per line: assets/voice/lines/B025_where-would-you-put-a-runabout.wav",
