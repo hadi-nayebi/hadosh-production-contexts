@@ -81,16 +81,23 @@ def check(plans, lo, hi, tol):
                 continue
             audio = beat.get("audio") or {}
             lead = audio.get("lead_s")
-            words = {w["id"]: w for w in (audio.get("words") or {}).get("items", [])}
+            items = (audio.get("words") or {}).get("items", [])
+            words = {w["id"]: w for w in items}
+            dup_words = len(words) != len(items)
             for p in found:
                 base = {"unit": uid, "beat": beat["id"], "word": p.get("word"),
                         "at": p.get("at"), "lead_s": lead}
-                if not _finite(p.get("at")):
+                if dup_words:
+                    findings.append({**base, "check": "T8 duplicate-word-id",
+                                     "value": "words.items ids not unique",
+                                     "expected": "unique word ids per beat"})
+                    continue
+                if not _finite(p.get("at")) or p["at"] < 0:
                     findings.append({**base, "check": "T4 at-not-numeric",
                                      "value": p.get("at"),
                                      "expected": "numeric beat-local at"})
                     continue
-                if not _finite(lead):
+                if not _finite(lead) or lead < 0:
                     findings.append({**base, "check": "T5 lead-missing",
                                      "value": lead, "expected": "audio.lead_s present"})
                     continue
@@ -104,7 +111,7 @@ def check(plans, lo, hi, tol):
                                      "value": p.get("word"),
                                      "expected": "word id in beat audio.words.items"})
                     continue
-                if not _finite(w.get("t0")):
+                if not _finite(w.get("t0")) or w["t0"] < 0:
                     findings.append({**base, "check": "T7 word-t0-invalid",
                                      "value": w.get("t0"),
                                      "expected": "finite numeric word t0"})
@@ -180,6 +187,15 @@ def selftest():
     run("planted T5 NaN lead",
         lambda r: _write_unit(r, 1, [_beat(float("nan"), {"kind": "TARGET", "at": 0.72,
                                                           "word": "B001.w01"})]), ["T5"])
+    run("planted T4 negative lead/at consistent",
+        lambda r: _write_unit(r, 1, [_beat(-0.57, {"kind": "TARGET", "at": -0.437,
+                                                   "word": "B001.w01"})]),
+        ["T4"])
+    def dup_word(r):
+        b = _beat(0.57, {"kind": "TARGET", "at": 0.703, "word": "B001.w01"})
+        b["audio"]["words"]["items"].insert(0, {"id": "B001.w01", "t0": 9.9})
+        _write_unit(r, 1, [b])
+    run("planted T8 duplicate word id", dup_word, ["T8"])
     def outside_visual(r):
         b = _beat(0.57, {"kind": "TARGET", "at": 0.72, "word": "B001.w01"})
         b["pulse"] = b["visual"]["layers"][0].pop("pulse")

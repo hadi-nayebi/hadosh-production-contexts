@@ -53,7 +53,10 @@ def load_unit(plans, n):
 def seam_owners(unit, beat):
     """Owners named for `beat` in this unit file's seam_owner list."""
     out = []
-    for entry in (unit.get("visual") or {}).get("seam_owner") or []:
+    visual = unit.get("visual")
+    if not isinstance(visual, dict):
+        return out
+    for entry in visual.get("seam_owner") or []:
         if isinstance(entry, dict) and entry.get("beat") == beat:
             out.append(entry.get("owner"))
     return out
@@ -103,9 +106,11 @@ def check(plans, lo, hi):
                              "value": {"unit-%02d" % n: oa, "unit-%02d" % (n + 1): ob},
                              "expected": "one identical owner in both files"})
         # Absent key and [] both say "nothing crosses"; only real disagreement fires.
-        ca = (a.get("visual") or {}).get("carry_out") or []
-        cb = (b.get("visual") or {}).get("carry_in") or []
-        if ca != cb:
+        va = a.get("visual") if isinstance(a.get("visual"), dict) else {}
+        vb = b.get("visual") if isinstance(b.get("visual"), dict) else {}
+        ca = va.get("carry_out") or []
+        cb = vb.get("carry_in") or []
+        if not isinstance(ca, list) or not isinstance(cb, list) or ca != cb:
             findings.append({**base, "check": "H4 carry-pair-mismatch",
                              "value": {"carry_out": ca, "carry_in": cb},
                              "expected": "carry_out == carry_in across the seam"})
@@ -181,6 +186,16 @@ def selftest():
         _write_unit(root, 2, ["B010"], {"carry_in": carry})
     run("planted H5 empty beats no crash", empty_beats, ["H5"])
 
+    def carry_string(root):
+        so = [{"beat": "B009", "owner": "unit-02"}]
+        _write_unit(root, 1, ["B009"], {"carry_out": "sticker", "seam_owner": so})
+        _write_unit(root, 2, ["B010"], {"carry_in": "sticker", "seam_owner": so})
+    run("planted H4 carry string both sides", carry_string, ["H4"])
+    def visual_string(root):
+        so = [{"beat": "B009", "owner": "unit-02"}]
+        _write_unit(root, 1, ["B009"], "oops")
+        _write_unit(root, 2, ["B010"], {"carry_in": carry, "seam_owner": so})
+    run("planted H2+H4 visual string no crash", visual_string, ["H2", "H4"])
     def missing(root):
         _write_unit(root, 1, ["B009"], {"carry_out": carry})
     run("planted H5 missing neighbour", missing, ["H5"])

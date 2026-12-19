@@ -46,8 +46,13 @@ def locked_transcript(plans, n):
     if os.path.isfile(canonical):
         try:
             with open(canonical, errors="replace") as fh:
-                if fh.read().strip():
-                    return canonical, True
+                text = fh.read()
+            head = "\n".join(text.splitlines()[:5])
+            # Canonical name is not proof: an explicit NOT LOCKED/UNLOCKED
+            # head inside TRANSCRIPT_LOCKED.md is a draft wearing the name.
+            if text.strip() and not re.search(
+                    r"\bNOT\s+LOCKED\b|\bUNLOCKED\b", head):
+                return canonical, True
         except OSError:
             pass
     for path in sorted(glob.glob(os.path.join(d, "TRANSCRIPT*.md"))):
@@ -78,7 +83,11 @@ def check(plans, lo, hi):
                 beats = unit.get("beats") if isinstance(unit, dict) else None
                 if (not isinstance(unit, dict) or unit.get("id") != uid
                         or not isinstance(beats, list) or not beats
-                        or any(not isinstance(b, dict) or not b.get("id") for b in beats)):
+                        or any(not isinstance(b, dict)
+                               or not isinstance(b.get("id"), str)
+                               or not b["id"] for b in beats)
+                        or len({b["id"] for b in beats
+                                if isinstance(b, dict)}) != len(beats)):
                     raise ValueError("unit.id=%r beats-shape=%s"
                                      % (unit.get("id") if isinstance(unit, dict) else None,
                                         type(beats).__name__))
@@ -169,6 +178,19 @@ def selftest():
         doc = json.load(open(path)); doc["unit"]["beats"] = "B001"
         json.dump(doc, open(path, "w"))
     run("planted C2 beats string", beats_str, ["C2"])
+    def canonical_not_locked(r):
+        _plant(r, 1, transcript=None)
+        d = os.path.join(r, "context", "units", "unit-01")
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "TRANSCRIPT_LOCKED.md"), "w").write(
+            "# status: NOT LOCKED - draft, do not use\nwords\n")
+    run("planted C3 canonical NOT LOCKED head", canonical_not_locked, ["C3"])
+    def beatid_int_dup(r):
+        _plant(r, 1)
+        path = os.path.join(r, "context", "compartments", "unit-01.json")
+        doc = json.load(open(path)); doc["unit"]["beats"] = [{"id": 123}, {"id": 123}]
+        json.dump(doc, open(path, "w"))
+    run("planted C2 beat id int/duplicate", beatid_int_dup, ["C2"])
     run("planted C1+C3 both missing",
         lambda r: _plant(r, 1, compartment=False, transcript=None), ["C1", "C3"])
 
