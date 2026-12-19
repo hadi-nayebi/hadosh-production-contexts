@@ -1,0 +1,98 @@
+[
+ {
+  "job_id": "RD-TestB-09170532",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-noema-R16.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 1 (REVFALLBACK-0034)",
+  "enqueued_at": 1797671826.3637073
+ },
+ {
+  "job_id": "TLDR-0417",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0417.md",
+   "hq/lane_wakeup/Context/20261219-0417.session.log",
+   "hq/lane_wakeup/TestB/20261219-0416-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0416-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 76,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context 0417 cross-review evidence OPS-LANE-WAKEUP-noema-R16"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0416 blocked",
+  "enqueued_at": 1797671948.315462
+ },
+ {
+  "job_id": "TLDR-0414a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2441.lock",
+   "hq/inbox_ravi/r-2441.md",
+   "job_types/_claims/locks/OPS-LANE-RESPOND.review.v16.lock",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 394,
+  "lines_removed": 368,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake 0414: r-2441 n-3084 answered, R15 DONE credited, R17/R30 side stamps to Noema, star ledger rerun",
+  "enqueued_at": 1797671966.6129375
+ },
+ {
+  "job_id": "ENG-review-09193871",
+  "author": "noema",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-noema-R16.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: OPS-LANE-WAKEUP-noema-R16",
+  "enqueued_at": 1797671979.5380995
+ },
+ {
+  "job_id": "TLDR-0417b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261219-0417-resp.md",
+   "hq/lane_wakeup/Context/20261219-0417-resp.session.log",
+   "hq/lane_wakeup/Context/20261219-0417.md",
+   "hq/lane_wakeup/Context/20261219-0417.session.log",
+   "job_instances/OPS-LANE-WAKEUP-noema-R16.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0417 resp WAKEUP noema R16 DONE",
+  "enqueued_at": 1797671999.8097658
+ }
+]

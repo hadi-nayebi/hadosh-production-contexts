@@ -85,7 +85,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R16
 type_version: 15
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R16 OPS-LANE-WAKEUP v15 skill-injected (accept_output false): the next real wake of the named lane runs as this test instance with the owner-accepted convention skill injected; report
   judged against git. Aspect this round: second-wake continuity - the wake reads the previous wakeup report and its paired response, names any resp-debt as escalation without letting it block the pick,
@@ -168,6 +168,9 @@ history:
 - 2026-12-19T08:40:04+00:00 CLAIMED->RUNNING
 - 2026-12-19T08:40:04+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R16.md
 - 2026-12-19T09:12:11+00:00 SUBMITTED->IN_REVIEW side-review yes by Execute-agent
+- '2026-12-19T09:17:05+00:00 IN_REVIEW->IN_REVIEW review reassigned ravi-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-19T08:40:04+00:00, age 37m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-19T09:19:38+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-19T08:59:27+00:00'
 side_review:
   by: Execute-agent
@@ -178,6 +181,18 @@ side_reviews:
 - by: Execute-agent
   verdict: 'yes'
   at: '2026-12-19T09:12:11+00:00'
+reassigned_from: ravi-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-19T08:40:04+00:00, age 37m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-19T09:17:05+00:00'
+reviewed_at: '2026-12-19T09:19:38+00:00'
+reviewed_by_fallback: context after ?m deadline
+review_wait_minutes: 39.6
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: Context 0417 cross-review checks 2/2; target files restored from git; findings minor
+  at: '2026-12-19T09:19:38+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions
