@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-0232a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2426.lock",
+   "hq/inbox_ravi/r-2426.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake0232 answer n-3073 verified, A-1157 resp stub logs, hourly rates",
+  "enqueued_at": 1797665903.8356934
+ },
+ {
+  "job_id": "SWEEP-0240",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261219-0237__context__0237.md",
+   "hq/team_ravi/testb-20261219-0237__testb__0237.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
