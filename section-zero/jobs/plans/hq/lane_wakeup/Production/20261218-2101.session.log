@@ -1,0 +1,22 @@
+session_id: prod-worker-20261218-2101-b3d9
+21:01:18 step 1 RUN read OPS-LANE-WAKEUP.md v15
+21:01:18 step 1 EXIT 0 type read
+21:01:30 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo mirror)
+21:01:40 step 2 EXIT 128 shallow file has changed; FETCH_HEAD 991d617356d8 21:01:05 PDF-PANEL-IMAGE-U6S1P1-noema-REG13-R
+21:01:40 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+21:01:41 step 3 EXIT 0 seen ok; open huge repeated list; lens communication
+21:02:00 step 4 RUN read previous Production 2041 wake (no resp yet)
+21:02:00 step 4 EXIT 0 picked critique duplicate, production caught up, resp-debt 3
+21:02:56 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2101 --side ravi --run-kind production --claim
+21:07:05 step 5 EXIT killed service restart, no output, no Production-2101 claim found
+21:07:05 step 6 RUN timeout 240 lane_wake Production-2101 claim retry
+21:09:08 step 6 EXIT 3 NONE claimable resp-debt 3 oldest 20261218-0110
+21:09:08 step 7 RUN production census + fresh FETCH_HEAD check
+21:09:12 step 7 EXIT 0 DONE266 HELD37 REJECTED5 INVALIDATED10 CANCELLED5 claimable0 submitted0; FETCH_HEAD f6e3f0e28aaa batch 21:04
+21:09:30 step 8 RUN read 2041 resp
+21:09:30 step 8 EXIT 0 resp exists, exit none, routed Ravi-main
+DECIDE production caught up, no MINT ask; capacity to graduation/PDF competition choreography-first
+21:10:00 step 9 RUN write TLDR 20261218-2101.md
+21:10:00 step 9 EXIT 0 written
+21:11:05 step 10 RUN jobcommit TLDR-P2101
+21:11:59 step 10 EXIT 0 QUEUED TLDR-P2101 depth1

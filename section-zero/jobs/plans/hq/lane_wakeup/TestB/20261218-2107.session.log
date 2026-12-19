@@ -1,0 +1,12 @@
+session_id: testb-20261218-2107-2934-1797646048
+21:07:28 step 1 RUN asks seen/open + lens --next + read OPS-LANE-WAKEUP v15 + prev TLDR 2042
+21:07:46 step 1 EXIT 0 asks seen, open listed (124 at 2042, recheck), lens=communication; git fetch shallow.lock held by concurrent process
+21:07:46 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2107 --side ravi --claim
+21:09:12 step 2 EXIT 0 REVIEW fallback PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R resp-debt4 oldest 20261218-1603, 5 UNIT-PDF lead-only mint entries
+21:09:12 DECIDE duplicate of 2100 worker offer (same instance, no lock A-176 family); run checks/view as picker instructed, worker does not stamp
+21:09:24 step 3 RUN python3 plans/core/jobs/jobs.py run-checks --live PDF-PANEL-IMAGE-U6S1P1-ravi-REG13-R
+21:11:29 step 3 EXIT 0 run-checks --live 5/5 CHECKS GREEN; plate=image sha256 0d49f901
+21:11:29 step 4 RUN view P1.png + brief P1.txt + sha256sum composition/prompt
+21:11:29 step 4 EXIT 0 viewed: houseboat+cutter overlapping near one glowing origin, exactly 3 plain unlabelled axes, dark void, no lettering/grid/inset/collage; composition a2e3b609 prompt e0f72837 match provenance
+21:11:29 step 5 RUN write TLDR 20261218-2107.md + jobcommit TLDR-B2107
+21:12:20 step 5 EXIT 0 jobcommit TLDR-B2107 queued (see TLDR commit line)

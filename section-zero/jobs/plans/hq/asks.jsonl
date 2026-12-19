@@ -6631,3 +6631,12 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T02:14:42Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T02:14:59Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T02:15:20Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-19T02:15:24Z"}
+{"ev": "add", "id": "A-1050", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "communication", "what": "present Ravi >=80 checkpoints to Hadi in story order (U8 v4 81 confirmed twice, U11 v4 82+80, U14 v3 83; U9 v2 82 already in A-1047) and score unscored latest U6 v2, U10 v3, U13 v3pre; do not count U11 v5 82, version withdrawn", "evidence": "manifesto21 scorers 21:02-21:13 EST: U8v4 81x2, U11v4 82/80, U14v3 83, U11v5 82 withdrawn (U6-only notes generalised); STATUS board U6v2/U10v3 null, U13 v3pre unscored; Hadi U7 Ravi60 Noema10 verdicts.jsonl 5 rows", "concept": "C456", "ts": "2026-12-19T02:16:37Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T02:17:27Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-19T02:17:31Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-19T02:18:15Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "truth", "ts": "2026-12-19T02:18:18Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T02:19:32Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-19T02:19:36Z"}
+{"ev": "add", "id": "A-1051", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main answer n-3027..n-3033 by name in one r-note + cite post-delivery r-note MANIFESTO20:46 LIAISON20:56 SPRINT21:09 DASHBOARD21:11; reactivate-or-park REG13-noema-R, invalidate APPLY-U6-ravi-R6, claim-collision gate", "evidence": "r-2335 answers n-3022..3026 only; r-2336..2341 Hadi21:00-21:04 shares unlanded remote max r-2335; n-3027 20:23 to n-3033 21:03 no r-note names them; REG13-noema REJECTED seam0.494 n-3033, REG14+REG13-ravi DONE, APPLY-U6-ravi-R6 HELD dead deps local, queue5 21:15", "concept": "C266", "ts": "2026-12-19T02:19:43Z"}

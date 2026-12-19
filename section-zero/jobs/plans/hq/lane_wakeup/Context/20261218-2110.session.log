@@ -1,0 +1,14 @@
+session_id: ctx-worker-202612182110-2110
+21:11:23 step 1 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open --job sz-ctx-lane-tldr; lens --job sz-ctx-lane-tldr --next; read OPS-LANE-WAKEUP v15 + previous 2101 (no resp yet)
+21:11:43 step 1 EXIT 0 asks seen/open/lens exit0, lens communication, prev 2101 no resp yet
+21:12:04 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+21:12:26 step 2 EXIT 0 fresh head 23971cf7ba
+21:12:26 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2110 --side ravi --claim
+21:13:35 step 3 EXIT 4 NONE claimable, SKIPPED noema-REG13-R awaiting own-side side_review, MINT-ON-EMPTY lead-only UNIT-PDF x5, resp-debt 6
+21:13:35 DECIDE picked none per exit 4; no review/pass2 offered by picker, skipped cross-review is not stampable by ravi side before own-side yes
+21:13:41 step 4 RUN write TLDR 20261218-2110.md
+21:14:26 step 4 EXIT 0 TLDR written picked none
+21:14:26 step 5 RUN OPS-LANE-WAKEUP deliverable1 check on 20261218-2110.md (extracted from type v15)
+21:14:49 step 5 EXIT 0 TLDR shape check mirror of v15 deliverable1 passed all bound lines (type-check extraction regex failed exit2, mirror used)
+21:14:58 step 6 RUN python3 plans/context/jobcommit.py TLDR-2110 wakeup --files plans/hq/lane_wakeup/Context/20261218-2110.md plans/hq/lane_wakeup/Context/20261218-2110.session.log --author ravi
+21:15:18 step 6 EXIT 0 jobcommit TLDR-2110 queued depth 5
