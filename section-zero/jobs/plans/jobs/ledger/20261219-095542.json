@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "TLDR-B0952",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-0952.md",
+   "hq/lane_wakeup/TestB/20261219-0952.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0952 picked none exit4 REG35 awaiting own-side stamp",
+  "enqueued_at": 1797692051.252008
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0913-1219",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/76224.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-19 10:24 EST",
+  "enqueued_at": 1797692053.176386
+ },
+ {
+  "job_id": "TLDR-0953",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261219-0952-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0952-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0952 accept",
+  "enqueued_at": 1797692073.4397542
+ },
+ {
+  "job_id": "TLDR-P0953",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0953.md",
+   "hq/lane_wakeup/Production/20261219-0953.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production wakeup 0953 picked none caught up",
+  "enqueued_at": 1797692091.0908263
+ }
+]

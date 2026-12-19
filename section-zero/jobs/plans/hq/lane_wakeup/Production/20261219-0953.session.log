@@ -1,0 +1,18 @@
+session_id: prod-worker-20261219-0953-72839
+09:53:19 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py
+09:53:19 step 1 EXIT 0 files present, stamp 20261219-0953
+09:53:20 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+09:53:21 step 2 EXIT 128 shallow file has changed; FETCH_HEAD e151be05e9
+09:53:34 step 3 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20
+09:53:34 step 3 EXIT 0 previous wake 20261219-0950 with resp present
+09:53:35 step 4 RUN cat 20261219-0950.md and 20261219-0950-resp.md
+09:53:35 step 4 EXIT 0 previous picked none caught up, resp-debt 5
+09:53:46 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0953 --side ravi --run-kind production --claim
+09:53:50 step 5 EXIT 3 NONE claimable; ESCALATION resp-debt debt=5 oldest 20261218-0110
+09:53:51 step 6 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+09:53:51 step 6 EXIT 0 seen; lens production
+09:53:51 step 7 RUN census production lifecycle from plans/job_instances front matter
+09:53:52 step 7 EXIT 0 DONE 267 HELD 37 REJECTED 5 INVALIDATED 11 CANCELLED 5; only open PDF-SEG-CONTEXT-U10S4-noema-REG35 test SUBMITTED
+09:53:53 step 8 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+09:53:53 step 8 EXIT 0 198 open, 198 REPEATED, A-699/A-1007/A-1350 present
+09:54:15 DECIDE picked none caught up, no MINT ask, capacity to graduation; write TLDR + log, queue jobcommit TLDR-P0953

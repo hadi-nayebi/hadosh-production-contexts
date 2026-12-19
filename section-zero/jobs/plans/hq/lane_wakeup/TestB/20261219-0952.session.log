@@ -1,0 +1,16 @@
+session_id: testb-20261219-0952-ae0194f3
+09:53:10 step 1 RUN git fetch + read prev 0949 pair
+09:53:12 step 1 EXIT 0 prev pair read
+09:53:21 step 2 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+09:53:21 step 2 EXIT 0 asks checked
+09:53:26 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0952 --side ravi --claim
+09:53:33 step 3 EXIT 4 lane_wake claim
+09:53:41 step 4 RUN grep lifecycle REG35 pair + SUBMITTED scan
+09:53:41 step 4 EXIT 0 owed scan done
+09:53:46 step 5 RUN asks.py add MINT picked-none 0952
+09:53:46 step 5 EXIT 0 ask added
+09:54:02 DECIDE picked none per lane_wake exit4, no hand pick
+09:54:02 step 6 RUN write TLDR 20261219-0952.md
+09:54:02 step 6 EXIT 0 TLDR written
+09:54:09 step 7 RUN jobcommit TLDR-B0952
+09:54:11 step 7 EXIT 0 jobcommit queued
