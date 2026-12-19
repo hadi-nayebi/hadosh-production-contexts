@@ -1,0 +1,14 @@
+session_id: TestB-worker-20261219-1049-a1
+10:50:09 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short=12 FETCH_HEAD
+10:50:11 step 1 EXIT 0 fresh head 6e29a2b9c2dd
+10:50:11 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open --job sz-testb-lane-tldr; lens --job sz-testb-lane-tldr --next
+10:50:11 step 2 EXIT 0/0/0 asks/lens saved scratch
+10:50:16 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1049 --side ravi --claim
+10:50:25 step 3 EXIT 4 lane_wake output scratch/testb-1049-lane_wake.txt
+10:50:33 step 4 RUN grep lifecycle/claimed_by/side_review REG37+REG38 pair; fresh head
+10:50:34 step 4 EXIT 0 lifecycles verified
+10:51:17 DECIDE picked none exit4; REG37 ravi IN_REVIEW/noema SUBMITTED and REG38 ravi SUBMITTED (Production-1047)/noema CLAIMABLE (Forward-1048) all stamps/runs owed other lanes, 0 eligible TestB; repeat MINT ask A-37/A-1380 not re-added
+10:51:17 step 5 RUN write TLDR 20261219-1049.md
+10:51:17 step 5 EXIT 0 TLDR written
+10:51:17 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1049 wakeup --files plans/hq/lane_wakeup/TestB/20261219-1049.md plans/hq/lane_wakeup/TestB/20261219-1049.session.log --author ravi
+10:51:17 step 6 EXIT 0 jobcommit TLDR-B1049

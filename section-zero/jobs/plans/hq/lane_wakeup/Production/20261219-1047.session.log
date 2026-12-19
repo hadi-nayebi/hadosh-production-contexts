@@ -1,0 +1,16 @@
+session_id: prod-20261219-1047-8e103b56
+10:48:27 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v15 + prev 1045 TLDR/resp; asks seen/open/lens
+10:48:27 step 1 EXIT 0 fetch 852c5b4761; lens allocation; open asks listed
+10:48:27 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1047 --side ravi --run-kind production --claim
+10:48:34 step 2 EXIT 0 lane_wake result above
+10:48:46 step 3 RUN read instructions file + history 6 files + instance + sources
+10:49:36 step 3 EXIT 0 history 6 files read; S2=P3/P4/P5 B059/B059.1/B060 index2of4 prev S1; source blobs match pins at FETCH_HEAD e2e39c9d
+10:49:36 DECIDE cite commit e2e39c9d1a487ae3671d1dc3c48f1c5cee7582a8 where all 3 source blobs equal pins; purpose first; no S1 repeat, no S3 B061 material
+10:49:36 step 4 RUN write context_pack.md + submit.md
+10:49:36 step 4 EXIT 0 pack 14 claims + submit note
+10:49:45 step 5 RUN deliverable checks (pdf_checks context + purpose count; container_checks note)
+10:49:47 step 5 EXIT 0/0 checks 2/2
+10:49:54 step 6 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U6S2-ravi-REG38 --by Production-1047 --output plans/job_instances/PDF-SEG-CONTEXT-U6S2-ravi-REG38/context_pack.md
+10:49:55 step 6 EXIT 0 sealed
+10:50:37 step 7 RUN write TLDR 20261219-1047.md; jobcommit TLDR-P1047
+10:50:44 step 7 EXIT 0 jobcommit TLDR-P1047 queued/landed as printed
