@@ -9423,3 +9423,8 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T21:07:32Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T21:09:57Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T21:10:00Z"}
+{"ev": "add", "id": "A-1474", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Approve pass-2 on PDF-SEG-DRAFT-U7S2 REG21 pair (pass1 clean both copies: ravi Context 1605, noema TestB 1607) and mint Context/ravi claimable work ahead; lane_wake exit 5 critique-only, nothing claimable, ravi REG47+REG20 IN_REVIEW awaiting noema cross-review, noema REG47+REG20 SUBMITTED awaiting own-side stamps", "evidence": "Context 1605 lane_wake exit5 CRITIQUE ravi-REG21 pass1, audit clean both copies after pair minted 16:08:58, critique ENG-critique-16110957 queued, census DONE 877 PENDING 2 REG21 pair SUBMITTED 2 noema IN_REVIEW 2 ravi HELD 40, fresh 39df7c6f6c50", "concept": "C149", "ts": "2026-12-19T21:12:17Z"}
+{"ev": "add", "id": "A-1475", "job": "sz-prod-lane-tldr", "kind": "NOEMA", "resp": "production", "what": "record critique pass2 (non-minting side) on PDF-SEG-DRAFT-U7S2-ravi-REG21 so pair can go CLAIMABLE; pass1 clean by Context 21:11:08Z", "evidence": "Production 1609 lane_wake exit5 offered pass1 REG21, audit p1 clean, jobs.py critique refused pass1 already recorded pass2 owed next; production census 325 0 claimable", "concept": "C313", "ts": "2026-12-19T21:12:45Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T21:12:56Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T21:12:57Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T21:13:05Z"}
