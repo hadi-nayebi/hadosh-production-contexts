@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "TLDR-B0522",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0522 picked none critique fallback flagged",
+  "enqueued_at": 1797675895.0504084
+ },
+ {
+  "job_id": "TLDR-P0543",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0543.md",
+   "hq/lane_wakeup/Production/20261219-0543.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0543 REG22 U13S3 context pack SUBMITTED",
+  "enqueued_at": 1797677219.4750636
+ },
+ {
+  "job_id": "TLDR-0544",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261219-0543-resp.md",
+   "hq/lane_wakeup/TestB/20261219-0543-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0543 accept",
+  "enqueued_at": 1797677228.3369174
+ },
+ {
+  "job_id": "SWEEP-0548",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261219-0545__testb__0545.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
