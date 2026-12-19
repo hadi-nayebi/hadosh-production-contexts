@@ -1,0 +1,16 @@
+session_id: prod-worker-20261219-0232-a1
+02:32:29 step 1 RUN git fetch muse/sz-jobs
+02:32:31 step 1 EXIT 0 fresh git fetch
+02:32:37 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0232 --side ravi --run-kind production --claim
+02:32:46 step 2 EXIT 3 lane_wake claim
+02:32:55 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+02:32:55 step 3 EXIT 0 asks seen
+02:32:55 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr | head -c 2000; echo
+02:32:56 step 4 EXIT 0 asks open head
+02:32:56 step 5 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+02:32:56 step 5 EXIT 0 lens next
+02:33:04 step 6 RUN production census + resp-debt + U status
+02:33:05 step 6 EXIT 0 census
+02:33:28 DECIDE picked none caught up, no MINT ask, resp-debt/exit-none already A-949/A-707, U8 STATUS stale A-1154
+02:33:28 step 7 RUN jobcommit TLDR-P0232
+02:33:30 step 7 EXIT 0 jobcommit queued

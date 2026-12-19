@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261219-0232-99db9f5c
+02:32:39 step 1 RUN cat plans/hq/lane_wakeup/Context/20261219-0229.md and -resp.md
+02:32:39 step 1 EXIT 0 previous pair read
+02:32:45 step 2 RUN git fetch repo muse/sz-jobs; asks seen/open/lens
+02:32:47 step 2 EXIT 0 fetch+asks done
+02:32:52 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0232 --side ravi --claim
+02:33:03 step 3 EXIT 3 lane_wake claim done
+02:33:10 step 4 RUN cat 0229 session log; census instances; grep open asks A-1069/A-1105
+02:33:11 step 4 EXIT 0 census+asks checked
+02:33:17 step 5 RUN count repeated asks, first ids; ls previous pair 0229
+02:33:17 step 5 EXIT 0 asks counted, prev pair present
+02:33:17 DECIDE picked none exit 3, census unchanged, no owed reviews; reuse A-1069/A-1105, no duplicate ask
+02:33:35 step 6 RUN write TLDR 20261219-0232.md + bound-line check
+02:33:35 step 6 EXIT 0 TLDR written, bound-line check pass
+02:33:42 step 7 RUN python3 plans/context/jobcommit.py TLDR-0232 Context-0232-picked-none --files plans/hq/lane_wakeup/Context/20261219-0232.md plans/hq/lane_wakeup/Context/20261219-0232.session.log plans/hq/asks.jsonl --author ravi
+02:33:43 step 7 EXIT 0 jobcommit queued TLDR-0232
