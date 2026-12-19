@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261219-0547-6a46ef76
+05:47:42 step 1 RUN read OPS-LANE-WAKEUP v15, previous 0543 TLDR+log, 0539 resp
+05:47:42 step 1 EXIT 0 v15 read; prev 0543 picked none exit5, resp for 0543 not yet present, 0539 resp present
+05:47:51 step 2 RUN git fetch repo muse/sz-jobs; asks.py seen/open/lens --job sz-ctx-lane-tldr
+05:48:05 step 2 EXIT 0 fetch 2224715321; asks seen ok; lens growth; open 150 all REPEATED oldest A-53
+05:48:05 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0547 --side ravi --claim
+05:48:18 step 3 EXIT 0 REVIEW PDF-LEGIBILITY-U8-noema-R53 cross-review fallback, INJECTED review+type v17, skipped own REG22
+05:48:18 step 4 RUN read R53 instance frontmatter, checklist, submit, partner ravi-R53, type PDF-LEGIBILITY v17
+05:48:48 step 4 EXIT 0 R53 IN_REVIEW TestB-0540, 13 panels pass fail0, partner ravi-R53 DONE identical checklist
+05:48:48 step 5 RUN rerun 6 deliverable checks; sha256/pdffonts/pdfinfo; view render-3; check REG22/PENDING critique
+05:49:17 step 5 EXIT 0 checks 6/6 exit0; sha 4f73984b matches, PatrickHand only, 5pp A4, renders 5x400, render-3 legible, partner DONE identical; REG22 IN_REVIEW own, 7 PENDING pass1 only
+05:49:17 DECIDE cross-review evidence supports yes (5 sampled claims all true); worker does not stamp, agent stamps; reuse A-1217 no duplicate
+05:49:17 step 6 RUN write TLDR 20261219-0547.md
+05:49:17 step 6 EXIT 0 TLDR written
+05:49:23 step 7 RUN python3 plans/context/jobcommit.py TLDR-0547 Context wakeup 0547 R53 cross-review evidence --files TLDR log asks.jsonl --author ravi
+05:49:26 step 7 EXIT 0 QUEUED TLDR-0547 depth 6

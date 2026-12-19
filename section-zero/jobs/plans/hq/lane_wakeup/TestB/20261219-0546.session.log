@@ -1,0 +1,12 @@
+session_id: a1cc8100-a548-4a1b-a00a-b5ece56ced3e
+05:47:37 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + asks.py seen/open/lens --job sz-testb-lane-tldr
+05:47:42 step 1 EXIT 0 fetch+asks done
+05:47:48 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0546 --side ravi --claim
+05:48:00 step 2 EXIT 4 lane_wake done
+05:48:09 step 3 RUN local scan lifecycle counts + PENDING/SUBMITTED/IN_REVIEW/CLAIMABLE lists
+05:48:09 step 3 EXIT 0 scan done
+05:48:21 step 4 RUN asks.py add MINT picked-none
+05:48:21 step 4 EXIT 0 ask added
+05:48:30 DECIDE picked none is picker verdict exit4; no eligible review for this lane (R53 barred, U13S3-ravi own-side IN_REVIEW, SUBMITTED 0), pass2 owed listed for agent/main
+05:48:30 step 5 RUN write TLDR + jobcommit TLDR-B0546
+05:48:48 step 5 EXIT 0 TLDR written, jobcommit next
