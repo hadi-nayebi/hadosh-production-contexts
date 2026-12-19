@@ -7553,3 +7553,7 @@
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-19T08:16:43Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T08:17:26Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-19T08:17:27Z"}
+{"ev": "add", "id": "A-1176", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main cite post-delivery r-note naming U8v9 02:49, U8 stall 02:55, dashboard/U8v10 03:08, blind 03:11 decisions; carry dashboard+blind to Noema", "evidence": "r-2428..r-2432 sent unnamed in chat; r-2428/r-2429 carry U8, no r-note names dashboard, r-2432 03:10 pre-blind D91 only; n-3075 answered r-2431; pass2 owed Noema x4", "concept": "C266", "ts": "2026-12-19T08:17:46Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T08:18:28Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T08:18:28Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-19T08:18:29Z"}

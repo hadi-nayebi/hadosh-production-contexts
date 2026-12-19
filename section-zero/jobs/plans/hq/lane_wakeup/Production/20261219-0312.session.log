@@ -1,0 +1,14 @@
+session_id: prod-20261219-0312-a0c5fbc4
+03:13:40 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+03:14:10 step 1 EXIT 0 seen ok, open 192 REPEATED, lens communication
+03:14:10 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=10 FETCH_HEAD
+03:14:30 step 2 EXIT 0 fresh head 61cef8aacb
+03:14:30 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0312 --side ravi --run-kind production --claim
+03:15:00 step 3 EXIT 3 NONE claimable, resp-debt 4 oldest 20261218-0110
+03:15:00 step 4 RUN python3 census production instances lifecycle/held_on from plans/job_instances front matter; ls resp-debt files
+03:15:40 step 4 EXIT 0 DONE267 HELD37 all C173 open0; resp-debt 4 resps absent (ls exit2 expected)
+03:15:40 step 5 RUN find unit STATUS.json U6/U7/U8 and cat; ls -t your_files/section-zero-pdfs-ravi/ 2>/dev/null | head
+03:16:41 step 5 EXIT 0 U6 v16 98 U7 v17 96 U8 v10 72 v11 rendering unchanged; broad find killed, targeted STATUS paths used
+DECIDE production caught up not mint fault: DONE267 HELD37 all C173 open0, no review/xrev/pass2 offered
+DECIDE lens communication covered by A-949/A-707, no new ask
+03:17:00 step 6 RUN write TLDR 20261219-0312.md and jobcommit TLDR-P0312
