@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "MANIFESTO-0502",
+  "author": "ravi",
+  "files": [
+   "job_types/ops/OPS-LANE-WAKEUP.md",
+   "job_types/pdf/PDF-RAISE10.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "stamp graduated_version/at OPS-LANE-WAKEUP v15 + PDF-RAISE10 v10 (check_types defects 3->1, remaining PANEL-IMAGE A-1143 Noema)",
+  "enqueued_at": 1797674540.035961
+ },
+ {
+  "job_id": "TLDR-0500-RESP",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261219-0500-resp.md",
+   "hq/lane_wakeup/Context/20261219-0500-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0500 agent accept picked none",
+  "enqueued_at": 1797674563.915856
+ },
+ {
+  "job_id": "TLDR-P0459",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261219-0459.md",
+   "hq/lane_wakeup/Production/20261219-0459.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0459 picked none caught up U8 v15 79",
+  "enqueued_at": 1797674574.7253273
+ }
+]

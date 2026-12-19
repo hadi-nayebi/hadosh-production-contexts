@@ -4,6 +4,8 @@ title: "Side-chat wakeup job: pick one pending job, run it, drop a wakeup report
 group: ops
 subgroup: wake
 version: 15
+graduated_version: 15
+graduated_at: "2026-12-19T09:16:55+00:00"
 status: draft-for-review
 kind: atomic
 children: []

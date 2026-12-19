@@ -4,6 +4,8 @@ title: "Review-edit a unit PDF to raise its honest score by about 10"
 group: pdf
 subgroup: pdf-80-path
 version: 10
+graduated_version: 10
+graduated_at: "2026-12-19T09:22:36+00:00"
 status: draft-for-review
 kind: atomic
 children: []
