@@ -1,0 +1,21 @@
+session_id: prod-worker-20261219-0406-s1
+04:07:07 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse FETCH_HEAD
+04:07:09 step 1 EXIT 0 fresh head above
+04:07:13 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+04:07:13 step 2 EXIT 0 python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+04:07:13 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+04:07:13 step 2 EXIT 0 python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+04:07:13 step 2 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+04:07:13 step 2 EXIT 0 python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+04:07:20 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0406 --side ravi --run-kind production --claim
+04:07:28 step 3 EXIT 3 claim output in scratch/prod0406-claim.txt
+04:07:39 step 4 RUN census+Ustatus+respdebt checks
+exit 0
+04:07:54 DECIDE picked none exit3, production caught up DONE267/HELD37/0 claimable recomputed, no MINT ask, resp-debt+exit:none routed via existing A-949/A-707, lane reallocation A-1007
+04:07:59 step 4 EXIT 0 production DONE267 HELD37 0 claimable; SUBMITTED Production-0402 R17 awaiting review; U6 v16 98 U7 v17 96 U8 v12 76 v13 rendering
+04:07:59 step 5 RUN write plans/hq/lane_wakeup/Production/20261219-0406.md
+04:08:13 step 5 EXIT 0 TLDR written, bound lines once, picked-none shape
+04:08:13 step 6 RUN python3 plans/context/jobcommit.py TLDR-P0406 "Production wakeup 0406 picked none caught up" --files plans/hq/lane_wakeup/Production/20261219-0406.md plans/hq/lane_wakeup/Production/20261219-0406.session.log --author ravi
+04:08:14 step 6 EXIT 0 queued TLDR-P0406
+04:08:26 step 7 RUN verify TLDR bound lines + RUN count
+04:08:26 step 7 EXIT 0 bound lines once, RUN 9 matches TLDR
