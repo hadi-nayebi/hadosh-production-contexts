@@ -9416,3 +9416,10 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-19T21:03:32Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T21:04:23Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-19T21:04:23Z"}
+{"ev": "add", "id": "A-1473", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "allocation", "what": "video build reviewed-pass 0/83 while built 78/83; seals/review are the bottleneck, no beat has passed review", "evidence": "video_build STATUS.json 15:59 built 78/83 reviewed-pass 0/83 landed 0; r-2542 same at 72/83", "concept": "NEW:video-review-pass", "ts": "2026-12-19T21:06:21Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-19T21:06:40Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-19T21:06:42Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T21:07:29Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-19T21:07:32Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T21:09:57Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-19T21:10:00Z"}

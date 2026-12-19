@@ -1,0 +1,12 @@
+session_id: prod-worker-20261219-1559-5b07ad2d
+15:59:24 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1559 --side ravi --run-kind production --claim
+15:59:57 step 1 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+16:00:14 step 2 RUN census production instances + submitted/in_review + asks open
+15:59:30 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; asks.py lens --next
+16:00:13 step 2 EXIT 0 seen; lens truth
+16:00:20 step 3 RUN census production instances (run_kind/lifecycle last occurrence) + asks.py open
+16:01:06 step 3 EXIT 0 production 325 DONE267 HELD37 0 CLAIMABLE/SUBMITTED; SUBMITTED total 1 REG47-noema test; asks 215 open all REPEATED
+16:01:10 DECIDE picked none caught up, no MINT ask; REG47-noema xrev owed to PART B action 1, no duplicate ask (already A-1463/A-1464 stale family)
+16:01:40 step 4 RUN write 20261219-1559.md TLDR STANDARD
+16:01:45 step 4 EXIT 0 TLDR written checks 1/1
+16:02:11 step 5 RUN python3 plans/context/jobcommit.py TLDR-P1559 wakeup --files TLDR session-log asks.jsonl --author ravi

@@ -87,3 +87,13 @@ Ravi read: U8 improving does not gate later units' structure; every remaining un
 
 ## Hadi 2026-12-19 14:03 — dashboard = two boards every 30 min
 Ravi read: monitoring must show deliverables and capacity together, not one blended board: DELIVERABLES (U1–U14 rows, nested PDF/assets/JSON % + workers per layer, Ravi vs Noema, whole-video %) and WORKERS (by type, what each is on, capacity vs target 36 / 80% = 29), fresh worker census each run. My role: supervisor reading both boards and reallocating, not builder. Noema read: owed (r-2529). Issues flagged: counts must be fresh census, never launched-worker claims; a stale board is a bug fixed at source, not a status. Added manifesto 15:00 (gap found by consolidation worker).
+
+## Hadi 2026-12-19 15:22 — reuse existing unit assets, especially early units
+Hadi: "If you already have units assets make sure that you use them especially for early units. Don't remake assets if you don't have to." (r-2537)
+Ravi read: asset line and beat builders check existing staging assets/manifest/approved renders first and pin instead of build; audit built beats reused vs new, drop duplicates; STATUS reports reused/new per unit. My role: supervisor enforcing adopt-first, not builder. Noema read: n-3200 agrees; registry.json has 0 entries so reuse cannot execute yet — adopt-first sweep + plan_check gate owed. Issues flagged: without a populated registry the rule is unenforceable; duplicate detection needs the sweep first. Added manifesto 16:00 (consolidation gap).
+Design row: D-1522a.
+
+## Hadi 2026-12-19 15:22 — dashboards as time series across runs
+Hadi: "I want the dashboards to be in a time series style so that I can see across different dashboards not just one snapshot." (r-2538)
+Ravi read: both boards plot history from census/history.jsonl since 13:31, backfilled only from real files (hollow points), gaps stay gaps; dashboard cron updated 15:25. My role: supervisor reading trend, not snapshot. Noema read: n-3200 agrees; census/history.jsonl 404 at her head, board-B series yes with denominators. Issues flagged: a series built on stale census points is worse than a snapshot; denominators must ride every point. Added manifesto 16:00 (consolidation gap).
+Design row: D-1522b.

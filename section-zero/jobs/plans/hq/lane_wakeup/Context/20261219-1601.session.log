@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261219-1601-160112
+16:01:23 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15
+16:01:54 step 1 EXIT 0 fresh f4152b63098, type read
+16:01:54 step 2 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+16:02:00 step 2 EXIT 0 seen ok, open list huge REPEATED, lens growth
+16:02:00 step 3 RUN read previous TLDR 1556
+16:02:00 step 3 EXIT 0 picked none exit4, resp exists
+16:02:24 step 4 RUN lane_wake claim
+16:03:20 step 4 EXIT 4 NONE claimable, 3 SKIPPED own IN_REVIEW x2 + noema SUBMITTED awaiting own stamp
+16:03:00 step 5 RUN census job_instances lifecycle + fresh head
+16:03:39 step 5 EXIT 0 DONE877 CLAIMABLE0 PENDING0 CLAIMED1 SUBMITTED1 IN_REVIEW2 HELD40 fresh 303207ce8068
+16:03:50 step 6 DECIDE picked none exit4 is mint fault A-1472, no duplicate ask added
+16:04:00 step 6 RUN write TLDR 1601 + jobcommit TLDR-1601
+16:04:15 step 6 EXIT jobcommit done

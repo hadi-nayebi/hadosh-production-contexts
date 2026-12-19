@@ -1860,6 +1860,37 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
             mirror_errs += bg.kind_errs(manifest, set(existing), _cmap, _iec)
             mirror_errs += bg.list_mark_errs(manifest, set(existing), _cmap, _iec)
             mirror_errs += bg.context_pack_errs(manifest, set(existing), _cmap, _iec)
+            # Rules 40/41 (n-3203 phantom submit REG20-ravi, n-3204
+            # REG47 skill pin): shared batch_gate checks at enqueue --
+            # entering SUBMITTED/DONE targets must exist in manifest
+            # union landed tree; entering CLAIMABLE unpinned while the
+            # pair copy carries skill_sha refuses. Pair content from
+            # test existing_contents, manifest, local tree, landed.
+            mirror_errs += bg.target_existence_errs(
+                manifest, set(existing), _cmap, _iec)
+            _pec = dict(_iec)
+            for r in _instances:
+                _m = re.search(r'-(ravi|noema)-', r)
+                if not _m:
+                    continue
+                _pair = (r[:_m.start()] + '-'
+                         + ('noema' if _m.group(1) == 'ravi' else 'ravi')
+                         + '-' + r[_m.end():])
+                if PRE + _pair in _pec or PRE + _pair in _cmap:
+                    continue
+                _t = None
+                if existing_contents is not None and _pair in existing_contents:
+                    _t = existing_contents[_pair]
+                elif contents is not None and _pair in contents:
+                    _t = contents[_pair]
+                else:
+                    _t = _content(_pair)
+                    if _t is None and existing_contents is None:
+                        _t = _landed_content(_pair)
+                if _t is not None:
+                    _pec[PRE + _pair] = _t
+            mirror_errs += bg.skill_pin_errs(
+                manifest, set(existing), _cmap, _pec)
         # Rule 39 note lifecycle claim (n-3197, sprint1532): a NEW inbox
         # note asserting DONE/CLAIMABLE/SEALED binds to the instance
         # lifecycle; supply note + claimed-instance contents (manifest,
@@ -2481,6 +2512,39 @@ def test_inbox_batch_gate():
     case('rule39: quoted claim ok', _r39(
         'r-2532 claimed REG46-noema DONE in prose, withdrawn\n',
         'IN_REVIEW') == [])
+    # Rules 40/41 mirrors (n-3203/n-3204): phantom SUBMITTED instance-
+    # only commit refused; targets in tree ok; CLAIMABLE skill_sha '-'
+    # with pinned pair refused; pinned both ok.
+    _r40 = 'job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20.md'
+    _r40_t = ('target_files:\n'
+              '- plans/job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/draft.json\n'
+              '- plans/job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20.files/submit.md\n')
+    _r40_new = '---\nlifecycle: SUBMITTED\n' + _r40_t + '---\n'
+    _r40_old = '---\nlifecycle: RUNNING\n' + _r40_t + '---\n'
+    case('rule40: phantom SUBMITTED instance-only refused', any(
+        'rule 40' in e and 'draft.json' in e
+        for e in inbox_batch_gate_errors(
+            [_r40], {PRE + _r40}, [], {_r40: _r40_new},
+            existing_contents={_r40: _r40_old})))
+    case('rule40: targets in tree ok', inbox_batch_gate_errors(
+        [_r40], {PRE + _r40,
+                 PRE + 'job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20/draft.json',
+                 PRE + 'job_instances/PDF-SEG-DRAFT-U6S4-ravi-REG20.files/submit.md'},
+        [], {_r40: _r40_new}, existing_contents={_r40: _r40_old}) == [])
+    _r41n = 'job_instances/PDF-SEG-CONTEXT-U8S4-noema-REG47.md'
+    _r41r = 'job_instances/PDF-SEG-CONTEXT-U8S4-ravi-REG47.md'
+    _r41_pin = '80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4'
+    case('rule41: CLAIMABLE skill_sha - with pinned pair refused', any(
+        'rule 41' in e for e in inbox_batch_gate_errors(
+            [_r41n], {PRE + _r41r}, [],
+            {_r41n: "---\nlifecycle: CLAIMABLE\nskill_sha: '-'\n---\n"},
+            existing_contents={
+                _r41r: f'---\nlifecycle: CLAIMABLE\nskill_sha: {_r41_pin}\n---\n'})))
+    case('rule41: pinned both ok', inbox_batch_gate_errors(
+        [_r41n], {PRE + _r41r}, [],
+        {_r41n: f'---\nlifecycle: CLAIMABLE\nskill_sha: {_r41_pin}\n---\n'},
+        existing_contents={
+            _r41r: f'---\nlifecycle: CLAIMABLE\nskill_sha: {_r41_pin}\n---\n'}) == [])
     # Rule 23 role-claim mirror: reviewer lane claiming a builder instance
     # refuses; seal of a landed claim with the same lane prefix exempts.
     _rc_inst = 'job_instances/ZZPLANT-R1.md'

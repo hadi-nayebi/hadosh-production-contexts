@@ -31,7 +31,8 @@ REQUIRED = ("pipeline_errs", "workclaim_errs", "note_action_errs",
             "ledger_quote_errs", "estimated_errs",
             "dead_end_errs", "new_mint_errs", "deadline_errs",
             "kind_errs", "list_mark_errs", "context_pack_errs",
-            "evidence_panel_errs", "note_claim_errs")
+            "evidence_panel_errs", "note_claim_errs",
+            "target_existence_errs", "skill_pin_errs")  # rules 40/41 n-3203/n-3204
 # rule 34 sprint0619; rule 35 n-3141; rules 27/28/29/30/32/33/36/38/39
 # wired + classified sprint1532 (mirror_check was RED unclassified)
 # Validate rules covered on the jobcommit route by its bg.validate(...)
