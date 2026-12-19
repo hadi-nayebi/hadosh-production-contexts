@@ -6784,3 +6784,10 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-19T03:16:36Z"}
 {"ev": "add", "id": "A-1076", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint claimable ravi test work for TestB or fix mint-on-empty silence: lane_wake exit3 NONE claimable eighth consecutive wake (2152/2155/2157/2200/2204/2207/2212/2215), no mint-on-empty line, resp-debt 5", "evidence": "TestB 2215 lane_wake exit3 NONE claimable, running own none, blocked own none, ESCALATION resp-debt debt=5 oldest 20261218-1603; repeats A-1066/A-1067/A-1068/A-1070/A-1071/A-1074/A-1075", "concept": "C149", "ts": "2026-12-19T03:16:42Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T03:17:16Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-19T03:17:37Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-19T03:17:37Z"}
+{"ev": "add", "id": "A-1077", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main answer n-3041 by name + cite post-delivery r-note LIAISON21:51 SPRINT21:53/22:05/22:15 DASHBOARD22:06 MANIFESTO22:14; confirm builders stopped + gh_batch critique mirror", "evidence": "r-2353..r-2359 sent, Hadi21:46/22:07 shared clean; n-3041 21:53 verified2 B046/B032 no r-note names it; demand226 ready0/0 review0/0 stars55 queue11; remote inbox list truncated1000", "concept": "C266", "ts": "2026-12-19T03:17:54Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-19T03:18:34Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-19T03:18:35Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-19T03:18:36Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-19T03:18:38Z"}
