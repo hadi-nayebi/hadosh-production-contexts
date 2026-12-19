@@ -1,0 +1,22 @@
+session_id: prod-worker-20261219-0835-c4
+08:34:23 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md + date + ls Production lane dir
+08:34:23 step 1 EXIT 0 type present, stamp 20261219-0834, previous wake 0830
+08:34:30 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15)
+08:34:30 step 2 EXIT 0 read
+08:34:35 step 3 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:34:39 step 3 EXIT 128 shallow file has changed since we read it; FETCH_HEAD ed87170c22fd 2026-12-19T13:33:57Z still moved (known A-1216)
+08:35:00 step 4 RUN read plans/AGENTS.md + plans/job_types/AGENTS.md; cat 20261219-0830.md; asks.py seen/open/lens --job sz-prod-lane-tldr
+08:35:01 step 4 EXIT 0 0830 picked none caught up, no 0830-resp; asks seen ok, open 196 all REPEATED, lens growth
+08:35:10 step 5 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > scratch (count)
+08:35:10 step 5 EXIT 0 196 lines, 196 REPEATED, A-123..A-1287
+08:35:20 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0835 --side ravi --run-kind production --claim
+08:35:31 step 6 EXIT 3 NONE claimable; ESCALATION resp-debt Production debt=5 oldest 20261218-0110; running own none
+08:35:40 step 7 RUN census instance front matter (production lifecycle; IN_REVIEW/SUBMITTED/CLAIMABLE all kinds)
+08:35:40 step 7 EXIT 0 production DONE 267 HELD 37 REJECTED 5 INVALIDATED 11 CANCELLED 5, 0 CLAIMABLE/SUBMITTED/IN_REVIEW production; IN_REVIEW test ravi REG30+REG17 awaiting noema; SUBMITTED test ravi PDF-PANEL-IMAGE-U13S7P15-ravi-R (Context-0830)
+08:35:50 step 8 RUN grep PDF-SEG-CONTEXT-U11S1-noema-REG30 lifecycle/review
+08:35:50 step 8 EXIT 0 DONE at 2026-12-19T13:35:25Z, cross-review owed at 0830 now stamped; no noema IN_REVIEW remains
+08:36:03 step 9 RUN asks.py lens --next; held_on census production HELD
+08:36:03 step 9 EXIT 0 lens allocation; all 37 HELD are C173 calibration holds vs approved U1-U5
+DECIDE picked none is caught up (calibration-held, not unminted): no MINT ask; capacity to graduation per Hadi 2026-12-16 19:00; no cross-review/pass2 owed by ravi this wake
+08:36:30 step 10 RUN write 20261219-0835.md + session log; jobcommit TLDR-P0835
+08:36:30 step 10 EXIT 0 pending jobcommit result recorded in TLDR commit line as queued TLDR-P0835

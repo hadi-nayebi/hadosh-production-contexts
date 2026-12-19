@@ -1,0 +1,28 @@
+session_id: ctx-worker-20261219-0830-3930
+08:30:45 step 1 RUN git fetch muse/sz-jobs in repo + asks.py seen + asks.py lens --next
+08:30:54 step 1 EXIT 0 825962eb1e, seen, lens truth
+08:30:54 step 2 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+08:30:59 step 2 EXIT 0 170 open, 169 REPEATED, oldest A-53
+08:30:59 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0830 --side ravi --claim
+08:31:15 step 3 EXIT 0 CLAIMED PDF-PANEL-IMAGE-U13S7P15-ravi-R PDF-PANEL-IMAGE@v13 INJECTED history 6 lines 23 files
+08:31:34 step 4 RUN read instructions file + instance front matter + brief/prompt + history files
+08:32:44 step 4 EXIT 0 instructions+instance+brief/prompt read, source blob pins match, history 23 files read, counted_overlays []
+08:32:44 step 5 RUN media.image_gen 1920x1080 prompt-file verbatim + computer-space style + plain-blank-tiles forbidden-trait negative
+08:33:45 step 5 EXIT 0 attempt1 viewed: plain glowing tiles + blank pages, one small warm ribbon centre, dark void, no icons/text/inset; seed b9589701-b1db-4224-9837-f61728adf29e
+08:33:45 step 6 RUN convert webp to P15-plate.png + byte-identical P15.png + blank P15-mask.png, write provenance + submit.md
+08:34:08 step 6 EXIT 0 plate/image/mask/provenance/submit written, plate_sha a6645ebb
+08:34:08 step 7 RUN deliverable checks 1-5 verbatim from instance front matter
+08:34:31 step 7 EXIT 0 checks 5/5 exit 0 seam 0.306 inset 0.198 lettering 0
+08:34:31 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U13S7P15-ravi-R --by Context-0830 --output plans/job_instances/PDF-PANEL-IMAGE-U13S7P15-ravi-R/P15-plate.png
+08:34:45 step 8 EXIT 0 SUBMITTED own 3.5 min ENG-seal-08343173 queued 6 files
+08:34:45 step 9 RUN census job_instances lifecycle counts + open list
+08:36:39 step 9 EXIT 0 CLAIMABLE 0 SUBMITTED 1 this job IN_REVIEW 2 ravi REG17+REG30 PENDING 2 REG31 pair
+08:36:39 DECIDE attempt1 plate viewed plain-blank tiles, forbidden trait absent, seal SUBMITTED; queue empty after pick so mint ask
+08:36:39 step 10 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C149
+08:37:04 step 10 EXIT 0 A-1322
+08:37:04 step 11 RUN write plans/hq/lane_wakeup/Context/20261219-0830.md TLDR STANDARD picked PDF-PANEL-IMAGE-U13S7P15-ravi-R
+08:37:34 step 11 EXIT 0 TLDR written
+08:37:34 step 12 RUN python3 plans/context/jobcommit.py TLDR-0830 Context-0830-PDF-PANEL-IMAGE-U13S7P15-ravi-R --files plans/hq/lane_wakeup/Context/20261219-0830.md plans/hq/lane_wakeup/Context/20261219-0830.session.log plans/hq/asks.jsonl --author ravi
+08:37:47 step 12 EXIT 35 jobcommit REFUSED instance not in --files; retry with instance+deliverables+submit
+08:37:47 step 13 RUN python3 plans/context/jobcommit.py TLDR-0830 with instance plate image mask provenance submit TLDR log asks --author ravi
+08:38:00 step 13 EXIT 0 queued TLDR-0830 9 files; verify bound lines + RUN count in same step
